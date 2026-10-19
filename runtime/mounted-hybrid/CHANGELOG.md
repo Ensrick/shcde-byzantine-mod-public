@@ -1,5 +1,33 @@
 # Changes
 
+## 0.1.5 (2026-10-19)
+
+PROPOSED, source correction only; not installed. Targets official Script Extender
+2.14.3 and must ship with its coordinated dependent bundle. Only the earlier
+2.14.2 update has author approval; this entry does not authorize an update.
+
+SE 2.14.3 renamed GameUnit.N000001C2 to the public UInt32
+r_AttackingUnitGlobalId at the same 0x033C offset. The native-melee diagnostic
+now reads the named field. NativeLayoutContracts guards its exact offset,
+instance-field shape and UInt32 type; the three remaining unnamed-field guards
+are retained. Combat decisions, movement, targeting, damage and sound behavior
+are unchanged. No raw-offset or old-name fallback was added. A hard BepInEx dependency requires
+Script Extender 2.14.3, preventing this successor from loading on older versions.
+
+The private versioned source candidate builds against the actual official
+2.14.3 assembly and passes the maintained native checks: 132 plain, 135 with
+coexistence, 22 synthetic. The three new checks verify the public field's actual
+metadata, the dependency minimum on the emitted production DLL, and the
+unchanged diagnostic target/global after real native contact.
+Candidate ABI: zero errors, two existing shared-native warnings and the known
+renamed-field layout notice. Old source reproduces CS1061 for the removed name.
+These checks used explicit hosting/API doubles and do not establish live QA.
+
+Version 0.1.5 is aligned in the plugin attribute, loaded/controller-installed
+logs, csproj and info.json. A committed reproducible 0.1.5 build, complete
+dependent-bundle compatibility, installation approval and author acceptance
+remain pending. The installed 0.1.4 record below remains historical evidence.
+
 ## 0.1.4 (2026-10-11)
 
 INSTALLED 2026-10-11 22:43, author verdict pending (receipt

@@ -7,8 +7,8 @@ using UnityEngine;
 
 namespace ByzantineMountedHybrid
 {
-    [BepInPlugin("ByzantineMountedHybrid", "Mounted melee-priority hybrids", "0.1.4")]
-    [BepInDependency("000shcdese")]
+    [BepInPlugin("ByzantineMountedHybrid", "Mounted melee-priority hybrids", "0.1.5")]
+    [BepInDependency("000shcdese", "2.14.3")]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -22,7 +22,7 @@ namespace ByzantineMountedHybrid
         private void Awake()
         {
             log = Logger;
-            log.LogInfo("[HYBRID] loaded version=0.1.4");
+            log.LogInfo("[HYBRID] loaded version=0.1.5");
             if (!Config.Bind("General", "Enabled", true, "Melee-first mounted hybrid controller. Author QA candidate; restart to change.").Value)
             { log.LogInfo("[HYBRID] disabled reason=config"); return; }
             CrusaderLibrary.Instance.LibraryLoaded += c =>

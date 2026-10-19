@@ -53,6 +53,19 @@ internal static unsafe class Program
  {
   // FWP-D2-01/02 policy on synthetic byte images first; no game bytes involved.
   PatchPolicyChecks.Run(Need);
+  string productionPlugin=Environment.GetEnvironmentVariable("MOUNTED_HYBRID_CANDIDATE_DLL") ??
+   Path.Combine(game,"BepInEx","plugins","ByzantineMountedHybrid","ByzantineMountedHybrid.dll");
+  using(var emitted=Mono.Cecil.AssemblyDefinition.ReadAssembly(productionPlugin)) {
+   var dependency=emitted.MainModule.GetType("ByzantineMountedHybrid.Plugin").CustomAttributes.SingleOrDefault(a=>
+    a.AttributeType.FullName=="BepInEx.BepInDependency"&&a.Constructor.Parameters.Count==2&&
+    a.Constructor.Parameters[0].ParameterType.FullName=="System.String"&&
+    a.Constructor.Parameters[1].ParameterType.FullName=="System.String"&&a.ConstructorArguments.Count==2&&
+    a.ConstructorArguments[0].Value is string guid&&guid=="000shcdese"&&
+    a.ConstructorArguments[1].Type.FullName=="System.String");
+   Need(dependency!=null&&dependency.AttributeType.Scope is Mono.Cecil.AssemblyNameReference scope&&scope.Name=="BepInEx"&&
+    dependency.ConstructorArguments[1].Value is string minimum&&minimum=="2.14.3",
+    "emitted production DLL requires Script Extender minimum2.14.3: "+productionPlugin);
+  }
   using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","000shcdese","SHCDESE.dll"))) {
    int Offset(string type,string field) {
     var t=assembly.MainModule.GetType(type);int offset=0;
@@ -71,6 +84,9 @@ internal static unsafe class Program
    Need(Offset("SHCDESE.Interop.GameBuilding","r_GlobalId")==0xD8&&Offset("SHCDESE.Interop.GameBuilding","r_AliveState")==0xD0,"installed building metadata confirms audited global/alive offsets");
    foreach(var row in NativeLayoutContracts.UnitFields)
     Need(Offset("SHCDESE.Interop.GameUnit",row.Key)==row.Value,"actual installed metadata field: "+row.Key);
+   var attackingGlobal=assembly.MainModule.GetType("SHCDESE.Interop.GameUnit").Fields.SingleOrDefault(f=>f.Name==nameof(GameUnit.r_AttackingUnitGlobalId));
+   Need(attackingGlobal!=null&&attackingGlobal.IsPublic&&!attackingGlobal.IsStatic&&attackingGlobal.FieldType.FullName=="System.UInt32",
+    "actual Script Extender metadata exposes public instance UInt32 attacking-unit global ID");
   }
   using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","ByzantinePreview","ByzantinePreview.dll"))) {
    var t=assembly.MainModule.GetType("ByzantinePreview.BorderRiderPlacement");
@@ -207,7 +223,8 @@ internal static unsafe class Program
   bool plannerMissing=false;try{_=new NativePlanner(new ManualLogSource(),manager);}catch(InvalidOperationException){plannerMissing=true;}
   Need(plannerMissing,"missing Script Extender planner capability refuses activation");
   SHCDESE.Detours.BulkUnitDetours.c_game_unit_issueorder_movehere_hook.IsInstalled=true;
-  using var c=new HybridController(new ManualLogSource());c.Install(module,image);
+  var controllerLog=new ManualLogSource();
+  using var c=new HybridController(controllerLog);c.Install(module,image);
   var tick=Marshal.GetDelegateForFunctionPointer<HybridController.UpdateFn>(module+HybridController.UpdateRva);
   void Call(int id,int beat){Marshal.WriteInt32(module+0x9302C4,id);Marshal.WriteInt32(module+0x9302CC,0);GameUnitManagerAPI.Instance.TryGetUnitById(id,out var p);I(p,0x3C,beat);tick();}
   void Attack(){c.Clear();u->r_AIState=0;W(u,0x398,4);W(u,0x39A,2);I(u,0x39C,102);W(u,0x420,5);W(u,0x340,2);}
@@ -293,6 +310,8 @@ internal static unsafe class Program
   Need(u->r_AIState==106&&NativeWorld.U(u,0x33A)==2&&NativeWorld.I(u,0x33C)==102,"actual native contact enters melee at adjacent enemy with correct victim/global");
   int contactMoves=moves;Call(1,130);
   Need(u->r_AIState==106&&moves==contactMoves,"hybrid preserves actual native contact edge without replanning");
+  Need(controllerLog.Messages.Any(message=>message.Contains("[HYBRID] native-melee-observed")&&message.Contains("victim=2 victim_global=102")),
+   "production contact diagnostic reads the named native attacking-unit global ID unchanged");
   Position(u,10,10);Position(e,15,10);moves=before;
   Attack();u->r_AIState=106;W(u,0x33A,2);Call(1,130);Need(u->r_AIState==106&&moves==before,"native melee state is retained without extra movement or damage dispatch");
   c.Clear();Attack();u->r_AIState=0;moveWorks=false;Call(1,140);Need(NativeWorld.U(u,0x420)==0,"temporary path crowding keeps melee commitment and suppresses new bow sequence");moveWorks=true;

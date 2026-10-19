@@ -97,7 +97,7 @@ namespace ByzantineMountedHybrid
             if(update.IsHooked())publishedUpdate=RedBird.Core.Memory.CodePatch.Read((ulong)(m+UpdateRva).ToInt64(),32);
             if (!attached || !update.IsHooked() || nativeTrampoline == null)
                 throw new InvalidOperationException("Mounted hybrid detours failed to attach.");
-            log.LogInfo("[HYBRID] controller-installed version=0.1.4 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
+            log.LogInfo("[HYBRID] controller-installed version=0.1.5 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
         }
         // Own entry: the outer update detour replaces these bytes, so they must be pristine.
         private static void Check(IntPtr m, ReadOnlySpan<byte> image, int rva, string hash)
@@ -241,7 +241,7 @@ namespace ByzantineMountedHybrid
             if (u->r_AIState == 106 || u->r_AIState == 107)
             {
                 if(contactNotes<32){contactNotes++;log.LogInfo("[HYBRID] native-melee-observed id="+id+" global="+u->r_GlobalId+
-                    " state="+u->r_AIState+" victim="+u->r_AttackingUnitId+" victim_global="+u->N000001C2+
+                    " state="+u->r_AIState+" victim="+u->r_AttackingUnitId+" victim_global="+u->r_AttackingUnitGlobalId+
                     " command="+u->r_AI_LastIssuedTribeCommand+" damage_dispatch=native authorQA=pending");}
                 return true;
             }

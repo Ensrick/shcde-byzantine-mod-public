@@ -47,7 +47,7 @@ namespace SHCDESE.Interop {
   [FieldOffset(0x2D4)] public ushort r_TribeId;
   [FieldOffset(0x332)] public ushort N000000B9_2;
   [FieldOffset(0x33A)] public ushort r_AttackingUnitId;
-  [FieldOffset(0x33C)] public uint N000001C2;
+  [FieldOffset(0x33C)] public uint r_AttackingUnitGlobalId;
   [FieldOffset(0x340)] public ushort r_RangedAttackTargetUnitId;
   [FieldOffset(0x35C)] public ushort r_PathConnectionMode;
   [FieldOffset(0x398)] public ushort r_AI_LastIssuedTribeCommand;
@@ -121,7 +121,7 @@ namespace SHCDESE.API.LowLevel {
 }
 namespace BepInEx {
  [AttributeUsage(AttributeTargets.Class)] public sealed class BepInPlugin:Attribute {public BepInPlugin(string a,string b,string c){} }
- [AttributeUsage(AttributeTargets.Class,AllowMultiple=true)] public sealed class BepInDependency:Attribute {public enum DependencyFlags {SoftDependency};public BepInDependency(string a){}public BepInDependency(string a,DependencyFlags b){} }
+ [AttributeUsage(AttributeTargets.Class,AllowMultiple=true)] public sealed class BepInDependency:Attribute {public enum DependencyFlags {SoftDependency};public BepInDependency(string a){}public BepInDependency(string a,string minimumVersion){}public BepInDependency(string a,DependencyFlags b){} }
  public sealed class Entry<T> {public T Value;}
  public sealed class Settings {
   public static bool Enable;public Entry<bool> Bind(string section,string key,bool fallback,string description)=>new Entry<bool>{Value=Enable};
