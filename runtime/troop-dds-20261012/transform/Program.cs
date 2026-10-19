@@ -13,7 +13,7 @@ internal static class Program
         ["ByzantineUnits"]=("178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec","0.1.71","0.1.72"),
         ["ByzantineBorderRiderActions"]=("ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559","0.1.1","0.1.3"),
         ["ByzantineIconBearerController"]=("e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2","0.1.8","0.1.10"),
-        ["ByzantineTeamHeraldry"]=("cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f","0.1.0.0","0.1.2.0")};
+        ["ByzantineTeamHeraldry"]=("cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f","0.1.0.0","0.1.3.0")};
     private static readonly HashSet<string> Methods = new(StringComparer.Ordinal) {
         "ByzantinePreview.HopliteAppearanceArt::Preflight", "ByzantinePreview.HopliteAppearanceArt::Size",
         "ByzantinePreview.PreviewArtLoader::PreflightCompletePrivateAtlas", "ByzantinePreview.PreviewArtLoader::LoadTexture", "ByzantinePreview.PreviewArtLoader::PngSize",
@@ -22,7 +22,7 @@ internal static class Program
         "ByzantineBorderRiderActions.ArtBank::.ctor", "ByzantineBorderRiderActions.ArtBank::Get", "ByzantineBorderRiderActions.ArtBank::Texture", "ByzantineBorderRiderActions.AssetContract::Size",
         "ByzantineIconBearer.AttackArt::.ctor", "ByzantineIconBearer.AttackArt::Texture", "ByzantineIconBearer.AttackArt::Size",
         "ByzantineTeamHeraldry.SpriteArtwork::White", "ByzantineTeamHeraldry.SpriteArtwork::Load", "ByzantineTeamHeraldry.SpriteArtwork::LoadRegistry",
-        "ByzantineTeamHeraldry.StandingPreview::Texture", "ByzantineTeamHeraldry.StandingPreview::Ready", "ByzantineTeamHeraldry.StandingPreview::Load"
+        "ByzantineTeamHeraldry.StandingPreview::Texture", "ByzantineTeamHeraldry.StandingPreview::Ready", "ByzantineTeamHeraldry.StandingPreview::Load", "ByzantineTeamHeraldry.StandingPreview::Hash"
     };
     // Explicit exceptions approved by ART_EVIDENCE_INTEGRATION_PLAN.md. No
     // gameplay callbacks, native forwarding methods or static initializers.
@@ -98,14 +98,20 @@ internal static class Program
         Require((string)Version(module).ConstructorArguments[VersionIndex].Value == recipe.BeforeVersion && recipe.BeforeVersion != recipe.AfterVersion, "Release version scope differs");
         if (recipe.VersionKind == "library")
         {
-            Require(module.Assembly.Name.Version.ToString() == "0.1.0.0" && recipe.BeforeVersion == "0.1.0.0" && recipe.AfterVersion == "0.1.2.0", "Heraldry assembly identity/file version scope differs");
-            Require((string)InformationalVersion(module).ConstructorArguments[0].Value == recipe.BeforeInformationalVersion && recipe.AfterInformationalVersion == "0.1.2+troop-dds-20261012", "Heraldry informational version scope differs");
+            Require(module.Assembly.Name.Version.ToString() == "0.1.0.0" && recipe.BeforeVersion == "0.1.0.0" && recipe.AfterVersion == "0.1.3.0", "Heraldry assembly identity/file version scope differs");
+            Require((string)InformationalVersion(module).ConstructorArguments[0].Value == recipe.BeforeInformationalVersion && recipe.AfterInformationalVersion == "0.1.3+troop-dds-20261012", "Heraldry informational version scope differs");
         }
         Require(recipe.Edits.Length + recipe.Bodies.Length > 0, "No DDS migration operations declared");
         Require(recipe.Edits.Select(x => (x.Method, x.Index)).Distinct().Count() == recipe.Edits.Length, "Duplicate operand edit");
         Require(recipe.Bodies.Select(x => x.Method).Distinct().Count() == recipe.Bodies.Length && !recipe.Bodies.Any(b => recipe.Edits.Any(e => e.Method == b.Method)), "Duplicate/overlapping body operation");
         foreach (var operation in recipe.Edits.Select(e => e.Method).Concat(recipe.Bodies.Select(e => e.Method))) CheckAllowed(Method(module, operation));
         Require(recipe.AddSeReference == (recipe.Provider == "ByzantineTeamHeraldry"), "Only Heraldry may add the expressly approved SE reference");
+        if(recipe.Provider=="ByzantineTeamHeraldry")
+        {
+            var factories=recipe.Edits.Where(e=>e.After=="System.Security.Cryptography.SHA256 ByzantineStartupHash.FastHash::Create()").ToArray();
+            Require(factories.Length==2&&factories.Select(e=>e.Method).Distinct(StringComparer.Ordinal).Count()==2&&factories.All(e=>IsHeraldryHashFactoryEdit(e,Method(module,e.Method))),"Exact two Heraldry fingerprint factory edits required");
+            Require(!recipe.Bodies.Any(b=>b.Method is "System.String ByzantineTeamHeraldry.SpriteArtwork::Hash(System.Byte[])" or "System.String ByzantineTeamHeraldry.StandingPreview::Hash(System.Byte[])"),"Fingerprint bodies cannot be replaced");
+        }
         ValidateArtDeclaration(module);
     }
 
@@ -211,7 +217,7 @@ internal static class Program
         ValidateOriginalContexts(module);
         Require(recipe.AddBepInExReference==(recipe.Provider=="ByzantineTeamHeraldry"),"Only Heraldry may add the reviewed BepInEx reference");
         Require((string)InformationalVersion(module).ConstructorArguments[0].Value==ArtInformation[recipe.Provider]&&recipe.BeforeInformationalVersion==ArtInformation[recipe.Provider],"Exact original informational version differs");
-        string after=recipe.VersionKind=="library"?"0.1.2+troop-dds-20261012":recipe.AfterVersion+"+troop-dds-20261012";
+        string after=recipe.VersionKind=="library"?"0.1.3+troop-dds-20261012":recipe.AfterVersion+"+troop-dds-20261012";
         Require(recipe.AfterInformationalVersion==after,"Exact five-provider art informational version differs");
         Require(recipe.ArtDiagnostics.All(d=>!recipe.Bodies.Any(b=>b.Method==d.Method)),"Diagnostic insertion may not target a replacement body");
     }
@@ -265,6 +271,16 @@ internal static class Program
         image.Write(output,options);
     }
 
+    // This exception grants two exact SHA provider selections, not a namespace-wide call permission.
+    private static bool IsHeraldryHashFactoryEdit(Edit change,MethodDefinition method)
+    {
+        return recipe.Provider=="ByzantineTeamHeraldry"&&recipe.BeforeSHA256=="cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f"&&
+            change.Kind=="call"&&change.OpCode=="call"&&change.Index==0&&change.Offset==0&&change.Before=="System.Security.Cryptography.SHA256 System.Security.Cryptography.SHA256::Create()"&&change.After=="System.Security.Cryptography.SHA256 ByzantineStartupHash.FastHash::Create()"&&
+            method.FullName==change.Method&&method.MetadataToken.ToInt32()==change.Token&&method.IsPrivate&&method.IsStatic&&
+            ((change.Method=="System.String ByzantineTeamHeraldry.SpriteArtwork::Hash(System.Byte[])"&&change.Token==100663301)||
+             (change.Method=="System.String ByzantineTeamHeraldry.StandingPreview::Hash(System.Byte[])"&&change.Token==100663312))&&
+            BodyHash(method)=="5a7911f08593ca69046a21371a46d156958757b96edaa7a49cf61085697e2109";
+    }
     private static void CheckAllowed(MethodDefinition method)
     {
         Require((Methods.Contains(method.DeclaringType.FullName + "::" + method.Name) || ArtMethods.Contains(method.DeclaringType.FullName + "::" + method.Name)) && method.HasBody && !method.HasPInvokeInfo && method.Name != ".cctor", "Method is outside the explicit DDS metadata/texture/art-evidence scope: " + method.FullName);
@@ -726,7 +742,7 @@ internal static class Program
             {
                 Require(instruction.OpCode == OpCodes.Call && instruction.Operand is MethodReference, "Call operand edit contract differs");
                 var old = (MethodReference)instruction.Operand; var replacement = Method(module, change.After);
-                Require(replacement.DeclaringType.Namespace == "ByzantineTroopDds" && replacement.IsStatic && !old.HasThis && replacement.ReturnType.FullName == old.ReturnType.FullName && replacement.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(old.Parameters.Select(p => p.ParameterType.FullName)), "Replacement signature is not stack-equivalent");
+                Require((replacement.DeclaringType.Namespace == "ByzantineTroopDds" || IsHeraldryHashFactoryEdit(change,method)) && replacement.IsStatic && !old.HasThis && replacement.ReturnType.FullName == old.ReturnType.FullName && replacement.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(old.Parameters.Select(p => p.ParameterType.FullName)), "Replacement signature is not stack-equivalent or the exact Heraldry fingerprint factory");
                 instruction.Operand = replacement;
             }
             else throw new InvalidDataException("Unapproved operand edit kind: " + change.Kind);

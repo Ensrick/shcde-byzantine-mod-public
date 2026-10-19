@@ -18,7 +18,7 @@ PROVIDERS = {
     'ByzantineUnits': ('0.1.71', '0.1.72'),
     'ByzantineBorderRiderActions': ('0.1.1', '0.1.3'),
     'ByzantineIconBearerController': ('0.1.8', '0.1.10'),
-    'ByzantineTeamHeraldry': ('0.1.0.0', '0.1.2.0'),
+    'ByzantineTeamHeraldry': ('0.1.0.0', '0.1.3.0'),
 }
 BASELINE_HASH = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064'
 BODY_NAMES = {
@@ -192,7 +192,7 @@ def main():
         assert len(versions)==1,'Captured provider informational-version identity must be unique'
         recipe.update(artEvidenceIntegration=True,addBepInExReference=provider=='ByzantineTeamHeraldry',
                       beforeInformationalVersion=versions[0],
-                      afterInformationalVersion=('0.1.2' if provider=='ByzantineTeamHeraldry' else new)+'+troop-dds-20261012',
+                      afterInformationalVersion=('0.1.3' if provider=='ByzantineTeamHeraldry' else new)+'+troop-dds-20261012',
                       artDiagnostics=diagnostics,artBootstraps=bootstraps)
         notice_bodies={row['method']:row for row in notices}
         assert len(notice_bodies)==len(notices),'Duplicate art notice body recommendation'
@@ -204,6 +204,15 @@ def main():
             if match:
                 # Completed from compiler audit after building this exact template.
                 recipe['bodies'].append({'method':m['method'],'token':m['token'],'beforeBodySHA256':m['bodySHA256'],'templateName':match,'templateMethod':''});continue
+            factory_methods={
+                'System.String ByzantineTeamHeraldry.SpriteArtwork::Hash(System.Byte[])':100663301,
+                'System.String ByzantineTeamHeraldry.StandingPreview::Hash(System.Byte[])':100663312,
+            }
+            if provider=='ByzantineTeamHeraldry' and m['method'] in factory_methods:
+                calls=[i for i in m['instructions'] if i['opCode']=='call' and i['operand']=='System.Security.Cryptography.SHA256 System.Security.Cryptography.SHA256::Create()']
+                assert m['token']==factory_methods[m['method']] and m['bodySHA256']=='5a7911f08593ca69046a21371a46d156958757b96edaa7a49cf61085697e2109' and len(calls)==1 and calls[0]['index']==0 and calls[0]['offset']==0,'Exact original Heraldry fingerprint factory differs'
+                i=calls[0]
+                recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='call',after='System.Security.Cryptography.SHA256 ByzantineStartupHash.FastHash::Create()'))
             for i in m['instructions']:
                 if i['opCode']=='ldstr' and '.png' in i['operand']:
                     recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='string',after=i['operand'].replace('.png','.dds')))
@@ -212,6 +221,9 @@ def main():
                 # The isolated metadata Console block and capped Ready/Failure
                 # notices are replaced by owner-channel diagnostics. Their old
                 # labels therefore have no remaining operand-edit target.
+        if provider=='ByzantineTeamHeraldry':
+            factories=[e for e in recipe['edits'] if e['after']=='System.Security.Cryptography.SHA256 ByzantineStartupHash.FastHash::Create()']
+            assert len(factories)==2 and {e['method'] for e in factories}==set(factory_methods),'Both exact Heraldry fingerprint edits required'
         recipepath=out/(provider+'.recipe.json');write(recipepath,recipe)
         public=work/'public-ref'/before.name
         run([args.dotnet_host,tool,'ref',stack,before,public,recipepath],work/'public-ref.log',cwd=out)

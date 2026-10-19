@@ -116,3 +116,39 @@ unit type, player, bank. Same coverage for paid Garrison recruitment.
 5. Installed under the lock with a receipt; closes only on the author's in-game ACCEPTED.
 
 Full evidence: [EVIDENCE.md](../vanguard-legacy-art-20261012/EVIDENCE.md). Related: PERF-01 / #60 (startup), V-15 (same 18-bank art architecture), DDS work (Codex).
+
+## 2026-10-19 shield fingerprint factory correction
+
+DDS transport and the five follow-up loaders are now installed from `e612ad4e`.
+The earlier statements that DDS is not installed describe the historical PNG
+sessions above. Current placement and action latency still need measurement.
+
+An instrumented DDS scenario recorded 112 `SpriteArtwork.Hash` calls over
+1,077,007,984 bytes, with 9,640.0823 ms summed method time and a 207.3169 ms
+maximum. These nested timings are not independent frame costs and do not prove
+the cause of a particular placement freeze. Two remaining capture fingerprint
+methods still selected the default SHA-256 factory, while the existing merged
+library already carried the qualified faster implementation.
+
+The source correction routes exactly those two calls to the existing FastHash
+factory. It retains verification, digest results, geometry, object lifetime,
+cache keys and team colors; it introduces no alternate crypto implementation.
+The transform exception binds the exact original provider hash, both private
+method identities, tokens, body hashes and factory call sites. Namespace-wide
+permissions and hash-body replacement remain forbidden. File version becomes
+0.1.3.0 and informational version 0.1.3; assembly identity stays 0.1.0.0.
+
+Private actual-method checks show the original routing fails and the corrected
+two-call candidate passes 145 checks, including 73 hash/factory checks. Scope
+checks preserve all 186 other method bodies; ten negative controls reject
+changes outside the two calls. The existing Mono/CNG implementation's prior
+qualification is reused unchanged. Evidence:
+`_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/performance/heraldry-fast-hash-source-1/`.
+See `ACTUAL_PRIVATE_QA_CLOSED.json` and
+`maintained-route-source-candidate/CANONICAL_SOURCE_ADMISSION.json`.
+
+This is a source correction with private-method qualification. The maintained
+committed build, dependency qualification, deployment and live timing comparison
+remain separate gates. Official SE 2.14.3 has just released; the installed 2.14.2
+stack remains unchanged while the update is qualified. No startup, RAM or
+per-action performance improvement is claimed from this source change alone.
