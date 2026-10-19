@@ -182,7 +182,18 @@ makes that meter unavailable. No Mono/game/FPS saving is claimed.
 
 Six commands close under the existing contained runner in41.821s, with stable
 source/compiler/runtime bookends, actual typed handle closes and empty owned
-Job. This is direct-Csc/controlled-owner qualification. Earlier ad5 SDK61 port
-remains intact; the changed committed sources still need their own project port.
+Job. This is direct-Csc/controlled-owner qualification; the earlier ad5 SDK61
+port remains intact.
+
+The exact `db0cd45c` committed-source SDK port passes all 70 .NET controls through
+the original owner/checks projects and links. Both actual builds retain Csc
+source/argument captures and binlogs, with 3/4 compiler inputs including two SDK
+generated inputs each and the exact emitted owner reference/copy. Five offline
+commands exit zero in 46.635s; declared inputs stay stable, raw/summary paths
+remain distinct, typed handles close and the owned Job empties. The Ready-only
+100,000 polls invoke the getter 100,000 times with 0 B; each measured Resolve path
+also has 0 B, with a 155,648 B positive control. Baseline and Mono were not replayed. This
+qualifies project wiring; production release and native/Unity behavior remain
+separate.
 Protected installed Roster, stats, movement, game/native/Unity acceptance and
 P-12/PERF-02 remain unchanged/open.

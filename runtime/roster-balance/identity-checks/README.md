@@ -79,6 +79,11 @@ adapter result, not a promise for every successful loadout/string composition.
 The exact same emitted candidate passed 68 Mono semantic controls. Mono's
 positive allocation control still returned zero, so its allocation meter remains
 unavailable. No new live/game/FPS result is implied. The earlier `ad5c5cff` SDK
-port predates this readiness change; the changed committed sources require their
-own project qualification after admission. No SDK, baseline or Mono proof is
-silently relabeled or replaced.
+port predates this readiness change. The exact `db0cd45c` committed-source SDK
+port passed all 70 .NET controls through the original owner/checks projects and
+source links, with captured Csc inputs and both build binlogs. Five offline
+commands exited zero in 46.635 seconds. Its causal Ready-only loop polled the
+getter 100,000 times with zero measured bytes; all three measured Resolve paths
+also measured zero and the positive control remained 155,648 bytes. Baseline and
+Mono were not replayed. Each proof remains separately identified; production
+release, native behavior and author acceptance are still separate gates.
