@@ -66,6 +66,7 @@ namespace ByzantineSelfTest
         private ScenarioS1 _s1;
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
         private bool _graphicsWitnessReported;
+        private bool _graphicsMenuSnapshotReported;
 
         private readonly float _hardDeadlineSeconds;   // -byz-deadline (runner: its timeout minus 90 s), default 400
 
@@ -189,8 +190,13 @@ namespace ByzantineSelfTest
             try
             {
                 float now = Time.realtimeSinceStartup;
-                if (now > _hardDeadline) { Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
-                if (_stage != Stage.Scenario && now > _deadline) { Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
+                if (Decision.GraphicsStartup && !_graphicsMenuSnapshotReported && Capture.MenuLinked)
+                {
+                    _graphicsMenuSnapshotReported = true;
+                    ReportGraphicsMenuSnapshot("first-menu-link");
+                }
+                if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
+                if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
                 if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2.Tick(now)) Finish(); return; }
                 if (_stage == Stage.GraphicsStartup) { TickGraphicsStartup(); return; }
                 if (now < _next) return;
@@ -265,10 +271,29 @@ namespace ByzantineSelfTest
         // ------------------------------------------------------------------ S0 census
         private bool GraphicsMenuReady()
         {
+            return ReadGraphicsMenuSnapshot().Ready;
+        }
+
+        private GraphicsMenuSnapshot ReadGraphicsMenuSnapshot()
+        {
             var vm = global::CrusaderDE.MainViewModel.Instance;
-            return Capture.MenuLinked && vm != null && global::CrusaderDE.MainViewModel.viewModelLoaded &&
-                vm.HUDmain != null && vm.IngameUI != null && global::Director.instance != null &&
-                !vm.IsMapEditorMode && !global::Director.instance.SimRunning;
+            var director = global::Director.instance;
+            return new GraphicsMenuSnapshot(Capture.MenuLinked, vm != null, global::CrusaderDE.MainViewModel.viewModelLoaded,
+                vm?.HUDmain != null, vm?.IngameUI != null, director != null,
+                global::EditorDirector.instance != null, global::GameMap.instance != null,
+                vm?.IsMapEditorMode, director?.SimRunning);
+        }
+
+        private void ReportGraphicsMenuSnapshot(string reason)
+        {
+            var state = ReadGraphicsMenuSnapshot();
+            Ev.Json("type", "graphics-menu-readiness", "reason", reason, "ready", state.Ready,
+                "menu_linked", state.MenuLinked, "view_model_present", state.ViewModelPresent,
+                "view_model_loaded", state.ViewModelLoaded, "hud_present", state.HudPresent,
+                "ingame_ui_present", state.IngameUiPresent, "director_present", state.DirectorPresent,
+                "editor_director_present", state.EditorDirectorPresent, "game_map_present", state.GameMapPresent,
+                "is_map_editor_mode", state.IsMapEditorMode, "simulation_running", state.SimulationRunning,
+                "frame", SelfTestDriver.FrameNumber, "stage", _stage.ToString());
         }
 
         private void TickGraphicsStartup()

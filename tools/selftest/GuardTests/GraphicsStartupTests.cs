@@ -12,6 +12,7 @@ namespace ByzantineSelfTest.GuardTests
         internal static (int Passed, int Failed) Run()
         {
             passed = failed = 0;
+            MenuReadiness();
             ExactWitness();
             Progress();
             DirectPresent();
@@ -27,6 +28,24 @@ namespace ByzantineSelfTest.GuardTests
         {
             if (ok) passed++; else failed++;
             Console.WriteLine($"{(ok ? "PASS" : "FAIL")} GRAPHICS {name}");
+        }
+
+        private static void MenuReadiness()
+        {
+            // The installed MainViewModel initializes this public field true before any map exists.
+            var frontendDefault = new GraphicsMenuSnapshot(true, true, true, true, true, true, true, true, true, false);
+            var nonEditor = new GraphicsMenuSnapshot(true, true, true, true, true, true, true, true, false, false);
+            T("frontend default editor flag true does not block ready menu", frontendDefault.Ready && frontendDefault.IsMapEditorMode == true);
+            T("editor flag is diagnostic only for both values", nonEditor.Ready == frontendDefault.Ready);
+            for (int missing = 0; missing < 8; missing++)
+            {
+                var flags = new[] { true, true, true, true, true, true, true, true };
+                flags[missing] = false;
+                var state = new GraphicsMenuSnapshot(flags[0], flags[1], flags[2], flags[3], flags[4], flags[5], flags[6], flags[7], true, false);
+                T("missing menu prerequisite remains false " + missing, !state.Ready);
+            }
+            T("running simulation refuses menu readiness", !new GraphicsMenuSnapshot(true, true, true, true, true, true, true, true, true, true).Ready);
+            T("unknown simulation refuses menu readiness", !new GraphicsMenuSnapshot(true, true, true, true, true, true, true, true, null, null).Ready);
         }
 
         private static GraphicsStartupProgress Marked()

@@ -2,6 +2,28 @@ using System;
 
 namespace ByzantineSelfTest
 {
+    // MainViewModel.IsMapEditorMode starts true even in the front end. It is diagnostic state,
+    // not a menu-visibility predicate. Keep each prerequisite visible in bounded run snapshots.
+    internal readonly struct GraphicsMenuSnapshot
+    {
+        internal readonly bool MenuLinked, ViewModelPresent, ViewModelLoaded, HudPresent, IngameUiPresent;
+        internal readonly bool DirectorPresent, EditorDirectorPresent, GameMapPresent;
+        internal readonly bool? IsMapEditorMode, SimulationRunning;
+
+        internal GraphicsMenuSnapshot(bool menuLinked, bool viewModelPresent, bool viewModelLoaded,
+            bool hudPresent, bool ingameUiPresent, bool directorPresent, bool editorDirectorPresent,
+            bool gameMapPresent, bool? isMapEditorMode, bool? simulationRunning)
+        {
+            MenuLinked = menuLinked; ViewModelPresent = viewModelPresent; ViewModelLoaded = viewModelLoaded;
+            HudPresent = hudPresent; IngameUiPresent = ingameUiPresent; DirectorPresent = directorPresent;
+            EditorDirectorPresent = editorDirectorPresent; GameMapPresent = gameMapPresent;
+            IsMapEditorMode = isMapEditorMode; SimulationRunning = simulationRunning;
+        }
+
+        internal bool Ready => MenuLinked && ViewModelPresent && ViewModelLoaded && HudPresent &&
+            IngameUiPresent && DirectorPresent && EditorDirectorPresent && GameMapPresent && SimulationRunning == false;
+    }
+
     internal enum GraphicsStartupStatus { Waiting, Passed, Failed }
 
     /// <summary>
