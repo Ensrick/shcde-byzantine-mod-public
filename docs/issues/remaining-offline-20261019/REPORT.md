@@ -21,7 +21,7 @@ preserve the author's later can-dig instruction in
 | V-03 | Reconcile the current clip catalog with both idle routes before changing cadence; source scheduling does not create approved clips. |
 | V-04 | Current requirement is native digging/filling and command-speech QA; preserve ordinary Skirmishers. |
 | S-02 | Current action/voice routes exist. Select one current failing surface; projectile drawing is separate from body-slot animation. |
-| C-03 | Current weapon selector deliberately shares death art. Audit approved lance-death export and complete slots before adding a private selector. |
+| C-03 | [Finite catalog/source audit](../cataphract-lance-death-20261019/REPORT.md) confirms R94 shown lance falls are approved, but the nine installed catalogs have no separate bank. R115 current torso weights/rest binding prevent a direct fit transfer. Complete fitting and matching exports precede selector wiring and native/author QA. |
 | F-01, F-02, F-04, F-05, F-06 | Preserve later planner/contact evidence and historical failures separately. Reuse current production entry controls; actual art, aim, movement and combat verdicts remain open. |
 | L-03 | [Paid AI source audit](../ai-paid-recruitment-20261019/REPORT.md): reconcile owner production-source/SDK provenance, then extend the existing transaction with explicit owner, current quote, idempotent order and exact-provider acknowledgement/outcome. The reviewed source APIs do not supply that contract; native recovery, genuine castles/AIV and native AI acceptance remain separate. |
 | P-01, P-04, P-05, P-07, P-09 | Current exact profiles and damage fallbacks exist. Reconcile source/receipts; preserve separate costs, missing mechanics and author duel/travel gates. Custom combat SFX stay quarantined. |
