@@ -60,3 +60,21 @@ selected stack, obtain approval for this exact release and use the locked
 updater with its complete dependent bundle and rollback. Do not install SE
 first and leave incompatible dependents behind. No game launch is authorized
 by this preparation.
+## Candidate-target staging correction
+
+The maintained MountedHybrid stage now obtains AbiCheck's actual default target
+list and substitutes exactly the owned MountedHybrid preimage. The old command
+used --env, which changes bindings while leaving the old DLL as a scan target.
+An actual committed623 short-path run passed135 coexistence,132 plain and22
+synthetic checks, then correctly failed that old whole gate on .4. Its earlier
+Win32206 native-loader path-length failure is preserved separately.
+
+Sixteen maintained policy tests pass. The actual proposed ABI entry passes all
+32 targets with only .4 replaced by .5 and the other31 paths/hashes unchanged;
+the unchanged-default RED report is retained. Independent source review is
+5293ee3cdd6003f7583c8a016f627b69e771cd8f7f2b420f43028d213a8bc406.
+This is source admission, not a completed committed stage. The stage now retains
+production/checks MSBuild binlogs and builds checks once before its three modes.
+The final committed short-path run and actual compiler-input readback remain
+required, followed by the combined DDS/dependency gates and exact-release
+approval. No source/ABI rule, installed plugin or game session was changed.
