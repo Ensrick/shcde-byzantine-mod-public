@@ -225,3 +225,57 @@ Depot/hold/return/AI/visible-kit behavior remain separate gates. No production
 source/runtime admission, private SDK installation, ammunition activation,
 release or author acceptance follows. All listed issues remain open.
 
+## Actual managed typed delivery: separate qualification
+
+A subsequent private host loaded genuine producer DLL `3392f695`, installed
+R3 `8d77d5e9` and the complete production Ordnance library `b0105187`. It directly
+called the producer's managed notification methods and registered the real
+compiled `ProjectileInvocationSubscription`; no copied producer API or bridge
+implementation was used. It passed **68 assertions in 10 groups, recording 28
+callbacks**. Those counts are separate from the earlier 238 selected-consumer
+assertions.
+
+Callbacks preserve signed player/source boundaries, the projectile type,
+long IDs/results, generation and completion flags. Two registrations each
+received one copy of every applicable notification. Nested publication inside
+subscriber B produced outer Start, inner Start, inner Complete, outer Complete
+for both registrations. A partial attempt emitted only completion; reset rejected
+a stale start and marked completion invalidated. Disposal silenced both
+subscriptions, and re-registration delivered once to the new subscriber. No
+callback or escaping-notification error was recorded.
+
+Lifecycle flags, outcomes and results were **supplied by the host**. This proves
+delivery and copying, not native `Original` execution or correct flags from the
+detour wrapper. The plugin and `OrdnanceRuntime` constructor, actual runtime
+callback, ledger and supply actions were not entered. The producer retained its
+ordinary private identity 1.0.0.0; R3 was 1.3.1.0 and the consumer 0.1.0.0. This
+does not qualify an official SDK release or full plugin dependency activation.
+
+Root ran one BCL-only host build and one execution, both raw 0. Capture contains
+one manual and two generated sources, 164 framework references and 10 ancillary
+inputs. Nine ancillary hashes came from capture; the remaining SDK global
+configuration was separately initially held. The compiler `/out` DLL matches
+the invoked bin DLL (`aa20f464b2b687dc624720dbed92f7c707f779da07ff07fa76c605147d63ce1e`,
+49,664 bytes). No production library was rebuilt. The declared 230 inputs plus
+five dispatch/control files retained their recorded bookends. All 237 outer and
+188 inner typed handle closes returned integer 1 in separate lease domains. The
+outer Job reached active 0, cleanup was empty and strict census passed. The
+contained result closed in 5.6761 seconds; this is not game performance or a
+whole-SDK/OS closure claim.
+
+HP2 remains failed: its duplicate `System.Private.CoreLib` TPA-path key stopped
+before any target module loaded (`targetModules=[]`, no events). HP3 added only
+73 host-source bytes to normalize and deduplicate identical runtime paths; strict
+identity/path and unmanaged-load guards, project flags and runner code remained.
+This successful result does not relabel HP2 as a passing delivery run.
+
+Actual EXECUTION is `7ee049ed2d43bf9ec1fe55a9860b456782f8701fa9cc4eae9b8d2932568d0930`; HOST_RESULT is `8c8b20821f8a7a0c1c87fab414c40d1c8e82f4a9a75eb9c48836e210dc991583` and the separate DATA
+readback is `e440f14347c9f381552f7c3a002af6184b8b0fff643bcca57a5f64fd4641e428`. These original private records remain preserved; this
+is a portable summary.
+
+This advances real managed subscription delivery only. Native wrapper mutation,
+skip, exceptions/restoration, projectile identity/order/coexistence, full Runtime
+and ledger integration, Depot arrival/payment, hold/return/save/load/AI and
+visible kits remain open. No native supply correctness, activation, installation,
+production source admission, release or author acceptance follows. All listed
+issues remain open.
