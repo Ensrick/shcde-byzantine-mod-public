@@ -58,3 +58,27 @@ that binding must be checked explicitly before any future admission. Installed
 SE 2.14.2 is the audit target. Official 2.14.3 has since released and requires
 separate dependency qualification before promotion. Nothing here authorizes
 changing live metadata, dependencies, configurations or network support.
+## Current C1 packaging decision, 2026-10-19
+
+The current C1 emitted versions are Preview0.1.15, Units0.1.74,
+Icon Bearer0.1.11 and Border Actions0.1.4. The earlier three-template numbers
+and nine-overlay controls above remain historical. Exactly four registered
+owners change in C1; Heraldry remains a library. The old overlay versions
+must not be reused for these new DLL identities.
+
+The four release projections update only the Version span in the exact
+installed metadata and preserve every other property and omission. Border's
+missing Manifest parses as0 in the actual registration controls; explicit1
+differs and is rejected by the official .semod path. The collocated Border
+template now preserves that omission. Its info.json is packaging-only,
+outside the qualified200 recipe sources,209 compiler-source hashes,
+212-file compiler export and361 selected dependencies. No DLL rebuild or
+retargeted compiler/context receipt is implied.
+
+Four exact DLL/GUID/version pairs, installed metadata preimages and inverse
+version-span projections are retained in
+_work/bc7-dds-20261012/owning5-fullyheld-c1-1/four-owner-metadata-semantics-1/:
+READBACK dbad0aad and FOUR_BINDING_STAGE_PROPOSAL fb47edd0. Fresh projected
+metadata registration and legacy-hash execution are not claimed. A private
+stage must bind those exact artifacts explicitly; the coordinated dependency
+bundle, SE3 approval, native/multiplayer and author gates remain open.
