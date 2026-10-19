@@ -74,7 +74,8 @@ namespace ByzantineBorderRiderActions
      if(renderer==null || !bridge.Bound(renderer,out int id,out int global,out Chimp chimp) || id!=b.Id || global!=b.Global)
      {if(renderer!=null && ReferenceEquals(renderer.sprite,b.Sprite))Restore(renderer,b);bound.Remove(renderer);continue;}
      int file=ReferenceEquals(renderer,chimp.sprRenderer)?chimp.file1:chimp.file2;
-     if(file!=199 && file!=194){bound.Remove(renderer);continue;}
+     if(file!=199 && file!=194)
+     {if(ReferenceEquals(renderer.sprite,b.Sprite))Restore(renderer,b);bound.Remove(renderer);continue;}
      // Never replay an obsolete request after pooling or a third-party repaint.
      if(!ReferenceEquals(renderer.sprite,b.Sprite))continue;
      int image=file==199?chimp.image1:chimp.image2,colour=file==199?chimp.colour1:chimp.colour2;
