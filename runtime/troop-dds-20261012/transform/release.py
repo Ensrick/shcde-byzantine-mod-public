@@ -70,6 +70,62 @@ def offline_build(args, project, work, properties, log, out):
             raise RuntimeError('Actual bounded Csc source/argument capture is required')
 
 
+
+def trusted_preview_registrations(contract):
+    """Validate immutable Preview transport identities; never inspect payload files."""
+    import re
+    if contract.get('schema') != 'troop_dds_conversion/1' or contract.get('complete') is not True:
+        raise ValueError('Complete accepted DDS contract required for Preview identities')
+    prefix='BepInEx/plugins/ByzantinePreview/'
+    rows=[];seen=set();pairs={}
+    for page in contract.get('files',[]):
+        target=page.get('target','')
+        if not target.startswith(prefix):continue
+        relative=target[len(prefix):]
+        if (not relative.startswith('units/') or '\\' in relative or ':' in relative or
+                any(part in ('','.','..') for part in relative.split('/')) or
+                not re.fullmatch(r'page[0-9]+(?:_m)?[.]dds',relative.rsplit('/',1)[-1])):
+            raise ValueError('Noncanonical Preview identity path')
+        key=relative.casefold()
+        if key in seen:raise ValueError('Duplicate Preview identity path')
+        seen.add(key)
+        role='mask' if relative.endswith('_m.dds') else 'colour'
+        digest=page.get('newSHA256','');width=page.get('width');height=page.get('height')
+        if (page.get('role')!=role or not re.fullmatch('[0-9a-fA-F]{64}',digest) or
+                type(width) is not int or type(height) is not int or not 0<width<=16384 or not 0<height<=16384):
+            raise ValueError('Invalid Preview identity role/hash/dimensions')
+        dds=page.get('dds',{})
+        if dds.get('width')!=width or dds.get('height')!=height or dds.get('mipLevels')!=1:
+            raise ValueError('Preview DDS identity/header dimensions disagree')
+        rows.append((relative,role,digest.lower(),width,height))
+        partner=relative.replace('_m.dds','.dds')
+        pairs.setdefault(partner,{})[role]=(width,height)
+    if len(rows)!=324 or len(pairs)!=162 or any(set(pair)!= {'colour','mask'} or pair['colour']!=pair['mask'] for pair in pairs.values()):
+        raise ValueError('Exactly324 complete frozen Preview colour/mask identities required')
+    return sorted(rows)
+
+def generate_preview_trusted_index(contract,path,*,code_only=False):
+    if code_only:
+        if contract.get('schema')!='troop_dds_prepare_contract/1' or contract.get('deployable') is not False:
+            raise ValueError('Nondeployable prepare/check contract required for Preview preparation stub')
+        rows=[]
+        source=('// Nondeployable prepare/check stub. No transport identities; never usable at runtime.\n'
+            'using System;\n'
+            'namespace ByzantineTroopDds { internal static class TrustedPageIndexData {\n'
+            ' internal static string OwnerRoot() { throw new InvalidOperationException("Nondeployable Preview preparation data cannot load assets."); }\n'
+            ' internal static string[] Rows() { throw new InvalidOperationException("Nondeployable Preview preparation data cannot load assets."); }\n'
+            '} }\n')
+    else:
+        rows=trusted_preview_registrations(contract)
+        literals=',\n'.join('                '+json.dumps('\t'.join(map(str,row))) for row in rows)
+        source=('// Generated only from the exact recipe-bound accepted DDS contract. No payload reads.\n'
+            'using System; using System.IO; using System.Reflection;\n'
+            'namespace ByzantineTroopDds { internal static class TrustedPageIndexData {\n'
+            ' internal static string OwnerRoot() { return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location); }\n'
+            ' internal static string[] Rows() { return new string[] {\n'+literals+'\n }; }\n} }\n')
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(source,encoding='utf-8')
+    return rows
+
 def source_hashes():
     return {p: sha(REPO / p) for p in sorted(release_guard.loader_source_paths())}
 
@@ -227,6 +283,7 @@ def main():
         recipepath=out/(provider+'.recipe.json');write(recipepath,recipe)
         public=work/'public-ref'/before.name
         run([args.dotnet_host,tool,'ref',stack,before,public,recipepath],work/'public-ref.log',cwd=out)
+        if provider=='ByzantinePreview':generate_preview_trusted_index(contract,work/'helper/TrustedPageIndexData.g.cs',code_only=args.mode in ('prepare','check'))
         offline_build(args,HERE/'Templates.csproj',work/'helper',[f'-p:HelperWork={work}/helper',f'-p:StackPath={stack}',f'-p:ManagedPath={managed}',f'-p:PublicReference={public}',f'-p:Provider={provider}'],work/'helper-build.log',out)
         helper=work/'helper/bin/ByzantineTroopDds.Helpers.dll';recipe['helperSHA256']=sha(helper)
         # Template signatures are deterministic source contracts, not inferred runtime behavior.

@@ -65,21 +65,23 @@ internal static class FixtureHost
                 reference.Scope = host;
             }
             if(artEvidenceMode && diagnosticHelperPresent) ArtEvidenceIntegration.AddNondeployableClock(module);
+            BindConstructedTrustedPageData(module,output);
             module.Write(fixturePath);
         }
         using(var copied=ModuleDefinition.ReadModule(fixturePath,new ReaderParameters { InMemory=true }))
         {
             Dictionary<string,string> copiedBodies=ArtEvidenceIntegration.BodyInventory(copied);
             foreach(var pair in originalBodies)
-                if(!copiedBodies.TryGetValue(pair.Key,out string shape)||shape!=pair.Value)throw new InvalidDataException("Fixture changed original method body: "+pair.Key);
+                if(!copiedBodies.TryGetValue(pair.Key,out string shape)||shape!=pair.Value&&!TrustedDataBody(pair.Key))throw new InvalidDataException("Fixture changed original method body: "+pair.Key);
             int expectedAdded=artEvidenceMode&&diagnosticHelperPresent?4:0;
             if(copiedBodies.Count!=originalBodies.Count+expectedAdded)throw new InvalidDataException("Undeclared fixture method body addition.");
-            File.WriteAllText(Path.Combine(output,"fixture-body-preservation.json"),JsonSerializer.Serialize(new { schema="troop_dds_fixture_original_body_preservation/1",passed=true,originalMethods=originalBodies.Count,addedNondeployableClockMethods=expectedAdded,originalBodyHashes=originalBodies },new JsonSerializerOptions {WriteIndented=true})+"\n");
+            File.WriteAllText(Path.Combine(output,"fixture-body-preservation.json"),JsonSerializer.Serialize(new { schema="troop_dds_fixture_original_body_preservation/1",passed=true,originalMethods=originalBodies.Count,addedNondeployableClockMethods=expectedAdded,originalBodyHashes=originalBodies,constructedTrustedDataBoundaryMethods=originalBodies.Keys.Where(TrustedDataBody).ToArray(),trustedIndexLogicBodiesPreserved=true },new JsonSerializerOptions {WriteIndented=true})+"\n");
         }
 
         var context = new FixtureContext(dependencies);
         try
         {
+            AuditProductionTrustedIndex(input,dependencies,Check);
             Assembly assembly = context.LoadFromAssemblyPath(fixturePath);
             if(artEvidenceMode && diagnosticHelperPresent) diagnostics=ArtEvidenceIntegration.Start(assembly,provider,output,Check,guardUnaccountedRed);
             if(provider!="ByzantineUnits"&&provider!="ByzantinePreview")
@@ -92,7 +94,7 @@ internal static class FixtureHost
             Type loader = assembly.GetType(ns + (provider == "ByzantineUnits" ? ".UnitArtLoader" : ".PreviewArtLoader"), true);
             Type frameType = assembly.GetType(ns + ".FrameArt", true);
             Type helper = assembly.GetType("ByzantineStartupArt.DeferredArt");
-            string atlasPath = Path.Combine(output, "atlas");
+            string atlasPath = Path.Combine(output, "units", "atlas");
             WriteAtlas(atlasPath);
             UnityEngine.FixtureUnity.Reset();
             object art = Load(assembly, loader, atlasPath, provider);
@@ -342,6 +344,73 @@ internal static class FixtureHost
     private static Exception Unwrap(Exception error) { while (error is TargetInvocationException && error.InnerException != null) error = error.InnerException; return error; }
     private static bool Rejects(Action action, Type expected) { try { action(); return false; } catch (Exception error) { return expected.IsAssignableFrom(Unwrap(error).GetType()); } }
     private static string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+    // Only the generated data factory is constructed for tiny fixture bytes.
+    // The actual immutable index, ReadPage, ReadVerified and lifecycle bodies stay unchanged.
+    private static bool TrustedDataBody(string name) => name is
+        "System.String ByzantineTroopDds.TrustedPageIndexData::OwnerRoot()" or
+        "System.String[] ByzantineTroopDds.TrustedPageIndexData::Rows()";
+    private static void BindConstructedTrustedPageData(ModuleDefinition module,string output)
+    {
+        var data=module.Types.SingleOrDefault(t=>t.FullName=="ByzantineTroopDds.TrustedPageIndexData");
+        if(data==null)return;
+        var owner=data.Methods.Single(m=>m.Name=="OwnerRoot");
+        owner.Body=new Mono.Cecil.Cil.MethodBody(owner);
+        var il=owner.Body.GetILProcessor();il.Emit(Mono.Cecil.Cil.OpCodes.Ldstr,output);il.Emit(Mono.Cecil.Cil.OpCodes.Ret);
+        var rows=new List<string>();
+        foreach(string folder in new[]{"atlas","diagnostic-deferred"})for(int page=0;page<2;page++)foreach(bool mask in new[]{false,true})
+        {
+            string path="units/"+folder+"/page"+page+(mask?"_m":"")+".dds";
+            string hash=HashBytes(Dds(16,16,(byte)(page+(mask?8:1)),mask));
+            rows.Add(path+"\t"+(mask?"mask":"colour")+"\t"+hash+"\t16\t16");
+        }
+        var factory=data.Methods.Single(m=>m.Name=="Rows");factory.Body=new Mono.Cecil.Cil.MethodBody(factory);il=factory.Body.GetILProcessor();
+        il.Emit(Mono.Cecil.Cil.OpCodes.Ldc_I4,rows.Count);il.Emit(Mono.Cecil.Cil.OpCodes.Newarr,module.TypeSystem.String);
+        for(int i=0;i<rows.Count;i++){il.Emit(Mono.Cecil.Cil.OpCodes.Dup);il.Emit(Mono.Cecil.Cil.OpCodes.Ldc_I4,i);il.Emit(Mono.Cecil.Cil.OpCodes.Ldstr,rows[i]);il.Emit(Mono.Cecil.Cil.OpCodes.Stelem_Ref);}
+        il.Emit(Mono.Cecil.Cil.OpCodes.Ret);
+    }
+    private static void AuditProductionTrustedIndex(string input,string dependencies,Action<bool,string> check)
+    {
+        using(var module=ModuleDefinition.ReadModule(input))if(!module.Types.Any(t=>t.FullName=="ByzantineTroopDds.TrustedPageIndex"))return;
+        string contractPath=Environment.GetEnvironmentVariable("PREVIEW_TRUSTED_PAGE_CONTRACT")??throw new InvalidDataException("Exact trusted page contract required by fixture.");
+        check(Hash(contractPath).Equals("a9faac75f7bcd9c5c90c58708043ad4ef9d25e016e3e6e84b14db661dd323a57",StringComparison.OrdinalIgnoreCase),"perf01/preview_real_frozen_contract_pin");
+        var context=new FixtureContext(dependencies);
+        try
+        {
+            var assembly=context.LoadFromAssemblyPath(Path.GetFullPath(input));
+            var type=assembly.GetType("ByzantineTroopDds.TrustedPageIndex",true);
+            var data=assembly.GetType("ByzantineTroopDds.TrustedPageIndexData",true);
+            var resolve=type.GetMethod("Resolve",Members);var dimensions=type.GetMethod("Dimensions",Members);
+            string root=Path.GetDirectoryName(Path.GetFullPath(input));
+            string[] actualRows=(string[])data.GetMethod("Rows",Members).Invoke(null,null);
+            using var contract=JsonDocument.Parse(File.ReadAllBytes(contractPath));int count=0;
+            foreach(var row in contract.RootElement.GetProperty("files").EnumerateArray())
+            {
+                const string prefix="BepInEx/plugins/ByzantinePreview/";string target=row.GetProperty("target").GetString();if(!target.StartsWith(prefix,StringComparison.Ordinal))continue;
+                string relative=target[prefix.Length..];var page=resolve.Invoke(null,new object[]{Path.Combine(root,relative.Replace('/',Path.DirectorySeparatorChar))});
+                var shape=page.GetType();object Field(string name)=>shape.GetField(name,Members).GetValue(page);
+                if((string)Field("RelativePath")!=relative||(string)Field("Role")!=row.GetProperty("role").GetString()||
+                    !((string)Field("Hash")).Equals(row.GetProperty("newSHA256").GetString(),StringComparison.OrdinalIgnoreCase)||
+                    (int)Field("Width")!=row.GetProperty("width").GetInt32()||(int)Field("Height")!=row.GetProperty("height").GetInt32())
+                    throw new Exception("Actual production trusted identity differs: "+relative);
+                check(shape.GetFields(Members).All(f=>f.IsInitOnly),"perf01/preview_immutable_identity_"+count);count++;
+            }
+            check(count==324&&actualRows.Length==324,"perf01/preview_all324_actual_generated_identities_join_frozen_contract_without_payload_reads");
+            var ctor=type.GetConstructor(Members,null,new[]{typeof(string),typeof(string[])},null);
+            string valid="units/Fixture/page0.dds\tcolour\t"+new string('a',64)+"\t16\t16";
+            foreach(var fault in new Dictionary<string,string[]>{
+                ["duplicate"]=new[]{valid,valid},["case_duplicate"]=new[]{valid,valid.Replace("Fixture","fixture")},
+                ["wrong_role"]=new[]{valid.Replace("\tcolour\t","\tmask\t")},["invalid_hash"]=new[]{valid.Replace(new string('a',64),new string('g',64))},
+                ["zero_dimension"]=new[]{valid.Replace("\t16\t16","\t0\t16")},["traversal"]=new[]{valid.Replace("units/Fixture/","units/../")},
+                ["absolute"]=new[]{valid.Replace("units/Fixture/","C:/units/Fixture/")},["missing_rows"]=Array.Empty<string>()})
+                check(Rejects(()=>ctor.Invoke(new object[]{root,fault.Value}),typeof(InvalidDataException)),"perf01/preview_trusted_index_refuses_"+fault.Key);
+            check(Rejects(()=>resolve.Invoke(null,new object[]{Path.Combine(root,"units/unknown/page0.dds")}),typeof(InvalidDataException)),"perf01/preview_unknown_identity_never_relearns_current_bytes");
+            check(Rejects(()=>resolve.Invoke(null,new object[]{Path.GetFullPath(Path.Combine(root,"../units/Fixture/page0.dds"))}),typeof(InvalidDataException)),"perf01/preview_outside_owner_path_refused");
+            object known=resolve.Invoke(null,new object[]{Path.Combine(root,actualRows[0].Split('\t')[0].Replace('/',Path.DirectorySeparatorChar))});
+            check(Rejects(()=>dimensions.Invoke(null,new object[]{known,1,1}),typeof(InvalidDataException)),"perf01/preview_frozen_dimensions_refuse_header_substitution");
+        }
+        finally{context.Unload();}
+    }
+
     internal static void WriteAtlas(string directory)
     {
         Directory.CreateDirectory(directory);

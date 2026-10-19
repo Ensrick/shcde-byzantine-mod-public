@@ -68,10 +68,21 @@ namespace ByzantineTroopDdsTemplates
         }
         public static void ReadPage(string path,out int width,out int height,out string hash,out long length)
         {
-            var size=DdsHeader.Size(ArtScopeGuard.ReadPrefix(path),path);
-            width=size.Item1;height=size.Item2;
-            using(var stream=File.OpenRead(path))
-            {length=stream.Length;hash=ArtScopeGuard.HashStream(stream,path,length);}
+            TrustedPageIndex.PageIdentity page=TrustedPageIndex.Resolve(path);
+            ArtOperation operation=ArtScopeGuard.Begin("header-read",path);
+            try
+            {
+                using(var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))
+                {
+                    byte[] prefix=DdsHeader.ReadPrefix(stream);
+                    DdsInfo info=DdsHeader.Validate(prefix,stream.Length,path);
+                    TrustedPageIndex.Dimensions(page,info.Width,info.Height);
+                    width=info.Width;height=info.Height;length=stream.Length;hash=page.Hash;
+                    ArtScopeGuard.Complete(operation,prefix.LongLength,0);
+                }
+            }
+            catch(Exception error){ArtScopeGuard.Fail(operation,error);throw;}
+            finally{ArtScopeGuard.Dispose(operation);}
         }
         public static void DeferredReadyNotice(DeferredArt.Page page,long elapsed)
         {

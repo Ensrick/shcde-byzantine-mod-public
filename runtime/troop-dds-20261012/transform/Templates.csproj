@@ -9,6 +9,8 @@
   <ItemGroup>
     <Compile Include="../loader/DdsHeader.cs"/><Compile Include="../loader/DdsTexture.cs"/><Compile Include="../loader/ArtEvidence.cs"/><Compile Include="../loader/ArtTimeCapability.cs"/><Compile Include="../../startup-hash-20261012/FastHash.cs"/>
     <Compile Include="Templates/$(Provider).cs"/>
+    <Compile Include="../loader/TrustedPageIndex.cs" Condition="'$(Provider)' == 'ByzantinePreview'"/>
+    <Compile Include="$(HelperWork)/TrustedPageIndexData.g.cs" Condition="'$(Provider)' == 'ByzantinePreview'"/>
     <Reference Include="$(Provider)"><HintPath>$(PublicReference)</HintPath><Private>false</Private><Aliases>provider</Aliases></Reference>
     <Reference Include="SHCDESE"><HintPath>$(StackPath)/BepInEx/plugins/000shcdese/SHCDESE.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>$(StackPath)/BepInEx/core/BepInEx.dll</HintPath><Private>false</Private></Reference>

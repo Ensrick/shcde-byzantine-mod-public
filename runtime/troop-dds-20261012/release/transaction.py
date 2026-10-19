@@ -1397,7 +1397,7 @@ def loader_source_paths(kind='il-transform', recipe=None):
                   'release.py', 'asset_gate.py', 'header_controls.py')}
         paths |= {REL + '/transform/Templates/' + name + '.cs' for name in SOURCE_BUILD_PROVIDERS}
         paths |= {REL + '/loader/' + name for name in
-                  ('DdsHeader.cs', 'DdsTexture.cs', 'ArtEvidence.cs', 'ArtTimeCapability.cs', 'Helpers.csproj')}
+                  ('DdsHeader.cs', 'DdsTexture.cs', 'TrustedPageIndex.cs', 'ArtEvidence.cs', 'ArtTimeCapability.cs', 'Helpers.csproj')}
         paths.add('runtime/startup-hash-20261012/FastHash.cs')
         paths.add(REL + '/release/transaction.py')
     elif kind == 'owning-source':

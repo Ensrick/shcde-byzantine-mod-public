@@ -371,7 +371,7 @@ internal sealed class ArtEvidenceIntegration
     private void Deferred(Action<bool,string> check)
     {
         Type loader=assembly.GetType(provider+(provider=="ByzantineUnits"?".UnitArtLoader":".PreviewArtLoader"),true),helper=assembly.GetType("ByzantineStartupArt.DeferredArt",true),frameType=assembly.GetType(provider+".FrameArt",true);
-        string root=Path.Combine(output,"diagnostic-deferred");FixtureHost.WriteAtlas(root);
+        string root=Path.Combine(output,"units","diagnostic-deferred");FixtureHost.WriteAtlas(root);
         object New()=>FixtureHost.Load(assembly,loader,root,provider);
         object First(object art)=>((Array)FixtureHost.Get(art,"Normal")).GetValue(0);
         void Release(object art)=>FixtureHost.Release(assembly,art,helper,frameType,provider);
@@ -382,29 +382,29 @@ internal sealed class ArtEvidenceIntegration
             return new[]{"FileReads","FileBytes","HashAttempts"}.ToDictionary(name=>name,
                 name=>(long)counters.GetType().GetField(name,Members).GetValue(counters));
         }
-        Dictionary<string,long> ddsBeforeMetadata=provider=="ByzantineUnits"?DdsCounters():null;
+        Dictionary<string,long> ddsBeforeMetadata=(provider=="ByzantineUnits"||provider=="ByzantinePreview")?DdsCounters():null;
         Dictionary<string,long> ddsAfterMetadata=null,ddsAfterDemand=null;
         Session(true);FixtureUnity.Reset();object art=New();
         check(FixtureUnity.Snapshot()==new FixtureSnapshot(0,0,0,0,0,0)&&Count("metadata")>0&&Count("realization")==0,
             "art-evidence/metadata_records_precede_first_request_and_allocate_no_art");
-        if(provider=="ByzantineUnits")
+        if(provider=="ByzantineUnits"||provider=="ByzantinePreview")
         {
             ddsAfterMetadata=DdsCounters();
             var hashes=Records().Where(row=>row["stage"]=="hash").ToArray();
             var headers=Records().Where(row=>row["stage"]=="header-read"&&row["result"]=="ok").ToArray();
             long hashBytes=hashes.Sum(row=>long.Parse(row["bytes"],System.Globalization.CultureInfo.InvariantCulture));
-            Console.WriteLine("PERF01 units metadata hash_calls="+hashes.Length+" hash_bytes="+hashBytes+
+            Console.WriteLine("PERF01 "+(provider=="ByzantineUnits"?"units":"preview")+" metadata hash_calls="+hashes.Length+" hash_bytes="+hashBytes+
                 " header_calls="+headers.Length);
-            check(hashes.Length==0&&hashBytes==0,"perf01/units_metadata_reads_zero_full_payload_hashes");
+            check(hashes.Length==0&&hashBytes==0,"perf01/"+(provider=="ByzantineUnits"?"units":"preview")+"_metadata_reads_zero_full_payload_hashes");
             check(headers.Length==4&&headers.All(row=>row["bytes"]=="128"||row["bytes"]=="148"),
-                "perf01/units_metadata_retains_four_bounded_colour_mask_headers");
+                "perf01/"+(provider=="ByzantineUnits"?"units":"preview")+"_metadata_retains_four_bounded_colour_mask_headers");
             check(ddsAfterMetadata.All(pair=>pair.Value==ddsBeforeMetadata[pair.Key]),
-                "perf01/units_metadata_never_calls_ReadVerified");
+                "perf01/"+(provider=="ByzantineUnits"?"units":"preview")+"_metadata_never_calls_ReadVerified");
         }
         object first=First(art);FixtureHost.Get(first,"Sprite");
         check(Count("realization","ready")==1&&FixtureUnity.Snapshot()==new FixtureSnapshot(2,7,1,2,0,10),
             "art-evidence/fresh_actual_page_completion_follows_full_publication");
-        if(provider=="ByzantineUnits")
+        if(provider=="ByzantineUnits"||provider=="ByzantinePreview")
         {
             ddsAfterDemand=DdsCounters();
             long bytes=new FileInfo(Path.Combine(root,"page0.dds")).Length+
@@ -412,7 +412,7 @@ internal sealed class ArtEvidenceIntegration
             check(ddsAfterDemand["FileReads"]-ddsAfterMetadata["FileReads"]==2&&
                   ddsAfterDemand["HashAttempts"]-ddsAfterMetadata["HashAttempts"]==2&&
                   ddsAfterDemand["FileBytes"]-ddsAfterMetadata["FileBytes"]==bytes,
-                  "perf01/units_first_demand_ReadVerified_reads_and_hashes_each_pair_member_once");
+                  "perf01/"+(provider=="ByzantineUnits"?"units":"preview")+"_first_demand_ReadVerified_reads_and_hashes_each_pair_member_once");
         }
         int realizations=Count("realization"),sprites=Count("sprite-create"),records=Records().Length;
         FixtureSnapshot before=FixtureUnity.Snapshot();FixtureHost.Get(first,"Sprite");FixtureHost.Get(first,"ChopMaterials");
@@ -421,10 +421,38 @@ internal sealed class ArtEvidenceIntegration
         FixtureHost.Get(((Array)FixtureHost.Get(art,"Alternate")).GetValue(0),"Sprite");
         check(FixtureUnity.Snapshot().Textures==2&&FixtureUnity.Snapshot().Sprites==2&&Count("sprite-create")>sprites&&Count("realization")==realizations+1,
             "art-evidence/new_frame_on_cached_page_times_actual_sprite_without_reupload");
-        if(provider=="ByzantineUnits")
+        if(provider=="ByzantineUnits"||provider=="ByzantinePreview")
             check(DdsCounters().All(pair=>pair.Value==ddsAfterDemand[pair.Key]),
-                "perf01/units_cached_sibling_never_rereads_or_rehashes_payloads");
+                "perf01/"+(provider=="ByzantineUnits"?"units":"preview")+"_cached_sibling_never_rereads_or_rehashes_payloads");
         Release(art);SaveSection("deferred-publication-cache");
+        if(provider=="ByzantinePreview")
+        {
+            foreach(bool mask in new[]{false,true})
+            {
+                Session(true);FixtureUnity.Reset();FixtureHost.WriteAtlas(root);
+                string path=Path.Combine(root,mask?"page0_m.dds":"page0.dds");
+                byte[] changed=File.ReadAllBytes(path);changed[^1]^=1;File.WriteAllBytes(path,changed);
+                // A forged mutable manifest must never replace the frozen identity.
+                string manifestPath=Path.Combine(root,"manifest.json");
+                var mutable=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(manifestPath)).AsObject();
+                mutable["pages"].AsArray()[0][mask?"maskSha256":"sha256"]=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(changed));
+                File.WriteAllText(manifestPath,mutable.ToJsonString());
+                art=New();first=First(art);
+                check(FixtureUnity.Snapshot().Live==0,"perf01/preview_before_metadata_payload_mutation_is_deferred_"+mask);
+                Exception error=Error(()=>FixtureHost.Get(first,"Sprite"));
+                check(error!=null&&FixtureUnity.Snapshot().Live==0,"perf01/preview_first_demand_refuses_preexisting_payload_mutation_"+mask);
+                check(ReferenceEquals(error,Error(()=>FixtureHost.Get(first,"Sprite"))),"perf01/preview_preexisting_corruption_is_sticky_"+mask);
+                Release(art);FixtureHost.WriteAtlas(root);
+                foreach(string fault in new[]{"header","length"})
+                {
+                    Session(true);FixtureUnity.Reset();changed=File.ReadAllBytes(path);
+                    if(fault=="header")changed[0]^=1;else Array.Resize(ref changed,changed.Length-1);
+                    File.WriteAllBytes(path,changed);
+                    check(Error(()=>New())!=null&&FixtureUnity.Snapshot().Live==0,"perf01/preview_metadata_refuses_"+fault+"_"+mask);
+                    FixtureHost.WriteAtlas(root);
+                }
+            }
+        }
         foreach(string fault in new[]{"keep","capture","material","sprite","read","hash"})
         {
             Session(true);FixtureUnity.Reset();FixtureHost.WriteAtlas(root);art=New();first=First(art);
@@ -440,9 +468,9 @@ internal sealed class ArtEvidenceIntegration
                 "art-evidence/original_exception_and_terminal_no_retry_preserved_"+fault);
             Release(art);SaveSection("deferred-fault-"+fault);
         }
-        if(provider=="ByzantineUnits")
+        if(provider=="ByzantineUnits"||provider=="ByzantinePreview")
         {
-            foreach(string fault in new[]{"same-length-restored-mtime","wrong-manifest-sha"})
+            foreach(string fault in provider=="ByzantineUnits"?new[]{"same-length-restored-mtime","wrong-manifest-sha"}:new[]{"same-length-restored-mtime"})
             {
                 Session(true);FixtureUnity.Reset();FixtureHost.WriteAtlas(root);
                 string colour=Path.Combine(root,"page0.dds");
