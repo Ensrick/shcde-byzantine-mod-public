@@ -1,53 +1,57 @@
-# Roster identity Preview adapter checks
+# Roster identity adapter checks
 
-The executable links the actual `RosterIdentity.cs`. A separate managed owner
-assembly exposes two internal `ReadIdentity(int, out int, out bool)` methods and
-the structurally unknown Units variant through its five-parameter ABI and named
-properties. Owner fields, readiness, records and exceptions are controlled.
-A named `StatProfile` stub only accepts the four labels needed by these cases;
-no native profile values, game pointers or stat/movement callbacks execute.
+The executable links the actual `RosterIdentity.cs`. A separate controlled owner
+assembly exposes internal Preview readers, the structurally unknown Units
+variant, and a private nested variant with private string getters. Owner fields,
+readiness, records, callback order and exceptions are controlled. A named
+`StatProfile` boundary accepts only the four labels needed by these cases; no
+native profile values, game pointers, stats or movement callbacks execute.
 
-Forty-one cases cover both Preview owners, exact and mismatched/nonpositive
-globals, priority, all three owner replacements, restoration/rebind, readiness,
-malformed parameters/out flags, exceptions without fallthrough, reentrancy,
-Units key/loadout fallback and unknown/null variants. Two malformed `long` slot
-signatures reproduce the default binder's old acceptance. The corrected factory
-must explicitly refuse them with `MissingMethodException` before binding a
-closed delegate. `Ready` and the entire unknown-variant Units path stay unchanged.
+The adapter keeps current owner-reference/readiness checks and resolves Preview
+owners first. Its Units reader is closed once over the separate owner's runtime
+reference type. It calls a closed five-parameter delegate and two open getter
+delegates using fresh local outputs. It does not cache identities or replace the
+existing key/loadout composition and profile lookup. Reflection is retained for
+the readiness getter and one-time binding.
 
-The private actual-source .NET pair reproduced two old failures and passed all
-41 candidate cases. At 100,000 warmed calls, allocations were 19,200,832 -> 2,400,000
-bytes for a Hoplite hit; 36,001,664 -> 2,400,000 for a Border hit; 61,603,328 -> 28,000,832
-for a Units miss. These are controlled .NET measurements: reflected readiness
-and Units allocations remain. No Mono, Unity, FPS or live unit-count claim is
-made. The earlier closed-delegate Mono proof is separate; it was not repeated.
-The exact ea8feab7 committed project port passed all 41 controls; see the
-dated [identity report](../../../docs/issues/unit-speed-20261012/REPORT.md).
+The 41 earlier cases remain unchanged. The extended suite has 61 .NET cases,
+including its allocation requirement, or 60 semantic cases on Mono. New controls
+cover seven malformed Units contracts, a private nested output type/private
+getters, exact getter gating/order, target/getter exceptions, Units reentrancy
+and changed records. All four reader outputs must have exact `out` metadata;
+ref-only outputs are deliberately refused before binding. Variants must be
+reference types and their string properties must have readable, nonindexed
+instance getters. These stricter malformed-ABI refusals are intentional.
 
-Use existing offline dependencies and a fresh ignored directory. Build the owner
-and checks independently with private output/obj directories. From repo root:
+The private actual-source pair passed all 61 .NET controls. Its old source failed
+the seven new malformed-ABI refusals and the allocation requirement. At 100,000
+warmed Units misses, allocation changed from 28,000,832 to 2,400,000 bytes. The
+unchanged Preview-hit/readiness residual was also 2,400,000 bytes. Each .NET run's
+positive control allocated 155,648 measured bytes for 1,024 arrays with 128-byte
+payloads. The requirement compares Units-miss allocation with Preview-hit
+allocation plus 16 KiB of noise allowance; it does not subtract a reconstructed
+baseline or promise zero total allocation.
 
-```powershell
-$work = '<fresh-owned-directory>'
-$ownerProject = 'runtime/roster-balance/identity-checks/Owner/RosterIdentityOwner.csproj'
-$project = 'runtime/roster-balance/identity-checks/RosterIdentityChecks.csproj'
-$common = @('-p:ImportDirectoryBuildProps=false', '-p:ImportDirectoryBuildTargets=false',
-  '-p:UseSharedCompilation=false', '-p:BuildInParallel=false', '-p:NuGetAudit=false',
-  '-p:AppendTargetFrameworkToOutputPath=false')
-$owner = @("-p:BaseIntermediateOutputPath=$work/owner/obj/",
-  "-p:MSBuildProjectExtensionsPath=$work/owner/obj/", "-p:OutputPath=$work/owner/bin/")
-dotnet restore $ownerProject --disable-parallel --configfile <existing-offline-config> --packages <existing-package-cache> @common @owner
-dotnet build $ownerProject -c Release --no-restore --disable-build-servers -m:1 -nr:false @common @owner
-$checks = @("-p:BaseIntermediateOutputPath=$work/checks/obj/",
-  "-p:MSBuildProjectExtensionsPath=$work/checks/obj/", "-p:OutputPath=$work/checks/bin/",
-  "-p:ControlledOwnerAssembly=$work/owner/bin/RosterIdentityOwner.dll")
-dotnet restore $project --disable-parallel --configfile <existing-offline-config> --packages <existing-package-cache> @common @checks
-dotnet build $project -c Release --no-restore --disable-build-servers -m:1 -nr:false @common @checks
-dotnet "$work/checks/bin/RosterIdentityChecks.dll" "$work/result.json"
-```
+The exact same emitted candidate passed 60 binding/semantic controls on the
+pinned copied game Mono runtime. Mono returned zero even for the positive
+allocation control, so its allocation meter is unavailable and no Mono saving
+is claimed. This proves controlled cross-assembly delegate binding and adapter
+behavior, including private variants/getters; it does not execute actual native
+tags, Unity callbacks or the game's stats path. The actual exported Units
+assembly's metadata is separately pinned as production ABI authority. No game
+launch, installation, live FPS or author acceptance follows from these checks.
 
-Agent qualification uses the existing contained runner, bounded logs/deadlines,
-source/compiler bookends and actual Csc/binlogs. No new process framework or
-SDK/cache manager is added. Existing full roster checks and their concurrently
-edited Hoplite fixture remain untouched. This is an adapter allocation/ABI
-correction; P-12/PERF-02 remain open for their other requirements and author QA.
+Use existing offline dependencies and fresh private output/obj directories.
+Build `Owner/RosterIdentityOwner.csproj`, then
+`RosterIdentityChecks.csproj` with `ControlledOwnerAssembly` set to that emitted
+owner DLL. The project links the production adapter automatically. Run its
+executable with one JSON result path. `Run()` exposes the same managed suite to
+the existing contained copied-Mono host; it is not a second test implementation.
+
+Agent qualification reuses the existing bounded identity runner and Mono
+embedding helper, with source/compiler/runtime pins, actual command arguments,
+raw results, deadlines and real handle closure. The private paired proof used
+direct Csc against pinned copied BCL references, not an SDK project build;
+SDK-project qualification is a separate port when required. Do not add another
+process framework or download a replacement runtime. P-12/PERF-02 remain open
+for their other requirements and author in-game acceptance.

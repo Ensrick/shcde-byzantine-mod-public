@@ -11,11 +11,14 @@ public static class RosterOwnerFixture
     private static readonly int[] calls = new int[3];
     private static readonly bool[] throwing = new bool[3];
     private static Action hopCallback;
+    private static Action unitsCallback;
     private static bool nested;
+    private static bool unitsNested, trackLabels;
+    private static string labels;
     public static void Reset()
     {
         PreviewFields.Set(0, new PreviewOwner(0)); PreviewFields.Set(1, new PreviewOwner(1)); UnitsFields.Set(new UnitsOwner());
-        ClearCalls(); Array.Clear(throwing, 0, 3); hopCallback = null; nested = false;
+        ClearCalls(); Array.Clear(throwing, 0, 3); hopCallback = unitsCallback = null; nested = unitsNested = trackLabels = false; labels = "";
         ControlledVariant.ThrowKey = ControlledVariant.ThrowLoadout = false;
     }
     public static object Owner(int kind) => kind == 2 ? UnitsFields.Current : PreviewFields.Get(kind);
@@ -31,6 +34,28 @@ public static class RosterOwnerFixture
     public static void Throw(int kind, bool value) { throwing[kind] = value; }
     public static void ThrowVariant(bool key, bool loadout) { ControlledVariant.ThrowKey = key; ControlledVariant.ThrowLoadout = loadout; }
     public static void OnHopRead(Action callback) { hopCallback = callback; }
+    public static void OnUnitsRead(Action callback) { unitsCallback = callback; }
+    public static void CaptureLabels() { trackLabels = true; labels = ""; }
+    public static string Labels => labels;
+    internal static void LabelRead(char label) { if (trackLabels) labels += label; }
+    public static void PrivateRecord(int slot, int global, string key, string loadout)
+    { var owner = new PrivateGetterOwner(); owner.Set(slot, global, key, loadout); Activate(2, owner); }
+    public static void MalformedUnits(string shape)
+    {
+        object owner;
+        switch (shape)
+        {
+            case "global-ref": owner = new UnitsRefGlobal(); break;
+            case "state-ref": owner = new UnitsRefState(); break;
+            case "facing-ref": owner = new UnitsRefFacing(); break;
+            case "generic": owner = new UnitsGeneric(); break;
+            case "value-variant": owner = new UnitsValueVariant(); break;
+            case "write-only": owner = new UnitsWriteOnly(); break;
+            case "indexed": owner = new UnitsIndexed(); break;
+            default: throw new ArgumentException(shape);
+        }
+        Activate(2, owner);
+    }
     public static int Calls(int kind) => calls[kind];
     public static void ClearCalls() { Array.Clear(calls, 0, 3); }
     public static void Malformed(int kind, string shape)
@@ -52,6 +77,12 @@ public static class RosterOwnerFixture
     {
         calls[kind]++;
         if (throwing[kind]) throw new InvalidOperationException("controlled target " + kind);
+        if (kind == 2 && !unitsNested && unitsCallback != null)
+        {
+            unitsNested = true;
+            try { unitsCallback(); }
+            finally { unitsNested = false; }
+        }
         if (kind != 0 || nested || hopCallback == null) return;
         nested = true;
         try { hopCallback(); }
@@ -88,6 +119,75 @@ public static class RosterOwnerFixture
     private sealed class RefGlobal { internal void ReadIdentity(int slot, ref int global, out bool exact) { global = 1; exact = true; } }
     private sealed class RefExact { internal void ReadIdentity(int slot, out int global, ref bool exact) { global = 1; exact = true; } }
     private sealed class LongSlot { internal void ReadIdentity(long slot, out int global, out bool exact) { global = 1; exact = true; } }
+
+    // The adapter and owner live in different assemblies. The owner, output
+    // reference type and getter methods are all nonpublic in this boundary.
+    private sealed class PrivateGetterOwner
+    {
+        private int slot, global;
+        private PrivateVariant variant;
+        internal void Set(int id, int g, string key, string loadout) { slot = id; global = g; variant = new PrivateVariant(key, loadout); }
+        private bool IsReady => true;
+        private bool TryReadTag(int id, out int g, out PrivateVariant v, out int state, out int facing)
+        { Read(2); g = global; v = id == slot ? variant : null; state = 101; facing = 0; return id == slot; }
+        private sealed class PrivateVariant
+        {
+            private string key, loadout;
+            internal PrivateVariant(string k, string l) { key = k; loadout = l; }
+            public string Key { private get { LabelRead('K'); if (ControlledVariant.ThrowKey) throw new InvalidOperationException("private Key getter"); return key; } set { key = value; } }
+            public string Loadout { private get { LabelRead('L'); if (ControlledVariant.ThrowLoadout) throw new InvalidOperationException("private Loadout getter"); return loadout; } set { loadout = value; } }
+        }
+    }
+    private sealed class UnitsRefGlobal
+    {
+        private bool IsReady => true;
+        private bool TryReadTag(int slot, ref int global, out ControlledVariant variant, out int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
+    private sealed class UnitsRefState
+    {
+        private bool IsReady => true;
+        private bool TryReadTag(int slot, out int global, out ControlledVariant variant, ref int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
+    private sealed class UnitsRefFacing
+    {
+        private bool IsReady => true;
+        private bool TryReadTag(int slot, out int global, out ControlledVariant variant, out int state, ref int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
+    private sealed class UnitsGeneric
+    {
+        private bool IsReady => true;
+        private bool TryReadTag<TUnused>(int slot, out int global, out ControlledVariant variant, out int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
+    private struct ValueVariant { public string Key => "byzantine:vanguard"; public string Loadout => null; }
+    private sealed class UnitsValueVariant
+    {
+        private bool IsReady => true;
+        private bool TryReadTag(int slot, out int global, out ValueVariant variant, out int state, out int facing)
+        { global = 0; variant = default; state = 0; facing = 0; return false; }
+    }
+    private sealed class WriteOnlyVariant { public string Key { set { } } public string Loadout => null; }
+    private sealed class UnitsWriteOnly
+    {
+        private bool IsReady => true;
+        private bool TryReadTag(int slot, out int global, out WriteOnlyVariant variant, out int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
+    private sealed class IndexedVariant
+    {
+        [System.Runtime.CompilerServices.IndexerName("Key")]
+        public string this[int index] => "byzantine:vanguard";
+        public string Loadout => null;
+    }
+    private sealed class UnitsIndexed
+    {
+        private bool IsReady => true;
+        private bool TryReadTag(int slot, out int global, out IndexedVariant variant, out int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
 }
 
 internal sealed class PreviewOwner
@@ -109,8 +209,8 @@ internal sealed class ControlledVariant
     private readonly string key, loadout;
     internal static bool ThrowKey, ThrowLoadout;
     internal ControlledVariant(string key, string loadout) { this.key = key; this.loadout = loadout; }
-    public string Key { get { if (ThrowKey) throw new InvalidOperationException("controlled Key getter"); return key; } }
-    public string Loadout { get { if (ThrowLoadout) throw new InvalidOperationException("controlled Loadout getter"); return loadout; } }
+    public string Key { get { RosterOwnerFixture.LabelRead('K'); if (ThrowKey) throw new InvalidOperationException("controlled Key getter"); return key; } }
+    public string Loadout { get { RosterOwnerFixture.LabelRead('L'); if (ThrowLoadout) throw new InvalidOperationException("controlled Loadout getter"); return loadout; } }
 }
 internal sealed class UnitsOwner
 {

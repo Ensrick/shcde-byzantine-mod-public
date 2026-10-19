@@ -118,3 +118,39 @@ an explicit profile-label boundary. They do not establish native identity/stat
 semantics, live speed, Mono performance or Unity frame time. Installed stats,
 movement, configuration and protected Roster/Hoplite DLLs remain unchanged.
 P-12/PERF-02 and the author/native benchmark gates remain open.
+## 2026-10-19 UTC: typed Units identity reader
+
+The Units fallback now uses one reader object closed over the owner's runtime
+variant reference type. It binds the five-parameter identity method and the
+Key/Loadout getters once, then reads into independent local variables. This
+removes per-call reflection argument arrays and boxed identity integers. The
+existing Ready getter, Preview priority, current global/null checks, getter
+order, outer exception-to-null behavior and profile-label expression remain.
+No identity, variant or output string is cached.
+
+All four output parameters must now have exact out metadata, and the reference
+variant must expose readable nonindexed string instance getters. These are
+intentional fail-fast refusals of malformed contracts; the separately pinned
+actual Units metadata from commit 6d5a8112 satisfies them. No native tag or stat policy is changed.
+
+The existing separate-owner family retained its original 41 cases and added
+private variants/getters, getter gating/order, Units reentrancy/live records and
+seven malformed-ABI cases. Actual old source fails those seven refusals and the
+allocation requirement; the candidate passes 61 .NET controls. At 100,000 warmed
+Units misses, actual allocated bytes fall from 28,000,832 to 2,400,000, equal to the
+unchanged Preview/readiness residual. Both .NET positive allocation controls
+measure 155,648 bytes; the criterion permits 16 KiB noise and does not claim zero.
+
+The exact same emitted candidate passes 60 semantic/binding controls on the
+copied game Mono runtime, including the private cross-assembly cases. Mono
+reports zero even for its positive allocation control, so allocation is
+unavailable there. No Mono memory saving or live FPS improvement is inferred.
+One existing contained execution closes all six commands (expected old RED),
+three actual Csc builds, stable source/compiler/runtime bookends and typed
+handles in 42.855 seconds with no cleanup errors. This is a direct-Csc proof; the
+unchanged SDK projects still need their committed-source port qualification.
+
+Private actual readback fc1d6cf1 and independent review 910d8408 bind the exact
+50f64881 adapter and controlled-owner source. Source admission does not activate
+the protected installed Roster DLL. Versioned production release, real native
+identity/stat flow, Unity frame time and author acceptance remain separate.

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using ByzantineStats;
 using F = RosterOwnerFixture;
@@ -22,6 +23,7 @@ public static class RosterIdentityChecks
     private static int checks;
     private static readonly List<string> failures = new List<string>();
     private static string sink;
+    private static object allocationSink;
     private static void Need(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
     private static void Check(string name, Action run)
     { checks++; try { run(); } catch (Exception error) { failures.Add(name + ": " + error.GetType().Name + ": " + error.Message); } }
@@ -34,6 +36,13 @@ public static class RosterIdentityChecks
     private static string Quote(string s) => s == null ? "null" : "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") + "\"";
     public static int Main(string[] args)
     {
+        string report = Run();
+        File.WriteAllText(args[0], report + "\n", new UTF8Encoding(false));
+        return failures.Count == 0 ? 0 : 1;
+    }
+    public static string Run()
+    {
+        failures.Clear(); checks = 0;
         Check("Hoplite exact", () => { var r = Fresh(); F.PreviewRecord(0, 7, 107, true); Need(r.Resolve(7, 107) == "byzantine:hoplite" && F.Calls(1) == 0 && F.Calls(2) == 0, "Hoplite result/order changed"); });
         Check("Hoplite mismatched global", () => { var r = Fresh(); F.PreviewRecord(0, 7, 999, true); Need(r.Resolve(7, 107) == null, "Global mismatch accepted"); });
         Check("Border exact", () => { var r = Fresh(); F.PreviewRecord(1, 7, 107, true); Need(r.Resolve(7, 107) == "byzantine:border_rider" && F.Calls(0) == 1 && F.Calls(2) == 0, "Border result/order changed"); });
@@ -78,7 +87,26 @@ public static class RosterIdentityChecks
         Check("Null owner refused", () => { F.Reset(); F.Activate(0, null); Refuses<InvalidOperationException>(() => Bind()); });
         Check("Missing owner field refused", () => { F.Reset(); Refuses<MissingFieldException>(() => new RosterIdentity(F.MissingPreview, F.Units)); });
 
+        foreach (string shape in new[] { "global-ref", "state-ref", "facing-ref", "generic", "value-variant", "write-only", "indexed" })
+        {
+            string selected = shape;
+            Check("Units ABI " + shape + " refused", () => { F.Reset(); F.MalformedUnits(selected); Refuses<MissingMemberException>(() => Bind()); });
+        }
+        Check("Private variant and private getter key", () => { F.Reset(); F.PrivateRecord(7, 107, "byzantine:vanguard", null); var r = Bind(); Need(r.Resolve(7, 107) == "byzantine:vanguard" && r.GetType().Assembly != typeof(F).Assembly, "Separate private getter key failed"); });
+        Check("Private variant and private getter loadout", () => { F.Reset(); F.PrivateRecord(7, 107, "byzantine:varangian", "sword_shield"); var r = Bind(); Need(r.Resolve(7, 107) == "byzantine:varangian:sword_shield", "Private getter loadout failed"); });
+        Check("Private Key throws closed before Loadout", () => { F.Reset(); F.PrivateRecord(7, 107, "byzantine:vanguard", null); var r = Bind(); F.CaptureLabels(); F.ThrowVariant(true, false); Need(r.Resolve(7, 107) == null && F.Labels == "K", "Private Key throw/gating changed"); });
+        Check("Private Loadout throws closed", () => { F.Reset(); F.PrivateRecord(7, 107, "byzantine:vanguard", null); var r = Bind(); F.CaptureLabels(); F.ThrowVariant(false, true); Need(r.Resolve(7, 107) == null && F.Labels == "KL", "Private Loadout throw/order changed"); });
+        Check("Units false skips getters", () => { var r = Fresh(); F.UnitRecord(7, 107, "byzantine:vanguard", null, false); F.CaptureLabels(); Need(r.Resolve(7, 107) == null && F.Labels == "", "False result invoked getters"); });
+        Check("Units nonpositive global skips getters", () => { var r = Fresh(); F.UnitRecord(7, 0, "byzantine:vanguard", null); F.CaptureLabels(); Need(r.Resolve(7, 107) == null && F.Labels == "", "Nonpositive global invoked getters"); });
+        Check("Units wrong global skips getters", () => { var r = Fresh(); F.UnitRecord(7, 999, "byzantine:vanguard", null); F.CaptureLabels(); Need(r.Resolve(7, 107) == null && F.Labels == "", "Wrong global invoked getters"); });
+        Check("Units null skips getters", () => { var r = Fresh(); F.UnitRecord(7, 107, null, null, true, true); F.CaptureLabels(); Need(r.Resolve(7, 107) == null && F.Labels == "", "Null variant invoked getters"); });
+        Check("Units successful getter order", () => { var r = Fresh(); F.UnitRecord(7, 107, "byzantine:vanguard", null); F.CaptureLabels(); Need(r.Resolve(7, 107) == "byzantine:vanguard" && F.Labels == "KL", "Getters not Key then Loadout once"); });
+        Check("Units target failure skips getters", () => { var r = Fresh(); F.Throw(2, true); F.CaptureLabels(); Need(r.Resolve(7, 107) == null && F.Labels == "" && F.Calls(2) == 1, "Target exception leaked or repeated"); });
+        Check("Units reentrant independent outputs", () => { var r = Fresh(); F.UnitRecord(7, 107, "byzantine:vanguard", null); F.UnitRecord(8, 108, "byzantine:varangian", "sword_shield"); string inner = null; F.OnUnitsRead(() => inner = r.Resolve(8, 108)); Need(r.Resolve(7, 107) == "byzantine:vanguard" && inner == "byzantine:varangian:sword_shield" && F.Calls(2) == 2, "Units reentrant outputs changed"); });
+        Check("Units identity not cached", () => { var r = Fresh(); F.UnitRecord(7, 107, "byzantine:vanguard", null); Need(r.Resolve(7, 107) == "byzantine:vanguard", "Initial Units identity missing"); F.UnitRecord(7, 999, "byzantine:vanguard", null); Need(r.Resolve(7, 107) == null && F.Calls(2) == 2, "Old Units identity cached"); });
+
         var metrics = new StringBuilder();
+        long previewBytes = -1, unitsBytes = -1;
         for (int scenario = 0; scenario < 3; scenario++)
         {
             var r = Fresh();
@@ -89,15 +117,29 @@ public static class RosterIdentityChecks
             long before = GC.GetAllocatedBytesForCurrentThread();
             for (int n = 0; n < 100000; n++) sink = r.Resolve(7, 107);
             long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+            if (scenario == 0) previewBytes = bytes;
+            if (scenario == 2) unitsBytes = bytes;
             Need(sink == (scenario == 0 ? "byzantine:hoplite" : scenario == 1 ? "byzantine:border_rider" : null), "Repeated result changed");
             Need(F.Calls(0) == 100000 && F.Calls(1) == (scenario == 0 ? 0 : 100000) && F.Calls(2) == (scenario == 2 ? 100000 : 0), "Repeated owner call counts changed");
             if (metrics.Length != 0) metrics.Append(',');
             metrics.Append("{\"label\":").Append(Quote(label)).Append(",\"calls\":100000,\"bytes\":").Append(bytes.ToString(CultureInfo.InvariantCulture)).Append('}');
         }
+        long meterBefore = GC.GetAllocatedBytesForCurrentThread();
+        for (int n = 0; n < 1024; n++) allocationSink = new byte[128];
+        long allocationControlBytes = GC.GetAllocatedBytesForCurrentThread() - meterBefore;
+        GC.KeepAlive(allocationSink);
+        bool meterAvailable = allocationControlBytes >= 1024L * 128;
+        bool realMono = Type.GetType("Mono.Runtime") != null;
+        if (!realMono) Check("Units miss near Preview allocation", () => Need(meterAvailable && unitsBytes <= previewBytes + 16384, "Units fallback still allocates beyond Ready residual"));
+        var assemblies = new StringBuilder();
+        foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            if (assembly.IsDynamic) continue;
+            if (assemblies.Length != 0) assemblies.Append(',');
+            assemblies.Append("{\"name\":").Append(Quote(assembly.GetName().Name)).Append(",\"path\":").Append(Quote(assembly.Location)).Append('}');
+        }
         var errors = new StringBuilder();
         foreach (string failure in failures) { if (errors.Length != 0) errors.Append(','); errors.Append(Quote(failure)); }
-        string json = "{\"passed\":" + (failures.Count == 0 ? "true" : "false") + ",\"checks\":" + checks + ",\"failures\":[" + errors + "],\"allocations\":[" + metrics + "],\"nativeOrGameExecuted\":false,\"scope\":\"actual adapter; separate controlled owners and explicit StatProfile label boundary; NET allocations only\"}";
-        File.WriteAllText(args[0], json + "\n", new UTF8Encoding(false));
-        return failures.Count == 0 ? 0 : 1;
+        return "{\"passed\":" + (failures.Count == 0 ? "true" : "false") + ",\"real_mono\":" + (realMono ? "true" : "false") + ",\"checks\":" + checks + ",\"failures\":[" + errors + "],\"allocations\":[" + metrics + "],\"allocationCounter\":{\"available\":" + (meterAvailable ? "true" : "false") + ",\"positiveControlBytes\":" + allocationControlBytes.ToString(CultureInfo.InvariantCulture) + ",\"controlObjects\":1024,\"payloadBytesEach\":128},\"assemblies\":[" + assemblies + "],\"nativeOrGameExecuted\":false,\"scope\":\"actual adapter; separate controlled owners and explicit StatProfile label boundary; NET allocations and same-source Mono semantics\"}";
     }
 }
