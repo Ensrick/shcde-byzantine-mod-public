@@ -23,7 +23,7 @@ preserve the author's later can-dig instruction in
 | S-02 | Current action/voice routes exist. Select one current failing surface; projectile drawing is separate from body-slot animation. |
 | C-03 | Current weapon selector deliberately shares death art. Audit approved lance-death export and complete slots before adding a private selector. |
 | F-01, F-02, F-04, F-05, F-06 | Preserve later planner/contact evidence and historical failures separately. Reuse current production entry controls; actual art, aim, movement and combat verdicts remain open. |
-| L-03 | Implement one paid explicit-owner recruitment/acknowledgement adapter for the existing planner; genuine castle/AIV packages and native AI remain separate. |
+| L-03 | [Paid AI source audit](../ai-paid-recruitment-20261019/REPORT.md): reconcile owner production-source/SDK provenance, then extend the existing transaction with explicit owner, current quote, idempotent order and exact-provider acknowledgement/outcome. The reviewed source APIs do not supply that contract; native recovery, genuine castles/AIV and native AI acceptance remain separate. |
 | P-01, P-04, P-05, P-07, P-09 | Current exact profiles and damage fallbacks exist. Reconcile source/receipts; preserve separate costs, missing mechanics and author duel/travel gates. Custom combat SFX stay quarantined. |
 | P-02 | Establish the actual projectile draw owner and exact-source/global-ID seam before a visual replacement; body remaps do not prove flying projectile art. |
 | P-08 | Audit/reuse the existing owned exact-victim burn hook before designing another SE event. General per-variant factors and fire-source coverage remain separate. |
