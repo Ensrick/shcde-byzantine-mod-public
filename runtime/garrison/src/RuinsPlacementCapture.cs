@@ -123,7 +123,11 @@ namespace StrongholdStaticPreview
         {
             if (disposed) return;
             Pending[] ready;
-            lock (gate) ready = pending.FindAll(item => item.Complete).ToArray();
+            lock (gate)
+            {
+                if (pending.Count == 0) return;
+                ready = pending.FindAll(item => item.Complete).ToArray();
+            }
             foreach (Pending request in ready)
             {
                 bool resolved = TryResolve(request);

@@ -42,10 +42,12 @@ namespace StrongholdStaticPreview
                     " controls=" + (MainControls.instance != null) + " " + AvailabilityDetails());
                 return false;
             }
+            armed = false;
             arming = true;
-            try { GameMapperAPI.BeginPlacement(SHCDESE.Interop.eMappers.MAPPER_BARRACKS_STONE); }
+            bool started;
+            try { started = GameMapperAPI.BeginPlacement(SHCDESE.Interop.eMappers.MAPPER_BARRACKS_STONE); }
             finally { arming = false; }
-            bool success = armed && MainControls.instance.CurrentAction == 5;
+            bool success = started && armed && MainControls.instance.CurrentAction == 5;
             log.LogInfo("Garrison cursor start: armed=" + armed + " action=" + MainControls.instance.CurrentAction +
                 " result=" + success + " " + AvailabilityDetails());
             return success;
@@ -73,10 +75,12 @@ namespace StrongholdStaticPreview
         {
             if (disposed || (uint)index >= BuildingPreviewCatalog.Entries.Length ||
                 EditorDirector.instance == null || MainControls.instance == null) return false;
+            armedRuin = -1;
             requestedRuin = index;
-            try { GameMapperAPI.BeginPlacement((SHCDESE.Interop.eMappers)BuildingPreviewCatalog.Entries[index].Mapper); }
+            bool started;
+            try { started = GameMapperAPI.BeginPlacement((SHCDESE.Interop.eMappers)BuildingPreviewCatalog.Entries[index].Mapper); }
             finally { requestedRuin = -1; }
-            return armedRuin == index && MainControls.instance.CurrentAction == 5;
+            return started && armedRuin == index && MainControls.instance.CurrentAction == 5;
         }
 
         internal void Update()

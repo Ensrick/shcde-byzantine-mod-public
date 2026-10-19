@@ -15,10 +15,16 @@ namespace StrongholdStaticPreview
         private static Hook hook;
         private static SetTileDelegate original;
         private static readonly bool[] logged = new bool[4];
-        private sealed class CarrierGround
+        private readonly struct CarrierGround
         {
-            internal Sprite Sprite;
-            internal bool FollowsFlattenMode;
+            internal readonly Sprite Sprite;
+            internal readonly bool FollowsFlattenMode;
+
+            internal CarrierGround(Sprite sprite, bool followsFlattenMode)
+            {
+                Sprite = sprite;
+                FollowsFlattenMode = followsFlattenMode;
+            }
         }
         private static readonly Dictionary<int, CarrierGround> carrierGround = new Dictionary<int, CarrierGround>();
         private static bool loggedError;
@@ -75,7 +81,7 @@ namespace StrongholdStaticPreview
 
         internal static void HideCarrierTile(int gameX, int gameY, Sprite ground, bool followsFlattenMode = false)
         {
-            carrierGround[gameX * 800 + gameY] = new CarrierGround { Sprite = ground, FollowsFlattenMode = followsFlattenMode };
+            carrierGround[gameX * 800 + gameY] = new CarrierGround(ground, followsFlattenMode);
         }
     }
 }

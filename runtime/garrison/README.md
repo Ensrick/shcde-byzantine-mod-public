@@ -1,13 +1,15 @@
 # Imperial Garrison runtime source
 
-This is the recovered managed source for installed Garrison `0.5.5.3` (`6e40723b...`),
-ported to the official Script Extender and ByzantineSdk. Claude remains the owner
+This maintained project starts with recovered installed Garrison `0.5.5.3`
+(`6e40723b...`), ported to the official Script Extender and ByzantineSdk, and includes
+the [later placement/allocation corrections](../../docs/issues/garrison-placement-hotpath-20261019/REPORT.md). Claude remains the owner
 under [OWNERS.md](../../OWNERS.md). The source-recovery evidence is recorded in
 [SOURCE_PROVENANCE.json](SOURCE_PROVENANCE.json) and the
 [recovery report](../../docs/issues/garrison-source-recovery-20261019/REPORT.md).
 
-The 19 recovered original C# files plus the two recorded quiet/diagnostic helpers
-retain their exercised bytes. The project explicitly lists all 21 sources; it
+The original recovery snapshot covers 19 C# files and two recorded quiet/diagnostic
+helpers. That snapshot remains immutable; the dated correction report records the
+three later source changes. The project explicitly lists all 21 sources; it
 cannot pick up extra draft C# files. Its installed references derive from the
 caller-supplied game directory, and all 14 references have `Private=false`.
 There is no post-build copy, installer, bundled dependency, or private Script
@@ -58,6 +60,19 @@ and native acceptance are not claimed. No PathMap change was introduced. The
 records the actual hashes and closure evidence. `SOURCE_PROVENANCE.json` retains
 its original admission-snapshot bytes; the addendum supplies the later result.
 
+The later bounded corrections require fresh SDK/callback admission in both cursor
+start methods, skip empty capture snapshots and use an immutable carrier-ground
+value entry. The actual-source host passed all 19 cases after the unchanged baseline
+failed its four retry and two allocation cases. Both warmed 10,000-call loops changed
+from 320,000 to zero allocated bytes in that managed host. The net481 production
+candidate `d3aa9dd1...` built once through this unchanged project with three private
+source substitutions. Its full comparison against canonical `a9722351...` preserves
+raw `FAIL11`/exit 2. Root reviewed all eleven intended differences; the detailed
+[source qualification](../../docs/issues/garrison-placement-hotpath-20261019/REPORT.md)
+keeps the raw verdict and native gates. The [portable managed checks](checks/README.md)
+link actual production and SDK sources. Nothing was installed, and no in-game
+speedup or original inactive-button cause is claimed.
+
 The sibling `stronghold-static-preview` folder remains untouched and outside
 Git. Its later preview drafts are preserved: BuildingArtOverlay,
 GarrisonBuildButton, GarrisonPlacementAction, GarrisonRecruitmentPanel,
@@ -68,7 +83,8 @@ remain untouched. Do not overlay this source onto that wildcard project.
 
 The eight current offers, local-player recruitment checks, provider/receipt
 semantics, quiet-page sound quarantine and capped placement diagnostics remain
-as recovered. This admission adds no paid-AI API or gameplay fix. No explicit
+as recovered. The original recovery added no paid-AI API; these later corrections
+add no native feature or acceptance claim. No explicit
 recruitment tick or draft rally sound is activated. Editor/Skirmish placement,
 resource/payment, elevation/flatten, recruitment GUI, rally, crash/save/load and
 other [S-GARRISON work items](../../PROJECT_WORK_ITEMS.json) retain their existing
