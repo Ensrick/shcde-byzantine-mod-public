@@ -79,9 +79,9 @@ namespace ByzantineStats
 
         private static void Diagnostics(int tick)
         {
-            if (combat == null || tick % 400 != 0 || combat.HealthApplications == 0) return;
-            log.LogInfo($"Hoplite balance counters: HP={combat.HealthApplications}, melee row substitutions={combat.DefaultMeleeAdjustments}, " +
-                $"arrows={combat.ArrowResistanceHits}, bolts={combat.BoltResistanceHits}, Spearman-speed applications={movement?.SpeedApplications ?? 0}.");
+            if (tick % 400 != 0 || (combat == null && movement == null)) return;
+            log.LogInfo($"Hoplite balance counters: HP={combat?.HealthApplications ?? 0}, melee row substitutions={combat?.DefaultMeleeAdjustments ?? 0}, " +
+                $"arrows={combat?.ArrowResistanceHits ?? 0}, bolts={combat?.BoltResistanceHits ?? 0}, Spearman-speed applications={movement?.SpeedApplications ?? 0}; combat-present={combat != null}, movement-present={movement != null}.");
         }
 
         private static void VerifyBuild()

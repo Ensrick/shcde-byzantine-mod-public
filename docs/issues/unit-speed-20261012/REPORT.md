@@ -73,3 +73,12 @@ DLLs, 25 preserved logs, receipts, git history, Codex/Claude transcripts; advers
 5. The author's in-game verdict per unit. Closes only at ACCEPTED.
 
 Related: U-VAN-09, U-SEN-07, I-06/U-ICO-02, U-HOP-06, U-VAR-08, U-CAT-04, U-BOR-08, U-FIR-08, S-BALANCE-03, V-15, PERF-02.
+## 2026-10-19 movement-only counter correction (offline, uninstalled)
+
+The installed Hoplite DLL remains `52242c82ff60e97798a50f86ef0db0f5fdbe7fd4374d6f43f1050a5658349717`. Its actual Diagnostics IL and exact owning source `367b58618614d4ba9255cfb8365065ae577fef617250a6f77648bd900b257795` require a combat runtime and nonzero HP applications before logging the speed counter. Actual configuration enables movement and disables standalone combat, so that counter cannot appear. Roster likewise does not log its movement counter. Neither installed writer contains BZSTAT output.
+
+The narrow Hoplite candidate keeps the 400-tick bound, reports movement without requiring combat/HP applications, uses null-safe combat counters, and states runtime presence explicitly. It changes no movement/stat values, configuration, identity, targets, or native API. Full actual plugin startup/subscription/Diagnostics plus movement on controlled records produced five old failures out of twelve versus twelve candidate passes. Constructed Pikeman=2 / Spearman=1 values are not a measurement of live defaults. The native-build guard call is the sole declared startup boundary; its original body is preserved but unexecuted.
+
+Actual bounded proof: `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/p12-perf02-audit-1/diagnostics-source-preparation-2/ACTUAL_CLOSED_READBACK.json`, SHA-256 `fee7d2b5679e77f31dc2692cb156152ceac6abdf60a743d8d1178940c257480d`. First compile-only fixture failure is preserved separately; the controlled fixture adds only its missing projectile contract and constructed distinct speed values. No game, installed bytes or existing dirty tests/docs changed.
+
+This is a partial observability correction, not comprehensive BZSTAT or evidence that speed, gait, writer coexistence or performance is fixed. Current same-session travel comparisons, native writer readbacks, PERF-02 frame/GC measurements and the author's verdict remain open. Historical target-ruling/failure statements remain historical; the later confirmed target authority is unchanged.

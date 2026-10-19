@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ControlledPluginSource)" />
+    <Compile Include="Program.cs" /><Compile Include="EngineFixture.cs" />
+    <Compile Include="../../roster-balance/checks/PluginFixture.cs" Link="PluginFixture.cs" />
+    <Compile Include="../src/HopliteMovementRuntime.cs" Link="HopliteMovementRuntime.cs" />
+    <Compile Include="../src/HopliteIdentityReader.cs" Link="HopliteIdentityReader.cs" />
+    <Compile Include="../../shared/ExactUnitStatsRuntime.cs" Link="ExactUnitStatsRuntime.cs" />
+    <Compile Include="../../shared/DefaultMeleeRow.cs" Link="DefaultMeleeRow.cs" />
+    <Compile Include="../../shared/ProjectileDamageRatio.cs" Link="ProjectileDamageRatio.cs" />
+  </ItemGroup>
+  <Target Name="RequireControlledSource" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(ControlledPluginSource)' == '' or !Exists('$(ControlledPluginSource)')"
+           Text="Run prepare_controlled_source.py to capture the one native-build guard-call boundary." />
+  </Target>
+</Project>
