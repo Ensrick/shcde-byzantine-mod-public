@@ -140,7 +140,7 @@ function Get-OfficialScriptExtenderReleases {
             'User-Agent' = 'shcde-byzantine-release-currency-gate/1'
         } -ErrorAction Stop
         if ([int]$response.StatusCode -ne 200) { throw 'Official release API did not return HTTP 200.' }
-        $batch = @($response.Content | ConvertFrom-Json -ErrorAction Stop)
+        $batch = @($response.Content | ConvertFrom-Json -ErrorAction Stop | ForEach-Object { $_ })
         $all += $batch
         $next = [string](@($response.Headers['X-Next-Page'])[0])
         if (-not $next) {

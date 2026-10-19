@@ -41,3 +41,77 @@ $precise = Get-ScriptExtenderCurrencyPolicy @($dated) '2.14.0.0' $hash -Now $tes
 if ($precise.latestReleasedAtUtc -ne '2026-10-08T10:18:20.2320000+00:00') { throw 'Publication precision was lost.' }
 Assert-CurrencyCase 'deserialized API date preserves publication precision' $precise 'CURRENT' $true
 Write-Output ('PASS ' + $checks + ' production policy cases; fixtures do not verify network transport or the live package')
+
+# Exercise the actual remote-discovery entry with isolated HTTP response doubles.
+# No network, installed DLL, updater, game path, or package content is accessed.
+$script:SECurrencyFixtureResponses = @()
+$script:SECurrencyFixtureRequests = @()
+function Invoke-WebRequest {
+    [CmdletBinding()]
+    param([string]$Uri, [string]$Method, [switch]$UseBasicParsing,
+        [int]$TimeoutSec, [hashtable]$Headers)
+    $requestIndex = $script:SECurrencyFixtureRequests.Count
+    $page = $requestIndex + 1
+    if ($Method -ne 'Get' -or -not $UseBasicParsing -or $TimeoutSec -ne 30 -or
+        $Uri -notmatch ('^https://gitlab\.com/api/v4/projects/74440776/releases\?per_page=100&page=' + $page + '&currency_check=') -or
+        $Headers['Cache-Control'] -ne 'no-cache, no-store' -or $Headers['Pragma'] -ne 'no-cache') {
+        throw 'Unexpected currency fixture request.'
+    }
+    $script:SECurrencyFixtureRequests += $Uri
+    if ($requestIndex -ge $script:SECurrencyFixtureResponses.Count) { throw 'Unexpected extra currency fixture page.' }
+    return $script:SECurrencyFixtureResponses[$requestIndex]
+}
+function Currency-Page {
+    param([object[]]$Rows, [string]$Next = '', [int]$Status = 200)
+    return [pscustomobject]@{
+        StatusCode = $Status
+        Content = (ConvertTo-Json -InputObject @($Rows) -Depth 5 -Compress)
+        Headers = @{ 'X-Next-Page' = $Next }
+    }
+}
+function Assert-DiscoveryCase {
+    param([string]$Name, [object[]]$Pages, [int]$Count, [int]$Requests,
+        [string]$Latest, [string]$ErrorLike)
+    $script:SECurrencyFixtureResponses = @($Pages)
+    $script:SECurrencyFixtureRequests = @()
+    $rows = @()
+    $failure = $null
+    try { $rows = @(Get-OfficialScriptExtenderReleases) }
+    catch { $failure = $_.Exception.Message }
+    if ($ErrorLike) {
+        if (-not $failure -or $failure -notlike $ErrorLike) { throw ($Name + ' did not fail as required: ' + $failure) }
+    }
+    else {
+        if ($failure -or $rows.Count -ne $Count) { throw ($Name + ' returned the wrong release shape/count: ' + $rows.Count + '; ' + $failure) }
+        foreach ($row in $rows) {
+            if ($row -is [Array]) { throw ($Name + ' returned a nested release array.') }
+        }
+        $actual = Get-ScriptExtenderCurrencyPolicy -Releases $rows -InstalledVersion '2.14.3.0' -InstalledSha256 $hash -Now ([DateTimeOffset]::Parse('2026-10-20T00:00:00Z'))
+        if ($Latest) {
+            if ($actual.latestTag -ne $Latest -or $actual.state -ne 'CURRENT' -or -not $actual.passed) { throw ($Name + ' failed release selection: ' + ($actual | ConvertTo-Json -Compress)) }
+        }
+        elseif ($actual.state -ne 'UNKNOWN' -or $actual.passed) { throw ($Name + ' did not fail closed without a stable release.') }
+    }
+    if ($script:SECurrencyFixtureRequests.Count -ne $Requests) { throw ($Name + ' issued the wrong page count.') }
+    $script:checks++
+    Write-Output ('PASS ' + $Name)
+}
+try {
+    $latest = Release 'v2.14.3' '2026-10-19T03:17:04.872Z'
+    $older = Release 'v2.14.2' '2026-10-18T00:00:00Z'
+    Assert-DiscoveryCase 'multi-release JSON discovers scalar rows and latest stable' @((Currency-Page @($older, $latest))) 2 1 'v2.14.3'
+    Assert-DiscoveryCase 'single-release JSON remains scalar' @((Currency-Page @($latest))) 1 1 'v2.14.3'
+    Assert-DiscoveryCase 'empty JSON page remains unknown' @((Currency-Page @())) 0 1
+    $fullPage = @(); for ($i = 0; $i -lt 100; $i++) { $fullPage += $older }
+    Assert-DiscoveryCase 'full page without pagination header fetches next page' @((Currency-Page $fullPage), (Currency-Page @($latest))) 101 2 'v2.14.3'
+    Assert-DiscoveryCase 'explicit next-page header remains authoritative' @((Currency-Page @($older) '2'), (Currency-Page @($latest))) 2 2 'v2.14.3'
+    Assert-DiscoveryCase 'malformed pagination fails closed' @((Currency-Page @($latest) 'bad')) 0 1 '' 'Official release API pagination is malformed.'
+    Assert-DiscoveryCase 'non-200 response fails closed' @((Currency-Page @($latest) '' 503)) 0 1 '' 'Official release API did not return HTTP 200.'
+    $badJson = Currency-Page @($latest); $badJson.Content = '{'
+    Assert-DiscoveryCase 'invalid JSON fails closed' @($badJson) 0 1 '' '*'
+    Assert-DiscoveryCase 'no stable discovered release remains unknown' @((Currency-Page @((Release 'v2.15.0-rc.1')))) 1 1
+    $pages = @(); for ($i = 0; $i -lt 20; $i++) { $pages += (Currency-Page $fullPage) }
+    Assert-DiscoveryCase 'pagination retains twenty-request bound' $pages 0 20 '' 'Official release API exceeded the bounded pagination limit; currency is unknown.'
+}
+finally { Remove-Item -LiteralPath Function:\Invoke-WebRequest }
+Write-Output ('PASS ' + $checks + ' policy and mocked-transport cases; no network, package or live game verification')
