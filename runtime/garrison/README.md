@@ -42,9 +42,21 @@ two equivalent diagnostic branch layouts, one logging source-path operand, and
 the same two source-path census entries. Root accepted this as managed-source
 recovery, with no claim of binary identity or native feature acceptance. Type
 order, the extra SecurityAction value-type TypeRef and normalization exclusions
-remain recorded observations. A build from this maintained location still needs
-its own actual compiler closure and metadata comparison; relocation changes the
-logging CallerFilePath/PDB paths. No PathMap change is introduced here.
+remain recorded observations.
+
+The committed project at `37624b46...` has now completed its own actual compiler
+closure and PG2 comparison. Canonical DLL `a9722351...` was built once from the
+21 committed sources. Its comparison with qualified private `8a284603...` preserves
+raw `FAIL3`/exit 2: only the `Publish` logging CallerFilePath operand and the same
+removed/added path-census entries differ. All 54 type descriptors/layouts/attributes,
+558 member metadata entries, 13 AssemblyRefs and the other 255 IL bodies match;
+there are no embedded resources. Root accepted the complete three-leaf review at
+managed-recovery scope. Actual emitted version channels match those listed above.
+Type-definition order and normalization exclusions remain recorded; binary identity
+and native acceptance are not claimed. No PathMap change was introduced. The
+[dated qualification addendum](../../docs/issues/garrison-source-recovery-20261019/REPORT.md#canonical-managed-source-qualification--2026-10-19)
+records the actual hashes and closure evidence. `SOURCE_PROVENANCE.json` retains
+its original admission-snapshot bytes; the addendum supplies the later result.
 
 The sibling `stronghold-static-preview` folder remains untouched and outside
 Git. Its later preview drafts are preserved: BuildingArtOverlay,
