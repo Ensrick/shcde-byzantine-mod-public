@@ -2,7 +2,11 @@
 
 Implements the author's approved 2026-10-02 HP baseline and damage-taken/given
 matrices from [the balance proposal](../BYZANTINE_BALANCE_PROPOSAL_2026-10-02.md).
-Installed **v0.1.3** follows the author's clarified 2026-10-04 role:
+The current [installation receipt](installed.json) records **v0.1.4** on
+2026-10-08, including **17,000 Sentinel HP**, matching the current
+[profile source](../shared/ExactUnitStatsRuntime.cs). This updates the
+Sentinel entry below; final in-game combat and movement QA remain open.
+v0.1.3 established the author's clarified 2026-10-04 Hoplite role:
 Hoplite has **Maceman HP and base melee durability**, with **45 damage taken
 from Maceman hits**, **Spearman outgoing damage and
 speed**, and stronger arrow/bolt protection. This supersedes v0.1.2's HP-only
@@ -15,14 +19,15 @@ validated by the author. No game launch is part of this workflow.
 v0.1.2 was installed on 2026-10-04 with `-RosterOnly`. v0.1.3 builds with zero
 warnings/errors and passes 3,154 roster checks plus the Hoplite runtime checks.
 The revised 45-damage version was installed on 2026-10-04 at 16:49 with the game
-closed. [installed.json](installed.json) records v0.1.3 and its rollback backup.
+closed. The current [installed.json](installed.json) records v0.1.4; the
+earlier installation history above is retained.
 The roster-only installer preserves the Hoplite movement DLL/receipt and all
 configuration files by hash. No live duel outcome is claimed from offline checks.
 
 | Exact unit | HP | Arrow / bolt damage taken |
 | --- | ---: | ---: |
 | Hoplite | 15,000 | 500 / 1,000 |
-| Sentinel | 15,000 | 1,000 / 3,000 |
+| Sentinel | 17,000 | 1,000 / 3,000 |
 | Vanguard | 18,000 | 400 / 1,200 |
 | Border Rider | 14,000 | 700 / 4,500 |
 | Cataphract | 18,000 | 250 / 2,250 |

@@ -1,0 +1,42 @@
+# Remaining offline work audit — 2026-10-19
+
+A read-only pass reviewed 27 unstarted `actionable_offline` aggregate rows against
+their current issue, source, ownership and work-item records. This is a work map,
+not a claim that the rows are corrected, complete or all blocked. No new
+high-impact runtime defect or measured unit-action stall was proved by that pass.
+
+The current Sentinel profile and [v0.1.4 receipt](../../../runtime/roster-balance/installed.json)
+agree on 17,000 HP; the [roster README](../../../runtime/roster-balance/README.md)
+now reflects that. Historical candidate numbers remain labeled as history.
+V-04 and the [ammo guide](../../../runtime/vanguard/AMMO_DEPOT_ROUTE.md) now
+preserve the author's later can-dig instruction in
+[MoatRule](../../../runtime/units/src/MoatRule.cs) and U-VAN-06.
+
+| Rows | Smallest next work and remaining boundary |
+| --- | --- |
+| H-06, H-08 | Reuse the active ladder/Cheer corrections and their parent acceptance gates; avoid duplicate route changes. |
+| B-03 | Join current action source, approved art/anchor contracts and installed provenance; isolate one failing transition in existing lifecycle checks. |
+| B-05, P-06 | Current exact combat profile/fallback exists. Stealth and remaining native navigation rules need separate exact-ID contracts; movement work stays with P-12. |
+| V-02, V-05, P-10 | Connect the existing source-only ammo ledger through exact unit/projectile witnesses. Native throw ordering, genuine Depot arrival, command UI and return orders remain distinct adapters. |
+| V-03 | Reconcile the current clip catalog with both idle routes before changing cadence; source scheduling does not create approved clips. |
+| V-04 | Current requirement is native digging/filling and command-speech QA; preserve ordinary Skirmishers. |
+| S-02 | Current action/voice routes exist. Select one current failing surface; projectile drawing is separate from body-slot animation. |
+| C-03 | Current weapon selector deliberately shares death art. Audit approved lance-death export and complete slots before adding a private selector. |
+| F-01, F-02, F-04, F-05, F-06 | Preserve later planner/contact evidence and historical failures separately. Reuse current production entry controls; actual art, aim, movement and combat verdicts remain open. |
+| L-03 | Implement one paid explicit-owner recruitment/acknowledgement adapter for the existing planner; genuine castle/AIV packages and native AI remain separate. |
+| P-01, P-04, P-05, P-07, P-09 | Current exact profiles and damage fallbacks exist. Reconcile source/receipts; preserve separate costs, missing mechanics and author duel/travel gates. Custom combat SFX stay quarantined. |
+| P-02 | Establish the actual projectile draw owner and exact-source/global-ID seam before a visual replacement; body remaps do not prove flying projectile art. |
+| P-08 | Audit/reuse the existing owned exact-victim burn hook before designing another SE event. General per-variant factors and fire-source coverage remain separate. |
+| L-00 | Use companion brush/lifecycle controls for one unmet requirement; preserve active L-20 and pending author tree/save/growth checks. |
+| ARM-GOODS-01 | Implement one native scoring/frontend/starting-goods surface at a time, preserving native array bounds and trade/equipment independence. |
+
+Fire's current `Combat.OnTick` scans the native unit span per due burst, and
+`TraceRay` can query the same tile's collision height repeatedly while stepping
+in fine units. These are concrete operation-count leads, not measured stalls.
+A bounded actual-source fixture should establish costs and native callee
+semantics before any cache or shared snapshot is proposed.
+
+Authority and ownership remain [ISSUES.md](../../../ISSUES.md),
+[PROJECT_WORK_ITEMS.json](../../../PROJECT_WORK_ITEMS.json) and
+[OWNERS.md](../../../OWNERS.md). Current author/runtime acceptance, sound
+quarantine and coordinated deployment gates remain in force.

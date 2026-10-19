@@ -51,8 +51,11 @@ because a source slot can be reused in flight. Apply the live Skirmisher
 javelin damage column by default; first-test cavalry overrides are in
 `runtime/BYZANTINE_BALANCE_CANDIDATE.md`. When acquiring a target of its own,
 prefer in-range cavalry, especially Horse Archers, over otherwise equal
-targets; a manual player target retains priority. The native no-moat rule for
-Vanguards is a separate exact-ID order restriction.
+targets; a manual player target retains priority. Vanguards retain native
+Skirmisher digging/filling, following the author's 2026-09-29 reversal of
+the old refusal rule; see [MoatRule](../units/src/MoatRule.cs) and
+[U-VAN-06](../../PROJECT_WORK_ITEMS.json). This ammo route adds no moat
+restriction or refusal audio.
 
 The installed extender exposes projectile spawn and hit events, unit move and
 AI-state events, but no general ranged **target-selection** event. Its Hunter
