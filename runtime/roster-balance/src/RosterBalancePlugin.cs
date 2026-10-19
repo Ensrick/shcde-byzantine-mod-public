@@ -14,7 +14,7 @@ using System.Security.Cryptography;
 
 namespace ByzantineStats
 {
-    [BepInPlugin("ByzantineRosterBalance", "Byzantine roster balance", "0.1.4")]
+    [BepInPlugin("ByzantineRosterBalance", "Byzantine roster balance", "0.1.5")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantinePreview")]
     [BepInDependency("ByzantineUnits")]

@@ -197,3 +197,24 @@ qualifies project wiring; production release and native/Unity behavior remain
 separate.
 Protected installed Roster, stats, movement, game/native/Unity acceptance and
 P-12/PERF-02 remain unchanged/open.
+## 2026-10-19 UTC: versioned identity release preparation
+
+Roster 0.1.5 and HopliteBalance 0.3.1 identify the qualified identity allocation
+corrections and Hoplite movement-only diagnostics correction. This change only
+updates five existing version declarations. The committed diagnostic, identity
+and readiness project qualifications remain separate and were not replayed.
+
+Actual installed SE 2.14.2 and hash-pinned Preview 39023361 / Units ee793d47
+satisfy the selected reflection contracts. Their BepInPlugin versions are 0.1.14
+and 0.1.73 even though other version channels retain older values. The earlier
+private release plan's inference that those labels were uninstalled was wrong;
+the explicit version-channel addendum supersedes it. No provider upgrade is
+required to stage these two components independently.
+
+Production build and whole-stack static ABI qualification are pending a sealed
+committed export. The plan uses the original net481 projects, six/seven manual
+sources, pinned installed references, SDK 9.0.311, offline restore and captured
+Csc/binlogs. It preserves configs and six foreign dirty paths. No latest-SE
+claim, SE update, runtime install, native activation or frame-time acceptance is
+made. P-12/PERF-02 stay open for their remaining native and author requirements.
+
