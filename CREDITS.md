@@ -345,3 +345,6 @@ Original Pig.blend complete actions inspected as a possible boar motion donor; n
 ## Lord donor arms R30 - 2026-10-11
 
 Actual Fantasy Scaled armor shoulders, upper arms and elbow/forearm sleeves by nordwar (CC BY4.0) fitted to the Lord. Existing Viking lamellar bracers by nordwar (CC BY4.0), Chinese torso/skirt by ghostnoface (CC BY4.0), and Quaternius CC0 body/outfit/animation remain. Original UV/PBR textures retained; new metal tint and small fitted proximal supports are documented adaptations. Source URLs, donor component proof and exact hashes: art/lord/varangian_base/donor_arms_r30/audit_donor/DONOR_INVESTIGATION.md and PROPOSED_REVIEW.json. This is native art review, not deployed game sprites.
+## Projectile invocation source proposal - 2026-10-19
+
+SHCDE Script Extender contributors; upstream source snapshot 4014ca67c96974a5e6d697665baf5351cbfebde6, LGPL-3.0 as preserved in the upstream license. The unpublished eight-file amendment and copied license are retained for review in [the contract report](docs/issues/projectile-invocation-20261019/REPORT.md). It is not included in the installed runtime. Source: https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/tree/4014ca67c96974a5e6d697665baf5351cbfebde6.

@@ -1,0 +1,386 @@
+{
+  "schema": "projectile_invocation_controlled_source_qualification/1",
+  "date": "2026-10-19",
+  "status": "SELECTED_SOURCE_CONTROLLED_FIXTURE_GREEN_FULL_UPSTREAM_PROJECT_UNBUILT_UNSHIPPED_UNPUBLISHED",
+  "issues": [
+    "shcde-naval-mod:N-15",
+    "shcde-byzantine-mod:P-09"
+  ],
+  "upstream": {
+    "commit": "4014ca67c96974a5e6d697665baf5351cbfebde6",
+    "url": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/tree/4014ca67c96974a5e6d697665baf5351cbfebde6",
+    "installedAudit": {
+      "version": "2.14.2.0",
+      "sha256": "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175",
+      "bytes": 1585152,
+      "mvid": "2f5f471f-826c-4734-8649-2b38a19691f5"
+    },
+    "patch": {
+      "file": "UPSTREAM_SOURCE_PROPOSAL.diff",
+      "sha256": "aa3b0dd78864dc1c97324c2e22c52ebf170d738271e15aaa00549633f8238aae",
+      "bytes": 28244
+    },
+    "licence": {
+      "file": "LGPL-3.0.txt",
+      "sha256": "8b0fda3bdf1eb0e6bed38b6743fd7b4e10bb143bb3078b301ab9ca70b1966c7c",
+      "bytes": 7551
+    },
+    "candidateSourceFiles": [
+      {
+        "relative": "src/SHCDESE.BepInEx/Detours/BulkMapLoaderDetours.cs",
+        "sha256": "5a6eb1e7498e3d4e5f8d2b84ee829ea829ae50740f7d33568a206e633294a6d5",
+        "bytes": 19736
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/Detours/BulkProjectileDetours.cs",
+        "sha256": "a252eecb32c97e1811e06f06ffb3b78514b660f6fd2e3fc3e9fed6afee42c927",
+        "bytes": 20892
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/Detours/BulkUnitDetours.cs",
+        "sha256": "6cdb55c8cd33a26673ad32b403c4084bdbffa4341082c9f0c8535d147d976e06",
+        "bytes": 92096
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/EventAPI/ProjectileNativeCallContexts.cs",
+        "sha256": "12b2aaeb709cefdee170d041105e2ddf1141677e89d79a477fae3649e0762f7c",
+        "bytes": 5305
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/EventAPI/ProjectileNativeCalls.cs",
+        "sha256": "2e19e372bfee3e90898b90e573334c191975f5234c1dc8b8763f8749200bbf10",
+        "bytes": 4984
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/EventAPI/ProjectileR3EventHooks.cs",
+        "sha256": "7952176b8baf92a6fba36155e34f15d3c4ec56b1c3b4f594346a58f336c57ea9",
+        "bytes": 2360
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/EventAPI/Units/UnitTakeDamageByProjectileExEventArgs.cs",
+        "sha256": "5fe3c64dd869ffb347183bb840e186489cfe33077801233665c3aaae00c1f83b",
+        "bytes": 1264
+      },
+      {
+        "relative": "src/SHCDESE.BepInEx/ManagedHooks/ILHooks/HUD_InGameMenuILHooks.cs",
+        "sha256": "7c4aa9d36e258912d5f9a13b03e6be5a219bbc69fe09686a8b6a1d11ce733c03",
+        "bytes": 2434
+      }
+    ]
+  },
+  "source2Unchanged": true,
+  "artifactIdentities": {
+    "closedOuterExecution": {
+      "sha256": "32f5e1316c2f134260aa220abf85c3fb464ab347a494eb822eb19701f9340aef",
+      "bytes": 406778
+    },
+    "closedInnerResult": {
+      "sha256": "83102aba7ddab412a33452a33fd1cb053cff807a23ea78bebbc307ad33c33494",
+      "bytes": 220877
+    },
+    "actualCompiler": {
+      "sha256": "84eff31a1ce19b95283bfec828725508d2264ab5f762c593f7e9837ad7b4cd8e",
+      "bytes": 79574
+    },
+    "commandRecords": {
+      "sha256": "66877e58a15631a245cd21c6a380695c4dcc1bae3bb0e315b2d2830e6ba536b8",
+      "bytes": 3823
+    },
+    "runInputBookends": {
+      "sha256": "1cfefd38e1bff1f4b87bd04b5108c616b6c97d2ac0535583a9124aa21f9e7801",
+      "bytes": 99990
+    },
+    "fixtureStdout": {
+      "sha256": "eb3a55f9d56bc3d1952e1b1df0e52fd383cb4e8a88ce90e686278eb6b260822c",
+      "bytes": 820
+    },
+    "fixtureStderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "fixtureProgram": {
+      "sha256": "e4d7d20ace5c72c6ddf14f526b9de4ad092eaa4f3c2c790e09eaab3260e1a6bd",
+      "bytes": 23482
+    },
+    "programOnlyCorrection": {
+      "sha256": "76d5d94e0362ad7e9703c699445709b5f8ec9b29068c0894671e231e0c2a770b",
+      "bytes": 8895
+    },
+    "fixturePlan": {
+      "sha256": "e7bb116bb14fee45803039eee721bb559d66abdb7934acabed1bb6f38a19eb63",
+      "bytes": 7954
+    },
+    "fixtureConfig": {
+      "sha256": "5a3c8a57e2f4d1880fdacbe78f25f8f55ac63521b13eed5e19a7ac7357ee5582",
+      "bytes": 50640
+    },
+    "fixtureStaticInputs": {
+      "sha256": "9ee7076b28e51aa40811b6925c2139e3778356f8b3c370f8eceffab1e06e0c13",
+      "bytes": 62791
+    },
+    "fixtureExportMap": {
+      "sha256": "1c5dee698650bd3a434a46a69fb1b4b9440d5c52da4a2a1894a0880e95d0e339",
+      "bytes": 11536
+    },
+    "sourceExtractionManifest": {
+      "sha256": "334a2836d9b98fc1ab41b5381a5fcffc76f7ade91a1b767c3f90c619252c1641",
+      "bytes": 16049
+    },
+    "source2Handoff": {
+      "sha256": "7fdf6f186019fc800ad7a72ca4f0695e123851ae2d83550fe9178f2f1ec3bf3e",
+      "bytes": 9208
+    },
+    "source2Pins": {
+      "sha256": "0e61241237ed6200097103a5368816fb6edb3e230402972548f7d63eac99ce05",
+      "bytes": 13823
+    },
+    "sourceStaticPeer": {
+      "sha256": "f0efae5af4c495d89abca3ad53e183c4c3126738c4edb84a0df7a290c5f7f265",
+      "bytes": 24051
+    },
+    "p4PreparedHandoff": {
+      "sha256": "97c1c8f948dee762bce186d17c399bda86e1583406c320018db19575f1f259de",
+      "bytes": 6328
+    },
+    "historicalPacket2PathFailure": {
+      "sha256": "3a88de63f384e4e496f14ef622efb08b038bdd874eb3616bb6b2b6aa3a792778",
+      "bytes": 268264
+    },
+    "historicalPacket3CollectorFailure": {
+      "sha256": "d6d5d497bcb2c66c2809e6cab66830b005756e4b8d553229d52a10f3259eab0d",
+      "bytes": 406835
+    },
+    "historicalFirstRunFailure": {
+      "sha256": "a351016bbcb84efca19689a2f6cf079d4b8af490c3ea92bbc778e37dbf2648c0",
+      "bytes": 485015
+    },
+    "historicalFixtureCause": {
+      "sha256": "a2b90a0fbb884ac23d27209cee1842fd48c200c453f9820722ce4895b8dab392",
+      "bytes": 5256
+    },
+    "r3HandlerPrimaryPins": {
+      "sha256": "2c6a5ecbcc0ada824d93a6bfc77814dca83060a881a4628dcfdcc3299e8af59f",
+      "bytes": 1711
+    }
+  },
+  "compiler": {
+    "manualSourceCount": 14,
+    "generatedSourceCount": 2,
+    "actualArgumentCount": 216,
+    "referenceCount": 166,
+    "ancillaryCount": 10,
+    "runtimeArtifactCount": 7,
+    "ancillaryEvidence": "Exact actual10 == pre-Csc-sidecar9 UNION initially-held-SDK9;8 overlaps hash-equal. Static analysislevel9 globalconfig stays initially-held evidence, not a fabricated sidecar.",
+    "generatedInputs": "Pre-Csc hash sidecars plus post-build bookends; not physically held during creation/compilation.",
+    "fullSdkImportFreezeClaimed": false
+  },
+  "execution": {
+    "buildCount": 1,
+    "buildExit": 0,
+    "testRunCount": 1,
+    "testRunExit": 0,
+    "outerSeconds": 6.747470500005875,
+    "outerInputBookendsStable": true,
+    "ownedJobActiveZero": true,
+    "outerHandleCount": 244,
+    "innerHandleCount": 201,
+    "allRecordedClosesTypedIntegerOne": true,
+    "groups": [
+      {
+        "name": "D01-D02 outside and skipped attempts",
+        "result": "PASS",
+        "scope": "Outside-call absence; skipped spawn/damage forwards no Original and creates no active association; skipped spawn has terminal only."
+      },
+      {
+        "name": "D03 escaping Pre and terminal",
+        "result": "PASS",
+        "scope": "Escaping legacy Pre preserves exception identity, publishes PreFailed, and leaves no own active window."
+      },
+      {
+        "name": "D04-D06 Original/Post/raw return",
+        "result": "PASS",
+        "scope": "Delegate lookup failure, Original failure, success with mutable Post return, and escaping Post preserve outcomes and raw Original result."
+      },
+      {
+        "name": "D07-D08 final arguments and retained mutable Pre",
+        "result": "PASS",
+        "scope": "All final mutable Pre fields are frozen; retained mutable Pre cannot retarget the call; Ex caller association remains distinct from native victim fields."
+      },
+      {
+        "name": "D09-D14 nesting and boundary visibility",
+        "result": "PASS",
+        "scope": "Same-kind nesting restores outer state; skipped nesting never becomes current; cross-kind slots remain independent; own notification windows inactive."
+      },
+      {
+        "name": "D10-D12 nested exceptions",
+        "result": "PASS",
+        "scope": "Nested damage and escaping spawn Pre restore the outer state; finite fixture-only source99 guard prevents recursive stand-in failure."
+      },
+      {
+        "name": "D15-D17 reset invalidates before restore/rebase",
+        "result": "PASS",
+        "scope": "Resets invalidate retained/outer snapshots, prevent old-generation restore/rebase, and allow a later new-generation attempt."
+      },
+      {
+        "name": "D18 thread isolation and subsequent-query invalidation",
+        "result": "PASS",
+        "scope": "Separate-thread Current absence and cross-thread reset invalidation on subsequent query; worker released and joined."
+      },
+      {
+        "name": "D19 shared IDs, exact pairs and skipped/failed attempts",
+        "result": "PASS",
+        "scope": "Shared positive IDs, exact Starting/terminal pairs, skipped/failed attempt IDs, readonly value notification types, and cached hidden Subject facade."
+      },
+      {
+        "name": "D21-D25 actual R3 escapes and delivery limit",
+        "result": "PASS",
+        "scope": "Actual R3 captured default handler remains isolated; explicit error callbacks exercise escaping notifications, counters, logger failure, terminal delivery limits, and exception/result preservation."
+      },
+      {
+        "name": "D26 Ex copied association expires at reset",
+        "result": "PASS",
+        "scope": "Copied nullable Ex association retains HasValue after reset while IsActive becomes false."
+      },
+      {
+        "name": "D27 actual unload producer including suppressed notification",
+        "result": "PASS",
+        "scope": "Actual selected unload producer resets even when legacy unload notifications are suppressed."
+      },
+      {
+        "name": "D28 direct new payload allocation interval",
+        "result": "PASS",
+        "scope": "After warmup, 1,000 new Starting/completion notification pairs allocate zero measured thread bytes with no observers and with observers; observed callback count 2,000."
+      },
+      {
+        "name": "D20 actual counter exhaustion algorithm",
+        "result": "PASS",
+        "scope": "Actual counter exhaustion algorithm gives the last positive ID, then disables observation while keeping forwarding and Original exception identity."
+      }
+    ],
+    "directNewNotificationInterval": {
+      "unobservedBytes": 0,
+      "observedBytes": 0,
+      "warmupPairs": 100,
+      "measuredPairs": 1000,
+      "observedCallbacks": 2000,
+      "wholeHitOrGamePerformanceClaimed": false
+    }
+  },
+  "manualSourceIdentities": [
+    {
+      "relative": "source/EventHookBase.cs",
+      "sha256": "1375111f8e3eb9895dc04771aa13eb161b38c498e3fc10f26d024caee233fe41",
+      "bytes": 288
+    },
+    {
+      "relative": "source/EventHookPhase.cs",
+      "sha256": "f9bbb3aa96ad93f4a92ce267a1ff872012a2f568bcdd572063f693cef21e30b5",
+      "bytes": 458
+    },
+    {
+      "relative": "source/MapUnloadEventArgs.cs",
+      "sha256": "3967b567f5a2203fa945d83a050b8d125e020c8635b7e7fc168bc0cbe707f1ff",
+      "bytes": 421
+    },
+    {
+      "relative": "source/ProducerSpans.g.cs",
+      "sha256": "07f036019c63cf2ffee0d1a1714aaea138b6f41f827e9edad7dbb74a787b1555",
+      "bytes": 9198
+    },
+    {
+      "relative": "source/ProjectileHooksSpan.g.cs",
+      "sha256": "abe20a01ffebd6a9175164cca153611fb9affb853e465728732319e86b3557bf",
+      "bytes": 1625
+    },
+    {
+      "relative": "source/ProjectileNativeCallContexts.cs",
+      "sha256": "e101c85b0e781967d0856fa7eb4a4d9b3dfd47d23de2872b277ff0e3c87db22a",
+      "bytes": 5420
+    },
+    {
+      "relative": "source/ProjectileNativeCalls.cs",
+      "sha256": "aa1362f47e2a6927fc57da1a26c84b54415d16656e19a37b780a84f706263e36",
+      "bytes": 5085
+    },
+    {
+      "relative": "source/ProjectileSpawnEventArgs.cs",
+      "sha256": "e99d7ac85d731aa48110966d2baca97d88566a184b2549b25db2233fe0fd5fca",
+      "bytes": 1736
+    },
+    {
+      "relative": "source/ProjectileType.cs",
+      "sha256": "b9b7b7bec6ecaf28f222d10d0119010b53a31d926ae709c35ebef8169a83e37f",
+      "bytes": 1335
+    },
+    {
+      "relative": "source/R3EventHook.cs",
+      "sha256": "e0a252e71867549c05779a858a814303197922d041d87e760ce7477443499181",
+      "bytes": 1275
+    },
+    {
+      "relative": "source/UnitTakeDamageByProjectileEventArgs.cs",
+      "sha256": "b09d7630148504d603b72fb21d205be9aa364754089322acc4f651cca708049f",
+      "bytes": 669
+    },
+    {
+      "relative": "source/UnitTakeDamageByProjectileExEventArgs.cs",
+      "sha256": "c3e16bf33aed4f44fbdae5b1bd19201dbf796c88832f00d85ab305d90ca11092",
+      "bytes": 1292
+    },
+    {
+      "relative": "Program.cs",
+      "sha256": "e4d7d20ace5c72c6ddf14f526b9de4ad092eaa4f3c2c790e09eaab3260e1a6bd",
+      "bytes": 23482
+    },
+    {
+      "relative": "FixtureDoubles.cs",
+      "sha256": "e1085f38c74a31622b7e80ea728e913dc3100813ad7745b041074312905921d6",
+      "bytes": 1657
+    }
+  ],
+  "runtimeArtifactIdentities": [
+    {
+      "name": "Microsoft.Bcl.TimeProvider.dll",
+      "sha256": "693242b67da91af78dda4b91d6020e0b8cda08d4c9102177a12522009ef9b940",
+      "bytes": 32528
+    },
+    {
+      "name": "ProjectileInvocationFixture.deps.json",
+      "sha256": "2858ab5d34dde6681dd15608994be10458c5c4202e8d644c763eb5e1bc811144",
+      "bytes": 1246
+    },
+    {
+      "name": "ProjectileInvocationFixture.dll",
+      "sha256": "f3fb0a1ba92d323bf5baf281a3408d5e4734a1ae227787696fde8fc40372d4d0",
+      "bytes": 47104
+    },
+    {
+      "name": "ProjectileInvocationFixture.pdb",
+      "sha256": "df20558fae9ff7f36a15aa55eb042a2bd00f6f911d6e074178ba060d5004ff5d",
+      "bytes": 23148
+    },
+    {
+      "name": "ProjectileInvocationFixture.runtimeconfig.json",
+      "sha256": "3c0bf772b95c93363a0a14e5df78e4ec408c90f04cb7103205af97b2d276fab0",
+      "bytes": 340
+    },
+    {
+      "name": "R3.dll",
+      "sha256": "8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609",
+      "bytes": 604160
+    },
+    {
+      "name": "R3.xml",
+      "sha256": "327cb74670e7bd4dfca83fdba072bd12b21f3cb04756c4ae5fc78949243a2190",
+      "bytes": 41508
+    }
+  ],
+  "remainingGates": [
+    "Official upstream review/acceptance or separately proved owned capability; no private SE installation.",
+    "Full upstream project compile, public API/ABI and native-hook ownership/coexistence qualification.",
+    "Native caller/victim/projectile identity and dataflow; ambient caller association is not victim provenance.",
+    "Actual Naval protection and Vanguard Runtime migration, nested/skip/exception/lifecycle consumer GREEN.",
+    "Naval archer target filtering, projectile-category scope, and possible kill-phase mismatch remain separate.",
+    "Guarded committed install/rollback and author in-game acceptance; live performance remains unmeasured."
+  ]
+}

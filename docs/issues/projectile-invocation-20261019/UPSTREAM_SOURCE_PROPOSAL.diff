@@ -1,0 +1,493 @@
+--- a/src/SHCDESE.BepInEx/Detours/BulkMapLoaderDetours.cs
++++ b/src/SHCDESE.BepInEx/Detours/BulkMapLoaderDetours.cs
+@@ -169,8 +169,9 @@
+     public delegate Int64 c_game_dll_loadsavegame_delegate(IntPtr fileName, int length, IntPtr retData, byte bLoadingEditorMap);
+     internal static DetourHandle<c_game_dll_loadsavegame_delegate> c_game_dll_loadsavegame_hook = new();
+     public static Int64 c_game_dll_loadsavegame_hook_impl(IntPtr fileName, int length, IntPtr retData, byte bLoadingEditorMap)
+     {
++        ProjectileNativeCalls.ResetSession();
+         try
+         {
+             string safeFileName = new string((char*)fileName, 0, length / 2).TrimEnd('\0');
+             LogHelper.Information($"safeFileName={safeFileName}, length={length}, retData={retData.ToString("X16")}, bLoadingEditorMap={bLoadingEditorMap}");
+@@ -204,8 +205,9 @@
+     public delegate UInt64 c_game_unload_map_delegate(IntPtr pTileManager);
+     internal static DetourHandle<c_game_unload_map_delegate> c_game_unload_map_hook = new();
+     public static UInt64 c_game_unload_map_hook_impl(IntPtr pTileManager)
+     {
++        ProjectileNativeCalls.ResetSession();
+         LogHelper.Information($"pTileManager={pTileManager.ToString("X16")}, preventNotification={_preventUnloadingNotification}");
+         if (_preventUnloadingNotification)
+         {
+             return c_game_unload_map_hook.Original(pTileManager);
+@@ -237,8 +239,9 @@
+     public delegate UInt64 c_game_start_campaign_game_handler_delegate(int campaignMapId);
+     internal static DetourHandle<c_game_start_campaign_game_handler_delegate> c_game_start_campaign_game_handler = new();
+     public unsafe static UInt64 c_game_start_campaign_game_handler_hook_impl(int campaignMapId)
+     {
++        ProjectileNativeCalls.ResetSession();
+         LogHelper.Information($"campaignMapId={campaignMapId}");
+ 
+         try
+         {
+@@ -270,8 +273,9 @@
+     public delegate UInt64 c_game_start_skirmish_game_handler_delegate(IntPtr a1, byte bMultiplayerSave, UInt64 a3);
+     internal static DetourHandle<c_game_start_skirmish_game_handler_delegate> c_game_start_skirmish_game_handler = new();
+     public unsafe static UInt64 c_game_start_skirmish_game_handler_hook_impl(IntPtr a1, byte bMultiplayerSave, UInt64 a3)
+     {
++        ProjectileNativeCalls.ResetSession();
+         LogHelper.Information($"a1={a1.ToString("X16")}, bMultiplayerSave={bMultiplayerSave}, a3={a3}");
+ 
+         try
+         {
+@@ -307,8 +311,9 @@
+     public delegate UInt64 c_game_start_non_skirmish_game_handler_delegate(IntPtr a1, UInt64 a2);
+     internal static DetourHandle<c_game_start_non_skirmish_game_handler_delegate> c_game_start_non_skirmish_game_handler = new();
+     public unsafe static UInt64 c_game_start_non_skirmish_game_handler_hook_impl(IntPtr a1, UInt64 a2)
+     {
++        ProjectileNativeCalls.ResetSession();
+         LogHelper.Information($"a1={a1.ToString("X16")}, a2={a2}");
+ 
+         try
+         {
+@@ -345,8 +350,9 @@
+     public delegate UInt64 c_game_dll_loadmaptoplay_delegate(UInt32 campaignMapID, IntPtr fileName, int length, IntPtr retData, int dummy, IntPtr mapName, int maplength, byte multiplayerSave, int trailType, int trailID, byte allow_classic_bedouins);
+     public static DetourHandle<c_game_dll_loadmaptoplay_delegate> c_game_dll_loadmaptoplay_hook = new();
+     public unsafe static UInt64 c_game_dll_loadmaptoplay_hook_impl(UInt32 campaignMapID, IntPtr fileName, int length, IntPtr retData, int dummy, IntPtr mapName, int maplength, byte multiplayerSave, int trailType, int trailID, byte allow_classic_bedouins)
+     {
++        ProjectileNativeCalls.ResetSession();
+         try
+         {
+             string safeFileName = new string((char*)fileName, 0, length / 2).TrimEnd('\0');
+             string safeMapName = new string((char*)mapName, 0, maplength / 2).TrimEnd('\0');
+--- a/src/SHCDESE.BepInEx/Detours/BulkProjectileDetours.cs
++++ b/src/SHCDESE.BepInEx/Detours/BulkProjectileDetours.cs
+@@ -408,34 +408,58 @@
+     public delegate Int64 c_game_projectile_spawn_delegate(NativePointer<GameProjectile> pProjectileManager, int sourceUnitId, Int16 playerSourceId, int unitPlayerSourceId, int sourceWorldTileX, int sourceWorldTileY, int sourceUnknown, int targetWorldTileX, int targetWorldTileY, int targetUnknown, ProjectileType projectileType_arg, int attackedUnitId);
+     internal static DetourHandle<c_game_projectile_spawn_delegate> c_game_projectile_spawn_hook = new();
+     public static Int64 c_game_projectile_spawn_hook_impl(NativePointer<GameProjectile> pProjectileManager, int sourceUnitId, Int16 playerSourceId, int unitPlayerSourceId, int sourceWorldTileX, int sourceWorldTileY, int sourceElevation, int targetWorldTileX, int targetWorldTileY, int targetElevation, ProjectileType projectileType_arg, int attackedUnitId)
+     {
+-        //LogHelper.Debug($"pProjectileManager={pProjectileManager}, sourceUnitId={sourceUnitId}, playerSourceId={playerSourceId}, unitPlayerSourceId={unitPlayerSourceId}, sourceWorldTileX={sourceWorldTileX}, sourceWorldTileY={sourceWorldTileY}, sourceElevation={sourceElevation}, targetWorldTileX={targetWorldTileX}, targetWorldTileY={targetWorldTileY}, targetElevation={targetElevation}, projectileType_arg={projectileType_arg}, attackedUnitId={attackedUnitId}");
+-        ProjectileSpawnEventArgs eventArgs = new(EventHookPhase.Pre, sourceUnitId, playerSourceId, unitPlayerSourceId,sourceWorldTileX, sourceWorldTileY, sourceElevation, targetWorldTileX, targetWorldTileY, targetElevation, projectileType_arg, attackedUnitId);
+-        ProjectileR3EventHooks.OnProjectileSpawn.Raise(eventArgs);
+-        if (!eventArgs.SkipOriginalFunction)
+-        {
+-            Int64 originalResult = c_game_projectile_spawn_hook.Original(
+-                pProjectileManager,
+-                eventArgs.SourceUnitId,
+-                eventArgs.PlayerSourceId,
+-                eventArgs.UnitPlayerSourceId,
+-                eventArgs.SourceWorldTileX,
+-                eventArgs.SourceWorldTileY,
+-                eventArgs.SourceElevation,
+-                eventArgs.TargetWorldTileX,
+-                eventArgs.TargetWorldTileY,
+-                eventArgs.TargetElevation,
+-                eventArgs.ProjectileType,
+-                eventArgs.AttackedUnitId
+-            );
+-            eventArgs.ReturnValue = originalResult;
+-            ProjectileSpawnEventArgs postEventArgs = new(EventHookPhase.Post, sourceUnitId, playerSourceId, unitPlayerSourceId, sourceWorldTileX, sourceWorldTileY, sourceElevation, targetWorldTileX, targetWorldTileY, targetElevation, projectileType_arg, attackedUnitId)
++        long invocationId = ProjectileNativeCalls.BeginAttempt();
++        long generation = ProjectileNativeCalls.Generation;
++        ProjectileSpawnNativeCall invocation = new(invocationId, generation, new IntPtr(pProjectileManager));
++        bool originalEntered = false, originalReturned = false;
++        Int64 nativeResult = 0;
++        var outcome = ProjectileSpawnInvocationOutcome.PreFailed;
++        try
++        {
++            ProjectileSpawnEventArgs eventArgs = new(EventHookPhase.Pre, sourceUnitId, playerSourceId, unitPlayerSourceId,sourceWorldTileX, sourceWorldTileY, sourceElevation, targetWorldTileX, targetWorldTileY, targetElevation, projectileType_arg, attackedUnitId);
++            ProjectileR3EventHooks.OnProjectileSpawn.Raise(eventArgs);
++            if (!eventArgs.SkipOriginalFunction)
+             {
+-                ReturnValue = originalResult
+-            };
+-            ProjectileR3EventHooks.OnProjectileSpawn.Raise(postEventArgs);
+-            eventArgs.ReturnValue = postEventArgs.ReturnValue;
++                outcome = ProjectileSpawnInvocationOutcome.PreparationFailed;
++                // The new observer cannot retarget the frozen call through the legacy mutable object.
++                var original = c_game_projectile_spawn_hook.Original;
++                invocation = new(invocationId, generation, new IntPtr(pProjectileManager),
++                    eventArgs.SourceUnitId, eventArgs.PlayerSourceId, eventArgs.UnitPlayerSourceId,
++                    eventArgs.SourceWorldTileX, eventArgs.SourceWorldTileY, eventArgs.SourceElevation,
++                    eventArgs.TargetWorldTileX, eventArgs.TargetWorldTileY, eventArgs.TargetElevation,
++                    eventArgs.ProjectileType, eventArgs.AttackedUnitId);
++                ProjectileNativeCalls.NotifySpawnStarting(invocation);
++                var prior = ProjectileNativeCalls.PushSpawn(invocation);
++                outcome = ProjectileSpawnInvocationOutcome.OriginalFailed;
++                try
++                {
++                    originalEntered = true;
++                    nativeResult = original(pProjectileManager, invocation.SourceUnitId,
++                        invocation.PlayerSourceId, invocation.UnitPlayerSourceId,
++                        invocation.SourceWorldTileX, invocation.SourceWorldTileY, invocation.SourceElevation,
++                        invocation.TargetWorldTileX, invocation.TargetWorldTileY, invocation.TargetElevation,
++                        invocation.ProjectileType, invocation.AttackedUnitId);
++                    originalReturned = true;
++                }
++                finally { ProjectileNativeCalls.RestoreSpawn(prior); }
++                outcome = ProjectileSpawnInvocationOutcome.PostFailed;
++                eventArgs.ReturnValue = nativeResult;
++                // Legacy Post intentionally continues to expose the original wrapper input arguments.
++                ProjectileSpawnEventArgs postEventArgs = new(EventHookPhase.Post, sourceUnitId, playerSourceId, unitPlayerSourceId, sourceWorldTileX, sourceWorldTileY, sourceElevation, targetWorldTileX, targetWorldTileY, targetElevation, projectileType_arg, attackedUnitId)
++                {
++                    ReturnValue = nativeResult
++                };
++                ProjectileR3EventHooks.OnProjectileSpawn.Raise(postEventArgs);
++                eventArgs.ReturnValue = postEventArgs.ReturnValue;
++                outcome = ProjectileSpawnInvocationOutcome.Completed;
++            }
++            else outcome = ProjectileSpawnInvocationOutcome.Skipped;
++            return eventArgs.ReturnValue;
+         }
+-        return eventArgs.ReturnValue;
++        finally
++        {
++            ProjectileNativeCalls.NotifySpawnCompleted(invocation, originalEntered, originalReturned, nativeResult, outcome);
++        }
+     }
+ }
+--- a/src/SHCDESE.BepInEx/Detours/BulkUnitDetours.cs
++++ b/src/SHCDESE.BepInEx/Detours/BulkUnitDetours.cs
+@@ -104,9 +104,11 @@
+                 int* pProjectileId = ctx.Pointer->GetStackPtr<int>(0x50);
+                 int* pAttackedUnitId = ctx.Pointer->GetStackPtr<int>(0x30);
+                 Log.Verbose($"c_game_unit_damaged_by_projectile_hook: attackingUnitId={*pAttackingUnitId}, damage={damage}, attackedUnitId={*pAttackedUnitId}, projectileId={*pProjectileId}");
+ 
+-                UnitTakeDamageByProjectileExEventArgs eventArgs = new(EventHookPhase.Pre, *pAttackedUnitId, *pAttackingUnitId, *pProjectileId, damage);
++                ProjectileDamageNativeCall? callerInvocation = ProjectileNativeCalls.TryGetDamageInvocation(out var invocation)
++                    ? invocation : null;
++                UnitTakeDamageByProjectileExEventArgs eventArgs = new(EventHookPhase.Pre, *pAttackedUnitId, *pAttackingUnitId, *pProjectileId, damage, callerInvocation);
+                 UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Raise(eventArgs);
+ 
+                 ctx.Pointer->RBX = (UInt64)eventArgs.Damage;
+             }, new ContextHookOptions() { Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX });
+@@ -1548,18 +1550,26 @@
+     public static Int64 c_game_unit_takedamage_projectile_hook_impl(NativePointer<GameUnitManager> pGameUnitManager, int attackedUnitId, int projectileId, int value)
+     {
+         LogHelper.Verbose($"pGameUnitManager={new IntPtr(pGameUnitManager).ToString("X16")}, attackedUnitId={attackedUnitId}, projectileId={projectileId}, value={value}");
+ 
++        long invocationId = ProjectileNativeCalls.BeginAttempt();
++        long generation = ProjectileNativeCalls.Generation;
+         UnitTakeDamageByProjectileEventArgs eventArgs = new(EventHookPhase.Pre, attackedUnitId, projectileId, value);
+         UnitR3EventHooks.OnUnitTakeProjectileDamage.Raise(eventArgs);
+         if (!eventArgs.SkipOriginalFunction)
+         {
+-            Int64 originalResult = c_game_unit_takedamage_projectile_hook.Original(
+-                pGameUnitManager,
+-                eventArgs.AttackedUnitId,
+-                eventArgs.ProjectileId,
+-                eventArgs.UnknownBool
+-            );
++            // Preserve the legacy delegate-before-argument evaluation order. Freeze only after Pre.
++            var original = c_game_unit_takedamage_projectile_hook.Original;
++            ProjectileDamageNativeCall invocation = new(invocationId, generation, new IntPtr(pGameUnitManager),
++                eventArgs.AttackedUnitId, eventArgs.ProjectileId, eventArgs.UnknownBool);
++            var prior = ProjectileNativeCalls.PushDamage(invocation);
++            Int64 originalResult;
++            try
++            {
++                originalResult = original(pGameUnitManager, invocation.AttackedUnitId,
++                    invocation.ProjectileId, invocation.UnknownBool);
++            }
++            finally { ProjectileNativeCalls.RestoreDamage(prior); }
+             eventArgs.ReturnValue = originalResult;
+             UnitTakeDamageByProjectileEventArgs postEventArgs = new(EventHookPhase.Post, attackedUnitId, projectileId, value)
+             {
+                 ReturnValue = originalResult
+--- /dev/null
++++ b/src/SHCDESE.BepInEx/EventAPI/ProjectileNativeCallContexts.cs
+@@ -0,0 +1,115 @@
++using System;
++using SHCDESE.Interop.Enums;
++
++namespace SHCDESE.EventAPI;
++
++/// <summary>
++/// Frozen final arguments of an observed SE projectile-damage wrapper call.
++/// This identifies the caller invocation, not the native provenance of the Ex hook's stack IDs.
++/// A copied value remains descriptive after the call; IsActive is true only for the current
++/// thread's innermost observed damage Original call in the same session generation.
++/// </summary>
++public readonly struct ProjectileDamageNativeCall
++{
++    public long InvocationId { get; }
++    public long SessionGeneration { get; }
++    public IntPtr Manager { get; }
++    public int AttackedUnitId { get; }
++    public int ProjectileId { get; }
++    public int UnknownBool { get; }
++    public bool IsActive => ProjectileNativeCalls.IsActive(this);
++
++    internal ProjectileDamageNativeCall(long id, long generation, IntPtr manager,
++        int attackedUnitId, int projectileId, int unknownBool)
++    {
++        InvocationId = id; SessionGeneration = generation; Manager = manager;
++        AttackedUnitId = attackedUnitId; ProjectileId = projectileId; UnknownBool = unknownBool;
++    }
++}
++
++/// <summary>Final native spawn arguments, frozen after all legacy Pre observers and the skip decision.
++/// No source-unit global identity or native projectile generation is inferred from these slots.
++/// IsActive describes this thread's innermost observed spawn Original call; an enclosing damage
++/// Original call can independently remain active.</summary>
++public readonly struct ProjectileSpawnNativeCall
++{
++    public long InvocationId { get; }
++    public long SessionGeneration { get; }
++    public bool HasFinalArguments { get; }
++    public IntPtr Manager { get; }
++    public int SourceUnitId { get; }
++    public short PlayerSourceId { get; }
++    public int UnitPlayerSourceId { get; }
++    public int SourceWorldTileX { get; }
++    public int SourceWorldTileY { get; }
++    public int SourceElevation { get; }
++    public int TargetWorldTileX { get; }
++    public int TargetWorldTileY { get; }
++    public int TargetElevation { get; }
++    public ProjectileType ProjectileType { get; }
++    public int AttackedUnitId { get; }
++    public bool IsActive => ProjectileNativeCalls.IsActive(this);
++
++    internal ProjectileSpawnNativeCall(long id, long generation, IntPtr manager)
++    {
++        this = default;
++        InvocationId = id; SessionGeneration = generation; Manager = manager;
++    }
++
++    internal ProjectileSpawnNativeCall(long id, long generation, IntPtr manager,
++        int sourceUnitId, short playerSourceId, int unitPlayerSourceId,
++        int sourceWorldTileX, int sourceWorldTileY, int sourceElevation,
++        int targetWorldTileX, int targetWorldTileY, int targetElevation,
++        ProjectileType projectileType, int attackedUnitId)
++    {
++        InvocationId = id; SessionGeneration = generation; HasFinalArguments = true; Manager = manager;
++        SourceUnitId = sourceUnitId; PlayerSourceId = playerSourceId; UnitPlayerSourceId = unitPlayerSourceId;
++        SourceWorldTileX = sourceWorldTileX; SourceWorldTileY = sourceWorldTileY; SourceElevation = sourceElevation;
++        TargetWorldTileX = targetWorldTileX; TargetWorldTileY = targetWorldTileY; TargetElevation = targetElevation;
++        ProjectileType = projectileType; AttackedUnitId = attackedUnitId;
++    }
++}
++
++public enum ProjectileSpawnInvocationOutcome
++{
++    PreFailed,
++    Skipped,
++    PreparationFailed,
++    OriginalFailed,
++    PostFailed,
++    Completed
++}
++
++/// <summary>Observer-only signal before the frozen call is invoked. Its invocation is not yet active.
++/// This readonly value cannot veto or retarget the call. Slots require the consumer's identity checks.</summary>
++public readonly struct ProjectileSpawnInvocationStarting
++{
++    public EventHookPhase Phase => EventHookPhase.Pre;
++    public ProjectileSpawnNativeCall Invocation { get; }
++    internal ProjectileSpawnInvocationStarting(ProjectileSpawnNativeCall invocation)
++    { Invocation = invocation; }
++}
++
++/// <summary>Observer-only terminal signal, including skip and escaping legacy failures.
++/// OriginalEntered means reaching the managed delegate invocation expression, not proof that
++/// the target or native instructions executed. NativeResult is the unmodified Original delegate
++/// return, valid only when OriginalReturned is true; it does not prove native execution.
++/// The terminal's own invocation is inactive; an enclosing observed invocation may still be active.</summary>
++public readonly struct ProjectileSpawnInvocationCompleted
++{
++    public EventHookPhase Phase => EventHookPhase.Post;
++    public ProjectileSpawnNativeCall Invocation { get; }
++    public bool OriginalEntered { get; }
++    public bool OriginalReturned { get; }
++    public long NativeResult { get; }
++    public ProjectileSpawnInvocationOutcome Outcome { get; }
++    public bool SessionInvalidated { get; }
++
++    internal ProjectileSpawnInvocationCompleted(ProjectileSpawnNativeCall invocation,
++        bool entered, bool returned, long nativeResult, ProjectileSpawnInvocationOutcome outcome)
++    {
++        Invocation = invocation;
++        OriginalEntered = entered; OriginalReturned = returned; NativeResult = nativeResult; Outcome = outcome;
++        SessionInvalidated = !ProjectileNativeCalls.IsGenerationCurrent(invocation.SessionGeneration);
++    }
++}
+--- /dev/null
++++ b/src/SHCDESE.BepInEx/EventAPI/ProjectileNativeCalls.cs
+@@ -0,0 +1,101 @@
++using System;
++using System.Threading;
++using SHCDESE.Logging;
++
++namespace SHCDESE.EventAPI;
++
++/// <summary>
++/// Typed observation of the two existing SE projectile producers. This is not a native hook broker.
++/// No context is installed by legacy Pre/Post notifications. Only the actual Original call window
++/// is active. IDs are shared across both producers and never reused by this loaded SE instance;
++/// exhaustion disables observation, while existing native forwarding continues unchanged.
++/// </summary>
++public static class ProjectileNativeCalls
++{
++    [ThreadStatic] private static ProjectileDamageNativeCall damage;
++    [ThreadStatic] private static ProjectileSpawnNativeCall spawn;
++    private static long nextId, generation = 1, escapingNotificationFailures;
++    private static int exhausted;
++
++    public static long EscapingNotificationFailures => Interlocked.Read(ref escapingNotificationFailures);
++    internal static long Generation => Interlocked.Read(ref generation);
++
++    internal static long BeginAttempt()
++    {
++        if (Volatile.Read(ref exhausted) != 0) return 0;
++        long id = Interlocked.Increment(ref nextId);
++        if (id > 0) return id;
++        Volatile.Write(ref exhausted, 1);
++        return 0;
++    }
++
++    internal static bool IsGenerationCurrent(long value) =>
++        Volatile.Read(ref exhausted) == 0 && value == Generation;
++
++    public static bool TryGetDamageInvocation(out ProjectileDamageNativeCall invocation)
++    {
++        invocation = damage;
++        if (IsActive(invocation)) return true;
++        invocation = default; return false;
++    }
++
++    public static bool TryGetSpawnInvocation(out ProjectileSpawnNativeCall invocation)
++    {
++        invocation = spawn;
++        if (IsActive(invocation)) return true;
++        invocation = default; return false;
++    }
++
++    internal static bool IsActive(ProjectileDamageNativeCall value) => value.InvocationId > 0 &&
++        IsGenerationCurrent(value.SessionGeneration) && damage.InvocationId == value.InvocationId &&
++        damage.SessionGeneration == value.SessionGeneration;
++
++    internal static bool IsActive(ProjectileSpawnNativeCall value) => value.InvocationId > 0 && value.HasFinalArguments &&
++        IsGenerationCurrent(value.SessionGeneration) && spawn.InvocationId == value.InvocationId &&
++        spawn.SessionGeneration == value.SessionGeneration;
++
++    internal static ProjectileDamageNativeCall PushDamage(ProjectileDamageNativeCall value)
++    { var prior = damage; damage = IsGenerationCurrent(value.SessionGeneration) ? value : default; return prior; }
++    internal static void RestoreDamage(ProjectileDamageNativeCall prior) =>
++        damage = IsGenerationCurrent(prior.SessionGeneration) ? prior : default;
++
++    internal static ProjectileSpawnNativeCall PushSpawn(ProjectileSpawnNativeCall value)
++    { var prior = spawn; spawn = IsGenerationCurrent(value.SessionGeneration) ? value : default; return prior; }
++    internal static void RestoreSpawn(ProjectileSpawnNativeCall prior) =>
++        spawn = IsGenerationCurrent(prior.SessionGeneration) ? prior : default;
++
++    // Called from actual map/reset producers, including the UI-only unload notification.
++    // Invalidating the generation rejects retained values on every thread and prevents a finally
++    // from restoring an outer context from the previous session. This is not an atomic lease.
++    internal static void ResetSession()
++    {
++        if (Interlocked.Increment(ref generation) <= 0) Volatile.Write(ref exhausted, 1);
++        damage = default; spawn = default;
++    }
++
++    internal static void NotifySpawnStarting(ProjectileSpawnNativeCall invocation)
++    {
++        if (invocation.InvocationId <= 0 || !invocation.HasFinalArguments ||
++            !IsGenerationCurrent(invocation.SessionGeneration)) return;
++        try { ProjectileR3EventHooks.RaiseSpawnInvocationStarting(
++            new ProjectileSpawnInvocationStarting(invocation)); }
++        catch (Exception ex) { RecordEscapingNotificationFailure(ex); }
++    }
++
++    internal static void NotifySpawnCompleted(ProjectileSpawnNativeCall invocation, bool entered,
++        bool returned, long nativeResult, ProjectileSpawnInvocationOutcome outcome)
++    {
++        if (invocation.InvocationId <= 0) return;
++        try { ProjectileR3EventHooks.RaiseSpawnInvocationCompleted(
++            new ProjectileSpawnInvocationCompleted(invocation, entered, returned, nativeResult, outcome)); }
++        catch (Exception ex) { RecordEscapingNotificationFailure(ex); }
++    }
++
++    private static void RecordEscapingNotificationFailure(Exception error)
++    {
++        // R3 normally absorbs observer errors; this counts only errors escaping its error handler.
++        if (Interlocked.Increment(ref escapingNotificationFailures) != 1) return;
++        try { LogHelper.Error(error, "Projectile native-invocation notification failed; later escaping failures are counted"); }
++        catch (Exception) { } // Additive diagnostics must not replace a legacy result or exception.
++    }
++}
+--- a/src/SHCDESE.BepInEx/EventAPI/ProjectileR3EventHooks.cs
++++ b/src/SHCDESE.BepInEx/EventAPI/ProjectileR3EventHooks.cs
+@@ -1,5 +1,6 @@
+-﻿using SHCDESE.EventAPI.Projectiles;
++﻿using R3;
++using SHCDESE.EventAPI.Projectiles;
+ using SHCDESE.Lua.DocsGen;
+ 
+ namespace SHCDESE.EventAPI;
+ 
+@@ -13,8 +14,24 @@
+     /// </summary>
+     [LuaApiExport("OnProjectileSpawn")]
+     public static readonly R3EventHook<ProjectileSpawnEventArgs> OnProjectileSpawn = new();
+ 
++    // Standard R3 value subjects avoid per-call payload objects. Cache each read-only facade once;
++    // exposing the Subject itself would let callers publish or dispose it through a public cast.
++    private static readonly Subject<ProjectileSpawnInvocationStarting> spawnInvocationStarting = new();
++    private static readonly Subject<ProjectileSpawnInvocationCompleted> spawnInvocationCompleted = new();
++
++    /// <summary>Observer-only signal after final Pre arguments/skip decision, before Original.
++    /// Its own invocation is not active yet; it cannot veto or mutate the frozen native call.</summary>
++    public static readonly Observable<ProjectileSpawnInvocationStarting> OnProjectileSpawnInvocationStarting = spawnInvocationStarting.AsObservable();
++
++    /// <summary>Observer-only terminal signal, including skip/escaping legacy failures.
++    /// The invocation is inactive here. NativeResult excludes legacy Post return-value edits.</summary>
++    public static readonly Observable<ProjectileSpawnInvocationCompleted> OnProjectileSpawnInvocationCompleted = spawnInvocationCompleted.AsObservable();
++
++    internal static void RaiseSpawnInvocationStarting(ProjectileSpawnInvocationStarting value) => spawnInvocationStarting.OnNext(value);
++    internal static void RaiseSpawnInvocationCompleted(ProjectileSpawnInvocationCompleted value) => spawnInvocationCompleted.OnNext(value);
++
+     /// <summary>
+     /// Fired when a projectile is deleted.
+     /// </summary>
+     [LuaApiExport("OnProjectileDelete")]
+--- a/src/SHCDESE.BepInEx/EventAPI/Units/UnitTakeDamageByProjectileExEventArgs.cs
++++ b/src/SHCDESE.BepInEx/EventAPI/Units/UnitTakeDamageByProjectileExEventArgs.cs
+@@ -3,8 +3,12 @@
+ namespace SHCDESE.EventAPI.Units;
+ 
+ public class UnitTakeDamageByProjectileExEventArgs : EventHookBase
+ {
++    /// <summary>Observed ambient Original caller, when available. This does not validate the
++    /// native provenance of AttackedUnitId/AttackingUnitId/ProjectileId in this Ex event.</summary>
++    public ProjectileDamageNativeCall? CallerInvocation { get; }
++
+     // --- Input/Output Parameters ---
+     public Int32 AttackedUnitId { get; set; }
+     public Int32 AttackingUnitId { get; set; }
+     public Int32 ProjectileId { get; set; }
+@@ -17,5 +21,11 @@
+         AttackingUnitId = attackingUnitId;
+         ProjectileId = projectileId;
+         Damage = damage;
+     }
++
++    internal UnitTakeDamageByProjectileExEventArgs(EventHookPhase phase, Int32 attackedUnitId, Int32 attackingUnitId, Int32 projectileId, Int32 damage, ProjectileDamageNativeCall? callerInvocation)
++        : this(phase, attackedUnitId, attackingUnitId, projectileId, damage)
++    {
++        CallerInvocation = callerInvocation;
++    }
+ }
+--- a/src/SHCDESE.BepInEx/ManagedHooks/ILHooks/HUD_InGameMenuILHooks.cs
++++ b/src/SHCDESE.BepInEx/ManagedHooks/ILHooks/HUD_InGameMenuILHooks.cs
+@@ -44,8 +44,9 @@
+             try
+             {
+                 // We need to do this, since the game doesnt actually unload the active map from the map natively
+                 // but for our case, it would be advantageous to think it has been unloaded.
++                ProjectileNativeCalls.ResetSession();
+                 MapLoaderR3EventHooks.OnUnloadMap.Raise(new MapUnloadEventArgs(EventHookPhase.Pre, IntPtr.Zero));
+             } 
+             catch (Exception ex)
+             {
