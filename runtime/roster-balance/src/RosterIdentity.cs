@@ -10,7 +10,9 @@ namespace ByzantineStats
         private const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         private readonly FieldInfo hopField, riderField, unitsField;
         private readonly object hop, rider, units;
-        private readonly MethodInfo hopRead, riderRead, unitsRead;
+        private delegate void PreviewRead(int slot, out int global, out bool exact);
+        private readonly PreviewRead hopRead, riderRead;
+        private readonly MethodInfo unitsRead;
         private readonly PropertyInfo unitsReady, key, loadout;
 
         internal RosterIdentity(Type previewType, Type unitsType)
@@ -38,13 +40,16 @@ namespace ByzantineStats
             type.GetField(name, Static) ?? throw new MissingFieldException(type.FullName, name);
         private static object RequireLive(FieldInfo field) =>
             field.GetValue(null) ?? throw new InvalidOperationException("Identity owner not ready: " + field.Name);
-        private static MethodInfo PreviewReader(object owner)
+        private static PreviewRead PreviewReader(object owner)
         {
             MethodInfo m = owner.GetType().GetMethod("ReadIdentity", Instance, null,
                 new[] { typeof(int), typeof(int).MakeByRefType(), typeof(bool).MakeByRefType() }, null);
-            if (m?.ReturnType != typeof(void) || !m.GetParameters()[1].IsOut || !m.GetParameters()[2].IsOut)
+            ParameterInfo[] p = m?.GetParameters();
+            if (m?.ReturnType != typeof(void) || p?.Length != 3 ||
+                p[0].ParameterType != typeof(int) || p[1].ParameterType != typeof(int).MakeByRefType() ||
+                p[2].ParameterType != typeof(bool).MakeByRefType() || !p[1].IsOut || !p[2].IsOut)
                 throw new MissingMethodException("Preview ReadIdentity ABI changed.");
-            return m;
+            return (PreviewRead)Delegate.CreateDelegate(typeof(PreviewRead), owner, m);
         }
         internal bool Ready
         {
@@ -56,18 +61,18 @@ namespace ByzantineStats
                 catch { return false; }
             }
         }
-        private static bool Matches(MethodInfo read, object owner, int slot, uint global)
+        private static bool Matches(PreviewRead read, int slot, uint global)
         {
-            object[] args = { slot, 0, false }; read.Invoke(owner, args);
-            return args[1] is int g && g > 0 && (uint)g == global && args[2] is bool exact && exact;
+            read(slot, out int g, out bool exact);
+            return g > 0 && (uint)g == global && exact;
         }
         internal string Resolve(int slot, uint global)
         {
             if (slot <= 0 || global == 0 || !Ready) return null;
             try
             {
-                if (Matches(hopRead, hop, slot, global)) return "byzantine:hoplite";
-                if (Matches(riderRead, rider, slot, global)) return "byzantine:border_rider";
+                if (Matches(hopRead, slot, global)) return "byzantine:hoplite";
+                if (Matches(riderRead, slot, global)) return "byzantine:border_rider";
                 object[] args = { slot, 0, null, 0, 0 };
                 if (!(bool)unitsRead.Invoke(units, args) || args[1] is not int g || g <= 0 ||
                     (uint)g != global || args[2] == null) return null;

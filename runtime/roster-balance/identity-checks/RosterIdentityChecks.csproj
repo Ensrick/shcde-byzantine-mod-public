@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../src/RosterIdentity.cs" Link="RosterIdentity.cs" />
+    <Reference Include="RosterIdentityOwner"><HintPath>$(ControlledOwnerAssembly)</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <Target Name="RequireControlledOwner" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(ControlledOwnerAssembly)' == '' or !Exists('$(ControlledOwnerAssembly)')"
+           Text="Build the separate Owner/IdentityOwner.csproj into a fresh owned directory and set ControlledOwnerAssembly to that DLL." />
+  </Target>
+</Project>
