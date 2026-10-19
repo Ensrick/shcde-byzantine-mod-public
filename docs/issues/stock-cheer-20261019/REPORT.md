@@ -97,3 +97,60 @@ Commit `4d806184` added Arabian Swordsman idle 320–335 to native victory
 all later phase changes and the terminal pose. The prior maintained old/new
 selector proof checked 17,920 supported combinations, 29,061 refusals and
 430,080 protected responses. This newer stock-path correction preserves it.
+## 2026-10-19 UTC: Preview stock Pikeman source correction
+
+The separate GM40 stock route now shares idle eligibility 192–253 between drawing
+and refresh. It formerly queued sit frames 222–253 but rejected them at draw.
+It also used the siege-only facing field. A stock-only reader now validates an
+exact positive global ID, alive Pikeman carrier 25, absent Hoplite tag, supported
+map rotation and the named native direction 0–7 under the existing engine lock.
+The direction is already camera-relative and is used directly.
+
+The existing Binding receives one StockCheerGlobal integer, assigned only after
+successful final stock sprite assignment. ReadIdentity may update Binding.Global
+on every native paint; the separate pin prevents a second paint from adopting a
+recycled generation. Invalid held context replays its latest recorded native
+request once through the existing release path, then queues no invalid unowned
+stock paint. Missing fresh-binding/removal lifecycle delivery is conservatively
+refused; actual lifecycle delivery remains untested.
+
+The two-file correction preserves HopliteCelebrateSequence and HopliteAlertSequence
+byte-for-byte, together with private art, selection, timing and ladder behavior.
+It preserves the 140-update/40 Hz visual audition and writes no simulation state,
+order, counter, art, sound or save data. Stock eligibility follows the latest
+native idle request, as in the six Units routes; a new AI order can briefly
+precede the next native image. No private AI-state gate was added to stock.
+
+The bounded selected-source oldRED/newGREEN qualification ran 277,865 checks per
+mode, including 277,760 draws: 62 idle inputs, 4 camera rotations, 8 directions and 140
+updates. The old alert-idle grid fails 117,600 facing cases; its sit-idle grid fails
+all 143,360 cases. The candidate passes all 22 groups, including actual-shaped
+ReadIdentity G1-to-G2 overwrite before repeated paints, refusal without pin
+adoption, context-loss restoration, native-reference/alternate arguments and
+stock/private held-before-first-Refresh expiry. Existing Preview expiry already
+works, so no cadence change was needed. Both owned processes closed with no
+active descendants; 43 bookended inputs remained unchanged. Independent source,
+extraction and recorded-result review found no concrete defect within that scope.
+
+The actual fixture and compiler wrapper are maintained under
+`runtime/preview/checks/stock-cheer/`, with a focused source-extraction driver
+and README. The driver reads an explicit commit, uses the existing bounded
+Windows job/input-lock helper, supports the pre-fix 4196ab44 RED baseline, and
+writes only to a fresh ignored work directory. The C# fixture and PowerShell
+wrapper are unchanged qualified bytes. The new driver port awaits one bounded
+committed integration run; it has not yet been represented as executed evidence.
+Existing foreign Preview Program.cs/project work is preserved.
+
+These controls execute selected actual stock/helper/reader/Refresh bodies and
+native-record/identity-overwrite slices under declared CLR doubles. Full paint
+hook, initializer, event lifecycle, menu/scheduler, real Unity/native memory,
+materials, private final art, sprite pixels and live acceptance remain open.
+Baseline direct cursor/tag guard REDs qualify the new helper contract and do not
+prove a failure in the complete old hook. Full Preview plugin compilation,
+provider ABI/coexistence/install and author acceptance are separate gates.
+
+This makes the seventh native-stock route source-corrected alongside the six
+Units routes. It does not complete every stock troop: Arabian Archer's victory
+range overlaps shooting art, five other victory-state types reuse idle art,
+and the other audited troop/siege handlers lack this native victory trigger.
+Their gesture/art policy and visible acceptance remain open.
