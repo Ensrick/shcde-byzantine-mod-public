@@ -19,6 +19,8 @@
     <Compile Include="..\src\MissingSlotLogBudget.cs" Link="MissingSlotLogBudget.cs" />
     <Compile Include="SpriteLogChecks.cs" />
     <Compile Include="..\src\SpriteLogState.cs" Link="SpriteLogState.cs" />
+    <Compile Include="VanguardLogChecks.cs" />
+    <Compile Include="..\src\VanguardRouteLogState.cs" Link="VanguardRouteLogState.cs" />
     <Compile Include="..\src\SelectionBarPolicy.cs" Link="SelectionBarPolicy.cs" />
     <Compile Include="Metadata.cs" />
     <Compile Include="TeamMaskChecks.cs" />

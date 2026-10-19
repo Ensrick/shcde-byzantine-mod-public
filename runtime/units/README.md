@@ -502,3 +502,12 @@ dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --sprite-log-keys
 ```
 
 This early mode runs 21 managed checks for the actual typed `SpriteLogState` helper: variant/category isolation, full signed numeric keys, first-observation behavior and warmed duplicate loops. Applied, remap, clip and conflict loops each reject 100,000 duplicate observations with zero allocated bytes. A separate positive allocation control must report a bounded value above zero; its byte size is not fixed by the oracle. The summary schema is `units-sprite-log-key-checks/1`. No art, native hooks or Unity rendering is executed. These checks preserve the maintained project's Core/Shared runtime dependencies and do not establish in-game performance or installation.
+## Focused Vanguard route-log key checks
+
+After building the existing UnitsChecks project, run:
+
+```powershell
+dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --vanguard-route-logs-only
+```
+
+This early mode runs 18 managed checks against the actual BCL `VanguardRouteLogState` helper. It covers native-slot/action and art-slot/gait categories, full signed owner identity, independent flags, equal-hash distinct keys, the unchanged 64-record cap and labels for the 64th record. Warmed duplicate and capped loops each reject 100,000 observations with zero allocated bytes. A separate allocation control must report a bounded positive value; its byte size is not fixed by the oracle. The machine-readable summary is `units-vanguard-route-log-checks/1`. This mode does not call `VanguardGait.Observe`, the real logger, Unity or native/render code, and does not establish game performance or installation.

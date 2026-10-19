@@ -25,8 +25,8 @@ namespace ByzantineUnits
             return hasFrame(chosen) ? chosen : mappedSlot;
         }
 
-        private static readonly HashSet<string> observations = new HashSet<string>();
-        private const int ObservationLimit = 64;
+        private static readonly VanguardRouteLogState observations = new VanguardRouteLogState();
+        private const int ObservationLimit = VanguardRouteLogState.Limit;
         /// <summary>At most64 first action/bank/gait observations per process.
         /// No disk writes, input or native mutation. This sees assignment at our
         /// hook, not the camera or a later competing hook.</summary>
@@ -35,12 +35,8 @@ namespace ByzantineUnits
             bool motionRead, bool baseBankReuse, bool assigned)
         {
             if (log == null || observations.Count >= ObservationLimit) return;
-            string action = nativeSlot < 512 ? "movement" : nativeSlot < 768 ? "melee" :
-                nativeSlot < 888 ? "dig" : nativeSlot < 984 ? "climb" :
-                nativeSlot < 1496 ? "idle" : nativeSlot < 1752 ? "throw" : "death_or_other";
-            string gait = artSlot >= 0 && artSlot < 512 ? (artSlot < 256 ? "walk" : "run") : "other";
-            string key = action + ":" + owner + ":" + gait + ":" + baseBankReuse + ":" + alternate;
-            if (!observations.Add(key)) return;
+            if (!observations.TryObserve(nativeSlot, artSlot, owner, baseBankReuse, alternate,
+                out string action, out string gait)) return;
             log.LogInfo("VANGUARD_ROUTE {\"global\":" + global + ",\"native\":" + nativeSlot +
                 ",\"art\":" + artSlot + ",\"owner\":" + owner + ",\"facing\":" + facing +
                 ",\"alternate\":" + alternate.ToString().ToLowerInvariant() +

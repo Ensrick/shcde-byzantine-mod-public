@@ -31,6 +31,17 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--vanguard-route-logs-only")
+        {
+            VanguardLogChecks.Result result = VanguardLogChecks.Check(Report);
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                schema = "units-vanguard-route-log-checks/1", rawExit = failures == 0 ? 0 : 1,
+                totalCases = result.TotalCases, failedNames = result.FailedNames,
+                observations = result.Observations,
+                scope = "Actual BCL Vanguard route-log state only; no VanguardGait/real logger/Unity hook/native/render/full SDK/installed/game-performance acceptance"
+            }));
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 1 && args[0] == "--sprite-log-keys-only")
         {
             SpriteLogChecks.Result result = SpriteLogChecks.Check(Report);
@@ -107,6 +118,7 @@ internal static class Program
         CheckSlotRemap();
         MissingSlotLogChecks.Check(Report);
         SpriteLogChecks.Check(Report);
+        VanguardLogChecks.Check(Report);
         SentinelSlotChecks.Check(Report);
         SentinelGameplayChecks.Check(Report);
         FireSiphonerAnimationChecks.Check(Report);
