@@ -84,8 +84,15 @@ read a constant offset as an RVA. Now:
   returns `void modreq(IsExternalInit)`, and counting it as a push (f287147f, found in review) put
   the walk one slot off, so `Check(parameter, 0x2000, new Holder { X = 5 })` read 0x2000 as the
   RVA (a false shared-site warning, and against a baseline SE a false NEW-conflict error);
-- a site still has to point into an executable section of CrusaderDE.dll, and keeps the 16-byte
-  window; guard lengths (for example 64 or 0x114B bytes) are not modelled.
+- a site still has to point into an executable section of CrusaderDE.dll. Ordinary inferred sites
+  keep the 16-byte window. `OwnedLiveEntryLength` recognizes one complete supported release-IL shape,
+  the strict byte loop used by `HybridController.Check`: allocation/copy32 from `module+rva`, a
+  zero-based loop comparing every byte with `image[rva+i]`, and unconditional throw on inequality.
+  These proven live spans use32 bytes. It does not interpret arbitrary loops or infer ownership from
+  a method name, an image hash length, or `Marshal.Copy` alone; unsupported bodies retain16.
+  Image-only hashes64/0x114B and call-only classifiers remain distinct from live pristine ownership.
+  The synthetic fixture includes hook-at-entry+20/+31 conflicts, adjacency at+32, a renamed strict
+  helper, and lookalike/copy/loop/index negatives. It performs no native memory writes.
 
 Live install 2026-10-11 (SE 2.14.1): 56 -> 79 plugin native sites, no new error; three new
 shared-site warnings (MountedHybrid 0xE2610 and 0x196280, Preview 0xEDF0), all present with the

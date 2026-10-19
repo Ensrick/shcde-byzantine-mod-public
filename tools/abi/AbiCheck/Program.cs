@@ -679,8 +679,8 @@ static class NativeSites
                 for (int i = 0; i < ins.Count; i++)
                 {
                     if (ins[i].OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj && ins[i].Operand is MethodReference callee)
-                        foreach (var (name, rva) in RvaArguments(md.Body, i, callee, ref joins))
-                            if (image.IsCode(rva)) sites.Add(new Site(t.Name + "." + md.Name + ":" + name, rva, 16));
+                        foreach (var (name, rva, length) in RvaArguments(md.Body, i, callee, ref joins))
+                            if (image.IsCode(rva)) sites.Add(new Site(t.Name + "." + md.Name + ":" + name, rva, length));
                     if (ins[i].OpCode.Code == Code.Ldstr && SeHookMap.IsPattern(ins[i].Operand as string))
                     {
                         var s = (string)ins[i].Operand;
@@ -697,10 +697,10 @@ static class NativeSites
         return sites.DistinctBy(x => (x.Rva, x.Length)).ToList();
     }
 
-    // The constant RVAs passed to the call at body.Instructions[at], as (site name, RVA).
-    static List<(string Name, long Rva)> RvaArguments(MethodBody body, int at, MethodReference callee, ref HashSet<Instruction> joins)
+    // Constant RVA calls, with a proven owned-live length or the existing inferred16-byte window.
+    static List<(string Name, long Rva, int Length)> RvaArguments(MethodBody body, int at, MethodReference callee, ref HashSet<Instruction> joins)
     {
-        var found = new List<(string, long)>();
+        var found = new List<(string, long, int)>();
         if (!callee.Parameters.Any(p => IsInteger(p.ParameterType))) return found;
         MethodDefinition def;
         try { def = callee.Resolve(); } catch (AssemblyResolutionException) { return found; } // the link check reports it
@@ -721,9 +721,64 @@ static class NativeSites
                 offset = o.Value;
             }
             var name = callee.Name == "FromRva" ? "FromRva" : callee.DeclaringType.Name + "." + callee.Name + "(" + def.Parameters[k].Name + ")";
-            found.Add((offset == 0 ? name : $"{name}(+{offset})", rva.Value + offset));
+            found.Add((offset == 0 ? name : $"{name}(+{offset})", rva.Value + offset,
+                hookTarget ? 16 : OwnedLiveEntryLength(def, k)));
         }
         return found;
+    }
+
+    // Recognize the complete release-IL contract used by HybridController.Check, not its name.
+    // Its 64-byte image hash is not live ownership: only the copied bytes, each compared with
+    // image[rva+i] and throwing on inequality, require a pristine live span. Call-only classifiers,
+    // image guards and unsupported bodies keep the existing conservative 16-byte annotation.
+    static int OwnedLiveEntryLength(MethodDefinition method, int rvaParameter)
+    {
+        const string Span = "System.ReadOnlySpan`1<System.Byte>";
+        if (!method.IsStatic || method.HasGenericParameters || !method.HasBody || rvaParameter != 2 ||
+            method.ReturnType.FullName != "System.Void" || method.Parameters.Count != 4 ||
+            !method.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(new[] { "System.IntPtr", Span, "System.Int32", "System.String" })) return 16;
+        var body = method.Body;
+        if (body.ExceptionHandlers.Count != 0 || body.Variables.Count != 2 ||
+            body.Variables[0].VariableType.FullName != "System.Byte[]" || body.Variables[1].VariableType.FullName != "System.Int32") return 16;
+        // Framework names alone are not proof: a plugin-local Marshal.Copy may be a no-op.
+        if (method.Module.TypeSystem.CoreLibrary is not AssemblyNameReference core ||
+            core.Name is not ("mscorlib" or "System.Private.CoreLib" or "System.Runtime")) return 16;
+        bool FrameworkOwner(TypeReference type) => type.GetElementType().Scope is AssemblyNameReference scope &&
+            (scope.FullName == core.FullName || (type.GetElementType().FullName == "System.ReadOnlySpan`1" &&
+                scope.Name == "System.Memory" && Convert.ToHexString(scope.PublicKeyToken) == "CC7B13FFCD2DDD51"));
+        if (!method.Parameters.All(p => FrameworkOwner(p.ParameterType)) ||
+            !FrameworkOwner(body.Variables[0].VariableType) || !FrameworkOwner(body.Variables[1].VariableType)) return 16;
+        // Whole body, including branch destinations: a matching copy/compare subsequence is insufficient.
+        var ins = body.Instructions;
+        Code Normalize(Code c) => c switch { Code.Ldc_I4_S => Code.Ldc_I4, Code.Ldarga_S => Code.Ldarga,
+            Code.Br_S => Code.Br, Code.Beq_S => Code.Beq, Code.Blt_S => Code.Blt, _ => c };
+        Code[] shape = {
+            Code.Ldarg_1, Code.Ldarg_2, Code.Ldc_I4, Code.Ldarg_3, Code.Ldstr, Code.Call,
+            Code.Ldc_I4, Code.Newarr, Code.Stloc_0, Code.Ldarg_0, Code.Ldarg_2, Code.Call,
+            Code.Ldloc_0, Code.Ldc_I4_0, Code.Ldc_I4, Code.Call, Code.Ldc_I4_0, Code.Stloc_1, Code.Br,
+            Code.Ldloc_0, Code.Ldloc_1, Code.Ldelem_U1, Code.Ldarga, Code.Ldarg_2, Code.Ldloc_1, Code.Add, Code.Call, Code.Ldind_U1, Code.Beq,
+            Code.Ldstr, Code.Ldarga, Code.Ldstr, Code.Call, Code.Ldstr, Code.Call, Code.Newobj, Code.Throw,
+            Code.Ldloc_1, Code.Ldc_I4_1, Code.Add, Code.Stloc_1, Code.Ldloc_1, Code.Ldloc_0, Code.Ldlen, Code.Conv_I4, Code.Blt, Code.Ret };
+        if (!ins.Select(i => Normalize(i.OpCode.Code)).SequenceEqual(shape)) return 16;
+        int Constant(int at) => Convert.ToInt32(ins[at].Operand);
+        bool Call(int at, string type, string name, string result, params string[] parameters) =>
+            ins[at].Operand is MethodReference m && m.DeclaringType.FullName == type && m.Name == name &&
+            (at == 5 || FrameworkOwner(m.DeclaringType)) &&
+            (at != 26 || m.DeclaringType.Scope.ToString() == method.Parameters[1].ParameterType.Scope.ToString()) &&
+            m.HasThis == (at is 26 or 32 or 35) && !m.ExplicitThis && !m.HasGenericParameters &&
+            m.ReturnType.FullName == result && m.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(parameters);
+        if (Constant(2) != 64 || Constant(6) != 32 || Constant(14) != 32 ||
+            ins[7].Operand is not TypeReference element || element.FullName != "System.Byte" || !FrameworkOwner(element) ||
+            ins[22].Operand != method.Parameters[1] || ins[30].Operand != method.Parameters[2] ||
+            ins[18].Operand != ins[41] || ins[28].Operand != ins[37] || ins[45].Operand != ins[19] ||
+            !Call(5, "ByzantineUnits.NativeGuard", "RequireImageBytes", "System.Void", Span, "System.Int32", "System.Int32", "System.String", "System.String") ||
+            !Call(11, "System.IntPtr", "op_Addition", "System.IntPtr", "System.IntPtr", "System.Int32") ||
+            !Call(15, "System.Runtime.InteropServices.Marshal", "Copy", "System.Void", "System.IntPtr", "System.Byte[]", "System.Int32", "System.Int32") ||
+            !Call(26, Span, "get_Item", "!0& modreq(System.Runtime.InteropServices.InAttribute)", "System.Int32") ||
+            !Call(32, "System.Int32", "ToString", "System.String", "System.String") ||
+            !Call(34, "System.String", "Concat", "System.String", "System.String", "System.String", "System.String") ||
+            !Call(35, "System.InvalidOperationException", ".ctor", "System.Void", "System.String")) return 16;
+        return 32;
     }
 
     static bool IsInteger(TypeReference t) => t.MetadataType is MetadataType.Int32 or MetadataType.UInt32 or MetadataType.Int64 or MetadataType.UInt64 or MetadataType.IntPtr or MetadataType.UIntPtr;

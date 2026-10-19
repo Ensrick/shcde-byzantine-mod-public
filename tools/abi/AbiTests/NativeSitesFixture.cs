@@ -95,6 +95,25 @@ static class NativeSitesFixture
             fx.Il.Emit(OpCodes.Ldstr, SePattern); fx.Il.Emit(OpCodes.Pop);
         });
 
+        // The actual MountedHybrid owned-entry helper compares 32 live bytes. A hook at +20 or
+        // +31 is a conflict; +32 is adjacent. Image hashes and call-only classifiers own no such span.
+        Add("LiveEntry20", 1, new[] { "Install:Guard.Check(rva) [0x1FEC,+32)" }, "strict live check includes byte +20", fx => fx.LiveCall(0x1FEC));
+        Add("LiveEntry31", 1, new[] { "Install:Guard.Check(rva) [0x1FE1,+32)" }, "strict live check includes its final byte +31", fx => fx.LiveCall(0x1FE1));
+        Add("LiveEntryEnd", 1, Array.Empty<string>(), "byte +32 is outside the strict live span", fx => fx.LiveCall(0x1FE0));
+        Add("RenamedLiveEntry", 1, new[] { "Install:Guard.OwnedEntry(rva) [0x1FEC,+32)" }, "proof follows the whole body, not the method name", fx => fx.LiveCall(0x1FEC, "OwnedEntry"));
+        Add("NamedCheckOnly", 1, Array.Empty<string>(), "a method named Check without a live comparison stays16", fx => fx.LiveCall(0x1FEC, variant: "name-only"));
+        Add("ImageOnly64", 1, Array.Empty<string>(), "a64-byte image hash does not own live bytes", fx =>
+        {
+            var image = fx.Helper("RequireImageBytes", true, ("image", fx.M.TypeSystem.Object), ("rva", fx.M.TypeSystem.Int32), ("length", fx.M.TypeSystem.Int32));
+            fx.Il.Emit(OpCodes.Ldnull); fx.Il.Emit(OpCodes.Ldc_I4, 0x1FEC); fx.Il.Emit(OpCodes.Ldc_I4, 64); fx.Il.Emit(OpCodes.Call, image);
+        });
+        Add("CallOnly32", 1, Array.Empty<string>(), "copying32 bytes to a call-only classifier is not strict ownership", fx => fx.LiveCall(0x1FEC, "RequireCallable", "call-only"));
+        Add("FakeFrameworkOwner", 1, Array.Empty<string>(), "a plugin-local same-name Marshal.Copy is not the framework primitive", fx => fx.LiveCall(0x1FEC, variant: "fake-owner"));
+        Add("ShortLiveCopy", 1, Array.Empty<string>(), "a16-byte copy cannot prove a32-byte pristine span", fx => fx.LiveCall(0x1FEC, variant: "short-copy"));
+        Add("ReversedLiveCompare", 1, Array.Empty<string>(), "throwing on equality is not a mismatch guard", fx => fx.LiveCall(0x1FEC, variant: "reversed"));
+        Add("SkippedLiveLoop", 1, Array.Empty<string>(), "a loop that bypasses comparisons cannot prove ownership", fx => fx.LiveCall(0x1FEC, variant: "skipped-loop"));
+        Add("ShiftedLiveImage", 1, Array.Empty<string>(), "comparison against another image offset is not the same span", fx => fx.LiveCall(0x1FEC, variant: "shifted-image"));
+
         // ---- further constant shapes a compiler emits for the same calls ----
         Add("LegacyFromRva", 1, new[] { "Install:FromRva [0x2008,+16)" }, "ldc.i8 into a one-argument FromRva(uint64 rva)", fx =>
         {
@@ -271,6 +290,73 @@ static class NativeSitesFixture
             m.Body.GetILProcessor().Emit(OpCodes.Ret);
             return m;
         }
+        // A Cecil fixture of the complete release IL of HybridController.Check. Its framework
+        // declarations below are linkable stubs only: these native-memory methods are never executed.
+        public void LiveCall(int rva, string name = "Check", string variant = "strict")
+        {
+            var core = M.TypeSystem.CoreLibrary;
+            var spanType = new TypeReference("System", "ReadOnlySpan`1", M, core, true);
+            spanType.GenericParameters.Add(new GenericParameter("T", spanType));
+            var span = new GenericInstanceType(spanType); span.GenericArguments.Add(M.TypeSystem.Byte);
+            var check = Method(Guard, name, M.TypeSystem.Void, true, ("module", M.TypeSystem.IntPtr), ("image", span), ("rva", M.TypeSystem.Int32), ("hash", M.TypeSystem.String));
+            var il = check.Body.GetILProcessor();
+            MethodReference Ref(string type, string member, TypeReference result, bool self, params TypeReference[] ps)
+            {
+                int dot = type.LastIndexOf('.');
+                var owner = new TypeReference(type[..dot], type[(dot + 1)..], M, core, type is "System.IntPtr" or "System.Int32");
+                var method = new MethodReference(member, result, owner) { HasThis = self };
+                foreach (var p in ps) method.Parameters.Add(new ParameterDefinition(p));
+                return method;
+            }
+            if (variant == "name-only") il.Emit(OpCodes.Ret);
+            else
+            {
+                var native = new TypeDefinition("ByzantineUnits", "NativeGuard", TypeAttributes.Public | TypeAttributes.Class, M.TypeSystem.Object); M.Types.Add(native);
+                var image = Method(native, "RequireImageBytes", M.TypeSystem.Void, true, ("image", span), ("rva", M.TypeSystem.Int32), ("length", M.TypeSystem.Int32), ("hash", M.TypeSystem.String), ("what", M.TypeSystem.String));
+                image.Body.GetILProcessor().Emit(OpCodes.Ret);
+                var array = new ArrayType(M.TypeSystem.Byte);
+                check.Body.Variables.Add(new VariableDefinition(array)); check.Body.Variables.Add(new VariableDefinition(M.TypeSystem.Int32));
+                il.Emit(OpCodes.Ldarg_1); il.Emit(OpCodes.Ldarg_2); il.Emit(OpCodes.Ldc_I4_S, (sbyte)64); il.Emit(OpCodes.Ldarg_3); il.Emit(OpCodes.Ldstr, "mounted hybrid dependency"); il.Emit(OpCodes.Call, image);
+                il.Emit(OpCodes.Ldc_I4_S, (sbyte)32); il.Emit(OpCodes.Newarr, M.TypeSystem.Byte); il.Emit(OpCodes.Stloc_0);
+                il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Ldarg_2); il.Emit(OpCodes.Call, Ref("System.IntPtr", "op_Addition", M.TypeSystem.IntPtr, false, M.TypeSystem.IntPtr, M.TypeSystem.Int32));
+                il.Emit(OpCodes.Ldloc_0); il.Emit(OpCodes.Ldc_I4_0); il.Emit(OpCodes.Ldc_I4_S, (sbyte)(variant == "short-copy" ? 16 : 32));
+                MethodReference copy = Ref("System.Runtime.InteropServices.Marshal", "Copy", M.TypeSystem.Void, false, M.TypeSystem.IntPtr, array, M.TypeSystem.Int32, M.TypeSystem.Int32);
+                if (variant == "fake-owner")
+                {
+                    var fake = new TypeDefinition("System.Runtime.InteropServices", "Marshal", TypeAttributes.Public | TypeAttributes.Class, M.TypeSystem.Object); M.Types.Add(fake);
+                    copy = Method(fake, "Copy", M.TypeSystem.Void, true, ("source", M.TypeSystem.IntPtr), ("destination", array), ("startIndex", M.TypeSystem.Int32), ("length", M.TypeSystem.Int32));
+                    ((MethodDefinition)copy).Body.GetILProcessor().Emit(OpCodes.Ret);
+                }
+                il.Emit(OpCodes.Call, copy);
+                if (variant == "call-only")
+                {
+                    var classify = Helper("ClassifyCallable", true, ("live", array)); il.Emit(OpCodes.Ldloc_0); il.Emit(OpCodes.Call, classify); il.Emit(OpCodes.Ret);
+                }
+                else
+                {
+                    var loop = Instruction.Create(OpCodes.Ldloc_0); var increment = Instruction.Create(OpCodes.Ldloc_1);
+                    var test = Instruction.Create(OpCodes.Ldloc_1); var ret = Instruction.Create(OpCodes.Ret);
+                    il.Emit(OpCodes.Ldc_I4_0); il.Emit(OpCodes.Stloc_1); il.Emit(OpCodes.Br_S, test);
+                    il.Append(loop); il.Emit(OpCodes.Ldloc_1); il.Emit(OpCodes.Ldelem_U1); il.Emit(OpCodes.Ldarga_S, check.Parameters[1]);
+                    il.Emit(variant == "shifted-image" ? OpCodes.Ldc_I4_0 : OpCodes.Ldarg_2); il.Emit(OpCodes.Ldloc_1); il.Emit(OpCodes.Add);
+                    var spanParameter = spanType.GenericParameters[0];
+                    var item = new MethodReference("get_Item", new RequiredModifierType(new TypeReference("System.Runtime.InteropServices", "InAttribute", M, core), new ByReferenceType(spanParameter)), span) { HasThis = true };
+                    item.Parameters.Add(new ParameterDefinition(M.TypeSystem.Int32)); il.Emit(OpCodes.Call, item); il.Emit(OpCodes.Ldind_U1);
+                    il.Emit(variant == "reversed" ? OpCodes.Bne_Un_S : OpCodes.Beq_S, increment);
+                    il.Emit(OpCodes.Ldstr, "Mounted hybrid conflict at RVA "); il.Emit(OpCodes.Ldarga_S, check.Parameters[2]); il.Emit(OpCodes.Ldstr, "X");
+                    il.Emit(OpCodes.Call, Ref("System.Int32", "ToString", M.TypeSystem.String, true, M.TypeSystem.String)); il.Emit(OpCodes.Ldstr, "; existing detour retained.");
+                    il.Emit(OpCodes.Call, Ref("System.String", "Concat", M.TypeSystem.String, false, M.TypeSystem.String, M.TypeSystem.String, M.TypeSystem.String));
+                    il.Emit(OpCodes.Newobj, Ref("System.InvalidOperationException", ".ctor", M.TypeSystem.Void, true, M.TypeSystem.String)); il.Emit(OpCodes.Throw);
+                    il.Append(increment); il.Emit(OpCodes.Ldc_I4_1); il.Emit(OpCodes.Add); il.Emit(OpCodes.Stloc_1);
+                    il.Append(test); il.Emit(OpCodes.Ldloc_0); il.Emit(OpCodes.Ldlen); il.Emit(OpCodes.Conv_I4); il.Emit(OpCodes.Blt_S, variant == "skipped-loop" ? ret : loop); il.Append(ret);
+                }
+            }
+            var value = new VariableDefinition(span); Install.Body.Variables.Add(value);
+            Il.Emit(OpCodes.Ldloca, value); Il.Emit(OpCodes.Initobj, span);
+            Il.Emit(OpCodes.Ldc_I4_0); Il.Emit(OpCodes.Conv_I); Il.Emit(OpCodes.Ldloc, value);
+            Il.Emit(OpCodes.Ldc_I4, rva); Il.Emit(OpCodes.Ldstr, "fixture hash"); Il.Emit(OpCodes.Call, check);
+        }
+
         public MethodDefinition Ctor(params (string, TypeReference)[] ps)
         {
             var m = new MethodDefinition(".ctor", MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName, M.TypeSystem.Void);
@@ -345,9 +431,28 @@ static class NativeSitesFixture
         m.Types.Add(obj);
         var vt = new TypeDefinition("System", "ValueType", TypeAttributes.Public | TypeAttributes.Class | TypeAttributes.Abstract, obj);
         m.Types.Add(vt);
-        foreach (var n in new[] { "Void", "Boolean", "Int32", "UInt32", "Int64", "UInt64", "IntPtr", "UIntPtr" })
+        foreach (var n in new[] { "Void", "Boolean", "Byte", "Int32", "UInt32", "Int64", "UInt64", "IntPtr", "UIntPtr" })
             m.Types.Add(new TypeDefinition("System", n, TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.SequentialLayout, vt));
-        m.Types.Add(new TypeDefinition("System", "String", TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.Class, obj));
+        var str = new TypeDefinition("System", "String", TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.Class, obj); m.Types.Add(str);
+        // A newly constructed core module has no metadata reader. Primitive references from an
+        // ordinary fixture module preserve ECMA primitive signature codes, unlike TypeDefinitions.
+        var primitive = NewAssembly("FixturePrimitiveReferences").MainModule.TypeSystem;
+        var voidType = primitive.Void; var byteType = primitive.Byte;
+        var integerType = primitive.Int32; var stringType = primitive.String; var pointerType = primitive.IntPtr;
+        var intptr = m.Types.Single(t => t.Name == "IntPtr");
+        var int32 = m.Types.Single(t => t.Name == "Int32");
+        var add = Method(intptr, "op_Addition", pointerType, true, ("value", pointerType), ("offset", integerType));
+        add.Body.GetILProcessor().Emit(OpCodes.Ldc_I4_0); add.Body.GetILProcessor().Emit(OpCodes.Conv_I); add.Body.GetILProcessor().Emit(OpCodes.Ret);
+        var format = Method(int32, "ToString", stringType, false, ("format", stringType)); format.Body.GetILProcessor().Emit(OpCodes.Ldnull); format.Body.GetILProcessor().Emit(OpCodes.Ret);
+        var concat = Method(str, "Concat", stringType, true, ("a", stringType), ("b", stringType), ("c", stringType)); concat.Body.GetILProcessor().Emit(OpCodes.Ldnull); concat.Body.GetILProcessor().Emit(OpCodes.Ret);
+        var exception = new TypeDefinition("System", "InvalidOperationException", TypeAttributes.Public | TypeAttributes.Class, obj); m.Types.Add(exception);
+        var ctor = Method(exception, ".ctor", voidType, false, ("message", stringType)); ctor.Body.GetILProcessor().Emit(OpCodes.Ret);
+        var marshal = new TypeDefinition("System.Runtime.InteropServices", "Marshal", TypeAttributes.Public | TypeAttributes.Class, obj); m.Types.Add(marshal);
+        var copy = Method(marshal, "Copy", voidType, true, ("source", pointerType), ("destination", new ArrayType(byteType)), ("startIndex", integerType), ("length", integerType)); copy.Body.GetILProcessor().Emit(OpCodes.Ret);
+        var attr = new TypeDefinition("System.Runtime.InteropServices", "InAttribute", TypeAttributes.Public | TypeAttributes.Class, obj); m.Types.Add(attr);
+        var span = new TypeDefinition("System", "ReadOnlySpan`1", TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.SequentialLayout, vt); m.Types.Add(span);
+        var parameter = new GenericParameter("T", span); span.GenericParameters.Add(parameter);
+        var item = Method(span, "get_Item", new RequiredModifierType(attr, new ByReferenceType(parameter)), false, ("index", integerType)); item.Body.GetILProcessor().Emit(OpCodes.Ldc_I4_0); item.Body.GetILProcessor().Emit(OpCodes.Conv_U); item.Body.GetILProcessor().Emit(OpCodes.Ret);
         return a;
     }
 
