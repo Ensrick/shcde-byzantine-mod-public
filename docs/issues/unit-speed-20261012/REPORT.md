@@ -147,8 +147,17 @@ reports zero even for its positive allocation control, so allocation is
 unavailable there. No Mono memory saving or live FPS improvement is inferred.
 One existing contained execution closes all six commands (expected old RED),
 three actual Csc builds, stable source/compiler/runtime bookends and typed
-handles in 42.855 seconds with no cleanup errors. This is a direct-Csc proof; the
-unchanged SDK projects still need their committed-source port qualification.
+handles in 42.855 seconds with no cleanup errors. That pair is a direct-Csc proof.
+
+The exact `ad5c5cff` committed-source SDK port now passes all 61 .NET controls
+through the unchanged owner/checks projects and their original source links.
+Both actual builds retain Csc argument/source captures and binlogs; the checks
+reference the exact emitted owner DLL. Five offline commands exit zero, raw and
+summary paths remain distinct under Windows case folding, and all declared
+inputs and owned handle closures remain stable in 47.956 seconds. Each 100,000
+call path still measures 2,400,000 allocated bytes; the positive control measures
+155,648. Baseline and Mono were not replayed. This verifies maintained project
+wiring, with native behavior and production release still separate.
 
 Private actual readback fc1d6cf1 and independent review 910d8408 bind the exact
 50f64881 adapter and controlled-owner source. Source admission does not activate

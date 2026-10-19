@@ -51,7 +51,9 @@ the existing contained copied-Mono host; it is not a second test implementation.
 Agent qualification reuses the existing bounded identity runner and Mono
 embedding helper, with source/compiler/runtime pins, actual command arguments,
 raw results, deadlines and real handle closure. The private paired proof used
-direct Csc against pinned copied BCL references, not an SDK project build;
-SDK-project qualification is a separate port when required. Do not add another
-process framework or download a replacement runtime. P-12/PERF-02 remain open
-for their other requirements and author in-game acceptance.
+direct Csc against pinned copied BCL references. The exact `ad5c5cff` committed
+SDK owner/checks project port also passed all 61 .NET controls with original
+project links, captured Csc inputs and both build binlogs. It repeated neither
+the baseline nor Mono. Do not add another process framework or download a
+replacement runtime. P-12/PERF-02 remain open for their other requirements and
+author in-game acceptance.
