@@ -366,3 +366,10 @@ the private JSON cannot be retargeted. Exact-path five-target ABI and genuine
 compiler records can be reused with explicit currentCompilerInputClosure binding.
 Raw PG2 FAIL/798 and prior failed callers remain preserved. No installation,
 gameplay, shader/pixel, native coexistence or performance acceptance is granted.
+## Fixed owner MSBuild response evidence (2026-10-19)
+
+The opt-in candidate-6d/1 source profile binds the exact reviewed provider/compiler origin and distinguishes historical PNG qualification from the current DDS comparison baseline. A missing command-line informational-version property requires actual generated AssemblyInfo, held inputs, six original Csc sidecars and typed emitted metadata. The legacy f9 and literal-inline routes remain available.
+
+The fixed owner response reader preserves the original literal argv. It verifies one held globals.rsp, the observed property layout, four raw input maps and all three original closed phase commands through the existing Windows parser. Source and output namespaces may differ; Preview generated data remains tied to the frozen source export. The raw comparison and complete source/body/inventory/producer/final-facts checks remain unchanged.
+
+The focused run passed47 unittest methods before a later actual-RSP diagnostic precondition failed on CRLF. Its outer exit1 remains FAIL. A separate corrected actual-only continuation passed five original RSP cases and21 refusals with35 stable inputs; it replayed zero unittest methods. The same-size carrier mutation preserved parsed properties, declared hash/length and all four maps and refused at raw hash validation. These finite controls do not issue full compiler/scope/admission DATA. Historical import gaps require a new fully held cohort; all raw PG2 FAIL/798 reports and live acceptance gates remain preserved.

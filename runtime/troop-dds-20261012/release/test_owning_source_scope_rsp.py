@@ -1,4 +1,4 @@
-"""Pure metadata regressions for the production fixed PG MSBuild globals guard.
+"""Pure metadata regressions for fixed PG globals and owning source binders.
 
 Run this file with Python, or use unittest discovery. The production module is
 loaded from this file's directory; no copied helper or private capture fixture is
@@ -12,6 +12,7 @@ import copy
 import hashlib
 import importlib.util
 import ntpath
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -180,6 +181,477 @@ class FixedPgGlobalsTests(unittest.TestCase):
         self.set_raw(state, b"\n".join(lines) + b"\n")
         with self.assertRaises(ValueError):
             self.invoke(state)
+
+
+class SourceReviewOriginTests(unittest.TestCase):
+    def policy(self):
+        return {'sourceAuthorityProfile': 'candidate-6d/1',
+                'sourceCommit': '6d5a8112d3073f52403c314c9606891836e7ff8c',
+                'sourceEvidence': [
+                    {'source': 'evidence/semantic-join.json', 'sha256': '33e1e070e4548ee44b6d7818e68c3b3e28240d7d72150fb4ee3dae6d4e742dbc', 'bytes': 3924},
+                    {'source': 'evidence/semantic-readback.json', 'sha256': 'bb47bf50181961564231d269273c9a7d7b09eb4d5ef03ead2b8c3407bb19fdae', 'bytes': 51206},
+                    {'source': 'evidence/body-review.json', 'sha256': '28ab48b6aa43d75b21b6bea72ffb385ce4d36474e15c72b1c9f400f94f615d94', 'bytes': 220410}]}
+
+    def test_explicit_six_d_and_legacy_origin_are_distinct(self):
+        policy = self.policy()
+        self.assertEqual(SCOPE.source_review_authority(policy), 'candidate-6d')
+        legacy = {'sourceCommit': 'f9a0bdc771322e0becaef72d96f11781757ece08'}
+        self.assertEqual(SCOPE.source_review_authority(legacy), 'legacy-f9')
+        self.assertEqual(SCOPE.compiler_source_origin(policy['sourceCommit'], policy, 'candidate-6d'), policy['sourceCommit'])
+        self.assertEqual(SCOPE.compiler_source_origin(policy['sourceCommit'], legacy, 'legacy-f9'), policy['sourceCommit'])
+        with self.assertRaises(ValueError):
+            SCOPE.compiler_source_origin(legacy['sourceCommit'], legacy, 'legacy-f9')
+        with self.assertRaises(ValueError):
+            SCOPE.compiler_source_origin('22b313120208fd1d95d0963f236ce69b04c1c353', policy, 'candidate-6d')
+
+    def test_explicit_profile_cannot_omit_current_capture(self):
+        legacy = {'sourceCommit': 'f9a0bdc771322e0becaef72d96f11781757ece08'}
+        self.assertIsNone(SCOPE.current_compiler_input_closure({}, {}, legacy, {}, lambda ref: None))
+        with self.assertRaises(ValueError):
+            SCOPE.current_compiler_input_closure({}, {}, self.policy(), {}, lambda ref: None)
+
+    def test_authority_mixtures_and_incomplete_evidence_are_refused(self):
+        mutations = [
+            ('missing_profile', lambda p: p.pop('sourceAuthorityProfile')),
+            ('unknown_profile', lambda p: p.__setitem__('sourceAuthorityProfile', 'any-reviewed-commit')),
+            ('wrong_origin', lambda p: p.__setitem__('sourceCommit', '22b313120208fd1d95d0963f236ce69b04c1c353')),
+            ('missing_evidence', lambda p: p['sourceEvidence'].pop()),
+            ('duplicate_evidence', lambda p: p['sourceEvidence'].__setitem__(1, copy.deepcopy(p['sourceEvidence'][0]))),
+            ('changed_hash', lambda p: p['sourceEvidence'][0].__setitem__('sha256', 'c' * 64)),
+            ('changed_length', lambda p: p['sourceEvidence'][0].__setitem__('bytes', 3925)),
+            ('source_collision', lambda p: p['sourceEvidence'][1].__setitem__('source', p['sourceEvidence'][0]['source'].upper())),
+            ('absolute_artifact', lambda p: p['sourceEvidence'][0].__setitem__('source', 'C:/evidence.json')),
+            ('legacy_evidence', lambda p: p['sourceEvidence'][0].__setitem__('sha256', 'ce3d227ea43403a8ce33bc7c2125e32cfaed30551d849b96425616acf6802172')),
+        ]
+        for name, mutate in mutations:
+            with self.subTest(name=name):
+                policy = self.policy(); mutate(policy)
+                with self.assertRaises(ValueError):
+                    SCOPE.source_review_authority(policy)
+
+
+class HistoricalQualificationRoleTests(unittest.TestCase):
+    # Real original indexed PNG and installed current DDS roles. The raw fresh
+    # comparison baseline equals current DDS for all five; it is never rewritten.
+    CASES = [
+        ('ByzantineTeamHeraldry', 'cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f', 'd33c2e0d5fd26e11bb4d20be758aa6f4824b342fef714fd212a6180eba2d11aa'),
+        ('ByzantinePreview', '4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73', '390233616e91c6125531ee60fbb16667805875e5e0790624b2665a52bf8c3928'),
+        ('ByzantineUnits', '178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec', 'ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7'),
+        ('ByzantineIconBearerController', 'e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2', '070219208beac577e934f2a715a609f135b5130a6482553f660bc0823d854d05'),
+        ('ByzantineBorderRiderActions', 'ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559', '93b6dee9407cc620455a356cdd63db87b013f71722a46ac10046fbcb8ef88669')]
+
+    def fixture(self, name, old, current):
+        facts = SCOPE.SIX_D_BASELINE_ROLES[name]
+        ref = {'source': 'qualifications/' + name + '.json',
+               'sha256': facts['qualificationSHA256'], 'bytes': facts['qualificationBytes']}
+        scope = {'beforeSHA256': current, 'historicalQualification': {'role': 'historical-png', 'baselineSHA256': old, 'evidence': copy.deepcopy(ref)}}
+        row = {'provider': name, 'beforeSHA256': current}
+        wanted = {'scopeAdmission': {'baselineSHA256': old, 'baselineQualification': copy.deepcopy(ref)}}
+        recipe = {'candidateStackContextSHA256': 'a' * 64}
+        return scope, row, wanted, recipe
+
+    def test_five_current_comparisons_keep_separate_historical_qualification(self):
+        for name, old, current in self.CASES:
+            with self.subTest(provider=name):
+                scope, row, wanted, recipe = self.fixture(name, old, current)
+                before = copy.deepcopy((scope, row))
+                self.assertEqual(SCOPE.historical_qualification(scope, row, wanted, recipe, 'candidate-6d'),
+                                 wanted['scopeAdmission']['baselineQualification'])
+                self.assertEqual((scope, row), before)
+                self.assertEqual(scope['beforeSHA256'], current)
+
+    def test_role_hash_and_evidence_swaps_are_refused(self):
+        for name, old, current in self.CASES:
+            mutations = [
+                ('comparison_relabel', lambda s, r, w, p: s.__setitem__('beforeSHA256', old)),
+                ('transaction_relabel', lambda s, r, w, p: r.__setitem__('beforeSHA256', old)),
+                ('qualification_relabel', lambda s, r, w, p: s['historicalQualification'].__setitem__('baselineSHA256', current)),
+                ('wrong_role', lambda s, r, w, p: s['historicalQualification'].__setitem__('role', 'current-dds')),
+                ('provider_qualification_relabel', lambda s, r, w, p: w['scopeAdmission'].__setitem__('baselineSHA256', current)),
+                ('evidence_hash', lambda s, r, w, p: s['historicalQualification']['evidence'].__setitem__('sha256', 'e' * 64)),
+                ('evidence_length', lambda s, r, w, p: s['historicalQualification']['evidence'].__setitem__('bytes', 1)),
+                ('qualification_shape', lambda s, r, w, p: s['historicalQualification'].__setitem__('passed', True)),
+                ('missing_context', lambda s, r, w, p: p.pop('candidateStackContextSHA256')),
+            ]
+            for reason, mutate in mutations:
+                with self.subTest(provider=name, reason=reason):
+                    state = self.fixture(name, old, current); mutate(*state)
+                    with self.assertRaises(ValueError):
+                        SCOPE.historical_qualification(*state, 'candidate-6d')
+
+    def test_legacy_coupling_is_preserved(self):
+        name, old, current = self.CASES[0]
+        scope, row, wanted, recipe = self.fixture(name, old, current)
+        scope = {'beforeSHA256': old, 'baselineQualification': wanted['scopeAdmission']['baselineQualification']}
+        row['beforeSHA256'] = old
+        self.assertEqual(SCOPE.historical_qualification(scope, row, wanted, recipe, 'legacy-f9'), scope['baselineQualification'])
+        row['beforeSHA256'] = current
+        with self.assertRaises(ValueError):
+            SCOPE.historical_qualification(scope, row, wanted, recipe, 'legacy-f9')
+
+
+
+
+class CurrentInformationalVersionTests(unittest.TestCase):
+    def fixture(self):
+        root = r'X:\owning-info\source'
+        obj = r'X:\owning-info\outputs\preview\obj'
+        project = 'runtime/preview/ByzantinePreview.csproj'
+        project_path = ntpath.join(root, project.replace('/', '\\'))
+        generated_path = ntpath.join(obj, 'Release', 'ByzantinePreview.AssemblyInfo.cs')
+        version = '0.1.15'
+        dll_sha, project_sha = 'd' * 64, 'c' * 64
+        documents = {}
+        def put(name, value):
+            raw = json.dumps(value, sort_keys=True).encode()
+            ref = {'source': 'proof/' + name + '.json', 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+            documents[ref['source']] = (copy.deepcopy(ref), value)
+            return ref
+        def pinrow(raw):
+            return {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+        source = ('// <auto-generated>\nusing System.Reflection;\n'
+                  '[assembly: System.Reflection.AssemblyInformationalVersionAttribute("' + version + '")]\n').encode()
+        generated = {'path': generated_path, **pinrow(source), 'base64': base64.b64encode(source).decode()}
+        source_pin = pinrow(source)
+        argv = ['-p:SourceRevisionId=' + '6d5a8112d3073f52403c314c9606891836e7ff8c',
+                '-p:IncludeSourceRevisionInInformationalVersion=false', '-p:BaseIntermediateOutputPath=' + obj + '\\']
+        canonical = {'argv': argv, 'sourceRoot': root, 'project': {'path': project_path, 'sha256': project_sha}}
+        canonical_ref = put('canonical', canonical)
+        bundle = {'schema': 'troop_dds_compiler_sidecar_bytes/1', 'artifacts': []}
+        phases = []
+        for tag in ('capture', 'build1', 'build2'):
+            phase = {'tag': tag}
+            for role, lines in (('arguments', ['/noconfig', generated_path]),
+                                ('files', [generated_path, generated_path, project_path])):
+                raw = ''.join(base64.b64encode(line.encode()).decode() + '\n' for line in lines).encode()
+                ref = {'source': 'proof/' + tag + '.' + role + '.b64', **pinrow(raw)}
+                bundle['artifacts'].append({'binding': ref, 'base64': base64.b64encode(raw).decode()})
+                phase[role] = ref
+            if tag == 'capture': phase['rawClosedEvidence'] = {'canonicalInputs': canonical_ref}
+            else: phase['outputDLLSHA256'] = dll_sha
+            phases.append(phase)
+        capture_ref = put('capture', phases[0])
+        builds = [put(tag, phase) for tag, phase in zip(('build1', 'build2'), phases[1:])]
+        attrs = ['[instance [mscorlib]System.Void [mscorlib]System.Reflection.AssemblyInformationalVersionAttribute'
+                 '::.ctor([mscorlib]System.String)([mscorlib]System.String "' + version + '")]']
+        full = {'schema': 'paritygate-full-inventory/1', 'tool': 'ParityGate/2',
+                'candidate': {'sha256': dll_sha}, 'candidateInventory': {'assemblyAttrs': attrs}}
+        full_ref = put('full-inventory', full)
+        scope = {'provider': 'ByzantinePreview', 'afterSHA256': dll_sha, 'fullInventory': full_ref}
+        scope_ref = put('scope', scope)
+        proof = {'schema': 'troop_dds_current_generated_informational_version/1', 'provider': 'ByzantinePreview',
+                 'project': project, 'candidateDLLSHA256': dll_sha, 'generatedSource': generated,
+                 'sidecars': put('six-sidecars', bundle)}
+        proof_ref = put('generated-info', proof)
+        held = {generated_path: source_pin, project_path: {'sha256': project_sha, 'bytes': 100}}
+        row = {'provider': 'ByzantinePreview', 'project': project, 'afterSHA256': dll_sha,
+               'sourceScope': scope_ref, 'builds': builds}
+        wanted = {'provider': row['provider'], 'project': project, 'informationalVersion': version,
+                  'sourceFiles': {project: project_sha}}
+        closure = {'project': project, 'capture': capture_ref, 'informationalVersionEvidence': proof_ref,
+                   'committedInputPaths': {project: project_path},
+                   'inputsBefore': copy.deepcopy(held), 'inputsAfter': copy.deepcopy(held)}
+        actual = {'inputsBefore': copy.deepcopy(held), 'closure': {'finalInputs': copy.deepcopy(held)},
+                  'fileUnion': [generated_path],
+                  'builds': [{'tag': tag, 'dll': {'sha256': dll_sha}} for tag in ('build1', 'build2')]}
+        return dict(row=row, wanted=wanted, closure=closure, actual=actual, canonical=canonical,
+                    proof=proof, generated=generated, bundle=bundle, phases=phases, full=full,
+                    scope=scope, documents=documents, generated_path=generated_path)
+
+    def invoke(self, state):
+        calls = []
+        def document(ref):
+            saved, value = state['documents'][ref['source']]
+            self.assertEqual(ref, saved)
+            calls.append(ref['source'])
+            return value
+        result = SCOPE.current_compiler_informational_version(state['row'], state['wanted'],
+            state['closure'], state['actual'], document)
+        self.assertIsNone(result)
+        return calls
+
+    def refuses(self, change):
+        state = self.fixture()
+        change(state)
+        with self.assertRaises((ValueError, KeyError, TypeError, UnicodeError)):
+            self.invoke(state)
+
+    def test_actual_shaped_absent_property_joins_generated_and_emitted(self):
+        self.assertEqual(len(self.invoke(self.fixture())), 8)
+
+    def test_explicit_exact_override_retains_light_route(self):
+        state = self.fixture()
+        state['canonical']['argv'].append('-p:InformationalVersion=0.1.15')
+        del state['closure']['informationalVersionEvidence']
+        self.assertEqual(len(self.invoke(state)), 2)
+
+    def test_explicit_wrong_value(self):
+        self.refuses(lambda s: s['canonical']['argv'].append('-p:InformationalVersion=wrong'))
+
+    def test_explicit_duplicate(self):
+        self.refuses(lambda s: s['canonical']['argv'].extend(['-p:InformationalVersion=0.1.15'] * 2))
+
+    def test_alias_override_is_not_absent(self):
+        self.refuses(lambda s: s['canonical']['argv'].append('/p:informationalversion=0.1.15'))
+
+    def test_combined_override_is_not_absent(self):
+        self.refuses(lambda s: s['canonical']['argv'].append('-p:Other=true;InformationalVersion=0.1.15'))
+
+    def test_absent_evidence(self):
+        self.refuses(lambda s: s['closure'].pop('informationalVersionEvidence'))
+
+    def test_cross_owner(self):
+        self.refuses(lambda s: s['proof'].__setitem__('provider', 'ByzantineUnits'))
+
+    def test_cross_project(self):
+        self.refuses(lambda s: s['proof'].__setitem__('project', 'runtime/units/ByzantineUnits.csproj'))
+
+    def test_wrong_candidate_sha(self):
+        self.refuses(lambda s: s['proof'].__setitem__('candidateDLLSHA256', 'a' * 64))
+
+    def test_wrong_project_source_pin(self):
+        self.refuses(lambda s: s['canonical']['project'].__setitem__('sha256', 'a' * 64))
+
+    def test_wrong_generated_filename(self):
+        self.refuses(lambda s: s['generated'].__setitem__('path', r'X:\owning-info\outputs\preview\obj\Release\Other.AssemblyInfo.cs'))
+
+    def test_wrong_generated_root(self):
+        self.refuses(lambda s: s['canonical']['argv'].__setitem__(2, '-p:BaseIntermediateOutputPath=X:\\other\\'))
+
+    def test_raw_generated_hash(self):
+        self.refuses(lambda s: s['generated'].__setitem__('base64', base64.b64encode(b'changed').decode()))
+
+    def test_held_bookend_missing(self):
+        self.refuses(lambda s: s['closure']['inputsAfter'].pop(s['generated_path']))
+
+    def test_held_bookend_changed(self):
+        self.refuses(lambda s: s['actual']['closure']['finalInputs'][s['generated_path']].__setitem__('sha256', 'a' * 64))
+
+    def test_missing_actual_file_union(self):
+        self.refuses(lambda s: s['actual'].__setitem__('fileUnion', []))
+
+    def rewrite_generated(self, state, raw):
+        pin = {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+        state['generated'].update(pin, base64=base64.b64encode(raw).decode())
+        for snapshot in (state['closure']['inputsBefore'], state['closure']['inputsAfter'],
+                         state['actual']['inputsBefore'], state['actual']['closure']['finalInputs']):
+            snapshot[state['generated_path']] = copy.deepcopy(pin)
+
+    def test_duplicate_generated_attribute(self):
+        def change(s):
+            raw = base64.b64decode(s['generated']['base64'])
+            self.rewrite_generated(s, raw + raw)
+        self.refuses(change)
+
+    def test_commented_generated_attribute(self):
+        def change(s):
+            self.rewrite_generated(s, b'/*\n' + base64.b64decode(s['generated']['base64']) + b'*/\n')
+        self.refuses(change)
+
+    def test_typed_metadata_value(self):
+        self.refuses(lambda s: s['full']['candidateInventory']['assemblyAttrs'].__setitem__(0,
+                     s['full']['candidateInventory']['assemblyAttrs'][0].replace('0.1.15', '0.1.16')))
+
+    def test_typed_metadata_constructor(self):
+        self.refuses(lambda s: s['full']['candidateInventory']['assemblyAttrs'].__setitem__(0,
+                     s['full']['candidateInventory']['assemblyAttrs'][0].replace('::.ctor', '::.Other')))
+
+    def test_duplicate_typed_metadata(self):
+        self.refuses(lambda s: s['full']['candidateInventory']['assemblyAttrs'].extend(
+                     s['full']['candidateInventory']['assemblyAttrs'][:]))
+
+    def test_inventory_candidate_sha(self):
+        self.refuses(lambda s: s['full']['candidate'].__setitem__('sha256', 'a' * 64))
+
+    def test_actual_build_candidate_sha(self):
+        self.refuses(lambda s: s['actual']['builds'][1]['dll'].__setitem__('sha256', 'a' * 64))
+
+    def test_phase_sidecar_descriptor_cannot_be_substituted(self):
+        self.refuses(lambda s: s['phases'][1]['arguments'].__setitem__('bytes', 1))
+
+    def rewrite_sidecar(self, state, index, lines, update_phase=True):
+        item = state['bundle']['artifacts'][index]
+        raw = ''.join(base64.b64encode(line.encode()).decode() + '\n' for line in lines).encode()
+        item['binding'] = {**item['binding'], 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+        item['base64'] = base64.b64encode(raw).decode()
+        if update_phase:
+            state['phases'][index // 2]['arguments' if index % 2 == 0 else 'files'] = copy.deepcopy(item['binding'])
+
+    def test_generated_source_not_in_actual_csc_args(self):
+        self.refuses(lambda s: self.rewrite_sidecar(s, 2, ['/noconfig']))
+
+    def test_generated_source_not_in_actual_filelist(self):
+        self.refuses(lambda s: self.rewrite_sidecar(s, 3, [r'X:\other.cs']))
+
+    def test_duplicate_csc_generated_source(self):
+        self.refuses(lambda s: self.rewrite_sidecar(s, 0, ['/noconfig', s['generated_path'], s['generated_path']]))
+
+    def test_sidecar_bundle_raw_pin(self):
+        self.refuses(lambda s: s['bundle']['artifacts'][0].__setitem__('base64', base64.b64encode(b'changed').decode()))
+
+    def test_capture_build_args_must_be_equal(self):
+        self.refuses(lambda s: self.rewrite_sidecar(s, 2, ['/noconfig', '/checked+', s['generated_path']]))
+
+
+class FixedCurrentOwnerGlobalsTests(unittest.TestCase):
+    """Synthetic fixed-layout mutations; physical original five are a separate gate."""
+    def fixture(self, provider='ByzantinePreview', owner='preview'):
+        root = 'X:' + ntpath.sep + 'closed6d'
+        game = 'X:' + ntpath.sep + 'selected-game'
+        source = ntpath.join(root, 'source')
+        projects = {'heraldry': 'runtime/team-heraldry/HeraldryRuntime.csproj',
+                    'preview': 'runtime/preview/ByzantinePreview.csproj',
+                    'units': 'runtime/units/ByzantineUnits.csproj',
+                    'icon': 'runtime/icon-bearer/IconBearerController.csproj',
+                    'border': 'runtime/troop-dds-20261012/owners/border-actions/BorderRiderActions.csproj'}
+        project = projects[owner]
+        cap = ntpath.join(root, 'outputs', owner, 'capture')
+        rsp = ntpath.join(cap, 'globals.rsp')
+        obj = ntpath.join(root, 'outputs', owner, 'obj') + ntpath.sep
+        properties = ['-p:Configuration=Release', '-p:GameDir=' + game,
+            '-p:ManagedDir=' + ntpath.join(game, 'Stronghold Crusader Definitive Edition_Data', 'Managed'),
+            '-p:ExtenderDir=' + ntpath.join(game, 'BepInEx', 'plugins', '000shcdese'),
+            '-p:BaseIntermediateOutputPath=' + obj, '-p:MSBuildProjectExtensionsPath=' + obj,
+            '-p:OutputPath=' + ntpath.join(root, 'outputs', owner, 'bin') + ntpath.sep,
+            '-p:AppendTargetFrameworkToOutputPath=false', '-p:AppendRuntimeIdentifierToOutputPath=false',
+            '-p:SourceRevisionId=' + SCOPE.SIX_D_SOURCE_COMMIT, '-p:EnableSourceControlManagerQueries=false',
+            '-p:Deterministic=true', '-p:RestoreConfigFile=' + ntpath.join(root, 'infrastructure', 'offline.NuGet.Config'),
+            '-p:RestoreIgnoreFailedSources=false', '-p:RestoreNoCache=true', '-p:NuGetAudit=false',
+            '-p:UseSharedCompilation=false', '-p:BuildInParallel=false', '-p:TreatWarningsAsErrors=true',
+            '-p:IncludeSourceRevisionInInformationalVersion=false', '-p:ImportDirectoryBuildProps=false',
+            '-p:ImportDirectoryBuildTargets=false']
+        if owner in ('preview', 'units', 'icon'):
+            properties.append('-p:HeraldryReferencePath=' + ntpath.join(root, 'outputs', 'heraldry', 'obj', 'Release', 'ByzantineTeamHeraldry.dll'))
+        if owner == 'preview':
+            properties.append('-p:DdsPreviewPageIndexDataSource=' + ntpath.join(root, 'generated', 'TrustedPageIndexData.g.cs'))
+        documents = {}
+        def put(name, value):
+            raw = json.dumps(value, sort_keys=True).encode()
+            ref = {'source': 'proof/' + name + '.json', 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+            documents[ref['source']] = (copy.deepcopy(ref), value)
+            return ref
+        phases, originals = [], []
+        for tag in ('capture', 'build1', 'build2'):
+            argv = [ntpath.join('X:' + ntpath.sep, 'tools', 'dotnet.exe'),
+                ntpath.join('X:' + ntpath.sep, 'tools', 'MSBuild.dll'),
+                ntpath.join(source, project.replace('/', ntpath.sep)),
+                '-nologo', '-m:1', '-nr:false', '-v:quiet', '@' + rsp,
+                '-p:CustomAfterMicrosoftCSharpTargets=' + ntpath.join(root, 'infrastructure', owner + '.CaptureCompilerInputs.targets'),
+                '-p:ProvideCommandLineArgs=true', '-p:UseSharedCompilation=false', '-p:DdsCaptureRoot=' + cap,
+                '-t:PrepareResources,Compile', '-p:SkipCompilerExecution=' + ('true' if tag == 'capture' else 'false'),
+                '-p:DdsCaptureTag=' + tag, '-getItem:Compile,ReferencePathWithRefAssemblies,Analyzer,EmbeddedResource',
+                '-getProperty:NETCoreSdkVersion,CustomAfterMicrosoftCSharpTargets,MSBuildBinPath,RoslynTasksAssembly']
+            original = {'owner': owner, 'phase': tag, 'argv': argv, 'exitCode': 0, 'error': None,
+                        'closurePassed': True, 'ownedActiveAfter': 0}
+            originals.append(original)
+            phases.append({'tag': tag, 'rawPhase': put(tag + '-raw', original)})
+        proof = {'schema': 'troop_dds_current_fixed_msbuild_globals_response/1', 'path': rsp}
+        snapshots = [{}, {}, {}, {}]
+        state = dict(row={'provider': provider, 'builds': [put(tag, phase) for tag, phase in zip(('build1', 'build2'), phases[1:])]},
+            wanted={'project': project}, closure={'capture': put('capture', phases[0]), 'inputsBefore': snapshots[0],
+                'inputsAfter': snapshots[1], 'argumentInputPaths': [rsp], 'msbuildGlobalsResponse': put('response', proof)},
+            actual={'canonicalOwner': owner, 'inputsBefore': snapshots[2], 'closure': {'finalInputs': snapshots[3]},
+                'configuredDependencyFiles': [rsp]}, canonical={'argv': copy.deepcopy(originals[0]['argv']),
+                'sourceRoot': source, 'sourceCommit': SCOPE.SIX_D_SOURCE_COMMIT}, proof=proof, originals=originals,
+            properties=properties, snapshots=snapshots, documents=documents)
+        self.response(state, properties)
+        return state
+
+    def response(self, state, properties):
+        raw = (chr(10).join(('"' + x + '"') if ' ' in x else x for x in properties) + chr(10)).encode()
+        state['proof'].update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), base64=base64.b64encode(raw).decode())
+        for snapshot in state['snapshots']:
+            snapshot[state['proof']['path']] = {'sha256': state['proof']['sha256'], 'bytes': len(raw)}
+
+    def invoke(self, state):
+        def document(ref):
+            saved, value = state['documents'][ref['source']]
+            self.assertEqual(ref, saved)
+            return value
+        return SCOPE.current_compiler_msbuild_arguments(state['row'], state['wanted'], state['closure'],
+            state['actual'], state['canonical'], document)
+
+    def test_five_owner_shapes_keep_original_literal_argv(self):
+        pairs = [('ByzantineTeamHeraldry', 'heraldry'), ('ByzantinePreview', 'preview'),
+                 ('ByzantineUnits', 'units'), ('ByzantineIconBearerController', 'icon'),
+                 ('ByzantineBorderRiderActions', 'border')]
+        for provider, owner in pairs:
+            with self.subTest(owner=owner):
+                state = self.fixture(provider, owner)
+                literal = copy.deepcopy(state['canonical']['argv'])
+                effective = self.invoke(state)
+                self.assertEqual(state['canonical']['argv'], literal)
+                self.assertIn('-p:SourceRevisionId=' + SCOPE.SIX_D_SOURCE_COMMIT, effective)
+                self.assertIn('-p:IncludeSourceRevisionInInformationalVersion=false', effective)
+                self.assertNotIn('@' + state['proof']['path'], effective)
+
+    def test_existing_inline_route_returns_original(self):
+        argv = ['-p:SourceRevisionId=' + SCOPE.SIX_D_SOURCE_COMMIT]
+        self.assertIs(SCOPE.current_compiler_msbuild_arguments({}, {}, {}, {}, {'argv': argv}, None), argv)
+
+    def test_fixed_response_mutations_refuse(self):
+        cases = {
+            'missing-response': lambda s: s['closure'].pop('msbuildGlobalsResponse'),
+            'wrong-owner': lambda s: s['actual'].__setitem__('canonicalOwner', 'units'),
+            'wrong-source': lambda s: s['canonical'].__setitem__('sourceCommit', 'f' * 40),
+            'raw-pin': lambda s: s['proof'].__setitem__('sha256', 'a' * 64),
+            'bookend-drift': lambda s: s['snapshots'][3][s['proof']['path']].__setitem__('bytes', 1),
+            'unheld-role': lambda s: s['closure']['argumentInputPaths'].clear(),
+            'nested-response': lambda s: self.response(s, s['properties'] + ['@X:/nested.rsp']),
+            'duplicate-property': lambda s: self.response(s, s['properties'] + [s['properties'][9]]),
+            'alias-property': lambda s: self.response(s, [x.replace('-p:SourceRevisionId=', '/p:SourceRevisionId=') for x in s['properties']]),
+            'changed-property': lambda s: self.response(s, [x.replace('-p:TreatWarningsAsErrors=true', '-p:TreatWarningsAsErrors=false') for x in s['properties']]),
+            'inline-override': lambda s: s['canonical']['argv'].append('-p:SourceRevisionId=' + 'f' * 40),
+            'raw-phase-argv': lambda s: s['originals'][1]['argv'].append('-p:InformationalVersion=changed'),
+            'raw-phase-open': lambda s: s['originals'][2].__setitem__('ownedActiveAfter', 1),
+            'raw-phase-failed': lambda s: s['originals'][0].__setitem__('exitCode', 1),
+        }
+        for name, mutate in cases.items():
+            with self.subTest(case=name):
+                state = self.fixture()
+                mutate(state)
+                with self.assertRaises(ValueError):
+                    self.invoke(state)
+
+
+    def test_same_size_raw_bytes_with_same_properties_refuse(self):
+        state = self.fixture()
+        raw = base64.b64decode(state['proof']['base64'])
+        changed = raw.replace(bytes([10]), bytes([13]), 1)
+        self.assertEqual(len(raw), len(changed))
+        self.assertNotEqual(raw, changed)
+        self.assertEqual([SCOPE.compiler_words(x) for x in raw.decode().splitlines()],
+                         [SCOPE.compiler_words(x) for x in changed.decode().splitlines()])
+        state['proof']['base64'] = base64.b64encode(changed).decode()
+        with self.assertRaisesRegex(ValueError, 'raw bytes/hash/length'):
+            self.invoke(state)
+
+    def test_response_path_and_each_bookend_leg_refuse(self):
+        for leg in range(4):
+            with self.subTest(bookend=leg):
+                state = self.fixture()
+                state['snapshots'][leg][state['proof']['path']]['sha256'] = 'b' * 64
+                with self.assertRaisesRegex(ValueError, 'input bookends'):
+                    self.invoke(state)
+        for role in ('descriptor', 'argv'):
+            with self.subTest(path=role):
+                state = self.fixture()
+                if role == 'descriptor': state['proof']['path'] += '.other'
+                else: state['canonical']['argv'][7] += '.other'
+                with self.assertRaises(ValueError):
+                    self.invoke(state)
+
+    def test_source_namespace_can_differ_from_output_namespace(self):
+        state = self.fixture()
+        source = 'Y:' + ntpath.sep + 'frozen6d' + ntpath.sep + 'source'
+        state['canonical']['sourceRoot'] = source
+        project = ntpath.join(source, state['wanted']['project'].replace('/', ntpath.sep))
+        state['canonical']['argv'][2] = project
+        for original in state['originals']: original['argv'][2] = project
+        properties = [('-p:DdsPreviewPageIndexDataSource=' + ntpath.join(ntpath.dirname(source), 'generated', 'TrustedPageIndexData.g.cs'))
+                      if value.startswith('-p:DdsPreviewPageIndexDataSource=') else value for value in state['properties']]
+        self.response(state, properties)
+        self.assertIn('-p:SourceRevisionId=' + SCOPE.SIX_D_SOURCE_COMMIT, self.invoke(state))
 
 
 if __name__ == "__main__":

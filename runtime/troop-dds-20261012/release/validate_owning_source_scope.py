@@ -650,6 +650,274 @@ def validate_tool_build(producer, policy, source_bindings, document):
             'toolSHA256':producer['toolSHA256'],'sourceCount':13}
 
 
+
+# Closed source-review origins. Later tooling/documentation commits never become
+# the actual compiler or the reviewed provider-source origin.
+SIX_D_SOURCE_COMMIT = '6d5a8112d3073f52403c314c9606891836e7ff8c'
+SIX_D_SOURCE_EVIDENCE = {
+    ('33e1e070e4548ee44b6d7818e68c3b3e28240d7d72150fb4ee3dae6d4e742dbc', 3924),
+    ('bb47bf50181961564231d269273c9a7d7b09eb4d5ef03ead2b8c3407bb19fdae', 51206),
+    ('28ab48b6aa43d75b21b6bea72ffb385ce4d36474e15c72b1c9f400f94f615d94', 220410),
+}
+SIX_D_BASELINE_ROLES = {'ByzantineBorderRiderActions': {'historical': 'ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559', 'current': '93b6dee9407cc620455a356cdd63db87b013f71722a46ac10046fbcb8ef88669', 'qualificationSHA256': '82df94ba9ee7d70662d3ed2cd33da7c7b68d71ba8bf8be97b45610cd518b4ccd', 'qualificationBytes': 45599}, 'ByzantineIconBearerController': {'historical': 'e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2', 'current': '070219208beac577e934f2a715a609f135b5130a6482553f660bc0823d854d05', 'qualificationSHA256': '82df94ba9ee7d70662d3ed2cd33da7c7b68d71ba8bf8be97b45610cd518b4ccd', 'qualificationBytes': 45599}, 'ByzantinePreview': {'historical': '4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73', 'current': '390233616e91c6125531ee60fbb16667805875e5e0790624b2665a52bf8c3928', 'qualificationSHA256': '7dc4bf9106f5ddac6f0b137be03a0a3cb16e61139e05c84e0ab9a763db098c6d', 'qualificationBytes': 3606}, 'ByzantineTeamHeraldry': {'historical': 'cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f', 'current': 'd33c2e0d5fd26e11bb4d20be758aa6f4824b342fef714fd212a6180eba2d11aa', 'qualificationSHA256': '82df94ba9ee7d70662d3ed2cd33da7c7b68d71ba8bf8be97b45610cd518b4ccd', 'qualificationBytes': 45599}, 'ByzantineUnits': {'historical': '178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec', 'current': 'ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7', 'qualificationSHA256': '7dc4bf9106f5ddac6f0b137be03a0a3cb16e61139e05c84e0ab9a763db098c6d', 'qualificationBytes': 3606}}
+
+
+def source_review_authority(policy):
+    profile = policy.get('sourceAuthorityProfile')
+    if profile is None:
+        require(policy.get('sourceCommit') == 'f9a0bdc771322e0becaef72d96f11781757ece08',
+                'exact committed final5 source authority')
+        return 'legacy-f9'
+    require(profile == 'candidate-6d/1' and policy.get('sourceCommit') == SIX_D_SOURCE_COMMIT,
+            'exact explicit6d source authority')
+    refs = policy.get('sourceEvidence')
+    require(type(refs) is list and len(refs) == len(SIX_D_SOURCE_EVIDENCE),
+            'exact finite6d source evidence')
+    actual = [binding(ref) for ref in refs]
+    require(len({ref['source'].casefold() for ref in actual}) == len(actual)
+            and {(ref['sha256'], ref['bytes']) for ref in actual} == SIX_D_SOURCE_EVIDENCE,
+            'exact finite6d source evidence')
+    return 'candidate-6d'
+
+
+def compiler_source_origin(commit, policy, profile):
+    require(type(commit) is str and COMMIT.fullmatch(commit) is not None
+            and ((commit == SIX_D_SOURCE_COMMIT == policy['sourceCommit'])
+                 if profile == 'candidate-6d' else (profile == 'legacy-f9' and commit != policy['sourceCommit'])),
+            'actual compiler versus reviewed source origin')
+    return commit
+
+
+def historical_qualification(scope, row, wanted, recipe, profile):
+    provider_policy = wanted['scopeAdmission']
+    if profile == 'legacy-f9':
+        require(scope['baselineQualification'] == provider_policy['baselineQualification']
+                and row['beforeSHA256'] == provider_policy['baselineSHA256'],
+                'qualified installed baseline role')
+        return binding(scope['baselineQualification'])
+    require(profile == 'candidate-6d' and row['provider'] in SIX_D_BASELINE_ROLES,
+            'exact6d historical qualification provider')
+    roles = SIX_D_BASELINE_ROLES[row['provider']]
+    value = scope.get('historicalQualification')
+    require(type(value) is dict and set(value) == {'role', 'baselineSHA256', 'evidence'}
+            and value['role'] == 'historical-png'
+            and value['baselineSHA256'] == roles['historical']
+            and provider_policy['baselineSHA256'] == roles['historical']
+            and scope['beforeSHA256'] == row['beforeSHA256'] == roles['current']
+            and pin(recipe.get('candidateStackContextSHA256')),
+            'distinct historical qualification/currentDDS transaction roles')
+    ref = binding(value['evidence'])
+    require(ref == provider_policy['baselineQualification']
+            and ref['sha256'] == roles['qualificationSHA256']
+            and ref['bytes'] == roles['qualificationBytes'],
+            'exact historical PNG qualification evidence')
+    return ref
+
+
+def current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, document):
+    """Read effective flags while preserving the literal original command.
+
+    Only the fixed 6d owner response layout is accepted. This is not a generic
+    MSBuild response expander; compiler_words supplies the existing quote grammar.
+    """
+    argv = canonical['argv']
+    require(type(argv) is list and len(argv) <= 64 and all(type(x) is str for x in argv),
+            'finite literal current MSBuild argv')
+    responses = [word for word in argv if word.startswith('@')]
+    if not responses:
+        return argv  # Existing literal-inline records and their checks remain unchanged.
+    owners = {'ByzantineTeamHeraldry': 'heraldry', 'ByzantinePreview': 'preview',
+              'ByzantineUnits': 'units', 'ByzantineIconBearerController': 'icon',
+              'ByzantineBorderRiderActions': 'border'}
+    require(row['provider'] in owners and canonical.get('sourceCommit') == SIX_D_SOURCE_COMMIT
+            and actual.get('canonicalOwner') == owners[row['provider']] and len(responses) == 1 and len(argv) == 17,
+            'one fixed actual6d owner MSBuild response')
+    owner = owners[row['provider']]
+    source_root = absolute_path(canonical['sourceRoot'])
+    response_path = absolute_path(responses[0][1:])
+    capture_root = ntpath.dirname(response_path)
+    root = ntpath.dirname(ntpath.dirname(ntpath.dirname(capture_root)))
+    require(response_path == ntpath.join(root, 'outputs', owner, 'capture', 'globals.rsp'),
+            'exact original owner response operand')
+    require('msbuildGlobalsResponse' in closure, 'actual owner response descriptor required')
+    proof = document(binding(closure['msbuildGlobalsResponse']))
+    require(type(proof) is dict and set(proof) == {'schema', 'path', 'sha256', 'bytes', 'base64'}
+            and proof['schema'] == 'troop_dds_current_fixed_msbuild_globals_response/1'
+            and proof['path'] == response_path and pin(proof['sha256'])
+            and type(proof['bytes']) is int and 0 < proof['bytes'] <= 64 * 1024,
+            'bounded fixed owner response descriptor')
+    raw = base64.b64decode(proof['base64'], validate=True)
+    require(base64.b64encode(raw).decode() == proof['base64'] and len(raw) == proof['bytes']
+            and hashlib.sha256(raw).hexdigest() == proof['sha256'], 'owner response raw bytes/hash/length')
+    held = {'sha256': proof['sha256'], 'bytes': proof['bytes']}
+    for snapshot in (closure['inputsBefore'], closure['inputsAfter'],
+                     actual['inputsBefore'], actual['closure']['finalInputs']):
+        require(response_path in snapshot and
+                {key: snapshot[response_path][key] for key in ('sha256', 'bytes')} == held,
+                'owner response actual input bookends')
+    require(response_path in closure['argumentInputPaths']
+            and response_path in actual['configuredDependencyFiles'], 'owner response compiler-domain role')
+    words = [compiler_words(line) for line in raw.decode('utf-8-sig').splitlines()]
+    require(all(len(line) == 1 for line in words) and 22 <= len(words) <= 24,
+            'fixed owner response one property per line')
+    properties = [line[0] for line in words]
+    require(properties[1].startswith('-p:GameDir='), 'fixed owner game root property')
+    game = absolute_path(properties[1].split('=', 1)[1])
+    obj = ntpath.join(root, 'outputs', owner, 'obj') + '\\'
+    expected = ['-p:Configuration=Release', '-p:GameDir=' + game,
+        '-p:ManagedDir=' + ntpath.join(game, 'Stronghold Crusader Definitive Edition_Data', 'Managed'),
+        '-p:ExtenderDir=' + ntpath.join(game, 'BepInEx', 'plugins', '000shcdese'),
+        '-p:BaseIntermediateOutputPath=' + obj, '-p:MSBuildProjectExtensionsPath=' + obj,
+        '-p:OutputPath=' + ntpath.join(root, 'outputs', owner, 'bin') + '\\',
+        '-p:AppendTargetFrameworkToOutputPath=false', '-p:AppendRuntimeIdentifierToOutputPath=false',
+        '-p:SourceRevisionId=' + SIX_D_SOURCE_COMMIT, '-p:EnableSourceControlManagerQueries=false',
+        '-p:Deterministic=true', '-p:RestoreConfigFile=' + ntpath.join(root, 'infrastructure', 'offline.NuGet.Config'),
+        '-p:RestoreIgnoreFailedSources=false', '-p:RestoreNoCache=true', '-p:NuGetAudit=false',
+        '-p:UseSharedCompilation=false', '-p:BuildInParallel=false', '-p:TreatWarningsAsErrors=true',
+        '-p:IncludeSourceRevisionInInformationalVersion=false', '-p:ImportDirectoryBuildProps=false',
+        '-p:ImportDirectoryBuildTargets=false']
+    if owner in ('preview', 'units', 'icon'):
+        expected.append('-p:HeraldryReferencePath=' + ntpath.join(root, 'outputs', 'heraldry', 'obj', 'Release', 'ByzantineTeamHeraldry.dll'))
+    if owner == 'preview':
+        expected.append('-p:DdsPreviewPageIndexDataSource=' + ntpath.join(ntpath.dirname(source_root), 'generated', 'TrustedPageIndexData.g.cs'))
+    require(properties == expected, 'exact fixed owner properties; no aliases, nesting or overrides')
+    project = ntpath.join(canonical['sourceRoot'], wanted['project'].replace('/', '\\'))
+    target = ntpath.join(root, 'infrastructure', owner + '.CaptureCompilerInputs.targets')
+    phases = [document(binding(closure['capture']))] + [document(binding(ref)) for ref in row['builds']]
+    require([phase['tag'] for phase in phases] == ['capture', 'build1', 'build2'], 'fixed owner three phases')
+    for phase in phases:
+        tag = phase['tag']
+        original = document(binding(phase['rawPhase']))
+        expected_argv = [argv[0], argv[1], project, '-nologo', '-m:1', '-nr:false', '-v:quiet', '@' + response_path,
+            '-p:CustomAfterMicrosoftCSharpTargets=' + target, '-p:ProvideCommandLineArgs=true',
+            '-p:UseSharedCompilation=false', '-p:DdsCaptureRoot=' + capture_root, '-t:PrepareResources,Compile',
+            '-p:SkipCompilerExecution=' + ('true' if tag == 'capture' else 'false'), '-p:DdsCaptureTag=' + tag,
+            '-getItem:Compile,ReferencePathWithRefAssemblies,Analyzer,EmbeddedResource',
+            '-getProperty:NETCoreSdkVersion,CustomAfterMicrosoftCSharpTargets,MSBuildBinPath,RoslynTasksAssembly']
+        require(original['owner'] == owner and original['phase'] == tag and original['argv'] == expected_argv
+                and original['exitCode'] == 0 and original.get('error') is None
+                and original['closurePassed'] is True and original['ownedActiveAfter'] == 0,
+                'fixed response remains bound to original closed phase argv')
+        if tag == 'capture':
+            require(argv == original['argv'], 'canonical argv remains literal original capture argv')
+    return argv[:7] + properties + argv[8:]
+
+
+def current_compiler_informational_version(row, wanted, closure, actual, document):
+    """Keep the explicit property route; derive only the absent-property route.
+
+    The caller retains its exact SourceRevisionId/IncludeSourceRevision guards
+    and all existing current compiler/source/output closure checks. document is
+    the existing bounded inventoried JSON reader, not a new authority callback.
+    """
+    capture = document(binding(closure['capture']))
+    canonical = document(binding(capture['rawClosedEvidence']['canonicalInputs']))
+    argv = current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, document)
+    require(type(argv) is list and all(type(x) is str for x in argv), 'actual informational-version property argv')
+    version = wanted['informationalVersion']
+    require(type(version) is str and 0 < len(version) <= 256
+            and not any(c in version for c in '\x00\r\n'), 'finite wanted informational version')
+    explicit = [x for x in argv if x.startswith('-p:InformationalVersion=')]
+    # Alternative case, switch spelling, or combined-property syntax must not
+    # masquerade as an absent property. The actual canonical spelling is kept.
+    mentions = []
+    for word in argv:
+        option = re.match(r'(?i)^[-/](?:p|property):(.*)$', word)
+        if option and re.search(r'(?i)(?:^|[;,])InformationalVersion\s*(?:=|$)', option.group(1)):
+            mentions.append(word)
+    require(mentions == explicit and len(explicit) <= 1,
+            'single canonical informational-version property, no aliases or combined overrides')
+    if explicit:
+        require(explicit == ['-p:InformationalVersion=' + version], 'explicit stable informational version')
+        return
+
+    proof = document(binding(closure['informationalVersionEvidence']))
+    require(type(proof) is dict and set(proof) == {'schema', 'provider', 'project', 'candidateDLLSHA256',
+                                                'generatedSource', 'sidecars'}
+            and proof['schema'] == 'troop_dds_current_generated_informational_version/1'
+            and proof['provider'] == row['provider'] == wanted['provider']
+            and proof['project'] == row['project'] == wanted['project'] == closure['project']
+            and proof['candidateDLLSHA256'] == row['afterSHA256'] and pin(row['afterSHA256']),
+            'generated informational-version exact owner/project/output binding')
+    project = wanted['project']
+    source_path(project)
+    project_path = ntpath.join(absolute_path(canonical['sourceRoot']), project.replace('/', '\\'))
+    require(canonical['project']['path'] == project_path
+            and canonical['project']['sha256'] == wanted['sourceFiles'][project]
+            and closure['committedInputPaths'][project] == project_path,
+            'generated informational-version committed project identity')
+    generated = proof['generatedSource']
+    require(type(generated) is dict and set(generated) == {'path', 'sha256', 'bytes', 'base64'}
+            and pin(generated['sha256']) and type(generated['bytes']) is int
+            and 0 < generated['bytes'] <= 64 * 1024 and type(generated['base64']) is str,
+            'bounded raw generated AssemblyInfo bytes')
+    path = absolute_path(generated['path'])
+    require(ntpath.basename(path) == ntpath.splitext(ntpath.basename(project))[0] + '.AssemblyInfo.cs',
+            'project-owned generated AssemblyInfo filename')
+    roots = [x[len('-p:BaseIntermediateOutputPath='):] for x in argv
+             if x.startswith('-p:BaseIntermediateOutputPath=')]
+    require(len(roots) == 1, 'one actual generated-source intermediate root')
+    obj = absolute_path(ntpath.normpath(roots[0]))
+    require(ntpath.commonpath([obj, path]) == obj and path != obj,
+            'generated AssemblyInfo is inside the actual owned intermediate root')
+    raw = base64.b64decode(generated['base64'], validate=True)
+    require(base64.b64encode(raw).decode() == generated['base64'] and len(raw) == generated['bytes']
+            and hashlib.sha256(raw).hexdigest() == generated['sha256'], 'generated AssemblyInfo raw hash/length')
+    held = {'sha256': generated['sha256'], 'bytes': generated['bytes']}
+    for snapshot in (closure['inputsBefore'], closure['inputsAfter'], actual['inputsBefore'], actual['closure']['finalInputs']):
+        require(type(snapshot) is dict and path in snapshot
+                and {key: snapshot[path][key] for key in ('sha256', 'bytes')} == held,
+                'generated AssemblyInfo actual held input bookends')
+    require(type(actual['fileUnion']) is list and actual['fileUnion'].count(path) == 1,
+            'generated AssemblyInfo belongs to actual captured file union')
+    project_held = actual['inputsBefore'][project_path]
+    require(project_held['sha256'] == wanted['sourceFiles'][project], 'generated AssemblyInfo project held source pin')
+    text = raw.decode('utf-8-sig')
+    expected_line = '[assembly: System.Reflection.AssemblyInformationalVersionAttribute(' + json.dumps(version, ensure_ascii=False) + ')]'
+    require(text.count('AssemblyInformationalVersionAttribute') == 1
+            and [line.strip() for line in text.splitlines()].count(expected_line) == 1
+            and not any(marker in text for marker in ('/*', '*/', '@"', '"""'))
+            and not any(line.lstrip().startswith('#') for line in text.splitlines()),
+            'single literal active SDK generated informational-version attribute')
+
+    sidecars = raw_sidecars(document(binding(proof['sidecars'])))
+    builds = [document(binding(value)) for value in row['builds']]
+    phases = [capture] + builds
+    require([value['tag'] for value in phases] == ['capture', 'build1', 'build2'],
+            'actual generated-version capture and two build phases')
+    expected_sidecars, argument_bytes, file_bytes = set(), [], []
+    for phase in phases:
+        args_raw, args = sidecar_lines(phase['arguments'], sidecars)
+        files_raw, files = sidecar_lines(phase['files'], sidecars)
+        require(args.count(path) == 1 and path in files,
+                'generated AssemblyInfo is an actual Csc source and captured file in every phase')
+        expected_sidecars.update((phase['arguments']['source'], phase['files']['source']))
+        argument_bytes.append(args_raw)
+        file_bytes.append(files_raw)
+    require(len(expected_sidecars) == 6 and set(sidecars) == expected_sidecars
+            and argument_bytes[0] == argument_bytes[1] == argument_bytes[2]
+            and file_bytes[0] == file_bytes[1] == file_bytes[2],
+            'six original phase sidecars and exact captured/build argument/file bytes')
+    require(type(actual['builds']) is list and len(actual['builds']) == 2
+            and [value['tag'] for value in actual['builds']] == ['build1', 'build2']
+            and all(value['dll']['sha256'] == row['afterSHA256'] for value in actual['builds'])
+            and all(value['outputDLLSHA256'] == row['afterSHA256'] for value in builds),
+            'generated informational version belongs to both actual candidate DLL outputs')
+    scope = document(binding(row['sourceScope']))
+    require(scope['provider'] == row['provider'] and scope['afterSHA256'] == row['afterSHA256'],
+            'existing source scope owns generated-version candidate metadata')
+    full = document(binding(scope['fullInventory']))
+    require(full['schema'] == 'paritygate-full-inventory/1' and full['tool'] == 'ParityGate/2'
+            and full['candidate']['sha256'] == row['afterSHA256'],
+            'existing DLL-bound complete metadata inventory')
+    attrs = strings(full['candidateInventory']['assemblyAttrs'])
+    expected_attr = ('[instance [mscorlib]System.Void [mscorlib]System.Reflection.AssemblyInformationalVersionAttribute'
+                     '::.ctor([mscorlib]System.String)([mscorlib]System.String '
+                     + json.dumps(version, ensure_ascii=False) + ')]')
+    require([value for value in attrs if 'AssemblyInformationalVersionAttribute' in value] == [expected_attr],
+            'single exact typed emitted informational-version attribute')
+
+
 def current_compiler_input_closure(row, wanted, policy, source_bindings, document):
     """Join new actual builds to the reviewed unchanged source basis.
 
@@ -658,20 +926,23 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
     """
     mode = policy.get('currentCompilerInputClosure')
     if mode is None:
+        require(policy.get('sourceAuthorityProfile') is None, 'explicit6d requires actual current compiler input closure')
         return None
     require(mode == {'schema': 'troop_dds_current_compiler_input_closure/1',
                     'sourceEquality': 'exact-reviewed-basis-and-current-export-bytes',
                     'stableInformationalVersion': True, 'freshActualCaptureRequired': True},
             'exact current compiler input policy')
+    profile = source_review_authority(policy)
     closure = document(binding(row['compilerClosure']))
     capture = document(binding(closure['capture']))
     evidence = capture['rawClosedEvidence']
     canonical = document(binding(evidence['canonicalInputs']))
     actual = document(binding(evidence['captureResult']))
     independent = document(binding(evidence['independentClosedCapturePeer']))
-    commit = canonical['sourceCommit']
+    commit = compiler_source_origin(canonical['sourceCommit'], policy, profile)
     require(type(commit) is str and COMMIT.fullmatch(commit) is not None
-            and commit != policy['sourceCommit'] and actual['canonicalSourceCommit'] == commit
+            and (commit == policy['sourceCommit'] if profile == 'candidate-6d' else commit != policy['sourceCommit'])
+            and actual['canonicalSourceCommit'] == commit
             and actual['canonicalOwner'] == canonical['owner']
             and actual['componentPassed'] is True and actual['declaredCompilerInputClosurePassed'] is True
             and independent.get('schema') == 'troop_dds_current_five_capture_peer/1'
@@ -682,15 +953,14 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
             and independent['producerResult']['bytes'] == evidence['captureResult']['bytes']
             and independent['canonicalInputs']['sha256'] == evidence['canonicalInputs']['sha256'],
             'new actual committed compiler capture and exact independent raw-evidence review required')
-    argv = canonical['argv']
+    argv = current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, document)
     require(type(argv) is list and all(type(x) is str for x in argv)
             and argv.count('-p:SourceRevisionId=' + commit) == 1
             and argv.count('-p:IncludeSourceRevisionInInformationalVersion=false') == 1
-            and argv.count('-p:InformationalVersion=' + wanted['informationalVersion']) == 1
             and sum(x.startswith('-p:SourceRevisionId=') for x in argv) == 1
-            and sum(x.startswith('-p:IncludeSourceRevisionInInformationalVersion=') for x in argv) == 1
-            and sum(x.startswith('-p:InformationalVersion=') for x in argv) == 1,
+            and sum(x.startswith('-p:IncludeSourceRevisionInInformationalVersion=') for x in argv) == 1,
             'actual committed source revision and stable informational-version flags')
+    current_compiler_informational_version(row, wanted, closure, actual, document)
     require(actual['closure']['passed'] is True
             and actual['inputsBefore'] == actual['closure']['finalInputs'], 'actual compiler input closure changed')
     owners = {'ByzantineTeamHeraldry': 'heraldry', 'ByzantineBorderRiderActions': 'border',
@@ -747,13 +1017,13 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
 def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, document):
     """Return derived admission facts, or raise. No generic pass/claims input."""
     require(type(scope) is dict and scope.get('schema')=='troop_dds_owning_source_scope/2', 'scope schema')
-    require(set(scope)=={'schema','provider','beforeSHA256','afterSHA256','recipeSHA256','compilerClosureSHA256',
-                        'sourceCommit','rawParity','fullInventory','sourcePack','review','producer','baselineQualification'},
-            'exact scope keys')
     policy=recipe['scopeAdmission']; provider_policy=wanted['scopeAdmission']
+    profile = source_review_authority(policy)
+    scope_keys = {'schema','provider','beforeSHA256','afterSHA256','recipeSHA256','compilerClosureSHA256',
+                  'sourceCommit','rawParity','fullInventory','sourcePack','review','producer'}
+    scope_keys.add('historicalQualification' if profile == 'candidate-6d' else 'baselineQualification')
+    require(set(scope) == scope_keys, 'exact scope keys')
     current_compiler_commit = current_compiler_input_closure(row, wanted, policy, source_bindings, document)
-    require(COMMIT.fullmatch(policy['sourceCommit']) is not None and policy['sourceCommit']=='f9a0bdc771322e0becaef72d96f11781757ece08',
-            'exact committed final5 source authority')
     require(scope['sourceCommit']==policy['sourceCommit'], 'scope source commit')
     for key in ('provider','beforeSHA256','afterSHA256','recipeSHA256'):
         require(scope[key]==row[key], 'transaction '+key)
@@ -763,9 +1033,8 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
             'raw DLL/recipe identities')
     require(scope['compilerClosureSHA256']==binding(row['compilerClosure'])['sha256'], 'compiler closure identity')
     require(document(binding(row['recipe']))==wanted, 'exact provider recipe artifact')
-    require(scope['baselineQualification']==provider_policy['baselineQualification'] and
-            row['beforeSHA256']==provider_policy['baselineSHA256'], 'qualified installed baseline role')
-    document(binding(scope['baselineQualification']))  # exact pinned historical DATA, not a new parity claim
+    qualification = historical_qualification(scope, row, wanted, recipe, profile)
+    document(qualification)  # historical evidence is separate from the actual compared currentDDS image
     expected=wanted['sourceFiles']
     require(type(expected) is dict and expected and all(source_path(k) and pin(v) for k,v in expected.items()),
             'finite owning-source recipe domain')
@@ -812,10 +1081,12 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
         require(review[key]==scope[key], 'review exact '+key)
     require(review['sourceCommit']==scope['sourceCommit'] and
             review['sourceDomain']=={k:source_bindings[k] for k in expected}, 'review committed source domain')
-    require(review['sourceEvidence']==policy['sourceEvidence'] and
-            {x['sha256'] for x in review['sourceEvidence']}=={
-                'ce3d227ea43403a8ce33bc7c2125e32cfaed30551d849b96425616acf6802172',
-                '56235e574a22d304ecb7e2b923d9e8ec8797ad36e389e3853b27f0e00deed994'}, 'frozen fold/review authority')
+    evidence_hashes = ({x[0] for x in SIX_D_SOURCE_EVIDENCE} if profile == 'candidate-6d' else {
+        'ce3d227ea43403a8ce33bc7c2125e32cfaed30551d849b96425616acf6802172',
+        '56235e574a22d304ecb7e2b923d9e8ec8797ad36e389e3853b27f0e00deed994'})
+    require(review['sourceEvidence'] == policy['sourceEvidence']
+            and {x['sha256'] for x in review['sourceEvidence']} == evidence_hashes,
+            'frozen fold/review authority')
     for evidence in review['sourceEvidence']: document(binding(evidence))
     behavior=review['expectedBehaviorScope']
     require(type(behavior) is dict and set(behavior)=={'allowedChanges','protectedBehavior','forbiddenChanges'}, 'sanitized behavior scope fields')
