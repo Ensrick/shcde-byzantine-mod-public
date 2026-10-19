@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>StrongholdStaticPreview</AssemblyName>
+    <RootNamespace>StrongholdStaticPreview</RootNamespace>
+    <Version>0.5.4</Version>
+    <AssemblyVersion>0.5.5.0</AssemblyVersion>
+    <FileVersion>0.5.4.0</FileVersion>
+    <InformationalVersion>0.5.4</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);backups\**;native-integration\**;review\**;checks\**</DefaultItemExcludes>
+    <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
+    <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+    <SdkAssemblyPath Condition="'$(SdkAssemblyPath)' == ''">$(ExtenderDir)\SHCDESE.dll</SdkAssemblyPath>
+    <ByzantineSdkAssemblyPath Condition="'$(ByzantineSdkAssemblyPath)' == ''">$(GameDir)\BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll</ByzantineSdkAssemblyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\BuildingArtOverlay.cs" />
+    <Compile Include="src\BuildingPreviewCatalog.cs" />
+    <Compile Include="src\ByzantineSurvey.cs" />
+    <Compile Include="src\GarrisonBuildButton.cs" />
+    <Compile Include="src\GarrisonClickTrace.cs" />
+    <Compile Include="src\GarrisonIdentityStore.cs" />
+    <Compile Include="src\GarrisonPlacementAction.cs" />
+    <Compile Include="src\GarrisonRecruitment.cs" />
+    <Compile Include="src\GarrisonRecruitmentPanel.cs" />
+    <Compile Include="src\GarrisonRecruitmentProviderApi.cs" />
+    <Compile Include="src\MediumArmorBridge.cs" />
+    <Compile Include="src\NativeGarrisonPlacement.cs" />
+    <Compile Include="src\NativeRuinsPage.cs" />
+    <Compile Include="src\QuietPageTransition.cs" />
+    <Compile Include="src\RuinSpriteSwap.cs" />
+    <Compile Include="src\RuinsIdentityStore.cs" />
+    <Compile Include="src\RuinsPlacementCapture.cs" />
+    <Compile Include="src\StoneDriver.cs" />
+    <Compile Include="src\StoneEditorButtons.cs" />
+    <Compile Include="src\StoneHeadlessAudit.cs" />
+    <Compile Include="src\StonePreviewPlugin.cs" />
+    <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(GameDir)\BepInEx\core\MonoMod.RuntimeDetour.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MonoMod.Utils"><HintPath>$(GameDir)\BepInEx\core\MonoMod.Utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PolyHook2.NET"><HintPath>$(ExtenderDir)\PolyHook2.NET.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="R3"><HintPath>$(ExtenderDir)\R3.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RedBird.Core"><HintPath>$(ExtenderDir)\RedBird.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Memory"><HintPath>$(ExtenderDir)\System.Memory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SHCDESE"><HintPath>$(SdkAssemblyPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineSdk"><HintPath>$(ByzantineSdkAssemblyPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Noesis.NoesisGUI"><HintPath>$(ManagedDir)\Noesis.NoesisGUI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

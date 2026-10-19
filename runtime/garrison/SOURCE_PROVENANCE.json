@@ -1,0 +1,496 @@
+{
+  "schema": "garrison-maintained-source-provenance-v1",
+  "scope": "Recovered current managed Garrison source; native feature acceptance remains open.",
+  "recoveryDocument": "docs/issues/garrison-source-recovery-20261019/REPORT.md",
+  "sourceRecoveryCommit": "3747f48b9c6c74e85466891049f7675577223a6f",
+  "originalSourceBackup": {
+    "companion": "stronghold-static-preview",
+    "relativePath": "backups/garrison-native-ui-20261004-171753",
+    "recordedInputMatchCount": 27,
+    "recordedInputCount": 27,
+    "productionCSharpCount": 19,
+    "recordedReceiptSHA256": "b25cb7ef9aee7f7b71f4679b0c2805595cfa3b879000d36fc12513637667642c"
+  },
+  "sourceCount": 21,
+  "originalProductionSourceCount": 19,
+  "recordedHelperCount": 2,
+  "sources": [
+    {
+      "path": "src/BuildingArtOverlay.cs",
+      "bytes": 11658,
+      "sha256": "ee8c3f8554bf4510dc6b1e36fa2651b7012163c6e23b7bc6a7e94a1c1194657f",
+      "originalBaselineSHA256": "ee8c3f8554bf4510dc6b1e36fa2651b7012163c6e23b7bc6a7e94a1c1194657f",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/BuildingPreviewCatalog.cs",
+      "bytes": 1363,
+      "sha256": "cfad85f31c554570f73975d828c5267e1331f50086d7bc25667ed44b6be39bf6",
+      "originalBaselineSHA256": "cfad85f31c554570f73975d828c5267e1331f50086d7bc25667ed44b6be39bf6",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/ByzantineSurvey.cs",
+      "bytes": 19058,
+      "sha256": "decf8f2c1a6f2f367bb90f422fa819b71ea1bdae0857c6f05d378c962594efa0",
+      "originalBaselineSHA256": "decf8f2c1a6f2f367bb90f422fa819b71ea1bdae0857c6f05d378c962594efa0",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/GarrisonBuildButton.cs",
+      "bytes": 10879,
+      "sha256": "3961dadfb4437d435abf54fc586c9acf35f288dd4dbcad4493af13bc13496fcc",
+      "originalBaselineSHA256": "e59850953e666c8c8d4a8476fbff7aad25334cf173e3847724ae9cb817c37d51",
+      "recoveryDisposition": "changed"
+    },
+    {
+      "path": "src/GarrisonClickTrace.cs",
+      "bytes": 886,
+      "sha256": "eccc337acc64ff1a17c863d3e0024734d25de1b17a95ecdfcf168414c391358a",
+      "originalBaselineSHA256": null,
+      "recoveryDisposition": "added-recorded-helper"
+    },
+    {
+      "path": "src/GarrisonIdentityStore.cs",
+      "bytes": 6817,
+      "sha256": "29f698a383181d88085ad2fc78e58dc0a1de0ecea6e75a0cca19afa41da2e2b2",
+      "originalBaselineSHA256": "29f698a383181d88085ad2fc78e58dc0a1de0ecea6e75a0cca19afa41da2e2b2",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/GarrisonPlacementAction.cs",
+      "bytes": 7248,
+      "sha256": "0be96b35bb39f131026c66ba78225d1cf7ff335b3018b3574e070fdeee8c1d71",
+      "originalBaselineSHA256": "2fbd571dcc6347e20ec36784712316d2608a83f857fcebaa28226ada66f9031c",
+      "recoveryDisposition": "changed"
+    },
+    {
+      "path": "src/GarrisonRecruitment.cs",
+      "bytes": 9066,
+      "sha256": "64d705fdfbdd9651a54d36b3385fd18d168a9fcdb4c61ef990d61154db41cbba",
+      "originalBaselineSHA256": "44995299cf7e47c9176ea7f12eda6bf33b14fe6bb2cd64ef9704565f3bc2ccf1",
+      "recoveryDisposition": "changed"
+    },
+    {
+      "path": "src/GarrisonRecruitmentPanel.cs",
+      "bytes": 13976,
+      "sha256": "fbcac8fbd4a5a3adaba768c8d6563c0c346b974a0bc1ffc32781e6ecdb74ac18",
+      "originalBaselineSHA256": "4f7349a5c663b3d0eec0ea1d15d9fe31def673db075d1747b4ee17a3e876cd8d",
+      "recoveryDisposition": "changed"
+    },
+    {
+      "path": "src/GarrisonRecruitmentProviderApi.cs",
+      "bytes": 3579,
+      "sha256": "e78395c2b965fe8364262780c1371f1632fcfec240db77dd599a3243d9df967e",
+      "originalBaselineSHA256": "e78395c2b965fe8364262780c1371f1632fcfec240db77dd599a3243d9df967e",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/MediumArmorBridge.cs",
+      "bytes": 1474,
+      "sha256": "69d733f0812ce0ffdbd70ebe60e54889803dfefa279e83d89930e7c216063fe3",
+      "originalBaselineSHA256": "69d733f0812ce0ffdbd70ebe60e54889803dfefa279e83d89930e7c216063fe3",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/NativeGarrisonPlacement.cs",
+      "bytes": 10088,
+      "sha256": "96e15f8b3d8e861520000bd00144ecd739d0552f85f8a4b9eb69164b88e60ff1",
+      "originalBaselineSHA256": "0426bb7140fa35f3827437a9bb626b7bcfc9438d682e80b7284282e1a9b0b159",
+      "recoveryDisposition": "changed"
+    },
+    {
+      "path": "src/NativeRuinsPage.cs",
+      "bytes": 9403,
+      "sha256": "a2c3a5752757028794cd698d2861ea53b26aa2bf55709d0d46b66835102587b8",
+      "originalBaselineSHA256": "70987898f0c5cb3bbf9e15129a0f140568586ed77c541f190fd77cbc82b7dd0d",
+      "recoveryDisposition": "changed"
+    },
+    {
+      "path": "src/QuietPageTransition.cs",
+      "bytes": 984,
+      "sha256": "547bc27c315c2f6bfbb7ae91b2f1a39f90fe1f3fde959a124e32e0291317756a",
+      "originalBaselineSHA256": null,
+      "recoveryDisposition": "added-recorded-helper"
+    },
+    {
+      "path": "src/RuinSpriteSwap.cs",
+      "bytes": 3525,
+      "sha256": "4f5a6ce6017d908392f95fa23c5c4527cf7c0d3220898981f1a74d82fdea104c",
+      "originalBaselineSHA256": "4f5a6ce6017d908392f95fa23c5c4527cf7c0d3220898981f1a74d82fdea104c",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/RuinsIdentityStore.cs",
+      "bytes": 3123,
+      "sha256": "2f01d3a85c30899e0480398c3d597b85f654877c1eac51963f0e4c49ed5839ae",
+      "originalBaselineSHA256": "2f01d3a85c30899e0480398c3d597b85f654877c1eac51963f0e4c49ed5839ae",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/RuinsPlacementCapture.cs",
+      "bytes": 9816,
+      "sha256": "9946883502b09d4e64a2e75351886eddc1852e5a5a376a614c72c23f4ffbb732",
+      "originalBaselineSHA256": "9946883502b09d4e64a2e75351886eddc1852e5a5a376a614c72c23f4ffbb732",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/StoneDriver.cs",
+      "bytes": 590,
+      "sha256": "3baab2529d858d807fa5c98fefdfd47dc169ab528ad677d697b2ed95fb1984a9",
+      "originalBaselineSHA256": "3baab2529d858d807fa5c98fefdfd47dc169ab528ad677d697b2ed95fb1984a9",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/StoneEditorButtons.cs",
+      "bytes": 8354,
+      "sha256": "6339cfea137e7a44f26442ae190908c5f996f75d2948529935e4e3eac44bd885",
+      "originalBaselineSHA256": "6339cfea137e7a44f26442ae190908c5f996f75d2948529935e4e3eac44bd885",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/StoneHeadlessAudit.cs",
+      "bytes": 7605,
+      "sha256": "1d196d1ef442f90671c5566b1c8012afb18feb91cc3a590d9a33ba8f413c5073",
+      "originalBaselineSHA256": "1d196d1ef442f90671c5566b1c8012afb18feb91cc3a590d9a33ba8f413c5073",
+      "recoveryDisposition": "unchanged"
+    },
+    {
+      "path": "src/StonePreviewPlugin.cs",
+      "bytes": 8080,
+      "sha256": "36a6ca12b62fc594381b2630273ea35d13ab44dad81b67ab50c973ea4b14534d",
+      "originalBaselineSHA256": "0659f9992cc8d90c9e5041fcd98b2cf111ad8d8346500a6aec1d14c163a6ccd3",
+      "recoveryDisposition": "changed"
+    }
+  ],
+  "transformAuthorities": [
+    {
+      "role": "migration",
+      "commit": "75da19dd49b44201f79b79b8517eb5a2e4273c10",
+      "path": "tools/abi/AbiMigrate/Program.cs",
+      "gitBlob": "54c563ca367e6c10433b9a560ae46217cd88ed6a",
+      "sha256": "ac7dea3646cbb4c9f668407846ede3a061cfdd37a16a5a0e2ba3e89c508ada3a",
+      "bytes": 16128
+    },
+    {
+      "role": "r78Recipe",
+      "commit": "a37dcd6c88a2afe1173866152df20ea5c165bbfb",
+      "path": "art/sentinel/game_ready_r78/companion_table_delta.json",
+      "gitBlob": "fd53a974737b66a40009006aecab2ba9944dee83",
+      "sha256": "193f31213af88f91779218e5cd69fb0d8a318099922e19d8a8032bf9907da017",
+      "bytes": 753
+    },
+    {
+      "role": "r78Transform",
+      "commit": "a37dcd6c88a2afe1173866152df20ea5c165bbfb",
+      "path": "art/sentinel/game_ready_r78/checks/Program.cs",
+      "gitBlob": "a82bc95a2faad4f8361b5f3d0a52f9baafe1a353",
+      "sha256": "6a952a448de8575b4a45896546aec526de6ac0a58c20578cc672f2a5bbe99d07",
+      "bytes": 17528
+    },
+    {
+      "role": "quietRecipe",
+      "commit": "ff3cefd2fbc71ee4a5cf9b24dcd6a1b5501f4619",
+      "path": "runtime/combat-audio/quarantine/garrison-quiet-recipe.json",
+      "gitBlob": "2b022bf8e53dc02ae3a127435fd1f69d58aea6ee",
+      "sha256": "375fb5d9e6e48769b91eeeb89f073dd02ded46fcefe3af1f084d091f60b0b4ee",
+      "bytes": 695
+    },
+    {
+      "role": "quietHelper",
+      "commit": "ff3cefd2fbc71ee4a5cf9b24dcd6a1b5501f4619",
+      "path": "runtime/combat-audio/quarantine/quiet-ui/QuietPageTransition.cs",
+      "gitBlob": "378a646b30d7fbc2eeece1102d4a63fbc0315672",
+      "sha256": "547bc27c315c2f6bfbb7ae91b2f1a39f90fe1f3fde959a124e32e0291317756a",
+      "bytes": 984
+    },
+    {
+      "role": "diagnosticRecipe",
+      "commit": "f91659331e4514b6743b17db38780549a4b3fc76",
+      "path": "runtime/garrison-editor-20261009/recipe.json",
+      "gitBlob": "ba4be5245461509b6eb797784c392a9c9a64c6e0",
+      "sha256": "f44f343a71f89cef80a70935a4f03d8cb292e8fc2d99195378ba953de78bc7f1",
+      "bytes": 393
+    },
+    {
+      "role": "diagnosticTransform",
+      "commit": "f91659331e4514b6743b17db38780549a4b3fc76",
+      "path": "runtime/garrison-editor-20261009/Program.cs",
+      "gitBlob": "e92c626f2d5001edbc8cb4ca2ce08826a966b349",
+      "sha256": "47f1d4c01a5ebba3039d4d3e8b00fa3b8ad78c10be93cab0a7c4c5dda33b27a1",
+      "bytes": 20524
+    }
+  ],
+  "transformChain": [
+    {
+      "stage": "original0.5.4 recorded source build",
+      "afterSHA256": "4ccaccd72cc7fbe9d93fac189d2cd416b374cd480df55b3f17e167b855be7f89",
+      "sourceRecovered27of27": true
+    },
+    {
+      "stage": "T1 official SDK migration",
+      "beforeSHA256": "4ccaccd72cc7fbe9d93fac189d2cd416b374cd480df55b3f17e167b855be7f89",
+      "afterSHA256": "644deafa504d30c2c2db8df60fcf07413f61ccca4475c132558175cd0af76c54",
+      "commit": "75da19dd49b44201f79b79b8517eb5a2e4273c10",
+      "retargetedTypes": [
+        "SHCDESE.API.GameBarracksVariantAPI",
+        "SHCDESE.API.MapperStartedEventArgs",
+        "SHCDESE.API.MapperPlacementEventArgs",
+        "SHCDESE.API.GameRecruitmentAPI",
+        "SHCDESE.API.RecruitmentOffer",
+        "SHCDESE.API.RecruitmentReservation",
+        "SHCDESE.API.BuildingUIContext",
+        "SHCDESE.API.GameSimulationAPI",
+        "SHCDESE.API.GameMapperAPI",
+        "SHCDESE.API.GameBuildingUIAPI"
+      ],
+      "addedDependency": "byzantine.sdk",
+      "historicalVerifier": "PASS: only the documented ABI rewrites differ.",
+      "receiptWholeInstallAbiExit": 2
+    },
+    {
+      "stage": "Sentinel R78 offer only",
+      "beforeSHA256": "644deafa504d30c2c2db8df60fcf07413f61ccca4475c132558175cd0af76c54",
+      "afterSHA256": "d06b1fc4cab16c5a6bf0afff858e447ba620a173cc732f91cce42959fd373396",
+      "commit": "a37dcd6c88a2afe1173866152df20ea5c165bbfb",
+      "delta": "GarrisonRecruitment::.cctor Sentinel60+bow ->20+bow+leather; plugin/assembly version0.5.5; other260methods preserved per historical candidate receipt."
+    },
+    {
+      "stage": "quiet UI rebuilt from d06, not prior8d",
+      "beforeSHA256": "d06b1fc4cab16c5a6bf0afff858e447ba620a173cc732f91cce42959fd373396",
+      "afterSHA256": "ee6d75d6fe50a0de3f00250d74e381bbaf8005ff76554bde8a628709aca6dfc3",
+      "commit": "ff3cefd2fbc71ee4a5cf9b24dcd6a1b5501f4619",
+      "replacedInstalledSHA256": "8d5261a66831e429f328a4f71df6dbcabf0bed0cbe4288efd97eaed75f0b47a5",
+      "delta": "NativeRuinsPage.ToggleNext/ToggleBack StartScrollSwish calls route to QuietPageTransition.Begin;259other methods preserved; no audio reactivation."
+    },
+    {
+      "stage": "placement diagnostics",
+      "beforeSHA256": "ee6d75d6fe50a0de3f00250d74e381bbaf8005ff76554bde8a628709aca6dfc3",
+      "afterSHA256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+      "commit": "f91659331e4514b6743b17db38780549a4b3fc76",
+      "delta": "Only GarrisonBuildButton.Place plus ClickTrace.Emit/Context and capped64 diagnostic counter;261other original methods/layouts protected."
+    }
+  ],
+  "qualifiedPrivateBuild": {
+    "candidateSHA256": "8a2846036c7aa60fd0b8ba01285946a41e66901258bd501022fff313543b3a12",
+    "candidateBytes": 95232,
+    "actualManualSources": 21,
+    "actualGeneratedSources": 2,
+    "actualCompilerReferences": 25,
+    "actualEmbeddedResources": 0,
+    "actualEmittedAssemblyReferences": 13,
+    "SDK": "9.0.311"
+  },
+  "installedBaseline": {
+    "sha256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+    "bytes": 94720
+  },
+  "versionChannels": {
+    "assembly": "0.5.5.0",
+    "assemblyFileVersionAttribute": "0.5.4.0",
+    "assemblyInformationalVersionAttribute": "0.5.4",
+    "bepInPlugin": "0.5.5.3",
+    "targetFramework": ".NETFramework,Version=v4.8.1",
+    "win32Version": "unread"
+  },
+  "qualifiedInstalledDirectReferences": [
+    {
+      "reference": "BepInEx",
+      "gameRelativePath": "BepInEx/core/BepInEx.dll",
+      "bytes": 128512,
+      "sha256": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+      "copyLocal": false
+    },
+    {
+      "reference": "MonoMod.RuntimeDetour",
+      "gameRelativePath": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "bytes": 105984,
+      "sha256": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+      "copyLocal": false
+    },
+    {
+      "reference": "MonoMod.Utils",
+      "gameRelativePath": "BepInEx/core/MonoMod.Utils.dll",
+      "bytes": 187904,
+      "sha256": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+      "copyLocal": false
+    },
+    {
+      "reference": "PolyHook2.NET",
+      "gameRelativePath": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+      "bytes": 75264,
+      "sha256": "a72ab7089e333d84529c2116c9e7ae0fb4aefd59328b1a5fd5e67f14b932ff23",
+      "copyLocal": false
+    },
+    {
+      "reference": "R3",
+      "gameRelativePath": "BepInEx/plugins/000shcdese/R3.dll",
+      "bytes": 604160,
+      "sha256": "8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609",
+      "copyLocal": false
+    },
+    {
+      "reference": "RedBird.Core",
+      "gameRelativePath": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+      "bytes": 119296,
+      "sha256": "ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f",
+      "copyLocal": false
+    },
+    {
+      "reference": "System.Memory",
+      "gameRelativePath": "BepInEx/plugins/000shcdese/System.Memory.dll",
+      "bytes": 145200,
+      "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+      "copyLocal": false
+    },
+    {
+      "reference": "SHCDESE",
+      "gameRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+      "bytes": 1585152,
+      "sha256": "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175",
+      "copyLocal": false
+    },
+    {
+      "reference": "ByzantineSdk",
+      "gameRelativePath": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "bytes": 66048,
+      "sha256": "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0",
+      "copyLocal": false
+    },
+    {
+      "reference": "Assembly-CSharp",
+      "gameRelativePath": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+      "bytes": 3693056,
+      "sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+      "copyLocal": false
+    },
+    {
+      "reference": "UnityEngine",
+      "gameRelativePath": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.dll",
+      "bytes": 111352,
+      "sha256": "6abba25864b843149b594c7831dbf5eb7afe87c55d5112a4739ca4da09b91280",
+      "copyLocal": false
+    },
+    {
+      "reference": "UnityEngine.CoreModule",
+      "gameRelativePath": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+      "bytes": 1275640,
+      "sha256": "e468e19789d608b41e2c7fe4f367c7082fece7d1883f568e75870f6c5384cc86",
+      "copyLocal": false
+    },
+    {
+      "reference": "UnityEngine.ImageConversionModule",
+      "gameRelativePath": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+      "bytes": 22776,
+      "sha256": "1fe9119a493265849938f734e384a7a63cf6b8c75ed20c43c742feb601eba8ed",
+      "copyLocal": false
+    },
+    {
+      "reference": "Noesis.NoesisGUI",
+      "gameRelativePath": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+      "bytes": 1356800,
+      "sha256": "98476d3ca84ae0f2dcfbaddcc64b01a1f65474bd44402673fd6856d1b5347648",
+      "copyLocal": false
+    }
+  ],
+  "recoveryComparison": {
+    "rawVerdict": "FAIL7/raw2",
+    "rawVerdictPreserved": true,
+    "allTypeDescriptorsAndLayoutsEqual": 54,
+    "allMemberMetadataEqual": 558,
+    "exactMethodBodies": 253,
+    "reviewedMethodBodies": 3,
+    "acceptedManagedOnlyDifferences": [
+      "BepInEx reference 5.4.23.4 to 5.4.23.5",
+      "SHCDESE reference 2.14.0.0 to 2.14.2.0",
+      "ClickTrace.Context complementary branch arrangement",
+      "ClickTrace.Emit signed <=64 complementary branch arrangement",
+      "Publish observer-error CallerFilePath operand",
+      "same sourcepath literal removed from census",
+      "same sourcepath literal added to census"
+    ],
+    "additionalObservations": [
+      "type order differs",
+      "candidate SecurityAction value-type TypeRef",
+      "normalization exclusions retained"
+    ],
+    "binaryIdentityClaim": false,
+    "nativeAcceptanceClaim": false
+  },
+  "proofReceipts": {
+    "recoveredOriginalManifest": {
+      "name": "RECOVERED_ORIGINAL_SOURCE_MANIFEST.json",
+      "sha256": "3e1abac1602cbc6876167deeb5f6c605cdc4c78f0184a235f5f701ed8d2b43e2",
+      "bytes": 25320
+    },
+    "privateCurrentSourceProposal": {
+      "name": "SOURCE_PROPOSAL.json",
+      "sha256": "04bc7639a3d3cbb24ad0e2aaa7f40c19a60f065afde6218dac06fe26e1b49bcf",
+      "bytes": 50469
+    },
+    "qualifiedPrivateProject": {
+      "name": "StrongholdStaticPreview.csproj",
+      "sha256": "567c11f5c5b876982f434babb86acb5e9e49ae27b6187d62744024c47b392180",
+      "bytes": 3479
+    },
+    "actualCompilerResult": {
+      "name": "RESULT.json",
+      "sha256": "1d4adf2eef2a82d91a8207846758b8e0900f73c3c5249115caf036eb3c677e2a",
+      "bytes": 24538
+    },
+    "compilerClosedReadback": {
+      "name": "CLOSED_READBACK.json",
+      "sha256": "5b9296a4371580f30e96b59de91251c83760834124422dbc5b775a5d6fe46d6a",
+      "bytes": 44224
+    },
+    "actualPG2ReviewHandoff": {
+      "name": "HANDOFF.json",
+      "sha256": "f321ed308833410222a1705ac6ed8ed0317c4afa318e8d28b2adc098be580834",
+      "bytes": 1982
+    },
+    "actualPG2ClosedReadback": {
+      "name": "CLOSED_READBACK.json",
+      "sha256": "c467f6d4319ede8855ac0fca7be99ed639d67ffbe104b1458cfcd9926b08c19e",
+      "bytes": 16423
+    },
+    "rootManagedSourceRecoveryAcceptance": {
+      "name": "ROOT_SOURCE_RECOVERY_ACCEPTANCE.json",
+      "sha256": "09434dca93e6b8db8d82b7358d28a14d3c840e5ba395c7043d117e2063f1ceb7",
+      "bytes": 1361
+    }
+  },
+  "preservation": {
+    "companionDraftsNotImported": [
+      "src/BuildingArtOverlay.cs",
+      "src/GarrisonBuildButton.cs",
+      "src/GarrisonPlacementAction.cs",
+      "src/GarrisonRecruitmentPanel.cs",
+      "src/NativeGarrisonPlacement.cs",
+      "src/StonePreviewPlugin.cs",
+      "src/GarrisonRally.cs"
+    ],
+    "companionFilesUntouched": true,
+    "rallyAndDraftPreviewBehaviorIncluded": false,
+    "audioQuarantinePreserved": true,
+    "paidAiApiExpansion": false
+  },
+  "buildPort": {
+    "changes": [
+      "Replace absolute private Compile glob with exact21 project-relative entries in the exercised alphabetical order.",
+      "Require caller-supplied GameDir; retain property-derived installed reference paths and all14 Private=false references.",
+      "Retain exact observed Assembly/File/Informational channels and suppress revision suffix."
+    ],
+    "sourceBytesUnchanged": true,
+    "pathMapAdded": false,
+    "customBuildOrInstallTargetAdded": false,
+    "dependenciesBundled": false,
+    "packagingInfoIncluded": false,
+    "canonicalLocationBuildAndMetadataComparison": "pending; source relocation changes CallerFilePath/PDB identity and does not inherit private-build byte identity"
+  },
+  "acceptanceGates": [
+    "Actual committed canonical-location compiler source/reference closure.",
+    "Actual emitted attributes/references/layouts/methods/resources comparison with explicit review of sourcepath-only differences.",
+    "ABI/coexistence and feature diagnostics before any guarded installation.",
+    "Author editor/Skirmish/recruitment/payment/elevation/flatten/GUI/rally/crash/save/load acceptance; work items remain open."
+  ]
+}
