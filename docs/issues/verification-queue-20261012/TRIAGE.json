@@ -2898,7 +2898,7 @@
   "chunk": "garrison-editor-armor",
   "triage": {
    "chunk": "garrison-editor-armor",
-   "rows_seen": 38,
+   "rows_seen": 39,
    "excluded_codex": [
     "FWP-U-36a",
     "FWP-U-37b"
@@ -3107,7 +3107,7 @@
      "existing_evidence": [
       "GitHub #20 OPEN; #2, #3, #6 OPEN"
      ],
-     "notes": ""
+     "notes": "2026-10-19: #64 is tracked once as S-EDITOR-05/E-04; catalog item04 and DDS qualification remain separate."
     },
     {
      "id": "S-EDITOR-01",
@@ -3166,6 +3166,25 @@
       "19:06 log: 'Place Byzantine Troops tab attached: ten unit choices on the native troop panel.' (just after line 1167)"
      ],
      "notes": "Overlaps E-01."
+    },
+    {
+      "id": "S-EDITOR-05",
+      "title": "Distinct selected-unit groups and exact command subsets",
+      "aliases": [
+        "E-04",
+        "GitHub #64"
+      ],
+      "owner_now": "codex /root; feature qualification separate from DDS",
+      "state": "partially_implemented",
+      "verification_mode": "needs_implementation_first",
+      "installed_version": "Baseline ee793d47; private N4 44090e73 is uninstalled. f98b53eb is source-only default-off isolation.",
+      "what_to_verify": "Correct and qualify the three static source concerns, then actual hook/UI/lifecycle behavior and the existing mixed-group, save/load, recruit/editor scope in the report; author in-game confirmation required. No launch requested.",
+      "existing_evidence": [
+        "docs/issues/selection-bar-20261019/REPORT.md",
+        "docs/issues/unit-runtime-20261013/TRIAGE.md#selected-unit-identity-github-64",
+        "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/64"
+      ],
+      "notes": "One E-04/S-EDITOR-05 mirror of existing #64; keep catalog item04, DDS policy, historical N4 and current eight-unit roster distinct. No fix/install/parent acceptance."
     },
     {
      "id": "D-01",

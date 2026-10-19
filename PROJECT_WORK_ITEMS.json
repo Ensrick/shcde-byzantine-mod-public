@@ -1302,8 +1302,8 @@
         "ISSUES.md",
         "TRACKING.md"
       ],
-      "current_parts": "Troop catalog exists; three open GitHub reports plus E-03 remain.",
-      "remaining": "Icon states, real-unit ghosts, no editor recruit speech and catalog/HUD coexistence.",
+      "current_parts": "Troop catalog exists; catalog/placement/speech/icon acceptance and selected-unit grouping (#64) remain open.",
+      "remaining": "Icon states, real-unit ghosts, no editor recruit speech, catalog/HUD coexistence and distinct selected groups/commands (#64).",
       "items": [
         {
           "id": "S-EDITOR-01",
@@ -1336,6 +1336,14 @@
           "required": true,
           "evidence": "E-01/custom HUD route exists; whole live acceptance pending.",
           "acceptance": "Agreed order/three Varangian choices, current selected/recruit images and native states; preserve stock controls."
+        },
+        {
+          "id": "S-EDITOR-05",
+          "title": "Distinct selected-unit groups and exact command subsets",
+          "status": "open",
+          "required": true,
+          "evidence": "GitHub #64 OPEN. Installed donor grouping remains unresolved; private N4 adds active SelectionBar hooks with three static concerns. f98b53eb isolates the feature from default DDS builds at source only; no compiled/installed fix or live acceptance. See [report](docs/issues/selection-bar-20261019/REPORT.md). E-04 is this item's defect mirror.",
+          "acceptance": "Correct icons/counts and exact command subsets for stock Swordsmen, three Varangian loadouts and Knight Champions, alone/mixed and after save/load, recruitment and editor placement; preserve stock behavior. Close the source/lifecycle concerns and obtain the author current in-game verdict. Knight Champion is a test participant, not roster expansion."
         }
       ]
     },
