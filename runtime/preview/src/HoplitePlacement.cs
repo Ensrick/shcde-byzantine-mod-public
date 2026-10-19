@@ -123,6 +123,29 @@ namespace ByzantinePreview
             }
         }
 
+        /// <summary>Read an exact live ordinary Pikeman for the short visual-only stock audition.</summary>
+        internal unsafe bool TryReadStockCheerFacing(int unitId, int expectedGlobal, out int facing)
+        {
+            facing = 0;
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                GameMap map = GameMap.instance;
+                if (map == null) return false;
+                int rotation = (int)map.CurrentRotation();
+                if ((rotation != 1 && rotation != 3 && rotation != 5 && rotation != 7) ||
+                    !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)expectedGlobal ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN || identities.Contains(expectedGlobal)) return false;
+                // The native unit already stores direction relative to the current map rotation.
+                int direction = (int)unit->r_Direction;
+                if (direction < 0 || direction > 7) return false;
+                facing = direction;
+                return true;
+            }
+        }
+
         /// <summary>
         /// Read a live, exact-tagged Hoplite's direction for a visual-only action. A recycled unit
         /// slot or a dead Pikeman cannot inherit the temporary preview. Selection is returned so

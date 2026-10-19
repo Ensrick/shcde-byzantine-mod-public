@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using SHCDESE.API;
+using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
+using UnityEngine;
+using GameGM = Enums.GM;
+
+// Declared selected-source boundary. These are CLR models, not native/Unity storage.
+namespace UnityEngine {
+ public sealed class Sprite { public readonly string Key;public Sprite(string key){Key=key;} }
+ public struct Color {public int Token;}
+ public sealed class SpriteRenderer {public Sprite sprite;public Color color;public bool Cursor;}
+ public static class Time {public static float realtimeSinceStartup;}
+}
+public static class Enums {public enum GM{} public enum Dircs{Centre=0,North=1,East=3,South=5,West=7}}
+public sealed class Chimp {public int objectID,rotation8TargetFacing;}
+public sealed class GameMap {
+ public static GameMap instance;public int Rotation=1;
+ public Enums.Dircs CurrentRotation()=>(Enums.Dircs)Rotation;
+}
+namespace SHCDESE.Interop.Enums {public enum AliveState:short{None,NeedsInit,IsAlive,MarkedForDeletion}}
+namespace SHCDESE.Interop {
+ public enum eChimps:ushort{CHIMP_TYPE_PIKEMAN=25}
+ public enum Dircs:short{}
+ // Named fields only. Exact native offsets are separate pinned metadata evidence.
+ public struct GameUnit {public uint r_GlobalId;public AliveState r_AliveState;public eChimps r_UnitChimp;public Dircs r_Direction;public int r_AIState,r_UnitSelected;}
+}
+namespace SHCDESE.API {
+ public unsafe sealed class GameUnitManagerAPI {
+  public static readonly GameUnitManagerAPI Instance=new();
+  public readonly GameUnit* Unit=(GameUnit*)Marshal.AllocHGlobal(sizeof(GameUnit));
+  public bool Available=true,NullPointer;
+  public bool TryGetUnitById(int id,out GameUnit* unit){unit=Available&&!NullPointer&&id==1?Unit:null;return Available&&id==1;}
+ }
+}
+public sealed class spriteLoader {
+ public static spriteLoader instance=new();
+ private readonly Dictionary<(int,int,bool),Sprite> sprites=new();
+ public int Calls,FirstSlot,LastSlot,LastFile;public bool FirstAlternate,LastAlternate;public int MissingSlot=-1;
+ public Sprite Peek(int gm,int slot,bool alt=false){var key=(gm,slot,alt);if(!sprites.TryGetValue(key,out var s))sprites[key]=s=new Sprite(gm+":"+slot+":"+alt);return s;}
+ public Sprite GetGMSprite(GameGM gm,int slot,bool alt){if(Calls++==0){FirstSlot=slot;FirstAlternate=alt;}LastSlot=slot;LastFile=(int)gm;LastAlternate=alt;return slot==MissingSlot?null:Peek((int)gm,slot,alt);}
+ public void ResetCalls(){Calls=0;FirstSlot=LastSlot=-1;MissingSlot=-1;FirstAlternate=LastAlternate=false;}
+}
+public static class SpriteArtwork {
+ public static int Calls,LastColour;public static Sprite LastInput;
+ public static Sprite Resolve(Color c,Sprite s){Calls++;LastColour=c.Token;LastInput=s;return s;}
+}
+public static class SpriteMapping {
+ public static int Paints;public static int LastFile,LastImage,LastColour,LastChop,LastTransparency;public static bool LastAlternate;
+ public static void SetBodySprite(SpriteRenderer r,int file,int image,int colour,bool alt,int chop,int transparency){
+  Paints++;LastFile=file;LastImage=image;LastColour=colour;LastAlternate=alt;LastChop=chop;LastTransparency=transparency;
+  r.sprite=spriteLoader.instance.Peek(file,image-1,alt);
+  ByzantinePreview.SpriteSwap.ControlledNativeRecordAndStockCall(r,file,image,colour,alt,chop,transparency);
+ }
+}
+public static class PreviewResult {
+ public sealed class Group {public long Tests,Passed,Failed;public List<string> Samples=new();}
+ public sealed class Result {public bool Passed;public bool GameExecuted=false,NativeExecuted=false,UnityExecuted=false;public string Scope="Selected actual branch/helper/Refresh/ReadIdentity/reader/RefreshRequest bodies with declared native-forward, identity-routing, Binding, Unity, sprite, clock and API models; not full paint hook, initializer, event lifecycle, menu, scheduler, native memory or pixels.";public Dictionary<string,Group> Groups=new();public int MaxSamplesPerGroup=4;public long HardCaseCap=280000,Tests;}
+ public static Result Current;
+ public static void Check(string group,bool ok,string sample=""){
+  if(++Current.Tests>Current.HardCaseCap)throw new InvalidOperationException("Hard case cap exceeded");
+  if(!Current.Groups.TryGetValue(group,out var g))Current.Groups[group]=g=new();g.Tests++;if(ok)g.Passed++;else{g.Failed++;if(g.Samples.Count<Current.MaxSamplesPerGroup)g.Samples.Add(sample);}
+ }
+}
+// Oracle independently transcribed from pinned native table32E058 (raise12),
+// table32E190 (cheer16), and native image=8*phase+0x79+relativeDirection.
+public static class PikemanExpected {
+ private static readonly int[] Phases={1,2,3,4,3,2,1,2,3,4,3,2,5,5,6,6,7,7,8,8,5,5,6,6,7,7,8,8};
+ public static bool Slot(int native,int update,int relative,out int slot){slot=-1;if(native<192||native>253||update<0||update>=140||relative<0||relative>=8)return false;slot=120+8*Phases[update/5]+relative;return true;}
+}
+namespace ByzantinePreview {
+ // Compile-only shape required by the unchanged alert helper's unrelated atlas method.
+ internal sealed class FrameEntry {internal int Slot;internal bool Alternate;}
+ internal sealed class HopliteIdentities {
+  internal readonly HashSet<int> Tagged=new();internal bool Contains(int global)=>Tagged.Contains(global);
+ }
+ internal sealed partial class HoplitePlacement {
+  private readonly object engineLock=new();private readonly HopliteIdentities identities=new();
+  internal void Tag(int id,bool yes){if(yes)identities.Tagged.Add(id);else identities.Tagged.Remove(id);}
+  /*ACTUAL_IDENTITY*/
+  /*ACTUAL_PRIVATE_READER*/
+  /*ACTUAL_STOCK_READER*/
+ }
+ internal static partial class SpriteSwap {
+  private static HoplitePlacement hoplites=new();
+  private static bool celebratePreviewActive;private static float celebratePreviewStarted;
+  private static readonly Dictionary<SpriteRenderer,Binding> bindings=new();
+  private static readonly List<SpriteRenderer> staleBindings=new();private static readonly List<RefreshRequest> pendingRefresh=new();
+  private static int failures;
+  private static bool IsEditorCursor(SpriteRenderer r)=>r.Cursor;
+  private static void FailCelebratePreview(Exception e){failures++;celebratePreviewActive=false;}
+  private sealed class TravelState {internal void Reset(){}}
+  private sealed class Binding {
+   internal int UnitId,Global,File,Image,Colour,ChopFeet,Transparency,StockCheerGlobal;
+   internal bool Alternate,WasHoplite,HasFrame,PreviewingCelebrate,HasPreviewSelection,PreviewSelection;
+   internal bool PreviewingRest,PreviewingDig,PreviewingLadder,PreviewingLord,PreviewingBorder,PreviewingAlert,AlertStarted,PlaybackActive,PreviewingRun;
+   internal readonly TravelState Travel=new();internal Chimp Chimp;
+  }
+  /*ACTUAL_REQUEST*/
+  /*ACTUAL_STOCK_IDLE*/
+  /*ACTUAL_STOCK_HELPER*/
+  /*ACTUAL_DRAW*/
+  /*ACTUAL_REFRESH*/
+  internal static void ControlledNativeRecordAndStockCall(SpriteRenderer renderer,int file,int image,int colour,bool alternateFrame,int chopFeet,int transparency){
+   if(!bindings.TryGetValue(renderer,out var previous))return;
+   /*ACTUAL_NATIVE_RECORD*/
+   // Explicit reduced caller: native paint already forwarded above; only ordinary
+   // GM40 identity/stock routing is represented. Private art and ghost route excluded.
+   if(file!=40)return;
+   if(IsEditorCursor(renderer)){bindings.Remove(renderer);return;}
+   Binding binding=previous;
+   /*ACTUAL_IDENTITY_RECORD*/
+   if(!binding.WasHoplite)TryDrawStockPikemanCheer(renderer,binding,file,image-1,alternateFrame);
+  }
+  private static unsafe (SpriteRenderer,Binding) Setup(int native=192,int rotation=1,int direction=0){
+   var api=GameUnitManagerAPI.Instance;api.Available=true;api.NullPointer=false;
+   *api.Unit=new(){r_GlobalId=1234,r_AliveState=AliveState.IsAlive,r_UnitChimp=eChimps.CHIMP_TYPE_PIKEMAN,r_Direction=(SHCDESE.Interop.Dircs)direction};
+   GameMap.instance=new(){Rotation=rotation};spriteLoader.instance ??=new();spriteLoader.instance.ResetCalls();hoplites=new();
+   celebratePreviewActive=true;celebratePreviewStarted=0;Time.realtimeSinceStartup=.00625f;bindings.Clear();staleBindings.Clear();pendingRefresh.Clear();failures=0;SpriteMapping.Paints=0;SpriteArtwork.Calls=0;
+   var r=new SpriteRenderer{color=new(){Token=77}};var b=new Binding{UnitId=1,Global=1234,File=40,Image=native+1,HasFrame=true,Chimp=new(){objectID=1,rotation8TargetFacing=0}};
+   r.sprite=spriteLoader.instance.Peek(40,native);bindings[r]=b;return(r,b);
+  }
+  private static void Paint(SpriteRenderer r,Binding b){SpriteMapping.SetBodySprite(r,b.File,b.Image,b.Colour,b.Alternate,b.ChopFeet,b.Transparency);}
+  private static void C(string group,bool ok,string sample="")=>PreviewResult.Check(group,ok,sample);
+  public static unsafe PreviewResult.Result Run(){
+   var result=new PreviewResult.Result();PreviewResult.Current=result;
+   {var t=Setup();var r=t.Item1;var b=t.Item2;
+    for(int native=192;native<=253;native++)for(int rotation=1;rotation<=7;rotation+=2)for(int world=0;world<8;world++)for(int update=0;update<140;update++){
+     int relative=(world-(rotation-1)+8)&7;GameMap.instance.Rotation=rotation;GameUnitManagerAPI.Instance.Unit->r_Direction=(SHCDESE.Interop.Dircs)relative;b.Image=native+1;
+     Time.realtimeSinceStartup=(update+.25f)/40f;spriteLoader.instance.ResetCalls();SpriteArtwork.Calls=0;Paint(r,b);
+     bool expected=PikemanExpected.Slot(native,update,relative,out int slot);
+     C(native<=221?"actual-draw-grid-GM40-alert-idle":"actual-draw-grid-GM40-sit-idle",expected&&ReferenceEquals(r.sprite,spriteLoader.instance.Peek(40,slot))&&spriteLoader.instance.Calls==2&&spriteLoader.instance.FirstSlot==native&&spriteLoader.instance.LastSlot==slot&&!spriteLoader.instance.LastAlternate&&SpriteArtwork.Calls==1&&SpriteArtwork.LastColour==77,
+       "idle="+native+" cam="+rotation+" world="+world+" u="+update+" expected="+slot+" actual="+r.sprite?.Key+" calls="+spriteLoader.instance.Calls);
+    }
+   }
+   foreach(int native in new[]{191,254})foreach(int u in new[]{0,69,139}){var t=Setup(native,7,7);Time.realtimeSinceStartup=(u+.25f)/40;Paint(t.Item1,t.Item2);C("adjacent-idle-refusals",!t.Item2.PreviewingCelebrate&&t.Item2.StockCheerGlobal==0&&ReferenceEquals(t.Item1.sprite,spriteLoader.instance.Peek(40,native)),"slot="+native);}
+   foreach(string kind in new[]{"zeroId","zeroExpected","missing","nullPointer","wrongGlobal","dead","carrier","tagged","directionNeg","direction8","mapNull","camera0","camera2","camera8"}){
+    Setup();var api=GameUnitManagerAPI.Instance;int id=1,expected=1234;
+    switch(kind){case "zeroId":id=0;break;case "zeroExpected":expected=0;break;case "missing":api.Available=false;break;case "nullPointer":api.NullPointer=true;break;case "wrongGlobal":api.Unit->r_GlobalId=5678;break;case "dead":api.Unit->r_AliveState=AliveState.MarkedForDeletion;break;case "carrier":api.Unit->r_UnitChimp=(eChimps)24;break;case "tagged":hoplites.Tag(1234,true);break;case "directionNeg":api.Unit->r_Direction=(SHCDESE.Interop.Dircs)(-1);break;case "direction8":api.Unit->r_Direction=(SHCDESE.Interop.Dircs)8;break;case "mapNull":GameMap.instance=null;break;case "camera0":GameMap.instance.Rotation=0;break;case "camera2":GameMap.instance.Rotation=2;break;case "camera8":GameMap.instance.Rotation=8;break;}
+    C("candidate-reader-refusals",!hoplites.TryReadStockCheerFacing(id,expected,out int facing)&&facing==0,kind);
+   }
+   for(int rotation=1;rotation<=7;rotation+=2)for(int world=0;world<8;world++){int relative=(world-(rotation-1)+8)&7;Setup(192,rotation,relative);C("candidate-reader-camera-matrix",hoplites.TryReadStockCheerFacing(1,1234,out int facing)&&facing==relative);}
+   foreach(string kind in new[]{"global","carrier","dead","missing","mapNull","cameraInvalid","directionInvalid","chimpNull","chimpID","cursor"}){
+    var t=Setup();var r=t.Item1;var b=t.Item2;Paint(r,b);
+    switch(kind){case "global":GameUnitManagerAPI.Instance.Unit->r_GlobalId=5678;break;case "carrier":GameUnitManagerAPI.Instance.Unit->r_UnitChimp=(eChimps)24;break;case "dead":GameUnitManagerAPI.Instance.Unit->r_AliveState=AliveState.MarkedForDeletion;break;case "missing":GameUnitManagerAPI.Instance.Available=false;break;case "mapNull":GameMap.instance=null;break;case "cameraInvalid":GameMap.instance.Rotation=0;break;case "directionInvalid":GameUnitManagerAPI.Instance.Unit->r_Direction=(SHCDESE.Interop.Dircs)8;break;case "chimpNull":b.Chimp=null;break;case "chimpID":b.Chimp.objectID=2;break;case "cursor":r.Cursor=true;break;}
+    SpriteMapping.Paints=0;RefreshCelebratePreview();C("context-loss-restores-once",SpriteMapping.Paints==1&&ReferenceEquals(r.sprite,spriteLoader.instance.Peek(40,192))&&!b.PreviewingCelebrate,kind);
+    SpriteMapping.Paints=0;RefreshCelebratePreview();C("invalid-unowned-queues-zero",SpriteMapping.Paints==0,kind);
+   }
+   foreach(string kind in new[]{"global","carrier","dead","missing","mapNull","cameraInvalid","chimpID"}){
+    var t=Setup();var b=t.Item2;
+    switch(kind){case "global":GameUnitManagerAPI.Instance.Unit->r_GlobalId=5678;break;case "carrier":GameUnitManagerAPI.Instance.Unit->r_UnitChimp=(eChimps)24;break;case "dead":GameUnitManagerAPI.Instance.Unit->r_AliveState=AliveState.MarkedForDeletion;break;case "missing":GameUnitManagerAPI.Instance.Available=false;break;case "mapNull":GameMap.instance=null;break;case "cameraInvalid":GameMap.instance.Rotation=0;break;case "chimpID":b.Chimp.objectID=2;break;}
+    SpriteMapping.Paints=0;RefreshCelebratePreview();C("invalid-unowned-never-adopts",SpriteMapping.Paints==0&&b.StockCheerGlobal==0,kind);
+   }
+   // Reproduce actual outer ReadIdentity overwrite, then repeat the replacement generation.
+   {var t=Setup();var r=t.Item1;var b=t.Item2;Paint(r,b);GameUnitManagerAPI.Instance.Unit->r_GlobalId=5678;b.Image=223;b.Alternate=true;
+    Paint(r,b);C("actual-global-overwrite-first-refusal",b.Global==5678&&b.StockCheerGlobal==1234&&!b.PreviewingCelebrate&&ReferenceEquals(r.sprite,spriteLoader.instance.Peek(40,222,true)));
+    Paint(r,b);C("actual-global-overwrite-repeated-refusal",b.Global==5678&&b.StockCheerGlobal==1234&&!b.PreviewingCelebrate&&ReferenceEquals(r.sprite,spriteLoader.instance.Peek(40,222,true)));
+    SpriteMapping.Paints=0;RefreshCelebratePreview();C("actual-global-overwrite-refresh-zero",SpriteMapping.Paints==0);
+   }
+   foreach(string kind in new[]{"foreign","missingVictory","cursor","loaderMissing","inactive","expired","negativeTime","chimpNull","chimpID","tagged","bindingGlobal0"}){
+    var t=Setup();var r=t.Item1;var b=t.Item2;Sprite before=r.sprite;
+    switch(kind){case "foreign":r.sprite=before=new Sprite("foreign");break;case "missingVictory":spriteLoader.instance.MissingSlot=128;break;case "cursor":r.Cursor=true;break;case "loaderMissing":spriteLoader.instance=null;break;case "inactive":celebratePreviewActive=false;break;case "expired":Time.realtimeSinceStartup=3.5f;break;case "negativeTime":Time.realtimeSinceStartup=-.025f;break;case "chimpNull":b.Chimp=null;break;case "chimpID":b.Chimp.objectID=2;break;case "tagged":hoplites.Tag(1234,true);break;case "bindingGlobal0":b.Global=0;break;}
+    TryDrawStockPikemanCheer(r,b,40,192,false);C("actual-draw-guards-no-adoption",ReferenceEquals(before,r.sprite)&&!b.PreviewingCelebrate&&b.StockCheerGlobal==0,kind);
+   }
+   {var t=Setup();var before=t.Item1.sprite;C("eligibility-never-adopts",TryStockPikemanCheerSlot(t.Item1,t.Item2,192,0,out int slot,out int global)&&slot==128&&global==1234&&t.Item2.StockCheerGlobal==0&&ReferenceEquals(before,t.Item1.sprite));}
+   {var t=Setup(222);t.Item2.Alternate=true;Paint(t.Item1,t.Item2);C("native-reference-original-alternate-kept",spriteLoader.instance.FirstSlot==222&&spriteLoader.instance.FirstAlternate&&!spriteLoader.instance.LastAlternate&&ReferenceEquals(t.Item1.sprite,spriteLoader.instance.Peek(40,128)));}
+   foreach(string end in new[]{"stop","expiry-first-refresh"}){
+    var t=Setup();var b=t.Item2;Paint(t.Item1,b);b.Colour=9;b.ChopFeet=17;b.Transparency=23;
+    if(end=="stop")celebratePreviewActive=false;else Time.realtimeSinceStartup=3.5f;
+    SpriteMapping.Paints=0;RefreshCelebratePreview();C("stock-held-stop-expiry-restores",SpriteMapping.Paints==1&&!b.PreviewingCelebrate&&!celebratePreviewActive&&SpriteMapping.LastColour==9&&SpriteMapping.LastChop==17&&SpriteMapping.LastTransparency==23&&ReferenceEquals(t.Item1.sprite,spriteLoader.instance.Peek(40,192)),end);
+    SpriteMapping.Paints=0;RefreshCelebratePreview();C("stock-held-stop-expiry-next-zero",SpriteMapping.Paints==0,end);
+   }
+   // Existing private tagged eligibility/selection gates execute; private final art is excluded.
+   {var t=Setup();var b=t.Item2;hoplites.Tag(1234,true);b.WasHoplite=true;b.HasPreviewSelection=true;b.PreviewSelection=false;SpriteMapping.Paints=0;RefreshCelebratePreview();C("private-tagged-eligibility-preserved",SpriteMapping.Paints==1&&celebratePreviewActive&&b.StockCheerGlobal==0);}
+   {var t=Setup();var b=t.Item2;hoplites.Tag(1234,true);b.WasHoplite=true;b.HasPreviewSelection=true;b.PreviewSelection=false;GameUnitManagerAPI.Instance.Unit->r_UnitSelected=1;SpriteMapping.Paints=0;RefreshCelebratePreview();C("private-selection-change-stops",SpriteMapping.Paints==0&&!celebratePreviewActive&&!b.HasPreviewSelection);}
+   {var t=Setup();var b=t.Item2;hoplites.Tag(1234,true);b.WasHoplite=true;b.PreviewingCelebrate=true;b.HasPreviewSelection=true;t.Item1.sprite=new Sprite("private-held-model");Time.realtimeSinceStartup=3.5f;SpriteMapping.Paints=0;RefreshCelebratePreview();C("private-held-expired-first-refresh-restores",SpriteMapping.Paints==1&&!b.PreviewingCelebrate&&!celebratePreviewActive&&!b.HasPreviewSelection&&b.StockCheerGlobal==0&&ReferenceEquals(t.Item1.sprite,spriteLoader.instance.Peek(40,192)));}
+   {var t=Setup();Paint(t.Item1,t.Item2);SpriteMapping.SetBodySprite(t.Item1,41,901,5,true,2,9);SpriteMapping.Paints=0;RefreshCelebratePreview();C("latest-foreign-native-request-preserved",SpriteMapping.Paints==0&&!t.Item2.PreviewingCelebrate&&ReferenceEquals(t.Item1.sprite,spriteLoader.instance.Peek(41,900,true)));}
+   // The stock route intentionally judges the latest recorded idle request, as Units6 does.
+   {var t=Setup();GameUnitManagerAPI.Instance.Unit->r_AIState=99;Paint(t.Item1,t.Item2);C("stock-latest-native-idle-contract",ReferenceEquals(t.Item1.sprite,spriteLoader.instance.Peek(40,128)));}
+   result.Passed=true;foreach(var g in result.Groups.Values)result.Passed&=g.Failed==0;
+   C("no-exception-fallback",failures==0);result.Passed&=failures==0;return result;
+  }
+ }
+}
+public static class PreviewStockProbe {public static PreviewResult.Result Run()=>ByzantinePreview.SpriteSwap.Run();}

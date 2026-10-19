@@ -442,6 +442,44 @@ namespace ByzantinePreview
             }
         }
 
+        private static bool IsStockPikemanCheerIdle(int nativeSlot) =>
+            nativeSlot >= 192 && nativeSlot <= 253;
+
+        private static bool TryStockPikemanCheerSlot(SpriteRenderer renderer, Binding binding,
+            int nativeSlot, int update, out int slot, out int global)
+        {
+            slot = 0; global = 0;
+            if (renderer == null || binding == null || hoplites == null || !binding.HasFrame ||
+                binding.File != 40 || binding.WasHoplite || binding.Global <= 0 ||
+                binding.Chimp == null || binding.Chimp.objectID != binding.UnitId || IsEditorCursor(renderer) ||
+                !IsStockPikemanCheerIdle(nativeSlot) ||
+                (binding.StockCheerGlobal != 0 && binding.StockCheerGlobal != binding.Global)) return false;
+            int currentGlobal = binding.Global;
+            if (!hoplites.TryReadStockCheerFacing(binding.UnitId, currentGlobal, out int facing) ||
+                !HopliteCelebrateSequence.TrySlot(update, facing, out slot)) return false;
+            global = currentGlobal;
+            return true;
+        }
+
+        private static void TryDrawStockPikemanCheer(SpriteRenderer renderer, Binding binding,
+            int file, int nativeSlot, bool alternateFrame)
+        {
+            if (!celebratePreviewActive || file != 40 || spriteLoader.instance == null) return;
+            int update = (int)Math.Floor((Time.realtimeSinceStartup - celebratePreviewStarted) *
+                HopliteCelebrateSequence.UpdatesPerSecond);
+            if (!TryStockPikemanCheerSlot(renderer, binding, nativeSlot, update,
+                out int stockCheerSlot, out int global)) return;
+            Sprite native = spriteLoader.instance.GetGMSprite((GameGM)file, nativeSlot, alternateFrame);
+            if (!ReferenceEquals(renderer.sprite, native)) return;
+            Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file, stockCheerSlot, false);
+            if (victory == null) return;
+            renderer.sprite = SpriteArtwork.Resolve(renderer.color, victory);
+            // ReadIdentity is refreshed on every native paint; keep the successful draw's
+            // generation until the existing renderer binding is removed or replaced.
+            binding.StockCheerGlobal = global;
+            binding.PreviewingCelebrate = true;
+        }
+
         private static void RefreshCelebratePreview()
         {
             if (hoplites == null) return;
@@ -457,12 +495,12 @@ namespace ByzantinePreview
                 Binding binding = pair.Value;
                 if (renderer == null) { staleBindings.Add(renderer); continue; }
                 if (!binding.HasFrame || binding.File != 40) continue;
-                bool idle = binding.Image - 1 >= 192 && binding.Image - 1 <= 253;
+                bool idle = IsStockPikemanCheerIdle(binding.Image - 1);
                 bool selected = false;
                 bool taggedEligible = celebratePreviewActive && idle && binding.WasHoplite &&
                     hoplites.TryReadIdlePreviewFacing(binding.UnitId, binding.Global, out _, out selected);
-                bool stockEligible = celebratePreviewActive && idle && !binding.WasHoplite &&
-                    binding.Chimp != null;
+                bool stockEligible = celebratePreviewActive &&
+                    TryStockPikemanCheerSlot(renderer, binding, binding.Image - 1, update, out _, out _);
                 bool eligible = taggedEligible || stockEligible;
                 // A selection, deletion, identity change or new order ends the whole audition.
                 if (binding.HasPreviewSelection &&
@@ -792,28 +830,7 @@ namespace ByzantinePreview
                             // The dev-only Cheer includes ordinary Pikemen beside Hoplites. No
                             // identity or AI state is touched; their own native victory art is
                             // shown over their idle request for the same brief interval.
-                            if (celebratePreviewActive && HopliteAlertSequence.IsNativeIdleSlot(image - 1) &&
-                                binding.Chimp != null && spriteLoader.instance != null)
-                            {
-                                int update = (int)Math.Floor((Time.realtimeSinceStartup - celebratePreviewStarted) *
-                                    HopliteCelebrateSequence.UpdatesPerSecond);
-                                int stockFacing = binding.Chimp.rotation8TargetFacing & 7;
-                                if (HopliteCelebrateSequence.TrySlot(update, stockFacing, out int stockCheerSlot))
-                                {
-                                    Sprite native = spriteLoader.instance.GetGMSprite((GameGM)file,
-                                        image - 1, alternateFrame);
-                                    if (ReferenceEquals(renderer.sprite, native))
-                                    {
-                                        Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file,
-                                            stockCheerSlot, false);
-                                        if (victory != null)
-                                        {
-                                            renderer.sprite = SpriteArtwork.Resolve(renderer.color, victory);
-                                            binding.PreviewingCelebrate = true;
-                                        }
-                                    }
-                                }
-                            }
+                            TryDrawStockPikemanCheer(renderer, binding, file, image - 1, alternateFrame);
                             return;
                         }
                     }
@@ -1029,7 +1046,7 @@ namespace ByzantinePreview
             internal int PlaybackKind;
             internal bool PreviewingRun;
             internal int RunSlot;
-            internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency;
+            internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency, StockCheerGlobal;
             internal Chimp Chimp;
             internal bool Alternate, WasHoplite, HasFrame, PreviewingCelebrate;
             internal uint LordGlobal;
