@@ -230,7 +230,8 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     stock units moving cleanly with the SAME effective speed fields, same leg, same route, in at least half of at
     least 2 comparable legs (fewer than 2: required SKIP; stock units with equal fields that disagree: optional SKIP;
     Sentinel and Icon Bearer: required SKIP). Targets: data in `tools/selftest/s2_speed_targets.json` (copied into the
-    run folder), one entry per key with a `confirmed` flag, all false today (REPORT "Required per unit"); a target is
+    run folder), one entry per key with a `confirmed` flag. The author confirmed all eight targets and the 10 %
+    tolerance on 2026-10-16; Hoplite matches Spearman and Fire Siphoner matches Crossbowman. A target is
     PASS/FAIL only when it AND the tolerance (`target_tolerance_confirmed`, 10 % per REPORT acceptance 3) are
     confirmed, with at least 2 clean legs shared with the reference through the same route and at least half the legs
     arrived; else `SKIP ... target unconfirmed (P-12 REPORT)` or `not enough evidence` (required), so the run is
@@ -327,7 +328,7 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 | File | Role |
 |---|---|
 | `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
-| `s2_speed_targets.json` | S2's target table (data; every `confirmed` false until the author rules) |
+| `s2_speed_targets.json` | S2's target table; eight targets and 10 % tolerance confirmed by the author on 2026-10-16. Future targets remain unconfirmed until his ruling. |
 | `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |
 | `run_headless.ps1`, `RunnerLib.ps1` | the runner (preflight, detach, run, recover, verdict) and its file-level helpers |
 | `HiddenDesktopProcess.cs` | private desktop + kill-on-close job + memory cap + the runner's own desktop (provenance header: hc/support 56c9488) |

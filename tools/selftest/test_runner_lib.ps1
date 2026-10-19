@@ -22,6 +22,104 @@ function T([string]$name, [bool]$ok, [string]$detail = '') {
 if ((Test-Path -LiteralPath $WorkDir) -and @(Get-ChildItem -LiteralPath $WorkDir -Force).Count) { throw "WorkDir must be new or empty: $WorkDir" }
 $game = Join-Path $WorkDir 'game'
 $run = Join-Path $WorkDir 'run'
+
+# ---- actual result snapshots: no game, one owned producer thread, bounded at five seconds including cleanup
+$resultDir = Join-Path $WorkDir 'result-reader'
+[IO.Directory]::CreateDirectory($resultDir) | Out-Null
+$resultFile = Join-Path $resultDir 'result.txt'
+$r = Read-DriverResult $resultFile
+T 'result: absent snapshot cannot finish or pass' (-not $r.Available -and -not $r.Complete -and (Get-OverallVerdict @('PASS runner') $r.Lines $r.Available '') -eq 'FAIL')
+[IO.File]::WriteAllText($resultFile, "FAIL`nFAIL the run did not finish`n", [Text.UTF8Encoding]::new($false))
+$r = Read-DriverResult $resultFile
+T 'result: provisional snapshot is readable but unfinished' ($r.Available -and -not $r.Complete -and $r.LastLine -eq 'FAIL the run did not finish')
+foreach ($verdict in @('PASS', 'FAIL', 'INCOMPLETE')) {
+    [IO.File]::WriteAllText($resultFile, "$verdict`nEND $verdict (fixture)`n", [Text.UTF8Encoding]::new($false))
+    $r = Read-DriverResult $resultFile
+    T "result: END $verdict retains one complete snapshot" ($r.Available -and $r.Complete -and $r.Lines[0] -eq $verdict -and $r.LastLine -eq "END $verdict (fixture)")
+}
+$previous = $r
+[IO.File]::WriteAllText($resultFile + '.tmp', "FAIL`nprovisional replacement`n", [Text.UTF8Encoding]::new($false))
+[IO.File]::Replace($resultFile + '.tmp', $resultFile, [NullString]::Value)
+$r = Read-DriverResult $resultFile
+T 'result: a replacement cannot mix a saved END with new lines' ($previous.Complete -and $previous.Lines[0] -eq 'INCOMPLETE' -and -not $r.Complete -and $r.Lines[0] -eq 'FAIL')
+$held = [IO.File]::Open($resultFile, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+try {
+    $r = Read-DriverResult $resultFile
+    T 'result: sharing conflict stops after three attempts without END or PASS' (-not $r.Available -and -not $r.Complete -and $r.Attempts -eq 3 -and $r.Unavailable -like '*Win32 32*' -and (Get-OverallVerdict @('PASS runner') $r.Lines $r.Available '') -eq 'FAIL')
+} finally { $held.Dispose() }
+$threw = $false
+try { Read-DriverResult $resultDir | Out-Null } catch { $threw = $_.Exception.GetBaseException() -is [UnauthorizedAccessException] }
+T 'result: access errors are not suppressed as a busy snapshot' $threw
+$threw = $false
+try { Read-DriverResult (Join-Path $resultDir 'missing-parent/result.txt') | Out-Null } catch { $threw = $_.Exception.GetBaseException() -is [IO.DirectoryNotFoundException] }
+T 'result: other I/O errors are not suppressed' $threw
+[IO.File]::WriteAllBytes($resultFile, [byte[]](0xc3, 0x28))
+$threw = $false
+try { Read-DriverResult $resultFile | Out-Null } catch { $threw = $_.Exception.GetBaseException() -is [Text.DecoderFallbackException] }
+T 'result: invalid UTF-8 is not suppressed' $threw
+
+# Compile the real Evidence.cs unchanged. Only BepInEx logging is a controlled recording boundary.
+$bridge = Join-Path $resultDir 'ResultPublisher.cs'
+@'
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Threading;
+namespace BepInEx.Logging {
+    public sealed class ManualLogSource {
+        public int Errors;
+        public void LogInfo(object data) { }
+        public void LogWarning(object data) { }
+        public void LogError(object data) { Interlocked.Increment(ref Errors); }
+    }
+}
+public sealed class ResultPublisher : IDisposable {
+    private readonly ByzantineSelfTest.Evidence evidence;
+    private readonly BepInEx.Logging.ManualLogSource log = new BepInEx.Logging.ManualLogSource();
+    private readonly Thread thread;
+    private volatile bool stop;
+    public int Publications;
+    public string Fault;
+    public int Errors { get { return log.Errors; } }
+    public ResultPublisher(string directory) {
+        Directory.CreateDirectory(directory);
+        evidence = new ByzantineSelfTest.Evidence(log, directory, "offline-result-race", "S0", "fixture", "no-game");
+        evidence.SimTick = 0;
+        evidence.Note(new string('x', 10000));
+        evidence.WriteResult(true);
+        thread = new Thread(() => {
+            var timer = Stopwatch.StartNew();
+            try {
+                while (!stop && timer.ElapsedMilliseconds < 3000) {
+                    evidence.WriteResult(true);
+                    Interlocked.Increment(ref Publications);
+                }
+            } catch (Exception ex) { Fault = ex.ToString(); }
+        });
+        thread.IsBackground = true;
+        thread.Start();
+    }
+    public void Dispose() {
+        stop = true;
+        if (!thread.Join(2000)) throw new TimeoutException("Owned result publisher did not stop");
+    }
+}
+'@ | Set-Content -LiteralPath $bridge -Encoding utf8
+$evidenceSource = Join-Path $PSScriptRoot '../../runtime/selftest/src/Evidence.cs'
+Add-Type -Path @($evidenceSource, $bridge) -ErrorAction Stop
+$raceDir = Join-Path $resultDir 'atomic-publication'
+$publisher = [ResultPublisher]::new($raceDir)
+$raceFile = Join-Path $raceDir 'result.txt'
+$timer = [Diagnostics.Stopwatch]::StartNew(); $reads = 0; $falseEnds = 0
+try {
+    while ($timer.ElapsedMilliseconds -lt 2000) {
+        $r = Read-DriverResult $raceFile
+        $reads++
+        if ($r.Complete) { $falseEnds++ }
+    }
+} finally { $publisher.Dispose() }
+T 'result: real Evidence atomic publications coexist with the shared snapshot reader' ($reads -gt 0 -and $publisher.Publications -gt 0 -and -not $publisher.Fault -and $publisher.Errors -eq 0 -and $falseEnds -eq 0) ("{0} snapshots, {1} real publications, {2} producer errors, {3} false END" -f $reads, $publisher.Publications, $publisher.Errors, $falseEnds)
+
 function W([string]$rel, [string]$text) { $p = Join-Path $game $rel; New-Item -ItemType Directory -Path (Split-Path -Parent $p) -Force | Out-Null; [IO.File]::WriteAllText($p, $text) }
 function WB([string]$rel, [byte[]]$bytes) { $p = Join-Path $game $rel; New-Item -ItemType Directory -Path (Split-Path -Parent $p) -Force | Out-Null; [IO.File]::WriteAllBytes($p, $bytes) }
 function Touch([string]$rel, [datetime]$utc) { (Get-Item -LiteralPath (Join-Path $game $rel)).LastWriteTimeUtc = $utc }
@@ -274,7 +372,10 @@ $sha = Copy-ScenarioInputs 'S2' $PSScriptRoot $inRun
 $copied = Join-Path $inRun 's2-speed-targets.json'
 T 'S2 copies the target table into the run folder as s2-speed-targets.json' ((Test-Path -LiteralPath $copied) -and $sha -eq (Get-FileSha256 (Join-Path $PSScriptRoot 's2_speed_targets.json')) -and $sha -eq (Get-FileSha256 $copied)) "$sha"
 $table = Get-Content -LiteralPath $copied -Raw | ConvertFrom-Json
-T 'shipped S2 target table: schema byz-s2-speed-targets/1, nothing confirmed' ($table.schema -eq 'byz-s2-speed-targets/1' -and @($table.targets | Where-Object { $_.confirmed }).Count -eq 0 -and -not $table.rules.target_tolerance_confirmed) "$(@($table.targets).Count) targets"
+$invalidConfirmations = @($table.targets | Where-Object {
+    $_.confirmed -isnot [bool] -or ($_.confirmed -and ($_.author_words -isnot [string] -or [string]::IsNullOrWhiteSpace($_.author_words)))
+})
+T 'shipped S2 target table: schema and explicit confirmation metadata' ($table.schema -eq 'byz-s2-speed-targets/1' -and @($table.targets).Count -gt 0 -and $invalidConfirmations.Count -eq 0 -and $table.rules.target_tolerance_confirmed -is [bool]) "$(@($table.targets).Count) targets"
 T 'S2 without a target table copies nothing' ($null -eq (Copy-ScenarioInputs 'S2' (Join-Path $WorkDir 'no-such-dir') $inRun))
 
 # ---- known-issue list (every scenario)

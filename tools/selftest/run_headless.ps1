@@ -330,7 +330,8 @@ function Write-Verdict {
     $userData = Get-UserDataDir
     $savesNow = Get-SavesListing $userData
     $savesBefore = if (Test-Path -LiteralPath (Join-Path $before 'saves.txt')) { (Get-Content -LiteralPath (Join-Path $before 'saves.txt') -Raw).TrimEnd("`r", "`n") } else { $null }
-    $driverDone = (Test-Path -LiteralPath $result) -and (Select-String -LiteralPath $result -Pattern '^END (PASS|FAIL|INCOMPLETE) ' -Quiet)
+    $resultSnapshot = Read-DriverResult $result
+    $driverDone = $resultSnapshot.Complete
 
     if (-not $ctx.Installed) { Add-RunnerLine 'NOTE' "the run stopped before the test plugin was installed: nothing was installed or launched ($($ctx.EndReason))" }
     if ($ctx.Recovery) { Add-RunnerLine 'NOTE' "finished by -Recover $(Get-Date -Format o) (the runner had stopped at phase '$($ctx.RecoveredFromPhase)'; window end $(if ($script:windowEndUtc) { $script:windowEndUtc.ToString('o') } else { 'from the exit listing' }))" }
@@ -388,8 +389,8 @@ function Write-Verdict {
     $ended = if ($ctx.ExitAtUtc) { ConvertTo-UtcDate $ctx.ExitAtUtc } else { (Get-Date).ToUniversalTime() }
     Add-RunnerLine 'NOTE' ("run started {0:o}; game {1:N0} s; scenario {2}; run id {3}; harness sha256 {4}; PERF-02 limit {5} ms" -f (ConvertTo-UtcDate $ctx.StartedAtUtc), $(if ($ctx.LaunchAtUtc) { ($ended - (ConvertTo-UtcDate $ctx.LaunchAtUtc)).TotalSeconds } else { 0 }), $ctx.Scenario, $ctx.RunId, $ctx.PluginSha, $ctx.StallMs)
 
-    $haveResult = Test-Path -LiteralPath $result
-    $driver = if ($haveResult) { @(Get-Content -LiteralPath $result) } else { @('FAIL', 'FAIL the driver wrote no result file') }
+    $haveResult = $resultSnapshot.Available
+    $driver = if ($haveResult) { $resultSnapshot.Lines } else { @('FAIL', "FAIL the driver wrote no readable result file ($($resultSnapshot.Unavailable))") }
     $head = Get-OverallVerdict @($ctx.Runner) $driver $haveResult ([string]$ctx.MemoryFloor)
     $overall = @("OVERALL $head") + $ctx.Runner + @('', '--- driver (result.txt) ---') + $driver
     Set-Content -LiteralPath (Join-Path $runDir 'overall.txt') -Value $overall -Encoding utf8
@@ -781,12 +782,17 @@ try {
         $jw = $game.JobWorkingSetBytes($owned); if ($jw -gt [UInt64]$ctx.PeakJobWs) { $ctx.PeakJobWs = $jw }
         foreach ($w in $game.WindowsOnPrivateDesktop()) { $privateWindows[$w] = $true }
         if ((Get-Date) -gt $deadline) { $game.Kill(); $ctx.EndReason = "killed: timeout after $TimeoutSeconds s"; break }
-        if (-not $finalAt -and (Test-Path -LiteralPath $result) -and (Select-String -LiteralPath $result -Pattern '^END (PASS|FAIL|INCOMPLETE) ' -Quiet)) { $finalAt = Get-Date }
+        $resultSnapshot = $null
+        if (-not $finalAt) {
+            $resultSnapshot = Read-DriverResult $result
+            if ($resultSnapshot.Complete) { $finalAt = Get-Date }
+        }
         if ($finalAt -and ((Get-Date) - $finalAt).TotalSeconds -ge 60) { $game.Kill(); $ctx.EndReason = 'ended by the runner 60 s after the driver''s END line (batch-mode quit is slow)'; break }
         if (((Get-Date) - $lastBeat).TotalSeconds -ge 15) { $lastBeat = Get-Date; $ctx.PrivateWindows = @($privateWindows.Keys); Save-State 'launched' -Beat }
         if (((Get-Date) - $lastNote).TotalSeconds -ge 60) {
             $lastNote = Get-Date
-            $tail = if (Test-Path -LiteralPath $result) { @(Get-Content -LiteralPath $result -Tail 1)[0] } else { 'no result yet' }
+            if ($null -eq $resultSnapshot) { $resultSnapshot = Read-DriverResult $result }
+            $tail = if ($resultSnapshot.Available) { $resultSnapshot.LastLine } else { "result unavailable: $($resultSnapshot.Unavailable)" }
             Say ("running {0:N0} s; peak job memory {1:N1} GB, game peak working set {2:N1} GB, job-wide peak working set {3:N1} GB (now {4:N1}); last result line: {5}" -f ((Get-Date) - $launchAt).TotalSeconds, ($ctx.Peak / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), ([double]$jw / $gib), $tail)
         }
     }

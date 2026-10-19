@@ -28,6 +28,39 @@ function Get-FileSha256([string]$path) {
     finally { $sha.Dispose() }
 }
 
+# Evidence.WriteResult atomically replaces result.txt. Read one shared snapshot, never a mix of versions.
+# Missing/busy snapshots are unfinished; other I/O and decoding errors remain errors.
+function Read-DriverResult([string]$Path) {
+    $unavailable = 'missing'
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        $stream = $null; $reader = $null
+        try {
+            $stream = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+            $reader = [IO.StreamReader]::new($stream, [Text.UTF8Encoding]::new($false, $true), $true)
+            $lines = [Collections.Generic.List[string]]::new()
+            while ($null -ne ($line = $reader.ReadLine())) { $lines.Add($line) }
+            return [pscustomobject]@{
+                Available = $true; Lines = $lines.ToArray()
+                Complete = @($lines | Where-Object { $_ -match '^END (PASS|FAIL|INCOMPLETE) ' }).Count -gt 0
+                LastLine = $(if ($lines.Count) { $lines[$lines.Count - 1] } else { '' })
+                Attempts = $attempt; Unavailable = $null
+            }
+        }
+        catch [IO.FileNotFoundException] { $unavailable = 'missing'; break }
+        catch [IO.IOException] {
+            $code = $_.Exception.GetBaseException().HResult -band 0xffff
+            if ($code -notin @(32, 33)) { throw }
+            $unavailable = "sharing conflict (Win32 $code)"
+            if ($attempt -eq 3) { break }
+        }
+        finally {
+            if ($reader) { $reader.Dispose() } elseif ($stream) { $stream.Dispose() }
+        }
+        Start-Sleep -Milliseconds 5
+    }
+    return [pscustomobject]@{ Available = $false; Lines = [string[]]@(); Complete = $false; LastLine = ''; Attempts = $attempt; Unavailable = $unavailable }
+}
+
 <#
   Signatures of every file under $root\$sub (recursive), keyed by the path relative to $root ('/' separators).
   -Mode Hash: SHA-256 ; -Mode Listing: "<length>|<LastWriteTimeUtc ticks>".
