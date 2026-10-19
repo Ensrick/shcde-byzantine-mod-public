@@ -301,9 +301,12 @@ namespace ByzantineUnits
         {
             int update = cheerActive ? (int)((Time.realtimeSinceStartup - cheerStarted) *
                 EditorCheerSequence.UpdatesPerSecond) : -1;
-            if (update >= EditorCheerSequence.TotalUpdates) cheerActive = false;
+            bool expired = cheerActive && update >= EditorCheerSequence.TotalUpdates;
+            if (expired) cheerActive = false;
             int step = cheerActive ? update / 5 : -1;
-            if (!force && step == lastCheerStep) return;
+            // A paint can display the audition before its first refresh. Even when the
+            // remembered step is still -1, expiry needs one final native replay pass.
+            if (!force && step == lastCheerStep && !expired) return;
             lastCheerStep = step;
             pendingRefresh.Clear();
             staleBindings.Clear();
@@ -312,9 +315,18 @@ namespace ByzantineUnits
                 SpriteRenderer renderer = pair.Key;
                 Binding binding = pair.Value;
                 if (renderer == null) { staleBindings.Add(renderer); continue; }
+                // Preserve the private-art early gate below. A retained stock draw alone
+                // also needs its latest native request replayed when its context disappears.
+                if (binding.HasFrame && binding.StockCheerDrawn &&
+                    (binding.Chimp == null || IsEditorCursor(renderer)))
+                    pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 if (!binding.HasFrame || binding.Chimp == null || IsEditorCursor(renderer)) continue;
-                bool eligible = cheerActive && EditorCheerSequence.TrySlot(binding.File,
+                bool eligible = cheerActive && placement != null &&
+                    placement.TryReadTag(binding.UnitId, out _, out UnitVariant cheerVariant, out _, out _) &&
+                    cheerVariant.File.Gm == binding.File && EditorCheerSequence.TrySlot(binding.File,
                     binding.Image - 1, update, binding.Chimp.rotation8TargetFacing & 7, out _);
+                eligible |= cheerActive && TryStockCheerSlot(binding, binding.File,
+                    binding.Image - 1, update, out _, out _);
                 eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:fire_siphoner" &&
                     FireSiphonerAnimation.CanCheer(binding.Image - 1, binding.LastState);
                 eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:vanguard" &&
@@ -539,7 +551,7 @@ namespace ByzantineUnits
                 binding.File = file; binding.Image = image; binding.Colour = colour;
                 binding.Alternate = alternateFrame; binding.ChopFeet = chopFeet;
                 binding.Transparency = transparency; binding.HasFrame = true;
-                binding.Drawn = false; binding.DrawnVariant = null; binding.CheerDrawn = false;
+                binding.Drawn = false; binding.DrawnVariant = null; binding.CheerDrawn = false; binding.StockCheerDrawn = false;
             }
             // The game just repainted this renderer, so any ghost art we put on it is gone.
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetGhost();
@@ -747,22 +759,39 @@ namespace ByzantineUnits
             int nativeSlot, bool alternateFrame)
         {
             if (!cheerActive || binding.Chimp == null || IsEditorCursor(renderer) ||
-                !EditorCheerSequence.TrySlot(file, nativeSlot, CheerUpdate(),
-                    binding.Chimp.rotation8TargetFacing & 7, out int cheerSlot) ||
+                !TryStockCheerSlot(binding, file, nativeSlot, CheerUpdate(), out int cheerSlot, out int global) ||
                 spriteLoader.instance == null) return;
             Sprite native = spriteLoader.instance.GetGMSprite((GameGM)file, nativeSlot, alternateFrame);
             if (!ReferenceEquals(renderer.sprite, native)) return;
             Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file, cheerSlot, false);
             if (victory == null) return;
             renderer.sprite = SpriteArtwork.Resolve(renderer.color, victory);
+            binding.StockCheerGlobal = global;
             binding.CheerDrawn = true;
+            binding.StockCheerDrawn = true;
+        }
+
+        private static bool TryStockCheerSlot(Binding binding, int file, int nativeSlot,
+            int update, out int cheerSlot, out int global)
+        {
+            cheerSlot = -1; global = 0;
+            if (placement == null || binding.Chimp == null || binding.UnitId <= 0 ||
+                binding.Chimp.objectID != binding.UnitId ||
+                !placement.TryReadStockCheerContext(binding.UnitId, binding.StockCheerGlobal, file,
+                    out int observedGlobal, out int facing) ||
+                !NativeStockCheerSequence.TrySlot(file, nativeSlot, update, facing, out cheerSlot)) return false;
+            // Eligibility reads do not adopt a generation. The caller pins it only after
+            // the stock-sprite guard, successful lookup and final sprite assignment.
+            global = observedGlobal;
+            return true;
         }
 
         private sealed class Binding
         {
             // LastState: the unit's last non-zero AI state, which owns the image while it decides in 0.
             internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
-            internal bool Alternate, HasFrame, Drawn, CheerDrawn;
+            internal int StockCheerGlobal;
+            internal bool Alternate, HasFrame, Drawn, CheerDrawn, StockCheerDrawn;
             internal HorseCoat DrawnCoat;
             internal int DrawnGlobal;
             internal CataphractWeapon DrawnWeapon;

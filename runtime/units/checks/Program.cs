@@ -1635,6 +1635,8 @@ internal static class Program
             !EditorCheerSequence.TrySlot(190, 936, 0, 0, out _);
         Report(arabian, "Developer Cheer maps Arabian Swordsman idle to its exact native one-facing victory motif; " +
             "opening hold shortened only, non-idle slots and invalid time/facing boundaries refused, Arabian Archer remains unmapped");
+        Report(NativeStockCheerChecks.Run(),
+            "Native stock Cheer uses native coordinates across all six carrier idle domains and facing/time boundaries; private selectors remain separate");
     }
 
     // 5. Art -----------------------------------------------------------------------------------------

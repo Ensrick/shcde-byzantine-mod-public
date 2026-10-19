@@ -102,6 +102,31 @@ namespace ByzantineUnits
             }
         }
 
+        // Native stock art needs the native camera-relative direction, not Chimp's
+        // siege-only rotation interpolation field. In the pinned SE layout this named
+        // field is at GameUnit+0x50, manager+0x6AC; the native loop already rotates it.
+        internal unsafe bool TryReadStockCheerContext(int unitId, int expectedGlobal, int gm,
+            out int global, out int facing)
+        {
+            global = 0; facing = 0;
+            if (unitId <= 0 || expectedGlobal < 0) return false;
+            lock (engineLock)
+            {
+                GameMap map = GameMap.instance;
+                if (map == null || !NativeStockCheerSequence.IsSupportedRotation((int)map.CurrentRotation()) ||
+                    !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                    (expectedGlobal != 0 && unit->r_GlobalId != (uint)expectedGlobal) ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    !NativeStockCheerSequence.MatchesCarrier(gm, (int)unit->r_UnitChimp) ||
+                    identities.TryGet((int)unit->r_GlobalId, out _)) return false;
+                int direction = (int)unit->r_Direction;
+                if (direction < 0 || direction > 7) return false;
+                global = (int)unit->r_GlobalId; facing = direction;
+                return true;
+            }
+        }
+
         /// <summary>Exact live identity and state for the separate flame effect.</summary>
         internal unsafe bool IsLiveFireSiphoner(int unitId, int global, out int state)
         {
