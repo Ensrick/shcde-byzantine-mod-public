@@ -147,8 +147,21 @@ qualification is reused unchanged. Evidence:
 See `ACTUAL_PRIVATE_QA_CLOSED.json` and
 `maintained-route-source-candidate/CANONICAL_SOURCE_ADMISSION.json`.
 
-This is a source correction with private-method qualification. The maintained
-committed build, dependency qualification, deployment and live timing comparison
-remain separate gates. Official SE 2.14.3 has just released; the installed 2.14.2
-stack remains unchanged while the update is qualified. No startup, RAM or
-per-action performance improvement is claimed from this source change alone.
+The maintained Tool was then built from committed `0d80dd39` and ran the
+one-provider audit, reference, patch, deterministic repeat and test actors.
+All passed: 47 maintained negative-control pass records plus four exact factory
+recipe refusals. Candidate and repeat are the same 68,608-byte DLL, SHA-256
+`0ca2ac2190247908802038971d4e68f599542abf805d31ad9329d7ac6f7443e6`.
+The unchanged helper's captured compiler inputs match the committed source;
+the concurrent working-copy FastHash changes were not included. All 414
+explicit input pins remained stable. The run produced 9.64 MB and did not copy
+the artwork corpus or rebuild all five providers. Evidence:
+`../heraldry-fast-hash-committed-actor-1/ACTUAL_COMMITTED_HERALDRY_ACTOR_CLOSED.json`
+relative to the private evidence directory above.
+
+This establishes the maintained committed transform, not runtime performance.
+Dependency qualification, deployment and live timing comparison remain gates.
+Official SE 2.14.3 has just released; its different exact time-provider identity
+also requires the five DDS diagnostic helpers to be requalified. The installed
+2.14.2 stack remains unchanged. No startup, RAM or per-action performance
+improvement is claimed from the source and actor checks alone.
