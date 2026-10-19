@@ -211,10 +211,29 @@ private release plan's inference that those labels were uninstalled was wrong;
 the explicit version-channel addendum supersedes it. No provider upgrade is
 required to stage these two components independently.
 
-Production build and whole-stack static ABI qualification are pending a sealed
-committed export. The plan uses the original net481 projects, six/seven manual
-sources, pinned installed references, SDK 9.0.311, offline restore and captured
-Csc/binlogs. It preserves configs and six foreign dirty paths. No latest-SE
-claim, SE update, runtime install, native activation or frame-time acceptance is
-made. P-12/PERF-02 stay open for their remaining native and author requirements.
+The exact `d3c852ed` export now builds through both original net481 projects with six/seven manual
+sources, pinned installed references, SDK 9.0.311, offline restore and actual Csc captures/binlogs
+(closed `1d263b99`). Current and two-substitution projected static link/native-site ABI each cover
+32 assemblies with 0 broken, 0 errors and 14 warnings on installed SE 2.14.2. Earlier failed
+collectors and rejected pre-dispatch plans remain recorded.
+
+Raw comparisons retain all 35 Roster and 16 Hoplite differences and their original FAIL verdicts.
+Independent review `39a2295d` accepts the bounded source/binary scope, including every new leaf,
+only under the reviewed configuration. The existing dormant Hoplite shared-table exception covers
+precisely the Hoplite and Sentinel rows; it is not an identity or compiler change. Active Roster R78
+stats and the Hoplite movement/scheduler bodies remain protected.
+
+The three pinned configs remain Roster `b280845f`, Hoplite `78ddd21f` and Vanguard `37775f72`.
+Preflight requires Roster Enabled and all five Profile switches true; Hoplite Enabled/Movement true
+with Health/Melee/ArrowBoltResistance false; Vanguard Enabled false. Unsupported standalone combat
+or ownership state is refused, with no config writes. The exact private three-payload stage contains
+the two qualified DLLs and committed Roster 0.1.5 metadata bytes plus its maintained manifest (`0388be7e`,
+root readback `a4debf74`). Configs remain outside the stage, and all 24 guarded inputs, including 16
+live game files, stayed unchanged.
+
+Fresh dependency/config/cohort checks and a maintained locked live installation remain separate
+gates. Comprehensive BZSTAT/writer evidence, native/Unity activation, same-session travel/gait
+checks, loading/RAM/frame-time measurements and author acceptance remain pending. This offline
+qualification and private stage do not establish a live stat, movement-speed or performance
+correction. P-12/PERF-02 remain open.
 
