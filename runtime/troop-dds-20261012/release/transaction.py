@@ -1391,7 +1391,7 @@ def loader_build_kind(value):
 
 
 def source_build_recipe_profile(recipe):
-    """Legacy recipes retain physical bindings; only explicit6d opts into roles."""
+    """Legacy recipes retain physical bindings; closed explicit profiles opt into roles."""
     if type(recipe) is dict and recipe.get('schema') == 'troop_dds_source_build_recipe/1':
         return 'legacy'
     if (type(recipe) is dict and recipe.get('schema') == 'troop_dds_source_build_recipe/2'
@@ -1400,6 +1400,12 @@ def source_build_recipe_profile(recipe):
             and recipe['scopeAdmission'].get('sourceCommit') == '6d5a8112d3073f52403c314c9606891836e7ff8c'
             and recipe['scopeAdmission'].get('bindingProfile') == 'portable-candidate-6d/1'):
         return 'portable-candidate-6d'
+    if (type(recipe) is dict and recipe.get('schema') == 'troop_dds_source_build_recipe/2'
+            and type(recipe.get('scopeAdmission')) is dict
+            and recipe['scopeAdmission'].get('sourceAuthorityProfile') == 'candidate-c1-default-off/1'
+            and recipe['scopeAdmission'].get('sourceCommit') == 'f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba'
+            and recipe['scopeAdmission'].get('bindingProfile') == 'portable-candidate-c1-default-off/1'):
+        return 'portable-candidate-c1-default-off'
     raise RuntimeError('Explicit committed source-build recipe profile required')
 
 
@@ -1431,7 +1437,7 @@ def loader_source_paths(kind='il-transform', recipe=None):
         paths.add('runtime/startup-hash-20261012/FastHash.cs')
         paths.add(REL + '/release/transaction.py')
     elif kind == 'owning-source':
-        if (source_build_recipe_profile(recipe) not in ('legacy', 'portable-candidate-6d')
+        if (source_build_recipe_profile(recipe) not in ('legacy', 'portable-candidate-6d', 'portable-candidate-c1-default-off')
                 or type(recipe.get('sourceFiles')) is not dict or not recipe['sourceFiles']):
             raise RuntimeError('Committed owning-source recipe/input domain required')
         binary = recipe.get('binarySources', [])
@@ -1595,7 +1601,7 @@ def source_static_abi_facts(report, execution, providers, stack, recipe, report_
     game, se_dir = options['--game'][0], options['--se-dir'][0]
     report_output = pathkey(options['--json'][0])
     profile = source_build_recipe_profile(recipe)
-    if profile == 'portable-candidate-6d':
+    if profile in ('portable-candidate-6d', 'portable-candidate-c1-default-off'):
         if recipe.get('abiReportOutputRole') != 'actual-json-option' or 'abiReportOutputPath' in recipe:
             raise RuntimeError('Exact portable ABI output role required')
     elif report_output != pathkey(recipe.get('abiReportOutputPath')):
@@ -1605,7 +1611,7 @@ def source_static_abi_facts(report, execution, providers, stack, recipe, report_
     if (options.get('--baseline-se-dir', []) != ([] if report.get('BaselineSeDir') is None else [report['BaselineSeDir']])):
         raise RuntimeError('ABI baseline-SE argument differs from raw report')
     toolchain = (source_portable_abi_tools(recipe, argv, before, pathkey)
-                 if profile == 'portable-candidate-6d' else pins(recipe.get('abiToolchain')))
+                 if profile in ('portable-candidate-6d', 'portable-candidate-c1-default-off') else pins(recipe.get('abiToolchain')))
     required_tools = ('dotnet.exe', 'abicheck.dll', 'mono.cecil.dll',
                       'abicheck.deps.json', 'abicheck.runtimeconfig.json')
     if (not 5 <= len(toolchain) <= 16 or any(not any(ntpath.basename(p) == name for p in toolchain) for name in required_tools)

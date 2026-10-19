@@ -316,6 +316,10 @@ def portable_binding_policy(policy):
     profile = policy.get('bindingProfile')
     if profile is None:
         return False
+    if profile == 'portable-candidate-c1-default-off/1':
+        require(source_review_authority(policy) == 'candidate-c1-default-off',
+                'exact C1 default-off portable binding profile')
+        return True
     require(profile == 'portable-candidate-6d/1' and source_review_authority(policy) == 'candidate-6d',
             'explicit candidate6d portable binding profile')
     return True
@@ -696,6 +700,37 @@ SIX_D_SOURCE_EVIDENCE = {
     ('bb47bf50181961564231d269273c9a7d7b09eb4d5ef03ead2b8c3407bb19fdae', 51206),
     ('28ab48b6aa43d75b21b6bea72ffb385ce4d36474e15c72b1c9f400f94f615d94', 220410),
 }
+# The three prior records retain their 6d basis. Only this exact committed C1
+# correction opts into the new source profile; it still needs fresh compiler,
+# PG inventory and current typed source review, never an invented future bridge.
+C1_SOURCE_COMMIT = 'f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba'
+C1_SOURCE_CORRECTION = {
+    'schema': 'troop_dds_c1_selection_bar_default_off/1',
+    'sourceFiles': {
+        'runtime/units/ByzantineUnits.csproj': '538acda3305b39805657edc485420dc19b0964e367bffbad1987ae55c9a17d4b',
+        'runtime/units/src/UnitsPlugin.cs': 'a6ea85cfb7f17c982ee07a10e85815b448bfac66a5741b48edfc994933a8ac52',
+    },
+}
+C1_SOURCE_EVIDENCE = SIX_D_SOURCE_EVIDENCE | {
+    ('32d6bca7ebeb055f20287d82edc3c8e8d24cd4fd4c1bbe26665efbee698f1ada', 836),
+}
+C1_SELECTION_SOURCE_PATHS = {
+    'runtime/units/src/SelectionBar.cs', 'runtime/units/src/SelectionBarPolicy.cs',
+}
+C1_SELECTION_TYPES = {
+    'T:ByzantineUnits.BarEntry',
+    'T:ByzantineUnits.CarrierButton',
+    'T:ByzantineUnits.SelectionBar',
+    'T:ByzantineUnits.SelectionBar/<EnsureButton>c__DisplayClass#+0',
+    'T:ByzantineUnits.SelectionBar/ClickDelegate',
+    'T:ByzantineUnits.SelectionBar/ReadIdentity',
+    'T:ByzantineUnits.SelectionBar/Selected',
+    'T:ByzantineUnits.SelectionBar/SetupDelegate',
+    'T:ByzantineUnits.SelectionBarPolicy',
+    'T:ByzantineUnits.SelectionBarPolicy/<CarrierClick>c__DisplayClass#+0',
+    'T:ByzantineUnits.SelectionBarPolicy/<KindClick>c__DisplayClass#+0',
+    'T:ByzantineUnits.SelectionKind',
+}
 SIX_D_BASELINE_ROLES = {'ByzantineBorderRiderActions': {'historical': 'ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559', 'current': '93b6dee9407cc620455a356cdd63db87b013f71722a46ac10046fbcb8ef88669', 'qualificationSHA256': '82df94ba9ee7d70662d3ed2cd33da7c7b68d71ba8bf8be97b45610cd518b4ccd', 'qualificationBytes': 45599}, 'ByzantineIconBearerController': {'historical': 'e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2', 'current': '070219208beac577e934f2a715a609f135b5130a6482553f660bc0823d854d05', 'qualificationSHA256': '82df94ba9ee7d70662d3ed2cd33da7c7b68d71ba8bf8be97b45610cd518b4ccd', 'qualificationBytes': 45599}, 'ByzantinePreview': {'historical': '4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73', 'current': '390233616e91c6125531ee60fbb16667805875e5e0790624b2665a52bf8c3928', 'qualificationSHA256': '7dc4bf9106f5ddac6f0b137be03a0a3cb16e61139e05c84e0ab9a763db098c6d', 'qualificationBytes': 3606}, 'ByzantineTeamHeraldry': {'historical': 'cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f', 'current': 'd33c2e0d5fd26e11bb4d20be758aa6f4824b342fef714fd212a6180eba2d11aa', 'qualificationSHA256': '82df94ba9ee7d70662d3ed2cd33da7c7b68d71ba8bf8be97b45610cd518b4ccd', 'qualificationBytes': 45599}, 'ByzantineUnits': {'historical': '178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec', 'current': 'ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7', 'qualificationSHA256': '7dc4bf9106f5ddac6f0b137be03a0a3cb16e61139e05c84e0ab9a763db098c6d', 'qualificationBytes': 3606}}
 
 
@@ -705,6 +740,19 @@ def source_review_authority(policy):
         require(policy.get('sourceCommit') == 'f9a0bdc771322e0becaef72d96f11781757ece08',
                 'exact committed final5 source authority')
         return 'legacy-f9'
+    if profile == 'candidate-c1-default-off/1':
+        require(policy.get('sourceCommit') == C1_SOURCE_COMMIT
+                and policy.get('bindingProfile') == 'portable-candidate-c1-default-off/1'
+                and policy.get('sourceCorrection') == C1_SOURCE_CORRECTION,
+                'exact committed C1 source correction')
+        refs = policy.get('sourceEvidence')
+        require(type(refs) is list and len(refs) == len(C1_SOURCE_EVIDENCE),
+                'exact C1 correction and prior-basis evidence')
+        actual = [binding(ref) for ref in refs]
+        require(len({ref['source'].casefold() for ref in actual}) == len(actual)
+                and {(ref['sha256'], ref['bytes']) for ref in actual} == C1_SOURCE_EVIDENCE,
+                'exact C1 correction and prior-basis evidence')
+        return 'candidate-c1-default-off'
     require(profile == 'candidate-6d/1' and policy.get('sourceCommit') == SIX_D_SOURCE_COMMIT,
             'exact explicit6d source authority')
     refs = policy.get('sourceEvidence')
@@ -718,6 +766,10 @@ def source_review_authority(policy):
 
 
 def compiler_source_origin(commit, policy, profile):
+    if profile == 'candidate-c1-default-off':
+        require(commit == C1_SOURCE_COMMIT == policy.get('sourceCommit'),
+                'actual exact committed C1 compiler source origin')
+        return commit
     require(type(commit) is str and COMMIT.fullmatch(commit) is not None
             and ((commit == SIX_D_SOURCE_COMMIT == policy['sourceCommit'])
                  if profile == 'candidate-6d' else (profile == 'legacy-f9' and commit != policy['sourceCommit'])),
@@ -732,8 +784,9 @@ def historical_qualification(scope, row, wanted, recipe, profile):
                 and row['beforeSHA256'] == provider_policy['baselineSHA256'],
                 'qualified installed baseline role')
         return binding(scope['baselineQualification'])
-    require(profile == 'candidate-6d' and row['provider'] in SIX_D_BASELINE_ROLES,
-            'exact6d historical qualification provider')
+    require(profile in ('candidate-6d', 'candidate-c1-default-off') and row['provider'] in SIX_D_BASELINE_ROLES,
+            'exact C1 historical qualification provider' if profile == 'candidate-c1-default-off'
+            else 'exact6d historical qualification provider')
     roles = SIX_D_BASELINE_ROLES[row['provider']]
     value = scope.get('historicalQualification')
     require(type(value) is dict and set(value) == {'role', 'baselineSHA256', 'evidence'}
@@ -754,7 +807,7 @@ def historical_qualification(scope, row, wanted, recipe, profile):
 def current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, document):
     """Read effective flags while preserving the literal original command.
 
-    Only the fixed 6d owner response layout is accepted. This is not a generic
+    Only the fixed reviewed 6d/C1 owner response layouts are accepted. This is not a generic
     MSBuild response expander; compiler_words supplies the existing quote grammar.
     """
     argv = canonical['argv']
@@ -762,13 +815,16 @@ def current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, 
             'finite literal current MSBuild argv')
     responses = [word for word in argv if word.startswith('@')]
     if not responses:
+        require(canonical.get('sourceCommit') != C1_SOURCE_COMMIT,
+                'C1 requires its fixed actual MSBuild response; inline arguments are not admitted')
         return argv  # Existing literal-inline records and their checks remain unchanged.
     owners = {'ByzantineTeamHeraldry': 'heraldry', 'ByzantinePreview': 'preview',
               'ByzantineUnits': 'units', 'ByzantineIconBearerController': 'icon',
               'ByzantineBorderRiderActions': 'border'}
-    require(row['provider'] in owners and canonical.get('sourceCommit') == SIX_D_SOURCE_COMMIT
+    require(row['provider'] in owners and canonical.get('sourceCommit') in (SIX_D_SOURCE_COMMIT, C1_SOURCE_COMMIT)
             and actual.get('canonicalOwner') == owners[row['provider']] and len(responses) == 1 and len(argv) == 17,
-            'one fixed actual6d owner MSBuild response')
+            'one fixed actual C1 owner MSBuild response' if canonical.get('sourceCommit') == C1_SOURCE_COMMIT
+            else 'one fixed actual6d owner MSBuild response')
     owner = owners[row['provider']]
     source_root = absolute_path(canonical['sourceRoot'])
     response_path = absolute_path(responses[0][1:])
@@ -807,7 +863,7 @@ def current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, 
         '-p:BaseIntermediateOutputPath=' + obj, '-p:MSBuildProjectExtensionsPath=' + obj,
         '-p:OutputPath=' + ntpath.join(root, 'outputs', owner, 'bin') + '\\',
         '-p:AppendTargetFrameworkToOutputPath=false', '-p:AppendRuntimeIdentifierToOutputPath=false',
-        '-p:SourceRevisionId=' + SIX_D_SOURCE_COMMIT, '-p:EnableSourceControlManagerQueries=false',
+        '-p:SourceRevisionId=' + canonical['sourceCommit'], '-p:EnableSourceControlManagerQueries=false',
         '-p:Deterministic=true', '-p:RestoreConfigFile=' + ntpath.join(root, 'infrastructure', 'offline.NuGet.Config'),
         '-p:RestoreIgnoreFailedSources=false', '-p:RestoreNoCache=true', '-p:NuGetAudit=false',
         '-p:UseSharedCompilation=false', '-p:BuildInParallel=false', '-p:TreatWarningsAsErrors=true',
@@ -831,6 +887,8 @@ def current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, 
             '-p:SkipCompilerExecution=' + ('true' if tag == 'capture' else 'false'), '-p:DdsCaptureTag=' + tag,
             '-getItem:Compile,ReferencePathWithRefAssemblies,Analyzer,EmbeddedResource',
             '-getProperty:NETCoreSdkVersion,CustomAfterMicrosoftCSharpTargets,MSBuildBinPath,RoslynTasksAssembly']
+        if canonical['sourceCommit'] == C1_SOURCE_COMMIT and owner == 'units':
+            expected_argv[-1] += ',EnableExperimentalSelectionBar'
         require(original['owner'] == owner and original['phase'] == tag and original['argv'] == expected_argv
                 and original['exitCode'] == 0 and original.get('error') is None
                 and original['closurePassed'] is True and original['ownedActiveAfter'] == 0,
@@ -963,7 +1021,10 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
     """
     mode = policy.get('currentCompilerInputClosure')
     if mode is None:
-        require(policy.get('sourceAuthorityProfile') is None, 'explicit6d requires actual current compiler input closure')
+        require(policy.get('sourceAuthorityProfile') is None,
+                'explicit C1 requires actual current compiler input closure'
+                if policy.get('sourceAuthorityProfile') == 'candidate-c1-default-off/1'
+                else 'explicit6d requires actual current compiler input closure')
         return None
     require(mode == {'schema': 'troop_dds_current_compiler_input_closure/1',
                     'sourceEquality': 'exact-reviewed-basis-and-current-export-bytes',
@@ -978,7 +1039,7 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
     independent = document(binding(evidence['independentClosedCapturePeer']))
     commit = compiler_source_origin(canonical['sourceCommit'], policy, profile)
     require(type(commit) is str and COMMIT.fullmatch(commit) is not None
-            and (commit == policy['sourceCommit'] if profile == 'candidate-6d' else commit != policy['sourceCommit'])
+            and (commit == policy['sourceCommit'] if profile in ('candidate-6d', 'candidate-c1-default-off') else commit != policy['sourceCommit'])
             and actual['canonicalSourceCommit'] == commit
             and actual['canonicalOwner'] == canonical['owner']
             and actual['componentPassed'] is True and actual['declaredCompilerInputClosurePassed'] is True
@@ -1048,7 +1109,85 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
         require(produced['dll']['sha256'] == row['afterSHA256'] == execution['outputDLLSHA256']
                 and produced['pdb']['sha256'] == execution['outputPDBSHA256'],
                 'actual deterministic output differs from normalized candidate/build metadata')
+    if profile == 'candidate-c1-default-off':
+        c1_default_off_compiler(row, wanted, closure, actual, source_bindings, document)
     return commit
+
+
+def c1_default_off_compiler(row, wanted, closure, actual, source_bindings, document):
+    """C1 only: use the existing actual capture and original three Csc sidecars.
+
+    Configured/held files may retain the experimental sources. Only actual
+    Compile items, compiler arguments and the recipe's compiled domain omit them.
+    """
+    for path, sha in C1_SOURCE_CORRECTION['sourceFiles'].items():
+        require(source_bindings[path]['blobSHA256'] == sha
+                and source_bindings[path]['exportSHA256'] == sha,
+                'exact committed C1 project/plugin source bindings')
+    if row['provider'] != 'ByzantineUnits':
+        return
+    require(row['project'] == 'runtime/units/ByzantineUnits.csproj'
+            and all(wanted['sourceFiles'].get(path) == sha
+                    for path, sha in C1_SOURCE_CORRECTION['sourceFiles'].items())
+            and not C1_SELECTION_SOURCE_PATHS.intersection(wanted['sourceFiles']),
+            'C1 Units compiled recipe source domain')
+    require(actual['evaluatedProperties'].get('EnableExperimentalSelectionBar') == 'false',
+            'actual evaluated C1 selection property is false')
+    compile_items = actual['capturedEvaluatedItems']['Compile']
+    require(type(compile_items) is list and compile_items,
+            'actual evaluated C1 Compile items')
+    forbidden = {ntpath.basename(path).casefold() for path in C1_SELECTION_SOURCE_PATHS}
+    for item in compile_items:
+        require(type(item) is dict and type(item.get('FullPath')) is str,
+                'actual evaluated C1 Compile path')
+        require(ntpath.basename(item['FullPath']).casefold() not in forbidden,
+                'experimental selection source is an evaluated Compile item')
+    proof = document(binding(closure['informationalVersionEvidence']))
+    sidecars = raw_sidecars(document(binding(proof['sidecars'])))
+    phases = [document(binding(closure['capture']))] + [document(binding(ref)) for ref in row['builds']]
+    require([phase['tag'] for phase in phases] == ['capture', 'build1', 'build2'],
+            'C1 exact actual three compiler phases')
+    used = set()
+    for phase in phases:
+        _, args = sidecar_lines(phase['arguments'], sidecars)
+        sidecar_lines(phase['files'], sidecars)
+        used.update((phase['arguments']['source'], phase['files']['source']))
+        require(args == actual['actualCompilerArguments'],
+                'C1 actual capture and both original compiler argument lists agree')
+        sources = []
+        for argument in args:
+            require('byzantine_experimental_selection_bar' not in argument.casefold(),
+                    'experimental selection symbol appears in actual Csc arguments')
+            words = compiler_words(argument)
+            require(len(words) == 1, 'one captured Csc argument token')
+            word = words[0]
+            # /embed and other option operands must not smuggle either source
+            # into the actual compiler argv; the held input corpus stays separate.
+            require(not any(name in word.replace('/', '\\').casefold() for name in forbidden),
+                    'experimental selection source appears in actual Csc arguments')
+            if not word.startswith(('/', '-')) and word.casefold().endswith('.cs'):
+                sources.append(word)
+        require(sources, 'nonempty actual C1 Csc source list in each phase')
+    require(len(used) == 6 and used == set(sidecars), 'C1 exact six original compiler sidecars')
+
+
+def c1_default_off_inventory(candidate):
+    """Require emitted absence after the existing DLL-bound PG inventory checks."""
+    types = candidate['types']
+    require(not C1_SELECTION_TYPES.intersection(types), 'C1 exact twelve selection-family types emitted')
+    require(not any(name.startswith(('T:ByzantineUnits.SelectionBar/',
+                                     'T:ByzantineUnits.SelectionBarPolicy/')) for name in types),
+            'C1 extra selection-family nested type emitted')
+    plugin = types['T:ByzantineUnits.UnitsPlugin']['members']
+    require(not any(name.endswith('::selectionBar') for name in plugin),
+            'C1 UnitsPlugin selectionBar field emitted')
+    start = plugin['M:System.Void ByzantineUnits.UnitsPlugin::Start(BepInEx.Logging.ManualLogSource,System.IntPtr,System.ReadOnlySpan`1<System.Byte>)']
+    require(start['kind'] == 'method' and type(start['body']) is list and start['body'],
+            'C1 existing Units startup body retained')
+    names = ('ByzantineUnits.SelectionBar', 'ByzantineUnits.SelectionBarPolicy',
+             'ByzantineUnits.SelectionKind', 'ByzantineUnits.BarEntry', 'ByzantineUnits.CarrierButton')
+    require(not any('::selectionBar' in line or any(name in line for name in names) for line in start['body']),
+            'C1 Units startup still references selection family')
 
 
 def compare_command_binding(row, wanted, policy, producer, raw, actual, document):
@@ -1087,7 +1226,7 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
             'portable recipe/profile agreement')
     scope_keys = {'schema','provider','beforeSHA256','afterSHA256','recipeSHA256','compilerClosureSHA256',
                   'sourceCommit','rawParity','fullInventory','sourcePack','review','producer'}
-    scope_keys.add('historicalQualification' if profile == 'candidate-6d' else 'baselineQualification')
+    scope_keys.add('historicalQualification' if profile in ('candidate-6d', 'candidate-c1-default-off') else 'baselineQualification')
     require(set(scope) == scope_keys, 'exact scope keys')
     current_compiler_commit = current_compiler_input_closure(row, wanted, policy, source_bindings, document)
     require(scope['sourceCommit']==policy['sourceCommit'], 'scope source commit')
@@ -1132,6 +1271,8 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
         require(projection[side]=={k:raw[side][k] for k in ('sha256','size','assembly')}, 'inventory raw binary identity')
         require(projection[side]['sha256']==sha, 'inventory side identity')
     a=inventory(projection['baselineInventory']); b=inventory(projection['candidateInventory'])
+    if profile == 'candidate-c1-default-off' and row['provider'] == 'ByzantineUnits':
+        c1_default_off_inventory(b)
     raw_report_shape(raw,a,b)
     for side,i in (('baseline',a),('candidate',b)):
         for report_suffix,field in (('Types','types'),('Methods','methodCount'),('Bodies','bodyCount')):
@@ -1147,7 +1288,8 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
         require(review[key]==scope[key], 'review exact '+key)
     require(review['sourceCommit']==scope['sourceCommit'] and
             review['sourceDomain']=={k:source_bindings[k] for k in expected}, 'review committed source domain')
-    evidence_hashes = ({x[0] for x in SIX_D_SOURCE_EVIDENCE} if profile == 'candidate-6d' else {
+    evidence_hashes = ({x[0] for x in C1_SOURCE_EVIDENCE} if profile == 'candidate-c1-default-off' else
+                      {x[0] for x in SIX_D_SOURCE_EVIDENCE} if profile == 'candidate-6d' else {
         'ce3d227ea43403a8ce33bc7c2125e32cfaed30551d849b96425616acf6802172',
         '56235e574a22d304ecb7e2b923d9e8ec8797ad36e389e3853b27f0e00deed994'})
     require(review['sourceEvidence'] == policy['sourceEvidence']
@@ -1245,4 +1387,11 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
             'protectedEqualSelectorCount':len(selectors),'producerBuild':tool_build,'limitations':LIMITATIONS}
     if current_compiler_commit is not None:
         facts['actualCompilerSourceCommit'] = current_compiler_commit
+    if profile == 'candidate-c1-default-off':
+        facts['sourceAuthorityProfile'] = 'candidate-c1-default-off/1'
+        facts['priorSourceBasisCommit'] = SIX_D_SOURCE_COMMIT
+        facts['sourceCorrection'] = {'schema': C1_SOURCE_CORRECTION['schema'],
+                                    'sourceFiles': dict(C1_SOURCE_CORRECTION['sourceFiles'])}
+        if row['provider'] == 'ByzantineUnits':
+            facts['selectionBarTypesAbsent'] = sorted(C1_SELECTION_TYPES)
     return facts

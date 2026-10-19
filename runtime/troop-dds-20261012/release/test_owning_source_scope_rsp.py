@@ -916,5 +916,208 @@ class PortableRecipeBindingTests(unittest.TestCase):
             self.invoke_full_scope_model(SCOPE,state)
 
 
+class C1DefaultOffProfileTests(unittest.TestCase):
+    """Constructed transport/compiler models; never production C1 evidence."""
+    START = 'M:System.Void ByzantineUnits.UnitsPlugin::Start(BepInEx.Logging.ManualLogSource,System.IntPtr,System.ReadOnlySpan`1<System.Byte>)'
+
+    def policy(self):
+        return {'sourceAuthorityProfile':'candidate-c1-default-off/1',
+                'bindingProfile':'portable-candidate-c1-default-off/1',
+                'sourceCommit':SCOPE.C1_SOURCE_COMMIT,
+                'sourceCorrection':copy.deepcopy(SCOPE.C1_SOURCE_CORRECTION),
+                'sourceEvidence':[{'source':'proof/c1-' + str(i) + '.json','sha256':sha,'bytes':size}
+                    for i,(sha,size) in enumerate(sorted(SCOPE.C1_SOURCE_EVIDENCE))]}
+
+    def test_exact_c1_opt_in_and_distinct_basis(self):
+        policy=self.policy()
+        self.assertEqual(SCOPE.source_review_authority(policy),'candidate-c1-default-off')
+        self.assertTrue(SCOPE.portable_binding_policy(policy))
+        self.assertEqual(SCOPE.compiler_source_origin(SCOPE.C1_SOURCE_COMMIT,policy,'candidate-c1-default-off'),SCOPE.C1_SOURCE_COMMIT)
+        recipe={'schema':'troop_dds_source_build_recipe/2','scopeAdmission':policy,'sourceFiles':{'runtime/source.cs':'a'*64}}
+        self.assertEqual(TX.source_build_recipe_profile(recipe),'portable-candidate-c1-default-off')
+        self.assertIn('runtime/source.cs',TX.loader_source_paths('owning-source',recipe))
+        with self.assertRaises(ValueError):
+            SCOPE.compiler_source_origin(SCOPE.SIX_D_SOURCE_COMMIT,policy,'candidate-c1-default-off')
+
+    def test_c1_requires_exact_correction_and_all_four_evidence_refs(self):
+        changes=[lambda p:p.update(sourceCommit=SCOPE.SIX_D_SOURCE_COMMIT),
+                 lambda p:p.update(bindingProfile='portable-candidate-6d/1'),
+                 lambda p:p.pop('sourceCorrection'),
+                 lambda p:p['sourceCorrection'].update(schema='any-default-off'),
+                 lambda p:p['sourceCorrection']['sourceFiles'].update({'runtime/units/src/UnitsPlugin.cs':'0'*64}),
+                 lambda p:p['sourceEvidence'].pop(),
+                 lambda p:p['sourceEvidence'].__setitem__(1,copy.deepcopy(p['sourceEvidence'][0]))]
+        for change in changes:
+            p=self.policy();change(p)
+            with self.subTest(policy=p),self.assertRaises(ValueError):SCOPE.source_review_authority(p)
+
+    def test_c1_fixed_rsp_keeps_default_and_requires_units_query(self):
+        helper=FixedCurrentOwnerGlobalsTests()
+        for provider,owner in [('ByzantineTeamHeraldry','heraldry'),('ByzantinePreview','preview'),
+                               ('ByzantineUnits','units'),('ByzantineIconBearerController','icon'),
+                               ('ByzantineBorderRiderActions','border')]:
+            s=helper.fixture(provider,owner);s['canonical']['sourceCommit']=SCOPE.C1_SOURCE_COMMIT
+            props=[x.replace(SCOPE.SIX_D_SOURCE_COMMIT,SCOPE.C1_SOURCE_COMMIT) for x in s['properties']]
+            helper.response(s,props)
+            if owner=='units':
+                for p in s['originals']:p['argv'][-1]+=',EnableExperimentalSelectionBar'
+                s['canonical']['argv'][-1]+=',EnableExperimentalSelectionBar'
+            self.assertIn('-p:SourceRevisionId='+SCOPE.C1_SOURCE_COMMIT,helper.invoke(s))
+            if owner=='units':
+                s['canonical']['argv'][-1]=s['canonical']['argv'][-1].replace(',EnableExperimentalSelectionBar','')
+                with self.assertRaises(ValueError):helper.invoke(s)
+                s['canonical']['argv'][-1]+=',EnableExperimentalSelectionBar'
+                helper.response(s,props+['-p:EnableExperimentalSelectionBar=false'])
+                with self.assertRaises(ValueError):helper.invoke(s)
+
+    def compiler_model(self):
+        documents={};bundle={'schema':'troop_dds_compiler_sidecar_bytes/1','artifacts':[]}
+        args=['/noconfig','/define:TRACE;UNIT_LOADER','src\\UnitsPlugin.cs']
+        def put(name,value):
+            ref={'source':'c1-model/'+name+'.json','sha256':SCOPE.digest(value),'bytes':len(json.dumps(value).encode())}
+            documents[ref['source']]=(ref,value);return ref
+        phases=[]
+        for tag in ('capture','build1','build2'):
+            phase={'tag':tag}
+            for role,lines in [('arguments',args),('files',[r'X:\source\runtime\units\src\SelectionBar.cs',r'X:\source\runtime\units\src\UnitsPlugin.cs'])]:
+                raw=''.join(base64.b64encode(line.encode()).decode()+'\n' for line in lines).encode()
+                ref={'source':'c1-model/'+tag+'.'+role+'.b64','sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+                bundle['artifacts'].append({'binding':ref,'base64':base64.b64encode(raw).decode()});phase[role]=ref
+            phases.append(phase)
+        bundle_ref=put('sidecars',bundle)
+        closure={'capture':put('capture',phases[0]),'informationalVersionEvidence':put('info',{'sidecars':bundle_ref})}
+        row={'provider':'ByzantineUnits','project':'runtime/units/ByzantineUnits.csproj','builds':[put('build1',phases[1]),put('build2',phases[2])]}
+        wanted={'sourceFiles':dict(SCOPE.C1_SOURCE_CORRECTION['sourceFiles'])}
+        bindings={p:{'blobSHA256':sha,'exportSHA256':sha} for p,sha in wanted['sourceFiles'].items()}
+        actual={'evaluatedProperties':{'EnableExperimentalSelectionBar':'false'},
+                'capturedEvaluatedItems':{'Compile':[{'FullPath':r'X:\source\runtime\units\src\UnitsPlugin.cs'}]},
+                'actualCompilerArguments':list(args),
+                'fileUnion':[r'X:\source\runtime\units\src\SelectionBar.cs'],
+                'configuredDependencyFiles':[r'X:\source\runtime\units\src\SelectionBarPolicy.cs']}
+        def document(ref):
+            saved,value=documents[ref['source']];self.assertEqual(saved,ref);return value
+        return row,wanted,closure,actual,bindings,document,bundle,phases
+
+    def test_c1_inline_msbuild_arguments_are_refused(self):
+        helper=FixedCurrentOwnerGlobalsTests()
+        state=helper.fixture('ByzantineUnits','units')
+        state['canonical']['sourceCommit']=SCOPE.C1_SOURCE_COMMIT
+        state['canonical']['argv']=[word for word in state['canonical']['argv'] if not word.startswith('@')]
+        with self.assertRaisesRegex(ValueError,'C1 requires its fixed actual MSBuild response'):
+            helper.invoke(state)
+        # This successor changes only C1. Existing six-d inline records still
+        # take their original early return; their caller guards remain separate.
+        state['canonical']['sourceCommit']=SCOPE.SIX_D_SOURCE_COMMIT
+        self.assertEqual(helper.invoke(state),state['canonical']['argv'])
+
+    def set_csc_arguments(self,state,args,tags=('capture','build1','build2')):
+        for phase in state[-1]:
+            if phase['tag'] not in tags:continue
+            item=next(x for x in state[-2]['artifacts'] if x['binding']==phase['arguments'])
+            raw=''.join(base64.b64encode(x.encode()).decode()+'\n' for x in args).encode()
+            item['binding'].update(sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw));item['base64']=base64.b64encode(raw).decode()
+
+    def test_c1_actual_source_roles_allow_held_uncompiled_feature_files(self):
+        state=self.compiler_model()
+        SCOPE.c1_default_off_compiler(*state[:6])
+
+    def test_c1_refuses_actual_evaluated_compile_and_property(self):
+        for change in [lambda s:s[3]['evaluatedProperties'].update(EnableExperimentalSelectionBar='true'),
+                       lambda s:s[3]['evaluatedProperties'].pop('EnableExperimentalSelectionBar'),
+                       lambda s:s[3]['capturedEvaluatedItems']['Compile'].append({'FullPath':r'X:\source\runtime\units\src\SelectionBarPolicy.cs'}),
+                       lambda s:s[1]['sourceFiles'].update({'runtime/units/src/SelectionBar.cs':'a'*64}),
+                       lambda s:s[4]['runtime/units/src/UnitsPlugin.cs'].update(exportSHA256='0'*64)]:
+            s=self.compiler_model();change(s)
+            with self.assertRaises(ValueError):SCOPE.c1_default_off_compiler(*s[:6])
+
+    def test_c1_refuses_actual_csc_source_symbol_or_one_phase_drift(self):
+        for extra in ('src\\SelectionBar.cs','/define:BYZANTINE_EXPERIMENTAL_SELECTION_BAR','/embed:src\\SelectionBarPolicy.cs'):
+            s=self.compiler_model();s[3]['actualCompilerArguments'].append(extra)
+            self.set_csc_arguments(s,s[3]['actualCompilerArguments'])
+            with self.subTest(argument=extra),self.assertRaises(ValueError):SCOPE.c1_default_off_compiler(*s[:6])
+        s=self.compiler_model();self.set_csc_arguments(s,s[3]['actualCompilerArguments']+['src\\SelectionBar.cs'],('build2',))
+        with self.assertRaisesRegex(ValueError,'argument lists agree'):SCOPE.c1_default_off_compiler(*s[:6])
+
+    def clean_inventory(self):
+        return {'types':{'T:ByzantineUnits.UnitsPlugin':{'members':{self.START:{'kind':'method','body':['ret']}}}}}
+
+    def test_c1_emitted_absence_requires_all_exact_types_field_and_start(self):
+        SCOPE.c1_default_off_inventory(self.clean_inventory())
+        for name in sorted(SCOPE.C1_SELECTION_TYPES):
+            i=self.clean_inventory();i['types'][name]={}
+            with self.subTest(type=name),self.assertRaisesRegex(ValueError,'twelve'):SCOPE.c1_default_off_inventory(i)
+        i=self.clean_inventory();i['types']['T:ByzantineUnits.SelectionBar/Unexpected']={}
+        with self.assertRaisesRegex(ValueError,'nested type'):SCOPE.c1_default_off_inventory(i)
+        i=self.clean_inventory();i['types']['T:ByzantineUnits.UnitsPlugin']['members']['F:ByzantineUnits.SelectionBar ByzantineUnits.UnitsPlugin::selectionBar']={}
+        with self.assertRaisesRegex(ValueError,'field'):SCOPE.c1_default_off_inventory(i)
+        i=self.clean_inventory();i['types']['T:ByzantineUnits.UnitsPlugin']['members'][self.START]['body'].insert(0,'newobj ByzantineUnits.SelectionBar::.ctor()')
+        with self.assertRaisesRegex(ValueError,'startup still references'):SCOPE.c1_default_off_inventory(i)
+
+    def c1_scope_model(self,keep_nops=False,units=False):
+        # Existing complete caller model retains explicit compiler/history/tool
+        # transport stubs. C1 authority/portable routing/final caller code run.
+        helper=PortableRecipeBindingTests();state=list(helper.scope_model(SCOPE,keep_nops))
+        scope,row,wanted,recipe,bindings,document,qualification,actual=state
+        policy=recipe['scopeAdmission'];oldrefs=policy['sourceEvidence']
+        c1=self.policy();c1['sourceEvidence']=[*oldrefs,{'source':'scope-model/c1-root.json','sha256':'32d6bca7ebeb055f20287d82edc3c8e8d24cd4fd4c1bbe26665efbee698f1ada','bytes':836}]
+        policy.update(c1);scope['sourceCommit']=SCOPE.C1_SOURCE_COMMIT
+        review=document(scope['review']);review['sourceCommit']=SCOPE.C1_SOURCE_COMMIT;review['sourceEvidence']=policy['sourceEvidence']
+        if units:
+            # Finite real inventory/caller routing, with the same explicit
+            # compiler/transport authority stubs as the original full model.
+            target='BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'
+            wanted.update(provider='ByzantineUnits',target=target)
+            row.update(provider='ByzantineUnits',target=target)
+            scope['provider']=review['provider']='ByzantineUnits'
+            full=document(scope['fullInventory']);raw=document(scope['rawParity'])
+            plugin={'desc':[],'attrs':[],'members':{self.START:{'kind':'method','desc':[],
+                'attrs':[],'body':['ret']}}}
+            for side in ('baselineInventory','candidateInventory'):
+                full[side].update(types={'T:ByzantineUnits.UnitsPlugin':copy.deepcopy(plugin)},
+                    typeOrder=['T:ByzantineUnits.UnitsPlugin'],methodCount=1,bodyCount=1)
+            for side in ('baseline','candidate'):
+                for field in ('Types','TypeDefs','Methods','Bodies'):raw['stats'][side+field]=1
+            review['rawStats']=raw['stats']
+            review['invariants']={name:{'baselineSHA256':SCOPE.digest(value),
+                'candidateSHA256':SCOPE.digest(value),'mode':'equal','sourceSpans':[0],
+                'reason':'Constructed identical retained startup body; no production authority'}
+                for name,value in SCOPE.projections(full['baselineInventory']).items()}
+        def c1_document(ref):
+            if ref==c1['sourceEvidence'][-1]:return {'declared':'fixed Root receipt transport boundary; no actual source authority claimed'}
+            return document(ref)
+        state[5]=c1_document;return tuple(state)
+
+    def test_complete_c1_scope_caller_uses_current_profile_and_both_keep_nops_routes(self):
+        for flag in (False,True):
+            state=self.c1_scope_model(flag)
+            with patch.object(SCOPE,'current_compiler_input_closure',return_value=SCOPE.C1_SOURCE_COMMIT), \
+                 patch.object(SCOPE,'historical_qualification',return_value=state[6]), \
+                 patch.object(SCOPE,'producer_source_domain',return_value={'declared':'producer source boundary'}), \
+                 patch.object(SCOPE,'portable_comparison_refs',return_value=[r'X:\constructed\refs']), \
+                 patch.object(SCOPE,'validate_tool_build',return_value={'declared':'tool build boundary'}):
+                facts=SCOPE.validate_owning_source_scope(*state[:6])
+            self.assertEqual(facts['actualCompilerSourceCommit'],SCOPE.C1_SOURCE_COMMIT)
+            self.assertEqual(facts['sourceAuthorityProfile'],'candidate-c1-default-off/1')
+            self.assertEqual(facts['priorSourceBasisCommit'],SCOPE.SIX_D_SOURCE_COMMIT)
+
+    def test_complete_c1_units_scope_caller_reaches_emitted_absence_guard(self):
+        for retained_reference in (False,True):
+            state=self.c1_scope_model(units=True)
+            if retained_reference:
+                full=state[5](state[0]['fullInventory'])
+                full['candidateInventory']['types']['T:ByzantineUnits.UnitsPlugin']['members'][self.START]['body'].insert(0,'newobj ByzantineUnits.SelectionBar::.ctor()')
+            with patch.object(SCOPE,'current_compiler_input_closure',return_value=SCOPE.C1_SOURCE_COMMIT), \
+                 patch.object(SCOPE,'historical_qualification',return_value=state[6]), \
+                 patch.object(SCOPE,'producer_source_domain',return_value={'declared':'producer source boundary'}), \
+                 patch.object(SCOPE,'portable_comparison_refs',return_value=[r'X:\constructed\refs']), \
+                 patch.object(SCOPE,'validate_tool_build',return_value={'declared':'tool build boundary'}):
+                if retained_reference:
+                    with self.assertRaisesRegex(ValueError,'startup still references'):
+                        SCOPE.validate_owning_source_scope(*state[:6])
+                else:
+                    facts=SCOPE.validate_owning_source_scope(*state[:6])
+                    self.assertEqual(facts['selectionBarTypesAbsent'],sorted(SCOPE.C1_SELECTION_TYPES))
+
+
 if __name__ == "__main__":
     unittest.main(testRunner=unittest.TextTestRunner(stream=sys.stdout))
