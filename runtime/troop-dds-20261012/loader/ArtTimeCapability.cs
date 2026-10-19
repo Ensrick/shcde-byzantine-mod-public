@@ -61,9 +61,9 @@ namespace ByzantineTroopDds
 
     internal sealed class RuntimeArtTimeMetadata : IArtTimeMetadata
     {
-        internal const string SeSHA256 = "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175";
+        internal const string SeSHA256 = "5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498";
         internal const string CoreSHA256 = "066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad";
-        internal const string SeMvid = "2f5f471f-826c-4734-8649-2b38a19691f5";
+        internal const string SeMvid = "aab7af1d-dabf-4f55-a7a6-dd67c8f06853";
         internal const string CoreMvid = "34c8028f-8a39-4634-9d8f-0d77e409a1ae";
         private readonly object gate = new object();
         private FieldInfo lazyField, attemptField;
@@ -79,7 +79,7 @@ namespace ByzantineTroopDds
                 reason = "time-contract-unknown";
                 Type type = typeof(GameTimeManagerAPI);
                 Assembly se = type.Assembly;
-                if (!AssemblyContract(se, "SHCDESE, Version=2.14.2.0, Culture=neutral, PublicKeyToken=null", SeMvid, SeSHA256))
+                if (!AssemblyContract(se, "SHCDESE, Version=2.14.3.0, Culture=neutral, PublicKeyToken=null", SeMvid, SeSHA256))
                 { reason = "time-se-identity"; return false; }
                 if (!ValidateCore()) { reason = "time-corelib-contract"; return false; }
                 if (type.FullName != "SHCDESE.API.GameTimeManagerAPI" || (int)type.Attributes != 1048833 || type.IsGenericType)
@@ -88,20 +88,20 @@ namespace ByzantineTroopDds
                 FieldInfo attempt = type.GetField("_initialized", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly);
                 if (!FieldContract(lazy, type, typeof(Lazy<GameTimeManagerAPI>), FieldAttributes.Private | FieldAttributes.Static | FieldAttributes.InitOnly) ||
                     !FieldContract(attempt, type, typeof(int), FieldAttributes.Private) ||
-                    lazy.MetadataToken != 67120335 || attempt.MetadataToken != 67120347)
+                    lazy.MetadataToken != 67120325 || attempt.MetadataToken != 67120337)
                 { reason = "time-field-contract"; return false; }
                 Type factory = type.GetNestedType("<>c", BindingFlags.NonPublic);
                 if (factory == null || !ContractBody(InstanceConstructor(type), 100666570, 6273,
                         "System.Void SHCDESE.API.GameTimeManagerAPI::.ctor()",
-                        "bdeac9ebda7f83f6e4950956f47ddc8a18aa786eca75614ab28406999712daeb") ||
-                    !ContractBody(type.TypeInitializer, 100666595, 6289, "System.Void SHCDESE.API.GameTimeManagerAPI::.cctor()", "7331ff7caef69fb8df524caf31bf8dc0ad538e5f59e18aa42dd8bd8a9526e6b3") ||
-                    !ContractBody(type.GetMethod("get_Instance", Declared), 100666569, 2198, "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI::get_Instance()", "11457062993c276b5f686d6ac1423410467766b82684c797d21f66c3cd535a80") ||
+                        "d16cb71d115ef1d59f085042e54a821fd0100da0ca60f9ee449ce00715ff0897") ||
+                    !ContractBody(type.TypeInitializer, 100666595, 6289, "System.Void SHCDESE.API.GameTimeManagerAPI::.cctor()", "d214881882af28b5a4337572a16db26cf2d2d4f4e8af88a03910e0ab1987613f") ||
+                    !ContractBody(type.GetMethod("get_Instance", Declared), 100666569, 2198, "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI::get_Instance()", "f57c01929f304c96388fa913b5dc060b335a45890fe2cd2f2a7f82904b0780d4") ||
                     !ContractBody(factory.GetMethod("<.cctor>b__41_0", Declared), 100668941, 131, "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI/<>c::<.cctor>b__41_0()", "7245363f967514ac933959ce05b03873bfa8f5a9b508420ce80ba07b7d8e35dd") ||
-                    !ContractBody(type.GetMethod("InitializeSubscribers", Declared), 100666571, 147, "System.Void SHCDESE.API.GameTimeManagerAPI::InitializeSubscribers()", "e947bfd0d08255ecc18d1cb8e6909a4421c658cd7354af4112201352af461ba6") ||
-                    !ContractBody(type.GetMethod("CaptureTimeStamp", Declared), 100666588, 134, "SHCDESE.API.Components.Timer.GameTimeStamp SHCDESE.API.GameTimeManagerAPI::CaptureTimeStamp()", "b04346f77fefc3efc22096000d0e7b068ef067dd56f2927e162dfafb68a6fded") ||
-                    !ContractBody(typeof(StrongholdFrameProvider).GetMethod("GetCurrentGameTime", Declared), 100666991, 134, "System.Int64 SHCDESE.API.Components.Timer.StrongholdFrameProvider::GetCurrentGameTime()", "9f6292770e89a539abe9ef88c8b8b18105d71ff3ffd729bf21ec0cb4db9be092") ||
-                    !ContractBody(typeof(StrongholdFrameProvider).GetMethod("get_CurrentGameTick", Declared), 100666987, 2182, "System.Int32 SHCDESE.API.Components.Timer.StrongholdFrameProvider::get_CurrentGameTick()", "230ae3bb623c27796ad9e0ca66a1fbfadb63f00bd227d652dd88bc5078b4a7d6") ||
-                    !ContractBody(InstanceConstructor(typeof(StrongholdFrameProvider)), 100666994, 6278, "System.Void SHCDESE.API.Components.Timer.StrongholdFrameProvider::.ctor()", "1257ce2e376e5e4a2bb6ebd58d3c28829bb519c865551a4ea43cbf2bfaa674e3"))
+                    !ContractBody(type.GetMethod("InitializeSubscribers", Declared), 100666571, 147, "System.Void SHCDESE.API.GameTimeManagerAPI::InitializeSubscribers()", "674efd77992a29b9269a687e11ba11fe0d469cca1ce5dea9dbb43c2bbe96d4ec") ||
+                    !ContractBody(type.GetMethod("CaptureTimeStamp", Declared), 100666588, 134, "SHCDESE.API.Components.Timer.GameTimeStamp SHCDESE.API.GameTimeManagerAPI::CaptureTimeStamp()", "4d4f63a4637737edd22fb3e2712f7bdcb1bf92aadf03f107c0d801f65ceb1ffd") ||
+                    !ContractBody(typeof(StrongholdFrameProvider).GetMethod("GetCurrentGameTime", Declared), 100666991, 134, "System.Int64 SHCDESE.API.Components.Timer.StrongholdFrameProvider::GetCurrentGameTime()", "2af6fc4afee22514bc0442e162e1d48941649e7e72444aa6ba3fe792e43877b0") ||
+                    !ContractBody(typeof(StrongholdFrameProvider).GetMethod("get_CurrentGameTick", Declared), 100666987, 2182, "System.Int32 SHCDESE.API.Components.Timer.StrongholdFrameProvider::get_CurrentGameTick()", "46bf03809f317154c1474506d26f238a4943fc78ab7fe2a806974cb56053e6d3") ||
+                    !ContractBody(InstanceConstructor(typeof(StrongholdFrameProvider)), 100666994, 6278, "System.Void SHCDESE.API.Components.Timer.StrongholdFrameProvider::.ctor()", "6052761874839f8d846e0fd9242b28ecb982e1b5a0c31b4303917b774a5f954d"))
                 { reason = "time-method-contract"; return false; }
                 lazyField = lazy; attemptField = attempt;
                 validated = true;

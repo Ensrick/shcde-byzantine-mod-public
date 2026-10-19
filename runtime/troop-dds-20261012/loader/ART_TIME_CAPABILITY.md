@@ -1,9 +1,10 @@
 # Noncreating time adapter and constructor-resolution correction
 
 `ArtTimeCapability.cs` implements only the reviewed named time capability.
-The DDS consumer is installed, but the constructor-resolution correction below
-is a source candidate, not an installed or accepted correction. Helpers/Templates
-use it from ArtEvidence.BindTick at the reviewed original-art contexts. No
+The five installed DDS helpers from `e612ad4e` include the constructor-resolution
+correction and bind SE 2.14.2. The maintained source now qualifies official
+SE 2.14.3; it is not installed. Helpers/Templates use the adapter from
+ArtEvidence.BindTick at the reviewed original-art contexts. No
 event, worker, timer, native game call or broader initialization claim is added.
 
 The capability label is
@@ -17,8 +18,8 @@ The runtime metadata adapter verifies the actual SE and game corelib full hashes
 assembly signatures, MVIDs, the time type's exact flags, two exact named private
 fields and their attributes/tokens, and14 exact method signatures/tokens/flags/raw
 IL hashes. The source contract is `tests/art_time_contract.json`. All expected
-values describe the captured SE2.14.2 and game Mono BCL; the historical SE2.14.1
-contract remains in its original captures/exports. No guessed
+values now describe official SE2.14.3 and the unchanged game Mono BCL;
+historical SE2.14.1/2.14.2 contracts remain in their captures and commits. No guessed
 native address or unnamed reverse-engineered member is used.
 
 DDS-REG-02 was reproduced against the actual captured Mono and SE2.14.2 metadata:
@@ -63,11 +64,11 @@ detector for unsupported live disk swaps or arbitrary native detours.
 The isolated runner:
 
 ```text
-python -B tests/art_time_checks.py --source <exact-loader-source> --stack <original-captured-stack> --se-candidate <captured-SE2.14.2.dll> --cecil <pinned-Mono.Cecil.dll> --fast-hash-source <frozen-FastHash.cs> --out <fresh-private-output>
+python -B tests/art_time_checks.py --source <exact-loader-source> --stack <original-captured-stack> --se-candidate <official-SE2.14.3.dll> --cecil <pinned-Mono.Cecil.dll> --fast-hash-source <frozen-FastHash.cs> --out <fresh-private-output>
 ```
 
 The original immutable stack continues to bind Mono/BCL and historical SE ancestry.
-An explicit full-hash-pinned SE2.14.2 overlay supplies only the compile/metadata
+An explicit full-hash-pinned SE2.14.3 overlay supplies only the compile/metadata
 reference. The runner compiles the actual adapter against those references without
 invoking them and checks the resulting IL with Cecil. It separately compiles the same
 production kernel with owned SHCDESE-namespace doubles into a tiny fixture.
@@ -108,3 +109,27 @@ checks and exact controlled boundaries. Failed outputs and logs are retained.
 This proves the isolated adapter and declared managed boundaries; it cannot prove
 actual provider bootstrap, live tick availability, art publication, GPU pixels,
 other plugin coexistence or the author's startup/loading acceptance.
+
+## 2026-10-19 exact 2.14.3 contract refresh
+
+Official SE 2.14.3 has the same time-manager and frame-provider source bytes and
+resolved instruction streams as 2.14.2. Interop field removal relocates the two
+private field tokens by ten; eight guarded raw IL hashes change solely because
+of field-token relocation. The new assembly hash, MVID, full name, field tokens
+and those eight hashes are refreshed. Signatures, flags, method tokens, corelib
+guards, instance-only constructor lookup and the noncreating kernel are unchanged.
+
+The existing maintained suite passes 61 Mono lifecycle/kernel, 63 metadata and
+30 raw-contract checks. The old runner refuses the new SE hash, and the new
+runner refuses the old hash. Separate metadata-only replay of actual production
+Validate against real SE 2.14.3 changes from `time-se-identity` refusal to
+`time-contract-verified`. It invokes no SE methods or constructors and never
+calls TryBind or ReadLazy. Evidence is under
+`_work/bc7-dds-20261012/dds-followups-20261018-1/se-2.14.3-review/time-contract-candidate1/`.
+
+This qualifies the shared adapter source, not five rebuilt production helpers.
+Owning projects still default to a historical `DdsArtTimeCapability2142.cs`
+copy; their source-build recipe and parity closure must be refreshed explicitly.
+Do not relabel the old cache, change its captured hashes or install SE first.
+Live numeric ticks, coordinated bundle readiness and author acceptance remain
+pending.

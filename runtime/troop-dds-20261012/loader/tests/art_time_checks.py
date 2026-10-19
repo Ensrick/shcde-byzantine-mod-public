@@ -26,7 +26,7 @@ PINS={
  'BepInEx/plugins/000shcdese/SHCDESE.dll':'b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780',
  'Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll':'066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad',
 }
-SE_CANDIDATE_SHA256='577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175'
+SE_CANDIDATE_SHA256='5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498'
 
 def lexical(value):
     path=Path(value)
@@ -83,7 +83,7 @@ def frozen(args):
     # Keep the original immutable capture as Mono/BCL authority. Explicitly
     # overlay only the current SE compile/metadata input; never execute it here.
     candidate_se=lexical(args.se_candidate)
-    if sha(candidate_se)!=SE_CANDIDATE_SHA256:raise ValueError('Exact reviewed SE2.14.2 candidate differs')
+    if sha(candidate_se)!=SE_CANDIDATE_SHA256:raise ValueError('Exact reviewed SE2.14.3 candidate differs')
     bind(candidate_se,identities)
     paths['BepInEx/plugins/000shcdese/SHCDESE.dll']=candidate_se
     for rel in FILES:identities[str(lexical(source/rel))]=sha(source/rel)
