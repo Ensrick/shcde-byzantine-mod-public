@@ -112,3 +112,62 @@ execution record or a bundle of its machine-specific logs.
 | ROOT_VANGUARD_BASELINE_INTAKE.json, including both Csc-out/bin joins | `1f4c76ef1b87da0971bf4cbdacf328ed94f645d2f6c91dd5ccdcbfaddbb76bb4` |
 | callback-result.json | `a60edad507e53cbad73cf6d00ed7066021a13035f2f5a74e162f96f67adb593c` |
 | EXECUTION.json | `b29a672e7d9fa7b3fd581317b3f45533639778df2d3c2e26964923d0f6862bfb` |
+## Selected-consumer continuation: source boundary only
+
+The sections above preserve the original baseline. On 2026-10-19 a separate
+private correlation successor passed **238 recorded assertions across 56 distinct
+labels** in the same guarded record-only adapter family. Both named successors
+to the nested failures passed: the unrelated skipped inner attempt preserved the
+outer receipt and spent the last round; two eligible nested attempts each spent
+once and left one round. The original two RED results were not replayed or erased.
+
+The selected host compiles the actual proposed `OrdnanceRuntime` callbacks and
+invocation-key store with eight manual sources and two generated sources, 174
+references and ten ancillary compiler inputs. The frozen StartupFixture remains
+`33d67649829a2b325715ebd6769c51cb04da07c59a63f7fc3f60d8393c4339da`;
+the SE577, Units `ee793d47`, SDK `ed3b4af6` and CoreLib guards above are unchanged.
+The notifications are **local immutable DTOs modeling the proposed source2
+contract**. The typed producer subscription is excluded; the runtime constructor,
+subscription and UI are unentered boundaries, with explicit refusing stubs.
+This is selected-source consumer evidence, not a full original-project/API build
+or proof of actual producer-to-consumer delivery.
+
+The host build returned 0 with zero warnings/errors. Its collector then failed
+on six unlisted XML/PDB sidecars, before running any test. Those six emitted files
+match their installed originals in a later readback; they were **first observed
+after the build**, not initially held across it. That collector and the earlier
+FileNotFound collector remain failed records. The continuation reused the existing
+DLL once, with no restore or rebuild. Its compiler-out/bin identities are:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Checks.dll | 97,792 | `7e4b8e96b3f6dc817c97f222ff870f62cf02aea8284b006357425978c8e69f70` |
+| Checks.pdb | 28,936 | `fa2c29ad657ca61709261468fbaec6133500c6b18c28d2268b474520412ce426` |
+
+The one selected-mode run returned 0. Checks include duplicate terminal delivery,
+final source/owner/type changes, raw Original results independent of mutable Post,
+modeled Post failure, failed/skipped/invalidated completion cleanup, epoch changes
+including terminal-only new epochs, nested Pre publication order, local reset,
+disabled/disposed cleanup, recycled identities, ordinary units, held/empty guards
+and invalid projectile records. The 238 count includes repeated setup/identity
+assertions; it is not 238 independent gameplay scenarios.
+
+The closed continuation took 5.2691 seconds, reached owned Job active0 and passed
+its strict final output census. All 682 outer read holds and 258 nested run holds
+kept their recorded identities/hash bookends. Outer and inner handle audits
+recorded 684 and 259 integer-one closes respectively. All 58 emitted artifacts
+and the six original sidecars were held for this continuation. These are separate
+lease domains and containment observations, not game performance measurements.
+
+The correction remains private and uninstalled. Full typed bridge/API integration,
+native projectile lifetime/order/coexistence, genuine Depot arrival/payment,
+hold/post-return/AI behavior, visible kits and author acceptance remain open.
+No production source was admitted and ammunition was not activated. V-02, V-05,
+P-09, P-10, S-DEPOT and U-VAN remain open.
+
+| Separate continuation evidence | SHA-256 |
+| --- | --- |
+| CLOSED_ONE_RUN_READBACK.json | `ef9c47b44b54705e3ff137495594aa8fe2a95adfff956187cd90a8405bb4ac62` |
+| ACTUAL_CSC_CLOSED_READBACK.json | `f6e5083f952b440cba19e08fa79e0a66f1e15922b70de8250cb7b03275b0a074` |
+| Continuation EXECUTION.json | `de5a99784a36dc8fd52fe8d9ba9993c8a3dabe78bbf2c99fd173289d7a598c2a` |
+| CORRELATION_RESULT.json | `2108a4d28b97a9cf561fd36ddcd91fd85932c805fdb7e215ed00d953cc91ef93` |
