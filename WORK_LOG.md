@@ -1621,3 +1621,6 @@ Admitted pathless recipe78d130ad after exact198 declared source-role Git/physica
 ~~CLAIM 2026-10-19 Root Garrison canonical managed qualification docs: exact recovery-report addendum and README gate update; no source/native/install changes.~~
 RESULT 2026-10-19 Root Garrison canonical managed qualification: compiler ad1ece9d/a9722351 and complete PG2 DATA47084373 recorded. Raw FAIL7/FAIL3 preserved; sole canonical operand change is logging CallerFilePath. No native acceptance or issue closure.
 RETIRED 2026-10-19 Root Garrison canonical documentation claim; exact two-doc and row-owned ledger scope complete.
+~~CLAIM 2026-10-19 Root Medium starting-quantity qualification docs only: managed checks plus complete net481 builds; passive/unbound candidate, no source admission or native activation.~~
+RESULT 2026-10-19 Root Medium starting-quantity qualification: managed be026b24/DATA c93ad60b and complete net481 two-plugin compiles0ca6594a/DATA a2c362de recorded. ARM-GOODS-01 remains open for native lifecycle/frontend/scoring and author quantity/recipient policy; no source or runtime activation.
+RETIRED 2026-10-19 Root Medium starting-quantity documentation claim; exact report/coverage row and owned ledger rows complete.

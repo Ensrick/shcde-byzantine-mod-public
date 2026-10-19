@@ -28,7 +28,7 @@ preserve the author's later can-dig instruction in
 | P-02 | Establish the actual projectile draw owner and exact-source/global-ID seam before a visual replacement; body remaps do not prove flying projectile art. |
 | P-08 | Audit/reuse the existing owned exact-victim burn hook before designing another SE event. General per-variant factors and fire-source coverage remain separate. |
 | L-00 | Use companion brush/lifecycle controls for one unmet requirement; preserve active L-20 and pending author tree/save/growth checks. |
-| ARM-GOODS-01 | Implement one native scoring/frontend/starting-goods surface at a time, preserving native array bounds and trade/equipment independence. |
+| ARM-GOODS-01 | Implement one native scoring/frontend/starting-goods surface at a time, preserving native array bounds and trade/equipment independence. Optional starting-quantity state/ledger primitives pass managed checks (Goods 943; initial credit 7,983 is included in Medium economy 10,741); complete Goods (5 sources) and Armorer (14 sources) net481 builds also pass. Native adapter remains passive/unbound; native lifecycle/frontend/scoring, author quantities/policy and activation remain open. See ../medium-starting-quantity-20261019/REPORT.md. |
 
 Fire operation-count evidence is now observed, while performance remains open.
 The unchanged installed ee793d47 Combat.OnTick passed six controlled rows:
