@@ -135,8 +135,10 @@ Receipt SHA-256: `3123cef5704331596bebaf90d6b2dba37b2909c8ffcb1fbb53acf09366d157
 Actual postwrite ABI/coverage intake:
 `09ec65a39e88e16316be84d30bd690381741bfee4fe07d48079ab7946bc4a25c`.
 
-Conversion is complete. Startup and RAM improvement still require the actual
-windowless S0/S1 measurements against the recorded PNG baseline; the existing
-11 GiB available-RAM guard has not yet passed. The author is freeing memory.
-PERF-01 / #60 remains OPEN pending measurements and the author’s startup,
-artwork and gameplay verdict.
+Conversion and installation are complete. The actual three-S0/S1 benchmark
+cohort finished on 2026-10-18 local with all files/settings restored. It shows
+no startup/menu-RAM improvement and retains runtime QA FAIL, including a new
+Fire Siphoner source-pin incompatibility. See the current
+[startup measurements and regression record](STARTUP_REGRESSION_20261018.md).
+PERF-01 / #60 remains OPEN; the historical successful install receipt is not
+a runtime, artwork or gameplay acceptance.
