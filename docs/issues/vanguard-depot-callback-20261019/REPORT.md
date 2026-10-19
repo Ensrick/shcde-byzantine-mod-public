@@ -171,3 +171,57 @@ P-09, P-10, S-DEPOT and U-VAN remain open.
 | ACTUAL_CSC_CLOSED_READBACK.json | `f6e5083f952b440cba19e08fa79e0a66f1e15922b70de8250cb7b03275b0a074` |
 | Continuation EXECUTION.json | `de5a99784a36dc8fd52fe8d9ba9993c8a3dabe78bbf2c99fd173289d7a598c2a` |
 | CORRELATION_RESULT.json | `2108a4d28b97a9cf561fd36ddcd91fd85932c805fdb7e215ed00d953cc91ef93` |
+## Full typed production compilation: separate qualification
+
+The actual eight-source Ordnance production library now compiles against the
+full original-project SDK proposal DLL. Root ran the five contained MSBuild
+phases once: prepare, preprocess, discovery, qualified capture and one Compile.
+All five exited 0. The private net481 project derivative changed only the exact
+Compile list and SHCDESE HintPath; original properties and the other eight direct
+references remained unchanged. The build includes the real Runtime, key store,
+typed `ProjectileInvocationSubscription`, plugin and UI. It contains no selected
+host Program, constructor refusal stubs or copied producer API implementation.
+
+Actual compiler capture recorded 53 arguments, eight manual plus two generated
+C# files, 20 references, one generated editor configuration and 117 active
+imports. All nine direct references matched their exact physical tuples,
+including proposed SE `3392f695` and unchanged installed ByzantineSdk `ed3b4af6`
+and R3 `8d77d5e9`. No analyzer or embedded resource was present. The compiler
+emitted zero diagnostics under its actual unchanged SDK defaults:
+`/warnaserror+` and `/nowarn:1701,1702,1701,1702`. No new suppression or version
+normalization was introduced. This establishes compilation under those defaults,
+not universal version or runtime compatibility with the private SDK proposal.
+
+| Genuine compiler artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| ByzantineOrdnance.dll | 42,496 | `b010518795b8ef10ff3ac8ec5b30439d70d232b9f9bb8511daf86724df9cc008` |
+| ByzantineOrdnance.pdb | 12,384 | `585a1cb036c31945487fb46e8c01dd2a017bfadef5554da89058fc8477662e7c` |
+
+The actual `/out` operand matches that DLL; only its DLL/PDB pair was emitted,
+with no dependency or config copy. Discovery, capture and build sidecars were
+raw-identical; evaluated items/properties matched except observational
+`AccessedTime`. The 3,778 control inputs and 3,792 captured owner inputs retained
+their recorded bookends. All 7,570 file closes and ten phase Job/process closes
+returned typed integer 1; all five Jobs reached active 0. Strict output census
+passed. The final owned 63 files occupied 14,779,228 logical / 5,937,418 allocated
+bytes including the result receipt, below 64 MiB. These are build containment
+observations, not gameplay performance measurements.
+
+The exact production result is
+`7a21084e2c9ab9574da7d1281031b7b28f3771e03ed7cd7051a29e9579f0e7ce`;
+its separate DATA readback is
+`05e397eb00d6a60d19e61b217b4615c9b5457cedaf99f90829de26f61c05ade5`.
+The SDK producer is bound to actual source3 result `9365f317` and DLL
+`3392f6957f32e5b7881e1de3a538728a210087468fd15f7f9bbff9a9cd5b0d43`.
+Those private records are preserved under the existing ignored work area; this
+paragraph summarizes them rather than creating another execution record.
+
+This closes the full production **typed API compilation** gate only. The earlier
+238 assertions retain their modeled-notification boundary and were not rerun or
+credited as real subscription delivery. The new DLL was not loaded or invoked.
+Actual emitted initializer/R3 safety, subscription delivery/disposal, runtime
+binding, constructor/lifecycle, native identity/order/coexistence and all
+Depot/hold/return/AI/visible-kit behavior remain separate gates. No production
+source/runtime admission, private SDK installation, ammunition activation,
+release or author acceptance follows. All listed issues remain open.
+

@@ -1,7 +1,7 @@
 {
   "schema": "projectile_invocation_controlled_source_qualification/1",
   "date": "2026-10-19",
-  "status": "SELECTED_SOURCE_CONTROLLED_FIXTURE_GREEN_FULL_UPSTREAM_PROJECT_UNBUILT_UNSHIPPED_UNPUBLISHED",
+  "status": "SOURCE2_SELECTED_FIXTURE_GREEN_SOURCE3_FULL_PROJECT_CSC_GREEN_WITH_WARNINGS_UNSHIPPED_UNPUBLISHED",
   "issues": [
     "shcde-naval-mod:N-15",
     "shcde-byzantine-mod:P-09"
@@ -66,7 +66,13 @@
         "sha256": "7c4aa9d36e258912d5f9a13b03e6be5a219bbc69fe09686a8b6a1d11ce733c03",
         "bytes": 2434
       }
-    ]
+    ],
+    "candidateSourceFilesScope": "Frozen source2 files for historical selected-source qualification; source3 is this patch plus the explicit amendment below.",
+    "source3Amendment": {
+      "file": "SOURCE3_UNSAFE_CONTEXT.diff",
+      "sha256": "0bd1aee025ffdd28e7567c319d64fc275cff3d46324f94f9a5e3734bf1800843",
+      "bytes": 1527
+    }
   },
   "source2Unchanged": true,
   "artifactIdentities": {
@@ -377,10 +383,109 @@
   ],
   "remainingGates": [
     "Official upstream review/acceptance or separately proved owned capability; no private SE installation.",
-    "Full upstream project compile, public API/ABI and native-hook ownership/coexistence qualification.",
+    "Maintained full-project producer/release qualification, public API/ABI and native-hook ownership/coexistence; source3 Csc compile passes with warnings only.",
+    "162 warnings remain; warnings-as-errors deployment gate is not passed. No unchanged-upstream control build or fresh SDK10 project evaluation.",
     "Native caller/victim/projectile identity and dataflow; ambient caller association is not victim provenance.",
     "Actual Naval protection and Vanguard Runtime migration, nested/skip/exception/lifecycle consumer GREEN.",
     "Naval archer target filtering, projectile-category scope, and possible kill-phase mismatch remain separate.",
     "Guarded committed install/rollback and author in-game acceptance; live performance remains unmeasured."
-  ]
+  ],
+  "fullProjectCompilation": {
+    "status": "SOURCE3_CSC_GREEN_WITH_162_WARNINGS_COMPILE_CONTEXT_ONLY",
+    "sourceRecipe": "SDK9-evaluated original net481 project inputs with pinned newer compiler; not fresh SDK10 project evaluation.",
+    "upstreamCommit": "4014ca67c96974a5e6d697665baf5351cbfebde6",
+    "originalProjectSHA256": "e23388b55294262869b5baf518b6d0a20c6456dc5350e0f0a26b7cd9696b4312",
+    "compiler": "Roslyn5.6.0-2.26230.102 from installed SDK10.0.300",
+    "runtime": "Microsoft.NETCore.App10.0.8",
+    "configuredProjectVersion": "1.0.0.0 compile-only; not official release identity",
+    "preservedRed": {
+      "source2Compiler5_6OuterSHA256": "5476b4d8c970b827cfc6e0c4345e4109ce9b57a655de58c850ac7831ff426dac",
+      "errors": 4,
+      "errorCode": "CS0214",
+      "warningCount": 154
+    },
+    "correction": {
+      "file": "src/SHCDESE.BepInEx/Detours/BulkProjectileDetours.cs",
+      "scope": "Add unsafe only to spawn method declaration; body and other seven proposal files unchanged.",
+      "addedBytes": 7,
+      "source2SHA256": "a252eecb32c97e1811e06f06ffb3b78514b660f6fd2e3fc3e9fed6afee42c927",
+      "source3SHA256": "45e16674e9e773c03f9389fae22dc983607351bec8888014e3f6638f18d73ad5"
+    },
+    "actual": {
+      "compilerInvocations": 1,
+      "compilerExit": 0,
+      "compilerSeconds": 3.010289500001818,
+      "errors": 0,
+      "warnings": 162,
+      "manualSources": 534,
+      "generatedSources": 2,
+      "references": 88,
+      "analyzerOperands": 8,
+      "editorConfigs": 1,
+      "embeddedResources": 1,
+      "compilerArgumentRows": 658,
+      "responseRows": 657,
+      "physicalCompilerFiles": 634,
+      "heldRelevantInputs": 765,
+      "SDKMetadataRestorePreprocessReplay": 0,
+      "targetAssemblyInvocations": 0
+    },
+    "warningComparison": {
+      "retainedFromFailedSource2Run": 154,
+      "addedCodes": {
+        "CS1573": 6,
+        "CS1574": 2
+      },
+      "addedWarningsInFourUnchangedUpstreamFiles": true,
+      "unchangedUpstreamControlBuildPerformed": false,
+      "warningsAsErrorsDeploymentGatePassed": false
+    },
+    "execution": {
+      "outerSHA256": "9365f317800844528a73439e0dec21226ed2f6c2ae8ad7e6329806d0495d284b",
+      "innerSHA256": "e43e7fd69420d69c3b1c03d3aea72574aad7bcc4f477e6816325695870a78d4b",
+      "readbackSHA256": "bd0807d9bc14ef37710aa436c076c31410cbe52511147fb96174a788b97dbeef",
+      "stdoutSHA256": "43371009f752ad0ca7d562a568b3ea8a545a0b7c55552e9231890fcf0764ddc4",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "independentAuditSHA256": "81c67bbe4ff29d6276990a3ac1cc3b56a7e923730a540780b66090dc1bef2864",
+      "initialReadLocks": 4712,
+      "outerHandleCount": 4714,
+      "innerHandleCount": 4,
+      "allClosesTypedIntegerOne": true,
+      "ownedJobActiveZero": true,
+      "stableInputBookends": true,
+      "finalCensusPassed": true
+    },
+    "products": [
+      {
+        "name": "SHCDESE.dll",
+        "sha256": "3392f6957f32e5b7881e1de3a538728a210087468fd15f7f9bbff9a9cd5b0d43",
+        "bytes": 1585152
+      },
+      {
+        "name": "SHCDESE.pdb",
+        "sha256": "d5dfc62dd44525852f55349af0acd5b94fdfa58aa2a2f419c8f0ebd7029372bc",
+        "bytes": 425676
+      },
+      {
+        "name": "SHCDESE.xml",
+        "sha256": "2354610578b05b4f860ad3749634d826594421915482f13f03cd17451b4ec7d6",
+        "bytes": 969509
+      }
+    ],
+    "fixtureCoverageGap": "Earlier source2 fixture had an unsafe enclosing class and a void* NativePointer double; selected-source groups were not replayed or relabeled.",
+    "limits": {
+      "freshSDK10ProjectEvaluation": false,
+      "individualAnalyzerCallbacksTraced": false,
+      "completeLoadedModuleProof": false,
+      "officialReleaseIdentity": false,
+      "installed": false,
+      "maintainedShippingSDK": false,
+      "nativeVictimProvenance": false,
+      "nativeCoexistence": false,
+      "consumerGreen": false,
+      "authorAcceptance": false,
+      "consumerGreenScope": "False at the producer-only qualification boundary. Later actual Ordnance typed compilation is documented separately; event delivery remains unqualified."
+    },
+    "subsequentConsumerCompilationReport": "../vanguard-depot-callback-20261019/REPORT.md"
+  }
 }

@@ -1,0 +1,11 @@
+--- source2/src/SHCDESE.BepInEx/Detours/BulkProjectileDetours.cs
++++ source3/src/SHCDESE.BepInEx/Detours/BulkProjectileDetours.cs
+@@ -407,7 +407,7 @@
+     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+     public delegate Int64 c_game_projectile_spawn_delegate(NativePointer<GameProjectile> pProjectileManager, int sourceUnitId, Int16 playerSourceId, int unitPlayerSourceId, int sourceWorldTileX, int sourceWorldTileY, int sourceUnknown, int targetWorldTileX, int targetWorldTileY, int targetUnknown, ProjectileType projectileType_arg, int attackedUnitId);
+     internal static DetourHandle<c_game_projectile_spawn_delegate> c_game_projectile_spawn_hook = new();
+-    public static Int64 c_game_projectile_spawn_hook_impl(NativePointer<GameProjectile> pProjectileManager, int sourceUnitId, Int16 playerSourceId, int unitPlayerSourceId, int sourceWorldTileX, int sourceWorldTileY, int sourceElevation, int targetWorldTileX, int targetWorldTileY, int targetElevation, ProjectileType projectileType_arg, int attackedUnitId)
++    public static unsafe Int64 c_game_projectile_spawn_hook_impl(NativePointer<GameProjectile> pProjectileManager, int sourceUnitId, Int16 playerSourceId, int unitPlayerSourceId, int sourceWorldTileX, int sourceWorldTileY, int sourceElevation, int targetWorldTileX, int targetWorldTileY, int targetElevation, ProjectileType projectileType_arg, int attackedUnitId)
+     {
+         long invocationId = ProjectileNativeCalls.BeginAttempt();
+         long generation = ProjectileNativeCalls.Generation;
