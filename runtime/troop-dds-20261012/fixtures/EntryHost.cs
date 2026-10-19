@@ -98,7 +98,7 @@ internal static class FixtureHost
             WriteAtlas(atlasPath);
             UnityEngine.FixtureUnity.Reset();
             object art = Load(assembly, loader, atlasPath, provider);
-            if (candidate) AuditMetadataEntryPoints(assembly, atlasPath, provider, Check,sourceRole!=null);
+            if (candidate) AuditMetadataEntryPoints(assembly, atlasPath, provider, Check,sourceRole);
             Array normal = (Array)Get(art, "Normal"), alternate = (Array)Get(art, "Alternate");
             object first = normal.GetValue(0), otherPage = normal.GetValue(2), samePage = alternate.GetValue(0);
             stages.Add("afterLoad", UnityEngine.FixtureUnity.Snapshot());
@@ -239,7 +239,7 @@ internal static class FixtureHost
                 WriteAtlas(atlasPath);
             }
 
-            if(candidate&&provider=="ByzantinePreview") AuditAppearanceFirstUse(assembly,output,Check);
+            if(candidate&&provider=="ByzantinePreview"&&sourceRole!="owning-source-current-dds") AuditAppearanceFirstUse(assembly,output,Check);
 
             Audited:
             if(diagnostics!=null) diagnostics.Finish(Check);
@@ -450,15 +450,16 @@ internal static class FixtureHost
     }
     private static void Little(byte[] bytes, int offset, uint value) { for (int i = 0; i < 4; i++) bytes[offset + i] = (byte)(value >> (8 * i)); }
 
-    private static void AuditMetadataEntryPoints(Assembly assembly,string atlas,string provider,Action<bool,string> check,bool owningSource=false)
+    private static void AuditMetadataEntryPoints(Assembly assembly,string atlas,string provider,Action<bool,string> check,string sourceRole=null)
     {
+        bool owningSource=sourceRole!=null,currentDds=sourceRole=="owning-source-current-dds";
         if(provider=="ByzantineUnits")
         {
             Type fileType=assembly.GetType(provider+".CarrierFile",true),blocks=assembly.GetType(provider+".SlotBlock",true);
             object file=Activator.CreateInstance(fileType,new object[]{"body_fixture","GM_FIXTURE",1,4,Array.CreateInstance(blocks,0)});
             Type variant=assembly.GetType(provider+".UnitVariant",true);
             object unit=variant.GetConstructors(Members).Single().Invoke(new object[]{0,"fixture",null,"Fixture","Fixture","Fixture","Fixture","Fixture",1,"MAPPER_FIXTURE",1,file,"fixture",null});
-            if(owningSource)
+            if(owningSource&&!currentDds)
             {
                 Type manifest=assembly.GetType(provider+".AtlasManifest",true);
                 MethodInfo parseDds=manifest.GetMethod("ParseDds",Members),parse=manifest.GetMethod("Parse",Members),verified=manifest.GetMethod("ReadVerified",Members),size=manifest.GetMethod("PngSize",Members);
@@ -539,7 +540,19 @@ internal static class FixtureHost
             }
             else
             {
-            MethodInfo verified=assembly.GetType(provider+".AtlasManifest",true).GetMethod("ReadVerified",Members);
+            Type manifest=assembly.GetType(provider+".AtlasManifest",true);
+            MethodInfo verified=manifest.GetMethod("ReadVerified",Members);
+            if(currentDds)
+            {
+                // Installed DDS exposes the public contract but predates the private source alias.
+                MethodInfo parse=manifest.GetMethod("Parse",Members),size=manifest.GetMethod("PngSize",Members);
+                object parsed=parse.Invoke(null,new object[]{File.ReadAllText(Path.Combine(atlas,"manifest.json")),unit});
+                check(((IEnumerable)Get(parsed,"Pages")).Cast<object>().Count()==2,"metadata/current_public_DDS_Parse_preserves_both_pages");
+                foreach(string name in new[]{"page0.dds","page0_m.dds"})
+                    check(size.Invoke(null,new object[]{File.ReadAllBytes(Path.Combine(atlas,name)),name}) is ValueTuple<int,int> dimensions&&dimensions==(16,16),"metadata/current_public_DDS_size_preserves_"+name);
+                byte[] png=new byte[24];png[0]=137;png[1]=80;png[2]=78;png[3]=71;png[12]=73;png[13]=72;png[14]=68;png[15]=82;png[19]=16;png[23]=16;
+                check(Rejects(()=>size.Invoke(null,new object[]{png,"not-dds.png"}),typeof(InvalidDataException)),"metadata/current_public_DDS_size_refuses_PNG");
+            }
             object result=verified.Invoke(null,new[]{(object)atlas,unit});
             byte[][] colours=((IEnumerable)Get(result,"Colours")).Cast<byte[]>().ToArray();
             byte[][] masks=((IEnumerable)Get(result,"Masks")).Cast<byte[]>().ToArray();
@@ -588,8 +601,8 @@ internal static class FixtureHost
             }
             MethodInfo hashes=owner.GetMethod("VerifyHashes",Members);
             var beforeInventory=AppearanceDdsCounts();hashes.Invoke(null,new object[]{inventory});
-            check(AppearanceDdsCounts().All(pair=>pair.Value==beforeInventory[pair.Key]),"perf01/appearance_inventory_never_calls_full_ReadVerified");
-            check(true,"perf01/appearance_actual_inventory_accepts_frozen_DDS_metadata_and_fully_verified_nonDDS");
+            check(AppearanceDdsCounts().All(pair=>pair.Value==beforeInventory[pair.Key]),currentDds?"metadata/current_inventory_keeps_DdsTexture_counters_unchanged":"perf01/appearance_inventory_never_calls_full_ReadVerified");
+            check(true,currentDds?"metadata/current_inventory_accepts_complete_hash_listing":"perf01/appearance_actual_inventory_accepts_frozen_DDS_metadata_and_fully_verified_nonDDS");
             foreach(string name in new[]{"frames.tsv","manifest.json","reference.png"})
             {
                 string path=Path.Combine(variants,name);byte[] original=File.ReadAllBytes(path);
@@ -625,10 +638,20 @@ internal static class FixtureHost
             try
             {
                 File.WriteAllBytes(colourPath,payload);
-                hashes.Invoke(null,new object[]{inventory});
-                check(true,"perf01/appearance_same_length_payload_validation_is_deferred_until_first_use");
+                if(currentDds)
+                    check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"metadata/current_inventory_full_hash_refuses_changed_DDS_payload_immediately");
+                else
+                {
+                    hashes.Invoke(null,new object[]{inventory});
+                    check(true,"perf01/appearance_same_length_payload_validation_is_deferred_until_first_use");
+                }
                 File.WriteAllText(inventoryPath,originalInventory.Replace(HashBytes(colour),HashBytes(payload),StringComparison.OrdinalIgnoreCase));
-                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_editable_inventory_cannot_relearn_changed_DDS_payload");
+                if(currentDds)
+                {
+                    hashes.Invoke(null,new object[]{inventory});
+                    check(true,"metadata/current_inventory_accepts_explicit_matching_updated_full_hash");
+                }
+                else check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_editable_inventory_cannot_relearn_changed_DDS_payload");
                 File.WriteAllText(inventoryPath,originalInventory);
 
             }
@@ -638,7 +661,12 @@ internal static class FixtureHost
             {
                 File.WriteAllBytes(unknown,Dds(16,16,9,false));
                 File.WriteAllText(inventoryPath,originalInventory+Hash(unknown)+"\t"+Path.GetRelativePath(inventory,unknown)+"\n");
-                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_unknown_DDS_identity_is_never_learned");
+                if(currentDds)
+                {
+                    hashes.Invoke(null,new object[]{inventory});
+                    check(true,"metadata/current_inventory_accepts_explicit_matching_new_full_hash_entry");
+                }
+                else check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_unknown_DDS_identity_is_never_learned");
             }
             finally{File.Delete(unknown);File.WriteAllText(inventoryPath,originalInventory);}
             string extra=Path.Combine(variants,"unrecorded.txt");
