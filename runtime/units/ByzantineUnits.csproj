@@ -6,6 +6,9 @@
     <TargetFramework>net481</TargetFramework>
     <LangVersion>preview</LangVersion>
     <DefineConstants>$(DefineConstants);UNIT_LOADER</DefineConstants>
+    <!-- #64 remains source-only by default; shipping DDS builds do not install selection UI hooks. -->
+    <EnableExperimentalSelectionBar Condition="'$(EnableExperimentalSelectionBar)' == ''">false</EnableExperimentalSelectionBar>
+    <DefineConstants Condition="'$(EnableExperimentalSelectionBar)' == 'true'">$(DefineConstants);BYZANTINE_EXPERIMENTAL_SELECTION_BAR</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineUnits</AssemblyName>
     <RootNamespace>ByzantineUnits</RootNamespace>
@@ -26,7 +29,8 @@
     <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="src\*.cs" />
+    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs" />
+    <Compile Include="src\SelectionBar.cs;src\SelectionBarPolicy.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
     <Compile Include="$(DdsRuntimeSourceRoot)\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
@@ -72,6 +76,7 @@
     <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Game assemblies not found: $(ManagedDir)" />
   </Target>
   <Target Name="ValidateDdsSourceInputs" BeforeTargets="CoreCompile">
+    <Error Condition="'$(EnableExperimentalSelectionBar)' != 'true' and '$(EnableExperimentalSelectionBar)' != 'false'" Text="EnableExperimentalSelectionBar must be true or false; the default is false. Issue #64 requires separate selection UI qualification." />
     <Error Condition="!Exists('$(HeraldryReferencePath)')" Text="Heraldry reference not found: $(HeraldryReferencePath). Supply HeraldryReferencePath with the freshly built reviewed cohort helper." />
     <Error Condition="'$(DdsRuntimeSourceRoot)' == '' or '$(DdsArtScopeGuardSource)' == '' or '$(DdsArtTimeCapabilitySource)' == ''" Text="DDS runtime, scope guard and exact reviewed time-capability source bindings are required." />
     <Error Condition="!Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsHeader.cs') or !Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsTexture.cs') or !Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/ArtEvidence.cs') or !Exists('$(DdsRuntimeSourceRoot)/startup-hash-20261012/FastHash.cs')" Text="The DDS runtime source closure is incomplete." />

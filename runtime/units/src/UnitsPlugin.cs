@@ -49,7 +49,9 @@ namespace ByzantineUnits
         private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
         private static SelectionBar selectionBar;
+#endif
         private static int garrisonRetryTicks;
         private static bool subscribed;
 
@@ -321,6 +323,7 @@ namespace ByzantineUnits
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
                 return;
             }
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
             // #64: each Byzantine kind gets its own group on the troop selection bar. A failure here
             // keeps native grouping and must not stop the rest of the plugin.
             try { selectionBar = new SelectionBar(logSource, placement, unitsDirectory); }
@@ -329,6 +332,7 @@ namespace ByzantineUnits
                 selectionBar = null;
                 logSource.LogWarning("Troop selection bar split unavailable; Byzantine units stay in their carrier's group. " + ex);
             }
+#endif
             try
             {
                 panel = new EditorPanel(logSource, placement, unitsDirectory);
