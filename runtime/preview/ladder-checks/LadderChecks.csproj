@@ -12,6 +12,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="TestEnvironment.cs" />
+    <Compile Include="NetworkIsolationChecks.cs" />
     <Compile Include="$(RouteSource)" Link="HopliteLadderRoute.cs" />
     <Compile Include="../src/HopliteLadderSequence.cs" Link="HopliteLadderSequence.cs" />
     <Compile Include="../src/FrameTable.cs" Link="FrameTable.cs" />

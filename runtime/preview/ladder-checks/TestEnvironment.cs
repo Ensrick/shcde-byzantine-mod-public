@@ -62,21 +62,24 @@ namespace SHCDESE.Interop
 }
 namespace SHCDESE.API
 {
-    public static class GameNetworkAPI { public static bool IsMultiplayerGame() => false; }
+    public static class GameNetworkAPI { public static bool Multiplayer, ThrowRead; public static int Reads; public static bool IsMultiplayerGame() { Reads++; if (ThrowRead) throw new InvalidOperationException("controlled network query failure"); return Multiplayer; } }
     public sealed class GameTimeManagerAPI
     {
         public static readonly GameTimeManagerAPI Instance = new GameTimeManagerAPI();
         public event Action<int> OnTick;
         public void RaiseTick() => OnTick?.Invoke(1);
+        public int SubscriberCount => OnTick?.GetInvocationList().Length ?? 0;
     }
     public sealed unsafe class GameUnitManagerAPI
     {
         public static readonly GameUnitManagerAPI Instance = new GameUnitManagerAPI();
         public IntPtr Manager;
-        public Span<SHCDESE.Interop.GameUnit> GetUnitsAsSpan() =>
-            new Span<SHCDESE.Interop.GameUnit>((byte*)Manager + 0x65C + 0x490, 9999);
+        public int LookupReads, SpanReads;
+        public Span<SHCDESE.Interop.GameUnit> GetUnitsAsSpan()
+        { SpanReads++; return new Span<SHCDESE.Interop.GameUnit>((byte*)Manager + 0x65C + 0x490, 9999); }
         public bool TryGetUnitById(int unitId, out SHCDESE.Interop.GameUnit* unit)
         {
+            LookupReads++;
             unit = null;
             if (unitId < 1 || unitId >= SHCDESE.Interop.GameUnitManager.NativeUnitSlotCount) return false;
             // Installed API constructor skips the reserved record 0; lookup then uses ID - 1.
@@ -91,9 +94,11 @@ namespace ByzantinePreview
     internal sealed unsafe class HoplitePlacement
     {
         public readonly HashSet<int> Tags = new HashSet<int>();
+        public int Reads;
+        public bool ThrowRead;
         public void ReadIdentity(int unitId, out int global, out bool tagged)
         {
-            global = 0; tagged = false;
+            Reads++; if (ThrowRead) throw new InvalidOperationException("controlled identity restore failure"); global = 0; tagged = false;
             if (!SHCDESE.API.GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out var unit)) return;
             global = (int)unit->r_GlobalId;
             tagged = unit->r_UnitChimp == SHCDESE.Interop.Enums.eChimps.CHIMP_TYPE_PIKEMAN && Tags.Contains(global);

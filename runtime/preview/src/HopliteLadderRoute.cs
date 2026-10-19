@@ -127,7 +127,8 @@ namespace ByzantinePreview
         internal bool TryPrivateSlot(int unitId, int expectedGlobal, int image, out int privateSlot)
         {
             privateSlot = -1;
-            if (!Enabled || image <= 0 || unitId <= 0 || expectedGlobal <= 0) return false;
+            if (!Enabled || image <= 0 || unitId <= 0 || expectedGlobal <= 0 ||
+                !CanModifyCurrentGame()) return false;
             bool entered = false;
             try
             {
@@ -160,7 +161,7 @@ namespace ByzantinePreview
             PermissionDelegate trampoline = permissionHook?.Trampoline;
             if (trampoline == null) return 0;
             int native = trampoline(manager, unitId, connectionClass);
-            if (connectionClass != LadderClass || native != 0 ||
+            if (!CanModifyCurrentGame() || connectionClass != LadderClass || native != 0 ||
                 Volatile.Read(ref mode) == (int)RouteMode.Off) return native;
             bool entered = false;
             try
@@ -192,6 +193,12 @@ namespace ByzantinePreview
             bool nativeCalled = false;
             try
             {
+                if (!CanModifyCurrentGame())
+                {
+                    nativeCalled = true;
+                    trampoline(manager, unitId);
+                    return;
+                }
                 Monitor.TryEnter(engineLock, ref entered);
                 if (!entered || Volatile.Read(ref mode) == (int)RouteMode.Off ||
                     !TryExact(manager, unitId, true, out GameUnit* unit))
@@ -251,6 +258,20 @@ namespace ByzantinePreview
             finally { if (entered) Monitor.Exit(engineLock); }
         }
 
+        // Install occurs before a map exists. Query the current mode on every
+        // active entry; a later multiplayer game must retain native behavior.
+        private bool CanModifyCurrentGame()
+        {
+            try { return !GameNetworkAPI.IsMultiplayerGame(); }
+            catch (Exception error)
+            {
+                if (Interlocked.Increment(ref traceCount) <= TraceLimit)
+                    try { log.LogWarning("Hoplite ladder network mode unavailable; keeping native behavior: " + error.GetType().Name); }
+                    catch { /* Diagnostic failure must not escape a native callback. */ }
+                return false;
+            }
+        }
+
         private bool TryExact(IntPtr manager, int unitId, bool climbing, out GameUnit* unit)
         {
             unit = null;
@@ -293,7 +314,7 @@ namespace ByzantinePreview
         // regain the exact Hoplite setting after native initialization/reset.
         private void OnTick(int tick)
         {
-            if (!Enabled) return;
+            if (!Enabled || !CanModifyCurrentGame()) return;
             bool entered = false;
             try
             {
@@ -386,30 +407,55 @@ namespace ByzantinePreview
                 GameTimeManagerAPI.Instance.OnTick -= OnTick;
                 tickSubscribed = false;
             }
-            lock (engineLock)
+            try
             {
-                foreach (KeyValuePair<int, uint> saved in changedPathModes)
+                lock (engineLock)
                 {
-                    if (!GameUnitManagerAPI.Instance.TryGetUnitById(saved.Key, out GameUnit* unit) ||
-                        unit == null || unit->r_GlobalId != saved.Value ||
-                        unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
-                        unit->r_PathConnectionMode != 1) continue;
-                    hoplites.ReadIdentity(saved.Key, out int global, out bool tagged);
-                    if (tagged && global == saved.Value) unit->r_PathConnectionMode = 0;
+                    try
+                    {
+                        // Teardown may follow a later multiplayer game. Restore
+                        // native state only when the current game is known SP.
+                        if (CanModifyCurrentGame())
+                        {
+                            foreach (KeyValuePair<int, uint> saved in changedPathModes)
+                            {
+                                if (!GameUnitManagerAPI.Instance.TryGetUnitById(saved.Key, out GameUnit* unit) ||
+                                    unit == null || unit->r_GlobalId != saved.Value ||
+                                    unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                                    unit->r_PathConnectionMode != 1) continue;
+                                hoplites.ReadIdentity(saved.Key, out int global, out bool tagged);
+                                if (tagged && global == saved.Value) unit->r_PathConnectionMode = 0;
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        changedPathModes.Clear();
+                        climbPresentation.Clear();
+                    }
                 }
-                changedPathModes.Clear();
-                climbPresentation.Clear();
             }
-            bool permissionReleased = permissionHook == null, sharedReleased = sharedHook == null;
-            try { permissionHook?.Dispose(); permissionReleased = true; }
-            catch (Exception ex) { log.LogWarning("Hoplite ladder permission hook release failed: " + ex.Message); }
-            try { sharedHook?.Dispose(); sharedReleased = true; }
-            catch (Exception ex) { log.LogWarning("Hoplite ladder shared hook release failed: " + ex.Message); }
-            // Keep a callback and trampoline rooted if a detour could not be removed.
-            if (permissionReleased) { permissionHook = null; permissionCallback = null; }
-            if (sharedReleased) { sharedHook = null; sharedCallback = null; }
-            if (!permissionReleased || !sharedReleased)
-                lock (FailedReleaseRoots) FailedReleaseRoots.Add(this);
+            finally
+            {
+                bool permissionReleased = permissionHook == null, sharedReleased = sharedHook == null;
+                try { permissionHook?.Dispose(); permissionReleased = true; }
+                catch (Exception ex)
+                {
+                    try { log.LogWarning("Hoplite ladder permission hook release failed: " + ex.Message); }
+                    catch { /* Preserve callback rooting even if diagnostics fail. */ }
+                }
+                try { sharedHook?.Dispose(); sharedReleased = true; }
+                catch (Exception ex)
+                {
+                    try { log.LogWarning("Hoplite ladder shared hook release failed: " + ex.Message); }
+                    catch { /* Still release the other detour and preserve rooting. */ }
+                }
+                // Keep a callback and trampoline rooted if a detour could not be removed.
+                if (permissionReleased) { permissionHook = null; permissionCallback = null; }
+                if (sharedReleased) { sharedHook = null; sharedCallback = null; }
+                if (!permissionReleased || !sharedReleased)
+                    lock (FailedReleaseRoots) FailedReleaseRoots.Add(this);
+            }
         }
     }
 }

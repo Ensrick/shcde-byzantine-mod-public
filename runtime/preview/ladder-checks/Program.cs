@@ -143,6 +143,7 @@ internal static unsafe class Program
                 GameTimeManagerAPI.Instance.RaiseTick();
                 Require(Unit(manager, 1)->r_PathConnectionMode == 0, "Trace tick leaves native path mode unchanged");
             }
+            NetworkIsolationChecks.Run(module, original, manager);
             Console.WriteLine("ALL LADDER CHECKS PASSED (real inline hooks, native macro route/connection registration/climb entry and ascent/descent; live cursor/alignment not asserted).");
             return 0;
         }
