@@ -81,3 +81,39 @@ Evidence is under
 `a5fc34a81faa8a8b9b592278dca69b7878d92e1687ad270291f096e4c7d7f23d`.
 The syntax error, misapplied Units-only fixture assertion, source newline
 proposal and preparation-mode failures remain preserved separately.
+## 2026-10-19 normal launch failure and verification gap
+
+State: **FAILED author launch / OPEN**. The author reports that startup appears
+stalled and the wait is unacceptable. The installed e612 DDS cohort and official
+Script Extender 2.14.2 were captured before another launch. No source-only
+follow-up fixes are part of that installed cohort.
+
+The previous S0 run established managed menu readiness, but its batch graphics
+path never entered the normal UU-ImGUI first-Present initialization. It was also
+aborted by the benchmark reader-sharing defect. It cannot establish that the
+author's normal launch works. Mandatory launch-before-handoff requirements now
+appear in the workspace and project AGENTS.md, CONVENTIONS section 10 and the
+selftest README. Historical statements assigning the first launch to the author
+are superseded by that requirement.
+
+The author launch, PID 105924, started at 15:59:39 local. Logs reached normal
+graphics initialization at 16:00:14 and ended after UU-ImGUI's `dx11 init ok`.
+This is the last recorded boundary, not proof that the graphics callback caused
+the failure. The process subsequently disappeared without an agent terminating
+it. Logs, 108 installed plugin DLLs and four native crash files were preserved
+under `_work/startup-stall-20261019-1/` with hashes; dumps use verified hardlinks
+to avoid another 234 MB allocation.
+
+The earlier 15:59:48 first-chance null-read report completed its dump and startup
+continued. The final 16:00:14 report lacks the native reporter's post-dump footer;
+its dump has 18 zero stream-directory entries and cannot supply usable fault
+ownership. The SE reporter writes dumps synchronously on the faulting thread.
+That is a concrete lead for a controlled reporter-on/off comparison, not a
+confirmed cause or proof that the underlying exception was unhandled.
+
+The next verification uses an opt-in normal-graphics S0 launch on a private
+desktop, without input or editor actions, under the existing lock, owned-job,
+memory, timeout and restoration guards. It must observe the normal graphics
+initialization witness, actual menu linkage and continued later frames. No new
+usable-startup, loading-time, memory-saving or fix claim is made at this stage.
+
