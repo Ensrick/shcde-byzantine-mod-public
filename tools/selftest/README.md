@@ -457,3 +457,8 @@ G0 requires an ordinary exit code0 after the driver END. `graphics-capture.json`
 mode, arguments, private desktop, installed harness hash, diagnostic artifacts and report
 completion. First-chance report presence is not treated as fatal or used to kill a run;
 new reports require review. Existing batch S0/S1/S2 remain separate coverage.
+
+G0 requests `SW_SHOWNOACTIVATE` for the game window on that private desktop,
+so the launcher's initial `SW_HIDE` does not itself suppress the graphics window.
+The desktop remains isolated and is never switched to. Batch startup keeps
+`SW_HIDE`; this setting is no proof that the real rendering hook executes.

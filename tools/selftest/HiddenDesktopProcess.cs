@@ -210,7 +210,9 @@ public sealed class HiddenDesktopProcess : IDisposable
         }
         try
         {
-            var startup = new Startup { cb = Marshal.SizeOf(typeof(Startup)), desktop = "WinSta0\\" + DesktopName, flags = 1, show = 0 };
+            // Graphics needs an ordinary window on its isolated desktop; never activate it or switch desktops.
+            // Batch keeps SW_HIDE. SW_SHOWNOACTIVATE is confined by the explicit private lpDesktop above.
+            var startup = new Startup { cb = Marshal.SizeOf(typeof(Startup)), desktop = "WinSta0\\" + DesktopName, flags = 1, show = (short)(graphics ? 4 : 0) };
             if (!CreateProcess(app, new StringBuilder("\"" + app + "\" " + arguments), IntPtr.Zero, IntPtr.Zero, false,
                     flags, block, directory, ref startup, out _process))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateProcess");
