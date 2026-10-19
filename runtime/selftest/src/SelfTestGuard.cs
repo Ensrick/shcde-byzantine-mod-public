@@ -7,9 +7,10 @@
 // RULES (tools/selftest/README.md "Guard"):
 //   - No -byz-selftest flag (any letter case): Inactive. The plugin's Awake returns at once and hooks
 //     nothing, whatever other -byz-* flags are present.
-//   - The flag without -batchmode (a window could exist): RefuseAndQuit (log an error, quit at once).
-//   - The flag in batch mode is Active only when ALL of these hold; otherwise RefuseAndQuit (a batch
-//     game that was meant to be a self-test but is not authorized must not run on silently):
+//   - Without -batchmode, only explicit -byz-graphics-startup on the runner's verified private desktop
+//     is permitted, for S0 only. Batch plus graphics is refused; no desktop is opened or switched here.
+//   - Either mode is Active only when ALL of these hold; otherwise RefuseAndQuit (a game that was
+//     meant to be a self-test but is not authorized must not run on silently):
 //       -byz-selftest <runDir>  exactly once; <runDir> a fully qualified existing folder;
 //       -byz-run <id>           exactly once; <id> 1-64 of [A-Za-z0-9_.-], starting alphanumeric;
 //       environment BYZ_SELFTEST_RUN equals <id> exactly (set only by tools/selftest/run_headless.ps1);
@@ -18,6 +19,8 @@
 //                               (the runner passes its timeout minus a margin, so the result is written first);
 //       -byz-stall-ms <ms>      at most once; whole milliseconds 20-5000, the S1 PERF-02 frame/call limit; absent
 //                               means 100 (PERF-02 acceptance item 3 and CONVENTIONS.md 9.8 propose 100 ms).
+//       Graphics additionally requires BYZ_SELFTEST_DESKTOP to match the real current thread desktop,
+//       named ByzSelfTest-<exact run id>-<32 lowercase hex>; an absent/failing identity reader refuses.
 //
 // IMPORTANT FOR AI AGENTS: keep this file free of Unity, BepInEx and game references.
 //
@@ -41,16 +44,19 @@ namespace ByzantineSelfTest
         public string RunId;
         public string Scenario;
         public bool ScenarioDefaulted;
+        public bool GraphicsStartup;
+        public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms)";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
     {
         public const string FlagSelfTest = "-byz-selftest";
+        public const string FlagGraphicsStartup = "-byz-graphics-startup";
         public const string FlagRun = "-byz-run";
         public const string FlagScenario = "-byz-scenario";
         public const string FlagDeadline = "-byz-deadline";
@@ -58,19 +64,27 @@ namespace ByzantineSelfTest
         public const int DefaultDeadlineSeconds = 400;
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
+        public const string EnvDesktop = "BYZ_SELFTEST_DESKTOP";
         public static readonly string[] Scenarios = { "S0", "S1", "S2" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
         private static readonly Regex QualifiedPath = new Regex(@"^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+)", RegexOptions.CultureInvariant);
 
-        public static GuardDecision Decide(string[] args, bool isBatchMode, Func<string, string> getEnvironment, Func<string, bool> directoryExists)
+        public static GuardDecision Decide(string[] args, bool isBatchMode, Func<string, string> getEnvironment, Func<string, bool> directoryExists,
+            Func<string> currentDesktopName = null)
         {
             args = args ?? new string[0];
             int flag = Count(args, FlagSelfTest, out int flagAt);
             if (flag == 0)
                 return Inactive("no " + FlagSelfTest + " flag");
-            if (!isBatchMode)
-                return Refuse(FlagSelfTest + " is present but the game is not in -batchmode (a window could exist)");
+            int graphics = Count(args, FlagGraphicsStartup, out _);
+            if (graphics > 1)
+                return Refuse(FlagGraphicsStartup + " must be given exactly once when present");
+            bool graphicsStartup = graphics == 1;
+            if (graphicsStartup && (isBatchMode || Count(args, "-batchmode", out _) > 0))
+                return Refuse(FlagGraphicsStartup + " cannot be combined with -batchmode");
+            if (!isBatchMode && !graphicsStartup)
+                return Refuse(FlagSelfTest + " is present but the game is not in -batchmode and has no " + FlagGraphicsStartup + " opt-in");
             if (flag > 1)
                 return Refuse(FlagSelfTest + " is given " + flag + " times");
 
@@ -137,14 +151,41 @@ namespace ByzantineSelfTest
                     return Refuse(FlagStallMs + " value '" + (value ?? "") + "' is not whole milliseconds between 20 and 5000");
             }
 
+            string verifiedDesktop = null;
+            if (graphicsStartup)
+            {
+                if (scenario != "S0")
+                    return Refuse(FlagGraphicsStartup + " permits only startup scenario S0");
+                // The legacy batch expression uses '$', which can match before a final newline.
+                // Graphics identity must cover the entire run id without changing that batch path.
+                if (RunIdPattern.Match(runId).Length != runId.Length)
+                    return Refuse(FlagGraphicsStartup + " requires the complete run id to match its allowed characters");
+                string expectedDesktop;
+                try { expectedDesktop = getEnvironment?.Invoke(EnvDesktop); }
+                catch (Exception ex) { return Refuse(EnvDesktop + " cannot be read: " + ex.Message); }
+                string pattern = @"\AByzSelfTest-" + Regex.Escape(runId) + @"-[0-9a-f]{32}\z";
+                if (expectedDesktop == null || !Regex.IsMatch(expectedDesktop, pattern, RegexOptions.CultureInvariant))
+                    return Refuse(EnvDesktop + " is not the private desktop name for this exact run");
+                if (currentDesktopName == null)
+                    return Refuse("the current thread desktop identity reader is unavailable");
+                try { verifiedDesktop = currentDesktopName(); }
+                catch (Exception ex) { return Refuse("the current thread desktop cannot be verified: " + ex.Message); }
+                if (!string.Equals(expectedDesktop, verifiedDesktop, StringComparison.Ordinal))
+                    return Refuse(EnvDesktop + " does not equal the current thread desktop name");
+            }
+
             return new GuardDecision
             {
                 Mode = GuardMode.Active,
-                Reason = "batch mode, run folder exists, run id matches " + EnvRun,
+                Reason = graphicsStartup
+                    ? "graphics startup on the verified private desktop, run id matches " + EnvRun
+                    : "batch mode, run folder exists, run id matches " + EnvRun,
                 RunDir = runDir,
                 RunId = runId,
                 Scenario = scenario,
                 ScenarioDefaulted = defaulted,
+                GraphicsStartup = graphicsStartup,
+                DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,
             };

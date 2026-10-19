@@ -434,3 +434,26 @@ ByzantineUnits 0.1.71 (sha256 178aedb3...), ByzantinePreview 0.1.12 (4f4908f8...
   save/load, and the repeat at the fast game speed. Batch-mode ticks run at wall-clock pace; the measure is per native
   tick, so it does not depend on that. Up to four Vanguards realize their shield pages (hundreds of MB each in the
   19:06 log): the memory counters show the cost per placement.
+
+### Private desktop graphics startup (G0)
+
+`run_headless.ps1 -Scenario S0 -GraphicsStartup` is an explicit boot-only mode. It omits
+`-batchmode`, forces windowed startup with separate `-screen-fullscreen 0` arguments,
+keeps `-nosound`, and uses the same owned private desktop, job, lock,
+window watch, resource floors and restoration. The desktop is never switched or activated.
+The plugin independently checks the exact run-specific current desktop before arming.
+G0 permits background execution in its own process and never skips the intro, opens the
+editor, draws UI or sends input.
+
+The raw result separates the exact UU DX11 initialization log, main-menu readiness,
+continued Unity Updates and at least60 later same-thread/swapchain hook callbacks
+spanning at least2seconds. The callback is no-draw/atomic-only and becomes a retained
+no-op on shutdown to avoid racing UU's unsynchronized callback list. This proves repeated
+same-thread/swapchain callback entries on distinct Unity frames, with our callback returning
+between counted observations. It does not prove pixels or any native Present completion
+(a private desktop may be occluded).
+
+G0 requires an ordinary exit code0 after the driver END. `graphics-capture.json` records
+mode, arguments, private desktop, installed harness hash, diagnostic artifacts and report
+completion. First-chance report presence is not treated as fatal or used to kill a run;
+new reports require review. Existing batch S0/S1/S2 remain separate coverage.

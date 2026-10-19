@@ -81,6 +81,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet('S0', 'S1', 'S2')][string]$Scenario = 'S0',
+    [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
@@ -119,6 +120,7 @@ if ($DetachedArgs) {
 }
 
 if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
+$launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $PluginBuild) { $PluginBuild = Join-Path $repo 'runtime\selftest\bin\Release\net481' }
@@ -337,11 +339,13 @@ function Write-Verdict {
     if ($ctx.Recovery) { Add-RunnerLine 'NOTE' "finished by -Recover $(Get-Date -Format o) (the runner had stopped at phase '$($ctx.RecoveredFromPhase)'; window end $(if ($script:windowEndUtc) { $script:windowEndUtc.ToString('o') } else { 'from the exit listing' }))" }
     Add-RunnerLine $(if ($ctx.WindowHits -eq 0) { 'PASS' } else { 'FAIL' }) 'No game window on the user''s desktop' "checks every 250 ms over the job and its descendants plus MainWindowHandle: $($ctx.WindowHits) hit(s); windows on the private desktop: $(if ($ctx.PrivateWindows.Count) { ($ctx.PrivateWindows | Sort-Object -Unique) -join '; ' } else { 'none seen' })"
     Add-RunnerLine $(if (-not $ctx.Foreign) { 'PASS' } else { 'FAIL' }) 'No foreign Stronghold process during the run' $(if ($ctx.Foreign) { "PID $($ctx.Foreign) appeared; the run was stopped (the foreign process was never touched)" } else { 'none appeared' })
-    $normalEnd = $driverDone -and ($ctx.EndReason -like 'the game exited by itself*' -or $ctx.EndReason -like 'ended by the runner*')
+    $g0 = $ctx.Contains('GraphicsStartup') -and $ctx.GraphicsStartup
+    $exitCode = if ($ctx.Contains('GameExitCode')) { $ctx.GameExitCode } else { $null }
+    $normalEnd = Test-SelfTestNormalExit $g0 $driverDone $ctx.EndReason $exitCode
     # A memory kill floor (the runner's poll or the native watchdog) is an environment abort: the author's own programs
     # can trigger it, so it is not a harness or mod failure; the run is at most INCOMPLETE (Get-OverallVerdict).
     if ($ctx.MemoryFloor) { Add-RunnerLine 'NOTE' "environment abort: memory floor ($($ctx.MemoryFloor)): the game was killed to keep memory free for the author's programs, not a harness or mod failure; OVERALL is at most INCOMPLETE; run again when more memory is free (driver END line: $driverDone)" }
-    else { Add-RunnerLine $(if ($normalEnd) { 'PASS' } else { 'FAIL' }) 'The run ended normally' "$($ctx.EndReason); driver END line: $driverDone" }
+    else { Add-RunnerLine $(if ($normalEnd) { 'PASS' } else { 'FAIL' }) 'The run ended normally' "$($ctx.EndReason); driver END line: $driverDone; raw exit: $exitCode; graphics mode: $g0" }
     if ($ctx.Installed) {
         $still = Test-Path -LiteralPath $testPlugin
         Add-RunnerLine $(if (-not $still) { 'PASS' } else { 'FAIL' }) 'Test plugin moved to plugins_archive' $(if ($still) { "STILL INSTALLED at $testPlugin (inert without the run's flags and environment)" } else { "$($ctx.ArchivedTo)" })
@@ -382,6 +386,55 @@ function Write-Verdict {
         Add-RunnerLine $(if ($ex.Count -eq 0) { 'PASS' } else { 'FAIL' }) 'No exception with a Byzantine frame in unity.log' $(if ($ex.Count) { "$($ex.Count) block(s) (unity-exceptions.txt); first at line $($ex[0].Line): $(($ex[0].Text -split "`n")[0])" } else { 'scanned the whole player log of the run' })
     }
     elseif ($ctx.Launched) { Add-RunnerLine 'FAIL' 'No exception with a Byzantine frame in unity.log' 'unity.log missing (the game wrote no player log)' }
+    if ($ctx.Contains('GraphicsStartup') -and $ctx.GraphicsStartup -and $ctx.Launched) {
+        try {
+        $graphicsErrors = @()
+        foreach ($logPath in @($runLogOut, $unityLog)) {
+            if (Test-Path -LiteralPath $logPath) {
+                $graphicsErrors += @(Select-String -LiteralPath $logPath -Pattern '^\[(Error|Fatal)\s*:\s*UU-ImGUI API\]' | Select-Object -First 20 | ForEach-Object { $_.Line })
+            }
+        }
+        Add-RunnerLine $(if ($graphicsErrors.Count) { 'FAIL' } else { 'PASS' }) 'No UU graphics Error/Fatal during G0' "$($graphicsErrors.Count) captured line(s) after full process exit; no exception suppression"
+        $allUnityExceptions = if (Test-Path -LiteralPath $unityLog) { @(Find-UnityExceptions @(Get-Content -LiteralPath $unityLog) '.') } else { @() }
+        Add-RunnerLine $(if ($allUnityExceptions.Count) { 'FAIL' } else { 'PASS' }) 'No Unity exception block during G0' "$($allUnityExceptions.Count) block(s); all-source graphics startup review, separate from the existing Byzantine-only check"
+        $nativeFiles = @()
+        $ownedDumpRoot = Join-Path $runDir 'crashdumps'
+        if (Test-Path -LiteralPath $ownedDumpRoot) { $nativeFiles = @(Get-ChildItem -LiteralPath $ownedDumpRoot -File) }
+        $reportStates = @()
+        foreach ($report in @($nativeFiles | Where-Object { $_.Extension -in @('.log', '.txt') })) {
+            $text = if ($report.Length -le 8MB) { [IO.File]::ReadAllText($report.FullName) } else { '' }
+            # SE log/dump timestamps differ. Associate only the exact published basename, never by extension.
+            $published = @($text -split '\r?\n' | Where-Object { $_.StartsWith('Minidump: ', [StringComparison]::Ordinal) })
+            $dumpPath = $null
+            if ($published.Count -eq 1) {
+                $leaf = [IO.Path]::GetFileName($published[0].Substring('Minidump: '.Length).Trim().Trim('"'))
+                if ($leaf -match '^[A-Za-z0-9_.-]+\.dmp$') { $dumpPath = Join-Path $ownedDumpRoot $leaf }
+            }
+            $prefix = $null; $dumpLength = 0L
+            if ($dumpPath -and (Test-Path -LiteralPath $dumpPath)) {
+                $stream = [IO.File]::OpenRead($dumpPath)
+                try {
+                    $dumpLength = $stream.Length
+                    $prefix = [byte[]]::new([int][Math]::Min(65536L, $dumpLength))
+                    $read = 0
+                    while ($read -lt $prefix.Length) { $n = $stream.Read($prefix, $read, $prefix.Length - $read); if ($n -eq 0) { break }; $read += $n }
+                    if ($read -ne $prefix.Length) { $prefix = $null }
+                } finally { $stream.Dispose() }
+            }
+            $state = Get-NativeCrashCompletion $text $prefix $dumpLength
+            $reportStates += [ordered]@{ File = $report.Name; Bytes = $report.Length; CompleteText = $state.CompleteText; DumpState = $state.DumpState; TextReadCapped = $report.Length -gt 8MB }
+        }
+        Add-RunnerLine $(if ($nativeFiles.Count) { 'NOTE' } else { 'PASS' }) 'Native diagnostic artifacts recorded after G0' "$($nativeFiles.Count) owned artifact(s); handled first-chance reports do not imply fatality or end the run; completion states require review in graphics-capture.json"
+        Save-JsonAtomic (Join-Path $runDir 'graphics-capture.json') ([ordered]@{
+            Schema = 'byz-private-graphics-startup-capture/1'; Mode = $ctx.LaunchMode; Arguments = $ctx.LaunchArguments
+            PrivateDesktop = $ctx.PrivateDesktop; InstalledSelfTestSha256 = $ctx.InstalledPluginSha
+            InstalledDependencyHashes = 'before/hashes.txt'; DriverEvidence = 'result.jsonl'; GraphicsErrors = $graphicsErrors
+            UnityExceptionBlocks = $allUnityExceptions; NativeReportReviewRequired = $nativeFiles.Count -gt 0
+            NativeArtifacts = @($nativeFiles | ForEach-Object { [ordered]@{ Name = $_.Name; Bytes = $_.Length } }); NativeReports = $reportStates
+            PixelsVerified = $false; PresentCompletionVerified = $false
+        })
+        } catch { Add-RunnerLine 'FAIL' 'G0 post-run capture review' $_.Exception.Message }
+    }
     Add-RunnerLine $(if ($abiAfter.Ok) { 'PASS' } else { 'FAIL' }) 'AbiCheck --native after the run' "before: $(if ($ctx.AbiBefore) { $ctx.AbiBefore } else { 'n/a' }); after: $($abiAfter.Line)"
     $capHit = $ctx.Cap -gt 0 -and $ctx.Peak -ge ($ctx.Cap - 64MB)
     Add-RunnerLine 'NOTE' ("peak job memory {0:N2} GB (committed) of a {1:N1} GB cap; game peak working set {2:N2} GB (physical); job-wide peak working set {3:N2} GB (sum over the job's processes, polled every 250 ms){4}" -f ($ctx.Peak / $gib), ($ctx.Cap / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), $(if ($capHit) { ' - THE CAP WAS PROBABLY HIT (raise -JobMemoryCapGB only when the author is not using the PC)' } else { '' }))
@@ -405,13 +458,14 @@ function Write-Verdict {
 function New-Context([string]$run, [string]$runId) {
     return [ordered]@{
         Schema = 'byz-selftest-runner/1'; RunId = $runId; Run = $run; Scenario = $Scenario; StallMs = $StallMs; Session = $Session
+        GraphicsStartup = [bool]$GraphicsStartup; LaunchMode = $(if ($GraphicsStartup) { 'G0-private-desktop-graphics-startup' } else { 'batch' }); LaunchArguments = $null; PrivateDesktop = $null
         LockSession = "$Session ($runId)"; Token = $null; LockReleased = $false; LockReleaseDetail = ''
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
-        Installed = $false; Launched = $false; LaunchAtUtc = $null; ExitAtUtc = $null; GamePid = 0; EndReason = 'not launched'
+        Installed = $false; Launched = $false; LaunchAtUtc = $null; ExitAtUtc = $null; GamePid = 0; GameExitCode = $null; EndReason = 'not launched'
         WindowHits = 0; PrivateWindows = @(); Foreign = $null; ForeignAtRestore = $null; Peak = [UInt64]0; PeakWs = [UInt64]0; PeakJobWs = [UInt64]0; Cap = [UInt64]0
         MemoryFloor = $null; Inputs = @()
-        PluginSha = $null; AbiBefore = $null; ArchivedTo = $null; Recovery = $false; RecoveredFromPhase = $null
+        PluginSha = $null; InstalledPluginSha = $null; AbiBefore = $null; ArchivedTo = $null; Recovery = $false; RecoveredFromPhase = $null
         StepsDone = @(); StepFailures = @(); StepsSkipped = @(); RestoreActions = @(); Outside = @(); OutsideRels = @()
         CrashOwn = @(); CrashOther = @(); CrashRestored = @(); CrashFailed = @()
         HashDiff = @(); ListDiff = @(); HashCount = 0; ListCount = 0; Verified = $false; Runner = @()
@@ -596,7 +650,7 @@ $plan = @(
     "Install: create $testPlugin with ByzantineSelfTest.dll (sha256 $(if ($pluginSha) { $pluginSha } else { 'n/a' })) and info.json",
     $(if ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
-    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority): `"$exe`" -batchmode -nosound -silent-crashes -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
+    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "Watch every 250 ms: user-desktop windows of the job and its descendants, MainWindowHandle, foreign '$processName' process, available RAM < $RamKillFloorGB GB, commit headroom < $CommitKillFloorGB GB (a memory-floor kill is an environment abort: INCOMPLETE), timeout $TimeoutSeconds s; peak job memory, game and job-wide working sets; end the run 60 s after the driver's END line; await the exit on the process handle; exit listings",
     "Afterwards, each step on its own (a foreign Stronghold process stops the rest): keep the run's logs; move $testPlugin to $archive\ByzantineSelfTest.bak.<stamp>; crash dumps (run's own to the run folder, SE-trimmed ones put back); put back ONLY what changed during the game's lifetime, report anything else (left in place); verify plugins/** and config/** hashes (allowlist: $(if ($HashAllowlist.Count) { $HashAllowlist -join ', ' } else { 'none' })); release the lock (inner finally); AbiCheck --native again; load-order and unity.log checks; overall.txt",
@@ -710,6 +764,8 @@ try {
     Save-State 'installed'
     Copy-Item -LiteralPath $pluginDll -Destination $testPlugin
     Copy-Item -LiteralPath $pluginInfo -Destination $testPlugin
+    $ctx.InstalledPluginSha = Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.dll')
+    if ($ctx.InstalledPluginSha -cne $pluginSha) { throw 'Installed test plugin differs from the preflight-qualified DLL.' }
     Lock-Record "installed test-only plugin folder BepInEx\plugins\ByzantineSelfTest (ByzantineSelfTest.dll sha256 $pluginSha + info.json) for self-test run $runId; moved to plugins_archive after the run"
 
     # ---- right before the launch: before-copies, crash-dump links, user folder, launch listings
@@ -736,14 +792,17 @@ try {
     Say "Before-state: $($h0.Count) hashed files, $($l0.Count) listed files, $copied before-copies ($resynced re-copied), $($userTop.Count) user files, $($kept.Count) crash dumps kept ($(@($kept.Values | ForEach-Object { $_.How }) | Group-Object | ForEach-Object { "$($_.Count) $($_.Name)" }))"
 
     # ---- launch on a private desktop
-    $arguments = "-batchmode -nosound -silent-crashes -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
+    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
     $envOverrides = @{ SteamAppId = '3024040'; SteamGameId = '3024040'; BYZ_SELFTEST_RUN = $runId }
+    if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
+    $ctx.LaunchArguments = $arguments
     $launchAt = Get-Date
     $ctx.LaunchAtUtc = $launchAt.ToUniversalTime().ToString('o')
     $ctx.Launched = $true
     Save-State 'launching'
     $game = [HiddenDesktopProcess]::Start($exe, $arguments, $GamePath, $envOverrides, $cap, [UInt64]($RamKillFloorGB * 1GB), [UInt64]($CommitKillFloorGB * 1GB))
     $ctx.GamePid = $game.Pid
+    $ctx.PrivateDesktop = $game.DesktopName
     Save-State 'launched'
     Lock-Record "launched the game windowless for self-test run $runId (PID $($ctx.GamePid), private desktop $($game.DesktopName), job memory cap $([Math]::Round($cap / $gib, 1)) GB, memory kill floors $RamKillFloorGB GB RAM / $CommitKillFloorGB GB commit)"
     Say "Game PID $($ctx.GamePid) on private desktop $($game.DesktopName); arguments: $arguments"
@@ -757,7 +816,7 @@ try {
             $game.Kill(); $ctx.EndReason = 'killed: a window of the run appeared on the user''s desktop'; break
         }
         $main = Get-Process -Id $ctx.GamePid -ErrorAction SilentlyContinue
-        if ($main -and $main.MainWindowHandle -ne [IntPtr]::Zero) {
+        if (-not $GraphicsStartup -and $main -and $main.MainWindowHandle -ne [IntPtr]::Zero) {
             $ctx.WindowHits++
             Set-Content -LiteralPath (Join-Path $run 'windows.txt') -Value ("MAIN WINDOW ON THE USER'S DESKTOP at $(Get-Date -Format o): handle $($main.MainWindowHandle) '$($main.MainWindowTitle)'") -Encoding utf8
             $game.Kill(); $ctx.EndReason = 'killed: the game''s main window appeared on the user''s desktop'; break
@@ -804,6 +863,7 @@ try {
     $ctx.PrivateWindows = @($privateWindows.Keys)
     # The exit is awaited on the process handle (never a PID poll: a reused PID could hide the author's new game).
     if (-not $game.WaitForExit(15000)) { $game.Kill(); [void]$game.WaitForExit(15000) }
+    $ctx.GameExitCode = $game.ExitCode
     if ($ctx.EndReason -eq 'not launched') { $ctx.EndReason = "the game exited by itself (exit code $($game.ExitCode))" }
     $ctx.ExitAtUtc = (Get-Date).ToUniversalTime().ToString('o')
     Save-JsonAtomic (Join-Path $run 'game-exit.json') ([ordered]@{ at = $ctx.ExitAtUtc; game = (Get-GameListing); user = (Get-UserListing $userData) })

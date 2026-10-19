@@ -7,8 +7,8 @@
 //
 // GUARD (src/SelfTestGuard.cs):
 //   - no -byz-selftest flag: Awake returns at once; nothing is hooked, subscribed or logged;
-//   - the flag without -batchmode, or any invalid/unauthorized activation: one error line, Application.Quit();
-//   - otherwise the first line it logs is "[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION".
+//   - nonbatch is allowed only for explicit S0 graphics startup on the exact independently checked private desktop;
+//   - any unauthorized activation logs one error and quits; no flag remains completely inactive.
 //
 // ORDER: exactly ONE dependency, hard, on the Script Extender (000shcdese, the only plugin the harness
 //   cannot run without; it already sorts first). NO soft dependencies: BepInEx 5 orders plugins by a
@@ -43,7 +43,8 @@ namespace ByzantineSelfTest
             GuardDecision decision;
             try
             {
-                decision = SelfTestGuard.Decide(Environment.GetCommandLineArgs(), Application.isBatchMode, Environment.GetEnvironmentVariable, Directory.Exists);
+                decision = SelfTestGuard.Decide(Environment.GetCommandLineArgs(), Application.isBatchMode,
+                    Environment.GetEnvironmentVariable, Directory.Exists, PrivateDesktopIdentity.CurrentThreadDesktopName);
             }
             catch (Exception ex)
             {
@@ -61,7 +62,7 @@ namespace ByzantineSelfTest
 
             if (_armed) return;
             _armed = true;
-            Logger.LogWarning($"[ByzSelfTest] BATCHMODE SELF-TEST RUN {decision.RunId}; NOT AN AUTHOR SESSION");
+            Logger.LogWarning($"[ByzSelfTest] {(decision.GraphicsStartup ? "PRIVATE-DESKTOP GRAPHICS STARTUP" : "BATCHMODE")} SELF-TEST RUN {decision.RunId}; NOT AN AUTHOR SESSION");
             try
             {
                 SelfTestRun.Arm(decision, Logger, Info);

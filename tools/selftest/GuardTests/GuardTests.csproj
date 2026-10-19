@@ -17,6 +17,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="GraphicsGuardTests.cs" />
+    <Compile Include="GraphicsStartupTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\GraphicsStartupProgress.cs" Link="GraphicsStartupProgress.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\SelfTestGuard.cs" Link="SelfTestGuard.cs" />
     <Compile Include="S2AnalysisTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\S2Analysis.cs" Link="S2Analysis.cs" />

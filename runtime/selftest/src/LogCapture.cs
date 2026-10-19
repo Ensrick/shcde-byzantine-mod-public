@@ -83,6 +83,7 @@ namespace ByzantineSelfTest
 
         private readonly object _sync = new object();
         private readonly string _ownSource;
+        internal readonly GraphicsStartupProgress GraphicsStartup;
         private readonly HashSet<string> _companions = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<string, int[]> _counts = new Dictionary<string, int[]>(StringComparer.Ordinal);
         private readonly List<CapturedLine> _lines = new List<CapturedLine>(8192);
@@ -94,12 +95,16 @@ namespace ByzantineSelfTest
         private bool _capped;
         internal const int MaxLines = 200000;
 
-        private LogCapture(string ownSource) { _ownSource = ownSource; }
+        private LogCapture(string ownSource, bool graphicsStartup)
+        {
+            _ownSource = ownSource;
+            if (graphicsStartup) GraphicsStartup = new GraphicsStartupProgress(Clock.Elapsed.TotalSeconds);
+        }
 
-        internal static LogCapture Install(string ownSource)
+        internal static LogCapture Install(string ownSource, bool graphicsStartup = false)
         {
             if (Instance != null) return Instance;
-            Instance = new LogCapture(ownSource);
+            Instance = new LogCapture(ownSource, graphicsStartup);
             Logger.Listeners.Add(Instance);
             return Instance;
         }
@@ -126,6 +131,9 @@ namespace ByzantineSelfTest
             {
                 string source = eventArgs?.Source?.SourceName ?? "?";
                 string level = LevelName(eventArgs?.Level ?? LogLevel.None);
+                if (GraphicsStartup != null && source == "UU-ImGUI API")
+                    GraphicsStartup.ObserveLog(source, level, Convert.ToString(eventArgs.Data) ?? "",
+                        SelfTestDriver.FrameNumber, Clock.Elapsed.TotalSeconds);
                 lock (_sync)
                 {
                     if (!_counts.TryGetValue(source, out int[] c)) _counts[source] = c = new int[6];
@@ -237,6 +245,7 @@ namespace ByzantineSelfTest
         }
 
         internal long LastSeq { get { lock (_sync) return _seq; } }
+        internal bool MenuLinked { get { lock (_sync) return _menuLinked; } }
         internal bool Capped { get { lock (_sync) return _capped; } }
 
         internal void WriteCaptured(string path)

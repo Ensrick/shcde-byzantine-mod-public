@@ -388,5 +388,37 @@ $klist = Get-Content -LiteralPath $kcopied -Raw | ConvertFrom-Json
 T 'shipped known-issue list: schema byz-known-issues/1, every entry has row/source/level/contains' ($klist.schema -eq 'byz-known-issues/1' -and @($klist.issues).Count -gt 0 -and @($klist.issues | Where-Object { -not $_.row -or -not $_.source -or $_.level -notin @('Error', 'Fatal') -or -not $_.contains }).Count -eq 0) "$(@($klist.issues).Count) entries: $(@($klist.issues | ForEach-Object { $_.row }) -join ', ')"
 T 'known-issue list missing: copies nothing' ($null -eq (Copy-KnownIssues (Join-Path $WorkDir 'no-such-dir') $knRun))
 
+# Graphics-mode flags are the actual selector used by both the dry-run plan and the launch.
+T 'G0 requires successful ordinary exit after END' (Test-SelfTestNormalExit $true $true 'the game exited by itself (exit code 0)' 0)
+T 'G0 accepts actual native uint32 zero exit' (Test-SelfTestNormalExit $true $true 'the game exited by itself (exit code 0)' ([uint32]0))
+T 'G0 rejects actual native uint32 crash exit' (-not (Test-SelfTestNormalExit $true $true 'the game exited by itself' ([uint32]3221225477)))
+T 'G0 rejects crash after successful driver END' (-not (Test-SelfTestNormalExit $true $true 'the game exited by itself (exit code -1073741819)' -1073741819))
+T 'G0 rejects forced kill after driver END' (-not (Test-SelfTestNormalExit $true $true 'ended by the runner 60 s after END' 0))
+T 'G0 rejects missing raw exit evidence' (-not (Test-SelfTestNormalExit $true $true 'the game exited by itself' $null))
+T 'G0 rejects missing driver END' (-not (Test-SelfTestNormalExit $true $false 'the game exited by itself (exit code 0)' 0))
+T 'batch forced-END exit policy stays unchanged' (Test-SelfTestNormalExit $false $true 'ended by the runner 60 s after END' 125)
+foreach ($s in @('S0','S1','S2')) { T "batch $s flags unchanged" ((Get-SelfTestLaunchFlags $false $s) -ceq '-batchmode -nosound -silent-crashes') }
+T 'graphics flags force windowed before startup, omit batchmode and opt in explicitly' ((Get-SelfTestLaunchFlags $true 'S0') -ceq '-screen-fullscreen 0 -nosound -silent-crashes -byz-graphics-startup')
+foreach ($s in @('S1','S2')) {
+    $refused = $false; try { Get-SelfTestLaunchFlags $true $s | Out-Null } catch { $refused = $true }
+    T "graphics refuses editor $s" $refused
+}
+$footer = '==============================================================='
+T 'crash text completion requires standalone and final footer' ((Get-NativeCrashCompletion "Standalone report: one`n$footer" $null).CompleteText)
+T 'crash partial report is not complete' (-not (Get-NativeCrashCompletion 'Standalone report: one' $null).CompleteText)
+T 'crash delimiter alone is not complete' (-not (Get-NativeCrashCompletion $footer $null).CompleteText)
+$dump = [byte[]]::new(52)
+[BitConverter]::GetBytes([uint32]0x504d444d).CopyTo($dump,0)
+[BitConverter]::GetBytes([uint32]1).CopyTo($dump,8)
+[BitConverter]::GetBytes([uint32]32).CopyTo($dump,12)
+[BitConverter]::GetBytes([uint32]7).CopyTo($dump,32)
+[BitConverter]::GetBytes([uint32]8).CopyTo($dump,36)
+[BitConverter]::GetBytes([uint32]44).CopyTo($dump,40)
+T 'published dump requires minidump note plus nonzero valid SystemInfo entry' ((Get-NativeCrashCompletion 'Minidump: one' $dump 52).DumpState -ceq 'published-system-info-entry')
+T 'dump without publication note stays unknown' ((Get-NativeCrashCompletion '' $dump 52).DumpState -ceq 'unknown')
+[Array]::Clear($dump,32,12)
+T 'zero directory is not published dump evidence' ((Get-NativeCrashCompletion 'Minidump: one' $dump 52).DumpState -ceq 'no-valid-system-info-entry')
+T 'missing dump bytes stay explicitly unknown' ((Get-NativeCrashCompletion 'Minidump: one' $null 0).DumpState -ceq 'unknown')
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

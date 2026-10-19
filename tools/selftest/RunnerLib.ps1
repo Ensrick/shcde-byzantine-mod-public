@@ -530,3 +530,45 @@ function Read-SignatureFile([string]$Path) {
     foreach ($k in ($h.Keys | Sort-Object)) { $m[$k] = [string]$h[$k] }
     return $m
 }
+function Get-SelfTestLaunchFlags([bool]$GraphicsStartup, [string]$Scenario) {
+    if ($GraphicsStartup) {
+        if ($Scenario -ne 'S0') { throw 'Graphics startup is boot-only S0; editor scenarios are forbidden.' }
+        return '-screen-fullscreen 0 -nosound -silent-crashes -byz-graphics-startup'
+    }
+    return '-batchmode -nosound -silent-crashes'
+}
+
+function Test-SelfTestNormalExit([bool]$GraphicsStartup, [bool]$DriverDone, [string]$EndReason, $ExitCode) {
+    if ($GraphicsStartup) {
+        return $DriverDone -and $EndReason -like 'the game exited by itself*' -and
+            ($ExitCode -is [int] -or $ExitCode -is [uint32] -or $ExitCode -is [long]) -and $ExitCode -eq 0
+    }
+    return $DriverDone -and ($EndReason -like 'the game exited by itself*' -or $EndReason -like 'ended by the runner*')
+}
+
+# Pure structural evidence, not a claim that a report was fatal or that every dump stream is complete.
+# DumpPrefix is bounded header/directory bytes; DumpLength is the actual file length, never inferred.
+function Get-NativeCrashCompletion([string]$Text, [byte[]]$DumpPrefix, [long]$DumpLength = 0) {
+    $lines = @($Text -split '\r?\n')
+    $nonempty = @($lines | Where-Object { $_.Length -gt 0 })
+    $standalone = @($lines | Where-Object { $_.StartsWith('Standalone report: ', [StringComparison]::Ordinal) }).Count -gt 0
+    $minidump = @($lines | Where-Object { $_.StartsWith('Minidump: ', [StringComparison]::Ordinal) }).Count -gt 0
+    $complete = $standalone -and $nonempty.Count -gt 0 -and $nonempty[-1] -ceq '==============================================================='
+    $dumpState = 'unknown'
+    if ($minidump -and $null -ne $DumpPrefix -and $DumpPrefix.Length -ge 32 -and [BitConverter]::ToUInt32($DumpPrefix, 0) -eq 0x504d444d) {
+        $count = [BitConverter]::ToUInt32($DumpPrefix, 8)
+        $directory = [BitConverter]::ToUInt32($DumpPrefix, 12)
+        $end = [long]$directory + [long]$count * 12
+        if ($count -gt 0 -and $count -le 4096 -and $directory -ge 32 -and $end -le $DumpPrefix.Length -and $end -le $DumpLength) {
+            $dumpState = 'no-valid-system-info-entry'
+            for ($i = 0; $i -lt $count; $i++) {
+                $at = [int]($directory + $i * 12)
+                $kind = [BitConverter]::ToUInt32($DumpPrefix, $at)
+                $size = [BitConverter]::ToUInt32($DumpPrefix, $at + 4)
+                $rva = [BitConverter]::ToUInt32($DumpPrefix, $at + 8)
+                if ($kind -eq 7 -and $size -gt 0 -and $rva -ge 32 -and [long]$rva + $size -le $DumpLength) { $dumpState = 'published-system-info-entry'; break }
+            }
+        }
+    }
+    return [pscustomobject]@{ CompleteText = [bool]$complete; MinidumpNote = $minidump; DumpState = $dumpState }
+}

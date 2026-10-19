@@ -40,7 +40,7 @@ namespace ByzantineSelfTest
 {
     internal sealed class SelfTestRun
     {
-        private enum Stage { WaitLibrary, MainMenu, Census, EditorMap, WaitEditor, EditorTicks, Scenario, Done }
+        private enum Stage { WaitLibrary, MainMenu, Census, GraphicsStartup, EditorMap, WaitEditor, EditorTicks, Scenario, Done }
 
         internal static SelfTestRun Current;
 
@@ -65,6 +65,7 @@ namespace ByzantineSelfTest
         private long _readEndSeq = -1;   // listener sequence right after the census read LogOutput.log
         private ScenarioS1 _s1;
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
+        private bool _graphicsWitnessReported;
 
         private readonly float _hardDeadlineSeconds;   // -byz-deadline (runner: its timeout minus 90 s), default 400
 
@@ -78,6 +79,8 @@ namespace ByzantineSelfTest
         internal const string CheckAbiGuard = "ABI guard";
         internal const string CheckEditorMap = "Disposable editor map";
         internal const string CheckLateErrors = "Byzantine/companion sources logged no Error/Fatal line after the main menu";
+        internal const string CheckGraphicsWitness = "UU DX11 initialization witness";
+        internal const string CheckGraphicsProgress = "Present hook and Unity frame progress after graphics witness";
 
         private SelfTestRun(GuardDecision decision, ManualLogSource log, PluginInfo info)
         {
@@ -87,8 +90,8 @@ namespace ByzantineSelfTest
             string location = info?.Location ?? typeof(SelfTestRun).Assembly.Location;
             string version = typeof(SelfTestRun).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? SelfTestPlugin.Version;
             Ev = new Evidence(log, decision.RunDir, decision.RunId, decision.Scenario, version, Evidence.Sha256File(location));
-            Capture = LogCapture.Install(log.SourceName);
-            EngineLock = typeof(global::EngineInterface).GetField("threadLock", BindingFlags.Static | BindingFlags.NonPublic)?.GetValue(null);
+            Capture = LogCapture.Install(log.SourceName, decision.GraphicsStartup);
+            EngineLock = decision.GraphicsStartup ? null : typeof(global::EngineInterface).GetField("threadLock", BindingFlags.Static | BindingFlags.NonPublic)?.GetValue(null);
             _hardDeadlineSeconds = decision.DeadlineSeconds > 0 ? decision.DeadlineSeconds : SelfTestGuard.DefaultDeadlineSeconds;
             _hardDeadline = Time.realtimeSinceStartup + _hardDeadlineSeconds;
             _deadline = Time.realtimeSinceStartup + 300f;
@@ -106,17 +109,32 @@ namespace ByzantineSelfTest
         {
             Ev.Header($"RUN {Decision.RunId} scenario {Decision.Scenario}{(Decision.ScenarioDefaulted ? " (default)" : "")} armed {Evidence.Utc()} (batch mode {Application.isBatchMode}; deadline {_hardDeadlineSeconds:0} s)");
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
-            Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckEditorMap, CheckLateErrors);
+            Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckLateErrors);
+            if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
+            else Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
-            Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256, "utc", Evidence.Utc());
+            Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
+                "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : "batch", "graphics_flag", Decision.GraphicsStartup,
+                "batch_mode", Application.isBatchMode, "private_desktop", Decision.DesktopName, "utc", Evidence.Utc());
             Ev.Bz("registry", false, "topic", "writer", "writer", SelfTestPlugin.Guid, "fields", "none", "keys", "none", "hook", "none",
                 "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); no other unit field is written");
-            if (EngineLock == null) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
+            if (EngineLock == null && !Decision.GraphicsStartup) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
+            if (Decision.GraphicsStartup) Ev.Note("G0 boot only: no editor, input, intro bypass or simulation mutation. A UU initialization log is an entry witness; later Unity frames do not prove pixels or Present completion.");
             Ev.WriteResult(provisional: true);
 
+            if (Decision.GraphicsStartup)
+            {
+                Application.runInBackground = true; // owned process only; the private desktop is never activated
+                PresentCallbackProbe.Register();
+                Ev.Json("type", "graphics-observer", "uu_assembly", PresentCallbackProbe.AssemblyPath,
+                    "uu_sha256", PresentCallbackProbe.AssemblySha256, "always_renderer_enabled", true,
+                    "run_in_background", Application.runInBackground, "draws", false);
+            }
+
             // The intro video ending late switches the game to the front end (Handicap/Tweaker self-tests).
-            try { global::CrusaderDE.IntroSequence.forceSkipIntro = true; } catch (Exception ex) { Ev.Note("IntroSequence.forceSkipIntro not set: " + ex.Message); }
+            if (!Decision.GraphicsStartup)
+                try { global::CrusaderDE.IntroSequence.forceSkipIntro = true; } catch (Exception ex) { Ev.Note("IntroSequence.forceSkipIntro not set: " + ex.Message); }
 
             CrusaderLibrary.Instance.LibraryLoaded += _ => OnLibraryLoaded();
             Log.LogInfo("[ByzSelfTest] Armed: waiting for the Script Extender's LibraryLoaded.");
@@ -128,7 +146,7 @@ namespace ByzantineSelfTest
             if (_stage != Stage.WaitLibrary) return;
             try
             {
-                GameTimeManagerAPI.Instance.OnTick += OnSimTick;
+                if (!Decision.GraphicsStartup) GameTimeManagerAPI.Instance.OnTick += OnSimTick;
                 Ev.Pass(CheckLibrary, $"observed {(DateTime.UtcNow - _armedUtc).TotalSeconds:0.0} s after the harness armed; SE {SeVersion()}");
             }
             catch (Exception ex)
@@ -174,6 +192,7 @@ namespace ByzantineSelfTest
                 if (now > _hardDeadline) { Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
                 if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2.Tick(now)) Finish(); return; }
+                if (_stage == Stage.GraphicsStartup) { TickGraphicsStartup(); return; }
                 if (now < _next) return;
                 _next = now + 0.25f;
 
@@ -186,14 +205,15 @@ namespace ByzantineSelfTest
                     case Stage.MainMenu:
                         if (vm == null || !global::CrusaderDE.MainViewModel.viewModelLoaded || vm.HUDmain == null || vm.IngameUI == null ||
                             global::Director.instance == null || global::EditorDirector.instance == null || global::GameMap.instance == null) return;
-                        if (vm.Intro_Sequence != null) vm.Intro_Sequence.ForceStopVideo();
+                        if (Decision.GraphicsStartup && !GraphicsMenuReady()) return;
+                        if (!Decision.GraphicsStartup && vm.Intro_Sequence != null) vm.Intro_Sequence.ForceStopVideo();
                         Ev.Pass(CheckMainMenu, $"{(DateTime.UtcNow - _armedUtc).TotalSeconds:0.0} s after the harness armed (view model, HUD, Director, EditorDirector, GameMap present)");
                         Advance(Stage.Census, 60f);
                         return;
 
                     case Stage.Census:
                         Census();
-                        Advance(Stage.EditorMap, 30f);
+                        Advance(Decision.GraphicsStartup ? Stage.GraphicsStartup : Stage.EditorMap, 30f);
                         return;
 
                     case Stage.EditorMap:
@@ -243,6 +263,35 @@ namespace ByzantineSelfTest
         }
 
         // ------------------------------------------------------------------ S0 census
+        private bool GraphicsMenuReady()
+        {
+            var vm = global::CrusaderDE.MainViewModel.Instance;
+            return Capture.MenuLinked && vm != null && global::CrusaderDE.MainViewModel.viewModelLoaded &&
+                vm.HUDmain != null && vm.IngameUI != null && global::Director.instance != null &&
+                !vm.IsMapEditorMode && !global::Director.instance.SimRunning;
+        }
+
+        private void TickGraphicsStartup()
+        {
+            var progress = Capture.GraphicsStartup;
+            PresentCallbackProbe.Sample(progress);
+            var status = progress.Sample(GraphicsMenuReady(), SelfTestDriver.FrameNumber, LogCapture.Clock.Elapsed.TotalSeconds);
+            if (progress.MarkerSeen && !_graphicsWitnessReported)
+            {
+                _graphicsWitnessReported = true;
+                Ev.Pass(CheckGraphicsWitness, "observed exact passive [UU-ImGUI API] dx11 init ok log; this is not Present completion");
+            }
+            if (status == GraphicsStartupStatus.Waiting) return;
+            if (status == GraphicsStartupStatus.Passed)
+                Ev.Pass(CheckGraphicsProgress, $"main menu ready; {progress.FramesAfterMarker} Unity Updates and {progress.LaterPresentCallbacks} later same-thread Present-hook callbacks over {progress.PresentSeconds:0.000}s; no pixels/current-Present-completion claim");
+            else
+            {
+                if (!_graphicsWitnessReported) Ev.Fail(CheckGraphicsWitness, progress.FailureReason);
+                Ev.Fail(CheckGraphicsProgress, progress.FailureReason);
+            }
+            Finish();
+        }
+
 
         /// <summary>
         /// GitHub #60: each plugin loaded after this one, from its BepInEx "Loading [..]" line to the next one (its
@@ -442,7 +491,7 @@ namespace ByzantineSelfTest
                 Ev.Fail(CheckCrossErrors, $"{cross.Count} line(s), verbatim: " + string.Join(" || ", cross.Take(20)) + KnownSuffix(crossKnown));
             }
 
-            BatchScope(disk);
+            if (!Decision.GraphicsStartup) BatchScope(disk);
 
             _censusSeq = censusSeq;
 
@@ -606,10 +655,22 @@ namespace ByzantineSelfTest
         {
             if (_done) return;
             _done = true;
+            if (Decision.GraphicsStartup) PresentCallbackProbe.Stop();
             _stage = Stage.Done;
             try { _s2?.Abort("the run finished before S2 did"); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S2 early stop: " + ex.Message); }
             try
             {
+                if (Decision.GraphicsStartup)
+                {
+                    var graphics = Capture.GraphicsStartup;
+                    Ev.Json("type", "graphics-startup", "mode", "G0-private-desktop-graphics-startup", "private_desktop", Decision.DesktopName,
+                        "marker_seen", graphics.MarkerSeen, "marker_frame", graphics.MarkerFrame, "main_menu_seen", graphics.MainMenuSeen,
+                        "frames_after_marker", graphics.FramesAfterMarker, "seconds_after_marker", graphics.SecondsAfterMarker,
+                        "later_present_callbacks", graphics.LaterPresentCallbacks, "present_seconds", graphics.PresentSeconds,
+                        "present_thread", graphics.PresentThreadId, "swap_chain", graphics.SwapChain,
+                        "capture_status", graphics.Status.ToString(), "failure", graphics.FailureReason,
+                        "pixels_verified", false, "present_completion_verified", false);
+                }
                 // Long frames and simulation gaps outside the S1 placement windows (loading, menus, waits):
                 // bzstat.log and result.jsonl only (S1 logged its windowed ones when each window closed).
                 int outsideFrames = 0, outsideGaps = 0;

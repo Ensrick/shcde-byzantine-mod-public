@@ -175,7 +175,15 @@ public sealed class HiddenDesktopProcess : IDisposable
     void Launch(string app, string arguments, string directory, IDictionary environment, ulong jobMemoryLimitBytes,
         ulong physicalKillFloorBytes, ulong commitKillFloorBytes)
     {
-        DesktopName = "ByzSelfTest-" + Guid.NewGuid().ToString("N");
+        // The graphics guard independently checks the current thread's desktop against this exact
+        // child-only identity. Creating a desktop never switches the user's input desktop.
+        IDictionary childEnvironment = environment == null ? null : new Hashtable(environment);
+        bool graphics = childEnvironment != null && string.Equals(Convert.ToString(childEnvironment["BYZ_SELFTEST_GRAPHICS"]), "1", StringComparison.Ordinal);
+        string runId = graphics ? Convert.ToString(childEnvironment["BYZ_SELFTEST_RUN"]) : null;
+        if (graphics && !System.Text.RegularExpressions.Regex.IsMatch(runId ?? "", "\\A[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\z"))
+            throw new ArgumentException("A graphics startup desktop requires a valid BYZ_SELFTEST_RUN.");
+        DesktopName = "ByzSelfTest-" + (graphics ? runId + "-" : "") + Guid.NewGuid().ToString("N");
+        if (graphics) childEnvironment["BYZ_SELFTEST_DESKTOP"] = DesktopName;
         _desktop = CreateDesktop(DesktopName, IntPtr.Zero, IntPtr.Zero, 0, 0xF01FF, IntPtr.Zero);
         if (_desktop == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateDesktop");
         _job = CreateJobObject(IntPtr.Zero, null);
@@ -195,9 +203,9 @@ public sealed class HiddenDesktopProcess : IDisposable
 
         IntPtr block = IntPtr.Zero;
         uint flags = CreateSuspended | BelowNormalPriority | CreateNoWindow;
-        if (environment != null)
+        if (childEnvironment != null)
         {
-            block = EnvironmentBlock(environment);
+            block = EnvironmentBlock(childEnvironment);
             flags |= CreateUnicodeEnvironment;
         }
         try
