@@ -15,6 +15,19 @@ Original non-loop assets/material graphs/packed images/rest and all184 action
 key banks match. Two unpacked/generated image buffers remain unsupported.
 
 Initial17-phase probe and full289-phase check both pass without a fitted repair
-or relaxed threshold. Visual review of the full corrected native clips is still
-required; numeric output never confers author approval. Same-agent self-review,
-no independent review, export/install/runtime or live acceptance claim.
+or relaxed threshold. Same-agent review completed for all435 native frames in
+24 chronological banks, nine native carry closeups and four matched before/after
+stills. The front view shows a narrow head profile and the right side confirms
+the cutting edge points forward along the body. The opposite quarter and top
+views partly occlude the axe; their limits are recorded in VISUAL_REVIEW.json.
+Numeric output and self-inspection do not confer author approval.
+
+Sol self-audit,2026-10-19, against ENGINEERING_REVIEW.md and
+FAILED_CHANGE_REVIEW.md: R1 checkpoint and hashes preserved; body-frame baseline
+reproduces the carry complaint; narrow R2 mount/loop correction passes the same
+direction/contact checks while original motion/appearance remain equal. Complete
+three-view frame banks use the exact current candidate hash, with no stale-frame
+reuse. Verified145-frame30fps clips and compact banks retain review evidence
+after reproducible frame trees are removed. No deployment or independent review
+occurred. Author carry/climb verdict, shared fitting and export/install/runtime
+acceptance remain open. Source R1/R25 cloth and contact limitations are retained.
