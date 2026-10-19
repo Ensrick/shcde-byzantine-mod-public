@@ -117,3 +117,80 @@ memory, timeout and restoration guards. It must observe the normal graphics
 initialization witness, actual menu linkage and continued later frames. No new
 usable-startup, loading-time, memory-saving or fix claim is made at this stage.
 
+## 2026-10-19 agent normal-graphics startup verification
+
+State: **programmatic startup observed; incident OPEN; full QA FAIL**. The
+maintained G0 route now launches normal graphics on a private desktop without
+activating it or sending input. Its committed harness is
+9d5ec762b5c7cf93c5b645675ab59f690d528f96, DLL SHA-256
+d77f3c17a665f01a22dd27cdc9303b0f299e5e49938284ab05b0407ac3c5d0f7.
+It observes exact UU DX11 initialization, actual main-menu readiness, at least
+60 later same-thread/swapchain hook callbacks and continued Unity updates,
+then requires an ordinary zero exit. It does not establish visible pixels,
+native Present completion, audio, input or gameplay acceptance.
+
+The first on/off trials failed the diagnostic's menu deadline. Read-only
+inspection of the installed game showed that IsMapEditorMode defaults true
+in the frontend, so it was an invalid admission predicate. The corrected gate
+retains the original readiness checks, exact menu link and stopped simulation,
+while recording that field as diagnostic data. A separate launcher correction
+uses SW_SHOWNOACTIVATE only on the existing private desktop; the former SW_HIDE
+was an avoidable graphics-window confound. Actual-source tests passed
+366 guard cases and 126 runner cases; independent reviews preceded committed
+rebuilds. Both original failed trials remain preserved.
+
+Two subsequent runs exercised the normal graphics hook successfully:
+
+| Reporter | Run folder | Main-menu check | Later callbacks | Process exit |
+| --- | --- | --- | --- | --- |
+| Original enabled | g0-menu-reporter-on/run-20261019-165609 | PASS, 29.2 s after harness arming | PASS, 60 over 24.327 s | Ordinary exit 0 |
+| Disabled trial, repeat | g0-menu-reporter-off/run-20261019-170929 | PASS, 30.1 s after harness arming | PASS, 60 over 20.058 s | Ordinary exit 0 |
+
+Each recorded 80 Unity updates for the graphics progress check. Menu timings
+are relative to the harness's private arming clock, not process launch. These
+single runs are not a controlled loading-time or memory benchmark. Whole-run
+job commit peaks were approximately 8.10/8.23 GiB and game working-set peaks
+3.81/3.94 GiB respectively; these are not menu-only RAM measurements and show
+no established reporter or DDS saving. An earlier disabled trial
+(run-20261019-165921) reached the menu but hit the 4 GiB free-RAM watchdog
+before completing graphics progress. It is an environment abort, not a crash
+or accepted result.
+
+Both completed runs retain **OVERALL FAIL**. The driver has the existing
+Landscape animal-palette binary refusal; the runner also records the known
+Border Rider Preview contract refusal and managed CrossThreadRolloverUpdate
+NullReference findings. Seven captured exception blocks represent three
+underlying occurrences plus four harness quotations of the Border Rider
+failure. A passing startup subcheck does not accept those production failures
+or permit a ready-for-author-test handoff.
+
+All 29 restoration actions, 5012 plugin/config hashes, 5111 other-file
+listings, Saves checks, lock release and post-run native ABI checks passed.
+Native ABI remains 32 installed assemblies, zero errors and 14 existing
+warnings. No foreign process was closed and no window appeared on the
+author's desktop. The enabled run produced three completed first-chance
+report/dump pairs; the disabled run produced none. That suppression does not
+prove an underlying fault disappeared. The author's original incomplete dump
+and stall were not reproduced, and their cause remains unresolved.
+
+No causal mitigation benefit justified leaving reporting disabled.
+The reviewed exact-byte helper restored EnableNativeCrashHandler=true,
+configuration SHA-256
+bb4f98a7fcbe6932204790c312949bdd163167ad081f7d90a4364a79688aac37.
+Its before/after native ABI gates passed and the lock was released.
+All 108 captured installed DLLs remain the original e612/official SE 2.14.2
+cohort; no source-only performance correction or dependency update was installed.
+
+Evidence is under _work/startup-stall-20261019-1. The closed v2 ON receipt is
+g0-comparison-analysis-1/G0_V2_REPORTER_ON_CLOSED.json, the disabled watchdog
+receipt is G0_V2_OFF_ABORTED_COMPARISON.json in that analysis folder, and the
+latest successful disabled run is g0-menu-reporter-off/run-20261019-170929.
+Its sealed comparison is
+g0-comparison-analysis-1/G0_V2_OFF_REPEAT_CLOSED_COMPARISON.json,
+SHA-256 ba4861003a2acc2085895b9b6db24bd49d3089c345fabc2c9fb9470bdb53e024.
+The exact final restoration receipt is
+[config-v2-trial-restored/RECEIPT.json](../../../_work/startup-stall-20261019-1/config-v2-trial-restored/RECEIPT.json),
+SHA-256 62dcb05f2707bd14e104f6aad841a8ae9871c4bbe5f584dc66ced34e32d60ce6.
+PERF-01 stays OPEN. The agent owns further feasible diagnostics before any
+author test request; visual/feel acceptance remains with the author.
+

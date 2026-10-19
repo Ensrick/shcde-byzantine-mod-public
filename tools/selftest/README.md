@@ -3,8 +3,8 @@
 The author, 2026-10-12: "For things you can verify by running the game without having it pop up in my face while
 I'm doing other things, keep it silent and run it in the background." The rules for such runs are
 [CONVENTIONS.md](../../CONVENTIONS.md) section 10 (and section 9 for the BZSTAT evidence grammar). This folder is
-the harness that follows them: one windowless game launch with a test-only plugin, evidence for log-checkable
-facts, and everything the run changed in the game folder put back afterwards. Visual and feel verdicts stay with
+the harness that follows them: one silent game launch on an isolated private desktop with a test-only plugin,
+evidence for log-checkable facts, and everything the run changed in the game folder put back afterwards. Visual and feel verdicts stay with
 the author.
 
 Adapted from the proven CrusaderDEHandicap self-test (branch `hc/support`, commit 56c9488:
@@ -12,7 +12,7 @@ Adapted from the proven CrusaderDEHandicap self-test (branch `hc/support`, commi
 
 ## Required before author testing (2026-10-19)
 
-Run this maintained background verification against the exact installed runtime candidate before asking the author to test or declaring it ready. Exhaust available script/diagnostic checks, preserve failures, and record actual startup/menu progress, crash/error review and relevant loading/RAM evidence. A build/ABI/plugin-ready check alone is insufficient. An aborted or blocked run keeps the handoff pending. See [CONVENTIONS.md section 10](../../CONVENTIONS.md#10-silent-background-game-runs-author-2026-10-12) for the mandatory gate and safety conditions.
+Run this maintained background verification against the exact installed runtime candidate before asking the author to test or declaring it ready. Startup, loader, rendering and dependency changes require G0 (`-Scenario S0 -GraphicsStartup`) plus the relevant batch S0/S1/S2 diagnostics. Exhaust available script/diagnostic checks, preserve failures, and record actual frontend/render-hook progress, process exit, crash/error review and relevant loading/RAM evidence. A build/ABI/plugin-ready check alone is insufficient. An aborted or blocked run keeps the handoff pending. See [CONVENTIONS.md section 10](../../CONVENTIONS.md#10-silent-background-game-runs-author-2026-10-12) for the mandatory gate and safety conditions.
 
 Batch/nosound coverage does not establish interactive graphics, Present hooks, input or audio. Report those unexecuted paths explicitly; the author supplies visual/feel acceptance after programmatic verification.
 
@@ -21,12 +21,12 @@ Batch/nosound coverage does not establish interactive graphics, Present hooks, i
 - Never starts while a Stronghold process runs, never touches a process it did not start, and stops its own run at
   once if a foreign Stronghold process appears. If one appears after the game, the remaining restore steps stop
   (the author's session owns the logs and configs from then on) and the journal says what is left.
-- Never shows a window: the game runs with `-batchmode` on a private desktop that is never switched to; every
-  250 ms the runner looks for a visible window of any process of the run (the job and every descendant, because
-  the game starts a Chromium child and a hidden `Unity.BatchModeWindow`) on the user's desktop and kills the run
-  on sight. The runner refuses to start unless it is itself on the user's desktop (`WinSta0\Default`), because
-  that is the only desktop its window watch can see. No crash dialog either (the job sets
-  DIE_ON_UNHANDLED_EXCEPTION, `-silent-crashes`).
+- Keeps game windows on the isolated private desktop, which is never activated or switched to. Batch uses
+  `-batchmode` and `SW_HIDE`; G0 uses windowed graphics and `SW_SHOWNOACTIVATE` on that same private desktop. Every
+  250 ms the runner checks the user's desktop for visible windows owned by the run or its descendants and ends
+  its own job if one appears. The runner itself must be on `WinSta0\Default` so that watch is valid. The
+  generic MainWindowHandle refusal applies only to batch; G0 permits its private graphics window. Crash-dialog
+  suppression remains enabled (the job sets DIE_ON_UNHANDLED_EXCEPTION, `-silent-crashes`).
 - Never deletes anything: files the run created are moved into the run folder, files it changed are copied there
   and put back from their before-copies, the test plugin goes to
   `BepInEx\plugins_archive\ByzantineSelfTest.bak.<stamp>`. The Script Extender deletes the oldest crash dumps at
@@ -55,12 +55,14 @@ Plugin GUID `byzantine.selftest`, folder `ByzantineSelfTest`, never shipped. Its
 | Command line / environment | Decision |
 |---|---|
 | no `-byz-selftest` (any letter case) | **Inactive**: returns at once, hooks and logs nothing |
-| `-byz-selftest` without `-batchmode` | **RefuseAndQuit**: one error line, `Application.Quit()` |
-| batch mode, but run folder missing/relative, `-byz-run` missing/twice/invalid, `BYZ_SELFTEST_RUN` unset or different, bad `-byz-scenario` / `-byz-deadline` / `-byz-stall-ms` | **RefuseAndQuit** |
-| batch mode, existing run folder, `BYZ_SELFTEST_RUN` equals `-byz-run`, scenario S0/S1/S2 (default S0), deadline 60-3600 s (default 400), stall limit 20-5000 ms (default 100) | **Active**; first line `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
+| `-byz-selftest` without either batch mode or explicit `-byz-graphics-startup` | **RefuseAndQuit**: one error line, `Application.Quit()` |
+| either mode with a missing/relative run folder, invalid or duplicate run/timing/scenario flags, or missing/mismatched `BYZ_SELFTEST_RUN` | **RefuseAndQuit** |
+| graphics combined with batch, a duplicate graphics flag, S1/S2, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
+| valid batch activation, existing run folder, matching run environment, S0/S1/S2 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
+| valid nonbatch graphics activation, S0 only (default S0), all common checks, and `BYZ_SELFTEST_DESKTOP` exactly matching the actual current thread desktop `ByzSelfTest-<exact run id>-<32 lowercase hex>` | **Active**; marker `[ByzSelfTest] PRIVATE-DESKTOP GRAPHICS STARTUP SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 
 Only dependency: hard on `000shcdese` (it sorts first, so nothing moves; the harness loads after `byzantine.sdk`
-and before `ByzantineArmorerUI`). Proof: `GuardTests` (46 guard cases, plus 113 cases of S2's pure rules and verdict replays), BindingCheck (harness metadata).
+and before `ByzantineArmorerUI`). Proof: production-source `GuardTests` cover batch/G0 activation, refusal and graphics progress rules; BindingCheck covers harness metadata. Exact executed counts and remaining coverage belong in each run receipt.
 
 ## Verdict
 
@@ -76,7 +78,7 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
 
 ## Scenarios
 
-- **S0 boot census.** Waits for the Script Extender's LibraryLoaded and the main menu; one BZSTAT line per loaded
+- **S0 batch boot census (without `-GraphicsStartup`).** Waits for the Script Extender's LibraryLoaded and the main menu; one BZSTAT line per loaded
   BepInEx plugin (GUID, version, DLL path relative to the game, SHA-256 from disk); every Byzantine DLL's SHA-256
   in the result header; per-source Info/Warning/Error counts from `LogOutput.log` (complete since the launch) and
   from an `ILogListener`; FAIL checks for: a Byzantine plugin refused by BepInEx (`Chainloader.DependencyErrors`
@@ -408,8 +410,8 @@ ByzantineUnits 0.1.71 (sha256 178aedb3...), ByzantinePreview 0.1.12 (4f4908f8...
   a change is reported as a failed restore action.
 - Subfolders of the game's user folder (Vuplex.WebView and others) are not compared or restored, only its
   top-level files and the Saves listing.
-- No live run has been made yet (2026-10-12): every in-game behaviour above is designed against the installed
-  bytes but unobserved.
+- Execution status is per run: use its exact installed hashes, mode, receipts, FAIL/SKIP results and remaining
+  coverage. A G0 result grants no acceptance to another installed cohort or to unexecuted batch/gameplay paths.
 - **S2 limits.** Movement in the editor is proven by the author's own session, not yet in batch mode: the first S0 run
   (run-20261013-011246) died right after `createNewMap` with its 6.5 GB job memory cap hit, before any editor tick was
   counted; the probe decides per run. The order routes are the SE move APIs, not the mouse: whether the tribe route
@@ -445,7 +447,8 @@ The plugin independently checks the exact run-specific current desktop before ar
 G0 permits background execution in its own process and never skips the intro, opens the
 editor, draws UI or sends input.
 
-The raw result separates the exact UU DX11 initialization log, main-menu readiness,
+The raw result separates the exact UU DX11 initialization log, managed frontend readiness
+(menu link, required objects/load flags and stopped simulation; `IsMapEditorMode` is diagnostic only),
 continued Unity Updates and at least60 later same-thread/swapchain hook callbacks
 spanning at least2seconds. The callback is no-draw/atomic-only and becomes a retained
 no-op on shutdown to avoid racing UU's unsynchronized callback list. This proves repeated

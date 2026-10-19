@@ -200,7 +200,7 @@ incomplete.
 
 The author: "For things you can verify by running the game without having it pop up in my face while I'm doing
 other things, keep it silent and run it in the background." Agents may launch the game for verification only:
-windowless (private desktop and `-batchmode`, the pattern in CrusaderDEHandicap `scripts/HiddenDesktopProcess.cs`),
+confined to a private desktop that is never activated or switched to (G0 windowed graphics or the relevant batch diagnostics),
 never on the author's desktop, never while the author or another session has the game running, only while holding
 the install lock and a WORK_LOG claim, after preserving the current logs (section 9.11), with RAM and commit checks
 (the first run, R0 2026-10-13, needed more than 6.5 GB commit; tools/selftest/README.md has the floors), and with any self-test driver inert unless explicitly activated for that run. A
@@ -210,8 +210,8 @@ background run is evidence for log-checkable facts; visual and feel verdicts sta
 
 The author: "It should be in the documentation that you do a launch before I do one. You verify as much as you possibly can yourself before involving me."
 
-- Before asking the author to test a runtime build or calling it ready, run the maintained silent background launch against the exact installed candidate, after the source/build/ABI gates. Record its installation hashes, command/mode, startup/menu milestone, process lifecycle, logs and result. Inspect errors, native crash reports and timeouts; a plugin Awake/ready line or completed chainloader is insufficient.
-- Exercise every relevant behavior available through scripts and diagnostics before involving the author. Measure startup and RAM when those are in scope. A batch/nosound run covers only its actual paths; it does not prove interactive graphics/Present/input/audio behavior. Preserve and investigate failures or missing coverage rather than treating a partial run as acceptance.
+- Before asking the author to test a runtime build or calling it ready, run the maintained silent background verification against the exact installed candidate, after the source/build/ABI gates. Startup, loader, rendering and dependency changes require normal windowed graphics startup with G0 (`run_headless.ps1 -Scenario S0 -GraphicsStartup`) plus the relevant batch S0/S1/S2 diagnostics. Record installation hashes, command/mode, frontend and render-hook progress, process lifecycle, logs and result. Inspect errors, native reports and timeouts; a plugin Awake/ready line or completed chainloader is insufficient.
+- Exercise every relevant behavior available through scripts and diagnostics before involving the author. Measure startup and RAM when those are in scope. Batch scenarios cover only their executed paths. G0 verifies managed frontend readiness and fresh repeated render-hook callback progress in windowed, nosound mode; it does not prove pixels, native Present returns, fullscreen, input or audio. Preserve and investigate failures or missing coverage rather than treating a partial run as acceptance.
 - A failed or unexplained launch blocks a ready-for-author-test handoff. Fix or roll back the installed correction and repeat the relevant launch check; do not make the author perform the first basic launch verification. Visual appearance and feel still require the author's verdict after programmatic checks.
 - If an active user session, resource floor, lock or unsupported diagnostic path prevents verification, identify the exact blocker and unverified stage and keep the runtime handoff pending. Do not bypass the existing private-desktop, process-ownership, storage, memory, log-preservation or restoration guards, and do not substitute repeated requests for the author to test.
 
