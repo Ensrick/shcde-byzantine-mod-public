@@ -1,7 +1,7 @@
 {
   "schema": "c1_release_metadata_bindings/1",
   "state": "SOURCE_ARTIFACTS_ONLY_NOT_DEPLOYMENT_READY",
-  "purpose": "Four exact release metadata artifacts; Version-only projections of preserved installed JSON bytes, separately sourced from the qualified DLLs.",
+  "purpose": "Four exact C1 release metadata artifacts plus one separately qualified Landscape release artifact; Version-only projections of preserved installed JSON bytes, separately sourced from their qualified DLLs.",
   "origins": {
     "productionCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
     "executingToolCommit": "ef654532832d701efb1b41d78765a6fdaf38fb16",
@@ -202,6 +202,80 @@
         "sha256": "fb390629589f89464b0f3071afa06a0f81fda2d5091d0d59d31060fa2fb4cb54",
         "bytes": 1255238
       }
+    },
+    {
+      "provider": "LandscapeThemes",
+      "GUID": "LandscapeThemes",
+      "metadataArtifact": {
+        "source": "runtime/troop-dds-20261012/release/metadata/c1-default-off-20261019/info/LandscapeThemes.info.json",
+        "sha256": "96e43dc8bd16973f493c751c4639c5b7223a6567716a5aaa17466a6fdd14f04c",
+        "bytes": 345
+      },
+      "target": "BepInEx/plugins/LandscapeThemes/info.json",
+      "installedMetadataPreimage": {
+        "target": "BepInEx/plugins/LandscapeThemes/info.json",
+        "sha256": "40ac1e67684bacab2d4869340f6fa7d49384f63faf6d1fb7e4d9536bf3039945",
+        "bytes": 345
+      },
+      "versionChange": {
+        "before": "0.4.2.1",
+        "after": "0.4.2.2",
+        "rawSpan": {
+          "offset": 317,
+          "oldAscii": "0.4.2.1",
+          "newAscii": "0.4.2.2"
+        }
+      },
+      "preservedParsedValues": {
+        "Manifest": 1,
+        "ManifestExplicit": true,
+        "AssetMode": 0,
+        "AssetModeExplicit": false,
+        "NetworkMode": 0,
+        "NetworkModeExplicit": false
+      },
+      "allNonVersionRawBytesPreserved": true,
+      "exactInverseToInstalledRawBytes": true,
+      "qualifiedDLL": {
+        "target": "BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll",
+        "sha256": "f9dcf1dd2f3a310dc71bdb75604b04c4fbf3a35a463c5f3adf42eab261cb005f",
+        "bytes": 86016,
+        "productionCompilerCommit": "45d174766dae75a2de03a9d7aa1fc7200a24f653",
+        "installedPreimageSHA256": "0a954be0f417c9e438e571f26904268bb50af3797e158344088ab17fa3e07557",
+        "installedPreimageBytes": 80384
+      },
+      "actualBuiltImage": {
+        "source": "_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/landscape-startup-transaction-1/committed45-actual-3/BUILT_IMAGE.json",
+        "sha256": "c755a22a7d592e548f0ad3d5d650279a7fd6896bc5978a521207fa535e0b8d37",
+        "bytes": 2725
+      },
+      "sourceDeclaredPluginIdentity": {
+        "GUID": "LandscapeThemes",
+        "Name": "Landscape themes",
+        "Version": "0.4.2.2",
+        "source": {
+          "source": "_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/landscape-startup-transaction-1/committed45-export-1/runtime/legacy_compat/src/ThemePlugin.cs",
+          "sha256": "0daffbfe44f8e018d40db1d824fa56d9c0ee7f60a5457dca70b55db89e96e164",
+          "bytes": 4999
+        },
+        "sourceExport": {
+          "source": "_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/landscape-startup-transaction-1/committed45-export-1/SOURCE_EXPORT.json",
+          "sha256": "6f39ccf12985cd0178721d2c6880f303b631ba420a9fee88ebd2a3122de44094",
+          "bytes": 4203
+        }
+      },
+      "separateSourceQualification": {
+        "source": "_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/landscape-startup-transaction-1/committed45-checks-preparation-1/ACTUAL_COMMITTED_QUALIFICATION.json",
+        "sha256": "1517686e059c19f6af11b019095b363545ea4b280229bf772e58579649403720",
+        "bytes": 16155
+      },
+      "metadataArtifactOrigin": "Bind the containing commit of this separate fifth release metadata artifact externally. The original four C1 metadata artifacts retain their f831 source origin.",
+      "qualificationLimits": [
+        "The original C1 sourcePolicyAndQualification/origins apply to its original four metadata bindings; no C1 policy or native acceptance is transferred to Landscape.",
+        "Landscape source45 qualification retains its declared11 Framework-reference hashes first captured after production compile; no new full compiler closure is claimed.",
+        "Controlled startup100/observer11 and selected static32 do not establish live native initialization, rendering, multiplayer or author acceptance.",
+        "No fresh metadata registration/legacyhash/lobby or installation claim."
+      ]
     }
   ],
   "sourcePolicyAndQualification": {
