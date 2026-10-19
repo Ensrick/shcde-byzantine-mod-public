@@ -9,7 +9,13 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <UseAppHost>false</UseAppHost>
     <TieredCompilation>false</TieredCompilation>
+    <PitchContractChecks Condition="'$(PitchContractChecks)' == ''">false</PitchContractChecks>
+    <PitchProductionRoot Condition="'$(PitchProductionRoot)' == ''">$(MSBuildThisFileDirectory)..\..</PitchProductionRoot>
     <ByzantineSdkSourceRoot Condition="'$(ByzantineSdkSourceRoot)' == ''">$(MSBuildThisFileDirectory)..\..\sdk\src</ByzantineSdkSourceRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PitchContractChecks)' == 'true'">
+    <DefineConstants>$(DefineConstants);GARRISON_PITCH_CHECKS</DefineConstants>
+    <Nullable>annotations</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\src\GarrisonPlacementAction.cs" Link="Production\GarrisonPlacementAction.cs" />
@@ -21,6 +27,17 @@
     <Compile Include="Program.cs" />
     <Compile Include="HostBindings.cs" />
   </ItemGroup>
+  <ItemGroup Condition="'$(PitchContractChecks)' == 'true'">
+    <Compile Include="$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs" Link="Production\GarrisonRecruitment.cs" />
+    <Compile Include="$(PitchProductionRoot)\units\src\GarrisonEquipmentContract.cs" Link="Production\GarrisonEquipmentContract.cs" />
+    <Compile Include="$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs" Link="Production\GameRecruitmentAPI.cs" />
+    <Compile Include="$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs" Link="Production\NativeRecruitmentCosts.cs" />
+    <Compile Include="PitchContractChecks.cs" />
+    <Compile Include="PitchHostBindings.cs" />
+  </ItemGroup>
+  <Target Name="RequirePitchSource" BeforeTargets="PrepareForBuild" Condition="'$(PitchContractChecks)' == 'true'">
+    <Error Condition="!Exists('$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs') Or !Exists('$(PitchProductionRoot)\units\src\GarrisonEquipmentContract.cs') Or !Exists('$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs') Or !Exists('$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs')" Text="PitchContractChecks requires the maintained Garrison, Units and SDK source files. Override PitchProductionRoot or ByzantineSdkSourceRoot only when reviewing another source tree." />
+  </Target>
   <Target Name="RequireMapperSource" BeforeTargets="PrepareForBuild">
     <Error Condition="!Exists('$(ByzantineSdkSourceRoot)\Api\GameMapperAPI.cs')" Text="Set ByzantineSdkSourceRoot to the maintained SDK src directory containing Api/GameMapperAPI.cs." />
   </Target>

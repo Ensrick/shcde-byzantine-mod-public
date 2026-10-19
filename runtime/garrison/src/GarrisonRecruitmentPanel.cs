@@ -222,6 +222,7 @@ namespace StrongholdStaticPreview
                     case eGoods32.STORED_MACES: name = "mace"; break;
                     case eGoods32.STORED_LEATHER_ARMOUR: name = "leather armour"; break;
                     case eGoods32.STORED_METAL_ARMOUR: name = "heavy armour"; break;
+                    case eGoods32.STORED_PITCH_RAW: name = "pitch"; break;
                     case eGoods32.STORED_PITCH_REFINED: name = "pitch"; break;
                     case eGoods32._SE_REQUIRE_HORSE: name = "horse"; break;
                     default: name = good.ToString(); break;

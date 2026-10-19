@@ -17,7 +17,7 @@ namespace ByzantineUnits
                 case "byzantine:vanguard": expected[eGoods.STORED_SWORDS] = 1; break;
                 case "byzantine:cataphract": expected[eGoods.STORED_MACES] = 1; break;
                 case "byzantine:icon_bearer": expected[eGoods.STORED_SWORDS] = 1; break;
-                case "byzantine:fire_siphoner": expected[eGoods.STORED_PITCH_REFINED] = 1; break;
+                case "byzantine:fire_siphoner": expected[eGoods.STORED_PITCH_RAW] = 1; break;
                 case "byzantine:varangian": break;
                 default: return false;
             }

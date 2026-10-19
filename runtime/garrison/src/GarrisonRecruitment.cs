@@ -81,7 +81,7 @@ namespace StrongholdStaticPreview
             new Entry("byzantine:icon_bearer", "Icon Bearer", eChimps.CHIMP_TYPE_BEDOUIN_HEALER, 180,
                 eGoods32.STORED_SWORDS),
             new Entry("byzantine:fire_siphoner", "Fire Siphoner", eChimps.CHIMP_TYPE_ARAB_GRENADIER, 350,
-                eGoods32.STORED_PITCH_REFINED)
+                eGoods32.STORED_PITCH_RAW)
         };
 
         private readonly ManualLogSource log;
