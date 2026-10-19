@@ -12,7 +12,7 @@ below exists because breaking it has already cost the author a play session.
 | 3 | **Code we own lives in our repositories and our assemblies, committed.** No private builds of third-party binaries (the Script Extender fork lost the Garrison APIs; they now live in `runtime/sdk`). Never install bytes built from an uncommitted working tree. |
 | 4 | **Bind to the Script Extender by name, not by accident.** New code must not read unnamed reverse-engineered members (`N0000....` fields) or another plugin's private members by string without a test that guards the contract. |
 | 5 | **Announce environment changes.** Before changing anything other sessions also run on (Script Extender, BepInEx, shared plugins, configs), claim it in [WORK_LOG.md](WORK_LOG.md); afterwards, record what changed and the AbiCheck result there and in your report to the author. |
-| 6 | **The author tests in game; you never touch the desktop.** Since 2026-10-12 the author allows windowless background runs for log-checkable verification only, under [CONVENTIONS.md](CONVENTIONS.md) section 10; never a visible window. A build, a passing check or a "ready" log line is not acceptance; issues close only on the author's verdict ([FAILED_CHANGE_REVIEW.md](FAILED_CHANGE_REVIEW.md)). |
+| 6 | **Agents verify launch before the author tests; never touch the desktop.** A runtime handoff requires a silent background launch of the actual installed candidate and all feasible script/diagnostic verification under [CONVENTIONS.md](CONVENTIONS.md) section 10. A build, ABI check or plugin "ready" line is insufficient. Report a blocked launch as pending; visual/feel acceptance remains with the author ([FAILED_CHANGE_REVIEW.md](FAILED_CHANGE_REVIEW.md)). |
 | 7 | **Shared checkout.** Claim before editing, stage and commit by pathspec, never rewrite, revert or sweep another session's uncommitted or staged work ([CONVENTIONS.md](CONVENTIONS.md) section 1). |
 | 8 | **After any failure,** follow FAILED_CHANGE_REVIEW.md before the next correction: preserve the log and installed bytes first (the next launch overwrites `BepInEx/LogOutput.log`). |
 | 9 | **Stats and art are proven by the log, not by the build.** Every plugin that writes unit stats, movement, placement or per-unit art emits the BZSTAT evidence lines of [CONVENTIONS.md](CONVENTIONS.md) section 9 (writer registry, profile, first sight, readback, observed outcome, counters, no silent faults) and ships a log gate; "applies" without cited log lines is not done (author, 2026-10-12, after unit speed stayed wrong through 14 rounds: [P-12](docs/issues/unit-speed-20261012/REPORT.md)). |
@@ -56,8 +56,9 @@ Never describe a proposed tool, a numerical check, or limited past approval as p
 that a complete model or animation is correct.
 
 Other chats may be working in this checkout. Inspect current changes, keep edits
-scoped, and preserve unrelated work. Do not launch the game or control the desktop
-without the user's explicit request; Blender work is headless by default.
+scoped, and preserve unrelated work. Never control the desktop without the user's explicit authorization. Silent background
+launch verification before author testing is a standing requirement under CONVENTIONS.md
+section 10 (author, 2026-10-19); Blender work is headless by default.
 
 Downloads space (author, 2026-10-13): do not use the user's Downloads folder as
 the default render, frame, GIF, video or ZIP scratch directory. Keep temporary

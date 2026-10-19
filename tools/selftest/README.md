@@ -10,6 +10,12 @@ the author.
 Adapted from the proven CrusaderDEHandicap self-test (branch `hc/support`, commit 56c9488:
 `scripts/test_headless.ps1`, `scripts/HiddenDesktopProcess.cs`, `tests/CrusaderDEHandicap.SelfTest`).
 
+## Required before author testing (2026-10-19)
+
+Run this maintained background verification against the exact installed runtime candidate before asking the author to test or declaring it ready. Exhaust available script/diagnostic checks, preserve failures, and record actual startup/menu progress, crash/error review and relevant loading/RAM evidence. A build/ABI/plugin-ready check alone is insufficient. An aborted or blocked run keeps the handoff pending. See [CONVENTIONS.md section 10](../../CONVENTIONS.md#10-silent-background-game-runs-author-2026-10-12) for the mandatory gate and safety conditions.
+
+Batch/nosound coverage does not establish interactive graphics, Present hooks, input or audio. Report those unexecuted paths explicitly; the author supplies visual/feel acceptance after programmatic verification.
+
 ## What it never does
 
 - Never starts while a Stronghold process runs, never touches a process it did not start, and stops its own run at

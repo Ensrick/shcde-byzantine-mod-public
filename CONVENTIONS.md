@@ -83,8 +83,8 @@ compile, a loaded plugin or a rendered picture is never acceptance.
   CHANGELOG.md in the same commit. Reusing a version number for different bytes is a defect.
 - Every install leaves a rollback path (the previous files moved aside, never deleted) and a receipt
   that a later session can read to regenerate "what is installed now".
-- Never install while the game runs. Never launch the game or take the desktop; the author tests
-  in game and reports (AGENTS.md, 2026-10-03).
+- Never install while the game runs or take the desktop. Agents must verify a silent background
+  launch before author testing under section 10; the author owns visual and feel acceptance.
 
 ### 4a. The shared game install (added 2026-10-08, [incident](docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md))
 
@@ -205,6 +205,15 @@ never on the author's desktop, never while the author or another session has the
 the install lock and a WORK_LOG claim, after preserving the current logs (section 9.11), with RAM and commit checks
 (the first run, R0 2026-10-13, needed more than 6.5 GB commit; tools/selftest/README.md has the floors), and with any self-test driver inert unless explicitly activated for that run. A
 background run is evidence for log-checkable facts; visual and feel verdicts stay with the author.
+
+### Mandatory launch-before-handoff gate (author, 2026-10-19)
+
+The author: "It should be in the documentation that you do a launch before I do one. You verify as much as you possibly can yourself before involving me."
+
+- Before asking the author to test a runtime build or calling it ready, run the maintained silent background launch against the exact installed candidate, after the source/build/ABI gates. Record its installation hashes, command/mode, startup/menu milestone, process lifecycle, logs and result. Inspect errors, native crash reports and timeouts; a plugin Awake/ready line or completed chainloader is insufficient.
+- Exercise every relevant behavior available through scripts and diagnostics before involving the author. Measure startup and RAM when those are in scope. A batch/nosound run covers only its actual paths; it does not prove interactive graphics/Present/input/audio behavior. Preserve and investigate failures or missing coverage rather than treating a partial run as acceptance.
+- A failed or unexplained launch blocks a ready-for-author-test handoff. Fix or roll back the installed correction and repeat the relevant launch check; do not make the author perform the first basic launch verification. Visual appearance and feel still require the author's verdict after programmatic checks.
+- If an active user session, resource floor, lock or unsupported diagnostic path prevents verification, identify the exact blocker and unverified stage and keep the runtime handoff pending. Do not bypass the existing private-desktop, process-ownership, storage, memory, log-preservation or restoration guards, and do not substitute repeated requests for the author to test.
 
 ## Runtime incident evidence and test gates
 
