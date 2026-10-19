@@ -44,7 +44,7 @@ release tools also need explicit historical PNG control versus current DDS
 preimage roles, offline fixture inputs and a distinct SE3 candidate stack context.
 No existing receipt or historical compiler record was retargeted.
 
-Status: source integrated; combined qualification pending; not installed.
+Status: current default-off C1 offline qualification passed (see current section below); nondeployable, not installed; native/author/performance gates remain open.
 There is no measured startup, memory, FPS or action-latency improvement from this
 integration. The author is testing another game, so launches and live writes are
 held. SE 2.14.3 has not been approved for installation.
@@ -155,3 +155,54 @@ The scope validator now has an explicit fixed owner response path alongside its 
 The first bounded control passed47 unittest methods in0.018s, then the diagnostic's LF-to-CR assumption failed on an actual CRLF file; outer exit1 is preserved. The authorized actual-only continuation changed one CRLF to space+LF, verified identical parsed tokens and unchanged declared SHA/length/four maps, and observed the raw hash refusal. It recorded five original owner positives and21 negative cases durably, raw exit0,0.367s,35 stable pins and about46KiB output. It ran zero unittest methods. Source ed94523b/test fe22ecea were unchanged through both records; these are separate proofs, not a combined exit0.
 
 This source work grants no full compiler/scope or release admission. Exact historical before pins for25 unique imports were absent from the original cohort, so those records cannot be reformatted into full closure evidence. A new fully held cohort is separate work. All five original raw PG2 reports remain FAIL/798; no provider recompilation, native/game/install or loading/RAM/FPS acceptance follows from these Python controls.
+
+## Current C1 offline qualification, 2026-10-19
+
+The default-off C1 production source `f98b53eb` now has a closed offline
+qualification. Its five providers each compiled twice deterministically from
+the exact committed source under a fully held input closure (30 serial MSBuild
+phases). The actual compiler inputs omit both experimental SelectionBar files
+and its symbol; all twelve feature-family types are absent, and Units Start
+matches the installed baseline member. This isolates #64; it does not fix or
+approve selected-unit grouping. Tools/fixtures remain `ef654532`; the separately
+committed pathless recipe and aggregate source identity are `db6ac175`.
+
+The current unfiltered comparisons remain **FAIL/exit2**, with
+47/431/90/43/45 differences (656 total). Exact current source rationale and
+policy checks cover 1,069 typed leaves and 20 protected invariants. Earlier
+481/798 failures, excluded feature evidence and failed callers remain historical
+records; none was relabeled as parity PASS. Exact-five static ABI links all five
+with zero BROKEN/errors and three warnings. Selected-cohort ABI links32 with
+zero BROKEN/errors and fifteen warning objects equal to the prior selected32:
+five C1 candidates, two already-qualified staged Mounted/Landscape candidates,
+and twenty-five installed assemblies. This is static compatibility, not native
+coexistence or SE3 installation approval.
+
+One coherent eighteen-source cohort built the maintained Fixtures and Corpus
+hosts once each. Entry16 passed714 assertions: six expected historical refusals
+and ten current/candidate DDS GREEN runs. Corpus16 passed the123 Preview and34
+Units banks using identical accepted DDS art. These runs retain their managed
+stubs, metadata instrumentation and explicit candidate OwnerRoot-only relocation
+boundary. The two Csc captures identify168 references each; all168 per host are
+terminal-only pins, outside the inherited outer pre-held tool inventory. Actual
+fixture-source/Csc-source capture passed; **full fixture SDK/import/reference/
+runtime closure is unclaimed**. This does not diminish the separate fully held
+provider compiler closure or turn the fixture into a native/game test.
+
+The actual maintained `source_build_evidence(...allow_candidate=True)` then
+passed once, consuming the real compiler/scope/static/context and16+16 evidence.
+All668 inputs and263 final artifacts (85,906,699 bytes) close unchanged. Its
+dispatcher subsequently retained **FAIL/exit1** because an obsolete pre-QA
+postcondition required new scope issuance and lifecycle QA false. The correct
+leaf reported no new issuance and final lifecycle QA true. DATA-only recovery
+`9dfa04ee` authenticated that leaf/candidate, phase exit0, Job0, both typed raw
+closes1 and all input/artifact joins. It did not edit the dispatcher, invent the
+unpublished original INPUTS_AFTER file, or rerun any gate/build.
+
+The current candidate remains explicitly nondeployable. Installed e612/SE2.14.2
+is unchanged. Package metadata still needs final-cohort rebasing and admission;
+the old nine JSON proposals bind older DLLs. No source-build proof is permission
+to update SE or install the five alone. Native initialization/time/hooks, real
+rendering and author acceptance remain open, as do measured startup/RAM/FPS and
+action-latency improvements. The current portable evidence map is
+[CURRENT_OFFLINE_QUALIFICATION.json](CURRENT_OFFLINE_QUALIFICATION.json).

@@ -1,0 +1,309 @@
+{
+  "schema": "byzantine_owning_dds_current_offline_qualification/1",
+  "status": "ACTUAL_NONDEPLOYABLE_FINAL_MAINTAINED_CONSUMER_PASS",
+  "origins": {
+    "productionAndProviderCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
+    "executingToolsAndFixturesCommit": "ef654532832d701efb1b41d78765a6fdaf38fb16",
+    "aggregateRecipeBearingCommit": "db6ac17581428efac17ae38ae9690d2c8b7e4a20",
+    "recipeSource": "runtime/troop-dds-20261012/transform/owning-source-recipe.json",
+    "recipeSHA256": "56c528a151a7ae635063dce9484275f53753bcaf90ed0dee92d40ddd1f6a403c"
+  },
+  "providers": [
+    {
+      "provider": "ByzantineTeamHeraldry",
+      "target": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+      "assemblyVersion": "0.1.2.0",
+      "informationalVersion": "0.1.2",
+      "fileVersionFromActualHeldCscInput": "0.1.3.0",
+      "currentDDSPreimageSHA256": "d33c2e0d5fd26e11bb4d20be758aa6f4824b342fef714fd212a6180eba2d11aa",
+      "candidateSHA256": "792775081984d8262a6172c4d0f6d7ea3736f880918588aa4dd71cf25a76209a",
+      "candidateBytes": 66560
+    },
+    {
+      "provider": "ByzantinePreview",
+      "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "assemblyVersion": "0.1.15.0",
+      "informationalVersion": "0.1.15",
+      "fileVersionFromActualHeldCscInput": "0.1.15.0",
+      "currentDDSPreimageSHA256": "390233616e91c6125531ee60fbb16667805875e5e0790624b2665a52bf8c3928",
+      "candidateSHA256": "6d904c3e4c730ae14e7e2978c81d9f962b91c1982909fc470ec5d38fe85e0daa",
+      "candidateBytes": 349184
+    },
+    {
+      "provider": "ByzantineUnits",
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "assemblyVersion": "0.1.74.0",
+      "informationalVersion": "0.1.74",
+      "fileVersionFromActualHeldCscInput": "0.1.74.0",
+      "currentDDSPreimageSHA256": "ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7",
+      "candidateSHA256": "9a49091d9cd87de59951607d6dc7e0bb1cad28bae5ccd57813661fa9b216cb21",
+      "candidateBytes": 406016
+    },
+    {
+      "provider": "ByzantineIconBearerController",
+      "target": "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+      "assemblyVersion": "0.1.11.0",
+      "informationalVersion": "0.1.11",
+      "fileVersionFromActualHeldCscInput": "0.1.11.0",
+      "currentDDSPreimageSHA256": "070219208beac577e934f2a715a609f135b5130a6482553f660bc0823d854d05",
+      "candidateSHA256": "7a5fd1c1c1fc1b5c31e392b2ce2a705f3c268de895800fd23a5e894ea79131d3",
+      "candidateBytes": 91136
+    },
+    {
+      "provider": "ByzantineBorderRiderActions",
+      "target": "BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll",
+      "assemblyVersion": "0.1.4.0",
+      "informationalVersion": "0.1.4",
+      "fileVersionFromActualHeldCscInput": "0.1.4.0",
+      "currentDDSPreimageSHA256": "93b6dee9407cc620455a356cdd63db87b013f71722a46ac10046fbcb8ef88669",
+      "candidateSHA256": "a5da64f1c87bb5ca1eb70499ac7b33c5983e98459543611dc638290897253b63",
+      "candidateBytes": 76288
+    }
+  ],
+  "selectionFeature": {
+    "defaultEnabled": false,
+    "experimentalBuildFeature": "EnableExperimentalSelectionBar",
+    "actualCscFeatureSourcesAndSymbolAbsent": true,
+    "actualEmittedSelectionFamilyTypesAbsent": 12,
+    "UnitsStartWholeMemberEqualsInstalledBaseline": true,
+    "feature64Approved": false
+  },
+  "compiler": {
+    "providerProjects": 5,
+    "actualDeterministicCompilesPerProvider": 2,
+    "actualProviderCompiles": 10,
+    "serialMSBuildPhases": 30,
+    "closedElapsedSeconds": 243.27941209997516,
+    "completeActualImportsRestoreGeneratedInputsAndCscUnionHeld": true,
+    "rawInputHandleClosesRecorded": true,
+    "sourceOverlay": false,
+    "PreviewGeneratedPageIdentities": 324,
+    "newHeraldryDirectConsumers": [
+      "ByzantinePreview",
+      "ByzantineUnits",
+      "ByzantineIconBearerController"
+    ],
+    "BorderDirectHeraldryReference": false
+  },
+  "parityAndScope": {
+    "rawPG2Verdict": "FAIL",
+    "rawToolExit": 2,
+    "providerRawCounts": [
+      47,
+      431,
+      90,
+      43,
+      45
+    ],
+    "totalRawDifferences": 656,
+    "currentTypedLeaves": 1069,
+    "currentProtectedInvariants": 20,
+    "rawParityPassClaimed": false,
+    "historical481AndN4_798Preserved": true,
+    "finiteCurrentSourcePolicyAndMaintainedScopeConsumerPassed": true,
+    "blanketCompilerNoiseAllowlist": false
+  },
+  "staticABI": {
+    "exactFive": {
+      "targets": 5,
+      "broken": 0,
+      "errors": 0,
+      "warnings": 3
+    },
+    "selected32": {
+      "targets": 32,
+      "broken": 0,
+      "errors": 0,
+      "warnings": 15,
+      "warningObjectsEqualPriorSelected32": true,
+      "targetOrigins": {
+        "currentC1": 5,
+        "previouslyQualifiedStagedMountedAndLandscape": 2,
+        "installed": 25
+      }
+    },
+    "selectedSE": "2.14.3",
+    "installedWarningBaselineSE": "2.14.2",
+    "nativeExecutionProved": false
+  },
+  "controlledQA": {
+    "fixtureSourceCount": 18,
+    "hostProjectBuilds": 2,
+    "entryRuns": 16,
+    "entryAssertions": 714,
+    "historicalExpectedRefusals": 6,
+    "DDSGreenRuns": 10,
+    "corpusRuns": 16,
+    "corpusBanks": {
+      "ByzantinePreview": 123,
+      "ByzantineUnits": 34
+    },
+    "corpusArtIdenticalCurrentVersusCandidate": true,
+    "corpusArtInputCount": 828,
+    "allOuterInputBookendsStable": 4170,
+    "allOwnedJobsQuiescent": true,
+    "allFourRawJobProcessCloses": 1,
+    "hostCscCaptures": [
+      {
+        "kind": "entrypoints",
+        "committedSources": 5,
+        "generatedSources": 3,
+        "actualReferences": 168,
+        "referencesInOriginalOuterHeldDomain": 0,
+        "referencesTerminalPinnedOnly": 168
+      },
+      {
+        "kind": "corpus",
+        "committedSources": 7,
+        "generatedSources": 3,
+        "actualReferences": 168,
+        "referencesInOriginalOuterHeldDomain": 0,
+        "referencesTerminalPinnedOnly": 168
+      }
+    ],
+    "fullFixtureSDKImportReferenceRuntimeClosureClaimed": false,
+    "productionTimeCapabilityExecuted": false,
+    "declaredCLRStubAndRewrittenCopyBoundaries": true,
+    "ancillaryThreeProviderRealCorpusAccepted": false
+  },
+  "finalConsumer": {
+    "actualMaintainedSourceBuildEvidencePassed": true,
+    "actualInvocations": 1,
+    "closedInputPins": 668,
+    "finalArtifacts": 263,
+    "finalArtifactBytes": 85906699,
+    "originalDispatcherVerdict": "FAIL",
+    "originalDispatcherExit": 1,
+    "publisherFailure": "Obsolete pre-QA predicate required new scope issuance and lifecycle QA false after the final leaf passed.",
+    "dataOnlyPublicationRecoveryPassed": true,
+    "originalAfterFileFabricated": false,
+    "gateOrSDKReplayedForRecovery": false
+  },
+  "deployment": {
+    "deployable": false,
+    "installed": false,
+    "gameWrites": false,
+    "SE3InstallationApproved": false,
+    "gameLaunched": false,
+    "authorAccepted": false,
+    "measuredStartupMemoryFPSOrActionLatencyImprovement": false
+  },
+  "remaining": [
+    "Fresh complete selected dependency-bundle/package and metadata preimage/identity admission before any placement.",
+    "Official dependency currency and the existing coordinated dependent-bundle installation gates.",
+    "Current production initialization/native coexistence, real time capability, stock hooks/pool/lifetime/material/rendering and author tests.",
+    "Matched current startup/RAM/action-latency measurements after separate launch authorization."
+  ],
+  "evidence": {
+    "fullyHeldCompilerCohort": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/RESULT.json",
+      "sha256": "0de39f5c803ff8503942a94c2f5352f8523f5825fb81b9efaf6455b4c8806a9f",
+      "bytes": 126028
+    },
+    "independentCapturePeer": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/capture-peer-1/SUMMARY.json",
+      "sha256": "ef93554847f8dfdd1c266f432e6f956e999b77273ad6b03b5aed1e4d44e31128",
+      "bytes": 9229
+    },
+    "rawPG2Batch": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/pg2-preparation-1/ROOT_BATCH.json",
+      "sha256": "df559e440971da08bf3878c386f4b9212946cf9f129edd6fe82c2d2c157f170a",
+      "bytes": 4131
+    },
+    "currentSemanticReadback": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/semantic-readback-1/RECEIPT.json",
+      "sha256": "f96f1051f170e46a3a3b3434a766f9c259730b438310df75566a23626fe18e9c",
+      "bytes": 14825
+    },
+    "independentTypedDataReview": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/CURRENT_TYPED_DATA_INDEPENDENT_REVIEW.json",
+      "sha256": "db76331e21bbec2f932ed644c9125e7946dfd627a6f5d0a12a7b923c08d81f4e",
+      "bytes": 13042
+    },
+    "currentStaticPolicyDecision": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/ROOT_CURRENT_C1_POLICY_DECISION.json",
+      "sha256": "b2a8c98533f17c6a7116e5314c57cca23a5c393789619e3b9f2174093311695a",
+      "bytes": 24622
+    },
+    "genuineContext": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/committed-tool-ef654-1/context-1/subject/candidate-selection.json",
+      "sha256": "ea8ef47b850ff6df0b40e00974bca0267c904b316277389e98d33f9c22353f90",
+      "bytes": 656985
+    },
+    "contextClosedReadback": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/committed-tool-ef654-1/context-1/ACTUAL_CLOSED_READBACK.json",
+      "sha256": "f4867f4e3bf73c442cd8d3166231e1f18ab75d87d079c2c064c886e057e542d2",
+      "bytes": 4119
+    },
+    "exactFiveRawABI": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/abi-selected-1/abi-five.json",
+      "sha256": "0369819ac0413f77750f8cb302501571b6b5854085c6d101f0ec062a7c5962b4",
+      "bytes": 21734
+    },
+    "selected32RawABI": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/abi-whole32-1/abi-whole32.json",
+      "sha256": "41be2bb605d4b3c026ae224e2a9a4bfefd0bb2e7714f6ff198c311ea625ee1fb",
+      "bytes": 121952
+    },
+    "selected32ClosedReadback": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/abi-whole32-1/ACTUAL_CLOSED_READBACK.json",
+      "sha256": "9be289b09be1904e812b5e169660812cbbf19ffdbdda1ac6f862ae5989ed6329",
+      "bytes": 18056
+    },
+    "actualPreQACompilerConsumer": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/data-consumer-actual-4/RESULT.json",
+      "sha256": "9960be1a2520daf8c8814ff9333ce46b266abdbaa6bc7077dcb05524b31a775e",
+      "bytes": 2504
+    },
+    "immutableCompilerReceipt": {
+      "source": "_work/bc7-dds-20261012/source-compiler-builds-c1-final-1.json",
+      "sha256": "c7b09a95a256e445435d8eca5fb847905913e80f3ebb1adf122747f68af0d91b",
+      "bytes": 88461
+    },
+    "actualQAOuter": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-qa-execution-1/RESULT.json",
+      "sha256": "4c2d1021c9c51d241e5c6fd4fe8a2f62ad5f769bb0d775a723f702b7d1c0d7e6",
+      "bytes": 8767
+    },
+    "entry16": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-qa-1/entrypoints/receipt.json",
+      "sha256": "fbe8b6a71e905b6116a34ca5bed0b7c737bba28f33a9780336cd05c3c2178377",
+      "bytes": 40385
+    },
+    "corpus16": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-qa-1/corpus/receipt.json",
+      "sha256": "984100bb00927dfdcf052be1fefc3e93c1f4e5ff2c0d768605be734fdf8fd8aa",
+      "bytes": 458865
+    },
+    "finiteQAReadback": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-qa-readback-1/RESULT.json",
+      "sha256": "5960ba515dc0bb0c84a415799e012c152b11a388bd8e241b562f0ece949d4bb2",
+      "bytes": 305722
+    },
+    "actualFinalMaintainedConsumer": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-consumer-actual-1/RESULT.json",
+      "sha256": "ad311e5cc9e6a34e44458418e2bfc7135ffd64f34e41870d35c028b7312c33a4",
+      "bytes": 1489
+    },
+    "actualFinalCandidate": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-consumer-actual-1/candidate-release.json",
+      "sha256": "750c36c88e91f0927b5368f1724fa2dd51f2dafc22d1158976e0fa17663b114b",
+      "bytes": 104225
+    },
+    "originalFinalDispatcherFAIL": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-consumer-preparation-1/RESULT.json",
+      "sha256": "0e05a773827324caf21c6fb8ee82674bba96a23996a8a5ddf30e6894f267061b",
+      "bytes": 3554
+    },
+    "publicationRecovery": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-consumer-publication-recovery-1/RESULT.json",
+      "sha256": "9dfa04ee4a878f4245223553912f31b9e3247bfd57e1449bf8187c8057281b6a",
+      "bytes": 7690
+    },
+    "committedPortableRecipe": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/committed-recipe-db6-1/owning-source-recipe.json",
+      "sha256": "56c528a151a7ae635063dce9484275f53753bcaf90ed0dee92d40ddd1f6a403c",
+      "bytes": 58040
+    }
+  }
+}
