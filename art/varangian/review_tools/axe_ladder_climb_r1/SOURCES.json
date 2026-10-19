@@ -13,12 +13,19 @@
   },
   "motion_reference": "Reuse exact approved R25 four-limb climb, tracing Vanguard R94 and Quaternius provenance in original recipes. No new donor retarget or independent human-motion quality claim.",
   "operation": [
-    "Sword/scabbard hidden; existing axe rigidly belt mounted; new leather loop; original suspension retained."
+    "Sword/scabbard hidden; existing axe rigidly belt mounted; new leather loop; original suspension retained.",
+    "Restore20 left digit bases and212 visibility-mask vertices from the approved normal-hand source."
   ],
   "protected": [
-    "All65 bones,40 finger local poses, rest rig, outfit/materials, original connected R25 cloak replay, back shield, ladder and root ascent."
+    "Original rest rig,45 unchanged R25 bones including both wrists/arms,20 original right finger bases; current20 normal left finger bases; outfit/materials, original connected R25 cloak replay, back shield, ladder and root ascent."
   ],
   "media_root": "C:/CodexArtReviews/byzantine-varangian-axe-climb-r1",
   "editable_root": "_work/varangian/axe_ladder_climb_r1",
-  "storage": "Retention and0.7GiB Check passed, C:297GiB free; originals/frozen recipes separate from disposable24h media."
+  "storage": "Retention and0.7GiB Check passed, C:297GiB free; originals/frozen recipes separate from disposable24h media.",
+  "normal_hand_source": {
+    "scene": "art/varangian/review/axe_combat_idle_r1/candidate_a.blend",
+    "sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+    "approval": "art/varangian/review_tools/axe_combat_idle_r1/AUTHOR_APPROVAL_2026-10-13.json"
+  },
+  "belt_fit": "Original carrier-local outward75mm, bounded80mm; refined using all observed failed half-frame neighborhoods. No body/cloak modification."
 }

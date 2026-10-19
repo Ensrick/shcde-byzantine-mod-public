@@ -28,3 +28,35 @@ workspace. Obsolete generated frames will be reduced to current deliverables
 plus compact contact evidence after final packaging. This is same-agent
 review; geometry checks do not establish clinical anatomy, continuous contact,
 complete garment fit or in-game acceptance.
+
+## Saved complete candidate checks
+
+The first full289-sample check exposed22 brief torso/axe contacts at28..33 and
+100..105 despite sparse probes passing. Full failed native scene, reports, logs
+and helpers are retained in failures/half_frame_neck. Refined fitting includes
+every failed time, selects75mm within the original80mm bound and reproduces
+70mm RED. A five-pose/26-mesh old/bulk coordinate regression preserves triangle
+membership and actual overlap counts, maximum coordinate discrepancy0.338um.
+
+The current-hand audit found equal original3315 arm coordinates and deform
+weights, but212 visibility-mask differences and obsolete20 left digit curls.
+Those are restored from approved axe guard A. Both climbing wrists and all arm
+trajectories stay unchanged. Actual1018 hand-local skin vertices match the normal
+reference at five reopened equipped poses within0.545um. No arbitrary wrist solve.
+
+Action-checker incident: initial reports compared generator objects returned by
+the shared action_curves helper, so their false action result did not establish
+corruption. That earlier causal inference is withdrawn; exact failure reports
+and helpers remain. Native same-action generator inequality is reproduced;
+eager immutable curve payloads compare equal. Corrected saved comparison
+confirms all183 original actions, plus the separate normal-finger climb action.
+The source action is explicitly retained before copying, avoiding zero-user loss.
+No motion/mesh fitting threshold was weakened.
+
+Rendered endpoint diagnostic: an added2mm shell-velocity assertion failed on
+the mantle at2.641mm/frame. Its source R25 shell is identical; the original
+strict2mm velocity criterion measured native base points. Both source and new
+base criteria are remeasured unchanged; shell position remains under0.165mm.
+The extra shell-velocity diagnostic stays explicitly false/inherited in metrics,
+with exact source comparison and complete native appearance review required.
+No threshold or source garment was changed to conceal this diagnostic.

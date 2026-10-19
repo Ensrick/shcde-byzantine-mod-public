@@ -2,7 +2,7 @@
 import json,math
 from PIL import Image,ImageDraw
 from common import *
-x=json.loads((S/'manifest.json').read_text());r=json.loads((S/'render_receipt.json').read_text())
+x=json.loads((S/'manifest.json').read_text());r=json.loads((S/'selected_render_receipt.json').read_text())
 assert x['candidate_sha256']==r['candidate_sha256']==sha(x['candidate'])
 records={};banks=[]
 for view,files in r['files'].items():
@@ -10,7 +10,7 @@ for view,files in r['files'].items():
     inputs=M/'rgb'/view;inputs.mkdir(parents=True,exist_ok=True)
     native=[];out={}
     for f in range(145):
-        p=M/'frames'/view/f'{f:03}.png';assert sha(p)==files[p.name]
+        p=M/'frames'/r['folders'][view]/f'{f:03}.png';assert sha(p)==files[p.name]
         im=Image.open(p).convert('RGBA');assert im.size==(320,320)
         bg=Image.new('RGBA',im.size,(183,190,196,255));bg.alpha_composite(im);rgb=bg.convert('RGB')
         q=inputs/p.name;assert not q.exists();rgb.save(q);out[q.name]=sha(q);native.append(rgb)
