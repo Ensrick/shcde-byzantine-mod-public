@@ -16,6 +16,11 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
+
+TX_SPEC = importlib.util.spec_from_file_location("dds_portable_recipe_test_subject", Path(__file__).with_name("transaction.py"))
+TX = importlib.util.module_from_spec(TX_SPEC)
+TX_SPEC.loader.exec_module(TX)
 
 
 SOURCE = Path(__file__).with_name("validate_owning_source_scope.py")
@@ -652,6 +657,263 @@ class FixedCurrentOwnerGlobalsTests(unittest.TestCase):
                       if value.startswith('-p:DdsPreviewPageIndexDataSource=') else value for value in state['properties']]
         self.response(state, properties)
         self.assertIn('-p:SourceRevisionId=' + SCOPE.SIX_D_SOURCE_COMMIT, self.invoke(state))
+
+
+class PortableRecipeBindingTests(unittest.TestCase):
+    """Actual binders, synthetic paths and in-memory document transport only."""
+    def policy(self):
+        refs = [{'source': 'proof/evidence' + str(i) + '.json', 'sha256': sha, 'bytes': size}
+                for i, (sha, size) in enumerate(sorted(SCOPE.SIX_D_SOURCE_EVIDENCE))]
+        return {'bindingProfile': 'portable-candidate-6d/1', 'sourceAuthorityProfile': 'candidate-6d/1',
+                'sourceCommit': SCOPE.SIX_D_SOURCE_COMMIT, 'sourceEvidence': refs}
+
+    def recipe(self):
+        return {'schema': 'troop_dds_source_build_recipe/2', 'scopeAdmission': self.policy(),
+                'sourceFiles': {'runtime/example.cs': 'a' * 64}, 'binarySources': [],
+                'abiReportOutputRole': 'actual-json-option',
+                'abiToolchain': {name: str(i + 1) * 64 for i, name in enumerate(
+                    ('dotnet.exe','abicheck.dll','mono.cecil.dll','abicheck.deps.json','abicheck.runtimeconfig.json'))}}
+
+    def tool_state(self, root=r'X:\relocated'):
+        recipe = self.recipe();argv = [ntpath.join(root, 'host', 'dotnet.exe'), ntpath.join(root, 'tool', 'AbiCheck.dll')]
+        key = lambda value: ntpath.normcase(ntpath.normpath(value))
+        paths = [key(argv[0]), key(argv[1])] + [key(ntpath.join(ntpath.dirname(argv[1]), name))
+                for name in ('mono.cecil.dll','abicheck.deps.json','abicheck.runtimeconfig.json')]
+        before = {path: value for path, value in zip(paths, recipe['abiToolchain'].values())}
+        return recipe, argv, before, key
+
+    def test_v2_explicit_opt_in_and_source_union(self):
+        r = self.recipe();self.assertEqual(TX.source_build_recipe_profile(r), 'portable-candidate-6d')
+        self.assertIn('runtime/example.cs', TX.loader_source_paths('owning-source', r))
+
+    def test_unknown_non6d_or_missing_profile_refuse(self):
+        changes = [lambda r:r.update(schema='troop_dds_source_build_recipe/3'),
+                   lambda r:r['scopeAdmission'].update(sourceCommit='0' * 40),
+                   lambda r:r['scopeAdmission'].update(sourceAuthorityProfile='candidate-other/1'),
+                   lambda r:r['scopeAdmission'].pop('bindingProfile'),
+                   lambda r:r.update(scopeAdmission=[])]
+        for mutate in changes:
+            r = self.recipe();mutate(r)
+            with self.subTest(recipe=r), self.assertRaises(RuntimeError): TX.source_build_recipe_profile(r)
+
+    def test_legacy_recipe_stays_legacy(self):
+        self.assertEqual(TX.source_build_recipe_profile({'schema':'troop_dds_source_build_recipe/1'}), 'legacy')
+
+    def test_same_tools_at_two_declared_locations(self):
+        for root in (r'X:\relocated', r'Y:\independent'):
+            r, argv, before, key = self.tool_state(root)
+            self.assertEqual(TX.source_portable_abi_tools(r, argv, before, key), before)
+
+    def test_missing_unknown_and_case_duplicate_tool_roles_refuse(self):
+        for role in ('missing','unknown','duplicate-case'):
+            r, argv, before, key = self.tool_state()
+            if role == 'missing': r['abiToolchain'].pop('mono.cecil.dll')
+            elif role == 'unknown': r['abiToolchain']['other.dll'] = 'f' * 64
+            else: r['abiToolchain']['Mono.Cecil.dll'] = r['abiToolchain']['mono.cecil.dll']
+            with self.subTest(role=role), self.assertRaises(RuntimeError): TX.source_portable_abi_tools(r, argv, before, key)
+
+    def test_host_checker_wrong_name_and_missing_companion_refuse(self):
+        for index in (0,1,2):
+            r, argv, before, key = self.tool_state()
+            if index < 2: argv[index] += '.other'
+            else: before.pop(next(p for p in before if p.endswith('mono.cecil.dll')))
+            with self.subTest(index=index), self.assertRaises(RuntimeError): TX.source_portable_abi_tools(r, argv, before, key)
+
+    def test_wrong_tool_hash_and_other_directory_companion_refuse(self):
+        for mode in ('hash','directory'):
+            r, argv, before, key = self.tool_state();path = next(p for p in before if p.endswith('mono.cecil.dll'))
+            if mode == 'hash': before[path] = 'f' * 64
+            else: before[key(r'Z:\elsewhere\mono.cecil.dll')] = before.pop(path)
+            with self.subTest(mode=mode), self.assertRaises(RuntimeError): TX.source_portable_abi_tools(r, argv, before, key)
+
+    def test_portable_runtime_identity_and_legacy_path_equality(self):
+        actual = {'path':r'X:\runtime\python.exe','sha256':'a' * 64,'bytes':123}
+        stable = {k:actual[k] for k in ('sha256','bytes')}
+        self.assertTrue(SCOPE.physical_runtime_identity(actual, stable, True))
+        self.assertTrue(SCOPE.physical_runtime_identity(actual, actual, False))
+        changed = dict(actual, path=r'Y:\runtime\python.exe')
+        self.assertTrue(SCOPE.physical_runtime_identity(changed, stable, True))
+        self.assertFalse(SCOPE.physical_runtime_identity(changed, actual, False))
+        self.assertFalse(SCOPE.physical_runtime_identity(dict(actual, bytes=124), stable, True))
+        self.assertFalse(SCOPE.physical_runtime_identity(dict(actual, sha256='b' * 64), stable, True))
+
+    def test_portable_policy_unknown_or_non6d_refuses(self):
+        self.assertFalse(SCOPE.portable_binding_policy({'sourceCommit':'f9a0bdc771322e0becaef72d96f11781757ece08'}))
+        for key, value in [('bindingProfile','portable-other/1'),('sourceCommit','0' * 40)]:
+            p = self.policy();p[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): SCOPE.portable_binding_policy(p)
+
+    def command_state(self):
+        base = FixedCurrentOwnerGlobalsTests();state = base.fixture()
+        def put(name, value):
+            raw = json.dumps(value, sort_keys=True).encode();ref = {'source':'proof/' + name + '.json',
+                'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+            state['documents'][ref['source']] = (ref, value);return ref
+        capture = state['documents'][state['closure']['capture']['source']][1]
+        capture['rawClosedEvidence'] = {'canonicalInputs':put('canonical-portable',state['canonical']),
+            'captureResult':put('actual-portable',state['actual'])}
+        state['closure']['capture'] = put('capture-portable',capture)
+        state['row']['compilerClosure'] = put('closure-portable',state['closure'])
+        def document(ref):
+            saved,value = state['documents'][ref['source']];self.assertEqual(ref,saved);return value
+        refs = [r'X:\selected-game\Stronghold Crusader Definitive Edition_Data\Managed',
+                r'X:\selected-game\BepInEx\core',r'X:\selected-game\BepInEx\plugins\000shcdese',
+                r'X:\closed6d\outputs\heraldry\obj\Release']
+        host = {'path':r'X:\tools\dotnet.exe','sha256':'a' * 64,'bytes':123}
+        policy = self.policy();policy['compareCommand'] = {'host':{k:host[k] for k in ('sha256','bytes')},
+            'referenceRoles':['compiler-managed','compiler-bepinex-core','compiler-se','candidate-heraldry'],'keepNops':False}
+        producer = {'argv':[host['path']], 'toolPath':r'X:\tool\ParityGate.dll'}
+        raw = {'options':{'refs':refs,'keepNops':False}}
+        actual = {'pinsBefore':{host['path']:{k:host[k] for k in ('sha256','bytes')}}}
+        return state,policy,producer,raw,actual,document
+
+    def invoke_command(self, bundle):
+        state,policy,producer,raw,actual,document = bundle
+        return SCOPE.compare_command_binding(state['row'],state['wanted'],policy,producer,raw,actual,document)
+
+    def test_four_refs_derive_from_validated_actual_response(self):
+        b = self.command_state();self.assertEqual(self.invoke_command(b)[2],b[3]['options']['refs'])
+
+    def test_unknown_missing_duplicate_or_reordered_reference_roles_refuse(self):
+        for mode in ('unknown','missing','duplicate','order'):
+            b = self.command_state();roles = b[1]['compareCommand']['referenceRoles']
+            if mode == 'unknown': roles[0] = 'chosen-path'
+            elif mode == 'missing': roles.pop()
+            elif mode == 'duplicate': roles[1] = roles[0]
+            else: roles.reverse()
+            with self.subTest(mode=mode), self.assertRaises(ValueError): self.invoke_command(b)
+
+    def test_changed_actual_refs_or_host_hash_refuse(self):
+        for mode in ('refs','host'):
+            b = self.command_state()
+            if mode == 'refs': b[3]['options']['refs'][0] = r'Z:\unbound'
+            else: b[4]['pinsBefore'][b[2]['argv'][0]]['sha256'] = 'f' * 64
+            with self.subTest(mode=mode), self.assertRaises(ValueError): self.invoke_command(b)
+
+    def test_legacy_command_keeps_exact_paths(self):
+        b = list(self.command_state());command = b[1]['compareCommand'];b[1].pop('bindingProfile')
+        command['host']['path'] = b[2]['argv'][0];command['toolPath'] = b[2]['toolPath']
+        command['refs'] = b[3]['options']['refs'];command.pop('referenceRoles')
+        self.assertEqual(self.invoke_command(b)[2],command['refs'])
+        command['host']['path'] = r'Y:\other\dotnet.exe'
+        with self.assertRaises(KeyError): self.invoke_command(b)
+
+
+    def scope_model(self, module, keep_nops=False):
+        """Tiny full caller; transport/compiler/history/tool issuance are models.
+
+        All real raw/source-pack/inventory/review/command/caller predicates run.
+        Empty identical inventories avoid pretending the model reviews a real DLL.
+        """
+        documents = {}
+        def put(name, value):
+            raw = json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+            ref = {'source':'scope-model/' + name + '.json','sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+            documents[ref['source']] = (ref,value);return ref
+        source = 'runtime/source.cs';data = b'class ConstructedScope {}';sha = hashlib.sha256(data).hexdigest()
+        bindings = {source:{'blobSHA256':sha,'exportSHA256':sha}}
+        behavior = {'allowedChanges':['Explicit constructed empty-inventory caller control'],
+                    'protectedBehavior':['No actual source/build admission is issued'],
+                    'forbiddenChanges':['No game/native or real provider behavior claim']}
+        wanted = {'provider':'ByzantineTeamHeraldry','target':'BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll',
+                  'project':source,'sourceFiles':{source:sha},'scopeAdmission':{
+                    'expectedBehaviorScopeSHA256':module.digest(behavior),'protectedEqualSelectors':['/characteristics']}}
+        wanted_ref = put('wanted',wanted);closure_ref = put('closure',{'declared':'compiler authority boundary'})
+        row = {k:wanted[k] for k in ('provider','target','project')}
+        row.update(beforeSHA256='1' * 64,afterSHA256='2' * 64,recipe=wanted_ref,recipeSHA256=wanted_ref['sha256'],compilerClosure=closure_ref)
+        inventory = {'assemblyDesc':'constructed','assemblyAttrs':[],'moduleDesc':'constructed','moduleAttrs':[],
+            'characteristics':'constructed','references':{},'moduleReferences':{},'resources':{},'exportedTypes':{},
+            'typeRefKinds':{},'typeOrder':[],'literals':{},'methodCount':0,'bodyCount':0,'types':{}}
+        refs = [r'X:\constructed\refs'];host = {'path':r'X:\tools\dotnet.exe','sha256':'3' * 64,'bytes':123}
+        tool = r'X:\tools\ParityGate.dll';before = r'X:\constructed\before.dll';after = r'X:\constructed\after.dll'
+        sides = {label:{'path':path,'sha256':row[field],'size':1,'assembly':'Constructed 1.0.0.0','compiler':{}}
+            for label,path,field in [('baseline',before,'beforeSHA256'),('candidate',after,'afterSHA256')]}
+        stats = {side+kind:0 for side in ('baseline','candidate') for kind in ('Types','TypeDefs','Methods','Bodies','Literals')}
+        stats.update(generatedPairedByContent=0,generatedPairedByOrder=0,generatedOnlyBaseline=0,
+                     generatedOnlyCandidate=0,typeDefOrderIdentical=True)
+        raw = {'tool':'ParityGate/2','generatedAtUtc':'constructed unit model','verdict':'PASS',**sides,
+            'options':{'refs':refs,'keepNops':keep_nops},'normalization':['constructed'],
+            'counts':{'differences':0,'byStatus':{},'byClass':{},'byKind':{}},'unexplainedMembers':[],
+            'differences':[],'unusedAllowlistEntries':[],'warnings':[],'stats':stats,'generatedRenames':[],
+            'needsReview':[],'humanReviewed':[],'allowlist':None,'host':{'runtime':'model','dotnetSdk':'model'}}
+        raw_ref = put('raw',raw)
+        projection = {'schema':'paritygate-full-inventory/1','tool':raw['tool'],
+            **{side:{k:sides[side][k] for k in ('sha256','size','assembly')} for side in sides},
+            'normalization':raw['normalization'],'keepNops':keep_nops,
+            'baselineInventory':inventory,'candidateInventory':copy.deepcopy(inventory)}
+        inventory_ref = put('inventory',projection)
+        pack_ref = put('pack',{'schema':'owning_source_raw_pack/1','files':{source:{
+            'base64':base64.b64encode(data).decode(),'sha256':sha,'bytes':len(data)}}})
+        policy = self.policy();policy.update(producerToolSHA256='4' * 64,producerSourcePins={source:sha},
+            compareCommand={'host':{k:host[k] for k in ('sha256','bytes')},
+                'referenceRoles':['compiler-managed','compiler-bepinex-core','compiler-se','candidate-heraldry'],
+                'keepNops':keep_nops})
+        for ref in policy['sourceEvidence']:documents[ref['source']] = (ref,{'declared':'source authority boundary'})
+        recipe = {'schema':'troop_dds_source_build_recipe/2','scopeAdmission':policy,'sourceFiles':{source:sha}}
+        invariants = {name:{'baselineSHA256':module.digest(value),'candidateSHA256':module.digest(value),
+            'mode':'equal','sourceSpans':[0],'reason':'Constructed identical inventory; actual projection predicate runs'}
+            for name,value in module.projections(inventory).items()}
+        review = {'schema':'owning_source_agent_scope_review/1','authority':{
+            'kind':'agent-source-review','human':False,'reviewer':'constructed unit test boundary'},
+            'limitations':module.LIMITATIONS,'provider':row['provider'],'recipeSHA256':row['recipeSHA256'],
+            'compilerClosureSHA256':closure_ref['sha256'],'rawParity':raw_ref,'fullInventory':inventory_ref,
+            'sourcePack':pack_ref,'sourceCommit':module.SIX_D_SOURCE_COMMIT,'sourceDomain':bindings,
+            'sourceEvidence':policy['sourceEvidence'],'expectedBehaviorScope':behavior,
+            'sourceSpans':[{'source':source,'startByte':0,'endByte':len(data),'sha256':sha,
+                'purpose':'Actual constructed raw source bytes, no production source authority'}],
+            'inventoryDeltas':[],'rawWarnings':[],'rawStats':stats,'generatedRenames':[],'parityDeltas':[],
+            'invariants':invariants,'protectedEqualSelectors':['/characteristics']}
+        review_ref = put('review',review)
+        argv = [host['path'],tool,'--baseline',before,'--baseline-sha256',row['beforeSHA256'],
+                '--candidate',after,'--candidate-sha256',row['afterSHA256'],'--refs',*refs,
+                '--out',r'X:\constructed\REPORT.json','--inventory-json',r'X:\constructed\INVENTORY.json']
+        if keep_nops:argv.append('--keep-nops')
+        snapshots = {host['path']:{k:host[k] for k in ('sha256','bytes')},tool:{'sha256':'4' * 64,'bytes':1},
+            before:{'sha256':row['beforeSHA256'],'bytes':1},after:{'sha256':row['afterSHA256'],'bytes':1},
+            r'X:\constructed\source.cs':{'sha256':sha,'bytes':len(data)}}
+        actual = {'argv':argv,'exitCode':0,'stopCause':None,'elapsedSeconds':0.1,'externalTimeoutSeconds':30,
+                  'pinsBefore':snapshots,'pinsAfter':copy.deepcopy(snapshots),
+                  'artifacts':{'rawParity':raw_ref,'fullInventory':inventory_ref}}
+        actual_ref = put('actual',actual)
+        producer = {'schema':'paritygate_inventory_actual_metadata/1','toolSHA256':'4' * 64,
+            'sourcePinsBefore':{source:sha},'sourcePinsAfter':{source:sha},'baselineSHA256':row['beforeSHA256'],
+            'candidateSHA256':row['afterSHA256'],'rawParity':raw_ref,'fullInventory':inventory_ref,
+            'exitCode':0,'timedOut':False,'execution':actual_ref,'argv':argv,'sourcePaths':{source:r'X:\constructed\source.cs'},
+            'toolPath':tool,'rawParityPath':r'X:\constructed\REPORT.json','fullInventoryPath':r'X:\constructed\INVENTORY.json'}
+        producer_ref = put('producer',producer);qualification = put('historical',{'declared':'historical authority boundary'})
+        scope = {'schema':'troop_dds_owning_source_scope/2','provider':row['provider'],
+            'beforeSHA256':row['beforeSHA256'],'afterSHA256':row['afterSHA256'],'recipeSHA256':row['recipeSHA256'],
+            'compilerClosureSHA256':closure_ref['sha256'],'sourceCommit':module.SIX_D_SOURCE_COMMIT,
+            'rawParity':raw_ref,'fullInventory':inventory_ref,'sourcePack':pack_ref,'review':review_ref,
+            'producer':producer_ref,'historicalQualification':{'role':'historical-png','baselineSHA256':'5' * 64,'evidence':qualification}}
+        def document(ref):
+            saved,value = documents[ref['source']];self.assertEqual(ref,saved);return value
+        return scope,row,wanted,recipe,bindings,document,qualification,actual
+
+    def invoke_full_scope_model(self, module, state):
+        scope,row,wanted,recipe,bindings,document,qualification,actual = state
+        with patch.object(module,'current_compiler_input_closure',return_value=module.SIX_D_SOURCE_COMMIT), \
+                patch.object(module,'historical_qualification',return_value=qualification), \
+                patch.object(module,'producer_source_domain',return_value={'declared':'producer-source boundary'}), \
+                patch.object(module,'portable_comparison_refs',return_value=[r'X:\constructed\refs']), \
+                patch.object(module,'validate_tool_build',return_value={'declared':'tool-build authority boundary'}):
+            return module.validate_owning_source_scope(scope,row,wanted,recipe,bindings,document)
+
+    def test_complete_scope_caller_reaches_both_keep_nops_argv(self):
+        for flag in (False,True):
+            state = self.scope_model(SCOPE,flag)
+            with self.subTest(keepNops=flag):
+                facts = self.invoke_full_scope_model(SCOPE,state)
+                self.assertEqual(facts['rawDeltaCount'],0)
+                self.assertEqual(facts['rawParityVerdict'],'PASS')
+
+    def test_complete_scope_caller_refuses_changed_final_keep_nops_argument(self):
+        state = self.scope_model(SCOPE,True)
+        # The execution and producer share argv deliberately, to reach the final
+        # grammar check rather than fail the earlier equality predicate.
+        state[-1]['argv'].pop()
+        with self.assertRaisesRegex(ValueError,'exact supported argv'):
+            self.invoke_full_scope_model(SCOPE,state)
 
 
 if __name__ == "__main__":

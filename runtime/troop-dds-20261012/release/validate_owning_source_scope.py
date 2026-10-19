@@ -312,6 +312,42 @@ def producer_source_domain(policy, source_bindings, document):
     return files
 
 
+def portable_binding_policy(policy):
+    profile = policy.get('bindingProfile')
+    if profile is None:
+        return False
+    require(profile == 'portable-candidate-6d/1' and source_review_authority(policy) == 'candidate-6d',
+            'explicit candidate6d portable binding profile')
+    return True
+
+
+def physical_runtime_identity(actual, expected, portable):
+    require(type(actual) is dict and set(actual) == {'path','sha256','bytes'},
+            'actual physical runtime descriptor')
+    absolute_path(actual['path'])
+    require(pin(actual['sha256']) and type(actual['bytes']) is int and actual['bytes'] > 0,
+            'actual runtime fingerprint')
+    return ({k: actual[k] for k in ('sha256','bytes')} == expected if portable else actual == expected)
+
+
+def portable_comparison_refs(row, wanted, document):
+    """Use the already authenticated fixed compiler response, never chosen roots."""
+    closure = document(binding(row['compilerClosure']))
+    capture = document(binding(closure['capture']))
+    evidence = capture['rawClosedEvidence']
+    canonical = document(binding(evidence['canonicalInputs']))
+    actual = document(binding(evidence['captureResult']))
+    argv = current_compiler_msbuild_arguments(row, wanted, closure, actual, canonical, document)
+    game = [word[len('-p:GameDir='):] for word in argv if word.startswith('-p:GameDir=')]
+    responses = [word[1:] for word in canonical['argv'] if word.startswith('@')]
+    require(len(game) == 1 and len(responses) == 1, 'one validated compiler game/response role')
+    game = absolute_path(game[0]);response = absolute_path(responses[0])
+    root = ntpath.dirname(ntpath.dirname(ntpath.dirname(ntpath.dirname(response))))
+    return [ntpath.join(game, 'Stronghold Crusader Definitive Edition_Data', 'Managed'),
+            ntpath.join(game, 'BepInEx', 'core'), ntpath.join(game, 'BepInEx', 'plugins', '000shcdese'),
+            ntpath.join(root, 'outputs', 'heraldry', 'obj', 'Release')]
+
+
 def capture_mechanism(spec, policy, source_bindings, document):
     mechanism=document(binding(spec['captureMechanism']))
     names={'nativeKernel','envelope','captureTargets','capturePlan','python','captureCaller','captureOuter'}
@@ -350,7 +386,8 @@ def capture_mechanism(spec, policy, source_bindings, document):
                 row['bytes']==len(sources[row['source']]), 'named committed capture source role')
         require(row['path'] not in paths, 'capture physical role alias');paths[row['path']]=row['exportSHA256']
     python=roles['python'];absolute_path(python['path'])
-    require(set(python)=={'path','sha256','bytes'} and python==policy['capturePython'] and
+    require(set(python)=={'path','sha256','bytes'} and
+            physical_runtime_identity(python, policy['capturePython'], portable_binding_policy(policy)) and
             pin(python['sha256']) and type(python['bytes']) is int and python['bytes']>0,
             'separate exact native Python runtime role, never a fictional source binding')
     require(python['path'] not in paths, 'Python/source alias');paths[python['path']]=python['sha256']
@@ -510,7 +547,7 @@ def validate_tool_build(producer, policy, source_bindings, document):
     mechanism,mechanism_pins=capture_mechanism(spec,policy,source_bindings,document)
     require(spec['captureTargetSHA256']==mechanism['roles']['captureTargets']['exportSHA256'],
             'actual adapted committed capture target, not a used Units target')
-    require(spec['host']==policy['compareCommand']['host'] and
+    require(physical_runtime_identity(spec['host'], policy['compareCommand']['host'], portable_binding_policy(policy)) and
             spec['compiler']['sha256']=='9dc221f7b2443b91237465346feb70807a02936a600bdf0b777e28232e2d607a' and
             set(spec['argv'])=={'capture','build1','build2'}, 'same approved host and exact SDK compiler/three phase commands')
     require(closure.get('schema')=='troop_dds_evaluated_compiler_closure/1' and
@@ -1014,11 +1051,40 @@ def current_compiler_input_closure(row, wanted, policy, source_bindings, documen
     return commit
 
 
+def compare_command_binding(row, wanted, policy, producer, raw, actual, document):
+    portable = portable_binding_policy(policy)
+    command=policy['compareCommand']
+    if portable:
+        require(type(command) is dict and set(command)=={'host','referenceRoles','keepNops'} and
+                type(command['host']) is dict and set(command['host'])=={'sha256','bytes'} and
+                command['referenceRoles']==['compiler-managed','compiler-bepinex-core','compiler-se','candidate-heraldry'],
+                'exact portable compare command roles')
+        host_path=absolute_path(producer['argv'][0]);tool_path=absolute_path(producer['toolPath'])
+        references=portable_comparison_refs(row, wanted, document)
+    else:
+        require(type(command) is dict and set(command)=={'host','toolPath','refs','keepNops'} and
+                type(command['host']) is dict and set(command['host'])=={'path','sha256','bytes'},
+                'root-approved exact compare command grammar')
+        host_path=absolute_path(command['host']['path']);tool_path=absolute_path(command['toolPath'])
+        references=command['refs']
+    require(pin(command['host']['sha256']) and type(command['host']['bytes']) is int and command['host']['bytes']>0 and
+            type(command['keepNops']) is bool and command['keepNops']==raw['options']['keepNops'], 'root-approved exact compare command grammar')
+    strings(references);require(references and references==raw['options']['refs'], 'exact actual raw comparison references')
+    for path in references: absolute_path(path)
+    require(tool_path==producer['toolPath'] and
+            actual['pinsBefore'][host_path]=={'sha256':command['host']['sha256'],'bytes':command['host']['bytes']},
+            'actual command host/tool pins and positions')
+    return host_path, tool_path, references
+
+
 def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, document):
     """Return derived admission facts, or raise. No generic pass/claims input."""
     require(type(scope) is dict and scope.get('schema')=='troop_dds_owning_source_scope/2', 'scope schema')
     policy=recipe['scopeAdmission']; provider_policy=wanted['scopeAdmission']
     profile = source_review_authority(policy)
+    portable = portable_binding_policy(policy)
+    require((recipe.get('schema') == 'troop_dds_source_build_recipe/2') == portable,
+            'portable recipe/profile agreement')
     scope_keys = {'schema','provider','beforeSHA256','afterSHA256','recipeSHA256','compilerClosureSHA256',
                   'sourceCommit','rawParity','fullInventory','sourcePack','review','producer'}
     scope_keys.add('historicalQualification' if profile == 'candidate-6d' else 'baselineQualification')
@@ -1165,21 +1231,11 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
         require(actual['pinsBefore'][raw[side]['path']]['sha256']==sha, 'actual compared raw binary pin')
     require(actual['pinsBefore'][producer['toolPath']]['sha256']==producer['toolSHA256'] and
             producer['toolPath'] in producer['argv'], 'actual generated tool identity')
-    command=policy['compareCommand']
-    require(type(command) is dict and set(command)=={'host','toolPath','refs','keepNops'} and
-            type(command['host']) is dict and set(command['host'])=={'path','sha256','bytes'} and
-            pin(command['host']['sha256']) and type(command['host']['bytes']) is int and command['host']['bytes']>0 and
-            type(command['keepNops']) is bool and command['keepNops']==raw['options']['keepNops'], 'root-approved exact compare command grammar')
-    absolute_path(command['host']['path']);absolute_path(command['toolPath'])
-    strings(command['refs']);require(command['refs'] and command['refs']==raw['options']['refs'], 'exact actual raw comparison references')
-    for path in command['refs']: absolute_path(path)
-    require(command['toolPath']==producer['toolPath'] and
-            actual['pinsBefore'][command['host']['path']]=={'sha256':command['host']['sha256'],'bytes':command['host']['bytes']},
-            'actual command host/tool pins and positions')
-    wanted_argv=[command['host']['path'],command['toolPath'],'--baseline',raw['baseline']['path'],
+    host_path,tool_path,references=compare_command_binding(row, wanted, policy, producer, raw, actual, document)
+    wanted_argv=[host_path,tool_path,'--baseline',raw['baseline']['path'],
         '--baseline-sha256',row['beforeSHA256'],'--candidate',raw['candidate']['path'],
-        '--candidate-sha256',row['afterSHA256'],'--refs',*command['refs'],'--out',producer['rawParityPath'],
-        '--inventory-json',producer['fullInventoryPath']]+(['--keep-nops'] if command['keepNops'] else [])
+        '--candidate-sha256',row['afterSHA256'],'--refs',*references,'--out',producer['rawParityPath'],
+        '--inventory-json',producer['fullInventoryPath']]+(['--keep-nops'] if policy['compareCommand']['keepNops'] else [])
     require(producer['argv']==wanted_argv, 'exact supported argv only: host/tool/reference/side positions')
     tool_build=validate_tool_build(producer,policy,source_bindings,document)
     facts = {'scope':'exact-reviewed-owning-source-delta','provider':row['provider'],'sourceCommit':scope['sourceCommit'],

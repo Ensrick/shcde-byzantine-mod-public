@@ -1390,6 +1390,36 @@ def loader_build_kind(value):
     return kind
 
 
+def source_build_recipe_profile(recipe):
+    """Legacy recipes retain physical bindings; only explicit6d opts into roles."""
+    if type(recipe) is dict and recipe.get('schema') == 'troop_dds_source_build_recipe/1':
+        return 'legacy'
+    if (type(recipe) is dict and recipe.get('schema') == 'troop_dds_source_build_recipe/2'
+            and type(recipe.get('scopeAdmission')) is dict
+            and recipe['scopeAdmission'].get('sourceAuthorityProfile') == 'candidate-6d/1'
+            and recipe['scopeAdmission'].get('sourceCommit') == '6d5a8112d3073f52403c314c9606891836e7ff8c'
+            and recipe['scopeAdmission'].get('bindingProfile') == 'portable-candidate-6d/1'):
+        return 'portable-candidate-6d'
+    raise RuntimeError('Explicit committed source-build recipe profile required')
+
+
+def source_portable_abi_tools(recipe, argv, before, pathkey):
+    """Bind five fixed filenames to original argv/companion physical snapshots."""
+    names = ('dotnet.exe', 'abicheck.dll', 'mono.cecil.dll',
+             'abicheck.deps.json', 'abicheck.runtimeconfig.json')
+    tools = recipe.get('abiToolchain')
+    if (type(tools) is not dict or set(tools) != set(names)
+            or any(type(v) is not str or not re.fullmatch('[0-9a-f]{64}', v) for v in tools.values())):
+        raise RuntimeError('Exact five portable ABI tool identities required')
+    host, checker = pathkey(argv[0]), pathkey(argv[1])
+    if ntpath.basename(host) != names[0] or ntpath.basename(checker) != names[1]:
+        raise RuntimeError('Portable ABI host/checker roles differ')
+    paths = (host, checker, *(pathkey(ntpath.join(ntpath.dirname(checker), name)) for name in names[2:]))
+    if len(set(paths)) != 5 or any(before.get(path) != tools[name] for name, path in zip(names, paths)):
+        raise RuntimeError('Portable ABI tool/companion physical pins differ')
+    return {path: tools[name] for name, path in zip(names, paths)}
+
+
 def loader_source_paths(kind='il-transform', recipe=None):
     if kind == 'il-transform':
         paths = {REL + '/transform/' + name for name in
@@ -1401,7 +1431,7 @@ def loader_source_paths(kind='il-transform', recipe=None):
         paths.add('runtime/startup-hash-20261012/FastHash.cs')
         paths.add(REL + '/release/transaction.py')
     elif kind == 'owning-source':
-        if (type(recipe) is not dict or recipe.get('schema') != 'troop_dds_source_build_recipe/1'
+        if (source_build_recipe_profile(recipe) not in ('legacy', 'portable-candidate-6d')
                 or type(recipe.get('sourceFiles')) is not dict or not recipe['sourceFiles']):
             raise RuntimeError('Committed owning-source recipe/input domain required')
         binary = recipe.get('binarySources', [])
@@ -1564,15 +1594,18 @@ def source_static_abi_facts(report, execution, providers, stack, recipe, report_
         raise RuntimeError('Exact five plugin/env roles and native check required')
     game, se_dir = options['--game'][0], options['--se-dir'][0]
     report_output = pathkey(options['--json'][0])
-    if report_output != pathkey(recipe.get('abiReportOutputPath')):
+    profile = source_build_recipe_profile(recipe)
+    if profile == 'portable-candidate-6d':
+        if recipe.get('abiReportOutputRole') != 'actual-json-option' or 'abiReportOutputPath' in recipe:
+            raise RuntimeError('Exact portable ABI output role required')
+    elif report_output != pathkey(recipe.get('abiReportOutputPath')):
         raise RuntimeError('ABI physical JSON output differs from committed recipe/original trace')
     if pathkey(report['GamePath']) != pathkey(game) or pathkey(report['SeDir']) != pathkey(se_dir):
         raise RuntimeError('ABI game/SE argv differs from raw report')
     if (options.get('--baseline-se-dir', []) != ([] if report.get('BaselineSeDir') is None else [report['BaselineSeDir']])):
         raise RuntimeError('ABI baseline-SE argument differs from raw report')
-    if type(recipe) is not dict or recipe.get('schema') != 'troop_dds_source_build_recipe/1':
-        raise RuntimeError('Committed source-build recipe required for ABI tool/warning expectations')
-    toolchain = pins(recipe.get('abiToolchain'))
+    toolchain = (source_portable_abi_tools(recipe, argv, before, pathkey)
+                 if profile == 'portable-candidate-6d' else pins(recipe.get('abiToolchain')))
     required_tools = ('dotnet.exe', 'abicheck.dll', 'mono.cecil.dll',
                       'abicheck.deps.json', 'abicheck.runtimeconfig.json')
     if (not 5 <= len(toolchain) <= 16 or any(not any(ntpath.basename(p) == name for p in toolchain) for name in required_tools)
