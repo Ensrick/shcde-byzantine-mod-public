@@ -31,6 +31,8 @@ namespace ByzantineUnits
             bool alternateFrame, int chopFeet, int transparency);
 
         private const int MissingSlotLogLimit = 40;
+        private static readonly MissingSlotLogBudget missingSlotLog =
+            new MissingSlotLogBudget(UnitCatalog.Variants.Length, MissingSlotLogLimit);
 
         // Static roots: the hook and its art live for the whole process.
         private static readonly VariantArt[] artByVariant = new VariantArt[UnitCatalog.Variants.Length];
@@ -51,7 +53,7 @@ namespace ByzantineUnits
         private static UnitPlacement placement;
         private static Hook hook;
         private static SetBodySpriteDelegate original;
-        private static int missingSlotLogs, lastRefreshRevision = -1, cursorCacheFrame = -1;
+        private static int lastRefreshRevision = -1, cursorCacheFrame = -1;
         private static SpriteRenderer cursorRenderer, secondCursorRenderer;
         private static SpriteRenderer ghostRenderer;
         private static Sprite ghostNativeSprite;
@@ -675,11 +677,11 @@ namespace ByzantineUnits
                 FrameArt frame = (!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
                 if (frame == null)
                 {
-                    if (missingSlotLogs < MissingSlotLogLimit && loggedOnce.Add($"missing:{variant.Index}:{artSlot}"))
-                    {
-                        missingSlotLogs++;
-                        log.LogInfo($"{variant.DisplayName}: no frame for {variant.File.Name} slot {artSlot}; the stock frame is shown.");
-                    }
+                    MissingSlotLogResult missing = missingSlotLog.Observe(variant.Index, artSlot);
+                    if (missing.EmitDetail)
+                        log.LogInfo($"{variant.DisplayName}: no frame for {variant.File.Name} slot {artSlot}; leaving renderer unchanged at this hook (variant {variant.Index}, detail {missing.DetailCount}/{MissingSlotLogLimit}, observed misses {missing.ObservedCount}).");
+                    if (missing.EmitCap)
+                        log.LogInfo($"{variant.DisplayName}: missing-frame logging capped for variant {variant.Index} after {missing.DetailCount} distinct slots; observed misses={missing.ObservedCount}. Later misses for this variant are suppressed; other variant streams continue.");
                     return;
                 }
                 if (!ghost && !cheer && !idleClip && variant.Key != "byzantine:fire_siphoner" && variant.Key != "byzantine:sentinel" &&

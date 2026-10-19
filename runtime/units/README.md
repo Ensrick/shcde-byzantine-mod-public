@@ -484,3 +484,12 @@ This is a source correction only; it is not installed and does not close the aut
 The private RED/GREEN handoff is
 `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/owning-units-body-semantic-review-1/editor-pixie-actual-1/FINAL_HANDOFF.json`
 (SHA-256 `9cf52e72256e9752ae8212d07b1415544736cf9ee7d6b75719a87ed3419a2682`).
+## Focused missing-slot log budget checks
+
+After building the existing `runtime/units/checks/UnitsChecks.csproj`, run:
+
+```powershell
+dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --missing-slot-logs-only
+```
+
+This early focused mode runs 17 managed checks without reading art or starting game/native/Unity work. It covers per-variant isolation, distinct-slot deduplication, the fortieth-detail closing notice and frozen capped streams. The machine-readable `units-missing-slot-log-checks/1` summary includes two warmed 100,000-call loops that must allocate zero bytes. The maintained project retains its NativeUnity reference and exact Core/Shared runtime dependencies; this mode does not verify rendering, installation or native performance.

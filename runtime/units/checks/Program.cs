@@ -31,6 +31,17 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--missing-slot-logs-only")
+        {
+            MissingSlotLogChecks.Result result = MissingSlotLogChecks.Check(Report);
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                schema = "units-missing-slot-log-checks/1", rawExit = failures == 0 ? 0 : 1,
+                totalCases = result.TotalCases, failedNames = result.FailedNames,
+                observations = result.Observations,
+                scope = "Actual managed missing-slot budget only; no Unity hook, native/render, full SDK, installed or performance acceptance"
+            }));
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 3 && args[0] == "--source-art-format-only")
         {
             SourceArtFormatChecks.Check(args[1], args[2], Report);
@@ -83,6 +94,7 @@ internal static class Program
         CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
+        MissingSlotLogChecks.Check(Report);
         SentinelSlotChecks.Check(Report);
         SentinelGameplayChecks.Check(Report);
         FireSiphonerAnimationChecks.Check(Report);

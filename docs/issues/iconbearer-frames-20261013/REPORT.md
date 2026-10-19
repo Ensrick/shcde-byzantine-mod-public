@@ -135,3 +135,10 @@ Measurements:
 - Longest STOCK streak, in frames.
 
 A PASS means 0 STOCK samples outside switches and a streak of at most 1 frame at a switch. The visual verdict stays with the author.
+## Missing-slot diagnostic source correction (2026-10-19)
+
+The shared forty-line counter is replaced by a separate forty-distinct-slot budget for each variant. Duplicate observations are counted before the cap without allocating string keys. The fortieth detail emits one closing notice; capped streams remain silent and frozen. The message now says `leaving renderer unchanged at this hook`; frame selection, the null-frame return and later writers are unchanged.
+
+The full net481 Units candidate compiled once with 84 manual plus two generated sources, 31 effective references and the existing FireSockets resource; all five contained phases exited zero. The maintained UnitsChecks build also exited zero. Its collector initially refused the unlisted transitive Unity SharedInternals copy before any tests; that failure is preserved. After exact Core and Shared origin/copy qualification, the already built host ran once with `--missing-slot-logs-only`: all 17 cases passed. Both warmed 100,000-call duplicate/capped loops measured zero allocated bytes. This establishes the managed budget behavior, not native hook performance.
+
+The first production directory failure and focused collector failure remain historical failures. Shared was first observed after the focused build, and SourceLink has no before-Csc consumed-byte proof; neither gap is relabeled. No game or Unity hook was run and nothing was installed. Final-frame sampling, approved art exports and the author's visible acceptance remain required; V15 stays open. The private combined closed-DATA receipt is `missing-slot-diagnostics-combined-closed-readback-1/CLOSED_READBACK.json` beneath the existing 2026-10-19 backlog evidence root.
