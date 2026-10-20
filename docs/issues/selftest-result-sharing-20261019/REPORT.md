@@ -1,6 +1,6 @@
 # BENCH-01: result polling aborts a background test
 
-State: open; observed October 19 UTC (October 18 local). Owner: Codex `/root`.
+State: QA; corrected production reader observed in actual G0 on October20. Original failure observed October19 UTC (October18 local). Owner: Codex `/root`.
 
 ## Observed failure
 
@@ -62,8 +62,7 @@ confirmation metadata and citations; the author's eight confirmed targets and
 Independent reviewer: `/root/source_m_build_and_evidence`. Final review receipt:
 `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/runner-race/SOURCE_M_INDEPENDENT_FINAL_REVIEW.json`,
 SHA-256 `8a48480274c67905ed1a21bc2404756d1cf09d68d9dc127e274aeb301a63e506`.
-The repository tools are corrected; the next full background run remains
-pending while the author tests another game. This issue is not accepted yet.
+The repository tools are corrected. The October20 actual G0 observation below supersedes the pending-run status for that mode; full-scenario acceptance remains separate.
 
 ## Preserved run and measurement limits
 
@@ -95,3 +94,32 @@ Evidence remains local:
 The unchanged Animals startup refusal still fails runtime QA. The Border Rider
 bridge refusal is the pre-existing tracked FWP-D2-05, not a new finding from
 this run. Original PNG and SourceO measurements remain immutable history.
+## 2026-10-20 actual corrected-reader observation
+
+State: QA; corrected production reader observed in a completed actual G0 run.
+The historical next-background-run-pending status is superseded for G0.
+Existing105 focused tests and their independent review remain valid: the actual
+Read-DriverResult helper is unchanged from that reviewed test basis.
+
+Run byz-20261020-104100-5b2d1e used RunnerLib43bf0e00 and runnerd976038b,
+with24 source bookends identical before/after. Its executing6dab7ab3 harness
+joins committed38443d04 and unchanged Evidence.cs75f1a81b, so the publisher is
+the genuine production Evidence implementation. The final result contains
+END FAIL(9PASS/1FAIL); the runner recognized driver END=True, the game exited
+naturally with0, and no reader-error abort occurred. All six restoration steps,
+29 actions,5,012 protected hashes, Saves, nativeABI32/14warnings and lock release
+passed. The original BENCH-01 aborted run and all its raw records stay unchanged.
+
+Raw OVERALL FAIL remains intact for Animals refusal, known Border Rider
+contract/echoes and stock managed-NRE review. This is reader-path verification,
+not a clean full-scenario or game-performance PASS. No per-read trace proves a
+real sharing/missing-file retry occurred during this run; the controlled105-case
+suite covers that race. Natural game exit also left the60s END grace-termination
+branch unexercised. No extra game launch or regression rerun was needed here.
+
+Evidence: `_work/startup-resume-20261020-1/g0-current-measured-ready-pilot-1`,
+run-20261020-104055/result.txt, runner.log and overall.txt; closed readback
+19f7936137c306cd24f7d16ee370bae68080becbb7b4fa6336ac4ee02a76adbf
+(36,308 bytes). Menu/RAM measurements and their collector-bound correction are
+recorded separately in the startup-performance report.
+
