@@ -433,3 +433,75 @@ actual7760-frame bank, production-package build, installed launch or measured
 loading/memory improvement is established. Versions, pending SE/C1 selection and
 live installation are untouched. PERF-01 and author acceptance remain OPEN.
 
+## 2026-10-20 Three measured launches of the current installation
+
+State: current-cohort measurement complete; startup issue and runtime QA remain
+OPEN. Three normal windowed G0 launches used the same installed e612 troop
+assets, official Script Extender 2.14.2 and committed 6dab test harness. The
+staged C1/SE 2.14.3 selection and the later source-only corrections were not
+installed. All launches were muted on a private desktop, with the existing RAM,
+commit, disk and job guards; the user's desktop received no game windows.
+
+| Run | Process launch to observed menu interval (s) | Menu-adjacent private (GiB) | Menu-adjacent working set (GiB) | Sampled whole-run private peak (GiB) |
+|---|---:|---:|---:|---:|
+| 1 | 37.6304–37.9049 | 6.284 | 3.402 | 7.868 |
+| 2 | 37.6015–37.8642 | 6.542 | 3.618 | 8.334 |
+| 3 | 36.7617–37.0400 | 6.254 | 3.392 | 7.906 |
+
+The median observation interval is **37.6015–37.8642 seconds**. This is a
+current-installation baseline, not a PNG/DDS improvement or proof that the
+reported stall is fixed. Menu time is bounded by the collector's last-absent
+and first-observed polls. Run 1 uses its preserved UTC-derived interval: its
+raw rounded lower endpoint of 38 is invalid and remains unmodified. Runs 2
+and 3 use the committed fractional-timing correction. The 24 selected observer,
+runner, harness and repository-source rows were stable within each repeat; the
+collector literal is the only selected source change from run 1. These rows do
+not claim an exhaustive SDK/build closure.
+
+Memory is the main process, not the complete job. Menu samples are near the
+first observation; later whole-run peaks include census, log capture and
+shutdown diagnostics. They are not steady-menu memory measurements or memory
+attribution. Files were not cache-flushed, and before-state hashing itself
+warms inputs. No cold-cache or historical before/after conclusion follows.
+
+Each launch reached the menu, showed continued Unity Updates and same-thread
+Present-hook callbacks, published END and exited normally with code 0. **All
+three raw QA verdicts remain FAIL.** The Animals unreviewed-SE refusal, held
+Border Rider contract refusal and exception echoes, stock cross-thread Unity
+NullReferenceException, and native diagnostic report/dump pairs remain under
+investigation. Repeated exception blocks are not independent defects. Neither
+menu readiness nor normal process exit establishes pixels, native Present
+completion, input, audio, gameplay or author acceptance.
+
+Both new repeats completed all six restoration steps and 29 file actions,
+verified 5,012 protected hashes, kept the Saves listing unchanged, restored settings and pre-existing crash
+diagnostics, reported no outside/foreign change, archived their test DLL and
+released the install lock. Native ABI checks before and after each repeat pass
+for 32 assemblies with the same 14 warnings. The external collector actually
+returned 3 for each completed raw-QA-failing repeat; run 1's separately observed
+outer exit 1 remains preserved. No test process is authorized to remain running.
+
+Evidence remains under the local ignored startup-resume directory:
+`g0-current-measured-ready-pilot-1`, `g0-current-measured-ready-repeat-2` and
+`g0-current-measured-ready-repeat-3`. The source-only Hospitaller correction is
+recorded separately in commit 856748dc3. No production runtime or asset payload
+was changed by these measurements. PERF-01 remains OPEN; no author test handoff.
+
+Independent saved readback: `current-cohort-repetition-analysis-1/
+CURRENT_COHORT_THREE_RUN_COMPARISON.json` (SHA-256 4fcf874b, 27,300 bytes).
+It joins all three identical 108-DLL cohorts, harness identities, exact UTC
+intervals, memory samples, raw verdicts and restoration; no live process census
+is claimed by that reviewer. Root separately observed both collectors exit 3,
+no matching game/runner/conhost PIDs after closure, no test DLL installed, and a
+free install lock after the third release.
+
+The saved pilot LogOutput.log also records 314 distinct Preview DDS hash
+operations totaling 3,378.6854 ms before the menu (`event=art-phase`, Preview,
+`stage=hash`). This work is nested inside metadata and plugin loading; these
+timers must not be added together. Installed template 34273c96 performs full
+stream hashing during metadata admission. The existing held C1 loader
+6855bca4 instead uses trusted identity plus header/length/dimension checks,
+retaining full verification at first use. This is an already implemented
+staged correction awaiting release qualification and installed measurement,
+not another newly fixed path or a measured saving.
+
