@@ -256,10 +256,9 @@ contracts, not executed lifecycle or unpatch results.
 
 That qualification did not generate or execute the delivery stub. Instruction encoding,
 relocation, registers/stack, actual native success/retry effects, observer
-coexistence, rollback and real save/load remain unverified. There is also no
-current selftest scenario for native Armorer employment/production; a separate
-bounded fixture is being prepared and must demonstrate genuine native hiring
-before any production verdict. Full pre-iron admission remains open. None of
+coexistence, rollback and real save/load remain unverified. At that point there was no
+selftest scenario for native Armorer employment/production. The subsequent S3
+probe below must demonstrate genuine native hiring before any production verdict. Full pre-iron admission remains open. None of
 this private delivery code is integrated into canonical production source or
 installed; a future release needs a new version, coordinated Goods contract,
 ABI/native checks, locked installation and actual silent launch.
@@ -295,3 +294,31 @@ lifetime/coexistence, success/retry bookkeeping, worker employment, production,
 save/load and full pre-iron admission remain open. Private delivery source is
 still neither integrated nor installed; these results do not establish a
 runtime fix or a release ready for author testing.
+
+## Committed native employment probe, 2026-10-20
+
+S3 is now a maintained, explicitly selected batch-only native setup/employment
+probe. It creates native economic building prefabs and waits for actual hiring,
+requiring the same live Armorer global ID and reciprocal workshop links on two
+simulation ticks. It does not fabricate workers or validate Medium production,
+delivery/retry bookkeeping or save/load. The existing RAM, Job, lock and
+restoration guards remain in force. See the selftest README for exact bounds.
+
+The source passed 551 guard and 129 runner-library checks. After the separate
+S2 common-route correction, one committed-source full harness build from
+`bc30a42eb2f9b3152eecd59843d2f54327f2b377` passed with zero warnings/errors,
+172 installed bindings, and zero-error/warning ABI checks against both actual
+installed SE 2.14.2 and staged official SE 2.14.3. Harness SHA256
+`65db8466c12bbc94eb873018c48bb47f5530be8fdf246c5189835845daee885a`
+identifies the 353,792-byte diagnostic artifact. The single bounded Job finished
+in 4.85 seconds at zero active processes; source/index/reference and persistent
+environment value/type bookends stayed exact. Closed receipt `38755216` is
+under `_work/startup-resume-20261020-1/s3-committed-harness-build-preparation-1/`.
+
+The maintained launch dry-run then returned refusal: 12.4 GiB free physical RAM
+was below the unchanged 7+6 GiB S3 start requirement. A real-run work-log claim
+was deliberately omitted from this dry-run and was also reported as missing.
+No lock was acquired, plugin installed or game launched. Output is retained in
+`s3-current-employment-preflight-1` under the same private root. Native hiring
+and all full P-11 production/delivery/save acceptance remain unverified; the
+probe and successful compilation are not a runtime fix or an author handoff.
