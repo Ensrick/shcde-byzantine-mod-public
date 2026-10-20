@@ -641,6 +641,53 @@ internal sealed class ArtEvidenceIntegration
         {
             var objects=(UnityEngine.Object[])value;UnityEngine.Object.Destroy(objects[1]);UnityEngine.Object.Destroy(objects[0]);artwork.GetMethod("Prune",Members).Invoke(null,null);
         }
+        // PERF-01: AncillaryAudit deliberately ends with terminal standing failure.
+        // Establish an explicit healthy registry before exercising the shared identity path.
+        Type standing=assembly.GetType("ByzantineTeamHeraldry.StandingPreview",true);
+        void StandingState()
+        {
+            byte[] colour=FixtureHost.Dds(16,16,21,false),mask=FixtureHost.Dds(16,16,22,true);
+            File.WriteAllBytes(Path.Combine(output,"identity-standing.dds"),colour);File.WriteAllBytes(Path.Combine(output,"identity-standing_m.dds"),mask);
+            File.WriteAllText(Path.Combine(output,"standing-pages.tsv"),"identity\tidentity-standing.dds\t"+Digest(colour)+"\tidentity-standing_m.dds\t"+Digest(mask)+"\n");
+            File.WriteAllText(Path.Combine(output,"standing-frames.tsv"),string.Concat(Enumerable.Range(0,8).Select(facing=>$"identity\t{facing}\t2\t3\t4\t5\t0.25\t0.75\n")));
+            File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),Digest(bytes)+"\tfixture-\t0\t7\tidentity\tunits/fixture\n");
+            standing.GetField("rules",Members).SetValue(null,null);standing.GetField("pages",Members).SetValue(null,null);standing.GetField("failure",Members).SetValue(null,null);
+            standing.GetMethod("SetContext",Members).Invoke(null,new object[]{Path.Combine(output,"units","fixture")});
+        }
+        int CaptureHashes(string result)=>Records().Count(row=>row["stage"]=="hash"&&row["result"]==result&&row.GetValueOrDefault("asset")=="SpriteArtwork.Hash");
+        StandingState();Session(true);FixtureUnity.Reset();object identityArt=New();
+        var identityObjects=(UnityEngine.Object[])identityArt;
+        check(((IDictionary)standing.GetField("sources",Members).GetValue(null)).Contains(identityObjects[0])&&CaptureHashes("ok")==1&&Stat("Started")==Stat("Completed"),
+            "art-evidence/heraldry_healthy_capture_preserves_standing_registration_and_one_real_identity_hash_scope");
+        Dispose(identityArt);check(FixtureUnity.Snapshot().Live==0,"art-evidence/heraldry_healthy_capture_identity_cleanup");SaveSection("heraldry-healthy-capture-identity");
+
+        StandingState();File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),"malformed\n");
+        Session(true);FixtureUnity.Reset();identityArt=New();object registryFailure=standing.GetField("failure",Members).GetValue(null);
+        check(registryFailure is InvalidDataException&&CaptureHashes("ok")==1&&((IDictionary)standing.GetField("sources",Members).GetValue(null)).Count==0,
+            "art-evidence/heraldry_standing_registry_failure_keeps_real_shield_hash_and_publication");
+        Dispose(identityArt);identityArt=New();
+        check(ReferenceEquals(registryFailure,standing.GetField("failure",Members).GetValue(null))&&CaptureHashes("ok")==2&&Stat("Started")==Stat("Completed"),
+            "art-evidence/heraldry_terminal_standing_failure_still_hashes_each_shield_capture");
+        Dispose(identityArt);check(FixtureUnity.Snapshot().Live==0,"art-evidence/heraldry_failed_standing_registry_cleanup");SaveSection("heraldry-standing-registry-failure-capture");
+
+        // A real callback hash error must be memoized by standing and retried by
+        // the original shield fallback. Neither attempt is replaced by a synthetic event.
+        StandingState();Session(true);FixtureUnity.Reset();
+        Texture2D invalidCapture=SHCDESE.Extensions.TextureExtensions.LoadDds(bytes);
+        Exception callbackFailure=Error(()=>artwork.GetMethod("CaptureBytes",Members).Invoke(null,new object[]{invalidCapture,null}));
+        object memoizedCallback=standing.GetField("failure",Members).GetValue(null);
+        int failedHashScopes=CaptureHashes("failed");bool sharedEntry=standing.GetMethod("CaptureIdentity",Members)!=null;
+        check(callbackFailure is ArgumentNullException&&memoizedCallback is ArgumentNullException&&!ReferenceEquals(callbackFailure,memoizedCallback)&&
+            failedHashScopes==(sharedEntry?2:1),"art-evidence/heraldry_callback_error_preserves_standing_memoization_and_shield_retry");
+        observations.Add(new{topic="heraldry-capture-hash-attempts",scenario="null-data",failed_hash_scopes=failedHashScopes,shared_identity_entry_present=sharedEntry,
+            qualification="Failed scopes are real Hash attempts, not successful digest computations; baseline standing hash is uninstrumented."});
+        UnityEngine.Object.Destroy(invalidCapture);artwork.GetMethod("Prune",Members).Invoke(null,null);
+        identityArt=New();
+        check(ReferenceEquals(memoizedCallback,standing.GetField("failure",Members).GetValue(null))&&CaptureHashes("ok")==1&&Stat("Started")==Stat("Completed"),
+            "art-evidence/heraldry_callback_failure_does_not_block_later_valid_shield_capture");
+        Dispose(identityArt);check(FixtureUnity.Snapshot().Live==0,"art-evidence/heraldry_callback_failure_capture_cleanup");SaveSection("heraldry-callback-hash-failure-capture");
+        StandingState();
+
         RunMany(()=>Dispose(New()),check,"heraldry");
         RunDiagnosticFaults(New,Dispose,check,new FixtureSnapshot(2,0,2,2,0,4));
     }

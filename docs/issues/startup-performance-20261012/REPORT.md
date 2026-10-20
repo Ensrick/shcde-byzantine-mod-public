@@ -352,3 +352,30 @@ Evidence: local ignored
 `19f7936137c306cd24f7d16ee370bae68080becbb7b4fa6336ac4ee02a76adbf`
 (36,308 bytes), sealed receipt36c16ec9. Original runner, collector, log,
 memory.csv, exception and native-artifact outputs are retained separately.
+## 2026-10-20 call-local Heraldry identity correction
+
+State: maintained source corrected and qualified offline; not installed.
+SpriteArtwork.CaptureBytes now reuses the identity digest obtained during its
+standing-art registration for its shield lookup. The digest exists only within
+that call. Standalone Capture still hashes fresh bytes; missing or terminal
+standing data still leaves shield fallback available. DDS pre-upload integrity
+verification is unchanged. No buffer-identity cache or retained byte array was
+added, and no public method signature changes.
+
+The private provider and existing fixture host compiled with zero warnings or
+errors. Baseline89 and candidate89 checks passed, including reusing/mutating
+one byte array, context/dimension rules, memoized standing failures, real hash
+failure/retry diagnostics and resource cleanup. Healthy instrumented hash scopes
+remain one in each provider; this is not a total-SHA counter. The candidate has
+two genuine failed attempt scopes on the null-data callback/fallback path versus
+one instrumented baseline scope, as expected. Both recover later shield capture.
+Unity, DDS upload and SE target calls are fixture boundaries; Windows BCrypt
+cryptography remains real. No game/codec/GPU or timing experiment ran.
+
+Independent source review and actual1549-input bookends passed. Evidence:
+`_work/startup-resume-20261020-1/heraldry-capture-digest-source-preparation-1`,
+closed readback4ca66e60 (28,942 bytes), private test DLL7003efd3. The frozen
+13-file SE2.14.3 selection and current installation are unchanged. Later release
+packaging/versioning, installed launch and measured performance remain pending.
+This correction does not establish the author's stall cause or close PERF-01.
+

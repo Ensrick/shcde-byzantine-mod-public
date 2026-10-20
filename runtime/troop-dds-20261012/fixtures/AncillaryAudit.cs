@@ -242,6 +242,58 @@ internal static class AncillaryAudit
             "heraldry/actual_collapsed_hash_rejects_overlapping_conflicting_page_in_same_context");
         File.WriteAllText(Path.Combine(output,"standing-pages.tsv"),pageRows);File.WriteAllText(Path.Combine(output,"standing-frames.tsv"),frameRows);File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),ruleRows);
 
+        // PERF-01: the same mutable buffer must be identified afresh on each call.
+        // Only fixture-owned initialization state is reset; no production reset API is added.
+        byte[] mutableCapture=(byte[])normalData.Clone();string firstIdentity=Digest(mutableCapture);
+        mutableCapture[^1]^=1;string secondIdentity=Digest(mutableCapture);mutableCapture[^1]^=1;
+        byte[] secondYellow=FixtureHost.Dds(16,16,14,false);File.WriteAllBytes(Path.Combine(output,"yellow-mutated.dds"),secondYellow);
+        File.WriteAllText(Path.Combine(output,"pairs.tsv"),pairRow+secondIdentity+"\tyellow-mutated.dds\t"+Digest(secondYellow)+"\t16\t16\n");
+        artwork.GetField("pairs",Members).SetValue(null,null);
+        File.WriteAllText(Path.Combine(output,"standing-pages.tsv"),pageRows+"other\tstanding-other.dds\t"+Hash(Path.Combine(output,"standing-other.dds"))+"\tstanding_m.dds\t"+Hash(Path.Combine(output,"standing_m.dds"))+"\n");
+        File.WriteAllText(Path.Combine(output,"standing-frames.tsv"),frameRows+frameRows.Replace("standing\t","other\t"));
+        File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),ruleRows+secondIdentity+"\tfixture-\t0\t7\tother\tunits/fixture\n");
+        standing.GetField("rules",Members).SetValue(null,null);standing.GetField("pages",Members).SetValue(null,null);standing.GetField("failure",Members).SetValue(null,null);
+        FixtureUnity.Reset();standing.GetMethod("SetContext",Members).Invoke(null,new object[]{Path.Combine(output,"units","fixture")});
+        var captureTextures=new Texture2D[4];
+        captureTextures[0]=SHCDESE.Extensions.TextureExtensions.LoadDds((byte[])mutableCapture.Clone());capture.Invoke(null,new object[]{captureTextures[0],mutableCapture});
+        mutableCapture[^1]^=1;
+        captureTextures[1]=SHCDESE.Extensions.TextureExtensions.LoadDds((byte[])mutableCapture.Clone());capture.Invoke(null,new object[]{captureTextures[1],mutableCapture});
+        captureTextures[2]=SHCDESE.Extensions.TextureExtensions.LoadDds((byte[])mutableCapture.Clone());standing.GetMethod("Capture",Members).Invoke(null,new object[]{captureTextures[2],mutableCapture});
+        mutableCapture[^1]^=1;
+        captureTextures[3]=SHCDESE.Extensions.TextureExtensions.LoadDds((byte[])mutableCapture.Clone());standing.GetMethod("Capture",Members).Invoke(null,new object[]{captureTextures[3],mutableCapture});
+        IDictionary capturedSources=(IDictionary)standing.GetField("sources",Members).GetValue(null),capturedPairs=(IDictionary)artwork.GetField("declared",Members).GetValue(null);
+        check((string)Field(capturedSources[captureTextures[0]],"Hash")==firstIdentity&&(string)Field(capturedSources[captureTextures[1]],"Hash")==secondIdentity&&
+            (string)Field(capturedPairs[captureTextures[0]],"Path")==Path.Combine(output,"yellow.dds")&&(string)Field(capturedPairs[captureTextures[1]],"Path")==Path.Combine(output,"yellow-mutated.dds"),
+            "perf01/heraldry_same_buffer_mutation_between_captures_changes_both_identity_lookups");
+        check((string)Field(capturedSources[captureTextures[2]],"Hash")==secondIdentity&&(string)Field(capturedSources[captureTextures[3]],"Hash")==firstIdentity,
+            "perf01/heraldry_public_standalone_capture_still_hashes_current_buffer_each_call");
+        foreach(Texture2D owned in captureTextures)UnityEngine.Object.Destroy(owned);prune.Invoke(null,null);
+        check(FixtureUnity.Snapshot().Live==0,"perf01/heraldry_mutation_fixture_prunes_all_owned_sources");
+        File.WriteAllText(Path.Combine(output,"pairs.tsv"),pairRow);artwork.GetField("pairs",Members).SetValue(null,null);
+        File.WriteAllText(Path.Combine(output,"standing-pages.tsv"),pageRows);File.WriteAllText(Path.Combine(output,"standing-frames.tsv"),frameRows);
+        foreach(bool absent in new[]{true,false})
+        {
+            if(absent)File.Delete(Path.Combine(output,"standing-rules.tsv"));else File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),"malformed\n");
+            standing.GetField("rules",Members).SetValue(null,null);standing.GetField("pages",Members).SetValue(null,null);standing.GetField("failure",Members).SetValue(null,null);
+            FixtureUnity.Reset();normal=SHCDESE.Extensions.TextureExtensions.LoadDds(normalData);
+            capture.Invoke(null,new object[]{normal,normalData});
+            object standingFailure=standing.GetField("failure",Members).GetValue(null);
+            check(((IDictionary)artwork.GetField("declared",Members).GetValue(null)).Contains(normal)&&
+                (absent?standingFailure==null:standingFailure is InvalidDataException),
+                "perf01/heraldry_"+(absent?"absent":"failed")+"_standing_registry_preserves_pair_capture");
+            // Publishing a corrected file must not bypass either memoized absent rules or terminal failure.
+            File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),ruleRows);
+            Texture2D retry=SHCDESE.Extensions.TextureExtensions.LoadDds(normalData),standalone=SHCDESE.Extensions.TextureExtensions.LoadDds(normalData);
+            capture.Invoke(null,new object[]{retry,normalData});standing.GetMethod("Capture",Members).Invoke(null,new object[]{standalone,normalData});
+            check(((IDictionary)artwork.GetField("declared",Members).GetValue(null)).Contains(retry)&&
+                ReferenceEquals(standingFailure,standing.GetField("failure",Members).GetValue(null))&&((IDictionary)standing.GetField("sources",Members).GetValue(null)).Count==0,
+                "perf01/heraldry_"+(absent?"absent":"terminal_failed")+"_standing_state_keeps_shield_fallback_and_standalone_semantics");
+            UnityEngine.Object.Destroy(normal);UnityEngine.Object.Destroy(retry);UnityEngine.Object.Destroy(standalone);prune.Invoke(null,null);
+            check(FixtureUnity.Snapshot().Live==0,"perf01/heraldry_standing_registry_fixture_cleanup_"+(absent?"absent":"failed"));
+        }
+        File.WriteAllText(Path.Combine(output,"standing-rules.tsv"),ruleRows);
+        standing.GetField("failure",Members).SetValue(null,null);
+
         standing.GetField("rules",Members).SetValue(null,null);standing.GetField("pages",Members).SetValue(null,null);
         FixtureUnity.Reset();byte[] invalidMask=File.ReadAllBytes(Path.Combine(output,"standing_m.dds"));invalidMask[^1]^=1;
         File.WriteAllBytes(Path.Combine(output,"standing_m.dds"),invalidMask);

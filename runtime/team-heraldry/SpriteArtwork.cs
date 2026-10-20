@@ -95,9 +95,9 @@ namespace ByzantineTeamHeraldry
             {
                 LoadRegistry();
                 Prune();
-                StandingPreview.Capture(texture, bytes);
+                string identity = StandingPreview.CaptureIdentity(texture, bytes, Hash);
                 Pair p;
-                if (pairs.TryGetValue(Hash(bytes), out p))
+                if (pairs.TryGetValue(identity ?? Hash(bytes), out p))
                 {
                     if (texture.width != p.Width || texture.height != p.Height)
                         throw new InvalidDataException("Heraldry source page dimensions changed");

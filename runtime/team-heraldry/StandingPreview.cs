@@ -82,8 +82,20 @@ namespace ByzantineTeamHeraldry
         }
         public static void Capture(Texture2D texture, byte[] png)
         {
-            try {Load();if(failure!=null)return;string h=Hash(png);foreach(var r in rules)if(r.Hash==h && r.Context==loadingContext){sources[texture]=new Source {Hash=h,Context=loadingContext};break;} }
-            catch(Exception e){Failed(e);}
+            CaptureIdentity(texture, png, null);
+        }
+        // The optional callback shares one call-local digest with CaptureBytes.
+        // Load/failure handling must precede it; no supplied buffer or digest is cached.
+        internal static string CaptureIdentity(Texture2D texture, byte[] png, Func<byte[], string> identityHash)
+        {
+            try
+            {
+                Load();if(failure!=null)return null;
+                string h=identityHash==null?Hash(png):identityHash(png);
+                foreach(var r in rules)if(r.Hash==h && r.Context==loadingContext){sources[texture]=new Source {Hash=h,Context=loadingContext};break;}
+                return h;
+            }
+            catch(Exception e){Failed(e);return null;}
         }
         public static void SetContext(string directory)
         {
