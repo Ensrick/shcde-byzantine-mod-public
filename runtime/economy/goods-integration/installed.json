@@ -70,5 +70,26 @@
   "gameLaunched": false,
   "liveAcceptance": "PENDING: native/Unity/Noesis behavior and layout require author verification",
   "remaining": "Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives/triggers, AI/auto-trade/multiplayer and full game-surface acceptance remain OPEN.",
+  "supersededBy": "runtime/abi/receipts/20261011-224110.json",
+  "currentDeployment": {
+    "version": "0.1.1",
+    "sourceCommit": "f441278118cb2afcadb7683f9cd9975efb7b0607",
+    "installedAt": "2026-10-11T22:41:35.562935-05:00",
+    "receipt": "runtime/abi/receipts/20261011-224110.json",
+    "files": {
+      "ByzantineGoodsIntegration.dll": "E39ABDD2836312D83332E55FBA4A2A46657EB4053FF5D9A46CA26779EA8AB4E0",
+      "info.json": "867CE5D6D489EC57F61886D2CC7AAAC3AB985CC118ED1B3EE1439F33D847E47E"
+    },
+    "armorerDependency": {
+      "version": "0.2.5",
+      "sourceCommit": "1d70ac2a7705e6c61d0ba099aeb71051c75888aa",
+      "receipt": "runtime/abi/receipts/20261011-224158.json",
+      "files": {
+        "ByzantineArmorerUI.dll": "BE1DE02329243E16B4508ECCE2C065F1D29DB85193B1B49E9F43122B8774FD67",
+        "info.json": "9FE5A37EACE8C642EC3FF1C7893003D7632C9FB6DB883E08A111F1210BFAB3F3"
+      }
+    },
+    "liveAcceptance": "PENDING; existing receipts identify deployment only. Record reconciliation is not a new install, runtime verification, dependency currency or author acceptance."
+  },
   "correction_20261013": "Correction 2026-10-13 (Claude, offline): this receipt is superseded. Installed ByzantineGoodsIntegration is 0.1.1: DLL E39ABDD2836312D83332E55FBA4A2A46657EB4053FF5D9A46CA26779EA8AB4E0 and info.json 867CE5D6D489EC57F61886D2CC7AAAC3AB985CC118ED1B3EE1439F33D847E47E, installed 2026-10-11 22:41 from f4412781 over the 0.1.0 files recorded here (runtime/abi/receipts/20261011-224110.json). Logs 21519866 and 0ADBC14B line 991 load 0.1.1. The ArmorerUI dependency pin 6da4346c (0.2.4.1) is also superseded by ArmorerUI 0.2.5 BE1DE023 (runtime/abi/receipts/20261011-224158.json)."
 }

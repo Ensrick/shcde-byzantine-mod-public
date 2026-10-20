@@ -4,10 +4,13 @@ Author request October8, 2026: add score-screen entries and goods enable/disable
 mission options for custom scenarios/skirmish, accounting for restricted
 invasion/economic maps and all surfaces touched by a new good.
 
-State: **INSTALLED0.1.0 / author acceptance pending**, from commit
-`d059496eb75c6b52c75376ac400853520d10c0ca`. See `installed.json` and the guarded
-installation receipt.90 committed-export checks; whole-install ABI PASS24
-assemblies with5 unchanged warnings;4283 other plugin/config files preserved.
+State: **INSTALLED0.1.1 / author acceptance pending**, from commit
+`f441278118cb2afcadb7683f9cd9975efb7b0607`; authoritative installation receipt
+`runtime/abi/receipts/20261011-224110.json`. The current Armorer dependency is
+0.2.5 (`runtime/abi/receipts/20261011-224158.json`). See `installed.json`
+`currentDeployment` / `supersededBy` for the current pointer.
+Historical 0.1.0 receipt fields, its 90 checks and ABI24/5 result remain preserved;
+this metadata reconciliation records no new install or runtime/author acceptance.
 No game launch or input. Companion issue:
 https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58
 
