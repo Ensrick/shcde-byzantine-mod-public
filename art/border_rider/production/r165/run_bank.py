@@ -71,6 +71,23 @@ def update(record, **values):
 
 def launch(command, label, state, plan, native=False):
     check_frozen(plan)
+    if plan.get('storage_preflight_script'):
+        # Production assets, not disposable art reviews. Explicit FreeSpace
+        # guard accounts for the current C: reserve and whole export peak.
+        output = R / plan['storage_output_directory']
+        guard = R.parent / plan['storage_preflight_script']
+        checked = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+                                  '-File', str(guard), '-Mode', 'FreeSpace', '-ProtectPath', str(output),
+                                  '-RequiredGiB', str(plan['storage_peak_gib'])], capture_output=True, text=True)
+        assert checked.returncode == 0, 'STORAGE PREFLIGHT REFUSED: ' + checked.stdout[-1600:] + checked.stderr[-600:]
+        update(state, storage_checked_utc=utc(), storage_peak_gib=plan['storage_peak_gib'],
+               storage_output_directory=plan['storage_output_directory'])
+    command = list(command)
+    if native and plan.get('native_factory_startup'):
+        command.insert(1, '--factory-startup')
+    if native and plan.get('native_python_bootstrap'):
+        at = command.index('--python')
+        command[at:at] = ['--python', R / plan['native_python_bootstrap']]
     assert shutil.disk_usage(S).free >= plan['minimum_free_disk_bytes'], 'Disk reserve reached; no next process'
     start_wait = time.monotonic()
     launch_floor = plan['launch_free_memory_bytes'] if native else plan.get('auxiliary_launch_free_memory_bytes', plan['launch_free_memory_bytes'])
@@ -82,7 +99,13 @@ def launch(command, label, state, plan, native=False):
         time.sleep(5)
     log = W / 'logs' / (label.replace('/', '_') + '.txt')
     started = time.monotonic()
-    env = dict(os.environ, OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2', MKL_NUM_THREADS='2')
+    env = dict(os.environ, OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2', MKL_NUM_THREADS='2',
+               DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
+    if plan.get('temporary_directory'):
+        temporary = R / plan['temporary_directory']
+        temporary.mkdir(parents=True, exist_ok=True)
+        assert temporary.drive == (R / plan['storage_output_directory']).drive, 'A second temp volume requires its own storage guard'
+        env.update(TEMP=str(temporary), TMP=str(temporary))
     minimum_memory = free_memory()
     with log.open('w', encoding='utf-8') as stream:
         with subprocess.Popen([str(x) for x in command], cwd=R, env=env,
@@ -96,6 +119,8 @@ def launch(command, label, state, plan, native=False):
                 minimum_memory = min(minimum_memory, memory)
                 if memory < plan['live_free_memory_reserve_bytes']:
                     reason = 'CAPACITY STOP: available RAM fell below 2 GiB reserve'
+                if shutil.disk_usage(S).free < plan['minimum_free_disk_bytes']:
+                    reason = 'STORAGE STOP: working disk reserve reached; partial output preserved'
                 if time.monotonic() - started > (2400 if native else 1800):
                     reason = 'Stage exceeded its bounded runtime; raw output preserved'
                 if reason:

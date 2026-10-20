@@ -1,0 +1,11 @@
+[BR_R168] frozen-import module=b1_common sha256=cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5 snapshot=C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\production\r168\frozen\b1_common.py assetAnchor=C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\b1_common.py
+[BR_R168] PASS actual Blender transitive frozen binding and original asset roots; no scene opened or rendered
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\production\r168\probe_export.py", line 12, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\production\r168\probe_export.py', exiting.
+
+Blender quit

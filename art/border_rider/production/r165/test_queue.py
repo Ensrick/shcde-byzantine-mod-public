@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 import capacity_resume as resume
 
@@ -22,6 +23,24 @@ spec.loader.exec_module(queue)
 
 
 class QueueChecks(unittest.TestCase):
+    def test_production_storage_guard_and_native_bootstrap_arguments(self):
+        with tempfile.TemporaryDirectory(dir=O / '_work') as temp:
+            folder=Path(temp);(folder/'logs').mkdir()
+            state=dict(processes=[])
+            plan=dict(minimum_free_disk_bytes=0, launch_free_memory_bytes=12*queue.GiB,live_free_memory_reserve_bytes=2*queue.GiB,
+                      storage_preflight_script='.storage-maintenance/Invoke-AIStorageMaintenance.ps1',storage_output_directory=str(folder),storage_peak_gib=40,
+                      temporary_directory=str(folder/'native_temp'),native_factory_startup=True,native_python_bootstrap='art/border_rider/production/r168/bootstrap.py')
+            from unittest.mock import MagicMock
+            child=MagicMock();child.__enter__.return_value=child;child.pid=12345;child.returncode=0;child.poll.return_value=0
+            with patch.object(queue,'W',folder),patch.object(queue,'check_frozen'),patch.object(queue,'free_memory',return_value=16*queue.GiB),patch.object(queue.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout='guard-ok',stderr='')) as guard,patch.object(queue.subprocess,'Popen',return_value=child) as start:
+                queue.launch(['blender.exe','-b','--python','render.py','--','moving_aim_1'],'fixture-bootstrap',state,plan,True)
+            args=guard.call_args.args[0];self.assertIn('FreeSpace',args);self.assertIn('40',args);self.assertIn(str(folder),args)
+            cmd=start.call_args.args[0];self.assertEqual(cmd[1],'--factory-startup');self.assertLess(cmd.index(str(queue.R/'art/border_rider/production/r168/bootstrap.py')),cmd.index('render.py'))
+            self.assertEqual(start.call_args.kwargs['env']['TEMP'],str(folder/'native_temp'))
+            self.assertEqual(start.call_args.kwargs['env']['PATH'],os.environ['PATH'])
+            self.assertEqual(start.call_args.kwargs['env']['DOTNET_ADD_GLOBAL_TOOLS_TO_PATH'],'false')
+            self.assertEqual(start.call_args.kwargs['env']['DOTNET_GENERATE_ASPNET_CERTIFICATE'],'false')
+
     def test_exited_child_retaining_windows_handle_is_not_live(self):
         # Keep Popen's Windows handle alive after wait(). OpenProcess can still
         # succeed here; the process object must be tested for termination.

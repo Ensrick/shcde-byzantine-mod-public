@@ -435,3 +435,6 @@ Author requires every approved6 coat/7 Sentinel round pattern before another gam
 ### R167 queue recovery - 2026-10-15
 
 Second base RAM stop and retry-process-state error preserved/reproduced. Corrected actual Windows retained-handle regression;7 queue checks PASS. Own12GiB stable30s native launch floor, live2GiB reserve unchanged; all29 scenes/camera/render/material inputs retained. production/r167/README.md and RECOVERY.json. Base remains1/29 complete, new variants0/319; no installation/game/desktop changes or author test request.
+### R168 private frozen helper and storage-safe restart - 2026-10-20
+
+Shared helper source drift stopped R165. Exact original helper now bound only in native child; current shared storage helper untouched and old review entry disabled. Actual1phase/eight-facing32-image native comparison: alpha/IDs/camera/seats/shadows exact, one RGB beauty pixel differs one level; full bank not proven. Probe intermediates removed.8 queue tests; current200GiB-plus-peak storage guard and child-only environment verified. production/r168/README.md and RECOVERY.json. Base1/29, variants0/319; export/review/residency/install/silent candidate startup/author QA still OPEN. No source model/runtime/game/desktop changes.

@@ -1,0 +1,14 @@
+test_capacity_archive_preserves_partial_and_other_actions (__main__.QueueChecks.test_capacity_archive_preserves_partial_and_other_actions) ... ok
+test_exited_child_retaining_windows_handle_is_not_live (__main__.QueueChecks.test_exited_child_retaining_windows_handle_is_not_live) ... ok
+test_live_worker_outputs_are_protected (__main__.QueueChecks.test_live_worker_outputs_are_protected) ... ok
+test_nonzero_owned_child_refuses_next_stage (__main__.QueueChecks.test_nonzero_owned_child_refuses_next_stage) ... ok
+test_only_memory_guard_failure_may_resume (__main__.QueueChecks.test_only_memory_guard_failure_may_resume) ... ok
+STAGE COMPLETE fixture-bootstrap 0.0 seconds
+test_production_storage_guard_and_native_bootstrap_arguments (__main__.QueueChecks.test_production_storage_guard_and_native_bootstrap_arguments) ... ok
+test_startup_failure_is_recorded_and_unlocks (__main__.QueueChecks.test_startup_failure_is_recorded_and_unlocks) ... ok
+test_status_keyword_has_no_parameter_collision (__main__.QueueChecks.test_status_keyword_has_no_parameter_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.086s
+
+OK

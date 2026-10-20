@@ -104,7 +104,7 @@ def main():
         audit = json.loads(base.read_bytes())
         assert audit['complete_bank'] and audit['complete_actions'] == 29 and audit['upper_pixels_in_lower'] == 0
         assert audit['inputs_sha256'] == driver.sha(S / 'inputs.json') and audit['exporter_sha256'] == driver.sha(S / 'render.py')
-        assert shutil.disk_usage(O).free >= 50 * driver.GiB, 'Complete variant export needs disk headroom; no cleanup is attempted'
+        assert shutil.disk_usage(O).free >= plan['minimum_free_disk_bytes'] + plan['storage_peak_gib'] * driver.GiB, 'Complete variant export needs current reserve plus peak output; no cleanup is attempted'
         for row in plan['actions']:
             action = row['id']
             for family, keys in [('coat', plan['coats'][1:]), ('shield', plan['shields'][1:])]:

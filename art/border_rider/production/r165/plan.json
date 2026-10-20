@@ -2679,16 +2679,18 @@
     "art/border_rider/production/r164/run_pilot_checks.py": "2dd8fc59a35b55331bfed2354f35465c4d0f43e0d7f09a1a338f840e1e5062e6",
     "art/border_rider/production/r164/semantic_probe.py": "bd56e0a908cdd7bbc3db6639fac99faf561b9bbde6ec64a967d0edfbde1416f7",
     "art/border_rider/production/r164/inputs.json": "fefbe33e4448665bd1b66343611bc7d790b46b68ce736038262c22cb56402478",
-    "art/border_rider/production/r165/run_bank.py": "b880915506150ca0c5910e981067139c74c45ce1bdb0e13aacfc290a895dfa73",
+    "art/border_rider/production/r165/run_bank.py": "bf087925509c2edf7adedbcc36ecac9d73536c162fa7feed19052f4eed49f26e",
     "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
     "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
     "art/hoplite/gear/sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
-    "art/hoplite/actions/b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
     "art/hoplite/actions/b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
     "art/hoplite/sprites/carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
     "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
     "art/tools/attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
-    "art/border_rider/production/r165/capacity_resume.py": "69141e52b8d34d587c1783ba6c9ab1de95c28902f225fb2529d1fc5212696187"
+    "art/border_rider/production/r165/capacity_resume.py": "69141e52b8d34d587c1783ba6c9ab1de95c28902f225fb2529d1fc5212696187",
+    "art/border_rider/production/r168/bootstrap.py": "bd9478a8b2c29149efb22de0375f3bc172735df1003d2bcd6aff7663538e2862",
+    "art/border_rider/production/r168/frozen/b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art/border_rider/production/r168/frozen/manifest.json": "75ddfc0add65b9e93c80d891f0dc2fb200beef601aca479a52ec963879f1ba94"
   },
   "shared_helper_git_blobs": {
     "art/hoplite/sprites/render_sprites.py": "d0354d343b3a8f1631612dd994b397d224ff5938",
@@ -2709,8 +2711,8 @@
     "raw_seconds": 575.8
   },
   "estimated_full_scratch_bytes": 27917287424,
-  "required_start_free_disk_bytes": 59055800320,
-  "minimum_free_disk_bytes": 26843545600,
+  "required_start_free_disk_bytes": 257698037760,
+  "minimum_free_disk_bytes": 214748364800,
   "launch_free_memory_bytes": 12884901888,
   "live_free_memory_reserve_bytes": 2147483648,
   "workers": 1,
@@ -2722,5 +2724,12 @@
   "capacity_wait_limit_seconds": 21600,
   "capacity_retry_limit": 2,
   "capacity_recovery": "art/border_rider/production/r167/README.md",
-  "capacity_prior_plans_preserved": "art/border_rider/production/r167/_work/failure"
+  "capacity_prior_plans_preserved": "art/border_rider/production/r167/_work/failure",
+  "native_python_bootstrap": "art/border_rider/production/r168/bootstrap.py",
+  "storage_preflight_script": ".storage-maintenance/Invoke-AIStorageMaintenance.ps1",
+  "storage_output_directory": "art/border_rider/production/r164/_work",
+  "temporary_directory": "art/border_rider/production/r165/_work/native_temp",
+  "storage_peak_gib": 40,
+  "frozen_dependency_recovery": "art/border_rider/production/r168/README.md",
+  "native_factory_startup": true
 }
