@@ -42,8 +42,9 @@ project component and every AI session, including companion repositories.
    unintended changes. Record unresolved risks instead of declaring them passed.
 8. Before deployment, complete the applicable build/static/integration gates,
    version and changelog, committed-source installer, baseline verification and
-   rollback receipt. Never launch the game or operate the desktop to get around
-   the author's testing preference. If necessary live evidence is unavailable,
+   rollback receipt. Before author testing, verify the installed candidate through
+   the silent background launch in [CONVENTIONS.md](CONVENTIONS.md) section10.
+   Never operate the desktop. If required live evidence is unavailable,
    say so and keep the candidate/issue pending; do not invent results.
 9. Close only after the original failure and **every in-scope acceptance
    condition** are verified on the corrected installed version. Record exact
