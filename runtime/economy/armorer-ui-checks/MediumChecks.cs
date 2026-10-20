@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Reflection;
 using System.Linq;
 using ByzantineArmorerUI;
 
@@ -9,6 +11,7 @@ internal static class MediumChecks
     private static void Check(bool value, string name) { if (!value) throw new Exception(name); checks++; }
     internal static void Run()
     {
+        ReadyAdoptionFailureChecks();
         var fresh = new MediumState();
         var emptyArmory = new RackSpace(1, new ArmorerIdentity(1, 1), 0);
         int startingGold = 30;
@@ -86,4 +89,43 @@ internal static class MediumChecks
         }
         Console.WriteLine($"Medium economy checks passed: {checks}. Native hooks and rendered UI still require in-game validation.");
     }
+    // Controlled Dictionary comparer failure; no real OOM or native code.
+    private sealed class FailingReadyComparer : IEqualityComparer<uint>
+    {
+        internal uint Target;
+        internal int FailOnHash, TargetHashes;
+        public bool Equals(uint x, uint y) => x == y;
+        public int GetHashCode(uint value)
+        {
+            if (value == Target && ++TargetHashes == FailOnHash)
+                throw new InvalidOperationException("Injected Ready batch-key insertion failure.");
+            return value.GetHashCode();
+        }
+    }
+    private static void ReadyAdoptionFailureChecks()
+    {
+        var comparer = new FailingReadyComparer { Target = 2000, FailOnHash = 2 };
+        var state = new MediumState();
+        // Only an owned managed fixture is changed. Production keeps its normal
+        // uint comparer/readonly dictionary. Hash1 is ContainsKey; hash2 is Add.
+        typeof(MediumState).GetField("Batches", BindingFlags.Instance | BindingFlags.NonPublic)
+            .SetValue(state, new Dictionary<uint, MediumBatch>(comparer));
+        var workshop = new ArmorerIdentity(501, 1);
+        var batch = new MediumBatch { WorkerSlot = 10, WorkerGlobal = 1000, WorkshopSlot = 17,
+            Workshop = workshop, Phase = BatchPhase.Ready, Yield = 2 };
+        state.Batches.Add(1000, batch);
+        byte[] before = state.Save(); bool rejected = false;
+        try { state.AdoptReady(workshop, 20, 2000); }
+        catch (InvalidOperationException ex) { rejected = ex.Message == "Injected Ready batch-key insertion failure."; }
+        Check(rejected, "The controlled fault reached actual AdoptReady new-key insertion.");
+        Check(before.SequenceEqual(state.Save()) && state.Batches.Count == 1 &&
+            state.Batches.TryGetValue(1000, out var retained) && ReferenceEquals(retained, batch) &&
+            batch.WorkerGlobal == 1000 && batch.WorkerSlot == 10,
+            "Failed Ready adoption preserves the exact already-made batch, identity and saved state.");
+        Check(state.AdoptReady(workshop, 20, 2000) == batch && state.Batches.Count == 1 &&
+            !state.Batches.ContainsKey(1000) && ReferenceEquals(state.Batches[2000], batch) &&
+            batch.WorkerGlobal == 2000 && batch.WorkerSlot == 20 && batch.Phase == BatchPhase.Ready,
+            "A later replacement retries and adopts the same finished stock exactly once.");
+    }
+
 }

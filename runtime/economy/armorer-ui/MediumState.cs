@@ -43,7 +43,11 @@ namespace ByzantineArmorerUI
             if (!workshop.Valid || slot <= 0 || global == 0 || Batches.ContainsKey(global)) return null;
             var batch = Batches.Values.FirstOrDefault(b => b.Phase == BatchPhase.Ready && b.Workshop.Equals(workshop));
             if (batch == null) return null;
-            Batches.Remove(batch.WorkerGlobal); batch.WorkerGlobal = global; batch.WorkerSlot = slot; Batches.Add(global, batch);
+            // Register first: an insertion failure must leave the already-made
+            // stock at its original key and identity for a later replacement worker.
+            uint priorGlobal = batch.WorkerGlobal;
+            Batches.Add(global, batch);
+            Batches.Remove(priorGlobal); batch.WorkerGlobal = global; batch.WorkerSlot = slot;
             return batch;
         }
         internal int Count(RackSpace rack) => Racks.TryGetValue(rack.Slot, out var row) && row.Identity.Equals(rack.Identity) ? row.Count : 0;

@@ -5,6 +5,21 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## Unreleased: finished-stock worker adoption (2026-10-20)
+
+Source and managed regression qualified; not built as a production plugin or installed.
+Register a replacement worker's batch key before removing the original key or changing
+the batch identity. If registration fails, already-made Medium stock remains available
+to the original identity and a later replacement can retry. Three new checks execute
+the real MediumState.AdoptReady method with a controlled Dictionary insertion fault.
+The old method fails the preservation assertion; the correction and existing suites
+pass with zero build warnings/errors. This is not real OOM or native worker validation.
+
+Pre-iron admission, cancellable delivery and native coexistence remain open. No save
+schema, production policy, plugin version or installed bytes change in this commit.
+The eventual production package needs a new version and coordinated Goods contract
+qualification; the held Goods0.1.2 package is unchanged.
+
 ## 0.2.5 (2026-10-11)
 
 INSTALLED 2026-10-11 22:42, author verdict pending (ISSUES.md FWP-D1-02; receipt

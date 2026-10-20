@@ -105,9 +105,9 @@ change, and interrupted/deleted workers before Lamellar production is enabled.
 ## Current production-path audit, 2026-10-20
 
 Medium production is deployed: Armorer0.2.5 DLL `be1de023` and info `9fe5a37e`
-match receipt `runtime/abi/receipts/20261011-224158.json`. Current MediumEconomy
-(`84a07198`) and MediumState (`bc766fb5`) sources are byte-identical to that
-receipt's source1d70ac2a. This is a receipt/source join, not independent installed
+match receipt `runtime/abi/receipts/20261011-224158.json`. At collection, MediumEconomy
+(`84a07198`) and MediumState (`bc766fb5`) sources were byte-identical to that
+receipt's source1d70ac2a; the later narrow State correction is recorded below. This is a receipt/source join, not independent installed
 IL or live callback verification. Goods0.1.1 is separately deployed. The old
 P-11 source-only/no-live-good summary is superseded; author acceptance stays open.
 
@@ -129,7 +129,7 @@ and refused Medium paths; branch relocation/register/stack semantics and exact
 RedBird continuation support still require verification. An accepted path would
 preserve existing success bookkeeping once. Refusal must retain already-made
 stock and skip success effects; it must not refund the earlier valid iron.
-Native counter/event meanings remain unresolved. Normal tick lock ownership is
+Native counter/event meanings are resolved in the follow-up below. Normal tick lock ownership is
 now established statically below; runtime and alternative entries are unproved.
 The cancellation stub still requires implementation and qualification.
 
@@ -172,3 +172,49 @@ coexistence remain unobserved. Lock report `89d12408` and exact inputs are under
 These read-only findings reduce the implementation unknowns; they do not prove
 atomicity or repair production accounting. No build, hook construction, native
 target invocation, game launch or installation occurred in either follow-up.
+### Finished-stock correction and delivery follow-up, 2026-10-20
+
+Only Ready-batch worker adoption has a qualified source correction. The new key
+is inserted before removal of the old key or identity mutation, so insertion
+failure preserves already-made stock. The same actual MediumState.AdoptReady
+regression ran against the old and corrected sources. A controlled Dictionary
+comparer throws at the actual new-key Add: the old method exits1 at the exact
+preservation assertion; the corrected method passes all three new assertions
+and the existing five managed suites. Both builds have zero warnings/errors.
+The private handled entry boundary is identical in both runs and changes no
+production/test method body. This is not real OOM, a native worker invocation,
+rendered UI testing or full production compilation.
+
+The bounded run completed in5.85s, left zero owned active processes, and preserved
+all declared inputs and persistent environment values/types. Result `c9d8702a`
+and Job receipt `4462bc94` are under
+`_work/startup-resume-20261020-1/p11-ready-adoption-checks-job-1/`.
+The full pre-iron draft `f03c1347` remains rejected and private: retaining an
+ordinary Forging row after ambiguous native entry is not recovery, and restoring
+masked iron could overwrite a nested change. The small adoption fix does not
+resolve either problem. Save/load bytes/schema, output/pickup/yield and delivery
+are unchanged. Installed Armorer0.2.5 and the held Goods0.1.2 package are unchanged;
+a later production version needs coordinated contract/build/install/launch gates.
+
+Passive native and shipped-managed tracing now identifies delivery success
+effects precisely: `13DA3B` increments aggregate weapons_produced; `13DA4B`
+queues owner-gated Weapon_Stored(3), adding one toward Store_1000_Weapons;
+`13DA5E` decrements native carry, and the existing latch can queue
+FX_STOCK_WEAPON(39). The aggregate is displayed/ranked in the mission-over UI
+and can contribute its one-point production award. This establishes reachable
+effects, not an observed live overcount or every scoring formula.
+
+An accepted Medium deposit must commit one virtual suit/carry decrement and
+execute that native success tail once. A retry must retain the load and skip
+all success effects. Medium's separate Goods Produced metric is already credited
+at forge/pickup and must not be credited again at delivery. Bookkeeping report
+`8bfc904b` is in `p11-delivery-bookkeeping-audit-1` under the same private root.
+
+Public RedBird AddInline plus X64FastcallSafe offers a concrete single-hook
+route, following the existing SDK finder-hook pattern. The delegate can use a
+64-bit RAX decision and custom branches without an unavailable context RIP field.
+It must remain rooted independently of the not-yet-published transaction handle.
+Report `7ec5a812` in `p11-redbird-inline-composition-audit-1` records that API
+boundary; no construction/generation/native execution proved this route here.
+The separate delivery source draft is still private and unqualified. Full P-11
+admission/delivery, native lifecycle/coexistence and author acceptance remain open.
