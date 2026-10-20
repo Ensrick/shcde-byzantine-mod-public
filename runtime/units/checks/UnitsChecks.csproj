@@ -8,6 +8,8 @@
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SelectionBarSourceUnderTest Condition="'$(SelectionBarSourceUnderTest)' == ''">../src/SelectionBar.cs</SelectionBarSourceUnderTest>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
     <GameDir Condition="'$(GameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition</GameDir>
     <SourceArtUnityCore Condition="'$(SourceArtUnityCore)' == ''">$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll</SourceArtUnityCore>
@@ -15,6 +17,9 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="SelectionBarChecks.cs" />
+    <Compile Include="SelectionBarRuntimeChecks.cs" />
+    <Compile Include="SelectionBarBoundaryDoubles.cs" />
+    <Compile Include="$(SelectionBarSourceUnderTest)" Link="SelectionBar.cs" />
     <Compile Include="MissingSlotLogChecks.cs" />
     <Compile Include="..\src\MissingSlotLogBudget.cs" Link="MissingSlotLogBudget.cs" />
     <Compile Include="SpriteLogChecks.cs" />

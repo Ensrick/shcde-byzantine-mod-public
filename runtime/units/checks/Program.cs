@@ -31,6 +31,16 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--selection-bar-runtime-only")
+        {
+            SelectionBarRuntimeChecks.Result result = SelectionBarRuntimeChecks.Check(Report);
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                schema = "units-actual-selection-bar-managed-checks/1", rawExit = failures == 0 ? 0 : 1,
+                totalCases = result.TotalCases, failedNames = result.FailedNames,
+                scope = "Actual SelectionBar and Policy source; typed doubled Noesis/hook/log/native boundaries; no native detour lifetime, game, UI, production build or install acceptance"
+            }));
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 1 && args[0] == "--vanguard-route-logs-only")
         {
             VanguardLogChecks.Result result = VanguardLogChecks.Check(Report);

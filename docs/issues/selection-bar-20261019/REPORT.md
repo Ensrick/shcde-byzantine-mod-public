@@ -43,3 +43,34 @@ Checkout-local receipts below are under `_work/bc7-dds-20261012/`; they suppleme
 - `owning5-fullyheld-6d-4/scope-policy-proposal-1/ROOT_DECISION.json`: `47a0819e26490b04dffc873428dcc7ea55d28bffe86f651cfe1dba73e705fb6b`; Units policy protects active selection. Prior Start authority: `8f227c9c630c61241a0ba3e9006bc5b32016efbe47efdbf4355bfa69070405c6`, methods[19], EXPLICIT_NEW_SELECTIONBAR_CONSTRUCTOR_BEHAVIOR_NOT_DDS.
 - Default-off source diff: `613a7f1e7ae2d455c8df92e1d55d207396fdd076d73242eb647fb7eaa39a3e72`; subsequently admitted by f98b53eb above.
 - Live GitHub snapshot: `dds-followups-20261018-1/backlog-20261019-1/github-open-issues-live-20261019-1/READBACK.json`, `0411c79b8a6fe4a1749d4b89c7baa8201552bcb47f765dbbcad475ea85daa9d4`, issues[62]. Scope comes from its exact #64 body; open-query membership supplies the recorded open state.
+## 2026-10-20 Command and fault recovery source corrections
+
+Two source concerns are corrected and qualified offline; #64 remains OPEN and
+the feature remains default-off and uninstalled. Carrier clicks now latch the
+first native dispatch attempt. A partial native effect, logging failure or HUD
+refresh exception cannot fall through to a second, broader type-wide action.
+Before dispatch, native fallback remains available. Paused behavior is preserved.
+
+Fault handling attempts owned-button hiding, page/current-page reset and native
+setup independently, before protected diagnostics. It retains the primary
+exception and does not declare failed paging restoration complete. Diagnostics
+distinguish native restoration from incomplete overlay cleanup; even exception
+formatting occurs within the protected logging action.
+
+The existing UnitsChecks family now compiles the actual SelectionBar and Policy
+with explicitly doubled Noesis, hooks, logging, native calls and placement.
+Original source reproduces 13 expected failing fault cases and passes the pause
+control; these characterize two corrections, not 13 independent bugs. Review
+caught inaccurate recovery status, then an introduced unprotected formatter.
+The intermediate candidate fails the added formatter case; the final candidate
+passes all 15 cases. Actual compiler/test exits, stable selected inputs and
+zero-process job closure are retained. Original and intermediate evidence is
+unchanged; no broad unrelated suite was replayed.
+
+Full HUD replacement/button ownership, failed-restoration retry, reentrant
+teardown, actual dispatcher/thread ownership and native hook lifetime remain
+OPEN. This is not a production-plugin build, active UI or author acceptance.
+Selection policy and the exact pending SE rollout package remain unchanged.
+Evidence: local ignored `selection-bar-source-audit-1/private-correction-4`,
+closed readback 0dbc7ed3 (10,968 bytes), full patch 0b018bb5 (51,345 bytes).
+

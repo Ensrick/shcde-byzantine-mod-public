@@ -61,6 +61,7 @@ namespace ByzantineUnits
         private ClickDelegate leftOriginal, rightOriginal;
         private HUD_Troops attachedPanel;
         private bool disposed, faulted, pagesOverridden;
+        private Exception firstFault;
         private int faultSkips, lastCounterTick = int.MinValue;
 
         // ByzantinePreview's owners (PreviewPlugin.hoplites / borderRiders), bound by reflection.
@@ -312,9 +313,10 @@ namespace ByzantineUnits
         private void RestoreNativePaging(HUD_Troops hud)
         {
             if (!pagesOverridden) return;
-            pagesOverridden = false;
             pagesField.SetValue(hud, 1);
+            currentPageField.SetValue(hud, 0);
             setupOriginal(hud);
+            pagesOverridden = false;
         }
 
         private void SetPageButtons(HUD_Troops hud, int pages, int page)
@@ -418,8 +420,9 @@ namespace ByzantineUnits
                 if (disposed || faulted || !CanPresent()) return;
                 Selected selection = Capture();
                 if (selection == null) return;
+                bool nativeAttempted = false;
                 SelectWhere(selection, SelectionBarPolicy.KindClick(selection.Kinds, kind, left),
-                    SelectionBarPolicy.Kinds[kind].DisplayName, left);
+                    SelectionBarPolicy.Kinds[kind].DisplayName, left, ref nativeAttempted);
             }
             catch (Exception error) { Once("kind-click", true, "Selection-bar group click failed: " + error.Message); }
         }
@@ -434,6 +437,7 @@ namespace ByzantineUnits
         /// </summary>
         private void CarrierClick(MainViewModel self, object parameter, bool left)
         {
+            bool nativeAttempted = false;
             try
             {
                 if (!disposed && !faulted && self != null && CanPresent())
@@ -445,17 +449,24 @@ namespace ByzantineUnits
                         if (selection != null && SelectionBarPolicy.CarrierClickByIds(selection.Types, selection.Kinds, type))
                         {
                             SelectWhere(selection, SelectionBarPolicy.CarrierClick(selection.Types, selection.Kinds, type, left),
-                                SelectionBarPolicy.CarrierOf(type).Button, left);
+                                SelectionBarPolicy.CarrierOf(type).Button, left, ref nativeAttempted);
                             return;
                         }
                     }
                 }
             }
-            catch (Exception error) { Once("carrier-click", true, "Carrier group click fell back to native: " + error.Message); }
-            (left ? leftOriginal : rightOriginal)(self, parameter);
+            catch (Exception error)
+            {
+                // An attempted native call may have changed selection before throwing. Never follow
+                // it with the broader type-based action, including after logging or refresh fails.
+                try { Once("carrier-click", true, "Carrier group click failed" +
+                    (nativeAttempted ? " after native dispatch; no second action: " : " before native dispatch; using native: ") + error.Message); }
+                catch (Exception) { /* Diagnostics must not decide whether selection is dispatched twice. */ }
+            }
+            if (!nativeAttempted) (left ? leftOriginal : rightOriginal)(self, parameter);
         }
 
-        private void SelectWhere(Selected selection, Func<int, bool> keep, string target, bool left)
+        private void SelectWhere(Selected selection, Func<int, bool> keep, string target, bool left, ref bool nativeAttempted)
         {
             // Native ignores group clicks while paused (EditorDirector.removeSelectedChimpTypes); so do we.
             if (Director.instance != null && Director.instance.Paused) return;
@@ -467,8 +478,15 @@ namespace ByzantineUnits
                 // Nothing kept: deselect by type, the game's own path, once per selected type.
                 if (none)
                     foreach (int type in new HashSet<int>(selection.Types))
+                    {
+                        nativeAttempted = true;
                         global::EngineInterface.GameAction(global::Enums.GameActionCommand.Troops_DeSelectType, 0, type);
-                else global::EngineInterface.TroopSelectionChanged(drop);
+                    }
+                else
+                {
+                    nativeAttempted = true;
+                    global::EngineInterface.TroopSelectionChanged(drop);
+                }
             }
             if (loggedOnce.Add("first-click:" + target + ":" + left))
                 Bz("summary", false, "event", "first_click", "target", target, "button", left ? "left" : "right",
@@ -481,17 +499,41 @@ namespace ByzantineUnits
         private void Fault(string where, Exception error, HUD_Troops hud)
         {
             faulted = true;
-            HideButtons();
+            if (firstFault == null) firstFault = error;
             splitCarriers.Clear();
-            Bz("fault", true, "state", "faulted", "where", where, "error", error.GetType().Name + ": " + error.Message,
-                "result", "native_layout_for_session");
-            log.LogWarning("Selection bar fell back to the native layout for this session. " + error);
-            try
+            Exception recoveryError = null;
+            bool cleanupComplete = true;
+            foreach (Button button in new List<Button>(buttons.Values))
+                if (button != null) cleanupComplete &= Recover(() => button.Visibility = Visibility.Hidden, ref recoveryError);
+
+            // Keep the hook/trampoline alive while restoring native state. One failed cleanup step
+            // must not prevent the remaining steps, and a failed reset is not marked complete.
+            bool restored = true;
+            if (pagesOverridden)
             {
-                if (pagesOverridden) { pagesOverridden = false; pagesField.SetValue(hud, 1); }
-                setupOriginal(hud);
+                restored &= Recover(() => pagesField.SetValue(hud, 1), ref recoveryError);
+                restored &= Recover(() => currentPageField.SetValue(hud, 0), ref recoveryError);
             }
-            catch (Exception again) { log.LogWarning("Native troop bar re-layout after the fault failed: " + again.Message); }
+            restored &= Recover(() => setupOriginal(hud), ref recoveryError);
+            if (restored) pagesOverridden = false;
+            string result = restored
+                ? (cleanupComplete ? "native_layout_restored" : "native_restored_cleanup_incomplete")
+                : (cleanupComplete ? "native_restore_failed" : "native_restore_failed_cleanup_incomplete");
+            Recover(() => Bz("fault", true, "state", "faulted", "where", where,
+                "error", firstFault.GetType().Name + ": " + firstFault.Message,
+                "result", result, "native_restored", restored ? 1 : 0,
+                "cleanup_complete", cleanupComplete ? 1 : 0), ref recoveryError);
+            Recover(() => log.LogWarning("Selection bar disabled for this session after a fault. Native layout restoration: " +
+                (restored ? "complete" : "FAILED") + "; custom overlay cleanup: " +
+                (cleanupComplete ? "complete" : "incomplete") + ". " + firstFault), ref recoveryError);
+            if (recoveryError != null)
+                Recover(() => log.LogWarning("Native troop bar recovery also failed: " + recoveryError.Message), ref recoveryError);
+        }
+
+        private static bool Recover(Action action, ref Exception firstError)
+        {
+            try { action(); return true; }
+            catch (Exception error) { if (firstError == null) firstError = error; return false; }
         }
 
         /// <summary>While faulted, one counter line per 400 simulation ticks at most: never silent.</summary>
