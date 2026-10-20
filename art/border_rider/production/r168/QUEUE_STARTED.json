@@ -1,0 +1,38 @@
+{
+  "source_commit": "9ec8392707",
+  "recorded_utc": "2026-10-20T18:24:06.680743+00:00",
+  "base": {
+    "schema": "border-rider-r165-capacity-queue/1",
+    "worker_pid": 37972,
+    "started_utc": "2026-10-20T18:20:12.906877+00:00",
+    "attempts": 0,
+    "capacity_archives": [
+      "art/border_rider/production/r165/_work/capacity_stops/moving_aim_1_raw_20261020-132012"
+    ],
+    "installed": false,
+    "required_available_memory_bytes": 12884901888,
+    "stable_seconds": 30,
+    "state": "waiting-for-capacity",
+    "available_memory_bytes": 12333207552,
+    "consecutive_capacity_seconds": 0,
+    "export_worker_pid": null,
+    "updated_utc": "2026-10-20T18:24:03.007806+00:00"
+  },
+  "variant": {
+    "schema": "border-rider-r166-variant-progress/1",
+    "worker_pid": 31200,
+    "started_utc": "2026-10-20T18:20:12.922578+00:00",
+    "completed": [],
+    "expected_variant_jobs": 319,
+    "coat_options": 6,
+    "shield_options": 7,
+    "processes": [],
+    "installed": false,
+    "state": "waiting-for-complete-base",
+    "child_pid": null,
+    "updated_utc": "2026-10-20T18:24:05.035107+00:00"
+  },
+  "native_rendering_started": false,
+  "note": "Dated restored-queue snapshot; live progress paths are authoritative. RAM fluctuates below12GiB; wait is not native completion.",
+  "installed": false
+}
