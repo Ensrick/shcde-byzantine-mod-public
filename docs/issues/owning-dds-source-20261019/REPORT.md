@@ -200,8 +200,13 @@ closes1 and all input/artifact joins. It did not edit the dispatcher, invent the
 unpublished original INPUTS_AFTER file, or rerun any gate/build.
 
 The current candidate remains explicitly nondeployable. Installed e612/SE2.14.2
-is unchanged. Package metadata still needs final-cohort rebasing and admission;
-the old nine JSON proposals bind older DLLs. No source-build proof is permission
+is unchanged by this offline qualification. Final C1 metadata and its DLL binding
+map are committed (`f831f79c0`), with Landscape's separate binding at `9ff47ceaa`.
+The existing seven-DLL/six-metadata coordinated stage passed the
+[offline candidate gate](../coordinated-dependent-candidate-20261019/REPORT.md).
+The older nine-metadata proposals remain historical; no rebasing is needed for
+the selected bundle. Fresh exact pair/source/preimage admission and the locked
+coordinated installation gates remain required before game placement. No source-build proof is permission
 to update SE or install the five alone. Native initialization/time/hooks, real
 rendering and author acceptance remain open, as do measured startup/RAM/FPS and
 action-latency improvements. The current portable evidence map is

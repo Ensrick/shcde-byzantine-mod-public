@@ -194,3 +194,57 @@ SHA-256 62dcb05f2707bd14e104f6aad841a8ae9871c4bbe5f584dc66ced34e32d60ce6.
 PERF-01 stays OPEN. The agent owns further feasible diagnostics before any
 author test request; visual/feel acceptance remains with the author.
 
+## 2026-10-20 resumed investigation and release reconciliation
+
+State: **OPEN; no production stall/performance fix installed**. The author
+challenged the premature stopping point. The prior phase completed diagnostic
+instrumentation and documentation; its two successful startup subchecks do not
+establish resolution of the original stall or acceptable action performance.
+The explicit every-feasible-issue goal is active again.
+
+The historical three-PNG/three-SourceO-DDS benchmark did not show a loading
+improvement: recorded menu-stage values were about 39.0-39.3 versus 41.0-41.3
+seconds, with menu private memory about 5.86 versus 5.91 GiB. The candidate also
+had a Fire refusal, so this is not DDS-only causality. That cohort was subsequently
+repaired to the currently installed e612 cohort. A completed repeated
+loading/menu-RAM benchmark of that corrected cohort is still absent. Current G0
+startup checks and the historical batch benchmark remain distinct observations.
+
+Final C1 metadata was already committed and the coordinated seven-DLL/six-info
+stage already passed offline ABI32 and SDK11. The owning-source status still
+described old metadata work as pending; that stale statement is corrected
+without rebuilding or rewriting the valid bundle. Fresh readback of all13
+staged files and their installed replacement preimages passed; the separate
+analyst verified all108 current installed DLLs still match the preserved cohort.
+The original reporter configuration remains unchanged at bb4f98a7.
+
+Fresh official currency confirms latest supported SE2.14.3, while installed SE
+remains2.14.2. The existing staged SE2.14.3/seven-dependent selection is still
+uninstalled. A new, bounded ABI check additionally proved the exact d77 G0
+harness links against that future selection: one target, zero errors/warnings,
+370/370 static SE patterns; no game/native execution is implied.
+
+Earlier usable dump analysis found a candidate JIT .ctor token06001657 around
+its earlier null-read PC. Its class fields are absent from captured memory.
+This does not identify the final event, a plugin owner or the stall cause.
+The final dump remains unusable. No further broad dump scan is justified by
+that missing evidence. The known Border Rider refusal disables its action bank
+before creating a driver and is not established as the stall cause; its rejected
+R138 bank must stay disabled.
+
+At this check no game was running and about5.6GiB RAM was free, below the existing
+8GiB G0 recipe start requirement. No launch or floor relaxation occurred.
+The next measurement uses the existing collector with exact selected-harness
+pins; its hardcoded old-SE identity and batch labels need a small reviewed
+successor before measuring an updated cohort. No G0 soak duration option exists;
+raising the runner timeout cannot create one.
+
+Current small evidence is under _work/startup-resume-20261020-1:
+CURRENT_BUNDLE_READBACK.json; metadata-rebase-1/HANDOFF.json;
+script-extender-currency.json; native-evidence-1/RESULT.json;
+g0-se2143-abi-1/ABI.json; benchmark-readiness-1/HANDOFF.json.
+Controlled installation, exact-version authorization, safe-resource launch,
+native coexistence and repeated measured performance remain separate gates.
+No issue is closed and no author test request is being substituted for agent
+verification.
+
