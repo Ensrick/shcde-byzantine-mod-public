@@ -8,6 +8,7 @@ namespace ByzantineGoodsIntegration
 {
     internal sealed class GoodsPanel
     {
+        private readonly PublishedViewModel viewModels = new PublishedViewModel();
         private readonly Integration runtime;
         private readonly string assets;
         private HUD_Scenario scenario;
@@ -20,14 +21,14 @@ namespace ByzantineGoodsIntegration
         internal GoodsPanel(Integration owner, string assetDirectory) { runtime = owner; assets = assetDirectory; }
         internal void Update()
         {
-            var vm = MainViewModel.Instance;
+            var vm = viewModels.ReadLoaded();
             if (vm == null) return;
             if (!scenarioFailed && vm.HUDScenario != null)
             {
                 try
                 {
                     if (!ReferenceEquals(scenario, vm.HUDScenario)) AttachScenario(vm.HUDScenario, vm);
-                    if (tradeButton != null && EditingTrading)
+                    if (tradeButton != null && IsEditingTrading(vm))
                     {
                         bool allowed = runtime.TradingAllowed();
                         PropEx.SetTextRight(tradeButton, Translate.Instance.lookUpText(global::Enums.eTextSections.TEXT_SCENARIO,
@@ -56,8 +57,9 @@ namespace ByzantineGoodsIntegration
             }
             else if (summary != null) summary.Visibility = Visibility.Hidden;
         }
-        internal bool EditingTrading => traderGrid?.IsVisible == true &&
-            MainViewModel.Instance?.ScenarioEditorMode == global::Enums.ScenarioViews.TradedGoods;
+        internal bool EditingTrading => IsEditingTrading(viewModels.ReadLoaded());
+        internal bool IsEditingTrading(MainViewModel vm) => vm != null && traderGrid?.IsVisible == true &&
+            vm.ScenarioEditorMode == global::Enums.ScenarioViews.TradedGoods;
         private void AttachScenario(HUD_Scenario target, MainViewModel vm)
         {
             scenario = target;

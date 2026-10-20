@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace ByzantineGoodsIntegration
 {
-    [BepInPlugin(Guid, "Byzantine Medium goods integration", "0.1.1")]
+    [BepInPlugin(Guid, "Byzantine Medium goods integration", "0.1.2")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineArmorerUI")]
     public sealed class Plugin : BaseUnityPlugin
@@ -179,7 +179,7 @@ namespace ByzantineGoodsIntegration
         private void AllNone(MainViewModel self, object parameter)
         {
             nativeAllNone(self, parameter);
-            if (panel.EditingTrading && SinglePlayer && parameter is string command)
+            if (panel.IsEditingTrading(self) && SinglePlayer && parameter is string command)
             {
                 try {
                     if (command == "1000") SetTrading(true);

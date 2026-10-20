@@ -137,3 +137,27 @@ Observe a complete forge/bonus/delivery, buy/sell/recruit and a failed transacti
 compare the Medium result entries and native weapons aggregate. Check victory,
 defeat, restart, old saves and switching to a map with no custom rule. Review
 layout at supported UI scales. Do not close issue58 on offline checks alone.
+## 0.1.2 readiness correction, source qualified
+
+Installed DLL `e39abdd2` calls MainViewModel.get_Instance at GoodsPanel.Update's
+first instruction. Its persistent driver can reach this UI poll from LateUpdate
+without checking publication. This static path is verified from the exact
+installed DLL; it does not prove callback order or the startup exception cause.
+
+The source correction uses a cached, validated private publication field and the
+readiness flag. An unpublished VM stays unavailable; no getter or constructor is
+invoked. Update reuses one read for its direct panel decision, standalone trading
+checks read publication before accessing Noesis, and All/None uses its supplied
+VM after forwarding native once. Policy, saves, counters and visuals are unchanged.
+
+One existing GoodsChecks build/run passes 113 assertions with no warnings/errors,
+Job active zero and stable source/environment bookends. It executes the actual
+reader with a declared managed VM fixture and checks real shipped field metadata;
+it does not execute GoodsPanel/AllNone's native UI. Installed baseline metadata
+receipt `e500da79`, focused receipt `cb47b7d0`, and source packet `4a3b7562` are under
+`_work/startup-resume-20261020-1/medium-goods-*`.
+
+Current deployment remains 0.1.1. Source 0.1.2 requires ordinary committed build,
+current dependency/cohort checks, locked installation and actual silent launch
+before author testing. Issue58/S-ARMOR-05 and the startup issue remain open;
+no NRE, stall or performance improvement is established.

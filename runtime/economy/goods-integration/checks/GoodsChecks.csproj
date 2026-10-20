@@ -6,7 +6,7 @@
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
     <ExtenderDir>$(GameDir)/BepInEx/plugins/000shcdese</ExtenderDir>
   </PropertyGroup>
-  <ItemGroup><Compile Include="Program.cs" /><Compile Include="Fixture.cs" /><Compile Include="../src/MediumGoodsState.cs" /><Compile Include="../src/ArmorerContract.cs" /><Compile Include="../src/EconomyHooks.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="Program.cs" /><Compile Include="Fixture.cs" /><Compile Include="../src/MediumGoodsState.cs" /><Compile Include="../src/ArmorerContract.cs" /><Compile Include="../src/EconomyHooks.cs" /><Compile Include="../src/PublishedViewModel.cs" /></ItemGroup>
   <ItemGroup>
     <Reference Include="SHCDESE"><HintPath>$(ExtenderDir)/SHCDESE.dll</HintPath></Reference>
     <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(GameDir)/BepInEx/core/MonoMod.RuntimeDetour.dll</HintPath></Reference>

@@ -10,7 +10,7 @@ import tarfile
 
 REPO = Path(__file__).resolve().parents[3]
 FOLDER = "runtime/economy/goods-integration"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 DEPENDENCIES = [
     "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll",
     "BepInEx/plugins/ByzantineArmorerUI/assets/medium_armor_normal.png",

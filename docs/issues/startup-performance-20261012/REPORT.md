@@ -847,3 +847,36 @@ optimized cohort or SE update was installed. Exact SE2.14.3 approval remains
 pending before promotion. Closed `b20cf6e4`:
 `_work/startup-resume-20261020-1/g0-rollover-unity-frame-validation-1/CLOSED_READBACK.json`.
 The preceding pending G0 stages are superseded by these actual results.
+### Medium goods UI publication audit and source correction
+
+The exact installed MediumGoods0.1.1 DLL `e39abdd2` has a concrete observer risk:
+GoodsPanel.Update calls MainViewModel.get_Instance at its first instruction.
+Eight bounded Cecil method reads confirm LibraryLoaded registers Integration.Update
+with GoodsDriver; its LateUpdate forwards to the panel with only a disposed guard.
+The separate EditingTrading getter also calls the singleton after grid visibility.
+The one metadata job passes with unchanged11 input pins, raw0/Job0/typed closes1.
+Closed `e500da79` and selected IL `cc4f39a3`:
+`_work/startup-resume-20261020-1/medium-goods-installed-observer-readonly-1/`.
+This proves the installed static route, not execution order or the stall cause.
+
+Source0.1.2 removes those observer getter calls. A small typed reader validates
+cached declared/private/static/exact-type publication metadata before hooks attach,
+waits for the loaded flag and actual publication, and reads replacement values
+without retaining a VM. Direct Update decisions use one captured VM; native
+All/None forwards once then uses its supplied context. Trade policy, saves,
+counters, assets and native algorithms are unchanged. Claude stewardship stays
+recorded; this narrow correction follows the later author goal to work every issue.
+
+Independent source review and one existing GoodsChecks build/run pass113 assertions,
+no warnings/errors, raw0,3.484s/Job0/typed closes1,52 stable input pins and unchanged
+environment values/types. Actual reader runs against a declared managed VM boundary;
+real shipped publication fields are checked as metadata. Native GoodsPanel/AllNone
+UI behavior is not executed. No separate old failing job was manufactured; the
+installed IL supplies the old path evidence. Focused closed `cb47b7d0`, packet
+`4a3b7562` under `_work/startup-resume-20261020-1/medium-goods-published-vm-*`.
+
+This is source-qualified and uninstalled; actual NRE/latency effect remains unknown.
+Ordinary staged-SE production compilation, exact package/static checks and guarded
+installed-candidate launch remain pending. Existing deployed0.1.1 and immutable
+pending13 are unchanged. Fresh official currency still finds2.14.3 latest/live2.14.2
+outdated; exact version approval remains pending.

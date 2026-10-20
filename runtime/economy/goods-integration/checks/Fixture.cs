@@ -62,3 +62,48 @@ namespace ByzantineArmorerUI
         [MethodImpl(MethodImplOptions.NoInlining)] internal void UnrelatedAdd() => OnAdd(null);
     }
 }
+
+// Controlled managed boundary for the production published-instance reader only.
+// The test assembly does not reference Assembly-CSharp, Noesis or Unity.
+namespace CrusaderDE
+{
+    internal sealed class MainViewModel
+    {
+        private static MainViewModel instance;
+        public static bool viewModelLoaded;
+        internal static int ConstructorCalls, GetterCalls;
+        internal static bool ThrowOnConstruction, ThrowOnGetter;
+        internal static Action DuringConstruction;
+
+        internal MainViewModel()
+        {
+            ConstructorCalls++;
+            viewModelLoaded = true;
+            DuringConstruction?.Invoke();
+            if (ThrowOnConstruction) throw new InvalidOperationException("Injected VM constructor failure.");
+        }
+        public static MainViewModel Instance
+        {
+            get
+            {
+                GetterCalls++;
+                if (ThrowOnGetter) throw new InvalidOperationException("Injected lazy getter failure.");
+                if (instance == null) instance = new MainViewModel();
+                return instance;
+            }
+        }
+        internal static void Publish(MainViewModel value) => instance = value;
+        internal static void Reset()
+        {
+            instance = null; viewModelLoaded = false;
+            ConstructorCalls = GetterCalls = 0;
+            ThrowOnConstruction = ThrowOnGetter = false;
+            DuringConstruction = null;
+        }
+    }
+    internal static class PublishedViewModelLookalike
+    {
+        private static MainViewModel instance = null;
+        internal static MainViewModel Read() => instance;
+    }
+}

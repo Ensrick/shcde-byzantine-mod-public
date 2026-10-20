@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2 (source qualified, not installed)
+
+Medium goods UI polling observes the game-published MainViewModel instead of
+calling its lazy singleton getter. The reader validates its private-field
+contract before hooks attach, waits for publication and reads replacements
+without retaining the prior VM. Native All/None forwards once and uses its
+provided view model. Trade policy, accounting, persistence and art are unchanged.
+
+The existing GoodsChecks build and 113 assertions pass with explicit managed
+VM/native-worker test boundaries. Actual shipped publication metadata is checked;
+GoodsPanel/AllNone native UI behavior and startup impact remain unverified.
+The current installation remains 0.1.1. Official-SE production compile/package,
+locked deployment and silent launch must precede author testing. No stock NRE
+or original startup-stall cause/fix is claimed.
+
 ## 0.1.1 (2026-10-11)
 
 INSTALLED 2026-10-11 22:41 through install.ps1, author verdict pending (ISSUES.md

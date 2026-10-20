@@ -41,9 +41,10 @@ internal static class Checks
             return null;
         };
         StateChecks();
+        PublishedViewModelChecks();
         HookChecks();
         ShippedContractChecks();
-        Console.WriteLine("PASS: " + assertions + " policy/persistence/managed-hook assertions. Native worker and GUI calls are simulated; actual shipped private contracts are separately verified. No game launch or writes.");
+        Console.WriteLine("PASS: " + assertions + " policy/persistence/published-VM/managed-hook assertions. Native worker boundary is simulated; GoodsPanel/AllNone runtime behavior is not exercised. Shipped contracts are checked as metadata. No game launch or writes.");
     }
     private static void StateChecks()
     {
@@ -91,6 +92,66 @@ internal static class Checks
         session.BeginLoad(); Require(session.Results()[1, 0] == 0, "new map with no custom payload never inherits old result counters");
         session.Load(restored.Save(true), true); session.Unload(); session.BeginLoad(); session.Load(restored.Save(true), true);
         Require(session.Results()[1, 0] == 2, "duplicate load plus unload/load sequence retains save counters");
+    }
+    private static void PublishedViewModelChecks()
+    {
+        CrusaderDE.MainViewModel.Reset();
+        try
+        {
+            var reader = new PublishedViewModel();
+            CrusaderDE.MainViewModel.ThrowOnConstruction = CrusaderDE.MainViewModel.ThrowOnGetter = true;
+            Require(reader.ReadLoaded() == null, "not-ready VM is not constructed");
+            CrusaderDE.MainViewModel.viewModelLoaded = true;
+            Require(reader.ReadLoaded() == null, "loaded flag before publication remains unavailable");
+            Require(CrusaderDE.MainViewModel.ConstructorCalls == 0 && CrusaderDE.MainViewModel.GetterCalls == 0,
+                "unavailable reads never invoke constructor or lazy getter");
+
+            CrusaderDE.MainViewModel.Reset();
+            bool observedBeforePublication = false;
+            CrusaderDE.MainViewModel.DuringConstruction = () => {
+                observedBeforePublication = CrusaderDE.MainViewModel.viewModelLoaded && reader.ReadLoaded() == null;
+            };
+            var first = new CrusaderDE.MainViewModel();
+            CrusaderDE.MainViewModel.DuringConstruction = null;
+            Require(observedBeforePublication, "constructor readiness flag does not publish a partially constructed VM");
+            Require(reader.ReadLoaded() == null, "completed but unpublished VM remains unavailable");
+            CrusaderDE.MainViewModel.Publish(first);
+            Require(ReferenceEquals(reader.ReadLoaded(), first), "published VM becomes available without reader recreation");
+            var replacement = new CrusaderDE.MainViewModel();
+            CrusaderDE.MainViewModel.Publish(replacement);
+            Require(ReferenceEquals(reader.ReadLoaded(), replacement), "replacement publication is read without retaining the prior VM");
+            CrusaderDE.MainViewModel.Publish(null);
+            Require(reader.ReadLoaded() == null, "cleared publication is unavailable");
+            CrusaderDE.MainViewModel.Publish(first);
+            Require(ReferenceEquals(reader.ReadLoaded(), first), "publication after a clear recovers");
+            CrusaderDE.MainViewModel.viewModelLoaded = false;
+            Require(reader.ReadLoaded() == null, "readiness gate also protects an existing published value");
+            CrusaderDE.MainViewModel.viewModelLoaded = true;
+            CrusaderDE.MainViewModel.ThrowOnConstruction = CrusaderDE.MainViewModel.ThrowOnGetter = true;
+            int constructors = CrusaderDE.MainViewModel.ConstructorCalls;
+            Require(ReferenceEquals(reader.ReadLoaded(), first), "ready read bypasses throwing constructor and getter");
+            Require(CrusaderDE.MainViewModel.ConstructorCalls == constructors && CrusaderDE.MainViewModel.GetterCalls == 0,
+                "all production-reader accesses avoid the lazy getter and new VM construction");
+
+            CrusaderDE.MainViewModel.viewModelLoaded = false;
+            RequirePublishedContractRejected(null, "missing field metadata refuses reader initialization");
+            RequirePublishedContractRejected(typeof(CrusaderDE.MainViewModel).GetField("viewModelLoaded",
+                BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly), "incompatible field metadata refuses reader initialization");
+            RequirePublishedContractRejected(typeof(CrusaderDE.PublishedViewModelLookalike).GetField("instance",
+                BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly), "a lookalike owner cannot satisfy the publication contract");
+            CrusaderDE.MainViewModel.viewModelLoaded = true;
+            Require(ReferenceEquals(new PublishedViewModel().ReadLoaded(), first), "rejected metadata does not mutate the valid publication");
+            Require(typeof(PublishedViewModel).GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .All(field => field.FieldType != typeof(CrusaderDE.MainViewModel)), "reader stores no VM reference");
+        }
+        finally { CrusaderDE.MainViewModel.Reset(); }
+    }
+    private static void RequirePublishedContractRejected(FieldInfo field, string message)
+    {
+        bool rejected = false;
+        try { new PublishedViewModel(field); }
+        catch (InvalidOperationException ex) { rejected = ex.Message.Contains("MainViewModel observer contract changed"); }
+        Require(rejected, message);
     }
     private static void HookChecks()
     {
@@ -160,6 +221,14 @@ internal static class Checks
         string managedFile = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Managed", "Assembly-CSharp.dll");
         var inMemory = Assembly.Load(File.ReadAllBytes(managedFile));
         Require(inMemory.Location == "", "an in-memory Assembly-CSharp has an empty Location");
+        // Metadata only: never read actual target field values or invoke its getter/constructor.
+        var viewModel = inMemory.GetType("CrusaderDE.MainViewModel", true);
+        var published = viewModel.GetField("instance", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+        Require(published != null && published.DeclaringType == viewModel && published.IsStatic && published.IsPrivate &&
+            published.FieldType == viewModel, "actual shipped VM publication field matches the reader contract");
+        var loaded = viewModel.GetField("viewModelLoaded", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
+        Require(loaded != null && loaded.DeclaringType == viewModel && loaded.IsStatic && loaded.IsPublic &&
+            loaded.FieldType == typeof(bool), "actual shipped VM readiness flag matches the reader contract");
         bool emptyPath = false;
         try { ArmorerContract.RequireHash(inMemory.Location, ArmorerContract.ManagedHash); } catch (ArgumentException) { emptyPath = true; }
         Require(emptyPath, "RED: hashing the empty Location throws ArgumentException (live: Path is empty)");
