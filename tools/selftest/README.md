@@ -471,6 +471,12 @@ or ordering differences and diagnostic faults are inconclusive. These are
 quarter-second and post-log observations, not atomic throw-time state; identity
 hash tags may collide. A complete record does not establish the NRE cause.
 
+Known runtime gap (2026-10-20): the raw Unity log contains the rollover NRE
+while this witness reports `target_seen=false`. That means no matched transport
+record, never proof of no exception. Actual transport and post-menu sampling
+remain under investigation; see the
+[current launch record](../../docs/issues/startup-performance-20261012/REPORT.md#actual-rollover-diagnostic-launch-2026-10-20).
+
 G0 requests `SW_SHOWNOACTIVATE` for the game window on that private desktop,
 so the launcher's initial `SW_HIDE` does not itself suppress the graphics window.
 The desktop remains isolated and is never switched to. Batch startup keeps

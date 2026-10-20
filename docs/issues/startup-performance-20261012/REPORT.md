@@ -703,11 +703,51 @@ census before C# output; that raw failure remains preserved. The narrowly
 corrected watcher keeps strict final storage checks. The successful retry closed
 with Job active count zero and stable source/environment bookends.
 
-This is diagnostic source qualification, not a runtime result or NRE fix. The
-full harness build, exact installed metadata check and actual G0 remain pending.
+This records the earlier source-only qualification. The following actual build
+and G0 results supersede its pending stages; no NRE fix is claimed.
 Samples are quarter-second and post-log, fields are non-atomic, and identity
 hash tags can collide. Unavailable scalars, incomplete windows, transitions,
 inconsistent samples, thread/order differences and faults are inconclusive.
 Raw QA failures remain unchanged. Evidence:
 `_work/startup-resume-20261020-1/startup-rollover-field-witness-private-1/CLOSED_FOCUSED_TEST_READBACK.json`
 (`55287f84`); source packet `8ad7012a`.
+### Actual rollover diagnostic launch, 2026-10-20
+
+Committed `b3e95777` full harness `0ff4f249` builds with zero warnings/errors;
+BindingCheck passes 171 installed targets and current/staged static ABI passes.
+All three jobs closed empty with stable inputs and environment values/types.
+Closed qualification `81e73601` is under
+`_work/startup-resume-20261020-1/startup-rollover-witness-runtime-qualification-preparation-1/`.
+
+Actual G0 `byz-20261020-141934-bfde13` reached the menu in **39.1575-39.4220s**;
+nearest process private memory was **6.384 GiB**, working set **3.462 GiB**.
+There were 74 Updates and 60 later same-thread graphics-hook callbacks over
+23.066s, then natural game exit0. Diagnostic-inclusive peak job commit was
+8,690,040,832 bytes. This single current-installation diagnosis establishes no
+new median, corrected-production improvement or pixels/input/audio acceptance.
+
+**Raw QA remains FAIL**: Animals/known Border Rider refusals, stock rollover
+NRE and two native report/dump pairs remain preserved. The diagnostic failed
+its runtime purpose: raw Unity lines2389-2391 contain the NRE and both frames,
+but `target_seen=false`, four recent samples, no post/event scalar data. The
+artifact is inconclusive; no matched record does not mean no exception.
+
+Actual BepInEx passes separate message/stack arguments through a lossy branch:
+Error/Assert discard the separate stack, while Exception appends it. The dropped
+stock listener payload was not retained, so no exact parser cause is proved.
+A bounded original condition/stack/type capture is the next empirical step.
+Separately, GraphicsStartup returns before the existing sample section; late
+post-event sampling needs a bounded lifecycle correction. Neither finding is
+an NRE cause or fix claim, and an unchanged rerun is not justified.
+
+All6 restoration steps/29 actions, 5,012 hashes/5,111 listing entries, Saves,
+native ABI32/14existingwarnings and lock release passed. All4 owned PIDs were
+absent after closure; all29 selected source/tool pins stayed stable. Collector
+raw3 retains QA failure while numeric data is complete. Production/settings
+are restored and author handoff pending. Closed record `4f98dbc6`:
+`_work/startup-resume-20261020-1/g0-rollover-witness-validation-1/CLOSED_READBACK.json`.
+
+Framework0.3.3 also has its complete seven-file native offline package
+(134,122 bytes), reusing qualified9f975568 DLLs. Package integrity passes;
+native validation correctly refuses older liveSE. Review2efeeaaf/closed42844405
+are in the staged qualification folder. No install or pending13 change occurred.
