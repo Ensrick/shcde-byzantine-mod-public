@@ -193,3 +193,11 @@ Current installation, frozen C1 selection, versions and sound quarantine remain
 unchanged. No game or native execution occurred and no loading/GC/frame-time
 improvement is measured. The reported unit placement freezes remain OPEN.
 
+## 2026-10-20 current DDS placement reproduction
+
+A completed maintained S1 run reproduces PERF-02 on unchanged installed e612/SE 2.14.2: **27 of 39 Byzantine placement windows exceeded 100 ms**. These are exactly the 27 windows realizing new pages; the 12 page-reuse windows stayed below the limit. All 30 stock windows had no recorded frame above 50 ms (slowest placement call 8.556 ms). Worst Byzantine frame: Sentinel, 1,485.891 ms.
+
+A fully logged Vanguard example records 832.609 ms, dominated by 751.296 ms of Heraldry capture around the two DDS textures. Reads total 9.549 ms, loader hashes 19.925 ms and SE factory calls 31.415 ms. Capture includes its nested hashes; do not add overlapping intervals or extrapolate capped logs. The source/candidate FastHash correction already targets this path, so the next meaningful runtime experiment is the coordinated candidate followed by the same S1 test. It remains uninstalled and no improvement is measured yet.
+
+The game ended normally, all restoration/hash/ABI/lock checks passed, and raw QA stayed FAIL (100 PASS / 9 FAIL / 5 SKIP). This is CPU/batch coverage, without presented graphics or audio acceptance. [Closed per-kind evidence](../../../_work/startup-resume-20261020-1/s1-current-placement-validation-1/CLOSED_READBACK.json), [full startup/test context](../startup-performance-20261012/REPORT.md#2026-10-20-current-installed-s1-placement-test). Issue remains open.
+

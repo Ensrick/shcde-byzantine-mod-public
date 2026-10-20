@@ -589,3 +589,15 @@ g0-published-instance-closed-readback-1/READBACK.json`, SHA-256
 `ed56a8cfb32d78e4d0b4ffb3e49ba52a80f79ad0d2d25bb65cc9643f89a2137e`
 (13,431 bytes). The committed build/tool/static-ABI readback is `4ddb0af9`
 (16,460 bytes). Production updates and an author-ready handoff remain pending.
+## 2026-10-20 current installed S1 placement test
+
+The maintained silent batch runner completed S1 against unchanged installed e612 and SE 2.14.2 using the committed published-instance harness (`55a5f2b4`, DLL `d39e3b1b`). Available RAM passed the unchanged 11 GiB start guard. The game exited naturally with code 0; the driver recorded **100 PASS, 9 FAIL and 5 SKIP**, with no required skips. Raw `OVERALL FAIL` remains the result.
+
+All 30 stock and 39 Byzantine placements ran. Every one of the **27 Byzantine windows loading new pages** exceeded 100 ms; all **12 windows reusing loaded pages** stayed below it. The worst frame was Sentinel at **1,485.891 ms**. The fully logged Vanguard window 34 recorded an **832.609 ms frame**, including **751.296 ms in Heraldry capture**, compared with 9.549 ms DDS reads, 19.925 ms loader hashes and 31.415 ms SE factory calls. Capture contains nested hashes; inclusive intervals must not be added. Eleven other windows cap their detailed logs, so these numbers do not establish whole-run phase totals.
+
+The installed path is verified DDS, not PNG decompression. Its `DecodeAttempts` counter counts wrapper attempts; `ResidentRgbaBytes` is a theoretical color-plus-mask size, not measured RAM. Installed Heraldry uses two slow hash factories in the capture path. The held coordinated candidate changes both to FastHash, and later source additionally reuses a digest. That candidate still requires installation and repeated runtime measurement; no saving is claimed from source inspection.
+
+Seven stock-donor editor previews, the existing Animals refusal and PERF-02 failed. No new companion Error/Fatal appeared after the menu. The stock rollover NRE remains in the log. The runner recorded **10.03 GiB peak job commit** and **4.64 GiB peak game working set** across the whole batch scenario; these are distinct measures and are not comparable to menu-only G0 values. Batch mode does not establish presented-frame/GPU, input or audio behavior.
+
+All six restoration steps and 29 actions passed, including 5,012 protected hashes, 5,111 other listings, Saves, native ABI (32 assemblies, the same 14 warnings) and lock release. Root observed the original game and runner gone; a reused former conhost PID belonged to an unrelated later process and was left alone. The one-run claim is retired. [Closed readback](../../../_work/startup-resume-20261020-1/s1-current-placement-validation-1/CLOSED_READBACK.json) records exact inputs and per-kind results. Runtime repairs and author-ready handoff remain open.
+
