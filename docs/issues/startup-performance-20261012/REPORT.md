@@ -887,3 +887,35 @@ Live Goods0.1.1, live SE2.14.2 and immutable pending13 are unchanged. Exact2.14.
 approval, current coordinated selection, locked deployment and actual installed
 launch remain pending; native UI/coexistence, NRE cause and latency benefit
 remain unverified.
+## Current S2 startup exceptions: finite offline readout, 2026-10-20
+
+The actual current-cohort S2 run captured two complete null-read AV report/dump
+pairs, continued through every movement leg and exited naturally with code 0.
+The first report's 31 mapped module/RVA frames match prior G0 and S1; the second's
+18 mapped frames match S1, with only one later Unity loop frame differing from
+G0. This is recurring exception evidence, not a new terminal-crash diagnosis.
+Faulting JIT addresses remain unmapped to a PE module or managed method.
+
+One new bounded offline cdb inspection of the second dump observed the actual
+fault: `cmp dword ptr [rax],0`, with RAX/RCX null. Preceding instructions loaded
+the receiver from `[RSI+0x1328]`, a signed Int32 from `+0x2AC8`, and another
+reference from `+0x1B50`, before a call through R11. The shipped
+CrossThreadRolloverUpdate IL loads HUDmain, xThreadStruct and xThreadString before
+HUD_Main.SetRolloverSelected(Int32,String). That ordered shape supports a join
+hypothesis; the captured JIT method, runtime named-field offsets and call target
+have not been bound. It is stronger evidence than post-log global sampling,
+while still not establishing the NRE's cause or a corrective patch.
+
+Raw cdb exit0, source/dump/settings bookends and process/Job handle closes are
+retained. The debugger's directly polled commitment and the outer Job peak
+counter differ; explicit membership in that owned Job was not queried. Neither
+escape nor aggregate-cap enforcement is independently proved. Review this
+accounting before heavier debugger reuse; do not promote the observation into a
+fully qualified resource envelope. No second debugger, heap scan, symbol server,
+game launch or runtime change was performed.
+
+Text readout `81eb4916` and the debugger readout `f6289dd2` / closed `6198dc37`
+are under `_work/startup-resume-20261020-1/s2-av-text-readout-1/` and
+`s2-second-av-cdb-job-1/`. Existing translation/static-initialization evidence
+remains a qualified lead. The original author's incomplete startup stall,
+causal ownership and interactive latency benefit remain unresolved.
