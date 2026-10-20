@@ -384,3 +384,26 @@ readout `b7d7b5ce`), installed metadata `s3-prefab-installed-api-readonly-1`
 (`1d2d2e23`), and cause audit `s3-createprefab-failure-readonly-1`
 (`8f664ca4`). No production code was installed. Native fixture setup, employment
 and the full Medium production/delivery/retry/save acceptance remain open.
+## Centered S3 source admitted; native rerun resource-blocked
+
+The five-path fixture correction is committed as `78b5bd9b`. The actual prior
+native failure remains the RED baseline. All 588 managed checks passed,
+including 37 checks of the real planner through a controlled tile inspector;
+no native placement or hiring was simulated. Both private builds were clean.
+
+The exact committed 23-blob harness export then built with zero warnings/errors,
+172 binding targets and zero-error/warning single-target ABI checks against
+current SE 2.14.2 and staged 2.14.3. The final diagnostic DLL is SHA256
+`b64cc318a0b8450b8c24e2e1deb4a5ecf50578764a808b89f5aabf7f191feb7e`
+(360,960 bytes), ProductVersion `0.1.0+78b5bd9bda49602447887ee933aaf1d6d4235889`.
+The bounded job ended at zero owned processes with all handles closed and
+106 source/reference pins, shared index and environment values/types unchanged.
+Closed receipt `7128ab26` is in `s3-centered-committed-harness-1` under the same
+private evidence root. The private qualification receipt remains `061a48d7`.
+
+The maintained S3 preflight returned3 for RAM alone: 12.8 GiB available against
+the unchanged 13 GiB minimum. Every other preflight condition passed, including
+committed provenance and the unchanged whole-install ABI32/14warnings. This
+was a dry run: no lock, plugin installation or game launch. Evidence is in
+`s3-centered-employment-preflight-1`. Native centered setup, employment and all
+full Medium production/delivery/retry/save acceptance remain pending.
