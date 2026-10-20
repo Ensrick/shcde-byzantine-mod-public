@@ -202,7 +202,7 @@ namespace ByzantineSelfTest
                 if (now < _next) return;
                 _next = now + 0.25f;
 
-                var vm = global::CrusaderDE.MainViewModel.Instance;
+                var vm = ViewModelReadiness.ReadLoaded();
                 switch (_stage)
                 {
                     case Stage.WaitLibrary:
@@ -276,7 +276,7 @@ namespace ByzantineSelfTest
 
         private GraphicsMenuSnapshot ReadGraphicsMenuSnapshot()
         {
-            var vm = global::CrusaderDE.MainViewModel.Instance;
+            var vm = ViewModelReadiness.ReadLoaded();
             var director = global::Director.instance;
             return new GraphicsMenuSnapshot(Capture.MenuLinked, vm != null, global::CrusaderDE.MainViewModel.viewModelLoaded,
                 vm?.HUDmain != null, vm?.IngameUI != null, director != null,

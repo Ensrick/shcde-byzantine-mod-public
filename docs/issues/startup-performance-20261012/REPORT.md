@@ -248,3 +248,41 @@ native coexistence and repeated measured performance remain separate gates.
 No issue is closed and no author test request is being substituted for agent
 verification.
 
+## October20 source corrections and remaining runtime work
+
+The maintained loading/RAM observer is now committed (bc0cca12). It accepts
+explicit installed-SE and selected/deployed harness identities and distinguishes
+batch from G0. Actual focused checks passed73 historical-baseline and70 portable
+cases; full process polling and new game measurements remain unexecuted.
+
+DEP-TXN-01 is source-corrected (966657a2):16 updater and14 child cases reproduce
+the old failures and check the corrected recovery. The unchanged nine-case art
+rollback suite also passed against the committed child. These controlled file
+tests do not establish official deployment or real native/runtime behavior.
+
+The self-test observer now checks the published loaded flag before either lazy
+MainViewModel.Instance access. Existing GuardTests compiled the actual helper:
+382 total checks passed, including16 readiness/callsite controls. This prevents
+possible premature construction by the observer. The identical stock exception
+also appears in an October12 log with no SelfTest markers, so this does not
+establish the original NRE or launch-stall cause. A committed runtime harness
+build and actual launch with this correction remain separate checks.
+
+Animals' current R5 binary links but its own exact2.14.1 version/hash gate
+refuses both installed2.14.2 and staged2.14.3 before runtime initialization.
+Its Error is a real capability refusal, not a false ABI failure. A safe port
+still needs current loaded-world/SP and global-stat ownership contracts; a
+hash-only refresh is not justified. Keep this separate from the unknown stall.
+
+Static Units audit confirms on-demand page payload loading and cached later
+draws. A colour/mask pair and seven materials are realized on first use and
+pages remain resident. Heraldry performs two identity hashes of the same capture
+buffer after the independent integrity hash. One digest within that capture may
+remove redundant work; neither its cost nor a loading/RAM saving has been measured.
+No cache eviction, digest-reuse or performance correction is installed here.
+
+Current installed e612/officialSE2.14.2 and original reporter configuration remain
+unchanged. RAM fell below4GiB during offline work, below the existing8GiB G0
+start gate. No floors were relaxed and no foreign sessions were touched.
+Actual coordinated placement, installed-candidate launch and repeated matched
+loading/RAM measurements remain pending; no ready handoff or issue closure.

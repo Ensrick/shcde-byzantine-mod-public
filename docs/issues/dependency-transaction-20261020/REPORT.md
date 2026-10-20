@@ -80,7 +80,7 @@ These tests execute the actual updater/installer control flow and isolated file,
 ZIP, hash and receipt operations. External API, process, child, lock, gate and
 native ABI boundaries are explicitly controlled where documented by each test.
 They do not prove official authority, real native ABI or runtime activation.
-The existing nine-case art rollback suite is a separate post-admission check.
+The unchanged nine-case art rollback suite subsequently passed against committed966657a2; its process/build/native ABI boundaries remain controlled.
 
 Closed local evidence: _work/startup-resume-20261020-1/updater-transaction-audit-1/
 closed-readback-1/CLOSED_READBACK.json, SHA256 c3cabd9173efa0bce294af21dbfede5c9d75b2cb3abf6203300e41e96fd223f1.
