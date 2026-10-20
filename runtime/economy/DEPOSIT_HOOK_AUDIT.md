@@ -322,3 +322,33 @@ No lock was acquired, plugin installed or game launched. Output is retained in
 `s3-current-employment-preflight-1` under the same private root. Native hiring
 and all full P-11 production/delivery/save acceptance remain unverified; the
 probe and successful compilation are not a runtime fix or an author handoff.
+## Held delivery lifecycle gap, 2026-10-20
+
+A subsequent review of the actual RedBird implementation identified unresolved
+lifetime requirements in the private delivery candidate. Its MediumEconomy
+source `12f762ca` enables three detours and the inline hook through the default
+transaction path, which can activate before publishing typed Original handles.
+The inline generator already uses a separately rooted callback; that part does
+not depend on an unpublished handle. No ordinary startup failure was observed
+from this source review.
+
+More significantly, constructor rollback and Dispose trust transaction.Dispose
+and release the native region in finally. RedBird can swallow individual hook
+cleanup failures; a normal return does not prove removal. The candidate also
+marks itself disposed before release, preventing a retry after partial cleanup.
+Before promotion it must prepare and publish all Originals before activation,
+verify removal and original entry bytes for every hook before freeing buffers,
+confirm final disposal states, and retain failed owners and delegates for retry.
+
+The normal worker uses the verified engine lock and an active-worker counter.
+Capacity/free callbacks neither assert that lock nor join the counter, and
+Ready=false still permits their Original calls. Their complete quiescence must
+be established before teardown; a callback counter alone cannot exclude an
+already redirected native entrant. This remains a native lifetime qualification
+gap, not a failure reproduced by the managed decision or encoding tests.
+
+The frozen readout `db898fac` is under
+`_work/startup-resume-20261020-1/p11-delivery-lifecycle-readonly-audit-1/`.
+It changes neither canonical runtime code nor the installed Armorer. Previous
+compile and encoding results remain valid within their stated boundaries; the
+private candidate is still uninstalled and not ready for author testing.
