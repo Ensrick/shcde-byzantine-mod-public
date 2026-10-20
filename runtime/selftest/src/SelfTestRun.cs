@@ -203,6 +203,8 @@ namespace ByzantineSelfTest
                 _next = now + 0.25f;
 
                 var vm = ViewModelReadiness.ReadLoaded();
+                Capture.RolloverWitness?.Observe(vm, global::CrusaderDE.MainViewModel.viewModelLoaded, SelfTestDriver.FrameNumber,
+                    DateTime.UtcNow.Ticks, LogCapture.Clock.ElapsedTicks, System.Threading.Thread.CurrentThread.ManagedThreadId);
                 switch (_stage)
                 {
                     case Stage.WaitLibrary:
@@ -739,6 +741,7 @@ namespace ByzantineSelfTest
                 Capture.WriteCaptured(Ev.PathOf("captured-log.txt"));
             }
             catch (Exception ex) { Log.LogError("[ByzSelfTest] finishing: " + ex.Message); }
+            try { Capture.RolloverWitness?.WriteOnce(Ev.PathOf("rollover-witness.json")); } catch { }
             Ev.End();
             Log.LogInfo("[ByzSelfTest] Result written; quitting the game.");
             Application.Quit();

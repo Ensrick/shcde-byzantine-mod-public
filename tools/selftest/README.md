@@ -266,6 +266,7 @@ Every unmeasurable check is SKIP with its reason, never PASS. A missing installe
 | `result.jsonl` | schema `byz-selftest/1`: run, header, dll, declared_plugin, plugin census, placement, window_log, bindings, check (with `required`), measure, end records, S2's s2_area, s2_probe, s2_order, s2_leg, s2_travel, s2_unit and s2_coverage records, and every BZSTAT line as JSON |
 | `bzstat.log` | every BZSTAT line (`BZSTAT schema=1 kind=... plugin=byzantine.selftest ver=... sha256=... tick=... utc=... k=v`) |
 | `captured-log.txt`, `LogOutput.log`, `unity.log`, `abi-guard.txt`, `unity-exceptions.txt` | the run's logs (the author's own LogOutput.log/Player.log are put back) and the Unity exception blocks with a Byzantine frame |
+| `rollover-witness.json` | G0 only: at most 16 recent and 4 following quarter-second value samples around the first matching stock rollover NRE log, plus event-only private scalar fields; emitted once at Finish, at most 16 KiB. |
 | `run-state.json`, `runner.log`, `transcript.txt`, `preflight.txt`, `detach-args.json` | the runner's phase record (for `-Recover`), progress log, detached transcript, preflight and plan |
 | `before/` | `hashes.json`/`hashes.txt`, `listing-before.json`, `listing-launch.json`, `user-launch.json`, `crashdumps.json` + `crashdumps/` (hard links), `files/` (before-copies), `userdata/`, `saves.txt` |
 | `game-exit.json`, `game-after/`, `game-created/`, `userdata-after/`, `crashdumps/`, `hashes-after.txt` | the exit listings, the run's versions of changed files, files the run created, the run's own crash dumps |
@@ -460,6 +461,15 @@ G0 requires an ordinary exit code0 after the driver END. `graphics-capture.json`
 mode, arguments, private desktop, installed harness hash, diagnostic artifacts and report
 completion. First-chance report presence is not treated as fatal or used to kill a run;
 new reports require review. Existing batch S0/S1/S2 remain separate coverage.
+
+G0 also records `rollover-witness.json` at Finish without changing the stock
+exception or QA verdict. It samples the already-read view model, retains no
+game objects, and reads cached private scalar fields only on the first matching
+Unity rollover NRE log. String contents are never retained. Missing metadata,
+unavailable fields, partial windows, transitions, inconsistent samples, thread
+or ordering differences and diagnostic faults are inconclusive. These are
+quarter-second and post-log observations, not atomic throw-time state; identity
+hash tags may collide. A complete record does not establish the NRE cause.
 
 G0 requests `SW_SHOWNOACTIVATE` for the game window on that private desktop,
 so the launcher's initial `SW_HIDE` does not itself suppress the graphics window.

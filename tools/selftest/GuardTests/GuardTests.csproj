@@ -20,6 +20,9 @@
     <Compile Include="GraphicsGuardTests.cs" />
     <Compile Include="GraphicsStartupTests.cs" />
     <Compile Include="ViewModelReadinessTests.cs" />
+    <Compile Include="RolloverFieldWitnessTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\RolloverFieldWitness.cs" Link="RolloverFieldWitness.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\LogCapture.cs" Link="LogCapture.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\ViewModelReadiness.cs" Link="ViewModelReadiness.cs" />
     <EmbeddedResource Include="..\..\..\runtime\selftest\src\SelfTestRun.cs" LogicalName="ByzantineSelfTest.GuardTests.SelfTestRunSource" />
     <Compile Include="..\..\..\runtime\selftest\src\GraphicsStartupProgress.cs" Link="GraphicsStartupProgress.cs" />

@@ -86,8 +86,9 @@ namespace ByzantineSelfTest.GuardTests
             var (graphicsGuardPassed, graphicsGuardFailed) = GraphicsGuardTests.Run();
             var (graphicsPassed, graphicsFailed) = GraphicsStartupTests.Run();
             var (viewModelPassed, viewModelFailed) = ViewModelReadinessTests.Run();
-            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed} FAIL");
-            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 ? 0 : 1;
+            var (rolloverPassed, rolloverFailed) = RolloverFieldWitnessTests.Run();
+            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed} FAIL");
+            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 ? 0 : 1;
         }
 
         private static void Case(string name, string[] args, bool batch, Dictionary<string, string> env, GuardMode expect,

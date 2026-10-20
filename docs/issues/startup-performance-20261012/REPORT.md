@@ -687,3 +687,27 @@ correction](../../../docs/issues/startup-performance-20261012/REPORT.md#2026-10-
 ### Staged SE 2.14.3 consumer qualification
 
 Companion `9f975568` also builds the corrected parser against staged official 2.14.3: Game `a969c7f5`, Core `840ef049`; both targets pass static ABI/native checks with no errors/warnings. This is a separate data-only two-DLL candidate. Existing baseline artifacts and pending13 are unchanged. Version approval, exact package/currency and whole-cohort checks, locked rollback and actual G0 remain pending. Receipt: `_work/startup-resume-20261020-1/landscape-content-buffer-private-1/se2143-qualified-build-1/CLOSED_SE2143_QUALIFICATION.json`.
+### Passive rollover field diagnostic source
+
+The next diagnostic harness now records a bounded `rollover-witness.json` for
+the stock startup NRE. It reuses the existing quarter-second view-model read,
+keeps at most 16 recent and 4 following value records, and reads private scalar
+fields only on the first matching Unity log. Output occurs once at Finish,
+outside the producer lock, with a 16 KiB limit. No new hook, lazy getter,
+gameplay mutation, retained game object or exception suppression was added.
+
+Independent source review passed. The actual helper and `LogCapture`, with
+explicit game/logger test boundaries, pass all 452 managed checks (the existing
+385 plus 67 new cases). A first test attempt failed in a live temporary-file
+census before C# output; that raw failure remains preserved. The narrowly
+corrected watcher keeps strict final storage checks. The successful retry closed
+with Job active count zero and stable source/environment bookends.
+
+This is diagnostic source qualification, not a runtime result or NRE fix. The
+full harness build, exact installed metadata check and actual G0 remain pending.
+Samples are quarter-second and post-log, fields are non-atomic, and identity
+hash tags can collide. Unavailable scalars, incomplete windows, transitions,
+inconsistent samples, thread/order differences and faults are inconclusive.
+Raw QA failures remain unchanged. Evidence:
+`_work/startup-resume-20261020-1/startup-rollover-field-witness-private-1/CLOSED_FOCUSED_TEST_READBACK.json`
+(`55287f84`); source packet `8ad7012a`.

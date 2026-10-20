@@ -6,14 +6,30 @@ using System.Reflection;
 // compiled from runtime/selftest/src/ViewModelReadiness.cs, without Unity/game execution.
 namespace CrusaderDE
 {
+    internal sealed class HUD_Main
+    {
+        public override int GetHashCode() => throw new InvalidOperationException("HUD hash override must not run");
+        public override bool Equals(object value) => throw new InvalidOperationException("HUD equality must not run");
+        public static bool operator ==(HUD_Main a, HUD_Main b) => throw new InvalidOperationException("HUD operator must not run");
+        public static bool operator !=(HUD_Main a, HUD_Main b) => throw new InvalidOperationException("HUD operator must not run");
+    }
     internal sealed class MainViewModel
     {
-        internal static bool viewModelLoaded;
+        public static bool viewModelLoaded;
         internal static int GetterCalls, Constructions;
         private static MainViewModel instance;
         internal static MainViewModel Published { get { return instance; } set { instance = value; } }
         internal static Exception GetterFailure;
         internal static bool ReturnNull;
+        public HUD_Main HUDmain;
+        private bool _show_HUD_Troops;
+        private int xThreadStruct, xThreadSiegeStruct;
+        private string xThreadString = "";
+        internal bool ConfigureRollover(bool show, int structure, int siege, string text)
+        {
+            _show_HUD_Troops = show; xThreadStruct = structure; xThreadSiegeStruct = siege; xThreadString = text;
+            return _show_HUD_Troops == show && xThreadStruct == structure && xThreadSiegeStruct == siege && ReferenceEquals(xThreadString, text);
+        }
 
         internal MainViewModel() { Constructions++; }
         internal static MainViewModel Instance

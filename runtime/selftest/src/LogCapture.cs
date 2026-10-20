@@ -84,6 +84,7 @@ namespace ByzantineSelfTest
         private readonly object _sync = new object();
         private readonly string _ownSource;
         internal readonly GraphicsStartupProgress GraphicsStartup;
+        internal readonly RolloverFieldWitness RolloverWitness;
         private readonly HashSet<string> _companions = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<string, int[]> _counts = new Dictionary<string, int[]>(StringComparer.Ordinal);
         private readonly List<CapturedLine> _lines = new List<CapturedLine>(8192);
@@ -99,6 +100,7 @@ namespace ByzantineSelfTest
         {
             _ownSource = ownSource;
             if (graphicsStartup) GraphicsStartup = new GraphicsStartupProgress(Clock.Elapsed.TotalSeconds);
+            if (graphicsStartup) RolloverWitness = new RolloverFieldWitness();
         }
 
         internal static LogCapture Install(string ownSource, bool graphicsStartup = false)
@@ -146,6 +148,8 @@ namespace ByzantineSelfTest
                 {
                     if (!IsCrossSource(source) || (level != "Warning" && level != "Error" && level != "Fatal")) return;
                     text = Convert.ToString(eventArgs.Data) ?? "";
+                    RolloverWitness?.ObserveLog(source, level, text, SelfTestDriver.FrameNumber,
+                        DateTime.UtcNow.Ticks, Clock.ElapsedTicks, System.Threading.Thread.CurrentThread.ManagedThreadId);
                     if (!ByzantineText.IsMatch(text) || IsSeAssetModNote(source, text)) return;
                     cross = true;
                 }

@@ -180,6 +180,11 @@ internal static class Program
         var viewModel = Type(asm, "CrusaderDE.MainViewModel");
         Field(viewModel, "viewModelLoaded", true, "System.Boolean");
         PublishedViewModelField(viewModel);
+        RolloverField(viewModel, "HUDmain", false, "CrusaderDE.HUD_Main");
+        RolloverField(viewModel, "_show_HUD_Troops", true, "System.Boolean");
+        RolloverField(viewModel, "xThreadStruct", true, "System.Int32");
+        RolloverField(viewModel, "xThreadSiegeStruct", true, "System.Int32");
+        RolloverField(viewModel, "xThreadString", true, "System.String");
 
         // S1's placement-preview probe (runtime/selftest/src/EditorGhostProbe.cs, GitHub #2)
         var ed = Type(asm, "EditorDirector");
@@ -347,6 +352,16 @@ internal static class Program
         if (t == null || t.FullName != type || f == null || f.DeclaringType != t ||
             !f.IsPrivate || !f.IsStatic || f.FieldType.FullName != type)
             Fail(what, "observer contract missing or different");
+        else Pass(what);
+    }
+
+    private static void RolloverField(TypeDefinition t, string name, bool isPrivate, string type)
+    {
+        var f = t?.Fields.FirstOrDefault(x => x.Name == name);
+        string what = $"declared {(isPrivate ? "private" : "public")} instance field CrusaderDE.MainViewModel.{name} : {type}";
+        if (t == null || t.FullName != "CrusaderDE.MainViewModel" || f == null || f.DeclaringType != t || f.IsStatic ||
+            f.FieldType.FullName != type || (isPrivate ? !f.IsPrivate : !f.IsPublic))
+            Fail(what, "rollover witness contract missing or different");
         else Pass(what);
     }
 
