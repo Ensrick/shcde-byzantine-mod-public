@@ -135,3 +135,29 @@ Committed Naval 0.2.9 (`28e003be`) now passes a production net481 build against 
 The static ABI check covered **one target and 22 Naval native sites**, locating all 370 SE patterns. It reported no errors and one existing shared-site warning at `0xE2610`, also present with SE 2.14.2. This does not qualify the whole installed cohort. The new DLL is `62c511d3` (214,528 bytes); [qualification and exact receipts](../../../_work/startup-resume-20261020-1/naval029-se2143-qualification-continuation-1/QUALIFICATION.json) record the build, metadata, bounded tool execution and preserved setup failures.
 
 The separate two-file candidate is **not installed** and the pending13 rollout bundle is unchanged. Official 2.14.3 is the latest checked release; live 2.14.2 remains outdated. N-20 still requires current currency and whole-cohort ABI checks against the exact intended SE/SDK, guarded installation with backups and rollback, then actual contained silent runtime/graphics qualification before author testing. Ship placement behavior in game remains unverified.
+## S-EDITOR-03 editor recruitment speech status
+
+Read-only audit on 2026-10-20: this issue is already source-fixed and present in
+exact held C1 candidates Units `9a49091d` and Preview `6d904c3e`. The current
+installed DLLs remain Units `ee793d47` and Preview `39023361`, before the
+correction. No additional routing patch or build is justified by this audit.
+
+The compiled method comparisons remove six Units editor queue calls, the
+Border Rider editor enqueue, and Hoplite's editor event subscription. The
+editor placement hooks still tag the exact unit. Successful paid recruitment
+retains six exact-unit `TryTagPaidReservation` queues, Border Rider's paid
+queue and `HoplitePaidReserved`. These acknowledgements follow the Garrison's
+verified purchase receipt; they are separate from native order speech and the
+non-dialogue sound quarantine.
+
+The existing `runtime/editor-placement-speech/check.py` covers eight production
+source routes; it is a source-shape check, not executed native/audio proof.
+Saved compiled comparisons are in C1's `scope-review-1/ByzantineUnits/` and
+`scope-review-1/ByzantinePreview/` review-current records. No new tests,
+installation or launch were performed for this status audit.
+
+Keep issue #3 open for the corrected installation: all eight editor choices
+must be silent, successful paid recruitment must retain its acknowledgement,
+and rejected purchases, save/load and mere APIShared request observation must
+not trigger one. Ordinary select/order speech remains protected. See the
+[component contract](../../../runtime/editor-placement-speech/README.md).

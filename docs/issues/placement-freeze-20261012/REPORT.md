@@ -213,7 +213,7 @@ _work/critical-20261012/evidence-1906): the first 7 Vanguard placements were eac
 832-910 ms main-thread shield-bank page decode (5,999 ms); page 1 251-334 ms on first move; Fire
 Siphoner 514/711 ms; realization notices capped at 16. Strong lead: first-use art decoding since
 Units 0.1.70 (PERF-01 deferral) across 18 Vanguard shield banks. Owner Claude; DDS (Codex) is a
-dependency, not installed. [Report and acceptance](docs/issues/placement-freeze-20261012/REPORT.md),
+dependency, not installed. [Report and acceptance](../../../docs/issues/placement-freeze-20261012/REPORT.md),
 [GitHub #61](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/61).  2026-10-19 UTC: DDS
 e612 is installed; historical not-installed statement above is superseded. One instrumented DDS
 scenario measures112 Heraldry fingerprint calls/1077007984B/sum9640.0823ms/max207.3169ms, not proof
@@ -223,11 +223,11 @@ RED/GREEN145checks/10scope negatives PASS. Version file0.1.3.0/assembly0.1.0.0. 
 committed0d80 one-provider Tool/patch/repeat/test now PASS47+4factory refusals,
 candidate0ca2ac21/repeat exact/414inputs stable; actual runtime performance remains pending; no
 install/launch, issue OPEN. [Source
-correction](docs/issues/placement-freeze-20261012/REPORT.md#2026-10-19-shield-fingerprint-factory-correction).
+correction](../../../docs/issues/placement-freeze-20261012/REPORT.md#2026-10-19-shield-fingerprint-factory-correction).
 2026-10-20 closed current S1 reproduces27/39 new-page hitches (worst Sentinel1485.891ms), with12/39
 reused-page windows below100ms. One fully logged window attributes751.296ms of832.609ms to Heraldry
 capture; held FastHash runtime improvement remains unmeasured. All restoration checks pass; issue
 remains open. [Current
-reproduction](docs/issues/placement-freeze-20261012/REPORT.md#2026-10-20-current-dds-placement-reproduction).
+reproduction](../../../docs/issues/placement-freeze-20261012/REPORT.md#2026-10-20-current-dds-placement-reproduction).
 
 </details>

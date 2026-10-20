@@ -627,10 +627,10 @@ creations observed across4providers, no GPU/visual acceptance. Before-menu check
 work520calls/5454769312B totals6.305–6.788s; not a proven causal saving. All4runs
 restore5007paths/232configs/Saves/locks, gameclosed; installedbytes unchanged. DDSremainsinstalled,
 no repair/rollback. [Benchmark and live regression
-record](runtime/troop-dds-20261012/release/STARTUP_REGRESSION_20261018.md), [exact
-comparison](_work/bc7-dds-20261012/after-dds-benchmark-analysis-20261018-1/STARTUP_RAM_COMPARISON_ACTUAL.json),
+record](../../../runtime/troop-dds-20261012/release/STARTUP_REGRESSION_20261018.md), [exact
+comparison](../../../_work/bc7-dds-20261012/after-dds-benchmark-analysis-20261018-1/STARTUP_RAM_COMPARISON_ACTUAL.json),
 [closed
-cohort](_work/bc7-dds-20261012/after-dds-benchmark-readiness-20261018-1/ROOT_ACTUAL_BENCHMARK_COHORT_CLOSED_ACCEPTANCE.json),
+cohort](../../../_work/bc7-dds-20261012/after-dds-benchmark-readiness-20261018-1/ROOT_ACTUAL_BENCHMARK_COHORT_CLOSED_ACCEPTANCE.json),
 [GitHub #60](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/60). Runtime repairs and
 author acceptance remain open. 2026-10-19 UTC correction INSTALLED from e612ad4e: five reviewed DLLs
 only, no atlas reconversion. Actual Units replay removes four duplicate metadata hashes while all147
@@ -643,8 +643,8 @@ all5007/config232/Saves/nativeABI/lock restoration PASS. Source correction105run
 next launch while author tests another game. Preview still314hashes/2746529160B, Units0; causal
 loading/RAM improvement unproven. Prior SourceO measurements above remain historical. Runtime and
 author acceptance OPEN. [Installed
-follow-up](runtime/troop-dds-20261012/repairs/FOLLOWUP_20261018.md),
-[BENCH-01](docs/issues/selftest-result-sharing-20261019/REPORT.md).  Additional source-only
+follow-up](../../../runtime/troop-dds-20261012/repairs/FOLLOWUP_20261018.md),
+[BENCH-01](../../../docs/issues/selftest-result-sharing-20261019/REPORT.md).  Additional source-only
 correction2026-10-19: Preview discovery now binds immutable324 accepted page identities and uses
 bounded headers; full first-use hashes/cleanup remain. Actual old4metadatahash RED/new0 GREEN
 and493fixture records incl324real compiled identities; independent reviewPASS. Nondeployable
@@ -656,12 +656,12 @@ entry16/corpus16 (714 entry assertions); raw656 comparisons stay FAIL. Final mai
 PASS and original publisher FAIL/DATA-only recovery are explicit;168 references per fixture host are
 terminal-only, not full SDK closure. Nondeployable/not installed; native, author and measured
 performance gates remain open. [Current
-qualification](docs/issues/owning-dds-source-20261019/REPORT.md#current-c1-offline-qualification-2026-10-19).
+qualification](../../../docs/issues/owning-dds-source-20261019/REPORT.md#current-c1-offline-qualification-2026-10-19).
 [Source correction and
-limits](docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-preview-metadata-source-correction).
+limits](../../../docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-preview-metadata-source-correction).
 2026-10-19 diagnostic tooling containment: an owned metadata shell reached 68.0GB private/20.7GB
 working set; Root verified its identity, terminated it and observed 19.9GiB free afterward.
-[Incident and process prevention](docs/issues/diagnostic-shell-memory-20261019/REPORT.md). This late
+[Incident and process prevention](../../../docs/issues/diagnostic-shell-memory-20261019/REPORT.md). This late
 diagnostic incident does not explain the historical three-minute startup or change
 benchmark/acceptance state. 2026-10-19 author normal launch FAILED/apparently stalled; current
 e612/SE2.14.2 bytes and logs preserved. Prior aborted batch S0 did not exercise normal Present.
@@ -671,16 +671,19 @@ graphics-hook progress with ordinary exit0 for exact original reporter-on and re
 cohorts; full QA remains FAIL for existing Animals/Border Rider/managed NRE findings. No causal
 stall fix or performance saving established; original reporter=true restored with exact hashes/ABI.
 Agent verification precedes any author test request. [Current startup
-evidence](docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-agent-normal-graphics-startup-verification).
-[Incident](docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-normal-launch-failure-and-verification-gap).
+evidence](../../../docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-agent-normal-graphics-startup-verification).
+[Incident](../../../docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-normal-launch-failure-and-verification-gap).
 2026-10-20 measured current e612/SE2.14.2 G0: menu37.630-37.905s, menu private6.284GiB/WS3.402GiB,
 sampled private peak7.868GiB; ordinary exit0 and graphics progress, rawQAFAIL retained. One warm
 pilot establishes no saving or stall cause. All restoration/hash/nativeABI checks pass; historical
 collector rounding error preserved and source-corrected in ed75. [Measured
-result](docs/issues/startup-performance-20261012/REPORT.md#2026-10-20-measured-current-installation).
+result](../../../docs/issues/startup-performance-20261012/REPORT.md#2026-10-20-measured-current-installation).
 Separate2026-10-20 catalog startup lead: Framework4,553ms index inside4,996ms HUD load.
 Companion266d29ba verified-buffer/reopen fix passes58Python/103Core and production/static checks
 offline; candidate remains nonpromotable on outdatedSE, no Unity timing claim. [Catalog
-correction](docs/issues/startup-performance-20261012/REPORT.md#2026-10-20-landscape-framework-catalog-correction).
+correction](../../../docs/issues/startup-performance-20261012/REPORT.md#2026-10-20-landscape-framework-catalog-correction).
 
 </details>
+### Staged SE 2.14.3 consumer qualification
+
+Companion `9f975568` also builds the corrected parser against staged official 2.14.3: Game `a969c7f5`, Core `840ef049`; both targets pass static ABI/native checks with no errors/warnings. This is a separate data-only two-DLL candidate. Existing baseline artifacts and pending13 are unchanged. Version approval, exact package/currency and whole-cohort checks, locked rollback and actual G0 remain pending. Receipt: `_work/startup-resume-20261020-1/landscape-content-buffer-private-1/se2143-qualified-build-1/CLOSED_SE2143_QUALIFICATION.json`.
