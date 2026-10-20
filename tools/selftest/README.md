@@ -462,19 +462,28 @@ mode, arguments, private desktop, installed harness hash, diagnostic artifacts a
 completion. First-chance report presence is not treated as fatal or used to kill a run;
 new reports require review. Existing batch S0/S1/S2 remain separate coverage.
 
-G0 also records `rollover-witness.json` at Finish without changing the stock
-exception or QA verdict. It samples the already-read view model, retains no
-game objects, and reads cached private scalar fields only on the first matching
-Unity rollover NRE log. String contents are never retained. Missing metadata,
-unavailable fields, partial windows, transitions, inconsistent samples, thread
-or ordering differences and diagnostic faults are inconclusive. These are
-quarter-second and post-log observations, not atomic throw-time state; identity
-hash tags may collide. A complete record does not establish the NRE cause.
+G0 records `rollover-witness.json` at Finish without changing the stock
+exception or QA verdict. The revised source uses the public Unity log event
+before BepInEx conversion, removes the exact subscribed delegate, and retains
+at most three original Unity records plus one converted BepInEx record. Bounded
+condition/stack prefixes record original type, lengths, truncation and copied
+prefix sanitization; the complete artifact is capped at 16 KiB. Private view-model
+string contents are never retained.
 
-Known runtime gap (2026-10-20): the raw Unity log contains the rollover NRE
-while this witness reports `target_seen=false`. That means no matched transport
-record, never proof of no exception. Actual transport and post-menu sampling
-remain under investigation; see the
+It reuses the already-read view model, retains no game objects, and samples at
+quarter-second intervals through GraphicsStartup, keeping 16 recent and four
+following value records. Cached private scalar fields are read only on the first
+matching original Unity rollover NRE log. Missing metadata, unavailable fields,
+partial windows, transitions, inconsistent samples, thread/order differences,
+unconfirmed listener removal and diagnostic faults are inconclusive. Observations
+are non-atomic and post-log; identity hash tags may collide. A complete record
+does not establish the NRE cause.
+
+The previous actual G0 still has a runtime gap: raw Unity contains the NRE while
+its witness reports `target_seen=false`. No matched transport record is never
+proof of no exception. The revised source passes 540 focused managed checks;
+embedded source-order assertions do not execute Tick/Arm. Full harness, metadata
+and actual Unity lifecycle qualification remain pending. See the
 [current launch record](../../docs/issues/startup-performance-20261012/REPORT.md#actual-rollover-diagnostic-launch-2026-10-20).
 
 G0 requests `SW_SHOWNOACTIVATE` for the game window on that private desktop,

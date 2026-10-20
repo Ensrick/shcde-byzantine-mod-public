@@ -12,6 +12,22 @@ namespace ByzantineSelfTest
     internal sealed class RolloverFieldWitness
     {
         internal const int RecentLimit = 16, PostLimit = 4, OutputLimit = 16384;
+        private const int UnitySlots = 3, RawSlots = 4, ConditionBudget = 256, StackBudget = 1024;
+        private sealed class RawRecord
+        {
+            internal readonly char[] Condition = new char[ConditionBudget], Stack = new char[StackBudget];
+            internal int ConditionLength, StackLength, ConditionCopied, StackCopied, LogType, Frame, Thread;
+            internal long Utc, Stamp;
+            internal bool Used, IsUnity, ConditionNull, StackNull, ExactTarget, ConditionPrefixSanitized, StackPrefixSanitized;
+        }
+        private readonly RawRecord[] _raw = { new RawRecord(), new RawRecord(), new RawRecord(), new RawRecord() };
+        private readonly global::UnityEngine.Application.LogCallback _unityCallback;
+        private readonly bool _transportContract;
+        private readonly string _transportIssue = "event:unavailable";
+        private int _unitySlots;
+        private long _unityCandidates, _bepCandidates;
+        private bool _subscribeAttempted, _binding, _subscribed, _stopped, _detachAttempted, _detached, _detachFailed, _subscriptionFault;
+        private bool _subscribedAtFreeze, _bindingAtFreeze, _captureFreezeRecorded;
         private struct Sample
         {
             internal long Utc, Stamp;
@@ -52,6 +68,9 @@ namespace ByzantineSelfTest
                     !FieldMatches(_siege, t, typeof(int), false, true) ? "xThreadSiegeStruct:metadata" :
                     !FieldMatches(_text, t, typeof(string), false, true) ? "xThreadString:metadata" : "none";
                 _contract = _contractIssue == "none";
+                _unityCallback = OnUnityLog;
+                _transportContract = PublicEventMatches(typeof(global::UnityEngine.Application).GetEvent("logMessageReceived", BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly));
+                _transportIssue = _transportContract ? "none" : "logMessageReceived:metadata";
             }
             catch { _fault = true; }
         }
@@ -66,6 +85,131 @@ namespace ByzantineSelfTest
             text.IndexOf("\n  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [", StringComparison.Ordinal) >= 0 &&
             text.IndexOf("\n  at FatControler.Update () [", StringComparison.Ordinal) >
                 text.IndexOf("\n  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [", StringComparison.Ordinal);
+
+        internal static bool PublicEventMatches(EventInfo e)
+        {
+            if (e == null || e.Name != "logMessageReceived" || e.DeclaringType != typeof(global::UnityEngine.Application) ||
+                e.EventHandlerType != typeof(global::UnityEngine.Application.LogCallback)) return false;
+            var add = e.GetAddMethod(false); var remove = e.GetRemoveMethod(false);
+            var invoke = e.EventHandlerType.GetMethod("Invoke");
+            if (add == null || remove == null || !add.IsPublic || !remove.IsPublic || !add.IsStatic || !remove.IsStatic ||
+                add.DeclaringType != e.DeclaringType || remove.DeclaringType != e.DeclaringType || add.ReturnType != typeof(void) || remove.ReturnType != typeof(void) ||
+                invoke == null || !invoke.IsPublic || invoke.IsStatic || invoke.DeclaringType != e.EventHandlerType || invoke.ReturnType != typeof(void)) return false;
+            var ap = add.GetParameters(); var rp = remove.GetParameters();
+            if (ap.Length != 1 || rp.Length != 1 || ap[0].ParameterType != e.EventHandlerType || rp[0].ParameterType != e.EventHandlerType) return false;
+            var p = invoke.GetParameters();
+            return p.Length == 3 && p[0].ParameterType == typeof(string) && p[1].ParameterType == typeof(string) && p[2].ParameterType == typeof(global::UnityEngine.LogType);
+        }
+        internal void SubscribeG0()
+        {
+            lock (_gate)
+            {
+                if (_subscribeAttempted || _written || _stopped || !_transportContract) return;
+                _subscribeAttempted = true; _binding = true;
+            }
+            bool added = false;
+            try { global::UnityEngine.Application.logMessageReceived += _unityCallback; added = true; }
+            catch { _fault = true; _subscriptionFault = true; }
+            finally
+            {
+                bool remove;
+                lock (_gate) { _binding = false; _subscribed = added; remove = _stopped || _written || !added; }
+                // Even a throwing add may have published the delegate first.
+                if (remove) RemoveOwnedCallback();
+            }
+        }
+        internal void StopG0()
+        {
+            bool remove;
+            lock (_gate)
+            {
+                if (!_captureFreezeRecorded)
+                {
+                    _captureFreezeRecorded = true; _subscribedAtFreeze = _subscribed; _bindingAtFreeze = _binding;
+                }
+                _stopped = true; remove = _subscribeAttempted && !_binding;
+            }
+            if (remove) RemoveOwnedCallback();
+        }
+        private void RemoveOwnedCallback()
+        {
+            lock (_gate) { if (_detachAttempted || !_subscribeAttempted) return; _detachAttempted = true; }
+            try
+            {
+                global::UnityEngine.Application.logMessageReceived -= _unityCallback;
+                lock (_gate) { _subscribed = false; _detached = true; }
+            }
+            catch { _fault = true; _detachFailed = true; }
+        }
+        private void OnUnityLog(string condition, string stackTrace, global::UnityEngine.LogType type)
+        {
+            try { ObserveUnityLog(condition, stackTrace, type, SelfTestDriver.FrameNumber, DateTime.UtcNow.Ticks,
+                LogCapture.Clock.ElapsedTicks, System.Threading.Thread.CurrentThread.ManagedThreadId); }
+            catch { _fault = true; }
+        }
+        private static bool HasFrames(string text)
+        {
+            if (text == null || text.Length > OutputLimit) return false;
+            const string first = "  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [";
+            int a = text.StartsWith(first, StringComparison.Ordinal) ? 0 : text.IndexOf("\n  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [", StringComparison.Ordinal);
+            int b = text.IndexOf("\n  at FatControler.Update () [", StringComparison.Ordinal);
+            return a >= 0 && b > a;
+        }
+        internal static bool MatchesUnity(string condition, string stackTrace) => condition != null && condition.Length <= OutputLimit &&
+            condition.StartsWith("NullReferenceException:", StringComparison.Ordinal) && (HasFrames(condition) || HasFrames(stackTrace));
+
+        // Fixed startup-owned char buffers; no input string or game object retained.
+        // ASCII JSON escaping makes these exact UTF8 byte budgets. Valid UTF16
+        // pairs stay together; unpaired copied-prefix units are replaced+flagged.
+        // No formatting or unbounded tail scan is done in the callback.
+        private static int EscapedCost(char c) => c == '"' || c == '\\' ? 2 : c < 0x20 || c >= 0x7f ? 6 : 1;
+        private static int CopyBounded(string value, char[] into, int budget, out bool prefixSanitized)
+        {
+            prefixSanitized = false;
+            if (value == null) return 0;
+            int copied = 0, bytes = 0;
+            while (copied < value.Length && copied < into.Length)
+            {
+                char c = value[copied];
+                bool pair = char.IsHighSurrogate(c) && copied + 1 < value.Length && char.IsLowSurrogate(value[copied + 1]);
+                if (pair)
+                {
+                    // Escape both code units together, or stop before either one.
+                    if (copied + 1 >= into.Length || bytes + 12 > budget) break;
+                    into[copied] = c; into[copied + 1] = value[copied + 1];
+                    bytes += 12; copied += 2; continue;
+                }
+                bool unpaired = char.IsSurrogate(c);
+                if (unpaired) c = '\ufffd';
+                int cost = EscapedCost(c); if (bytes + cost > budget) break;
+                bytes += cost; into[copied++] = c;
+                if (unpaired) prefixSanitized = true;
+            }
+            return copied;
+        }
+        private static void Raw(RawRecord r, bool unity, string condition, string stack, int type, bool exact, int frame, long utc, long stamp, int thread)
+        {
+            r.Used = true; r.IsUnity = unity; r.LogType = type; r.ExactTarget = exact;
+            r.ConditionNull = condition == null; r.StackNull = stack == null;
+            r.ConditionLength = condition == null ? 0 : condition.Length; r.StackLength = stack == null ? 0 : stack.Length;
+            r.ConditionCopied = CopyBounded(condition, r.Condition, ConditionBudget, out r.ConditionPrefixSanitized);
+            r.StackCopied = CopyBounded(stack, r.Stack, StackBudget, out r.StackPrefixSanitized);
+            r.Frame = frame; r.Utc = utc; r.Stamp = stamp; r.Thread = thread;
+        }
+        internal void ObserveBepInExLog(string source, string level, string text, int frame, long utc, long stamp, int thread)
+        {
+            try
+            {
+                if (source != "Unity Log" || (level != "Error" && level != "Fatal")) return;
+                lock (_gate)
+                {
+                    if (_written || _stopped) return;
+                    if (_bepCandidates < long.MaxValue) _bepCandidates++;
+                    if (!_raw[3].Used) Raw(_raw[3], false, text, null, 0, Matches(source, level, text), frame, utc, stamp, thread);
+                }
+            }
+            catch { _fault = true; }
+        }
 
         private static Sample Take(global::CrusaderDE.MainViewModel vm, bool loaded, int frame, long utc, long stamp, int thread, int scope)
         {
@@ -84,7 +228,7 @@ namespace ByzantineSelfTest
             {
                 lock (_gate)
                 {
-                    if (_written || (_seen && _afterCount == PostLimit)) return;
+                    if (_written || _stopped || (_seen && _afterCount == PostLimit)) return;
                     _samples++;
                     if (!_contract) return;
                     if (_ownerThread == 0) _ownerThread = thread;
@@ -100,16 +244,20 @@ namespace ByzantineSelfTest
             catch { _fault = true; }
         }
 
-        // Called after the logger's existing text conversion, before its existing
-        // Byzantine-only filter. No logging, file write or verdict mutation here.
-        internal void ObserveLog(string source, string level, string text, int frame, long utc, long stamp, int thread)
+        // Supported Unity callback core before lossy BepInEx conversion. Strict
+        // target classification still runs after raw slots fill. No logging or IO.
+        internal void ObserveUnityLog(string condition, string stackTrace, global::UnityEngine.LogType type, int frame, long utc, long stamp, int thread)
         {
             try
             {
-                if (!Matches(source, level, text)) return;
+                if (type != global::UnityEngine.LogType.Error && type != global::UnityEngine.LogType.Assert && type != global::UnityEngine.LogType.Exception) return;
                 lock (_gate)
                 {
-                    if (_written) return;
+                    if (_written || _stopped) return;
+                    bool exact = MatchesUnity(condition, stackTrace);
+                    if (_unityCandidates < long.MaxValue) _unityCandidates++;
+                    if (_unitySlots < UnitySlots) Raw(_raw[_unitySlots++], true, condition, stackTrace, (int)type, exact, frame, utc, stamp, thread);
+                    if (!exact) return;
                     if (_matches < int.MaxValue) _matches++;
                     if (_seen) return;
                     _seen = true; _noPreSample = _recentCount == 0;
@@ -117,7 +265,7 @@ namespace ByzantineSelfTest
                     if (stamp < _lastStamp || frame < _lastFrame) _outOfOrder = true;
                     FreezeRecent();
                     _atLog = new Sample { Frame = frame, Utc = utc, Stamp = stamp, Thread = thread, ReadScope = 3 };
-                    if (!_contract) return;
+                    if (!_contract || !_transportContract) return;
                     long begin = Stopwatch.GetTimestamp();
                     bool loaded = global::CrusaderDE.MainViewModel.viewModelLoaded;
                     var vm = loaded ? (global::CrusaderDE.MainViewModel)_instance.GetValue(null) : null;
@@ -165,56 +313,134 @@ namespace ByzantineSelfTest
 
         // Freeze under the callback gate, then format/write outside it. Producers
         // return after _written. Finish emits available partial counts once only.
+        private static void Quoted(StringBuilder s, char[] chars, int count)
+        {
+            const string hex = "0123456789abcdef";
+            s.Append('"');
+            for (int i = 0; i < count; i++)
+            {
+                char c = chars[i];
+                if (c == '"' || c == '\\') { s.Append('\\').Append(c); }
+                else if (c < 0x20 || c >= 0x7f) s.Append("\\u").Append(hex[(c >> 12) & 15]).Append(hex[(c >> 8) & 15]).Append(hex[(c >> 4) & 15]).Append(hex[c & 15]);
+                else s.Append(c);
+            }
+            s.Append('"');
+        }
+        private string Format(bool includeRaw, bool budgetTruncated, bool fault)
+        {
+            bool transition = false;
+            if (_seen)
+            {
+                for (int i = 0; i < _beforeCount; i++) transition |= !SameState(_before[i], _atLog);
+                for (int i = 0; i < _afterCount; i++) transition |= !SameState(_atLog, _after[i]);
+            }
+            bool unavailable = !_contract || !_transportContract || !_subscribeAttempted || _subscriptionFault || _detachFailed || !_detached || _bindingAtFreeze;
+            bool inconclusive = unavailable || fault || !_seen || !_scalars || transition || _inconsistentSample || _otherThread || _outOfOrder ||
+                _noPreSample || _beforeCount < RecentLimit || _afterCount < PostLimit;
+            string status = unavailable ? "unavailable" : !_seen ? "no-match" : inconclusive ? "partial" : "complete";
+            var s = new StringBuilder(8192);
+            s.Append("{\"schema\":\"startup_rollover_field_witness/2\",\"contract_available\":").Append(B(_contract));
+            s.Append(",\"contract_issue\":\"").Append(_contractIssue);
+            s.Append("\"");
+            s.Append(",\"transport_contract_available\":").Append(B(_transportContract));
+            s.Append(",\"transport_issue\":\"").Append(_transportIssue);
+            s.Append("\"");
+            s.Append(",\"subscription_attempted\":").Append(B(_subscribeAttempted));
+            s.Append(",\"subscribed_at_freeze\":").Append(B(_subscribedAtFreeze));
+            s.Append(",\"subscription_pending_at_freeze\":").Append(B(_bindingAtFreeze));
+            s.Append(",\"detached\":").Append(B(_detached));
+            s.Append(",\"detach_failed\":").Append(B(_detachFailed));
+            s.Append(",\"status\":\"").Append(status);
+            s.Append("\"");
+            s.Append(",\"output_budget_truncated\":").Append(B(budgetTruncated));
+            s.Append(",\"diagnostic_fault\":").Append(B(fault));
+            s.Append(",\"target_seen\":").Append(B(_seen));
+            s.Append(",\"matching_logs\":").Append(D(_matches));
+            s.Append(",\"samples\":").Append(D(_samples));
+            s.Append(",\"recent_count\":").Append(D(_beforeCount));
+            s.Append(",\"post_count\":").Append(D(_afterCount));
+            s.Append(",\"owner_managed_thread\":").Append(D(_ownerThread));
+            s.Append(",\"other_thread\":").Append(B(_otherThread));
+            s.Append(",\"out_of_order\":").Append(B(_outOfOrder));
+            s.Append(",\"no_pre_sample\":").Append(B(_noPreSample));
+            s.Append(",\"inconsistent_sample\":").Append(B(_inconsistentSample));
+            s.Append(",\"state_transition\":").Append(B(transition));
+            s.Append(",\"inconclusive\":").Append(B(inconclusive));
+            s.Append(",\"stopwatch_frequency\":").Append(D(Stopwatch.Frequency));
+            s.Append(",\"event_read_ticks\":").Append(D(_eventReadDuration));
+            s.Append(",\"read_scope_key\":\"0=flag-not-loaded;1=existing-ReadLoaded-result;2=callback-private-field;3=unavailable\"");
+            s.Append(",\"identity_scope\":\"runtime identity hash tags may collide; no game object retained\"");
+            s.Append(",\"time_scope\":\"Unity logging callback after report, not throw-time; fields read separately, not atomic\"");
+            s.Append(",\"text_scope\":\"lengths are original UTF16 code units; valid pairs stay together; copied-prefix unpaired units become U+FFFD with a flag; truncated-tail validity is unknown\"");
+            s.Append(",\"recent\":[");
+            for (int i = 0; i < _beforeCount; i++) { if (i != 0) s.Append(','); Row(s, _before[i]); }
+            s.Append("],\"at_log\":");
+            if (_seen) Row(s, _atLog); else s.Append("null");
+            s.Append(",\"post\":[");
+            for (int i = 0; i < _afterCount; i++) { if (i != 0) s.Append(','); Row(s, _after[i]); }
+            s.Append("],\"scalars_available\":").Append(B(_scalars));
+            s.Append(",\"show_hud_troops\":").Append(_scalars ? B(_showTroops) : "null");
+            s.Append(",\"structure\":").Append(_scalars ? D(_structValue) : "null");
+            s.Append(",\"siege_structure\":").Append(_scalars ? D(_siegeValue) : "null");
+            s.Append(",\"string_null\":").Append(_scalars ? B(_stringNull) : "null");
+            s.Append(",\"string_length\":").Append(_scalars && !_stringNull ? D(_stringLength) : "null");
+            s.Append(",\"unity_candidate_count\":").Append(D(_unityCandidates));
+            s.Append(",\"bepinex_candidate_count\":").Append(D(_bepCandidates));
+            s.Append(",\"transport_candidates\":[");
+            bool comma = false;
+            for (int i = 0; i < RawSlots; i++)
+            {
+                RawRecord r = _raw[i]; if (!r.Used) continue;
+                if (comma) s.Append(','); comma = true;
+            s.Append("{\"origin\":\"").Append(r.IsUnity ? "unity-preconversion" : "bepinex-converted");
+            s.Append("\"");
+            s.Append(",\"log_type\":").Append(r.IsUnity ? D(r.LogType) : "null");
+            s.Append(",\"frame\":").Append(D(r.Frame));
+            s.Append(",\"utc_ticks\":").Append(D(r.Utc));
+            s.Append(",\"clock_ticks\":").Append(D(r.Stamp));
+            s.Append(",\"managed_thread\":").Append(D(r.Thread));
+            s.Append(",\"exact_target\":").Append(B(r.ExactTarget));
+            s.Append(",\"condition_null\":").Append(B(r.ConditionNull));
+            s.Append(",\"stack_null\":").Append(B(r.StackNull));
+            s.Append(",\"condition_original_length\":").Append(D(r.ConditionLength));
+            s.Append(",\"stack_original_length\":").Append(D(r.StackLength));
+            s.Append(",\"condition_truncated\":").Append(B(r.ConditionCopied < r.ConditionLength));
+            s.Append(",\"stack_truncated\":").Append(B(r.StackCopied < r.StackLength));
+            s.Append(",\"condition_prefix_sanitized\":").Append(B(r.ConditionPrefixSanitized));
+            s.Append(",\"stack_prefix_sanitized\":").Append(B(r.StackPrefixSanitized));
+            s.Append(",\"omitted_by_output_budget\":").Append(B(!includeRaw));
+            s.Append(",\"condition_text\":");
+                if (includeRaw && !r.ConditionNull) Quoted(s, r.Condition, r.ConditionCopied); else s.Append("null");
+            s.Append(",\"stack_text\":");
+                if (includeRaw && !r.StackNull) Quoted(s, r.Stack, r.StackCopied); else s.Append("null");
+                s.Append('}');
+            }
+            return s.Append("]}\n").ToString();
+        }
         internal bool WriteOnce(string path)
         {
             try
             {
-                bool fault;
                 lock (_gate)
                 {
                     if (_written) return false;
-                    _written = true;
+                    _written = true; _stopped = true;
+                    if (!_captureFreezeRecorded)
+                    {
+                        _captureFreezeRecorded = true; _subscribedAtFreeze = _subscribed; _bindingAtFreeze = _binding;
+                    }
                     if (!_seen) FreezeRecent();
-                    fault = _fault;
                 }
-                bool transition = false;
-                if (_seen)
-                {
-                    for (int i = 0; i < _beforeCount; i++) transition |= !SameState(_before[i], _atLog);
-                    for (int i = 0; i < _afterCount; i++) transition |= !SameState(_atLog, _after[i]);
-                }
-                bool inconclusive = !_contract || fault || !_seen || !_scalars || transition || _inconsistentSample || _otherThread || _outOfOrder ||
-                    _noPreSample || _beforeCount < RecentLimit || _afterCount < PostLimit;
-                var s = new StringBuilder(8192);
-                s.Append("{\"schema\":\"startup_rollover_field_witness/1\",\"contract_available\":").Append(B(_contract))
-                    .Append(",\"contract_issue\":\"").Append(_contractIssue).Append('"')
-                    .Append(",\"diagnostic_fault\":").Append(B(fault)).Append(",\"target_seen\":").Append(B(_seen))
-                    .Append(",\"matching_logs\":").Append(D(_matches)).Append(",\"samples\":").Append(D(_samples))
-                    .Append(",\"recent_count\":").Append(D(_beforeCount)).Append(",\"post_count\":").Append(D(_afterCount))
-                    .Append(",\"owner_managed_thread\":").Append(D(_ownerThread)).Append(",\"other_thread\":").Append(B(_otherThread))
-                    .Append(",\"out_of_order\":").Append(B(_outOfOrder)).Append(",\"no_pre_sample\":").Append(B(_noPreSample))
-                    .Append(",\"inconsistent_sample\":").Append(B(_inconsistentSample))
-                    .Append(",\"state_transition\":").Append(B(transition)).Append(",\"inconclusive\":").Append(B(inconclusive))
-                    .Append(",\"stopwatch_frequency\":").Append(D(Stopwatch.Frequency)).Append(",\"event_read_ticks\":").Append(D(_eventReadDuration))
-                    .Append(",\"read_scope_key\":\"0=flag-not-loaded;1=existing-ReadLoaded-result;2=callback-private-field;3=unavailable\"")
-                    .Append(",\"identity_scope\":\"runtime identity hash tags may collide; no object retained; equal tags do not prove coherence\"")
-                    .Append(",\"time_scope\":\"matching text record callback after logging, not throw-time; fields read separately, not atomic\"")
-                    .Append(",\"recent\":[");
-                for (int i = 0; i < _beforeCount; i++) { if (i != 0) s.Append(','); Row(s, _before[i]); }
-                s.Append("],\"at_log\":"); if (_seen) Row(s, _atLog); else s.Append("null");
-                s.Append(",\"post\":["); for (int i = 0; i < _afterCount; i++) { if (i != 0) s.Append(','); Row(s, _after[i]); }
-                s.Append("],\"scalars_available\":").Append(B(_scalars))
-                    .Append(",\"show_hud_troops\":").Append(_scalars ? B(_showTroops) : "null")
-                    .Append(",\"structure\":").Append(_scalars ? D(_structValue) : "null")
-                    .Append(",\"siege_structure\":").Append(_scalars ? D(_siegeValue) : "null")
-                    .Append(",\"string_null\":").Append(_scalars ? B(_stringNull) : "null")
-                    .Append(",\"string_length\":").Append(_scalars && !_stringNull ? D(_stringLength) : "null").Append("}\n");
-                byte[] bytes = new UTF8Encoding(false).GetBytes(s.ToString());
-                if (bytes.Length > OutputLimit) return false;
+                StopG0();
+                var utf8 = new UTF8Encoding(false);
+                byte[] bytes = utf8.GetBytes(Format(true, false, _fault));
+                if (bytes.Length > OutputLimit) bytes = utf8.GetBytes(Format(false, true, _fault));
+                // Never discard the whole artifact because an input was large.
+                if (bytes.Length > OutputLimit) bytes = utf8.GetBytes("{\"schema\":\"startup_rollover_field_witness/2\",\"status\":\"unavailable\",\"output_budget_truncated\":true,\"inconclusive\":true}\n");
                 File.WriteAllBytes(path, bytes);
                 return true;
             }
-            catch { _fault = true; return false; }
+            catch { _fault = true; StopG0(); return false; }
         }
     }
 }

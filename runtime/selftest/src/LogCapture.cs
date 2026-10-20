@@ -108,6 +108,7 @@ namespace ByzantineSelfTest
             if (Instance != null) return Instance;
             Instance = new LogCapture(ownSource, graphicsStartup);
             Logger.Listeners.Add(Instance);
+            Instance.RolloverWitness?.SubscribeG0();
             return Instance;
         }
 
@@ -148,7 +149,7 @@ namespace ByzantineSelfTest
                 {
                     if (!IsCrossSource(source) || (level != "Warning" && level != "Error" && level != "Fatal")) return;
                     text = Convert.ToString(eventArgs.Data) ?? "";
-                    RolloverWitness?.ObserveLog(source, level, text, SelfTestDriver.FrameNumber,
+                    RolloverWitness?.ObserveBepInExLog(source, level, text, SelfTestDriver.FrameNumber,
                         DateTime.UtcNow.Ticks, Clock.ElapsedTicks, System.Threading.Thread.CurrentThread.ManagedThreadId);
                     if (!ByzantineText.IsMatch(text) || IsSeAssetModNote(source, text)) return;
                     cross = true;
@@ -202,7 +203,7 @@ namespace ByzantineSelfTest
             lock (_sync) return new List<StartupMark>(_startup);
         }
 
-        public void Dispose() { }
+        public void Dispose() { RolloverWitness?.StopG0(); }
 
         internal static string LevelName(LogLevel level)
         {

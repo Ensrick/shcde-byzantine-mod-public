@@ -47,6 +47,7 @@ internal static class Program
             CheckHoplite(Find(plugins, "ByzantineHopliteBalance.dll"));
             CheckCombatAudio(Find(plugins, "ByzantineCombatAudio.dll"));
             CheckGame(Path.Combine(managed, "Assembly-CSharp.dll"));
+            CheckUnityLogEvent(Path.Combine(managed, "UnityEngine.CoreModule.dll"));
             CheckLayout(Path.Combine(plugins, "000shcdese", "SHCDESE.dll"));
         }
         catch (Exception ex)
@@ -170,6 +171,28 @@ internal static class Program
         var asm = Load(path);
         if (asm == null) return;
         Text(asm, "Combat audio swaps bypassed in batch mode.");
+    }
+
+    private static void CheckUnityLogEvent(string path)
+    {
+        var asm = Load(path);
+        if (asm == null) return;
+        var app = asm.MainModule.GetType("UnityEngine.Application");
+        var callback = asm.MainModule.GetType("UnityEngine.Application/LogCallback");
+        var e = app?.Events.SingleOrDefault(x => x.Name == "logMessageReceived");
+        var invoke = callback?.Methods.SingleOrDefault(x => x.Name == "Invoke");
+        bool Accessor(MethodDefinition m) => m != null && m.DeclaringType == app && m.IsPublic && m.IsStatic &&
+            m.ReturnType.FullName == "System.Void" && m.Parameters.Count == 1 &&
+            m.Parameters[0].ParameterType.FullName == "UnityEngine.Application/LogCallback" &&
+            m.Parameters[0].ParameterType.Scope == asm.MainModule;
+        bool ok = app != null && callback != null && e != null && e.DeclaringType == app &&
+            e.EventType.FullName == callback.FullName && e.EventType.Scope == asm.MainModule &&
+            Accessor(e.AddMethod) && Accessor(e.RemoveMethod) && invoke != null && !invoke.IsStatic && invoke.IsPublic &&
+            invoke.ReturnType.FullName == "System.Void" && invoke.Parameters.Count == 3 &&
+            invoke.Parameters[0].ParameterType.FullName == "System.String" && invoke.Parameters[1].ParameterType.FullName == "System.String" &&
+            invoke.Parameters[2].ParameterType.FullName == "UnityEngine.LogType" && invoke.Parameters[2].ParameterType.Scope == asm.MainModule;
+        string what = "declared public static UnityEngine.Application.logMessageReceived : LogCallback(string,string,LogType)";
+        if (ok) Pass(what); else Fail(what, "G0 preconversion event contract missing or different");
     }
 
     private static void CheckGame(string path)

@@ -34,3 +34,52 @@ namespace ByzantineSelfTest
     // Actual LogCapture's sole driver dependency. Test frame values only; no Unity component.
     internal static class SelfTestDriver { internal static int FrameNumber; }
 }
+
+
+namespace UnityEngine
+{
+    // Test-only public managed log boundary. No Unity implementation or native call.
+    public enum LogType { Error = 0, Assert = 1, Warning = 2, Log = 3, Exception = 4 }
+    public static class Application
+    {
+        public delegate void LogCallback(string condition, string stackTrace, LogType type);
+        private static LogCallback handlers;
+        public static int AddCalls, RemoveCalls;
+        public static bool ThrowOnSubscribe, ThrowAfterSubscribe, ThrowOnRemove;
+        public static System.Threading.ManualResetEventSlim RemoveEntered, RemoveRelease;
+        public static int SubscriberCount => handlers?.GetInvocationList().Length ?? 0;
+        public static event LogCallback logMessageReceived
+        {
+            add
+            {
+                AddCalls++;
+                if (ThrowOnSubscribe) throw new System.InvalidOperationException("test-only pre-add failure");
+                handlers += value;
+                if (ThrowAfterSubscribe) throw new System.InvalidOperationException("test-only post-add failure");
+            }
+            remove
+            {
+                RemoveCalls++;
+                if (ThrowOnRemove) throw new System.InvalidOperationException("test-only remove failure");
+                var entered = RemoveEntered; var release = RemoveRelease;
+                if (entered != null && release != null)
+                {
+                    entered.Set();
+                    if (!release.Wait(2000)) throw new System.TimeoutException("test-only remove gate passed 2 s");
+                }
+                handlers -= value;
+            }
+        }
+        public static void Emit(string condition, string stackTrace, LogType type) => handlers?.Invoke(condition, stackTrace, type);
+        public static void Reset()
+        {
+            // The owning test joins its remove thread before Reset disposes gates.
+            // Release first so emergency cleanup never leaves an owned waiter held.
+            RemoveRelease?.Set();
+            RemoveEntered?.Dispose(); RemoveRelease?.Dispose();
+            RemoveEntered = RemoveRelease = null;
+            handlers = null; AddCalls = RemoveCalls = 0;
+            ThrowOnSubscribe = ThrowAfterSubscribe = ThrowOnRemove = false;
+        }
+    }
+}

@@ -102,8 +102,17 @@ namespace ByzantineSelfTest
         internal static void Arm(GuardDecision decision, ManualLogSource log, PluginInfo info)
         {
             if (Current != null) return;
-            Current = new SelfTestRun(decision, log, info);
-            Current.Begin(info);
+            try
+            {
+                Current = new SelfTestRun(decision, log, info);
+                Current.Begin(info);
+            }
+            catch
+            {
+                // Install may have succeeded even if the constructor/Begin failed.
+                LogCapture.Instance?.RolloverWitness?.StopG0();
+                throw;
+            }
         }
 
         private void Begin(PluginInfo info)
@@ -198,13 +207,18 @@ namespace ByzantineSelfTest
                 if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
                 if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2.Tick(now)) Finish(); return; }
-                if (_stage == Stage.GraphicsStartup) { TickGraphicsStartup(); return; }
-                if (now < _next) return;
+                bool graphicsStage = _stage == Stage.GraphicsStartup;
+                if (now < _next)
+                {
+                    if (graphicsStage) TickGraphicsStartup();
+                    return;
+                }
                 _next = now + 0.25f;
 
                 var vm = ViewModelReadiness.ReadLoaded();
                 Capture.RolloverWitness?.Observe(vm, global::CrusaderDE.MainViewModel.viewModelLoaded, SelfTestDriver.FrameNumber,
                     DateTime.UtcNow.Ticks, LogCapture.Clock.ElapsedTicks, System.Threading.Thread.CurrentThread.ManagedThreadId);
+                if (graphicsStage) { TickGraphicsStartup(); return; }
                 switch (_stage)
                 {
                     case Stage.WaitLibrary:
@@ -682,6 +696,7 @@ namespace ByzantineSelfTest
         {
             if (_done) return;
             _done = true;
+            Capture.RolloverWitness?.StopG0();
             if (Decision.GraphicsStartup) PresentCallbackProbe.Stop();
             _stage = Stage.Done;
             try { _s2?.Abort("the run finished before S2 did"); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S2 early stop: " + ex.Message); }

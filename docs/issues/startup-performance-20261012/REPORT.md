@@ -751,3 +751,27 @@ Framework0.3.3 also has its complete seven-file native offline package
 (134,122 bytes), reusing qualified9f975568 DLLs. Package integrity passes;
 native validation correctly refuses older liveSE. Review2efeeaaf/closed42844405
 are in the staged qualification folder. No install or pending13 change occurred.
+### Preconversion diagnostic correction, source qualification
+
+The revised G0 diagnostic listens to the supported public Unity log event before
+BepInEx converts its separate condition/stack/type arguments. It retains three
+bounded original records plus one converted record and removes the exact callback.
+Quarter-second sampling now continues through GraphicsStartup; graphics progress
+still runs each Update. Six reviewed source/test files preserve the original log
+filter, counters, exception and QA verdict. This does not correct the stock NRE.
+
+Independent source review and one focused managed run pass: **540 PASS, 0 FAIL**
+(385 existing plus 155 witness), exit0, empty stderr, 5.109s. Job active count was
+zero, recorded handle closes returned1, and source/environment value/type bookends
+were stable. Tests execute the actual helper and LogCapture with declared managed
+Unity/BepInEx boundaries; embedded Tick/Arm ordering checks are source assertions.
+They do not establish actual Unity lifecycle behavior.
+
+Bounded exception prefixes are retained explicitly; private VM string contents
+remain absent. Output is capped at16KiB, with original lengths, truncation and
+copied-prefix sanitization facts. Incomplete/non-atomic/transition/thread/order or
+detach evidence remains inconclusive. Full committed harness, actual event
+metadata and new real G0 qualification remain pending; the preceding raw failure
+is unchanged. Source packet5725c675 and closed focused receipt6ce40b09 are under
+`_work/startup-resume-20261020-1/startup-rollover-preconversion-private-1/`.
+No installed file, dependency approval or author-ready state changed.
