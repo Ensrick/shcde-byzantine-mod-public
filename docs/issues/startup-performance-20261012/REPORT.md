@@ -608,3 +608,79 @@ The prior actual G0 identifies a separate late-startup cost: Landscape Framework
 Companion source `266d29ba` reads each manifest into one bounded buffer, hashes and parses those exact bytes without a normal UTF-16 copy, and validates world metadata before publishing a reopened registry. All resource fields, IDs and category order match on net9 and the shipping net481 parser. Required checks pass (58 Python tests, 103 Core assertions and repository/diff policy). Its full committed-source Game 0.3.3 build and both-target static ABI/native checks pass against the current installed baseline; one existing Cecil build warning is retained.
 
 One offline net9 pair reduces Open allocations from 671.8 to 401.0 MB; a separate desktop-CLR pair reduces peak working set from 397.9 to 267.7 MB. These are not Unity/Mono or installed loading/RAM improvements. The production candidate is **not installed and not deployable**: fresh official currency still reports SE 2.14.2 outdated. It needs the approved current stack, an exact rebuild, locked installation/verified rollback and actual silent G0 before author testing. Existing installed Framework and the pending13 bundle remain unchanged. [Companion source and loading record](../../../../shcde-landscape-framework/docs/FREEZE_FIX_2026-10-17.md#2026-10-20-catalog-read-correction); compact local evidence is `_work/startup-resume-20261020-1/landscape-content-buffer-private-1/committed-production-build-1/CLOSED_PRODUCTION_READBACK.json`.
+## 2026-10-20 historical issue-board detail
+
+The following notes were retained when the active issue-board row was shortened. Current state and acceptance remain in the sections above.
+
+<details>
+<summary>Earlier PERF-01 board notes</summary>
+
+OPEN / MEASURED2026-10-18 local: converted983DDS and5loaders installed SourceOa19/planf311 on
+SE2.14.2;32-assembly ABI PASS/14existingwarnings, installation receipt historical. Three actual
+warm/windowless PNG vs DDS S0 medians: menu38.977–39.252s→41.047–41.311s (4.57–5.99%slower);
+menuprivate5.857→5.912GiB, workingset3.215→3.250GiB. No startup/menuRAM improvement observed.
+Separately fullS0 editor-inclusive peaks higher (2normalPNG vs3DDS; changedFireinit confound).
+All4runs OVERALLFAIL: newFireSiphoner transportmanifest pin refusal plus baselineAnimals;
+S1also7stock-donor editor-preview failures and29/39placement windows>100ms, worst1443.217ms.
+Introduction of preview findings unknown without matchedPNG S1. CPU DDS146uploads/4346sprite
+creations observed across4providers, no GPU/visual acceptance. Before-menu checksum
+work520calls/5454769312B totals6.305–6.788s; not a proven causal saving. All4runs
+restore5007paths/232configs/Saves/locks, gameclosed; installedbytes unchanged. DDSremainsinstalled,
+no repair/rollback. [Benchmark and live regression
+record](runtime/troop-dds-20261012/release/STARTUP_REGRESSION_20261018.md), [exact
+comparison](_work/bc7-dds-20261012/after-dds-benchmark-analysis-20261018-1/STARTUP_RAM_COMPARISON_ACTUAL.json),
+[closed
+cohort](_work/bc7-dds-20261012/after-dds-benchmark-readiness-20261018-1/ROOT_ACTUAL_BENCHMARK_COHORT_CLOSED_ACCEPTANCE.json),
+[GitHub #60](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/60). Runtime repairs and
+author acceptance remain open. 2026-10-19 UTC correction INSTALLED from e612ad4e: five reviewed DLLs
+only, no atlas reconversion. Actual Units replay removes four duplicate metadata hashes while all147
+integrity/lifecycle checks retain complete first-demand verification; exact Fire manifest and
+noncreating timing fixes also installed. Whole native ABI32/0errors/14existingwarnings,
+rollbackdryrunPASS, protected5002otherpaths unchanged, lockreleased. First new S0 on2026-10-19UTC is
+one aborted exploratory trial: menu39.2541-39.5161s/private6415478784B/WS3536977920B; no new median
+or full-scenario RAM comparison. BENCH-01 reader sharing error killed ownedgame;
+all5007/config232/Saves/nativeABI/lock restoration PASS. Source correction105runner checks PASS; no
+next launch while author tests another game. Preview still314hashes/2746529160B, Units0; causal
+loading/RAM improvement unproven. Prior SourceO measurements above remain historical. Runtime and
+author acceptance OPEN. [Installed
+follow-up](runtime/troop-dds-20261012/repairs/FOLLOWUP_20261018.md),
+[BENCH-01](docs/issues/selftest-result-sharing-20261019/REPORT.md).  Additional source-only
+correction2026-10-19: Preview discovery now binds immutable324 accepted page identities and uses
+bounded headers; full first-use hashes/cleanup remain. Actual old4metadatahash RED/new0 GREEN
+and493fixture records incl324real compiled identities; independent reviewPASS. Nondeployable
+prepare/check regression corrected with13source-callsite controls; strict build data unchanged.
+Canonical7source paths admitted, no production build/install/performance claim. Historical542-entry
+appearance pass remains separate. Current default-off C1/f98 offline qualification now passes five
+fully-held deterministic provider pairs, exact5/selected32 static ABI and maintained
+entry16/corpus16 (714 entry assertions); raw656 comparisons stay FAIL. Final maintained consumer
+PASS and original publisher FAIL/DATA-only recovery are explicit;168 references per fixture host are
+terminal-only, not full SDK closure. Nondeployable/not installed; native, author and measured
+performance gates remain open. [Current
+qualification](docs/issues/owning-dds-source-20261019/REPORT.md#current-c1-offline-qualification-2026-10-19).
+[Source correction and
+limits](docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-preview-metadata-source-correction).
+2026-10-19 diagnostic tooling containment: an owned metadata shell reached 68.0GB private/20.7GB
+working set; Root verified its identity, terminated it and observed 19.9GiB free afterward.
+[Incident and process prevention](docs/issues/diagnostic-shell-memory-20261019/REPORT.md). This late
+diagnostic incident does not explain the historical three-minute startup or change
+benchmark/acceptance state. 2026-10-19 author normal launch FAILED/apparently stalled; current
+e612/SE2.14.2 bytes and logs preserved. Prior aborted batch S0 did not exercise normal Present.
+Final native report/dump incomplete; synchronous dump writing is an unproven stall lead. Mandatory
+agent launch-before-handoff documented. Corrected G0 now observed actual menu and later
+graphics-hook progress with ordinary exit0 for exact original reporter-on and repeated reporter-off
+cohorts; full QA remains FAIL for existing Animals/Border Rider/managed NRE findings. No causal
+stall fix or performance saving established; original reporter=true restored with exact hashes/ABI.
+Agent verification precedes any author test request. [Current startup
+evidence](docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-agent-normal-graphics-startup-verification).
+[Incident](docs/issues/startup-performance-20261012/REPORT.md#2026-10-19-normal-launch-failure-and-verification-gap).
+2026-10-20 measured current e612/SE2.14.2 G0: menu37.630-37.905s, menu private6.284GiB/WS3.402GiB,
+sampled private peak7.868GiB; ordinary exit0 and graphics progress, rawQAFAIL retained. One warm
+pilot establishes no saving or stall cause. All restoration/hash/nativeABI checks pass; historical
+collector rounding error preserved and source-corrected in ed75. [Measured
+result](docs/issues/startup-performance-20261012/REPORT.md#2026-10-20-measured-current-installation).
+Separate2026-10-20 catalog startup lead: Framework4,553ms index inside4,996ms HUD load.
+Companion266d29ba verified-buffer/reopen fix passes58Python/103Core and production/static checks
+offline; candidate remains nonpromotable on outdatedSE, no Unity timing claim. [Catalog
+correction](docs/issues/startup-performance-20261012/REPORT.md#2026-10-20-landscape-framework-catalog-correction).
+
+</details>

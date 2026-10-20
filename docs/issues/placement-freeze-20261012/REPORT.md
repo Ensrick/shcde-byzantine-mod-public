@@ -201,3 +201,33 @@ A fully logged Vanguard example records 832.609 ms, dominated by 751.296 ms of H
 
 The game ended normally, all restoration/hash/ABI/lock checks passed, and raw QA stayed FAIL (100 PASS / 9 FAIL / 5 SKIP). This is CPU/batch coverage, without presented graphics or audio acceptance. [Closed per-kind evidence](../../../_work/startup-resume-20261020-1/s1-current-placement-validation-1/CLOSED_READBACK.json), [full startup/test context](../startup-performance-20261012/REPORT.md#2026-10-20-current-installed-s1-placement-test). Issue remains open.
 
+## 2026-10-20 historical issue-board detail
+
+The following notes were retained when the active issue-board row was shortened. Current state and acceptance remain in the sections above.
+
+<details>
+<summary>Earlier PERF-02 board notes</summary>
+
+open. Author session 2026-10-12 19:06 (Units 0.1.71, DLL 178aedb3; logs preserved in
+_work/critical-20261012/evidence-1906): the first 7 Vanguard placements were each followed by an
+832-910 ms main-thread shield-bank page decode (5,999 ms); page 1 251-334 ms on first move; Fire
+Siphoner 514/711 ms; realization notices capped at 16. Strong lead: first-use art decoding since
+Units 0.1.70 (PERF-01 deferral) across 18 Vanguard shield banks. Owner Claude; DDS (Codex) is a
+dependency, not installed. [Report and acceptance](docs/issues/placement-freeze-20261012/REPORT.md),
+[GitHub #61](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/61).  2026-10-19 UTC: DDS
+e612 is installed; historical not-installed statement above is superseded. One instrumented DDS
+scenario measures112 Heraldry fingerprint calls/1077007984B/sum9640.0823ms/max207.3169ms, not proof
+of frame causality. Maintained source now routes exactly two fingerprint factories to existing
+qualified FastHash, preserving verification/digests/other186bodies; actual-method
+RED/GREEN145checks/10scope negatives PASS. Version file0.1.3.0/assembly0.1.0.0. Maintained
+committed0d80 one-provider Tool/patch/repeat/test now PASS47+4factory refusals,
+candidate0ca2ac21/repeat exact/414inputs stable; actual runtime performance remains pending; no
+install/launch, issue OPEN. [Source
+correction](docs/issues/placement-freeze-20261012/REPORT.md#2026-10-19-shield-fingerprint-factory-correction).
+2026-10-20 closed current S1 reproduces27/39 new-page hitches (worst Sentinel1485.891ms), with12/39
+reused-page windows below100ms. One fully logged window attributes751.296ms of832.609ms to Heraldry
+capture; held FastHash runtime improvement remains unmeasured. All restoration checks pass; issue
+remains open. [Current
+reproduction](docs/issues/placement-freeze-20261012/REPORT.md#2026-10-20-current-dds-placement-reproduction).
+
+</details>
