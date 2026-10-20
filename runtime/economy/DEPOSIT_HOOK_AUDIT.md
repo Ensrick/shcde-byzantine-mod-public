@@ -129,11 +129,46 @@ and refused Medium paths; branch relocation/register/stack semantics and exact
 RedBird continuation support still require verification. An accepted path would
 preserve existing success bookkeeping once. Refusal must retain already-made
 stock and skip success effects; it must not refund the earlier valid iron.
-The native counter/event meanings and actual EngineInterface.threadLock ownership
-remain unresolved, so this is not an implementation-ready cancellation contract.
+Native counter/event meanings remain unresolved. Normal tick lock ownership is
+now established statically below; runtime and alternative entries are unproved.
+The cancellation stub still requires implementation and qualification.
 
 Private exact instructions, source/install joins and independently reviewed
 plan are under `_work/startup-resume-20261020-1/p11-deposit-precall-audit-1/`
 (report `a2dc8f58`). No native target code ran and no hook, ledger, production
 policy, save schema or installation changed. Real coexistence, shared/full
 Armory, worker deletion/capture, productivity and save/load tests remain pending.
+### Shipped hook capability and normal tick serialization
+
+Staged official2.14.3 ships RedBird1.5.0; its four inspected assemblies match
+the cached official package byte-for-byte (X64 `e085b83b`, repository3a9377e1).
+The actual ContextHookDelegate receives GPR/flags context with no RIP or
+continuation field. Placement and InstructionSelector choose displaced replay
+at generation time; ordinary AddContextHook always resumes at the fixed end
+of its displaced span. Neither changing saved RSP nor Placement.Suppress
+provides per-invocation cancellation.
+
+The public lower-level AddInline generator can express custom branches, but
+none was implemented or generated here. At13D9DC the minimum14-byte patch
+displaces18 whole-instruction bytes and ends13D9EE,48bytes before13DA1E.
+Patching at13DA12 would displace15bytes and overlap that observer. The custom
+stub must qualify exact normal replay, accepted/refused destinations, decision
+channel, register/flags/stack liveness, exception behavior and coexistence;
+the package's All-register option is not proof of SIMD or incoming-flags
+preservation. Sealed capability report `6ddf760c` is under
+`_work/startup-resume-20261020-1/p11-redbird-context-capability-1/`.
+
+Normal shipped dispatch is now traceable under EngineInterface.threadLock:
+EngineInterface.run enters Monitor atIL001D and calls DLL_RunTick atIL0222;
+native86680 reachesCDE60, whose chained body calls182B00 atCE239; the dispatcher
+uses unit-type slot321D50 for Armorer20, which points to13CF30. The synchronous
+call returns before managed finally releases the same lock atIL0291. This
+static chain supports a bounded Monitor.IsEntered precondition for Medium
+transactions; it does not justify masking unknown entry by acquiring another
+lock. Actual installed hook entry, alternative plugin calls and runtime
+coexistence remain unobserved. Lock report `89d12408` and exact inputs are under
+`_work/startup-resume-20261020-1/p11-worker-lock-audit-1/`.
+
+These read-only findings reduce the implementation unknowns; they do not prove
+atomicity or repair production accounting. No build, hook construction, native
+target invocation, game launch or installation occurred in either follow-up.
