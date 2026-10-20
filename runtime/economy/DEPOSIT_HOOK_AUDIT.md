@@ -352,3 +352,35 @@ The frozen readout `db898fac` is under
 It changes neither canonical runtime code nor the installed Armorer. Previous
 compile and encoding results remain valid within their stated boundaries; the
 private candidate is still uninstalled and not ready for author testing.
+## Actual S3 fixture failure and coordinate audit, 2026-10-20
+
+The first actual S3 run used the committed harness above on unchanged installed
+SE 2.14.2. It reached the batch menu, disposable editor and 103 simulation
+callbacks over three seconds, then failed its first Keep capture: scalar return
+60, zero accepted spawn records. Raw result is 8 PASS, 2 FAIL and one required
+SKIP; the second failure is the existing Animals dependency refusal. Employment
+was never reached. Return 60 is opaque, and zero captured events alone does not
+prove native placement failed or that events are asynchronous.
+
+The installed SDK metadata establishes the concrete fixture defect. Tile bounds
+use an 800-square grid centered at (400,400), with the playable diamond limited
+by map size. S3 requested (60,60), whose center distance is 680, outside even the
+largest supported diamond. The actual mapper scales are Keep7, Hovel4, Stores5,
+Granary4, Armoury4 and Armorer4. Native high-level placement validates before
+its creation dispatch; both managed event paths are synchronous when invoked.
+The next correction is a centered, spaced fixture with full padded footprint
+checks and finite placement/event diagnostics, retaining native validation.
+
+The game exited naturally with code0 after 56.341 seconds. This is total process
+lifetime, not startup time. Job commit peaked at 9.631 GiB and game working set
+at 4.571 GiB; no menu/private-memory comparison was collected. All six restore
+steps and 29 actions passed, with 5,012 identical protected hashes, 5,111 other
+listing rows unchanged, saves preserved, native ABI32/14warnings unchanged,
+31 selected source pins stable, and a fresh empty owned-PID scope/free lock.
+
+Evidence under `_work/startup-resume-20261020-1/`: actual run
+`s3-current-employment-validation-1` (Root closure `3a0f07b7`, independent
+readout `b7d7b5ce`), installed metadata `s3-prefab-installed-api-readonly-1`
+(`1d2d2e23`), and cause audit `s3-createprefab-failure-readonly-1`
+(`8f664ca4`). No production code was installed. Native fixture setup, employment
+and the full Medium production/delivery/retry/save acceptance remain open.
