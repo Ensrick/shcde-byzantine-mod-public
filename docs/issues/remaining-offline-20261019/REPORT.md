@@ -128,3 +128,10 @@ The targeted queue review identified no additional current source defect that co
 | Current-look art, audio and release | Resolve source/fitting and approved full-action exports, remaining recordings/license/provenance and package acceptance. Preserve existing approvals and the non-dialogue sound quarantine. |
 
 This sweep made no live installation and launched no game. Native and visible issues remain open. The author can review the GUI; agents continue with scripts, CLIs and diagnostics under the documented testing preference.
+## Naval N-20 qualification — 2026-10-20
+
+Committed Naval 0.2.9 (`28e003be`) now passes a production net481 build against the staged official Script Extender 2.14.3 and current installed SDK. The actual compile used 39 manual plus two generated sources, 30 references and two original embedded icons. Emitted method readback confirms that placement resolves an owner in players 1 through 8, refuses when neither requested nor local ID is valid, and passes the resolved owner unchanged to creation. The historical 76 focused owner assertions were reused, not rerun.
+
+The static ABI check covered **one target and 22 Naval native sites**, locating all 370 SE patterns. It reported no errors and one existing shared-site warning at `0xE2610`, also present with SE 2.14.2. This does not qualify the whole installed cohort. The new DLL is `62c511d3` (214,528 bytes); [qualification and exact receipts](../../../_work/startup-resume-20261020-1/naval029-se2143-qualification-continuation-1/QUALIFICATION.json) record the build, metadata, bounded tool execution and preserved setup failures.
+
+The separate two-file candidate is **not installed** and the pending13 rollout bundle is unchanged. Official 2.14.3 is the latest checked release; live 2.14.2 remains outdated. N-20 still requires current currency and whole-cohort ABI checks against the exact intended SE/SDK, guarded installation with backups and rollback, then actual contained silent runtime/graphics qualification before author testing. Ship placement behavior in game remains unverified.
