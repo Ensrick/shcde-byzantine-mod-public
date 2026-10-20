@@ -34,6 +34,8 @@ internal static class Program
         if (args.Length == 1 && args[0] == "--selection-bar-runtime-only")
         {
             SelectionBarRuntimeChecks.Result result = SelectionBarRuntimeChecks.Check(Report);
+            SelectionBarRuntimeChecks.Result lifecycle = SelectionBarLifecycleChecks.Check(Report);
+            result.TotalCases += lifecycle.TotalCases; result.FailedNames.AddRange(lifecycle.FailedNames);
             Console.WriteLine(JsonSerializer.Serialize(new {
                 schema = "units-actual-selection-bar-managed-checks/1", rawExit = failures == 0 ? 0 : 1,
                 totalCases = result.TotalCases, failedNames = result.FailedNames,

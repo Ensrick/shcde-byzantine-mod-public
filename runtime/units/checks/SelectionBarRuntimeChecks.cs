@@ -50,7 +50,7 @@ internal static class SelectionBarRuntimeChecks
     private static void Require(bool value, string message)
     { if (!value) throw new InvalidOperationException(message); }
 
-    private sealed class Fixture : IDisposable
+    internal sealed class Fixture : IDisposable
     {
         internal readonly ManualLogSource Log;
         internal readonly MainViewModel Vm;
@@ -58,7 +58,7 @@ internal static class SelectionBarRuntimeChecks
         internal readonly UnitPlacement Placement;
         internal readonly SelectionBar Bar;
         internal readonly UnitVariant Variant;
-        internal Fixture()
+        internal Fixture(bool initialSetup = true)
         {
             SelectionBarBoundary.Reset();
             Log = new ManualLogSource(); Vm = new MainViewModel(); Hud = new HUD_Troops();
@@ -69,7 +69,7 @@ internal static class SelectionBarRuntimeChecks
             Placement.Tags.Add(2, Variant);
             GameData.Instance.SetSelection(new[] { 1, 2 }, new[] { Variant.Chimp, Variant.Chimp });
             Bar = new SelectionBar(Log, Placement, AppContext.BaseDirectory);
-            Setup();
+            if (initialSetup) Setup();
         }
         internal Button Owned => ((Dictionary<int, Button>)Field("buttons")).Values.First();
         internal object Field(string name) => typeof(SelectionBar).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(Bar);

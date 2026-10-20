@@ -18,6 +18,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="SelectionBarChecks.cs" />
     <Compile Include="SelectionBarRuntimeChecks.cs" />
+    <Compile Include="SelectionBarLifecycleChecks.cs" />
     <Compile Include="SelectionBarBoundaryDoubles.cs" />
     <Compile Include="$(SelectionBarSourceUnderTest)" Link="SelectionBar.cs" />
     <Compile Include="MissingSlotLogChecks.cs" />

@@ -74,3 +74,36 @@ Selection policy and the exact pending SE rollout package remain unchanged.
 Evidence: local ignored `selection-bar-source-audit-1/private-correction-4`,
 closed readback 0dbc7ed3 (10,968 bytes), full patch 0b018bb5 (51,345 bytes).
 
+## 2026-10-20 HUD ownership and cleanup source correction
+
+SelectionBar now keeps one class-local owner for the actual HUD, button parents,
+and its four exact event delegates. It retires the previous owner before binding
+a replacement, ignores captured stale events and rolls back partial attachment.
+Cleanup independently attempts every owned UI step and click-hook release, retains
+failed steps for retry, and keeps the setup continuation until native paging has
+been restored. A later faulted setup services a failed restoration. Shutdown uses
+the saved validated Noesis dispatcher and queues reentrant cleanup beyond the
+entered callback. Owned rollover restoration yields to intervening native text or
+visibility and takes a fresh baseline for a subsequent hover. Optional access
+probes are protected: setup still calls native once after a probe exception, and
+cleanup access failure retains pending restoration without skipping independent
+click-hook cleanup. MouseLeave contains failed access probes and retains owned
+rollover state for a later event to restore.
+
+The actual class and unchanged policy pass all 44 focused managed cases: the
+previous 15 command/fault checks plus 29 lifecycle cases. Earlier committed-source
+control passes the 15 checks and fails 25 lifecycle cases; the access-probe predecessor passes40 and fails three added characterizations.
+The next predecessor passes43 and fails the captured MouseLeave access case.
+The predecessor draft's11 failures are preserved. Both final compiler phases exit
+0, selected inputs stay stable, and the bounded job closes with zero processes.
+The exact installed Noesis DLL/API was rechecked; no native/UI code was executed.
+Both safe dotnet child variables are false, and read-only User/Machine environment
+value/type digest bookends match. No global environment or registry writes occurred.
+
+#64 remains OPEN, default-off and uninstalled. These typed managed doubles cannot
+prove native callbacks dispatched before managed entry, trampoline quiescence,
+actual Noesis lifetime, active GUI behavior, or author acceptance. No production
+plugin, version, pending SE bundle or installed file was changed. Evidence: local
+ignored `selection-bar-source-audit-1/private-lifecycle-1`, final execution-6 and
+`LIFECYCLE_CLOSED_READBACK.json`.
+

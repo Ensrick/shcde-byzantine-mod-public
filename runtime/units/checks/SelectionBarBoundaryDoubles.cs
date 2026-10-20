@@ -101,7 +101,8 @@ namespace Noesis
         private readonly Queue<Action> pending = new Queue<Action>();
         public readonly int ThreadId = Thread.CurrentThread.ManagedThreadId;
         public static Dispatcher CurrentDispatcher => current ?? (current = new Dispatcher());
-        public bool CheckAccess() => Thread.CurrentThread.ManagedThreadId == ThreadId;
+        public bool CheckAccess()
+        { ByzantineUnits.SelectionBarBoundary.Hit(this, "CheckAccess"); return Thread.CurrentThread.ManagedThreadId == ThreadId; }
         public int PendingCount { get { lock (pending) return pending.Count; } }
         public void BeginInvoke(Action action)
         {
@@ -127,7 +128,8 @@ namespace Noesis
     {
         public Dispatcher Dispatcher { get; } = Noesis.Dispatcher.CurrentDispatcher;
         public int ThreadId => Dispatcher.ThreadId;
-        public bool CheckAccess() => Dispatcher.CheckAccess();
+        public bool CheckAccess()
+        { ByzantineUnits.SelectionBarBoundary.Hit(this, "CheckAccess"); return Dispatcher.CheckAccess(); }
     }
     public class DependencyObject : DispatcherObject
     {

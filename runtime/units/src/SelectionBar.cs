@@ -60,9 +60,43 @@ namespace ByzantineUnits
         private SetupDelegate setupOriginal;
         private ClickDelegate leftOriginal, rightOriginal;
         private HUD_Troops attachedPanel;
-        private bool disposed, faulted, pagesOverridden;
+        private volatile bool disposed;
+        private bool faulted, pagesOverridden;
         private Exception firstFault;
         private int faultSkips, lastCounterTick = int.MinValue;
+        private readonly object callbackGate = new object();
+        private int activeCallbacks;
+        private bool disposeQueued, disposing;
+        private volatile HudOwner owner;
+        private Dispatcher callbackDispatcher;
+
+        private sealed class HudOwner
+        {
+            internal readonly HUD_Troops Hud;
+            internal readonly Dispatcher Dispatcher;
+            internal readonly Dictionary<int, OwnedButton> Buttons = new Dictionary<int, OwnedButton>();
+            internal bool Closing, Cleaning, CleanupQueued, PagesPending;
+            internal MainViewModel RolloverVm;
+            internal string PreviousRollover, OwnRollover;
+            internal Visibility PreviousRollover1, PreviousRollover2;
+            internal bool RolloverPending;
+            internal bool TextPending, Rollover1Pending, Rollover2Pending;
+            internal HudOwner(HUD_Troops hud) { Hud = hud; Dispatcher = hud.Dispatcher; }
+        }
+
+        private sealed class OwnedButton
+        {
+            internal readonly HudOwner Owner;
+            internal readonly Button Button;
+            internal readonly Panel Parent;
+            internal readonly int Kind;
+            internal MouseButtonEventHandler Left, Right;
+            internal MouseEventHandler Enter, Leave;
+            internal bool LeftPending, RightPending, EnterPending, LeavePending;
+            internal bool HidePending = true, HitTestPending = true, RemovePending = true;
+            internal OwnedButton(HudOwner owner, Button button, Panel parent, int kind)
+            { Owner = owner; Button = button; Parent = parent; Kind = kind; }
+        }
 
         // ByzantinePreview's owners (PreviewPlugin.hoplites / borderRiders), bound by reflection.
         private readonly FieldInfo[] previewFields = new FieldInfo[2];
@@ -111,12 +145,12 @@ namespace ByzantineUnits
                 leftOriginal = leftHook.GenerateTrampoline<ClickDelegate>();
                 rightHook = new Hook(right, rightCallback);
                 rightOriginal = rightHook.GenerateTrampoline<ClickDelegate>();
+                Bz("registry", false, "writer", "selection_bar", "hooks",
+                    "HUD_Troops.SetupSelectedTroops,MainViewModel.TroopsLeftClickCommand,MainViewModel.TroopsRightClickCommand",
+                    "writes", "troop_bar_layout,selection_by_id", "stats", "none", "gate", "singleplayer",
+                    "kinds", string.Join(",", kinds));
             }
             catch { Dispose(); throw; }
-            Bz("registry", false, "writer", "selection_bar", "hooks",
-                "HUD_Troops.SetupSelectedTroops,MainViewModel.TroopsLeftClickCommand,MainViewModel.TroopsRightClickCommand",
-                "writes", "troop_bar_layout,selection_by_id", "stats", "none", "gate", "singleplayer",
-                "kinds", string.Join(",", kinds));
         }
 
         private static FieldInfo Field(Type type, string name, BindingFlags flags) =>
@@ -223,23 +257,51 @@ namespace ByzantineUnits
 
         private void SetupDetour(HUD_Troops self)
         {
-            setupOriginal(self);
-            if (disposed || self == null) return;
-            if (faulted) { CountFaultSkip(); return; }
-            try { Relayout(self); }
-            catch (Exception error) { Fault("layout", error, self); }
+            EnterCallback();
+            try
+            {
+                // Keep the last validated UI dispatcher even if this native-only layout never
+                // creates an owner. Reentrant shutdown still has to leave the hook stack first.
+                Exception accessError = null;
+                Recover(() =>
+                {
+                    if (self != null && !self.IsDisposed && self.CheckAccess()) callbackDispatcher = self.Dispatcher;
+                }, ref accessError);
+                // UI inspection is optional; a failed access probe must not skip native setup.
+                setupOriginal(self);
+                bool accessible = false;
+                Recover(() => accessible = !disposed && self != null && !self.IsDisposed && self.CheckAccess(), ref accessError);
+                if (accessError != null) SafeOnce("setup-access", () => "Selection-bar setup access probe failed: " + accessError);
+                if (!accessible) return;
+                if (faulted)
+                {
+                    RetryOwnerCleanup();
+                    Exception ignored = null;
+                    Recover(CountFaultSkip, ref ignored);
+                    return;
+                }
+                try { Relayout(self); }
+                catch (Exception error) { if (!disposed) Fault("layout", error, self); }
+            }
+            finally { ExitCallback(); }
         }
 
         private void Relayout(HUD_Troops hud)
         {
-            if (!ReferenceEquals(attachedPanel, hud))
+            if (owner == null || !ReferenceEquals(attachedPanel, hud))
             {
-                // A new HUD: the old buttons, icons and page override belonged to the old one.
-                buttons.Clear();
-                art.Clear();
-                pagesOverridden = false;
+                HudOwner previous = owner;
+                if (previous != null)
+                {
+                    previous.Closing = true;
+                    if (!CleanupOwner(previous, out _, out _)) { QueueOwnerCleanup(previous); return; }
+                    ForgetOwner(previous);
+                }
+                if (disposed) return;
+                owner = new HudOwner(hud);
                 attachedPanel = hud;
             }
+            if (owner.Closing || disposed) return;
             Selected selection = CanPresent() ? Capture() : null;
             if (selection == null || !selection.AnyKind)
             {
@@ -262,9 +324,10 @@ namespace ByzantineUnits
             var positions = (TranslateTransform[])positionsField.GetValue(hud);
             int pages = SelectionBarPolicy.Pages(entries.Count);
             int page = SelectionBarPolicy.ClampPage((int)currentPageField.GetValue(hud), pages);
+            pagesOverridden = true;
+            owner.PagesPending = true;
             pagesField.SetValue(hud, pages);
             currentPageField.SetValue(hud, page);
-            pagesOverridden = true;
             SetPageButtons(hud, pages, page);
 
             hud.HideAllSelectedTroops();
@@ -313,10 +376,11 @@ namespace ByzantineUnits
         private void RestoreNativePaging(HUD_Troops hud)
         {
             if (!pagesOverridden) return;
-            pagesField.SetValue(hud, 1);
-            currentPageField.SetValue(hud, 0);
-            setupOriginal(hud);
-            pagesOverridden = false;
+            Exception error = null;
+            if (owner != null && ReferenceEquals(owner.Hud, hud))
+            {
+                if (!RestoreOwnerPaging(owner, ref error) && error != null) throw error;
+            }
         }
 
         private void SetPageButtons(HUD_Troops hud, int pages, int page)
@@ -340,6 +404,8 @@ namespace ByzantineUnits
         private Button EnsureButton(HUD_Troops hud, int kind)
         {
             if (buttons.TryGetValue(kind, out Button existing) && existing != null) return existing;
+            HudOwner current = owner;
+            EnsureActive(current);
             SelectionKind info = SelectionBarPolicy.Kinds[kind];
             CarrierButton names = SelectionBarPolicy.CarrierOf(info.Carrier);
             if (!(hud.FindName(names.Button) is Button carrier) || !(carrier.Parent is Panel parent))
@@ -351,17 +417,73 @@ namespace ByzantineUnits
                 HorizontalAlignment = carrier.HorizontalAlignment, VerticalAlignment = carrier.VerticalAlignment,
                 Visibility = Visibility.Hidden,
             };
+            // Save ownership before any event subscription or insertion can partially succeed.
+            var owned = new OwnedButton(current, button, parent, kind);
+            current.Buttons.Add(kind, owned);
+            buttons.Add(kind, button);
+            owned.Left = (sender, e) => OwnedClick(owned, true, e);
+            owned.Right = (sender, e) => OwnedClick(owned, false, e);
+            owned.Enter = (sender, e) => OwnedEnter(owned);
+            owned.Leave = (sender, e) => OwnedLeave(owned);
             ImageSource icon = LoadArt(info);
             for (int i = 0; i < SpriteProperties.Length; i++)
+            {
+                EnsureActive(current);
                 button.SetValue(SpriteProperties[i], icon ?? carrier.GetValue(SpriteProperties[i]));
-            button.PreviewMouseLeftButtonDown += (sender, e) => { e.Handled = true; OnKindClick(kind, left: true); };
-            button.PreviewMouseRightButtonDown += (sender, e) => { e.Handled = true; OnKindClick(kind, left: false); };
-            button.MouseEnter += (sender, e) => ShowRollover(hud, info);
-            button.MouseLeave += (sender, e) => HideRollover(hud);
+            }
+            EnsureActive(current); owned.LeftPending = true; button.PreviewMouseLeftButtonDown += owned.Left;
+            EnsureActive(current); owned.RightPending = true; button.PreviewMouseRightButtonDown += owned.Right;
+            EnsureActive(current); owned.EnterPending = true; button.MouseEnter += owned.Enter;
+            EnsureActive(current); owned.LeavePending = true; button.MouseLeave += owned.Leave;
+            EnsureActive(current);
             int at = parent.Children.IndexOf(carrier);
             parent.Children.Insert(at < 0 ? parent.Children.Count : at + 1, button);
-            buttons[kind] = button;
+            EnsureActive(current);
             return button;
+        }
+
+        private void EnsureActive(HudOwner current)
+        {
+            if (!IsCurrentOwner(current)) throw new ObjectDisposedException(nameof(SelectionBar));
+        }
+
+        private bool IsCurrentOwner(HudOwner current) => !disposed && !faulted && current != null &&
+            ReferenceEquals(owner, current) && !current.Closing && !current.Hud.IsDisposed && current.Hud.CheckAccess();
+
+        private bool IsCurrentButton(OwnedButton button) => IsCurrentOwner(button.Owner) && !button.Button.IsDisposed;
+
+        private void OwnedClick(OwnedButton button, bool left, MouseButtonEventArgs args)
+        {
+            EnterCallback();
+            try
+            {
+                if (!IsCurrentButton(button)) return;
+                args.Handled = true;
+                OnKindClick(button.Kind, left);
+            }
+            catch (Exception error) { SafeOnce("kind-event", () => "Selection-bar group event failed: " + error.Message); }
+            finally { ExitCallback(); }
+        }
+
+        private void OwnedEnter(OwnedButton button)
+        {
+            EnterCallback();
+            try { if (IsCurrentButton(button)) ShowRollover(button.Owner, SelectionBarPolicy.Kinds[button.Kind]); }
+            catch (Exception error) { SafeOnce("tooltip-event", () => "Selection-bar rollover failed: " + error.Message); }
+            finally { ExitCallback(); }
+        }
+
+        private void OwnedLeave(OwnedButton button)
+        {
+            EnterCallback();
+            try
+            {
+                if (!IsCurrentButton(button)) return;
+                Exception error = null;
+                RestoreOwnerRollover(button.Owner, ref error);
+            }
+            catch (Exception error) { SafeOnce("tooltip-leave-event", () => "Selection-bar rollover leave failed: " + error.Message); }
+            finally { ExitCallback(); }
         }
 
         /// <summary>The kind's approved editor menu icon for normal, hover and pressed; null keeps the carrier's.</summary>
@@ -387,28 +509,38 @@ namespace ByzantineUnits
 
         // ------------------------------------------------------------------------ tooltip
 
-        private void ShowRollover(HUD_Troops hud, SelectionKind kind)
+        private void ShowRollover(HudOwner current, SelectionKind kind)
         {
             try
             {
                 MainViewModel vm = ViewModel();
                 if (vm == null || disposed) return;
+                HUD_Troops hud = current.Hud;
+                // Settle an earlier partial leave before taking a new snapshot. Native may have
+                // taken ownership between events; never carry its old baseline into a fresh hover.
+                Exception restoreError = null;
+                if (current.RolloverPending && !RestoreOwnerRollover(current, ref restoreError)) return;
+                if (!current.RolloverPending)
+                {
+                    current.RolloverVm = vm;
+                    current.PreviousRollover = vm.TroopsPanelRollover;
+                    current.PreviousRollover1 = hud.RefTroopsPanelRollover.Visibility;
+                    current.PreviousRollover2 = hud.RefTroopsPanelRollover2.Visibility;
+                }
+                // Re-hover can follow a partially successful leave. Every field written below
+                // becomes ours again, while the original native snapshot remains the baseline.
+                current.RolloverPending = current.TextPending = current.Rollover1Pending = current.Rollover2Pending = true;
                 CarrierButton carrier = SelectionBarPolicy.CarrierOf(kind.Carrier);
                 var section = (global::Enums.eTextSections)Enum.Parse(typeof(global::Enums.eTextSections), carrier.TextSection);
                 string native = null;
                 try { native = Translate.Instance.lookUpText(section, carrier.TextIndex); }
                 catch (KeyNotFoundException) { }
-                vm.TroopsPanelRollover = SelectionBarPolicy.Tooltip(native, carrier.NativeWord, kind.Plural);
+                current.OwnRollover = SelectionBarPolicy.Tooltip(native, carrier.NativeWord, kind.Plural);
+                vm.TroopsPanelRollover = current.OwnRollover;
                 hud.RefTroopsPanelRollover.Visibility = Visibility.Visible;
                 hud.RefTroopsPanelRollover2.Visibility = Visibility.Hidden;
             }
             catch (Exception error) { Once("tooltip", true, "Selection-bar tooltip failed: " + error.Message); }
-        }
-
-        private static void HideRollover(HUD_Troops hud)
-        {
-            if (hud?.RefTroopsPanelRollover != null) hud.RefTroopsPanelRollover.Visibility = Visibility.Hidden;
-            if (hud?.RefTroopsPanelRollover2 != null) hud.RefTroopsPanelRollover2.Visibility = Visibility.Hidden;
         }
 
         // ------------------------------------------------------------------------- clicks
@@ -427,8 +559,18 @@ namespace ByzantineUnits
             catch (Exception error) { Once("kind-click", true, "Selection-bar group click failed: " + error.Message); }
         }
 
-        private void LeftDetour(MainViewModel self, object parameter) => CarrierClick(self, parameter, left: true);
-        private void RightDetour(MainViewModel self, object parameter) => CarrierClick(self, parameter, left: false);
+        private void LeftDetour(MainViewModel self, object parameter)
+        {
+            EnterCallback();
+            try { CarrierClick(self, parameter, left: true); }
+            finally { ExitCallback(); }
+        }
+        private void RightDetour(MainViewModel self, object parameter)
+        {
+            EnterCallback();
+            try { CarrierClick(self, parameter, left: false); }
+            finally { ExitCallback(); }
+        }
 
         /// <summary>
         /// The carrier's own group button. Native keeps/drops by chimp type, which would keep/drop the
@@ -488,6 +630,7 @@ namespace ByzantineUnits
                     global::EngineInterface.TroopSelectionChanged(drop);
                 }
             }
+            if (disposed) return;
             if (loggedOnce.Add("first-click:" + target + ":" + left))
                 Bz("summary", false, "event", "first_click", "target", target, "button", left ? "left" : "right",
                     "selected", selection.Ids.Count, "deselected", drop.Length, "path", none ? "deselect_by_type" : "deselect_ids");
@@ -502,20 +645,24 @@ namespace ByzantineUnits
             if (firstFault == null) firstFault = error;
             splitCarriers.Clear();
             Exception recoveryError = null;
-            bool cleanupComplete = true;
-            foreach (Button button in new List<Button>(buttons.Values))
-                if (button != null) cleanupComplete &= Recover(() => button.Visibility = Visibility.Hidden, ref recoveryError);
-
-            // Keep the hook/trampoline alive while restoring native state. One failed cleanup step
-            // must not prevent the remaining steps, and a failed reset is not marked complete.
-            bool restored = true;
-            if (pagesOverridden)
+            bool cleanupComplete, restored;
+            HudOwner current = owner;
+            if (current != null && ReferenceEquals(current.Hud, hud))
             {
-                restored &= Recover(() => pagesField.SetValue(hud, 1), ref recoveryError);
-                restored &= Recover(() => currentPageField.SetValue(hud, 0), ref recoveryError);
+                current.Closing = true;
+                current.PagesPending = true;
+                CleanupOwner(current, out restored, out cleanupComplete);
             }
-            restored &= Recover(() => setupOriginal(hud), ref recoveryError);
-            if (restored) pagesOverridden = false;
+            else
+            {
+                cleanupComplete = true;
+                foreach (Button button in new List<Button>(buttons.Values))
+                    if (button != null) cleanupComplete &= Recover(() => button.Visibility = Visibility.Hidden, ref recoveryError);
+                restored = Recover(() => pagesField.SetValue(hud, 1), ref recoveryError);
+                restored &= Recover(() => currentPageField.SetValue(hud, 0), ref recoveryError);
+                restored &= Recover(() => setupOriginal(hud), ref recoveryError);
+                if (restored) pagesOverridden = false;
+            }
             string result = restored
                 ? (cleanupComplete ? "native_layout_restored" : "native_restored_cleanup_incomplete")
                 : (cleanupComplete ? "native_restore_failed" : "native_restore_failed_cleanup_incomplete");
@@ -534,6 +681,12 @@ namespace ByzantineUnits
         {
             try { action(); return true; }
             catch (Exception error) { if (firstError == null) firstError = error; return false; }
+        }
+
+        private void SafeOnce(string key, Func<string> message)
+        {
+            Exception ignored = null;
+            Recover(() => Once(key, true, message()), ref ignored);
         }
 
         /// <summary>While faulted, one counter line per 400 simulation ticks at most: never silent.</summary>
@@ -591,16 +744,233 @@ namespace ByzantineUnits
             catch (Exception) { return "unknown"; }
         }
 
+        // Ownership and cleanup stay on the saved Noesis dispatcher. Counting callbacks only covers
+        // callbacks which have entered this class; it is not proof of native callbacks dispatched
+        // before entry, nor of the host's lifetime. This feature must remain experimental/default-off.
+        private void EnterCallback()
+        {
+            lock (callbackGate) activeCallbacks++;
+        }
+
+        private void ExitCallback()
+        {
+            bool finish;
+            lock (callbackGate) { activeCallbacks--; finish = disposed && activeCallbacks == 0; }
+            // Even the last callback is still on its hook stack here: defer physical hook cleanup.
+            if (finish) RequestDisposal(defer: true);
+        }
+
+        private void ForgetOwner(HudOwner current)
+        {
+            if (!ReferenceEquals(owner, current)) return;
+            buttons.Clear(); art.Clear(); splitCarriers.Clear();
+            attachedPanel = null; pagesOverridden = false; owner = null;
+        }
+
+        private bool RestoreOwnerPaging(HudOwner current, ref Exception error)
+        {
+            if (!current.PagesPending) return true;
+            if (current.Hud.IsDisposed)
+            {
+                current.PagesPending = false;
+                if (ReferenceEquals(owner, current)) pagesOverridden = false;
+                return true;
+            }
+            bool restored = Recover(() => pagesField.SetValue(current.Hud, 1), ref error);
+            restored &= Recover(() => currentPageField.SetValue(current.Hud, 0), ref error);
+            restored &= Recover(() => setupOriginal(current.Hud), ref error);
+            if (restored)
+            {
+                current.PagesPending = false;
+                if (ReferenceEquals(owner, current)) pagesOverridden = false;
+            }
+            return restored;
+        }
+
+        private bool RestoreOwnerRollover(HudOwner current, ref Exception error)
+        {
+            if (!current.RolloverPending) return true;
+            if (current.Hud.IsDisposed)
+            {
+                current.RolloverPending = false;
+                return true;
+            }
+            // A retry must not overwrite a native/foreign rollover that arrived since the last
+            // attempt. Once our text is restored, that restored text becomes the expected value.
+            bool ours = false;
+            string expected = current.TextPending ? current.OwnRollover : current.PreviousRollover;
+            if (!Recover(() => ours = ReferenceEquals(ViewModel(), current.RolloverVm) &&
+                current.RolloverVm.TroopsPanelRollover == expected, ref error)) return false;
+            if (!ours) { current.RolloverPending = false; return true; }
+            if (current.TextPending && Recover(() => current.RolloverVm.TroopsPanelRollover = current.PreviousRollover, ref error))
+                current.TextPending = false;
+            if (current.Rollover1Pending && Recover(() =>
+            {
+                if (current.Hud.RefTroopsPanelRollover.Visibility == Visibility.Visible)
+                    current.Hud.RefTroopsPanelRollover.Visibility = current.PreviousRollover1;
+            }, ref error)) current.Rollover1Pending = false;
+            if (current.Rollover2Pending && Recover(() =>
+            {
+                if (current.Hud.RefTroopsPanelRollover2.Visibility == Visibility.Hidden)
+                    current.Hud.RefTroopsPanelRollover2.Visibility = current.PreviousRollover2;
+            }, ref error)) current.Rollover2Pending = false;
+            current.RolloverPending = current.TextPending || current.Rollover1Pending || current.Rollover2Pending;
+            return !current.RolloverPending;
+        }
+
+        private static bool CleanupButton(OwnedButton owned, ref Exception error)
+        {
+            Button button = owned.Button;
+            if (button.IsDisposed)
+            {
+                // No native Noesis access is valid after its wrapper's handle has been disposed.
+                owned.HidePending = owned.HitTestPending = owned.RemovePending = false;
+                owned.LeftPending = owned.RightPending = owned.EnterPending = owned.LeavePending = false;
+                return true;
+            }
+            if (owned.HitTestPending && Recover(() => button.IsHitTestVisible = false, ref error)) owned.HitTestPending = false;
+            if (owned.HidePending && Recover(() => button.Visibility = Visibility.Hidden, ref error)) owned.HidePending = false;
+            if (owned.LeftPending && Recover(() => button.PreviewMouseLeftButtonDown -= owned.Left, ref error)) owned.LeftPending = false;
+            if (owned.RightPending && Recover(() => button.PreviewMouseRightButtonDown -= owned.Right, ref error)) owned.RightPending = false;
+            if (owned.EnterPending && Recover(() => button.MouseEnter -= owned.Enter, ref error)) owned.EnterPending = false;
+            if (owned.LeavePending && Recover(() => button.MouseLeave -= owned.Leave, ref error)) owned.LeavePending = false;
+            if (owned.RemovePending && (owned.Parent.IsDisposed ||
+                Recover(() => owned.Parent.Children.Remove(button), ref error))) owned.RemovePending = false;
+            return !(owned.HidePending || owned.HitTestPending || owned.RemovePending ||
+                owned.LeftPending || owned.RightPending || owned.EnterPending || owned.LeavePending);
+        }
+
+        private bool CleanupOwner(HudOwner current, out bool nativeRestored, out bool overlayClean)
+        {
+            nativeRestored = !current.PagesPending; overlayClean = false;
+            if (current.Cleaning) return false;
+            Exception error = null;
+            bool accessible = false;
+            if (!Recover(() => accessible = current.Dispatcher.CheckAccess() &&
+                (current.Hud.IsDisposed || current.Hud.CheckAccess()), ref error) || !accessible)
+            {
+                // Keep the pending owner/native work, but let disposal retire independent hooks.
+                if (error != null) SafeOnce("owner-cleanup-access", () => "Selection-bar cleanup access probe failed: " + error);
+                return false;
+            }
+            current.Cleaning = true;
+            try
+            {
+                overlayClean = true;
+                foreach (OwnedButton button in new List<OwnedButton>(current.Buttons.Values))
+                    overlayClean &= CleanupButton(button, ref error);
+                overlayClean &= RestoreOwnerRollover(current, ref error);
+                // Keep the setup continuation until pending native restoration completes; other
+                // hooks and independent UI cleanup can retire even when one step must retry.
+                nativeRestored = RestoreOwnerPaging(current, ref error);
+                if (overlayClean && nativeRestored) current.Buttons.Clear();
+            }
+            finally { current.Cleaning = false; }
+            if (error != null) SafeOnce("owner-cleanup", () => "Selection-bar owned cleanup remains incomplete: " + error);
+            return overlayClean && nativeRestored;
+        }
+
+        private void RetryOwnerCleanup()
+        {
+            HudOwner current = owner;
+            if (current == null || !current.Closing) return;
+            if (CleanupOwner(current, out _, out _)) ForgetOwner(current);
+            else QueueOwnerCleanup(current);
+        }
+
+        private void QueueOwnerCleanup(HudOwner current)
+        {
+            if (current.CleanupQueued) return;
+            current.CleanupQueued = true;
+            try
+            {
+                current.Dispatcher.BeginInvoke(() =>
+                {
+                    current.CleanupQueued = false;
+                    if (CleanupOwner(current, out _, out _) && ReferenceEquals(owner, current) && (faulted || disposed))
+                        ForgetOwner(current);
+                    if (disposed) RequestDisposal(defer: false);
+                });
+            }
+            catch (Exception error)
+            {
+                current.CleanupQueued = false;
+                SafeOnce("owner-cleanup-queue", () => "Selection-bar cleanup dispatch failed: " + error);
+            }
+        }
+
         public void Dispose()
         {
-            if (disposed) return;
-            disposed = true;
-            HideButtons();
-            splitCarriers.Clear();
-            foreach (Button button in buttons.Values)
-                if (button?.Parent is Panel parent) parent.Children.Remove(button);
-            buttons.Clear();
-            setupHook?.Dispose(); leftHook?.Dispose(); rightHook?.Dispose();
+            lock (callbackGate) disposed = true;
+            RequestDisposal(defer: false);
+        }
+
+        private void RequestDisposal(bool defer)
+        {
+            lock (callbackGate)
+                if (activeCallbacks != 0 || disposing || disposeQueued) return;
+            HudOwner current = owner;
+            Dispatcher dispatcher = current?.Dispatcher ?? callbackDispatcher;
+            if (dispatcher == null)
+            {
+                // Without a validated dispatcher, an external Dispose can release unused hooks;
+                // the tail of an entered callback cannot prove its native hook frame has returned.
+                if (!defer) FinishDisposal();
+                return;
+            }
+            bool canRun = false;
+            Exception accessError = null;
+            if (!Recover(() => canRun = dispatcher.CheckAccess(), ref accessError))
+            {
+                SafeOnce("dispose-dispatcher", () => "Selection-bar disposal dispatcher unavailable: " + accessError);
+                return;
+            }
+            if (!defer && canRun) { FinishDisposal(); return; }
+            lock (callbackGate)
+            {
+                if (disposeQueued || disposing || activeCallbacks != 0) return;
+                disposeQueued = true;
+            }
+            try
+            {
+                dispatcher.BeginInvoke(() =>
+                {
+                    lock (callbackGate) disposeQueued = false;
+                    FinishDisposal();
+                });
+            }
+            catch (Exception error)
+            {
+                lock (callbackGate) disposeQueued = false;
+                SafeOnce("dispose-queue", () => "Selection-bar disposal dispatch failed: " + error);
+            }
+        }
+
+        private void FinishDisposal()
+        {
+            lock (callbackGate)
+            {
+                if (disposing || activeCallbacks != 0) return;
+                disposing = true;
+            }
+            try
+            {
+                HudOwner current = owner;
+                bool nativeRestored = true;
+                if (current != null)
+                {
+                    current.Closing = true;
+                    if (CleanupOwner(current, out nativeRestored, out _)) ForgetOwner(current);
+                }
+                splitCarriers.Clear();
+                Exception error = null;
+                // Each failure remains retryable; one hook failure does not skip the other hooks.
+                if (leftHook != null && Recover(() => leftHook.Dispose(), ref error)) leftHook = null;
+                if (rightHook != null && Recover(() => rightHook.Dispose(), ref error)) rightHook = null;
+                if (nativeRestored && setupHook != null && Recover(() => setupHook.Dispose(), ref error)) setupHook = null;
+                if (error != null) SafeOnce("hook-cleanup", () => "Selection-bar hook cleanup remains incomplete: " + error);
+            }
+            finally { lock (callbackGate) disposing = false; }
         }
     }
 }
