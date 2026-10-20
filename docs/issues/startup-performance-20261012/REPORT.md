@@ -875,8 +875,15 @@ UI behavior is not executed. No separate old failing job was manufactured; the
 installed IL supplies the old path evidence. Focused closed `cb47b7d0`, packet
 `4a3b7562` under `_work/startup-resume-20261020-1/medium-goods-published-vm-*`.
 
-This is source-qualified and uninstalled; actual NRE/latency effect remains unknown.
-Ordinary staged-SE production compilation, exact package/static checks and guarded
-installed-candidate launch remain pending. Existing deployed0.1.1 and immutable
-pending13 are unchanged. Fresh official currency still finds2.14.3 latest/live2.14.2
-outdated; exact version approval remains pending.
+The separate Goods0.1.2 package is now offline-qualified from committed c0d69a1f:
+one actual production compile against staged official2.14.3, zero warnings/errors;
+candidate ABI1/0errors/0warnings and proposed ABI32/0errors/15 retained warnings.
+Eight actual compiled readiness methods and exact version/provenance match.
+DLL7bd83010/info75d8b0c7 have explicit replacement hashes; four bounded Jobs
+closed with stable source/ref/environment bookends. Closed c3588f5c and Root
+readback ae250294 are under `_work/startup-resume-20261020-1/medium-goods012-se2143-production-package-execution-3/`.
+Preparation/controller failures remain preserved and were not SDK attempts.
+Live Goods0.1.1, live SE2.14.2 and immutable pending13 are unchanged. Exact2.14.3
+approval, current coordinated selection, locked deployment and actual installed
+launch remain pending; native UI/coexistence, NRE cause and latency benefit
+remain unverified.

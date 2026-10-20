@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.2 (source qualified, not installed)
+## 0.1.2 (offline qualified, not installed)
 
 Medium goods UI polling observes the game-published MainViewModel instead of
 calling its lazy singleton getter. The reader validates its private-field
@@ -11,9 +11,14 @@ provided view model. Trade policy, accounting, persistence and art are unchanged
 The existing GoodsChecks build and 113 assertions pass with explicit managed
 VM/native-worker test boundaries. Actual shipped publication metadata is checked;
 GoodsPanel/AllNone native UI behavior and startup impact remain unverified.
-The current installation remains 0.1.1. Official-SE production compile/package,
-locked deployment and silent launch must precede author testing. No stock NRE
-or original startup-stall cause/fix is claimed.
+One committed production build against staged official SE 2.14.3 passes with
+zero warnings/errors. Candidate ABI has zero errors/warnings; the proposed
+32-plugin selection has zero errors and 15 retained warnings. The separate
+two-file package and compiled version/readiness wiring are verified (closed
+receipt c3588f5c); no target code was executed. Current installation remains
+0.1.1. Version approval, current coordinated selection, locked deployment and
+silent installed launch must precede author testing. No stock NRE or original
+startup-stall cause/fix is claimed.
 
 ## 0.1.1 (2026-10-11)
 

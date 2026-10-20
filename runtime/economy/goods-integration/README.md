@@ -137,7 +137,7 @@ Observe a complete forge/bonus/delivery, buy/sell/recruit and a failed transacti
 compare the Medium result entries and native weapons aggregate. Check victory,
 defeat, restart, old saves and switching to a map with no custom rule. Review
 layout at supported UI scales. Do not close issue58 on offline checks alone.
-## 0.1.2 readiness correction, source qualified
+## 0.1.2 readiness correction, offline qualified
 
 Installed DLL `e39abdd2` calls MainViewModel.get_Instance at GoodsPanel.Update's
 first instruction. Its persistent driver can reach this UI poll from LateUpdate
@@ -157,7 +157,17 @@ it does not execute GoodsPanel/AllNone's native UI. Installed baseline metadata
 receipt `e500da79`, focused receipt `cb47b7d0`, and source packet `4a3b7562` are under
 `_work/startup-resume-20261020-1/medium-goods-*`.
 
-Current deployment remains 0.1.1. Source 0.1.2 requires ordinary committed build,
-current dependency/cohort checks, locked installation and actual silent launch
-before author testing. Issue58/S-ARMOR-05 and the startup issue remain open;
-no NRE, stall or performance improvement is established.
+Current deployment remains 0.1.1. The separate 0.1.2 package is now qualified
+offline from commit c0d69a1f against staged official SE 2.14.3: one production
+build with zero warnings/errors, candidate ABI 1/0 errors/0 warnings, and proposed
+32-plugin ABI 0 errors/15 retained warnings. Compiled metadata confirms version,
+provenance and all eight selected readiness methods; target code was not run.
+DLL `7bd83010` and info `75d8b0c7` form the two-file package, with explicit old-file
+replacement hashes. Closed receipt `c3588f5c` and Root readback `ae250294` are in
+`_work/startup-resume-20261020-1/medium-goods012-se2143-production-package-execution-3/`.
+All four jobs closed with stable input/environment bookends. The earlier
+preparation/controller failures are preserved; the actual SDK build ran once.
+The immutable pending13 bundle is unchanged. Exact SE 2.14.3 approval, a current
+coordinated selection, locked installation and actual silent launch remain
+required before author testing. Issue58/S-ARMOR-05 and the startup issue remain
+open; no native UI, NRE, stall or performance improvement is established.

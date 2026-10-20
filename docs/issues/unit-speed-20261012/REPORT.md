@@ -237,3 +237,18 @@ checks, loading/RAM/frame-time measurements and author acceptance remain pending
 qualification and private stage do not establish a live stat, movement-speed or performance
 correction. P-12/PERF-02 remain open.
 
+## Current-cohort S2 attempt, 2026-10-20
+
+The maintained silent S2 runner passed the parent preflight with 13.1 GiB free
+RAM, then its detached child refused with 12.7 GiB, below the unchanged
+7+6 GiB start requirement. Commit headroom, disk reserve, current 32-plugin
+ABI, committed harness c58965dd and 172 metadata bindings passed preflight.
+This is OVERALL REFUSED before lock acquisition, test-plugin installation or
+game launch. The dispatch exit0 records detachment only. No driver result,
+travel ratio, leg coverage, gait or writer outcome exists for this attempt.
+
+Thirty selected source/input hashes match before and after; no temporary
+harness, owned runner or game remains, and the install lock is free. No restore
+was needed because nothing was installed. Closed `fd880a04` and raw refusal
+are under `_work/startup-resume-20261020-1/s2-current-speed-validation-1/`.
+Current same-session travel and all author acceptance remain pending; P-12 stays open.
