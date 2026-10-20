@@ -24,10 +24,12 @@ Its build retained two MSB3277 transitive framework conflicts. The ordinary full
 net481 Roster compile passed with zero warnings/errors. The v0.1.6 successor
 changes only the three version declarations from that qualified code.
 
-A committed-source release rebuild, real hook installation/removal/coexistence,
-both-shield same-route travel, faster-edit/stock controls and silent launch of
-the exact installed candidate remain required before author testing. Private
-qualification outputs and the existing held v0.1.5 package are not a release.
+The exact committed-source v0.1.6 package now builds with zero warnings/errors
+and passes static ABI checks against installed SE 2.14.2 and staged SE 2.14.3.
+It remains uninstalled. Real hook installation/removal/coexistence, both-shield
+same-route travel, faster-edit/stock controls and silent launch of the exact
+installed candidate remain required before author testing. Existing held
+v0.1.5 packages are unchanged; see the P-12 package record below.
 See [P-12](../../docs/issues/unit-speed-20261012/REPORT.md) for the current evidence.
 
 Implements the author's approved 2026-10-02 HP baseline and damage-taken/given

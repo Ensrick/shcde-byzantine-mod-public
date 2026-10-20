@@ -329,3 +329,28 @@ pace correction. Committed-source release provenance, actual hook lifetime and
 coexistence, same-route travel on both shields at 1.000x Crossbowman within10%,
 faster-edit/stock controls and a silent launch of the exact installed candidate
 remain pending. P-12, PERF-02 and interactive author acceptance stay open.
+## Committed Vanguard 0.1.6 package, 2026-10-20
+
+The exact code export from `896944290a048c702319c382f123b7911ab6d9e4`
+now builds once through the original net481 project with zero warnings/errors.
+Assembly, plugin and manifest versions agree at 0.1.6; informational version
+includes that full source ID. The 59,392-byte DLL has SHA256
+`bfe5b4a523fea9990811a23006fe0a8da9f21cc29e1c5efad2f1b362adf705cb`.
+A separate two-file candidate contains only that DLL and its committed manifest.
+It does not replace the existing held v0.1.5 package.
+
+Single-target static ABI/native-site checks pass against both installed SE
+2.14.2 and staged official SE 2.14.3, with zero errors/warnings. These are static
+compatibility results, not live detour installation or coexistence tests. The
+one bounded Job finished in 4.58 seconds with zero active processes and successful
+handle closes; all 73 selected inputs and persistent environment values/types
+stayed unchanged. Normal Git archive CRLF conversion is recorded with both raw
+compiler-input and committed-tree hashes. Two preparation failures were retained;
+no SDK build was retried and the unchanged controller checks were not repeated.
+
+Closed receipt `7a7922fa` and the two-file manifest `809e6686` are under
+`_work/startup-resume-20261020-1/p12-vanguard016-committed-release-1/`.
+The candidate remains PROPOSED and uninstalled. A current approved dependency
+stack, complete cohort check, locked installation/rollback, actual native speed
+and lifetime verification, silent installed launch and author acceptance remain
+pending. The current installation still has the measured Vanguard speed defect.
