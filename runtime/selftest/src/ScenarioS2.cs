@@ -47,7 +47,11 @@
 //      actions. A kind that cannot be placed through the author's entry is reported and not measured. Process memory
 //      and the art counters are logged after every placement and every leg (BZSTAT counter topic=s2-memory).
 //   5. Eight legs, every unit ordered in the same frame under EngineInterface.threadLock: axis out, axis back,
-//      diagonal out, diagonal back, twice. Every OnTick samples every unit twice (before and after the writers):
+//      diagonal out, diagonal back, twice. The first cycle requests the probe-proven route (with the existing
+//      per-unit fallback); the second cycle requests the plugin route for EVERY unit, so target and carrier
+//      references share four comparison opportunities without creating tribes or changing movement fields.
+//      A route request does not establish acceptance or clean travel; the existing verdict rules still apply.
+//      Every OnTick samples every unit twice (before and after the writers):
 //      world and tile position, target tile, +0x348, +0x346, +0x2BA, +0x408 (byte and uint), +0x2B8, +0xF0, AI state,
 //      path flags, path index/length, substep, tribe, last tribe command, +0x34C, the roster and Hoplite writers'
 //      global counters and the unit's roster speed record. A leg ends when every unit arrived and stood still,
@@ -105,6 +109,8 @@ namespace ByzantineSelfTest
         private const double NominalTicksPerSecond = 40;   // Director.engineFrameTime 0.025 (Director.cs:85); SE DeterministicClock.BASE_TICKS_PER_SECOND
 
         // Out legs go leg-length tiles along (Ox, Oy) from the lane origin; back legs return to the origin.
+        // Each four-leg cycle covers both axes and both directions. The second uses one common order route.
+        private const int CommonRouteFirstLeg = 4;
         private static readonly (string Dir, int Ox, int Oy)[] LegPlan =
         {
             ("axis+", 1, 0), ("axis-", 0, 0), ("diag+", 1, 1), ("diag-", 0, 0),
@@ -884,6 +890,7 @@ namespace ByzantineSelfTest
                 return Phase.Analyze;
             }
             var (dir, ox, oy) = LegPlan[_legIndex];
+            string orderRoute = _legIndex >= CommonRouteFirstLeg ? "plugin" : _route;
             object gate = _run.EngineLock ?? new object();
             int orderTick;
             lock (gate)
@@ -892,7 +899,7 @@ namespace ByzantineSelfTest
                 foreach (var u in active)
                 {
                     int tx = u.OriginX + ox * _legLength, ty = u.OriginY + oy * _legLength;
-                    legs.Add((u, Order(u, _legIndex, dir, tx, ty, _route)));
+                    legs.Add((u, Order(u, _legIndex, dir, tx, ty, orderRoute)));
                 }
                 lock (_sampleSync)
                 {
@@ -910,7 +917,7 @@ namespace ByzantineSelfTest
             _legStartedAt = now;
             _nextLegCheck = now + 0.25f;
             var refused = active.Where(u => !u.Leg.OrderAccepted).Select(u => u.Label + " " + u.UnitId + " (" + u.Leg.Route + ")").ToList();
-            Ev.Note($"S2 leg {_legIndex} {dir}: {active.Count} units ordered {(ox == 0 && oy == 0 ? "back to their lane origins" : $"{_legLength} tiles along ({ox},{oy})")} at OnTick event {orderTick} through the {_route} route" +
+            Ev.Note($"S2 leg {_legIndex} {dir}: {active.Count} units ordered {(ox == 0 && oy == 0 ? "back to their lane origins" : $"{_legLength} tiles along ({ox},{oy})")} at OnTick event {orderTick} through the {orderRoute} route" +
                     (refused.Count > 0 ? $"; no path or target change right after the order (judged by the movement): {string.Join(", ", refused)}" : ""));
             return Phase.LegWait;
         }

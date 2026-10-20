@@ -188,6 +188,11 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     Pikeman, Horse Archer), every Units catalog variant (Vanguard until both shield shapes, `VanguardShieldFor / 9`, are
     present, at most 4; Sentinel, Fire Siphoner, Cataphract, Icon Bearer, three Varangian kits) and the Hoplite and
     Border Rider editor actions. A kind the author's entry cannot place is reported and not measured.
+  - **Order-route coverage.** Legs 0–3 request the probe-proven route with the existing per-unit fallback.
+    Legs 4–7 request the existing plugin route for every unit, giving target and carrier references four shared-route
+    opportunities across axis/diagonal out-and-back moves. Native path acceptance and clean travel remain required;
+    comparisons still use the same leg and actual route, with at least two clean shared target legs. This does not
+    establish tribe-route target parity or observe Sentinel/Icon writes inside native movement updates.
   - **Legs.** Eight: axis out 20, back, diagonal (+1,+1) out 20, back, twice; every unit ordered in the same frame under
     `EngineInterface.threadLock`. Every SE OnTick samples every unit TWICE: the harness's first handler (subscribed at
     LibraryLoaded, before the roster and Hoplite writers) and a second handler subscribed when S2 starts, last in SE's
