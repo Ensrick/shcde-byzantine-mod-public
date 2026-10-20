@@ -102,6 +102,43 @@ $private=Invoke-Expression $peakExpressions['sampledPrivatePeakBytes'];$working=
 Check 'actual peak expressions preserve Int64 byte samples and yield30/40' ($samples[0].privateBytes -is [int64] -and $private -eq 30 -and $working -eq 40)
 $samples=[Collections.Generic.List[object]]::new();$zeroPrivate=Invoke-Expression $peakExpressions['sampledPrivatePeakBytes'];$zeroWorking=Invoke-Expression $peakExpressions['sampledWorkingSetPeakBytes']
 Check 'zero samples retain null peaks' ($null -eq $zeroPrivate -and $null -eq $zeroWorking)
+# Execute the actual production event Add expression; never run the collector loop.
+$eventNodes=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.InvokeMemberExpressionAst] -and $n.Expression.Extent.Text -ceq '$events' -and $n.Member.Extent.Text -ceq 'Add' -and $n.Extent.Text.Contains('launchToLastAbsentSeconds=')},$true))
+Check 'actual readiness event construction is unique' ($eventNodes.Count -eq 1)
+$script:eventExpression=$eventNodes[0].Extent.Text
+function New-TimingFixtureEvent($launch,$low,$observed) {
+    $events=[Collections.Generic.List[object]]::new()
+    $row=[pscustomobject]@{name='Main menu reached';detail='declared fractional timing fixture, not a game observation'}
+    $readCompleted=$observed
+    $null=Invoke-Expression $script:eventExpression
+    if($events.Count -ne 1){throw 'Actual event construction did not add exactly one row'}
+    $events[0]
+}
+$timingLaunch=[DateTime]::SpecifyKind([DateTime]::new(2026,10,20,0,0,0),[DateTimeKind]::Utc)
+# Lower37.75 and upper37.9048679 reproduce the real rounding/inverted-bound shape.
+# These are declared inputs, not a rewrite or repair of the historical MEASUREMENT.json.
+$timingObserved=$timingLaunch.AddTicks(379048679)
+$fraction=New-TimingFixtureEvent $timingLaunch ($timingLaunch.AddTicks(377500000)) $timingObserved
+$negative=New-TimingFixtureEvent $timingLaunch ($timingLaunch.AddTicks(-1)) ($timingLaunch.AddTicks(2500000))
+$atLaunch=New-TimingFixtureEvent $timingLaunch $timingLaunch $timingObserved
+$noLaunch=New-TimingFixtureEvent $null ($timingLaunch.AddTicks(377500000)) $timingObserved
+$noLow=New-TimingFixtureEvent $timingLaunch $null $timingObserved
+$timingRows=@(
+    [ordered]@{case='fractional';event=$fraction;lowerType=$fraction.launchToLastAbsentSeconds.GetType().FullName},
+    [ordered]@{case='negative';event=$negative;lowerType=$negative.launchToLastAbsentSeconds.GetType().FullName},
+    [ordered]@{case='at-launch';event=$atLaunch;lowerType=$atLaunch.launchToLastAbsentSeconds.GetType().FullName},
+    [ordered]@{case='no-launch';event=$noLaunch;lowerType=$null},
+    [ordered]@{case='no-low';event=$noLow;lowerType=$null}
+)
+[IO.File]::WriteAllText((Join-Path $Out 'TIMING_OBSERVATIONS.json'),($timingRows|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+Check 'actual event fractional lower stays Double37.75 rather than rounded38' ($fraction.launchToLastAbsentSeconds -is [double] -and $fraction.launchToLastAbsentSeconds -eq 37.75)
+Check 'actual event lower stays within unchanged fractional upper' ($fraction.launchToLastAbsentSeconds -le $fraction.launchToObservedSeconds -and $fraction.launchToObservedSeconds -eq 37.9048679)
+Check 'actual event timestamps and descriptive fields remain exact' ($fraction.lastAbsentUtc -ceq $timingLaunch.AddTicks(377500000).ToString('o') -and $fraction.firstObservedUtc -ceq $timingObserved.ToString('o') -and $fraction.name -ceq 'Main menu reached')
+Check 'actual event negative lower clamps to Double zero' ($negative.launchToLastAbsentSeconds -is [double] -and $negative.launchToLastAbsentSeconds -eq 0 -and $negative.launchToLastAbsentSeconds -le $negative.launchToObservedSeconds)
+Check 'actual event equal launch yields Double zero' ($atLaunch.launchToLastAbsentSeconds -is [double] -and $atLaunch.launchToLastAbsentSeconds -eq 0)
+Check 'actual event absent launch retains both null numeric bounds' ($null -eq $noLaunch.launchToLastAbsentSeconds -and $null -eq $noLaunch.launchToObservedSeconds -and $noLaunch.lastAbsentUtc -ceq $timingLaunch.AddTicks(377500000).ToString('o'))
+Check 'actual event absent lower retains null while upper stays fractional' ($null -eq $noLow.launchToLastAbsentSeconds -and $null -eq $noLow.lastAbsentUtc -and $noLow.launchToObservedSeconds -eq 37.9048679)
+
 # New profile controls execute actual extracted collector helpers only. All binaries below are tiny fake files.
 function Refuses([string]$name,[scriptblock]$action,[string]$contains){
     $refused=$false;try{$null=& $action}catch{$refused=$_.Exception.Message -like ('*'+$contains+'*')}

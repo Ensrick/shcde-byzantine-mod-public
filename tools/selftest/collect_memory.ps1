@@ -246,7 +246,7 @@ try {
                         if (-not $seen.ContainsKey($row.name)) {
                             $seen[$row.name]=$readCompleted
                             $low=if($lastAbsent.ContainsKey($row.name)){$lastAbsent[$row.name]}else{$launch}
-                            $events.Add([ordered]@{name=$row.name;detail=$row.detail;lastAbsentUtc=if($low){$low.ToString('o')}else{$null};firstObservedUtc=$readCompleted.ToString('o');launchToObservedSeconds=if($launch){($readCompleted-$launch).TotalSeconds}else{$null};launchToLastAbsentSeconds=if($launch -and $low){[Math]::Max(0,($low-$launch).TotalSeconds)}else{$null}})
+                            $events.Add([ordered]@{name=$row.name;detail=$row.detail;lastAbsentUtc=if($low){$low.ToString('o')}else{$null};firstObservedUtc=$readCompleted.ToString('o');launchToObservedSeconds=if($launch){($readCompleted-$launch).TotalSeconds}else{$null};launchToLastAbsentSeconds=if($launch -and $low){[Math]::Max([double]0,($low-$launch).TotalSeconds)}else{$null}})
                         }
                     }
                 }
