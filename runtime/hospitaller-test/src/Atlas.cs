@@ -65,10 +65,13 @@ namespace HospitallerTest
         {
             if (Path.GetFileName(name) != name) throw new InvalidDataException("Unsafe atlas path");
             string path = Path.Combine(directory,name);
-            if (Sha(path) != sha) throw new InvalidDataException("Atlas hash mismatch: " + name);
+            byte[] encoded = File.ReadAllBytes(path);
+            using (var digest = SHA256.Create())
+                if (BitConverter.ToString(digest.ComputeHash(encoded)).Replace("-", "").ToLowerInvariant() != sha)
+                    throw new InvalidDataException("Atlas hash mismatch: " + name);
             var tex = new Texture2D(2,2,TextureFormat.RGBA32,false);
             Keep(tex);
-            if (!ImageConversion.LoadImage(tex,File.ReadAllBytes(path),true)) throw new InvalidDataException(name);
+            if (!ImageConversion.LoadImage(tex,encoded,true)) throw new InvalidDataException(name);
             tex.filterMode=FilterMode.Point; tex.wrapMode=TextureWrapMode.Clamp;
             return tex;
         }

@@ -3,6 +3,8 @@
   <ItemGroup><Compile Include="../src/Policy.cs" Link="Policy.cs"/><Compile Include="../src/Manifest.cs" Link="Manifest.cs"/><Compile Include="Tests.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../src/VoicePolicy.cs" Link="VoicePolicy.cs"/><Compile Include="../src/VoicePack.cs" Link="VoicePack.cs"/><Compile Include="VoiceTests.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../src/AppearancePolicy.cs" Link="AppearancePolicy.cs"/><Compile Include="AppearanceTests.cs"/></ItemGroup>
+  <PropertyGroup><AtlasSourceUnderTest Condition="'$(AtlasSourceUnderTest)' == ''">../src/Atlas.cs</AtlasSourceUnderTest></PropertyGroup>
+  <ItemGroup><Compile Include="$(AtlasSourceUnderTest)" Link="Atlas.cs"/><Compile Include="AtlasTextureTests.cs"/><Compile Include="UnityDoubles.cs"/></ItemGroup>
   <PropertyGroup><ExtenderDir>C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition\BepInEx\plugins\000shcdese</ExtenderDir></PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
     <Compile Include="AppearanceConfigTests.cs"/>

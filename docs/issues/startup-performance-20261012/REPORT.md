@@ -379,3 +379,57 @@ closed readback4ca66e60 (28,942 bytes), private test DLL7003efd3. The frozen
 packaging/versioning, installed launch and measured performance remain pending.
 This correction does not establish the author's stall cause or close PERF-01.
 
+## 2026-10-20 Hospitaller verified PNG buffer source correction
+
+State: PROPOSED maintained source qualified offline; not installed. The actual
+G0 pilot measured **3.1077 seconds** from the Hospitaller BepInEx load marker to
+the next startup marker. This includes construction, Awake and synchronous
+LibraryLoaded callbacks; it is not an atlas-only timer or the established cause
+of the original stall. Installed Hospitaller0.1.3.1 (DLL2505103b) traces through
+source6f87e43b and its documented ABI migration. The maintained0.1.4 appearance
+work remains undeployed.
+
+The installed eager atlas path creates44 PNG textures,154 materials and7760
+sprites before unit demand. Each PNG is read through a SHA stream and then
+reread for LoadImage:66,228,234 encoded bytes produce132,456,468 logical read
+bytes. This is source/count arithmetic, not measured physical disk traffic.
+The source correction reads one local byte buffer, hashes it before texture
+creation/decoding, and supplies that same buffer to LoadImage. It removes the
+second logical read and the distinct verify/decode-buffer gap; no historical
+file-replacement race is alleged. Sha(path), eager startup/stat/save ordering,
+native shader/team masks, materials and art stay unchanged. DDS scope is not
+expanded and full-bank loading/retention remains.
+
+The existing PolicyTests family now compiles actual Atlas/Manifest/Policy with
+declared Unity doubles. A controlled Texture2D constructor callback replaces
+the same image after verification. The old maintained loader fails the exact
+verified-buffer assertion; the candidate supplies the originally verified
+bytes and passes **10022 aggregate assertions** on net8. Both actual compiler
+runs are recorded;197 selected inputs stayed unchanged and the owned job
+closed with zero processes. The miniature manifest covers all14 required keys,
+112 facing sprites, every facing/chop material mapping, shader/mask/cutoff and
+sprite arguments, hash/path refusal, missing-mask and decoder-failure cleanup.
+The count includes the existing managed suite, not10022 atlas-only cases.
+
+A cleanup-only fixture successor normalizes its saved temporary parent/root,
+rejects collisions and checks containment/non-reparse status before recursive
+deletion. Candidate net481 compilation and10022 assertions passed with42 stable
+inputs. Its18 actual effective compiler references contain no production Unity
+or Assembly-CSharp assembly. **The raw outer envelope still FAILS:** its
+immediate Job0 check observed one active process after child exit0. The owned
+KillOnClose job handle then closed; a later exact-execution commandline snapshot
+found no matches. No descendant identity was recorded, so graceful Job0 closure
+is not inferred. Original net8 evidence is preserved; its earlier fixture lacks
+only this later cleanup guard. No compile/test rerun hides the closure failure.
+
+Evidence: local ignored
+`_work/startup-resume-20261020-1/hospitaller-startup-source-audit-1`.
+The final five-file private patch is3a6f873a (17,530 bytes), production source
+ea512c8f; net8 closed readback6d1612b2 (11,775 bytes), net481 readbackf9f2ba24
+(11,931 bytes). Private invocation failures are preserved as evaluation-only and
+pre-Main host failures, not regression REDs. OS filesystem and standard crypto
+are real; Unity/decoder operations are doubled. No native codec, GPU, game,
+actual7760-frame bank, production-package build, installed launch or measured
+loading/memory improvement is established. Versions, pending SE/C1 selection and
+live installation are untouched. PERF-01 and author acceptance remain OPEN.
+
