@@ -216,5 +216,50 @@ route, following the existing SDK finder-hook pattern. The delegate can use a
 It must remain rooted independently of the not-yet-published transaction handle.
 Report `7ec5a812` in `p11-redbird-inline-composition-audit-1` records that API
 boundary; no construction/generation/native execution proved this route here.
-The separate delivery source draft is still private and unqualified. Full P-11
+The separate delivery candidate remains private; managed/compile results follow. Full P-11
 admission/delivery, native lifecycle/coexistence and author acceptance remain open.
+### Private delivery qualification, 2026-10-20
+
+The private delivery candidate now passes the existing managed suite and one
+ordinary complete Armorer production compile against staged official SE 2.14.3.
+The suite executes the actual decision helper and MediumState.Deposit, with
+21 new refusal/commit assertions and all existing checks: 25,342 total assertions.
+It does not execute MediumEconomy, native pointer reads, the callback or emitter.
+Independent source review covered the frozen candidate and its two small
+successors; it did not establish native behavior.
+
+The first production compile failed with four CS0119 errors: the helper's
+Register method shadowed Iced's Register enum. That failure remains preserved.
+Only the method and its call site were renamed RegisterHook; unchanged managed
+tests were not rerun. The fresh ordinary net481 compile passed with zero
+warnings/errors in 2.015 s. Private DLL SHA256
+`a751b28172d21e508c87c948ae470e4527666b61e46c7997dcfe9c991618682c`
+is 81,920 bytes. It retains source Version 0.2.5 with explicit private provenance
+`p11-private-registerhook-p3`; it is not an installable versioned release.
+
+Closed receipt `79e6b2ff` is in
+`_work/startup-resume-20261020-1/p11-delivery-hook-private-3/`.
+Managed receipt `5d995baf` is in `p11-delivery-managed-checks-job-1` under the
+same private root. The successful compile's 64 declared source/reference/tool
+inputs and persistent environment values/types remained exact; the owned Job
+reached zero active processes and all recorded handles closed. These declared
+pins are not a complete actual SDK/compiler input capture. The failed compile's
+final Job count remains unknown; its typed closes and later scoped zero-match
+process census do not rewrite that result.
+
+The corrected private frame preserves its carried batch's original workshop
+slot after workshop destruction. Retry writes recheck the actual live worker
+and tracked batch immediately before mutation. Normal native entry uses the
+verified engine lock; startup and disposal wait on that lock and reject
+same-thread disposal during an active owned worker. Those are reviewed source
+contracts, not executed lifecycle or unpatch results.
+
+The delivery stub has not been generated or executed. Instruction encoding,
+relocation, registers/stack, actual native success/retry effects, observer
+coexistence, rollback and real save/load remain unverified. There is also no
+current selftest scenario for native Armorer employment/production; a separate
+bounded fixture is being prepared and must demonstrate genuine native hiring
+before any production verdict. Full pre-iron admission remains open. None of
+this private delivery code is integrated into canonical production source or
+installed; a future release needs a new version, coordinated Goods contract,
+ABI/native checks, locked installation and actual silent launch.
