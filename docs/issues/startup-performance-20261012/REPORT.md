@@ -253,7 +253,7 @@ verification.
 The maintained loading/RAM observer is now committed (bc0cca12). It accepts
 explicit installed-SE and selected/deployed harness identities and distinguishes
 batch from G0. Actual focused checks passed73 historical-baseline and70 portable
-cases; full process polling and new game measurements remain unexecuted.
+cases. The completed October20 pilot below supersedes the unexecuted polling status.
 
 DEP-TXN-01 is source-corrected (966657a2):16 updater and14 child cases reproduce
 the old failures and check the corrected recovery. The unchanged nine-case art
@@ -266,7 +266,7 @@ MainViewModel.Instance access. Existing GuardTests compiled the actual helper:
 possible premature construction by the observer. The identical stock exception
 also appears in an October12 log with no SelfTest markers, so this does not
 establish the original NRE or launch-stall cause. A committed runtime harness
-build now passes with no warnings/errors; both installed/candidate static ABI checks pass. Actual launch remains resource-blocked.
+build now passes with no warnings/errors; both installed/candidate static ABI checks pass. The October20 current-installation launch below completed.
 
 Animals' current R5 binary links but its own exact2.14.1 version/hash gate
 refuses both installed2.14.2 and staged2.14.3 before runtime initialization.
@@ -286,3 +286,69 @@ unchanged. RAM fell below4GiB during offline work, below the existing8GiB G0
 start gate. No floors were relaxed and no foreign sessions were touched.
 Actual coordinated placement, installed-candidate launch and repeated matched
 loading/RAM measurements remain pending; no ready handoff or issue closure.
+## 2026-10-20 measured current installation
+
+State: one completed silent G0 observation; **startup incident OPEN and full QA
+FAIL**. This is the existing e612 DDS installation with official SE2.14.2 and
+the original native reporter configuration. The coordinated SE2.14.3 selection
+has not been installed. Test-only harness6dab7ab3 observes the loaded view model
+without constructing it. No author desktop input or automation was used.
+
+| Observation | Actual result |
+|---|---|
+| Launch to menu, external UTC poll interval | 37.6303590-37.9048679 seconds |
+| Main-menu private memory, nearest sample | 6,747,238,400 bytes (6.284 GiB) |
+| Main-menu working set, same sample | 3,653,009,408 bytes (3.402 GiB) |
+| Whole-run sampled private peak | 8,448,245,760 bytes (7.868 GiB) |
+| Runner whole-job committed peak | 8,483,643,392 bytes (7.901 GiB) |
+| Runner game peak working set | 4,112,809,984 bytes (3.830 GiB) |
+| Game process exit | Ordinary exit0 after53.2377103 seconds |
+
+The nearest memory sample is1.5992ms after the first menu observation. The menu
+check also reports27.0s after harness arming; that is a different time origin.
+The run observed the exact UU DX11 initialization witness,65 Unity Updates and
+60 later same-thread Present-hook callbacks over24.494s. These establish
+startup/progress for this run, not pixels, native Present completion, input,
+audio, map loading, recruitment or combat behavior.
+
+Raw OVERALL FAIL and driver9PASS/1FAIL remain intact. Animals refuses the
+unreviewed SE binary. The known BR_R138 Preview-contract refusal and one actual
+stock MainViewModel.CrossThreadRolloverUpdate NullReferenceException remain.
+The six captured exception blocks include harness echoes; they are not six
+independent exceptions. Two completed native access-violation report/dump pairs
+were preserved, despite ordinary process exit. The author's final incomplete
+dump/stall was not reproduced or explained.
+
+All six restoration steps and29 actions passed;5,012 plugin/config hashes
+matched exactly, with no allowlist. Saves were unchanged, the test DLL was
+archived, the lock was released and no game/runner remained in the closing
+snapshot. Whole-install native ABI passed before and after:32 assemblies,
+zero errors and14 existing warnings. Production DLLs and the original reporter
+configuration remain unchanged.
+
+The maintained collector completed197 samples and its actual24-row source
+bookends matched. Its lower-bound seconds scalar was defective: PowerShell
+selected the Int32 Math.Max overload and rounded the menu lower bound to38,
+above the upper37.9048679. The historical MEASUREMENT.json is preserved unchanged.
+The interval above is a separate100ns UTC-timestamp derivation. Committed
+ed75e4e2 corrects only the zero literal to Double. The actual event-expression
+regression fails against the old collector and all78 checks pass against the
+successor; independent source review passed. The corrected collector has not
+been claimed as a new full-loop game run. The collector's observed outer shell
+exit was1; no unsaved child exit code is inferred.
+
+This is one warm/uncontrolled-cache pilot. Runner before-state hashing warms
+installed files. It is not a repeated matched PNG/DDS comparison or a measured
+performance saving. The actual plugin timeline attributes about7.951s to
+Preview initialization and3.108s to Hospitaller; the remaining startup time is
+not attributed here. DDS textures already enforce nonreadability after upload,
+so retaining a readable CPU texture is not a demonstrated defect in this path.
+The main loading/RAM objective remains unmet. Repeated measurements and the
+coordinated candidate's actual installed launch remain pending.
+
+Evidence: local ignored
+`_work/startup-resume-20261020-1/g0-current-measured-ready-pilot-1`, run
+`byz-20261020-104100-5b2d1e`; closed readback
+`19f7936137c306cd24f7d16ee370bae68080becbb7b4fa6336ac4ee02a76adbf`
+(36,308 bytes), sealed receipt36c16ec9. Original runner, collector, log,
+memory.csv, exception and native-artifact outputs are retained separately.
