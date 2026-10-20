@@ -505,3 +505,29 @@ retaining full verification at first use. This is an already implemented
 staged correction awaiting release qualification and installed measurement,
 not another newly fixed path or a measured saving.
 
+## 2026-10-20 Test-only published-instance observer correction
+
+Source correction qualified; full harness build and silent runtime verification
+remain pending. The previous flag-only observer still called the lazy Instance
+getter. Current game IL sets viewModelLoaded before the constructor returns and
+the getter publishes instance. A true flag therefore does not prove an existing
+published object. The helper now reads only the current private instance field,
+with exact declaring-type, private/static and runtime-type checks. It retains
+the readiness flag and both existing caller locations. BindingCheck guards the
+actual field contract before launch.
+
+Actual linked-source regression: old helper 378 PASS / 7 FAIL, corrected helper
+385 PASS / 0 FAIL, including 19 view-model cases. The real no-harness BindingCheck
+CLI passes 163 targets versus 160 before; five malformed field contracts are
+rejected by the actual candidate checker. Independent source review passed.
+Candidate test and checker jobs closed cleanly. The expected old-negative wrapper
+stopped before its job-zero query; that missing observation is retained, with
+its job handle closed, rather than replaced by a rerun.
+
+Current Assembly-CSharp MVID matches all three saved G0 stacks. The recurring
+stock rollover exception is localized near a HUDmain call, but the exact null
+and live cause are unproved. This harness correction does not diagnose or fix
+that exception, change game code or qualify the staged production update.
+Evidence: local ignored `view-model-published-instance-source-preparation-1`,
+closed readback bc5e3d68 (27,691 bytes), original source packet 3182cf25.
+

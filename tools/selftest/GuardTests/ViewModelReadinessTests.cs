@@ -10,7 +10,8 @@ namespace CrusaderDE
     {
         internal static bool viewModelLoaded;
         internal static int GetterCalls, Constructions;
-        internal static MainViewModel Published;
+        private static MainViewModel instance;
+        internal static MainViewModel Published { get { return instance; } set { instance = value; } }
         internal static Exception GetterFailure;
         internal static bool ReturnNull;
 
@@ -22,7 +23,7 @@ namespace CrusaderDE
                 GetterCalls++;
                 if (GetterFailure != null) throw GetterFailure;
                 if (ReturnNull) return null;
-                return Published ?? (Published = new MainViewModel());
+                return instance ?? (instance = new MainViewModel());
             }
         }
         internal static void Reset(bool loaded)
@@ -57,23 +58,27 @@ namespace ByzantineSelfTest.GuardTests
             T("unavailable throwing accessor is not touched", ViewModelReadiness.ReadLoaded() == null && CrusaderDE.MainViewModel.GetterCalls == 0);
 
             varTypeReset(true);
+            T("loaded flag without published instance returns null", ViewModelReadiness.ReadLoaded() == null);
+            T("loaded flag without published instance never invokes lazy accessor", CrusaderDE.MainViewModel.GetterCalls == 0);
+            T("loaded flag without published instance never constructs singleton", CrusaderDE.MainViewModel.Constructions == 0);
             var published = new CrusaderDE.MainViewModel();
             CrusaderDE.MainViewModel.Published = published;
             CrusaderDE.MainViewModel.Constructions = 0;
-            T("available forwards published identity", ReferenceEquals(ViewModelReadiness.ReadLoaded(), published));
-            T("available invokes accessor once", CrusaderDE.MainViewModel.GetterCalls == 1);
+            T("later publication is observed without caching null", ReferenceEquals(ViewModelReadiness.ReadLoaded(), published));
+            T("available never invokes lazy accessor", CrusaderDE.MainViewModel.GetterCalls == 0);
             T("available published object is not reconstructed", CrusaderDE.MainViewModel.Constructions == 0);
             CrusaderDE.MainViewModel.viewModelLoaded = false;
-            T("unavailable again defers without accessor", ViewModelReadiness.ReadLoaded() == null && CrusaderDE.MainViewModel.GetterCalls == 1);
+            T("unavailable again defers without accessor", ViewModelReadiness.ReadLoaded() == null && CrusaderDE.MainViewModel.GetterCalls == 0);
 
             varTypeReset(true); CrusaderDE.MainViewModel.ReturnNull = true;
-            T("available accessor null is forwarded", ViewModelReadiness.ReadLoaded() == null && CrusaderDE.MainViewModel.GetterCalls == 1);
+            T("unpublished null remains null without accessor", ViewModelReadiness.ReadLoaded() == null && CrusaderDE.MainViewModel.GetterCalls == 0 && CrusaderDE.MainViewModel.Constructions == 0);
             varTypeReset(true);
-            var fault = new InvalidOperationException("available fault must remain observable");
+            var fault = new InvalidOperationException("lazy accessor must never run");
             CrusaderDE.MainViewModel.GetterFailure = fault;
             Exception observed = null;
-            try { ViewModelReadiness.ReadLoaded(); } catch (Exception ex) { observed = ex; }
-            T("available fault propagates unchanged", ReferenceEquals(observed, fault) && CrusaderDE.MainViewModel.GetterCalls == 1);
+            CrusaderDE.MainViewModel result = null;
+            try { result = ViewModelReadiness.ReadLoaded(); } catch (Exception ex) { observed = ex; }
+            T("loaded unpublished state never touches throwing accessor", observed == null && result == null && CrusaderDE.MainViewModel.GetterCalls == 0 && CrusaderDE.MainViewModel.Constructions == 0);
 
             // Calibration: the same fake accessor really is constructing when called early.
             varTypeReset(false);

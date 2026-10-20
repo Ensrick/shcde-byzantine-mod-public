@@ -177,6 +177,9 @@ internal static class Program
         var asm = Load(path);
         if (asm == null) return;
         Field(Type(asm, "EngineInterface"), "threadLock", true, "System.Object");
+        var viewModel = Type(asm, "CrusaderDE.MainViewModel");
+        Field(viewModel, "viewModelLoaded", true, "System.Boolean");
+        PublishedViewModelField(viewModel);
 
         // S1's placement-preview probe (runtime/selftest/src/EditorGhostProbe.cs, GitHub #2)
         var ed = Type(asm, "EditorDirector");
@@ -333,6 +336,17 @@ internal static class Program
         string what = $"{(isStatic ? "static " : "")}field {t.FullName}.{name} : {type}";
         if (f == null) Fail(what, "not found");
         else if (f.IsStatic != isStatic || f.FieldType.FullName != type) Fail(what, $"found {(f.IsStatic ? "static " : "")}{f.FieldType.FullName}");
+        else Pass(what);
+    }
+
+    private static void PublishedViewModelField(TypeDefinition t)
+    {
+        const string type = "CrusaderDE.MainViewModel";
+        var f = t?.Fields.FirstOrDefault(x => x.Name == "instance");
+        const string what = "declared private static field CrusaderDE.MainViewModel.instance : CrusaderDE.MainViewModel";
+        if (t == null || t.FullName != type || f == null || f.DeclaringType != t ||
+            !f.IsPrivate || !f.IsStatic || f.FieldType.FullName != type)
+            Fail(what, "observer contract missing or different");
         else Pass(what);
     }
 
