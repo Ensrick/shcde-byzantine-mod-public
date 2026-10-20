@@ -102,3 +102,38 @@ result, and define how the caller's post-deposit bookkeeping is handled.
 Any implementation must be validated against this DLL fingerprint and then
 tested in game with two Armorers sharing an armoury, a full armoury, a mode
 change, and interrupted/deleted workers before Lamellar production is enabled.
+## Current production-path audit, 2026-10-20
+
+Medium production is deployed: Armorer0.2.5 DLL `be1de023` and info `9fe5a37e`
+match receipt `runtime/abi/receipts/20261011-224158.json`. Current MediumEconomy
+(`84a07198`) and MediumState (`bc766fb5`) sources are byte-identical to that
+receipt's source1d70ac2a. This is a receipt/source join, not independent installed
+IL or live callback verification. Goods0.1.1 is separately deployed. The old
+P-11 source-only/no-live-good summary is superseded; author acceptance stays open.
+
+Fresh passive disassembly confirms the same pinned native DLL `fbcb9319` and
+worker-body digest `93e24b03`. Two distinct transaction gaps remain:
+
+- State6 calls the iron debit at `0x13D6C7`; current UpdateWorker allocates and
+  registers the Medium batch only after observing that debit/state5 transition.
+  Admission failure can therefore occur after native work has begun. A future
+  admission must respect the native signed16 timer and existing ready-output mask.
+- Delivery calls native AddGood at `0x13DA12`, then unconditionally updates the
+  owner-indexed counter (`0x13DA3B`), invokes `0x19D030` and decrements carry
+  (`0x13DA5E`). Current OnAdd suppresses Heavy before a fallible Medium deposit;
+  the later wrapper repairs carry only. It cannot undo those success effects.
+
+The existing extender observation at `0x13DA1E` must remain intact. A proposed
+pre-delivery aperture at `0x13D9DC` could distinguish ordinary, accepted Medium
+and refused Medium paths; branch relocation/register/stack semantics and exact
+RedBird continuation support still require verification. An accepted path would
+preserve existing success bookkeeping once. Refusal must retain already-made
+stock and skip success effects; it must not refund the earlier valid iron.
+The native counter/event meanings and actual EngineInterface.threadLock ownership
+remain unresolved, so this is not an implementation-ready cancellation contract.
+
+Private exact instructions, source/install joins and independently reviewed
+plan are under `_work/startup-resume-20261020-1/p11-deposit-precall-audit-1/`
+(report `a2dc8f58`). No native target code ran and no hook, ledger, production
+policy, save schema or installation changed. Real coexistence, shared/full
+Armory, worker deletion/capture, productivity and save/load tests remain pending.
