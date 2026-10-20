@@ -465,3 +465,32 @@ G0 requests `SW_SHOWNOACTIVATE` for the game window on that private desktop,
 so the launcher's initial `SW_HIDE` does not itself suppress the graphics window.
 The desktop remains isolated and is never switched to. Batch startup keeps
 `SW_HIDE`; this setting is no proof that the real rendering hook executes.
+### Loading and RAM observation
+
+`collect_memory.ps1` observes a separately started maintained runner; it never launches or
+controls the game. Start it in an owned process before `run_headless.ps1`, and wait for
+`measurement/source-before.json` before starting the runner. Supply the same fresh evidence
+root to both. All runner resource, install-lock and private-desktop rules still apply.
+
+```powershell
+pwsh -NoProfile -File tools/selftest/collect_memory.ps1 -EvidenceRoot $evidence -Phase before -Ordinal 1 -Mode G0 -ExpectedSeSHA256 $seHash -HarnessPath $harness -ExpectedHarnessSHA256 $harnessHash
+```
+
+G0 requires the explicit selected harness path/hash. Its deployed identity, executing hash,
+actual launch arguments and mode must agree. Batch mode remains supported; always declare
+the expected installed SE hash when measuring another cohort.
+
+Outputs include timestamped process samples, readiness observation intervals, source
+bookends and `measurement/MEASUREMENT.json`. Exit2 means incomplete measurements; exit3
+means complete measurements with a failed raw QA result. Numeric data never overrides QA.
+G0 samples after menu readiness cover bounded graphics startup, not a steady menu hold.
+No pixel, native Present completion, audio, input or full-atlas claim follows from this tool.
+
+Focused offline checks use actual extracted helpers and tiny state/file fixtures:
+
+```powershell
+pwsh -NoProfile -File tools/selftest/test_collect_memory.ps1 -Collector tools/selftest/collect_memory.ps1 -Out $freshOwnedOutput
+```
+
+The optional `-BaselineCollector` runs pinned historical controls; without it those controls
+are explicitly skipped. These checks do not execute the full polling loop or launch a game.
