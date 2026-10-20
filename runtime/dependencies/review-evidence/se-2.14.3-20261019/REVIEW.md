@@ -78,3 +78,49 @@ production/checks MSBuild binlogs and builds checks once before its three modes.
 The final committed short-path run and actual compiler-input readback remain
 required, followed by the combined DDS/dependency gates and exact-release
 approval. No source/ABI rule, installed plugin or game session was changed.
+## Root controlled-trial selection (October20)
+
+Root admits the exact existing seven-DLL/six-metadata bundle for review of a
+coordinated official SE2.14.3 trial. The selected manifest is d97f730c04a4ed4958afd9e7d77ad6672c9aba5c4e98fa852aa39dc8ed97d6e8.
+Fresh candidate/current-preimage hashes, all six GUID/version metadata pairs,
+genuine source origins, seven assembly versions and the25 retained ABI members
+match. Team Heraldry's absent metadata stays absent. Paths are ordinary and
+the rollback parent shares the actual game volume.
+
+| Replacement | Assembly version |
+| --- | --- |
+| ByzantineBorderRiderActions | 0.1.4.0 |
+| ByzantineIconBearerController | 0.1.11.0 |
+| ByzantineMountedHybrid | 0.1.5.0 |
+| ByzantinePreview | 0.1.15.0 |
+| ByzantineTeamHeraldry | 0.1.2.0 |
+| ByzantineUnits | 0.1.74.0 |
+| LandscapeThemes | 0.4.2.2 |
+
+The five C1 provider compiler source is f98b53eb; Mounted source is d07baf29
+and Landscape source is45d17476. Final metadata comes from f831f79c/9ff47cea
+and the Mounted source commit. The unchanged actual candidate gate reports32
+assemblies, zero errors,15 known warnings and all11 SDK checks passing.
+The official archive is c271d8c934f243018b2c93821e42e8ac7943ba4c9f29c869c48860a72f21f56b;
+fresh official currency still reports2.14.3 as latest, installed2.14.2 as outdated.
+
+Use committed updater966657 with the complete dependent bundle, its fresh
+official/candidate gates, shared lock, exact preimage checks, complete-cohort
+rollback and final whole-native ABI. Its actual16+14 focused regressions and
+the existing9-case rollback suite pass. User configs and the original reporter
+setting stay protected. The concrete future argv, fresh backup/receipt paths
+and Root decision are under _work/startup-resume-20261020-1/
+COORDINATED_SELECTION_INTAKE.json and ROOT_CONTROLLED_SELECTION.json.
+
+This is a new scoped controlled-install proposal. Candidate750c /2 and raw
+PG2 FAIL656 remain unchanged; no ordinary DDS art-release admission is issued.
+Excluded Selection Bar behavior, rejected Border artwork and sound quarantine
+remain outside activation. Animals/APIShared's preexisting runtime refusals
+remain open; offline linkage does not establish their activation or a stall fix.
+
+Installation is pending the author's go for this exact2.14.3 release under
+CONVENTIONS section4a. The earlier2.14.2 approval does not cover it. Start no
+placement until the existing8GiB launch resource requirement is available,
+then agent-verify the actual installed candidate silently with G0 and relevant
+batch checks before author testing. Real native/time/rendering/gameplay,
+loading/RAM improvements and author acceptance remain unverified.

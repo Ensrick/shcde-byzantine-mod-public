@@ -266,7 +266,7 @@ MainViewModel.Instance access. Existing GuardTests compiled the actual helper:
 possible premature construction by the observer. The identical stock exception
 also appears in an October12 log with no SelfTest markers, so this does not
 establish the original NRE or launch-stall cause. A committed runtime harness
-build and actual launch with this correction remain separate checks.
+build now passes with no warnings/errors; both installed/candidate static ABI checks pass. Actual launch remains resource-blocked.
 
 Animals' current R5 binary links but its own exact2.14.1 version/hash gate
 refuses both installed2.14.2 and staged2.14.3 before runtime initialization.
