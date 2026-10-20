@@ -807,3 +807,43 @@ no separate failing job was run. Receipt `fddc3e63`, packet `2a8ed534`:
 `_work/startup-resume-20261020-1/startup-rollover-unity-frame-grammar-private-1/`.
 New committed harness and actual field-capture G0 remain pending. No stock fix,
 pixels/input/audio acceptance or production deployment is claimed.
+### Successful field capture and current launch result
+
+Committed `e6432f4a` harness `c58965dd` builds with no warnings/errors and passes
+current/staged static ABI; the actual G0 preflight passes all172 maintained
+metadata checks. Normal BindingCheck was reused unchanged. Two bounded build/ABI
+jobs close at zero with stable source/reference/environment bookends. A UTF8
+preparation read error is retained; no actual build was retried. Closed build
+receipt `11be7c21` is under
+`_work/startup-resume-20261020-1/startup-rollover-unity-frame-runtime-qualification-preparation-1/`.
+
+Actual G0 `byz-20261020-150834-47988d` reaches menu in **37.862-38.129s**;
+nearest private memory is **6.316 GiB**, working set **3.463 GiB**. There are
+73 Updates and60 later graphics-hook callbacks over19.499s, followed by natural
+exit0. Raw driver9PASS/1FAIL, **OVERALL FAIL** and collector3 are retained.
+This is one diagnostic run, not a new median, speedup, steady residency or
+pixels/input/audio acceptance. Existing plugin refusals, stock NRE and native
+report/dump pairs remain preserved.
+
+The diagnostic now captures the exact original Unity target once, with intact
+condition76/stack161, available scalars, two pre-samples and four post-samples.
+Contract/subscription/removal facts pass; no diagnostic fault. At callback the
+published VM has managed-null HUD, Show_HUD_Troops=false, both structure values0
+and a non-null empty string. The nearest pre-sample0.777s earlier has the same
+identity tag/HUD state; first post9.085s later has a changed tag and a HUD.
+The artifact correctly remains **partial/transition/inconclusive**.
+
+Retained exact installed IL selects HUDmain.SetRolloverSelected in that branch;
+reported0x15 is its entry, not a proven dereference. Post-report scalar reads
+cannot identify the throwing receiver, its throw-time fields or initializer.
+The remaining question is whether that rollover receiver was the observed
+HUD-less VM and which initialization path exposed it. No stock NRE or original
+stall cause/fix is established; another unchanged launch is not justified.
+
+All6 restore steps/29 actions,5012 hashes/5111 listings,29 selected source pins
+and108 production DLL metadata rows pass unchanged. The documented owned PID
+scope is absent and the lock is free. Production/settings are restored; no
+optimized cohort or SE update was installed. Exact SE2.14.3 approval remains
+pending before promotion. Closed `b20cf6e4`:
+`_work/startup-resume-20261020-1/g0-rollover-unity-frame-validation-1/CLOSED_READBACK.json`.
+The preceding pending G0 stages are superseded by these actual results.
