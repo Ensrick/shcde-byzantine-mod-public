@@ -531,3 +531,61 @@ that exception, change game code or qualify the staged production update.
 Evidence: local ignored `view-model-published-instance-source-preparation-1`,
 closed readback bc5e3d68 (27,691 bytes), original source packet 3182cf25.
 
+## 2026-10-20 Published-instance observer: committed build and actual G0
+
+The committed harness build and one silent G0 run have now completed. This
+supersedes the pending build/runtime state above; **raw overall QA remains FAIL**.
+Exact source `55a5f2b4ecd706408aaab96b13d79052990e1b2c` exported 20 harness
+files and built test-only `d39e3b1b` (327,168 bytes) with zero warnings/errors
+against the installed SE 2.14.2 baseline. Its emitted source version passes the
+maintained runner provenance check. Existing static ABI checks pass for that
+installed baseline and staged SE 2.14.3 plus its seven replacements. The normal
+BindingCheck tool was rebuilt from the same committed project and passes 166
+targets with the harness; its prior nine ignored output files are preserved for
+rollback. All three build/check Jobs exited 0 with zero active processes and
+recorded handle closes of 1. These are transient test-tool qualifications;
+installed SE 2.14.2 remains OUTDATED and no dependency update is implied.
+
+Run `byz-20261020-122030-81308f` used that exact selected, deployed and executing
+harness in actual Mono. It reached menu readiness through the published-instance
+observer, then recorded 80 Unity Updates and 60 later same-thread Present-hook
+callbacks over 19.300 seconds. The production 108-DLL path/hash map equals the
+previous three-run cohort, and all 24 selected source bookend rows are stable.
+This run remains separate from that earlier cohort's median.
+
+| Observation | Value |
+|---|---:|
+| Process launch to observed menu interval | 34.5903761–34.8516422 s |
+| Nearest menu sample, private / working set | 6.350140 / 3.485123 GiB |
+| Sample lag after first menu observation | 0.0008597 s |
+| Diagnostic-inclusive whole-run private peak | 8.129982 GiB |
+
+The menu interval is an external last-absent/first-observed poll bound, not an
+exact engine timestamp. The memory peak includes later census/log capture and
+shutdown work. A single changed-test-harness run with uncontrolled cache state
+establishes no startup or RAM saving, PNG/DDS comparison or original-stall fix.
+
+The game exited naturally with code 0; Root observed collector outer exit 3.
+The genuine driver published END FAIL (9 PASS, 1 FAIL). Animals' unreviewed-SE
+refusal, the known Border Rider refusal and its echoes, the same stock
+`CrossThreadRolloverUpdate` NRE, and two native text-report/dump pairs remain
+preserved. The observer path works with the installed Mono private-field
+contract; neither that success nor the persistent stock error establishes its
+cause or a correction of it. Pixels, native Present completion, editor/input,
+full gameplay and author acceptance remain unverified.
+
+Restoration passed all six steps and 29 actions: 5,012 protected hashes,
+233 configuration files, 5,111 other listings and the Saves check; native ABI
+before/after passes 32 assemblies with the same 14 warnings. The test DLL was
+archived, original settings and pre-existing diagnostics restored, no outside
+or foreign change recorded, and the install lock released. Root separately
+observed no matching game/runner/conhost or Stronghold process after closure.
+The one-run `ROOT-PUBLISHED-INSTANCE-20261020` execution claim is retired. S1
+remains pending; Root's post-run resource check reported 10.56 GiB available
+against its 11 GiB start floor. No further launch is authorized by this claim.
+
+Compact local evidence: `_work/startup-resume-20261020-1/
+g0-published-instance-closed-readback-1/READBACK.json`, SHA-256
+`ed56a8cfb32d78e4d0b4ffb3e49ba52a80f79ad0d2d25bb65cc9643f89a2137e`
+(13,431 bytes). The committed build/tool/static-ABI readback is `4ddb0af9`
+(16,460 bytes). Production updates and an author-ready handoff remain pending.
