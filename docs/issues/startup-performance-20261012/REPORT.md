@@ -919,3 +919,34 @@ are under `_work/startup-resume-20261020-1/s2-av-text-readout-1/` and
 `s2-second-av-cdb-job-1/`. Existing translation/static-initialization evidence
 remains a qualified lead. The original author's incomplete startup stall,
 causal ownership and interactive latency benefit remain unresolved.
+## Proposed 18-file update: offline compatibility, 2026-10-20
+
+A new coherent candidate contains the unchanged thirteen required dependent
+payloads plus Roster 0.1.6, Goods 0.1.2 and HopliteBalance 0.3.1. Its eighteen
+DLL/metadata files total 1,259,553 bytes; no atlases are copied or converted.
+Every destination is unique and has a fresh installed preimage. The maintained
+bundle parser selects the same thirty-two assembly bodies checked offline.
+Existing held packages and the game installation remain unchanged.
+
+The whole projected cohort against official staged SE 2.14.3 passes with
+32 targets, zero broken references/errors and the same fifteen prior warnings.
+A separate execution of the existing SDK checker passes all eleven contracts
+against that exact staged SE and game assembly, without recompiling tools.
+These are joined offline results, not an invocation of the maintained all-in-one
+installer gate or evidence of a successful launch. Both bounded Jobs reached
+zero active processes with successful handle closes; their 188/203 input and
+persistent environment bookends stayed exact.
+
+The package retains the qualified Heraldry FastHash candidate. The later digest
+reuse compiler projection is excluded. Framework 0.3.3 remains a separate locked
+native installation, preserving its pointer/config/receipt contract, followed by
+its own G0 measurement. This avoids conflating its catalog change with the first
+update. No in-game loading, RAM or placement improvement is established here.
+
+Static receipt `9207d87a` and coherent manifest `5d898961` are under
+`_work/startup-resume-20261020-1/main18-offline-cohort-qualification-1/`;
+the joined SDK receipt `d4ee8529` is under `main18-sdk-contracts-1/` in the same
+parent. Installation still requires approval for SE 2.14.3, fresh maintained
+dependency/cohort gates and the shared lock/rollback transaction. Actual silent
+G0, placement measurements and native gameplay verification precede any author
+handoff. The original startup and per-action slowdown issues remain open.

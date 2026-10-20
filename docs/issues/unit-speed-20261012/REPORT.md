@@ -354,3 +354,22 @@ The candidate remains PROPOSED and uninstalled. A current approved dependency
 stack, complete cohort check, locked installation/rollback, actual native speed
 and lifetime verification, silent installed launch and author acceptance remain
 pending. The current installation still has the measured Vanguard speed defect.
+## Native cadence measurement gap, 2026-10-20
+
+Passive tracing of the pinned FBCB image identifies the shared speed decision
+after unit wrappers return: signed SpeedBonus, CurrentSpeed2 and
+PathPlanRelated1 are read at RVAs 184203, 18420B and 18421C, followed by the
+elapsed/threshold comparison at 184230. CurrentSpeed and the temporary walk
+byte influence earlier calculations; they are not those direct operands.
+The movement helper also uses the bonus, so threshold alone does not establish
+complete displacement.
+
+The existing OnUnitMovement event observes RVA 180230, which cannot provide
+this final decision for every unit. A proposed temporary common-loop observer
+would sample subjects and stock controls at one point. Its source plan remains
+under lifecycle review; no observer code, hook or native trace is installed.
+Wrapper-boundary snapshots and an available API cannot turn the existing four
+Sentinel/Icon intra-update checks into passes. Current raw failures/skips stay
+unchanged. The exact passive evidence and bounded plan are under
+`_work/startup-resume-20261020-1/s2-cadence-consumption-audit-1/` and
+`s2-cadence-observer-plan-1/`.
