@@ -165,3 +165,31 @@ Official SE 2.14.3 has just released; its different exact time-provider identity
 also requires the five DDS diagnostic helpers to be requalified. The installed
 2.14.2 stack remains unchanged. No startup, RAM or per-action performance
 improvement is claimed from the source and actor checks alone.
+## 2026-10-20 idle Fire snapshot source cleanup
+
+State: one-line maintained source cleanup, ordinary compile completed; not
+installed. When there are no bursts, FireSiphonerCombat reuses
+Array.Empty<RenderStop>(); active snapshots remain fresh arrays. Initialization
+and Clear already use the same empty-array policy. Root reviewed TryGetAim,
+TryGetStop and TryGetEmission: each only enumerates. Publication order and all
+other combat, native and audio behavior remain unchanged by the source diff.
+
+The private ordinary net481 build returned0. Its actual88 Csc source operands
+equal the evaluated Compile map and contain the candidate exactly once while
+excluding the original Fire file.141 declared inputs were unchanged; the owned
+job closed. No extra test was added for this mechanical allocation cleanup.
+
+The first private overlay failed MSBuild evaluation before compilation; its
+log is retained. The corrected overlay moved item batching inside its existing
+CoreCompile predecessor target. The second build compiled successfully, while
+its wrapper still reported FAIL because ordinary Build added103 framework
+facades beyond a31-reference prediction. That FAIL is retained. The additional
+facades are first-postbuild observations, not invented before/consumed proof.
+This is an ordinary compile qualification, not a new release/coexistence gate.
+
+Evidence: `_work/startup-resume-20261020-1/fire-idle-snapshot-source-1`,
+closed readback09d5c868 (53,566 bytes); sourcefa89e871, private DLLca48e77c.
+Current installation, frozen C1 selection, versions and sound quarantine remain
+unchanged. No game or native execution occurred and no loading/GC/frame-time
+improvement is measured. The reported unit placement freezes remain OPEN.
+

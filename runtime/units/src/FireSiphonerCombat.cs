@@ -233,7 +233,7 @@ namespace ByzantineUnits
                     IgniteReachedGround(b, age);
                 }
                 foreach (int id in stale) bursts.Remove(id);
-                var stops = new RenderStop[bursts.Count]; int at = 0;
+                var stops = bursts.Count == 0 ? Array.Empty<RenderStop>() : new RenderStop[bursts.Count]; int at = 0;
                 foreach (var pair in bursts) stops[at++] = new RenderStop(pair.Key, pair.Value);
                 renderStops = stops;
                 if (tick % 1200 == 0 && releases > 0)
