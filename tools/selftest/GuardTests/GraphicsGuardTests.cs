@@ -30,7 +30,7 @@ namespace ByzantineSelfTest.GuardTests
             Case("graphics rejects batch token even if reported nonbatch", batchToken, false, Env(desktop), ThrowDesktop, GuardMode.RefuseAndQuit);
             var duplicate = Args("S0"); duplicate.Add(SelfTestGuard.FlagGraphicsStartup);
             Case("graphics flag occurs exactly once", duplicate, false, Env(desktop), ThrowDesktop, GuardMode.RefuseAndQuit);
-            foreach (string scenario in new[] { "S1", "S2", "S9" })
+            foreach (string scenario in new[] { "S1", "S2", "S3", "S9" })
                 Case("graphics refuses scenario " + scenario, Args(scenario), false, Env(desktop), ThrowDesktop, GuardMode.RefuseAndQuit);
 
             Case("desktop environment missing", Args("S0"), false, Env(null), ThrowDesktop, GuardMode.RefuseAndQuit);

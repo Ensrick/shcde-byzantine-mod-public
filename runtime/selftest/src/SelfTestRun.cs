@@ -65,6 +65,7 @@ namespace ByzantineSelfTest
         private long _readEndSeq = -1;   // listener sequence right after the census read LogOutput.log
         private ScenarioS1 _s1;
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
+        private ScenarioS3 _s3;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
 
@@ -124,11 +125,12 @@ namespace ByzantineSelfTest
             else Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
+            if (Decision.Scenario == "S3") Ev.Expect(ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
                 "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : "batch", "graphics_flag", Decision.GraphicsStartup,
                 "batch_mode", Application.isBatchMode, "private_desktop", Decision.DesktopName, "utc", Evidence.Utc());
             Ev.Bz("registry", false, "topic", "writer", "writer", SelfTestPlugin.Guid, "fields", "none", "keys", "none", "hook", "none",
-                "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); no other unit field is written");
+                "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); S3 places native economic prefabs and supplies popularity/food/iron through public APIs, then only observes employment links; no population or worker-link field is written");
             if (EngineLock == null && !Decision.GraphicsStartup) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
             if (Decision.GraphicsStartup) Ev.Note("G0 boot only: no editor, input, intro bypass or simulation mutation. A UU initialization log is an entry witness; later Unity frames do not prove pixels or Present completion.");
             Ev.WriteResult(provisional: true);
@@ -182,7 +184,7 @@ namespace ByzantineSelfTest
         /// <summary>Seconds until the run's hard deadline (-byz-deadline).</summary>
         internal float SecondsLeft => _hardDeadline - Time.realtimeSinceStartup;
 
-        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : null;
+        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : null;
 
         private void Advance(Stage stage, float seconds)
         {
@@ -206,7 +208,7 @@ namespace ByzantineSelfTest
                 }
                 if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
-                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2.Tick(now)) Finish(); return; }
+                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3.Tick(now)) Finish(); return; }
                 bool graphicsStage = _stage == Stage.GraphicsStartup;
                 if (now < _next)
                 {
@@ -269,6 +271,12 @@ namespace ByzantineSelfTest
                         if (Decision.Scenario == "S2")
                         {
                             _s2 = new ScenarioS2(this);
+                            _stage = Stage.Scenario;
+                            return;
+                        }
+                        if (Decision.Scenario == "S3")
+                        {
+                            _s3 = new ScenarioS3(this);
                             _stage = Stage.Scenario;
                             return;
                         }
@@ -699,6 +707,7 @@ namespace ByzantineSelfTest
             Capture.RolloverWitness?.StopG0();
             if (Decision.GraphicsStartup) PresentCallbackProbe.Stop();
             _stage = Stage.Done;
+            try { _s3?.Dispose(); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S3 cleanup: " + ex.Message); }
             try { _s2?.Abort("the run finished before S2 did"); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S2 early stop: " + ex.Message); }
             try
             {

@@ -49,7 +49,7 @@
            now) are put back or moved out; anything changed before the launch or after the exit is someone else's
            and is left in place and reported (FAIL); plugins\** and config\** must hash equal to the before-state
            except those and -HashAllowlist. The lock is released in an inner finally. AbiCheck --native again.
-      Scenarios: S0 boot census; S1 placement timing and stat readback; S2 measured travel speed (the probe, eight move
+      Scenarios: S3 native economic setup/employment only (no Medium delivery coverage); S0 boot census; S1 placement timing and stat readback; S2 measured travel speed (the probe, eight move
          legs, per-unit pace, ratios and speed-field change series; reads tools\selftest\s2_speed_targets.json, copied
          into the run folder before the launch). Default -TimeoutSeconds: 480 s for S0/S1, 900 s for S2.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
@@ -80,7 +80,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1', 'S2')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2', 'S3')][string]$Scenario = 'S0',
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',

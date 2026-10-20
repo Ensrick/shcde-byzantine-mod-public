@@ -57,8 +57,8 @@ Plugin GUID `byzantine.selftest`, folder `ByzantineSelfTest`, never shipped. Its
 | no `-byz-selftest` (any letter case) | **Inactive**: returns at once, hooks and logs nothing |
 | `-byz-selftest` without either batch mode or explicit `-byz-graphics-startup` | **RefuseAndQuit**: one error line, `Application.Quit()` |
 | either mode with a missing/relative run folder, invalid or duplicate run/timing/scenario flags, or missing/mismatched `BYZ_SELFTEST_RUN` | **RefuseAndQuit** |
-| graphics combined with batch, a duplicate graphics flag, S1/S2, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
-| valid batch activation, existing run folder, matching run environment, S0/S1/S2 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
+| graphics combined with batch, a duplicate graphics flag, S1/S2/S3, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
+| valid batch activation, existing run folder, matching run environment, S0/S1/S2/S3 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 | valid nonbatch graphics activation, S0 only (default S0), all common checks, and `BYZ_SELFTEST_DESKTOP` exactly matching the actual current thread desktop `ByzSelfTest-<exact run id>-<32 lowercase hex>` | **Active**; marker `[ByzSelfTest] PRIVATE-DESKTOP GRAPHICS STARTUP SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 
 Only dependency: hard on `000shcdese` (it sorts first, so nothing moves; the harness loads after `byzantine.sdk`
@@ -243,7 +243,7 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     PASS/FAIL only when it AND the tolerance (`target_tolerance_confirmed`, 10 % per REPORT acceptance 3) are
     confirmed, with at least 2 clean legs shared with the reference through the same route and at least half the legs
     arrived; else `SKIP ... target unconfirmed (P-12 REPORT)` or `not enough evidence` (required), so the run is
-    INCOMPLETE. A gait in a target stays a required SKIP until the drawn gait bank is measured (S3 census). The
+    INCOMPLETE. A gait in a target stays a required SKIP until the drawn gait bank is measured (a future drawn-gait census). The
     author's later ruling becomes PASS/FAIL by editing the table, no code change. Stock units are measured, never
     judged; a stock unit that reads back a Byzantine identity or a roster speed record is excluded from the references
     (`S2 stock references carry no Byzantine identity or roster speed record` FAILs).
@@ -256,6 +256,12 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     it measured.
 
 Every unmeasurable check is SKIP with its reason, never PASS. A missing installed member is SKIP naming it.
+
+- **S3 native Armorer employment/setup probe (P-11).** Reuses S0's disposable editor map and tick lifecycle. Places a native Keep, hovel, stores, granary, Armory and Armorer with `CreatePrefab`, normal placement validation and free editor placement. Captures at most 24 real building spawns and pins slot/global/type/owner identities. No direct unit creation, population/worker-link/timer writes or Medium production choice occurs.
+  - Setup has a separate required verdict: all requested primary building types exist with live identities, native Keep/housing initializes within 15 seconds, and public player APIs supply popularity, full rations/no taxes, 100 bread and 10 iron with native stock readback.
+  - Employment is a separate required verdict: within 120 seconds / 4800 OnTick events, the workshop's actual worker must be a live owned Armorer whose reciprocal workshop slot/global links agree. The same worker global must appear on two distinct simulation ticks. Missing setup/hiring is a bounded FAIL, not assumed success.
+  - Polls at most twice per second and emits at most 26 employment snapshots (`type=s3-employment`). AI state, workshop iron/Heavy and player stock are observations only. These do not validate Medium forging, pickup/yield, delivery, rejected-deposit bookkeeping, deletion, retry or save/load; those P-11 cases remain open.
+  - Batch only; graphics mode remains S0-only. Default timeout 900 seconds and at least S2's 16 GiB job / 6 GiB physical preflight profile, even with lower explicit minimum overrides. Existing RAM reserve, memory watchdog, storage, install-lock, committed-build and restoration gates stay in force. A source-admitted probe is not an observed native employment result.
 
 ## Evidence (`_work/selftest/run-<stamp>/`, git-ignored)
 
@@ -294,6 +300,7 @@ pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -DryRun
 # shell) and returns the run folder at once.
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -WorkLogClaim "<text of your claim line>" -Detach
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S2 -WorkLogClaim "<text of your claim line>" -Detach
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S3 -WorkLogClaim "<fresh native employment launch claim>" -Detach
 #   watch <run>\runner.log; the run is over when <run>\overall.txt exists
 # if a runner died (preflight then refuses every new run and names the folder):
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\run-<stamp>
@@ -307,7 +314,7 @@ claim matches `-WorkLogClaim`; the memory safety parameters are out of range (`T
 `-RamKillFloorGB`, `-CommitKillFloorGB` and `-CommitMarginGB` at least 2 GB, `-JobMemoryMaxGB` above 0, an explicit
 `-JobMemoryCapGB` not above it); at the start, available physical RAM is under `-RamFloorGB` (7) plus
 `-MinWorkingSetGB`, or the job commit cap is under `-MinJobMemoryGB` (per scenario, `Get-ScenarioMemoryNeed`: S0/S1
-4 GB and 12 GB, S2 6 GB and 16 GB; policy values, the first S2 run measures the real need); a drive has less than
+4 GB and 12 GB, S2/S3 6 GB and 16 GB; policy values, the first S2 run measures the real need); a drive has less than
 `-MinFreeDiskGB` (15) free; baseline `AbiCheck --native` is not PASS; the harness DLL does not link (`AbiCheck
 --plugin`) or is not built from committed source; a verdict input (`known_issues.json` always, `s2_speed_targets.json`
 for S2) is untracked, modified or only staged (`Test-InputCommitted`; `-AllowUncommittedInputs` turns that into a NOTE,
@@ -322,7 +329,7 @@ unless the runner or the driver had already recorded a real FAIL. R0 (run-202610
 available physical RAM (6.5 GB) and the game died at it creating the editor map (unity.log:12441).
 `PeakJobMemoryUsed` (committed), the game's peak working set and the job-wide peak working set (every process of the
 job, the Chromium child included) are reported. Default timeout 480 s for S0
-and S1, 900 s for S2 (`-TimeoutSeconds`, 150-3690); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
+and S1, 900 s for S2/S3 (`-TimeoutSeconds`, 150-3690); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
 driver's END line. The lock is taken for the timeout plus 10 minutes. The run-folder inputs are copied after the
 run state is saved; a failed copy writes `OVERALL REFUSED` and exits 3.
 
@@ -336,7 +343,7 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 
 | File | Role |
 |---|---|
-| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
+| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the native employment probe `ScenarioS3.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
 | `s2_speed_targets.json` | S2's target table; eight targets and 10 % tolerance confirmed by the author on 2026-10-16. Future targets remain unconfirmed until his ruling. |
 | `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |
 | `run_headless.ps1`, `RunnerLib.ps1` | the runner (preflight, detach, run, recover, verdict) and its file-level helpers |
@@ -432,7 +439,7 @@ ByzantineUnits 0.1.71 (sha256 178aedb3...), ByzantinePreview 0.1.12 (4f4908f8...
   (Director.cs, `lowFPSCompensationLevel`) still move units is [unverified]. A leg with dropped ticks or with more
   OnTick events than Director sim ticks is left out of the absolute tiles/s (ratios keep it). Without
   `EngineInterface.threadLock` S2 orders, writes and samples nothing (area and probe are required SKIPs). NOT measured by S2 (HARNESS_DESIGN 'S2
-  Speed', QUEUE.md R2): the DRAWN gait bank (needs the S3 census; `r_SpeedBonus` is reported as "speed bonus" only, and
+  Speed', QUEUE.md R2): the DRAWN gait bank (needs a future drawn-gait census; `r_SpeedBonus` is reported as "speed bonus" only, and
   the R139 Vanguard selector chooses run art from `r_CurrentSpeed`, P-12 EVIDENCE.json:27,29), the repeat after a
   save/load, and the repeat at the fast game speed. Batch-mode ticks run at wall-clock pace; the measure is per native
   tick, so it does not depend on that. Up to four Vanguards realize their shield pages (hundreds of MB each in the

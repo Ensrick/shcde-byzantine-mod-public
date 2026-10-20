@@ -367,12 +367,14 @@ function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [dou
   physical RAM it needs above -RamFloorGB. Explicit values (> 0) win. Defaults are policy, not measurements: S0/S1
   12 / 4, S2 16 / 6 (S2 places about 27 units and realizes Vanguard art pages of hundreds of MB each, 19:06 log); the
   first S2 run measures its real need (BZSTAT counter topic=s2-memory after every placement and leg).
+  S3 retains at least the S2 16 / 6 profile, including explicit overrides; it probes native economic setup/employment only.
 #>
 function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0) {
     $job = 12; $ws = 4
-    if ($Scenario -eq 'S2') { $job = 16; $ws = 6 }
+    if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
+    if ($Scenario -eq 'S3') { $job = [Math]::Max(16, $job); $ws = [Math]::Max(6, $ws) }
     return [pscustomobject]@{ JobGB = [double]$job; WorkingSetGB = [double]$ws }
 }
 
@@ -470,7 +472,7 @@ function Get-VerdictExitCode([string]$Head) {
 }
 
 <#
-  The runner's timeout for a scenario: an explicit -TimeoutSeconds (150-3690) wins; otherwise S0 and S1 480 s, S2 900 s
+  The runner's timeout for a scenario: an explicit -TimeoutSeconds (150-3690) wins; otherwise S0 and S1 480 s, S2/S3 900 s
   (S2: the boot and the editor map, the probe, about 27 placements and eight move legs of up to 120 s each; the driver
   stops starting legs when less than 165 s remain, runtime/selftest/src/ScenarioS2.cs).
 #>
@@ -479,7 +481,7 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0) {
         if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
         return $Explicit
     }
-    switch ($Scenario) { 'S2' { return 900 } default { return 480 } }
+    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } default { return 480 } }
 }
 
 <#

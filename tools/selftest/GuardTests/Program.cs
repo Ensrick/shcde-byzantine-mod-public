@@ -52,7 +52,7 @@ namespace ByzantineSelfTest.GuardTests
             Case("environment variable of another run", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, otherEnv, GuardMode.RefuseAndQuit);
             Case("environment variable differs in case", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id.ToUpperInvariant() }, GuardMode.RefuseAndQuit);
             Case("unknown scenario", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S9" }, true, env, GuardMode.RefuseAndQuit);
-            Case("scenario S3 does not exist yet", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3" }, true, env, GuardMode.RefuseAndQuit);
+            Case("S3 without -batchmode", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3" }, false, env, GuardMode.RefuseAndQuit);
             Case("S2 without -batchmode", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2" }, false, env, GuardMode.RefuseAndQuit);
             Case("scenario without value", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario" }, true, env, GuardMode.RefuseAndQuit);
             Case("scenario twice", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S0", "-byz-scenario", "S1" }, true, env, GuardMode.RefuseAndQuit);
@@ -72,6 +72,8 @@ namespace ByzantineSelfTest.GuardTests
             // Active.
             Case("runner command line, S1", new[] { exe, "-batchmode", "-nosound", "-silent-crashes", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S1", "-byz-deadline", "390", "-byz-stall-ms", "100", "-logFile", Dir + @"\unity.log" }, true, env, GuardMode.Active, expectScenario: "S1", expectDeadline: 390);
             Case("runner command line, S2", new[] { exe, "-batchmode", "-nosound", "-silent-crashes", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2", "-byz-deadline", "810", "-byz-stall-ms", "100", "-logFile", Dir + @"\unity.log" }, true, env, GuardMode.Active, expectScenario: "S2", expectDeadline: 810);
+            Case("runner command line, S3", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3", "-byz-deadline", "810" }, true, env, GuardMode.Active, expectScenario: "S3", expectDeadline: 810);
+            Case("scenario s3 letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s3" }, true, env, GuardMode.Active, expectScenario: "S3");
             Case("scenario s2 letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s2" }, true, env, GuardMode.Active, expectScenario: "S2");
             Case("stall limit set", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-stall-ms", "250" }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, expectStallMs: 250);
             Case("scenario defaults to S0", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true);

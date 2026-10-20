@@ -272,6 +272,10 @@ T 'commit cap never negative' ((Get-JobMemoryCap ([UInt64](3GB)) 4 0 32) -eq 0)
 T 'R0: 12.4 GB of physical RAM no longer sizes the cap (30 GB headroom gives 26 GB)' ((Get-JobMemoryCap ([UInt64](30GB)) 4 0 32) -eq [UInt64](26GB))
 $m0 = Get-ScenarioMemoryNeed 'S0'; $m1 = Get-ScenarioMemoryNeed 'S1'; $m2 = Get-ScenarioMemoryNeed 'S2'
 T 'memory need S0/S1 12 GB cap, 4 GB physical; S2 16 / 6' ($m0.JobGB -eq 12 -and $m0.WorkingSetGB -eq 4 -and $m1.JobGB -eq 12 -and $m2.JobGB -eq 16 -and $m2.WorkingSetGB -eq 6)
+$m3 = Get-ScenarioMemoryNeed 'S3'
+T 'S3 retains S2 resource minimums' ($m3.JobGB -eq $m2.JobGB -and $m3.WorkingSetGB -eq $m2.WorkingSetGB)
+$m3low = Get-ScenarioMemoryNeed 'S3' 1 1; $m3high = Get-ScenarioMemoryNeed 'S3' 20 8
+T 'S3 explicit overrides cannot lower the S2 profile' ($m3low.JobGB -eq 16 -and $m3low.WorkingSetGB -eq 6 -and $m3high.JobGB -eq 20 -and $m3high.WorkingSetGB -eq 8)
 $mx = Get-ScenarioMemoryNeed 'S2' 20 8
 T 'explicit memory need wins' ($mx.JobGB -eq 20 -and $mx.WorkingSetGB -eq 8)
 T 'commit cap with the 8 GB default margin (42 GB headroom gives the 32 GB maximum; 30 GB gives 22 GB)' ((Get-JobMemoryCap ([UInt64](42GB)) 8 0 32) -eq [UInt64](32GB) -and (Get-JobMemoryCap ([UInt64](30GB)) 8 0 32) -eq [UInt64](22GB))
@@ -360,6 +364,9 @@ T 'provenance refuses a DLL without a source commit' (-not $p.Ok) $p.Detail
 T 'timeout default S0 480 s' ((Get-ScenarioTimeout 'S0') -eq 480)
 T 'timeout default S1 480 s' ((Get-ScenarioTimeout 'S1' 0) -eq 480)
 T 'timeout default S2 900 s' ((Get-ScenarioTimeout 'S2' 0) -eq 900)
+T 'timeout default S3 900 s' ((Get-ScenarioTimeout 'S3' 0) -eq 900)
+$refused = $false; try { Get-SelfTestLaunchFlags $true 'S3' | Out-Null } catch { $refused = $true }
+T 'S3 graphics refused' $refused
 T 'explicit timeout wins' ((Get-ScenarioTimeout 'S2' 1200) -eq 1200 -and (Get-ScenarioTimeout 'S0' 150) -eq 150)
 $threw = $false; try { Get-ScenarioTimeout 'S2' 100 | Out-Null } catch { $threw = $true }
 T 'explicit timeout under 150 s refused' $threw
