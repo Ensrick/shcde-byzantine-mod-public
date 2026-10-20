@@ -89,8 +89,9 @@ namespace ByzantineSelfTest.GuardTests
             var (graphicsPassed, graphicsFailed) = GraphicsStartupTests.Run();
             var (viewModelPassed, viewModelFailed) = ViewModelReadinessTests.Run();
             var (rolloverPassed, rolloverFailed) = RolloverFieldWitnessTests.Run();
-            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed} FAIL");
-            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 ? 0 : 1;
+            var (s3Passed, s3Failed) = S3FixturePlanTests.Run();
+            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed} FAIL");
+            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 && s3Failed == 0 ? 0 : 1;
         }
 
         private static void Case(string name, string[] args, bool batch, Dictionary<string, string> env, GuardMode expect,

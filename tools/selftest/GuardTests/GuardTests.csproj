@@ -17,6 +17,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="S3FixturePlanTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\S3FixturePlan.cs" Link="S3FixturePlan.cs" />
     <Compile Include="GraphicsGuardTests.cs" />
     <Compile Include="GraphicsStartupTests.cs" />
     <Compile Include="ViewModelReadinessTests.cs" />

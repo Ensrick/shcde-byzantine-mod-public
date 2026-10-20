@@ -24,17 +24,22 @@ namespace ByzantineSelfTest
             internal int Slot;
             internal uint Global;
             internal eStructs Type;
+            internal S3Footprint Footprint;
         }
-        private static readonly (eMappers Mapper, eStructs Type, int X, int Y)[] Buildings =
+        private static readonly (eMappers Mapper, eStructs Type)[] Buildings =
         {
-            (eMappers.MAPPER_KEEP1, eStructs.STRUCT_KEEP_ONE, 60, 60), (eMappers.MAPPER_HOVEL, eStructs.STRUCT_HOVEL, 68, 60),
-            (eMappers.MAPPER_STORES, eStructs.STRUCT_GOODS_YARD, 60, 67), (eMappers.MAPPER_GRANARY, eStructs.STRUCT_GRANARY, 68, 68),
-            (eMappers.MAPPER_ARMOURY, eStructs.STRUCT_ARMOURY, 74, 68), (eMappers.MAPPER_ARMOURER, eStructs.STRUCT_ARMOURERS_WORKSHOP, 74, 60),
+            (eMappers.MAPPER_KEEP1, eStructs.STRUCT_KEEP_ONE), (eMappers.MAPPER_HOVEL, eStructs.STRUCT_HOVEL),
+            (eMappers.MAPPER_STORES, eStructs.STRUCT_GOODS_YARD), (eMappers.MAPPER_GRANARY, eStructs.STRUCT_GRANARY),
+            (eMappers.MAPPER_ARMOURY, eStructs.STRUCT_ARMOURY), (eMappers.MAPPER_ARMOURER, eStructs.STRUCT_ARMOURERS_WORKSHOP),
         };
         private readonly SelfTestRun run;
         private readonly List<Created> created = new List<Created>(MaxCreated);
         private readonly List<int> captured = new List<int>(MaxCreated);
-        private IDisposable spawn;
+        private IDisposable spawn, build;
+        private S3Footprint[] plan;
+        private int fixtureHeight;
+        private const int MaxPlacementEvents = 128;
+        private int events, highPre, highPost, highFiltered, corePre, corePost, nullEvents, wrongPhase, wrongOwner, badReturn;
         private Phase phase;
         private int cursor, startTicks, snapshots, firstWorkerTick;
         private uint firstWorkerGlobal;
@@ -55,6 +60,7 @@ namespace ByzantineSelfTest
                         throw new InvalidOperationException("Insufficient run time for the bounded native employment probe.");
                     started = now;
                     spawn = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnSpawn);
+                    build = BuildingR3EventHooks.OnBuildStructure.Observable.Subscribe(OnBuild);
                 }
                 if (now < nextPoll) return false;
                 nextPoll = now + 0.5f;
@@ -107,35 +113,109 @@ namespace ByzantineSelfTest
             return phase == Phase.Done;
         }
 
+        private bool CountEvent()
+        {
+            if (!placing) return false;
+            if (events >= MaxPlacementEvents) { overflow = true; return false; }
+            events++; return true;
+        }
+
+        private void OnBuild(BuildStructureEventArgs args)
+        {
+            if (!CountEvent()) return;
+            if (args == null) { nullEvents++; return; }
+            if (args.Phase == EventHookPhase.Pre) highPre++;
+            else if (args.Phase == EventHookPhase.Post) highPost++;
+            else wrongPhase++;
+            var item = Buildings[cursor]; var area = plan[cursor];
+            if (args.PlayerId != Owner || args.Mappers != item.Mapper || args.TileX != area.X || args.TileY != area.Y ||
+                args.BuildingScaleUnknown != area.Scale || !args.IsFree) highFiltered++;
+        }
+
         private void OnSpawn(BuildingSpawnEventArgs args)
         {
-            if (!placing || args == null || args.Phase != EventHookPhase.Post || args.PlayerId != Owner || args.ReturnValue <= 0 || args.ReturnValue > int.MaxValue) return;
+            if (!CountEvent()) return;
+            if (args == null) { nullEvents++; return; }
+            if (args.Phase == EventHookPhase.Pre) { corePre++; return; }
+            if (args.Phase != EventHookPhase.Post) { wrongPhase++; return; }
+            corePost++;
+            if (args.PlayerId != Owner) { wrongOwner++; return; }
+            if (args.ReturnValue <= 0 || args.ReturnValue > int.MaxValue) { badReturn++; return; }
             if (captured.Count >= MaxCreated) { overflow = true; return; }
             captured.Add((int)args.ReturnValue);
         }
 
+        private static S3TileCheck InspectTile(int x, int y)
+        {
+            var tiles = GameTileManagerAPI.Instance;
+            if (!tiles.IsTileInsideMapBounds(x, y)) return new S3TileCheck("outside native map diamond", -1);
+            int id = tiles.GetTileId(x, y);
+            if (!tiles.IsValidTileId(id)) return new S3TileCheck("invalid native tile id " + id, -1);
+            if (tiles.GetTileBuildingId(id) != 0) return new S3TileCheck("occupied native tile", -1);
+            if (!tiles.IsTileWalkableAndUnoccupied(id)) return new S3TileCheck("native tile not walkable", -1);
+            return new S3TileCheck(null, tiles.GetTileHeight(id));
+        }
+
+        private void Plan()
+        {
+            var scales = new int[Buildings.Length];
+            for (int i = 0; i < scales.Length; i++) scales[i] = BuildingScales.GetScale(Buildings[i].Mapper);
+            plan = S3FixturePlan.Create(scales);
+            string problem = S3FixturePlan.ValidateAll(plan, InspectTile, out fixtureHeight);
+            if (problem != null) throw new InvalidOperationException("S3 centered fixture refused before any CreatePrefab: " + problem);
+            run.Ev.Json("type", "s3-fixture-plan", "mapSize", GameTileManagerAPI.Instance.GetCurrentMapSize(), "nativeGridCentre", "400,400",
+                "cellPitch", S3FixturePlan.Pitch, "clearance", S3FixturePlan.Clearance, "height", fixtureHeight, "envelopes", plan.Length);
+        }
+
         private void Place()
         {
-            var item = Buildings[cursor];
-            int scale = BuildingScales.GetScale(item.Mapper);
-            if (scale < 1) throw new InvalidOperationException("Native building scale missing for " + item.Mapper);
-            captured.Clear(); placing = true;
-            long result;
-            try { result = GameBuildingManagerAPI.Instance.CreatePrefab(Owner, item.X, item.Y, item.Mapper, scale, 0, true, false); }
-            finally { placing = false; }
-            if (overflow || captured.Count == 0 || created.Count + captured.Count > MaxCreated)
-                throw new InvalidOperationException($"CreatePrefab {item.Mapper} failed or exceeded the {MaxCreated}-building capture bound: return={result}, spawns={captured.Count}.");
+            if (plan == null) Plan();
+            var item = Buildings[cursor]; var area = plan[cursor];
+            string problem = S3FixturePlan.ValidateOne(area, InspectTile, fixtureHeight, out _);
+            if (problem != null) throw new InvalidOperationException("Next native prefab envelope changed before " + item.Mapper + ": " + problem);
+            captured.Clear(); overflow = false;
+            events = highPre = highPost = highFiltered = corePre = corePost = nullEvents = wrongPhase = wrongOwner = badReturn = 0;
+            placing = true; long result = 0; string callError = null;
+            try { result = GameBuildingManagerAPI.Instance.CreatePrefab(Owner, area.X, area.Y, item.Mapper, area.Scale, 0, true, false); }
+            catch (Exception ex) { callError = ex.GetType().Name + ": " + ex.Message; throw; }
+            finally
+            {
+                placing = false;
+                run.Ev.Json("type", "s3-prefab-events", "mapper", item.Mapper.ToString(), "x", area.X, "y", area.Y, "scale", area.Scale,
+                    "opaqueReturn", result, "callError", callError, "events", events, "eventBound", MaxPlacementEvents, "overflow", overflow,
+                    "highPre", highPre, "highPost", highPost, "highFiltered", highFiltered, "corePre", corePre, "corePost", corePost,
+                    "null", nullEvents, "wrongPhase", wrongPhase, "wrongOwner", wrongOwner, "badReturn", badReturn, "acceptedPost", captured.Count);
+            }
+            if (overflow || highFiltered != 0 || captured.Count == 0 || created.Count + captured.Count > MaxCreated)
+                throw new InvalidOperationException($"CreatePrefab {item.Mapper} had changed request arguments, no accepted spawn or exceeded capture/event bounds: opaqueReturn={result}, acceptedPost={captured.Count}, highFiltered={highFiltered}, corePre={corePre}, corePost={corePost}, wrongOwner={wrongOwner}, badReturn={badReturn}, overflow={overflow}.");
             bool primary = false;
             foreach (int slot in captured)
             {
-                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(slot, out GameBuilding* b) || b == null || b->r_GlobalId == 0 || b->r_PlayerIdOwner != Owner)
+                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(slot, out GameBuilding* b) || b == null || b->r_GlobalId == 0 || b->r_PlayerIdOwner != Owner ||
+                    (b->r_AliveState != AliveState.IsAlive && b->r_AliveState != AliveState.NeedsInit))
                     throw new InvalidOperationException("Spawned building identity is unavailable: " + slot);
-                foreach (var old in created) if (old.Slot == slot) throw new InvalidOperationException("Duplicate fixture building slot: " + slot);
-                created.Add(new Created { Slot = slot, Global = b->r_GlobalId, Type = b->r_BuildingType });
-                primary |= b->r_BuildingType == item.Type;
-                run.Ev.Json("type", "s3-prefab", "mapper", item.Mapper.ToString(), "callReturn", result, "slot", slot, "global", b->r_GlobalId, "owner", b->r_PlayerIdOwner, "building", b->r_BuildingType.ToString(), "x", item.X, "y", item.Y);
+                if (b->r_OccupyTileGridSize == 0 || b->r_OccupyTileGridSize > 11)
+                    throw new InvalidOperationException("Spawned building footprint exceeds its bounded native reservation: " + slot);
+                var actual = new S3Footprint(b->r_TilePositionXBegin, b->r_TilePositionYBegin, (int)b->r_OccupyTileGridSize);
+                if (!area.Contains(actual.X, actual.Y, actual.Scale))
+                    throw new InvalidOperationException("Spawned footprint spills outside its reserved envelope: " + slot);
+                foreach (var old in created)
+                    if (old.Slot == slot || old.Global == b->r_GlobalId || old.Footprint.Overlaps(actual))
+                        throw new InvalidOperationException("Duplicate or overlapping native fixture identity: " + slot);
+                var tiles = GameTileManagerAPI.Instance;
+                for (int y = actual.Y; y < actual.Y + actual.Scale; y++)
+                    for (int x = actual.X; x < actual.X + actual.Scale; x++)
+                        if (!tiles.IsTileInsideMapBounds(x, y) || !tiles.IsValidTileId(tiles.GetTileId(x, y)))
+                            throw new InvalidOperationException("Spawned footprint includes an invalid native tile: " + slot + "@" + x + "," + y);
+                bool isPrimary = b->r_BuildingType == item.Type;
+                if (isPrimary && (actual.X != area.X || actual.Y != area.Y || actual.Scale != area.Scale || primary))
+                    throw new InvalidOperationException("Requested primary native footprint differs or is duplicated: " + item.Mapper);
+                created.Add(new Created { Slot = slot, Global = b->r_GlobalId, Type = b->r_BuildingType, Footprint = actual });
+                primary |= isPrimary;
+                run.Ev.Json("type", "s3-prefab", "mapper", item.Mapper.ToString(), "opaqueReturn", result, "slot", slot, "global", b->r_GlobalId,
+                    "owner", b->r_PlayerIdOwner, "building", b->r_BuildingType.ToString(), "x", actual.X, "y", actual.Y, "scale", actual.Scale, "primary", isPrimary);
             }
-            if (!primary) throw new InvalidOperationException("Native placement did not create the requested primary building: " + item.Mapper);
+            if (!primary) throw new InvalidOperationException("Native capture has no identity-validated requested primary building: " + item.Mapper);
         }
 
         private bool FixtureReady(out string detail)
@@ -145,7 +225,8 @@ namespace ByzantineSelfTest
             { detail = "native player resources unavailable"; return false; }
             foreach (var record in created)
             {
-                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(record.Slot, out GameBuilding* b) || b == null || b->r_GlobalId != record.Global || b->r_BuildingType != record.Type || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive)
+                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(record.Slot, out GameBuilding* b) || b == null || b->r_GlobalId != record.Global || b->r_BuildingType != record.Type || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive ||
+                    b->r_TilePositionXBegin != record.Footprint.X || b->r_TilePositionYBegin != record.Footprint.Y || b->r_OccupyTileGridSize != record.Footprint.Scale)
                 { detail = "building not alive with its captured identity: " + record.Slot; return false; }
                 keep |= player->r_KeepId == record.Slot;
                 armory |= b->r_BuildingType == eStructs.STRUCT_ARMOURY;
@@ -174,7 +255,8 @@ namespace ByzantineSelfTest
             bool valid = false; int workerSlot = 0, state = -1; uint workerGlobal = 0, iron = 0, heavy = 0;
             foreach (var record in created)
             {
-                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(record.Slot, out GameBuilding* b) || b == null || b->r_GlobalId != record.Global || b->r_BuildingType != record.Type || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive)
+                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(record.Slot, out GameBuilding* b) || b == null || b->r_GlobalId != record.Global || b->r_BuildingType != record.Type || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive ||
+                    b->r_TilePositionXBegin != record.Footprint.X || b->r_TilePositionYBegin != record.Footprint.Y || b->r_OccupyTileGridSize != record.Footprint.Scale)
                     throw new InvalidOperationException("Building re-acquisition failed its captured identity: " + record.Slot);
                 if (b->r_BuildingType != eStructs.STRUCT_ARMOURERS_WORKSHOP) continue;
                 workerSlot = b->r_WorkerId_1; iron = b->r_IronIngotsAmount; heavy = b->r_ArmouryMetalArmorAmount;
@@ -198,6 +280,13 @@ namespace ByzantineSelfTest
             return stable;
         }
 
-        public void Dispose() { spawn?.Dispose(); spawn = null; placing = false; }
+        public void Dispose()
+        {
+            placing = false;
+            IDisposable oldSpawn = spawn, oldBuild = build;
+            spawn = build = null;
+            try { oldSpawn?.Dispose(); }
+            finally { oldBuild?.Dispose(); }
+        }
     }
 }

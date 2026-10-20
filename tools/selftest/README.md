@@ -536,3 +536,25 @@ pwsh -NoProfile -File tools/selftest/test_collect_memory.ps1 -Collector tools/se
 
 The optional `-BaselineCollector` runs pinned historical controls; without it those controls
 are explicitly skipped. These checks do not execute the full polling loop or launch a game.
+### Centered S3 fixture correction, 2026-10-20
+
+S3 plans its six native economic prefabs around the actual grid center
+(400,400). It resolves native scales, reserves two tiles around each footprint,
+and checks bounds, occupancy, walkability, flatness and non-overlap for the whole
+layout before the first placement. It rechecks the next reservation after each
+native placement. Native placement validation remains enabled.
+
+Per-call event counters distinguish high-level Pre/Post from core spawn events
+and rejected observations. The high-level return is opaque; success requires
+identity and footprint checks on actual captured buildings. Both subscriptions
+are removed independently. Existing employment timing, stock setup and worker
+identity requirements are unchanged.
+
+The actual prior run supplies the failed baseline. Linked planner checks cover
+the coordinate/footprint regression using a controlled tile predicate, without
+emulating the native tile manager. Private qualification passed 588 checks
+(37 new planner checks), full builds with zero warnings/errors, 172 bindings,
+and current/staged ABI checks. Evidence: `061a48d7` under
+`_work/startup-resume-20261020-1/s3-centered-fixture-qualification-1/`.
+Native setup/employment and full Medium production/delivery/save acceptance
+remain pending; these offline results do not establish them.
