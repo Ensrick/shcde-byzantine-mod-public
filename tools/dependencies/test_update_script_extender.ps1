@@ -54,7 +54,7 @@ $badOutput=Join-Path $fixture 'receipt-is-a-directory'
 New-Item -ItemType Directory -Path $badOutput | Out-Null
 $failed=$false
 try{& $updater @common -GamePath $game -BackupPath $backup -OutputPath $badOutput}
-catch{if($_.Exception.Message -notlike 'Dependency update stopped/owned files restored:*'){throw};$failed=$true}
+catch{if($_.Exception.Message -notlike 'Dependency update stopped/complete old cohort restored:*'){throw};$failed=$true}
 if(-not $failed){throw 'Injected receipt-write failure did not reject.'}
 if((Get-FileHash -LiteralPath (Join-Path $backup 'failed-new/BepInEx/plugins/000shcdese/SHCDESE.dll')).Hash -ne $ExpectedInstalledSha256){throw 'Failure never reached bundle mutation; rollback was not exercised.'}
 if((Get-FileHash -LiteralPath (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll')).Hash -ne $baselineHash){throw 'Rollback failed to restore core.'}

@@ -113,11 +113,27 @@ def inventory(game, skip):
     return out
 
 
+def validate_expected_targets(path, game, items, new_files):
+    with Path(path).open('rb') as stream:
+        raw = stream.read(16777217)
+    if len(raw) > 16777216:
+        raise SystemExit('REFUSED: expected targets exceed 16 MiB')
+    expected = json.loads(raw)
+    if Path(expected['Game']).resolve() != game:
+        raise SystemExit('REFUSED: expected target game differs')
+    admitted = [(str(Path(r['Target']).resolve()).casefold(), r['Before'] or '', r['Candidate']) for r in expected['Rows']]
+    actual = [(str(i['target'].resolve()).casefold(), i['receipt']['input']['sha256'].upper(), i['receipt']['output']['sha256'].upper()) for i in items]
+    actual += [(str(f['target'].resolve()).casefold(), (f['row'].get('replaces') or '').upper(), f['row']['sha256'].upper()) for f in new_files]
+    if len({r[0] for r in admitted}) != len(admitted) or sorted(actual) != sorted(admitted):
+        raise SystemExit('REFUSED: dependent target domain changed after outer snapshot')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', required=True)
     ap.add_argument('--bundle', required=True)
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--expected-targets', help='Outer updater exact pre-snapshotted target domain')
     # Tests (tools/abi/test_compat_gate.ps1) redirect receipts away from the repository.
     ap.add_argument('--receipt-dir', default=os.environ.get('ABI_RECEIPT_DIR'))
     a = ap.parse_args()
@@ -173,6 +189,9 @@ def main():
     if not items and not new_files:
         raise SystemExit('REFUSED: no *.receipt.json or new-files.json in ' + str(bundle))
 
+    if a.expected_targets:
+        validate_expected_targets(a.expected_targets, game, items, new_files)
+
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
     backup = game / 'BepInEx' / 'plugins_archive' / ('abi-migration-' + stamp)
     plan = [{'target': i['target'].relative_to(game).as_posix(), 'from': i['receipt']['input']['sha256'],
@@ -187,13 +206,24 @@ def main():
     token = install_lock.acquire(str(game), 'install_abi_migration ' + stamp, 'install ' + ', '.join(p['target'] for p in plan))
     if token is None:
         raise SystemExit('REFUSED: another session holds the game install lock (see above). Nothing was changed.')
+    primary = None
     try:
-        install(a, game, items, new_files, plan, stamp, backup, commit, abicheck)
+        install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, token)
+    except BaseException as error:
+        primary = error
+        raise
     finally:
-        install_lock.release(str(game), token)
+        try:
+            if not install_lock.release(str(game), token):
+                raise RuntimeError('install-lock release refused')
+        except Exception as cleanup:
+            if primary is not None:
+                print('Install-lock release also failed: ' + str(cleanup), file=sys.stderr)
+            else:
+                raise SystemExit('Install committed but lock release failed: ' + str(cleanup))
 
 
-def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
+def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, token=None):
     plugins = game / 'BepInEx' / 'plugins'
     skip = {i['target'].relative_to(game).as_posix() for i in items} | {f['target'].relative_to(game).as_posix() for f in new_files}
     backup.mkdir(parents=True, exist_ok=False)
@@ -211,9 +241,16 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
     for i in items:
         if sha(i['target']) != i['receipt']['input']['sha256'].upper():
             raise SystemExit('REFUSED: migrated target changed before write: ' + str(i['target']))
-    done, added = [], []
+    def require_owned_lock():
+        if token is not None:
+            held = install_lock.read_lock(install_lock.paths(str(game))[0])
+            if held is None or held.get('token') != token.removeprefix('nested:'):
+                raise RuntimeError('install-lock ownership changed; preserve current files and backup')
+    require_owned_lock()
+    done, added, owned_temps = [], [], []
     try:
         for f in new_files:
+            require_owned_lock()
             f['target'].parent.mkdir(parents=True, exist_ok=True)
             if f['target'].exists():   # an upgrade named by "replaces": keep the old file in the backup
                 old = backup / f['target'].relative_to(game)
@@ -223,12 +260,21 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
                     raise RuntimeError('upgrade backup hash mismatch: ' + f['row']['target'])
                 f['replaced'] = True
             tmp = f['target'].with_name(f['target'].name + '.abi-new')
-            shutil.copy2(f['source'], tmp)
+            with tmp.open('xb') as output:
+                owned_temps.append(tmp)
+                with f['source'].open('rb') as source:
+                    shutil.copyfileobj(source, output)
+                output.flush()
+                os.fsync(output.fileno())
+            shutil.copystat(f['source'], tmp)
+            if sha(tmp) != f['row']['sha256'].upper():
+                raise RuntimeError('candidate temporary copy differs')
+            added.append(f)  # Track before a replace that may complete then raise.
             os.replace(tmp, f['target'])
-            added.append(f)
             if sha(f['target']) != f['row']['sha256'].upper():
                 raise RuntimeError('installed hash mismatch for new file ' + f['row']['target'])
         for i in items:
+            require_owned_lock()
             rel = i['target'].relative_to(game)
             dest = backup / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -236,9 +282,17 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
             if sha(dest) != i['receipt']['input']['sha256'].upper():
                 raise RuntimeError('backup copy mismatch for ' + str(rel))
             tmp = i['target'].with_name(i['target'].name + '.abi-new')
-            shutil.copy2(i['migrated'], tmp)
+            with tmp.open('xb') as output:
+                owned_temps.append(tmp)
+                with i['migrated'].open('rb') as source:
+                    shutil.copyfileobj(source, output)
+                output.flush()
+                os.fsync(output.fileno())
+            shutil.copystat(i['migrated'], tmp)
+            if sha(tmp) != i['receipt']['output']['sha256'].upper():
+                raise RuntimeError('migration temporary copy differs')
+            done.append(i)  # Track before a replace that may complete then raise.
             os.replace(tmp, i['target'])
-            done.append(i)
             if sha(i['target']) != i['receipt']['output']['sha256'].upper():
                 raise RuntimeError('installed hash mismatch for ' + str(rel))
         after = inventory(game, skip)
@@ -248,56 +302,97 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
         newly_broken = broken_set(abicheck, game, backup / 'abicheck-after.json') - broken_before
         if newly_broken:
             raise RuntimeError('this install makes AbiCheck report newly BROKEN assemblies: ' + ', '.join(sorted(newly_broken)))
+        full = run(['dotnet', str(abicheck), '--game', str(game), '--native', '--quiet'])
+        if full.returncode != 0:
+            raise RuntimeError('final whole-install native ABI failed: ' + full.stdout[-2000:])
+        receipt = {
+            'schema': 'byzantine_abi_migration_install/1',
+            'installedAt': datetime.datetime.now().astimezone().isoformat(),
+            'toolsCommit': commit,
+            'game': str(game),
+            'seVersion': items[0]['receipt']['targetSe']['version'] if items else None,
+            'seSha256': items[0]['receipt']['targetSe']['sha256'] if items else sha(plugins / '000shcdese' / 'SHCDESE.dll'),
+            'backup': backup.relative_to(game).as_posix(),
+            'items': [{'target': i['target'].relative_to(game).as_posix(), 'pluginGuid': i['receipt']['pluginGuid'],
+                       'version': i['receipt']['pluginVersion'], 'inputSha256': i['receipt']['input']['sha256'],
+                       'installedSha256': i['receipt']['output']['sha256'], 'ruleCounts': i['receipt']['ruleCounts'],
+                       'retargetedTypes': i['receipt'].get('retargetedTypes', []), 'addedDependency': i['receipt'].get('addedDependency'),
+                       'verifier': i['verifier'], 'abicheck': i['abicheck']} for i in items],
+            'newFiles': [{'target': f['target'].relative_to(game).as_posix(), 'sha256': f['row']['sha256'].upper(),
+                          'inputSha256': f['row'].get('replaces'),
+                          'sourceCommit': f['row'].get('sourceCommit'), 'version': f['row'].get('version'),
+                          'abicheck': f.get('abicheck')} for f in new_files],
+            'otherFilesPreserved': len(before),
+            'abicheckAfterExit': full.returncode,
+            'abicheckAfter': full.stdout.strip().splitlines()[-1] if full.stdout.strip() else '',
+            'gameStarted': False,
+            'liveAcceptance': 'pending: agent must verify actual silent graphics/batch launch before author visual/feel review; no launch by this installer',
+        }
+        out = (Path(a.receipt_dir) if a.receipt_dir else REPO / 'runtime' / 'abi' / 'receipts') / (stamp + '.json')
+        out.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(receipt, indent=2) + '\n'
+        out.write_text(text, encoding='utf-8')
+        (backup / 'receipt.json').write_text(text, encoding='utf-8')
+        for i in items:
+            shutil.copy2(i['receiptFile'], backup / i['receiptFile'].name)
+        install_lock.journal(str(game), {'session': 'install_abi_migration ' + stamp, 'action': 'change',
+                                         'summary': 'installed ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan),
+                                         'receipt': str(out), 'abicheck': receipt['abicheckAfter']})
+        print('INSTALLED ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan))
+        print('AbiCheck over the whole plugin set: ' + receipt['abicheckAfter'])
+        shown = out.relative_to(REPO).as_posix() if out.is_relative_to(REPO) else str(out)
+        print('Receipt: ' + shown)
+        print('Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt ' + shown)
     except Exception as e:
-        for i in reversed(done):
-            shutil.copy2(backup / i['target'].relative_to(game), i['target'])
-        for f in reversed(added):
-            dest = backup / 'failed-new-files' / f['target'].relative_to(game)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(f['target']), str(dest))
-            if f.get('replaced'):
-                shutil.copy2(backup / f['target'].relative_to(game), f['target'])
+        try:
+            require_owned_lock()
+            try:
+                game_closed()
+            except BaseException as blocked:
+                raise SystemExit('FAILED; recovery blocked: ' + str(blocked) + '; original: ' + str(e))
+            for i in done:
+                if i['target'].exists() and (not i['target'].is_file() or sha(i['target']) not in (i['receipt']['output']['sha256'].upper(), i['receipt']['input']['sha256'].upper())):
+                    raise SystemExit('FAILED; foreign migrated target preserved; recovery required: ' + str(e))
+            for f in added:
+                if f['target'].exists() and (not f['target'].is_file() or sha(f['target']) not in (f['row']['sha256'].upper(), (f['row'].get('replaces') or '').upper())):
+                    raise SystemExit('FAILED; foreign added target preserved; recovery required: ' + str(e))
+            for i in done:
+                if sha(backup / i['target'].relative_to(game)) != i['receipt']['input']['sha256'].upper():
+                    raise SystemExit('FAILED; migration backup changed; original: ' + str(e))
+            for f in added:
+                if f.get('replaced') and sha(backup / f['target'].relative_to(game)) != f['row']['replaces'].upper():
+                    raise SystemExit('FAILED; upgrade backup changed; original: ' + str(e))
+            for temp in owned_temps:
+                if temp.exists():
+                    kept = backup / 'failed-temporaries' / temp.relative_to(game)
+                    kept.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(temp), str(kept))
+            for i in reversed(done):
+                if i['target'].is_file() and sha(i['target']) == i['receipt']['input']['sha256'].upper():
+                    continue
+                shutil.copy2(backup / i['target'].relative_to(game), i['target'])
+            for f in reversed(added):
+                if f['target'].is_file() and sha(f['target']) == (f['row'].get('replaces') or '').upper():
+                    continue
+                dest = backup / 'failed-new-files' / f['target'].relative_to(game)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if f['target'].exists():
+                    shutil.move(str(f['target']), str(dest))
+                if f.get('replaced'):
+                    shutil.copy2(backup / f['target'].relative_to(game), f['target'])
+            for i in done:
+                if sha(i['target']) != i['receipt']['input']['sha256'].upper():
+                    raise SystemExit('FAILED; restored migration differs; original: ' + str(e))
+            for f in added:
+                original = f['row'].get('replaces')
+                if original:
+                    if not f['target'].is_file() or sha(f['target']) != original.upper():
+                        raise SystemExit('FAILED; restored upgrade differs; original: ' + str(e))
+                elif f['target'].exists():
+                    raise SystemExit('FAILED; new target remained; original: ' + str(e))
+        except BaseException as recovery:
+            raise SystemExit('FAILED original: ' + str(e) + '; recovery incomplete: ' + str(recovery))
         raise SystemExit(f'FAILED and restored {len(done)} replaced file(s), moved {len(added)} new file(s) aside: {e}')
-
-    full = run(['dotnet', str(abicheck), '--game', str(game), '--native', '--quiet'])
-    receipt = {
-        'schema': 'byzantine_abi_migration_install/1',
-        'installedAt': datetime.datetime.now().astimezone().isoformat(),
-        'toolsCommit': commit,
-        'game': str(game),
-        'seVersion': items[0]['receipt']['targetSe']['version'] if items else None,
-        'seSha256': items[0]['receipt']['targetSe']['sha256'] if items else sha(plugins / '000shcdese' / 'SHCDESE.dll'),
-        'backup': backup.relative_to(game).as_posix(),
-        'items': [{'target': i['target'].relative_to(game).as_posix(), 'pluginGuid': i['receipt']['pluginGuid'],
-                   'version': i['receipt']['pluginVersion'], 'inputSha256': i['receipt']['input']['sha256'],
-                   'installedSha256': i['receipt']['output']['sha256'], 'ruleCounts': i['receipt']['ruleCounts'],
-                   'retargetedTypes': i['receipt'].get('retargetedTypes', []), 'addedDependency': i['receipt'].get('addedDependency'),
-                   'verifier': i['verifier'], 'abicheck': i['abicheck']} for i in items],
-        'newFiles': [{'target': f['target'].relative_to(game).as_posix(), 'sha256': f['row']['sha256'].upper(),
-                      'inputSha256': f['row'].get('replaces'),
-                      'sourceCommit': f['row'].get('sourceCommit'), 'version': f['row'].get('version'),
-                      'abicheck': f.get('abicheck')} for f in new_files],
-        'otherFilesPreserved': len(before),
-        'abicheckAfterExit': full.returncode,
-        'abicheckAfter': full.stdout.strip().splitlines()[-1] if full.stdout.strip() else '',
-        'gameStarted': False,
-        'liveAcceptance': 'pending: the author launches the game; nothing here is in-game verification',
-    }
-    out = (Path(a.receipt_dir) if a.receipt_dir else REPO / 'runtime' / 'abi' / 'receipts') / (stamp + '.json')
-    out.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(receipt, indent=2) + '\n'
-    out.write_text(text, encoding='utf-8')
-    (backup / 'receipt.json').write_text(text, encoding='utf-8')
-    for i in items:
-        shutil.copy2(i['receiptFile'], backup / i['receiptFile'].name)
-    install_lock.journal(str(game), {'session': 'install_abi_migration ' + stamp, 'action': 'change',
-                                     'summary': 'installed ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan),
-                                     'receipt': str(out), 'abicheck': receipt['abicheckAfter']})
-    print('INSTALLED ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan))
-    print('AbiCheck over the whole plugin set: ' + receipt['abicheckAfter'])
-    shown = out.relative_to(REPO).as_posix() if out.is_relative_to(REPO) else str(out)
-    print('Receipt: ' + shown)
-    print('Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt ' + shown)
 
 
 if __name__ == '__main__':

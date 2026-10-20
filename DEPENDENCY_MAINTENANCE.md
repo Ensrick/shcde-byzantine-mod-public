@@ -138,3 +138,17 @@ of the other inventory entries is mandatory procedure; automated official-releas
 checks and rollout into every companion installer remain open work. Do not
 report those dependencies as current merely because SE is current. Record the
 actual review state for each candidate's required stack.
+### Coordinated rollback regression
+
+The updater snapshots supported dependent targets before replacing the official
+bundle. Late publication or child failure restores the complete old set before
+whole-install ABI validation; unexpected foreign changes or lost ownership stop
+recovery with an explicit error and retained backups.
+
+`tools/dependencies/test_se_dependent_transaction.ps1` exercises actual updater
+control flow against an exported baseline and candidate with genuine PE inputs.
+`tools/abi/test_install_transaction_failures.py` exercises the corresponding child
+installer failures. Both require fresh isolated fixture roots. Their external
+API/process/native-ABI boundaries are controlled and are documented in their
+results; focused PASS does not replace fresh official authority, real ABI/SDK or
+the mandatory installed-candidate launch. See [DEP-TXN-01](docs/issues/dependency-transaction-20261020/REPORT.md).

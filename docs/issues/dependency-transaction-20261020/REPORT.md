@@ -1,20 +1,20 @@
 <!-- byzantine-defect: DEP-TXN-01 -->
 # Coordinated dependency update can leave mixed versions after failure
 
-State: **open; source defect established; correction and regression pending**.
+State: **open; source corrected and focused regressions pass; rollout pending**.
 Found during the October20 startup/performance investigation, before installing
 the prepared SE2.14.3/dependent bundle. No live update was attempted. This defect
 does not establish a cause for the author's original launch stall.
 
 ## Observed source paths
 
-The current [updater](../../../tools/dependencies/update_script_extender.ps1)
+The baseline [updater](../../../tools/dependencies/update_script_extender.ps1)
 installs the dependent bundle, then writes/copies the SE receipt and records its
 journal entry. A later terminating error enters a catch that restores the SE,
 preloader and root files but never restores dependent DLL or metadata targets.
 The result can combine the old extender with new dependents.
 
-The [child installer](../../../tools/abi/install_abi_migration.py) also places
+The baseline [child installer](../../../tools/abi/install_abi_migration.py) also places
 its final whole-native ABI call, receipt publication and journal write after
 its file-restoration try/catch. That ABI return code is not enforced there.
 A child failure after writes can therefore leave changed files without printing
@@ -58,3 +58,32 @@ are verified.
 Local evidence and private correction are under
 _work/startup-resume-20261020-1/updater-transaction-audit-1.
 
+## Corrected source and actual focused results (October20)
+
+The maintained updater now snapshots the supported dependent target domain under
+the install lock, freezes the consumed bundle, and admits exactly that domain in
+the child. Ordinary late failures restore the complete old cohort before native
+ABI validation. Recovery preserves unexpected foreign bytes and refuses lost
+lock ownership. Receipts, final Units identity, caller environment, owned transfer
+files and cleanup failures are checked explicitly.
+
+Actual isolated execution passed16 updater cases (one old-source failure
+reproduction plus15 candidate cases) and14 child cases (six old-source failures,
+six candidate recoveries and two target-domain controls). Raw exits were0;
+26 input bookends stayed identical; the owned Job closed with no remaining
+processes and all typed handle closes succeeded. The earlier HTTP-mock and
+foreign-temp-oracle fixture failures are preserved and their narrow corrections
+were independently reviewed. The legacy package test only updates its expected
+rollback message; that real-package integration was not executed here.
+
+These tests execute the actual updater/installer control flow and isolated file,
+ZIP, hash and receipt operations. External API, process, child, lock, gate and
+native ABI boundaries are explicitly controlled where documented by each test.
+They do not prove official authority, real native ABI or runtime activation.
+The existing nine-case art rollback suite is a separate post-admission check.
+
+Closed local evidence: _work/startup-resume-20261020-1/updater-transaction-audit-1/
+closed-readback-1/CLOSED_READBACK.json, SHA256 c3cabd9173efa0bce294af21dbfede5c9d75b2cb3abf6203300e41e96fd223f1.
+The source correction is committed for controlled rollout; no live update or
+game launch occurred in this phase. Exact-version authorization, fresh locked
+compatibility checks and agent launch remain pending. This is not a stall fix.
