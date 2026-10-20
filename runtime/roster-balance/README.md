@@ -1,5 +1,35 @@
 # Revised Byzantine combat profiles
 
+## v0.1.6 source correction: PROPOSED (2026-10-20)
+
+The measured current installation still runs both Vanguard shield variants at
+**1.500x Crossbowman pace**. This source candidate targets the author's
+Crossbowman pace and default walk through the Skirmisher's native update; it
+has not been installed or measured in native travel. P-12 remains open.
+
+`VanguardMovementRuntime` owns one typed Skirmisher entry detour under the
+existing Roster lifetime and engine lock. `VanguardMovementController` scopes
+the walk byte to one guarded native call, restores its owned byte afterward,
+and keeps the native-derived ordinary speed bonus. Identity, alive/carrier,
+path, ordinary-bonus and live Crossbowman threshold checks exclude stock units,
+special movement and faster edited profiles. Shared profiles/save formats and
+the separate Hoplite movement owner are unchanged. Failed detach keeps the
+callback owner and original delegate rooted; startup cleanup attempts all owners.
+
+Offline qualification of the reviewed v0.1.5 private bytes passed **320 actual
+controller assertions**, with 0 B allocated across 10,000 warmed .NET wrapper
+calls (4,120 B positive control). That check uses the actual SDK record layout
+and controlled SDK access/native continuation; it does not simulate movement.
+Its build retained two MSB3277 transitive framework conflicts. The ordinary full
+net481 Roster compile passed with zero warnings/errors. The v0.1.6 successor
+changes only the three version declarations from that qualified code.
+
+A committed-source release rebuild, real hook installation/removal/coexistence,
+both-shield same-route travel, faster-edit/stock controls and silent launch of
+the exact installed candidate remain required before author testing. Private
+qualification outputs and the existing held v0.1.5 package are not a release.
+See [P-12](../../docs/issues/unit-speed-20261012/REPORT.md) for the current evidence.
+
 Implements the author's approved 2026-10-02 HP baseline and damage-taken/given
 matrices from [the balance proposal](../BYZANTINE_BALANCE_PROPOSAL_2026-10-02.md).
 The current [installation receipt](installed.json) records **v0.1.4** on
@@ -14,7 +44,8 @@ reduction. The previous 30% melee factor and Maceman-hit override of 20 are
 replaced; the live Maceman defender row supplies incoming melee, with the
 author's 45-damage Maceman exception (40% below its normal 75-damage hit).
 The installer receipt records deployment; in-game duels and travel remain to be
-validated by the author. No game launch is part of this workflow.
+validated by the author. Before a runtime handoff, agents must verify a silent
+launch of the exact installed candidate under CONVENTIONS.md section 10.
 
 v0.1.2 was installed on 2026-10-04 with `-RosterOnly`. v0.1.3 builds with zero
 warnings/errors and passes 3,154 roster checks plus the Hoplite runtime checks.

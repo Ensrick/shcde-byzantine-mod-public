@@ -296,3 +296,36 @@ released. Root closed receipt `71115170` and independent readout `7f46fbc7` are
 under `_work/startup-resume-20261020-1/s2-current-speed-validation-2/` (the latter
 in `run-20261020-170759/`). This is the current baseline, not a staged performance
 cohort result. P-12/PERF-02 and interactive author acceptance remain open.
+## Vanguard native-walk source correction: PROPOSED, 2026-10-20
+
+The actual S2 failure above remains the baseline: both shields ran 1.500x
+Crossbowman pace with delay2/delay2/bonus1/walk0. The reviewed Roster v0.1.6
+source candidate adds a narrowly owned Skirmisher update entry detour. During
+an eligible Vanguard's synchronous native call it sets only the guarded walk
+byte, then restores that byte if the same live identity still owns it; native
+ordinary bonus output is retained. The existing engine lock, identity/path,
+ordinary-bonus and live reference checks preserve stock units and faster edited
+profiles. No shared speed table/profile/save-format or Units change is included.
+Native entry/body/vtable/layout guards preserve the six SE interior hook sites.
+
+The actual production controller and SDK record type passed 320 controlled-boundary
+assertions. Warmed .NET wrapper allocation was 0 B for 10,000 calls, with a
+4,120 B positive control. The check build preserved two MSB3277 transitive
+.NET9/shipped-SDK framework conflicts and zero errors; ordinary full net481
+Roster compilation had zero warnings/errors. Both bounded jobs exited normally,
+queried zero owned processes and closed their process/Job handles; selected
+source/reference pins and persistent user/machine environment values/types
+remained unchanged. No native installer or game was executed in qualification.
+
+The compiled private P3 code retains v0.1.5. Its v0.1.6 admission successor changes
+only the plugin/csproj/info.json version declarations; method bodies remain
+identical. Frozen qualification is
+`_work/startup-resume-20261020-1/p12-vanguard-native-walk-private-3/OFFLINE_QUALIFICATION_CLOSED_READBACK.json`,
+SHA-256 `a2386805be83e94fec497eb34481fae2271ae6f36e39f9b28c110334c080f15d`.
+Existing held v0.1.5 Roster/Hoplite packages and the installed cohort are unchanged.
+
+This is a **PROPOSED source checkpoint**, not runtime promotion or a measured
+pace correction. Committed-source release provenance, actual hook lifetime and
+coexistence, same-route travel on both shields at 1.000x Crossbowman within10%,
+faster-edit/stock controls and a silent launch of the exact installed candidate
+remain pending. P-12, PERF-02 and interactive author acceptance stay open.

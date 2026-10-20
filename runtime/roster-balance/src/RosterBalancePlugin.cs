@@ -14,7 +14,7 @@ using System.Security.Cryptography;
 
 namespace ByzantineStats
 {
-    [BepInPlugin("ByzantineRosterBalance", "Byzantine roster balance", "0.1.5")]
+    [BepInPlugin("ByzantineRosterBalance", "Byzantine roster balance", "0.1.6")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantinePreview")]
     [BepInDependency("ByzantineUnits")]
@@ -40,7 +40,7 @@ namespace ByzantineStats
             melee = Config.Bind("Profile", "Melee", true, "One combined outgoing/incoming matrix calculation for exact attackers and defenders.");
             defence = Config.Bind("Profile", "ArrowBoltResistance", true, "Approved exact defender arrow/bolt values; stock carriers unchanged.");
             shooting = Config.Bind("Profile", "RangedAttack", true, "75% bow-damage fallback for Sentinel/Rider, specific Sentinel counters, 120% Vanguard javelins. Native cadence/ammunition retained.");
-            CrusaderLibrary.Instance.LibraryLoaded += _ => StartBalance();
+            CrusaderLibrary.Instance.LibraryLoaded += context => StartBalance(context.ModuleHandle, context.Memory);
         }
         private static Type PluginType(string guid)
         {
@@ -59,7 +59,7 @@ namespace ByzantineStats
                     is ConfigEntry<bool> legacyEnabled && legacyEnabled.Value)
                 throw new InvalidOperationException("Legacy Vanguard combat is configured to start; disable it first.");
         }
-        private static void StartBalance()
+        private static void StartBalance(IntPtr module, ReadOnlySpan<byte> image)
         {
             if (started || !balanceEnabled.Value) return;
             started = true;
@@ -91,14 +91,27 @@ namespace ByzantineStats
                         requireVanguardAmmoReceipt: false);
                     arrows.Install(); runtimes.Add(arrows);
                 }
+                if (health.Value && movement.Value)
+                {
+                    var vanguardMovement = new VanguardMovementRuntime(retainedLog, Resolve,
+                        () => identity != null && identity.Ready);
+                    runtimes.Add(vanguardMovement); // retain before any native installation
+                    vanguardMovement.Install(module, image, native);
+                }
                 GameTimeManagerAPI.Instance.OnTick += Diagnostics;
                 retainedLog.LogInfo("Byzantine roster combat installed: approved HP and combined matrices for eight exact unit identities / ten kits. " +
                     "Sentinel/Rider use the approved lower-damage bow fallback. Recruitment, ammunition/depot, armour economy and final fire attack remain separate routes.");
             }
             catch (Exception ex)
             {
-                DisposeRuntimes();
-                retainedLog.LogError("Byzantine roster balance inactive; native carrier defaults retained: " + ex);
+                try { DisposeRuntimes(); }
+                catch (Exception cleanup)
+                {
+                    retainedLog.LogError("Byzantine roster startup failed; rollback incomplete. Failed runtime owners retained=" +
+                        runtimes.Count + ". Startup error: " + ex + " Cleanup error: " + cleanup);
+                    return;
+                }
+                retainedLog.LogError("Byzantine roster balance inactive; owned runtimes released; native carrier tables were not changed: " + ex);
             }
         }
         private static void AddStats(string saveKey, Func<string, bool> accepts, bool speed)
@@ -130,9 +143,19 @@ namespace ByzantineStats
         }
         private static void DisposeRuntimes()
         {
-            GameTimeManagerAPI.Instance.OnTick -= Diagnostics;
-            for (int i = runtimes.Count - 1; i >= 0; i--) runtimes[i].Dispose();
-            runtimes.Clear(); combat = null; arrows = null; identity = null;
+            var failures = new List<Exception>();
+            try { GameTimeManagerAPI.Instance.OnTick -= Diagnostics; }
+            catch (Exception ex) { failures.Add(ex); }
+            for (int i = runtimes.Count - 1; i >= 0; i--)
+            {
+                try { runtimes[i].Dispose(); runtimes.RemoveAt(i); }
+                catch (Exception ex) { failures.Add(ex); }
+            }
+            // Failed owners remain strongly rooted; release every other owner
+            // even when one native detach fails. Keep identity until all release.
+            if (runtimes.Count == 0) { combat = null; arrows = null; identity = null; }
+            if (failures.Count != 0)
+                throw new AggregateException("Roster cleanup incomplete; failed owners retained.", failures);
         }
     }
 }
