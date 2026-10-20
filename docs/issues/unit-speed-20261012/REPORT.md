@@ -252,3 +252,47 @@ harness, owned runner or game remains, and the install lock is free. No restore
 was needed because nothing was installed. Closed `fd880a04` and raw refusal
 are under `_work/startup-resume-20261020-1/s2-current-speed-validation-1/`.
 Current same-session travel and all author acceptance remain pending; P-12 stays open.
+
+## Actual current-cohort S2 run, 2026-10-20
+
+The fresh maintained run launched the actual installed SE 2.14.2 cohort with
+committed harness c58965dd and completed all eight travel legs for 24 units.
+All 11 tagged units arrived; all 11 expected coverage keys were measured. Raw
+overall remains **FAIL: 67 PASS, 3 FAIL, 15 SKIP, including 13 required SKIPs**.
+
+| Target comparison | Actual maintained verdict |
+| --- | --- |
+| Vanguard, both shields / Crossbowman | FAIL: 1.500x on eight clean same-route legs |
+| Varangian, all three kits / Crossbowman | PASS: 1.000x |
+| Cataphract / Knight | PASS: 1.000x |
+| Border Rider / Horse Archer | PASS: 1.000x |
+| Sentinel, Fire Siphoner, Icon Bearer / Crossbowman; Hoplite / Spearman | SKIP: no clean same-route target pair |
+
+The other FAIL is Animals explicitly refusing the unreviewed SE binary. Five
+carrier-arrival comparisons also lack same-route references. Sentinel/Icon
+retain four required within-update writer/speed checks that OnTick sampling
+cannot establish. Their recorded absolute rates do not turn target SKIPs into
+passes. Gait observations remain capped hook assignments, not proof of rendered
+pixels or comprehensive movement acceptance.
+
+Both Vanguards retained moving fields delay2/delay2/bonus1/walk0 and took
+16 native ticks per axis tile versus Crossbowman's 24. The installed Roster
+754c3a81 baseline decompile confirms ApplySpeed changes the two delay fields
+while retaining the Skirmisher bonus. The held identity/ABI rebaseline preserves
+that policy; the coordinated thirteen-file bundle has no Roster replacement.
+A pace correction and an actual repeat remain necessary.
+
+Batch menu readiness was 25.5 seconds after harness arming; this is not a direct
+launch-to-menu measurement. Peak Job commitment was 9.6524 GiB and peak game
+working set 4.6543 GiB. In-process private/working-set counters returned
+unavailable zero values. Two startup AV report/dump pairs and the rollover
+NullReferenceException were preserved. The same process subsequently completed
+S2 and exited naturally with code 0; no terminal-crash or causal-plugin
+attribution follows from those dumps.
+
+All six restore steps and 29 actions passed, with 5,012 hashes and 5,111 listings
+verified; all thirty selected source/input pins stayed exact and the lock was
+released. Root closed receipt `71115170` and independent readout `7f46fbc7` are
+under `_work/startup-resume-20261020-1/s2-current-speed-validation-2/` (the latter
+in `run-20261020-170759/`). This is the current baseline, not a staged performance
+cohort result. P-12/PERF-02 and interactive author acceptance remain open.

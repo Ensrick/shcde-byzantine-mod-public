@@ -254,7 +254,7 @@ verified engine lock; startup and disposal wait on that lock and reject
 same-thread disposal during an active owned worker. Those are reviewed source
 contracts, not executed lifecycle or unpatch results.
 
-The delivery stub has not been generated or executed. Instruction encoding,
+That qualification did not generate or execute the delivery stub. Instruction encoding,
 relocation, registers/stack, actual native success/retry effects, observer
 coexistence, rollback and real save/load remain unverified. There is also no
 current selftest scenario for native Armorer employment/production; a separate
@@ -263,3 +263,35 @@ before any production verdict. Full pre-iron admission remains open. None of
 this private delivery code is integrated into canonical production source or
 installed; a future release needs a new version, coordinated Goods contract,
 ABI/native checks, locked installation and actual silent launch.
+
+## Actual emitter qualification, 2026-10-20
+
+The subsequent private three-path successor extracts the same generator with
+a lazy callback-address provider. Production still obtains its rooted callback
+pointer only after the displaced-instruction guards. The managed suite now
+invokes that actual generator and the pinned Iced/RedBird helpers, without
+constructing a hook or obtaining a native callback pointer.
+
+All 25,752 assertions passed, including 410 new encoding checks. Three 211-byte
+bodies assembled at near, lower and upper numeric origins. Actual decoding
+checked the RIP-relative replay, registers/XMM/stack saves, callback literal and
+Native/Committed/Retry continuations. The normal tail was explicitly appended
+by the fixture; actual Generate, allocation, patching and native execution were
+not exercised. The checks build retained two MSB3277 warnings: primary .NET 9
+Json/DiagnosticSource references conflict with the staged RedBird dependencies'
+10.0.0.10/10.0.0.12 references. This is a passing executed code path, not a
+warning-free dependency qualification.
+
+The ordinary full net481 production compile then passed with zero warnings and
+errors. Private DLL SHA256
+`d4fba9aec0e90290e0d9a4362f97483e2256f73550b7f418ed82085841b6496f`
+is 81,920 bytes, still Version 0.2.5 with private provenance. Both bounded Jobs
+closed at zero active processes; declared source/reference pins and persistent
+environment values/types stayed exact. Closed receipt `e5e5b5ba` is under
+`_work/startup-resume-20261020-1/p11-delivery-generator-qualification-preparation-1/`.
+
+This supersedes only the earlier unperformed encoding checks. Native hook
+lifetime/coexistence, success/retry bookkeeping, worker employment, production,
+save/load and full pre-iron admission remain open. Private delivery source is
+still neither integrated nor installed; these results do not establish a
+runtime fix or a release ready for author testing.
