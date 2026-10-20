@@ -19,6 +19,9 @@ namespace ByzantineSelfTest.GuardTests
         private static int passed, failed, serial;
         private static string output;
         private const string Stack = "NullReferenceException: Object reference not set to an instance of an object\r\n  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [0x00015] in <29ade4eff587422fa1ebf81dff066e0a>:0 \r\n  at FatControler.Update () [0x004ab] in <29ade4eff587422fa1ebf81dff066e0a>:0 \r\n";
+        // Exact separate arguments from closed G0 witness 0512fda8d97d; not rendered unity.log.
+        private const string CapturedUnityCondition = "NullReferenceException: Object reference not set to an instance of an object";
+        private const string CapturedUnityFrames = "CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () (at <29ade4eff587422fa1ebf81dff066e0a>:0)\nFatControler.Update () (at <29ade4eff587422fa1ebf81dff066e0a>:0)\n";
         private static string Condition => Stack.Substring(0, Stack.IndexOf('\n')).TrimEnd('\r');
         private static string Frames => Stack.Substring(Stack.IndexOf('\n') + 1);
         private static RolloverFieldWitness Witness()
@@ -199,6 +202,7 @@ namespace ByzantineSelfTest.GuardTests
             T("concurrent producers finish without escaping callback faults", joinedA && joinedB && escapedA == null && escapedB == null);
             using (var d = Emit(concurrent, "concurrent")) T("concurrent record bounds and inconclusive status", d.RootElement.GetProperty("recent_count").GetInt32() <= 16 && d.RootElement.GetProperty("post_count").GetInt32() <= 4 && Flag(d.RootElement, "inconclusive"));
             TransportCases();
+            CapturedUnityFrameCases();
             LifecycleCases();
             BlockedRemoveCase();
             BudgetCases();
@@ -214,6 +218,38 @@ namespace ByzantineSelfTest.GuardTests
             foreach (var item in root.GetProperty("transport_candidates").EnumerateArray())
                 if (item.GetProperty("origin").GetString() == origin) return true;
             return false;
+        }
+        private static void CapturedUnityFrameCases()
+        {
+            T("actual captured Unity condition and separate frame stack match", RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames));
+            string[] lines = CapturedUnityFrames.Split('\n');
+            T("raw Unity frame order and complete method identities remain strict",
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, lines[1] + "\n" + lines[0] + "\n") &&
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames.Replace("RolloverUpdate ()", "RolloverUpdateExtra ()")) &&
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames.Replace("FatControler.Update ()", "FatControler.UpdateExtra ()")));
+            T("raw Unity frame prefix suffix and control additions are refused",
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, "quoted: " + CapturedUnityFrames) &&
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames + "Other.Update ()\n") &&
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames.Replace("RolloverUpdate ()", "RolloverUpdate\t ()")));
+            T("raw Unity frame module IDs are complete hex and equal",
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames.Replace("29ade4eff587422fa1ebf81dff066e0a", "z9ade4eff587422fa1ebf81dff066e0a")) &&
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, lines[0] + "\n" + lines[1].Replace("29ade4eff587422fa1ebf81dff066e0a", "39ade4eff587422fa1ebf81dff066e0a") + "\n"));
+            T("raw Unity frame location and final LF remain exact",
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames.Replace(":0)", ":1)")) &&
+                !RolloverFieldWitness.MatchesUnity(CapturedUnityCondition, CapturedUnityFrames.TrimEnd('\n')));
+            var vm = Ready(true); var w = Witness(); Pre(w, vm);
+            w.ObserveUnityLog(CapturedUnityCondition, CapturedUnityFrames, LogType.Exception, 20, 2000, 120, 1);
+            Post(w, vm);
+            using (var d = Emit(w, "actual-captured-unity-frames"))
+            {
+                var root = d.RootElement; var raw = root.GetProperty("transport_candidates")[0];
+                T("actual captured Exception arguments drive first target scalar capture",
+                    Flag(root, "target_seen") && Flag(root, "scalars_available") && root.GetProperty("matching_logs").GetInt32() == 1 &&
+                    raw.GetProperty("log_type").GetInt32() == 4 && Flag(raw, "exact_target") && VM.GetterCalls == 0 && VM.Constructions == 0);
+                T("actual captured raw argument boundaries stay byte-for-character unchanged",
+                    raw.GetProperty("condition_text").GetString() == CapturedUnityCondition && raw.GetProperty("stack_text").GetString() == CapturedUnityFrames &&
+                    !Flag(raw, "condition_truncated") && !Flag(raw, "stack_truncated") && !Flag(raw, "condition_prefix_sanitized") && !Flag(raw, "stack_prefix_sanitized"));
+            }
         }
         private static void TransportCases()
         {

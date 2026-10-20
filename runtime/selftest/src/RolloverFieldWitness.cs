@@ -150,10 +150,34 @@ namespace ByzantineSelfTest
         private static bool HasFrames(string text)
         {
             if (text == null || text.Length > OutputLimit) return false;
+            if (HasUnityCallbackFrames(text)) return true;
             const string first = "  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [";
             int a = text.StartsWith(first, StringComparison.Ordinal) ? 0 : text.IndexOf("\n  at CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () [", StringComparison.Ordinal);
             int b = text.IndexOf("\n  at FatControler.Update () [", StringComparison.Ordinal);
             return a >= 0 && b > a;
+        }
+        // The separately captured Unity callback uses complete frame lines, not
+        // unity.log's rendered Mono trace. Keep this actual two-frame grammar
+        // strict: exact signatures/order, equal 32-hex module IDs and LF endings.
+        private static bool HasUnityCallbackFrames(string text)
+        {
+            const string first = "CrusaderDE.MainViewModel.CrossThreadRolloverUpdate () (at <";
+            const string second = "FatControler.Update () (at <";
+            const string ending = ">:0)\n";
+            int firstId = first.Length;
+            int secondStart = firstId + 32 + ending.Length;
+            int secondId = secondStart + second.Length;
+            if (text.Length != secondId + 32 + ending.Length ||
+                string.CompareOrdinal(text, 0, first, 0, first.Length) != 0 ||
+                string.CompareOrdinal(text, firstId + 32, ending, 0, ending.Length) != 0 ||
+                string.CompareOrdinal(text, secondStart, second, 0, second.Length) != 0 ||
+                string.CompareOrdinal(text, secondId + 32, ending, 0, ending.Length) != 0) return false;
+            for (int i = 0; i < 32; i++)
+            {
+                char c = text[firstId + i];
+                if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) return false;
+            }
+            return string.CompareOrdinal(text, firstId, text, secondId, 32) == 0;
         }
         internal static bool MatchesUnity(string condition, string stackTrace) => condition != null && condition.Length <= OutputLimit &&
             condition.StartsWith("NullReferenceException:", StringComparison.Ordinal) && (HasFrames(condition) || HasFrames(stackTrace));

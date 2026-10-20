@@ -479,11 +479,14 @@ unconfirmed listener removal and diagnostic faults are inconclusive. Observation
 are non-atomic and post-log; identity hash tags may collide. A complete record
 does not establish the NRE cause.
 
-The previous actual G0 still has a runtime gap: raw Unity contains the NRE while
-its witness reports `target_seen=false`. No matched transport record is never
-proof of no exception. The revised source passes 540 focused managed checks;
-embedded source-order assertions do not execute Tick/Arm. Full harness, metadata
-and actual Unity lifecycle qualification remain pending. See the
+Actual G0 with the revised tap captured the original callback arguments and
+confirmed delegate removal and continued sampling. Target matching remained
+`no-match`: the callback uses `Method () (at <...>:0)` frames while unity.log
+renders `at Method () [0x...]` frames. The exact observed callback grammar is now
+source-corrected and passes 548 focused managed checks. Embedded source-order
+assertions do not execute Tick/Arm; the newly compiled grammar still requires
+actual G0 field-capture verification. No matched record never proves no exception.
+See the
 [current launch record](../../docs/issues/startup-performance-20261012/REPORT.md#actual-rollover-diagnostic-launch-2026-10-20).
 
 G0 requests `SW_SHOWNOACTIVATE` for the game window on that private desktop,

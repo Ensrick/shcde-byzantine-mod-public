@@ -775,3 +775,35 @@ metadata and new real G0 qualification remain pending; the preceding raw failure
 is unchanged. Source packet5725c675 and closed focused receipt6ce40b09 are under
 `_work/startup-resume-20261020-1/startup-rollover-preconversion-private-1/`.
 No installed file, dependency approval or author-ready state changed.
+### Original callback capture and exact frame correction
+
+Full committed `abfba1d4` harness `25f65184` builds without warnings/errors;
+maintained checker `efd3d310` passes172 targets. Current/staged static ABI each
+passes one target with no broken links/errors/warnings. All three jobs close at
+zero with stable source/reference/environment bookends (closed `cdd988ef`).
+
+Actual G0 `byz-20261020-145701-e1fba4` reaches menu in **39.555-39.830s**,
+nearest private memory **6.323 GiB** and working set **3.438 GiB**. Natural game
+exit0 and collector raw3 preserve **OVERALL FAIL** (driver9PASS/1FAIL).
+Restoration6steps/29actions/5012hashes/5111listings and29 selected pins pass;
+the documented owned process scope is absent and the lock is free. Production
+is unchanged. This is one diagnostic run, not a new median or improvement claim.
+Closed `3a0fc1d5` is in
+`_work/startup-resume-20261020-1/g0-rollover-preconversion-validation-1/`.
+
+The tap records an intact Unity Exception4, condition76/stack161 UTF16 units,
+without truncation/sanitization. Its two original frame lines use
+`Method () (at <module>:0)`; rendered unity.log uses `at Method () [offset]`.
+This proves the current classifier mismatch. Fourteen samples and confirmed
+exact-delegate removal also verify the previous lifecycle correction. Scalar
+capture still says no-match/inconclusive; the stock NRE cause remains unknown.
+
+A minimal two-file correction retains Mono matching and accepts exactly the
+observed raw two-frame grammar, complete identities/order, equal32hex module
+IDs and exact boundaries. Independent source review and one focused run pass
+**548/0** (385 baseline+163 witness), raw0/empty stderr/Job0 with stable source
+and environment values/types. Existing actual G0 is the baseline negative;
+no separate failing job was run. Receipt `fddc3e63`, packet `2a8ed534`:
+`_work/startup-resume-20261020-1/startup-rollover-unity-frame-grammar-private-1/`.
+New committed harness and actual field-capture G0 remain pending. No stock fix,
+pixels/input/audio acceptance or production deployment is claimed.
