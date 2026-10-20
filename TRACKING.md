@@ -39,6 +39,10 @@ decisions on 2026-10-04:
    statement, any public split.
 2. The Varangian's CGTrader sword: paste the licence line from the product page, or switch to
    Kirhl's CC BY sword. Blocks: the sword-and-shield Varangian in tester builds (ISSUES.md R-03).
+   Update 2026-10-20: this source/licence question is resolved. Direct CGTrader item 650381 confirms
+   wolfpoly3d and Royalty Free License (No AI), joined to the original acquisition record (CREDITS.md; R-03).
+   The earlier paste-or-switch request above is retained as the 2026-10-04 history, not a pending author decision.
+   Current-look art fitting/approval, export and normal release qualification remain; procedural payload pins stay.
 3. The Kenchoo horse (CC BY-NC-SA) in tester builds: allow under its terms, or keep local.
 4. The purchased Hospitaller assets (shcde-military-orders): vendor, product, licence clause on
    redistributing renders in a free mod.

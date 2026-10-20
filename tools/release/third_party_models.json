@@ -425,13 +425,23 @@
       "note": "Private R4 equipment review only; source page, creator and rights unresolved. Not cleared for production release, sprite export or installation. Source hashes and scoped modifications in art/hospitaller/equipment_options_r4/manifest.json."
 },
     "sword": {
-      "title": "\"High Quality Viking Sword\" (CGTrader item 650381)",
-      "licence": "not confirmed",
-      "status": "unverified",
-      "prepared": ["art/varangian/gear/_source/prepared/sword.blend"],
-      "creditsRows": [],
-      "changes": null,
-      "note": "Varangian sword-and-shield sword. Licence and designer not confirmed (art/varangian/gear/NOTES.md, sidecar 'UNVERIFIED'); the lead (2026-09-27, confirmed again the same night): unverified, ship the dev.1 procedural loadout instead (pins.json)."
+      "title": "\"High Quality Viking Sword\" by wolfpoly3d (CGTrader item 650381)",
+      "licence": "CGTrader Royalty Free License (No AI)",
+      "status": "verified",
+      "prepared": [
+        "art/varangian/gear/_source/prepared/sword.blend"
+      ],
+      "creditsRows": [
+        [
+          "\"High Quality Viking Sword\"",
+          "wolfpoly3d",
+          "CGTrader Royalty Free License (No AI)"
+        ]
+      ],
+      "changes": "Our changes to wolfpoly3d's High Quality Viking Sword:",
+      "source": "https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword",
+      "author": "wolfpoly3d",
+      "note": "Source identity and selected license verified 2026-10-20 by direct read of CGTrader item 650381 and linked creator profile. Official terms https://www.cgtrader.com/pages/terms-and-conditions sections 21A.2/21B.1 cover incorporated rendered images and No AI restrictions. Original acquisition association: ccfa67110d5d622a96e049296fe72750c4da8ad9; preserved Viking-Sword-fbx.fbx, 1,035,008 bytes, SHA-256 72331dfe5d44db0a06dbe1bdb282c72542f938b55598f97100d02eca6c4e4dae. Independent server file manifest/checksum and original download-time terms snapshot are unavailable; these limits do not add a new R-03 condition. Frozen preparation sidecar remains historical. Verified here means source identity/license, not appearance approval, exported sprites, approved_art hashes or whole-release certification. Existing procedural payload pins remain pending current-look art/export and normal release qualification."
     }
   }
 }

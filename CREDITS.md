@@ -12,6 +12,7 @@ Each applies once renders of it ship with the mod.
 | "axe" | Cyril43 (https://sketchfab.com/Cyril43) | https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's one-handed axe, rendered into the unit's sprites |
 | "Axe" | Taylor (https://sketchfab.com/r.taylor) | https://sketchfab.com/3d-models/axe-ae71823d5dc8451c96c7ca0f56d83a07 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's two-handed Danish axe, rendered into the unit's sprites |
 | "Viking Shield" | IChikiBrikiI | https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20 | CGTrader Royalty Free License | The Varangian's round shield, rendered into the unit's sprites |
+| "High Quality Viking Sword" | wolfpoly3d (https://www.cgtrader.com/designers/wolfpoly3d) | https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword | [CGTrader Royalty Free License (No AI)](https://www.cgtrader.com/pages/terms-and-conditions) | The Varangian sword-and-shield donor, fitted and rendered for local reviews; current-look sprites still await art approval, export and release qualification |
 | "Ornate Fantasy Mace - Game-Ready PBR Melee Weapon" | neofigurelab | https://www.cgtrader.com/free-3d-models/military/other/ornate-fantasy-mace-game-ready-pbr-melee-weapon | CGTrader Royalty Free License | The Cataphract mace riders' mace, rendered into the unit's sprites |
 | "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
 | "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
@@ -38,6 +39,12 @@ Our changes to Taylor's axe:
 - its plank-like haft made round: 31 mm across where the two hands hold it, easing to 36 mm under the head;
 - its leather straps pressed flat onto the haft;
 - only its colour texture kept, at a lower resolution.
+
+Our changes to wolfpoly3d's High Quality Viking Sword:
+- scaled to a 0.84 m blade and fitted to the Varangian grip socket;
+- the wire-wound grip reshaped around a round core, with the hidden tang and hidden grip faces removed;
+- missing source textures replaced with steel, iron and leather materials; local review variants add polished steel and a gold guard and pommel;
+- original and prepared model files kept private; only rendered sprites may be packaged after the remaining art/export and release checks.
 
 Our changes to the shield:
 - rescaled to 0.81 m across;
@@ -166,16 +173,25 @@ Our changes to Faolan's helmet:
   Border Rider is the author's decision (`DESIGN.md`); the outfit is currently a render-time preview
   override in `art/border_rider_warrior/`, not yet part of the installed Byzantine Units plugin.
 
-## Downloaded but unverified (kept out of releases)
+## Varangian sword source verification and release status
 
-The Varangian's sword-and-shield loadout calls for CGTrader's ["High Quality Viking
-Sword"](https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword) (item
-650381). Its licence and designer are **UNVERIFIED**: CGTrader's bot check returns an HTTP 202
-challenge to a scripted read of the item page, and the downloaded FBX names no author in its own
-fields, only the maker's machine user "Yaron S" and its Maya source file `Viking_Sword-AR.mb` in its
-embedded metadata. Until the page is read directly and the designer confirmed, it has no row above and
-ships no render: the sword-and-shield loadout uses the procedural sword instead
-(`art/varangian/gear/NOTES.md`, `tools/release/pins.json`).
+On 2026-10-20 the exact CGTrader ["High Quality Viking Sword"](https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword)
+page, model 650381, was read directly. It credits [wolfpoly3d](https://www.cgtrader.com/designers/wolfpoly3d)
+and selects Royalty Free License (no AI). The [official terms](https://www.cgtrader.com/pages/terms-and-conditions),
+sections 21A.2 and 21B.1, permit incorporated rendered images under the Royalty Free conditions and add the
+No AI training restriction. The source and license are verified; no visible-credit requirement was
+located in those current terms, and we give the credit above voluntarily.
+
+The original acquisition record, commit `ccfa67110d5d622a96e049296fe72750c4da8ad9`, associates the
+preserved `Viking-Sword-fbx.fbx` with this exact item. The original and private source still match
+1,035,008 bytes and SHA-256 `72331dfe5d44db0a06dbe1bdb282c72542f938b55598f97100d02eca6c4e4dae`.
+The listing exposes no independent server checksum or file manifest, and no original download-time
+terms snapshot was recovered. The frozen preparation records retain their historical UNVERIFIED fields.
+
+The sword-and-shield loadout still uses the procedural sword and shield in tester payloads through
+`tools/release/pins.json`. Current-look art fitting/approval, complete-unit export, exact
+`approved_art.json` entries and the normal release qualification remain. This source/credit update
+changes no sprites, editor icon, release payload or appearance approval.
 
 ## Public domain (CC0 1.0) models and animations by Quaternius
 
