@@ -1,0 +1,308 @@
+{
+  "schema": "border-rider-r169-actual-assembled-review/1",
+  "recordedUtc": "2026-10-21T23:34:04.923659+00:00",
+  "state": "CPU_ASSEMBLY_AND_ROOT_TECHNICAL_REVIEW_VERIFIED_SEMANTIC_AND_AUTHOR_PENDING",
+  "sourceCommit": "deb083e4c6177942ead84af2448dfa6ca764e5aa",
+  "composerSha256": "488ec84d0089f56dcf1c7a9dd780a64cd974f6f73a9c79fbe81d5bfbb87b9ef6",
+  "planCanonicalSha256": "779b45facd4e4fda21423131d00125a82d59f657a855bc95a2a0924af6b203ae",
+  "planFileSha256": "d6bda16ef8fb0ceb68b25b3bc49825e0977fcadc2917304cb0a8824b85c858f0",
+  "action": "standing_aim_3",
+  "appearance": "Bay/ChiRho only",
+  "mediaDirectory": "C:/CodexArtReviews/border-r169-standing-aim3-review-1",
+  "disposableReviewHours": 24,
+  "outputFiles": 16,
+  "logicalOutputBytes": 11734838,
+  "allocatedFileBytes": 11759960,
+  "allocationBoundary": "Actual FILE_STANDARD_INFO per file; excludes directory/MFT overhead; snapshot not peak",
+  "conservativePeakGiB": 0.25,
+  "cReserveGiB": 200,
+  "maximumOutputMiB": 128,
+  "actualPhysicalVolume": "C",
+  "temporaryDirectoryAbsent": true,
+  "observedWorkerWallSeconds": 136.916,
+  "workerPid": 17592,
+  "controllerPid": 36880,
+  "workerExitCode": 0,
+  "ownedProcessesAbsentAt": "2026-10-21T23:29:32.4191916Z",
+  "sourceLeaseFree": true,
+  "childStages": [
+    {
+      "stage": "decode_0.txt",
+      "pid": 43932,
+      "creationFileTime100ns": 134370988438891750,
+      "observedElapsedSeconds": 0.51,
+      "exitCode": 0,
+      "waited": true,
+      "startReceiptSha256": "74f44acc9f65c5ac7c58d861577c994f47158764142905e3118a77bf4d300c6c",
+      "exitReceiptSha256": "294bcf288e5af0308587740e9ddafcd1bcfe1528c396331f74929b7450a62aad"
+    },
+    {
+      "stage": "decode_17.txt",
+      "pid": 27896,
+      "creationFileTime100ns": 134370989138529629,
+      "observedElapsedSeconds": 0.409,
+      "exitCode": 0,
+      "waited": true,
+      "startReceiptSha256": "e9ef2db393af2129c475e9b6c1cd1d7b8c7d98ac660c6900f93fbd5add817f3e",
+      "exitReceiptSha256": "d5dc9e39107dac3fc36efaf3cded2ed0d5b86c73f5d571a1068d59b4da073e04"
+    },
+    {
+      "stage": "decode_7.txt",
+      "pid": 32184,
+      "creationFileTime100ns": 134370988791740774,
+      "observedElapsedSeconds": 0.512,
+      "exitCode": 0,
+      "waited": true,
+      "startReceiptSha256": "a6bef03210d3e2f99515691276474c9106e4cc8863c9e29a4cb33a98cc9d976c",
+      "exitReceiptSha256": "095f16122878d692586980043c4599be95049282cdaf271749ff5e9d720d8b2a"
+    },
+    {
+      "stage": "encode_0.log",
+      "pid": 36840,
+      "creationFileTime100ns": 134370988095553967,
+      "observedElapsedSeconds": 34.321,
+      "exitCode": 0,
+      "waited": true,
+      "startReceiptSha256": "41239bae2f3b5c6373094c69df4818f93a23b8b73c4f4f00e29be55b57d41a3f",
+      "exitReceiptSha256": "6b2dda5bc5a252d0f3c951715b39fc07b37dd8157fe652cb18a64955e2b9b6f4"
+    },
+    {
+      "stage": "encode_17.log",
+      "pid": 10340,
+      "creationFileTime100ns": 134370988798203655,
+      "observedElapsedSeconds": 34.024,
+      "exitCode": 0,
+      "waited": true,
+      "startReceiptSha256": "74604bb5b2c9deabe2f1824d796f01f61322ee7a7e52dd53ec03714ea060e2c7",
+      "exitReceiptSha256": "61ebff1e8f79e7551c28bd4fb374145e069974c5f290843862dbbcfac799fa34"
+    },
+    {
+      "stage": "encode_7.log",
+      "pid": 2416,
+      "creationFileTime100ns": 134370988445160392,
+      "observedElapsedSeconds": 34.649,
+      "exitCode": 0,
+      "waited": true,
+      "startReceiptSha256": "32a8d1309833ab453a42fae4ac6501fbe1687e9e6c443121d7126141a26d64bf",
+      "exitReceiptSha256": "2c77307bb1a35a929af082fa0648d109430199b51df87f6b86f61685d915e991"
+    }
+  ],
+  "pixelChecks": {
+    "phaseFacingPairs": 512,
+    "atlasBeautyMaskCropComparisons": 2048,
+    "synchronizedComposites": 512,
+    "semanticChecked": false
+  },
+  "movieCount": 3,
+  "movieDimensions": [
+    1568,
+    856
+  ],
+  "framesPerMovie": 156,
+  "movieDurationMs": 3900,
+  "decodedFilmstrips": 3,
+  "decodedSelectedTicks": [
+    0,
+    39,
+    77
+  ],
+  "exhaustivePhaseSheets": 8,
+  "sourceCanvas": [
+    384,
+    384
+  ],
+  "fixedDisplayTile": [
+    392,
+    392
+  ],
+  "padding": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "anchorPairs": 32768,
+  "inputsUnchangedDuringAssembly": true,
+  "toolIdentity": {
+    "pythonSha256": "ceabb31054d429f57cb3825775677eeaf0db35fdabbc5ff6aef661c037154b00",
+    "ffmpegSha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "imageModulePins": 8,
+    "pillow": "12.3.0",
+    "numpy": "2.3.5"
+  },
+  "storagePreflight": {
+    "retentionExitCode": 0,
+    "checkExitCode": 0,
+    "reserveGiB": 200,
+    "peakGiB": 0.25,
+    "reviewCapsEnforced": true,
+    "guardCheckStdoutSha256": "7e28a3ea4a7c41cbcb5f2e1ab92b2b8f805611f955af9623558a25cdc0934734"
+  },
+  "postRetention": {
+    "builtinCompletedBeforeWorkerExit0": true,
+    "extraRootObservedUtc": "2026-10-21T23:30:19Z",
+    "extraRootObservedExitCode": 0,
+    "extraRootEvidenceBoundary": "Trusted parent tool observation; not a locally frozen stdout hash",
+    "rootWillRepeatAfterAuthorSharing": true
+  },
+  "priorAttempt": {
+    "sourceCommit": "1777deda1a490182267237bcf451afce9cd2271e",
+    "workerPid": 41400,
+    "exitCode": 1,
+    "reason": "Redundant FreeSpace refused managed review path before media; original logs/plan preserved",
+    "mediaCreated": false
+  },
+  "rootTechnicalReview": {
+    "reviewer": "Root (Codex)",
+    "status": "TECHNICAL_OFFLINE_INSPECTION_PASS_NOT_AUTHOR_ACCEPTANCE",
+    "pngDeliverablesViewed": 12,
+    "phaseFacingPairsOnSheets": 512,
+    "imageViewerDownscaledTo": "1536-2048 pixels",
+    "observation": "Root inspected appearance/silhouette and all phase coverage; no obvious border clipping or doubled mounted body seen",
+    "fullMovieDecodeAccepted": true,
+    "selectedDecodedTicks": [
+      0,
+      39,
+      77
+    ],
+    "realtimeMp4Playback": false,
+    "nativeGammaVerified": false,
+    "semanticVerified": false,
+    "fullActionAccepted": false,
+    "authorVerdictRequired": true
+  },
+  "outputs": {
+    "changes.txt": {
+      "sha256": "093bb8c180d1693d36ad1b63e2e204338e58d4981c811c3beec2e4676cafdfa4",
+      "bytes": 339
+    },
+    "decoded_offset_0.png": {
+      "sha256": "d88ea260d4ae88c17a8c2d8b7f2080e810d4f128a4088a405b0ce90fe7201fd1",
+      "bytes": 158585,
+      "dimensions": [
+        2352,
+        476
+      ]
+    },
+    "decoded_offset_17.png": {
+      "sha256": "647fc4c4c0b71fad8ce6de3ad8a3e4a5718763aa37e458d81b9dd61cdd3c0923",
+      "bytes": 159030,
+      "dimensions": [
+        2352,
+        476
+      ]
+    },
+    "decoded_offset_7.png": {
+      "sha256": "c40d61f2694b3c841e1b07110263611ed199a89176985bcb14ced82ece2da98d",
+      "bytes": 159251,
+      "dimensions": [
+        2352,
+        476
+      ]
+    },
+    "native_team_mask_proof.png": {
+      "sha256": "47b014bc124eb7e71362e29100d0e8cd0a57dd4dacab95062e0b5fc14faa5a5e",
+      "bytes": 343506,
+      "dimensions": [
+        3136,
+        1664
+      ]
+    },
+    "phases_00_07.png": {
+      "sha256": "94e0f3b297575be35efd87f5c7546ba8a9d3d646f29a3f5f87164cae45e2bc45",
+      "bytes": 1098140,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_08_15.png": {
+      "sha256": "e4ec01b45cc76932d023f5102e9a2474ef6aecd6d2966907fcfac33fd3a5e492",
+      "bytes": 1137930,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_16_23.png": {
+      "sha256": "cc1a096d1adc36a3be0f11e6edbfc8570c04119ee0af1eeb44390e8e82a56e1d",
+      "bytes": 1186003,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_24_31.png": {
+      "sha256": "9876b5ce437f0991669838dea8a643fb33abd4f4e12272314da96f744678f9dc",
+      "bytes": 1172765,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_32_39.png": {
+      "sha256": "067cc709540aefe1ccda1f7d23274b80bff394fbbd624268d9e3263b0a6e0922",
+      "bytes": 1167985,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_40_47.png": {
+      "sha256": "dbe73ae2b30a59cde695f33b5c6391261e36855feaa27f2a908ea53f2ddc358d",
+      "bytes": 1161809,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_48_55.png": {
+      "sha256": "e0d91bd5e383f46dc84353d7d8806ee8ddeeccaca16354bcafceac0d1344b2f4",
+      "bytes": 1131921,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "phases_56_63.png": {
+      "sha256": "06f3c78566cda101621afc8ffff68b56854907f7debc6a8b2bc7912256694099",
+      "bytes": 1087798,
+      "dimensions": [
+        3136,
+        3352
+      ]
+    },
+    "standing_aim_3_offset_0.mp4": {
+      "sha256": "9c514d86520e53392b5674fcd1f063c780d2008fbad3ae75d76d01678a044da0",
+      "bytes": 584551
+    },
+    "standing_aim_3_offset_17.mp4": {
+      "sha256": "1605a225a093dfd17a5e3d9819d4c51b30ec5c42762a586622347be51dcbf10b",
+      "bytes": 596657
+    },
+    "standing_aim_3_offset_7.mp4": {
+      "sha256": "3f3fa75f7a1a708b421c3204afe6cbf421c322740d6ce720fc5889799e5f8f8f",
+      "bytes": 588568
+    }
+  },
+  "baseRecordedCompleteActions": 11,
+  "expectedBaseActions": 29,
+  "newVariantLayers": 0,
+  "expectedVariantLayers": 319,
+  "semanticPending": true,
+  "fullActionAccepted": false,
+  "fullBankComplete": false,
+  "authorApproved": false,
+  "installed": false,
+  "remaining": [
+    "semantic classification",
+    "author standing-assembly verdict",
+    "formal29-action audit",
+    "319 new appearance layers",
+    "full assembled/extreme-pair review",
+    "residency/DDS convergence",
+    "Bridge identity promotion",
+    "guarded deploy/silent installed launch",
+    "author game acceptance"
+  ]
+}

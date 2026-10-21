@@ -1,11 +1,11 @@
 {
   "schema": "border-rider-r169-stale-pilot-incident/1",
-  "recordedUtc": "2026-10-21T22:34:14.793567+00:00",
+  "recordedUtc": "2026-10-21T23:35:27.913136+00:00",
   "issues": [
     "FWP-D2-05",
     "U-BOR-06"
   ],
-  "state": "FINITE_FINISHPACK_VERIFIED_SEMANTIC_PENDING",
+  "state": "OFFLINE_ASSEMBLED_REVIEW_VERIFIED_SEMANTIC_AND_AUTHOR_PENDING",
   "report": "R165 stopped after successful full standing_aim_3 raw render because an older incomplete one-facing finished pilot occupies the downstream path.",
   "earliestFailure": {
     "function": "r164/export_support.finished_receipt",
@@ -71,7 +71,8 @@
     "completeVariantsAndAssembledReview": "OPEN",
     "DDSRuntimeConvergenceAndInstalledLaunch": "OPEN",
     "authorAcceptance": "OPEN",
-    "actualFiniteFinishPack": "PASS_ROOT_CPU_RUN_AND_FULL_READBACK_SEMANTIC_PENDING"
+    "actualFiniteFinishPack": "PASS_ROOT_CPU_RUN_AND_FULL_READBACK_SEMANTIC_PENDING",
+    "actualAssembledReview": "CPU assembly/full decode and Root bounded PNG inspection PASS; semantic/author/full-action acceptance pending"
   },
   "review": "Root reviewed and authorized exact preservation and finite4GiB finish/pack source/plan. Both CPU stages exited0; read-only full output/source/process closure PASS. This is partial export verification, not semantic/full-action/full-bank/variant/visual/runtime/game acceptance; all broader gates remain OPEN.",
   "actualPreservation": {
@@ -176,6 +177,51 @@
     "expectedVariantLayers": 319,
     "semanticAbsent": true,
     "fullActionComplete": false,
+    "installed": false
+  },
+  "actualAssembledReview": {
+    "result": "art/border_rider/production/r169/ASSEMBLED_REVIEW_RESULT.json",
+    "resultSha256": "dbc1b83c1755096ac3454eb22803dd7f52a3f290c78a624220539295f68845f0",
+    "sourceCommit": "deb083e4c6177942ead84af2448dfa6ca764e5aa",
+    "composerSha256": "488ec84d0089f56dcf1c7a9dd780a64cd974f6f73a9c79fbe81d5bfbb87b9ef6",
+    "planCanonicalSha256": "779b45facd4e4fda21423131d00125a82d59f657a855bc95a2a0924af6b203ae",
+    "phaseFacingPairs": 512,
+    "atlasBeautyMaskCropComparisons": 2048,
+    "synchronizedComposites": 512,
+    "decodedMovies": 3,
+    "decodedFramesPerMovie": 156,
+    "movieDurationMs": 3900,
+    "outputs": 16,
+    "allocatedFileBytes": 11759960,
+    "observedWallSeconds": 136.916,
+    "allSixCpuChildrenClosed": true,
+    "workerAndControllerAbsent": true,
+    "sourceLeaseFree": true,
+    "rootTechnicalReview": {
+      "reviewer": "Root (Codex)",
+      "status": "TECHNICAL_OFFLINE_INSPECTION_PASS_NOT_AUTHOR_ACCEPTANCE",
+      "pngDeliverablesViewed": 12,
+      "phaseFacingPairsOnSheets": 512,
+      "imageViewerDownscaledTo": "1536-2048 pixels",
+      "observation": "Root inspected appearance/silhouette and all phase coverage; no obvious border clipping or doubled mounted body seen",
+      "fullMovieDecodeAccepted": true,
+      "selectedDecodedTicks": [
+        0,
+        39,
+        77
+      ],
+      "realtimeMp4Playback": false,
+      "nativeGammaVerified": false,
+      "semanticVerified": false,
+      "fullActionAccepted": false,
+      "authorVerdictRequired": true
+    },
+    "semanticPending": true,
+    "authorApproved": false,
+    "baseRecordedActions": 11,
+    "newVariantLayers": 0,
+    "fullActionAccepted": false,
+    "fullBankComplete": false,
     "installed": false
   }
 }

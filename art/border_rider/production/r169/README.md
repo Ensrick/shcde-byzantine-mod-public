@@ -1,7 +1,19 @@
 # R169: preserve the stale standing pilot before finishing the full bank
 
-State: **finite standing_aim_3 finish/pack exited0 at2026-10-21T22:21:45Z;
-full output/source readback PASS; semantic proof pending**. Root preserved the
+State: **the existing512-pair standing_aim_3 export is assembled and checked;
+Root technical pixel inspection passed; semantic and author verdict pending**.
+[ASSEMBLED_REVIEW_RESULT.json](ASSEMBLED_REVIEW_RESULT.json) binds the exact
+source/plan,16 media hashes, six closed CPU children and review limits. The
+136.916s assembly checked2048 atlas beauty/mask crops and512 composites;
+three156-frame movies fully decoded with3.90s timing, plus actual decoded
+filmstrips and eight sheets covering every source phase/facing. All media
+occupies11,759,960 allocated file bytes in the managed disposable review.
+Root viewed all12 PNG deliverables at reduced tool resolution and saw no
+obvious border clipping or doubled mounted body. Real-time video playback,
+native gamma, semantic classification and the author verdict remain open.
+
+Earlier finite finish/pack exited0 at2026-10-21T22:21:45Z and its full
+output/source readback passed. Root preserved the
 old pilot at2026-10-21T22:03:22Z. All321 original pilot files retain their
 hashes in the preserved directory. Preservation vacated the old production
 finish path; it now contains only the new complete512-frame finish. The
@@ -13,8 +25,8 @@ produced the new finish and atlas; no game, runtime build, install, existing
 frozen recipe or approval was changed.
 
 The R165 producer completed11 actions and then successfully rendered the full
-standing_aim_3 raw input:64 phases by8 facings. Its existing finished-output
-directory still contains an older incomplete64-frame facing3 pilot. The strict
+standing_aim_3 raw input:64 phases by8 facings. At failure, its finished-output
+directory contained an older incomplete64-frame facing3 pilot. The strict
 `r164/export_support.finished_receipt` correctly rejects its incomplete flag and
 different raw receipt binding. The outer capacity controller correctly refuses
 to retry this integrity failure as a RAM stop. Those checks remain unchanged.
