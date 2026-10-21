@@ -1,9 +1,9 @@
 // S3 is a native employment/setup probe, not a Medium production or delivery test.
-// It creates only a disposable editor fixture. No unit, population, worker link,
+// It runs only after S3EconomicFixture admits the ordinary disposable world.
+// No unit, population, worker link,
 // production choice, timer or native stock field is written directly.
 using System;
 using System.Collections.Generic;
-using System.IO;
 using R3;
 using SHCDESE.API;
 using SHCDESE.EventAPI;
@@ -19,7 +19,9 @@ namespace ByzantineSelfTest
         internal const string CheckEmployment = "S3 native Armorer employment observed";
         private const int Owner = 1, MaxCreated = 24, MaxTicks = 4800, MaxSnapshots = 26;
         private const float ReadySeconds = 15f, EmploymentSeconds = 120f;
-        private enum Phase { Place, Ready, Supply, Employ, Done }
+        private const float SearchSeconds = 10f;
+        internal const float RequiredSeconds = ReadySeconds + EmploymentSeconds + SearchSeconds + 10f;
+        private enum Phase { Search, Place, Ready, Supply, Employ, Done }
         private sealed class Created
         {
             internal int Slot;
@@ -38,6 +40,13 @@ namespace ByzantineSelfTest
         private readonly List<int> captured = new List<int>(MaxCreated);
         private IDisposable spawn, build;
         private S3Footprint[] plan;
+        private int[] scales;
+        private Created existingKeep;
+        private bool placeKeep = true;
+        // Installed577 IsTileInsideMapBounds IL0027 fixes center400 for
+        // every map size; world200 narrows radius to100, not center to200.
+        private int searchAttempt, seedX = 376, seedY = 386;
+        private string lastSearchProblem;
         private int fixtureHeight;
         private const int MaxPlacementEvents = 128;
         private int events, highPre, highPost, highFiltered, corePre, corePost, nullEvents, wrongPhase, wrongOwner, badReturn;
@@ -46,7 +55,7 @@ namespace ByzantineSelfTest
         private uint firstWorkerGlobal;
         private bool placing, overflow, setupPassed;
         private float started = -1f, nextPoll, nextSnapshot;
-        internal string Progress => $"S3 {phase}, prefabs {cursor}/{Buildings.Length}";
+        internal string Progress => $"S3 {phase}, search {searchAttempt}/{S3FixturePlan.MaximumCandidates}, prefab index {cursor}/{Buildings.Length}, reusedKeep={existingKeep != null}";
         internal ScenarioS3(SelfTestRun owner) { run = owner; }
 
         internal bool Tick(float now)
@@ -57,24 +66,32 @@ namespace ByzantineSelfTest
                 if (started < 0f)
                 {
                     if (run.EngineLock == null) throw new InvalidOperationException("Actual EngineInterface.threadLock is unavailable; no fixture mutation permitted.");
-                    if (run.SecondsLeft < ReadySeconds + EmploymentSeconds + 10f)
+                    if (run.SecondsLeft < RequiredSeconds)
                         throw new InvalidOperationException("Insufficient run time for the bounded native employment probe.");
-                    VerifyNativeContract();
                     started = now;
+                    lock (run.EngineLock) PrepareBaseline();
                     spawn = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnSpawn);
                     build = BuildingR3EventHooks.OnBuildStructure.Observable.Subscribe(OnBuild);
                 }
-                if (now < nextPoll) return false;
-                nextPoll = now + 0.5f;
+                if (phase != Phase.Search && now < nextPoll) return false;
+                nextPoll = now + (phase == Phase.Search ? 0f : 0.5f);
                 lock (run.EngineLock)
                 {
                     switch (phase)
                     {
+                        case Phase.Search:
+                            if (now - started >= SearchSeconds)
+                                throw new InvalidOperationException("No complete native fixture reservation found within 64 candidates / 10 s: " + lastSearchProblem);
+                            if (TryPlan()) phase = Phase.Place;
+                            else if (searchAttempt >= S3FixturePlan.MaximumCandidates)
+                                throw new InvalidOperationException("No complete native fixture reservation found within 64 candidates / 10 s: " + lastSearchProblem);
+                            break;
                         case Phase.Place:
+                            ValidateExistingKeep();
                             Place();
                             if (++cursor == Buildings.Length)
                             {
-                                if (created.Count != S3FixturePlan.ExpectedCreated) throw new InvalidOperationException("Unexpected complete fixture capture count: " + created.Count);
+                                if (created.Count != S3FixturePlan.ExpectedCreatedFor(placeKeep)) throw new InvalidOperationException("Unexpected complete fixture capture count: " + created.Count);
                                 Dispose(); phase = Phase.Ready; started = now;
                             }
                             break;
@@ -89,7 +106,7 @@ namespace ByzantineSelfTest
                         case Phase.Supply:
                             Supply();
                             setupPassed = true;
-                            run.Ev.Pass(CheckSetup, $"Five native CreatePrefab calls, {created.Count}/13 identity-pinned native parts including the Keep stockpile; native Keep/housing, bread and iron verified. This is setup only.");
+                            run.Ev.Pass(CheckSetup, $"{(placeKeep ? 5 : 4)} native CreatePrefab calls, {created.Count}/{S3FixturePlan.ExpectedCreatedFor(placeKeep)} identity-pinned captured parts; {(placeKeep ? "new nine-part Keep" : "existing Keep main identity retained")}; native Keep/housing, bread and iron verified. Setup only; existing Keep auxiliary topology is not a new capture claim.");
                             started = now; startTicks = SelfTestDriver.Ticks; nextSnapshot = now;
                             phase = Phase.Employ;
                             break;
@@ -111,12 +128,19 @@ namespace ByzantineSelfTest
             }
             catch (Exception ex)
             {
-                run.Ev.Fail(setupPassed ? CheckEmployment : CheckSetup, ex.GetType().Name + ": " + ex.Message);
-                if (!setupPassed) run.Ev.Skip(CheckEmployment, "Native setup failed; no employment conclusion.");
-                phase = Phase.Done;
+                Refuse(ex.GetType().Name + ": " + ex.Message);
             }
             if (phase == Phase.Done) Dispose();
             return phase == Phase.Done;
+        }
+
+        internal void Refuse(string detail)
+        {
+            if (phase == Phase.Done) return;
+            run.Ev.Fail(setupPassed ? CheckEmployment : CheckSetup, detail);
+            if (!setupPassed) run.Ev.Skip(CheckEmployment, "Native setup failed; no employment conclusion.");
+            phase = Phase.Done;
+            Dispose();
         }
 
         private bool CountEvent()
@@ -162,35 +186,72 @@ namespace ByzantineSelfTest
             return new S3TileCheck(null, tiles.GetTileHeight(id));
         }
 
-        private void VerifyNativeContract()
+        private void PrepareBaseline()
         {
-            // Once per S3 setup, before planning/subscriptions/native mutation. The
-            // maintained launch owns the install lock; this identifies the FILE,
-            // not a whole loaded image or every third-party callback.
-            string path = Path.Combine(run.GameRoot, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
-            string actual = Evidence.Sha256File(path);
-            run.Ev.Json("type", "s3-native-contract", "scope", "setup file SHA256 only", "expected", S3FixturePlan.NativeSha256, "actual", actual);
-            if (!S3FixturePlan.AcceptsNativeHash(actual)) throw new InvalidOperationException("S3 composite topology requires audited native file " + S3FixturePlan.NativeSha256 + "; observed " + actual);
-        }
-
-        private void Plan()
-        {
-            var scales = new int[Buildings.Length];
+            var tiles = GameTileManagerAPI.Instance;
+            if (tiles.GetCurrentMapSize() != S3EconomicContract.WorldSize)
+                throw new InvalidOperationException("Native loaded world size differs from the pinned map header.");
+            if (!GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* player) || player == null)
+                throw new InvalidOperationException("Ordinary native player resources are unavailable.");
+            if (player->r_KeepId > int.MaxValue) throw new InvalidOperationException("Native Keep slot is outside the managed slot range.");
+            int keep = (int)player->r_KeepId;
+            placeKeep = keep == 0;
+            if (!placeKeep)
+            {
+                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(keep, out GameBuilding* b) || b == null ||
+                    b->r_GlobalId == 0 || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive ||
+                    b->r_BuildingType != eStructs.STRUCT_KEEP_ONE || b->r_OccupyTileGridSize != 7)
+                    throw new InvalidOperationException("Existing native Keep is not a live owned identity with the audited Keep1 main footprint; no replacement is attempted.");
+                existingKeep = new Created { Slot = keep, Global = b->r_GlobalId, Type = b->r_BuildingType,
+                    Footprint = new S3Footprint(b->r_TilePositionXBegin, b->r_TilePositionYBegin, (int)b->r_OccupyTileGridSize) };
+                for (int y = existingKeep.Footprint.Y; y < existingKeep.Footprint.Y + 7; y++)
+                    for (int x = existingKeep.Footprint.X; x < existingKeep.Footprint.X + 7; x++)
+                        if (!tiles.IsTileInsideMapBounds(x, y) || !tiles.IsValidTileId(tiles.GetTileId(x, y)))
+                            throw new InvalidOperationException("Existing native Keep main footprint includes an invalid map tile.");
+                seedX = existingKeep.Footprint.X; seedY = existingKeep.Footprint.Y;
+                cursor = 1;
+            }
+            run.Ev.Json("type", "s3-native-baseline", "scope", "player Keep main identity and native player counts; new reservations inspect actual occupied tiles",
+                "keepSlot", keep, "keepGlobal", existingKeep?.Global ?? 0, "reuseKeep", !placeKeep,
+                "peasants", player->r_TotalPeasants, "ready", player->r_ReadyPeasants,
+                "civilians", player->r_TotalCivilians, "housing", player->r_CivilianHousingSpace,
+                "expectedNewPrefabs", placeKeep ? 5 : 4, "expectedCapturedParts", S3FixturePlan.ExpectedCreatedFor(placeKeep));
+            scales = new int[Buildings.Length];
             for (int i = 0; i < scales.Length; i++)
             {
                 if ((int)Buildings[i].Type != S3FixturePlan.ExpectedType(i)) throw new InvalidOperationException("S3 native primary type contract differs at index " + i);
                 scales[i] = BuildingScales.GetScale(Buildings[i].Mapper);
             }
-            plan = S3FixturePlan.Create(scales);
-            string problem = S3FixturePlan.ValidateAll(plan, InspectTile, out fixtureHeight);
-            if (problem != null) throw new InvalidOperationException("S3 centered fixture refused before any CreatePrefab: " + problem);
-            run.Ev.Json("type", "s3-fixture-plan", "mapSize", GameTileManagerAPI.Instance.GetCurrentMapSize(), "nativeGridCentre", "400,400",
-                "cellPitch", S3FixturePlan.Pitch, "clearance", S3FixturePlan.Clearance, "height", fixtureHeight, "envelopes", plan.Length);
+        }
+
+        private void ValidateExistingKeep()
+        {
+            if (existingKeep == null) return;
+            if (!GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* player) || player == null || player->r_KeepId != existingKeep.Slot ||
+                !GameBuildingManagerAPI.Instance.TryGetBuildingById(existingKeep.Slot, out GameBuilding* b) || b == null ||
+                b->r_GlobalId != existingKeep.Global || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive || b->r_BuildingType != existingKeep.Type ||
+                b->r_TilePositionXBegin != existingKeep.Footprint.X || b->r_TilePositionYBegin != existingKeep.Footprint.Y || b->r_OccupyTileGridSize != existingKeep.Footprint.Scale)
+                throw new InvalidOperationException("Retained native Keep main identity changed; no replacement or rebind is attempted.");
+        }
+
+        private bool TryPlan()
+        {
+            ValidateExistingKeep();
+            var candidate = S3FixturePlan.CreateCandidate(scales, searchAttempt++, seedX, seedY);
+            lastSearchProblem = S3FixturePlan.ValidateActive(candidate, placeKeep, InspectTile, out int height);
+            if (lastSearchProblem != null) return false;
+            plan = candidate; fixtureHeight = height;
+            run.Ev.Json("type", "s3-fixture-plan", "mapSize", GameTileManagerAPI.Instance.GetCurrentMapSize(),
+                "candidate", searchAttempt - 1, "candidateBound", S3FixturePlan.MaximumCandidates,
+                "seedX", seedX, "seedY", seedY, "reuseKeep", !placeKeep,
+                "cellPitch", S3FixturePlan.Pitch, "clearance", S3FixturePlan.Clearance, "height", fixtureHeight,
+                "newEnvelopes", placeKeep ? 5 : 4, "maxTileChecksPerCandidate", S3FixturePlan.MaximumTileChecks);
+            return true;
         }
 
         private void Place()
         {
-            if (plan == null) Plan();
+            if (plan == null) throw new InvalidOperationException("Native placement has no admitted complete reservation.");
             var item = Buildings[cursor]; var area = plan[cursor];
             string problem = S3FixturePlan.ValidateOne(area, InspectTile, fixtureHeight, out _);
             if (problem != null) throw new InvalidOperationException("Next native prefab envelope changed before " + item.Mapper + ": " + problem);
@@ -224,6 +285,8 @@ namespace ByzantineSelfTest
                 foreach (var old in created)
                     if (old.Slot == slot || old.Global == b->r_GlobalId || old.Footprint.Overlaps(actual))
                         throw new InvalidOperationException("Duplicate or overlapping native fixture identity: " + slot);
+                if (existingKeep != null && (existingKeep.Slot == slot || existingKeep.Global == b->r_GlobalId || existingKeep.Footprint.Overlaps(actual)))
+                    throw new InvalidOperationException("New native capture overlaps/reuses the retained Keep main identity: " + slot);
                 var tiles = GameTileManagerAPI.Instance;
                 for (int y = actual.Y; y < actual.Y + actual.Scale; y++)
                     for (int x = actual.X; x < actual.X + actual.Scale; x++)
@@ -246,9 +309,11 @@ namespace ByzantineSelfTest
 
         private bool FixtureReady(out string detail)
         {
+            ValidateExistingKeep();
             bool armory = false, workshop = false, keep = false;
             if (!GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* player) || player == null)
             { detail = "native player resources unavailable"; return false; }
+            keep = existingKeep != null && player->r_KeepId == existingKeep.Slot;
             foreach (var record in created)
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(record.Slot, out GameBuilding* b) || b == null || b->r_GlobalId != record.Global || b->r_BuildingType != record.Type || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive ||

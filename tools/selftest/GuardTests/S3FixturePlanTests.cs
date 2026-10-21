@@ -59,6 +59,148 @@ namespace ByzantineSelfTest.GuardTests
             T("invalid prefab index refused", S3FixturePlan.ValidateParts(5, plan[0], exact) != null);
         }
 
+        private static bool Same(S3Footprint a, S3Footprint b) => a.X == b.X && a.Y == b.Y && a.Scale == b.Scale &&
+            a.Width == b.Width && a.Height == b.Height;
+
+        private static void CandidateSearch()
+        {
+            int[] scales = { 7, 4, 4, 4, 4 };
+            var original = S3FixturePlan.Create(scales);
+            var seed = S3FixturePlan.CreateCandidate(scales, 0, 376, 386);
+            bool exact = true;
+            for (int i = 0; i < original.Length; i++) exact &= Same(original[i], seed[i]);
+            T("candidate zero preserves exact original five reservations", exact);
+            T("search and created-record counts are finite", S3FixturePlan.MaximumCandidates == 64 &&
+                S3FixturePlan.ExpectedCreatedFor(true) == 13 && S3FixturePlan.ExpectedCreatedFor(false) == 4);
+            int[] firstX = { 0, 0, -20, 20, 0 }, firstY = { 0, -20, 0, 0, 20 };
+            bool firstRing = true;
+            for (int n = 0; n < firstX.Length; n++)
+            {
+                var candidate = S3FixturePlan.CreateCandidate(scales, n, 376, 386);
+                firstRing &= candidate[0].X == 376 + firstX[n] && candidate[0].Y == 386 + firstY[n];
+            }
+            T("closest lattice starts at seed then north west east south", firstRing);
+            var seen = new HashSet<string>();
+            bool deterministic = true, geometry = true, order = true;
+            long previousDistance = -1;
+            int previousX = 0, previousY = 0;
+            int calls = 0, rejected = 0;
+            for (int n = 0; n < S3FixturePlan.MaximumCandidates; n++)
+            {
+                var candidate = S3FixturePlan.CreateCandidate(scales, n, 376, 386);
+                var repeated = S3FixturePlan.CreateCandidate(scales, n, 376, 386);
+                var translated = S3FixturePlan.CreateCandidate(scales, n, 123, 234);
+                int dx = candidate[0].X - 376, dy = candidate[0].Y - 386;
+                long distance = (long)dx * dx + (long)dy * dy;
+                order &= distance > previousDistance || distance == previousDistance &&
+                    (dy > previousY || dy == previousY && dx > previousX);
+                previousDistance = distance; previousX = dx; previousY = dy;
+                geometry &= seen.Add(dx + "," + dy) && dx % 20 == 0 && dy % 20 == 0 && Math.Abs(dx) <= 80 && Math.Abs(dy) <= 80;
+                for (int i = 0; i < candidate.Length; i++)
+                {
+                    deterministic &= Same(candidate[i], repeated[i]);
+                    geometry &= candidate[i].X - dx == original[i].X && candidate[i].Y - dy == original[i].Y &&
+                        candidate[i].Scale == original[i].Scale && candidate[i].Width == original[i].Width && candidate[i].Height == original[i].Height &&
+                        translated[i].X == candidate[i].X + 123 - 376 && translated[i].Y == candidate[i].Y + 234 - 386;
+                }
+                string problem = S3FixturePlan.ValidateActive(candidate, false, (x, y) => { calls++; return new S3TileCheck("controlled occupied search region", 0); }, out int ignored);
+                if (problem != null && problem.Contains("controlled occupied search region")) rejected++;
+            }
+            T("all64 candidates deterministic without reused result arrays", deterministic && !ReferenceEquals(seed, S3FixturePlan.CreateCandidate(scales, 0, 376, 386)));
+            T("all64 unique lattice translations preserve full reservations", geometry && seen.Count == 64);
+            T("all64 candidates ordered by closest distance then row and column", order);
+            T("all64 rejected candidates terminate after64 controlled inspections", rejected == 64 && calls == 64);
+            foreach (int bad in new[] { -1, 64, int.MinValue, int.MaxValue })
+            {
+                bool refused = false; try { S3FixturePlan.CreateCandidate(scales, bad, 376, 386); } catch (ArgumentOutOfRangeException) { refused = true; }
+                T("out-of-range candidate refused " + bad, refused);
+            }
+            foreach (int bad in new[] { int.MinValue, int.MaxValue })
+            {
+                bool xRefused = false, yRefused = false;
+                try { S3FixturePlan.CreateCandidate(scales, 0, bad, 386); } catch (OverflowException) { xRefused = true; }
+                try { S3FixturePlan.CreateCandidate(scales, 0, 376, bad); } catch (OverflowException) { yRefused = true; }
+                T("full candidate envelope coordinate overflow refused " + bad, xRefused && yRefused);
+            }
+            var detached = S3FixturePlan.CreateCandidate(scales, 0, 376, 386);
+            scales[0] = 1;
+            T("candidate geometry does not retain mutable native scales", detached[0].Scale == 7);
+            bool wrongScales = false; try { S3FixturePlan.CreateCandidate(scales, 0, 376, 386); } catch (ArgumentException) { wrongScales = true; }
+            T("candidate retains native scale contract", wrongScales);
+        }
+
+        private static void ActiveReservations()
+        {
+            var plan = S3FixturePlan.Create(new[] { 7, 4, 4, 4, 4 });
+            var keep = plan[0];
+            S3TileCheck OccupiedKeep(int x, int y) => x >= keep.Left && x <= keep.Right && y >= keep.Top && y <= keep.Bottom
+                ? new S3TileCheck("existing occupied Keep", 0) : new S3TileCheck(null, 7);
+            T("new Keep still inspects occupied Keep envelope", S3FixturePlan.ValidateActive(plan, true, OccupiedKeep, out int height)?.Contains("existing occupied Keep") == true);
+            int calls = 0;
+            var seen = new HashSet<string>();
+            string problem = S3FixturePlan.ValidateActive(plan, false, (x, y) => { calls++; seen.Add(x + "," + y); return OccupiedKeep(x, y); }, out height);
+            T("reused Keep skips only its occupied envelope and starts actual new height", problem == null && height == 7 && calls == 256 && seen.Count == 256 && calls <= S3FixturePlan.MaximumTileChecks);
+            bool fullNewEnvelopes = true;
+            for (int i = 1; i < plan.Length; i++)
+                for (int y = plan[i].Top; y <= plan[i].Bottom; y++)
+                    for (int x = plan[i].Left; x <= plan[i].Right; x++) fullNewEnvelopes &= seen.Contains(x + "," + y);
+            T("reused Keep checks every tile of all four new envelopes", fullNewEnvelopes);
+            var ignoredKeep = (S3Footprint[])plan.Clone(); ignoredKeep[0] = new S3Footprint(int.MaxValue, int.MinValue, 0);
+            T("reused Keep row is entirely excluded from reservation validation", S3FixturePlan.ValidateActive(ignoredKeep, false, Open, out height) == null);
+            T("new Keep mode still rejects invalid row0", S3FixturePlan.ValidateActive(ignoredKeep, true, Open, out height)?.Contains("index 0") == true);
+            var overlap = (S3Footprint[])plan.Clone(); overlap[2] = plan[1]; calls = 0;
+            T("reused Keep rejects overlapping new envelopes before inspection", S3FixturePlan.ValidateActive(overlap, false, (x, y) => { calls++; return Open(x, y); }, out height)?.Contains("overlap") == true && calls == 0);
+            var bounds = (S3Footprint[])plan.Clone(); bounds[1] = new S3Footprint(1, plan[1].Y, 4); calls = 0;
+            T("reused Keep rejects new envelope bounds before inspection", S3FixturePlan.ValidateActive(bounds, false, (x, y) => { calls++; return Open(x, y); }, out height)?.Contains("index 1") == true && calls == 0);
+            foreach (string refusal in new[] { "outside actual map", "occupied new footprint", "not walkable" })
+            {
+                string captured = refusal; calls = 0;
+                problem = S3FixturePlan.ValidateActive(plan, false, (x, y) => { calls++; return new S3TileCheck(captured, 0); }, out height);
+                T("reused Keep still propagates new tile refusal " + refusal, problem?.Contains(refusal) == true && calls == 1);
+            }
+            calls = 0;
+            problem = S3FixturePlan.ValidateActive(plan, false, (x, y) => { calls++; return new S3TileCheck(null, x == plan[4].Right && y == plan[4].Bottom ? 8 : 7); }, out height);
+            T("reused Keep rejects new height mismatch at final tile within256 checks", problem?.Contains("height 8 differs from 7") == true && calls == 256);
+            T("reused Keep rejects invalid actual new height", S3FixturePlan.ValidateActive(plan, false, (x, y) => new S3TileCheck(null, -1), out height)?.Contains("invalid height") == true);
+            T("reused Keep still requires five rows and an inspector", S3FixturePlan.ValidateActive(new S3Footprint[4], false, Open, out height) != null &&
+                S3FixturePlan.ValidateActive(plan, false, null, out height) != null);
+        }
+
+        private static void EconomicAdmission()
+        {
+            string native = S3FixturePlan.NativeSha256, managed = S3EconomicContract.ManagedSha256, map = S3EconomicContract.MapSha256;
+            T("economic gate accepts exact three-file identity", S3EconomicContract.ValidateHashes(native, managed, map) == null);
+            T("economic gate identity is case insensitive", S3EconomicContract.ValidateHashes(native.ToUpperInvariant(), managed.ToUpperInvariant(), map.ToUpperInvariant()) == null);
+            foreach (string bad in new[] { null, new string('0', 64), "unreadable(IOException)" })
+            {
+                T("economic native hash failure refused " + (bad ?? "null"), S3EconomicContract.ValidateHashes(bad, managed, map) != null);
+                T("economic managed hash failure refused " + (bad ?? "null"), S3EconomicContract.ValidateHashes(native, bad, map) != null);
+                T("economic map hash failure refused " + (bad ?? "null"), S3EconomicContract.ValidateHashes(native, managed, bad) != null);
+            }
+            bool Ready(bool sim = true, bool editor = false, int nativeMode = 2, int managedMode = 2, bool build = true,
+                int snapshot = 2, bool networked = false, bool multiplayer = false, int player = 1) =>
+                S3EconomicContract.OrdinaryReady(sim, editor, nativeMode, managedMode, build, snapshot, networked, multiplayer, player);
+            T("ordinary economic lifecycle baseline admitted", Ready());
+            T("ordinary economic lifecycle requires running simulation", !Ready(sim: false));
+            T("ordinary economic lifecycle refuses editor", !Ready(editor: true));
+            T("ordinary economic lifecycle requires native mode2", !Ready(nativeMode: 0));
+            T("ordinary economic lifecycle requires managed mode2", !Ready(managedMode: 0));
+            T("ordinary economic lifecycle requires build-map flag", !Ready(build: false));
+            T("ordinary economic lifecycle requires native snapshot mode2", !Ready(snapshot: 0));
+            T("ordinary economic lifecycle refuses networked game", !Ready(networked: true));
+            T("ordinary economic lifecycle refuses director multiplayer", !Ready(multiplayer: true));
+            T("ordinary economic lifecycle requires local player1", !Ready(player: 0) && !Ready(player: 2));
+            var ticks = new S3EconomicReadyTicks(100);
+            T("economic tick admission refuses pre-load and same load tick", !ticks.Observe(99, true) && !ticks.Observe(100, true));
+            T("economic tick admission requires two distinct fresh ready ticks", !ticks.Observe(101, true) && !ticks.Observe(101, true) && ticks.Observe(102, true));
+            ticks = new S3EconomicReadyTicks(100);
+            bool reset = !ticks.Observe(101, true) && !ticks.Observe(102, false) && !ticks.Observe(103, true) && ticks.Observe(104, true);
+            T("economic tick readiness loss resets admission", reset);
+            ticks = new S3EconomicReadyTicks(100);
+            reset = !ticks.Observe(101, true) && !ticks.Observe(100, true) && !ticks.Observe(101, true) && ticks.Observe(102, true);
+            T("economic pre-load tick resets a partial fresh admission", reset);
+        }
+
         internal static (int Passed, int Failed) Run()
         {
             passed = failed = 0;
@@ -66,6 +208,18 @@ namespace ByzantineSelfTest.GuardTests
             int[] scales = { 7, 4, 4, 4, 4 };
             var plan = S3FixturePlan.Create(scales);
             T("five centered native-scale reservations pass controlled160 bounds", S3FixturePlan.ValidateAll(plan, Controlled160Diamond, out int height) == null && height == 0);
+            // Exact installed577 geometry is a fixed400 center, mapSize/2
+            // radius. This predicate controls only native bounds, not terrain.
+            int world200Checks = 0;
+            var noKeep200 = S3FixturePlan.CreateCandidate(new[] { 7, 4, 4, 4, 4 }, 0, 376, 386);
+            string noKeep200Problem = S3FixturePlan.ValidateActive(noKeep200, true, (x, y) =>
+            {
+                world200Checks++;
+                return new S3TileCheck(x < 0 || y < 0 || x >= 800 || y >= 800 ||
+                    Math.Abs(x - 400) + Math.Abs(y - 400) > S3EconomicContract.WorldSize / 2 ? "outside controlled200 diamond" : null, 0);
+            }, out int world200Height);
+            T("no-Keep world200 candidate0 full native envelopes fit fixed400 diamond", noKeep200Problem == null && world200Height == 0 && world200Checks == S3FixturePlan.MaximumTileChecks);
+
             T("native scale input copied, not retained", plan[0].Scale == 7 && plan[2].Scale == 4);
             scales[0] = 1; T("input mutation does not change plan", plan[0].Scale == 7);
             var seen = new HashSet<string>(); int calls = 0;
@@ -115,6 +269,9 @@ namespace ByzantineSelfTest.GuardTests
                 !S3FixturePlan.AcceptsNativeHash(null) && !S3FixturePlan.AcceptsNativeHash("unreadable(IOException)") && !S3FixturePlan.AcceptsNativeHash(new string('0', 64)));
             T("Keep nominal scale differs from complete reservation", plan[0].Scale == 7 && plan[0].Width == 12 && plan[0].Height == 15 && S3FixturePlan.Count == 5 && S3FixturePlan.ExpectedCreated == 13);
             Topology(plan);
+            CandidateSearch();
+            ActiveReservations();
+            EconomicAdmission();
             Console.WriteLine($"S3FixturePlanTests: {passed} PASS, {failed} FAIL");
             return (passed, failed);
         }

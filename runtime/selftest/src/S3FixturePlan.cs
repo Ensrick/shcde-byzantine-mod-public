@@ -39,7 +39,7 @@ namespace ByzantineSelfTest
         // Exact FBCB mapper decoder + a7=0 Keep74DA0/Stores76E80 constructor tables.
         // This is a file-identity contract, not a claim about the whole loaded image.
         internal const string NativeSha256 = "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2";
-        internal const int Count = 5, ExpectedCreated = 13, Clearance = 2, MaximumScale = 7, Pitch = 20;
+        internal const int Count = 5, ExpectedCreated = 13, Clearance = 2, MaximumScale = 7, Pitch = 20, MaximumCandidates = 64;
         internal const int MaximumTileChecks = (12 + 4) * (15 + 4) + 4 * (4 + 4) * (4 + 4);
         private static readonly int[] Types = { 40, 1, 19, 11, 15 };
         private static readonly S3FixturePart[] KeepParts =
@@ -57,6 +57,7 @@ namespace ByzantineSelfTest
 
         internal static bool AcceptsNativeHash(string actual) => string.Equals(actual, NativeSha256, StringComparison.OrdinalIgnoreCase);
         internal static int ExpectedType(int index) => Types[index];
+        internal static int ExpectedCreatedFor(bool placeKeep) => placeKeep ? ExpectedCreated : Count - 1;
 
         internal static S3Footprint[] Create(int[] actualScales)
         {
@@ -68,6 +69,39 @@ namespace ByzantineSelfTest
                 int expected = i == 0 ? 7 : 4;
                 if (actualScales[i] != expected) throw new ArgumentException("S3 FBCB native scale differs at index " + i + ": " + actualScales[i] + ", expected " + expected);
                 result[i] = new S3Footprint(376 + columns[i] * Pitch, 386 + rows[i] * Pitch, expected, i == 0 ? 12 : 4, i == 0 ? 15 : 4);
+            }
+            return result;
+        }
+
+        // Candidate zero preserves Create's geometry at the supplied seed. Then
+        // visit the closest pitch-sized lattice offsets, ties by Y then X. The
+        // first 64 offsets all fit [-4,4]; this finite search cannot expand.
+        internal static S3Footprint[] CreateCandidate(int[] actualScales, int candidate, int seedX, int seedY)
+        {
+            if (candidate < 0 || candidate >= MaximumCandidates) throw new ArgumentOutOfRangeException(nameof(candidate));
+            var result = Create(actualScales);
+            int next = 0, dx = 0, dy = 0;
+            bool found = false;
+            for (int distance = 0; distance <= 32 && !found; distance++)
+                for (int y = -4; y <= 4 && !found; y++)
+                    for (int x = -4; x <= 4; x++)
+                    {
+                        if (x * x + y * y != distance) continue;
+                        if (next++ != candidate) continue;
+                        dx = x; dy = y; found = true; break;
+                    }
+            if (!found) throw new InvalidOperationException("S3 candidate lattice is incomplete.");
+            for (int i = 0; i < result.Length; i++)
+            {
+                var item = result[i];
+                long x = (long)seedX + item.X - 376 + dx * Pitch;
+                long y = (long)seedY + item.Y - 386 + dy * Pitch;
+                // Validate the entire clearance envelope before converting to
+                // int, including seeds that are outside the actual map bounds.
+                if (x - Clearance < int.MinValue || y - Clearance < int.MinValue ||
+                    x + item.Width - 1 + Clearance > int.MaxValue || y + item.Height - 1 + Clearance > int.MaxValue)
+                    throw new OverflowException("S3 candidate coordinates overflow the reservation envelope.");
+                result[i] = new S3Footprint(checked((int)x), checked((int)y), item.Scale, item.Width, item.Height);
             }
             return result;
         }
@@ -96,19 +130,26 @@ namespace ByzantineSelfTest
             return matched == (1 << count) - 1 ? null : "missing captured part";
         }
 
-        internal static string ValidateAll(S3Footprint[] plan, Func<int, int, S3TileCheck> inspect, out int height)
+        internal static string ValidateAll(S3Footprint[] plan, Func<int, int, S3TileCheck> inspect, out int height) =>
+            ValidateActive(plan, true, inspect, out height);
+
+        // A reused Keep main record is separately identity-validated by the native
+        // fixture. Its occupied reservation must not be inspected as new land.
+        // All four new envelopes still require disjoint, open, flat terrain.
+        internal static string ValidateActive(S3Footprint[] plan, bool placeKeep, Func<int, int, S3TileCheck> inspect, out int height)
         {
             height = -1;
             if (plan == null || plan.Length != Count || inspect == null) return "five reservations and a tile inspector are required";
-            for (int i = 0; i < plan.Length; i++)
+            int first = placeKeep ? 0 : 1;
+            for (int i = first; i < plan.Length; i++)
             {
                 if (!ValidReservation(plan[i])) return "invalid reservation at index " + i;
-                for (int j = 0; j < i; j++)
+                for (int j = first; j < i; j++)
                     if (plan[i].Left <= plan[j].Right && plan[j].Left <= plan[i].Right &&
                         plan[i].Top <= plan[j].Bottom && plan[j].Top <= plan[i].Bottom)
                         return "clearance envelopes overlap at indices " + j + "/" + i;
             }
-            for (int i = 0; i < plan.Length; i++)
+            for (int i = first; i < plan.Length; i++)
             {
                 string problem = ValidateOne(plan[i], inspect, height, out int seen);
                 if (problem != null) return "index " + i + ": " + problem;

@@ -65,7 +65,7 @@ namespace ByzantineSelfTest
         private long _readEndSeq = -1;   // listener sequence right after the census read LogOutput.log
         private ScenarioS1 _s1;
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
-        private ScenarioS3 _s3;
+        private S3EconomicFixture _s3;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
 
@@ -122,10 +122,10 @@ namespace ByzantineSelfTest
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
             Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckLateErrors);
             if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
-            else Ev.Expect(CheckEditorMap);
+            else if (Decision.Scenario != "S3") Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
-            if (Decision.Scenario == "S3") Ev.Expect(ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
+            if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
                 "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : "batch", "graphics_flag", Decision.GraphicsStartup,
                 "batch_mode", Application.isBatchMode, "private_desktop", Decision.DesktopName, "utc", Evidence.Utc());
@@ -237,6 +237,12 @@ namespace ByzantineSelfTest
 
                     case Stage.Census:
                         Census();
+                        if (Decision.Scenario == "S3")
+                        {
+                            _s3 = new S3EconomicFixture(this);
+                            _stage = Stage.Scenario;
+                            return;
+                        }
                         Advance(Decision.GraphicsStartup ? Stage.GraphicsStartup : Stage.EditorMap, 30f);
                         return;
 
@@ -271,12 +277,6 @@ namespace ByzantineSelfTest
                         if (Decision.Scenario == "S2")
                         {
                             _s2 = new ScenarioS2(this);
-                            _stage = Stage.Scenario;
-                            return;
-                        }
-                        if (Decision.Scenario == "S3")
-                        {
-                            _s3 = new ScenarioS3(this);
                             _stage = Stage.Scenario;
                             return;
                         }

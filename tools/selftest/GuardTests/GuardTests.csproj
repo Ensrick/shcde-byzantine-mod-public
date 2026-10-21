@@ -25,6 +25,7 @@
     <Compile Include="S2PreparedStubQualifierTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\S2PreparedStubQualifier.cs" Link="S2PreparedStubQualifier.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\S3FixturePlan.cs" Link="S3FixturePlan.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\S3EconomicContract.cs" Link="S3EconomicContract.cs" />
     <Compile Include="GraphicsGuardTests.cs" />
     <Compile Include="GraphicsStartupTests.cs" />
     <Compile Include="ViewModelReadinessTests.cs" />
