@@ -480,3 +480,66 @@ same FBCB image used by the actual fixture gate. No Medium forging, pickup,
 delivery, rejected-deposit bookkeeping, delete/retry/save acceptance or pending
 transaction-stub activation follows from this setup result. Those remain open.
 
+## Ordinary fixture packaged; lifetime candidate qualified offline, 2026-10-21
+
+Diagnostic source `f4c645b1` now uses the actual Free Build lifecycle, exact
+native/managed/Cactus Valley file gates, fresh two-tick ordinary readiness,
+existing-Keep reuse or the audited thirteen-part fixture, and a bounded native
+terrain search. Its source peer passed after correcting deadline ordering.
+Actual linked GuardTests pass798/0; the committed rebuild passes172 bindings
+and both single-target static ABI checks without warnings. The net481 build
+retains the existing Cecil MSB3277 family with no compiler errors. Exact DLL
+`f93fde9a`/414720B has ProductVersion0.1.0 plus the full source commit. One
+corpus was reused after forty Git/LF parity checks; the preceding private DLL
+was preserved. The Root admission helper's first legacy-receipt-key refusal
+occurred before source mutation and remains preserved separately.
+
+The maintained DryRun refuses **only RAM:11.8GiB available,13GiB required**.
+Its whole-install ABI is32 assemblies/14 warnings; committed provenance,
+harness ABI and172 bindings pass. No game or lock was started, no test plugin
+was installed, and all43 selected inputs remain unchanged. A later read was
+12.219GiB, still below admission. Therefore actual ordinary-map loading,
+native employment and runtime Saves/desktop checks remain PENDING. This is not
+a first-launch handoff to the author. Closed preflight297ce9fa is under
+`_work/startup-resume-20261020-1/s3-economic-employment-validation-1/`.
+
+The separate five-path lifetime prototype remains **private, held and
+unadmitted**. It caches all typed Originals before any Enable, derives exact
+owned entry expectations from the pinned public backend, retains the complete
+native/outer graph after activation begins, and preserves active policy/save
+support when rejecting hot disposal. No counter value is treated as quiescence.
+Its pure patch construction is shared with actual-source Iced vector checks;
+the accounting and delivery-emitter decisions remain at the held predecessor.
+
+Actual offline qualification passes25,864 assertions:37 selection,3192 Medium
+(including410 encoding),4989 visual-plan,17474 market and172 startup/lifetime.
+The112 added checks are39 lifetime and73 patch vectors. The ordinary production
+build has zero warnings/errors. Both static ABI reports link one assembly with
+zero errors and **one NATIVE-SITE-SHARED warning**: continuation13DA17,+16
+overlaps the SE observation at13DA1E,+15. The actual patch entry13D9DC/span18
+is disjoint by source; continuation/coexistence behavior is still unverified.
+This warning is retained, rather than described as warning-free qualification.
+
+The five-phase Job exits0 in6.953s, peak271785984B, owned active0 and both typed
+handle closes1. All77 actual pins (73 declared plus four controls) and persistent
+environment values/types match before/after/fresh. Canonical protected sources
+and held preimages match. Fresh index equality to the earlier f4 checkpoint is
+separate from job bookends; this Job did not capture an index-before row. Exact
+private DLL2d585a92/91136B and closeout14ea4e46 are retained under
+`_work/startup-resume-20261020-1/p11-lifetime-qualification-plan-1/`.
+
+No native detour was prepared or activated, executable hook buffer allocated,
+target callback invoked, production source admitted or game installation changed
+by this qualification. Partial feature publication/continued gameplay, capacity
+and free-space native caller locking, entry ownership, full Medium production,
+delivery/retry/delete/save and author acceptance remain unqualified. The
+prototype is not an installable correction against the older canonical economy.
+
+Fresh official API receipts in
+`_work/startup-resume-20261020-1/dependency-currency-20261021-1/` identify staged
+2.14.3/5cb as CURRENT and installed2.14.2/577 as OUTDATED. Current-stack static
+ABI here is diagnostic compatibility only. The separately staged main18 bundle
+is unchanged and uninstalled; exact2.14.3 approval and maintained transaction
+gates remain required. No loading-time or RAM improvement is claimed from these
+offline checks or the refused launch. P-11 remains OPEN.
+
