@@ -610,3 +610,32 @@ Actual ordinary-map employment, callback ownership, native publication and
 coexistence, partial-startup behavior, full Medium production/delivery/retry/save
 and author acceptance remain unqualified. P-11 and performance work stay OPEN.
 
+## October21 actual ordinary-map S3: fixture refusal before employment
+
+The committed f4/f93 harness ran on installed SE5cb/main18. Ordinary FreeBuild
+admission passed at two distinct ticks: simulation true, editor false,
+native/managed mode2, BUILD true, player1 and networking false. Native fixture
+setup then stopped on CreatePrefab(1,376,386,MAPPER_KEEP1,7,0,true,false).
+High-level Pre/Post each fired once; opaque return0, accepted/corePre/corePost0,
+with no overflow. Armorer employment remains required-SKIP and untested.
+
+Pinned native6D580 can return after validator77E60 sets placement blocked before
+Keep dispatch; another later early-return gate exists. Existing evidence does
+not capture the actual call receiver, finalized arguments or validation state,
+so it does not establish which branch rejected placement. Cached77E60
+decompilation itself is incomplete. An unload-map receiver is not evidence of
+the CreatePrefab receiver. No bypass or fabricated employment is justified.
+Next bounded work is current5cb contract qualification and passive scalar/
+occupancy/validation observations of one call, preserving all placement guards.
+Do not rerun the unchanged fixture or treat terrain reservation as placement
+admission. No private P11 diagnostics or new production transaction hooks were
+installed during this run.
+
+Natural exit0 after35.024s,7.066116GiB peak commitment/16GiB cap,
+3.840870GiB game working-set peak. Full restoration/lock/process checks pass;
+raw8PASS/2FAIL/1 required SKIP remains FAIL (Animals plus fixture). Native
+read-null diagnostic pair is preserved. Full Medium production/delivery/retry/
+save and author acceptance remain OPEN. Evidence under
+`_work/startup-resume-20261020-1/resume-20261021-2017-1/s3-economic-main18-1/`:
+`CLOSED_READONLY_ANALYSIS.json` (7a0359ba) and
+`EXISTING_LOG_RECEIVER_ADDENDUM.json` (afd30c2d).

@@ -418,3 +418,33 @@ and the install lock is free. Raw local evidence is under
 independent closeout `6f6383b2` and Root closure `18916554`. The production
 installation and settings were restored; the observer remains default-off.
 
+## October21 installed main18: measured travel and consumed cadence
+
+Actual S2 byz-20261021-163705-09a683 ran on SE5cb/main18 with the committedf93
+harness and accepted067b28ad targets. Every expected Byzantine key had8 clean
+legs;24 units produced192 unit-leg records.
+
+| Unit | Measured pace | Same-route reference |
+| --- | --- | --- |
+| Hoplite |16 ticks/tile |1.000x Spearman;1.500x Crossbowman |
+| Fire Siphoner |24 ticks/tile |1.000x Crossbowman |
+| Vanguard, both shapes |23.789474 ticks/tile |1.00552368x Crossbowman |
+
+The observed Vanguard pace meets its numeric target under Roster0.1.6.
+Its required target SKIP is drawn walking-gait coverage, not a measured pace
+miss. Sentinel/Icon each retain three required gaps: intra-tick writer coverage,
+field consistency and drawn gait. Zero visible OnTick flips does not prove
+complete writer history. Consumed observer counts are descriptive and do not
+waive those checks:157,776 decisions =96,878 waits +60,898 step-attempt-eligible;
+zero mismatches/gaps/faults/overflow, eight CSVs agree with JSON. Capture disabled
+and entries restored/rooted at retirement; quiescence/native disposal were not
+asserted before process exit. Current economic S3 does not cover drawn gait.
+
+Natural0 after131.231s;9.526302GiB peak commitment/16GiB cap,
+4.546375GiB game working-set peak. Full restoration and source/input/process/
+ABI/lock checks pass. Raw269PASS/1 Animals FAIL/8 required SKIP remains FAIL and
+incomplete; native diagnostic artifacts remain preserved. This supersedes only
+the earlier lack of measured travel for these exact routes/cohort. Combat,
+ordinary play, complete writer/gait coverage and author acceptance remain OPEN.
+Closed evidence: `_work/startup-resume-20261020-1/resume-20261021-2017-1/`
+`s2-main18-1/CLOSED_READONLY_ANALYSIS.json` SHA c2600103.

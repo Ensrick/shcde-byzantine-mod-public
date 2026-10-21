@@ -87,3 +87,33 @@ closed-readback-1/CLOSED_READBACK.json, SHA256 c3cabd9173efa0bce294af21dbfede5c9
 The source correction is committed for controlled rollout; no live update or
 game launch occurred in this phase. Exact-version authorization, fresh locked
 compatibility checks and agent launch remain pending. This is not a stall fix.
+## October21 approved update, actual failure and corrected installation
+
+The author approved official SE2.14.3 and the frozen18-file bundle. The first
+actual transaction passed ABI32/SDK11, then failed replacing existing
+`msvcp140.dll`: PowerShell converted `$null` to an empty backup path for
+`File.Replace`. The complete old cohort was restored and passed native ABI32
+with14 warnings. All18 preimages, oldSE577f9aab, logs and failed candidates were
+preserved; the lock released and persistent environment values/types matched.
+
+Commit c4c8d98a supplies `[NullString]::Value` while retaining atomic replacement.
+The frozen failed helper reproduces the exact exception. Two actual-helper
+RED/GREEN cases and16 controlled updater cases pass, including existing-file
+replacement, additions, late failure and complete restoration before ABI.
+Root independently reviewed the narrow helper/test diff. The fixture controls
+external authority/process/child/ABI boundaries; actual installation is separate.
+
+The approved retry installed officialSE5cb1c33b and all18 exact manifest5d898961
+payloads. Whole installed native ABI:32 targets,0 broken/errors,14 preserved
+warnings. Preparation's fifteenth warning is solely the comparison that
+GameUnit.r_AttackingUnitGlobalId was absent from the old SE. Currency CURRENT,
+owner preimages, settings, unrelated plugins and environment checks pass.
+Actual G0/S1/S2/S3 launches exited0 and restored their complete test environments;
+raw QA failures and required gaps remain open in their owning issues.
+
+Local immutable evidence: `_work/startup-resume-20261020-1/resume-20261021-2017-1/`
+`failed-update-evidence/PRESERVED.json`, `atomic-null-fix-20261021-1/QUALIFICATION.json`
+(5cf7b417); successful transaction/readback under sibling
+`resume-20261021-se2143-retry1/CLOSED_INSTALL_READBACK.json`.
+This supersedes the earlier rollout-pending/no-live-attempt status, and does not
+establish that the update fixed the original startup incident.

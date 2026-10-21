@@ -231,3 +231,34 @@ remains open. [Current
 reproduction](../../../docs/issues/placement-freeze-20261012/REPORT.md#2026-10-20-current-dds-placement-reproduction).
 
 </details>
+## October21 actual SE2.14.3/main18 placement observation
+
+The new installed cohort includes Preview6d904c3e/C1 metadata indexing and
+Heraldry79277508/FastHash. The earlier statements that those corrections were
+uninstalled are historical; later digest reuse remains uninstalled.
+Single maintained batch S1 byz-20261021-163110-5eb3a9 (f93 harness,100ms limit)
+completed30 stock and39 Byzantine placements. Both readback phases found all69
+units with no identity, owner or HP mismatches. No placement fallback/refusal,
+art-stat failure or positive DeferredArt failure window was recorded.
+
+Fourteen of39 Byzantine windows exceeded100ms:14/26 new-page windows and0/13
+reused-page windows. Largest recorded frames were Border Rider276.5832ms,
+Vanguard250.9949ms and Sentinel205.6086ms. Stock windows recorded no over-limit
+frame; largest stock call was8.3187ms. Zero in a slow-frame record is not a
+zero-duration stock-frame claim. Twenty capped window logs limit phase coverage.
+Heraldry's150 logged capture scopes had median5.44055ms/max45.1873ms;183 hashes
+had median0.092ms/max19.1165ms. Capture is inclusive and sampled; do not sum
+nested timers or claim whole-run phase totals. The worst placement capture was
+38.8393ms. These scopes do not explain the entire276.6ms worst frame.
+
+Natural exit0 after123.667s;9.95714GiB peak commitment/12GiB cap,
+4.61855GiB game working-set peak. Full restoration/ABI/lock/process checks pass.
+Raw QA remains102PASS/2FAIL/10 optional SKIP: Animals refusal and PERF-02;
+Border Rider's rejected-art guard is known. A native read-null report/dump is
+preserved despite exit0. This is one uncontrolled-cache CPU/batch observation,
+not interactive rendering, audio, input or author acceptance. PERF-02 stays OPEN.
+
+Evidence: `_work/startup-resume-20261020-1/resume-20261021-2017-1/s1-main18-1/`
+`CLOSED_READONLY_ANALYSIS.json` (c72fb6b5) and `NATIVE_DIAGNOSTIC_ADDENDUM.json`
+(d5232ca8). Earlier27/39 and1,485.891ms are a different cohort, not a causal
+comparison or a new repeated median.

@@ -950,3 +950,51 @@ parent. Installation still requires approval for SE 2.14.3, fresh maintained
 dependency/cohort gates and the shared lock/rollback transaction. Actual silent
 G0, placement measurements and native gameplay verification precede any author
 handoff. The original startup and per-action slowdown issues remain open.
+## October21 installed main18: actual launch and bounded runtime checks
+
+Official SE2.14.3/5cb1c33b plus frozen18 manifest5d898961 is installed. Actual
+Preview0.1.15/6d904c3e already contains C1's immutable metadata index and bounded
+DDS-header route; older source-only paragraphs above are historical. Units is
+0.1.74/9a49091d; Heraldry79277508 contains FastHash. Digest reuse is still held.
+All32 installed assemblies pass native ABI with14 unchanged overlap warnings;
+the eleven SDK contracts also pass. Existing configuration and unrelated files
+are preserved. The installer failure and exact typed-null repair are recorded
+in DEP-TXN-01 rather than concealed as a successful first attempt.
+
+Actual silent G0 byz-20261021-162752-12d9ff used the committed f4c645b1/f93fde9a
+harness, ordinary muted windowed graphics on a never-activated private desktop,
+180s outer/90s driver,12GiB cap and unchanged11GiB startup/4and8GiB kill floors.
+The external menu observation interval is28.7317273–28.9922177s. Nearest process
+memory is6.482563GiB private and3.607010GiB working set. Sampled private peak is
+8,937,730,048B; authoritative Job committed peak is reported separately in the
+closed receipt.79 Unity Updates and60 subsequent render-hook callbacks over
+17.209s passed; this does not prove pixels, Present completion, audio or input.
+
+The game exited naturally0. All six restoration steps/30 actions succeeded,
+5,011 protected hashes and5,111 other listings matched, Saves remained unchanged,
+all owned processes exited and the lock released. Raw overall remains FAIL:
+Animals refuses the unreviewed SE; the known Border Rider Preview guard also
+refuses. Five exception blocks include echoed versions of that refusal.
+SE also emitted a native read-null access-violation report/dump while the process
+continued to exit0. Its cause and first-chance/unhandled origin are unestablished.
+Preserved artifacts are not dismissed by a successful menu observation.
+
+This first new-cohort observation is uncontrolled-cache. Earlier runs and
+preflight hashing warm files; the old37.6–37.9s median belongs to a different
+cohort. No repeated median, cold-launch, memory reduction or causal DDS/SE claim
+follows. Current Framework0.3.2's catalog stage still records4,695ms for86,392
+resources; its enclosing HUD-pack5,182ms is inclusive and must not be added.
+Subsequent Framework0.3.3 installation/launch is a separate controlled change.
+
+Actual S1 completed all69 placements and both identity/owner/HP readback phases;
+PERF-02 remains open for14 over-limit Byzantine windows. S2 measured all11 keys
+on8 clean legs, with8 required writer/gait gaps. S3 reached ordinary FreeBuild
+but refused native Keep creation before employment. These remain separate
+coverage facts, not full-game acceptance. See the linked placement, speed and
+economic audit records.
+
+Closed evidence under `_work/startup-resume-20261020-1/resume-20261021-2017-1/`:
+`g0-main18-1/CLOSED_READBACK.json`, `s1-main18-1/CLOSED_READONLY_ANALYSIS.json`
+(c72fb6b5), `s2-main18-1/CLOSED_READONLY_ANALYSIS.json` (c2600103), and
+`s3-economic-main18-1/CLOSED_READONLY_ANALYSIS.json` (7a0359ba).
+Author handoff remains pending the raw diagnostic failures and visual/feel QA.
