@@ -1151,3 +1151,30 @@ The [S3 closeout](../../../runtime/economy/DEPOSIT_HOOK_AUDIT.md#october21-one-s
 records exact producer ordering, default ForceBlock semantics, bounded static
 mapper60 conditions and the remaining measurement boundary. PERF-01 and
 economic/Garrison acceptance remain OPEN.
+## October21 missing plugin metadata: packaging decision remains open
+
+Exact official SE2.14.3 source4014ca67 confirms that a valid loose-folder
+info.json admits an asset provider. Manifest1 (BepInEx) does not disable that
+path. Registration indexes the folder and can register Override/Patches,
+Locales and Scripts/init.lua; AssetMode Local only suppresses global Override
+indexing. Missing metadata therefore cannot be corrected as a display-only
+change. No direct Bep config rewrite appears in this loader path.
+
+Saved S3 inventory/log evidence retains all three missing-info errors. Audio
+contains DLL+BowShots.dat, Hoplite one DLL, and Heraldry339 flat files including
+333 DDS pages; none has the special registration subtrees. Heraldry is a shared
+art helper, without an established separate Bep plugin loading row. Adding its
+metadata creates a new provider/lobby entry. Audio/Hoplite metadata can override
+their existing Bep lobby declarations. Omitted NetworkMode defaults clientside,
+whereas bare Bep plugins currently use gameplay-affecting fallback. Every new
+asset registration also changes the aggregate GUID/version hash, even with
+explicit NetworkMode1 and Local mode. Manifest1/Local/NetworkMode1 with exact
+owned GUID/version and no update URL is only a conservative proposal, requiring
+a packaging/network-policy decision and later compatibility validation.
+
+No metadata was added or activated; no build/runtime/network test occurred.
+Bow-only and10% hurt-filter policy/quarantine remain unchanged. These errors
+and PERF-01 stay OPEN. Exact source paths/lines, defaults, inventory hashes and
+uninstalled proposals are frozen at
+`_work/startup-resume-20261020-1/resume-20261021-2017-1/`
+`se2143-missing-info-source-audit-1/CONTRACT_READBACK.json` (18d6d82d).
