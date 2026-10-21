@@ -1031,3 +1031,39 @@ claimed. PERF-01 and author handoff remain pending their outstanding gates.
 Closed local evidence: `_work/startup-resume-20261020-1/`
 `resume-20261021-2017-1/framework033-install-1/CLOSED_INSTALL_READBACK.json`
 and `g0-framework033-1/CLOSED_READONLY_ANALYSIS.json`, SHA256 `8667e5c75e2bf7b1438f9f33b1f43a6eebbf2f4eb17aff4213ce3ea4bf4382d0`.
+## October21 retained native exception comparison and offline limit
+
+Read-only comparison of main18 G0, S1, S2, ordinary-economic S3 and the later
+Framework0.3.3 G0 finds one new native read-null report/dump pair in each run.
+All have64 frames with the same31 mapped Mono/Unity module-relative frames.
+Actual dump exception contexts show `cmp dword ptr [rax],0` (`83 38 00`) with
+RAX and RCX zero. The captured64-byte code neighborhoods agree after masking
+absolute address literals; their RIPs have no listed PE module attribution.
+These observations do not identify a managed method or responsible plugin.
+
+Report creation occurs4.468-4.861s after launch,13-20ms after the
+GetRadarFromFile detour-success log and480-611ms before the first lookUpText
+detour-success log. Exact released2.14.3 source4014ca67 places first translation
+Hook construction/trampoline generation in this interval. This is a supported
+initialization lead; the inspected setup contains no explicit null probe and
+its exact faulting JIT method/operand owner remains unresolved. Current Unity
+logs have no original NullReferenceException block for these five events.
+
+Tagged2.14.3 handler source writes the selected exception report/dump and returns
+EXCEPTION_CONTINUE_SEARCH. It records no first/second-chance or eventual handler
+disposition. The independently recorded natural exits0 do not erase the native
+exceptions or establish their cause. The native diagnostic remains open.
+
+Bounded offline JIT-resolution feasibility stops: all five dumps omit the exact
+eight-byte operand slot referenced by their captured code. Their Mono module
+records share one PDB identity; the corresponding PDB is absent from the checked
+runtime sibling and recorded build locations. The pinned Mono file is6ef9f938;
+no file/product version resource or exact Unity-fork JIT table layout authority
+was established. Earlier generic Mono layout comparisons remain leads only.
+No assumed table/pointer search, debugger, new capture, hook, build, game launch
+or dump copy was performed; no runtime correction follows from this readout.
+
+Closed local evidence is under `_work/startup-resume-20261020-1/`
+`resume-20261021-2017-1/native-av-readonly-1/`: `COMPARISON.json` (2072790f),
+`TIMING_AND_FINDINGS.json` (df44df3e) and `MONO_JIT_FEASIBILITY.json` (40991277).
+Raw reports/dumps remain preserved outside this sanitized comparison.
