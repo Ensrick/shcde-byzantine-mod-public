@@ -1,11 +1,11 @@
 {
   "schema": "border-rider-r169-stale-pilot-incident/1",
-  "recordedUtc": "2026-10-21T22:16:28.473672+00:00",
+  "recordedUtc": "2026-10-21T22:34:14.793567+00:00",
   "issues": [
     "FWP-D2-05",
     "U-BOR-06"
   ],
-  "state": "PILOT_PRESERVATION_VERIFIED_DOWNSTREAM_SOURCE_PROPOSED",
+  "state": "FINITE_FINISHPACK_VERIFIED_SEMANTIC_PENDING",
   "report": "R165 stopped after successful full standing_aim_3 raw render because an older incomplete one-facing finished pilot occupies the downstream path.",
   "earliestFailure": {
     "function": "r164/export_support.finished_receipt",
@@ -70,9 +70,10 @@
     "fullExportAndSemanticAudit": "OPEN",
     "completeVariantsAndAssembledReview": "OPEN",
     "DDSRuntimeConvergenceAndInstalledLaunch": "OPEN",
-    "authorAcceptance": "OPEN"
+    "authorAcceptance": "OPEN",
+    "actualFiniteFinishPack": "PASS_ROOT_CPU_RUN_AND_FULL_READBACK_SEMANTIC_PENDING"
   },
-  "review": "Root reviewed preservation source PASS and applied exact reviewed plan; post-preservation readback PASS. Final4GiB downstream source proposal still requires Root review and explicit execution authority; all full-bank/variant/runtime/author gates OPEN.",
+  "review": "Root reviewed and authorized exact preservation and finite4GiB finish/pack source/plan. Both CPU stages exited0; read-only full output/source/process closure PASS. This is partial export verification, not semantic/full-action/full-bank/variant/visual/runtime/game acceptance; all broader gates remain OPEN.",
   "actualPreservation": {
     "sourceCommit": "a9a12264e2775db336be2cf75c168f3864cfd934",
     "reviewer": "Root source review PASS before apply",
@@ -87,7 +88,7 @@
     "exportStarted": false
   },
   "downstreamProposal": {
-    "state": "SOURCE_PROPOSED_NOT_EXECUTED",
+    "state": "EXECUTED_FINISHPACK_COMPLETE_SEMANTIC_PENDING",
     "sourceSha256": "952fb349b0fe6aec1bb0b31f6fbe16a26c9cc62843eb3f87e968f367c7f3234c",
     "testSha256": "37e713dec92403b171f4590e69eb8f04378781bf4f18a7da14b84bda69e44ed2",
     "tests": 6,
@@ -98,7 +99,83 @@
     "initialFailedTestSourceSha256": "39b1c0cb1b304d947c2f2a28313f44a25facbc171a9405258e7d47af4b6c63b0",
     "finiteScope": "standing_aim_3 finish.py then pack.py; no semantic/beauty render or full29 loop",
     "storagePeakGiB": 4,
-    "sourceReviewAndExecution": "PENDING_ROOT_FINAL_REVIEW_AND_AUTHORIZATION",
-    "fullActionComplete": false
+    "sourceReviewAndExecution": "ROOT_REVIEWED_AUTHORIZED_EXACT_RUN_EXIT0",
+    "fullActionComplete": false,
+    "historicalSourceProposalState": "SOURCE_PROPOSED_NOT_EXECUTED"
+  },
+  "actualFinishPack": {
+    "sourceCommit": "b9d4f9aa64edb9882bd0403a04c57982558083b5",
+    "planSha256": "9920e2172bd75e9b3f459de332dfdb45afcdab2227156cf65b76896d8e2174e8",
+    "closedUtc": "2026-10-21T22:31:54.958350+00:00",
+    "outerExitCode": 0,
+    "workerPid": 25984,
+    "stages": [
+      {
+        "stage": "standing_aim_3/finish",
+        "log": "art/border_rider/production/r169/_work/finishpack-standing_aim_3-raw-e788f35f/logs/standing_aim_3_finish.txt",
+        "exit_code": 0,
+        "elapsed_seconds": 110.11,
+        "minimum_available_memory_bytes": 14649126912,
+        "stop_reason": null
+      },
+      {
+        "stage": "standing_aim_3/pack",
+        "log": "art/border_rider/production/r169/_work/finishpack-standing_aim_3-raw-e788f35f/logs/standing_aim_3_pack.txt",
+        "exit_code": 0,
+        "elapsed_seconds": 6.02,
+        "minimum_available_memory_bytes": 14666907648,
+        "stop_reason": null
+      }
+    ],
+    "counts": {
+      "phaseFacingPairs": 512,
+      "finishedFiles": 2561,
+      "atlasFiles": 8,
+      "finishedAndAtlasBytes": 65529514,
+      "finishedAndAtlasAllocatedBytes": 70680576,
+      "operationBytes": 2693,
+      "operationAllocatedBytes": 8280
+    },
+    "checks": {
+      "recordedFinishedHashes": 2048,
+      "maskAlphaPairs": 1024,
+      "opaqueRawBodyPairs": 1024,
+      "opaqueRawTeamPairs": 1024,
+      "composites": 512,
+      "atlasCropPairs": 2048
+    },
+    "finishedReceiptSha256": "18e374547f9c2bc36150a6446fdefadc1b025095bcfda922c5e0d145d7395ba7",
+    "atlasReceiptSha256": [
+      "e78852c9bddcd0b74f88dd776ca3380c81d8ba4ed9c187fbb363aea077b89fd0",
+      "ff59b38bdbcbd64d1921d6e727e1dce344919bfa8dbed82e3f5eb353b7e591b9"
+    ],
+    "closureSha256": "045b611680229c9236a9e4b45eb2405cf4fbae3c440cce84fcc647d6791e1ef1",
+    "fullReadbackSha256": "29b81106553776db758f97371f280d4f69aa0b537ffc83754b3de402adacd94e",
+    "currentProcessReadbackSha256": "836e670732685e8ff22833f088f94c3262acfd43c59d29105e60bc8666513f65",
+    "currentOwnedProcessesAbsent": true,
+    "workerLockAbsent": true,
+    "allOutputAndTempPhysicalC": true,
+    "all29FrozenScenesAndRecipesMatch": true,
+    "rawRecordedHashesAnd321PreservedPilotHashesMatch": true,
+    "shadowGeometryHashBoundary": "Original raw receipts record image hashes; shadow files checked for presence only",
+    "historicalFinishChild": {
+      "pid": 30836,
+      "observedUtc": "2026-10-21T22:20:51.510965+00:00",
+      "stageStartedUtc": "2026-10-21T22:19:47.456030+00:00",
+      "boundary": "Root live tool observation; source file later overwritten, no frozen-file hash or PID creation-time proof"
+    },
+    "historicalPackPid": null,
+    "historicalChildCreationTimesRecorded": false,
+    "allocatedStorageBoundary": "Actual FILE_STANDARD_INFO AllocationSize per file; excludes filesystem directory/MFT metadata",
+    "outerPreflightFailureSha256": "f736892c9d3342128a2d98baaaca587236773617eb499d0cb44d40c182eb8ef6",
+    "outerFailedControllerSha256": "2d3f0f9cd6d450df1017d24106ad178d52641bb2eb7bbcbc99bfb7d3626f97ff",
+    "outerFirstFailure": "Interpreter mismatch refused before claim/Popen/art mutation; only outer controller bound exact planned bundled Python and hash.",
+    "baseRecordedCompleteActions": 11,
+    "expectedBaseActions": 29,
+    "newVariantLayers": 0,
+    "expectedVariantLayers": 319,
+    "semanticAbsent": true,
+    "fullActionComplete": false,
+    "installed": false
   }
 }

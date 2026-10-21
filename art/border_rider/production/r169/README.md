@@ -1,13 +1,16 @@
 # R169: preserve the stale standing pilot before finishing the full bank
 
-State: **exact pilot preservation applied by Root at2026-10-21T22:03:22Z;
-post-preservation readback PASS**. All321 original pilot files retain their
-hashes in the preserved directory. The old production finish path is absent;
-the complete512-frame raw receipt and recorded image hashes remain unchanged.
+State: **finite standing_aim_3 finish/pack exited0 at2026-10-21T22:21:45Z;
+full output/source readback PASS; semantic proof pending**. Root preserved the
+old pilot at2026-10-21T22:03:22Z. All321 original pilot files retain their
+hashes in the preserved directory. Preservation vacated the old production
+finish path; it now contains only the new complete512-frame finish. The
+complete raw receipt and recorded image hashes remain unchanged.
 Frozen controls, original failed evidence and the content-verified preserved
 copies match; recorded workers are absent and the producer lock is free.
-No art was deleted, rerendered or exported. No game, runtime build, install,
-existing frozen recipe or approval was changed.
+No art was deleted or rerendered. The two existing CPU postprocessing stages
+produced the new finish and atlas; no game, runtime build, install, existing
+frozen recipe or approval was changed.
 
 The R165 producer completed11 actions and then successfully rendered the full
 standing_aim_3 raw input:64 phases by8 facings. Its existing finished-output
@@ -57,8 +60,9 @@ place for inspection; a partial preservation directory blocks another apply.
 The preservation includes restoration instructions before the rename. Never
 overwrite a new full finished bank when restoring an old pilot.
 
-After successful apply, the unchanged production validator returns no finished
-receipt at the old path. The producer can generate a fresh full finish, pack
+Immediately after preservation, the unchanged production validator returned no
+finished receipt at the old path; it now validates the new complete finish.
+The producer can generate a fresh full finish, pack
 and semantic bank using its existing guards, but a full R165 loop is outside the
 current finite proposal below. The RAM-only `capacity_resume.py` is unsuitable
 for this integrity incident. No frames are marked accepted. Full29-action and
@@ -66,15 +70,18 @@ for this integrity incident. No frames are marked accepted. Full29-action and
 convergence, guarded deployment, silent installed launch and author QA remain
 open before FWP-D2-05 can be promoted or its Preview pin refreshed.
 
-## Finite downstream source proposal; not executed
+## Finite downstream execution verified; semantic proof pending
 
-`finish_recovered_action.py` proposes only the existing `finish.py` and `pack.py`
-for standing_aim_3. It reuses the unchanged R165 guarded child launcher, original
+Root ran exact committed source `b9d4f9aa` and plan `9920e217`: only the existing
+`finish.py` and `pack.py` for standing_aim_3. The dispatcher reuses the unchanged
+R165 guarded child launcher, original
 receipt validators and shared producer lock. Operation status/logs and child
 TEMP/TMP use a new owned R169 directory; the stopped R165/R166 evidence and
 frozen plan are never overwritten. No whole-bank loop, mode/force switch or new
 resource/process harness is introduced. Its exact reviewed plan and committed
 source are required before an explicit `run`; `plan` creates no art output.
+The frozen `DOWNSTREAM_PROPOSAL.json` records the source-admission stage;
+`INCIDENT.json` and this document record the later actual execution.
 
 The finite peak estimate is4GiB, conservatively above both the measured forward
 action's approximately69MiB finished-plus-atlas output and a roughly3GiB poor
@@ -83,7 +90,25 @@ It includes4KiB C: allocation rounding and metadata/temp headroom. The existing 
 launcher runs FreeSpace against the actual C: output directory before each
 stage, requiring200GiB reserve plus this peak; its unchanged3GiB CPU launch
 floor,2GiB live RAM reserve, native-free child environment, stage deadlines and
-owned-child cleanup remain. The source proposal has not run those stages.
+owned-child cleanup remained active. Finish exited0 in110.11s and pack in6.02s,
+with no guard stop. Those are recorded stage durations; sampled available RAM
+is a host-capacity observation, not measured child memory usage.
+
+The post-run readback passed the original finished/packed contracts and exact
+64-phase/eight-facing coverage. It rechecked2048 recorded finished image/mask
+hashes,1024 mask-alpha/opaque-body/team-mask pairs,512 saved composites and2048
+decoded atlas-crop comparisons. All29 frozen source scenes/recipes and321
+preserved pilot files match their pins. Finished output has2561 files; the
+two-layer atlas has8 files. Together they occupy65,529,514 logical bytes and
+70,680,576 allocated file bytes on physical C:, plus8280 allocated operation
+file bytes. `FILE_STANDARD_INFO` allocation excludes filesystem directory/MFT
+overhead; these final occupancies do not measure peak scratch use.
+
+The worker/controller, Root-observed finish PID30836 and matching finish/pack
+processes are absent, and the producer lock is free. Root's live finish-PID
+observation was not retained as a frozen snapshot. The historical pack PID and
+both child creation times were not recorded; no retrospective Job or process
+identity proof is inferred from the successful stage exits.
 
 `semantic_probe.py` **renders new red/blue diagnostic pixels in Blender**.
 It cannot complete its existing geometric-isolation proof from the saved raw
@@ -97,7 +122,17 @@ The six dispatcher regressions use fake child work plus the original production
 receipt validators. They verify finite nonrender dispatch, unchanged failed
 state/pilot preservation, result/plan/lock refusal and failure cleanup. They do
 not run real finishing/packing or establish pixels, capacity or performance.
-Root review and explicit execution authorization remain pending.
+Root reviewed and authorized this exact finite run. The first outer-controller
+attempt refused a Python-interpreter mismatch before claim/Popen/art mutation;
+its source/failure record is preserved. Only that outer caller was corrected to
+use the frozen bundled Python and hash. Exporter, dispatcher and plan stayed
+unchanged. The existing output/operation directories now make another run
+refuse rather than overwrite this evidence.
+
+R165 still records11/29 completed base actions and R1660/319 new appearance
+layers. This additional action is finished/packed and awaits semantic proof;
+it is not another fully adopted action or a complete/reviewed/installed bank.
+U-BOR-06 and FWP-D2-05 remain open.
 
 ```
 python -B art/border_rider/production/r169/finish_recovered_action.py plan --plan <new-finishpack-plan.json>
