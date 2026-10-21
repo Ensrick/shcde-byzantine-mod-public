@@ -1125,3 +1125,16 @@ jobs ended with active count0 and successful process/job handle closes;
 persistent environment values/types were unchanged. Raw measurements and
 runtime/provider limits are retained. PERF-01 remains open.
 
+## October21 Heraldry 0.1.4 installed: placement result is separate from startup
+
+The fixedFramework0.3.3/SE2.14.3 cohort now includes the one-DLL Heraldry0.1.4
+replacement53bda65a, installed from28be1944 through the locked ABI transaction.
+Actual baseline/candidate S1 launches, restoration and nativeABI32/14warnings
+are closed. Thirty-two identical protected DDS page pairs show caller-capture
+median35.4938→17.23395ms while independent preupload verification remains.
+Candidate8/39placement windows still exceed100ms, worst218.7016ms; raw QA/native
+and metadata/guard issues remain OPEN. These S1 scenario durations and small
+memory differences do not measure startup/menu savings. See the
+[measured placement closeout](../placement-freeze-20261012/REPORT.md#october21-installed-heraldry-014-actual-fixed033-comparison)
+for exact assets, scope nesting, randomized-bank/cache limits, production capsule
+qualifications and remaining acceptance. PERF-01 stays OPEN.

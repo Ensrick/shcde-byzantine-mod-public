@@ -327,3 +327,108 @@ Frozen readout: `_work/startup-resume-20261020-1/resume-20261021-2017-1/`
 `s1-phase-attribution-1/READONLY_ATTRIBUTION.json` SHA256 e6fa8b821845ebeb369a973a7b9dbf1b3ea5c4006e1cf96bce068fbb80914df0.
 It records all14 windows, raw line numbers, page trees and stable input bookends.
 PERF-02 remains OPEN; this is an analysis of one existing run, not a new benchmark.
+## October21 installed Heraldry 0.1.4: actual fixed033 comparison
+
+Heraldry0.1.4 is now installed from committed owning source28be1944, carrying
+the qualified930ec11e call-local identity digest reuse. The maintained locked ABI
+transaction receipt20261021-173609 replaces only Heraldry79277508 with53bda65a;
+all107other DLLs,233configurations, original artwork and metadata-presence state
+are preserved. Source release keeps AssemblyVersion0.1.2.0 and FileVersion0.1.4.0.
+Native ABI after installation and both silent runs is32targets/0broken/14known
+warnings. Earlier statements that digest reuse is held/uninstalled are historical.
+
+The actual baseline and candidate use fixedFramework0.3.3/SE2.14.3/main18, the
+same committedf4/f93 harness and100ms limit, batch/nosound on a never-activated
+private desktop. Both runs complete30stock+39Byzantine placements and both69-unit
+identity/owner/HP readbacks without mismatches, fallback, refusal or art failures.
+
+| Observation | Fixed033 baseline, Heraldry79277508 | Candidate, Heraldry53bda65a |
+| --- | --- | --- |
+| Byzantine windows over100ms |21/39:21of27newpage,0of12reuse |8/39:8of25newpage,0of14reuse |
+| Worst recorded frame |263.3891ms BorderRider |218.7016ms BorderRider |
+| Driver result |103PASS/2FAIL/9optionalSKIP |106PASS/2FAIL/6optionalSKIP |
+| Peak Job commitment |9.9206467GiB |9.8945618GiB |
+| Peak game working set |4.4735909GiB |4.4947281GiB |
+
+These are single uncontrolled-cache observations. Vanguard shield/coats, page
+requests and other units' actions differ; a lower window count or small memory
+difference does not establish an isolated causal saving. Absolute8over-limit
+windows remain a PERF-02 failure. Stock has no recorded over-limit frame; its
+largest call is8.0709ms in the candidate. Zero slow-frame fields are not a claim
+of zero-duration stock frames. Window labels identify the newly placed unit,
+not ownership of all work during that window: candidate#48's FireSiphoner page0
+loads in85.0683ms during a later91.6287ms frame, separately from the new
+Cataphract's101.9735ms root/115.946ms frame. Full phase records retain this split.
+
+### Matched concrete page-pair evidence
+
+Thirty-two page pairs match provider owner, both normalized DDS file paths,
+protected before/after SHA256 and byte counts;26pairs occur inside placement
+windows in both runs. Matching does not use a unit/window label or requested
+sprite slot. Every matched capture sum is lower. Across32pairs, median summed
+caller capture falls35.4938→17.23395ms; median paired difference is-17.3192ms
+(range-40.4565 to-1.88ms). For26pairs placed in both sessions, medians are
+36.49255→17.06715ms and median paired difference-18.5802ms. These are descriptive
+inclusive CPU intervals; the sum is not disjoint wall time or a frame saving.
+
+Independent preupload verification remains two hash operations per matched
+page pair,64matching paths in total. Across the whole candidate there are80
+successful owner verification hashes (56Units/24Preview). Actual Heraldry
+library bootstrap binds full53bda65a hash and informational version
+0.1.4+28be1944, owner_kind=library, identity_known1; unchanged Units9a/Preview6d
+remain active. The source-qualified mechanism shares one identity digest within
+a capture transaction. There is no explicit live digest-reuse counter, so global
+hash-count subtraction does not prove how many dynamic calls were eliminated.
+
+Read and upload intervals also vary. Across32matched pairs, median read is
+11.53205→8.1617ms, independent verification18.10045→16.9172ms, and upload
+23.26135→20.9104ms. Preserve these confounds when interpreting the much smaller
+capture scopes. Candidate#63 still spends185.9783ms in its two page roots,
+including33.0277ms read,35.6891ms verification,76.9348ms upload and35.2635ms
+capture, inside the218.7016ms frame. Remaining large costs merit bounded
+read/allocation and public SE factory investigation, not tiny material setters
+or speculative whole-bank preloading.
+
+### Runtime, diagnostics and qualification limits
+
+Both runs exit naturally0, fully restore all six steps/30actions,5011protected
+hashes/5111other listings and Saves, then release the lock. Actual source/cohort/
+config/tool readback and owned-process closure pass. Candidate runtime is
+109.7223815s, baseline127.0066331s; these durations include different scenario
+work and are not startup/menu measurements. No loading-time saving is claimed.
+
+Both use actual D3D11/RTX3080Ti, not a Null graphics backend. All146candidate
+public SE upload_call scopes returnok. They measure CPU calls, not hardware
+completion or presented interactive pixels/input/audio. Explicit pertexture
+BC7/DXT hardware capabilities are not logged. Candidate18/baseline20JSONwindow
+copies are capped at200rows; raw captured-log survives. Publication summaries
+report zero drops/suppression/faults but partial-preinit/full_art_tick_coverage0,
+and are not process-final counter snapshots. Nested/cross-assembly scopes must
+not be added twice. Full interactive appearance/feel acceptance remains pending.
+
+Raw QA stays FAIL for Animals' SE refusal and PERF-02. The BorderRider changed-
+Preview guard remains a known refusal. Both full logs retain three earlier SE
+missing-info.json metadata errors for CombatAudio/HopliteBalance/TeamHeraldry.
+The candidate's native read-null AV report28e5411a and dumpbe2a458f are preserved;
+cause, managed owner and exception disposition remain unestablished despite
+natural0. Neither installation nor this phase improvement closes those issues.
+
+The production capsule retains its raw limits: original-project build has zero
+warnings; raw installed parity exits2 with five intentional deltas and qualified-
+private parity exits2 with one version-attribute delta. Projected32ABI warnings
+have the same sites after explicit mode-suffix normalization, while raw warning
+objects are not identical. Eleven terminal framework references were observed
+after compilation, rather than preheld as equivalent NuGet inputs; full SDK
+import/runtime closure is not claimed. Historical failed Job active-count/PID
+gaps remain recorded. These are separate from the successful actual installed
+native ABI and silent run. See the [closed production capsule](../../../_work/startup-resume-20261020-1/heraldry014-production-release-1/CLOSED_READBACK.json)
+and [owning source changelog](../../../runtime/team-heraldry/CHANGELOG.md).
+
+Frozen local evidence under `_work/startup-resume-20261020-1/`
+`resume-20261021-2017-1/`: baseline
+`s1-framework033-baseline-1/CLOSED_BASELINE_BUNDLE.json` (79c79ba2), candidate
+`s1-heraldry014-candidate-1/CLOSED_CANDIDATE_BUNDLE.json` (e3743636), exact matched
+comparison54194275 and installed readback `heraldry014-install-1/`
+`CLOSED_INSTALL_READBACK.json` (e06b2eb2). All underlying frozen evidence bookends
+match. PERF-02 remains OPEN; this is a measured installed phase improvement with
+residual hitches and author acceptance pending, not a game-ready handoff.
