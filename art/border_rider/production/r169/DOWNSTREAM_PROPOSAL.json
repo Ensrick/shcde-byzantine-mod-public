@@ -1,0 +1,79 @@
+{
+  "schema": "border-rider-r169-finite-downstream-proposal/1",
+  "recordedUtc": "2026-10-21T22:16:29.419050+00:00",
+  "state": "SOURCE_PROPOSAL_NOT_EXECUTED",
+  "action": "standing_aim_3",
+  "sourceSha256": "952fb349b0fe6aec1bb0b31f6fbe16a26c9cc62843eb3f87e968f367c7f3234c",
+  "testSha256": "37e713dec92403b171f4590e69eb8f04378781bf4f18a7da14b84bda69e44ed2",
+  "privateExactPlanCanonicalSha256": "9920e2172bd75e9b3f459de332dfdb45afcdab2227156cf65b76896d8e2174e8",
+  "preservationResultSha256": "2b0abb446d939ae518e05b15c15e1f94514943321af4fd6ea2ff18c472f57bb6",
+  "rawReceiptSha256": "e788f35f89c57867234440f7710af77d35dabc09796f89819635573f66af3d9a",
+  "existingRawPairs": 512,
+  "existingCanvas": [
+    384,
+    384
+  ],
+  "reuse": "Unchanged R165 launch/resource/lock machinery and original raw/finished/packed receipt validators",
+  "children": [
+    {
+      "source": "art/border_rider/production/r164/finish.py",
+      "argument": "standing_aim_3",
+      "native": false
+    },
+    {
+      "source": "art/border_rider/production/r164/pack.py",
+      "argument": "standing_aim_3",
+      "native": false
+    }
+  ],
+  "finiteStageLimits": {
+    "childCount": 2,
+    "perStageSeconds": 1800,
+    "memoryWaitSeconds": 900,
+    "cpuLaunchGiB": 3,
+    "livePhysicalReserveGiB": 2,
+    "outputPeakGiB": 4,
+    "cReserveGiB": 200,
+    "ownedStateAndTemp": "art/border_rider/production/r169/_work/finishpack-standing_aim_3-raw-e788f35f"
+  },
+  "storageEstimate": {
+    "fullFramePngMaximum": 2560,
+    "maximumAtlasPages": 12,
+    "maximumAtlasTextures": 24,
+    "poorCompressionPixelPayloadGiBApprox": 2.91,
+    "allocationUnitBytes": 4096,
+    "estimatedAllocationRoundingMiBUpper": 16,
+    "metadataAndTempHeadroomMiB": 512,
+    "conservativeTotalPeakGiB": 4,
+    "rawInputCopied": false,
+    "actualOutputAndTempVolume": "C:",
+    "nativeVolumeProofSha256": "03d18340fcbc6fd908ef6cd768109393cd3d1d8304b80555e749be9bcb2bfcc1",
+    "actualVolumeVerifiedUtc": "2026-10-21T22:14:50.984672+00:00",
+    "dJunctionFound": false,
+    "freshFreeSpaceGuardStillRequiredBeforeEachChild": true
+  },
+  "unqualified": [
+    "Actual finish and pack execution",
+    "Native semantic render/proof",
+    "Full29-action and319-layer completion",
+    "Assembled visual/residency review",
+    "DDS/runtime convergence and installed launch",
+    "Author acceptance"
+  ],
+  "forbidden": [
+    "New beauty/ID render or rerender",
+    "Semantic Blender render under current authorization",
+    "Whole29-action loop",
+    "Frozen recipe or state overwrite",
+    "Automatic retries or force",
+    "Game launch or install"
+  ],
+  "resultStateRequired": "finishpack-complete-semantic-pending",
+  "fullActionComplete": false,
+  "tests": {
+    "count": 6,
+    "exit": 0,
+    "logSha256": "ffaf78924cc8e6fa5ce292eee2375acfec506e97457cd80f007602396662ddcf",
+    "nativeOrActualExport": false
+  }
+}

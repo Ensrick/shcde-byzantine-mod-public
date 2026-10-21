@@ -1,11 +1,11 @@
 {
   "schema": "border-rider-r169-stale-pilot-incident/1",
-  "recordedUtc": "2026-10-21T21:49:52.483589+00:00",
+  "recordedUtc": "2026-10-21T22:16:28.473672+00:00",
   "issues": [
     "FWP-D2-05",
     "U-BOR-06"
   ],
-  "state": "SOURCE_CORRECTION_TESTED_NOT_APPLIED",
+  "state": "PILOT_PRESERVATION_VERIFIED_DOWNSTREAM_SOURCE_PROPOSED",
   "report": "R165 stopped after successful full standing_aim_3 raw render because an older incomplete one-facing finished pilot occupies the downstream path.",
   "earliestFailure": {
     "function": "r164/export_support.finished_receipt",
@@ -55,21 +55,50 @@
     "frozenProducerFilesChanged": false,
     "sourceModelsChanged": false,
     "approvedRawChanged": false,
-    "originalPilotMoved": false,
+    "originalPilotMoved": true,
     "originalPilotDeleted": false,
     "reviewMediaCreated": false,
     "gameStarted": false,
     "installed": false,
-    "strictReceiptGatesWeakened": false
+    "strictReceiptGatesWeakened": false,
+    "originalPilotPreservedByteForByte": true
   },
   "acceptance": {
     "sourceRegression": "PASS",
     "actualPreimagePlan": "PASS_READONLY",
-    "actualPreservationApply": "PENDING_ROOT_REVIEW",
+    "actualPreservationApply": "PASS_ROOT_APPLIED_POST_READBACK",
     "fullExportAndSemanticAudit": "OPEN",
     "completeVariantsAndAssembledReview": "OPEN",
     "DDSRuntimeConvergenceAndInstalledLaunch": "OPEN",
     "authorAcceptance": "OPEN"
   },
-  "review": "Authoring agent self-audit; Root review pending; no independent-review claim"
+  "review": "Root reviewed preservation source PASS and applied exact reviewed plan; post-preservation readback PASS. Final4GiB downstream source proposal still requires Root review and explicit execution authority; all full-bank/variant/runtime/author gates OPEN.",
+  "actualPreservation": {
+    "sourceCommit": "a9a12264e2775db336be2cf75c168f3864cfd934",
+    "reviewer": "Root source review PASS before apply",
+    "completedUtc": "2026-10-21T22:03:22.223430+00:00",
+    "resultSha256": "2b0abb446d939ae518e05b15c15e1f94514943321af4fd6ea2ff18c472f57bb6",
+    "postReadbackSha256": "0628a32d767095f202ce730056f7ac4867803c4daab8040efad23b9408af5e96",
+    "all321PilotHashesMatch": true,
+    "raw512ReceiptAndRecordedImageHashesMatch": true,
+    "failureEvidenceAndFrozenControlsMatch": true,
+    "originalFinishPathAbsent": true,
+    "workersAbsentAndLockFree": true,
+    "exportStarted": false
+  },
+  "downstreamProposal": {
+    "state": "SOURCE_PROPOSED_NOT_EXECUTED",
+    "sourceSha256": "952fb349b0fe6aec1bb0b31f6fbe16a26c9cc62843eb3f87e968f367c7f3234c",
+    "testSha256": "37e713dec92403b171f4590e69eb8f04378781bf4f18a7da14b84bda69e44ed2",
+    "tests": 6,
+    "testSeconds": 39.188,
+    "testsExit": 0,
+    "testBoundary": "Original R165 status/receipt functions, synthetic raw/shadow files and fake child work; no real finish/pack or resource capacity proof.",
+    "initialFixtureFailure": "Two status-adapter TypeErrors preserved; replaced fake status writer with actual unchanged R165.update. Production dispatcher source was unchanged by this fixture correction.",
+    "initialFailedTestSourceSha256": "39b1c0cb1b304d947c2f2a28313f44a25facbc171a9405258e7d47af4b6c63b0",
+    "finiteScope": "standing_aim_3 finish.py then pack.py; no semantic/beauty render or full29 loop",
+    "storagePeakGiB": 4,
+    "sourceReviewAndExecution": "PENDING_ROOT_FINAL_REVIEW_AND_AUTHORIZATION",
+    "fullActionComplete": false
+  }
 }

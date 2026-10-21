@@ -1,8 +1,13 @@
 # R169: preserve the stale standing pilot before finishing the full bank
 
-State: **source correction and controlled regression only; not applied**.
-No original art was moved, deleted, rerendered or exported by this work. No game,
-runtime build, install, existing frozen recipe or approval was changed.
+State: **exact pilot preservation applied by Root at2026-10-21T22:03:22Z;
+post-preservation readback PASS**. All321 original pilot files retain their
+hashes in the preserved directory. The old production finish path is absent;
+the complete512-frame raw receipt and recorded image hashes remain unchanged.
+Frozen controls, original failed evidence and the content-verified preserved
+copies match; recorded workers are absent and the producer lock is free.
+No art was deleted, rerendered or exported. No game, runtime build, install,
+existing frozen recipe or approval was changed.
 
 The R165 producer completed11 actions and then successfully rendered the full
 standing_aim_3 raw input:64 phases by8 facings. Its existing finished-output
@@ -53,13 +58,51 @@ The preservation includes restoration instructions before the rename. Never
 overwrite a new full finished bank when restoring an old pilot.
 
 After successful apply, the unchanged production validator returns no finished
-receipt at the old path, so normal `r165/run_bank.py` can generate a fresh full
-finish, pack and semantic bank using its existing guards. This tool neither
-starts that producer nor marks any frames accepted. Use normal R165 resume,
-not the RAM-only `capacity_resume.py`, for this incident. Full29-action and
+receipt at the old path. The producer can generate a fresh full finish, pack
+and semantic bank using its existing guards, but a full R165 loop is outside the
+current finite proposal below. The RAM-only `capacity_resume.py` is unsuitable
+for this integrity incident. No frames are marked accepted. Full29-action and
 319-appearance exports, assembled art/residency review, committed DDS/runtime
 convergence, guarded deployment, silent installed launch and author QA remain
 open before FWP-D2-05 can be promoted or its Preview pin refreshed.
+
+## Finite downstream source proposal; not executed
+
+`finish_recovered_action.py` proposes only the existing `finish.py` and `pack.py`
+for standing_aim_3. It reuses the unchanged R165 guarded child launcher, original
+receipt validators and shared producer lock. Operation status/logs and child
+TEMP/TMP use a new owned R169 directory; the stopped R165/R166 evidence and
+frozen plan are never overwritten. No whole-bank loop, mode/force switch or new
+resource/process harness is introduced. Its exact reviewed plan and committed
+source are required before an explicit `run`; `plan` creates no art output.
+
+The finite peak estimate is4GiB, conservatively above both the measured forward
+action's approximately69MiB finished-plus-atlas output and a roughly3GiB poor
+compression bound for2560 full384-square RGBA frames plus24 atlas textures.
+It includes4KiB C: allocation rounding and metadata/temp headroom. The existing storage
+launcher runs FreeSpace against the actual C: output directory before each
+stage, requiring200GiB reserve plus this peak; its unchanged3GiB CPU launch
+floor,2GiB live RAM reserve, native-free child environment, stage deadlines and
+owned-child cleanup remain. The source proposal has not run those stages.
+
+`semantic_probe.py` **renders new red/blue diagnostic pixels in Blender**.
+It cannot complete its existing geometric-isolation proof from the saved raw
+beauty/ID images without changing that proof contract. Under the current
+no-new-render instruction, it is not dispatched. A successful finite operation
+must therefore say `finishpack-complete-semantic-pending`, with full action
+completion false. Native semantic proof requires separate explicit authority.
+It remains part of the full29-action/319-layer release gates.
+
+The six dispatcher regressions use fake child work plus the original production
+receipt validators. They verify finite nonrender dispatch, unchanged failed
+state/pilot preservation, result/plan/lock refusal and failure cleanup. They do
+not run real finishing/packing or establish pixels, capacity or performance.
+Root review and explicit execution authorization remain pending.
+
+```
+python -B art/border_rider/production/r169/finish_recovered_action.py plan --plan <new-finishpack-plan.json>
+python -B art/border_rider/production/r169/finish_recovered_action.py run --plan <that-plan.json> --plan-sha256 <printed-canonical-plan-hash>
+```
 
 Tests use the unchanged real production receipt function for the old RED and
 post-preservation request for a fresh finish. Only small synthetic temporary
