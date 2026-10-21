@@ -42,6 +42,10 @@ The frozen R164 C# production-selector plan supplies offsets0/7/17. Each movie
 has78 native ticks x25ms, repeated twice,156 frames/3.90s at40fps. This is distinct
 from the four-second source-action loop. FFmpeg decodes each whole movie to a
 bounded frame-MD5 report; count, timestamps, dimensions and duration must match.
+The same sequential decode also extracts actual encoded ticks0/39/77 into a
+compact, labelled half-size filmstrip per movie, without per-frame files. Root
+can inspect these decoded pixels before sharing; source-only screenshots cannot
+stand in for encoded output.
 This exercises a saved production-selector simulation, not installed engine
 routing, shader, sorting, contact, gamma or gameplay.
 
@@ -52,7 +56,8 @@ The only permitted review destination is
 Evidence stays outside disposable media, in an explicit new directory beneath
 this R169 `_work` root. Existing results and historical pilot media are refused.
 
-The package contains three eight-facing MP4s, eight lossless64-tile phase sheets
+The package contains three eight-facing MP4s, three actual decoded filmstrips,
+eight lossless64-tile phase sheets
 covering all512 synchronized pairs, one native1x/fixed96px nearest4x red/blue/mask
 proof, and five-line changes text. Movies and sheets say semantic pending;
 the package is partial approval, never a completed action/bank. The central4x

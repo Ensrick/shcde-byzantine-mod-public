@@ -164,7 +164,7 @@ class Bank:
             for page in m['pages']:
                 result[safe_child(folder, page['file'])] = page['sha256']
                 result[safe_child(folder, page['mask'])] = page['mask_sha256']
-        return {str(p.relative_to(REPO)): digest for p, digest in result.items()}
+        return {p.relative_to(REPO).as_posix(): digest for p, digest in result.items()}
 
     def page(self, layer, number, kind):
         key = (layer, number, kind)
@@ -366,13 +366,14 @@ def make_plan(destination, evidence, ffmpeg):
                 imageLibraries={'pillow': PIL_VERSION, 'numpy': np.__version__},
                 imageLibraryFiles=libraries,
                 layout=layout, offsets=list(OFFSETS), movies=3, movieFrames=156, movieDurationMs=3900,
-                exhaustiveSheets=8, exhaustivePairs=512, proofSheets=1, maxOutputBytes=LIMIT,
+                exhaustiveSheets=8, exhaustivePairs=512, proofSheets=1, decodedStrips=3,
+                decodedStripTicks=[0,39,77], maxOutputBytes=LIMIT,
                 temp=str(destination/'_tmp'), requiredGiB=.25, cReserveGiB=200,
                 physicalDestination=physical(destination), physicalEvidence=physical(evidence),
                 physicalTemp=physical(destination/'_tmp'),
                 semanticPending=True, fullActionAccepted=False, fullBankComplete=False,
                 appearance='Bay/ChiRho only; standing assembly author verdict pending',
-                palette={'red': helper.PALETTE['red'], 'blue': helper.PALETTE['blue']},
+                palette={'red': list(helper.PALETTE['red']), 'blue': list(helper.PALETTE['blue'])},
                 nativeShaderBoundary='Captured CPU RGB equation at cutoff0; no GPU/gamma/cutaway/live shader proof',
                 renderSourceUntouched=True, installed=False)
 
@@ -500,21 +501,71 @@ def encode_movie(ffmpeg, target, frames, size, resources, log, env):
     return dict(argv=argv, pid=child.pid, exitCode=child.returncode, writerClosed=not writer.is_alive())
 
 
-def decode_movie(ffmpeg, target, size, log, env):
-    # The generated movie is bounded5MiB/156 frames. A separate decode verifies all frames.
-    argv = [str(ffmpeg), '-v', 'error', '-i', str(target), '-map', '0:v:0', '-threads', '2', '-f', 'framemd5', '-']
+def decoded_strip(pixels, size):
+    """Contact sheet from three actual decoded RGB frames; no per-frame files."""
+    width, height = size
+    require(width > 0 and height > 0 and width%2 == height%2 == 0, 'Invalid decoded geometry')
+    frame_bytes = width*height*3
+    require(len(pixels) == frame_bytes*3, 'Decoded selected-frame count or payload differs')
+    sheet = Image.new('RGB', (width//2*3, height//2+48), BG)
+    draw = ImageDraw.Draw(sheet)
+    draw.text((5,4), 'ACTUAL ENCODED PIXELS / SEMANTIC PENDING / author review', fill=(255,221,140))
+    for index, tick in enumerate((0,39,77)):
+        frame = Image.frombytes('RGB', size, pixels[index*frame_bytes:(index+1)*frame_bytes])
+        # Label the fixed half-size inspection; full-resolution encoded clips remain available.
+        sheet.paste(frame.resize((width//2,height//2), Image.Resampling.NEAREST), (index*width//2,48))
+        draw.text((index*width//2+4,28), f'Decoded tick{tick} / half size', fill='white')
+    return sheet
+
+
+def decode_movie(ffmpeg, target, size, log, env, resources, strip_path):
+    # One sequential decode: all-frame timing hashes plus3 selected RGB frames in RAM.
+    selection = r'select=eq(n\,0)+eq(n\,39)+eq(n\,77)'
+    argv = [str(ffmpeg), '-v', 'error', '-n', '-threads', '2', '-i', str(target),
+            '-map', '0:v:0', '-threads', '2', '-f', 'framemd5', str(log),
+            '-map', '0:v:0', '-vf', selection, '-fps_mode', 'passthrough', '-frames:v', '3',
+            '-threads', '2', '-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1']
+    captured, failures = [], []
     with encoder_child(argv, log, env, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as child:
-        output, errors = child.communicate(timeout=120)
-        require(len(output) <= 1024*1024 and len(errors) <= 1024*1024, 'Decode report exceeds bound')
-        code = child.returncode
-    with Path(log).open('xb') as stream:
-        stream.write(output + errors)
-    require(code == 0, 'Movie decode failed')
-    text = output.decode('utf-8')
+        def collect():
+            try:
+                captured.append(child.communicate(timeout=120))
+            except BaseException as error:
+                failures.append(error)
+        reader = threading.Thread(target=collect, daemon=True)
+        reader.start()
+        try:
+            while child.poll() is None:
+                resources.check()
+                require(not failures, 'Decoder communication failed or timed out')
+                require(not Path(log).exists() or Path(log).stat().st_size <= 1024*1024, 'Decode report exceeds bound')
+                time.sleep(.1)
+            reader.join(timeout=5)
+            require(not reader.is_alive() and not failures and len(captured)==1, 'Decoder reader did not complete')
+            pixels, errors = captured[0]
+            require(len(errors) <= 1024*1024 and child.returncode == 0, 'Movie decode failed')
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                try:
+                    child.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait(timeout=5)
+            reader.join(timeout=5)
+            require(not reader.is_alive(), 'Owned decode reader did not close')
+    require(Path(log).stat().st_size <= 1024*1024, 'Decode report exceeds bound')
+    text = Path(log).read_text(encoding='utf-8')
     rows = [line.split(',') for line in text.splitlines() if line and not line.startswith('#')]
     require(len(rows) == 156 and all(int(x[2]) == i and int(x[3]) == 1 for i, x in enumerate(rows)), 'Decoded movie is truncated or mistimed')
     require('#tb 0: 1/40' in text and f'#dimensions 0: {size[0]}x{size[1]}' in text, 'Decoded dimensions/timebase differ')
-    return dict(argv=argv, exitCode=0, frames=156, durationMs=3900, reportSha256=sha(log))
+    strip = decoded_strip(pixels, size)
+    strip.save(strip_path)
+    with Image.open(strip_path) as decoded:
+        decoded.load()
+        require(decoded.tobytes() == strip.tobytes(), 'Decoded contact-sheet roundtrip differs')
+    return dict(argv=argv, exitCode=0, frames=156, durationMs=3900, reportSha256=sha(log),
+                actualDecodedFilmstripSha256=sha(strip_path), selectedTicks=[0,39,77])
 
 
 def storage(mode, folder, required=None):
@@ -581,14 +632,17 @@ def compose_locked(plan, lock, token):
             size = (layout['tile'][0]*4, (layout['tile'][1]+24)*2+24)
             require(sha(plan['ffmpeg']) == plan['ffmpegSha256'], 'Encoder binary changed')
             state['processes'].append(encode_movie(plan['ffmpeg'], movie, frames(), size, resources, evidence/f'encode_{offset}.log', env))
-            state['processes'].append(decode_movie(plan['ffmpeg'], movie, size, evidence/f'decode_{offset}.txt', env))
+            state['processes'].append(decode_movie(plan['ffmpeg'], movie, size, evidence/f'decode_{offset}.txt',
+                                                  env, resources, destination/f'decoded_offset_{offset}.png'))
             resources.check()
         width, height = layout['tile']
         for first in range(0, 64, 8):
-            sheet = Image.new('RGB', (width*8, (height+24)*8), BG)
+            sheet = Image.new('RGB', (width*8, (height+24)*8+24), BG)
+            ImageDraw.Draw(sheet).text((6,4), f'Phases{first}-{first+7} / SEMANTIC PENDING / standing assembly author review',
+                                       fill=(255,221,140), font=ImageFont.load_default(size=14))
             for p in range(first, first+8):
                 for f in range(8):
-                    x, y = f*width, (p-first)*(height+24)
+                    x, y = f*width, (p-first)*(height+24)+24
                     im = bank.paired(p, p, f, layout, helper.PALETTE['red'], helper)
                     sheet.paste(im, (x, y+24), im)
                     ImageDraw.Draw(sheet).text((x+4, y+5), f'Phase{p}/facing{f}', fill='white')
@@ -629,6 +683,7 @@ def compose_locked(plan, lock, token):
         temporary.rmdir()
         require(lock.read_bytes() == token, 'Source-bank lease changed during review')
         expected_names = {f'standing_aim_3_offset_{offset}.mp4' for offset in OFFSETS}
+        expected_names |= {f'decoded_offset_{offset}.png' for offset in OFFSETS}
         expected_names |= {f'phases_{first:02d}_{first+7:02d}.png' for first in range(0, 64, 8)}
         expected_names |= {'native_team_mask_proof.png', 'changes.txt'}
         require({path.name for path in destination.iterdir()} == expected_names, 'Unexpected review outputs or missing deliverable')

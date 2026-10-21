@@ -83,5 +83,13 @@
   "installed": false,
   "noBlender": true,
   "noSpriteExport": true,
-  "dependencyBoundary": "Exact controller/encoder and named image-library modules pinned; not a complete OS/Python dependency closure"
+  "dependencyBoundary": "Exact controller/encoder and named image-library modules pinned; not a complete OS/Python dependency closure",
+  "requiredDecodedFilmstrips": 3,
+  "decodedFilmstripTicks": [
+    0,
+    39,
+    77
+  ],
+  "jsonPlanRoundtrip": "Production builder regression required; JSON-native palette lists",
+  "phaseSheetLabel": "SEMANTIC PENDING / standing assembly author review"
 }

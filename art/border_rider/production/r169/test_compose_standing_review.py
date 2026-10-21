@@ -308,6 +308,47 @@ class ComposerChecks(unittest.TestCase):
                 self.assertEqual(list(existing.iterdir()), [sentinel])
                 self.assertFalse((evidence if existing_name == 'destination' else destination).exists())
 
+    def test_production_plan_survives_json_roundtrip(self):
+        """Real plan builder with controlled metadata; no binaries/art/OS queried."""
+        proposal = json.loads((subject.OWN/'ASSEMBLED_REVIEW_PROPOSAL.json').read_bytes())
+        ffmpeg = self.root/'fake-ffmpeg.exe'
+        original_sha = subject.sha
+        def fake_binary_sha(path):
+            if Path(path) == ffmpeg:
+                return proposal['ffmpegSha256']
+            if Path(path) == Path(subject.sys.executable):
+                return proposal['pythonSha256']
+            return original_sha(path)
+        bank = Mock(size=(384, 384), pivot=(192, 256))
+        bank.inventory.return_value = {}
+        bank.layout.return_value = {'padding':[4,4,4,4], 'tile':[392,392], 'anchorPairs':32768}
+        helper = Mock(PALETTE={'red':(.8,.109,.219), 'blue':(.058,.572,.831)})
+        modules = {name:{'path':'fixture-module', 'sha256':digest}
+                   for name,digest in proposal['imageLibraryHashes'].items()}
+        with patch.object(subject, 'committed_sources'), patch.object(subject, 'inventory_matches'), \
+             patch.object(subject, 'physical', return_value={'physical':'\\\\?\\C:\\fixture'}), \
+             patch.object(subject, 'sha', side_effect=fake_binary_sha), \
+             patch.object(subject, 'image_library_files', return_value=modules), \
+             patch.object(subject, 'production_bank', return_value=bank), \
+             patch.object(subject, 'shader_helper', return_value=helper), \
+             patch.object(subject, 'playback', return_value=[]), \
+             patch.object(subject.subprocess, 'check_output', return_value=b'fixture-owned-commit\n'):
+            plan = subject.make_plan(Path('C:/CodexArtReviews/border-r169-standing-aim3-review-1'),
+                                     subject.OWN/'_work/fixture-plan-no-output', ffmpeg)
+        self.assertEqual(plan, json.loads(json.dumps(plan)))
+
+    def test_actual_decoded_strip_has_three_labelled_frames_and_refuses_truncation(self):
+        """Synthetic decoded bytes only; native decode/filter selection remains unrun."""
+        pixels = b''.join(bytes(rgb)*16 for rgb in ((255,0,0),(0,255,0),(0,0,255)))
+        sheet = subject.decoded_strip(pixels, (4,4))
+        self.assertEqual(sheet.size, (6,50))
+        self.assertEqual([sheet.getpixel((x,48)) for x in (0,2,4)],
+                         [(255,0,0),(0,255,0),(0,0,255)])
+        with self.assertRaisesRegex(ValueError, 'selected-frame count'):
+            subject.decoded_strip(pixels[:-1], (4,4))
+        with self.assertRaisesRegex(ValueError, 'Invalid decoded geometry'):
+            subject.decoded_strip(pixels, (3,4))
+
     def test_frame_generator_failure_cleans_only_fake_owned_child_and_writer(self):
         """Actual encode_movie control flow; encoder_child and OS handles are fake."""
         producer_closed = threading.Event()
