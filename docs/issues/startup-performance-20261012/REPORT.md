@@ -1067,3 +1067,61 @@ Closed local evidence is under `_work/startup-resume-20261020-1/`
 `resume-20261021-2017-1/native-av-readonly-1/`: `COMPARISON.json` (2072790f),
 `TIMING_AND_FINDINGS.json` (df44df3e) and `MONO_JIT_FEASIBILITY.json` (40991277).
 Raw reports/dumps remain preserved outside this sanitized comparison.
+## 2026-10-21 offline catalog phase profile
+
+State: **offline profile qualified; production Mono cost remains unresolved**.
+The installed Framework0.3.3 G0 still records4,457ms indexing86,392 resources.
+A separate net481 desktop-CLR probe now subdivides the exact production Open
+source through a private profiling overlay. This was one clean SDK build,
+23 existing reader/boundary checks and one actual pointer/catalog Open;
+no game, native hooks, installation or production source change occurred.
+
+All86,392 resource fields and sorted category/ID digests match the previous
+production-catalog qualification. The actual files contain83,394 graphics
+records and2,998 source-media records. Five metadata inputs total66,971,259
+bytes; nine installed parser dependencies and source/input/emitted bookends
+remain exact. The observer records at most eight file reads and two whole
+record loops, with zero drops and no per-record timer or logging.
+
+| Exclusive work inside the desktop Open | Observed ms |
+| --- | ---: |
+| Resource construction, validation and dictionary population | 1,023.319 |
+| JSON parsing | 428.800 |
+| Existing SHA verification | 35.770 |
+| Metadata reads | 20.366 |
+| Encoding validation | 3.266 |
+| Remaining Open work | 23.584 |
+
+The inner Open totals1,535.105ms; the existing outer host timer records1,538.743ms.
+These are nested measurements. The resource loops account for66.66% and JSON
+parsing27.93% of this desktop observation. Source inspection identifies repeated
+JSON property extraction, identity checks, lexical path normalization, supported
+format/hash/dimension validation and two dictionaries in the loops. Their
+individual contributions are unmeasured. Open already avoids per-resource
+filesystem stat calls and performs no image decode.
+
+Desktop CLR and Unity Mono can choose different SHA256.Create providers and
+have different parser/JIT/GC costs. The probe did not capture the actual hash
+object type. These phase percentages cannot be assigned to the installed
+4,457ms interval, and fast desktop hashing does not rule out a Mono-only hash
+cost. The entitlement boundary is injected; no Steam/Unity/SE lifecycle evidence
+follows. One source-only next step is bounded production per-manifest/whole-loop
+phase diagnostics, including actual SHA provider and runtime/parser identities.
+That requires a separate reviewed release; no speculative optimization or
+unchanged G0 repeat is justified by this profile alone.
+
+Hospitaller remains installed0.1.3.1 (2505103b) with a2,963.2ms load-marker
+interval in the current G0. Its committed single-buffer PNG correction is still
+uninstalled. The current0.1.4 project includes other appearance/bank/lifecycle
+changes, so building it would not isolate that correction. The eager texture,
+material and sprite work remains; eliminating one duplicate read does not prove
+removal of the full startup interval.
+
+Closed local evidence: `_work/startup-resume-20261020-1/`
+`resume-20261021-2017-1/content-open-profile-source-plan-1/`,
+CLOSED_READBACK.json (56b24927), PROFILE_INTERPRETATION.json (a927c095),
+source preparation01605c28 and resource/input planf67ff3e1. All three bounded
+jobs ended with active count0 and successful process/job handle closes;
+persistent environment values/types were unchanged. Raw measurements and
+runtime/provider limits are retained. PERF-01 remains open.
+
