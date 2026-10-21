@@ -543,3 +543,70 @@ is unchanged and uninstalled; exact2.14.3 approval and maintained transaction
 gates remain required. No loading-time or RAM improvement is claimed from these
 offline checks or the refused launch. P-11 remains OPEN.
 
+## Managed capacity-entry diagnostics qualified privately, 2026-10-21
+
+The finite caller audit found the ordinary managed GameAction wrappers hold the
+engine lock, while native update/Armory-maintenance joins remain incomplete.
+No exact unguarded invocation has been established. Adding a worker-frame-only
+guard to capacity/free would not resolve their wider shared-Armory role.
+
+The proposed interior observation windows are disjoint source apertures after
+validity checks, so they would miss early native rejections and pre-native
+managed state access. Existing S2 context emission is not a general incoming
+flags/full-SIMD preservation contract; that alternative remains held. Its
+narrower consumed-cadence observations are not invalidated by this finding.
+No new native observation hooks or emitter changes were implemented.
+
+The narrower private successor instruments the existing CheckCapacity/GetFree
+managed entries before Ready/Rack/State/Original access. It caches the exact
+child-only opt-in BYZ_P11_LOCK_ENTRY_DIAGNOSTICS=1; default is off. Four bounded
+atomic held/unlocked counters observe cached Monitor.IsEntered without taking
+the engine lock or changing forwarding. The existing persistent driver reports
+first, at most 32 times with at least 5 s spacing. Counters are independent,
+cumulative nonfinal lower bounds; faults/saturation/missing reports mean
+incomplete evidence. Caller identity is unknown. There is no reset, final seal,
+quiescence claim or new release authority.
+
+Final source handoff `da8ef151` and sole peer `92b5cab0` passed; source `efa57e60`
+verifies stripped-Observe capacity/free parity, unchanged worker/delivery and
+the single driver-report delta. The candidate composes four changed files plus
+unchanged ArmorerStartup over the held lifetime prototype, not older canonical
+economy source. Its original source/metadata evidence remains preserved.
+
+Actual qualification passed 25,929 checks: 37 selection, 3,192 Medium (including
+410 byte-only encoding), 4,989 visual-plan, 17,474 market and 237 startup/lifetime.
+The 65 new checks exercise actual Monitor ownership, disabled/null/bad inputs,
+bounded saturation/concurrent loss, monotonic lower bounds, reporting bounds
+and 10,000 warmed helper/read iterations allocating 0 B on the net9 test runtime.
+This does not prove allocation cost or invocation coverage in native callbacks.
+The guard build retains the two known Json/DiagnosticSource MSB3277 families;
+the full net481 build has zero warnings/errors. Both ABI checks link one target
+with zero broken/errors and the same one continuation-overlap warning.
+
+One 6.89 s Job peaked at 272,850,944 B; owned active count 0, typed handle closes 1.
+All 107 before/end/fresh input pins and persistent environment values/types match.
+The 24-file source corpus and predecessor artifact `2d585a92` remain intact. New
+private DLL `882cb538` (94,208 B) has ProductVersion
+`0.2.5+private-p11-lock-entry-da8ef151`. Closeout `9cdcc76e` is under
+`_work/startup-resume-20261020-1/p11-lock-entry-qualification-plan-1/`.
+
+A separate single actual S3 dispatch used the unchanged committed f4 harness
+`f93fde9a`. Root observed 13.036 GiB, but the maintained child refused solely
+12.9 GiB < 13 GiB before lock acquisition, plugin copy or game launch. Provenance,
+172 bindings, whole-install ABI 32/14 warnings and harness ABI 1/0 warnings pass;
+43 selected inputs remain exact, lock is free and no ACTIVE_RUN/test plugin
+exists. Closeout `7c6e04dd` is under
+`_work/startup-resume-20261020-1/s3-economic-employment-validation-2/`.
+No loading-time or game-RAM measurement resulted. Two Root closeout/release
+helper refusals (lock stdout format and path spelling) occurred during read-only
+preparation, before game/install changes or the qualification Job. First helpers
+and evidence are preserved. The actual SDK Job ran once.
+
+Fresh official currency still identifies staged 2.14.3/5cb as current and
+installed 2.14.2/577 as outdated. Current-stack ABI is diagnostic only; exact
+version approval and maintained deployment gates remain pending. No production
+installation, Script Extender swap or canonical economy admission occurred.
+Actual ordinary-map employment, callback ownership, native publication and
+coexistence, partial-startup behavior, full Medium production/delivery/retry/save
+and author acceptance remain unqualified. P-11 and performance work stay OPEN.
+
