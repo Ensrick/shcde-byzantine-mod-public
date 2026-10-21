@@ -57,3 +57,38 @@ The closeout is `OFFLINE_BLOCKED_CLOSEOUT.json`, SHA-256
 The local-buffer result is `ACTUAL_REDBIRD_LOCAL_OVERRIDE_LIFECYCLE.json`,
 SHA-256 `b4650d670a65fdd27be905aa04853b597bc3f2aecd5c62a9738758af1fdefc4f`.
 No whole-issue or author acceptance is claimed.
+## Exact current refusal and source-only followup, 2026-10-21
+
+The restored current-cohort S2 run `byz-20261020-194719-5fb814` again reports
+`ANIMALS_REFUSED unreviewed SE binary`. Readback matches all seventeen files
+of the installed R5 receipt, source `abfb7d063`, DLL `aa2b3cdb`. Its shared R3
+guard accepts only SE2.14.1/`b170f163`; installed2.14.2/`577f9aab` fails both
+version and hash. Staged2.14.3/`5cb1c33b` would also be refused. This occurs
+before runtime construction, hooks or stat writes; it does not explain the
+current startup stalls. No error was reclassified to turn the raw run into PASS.
+
+The existing main18 candidate contains no Animals replacement. A pin-only
+update remains unsafe. Source followup establishes that the requested health
+effect need not mutate global tables: public per-unit health setters exist and
+R5 already reconciles individual health. There is no established equivalent
+per-unit melee setter. The existing humanoid per-hit damage implementation
+excludes animals and depends on humanoid AI state; copying it would also lose
+exact-victim defence composition after the first positive Pre.Damage writer.
+An animal per-hit alternative therefore needs genuine producer coverage and
+damage-composition qualification, rather than assumed equivalence.
+
+Positive callback-safe current-world/single-player authority, including solo
+skirmish, remains missing. Stat handling requires either enforceable global
+ownership/restoration or a qualified per-instance/per-hit replacement. The
+source pass found no safely activatable correction and stopped. Native fallback,
+art, configuration and production installation are unchanged. Earlier testing
+holds above are historical; the current blocker is these exact contracts, not
+permission to repeat a launch of the same refused binary.
+
+Local source-only evidence is in
+`_work/startup-resume-20261020-1/animals-se-compat-source-proposal-1/`:
+`REPORT.md` SHA256 `9d1977febd3e2f81648a348e16b02517e57c3556ec29e0948905f6c2d809ea32`
+and `FOLLOWUP_DELTA.md` SHA256
+`f95c4fc8a7336265a78a34c7e89b86c710904fd9785f65d6d14b33382fd87a25`.
+No implementation, SDK/build/test/native/game execution or issue closure follows.
+
