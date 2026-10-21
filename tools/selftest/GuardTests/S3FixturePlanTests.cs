@@ -201,6 +201,78 @@ namespace ByzantineSelfTest.GuardTests
             T("economic pre-load tick resets a partial fresh admission", reset);
         }
 
+        private static void PrefabDiagnosticPolicy()
+        {
+            string native = S3FixturePlan.NativeSha256, managed = S3EconomicContract.ManagedSha256, map = S3EconomicContract.MapSha256;
+            T("private diagnostic proposal refuses before native use while exact bindings pending",
+                S3EconomicContract.ValidateDiagnosticInputs(native, managed, map, S3EconomicContract.DiagnosticSeSha256, false)?.Contains("qualification is pending") == true);
+            T("diagnostic exact SE gate refuses earlier577 or unknown source",
+                S3EconomicContract.ValidateDiagnosticInputs(native, managed, map, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175")?.Contains("Script Extender differs") == true &&
+                S3EconomicContract.ValidateDiagnosticInputs(native, managed, map, null)?.Contains("Script Extender differs") == true);
+            T("diagnostic keeps prior native identity guard", S3EconomicContract.ValidateDiagnosticInputs("bad", managed, map, S3EconomicContract.DiagnosticSeSha256)?.Contains("native file differs") == true);
+            T("only the identical first new-Keep request is admitted", S3EconomicContract.PrefabDiagnosticSingleCall &&
+                S3EconomicContract.IdenticalDiagnosticRequest(0, 376, 386, 7, true) &&
+                !S3EconomicContract.IdenticalDiagnosticRequest(1, 376, 386, 7, true) &&
+                !S3EconomicContract.IdenticalDiagnosticRequest(0, 377, 386, 7, true) &&
+                !S3EconomicContract.IdenticalDiagnosticRequest(0, 376, 387, 7, true) &&
+                !S3EconomicContract.IdenticalDiagnosticRequest(0, 376, 386, 4, true) &&
+                !S3EconomicContract.IdenticalDiagnosticRequest(0, 376, 386, 7, false));
+            T("zero or changed published receiver is not stable evidence", S3EconomicContract.SamePublishedReceiver(1, 1, 1) &&
+                !S3EconomicContract.SamePublishedReceiver(0, 0, 0) && !S3EconomicContract.SamePublishedReceiver(1, 2, 1) &&
+                !S3EconomicContract.SamePublishedReceiver(1, 1, 2));
+            T("mirror observation requires highPre existing value and exact read; true is evidence, unknown is incomplete",
+                S3EconomicContract.DiagnosticMirrorObservationComplete(true, true, true, false) &&
+                S3EconomicContract.DiagnosticMirrorObservationComplete(true, true, true, true) &&
+                !S3EconomicContract.DiagnosticMirrorObservationComplete(true, true, true, null) &&
+                !S3EconomicContract.DiagnosticMirrorObservationComplete(true, true, false, false) &&
+                !S3EconomicContract.DiagnosticMirrorObservationComplete(true, false, true, false) &&
+                !S3EconomicContract.DiagnosticMirrorObservationComplete(false, true, true, false));
+            var request = new S3PrefabDiagnosticArgs(1, 376, 386, 60, 7, 0, true);
+            T("effective argument snapshot includes unknown a7 and free flag", request.Same(new S3PrefabDiagnosticArgs(1, 376, 386, 60, 7, 0, true)) &&
+                !request.Same(new S3PrefabDiagnosticArgs(1, 376, 386, 60, 7, 15, true)) &&
+                !request.Same(new S3PrefabDiagnosticArgs(1, 376, 386, 60, 7, 0, false)));
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void ThrowOriginalForObserverRegression(Exception original) { throw original; }
+
+        private static void ObserverEmissionFailure()
+        {
+            var original = new InvalidOperationException("original CreatePrefab exception");
+            var legacyFailure = new ApplicationException("existing event writer failure");
+            Exception observed = null, legacyObserved = null;
+            int faults = 0, observerAttempts = 0, releases = 0, oldEventWrites = 0;
+            bool retainedReference = true, oldWriterSawCleanup = false;
+            try
+            {
+                try { ThrowOriginalForObserverRegression(original); }
+                finally
+                {
+                    S3PrefabObserverEmission.Complete(
+                        () => { observerAttempts++; throw new FormatException("new observer serialization failure"); },
+                        () => { releases++; retainedReference = false; },
+                        () => { oldEventWrites++; oldWriterSawCleanup = !retainedReference; },
+                        ref faults);
+                }
+            }
+            catch (Exception ex) { observed = ex; }
+            try
+            {
+                // A later observer failure remains one bounded fault. The old
+                // writer's own failure must still escape its original boundary.
+                S3PrefabObserverEmission.Complete(
+                    () => { observerAttempts++; throw new FormatException("second new observer failure"); },
+                    () => { releases++; },
+                    () => { oldEventWrites++; throw legacyFailure; },
+                    ref faults);
+            }
+            catch (Exception ex) { legacyObserved = ex; }
+            T("production observer failure preserves original exception/stack, cleanup and existing event writer without retry",
+                ReferenceEquals(observed, original) && observed.StackTrace?.Contains(nameof(ThrowOriginalForObserverRegression)) == true &&
+                oldWriterSawCleanup && !retainedReference && ReferenceEquals(legacyObserved, legacyFailure) &&
+                observerAttempts == 2 && releases == 2 && oldEventWrites == 2 && faults == 1);
+        }
+
         internal static (int Passed, int Failed) Run()
         {
             passed = failed = 0;
@@ -272,6 +344,8 @@ namespace ByzantineSelfTest.GuardTests
             CandidateSearch();
             ActiveReservations();
             EconomicAdmission();
+            PrefabDiagnosticPolicy();
+            ObserverEmissionFailure();
             Console.WriteLine($"S3FixturePlanTests: {passed} PASS, {failed} FAIL");
             return (passed, failed);
         }

@@ -4,6 +4,7 @@
 // production choice, timer or native stock field is written directly.
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using R3;
 using SHCDESE.API;
 using SHCDESE.EventAPI;
@@ -38,7 +39,27 @@ namespace ByzantineSelfTest
         private readonly SelfTestRun run;
         private readonly List<Created> created = new List<Created>(MaxCreated);
         private readonly List<int> captured = new List<int>(MaxCreated);
-        private IDisposable spawn, build;
+        private IDisposable spawn, build, validation;
+        private const int DiagnosticLimit = 16;
+        private sealed class DiagnosticValue
+        {
+            internal string Point, Fault;
+            internal int Thread, Sequence;
+            internal ulong PublishedReceiver, CachedViewReceiver;
+            internal bool? Blocked, OverrideEnabled, OverrideValue, CustomRules, ForceBlock, SkipOriginal;
+            internal S3PrefabDiagnosticArgs Args;
+            internal bool HasArgs;
+        }
+        private readonly DiagnosticValue[] diagnostics = new DiagnosticValue[DiagnosticLimit];
+        private int diagnosticCount, diagnosticFaults, diagnosticEmissionFaults;
+        private bool diagnosticOverflow;
+        private BuildStructureEventArgs diagnosticBuildPre;
+        private BuildingPlacementValidationEventArgs diagnosticValidationPre;
+        private bool? diagnosticMirrorEnabled;
+        private bool? diagnosticManagerValueCreated;
+        private bool diagnosticMirrorObservationAttempted;
+        private string diagnosticMirrorFault;
+        private bool diagnosticPublicCallAttempted;
         private S3Footprint[] plan;
         private int[] scales;
         private Created existingKeep;
@@ -72,6 +93,7 @@ namespace ByzantineSelfTest
                     lock (run.EngineLock) PrepareBaseline();
                     spawn = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnSpawn);
                     build = BuildingR3EventHooks.OnBuildStructure.Observable.Subscribe(OnBuild);
+                    validation = BuildingR3EventHooks.OnPlacementValidation.Observable.Subscribe(OnValidation);
                 }
                 if (phase != Phase.Search && now < nextPoll) return false;
                 nextPoll = now + (phase == Phase.Search ? 0f : 0.5f);
@@ -89,6 +111,13 @@ namespace ByzantineSelfTest
                         case Phase.Place:
                             ValidateExistingKeep();
                             Place();
+                            if (S3EconomicContract.PrefabDiagnosticSingleCall)
+                            {
+                                run.Ev.Skip(CheckSetup, "Diagnostic-only identical Keep call completed; no full fixture conclusion.");
+                                run.Ev.Skip(CheckEmployment, "Diagnostic-only attempt stops before further prefabs, Supply or Employ.");
+                                phase = Phase.Done;
+                                break;
+                            }
                             if (++cursor == Buildings.Length)
                             {
                                 if (created.Count != S3FixturePlan.ExpectedCreatedFor(placeKeep)) throw new InvalidOperationException("Unexpected complete fixture capture count: " + created.Count);
@@ -160,6 +189,145 @@ namespace ByzantineSelfTest
             var item = Buildings[cursor]; var area = plan[cursor];
             if (args.PlayerId != Owner || args.Mappers != item.Mapper || args.TileX != area.X || args.TileY != area.Y ||
                 args.BuildingScaleUnknown != area.Scale || !args.IsFree) highFiltered++;
+            try
+            {
+                if (args.Phase == EventHookPhase.Pre)
+                {
+                    if (diagnosticBuildPre != null) diagnosticFaults++;
+                    else diagnosticBuildPre = args;
+                    ObserveExistingMirrorAtHighPre();
+                    CaptureDiagnostic("build-pre-subscriber", BuildArgs(args), skip: args.SkipOriginalFunction);
+                }
+                else if (args.Phase == EventHookPhase.Post)
+                    CaptureDiagnostic("build-post-retained-pre", diagnosticBuildPre == null ? (S3PrefabDiagnosticArgs?)null : BuildArgs(diagnosticBuildPre), skip: diagnosticBuildPre?.SkipOriginalFunction);
+            }
+            catch (Exception) { diagnosticFaults++; }
+        }
+
+        private static S3PrefabDiagnosticArgs BuildArgs(BuildStructureEventArgs args)
+            => new S3PrefabDiagnosticArgs(args.PlayerId, args.TileX, args.TileY, (int)args.Mappers,
+                args.BuildingScaleUnknown, args.Unknown1, args.IsFree);
+
+        private void OnValidation(BuildingPlacementValidationEventArgs args)
+        {
+            if (!placing) return;
+            if (args == null) { diagnosticFaults++; return; }
+            try
+            {
+                if (args.Phase == EventHookPhase.Pre)
+                {
+                    if (diagnosticValidationPre != null) diagnosticFaults++;
+                    else diagnosticValidationPre = args;
+                }
+                else if (args.Phase != EventHookPhase.Post) { diagnosticFaults++; return; }
+                var retained = diagnosticValidationPre;
+                S3PrefabDiagnosticArgs? effective = retained == null ? (S3PrefabDiagnosticArgs?)null :
+                    new S3PrefabDiagnosticArgs(retained.PlayerId, retained.TileX, retained.TileY, (int)retained.Mappers,
+                        retained.Unknown1, retained.Unknown2, false);
+                CaptureDiagnostic(args.Phase == EventHookPhase.Pre ? "validation-pre-subscriber" : "validation-post-retained-pre",
+                    effective, retained?.CustomValidationRules, retained?.ForceBlockPlacementState, retained?.SkipOriginalFunction);
+            }
+            catch (Exception) { diagnosticFaults++; }
+        }
+
+        private void CaptureDiagnostic(string point, S3PrefabDiagnosticArgs? args, bool? custom = null, bool? force = null, bool? skip = null)
+        {
+            if (diagnosticCount >= DiagnosticLimit) { diagnosticOverflow = true; return; }
+            var value = new DiagnosticValue { Point = point, Thread = Environment.CurrentManagedThreadId,
+                Sequence = diagnosticCount + 1, HasArgs = args.HasValue, Args = args.GetValueOrDefault(),
+                CustomRules = custom, ForceBlock = force, SkipOriginal = skip };
+            try
+            {
+                value.PublishedReceiver = SHCDESE.GameGlobals.GameGlobalsManager.Instance.GameTileManagerVA;
+                var tileApi = GameTileManagerAPI.Instance;
+                value.CachedViewReceiver = unchecked((ulong)tileApi.GetTileManager().ToInt64());
+                if (value.PublishedReceiver == 0 || value.CachedViewReceiver != value.PublishedReceiver)
+                    throw new InvalidOperationException("Published receiver and qualified cached typed view differ or are zero; no added native-memory getter read.");
+                var tile = tileApi.TileManager;
+                value.Blocked = tile.IsPlacementBlocked;
+                value.OverrideEnabled = tile.UsePlacementBlockedOverride;
+                value.OverrideValue = tile.PlacementBlockedOverrideValue;
+            }
+            catch (Exception ex) { diagnosticFaults++; value.Fault = ex.GetType().Name; }
+            diagnostics[diagnosticCount++] = value;
+        }
+
+        private void WriteDiagnostic()
+        {
+            ulong before = 0, atPre = 0, after = 0;
+            for (int i = 0; i < diagnosticCount; i++)
+            {
+                var d = diagnostics[i]; var a = d.Args;
+                if (d.Point == "before-identical-call") before = d.PublishedReceiver;
+                if (d.Point == "build-pre-subscriber") atPre = d.PublishedReceiver;
+                if (d.Point == "after-identical-call-retained-build-pre") after = d.PublishedReceiver;
+                run.Ev.Json("type", "s3-prefab-diagnostic", "sequence", d.Sequence, "point", d.Point,
+                    "thread", d.Thread, "publishedTileManagerVA", d.PublishedReceiver,
+                    "cachedTypedViewVA", d.CachedViewReceiver,
+                    "publishedEqualsCachedNonzero", d.PublishedReceiver != 0 && d.PublishedReceiver == d.CachedViewReceiver,
+                    "receiverScope", "public mutable field joined through qualified CreatePrefab IL; native argument not independently captured",
+                    "blockedGetter", d.Blocked, "blockedGetterScope", "native Int32==1; false is not proof of raw zero",
+                    "overrideEnabled", d.OverrideEnabled, "overrideValue", d.OverrideValue,
+                    "customRules", d.CustomRules, "forceBlock", d.ForceBlock, "hasArgs", d.HasArgs,
+                    "retainedPreSkipOriginalFunction", d.SkipOriginal,
+                    "producerControlScope", "retained Pre control value only; exact producer IL determines whether honored; Original invocation not independently observed",
+                    "player", a.Player, "x", a.X, "y", a.Y, "mapper", a.Mapper,
+                    "scaleOrValidatorA6", a.Scale, "unknown1OrValidatorA7", a.Unknown1,
+                    "isFree", d.Point.StartsWith("validation-", StringComparison.Ordinal) ? (object)null : a.IsFree,
+                    "fault", d.Fault);
+            }
+            run.Ev.Json("type", "s3-prefab-diagnostic-boundary", "records", diagnosticCount,
+                "limit", DiagnosticLimit, "overflow", diagnosticOverflow, "faults", diagnosticFaults,
+                "publishedReceiverStable", S3EconomicContract.SamePublishedReceiver(before, atPre, after),
+                "retainedBuildPreMatchesRequest", diagnosticBuildPre != null && BuildArgs(diagnosticBuildPre).Same(
+                    new S3PrefabDiagnosticArgs(Owner, plan[cursor].X, plan[cursor].Y, (int)Buildings[cursor].Mapper, plan[cursor].Scale, 0, true)),
+                "nativeGuardBranchObserved", false,
+                "limitReason", "typed validation Post subscriber precedes possible later subscribers; blocked getter/field snapshots alone are not a native branch trace");
+            run.Ev.Json("type", "s3-prefab-mirror-observation", "point", "existing-high-pre-after-producer-mirror-branch",
+                "setting", "SHCDESE.DebugMenu.DebugMenuManager._mirrorTool.BuildingMirrorEnabled",
+                "enabledAtHighPre", diagnosticMirrorEnabled, "readFault", diagnosticMirrorFault,
+                "managerIsValueCreatedBeforeValueRead", diagnosticManagerValueCreated,
+                "publicCreatePrefabCallAttempted", diagnosticPublicCallAttempted,
+                "observationComplete", S3EconomicContract.DiagnosticMirrorObservationComplete(diagnosticMirrorObservationAttempted, diagnosticManagerValueCreated == true, diagnosticMirrorFault == null, diagnosticMirrorEnabled),
+                "scope", "producer Instance getter and mirror branch precede high Pre. Read existing value only; true/unknown do not reject or retry. Earlier mirrored Original activity remains unknown; no single-native-call or continuous writer exclusion claim");
+        }
+
+        private void ObserveExistingMirrorAtHighPre()
+        {
+            if (diagnosticMirrorObservationAttempted) { diagnosticFaults++; return; }
+            diagnosticMirrorObservationAttempted = true;
+            diagnosticMirrorEnabled = null; diagnosticManagerValueCreated = null; diagnosticMirrorFault = null;
+            try
+            {
+                Type managerType = typeof(SHCDESE.DebugMenu.DebugMenuManager);
+                Type mirrorType = typeof(SHCDESE.ImMenu.MapEditor.MirrorTool);
+                if (managerType.Module.ModuleVersionId.ToString("N") != S3EconomicContract.DiagnosticSeMvid ||
+                    mirrorType.Module != managerType.Module)
+                    throw new InvalidOperationException("Mirror producer assembly identity differs from exact5cb.");
+                FieldInfo holder = managerType.GetField("_mirrorTool", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+                FieldInfo enabled = mirrorType.GetField("BuildingMirrorEnabled", BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly);
+                FieldInfo lazyField = managerType.GetField("lazy", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+                if (holder == null || holder.MetadataToken != S3EconomicContract.DiagnosticMirrorObjectFieldToken ||
+                    holder.FieldType != mirrorType || holder.IsPublic || holder.IsStatic || holder.IsInitOnly ||
+                    enabled == null || enabled.MetadataToken != S3EconomicContract.DiagnosticMirrorEnabledFieldToken ||
+                    enabled.FieldType != typeof(bool) || enabled.IsStatic || enabled.IsInitOnly ||
+                    lazyField == null || lazyField.MetadataToken != S3EconomicContract.DiagnosticManagerLazyFieldToken ||
+                    lazyField.FieldType != typeof(Lazy<SHCDESE.DebugMenu.DebugMenuManager>) || lazyField.IsPublic ||
+                    !lazyField.IsStatic || !lazyField.IsInitOnly)
+                    throw new InvalidOperationException("Exact named mirror fields differ; mirror state remains unknown.");
+                // Exact producer IL00b4 obtains Instance before high Pre Raise
+                // IL0115. Its lazy field initializer and Value have therefore
+                // already completed on this producer path. Do not use this read
+                // before the producer; require IsValueCreated before Value.
+                var lazy = lazyField.GetValue(null) as Lazy<SHCDESE.DebugMenu.DebugMenuManager>;
+                diagnosticManagerValueCreated = lazy?.IsValueCreated;
+                if (diagnosticManagerValueCreated != true)
+                    throw new InvalidOperationException("DebugMenuManager Lazy value is not already created; mirror state remains unknown without invoking its factory.");
+                var mirror = holder.GetValue(lazy.Value) as SHCDESE.ImMenu.MapEditor.MirrorTool;
+                if (mirror == null) throw new InvalidOperationException("Mirror producer object is unavailable.");
+                diagnosticMirrorEnabled = mirror.BuildingMirrorEnabled;
+            }
+            catch (Exception ex) { diagnosticMirrorFault = ex.GetType().Name + ": " + ex.Message; }
         }
 
         private void OnSpawn(BuildingSpawnEventArgs args)
@@ -196,6 +364,8 @@ namespace ByzantineSelfTest
             if (player->r_KeepId > int.MaxValue) throw new InvalidOperationException("Native Keep slot is outside the managed slot range.");
             int keep = (int)player->r_KeepId;
             placeKeep = keep == 0;
+            if (S3EconomicContract.PrefabDiagnosticSingleCall && !placeKeep)
+                throw new InvalidOperationException("Diagnostic reproduction requires absent native Keep; no substitute existing-Keep/Hovel call admitted.");
             if (!placeKeep)
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(keep, out GameBuilding* b) || b == null ||
@@ -239,6 +409,8 @@ namespace ByzantineSelfTest
             ValidateExistingKeep();
             var candidate = S3FixturePlan.CreateCandidate(scales, searchAttempt++, seedX, seedY);
             lastSearchProblem = S3FixturePlan.ValidateActive(candidate, placeKeep, InspectTile, out int height);
+            if (S3EconomicContract.PrefabDiagnosticSingleCall && (searchAttempt != 1 || lastSearchProblem != null))
+                throw new InvalidOperationException("Diagnostic candidate0 reservation changed; no alternate search/call admitted: " + lastSearchProblem);
             if (lastSearchProblem != null) return false;
             plan = candidate; fixtureHeight = height;
             run.Ev.Json("type", "s3-fixture-plan", "mapSize", GameTileManagerAPI.Instance.GetCurrentMapSize(),
@@ -253,20 +425,42 @@ namespace ByzantineSelfTest
         {
             if (plan == null) throw new InvalidOperationException("Native placement has no admitted complete reservation.");
             var item = Buildings[cursor]; var area = plan[cursor];
+            if (S3EconomicContract.PrefabDiagnosticSingleCall && !S3EconomicContract.IdenticalDiagnosticRequest(cursor, area.X, area.Y, area.Scale, placeKeep))
+                throw new InvalidOperationException("Diagnostic reproduction differs from the frozen Keep request; no call admitted.");
             string problem = S3FixturePlan.ValidateOne(area, InspectTile, fixtureHeight, out _);
             if (problem != null) throw new InvalidOperationException("Next native prefab envelope changed before " + item.Mapper + ": " + problem);
             captured.Clear(); overflow = false;
             events = highPre = highPost = highFiltered = corePre = corePost = nullEvents = wrongPhase = wrongOwner = badReturn = 0;
             placing = true; long result = 0; string callError = null;
-            try { result = GameBuildingManagerAPI.Instance.CreatePrefab(Owner, area.X, area.Y, item.Mapper, area.Scale, 0, true, false); }
+            diagnosticCount = diagnosticFaults = diagnosticEmissionFaults = 0; diagnosticOverflow = false;
+            diagnosticBuildPre = null; diagnosticValidationPre = null;
+            diagnosticPublicCallAttempted = false;
+            diagnosticMirrorObservationAttempted = false; diagnosticMirrorEnabled = null;
+            diagnosticManagerValueCreated = null; diagnosticMirrorFault = null;
+            S3PrefabObserverEmission.Try(() => CaptureDiagnostic("before-identical-call",
+                new S3PrefabDiagnosticArgs(Owner, area.X, area.Y, (int)item.Mapper, area.Scale, 0, true)), ref diagnosticEmissionFaults);
+            try
+            {
+                diagnosticPublicCallAttempted = true;
+                result = GameBuildingManagerAPI.Instance.CreatePrefab(Owner, area.X, area.Y, item.Mapper, area.Scale, 0, true, false);
+            }
             catch (Exception ex) { callError = ex.GetType().Name + ": " + ex.Message; throw; }
             finally
             {
-                placing = false;
-                run.Ev.Json("type", "s3-prefab-events", "mapper", item.Mapper.ToString(), "x", area.X, "y", area.Y, "scale", area.Scale,
-                    "opaqueReturn", result, "callError", callError, "events", events, "eventBound", MaxPlacementEvents, "overflow", overflow,
-                    "highPre", highPre, "highPost", highPost, "highFiltered", highFiltered, "corePre", corePre, "corePost", corePost,
-                    "null", nullEvents, "wrongPhase", wrongPhase, "wrongOwner", wrongOwner, "badReturn", badReturn, "acceptedPost", captured.Count);
+                S3PrefabObserverEmission.Complete(
+                    () =>
+                    {
+                        CaptureDiagnostic("after-identical-call-retained-build-pre", diagnosticBuildPre == null ? (S3PrefabDiagnosticArgs?)null : BuildArgs(diagnosticBuildPre), skip: diagnosticBuildPre?.SkipOriginalFunction);
+                        placing = false;
+                        WriteDiagnostic();
+                    },
+                    () => { placing = false; diagnosticBuildPre = null; diagnosticValidationPre = null; },
+                    () => run.Ev.Json("type", "s3-prefab-events", "mapper", item.Mapper.ToString(), "x", area.X, "y", area.Y, "scale", area.Scale,
+                        "opaqueReturn", result, "callError", callError, "events", events, "eventBound", MaxPlacementEvents, "overflow", overflow,
+                        "highPre", highPre, "highPost", highPost, "highFiltered", highFiltered, "corePre", corePre, "corePost", corePost,
+                        "null", nullEvents, "wrongPhase", wrongPhase, "wrongOwner", wrongOwner, "badReturn", badReturn, "acceptedPost", captured.Count,
+                        "observerEmissionFaults", diagnosticEmissionFaults),
+                    ref diagnosticEmissionFaults);
             }
             if (overflow || highFiltered != 0 || captured.Count == 0 || created.Count + captured.Count > MaxCreated)
                 throw new InvalidOperationException($"CreatePrefab {item.Mapper} had changed request arguments, no accepted spawn or exceeded capture/event bounds: opaqueReturn={result}, acceptedPost={captured.Count}, highFiltered={highFiltered}, corePre={corePre}, corePost={corePost}, wrongOwner={wrongOwner}, badReturn={badReturn}, overflow={overflow}.");
@@ -374,10 +568,11 @@ namespace ByzantineSelfTest
         public void Dispose()
         {
             placing = false;
-            IDisposable oldSpawn = spawn, oldBuild = build;
-            spawn = build = null;
+            IDisposable oldSpawn = spawn, oldBuild = build, oldValidation = validation;
+            spawn = build = validation = null;
+            diagnosticBuildPre = null; diagnosticValidationPre = null;
             try { oldSpawn?.Dispose(); }
-            finally { oldBuild?.Dispose(); }
+            finally { try { oldBuild?.Dispose(); } finally { oldValidation?.Dispose(); } }
         }
     }
 }

@@ -83,9 +83,11 @@ namespace ByzantineSelfTest
             string managed = Evidence.Sha256File(Path.Combine(data, "Managed", "Assembly-CSharp.dll"));
             mapPath = Path.GetFullPath(Path.Combine(data, "StreamingAssets", "Maps", S3EconomicContract.MapFileName));
             string map = Evidence.Sha256File(mapPath);
+            string se = Evidence.Sha256File(Path.Combine(run.GameRoot, "BepInEx", "plugins", "000shcdese", "SHCDESE.dll"));
             run.Ev.Json("type", "s3-input-contract", "scope", "setup file identities only, before header/native calls",
-                "native", native, "managed", managed, "map", map, "mapPath", mapPath);
-            string problem = S3EconomicContract.ValidateHashes(native, managed, map);
+                "native", native, "managed", managed, "map", map, "mapPath", mapPath, "se", se,
+                "diagnosticBindingsQualified", S3EconomicContract.PrefabDiagnosticBindingsQualified);
+            string problem = S3EconomicContract.ValidateDiagnosticInputs(native, managed, map, se);
             if (problem != null) throw new InvalidOperationException("S3 ordinary map refused: " + problem);
         }
 
