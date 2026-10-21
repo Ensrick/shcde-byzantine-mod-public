@@ -437,3 +437,46 @@ its exact part set. Private source work is authorized after the actual SDK
 geometry layout and native-identity boundary are pinned; review, compilation
 and a fresh guarded native run remain required. Full Medium acceptance stays
 open. Nothing new was installed in the production game.
+## Actual composite fixture and editor population boundary, 2026-10-21
+
+Committed diagnostic source `dc96b54b`, harness `e939e253`, completed one real
+silent batch run on installed SE2.14.2 (`byz-20261020-194133-871fc2`). All five
+native CreatePrefab calls and all thirteen identity-pinned parts/topologies
+passed. The full Keep compound and its stockpile worked; public native
+Keep/housing, bread and iron readback passed. The composite correction is now
+verified at this setup boundary, beyond its managed tests.
+
+Employment still failed: at4,839 OnTick events there were no peasants, ready
+population or linked Armorer worker. Raw END remains9PASS/2FAIL/0SKIP and
+overallFAIL; the other driver failure is the pre-existing Animals refusal.
+This does not prove a production Armorer defect. The game exited naturally0;
+six restoration steps/29 actions,5,012 protected hashes and5,111 listing entries
+matched. All34 selected inputs matched; native ABI remained32 targets/14 warnings,
+four owned process IDs were absent and the install lock was free.
+
+The subsequent finite existing-text audit identifies why the editor fixture is
+unsuitable for natural employment. In exact FBCB text, Editor preinitialization
+`85E90` sets the game-type global to1. The actual harness uses the corresponding
+`EditorDirector.createNewMap` -> `EngineInterface.newMapEditor` lifecycle.
+RunTick -> `CDE60` -> `D1AD0` reaches the peasant birth call `D2C40` only inside
+`gameType !=1 && gameType !=6`. The related `D2F30` economics path has the same
+exclusion. Advancing editor ticks therefore do not establish that native birth
+or economic scheduling executes. The raw game-type global was not sampled;
+this diagnosis joins the actual editor entry point to pinned initializer/caller
+code, rather than claiming an observed runtime field value.
+
+Do not flip game-type fields, fabricate peasants or assign worker links to
+manufacture acceptance. Source discovery identifies the public JustBuild
+lifecycle, including scene preinitialization, mission start, native load and
+postLoading. Its shipped metadata contracts, valid native-map input, complete
+async scene lifecycle and protected-file behavior require qualification before
+a new fixture. No ordinary economic map has yet been loaded by this test.
+
+Evidence under `_work/startup-resume-20261020-1/`: actual S3 independent closeout
+`e111b81c` and Root closure `c7f52f54` in `s3-composite-employment-validation-1/`;
+pinned native gate report `632203d1` and findings `78fbe7aa` in
+`s3-native-peasant-gates-readonly-1/`. Native text SHA`17c4af34` belongs to the
+same FBCB image used by the actual fixture gate. No Medium forging, pickup,
+delivery, rejected-deposit bookkeeping, delete/retry/save acceptance or pending
+transaction-stub activation follows from this setup result. Those remain open.
+
