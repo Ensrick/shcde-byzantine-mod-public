@@ -1,4 +1,18 @@
 # Byzantine Team Heraldry
+
+## 0.1.4 (2026-10-21)
+
+- Reuse the identity digest within each healthy capture instead of hashing the
+  same supplied bytes separately for standing and shield registration. Retain
+  independent pre-upload verification, standing failure memoization and shield
+  fallback; no mutable-buffer or cross-call digest cache is introduced.
+- Release the already qualified 930ec11e0 source with product/file version
+  0.1.4/0.1.4.0 and the existing assembly identity 0.1.2.0 for current consumers.
+  The preceding installed main18 helper has file version 0.1.3.0.
+- Production build, static cohort qualification and locked installation are
+  separate gates. Actual silent placement timing and native/author acceptance
+  remain pending; this entry does not claim a loading or RAM improvement.
+
 <!-- owning-dds-source 0.1.3 2026-10-19 -->
 
 ## 0.1.3 file version, owning DDS source preparation (2026-10-19, not installed)
