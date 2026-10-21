@@ -64,6 +64,18 @@ Plugin GUID `byzantine.selftest`, folder `ByzantineSelfTest`, never shipped. Its
 Only dependency: hard on `000shcdese` (it sorts first, so nothing moves; the harness loads after `byzantine.sdk`
 and before `ByzantineArmorerUI`). Proof: production-source `GuardTests` cover batch/G0 activation, refusal and graphics progress rules; BindingCheck covers harness metadata. Exact executed counts and remaining coverage belong in each run receipt.
 
+`-S2CadenceObserver` is a default-off temporary diagnostic for batch S2 only; the runner refuses it with
+any other scenario, graphics startup or recovery. It survives detach forwarding and appears in the dry-run plan
+and `run-state.json`. Only the copied child environment receives `BYZ_SELFTEST_S2_CADENCE_RUN=<exact generated run id>`;
+without the switch the runner explicitly removes any inherited token. The independent pure guard enables
+`GuardDecision.S2CadenceObserver` only after ordinary activation succeeds for batch S2 and the token matches exactly:
+absent/empty is off, a nonempty mismatch or non-S2/graphics token refuses, and an inactive harness stays inert.
+The observer has one activation attempt per private process and retains its complete owner and bounded buffers
+until process exit after any Enable attempt; capture retirement and proven entry restoration do not establish
+native quiescence or authorize freeing those resources. Its narrow consumed-cadence evidence does not establish
+full displacement, drawn gait or the four broad Sentinel/Icon verdicts; missing, overflow and fault coverage
+remain SKIP/fault.
+
 ## Verdict
 
 `result.txt` and `overall.txt` start with **PASS**, **FAIL** or **INCOMPLETE**. FAIL: any FAIL check. INCOMPLETE:
@@ -262,7 +274,7 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
 
 Every unmeasurable check is SKIP with its reason, never PASS. A missing installed member is SKIP naming it.
 
-- **S3 native Armorer employment/setup probe (P-11).** Reuses S0's disposable editor map and tick lifecycle. Places a native Keep, hovel, stores, granary, Armory and Armorer with `CreatePrefab`, normal placement validation and free editor placement. Captures at most 24 real building spawns and pins slot/global/type/owner identities. No direct unit creation, population/worker-link/timer writes or Medium production choice occurs.
+- **S3 native Armorer employment/setup probe (P-11).** Reuses S0's disposable editor map and tick lifecycle. Places five native prefabs: Keep, hovel, granary, Armory and Armorer with `CreatePrefab`, normal placement validation and free editor placement. The native Keep supplies its stockpile; the fixture does not place a redundant standalone stores prefab. Captures at most 24 real building spawns and pins slot/global/type/owner identities. No direct unit creation, population/worker-link/timer writes or Medium production choice occurs.
   - Setup has a separate required verdict: all requested primary building types exist with live identities, native Keep/housing initializes within 15 seconds, and public player APIs supply popularity, full rations/no taxes, 100 bread and 10 iron with native stock readback.
   - Employment is a separate required verdict: within 120 seconds / 4800 OnTick events, the workshop's actual worker must be a live owned Armorer whose reciprocal workshop slot/global links agree. The same worker global must appear on two distinct simulation ticks. Missing setup/hiring is a bounded FAIL, not assumed success.
   - Polls at most twice per second and emits at most 26 employment snapshots (`type=s3-employment`). AI state, workshop iron/Heavy and player stock are observations only. These do not validate Medium forging, pickup/yield, delivery, rejected-deposit bookkeeping, deletion, retry or save/load; those P-11 cases remain open.
@@ -538,23 +550,33 @@ The optional `-BaselineCollector` runs pinned historical controls; without it th
 are explicitly skipped. These checks do not execute the full polling loop or launch a game.
 ### Centered S3 fixture correction, 2026-10-20
 
-S3 plans its six native economic prefabs around the actual grid center
-(400,400). It resolves native scales, reserves two tiles around each footprint,
-and checks bounds, occupancy, walkability, flatness and non-overlap for the whole
-layout before the first placement. It rechecks the next reservation after each
-native placement. Native placement validation remains enabled.
+The earlier centered six-prefab draft passed 588 managed checks, full builds,
+172 bindings and current/staged ABI checks (`061a48d7`), but its nominal-scale
+reservation and unique-primary assumptions were subsequently rejected by the
+pinned native composite audit. Preserve that held source/build evidence;
+offline planner checks did not establish native prefab shape or hiring.
 
-Per-call event counters distinguish high-level Pre/Post from core spawn events
-and rejected observations. The high-level return is opaque; success requires
-identity and footprint checks on actual captured buildings. Both subscriptions
-are removed independently. Existing employment timing, stock setup and worker
-identity requirements are unchanged.
+The successor plans five prefabs around the actual grid center (400,400),
+with pitch20 and two-tile clearance. Keep uses its complete12x15 reservation,
+separate from nominal native scale7; the other four use4x4 reservations.
+Every reserved tile is checked for bounds, occupancy, walkability and flatness
+before placement, and the next reservation is rechecked after earlier native
+creation. Normal native placement validation remains enabled.
 
-The actual prior run supplies the failed baseline. Linked planner checks cover
-the coordinate/footprint regression using a controlled tile predicate, without
-emulating the native tile manager. Private qualification passed 588 checks
-(37 new planner checks), full builds with zero warnings/errors, 172 bindings,
-and current/staged ABI checks. Evidence: `061a48d7` under
-`_work/startup-resume-20261020-1/s3-centered-fixture-qualification-1/`.
-Native setup/employment and full Medium production/delivery/save acceptance
-remain pending; these offline results do not establish them.
+S3 hashes the installed native FILE once before planning/native mutation and
+requires audited FBCB9319; this does not identify the whole loaded image.
+Its capture contract requires the exact nine Keep records (including its
+campfire and four stockpile pieces), then one record for each remaining
+prefab: five calls,13 expected records,24 captured-record cap. Captured
+identities/footprints and an order-independent exact topology set must agree;
+missing, duplicate, displaced or extra parts refuse setup. Bounded high-level
+and core Pre/Post counters retain rejected-observation counts. The high-level
+scalar return is opaque. Both subscriptions are removed independently.
+
+Linked production planner/topology checks use a declared controlled tile
+predicate and explicit native-contract data; they do not emulate native
+construction. Current/staged metadata witnesses verify the geometry field
+layouts. Source review, compilation and eventual guarded native setup/hiring
+remain distinct gates. Existing employment timing, public stock setup and
+worker identity requirements remain; full Medium production/delivery/retry/
+save and author acceptance remain open.

@@ -3,6 +3,7 @@
 // production choice, timer or native stock field is written directly.
 using System;
 using System.Collections.Generic;
+using System.IO;
 using R3;
 using SHCDESE.API;
 using SHCDESE.EventAPI;
@@ -29,7 +30,7 @@ namespace ByzantineSelfTest
         private static readonly (eMappers Mapper, eStructs Type)[] Buildings =
         {
             (eMappers.MAPPER_KEEP1, eStructs.STRUCT_KEEP_ONE), (eMappers.MAPPER_HOVEL, eStructs.STRUCT_HOVEL),
-            (eMappers.MAPPER_STORES, eStructs.STRUCT_GOODS_YARD), (eMappers.MAPPER_GRANARY, eStructs.STRUCT_GRANARY),
+            (eMappers.MAPPER_GRANARY, eStructs.STRUCT_GRANARY),
             (eMappers.MAPPER_ARMOURY, eStructs.STRUCT_ARMOURY), (eMappers.MAPPER_ARMOURER, eStructs.STRUCT_ARMOURERS_WORKSHOP),
         };
         private readonly SelfTestRun run;
@@ -58,6 +59,7 @@ namespace ByzantineSelfTest
                     if (run.EngineLock == null) throw new InvalidOperationException("Actual EngineInterface.threadLock is unavailable; no fixture mutation permitted.");
                     if (run.SecondsLeft < ReadySeconds + EmploymentSeconds + 10f)
                         throw new InvalidOperationException("Insufficient run time for the bounded native employment probe.");
+                    VerifyNativeContract();
                     started = now;
                     spawn = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnSpawn);
                     build = BuildingR3EventHooks.OnBuildStructure.Observable.Subscribe(OnBuild);
@@ -70,7 +72,11 @@ namespace ByzantineSelfTest
                     {
                         case Phase.Place:
                             Place();
-                            if (++cursor == Buildings.Length) { Dispose(); phase = Phase.Ready; started = now; }
+                            if (++cursor == Buildings.Length)
+                            {
+                                if (created.Count != S3FixturePlan.ExpectedCreated) throw new InvalidOperationException("Unexpected complete fixture capture count: " + created.Count);
+                                Dispose(); phase = Phase.Ready; started = now;
+                            }
                             break;
                         case Phase.Ready:
                             if (!FixtureReady(out string waiting))
@@ -83,7 +89,7 @@ namespace ByzantineSelfTest
                         case Phase.Supply:
                             Supply();
                             setupPassed = true;
-                            run.Ev.Pass(CheckSetup, $"Six native CreatePrefab calls, {created.Count} identity-pinned buildings; native Keep/housing, bread and iron verified. This is setup only.");
+                            run.Ev.Pass(CheckSetup, $"Five native CreatePrefab calls, {created.Count}/13 identity-pinned native parts including the Keep stockpile; native Keep/housing, bread and iron verified. This is setup only.");
                             started = now; startTicks = SelfTestDriver.Ticks; nextSnapshot = now;
                             phase = Phase.Employ;
                             break;
@@ -156,10 +162,25 @@ namespace ByzantineSelfTest
             return new S3TileCheck(null, tiles.GetTileHeight(id));
         }
 
+        private void VerifyNativeContract()
+        {
+            // Once per S3 setup, before planning/subscriptions/native mutation. The
+            // maintained launch owns the install lock; this identifies the FILE,
+            // not a whole loaded image or every third-party callback.
+            string path = Path.Combine(run.GameRoot, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
+            string actual = Evidence.Sha256File(path);
+            run.Ev.Json("type", "s3-native-contract", "scope", "setup file SHA256 only", "expected", S3FixturePlan.NativeSha256, "actual", actual);
+            if (!S3FixturePlan.AcceptsNativeHash(actual)) throw new InvalidOperationException("S3 composite topology requires audited native file " + S3FixturePlan.NativeSha256 + "; observed " + actual);
+        }
+
         private void Plan()
         {
             var scales = new int[Buildings.Length];
-            for (int i = 0; i < scales.Length; i++) scales[i] = BuildingScales.GetScale(Buildings[i].Mapper);
+            for (int i = 0; i < scales.Length; i++)
+            {
+                if ((int)Buildings[i].Type != S3FixturePlan.ExpectedType(i)) throw new InvalidOperationException("S3 native primary type contract differs at index " + i);
+                scales[i] = BuildingScales.GetScale(Buildings[i].Mapper);
+            }
             plan = S3FixturePlan.Create(scales);
             string problem = S3FixturePlan.ValidateAll(plan, InspectTile, out fixtureHeight);
             if (problem != null) throw new InvalidOperationException("S3 centered fixture refused before any CreatePrefab: " + problem);
@@ -189,12 +210,13 @@ namespace ByzantineSelfTest
             if (overflow || highFiltered != 0 || captured.Count == 0 || created.Count + captured.Count > MaxCreated)
                 throw new InvalidOperationException($"CreatePrefab {item.Mapper} had changed request arguments, no accepted spawn or exceeded capture/event bounds: opaqueReturn={result}, acceptedPost={captured.Count}, highFiltered={highFiltered}, corePre={corePre}, corePost={corePost}, wrongOwner={wrongOwner}, badReturn={badReturn}, overflow={overflow}.");
             bool primary = false;
+            var parts = new S3FixturePart[captured.Count]; int partIndex = 0;
             foreach (int slot in captured)
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(slot, out GameBuilding* b) || b == null || b->r_GlobalId == 0 || b->r_PlayerIdOwner != Owner ||
                     (b->r_AliveState != AliveState.IsAlive && b->r_AliveState != AliveState.NeedsInit))
                     throw new InvalidOperationException("Spawned building identity is unavailable: " + slot);
-                if (b->r_OccupyTileGridSize == 0 || b->r_OccupyTileGridSize > 11)
+                if (b->r_OccupyTileGridSize == 0 || b->r_OccupyTileGridSize > S3FixturePlan.MaximumScale)
                     throw new InvalidOperationException("Spawned building footprint exceeds its bounded native reservation: " + slot);
                 var actual = new S3Footprint(b->r_TilePositionXBegin, b->r_TilePositionYBegin, (int)b->r_OccupyTileGridSize);
                 if (!area.Contains(actual.X, actual.Y, actual.Scale))
@@ -212,10 +234,14 @@ namespace ByzantineSelfTest
                     throw new InvalidOperationException("Requested primary native footprint differs or is duplicated: " + item.Mapper);
                 created.Add(new Created { Slot = slot, Global = b->r_GlobalId, Type = b->r_BuildingType, Footprint = actual });
                 primary |= isPrimary;
+                parts[partIndex++] = new S3FixturePart((int)b->r_BuildingType, actual);
                 run.Ev.Json("type", "s3-prefab", "mapper", item.Mapper.ToString(), "opaqueReturn", result, "slot", slot, "global", b->r_GlobalId,
                     "owner", b->r_PlayerIdOwner, "building", b->r_BuildingType.ToString(), "x", actual.X, "y", actual.Y, "scale", actual.Scale, "primary", isPrimary);
             }
             if (!primary) throw new InvalidOperationException("Native capture has no identity-validated requested primary building: " + item.Mapper);
+            string topology = S3FixturePlan.ValidateParts(cursor, area, parts);
+            if (topology != null) throw new InvalidOperationException("Native prefab topology differs for " + item.Mapper + ": " + topology);
+            run.Ev.Json("type", "s3-prefab-topology", "mapper", item.Mapper.ToString(), "parts", parts.Length, "verified", true, "nativeFile", S3FixturePlan.NativeSha256);
         }
 
         private bool FixtureReady(out string detail)

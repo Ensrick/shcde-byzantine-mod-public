@@ -177,6 +177,7 @@ namespace ByzantineSelfTest
         private readonly Evidence Ev;
         private InstalledBindings _b;
         private EditorPlacer _placer;
+        private S2CadenceObserver _cadence;
         private S2Targets _targets;
         private Phase _phase = Phase.Bind;
         private bool _layoutOk;
@@ -235,6 +236,12 @@ namespace ByzantineSelfTest
         /// <summary>One step per frame; true when the scenario has finished (the run then finishes).</summary>
         internal bool Tick(float now)
         {
+            if (_cadence != null && _cadence.ExitRequested && _phase != Phase.Done)
+            {
+                Ev.Fail("S2 native cadence observer fault", "bounded observer requested controlled private-run exit");
+                Abort("native cadence observer fault");
+                return true;
+            }
             try
             {
                 switch (_phase)
@@ -331,7 +338,7 @@ namespace ByzantineSelfTest
 
                     case Phase.Readback:
                         Readback();
-                        _phase = Phase.LegStart;
+                        _phase = StartCadenceObserver() ? Phase.LegStart : Phase.Analyze;
                         return false;
 
                     case Phase.LegStart:
@@ -388,6 +395,7 @@ namespace ByzantineSelfTest
         private void Dispose()
         {
             _sampling = false;
+            _cadence?.Retire(Ev); // Process-lifetime retention after ANY Enable attempt; no native resource disposal.
             if (_postSubscribed)
             {
                 try { GameTimeManagerAPI.Instance.OnTick -= _postHandler; } catch { }
@@ -395,6 +403,25 @@ namespace ByzantineSelfTest
             }
             try { _placer?.Dispose(); } catch { }
             _placer = null;
+        }
+
+        // Optional native comparison aperture. The complete guard decision is the only activation input.
+        private bool StartCadenceObserver()
+        {
+            if (!_run.Decision.S2CadenceObserver) return true;
+            Ev.Expect(S2CadenceObserver.SetupCheck);
+            var selected = _units.Where(u => !u.Excluded).Select(u => new S2CadenceSubject
+            { UnitId = u.UnitId, Global = u.Global, Chimp = u.Chimp, Input = u.Input }).ToArray();
+            _cadence = S2CadenceObserver.Start(_run, _sampleSync, selected, out string why);
+            if (_cadence != null && _cadence.Started)
+            {
+                Ev.Pass(S2CadenceObserver.SetupCheck, "one temporary context observer installed; capture off until each movement leg");
+                return true;
+            }
+            _legsWhy = "native cadence opt-in stopped before movement: " + (why ?? "owner unavailable");
+            if (_cadence != null && _cadence.QualificationNeeded) Ev.Skip(S2CadenceObserver.SetupCheck, _legsWhy);
+            else Ev.Fail(S2CadenceObserver.SetupCheck, _legsWhy);
+            return false; // Existing main-thread Analyze/Finish path exits this private run.
         }
 
         // ------------------------------------------------------------------ 1. bind, targets, registry
@@ -910,6 +937,7 @@ namespace ByzantineSelfTest
                     }
                     _sampled = active;
                     ResetLegCounters();
+                    _cadence?.BeginLeg(_legIndex);
                     _sampling = true;
                 }
                 orderTick = legs.Count > 0 ? legs[0].Leg.OrderTick : -1;
@@ -944,8 +972,10 @@ namespace ByzantineSelfTest
             long rIn, rOut, hIn, hOut;
             int events, postEvents, postMissing;
             string fault;
+            lock (_run.EngineLock ?? new object())
             lock (_sampleSync)
             {
+                _cadence?.StopCapture();
                 _sampling = false;
                 units = _sampled;
                 rIn = _legRosterIn; rOut = _legRosterOut; hIn = _legHopliteIn; hOut = _legHopliteOut;
@@ -1006,6 +1036,7 @@ namespace ByzantineSelfTest
                 if (r.ChangeSeries.Count > MoveLinesPerUnitLeg)
                     Ev.BzQuiet("counter", "topic", "s2-move-capped", "label", u.Label, "unit", u.UnitId, "leg", r.Leg, "logged", MoveLinesPerUnitLeg, "total", r.ChangeSeries.Count, "csv", "speed-" + u.Slug + ".csv");
             }
+            _cadence?.Drain(Ev);
             _legsRun++;
             int simSpan = firstSim >= 0 && lastSim >= 0 ? lastSim - firstSim : -1;
             int evSpan = lastTick >= 0 && firstTick != int.MaxValue ? lastTick - firstTick : -1;
@@ -1129,6 +1160,7 @@ namespace ByzantineSelfTest
         {
             _curEvent = ev;
             _curSimTick = tick;
+            _cadence?.Anchor(ev, tick); // Last OnTick anchor only, never native consumption-order proof.
             if (!_sampling) return;
             try
             {
@@ -1303,6 +1335,9 @@ namespace ByzantineSelfTest
                     "roster_record_ticks", recordTicks, "WARN", true, "mismatch", "stock reference with a roster speed record: excluded from the references");
             }
 
+            if (_cadence != null && _cadence.Started)
+                foreach (string line in S2CadenceAnalysis.PeerMeasurements(measured.Select(u => u.Input).ToList(), _targets.Rules))
+                    Ev.Measure("S2 consumed cadence peer comparison (descriptive)", line);
             var summaries = S2Analysis.Summarize(measured.Select(u => u.Input).ToList(), _targets, LegPlan.Length);
             if (measured.Count == 0)
             {

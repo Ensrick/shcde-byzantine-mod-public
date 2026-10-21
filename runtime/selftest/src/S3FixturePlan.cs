@@ -2,20 +2,29 @@ using System;
 
 namespace ByzantineSelfTest
 {
-    // Pure planning used by S3. The inspector is the sole controlled boundary in
-    // managed checks; native tile validity/placement and hiring are not emulated.
+    // Pure S3 planning/topology. Managed checks control only the tile inspector;
+    // native construction, field access, lifecycle and hiring are not emulated.
     internal readonly struct S3Footprint
     {
-        internal readonly int X, Y, Scale;
-        internal S3Footprint(int x, int y, int scale) { X = x; Y = y; Scale = scale; }
+        internal readonly int X, Y, Scale, Width, Height;
+        internal S3Footprint(int x, int y, int scale) : this(x, y, scale, scale, scale) { }
+        internal S3Footprint(int x, int y, int scale, int width, int height)
+        { X = x; Y = y; Scale = scale; Width = width; Height = height; }
         internal int Left => X - S3FixturePlan.Clearance;
         internal int Top => Y - S3FixturePlan.Clearance;
-        internal int Right => X + Scale - 1 + S3FixturePlan.Clearance;
-        internal int Bottom => Y + Scale - 1 + S3FixturePlan.Clearance;
+        internal int Right => X + Width - 1 + S3FixturePlan.Clearance;
+        internal int Bottom => Y + Height - 1 + S3FixturePlan.Clearance;
         internal bool Contains(int x, int y, int scale) => scale > 0 && x >= Left && y >= Top &&
             (long)x + scale - 1 <= Right && (long)y + scale - 1 <= Bottom;
-        internal bool Overlaps(S3Footprint other) => X < other.X + other.Scale && other.X < X + Scale &&
-            Y < other.Y + other.Scale && other.Y < Y + Scale;
+        internal bool Overlaps(S3Footprint other) => X < (long)other.X + other.Width && other.X < (long)X + Width &&
+            Y < (long)other.Y + other.Height && other.Y < (long)Y + Height;
+    }
+
+    internal readonly struct S3FixturePart
+    {
+        internal readonly int Type;
+        internal readonly S3Footprint Footprint;
+        internal S3FixturePart(int type, S3Footprint footprint) { Type = type; Footprint = footprint; }
     }
 
     internal readonly struct S3TileCheck
@@ -27,30 +36,73 @@ namespace ByzantineSelfTest
 
     internal static class S3FixturePlan
     {
-        internal const int Count = 6, Clearance = 2, MaximumScale = 7, Pitch = 12;
-        internal const int MaximumTileChecks = Count * (MaximumScale + 2 * Clearance) * (MaximumScale + 2 * Clearance);
+        // Exact FBCB mapper decoder + a7=0 Keep74DA0/Stores76E80 constructor tables.
+        // This is a file-identity contract, not a claim about the whole loaded image.
+        internal const string NativeSha256 = "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2";
+        internal const int Count = 5, ExpectedCreated = 13, Clearance = 2, MaximumScale = 7, Pitch = 20;
+        internal const int MaximumTileChecks = (12 + 4) * (15 + 4) + 4 * (4 + 4) * (4 + 4);
+        private static readonly int[] Types = { 40, 1, 19, 11, 15 };
+        private static readonly S3FixturePart[] KeepParts =
+        {
+            new S3FixturePart(40, new S3Footprint(0, 0, 7)),
+            new S3FixturePart(71, new S3Footprint(2, 7, 1)),
+            new S3FixturePart(73, new S3Footprint(3, 7, 1)),
+            new S3FixturePart(72, new S3Footprint(4, 7, 1)),
+            new S3FixturePart(55, new S3Footprint(0, 8, 7)),
+            new S3FixturePart(10, new S3Footprint(7, 2, 2)),
+            new S3FixturePart(10, new S3Footprint(10, 2, 2)),
+            new S3FixturePart(10, new S3Footprint(7, 5, 2)),
+            new S3FixturePart(10, new S3Footprint(10, 5, 2)),
+        };
+
+        internal static bool AcceptsNativeHash(string actual) => string.Equals(actual, NativeSha256, StringComparison.OrdinalIgnoreCase);
+        internal static int ExpectedType(int index) => Types[index];
 
         internal static S3Footprint[] Create(int[] actualScales)
         {
-            if (actualScales == null || actualScales.Length != Count) throw new ArgumentException("S3 requires exactly six native scales.");
+            if (actualScales == null || actualScales.Length != Count) throw new ArgumentException("S3 requires exactly five native scales.");
             var result = new S3Footprint[Count];
-            int[] columns = { 0, 1, 0, 1, 2, 2 }, rows = { 0, 0, 1, 1, 1, 0 };
+            int[] columns = { 0, 1, 0, 1, 2 }, rows = { 0, 0, 1, 1, 0 };
             for (int i = 0; i < Count; i++)
             {
-                int scale = actualScales[i];
-                if (scale < 1 || scale > MaximumScale) throw new ArgumentException("S3 native scale outside1..7 at index " + i + ": " + scale);
-                result[i] = new S3Footprint(386 + columns[i] * Pitch, 392 + rows[i] * Pitch, scale);
+                int expected = i == 0 ? 7 : 4;
+                if (actualScales[i] != expected) throw new ArgumentException("S3 FBCB native scale differs at index " + i + ": " + actualScales[i] + ", expected " + expected);
+                result[i] = new S3Footprint(376 + columns[i] * Pitch, 386 + rows[i] * Pitch, expected, i == 0 ? 12 : 4, i == 0 ? 15 : 4);
             }
             return result;
+        }
+
+        internal static string ValidateParts(int index, S3Footprint area, S3FixturePart[] actual)
+        {
+            if (index < 0 || index >= Count || actual == null) return "invalid prefab index or missing captured parts";
+            int count = index == 0 ? KeepParts.Length : 1;
+            if (actual.Length != count) return "captured part count " + actual.Length + " differs from " + count;
+            int matched = 0;
+            foreach (var part in actual)
+            {
+                int found = -1;
+                for (int i = 0; i < count; i++)
+                {
+                    S3FixturePart expected = index == 0 ? KeepParts[i] : new S3FixturePart(Types[index], new S3Footprint(0, 0, 4));
+                    if (part.Type == expected.Type && part.Footprint.Scale == expected.Footprint.Scale &&
+                        part.Footprint.Width == part.Footprint.Scale && part.Footprint.Height == part.Footprint.Scale &&
+                        (long)part.Footprint.X == (long)area.X + expected.Footprint.X &&
+                        (long)part.Footprint.Y == (long)area.Y + expected.Footprint.Y) { found = i; break; }
+                }
+                if (found < 0) return "unexpected type/position/scale in captured part set";
+                if ((matched & (1 << found)) != 0) return "duplicate captured part";
+                matched |= 1 << found;
+            }
+            return matched == (1 << count) - 1 ? null : "missing captured part";
         }
 
         internal static string ValidateAll(S3Footprint[] plan, Func<int, int, S3TileCheck> inspect, out int height)
         {
             height = -1;
-            if (plan == null || plan.Length != Count || inspect == null) return "six footprints and a tile inspector are required";
+            if (plan == null || plan.Length != Count || inspect == null) return "five reservations and a tile inspector are required";
             for (int i = 0; i < plan.Length; i++)
             {
-                if (!ValidScale(plan[i])) return "invalid footprint scale at index " + i;
+                if (!ValidReservation(plan[i])) return "invalid reservation at index " + i;
                 for (int j = 0; j < i; j++)
                     if (plan[i].Left <= plan[j].Right && plan[j].Left <= plan[i].Right &&
                         plan[i].Top <= plan[j].Bottom && plan[j].Top <= plan[i].Bottom)
@@ -68,7 +120,7 @@ namespace ByzantineSelfTest
         internal static string ValidateOne(S3Footprint item, Func<int, int, S3TileCheck> inspect, int expectedHeight, out int height)
         {
             height = expectedHeight;
-            if (!ValidScale(item) || inspect == null) return "invalid footprint or tile inspector";
+            if (!ValidReservation(item) || inspect == null) return "invalid reservation or tile inspector";
             for (int y = item.Top; y <= item.Bottom; y++)
                 for (int x = item.Left; x <= item.Right; x++)
                 {
@@ -81,7 +133,8 @@ namespace ByzantineSelfTest
             return null;
         }
 
-        private static bool ValidScale(S3Footprint item) => item.Scale >= 1 && item.Scale <= MaximumScale &&
-            item.X >= Clearance && item.Y >= Clearance && item.X <= 800 - item.Scale - Clearance && item.Y <= 800 - item.Scale - Clearance;
+        private static bool ValidReservation(S3Footprint item) => item.Scale >= 1 && item.Scale <= MaximumScale &&
+            item.Width >= item.Scale && item.Width <= 12 && item.Height >= item.Scale && item.Height <= 15 &&
+            item.X >= Clearance && item.Y >= Clearance && item.X <= 800 - item.Width - Clearance && item.Y <= 800 - item.Height - Clearance;
     }
 }

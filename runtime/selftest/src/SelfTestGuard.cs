@@ -19,6 +19,8 @@
 //                               (the runner passes its timeout minus a margin, so the result is written first);
 //       -byz-stall-ms <ms>      at most once; whole milliseconds 20-5000, the S1 PERF-02 frame/call limit; absent
 //                               means 100 (PERF-02 acceptance item 3 and CONVENTIONS.md 9.8 propose 100 ms).
+//       Optional BYZ_SELFTEST_S2_CADENCE_RUN is absent/empty (off) or equals this exact run id for batch S2 only.
+//       A nonempty mismatched/non-S2/graphics token refuses; inactive harnesses do not read it.
 //       Graphics additionally requires BYZ_SELFTEST_DESKTOP to match the real current thread desktop,
 //       named ByzSelfTest-<exact run id>-<32 lowercase hex>; an absent/failing identity reader refuses.
 //
@@ -45,12 +47,13 @@ namespace ByzantineSelfTest
         public string Scenario;
         public bool ScenarioDefaulted;
         public bool GraphicsStartup;
+        public bool S2CadenceObserver;
         public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -65,6 +68,7 @@ namespace ByzantineSelfTest
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
         public const string EnvDesktop = "BYZ_SELFTEST_DESKTOP";
+        public const string EnvS2CadenceRun = "BYZ_SELFTEST_S2_CADENCE_RUN";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
@@ -174,6 +178,20 @@ namespace ByzantineSelfTest
                     return Refuse(EnvDesktop + " does not equal the current thread desktop name");
             }
 
+            // This additional opt-in never substitutes for the complete ordinary activation guard.
+            // Read it only after that guard succeeds; a normal author session stays completely inert.
+            string cadenceRun;
+            try { cadenceRun = getEnvironment?.Invoke(EnvS2CadenceRun); }
+            catch (Exception ex) { return Refuse(EnvS2CadenceRun + " cannot be read: " + ex.Message); }
+            bool s2CadenceObserver = !string.IsNullOrEmpty(cadenceRun);
+            if (s2CadenceObserver)
+            {
+                if (!isBatchMode || graphicsStartup || scenario != "S2")
+                    return Refuse(EnvS2CadenceRun + " permits only batch scenario S2 without graphics startup");
+                if (!string.Equals(cadenceRun, runId, StringComparison.Ordinal))
+                    return Refuse(EnvS2CadenceRun + " does not equal the " + FlagRun + " value");
+            }
+
             return new GuardDecision
             {
                 Mode = GuardMode.Active,
@@ -185,6 +203,7 @@ namespace ByzantineSelfTest
                 Scenario = scenario,
                 ScenarioDefaulted = defaulted,
                 GraphicsStartup = graphicsStartup,
+                S2CadenceObserver = s2CadenceObserver,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,

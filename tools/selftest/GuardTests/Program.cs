@@ -81,6 +81,27 @@ namespace ByzantineSelfTest.GuardTests
             Case("UNC run folder", new[] { exe, "-batchmode", "-byz-selftest", @"\\server\share\run", "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, dirExists: _ => true);
             Case("forward-slash run folder", new[] { exe, "-batchmode", "-byz-selftest", "C:/work/run-1", "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, dirExists: _ => true);
 
+            // The native cadence observer requires a second exact-run opt-in after ordinary activation.
+            var cadenceEnv = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS2CadenceRun] = Id };
+            var cadenceArgs = new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2" };
+            Case("S2 cadence absent is off", cadenceArgs, true, env, GuardMode.Active, expectScenario: "S2");
+            Case("S2 cadence empty is off", cadenceArgs, true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS2CadenceRun] = "" }, GuardMode.Active, expectScenario: "S2");
+            Case("S2 cadence exact run opt-in", cadenceArgs, true, cadenceEnv, GuardMode.Active, expectScenario: "S2", expectS2CadenceObserver: true);
+            Case("S2 cadence normalized scenario", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s2" }, true, cadenceEnv, GuardMode.Active, expectScenario: "S2", expectS2CadenceObserver: true);
+            Case("S2 cadence wrong run refuses", cadenceArgs, true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS2CadenceRun] = Id + "-other" }, GuardMode.RefuseAndQuit);
+            Case("S2 cadence run comparison is ordinal", cadenceArgs, true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS2CadenceRun] = Id.ToUpperInvariant() }, GuardMode.RefuseAndQuit);
+            Case("S2 cadence whitespace is not off", cadenceArgs, true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS2CadenceRun] = " " }, GuardMode.RefuseAndQuit);
+            Case("S2 cadence does not replace ordinary authorization", cadenceArgs, true, new Dictionary<string, string> { [SelfTestGuard.EnvS2CadenceRun] = Id }, GuardMode.RefuseAndQuit);
+            Case("S2 cadence S0 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S0" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
+            Case("S2 cadence S1 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S1" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
+            Case("S2 cadence S3 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
+            Case("S2 cadence nonbatch S2 refuses", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2" }, false, cadenceEnv, GuardMode.RefuseAndQuit);
+            const string desktop = "ByzSelfTest-" + Id + "-0123456789abcdef0123456789abcdef";
+            var cadenceGraphicsEnv = new Dictionary<string, string>(cadenceEnv) { [SelfTestGuard.EnvDesktop] = desktop };
+            Case("S2 cadence otherwise-valid graphics refuses", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-graphics-startup", "-byz-scenario", "S0" }, false, cadenceGraphicsEnv, GuardMode.RefuseAndQuit, currentDesktopName: () => desktop);
+            Case("S2 cadence token without harness is inactive", new[] { exe, "-batchmode", "-byz-run", Id, "-byz-scenario", "S2" }, true, cadenceEnv, GuardMode.Inactive);
+            Case("S2 cadence inactive does not read environment", new[] { exe }, true, null, GuardMode.Inactive, envThrows: true);
+
             Console.WriteLine($"GuardTests: {_passed} PASS, {_failed} FAIL");
             var (s2Passed, s2Failed) = S2AnalysisTests.Run();
             var (knownPassed, knownFailed) = KnownIssuesTests.Run();
@@ -90,13 +111,16 @@ namespace ByzantineSelfTest.GuardTests
             var (viewModelPassed, viewModelFailed) = ViewModelReadinessTests.Run();
             var (rolloverPassed, rolloverFailed) = RolloverFieldWitnessTests.Run();
             var (s3Passed, s3Failed) = S3FixturePlanTests.Run();
-            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed} FAIL");
-            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 && s3Failed == 0 ? 0 : 1;
+            var (preparedPassed, preparedFailed) = S2PreparedStubQualifierTests.Run();
+            var (cadencePassed, cadenceFailed) = S2CadenceAnalysisTests.Run();
+            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed + preparedPassed + cadencePassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed + preparedFailed + cadenceFailed} FAIL");
+            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 && s3Failed == 0 && preparedFailed == 0 && cadenceFailed == 0 ? 0 : 1;
         }
 
         private static void Case(string name, string[] args, bool batch, Dictionary<string, string> env, GuardMode expect,
             string expectScenario = null, bool expectDefaulted = false, bool envThrows = false, bool dirThrows = false, Func<string, bool> dirExists = null,
-            int expectDeadline = SelfTestGuard.DefaultDeadlineSeconds, int expectStallMs = SelfTestGuard.DefaultStallMs)
+            int expectDeadline = SelfTestGuard.DefaultDeadlineSeconds, int expectStallMs = SelfTestGuard.DefaultStallMs,
+            bool expectS2CadenceObserver = false, Func<string> currentDesktopName = null)
         {
             Func<string, string> getEnv = envThrows
                 ? new Func<string, string>(_ => throw new InvalidOperationException("environment unavailable"))
@@ -104,8 +128,8 @@ namespace ByzantineSelfTest.GuardTests
             Func<string, bool> exists = dirThrows
                 ? new Func<string, bool>(_ => throw new UnauthorizedAccessException("denied"))
                 : dirExists ?? (p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase));
-            GuardDecision d = SelfTestGuard.Decide(args, batch, getEnv, exists);
-            bool ok = d.Mode == expect;
+            GuardDecision d = SelfTestGuard.Decide(args, batch, getEnv, exists, currentDesktopName);
+            bool ok = d.Mode == expect && d.S2CadenceObserver == expectS2CadenceObserver;
             if (ok && expect == GuardMode.Active)
             {
                 ok = d.RunId != null && d.RunDir != null && (expectScenario == null || d.Scenario == expectScenario) && d.ScenarioDefaulted == expectDefaulted
@@ -114,6 +138,90 @@ namespace ByzantineSelfTest.GuardTests
             if (ok && expect != GuardMode.Active) ok = d.RunId == null && d.Scenario == null;   // nothing leaks out of a refused/inactive decision
             if (ok) _passed++; else _failed++;
             Console.WriteLine($"{(ok ? "PASS" : "FAIL")} {name}: {d}");
+        }
+    }
+
+    // Source-modeled scalar packets exercise the actual analysis; these checks make no native-engine claim.
+    internal static class S2CadenceAnalysisTests
+    {
+        private static int _passed, _failed;
+
+        internal static (int Passed, int Failed) Run()
+        {
+            var packets = Packets();
+            var r = Analyze(packets);
+            T("equal elapsed waits; greater elapsed is eligible", r.Complete && r.Wait == 1 && r.Eligible == 1 &&
+                r.Mismatches == 0 && r.CounterGaps == 0 && r.ConstantInputs && r.Signature == "2/2/1/2/2", r);
+
+            packets = Packets();
+            packets[0].Current = -1; packets[0].Prior = -6;
+            packets[1].Current = 0; packets[1].Prior = -6;
+            r = Analyze(packets);
+            T("uint32 current-counter wrap remains contiguous", r.Complete && r.CounterGaps == 0 &&
+                r.Mismatches == 0 && r.Wait == 1 && r.Eligible == 1, r);
+
+            packets = Packets(); packets[0].Threshold = 6;
+            r = Analyze(packets);
+            T("native threshold/model mismatch is incomplete", !r.Complete && r.Mismatches == 1 && r.CounterGaps == 0, r);
+            packets = Packets(); packets[1].Elapsed = 7;
+            r = Analyze(packets);
+            T("native elapsed/model mismatch is incomplete", !r.Complete && r.Mismatches == 1 && r.CounterGaps == 0, r);
+
+            packets = Packets(); packets[1].UnitId = 42;
+            r = Analyze(packets);
+            T("wrong unit identity is incomplete", !r.Complete && r.Mismatches == 1 && r.CounterGaps == 0, r);
+            packets = Packets(); packets[1].Global = 101;
+            r = Analyze(packets);
+            T("wrong global identity is incomplete", !r.Complete && r.Mismatches == 1 && r.CounterGaps == 0, r);
+            packets = Packets(); packets[1].Leg = 3;
+            r = Analyze(packets);
+            T("wrong leg identity is incomplete", !r.Complete && r.Mismatches == 1 && r.CounterGaps == 0, r);
+            packets = Packets(); packets[1].Generation = 8;
+            r = Analyze(packets);
+            T("wrong generation is incomplete", !r.Complete && r.Mismatches == 1 && r.CounterGaps == 0, r);
+
+            packets = Packets(); packets[1].Current = 102; packets[1].Elapsed = 7;
+            r = Analyze(packets);
+            T("current-counter gap is incomplete", !r.Complete && r.CounterGaps == 1 && r.Mismatches == 0, r);
+            packets = Packets(); packets[1].Sequence = 10;
+            r = Analyze(packets);
+            T("nonincreasing packet sequence is incomplete", !r.Complete && r.CounterGaps == 1 && r.Mismatches == 0, r);
+
+            r = Analyze(Packets(), faults: 1);
+            T("observer fault is incomplete", !r.Complete && r.Faults == 1 && r.Mismatches == 0 && r.CounterGaps == 0, r);
+            r = Analyze(Packets(), overflow: true);
+            T("overflow is incomplete", !r.Complete && r.Overflow && r.Mismatches == 0 && r.CounterGaps == 0, r);
+            r = Analyze(Packets(), exported: false);
+            T("unexported observations are incomplete", !r.Complete && !r.Exported && r.Mismatches == 0 && r.CounterGaps == 0, r);
+            r = Analyze(Array.Empty<S2CadencePacket>());
+            T("missing observations are incomplete", !r.Complete && r.Count == 0, r);
+            r = Analyze(new[] { Packets()[0] });
+            T("one observation is incomplete", !r.Complete && r.Count == 1, r);
+
+            Console.WriteLine($"S2CadenceAnalysisTests: {_passed} PASS, {_failed} FAIL");
+            return (_passed, _failed);
+        }
+
+        private static S2CadencePacket[] Packets()
+        {
+            var first = new S2CadencePacket
+            {
+                Sequence = 10, UnitId = 41, Global = 100, Leg = 2, Generation = 7,
+                D348 = 2, Delay = 2, Bonus = 1, PathTerm = 2, Walk408 = 2,
+                Current = 100, Prior = 95, Threshold = 5, Elapsed = 5,
+            };
+            var second = first;
+            second.Sequence = 11; second.Current = 101; second.Elapsed = 6;
+            return new[] { first, second };
+        }
+
+        private static S2CadenceLegResult Analyze(S2CadencePacket[] packets, bool overflow = false, int faults = 0, bool exported = true) =>
+            S2CadenceAnalysis.Leg(packets, 0, packets.Length, 41, 100, 2, 7, overflow, faults, exported);
+
+        private static void T(string name, bool ok, S2CadenceLegResult result)
+        {
+            if (ok) _passed++; else _failed++;
+            Console.WriteLine($"{(ok ? "PASS" : "FAIL")} S2 cadence {name}: {result.Detail}");
         }
     }
 }

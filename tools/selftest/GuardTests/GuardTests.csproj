@@ -12,12 +12,18 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <RootNamespace>ByzantineSelfTest.GuardTests</RootNamespace>
+    <!-- Actual public qualifier dependencies; tests execute managed parser/decoder paths only. -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
+    <ExtenderDir Condition="'$(ExtenderDir)' == ''">$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
     <!-- CS0649: some S2Sample/S2LegInput fields are assigned only by the in-game ScenarioS2.cs, which is not compiled here. -->
     <NoWarn>$(NoWarn);CS0649</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="S3FixturePlanTests.cs" />
+    <Compile Include="S2PreparedStubQualifierTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\S2PreparedStubQualifier.cs" Link="S2PreparedStubQualifier.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\S3FixturePlan.cs" Link="S3FixturePlan.cs" />
     <Compile Include="GraphicsGuardTests.cs" />
     <Compile Include="GraphicsStartupTests.cs" />
@@ -40,5 +46,12 @@
     <!-- The placement-preview probe verdict (GitHub #2). -->
     <Compile Include="..\..\..\runtime\selftest\src\GhostVerdict.cs" Link="GhostVerdict.cs" />
     <Compile Include="GhostVerdictTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Iced"><HintPath>$(ExtenderDir)\Iced.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions"><HintPath>$(ExtenderDir)\Microsoft.Extensions.Logging.Abstractions.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="RedBird.Abstractions"><HintPath>$(ExtenderDir)\RedBird.Abstractions.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="RedBird.Core"><HintPath>$(ExtenderDir)\RedBird.Core.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="RedBird.X64"><HintPath>$(ExtenderDir)\RedBird.X64.dll</HintPath><Private>true</Private></Reference>
   </ItemGroup>
 </Project>

@@ -58,6 +58,93 @@ using System.Text;
 
 namespace ByzantineSelfTest
 {
+    // Native cadence observations are separate from OnTick/travel verdicts. Pack4 gives a bounded scalar packet.
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, Pack = 4)]
+    internal struct S2CadencePacket
+    {
+        public long Sequence;
+        public int Tick, SimTick, Leg, Generation, UnitId;
+        public uint Global;
+        public int D348, Delay, Bonus, PathTerm, Current, Prior, Threshold, Elapsed;
+        public int Ai, PathFlags, PathIdx, PathLen, Substep, TileX, TileY, Walk408;
+    }
+
+    internal sealed class S2CadenceLegResult
+    {
+        public int Leg, Count, Wait, Eligible, Mismatches, CounterGaps, Faults;
+        public bool Overflow, Exported, ConstantInputs;
+        public string Signature, Detail;
+        public bool Complete => Count >= 2 && Mismatches == 0 && CounterGaps == 0 && Faults == 0 && !Overflow && Exported;
+    }
+
+    internal static class S2CadenceAnalysis
+    {
+        internal const string CsvHeader = "sequence,last_tick_anchor,sim_tick_anchor,leg,generation,unit,global,d348,delay346,bonus2BA,pathF0,current350,prior34C,native_threshold_eax,native_elapsed_edx,ai,path_flags,path_idx,path_len,substep,tile_x,tile_y,walk408";
+
+        internal static void AppendCsv(StringBuilder sb, S2CadencePacket p)
+        {
+            sb.AppendFormat(CultureInfo.InvariantCulture,
+                "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22}",
+                p.Sequence, p.Tick, p.SimTick, p.Leg, p.Generation, p.UnitId, p.Global, p.D348, p.Delay, p.Bonus,
+                p.PathTerm, p.Current, p.Prior, p.Threshold, p.Elapsed, p.Ai, p.PathFlags, p.PathIdx, p.PathLen,
+                p.Substep, p.TileX, p.TileY, p.Walk408);
+        }
+
+        internal static S2CadenceLegResult Leg(S2CadencePacket[] packets, int offset, int count,
+            int unitId, uint global, int leg, int generation, bool overflow, int faults, bool exported)
+        {
+            var r = new S2CadenceLegResult { Leg = leg, Count = count, Overflow = overflow, Faults = faults, Exported = exported, ConstantInputs = count > 0 };
+            S2CadencePacket first = count > 0 ? packets[offset] : default;
+            for (int i = 0; i < count; i++)
+            {
+                var p = packets[offset + i];
+                if (p.UnitId != unitId || p.Global != global || p.Leg != leg || p.Generation != generation ||
+                    p.Threshold != unchecked(p.Delay + p.Bonus + p.PathTerm) || p.Elapsed != unchecked(p.Current - p.Prior))
+                    r.Mismatches++;
+                if (i > 0)
+                {
+                    var previous = packets[offset + i - 1];
+                    if (p.Sequence <= previous.Sequence || unchecked((uint)p.Current - (uint)previous.Current) != 1U) r.CounterGaps++;
+                }
+                if (p.Elapsed <= p.Threshold) r.Wait++; else r.Eligible++;
+                if (p.D348 != first.D348 || p.Delay != first.Delay || p.Bonus != first.Bonus ||
+                    p.PathTerm != first.PathTerm || p.Walk408 != first.Walk408) r.ConstantInputs = false;
+            }
+            if (count > 0) r.Signature = string.Format(CultureInfo.InvariantCulture, "{0}/{1}/{2}/{3}/{4}",
+                first.D348, first.Delay, first.Bonus, first.PathTerm, first.Walk408);
+            r.Detail = string.Format(CultureInfo.InvariantCulture,
+                "{0} observed decisions: wait={1}, step-attempt-eligible={2}, operand/identity mismatches={3}, counter gaps={4}, faults={5}, overflow={6}, exported={7}; anchors are last OnTick only; no displacement/writer-history/gait claim",
+                count, r.Wait, r.Eligible, r.Mismatches, r.CounterGaps, faults, overflow, exported);
+            return r;
+        }
+
+        // Descriptive comparison only. This does not replace or relax the existing four broad native-writer SKIPs.
+        internal static IEnumerable<string> PeerMeasurements(IList<S2UnitInput> units, S2Rules rules)
+        {
+            foreach (var u in units.Where(x => x.Tagged))
+            {
+                int compared = 0, outside = 0;
+                foreach (var c in u.CadenceLegs.Where(x => x.Complete && x.ConstantInputs))
+                {
+                    var leg = u.Legs.FirstOrDefault(x => x.Leg == c.Leg && x.Clean);
+                    if (leg == null) continue;
+                    var peers = units.Where(x => !x.Tagged && x.Contaminated == null).Select(x => new
+                    {
+                        Travel = x.Legs.FirstOrDefault(l => l.Leg == c.Leg && l.Clean),
+                        Cadence = x.CadenceLegs.FirstOrDefault(l => l.Leg == c.Leg && l.Complete && l.ConstantInputs && l.Signature == c.Signature),
+                    }).Where(x => x.Travel != null && x.Cadence != null &&
+                        S2Analysis.RouteFamily(x.Travel.Route) == S2Analysis.RouteFamily(leg.Route)).Select(x => x.Travel.TilesPerTick).ToList();
+                    if (peers.Count == 0 || (peers.Count > 1 && peers.Max() / peers.Min() - 1 > rules.ConsistencyTolerance)) continue;
+                    compared++;
+                    if (Math.Abs(leg.TilesPerTick / S2Analysis.Median(peers) - 1) > rules.ConsistencyTolerance) outside++;
+                }
+                yield return string.Format(CultureInfo.InvariantCulture,
+                    "{0}: {1} clean same-route legs with stock peers and constant identical recorded cadence inputs; {2} outside existing tolerance; minimum={3}; descriptive only, existing native-writer verdicts unchanged",
+                    u.Name, compared, outside, rules.ConsistencyMinLegs);
+            }
+        }
+    }
+
     /// <summary>The S2 check names ScenarioS2 reports and SelfTestRun expects (one list, also used by GuardTests).</summary>
     internal static class S2Checks
     {
@@ -207,6 +294,7 @@ namespace ByzantineSelfTest
         public string IntraTickWriters;   // writers of this key that run inside a native update (invisible at OnTick)
         public string Contaminated;       // stock unit only: why it cannot serve as a reference (identity or roster record)
         public readonly List<S2LegResult> Legs = new List<S2LegResult>();
+        public readonly List<S2CadenceLegResult> CadenceLegs = new List<S2CadenceLegResult>();
         public bool Tagged => Key != null;
         public string Name => Label + " u" + UnitId.ToString(CultureInfo.InvariantCulture);
     }
