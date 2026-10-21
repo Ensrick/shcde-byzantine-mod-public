@@ -71,8 +71,11 @@ Reserve0.25GiB conservative new peak on C, including media, TEMP, logs and proof
 keep C200GiB free. Live handle resolution checks existing and created output,
 TEMP and evidence paths. No D small-file output is allowed.
 
-Before creating media the runner invokes Retention, FreeSpace RequiredGiB0.25,
-then Check RequiredGiB0.25. It invokes Retention again on completion/failure.
+Before creating media the runner invokes Retention, then Check RequiredGiB0.25
+on the actual managed review destination. Check already enforces C200GiB plus
+the requested peak and all review quotas. FreeSpace intentionally refuses paths
+inside managed review roots and is not the mode for this under1GiB review.
+The runner invokes Retention again on completion/failure after media admission.
 Run Retention once more after sending the package. No retention/media operation
 has been run merely by authoring these sources.
 
@@ -110,6 +113,13 @@ python -B art/border_rider/production/r169/compose_standing_review.py run
 No command here is authorization to run it. Fixtures use tiny synthetic PNG/TSV
 assets and the actual CPU tint helper; no actual review/native encoder is run by
 the source qualification. Their checked boundaries must remain explicit.
+
+The first actual1777deda/cd480812 attempt refused at the redundant FreeSpace
+call before any review/evidence directory, pixel decode or encoder. Worker41400
+and controller7928 exited1 and are absent, the source lease was released, and
+post-failure Retention passed. Original source/plan/stderr and guard identity
+evidence are retained privately. Only the redundant call was removed; a new
+committed plan and separate Root review precede any corrected actual run.
 
 R160 approved carried-lance placement/sliding, not this independent-clock export.
 R165's shown sprite approval covers moving-forward/offset7 only. Obtain a

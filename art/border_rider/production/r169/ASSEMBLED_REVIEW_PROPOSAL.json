@@ -1,7 +1,7 @@
 {
   "schema": "border-rider-r169-existing-atlas-review-source/1",
   "action": "standing_aim_3",
-  "state": "SOURCE_AND_FIXTURES_ONLY_MEDIA_PENDING_ROOT_REVIEW",
+  "state": "SOURCE_CORRECTION_AFTER_PREMEDIA_STORAGE_REFUSAL_PENDING_ROOT_REVIEW",
   "ffmpegSha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
   "pythonSha256": "ceabb31054d429f57cb3825775677eeaf0db35fdabbc5ff6aef661c037154b00",
   "pillowVersion": "12.3.0",
@@ -91,5 +91,25 @@
     77
   ],
   "jsonPlanRoundtrip": "Production builder regression required; JSON-native palette lists",
-  "phaseSheetLabel": "SEMANTIC PENDING / standing assembly author review"
+  "phaseSheetLabel": "SEMANTIC PENDING / standing assembly author review",
+  "storageAdmission": {
+    "sequence": [
+      "Retention",
+      "Check0.25GiB"
+    ],
+    "managedReviewCheckIncludesCReserveGiB": 200,
+    "freeSpaceInsideManagedReview": "Intentionally refused; no call for this under1GiB review",
+    "quotasUnchanged": true
+  },
+  "firstActualAttempt": {
+    "sourceCommit": "1777deda1a490182267237bcf451afce9cd2271e",
+    "planCanonicalSha256": "cd480812c246e62c4021f1f938fe888152329d8b7bd0434a663c7cd3693fbb08",
+    "workerPid": 41400,
+    "controllerPid": 7928,
+    "exitCode": 1,
+    "mediaCreated": false,
+    "encoderChildren": 0,
+    "reason": "Redundant FreeSpace was refused inside managed review root",
+    "closure": "Both PIDs absent; lease free; post-failure Retention passed; original evidence preserved"
+  }
 }

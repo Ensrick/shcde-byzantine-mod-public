@@ -600,7 +600,7 @@ def compose_locked(plan, lock, token):
     destination, evidence = Path(plan['destination']), Path(plan['evidence'])
     resources = Resources(destination)
     resources.check(3)
-    guard = [storage('Retention', destination), storage('FreeSpace', destination, .25), storage('Check', destination, .25)]
+    guard = [storage('Retention', destination), storage('Check', destination, .25)]
     # No art is created before all source admission and maintained guards pass.
     destination.mkdir()
     evidence.mkdir(parents=True)
