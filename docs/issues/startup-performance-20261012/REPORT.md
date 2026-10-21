@@ -998,3 +998,36 @@ Closed evidence under `_work/startup-resume-20261020-1/resume-20261021-2017-1/`:
 (c72fb6b5), `s2-main18-1/CLOSED_READONLY_ANALYSIS.json` (c2600103), and
 `s3-economic-main18-1/CLOSED_READONLY_ANALYSIS.json` (7a0359ba).
 Author handoff remains pending the raw diagnostic failures and visual/feel QA.
+## October21 Framework0.3.3 installed and actual launch measured
+
+The separate committed9f975568 Framework0.3.3 correction is now installed:
+Core840ef049, Gamea969c7f5, info2a944117 and ownerreceipt57e45022. The maintained
+ABI transaction wrote exactly four targets with locked journal, preimages and
+rollback. Whole installed native ABI passes32targets/0errors/14unchanged
+warnings, owner verification passes, and pointer25961565/config6680871e plus
+the complete SE5cb/main18 remain exact. Build child settings were confined to
+the child environment; persistent environment values/types were unchanged.
+
+Actual silent G0 byz-20261021-165650-7c660a used the same f4/f93 harness,
+collector and11GiB start/12GiB job cap/4and8GiB kill floors/202GiB disk guard.
+Menu observation is27.9636005-28.2268281s. Nearest private memory is6.191124GiB,
+working set3.334629GiB; authoritative Job peak8.234589GiB and game working-set
+peak3.830738GiB.84UnityUpdates and60later render-hook callbacks over16.824s
+passed. Natural exit0, complete restoration, exact source/control bookends,
+absent owned processes and released lock are verified.
+
+Only the four Framework inventory entries differ from the preceding main18
+baseline. First menu observation is0.765390s earlier; polling permits a
+0.504899-1.028617s difference. Catalog indexing still takes4,457ms for86,392
+resources (previous4,695ms), enclosingHUD4,903ms (previous5,182ms). These are
+nested timers. This modest single comparison does not establish causal,
+repeated or cold-cache savings; the remaining catalog cost needs investigation.
+
+Raw overall remains FAIL:9PASS/1AnimalsFAIL, with the known Border Rider
+rejected-art guard and native read-null report/dump retained. Natural exit0
+does not dismiss that diagnostic or establish its origin. No pixels, completed
+native Present, audio/input, whole-atlas readiness or gameplay acceptance is
+claimed. PERF-01 and author handoff remain pending their outstanding gates.
+Closed local evidence: `_work/startup-resume-20261020-1/`
+`resume-20261021-2017-1/framework033-install-1/CLOSED_INSTALL_READBACK.json`
+and `g0-framework033-1/CLOSED_READONLY_ANALYSIS.json`, SHA256 `8667e5c75e2bf7b1438f9f33b1f43a6eebbf2f4eb17aff4213ce3ea4bf4382d0`.
