@@ -2,6 +2,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$BaselineUpdater,
  [Parameter(Mandatory=$true)][string]$CandidateUpdater,
+ [Parameter(Mandatory=$true)][string]$FailedTransactionHelper,
  [Parameter(Mandatory=$true)][string]$BaselineDll,
  [Parameter(Mandatory=$true)][string]$CandidateDll,
  [Parameter(Mandatory=$true)][string]$FixtureRoot
@@ -22,6 +23,33 @@ New-Item -ItemType Directory -Path $fixture | Out-Null
 function Assert-Fixture([bool]$Pass,[string]$Message){if(-not $Pass){throw $Message}}
 function Fixture-Hash([string]$Path){(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash}
 function Fixture-Write([string]$Path,[string]$Text){New-Item -ItemType Directory -Force -Path (Split-Path $Path) | Out-Null;[IO.File]::WriteAllText($Path,$Text,[Text.UTF8Encoding]::new($false))}
+function Test-FixtureAtomicHelper([string]$Helper,[string]$Name,[bool]$ExpectFailure){
+ # Execute the frozen failed production helper, then the candidate; do not rewrite
+ # the File.Replace call in the fixture. Ordinary $null binds as an empty string.
+ . $Helper
+ function SEHash([string]$Path){Fixture-Hash $Path}
+ $case=Join-Path $fixture $Name;$source=Join-Path $case 'source';$target=Join-Path $case 'shcde-vanilla.bat';$backup=Join-Path $case 'backup'
+ Fixture-Write $source 'ATOMIC-CANDIDATE';Fixture-Write $target 'ATOMIC-BEFORE'
+ $before=Fixture-Hash $target;$candidate=Fixture-Hash $source;$errorText=$null;$errorType=$null;$parameter=$null
+ try{Copy-SEAtomicFile $source $target $candidate $before $backup}catch{
+  $errorText=$_.Exception.Message;$cause=$_.Exception.GetBaseException();$errorType=$cause.GetType().FullName
+  if($cause -is [ArgumentException]){$parameter=$cause.ParamName}
+ }
+ $archived=@(Get-ChildItem -LiteralPath (Join-Path $backup 'failed-transfers') -File -ErrorAction SilentlyContinue)
+ if($ExpectFailure){
+  Assert-Fixture ($errorType -ceq 'System.ArgumentException' -and $parameter -ceq 'path') ('Expected actual plain-null File.Replace RED: '+$errorText)
+  Assert-Fixture ((Fixture-Hash $target) -ceq $before) 'Failed File.Replace changed the existing target'
+  Assert-Fixture ($archived.Count -eq 1 -and (Fixture-Hash $archived[0].FullName) -ceq $candidate) 'Failed helper did not preserve the candidate temporary copy'
+ }else{
+  Assert-Fixture (-not $errorText -and (Fixture-Hash $target) -ceq $candidate) ('Existing-target atomic replacement failed: '+$errorText)
+  Assert-Fixture ($archived.Count -eq 0) 'Successful replacement left a failed transfer'
+ }
+ Assert-Fixture ((Fixture-Hash $source) -ceq $candidate) 'Atomic replacement changed its source'
+ Assert-Fixture (@(Get-ChildItem -LiteralPath $case -Filter '*.se-update-*' -File).Count -eq 0) 'Atomic replacement left a sibling temporary file'
+ return [pscustomobject]@{helper=[IO.Path]::GetFullPath($Helper);helperSha256=(Fixture-Hash $Helper);expectedRED=$ExpectFailure;error=$errorText;errorType=$errorType;parameter=$parameter;passed=$true}
+}
+$atomicCases=@(Test-FixtureAtomicHelper $FailedTransactionHelper 'failed-existing-root-atomic' $true
+ Test-FixtureAtomicHelper (Join-Path (Split-Path $CandidateUpdater) 'se_update_transaction.ps1') 'candidate-existing-root-atomic' $false)
 function global:Move-Item {
  [CmdletBinding()]param([string]$LiteralPath,[string]$Destination,[switch]$Force)
  Microsoft.PowerShell.Management\Move-Item -LiteralPath $LiteralPath -Destination $Destination -Force:$Force
@@ -48,6 +76,8 @@ function global:dotnet {
   if($null -eq $row.Value){Assert-Fixture (-not(Test-Path -LiteralPath (Join-Path $global:TxnFixture.Game $row.Key))) 'ABI ran before absent-target restoration'}
   else{Assert-Fixture ((Fixture-Hash (Join-Path $global:TxnFixture.Game $row.Key)) -ceq $row.Value) 'ABI ran before old dependent restoration'}
  }
+ Assert-Fixture ((Fixture-Hash (Join-Path $global:TxnFixture.Game 'shcde-vanilla.bat')) -ceq $global:TxnFixture.RootBefore) 'ABI ran before existing root restoration'
+ Assert-Fixture (-not(Test-Path -LiteralPath (Join-Path $global:TxnFixture.Game 'msvcp140.dll'))) 'ABI ran before absent root restoration'
  'PASS fixture ABI boundary'
 }
 function global:py {
@@ -101,6 +131,8 @@ foreach($variant in @('baseline','candidate')){
   Fixture-Write (Join-Path $game 'BepInEx/plugins/000shcdese/info.json') (@{Version=$baselineVersion;SupportedGameVersions=@('fixture')} | ConvertTo-Json)
   Fixture-Write (Join-Path $game 'BepInEx/patchers/SHCDESE.KillSwitch/old.txt') 'OLD-PRELOADER'
   Fixture-Write (Join-Path $game 'BepInEx/config/000shcdese.cfg') 'KEEP-CONFIG'
+  Fixture-Write (Join-Path $game 'shcde-vanilla.bat') 'OLD-ROOT-MEMBER'
+  $rootBefore=Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')
   $before=@{};$nf=New-Object 'System.Collections.Generic.List[object]'
   foreach($r in @(@('ByzantineUnits/ByzantineUnits.dll','OLD-UNITS','NEW-UNITS'),@('A/info.json','OLD-INFO','NEW-INFO'),@('NewPlugin/new.txt',$null,'NEW-ADDITION'))){
    $target='BepInEx/plugins/'+$r[0];$source=($r[0] -replace '/','_');Fixture-Write (Join-Path $bundle $source) $r[2]
@@ -122,10 +154,12 @@ foreach($variant in @('baseline','candidate')){
   Fixture-Write (Join-Path $packageTree 'BepInEx/patchers/SHCDESE.KillSwitch/new.txt') 'NEW-PRELOADER'
   Fixture-Write (Join-Path $packageTree 'BepInEx/config/000shcdese.cfg') 'DO-NOT-OVERWRITE'
   Fixture-Write (Join-Path $packageTree 'msvcp140.dll') 'SYNTHETIC-ROOT-MEMBER'
+  Fixture-Write (Join-Path $packageTree 'shcde-vanilla.bat') 'NEW-ROOT-MEMBER'
+  $rootCandidate=Fixture-Hash (Join-Path $packageTree 'shcde-vanilla.bat')
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $zip=Join-Path $case 'SHCDESE.zip';[IO.Compression.ZipFile]::CreateFromDirectory($packageTree,$zip)
   if($mode -eq 'receipt-failure'){New-Item -ItemType Directory -Path $output | Out-Null}
-  $global:TxnFixture=@{Game=$game;Mode=$mode;Running=$false;PackageHash=(Fixture-Hash $zip);Before=$before;ABI=0;Child=0;ChildToken=$null;Injected=$false}
+  $global:TxnFixture=@{Game=$game;Mode=$mode;Running=$false;PackageHash=(Fixture-Hash $zip);Before=$before;RootBefore=$rootBefore;ABI=0;Child=0;ChildToken=$null;Injected=$false}
   $previousToken=$env:BYZANTINE_INSTALL_LOCK_TOKEN;$hadToken=Test-Path Env:BYZANTINE_INSTALL_LOCK_TOKEN
   if($mode -eq 'nested-success'){$env:BYZANTINE_INSTALL_LOCK_TOKEN='ffeeddccbbaa9988'}else{Remove-Item Env:BYZANTINE_INSTALL_LOCK_TOKEN -ErrorAction SilentlyContinue}
   $expectedToken=$env:BYZANTINE_INSTALL_LOCK_TOKEN;$errorText=$null
@@ -147,7 +181,13 @@ foreach($variant in @('baseline','candidate')){
    Assert-Fixture ($errorText -and $oldCore -and -not $oldDeps) 'Expected real old-updater mismatched-cohort RED was not reproduced'
   }elseif($mode -in @('receipt-failure','child-nonzero','child-no-receipt','child-missing-receipt','journal-failure','rename-then-throw')){
    Assert-Fixture ($errorText -and $oldCore -and $oldDeps -and $global:TxnFixture.ABI -eq 1) ('Old cohort was not restored: '+$mode+' '+$errorText)
-   if($mode -ne 'rename-then-throw'){Assert-Fixture (Test-Path -LiteralPath (Join-Path $backup 'failed-dependents/BepInEx/plugins/M/M.dll')) 'Migration candidate was not archived'}
+   Assert-Fixture ((Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')) -ceq $rootBefore) 'Existing root member was not restored'
+   if($mode -ne 'rename-then-throw'){
+    Assert-Fixture ($global:TxnFixture.Child -eq 1) 'Injected late failure never reached the dependent child'
+    Assert-Fixture (Test-Path -LiteralPath (Join-Path $backup 'failed-dependents/BepInEx/plugins/M/M.dll')) 'Migration candidate was not archived'
+    Assert-Fixture ((Fixture-Hash (Join-Path $backup 'shcde-vanilla.bat')) -ceq $rootBefore) 'Existing root backup differs'
+    Assert-Fixture ((Fixture-Hash (Join-Path $backup 'failed-new/shcde-vanilla.bat')) -ceq $rootCandidate) 'Replaced root candidate was not archived'
+   }
    Assert-Fixture (-not(Test-Path -LiteralPath (Join-Path $game 'msvcp140.dll'))) 'New root member remained'
    Assert-Fixture (-not(Test-Path -LiteralPath (Join-Path $game 'BepInEx/plugins/NewPlugin'))) 'Originally absent scanned plugin directory remained'
   }elseif($mode -in @('duplicate-target','traversal-target','se-overlap')){
@@ -163,10 +203,14 @@ foreach($variant in @('baseline','candidate')){
    if($mode -eq 'release-failure'){Assert-Fixture ($errorText -like '*lock release failed*') 'Release failure was silent'}else{Assert-Fixture (-not $errorText) ('Unexpected updater error: '+$errorText)}
    $receipt=Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
    Assert-Fixture ($receipt.byzantineUnitsSha256 -ceq (Fixture-Hash (Join-Path $game 'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'))) 'Success receipt reports old Units hash'
+   Assert-Fixture ((Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')) -ceq $rootCandidate) 'Successful existing root replacement differs'
+   Assert-Fixture ((Fixture-Hash (Join-Path $backup 'shcde-vanilla.bat')) -ceq $rootBefore) 'Successful existing root backup differs'
+   Assert-Fixture ([IO.File]::ReadAllText((Join-Path $game 'msvcp140.dll')) -ceq 'SYNTHETIC-ROOT-MEMBER') 'Successful absent root addition differs'
   }
+  Assert-Fixture (@(Get-ChildItem -LiteralPath $game -Filter '*.se-update-*' -File).Count -eq 0) 'Updater left a sibling temporary root file'
   if($variant -eq 'candidate'){Assert-Fixture $tokenRestored 'Caller token was not restored';if($mode -eq 'nested-success'){Assert-Fixture ($global:TxnFixture.ChildToken -ceq 'ffeeddccbbaa9988') 'Nested raw token was not forwarded'}}
   $results.Add([pscustomobject]@{variant=$variant;mode=$mode;expectedOldRED=($variant -eq 'baseline');error=$errorText;oldCore=$oldCore;oldDependents=$oldDeps;childCalls=$global:TxnFixture.Child;restoredABIBoundaryCalls=$global:TxnFixture.ABI;passed=$true})
  }
 }
-[IO.File]::WriteAllText((Join-Path $fixture 'RESULT.json'),(@{schema='se_dependent_transaction_controlflow_fixture/1';passed=$true;cases=@($results | ForEach-Object {$_});boundary='Actual updater/filesystem/ZIP/PE only; API/process/Python child+lock/gate/dotnet ABI stubbed. No real installation, native ABI, SDK or game proof.'} | ConvertTo-Json -Depth 8)+"`n",[Text.UTF8Encoding]::new($false))
-Write-Output ('PASS '+$results.Count+' actual-updater cases; old mismatched-cohort RED plus candidate restoration/guard controls')
+[IO.File]::WriteAllText((Join-Path $fixture 'RESULT.json'),(@{schema='se_dependent_transaction_controlflow_fixture/2';passed=$true;powerShellVersion=$PSVersionTable.PSVersion.ToString();atomicHelperCases=$atomicCases;cases=@($results | ForEach-Object {$_});boundary='Actual updater/helper/filesystem/ZIP/PE only; API/process/Python child+lock/gate/dotnet ABI stubbed. No real installation, native ABI, SDK or game proof.'} | ConvertTo-Json -Depth 8)+"`n",[Text.UTF8Encoding]::new($false))
+Write-Output ('PASS 2 actual atomic-helper cases and '+$results.Count+' actual-updater cases; frozen plain-null and mismatched-cohort RED plus existing/absent root restoration/guard controls')

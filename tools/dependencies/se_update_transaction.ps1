@@ -61,7 +61,10 @@ function Copy-SEAtomicFile([string]$Source,[string]$Target,[string]$Candidate,[s
   if((SEHash $temp) -cne $Candidate){throw 'Root member temporary copy differs.'}
   $current=Get-SEFileHashOrAbsent $Target
   if($current -cne $Before -and -not(-not $current -and -not $Before)){throw 'Root member changed before atomic replacement.'}
-  if($current){[IO.File]::Replace($temp,$Target,$null)}else{[IO.File]::Move($temp,$Target)}
+  # PowerShell binds ordinary $null to an empty string for this .NET string
+  # parameter. NullString passes the managed null required for no extra backup;
+  # the verified preimage is already preserved in the transaction backup.
+  if($current){[IO.File]::Replace($temp,$Target,[NullString]::Value)}else{[IO.File]::Move($temp,$Target)}
  }catch{$primary=$_;throw}finally{
   try{
    if($created -and (Test-Path -LiteralPath $temp)){

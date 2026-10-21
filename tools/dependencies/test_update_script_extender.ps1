@@ -28,6 +28,7 @@ function Make-FixtureGame([string]$name){
  foreach($relative in @('BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll','BepInEx/plugins/Other/preserved.txt','BepInEx/config/000shcdese.cfg','BepInEx/config/uuimgui.cfg')){
   [IO.File]::WriteAllText((Join-Path $root $relative),'preserved fixture bytes')
  }
+ [IO.File]::WriteAllText((Join-Path $root 'msvcp140.dll'),'old root fixture bytes')
  return $root
 }
 $updater=Join-Path $PSScriptRoot 'update_script_extender.ps1'
@@ -44,6 +45,11 @@ Write-Output 'PASS simulated running-game gate refuses before preparation/mutati
 $game=Make-FixtureGame 'success-game'
 & $updater @common -GamePath $game -BackupPath (Join-Path $fixture 'success-backup') -OutputPath (Join-Path $fixture 'success.json')
 if((Get-FileHash -LiteralPath (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll')).Hash -ne $ExpectedInstalledSha256){throw 'Successful bundle hash mismatch.'}
+$rootCandidate=Join-Path $game 'msvcp140.dll'
+$rootCandidateHash=(Get-FileHash -LiteralPath $rootCandidate -Algorithm SHA256).Hash
+if([IO.File]::ReadAllText($rootCandidate) -ceq 'old root fixture bytes'){throw 'Existing root member was not replaced.'}
+if([IO.File]::ReadAllText((Join-Path $fixture 'success-backup/msvcp140.dll')) -cne 'old root fixture bytes'){throw 'Existing root member backup differs.'}
+if(@(Get-ChildItem -LiteralPath $game -Filter '*.se-update-*' -File).Count){throw 'Successful replacement left a sibling temporary root file.'}
 foreach($relative in @('BepInEx/config/000shcdese.cfg','BepInEx/config/uuimgui.cfg','BepInEx/plugins/Other/preserved.txt','BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll')){
  if([IO.File]::ReadAllText((Join-Path $game $relative)) -cne 'preserved fixture bytes'){throw 'Protected fixture file changed.'}
 }
@@ -59,6 +65,8 @@ if(-not $failed){throw 'Injected receipt-write failure did not reject.'}
 if((Get-FileHash -LiteralPath (Join-Path $backup 'failed-new/BepInEx/plugins/000shcdese/SHCDESE.dll')).Hash -ne $ExpectedInstalledSha256){throw 'Failure never reached bundle mutation; rollback was not exercised.'}
 if((Get-FileHash -LiteralPath (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll')).Hash -ne $baselineHash){throw 'Rollback failed to restore core.'}
 if([IO.File]::ReadAllText((Join-Path $game 'BepInEx/patchers/SHCDESE.KillSwitch/old-marker.txt')) -cne 'old bundle'){throw 'Rollback failed to restore preloader.'}
-if(Test-Path -LiteralPath (Join-Path $game 'msvcp140.dll')){throw 'New root member remained after rollback.'}
-Write-Output 'PASS post-mutation receipt-write failure restores bundle, preloader and root members'
+if([IO.File]::ReadAllText((Join-Path $game 'msvcp140.dll')) -cne 'old root fixture bytes'){throw 'Existing root member was not restored after rollback.'}
+if((Get-FileHash -LiteralPath (Join-Path $backup 'failed-new/msvcp140.dll') -Algorithm SHA256).Hash -cne $rootCandidateHash){throw 'Replaced root candidate was not archived after rollback.'}
+if(@(Get-ChildItem -LiteralPath $game -Filter '*.se-update-*' -File).Count){throw 'Rollback left a sibling temporary root file.'}
+Write-Output 'PASS post-mutation receipt-write failure restores bundle, preloader and replaced root members'
 Write-Output 'PASS 3 isolated integration scenarios; process boundary stubbed, no actual game input/writes'
