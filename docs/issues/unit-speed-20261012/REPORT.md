@@ -373,3 +373,48 @@ Sentinel/Icon intra-update checks into passes. Current raw failures/skips stay
 unchanged. The exact passive evidence and bounded plan are under
 `_work/startup-resume-20261020-1/s2-cadence-consumption-audit-1/` and
 `s2-cadence-observer-plan-1/`.
+## Actual native cadence and shared routes, 2026-10-21
+
+The preceding proposal advanced to committed test-only source `dc96b54b` and
+one actual silent batch run, `byz-20261020-194719-5fb814`, on installed SE2.14.2.
+The temporary observer was explicitly enabled for that private process. Its
+actual prepared 270-byte stub (`fb2020a6`) passed the source-qualified decoder,
+dependency, mapping and branch-target checks before activation. Callback identity
+remains source-backed. Retirement restored the entry and retained the complete
+owner until process exit; zero callback depth is not proof of quiescence.
+
+All 192 unit-leg cadence checks completed: 24 units, eight legs, 159,432 decisions
+(97,890 waiting and 61,542 step-attempt eligible), with zero recorded operand or
+identity mismatches, native counter gaps, faults or overflow. This observes the
+operands consumed at that decision point. It does not establish writer history,
+complete displacement or drawn gait. Dropped OnTick samples remain separate:
+201/51/51/52/0/0/0/0 across the eight legs.
+
+| Units | Same-route travel | Qualified legs | Remaining result |
+|---|---|---:|---|
+| Vanguard, each shield | 1.500 x Crossbowman | 8 each | FAIL: target is 1.000 |
+| Sentinel, Icon Bearer | 1.000 x Crossbowman | 4 each | Six required writer/gait/combined-target checks remain SKIP |
+| Fire Siphoner | 1.000 x Crossbowman | 4 | Pace PASS |
+| Cataphract | 1.000 x Knight | 8 | Pace PASS |
+| Varangian, all three kits | 1.000 x Crossbowman | 8 each | Pace PASS |
+| Border Rider | 1.000 x Horse Archer | 8 | Pace PASS |
+| Hoplite | 1.000 x Spearman | 4 | Pace PASS |
+
+Sentinel and Icon each consume the recorded `2/2/0/0` signature in all 3,740
+packets anchored to moving samples. Sentinel's 16 delay-1 records occur after
+arrival, so its whole-leg constant-input comparison correctly remains absent.
+The anchors are last-OnTick observations, not exact native writer-order proof.
+
+Raw END remains **267 PASS, 3 FAIL, 8 SKIP (six required)** and overall FAIL.
+The two Vanguard pace failures and pre-existing Animals refusal are retained.
+The staged Roster0.1.6 correction is still uninstalled and unverified natively.
+No author acceptance or general gameplay/graphics/audio acceptance follows.
+
+The game exited naturally0; restoration passed six steps/29 actions, 5,012
+protected hashes and 5,111 other listing entries. All 34 selected inputs match,
+native ABI remains32 assemblies/14 warnings, four owned process IDs are absent
+and the install lock is free. Raw local evidence is under
+`_work/startup-resume-20261020-1/s2-cadence-current-validation-1/`:
+independent closeout `6f6383b2` and Root closure `18916554`. The production
+installation and settings were restored; the observer remains default-off.
+
