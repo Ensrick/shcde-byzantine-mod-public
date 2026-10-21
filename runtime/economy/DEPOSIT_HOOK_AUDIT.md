@@ -407,3 +407,33 @@ committed provenance and the unchanged whole-install ABI32/14warnings. This
 was a dry run: no lock, plugin installation or game launch. Evidence is in
 `s3-centered-employment-preflight-1`. Native centered setup, employment and all
 full Medium production/delivery/retry/save acceptance remain pending.
+## Native composite audit holds the centered predecessor
+
+The next actual dispatch was refused before lock acquisition, plugin copy or
+game launch. RAM fell from the parent's 13.1 GiB reading to 12.9 GiB in the
+maintained preflight. It also caught a Root controller error: its separate H
+assertion named the new b64 artifact, but inherited `-PluginBuild` still selected
+old65db. The committed-source guard refused that stale selection. Failed
+controller/arguments/output are preserved; Root refusal receipt `a4414a78`
+records the error and 32 unchanged input pins. Future dispatch must explicitly
+join the resolved selected DLL path and hash to its intended artifact before
+starting the runner. No launch result is inferred from this refusal.
+
+An independent native-contract audit found that b64 also has a concrete fixture
+logic defect. Exact FBCB mapper/constructor joins show Keep1 emits nine building
+records across 12 by 15 tiles: its main7-square, three1-square markers, a7-square
+campfire and four2-square stockpile parts. Stores emits four2-square records
+inside its nominal5-square. Their public nominal scales are not complete prefab
+reservations. The predecessor's tight Keep envelope and unique5-square Stores
+test would refuse valid output, and pitch12 overlaps the native Keep compound.
+Those earlier managed/build results remain limited to their recorded coverage;
+the predecessor is held and native employment remains untested.
+
+Native report `90165735` and receipt `5f78deff` are under
+`_work/startup-resume-20261020-1/s3-two-prefab-contract-audit-1/`.
+The focused successor proposal `b03dbfd8` reuses the native Keep's stockpile,
+uses five prefabs, reserves the full compound with wider spacing, and validates
+its exact part set. Private source work is authorized after the actual SDK
+geometry layout and native-identity boundary are pinned; review, compilation
+and a fresh guarded native run remain required. Full Medium acceptance stays
+open. Nothing new was installed in the production game.
