@@ -262,3 +262,68 @@ Evidence: `_work/startup-resume-20261020-1/resume-20261021-2017-1/s1-main18-1/`
 `CLOSED_READONLY_ANALYSIS.json` (c72fb6b5) and `NATIVE_DIAGNOSTIC_ADDENDUM.json`
 (d5232ca8). Earlier27/39 and1,485.891ms are a different cohort, not a causal
 comparison or a new repeated median.
+## October21 S1 raw phase attribution and graphics correction
+
+This appendix refines the observation above without changing the preserved raw
+verdict, acceptance conditions or closed receipts. All 14 over-limit windows were
+reconstructed from `captured-log.txt`, using owner SHA, operation/parent IDs and
+recorded placement/frame boundaries. The JSON window copies stop at 200 rows in
+20 windows; their uncapped captured-log counterparts retain the phase records.
+
+| Placement window | Recorded worst frame | New-page realization roots | Direct read / hash / upload / capture totals |
+| --- | --- | --- | --- |
+| #63 Border Rider | 276.5832 ms | Chestnut body page0: 105.4291 ms; rider top page0: 145.5819 ms | 42.9600 / 39.2697 / 91.3870 / 75.2519 ms |
+| #30 Vanguard | 250.9949 ms | triangular/chevrons_gold page0: 163.1188 ms | 38.9945 / 23.6177 / 37.8708 / 62.2406 ms |
+| #42 Sentinel | 205.6086 ms | body_archer page2: 89.4118 ms; page21: 99.7554 ms | 27.2681 / 37.3094 / 44.8767 / 76.0359 ms |
+
+These are inclusive CPU scopes. The four columns are same-owner direct children;
+`upload_call` is inside `upload`, and cross-assembly Heraldry capture/hash work is
+already inside the caller's `capture`. Do not add those children again. Direct
+children leave only 1.9391 ms across Border Rider's two page roots, 0.2601 ms in
+Vanguard's root and 0.4232 ms across Sentinel's two roots. Material setters and
+publication therefore are not an evidence-based target for these large pauses.
+Vanguard also realizes its standing companion in 12.6063 ms. Page roots do not
+cover the entire frame: other scripts, same-owner scalar-log dispatch after the
+root stops, scheduling and native/Unity work remain outside those timers. The
+current recording cannot assign that residual to a particular cause.
+
+**Window labels are not unit-only attribution.** In #50, labelled Cataphract, its
+Black coat page0 root is 80.5447 ms in the earlier 85.6905 ms frame. The window's
+later maximum, 141.2534 ms, contains an already-present Fire Siphoner's page0
+root of 117.0585 ms. Owner counters can increase for other existing units drawn
+inside the same window. Keep the measured 14/39 window count, without claiming
+14 newly placed units individually caused each worst frame. `art_rgba_delta`
+remains theoretical RGBA width*height*8, not DDS/process/GPU residency.
+
+**Graphics correction:** the actual S1 launch did not use `-nographics`.
+`unity.log` lines 9-15 records Direct3D11 level11.1, RTX3080Ti, threaded=0 and
+jobified=0; line43 independently identifies Direct3D11. The old harness detail
+claiming batch means "no render or GPU upload cost" is too broad. `upload_call`
+times the real public SE texture factory CPU call with that graphics backend.
+Successful loader returns validate format, dimensions, one mip and non-readable
+textures; no art refusal/failure or native fallback was recorded. Explicit BC7
+capability values were not logged. These facts establish neither hardware upload
+completion nor presented interactive frame latency, appearance, input or audio.
+The native report/dump and raw QA failure remain open.
+
+The loader is demand-driven, not frame-budgeted. `DeferredArt.GetSprite` and
+`GetMaterials` hold their gate while `EnsureFrame` synchronously completes both
+textures, captures, seven materials and the first sprite before publication.
+There is no stage yield or frame scheduler. `ArtTimeCapability` reads guarded
+already-constructed time fields for diagnostics; it does not schedule artwork.
+Two page roots can therefore consume the same frame, as Border Rider shows.
+
+Next, use the existing phase coverage for the separately prepared digest-reuse
+release; no duplicate hash correction or broad preloading is proposed. If roots
+still exceed the budget, the justified next investigation is the measured
+read/allocation and SE `upload_call` boundaries, after metadata-only qualification
+of the exact current factory/Pfim/Unity contracts. Do not guess the parser,
+buffer-copy, allocation, native upload or Apply split from this inclusive timer.
+A bounded diagnostic should also account for its own dispatch outside the root
+and join absolute Stopwatch intervals to frame boundaries. No production/harness
+source, asset, build, installation or native run changed in this investigation.
+
+Frozen readout: `_work/startup-resume-20261020-1/resume-20261021-2017-1/`
+`s1-phase-attribution-1/READONLY_ATTRIBUTION.json` SHA256 e6fa8b821845ebeb369a973a7b9dbf1b3ea5c4006e1cf96bce068fbb80914df0.
+It records all14 windows, raw line numbers, page trees and stable input bookends.
+PERF-02 remains OPEN; this is an analysis of one existing run, not a new benchmark.
