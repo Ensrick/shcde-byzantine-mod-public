@@ -1,0 +1,75 @@
+{
+  "schema": "border-rider-r169-stale-pilot-incident/1",
+  "recordedUtc": "2026-10-21T21:49:52.483589+00:00",
+  "issues": [
+    "FWP-D2-05",
+    "U-BOR-06"
+  ],
+  "state": "SOURCE_CORRECTION_TESTED_NOT_APPLIED",
+  "report": "R165 stopped after successful full standing_aim_3 raw render because an older incomplete one-facing finished pilot occupies the downstream path.",
+  "earliestFailure": {
+    "function": "r164/export_support.finished_receipt",
+    "error": "AssertionError: Wrong finished input receipt",
+    "observedUtc": "2026-10-20T21:06:23.439915+00:00",
+    "outerCapacityRefusal": "Only a proven live-memory guard stop may resume; this integrity refusal remains correct"
+  },
+  "evidence": {
+    "knownPilotManifestSha256": "c6977e3a9fa6a3b67d4726459d0de255154ce2daf1e310c5797856a94afbdb35",
+    "pilotFiles": 321,
+    "pilotBytes": 5959213,
+    "rawReceiptSha256": "e788f35f89c57867234440f7710af77d35dabc09796f89819635573f66af3d9a",
+    "incompletePilotReceiptSha256": "ff46b08a57f6cffa731eb14b66cce8fa509bf95a7b57642f72a12279294579b4",
+    "rawPairs": 512,
+    "rawFacings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "finishedPairs": 64,
+    "finishedFacings": [
+      3
+    ],
+    "priorCompletedActionCount": 11,
+    "newVariantLayers": 0,
+    "oldRedLogSha256": "cfb1e1372b7f70aca0db43094d67b0de8a7d6d99b1fce9086f79dcec8eacc5ea",
+    "newGreenLogSha256": "b249b4b95c1f16018300561686e651df63f75db922d6403d3c5ff260bc31f591"
+  },
+  "correction": "Add an exact finite preimage recovery tool; preserve and verify original pilot plus failed evidence before a same-volume rename under the existing worker lock. No automatic export or force path.",
+  "regression": {
+    "originalProductionValidatorSha256": "6c37ba92ee725055016770cc6a5c6e85a7ebda13cf926a7c2bc140dd0e3ea983",
+    "oldRedExit": 1,
+    "oldRed": "Unchanged real production validator rejects the stale pilot before correction.",
+    "newGreenExit": 0,
+    "tests": 16,
+    "seconds": 25.255,
+    "productionSourceSha256": "7a5abe46936e3284dfa05aaa1bed0d41d6182501ecb01d342afe64e58838c08c",
+    "testSourceSha256": "bdb988e40139bab3c3b7e6f4d005bfb14ccbb07bc921738d3729339640f8e7e1",
+    "boundary": "Small synthetic image/shadow files and controlled worker-absence adapter; actual file operations and original production receipt function. No Blender/game/pixel-quality claim."
+  },
+  "protection": {
+    "frozenProducerFilesChanged": false,
+    "sourceModelsChanged": false,
+    "approvedRawChanged": false,
+    "originalPilotMoved": false,
+    "originalPilotDeleted": false,
+    "reviewMediaCreated": false,
+    "gameStarted": false,
+    "installed": false,
+    "strictReceiptGatesWeakened": false
+  },
+  "acceptance": {
+    "sourceRegression": "PASS",
+    "actualPreimagePlan": "PASS_READONLY",
+    "actualPreservationApply": "PENDING_ROOT_REVIEW",
+    "fullExportAndSemanticAudit": "OPEN",
+    "completeVariantsAndAssembledReview": "OPEN",
+    "DDSRuntimeConvergenceAndInstalledLaunch": "OPEN",
+    "authorAcceptance": "OPEN"
+  },
+  "review": "Authoring agent self-audit; Root review pending; no independent-review claim"
+}
