@@ -1138,3 +1138,16 @@ memory differences do not measure startup/menu savings. See the
 [measured placement closeout](../placement-freeze-20261012/REPORT.md#october21-installed-heraldry-014-actual-fixed033-comparison)
 for exact assets, scope nesting, randomized-bank/cache limits, production capsule
 qualifications and remaining acceptance. PERF-01 stays OPEN.
+## October21 S3 partial placement observation remains a fixture failure
+
+One maintained S3 on SE5cb/Framework033/Heraldry53b used qualified source04be4ee1
+and fresh harness1d3f1ebd. Six fault-free scalar snapshots show the typed
+placement-blocked getter flipping during validation; they do not establish the
+actual native branch/receiver or Original call count. Raw8PASS/2FAIL/1required
+SKIP and the native AV pair remain preserved. Natural exit0 after37.8804s,
+6.786079GiB peak job commit and full restoration/owned PID absence/free lock
+are verified. These S3 measurements do not measure startup/menu improvement.
+The [S3 closeout](../../../runtime/economy/DEPOSIT_HOOK_AUDIT.md#october21-one-s3-partial-prefab-observation-on-fixed033heraldry014)
+records exact producer ordering, default ForceBlock semantics, bounded static
+mapper60 conditions and the remaining measurement boundary. PERF-01 and
+economic/Garrison acceptance remain OPEN.

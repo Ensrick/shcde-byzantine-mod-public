@@ -639,3 +639,46 @@ save and author acceptance remain OPEN. Evidence under
 `_work/startup-resume-20261020-1/resume-20261021-2017-1/s3-economic-main18-1/`:
 `CLOSED_READONLY_ANALYSIS.json` (7a0359ba) and
 `EXISTING_LOG_RECEIVER_ADDENDUM.json` (afd30c2d).
+## October21 one S3 partial prefab observation on fixed033/Heraldry014
+
+One maintained S3 used source04be4ee1 and fresh harness1d3f1ebd (428,544 B),
+qualified by806 guard passes and172 binding passes, on unchanged SE5cb,
+Framework0.3.3 and Heraldry53b. The identical public CreatePrefab request ran
+once. Six bounded snapshots have zero observer faults/overflow: the typed
+blocked getter is false before/highPre/validatorPre and true at
+validatorPost/highPost/after. Final captured arguments remain player1,
+(376,386),mapper60,scale7,highUnknown1=0/validatorUnknown2=0. Accepted/core
+Pre/Post remain0, opaque return0; fixture admission fails and employment is
+required-SKIP. Raw OVERALL FAIL remains8PASS/2FAIL (Animals and fixture)/1SKIP.
+
+Captured CustomValidationRules=false and overrideEnabled=false accompany
+ForceBlockPlacementState=true, its constructor default. Exact5cb producer IL
+orders Original, conditional custom setter, conditional override setter, then
+Post; ForceBlock truth alone is not evidence of forced placement. Retained
+SkipOriginal=false is observed, although high/validator producers do not read
+that flag. Published/cached nonzero addresses match at all samples, but the
+native receiver is not independently captured. Existing highPre sees mirror
+Lazy already created and mirror disabled; earlier Original activity remains
+unknown. One public call does not establish one Original/native call.
+
+Lightweight static decoding of frozen FBCB validator77E60's7,241-byte range
+resolves the finite switch: mapper60 enters default78586 and later the
+60..62 path. There are31 direct writes of1 across the whole function; only six
+are possible on this mapper60/default path, plus the shared write of2 for
+coordinate bounds/indexed-byte/mask0x30 checks. Immediate conditions depend
+on untraversed helper results. The typed getter tests raw==1, while caller
+6D580 tests raw!=0. This narrows static candidates without identifying the
+actual branch, native receiver, helper results or call count. No bypass,
+extra call, fabricated employment or unchanged rerun follows.
+
+Natural exit0 after37.8804s, peak job commit6.786079GiB/16GiB cap and game
+working set3.634930GiB; no memory-floor event. Full restoration including
+5,011 protected hashes, owned PID absence and free install lock is verified.
+The native read-null AV log/minidump remains preserved despite exit0.
+Economic/Garrison issues, full employment/production/delivery/retry/save and
+author acceptance remain OPEN. Evidence under
+`_work/startup-resume-20261020-1/resume-20261021-2017-1/`:
+`s3-prefab-partial-2/CLOSED_ACTUAL_S3.json` (0614e0b8) and
+`s3-prefab-refusal-diagnostic-source-1/native-static-audit-1/KEEP60_STATIC_CONDITIONS.json`
+(678b766c). Further native receiver/helper-predicate measurement needs a
+separately reviewed contract and Root admission; none is authorized here.
