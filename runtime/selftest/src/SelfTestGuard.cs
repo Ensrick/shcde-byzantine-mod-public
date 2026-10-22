@@ -54,12 +54,14 @@ namespace ByzantineSelfTest
         public bool S2CadenceObserver;
         public bool S1DdsBodyPreflight;
         public bool S1DdsFactoryProfile;
+        public bool S3PrepareOnly;
+        public string S3PrepareCohortSha;
         public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -77,6 +79,8 @@ namespace ByzantineSelfTest
         public const string EnvS2CadenceRun = "BYZ_SELFTEST_S2_CADENCE_RUN";
         public const string EnvS1DdsBodyRun = "BYZ_SELFTEST_S1_DDS_BODY_RUN";
         public const string EnvS1DdsFactoryRun = "BYZ_SELFTEST_DDS_PHASE_RUN";
+        public const string EnvS3PrepareRun = "BYZ_SELFTEST_S3_PREPARE_RUN";
+        public const string EnvS3PrepareCohortSha = "BYZ_SELFTEST_S3_PREPARE_COHORT_SHA";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
@@ -229,6 +233,21 @@ namespace ByzantineSelfTest
             if (s1DdsBodyPreflight && s1DdsFactoryProfile)
                 return Refuse("DDS metadata-only preflight and factory profiling are mutually exclusive");
 
+            string prepareRun, cohortSha;
+            try { prepareRun = getEnvironment?.Invoke(EnvS3PrepareRun); cohortSha = getEnvironment?.Invoke(EnvS3PrepareCohortSha); }
+            catch (Exception) { return Refuse("S3 prepare-only authorization cannot be read"); }
+            bool s3PrepareOnly = !string.IsNullOrEmpty(prepareRun);
+            if (s3PrepareOnly)
+            {
+                if (!isBatchMode || graphicsStartup || scenario != "S0" || RunIdPattern.Match(runId).Length != runId.Length)
+                    return Refuse(EnvS3PrepareRun + " permits only strict-run batch S0 without graphics startup");
+                if (!string.Equals(prepareRun, runId, StringComparison.Ordinal))
+                    return Refuse(EnvS3PrepareRun + " does not equal the exact run id");
+                if (cohortSha == null || !Regex.IsMatch(cohortSha, @"\A[0-9a-f]{64}\z", RegexOptions.CultureInvariant))
+                    return Refuse("S3 prepare-only requires the committed run-input cohort SHA256");
+            }
+            else if (!string.IsNullOrEmpty(cohortSha)) return Refuse("S3 prepare cohort without prepare-only opt-in");
+
             return new GuardDecision
             {
                 Mode = GuardMode.Active,
@@ -243,6 +262,8 @@ namespace ByzantineSelfTest
                 S2CadenceObserver = s2CadenceObserver,
                 S1DdsBodyPreflight = s1DdsBodyPreflight,
                 S1DdsFactoryProfile = s1DdsFactoryProfile,
+                S3PrepareOnly = s3PrepareOnly,
+                S3PrepareCohortSha = cohortSha,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,

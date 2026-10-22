@@ -1,5 +1,22 @@
 # Selftest changelog
 
+## 0.1.4 (2026-10-22)
+
+- Add an explicit default-off, batch-S0 prepare-only identity probe. It finishes
+  at census before any editor/map transition and admits only the exact expected
+  plugin cohort, native target preimage and public prepared-detour relations.
+- Keep its rejecting scalar source and hard-false lifetime predicate separate
+  from the unqualified live observer path. No getter/snapshot, Original/helper
+  call or Enable is part of this mode; prepared roots remain process-held.
+- Preserve canonical ScenarioS3. Add 40 durable focused BCL checks and portable
+  source links. Private offline checks and original-project/static ABI results
+  do not substitute for a committed build or actual Mono preparation evidence.
+
+Actual prepared identity, pointer roundtrip, executable trampoline mapping,
+relocation and coexistence remain pending native qualification. This is a
+test-only plugin, never a production dependency update.
+
+
 ## 0.1.3 (2026-10-22)
 
 - Add separate default-OFF S1 factory phase profiling. The metadata-only and

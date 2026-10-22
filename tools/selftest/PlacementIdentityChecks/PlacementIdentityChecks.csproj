@@ -1,0 +1,46 @@
+<Project>
+  <!-- Set before Sdk.props: an implicit SDK import would read Directory.Build.props first. -->
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <EmbedAllSources>false</EmbedAllSources>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PlacementIdentityChecks</AssemblyName>
+    <SelfTestSourceRoot Condition="'$(SelfTestSourceRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\runtime\selftest\src</SelfTestSourceRoot>
+    <TargetFramework>net9.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>true</GenerateTargetFrameworkAttribute>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>9.0</AnalysisLevel>
+    <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+    <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SelfTestSourceRoot)\SelfTestGuard.cs" Link="SelfTestGuard.cs" />
+    <Compile Include="$(SelfTestSourceRoot)\S3PlacementScalarBindings.cs" Link="S3PlacementScalarBindings.cs" />
+    <Compile Include="$(SelfTestSourceRoot)\S3PlacementHelperForwarder.cs" Link="S3PlacementHelperForwarder.cs" />
+    <Compile Include="$(SelfTestSourceRoot)\S3PreparedIdentityPolicy.cs" Link="S3PreparedIdentityPolicy.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <Target Name="RequirePinnedSdk" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(NETCoreSdkVersion)' != '9.0.311'" Text="This finite fixture requires the pinned .NET SDK 9.0.311." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

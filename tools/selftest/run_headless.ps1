@@ -90,6 +90,7 @@ param(
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
     [switch]$S1DdsFactoryProfile,   # default off; separate factory profiling opt-in, batch S1 only
+    [switch]$S3PrepareOnly,         # default off; boot-only typed prepare identity, no capture/calls/Enable
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
@@ -127,6 +128,9 @@ if ($DetachedArgs) {
     $runFromParent = [string]$da['Run']
 }
 
+if ($S3PrepareOnly -and ($Recover -or $Scenario -ne 'S0' -or $GraphicsStartup -or $AllowUncommittedBuild -or $AllowUncommittedInputs)) {
+    throw '-S3PrepareOnly requires committed harness/inputs and batch S0 without GraphicsStartup or Recover.'
+}
 if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartup)) {
     throw '-S2CadenceObserver permits only batch scenario S2 without -GraphicsStartup or -Recover.'
 }
@@ -482,6 +486,7 @@ function New-Context([string]$run, [string]$runId) {
         S2CadenceObserver = [bool]$S2CadenceObserver; S2CadenceRun = $(if ($S2CadenceObserver) { $runId } else { $null })
         S1DdsBodyPreflight = [bool]$S1DdsBodyPreflight; S1DdsBodyRun = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
         S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
+        S3PrepareOnly = [bool]$S3PrepareOnly; S3PrepareRun = $(if ($S3PrepareOnly) { $runId } else { $null })
         LockSession = "$Session ($runId)"; Token = $null; LockReleased = $false; LockReleaseDetail = ''
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
@@ -710,6 +715,7 @@ if ($Detach) {
     $params['S2CadenceObserver'] = [bool]$S2CadenceObserver
     $params['S1DdsBodyPreflight'] = [bool]$S1DdsBodyPreflight
     $params['S1DdsFactoryProfile'] = [bool]$S1DdsFactoryProfile
+    $params['S3PrepareOnly'] = [bool]$S3PrepareOnly
     $argsFile = Join-Path $runDir 'detach-args.json'
     Save-JsonAtomic $argsFile ([ordered]@{ Run = $runDir; Params = $params; ParentPid = $PID; At = (Get-Date).ToString('o') })
     $pwsh = (Get-Process -Id $PID).Path
@@ -759,6 +765,15 @@ function Add-RunInput([string]$rel, [string]$copiedAs, [string]$ifMissing, [scri
 try {
     if ($Scenario -eq 'S2') { Add-RunInput 'tools/selftest/s2_speed_targets.json' 's2-speed-targets.json' 'every S2 target is SKIP' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run } }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
+    if ($S3PrepareOnly) {
+        Add-RunInput 'tools/selftest/s3_prepare_cohort.txt' 's3-prepare-cohort.txt' 'prepare-only refuses without cohort authority' {
+            $target = Join-Path $run 's3-prepare-cohort.txt'
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 's3_prepare_cohort.txt') -Destination $target
+            Get-FileSha256 $target
+        }
+        if (-not (Test-Path -LiteralPath (Join-Path $run 's3-prepare-cohort.txt'))) { throw 'Prepare-only cohort was not copied.' }
+        $s3PrepareCohortSha = Get-FileSha256 (Join-Path $run 's3-prepare-cohort.txt')
+    }
 }
 catch {
     $why = "run inputs not copied: $($_.Exception.Message)"
@@ -828,6 +843,8 @@ try {
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S1_DDS_BODY_RUN'] = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_DDS_PHASE_RUN'] = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_S3_PREPARE_RUN'] = $(if ($S3PrepareOnly) { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_S3_PREPARE_COHORT_SHA'] = $(if ($S3PrepareOnly) { $s3PrepareCohortSha } else { $null })
     if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
     $ctx.LaunchArguments = $arguments
     $launchAt = Get-Date
