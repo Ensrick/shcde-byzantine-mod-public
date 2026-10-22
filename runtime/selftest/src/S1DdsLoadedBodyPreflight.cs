@@ -42,14 +42,36 @@ namespace ByzantineSelfTest
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static bool Run(SelfTestRun run)
         {
+            MethodInfo[] methods; Assembly[] owners; string reason;
+            return TryQualify(run, false, out methods, out owners, out reason);
+        }
+
+        // A fresh, same-process admission. No historical PASS or cached target set is accepted.
+        // The capability factory cannot construct a value before this complete gate returns.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static bool TryQualifyForProfile(SelfTestRun run, out DdsQualifiedTargets targets)
+        { return DdsQualifiedTargets.TryCreateForProfile(run, out targets); }
+
+        internal static bool TryQualifyProfileTargets(SelfTestRun run, out MethodInfo[] methods, out Assembly[] owners)
+        {
+            string reason;
+            return TryQualify(run, true, out methods, out owners, out reason);
+        }
+
+        private static bool TryQualify(SelfTestRun run, bool forProfile, out MethodInfo[] qualifiedMethods,
+            out Assembly[] qualifiedOwners, out string reason)
+        {
+            qualifiedMethods = null; qualifiedOwners = null;
             Evidence ev = run.Ev;
-            string stage = "activation", reason = "preflight-refused:selftest:metadata-api-unavailable";
+            string stage = "activation"; reason = "preflight-refused:selftest:metadata-api-unavailable";
             bool mono = false, helperEntered = false, helperReturned = false;
             int ownersVerified = 0;
             try
             {
                 if (run != SelfTestRun.Current || run.Decision.Mode != GuardMode.Active ||
-                    !run.Decision.S1DdsBodyPreflight || run.Decision.Scenario != "S1" || run.Decision.GraphicsStartup)
+                    run.Decision.Scenario != "S1" || run.Decision.GraphicsStartup ||
+                    (forProfile ? (!run.Decision.S1DdsFactoryProfile || run.Decision.S1DdsBodyPreflight) :
+                        (!run.Decision.S1DdsBodyPreflight || run.Decision.S1DdsFactoryProfile)))
                     throw Refusal("selftest", "activation-state");
                 stage = "owners";
                 Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
@@ -105,7 +127,8 @@ namespace ByzantineSelfTest
                 RequireBodies(targets, ref helperEntered);
                 helperReturned = true;
                 reason = "selected-eleven-metadata-qualified";
-                ev.Pass(CheckName, reason + "; metadata only; no entry-added Hook or target invocation");
+                if (!forProfile) ev.Pass(CheckName, reason + "; metadata only; no entry-added Hook or target invocation");
+                qualifiedMethods = targets; qualifiedOwners = selected;
                 return true;
             }
             catch (PreflightRefusal refusal) { reason = refusal.Reason; }
@@ -114,13 +137,16 @@ namespace ByzantineSelfTest
             finally
             {
                 ev.Json("type", "s1-dds-preflight", "requested", true, "checkpoint", "post-census-before-s1-editor-map",
+                    "qualification_mode", forProfile ? "factory-profile" : "metadata-only",
                     "stage", stage, "owners_verified", ownersVerified, "owners_expected", 6, "mono_runtime_present", mono,
                     "helper_entered", helperEntered, "helper_returned", helperReturned,
                     "methods_validated", helperReturned ? 11 : -1, "manual_apply_field_qualified", helperReturned, "reason", reason,
                     "method_signature_mode", "decoded-runtime-types-and-modifiers", "raw_methoddef_blob_checked", false,
                     "entry_target_invocations", 0, "entry_hook_constructors", 0, "entry_hook_apply", 0);
             }
-            ev.Fail(CheckName, reason); return false;
+            qualifiedMethods = null; qualifiedOwners = null;
+            if (!forProfile) ev.Fail(CheckName, reason);
+            return false;
         }
 
         // The caller contains no frozen-helper type initializer access. This separate

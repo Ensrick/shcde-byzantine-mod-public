@@ -67,6 +67,7 @@ namespace ByzantineSelfTest
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
         private S3EconomicFixture _s3;
         private ScenarioS4GarrisonEditor _s4;
+        private S1DdsFactoryProfile _ddsFactoryProfile;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
 
@@ -126,6 +127,7 @@ namespace ByzantineSelfTest
             else if (Decision.Scenario != "S3") Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.S1DdsBodyPreflight) Ev.Expect(S1DdsLoadedBodyPreflight.CheckName);
+            if (Decision.S1DdsFactoryProfile) Ev.Expect(S1DdsFactoryProfile.CheckName);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
             if (Decision.Scenario == "S4") Ev.Expect(ScenarioS4GarrisonEditor.CheckInputs, ScenarioS4GarrisonEditor.CheckControl, ScenarioS4GarrisonEditor.CheckGarrison, ScenarioS4GarrisonEditor.CheckCleanup);
@@ -240,6 +242,7 @@ namespace ByzantineSelfTest
 
                     case Stage.Census:
                         Census();
+                        if (Decision.S1DdsFactoryProfile && !S1DdsFactoryProfile.TryStart(this, out _ddsFactoryProfile)) { Finish(); return; }
                         if (Decision.S1DdsBodyPreflight && !S1DdsLoadedBodyPreflight.Run(this)) { Finish(); return; }
                         if (Decision.Scenario == "S3")
                         {
@@ -777,6 +780,7 @@ namespace ByzantineSelfTest
             }
             catch (Exception ex) { Log.LogError("[ByzSelfTest] finishing: " + ex.Message); }
             try { Capture.RolloverWitness?.WriteOnce(Ev.PathOf("rollover-witness.json")); } catch { }
+            if (Decision.S1DdsFactoryProfile) S1DdsFactoryProfile.FinishRequested(this, _ddsFactoryProfile);
             Ev.End();
             Log.LogInfo("[ByzSelfTest] Result written; quitting the game.");
             Application.Quit();

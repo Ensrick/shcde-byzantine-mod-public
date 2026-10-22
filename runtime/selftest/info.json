@@ -3,7 +3,7 @@
     "Author": "ensrick",
     "Name": "Byzantine self-test (never shipped)",
     "Description": "Test-only driver of the windowless background verification harness (tools/selftest/run_headless.ps1). Inert unless started with -batchmode -byz-selftest and a matching BYZ_SELFTEST_RUN. Installed for one run only.",
-    "Version": "0.1.2",
+    "Version": "0.1.3",
     "Manifest": 1,
     "NetworkMode": 0
 }

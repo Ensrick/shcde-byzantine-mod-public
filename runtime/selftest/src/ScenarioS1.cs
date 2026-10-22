@@ -96,7 +96,7 @@ namespace ByzantineSelfTest
         private const int WaitTicks = 200;
         private const float WaitTicksSeconds = 30f;
         private const int MaxWindowLogJson = 200;
-        private const string BatchSubset = "batch mode: unit voices, armor-order audio, the aura ring and combat-audio swaps are not installed, Hoplite/Border Rider audio is silent, frames are not presented (no render or GPU upload cost)";
+        private const string BatchSubset = "batch mode: unit voices, armor-order audio, the aura ring and combat-audio swaps are not installed, Hoplite/Border Rider audio is silent, private batch presentation; interactive frame, input and audio acceptance unverified; rendering and GPU upload costs are not excluded";
 
         private sealed class Readback
         {

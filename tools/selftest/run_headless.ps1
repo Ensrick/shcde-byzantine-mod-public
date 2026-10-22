@@ -37,6 +37,7 @@
          -S2CadenceObserver adds the exact-run BYZ_SELFTEST_S2_CADENCE_RUN token only for batch S2;
          without this switch the inherited child token is explicitly removed.
          -S1DdsBodyPreflight similarly controls BYZ_SELFTEST_S1_DDS_BODY_RUN for batch S1 only (no-Hook metadata).
+         -S1DdsFactoryProfile separately controls BYZ_SELFTEST_DDS_PHASE_RUN for batch S1 factory profiling.
       5. Every 250 ms: a visible window of any process of the run (job and descendants) on the user's desktop, or
          the game's MainWindowHandle, kills the run at once; so does a foreign Stronghold process, available RAM
          under -RamKillFloorGB, commit headroom under -CommitKillFloorGB (the second layer behind the watchdog), or
@@ -88,6 +89,7 @@ param(
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
+    [switch]$S1DdsFactoryProfile,   # default off; separate factory profiling opt-in, batch S1 only
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
@@ -130,6 +132,12 @@ if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartu
 }
 if ($S1DdsBodyPreflight -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStartup)) {
     throw '-S1DdsBodyPreflight permits only batch scenario S1 without -GraphicsStartup or -Recover.'
+}
+if ($S1DdsFactoryProfile -and $S1DdsBodyPreflight) {
+    throw '-S1DdsFactoryProfile and metadata-only -S1DdsBodyPreflight are mutually exclusive.'
+}
+if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStartup)) {
+    throw '-S1DdsFactoryProfile permits only batch scenario S1 without -GraphicsStartup or -Recover.'
 }
 if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
@@ -473,6 +481,7 @@ function New-Context([string]$run, [string]$runId) {
         GraphicsStartup = [bool]$GraphicsStartup; LaunchMode = $(if ($GraphicsStartup) { 'G0-private-desktop-graphics-startup' } else { 'batch' }); LaunchArguments = $null; PrivateDesktop = $null
         S2CadenceObserver = [bool]$S2CadenceObserver; S2CadenceRun = $(if ($S2CadenceObserver) { $runId } else { $null })
         S1DdsBodyPreflight = [bool]$S1DdsBodyPreflight; S1DdsBodyRun = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
+        S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
         LockSession = "$Session ($runId)"; Token = $null; LockReleased = $false; LockReleaseDetail = ''
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
@@ -668,6 +677,7 @@ $plan = @(
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "S2 cadence observer: $([bool]$S2CadenceObserver); child BYZ_SELFTEST_S2_CADENCE_RUN $(if ($S2CadenceObserver) { '= exact generated run id (batch S2 only)' } else { 'explicitly removed, including any inherited value' }); the parent environment is unchanged",
     "S1 DDS body preflight: $([bool]$S1DdsBodyPreflight); child BYZ_SELFTEST_S1_DDS_BODY_RUN $(if ($S1DdsBodyPreflight) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); metadata only, no Hook construction/application or target invocation",
+    "S1 DDS factory profiling: $([bool]$S1DdsFactoryProfile); child BYZ_SELFTEST_DDS_PHASE_RUN $(if ($S1DdsFactoryProfile) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); independent of metadata-only preflight; the parent environment is unchanged",
     "Watch every 250 ms: user-desktop windows of the job and its descendants, MainWindowHandle, foreign '$processName' process, available RAM < $RamKillFloorGB GB, commit headroom < $CommitKillFloorGB GB (a memory-floor kill is an environment abort: INCOMPLETE), timeout $TimeoutSeconds s; peak job memory, game and job-wide working sets; end the run 60 s after the driver's END line; await the exit on the process handle; exit listings",
     "Afterwards, each step on its own (a foreign Stronghold process stops the rest): keep the run's logs; move $testPlugin to $archive\ByzantineSelfTest.bak.<stamp>; crash dumps (run's own to the run folder, SE-trimmed ones put back); put back ONLY what changed during the game's lifetime, report anything else (left in place); verify plugins/** and config/** hashes (allowlist: $(if ($HashAllowlist.Count) { $HashAllowlist -join ', ' } else { 'none' })); release the lock (inner finally); AbiCheck --native again; load-order and unity.log checks; overall.txt",
     "Real runs take longer than an agent's 10-minute foreground call: use -Detach and watch $runPlan\runner.log; if a runner dies, finish it with -Recover <run folder>",
@@ -699,6 +709,7 @@ if ($Detach) {
     # Preserve the selected observer choice explicitly, including its default-off value.
     $params['S2CadenceObserver'] = [bool]$S2CadenceObserver
     $params['S1DdsBodyPreflight'] = [bool]$S1DdsBodyPreflight
+    $params['S1DdsFactoryProfile'] = [bool]$S1DdsFactoryProfile
     $argsFile = Join-Path $runDir 'detach-args.json'
     Save-JsonAtomic $argsFile ([ordered]@{ Run = $runDir; Params = $params; ParentPid = $PID; At = (Get-Date).ToString('o') })
     $pwsh = (Get-Process -Id $PID).Path
@@ -816,6 +827,7 @@ try {
     # A null override removes an inherited token from the copied child environment block.
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S1_DDS_BODY_RUN'] = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_DDS_PHASE_RUN'] = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
     if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
     $ctx.LaunchArguments = $arguments
     $launchAt = Get-Date

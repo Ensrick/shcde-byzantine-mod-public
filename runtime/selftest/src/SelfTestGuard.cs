@@ -23,6 +23,8 @@
 //       A nonempty mismatched/non-S2/graphics token refuses; inactive harnesses do not read it.
 //       Optional BYZ_SELFTEST_S1_DDS_BODY_RUN is absent/empty (off) or equals this exact run id for batch S1 only.
 //       A nonempty mismatched/non-S1/graphics token refuses; inactive harnesses do not read it.
+//       Optional BYZ_SELFTEST_DDS_PHASE_RUN independently opts into S1 factory profiling under the same rule.
+//       It never follows from the metadata-only token; inactive harnesses do not read either token.
 //       Graphics additionally requires BYZ_SELFTEST_DESKTOP to match the real current thread desktop,
 //       named ByzSelfTest-<exact run id>-<32 lowercase hex>; an absent/failing identity reader refuses.
 //
@@ -51,6 +53,7 @@ namespace ByzantineSelfTest
         public bool GraphicsStartup;
         public bool S2CadenceObserver;
         public bool S1DdsBodyPreflight;
+        public bool S1DdsFactoryProfile;
         public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
@@ -73,6 +76,7 @@ namespace ByzantineSelfTest
         public const string EnvDesktop = "BYZ_SELFTEST_DESKTOP";
         public const string EnvS2CadenceRun = "BYZ_SELFTEST_S2_CADENCE_RUN";
         public const string EnvS1DdsBodyRun = "BYZ_SELFTEST_S1_DDS_BODY_RUN";
+        public const string EnvS1DdsFactoryRun = "BYZ_SELFTEST_DDS_PHASE_RUN";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
@@ -209,6 +213,22 @@ namespace ByzantineSelfTest
                     return Refuse(EnvS1DdsBodyRun + " does not equal the " + FlagRun + " value");
             }
 
+            // Separate opt-in: metadata-only preflight never authorizes factory hooks.
+            string ddsFactoryRun;
+            try { ddsFactoryRun = getEnvironment?.Invoke(EnvS1DdsFactoryRun); }
+            catch (Exception) { return Refuse(EnvS1DdsFactoryRun + " cannot be read"); }
+            bool s1DdsFactoryProfile = !string.IsNullOrEmpty(ddsFactoryRun);
+            if (s1DdsFactoryProfile)
+            {
+                if (!isBatchMode || graphicsStartup || scenario != "S1")
+                    return Refuse(EnvS1DdsFactoryRun + " permits only batch scenario S1 without graphics startup");
+                if (!string.Equals(ddsFactoryRun, runId, StringComparison.Ordinal))
+                    return Refuse(EnvS1DdsFactoryRun + " does not equal the " + FlagRun + " value");
+            }
+
+            if (s1DdsBodyPreflight && s1DdsFactoryProfile)
+                return Refuse("DDS metadata-only preflight and factory profiling are mutually exclusive");
+
             return new GuardDecision
             {
                 Mode = GuardMode.Active,
@@ -222,6 +242,7 @@ namespace ByzantineSelfTest
                 GraphicsStartup = graphicsStartup,
                 S2CadenceObserver = s2CadenceObserver,
                 S1DdsBodyPreflight = s1DdsBodyPreflight,
+                S1DdsFactoryProfile = s1DdsFactoryProfile,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,

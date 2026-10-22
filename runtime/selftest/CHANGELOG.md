@@ -1,5 +1,28 @@
 # Selftest changelog
 
+## 0.1.3 (2026-10-22)
+
+- Add separate default-OFF S1 factory phase profiling. The metadata-only and
+  factory-profile switches are mutually exclusive; ordinary runs construct no
+  profile state or Hooks. Each profile process reruns the exact current six-owner
+  and eleven-body gate, then passes its opaque six-method result directly to the
+  fixed two-owner/six-Hook probe. No duplicate Core token/path acquisition remains.
+- Preserve original forwarding, fixed 160 records/640 record lines/four terminal
+  lines, and process-held disabled/passthrough Hooks through process exit. Publish
+  once at Finish, after placement windows close, to checked bounded sidecars.
+  Require clean setup counters and independent Units/Preview counter coverage;
+  late flush/close/status failures prevent the required profile check from PASS.
+- Correct the S1 batch scope description: private batch presentation does not
+  establish that rendering or GPU upload costs are absent.
+
+This private source candidate is unpromoted and uncompiled. New activation,
+integration, counter/finalization and file fixtures are prepared but unrun.
+Actual Hook setup/application/original forwarding and profiling remain unproven.
+The earlier 0.1.2 metadata-only Mono PASS does not substitute for a new profile
+process's full gate. Samples cover these two owners' observed factory calls,
+exclude Heraldry, and do not establish GPU completion, exclusive CPU cost,
+whole pre-SE Upload coverage or an exact placement-frame clock join.
+
 ## 0.1.2 (2026-10-22)
 
 - Qualify the one loader-rewritten Unity CoreModule owner using its canonical
