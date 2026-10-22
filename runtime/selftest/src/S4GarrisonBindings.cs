@@ -37,7 +37,7 @@ namespace ByzantineSelfTest
             this.run=run;
             garrison=Pin("StrongholdStaticPreview","6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c","38fa2a9d-197a-4d8b-8c21-d11b96d47351");
             sdk=Pin("ByzantineSdk","ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0","6fb29b13-3cf1-4fec-967a-f43968157a45");
-            Pin("Assembly-CSharp","bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789","29ade4ef-f587-422f-a1eb-f81dff066e0a");
+            PinManagedGameAssembly();
             Pin("SHCDESE","5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498","aab7af1d-dabf-4f55-a7a6-dd67c8f06853");
             Pin("R3","8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609","b58e2dc8-2e7f-419e-bf7d-bc9786b1bf15");
             Pin("RedBird.Core","ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f","0ca8fc0a-fb1d-4661-b68d-51f2000bad45");
@@ -81,6 +81,58 @@ namespace ByzantineSelfTest
             CopyStarted=Sampler(startedArgs,false); CopyPlacement=Sampler(placementArgs,true);
             QualifyManagedBodies(); QualifyNamedReadbackSurface(); QualifyEventsAndNoesis();
         }
+        private Module PinManagedGameAssembly()
+        {
+            const string name="Assembly-CSharp";
+            const string fullName="Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+            const string sha="bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789";
+            Guid mvid=Guid.Parse("29ade4ef-f587-422f-a1eb-f81dff066e0a");
+            Assembly typed=typeof(CrusaderDE.MainViewModel).Assembly;
+            Assembly[] candidates=AppDomain.CurrentDomain.GetAssemblies().Where(x=>x.GetName().Name==name).ToArray();
+            bool dynamic=typed.IsDynamic;
+            string location=dynamic?null:typed.Location;
+            Guid loadedMvid=typed.ManifestModule.ModuleVersionId;
+            string diskPath=Path.GetFullPath(Path.Combine(run.GameRoot,"Stronghold Crusader Definitive Edition_Data","Managed","Assembly-CSharp.dll"));
+            string diskSha=Evidence.Sha256File(diskPath);
+            Guid diskMvid;
+            string diskFullName;
+            using(var disk=Mono.Cecil.ModuleDefinition.ReadModule(diskPath))
+            { diskMvid=disk.Mvid; diskFullName=disk.Assembly.Name.FullName; }
+            // BepInEx may load the selected managed assembly from bytes. Disk
+            // identity and runtime MVID/type ownership do not hash that image.
+            run.Ev.Json("type","s4-managed-assembly-observation","assembly",name,"candidateCount",candidates.Length,
+                "typedOwnerIsSoleCandidate",candidates.Length==1 && ReferenceEquals(candidates[0],typed),
+                "location",location,"isDynamic",dynamic,"loadedFullName",typed.FullName,"loadedMvid",loadedMvid.ToString(),
+                "diskPath",diskPath,"diskSha256",diskSha,"diskMvid",diskMvid.ToString(),"diskFullName",diskFullName,
+                "loadedImageHashed",false,"scope","Typed runtime owner/MVID and canonical disk metadata; no in-memory image hash or IL-change claim.");
+            string detail="; candidates="+candidates.Length+"; dynamic="+dynamic+"; location="+(location??"<null>")+"; loadedMvid="+loadedMvid;
+            Require(candidates.Length==1 && ReferenceEquals(candidates[0],typed) && !dynamic,"Managed game assembly owner is not unique/static"+detail);
+            Require(ReferenceEquals(typeof(global::MainControls).Assembly,typed) && ReferenceEquals(typeof(CrusaderDE.HUD_Main).Assembly,typed),"Managed game type owners differ"+detail);
+            Require(typed.FullName==fullName && diskFullName==fullName && loadedMvid==mvid && diskMvid==mvid && diskSha==sha,"Managed runtime/disk metadata differs"+detail);
+            Require(string.IsNullOrEmpty(location) || string.Equals(Path.GetFullPath(location),diskPath,StringComparison.OrdinalIgnoreCase),"Managed game assembly has a noncanonical location"+detail);
+
+            string preloaderPath=Path.Combine(run.GameRoot,"BepInEx","patchers","SHCDESE.KillSwitch","SHCDESE.KillSwitch.Preloader.dll");
+            string preloaderSha=Evidence.Sha256File(preloaderPath);
+            using(var preloader=Mono.Cecil.ModuleDefinition.ReadModule(preloaderPath))
+            {
+                var patcher=preloader.GetType("SHCDESE.KillSwitch.Preloader.KillSwitchPatcher");
+                var patch=patcher?.Methods.SingleOrDefault(x=>x.MetadataToken.ToInt32()==0x0600007c);
+                run.Ev.Json("type","s4-memory-load-authority","path",preloaderPath,"diskSha256",preloaderSha,
+                    "diskMvid",preloader.Mvid.ToString(),"patchToken",0x0600007c,"loadedImageHashed",false,
+                    "scope","Pinned official preloader metadata; its Patch body is empty. This does not establish an IL mutation or hash the loaded game image.");
+                Require(preloaderSha=="7ad7e6563e7e3f1ac1430870596b17890f34091d29612f7ff921fa2521520333" &&
+                    preloader.Assembly.Name.Name=="SHCDESE.KillSwitch.Preloader" && preloader.Mvid==Guid.Parse("8631e69b-c4c8-4ddd-addd-8e4cfb0092b3"),"Official managed-load preloader disk identity differs");
+                Require(patch!=null && patch.IsPublic && patch.IsStatic && patch.Name=="Patch" && patch.ReturnType.FullName=="System.Void" &&
+                    patch.Parameters.Count==1 && patch.Parameters[0].ParameterType.FullName=="Mono.Cecil.AssemblyDefinition" &&
+                    patch.HasBody && patch.Body.Instructions.Count==1 && patch.Body.Instructions[0].OpCode.Code==Mono.Cecil.Cil.Code.Ret,
+                    "Pinned official Patch metadata is not the qualified empty method");
+            }
+            run.Ev.Json("type","s4-loaded-contract","assembly",name,"location",location,"diskPath",diskPath,
+                "diskSha256",diskSha,"loadedMvid",loadedMvid.ToString(),"diskMvidMatched",true,"loadedImageHashed",false,
+                "memoryLoadedLocationAllowance",string.IsNullOrEmpty(location));
+            return typed.ManifestModule;
+        }
+
         private Module Pin(string name,string sha,string mvid)
         {
             Assembly[] a=AppDomain.CurrentDomain.GetAssemblies().Where(x=>x.GetName().Name==name).ToArray();
