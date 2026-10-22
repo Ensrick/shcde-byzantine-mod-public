@@ -266,13 +266,15 @@ namespace ByzantineStartupArt
         private static Texture2D LoadTexture(Page page, string path, string hash, string name)
         {
             totals.FileReads++;
-            byte[] data = DdsTexture.ReadVerified(path, hash, page.Width, page.Height);
+            using (var verified = ByzantineTeamHeraldry.VerifiedDdsPage.Read(path, hash, page.Width, page.Height, name,
+                DdsTexture.ReadVerified, DdsTexture.Upload))
+            {
             Texture2D texture = null;
             try
             {
                 // A DDS wrapper invocation, including refusal before the SE factory call.
                 totals.DecodeAttempts++;
-                texture = DdsTexture.Upload(data, page.Width, page.Height, name);
+                texture = verified.Upload();
                 // Validated texture returned to this owner; later caller failure still counts.
                 totals.TextureAllocations++;
                 ArtOperation keep = ArtScopeGuard.Begin("keep", name);
@@ -291,14 +293,15 @@ namespace ByzantineStartupArt
                 ArtOperation capture = ArtScopeGuard.Begin("capture", path);
                 try
                 {
-                    ByzantineTeamHeraldry.SpriteArtwork.CaptureBytes(texture, data);
-                    ArtScopeGuard.Complete(capture, data.LongLength, 0);
+                    verified.Capture();
+                    ArtScopeGuard.Complete(capture, verified.ByteLength, 0);
                 }
                 catch (Exception error) { ArtScopeGuard.Fail(capture, error); throw; }
                 finally { ArtScopeGuard.Dispose(capture); }
                 return texture;
             }
             catch { Destroy(texture); throw; }
+            }
         }
 
         private static Sprite MakeSprite(Frame frame, Texture2D colour)

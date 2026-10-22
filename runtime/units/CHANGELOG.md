@@ -1,4 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
+
+## 0.1.75 verified DDS capture transaction (2026-10-22, candidate)
+
+- Units and Preview deferred pages retain their original owner read, complete SHA-256,
+  header/dimension validation and Upload. Heraldry holds that same private transient
+  array through a guarded one-shot transaction and registers the successful upload
+  using its already verified identity, avoiding the second capture SHA.
+- Keep, capture-time folder context, pair/dimension checks, ordinary CaptureBytes/File
+  hashing, team colours and caller texture cleanup remain unchanged. The ordinary
+  Heraldry standing/companion loaders keep their existing verification/capture route.
+- Source/managed qualification, original-project production build/ABI and installed
+  silent launch are separate gates. No loading-time, RAM or visual acceptance follows
+  from this candidate entry; no DDS payload cache or supplied-hash public bypass.
 <!-- owning-dds-source 0.1.74 2026-10-19 -->
 
 ## 0.1.74 owning DDS source preparation (2026-10-19, not installed)

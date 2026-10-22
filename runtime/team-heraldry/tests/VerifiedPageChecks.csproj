@@ -1,0 +1,40 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(TestWork)/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(TestWork)/obj/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ByzantineTeamHeraldry</AssemblyName>
+    <StartupObject>VerifiedPageChecks</StartupObject>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+    <OutputPath>$(TestWork)/bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)/runtime/team-heraldry/VerifiedDdsPage.cs" />
+    <Compile Include="$(SourceRoot)/runtime/team-heraldry/SpriteArtwork.cs" />
+    <Compile Include="$(SourceRoot)/runtime/team-heraldry/StandingPreview.cs" />
+    <Compile Include="$(Repo)/runtime/troop-dds-20261012/loader/DdsTexture.cs" />
+    <Compile Include="$(Repo)/runtime/troop-dds-20261012/loader/DdsHeader.cs" />
+    <Compile Include="$(Repo)/runtime/startup-hash-20261012/FastHash.cs" />
+    <Compile Include="$(Repo)/runtime/startup-art-20261012/DdsArtScopeGuard.cs" />
+    <Compile Include="$(Repo)/runtime/team-heraldry/TeamArtworkPolicy.cs" />
+    <Compile Include="$(Repo)/runtime/team-heraldry/tests/RecordingBoundary.cs" />
+    <Compile Include="VerifiedPageChecks.cs" />
+  </ItemGroup>
+  <Target Name="Inputs" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(Repo)'=='' or '$(SourceRoot)'=='' or '$(TestWork)'==''"
+           Text="Explicit pinned Repo, candidate SourceRoot and fresh owned TestWork are required." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

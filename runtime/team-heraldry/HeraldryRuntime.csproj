@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>ByzantineTeamHeraldry</AssemblyName><Version>0.1.5</Version><AssemblyVersion>0.1.2.0</AssemblyVersion><FileVersion>0.1.5.0</FileVersion></PropertyGroup>
+  <PropertyGroup><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>ByzantineTeamHeraldry</AssemblyName><Version>0.1.6</Version><AssemblyVersion>0.1.2.0</AssemblyVersion><FileVersion>0.1.6.0</FileVersion></PropertyGroup>
   <PropertyGroup>
     <DdsRuntimeSourceRoot Condition="'$(DdsRuntimeSourceRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</DdsRuntimeSourceRoot>
     <DdsArtScopeGuardSource Condition="'$(DdsArtScopeGuardSource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtScopeGuard.cs</DdsArtScopeGuardSource>
@@ -13,6 +13,7 @@
   <ItemGroup>
     <Compile Include="TeamArtworkPolicy.cs" Link="TeamArtworkPolicy.cs"/>
     <Compile Include="SpriteArtwork.cs"/>
+    <Compile Include="VerifiedDdsPage.cs"/>
     <Compile Include="SentinelDeathDiagnostics.cs" Link="SentinelDeathDiagnostics.cs"/>
     <Compile Include="StandingPreview.cs"/>
     <Compile Include="$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsHeader.cs" Link="DdsHeader.cs"/>

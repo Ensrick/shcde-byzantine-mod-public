@@ -97,6 +97,17 @@ namespace ByzantineTeamHeraldry
             }
             catch(Exception e){Failed(e);return null;}
         }
+        // Internal to Heraldry; the public ordinary-byte route still hashes.
+        // Load/failure and capture-time context semantics match CaptureIdentity.
+        internal static void CaptureVerifiedIdentity(Texture2D texture, string identity)
+        {
+            try
+            {
+                Load();if(failure!=null)return;
+                foreach(var r in rules)if(r.Hash==identity && r.Context==loadingContext){sources[texture]=new Source {Hash=identity,Context=loadingContext};break;}
+            }
+            catch(Exception e){Failed(e);}
+        }
         public static void SetContext(string directory)
         {
             // Exact loader directory distinguishes deliberately shared Vanguard

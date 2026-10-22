@@ -109,6 +109,32 @@ namespace ByzantineTeamHeraldry
             catch (Exception error) { ArtScopeGuard.Fail(operation, error); throw; }
             finally { ArtScopeGuard.Dispose(operation); }
         }
+        // Only VerifiedDdsPage can supply this identity in production: its private
+        // recipe identity is admitted by the actual owner SHA verification, then
+        // bound to that transaction's successful Upload result and consumed once.
+        internal static Texture2D CaptureVerified(Texture2D texture, string identity, long bytes)
+        {
+            if (texture == null) throw new ArgumentNullException(nameof(texture));
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation operation = ArtScopeGuard.Begin("capture", "SpriteArtwork.CaptureVerified");
+            try
+            {
+                LoadRegistry();
+                Prune();
+                StandingPreview.CaptureVerifiedIdentity(texture, identity);
+                Pair p;
+                if (pairs.TryGetValue(identity, out p))
+                {
+                    if (texture.width != p.Width || texture.height != p.Height)
+                        throw new InvalidDataException("Heraldry source page dimensions changed");
+                    declared[texture] = p;
+                }
+                ArtScopeGuard.Complete(operation, bytes, 0);
+                return texture;
+            }
+            catch (Exception error) { ArtScopeGuard.Fail(operation, error); throw; }
+            finally { ArtScopeGuard.Dispose(operation); }
+        }
         public static void Prune()
         {
             StandingPreview.Prune();
