@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps><ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps><EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink><EmbedUntrackedSources>false</EmbedUntrackedSources><EmbedAllSources>false</EmbedAllSources>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><EnableDefaultItems>false</EnableDefaultItems><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableNETAnalyzers>true</EnableNETAnalyzers><AnalysisLevel>9.0</AnalysisLevel>
+    <SelfTestSourceRoot Condition="'$(SelfTestSourceRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\runtime\selftest\src</SelfTestSourceRoot>
+    <SnapshotSourceRoot Condition="'$(SnapshotSourceRoot)' == ''">$(SelfTestSourceRoot)</SnapshotSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SnapshotSourceRoot)\SelfTestGuard.cs" Link="SelfTestGuard.cs" />
+    <Compile Include="$(SnapshotSourceRoot)\S3StorageSnapshotOperation.cs" Link="S3StorageSnapshotOperation.cs" />
+    <Compile Include="$(SnapshotSourceRoot)\S3StorageScalarPolicy.cs" Link="S3StorageScalarPolicy.cs" />
+    <Compile Include="$(SelfTestSourceRoot)\S3PlacementStoragePolicy.cs" Link="S3PlacementStoragePolicy.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <Target Name="RequirePinnedSdk" BeforeTargets="PrepareForBuild"><Error Condition="'$(NETCoreSdkVersion)' != '9.0.311'" Text="Requires existing pinned SDK9.0.311." /></Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

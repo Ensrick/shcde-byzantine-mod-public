@@ -21,7 +21,7 @@ namespace ByzantineSelfTest
         {
             run.Ev.Expect(CheckName);
             if (IntPtr.Size != 8 || Environment.OSVersion.Platform != PlatformID.Win32NT ||
-                run.EngineLock == null || !Monitor.IsEntered(run.EngineLock) || !run.Decision.S3PrepareOnly ||
+                run.EngineLock == null || !Monitor.IsEntered(run.EngineLock) || !run.Decision.S3PreparedProbe ||
                 run.Decision.Scenario != "S0" || !authority.Owns(run) || !authority.IsCurrent() || !owner.IdentityNoCallsOrReads)
                 throw new InvalidOperationException("Descriptor-only prepared S0 boundary differs.");
             string sePath = Path.GetFullPath(Path.Combine(run.GameRoot, "BepInEx", "plugins", "000shcdese", "SHCDESE.dll"));

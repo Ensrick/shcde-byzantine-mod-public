@@ -124,8 +124,8 @@ namespace ByzantineSelfTest
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
             Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckLateErrors);
             if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
-            else if (Decision.Scenario != "S3" && !Decision.S3PrepareOnly) Ev.Expect(CheckEditorMap);
-            if (Decision.S3PrepareOnly) Ev.Expect(S3PreparedIdentityProbe.CheckName);
+            else if (Decision.Scenario != "S3" && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
+            if (Decision.S3PreparedProbe) Ev.Expect(S3PreparedIdentityProbe.CheckName);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.S1DdsBodyPreflight) Ev.Expect(S1DdsLoadedBodyPreflight.CheckName);
             if (Decision.S1DdsFactoryProfile) Ev.Expect(S1DdsFactoryProfile.CheckName);
@@ -133,14 +133,15 @@ namespace ByzantineSelfTest
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
             if (Decision.Scenario == "S4") Ev.Expect(ScenarioS4GarrisonEditor.CheckInputs, ScenarioS4GarrisonEditor.CheckControl, ScenarioS4GarrisonEditor.CheckGarrison, ScenarioS4GarrisonEditor.CheckCleanup);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
-                "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : Decision.S3PrepareOnly ? "S3-helper-prepare-only" : "batch", "graphics_flag", Decision.GraphicsStartup,
-                "s3_prepare_only", Decision.S3PrepareOnly, "s3_prepare_cohort_sha256", Decision.S3PrepareCohortSha,
+                "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : Decision.S3StorageSnapshot ? "S3-storage-raw-cells" : Decision.S3PrepareOnly ? "S3-helper-prepare-only" : "batch", "graphics_flag", Decision.GraphicsStartup,
+                "s3_prepare_only", Decision.S3PrepareOnly, "s3_storage_snapshot", Decision.S3StorageSnapshot, "s3_prepare_cohort_sha256", Decision.S3PrepareCohortSha,
                 "batch_mode", Application.isBatchMode, "private_desktop", Decision.DesktopName, "utc", Evidence.Utc());
             Ev.Bz("registry", false, "topic", "writer", "writer", SelfTestPlugin.Guid, "fields", "none", "keys", "none", "hook", "none",
                 "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); S3 places native economic prefabs and supplies popularity/food/iron through public APIs, then only observes employment links; no population or worker-link field is written");
-            if (EngineLock == null && !Decision.GraphicsStartup && !Decision.S3PrepareOnly) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
+            if (EngineLock == null && !Decision.GraphicsStartup && !Decision.S3PreparedProbe) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
             if (Decision.GraphicsStartup) Ev.Note("G0 boot only: no editor, input, intro bypass or simulation mutation. A UU initialization log is an entry witness; later Unity frames do not prove pixels or Present completion.");
             if (Decision.S3PrepareOnly) Ev.Note("Prepare-only: inactive typed detour identity only; no editor, capture, getter/receiver reads, Original/helper calls or Enable. Missing lock/cohort/preimage refuses.");
+            if (Decision.S3StorageSnapshot) Ev.Note("Storage snapshot: separate explicit S0 opt-in; seven leased sequential raw module cells only, no world/coherence/placement authority, editor, capture, Original/helper call or Enable.");
             Ev.WriteResult(provisional: true);
 
             if (Decision.GraphicsStartup)
@@ -245,7 +246,7 @@ namespace ByzantineSelfTest
 
                     case Stage.Census:
                         Census();
-                        if (Decision.S3PrepareOnly)
+                        if (Decision.S3PreparedProbe)
                         {
                             S3PreparedIdentityProbe.Run(this);
                             Finish(); // Boot-only: no EditorMap, ScenarioS3, capture or helper call.

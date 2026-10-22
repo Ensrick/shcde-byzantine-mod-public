@@ -55,6 +55,8 @@ namespace ByzantineSelfTest
         public bool S1DdsBodyPreflight;
         public bool S1DdsFactoryProfile;
         public bool S3PrepareOnly;
+        public bool S3StorageSnapshot;
+        public bool S3PreparedProbe => S3PrepareOnly || S3StorageSnapshot;
         public string S3PrepareCohortSha;
         public string DesktopName;
         public int DeadlineSeconds;
@@ -80,6 +82,7 @@ namespace ByzantineSelfTest
         public const string EnvS1DdsBodyRun = "BYZ_SELFTEST_S1_DDS_BODY_RUN";
         public const string EnvS1DdsFactoryRun = "BYZ_SELFTEST_DDS_PHASE_RUN";
         public const string EnvS3PrepareRun = "BYZ_SELFTEST_S3_PREPARE_RUN";
+        public const string EnvS3StorageSnapshotRun = "BYZ_SELFTEST_S3_STORAGE_SNAPSHOT_RUN";
         public const string EnvS3PrepareCohortSha = "BYZ_SELFTEST_S3_PREPARE_COHORT_SHA";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4" };
 
@@ -233,20 +236,23 @@ namespace ByzantineSelfTest
             if (s1DdsBodyPreflight && s1DdsFactoryProfile)
                 return Refuse("DDS metadata-only preflight and factory profiling are mutually exclusive");
 
-            string prepareRun, cohortSha;
-            try { prepareRun = getEnvironment?.Invoke(EnvS3PrepareRun); cohortSha = getEnvironment?.Invoke(EnvS3PrepareCohortSha); }
+            string prepareRun, snapshotRun, cohortSha;
+            try { prepareRun = getEnvironment?.Invoke(EnvS3PrepareRun); snapshotRun = getEnvironment?.Invoke(EnvS3StorageSnapshotRun); cohortSha = getEnvironment?.Invoke(EnvS3PrepareCohortSha); }
             catch (Exception) { return Refuse("S3 prepare-only authorization cannot be read"); }
             bool s3PrepareOnly = !string.IsNullOrEmpty(prepareRun);
-            if (s3PrepareOnly)
+            bool s3StorageSnapshot = !string.IsNullOrEmpty(snapshotRun);
+            if (s3PrepareOnly && s3StorageSnapshot) return Refuse("S3 prepare-only and storage snapshot are mutually exclusive");
+            if (s3PrepareOnly || s3StorageSnapshot)
             {
+                string diagnosticToken = s3PrepareOnly ? EnvS3PrepareRun : EnvS3StorageSnapshotRun;
                 if (!isBatchMode || graphicsStartup || scenario != "S0" || RunIdPattern.Match(runId).Length != runId.Length)
-                    return Refuse(EnvS3PrepareRun + " permits only strict-run batch S0 without graphics startup");
-                if (!string.Equals(prepareRun, runId, StringComparison.Ordinal))
-                    return Refuse(EnvS3PrepareRun + " does not equal the exact run id");
+                    return Refuse(diagnosticToken + " permits only strict-run batch S0 without graphics startup");
+                if (!string.Equals(s3PrepareOnly ? prepareRun : snapshotRun, runId, StringComparison.Ordinal))
+                    return Refuse(diagnosticToken + " does not equal the exact run id");
                 if (cohortSha == null || !Regex.IsMatch(cohortSha, @"\A[0-9a-f]{64}\z", RegexOptions.CultureInvariant))
                     return Refuse("S3 prepare-only requires the committed run-input cohort SHA256");
             }
-            else if (!string.IsNullOrEmpty(cohortSha)) return Refuse("S3 prepare cohort without prepare-only opt-in");
+            else if (!string.IsNullOrEmpty(cohortSha)) return Refuse("S3 prepare cohort without explicit prepared diagnostic opt-in");
 
             return new GuardDecision
             {
@@ -263,6 +269,7 @@ namespace ByzantineSelfTest
                 S1DdsBodyPreflight = s1DdsBodyPreflight,
                 S1DdsFactoryProfile = s1DdsFactoryProfile,
                 S3PrepareOnly = s3PrepareOnly,
+                S3StorageSnapshot = s3StorageSnapshot,
                 S3PrepareCohortSha = cohortSha,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,

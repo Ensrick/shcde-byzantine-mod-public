@@ -1,5 +1,19 @@
 # Selftest changelog
 
+## 0.1.8 (2026-10-22)
+
+- Add a separate run-scoped S0 storage snapshot opt-in, mutually exclusive with
+  the existing prepare-only mode, which retains zero scalar reads.
+- Hold a reference-counted FROM_ADDRESS module lease while validating the exact
+  FBCB identity, fixed .data range and every mapped aligned field before reading
+  seven signed Int32 cells once. Attempt exactly one balancing FreeLibrary in
+  finally; failed validation, post-check or release discards values and fails.
+- Emit receiver, ordered offsets/read addresses and release status. These are
+  sequential raw cells, without world validity, coherence, writer exclusion or
+  placement authority. No SDK API, Original/helper call, capture or Enable.
+- Add focused actual-source flag/phase/lease/descriptor/failure fixtures; OS and
+  native memory operations are explicit boundary doubles in the offline suite.
+
 ## 0.1.7 (2026-10-22)
 
 - Extend the opt-in prepared-only S0 probe with the public cached tile-manager

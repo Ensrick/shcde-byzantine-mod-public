@@ -79,7 +79,7 @@ namespace ByzantineSelfTest
         {
             if (run == null || run.EngineLock == null || !Monitor.IsEntered(run.EngineLock) ||
                 run.Decision.Mode != GuardMode.Active || run.Decision.Scenario != "S0" ||
-                run.Decision.GraphicsStartup || !run.Decision.S3PrepareOnly || authority == null || !authority.Owns(run) || !authority.IsCurrent())
+                run.Decision.GraphicsStartup || !run.Decision.S3PreparedProbe || authority == null || !authority.Owns(run) || !authority.IsCurrent())
                 throw new InvalidOperationException("The exact guarded prepare-only cohort and preimage are required.");
             return PrepareOwned(run, new S3RejectingPlacementScalars(), S3RejectingPlacementScalars.NeverRead, authority.IsCurrent, true);
         }

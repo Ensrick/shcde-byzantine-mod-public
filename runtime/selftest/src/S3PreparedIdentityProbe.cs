@@ -37,7 +37,7 @@ namespace ByzantineSelfTest
         internal static S3PreparedIdentityAuthority Open(SelfTestRun run)
         {
             if (run == null || run.EngineLock == null || !Monitor.IsEntered(run.EngineLock) ||
-                run.Decision.Mode != GuardMode.Active || !run.Decision.S3PrepareOnly ||
+                run.Decision.Mode != GuardMode.Active || !run.Decision.S3PreparedProbe ||
                 run.Decision.Scenario != "S0" || run.Decision.GraphicsStartup)
                 throw new InvalidOperationException("Exact batch S0 prepare-only boundary required.");
             string input = Path.Combine(run.Decision.RunDir, "s3-prepare-cohort.txt");
@@ -69,7 +69,7 @@ namespace ByzantineSelfTest
 
         internal bool IsCurrent()
         {
-            if (!Monitor.IsEntered(run.EngineLock) || !run.Decision.S3PrepareOnly ||
+            if (!Monitor.IsEntered(run.EngineLock) || !run.Decision.S3PreparedProbe ||
                 Evidence.Sha256File(nativePath) != NativeSha || Evidence.Sha256File(harnessPath) != run.Ev.Sha256) return false;
             IntPtr current = IntPtr.Zero;
             CrusaderLibrary.OnLibraryLoadedDelegate capture = c => current = c.ModuleHandle;
@@ -178,8 +178,14 @@ namespace ByzantineSelfTest
                         "capture_armed", false, "scalar_reads", 0, "Original_calls", 0, "Enable_attempts", 0,
                         "roots_retained_until_process_exit", true);
                     run.Ev.Pass(CheckName, "Actual Mono prepared factory-delegate identity and executable mappings; target unchanged. No reverse-pointer, native forwarding or relocation-semantics claim.");
-                    try { S3PlacementStorageProbe.Record(run, authority, owner); }
+                    bool described = false;
+                    try { S3PlacementStorageProbe.Record(run, authority, owner); described = true; }
                     catch (Exception storageError) { run.Ev.Fail(S3PlacementStorageProbe.CheckName, storageError.GetType().Name + ": " + storageError.Message); }
+                    if (run.Decision.S3StorageSnapshot && !described)
+                        run.Ev.Fail(S3StorageScalarProbe.CheckName, "Descriptor phase did not complete; snapshot not attempted.");
+                    if (S3StorageSnapshotOperation.AfterDescriptors(run.Decision.S3StorageSnapshot, described))
+                        try { S3StorageScalarProbe.Record(run, authority, owner); }
+                        catch (Exception snapshotError) { run.Ev.Fail(S3StorageScalarProbe.CheckName, snapshotError.GetType().Name + ": " + snapshotError.Message); }
                 }
                 catch (Exception ex) { run.Ev.Fail(CheckName, ex.GetType().Name + ": " + ex.Message); }
             }
