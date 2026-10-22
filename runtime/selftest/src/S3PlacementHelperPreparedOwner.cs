@@ -25,6 +25,7 @@ namespace ByzantineSelfTest
         private readonly bool identityOnly;
         private readonly S3RejectingPlacementScalars rejectingSource;
         private int identityCallbackAttempted;
+        private bool identityPointerProbeAttempted; // One bounded diagnostic attempt, including failure.
         internal bool IdentityOnly => identityOnly;
         internal bool IdentityNoCallsOrReads => identityOnly && rejectingSource != null && rejectingSource.Attempts == 0 &&
             System.Threading.Volatile.Read(ref identityCallbackAttempted) == 0 && Forwarder.Calls == 0 &&
@@ -209,17 +210,46 @@ namespace ByzantineSelfTest
 
         internal void QualifyIdentityOnlyPointerRoundtrip()
         {
-            if (!identityOnly || preparedOriginal == null || nativeHook == null || OriginalPointerRoundtripQualified)
+            if (!identityOnly || preparedOriginal == null || nativeHook == null || OriginalPointerRoundtripQualified || identityPointerProbeAttempted)
                 throw new InvalidOperationException("A fresh prepare-only owner is required for pointer qualification.");
             RequirePreparedPublication(nativeHook, nativeHook.TargetAddress);
+            identityPointerProbeAttempted = true;
             IntPtr first = System.Runtime.InteropServices.Marshal.GetFunctionPointerForDelegate(preparedOriginal);
             var roundtrip = System.Runtime.InteropServices.Marshal.GetDelegateForFunctionPointer<S3PlacementCellNative>(PreparedOriginalEntry);
             IntPtr second = System.Runtime.InteropServices.Marshal.GetFunctionPointerForDelegate(roundtrip);
+            // Observation only. These may be Mono reverse-P/Invoke wrapper entries rather than
+            // the native function entry; preserve the current refusal until that contract is qualified.
+            run.Ev.Json("type", "s3-original-pointer-roundtrip", "attempt", 1,
+                "native_original_entry", PointerHex(PreparedOriginalEntry), "trampoline", PointerHex(PreparedTrampoline),
+                "callback_entry", PointerHex(PreparedCallbackEntry), "cached_delegate_marshal_entry", PointerHex(first),
+                "fresh_delegate_marshal_entry", PointerHex(second), "cached_matches_native", first == PreparedOriginalEntry,
+                "fresh_matches_native", second == PreparedOriginalEntry, "marshal_entries_equal", first == second,
+                "delegate_reference_equal", ReferenceEquals(preparedOriginal, roundtrip),
+                "cached_delegate_identity", DescribeDelegate(preparedOriginal), "fresh_delegate_identity", DescribeDelegate(roundtrip),
+                "no_calls_or_reads", IdentityNoCallsOrReads, "gate_unchanged", true);
             if (first != PreparedOriginalEntry || second != PreparedOriginalEntry || !IdentityNoCallsOrReads)
                 throw new InvalidOperationException("Actual Mono typed Original pointer roundtrip differs.");
             RequirePreparedPublication(nativeHook, nativeHook.TargetAddress);
             OriginalPointerRoundtripQualified = true;
             GC.KeepAlive(roundtrip); // No invocation of either delegate.
+        }
+
+        private static string PointerHex(IntPtr pointer) => unchecked((ulong)pointer.ToInt64()).ToString("x");
+
+        private static string DescribeDelegate(Delegate value)
+        {
+            // Public metadata only: never obtain a MethodHandle function pointer, invoke the
+            // delegate/target, read private Mono fields, or inspect code at an unqualified address.
+            try
+            {
+                var method = value.Method;
+                string identity = value.GetType().AssemblyQualifiedName + "|method=" + method.Name +
+                    "|declaring=" + method.DeclaringType?.FullName + "|module=" + method.Module.Name +
+                    "|mvid=" + method.Module.ModuleVersionId + "|static=" + method.IsStatic +
+                    "|target=" + (value.Target == null ? "null" : value.Target.GetType().FullName);
+                return identity.Length <= 1024 ? identity : identity.Substring(0, 1024);
+            }
+            catch (Exception ex) { return "public_metadata_unavailable:" + ex.GetType().Name; }
         }
 
         internal void RequireIdentityStillPrepared()

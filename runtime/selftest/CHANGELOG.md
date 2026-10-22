@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.5 (2026-10-22)
+
+- Preserve the failed prepare-only pointer assertion and add one bounded record
+  before it: expected native/trampoline, cached/fresh Marshal entry pointers,
+  reference equality and public delegate/method/target-type identities.
+- Permit only one pointer diagnostic attempt per owner, including failure; cap
+  each metadata description at 1024 characters. Do not invoke or scan either
+  delegate or any unknown pointer and do not alter prepared lifetime.
+
+The actual 0.1.4 Mono run reached prepared state but failed pointer equality;
+its exception-only evidence cannot establish which address differs or whether
+Mono created a wrapper. The gate stays fail-closed. Native identity, mapping,
+relocation/coexistence and live forwarding remain unqualified.
+
+
 ## 0.1.4 (2026-10-22)
 
 - Add an explicit default-off, batch-S0 prepare-only identity probe. It finishes
