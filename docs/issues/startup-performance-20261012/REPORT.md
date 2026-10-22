@@ -1281,3 +1281,64 @@ closed in receipt2029856c. The [target-cell evidence and bounded native proof](.
 retain exact hashes and the qualified-public-getter limit. Employment, Medium,
 economic/Garrison acceptance and PERF-01 remain OPEN or untested; no new
 performance result, fix or unchanged runtime rerun is claimed.
+## October22 UTC paired hash-text scan: keep Framework 0.3.4 installed
+
+State: **private offline semantics qualified; no 0.3.5 promotion**. A proposed
+indexed lowercase-hex scan replaces only the LINQ Any check inside
+ImportedResource. The64-character rule, field/error precedence and message,
+parser, actual metadata/payload hashes, source distinctions and atomic
+publication are preserved. Canonical framework source/version and the installed
+Framework0.3.4/Game528c/Core840e cohort were not changed.
+
+One bounded ten-job desktop .NET Framework net481 sequence compared committed
+1372a5aa baseline source with the exact private overlay. Both variants used the
+same nine new constructor/reader cases inside33maintained reader assertions,
+plus23established boundary cases. Both passed all56checks and the complete
+86,392-resource field/category digests, category/editor/world fields, selected
+payload lookups, image hash and missing-resource exception checks. Actual Csc
+captures contain12sources/19references each, with stable before/after bytes.
+No full SDK import/runtime byte closure is claimed.
+
+Four separate sample processes used fixed ABBA order. Each performed one warmup
+and two measured fresh-library Opens, giving four observations per variant.
+Catalog references ended before the next sample's untimed GC. The timed Open
+excluded digest walks and report serialization. The results are desktop CLR
+counters, with process/AppDomain background work, fixed counter overhead,
+forced-GC, warmed-cache/JIT and finite-order limitations.
+
+| Per-Open observed range | Baseline | Private indexed scan |
+| --- | ---: | ---: |
+| Elapsed ms | 1,398.6587-1,539.6019 | 1,381.1324-1,510.8926 |
+| Process CPU ms | 1,421.875-1,515.625 | 1,375.000-1,500.000 |
+| AppDomain managed allocated-byte counter | 499,542,528-499,598,176 | 496,715,112-496,740,160 |
+
+All four candidate allocation-counter values are below all four baseline
+values, separated by at least2,802,368bytes (2.6725MiB). This is a narrow offline
+counter observation, not an exact per-enumerator allocation, retained/native
+memory or game-RAM attribution. Elapsed/CPU ranges overlap and median
+differences are within baseline spread/counter resolution. The predeclared
+speed criterion therefore yields **NO_SUPPORTED_CPU_BENEFIT**. Neither these
+medians nor allocation bands establish Mono or startup savings.
+
+The reviewed decision is **KEEP034INSTALLED**. Do not promote the proposed0.3.5
+for startup on this evidence. The prior actual0.3.4 Mono4.466s catalog Open and
+28.852-29.117s menu interval remain separate measurements; the private desktop
+experiment does not replace them or alter their raw QA/native failures.
+
+All ten jobs exited0 with active counts0 and typed handle closes1. The sequence
+closed in35.187346s (29.877399s summed jobs), with296,484,864-byte peak process
+commit,310,439,936-byte peak Job commit and16,318,464-byte conservative owned
+allocation, below the existing caps. All30recorded PIDs were absent and the
+owned command-domain check was empty; input/emitted pins and persistent
+environment values/types held. No installation, native/Mono/game launch or new
+runtime measurement followed. The SDK window was returned to the owner.
+
+Exact local evidence is under `_work/startup-resume-20261020-1/`
+`resume-20261021-2017-1/content-open-profile-source-plan-1/`
+`framework035-paired-offline-plan-1/`: `CLOSED_READBACK.json` (1bf178d8),
+`ROOT_REVIEWED_INTERPRETATION.json` (dea1c7a1), `ADAPTER_FREEZE.json` (90707bec)
+and per-side Csc/emission/fixture/catalog/sample receipts. The e129draft closure
+assumption is preserved separately; before execution the reviewed correction
+used GetExitCodeProcess rather than treating every opened process object as
+live. No active process was killed or retried. PERF-01, native/QA defects and
+author acceptance remain OPEN; no author-ready handoff is made.
