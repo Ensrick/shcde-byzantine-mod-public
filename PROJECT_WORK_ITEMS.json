@@ -1070,13 +1070,13 @@
       "remaining": "Author test corrected SDK 1.0.0.3: verify actual editor click-to-cursor-to-placement and ordinary Barracks coexistence, then Skirmish placement and all remaining native requirements: resource rejection/payment, elevation/flatten synchronization, placement art, eight recruits/equipment/hover/tick/rally GUI, crash/save/load. Offline lifecycle and ABI checks do not establish in-game acceptance.",
       "items": [
         {
-          "id": "S-GARRISON-01",
-          "title": "Placement/resources/elevation/flatten",
-          "status": "open",
-          "required": true,
-          "evidence": "Author 2026-10-11 \"Doesn't work\" on SDK 1.0.0.2 c0c1fa7b. Captured log f474f7c3 proves startup shell OnDestroy called Uninstall and cleared readiness before three failed clicks; destruction caller remains unknown. SDK 1.0.0.3 ed3b4af6 INSTALLED 2026-10-12 from source5f2c749829 moves original cleanup to an independent persistent owner. Actual CLR baseline RED/candidate GREEN43, independently rerun source/IL/lifecycle and consumer audit PASS; 265 other methods/API/native bodies and original cleanup operations preserved, no added hooks. Fresh install checks current SE2.14.1, consumer82/2, actual shipping candidate native ABI1/0 and post-install whole native ABI28/8 PASS. Closed-game one-SDK install preserved4610 other plugin/config files, verified exact backup/rollback dry run and released lock. Runtime INSTALL.json/PROMOTION_REVIEW.md/INSTALLED_ABI.json retain receipts. Fixtures stub Unity host/detour construction/native initialization/disposal; original static cleanup gaps remain process-lifetime. No live Unity/Mono/placement/native detachment/save/load acceptance claim. Author test editor button/cursor/placement and ordinary buildings next, then Skirmish/resources/elevation/flatten; all native acceptance remains OPEN. Historical failed diagnostics/proposal receipts unchanged; no game launch/input; icon work STOPPED.",
-          "acceptance": "Accept editor click-to-cursor-to-placement and ordinary building coexistence, actual Skirmish cost rejection/payment, high-ground position, previews and synchronized flatten states."
-        },
+        "id": "S-GARRISON-01",
+        "title": "Placement/resources/elevation/flatten",
+        "status": "open",
+        "required": true,
+        "evidence": "Historical author failure, SDKed3 persistent-owner installation and rollback/lifecycle receipts remain retained. 2026-10-22 UTC actual silent S4 on unchanged installed Garrison6e/SDKed3/SE5cb/Framework034 passes all4 handler/cursor/native placement/coexistence/cleanup checks: ordinary main1+grounds2/3/4 and distinct custom main5+grounds6/7/8 are live, owned and stable; ordinary registry1 and original identities retained after custom placement. Source58907f7c/harnessa75bfa68 has current908checks/53S4 PASS. Root closure8e9b22ee and independentdbe9ecea are linked in the [S4 editor report](docs/issues/startup-performance-20261012/REPORT.md#october22-utc-actual-imperial-garrison-editor-route). Raw12PASS/1FAILAnimals/0SKIP, knownBR/missing-info/native-AV limits and earlier raw failures remain. Internal exact-handler invocation does not establish actual Noesis hit targets, GUI clicks or appearance; no installed production change in this continuation. Icon work remains STOPPED.",
+        "acceptance": "Author accept actual editor click-to-cursor-to-placement, appearance/hover and ordinary-building coexistence; then actual Skirmish cost rejection/payment, high-ground position, previews and synchronized flatten. Recruitment/rally/save/audio and other Garrison items retain their separate unverified scope; keep OPEN."
+      },
         {
           "id": "S-GARRISON-02",
           "title": "Eight recruit slots and exact purchase",
