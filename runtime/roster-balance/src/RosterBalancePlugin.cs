@@ -11,10 +11,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Threading;
 
 namespace ByzantineStats
 {
-    [BepInPlugin("ByzantineRosterBalance", "Byzantine roster balance", "0.1.6")]
+    [BepInPlugin("ByzantineRosterBalance", "Byzantine roster balance", "0.1.7")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantinePreview")]
     [BepInDependency("ByzantineUnits")]
@@ -30,6 +31,26 @@ namespace ByzantineStats
         private static ExactUnitStatsRuntime combat;
         private static ExactAttackerProjectileRuntime arrows;
         private static bool started;
+        // Published only after the complete owner startup succeeds, independent of its Unity shell.
+        private static ExactUnitStatsRuntime vanguardIntent;
+
+        /// <summary>Configured exact Vanguard pace, not transient native update fields.
+        /// False/(-1,-1) means unknown: keep native mapped art. No stats or native state is written.</summary>
+        public static bool TryGetVanguardMovementIntent(int slot, int expectedGlobal,
+            out int desiredDelay, out int crossbowDelay)
+        {
+            desiredDelay = crossbowDelay = -1;
+            try
+            {
+                ExactUnitStatsRuntime owner = Volatile.Read(ref vanguardIntent);
+                if (owner == null || balanceEnabled?.Value != true || health?.Value != true || movement?.Value != true ||
+                    !owner.TryReadVanguardMovementIntent(slot, expectedGlobal, out int desired, out int reference) ||
+                    !ReferenceEquals(Volatile.Read(ref vanguardIntent), owner) ||
+                    balanceEnabled?.Value != true || health?.Value != true || movement?.Value != true) return false;
+                desiredDelay = desired; crossbowDelay = reference; return true;
+            }
+            catch { return false; }
+        }
 
         private void Awake()
         {
@@ -74,11 +95,12 @@ namespace ByzantineStats
                 RequireNoOldCombat("ByzantineHopliteBalance", "combat");
                 RequireNoOldCombat("ByzantineVanguardBalance", "runtime");
                 identity = new RosterIdentity(PluginType("ByzantinePreview"), PluginType("ByzantineUnits"));
+                ExactUnitStatsRuntime preparedVanguardIntent = null;
                 if (health.Value)
                 {
                     // Retain the original save keys, so existing wounded troops can migrate.
                     AddStats("ByzantineHopliteBalance.ExactStats", k => k == "byzantine:hoplite", false);
-                    AddStats("ByzantineVanguardBalance.ExactStats", k => k == "byzantine:vanguard", movement.Value);
+                    preparedVanguardIntent = AddStats("ByzantineVanguardBalance.ExactStats", k => k == "byzantine:vanguard", movement.Value);
                     AddStats("ByzantineRosterBalance.ExactStats", k => k != "byzantine:hoplite" && k != "byzantine:vanguard", movement.Value);
                 }
                 combat = new ExactUnitStatsRuntime(retainedLog, Resolve, () => identity.Ready,
@@ -101,6 +123,7 @@ namespace ByzantineStats
                 GameTimeManagerAPI.Instance.OnTick += Diagnostics;
                 retainedLog.LogInfo("Byzantine roster combat installed: approved HP and combined matrices for eight exact unit identities / ten kits. " +
                     "Sentinel/Rider use the approved lower-damage bow fallback. Recruitment, ammunition/depot, armour economy and final fire attack remain separate routes.");
+                Volatile.Write(ref vanguardIntent, preparedVanguardIntent);
             }
             catch (Exception ex)
             {
@@ -114,12 +137,13 @@ namespace ByzantineStats
                 retainedLog.LogError("Byzantine roster balance inactive; owned runtimes released; native carrier tables were not changed: " + ex);
             }
         }
-        private static void AddStats(string saveKey, Func<string, bool> accepts, bool speed)
+        private static ExactUnitStatsRuntime AddStats(string saveKey, Func<string, bool> accepts, bool speed)
         {
             string Select(int slot) { string key = Resolve(slot); return key != null && accepts(key) ? key : null; }
             var runtime = new ExactUnitStatsRuntime(retainedLog, Select, () => identity.Ready,
                 saveKey, true, speed, false, false);
             runtime.Install(); runtimes.Add(runtime);
+            return runtime;
         }
         private static string Resolve(int slot)
         {
@@ -143,6 +167,7 @@ namespace ByzantineStats
         }
         private static void DisposeRuntimes()
         {
+            Volatile.Write(ref vanguardIntent, null); // Refuse before any cleanup, including failed rollback.
             var failures = new List<Exception>();
             try { GameTimeManagerAPI.Instance.OnTick -= Diagnostics; }
             catch (Exception ex) { failures.Add(ex); }

@@ -1,4 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
+## 0.1.77 configured Vanguard gait intent (2026-10-22, source candidate)
+
+- Select Vanguard WALK/RUN from the active public Roster configured movement intent,
+  replacing the transient native delay read in both refresh and assignment paths.
+  The configured Crossbowman tier walks; explicitly faster configured intent runs.
+- Require exact live Vanguard identity and the guarded public typed contract.
+  Missing/inactive/not-yet-owned intent preserves the mapped native fallback.
+  Kit, phase, facing, alternate frames and missing-frame behavior are retained.
+- Preserve all stats, native writes, DDS direct upload, artwork, sound quarantine,
+  targets and S2 verdicts. The focused managed source fixture keeps original-method
+  baseline RED and candidate requirements separate from complete Unity/native proof.
+- Build, API/ABI, installed observations and author feel acceptance remain pending;
+  this version label alone does not qualify or install a correction.
 
 ## 0.1.76 direct DDS payload upload (2026-10-22, candidate)
 

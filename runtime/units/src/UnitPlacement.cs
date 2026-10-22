@@ -35,6 +35,7 @@ namespace ByzantineUnits
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
+        private readonly VanguardMovementIntentReader movementIntent;
         private Hook startHook, placeHook;
         private StartMapper startOriginal;
         private PlaceMapper placeOriginal;
@@ -53,6 +54,7 @@ namespace ByzantineUnits
         internal UnitPlacement(ManualLogSource log)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
+            movementIntent = new VanguardMovementIntentReader(message => this.log.LogInfo(message));
             engineLock = typeof(global::EngineInterface).GetField("threadLock", BindingFlags.Static | BindingFlags.NonPublic)
                 ?.GetValue(null) ?? throw new MissingFieldException("EngineInterface.threadLock");
         }
@@ -163,22 +165,28 @@ namespace ByzantineUnits
             }
         }
 
-        /// <summary>Read actual base movement delay for a live exact Vanguard.
-        /// Smaller native delays are faster. Exclude terrain/run bonuses held in
-        /// r_CurrentSpeed2; this is presentation, not a speed or state write.</summary>
-        internal unsafe bool TryReadVanguardMotion(int unitId, int global, out int delay, out int standardDelay)
+        /// <summary>Read configured pace intent from the active public stat owner.
+        /// Native transient speed fields do not select the drawn gait.</summary>
+        internal unsafe bool TryReadVanguardIntent(int unitId, int global, out int delay, out int standardDelay)
         {
-            delay = -1; standardDelay = -1;
-            if (unitId <= 0 || global <= 0) return false;
+            delay = standardDelay = -1;
+            if (unitId <= 0 || global <= 0 || !saveRegistered) return false;
             lock (engineLock)
             {
-                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                if (GameNetworkAPI.IsMultiplayerGame() ||
+                    !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
+                    unit->r_ControllableForPlayerId < 1 || unit->r_ControllableForPlayerId > 8 ||
                     !identities.TryGet(global, out UnitVariant variant) || variant.Key != "byzantine:vanguard" ||
                     (int)unit->r_UnitChimp != variant.Chimp) return false;
-                delay = unit->r_CurrentSpeed;
-                standardDelay = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_XBOWMAN);
-                return delay >= 0 && delay <= 32767 && standardDelay >= 0 && standardDelay <= 32767;
+                ushort owner = unit->r_ControllableForPlayerId;
+                if (!movementIntent.TryRead(unitId, global, out int desired, out int reference) ||
+                    !saveRegistered || GameNetworkAPI.IsMultiplayerGame() ||
+                    !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* again) || again != unit ||
+                    again->r_GlobalId != (uint)global || again->r_AliveState != AliveState.IsAlive ||
+                    again->r_ControllableForPlayerId != owner || (int)again->r_UnitChimp != variant.Chimp ||
+                    !identities.TryGet(global, out UnitVariant current) || !ReferenceEquals(current, variant)) return false;
+                delay = desired; standardDelay = reference; return true;
             }
         }
 
@@ -541,6 +549,7 @@ namespace ByzantineUnits
 
         public void Dispose()
         {
+            movementIntent.Dispose();
             Disarm();
             SentinelRangedAnimation.ResetSession();
             try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }

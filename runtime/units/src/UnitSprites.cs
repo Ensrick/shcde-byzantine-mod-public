@@ -520,7 +520,7 @@ namespace ByzantineUnits
             {
                 artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
                     route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
-                bool exactMotion = route.TryReadVanguardMotion(binding.UnitId, global, out int delay, out int standardDelay);
+                bool exactMotion = route.TryReadVanguardIntent(binding.UnitId, global, out int delay, out int standardDelay);
                 artSlot = VanguardGait.Select(binding.Image - 1, artSlot, owner, facing,
                     delay, standardDelay, exactMotion, art.HasFrameAt);
             }
@@ -654,7 +654,7 @@ namespace ByzantineUnits
                 bool vanguardMotionRead = false;
                 if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
                 {
-                    vanguardMotionRead = route.TryReadVanguardMotion(binding.UnitId, global,
+                    vanguardMotionRead = route.TryReadVanguardIntent(binding.UnitId, global,
                         out vanguardDelay, out vanguardStandardDelay);
                     artSlot = VanguardGait.Select(slot, artSlot, aiState, facing,
                         vanguardDelay, vanguardStandardDelay, vanguardMotionRead, art.HasFrameAt);

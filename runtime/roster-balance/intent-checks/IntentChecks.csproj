@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>$(TestWork)/obj/</BaseIntermediateOutputPath><MSBuildProjectExtensionsPath>$(TestWork)/obj/</MSBuildProjectExtensionsPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType><AllowUnsafeBlocks>true</AllowUnsafeBlocks><LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo><GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute><EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><OutputPath>$(TestWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath><AssemblyName>VanguardMovementIntentChecks</AssemblyName>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries><EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)/runtime/roster-balance/src/RosterBalancePlugin.cs" />
+    <Compile Include="$(SourceRoot)/runtime/shared/ExactUnitStatsRuntime.cs" />
+    <Compile Include="$(SourceRoot)/runtime/units/src/VanguardMovementIntentReader.cs" />
+    <Compile Include="$(SourceRoot)/runtime/units/src/VanguardGait.cs" />
+    <Compile Include="$(Repo)/runtime/units/src/VanguardRouteLogState.cs" />
+    <Compile Include="$(Repo)/runtime/roster-balance/src/RosterIdentity.cs" />
+    <Compile Include="$(Repo)/runtime/shared/ProjectileDamageRatio.cs" />
+    <Compile Include="BaselineMethods.cs" /><Compile Include="EngineFixture.cs" /><Compile Include="FixtureBoundary.cs" /><Compile Include="Program.cs" />
+  </ItemGroup>
+  <Target Name="Inputs" BeforeTargets="BeforeBuild"><Error Condition="'$(Repo)'=='' or '$(SourceRoot)'=='' or '$(TestWork)'==''" Text="Explicit pinned Repo/SourceRoot/fresh TestWork required." /></Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

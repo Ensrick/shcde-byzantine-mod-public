@@ -1,0 +1,38 @@
+--- canonical/EngineFixture.cs
++++ private/EngineFixture.cs
+@@ -54,7 +54,7 @@
+     {
+         public uint r_GlobalId, r_MaxHealth, r_CurrentHealth, r_HealthBarBlocks, r_AliveTicks1;
+         public ushort r_CurrentHealthPercentage, r_AIState, r_AttackingUnitId,
+-            r_CurrentSpeed, r_CurrentSpeed2, r_SpeedBonus;
++            r_CurrentSpeed, r_CurrentSpeed2, r_SpeedBonus, r_ControllableForPlayerId;
+         public uint r_CurrentPathPlanIndex, r_PathPlanLength, r_PathPlanStateBitFlags;
+         public AliveState r_AliveState;
+         public eChimps r_UnitChimp;
+@@ -119,14 +119,22 @@
+         public Span<GameUnit> GetUnitsAsSpan() => new Span<GameUnit>(memory, 16);
+         public bool IsValidId(int id) => id > 0 && id <= 16;
+         public bool TryGetUnitById(int id, out GameUnit* unit)
+-        { unit = IsValidId(id) ? memory + id - 1 : null; return unit != null; }
++        { int selected = id + FixturePointerOffset; unit = IsValidId(selected) ? memory + selected - 1 : null; return unit != null; }
+         public uint GetDefaultHealth(eChimps type) => type switch {
+             eChimps.CHIMP_TYPE_PIKEMAN => 50000U, eChimps.CHIMP_TYPE_SWORDSMAN => 25000U,
+             eChimps.CHIMP_TYPE_KNIGHT => 20000U, eChimps.CHIMP_TYPE_MACEMAN => 15000U, eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER => 15000U,
+             eChimps.CHIMP_TYPE_BEDOUIN_HEALER => 14000U, eChimps.CHIMP_TYPE_ARAB_GRENADIER => 7000U, _ => 10000U };
+-        public int GetDefaultSpeed(eChimps type) => type switch {
+-            eChimps.CHIMP_TYPE_SWORDSMAN => 4, eChimps.CHIMP_TYPE_PIKEMAN => 2,
+-            eChimps.CHIMP_TYPE_ARAB_GRENADIER => 2, _ => 1 };
++        // PRIVATE CONTROLLED SDK BOUNDARY ONLY: configure real query inputs/reentrant changes.
++        public readonly Dictionary<eChimps, int> FixtureDefaultSpeeds = new();
++        public Action<eChimps> FixtureBeforeDefaultSpeed;
++        public int FixturePointerOffset;
++        public int GetDefaultSpeed(eChimps type)
++        {
++            FixtureBeforeDefaultSpeed?.Invoke(type);
++            return FixtureDefaultSpeeds.TryGetValue(type, out int value) ? value : type switch {
++                eChimps.CHIMP_TYPE_SWORDSMAN => 4, eChimps.CHIMP_TYPE_PIKEMAN => 2,
++                eChimps.CHIMP_TYPE_ARAB_GRENADIER => 2, _ => 1 };
++        }
+         public readonly Dictionary<(eChimps Attacker, eChimps Defender), int> MeleeRows = new();
+         public int GetMeleeDamageFromTo(eChimps attacker, eChimps defender) =>
+             MeleeRows.TryGetValue((attacker, defender), out int value) ? value :

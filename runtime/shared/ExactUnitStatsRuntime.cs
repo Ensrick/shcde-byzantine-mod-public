@@ -92,6 +92,10 @@ namespace ByzantineStats
                 defenceRow: eChimps.CHIMP_TYPE_PIKEMAN, defencePercent: 38),
         }.ToDictionary(p => p.Key, StringComparer.Ordinal);
 
+        // One calculation for the movement writer and its read-only presentation contract.
+        internal int MovementDelay(int liveCarrierDelay) =>
+            Math.Max(0, Math.Min(6, liveCarrierDelay + Speed - NativeSpeed));
+
         internal static bool TryGet(string key, out StatProfile profile)
         {
             profile = null;
@@ -235,6 +239,45 @@ namespace ByzantineStats
             return false;
         }
 
+        // Does not create a record, apply stats, initialize a native route or expose a pointer.
+        internal bool TryReadVanguardMovementIntent(int slot, int expectedGlobal,
+            out int desiredDelay, out int crossbowDelay)
+        {
+            desiredDelay = crossbowDelay = -1;
+            if (slot <= 0 || expectedGlobal <= 0 || !hp || !speed) return false;
+            try
+            {
+                lock (engineLock)
+                {
+                    if (!Enabled || !GameUnitManagerAPI.Instance.TryGetUnitById(slot, out GameUnit* unit) ||
+                        unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
+                        unit->r_ControllableForPlayerId < 1 || unit->r_ControllableForPlayerId > 8 ||
+                        !TryProfile(slot, unit, out StatProfile profile) || profile.Key != "byzantine:vanguard" ||
+                        profile.Carrier != eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER ||
+                        !records.TryGetValue((uint)expectedGlobal, out Record record) ||
+                        record.Key != profile.Key || record.MaxAfter != unit->r_MaxHealth || record.ProfileHp != profile.Hp)
+                        return false;
+                    ushort owner = unit->r_ControllableForPlayerId;
+                    int carrierDelay = GameUnitManagerAPI.Instance.GetDefaultSpeed(profile.Carrier);
+                    int reference = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_XBOWMAN);
+                    if (carrierDelay < 0 || carrierDelay > 6 || reference < 0 || reference > 6) return false;
+                    int desired = profile.MovementDelay(carrierDelay);
+                    // Defaults/identity providers are external calls. Reacquire after them.
+                    if (!Enabled || !GameUnitManagerAPI.Instance.TryGetUnitById(slot, out GameUnit* again) ||
+                        again != unit || again->r_GlobalId != (uint)expectedGlobal ||
+                        again->r_ControllableForPlayerId != owner || again->r_AliveState != AliveState.IsAlive ||
+                        again->r_UnitChimp != profile.Carrier || again->r_MaxHealth != record.MaxAfter ||
+                        !TryProfile(slot, again, out StatProfile current) || !ReferenceEquals(current, profile) ||
+                        !Enabled || again->r_GlobalId != (uint)expectedGlobal ||
+                        again->r_AliveState != AliveState.IsAlive || again->r_ControllableForPlayerId != owner ||
+                        again->r_UnitChimp != profile.Carrier || again->r_MaxHealth != record.MaxAfter ||
+                        !records.TryGetValue((uint)expectedGlobal, out Record held) || !ReferenceEquals(held, record)) return false;
+                    desiredDelay = desired; crossbowDelay = reference; return true;
+                }
+            }
+            catch { return false; }
+        }
+
         private void OnTick(int tick)
         {
             if (!Enabled || (!hp && !speed)) return;
@@ -318,7 +361,7 @@ namespace ByzantineStats
         private void ApplySpeed(ref GameUnit unit, StatProfile profile, Record record)
         {
             int liveBase = GameUnitManagerAPI.Instance.GetDefaultSpeed(profile.Carrier);
-            int target = Math.Max(0, Math.Min(6, liveBase + profile.Speed - profile.NativeSpeed));
+            int target = profile.MovementDelay(liveBase);
             if (target == liveBase) return;
             if (!IsMoving(ref unit))
             {
