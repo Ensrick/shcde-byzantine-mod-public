@@ -1,4 +1,16 @@
 # Byzantine Team Heraldry
+## 0.1.8 clock/frame interval diagnostics (2026-10-22, source candidate)
+
+- Add the shared art-operation raw clock and thread endpoints while retaining the verified-page transaction, ordinary hashing and library lifetime. Retain assembly identity0.1.2.0; product/file versions become0.1.8/0.1.8.0.
+- Private linked-source qualification: ArtEvidence98 PASS;908 unchanged Guard
+  checks carried from the preserved full-run fixture failure; targeted driver44
+  PASS after its shared-reader correction. Overlapping earlier checks are not
+  added. Two Guard assembly-resolver warnings remain.
+- Maintained tests now embed both consumer sources; that portability adaptation
+  needs a later focused build/run. Original-project builds, static ABI, guarded
+  installation and installed S1 measurement remain pending. Diagnostic overhead,
+  actual Unity callback ordering and a cause of slow frames are not established.
+
 
 ## 0.1.7 direct DDS payload upload (2026-10-22, candidate)
 

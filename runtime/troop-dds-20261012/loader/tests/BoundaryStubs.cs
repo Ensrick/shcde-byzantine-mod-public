@@ -52,6 +52,13 @@ namespace UnityEngine
         public FilterMode filterMode;
         public TextureWrapMode wrapMode;
         public Texture2D(int w,int h,TextureFormat f,bool m) { width=w;height=h;format=f;mipmapCount=m?2:1; }
+        // Declared managed raw-upload boundary only; no Unity, codec or GPU.
+        public static int RawCalls;
+        public static byte[] LastRawInput; public static bool LastLinear, LastMipmaps, LastApplyMipmaps, LastUnreadable;
+        public Texture2D(int w,int h,TextureFormat f,bool m,bool linear):this(w,h,f,m) { isReadable=true;LastLinear=linear;LastMipmaps=m; }
+        public void LoadRawTextureData(IntPtr pointer,int size)
+        { RawCalls++;LastRawInput=new byte[size];System.Runtime.InteropServices.Marshal.Copy(pointer,LastRawInput,0,size); }
+        public void Apply(bool updateMipmaps,bool makeNoLongerReadable) { LastApplyMipmaps=updateMipmaps;LastUnreadable=makeNoLongerReadable;if(makeNoLongerReadable)isReadable=false; }
         public bool LoadImage(byte[] bytes,bool unreadable) { throw new InvalidOperationException("PNG decode forbidden in DDS fixture"); }
     }
     public sealed class Material : Object
@@ -140,6 +147,7 @@ namespace ByzantineTeamHeraldry
     }
 }
 
+#if !ART_EVIDENCE_CHECKS
 // DECLARED DIAGNOSTIC BOUNDARY: this adapter tests DDS transport and artwork
 // ownership. Real ArtEvidence/ArtTimeCapability logging, identity, clocks and
 // readiness have separate controls; this fixture supplies only DdsTexture's
@@ -175,3 +183,5 @@ namespace ByzantineTroopDds
         public static void Dispose(ArtOperation operation) { }
     }
 }
+
+#endif

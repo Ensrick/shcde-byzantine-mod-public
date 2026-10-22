@@ -13,6 +13,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading;
 using UnityEngine;
 
 namespace ByzantineSelfTest
@@ -25,6 +26,13 @@ namespace ByzantineSelfTest
         public double StopwatchMs;   // Stopwatch between the two Updates
         public double ScriptMs;      // previous frame: this Update -> this LateUpdate
         public int Window;           // placement window in progress during the previous frame
+        // Frame remains this driver's current Update count, not Unity frameCount.
+        // The measured interval belongs to the preceding driver callback.
+        public int IntervalFrame;
+        public string ClockDomain;
+        public long ClockFrequency, IntervalStartTimestamp, IntervalEndTimestamp, PreviousLateUpdateTimestamp;
+        public int IntervalStartThreadId, IntervalEndThreadId, PreviousLateUpdateThreadId;
+        public bool IntervalClockValid, PreviousLateUpdateAvailable;
     }
 
     internal sealed class SimGap
@@ -51,6 +59,9 @@ namespace ByzantineSelfTest
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
 
         private static long _lastUpdate, _thisUpdate;
+        private static int _lastUpdateThreadId;
+        private static long _lastLateUpdateTimestamp;
+        private static int _lastLateUpdateThreadId, _lastLateUpdateFrame;
         private static double _lastScriptMs;
         private static int _lastWindow = -1;
         private static int _frame;
@@ -72,15 +83,30 @@ namespace ByzantineSelfTest
 
         private void Update()
         {
-            long now = Clock.ElapsedTicks;
+            // Absolute Stopwatch time, sampled once at the original boundary;
+            // the existing elapsed difference/frequency calculation is unchanged.
+            long now = Stopwatch.GetTimestamp();
+            int threadId = Thread.CurrentThread.ManagedThreadId;
+            long previousUpdate = _lastUpdate;
+            int previousThreadId = _lastUpdateThreadId;
             _frame++;
             double sw = _lastUpdate == 0 ? 0 : (now - _lastUpdate) * 1000.0 / Stopwatch.Frequency;
             double dt = Time.unscaledDeltaTime * 1000.0;
             _lastUpdate = now;
+            _lastUpdateThreadId = threadId;
             _thisUpdate = now;
             if (_frame > 1 && (dt > LongFrameMs || sw > LongFrameMs))
             {
-                var r = new FrameRecord { Frame = _frame, Utc = Evidence.Utc(), DeltaMs = dt, StopwatchMs = sw, ScriptMs = _lastScriptMs, Window = _lastWindow };
+                var r = new FrameRecord {
+                    Frame = _frame, Utc = Evidence.Utc(), DeltaMs = dt, StopwatchMs = sw, ScriptMs = _lastScriptMs, Window = _lastWindow,
+                    IntervalFrame = _frame - 1, ClockDomain = "stopwatch-gettimestamp", ClockFrequency = Stopwatch.Frequency,
+                    IntervalStartTimestamp = previousUpdate, IntervalEndTimestamp = now,
+                    IntervalStartThreadId = previousThreadId, IntervalEndThreadId = threadId,
+                    IntervalClockValid = previousUpdate > 0 && now >= previousUpdate && Stopwatch.Frequency > 0,
+                    PreviousLateUpdateTimestamp = _lastLateUpdateTimestamp, PreviousLateUpdateThreadId = _lastLateUpdateThreadId,
+                    PreviousLateUpdateAvailable = _lastLateUpdateFrame == _frame - 1 &&
+                        _lastLateUpdateTimestamp >= previousUpdate && _lastLateUpdateTimestamp <= now
+                };
                 lock (Sync)
                 {
                     if (Frames.Count < MaxFrames) Frames.Add(r);
@@ -95,7 +121,11 @@ namespace ByzantineSelfTest
 
         private void LateUpdate()
         {
-            _lastScriptMs = (Clock.ElapsedTicks - _thisUpdate) * 1000.0 / Stopwatch.Frequency;
+            long now = Stopwatch.GetTimestamp();
+            _lastScriptMs = (now - _thisUpdate) * 1000.0 / Stopwatch.Frequency;
+            _lastLateUpdateTimestamp = now;
+            _lastLateUpdateThreadId = Thread.CurrentThread.ManagedThreadId;
+            _lastLateUpdateFrame = _frame;
             _lastWindow = LogCapture.Window;
             LateTick?.Invoke();
         }

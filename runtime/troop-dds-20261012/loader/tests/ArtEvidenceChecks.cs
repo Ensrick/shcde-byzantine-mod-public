@@ -15,13 +15,13 @@ using BepInEx.Logging;
 internal sealed class CheckPlugin:BaseUnityPlugin {}
 internal sealed class CheckClock:IArtClock
 {
-    public long Now;public long Rate=1000000;public bool Throw;
+    public long Now;public long Rate=1000000;public bool Throw; public int TimestampReads;
     public DateTime Wall=new DateTime(2026,10,13,1,2,3,DateTimeKind.Utc);
-    public long Timestamp {get{if(Throw)throw new InvalidOperationException("clock fault");return Now;}}
+    public long Timestamp {get{TimestampReads++;if(Throw)throw new InvalidOperationException("clock fault");return Now;}}
     public long Frequency {get{return Rate;}}
     public DateTime Utc {get{return Wall;}}
 }
-internal static class ArtEvidenceChecks
+internal static partial class ArtEvidenceChecks
 {
     private static int checks;
     private static string root;
@@ -33,7 +33,7 @@ internal static class ArtEvidenceChecks
     {
         root=args[0];Directory.CreateDirectory(root);
         ArtTimeCapability.Ready();
-        ClockNesting();Faults();Volume();Escaping();DdsPhases();Bootstrap();StartStamp();OwnerContext();SummaryGate();TimeConsumer();
+        ClockNesting();TemporalEndpoints();Faults();Volume();Escaping();DdsPhases();Bootstrap();StartStamp();OwnerContext();SummaryGate();TimeConsumer();
         Console.WriteLine("ART EVIDENCE CHECKS PASS: "+checks+"; actual sources; named managed BepInEx/SE/Unity doubles; native wiring pending");
     }
     private static void ClockNesting()
@@ -124,11 +124,12 @@ internal static class ArtEvidenceChecks
         var bytes=Dds();string path=Path.Combine(root,"page.dds");File.WriteAllBytes(path,bytes);
         UnityEngine.Texture2D texture=DdsTexture.Load(path,Hash(bytes),4,4,"page");
         Check(lines.Count==5&&new[]{"stage=read ","stage=hash ","stage=upload_call ","stage=upload ","stage=texture-load "}.All(stage=>lines.Any(line=>line.Contains(stage))),"actual DDS helper separate read/hash/CPU upload phases");
-        Check(ReferenceEquals(SHCDESE.Extensions.TextureExtensions.LastInput,bytes)==false&&SHCDESE.Extensions.TextureExtensions.LastInput.SequenceEqual(bytes),"original upload byte content preserved");
+        Check(ReferenceEquals(UnityEngine.Texture2D.LastRawInput,bytes)==false&&UnityEngine.Texture2D.LastRawInput.SequenceEqual(bytes.Skip(148)),"original upload byte content preserved");
         Check(!texture.isReadable&&texture.mipmapCount==1&&DdsTexture.PayloadBytes(texture)==16,"original texture format/lifecycle contract unchanged");
+        Check(texture.width==4&&texture.height==4&&texture.format==UnityEngine.TextureFormat.BC7&&!UnityEngine.Texture2D.LastLinear&&!UnityEngine.Texture2D.LastMipmaps&&!UnityEngine.Texture2D.LastApplyMipmaps&&UnityEngine.Texture2D.LastUnreadable&&texture.Kept&&texture.filterMode==UnityEngine.FilterMode.Point&&texture.wrapMode==UnityEngine.TextureWrapMode.Clamp,"current raw constructor payload Apply and retained lifecycle arguments match actual production");
         UnityEngine.Object.Destroy(texture);
-        int uploads=SHCDESE.Extensions.TextureExtensions.Calls;try{DdsTexture.Load(path,new string('0',64),4,4,"bad");throw new Exception("missing failure");}catch(InvalidDataException){}
-        Check(SHCDESE.Extensions.TextureExtensions.Calls==uploads&&lines.Last().Contains("result=failed"),"hash failure logs and performs no upload");
+        int uploads=UnityEngine.Texture2D.RawCalls;try{DdsTexture.Load(path,new string('0',64),4,4,"bad");throw new Exception("missing failure");}catch(InvalidDataException){}
+        Check(UnityEngine.Texture2D.RawCalls==uploads&&lines.Last().Contains("result=failed"),"hash failure logs and performs no upload");
         ArtEvidence.SetChecksSession(new ArtEvidenceSession("p","v",new string('a',64),false,true,(line,warn)=>{throw new IOException("sink");},clock,()=>"PerUnit"){Tick=()=>1,TickContextReady=true});
         texture=DdsTexture.Load(path,Hash(bytes),4,4,"sink-fault");
         Check(!texture.Destroyed&&ArtEvidence.GetStatistics().SinkFailures==5,"logging failure preserves uploaded texture");UnityEngine.Object.Destroy(texture);

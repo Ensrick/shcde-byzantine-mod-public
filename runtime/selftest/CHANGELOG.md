@@ -1,4 +1,16 @@
 # Selftest changelog
+## 0.1.9 clock/frame interval diagnostics (2026-10-22, source candidate)
+
+- Record the preceding driver Update interval and its raw Stopwatch endpoints/thread IDs, plus the available prior LateUpdate endpoint, in existing S1 and outside-window records. The driver counter is distinct from Unity frameCount; simulation-tick timing is unchanged.
+- Private linked-source qualification: ArtEvidence98 PASS;908 unchanged Guard
+  checks carried from the preserved full-run fixture failure; targeted driver44
+  PASS after its shared-reader correction. Overlapping earlier checks are not
+  added. Two Guard assembly-resolver warnings remain.
+- Maintained tests now embed both consumer sources; that portability adaptation
+  needs a later focused build/run. Original-project builds, static ABI, guarded
+  installation and installed S1 measurement remain pending. Diagnostic overhead,
+  actual Unity callback ordering and a cause of slow frames are not established.
+
 
 ## 0.1.8 (2026-10-22)
 

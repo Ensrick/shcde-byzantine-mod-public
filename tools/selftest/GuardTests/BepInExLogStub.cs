@@ -29,11 +29,7 @@ namespace BepInEx.Logging
 }
 
 namespace BepInEx { public static class Paths { public static string BepInExRootPath = ""; } }
-namespace ByzantineSelfTest
-{
-    // Actual LogCapture's sole driver dependency. Test frame values only; no Unity component.
-    internal static class SelfTestDriver { internal static int FrameNumber; }
-}
+// The private fixture links the real SelfTestDriver; only Unity component boundaries are doubled.
 
 
 namespace UnityEngine
@@ -82,4 +78,18 @@ namespace UnityEngine
             ThrowOnSubscribe = ThrowAfterSubscribe = ThrowOnRemove = false;
         }
     }
+}
+
+namespace UnityEngine
+{
+    // Test-only lifecycle and delta boundary. No Unity implementation or native call.
+    public enum HideFlags { HideAndDontSave = 61 }
+    public class MonoBehaviour { protected static void DontDestroyOnLoad(object value) { } }
+    public class GameObject
+    {
+        public HideFlags hideFlags;
+        public GameObject(string name) { }
+        public T AddComponent<T>() { return (T)System.Activator.CreateInstance(typeof(T),true); }
+    }
+    public static class Time { public static float unscaledDeltaTime; }
 }

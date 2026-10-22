@@ -568,6 +568,11 @@ namespace ByzantineSelfTest
                 if (ms > _stallMs) p.OverLimit++;
                 p.MaxFrameMs = Math.Max(p.MaxFrameMs, ms);
                 Ev.Bz("counter", ms > _stallMs, "topic", "frame", "frame", f.Frame, "frame_utc", f.Utc, "dt_ms", f.DeltaMs, "sw_ms", f.StopwatchMs, "script_ms", f.ScriptMs,
+                    "driver_interval", f.IntervalFrame, "clock_domain", f.ClockDomain, "clock_frequency", f.ClockFrequency,
+                    "interval_start_timestamp", f.IntervalStartTimestamp, "interval_end_timestamp", f.IntervalEndTimestamp,
+                    "interval_start_thread_id", f.IntervalStartThreadId, "interval_end_thread_id", f.IntervalEndThreadId, "interval_clock_valid", f.IntervalClockValid,
+                    "previous_late_update_timestamp", f.PreviousLateUpdateTimestamp, "previous_late_update_thread_id", f.PreviousLateUpdateThreadId,
+                    "previous_late_update_available", f.PreviousLateUpdateAvailable,
                     "window", index, "label", p.Item.Label, "player", p.Item.Player, "stall_limit_ms", _stallMs);
             }
             foreach (var g in SelfTestDriver.GapsSince(p.GapIndex0, out _).Where(g => g.Window == index))

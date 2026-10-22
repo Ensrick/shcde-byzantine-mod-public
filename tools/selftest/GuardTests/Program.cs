@@ -20,6 +20,13 @@ namespace ByzantineSelfTest.GuardTests
 
         private static int Main()
         {
+            // Optional focused entry; ordinary runs continue through every existing suite.
+            if(Environment.GetEnvironmentVariable("ART_FRAME_DRIVER_ONLY")=="true")
+            {
+                var result=DriverIntervalTests.Run();
+                Console.WriteLine($"Targeted DriverIntervals: {result.Passed} PASS, {result.Failed} FAIL");
+                return result.Failed==0?0:1;
+            }
             string exe = "Stronghold Crusader Definitive Edition.exe";
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
             var noEnv = new Dictionary<string, string>();
@@ -118,6 +125,8 @@ namespace ByzantineSelfTest.GuardTests
             var (s3Passed, s3Failed) = S3FixturePlanTests.Run();
             var (preparedPassed, preparedFailed) = S2PreparedStubQualifierTests.Run();
             var (cadencePassed, cadenceFailed) = S2CadenceAnalysisTests.Run();
+            var (driverPassed, driverFailed) = DriverIntervalTests.Run();
+            _passed += driverPassed; _failed += driverFailed;
             var (s4Passed, s4Failed) = S4GarrisonEditorTests.Run();
             _passed += s4Passed; _failed += s4Failed;
             Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed + preparedPassed + cadencePassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed + preparedFailed + cadenceFailed} FAIL");

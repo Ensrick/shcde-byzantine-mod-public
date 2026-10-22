@@ -171,7 +171,7 @@ namespace ByzantineSelfTest.GuardTests
             T("duplicate actual capture install keeps one subscription", ReferenceEquals(capture, LogCapture.Install("ByzantineSelfTest", true)) && App.SubscriberCount == 1 && App.AddCalls == 1);
             int currentThread = Thread.CurrentThread.ManagedThreadId;
             capture.RolloverWitness.Observe(vmLog, true, 1, DateTime.UtcNow.Ticks, LogCapture.Clock.ElapsedTicks, currentThread);
-            SelfTestDriver.FrameNumber = 2;
+            typeof(SelfTestDriver).GetField("_frame", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).SetValue(null, 2);
             capture.LogEvent(null, new LogEventArgs(Stack, LogLevel.Error, new ManualLogSource("Unity Log")));
             T("actual stock raw count retained without adding filtered captured line", capture.CountsSnapshot()["Unity Log"][1] == 1 && capture.Lines().Count == 0);
             capture.LogEvent(null, new LogEventArgs("Byzantine existing companion failure", LogLevel.Error, new ManualLogSource("Unity Log")));

@@ -34,7 +34,7 @@ namespace ByzantineSelfTest
     {
         public const string Guid = "byzantine.selftest";
         public const string Name = "Byzantine self-test (never shipped)";
-        public const string Version = "0.1.8";
+        public const string Version = "0.1.9";
 
         private static bool _armed;
 

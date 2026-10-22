@@ -10,7 +10,7 @@
   <ItemGroup>
     <Compile Include="../ArtEvidence.cs"/><Compile Include="../DdsTexture.cs"/><Compile Include="../DdsHeader.cs"/>
     <Compile Include="../../../startup-hash-20261012/FastHash.cs"/>
-    <Compile Include="BoundaryStubs.cs"/><Compile Include="ArtEvidenceBoundaryStubs.cs"/><Compile Include="ArtTimeCapabilityBoundaryStub.cs"/><Compile Include="ArtEvidenceChecks.cs"/>
+    <Compile Include="BoundaryStubs.cs"/><Compile Include="ArtEvidenceBoundaryStubs.cs"/><Compile Include="ArtTimeCapabilityBoundaryStub.cs"/><Compile Include="ArtEvidenceChecks.cs"/><Compile Include="TemporalEndpoints.cs"/>
   </ItemGroup>
   <Target Name="Inputs" BeforeTargets="BeforeBuild"><Error Condition="'$(TestWork)'=='' or '$(Provider)'==''" Text="Explicit isolated TestWork and Provider required."/></Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

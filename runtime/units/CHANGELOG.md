@@ -1,4 +1,16 @@
 # Changelog: Byzantine units (runtime/units)
+## 0.1.79 clock/frame interval diagnostics (2026-10-22, source candidate)
+
+- Add raw art-operation clock endpoints, frequency and managed thread IDs for future synchronous frame-interval joins. Preserve live elapsed reads, first-Stop timing and the committed Vanguard assignment diagnostic correction.
+- Private linked-source qualification: ArtEvidence98 PASS;908 unchanged Guard
+  checks carried from the preserved full-run fixture failure; targeted driver44
+  PASS after its shared-reader correction. Overlapping earlier checks are not
+  added. Two Guard assembly-resolver warnings remain.
+- Maintained tests now embed both consumer sources; that portability adaptation
+  needs a later focused build/run. Original-project builds, static ABI, guarded
+  installation and installed S1 measurement remain pending. Diagnostic overhead,
+  actual Unity callback ordering and a cause of slow frames are not established.
+
 ## 0.1.78 Vanguard assignment diagnostic context (2026-10-22)
 
 - Preserve default gait, speed, artwork and sound behavior. Route diagnostics now
