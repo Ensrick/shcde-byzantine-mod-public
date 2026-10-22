@@ -1449,3 +1449,43 @@ remains open; this evidence creates no separate issue or runtime correction.
 has SHA256
 `1518b9e97f4b7007bed84d89d65903f0a741c066429d463dc54078c057fe1455`;
 its pinned children preserve current dump, source, configuration and log evidence.
+## October22 Heraldry 0.1.5: committed source and static qualification
+
+State: **source/build/API/ABI qualified; candidate not installed**. Installed
+Heraldry remains0.1.4 (`53bda65a`). Commit
+`cd2f122c0a631ef6daea8493ec27f5ac89827d19` makes standing capture consume the
+same verified colour buffer supplied to DDS upload. It removes the later
+colour-file reopen while preserving validation/order, transactional publication
+and failure cleanup. The prior actual-class fixture reproduced upload-A with
+capture-B on the old path and capture-A on the correction; its Unity/SE upload
+and diagnostic boundaries remain controlled. This does not establish a cause
+or improvement for the measured startup stalls.
+
+One original Heraldry project net481 build produced candidate
+`c331b72edaa58c98fe3b39344a8f850aa7369c10de02749e136228f8d3ff0556`
+(67,072bytes), product/file0.1.5/0.1.5.0, AssemblyVersion0.1.2.0 unchanged.
+The build had0warnings/0errors. All17 public/protected API rows match installed
+0.1.4; full ArtEvidence metadata checks221PASS; candidate ABI1target/0errors/
+0warnings and projected current-cohort ABI32targets/0errors/14warnings pass.
+Actual Csc used10committed sources plus2generated sources and16references;
+actual arguments equal the before/after hash capture, with all references
+preheld. SourceRevisionId is cd2f. The separately observed SourceLink debug URI
+points to later documentation HEAD e836; its ten manual-source leaf bytes match,
+but no full SDK closure or artifact reproducibility is claimed.
+
+Raw ParityGate remains **FAIL/exit2**, with six machine-unexplained differences;
+Root separately reviewed exactly the version attributes, Ready, Texture,
+public Load and two new byte-returning helpers against the scoped source/IL.
+The first observer-only attempt stopped before Csc on MSB4012 and is retained.
+The completed operator's raw `passed=false` also remains unchanged: one final
+PID identity was observable during exit rundown. Fresh Win32 ownership/exit
+checks subsequently found all31 recorded identities absent, with Jobactive0,
+typed handles closed and source/input/persistent-environment bookends exact.
+
+The [closed static receipt](../../../_work/startup-resume-20261020-1/heraldry015-production-release-1/CLOSED_SHIPPING_QUALIFICATION_V2.json)
+has SHA256
+`387020f9800a16a03e16850ea2ca406da903a8510fe69119c23ab5d3056a2ade`.
+The installed014 helper is unchanged. Candidate packaging/installation, actual
+silent native activation, loading/memory measurements, visual/author acceptance
+and existing issue completion remain pending. No fixture replay or other
+provider rebuild occurred in this shipping qualification.
