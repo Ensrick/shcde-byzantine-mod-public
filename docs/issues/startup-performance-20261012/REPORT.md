@@ -1178,3 +1178,95 @@ and PERF-01 stay OPEN. Exact source paths/lines, defaults, inventory hashes and
 uninstalled proposals are frozen at
 `_work/startup-resume-20261020-1/resume-20261021-2017-1/`
 `se2143-missing-info-source-audit-1/CONTRACT_READBACK.json` (18d6d82d).
+## October22 Framework 0.3.4 installed: actual Mono catalog phases
+
+State: **INSTALLED; actual menu/normal exit and restoration verified; raw QA
+FAIL / PERF-01 OPEN**. The three-target maintained transaction installed
+Game0.3.4 (528c76f8) from companion source1372a5aa, info metadata and the native
+owner receipt. Installed Core840ef049, SE2.14.3/5cb1c33b, Heraldry0.1.4/53bda65a,
+content-library pointer/config and unrelated DLL/config bytes remain exact.
+The version retains AssemblyVersion0.3.3.0 and sets FileVersion0.3.4.0.
+
+One original committed Game.csproj production build and the mandatory checks
+closed before installation: Python58, Core103 existing assertions plus22
+maintained diagnostic cases, source/history policy, public API/normalized body
+qualification and candidate/projected32 native ABI. The pre-existing Cecil
+reference warning remains recorded. Raw parity diffs89/1/1 are preserved and
+reviewed against the scoped diagnostic/version changes; they are not raw PASS
+results. The original checks capture was path-only for its owned generated
+Core reference; its terminal content/provenance limitation remains explicit.
+The production build hashed actual Core6sources/113references and
+Game20sources/136references before their respective Csc invocations. No full
+SDK import/runtime dependency closure is claimed.
+
+The installed diagnostic publisher is bounded per service to two publications
+of at most11lines each, including fresh/write-only records and capture-fault
+notices. It retains existing catalog checks, retries and result/exception
+identity; identical full exception stack text and zero timing overhead are not
+claimed. This G0 observed one closed publication, not exhaustive Mono fault or
+retry coverage. All86,392 resources loaded:83,394 graphics and2,998 sources.
+Open measured4,465.9315ms; the existing outer ready marker reported4,467ms.
+
+| Exclusive work inside this Mono Open | Observed ms | Share of Open |
+| --- | ---: | ---: |
+| Row construction, validation and indexing | 2,521.6505 | 56.46% |
+| JSON parsing | 1,304.7881 | 29.22% |
+| Existing SHA verification | 574.0711 | 12.85% |
+| Metadata reads | 53.1837 | 1.19% |
+| Encoding validation | 5.3571 | 0.12% |
+
+These phase totals sum4,459.0505ms. The6.8810ms remainder includes uninstrumented
+work and possible observer overhead; it does not measure observer overhead by
+itself. The65,381,595-byte graphics manifest accounts for560.7968ms hashing
+and1,283.9651ms parsing; graphics rows take2,445.7899ms. The1,587,851-byte source
+manifest takes12.9832ms hashing and20.7235ms parsing; source rows take75.8606ms.
+The106-byte pointer,232-byte selection and1,475-byte library manifest also
+completed. All five metadata captures are nonlegacy/completed, both row
+captures completed, and faults/capture_faults/dropped are all0.
+
+Runtime identity is Mono/4.0.30319.42000 with mscorlib4.0.0.0 and
+System.Text.Json10.0.0.12. Actual hashed manifests report
+System.Security.Cryptography.SHA256Managed in mscorlib; pointer/selection
+report provider not-requested. The Framework runtime census matches Game528c,
+version0.3.4 and informational source1372. Its captured log source has no
+Error/Fatal/Warning. This is a measurement of the existing work; no optimization,
+allocation-zero, absence of harmful effects or startup saving follows.
+
+The private-desktop, windowed/muted graphics G0 reached the typed menu within
+the external poll interval28.8520829-29.1171269s from launch. The nearest sample
+records6.107372GiB private/3.281582GiB working set. Sampled process peaks are
+7.831997GiB private/3.720222GiB working set; the separate runner records
+7.901264GiB peak Job commit and3.751884GiB game working set. There was no memory
+floor stop. Natural game exit0, all30restore actions,5,011protected hash and
+5,111listing comparisons, lock release and seven owned PID absences are closed.
+Current108DLL/32plugin cohort and selected source/tool/control pins remain exact.
+
+Raw OVERALL FAIL and collector exit3 remain authoritative: the unmatched
+ANIMALS_REFUSED error, known Border Rider contract refusal and five captured
+Unity exception blocks persist. Several blocks are echoes of the same known
+exception in diagnostic summaries; no scanner verdict was rewritten. Three
+missing-info asset-provider scan notes remain. A new native0xC0000005 null-read
+report and46,259,518-byte dump are preserved despite natural exit0. Dynamic/JIT
+addresses followed by Mono/Unity frames do not identify a faulting Framework
+method or establish causation. Whole ABI before/after remains32/0errors/14exact
+known warnings; the attached temporary harness makes the runtime guard count33.
+
+The DX11 entry witness plus71Unity Updates and60later same-thread Present-hook
+callbacks establish bounded progress. They do not prove pixels, completion of
+a Present, audio, input, editor/simulation behavior or visual/feel acceptance.
+The historical033 ready marker was4,457ms and its menu interval
+27.9636005-28.2268281s. Its harnessf93 differs from current1d3f, and the cohort,
+cache and resource state are not matched controls. These are descriptive
+observations, not a causal comparison or regression/performance verdict.
+
+Closed local evidence is under `_work/startup-resume-20261020-1/`
+`resume-20261021-2017-1/`: Framework034 install
+`framework034-install-1/CLOSED_INSTALL_READBACK.json` (cd6b8603), production
+`content-open-profile-source-plan-1/framework034-production-qualification-1/`
+`CLOSED_READBACK.json` (e278ed16), and G0 `g0-framework034-1/`
+`CLOSED_ACTUAL_G0.json` (312ee335), `CLOSED_READONLY_ANALYSIS.json` (b7a5a462)
+and `measurement/MEASUREMENT.json` (d52eb177). Persistent environment values
+and types remain unchanged. PERF-01, native/QA defects and author acceptance
+remain OPEN. Any optimization requires a separate supported proposal and
+qualification; no additional implementation or game run was made for this
+read-only closeout.
