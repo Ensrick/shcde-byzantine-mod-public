@@ -1,5 +1,27 @@
 # Selftest changelog
 
+## 0.1.2 (2026-10-22)
+
+- Qualify the one loader-rewritten Unity CoreModule owner using its canonical
+  disk bytes, unique loaded identity/module/MVID/scope and the exact installed
+  Preloader/Cecil/config route. Report the bounded raw Location, CodeBase and
+  module diagnostics separately; a Harmony-shimmed Location is not physical
+  origin evidence. The other five target owners retain strict file-path checks.
+- Bind only the two Texture2D methods to the fixed serialized tokens and raw
+  IL contracts produced by the qualified Application static-constructor
+  insertion. Preserve all eleven decoded-signature, IL/header/local/raw local
+  signature/EH and ManualApply predicates, with no token fallback or runtime
+  byte normalization. Record the canonical and expected runtime token pair.
+
+The private offline metadata model preserves the CoreModule MVID and changes
+only MethodDef operands inside the selected Raw/Apply bodies. It is not a hash
+of the loaded image or proof of byte-identical runtime ReflectionImporter
+output. Original-project compilation and changed offline fixture qualification
+are pending for this unpromoted source candidate. The actual eleven-body Mono
+opt-in gate, Hook viability, target execution and profiling remain unqualified.
+No factory instrumentation or production owner activation is part of this
+correction; the metadata-only opt-in and default-OFF contract are unchanged.
+
 ## 0.1.1 (2026-10-22)
 
 - Add default-OFF `-S1DdsBodyPreflight` for batch S1. The runner sets an exact
