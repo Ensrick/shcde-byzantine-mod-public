@@ -1571,3 +1571,13 @@ Each game exited0 (runner raw1), four retained actor handles signaled/closed, al
 - [OFF dump audit](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/native-av-dump-audit-1/CLOSED_READBACK.json): `0879d610f5330d15d1fb3c3c22dbb0fad9497ede492d09285398a6ff5a6bcb73`.
 
 The dump audit uses its corrected V2 derivation; the first derived sentence is superseded.
+### 2026-10-22: corrected selftest0.1.2 gate passes on actual Mono
+
+One maintained opt-in S1 used source `bfc52a1e` and qualified harness `c5059b0a` (525824 B). All six loaded owners qualified; the exact rewritten Core `06001154`/`0600115b` targets and all eleven bodies/ManualApply passed on Mono. Core reported empty Location and a dynamic `data-00000230A2BC8040` module name. The six selected config values were observed in the file at the checkpoint; this does not independently prove bytes previously consumed by Preloader. Decoded signatures were checked; raw MethodDef blobs and the whole loaded image were not hashed. No entry-added Hook or selected-target invocation occurred; Hook construction/application remains unqualified.
+
+Ordinary S1 retained raw **107 PASS / 2 FAIL / 6 optional SKIP / 0 required unmeasured**, with69 placements (30 stock/39 Byzantine). Animals and PERF02 remain failures: seven Byzantine windows exceeded100ms, worst Border Rider206.422ms. Known Border Rider refusal and the startup native null-read AV log/dump remain OPEN. These observations establish no overall PASS, matched speedup, GPU/pixel/audio/input or user-ready acceptance.
+
+Natural game exit0/raw runner1, four retained actors signaled/closed, all30 restore actions/six steps, hashes5011/listings5111 and current108DLL/338assets/233configs/source/tools/environment/history/metadata/lock matched. Peak Job commit was10739924992B (10.0023GiB), game WS4960129024B (4.6195GiB), job-wide WS4861427712B (4.5276GiB), under12GiB with no memory-floor abort. One authorized fresh post-ABI reported32/0errors/14 exact baseline warning identities; its Job and three typed actors closed. Production Heraldry015c331/SE5cb remained unchanged.
+
+- [Closed corrected ON](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/mono012-on-admission-1/CLOSED_ON.json): `08d94b3bd6a4f77aa58cec623045051423017176386233726cf211c537505465`.
+- [Actual gate records](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/mono012-on-admission-1/postchecks-1/GATE_ACTUAL_ROWS.json): `2980c4380dde1119e97cec425aee883662fe03c64d7f278c74761ec6292495e4`.
