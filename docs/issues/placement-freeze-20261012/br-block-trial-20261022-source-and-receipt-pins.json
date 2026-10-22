@@ -1,0 +1,275 @@
+{
+  "schema": "private-br-block-transport-proof-record/1",
+  "state": "PRIVATE_PROOF_ONLY_NEVER_INSTALL",
+  "sourceCode": [
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/block_repacker.py",
+      "bytes": 11416,
+      "sha256": "53837d85651b941bf9f96e30e391511ee6963a6b402678353836c6c233e7758b"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/transport_checks.py",
+      "bytes": 2763,
+      "sha256": "c20eb56a646c27848734004f55ddc697cf2b090e51894f778d2fc5444b34ad94"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/synthetic_fixture.py",
+      "bytes": 6449,
+      "sha256": "13dc787a9cde5e15c327c2335dc1d8c70cbe3cb299db152520ca90165267875c"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/real_trial.py",
+      "bytes": 8248,
+      "sha256": "b917d1288b057ca648b86d5a29dd4ddde9fd9aca4c3bc74c1a694284a952e00b"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/SOURCE_FREEZE.json",
+      "bytes": 8182,
+      "sha256": "fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/INDEPENDENT_SOURCE_REVIEW.json",
+      "bytes": 3642,
+      "sha256": "f406ce18d85c24f23475847a57f7e7ee34e668cc62bcec6f2b6aff1b105cbf71"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/synthetic-result/FIXTURE_RESULT.json",
+      "bytes": 710,
+      "sha256": "1016894fdba78af904b85b4098b5f66a3569fcf21f41413e7214fb3a95953b64"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/trial-output/TRIAL_RESULT.json",
+      "bytes": 7745,
+      "sha256": "d88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/CLOSED_QUALIFICATION.json",
+      "bytes": 12975,
+      "sha256": "1776d3b17afa3c9a4f7cf2d38dbf7c4cafc31257765bebe828374d159275b349"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/FINAL_READBACK.json",
+      "bytes": 4788,
+      "sha256": "9719bfaf363bd9d68a78d9d41c12f2399af29804925ff6d5673147b2621821b3"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/DOWNSTREAM_GATES.json",
+      "bytes": 16623,
+      "sha256": "46ebb2d904f60b6d825ddad11ab306d145ba9116b041697da7acbea1f9acfd94"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/SCHEDULING_FINDINGS.json",
+      "bytes": 4349,
+      "sha256": "d7a25a3f72fe380c1284a54aaacd2d9ba4bb2b548e69c3be4ac5b5f75a790fde"
+    }
+  ],
+  "sourceAssets": [
+    {
+      "name": "frames.tsv",
+      "bytes": 67222,
+      "sha256": "ff11e797eb9f71bbca2c065ecc6b65fc7ac422b071ac3f2cc315e681470e4cfd"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 1305,
+      "sha256": "0d70ca39292f58739b220d7b48b52841dffbdc36fae697b9ddc91fcbd8ec1d0a"
+    },
+    {
+      "name": "page0.dds",
+      "bytes": 14680212,
+      "sha256": "973f007056700688d4d4b59f89ec0b5e4bc090b598e85aa448a72266dc77f4bc"
+    },
+    {
+      "name": "page0_m.dds",
+      "bytes": 14680212,
+      "sha256": "8ea806fd5523487ef96383e148b82152e42861fadbf9e7539df95a0a110b97cf"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "page0.dds",
+      "bytes": 4194452,
+      "sha256": "b62b838e7282ca3927572398f28cfa6f25a4a2ec003bd5ed0387f74e17ef1c8d"
+    },
+    {
+      "name": "page0_m.dds",
+      "bytes": 4194452,
+      "sha256": "278d272f7c831517e0ed25fa817db826bb80656d1772846aa9d8436586a2e23d"
+    },
+    {
+      "name": "page1.dds",
+      "bytes": 4194452,
+      "sha256": "46d20f880cf4667e4df4cdee7a96b59ad1ff91c582fc10112df48501d5e9483c"
+    },
+    {
+      "name": "page1_m.dds",
+      "bytes": 4194452,
+      "sha256": "d760a6d8127fc910de86f9549d39688fd1ef8e10da227e8e713d3bdce55be831"
+    },
+    {
+      "name": "page2.dds",
+      "bytes": 4194452,
+      "sha256": "f05c572f7636369b51d7625683bf4623068cf1ce5f8ff017c16f04037b913254"
+    },
+    {
+      "name": "page2_m.dds",
+      "bytes": 4194452,
+      "sha256": "af57a0b7fcc489a5026b45fbdfe88d1d23e431386d836619e8b9a5bfca173285"
+    },
+    {
+      "name": "page3.dds",
+      "bytes": 4194452,
+      "sha256": "81bd6cc4ac65f24b487665aae3e452ebefa74dfd148fb79b17b7b94e6873c3b5"
+    },
+    {
+      "name": "page3_m.dds",
+      "bytes": 4194452,
+      "sha256": "97198df83d2f3822206e1d90cae51d06e8406179b686cfab3413b2bdf1b0c5d7"
+    },
+    {
+      "name": "frames.tsv",
+      "bytes": 66258,
+      "sha256": "662cb09b046d0a82f666fb2c2e522073aded53fd801618a813d3aa1af294b074"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 2111,
+      "sha256": "56246fa1c2b4803ca1ab711bf19785632a99c47176d3047e4ab94ac72596f42c"
+    }
+  ],
+  "sourceDimensions": [
+    4096,
+    3584
+  ],
+  "outputDimensions": [
+    2048,
+    2048
+  ],
+  "pagePairs": 4,
+  "ddsFiles": 8,
+  "frames": 1296,
+  "normal": 1168,
+  "alternate": 128,
+  "originalPairedDdsBytes": 29360424,
+  "outputPairedDdsBytes": 33555616,
+  "touchedPairBytes": 8388904,
+  "all256IdleNormalSlots1200Through1455OnPage0": true,
+  "transportProof": [
+    {
+      "page": 0,
+      "role": "colour",
+      "copiedBlocks": 244795,
+      "existingSourceFillBlocks": 17349
+    },
+    {
+      "page": 0,
+      "role": "mask",
+      "copiedBlocks": 244795,
+      "existingSourceFillBlocks": 17349
+    },
+    {
+      "page": 1,
+      "role": "colour",
+      "copiedBlocks": 249886,
+      "existingSourceFillBlocks": 12258
+    },
+    {
+      "page": 1,
+      "role": "mask",
+      "copiedBlocks": 249886,
+      "existingSourceFillBlocks": 12258
+    },
+    {
+      "page": 2,
+      "role": "colour",
+      "copiedBlocks": 247533,
+      "existingSourceFillBlocks": 14611
+    },
+    {
+      "page": 2,
+      "role": "mask",
+      "copiedBlocks": 247533,
+      "existingSourceFillBlocks": 14611
+    },
+    {
+      "page": 3,
+      "role": "colour",
+      "copiedBlocks": 230177,
+      "existingSourceFillBlocks": 31967
+    },
+    {
+      "page": 3,
+      "role": "mask",
+      "copiedBlocks": 230177,
+      "existingSourceFillBlocks": 31967
+    }
+  ],
+  "completeSourceShaVerified": true,
+  "originalSourcesUnchanged": true,
+  "unchangedLiteralFrameFields": [
+    "slot",
+    "alt",
+    "w",
+    "h",
+    "pivot_x",
+    "pivot_y",
+    "ppu"
+  ],
+  "jobFacts": [
+    {
+      "label": "synthetic-fixture",
+      "exitCode": 0,
+      "elapsedSeconds": 0.3279999999795109,
+      "peakOwnedJobCommitBytes": 26710016,
+      "peakOwnedProcessCommitBytes": 12812288,
+      "ownedActiveProcessesAfterExit": 0,
+      "processHandleCloseRaw": 1,
+      "jobHandleCloseRaw": 1,
+      "registryValuesAndTypesUnchanged": true
+    },
+    {
+      "label": "actual-bank-trial",
+      "exitCode": 0,
+      "elapsedSeconds": 3.047000000020489,
+      "peakOwnedJobCommitBytes": 95031296,
+      "peakOwnedProcessCommitBytes": 79314944,
+      "ownedActiveProcessesAfterExit": 0,
+      "processHandleCloseRaw": 1,
+      "jobHandleCloseRaw": 1,
+      "registryValuesAndTypesUnchanged": true
+    }
+  ],
+  "aggregateSeconds": 4.078000000008615,
+  "closedOwnedOutput": {
+    "files": 45,
+    "logicalBytes": 33812276,
+    "allocated64KiBBytes": 36372480
+  },
+  "allocationScope": "Conservative64KiB rounding per file at immutable final closure; not GPU/process memory or later doc files.",
+  "currentActorsAbsent": true,
+  "outerClosed": true,
+  "sourceEnvironmentRegistryBookendsExact": true,
+  "limits": [
+    "Complete paired compressed blocks and native texel phase are preserved; no encoder/decoder or source texture mutation.",
+    "Boundary frames remain at corresponding texture edges. Two-pixel clamped coordinate neighborhoods are preserved analytically; synthetic exhaustive symbolic checks are separate.",
+    "Changed texture dimensions and UV normalization still require reviewed shader assumptions/native qualification. No generic bilinear/GPU float-rounding or rendered-pixel claim.",
+    "No compiled Preview index, frozen layout contract, global census or production package was migrated. This output must never be installed."
+  ],
+  "canonicalProducerPromoted": false,
+  "successorLayoutContract": false,
+  "compiledPreviewIndexMigrated": false,
+  "installedStatusChanged": false,
+  "issueClosed": false,
+  "nativeGPUOrRenderedPixels": false,
+  "performanceMeasured": false,
+  "countTerminology": {
+    "currentPreviewDdsIdentityRows": 324,
+    "currentPreviewPagePathPairKeys": 162,
+    "conditionalSuccessorRows": 330,
+    "conditionalSuccessorPairKeys": 165,
+    "sourcePredicate": "runtime/troop-dds-20261012/transform/release.py:77-105; rows append per DDS target and pairs keyed by relative page path",
+    "bankAndMetadataCountIncreaseClaim": false
+  }
+}
