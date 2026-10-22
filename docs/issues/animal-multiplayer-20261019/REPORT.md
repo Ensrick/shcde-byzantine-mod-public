@@ -6,9 +6,12 @@ The separate polling correction is committed in the landscape companion as
 `04e99a7d3b60bac6282c39064a86347ac5be7802`; its controlled checks do not qualify
 multiplayer behavior.
 
-The installed Animals 0.2.3 R5 refuses the installed SE 2.14.2 before constructing
-its runtime. Its dormant tick path therefore cannot explain current startup
-or per-action stalls. Reactivation must resolve the defects below first.
+Historical runs on SE 2.14.2/`577f9aab` refused Animals 0.2.3 R5 before
+constructing its runtime. The current installation is official SE 2.14.3,
+SHA-256 `5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498`.
+Animals R5 remains unchanged (`aa2b3cdb`, source `abfb7d063`) and still refuses
+before runtime construction. Its dormant tick path therefore cannot explain
+current startup or per-action stalls. Reactivation must resolve the defects below first.
 
 The native game-mode value is insufficient authority: both solo skirmish and
 real multiplayer use mode 3. The skirmish mode identifies game rules rather
@@ -47,8 +50,9 @@ Further work requires a positive current-world/network authority contract and
 an enforceable table-writer ownership/restoration contract. The next bounded
 passive observation should join native mode, main-thread-confirmed network
 state and load/stop epochs across solo, multiplayer, load failure and teardown.
-Game observations are held while the author tests another game. No unsafe
-permission fallback is installed to get around that limit.
+At the time of that investigation, game observations were held while the author
+tested another game. No unsafe permission fallback has been installed; the
+current activation blockers are the authority and restoration contracts above.
 
 Raw hashes, actual IL readbacks and controlled probes are retained under
 `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/animals-mp-scan/native-safe-api-audit-1/`.
@@ -57,17 +61,18 @@ The closeout is `OFFLINE_BLOCKED_CLOSEOUT.json`, SHA-256
 The local-buffer result is `ACTUAL_REDBIRD_LOCAL_OVERRIDE_LIFECYCLE.json`,
 SHA-256 `b4650d670a65fdd27be905aa04853b597bc3f2aecd5c62a9738758af1fdefc4f`.
 No whole-issue or author acceptance is claimed.
-## Exact current refusal and source-only followup, 2026-10-21
+## Historical refusal and source-only followup, 2026-10-21
 
-The restored current-cohort S2 run `byz-20261020-194719-5fb814` again reports
-`ANIMALS_REFUSED unreviewed SE binary`. Readback matches all seventeen files
+The preserved S2 run `byz-20261020-194719-5fb814` reports
+`ANIMALS_REFUSED unreviewed SE binary`. Readback matched all seventeen files
 of the installed R5 receipt, source `abfb7d063`, DLL `aa2b3cdb`. Its shared R3
-guard accepts only SE2.14.1/`b170f163`; installed2.14.2/`577f9aab` fails both
-version and hash. Staged2.14.3/`5cb1c33b` would also be refused. This occurs
-before runtime construction, hooks or stat writes; it does not explain the
-current startup stalls. No error was reclassified to turn the raw run into PASS.
+guard accepts only SE2.14.1/`b170f163`; the then-installed2.14.2/`577f9aab`
+failed both version and hash. Then-staged2.14.3/`5cb1c33b` was also excluded.
+Official2.14.3/`5cb1c33b` is now installed, and unchanged R5 continues to refuse
+it before runtime construction, hooks or stat writes. This does not explain
+current startup stalls. The historical run and its raw FAIL remain unchanged.
 
-The existing main18 candidate contains no Animals replacement. A pin-only
+The historical main18 candidate contained no Animals replacement. A pin-only
 update remains unsafe. Source followup establishes that the requested health
 effect need not mutate global tables: public per-unit health setters exist and
 R5 already reconciles individual health. There is no established equivalent
