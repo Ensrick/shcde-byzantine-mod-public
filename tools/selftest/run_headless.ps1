@@ -51,9 +51,9 @@
            now) are put back or moved out; anything changed before the launch or after the exit is someone else's
            and is left in place and reported (FAIL); plugins\** and config\** must hash equal to the before-state
            except those and -HashAllowlist. The lock is released in an inner finally. AbiCheck --native again.
-      Scenarios: S3 native economic setup/employment only (no Medium delivery coverage); S0 boot census; S1 placement timing and stat readback; S2 measured travel speed (the probe, eight move
+      Scenarios: S4 finite ordinary/Garrison editor handler and native-identity probe; S3 native economic setup/employment only (no Medium delivery coverage); S0 boot census; S1 placement timing and stat readback; S2 measured travel speed (the probe, eight move
          legs, per-unit pace, ratios and speed-field change series; reads tools\selftest\s2_speed_targets.json, copied
-         into the run folder before the launch). Default -TimeoutSeconds: 480 s for S0/S1, 900 s for S2.
+         into the run folder before the launch). Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -83,18 +83,18 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1', 'S2', 'S3')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4')][string]$Scenario = 'S0',
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
     [string]$WorkLogClaim = '',
-    [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1 480 s, S2 900 s); else 150-3690
+    [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1/S4 480 s, S2/S3 900 s); else 150-3690
     [ValidateRange(20, 5000)][int]$StallMs = 100,
     [double]$RamFloorGB = 7,          # start condition: physical RAM the preflight wants free for the author besides the scenario's need
-    [double]$MinJobMemoryGB = 0,      # 0: the scenario default (Get-ScenarioMemoryNeed: S0/S1 12 GB, S2 16 GB of commit cap)
-    [double]$MinWorkingSetGB = 0,     # 0: the scenario default (S0/S1 4 GB, S2 6 GB of physical RAM above -RamFloorGB)
+    [double]$MinJobMemoryGB = 0,      # 0: the scenario default (Get-ScenarioMemoryNeed: S0/S1/S4 12 GB, S2/S3 16 GB of commit cap)
+    [double]$MinWorkingSetGB = 0,     # 0: the scenario default (S0/S1/S4 4 GB, S2/S3 6 GB of physical RAM above -RamFloorGB)
     [double]$CommitMarginGB = 8,      # commit headroom left to the rest of the system when the cap is sized (at least 2)
     [double]$JobMemoryMaxGB = 32,     # the commit cap never exceeds this
     [double]$JobMemoryCapGB = 0,      # explicit commit cap (overrides the headroom sizing; at most -JobMemoryMaxGB)

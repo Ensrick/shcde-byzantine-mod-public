@@ -69,10 +69,14 @@ namespace ByzantineSelfTest.GuardTests
             Case("environment reader throws", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, null, GuardMode.RefuseAndQuit, envThrows: true);
             Case("directory check throws", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, env, GuardMode.RefuseAndQuit, dirThrows: true);
 
+            Case("S4 without batch", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S4" }, false, env, GuardMode.RefuseAndQuit);
+            Case("S4 wrong run token", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S4" }, true, otherEnv, GuardMode.RefuseAndQuit);
             // Active.
             Case("runner command line, S1", new[] { exe, "-batchmode", "-nosound", "-silent-crashes", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S1", "-byz-deadline", "390", "-byz-stall-ms", "100", "-logFile", Dir + @"\unity.log" }, true, env, GuardMode.Active, expectScenario: "S1", expectDeadline: 390);
             Case("runner command line, S2", new[] { exe, "-batchmode", "-nosound", "-silent-crashes", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2", "-byz-deadline", "810", "-byz-stall-ms", "100", "-logFile", Dir + @"\unity.log" }, true, env, GuardMode.Active, expectScenario: "S2", expectDeadline: 810);
             Case("runner command line, S3", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3", "-byz-deadline", "810" }, true, env, GuardMode.Active, expectScenario: "S3", expectDeadline: 810);
+            Case("S4 default resource run", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S4", "-byz-deadline", "390" }, true, env, GuardMode.Active, expectScenario: "S4", expectDeadline: 390);
+            Case("scenario s4 normalized", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s4" }, true, env, GuardMode.Active, expectScenario: "S4");
             Case("scenario s3 letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s3" }, true, env, GuardMode.Active, expectScenario: "S3");
             Case("scenario s2 letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s2" }, true, env, GuardMode.Active, expectScenario: "S2");
             Case("stall limit set", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-stall-ms", "250" }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, expectStallMs: 250);
@@ -94,6 +98,7 @@ namespace ByzantineSelfTest.GuardTests
             Case("S2 cadence does not replace ordinary authorization", cadenceArgs, true, new Dictionary<string, string> { [SelfTestGuard.EnvS2CadenceRun] = Id }, GuardMode.RefuseAndQuit);
             Case("S2 cadence S0 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S0" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
             Case("S2 cadence S1 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S1" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
+            Case("S2 cadence S4 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S4" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
             Case("S2 cadence S3 refuses", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3" }, true, cadenceEnv, GuardMode.RefuseAndQuit);
             Case("S2 cadence nonbatch S2 refuses", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2" }, false, cadenceEnv, GuardMode.RefuseAndQuit);
             const string desktop = "ByzSelfTest-" + Id + "-0123456789abcdef0123456789abcdef";
@@ -113,6 +118,8 @@ namespace ByzantineSelfTest.GuardTests
             var (s3Passed, s3Failed) = S3FixturePlanTests.Run();
             var (preparedPassed, preparedFailed) = S2PreparedStubQualifierTests.Run();
             var (cadencePassed, cadenceFailed) = S2CadenceAnalysisTests.Run();
+            var (s4Passed, s4Failed) = S4GarrisonEditorTests.Run();
+            _passed += s4Passed; _failed += s4Failed;
             Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed + preparedPassed + cadencePassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed + preparedFailed + cadenceFailed} FAIL");
             return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 && s3Failed == 0 && preparedFailed == 0 && cadenceFailed == 0 ? 0 : 1;
         }

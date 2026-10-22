@@ -12,6 +12,13 @@ namespace ByzantineSelfTest
         internal const int WorldSize = 200;
         internal const string DiagnosticSeSha256 = "5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498";
         internal const string DiagnosticSeMvid = "aab7af1ddabf4f55a7a6dd67c8f06853";
+        internal const int DiagnosticRecordLimit = 16;
+        internal const int TargetCellX = 376, TargetCellY = 386;
+        internal const int TargetGridAxis = 800, TargetPackedCapacity = 320800;
+        internal const uint TargetBorderMask = 0x30; // exact5cb RealityEdge16 | MapBorder32
+        // Root and peer qualified the exact5cb input contract and bounded observer
+        // source on 2026-10-21; added reads never reject the public call.
+        internal static readonly bool TargetCellInputBindingsQualified = true;
         // Token/type are present in exact get_Instance raw IL. This field is
         // observed only at high Pre, after that same producer getter returned.
         internal const int DiagnosticManagerLazyFieldToken = 0x0400276f;
@@ -44,6 +51,9 @@ namespace ByzantineSelfTest
         internal static bool SamePublishedReceiver(ulong before, ulong atPre, ulong after)
             => before != 0 && before == atPre && before == after;
 
+        internal static bool? FixedTargetMatches(S3PrefabDiagnosticArgs? args)
+            => args.HasValue ? (bool?)(args.Value.X == TargetCellX && args.Value.Y == TargetCellY && args.Value.Mapper == 60) : null;
+
         // A true or false mirror value is equally valid scalar evidence. Unknown
         // state limits the observation; it never permits a retry or rejects the
         // public CreatePrefab request.
@@ -62,6 +72,93 @@ namespace ByzantineSelfTest
             bool buildMap, int nativeSnapshotMode, bool networked, bool directorMultiplayer, int player)
             => simRunning && !editor && nativeMode == 2 && managedMode == 2 && buildMap &&
                nativeSnapshotMode == 2 && !networked && !directorMultiplayer && player == 1;
+    }
+
+    // Only the optional one-cell observer uses these scalar fields. They do not
+    // admit placement or stand for the native receiver/footprint/helper result.
+    internal sealed class S3TargetCellObservation
+    {
+        internal string Status = "unavailable", FaultStage, Fault;
+        internal int? RowIndex, TileId, FootprintCount, FootprintX, FootprintY;
+        internal long? DerivedRowStart;
+        internal ulong? RowBefore, RowAfter;
+        internal uint? Flags;
+        internal byte? Height;
+        internal void DiscardPayload()
+        {
+            TileId = FootprintCount = FootprintX = FootprintY = null;
+            DerivedRowStart = null; Flags = null; Height = null;
+        }
+    }
+
+    // Narrow production seam for pure guard/fault cases. The runtime supplies
+    // only already-qualified named public getters, never a native helper call.
+    internal sealed class S3TargetCellObserver
+    {
+        private int dispatchThread;
+        private bool baselineAttempted, baselineEstablished;
+        private ulong receiverBaseline, rowBaseline;
+
+        internal void Reset(int thread)
+        {
+            dispatchThread = thread;
+            baselineAttempted = baselineEstablished = false;
+            receiverBaseline = rowBaseline = 0;
+        }
+
+        internal S3TargetCellObservation Capture(int recordIndex, bool before, int thread,
+            int x, int y, ulong published, ulong cached, Func<bool> exactModule,
+            Func<ulong> readRowAddress, Action<S3TargetCellObservation> readFootprint,
+            Func<int, int, int> readTileId, Func<int, uint> readFlags, Func<int, byte> readHeight,
+            Func<bool> sameReceiverAfter)
+        {
+            var value = new S3TargetCellObservation();
+            if (recordIndex < 0 || recordIndex >= S3EconomicContract.DiagnosticRecordLimit)
+            { value.Status = "record-limit"; return value; }
+            bool establish = before && recordIndex == 0 && !baselineAttempted;
+            if (before) baselineAttempted = true;
+            if (before && !establish) { value.Status = "baseline-order"; return value; }
+            if (thread == 0 || thread != dispatchThread) { value.Status = "thread"; return value; }
+            if (published == 0 || cached != published || (!establish && (!baselineEstablished || published != receiverBaseline)))
+            { value.Status = "receiver-or-baseline"; return value; }
+            if ((uint)x >= S3EconomicContract.TargetGridAxis || (uint)y >= S3EconomicContract.TargetGridAxis)
+            { value.Status = "coordinates"; return value; }
+            value.RowIndex = 3 * y;
+            string stage = "module";
+            try
+            {
+                if (!exactModule()) { value.Status = "module"; return value; }
+                stage = "row-before";
+                ulong row = readRowAddress(); value.RowBefore = row;
+                if (row == 0 || (!establish && row != rowBaseline))
+                { value.Status = "row-null-or-changed"; return value; }
+                stage = "footprint";
+                readFootprint(value); // raw scalars only; count never sizes a loop/array
+                stage = "tile-id";
+                int id = readTileId(x, y); value.TileId = id;
+                value.DerivedRowStart = (long)id - x; // not a second pointer read
+                bool inRange = (uint)id < S3EconomicContract.TargetPackedCapacity;
+                if (inRange)
+                {
+                    stage = "flags"; value.Flags = readFlags(id);
+                    stage = "height"; value.Height = readHeight(id);
+                }
+                stage = "row-after";
+                value.RowAfter = readRowAddress();
+                stage = "receiver-after";
+                if (value.RowAfter != row || !sameReceiverAfter())
+                { value.DiscardPayload(); value.Status = "unstable"; return value; }
+                if (establish)
+                { receiverBaseline = published; rowBaseline = row; baselineEstablished = true; }
+                value.Status = inRange ? "complete" : "tile-id-range";
+            }
+            catch (Exception ex)
+            {
+                value.DiscardPayload(); value.Status = "fault";
+                value.FaultStage = stage; value.Fault = ex.GetType().Name;
+            }
+            return value;
+        }
     }
 
     // Production boundary for optional observer work. No logger retry or error

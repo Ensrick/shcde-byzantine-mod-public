@@ -427,5 +427,11 @@ T 'dump without publication note stays unknown' ((Get-NativeCrashCompletion '' $
 T 'zero directory is not published dump evidence' ((Get-NativeCrashCompletion 'Minidump: one' $dump 52).DumpState -ceq 'no-valid-system-info-entry')
 T 'missing dump bytes stay explicitly unknown' ((Get-NativeCrashCompletion 'Minidump: one' $null 0).DumpState -ceq 'unknown')
 
+
+# S4 uses the unchanged default editor-probe resource/timeout profile.
+$s4 = Get-ScenarioMemoryNeed 'S4'
+T 'S4 default12GiB job and4GiB working-set allowance' ($s4.JobGB -eq 12 -and $s4.WorkingSetGB -eq 4)
+T 'S4 default480second timeout' ((Get-ScenarioTimeout 'S4' 0) -eq 480)
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

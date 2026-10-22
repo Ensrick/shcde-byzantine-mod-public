@@ -1,0 +1,274 @@
+// Exact installed-cohort, declared-member and live-owner admission for S4 only.
+using System;
+using System.IO;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Threading;
+using Noesis;
+using R3;
+using SHCDESE.EventAPI;
+
+namespace ByzantineSelfTest
+{
+    internal sealed class S4GarrisonBindings
+    {
+        private const BindingFlags Declared=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly;
+        private readonly SelfTestRun run;
+        private readonly int thread=Thread.CurrentThread.ManagedThreadId;
+        private readonly Module garrison, sdk;
+        private readonly Type closure, buttonType, actionType, nativeType;
+        private readonly FieldInfo tick, capturedButton, capturedAction, buttonPlacement, actionPlacement, hud, menu, custom, stone, failed;
+        private readonly MethodInfo callback, place, crusader, visible, four, isCustom, ordinary, mapperAvailable, barracksAvailable;
+        private readonly object startedHook, placementHook;
+        private readonly Type startedArgs, placementArgs;
+        internal readonly Func<object,S4Event> CopyStarted, CopyPlacement;
+        private Delegate driver;
+        private object owner, action, native;
+        private CrusaderDE.HUD_Main actualHud;
+        private Grid actualMenu;
+        private Button actualCustom, actualStone;
+        internal int Player { get; private set; }
+
+        internal S4GarrisonBindings(SelfTestRun run)
+        {
+            this.run=run;
+            garrison=Pin("StrongholdStaticPreview","6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c","38fa2a9d-197a-4d8b-8c21-d11b96d47351");
+            sdk=Pin("ByzantineSdk","ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0","6fb29b13-3cf1-4fec-967a-f43968157a45");
+            Pin("Assembly-CSharp","bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789","29ade4ef-f587-422f-a1eb-f81dff066e0a");
+            Pin("SHCDESE","5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498","aab7af1d-dabf-4f55-a7a6-dd67c8f06853");
+            Pin("R3","8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609","b58e2dc8-2e7f-419e-bf7d-bc9786b1bf15");
+            Pin("RedBird.Core","ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f","0ca8fc0a-fb1d-4661-b68d-51f2000bad45");
+            Pin("Noesis.NoesisGUI","98476d3ca84ae0f2dcfbaddcc64b01a1f65474bd44402673fd6856d1b5347648","7383317c-d471-469f-ac85-2aafde4cb013");
+            string nativePath=Path.Combine(run.GameRoot,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll");
+            Require(Evidence.Sha256File(nativePath)=="fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2","Native image differs");
+            run.Ev.Json("type","s4-native-contract","path",nativePath,"sha256","fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2");
+            closure=garrison.ResolveType(0x02000032);
+            Require(closure.FullName=="StrongholdStaticPreview.StonePreviewPlugin+<>c__DisplayClass4_0" && closure.IsNestedPrivate && closure.IsSealed,"Closure type differs");
+            buttonType=garrison.GetType("StrongholdStaticPreview.GarrisonBuildButton",true);
+            actionType=garrison.GetType("StrongholdStaticPreview.GarrisonPlacementAction",true);
+            nativeType=garrison.GetType("RangerPrototype.NativeRangerPlacement",true);
+            tick=Field(garrison,0x040000da,"StrongholdStaticPreview.StoneDriver","tick",typeof(Action),true,false);
+            capturedButton=Field(garrison,0x04000106,closure.FullName,"garrisonButton",buttonType,false,false);
+            capturedAction=Field(garrison,0x04000107,closure.FullName,"placementAction",actionType,false,false);
+            buttonPlacement=Field(garrison,0x04000043,buttonType.FullName,"placement",actionType,false,true);
+            actionPlacement=Field(garrison,0x04000061,actionType.FullName,"placement",nativeType,false,true);
+            hud=Field(garrison,0x04000044,buttonType.FullName,"hud",typeof(CrusaderDE.HUD_Main),false,false);
+            menu=Field(garrison,0x04000045,buttonType.FullName,"menu",typeof(Grid),false,false);
+            custom=Field(garrison,0x04000046,buttonType.FullName,"garrison",typeof(Button),false,false);
+            stone=Field(garrison,0x04000047,buttonType.FullName,"nativeStone",typeof(Button),false,false);
+            failed=Field(garrison,0x04000051,buttonType.FullName,"failed",typeof(bool),false,false);
+            callback=Method(garrison,0x06000105,closure.FullName,"<Start>b__9",typeof(void),false);
+            place=Method(garrison,0x06000041,buttonType.FullName,"PlaceForAudit",typeof(bool),false);
+            crusader=Method(garrison,0x06000042,buttonType.FullName,"CrusaderForAudit",typeof(bool),false);
+            visible=Method(garrison,0x06000037,buttonType.FullName,"get_Visible",typeof(bool),false);
+            four=Method(garrison,0x06000038,buttonType.FullName,"get_AllFourVisible",typeof(bool),false);
+            isCustom=Method(garrison,0x0600000b,nativeType.FullName,"IsLiveCustomOrigin",typeof(bool),false,typeof(int),typeof(int));
+            ordinary=Method(garrison,0x06000009,nativeType.FullName,"GetOrdinaryBarracksId",typeof(int),false,typeof(int));
+            mapperAvailable=Method(sdk,0x06000096,"ByzantineSdk.GameMapperAPI","get_IsAvailable",typeof(bool),true);
+            Type mapperApi=mapperAvailable.DeclaringType, barracksApi=sdk.GetType("ByzantineSdk.GameBarracksVariantAPI",true);
+            Require((int)mapperApi.GetField("CapabilityVersion",Declared).GetRawConstantValue()==1 &&
+                (int)barracksApi.GetField("CapabilityVersion",Declared).GetRawConstantValue()==1,"SDK capability differs");
+            barracksAvailable=Method(sdk,0x0600003e,barracksApi.FullName,"get_IsAvailable",typeof(bool),true);
+            MethodInfo sync=Method(sdk,0x060000cd,"ByzantineSdk.GameSimulationAPI","get_SyncRoot",typeof(object),true);
+            Require(ReferenceEquals(sync.Invoke(null,null),run.EngineLock),"SDK/engine synchronization owners differ");
+            startedArgs=sdk.GetType("ByzantineSdk.MapperStartedEventArgs",true);
+            placementArgs=sdk.GetType("ByzantineSdk.MapperPlacementEventArgs",true);
+            startedHook=Hook(0x04000070,"OnStarted",startedArgs);
+            placementHook=Hook(0x04000071,"OnPlacement",placementArgs);
+            CopyStarted=Sampler(startedArgs,false); CopyPlacement=Sampler(placementArgs,true);
+            QualifyManagedBodies(); QualifyNamedReadbackSurface(); QualifyEventsAndNoesis();
+        }
+        private Module Pin(string name,string sha,string mvid)
+        {
+            Assembly[] a=AppDomain.CurrentDomain.GetAssemblies().Where(x=>x.GetName().Name==name).ToArray();
+            Require(a.Length==1 && !a[0].IsDynamic && !string.IsNullOrEmpty(a[0].Location),"Loaded assembly is absent/ambiguous: "+name);
+            Require(a[0].ManifestModule.ModuleVersionId==Guid.Parse(mvid) && Evidence.Sha256File(a[0].Location)==sha,"Loaded/disk identity differs: "+name);
+            using(var disk=Mono.Cecil.ModuleDefinition.ReadModule(a[0].Location))
+                Require(disk.Mvid==a[0].ManifestModule.ModuleVersionId,"Loaded/disk MVID differs: "+name);
+            run.Ev.Json("type","s4-loaded-contract","assembly",name,"location",a[0].Location,
+                "sha256",sha,"loadedMvid",a[0].ManifestModule.ModuleVersionId.ToString(),"diskMvidMatched",true);
+            return a[0].ManifestModule;
+        }
+        private static void Require(bool pass,string reason) { if(!pass) throw new InvalidOperationException(reason); }
+        private static FieldInfo Field(Module m,int token,string type,string name,Type value,bool isStatic,bool readOnly)
+        {
+            var f=m.ResolveField(token);
+            Require(f!=null && f.Module==m && f.DeclaringType.FullName==type && f.Name==name && f.FieldType==value &&
+                f.IsStatic==isStatic && f.IsInitOnly==readOnly && f.DeclaringType.GetFields(Declared).Contains(f),"Declared field differs: "+type+"."+name);
+            bool publicField=type.StartsWith("ByzantineSdk.GameMapperAPI",StringComparison.Ordinal) ||
+                (type=="CrusaderDE.MainViewModel" && name!="instance" && name!="_MEMode" && name!="_show_HUD_Main") || type=="SHCDESE.Interop.GameBuilding" ||
+                type=="SHCDESE.EventAPI.BuildingR3EventHooks" || type.Contains("<>c__DisplayClass4_0");
+            Require(publicField?f.IsPublic:f.IsPrivate,"Declared field access differs: "+type+"."+name);
+            return f;
+        }
+        private static MethodInfo Method(Module m,int token,string type,string name,Type result,bool isStatic,params Type[] args)
+        {
+            var f=m.ResolveMethod(token) as MethodInfo;
+            Require(f!=null && f.Module==m && f.DeclaringType.FullName==type && f.Name==name && f.ReturnType==result &&
+                f.IsStatic==isStatic && f.GetParameters().Select(p=>p.ParameterType).SequenceEqual(args) &&
+                f.DeclaringType.GetMethods(Declared).Contains(f),"Declared method differs: "+type+"."+name);
+            return f;
+        }
+        private object Hook(int token,string name,Type argument)
+        {
+            Type expected=typeof(R3EventHook<>).MakeGenericType(argument);
+            var f=Field(sdk,token,"ByzantineSdk.GameMapperAPI",name,expected,true,true);
+            object value=f.GetValue(null); Require(value!=null,"SDK hook object absent: "+name); return value;
+        }
+        private Func<object,S4Event> Sampler(Type args,bool placement)
+        {
+            var p=Expression.Parameter(typeof(object),"value"); var typed=Expression.Convert(p,args);
+            var members=new System.Collections.Generic.List<MemberBinding>();
+            void Bind(string destination,Expression value) => members.Add(Expression.Bind(typeof(S4Event).GetField(destination,Declared),value));
+            Bind("Kind",Expression.Constant(placement?S4EventKind.Mapper:S4EventKind.Start));
+            var phase=Expression.Property(typed,nameof(EventHookBase.Phase));
+            Bind("Phase",Expression.Condition(Expression.Equal(phase,Expression.Constant(EventHookPhase.Pre)),Expression.Constant(0),
+                Expression.Condition(Expression.Equal(phase,Expression.Constant(EventHookPhase.Post)),Expression.Constant(1),Expression.Constant(-1))));
+            Expression Getter(int token,string name,Type result) => Expression.Call(typed,Method(sdk,token,args.FullName,"get_"+name,result,false));
+            Bind("Mapper",Getter(placement?0x0600008a:0x06000087,"Mapper",typeof(int)));
+            if(!placement) Bind("Return",Expression.Convert(Getter(0x06000088,"Result",typeof(int)),typeof(long)));
+            else
+            {
+                Bind("X",Getter(0x0600008b,"CursorTileX",typeof(int))); Bind("Y",Getter(0x0600008c,"CursorTileY",typeof(int)));
+                Bind("Size",Getter(0x0600008d,"Size",typeof(int))); Bind("Player",Getter(0x0600008e,"PlayerId",typeof(int)));
+                Bind("InGame",Getter(0x0600008f,"InGame",typeof(bool))); Bind("Constructing",Getter(0x06000090,"ConstructingOnly",typeof(bool)));
+                Bind("Mouse",Getter(0x06000091,"MouseState",typeof(int))); Bind("Skip",Getter(0x06000093,"SkipOriginal",typeof(bool)));
+            }
+            return Expression.Lambda<Func<object,S4Event>>(Expression.MemberInit(Expression.New(typeof(S4Event)),members),p).Compile();
+        }
+        internal IDisposable SubscribeSdk(bool placement,Action<object> receive)
+        {
+            var m=typeof(S4GarrisonBindings).GetMethod(nameof(Subscribe),BindingFlags.NonPublic|BindingFlags.Static).MakeGenericMethod(placement?placementArgs:startedArgs);
+            return (IDisposable)m.Invoke(null,new[]{placement?placementHook:startedHook,receive});
+        }
+        private static IDisposable Subscribe<T>(object hook,Action<object> receive) where T:EventHookBase
+            => ((R3EventHook<T>)hook).Observable.Subscribe(value=>receive(value));
+
+        internal void OpenMenu() { Context(false); ViewModelReadiness.ReadLoaded().HUDmain.NewBuildScreenCastle(false); }
+        internal bool AcquireOwner()
+        {
+            Context(false); var d=tick.GetValue(null) as Delegate;
+            if(d==null) return false;
+            Require(d.GetInvocationList().Length==1 && d.Method.Module==garrison && d.Method.MetadataToken==callback.MetadataToken &&
+                d.Target!=null && d.Target.GetType()==closure,"Exact retained driver/closure ownership differs");
+            object b=capturedButton.GetValue(d.Target), a=capturedAction.GetValue(d.Target);
+            Require(b!=null && b.GetType()==buttonType && a!=null && a.GetType()==actionType &&
+                ReferenceEquals(buttonPlacement.GetValue(b),a),"Actual retained button/action chain differs");
+            object n=actionPlacement.GetValue(a);
+            Require(n!=null && n.GetType()==nativeType,"Actual native placement owner differs");
+            var vm=ViewModelReadiness.ReadLoaded();
+            var h=hud.GetValue(b) as CrusaderDE.HUD_Main;
+            var grid=menu.GetValue(b) as Grid; var c=custom.GetValue(b) as Button; var s=stone.GetValue(b) as Button;
+            if(h==null || grid==null || c==null || s==null) return false;
+            Require(ReferenceEquals(h,vm.HUDmain) && ReferenceEquals(grid,h.FindName("BuildMenuGrid")) &&
+                ReferenceEquals(s,h.FindName("ButtonBuildStoneBarracks")) && grid.Children.Contains(c),"Current HUD/namescope/menu membership differs");
+            Require(Equals(c.Tag,"Imperial Garrison") && Equals(c.CommandParameter,"STRUCT_BARRACKS_STONE") &&
+                Equals(s.CommandParameter,"STRUCT_BARRACKS_STONE") && s.Command!=null,"Actual current button/command identity differs");
+            if((bool)failed.GetValue(b) || !(bool)visible.Invoke(b,null) || !(bool)four.Invoke(b,null) ||
+                !c.IsEnabled || !c.IsHitTestVisible || c.Visibility!=Visibility.Visible) return false;
+            if(owner!=null) Require(ReferenceEquals(owner,b) && ReferenceEquals(action,a) && ReferenceEquals(native,n) &&
+                ReferenceEquals(actualHud,h) && ReferenceEquals(actualMenu,grid) && ReferenceEquals(actualCustom,c) && ReferenceEquals(actualStone,s) &&
+                ReferenceEquals(driver.Target,d.Target),"Previously admitted live owner changed");
+            driver=d; owner=b; action=a; native=n; actualHud=h; actualMenu=grid; actualCustom=c; actualStone=s;
+            return true;
+        }
+        internal void Context(bool requireMenu)
+        {
+            Require(Thread.CurrentThread.ManagedThreadId==thread,"S4 UI/action call left its main-thread owner");
+            var vm=ViewModelReadiness.ReadLoaded(); var d=global::Director.instance;
+            Require(vm!=null && vm.HUDmain!=null && global::MainControls.instance!=null && global::LineDrawing.instance!=null &&
+                global::EditorDirector.instance!=null && d!=null && d.SimRunning && !d.Paused && !d.MultiplayerGame &&
+                vm.IsMapEditorMode && vm.MEMode==1 && vm.Show_HUD_Main,"Initialized single-player editor owners/context unavailable");
+            int p=global::EditorDirector.instance.ActivePlayerID;
+            Require(p>=1 && p<=8 && (Player==0 || Player==p),"Active editor owner changed"); Player=p;
+            Require((bool)mapperAvailable.Invoke(null,null) && (bool)barracksAvailable.Invoke(null,null),"SDK capabilities did not survive startup");
+            if(requireMenu) Require(vm.SubMode==10 && vm.buildScreenID==1 && AcquireOwner(),"Current admitted four-button menu is unavailable");
+        }
+        internal bool Arm(bool garrisonButton) { Context(true); return (bool)(garrisonButton?place:crusader).Invoke(owner,null); }
+        internal void Reset() { Context(true); global::MainControls.instance.StopAllPlacement(); }
+        internal bool IsCustom(uint global,int player)
+        { Require(global<=int.MaxValue,"Current production identity API cannot accept this global id"); return (bool)isCustom.Invoke(native,new object[]{(int)global,player}); }
+        internal int Ordinary(int player) => (int)ordinary.Invoke(native,new object[]{player});
+        internal void NativeContext()
+        {
+            Require(Monitor.IsEntered(run.EngineLock),"Native admission/readback left the engine-lock owner");
+            Require(!SHCDESE.API.GameNetworkAPI.IsMultiplayerGame(),"Native network state is not a single-player editor session");
+        }
+        private static void QualifyManagedBodies()
+        {
+            Module m=typeof(global::MainControls).Module;
+            Il(Method(m,0x060005a0,"MainControls","StopAllPlacement",typeof(void),false),"7d6eadcb91f0384261fae090836f41aca018bb1a8d99ab022d08610229d8ec6c");
+            Il(Method(m,0x06001b95,"CrusaderDE.HUD_Main","NewBuildScreenCastle",typeof(void),false,typeof(bool)),"329928f32ee13d24f34bad359138822006e22f1c9132654bd93d5d71cbe036a6");
+            Il(Method(m,0x06000106,"EngineInterface","PlaceMapperItem",typeof(void),true,typeof(int),typeof(int),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(bool),typeof(int)),"8e45e0171d7454243d65bd6176ce1a7052dde4bf8f54049e81c7b626f4c37041");
+            Field(m,0x04000a0e,"CrusaderDE.MainViewModel","HUDmain",typeof(CrusaderDE.HUD_Main),false,false);
+            Field(m,0x04000a03,"CrusaderDE.MainViewModel","instance",typeof(CrusaderDE.MainViewModel),true,false);
+            Field(m,0x04000a2f,"CrusaderDE.MainViewModel","buildScreenID",typeof(int),false,false);
+            Field(m,0x04000a32,"CrusaderDE.MainViewModel","SubMode",typeof(int),false,false);
+            Field(m,0x04000a39,"CrusaderDE.MainViewModel","IsMapEditorMode",typeof(bool),false,false);
+            Method(m,0x06000eeb,"CrusaderDE.MainViewModel","get_MEMode",typeof(int),false);
+            Method(m,0x06001008,"CrusaderDE.MainViewModel","get_Show_HUD_Main",typeof(bool),false);
+            Method(m,0x06000581,"MainControls","get_CurrentAction",typeof(int),false);
+            Method(m,0x06000585,"MainControls","get_CurrentSubAction",typeof(int),false);
+        }
+        private static void Il(MethodInfo method,string expected)
+        {
+            byte[] code=method.GetMethodBody()?.GetILAsByteArray(); Require(code!=null,"Managed body absent: "+method.Name);
+            using(var sha=System.Security.Cryptography.SHA256.Create())
+                Require(BitConverter.ToString(sha.ComputeHash(code)).Replace("-","").ToLowerInvariant()==expected,"Raw managed IL differs: "+method.Name);
+        }
+        private static void QualifyNamedReadbackSurface()
+        {
+            Module m=typeof(SHCDESE.Interop.GameBuilding).Module; Type t=typeof(SHCDESE.Interop.GameBuilding);
+            string[] names={"r_AliveState","r_BuildingType","r_PlayerIdOwner","r_GlobalId","r_TilePositionXBegin","r_TilePositionYBegin","r_OccupyTileGridSize","r_StoneQuarry_StockPileBuildingId"};
+            int[] tokens={0x04000692,0x04000693,0x04000695,0x04000696,0x0400069d,0x0400069e,0x040006a1,0x040006cf};
+            Type[] types={typeof(SHCDESE.Interop.Enums.AliveState),typeof(SHCDESE.Interop.eStructs),typeof(ushort),typeof(uint),typeof(ushort),typeof(ushort),typeof(uint),typeof(ushort)};
+            for(int i=0;i<names.Length;i++) Field(m,tokens[i],t.FullName,names[i],types[i],false,false);
+            Type buildings=typeof(SHCDESE.API.GameBuildingManagerAPI), tiles=typeof(SHCDESE.API.GameTileManagerAPI);
+            Method(m,0x06000a22,buildings.FullName,"GetBuildingsAsSpan",typeof(Span<SHCDESE.Interop.GameBuilding>),false);
+            Method(m,0x06000a23,buildings.FullName,"TryGetBuildingById",typeof(bool),false,typeof(int),t.MakePointerType().MakeByRefType());
+            Method(m,0x06000c86,tiles.FullName,"GetTileId",typeof(int),false,typeof(int),typeof(int));
+            Method(m,0x06000c9a,tiles.FullName,"GetTileBuildingId",typeof(ushort),false,typeof(int));
+            Method(m,0x06000ca2,tiles.FullName,"IsTileWalkableAndUnoccupied",typeof(bool),false,typeof(int));
+            Method(m,0x06000ca3,tiles.FullName,"IsTileInsideMapBounds",typeof(bool),false,typeof(int),typeof(int));
+            Method(m,0x06000ca4,tiles.FullName,"IsValidTileId",typeof(bool),false,typeof(int));
+            MethodInfo network=typeof(SHCDESE.API.GameNetworkAPI).GetMethod("IsMultiplayerGame",Declared);
+            Require(network!=null && network.IsPublic && network.IsStatic && network.ReturnType==typeof(bool) &&
+                network.GetParameters().Length==0,"Published native network-state getter differs");
+            // These are the current production SDK's named identity/footprint and
+            // linked-training-ground roles; no N-fields, offsets or End fields.
+        }
+        private static void QualifyEventsAndNoesis()
+        {
+            Module se=typeof(EventHookBase).Module;
+            Method(se,0x06000518,typeof(EventHookBase).FullName,"get_Phase",typeof(EventHookPhase),false);
+            Type hooks=typeof(BuildingR3EventHooks);
+            Field(se,0x0400287f,hooks.FullName,"OnBuildingSpawn",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildingSpawnEventArgs>),true,true);
+            Field(se,0x04002882,hooks.FullName,"OnBuildStructure",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildStructureEventArgs>),true,true);
+            Field(se,0x0400288a,hooks.FullName,"OnPlacementValidation",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildingPlacementValidationEventArgs>),true,true);
+            // Callback properties are declared public scalar getters on the
+            // hash/MVID-pinned types, not reflection-invoked in callbacks.
+            void Getter(Type type,string name,Type result)
+            {
+                var p=type.GetProperty(name,Declared); var g=p?.GetGetMethod();
+                Require(g!=null && !g.IsStatic && g.ReturnType==result && g.GetParameters().Length==0,"Declared event getter differs: "+type.FullName+"."+name);
+            }
+            Type spawn=typeof(SHCDESE.EventAPI.Buildings.BuildingSpawnEventArgs), build=typeof(SHCDESE.EventAPI.Buildings.BuildStructureEventArgs), validation=typeof(SHCDESE.EventAPI.Buildings.BuildingPlacementValidationEventArgs);
+            foreach(var t in new[]{spawn,build,validation}) foreach(string n in new[]{"PlayerId","TileX","TileY"}) Getter(t,n,typeof(int));
+            Getter(spawn,"Building",typeof(SHCDESE.Interop.eStructs)); Getter(spawn,"BuildingScale",typeof(int)); Getter(spawn,"ReturnValue",typeof(long));
+            Getter(build,"Mappers",typeof(SHCDESE.Interop.eMappers)); Getter(build,"BuildingScaleUnknown",typeof(int)); Getter(build,"IsFree",typeof(bool));
+            Method(se,0x06000887,build.FullName,"get_Unknown1",typeof(int),false);
+            Getter(validation,"Mappers",typeof(SHCDESE.Interop.eMappers)); Getter(validation,"Unknown1",typeof(int)); Getter(validation,"ForceBlockPlacementState",typeof(bool));
+            Module n=typeof(Grid).Module;
+            Method(n,0x06001214,"Noesis.FrameworkElement","FindName",typeof(object),false,typeof(string));
+            Method(n,0x06002d25,"Noesis.Panel","get_Children",typeof(UIElementCollection),false);
+            Require(typeof(UIElementCollection).GetMethod("Contains",new[]{typeof(UIElement)})?.MetadataToken==0x0600087e,"Noesis collection membership differs");
+            Method(n,0x06000b6c,"Noesis.ButtonBase","get_Command",typeof(System.Windows.Input.ICommand),false);
+            Method(n,0x06000b77,"Noesis.ButtonBase","get_CommandParameter",typeof(object),false);
+            Method(n,0x06001274,"Noesis.FrameworkElement","get_Tag",typeof(object),false);
+            Method(n,0x0600389d,"Noesis.UIElement","get_IsEnabled",typeof(bool),false);
+            Method(n,0x060038a0,"Noesis.UIElement","get_IsHitTestVisible",typeof(bool),false);
+            Method(n,0x060038bd,"Noesis.UIElement","get_Visibility",typeof(Visibility),false);
+        }
+    }
+}

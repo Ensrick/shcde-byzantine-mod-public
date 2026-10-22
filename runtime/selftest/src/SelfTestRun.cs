@@ -66,6 +66,7 @@ namespace ByzantineSelfTest
         private ScenarioS1 _s1;
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
         private S3EconomicFixture _s3;
+        private ScenarioS4GarrisonEditor _s4;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
 
@@ -126,6 +127,7 @@ namespace ByzantineSelfTest
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
+            if (Decision.Scenario == "S4") Ev.Expect(ScenarioS4GarrisonEditor.CheckInputs, ScenarioS4GarrisonEditor.CheckControl, ScenarioS4GarrisonEditor.CheckGarrison, ScenarioS4GarrisonEditor.CheckCleanup);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
                 "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : "batch", "graphics_flag", Decision.GraphicsStartup,
                 "batch_mode", Application.isBatchMode, "private_desktop", Decision.DesktopName, "utc", Evidence.Utc());
@@ -184,7 +186,7 @@ namespace ByzantineSelfTest
         /// <summary>Seconds until the run's hard deadline (-byz-deadline).</summary>
         internal float SecondsLeft => _hardDeadline - Time.realtimeSinceStartup;
 
-        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : null;
+        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : null;
 
         private void Advance(Stage stage, float seconds)
         {
@@ -208,7 +210,7 @@ namespace ByzantineSelfTest
                 }
                 if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
-                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3.Tick(now)) Finish(); return; }
+                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s4.Tick(now)) Finish(); return; }
                 bool graphicsStage = _stage == Stage.GraphicsStartup;
                 if (now < _next)
                 {
@@ -277,6 +279,12 @@ namespace ByzantineSelfTest
                         if (Decision.Scenario == "S2")
                         {
                             _s2 = new ScenarioS2(this);
+                            _stage = Stage.Scenario;
+                            return;
+                        }
+                        if (Decision.Scenario == "S4")
+                        {
+                            _s4 = new ScenarioS4GarrisonEditor(this);
                             _stage = Stage.Scenario;
                             return;
                         }
@@ -707,6 +715,7 @@ namespace ByzantineSelfTest
             Capture.RolloverWitness?.StopG0();
             if (Decision.GraphicsStartup) PresentCallbackProbe.Stop();
             _stage = Stage.Done;
+            try { _s4?.Dispose(); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S4 cleanup: " + ex.Message); }
             try { _s3?.Dispose(); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S3 cleanup: " + ex.Message); }
             try { _s2?.Abort("the run finished before S2 did"); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S2 early stop: " + ex.Message); }
             try

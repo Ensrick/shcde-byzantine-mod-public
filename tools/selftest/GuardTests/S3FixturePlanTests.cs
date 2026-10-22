@@ -273,6 +273,168 @@ namespace ByzantineSelfTest.GuardTests
                 observerAttempts == 2 && releases == 2 && oldEventWrites == 2 && faults == 1);
         }
 
+        private sealed class TargetCellProbe
+        {
+            internal bool Module = true, SameAfter = true, ChangeRowAfter;
+            internal ulong Row = 42;
+            internal int Id = 1234, ModuleReads, RowReads, FootprintReads, FootprintAssignments, IdReads, FlagReads, HeightReads, AfterReads, X, Y;
+            internal int? FlagId, HeightId;
+            internal uint Flags = 0x80000030;
+            internal byte Height = 255;
+            internal string FailAt;
+            private void At(string stage) { if (FailAt == stage) throw new FormatException("controlled " + stage); }
+            internal int Reads => ModuleReads + RowReads + FootprintReads + IdReads + FlagReads + HeightReads + AfterReads;
+            internal S3TargetCellObservation Read(S3TargetCellObserver observer, int index = 0, bool before = true,
+                int thread = 7, int x = S3EconomicContract.TargetCellX, int y = S3EconomicContract.TargetCellY,
+                ulong published = 10, ulong cached = 10)
+                => observer.Capture(index, before, thread, x, y, published, cached,
+                    () => { ModuleReads++; At("module"); return Module; },
+                    () => { RowReads++; At("row"); if (RowReads == 2) At("row-after"); return ChangeRowAfter && RowReads == 2 ? Row + 1 : Row; },
+                    value => { FootprintReads++; At("footprint"); value.FootprintCount = -1; FootprintAssignments++; At("footprint-partial"); value.FootprintX = int.MaxValue; FootprintAssignments++; value.FootprintY = int.MinValue; FootprintAssignments++; },
+                    (tx, ty) => { IdReads++; At("tile-id"); X = tx; Y = ty; return Id; },
+                    id => { FlagReads++; FlagId = id; At("flags"); return Flags; },
+                    id => { HeightReads++; HeightId = id; At("height"); return Height; },
+                    () => { AfterReads++; At("receiver-after"); return SameAfter; });
+        }
+
+        private static S3TargetCellObserver NewTargetObserver()
+        { var observer = new S3TargetCellObserver(); observer.Reset(7); return observer; }
+
+        private static void TargetCellGuards()
+        {
+            var probe = new TargetCellProbe(); var observer = NewTargetObserver(); var value = probe.Read(observer);
+            T("production target reader retains raw scalars and one fixed cell without footprint traversal",
+                value.Status == "complete" && value.RowIndex == 1158 && value.TileId == 1234 && value.DerivedRowStart == 858 &&
+                value.Flags == 0x80000030 && value.Height == 255 && value.FootprintCount == -1 &&
+                value.FootprintX == int.MaxValue && value.FootprintY == int.MinValue &&
+                probe.X == 376 && probe.Y == 386 && probe.IdReads == 1 && probe.FlagReads == 1 && probe.HeightReads == 1 && probe.FootprintReads == 1 &&
+                probe.FlagId == 1234 && probe.HeightId == 1234);
+            T("retained argument mismatch is a separate fixed-target interpretation marker",
+                S3EconomicContract.FixedTargetMatches(new S3PrefabDiagnosticArgs(1, 376, 386, 60, 7, 0, true)) == true &&
+                S3EconomicContract.FixedTargetMatches(new S3PrefabDiagnosticArgs(1, 377, 386, 60, 7, 0, true)) == false &&
+                S3EconomicContract.FixedTargetMatches(new S3PrefabDiagnosticArgs(1, 376, 386, 61, 7, 0, true)) == false &&
+                S3EconomicContract.FixedTargetMatches(null) == null && probe.X == 376 && probe.Y == 386);
+            foreach (var xy in new[] { (-1, 386), (800, 386), (376, -1), (376, 800) })
+            {
+                probe = new TargetCellProbe(); value = probe.Read(NewTargetObserver(), x: xy.Item1, y: xy.Item2);
+                T("target coordinate gate prevents every added reader " + xy, value.Status == "coordinates" && probe.Reads == 0);
+            }
+            foreach (int coordinate in new[] { 0, 799 })
+            {
+                probe = new TargetCellProbe(); value = probe.Read(NewTargetObserver(), x: coordinate, y: coordinate);
+                T("target coordinate edges use exact row element index " + coordinate,
+                    value.Status == "complete" && value.RowIndex == 3 * coordinate && probe.IdReads == 1);
+            }
+            foreach (int id in new[] { -1, 0, 320799, 320800 })
+            {
+                probe = new TargetCellProbe { Id = id }; value = probe.Read(NewTargetObserver());
+                bool valid = id == 0 || id == 320799;
+                T("production packed-index gate suppresses flags/height before unsafe span access " + id,
+                    value.TileId == id && value.FootprintCount == -1 && value.Status == (valid ? "complete" : "tile-id-range") &&
+                    probe.FlagReads == (valid ? 1 : 0) && probe.HeightReads == (valid ? 1 : 0) &&
+                    probe.FlagId == (valid ? (int?)id : null) && probe.HeightId == (valid ? (int?)id : null));
+            }
+            foreach (int index in new[] { -1, 16 })
+            {
+                probe = new TargetCellProbe(); value = probe.Read(NewTargetObserver(), index: index);
+                T("target record bound makes no added reader call " + index, value.Status == "record-limit" && probe.Reads == 0);
+            }
+            probe = new TargetCellProbe(); observer = NewTargetObserver(); bool allSixteen = true;
+            for (int index = 0; index < 16; index++)
+                allSixteen &= probe.Read(observer, index: index, before: index == 0).Status == "complete";
+            int sixteenReads = probe.Reads;
+            value = probe.Read(observer, index: 16, before: false);
+            T("production observer accepts sixteen sequential records then seventeenth invokes no reader",
+                allSixteen && value.Status == "record-limit" && probe.Reads == sixteenReads &&
+                probe.ModuleReads == 16 && probe.RowReads == 32 && probe.FootprintReads == 16 &&
+                probe.IdReads == 16 && probe.FlagReads == 16 && probe.HeightReads == 16 && probe.AfterReads == 16);
+            probe = new TargetCellProbe(); value = probe.Read(NewTargetObserver(), thread: 8);
+            T("wrong-thread target capture performs no reader", value.Status == "thread" && probe.Reads == 0);
+            foreach (var identity in new[] { (0UL, 0UL), (10UL, 11UL) })
+            {
+                probe = new TargetCellProbe(); value = probe.Read(NewTargetObserver(), published: identity.Item1, cached: identity.Item2);
+                T("zero/mismatched receiver prevents new target reads " + identity, value.Status == "receiver-or-baseline" && probe.Reads == 0);
+            }
+            probe = new TargetCellProbe { Module = false }; value = probe.Read(NewTargetObserver());
+            T("pending or wrong module stops before row/footprint/tile memory getters", value.Status == "module" && probe.ModuleReads == 1 && probe.RowReads == 0 && probe.FootprintReads == 0);
+            probe = new TargetCellProbe(); value = probe.Read(NewTargetObserver(), index: 1, before: false);
+            T("late capture cannot invent a before-call baseline", value.Status == "receiver-or-baseline" && probe.Reads == 0);
+            probe = new TargetCellProbe { Row = 0 }; observer = NewTargetObserver(); value = probe.Read(observer);
+            probe.Row = 42; int reads = probe.Reads; var later = probe.Read(observer, index: 1, before: false);
+            T("null before-row baseline remains unknown with no later relatch", value.Status == "row-null-or-changed" && later.Status == "receiver-or-baseline" && probe.Reads == reads);
+            probe = new TargetCellProbe(); observer = NewTargetObserver(); probe.Read(observer); probe.Row = 43;
+            value = probe.Read(observer, index: 1, before: false);
+            T("later changed row pointer stops before second footprint/cell read", value.Status == "row-null-or-changed" && probe.FootprintReads == 1 && probe.IdReads == 1);
+            probe = new TargetCellProbe(); observer = NewTargetObserver(); probe.Read(observer); reads = probe.Reads;
+            value = probe.Read(observer, index: 1, before: false, published: 11, cached: 11);
+            T("later matching pair still must equal before-call receiver", value.Status == "receiver-or-baseline" && probe.Reads == reads);
+            foreach (bool rowChange in new[] { false, true })
+            {
+                probe = new TargetCellProbe { ChangeRowAfter = rowChange, SameAfter = rowChange };
+                value = probe.Read(NewTargetObserver());
+                T("post-read provenance loss discards all added memory payload " + rowChange,
+                    value.Status == "unstable" && value.TileId == null && value.DerivedRowStart == null && value.Flags == null && value.Height == null &&
+                    value.FootprintCount == null && value.FootprintX == null && value.FootprintY == null && probe.IdReads == 1);
+            }
+            foreach (uint raw in new uint[] { 0, 16, 32, 48, 0x80000000 })
+            {
+                probe = new TargetCellProbe { Flags = raw }; value = probe.Read(NewTargetObserver());
+                T("raw target flag bits preserved without placement verdict " + raw,
+                    value.Flags == raw && (value.Flags.Value & S3EconomicContract.TargetBorderMask) == (raw & 48U));
+            }
+            probe = new TargetCellProbe { Height = 0 }; value = probe.Read(NewTargetObserver());
+            T("raw zero height remains an available byte rather than missing data", value.Status == "complete" && value.Height == 0 && probe.HeightReads == 1 && probe.HeightId == probe.Id);
+        }
+
+        private static void TargetCellFailureIsolation()
+        {
+            foreach (string stage in new[] { "module", "row", "row-after", "footprint", "footprint-partial", "tile-id", "flags", "height", "receiver-after" })
+            {
+                var original = new InvalidOperationException("original one-call fault");
+                var probe = new TargetCellProbe { FailAt = stage }; var observer = NewTargetObserver();
+                Exception observed = null; S3TargetCellObservation value = null;
+                int emissions = 0, faults = 0, releases = 0, oldWrites = 0;
+                try
+                {
+                    try { ThrowOriginalForObserverRegression(original); }
+                    finally
+                    {
+                        S3PrefabObserverEmission.Complete(() => { emissions++; value = probe.Read(observer); },
+                            () => { releases++; }, () => { oldWrites++; }, ref faults);
+                    }
+                }
+                catch (Exception ex) { observed = ex; }
+                T("production target reader fault preserves original stack and existing writer without retry " + stage,
+                    ReferenceEquals(observed, original) && observed.StackTrace?.Contains(nameof(ThrowOriginalForObserverRegression)) == true &&
+                    value?.Status == "fault" && value.Fault == "FormatException" && value.TileId == null && value.DerivedRowStart == null &&
+                    value.FootprintCount == null && value.FootprintX == null && value.FootprintY == null && value.Flags == null && value.Height == null &&
+                    value.FaultStage == (stage == "row" ? "row-before" : stage == "footprint-partial" ? "footprint" : stage) &&
+                    emissions == 1 && releases == 1 && oldWrites == 1 && faults == 0 &&
+                    probe.ModuleReads <= 1 && probe.RowReads <= 2 && probe.AfterReads <= 1 && probe.FootprintReads <= 1 && probe.IdReads <= 1 && probe.FlagReads <= 1 && probe.HeightReads <= 1);
+                if (stage == "row-after")
+                    T("row-after injection occurs after successful cell reads and prevents later baseline relatch",
+                        probe.RowReads == 2 && probe.IdReads == 1 && probe.FlagReads == 1 && probe.HeightReads == 1 && probe.AfterReads == 0 &&
+                        probe.Read(observer, index: 1, before: false).Status == "receiver-or-baseline" && probe.RowReads == 2);
+                if (stage == "footprint-partial")
+                    T("partial footprint injection follows exactly one successful scalar then discards it",
+                        probe.FootprintAssignments == 1 && probe.FootprintReads == 1 && probe.IdReads == 0 &&
+                        value.FootprintCount == null && value.FootprintX == null && value.FootprintY == null);
+            }
+            var legacyFailure = new ApplicationException("old event writer after target failure");
+            var failedReader = new TargetCellProbe { FailAt = "flags" }; var targetObserver = NewTargetObserver();
+            Exception legacyObserved = null; S3TargetCellObservation failedValue = null;
+            int emissionFaults = 0, oldAttempts = 0, cleanup = 0;
+            try
+            {
+                S3PrefabObserverEmission.Complete(() => { failedValue = failedReader.Read(targetObserver); },
+                    () => { cleanup++; }, () => { oldAttempts++; throw legacyFailure; }, ref emissionFaults);
+            }
+            catch (Exception ex) { legacyObserved = ex; }
+            T("target reader fault does not catch or retry the legacy writer failure",
+                ReferenceEquals(legacyObserved, legacyFailure) && failedValue?.Status == "fault" &&
+                oldAttempts == 1 && cleanup == 1 && emissionFaults == 0 && failedReader.FlagReads == 1 && failedReader.HeightReads == 0);
+        }
+
         internal static (int Passed, int Failed) Run()
         {
             passed = failed = 0;
@@ -346,6 +508,8 @@ namespace ByzantineSelfTest.GuardTests
             EconomicAdmission();
             PrefabDiagnosticPolicy();
             ObserverEmissionFailure();
+            TargetCellGuards();
+            TargetCellFailureIsolation();
             Console.WriteLine($"S3FixturePlanTests: {passed} PASS, {failed} FAIL");
             return (passed, failed);
         }

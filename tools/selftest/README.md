@@ -57,8 +57,8 @@ Plugin GUID `byzantine.selftest`, folder `ByzantineSelfTest`, never shipped. Its
 | no `-byz-selftest` (any letter case) | **Inactive**: returns at once, hooks and logs nothing |
 | `-byz-selftest` without either batch mode or explicit `-byz-graphics-startup` | **RefuseAndQuit**: one error line, `Application.Quit()` |
 | either mode with a missing/relative run folder, invalid or duplicate run/timing/scenario flags, or missing/mismatched `BYZ_SELFTEST_RUN` | **RefuseAndQuit** |
-| graphics combined with batch, a duplicate graphics flag, S1/S2/S3, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
-| valid batch activation, existing run folder, matching run environment, S0/S1/S2/S3 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
+| graphics combined with batch, a duplicate graphics flag, S1/S2/S3/S4, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
+| valid batch activation, existing run folder, matching run environment, S0/S1/S2/S3/S4 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 | valid nonbatch graphics activation, S0 only (default S0), all common checks, and `BYZ_SELFTEST_DESKTOP` exactly matching the actual current thread desktop `ByzSelfTest-<exact run id>-<32 lowercase hex>` | **Active**; marker `[ByzSelfTest] PRIVATE-DESKTOP GRAPHICS STARTUP SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 
 Only dependency: hard on `000shcdese` (it sorts first, so nothing moves; the harness loads after `byzantine.sdk`
@@ -584,3 +584,12 @@ layouts. Source review, compilation and eventual guarded native setup/hiring
 remain distinct gates. Existing employment timing, public stock setup and
 worker identity requirements remain; full Medium production/delivery/retry/
 save and author acceptance remain open.
+
+
+### S4 finite Imperial Garrison editor probe
+
+S4 preserves S1/S2/S3 behavior. After the normal disposable160 BUILD editor startup it qualifies the loaded/disk hashes, MVIDs, declared members and actual retained driver closure/current HUD/menu ownership of installed Garrison6e40723b and persistent-owner SDKed3b. It invokes the actual ordinary button command, requires a fresh cursor, makes the action5 mouse0 preview/mouse1 commit API calls, reads the ordinary native identity, uses public StopAllPlacement, then invokes the exact Garrison Place handler body and independently reads the new native main/three linked grounds and retained ordinary main/grounds. No Noesis pointer click or desktop input is synthesized. It neither calls direct variant creation nor bypasses a native rejection.
+
+Every side effect reserves its finite phase first. Existing SDK/SE callbacks copy at most128 primitive records per attempt; they add no native hook, mutable event write, hot reflection or logging. Final PASS is withheld until capture is disabled, all five subscriptions are disposed, callbacks are quiescent and final fault/overflow/identity evidence passes. The unchanged default resource contract is11GiB free RAM at start (7GiB reserve plus4GiB scenario allowance), at least12GiB job cap,480second runner/390second driver deadline. Use these defaults; this change does not add a forced resource floor for explicit non-S3 overrides. Existing install locks/watchdogs/full restoration remain unchanged.
+
+S4 covers handler/native API behavior and copied native identities only. Noesis hit testing, appearance, placement ghost, height/flatten behavior and sounds remain author QA; Skirmish affordability/recruitment/rally/network behavior are not established. Pure contract cases classify supplied records and never count as native coverage. S-GARRISON-01 remains open until its actual stages are independently verified.

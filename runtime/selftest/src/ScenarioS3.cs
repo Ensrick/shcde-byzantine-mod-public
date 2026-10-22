@@ -40,7 +40,7 @@ namespace ByzantineSelfTest
         private readonly List<Created> created = new List<Created>(MaxCreated);
         private readonly List<int> captured = new List<int>(MaxCreated);
         private IDisposable spawn, build, validation;
-        private const int DiagnosticLimit = 16;
+        private const int DiagnosticLimit = S3EconomicContract.DiagnosticRecordLimit;
         private sealed class DiagnosticValue
         {
             internal string Point, Fault;
@@ -49,6 +49,8 @@ namespace ByzantineSelfTest
             internal bool? Blocked, OverrideEnabled, OverrideValue, CustomRules, ForceBlock, SkipOriginal;
             internal S3PrefabDiagnosticArgs Args;
             internal bool HasArgs;
+            internal S3TargetCellObservation Inputs;
+            internal string InputFault;
         }
         private readonly DiagnosticValue[] diagnostics = new DiagnosticValue[DiagnosticLimit];
         private int diagnosticCount, diagnosticFaults, diagnosticEmissionFaults;
@@ -60,6 +62,7 @@ namespace ByzantineSelfTest
         private bool diagnosticMirrorObservationAttempted;
         private string diagnosticMirrorFault;
         private bool diagnosticPublicCallAttempted;
+        private readonly S3TargetCellObserver diagnosticInputObserver = new S3TargetCellObserver();
         private S3Footprint[] plan;
         private int[] scales;
         private Created existingKeep;
@@ -247,6 +250,24 @@ namespace ByzantineSelfTest
                 value.Blocked = tile.IsPlacementBlocked;
                 value.OverrideEnabled = tile.UsePlacementBlockedOverride;
                 value.OverrideValue = tile.PlacementBlockedOverrideValue;
+                // The optional block cannot replace old scalar evidence or
+                // escape into a producer callback / the single public call.
+                try
+                {
+                    value.Inputs = diagnosticInputObserver.Capture(diagnosticCount,
+                        point == "before-identical-call", value.Thread,
+                        S3EconomicContract.TargetCellX, S3EconomicContract.TargetCellY,
+                        value.PublishedReceiver, value.CachedViewReceiver,
+                        () => S3EconomicContract.TargetCellInputBindingsQualified &&
+                            typeof(GameTileManagerAPI).Module.ModuleVersionId.ToString("N") == S3EconomicContract.DiagnosticSeMvid,
+                        () => unchecked((ulong)tileApi.MapRowLookupTable),
+                        input => { input.FootprintCount = tile.BuildingFootprintCellCount; input.FootprintX = tile.BuildingFootprintCellOffsetX; input.FootprintY = tile.BuildingFootprintCellOffsetY; },
+                        tileApi.GetTileId, id => unchecked((uint)tileApi.GetTilePropertyFlag(id)), tileApi.GetTileHeight,
+                        () => SHCDESE.GameGlobals.GameGlobalsManager.Instance.GameTileManagerVA == value.PublishedReceiver &&
+                            unchecked((ulong)tileApi.GetTileManager().ToInt64()) == value.CachedViewReceiver && ReferenceEquals(tileApi.TileManager, tile));
+                    if (value.Inputs.Fault != null) diagnosticFaults++;
+                }
+                catch (Exception ex) { diagnosticFaults++; value.InputFault = ex.GetType().Name; }
             }
             catch (Exception ex) { diagnosticFaults++; value.Fault = ex.GetType().Name; }
             diagnostics[diagnosticCount++] = value;
@@ -257,7 +278,7 @@ namespace ByzantineSelfTest
             ulong before = 0, atPre = 0, after = 0;
             for (int i = 0; i < diagnosticCount; i++)
             {
-                var d = diagnostics[i]; var a = d.Args;
+                var d = diagnostics[i]; var a = d.Args; var input = d.Inputs;
                 if (d.Point == "before-identical-call") before = d.PublishedReceiver;
                 if (d.Point == "build-pre-subscriber") atPre = d.PublishedReceiver;
                 if (d.Point == "after-identical-call-retained-build-pre") after = d.PublishedReceiver;
@@ -274,7 +295,15 @@ namespace ByzantineSelfTest
                     "player", a.Player, "x", a.X, "y", a.Y, "mapper", a.Mapper,
                     "scaleOrValidatorA6", a.Scale, "unknown1OrValidatorA7", a.Unknown1,
                     "isFree", d.Point.StartsWith("validation-", StringComparison.Ordinal) ? (object)null : a.IsFree,
-                    "fault", d.Fault);
+                    "fault", d.Fault,
+                    "targetX", S3EconomicContract.TargetCellX, "targetY", S3EconomicContract.TargetCellY,
+                    "managedArgsTargetMatchesFixed", S3EconomicContract.FixedTargetMatches(d.HasArgs ? (S3PrefabDiagnosticArgs?)a : null),
+                    "targetInputStatus", d.InputFault != null ? "fault" : input?.Status ?? "prior-receiver-unavailable", "targetInputFault", d.InputFault ?? input?.Fault,
+                    "targetInputFaultStage", input?.FaultStage, "rowLutAddressBefore", input?.RowBefore, "rowLutAddressAfter", input?.RowAfter,
+                    "rowLutElementIndex", input?.RowIndex, "targetTileId", input?.TileId, "derivedRowStart", input?.DerivedRowStart,
+                    "targetLogicFlags", input?.Flags, "targetBorderBits", input != null && input.Flags.HasValue ? (object)(input.Flags.Value & S3EconomicContract.TargetBorderMask) : null,
+                    "targetHeight", input?.Height, "fixtureHeight", fixtureHeight,
+                    "footprintCount", input?.FootprintCount, "footprintOffsetX", input?.FootprintX, "footprintOffsetY", input?.FootprintY);
             }
             run.Ev.Json("type", "s3-prefab-diagnostic-boundary", "records", diagnosticCount,
                 "limit", DiagnosticLimit, "overflow", diagnosticOverflow, "faults", diagnosticFaults,
@@ -282,6 +311,7 @@ namespace ByzantineSelfTest
                 "retainedBuildPreMatchesRequest", diagnosticBuildPre != null && BuildArgs(diagnosticBuildPre).Same(
                     new S3PrefabDiagnosticArgs(Owner, plan[cursor].X, plan[cursor].Y, (int)Buildings[cursor].Mapper, plan[cursor].Scale, 0, true)),
                 "nativeGuardBranchObserved", false,
+                "targetInputScope", "one fixed requested cell; sequential qualified public getter reads, not a full footprint, native domain byte, helper result, actual native receiver or branch trace",
                 "limitReason", "typed validation Post subscriber precedes possible later subscribers; blocked getter/field snapshots alone are not a native branch trace");
             run.Ev.Json("type", "s3-prefab-mirror-observation", "point", "existing-high-pre-after-producer-mirror-branch",
                 "setting", "SHCDESE.DebugMenu.DebugMenuManager._mirrorTool.BuildingMirrorEnabled",
@@ -433,6 +463,7 @@ namespace ByzantineSelfTest
             events = highPre = highPost = highFiltered = corePre = corePost = nullEvents = wrongPhase = wrongOwner = badReturn = 0;
             placing = true; long result = 0; string callError = null;
             diagnosticCount = diagnosticFaults = diagnosticEmissionFaults = 0; diagnosticOverflow = false;
+            diagnosticInputObserver.Reset(Environment.CurrentManagedThreadId);
             diagnosticBuildPre = null; diagnosticValidationPre = null;
             diagnosticPublicCallAttempted = false;
             diagnosticMirrorObservationAttempted = false; diagnosticMirrorEnabled = null;
