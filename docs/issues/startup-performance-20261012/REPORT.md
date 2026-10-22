@@ -1516,3 +1516,44 @@ called, and no candidate probe was activated. Installed Heraldry remains
 readback found8.980GiB physical available, below the11GiB native start guard;
 there is no installation or native-run admission. Existing issues and all
 art/project acceptance states remain unchanged.
+## October22: installed Heraldry0.1.5, actual G0 and S1
+
+The maintained one-DLL transaction installed Heraldry0.1.5/c331 from source
+cd2f, retaining the verified014/53b backup and passing exact rollback dry-run.
+Whole native ABI is32targets/0errors/14existing warnings; other107DLLs,
+338Heraldry assets,233configs, SE5cb/Framework034 and environment are preserved.
+
+Actual private-desktop G0 reached the menu in the external observation interval
+**29.1659–29.4303s**, nearest main-process private memory**6.200GiB**.
+There is no matched speedup or cache-controlled comparison. G0 remains raw
+FAIL:9PASS/1AnimalsFAIL, known Border Rider refusal,5Unity blocks and native AV
+report/dump retained.
+
+Actual batch S1 observed**35complete cold Ready/capture/hash chains**,70nested
+verified texture loads,**zero direct Ready colour rereads** and1,031successful
+standing realizations under exact015/c331 owner identity. All2,884observed
+operation IDs are unique/contiguous with complete parents and successful valid
+clock records. The Heraldry global ArtSummary is absent: global drop/sink
+counters and failures outside these observed graphs remain unobserved.
+
+S1 remains raw**103PASS/2FAIL/9optional SKIP,0required SKIP**: Animals and
+PERF02, with10over-limit placement windows and worst Border Rider200.058ms.
+Job committed peak was9.97243GiB under12GiB. Both runs exited naturally0,
+completed all30restore actions, passed post-run ABI32/0errors/14warnings and
+preserved protected files/environment/history with lockfree closure. Retained
+actor handles exited/closed; an exact-creation game object still queryable at
+exit0 is distinguished from an active process. Animals/BR/nativeAV and PERF02
+remain OPEN. Batch scope does not establish GPU/pixels/audio, all pages/facings,
+performance improvement or readiness for user acceptance.
+
+Pinned closed evidence (SHA256):
+
+- [Install](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/heraldry015-install-1/postchecks-root-1/CLOSED_INSTALL_READBACK.json): `b9821bdbe9ae89b39c8eb924f4537fc5de08cd521ec764894017d19c0d7b7427`.
+
+- [Install supplement](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/heraldry015-install-1/postchecks-root-1/CLOSED_INSTALL_READBACK_SUPPLEMENT.json): `2fdcdfad9612cc9f073c1d722c51ad9787837bb1b97e4e89dc331b24cbe0b7dd`.
+
+- [G0](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/g0-heraldry015-1/CLOSED_ACTUAL_G0.json): `fbb937766b3e57ca5894d9aba8d0c85ccbc691fd440b7300dbab594ee45ea127`.
+
+- [S1](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s1-heraldry015-candidate-1/CLOSED_ACTUAL_S1.json): `945bf395c2ccf6bd49492b16732dce1d09128fdd3cf17897213fe79e20f8e80d`.
+
+- [S1 observed chains](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s1-heraldry015-candidate-1/CLOSED_STANDING_CHAIN_ANALYSIS.json): `f8428c859e46a6077b612f204c8cfa6b86e07cdd85958e5080dc763343e8aec6`.
