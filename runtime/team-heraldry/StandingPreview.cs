@@ -108,9 +108,14 @@ namespace ByzantineTeamHeraldry
         }
         private static Texture2D Texture(string path,string hash)
         {
+            byte[] verifiedBytes;
+            return TextureWithVerifiedBytes(path,hash,out verifiedBytes);
+        }
+        private static Texture2D TextureWithVerifiedBytes(string path,string hash,out byte[] verifiedBytes)
+        {
             ArtScopeGuard.Bootstrap(false);
             var size=DdsHeader.Size(ArtScopeGuard.ReadPrefix(path),path);
-            return DdsTexture.Load(path,hash,size.Item1,size.Item2,"ByzantineStanding_R4_"+Path.GetFileName(path));
+            return DdsTexture.LoadWithVerifiedBytes(path,hash,size.Item1,size.Item2,"ByzantineStanding_R4_"+Path.GetFileName(path),out verifiedBytes);
         }
         private static void Ready(Page p)
         {
@@ -120,10 +125,10 @@ namespace ByzantineTeamHeraldry
             Texture2D c=null,m=null;
             try
             {
-                c=Texture(p.ColourPath,p.ColourHash);m=Texture(p.MaskPath,p.MaskHash);
+                byte[] captureBytes;
+                c=TextureWithVerifiedBytes(p.ColourPath,p.ColourHash,out captureBytes);m=Texture(p.MaskPath,p.MaskHash);
                 if(c.width!=m.width || c.height!=m.height)throw new InvalidDataException("Standing mask dimensions differ");
                 foreach(var f in p.Entries.Values)if(f.Rect.width<=0 || f.Rect.height<=0 || f.Rect.x<0 || f.Rect.y<0 || f.Rect.x+f.Rect.width>c.width || f.Rect.y+f.Rect.height>c.height)throw new InvalidDataException("Standing frame outside page");
-                byte[] captureBytes=ArtScopeGuard.ReadAll(p.ColourPath);
                 ArtOperation capture=ArtScopeGuard.Begin("capture","StandingPreview.Ready");
                 try {SpriteArtwork.CaptureBytes(c,captureBytes);ArtScopeGuard.Complete(capture,0,0);}
                 catch(Exception error){ArtScopeGuard.Fail(capture,error);throw;}

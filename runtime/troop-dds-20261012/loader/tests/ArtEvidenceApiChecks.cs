@@ -66,8 +66,34 @@ internal static class ArtEvidenceApiChecks
         Check(module.AssemblyReferences.Select(r=>r.FullName).SequenceEqual(union),"exact original reference prefix plus declared current additions; no foreign dependency");
         return module.AssemblyReferences.Select(r=>r.Name).ToArray();
     }
+    private static void CheckStandingBufferContext(ModuleDefinition module,bool includeGuard)
+    {
+        const string seamName="UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::LoadWithVerifiedBytes(System.String,System.String,System.Int32,System.Int32,System.String,System.Byte[]&)";
+        const string loadName="UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Load(System.String,System.String,System.Int32,System.Int32,System.String)";
+        const string uploadName="UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Upload(System.Byte[],System.Int32,System.Int32,System.String)";
+        const string guardName="ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(System.String,System.String)";
+        var methods=Types(module.Types).SelectMany(t=>t.Methods).ToArray();
+        var seam=methods.Single(m=>m.FullName==seamName);
+        var load=methods.Single(m=>m.FullName==loadName);
+        Check(seam.IsAssembly&&seam.IsStatic&&seam.HasBody&&seam.Parameters.Last().IsOut,"uniquely named internal verified-buffer seam");
+        Check(load.IsPublic&&load.IsStatic&&load.HasBody,"original public Load signature remains");
+        var code=load.Body.Instructions.Where(i=>i.OpCode.Code!=Code.Nop).ToArray();
+        var calls=code.Where(i=>i.Operand is MethodReference).ToArray();
+        Check(calls.Length==1&&calls[0].OpCode.Code==Code.Call&&((MethodReference)calls[0].Operand).FullName==seamName,"public Load delegates exactly once to exact internal seam");
+        Code[] expected={Code.Ldarg_0,Code.Ldarg_1,Code.Ldarg_2,Code.Ldarg_3,Code.Ldarg_S,Code.Ldloca_S,Code.Call,Code.Ret};
+        Check(code.Select(i=>i.OpCode.Code).SequenceEqual(expected)&&((ParameterDefinition)code[4].Operand).Index==4,"public Load forwards all five arguments and only a call-local out buffer");
+        var allowed=new HashSet<string>(StringComparer.Ordinal){seamName,uploadName};if(includeGuard)allowed.Add(guardName);
+        var actual=methods.Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>i.Operand is MethodReference mr&&mr.DeclaringType.FullName=="ByzantineTroopDds.ArtEvidence"&&mr.Name=="ObserveOriginalArtContext")).Select(m=>m.FullName).ToArray();
+        Check(actual.Length==allowed.Count&&allowed.SetEquals(actual),"only exact internal DDS transaction, Upload and admitted guard observe original context");
+    }
     public static void Main(string[] args)
     {
+        if(args.Length==2&&args[0]=="--standing-buffer-seam")
+        {
+            using var seamModule=ModuleDefinition.ReadModule(args[1],new ReaderParameters{InMemory=true});
+            CheckStandingBufferContext(seamModule,true);
+            Console.WriteLine("PASS "+checks+" exact standing buffer seam metadata checks; full shipping helper API gate not exercised");return;
+        }
         bool timeSuccessor=args.Length==6&&args[3]=="--il-module-time-successor";
         bool il=args.Length==6&&(args[3]=="--il-module"||timeSuccessor);
         bool owning=args.Length==5&&args[3]=="--owner-module";
@@ -139,7 +165,8 @@ internal static class ArtEvidenceApiChecks
         var begin=evidence.Methods.Single(m=>m.Name=="Begin");
         Check(!begin.Body.Instructions.Any(i=>i.Operand is MethodReference m&&(m.Name=="BindTick"||m.Name=="ObserveOriginalArtContext")),"generic Begin never grants time context");
         var contextCallers=all.SelectMany(t=>t.Methods).Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>i.Operand is MethodReference mr&&mr.DeclaringType.FullName==evidence.FullName&&mr.Name=="ObserveOriginalArtContext")).Select(m=>m.FullName).ToArray();
-        Check(contextCallers.Length==((owning||il)?3:2)&&contextCallers.All(s=>s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Load(",StringComparison.Ordinal)||s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Upload(",StringComparison.Ordinal)||(owning||il)&&s.StartsWith("ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(",StringComparison.Ordinal)),"only exact DDS factories and source-owner guard observe original context");
+        Check(contextCallers.Length==((owning||il)?3:2),"exact original-context caller count");
+        CheckStandingBufferContext(module,(owning||il));
         var runtime=all.Single(t=>t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata");
         var strings=runtime.Methods.Where(m=>m.HasBody).SelectMany(m=>m.Body.Instructions).Where(i=>i.OpCode.Code==Code.Ldstr).Select(i=>(string)i.Operand).ToArray();
         using var contract=JsonDocument.Parse(File.ReadAllText(args[2]));

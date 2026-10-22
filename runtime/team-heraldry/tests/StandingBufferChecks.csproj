@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>$(TestWork)/obj/</BaseIntermediateOutputPath><MSBuildProjectExtensionsPath>$(TestWork)/obj/</MSBuildProjectExtensionsPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType><LangVersion>latest</LangVersion><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo><AssemblyName>StandingBufferChecks</AssemblyName><OutputPath>$(TestWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath><EnableNETAnalyzers>false</EnableNETAnalyzers></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(StandingSource)"/><Compile Include="$(DdsSource)"/>
+    <Compile Include="$(Repo)/runtime/team-heraldry/SpriteArtwork.cs"/><Compile Include="$(Repo)/runtime/team-heraldry/TeamArtworkPolicy.cs"/>
+    <Compile Include="$(Repo)/runtime/troop-dds-20261012/loader/DdsHeader.cs"/><Compile Include="$(Repo)/runtime/startup-hash-20261012/FastHash.cs"/>
+    <Compile Include="$(Repo)/runtime/startup-art-20261012/DdsArtScopeGuard.cs"/>
+    <Compile Include="StandingBufferChecks.cs"/><Compile Include="RecordingBoundary.cs"/>
+  </ItemGroup>
+  <Target Name="Inputs" BeforeTargets="BeforeBuild"><Error Condition="'$(TestWork)'=='' or '$(StandingSource)'=='' or '$(DdsSource)'=='' or '$(Repo)'==''" Text="Explicit pinned production source and owned output required."/></Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

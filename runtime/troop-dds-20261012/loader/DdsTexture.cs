@@ -61,12 +61,22 @@ namespace ByzantineTroopDds
 
         public static Texture2D Load(string path, string expectedHash, int width, int height, string name)
         {
+            byte[] verifiedBytes;
+            return LoadWithVerifiedBytes(path, expectedHash, width, height, name, out verifiedBytes);
+        }
+
+        // Same transaction for callers that also capture the verified upload identity.
+        // The caller owns this call-local buffer; the factory does not retain it.
+        internal static Texture2D LoadWithVerifiedBytes(string path, string expectedHash, int width, int height, string name, out byte[] verifiedBytes)
+        {
+            verifiedBytes = null;
             ArtEvidence.ObserveOriginalArtContext();
             using (ArtOperation operation = ArtEvidence.Begin("texture-load", path))
             {
                 try
                 {
-                    Texture2D texture = Upload(ReadVerified(path, expectedHash, width, height), width, height, name);
+                    verifiedBytes = ReadVerified(path, expectedHash, width, height);
+                    Texture2D texture = Upload(verifiedBytes, width, height, name);
                     operation.Complete(); return texture;
                 }
                 catch (Exception error) { operation.Fail(error); throw; }

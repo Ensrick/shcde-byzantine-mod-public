@@ -1,5 +1,19 @@
 # Byzantine Team Heraldry
 
+## 0.1.5 (2026-10-21)
+
+- Give standing capture the same verified colour buffer that was supplied to
+  the DDS upload, instead of reopening the colour file after the mask upload.
+  Preserve validation and capture order, transactional publication and failure
+  cleanup. The buffer stays local to realization; no atlas-buffer cache is added.
+- Retain the public DDS Load API and the existing helper assembly identity
+  0.1.2.0; product/file versions become 0.1.5/0.1.5.0.
+- Actual-class fixtures reproduce the old upload-A/capture-B identity failure
+  and pass the corrected buffer identity, diagnostic parity, guard, cleanup,
+  latch and transient-lifetime cases. Unity/SE upload and diagnostics are named
+  controlled boundaries. Full shipping API/ABI and installed silent launch
+  remain separate gates; no startup-stall or memory improvement is claimed.
+
 ## 0.1.4 (2026-10-21)
 
 - Reuse the identity digest within each healthy capture instead of hashing the
