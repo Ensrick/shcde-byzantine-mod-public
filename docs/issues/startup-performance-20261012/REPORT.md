@@ -1557,3 +1557,17 @@ Pinned closed evidence (SHA256):
 - [S1](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s1-heraldry015-candidate-1/CLOSED_ACTUAL_S1.json): `945bf395c2ccf6bd49492b16732dce1d09128fdd3cf17897213fe79e20f8e80d`.
 
 - [S1 observed chains](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s1-heraldry015-candidate-1/CLOSED_STANDING_CHAIN_ANALYSIS.json): `f8428c859e46a6077b612f204c8cfa6b86e07cdd85958e5080dc763343e8aec6`.
+### 2026-10-22: selftest0.1.1 Mono body gate, actual OFF/ON pair
+
+Both runs used committed source `71fd1785` and qualified harness `61945654`, with installed Heraldry015c331/SE5cb unchanged. OFF completed S1 with raw **107 PASS / 2 FAIL / 5 optional SKIP / 0 required unmeasured**; Animals and PERF02 remain failures (10 windows over100ms, worst Cataphract197.672ms), with known Border Rider refusal retained.
+
+ON stopped before the editor map: six owners appeared once, five qualified, and `UnityEngine.CoreModule` refused `owner-path`. The helper never entered; eleven bodies, ManualApply and Mono body API availability remain unqualified. Actual loaded Unity location/identity/MVID were not reported; emitted expected fields are contract values. Decoded-mode/raw-MethodDef-check-false declarations were not exercised. Raw **7 PASS / 2 FAIL / 3 required checks unmeasured**; map/placements/PERF02 were unmeasured. No fallback, forced load or replay occurred.
+
+Each game exited0 (runner raw1), four retained actor handles signaled/closed, all30 restore actions/six steps completed, current108DLL/338assets/233configs/source/tools/history/metadata/environment/lock matched, and fresh whole-install ABI was32/0errors/14 exact baseline warning identities. Native AV artifacts remain OPEN. The independent OFF dump audit identifies a Windows dynamic-unwind range, with no MonoMethod/image culprit or disposition. Different stopping stages/cache conditions support no matched performance or memory comparison. No Hook, GPU/pixel/audio/input or user-ready acceptance is claimed.
+
+- [Closed OFF](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/mono011-off-admission-1/CLOSED_OFF.json): `3d83a9c8c76ba911022b0aabeab0aa6719c748a16c2d98922bbea84ae53d7d22`.
+- [Closed ON](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/mono011-on-admission-1/CLOSED_ON.json): `4d72d9be3dc068a12854843601cbafdb0766f94c27bd9b2abb651fbc9362b12b`.
+- [Actual ON owner/terminal records](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/mono011-on-admission-1/postchecks-1/ON_RAW_QA_ANALYSIS.json): `5eb0e0afad92593fccdf420e1a275e44aa99f96f83ffa71e7f0abc7f0e01da59`.
+- [OFF dump audit](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/native-av-dump-audit-1/CLOSED_READBACK.json): `0879d610f5330d15d1fb3c3c22dbb0fad9497ede492d09285398a6ff5a6bcb73`.
+
+The dump audit uses its corrected V2 derivation; the first derived sentence is superseded.
