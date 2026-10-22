@@ -1,0 +1,150 @@
+{
+  "schema": "hospitaller_historical_source_recipe/1",
+  "state": "SOURCE_ONLY_NOT_PRODUCTION_QUALIFIED",
+  "version": "0.1.3.2",
+  "baseCommit": "6f87e43b1c3f5f6c686690d74cbd48f8a1693c24",
+  "bufferCorrectionSourceCommit": "856748dc3c6b6a2011324bc67e59189e15a81b63",
+  "productionProject": "runtime/hospitaller-test/HospitallerTest.csproj",
+  "patch": {
+    "path": "candidate.patch",
+    "bytes": 4025,
+    "sha256": "97e38d2a744deded20d7fea7db23955185b99bbb3b5f94c793229f0d05ea34a3"
+  },
+  "files": [
+    {
+      "path": "runtime/hospitaller-test/CHANGELOG.md",
+      "baseBlob": "3975efae1a074ed4b5de49c280a753bf32413e39",
+      "baseLfSha256": "7f39614b0a330c5ed1e4d0a97b8e7ef0c373d67f412c1f45205b5d69b22be034",
+      "candidateLfSha256": "b39ed51794cda207072d24a94691807d2bab90d46d18b6d26138315fced2dd93",
+      "bytes": 2143,
+      "changed": true
+    },
+    {
+      "path": "runtime/hospitaller-test/HospitallerTest.csproj",
+      "baseBlob": "76a2c96fe720b853ebae0f03026ded76de88e636",
+      "baseLfSha256": "146fca524067970d944634e624974f58271c9d4fa85b9aebe83207bcc658b453",
+      "candidateLfSha256": "06f9491d9b8ea6dcae765abc9a9e616d3f9fa37d93a6f52016495b3bc0049b97",
+      "bytes": 2598,
+      "changed": true
+    },
+    {
+      "path": "runtime/hospitaller-test/info.json",
+      "baseBlob": "f1a048305fb8770d77e8d1eace29b47ef1f87e2c",
+      "baseLfSha256": "2327c2d62b22ed5df56980e4e46922ffb0b5931d1bdf19828fa88c1b0c3552df",
+      "candidateLfSha256": "114c689e1c8a7a32aea5c373b7d06c0ae41395f67eeb43d87f906992adab179c",
+      "bytes": 286,
+      "changed": true
+    },
+    {
+      "path": "runtime/hospitaller-test/src/Atlas.cs",
+      "baseBlob": "9bccc3616dbba0060e439380bd8cfcfb3bbc1e52",
+      "baseLfSha256": "a1230522c714940f4d45ed799e9a7e77fe1c8e2afba1189062c8db80aa184c18",
+      "candidateLfSha256": "495cea4dc7dfca5e92dcaf41f6358da0b0f230e59d6f0791d1dae3a8227c33aa",
+      "bytes": 4501,
+      "changed": true
+    },
+    {
+      "path": "runtime/hospitaller-test/src/EditorPanel.cs",
+      "baseBlob": "166a6c2bd39a579c87e6ecf24c708117da96fe2d",
+      "baseLfSha256": "3efc69c8b3ae149126352039abad1568a90d3a9fef1589fee3dd662954c04282",
+      "candidateLfSha256": "3efc69c8b3ae149126352039abad1568a90d3a9fef1589fee3dd662954c04282",
+      "bytes": 3422,
+      "changed": false
+    },
+    {
+      "path": "runtime/hospitaller-test/src/Manifest.cs",
+      "baseBlob": "5bb1c75916b267eecc45e4806033c0ea32656eec",
+      "baseLfSha256": "2e7e98b0e56b1433282c72b10b424e71bc1066e67ba9741fb8660226d43042f0",
+      "candidateLfSha256": "2e7e98b0e56b1433282c72b10b424e71bc1066e67ba9741fb8660226d43042f0",
+      "bytes": 2473,
+      "changed": false
+    },
+    {
+      "path": "runtime/hospitaller-test/src/Policy.cs",
+      "baseBlob": "b9b7f53cccf2af71248f01df6f7f0260335a222b",
+      "baseLfSha256": "4e3edf1ad418db61afcc1e5d287d486e8f6507296c4df2c726374f01b28450d8",
+      "candidateLfSha256": "4e3edf1ad418db61afcc1e5d287d486e8f6507296c4df2c726374f01b28450d8",
+      "bytes": 6923,
+      "changed": false
+    },
+    {
+      "path": "runtime/hospitaller-test/src/TestPlugin.cs",
+      "baseBlob": "7e553324cbba1f6152e1e188827b0d92c94f8073",
+      "baseLfSha256": "f7f9bf3c9165bdf323322a4f20b55687ebbc2c6c8f98be781ad831f7198e304c",
+      "candidateLfSha256": "326cce33eb5055e07f67f0f5643541a0065569fb806b7d985e63d871238d5a15",
+      "bytes": 2745,
+      "changed": true
+    },
+    {
+      "path": "runtime/hospitaller-test/src/TestRuntime.cs",
+      "baseBlob": "9ffb53c0e19f49f5e3ea5d4b5dca26cb30f39971",
+      "baseLfSha256": "5ff85ae7814406999453c74f781895a5fe066f0fee97a84f3ba87dd043f5ed4c",
+      "candidateLfSha256": "ee298a5ebeb71476c5b204b80e353601bb5380fad9610abaeb58182339c21410",
+      "bytes": 17889,
+      "changed": true
+    },
+    {
+      "path": "runtime/hospitaller-test/src/VoiceBridge.cs",
+      "baseBlob": "a74fd1ea72f4319c09f2549ba5f3b81705e5478a",
+      "baseLfSha256": "4187fb49a993cbd14aa3ed6b843013846c5fbfe3c900167e4a0abdb0fd912ddb",
+      "candidateLfSha256": "4187fb49a993cbd14aa3ed6b843013846c5fbfe3c900167e4a0abdb0fd912ddb",
+      "bytes": 2760,
+      "changed": false
+    },
+    {
+      "path": "runtime/hospitaller-test/src/VoicePack.cs",
+      "baseBlob": "63379321a29bb20de060e421ddb8a6169b41ec66",
+      "baseLfSha256": "010b3ae70e234170b629b6349e7d336d028f1cf8254aa6d370b61216b9658ddc",
+      "candidateLfSha256": "010b3ae70e234170b629b6349e7d336d028f1cf8254aa6d370b61216b9658ddc",
+      "bytes": 5092,
+      "changed": false
+    },
+    {
+      "path": "runtime/hospitaller-test/src/VoicePolicy.cs",
+      "baseBlob": "53e390083a350f68d2e3ab081da97680d345a830",
+      "baseLfSha256": "706854836f51b2399e7125db3a8d82744df4c6e24ee97be8217a11a6fc7935de",
+      "candidateLfSha256": "706854836f51b2399e7125db3a8d82744df4c6e24ee97be8217a11a6fc7935de",
+      "bytes": 2746,
+      "changed": false
+    },
+    {
+      "path": "runtime/hospitaller-test/src/Voices.cs",
+      "baseBlob": "4ef8663949275cf1a674eb8994202d8db003edc6",
+      "baseLfSha256": "65080acbb68b29496fe30e7c8bdc8e505ca9335827afb43b2300a9c079eb9736",
+      "candidateLfSha256": "65080acbb68b29496fe30e7c8bdc8e505ca9335827afb43b2300a9c079eb9736",
+      "bytes": 4149,
+      "changed": false
+    }
+  ],
+  "changedPaths": [
+    "runtime/hospitaller-test/CHANGELOG.md",
+    "runtime/hospitaller-test/HospitallerTest.csproj",
+    "runtime/hospitaller-test/info.json",
+    "runtime/hospitaller-test/src/Atlas.cs",
+    "runtime/hospitaller-test/src/TestPlugin.cs",
+    "runtime/hospitaller-test/src/TestRuntime.cs"
+  ],
+  "baselineControl": {
+    "bytes": 4344,
+    "sha256": "50f80d7d306a3f9258f65ef2120deb3d6ba44a042882b125d37b5041c3bb6da3",
+    "transformation": "Replace exactly one namespace HospitallerTest with using HospitallerTest; then a blank line then namespace Hospitaller0132Control, preserving all other historical Atlas bytes."
+  },
+  "fixtureFiles": [
+    {
+      "name": "Atlas0132Checks.csproj",
+      "bytes": 1523,
+      "sha256": "c175c47db547afdd92046f263ec31b884a80b27f4d6afc196750003d35be1651"
+    },
+    {
+      "name": "Atlas0132Checks.cs",
+      "bytes": 14756,
+      "sha256": "8db61b77072318de57961fa9aa07389802adc0920142872a1fef81db012bce9f"
+    },
+    {
+      "name": "UnityDoubles.cs",
+      "bytes": 4290,
+      "sha256": "b517475567dbedad116ec66574ec57685d153bf1ad62947f9284dd1e7039c122"
+    }
+  ],
+  "sourceAuthority": "Historical base raw Git blobs plus this committed patch. Exported post-patch bytes are derived source, not raw source leaves at the recipe commit. Record both commits and the patch SHA."
+}

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CandidateSource)/src/Atlas.cs" Link="ActualCandidate/Atlas.cs" />
+    <Compile Include="$(CandidateSource)/src/Manifest.cs" Link="ActualCandidate/Manifest.cs" />
+    <Compile Include="$(CandidateSource)/src/Policy.cs" Link="ActualCandidate/Policy.cs" />
+    <Compile Include="$(BaselineControlSource)" Link="BaselineAtlasControl.cs" /><Compile Include="Atlas0132Checks.cs" /><Compile Include="UnityDoubles.cs" />
+  </ItemGroup>
+  <Target Name="RequireExplicitSources" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(CandidateSource)' == ''" Text="Set CandidateSource to the materialized runtime/hospitaller-test directory." />
+    <Error Condition="'$(BaselineControlSource)' == ''" Text="Set BaselineControlSource to the materialized controls/BaselineAtlasControl.cs file." />
+    <Error Condition="!Exists('$(CandidateSource)/src/Atlas.cs') Or !Exists('$(CandidateSource)/src/Manifest.cs') Or !Exists('$(CandidateSource)/src/Policy.cs')" Text="CandidateSource must contain the three actual candidate source files." />
+    <Error Condition="!Exists('$(BaselineControlSource)')" Text="BaselineControlSource must name the materialized historical control." />
+  </Target>
+</Project>

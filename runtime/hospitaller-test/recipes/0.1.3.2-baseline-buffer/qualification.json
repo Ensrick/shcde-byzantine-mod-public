@@ -1,0 +1,109 @@
+{
+  "schema": "hospitaller_0132_managed_qualification_summary/1",
+  "state": "HISTORICAL_PRIVATE_FIXTURE_PASSED_PORTABLE_INPUT_PROJECT_NOT_EXECUTED",
+  "notAReplacementForRawReceipts": true,
+  "sourceReviewPatch": {
+    "path": "candidate.patch",
+    "bytes": 4025,
+    "sha256": "97e38d2a744deded20d7fea7db23955185b99bbb3b5f94c793229f0d05ea34a3"
+  },
+  "historicalRawEvidence": [
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/SOURCE_FREEZE.json",
+      "bytes": 5378,
+      "sha256": "9b4fa66e2cdc35aa06ece9fcfa1ee558840a1b168ac3636dda2ecc79f111b9f0"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/execution/CLOSED_QUALIFICATION.json",
+      "bytes": 17617,
+      "sha256": "bb5675f9bc27c2650ef3ae0c090743c03a8ed669ac202cc44805a4669d9666fb"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/execution/FINAL_CLOSURE.json",
+      "bytes": 2550,
+      "sha256": "be4be5a20c73b671bfe08678e0c0f8ffd06e5a1794e88a0f8560dce840a332c1"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/execution/CLOSED_FIRST_FAILURE.json",
+      "bytes": 7322,
+      "sha256": "cc8247c7d6aa844d88afd26bf45a2bf9e0e11e96a3ec71bf56872fb629056154"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/execution/FINAL_READBACK.json",
+      "bytes": 2392,
+      "sha256": "f678a4a4ae9dc43424e88d529b03db46c713c96f9ec36751853a2a37bb51f15a"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/execution/BUILD_DATA_QUALIFICATION.json",
+      "bytes": 3875,
+      "sha256": "1b7ba8d33425171ed42cd580e6eed56eafc8c92368784197ba7980c9239a625f"
+    },
+    {
+      "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/hospitaller-0132-fixture-prep-1/execution/PRESERVED_LATE_PID_QUERY.json",
+      "bytes": 2193,
+      "sha256": "9bfdd7c94f80d6e13d39e3d04c4b910928a22f1be60212e31024a06d2a70d2bf"
+    }
+  ],
+  "result": {
+    "assertions": 1065,
+    "candidateVerifiedBufferPassed": true,
+    "actualHistoricalBufferContractPassed": false,
+    "expectedHistoricalControlRedObserved": true,
+    "manualSources": 6,
+    "sdkGeneratedSources": 2,
+    "totalSources": 8,
+    "references": 164,
+    "phaseRawExits": [
+      0,
+      0
+    ],
+    "firstOuterControllerRawExit": 1,
+    "firstOuterControllerFailurePreserved": true,
+    "inputBookendsExact": true,
+    "runtimePayloadBookendsExact": true,
+    "persistentEnvironmentValuesAndTypesUnchanged": true,
+    "allDeclaredChildSafeDotnetDefaultsFalse": true,
+    "actualBuilds": 1,
+    "actualManagedRuns": 1,
+    "buildReplays": 0,
+    "targetReplays": 0,
+    "productionBuilds": 0,
+    "installActions": 0,
+    "nativeGameLaunches": 0
+  },
+  "preservedFailures": [
+    "Actual build passed raw0; initial outer reader failed on a renamed post-Build sidecar. One filename correction consumed the already captured actual after-Build data; no build replay.",
+    "A later PID-only query encountered unrelated PID reuse. The original creation-typed actor already had an ABSENT snapshot; unrelated process was left untouched."
+  ],
+  "portablePromotion": {
+    "unchangedCSharpFiles": [
+      {
+        "name": "Atlas0132Checks.cs",
+        "bytes": 14756,
+        "sha256": "8db61b77072318de57961fa9aa07389802adc0920142872a1fef81db012bce9f"
+      },
+      {
+        "name": "UnityDoubles.cs",
+        "bytes": 4290,
+        "sha256": "b517475567dbedad116ec66574ec57685d153bf1ad62947f9284dd1e7039c122"
+      }
+    ],
+    "candidateAtlasSha256": "495cea4dc7dfca5e92dcaf41f6358da0b0f230e59d6f0791d1dae3a8227c33aa",
+    "baselineControl": {
+      "bytes": 4344,
+      "sha256": "50f80d7d306a3f9258f65ef2120deb3d6ba44a042882b125d37b5041c3bb6da3",
+      "transformation": "Replace exactly one namespace HospitallerTest with using HospitallerTest; then a blank line then namespace Hospitaller0132Control, preserving all other historical Atlas bytes."
+    },
+    "onlyFixtureChange": "Project uses required explicit CandidateSource and BaselineControlSource properties instead of private input locations. Three actual candidate source files and generated historical control retain the qualified bytes.",
+    "remainingQualification": "A future bounded build/run must capture the portable project actual Csc inputs. No SDK invocation was authorized for this source publication."
+  },
+  "limits": [
+    "Records managed private roots membership and source API call order only; static doubles also hold objects, so no weak-reference/native retention proof is claimed.",
+    "Decoder is a recording double; no PNG decoding, Unity object lifetime/GPU/nonreadable behavior or performance is qualified.",
+    "Initial hash rejection occurs after shader lookup but before texture/decoder/material/sprite or returned Atlas publication.",
+    "No0.1.4 Dispose/cleanup/appearance policy is imported. Baseline partial-failure ownership remains deliberately unchanged.",
+    "Production net481/SE owner-port IL, full13source production compile/ABI, installed launch and actual performance remain separate gates."
+  ],
+  "privateFixtureDllNeverInstall": "7f956d8265578cfa8061e44b39be2b2d3f0ed09bcc6a57a46c1ff7a88293557b",
+  "noPerformanceClaim": true
+}
