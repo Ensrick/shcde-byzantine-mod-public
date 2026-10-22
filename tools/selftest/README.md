@@ -620,3 +620,41 @@ S4 preserves S1/S2/S3 behavior. After the normal disposable160 BUILD editor star
 Every side effect reserves its finite phase first. Existing SDK/SE callbacks copy at most128 primitive records per attempt; they add no native hook, mutable event write, hot reflection or logging. Final PASS is withheld until capture is disabled, all five subscriptions are disposed, callbacks are quiescent and final fault/overflow/identity evidence passes. The unchanged default resource contract is11GiB free RAM at start (7GiB reserve plus4GiB scenario allowance), at least12GiB job cap,480second runner/390second driver deadline. Use these defaults; this change does not add a forced resource floor for explicit non-S3 overrides. Existing install locks/watchdogs/full restoration remain unchanged.
 
 S4 covers handler/native API behavior and copied native identities only. Noesis hit testing, appearance, placement ghost, height/flatten behavior and sounds remain author QA; Skirmish affordability/recruitment/rally/network behavior are not established. Pure contract cases classify supplied records and never count as native coverage. S-GARRISON-01 remains open until its actual stages are independently verified.
+<!-- ART-FRAME-OCCUPANCY-READER-20261022 -->
+
+### Join recorded art scopes to driver intervals
+
+`art_frame_occupancy.py` reads a closed captured run directory without launching or
+controlling the game. Choose a fresh report path:
+
+```powershell
+python -I -B tools/selftest/art_frame_occupancy.py $closedRun --out $newReport
+```
+
+It binds `run-state.json`, `runner.log`, `LogOutput.log` and `result.jsonl` to the
+same captured run/PID/launch arguments, snapshots and hashes the inputs, and
+requires raw Stopwatch endpoints with equal positive frequency and matching
+managed thread. This is runner-bound evidence, not independent process attestation.
+Per driver interval it clips and unions matching art scopes, so nested/overlapping
+parent and child durations are never added twice. Output is observed synchronous
+scope occupancy and unattributed interval; it does not measure CPU/GPU work or
+identify a sole cause. Custom clocks, missing fields, ambiguous identities,
+incomplete bounds and mismatched threads/frequencies are flagged or refused.
+Legacy runs without the new endpoints cannot produce occupancy rows.
+
+Exit0 means an unflagged analysis, exit1 a flagged partial result, and exit2 a
+provenance/input refusal or bounded diagnostic limit. These codes do not replace
+the raw runtime QA verdict; raw plugin/check failures are retained. Every consumed
+identity/routing/frame field must be unique. Repeated unconsumed metadata is
+retained without using it in a join. Input hashes and admitted provenance remain
+available on bounded incomplete results.
+
+The small portable fixture suite uses synthetic captured files, not Unity:
+
+```powershell
+python -I -B tools/selftest/tests/test_art_frame_occupancy.py
+```
+
+The qualified source passed18 fixture groups. An immutable old S1 admitted its
+run provenance but reached the1000-flag cap on missing clock/frame fields and
+produced no occupancy rows. New-field runtime measurement remains pending.
