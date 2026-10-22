@@ -235,7 +235,9 @@ namespace ByzantineSelfTest
                 if(e.Kind!=S4EventKind.Start) return Abort("Cancel produced a non-start event");
                 count++; start=e;
             }
-            if(action!=0 || count!=1 || start.Phase!=1 || start.Mapper!=0 || start.Return<0 || start.Sequence<=lastStart)
+            // This pinned public StopAllPlacement route emits mapper0/result-1;
+            // arming has its separate nonnegative-result guard above.
+            if(action!=0 || count!=1 || start.Phase!=1 || start.Mapper!=0 || start.Return!=-1 || start.Sequence<=lastStart)
                 return Abort("Cancel did not establish a distinct mapper-zero epoch");
             lastStart=start.Sequence; lastAfter=after; Step=S4Step.GarrisonArm; return true;
         }

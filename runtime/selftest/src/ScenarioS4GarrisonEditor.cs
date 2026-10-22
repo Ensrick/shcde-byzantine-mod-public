@@ -102,7 +102,11 @@ namespace ByzantineSelfTest
                         Require(contract.Reserve(S4Operation.Reset,resetBefore,SelfTestDriver.Ticks),"Cancel reservation refused");
                         phase=Phase.GarrisonArm; // reserve state before actual public cancel
                         bindings.Reset();
-                        Require(contract.Reset(Snapshot(),Sequence,global::MainControls.instance.CurrentAction),"Public cancel rejected");
+                        int resetAction=global::MainControls.instance.CurrentAction;
+                        long resetAfter=Sequence;
+                        run.Ev.Json("type","s4-reset-observation","beforeSequence",resetBefore,"afterSequence",resetAfter,
+                            "currentAction",resetAction,"tick",SelfTestDriver.Ticks);
+                        Require(contract.Reset(Snapshot(),resetAfter,resetAction),"Public cancel rejected");
                         StopCapture(); break;
                     case Phase.GarrisonArm:
                         if(Volatile.Read(ref inFlight)!=0) break;

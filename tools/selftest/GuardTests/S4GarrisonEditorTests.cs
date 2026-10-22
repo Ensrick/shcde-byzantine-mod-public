@@ -94,6 +94,20 @@ namespace ByzantineSelfTest.GuardTests
             Case("reset must establish a fresh mapper-zero epoch", () =>
                 Refusal(f => f.Control(), f => f.Cancel(e => Mutate(e, 0, x => { x.Sequence = 1; return x; }))) &&
                 Refusal(f => f.Control(), f => f.Cancel(e => Mutate(e, 0, x => { x.Mapper = Mapper; return x; }))));
+            Case("observed mapper-zero minus-one cancel advances a distinct reset epoch", () =>
+            {
+                var f=new Fixture(); f.Control(); int before=f.Contract.Epoch;
+                return f.Cancel() && f.Contract.Step==S4Step.GarrisonArm && f.Contract.Epoch==before+1;
+            });
+            Case("cancel result must match the observed clear sentinel rather than arbitrary sign", () =>
+                Refusal(f=>f.Control(),f=>f.Cancel(e=>Mutate(e,0,x=>{x.Return=0;return x;}))) &&
+                Refusal(f=>f.Control(),f=>f.Cancel(e=>Mutate(e,0,x=>{x.Return=1;return x;}))) &&
+                Refusal(f=>f.Control(),f=>f.Cancel(e=>Mutate(e,0,x=>{x.Return=-2;return x;}))));
+            Case("clear sentinel still requires one fresh post-start and action-zero boundary", () =>
+                Refusal(f=>f.Control(),f=>f.Cancel(e=>Mutate(e,0,x=>{x.Phase=0;return x;}))) &&
+                Refusal(f=>f.Control(),f=>f.Cancel(e=>Mutate(e,0,x=>{x.Kind=S4EventKind.Mapper;return x;}))) &&
+                Refusal(f=>f.Control(),f=>f.Cancel(action:5)) &&
+                Refusal(f=>f.Control(),f=>f.Cancel(e=>e.Clear())));
             Case("custom arm cannot reuse the reset epoch", () =>
                 Refusal(f => { f.Control(); f.Cancel(); },
                     f => f.Arm(true, e => Mutate(e, 0, x => { x.Sequence--; return x; }))));
@@ -438,7 +452,7 @@ namespace ByzantineSelfTest.GuardTests
             internal bool Cancel(Action<List<S4Event>> mutate = null, int action = 0, bool reserve = true)
             {
                 if (reserve) Need(Contract.Reserve(S4Operation.Reset, Sequence, ++Tick));
-                var events = new List<S4Event> { new S4Event { Sequence = ++Sequence, Kind = S4EventKind.Start, Phase = 1, Mapper = 0, Return = 0 } };
+                var events = new List<S4Event> { new S4Event { Sequence = ++Sequence, Kind = S4EventKind.Start, Phase = 1, Mapper = 0, Return = -1 } };
                 mutate?.Invoke(events); history.AddRange(events); return Contract.Reset(events, Sequence, action);
             }
 
