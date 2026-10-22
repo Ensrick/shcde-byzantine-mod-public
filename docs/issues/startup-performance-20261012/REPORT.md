@@ -1489,3 +1489,30 @@ The installed014 helper is unchanged. Candidate packaging/installation, actual
 silent native activation, loading/memory measurements, visual/author acceptance
 and existing issue completion remain pending. No fixture replay or other
 provider rebuild occurred in this shipping qualification.
+## October22 PERF02: desktop comparer contracts, runtime still unproven
+
+The private, inert loaded-body comparer passed20/20 desktop CLR groups,
+including11 original method contracts (freeze895e7905, plan29057e32).
+The two owned jobs exited0/0; actual Csc used2sources/17references, and165input
+and persistent-environment values/types bookends were exact. Both Jobs closed;
+five owned identities were absent and the sixth matched its recorded creation
+identity with exit0 and a closed handle. Owned output including the receipt was
+5.13MiB. This is an offline contract result, not an S1 timing measurement.
+
+Earlier Q1 token-renumber setup failure47391165, Q2 signature/type failure
+15d6ab0a and Q3 duplicate Unity Type/Assembly identity diagnosis962d4d84 remain
+preserved. The Q3 target/copy had equal bytes/MVID but distinct loaded type
+identity. Q4 fixes only fixture prebinding; strict comparer helper9cfb remains
+unchanged and its checks are not relaxed. The original33 wrapper cases were
+reused from their closed qualification, not replayed.
+
+[Closed comparer qualification](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/perf02-dds-loaded-body-source-1/comparer-fixtures-source-4/CLOSED_QUALIFICATION.json)
+(11,170bytes) has SHA256
+`0f3aed1c3fd368c6b755b63c40d3f7d159b2113f3a9d0e0042e4ed5b0b8b2e7a`.
+Mono/API availability, Hook construction/apply, S1 instrumentation/timing and
+native performance remain **UNPROVEN**. No original target method or hook was
+called, and no candidate probe was activated. Installed Heraldry remains
+0.1.4/53b; static-qualified0.1.5/c331 is not installed. Root's04:41:26.5551373Z
+readback found8.980GiB physical available, below the11GiB native start guard;
+there is no installation or native-run admission. Existing issues and all
+art/project acceptance states remain unchanged.
