@@ -1342,3 +1342,73 @@ assumption is preserved separately; before execution the reviewed correction
 used GetExitCodeProcess rather than treating every opened process object as
 live. No active process was killed or retried. PERF-01, native/QA defects and
 author acceptance remain OPEN; no author-ready handoff is made.
+## October22 UTC actual Imperial Garrison editor route
+
+All four S4 checks pass on the actual installed Garrison6e40723b/SDKed3b4af6,
+SE2.14.3/5cb and Framework0.3.4 cohort. The maintained silent run
+`byz-20261021-205007-d15f47` invokes the exact already-bound production button
+handler body, establishes its cursor, places an ordinary Barracks and then a
+distinct Imperial Garrison through the native mapper route. This is internal
+handler/native-placement verification; desktop clicking and Noesis input hit
+testing were not exercised. Installed production plugins were unchanged by this
+test/admission continuation; the temporary harness and controls were restored.
+
+Harness source `58907f7cf4d459880a0cc1c9fdf4345e35659cd3` produced the494,080-byte
+DLL `a75bfa68957a222abb54be2a00a7e7994d2032af7dec514151fb4c4d0d75925a`.
+Its current-source suite passed908checks, including53S4cases; both GuardTests
+and harness compiler source/reference bookends matched, build warnings/errors
+were0/0, BindingCheck passed172targets and the harness ABI passed1/0/0.
+The [closed SDK receipt](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s3-s4-publication-sdk-1/CLOSED_CANCEL_SENTINEL_SDK_PASSED.json)
+is3928dca7712a2a92d84b41ff569e90028436cadfbb0b1a479a44d49b4b7a66cb.
+
+The eight native parts have independent live, owned identities. Ordinary main
+slot/global1 is type9 at382,382, scale5, alive2 at simulation ticks120/121.
+Its grounds2/3/4 have types57/58/56, locations387,382 /382,387 /387,387 and
+parent1. Custom main5 is at414,414 at ticks123/124, with grounds6/7/8 of the
+same three types at419,414 /414,419 /419,419 and parent5. Owner is1 throughout.
+The production identity getter classifies main5 as custom and main1 as ordinary;
+the ordinary registry remains1. Main1 and its three unchanged grounds were
+independently reacquired after the Garrison at tick124.
+
+The41captured events contain three distinct starts: sequence1 mapper87/result87,
+sequence22 mapper0/opaque result-1, then sequence23 mapper87/result87. The reset
+observation captures action0 once at tick121, across sequence21 to22; that same
+scalar is classified. The opaque-1 is an observed clear sentinel, not a declared
+native-success code. A fresh production trace records entry, native-unpaused,
+begin and cursor-armed. Custom public Build captured Pre28 and original-input
+echo Post39 both carry mapper87/player1/top-left414,414/size5/free=true/Unknown1=0.
+These differ from the ordinary native control's free=false/Unknown1=15. Custom
+mapper commit observations40/41 have SkipOriginal=true. The nested Build/spawn
+records precede our mapper-Pre observation because of subscriber ordering;
+captured Pre and echo Post do not prove final Original arguments or absence of
+later subscribers. All five observers detach with0in-flight copies,0faults,
+no overflow and no cleanup reason.
+
+The preceding failures remain preserved. Admission first needed the typed
+memory-loaded game owner; exact Cecil0.10.4 round-trip evidence then reproduced
+preserved-MVID token remapping, leading to the finite12-member/3serialized-body
+qualification. The fixture's old56/88reservations were outside the native map
+diamond; the current17-square376/408reservations retain every native bound,
+tile-ID, occupancy and walkability check. Finally, the reset classifier's
+nonnegative-result assumption was corrected only for the actual-1clear result;
+fresh epochs and the separate nonnegative arming rule remain required. Earlier
+closed failures3e4ea308, e37d2722,7959dd5a,1f3ef760 and8e5d89bd remain under the
+corresponding S4 evidence roots; no raw failure was rewritten as a pass.
+
+The entire run remains raw OVERALL FAIL:12PASS/1FAIL/0SKIP, solely the existing
+Animals dependency refusal. The known Border Rider contract refusal,
+missing-info notes and native access-violation report/dump remain unresolved.
+Natural exit0 does not establish that the native exception is harmless.
+Root's [terminal closure](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s4-cancel-clear-native-1/CLOSED_ACTUAL_S4.json)
+is8e9b22ee46c9e2d9e07a18353592db573c908f54c8fd02ceb5044f1eeedc0247:
+254source/tool/cohort pins exact, all30restoration actions verified, all seven
+owned PIDs absent,0visible-window hits and no memory-floor stop. The independent
+[raw readout](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/s34-native-prep-1/closure-prep/S4_ACTUAL_PASS_INDEPENDENT_FACTS.json)
+is dbe9ecea68e8274c1c413b73914cc16d15e1cd28740284e207833c8c3855aedc.
+
+S-GARRISON-01 remains OPEN. Author GUI clicking/hit targets, appearance/cursor
+artwork, elevation/flattening, actual Skirmish resource rejection/payment,
+recruitment, rally, save/load and audio acceptance are unverified by this run.
+S3 employment, other Garrison work items, native/QA defects and performance
+issues remain OPEN or unchanged; this is no new loading/memory comparison or
+whole-project acceptance.
