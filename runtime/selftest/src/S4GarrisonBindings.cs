@@ -112,6 +112,23 @@ namespace ByzantineSelfTest
             Require(typed.FullName==fullName && diskFullName==fullName && loadedMvid==mvid && diskMvid==mvid && diskSha==sha,"Managed runtime/disk metadata differs"+detail);
             Require(string.IsNullOrEmpty(location) || string.Equals(Path.GetFullPath(location),diskPath,StringComparison.OrdinalIgnoreCase),"Managed game assembly has a noncanonical location"+detail);
 
+            string cecilPath=Path.Combine(run.GameRoot,"BepInEx","core","Mono.Cecil.dll");
+            string cecilSha=Evidence.Sha256File(cecilPath);
+            Assembly loadedCecil=typeof(Mono.Cecil.ModuleDefinition).Assembly;
+            using(var cecilDisk=Mono.Cecil.ModuleDefinition.ReadModule(cecilPath))
+            {
+                run.Ev.Json("type","s4-serialization-authority","diskPath",cecilPath,"diskSha256",cecilSha,
+                    "diskFullName",cecilDisk.Assembly.Name.FullName,"diskMvid",cecilDisk.Mvid.ToString(),
+                    "loadedFullName",loadedCecil.FullName,"loadedMvid",loadedCecil.ManifestModule.ModuleVersionId.ToString(),
+                    "loadedLocation",loadedCecil.Location,"loadedImageHashed",false,
+                    "scope","Exact offline-qualified Cecil serializer authority and typed metadata-reader identity; no runtime serialization or loaded-image hash.");
+                Require(cecilSha=="7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6" &&
+                    cecilDisk.Assembly.Name.FullName=="Mono.Cecil, Version=0.10.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e" &&
+                    cecilDisk.Mvid==Guid.Parse("6034b380-a22b-41a5-96c9-dc29d282c0a9") && !loadedCecil.IsDynamic &&
+                    loadedCecil.FullName==cecilDisk.Assembly.Name.FullName && loadedCecil.ManifestModule.ModuleVersionId==cecilDisk.Mvid,
+                    "Qualified managed serializer/metadata-reader identity differs");
+            }
+
             string preloaderPath=Path.Combine(run.GameRoot,"BepInEx","patchers","SHCDESE.KillSwitch","SHCDESE.KillSwitch.Preloader.dll");
             string preloaderSha=Evidence.Sha256File(preloaderPath);
             using(var preloader=Mono.Cecil.ModuleDefinition.ReadModule(preloaderPath))
@@ -148,7 +165,7 @@ namespace ByzantineSelfTest
         private static void Require(bool pass,string reason) { if(!pass) throw new InvalidOperationException(reason); }
         private FieldInfo Field(Module m,int token,string type,string name,Type value,bool isStatic,bool readOnly)
         {
-            var f=m.ResolveField(token);
+            var f=m.ResolveField(ManagedToken(m,token));
             string detail=ObserveMember(m,token,type,f,f?.DeclaringType?.GetFields(Declared).Cast<MemberInfo>().ToArray(),
                 f?.FieldType.AssemblyQualifiedName,f?.IsStatic,null);
             Require(f!=null && f.Module==m && f.DeclaringType.FullName==type && f.Name==name && f.FieldType==value &&
@@ -161,7 +178,7 @@ namespace ByzantineSelfTest
         }
         private MethodInfo Method(Module m,int token,string type,string name,Type result,bool isStatic,params Type[] args)
         {
-            var f=m.ResolveMethod(token) as MethodInfo;
+            var f=m.ResolveMethod(ManagedToken(m,token)) as MethodInfo;
             string detail=ObserveMember(m,token,type,f,f?.DeclaringType?.GetMethods(Declared).Cast<MemberInfo>().ToArray(),
                 f?.ReturnType.AssemblyQualifiedName,f?.IsStatic,f==null?null:string.Join(",",f.GetParameters().Select(p=>p.ParameterType.AssemblyQualifiedName)));
             Require(f!=null && f.Module==m && f.DeclaringType.FullName==type && f.Name==name && f.ReturnType==result &&
@@ -177,11 +194,12 @@ namespace ByzantineSelfTest
             Require(++memberObservations<=128,"S4 member observation bound exceeded");
             Module actual=member?.Module;
             Type expectedType=expected.Assembly.GetType(type,false);
-            MemberInfo[] sameToken=(declared??new MemberInfo[0]).Where(x=>x.MetadataToken==token).Take(4).ToArray();
+            int runtimeToken=ManagedToken(expected,token);
+            MemberInfo[] sameToken=(declared??new MemberInfo[0]).Where(x=>x.MetadataToken==runtimeToken).Take(4).ToArray();
             bool moduleEqual=actual==expected, contained=member!=null && declared!=null && declared.Contains(member);
             string detail="; resolved="+(member?.ToString()??"<null>")+"; token="+(member?.MetadataToken.ToString("x8")??"<null>")+
                 "; moduleEqual="+moduleEqual+"; declaredContains="+contained+"; sameTokenDeclared="+sameToken.Length;
-            run.Ev.Json("type","s4-member-observation","ordinal",memberObservations,"expectedToken",token,
+            run.Ev.Json("type","s4-member-observation","ordinal",memberObservations,"expectedToken",token,"canonicalToken",token,"expectedRuntimeToken",runtimeToken,
                 "expectedDeclaringType",type,"resolvedName",member?.Name,"resolvedToken",member?.MetadataToken,
                 "declaringType",member?.DeclaringType?.AssemblyQualifiedName,"valueType",valueType,"isStatic",isStatic,"parameters",parameters,
                 "moduleEqual",moduleEqual,"declaredContains",contained,"sameTokenDeclaredCount",sameToken.Length,
@@ -196,6 +214,29 @@ namespace ByzantineSelfTest
                 "expectedIsManifest",expected==expected.Assembly.ManifestModule,
                 "scope","Bounded constructor metadata observation; original Module equality, signature and declared Contains guards remain authoritative.");
             return detail;
+        }
+        // Exact bc8 canonical-image -> pinned BepCore Cecil 0.10.4 serialization.
+        // The canonical disk hash/MVID guards above and all member predicates remain.
+        // No by-name lookup, unknown-token fallback or other-assembly translation.
+        private int ManagedToken(Module module,int canonicalToken)
+        {
+            if(module!=managed) return canonicalToken;
+            switch(canonicalToken)
+            {
+                case 0x060005a0: return 0x060006cb; // System.Void MainControls::StopAllPlacement()
+                case 0x06001b95: return 0x06001d74; // System.Void CrusaderDE.HUD_Main::NewBuildScreenCastle(System.Boolean)
+                case 0x06000106: return 0x06000147; // System.Void EngineInterface::PlaceMapperItem(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean,System.Boolean,System.Int32)
+                case 0x06000eeb: return 0x06001051; // System.Int32 CrusaderDE.MainViewModel::get_MEMode()
+                case 0x06001008: return 0x0600116e; // System.Boolean CrusaderDE.MainViewModel::get_Show_HUD_Main()
+                case 0x06000581: return 0x060006ac; // System.Int32 MainControls::get_CurrentAction()
+                case 0x06000585: return 0x060006b0; // System.Int32 MainControls::get_CurrentSubAction()
+                case 0x04000a0e: return 0x0400274d; // CrusaderDE.HUD_Main CrusaderDE.MainViewModel::HUDmain
+                case 0x04000a03: return 0x04002742; // CrusaderDE.MainViewModel CrusaderDE.MainViewModel::instance
+                case 0x04000a2f: return 0x0400276e; // System.Int32 CrusaderDE.MainViewModel::buildScreenID
+                case 0x04000a32: return 0x04002771; // System.Int32 CrusaderDE.MainViewModel::SubMode
+                case 0x04000a39: return 0x04002778; // System.Boolean CrusaderDE.MainViewModel::IsMapEditorMode
+                default: throw new InvalidOperationException("Unqualified canonical game token: "+canonicalToken.ToString("x8"));
+            }
         }
         private object Hook(int token,string name,Type argument)
         {
@@ -298,11 +339,27 @@ namespace ByzantineSelfTest
             Method(m,0x06000581,"MainControls","get_CurrentAction",typeof(int),false);
             Method(m,0x06000585,"MainControls","get_CurrentSubAction",typeof(int),false);
         }
-        private static void Il(MethodInfo method,string expected)
+        private void Il(MethodInfo method,string expected)
         {
+            string serialized=expected;
+            if(method.Module==managed)
+            {
+                switch(expected)
+                {
+                    case "7d6eadcb91f0384261fae090836f41aca018bb1a8d99ab022d08610229d8ec6c": serialized="b4abb61f5786d56fabf22169377618bfd1bf62cca5ebdf74e1968f22f307269e"; break;
+                    case "329928f32ee13d24f34bad359138822006e22f1c9132654bd93d5d71cbe036a6": serialized="9010d7925198c1604bce57f3c0c929f0648ab99b7a8fc4327462b3fc32e7e55f"; break;
+                    case "8e45e0171d7454243d65bd6176ce1a7052dde4bf8f54049e81c7b626f4c37041": serialized="911913e86b04606e68a66b81dbafbfe69a61d240643441208d1e87b05f99f5ea"; break;
+                    default: throw new InvalidOperationException("Unqualified canonical game body: "+method.Name);
+                }
+            }
             byte[] code=method.GetMethodBody()?.GetILAsByteArray(); Require(code!=null,"Managed body absent: "+method.Name);
+            string actual;
             using(var sha=System.Security.Cryptography.SHA256.Create())
-                Require(BitConverter.ToString(sha.ComputeHash(code)).Replace("-","").ToLowerInvariant()==expected,"Raw managed IL differs: "+method.Name);
+                actual=BitConverter.ToString(sha.ComputeHash(code)).Replace("-","").ToLowerInvariant();
+            run.Ev.Json("type","s4-managed-body-observation","method",method.Name,"runtimeToken",method.MetadataToken,
+                "canonicalSha256",expected,"serializedExpectedSha256",serialized,"actualSha256",actual,"bytes",code.Length,
+                "scope","Exact method-body hash only; canonical full-image disk pin retained; this does not hash the loaded image.");
+            Require(actual==serialized,"Raw serialized managed IL differs: "+method.Name);
         }
         private void QualifyNamedReadbackSurface()
         {
