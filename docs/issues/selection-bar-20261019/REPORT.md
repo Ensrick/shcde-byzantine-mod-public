@@ -107,3 +107,69 @@ plugin, version, pending SE bundle or installed file was changed. Evidence: loca
 ignored `selection-bar-source-audit-1/private-lifecycle-1`, final execution-6 and
 `LIFECYCLE_CLOSED_READBACK.json`.
 
+## 2026-10-22 Original-project offline qualification for SelectionBar
+
+The corrected SelectionBar now has an **offline production compilation and static
+qualification**, with the feature still default-off and uninstalled. One normal
+`Rebuild` of the original `runtime/units/ByzantineUnits.csproj` enabled only the
+existing `EnableExperimentalSelectionBar=true` property in the child process.
+The committed source export is `b46463afe3d19eb545246293fa23a5e64c893aa2`;
+the resulting private DLL is SHA256
+`6e4b1575311d8306fb92be77898c43e2eacd144db476f0b88cc81be76e2d0adc`
+(444416 bytes), version `0.1.74.0`, informational version
+`0.1.74+b46463afe3d19eb545246293fa23a5e64c893aa2`.
+
+The real compiler executed once with zero warnings/errors. The actual feature
+symbol, 88 committed manual sources and two SDK-generated sources were observed.
+All 134 compiler references, sole original TSV resource, three captured imports,
+three restore files and one editorconfig were compared before/after CoreCompile
+and against their closing bytes. The normal SDK Rebuild path adds 103 net481
+facades beyond the older direct-Compile admission; these exact files were pinned,
+without disabling SDK reference resolution or accepting arbitrary extra inputs.
+The current compilation uses installed SE 2.14.3 (`5cb1c33b`), Noesis (`98476d3c`)
+and Heraldry 0.1.4 (`53bda65a`). SDK (`ed3b4af6`) is an unchanged ambient dependency,
+not a direct reference of this project.
+
+Metadata-only readback found the SelectionBar and Policy types, exactly one
+SelectionBar construction in `UnitsPlugin.Start`, the exact committed embedded
+TSV and the expected informational version. Static ABI reports one target,
+zero broken references/errors and two `NATIVE-SITE-SHARED` warnings. The two
+Fire Siphoner ranges, `0x9C120` and `0x196280`, match the previously reported
+Units `9a49091d` warnings. These warnings remain coexistence limitations;
+passing static ABI does not establish safe live hook behavior.
+
+The SDK-generated SourceLink input is separately pinned and validated at its
+exact owned path. Its debug document URI points to then-current parent-repository
+documentation HEAD `6c1c9cbd`, while the manual compiler sources are the pinned
+`b46463af` export. This SourceLink observation is **terminal only**, not a
+pre/post CoreCompile bookend or complete source-debug provenance claim.
+
+The failed initial capture and later readback refusal remain preserved. The
+successful compiler output was reused for the corrected readback and ABI; no
+compilation or unchanged 44-case suite was replayed. Five bounded Jobs closed
+with zero active processes, all recorded process/Job/target handle closes equal
+one, stable User/Machine environment value/type digests, unchanged protected
+source/install/dependency pins, and fresh absence of all five recorded target
+PIDs and owned commands. Cumulative V5/V6 active time was 6.509 seconds, with
+less than 8 MiB of owned allocated output under the existing guards.
+
+Installed Units remains `9a49091d`; no feature activation, installation, native
+launch or default-flag change occurred. Native pre-entry/trampoline lifetime,
+actual Noesis/Unity cleanup and HUD replacement, live reflection owners, exact
+mixed-group command subsets, save/load/recruit/editor behavior and author visual
+acceptance remain unverified. #64/E-04/S-EDITOR-05 remain **OPEN**.
+
+Local ignored evidence:
+`selection-bar-production-plan-1/continuation-v6/CLOSED_READBACK.json`, SHA256
+`6e989a36a74f7b8b4e1dda7986ffda96cbd880cd32d68b94dba254aa2d4813ca`
+(24754 bytes), beneath the existing startup-resume session. Original V2–V5
+frozen source proposals, raw failures and execution evidence are retained.
+
+The separate [source-only next-step assessment](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/selection-bar-production-plan-1/NATIVE_FEASIBILITY.md)
+(`1dd633b8`, 6265 bytes) finds a silent binding diagnostic without sending input
+feasible, while current S4 lacks an admitted live HUD_Troops owner and cannot
+establish active SelectionBar behavior. Retaining one process-lifetime hook core
+could avoid this feature's live hook reclamation, with separate world cleanup;
+safe partial installation/forwarding publication and an authoritative persistent
+lifecycle owner still need qualification. No such implementation or runtime
+qualification was performed by that assessment.
