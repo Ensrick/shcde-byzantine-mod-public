@@ -1,0 +1,339 @@
+{
+  "passed": true,
+  "state": "PRIVATE_SYNTHETIC_AND_ONE_BANK_BLOCK_TRIAL_ONLY",
+  "scope": "PRIVATE_BORDER_RIDER_SINGLE_BANK_BLOCK_TRIAL",
+  "sourceCommit": "PRIVATE_BORDER_RIDER_BLOCK_REPACK_1",
+  "freeze": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\SOURCE_FREEZE.json",
+    "bytes": 8182,
+    "sha256": "fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f"
+  },
+  "plan": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\PLAN.json",
+    "bytes": 11844,
+    "sha256": "8a3ec5f99e24be9ede6d8e6a3600f450f5e04146edf40d3f4b71fdcf06ab8719"
+  },
+  "results": [
+    {
+      "label": "synthetic-fixture",
+      "result": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\synthetic-result\\FIXTURE_RESULT.json",
+        "bytes": 710,
+        "sha256": "1016894fdba78af904b85b4098b5f66a3569fcf21f41413e7214fb3a95953b64"
+      },
+      "stdout": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\synthetic-fixture.stdout",
+        "bytes": 613,
+        "sha256": "092ec19b78f0981e60433fe7b570902f0f32ae035827e091664332df95485e91"
+      },
+      "stderr": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\synthetic-fixture.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "actual-bank-trial",
+      "result": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\trial-output\\TRIAL_RESULT.json",
+        "bytes": 7745,
+        "sha256": "d88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a"
+      },
+      "stdout": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\actual-bank-trial.stdout",
+        "bytes": 247,
+        "sha256": "f9bd7d72bf1ef1ce49dd3ba75c16ec56a63c1fe0e321cf0d60ddc57e38e45651"
+      },
+      "stderr": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\actual-bank-trial.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "label": "synthetic-fixture",
+      "processCommitCapBytes": 1610612736,
+      "jobCommitCapBytes": 2147483648,
+      "timeoutSeconds": 90,
+      "availableRamBeforeBytes": 13786611712,
+      "availableCommitBeforeBytes": 57920688128,
+      "registryBefore": [
+        {
+          "root": "user",
+          "entries": 8,
+          "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+        },
+        {
+          "root": "machine",
+          "entries": 28,
+          "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+        }
+      ],
+      "noTargetExecution": true,
+      "noInstall": true,
+      "assignProcessToJobObjectSucceeded": true,
+      "jobAssignedBeforeGate": true,
+      "exitCode": 0,
+      "peakOwnedJobCommitBytes": 26710016,
+      "peakOwnedProcessCommitBytes": 12812288,
+      "ownedActiveProcessesAfterExit": 0,
+      "expectedExitCode": 0,
+      "expectedExitObserved": true,
+      "childExitCode": 0,
+      "processHandleCloseRaw": 1,
+      "jobHandleCloseRaw": 1,
+      "elapsedSeconds": 0.3279999999795109,
+      "registryAfter": [
+        {
+          "root": "user",
+          "entries": 8,
+          "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+        },
+        {
+          "root": "machine",
+          "entries": 28,
+          "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+        }
+      ],
+      "registryValuesAndTypesUnchanged": true,
+      "ownedOutputBytes": 1572864
+    },
+    {
+      "label": "actual-bank-trial",
+      "processCommitCapBytes": 1610612736,
+      "jobCommitCapBytes": 2147483648,
+      "timeoutSeconds": 90,
+      "availableRamBeforeBytes": 13771829248,
+      "availableCommitBeforeBytes": 57906479104,
+      "registryBefore": [
+        {
+          "root": "user",
+          "entries": 8,
+          "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+        },
+        {
+          "root": "machine",
+          "entries": 28,
+          "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+        }
+      ],
+      "noTargetExecution": true,
+      "noInstall": true,
+      "assignProcessToJobObjectSucceeded": true,
+      "jobAssignedBeforeGate": true,
+      "exitCode": 0,
+      "peakOwnedJobCommitBytes": 95031296,
+      "peakOwnedProcessCommitBytes": 79314944,
+      "ownedActiveProcessesAfterExit": 0,
+      "expectedExitCode": 0,
+      "expectedExitObserved": true,
+      "childExitCode": 0,
+      "processHandleCloseRaw": 1,
+      "jobHandleCloseRaw": 1,
+      "elapsedSeconds": 3.047000000020489,
+      "registryAfter": [
+        {
+          "root": "user",
+          "entries": 8,
+          "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+        },
+        {
+          "root": "machine",
+          "entries": 28,
+          "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+        }
+      ],
+      "registryValuesAndTypesUnchanged": true,
+      "ownedOutputBytes": 36175872
+    }
+  ],
+  "processes": [
+    {
+      "label": "synthetic-fixture",
+      "sourceCommit": "PRIVATE_BORDER_RIDER_BLOCK_REPACK_1",
+      "scope": "PRIVATE_BORDER_RIDER_SINGLE_BANK_BLOCK_TRIAL",
+      "ownerChildPid": 11160,
+      "outerOwnerPid": 41180,
+      "argv": [
+        "C:\\Users\\danjo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\synthetic_fixture.py"
+      ],
+      "cwd": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1",
+      "safeDefaults": {
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false"
+      },
+      "declaredChildOverrides": {
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TEMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp",
+        "TMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp"
+      },
+      "startedUtc": "2026-10-22T16:31:16.980809+00:00",
+      "noGameInstallNativeHooks": true,
+      "ownedIdentities": [
+        {
+          "pid": 11160,
+          "creationFiletime": 134371602768373166,
+          "identityHandleCloseRaw": 1
+        },
+        {
+          "pid": 41180,
+          "creationFiletime": 134371602767054746,
+          "identityHandleCloseRaw": 1
+        },
+        {
+          "pid": 22604,
+          "creationFiletime": 134371602769824387
+        }
+      ],
+      "targetPid": 22604,
+      "rawExitCode": 0,
+      "targetHandleCloseRaw": 1,
+      "endedUtc": "2026-10-22T16:31:17.115805+00:00"
+    },
+    {
+      "label": "actual-bank-trial",
+      "sourceCommit": "PRIVATE_BORDER_RIDER_BLOCK_REPACK_1",
+      "scope": "PRIVATE_BORDER_RIDER_SINGLE_BANK_BLOCK_TRIAL",
+      "ownerChildPid": 37580,
+      "outerOwnerPid": 25336,
+      "argv": [
+        "C:\\Users\\danjo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\real_trial.py"
+      ],
+      "cwd": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1",
+      "safeDefaults": {
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false"
+      },
+      "declaredChildOverrides": {
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TEMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp",
+        "TMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp"
+      },
+      "startedUtc": "2026-10-22T16:31:17.557555+00:00",
+      "noGameInstallNativeHooks": true,
+      "ownedIdentities": [
+        {
+          "pid": 37580,
+          "creationFiletime": 134371602774105844,
+          "identityHandleCloseRaw": 1
+        },
+        {
+          "pid": 25336,
+          "creationFiletime": 134371602772802143,
+          "identityHandleCloseRaw": 1
+        },
+        {
+          "pid": 39212,
+          "creationFiletime": 134371602775589748
+        }
+      ],
+      "targetPid": 39212,
+      "rawExitCode": 0,
+      "targetHandleCloseRaw": 1,
+      "endedUtc": "2026-10-22T16:31:20.376662+00:00"
+    }
+  ],
+  "currentPidClosure": [
+    {
+      "pid": 11160,
+      "recordedCreationFiletime": 134371602768373166,
+      "state": "ABSENT",
+      "lastError": 87
+    },
+    {
+      "pid": 22604,
+      "recordedCreationFiletime": 134371602769824387,
+      "state": "ABSENT",
+      "lastError": 87
+    },
+    {
+      "pid": 25336,
+      "recordedCreationFiletime": 134371602772802143,
+      "state": "ABSENT",
+      "lastError": 87
+    },
+    {
+      "pid": 37580,
+      "recordedCreationFiletime": 134371602774105844,
+      "state": "ABSENT",
+      "lastError": 87
+    },
+    {
+      "pid": 39212,
+      "recordedCreationFiletime": 134371602775589748,
+      "state": "ABSENT",
+      "lastError": 87
+    },
+    {
+      "pid": 41180,
+      "recordedCreationFiletime": 134371602767054746,
+      "state": "ABSENT",
+      "lastError": 87
+    }
+  ],
+  "inputBookendsExact": true,
+  "registryBefore": [
+    {
+      "root": "user",
+      "entries": 8,
+      "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+    },
+    {
+      "root": "machine",
+      "entries": 28,
+      "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+    }
+  ],
+  "registryAfter": [
+    {
+      "root": "user",
+      "entries": 8,
+      "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+    },
+    {
+      "root": "machine",
+      "entries": 28,
+      "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+    }
+  ],
+  "processEnvironmentUnchanged": true,
+  "aggregateSecondsBeforeReceipt": 4.078000000008615,
+  "resourcesAfter": {
+    "availablePhysicalBytes": 13639045120,
+    "availableCommitBytes": 57786814464,
+    "cFreeBytes": 313054707712
+  },
+  "sdkBuilds": 0,
+  "nativeGameCodeExecuted": false,
+  "gameLaunches": 0,
+  "canonicalEdits": false,
+  "installActions": 0,
+  "limitations": [
+    "Only private one-bank compressed-byte transport, metadata and neighborhood-coordinate qualification. No native/game/GPU/render/install/canonical or performance result.",
+    "Exact current Point/Clamp/no-mip and linear=false loader remains required. Two-pixel symbolic/coordinate evidence does not establish shader dimension independence or floating-point GPU sampling equivalence.",
+    "Frozen original983DDS/168metadata contract and compiled Preview index have not been migrated. Private output must never be installed.",
+    "No encoder, decoder, package installation or corpus copy. Existing admitted source BC7 blocks fill output gaps.",
+    "Python executable and selected control/source inputs are pinned; this is not a full standard-library/native runtime closure audit."
+  ],
+  "terminalOwnedOutput": {
+    "files": 44,
+    "logicalBytes": 33805353,
+    "allocated64KiBBytes": 36306944
+  }
+}

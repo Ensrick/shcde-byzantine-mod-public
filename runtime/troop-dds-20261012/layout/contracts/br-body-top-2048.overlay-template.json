@@ -1,0 +1,246 @@
+{
+  "schema": "troop_dds_single_bank_layout_overlay/1",
+  "state": "PRIVATE_NOT_DEPLOYABLE",
+  "deployable": false,
+  "bank": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/",
+  "base": {
+    "path": "_work/bc7-dds-20261012/conversion/corpus-repairs/four-white-official-pin-cache-source-n-1/mapping.json",
+    "bytes": 5103176,
+    "sha256": "a9faac75f7bcd9c5c90c58708043ad4ef9d25e016e3e6e84b14db661dd323a57"
+  },
+  "evidence": {
+    "transport": {
+      "path": "runtime/troop-dds-20261012/layout/evidence/TRIAL_RESULT.json",
+      "bytes": 7745,
+      "sha256": "d88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a"
+    },
+    "sourceFreeze": {
+      "path": "runtime/troop-dds-20261012/layout/evidence/SOURCE_FREEZE.json",
+      "bytes": 8182,
+      "sha256": "fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f"
+    },
+    "closedQualification": {
+      "path": "runtime/troop-dds-20261012/layout/evidence/CLOSED_QUALIFICATION.json",
+      "bytes": 12975,
+      "sha256": "1776d3b17afa3c9a4f7cf2d38dbf7c4cafc31257765bebe828374d159275b349"
+    },
+    "finalReadback": {
+      "path": "runtime/troop-dds-20261012/layout/evidence/FINAL_READBACK.json",
+      "bytes": 4788,
+      "sha256": "9719bfaf363bd9d68a78d9d41c12f2399af29804925ff6d5673147b2621821b3"
+    }
+  },
+  "sourcePins": [
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/frames.tsv",
+      "bytes": 67222,
+      "sha256": "ff11e797eb9f71bbca2c065ecc6b65fc7ac422b071ac3f2cc315e681470e4cfd"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/manifest.json",
+      "bytes": 1305,
+      "sha256": "0d70ca39292f58739b220d7b48b52841dffbdc36fae697b9ddc91fcbd8ec1d0a"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0.dds",
+      "bytes": 14680212,
+      "sha256": "973f007056700688d4d4b59f89ec0b5e4bc090b598e85aa448a72266dc77f4bc"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0_m.dds",
+      "bytes": 14680212,
+      "sha256": "8ea806fd5523487ef96383e148b82152e42861fadbf9e7539df95a0a110b97cf"
+    }
+  ],
+  "removePages": [
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0.dds",
+      "bytes": 14680212,
+      "sha256": "973f007056700688d4d4b59f89ec0b5e4bc090b598e85aa448a72266dc77f4bc"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0_m.dds",
+      "bytes": 14680212,
+      "sha256": "8ea806fd5523487ef96383e148b82152e42861fadbf9e7539df95a0a110b97cf"
+    }
+  ],
+  "addPages": [
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0.dds",
+      "bytes": 4194452,
+      "sha256": "b62b838e7282ca3927572398f28cfa6f25a4a2ec003bd5ed0387f74e17ef1c8d",
+      "role": "colour",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 1
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0_m.dds",
+      "bytes": 4194452,
+      "sha256": "278d272f7c831517e0ed25fa817db826bb80656d1772846aa9d8436586a2e23d",
+      "role": "mask",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 3
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page1.dds",
+      "bytes": 4194452,
+      "sha256": "46d20f880cf4667e4df4cdee7a96b59ad1ff91c582fc10112df48501d5e9483c",
+      "role": "colour",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 1
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page1_m.dds",
+      "bytes": 4194452,
+      "sha256": "d760a6d8127fc910de86f9549d39688fd1ef8e10da227e8e713d3bdce55be831",
+      "role": "mask",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 3
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page2.dds",
+      "bytes": 4194452,
+      "sha256": "f05c572f7636369b51d7625683bf4623068cf1ce5f8ff017c16f04037b913254",
+      "role": "colour",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 1
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page2_m.dds",
+      "bytes": 4194452,
+      "sha256": "af57a0b7fcc489a5026b45fbdfe88d1d23e431386d836619e8b9a5bfca173285",
+      "role": "mask",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 3
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page3.dds",
+      "bytes": 4194452,
+      "sha256": "81bd6cc4ac65f24b487665aae3e452ebefa74dfd148fb79b17b7b94e6873c3b5",
+      "role": "colour",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 1
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page3_m.dds",
+      "bytes": 4194452,
+      "sha256": "97198df83d2f3822206e1d90cae51d06e8406179b686cfab3413b2bdf1b0c5d7",
+      "role": "mask",
+      "width": 2048,
+      "height": 2048,
+      "format": "BC7_UNORM",
+      "headerBytes": 148,
+      "payloadBytes": 4194304,
+      "mipLevels": 1,
+      "alphaMode": 3
+    }
+  ],
+  "manifestReplacement": {
+    "before": {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/manifest.json",
+      "bytes": 1305,
+      "sha256": "0d70ca39292f58739b220d7b48b52841dffbdc36fae697b9ddc91fcbd8ec1d0a"
+    },
+    "after": {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/manifest.json",
+      "bytes": 2111,
+      "sha256": "56246fa1c2b4803ca1ab711bf19785632a99c47176d3047e4ab94ac72596f42c"
+    }
+  },
+  "framesReplacement": {
+    "before": {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/frames.tsv",
+      "bytes": 67222,
+      "sha256": "ff11e797eb9f71bbca2c065ecc6b65fc7ac422b071ac3f2cc315e681470e4cfd"
+    },
+    "after": {
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/frames.tsv",
+      "bytes": 66258,
+      "sha256": "662cb09b046d0a82f666fb2c2e522073aded53fd801618a813d3aa1af294b074"
+    },
+    "literalFields": [
+      "slot",
+      "alt",
+      "w",
+      "h",
+      "pivot_x",
+      "pivot_y",
+      "ppu"
+    ],
+    "relocationFields": [
+      "page",
+      "x",
+      "y"
+    ]
+  },
+  "metadataInputs": {
+    "sourceManifest": {
+      "path": "runtime/troop-dds-20261012/layout/contracts/source-manifest.json",
+      "bytes": 1305,
+      "sha256": "0d70ca39292f58739b220d7b48b52841dffbdc36fae697b9ddc91fcbd8ec1d0a"
+    },
+    "sourceFrames": {
+      "path": "runtime/troop-dds-20261012/layout/contracts/source-frames.tsv",
+      "bytes": 67222,
+      "sha256": "ff11e797eb9f71bbca2c065ecc6b65fc7ac422b071ac3f2cc315e681470e4cfd"
+    },
+    "outputManifest": {
+      "path": "_work/PRODUCTION_OUTPUT_REQUIRED/manifest.json",
+      "bytes": 2111,
+      "sha256": "56246fa1c2b4803ca1ab711bf19785632a99c47176d3047e4ab94ac72596f42c"
+    },
+    "outputFrames": {
+      "path": "_work/PRODUCTION_OUTPUT_REQUIRED/frames.tsv",
+      "bytes": 66258,
+      "sha256": "662cb09b046d0a82f666fb2c2e522073aded53fd801618a813d3aa1af294b074"
+    }
+  },
+  "expectedDerivedCounts": {
+    "baseDdsFiles": 983,
+    "baseMetadata": 168,
+    "basePreserved": 330,
+    "ddsFiles": 989,
+    "previewRows": 330,
+    "previewPairs": 165,
+    "metadata": 169,
+    "preserved": 329,
+    "unchangedDdsRows": 981,
+    "unchangedMetadataRows": 167,
+    "unchangedPreservedRows": 329
+  }
+}

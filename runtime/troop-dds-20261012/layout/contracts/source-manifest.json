@@ -1,0 +1,43 @@
+{
+  "schema": "byzantine_preview_assets/1",
+  "unit": "BorderRider",
+  "file": "body_horse_archer_top",
+  "frames": 1296,
+  "normal": 1168,
+  "alternate": 128,
+  "pages": [
+    {
+      "name": "page0.dds",
+      "mask": "page0_m.dds",
+      "width": 4096,
+      "height": 3584,
+      "sha256": "973F007056700688D4D4B59F89EC0B5E4BC090B598E85AA448A72266DC77F4BC",
+      "maskSha256": "8EA806FD5523487EF96383E148B82152E42861FADBF9E7539DF95A0A110B97CF"
+    }
+  ],
+  "framesSha256": "FF11E797EB9F71BBCA2C065ECC6B65FC7AC422B071AC3F2CC315E681470E4CFD",
+  "teamColour": "pale tunic and shield faces; geometry-selected rough candidate",
+  "teamMaskStrength": 0.76,
+  "teamMaskRedPixels": 605763,
+  "spriteScale": 1.0,
+  "source": {
+    "builder": "art/horse/candidates/new_horse_body/render_atlas.py",
+    "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "horse": "Armored Horse by naminoff"
+  },
+  "shadow": {
+    "method": "none"
+  },
+  "framesFrom": {
+    "arrow_death": 192,
+    "death": 192,
+    "idle": 256,
+    "melee": 144,
+    "ride": 256,
+    "shot": 256
+  },
+  "replacements": [],
+  "roundTrip": "every source crop re-read identical from composed pages",
+  "provisional": true,
+  "installed": false
+}

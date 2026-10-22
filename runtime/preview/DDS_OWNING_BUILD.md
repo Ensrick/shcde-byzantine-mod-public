@@ -51,3 +51,7 @@ PNG art and cannot deploy the DDS provider. Deployment uses the committed DDS
 release/transaction gates and coordinated dependency cohort. Private fixture
 entry flags or constructed tiny data factories are test boundaries and do not
 belong in the production project or owning-source manifest validation.
+
+## Prospective0.1.18 one-bank layout candidate
+
+The legacy generator above remains strict324/162. The separate committed `../troop-dds-20261012/layout/produce_bank.py` route creates a fresh source-bound bank and exact overlay from the frozen one-bank proof; `generate_layout_index.py` derives330 paired identities from that overlay and records its actual generated-source hash. Pass only that newly qualified source through `DdsPreviewPageIndexDataSource`; never reuse the historical private index. No build, install or native acceptance is established by these source instructions.

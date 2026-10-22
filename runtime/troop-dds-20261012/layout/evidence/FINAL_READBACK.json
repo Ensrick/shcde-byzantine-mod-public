@@ -1,0 +1,113 @@
+{
+  "controllerIdentity": {
+    "pid": 29064,
+    "creationFiletime": 134371602764213289
+  },
+  "controllerExitCode": 0,
+  "controllerHandleCloseRaw": 1,
+  "jobAccountingQueryRaw": 1,
+  "ownedActiveProcessesAfterExit": 0,
+  "jobHandleCloseRaw": 1,
+  "error": null,
+  "assigned": true,
+  "elapsedSeconds": 4.296999999991385,
+  "freeze": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\SOURCE_FREEZE.json",
+    "bytes": 8182,
+    "sha256": "fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f"
+  },
+  "registryBefore": [
+    {
+      "root": "user",
+      "entries": 8,
+      "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+    },
+    {
+      "root": "machine",
+      "entries": 28,
+      "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+    }
+  ],
+  "registryAfter": [
+    {
+      "root": "user",
+      "entries": 8,
+      "valuesAndTypesSHA256": "1c44b85332f3924c0a32dc76feed1ca2b4b4d32e8f9fc9f49a6b2b3e3b6c0437"
+    },
+    {
+      "root": "machine",
+      "entries": 28,
+      "valuesAndTypesSHA256": "5ad907368ae2eb33dc9cf806f326530c093c42533a3db9100459b853294441e4"
+    }
+  ],
+  "processEnvironmentUnchanged": true,
+  "hostOutputPins": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\HOST.stdout",
+      "bytes": 4599,
+      "sha256": "095248b99dcfa10613ddd6eaa6e7599e6648f58413777b816dd3970d86c2b5c9"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\HOST.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "controllerTypedClosure": [
+    {
+      "pid": 29064,
+      "recordedCreationFiletime": 134371602764213289,
+      "state": "ABSENT",
+      "lastError": 87
+    }
+  ],
+  "passed": true,
+  "qualification": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\CLOSED_QUALIFICATION.json",
+    "bytes": 12975,
+    "sha256": "1776d3b17afa3c9a4f7cf2d38dbf7c4cafc31257765bebe828374d159275b349"
+  },
+  "results": [
+    {
+      "label": "synthetic-fixture",
+      "result": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\synthetic-result\\FIXTURE_RESULT.json",
+        "bytes": 710,
+        "sha256": "1016894fdba78af904b85b4098b5f66a3569fcf21f41413e7214fb3a95953b64"
+      },
+      "stdout": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\synthetic-fixture.stdout",
+        "bytes": 613,
+        "sha256": "092ec19b78f0981e60433fe7b570902f0f32ae035827e091664332df95485e91"
+      },
+      "stderr": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\synthetic-fixture.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "actual-bank-trial",
+      "result": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\trial-output\\TRIAL_RESULT.json",
+        "bytes": 7745,
+        "sha256": "d88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a"
+      },
+      "stdout": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\actual-bank-trial.stdout",
+        "bytes": 247,
+        "sha256": "f9bd7d72bf1ef1ce49dd3ba75c16ec56a63c1fe0e321cf0d60ddc57e38e45651"
+      },
+      "stderr": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\actual-bank-trial.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "terminalOwnedOutput": {
+    "files": 45,
+    "logicalBytes": 33812276,
+    "allocated64KiBBytes": 36372480
+  }
+}

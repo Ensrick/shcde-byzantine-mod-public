@@ -1,5 +1,12 @@
 # Byzantine animation preview
 
+## 0.1.18 smaller paired Border Rider pages (2026-10-22, source candidate)
+
+- Bind a separately admitted one-bank layout/index: four paired2048 BC7 pages replace the original rider-body pair; all1296 frame identities, dimensions, literal pivots/PPU and complete compressed frame neighborhoods are preserved.
+- Generate the candidate once from exported committed producer source and compare all ten output hashes to the historical private transport proof. Keep the legacy983 conversion and324/162 Preview gate unchanged.
+- Preserve full runtime SHA/header/thread/lifetime checks, Point/Clamp/single mip/linear=false and all team colours. The whole bank grows in bytes/resources; no native loading-time, RAM or visual improvement follows from source qualification.
+- The historical private outputs/index are never installed. Original-project build/API/ABI, new candidate packaging, guarded installation, silent native comparison and author acceptance remain separate gates.
+
 ## 0.1.17 direct DDS payload upload (2026-10-22, candidate)
 
 - Upload validated single-mip BC1/BC3/BC7 payloads through the public Unity

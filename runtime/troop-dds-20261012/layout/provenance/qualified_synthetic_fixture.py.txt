@@ -1,0 +1,114 @@
+"""One tiny actual-source fixture; no original assets, decoder, SDK or native calls."""
+import json
+from pathlib import Path
+import struct
+import sys
+import traceback
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from block_repacker import ValidatedDds, Frame, PackingPlan, COLUMNS, admit_metadata, require, sha
+import transport_checks as checks
+from dataclasses import replace
+
+
+def dds(role, width=32, height=32):
+    words = [0] * 37
+    for i, value in {0:0x20534444,1:124,2:0x81007,3:height,4:width,5:width*height,6:1,7:1,
+                     19:32,20:4,21:0x30315844,27:0x1000,32:98,33:3,35:1,36:1 if role=='colour' else 3}.items():
+        words[i] = value
+    payload = b''.join(b'\x40' + bytes.fromhex(sha((role+str(i)).encode()))[:15] for i in range(width*height//16))
+    return struct.pack('<37I', *words) + payload
+
+
+def frame(slot, x, y, w, h, alt=0):
+    return Frame(tuple(map(str, (slot,alt,0,x,y,w,h))) + ('0.123456789','-0.234567891','64'))
+
+
+def refused(action):
+    try:
+        action()
+    except (ValueError, KeyError, TypeError, StopIteration, UnicodeError):
+        return
+    raise AssertionError('expected refusal')
+
+
+def fixture():
+    colour, mask = (ValidatedDds.admit(raw:=dds(role),sha(raw),role) for role in ('colour','mask'))
+    source = (frame(0,0,0,5,5),frame(1,0,27,5,5),frame(2,27,0,5,5),frame(3,27,27,5,5),
+              frame(4,9,11,7,9),frame(5,9,11,7,9))
+    cases=[]
+    def run(name, action):
+        action();cases.append(name);print('BLOCK_CASE name='+name+' result=PASS',flush=True)
+    plan = PackingPlan.create(source,(32,32),16)
+    table, moved = plan.moved_table(source)
+    outputs = {}
+    def positive():
+        checks.frames(source,moved,plan)
+        require(len(plan.tiles)==5,'exact source-rectangle alias merged')
+        for original in (colour,mask):
+            pages=[]
+            for i in range(plan.pages):
+                raw=original.page(plan,i);candidate=ValidatedDds.admit(raw,sha(raw),original.role)
+                checks.blocks(original,candidate,plan,i);pages.append(candidate)
+            checks.exhaustive_neighborhood(original,pages,source,moved)
+            outputs[original.role]=pages
+    run('two_roles_all_corners_gutters_aliases_and_exhaustive_neighborhood',positive)
+    run('deterministic_layout_and_literal_frame_metadata',lambda: require(
+        plan==PackingPlan.create(source,(32,32),16) and table==plan.moved_table(source)[0],'determinism'))
+    def residues():
+        for x in range(4,8):
+            for y in range(8,12):
+                fs=(frame(0,x,y,7,5),);p=PackingPlan.create(fs,(32,32),16);_,m=p.moved_table(fs)
+                raw=colour.page(p,0);out=ValidatedDds.admit(raw,sha(raw),'colour')
+                checks.exhaustive_neighborhood(colour,[out],fs,m)
+    run('all_origin_modulo4_residues',residues)
+    def headers():
+        for index,value in {0:0,1:123,2:0,3:0,4:31,5:1,6:2,7:0,8:1,19:31,20:8,21:0x35545844,
+                            22:1,27:0,28:1,32:99,33:4,34:1,35:2,36:2}.items():
+            b=bytearray(colour.data);struct.pack_into('<I',b,index*4,value);raw=bytes(b)
+            refused(lambda: ValidatedDds.admit(raw,sha(raw),'colour'))
+        for raw in (colour.data[:-1],colour.data+b'\0',colour.data[:127]):
+            refused(lambda: ValidatedDds.admit(raw,sha(raw),'colour'))
+        refused(lambda: ValidatedDds.admit(colour.data,'0'*64,'colour'))
+        refused(lambda: ValidatedDds.admit(mask.data,sha(mask.data),'colour'))
+    run('strict_headers_roles_lengths_and_complete_preimage',headers)
+    def metadata():
+        m=dict(schema='byzantine_preview_assets/1',unit='BorderRider',file='body_horse_archer_top',frames=len(source),
+               normal=len(source),alternate=0,framesSha256=sha(original_table),pages=[dict(name='page0.dds',mask='page0_m.dds',width=32,height=32)])
+        got,_=admit_metadata(original_table,json.dumps(m).encode());require(got==source,'metadata literals')
+        bad=dict(m,framesSha256='0'*64);refused(lambda:admit_metadata(original_table,json.dumps(bad).encode()))
+        for row in (frame(0,-1,0,5,5),frame(0,30,0,5,5),Frame(source[0].raw[:7]+('nan','0','64'))):
+            raw=('\t'.join(COLUMNS)+'\n'+'\t'.join(row.raw)+'\n').encode()
+            m2=dict(m,frames=1,normal=1,framesSha256=sha(raw));refused(lambda:admit_metadata(raw,json.dumps(m2).encode()))
+        raw=original_table+b'\t'.join(v.encode() for v in source[0].raw)+b'\n'
+        m2=dict(m,frames=len(source)+1,normal=len(source)+1,framesSha256=sha(raw))
+        refused(lambda:admit_metadata(raw,json.dumps(m2).encode()))
+    original_table=('\t'.join(COLUMNS)+'\n'+''.join('\t'.join(f.raw)+'\n' for f in source)).encode()
+    run('metadata_preimage_identity_bounds_and_numeric_refusals',metadata)
+    run('oversized_or_outside_frame_refuses',lambda: [refused(lambda: PackingPlan.create((f,),(32,32),16))
+         for f in (frame(0,-1,0,5,5),frame(0,0,0,29,5))])
+    def bad_layouts():
+        first=plan.tiles[0]
+        bad=replace(first,destination=(first.destination[0]+1,*first.destination[1:]))
+        refused(lambda: replace(plan,tiles=(bad,)+plan.tiles[1:]).check_neighborhood(source))
+        duplicate=replace(plan,tiles=(plan.tiles[0],plan.tiles[0])+plan.tiles[1:])
+        refused(lambda:duplicate.check_structure(source))
+    run('moved_clamp_edge_and_destination_overlap_refuse',bad_layouts)
+    def corrupt_readback():
+        out=outputs['colour'][0];raw=bytearray(out.data)
+        tile=next(t for t in plan.tiles if t.page==0);x,y,_,_=tile.destination
+        raw[148+(y*(plan.side//4)+x)*16]^=1
+        bad=ValidatedDds.admit(bytes(raw),sha(raw),'colour')
+        refused(lambda:checks.blocks(colour,bad,plan,0))
+    run('independent_final_block_readback_detects_mutation',corrupt_readback)
+    return dict(passed=True,cases=cases,groups=len(cases),publicBoundary='pure actual producer and independent symbolic-neighborhood/readback checks',
+                actualAssetsRead=False,actualDDSDecoded=False,UnityNative=False,rendered=False)
+
+
+if __name__=='__main__':
+    out=HERE/'synthetic-result';out.mkdir(exist_ok=False)
+    try:
+        result=fixture();(out/'FIXTURE_RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    except BaseException as error:
+        (out/'FIRST_FAILURE.json').write_text(json.dumps(dict(passed=False,error=repr(error),traceback=traceback.format_exc()),indent=2)+'\n',encoding='utf-8')
+        raise
