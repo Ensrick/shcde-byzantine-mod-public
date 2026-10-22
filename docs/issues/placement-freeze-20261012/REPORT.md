@@ -432,3 +432,13 @@ comparison54194275 and installed readback `heraldry014-install-1/`
 `CLOSED_INSTALL_READBACK.json` (e06b2eb2). All underlying frozen evidence bookends
 match. PERF-02 remains OPEN; this is a measured installed phase improvement with
 residual hitches and author acceptance pending, not a game-ready handoff.
+### 2026-10-22: current direct DDS placement observation
+
+Current source `9fdc82888df12728c27995b2ccb0a478991f817a` is installed: Heraldry0.1.7 (`15f73a3d`), Units0.1.76 (`710d47b5`), Preview0.1.17 (`823f4bdd`), retaining Framework0.3.4. After actual S0 startup verification, the matched default-OFF S1 completed all69placements (30stock,33Units,6Preview). **Three windows still exceeded100ms**: Sentinel112.6447ms, Cataphract105.2557ms, BorderRider120.3737ms. PERF-02 remains **OPEN**.
+
+The trace records80 successful verified read/hash/upload/capture paths,1,091,644,992 full DDS bytes, independent integrity hashes and no redundant verified-capture hash children.38ordinary captures retain38identity hashes. Inclusive metadata, SHA, upload and read totals are1,023.9/597.4/506.7/372.5ms; nested intervals cannot be added as exclusive CPU or attributed directly to a slow frame. No dropped/suppressed records or sink/clock faults were reported by Units/Preview; partial preinitialization/tick limits remain.
+
+Raw result:102PASS/2FAIL(Animals+PERF02)/10optionalSKIP/0requiredSKIP. The additional second-hover Varangian axe/stock Knight skips are retained, not attributed or converted to passes. Natural game exit0, all actors closed, full restoration and protected source/install/environment bookends passed. Whole-run peak game working set4.5303GiB/Job commitment9.9091GiB and menu17.3s after arming are distinct scopes. Three observations with differing pages/variants/cache conditions do not establish a controlled speedup or material RAM saving. Native AV, known Border Rider refusal and interactive appearance/feel acceptance remain OPEN.
+
+Exact installation, phase limits and all three comparisons are in the [startup report](../startup-performance-20261012/REPORT.md#2026-10-22-direct-dds-payload-upload-installed-matched-s1). Closed S1 receipt: `_work/startup-resume-20261020-1/resume-20261021-2017-1/mono013-after-directdds-s1-1/CLOSED_S1.json`, SHA `83e974cdaf8f79cfa6913bafbca3e060352a4941031d5dcb3dcdc1ea58a12f74`. Exact comparison: `mono013-after-directdds-analysis-1/COMPARISON.json`, SHA `374f9ca92f4e9a854cf6b5d46af8ea1ae61fcce01f5c20e1b222a4f86a573389`.
+
