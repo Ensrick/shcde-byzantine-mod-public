@@ -3,6 +3,8 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
+using Path = System.IO.Path;
+using Expression = System.Linq.Expressions.Expression;
 using System.Reflection;
 using System.Threading;
 using Noesis;
@@ -259,16 +261,16 @@ namespace ByzantineSelfTest
             Getter(build,"Mappers",typeof(SHCDESE.Interop.eMappers)); Getter(build,"BuildingScaleUnknown",typeof(int)); Getter(build,"IsFree",typeof(bool));
             Method(se,0x06000887,build.FullName,"get_Unknown1",typeof(int),false);
             Getter(validation,"Mappers",typeof(SHCDESE.Interop.eMappers)); Getter(validation,"Unknown1",typeof(int)); Getter(validation,"ForceBlockPlacementState",typeof(bool));
-            Module n=typeof(Grid).Module;
-            Method(n,0x06001214,"Noesis.FrameworkElement","FindName",typeof(object),false,typeof(string));
-            Method(n,0x06002d25,"Noesis.Panel","get_Children",typeof(UIElementCollection),false);
+            Module noesisModule=typeof(Grid).Module;
+            Method(noesisModule,0x06001214,"Noesis.FrameworkElement","FindName",typeof(object),false,typeof(string));
+            Method(noesisModule,0x06002d25,"Noesis.Panel","get_Children",typeof(UIElementCollection),false);
             Require(typeof(UIElementCollection).GetMethod("Contains",new[]{typeof(UIElement)})?.MetadataToken==0x0600087e,"Noesis collection membership differs");
-            Method(n,0x06000b6c,"Noesis.ButtonBase","get_Command",typeof(System.Windows.Input.ICommand),false);
-            Method(n,0x06000b77,"Noesis.ButtonBase","get_CommandParameter",typeof(object),false);
-            Method(n,0x06001274,"Noesis.FrameworkElement","get_Tag",typeof(object),false);
-            Method(n,0x0600389d,"Noesis.UIElement","get_IsEnabled",typeof(bool),false);
-            Method(n,0x060038a0,"Noesis.UIElement","get_IsHitTestVisible",typeof(bool),false);
-            Method(n,0x060038bd,"Noesis.UIElement","get_Visibility",typeof(Visibility),false);
+            Method(noesisModule,0x06000b6c,"Noesis.ButtonBase","get_Command",typeof(System.Windows.Input.ICommand),false);
+            Method(noesisModule,0x06000b77,"Noesis.ButtonBase","get_CommandParameter",typeof(object),false);
+            Method(noesisModule,0x06001274,"Noesis.FrameworkElement","get_Tag",typeof(object),false);
+            Method(noesisModule,0x0600389d,"Noesis.UIElement","get_IsEnabled",typeof(bool),false);
+            Method(noesisModule,0x060038a0,"Noesis.UIElement","get_IsHitTestVisible",typeof(bool),false);
+            Method(noesisModule,0x060038bd,"Noesis.UIElement","get_Visibility",typeof(Visibility),false);
         }
     }
 }

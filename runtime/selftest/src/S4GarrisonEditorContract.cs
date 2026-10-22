@@ -9,8 +9,17 @@ namespace ByzantineSelfTest
     {
         internal long Sequence, Return;
         internal S4EventKind Kind;
-        internal int Phase, Mapper, X, Y, Size, Player, Mouse, Type, Unknown1;
-        internal bool InGame, Constructing, Skip, Free, ForceBlock;
+        internal int Phase, Mapper, X, Y, Size, Player;
+        // S4GarrisonBindings.Sampler assigns these exact fields through the
+        // qualified Expression.MemberInit bindings; C# cannot see those writes.
+#pragma warning disable CS0649
+        internal int Mouse;
+#pragma warning restore CS0649
+        internal int Type, Unknown1;
+#pragma warning disable CS0649
+        internal bool InGame, Constructing, Skip;
+#pragma warning restore CS0649
+        internal bool Free, ForceBlock;
     }
     internal readonly struct S4Area
     {
