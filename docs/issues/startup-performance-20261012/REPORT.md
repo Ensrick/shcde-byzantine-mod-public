@@ -1412,3 +1412,40 @@ recruitment, rally, save/load and audio acceptance are unverified by this run.
 S3 employment, other Garrison work items, native/QA defects and performance
 issues remain OPEN or unchanged; this is no new loading/memory comparison or
 whole-project acceptance.
+## October22 current native reports and reporter-setting coupling
+
+State: **OPEN; no fault owner, eventual exception disposition or correction
+established**. Read-only checks of the installed Framework0.3.4 G0 and the
+passing production Garrison S4 preserve the same normalized null-check machine
+signature as the earlier comparison: `cmp dword ptr [rax],0`, with RAX/RCX zero.
+Both current dumps omit the exact eight-byte operand slot. Natural exits0 and
+later successful placement do not resolve the native exception.
+
+Official SE2.14.3 source4014ca67 additionally couples
+`EnableNativeCrashHandler` to a detour of the game's AV handler
+(`BulkVEHDetours.cs:23-33`). The source describes the original routine as
+fail-fast and replaces it with `xor eax,eax; ret` when enabled. That description
+has not been independently established by decoding the original routine.
+Saved logs show the specific detour enabled in both runs, after the initial
+report was created:
+
+| Saved run | Report filename time | Specific AV-handler hook enabled | Interval |
+| --- | --- | --- | --- |
+| Framework0.3.4 G0 | 19:02:27.318 | 19:02:31.041 | 3.723s |
+| Garrison S4 | 20:50:28.958 | 20:50:32.275 | 3.317s |
+
+These local-clock report-creation and log timestamps do not measure the exact
+hardware-fault instant. They show that the later detour cannot establish how
+either initial AV was handled. Any future reporter-toggle comparison must
+account for both reporting and this later game-handler detour. The reporter
+continues to return `EXCEPTION_CONTINUE_SEARCH`; it records no eventual handler
+outcome. No exact source-to-installed native-DLL execution correspondence or
+contemporaneous handler ordering is established here.
+
+No speculative Mono-table search, debugger, SDK, target assembly loading, game
+launch, installation or dump copy occurred. The existing native diagnostic
+remains open; this evidence creates no separate issue or runtime correction.
+[Closed local readback](../../../_work/startup-resume-20261020-1/resume-20261021-2017-1/native-av-readonly-analysis-1/CLOSED_READBACK.json)
+has SHA256
+`1518b9e97f4b7007bed84d89d65903f0a741c066429d463dc54078c057fe1455`;
+its pinned children preserve current dump, source, configuration and log evidence.
