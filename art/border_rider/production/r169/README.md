@@ -1,7 +1,8 @@
 # R169: preserve the stale standing pilot before finishing the full bank
 
 State: **the existing512-pair standing_aim_3 export is assembled and checked;
-Root technical pixel inspection passed; semantic and author verdict pending**.
+Root technical pixel inspection passed and the author approved the finite
+standing assembly; semantic classification remains pending**.
 [ASSEMBLED_REVIEW_RESULT.json](ASSEMBLED_REVIEW_RESULT.json) binds the exact
 source/plan,16 media hashes, six closed CPU children and review limits. The
 136.916s assembly checked2048 atlas beauty/mask crops and512 composites;
@@ -10,7 +11,8 @@ filmstrips and eight sheets covering every source phase/facing. All media
 occupies11,759,960 allocated file bytes in the managed disposable review.
 Root viewed all12 PNG deliverables at reduced tool resolution and saw no
 obvious border clipping or doubled mounted body. Real-time video playback,
-native gamma, semantic classification and the author verdict remain open.
+native gamma and semantic classification remain unverified. The later author
+verdict below covers only the three shown standing-assembly clips.
 
 Earlier finite finish/pack exited0 at2026-10-21T22:21:45Z and its full
 output/source readback passed. Root preserved the
@@ -166,3 +168,21 @@ must pass. Tests cover original preservation and stock/completed-action
 isolation, exact-plan/inventory/raw/hash/worker/lock/storage/path refusal,
 mid-preservation evidence drift, missing shadows and retained partial evidence.
 Private execution logs/readbacks are separate from the sanitized incident.
+## 2026-10-22 - finite standing assembly approved
+
+Author: "Approve this standing assembly". [The approval receipt](author_approval.json)
+binds the exact displayed Bay/ChiRho standing_aim_3 clips across all eight
+facings at native-counter offsets0/7/17, including the lance, shield and
+rider/horse alignment. The three original MP4s and their manifest are retained
+in [the protected evidence ZIP](approval_evidence/standing_aim_3_offsets_0_7_17_approved.zip),
+with byte hashes and verification instructions in the receipt. This preserves
+the approved evidence after the disposable review expires. The ZIP and external
+manifest occupy1,794,048 allocated file bytes by FILE_STANDARD_INFO; no new
+render, sprite export or re-encoding occurred.
+
+The historical ASSEMBLED_REVIEW_RESULT.json stays unchanged. Semantic
+classification, other relative aims/appearances, formal29-action audit,319 new
+appearance layers, native shader/gamma/sorting, residency/DDS convergence,
+Bridge promotion, deployment/silent installed launch and author live game QA
+remain open. Recorded completion stays11/29 base actions and0/319 new layers.
+R160/R165 source verdicts remain separately scoped; Claude remains unit owner.

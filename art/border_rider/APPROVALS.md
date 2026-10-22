@@ -33,3 +33,14 @@ Author: "Those look good, approved. Let's fix the horse/rider timing and sprite 
 ## 2026-10-14 - R164 shown paired-sprite pilot accepted
 
 Author: "Looks pretty good, next?" Accepts the displayed complete moving-forward paired native-sprite playback at gait offset7 across eight horse facings. Exact shown GIF/hash/source and limited scope: [receipt](production/r165/pilot_approval.json). Other R164 counter movies remain self-review evidence, with prior 3D action approvals preserved. Full29-action base export now queued separately; this is not installation or game acceptance. Six coats/round patterns, joins and author live verdict remain OPEN; Claude general ownership retained.
+## 2026-10-22 - R169 finite standing-sprite assembly approved
+
+Author: "Approve this standing assembly". Approves only the three displayed
+Bay/ChiRho standing_aim_3 offline assembly clips across all eight facings at
+native-counter offsets0/7/17, including lance, shield and rider/horse alignment.
+[Exact question/reply, media and source bindings](production/r169/author_approval.json)
+also identify the protected three-clip evidence archive. Prior R160 lance
+placement and R165 moving-forward offset7 approvals remain separate. Semantic
+classification, full-action/bank/variant completion, runtime promotion, install
+and author game acceptance remain OPEN;11/29 and0/319 counts are unchanged.
+Recorded by Codex under the dated-verdict rule; general ownership remains Claude.

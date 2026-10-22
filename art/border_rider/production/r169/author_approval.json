@@ -1,0 +1,206 @@
+{
+  "schema": "border-rider-r169-standing-assembly-author-approval/1",
+  "recordedUtc": "2026-10-22T03:28:15.205780+00:00",
+  "status": "AUTHOR_APPROVED_SHOWN_FINITE_STANDING_ASSEMBLY_ONLY",
+  "verdict": "Approve this standing assembly",
+  "questionItemId": "[\"request_user_input_async\",\"call_60470a24257e4febb221107aeb170126\",0]",
+  "question": "Do the three Border Rider standing-shot clips above look good across all eight directions, including the lance, shield and rider/horse alignment? This verdict covers this standing assembly only; I’ll continue the engineering work meanwhile.",
+  "trustedReplySource": {
+    "threadId": "01a0fa84-93d0-7292-a1c9-b49bc3000f40",
+    "threadTitle": "SHCDE - Gameplay",
+    "turnId": "01a1604d-4344-72b3-a88f-45803275d542",
+    "shownMediaMessageId": "msg_008d9540ef7380b5016ad94b4d8904819084e4c29e410cf06b",
+    "questionMessageId": "call_60470a24257e4febb221107aeb170126",
+    "userReplyMessageId": "01a1619a-06fc-7fa3-be60-27b3ed292ba8",
+    "chain": "Shown media message immediately precedes exact question; exact call-ID reply is a later trusted human message.",
+    "retrievedExcerpt": {
+      "bytes": 2313,
+      "sha256": "faa36c9c8422991158fc82b9887503157b38275741be3a993e1cabc35bcd7c08",
+      "boundary": "Exact three relevant messages retained privately; digest/length bind the inspected API excerpt. Message identities and exact question/verdict are durable here."
+    },
+    "questionAndAnswerPersisted": true
+  },
+  "approvedScope": {
+    "action": "standing_aim_3",
+    "relativeAim": 3,
+    "appearance": "Bay/ChiRho only",
+    "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "nativeCounterOffsets": [
+      0,
+      7,
+      17
+    ],
+    "movieFramesEach": 156,
+    "movieDurationMsEach": 3900,
+    "aspects": [
+      "Shown lance",
+      "Shown shield",
+      "Shown rider/horse alignment",
+      "Shown finite eight-facing standing assembly"
+    ],
+    "boundary": "Visual author acceptance of these three offline assembled clips; captured CPU shader and nearest-pixel anchor simulation."
+  },
+  "clips": [
+    {
+      "offset": 0,
+      "path": "C:\\CodexArtReviews\\border-r169-standing-aim3-review-1\\standing_aim_3_offset_0.mp4",
+      "bytes": 584551,
+      "sha256": "9c514d86520e53392b5674fcd1f063c780d2008fbad3ae75d76d01678a044da0"
+    },
+    {
+      "offset": 7,
+      "path": "C:\\CodexArtReviews\\border-r169-standing-aim3-review-1\\standing_aim_3_offset_7.mp4",
+      "bytes": 588568,
+      "sha256": "3f3fa75f7a1a708b421c3204afe6cbf421c322740d6ce720fc5889799e5f8f8f"
+    },
+    {
+      "offset": 17,
+      "path": "C:\\CodexArtReviews\\border-r169-standing-aim3-review-1\\standing_aim_3_offset_17.mp4",
+      "bytes": 596657,
+      "sha256": "1605a225a093dfd17a5e3d9819d4c51b30ec5c42762a586622347be51dcbf10b"
+    }
+  ],
+  "technicalManifest": {
+    "path": "art/border_rider/production/r169/ASSEMBLED_REVIEW_RESULT.json",
+    "bytes": 9857,
+    "sha256": "dbc1b83c1755096ac3454eb22803dd7f52a3f290c78a624220539295f68845f0"
+  },
+  "reviewedPlan": {
+    "path": "art/border_rider/production/r169/_work/assembled-review-standing-aim3-1/REVIEWED_PLAN.json",
+    "bytes": 411961,
+    "sha256": "d6bda16ef8fb0ceb68b25b3bc49825e0977fcadc2917304cb0a8824b85c858f0"
+  },
+  "planCanonicalSha256": "779b45facd4e4fda21423131d00125a82d59f657a855bc95a2a0924af6b203ae",
+  "composerSourceCommit": "deb083e4c6177942ead84af2448dfa6ca764e5aa",
+  "originalScene": {
+    "path": "art/border_rider/review/far_right_clearance_r159/_work/Border_Rider_standing_aim_3_Back_Slide_R159D.blend",
+    "bytes": 66231521,
+    "sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab"
+  },
+  "sourceAndReceiptPins": [
+    {
+      "path": "art/border_rider/production/r164/inputs.json",
+      "bytes": 79468,
+      "sha256": "fefbe33e4448665bd1b66343611bc7d790b46b68ce736038262c22cb56402478"
+    },
+    {
+      "path": "art/border_rider/production/r165/plan.json",
+      "bytes": 69953,
+      "sha256": "faea564e80543fd4adba6e82add0265e9e544457b168778effc36e0a91780583"
+    },
+    {
+      "path": "art/border_rider/production/r164/_work/raw/standing_aim_3/frames.json",
+      "bytes": 521906,
+      "sha256": "e788f35f89c57867234440f7710af77d35dabc09796f89819635573f66af3d9a"
+    },
+    {
+      "path": "art/border_rider/production/r164/_work/finished/standing_aim_3/frames.json",
+      "bytes": 651547,
+      "sha256": "18e374547f9c2bc36150a6446fdefadc1b025095bcfda922c5e0d145d7395ba7"
+    },
+    {
+      "path": "art/border_rider/production/r164/_work/atlas/standing_aim_3/lower/manifest.json",
+      "bytes": 396653,
+      "sha256": "e78852c9bddcd0b74f88dd776ca3380c81d8ba4ed9c187fbb363aea077b89fd0"
+    },
+    {
+      "path": "art/border_rider/production/r164/_work/atlas/standing_aim_3/upper/manifest.json",
+      "bytes": 395646,
+      "sha256": "ff59b38bdbcbd64d1921d6e727e1dce344919bfa8dbed82e3f5eb353b7e591b9"
+    },
+    {
+      "path": "art/border_rider/production/r164/_work/atlas/standing_aim_3/lower/frames.tsv",
+      "bytes": 33656,
+      "sha256": "9cb4b82cfd3f7bac6f21462f8df6d3b4834deabcba4ec566c64ec30573afa60d"
+    },
+    {
+      "path": "art/border_rider/production/r164/_work/atlas/standing_aim_3/upper/frames.tsv",
+      "bytes": 33280,
+      "sha256": "74d6e5eebac2f6daec2985c0d5a4d43bfaff3ef19a8376ca24ab0849475bc345"
+    },
+    {
+      "path": "runtime/border-rider-actions/correction_r164/evidence/playback_plan.json",
+      "bytes": 1043346,
+      "sha256": "0526b0975d125ab429943a877036f461a82e99dee28e69b0ee94502b76249ff8"
+    },
+    {
+      "path": "art/border_rider/production/r169/compose_standing_review.py",
+      "bytes": 40826,
+      "sha256": "488ec84d0089f56dcf1c7a9dd780a64cd974f6f73a9c79fbe81d5bfbb87b9ef6"
+    }
+  ],
+  "priorApprovalsPreserved": [
+    "R160 carried-lance placement/sliding remains separately scoped.",
+    "R165 moving-forward offset7 sprite verdict remains separately scoped."
+  ],
+  "semanticVerified": false,
+  "fullActionAccepted": false,
+  "fullBankComplete": false,
+  "installed": false,
+  "authorGameAccepted": false,
+  "baseRecordedCompleteActions": 11,
+  "expectedBaseActions": 29,
+  "newVariantLayers": 0,
+  "expectedVariantLayers": 319,
+  "openGates": [
+    "Semantic classification",
+    "Other relative aims and appearances",
+    "Formal29-action audit",
+    "319 new appearance layers/all6 coats/all7 shield patterns",
+    "Other independent phase/extreme-pair/transition coverage",
+    "Native shader/gamma/sorting/gameplay",
+    "Residency/DDS convergence",
+    "Bridge identity promotion",
+    "Guarded deployment and silent installed launch",
+    "Author live game acceptance"
+  ],
+  "historicalEvidencePolicy": "Keep ASSEMBLED_REVIEW_RESULT.json unchanged as the historical pre-verdict result; this distinct receipt records the later human verdict.",
+  "supersedesDraftSha256": "fc06c553339120efc8c513de3cd38ff0b88baa032b882bb18e94cde774f41106",
+  "protectedEvidence": {
+    "archive": {
+      "path": "art/border_rider/production/r169/approval_evidence/standing_aim_3_offsets_0_7_17_approved.zip",
+      "bytes": 1778872,
+      "sha256": "e0e1bd5d3994ec4b60d505d6dd9bc02b781865f087cca5ce4fdc22650922ae38"
+    },
+    "manifest": {
+      "path": "art/border_rider/production/r169/approval_evidence/MANIFEST.json",
+      "bytes": 8580,
+      "sha256": "66169517ddb48577ba23bac2933d89e10d5c74d09455e558a031605238135987"
+    },
+    "members": [
+      {
+        "name": "standing_aim_3_offset_0.mp4",
+        "bytes": 584551,
+        "sha256": "9c514d86520e53392b5674fcd1f063c780d2008fbad3ae75d76d01678a044da0",
+        "offset": 0
+      },
+      {
+        "name": "standing_aim_3_offset_7.mp4",
+        "bytes": 588568,
+        "sha256": "3f3fa75f7a1a708b421c3204afe6cbf421c322740d6ce720fc5889799e5f8f8f",
+        "offset": 7
+      },
+      {
+        "name": "standing_aim_3_offset_17.mp4",
+        "bytes": 596657,
+        "sha256": "1605a225a093dfd17a5e3d9819d4c51b30ec5c42762a586622347be51dcbf10b",
+        "offset": 17
+      }
+    ],
+    "format": "ZIP_STORED with exact three original MP4 payloads and MANIFEST.json; no re-encoding or extracted duplicate tree.",
+    "verifiedBeforeAndAfterPublish": true,
+    "fileStandardAllocatedBytes": 1794048,
+    "allocationBoundary": "Current FILE_STANDARD_INFO file allocation excludes directory/MFT metadata, not peak.",
+    "storageGuards": "Protected original-review Retention before and after; actual protected-destination FreeSpace0.015625GiB with C200GiB reserve passed.",
+    "restore": "Verify archive SHA256, exact four-member names, CRC and each media length/SHA256 against this receipt. Extract only to an explicit owned destination without overwriting existing files. The original disposable review may expire; this protected archive retains the approved pixels."
+  }
+}
