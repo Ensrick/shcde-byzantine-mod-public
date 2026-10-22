@@ -448,3 +448,44 @@ the earlier lack of measured travel for these exact routes/cohort. Combat,
 ordinary play, complete writer/gait coverage and author acceptance remain OPEN.
 Closed evidence: `_work/startup-resume-20261020-1/resume-20261021-2017-1/`
 `s2-main18-1/CLOSED_READONLY_ANALYSIS.json` SHA c2600103.
+## October22 source review: remaining S2 writer and gait evidence
+
+The main18 result remains269PASS/1 known Animals FAIL/8 required SKIP: four
+Sentinel/Icon writer-history or field-consistency gaps and four drawn-gait target
+gaps (both Vanguards, Sentinel and Icon). The measured pace and existing
+controller/cadence observations above retain their stated scope. The active
+cadence observer samples one native decision site, not movement Pre/Post or
+complete writer history; its successful operand checks do not waive these SKIPs.
+
+The preserved log contains a concrete default-context gait discrepancy:
+`captured-log.txt:7973` assigns RUN at this hook to Vanguard u16/global29,
+native/art354, owner101, delay1 versus Crossbowman2, with exact motion read.
+Vanguard u15/global28 has WALK observations at7228/7286. Seven deduplicated route
+rows lack simulation-tick/leg coverage and final-camera proof, so neither a
+leg-wide verdict nor the producer/duration of delay1 is established. Numeric
+travel1.00552368x Crossbowman can coexist with that draw-time RUN assignment.
+Confirmed target authority067b28ad9a0a3f9ca0d9910b7f400285571f20fa requires
+default WALK, RUN only when edited faster (author2026-10-16); R139 requires both
+kits/all eight facings. Author feel acceptance remains separate.
+
+Icon diagnostics were already active (`movementTracing=True`, line1206): zero
+paint/camera rows, zero caps, and ten `no-exact-bindings` status observations.
+The first unobserved stage is `IdentityAdapter.Paints()` yielding an exact
+renderer/file/tag binding before controller snapshot and bank selection. Its
+individual rejection reason is unknown; this does not justify a registry rewrite.
+
+Recommended future scope: a small typed public Roster movement-intent API,
+`TryGetVanguardMovementIntent(unitId, expectedGlobalId, out desiredBaseDelay,
+out crossbowBaseDelay)`, validates current exact live identity and reports the
+owning configured intent. Both Units selection callers would consume that intent,
+not private `StatProfile`, a hardcoded WALK, or volatile native delay. Explicit
+faster intent must retain RUN; unknown intent keeps the mapped native fallback.
+Qualification must cover transient native1/2 with baseline intent, faster/reset
+intent, both kits/phases/facings, missing frames and rejected identity. This is a
+withheld two-plugin proposal, not an implemented fix or permission to relax S2.
+
+Source pins, raw line anchors and minimum negative cases are saved in
+`_work/startup-resume-20261020-1/resume-20261021-2017-1/s2-writer-gait-readonly-analysis-1/FINDINGS.json`
+(SHA-256 `2ee19638fbb9d6d86cc92ad35380827819851f7202e17160ef9d487b41cd5a6b`,
+23,198 bytes). No target, flags, balanced stats, runtime source, installation or
+issue/author-acceptance state changed; no tests or native replay ran for this review.
