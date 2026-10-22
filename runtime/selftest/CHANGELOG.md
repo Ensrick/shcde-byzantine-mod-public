@@ -1,5 +1,23 @@
 # Selftest changelog
 
+## 0.1.6 (2026-10-22)
+
+- Qualify the cached Original through the pinned RedBird factory/cache path and
+  a fresh typed conversion of the public native entry, requiring exact delegate
+  type, one invocation, public delegate/method equality and target reference
+  identity. Keep prepared state, cache identity, cohort, native entry/trampoline,
+  full target preimage and no-call guards unchanged.
+- Treat reverse Marshal pointers as observations; do not claim they extract the
+  native trampoline. Rename the positive result to factory-delegate identity.
+- Add 17 focused actual-policy cases to the portable checks, carrying the old
+  40 cases once in normal mode. No test invokes its managed callbacks.
+
+The actual 0.1.5 Mono probe recorded equal cached/fresh Marshal wrapper pointers
+that differed from the native entry; identical public names did not establish
+Delegate.Equals. Actual Mono public semantic equality and the remaining native
+mapping/relocation/coexistence/forwarding stages require guarded runtime evidence.
+
+
 ## 0.1.5 (2026-10-22)
 
 - Preserve the failed prepare-only pointer assertion and add one bounded record

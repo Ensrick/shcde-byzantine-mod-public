@@ -12,6 +12,23 @@ namespace ByzantineSelfTest
         internal const int ExpectedCohortFiles = 108;
         private const ulong MaximumUserAddress = 0x00007fffffffffff;
 
+        // The recreated delegate must come from the declared native entry at the actual call
+        // site. This policy compares supported public delegate semantics, not native addresses.
+        internal static bool SameSingleCastDelegate(Type expectedType, Delegate cached, Delegate recreated)
+        {
+            try
+            {
+                if (expectedType == null || !expectedType.IsSubclassOf(typeof(MulticastDelegate)) ||
+                    !expectedType.IsSealed || expectedType.ContainsGenericParameters || cached == null || recreated == null ||
+                    cached.GetType() != expectedType || recreated.GetType() != expectedType ||
+                    cached.GetInvocationList().Length != 1 || recreated.GetInvocationList().Length != 1)
+                    return false;
+                return cached.Equals(recreated) && cached.Method.Equals(recreated.Method) &&
+                    ReferenceEquals(cached.Target, recreated.Target);
+            }
+            catch (Exception) { return false; }
+        }
+
         internal static bool CohortDigestMatches(byte[] bytes, string expected)
         {
             if (bytes == null || bytes.Length == 0 || bytes.Length > 512 * 640 || expected == null || expected.Length != 64)

@@ -38,6 +38,7 @@
     <Compile Include="$(SelfTestSourceRoot)\S3PlacementHelperForwarder.cs" Link="S3PlacementHelperForwarder.cs" />
     <Compile Include="$(SelfTestSourceRoot)\S3PreparedIdentityPolicy.cs" Link="S3PreparedIdentityPolicy.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="DelegateFactoryIdentityChecks.cs" />
   </ItemGroup>
   <Target Name="RequirePinnedSdk" BeforeTargets="PrepareForBuild">
     <Error Condition="'$(NETCoreSdkVersion)' != '9.0.311'" Text="This finite fixture requires the pinned .NET SDK 9.0.311." />

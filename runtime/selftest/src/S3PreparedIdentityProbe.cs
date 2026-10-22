@@ -157,7 +157,7 @@ namespace ByzantineSelfTest
                 {
                     var authority = S3PreparedIdentityAuthority.Open(run);
                     var owner = S3PlacementHelperPreparedOwner.PrepareIdentityOnly(run, authority);
-                    owner.QualifyIdentityOnlyPointerRoundtrip();
+                    owner.QualifyIdentityOnlyDelegateFactory();
                     int displaced = owner.PreparedDisplacedByteCount;
                     if (!S3PreparedIdentityPolicy.PointersConsistent(ToUInt(owner.PreparedCallbackPointer), ToUInt(owner.PreparedCallbackEntry),
                         ToUInt(owner.PreparedOriginalEntry), ToUInt(owner.PreparedTrampoline), owner.PreparedTrampolineSize, displaced, owner.PreparedChainDepth))
@@ -166,17 +166,17 @@ namespace ByzantineSelfTest
                     byte[] trampoline = ReadExecutable(ToUInt(owner.PreparedTrampoline), owner.PreparedTrampolineSize);
                     RequireExecutableMapping(ToUInt(owner.PreparedCallbackEntry), 1); // Mapping only, no callback code read.
                     if (!S3PreparedIdentityPolicy.TargetWindowUnchanged(authority.Expected, authority.Before, after, displaced) ||
-                        !authority.IsCurrent() || !owner.IdentityNoCallsOrReads || !owner.OriginalPointerRoundtripQualified)
+                        !authority.IsCurrent() || !owner.IdentityNoCallsOrReads || !owner.OriginalFactoryDelegateIdentityQualified)
                         throw new InvalidOperationException("Prepared state/preimage/no-call qualification changed.");
                     owner.RequireIdentityStillPrepared();
                     run.Ev.Json("type", "s3-prepared-identity", "scope", "prepared-only-no-native-calls", "target", authority.Target.ToString("x"),
                         "trampoline", ToUInt(owner.PreparedTrampoline).ToString("x"), "trampoline_size", owner.PreparedTrampolineSize,
                         "displaced", displaced, "chain_depth", owner.PreparedChainDepth, "scheme", owner.PreparedScheme.ToString(),
                         "pointer_slot", ToUInt(owner.PreparedPointerSlot).ToString("x"), "target_before", Hex(authority.Before),
-                        "target_after", Hex(after), "trampoline_bytes", Hex(trampoline), "pointer_roundtrip", true,
+                        "target_after", Hex(after), "trampoline_bytes", Hex(trampoline), "factory_delegate_identity", true, "reverse_pointer_native_identity_claimed", false,
                         "capture_armed", false, "scalar_reads", 0, "Original_calls", 0, "Enable_attempts", 0,
                         "roots_retained_until_process_exit", true);
-                    run.Ev.Pass(CheckName, "Actual Mono prepared/public pointer roundtrip and executable mappings; target unchanged. No forwarding/getter/native-function execution claim.");
+                    run.Ev.Pass(CheckName, "Actual Mono prepared factory-delegate identity and executable mappings; target unchanged. No reverse-pointer, native forwarding or relocation-semantics claim.");
                 }
                 catch (Exception ex) { run.Ev.Fail(CheckName, ex.GetType().Name + ": " + ex.Message); }
             }

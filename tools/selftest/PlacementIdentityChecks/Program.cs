@@ -19,6 +19,8 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 1 && string.Equals(args[0], "--factory-identity-only", StringComparison.Ordinal))
+            return DelegateFactoryIdentityChecks.Run();
         if (args.Length != 2)
         {
             Console.Error.WriteLine("Pinned s3_prepare_cohort.txt path and its exact lowercase SHA256 are required.");
@@ -90,7 +92,9 @@ internal static class Program
         }
         Console.WriteLine("PlacementIdentityChecks: " + (cases.Length - failures.Count) + " PASS, " + failures.Count + " FAIL");
         Console.WriteLine("FAILED_NAMES=" + string.Join(",", failures));
-        return cases.Length == 40 && failures.Count == 0 ? 0 : 1;
+        int ordinaryExit = cases.Length == 40 && failures.Count == 0 ? 0 : 1;
+        int factoryExit = DelegateFactoryIdentityChecks.Run();
+        return ordinaryExit | factoryExit;
     }
 
     private static void Check(bool condition, string message)

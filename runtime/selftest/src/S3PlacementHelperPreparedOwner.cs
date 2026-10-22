@@ -30,7 +30,7 @@ namespace ByzantineSelfTest
         internal bool IdentityNoCallsOrReads => identityOnly && rejectingSource != null && rejectingSource.Attempts == 0 &&
             System.Threading.Volatile.Read(ref identityCallbackAttempted) == 0 && Forwarder.Calls == 0 &&
             Forwarder.Samples == 0 && Forwarder.FirstNonzero == null && Forwarder.OriginalExceptions == 0;
-        internal bool OriginalPointerRoundtripQualified { get; private set; }
+        internal bool OriginalFactoryDelegateIdentityQualified { get; private set; }
         private readonly DetourHandle<S3PlacementCellNative> handle = new DetourHandle<S3PlacementCellNative>();
         private readonly S3PlacementCellNative callback;
         private HookTransaction transaction;
@@ -208,29 +208,37 @@ namespace ByzantineSelfTest
                 throw new InvalidOperationException("Prepared observer dependency differs: " + name);
         }
 
-        internal void QualifyIdentityOnlyPointerRoundtrip()
+        internal void QualifyIdentityOnlyDelegateFactory()
         {
-            if (!identityOnly || preparedOriginal == null || nativeHook == null || OriginalPointerRoundtripQualified || identityPointerProbeAttempted)
+            if (!identityOnly || preparedOriginal == null || nativeHook == null || OriginalFactoryDelegateIdentityQualified || identityPointerProbeAttempted)
                 throw new InvalidOperationException("A fresh prepare-only owner is required for pointer qualification.");
             RequirePreparedPublication(nativeHook, nativeHook.TargetAddress);
             identityPointerProbeAttempted = true;
             IntPtr first = System.Runtime.InteropServices.Marshal.GetFunctionPointerForDelegate(preparedOriginal);
             var roundtrip = System.Runtime.InteropServices.Marshal.GetDelegateForFunctionPointer<S3PlacementCellNative>(PreparedOriginalEntry);
             IntPtr second = System.Runtime.InteropServices.Marshal.GetFunctionPointerForDelegate(roundtrip);
-            // Observation only. These may be Mono reverse-P/Invoke wrapper entries rather than
-            // the native function entry; preserve the current refusal until that contract is qualified.
+            // Exact pinned RedBird construction made cached Original from this public entry;
+            // make a fresh public factory request. Compare delegate semantics, never
+            // reinterpret a Mono unmanaged-callable wrapper address as the native trampoline.
+            bool factoryIdentity = S3PreparedIdentityPolicy.SameSingleCastDelegate(typeof(S3PlacementCellNative), preparedOriginal, roundtrip);
             run.Ev.Json("type", "s3-original-pointer-roundtrip", "attempt", 1,
                 "native_original_entry", PointerHex(PreparedOriginalEntry), "trampoline", PointerHex(PreparedTrampoline),
                 "callback_entry", PointerHex(PreparedCallbackEntry), "cached_delegate_marshal_entry", PointerHex(first),
                 "fresh_delegate_marshal_entry", PointerHex(second), "cached_matches_native", first == PreparedOriginalEntry,
                 "fresh_matches_native", second == PreparedOriginalEntry, "marshal_entries_equal", first == second,
                 "delegate_reference_equal", ReferenceEquals(preparedOriginal, roundtrip),
+                "delegate_value_equal", preparedOriginal.Equals(roundtrip),
+                "method_value_equal", preparedOriginal.Method.Equals(roundtrip.Method),
+                "target_reference_equal", ReferenceEquals(preparedOriginal.Target, roundtrip.Target),
+                "cached_invocation_count", preparedOriginal.GetInvocationList().Length,
+                "fresh_invocation_count", roundtrip.GetInvocationList().Length,
+                "factory_delegate_identity_qualified", factoryIdentity, "reverse_pointer_native_identity_claimed", false,
                 "cached_delegate_identity", DescribeDelegate(preparedOriginal), "fresh_delegate_identity", DescribeDelegate(roundtrip),
-                "no_calls_or_reads", IdentityNoCallsOrReads, "gate_unchanged", true);
-            if (first != PreparedOriginalEntry || second != PreparedOriginalEntry || !IdentityNoCallsOrReads)
-                throw new InvalidOperationException("Actual Mono typed Original pointer roundtrip differs.");
+                "no_calls_or_reads", IdentityNoCallsOrReads, "qualification_contract", "pinned-factory-and-singlecast-public-delegate-identity");
+            if (!factoryIdentity || !IdentityNoCallsOrReads)
+                throw new InvalidOperationException("Actual Mono prepared Original factory delegate identity differs.");
             RequirePreparedPublication(nativeHook, nativeHook.TargetAddress);
-            OriginalPointerRoundtripQualified = true;
+            OriginalFactoryDelegateIdentityQualified = true;
             GC.KeepAlive(roundtrip); // No invocation of either delegate.
         }
 
@@ -254,7 +262,7 @@ namespace ByzantineSelfTest
 
         internal void RequireIdentityStillPrepared()
         {
-            if (!identityOnly || nativeHook == null || !IdentityNoCallsOrReads || !OriginalPointerRoundtripQualified)
+            if (!identityOnly || nativeHook == null || !IdentityNoCallsOrReads || !OriginalFactoryDelegateIdentityQualified)
                 throw new InvalidOperationException("Prepared identity-only readback is incomplete.");
             RequirePreparedPublication(nativeHook, checked(region.BaseAddress + EntryRva));
             if (nativeHook.HookEntryPointAddress != PreparedCallbackEntry || nativeHook.OriginalEntryPointAddress != PreparedOriginalEntry ||
