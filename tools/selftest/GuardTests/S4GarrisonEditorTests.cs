@@ -29,6 +29,22 @@ namespace ByzantineSelfTest.GuardTests
                     a.Contains(100, 200, 17) && a.Contains(116, 216, 1) &&
                     !a.Contains(116, 216, 2) && !a.Contains(100, 200, 0);
             });
+            Case("production editor reservations fit every tile of the qualified160 diamond", () =>
+            {
+                var a=S4Area.EditorControl; var b=S4Area.EditorGarrison;
+                return S4Area.EditorMapSize==160 && S4Area.Width==17 &&
+                    a.X==376 && a.Y==376 && a.CursorX==384 && a.CursorY==384 &&
+                    b.X==408 && b.Y==408 && b.CursorX==416 && b.CursorY==416 &&
+                    b.X-a.X==32 && b.Y-a.Y==32 && a.X+S4Area.Width<=b.X &&
+                    AreaInsideEditor160(a) && AreaInsideEditor160(b);
+            });
+            Case("old rectangular56 and88 reservations are outside the qualified160 diamond", () =>
+                !AreaInsideEditor160(new S4Area(56,56)) && !AreaInsideEditor160(new S4Area(88,88)));
+            Case("a valid reservation cursor cannot substitute for all289 native-bound tiles", () =>
+            {
+                var edge=new S4Area(432,432);
+                return InsideEditor160(edge.CursorX,edge.CursorY) && !AreaInsideEditor160(edge);
+            });
             Case("side effects cannot be classified without reservation", () =>
                 Refusal(null, f => f.Arm(false, reserve: false)) &&
                 Refusal(f => Need(f.Arm(false)), f => f.Map(false, true, reserve: false)) &&
@@ -337,6 +353,15 @@ namespace ByzantineSelfTest.GuardTests
             int slot = custom ? 20 : 10; uint global = custom ? 2000u : 1000u;
             return new S4Building(slot, global, Player, NativeType, area.CursorX - 2, area.CursorY - 2,
                 5, Alive, tick, 10, custom, grounds ?? Grounds(slot, global, area));
+        }
+
+        private static bool InsideEditor160(int x,int y) => x>=0 && x<800 && y>=0 && y<800 &&
+            Math.Abs(x-400)+Math.Abs(y-400)<=S4Area.EditorMapSize/2;
+        private static bool AreaInsideEditor160(S4Area area)
+        {
+            for(int y=area.Y;y<area.Y+S4Area.Width;y++) for(int x=area.X;x<area.X+S4Area.Width;x++)
+                if(!InsideEditor160(x,y)) return false;
+            return true;
         }
 
         private sealed class Fixture

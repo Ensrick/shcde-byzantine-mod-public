@@ -25,6 +25,10 @@ namespace ByzantineSelfTest
     {
         internal readonly int X, Y, CursorX, CursorY;
         internal const int Width=17;
+        // SE5cb uses an 800-grid diamond centered at400,400 for every map size.
+        // Preserve the original pair's32-tile separation; native checks remain mandatory.
+        internal const int EditorMapSize=160;
+        internal static readonly S4Area EditorControl=new S4Area(376,376), EditorGarrison=new S4Area(408,408);
         internal S4Area(int x,int y) { X=x; Y=y; CursorX=x+8; CursorY=y+8; }
         internal bool Contains(int x,int y,int scale) => scale>0 && x>=X && y>=Y &&
             (long)x+scale<=(long)X+Width && (long)y+scale<=(long)Y+Width;

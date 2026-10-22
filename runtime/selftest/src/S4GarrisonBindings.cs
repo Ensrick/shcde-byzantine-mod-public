@@ -371,6 +371,7 @@ namespace ByzantineSelfTest
             Type buildings=typeof(SHCDESE.API.GameBuildingManagerAPI), tiles=typeof(SHCDESE.API.GameTileManagerAPI);
             Method(m,0x06000a22,buildings.FullName,"GetBuildingsAsSpan",typeof(Span<SHCDESE.Interop.GameBuilding>),false);
             Method(m,0x06000a23,buildings.FullName,"TryGetBuildingById",typeof(bool),false,typeof(int),t.MakePointerType().MakeByRefType());
+            Method(m,0x06000c89,tiles.FullName,"GetCurrentMapSize",typeof(int),false);
             Method(m,0x06000c86,tiles.FullName,"GetTileId",typeof(int),false,typeof(int),typeof(int));
             Method(m,0x06000c9a,tiles.FullName,"GetTileBuildingId",typeof(ushort),false,typeof(int));
             Method(m,0x06000ca2,tiles.FullName,"IsTileWalkableAndUnoccupied",typeof(bool),false,typeof(int));

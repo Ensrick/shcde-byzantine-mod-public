@@ -24,7 +24,7 @@ namespace ByzantineSelfTest
         private readonly object bufferLock=new object();
         private readonly List<IDisposable> subscriptions=new List<IDisposable>(5);
         private readonly S4Event[] events=new S4Event[S4GarrisonEditorContract.EventLimit];
-        private readonly S4Area controlArea=new S4Area(56,56), customArea=new S4Area(88,88);
+        private readonly S4Area controlArea=S4Area.EditorControl, customArea=S4Area.EditorGarrison;
         private S4GarrisonBindings bindings;
         private S4GarrisonEditorContract contract;
         private Phase phase;
@@ -255,12 +255,17 @@ namespace ByzantineSelfTest
         private static void InspectArea(S4Area area)
         {
             var tiles=GameTileManagerAPI.Instance;
+            int mapSize=tiles.GetCurrentMapSize();
+            if(mapSize!=S4Area.EditorMapSize)
+                throw new InvalidOperationException("Reserved editor map size differs: expected="+S4Area.EditorMapSize+"; actual="+mapSize);
             for(int y=area.Y;y<area.Y+S4Area.Width;y++) for(int x=area.X;x<area.X+S4Area.Width;x++)
             {
-                if(!tiles.IsTileInsideMapBounds(x,y)) throw new InvalidOperationException("Reserved editor tile is outside map");
+                bool inside=tiles.IsTileInsideMapBounds(x,y);
+                string detail="; x="+x+"; y="+y+"; mapSize="+mapSize+"; nativeBounds="+inside;
+                if(!inside) throw new InvalidOperationException("Reserved editor tile is outside map"+detail);
                 int id=tiles.GetTileId(x,y);
                 if(!tiles.IsValidTileId(id) || tiles.GetTileBuildingId(id)!=0 || !tiles.IsTileWalkableAndUnoccupied(id))
-                    throw new InvalidOperationException("Reserved editor tile is occupied or invalid");
+                    throw new InvalidOperationException("Reserved editor tile is occupied or invalid"+detail+"; tileId="+id);
             }
         }
         private void RequireFreshClickTrace()
