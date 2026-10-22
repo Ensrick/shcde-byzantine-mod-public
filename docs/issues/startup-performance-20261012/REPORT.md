@@ -1597,3 +1597,26 @@ Receipt: `_work/startup-resume-20261020-1/resume-20261021-2017-1/mono013-matched
 
 Variant/page counts and OS cache state can differ between runs. Compare actual page/byte counts and hashes per verified load; one before/after observation does not establish a controlled speedup.
 
+### 2026-10-22: verified atlas capture installed and measured
+
+The installed Units/Preview path now performs one full integrity hash before upload and reuses that verified identity for capture. It removes the second hash without adding a persistent atlas-byte cache. Production commit `2bc6e34034dbb48233bdac212297d0a6f8c55071`: Heraldry 0.1.6 (`ed424d52`), Units 0.1.75 (`481e745d`), Preview 0.1.16 (`d865daa1`). All three original net481 builds passed with zero warnings/errors; metadata/API checks and projected 32-plugin ABI passed. Two receipt-reader failures were preserved and corrected against actual compiler/resource/reference evidence; none of the three builds was repeated.
+
+The maintained five-file installer completed with rollback receipt `_work/startup-resume-20261020-1/resume-20261021-2017-1/production-perf-trio-install-1/receipts/20261022-090815.json`. It preserved 5,006 other files. Fresh native ABI: 32 targets, zero broken/errors, 14 existing warning sites; rollback preflight passed for all five targets. Root verified all 108 DLLs, 338 Heraldry assets/registries, 233 configurations, metadata absences and persistent environment. Installation closure: `63686b7d438806034980bf8d6a5136171951ffb473fc86ba70e1f938737e5876` (2,336 bytes).
+
+Actual silent batch S0, `byz-20261022-091119-d575d6`, reached the menu, loaded all 22 declared Byzantine/companion plugins, ran the disposable map and exited naturally with code 0. Raw result: 8 PASS, 1 FAIL (Animals). Closure: `mono013-after-verifiedpage-s0-1/CLOSED_S0.json`, `674d0fcf0d0701e6b78a74a9cd75a5af14f17fe0b652c23a798dd450681b7fbd` (7,804 bytes).
+
+Matched default-off S1, `byz-20261022-091507-33dc1b`, used the same e45f selftest, scenario, flags and guards as the recorded baseline. It completed all 69 placements (30 stock, 33 Units, 6 Preview), then exited naturally with code 0. Raw result: 104 PASS, 2 FAIL (Animals/PERF-02), 8 optional SKIP, 0 required SKIP. Both runs fully restored six steps, 5,011 hashes and 5,111 listing entries with no differences; all four retained actors closed, and protected files, source/tools, Core, historical marker and environment checks passed.
+
+The actual trace contains 80 successful Units/Preview read/hash/upload/capture paths (58 Units, 22 Preview), totaling 1,107,144,256 bytes. All 80 use `SpriteArtwork.CaptureVerified` with zero identity-hash children. Their independent integrity hashes remain. The 37 ordinary captures retain exactly 37 hash children. Owner operation IDs are contiguous; Units/Preview summaries report no dropped/suppressed records, sink or clock failures. Partial pre-initialization/tick-coverage limits remain explicit.
+
+| Matched S1 observation | Before | Installed fix |
+| --- | ---: | ---: |
+| Byzantine windows above 100 ms | 6 | 5 |
+| Worst Byzantine frame | 209.5469 ms | 147.9168 ms |
+| Menu after harness armed | 17.9 s | 16.9 s |
+| Whole-run peak game working set | 4.5658 GiB | 4.5835 GiB |
+| Whole-run peak Job commit | 10.0908 GiB | 10.0400 GiB |
+
+These are two observed runs with random variants, different page counts and uncontrolled cache state, not a controlled speedup or material RAM-reduction result. The change conclusively removes one redundant hash per verified Units/Preview load; PERF-02 still fails. Four additional optional second-hover preview checks skipped: Fire Siphoner, Cataphract, Hoplite and stock Skirmisher. The engine supplied no qualifying preview renderer within their bounded hover windows. Attribution remains open; the skipped cases are not converted to passes.
+
+S1 closure: `_work/startup-resume-20261020-1/resume-20261021-2017-1/mono013-after-verifiedpage-s1-1/CLOSED_S1.json`, `e23bc9f177d57e4bc6ada12dc25c9c01a2d86b43df008cc52bcf836a0414fa1b` (5,992 bytes). Actual aggregates: `mono013-after-verifiedpage-analysis-1/AFTER_AGGREGATES.json`, `a6eba49a38ce4622042161176bd8c30c912ba7d9a1755fd1594adc73bf374e86` (31,419 bytes), under the same work root. Animals, the pre-existing Border Rider bridge refusal, startup native AV, frame stalls and interactive graphics/input/audio acceptance remain open. No user-ready or overall-PASS claim follows.
