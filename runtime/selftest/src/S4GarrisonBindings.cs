@@ -18,7 +18,8 @@ namespace ByzantineSelfTest
         private const BindingFlags Declared=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly;
         private readonly SelfTestRun run;
         private readonly int thread=Thread.CurrentThread.ManagedThreadId;
-        private readonly Module garrison, sdk;
+        private readonly Module garrison, sdk, managed;
+        private int memberObservations;
         private readonly Type closure, buttonType, actionType, nativeType;
         private readonly FieldInfo tick, capturedButton, capturedAction, buttonPlacement, actionPlacement, hud, menu, custom, stone, failed;
         private readonly MethodInfo callback, place, crusader, visible, four, isCustom, ordinary, mapperAvailable, barracksAvailable;
@@ -37,7 +38,7 @@ namespace ByzantineSelfTest
             this.run=run;
             garrison=Pin("StrongholdStaticPreview","6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c","38fa2a9d-197a-4d8b-8c21-d11b96d47351");
             sdk=Pin("ByzantineSdk","ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0","6fb29b13-3cf1-4fec-967a-f43968157a45");
-            PinManagedGameAssembly();
+            managed=PinManagedGameAssembly();
             Pin("SHCDESE","5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498","aab7af1d-dabf-4f55-a7a6-dd67c8f06853");
             Pin("R3","8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609","b58e2dc8-2e7f-419e-bf7d-bc9786b1bf15");
             Pin("RedBird.Core","ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f","0ca8fc0a-fb1d-4661-b68d-51f2000bad45");
@@ -145,24 +146,56 @@ namespace ByzantineSelfTest
             return a[0].ManifestModule;
         }
         private static void Require(bool pass,string reason) { if(!pass) throw new InvalidOperationException(reason); }
-        private static FieldInfo Field(Module m,int token,string type,string name,Type value,bool isStatic,bool readOnly)
+        private FieldInfo Field(Module m,int token,string type,string name,Type value,bool isStatic,bool readOnly)
         {
             var f=m.ResolveField(token);
+            string detail=ObserveMember(m,token,type,f,f?.DeclaringType?.GetFields(Declared).Cast<MemberInfo>().ToArray(),
+                f?.FieldType.AssemblyQualifiedName,f?.IsStatic,null);
             Require(f!=null && f.Module==m && f.DeclaringType.FullName==type && f.Name==name && f.FieldType==value &&
-                f.IsStatic==isStatic && f.IsInitOnly==readOnly && f.DeclaringType.GetFields(Declared).Contains(f),"Declared field differs: "+type+"."+name);
+                f.IsStatic==isStatic && f.IsInitOnly==readOnly && f.DeclaringType.GetFields(Declared).Contains(f),"Declared field differs: "+type+"."+name+detail);
             bool publicField=type.StartsWith("ByzantineSdk.GameMapperAPI",StringComparison.Ordinal) ||
                 (type=="CrusaderDE.MainViewModel" && name!="instance" && name!="_MEMode" && name!="_show_HUD_Main") || type=="SHCDESE.Interop.GameBuilding" ||
                 type=="SHCDESE.EventAPI.BuildingR3EventHooks" || type.Contains("<>c__DisplayClass4_0");
-            Require(publicField?f.IsPublic:f.IsPrivate,"Declared field access differs: "+type+"."+name);
+            Require(publicField?f.IsPublic:f.IsPrivate,"Declared field access differs: "+type+"."+name+detail);
             return f;
         }
-        private static MethodInfo Method(Module m,int token,string type,string name,Type result,bool isStatic,params Type[] args)
+        private MethodInfo Method(Module m,int token,string type,string name,Type result,bool isStatic,params Type[] args)
         {
             var f=m.ResolveMethod(token) as MethodInfo;
+            string detail=ObserveMember(m,token,type,f,f?.DeclaringType?.GetMethods(Declared).Cast<MemberInfo>().ToArray(),
+                f?.ReturnType.AssemblyQualifiedName,f?.IsStatic,f==null?null:string.Join(",",f.GetParameters().Select(p=>p.ParameterType.AssemblyQualifiedName)));
             Require(f!=null && f.Module==m && f.DeclaringType.FullName==type && f.Name==name && f.ReturnType==result &&
                 f.IsStatic==isStatic && f.GetParameters().Select(p=>p.ParameterType).SequenceEqual(args) &&
-                f.DeclaringType.GetMethods(Declared).Contains(f),"Declared method differs: "+type+"."+name);
+                f.DeclaringType.GetMethods(Declared).Contains(f),"Declared method differs: "+type+"."+name+detail);
             return f;
+        }
+        // Constructor-only metadata observations retain the original strict guards.
+        // No native invocation, method handles, callback reflection or fallback.
+        private string ObserveMember(Module expected,int token,string type,MemberInfo member,MemberInfo[] declared,
+            string valueType,bool? isStatic,string parameters)
+        {
+            Require(++memberObservations<=128,"S4 member observation bound exceeded");
+            Module actual=member?.Module;
+            Type expectedType=expected.Assembly.GetType(type,false);
+            MemberInfo[] sameToken=(declared??new MemberInfo[0]).Where(x=>x.MetadataToken==token).Take(4).ToArray();
+            bool moduleEqual=actual==expected, contained=member!=null && declared!=null && declared.Contains(member);
+            string detail="; resolved="+(member?.ToString()??"<null>")+"; token="+(member?.MetadataToken.ToString("x8")??"<null>")+
+                "; moduleEqual="+moduleEqual+"; declaredContains="+contained+"; sameTokenDeclared="+sameToken.Length;
+            run.Ev.Json("type","s4-member-observation","ordinal",memberObservations,"expectedToken",token,
+                "expectedDeclaringType",type,"resolvedName",member?.Name,"resolvedToken",member?.MetadataToken,
+                "declaringType",member?.DeclaringType?.AssemblyQualifiedName,"valueType",valueType,"isStatic",isStatic,"parameters",parameters,
+                "moduleEqual",moduleEqual,"declaredContains",contained,"sameTokenDeclaredCount",sameToken.Length,
+                "sameTokenDeclared",string.Join(" | ",sameToken.Select(x=>x.DeclaringType.FullName+"."+x.Name+
+                    ";moduleEqual="+(x.Module==expected)+";assemblyReferenceEqual="+ReferenceEquals(x.Module.Assembly,expected.Assembly))),
+                "assemblyReferenceEqual",actual!=null && ReferenceEquals(actual.Assembly,expected.Assembly),
+                "declaringTypeReferenceEqual",member!=null && ReferenceEquals(member.DeclaringType,expectedType),
+                "expectedModuleName",expected.Name,"expectedModuleScopeName",expected.ScopeName,"expectedModuleMvid",expected.ModuleVersionId.ToString(),
+                "actualModuleName",actual?.Name,"actualModuleScopeName",actual?.ScopeName,"actualModuleMvid",actual?.ModuleVersionId.ToString(),
+                "expectedTypeModuleEqual",expectedType!=null && expectedType.Module==expected,
+                "expectedTypeModuleIsManifest",expectedType!=null && expectedType.Module==expected.Assembly.ManifestModule,
+                "expectedIsManifest",expected==expected.Assembly.ManifestModule,
+                "scope","Bounded constructor metadata observation; original Module equality, signature and declared Contains guards remain authoritative.");
+            return detail;
         }
         private object Hook(int token,string name,Type argument)
         {
@@ -249,9 +282,9 @@ namespace ByzantineSelfTest
             Require(Monitor.IsEntered(run.EngineLock),"Native admission/readback left the engine-lock owner");
             Require(!SHCDESE.API.GameNetworkAPI.IsMultiplayerGame(),"Native network state is not a single-player editor session");
         }
-        private static void QualifyManagedBodies()
+        private void QualifyManagedBodies()
         {
-            Module m=typeof(global::MainControls).Module;
+            Module m=managed;
             Il(Method(m,0x060005a0,"MainControls","StopAllPlacement",typeof(void),false),"7d6eadcb91f0384261fae090836f41aca018bb1a8d99ab022d08610229d8ec6c");
             Il(Method(m,0x06001b95,"CrusaderDE.HUD_Main","NewBuildScreenCastle",typeof(void),false,typeof(bool)),"329928f32ee13d24f34bad359138822006e22f1c9132654bd93d5d71cbe036a6");
             Il(Method(m,0x06000106,"EngineInterface","PlaceMapperItem",typeof(void),true,typeof(int),typeof(int),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(bool),typeof(int)),"8e45e0171d7454243d65bd6176ce1a7052dde4bf8f54049e81c7b626f4c37041");
@@ -271,7 +304,7 @@ namespace ByzantineSelfTest
             using(var sha=System.Security.Cryptography.SHA256.Create())
                 Require(BitConverter.ToString(sha.ComputeHash(code)).Replace("-","").ToLowerInvariant()==expected,"Raw managed IL differs: "+method.Name);
         }
-        private static void QualifyNamedReadbackSurface()
+        private void QualifyNamedReadbackSurface()
         {
             Module m=typeof(SHCDESE.Interop.GameBuilding).Module; Type t=typeof(SHCDESE.Interop.GameBuilding);
             string[] names={"r_AliveState","r_BuildingType","r_PlayerIdOwner","r_GlobalId","r_TilePositionXBegin","r_TilePositionYBegin","r_OccupyTileGridSize","r_StoneQuarry_StockPileBuildingId"};
@@ -292,7 +325,7 @@ namespace ByzantineSelfTest
             // These are the current production SDK's named identity/footprint and
             // linked-training-ground roles; no N-fields, offsets or End fields.
         }
-        private static void QualifyEventsAndNoesis()
+        private void QualifyEventsAndNoesis()
         {
             Module se=typeof(EventHookBase).Module;
             Method(se,0x06000518,typeof(EventHookBase).FullName,"get_Phase",typeof(EventHookPhase),false);
