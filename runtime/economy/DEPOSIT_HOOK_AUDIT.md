@@ -682,3 +682,49 @@ author acceptance remain OPEN. Evidence under
 `s3-prefab-refusal-diagnostic-source-1/native-static-audit-1/KEEP60_STATIC_CONDITIONS.json`
 (678b766c). Further native receiver/helper-predicate measurement needs a
 separately reviewed contract and Root admission; none is authorized here.
+## October22 UTC target-cell S3: complete samples, fixture still refused
+
+One maintained S3 on current SE5cb/Framework034/Heraldry53b captured six
+fault-free, complete target-cell records. All retain (376,386), tile149745,
+row-LUT index1158 and stable published/cached and row addresses. Logic flags
+are32768 (0x8000), named IsLand/Free in SE source, with border mask0x30 clear;
+height8 matches fixture8. These facts cover this checked cell only. Footprint
+count/X/Y changes from1/0/0 at before/highPre/validationPre to25/4/4 at
+validationPost/highPost/after, while the typed blocked getter flips false to
+true. Arguments remain unchanged, CustomValidationRules=false and retained
+SkipOriginal=false. One public call returns opaque0 with accepted/core events0;
+this does not count Original/native calls or capture the native receiver.
+
+Rooted validator77E60 has no direct0x8000 rejection. Completed cached69850
+writes footprint count=size squared; rooted797f0-797fb passes size5, consistent
+with25. This is not an actual branch witness or evidence of missing cursor
+initialization. Validator77f3b/77f68 itself loads placement height constraints;
+height8 at one cell cannot eliminate those constraints or other footprint,
+occupancy and helper conditions. At797db/797e3 mapper-specific data shifts the
+origin before that size5 loop, so target+(4,4) is not a qualified native-tested
+cell. Existing qualified public footprint getters expose only count/X/Y,
+already captured; no qualified footprint origin or refusal-result getter is
+established. No cursor fix, additional cell scan or unchanged rerun follows.
+
+Static proof remains frozen under
+`_work/startup-resume-20261020-1/resume-20261021-2017-1/`:
+`s3-prefab-refusal-diagnostic-source-1/native-static-audit-1/77e60.bin`
+(7241B, SHA256 `4a72a2926bda5fb45f5bd130878fe26dc8eb801b530ee8c50c4b527db59bb66d`)
+and `ROOTED_STATIC_DECODE.json`
+(`5fe0cf1a04c825a0b8478deaec110b59e6f0a0c75228ae220d9309949cc172c6`).
+The completed69850 cached C body is bytes2078246-2079279 (end exclusive),
+SHA256 `36d6cc57824298ea5cde876642a11d41997e1a9f254344b7fe8bc37b58672e8c`,
+in frozen FBCB export `decompiled-functions.c`
+(`17c4af34fbbdf5a3e4edf4b6e6185984d99edbcf0fea2fd7777efb6f24a9d541`);
+this is cached decompilation, not newly rooted69850 disassembly. Cached77E60
+remains incomplete; the existing rooted raw decode supplies the path evidence.
+
+Actual `s3-target-cell-native-1/CLOSED_ACTUAL_S3.json` SHA256
+`2029856c6e1817eb470966de9263a784e0b6507b8d216c3959183306aa6f2ba2`
+pins result.jsonl `b9dd37643c714583b6733d6d27b2352d0c4309cb77de512b3c60141f14834c5e`.
+Raw FAIL remains8PASS/2FAIL/1requiredSKIP; Animals/native artifacts are retained.
+Natural exit0, all30 restorations,195 source/tool/cohort pins and all seven
+owned PID absences are closed, with no memory-floor event. Employment, full
+Medium production/delivery/retry/save, economic/Garrison acceptance and the
+actual refusal reason remain OPEN or untested. This documentation grants no
+new runtime admission; Root retains the active S3/S4 claim.

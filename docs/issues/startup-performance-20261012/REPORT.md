@@ -1270,3 +1270,14 @@ and types remain unchanged. PERF-01, native/QA defects and author acceptance
 remain OPEN. Any optimization requires a separate supported proposal and
 qualification; no additional implementation or game run was made for this
 read-only closeout.
+## October22 UTC S3 target-cell capture still leaves setup unresolved
+
+The current SE5cb/Framework034/Heraldry53b S3 closed with six complete fixed-cell
+records:0x8000 IsLand/Free, border mask0 and height8 matching fixture8. Native-
+consistent footprint25/4/4 does not identify a refusal branch, missing cursor
+setup or native footprint origin. Raw8PASS/2FAIL/1requiredSKIP and native
+artifacts remain; natural0/full restoration/all seven owned PIDs absent are
+closed in receipt2029856c. The [target-cell evidence and bounded native proof](../../../runtime/economy/DEPOSIT_HOOK_AUDIT.md#october22-utc-target-cell-s3-complete-samples-fixture-still-refused)
+retain exact hashes and the qualified-public-getter limit. Employment, Medium,
+economic/Garrison acceptance and PERF-01 remain OPEN or untested; no new
+performance result, fix or unchanged runtime rerun is claimed.
