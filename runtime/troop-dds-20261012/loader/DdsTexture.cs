@@ -3,7 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Threading;
 using ByzantineStartupHash;
-using SHCDESE.Extensions;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 namespace ByzantineTroopDds
@@ -94,7 +94,8 @@ namespace ByzantineTroopDds
         }
 
         // This factory performs no alpha multiplication, row flip, decompression, mip
-        // generation or sharing. Installed SE LoadDds uploads the validated blocks as-is.
+        // generation or sharing. The validated single-mip payload is borrowed only for
+        // the public Unity Raw call; no pointer or DDS buffer is retained.
         // Unity calls remain on the original loader's captured metadata owner thread.
         public static Texture2D Upload(byte[] data, int width, int height, string name)
         {
@@ -116,12 +117,20 @@ namespace ByzantineTroopDds
                 {
                     try
                     {
-                        texture = TextureExtensions.LoadDds(data);
+                        texture = new Texture2D(width, height, info.Format, false, false);
+                        GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);
+                        try
+                        {
+                            texture.LoadRawTextureData(IntPtr.Add(handle.AddrOfPinnedObject(), info.HeaderBytes),
+                                checked((int)info.PayloadBytes));
+                        }
+                        finally { handle.Free(); }
+                        texture.Apply(false, true);
                         call.Stop(); call.Complete(payloadBytes: info.PayloadBytes);
                     }
                     catch (Exception error) { call.Fail(error); throw; }
                 }
-                if (texture == null) throw new InvalidDataException("Installed SE could not upload troop DDS " + name + ".");
+                if (texture == null) throw new InvalidDataException("Unity could not upload troop DDS " + name + ".");
                 Interlocked.Increment(ref texturesCreated);
                 if (texture.width != width || texture.height != height || texture.format != info.Format ||
                     texture.mipmapCount != 1 || texture.isReadable)

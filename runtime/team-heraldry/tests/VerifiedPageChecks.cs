@@ -10,10 +10,11 @@ using System.Threading;
 using ByzantineTeamHeraldry;
 using ByzantineTroopDds;
 using UnityEngine;
-using SE = SHCDESE.Extensions.TextureExtensions;
+using SE = DirectUploadBoundary;
 
 // Actual receipt, read/upload wrapper, capture, standing, header and hashing sources.
-// Only canonical RecordingBoundary substitutes Unity/SE/diagnostic transport.
+// Private RecordingBoundary substitutes public Unity/diagnostic transport only.
+// One separate tiny parity group calls the pinned official bundled managed Pfim.
 public static class VerifiedPageChecks
 {
     private const BindingFlags SP = BindingFlags.Static | BindingFlags.NonPublic;
@@ -60,9 +61,16 @@ public static class VerifiedPageChecks
         Case("weak_source_released_after_capture", () => WeakRelease(1));
         Case("weak_source_released_after_upload_failure", () => WeakRelease(2));
         Case("weak_source_released_after_dispose", () => WeakRelease(3));
+        Case("public_raw_valid_format_and_header_matrix", RawFormats);
+        Case("malformed_or_device_refusal_precedes_public_unity_calls", RawRefusals);
+        Case("raw_failure_releases_pin_and_destroys_partial_texture", () => RawFailure(false));
+        Case("apply_failure_releases_pin_and_destroys_partial_texture", () => RawFailure(true));
+        Case("bc7_opaque_verified_upload_capture_preserves_single_sha", Bc7Capture);
+        Case("private_payload_has_no_array_or_pointer_escape", PayloadLifetime);
+        Case("actual_pfim_compressed_payload_matches_validated_span", PfimParity);
         Console.WriteLine("VERIFIED_PAGE_SUMMARY cases=" + (passed + failed) + " passed=" + passed + " failed=" + failed +
-            " boundary=actual_transaction_recording_unity_se_diagnostics hash=BCL_fixture_selected");
-        return failed == 0 && passed == 27 ? 0 : 1;
+            " boundary=actual_transaction_recording_public_unity_diagnostics hash=BCL_fixture_selected");
+        return failed == 0 && passed == 34 ? 0 : 1;
     }
     private static void Check(bool value, string label) { if (!value) throw new InvalidOperationException(label); }
     private static Exception Error(Action action)
@@ -84,7 +92,10 @@ public static class VerifiedPageChecks
     private static IDictionary Map(Type t,string n) { return (IDictionary)SF(t,n).GetValue(null); }
     private static string Input(string name="page.dds") { return Path.Combine(current,name); }
     private static VerifiedDdsPage Read(string path=null,string hash=null,int width=8)
-    { return VerifiedDdsPage.Read(path??Input(),hash??ha,width,8,"verified-fixture",DdsTexture.ReadVerified,DdsTexture.Upload); }
+    {
+        VerifiedDdsPage page=VerifiedDdsPage.Read(path??Input(),hash??ha,width,8,"verified-fixture",DdsTexture.ReadVerified,DdsTexture.Upload);
+        SE.ObserveSource((byte[])Field(page,"bytes")); return page;
+    }
     private static string Pair(Texture2D t)
     { IDictionary d=Map(typeof(SpriteArtwork),"declared");return d.Contains(t)?Path.GetFileName((string)Field(d[t],"Path")):null; }
     private static object Source(Texture2D t)
@@ -115,7 +126,7 @@ public static class VerifiedPageChecks
         // Use FastHash's actual existing BCL fallback; do not construct WindowsCng.
         Set(typeof(ByzantineStartupHash.FastHash),"checkedProvider",true);Set(typeof(ByzantineStartupHash.FastHash),"available",false);
         Set(typeof(ByzantineStartupHash.FastHash),"reason","private-fixture-BCL");Set(typeof(ByzantineStartupHash.FastHash),"notices",1);
-        SE.ClearReferences();SE.Calls=SE.FailCall=SE.InvalidContractCall=0;SE.Inputs.Clear();SE.UploadHashes.Clear();
+        SE.Reset();
         UnityEngine.Object.Allocated.Clear();ArtEvidence.Events.Clear();ArtEvidence.ContextObservations=0;unexpected=0;
         File.WriteAllBytes(Input(),a);Registry(8,false);StandingPreview.SetContext("X:/fixture/units/Capture/body");
     }
@@ -214,7 +225,7 @@ public static class VerifiedPageChecks
     { return t.width+"/"+t.height+"/"+t.format+"/"+t.mipmapCount+"/"+t.isReadable+"/"+t.filterMode+"/"+t.wrapMode+"/"+t.Kept; }
     private static void BaselineComparison()
     {
-        byte[] bytes=DdsTexture.ReadVerified(Input(),ha,8,8);Texture2D old=DdsTexture.Upload(bytes,8,8,"verified-fixture");
+        byte[] bytes=DdsTexture.ReadVerified(Input(),ha,8,8);SE.ObserveSource(bytes);Texture2D old=DdsTexture.Upload(bytes,8,8,"verified-fixture");
         SpriteArtwork.CaptureBytes(old,bytes);string contract=Contract(old),pair=Pair(old),context=(string)Field(Source(old),"Context"),uploaded=SE.UploadHashes.Single();
         Check(DdsTexture.GetStatistics().HashAttempts==1&&CaptureHashes()==1,"old sequence did not perform two production SHAs");
         Reset();
@@ -335,7 +346,11 @@ public static class VerifiedPageChecks
     {
         VerifiedDdsPage p=Read();var result=new Retained{Page=p,Bytes=new WeakReference(Field(p,"bytes"))};
         if(mode==3)p.Dispose();
-        else if(mode==2){SE.FailCall=1;Check(Error(()=>p.Upload()) is InvalidOperationException,"weak failure setup");}
+        else if(mode==2 || mode==4)
+        {
+            if(mode==2)SE.FailCall=1;else SE.FailApplyCall=1;
+            Check(Error(()=>p.Upload()) is InvalidOperationException,"weak failure setup");
+        }
         else{result.Texture=p.Upload();if(mode==1)p.Capture();}
         SE.ClearReferences();return result;
     }
@@ -348,4 +363,144 @@ public static class VerifiedPageChecks
         if(r.Texture!=null)Check(!r.Texture.Destroyed,"release destroyed caller texture");
         GC.KeepAlive(r.Page);GC.KeepAlive(r.Texture);r.Page.Dispose();
     }
+    private static byte[] NativeDds(TextureFormat format,bool dx10,uint alpha=1)
+    {
+        int header=dx10?148:128,block=format==TextureFormat.DXT1?8:16;
+        var d=new byte[header+4*block];
+        void U(int p,uint n){Array.Copy(BitConverter.GetBytes(n),0,d,p,4);}
+        U(0,0x20534444);U(4,124);U(8,0x81007);U(12,8);U(16,8);U(20,(uint)(4*block));U(24,1);U(28,1);
+        U(76,32);U(80,4);U(84,dx10?0x30315844u:format==TextureFormat.DXT1?0x31545844u:0x35545844u);U(108,0x1000);
+        if(dx10){U(128,format==TextureFormat.DXT1?71u:format==TextureFormat.DXT5?77u:98u);U(132,3);U(140,1);U(144,alpha);}
+        for(int i=header;i<d.Length;i++)d[i]=(byte)(i*43+19);
+        return d;
+    }
+    private static void RawFormats()
+    {
+        foreach(TextureFormat format in new[]{TextureFormat.DXT1,TextureFormat.DXT5,TextureFormat.BC7})
+        foreach(bool dx10 in new[]{false,true})
+        {
+            if(format==TextureFormat.BC7&&!dx10)continue;
+            foreach(uint alpha in dx10?new uint[]{0,1,3}:new uint[]{1})
+            {
+                foreach(byte[] data in HeaderForms(NativeDds(format,dx10,alpha)))
+                {
+                SE.Reset();byte[] before=(byte[])data.Clone();SE.ObserveSource(data);
+                Texture2D t=DdsTexture.Upload(data,8,8,"tiny-"+format);
+                int offset=dx10?148:128;
+                Check(SE.CtorCalls==1&&SE.Calls==1&&SE.ApplyCalls==1&&SE.BorrowDepth==0,"one public ctor/Raw/Apply per page");
+                Check(SE.Payloads.Single().SequenceEqual(data.Skip(offset))&&SE.Sizes.Single()==data.Length-offset,"exact payload excludes complete DDS header");
+                Check(t.format==format&&t.mipmapCount==1&&!t.MipChain&&!t.Linear&&!t.isReadable&&
+                    !t.AppliedUpdateMips&&t.AppliedNoLongerReadable&&t.width==8&&t.height==8,"exact format/mip/linear/Apply/dimension contract");
+                Check(t.name=="tiny-"+format&&t.filterMode==FilterMode.Point&&t.wrapMode==TextureWrapMode.Clamp&&
+                    t.hideFlags==HideFlags.HideAndDontSave&&t.Kept&&!t.Destroyed,"sampler/name/lifetime postconditions");
+                Check(data.SequenceEqual(before)&&SE.Order.SequenceEqual(new[]{"raw","apply"}),"input unchanged and synchronous Raw-before-Apply order");
+                UnityEngine.Object.Destroy(t);
+                }
+            }
+        }
+    }
+    private static System.Collections.Generic.IEnumerable<byte[]> HeaderForms(byte[] original)
+    {
+        foreach(uint depth in new uint[]{0,1})
+        foreach(int mode in new[]{0,1,2})
+        {
+            byte[] data=(byte[])original.Clone();
+            Array.Copy(BitConverter.GetBytes(mode==2?0xa1007u:0x81007u),0,data,8,4);
+            Array.Copy(BitConverter.GetBytes(depth),0,data,24,4);
+            Array.Copy(BitConverter.GetBytes(mode==0?0u:1u),0,data,28,4);
+            yield return data;
+        }
+    }
+    private static void RawRefusals()
+    {
+        var valid=NativeDds(TextureFormat.BC7,true,3);
+        var invalid=new System.Collections.Generic.List<byte[]> {null,new byte[0],valid.Take(valid.Length-1).ToArray(),valid.Concat(new byte[]{0}).ToArray()};
+        void Bad(int offset,uint value){var d=(byte[])valid.Clone();Array.Copy(BitConverter.GetBytes(value),0,d,offset,4);invalid.Add(d);}
+        Bad(0,0);Bad(4,123);Bad(8,0x8100f);Bad(12,0);Bad(16,7);Bad(20,63);Bad(24,2);Bad(28,2);
+        Bad(32,1);Bad(76,31);Bad(80,0);Bad(84,0x35545844);Bad(88,1);Bad(108,0x401008);Bad(112,0x200);
+        Bad(128,99);Bad(128,97);Bad(132,4);Bad(136,4);Bad(140,2);Bad(144,2);Bad(144,4);Bad(144,0x100);
+        foreach(byte[] data in invalid)
+        {
+            SE.Reset();Check(Error(()=>DdsTexture.Upload(data,8,8,"invalid")) is InvalidDataException,"invalid DDS refusal");
+            Check(SE.CtorCalls==0&&SE.Calls==0&&SE.ApplyCalls==0,"malformed input reached public Unity boundary");
+        }
+        foreach(int kind in new[]{0,1,2,3})
+        {
+            SE.Reset();if(kind==2)SystemInfo.maxTextureSize=4;if(kind==3)SystemInfo.Supported=false;
+            Exception error=Error(()=>DdsTexture.Upload(valid,kind==1?12:8,8,kind==0?"":"device-refusal"));
+            Check(error is InvalidDataException||kind==3&&error is NotSupportedException,"metadata/name/device refusal");
+            Check(SE.CtorCalls==0&&SE.Calls==0&&SE.ApplyCalls==0,"metadata/device refusal reached Unity");
+        }
+    }
+    private static void RawFailure(bool apply)
+    {
+        if(apply)SE.FailApplyCall=1;else SE.FailCall=1;
+        using(VerifiedDdsPage p=Read())
+        {
+            Check(Error(()=>p.Upload()) is InvalidOperationException,"injected public Unity failure");
+            Texture2D partial=UnityEngine.Object.Allocated.OfType<Texture2D>().Single();
+            Check(partial.Destroyed&&partial.DestroyCount==1&&SE.Calls==1&&SE.ApplyCalls==(apply?1:0)&&SE.BorrowDepth==0,"failure leaked partial texture or synchronous borrow");
+            Empty(p);Refuse(()=>p.Capture());Refuse(()=>p.Upload());
+            Check(DdsTexture.GetStatistics().Failures==1&&DdsTexture.GetStatistics().TexturesCreated==0&&CaptureHashes()==0,"failure counters or capture changed");
+        }
+        // Use the existing no-inline weak-reference test to detect an unreleased
+        // production pinned handle on each failure path, without recording a pointer.
+        Reset();WeakRelease(apply?4:2);
+    }
+    private static void Bc7Capture()
+    {
+        byte[] data=NativeDds(TextureFormat.BC7,true,3);string previous=ha;
+        try
+        {
+            ha=Hash(data);File.WriteAllBytes(Input(),data);Registry(8,false);
+            using(VerifiedDdsPage p=Read())
+            {
+                Texture2D t=p.Upload();p.Capture();DdsStatistics stats=DdsTexture.GetStatistics();
+                Check(t.format==TextureFormat.BC7&&!t.Linear&&!t.isReadable&&Pair(t)=="white-A.dds"&&
+                    SE.Payloads.Single().SequenceEqual(data.Skip(148)),"BC7 opaque capture/transfer contract");
+                Check(stats.FileReads==1&&stats.HashAttempts==1&&stats.UploadAttempts==1&&stats.UploadedCompressedBytes==64&&
+                    CaptureHashes()==0&&SE.Calls==1&&SE.ApplyCalls==1,"BC7 duplicate read/SHA/upload");
+            }
+        }
+        finally {ha=previous;}
+    }
+    private static void PayloadLifetime()
+    {
+        using(VerifiedDdsPage p=Read())
+        {
+            byte[] input=(byte[])Field(p,"bytes"),before=(byte[])input.Clone();Texture2D t=p.Upload();
+            Check(input.SequenceEqual(before)&&Field(p,"bytes")==null&&SE.BorrowDepth==0,"source mutation or receipt source retention");
+            Check(!typeof(DdsTexture).GetFields(SP).Any(f=>f.FieldType==typeof(byte[])||f.FieldType==typeof(IntPtr)||f.FieldType==typeof(System.Runtime.InteropServices.GCHandle)),"uploader retained source/pointer/pin field");
+            p.Capture();Check(!t.Destroyed,"capture stole caller texture");
+        }
+        Reset();WeakRelease(0);
+    }
+
+    private static void PfimParity()
+    {
+        string location=typeof(Pfim.Dds).Assembly.Location;
+        Check(Hash(File.ReadAllBytes(location))=="5041386a568bd5729b416998fd7b6dffe4c01affbdd0e443ca5c80a975883499","actual official bundled Pfim identity");
+        int samples=0;
+        foreach(TextureFormat format in new[]{TextureFormat.DXT1,TextureFormat.DXT5,TextureFormat.BC7})
+        foreach(bool dx10 in new[]{false,true})
+        {
+            if(format==TextureFormat.BC7&&!dx10)continue;
+            foreach(uint alpha in dx10?new uint[]{0,1,3}:new uint[]{1})
+            foreach(byte[] data in HeaderForms(NativeDds(format,dx10,alpha)))
+            {
+                byte[] original=(byte[])data.Clone();DdsInfo info=DdsHeader.Validate(data,data.Length,"Pfim-tiny-parity");
+                using(Pfim.Dds image=Pfim.Dds.Create(data,new Pfim.PfimConfig(decompress:false)))
+                {
+                    Check(image.Width==info.Width&&image.Height==info.Height&&image.Compressed&&
+                        image.DataLen==info.PayloadBytes&&image.Data.Length>=info.PayloadBytes,"actual Pfim dimensions/compressed/payload length");
+                    Check(format==TextureFormat.DXT1?image is Pfim.Dxt1Dds:
+                        format==TextureFormat.DXT5?image is Pfim.Dxt5Dds:image is Pfim.dds.Bc7Dds,"actual Pfim selected format");
+                    Check(!ReferenceEquals(image.Data,data)&&image.Data.Take(image.DataLen).SequenceEqual(data.Skip(info.HeaderBytes)),"actual Pfim separate payload equals selected original span");
+                }
+                Check(data.SequenceEqual(original),"actual selected Pfim route mutated input");samples++;
+            }
+        }
+        Check(samples==66&&SE.Calls==0&&SE.CtorCalls==0&&SE.ApplyCalls==0,"finite actual-Pfim matrix or Unity boundary changed");
+    }
+
 }

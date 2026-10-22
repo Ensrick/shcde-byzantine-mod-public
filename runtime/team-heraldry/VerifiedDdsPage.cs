@@ -81,8 +81,11 @@ namespace ByzantineTeamHeraldry
             Func<byte[], int, int, string, Texture2D> invoke = upload; upload = null;
             try
             {
-                // The selected audited SE/Pfim route reads this source into NEW
-                // image.Data; it never passes the original DDS array to native Raw.
+                // The selected audited owner borrows this private source only for
+                // synchronous public Unity LoadRawTextureData, which sets texture
+                // CPU memory. Its local pin ends before Apply, matching SE ordering.
+                // Input-only/no-retention behavior is the public API/cohort contract,
+                // not an isolation guarantee against arbitrary native corruption.
                 texture = invoke(input, width, height, name);
                 state = 2;
                 return texture;

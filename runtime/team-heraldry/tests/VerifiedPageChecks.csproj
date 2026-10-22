@@ -24,16 +24,17 @@
     <Compile Include="$(SourceRoot)/runtime/team-heraldry/VerifiedDdsPage.cs" />
     <Compile Include="$(SourceRoot)/runtime/team-heraldry/SpriteArtwork.cs" />
     <Compile Include="$(SourceRoot)/runtime/team-heraldry/StandingPreview.cs" />
-    <Compile Include="$(Repo)/runtime/troop-dds-20261012/loader/DdsTexture.cs" />
+    <Compile Include="$(SourceRoot)/runtime/troop-dds-20261012/loader/DdsTexture.cs" />
     <Compile Include="$(Repo)/runtime/troop-dds-20261012/loader/DdsHeader.cs" />
     <Compile Include="$(Repo)/runtime/startup-hash-20261012/FastHash.cs" />
     <Compile Include="$(Repo)/runtime/startup-art-20261012/DdsArtScopeGuard.cs" />
     <Compile Include="$(Repo)/runtime/team-heraldry/TeamArtworkPolicy.cs" />
-    <Compile Include="$(Repo)/runtime/team-heraldry/tests/RecordingBoundary.cs" />
+    <Compile Include="$(SourceRoot)/runtime/team-heraldry/tests/RecordingBoundary.cs" />
     <Compile Include="VerifiedPageChecks.cs" />
   </ItemGroup>
+  <ItemGroup><Reference Include="Pfim"><HintPath>$(PfimPath)</HintPath><Private>true</Private></Reference></ItemGroup>
   <Target Name="Inputs" BeforeTargets="BeforeBuild">
-    <Error Condition="'$(Repo)'=='' or '$(SourceRoot)'=='' or '$(TestWork)'==''"
+    <Error Condition="'$(Repo)'=='' or '$(SourceRoot)'=='' or '$(TestWork)'=='' or '$(PfimPath)'==''"
            Text="Explicit pinned Repo, candidate SourceRoot and fresh owned TestWork are required." />
   </Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

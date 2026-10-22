@@ -1,5 +1,21 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.76 direct DDS payload upload (2026-10-22, candidate)
+
+- Upload validated single-mip BC1/BC3/BC7 payloads through the public Unity
+  raw-texture API, then Apply(false, true), replacing the SE/Pfim factory on this
+  route. Preserve linear=false, including mask textures.
+- Retain complete source SHA-256, header/dimension/device/owner-thread checks,
+  existing counters/art scopes, returned-texture validation and failure cleanup.
+  The verified capture transaction and ordinary capture hashing remain unchanged.
+- Borrow the private source array only during synchronous Raw, with finally-based
+  unpinning before Apply; retain no DDS buffer, pointer or payload cache. Input
+  consumption/no-retention is the public API/cohort contract, not native isolation.
+- Existing SE/Pfim factory-profile evidence does not qualify this changed route.
+  Original-project production builds, metadata/API/ABI, guarded installation,
+  silent installed launch and author acceptance remain separate gates. No measured
+  loading-time, memory, GPU or visual improvement is claimed by this source draft.
+
 ## 0.1.75 verified DDS capture transaction (2026-10-22, candidate)
 
 - Units and Preview deferred pages retain their original owner read, complete SHA-256,
