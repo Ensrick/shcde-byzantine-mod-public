@@ -4,12 +4,12 @@
   "scope": "PRIVATE_BORDER_RIDER_SINGLE_BANK_BLOCK_TRIAL",
   "sourceCommit": "PRIVATE_BORDER_RIDER_BLOCK_REPACK_1",
   "freeze": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\SOURCE_FREEZE.json",
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/SOURCE_FREEZE.json",
     "bytes": 8182,
     "sha256": "fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f"
   },
   "plan": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\PLAN.json",
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/PLAN.json",
     "bytes": 11844,
     "sha256": "8a3ec5f99e24be9ede6d8e6a3600f450f5e04146edf40d3f4b71fdcf06ab8719"
   },
@@ -17,17 +17,17 @@
     {
       "label": "synthetic-fixture",
       "result": {
-        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\synthetic-result\\FIXTURE_RESULT.json",
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/synthetic-result/FIXTURE_RESULT.json",
         "bytes": 710,
         "sha256": "1016894fdba78af904b85b4098b5f66a3569fcf21f41413e7214fb3a95953b64"
       },
       "stdout": {
-        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\synthetic-fixture.stdout",
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/synthetic-fixture.stdout",
         "bytes": 613,
         "sha256": "092ec19b78f0981e60433fe7b570902f0f32ae035827e091664332df95485e91"
       },
       "stderr": {
-        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\synthetic-fixture.stderr",
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/synthetic-fixture.stderr",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -35,17 +35,17 @@
     {
       "label": "actual-bank-trial",
       "result": {
-        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\trial-output\\TRIAL_RESULT.json",
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/trial-output/TRIAL_RESULT.json",
         "bytes": 7745,
         "sha256": "d88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a"
       },
       "stdout": {
-        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\actual-bank-trial.stdout",
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/actual-bank-trial.stdout",
         "bytes": 247,
         "sha256": "f9bd7d72bf1ef1ce49dd3ba75c16ec56a63c1fe0e321cf0d60ddc57e38e45651"
       },
       "stderr": {
-        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\execution\\actual-bank-trial.stderr",
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/execution/actual-bank-trial.stderr",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -157,13 +157,13 @@
       "ownerChildPid": 11160,
       "outerOwnerPid": 41180,
       "argv": [
-        "C:\\Users\\danjo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "external-tools/python/python.exe",
         "-I",
         "-S",
         "-B",
-        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\synthetic_fixture.py"
+        "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/synthetic_fixture.py"
       ],
-      "cwd": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1",
+      "cwd": "_work/brblocktrial1",
       "safeDefaults": {
         "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
         "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false"
@@ -173,8 +173,8 @@
         "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONUTF8": "1",
-        "TEMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp",
-        "TMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp"
+        "TEMP": "_work/brblocktrial1/temp",
+        "TMP": "_work/brblocktrial1/temp"
       },
       "startedUtc": "2026-10-22T16:31:16.980809+00:00",
       "noGameInstallNativeHooks": true,
@@ -206,13 +206,13 @@
       "ownerChildPid": 37580,
       "outerOwnerPid": 25336,
       "argv": [
-        "C:\\Users\\danjo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "external-tools/python/python.exe",
         "-I",
         "-S",
         "-B",
-        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\startup-resume-20261020-1\\resume-20261021-2017-1\\br-rider-block-repack-audit-1\\real_trial.py"
+        "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-rider-block-repack-audit-1/real_trial.py"
       ],
-      "cwd": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1",
+      "cwd": "_work/brblocktrial1",
       "safeDefaults": {
         "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
         "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false"
@@ -222,8 +222,8 @@
         "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONUTF8": "1",
-        "TEMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp",
-        "TMP": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\brblocktrial1\\temp"
+        "TEMP": "_work/brblocktrial1/temp",
+        "TMP": "_work/brblocktrial1/temp"
       },
       "startedUtc": "2026-10-22T16:31:17.557555+00:00",
       "noGameInstallNativeHooks": true,

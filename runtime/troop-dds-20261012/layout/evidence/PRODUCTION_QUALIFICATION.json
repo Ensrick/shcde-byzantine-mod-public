@@ -1,0 +1,663 @@
+{
+  "schema": "br_layout_multi_commit_qualification/1",
+  "state": "OFFLINE_QUALIFIED_PUBLICATION_CORRECTED_PENDING_INSTALL_NATIVE_AUTHOR",
+  "productionSourceCommit": "40caa70634947baf82a76df37e7eb29fdbf28cee",
+  "publicationCommitBinding": "This addendum and the proof-reader correction are bound by their containing Git commit. The successful production actions ran from the earlier productionSourceCommit, never from this later publication commit.",
+  "correctionScope": "Portable path-only projections and proof-reader identity separation; no block algorithm, codec, runtime Csc source, asset payload, generated index or candidate DLL changed.",
+  "originalRawReceiptsPreserved": true,
+  "originalRawSourceExport": {
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-production-source-1/qualification/SOURCE_EXPORT.json",
+    "bytes": 42307,
+    "sha256": "b32c50a73214d706e20b951d52624f4b4c0e867d766c48fcf22bf1d4858f7b80"
+  },
+  "historicalProofPublication": {
+    "path": "runtime/troop-dds-20261012/layout/evidence/PUBLICATION.json",
+    "bytes": 3783,
+    "sha256": "5bbf757e7f0bb4907cffcf00d60ceea286fc20557706fd3c8fa4f45545f7628f"
+  },
+  "publicationSourceFiles": [
+    {
+      "path": "runtime/troop-dds-20261012/layout/layout_overlay.py",
+      "bytes": 18184,
+      "sha256": "204635ef2a59b6cd1f8057e0788ec8060d1d143fba2a744c7fa6584c09d2a3db"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/source_binding.py",
+      "bytes": 5785,
+      "sha256": "28c1ccc4499508b7fe41aee1bc7de6aa56cc24202bbb42bffce204d627d2b31d"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/produce_bank.py",
+      "bytes": 11729,
+      "sha256": "0fe39f26a2a742a51ba908b8da5a31786f4294c5501470aa9b93e283b7536781"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/checks.py",
+      "bytes": 17526,
+      "sha256": "0a4041a0d7076b9d68b994ad1712894a4bb3fd1784107df1e3d3ed4dd2acc2dc"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/README.md",
+      "bytes": 4801,
+      "sha256": "c097528960257be490b74e648ddf5baf2f5d75064c7d27e64a035e19232f5c79"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/contracts/br-body-top-2048.overlay-template.json",
+      "bytes": 8429,
+      "sha256": "1c35966874d73e63a55b9c712d0e89138b2caa5867ae3628c4a06e7fd6cc6bd8"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/evidence/PUBLICATION.json",
+      "bytes": 3783,
+      "sha256": "5bbf757e7f0bb4907cffcf00d60ceea286fc20557706fd3c8fa4f45545f7628f"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/evidence/TRIAL_RESULT.json",
+      "bytes": 6546,
+      "sha256": "552b433ca8b67a60f4e41bfac6627ba3cd8dcb83281c469d55e884edcc7c02bc"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/evidence/SOURCE_FREEZE.json",
+      "bytes": 6390,
+      "sha256": "c870f05ce59d43bad9fc1a0591ec22691e719de3b311426b36e046670095901c"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/evidence/CLOSED_QUALIFICATION.json",
+      "bytes": 11585,
+      "sha256": "4afe51d092ca696891546e1dc63b0f7f270aaf3934765c63412a6ec60958d666"
+    },
+    {
+      "path": "runtime/troop-dds-20261012/layout/evidence/FINAL_READBACK.json",
+      "bytes": 4086,
+      "sha256": "000d4661793802a64d371597435a121e04e272713cb2d1cd3ee8cc417127b657"
+    }
+  ],
+  "oneTimeDataOnlyReadback": {
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-proof-publication-1/DATA_READBACK.json",
+    "bytes": 28490,
+    "sha256": "a690c9a5abf93e66a29a93ee0591886f175b806cbe2baf5ee6f8d92846061507"
+  },
+  "dataOnlyGroups": [
+    {
+      "name": "four_raw_commit_pins_and_independent_recursive_path_only_projection",
+      "passed": true
+    },
+    {
+      "name": "published_reader_accepts_exact_projections_rejects_raw_and_nonpath_mutations",
+      "passed": true
+    },
+    {
+      "name": "unknown_label_and_oversize_reader_refusals",
+      "passed": true
+    },
+    {
+      "name": "projected_chain_full_overlay_admission_and_identical330row_index_in_memory",
+      "passed": true
+    },
+    {
+      "name": "raw_hash_cannot_be_substituted_for_published_document_pin",
+      "passed": true
+    },
+    {
+      "name": "four_inert_source_archives_retain_original_full_byte_identities",
+      "passed": true
+    },
+    {
+      "name": "all61_actual_Csc_inputs_and_preview_project_info_unchanged",
+      "passed": true
+    },
+    {
+      "name": "frozen_successful_qualification_candidate_and_all10_production_asset_pins_unchanged",
+      "passed": true
+    }
+  ],
+  "pathOnlySemanticComparison": "Four raw proofs were compared to raw blobs at the production commit. An independent recursive comparison verified identical JSON structure and non-path values, permitting only the three documented root-normalization rules; individual changed JSON pointers are retained in the ignored readback.",
+  "rawProductionQualification": {
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-production-source-1/qualification/CLOSED_QUALIFICATION.json",
+    "bytes": 50723,
+    "sha256": "11fea7dd8e1ee3dccff21a95ffac87a1d820971330a396c920a599e0be6e6a31"
+  },
+  "rawProductionFinal": {
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-production-source-1/qualification/FINAL_READBACK.json",
+    "bytes": 3239,
+    "sha256": "e4f249a26368c03e6130cefe58daba385cd34e8c1161dce1970b9f570a0ad1ef"
+  },
+  "productionLayoutPhase": {
+    "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-production-source-1/qualification/LAYOUT_PHASE_RESULT.json",
+    "bytes": 7669,
+    "sha256": "ea335186d5b6cf3d943324309e4f8cbcfecec291766d3d1ae58bbad7db387559"
+  },
+  "actualFixture": {
+    "path": "_work/brlayoutprod1/layout-checks/FIXTURE_RESULT.json",
+    "bytes": 2687,
+    "sha256": "6e42a5134f94be58084ecee3ecc09652a794e643a53a2dadd105c6c596ed7b2f"
+  },
+  "actualFocusedGroups": 16,
+  "assetReceipt": {
+    "path": "_work/brlayoutprod1/assets/ASSET_RESULT.json",
+    "bytes": 19238,
+    "sha256": "c1de8f5750c1ba1a261b1df04eaf7623c7e4eecc47e5e963121b2d8910b2e478"
+  },
+  "actualMaterializedOverlay": {
+    "path": "_work/brlayoutprod1/assets/layout.overlay.json",
+    "bytes": 8541,
+    "sha256": "c3dbc32e1e836a95a7935175caadc0077277bea1eac985261c2b6217d47e854e"
+  },
+  "actualIndexRecipe": {
+    "path": "_work/brlayoutprod1/generated/TrustedPageIndexData.g.recipe.json",
+    "bytes": 13245,
+    "sha256": "a3243708b4df1f9e5939586690535a78643a1c2cea1b7b04337f5e81fa2c819b"
+  },
+  "generatedIndex": {
+    "path": "_work/brlayoutprod1/generated/TrustedPageIndexData.g.cs",
+    "bytes": 57551,
+    "sha256": "e9a8e7918be3ed1c9a7c712107829ee38b2a317e78f2cf23f5fc2d2f741e823b"
+  },
+  "candidateDll": {
+    "path": "_work/brlayoutprod1/artifacts/bin/ByzantinePreview/release/ByzantinePreview.dll",
+    "bytes": 351232,
+    "sha256": "0d49c7cbd73474414f3d6c8abd9e8ae6faf7c28da10fdb5bcba49c7114b908e7"
+  },
+  "actualRuntimeCscCounts": {
+    "committed": 58,
+    "recipeGenerated": 1,
+    "sdkGenerated": 2
+  },
+  "actualRuntimeCscInputs": [
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/BorderRiderIdentities.cs",
+      "bytes": 3068,
+      "sha256": "6c5c970221f6adbbbb1c1eaa943b9244384459c4fb7e20a727dc7c0cd63690ba",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/BorderRiderPlacement.cs",
+      "bytes": 14909,
+      "sha256": "ec920cd72c9c19cfab9d27d4038894a4c3c6f7d79f63b2bf5da0267349231979",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/BorderRiderSlots.cs",
+      "bytes": 1530,
+      "sha256": "07264008c632b49277bf903d50c32354484c275ff080436bd34b0ae81fa77be7",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/BorderRiderVoiceNames.cs",
+      "bytes": 1935,
+      "sha256": "bacbfb18c69a956ce37db393c971174f7c1408bd61d498d41abe622063676ec8",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/BorderRiderVoicePack.cs",
+      "bytes": 6086,
+      "sha256": "0ba0f7bd2a6efb83a454db434b9182f25081dd2ca398c14ff4b6c1351227bd78",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/BorderRiderVoices.cs",
+      "bytes": 6152,
+      "sha256": "a0e835db74e3771c5f09d1590671689e1ee6aae5bb1d7ac90ecfac5a26ec064d",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/ByzantineVoiceBridge.cs",
+      "bytes": 5832,
+      "sha256": "052370d5bb4452012f5ed5e13ad31a01e8bc3766f6aac93a63a74b14a0fc8e97",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/EditorButtons.cs",
+      "bytes": 8227,
+      "sha256": "5681f4bc750ceb3dc727ddc647b454eafd6181b7de8dc30729e5af0339d08b88",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/EditorGhostFrame.cs",
+      "bytes": 585,
+      "sha256": "367243565d5641f31f5b9287bfa78cee666d9402aea4cd8b1e0a15234a4bbf97",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/EditorMenuBridge.cs",
+      "bytes": 8022,
+      "sha256": "246d47fa8d9b884ef7a71c781c5e0e08d240ddf321743ede33515c63376355e2",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/EditorPixie.cs",
+      "bytes": 2581,
+      "sha256": "366985b51de6cc9e70c94bb67d4d25b0c8a3b2a8e16d3b42346914a39b9b1f30",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/FrameTable.cs",
+      "bytes": 4509,
+      "sha256": "54022803c321bdcc02b931667c7c3893c8347d5201b7acd737b71367b15e060c",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/GarrisonReceiptBridge.cs",
+      "bytes": 9339,
+      "sha256": "c746d2203d21ca429136f1b8b71e56d520d53c5c8459d5ca9bb584b2b2079646",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteAlertSequence.cs",
+      "bytes": 2094,
+      "sha256": "5f146a6c7222eac348deb1ffeb4af8a32d35240f8ab022819d4ef5a31cad3494",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteAppearance.cs",
+      "bytes": 1434,
+      "sha256": "681773c4b720173f8f6923de667566c51461fb3cb8ef601ec9cca19a8b9bffdb",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteAppearanceArt.cs",
+      "bytes": 11346,
+      "sha256": "470cf308942381b7da12ed571c7cc4d981d50366656634004e2f12ba5afca392",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteAttackSequence.cs",
+      "bytes": 2179,
+      "sha256": "c40e8370d9fc83627e4697b8aca8cc954377cbe82f6f8f9fe4e912c65f5a2b57",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteAudioRuntime.cs",
+      "bytes": 16777,
+      "sha256": "140a2c2685f02b95c7a0951b8574bda3a21fff6e5183703e507e6c627bf035f4",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteCelebrateSequence.cs",
+      "bytes": 1250,
+      "sha256": "e9f25a0219d86402395fe2ec9d40cbb185f272e5b43016730bc64098d304f82f",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteCombatRuntime.cs",
+      "bytes": 11259,
+      "sha256": "73c549ce4e18a173167bfa8164230f2c8ae15701e20d3293c4280607a04893d9",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteCombatSequence.cs",
+      "bytes": 2783,
+      "sha256": "b25c938c25d367431799169aaddff2d6bd3f45d72651541d8ccf64ffbba0f190",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteDigSequence.cs",
+      "bytes": 2285,
+      "sha256": "1a9dc1989c8985a0713ccac9b5ee0abd2f8989e25dc12e3674656ba20c0664b3",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteIdentities.cs",
+      "bytes": 3145,
+      "sha256": "be4aa3d5f1cfe630ba57558570d2a7d2cf68a2c5f6d1febaeb5c8f09b844b41c",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteLadderRoute.cs",
+      "bytes": 24226,
+      "sha256": "30bc45015e1eef5e7f0c99afe9a94bc96aa8b6750779f207c9f198393bc1ec02",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteLadderSequence.cs",
+      "bytes": 1648,
+      "sha256": "493dd1f6d41180f3d0eae82ba842b732350ec000e5cf677efd621e4f3a580792",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteMeleeSequence.cs",
+      "bytes": 1042,
+      "sha256": "60984e18dda74ef73990ec6a6d0b483a974878308d48b118d55f9783d0c19b6a",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteMovementTrace.cs",
+      "bytes": 7869,
+      "sha256": "e2985f55f430331c65886523ad34e3345e1f34dc690e71610adc4d9927e3575e",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HoplitePlacement.cs",
+      "bytes": 23363,
+      "sha256": "a885fada312571d4c03124744ff8379f8d257de9af16f8f63d5465a0f187c28a",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteRestSequence.cs",
+      "bytes": 1763,
+      "sha256": "d2b48e57fde40fbb4ef19a546206785fb9f0ea19a7c629e239701fd37d6d5cfa",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteRunSequence.cs",
+      "bytes": 807,
+      "sha256": "e024d81903a60958fdb9b0cdd5fc7310827c50bd161b595c5668851a86757542",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteTravelSequence.cs",
+      "bytes": 2424,
+      "sha256": "e1e6e9d3c06011dc40a3bfb68a15de0248a9208f6c38e3d85445fd3e970f4e98",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteVoiceNames.cs",
+      "bytes": 2290,
+      "sha256": "2373d0572db20e993bc422c7280ef99e376cfa71ef0481e306109ad1a4359057",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/HopliteVoicePack.cs",
+      "bytes": 6272,
+      "sha256": "f6e66fd594eb0faf649183dca0baccd720d8d2a0c487cff15e05b5ab1a8ee5ec",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/LordAppearanceData.cs",
+      "bytes": 8938,
+      "sha256": "22e936821279294786f411629d619a89b425a602eaed5e2f38da9f13ee07eb78",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/LordAppearanceRoute.cs",
+      "bytes": 15272,
+      "sha256": "ec137be865b70f4faaeef62e0a1556fb9fe62d6b9ee4abfe2a97db28338d4fb1",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/LordOptionsSelector.cs",
+      "bytes": 12571,
+      "sha256": "68d41a38f917a98787ed9a572869175aedbd66812c367a8308a063217148f6f3",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/PreviewArt.cs",
+      "bytes": 9405,
+      "sha256": "6132380cf8540572fab0442b94755ad32d988674ea08ffc038e884ec7b6bd6cb",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/PreviewCatalog.cs",
+      "bytes": 5182,
+      "sha256": "c3b16f79952f373e7e4cabf17e2f5e0ab6c4ce3e8a33181c2a898eba7cd770a9",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/PreviewDriver.cs",
+      "bytes": 876,
+      "sha256": "34ea50d5c1d2fcfac1d0e7758a59ae46de7fafe9597253c179f6226f0ee46340",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/PreviewPlugin.cs",
+      "bytes": 32239,
+      "sha256": "68d734f43f1652081e8f55a7c74cc3e6d0147436bd55b0e2171921c8f3e0ab5c",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpearHitShuffle.cs",
+      "bytes": 1705,
+      "sha256": "6be66742c60fe51d8ed6993eee8d790f41bb342e32760c1dce678bccc406d4fb",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpearImpactAudioRuntime.cs",
+      "bytes": 15909,
+      "sha256": "5ac19ad5f412dedd6bfc94ac6dcd0dbf136e734a06cc21e64d59058d794ad505",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpearImpactCadence.cs",
+      "bytes": 595,
+      "sha256": "2dee4d15465ff6fda51f2f0069aec2c32e481870b41109298ea950c30779d50e",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpearKillAudioRoute.cs",
+      "bytes": 9703,
+      "sha256": "b5483d6429aae828bb0a78a9018bde9707fd6881a25eed743390a8756673252c",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpearKillMix.cs",
+      "bytes": 1383,
+      "sha256": "7df8ac40e29fff08131a0967d8f5aab34821ac655948b6be9b086d26dc1cb9f8",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpriteSlotSelection.cs",
+      "bytes": 850,
+      "sha256": "dd061ed81b310baff2107fb13789bdfb612a77df01c307025054c182a7038376",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/preview/src/SpriteSwap.cs",
+      "bytes": 60726,
+      "sha256": "ca8ef1c1effe6a62628d0674e52fafefedcec4ca35dcd5cb3a14c784d9647810",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/shared/HorseCoatState.cs",
+      "bytes": 6294,
+      "sha256": "71e0f4573c8b2a31246015f3af1a9a05aaaf06e8be3a18e638c32b61c04ea852",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/startup-art-20261012/DeferredArt.cs",
+      "bytes": 22273,
+      "sha256": "ea014de54927a002da159ff6fea0e73e7d5ef65a5e6ec79d384726702cdf1b8e",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/startup-art-20261012/PreviewLoader.cs",
+      "bytes": 9343,
+      "sha256": "6855bca4d4d116fbf714cc76dab64d5210a27e0ebb1c83fa17fe4a435f09c3aa",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/startup-hash-20261012/FastHash.cs",
+      "bytes": 10996,
+      "sha256": "94ca10769a2c0c59c3ba9517cf9c1cba6d39a6b67237c7b5a2399e7879b37aa7",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/startup-hash-20261012/HeaderOnly.cs",
+      "bytes": 954,
+      "sha256": "21ecd7ab0a04b0d303aa032f26bf03cacf560b88f80e9751ca6ce3a5a8e7feb7",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/troop-dds-20261012/loader/DdsHeader.cs",
+      "bytes": 7325,
+      "sha256": "d146c0117960007a15cebece0806019125e63c039827b444de144a7a6216a6db",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/troop-dds-20261012/loader/DdsTexture.cs",
+      "bytes": 9240,
+      "sha256": "f6e16edf54290cfa6a6644d5ea5c4c2874b793754ef1a972112028dbcb060b0c",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/troop-dds-20261012/loader/ArtEvidence.cs",
+      "bytes": 33669,
+      "sha256": "2b9c1b46fd8b2779ea3db96355f876a70d951d9f2363ca381a2e4effb4c413c2",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/troop-dds-20261012/loader/ArtTimeCapability.cs",
+      "bytes": 13567,
+      "sha256": "ef857e6b56b6efddde6423e49d88d547448cfc03829a8df114bd957cbe35f1a0",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/troop-dds-20261012/loader/TrustedPageIndex.cs",
+      "bytes": 5018,
+      "sha256": "f4eb9ed84c648fa48468474859a6b3f72e4e674897e8a489c6ef9198b96d91ef",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutprod1/generated/TrustedPageIndexData.g.cs",
+      "bytes": 57551,
+      "sha256": "e9a8e7918be3ed1c9a7c712107829ee38b2a317e78f2cf23f5fc2d2f741e823b",
+      "kind": "RECIPE_GENERATED_INDEX_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutsrc1/runtime/startup-art-20261012/DdsArtScopeGuard.cs",
+      "bytes": 5012,
+      "sha256": "db1318039f5fca30a4a95ab27235a5684c5f63fb42be9ea00be8852115235838",
+      "kind": "COMMITTED_RUNTIME_SOURCE_UNCHANGED"
+    },
+    {
+      "path": "_work/brlayoutprod1/artifacts/obj/ByzantinePreview/release/.NETFramework,Version=v4.8.1.AssemblyAttributes.cs",
+      "bytes": 214,
+      "sha256": "4c500a42809cc8209244dd1daf241a8e12d09085da6185f850a5d66b33124a5a",
+      "kind": "SDK_GENERATED"
+    },
+    {
+      "path": "_work/brlayoutprod1/artifacts/obj/ByzantinePreview/release/ByzantinePreview.AssemblyInfo.cs",
+      "bytes": 1027,
+      "sha256": "a5dc902a3a2a1e7a1604ca65f9cd1f46cf3a325540f0cc654db14e07191983e4",
+      "kind": "SDK_GENERATED"
+    }
+  ],
+  "actualCscCapture": {
+    "path": "_work/brlayoutprod1/capture/preview-build/ByzantinePreview.sources.tsv",
+    "bytes": 10783,
+    "sha256": "da820817222565a38e9c58412fa2c8260c759ae0fe7b898459631cd31c95355f"
+  },
+  "actualCscAfterCapture": {
+    "path": "_work/brlayoutprod1/capture/preview-build/ByzantinePreview.sources.after.tsv",
+    "bytes": 10783,
+    "sha256": "da820817222565a38e9c58412fa2c8260c759ae0fe7b898459631cd31c95355f"
+  },
+  "allRuntimeCscInputsAndPreviewProjectInfoUnchanged": true,
+  "apiChecks": 227,
+  "candidateAbi": {
+    "Targets": 1,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 1
+  },
+  "projectedAbi": {
+    "Targets": 32,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 14
+  },
+  "warningsAreRetainedExistingWarnings": true,
+  "candidateAssets": [
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page0.dds",
+        "bytes": 4194452,
+        "sha256": "b62b838e7282ca3927572398f28cfa6f25a4a2ec003bd5ed0387f74e17ef1c8d"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page0_m.dds",
+        "bytes": 4194452,
+        "sha256": "278d272f7c831517e0ed25fa817db826bb80656d1772846aa9d8436586a2e23d"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page0_m.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page1.dds",
+        "bytes": 4194452,
+        "sha256": "46d20f880cf4667e4df4cdee7a96b59ad1ff91c582fc10112df48501d5e9483c"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page1.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page1_m.dds",
+        "bytes": 4194452,
+        "sha256": "d760a6d8127fc910de86f9549d39688fd1ef8e10da227e8e713d3bdce55be831"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page1_m.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page2.dds",
+        "bytes": 4194452,
+        "sha256": "f05c572f7636369b51d7625683bf4623068cf1ce5f8ff017c16f04037b913254"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page2.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page2_m.dds",
+        "bytes": 4194452,
+        "sha256": "af57a0b7fcc489a5026b45fbdfe88d1d23e431386d836619e8b9a5bfca173285"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page2_m.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page3.dds",
+        "bytes": 4194452,
+        "sha256": "81bd6cc4ac65f24b487665aae3e452ebefa74dfd148fb79b17b7b94e6873c3b5"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page3.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/page3_m.dds",
+        "bytes": 4194452,
+        "sha256": "97198df83d2f3822206e1d90cae51d06e8406179b686cfab3413b2bdf1b0c5d7"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/page3_m.dds"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/frames.tsv",
+        "bytes": 66258,
+        "sha256": "662cb09b046d0a82f666fb2c2e522073aded53fd801618a813d3aa1af294b074"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/frames.tsv"
+    },
+    {
+      "source": {
+        "path": "_work/brlayoutprod1/assets/bank/manifest.json",
+        "bytes": 2111,
+        "sha256": "56246fa1c2b4803ca1ab711bf19785632a99c47176d3047e4ab94ac72596f42c"
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/manifest.json"
+    }
+  ],
+  "offlineAssetAndDllState": "Source-bound candidate; not installed by this qualification.",
+  "actualJobs": {
+    "actions": 7,
+    "allRawExitCodes": 0,
+    "allActiveProcessCounts": 0,
+    "allRecordedHandleCloses": 1,
+    "recordedActionActors": 21,
+    "retainedControllerActorAbsent": true
+  },
+  "actualAggregateSeconds": 73.39,
+  "actualOuterSeconds": 73.735,
+  "publicationCorrectionReplayCounts": {
+    "bankRuns": 0,
+    "sdkBuilds": 0,
+    "gameLaunches": 0,
+    "installActions": 0
+  },
+  "limitations": [
+    "Offline compressed-block and metadata transport proof is not rendered-pixel, shader/native UV, performance or visual acceptance.",
+    "Point/Clamp, one mip and linear=false remain requirements. Whole bank DDS bytes grow; first-touch pair bytes are smaller.",
+    "Guarded installation, actual silent installed launch/comparison and author visual acceptance remain Root-owned gates. PERF-02 stays open."
+  ]
+}

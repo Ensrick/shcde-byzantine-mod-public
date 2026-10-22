@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE))
 from block_repacker import ValidatedDds, Frame, PackingPlan, COLUMNS, admit_metadata, require, sha
 import transport_checks as checks
 from source_binding import SourceCommitBinding, AREA
-from layout_overlay import TRIAL_SHA, digest, PinnedDocument
+from layout_overlay import TRIAL_SHA, digest, PinnedDocument, published_evidence
 
 
 @dataclass(frozen=True)
@@ -129,8 +129,7 @@ def main():
     require(not overlay_path.exists() and not result_path.exists(), 'fresh candidate receipt/overlay only')
     binding = SourceCommitBinding.verify(repo, source_root, args.source_commit)
     proof_raw = (HERE/'evidence/TRIAL_RESULT.json').read_bytes()
-    require(len(proof_raw) <= 128*1024 and digest(proof_raw) == TRIAL_SHA, 'exact historical private transport proof')
-    proof = json.loads(proof_raw)
+    proof = published_evidence('transport', proof_raw)
     try:
         result = BankCandidateProducer(ProductionInputs(args.input_bank.resolve()), output, repo, binding, proof).run()
         overlay = json.loads((HERE/'contracts/br-body-top-2048.overlay-template.json').read_bytes())

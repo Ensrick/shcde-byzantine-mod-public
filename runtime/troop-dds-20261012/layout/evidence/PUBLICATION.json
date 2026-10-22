@@ -1,0 +1,87 @@
+{
+  "schema": "troop_dds_proof_publication/1",
+  "sourceCommitOfOriginalRawCopies": "40caa70634947baf82a76df37e7eb29fdbf28cee",
+  "originalRawDocumentsRetained": true,
+  "projection": "JSON structure and all non-path values are unchanged. Absolute repository paths become repository-relative; game paths become game-relative; the external Python executable becomes external-tools/python/python.exe. All projected path separators are forward slashes. JSON is reserialized with indent2 and LF.",
+  "hashIdentity": "Embedded historical hash-chain references retain originalRaw SHA identities. They do not identify published projection bytes. Published byte pins are separate and explicitly validated.",
+  "rootKinds": {
+    "repository": "repository-relative",
+    "game": "game-relative BepInEx subtree",
+    "externalExecutable": "logical tool role, not an executable path"
+  },
+  "inertSourceArchives": "The four provenance source archives remain byte-exact originals. A fixed system game path in the inert historical trial is retained as source text; none contains personal user paths. They are not executable production entry points.",
+  "files": [
+    {
+      "name": "TRIAL_RESULT.json",
+      "originalRaw": {
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-proof-publication-1/raw/TRIAL_RESULT.json",
+        "bytes": 7745,
+        "sha256": "d88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a"
+      },
+      "published": {
+        "path": "runtime/troop-dds-20261012/layout/evidence/TRIAL_RESULT.json",
+        "bytes": 6546,
+        "sha256": "552b433ca8b67a60f4e41bfac6627ba3cd8dcb83281c469d55e884edcc7c02bc"
+      },
+      "changedStringCounts": {
+        "repository": 10,
+        "game": 4,
+        "externalExecutable": 0
+      }
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "originalRaw": {
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-proof-publication-1/raw/SOURCE_FREEZE.json",
+        "bytes": 8182,
+        "sha256": "fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f"
+      },
+      "published": {
+        "path": "runtime/troop-dds-20261012/layout/evidence/SOURCE_FREEZE.json",
+        "bytes": 6390,
+        "sha256": "c870f05ce59d43bad9fc1a0591ec22691e719de3b311426b36e046670095901c"
+      },
+      "changedStringCounts": {
+        "repository": 24,
+        "game": 2,
+        "externalExecutable": 1
+      }
+    },
+    {
+      "name": "CLOSED_QUALIFICATION.json",
+      "originalRaw": {
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-proof-publication-1/raw/CLOSED_QUALIFICATION.json",
+        "bytes": 12975,
+        "sha256": "1776d3b17afa3c9a4f7cf2d38dbf7c4cafc31257765bebe828374d159275b349"
+      },
+      "published": {
+        "path": "runtime/troop-dds-20261012/layout/evidence/CLOSED_QUALIFICATION.json",
+        "bytes": 11585,
+        "sha256": "4afe51d092ca696891546e1dc63b0f7f270aaf3934765c63412a6ec60958d666"
+      },
+      "changedStringCounts": {
+        "repository": 16,
+        "game": 0,
+        "externalExecutable": 2
+      }
+    },
+    {
+      "name": "FINAL_READBACK.json",
+      "originalRaw": {
+        "path": "_work/startup-resume-20261020-1/resume-20261021-2017-1/br-layout-proof-publication-1/raw/FINAL_READBACK.json",
+        "bytes": 4788,
+        "sha256": "9719bfaf363bd9d68a78d9d41c12f2399af29804925ff6d5673147b2621821b3"
+      },
+      "published": {
+        "path": "runtime/troop-dds-20261012/layout/evidence/FINAL_READBACK.json",
+        "bytes": 4086,
+        "sha256": "000d4661793802a64d371597435a121e04e272713cb2d1cd3ee8cc417127b657"
+      },
+      "changedStringCounts": {
+        "repository": 10,
+        "game": 0,
+        "externalExecutable": 0
+      }
+    }
+  ]
+}

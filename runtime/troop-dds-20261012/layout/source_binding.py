@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PureWindowsPath
 import re
 import subprocess
+from layout_overlay import published_evidence
 
 AREA = 'runtime/troop-dds-20261012/layout/'
 SOURCES = ('.gitattributes', 'block_repacker.py', 'transport_checks.py', 'produce_bank.py',
@@ -12,6 +13,7 @@ SOURCES = ('.gitattributes', 'block_repacker.py', 'transport_checks.py', 'produc
            'contracts/br-body-top-2048.overlay-template.json', 'contracts/source-manifest.json',
            'contracts/source-frames.tsv', 'evidence/TRIAL_RESULT.json', 'evidence/SOURCE_FREEZE.json',
            'evidence/CLOSED_QUALIFICATION.json', 'evidence/FINAL_READBACK.json',
+           'evidence/PUBLICATION.json',
            'provenance/qualified_single_bank_trial.py.txt', 'provenance/qualified_synthetic_fixture.py.txt',
            'provenance/qualified_block_repacker.py.txt', 'provenance/qualified_transport_checks.py.txt')
 ORIGINALS = dict(block_repacker='block_repacker.py', transport_checks='transport_checks.py',
@@ -65,9 +67,7 @@ class SourceCommitBinding:
                                gitBlobBytes=len(blob), gitBlobSHA256=sha(blob),
                                byteRelation='RAW_EXACT' if blob == exported else 'LINE_ENDINGS_ONLY'))
         frozen_raw = (source_root / AREA / 'evidence/SOURCE_FREEZE.json').read_bytes()
-        require(sha(frozen_raw) == 'fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f',
-                'Historical private source freeze differs')
-        frozen = json.loads(frozen_raw)
+        frozen = published_evidence('sourceFreeze', frozen_raw)
         history = []
         for label, original in ORIGINALS.items():
             pins = [p for p in frozen['files'] if PureWindowsPath(p['path']).name == original]

@@ -11,10 +11,16 @@ BANK = 'BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top
 PREFIX = 'BepInEx/plugins/ByzantinePreview/'
 BASE_SHA = 'a9faac75f7bcd9c5c90c58708043ad4ef9d25e016e3e6e84b14db661dd323a57'
 TRIAL_SHA = 'd88af90700ff310e8b394634eb4e7f0d626f291b17a8671d58b8650c7c33005a'
-EVIDENCE_SHA = dict(transport=TRIAL_SHA,
+RAW_EVIDENCE_SHA = dict(transport=TRIAL_SHA,
     sourceFreeze='fb0cfd80c6adf82ffd6e808dbb3d9341ac3b5e7837a23872330069e40fff7d7f',
     closedQualification='1776d3b17afa3c9a4f7cf2d38dbf7c4cafc31257765bebe828374d159275b349',
     finalReadback='9719bfaf363bd9d68a78d9d41c12f2399af29804925ff6d5673147b2621821b3')
+# These are path-only publication projections, not the original receipt bytes.
+# evidence/PUBLICATION.json records both identities and the one-time comparison.
+EVIDENCE_SHA = dict(transport='552b433ca8b67a60f4e41bfac6627ba3cd8dcb83281c469d55e884edcc7c02bc',
+    sourceFreeze='c870f05ce59d43bad9fc1a0591ec22691e719de3b311426b36e046670095901c',
+    closedQualification='4afe51d092ca696891546e1dc63b0f7f270aaf3934765c63412a6ec60958d666',
+    finalReadback='000d4661793802a64d371597435a121e04e272713cb2d1cd3ee8cc417127b657')
 LITERALS = ('slot', 'alt', 'w', 'h', 'pivot_x', 'pivot_y', 'ppu')
 COLUMNS = ('slot', 'alt', 'page', 'x', 'y', 'w', 'h', 'pivot_x', 'pivot_y', 'ppu')
 COUNTS = dict(baseDdsFiles=983, baseMetadata=168, basePreserved=330,
@@ -38,6 +44,13 @@ def keys(value, expected):
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def published_evidence(label, raw):
+    """Admit exact portable bytes; embedded chain hashes still identify raw originals."""
+    require(label in EVIDENCE_SHA and len(raw) <= 256 * 1024 and digest(raw) == EVIDENCE_SHA[label],
+            'Wrong published evidence bytes')
+    return json.loads(raw)
 
 
 def canonical(value):
@@ -299,11 +312,11 @@ class LoadedOverlay:
         keys(overlay['evidence'], ('transport', 'sourceFreeze', 'closedQualification', 'finalReadback'))
         require({k: v['sha256'] for k, v in overlay['evidence'].items()} == EVIDENCE_SHA,
                 'Wrong frozen evidence SHA set')
-        docs = {k: json.loads(PinnedDocument.admit(v).read(root, 256 * 1024)) for k, v in overlay['evidence'].items()}
-        require(overlay['evidence']['transport']['sha256'] == TRIAL_SHA, 'Wrong frozen transport SHA')
+        docs = {k: published_evidence(k, PinnedDocument.admit(v).read(root, 256 * 1024))
+                for k, v in overlay['evidence'].items()}
         require(docs['closedQualification'].get('passed') is True and docs['finalReadback'].get('passed') is True and
-                docs['closedQualification']['freeze']['sha256'] == overlay['evidence']['sourceFreeze']['sha256'] and
-                docs['finalReadback']['qualification']['sha256'] == overlay['evidence']['closedQualification']['sha256'] and
+                docs['closedQualification']['freeze']['sha256'] == RAW_EVIDENCE_SHA['sourceFreeze'] and
+                docs['finalReadback']['qualification']['sha256'] == RAW_EVIDENCE_SHA['closedQualification'] and
                 any(r['label'] == 'actual-bank-trial' and r['result']['sha256'] == TRIAL_SHA
                     for r in docs['closedQualification']['results']), 'Closed evidence chain differs')
         keys(overlay['metadataInputs'], ('sourceManifest', 'sourceFrames', 'outputManifest', 'outputFrames'))

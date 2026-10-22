@@ -220,7 +220,7 @@ def run(root, overlay_path, overlay_sha, out, source_commit):
     def committed_export_boundary():
         source_root = Path(__file__).resolve().parents[3]
         binding = SourceCommitBinding.verify(root, source_root, source_commit)
-        assert len(binding.files) == 23 and len(binding.historical_source_correspondence) == 4
+        assert len(binding.files) == 24 and len(binding.historical_source_correspondence) == 4
         assert all(p['byteRelation'] in ('RAW_EXACT', 'LINE_ENDINGS_ONLY') and
                    len(p['gitBlobSHA256']) == len(p['exportSHA256']) == 64 for p in binding.files)
         clone = out/'mutated-export'
