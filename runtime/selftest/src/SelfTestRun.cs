@@ -125,6 +125,7 @@ namespace ByzantineSelfTest
             if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
             else if (Decision.Scenario != "S3") Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
+            if (Decision.S1DdsBodyPreflight) Ev.Expect(S1DdsLoadedBodyPreflight.CheckName);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
             if (Decision.Scenario == "S4") Ev.Expect(ScenarioS4GarrisonEditor.CheckInputs, ScenarioS4GarrisonEditor.CheckControl, ScenarioS4GarrisonEditor.CheckGarrison, ScenarioS4GarrisonEditor.CheckCleanup);
@@ -239,6 +240,7 @@ namespace ByzantineSelfTest
 
                     case Stage.Census:
                         Census();
+                        if (Decision.S1DdsBodyPreflight && !S1DdsLoadedBodyPreflight.Run(this)) { Finish(); return; }
                         if (Decision.Scenario == "S3")
                         {
                             _s3 = new S3EconomicFixture(this);

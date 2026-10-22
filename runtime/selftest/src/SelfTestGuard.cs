@@ -21,6 +21,8 @@
 //                               means 100 (PERF-02 acceptance item 3 and CONVENTIONS.md 9.8 propose 100 ms).
 //       Optional BYZ_SELFTEST_S2_CADENCE_RUN is absent/empty (off) or equals this exact run id for batch S2 only.
 //       A nonempty mismatched/non-S2/graphics token refuses; inactive harnesses do not read it.
+//       Optional BYZ_SELFTEST_S1_DDS_BODY_RUN is absent/empty (off) or equals this exact run id for batch S1 only.
+//       A nonempty mismatched/non-S1/graphics token refuses; inactive harnesses do not read it.
 //       Graphics additionally requires BYZ_SELFTEST_DESKTOP to match the real current thread desktop,
 //       named ByzSelfTest-<exact run id>-<32 lowercase hex>; an absent/failing identity reader refuses.
 //
@@ -48,6 +50,7 @@ namespace ByzantineSelfTest
         public bool ScenarioDefaulted;
         public bool GraphicsStartup;
         public bool S2CadenceObserver;
+        public bool S1DdsBodyPreflight;
         public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
@@ -69,6 +72,7 @@ namespace ByzantineSelfTest
         public const string EnvRun = "BYZ_SELFTEST_RUN";
         public const string EnvDesktop = "BYZ_SELFTEST_DESKTOP";
         public const string EnvS2CadenceRun = "BYZ_SELFTEST_S2_CADENCE_RUN";
+        public const string EnvS1DdsBodyRun = "BYZ_SELFTEST_S1_DDS_BODY_RUN";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
@@ -192,6 +196,19 @@ namespace ByzantineSelfTest
                     return Refuse(EnvS2CadenceRun + " does not equal the " + FlagRun + " value");
             }
 
+            // Default off, after every ordinary activation check. Never read for an inactive harness.
+            string ddsBodyRun;
+            try { ddsBodyRun = getEnvironment?.Invoke(EnvS1DdsBodyRun); }
+            catch (Exception) { return Refuse(EnvS1DdsBodyRun + " cannot be read"); }
+            bool s1DdsBodyPreflight = !string.IsNullOrEmpty(ddsBodyRun);
+            if (s1DdsBodyPreflight)
+            {
+                if (!isBatchMode || graphicsStartup || scenario != "S1")
+                    return Refuse(EnvS1DdsBodyRun + " permits only batch scenario S1 without graphics startup");
+                if (!string.Equals(ddsBodyRun, runId, StringComparison.Ordinal))
+                    return Refuse(EnvS1DdsBodyRun + " does not equal the " + FlagRun + " value");
+            }
+
             return new GuardDecision
             {
                 Mode = GuardMode.Active,
@@ -204,6 +221,7 @@ namespace ByzantineSelfTest
                 ScenarioDefaulted = defaulted,
                 GraphicsStartup = graphicsStartup,
                 S2CadenceObserver = s2CadenceObserver,
+                S1DdsBodyPreflight = s1DdsBodyPreflight,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,

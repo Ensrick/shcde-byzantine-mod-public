@@ -76,6 +76,33 @@ native quiescence or authorize freeing those resources. Its narrow consumed-cade
 full displacement, drawn gait or the four broad Sentinel/Icon verdicts; missing, overflow and fault coverage
 remain SKIP/fault.
 
+## S1 loaded DDS body preflight (default OFF)
+
+`-S1DdsBodyPreflight` is permitted only for batch S1, excluding graphics and
+recovery. It survives detach forwarding. The runner sets the copied child's
+`BYZ_SELFTEST_S1_DDS_BODY_RUN` to its exact generated run id only for opt-in;
+without the switch it removes any inherited token. Do not set this token by hand.
+
+The required `S1 DDS loaded Mono bodies (no Hooks)` check runs once immediately
+after Census and before editor-map demand. It admits six already-loaded owners
+by exact identity/module/MVID/path/size/hash before the non-inlined eleven-body
+qualifier. Missing or lazy owners refuse; there is no force-load, retry or demand
+warming. A false result writes required FAIL and finishes before map setup.
+Read back six `s1-dds-owner` rows and the `s1-dds-preflight` terminal from the
+actual result file; a missing terminal is incomplete evidence. Only normal
+helper return proves `methods_validated=11` and ManualApply qualification.
+`helper_entered` alone means the dispatch reached the attempt, not success.
+
+Terminals state `method_signature_mode=decoded-runtime-types-and-modifiers`
+and `raw_methoddef_blob_checked=false`: raw MethodDef signatures are static
+provenance only; the retained raw local signature is a StandAloneSig contract.
+This entry invokes no selected target and constructs/applies no Hook. Ordinary
+S1 may use its existing later probes. Default-OFF binding, actual Mono APIs,
+Evidence persistence and opt-in readiness require separately admitted native
+runs of the committed harness. No decoder/GPU/pixel/performance claim follows.
+See the [0.1.1 changelog](../../runtime/selftest/CHANGELOG.md) for exact private
+qualification evidence and its desktop/stub boundaries.
+
 ## Verdict
 
 `result.txt` and `overall.txt` start with **PASS**, **FAIL** or **INCOMPLETE**. FAIL: any FAIL check. INCOMPLETE:
