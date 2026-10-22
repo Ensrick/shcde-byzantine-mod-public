@@ -31,3 +31,8 @@ Read-only inspection of the exact installed RedBird 1.5 bodies confirms that `Co
 
 Evidence: `_work/startup-resume-20261020-1/resume-20261021-2017-1/s3-redbird-typed-original-audit-1/REPORT.json` (`7d36e39b…`), closure `84e78088…`. Four metadata queries passed in 2.75 seconds; no target execution or hook preparation occurred. Actual ABI, relocated trampoline identity, receiver lifetime and live coexistence remain unqualified.
 
+### 2026-10-22: inactive observer owner source correction
+
+The private P3 owner failed source review before execution: the selected AddDetour overload rejects an explicit null intermediary factory before registration. P4 uses the valid four-argument overload and explicitly refuses chaining and jump/call following. Independent source review `e317e095bbba93044a98b9d79ff2606f991c12c284e5c27c7ab66239d0987e05` (3,254 bytes) passes. The three corrected spans invert exactly to P3; the prepared Original cache, identity checks and retention logic are unchanged.
+
+Frozen handoff: `_work/startup-resume-20261020-1/resume-20261021-2017-1/s3-helper-observer-owner-source-proposal-4/HANDOFF_SOURCE_ONLY.json`, `efcc0764fb9f3ac4f5da6783e5c8f6b6ba7fd8c05e0349fe6fa19e08d3f33825` (9,038 bytes). This is source-only progress. Full original-project net481 compilation and public API accessibility are pending, followed by actual native ABI, trampoline/callback identity, live entry ownership, receiver lifetime and coexistence qualification. No native preparation, Original invocation, activation, SDK installation or canonical production change occurred. Garrison placement remains open.
