@@ -65,6 +65,7 @@ namespace ByzantineSelfTest
         }
 
         internal bool Owns(SelfTestRun candidate) => ReferenceEquals(run, candidate);
+        internal IntPtr Module => module; // Read-only module identity for the descriptor-only storage probe.
 
         internal bool IsCurrent()
         {
@@ -177,6 +178,8 @@ namespace ByzantineSelfTest
                         "capture_armed", false, "scalar_reads", 0, "Original_calls", 0, "Enable_attempts", 0,
                         "roots_retained_until_process_exit", true);
                     run.Ev.Pass(CheckName, "Actual Mono prepared factory-delegate identity and executable mappings; target unchanged. No reverse-pointer, native forwarding or relocation-semantics claim.");
+                    try { S3PlacementStorageProbe.Record(run, authority, owner); }
+                    catch (Exception storageError) { run.Ev.Fail(S3PlacementStorageProbe.CheckName, storageError.GetType().Name + ": " + storageError.Message); }
                 }
                 catch (Exception ex) { run.Ev.Fail(CheckName, ex.GetType().Name + ": " + ex.Message); }
             }

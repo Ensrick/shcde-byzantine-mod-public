@@ -1,5 +1,16 @@
 # Selftest changelog
 
+## 0.1.7 (2026-10-22)
+
+- Extend the opt-in prepared-only S0 probe with the public cached tile-manager
+  address, pinned PE section extents and seven bounded OS mapping descriptors.
+  Public singleton access may initialize its managed cache/configuration.
+- Record the exact expected static RVA/image join separately from observations.
+  No placement scalar, helper, Original, Enable, capture or map action is added;
+  collected descriptors do not establish lifetime or permission to read fields.
+- Add 19 focused checks of the actual descriptor policy, including partial
+  section overlap, virtual data beyond raw bytes and mapping/range refusals.
+
 ## 0.1.6 (2026-10-22)
 
 - Qualify the cached Original through the pinned RedBird factory/cache path and
