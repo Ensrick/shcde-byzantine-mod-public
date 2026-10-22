@@ -1,4 +1,14 @@
 # Changelog: Byzantine units (runtime/units)
+## 0.1.78 Vanguard assignment diagnostic context (2026-10-22)
+
+- Preserve default gait, speed, artwork and sound behavior. Route diagnostics now
+  distinguish the existing global identity, native kit, configured intent and
+  assignment result instead of coalescing different units or early unknown rows.
+- Retain the exact public Observe signature and the shared first-64-record cap;
+  phase/facing still coalesce. Native kit is a coordinate bank, not shield shape.
+- Focused actual-source checks passed21 context groups and18 changed route-state
+  groups, including old-source suppression RED and bounded allocation/cap checks.
+  Installed assignment coverage and author visual/feel acceptance remain separate.
 ## 0.1.77 configured Vanguard gait intent (2026-10-22, source candidate)
 
 - Select Vanguard WALK/RUN from the active public Roster configured movement intent,

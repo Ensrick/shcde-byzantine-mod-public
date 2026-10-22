@@ -28,7 +28,7 @@ internal static class VanguardLogChecks
         for (int i = 0; i < nativeSlots.Length; i++)
         {
             var state = new VanguardRouteLogState();
-            boundary &= state.TryObserve(nativeSlots[i], 0, 0, false, false, out string action, out string gait) &&
+            boundary &= state.TryObserve(28, nativeSlots[i], 0, 0, false, false, 2, 2, true, true, out string action, out string gait) &&
                 action == expectedActions[i] && gait == "walk";
         }
         Case(boundary, "VanguardLog.NativeCategoryBoundaries");
@@ -38,16 +38,16 @@ internal static class VanguardLogChecks
         for (int i = 0; i < artSlots.Length; i++)
         {
             var state = new VanguardRouteLogState();
-            boundary &= state.TryObserve(0, artSlots[i], 0, false, false, out string action, out string gait) &&
+            boundary &= state.TryObserve(28, 0, artSlots[i], 0, false, false, 2, 2, true, true, out string action, out string gait) &&
                 action == "movement" && gait == expectedGaits[i];
         }
         Case(boundary, "VanguardLog.GaitCategoryBoundaries");
         var coalesced = new VanguardRouteLogState();
-        Case(Add(coalesced, int.MinValue, 0, 7, false, false) &&
-            !Add(coalesced, 511, 255, 7, false, false) &&
+        Case(Add(coalesced, 0, 0, 7, false, false) &&
+            !Add(coalesced, 127, 127, 7, false, false) &&
             Add(coalesced, 0, int.MinValue, 7, false, false) &&
-            !Add(coalesced, -1, int.MaxValue, 7, false, false) && coalesced.Count == 2,
-            "VanguardLog.ExactSlotsCoalesceByCategories");
+            !Add(coalesced, 127, int.MaxValue, 7, false, false) && coalesced.Count == 2,
+            "VanguardLog.PhaseSlotsCoalesceWithinKit");
         var owners = new VanguardRouteLogState();
         int[] signedOwners = { int.MinValue, -1, 0, 1, int.MaxValue };
         bool distinct = true;
@@ -67,9 +67,9 @@ internal static class VanguardLogChecks
             foreach (int art in new[] { 0, 256, -1 }) distinct &= Add(categories, native, art, 0, false, false);
         Case(distinct && categories.Count == 21, "VanguardLog.ActionAndGaitIndependence");
         var collision = new VanguardRouteLogState();
-        // These two different keys have equal explicit hashes: 0*397^0 == 1*397^397.
-        Case(Add(collision, 0, 0, 0, false, false) && Add(collision, 512, 0, 397, false, false) &&
-            !Add(collision, 0, 0, 0, false, false) && !Add(collision, 512, 0, 397, false, false) && collision.Count == 2,
+        // These two different keys have equal explicit hashes: (0*397)^0^0 == (1*397)^(-398)^(-1).
+        Case(Add(collision, 0, 0, 0, false, false) && Add(collision, 512, 0, -398, false, false) &&
+            !Add(collision, 0, 0, 0, false, false) && !Add(collision, 512, 0, -398, false, false) && collision.Count == 2,
             "VanguardLog.EqualHashDistinctKeys");
         Case(Add(new VanguardRouteLogState(), 0, 0, 0, false, false) &&
             Add(new VanguardRouteLogState(), 0, 0, 0, false, false), "VanguardLog.StateInstanceIndependence");
@@ -79,15 +79,15 @@ internal static class VanguardLogChecks
         for (int owner = 0; owner < 63; owner++) first63 &= Add(capped, 0, 0, owner, false, false);
         Case(first63 && capped.Count == 63 && !Add(capped, 0, 0, 0, false, false) && capped.Count == 63,
             "VanguardLog.First63AndDuplicateKeepCap");
-        Case(capped.TryObserve(0, 0, 63, false, false, out string lastAction, out string lastGait) &&
+        Case(capped.TryObserve(28, 0, 0, 63, false, false, 2, 2, true, true, out string lastAction, out string lastGait) &&
             capped.Count == 64 && lastAction == "movement" && lastGait == "walk",
             "VanguardLog.SixtyFourthAcceptedWithLabels");
-        bool afterCap = !capped.TryObserve(int.MaxValue, int.MaxValue, int.MaxValue, true, true, out string noAction, out string noGait) &&
+        bool afterCap = !capped.TryObserve(28, int.MaxValue, int.MaxValue, int.MaxValue, true, true, 2, 2, true, true, out string noAction, out string noGait) &&
             noAction == null && noGait == null;
         Case(afterCap && !Add(capped, 0, 0, 0, false, false) && capped.Count == 64,
             "VanguardLog.CappedDistinctAndDuplicateSilent");
 
-        // Exact former key spelling under a stable culture; the real typed state owns
+        // Exact candidate category/kit spelling under a stable culture; the real typed state owns
         // acceptance/cap. This oracle does not instantiate VanguardGait or a fake logger.
         var actual = new VanguardRouteLogState();
         var legacy = new HashSet<string>(StringComparer.Ordinal);
@@ -101,13 +101,13 @@ internal static class VanguardLogChecks
             int owner = index % 2 == 0 ? int.MinValue + index : int.MaxValue - index;
             bool bank = (index & 1) != 0, alternate = (index & 2) != 0;
             string action = LegacyAction(native), gait = LegacyGait(art);
-            bool expected = legacy.Count < 64 && legacy.Add(action + ":" + owner + ":" + gait + ":" + bank + ":" + alternate);
-            bool observed = actual.TryObserve(native, art, owner, bank, alternate, out string actualAction, out string actualGait);
+            bool expected = legacy.Count < 64 && legacy.Add(VanguardRouteLogState.NativeKit(native) + ":" + action + ":" + owner + ":" + gait + ":" + bank + ":" + alternate);
+            bool observed = actual.TryObserve(28, native, art, owner, bank, alternate, 2, 2, true, true, out string actualAction, out string actualGait);
             agrees &= observed == expected && (observed ? actualAction == action && actualGait == gait : actualAction == null && actualGait == null);
             if (expected) expectedAccepted++;
         }
         Case(agrees && expectedAccepted == 64 && actual.Count == legacy.Count && actual.Count == 64,
-            "VanguardLog.LegacyFirstObservationAndCapAgreement");
+            "VanguardLog.CategoryKitFirstObservationAndCapAgreement");
 
         long controlBefore = GC.GetAllocatedBytesForCurrentThread();
         byte[] control = new byte[32];
@@ -118,11 +118,11 @@ internal static class VanguardLogChecks
         const int warmup = 10000, iterations = 100000;
         var duplicate = new VanguardRouteLogState();
         Add(duplicate, 0, 0, int.MinValue, true, false);
-        for (int i = 0; i < warmup; i++) Add(duplicate, 511, 255, int.MinValue, true, false);
+        for (int i = 0; i < warmup; i++) Add(duplicate, 127, 127, int.MinValue, true, false);
         long before = GC.GetAllocatedBytesForCurrentThread();
         int rejected = 0;
         for (int i = 0; i < iterations; i++)
-            if (!Add(duplicate, 511, 255, int.MinValue, true, false)) rejected++;
+            if (!Add(duplicate, 127, 127, int.MinValue, true, false)) rejected++;
         long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
         Case(rejected == iterations && duplicate.Count == 1, "VanguardLog.DuplicateLoopCount");
         Case(bytes == 0, "VanguardLog.DuplicateLoopAllocatesZero");
@@ -144,7 +144,7 @@ internal static class VanguardLogChecks
     }
 
     private static bool Add(VanguardRouteLogState state, int native, int art, int owner, bool bank, bool alternate) =>
-        state.TryObserve(native, art, owner, bank, alternate, out _, out _);
+        state.TryObserve(28, native, art, owner, bank, alternate, 2, 2, true, true, out _, out _);
     private static string LegacyAction(int nativeSlot) => nativeSlot < 512 ? "movement" : nativeSlot < 768 ? "melee" :
         nativeSlot < 888 ? "dig" : nativeSlot < 984 ? "climb" : nativeSlot < 1496 ? "idle" : nativeSlot < 1752 ? "throw" : "death_or_other";
     private static string LegacyGait(int artSlot) => artSlot >= 0 && artSlot < 512 ? (artSlot < 256 ? "walk" : "run") : "other";

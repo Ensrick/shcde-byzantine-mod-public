@@ -27,7 +27,8 @@ namespace ByzantineUnits
 
         private static readonly VanguardRouteLogState observations = new VanguardRouteLogState();
         private const int ObservationLimit = VanguardRouteLogState.Limit;
-        /// <summary>At most64 first action/bank/gait observations per process.
+        /// <summary>At most64 first global/kit/action/intent/assignment observations per process.
+        /// Phase and facing coalesce; after the shared cap, later contexts are silent.
         /// No disk writes, input or native mutation. This sees assignment at our
         /// hook, not the camera or a later competing hook.</summary>
         public static void Observe(ManualLogSource log, int global, int nativeSlot, int artSlot,
@@ -35,9 +36,10 @@ namespace ByzantineUnits
             bool intentRead, bool baseBankReuse, bool assigned)
         {
             if (log == null || observations.Count >= ObservationLimit) return;
-            if (!observations.TryObserve(nativeSlot, artSlot, owner, baseBankReuse, alternate,
-                out string action, out string gait)) return;
-            log.LogInfo("VANGUARD_ROUTE {\"global\":" + global + ",\"native\":" + nativeSlot +
+            if (!observations.TryObserve(global, nativeSlot, artSlot, owner, baseBankReuse, alternate,
+                delay, standardDelay, intentRead, assigned, out string action, out string gait)) return;
+            log.LogInfo("VANGUARD_ROUTE {\"global\":" + global +
+                ",\"nativeKit\":" + VanguardRouteLogState.NativeKit(nativeSlot) + ",\"native\":" + nativeSlot +
                 ",\"art\":" + artSlot + ",\"owner\":" + owner + ",\"facing\":" + facing +
                 ",\"alternate\":" + alternate.ToString().ToLowerInvariant() +
                 ",\"desiredDelay\":" + delay + ",\"crossbowDelay\":" + standardDelay +
