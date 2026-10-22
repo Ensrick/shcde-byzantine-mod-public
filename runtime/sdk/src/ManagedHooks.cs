@@ -1,3 +1,4 @@
+using ByzantineSdkDiagnostics;
 using CrusaderDE;
 using SHCDESE.EventAPI;
 using SHCDESE.ManagedHooks;
@@ -45,6 +46,7 @@ internal static class ManagedHooks
 
     internal static void Uninstall()
     {
+        MapperTrace.Emit(0, "sdk-uninstall", 87);
         GameMapperAPI.SetAvailable(false);
         GameBuildingUIAPI.SetAvailable(false);
         setUpInBuilding?.Hook?.Undo(); guiUpdate?.Hook?.Undo(); startMapper?.Hook?.Undo(); placeMapper?.Hook?.Undo();
@@ -55,24 +57,44 @@ internal static class ManagedHooks
 
     private static int StartMapperHook(int mapper)
     {
+        MapperTrace.Emit(0, "hook-enter", mapper);
         int result = startMapper!.Trampoline(mapper);
-        try { SeCompat.Raise(GameMapperAPI.OnStarted, new MapperStartedEventArgs(mapper, result)); }
-        catch (Exception ex) { LogHelper.Error(ex, "Mapper start observer failed"); }
+        MapperTrace.Emit(result, "native-result", mapper);
+        try
+        {
+            SeCompat.Raise(GameMapperAPI.OnStarted, new MapperStartedEventArgs(mapper, result));
+            MapperTrace.Emit(0, "event-raised", mapper);
+        }
+        catch (Exception ex)
+        {
+            MapperTrace.Emit(0, "event-error", mapper);
+            LogHelper.Error(ex, "Mapper start observer failed");
+        }
         return result;
     }
 
     private static void PlaceMapperHook(int mapper, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState)
     {
+        MapperTrace.Placement(0, "placement-enter", mapper, constructingOnly, mouseState);
         var args = new MapperPlacementEventArgs(EventHookPhase.Pre, mapper, x, y, size, player, inGame, constructingOnly, mouseState);
-        try { SeCompat.Raise(GameMapperAPI.OnPlacement, args); }
+        try
+        {
+            SeCompat.Raise(GameMapperAPI.OnPlacement, args);
+            MapperTrace.Placement(0, "placement-pre-raised", mapper, constructingOnly, mouseState);
+        }
         catch (Exception ex) { LogHelper.Error(ex, "Mapper placement observer failed"); }
         try
         {
-            if (!args.SkipOriginal) placeMapper!.Trampoline(mapper, x, y, size, player, inGame, constructingOnly, mouseState);
+            if (MapperTrace.PlacementGate(args.SkipOriginal ? 1 : 0, "placement-skiporiginal", mapper, constructingOnly, mouseState) == 0)
+                placeMapper!.Trampoline(mapper, x, y, size, player, inGame, constructingOnly, mouseState);
         }
         finally
         {
-            try { SeCompat.Raise(GameMapperAPI.OnPlacement, new MapperPlacementEventArgs(EventHookPhase.Post, mapper, x, y, size, player, inGame, constructingOnly, mouseState) { SkipOriginal = args.SkipOriginal }); }
+            try
+            {
+                SeCompat.Raise(GameMapperAPI.OnPlacement, new MapperPlacementEventArgs(EventHookPhase.Post, mapper, x, y, size, player, inGame, constructingOnly, mouseState) { SkipOriginal = args.SkipOriginal });
+                MapperTrace.Placement(0, "placement-post-raised", mapper, constructingOnly, mouseState);
+            }
             catch (Exception ex) { LogHelper.Error(ex, "Mapper placement completion observer failed"); }
         }
     }

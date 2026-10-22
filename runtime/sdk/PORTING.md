@@ -58,3 +58,35 @@ The installed Garrison 0.5.4 and Naval 0.2.1 binaries were rebound to this SDK w
 `tools/abi/AbiMigrate` (rule T1, plus a hard `[BepInDependency("byzantine.sdk")]` for load order),
 installed as 0.5.4.1 and 0.2.1.1. Their owners' next source builds reference `ByzantineSdk.dll` and add
 `using ByzantineSdk;`; nothing else in their source changes.
+
+## Installed behavior recovered into source (2026-10-22)
+
+SDK `ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0`, installed
+October 12, contains later changes that had remained in committed IL-graft recipes rather than this
+project's source. The original project now includes their source equivalents:
+
+| Committed authority | Recovered behavior |
+|---|---|
+| `05e84febf0`, `runtime/garrison-editor-20261011/` | Mapper entry/gate/dispatch/placement diagnostics, activated for mapper 87, limited to 64 records |
+| `fc4d082529`, `runtime/garrison-availability-20261011/` | Lifecycle/availability diagnostics with a separate 64-record limit; original availability store remains first |
+| `5f2c749829`, `runtime/garrison-lifetime-fix-20261011/` | Independent hidden persistent owner, guarded immediate initialization and callbacks, retained shell resources, serialized/deferred cleanup |
+
+The corresponding INSTALL.json and independent reviews remain historical evidence. Source recovery
+changes SdkPlugin, ManagedHooks and GameMapperAPI and includes PersistentOwner, LifetimeTrace and
+MapperTrace in the existing project. No native implementation, hook predicate, new placement API or
+readiness policy is introduced. The private availability field uses a normal C# name while retaining
+the public property and store-before-trace order. Bounded current consumer inspection found no
+dependency on its generated private name; computed reflection remains outside that proof.
+
+Actual installed assembly identity is `ByzantineSdk, Version=1.0.0.0, Culture=neutral,
+PublicKeyToken=null`, with FileVersion 1.0.0.0. Keep project Version 1.0.0; BepInPlugin 1.0.0.3 is a
+separate value. The public Version constant/readiness text remain 1.0.0, matching installed behavior.
+The next committed build must stamp its actual new source commit rather than retain the old
+InformationalVersion suffix `c4ba3534e777db7cb2f6bc5ae86addd13e309e2e`.
+
+This is **source recovery only**, with source/consumer review complete. Original-project compilation,
+actual candidate ParityGate/metadata/public ABI review, existing mapper/availability/lifecycle checks,
+current dependency/cohort qualification, guarded installation and silent installed launch remain
+pending. Preserve raw compiler/private-metadata differences and disposition each exact difference;
+the existing 43-assertion lifecycle replay uses controlled boundaries and does not establish Unity or
+native behavior. This source commit changes no installation or acceptance state.

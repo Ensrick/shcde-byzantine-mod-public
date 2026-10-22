@@ -1,4 +1,6 @@
 using BepInEx;
+using ByzantineSdkDiagnostics;
+using ByzantineSdkLifetime;
 using SHCDESE.API.LowLevel;
 using System;
 
@@ -14,7 +16,7 @@ namespace ByzantineSdk;
 /// the two native candidate hooks, then the recruitment and barracks-variant APIs.
 /// Plugins that use these APIs declare a hard [BepInDependency("byzantine.sdk")] so they load after.
 /// </summary>
-[BepInPlugin(Guid, Name, Version)]
+[BepInPlugin(Guid, Name, "1.0.0.3")]
 [BepInDependency(ScriptExtenderGuid)]
 public sealed class SdkPlugin : BaseUnityPlugin
 {
@@ -28,12 +30,25 @@ public sealed class SdkPlugin : BaseUnityPlugin
     private void Awake()
     {
         LogHelper.Source = Logger;
+        LifetimeTrace.Log = new Action<string>(LogHelper.Information);
+        LifetimeTrace.Mark("awake", this);
         Contracts.Verify();
-        ManagedHooks.Install();
-        CrusaderLibrary.Instance.LibraryLoaded += OnLibraryLoaded;
+        if (!PersistentOwner.Start(new Action(ShutdownResources), new Action<string>(LogHelper.Information))) return;
+        if (!PersistentOwner.EnterCallback()) return;
+        try
+        {
+            ManagedHooks.Install();
+            CrusaderLibrary.Instance.LibraryLoaded += OnLibraryLoaded;
+        }
+        catch (Exception)
+        {
+            PersistentOwner.StartupFailed();
+            throw;
+        }
+        finally { PersistentOwner.ExitCallback(); }
     }
 
-    private void OnLibraryLoaded(CrusaderLibraryLoadContext context)
+    private void InitializeLibrary(CrusaderLibraryLoadContext context)
     {
         SeCompat.SetModule(context.ModuleHandle);
         try { nativeHooks = new NativeHooks(context.ModuleHandle); }
@@ -45,10 +60,29 @@ public sealed class SdkPlugin : BaseUnityPlugin
             $"mapper={(GameMapperAPI.IsAvailable ? "ready" : "UNAVAILABLE")}, building UI={(GameBuildingUIAPI.IsAvailable ? "ready" : "UNAVAILABLE")}.");
     }
 
-    private void OnDestroy()
+    private void ShutdownResources()
     {
+        LifetimeTrace.Mark("owner-cleanup", this);
         CrusaderLibrary.Instance.LibraryLoaded -= OnLibraryLoaded;
         ManagedHooks.Uninstall();
         nativeHooks?.Dispose();
+    }
+
+    private void OnLibraryLoaded(CrusaderLibraryLoadContext context)
+    {
+        if (!PersistentOwner.EnterCallback()) return;
+        try { InitializeLibrary(context); }
+        catch (Exception)
+        {
+            PersistentOwner.StartupFailed();
+            throw;
+        }
+        finally { PersistentOwner.ExitCallback(); }
+    }
+
+    private void OnDestroy()
+    {
+        LifetimeTrace.Mark("destroy", this);
+        PersistentOwner.ShellDestroyed(new Action(ShutdownResources));
     }
 }

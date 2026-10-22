@@ -1,5 +1,17 @@
 # ByzantineSdk changelog
 
+## Source recovery (2026-10-22; not built or installed)
+
+- Recover the durable owner and bounded mapper/availability diagnostics already installed in SDK
+  `ed3b4af6`, using their committed October 11 sources and receipts. The original SDK project now
+  includes all six implementation files; it no longer omits those later grafts.
+- Preserve initialization, callback guards, shell retention, cleanup, mapper forwarding and the two
+  existing 64-record diagnostic budgets. Use an ordinary private availability field with the same
+  public property and store-before-trace behavior. No placement getters or new gameplay behavior.
+- Keep assembly identity `ByzantineSdk, Version=1.0.0.0` and project Version 1.0.0. The installed plugin
+  attribute 1.0.0.3/public Version constant 1.0.0 distinction is retained. Source/consumer review passed;
+  candidate compilation, actual IL/ABI/lifecycle checks and installed launch remain pending. See PORTING.md.
+
 ## 1.0.0 (2026-10-08)
 
 - New plugin. Hosts GameRecruitmentAPI, GameBarracksVariantAPI, GameMapperAPI, GameSimulationAPI,
