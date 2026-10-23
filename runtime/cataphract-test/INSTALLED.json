@@ -1,0 +1,31 @@
+{
+  "status": "INSTALLED_NATIVE_VERIFICATION_IN_PROGRESS",
+  "version": "0.1.0",
+  "runtime_source_commit": "e09e59fd2ce05ba29aff375e4c1428f21fc66f5b",
+  "dll_sha256": "fa8e2cc339cc36033e48987c80dde70f1d01d7faac836033c06a75e5c107249b",
+  "install_receipt": "_work/cataphract-first-test-20261022/install1/receipts/20261022-223427.json",
+  "installed_at": "2026-10-22T22:35:10.171926-05:00",
+  "files_added": 234,
+  "other_plugin_and_config_files_preserved": 5017,
+  "native_abi": "PASS: 33 assemblies link against SE 2.14.3.0; 14 warnings.",
+  "se_version": "2.14.3.0",
+  "se_sha256": "5CB1C33BE5463086505A17F5C48AAA357D733CFFF7240E101C821F0E3C668498",
+  "g0": {
+    "run": "_work/cataphract-first-test-20261022/native/run-20261022-223703",
+    "raw_result": "FAIL; existing Animals refusal and Border Rider exception blocks retained, not suppressed",
+    "cataphract_load_gate": "PASS exact installed DLL, constructor/dependency contract accepted; waiting for map sprite/shader/identity",
+    "menu_reached_seconds": 18.4,
+    "unity_updates": 81,
+    "subsequent_present_hook_callbacks": 60,
+    "game_exit": 0,
+    "default_desktop_window_hits": 0,
+    "physical_peak_gib": 3.89,
+    "committed_peak_gib": 8.26,
+    "restore_steps": 6,
+    "protected_hashes_after": 5251,
+    "existing_plugins_load_order": "26 common unchanged; one new Cataphract plugin",
+    "pixel_or_gameplay_acceptance": false
+  },
+  "remaining": "S1 native placement/draw checks; author visible/feel acceptance. Full cosmetic pools separate.",
+  "rollback": "py -3 tools/abi/rollback_abi_migration.py --receipt _work/cataphract-first-test-20261022/install1/receipts/20261022-223427.json"
+}
