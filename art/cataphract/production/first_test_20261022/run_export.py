@@ -38,6 +38,11 @@ for item in plan():
         receipt=json.loads(complete.read_text());assert not receipt['partial'] and receipt['source']==item and receipt['frames']==item['phases']*8
         print('REUSE VERIFIED COMPLETE',item['action'],flush=True);continue
     command=['C:/Program Files/Blender Foundation/Blender 4.4/blender.exe','--background','--factory-startup','-t','2','--python-exit-code','1','--python',str(H/'render.py'),'--','--action',item['action'],'--out',str(raw)]
+    if 'death' in item['action']:
+        measured=W/'bounds'/item['action']
+        if not (measured/'bounds.json').exists():
+            scout=command.copy();scout[scout.index('--out')+1]=str(measured);scout+=['--bounds-only'];execute(scout,group+'_bounds',1200)
+        command+=['--canvas',str(measured/'bounds.json')]
     if args.limit:command+=['--limit',str(args.limit)]
     if not (args.resume and (raw/'frames.json').exists()):execute(command,group,2400)
     if not args.pilot:execute(['py','-3','-X','utf8',str(H/'finish_pack.py'),'--raw',str(raw),'--out',str(W/'art'/item['action'])],group+'_finish',1800)

@@ -10,7 +10,7 @@ import source_fit as sf
 from plan import plan
 import render_sprites as rs
 from materials import team_depth_copy,mask_copy
-p=argparse.ArgumentParser();p.add_argument('--action',required=True);p.add_argument('--out',required=True);p.add_argument('--limit',type=int);p.add_argument('--black',action='store_true')
+p=argparse.ArgumentParser();p.add_argument('--action',required=True);p.add_argument('--out',required=True);p.add_argument('--limit',type=int);p.add_argument('--black',action='store_true');p.add_argument('--bounds-only',action='store_true');p.add_argument('--canvas')
 args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);item=next(x for x in plan() if x['action']==args.action);O=Path(args.out).resolve();O.mkdir(parents=True,exist_ok=True)
 assert not list(O.glob('*.png')) and not (O/'frames.json').exists(),'Do not overwrite partial/completed export'
 refs=sf.references();update,protected,finger,changed=sf.prepare(item,refs,item['lance']);n=sf.n;s=bpy.context.scene
@@ -21,6 +21,9 @@ cfg=n.read(R/'art/cataphract/review/sprite_pilot_r96/sprite_config.json')
 if 'death' in item['action']:
     # Keep pixels/metre and the approved independent weapon drop unchanged.
     cfg['canvas'].update(width=512,height=512,pivot_px=[256,208])
+if args.canvas:
+    measured=json.loads(Path(args.canvas).read_text(encoding='utf8'));assert measured['source']==item and measured['complete']
+    cfg['canvas'].update(measured['canvas'])
 rs.setup_render(cfg,64);lights=rs.setup_lights(cfg,cfg['lighting']['preset']);cam=rs.Camera(cfg)
 prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices();gpu=[d for d in prefs.devices if d.type=='OPTIX'];assert gpu
 for d in prefs.devices:d.use=d==gpu[0]
@@ -49,8 +52,8 @@ def snapshot(frame):
         assert expected.shape==actual.shape and np.array_equal(tri,ct) and error<4e-6,(source.name,error);maximum=max(maximum,error)
         clones.append(ob);matrices[ob.name]=ev.matrix_world.copy()
     active=frame;bpy.context.view_layer.update()
-rows=[];start=time.monotonic();frames=item['frames'][:args.limit] if args.limit else item['frames']
-for passname in ['beauty','mask']:
+rows=[];bounds=[];start=time.monotonic();frames=item['frames'][:args.limit] if args.limit else item['frames']
+for passname in (['beauty'] if args.bounds_only else ['beauty','mask']):
     current=passname;active=None;rs.set_view(s,'Standard' if current=='beauty' else 'Raw','None')
     for phase,frame in enumerate(frames):
         snapshot(frame)
@@ -65,18 +68,28 @@ for passname in ['beauty','mask']:
                     if 'Cataphract_Lance' in ob.name or 'Blood' in ob.name:continue
                     z=np.maximum(q[:,2]-cfg['ground_z'],0);shear=cfg['shadow']['shear'];v=np.column_stack([q[:,0]+shear[0]*z,q[:,1]+shear[1]*z,np.full(len(q),cfg['ground_z'])]);shadows.append(cam.to_px(v));triangles.append(tri+offset);offset+=len(q)
                 q=np.vstack(points+shadows);box=[float(q[:,0].min()),float(q[:,1].min()),float(q[:,0].max()),float(q[:,1].max())];margin=cfg['canvas']['margin_px']
+                bounds.append(box)
+                if args.bounds_only:continue
                 assert min(box[0],box[1])>margin and box[2]<cam.W-margin and box[3]<cam.H-margin,(item['action'],frame,facing,'canvas',box)
                 tri=np.vstack(triangles);top='topology_'+hashlib.sha256(tri.tobytes()).hexdigest()[:16]+'.npy'
                 if not (O/top).exists():np.save(O/top,tri)
                 np.savez_compressed(O/(key+'.shadow.npz'),pts32=np.rint(np.vstack(shadows)*32).astype(np.int32),topology=np.array(top))
                 rows.append({'key':key,'phase':phase,'facing':facing,'native_sample_frame':frame,'image':key+'.png','raw_mask':key+'_raw_m.png','shadow':key+'.shadow.npz','bounds_px':box,'slot':phase*8+facing,'x_slot':None})
-            rs.render_to(dest)
+            if not args.bounds_only:rs.render_to(dest)
         if phase%8==0:
             (O/'progress.json').write_text(json.dumps({'action':item['action'],'pass':current,'phases_done':phase+1,'total_phases':len(frames),'seconds':time.monotonic()-start})+'\n',encoding='utf8');print('## CAT first-test',item['action'],current,phase+1,'/',len(frames),flush=True)
     print('## Pass seconds',current,time.monotonic()-start,flush=True)
 assert sf.n.c.digest(sf.coord(bpy.data.objects['Cataphract_Varangian_Gloved_Hands_R2']).tolist())==finger
 assert all(n.action_hash(bpy.data.actions[name])==v for name,v in protected.items()),'Original source motion changed'
 assert n.sha(R/item['scene'])==item['sha256']
+if args.bounds_only:
+    q=np.array(bounds);extents=[float(q[:,0].min()),float(q[:,1].min()),float(q[:,2].max()),float(q[:,3].max())]
+    pad=cfg['canvas']['margin_px']+8;left=math.floor(extents[0]-pad);top=math.floor(extents[1]-pad)
+    width=int(math.ceil((extents[2]+pad-left)/64)*64);height=int(math.ceil((extents[3]+pad-top)/64)*64)
+    # The camera configuration pivot is bottom-left; measured extents are top-left.
+    oldx,oldy=cfg['canvas']['pivot_px'];canvas={'width':width,'height':height,'pivot_px':[oldx-left,height-(cam.H-oldy-top)]}
+    (O/'bounds.json').write_text(json.dumps({'source':item,'complete':not bool(args.limit),'extents':extents,'canvas':canvas,'snapshot_maximum_error_m':maximum},indent=2)+'\n',encoding='utf8')
+    print('## CAT bounds',item['action'],extents,canvas,flush=True);raise SystemExit(0)
 manifest={'source':item,'camera':cam.info(),'shadow':cfg['shadow'],'mask':cfg['mask'],'lighting':lights,'frames':rows,
           'source_scene_unchanged':True,'original_actions_unchanged':True,'original_fist_coordinates_unchanged':True,
           'snapshot_maximum_error_m':maximum,'appearance':'regular steel/full-scale/Black horse/small-round-white-flower','black_owner_material':args.black,'partial':bool(args.limit),'seconds':time.monotonic()-start}

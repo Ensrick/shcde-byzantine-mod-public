@@ -34,11 +34,15 @@ for f in man['frames']:
     rows.append({'slot':f['phase']*8+f['facing'],'page':index,'x':x,'top_y':y,'w':w,'h':h,'px':pivotx,'py':pivoty,'ppu':64,'image':f['image'],'mask':f['mask'],'crop':box})
     x+=w+2;rowh=max(rowh,h)
 flush()
+decoded={}
 for row in rows:
     for label,suffix in [('image',''),('mask','_m')]:
-        with Image.open(out/f'page{row["page"]}{suffix}.png') as p:
-            actual=p.crop((row['x'],row['top_y'],row['x']+row['w'],row['top_y']+row['h']))
-            with Image.open(finished/row[label]) as source:assert np.array_equal(np.array(actual),np.array(source.crop(row['crop'])))
+        key=(row['page'],suffix)
+        if key not in decoded:
+            with Image.open(out/f'page{row["page"]}{suffix}.png') as p:decoded[key]=p.copy()
+        actual=decoded[key].crop((row['x'],row['top_y'],row['x']+row['w'],row['top_y']+row['h']))
+        with Image.open(finished/row[label]) as source:assert np.array_equal(np.array(actual),np.array(source.crop(row['crop'])))
+for p in decoded.values():p.close()
 header='slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu'
 table=[header]+['\t'.join(map(str,[r['slot'],0,r['page'],r['x'],pages[r['page']]['height']-r['top_y']-r['h'],r['w'],r['h'],format(r['px'],'.9g'),format(r['py'],'.9g'),64])) for r in rows]
 (out/'frames.tsv').write_text('\n'.join(table)+'\n',encoding='utf8')
