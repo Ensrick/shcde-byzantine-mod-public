@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,ctypes,json,os,subprocess,sys,time
 H=Path(__file__).resolve().parent;R=H.parents[3];sys.path.insert(0,str(H))
 from plan import plan
-p=argparse.ArgumentParser();p.add_argument('--only');p.add_argument('--limit',type=int);p.add_argument('--pilot',action='store_true');p.add_argument('--attempt',type=int,default=1);p.add_argument('--resume',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--only');p.add_argument('--limit',type=int);p.add_argument('--pilot',action='store_true');p.add_argument('--attempt',type=int,default=1);p.add_argument('--resume',action='store_true');p.add_argument('--cpu-mask',type=int,default=49152);args=p.parse_args()
 W=R/'_work/cataphract-first-test-20261022';W.mkdir(parents=True,exist_ok=True)
 class MEMORY(ctypes.Structure):_fields_=[('length',ctypes.c_ulong),('load',ctypes.c_ulong)]+[(n,ctypes.c_ulonglong) for n in ['totalPhysical','availablePhysical','totalPage','availablePage','totalVirtual','availableVirtual','extended']]
 def available():
@@ -15,11 +15,11 @@ def execute(command,tag,timeout=1800):
     start=time.monotonic()
     with log.open('wb') as out,err.open('wb') as error:
         child=subprocess.Popen(command,cwd=R,stdout=out,stderr=error,env=env,creationflags=subprocess.CREATE_NO_WINDOW)
-        record={'pid':child.pid,'command':command,'started':time.time(),'tag':tag};(W/'job.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
+        record={'pid':child.pid,'command':command,'started':time.time(),'tag':tag};job=W/(tag+'.job.json');job.write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
         # Restrict the actual owned process, never another Blender session.
         handle=ctypes.windll.kernel32.OpenProcess(0x0200|0x0400,False,child.pid)
         if handle:
-            ctypes.windll.kernel32.SetProcessAffinityMask(handle,ctypes.c_size_t(49152 if os.cpu_count()>=16 else 3));ctypes.windll.kernel32.CloseHandle(handle)
+            ctypes.windll.kernel32.SetProcessAffinityMask(handle,ctypes.c_size_t(args.cpu_mask if os.cpu_count()>=16 else 3));ctypes.windll.kernel32.CloseHandle(handle)
         try:
             while child.poll() is None:
                 physical,commit=available()
@@ -27,7 +27,7 @@ def execute(command,tag,timeout=1800):
                 time.sleep(1)
         finally:
             if child.poll() is None:child.terminate()
-            code=child.wait(timeout=30);record.update(finished=time.time(),exit_code=code);(W/'job.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
+            code=child.wait(timeout=30);record.update(finished=time.time(),exit_code=code);job.write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
     if code:raise RuntimeError(f'{tag} failed {code}; see {log} and {err}')
     print('CLOSED',tag,round(time.monotonic()-start,2),flush=True)
 for item in plan():
