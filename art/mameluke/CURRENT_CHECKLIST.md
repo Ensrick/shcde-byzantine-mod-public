@@ -137,6 +137,12 @@ and scope: `design_r116/AUTHOR_DIRECTION_2026-10-15.json`.
 6. **Deployment and author QA — OPEN.** Committed inputs, rollback/install receipt
    and actual author review in game. No Mameluke sprite/runtime installation yet.
 
+Human Arabic voices received2026-10-23: all20 cues are now preserved and prepared
+under audio/received_20261023, including the formerly missing M3 from the older
+AI set. Canonical WAVs and a20-clip DAT pass source/frame/level/full-PCM readback
+checks; PREPARATION.json is the evidence. Identity-specific runtime routing and
+installation remain OPEN. No stock troop speech or installed files changed.
+
 ## Existing source clips — preserve this work
 
 These native source approvals are not certification of the updated outfit on every

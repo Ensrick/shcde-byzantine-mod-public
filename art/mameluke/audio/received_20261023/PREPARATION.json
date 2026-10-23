@@ -1,0 +1,747 @@
+{
+  "schema": "mameluk-human-voices/1",
+  "date": "2026-10-23",
+  "tools": {
+    "ffmpeg": "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "ffmpegSHA256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "sevenZip": "C:\\Program Files\\7-Zip\\7z.exe",
+    "sevenZipSHA256": "4a41aa37786c7eae7451e81c2c97458d5d1ae5a3a8154637a0d5f77adc05e619"
+  },
+  "nativeSlotInventory": "C:\\Users\\danjo\\source\\repos\\ranger-sprite-prototype\\output\\voice-carrier-audit\\native_inventory.json",
+  "nativeSlotInventorySHA256": "df5e8994cd1a6cfbd8bf4dc4785ffebeea2f8e5cbedd4673e603018bc62fa528",
+  "archive": "C:\\Users\\danjo\\Downloads\\MamelukRider.rar",
+  "archiveSHA256": "bb477766cdfe7d66a7a4150565f82f73ce6f968a55f6a636ea9e7b27aad85a56",
+  "fullSessionArchive": {
+    "path": "C:\\Users\\danjo\\Downloads\\Mamluk.rar",
+    "sha256": "8d914584cf9d6d4eebef613af0ecfe8fa3b3c303ea43b73fb52bc1a5076fc69f",
+    "extracted": false
+  },
+  "script": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\va_pack_20261022\\script.json",
+  "scriptSHA256": "47b0c158ea225fc3d5996301212e136e04194b9aaaba17e1cb6cd51e9b639c0c",
+  "archiveWAVs": 21,
+  "uniqueCues": 20,
+  "nativeSlots": 19,
+  "customRecruitment": 1,
+  "duplicateS6": "Byte-identical canonical/misspelled source name; packed once",
+  "format": "Mono44100Hz PCM16; original frame counts retained",
+  "uniformGainDB": 5.71,
+  "targetFamilyMedianLUFS": -14,
+  "beforeMedianLUFS": -18.799999999999997,
+  "afterMedianLUFS": -14.385,
+  "worstTruePeakDBTP": -1.49,
+  "clippedSamples": 0,
+  "edits": "Uniform family gain plus oversampled peak limiting only. No trims, denoising, tempo, pitch or per-clip normalization.",
+  "bank": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\pack\\MamelukRiderVoices.dat",
+  "bankSHA256": "3a592ee2bc66ffe19a6da269ebaa3d2a8ac9aa3a43c5525e717fbc78f08bb286",
+  "bankMagic": "MMLKVOX1",
+  "bankKeyDerivation": "ByzantineMod/MamelukRiderVoices/v1",
+  "bankLayout": "Existing Byzantine voice container v1; new exact-unit constants need runtime registration",
+  "decodedPCMReadbacks": 20,
+  "entries": [
+    {
+      "id": "S1",
+      "event": "Selection",
+      "native_file": "Ahorse_S1.wav",
+      "english": "Ready, my lord!",
+      "arabic": "جاهز يا مولاي!",
+      "direction": "Alert and respectful. A crisp readiness reply.",
+      "name": "MamelukRider_S1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_S1.wav",
+      "sourceSHA256": "c2f0c959a1a79ccb3877d97039c52e3b6758305ec4111e6222dc7bcbe7cd15cd",
+      "sourcePCM_SHA256": "f45d91501e38fb54fc0486922d84b75888f0187d1acb5063b55393798912e63d",
+      "frames": 90990,
+      "seconds": 2.063265306122449,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.6806038961145555,
+        "rmsDBFS": -20.051868364167863,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -19.38,
+        "truePeakDBTP": -4.67
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_S1.wav",
+      "masterSHA256": "02d88b1ba0cb4c8836b6b7547f8409b749a204abaf53e5a622f8b89a2d1d0b3d",
+      "masterPCM_SHA256": "da571ed82f08150b79209e017aaf45015b263878c58506ac3de7ecb6d0ee64cc",
+      "masterSamples": {
+        "samplePeakDBFS": -1.494594352856281,
+        "rmsDBFS": -14.833635566699254,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -14.44,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "S2",
+      "event": "Selection",
+      "native_file": "Ahorse_S2.wav",
+      "english": "Your orders?",
+      "arabic": "أوامرك؟",
+      "direction": "Attentive. A direct question to the commander.",
+      "name": "MamelukRider_S2.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_S2.wav",
+      "sourceSHA256": "4320c175c19fa2302781af60ab305b46bf6ed74ef7df8a7b26ff4330ab6a13cc",
+      "sourcePCM_SHA256": "1b17ec6e25b6e9d8f2e94d31fab8f348043cd74716d2aa56690c6ea8c544b728",
+      "frames": 46663,
+      "seconds": 1.0581179138321994,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.501703011153014,
+        "rmsDBFS": -18.719343321262503,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -17.86,
+        "truePeakDBTP": -3.45
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_S2.wav",
+      "masterSHA256": "55397be303c09f555298519735dfa988872abc2e323e1453dc61281eb44da09a",
+      "masterPCM_SHA256": "530276b94cdbe26fccfb6d3e103c2150f8b2cbee9d18899e26b72e297276a46e",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4999483342019322,
+        "rmsDBFS": -13.894688346513032,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -12.81,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "S3",
+      "event": "Selection",
+      "native_file": "Ahorse_S3.wav",
+      "english": "Awaiting your command!",
+      "arabic": "بانتظار أمرك!",
+      "direction": "Steady and assured. Ready to act immediately.",
+      "name": "MamelukRider_S3.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_S3.wav",
+      "sourceSHA256": "24e6a2c7a4c44d58cf7477b77047822cde8e214e09d0e5e2b7113292f5efddb8",
+      "sourcePCM_SHA256": "f72fe05b517e32e9777680723da1572cdaa731f2276df0a0863c3b4e7042ce19",
+      "frames": 74671,
+      "seconds": 1.693219954648526,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.767544365811971,
+        "rmsDBFS": -18.81554591166334,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -17.8,
+        "truePeakDBTP": -3.77
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_S3.wav",
+      "masterSHA256": "7a45da6cc96ec3c0eaa56dabe15d8c2bc1646272c3af3cd6b47a4d5f36d6acd2",
+      "masterPCM_SHA256": "5bbc5571b2c845abff703a578edce159b685638d2282c234bb12d1e06543f9c7",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4886143941773489,
+        "rmsDBFS": -14.580724740129714,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -14.01,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "S4",
+      "event": "Selection",
+      "native_file": "Ahorse_S4.wav",
+      "english": "At your command!",
+      "arabic": "تحت أمرك!",
+      "direction": "Loyal and confident. Clean, decisive ending.",
+      "name": "MamelukRider_S4.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_S4.wav",
+      "sourceSHA256": "21becbd884665e5c7ddf377e5427e32fa7a072e5ec8dfa5ff40e91907621fd16",
+      "sourcePCM_SHA256": "2ff7c4ca0d74d73b6fb4bb699a2fc783f28637977af07c331629d91c043724c8",
+      "frames": 47564,
+      "seconds": 1.078548752834467,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.1081177927491357,
+        "rmsDBFS": -20.799884641107145,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -18.95,
+        "truePeakDBTP": -3.06
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_S4.wav",
+      "masterSHA256": "09d74fbb272b6258ff5b4569ac463ca0e2bc7f443685e84a14c0346350dee034",
+      "masterPCM_SHA256": "922d866e704b59a4205196f070a32a6765c1d1850f3ea77b3c68fff111cd6524",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4917612276434278,
+        "rmsDBFS": -16.75169154653666,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -15.51,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "S5",
+      "event": "Selection",
+      "native_file": "Ahorse_S5.wav",
+      "english": "Just give the signal!",
+      "arabic": "أشر فحسب!",
+      "direction": "Eager but controlled. A hint of martial pride.",
+      "name": "MamelukRider_S5.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_S5.wav",
+      "sourceSHA256": "8415aab69b576c54abf2ae516364a2d2a68de3e2fa4251a3f30e3e047f4b8ab6",
+      "sourcePCM_SHA256": "a7342fd1fbb9b88470eb87917aab89f45f7aab9819f2afd938b3a93400b78e83",
+      "frames": 61590,
+      "seconds": 1.3965986394557823,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.1846560147996543,
+        "rmsDBFS": -20.91667116430998,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -20.5,
+        "truePeakDBTP": -3.19
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_S5.wav",
+      "masterSHA256": "34f8cd1ba295526db3ca90929bdbbcf31717e6a304cb80336ecdcca3f389aba5",
+      "masterPCM_SHA256": "bf94da27ee845a5efcf23b56f508cf264135db00154858a2f04b7a99d26dbf45",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4879851642699404,
+        "rmsDBFS": -16.241616529679877,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -15.28,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "S6",
+      "event": "Selection",
+      "native_file": "Ahorse_S6.wav",
+      "english": "Where do you need me?",
+      "arabic": "أين تحتاجني؟",
+      "direction": "Practical and attentive. Keep the question brief.",
+      "name": "MamelukRider_S6.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_S6.wav",
+      "sourceSHA256": "34676d7a8fd2e64cbec774fcf89bf59a3e9c2b03b9d8082c1be78293568ed2e6",
+      "sourcePCM_SHA256": "7fd8c55533ab212e35f6b7ceed51093db92690f96fb3bf5bad075a4406011cc3",
+      "frames": 62501,
+      "seconds": 1.4172562358276644,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.095132452327147,
+        "rmsDBFS": -21.231147951195048,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -22.44,
+        "truePeakDBTP": -4.08
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_S6.wav",
+      "masterSHA256": "607e9d4c09e63ef48d9f821224254340f4338649a03fc386353c40a139714a29",
+      "masterPCM_SHA256": "a45581f18e2683d3a044aa15b6b70e2addb9c6d9841a250805f40803d9ca2dd6",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4952240617511858,
+        "rmsDBFS": -16.493260432383313,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -17.4,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "M1",
+      "event": "Normal movement",
+      "native_file": "Ahorse_M1.wav",
+      "english": "At once!",
+      "arabic": "في الحال!",
+      "direction": "Immediate compliance. Quick and energetic.",
+      "name": "MamelukRider_M1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_M1.wav",
+      "sourceSHA256": "f8e054cd953c32c412f4a44bfd2697e12c50c9abe1c21cd453ac5aacb025627f",
+      "sourcePCM_SHA256": "bee6d7b3ebe42fc7e921f7ac378bc92f1fbaf390a0e6c82d667919e574323258",
+      "frames": 51522,
+      "seconds": 1.1682993197278913,
+      "sourceSamples": {
+        "samplePeakDBFS": -2.614047507935782,
+        "rmsDBFS": -19.61959842085819,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -18.65,
+        "truePeakDBTP": -2.6
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_M1.wav",
+      "masterSHA256": "6e3925a6d8b0bf55c1fe9176564438445dbb69393e0c8db3b6465e740371627f",
+      "masterPCM_SHA256": "d66501d25a2641ad84647eed275c1a62ad2d8130d5084035c1a4860f0539162e",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4996333027513755,
+        "rmsDBFS": -15.52408640143736,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -14.33,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "M2",
+      "event": "Normal movement",
+      "native_file": "Ahorse_M2.wav",
+      "english": "As you command!",
+      "arabic": "كما تأمر!",
+      "direction": "Assured and dutiful. No hesitation.",
+      "name": "MamelukRider_M2.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_M2.wav",
+      "sourceSHA256": "c2f54cbc60311cefbe151d5c9cd22bd12e0f4b276e8901f6ced1cca0ca6ed299",
+      "sourcePCM_SHA256": "eea611d18e8d462b7f2b733455f4cb2bfd4b62bd0a89d681c9ce82076c2ddb18",
+      "frames": 45822,
+      "seconds": 1.039047619047619,
+      "sourceSamples": {
+        "samplePeakDBFS": -1.8267267898336634,
+        "rmsDBFS": -22.49772452995081,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -22.66,
+        "truePeakDBTP": -1.77
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_M2.wav",
+      "masterSHA256": "c7e8ea793ac0cc34ece7e7df6d7c21199640cf0e015fabf9308a3ca708484363",
+      "masterPCM_SHA256": "2c64e75317db11d00e7cca6531975b3626909dc969f0df780c5ed291d6e12b76",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4879851642699404,
+        "rmsDBFS": -18.251629296447003,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -18.69,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "M3",
+      "event": "Normal movement",
+      "native_file": "Ahorse_M3.wav",
+      "english": "We ride!",
+      "arabic": "ننطلق!",
+      "direction": "Brisk and forward-moving. He is setting off.",
+      "name": "MamelukRider_M3.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_M3.wav",
+      "sourceSHA256": "6f59e350f8143964307d959c5a424dfc83c18637a40627eb34519262f4878cf3",
+      "sourcePCM_SHA256": "1ce591719bd8b9435c4df74dc31fe85ba624b5906630ec0dbad93cbdc0ec9804",
+      "frames": 40953,
+      "seconds": 0.9286394557823129,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.1785386523578225,
+        "rmsDBFS": -20.58395285987089,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -21.68,
+        "truePeakDBTP": -3.13
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_M3.wav",
+      "masterSHA256": "91dda8d2f615779d96a35e1524a2bb08e771c31e12966b91ca48c0058243aa97",
+      "masterPCM_SHA256": "9ed774c9e0d054156611703267f6b9b675a5693169e8eb2b03e181743d84ff89",
+      "masterSamples": {
+        "samplePeakDBFS": -1.5015236628672337,
+        "rmsDBFS": -16.380712531682917,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -17.38,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "M4",
+      "event": "Invalid destination",
+      "native_file": "Ahorse_M4.wav",
+      "english": "Impossible!",
+      "arabic": "مستحيل!",
+      "direction": "Firm refusal: he cannot reach that location.",
+      "name": "MamelukRider_M4.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_M4.wav",
+      "sourceSHA256": "7eb30efd6773b14ced2586feb3a39cdcac8365c8f8bc8ad5edc834a5e376296f",
+      "sourcePCM_SHA256": "bfc642eed5365b60688bda398a691951317f116c2084fb660deb9f702b8de228",
+      "frames": 61660,
+      "seconds": 1.398185941043084,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.574032766920116,
+        "rmsDBFS": -21.348804107677942,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -19.51,
+        "truePeakDBTP": -4.57
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_M4.wav",
+      "masterSHA256": "34fec5bbda397cff146bf64d1ff8a657eab4c3bf9e7181d3f75b9a5aa87df732",
+      "masterPCM_SHA256": "4e8e32f3aa44fd9aa07d9f9bf1c2ca32218c3aedf4a8a1ac5c7ab0b0bebdd1a1",
+      "masterSamples": {
+        "samplePeakDBFS": -1.500578431383062,
+        "rmsDBFS": -16.192565887353194,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -14.5,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "M5",
+      "event": "Long journey",
+      "native_file": "Ahorse_M5.wav",
+      "english": "To the ends of the earth!",
+      "arabic": "إلى أقصى الأرض!",
+      "direction": "Undaunted and proud. Distance does not trouble him.",
+      "name": "MamelukRider_M5.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_M5.wav",
+      "sourceSHA256": "41bdb15c036027a87049db8931f15914d5433e580b0ec9acc27deed3e824fd24",
+      "sourcePCM_SHA256": "4dbc04897b3f4e95ea722ff4644d238103e0754bd72f5cf913f3ca2a942497d4",
+      "frames": 81523,
+      "seconds": 1.84859410430839,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.201501010562123,
+        "rmsDBFS": -19.210363737916275,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -18.12,
+        "truePeakDBTP": -3.13
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_M5.wav",
+      "masterSHA256": "374dbf9ae18afbd6737d09aef18b7abcb0a3a87213ce063d909380ca7b9aa9fe",
+      "masterPCM_SHA256": "8431867a5181f1811dc33a7dee87549ebaa8a4cca6cd550b98b2a6a0fc57408b",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4908170578900042,
+        "rmsDBFS": -14.594608040074766,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -13.52,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "ATKA1",
+      "event": "Attack order alternative",
+      "native_file": "Ahorse_ATKA1.wav",
+      "english": "Strike!",
+      "arabic": "اضربوا!",
+      "direction": "Explosive, forceful attack call. Short and sharp.",
+      "name": "MamelukRider_ATKA1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_ATKA1.wav",
+      "sourceSHA256": "04acf2a0584071191557938bc212a2920ce2a9a42894ca59d4187622e5ae6cd6",
+      "sourcePCM_SHA256": "44e8fa413a12c0e27c4ac7227a3f58715d8dc30b2ae01f4b308e6b8e6e7adb9a",
+      "frames": 50836,
+      "seconds": 1.1527437641723357,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.101080818989841,
+        "rmsDBFS": -17.801480723842634,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -17.85,
+        "truePeakDBTP": -4.1
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_ATKA1.wav",
+      "masterSHA256": "b56a612640fa7468b809b682113838e3fa969ffa5ba56aa9f04e2369920a53f4",
+      "masterPCM_SHA256": "e439fa57a7cb676137b47597d7b769fb907f65faea3f6554e93693c469d90cb7",
+      "masterSamples": {
+        "samplePeakDBFS": -1.5012085742764072,
+        "rmsDBFS": -13.41432748547762,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -13.31,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "ATKH1",
+      "event": "Attack order alternative",
+      "native_file": "Ahorse_ATKH1.wav",
+      "english": "We fight!",
+      "arabic": "نقاتل!",
+      "direction": "Resolute and fierce. A compact battle call.",
+      "name": "MamelukRider_ATKH1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_ATKH1.wav",
+      "sourceSHA256": "4744f72cea980df16ece64c9cf6f2e3f87d867346690ee0c0ce8e40e7434b00c",
+      "sourcePCM_SHA256": "7b188897c31bcdd2d9bd049e2522f076ff95df39ce65098130484fa68512d98c",
+      "frames": 51044,
+      "seconds": 1.1574603174603175,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.4771430842884996,
+        "rmsDBFS": -20.37932561633655,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -19.21,
+        "truePeakDBTP": -3.47
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_ATKH1.wav",
+      "masterSHA256": "50b60fffea0d62060ff802cbb0ca2dda2294e0cc07d30a80ea48a2675bf7ff3b",
+      "masterPCM_SHA256": "a93cdac8037211ab016defaa2141a2481bd2f14259cdcf50bc6d2758516ea8af",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4971134623977393,
+        "rmsDBFS": -16.244497169701614,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -15.18,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "ATKM1",
+      "event": "Attack order alternative",
+      "native_file": "Ahorse_ATKM1.wav",
+      "english": "Crush the wretches!",
+      "arabic": "اسحقوا الأوغاد!",
+      "direction": "Aggressive and commanding. Strong attack energy.",
+      "name": "MamelukRider_ATKM1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_ATKM1.wav",
+      "sourceSHA256": "1386ac466e19f834626438426f324b2fe678af4bd236d6b6ff6bc1af3c64936c",
+      "sourcePCM_SHA256": "6384cb2b56263844b7a2c87cd7a39b8b74c7379e46993572b7c2309e3f3c9921",
+      "frames": 89291,
+      "seconds": 2.0247392290249433,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.163645606310186,
+        "rmsDBFS": -18.09732745499915,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -17.69,
+        "truePeakDBTP": -3.15
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_ATKM1.wav",
+      "masterSHA256": "e3ba109bc90e7c0c1e499cf3041c2a729f33fcd2165d10757eb1b35cc1796258",
+      "masterPCM_SHA256": "f59b2724db72584d0fb87a4aa4f732cd4cff67c3cf4defdcd1d0d5169aafe832",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4857832184920472,
+        "rmsDBFS": -13.318652314350674,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -12.9,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "ATKM2",
+      "event": "Attack order alternative",
+      "native_file": "Ahorse_ATKM2.wav",
+      "english": "No mercy!",
+      "arabic": "لا رحمة!",
+      "direction": "Hard and determined. Do not stretch the final word.",
+      "name": "MamelukRider_ATKM2.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_ATKM2.wav",
+      "sourceSHA256": "ca81e03f5935afd9db2955326a34e810b9a44f5ea1da0b02fd7324735d1c42bc",
+      "sourcePCM_SHA256": "acfbb4d5969c3c6b2938a7b8ea12cb623b7873ca9ac9bd6fcc206cb87109bdd8",
+      "frames": 69735,
+      "seconds": 1.5812925170068026,
+      "sourceSamples": {
+        "samplePeakDBFS": -2.8732385211503497,
+        "rmsDBFS": -19.008364566212272,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -18.26,
+        "truePeakDBTP": -2.8
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_ATKM2.wav",
+      "masterSHA256": "9f759719f2d1597c0bbbc85c9d4d15060c98de527ce337f697d45ab6d47e2af7",
+      "masterPCM_SHA256": "ba57224c3e7938df98630600015377f7c62bff820f32bc8910eee75a5f5c8949",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4983732911965344,
+        "rmsDBFS": -14.574106185052692,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -13.76,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "ATKM3",
+      "event": "Attack order alternative",
+      "native_file": "Ahorse_ATKM3.wav",
+      "english": "Charge!",
+      "arabic": "احملوا!",
+      "direction": "A cavalry charge command. Strong forward drive.",
+      "name": "MamelukRider_ATKM3.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_ATKM3.wav",
+      "sourceSHA256": "ede2824a778cc3bbc7845b7704e5b6a261726e80f91bfac2abe76c0058bb8b8b",
+      "sourcePCM_SHA256": "f7aef3ab02719e159101085508d00a351c6c744cbb2f01b581a9665224ab141d",
+      "frames": 68577,
+      "seconds": 1.5550340136054421,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.597402484602469,
+        "rmsDBFS": -16.960157044600987,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -16.8,
+        "truePeakDBTP": -4.6
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_ATKM3.wav",
+      "masterSHA256": "fab93eb0d60b63209fbeaaafc7dbd2023e77b9050576e2ecf19fc3f0e1f76803",
+      "masterPCM_SHA256": "92f7eb9863fed5038b8601f1d219b6e9a81f39ca6c9e1eab30145e54a7bb796a",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4955389333191844,
+        "rmsDBFS": -11.927015625428055,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -11.71,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "ATKM4",
+      "event": "Attack order alternative",
+      "native_file": "Ahorse_ATKM4.wav",
+      "english": "They will not escape!",
+      "arabic": "لن يفلتوا!",
+      "direction": "Confident pursuit. Fierce, controlled certainty.",
+      "name": "MamelukRider_ATKM4.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_ATKM4.wav",
+      "sourceSHA256": "9675349b18e450da6188df0a7e29c1b801e2528e5662ac67547030c7c50751c0",
+      "sourcePCM_SHA256": "47237e005bd6636a40632eb43f3f08f68e39d32369b99304d950ace1e1fe8c3c",
+      "frames": 94891,
+      "seconds": 2.1517233560090703,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.3638585673925085,
+        "rmsDBFS": -20.84495377763507,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -20.08,
+        "truePeakDBTP": -4.31
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_ATKM4.wav",
+      "masterSHA256": "e19960f4dec11ed99da8a6423e5d1823e3b7f3d5e022fb0fc7c680e25699a001",
+      "masterPCM_SHA256": "b1b55d5990909a50261d67244b95b0ec5e7056c674256e27c7ac6c542cb6443f",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4927055000407339,
+        "rmsDBFS": -16.102599997664136,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -15.31,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "Disband1",
+      "event": "Dismissal",
+      "native_file": "Ahorse_Disband1.wav",
+      "english": "Home, then...",
+      "arabic": "إلى الديار إذن...",
+      "direction": "Disappointed, then resigned. Quieter, still clear.",
+      "name": "MamelukRider_Disband1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_Disband1.wav",
+      "sourceSHA256": "f7d7f30e638d208d4f3e92952f413b28a3e5ed7aecffbf53de17e7619c8f2ad2",
+      "sourcePCM_SHA256": "0bef6aa67c9d47bad9bcfdbfc16b853056051a2143934b9ada25577c47fc1c19",
+      "frames": 89715,
+      "seconds": 2.0343537414965986,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.394139077283331,
+        "rmsDBFS": -18.26085188043227,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -17.29,
+        "truePeakDBTP": -4.36
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_Disband1.wav",
+      "masterSHA256": "9e9dd2b79a1266de1e0de998398364346ad0e6b749575242b9528dc1a3f062f6",
+      "masterPCM_SHA256": "7e52df73d1809ac2e94d5036e18c5c92334666809eb3bc249b17837ff52be52d",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4961687107004105,
+        "rmsDBFS": -13.176734351378972,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -12.24,
+        "truePeakDBTP": -1.5
+      }
+    },
+    {
+      "id": "Moat1",
+      "event": "Refusing moat work",
+      "native_file": "Ahorse_Moat1.wav",
+      "english": "I do not dig!",
+      "arabic": "لا أحفر!",
+      "direction": "Firm, mildly indignant. He is a mounted soldier.",
+      "name": "MamelukRider_Moat1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_Moat1.wav",
+      "sourceSHA256": "d8f724ea4c66caa265ccb714cf013d23c228b209f1893b2af47ca639b7b13c1f",
+      "sourcePCM_SHA256": "37ac7a9f016194d4ad207d3aaa04b7e497201dd5246604251b17119cdb895c4d",
+      "frames": 58469,
+      "seconds": 1.325827664399093,
+      "sourceSamples": {
+        "samplePeakDBFS": -3.5686036471862055,
+        "rmsDBFS": -19.734942409688518,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -20.3,
+        "truePeakDBTP": -3.57
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_Moat1.wav",
+      "masterSHA256": "9e68f15db2c53b238eb94fc51a1ae8bb6919bfe0a996570df76a22d7aedcea9a",
+      "masterPCM_SHA256": "a81a7604830443698e5f49d183bd69c397abe95437274ed4a244eaef009a8eeb",
+      "masterSamples": {
+        "samplePeakDBFS": -1.495853816301983,
+        "rmsDBFS": -14.904476089591373,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -15.23,
+        "truePeakDBTP": -1.49
+      }
+    },
+    {
+      "id": "Recruit1",
+      "event": "Recruitment",
+      "native_file": null,
+      "english": "Your rider reports!",
+      "arabic": "فارسك حاضر!",
+      "direction": "Proud arrival. Crisp, strong and ready for duty.",
+      "name": "MamelukRider_Recruit1.wav",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\source_wavs\\MameukRider_Recruit1.wav",
+      "sourceSHA256": "24c1c6e911f3be805cdcd9c1dcb2f3eca14629d277f0f727b9da52eb44078a4f",
+      "sourcePCM_SHA256": "17f5c3f184f8924b5fb94b2e7487d091d08bb5d9971731c3743e3dfe791a6a2e",
+      "frames": 77142,
+      "seconds": 1.7492517006802721,
+      "sourceSamples": {
+        "samplePeakDBFS": -4.1603616647994315,
+        "rmsDBFS": -18.45480968761371,
+        "clippedSamples": 0
+      },
+      "sourceLoudness": {
+        "integratedLUFS": -17.58,
+        "truePeakDBTP": -4.14
+      },
+      "master": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\audio\\received_20261023\\masters\\MamelukRider_Recruit1.wav",
+      "masterSHA256": "be35329014639a6fa33fe20cc32cd9f5cf8e10966225c7532ba73ddae4db47a9",
+      "masterPCM_SHA256": "aad5656efbaf55d586640b39328070fe35d93aca1eba7572073ef45d6aa016c7",
+      "masterSamples": {
+        "samplePeakDBFS": -1.4952240617511858,
+        "rmsDBFS": -13.333126558242583,
+        "clippedSamples": 0
+      },
+      "masterLoudness": {
+        "integratedLUFS": -12.48,
+        "truePeakDBTP": -1.49
+      }
+    }
+  ],
+  "mappingConfidence": "Actor-supplied filenames; spelling corrected. Recorded words/performance not independently listened to or transcribed.",
+  "actorCredit": "Name not supplied in this chat",
+  "installed": false,
+  "runtimeConsumerRegistered": false,
+  "audiblePlaybackOrGameLaunch": false
+}
