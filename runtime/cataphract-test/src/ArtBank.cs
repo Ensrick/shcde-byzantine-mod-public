@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using UnityEngine;
+namespace ByzantineCataphractTest
+{
+ internal sealed class ArtBank:IDisposable
+ {
+  internal sealed class Row{internal int Page,X,Y,W,H;internal float PX,PY;}
+  internal sealed class Track
+  {
+   internal string Name;internal int Phases;internal Row[] Rows;internal Sprite[] Sprites;internal Material[][] Materials;internal Texture2D[] Colors;internal double Used;internal long Bytes;
+   internal readonly List<UnityEngine.Object> Objects=new List<UnityEngine.Object>();
+   internal void Drop(){foreach(var o in Objects)if(o!=null)UnityEngine.Object.Destroy(o);Objects.Clear();Sprites=null;Colors=null;Materials=null;Bytes=0;}
+  }
+  private readonly string root;private readonly Dictionary<string,Track> tracks=new Dictionary<string,Track>();
+  internal ArtBank(string directory)
+  {
+   root=directory;var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   foreach(string line in File.ReadAllLines(Path.Combine(root,"sha256.tsv")))
+   {
+    var p=line.Split('\t');if(p.Length!=2||p[0].Length!=64||p[1].Contains("..")||p[1].Contains(":")||Path.IsPathRooted(p[1])||!seen.Add(p[1]))throw new InvalidDataException("Invalid Cataphract asset inventory.");
+    using(var sha=SHA256.Create())using(var s=File.OpenRead(Path.Combine(root,p[1])))if(BitConverter.ToString(sha.ComputeHash(s)).Replace("-","").ToLowerInvariant()!=p[0])throw new InvalidDataException("Changed Cataphract asset "+p[1]);
+   }
+   foreach(string path in Directory.GetFiles(root,"*",SearchOption.AllDirectories))if(path!=Path.Combine(root,"sha256.tsv")&&!seen.Contains(path.Substring(root.Length+1).Replace('\\','/')))throw new InvalidDataException("Unhashed Cataphract file.");
+   foreach(string line in File.ReadAllLines(Path.Combine(root,"catalog.tsv")))
+   {
+    var p=line.Split('\t');if(p.Length!=3||p[0].Contains(".")||p[0].Contains("/")||p[0].Contains("\\"))throw new InvalidDataException("Invalid action catalog.");
+    var t=new Track{Name=p[0],Phases=I(p[1])};int expected=t.Name.Contains("walk")||t.Name.Contains("canter")?128:t.Name.Contains("rest")?72:t.Name.Contains("death")?97:t.Name.Contains("cheer")?90:t.Name=="mace_melee"?36:50;
+    double seconds=(t.Name.Contains("death")?expected-1:expected)/(t.Name.Contains("walk")||t.Name.Contains("canter")?40.0:20.0);
+    if(t.Phases!=expected||Math.Abs(F(p[2])-seconds)>1e-5||tracks.ContainsKey(t.Name))throw new InvalidDataException("Invalid source track duration/coverage.");t.Rows=new Row[t.Phases*8];var hit=new HashSet<int>();
+    foreach(string row in File.ReadAllLines(Path.Combine(root,t.Name,"frames.tsv")).Skip(1))
+    {
+     if(row.Length==0)continue;var f=row.Split('\t');if(f.Length!=10||f[1]!="0"||F(f[9])!=64)throw new InvalidDataException("Invalid Cataphract frame.");
+     int slot=I(f[0]);if(slot<0||slot>=t.Rows.Length||!hit.Add(slot))throw new InvalidDataException("Duplicate/missing phase.");
+     t.Rows[slot]=new Row{Page=I(f[2]),X=I(f[3]),Y=I(f[4]),W=I(f[5]),H=I(f[6]),PX=F(f[7]),PY=F(f[8])};
+    }
+    if(hit.Count!=t.Rows.Length)throw new InvalidDataException("Incomplete Cataphract action.");tracks.Add(t.Name,t);
+   }
+   string[] required={"mace_walk","lance_walk","mace_canter","lance_canter","mace_rest","lance_rest","mace_rare_rest","lance_rare_rest","medium_lance","downward_lance","mace_melee","mace_cheer","lance_cheer","mace_death","mace_arrow_death","lance_death","lance_arrow_death"};
+   if(tracks.Count!=required.Length||required.Any(x=>!tracks.ContainsKey(x)))throw new InvalidDataException("Full seventeen-action first test required.");
+  }
+  private static int I(string s)=>int.Parse(s,CultureInfo.InvariantCulture);
+  private static float F(string s){float v=float.Parse(s,CultureInfo.InvariantCulture);if(float.IsNaN(v)||float.IsInfinity(v))throw new InvalidDataException("Nonfinite frame.");return v;}
+  internal Track Get(string name,int slot)
+  {
+   Track t=tracks[name];t.Used=Time.realtimeSinceStartup;if(slot<0||slot>=t.Rows.Length)throw new InvalidDataException("Frame outside action.");
+   Shader shader=Shader.Find("Unlit/TeamColour");if(shader==null)throw new InvalidOperationException("Native team shader missing.");
+   int pages=t.Rows.Max(r=>r.Page)+1;if(t.Sprites==null){t.Sprites=new Sprite[t.Rows.Length];t.Colors=new Texture2D[pages];t.Materials=new Material[pages][];}
+   try
+   {
+    int page=t.Rows[slot].Page;
+    if(t.Colors[page]==null)
+    {
+     Texture2D c=Texture(Path.Combine(root,name,$"page{page}.png")),m=Texture(Path.Combine(root,name,$"page{page}_m.png"));t.Objects.Add(c);t.Objects.Add(m);
+     if(c.width!=m.width||c.height!=m.height)throw new InvalidDataException("Color/mask dimensions differ.");t.Colors[page]=c;t.Bytes+=(long)c.width*c.height*8;t.Materials[page]=new Material[7];
+     for(int level=0;level<7;level++){var mat=new Material(shader){hideFlags=HideFlags.HideAndDontSave};mat.SetTexture("_TeamMask",m);mat.SetFloat("_SpriteCutoff",level==0?0:(level+4f)/20);t.Materials[page][level]=mat;t.Objects.Add(mat);}
+    }
+    if(t.Sprites[slot]==null)
+    {
+     Row r=t.Rows[slot];Texture2D c=t.Colors[r.Page];if(r.X<0||r.Y<0||r.W<1||r.H<1||r.X+r.W>c.width||r.Y+r.H>c.height)throw new InvalidDataException("Frame outside page.");
+     var sprite=UnityEngine.Sprite.Create(c,new Rect(r.X,r.Y,r.W,r.H),new Vector2(r.PX,r.PY),64,0,SpriteMeshType.FullRect);sprite.name="CAT_TEST_"+name+"_"+slot;sprite.hideFlags=HideFlags.HideAndDontSave;t.Sprites[slot]=sprite;t.Objects.Add(sprite);
+    }
+    return t;
+   }
+   catch{t.Drop();throw;}
+  }
+  private static Texture2D Texture(string path)
+  {
+   var t=new Texture2D(2,2,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
+   if(!t.LoadImage(File.ReadAllBytes(path),true)){UnityEngine.Object.Destroy(t);throw new InvalidDataException(path);}return t;
+  }
+  internal void Trim(HashSet<string> active)
+  {
+   long bytes=tracks.Values.Sum(t=>t.Bytes);
+   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;t.Drop();}
+  }
+  public void Dispose(){foreach(var t in tracks.Values)t.Drop();}
+ }
+}

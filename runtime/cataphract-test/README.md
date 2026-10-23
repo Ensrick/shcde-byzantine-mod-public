@@ -1,0 +1,64 @@
+# Cataphract first art test0.1.0
+
+Author2026-10-22: get one appearance and both mace and lance into the game;
+keep the approved animations. This isolated companion binds only to saved
+`byzantine:cataphract` identities in the exact installed Units assembly.
+Ordinary Knights, other units, stats, dialogue, sound and the shared DDS/runtime
+packages remain unchanged. Saved weapon choices remain intact. Cosmetic horse,
+armor and shield pools are intentionally deferred for this first test.
+
+Appearance: regular steel full-scale rider/horse, Black horse, small round
+white-flower shield. Native team shader and source material masks provide player
+color. No generated illustration, manual sprite masks, new motion keys or live
+modifier-hierarchy facing turns are used. The special Black-owner material bank
+is deferred with the full appearance pools; this bank uses the approved regular
+neutral team-material recipe for all owners.
+
+The seventeen tracks in `art/cataphract/production/first_test_20261022/plan.py`
+retain source time, recovery and corpse endpoints. The companion maps the native
+carrier state to complete source clips using simulation ticks, retaining the
+long cloth/plume period instead of squeezing it into old native slot counts.
+The native carrier still decides gameplay and damage cadence. A held native
+melee state may continue the complete art cycle; animation does not create extra
+damage. The editor ghost uses this art only while this exact unit is armed.
+
+Startup verifies the installed Units SHA, private named metadata contracts,
+closed asset inventory and full phase/facing coverage. Missing/incompatible
+inputs refuse this presentation and retain existing unit art. Lazy page loading
+and inactive-track eviction target384MiB; simultaneously active tracks are
+retained and can exceed that target. This is a first-test limitation, not a hard
+memory cap. BZSTAT diagnostics distinguish readiness, matching identities,
+assigned source phases and post-camera assignment; author pixel/feel review is
+separate. Unknown native slots retain existing art.
+
+## Reproduce and install
+
+1. Commit the runtime sources. Run `release.py qualify --ref <commit> --out
+   <fresh-owned-directory>`. This exports only this small source family from Git,
+   runs the production build, actual installed dependency metadata tests and
+   production lifecycle checks with explicit simulated Unity/native boundaries.
+   Safe .NET settings exist only in copied child environments. Persistent
+   User/Machine environment values/types are verified unchanged.
+2. Complete all native sprite producer jobs. Partial/pilot exports cannot ship.
+   Run `release.py package --qualification <qualification.json> --art <complete
+   art-directory> --out <fresh-bundle>`. It verifies all17 source receipts,
+   frames, page hashes and source preservation, and makes a closed install plan.
+3. Run `release.py install --bundle <bundle> --evidence <fresh-directory>
+   --dry-run`, then without `--dry-run`. It rechecks official SE currency and
+   dependency hashes, and uses the maintained committed ABI installer with its
+   shared lock, exact other-file inventory, journal, post-install native ABI
+   checks and rollback. It adds only `BepInEx/plugins/ByzantineCataphractTest`.
+   A present target requires a separately reviewed explicit upgrade plan.
+4. Before author testing, run the maintained private-desktop G0 and relevant
+   batch S1 diagnostics against this actual installation. Use a previously
+   qualified committed selftest harness. Do not build a dirty shared harness,
+   activate the desktop, send input or launch on the author's desktop. Record
+   startup/menu progress, errors, timeout/memory and actual Cataphract observations.
+   An unrelated baseline failure remains a failure with its actual scope.
+5. Roll back only this installation using
+   `tools/abi/rollback_abi_migration.py --receipt <install-receipt>`; the retained
+   receipt names every owned file/hash and the preserved baseline. Keep later
+   changes safe: the maintained rollback refuses changed installed targets.
+
+No build/check is game acceptance. An installation with a blocked native launch
+remains pending, and the author approves visible appearance/animation in-game.
