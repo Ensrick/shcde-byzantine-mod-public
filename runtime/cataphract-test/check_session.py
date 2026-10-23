@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,re,sys
 def assess(text,require,actions):
     needed={'loaded':'[CAT_TEST] loaded version=0.1.0 dependency-contract=accepted','route':'[CAT_TEST] art-route-ready','registry':'[BZSTAT] writer-registry writer=CataphractTest','profile':'[BZSTAT] profile writer=CataphractTest'}
+    if require=='load':needed={k:v for k,v in needed.items() if k=='loaded'}
     missing=[name for name,token in needed.items() if token not in text]
     errors=[line for line in text.splitlines() if '[CAT_TEST]' in line and any(x in line for x in ['startup refused','presentation disabled','restoration failed','cleanup retained'])]
     sight={int(g):(int(u),bank) for u,g,bank in re.findall(r'first-sight writer=CataphractTest unit=(\d+) global=(\d+) owner=\d+ bank=(\w+)',text)}
@@ -18,15 +19,15 @@ def assess(text,require,actions):
     return {'passed':not missing and not errors,'require':require,'missing':missing,'errors':errors,'first_sight_globals':sorted(sight),'post_camera_globals':sorted(observed),'action_coverage':sorted(phases),'author_pixel_appearance_and_feel':'pending; not established by this gate','limits':'Offscreen/unsampled units and actions absent from this exact session remain unknown; batch/nosound does not establish interactive audio/input.'}
 def tests():
     base='\n'.join(['[CAT_TEST] loaded version=0.1.0 dependency-contract=accepted','[CAT_TEST] art-route-ready','[BZSTAT] writer-registry writer=CataphractTest','[BZSTAT] profile writer=CataphractTest'])
-    assert assess(base,'startup',[])['passed'];assert not assess(base,'placements',[])['passed']
+    assert assess(base,'startup',[])['passed'];assert not assess(base,'placements',[])['passed'];assert assess(needed_load:='[CAT_TEST] loaded version=0.1.0 dependency-contract=accepted','load',[])['passed'];assert not assess(needed_load,'startup',[])['passed']
     full=base
     for g,w in [(101,'mace'),(102,'lance')]:full+=f'\n[BZSTAT] first-sight writer=CataphractTest unit={g} global={g} owner=1 bank={w}_rest\n[BZSTAT] readback writer=CataphractTest unit={g} global={g} bank={w}_rest\n[BZSTAT] observed-outcome writer=CataphractTest global={g} observation=post-camera-assignment match=True'
     assert assess(full,'placements',[])['passed'];assert not assess(full.replace('global=102 observation','global=999 observation'),'placements',[])['passed']
     assert not assess(full+'\n[CAT_TEST] presentation disabled; fixture','startup',[])['passed']
     assert not assess(full,'placements',['lance_death'])['passed']
-    print('PASS6 capability-gate scenarios; synthetic logs only, no game acceptance.')
+    print('PASS8 capability-gate scenarios; synthetic logs only, no game acceptance.')
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--log');p.add_argument('--dll');p.add_argument('--expected-dll-sha256');p.add_argument('--require',choices=['startup','placements'],default='placements');p.add_argument('--require-action',action='append',default=[]);p.add_argument('--out');p.add_argument('--self-test',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--log');p.add_argument('--dll');p.add_argument('--expected-dll-sha256');p.add_argument('--require',choices=['load','startup','placements'],default='placements');p.add_argument('--require-action',action='append',default=[]);p.add_argument('--out');p.add_argument('--self-test',action='store_true');a=p.parse_args()
     if a.self_test:tests();sys.exit(0)
     assert a.log and a.dll and a.expected_dll_sha256 and a.out
     raw=Path(a.log).read_bytes();dll=hashlib.sha256(Path(a.dll).read_bytes()).hexdigest();report=assess(raw.decode('utf8',errors='replace'),a.require,a.require_action)

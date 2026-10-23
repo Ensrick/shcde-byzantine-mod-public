@@ -14,20 +14,22 @@ def execute(command,tag,timeout=1800):
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='2',DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
     start=time.monotonic()
     with log.open('wb') as out,err.open('wb') as error:
-        child=subprocess.Popen(command,cwd=R,stdout=out,stderr=error,env=env,creationflags=subprocess.CREATE_NO_WINDOW)
+        child=subprocess.Popen(command,cwd=R,stdout=out,stderr=error,env=env,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         record={'pid':child.pid,'command':command,'started':time.time(),'tag':tag};job=W/(tag+'.job.json');job.write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
         # Restrict the actual owned process, never another Blender session.
         handle=ctypes.windll.kernel32.OpenProcess(0x0200|0x0400,False,child.pid)
         if handle:
             ctypes.windll.kernel32.SetProcessAffinityMask(handle,ctypes.c_size_t(args.cpu_mask if os.cpu_count()>=16 else 3));ctypes.windll.kernel32.CloseHandle(handle)
+        minimum_physical,minimum_commit=physical,commit
         try:
             while child.poll() is None:
                 physical,commit=available()
-                if time.monotonic()-start>timeout or physical<4*1024**3 or commit<4*1024**3:raise RuntimeError('Owned process timeout/resource floor; evidence retained')
+                minimum_physical=min(minimum_physical,physical);minimum_commit=min(minimum_commit,commit)
+                if time.monotonic()-start>timeout or physical<4*1024**3 or commit<4*1024**3:raise RuntimeError(f'Owned process stopped: seconds={time.monotonic()-start:.2f}/{timeout}, physicalGiB={physical/1024**3:.3f}, commitGiB={commit/1024**3:.3f}; evidence retained')
                 time.sleep(1)
         finally:
             if child.poll() is None:child.terminate()
-            code=child.wait(timeout=30);record.update(finished=time.time(),exit_code=code);job.write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
+            code=child.wait(timeout=30);record.update(finished=time.time(),exit_code=code,minimum_available_physical_bytes=minimum_physical,minimum_available_commit_bytes=minimum_commit);job.write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
     if code:raise RuntimeError(f'{tag} failed {code}; see {log} and {err}')
     print('CLOSED',tag,round(time.monotonic()-start,2),flush=True)
 for item in plan():
