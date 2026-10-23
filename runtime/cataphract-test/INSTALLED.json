@@ -1,5 +1,5 @@
 {
-  "status": "INSTALLED_NATIVE_VERIFICATION_IN_PROGRESS",
+  "status": "INSTALLED_FIRST_TEST_NATIVE_STARTUP_PLACEMENT_AND_TRAVEL_CHECKED_AUTHOR_VISUAL_QA_PENDING",
   "version": "0.1.0",
   "runtime_source_commit": "e09e59fd2ce05ba29aff375e4c1428f21fc66f5b",
   "dll_sha256": "fa8e2cc339cc36033e48987c80dde70f1d01d7faac836033c06a75e5c107249b",
@@ -26,6 +26,51 @@
     "existing_plugins_load_order": "26 common unchanged; one new Cataphract plugin",
     "pixel_or_gameplay_acceptance": false
   },
-  "remaining": "S1 native placement/draw checks; author visible/feel acceptance. Full cosmetic pools separate.",
-  "rollback": "py -3 tools/abi/rollback_abi_migration.py --receipt _work/cataphract-first-test-20261022/install1/receipts/20261022-223427.json"
+  "remaining": "Author in-game visual/feel review (including editor ghost, all8 facings, walk/canter, combat and complete deaths), post-camera pixels and audio/input unverified by batch; cold-placement PERF-02 remains open; full cosmetic pools later.",
+  "rollback": "py -3 tools/abi/rollback_abi_migration.py --receipt _work/cataphract-first-test-20261022/install1/receipts/20261022-223427.json",
+  "s1": {
+    "run": "_work/cataphract-first-test-20261022/native/run-20261022-224038",
+    "raw_result": "FAIL:105PASS/2FAIL/7optionalSKIP; Animals refusal and PERF-02 placement stalls remain",
+    "cataphract_native_placements": 3,
+    "real_editor_button_route": true,
+    "exact_tag_readbacks": 3,
+    "saved_weapon_source_banks": [
+      "lance_rest",
+      "mace_rest",
+      "lance_cheer",
+      "mace_cheer",
+      "mace_rare_rest"
+    ],
+    "cataphract_errors": 0,
+    "targeted_startup_gate": "PASS",
+    "targeted_post_camera_gate": "UNMEASURED/FAIL: no post-camera observations in this batch session; not pixel proof",
+    "cold_placement_max_frame_ms": 138.57,
+    "cold_placement_slow_frames": 3,
+    "causal_attribution": "Unknown: shared legacy art and companion cold loading not separately timed",
+    "game_exit": 0,
+    "physical_peak_gib": 4.49,
+    "committed_peak_gib": 10.11,
+    "restore_steps": 6,
+    "protected_hashes_after": 5251,
+    "window_hits_on_user_desktop": 0
+  },
+  "s2": {
+    "run": "_work/cataphract-first-test-20261022/native/run-20261022-224820",
+    "raw_result": "FAIL:76PASS/1FAIL/8requiredSKIP; Animals refusal and other-unit pace/gait coverage remain",
+    "cataphract_clean_travel_legs": 8,
+    "cataphract_knight_relative_pace": 1.0,
+    "cataphract_speed_field_fights": 0,
+    "cataphract_target_and_arrival_checks": "PASS",
+    "actual_source_bank_selected_while_moving": "lance_canter",
+    "cataphract_errors": 0,
+    "game_exit": 0,
+    "physical_peak_gib": 4.56,
+    "committed_peak_gib": 9.79,
+    "restore_steps": 6,
+    "protected_hashes_after": 5251,
+    "window_hits_on_user_desktop": 0
+  },
+  "final_installed_files_readback": 234,
+  "final_dll_sha256": "fa8e2cc339cc36033e48987c80dde70f1d01d7faac836033c06a75e5c107249b",
+  "native_abi_after_all_runs": "PASS33 assemblies/0errors/14baseline warnings"
 }
