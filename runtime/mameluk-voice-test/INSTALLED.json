@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "installedAt": "2026-10-23T18:41:41.578463-05:00",
+  "version": "0.1.0",
+  "sourceCommit": "ae60ff3ff36bd8f0c81bc292271c8fb86f14e335",
+  "audioCommit": "190f0ce318c735e326ec3ac313657755f85129cc",
+  "gameInstallation": "Steam/steamapps/common/Stronghold Crusader Definitive Edition",
+  "files": [
+    {
+      "target": "BepInEx/plugins/MamelukVoiceTest/MamelukRiderVoices.dat",
+      "sha256": "3A592EE2BC66FFE19A6DA269EBAA3D2A8AC9AA3A43C5525E717FBC78F08BB286",
+      "inputSha256": null,
+      "sourceCommit": "190f0ce318c735e326ec3ac313657755f85129cc",
+      "version": "0.1.0",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/MamelukVoiceTest/MamelukRiderVoices.json",
+      "sha256": "D8CEFA2EC1385951C23AE4B05D37E7764E90DD28763B8085873A648B00AA2C89",
+      "inputSha256": null,
+      "sourceCommit": "190f0ce318c735e326ec3ac313657755f85129cc",
+      "version": "0.1.0",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/MamelukVoiceTest/MamelukVoiceTest.dll",
+      "sha256": "C7D0865A83B8793B07233BDEDD21B925D01E34E6C289C0724EA6B41FC7A6D13A",
+      "inputSha256": null,
+      "sourceCommit": "ae60ff3ff36bd8f0c81bc292271c8fb86f14e335",
+      "version": "0.1.0",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.3.0; 0 warnings."
+    }
+  ],
+  "otherFilesPreserved": 5251,
+  "abi": "PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings.",
+  "offlineChecks": 439,
+  "all20PCMMatchCommittedMasters": true,
+  "installedBridgeMetadataContracts": 7,
+  "rollbackDryRun": "PASS exact three-file rollback preconditions",
+  "receipt": "_work/mameluk-voice/install1/receipts/20261023-184049.json",
+  "launchState": "PENDING_RESOURCE_GATE",
+  "launchBlocker": "S0/S1 default guard requires 11 GiB available physical RAM; observed 5.9-8.1 GiB. No guard reduced, no candidate launch yet.",
+  "harnessSourceCommit": "ae60ff3ff36bd8f0c81bc292271c8fb86f14e335",
+  "harnessBuild": "_work/mameluk-voice/harness/runtime/selftest/bin/Release/net481",
+  "visualAudioAcceptance": "pending",
+  "scope": "editor-only voice test; Horse Archer placeholder art/stats; not full Mameluk integration"
+}
