@@ -1,0 +1,26 @@
+{
+  "reviewer": "Sol (ChatGPT Codex)",
+  "pdf_sha256": "2bac6feede604921dca1481f29c0f1976613334690d2549f2fdaa2ef5d40b694",
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "12ea7324e3f387ef1d5894844629e4a715b11cdbad1284c657fbefdbc64a6fcf",
+      "actually_inspected": true
+    },
+    {
+      "page": 2,
+      "sha256": "bb0c9b18a95b841e26f7adca2731313caecaf18fb2fac66efb1b01313e3760d5",
+      "actually_inspected": true
+    },
+    {
+      "page": 3,
+      "sha256": "0453a63827180dd3454fb6f169ad7b38287e02a1b6e7d92e74ffb0d9ba52b95c",
+      "actually_inspected": true
+    }
+  ],
+  "all20_cue_IDs_read_back": true,
+  "all20_logical_Arabic_lines_in_text_copy": true,
+  "findings": "All3 pages actually inspected. Arabic joined shaping, RTL punctuation, English meanings, row alignment, filenames, footers and margins legible; no clipping or overlap observed.",
+  "scope": "Document layout/content coverage, not native-speaker translation approval or game/audio playback.",
+  "render_intermediates_removed_after_verified_delivery": true
+}

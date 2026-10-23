@@ -1,0 +1,33 @@
+{
+  "title": "Mameluk Rider Voice Script",
+  "revision": "VA draft 1",
+  "date": "2026-10-22",
+  "spoken_language": "Arabic",
+  "register": "Clear formal Arabic with natural native delivery; not reconstructed medieval pronunciation",
+  "brief_en": "A generic Arabic-speaking heavy cavalryman in a medieval strategy game. He is an experienced, disciplined rider: proud, dependable and confident under pressure. He fights mounted, with a bow and either a saber or a lance. He is a troop soldier addressing his commander, rather than a named lord or narrator. Give him a mature, grounded voice with clear projection and a little martial pride.",
+  "brief_ar": "الشخصية فارس عربي ثقيل التسليح في لعبة استراتيجية تدور في العصور الوسطى. إنه مقاتل متمرّس ومنضبط، واثق بنفسه ويمكن الاعتماد عليه. يقاتل على صهوة جواده بالقوس، وبالسيف أو الرمح. هو جندي يخاطب قائده، وليس حاكمًا أو راويًا. نريد صوتًا ناضجًا وواضحًا وقوي الحضور، مع شيء من اعتزاز الفارس بنفسه.",
+  "performance_en": "Use clear formal Arabic, spoken naturally. Keep replies quick and clipped, usually one to three words. Selection is attentive and ready; movement is prompt and willing. Attack acknowledgements are forceful, short battle calls, with more energy than ordinary commands. Let disappointment come through in dismissal. Project strongly without adding words, long roars or exaggerated drawn-out syllables. The same voice serves every armor and weapon variant.",
+  "performance_ar": "أدّ النص بفصحى واضحة وطبيعية، وبإيقاع سريع ومقتضب. في الاختيار يكون الفارس متأهبًا للأوامر، وفي الحركة يستجيب بسرعة وثقة. اجعل أوامر الهجوم أشد قوة وحماسة، مع الحفاظ على قصر العبارة. عند التسريح يظهر شيء من الخيبة. لا تضف كلمات أو صيحات طويلة. سجّل النص العربي فقط؛ المعنى الإنجليزي وتوجيهات الأداء وأسماء الملفات لا تُقرأ.",
+  "lines": [
+    {"id":"S1","event":"Selection","native_file":"Ahorse_S1.wav","english":"Ready, my lord!","arabic":"جاهز يا مولاي!","direction":"Alert and respectful. A crisp readiness reply."},
+    {"id":"S2","event":"Selection","native_file":"Ahorse_S2.wav","english":"Your orders?","arabic":"أوامرك؟","direction":"Attentive. A direct question to the commander."},
+    {"id":"S3","event":"Selection","native_file":"Ahorse_S3.wav","english":"Awaiting your command!","arabic":"بانتظار أمرك!","direction":"Steady and assured. Ready to act immediately."},
+    {"id":"S4","event":"Selection","native_file":"Ahorse_S4.wav","english":"At your command!","arabic":"تحت أمرك!","direction":"Loyal and confident. Clean, decisive ending."},
+    {"id":"S5","event":"Selection","native_file":"Ahorse_S5.wav","english":"Just give the signal!","arabic":"أشر فحسب!","direction":"Eager but controlled. A hint of martial pride."},
+    {"id":"S6","event":"Selection","native_file":"Ahorse_S6.wav","english":"Where do you need me?","arabic":"أين تحتاجني؟","direction":"Practical and attentive. Keep the question brief."},
+    {"id":"M1","event":"Normal movement","native_file":"Ahorse_M1.wav","english":"At once!","arabic":"في الحال!","direction":"Immediate compliance. Quick and energetic."},
+    {"id":"M2","event":"Normal movement","native_file":"Ahorse_M2.wav","english":"As you command!","arabic":"كما تأمر!","direction":"Assured and dutiful. No hesitation."},
+    {"id":"M3","event":"Normal movement","native_file":"Ahorse_M3.wav","english":"We ride!","arabic":"ننطلق!","direction":"Brisk and forward-moving. He is setting off."},
+    {"id":"M4","event":"Invalid destination","native_file":"Ahorse_M4.wav","english":"Impossible!","arabic":"مستحيل!","direction":"Firm refusal: he cannot reach that location."},
+    {"id":"M5","event":"Long journey","native_file":"Ahorse_M5.wav","english":"To the ends of the earth!","arabic":"إلى أقصى الأرض!","direction":"Undaunted and proud. Distance does not trouble him."},
+    {"id":"ATKA1","event":"Attack order alternative","native_file":"Ahorse_ATKA1.wav","english":"Strike!","arabic":"اضربوا!","direction":"Explosive, forceful attack call. Short and sharp."},
+    {"id":"ATKH1","event":"Attack order alternative","native_file":"Ahorse_ATKH1.wav","english":"We fight!","arabic":"نقاتل!","direction":"Resolute and fierce. A compact battle call."},
+    {"id":"ATKM1","event":"Attack order alternative","native_file":"Ahorse_ATKM1.wav","english":"Crush the wretches!","arabic":"اسحقوا الأوغاد!","direction":"Aggressive and commanding. Strong attack energy."},
+    {"id":"ATKM2","event":"Attack order alternative","native_file":"Ahorse_ATKM2.wav","english":"No mercy!","arabic":"لا رحمة!","direction":"Hard and determined. Do not stretch the final word."},
+    {"id":"ATKM3","event":"Attack order alternative","native_file":"Ahorse_ATKM3.wav","english":"Charge!","arabic":"احملوا!","direction":"A cavalry charge command. Strong forward drive."},
+    {"id":"ATKM4","event":"Attack order alternative","native_file":"Ahorse_ATKM4.wav","english":"They will not escape!","arabic":"لن يفلتوا!","direction":"Confident pursuit. Fierce, controlled certainty."},
+    {"id":"Disband1","event":"Dismissal","native_file":"Ahorse_Disband1.wav","english":"Home, then...","arabic":"إلى الديار إذن...","direction":"Disappointed, then resigned. Quieter, still clear."},
+    {"id":"Moat1","event":"Refusing moat work","native_file":"Ahorse_Moat1.wav","english":"I do not dig!","arabic":"لا أحفر!","direction":"Firm, mildly indignant. He is a mounted soldier."},
+    {"id":"Recruit1","event":"Recruitment","native_file":null,"english":"Your rider reports!","arabic":"فارسك حاضر!","direction":"Proud arrival. Crisp, strong and ready for duty."}
+  ]
+}

@@ -1,0 +1,143 @@
+﻿Mameluk Rider Voice Script
+VA draft 1 | 2026-10-22
+20 cues. Record Arabic only. English gives the intended meaning.
+
+CHARACTER BRIEF
+A generic Arabic-speaking heavy cavalryman in a medieval strategy game. He is an experienced, disciplined rider: proud, dependable and confident under pressure. He fights mounted, with a bow and either a saber or a lance. He is a troop soldier addressing his commander, rather than a named lord or narrator. Give him a mature, grounded voice with clear projection and a little martial pride.
+
+الشخصية فارس عربي ثقيل التسليح في لعبة استراتيجية تدور في العصور الوسطى. إنه مقاتل متمرّس ومنضبط، واثق بنفسه ويمكن الاعتماد عليه. يقاتل على صهوة جواده بالقوس، وبالسيف أو الرمح. هو جندي يخاطب قائده، وليس حاكمًا أو راويًا. نريد صوتًا ناضجًا وواضحًا وقوي الحضور، مع شيء من اعتزاز الفارس بنفسه.
+
+PERFORMANCE
+Use clear formal Arabic, spoken naturally. Keep replies quick and clipped, usually one to three words. Selection is attentive and ready; movement is prompt and willing. Attack acknowledgements are forceful, short battle calls, with more energy than ordinary commands. Let disappointment come through in dismissal. Project strongly without adding words, long roars or exaggerated drawn-out syllables. The same voice serves every armor and weapon variant.
+
+أدّ النص بفصحى واضحة وطبيعية، وبإيقاع سريع ومقتضب. في الاختيار يكون الفارس متأهبًا للأوامر، وفي الحركة يستجيب بسرعة وثقة. اجعل أوامر الهجوم أشد قوة وحماسة، مع الحفاظ على قصر العبارة. عند التسريح يظهر شيء من الخيبة. لا تضف كلمات أو صيحات طويلة. سجّل النص العربي فقط؛ المعنى الإنجليزي وتوجيهات الأداء وأسماء الملفات لا تُقرأ.
+
+RECORDING
+Record only the Arabic dialogue. English meanings, filenames and performance notes are not spoken.
+Supply clean, dry mono WAV, ideally 48 kHz / 24 bit. Leave mastering, effects and game conversion to us.
+Leave about 0.25 to 0.5 seconds of clean space at each end. Keep starts and word endings intact.
+If practical, give two takes per cue: a primary performance and a small natural variation. Example: MamelukRider_S1_take01.wav.
+For an initial voice check, S1, M1 and ATKM1 cover readiness, movement and battle delivery.
+Native wording suggestions are welcome as marked alternatives. Please preserve the cue IDs and intended meanings.
+
+SCRIPT
+
+MamelukRider_S1.wav
+Event: Selection
+Direction (not spoken): Alert and respectful. A crisp readiness reply.
+English: Ready, my lord!
+Arabic: جاهز يا مولاي!
+
+MamelukRider_S2.wav
+Event: Selection
+Direction (not spoken): Attentive. A direct question to the commander.
+English: Your orders?
+Arabic: أوامرك؟
+
+MamelukRider_S3.wav
+Event: Selection
+Direction (not spoken): Steady and assured. Ready to act immediately.
+English: Awaiting your command!
+Arabic: بانتظار أمرك!
+
+MamelukRider_S4.wav
+Event: Selection
+Direction (not spoken): Loyal and confident. Clean, decisive ending.
+English: At your command!
+Arabic: تحت أمرك!
+
+MamelukRider_S5.wav
+Event: Selection
+Direction (not spoken): Eager but controlled. A hint of martial pride.
+English: Just give the signal!
+Arabic: أشر فحسب!
+
+MamelukRider_S6.wav
+Event: Selection
+Direction (not spoken): Practical and attentive. Keep the question brief.
+English: Where do you need me?
+Arabic: أين تحتاجني؟
+
+MamelukRider_M1.wav
+Event: Normal movement
+Direction (not spoken): Immediate compliance. Quick and energetic.
+English: At once!
+Arabic: في الحال!
+
+MamelukRider_M2.wav
+Event: Normal movement
+Direction (not spoken): Assured and dutiful. No hesitation.
+English: As you command!
+Arabic: كما تأمر!
+
+MamelukRider_M3.wav
+Event: Normal movement
+Direction (not spoken): Brisk and forward-moving. He is setting off.
+English: We ride!
+Arabic: ننطلق!
+
+MamelukRider_M4.wav
+Event: Invalid destination
+Direction (not spoken): Firm refusal: he cannot reach that location.
+English: Impossible!
+Arabic: مستحيل!
+
+MamelukRider_M5.wav
+Event: Long journey
+Direction (not spoken): Undaunted and proud. Distance does not trouble him.
+English: To the ends of the earth!
+Arabic: إلى أقصى الأرض!
+
+MamelukRider_ATKA1.wav
+Event: Attack order alternative
+Direction (not spoken): Explosive, forceful attack call. Short and sharp.
+English: Strike!
+Arabic: اضربوا!
+
+MamelukRider_ATKH1.wav
+Event: Attack order alternative
+Direction (not spoken): Resolute and fierce. A compact battle call.
+English: We fight!
+Arabic: نقاتل!
+
+MamelukRider_ATKM1.wav
+Event: Attack order alternative
+Direction (not spoken): Aggressive and commanding. Strong attack energy.
+English: Crush the wretches!
+Arabic: اسحقوا الأوغاد!
+
+MamelukRider_ATKM2.wav
+Event: Attack order alternative
+Direction (not spoken): Hard and determined. Do not stretch the final word.
+English: No mercy!
+Arabic: لا رحمة!
+
+MamelukRider_ATKM3.wav
+Event: Attack order alternative
+Direction (not spoken): A cavalry charge command. Strong forward drive.
+English: Charge!
+Arabic: احملوا!
+
+MamelukRider_ATKM4.wav
+Event: Attack order alternative
+Direction (not spoken): Confident pursuit. Fierce, controlled certainty.
+English: They will not escape!
+Arabic: لن يفلتوا!
+
+MamelukRider_Disband1.wav
+Event: Dismissal
+Direction (not spoken): Disappointed, then resigned. Quieter, still clear.
+English: Home, then...
+Arabic: إلى الديار إذن...
+
+MamelukRider_Moat1.wav
+Event: Refusing moat work
+Direction (not spoken): Firm, mildly indignant. He is a mounted soldier.
+English: I do not dig!
+Arabic: لا أحفر!
+
+MamelukRider_Recruit1.wav
+Event: Recruitment
+Direction (not spoken): Proud arrival. Crisp, strong and ready for duty.
+English: Your rider reports!
+Arabic: فارسك حاضر!

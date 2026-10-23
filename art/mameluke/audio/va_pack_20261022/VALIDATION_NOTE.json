@@ -1,0 +1,7 @@
+{
+  "first_build_gate": "Refused to certify the pack because the native speech table includes the literal sentinel null.wav alongside the19 real installed Horse Archer recordings.",
+  "observed_difference": {"table_only": ["null.wav"], "script_only": []},
+  "correction": "Compare exactly against19 installedFiles and assert that the table covers them, with only the known null.wav sentinel left over. No extra recording requested.",
+  "spoken_lines_changed_by_gate_correction": false,
+  "audio_or_game_changes": false
+}
