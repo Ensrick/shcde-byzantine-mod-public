@@ -21,6 +21,10 @@ def committed(prefix,ref):
 def pins():
     roots=[GAME/'BepInEx/core',GAME/'BepInEx/plugins',GAME/'BepInEx/patchers',GAME/'Stronghold Crusader Definitive Edition_Data/Managed']
     return {p.relative_to(GAME).as_posix():sha(p) for root in roots for p in sorted(root.rglob('*.dll'))}
+def binary_inputs(ref):
+    # Qualification of the exact executable can be reused after documentation or
+    # packaging-tool changes; shipping sources, project and metadata cannot drift.
+    for prefix in ['runtime/cataphract-test/src','runtime/cataphract-test/CataphractTest.csproj','runtime/cataphract-test/info.json']:committed(prefix,ref)
 def currency(out):run(['pwsh','-NoProfile','-NonInteractive','-File',str(R/'tools/dependencies/check_script_extender.ps1'),'-GamePath',str(GAME),'-OutputPath',str(out/'currency.json')],out/'currency.log');assert read(out/'currency.json')['current']
 def qualify(a):
     out=Path(a.out).resolve();out.mkdir(parents=True,exist_ok=False);ref=git('rev-parse',a.ref+'^{commit}').decode().strip();files=committed('runtime/cataphract-test',ref)
@@ -35,7 +39,7 @@ def qualify(a):
     write(out/'qualification.json',{'passed':True,'state':'QUALIFIED_OFFLINE_NOT_INSTALLED','sourceCommit':ref,'sourceExport':rows,'dll':str(dll),'dll_sha256':sha(dll),'dependencyPins':before,'currency':read(out/'currency.json'),'checks':'actual production clock, installed metadata, simulated production lifecycle; no actual Unity/MonoMod/game launch yet'})
 def package(a):
     qualification=read(a.qualification);assert qualification['passed'] and qualification['dependencyPins']==pins(),'Qualification dependency drift'
-    committed('runtime/cataphract-test',qualification['sourceCommit'])
+    binary_inputs(qualification['sourceCommit'])
     sys.path.insert(0,str(R/'art/cataphract/production/first_test_20261022'));from plan import plan
     producer=git('log','-1','--format=%H','--','art/cataphract/production/first_test_20261022').decode().strip();committed('art/cataphract/production/first_test_20261022',producer)
     out=Path(a.out).resolve();out.mkdir(parents=True,exist_ok=False);root=out/'ByzantineCataphractTest';art=root/'art';art.mkdir(parents=True)
@@ -55,12 +59,20 @@ def package(a):
     (art/'catalog.tsv').write_text('\n'.join(catalogs)+'\n',encoding='utf8');(art/'units.sha256').write_text(qualification['dependencyPins']['BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll']+'\n',encoding='utf8')
     inventory={p.relative_to(art).as_posix():sha(p) for p in sorted(art.rglob('*')) if p.is_file()}
     (art/'sha256.tsv').write_text(''.join(h+'\t'+name+'\n' for name,h in inventory.items()),encoding='utf8')
-    rows=[{'target':'BepInEx/plugins/'+p.relative_to(out).as_posix(),'source':p.relative_to(out).as_posix(),'sha256':sha(p),'sourceCommit':qualification['sourceCommit'],'version':'0.1.0'} for p in sorted(root.rglob('*')) if p.is_file()]
-    write(out/'new-files.json',rows);write(out/'release.json',{'schema':1,'version':'0.1.0','sourceCommit':qualification['sourceCommit'],'producerCommit':producer,'qualification':qualification,'actions':receipts,'installed':False,'author_game_acceptance':'pending'})
+    rows=[{'target':'BepInEx/plugins/'+p.relative_to(out).as_posix(),'source':p.relative_to(out).as_posix(),'sha256':sha(p),'sourceCommit':producer if p.is_relative_to(art) else qualification['sourceCommit'],'version':'0.1.0'} for p in sorted(root.rglob('*')) if p.is_file()]
+    write(out/'new-files.json',rows);write(out/'release.json',{'schema':1,'version':'0.1.0','sourceCommit':qualification['sourceCommit'],'producerCommit':producer,'packagerCommit':git('log','-1','--format=%H','--','runtime/cataphract-test/release.py').decode().strip(),'qualification':qualification,'actions':receipts,'install_plan_sha256':sha(out/'new-files.json'),'installed':False,'author_game_acceptance':'pending'})
     print('CLOSED PACKAGE',len(rows),'files',sum(p.stat().st_size for p in root.rglob('*') if p.is_file()),'bytes',flush=True)
 def install(a):
     bundle=Path(a.bundle).resolve();release=read(bundle/'release.json');assert release['qualification']['dependencyPins']==pins(),'Installed dependencies changed; requalify'
-    committed('runtime/cataphract-test',release['sourceCommit']);out=Path(a.evidence).resolve();out.mkdir(parents=True,exist_ok=False);currency(out)
+    binary_inputs(release['sourceCommit']);committed('runtime/cataphract-test/release.py',release['packagerCommit'])
+    assert sha(bundle/'new-files.json')==release['install_plan_sha256'],'Install plan changed after sealing'
+    rows=read(bundle/'new-files.json');sources=set()
+    for row in rows:
+        name=row['source'];assert row['target']=='BepInEx/plugins/'+name and name.startswith('ByzantineCataphractTest/') and '..' not in name and ':' not in name
+        assert name not in sources and sha(bundle/name)==row['sha256'];sources.add(name)
+    assert sources=={p.relative_to(bundle).as_posix() for p in (bundle/'ByzantineCataphractTest').rglob('*') if p.is_file()},'Candidate file domain changed'
+    assert sha(bundle/'ByzantineCataphractTest/ByzantineCataphractTest.dll')==release['qualification']['dll_sha256']
+    out=Path(a.evidence).resolve();out.mkdir(parents=True,exist_ok=False);currency(out)
     assert release['qualification']['currency']['installedSha256']==read(out/'currency.json')['installedSha256']
     command=['py','-3','-X','utf8',str(R/'tools/abi/install_abi_migration.py'),'--game',str(GAME),'--bundle',str(bundle),'--receipt-dir',str(out/'receipts')]
     if a.dry_run:command+=['--dry-run']

@@ -18,7 +18,7 @@ for folder in sorted(root.iterdir()):
   image,mask=cache[idx];box=(x,image.height-y-h,x+w,image.height-y);im=image.crop(box);pixels=np.asarray(im).copy();m=np.asarray(mask.crop(box))[:,:,:1]/255
   pixels[:,:,:3]=np.rint(np.clip(pixels[:,:,:3].astype(float)*(1-m+m*np.array([.78,.10,.08])),0,255)).astype('uint8')
   return Image.fromarray(pixels),round(float(row['pivot_x'])*w),round((1-float(row['pivot_y']))*h)
- samples=sorted(set([0,phases//4,phases//2,3*phases//4,phases-1]));cw,ch=340,280
+ samples=sorted(set([0,phases//8,phases//3,2*phases//3,phases-1]));cw,ch=340,280
  sheet=Image.new('RGB',(cw*8,ch*len(samples)+35),(53,56,58));draw=ImageDraw.Draw(sheet);draw.text((6,6),folder.name+' | final atlas readback | red team approximation | native motion unchanged',fill='white')
  for j,phase in enumerate(samples):
   for facing in range(8):
