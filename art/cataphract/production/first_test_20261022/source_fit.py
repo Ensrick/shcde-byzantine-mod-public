@@ -72,17 +72,27 @@ def prepare(item,refs,lance=False):
         if value is None:group.remove([i])
         else:group.add([i],value,'REPLACE')
     assert weights(hand,rig)==original_hand_weights and n.c.digest(coord(hand).tolist())==finger
-    with bpy.data.libraries.load(str(refs['helmet_source']),link=False) as (a,b):b.materials=refs['helmet_materials']
     helmet=next(o for o in s.objects if not o.hide_render and o.name.endswith('Cataphract_Helmet'))
-    for i,m in enumerate(b.materials):helmet.data.materials[i]=m
+    if (R/item['scene']).resolve()==refs['helmet_source'].resolve():
+        # Blender4.4 can AV in BKE_blendfile_link when appending the currently
+        # open file. This source already owns the exact approved materials.
+        assert [m.name for m in helmet.data.materials]==refs['helmet_materials']
+    else:
+        with bpy.data.libraries.load(str(refs['helmet_source']),link=False) as (a,b):b.materials=refs['helmet_materials']
+        for i,m in enumerate(b.materials):helmet.data.materials[i]=m
     dynamic=[]
     torso=parts()['Torso'];brooch=next(o for o in s.objects if not o.hide_render and o.name.endswith('Cloak_Brooch'))
     if 'death' not in item['action']:
         for o in s.objects:
             if o.type in ['MESH','CURVE'] and (o.name.startswith('R100_Shield_') or any(o.name.startswith(p) for p in ['R77_10_','R78_10_','R79_10_','R97_R72_10_','Cataphract_Round_flower_border_','R114_Round_'])):o.hide_render=True
         names=list(refs['shield_relative'])
-        with bpy.data.libraries.load(str(refs['shield_source']),link=False) as (a,b):b.objects=names.copy()
-        for name,o in zip(names,b.objects):
+        if (R/item['scene']).resolve()==refs['shield_source'].resolve():
+            objects=[bpy.data.objects[name].copy() for name in names]
+            for o in objects:o.data=o.data.copy()
+        else:
+            with bpy.data.libraries.load(str(refs['shield_source']),link=False) as (a,b):b.objects=names.copy()
+            objects=b.objects
+        for name,o in zip(names,objects):
             assert not list(o.modifiers),('Unexpected shield modifier',name)
             o.parent=None;o.animation_data_clear();s.collection.objects.link(o);o.hide_render=False;o.hide_set(False)
             dynamic.append((o,'lowerarm_l',refs['shield_relative'][name]))
