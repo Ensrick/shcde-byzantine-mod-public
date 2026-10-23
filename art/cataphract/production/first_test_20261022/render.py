@@ -17,7 +17,11 @@ refs=sf.references();update,protected,finger,changed=sf.prepare(item,refs,item['
 visible=[o for o in s.objects if o.type in ['MESH','CURVE'] and not o.hide_render and not o.hide_get() and o.name!='Ground'];assert len(visible)>=35
 for o in s.objects:
     if o.type in ['LIGHT','CAMERA'] or o.name=='Ground':o.hide_render=True
-cfg=n.read(R/'art/cataphract/review/sprite_pilot_r96/sprite_config.json');rs.setup_render(cfg,64);lights=rs.setup_lights(cfg,cfg['lighting']['preset']);cam=rs.Camera(cfg)
+cfg=n.read(R/'art/cataphract/review/sprite_pilot_r96/sprite_config.json')
+if 'death' in item['action']:
+    # Keep pixels/metre and the approved independent weapon drop unchanged.
+    cfg['canvas'].update(width=512,height=512,pivot_px=[256,208])
+rs.setup_render(cfg,64);lights=rs.setup_lights(cfg,cfg['lighting']['preset']);cam=rs.Camera(cfg)
 prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices();gpu=[d for d in prefs.devices if d.type=='OPTIX'];assert gpu
 for d in prefs.devices:d.use=d==gpu[0]
 s.cycles.device='GPU';s.render.threads=2

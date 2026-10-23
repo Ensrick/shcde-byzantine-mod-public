@@ -27,7 +27,7 @@ def flush():
 for f in man['frames']:
     image=Image.open(finished/f['image']).convert('RGBA');m=Image.open(finished/f['mask']).convert('RGBA');alpha=np.array(image.getchannel('A'));assert np.array_equal(alpha,np.array(m.getchannel('A')))
     assert f['raw_mask_alpha_max_diff']<=1 and f['team_on_shadow_only']==0 and f['shadow_only_pixels']>0
-    bx=image.getchannel('A').getbbox();box=(max(0,bx[0]-2),max(0,bx[1]-2),min(384,bx[2]+2),min(384,bx[3]+2));image=image.crop(box);m=m.crop(box);w,h=image.size
+    bx=image.getchannel('A').getbbox();box=(max(0,bx[0]-2),max(0,bx[1]-2),min(image.width,bx[2]+2),min(image.height,bx[3]+2));image=image.crop(box);m=m.crop(box);w,h=image.size
     if x+w+2>2048:x=2;y+=rowh+2;rowh=0
     if y+h+2>2048:flush();x=y=2;rowh=0
     page.paste(image,(x,y));mask.paste(m,(x,y));px,py=man['camera']['pivot_px_top_left'];pivotx=(px-box[0])/w;pivoty=(box[3]-py)/h
