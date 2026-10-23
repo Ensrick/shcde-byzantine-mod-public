@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "EXPORTED_AND_SELF_REVIEWED_NOT_INSTALLED",
+  "author_request": "First test: one appearance and both mace/lance; preserve approved animations.",
+  "runtime_source_commit": "e09e59fd2ce05ba29aff375e4c1428f21fc66f5b",
+  "producer_commit": "c0160ba3b25bfa4ab116cc2badecc6ec7301e2c8",
+  "packager_commit": "d006673b636ce412a6e9a8846a866524d1d04836",
+  "runtime_version": "0.1.0",
+  "dll_sha256": "fa8e2cc339cc36033e48987c80dde70f1d01d7faac836033c06a75e5c107249b",
+  "appearance": "steel full scale rider/horse, darker Black horse, small round white flower shield",
+  "actions": 17,
+  "native_facing_pose_pairs": 12032,
+  "all_eight_facings": true,
+  "original_native_scenes_fists_and_animation_curves_unchanged": true,
+  "fresh_finish_native_source_hashes_checked": 14,
+  "atlas_color_mask_pairs": 106,
+  "closed_install_files": 234,
+  "bundle_bytes": 344216937,
+  "self_review": {
+    "reviewer": "Codex self-review, not independent",
+    "coverage": "Five complete-action source-time samples at8 facings per exported bank; full-action source/geometry/mask/shadow/crop guards separately cover every exported pose. Original R94 arrow native GIF/opposite sheet also compared.",
+    "sheets": [
+      {
+        "action": "mace_walk",
+        "sha256": "666291e1b8005959f59a27fb3565d79611477679a0664d0a7a866eecdf047a0e"
+      },
+      {
+        "action": "lance_walk",
+        "sha256": "aae66208696e4e4aab26b8fb07a3dbb1d53df76b8796130b956bd90205304fce"
+      },
+      {
+        "action": "mace_canter",
+        "sha256": "e8dd861c4cef2204298f36d507e524fa180335ea4691cb2f3ac80a880d0c1a07"
+      },
+      {
+        "action": "lance_canter",
+        "sha256": "3a4da4c5d1676d0bfbe0d7f826376cf5601ba93d7c39471ba7820b4787db8a3a"
+      },
+      {
+        "action": "mace_rest",
+        "sha256": "a92401c4ccd77ba793b239820dd09b36eb3e9c8b971da9552070019b55f13ae3"
+      },
+      {
+        "action": "lance_rest",
+        "sha256": "7600baca0e7e47a142acf7b14955bee50668a91dbdaea62c39fed18fcf4b42a1"
+      },
+      {
+        "action": "mace_rare_rest",
+        "sha256": "2905c6f2bde095cca548dd69cdc887e7b51fd5a4be83e2fd7f63ed1d458fca84"
+      },
+      {
+        "action": "lance_rare_rest",
+        "sha256": "ce129bcdf87ffd71051a95ed9f74a91d5f098b23abbdd432eb36bbb841437d39"
+      },
+      {
+        "action": "medium_lance",
+        "sha256": "08fbeac1225a625c865148bb2487a54a4d28f181114a6754c30be4a673ab0dc2"
+      },
+      {
+        "action": "downward_lance",
+        "sha256": "71a1fbb740847534c2ce45ce97067572ac8f9f697371116048b91514bb43f991"
+      },
+      {
+        "action": "mace_melee",
+        "sha256": "fca0fef70d58be0048b17b4d670aff307dee0ca40299f1471a7c30f1817c3a4c"
+      },
+      {
+        "action": "mace_cheer",
+        "sha256": "1996b730c3a463613736fee8a811c32f2262cdddb23a548f2ca6c919641c7709"
+      },
+      {
+        "action": "lance_cheer",
+        "sha256": "373f8d3d716b18c4a9b7bfc627a7077845863664124ed67549000cfbdd29c6d5"
+      },
+      {
+        "action": "mace_death",
+        "sha256": "88e997fcc536e80c20f4691db12c93b817a0e79d101fa7d697d78f8530f8a6d3"
+      },
+      {
+        "action": "mace_arrow_death",
+        "sha256": "84c9f37ca7fbb5f7eb4d581e164a0573017b8059f0485472678eb0b5bc2c3d4e"
+      },
+      {
+        "action": "lance_death",
+        "sha256": "b8184abe6da08f177033e300903bfd135addac71d4d66ffe518c48c5e04861ca"
+      },
+      {
+        "action": "lance_arrow_death",
+        "sha256": "11abbc376709906765ece796be350c894dfd34bea56a239d2a38eac242d07676"
+      }
+    ]
+  },
+  "offline_tests": {
+    "clock_actual_installed_metadata": 639,
+    "production_lifecycle_explicit_simulated_boundaries": 31,
+    "session_gate_synthetic_log_cases": 8,
+    "candidate_abi_errors": 0,
+    "candidate_abi_warnings": 0,
+    "se_native_patterns_located": 370
+  },
+  "scope_preserved": "No shared Units/Preview/SDK/stats/audio/DDS edits. Full cosmetic pools deferred. Source approvals retained; no new author verdict inferred.",
+  "remaining": "Install/dry-run, actual supported silent G0 and relevant S1, author in-game pixel/feel acceptance.",
+  "artifact_receipts": "_work/cataphract-first-test-20261022/bundle1/release.json",
+  "failure_evidence": "_work/cataphract-first-test-20261022/failures",
+  "intermediate_cleanup": "2035 owned reproducible failed/pilot intermediates consolidated;808210276bytes removed after verified final replacements, with small representative pixels/hash manifests and exact failures retained; no original assets removed."
+}
