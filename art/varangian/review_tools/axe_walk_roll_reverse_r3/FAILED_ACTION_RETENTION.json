@@ -1,0 +1,15 @@
+{
+  "failure": "Saved candidate lost the now-unused R2 weapon action because it had no fake user; full retained-action check stopped before rendering. R2 source remains untouched.",
+  "repair": "Retain original action as fake user before copying, save a separate candidate_b; preserve all exact curve payload checks.",
+  "files": {
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\build.log": "71353ab68ba4b45384bbb35a373834c214a402cdc571e4ae9d7de81d66d1b6bc",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\build.py": "d683e6dd03e27f7eb442b67c7b17823584902797b7efa58227abae43865a5a16",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\candidate.blend": "9e4e9002146f3c47ffc8ca7a2fd13d81a3a973864d71b18561f71e482bbd6691",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\check.log": "033b6a1530c16c3e8bfdcff5e2ed84951953a0835506e07524b718f9c26b5d2e",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\check.py": "212f865f0d7ccd626f52d6c86c2931670e6ea4a4469ae1a9ec63870dbc78d7bc",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\check.stderr.log": "83c1a4fe0916f3d3f03b0e6d5d05d1ee5ce0acd237c178817a911b64c2d58378",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\common.py": "d8bb5e92a26c401bd3d65642918dbf0836feec6008affdbf459ee5911cdef0b6",
+    "_work\\varangian\\axe_walk_roll_reverse_r3\\failures\\action_retention\\manifest.json": "a02ad99e4b759f5f95290ea9bbbda9f9bc3c732372832fdfd8a7090308d17309"
+  }
+}
