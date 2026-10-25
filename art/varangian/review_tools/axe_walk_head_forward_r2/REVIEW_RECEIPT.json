@@ -1,0 +1,164 @@
+{
+  "state": "PROPOSED_COMPLETE_AXE_WALK_HEAD_FORWARD_R2_AUTHOR_PENDING",
+  "utc": "2026-10-25T22:31:04.907739+00:00",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\candidate.blend",
+  "candidate_sha256": "de061f2c15b6efd6b511e57161a008ce1186662922c30c9f55a02d9e4a9f3a29",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_fit_r1\\candidate_e.blend",
+  "source_sha256": "0d84d87d27a5a3cc5b9f9f41bccc8205d349db7fd05c46b603e687932df58fa0",
+  "helpers": {
+    "art/varangian/review_tools/axe_walk_head_forward_r2/batch.py": "aa26dc3dd1623514be5127a05f56cee81edf6bfbf8550965b9259536c5078049",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/build.py": "794a501b5ae456dc59c21f3e67b0aee3dee26def3392b80071af3094e8f27b6e",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/check.py": "1436b9252af08fcc9f64f3eb98480c776c7a2371c3e8ed0a7b908d7fba6da48c",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/claim.py": "36d0cdf1fcbed98dd3ea2945ee4e9e25c080bbe04a8098d56323f95a814174bd",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/common.py": "6546748e800fc4582a3c00a0963b0a92d8d861c426fdd1678e32fdb9ecb11d3f",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/encode.py": "4eb3b5b4a87f3699fe84c5cca66f69b2a631ea96e86083c2c4185c908ac1ffce",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/launch.py": "092208ae6a0bd5151479d4cdaacd591785e1dff50fd5d31bad816d17d4233993",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/package.py": "c20e1da851d903d3e24309fa69102582db4bab9a31c90afa82c9c7b0e0d39193",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/prepare_media.py": "50bf03e122fbf7df8633a7c0f4e31a9376ba20345a5194bcaddcdc5c30b4d183",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/probe.py": "9f7666bb0ea4d33297170e02d6319696d8e41b38a14ea53e1261241c60003f89",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/probe_actual.py": "bc8603ae915ccb6613613da7eb50c7907114fd8600ebfccaa490be3b5bf24ffe",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/proof.py": "ff2b38a09d1f52a653276dddc70a16d4d769cd24a47351d48c24608e0cc5573d",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/record_pending.py": "18aeb392a507795b2e3b21fd94cbfffbd8b3063ee227ef70418aafd4d5b5585e",
+    "art/varangian/review_tools/axe_walk_head_forward_r2/render.py": "b0b09f8a895a6ab26bb24f869398d00b1e6b7d25678e583eac26e6e5aedc324c"
+  },
+  "files": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\build.log": "b9c611b09fb378156df13d3c6af9daf7f6ad2eb92b1d5ae084e4af186473f84a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\candidate.blend": "de061f2c15b6efd6b511e57161a008ce1186662922c30c9f55a02d9e4a9f3a29",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\check.log": "1bb81927a6ce3c67ee82351c55ac90489155460569ad7aa241717b9a0cbe4765",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\check.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\checks.json": "18dccf89066ea83f39e9374b5375c0b6216c71c4774cfbddeb309bfbfe2dd295",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\encode.log": "381e2cb480dec5319709e37abec62d4fb50c05a9e60e252498e6809af2a73e66",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\encode.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\frozen_recipe.json": "f10b7f4bba417c72da4da72730cef8647416d12a8d389c21746eaef8c9ab5deb",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\manifest.json": "3e5a452faf703ef02b14b1b1e65f92c0e717ab0b4d24778fea5f5b40b20e4127",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\media_cleanup.json": "54e754e49eceb3b70fc1e4b8526a0e63fdc6035cb71fae393937e5969df6cc3e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\media_inputs.json": "b1ccdfa8a38651a5d20b4f7e0f97f2dfc5535dc29f89fde1945a1f0039e70dcf",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\probe.json": "6ced23194dcc5649c80fed2ec6993a54c43bd8b2944e59f81e070b4512e32ad5",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\probe.log": "dd7dbdafdae8b7d01d766f790d52dcc559828ead9037ca837576ab7bd9281cc8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\probe.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\probe_actual.json": "9906d9ced4e5072f22914278e3137b457c3f5c3c4267b7bb876e1f450d1d2d82",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\probe_actual.log": "23c0598202db31be0abbc13052ccd4ec0ac38d97e4c2d73d3a58242d9ca16d2a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\probe_actual.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\proof.log": "40c76c378eebbc28ab65fdd7dae58c3b1846177fa1ee03854d83e9df405899ee",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\proof.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\proof_receipt.json": "c6a67420949857d3c06a2989bc55f9395c7634548b363d834f7df411d2141461",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\render.log": "e1662f57b4dbde4baeb3047e689d9b1948b98fb6b2f798d70d357abdf5324046",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\render.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\render_receipt.json": "446cea9c01696268f82e3e9afa769e4b418281403f213190ae15d22d166a9efd",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\source_poses.npz": "b03bda0a56011d9f6438736325182a33a02a253926c23115c993c1d28dda0c83",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\video_receipt.json": "e7450e4cbd19947e81616d0f1d4ba2d6bf075f1d0ca143fd466faf5841982cb4",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\failures\\hidden_core_probe\\common.py": "4d7d5b931cfe7753e1404a5ef0ae44e4104d5e6241c03b8afb3329a29662bcdc",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\failures\\hidden_core_probe\\probe.json": "6ced23194dcc5649c80fed2ec6993a54c43bd8b2944e59f81e070b4512e32ad5",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\failures\\hidden_core_probe\\probe.log": "dd7dbdafdae8b7d01d766f790d52dcc559828ead9037ca837576ab7bd9281cc8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\failures\\hidden_core_probe\\probe.py": "4d0c0b3dda5297069a8f9ea617ce4995a92dfa00bce8a66f43c76af2400ad531",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_head_forward_r2\\failures\\hidden_core_probe\\probe.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "selected_media": {
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\axe_walk_game.mp4": "dcd4f94cbe0553624b0fc0dac82c6473d3390f89f5c17abeb2d6afe60e5d5fce",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\axe_walk_quarter.mp4": "56f0e557163009b5ebdbe5f15eeb49eaef2dc7adc777a5cbf43542c0c6c72e8f",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\axe_walk_side.mp4": "e20ce50edf2acac790f23cd67dc1bf247a1f9daeb9c04597ed4fa3fa2a934ca7",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\comparison_front.jpg": "1be4759b23999e1554c9663a9b9aedfbf22bacd40e551426dbbafe73b180a2fc",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\comparison_side.jpg": "76e5412bdb9060feeffac20c48ad81c0ffbabc2207eb34ae10afdaf52006e111",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\after_front.png": "c83d9efbe79f954fc5f0f3aa2c92665b5ed421aa33b96969ff3df9b11b0d91a2",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\after_grip_diagnostic_000.png": "56fbee55cbf25eb6ce5fa1c525a805b4c76a5564dd407938c0551b70ad15a8d4",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\after_grip_diagnostic_030.png": "575b62f0f2c2234b637a54aa2a8009186315ebe257eec2fa4a0e47979e163a2c",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\after_quarter.png": "15031e33819fae91d7b050f620b3f44a8b1e8a2a9ec76afcb1f033ae4837a3a3",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\after_side.png": "765428942b4a6e621e4358cb83b4f49b5f730bef09316ffae38c5865774e5985",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\before_front.png": "ebe6ebae5d0b376cca221138e339c4e7a59b61c6efa962d1b4fc23e7f141101d",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\before_quarter.png": "557070d322c989c0180c0bb1b5726925e493f4b74ee053ede8038e0e688aeaa9",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\proofs\\before_side.png": "b1e1d2c843d79605c273e7b7c6751f05f432eebf787f10daafa74630f9593e05",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\game\\000-015.jpg": "3274b17056360f232798447ce6d83ffa8f8e520f0f22ec52957484976c77682e",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\game\\016-031.jpg": "a0e47b94966092b8253661e2e3d25ac04fcf63264008653cd24618fdb42d2704",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\game\\032-047.jpg": "a2d41330f43f70c4f52ccf58968a0fb4ea2aec0485f99bf6f615bbf5d4638552",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\game\\048-060.jpg": "2a05bf4f287a92b1047b1e56830356e7821337535f11294139287487b8e60374",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\quarter\\000-015.jpg": "4ec3529c6d44a6844e0a6dcd3757af0d9088bf4cc07e736b8465950df25fca01",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\quarter\\016-031.jpg": "8b6941685cea1d05f0d0d19bd508c42c4a201101c83172f39d4be27497ea95f7",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\quarter\\032-047.jpg": "ebb2e8d50432f75a87aa4f6252e90ec4cf9258ef04478678d1f5b9466bc3184e",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\quarter\\048-060.jpg": "fbf8645294d5cf4555e23fdbc155f4656533a37f6cb9542898de69253d510952",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\side\\000-015.jpg": "39c5aece1a4271289c0c7f48e5fff858e419e5445b8aff8df9cba4702f8a48eb",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\side\\016-031.jpg": "79113909ec6538c92347a0200c3a11a67d64c904107962c6bf593e2afd036b89",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\side\\032-047.jpg": "d8549e2918de47c219cc0ac354361533017b06ed2c42b4e9d13b67c7c147d7ad",
+    "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\banks\\side\\048-060.jpg": "70288a9d95034ef3a31ec083e61c479bc205a06b832310fedb8d6c039d73a1ed"
+  },
+  "videos": {
+    "game": {
+      "path": "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\axe_walk_game.mp4",
+      "sha256": "dcd4f94cbe0553624b0fc0dac82c6473d3390f89f5c17abeb2d6afe60e5d5fce",
+      "candidate_sha256": "de061f2c15b6efd6b511e57161a008ce1186662922c30c9f55a02d9e4a9f3a29",
+      "frames": 180,
+      "fps": 30,
+      "seconds": 6,
+      "unique_native_frames": 60,
+      "loop_repetitions": 3,
+      "resolution": [
+        320,
+        384
+      ]
+    },
+    "quarter": {
+      "path": "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\axe_walk_quarter.mp4",
+      "sha256": "56f0e557163009b5ebdbe5f15eeb49eaef2dc7adc777a5cbf43542c0c6c72e8f",
+      "candidate_sha256": "de061f2c15b6efd6b511e57161a008ce1186662922c30c9f55a02d9e4a9f3a29",
+      "frames": 180,
+      "fps": 30,
+      "seconds": 6,
+      "unique_native_frames": 60,
+      "loop_repetitions": 3,
+      "resolution": [
+        320,
+        384
+      ]
+    },
+    "side": {
+      "path": "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-fit-r1\\current_r2\\axe_walk_side.mp4",
+      "sha256": "e20ce50edf2acac790f23cd67dc1bf247a1f9daeb9c04597ed4fa3fa2a934ca7",
+      "candidate_sha256": "de061f2c15b6efd6b511e57161a008ce1186662922c30c9f55a02d9e4a9f3a29",
+      "frames": 180,
+      "fps": 30,
+      "seconds": 6,
+      "unique_native_frames": 60,
+      "loop_repetitions": 3,
+      "resolution": [
+        320,
+        384
+      ]
+    }
+  },
+  "visual_review_sha256": "94a0cdee7e1dda287c5c9acede9017c924d13b9b00e14ceba79587d421f8e04e",
+  "author_approved": false,
+  "changed": "Only displayed axe quaternion curves, constant -90degree local shaft roll; fixed grip origin and shaft line.",
+  "protected": {
+    "bones": 73,
+    "meshes": 64,
+    "original_actions": 173,
+    "maxima": {
+      "bone": 0.0,
+      "other_object": 0.0,
+      "cloth_value": 0.0,
+      "expected_axe": 2.0805188676309427e-06,
+      "shaft_line": 5.364418029785156e-07,
+      "grip_origin": 0.0
+    }
+  },
+  "baseline_direction": {
+    "min_forward": -0.07469592988491058,
+    "max_forward": 0.3874593675136566,
+    "min_lateral": 0.9527575373649597
+  },
+  "candidate_direction": {
+    "min_forward": 0.9218868352472782,
+    "max_lateral": 0.205086350440979
+  },
+  "limits": [
+    "Actual quarter-frame complete bone/object/cloth/weapon replay and half-frame equipped triangle crossings; not continuous collision or universal containment.",
+    "Pure right fist/shaft surface contact is intentional. Shaft line and palm anchor preserved, actual grip still inspected in rendered closeup.",
+    "Native mesh coordinates/topology/material-slot indices/UV/group weights/shape payload and rest bones compared. Arbitrary attribute/shader/modifier changes not universally fingerprinted.",
+    "No arm, wrist or finger changes. Source in-place travel/foot-floor/kinematic cloth limits retained. Author verdict pending.",
+    "Same-agent native image-bank inspection, no real-time playback or independent reviewer.",
+    "320x384 bank tiles and480px proofs viewed without platform resizing. Source hand/weapon occlusion and small game-scale details limit exterior assessment; larger unobstructed diagnostic views supplement it.",
+    "No change to original gait, in-place travel, foot/floor, baked-cloak crossfade or kinematic-cloth limitations. No new physics simulation.",
+    "Author approval pending; no sprite/export/install/runtime/game verification."
+  ],
+  "deployment": "None"
+}
