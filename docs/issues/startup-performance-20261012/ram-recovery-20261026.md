@@ -119,6 +119,17 @@ Retained local evidence is under `_work/ram-recovery-20261026-1/` and
 - Seven-file manifest: `e6ffbb1bd571633014a0a103ad738acf078f0acd17db7f07eb07378a3880b337`.
 - Seven expected targets: `c32f270732ff322b5176fa2d6760f86b33da6786b3881623c7037a21a5502df8`.
 
+## Final checkpoint, 23:10 UTC
+
+The guarded seven-file installer observed 151 samples over five minutes. Available
+physical RAM ranged from 7.007 to 8.265 GiB and never provided its stable 8.5 GiB
+G0 window. It refused before acquiring the install lock or writing game files.
+The final read measured 8.234 GiB available physical and 40.155 GiB available
+commitment. The install lock is free and the prior I1 cohort remains restored;
+the seven-file successor is qualified but uninstalled. No native test or
+installer is left running. Full final loading/placement/movement measurements
+remain pending. This is not a request for the author to perform the first launch.
+
 Existing placement hitches, Animals/Border Rider errors, native AV reports,
 required movement gaps and author visual/feel acceptance remain open. The
 separate Hospitaller read-deduplication candidate remains staged for its own
