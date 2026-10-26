@@ -12,7 +12,7 @@
          the game is not running; Steam is running; the BepInEx console is off; the install lock is free; a
          WORK_LOG.md claim names this run; the memory safety parameters are sane (Test-SafetyParameters: kill floors
          and commit margin at least 2 GB, an explicit cap within -JobMemoryMaxGB); at the start the available physical
-         RAM is at least -MinWorkingSetGB above -RamFloorGB and the commit headroom gives a job memory cap of at least
+         RAM covers the scenario's resident budget plus its reserve (or a larger -RamFloorGB), and commit headroom gives a job memory cap of at least
          -MinJobMemoryGB (both per scenario: Get-ScenarioMemoryNeed); C: has -MinFreeDiskGB free; baseline AbiCheck
          --native PASS; the harness DLL links (AbiCheck --plugin) and was built from committed source; the verdict
          inputs (known_issues.json, and s2_speed_targets.json for S2) are committed and clean, unless
@@ -98,9 +98,9 @@ param(
     [string]$WorkLogClaim = '',
     [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1/S4 480 s, S2/S3 900 s); else 150-3690
     [ValidateRange(20, 5000)][int]$StallMs = 100,
-    [double]$RamFloorGB = 7,          # start condition: physical RAM the preflight wants free for the author besides the scenario's need
-    [double]$MinJobMemoryGB = 0,      # 0: the scenario default (Get-ScenarioMemoryNeed: S0/S1/S4 12 GB, S2/S3 16 GB of commit cap)
-    [double]$MinWorkingSetGB = 0,     # 0: the scenario default (S0/S1/S4 4 GB, S2/S3 6 GB of physical RAM above -RamFloorGB)
+    [double]$RamFloorGB = 0,          # 0: scenario reserve (measured G0/S1/S2 4 GiB; unmeasured S0/S3/S4 7); positive: larger author reserve
+    [double]$MinJobMemoryGB = 0,      # 0: scenario commitment budget (G0/S0/S1/S4 12 GiB; S2/S3 16)
+    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2 5.5; unmeasured S0/S4 4, S3 6)
     [double]$CommitMarginGB = 8,      # commit headroom left to the rest of the system when the cap is sized (at least 2)
     [double]$JobMemoryMaxGB = 32,     # the commit cap never exceeds this
     [double]$JobMemoryCapGB = 0,      # explicit commit cap (overrides the headroom sizing; at most -JobMemoryMaxGB)
@@ -603,13 +603,17 @@ $availBytes = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::A
 $totalBytes = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::TotalPhysicalBytes() } else { [UInt64]((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory) }
 $commitAvail = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::AvailableCommitBytes() } else { [UInt64]((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory * 1KB) }
 $commitLimit = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::CommitLimitBytes() } else { [UInt64]((Get-CimInstance Win32_OperatingSystem).TotalVirtualMemorySize * 1KB) }
-$memNeed = Get-ScenarioMemoryNeed $Scenario $MinJobMemoryGB $MinWorkingSetGB
+$memNeed = $null; $physicalAdmission = $null; $physicalParameterError = $null
+try {
+    $memNeed = Get-ScenarioMemoryNeed $Scenario $MinJobMemoryGB $MinWorkingSetGB ([bool]$GraphicsStartup)
+    $physicalAdmission = Get-PhysicalMemoryAdmission $availBytes $memNeed $RamFloorGB $RamKillFloorGB
+} catch { $physicalParameterError = $_.Exception.Message }
 $cap = Get-JobMemoryCap $commitAvail $CommitMarginGB $JobMemoryCapGB $JobMemoryMaxGB
 $safety = @(Test-SafetyParameters $RamKillFloorGB $CommitKillFloorGB $CommitMarginGB $JobMemoryMaxGB $JobMemoryCapGB)
 Pre 'Memory safety parameters' ($safety.Count -eq 0) $(if ($safety.Count) { ($safety -join '; ') + ' (kill floors and the commit margin must be at least 2 GB; an explicit -JobMemoryCapGB at most -JobMemoryMaxGB)' } else { "-RamKillFloorGB $RamKillFloorGB, -CommitKillFloorGB $CommitKillFloorGB, -CommitMarginGB $CommitMarginGB, -JobMemoryMaxGB $JobMemoryMaxGB, -JobMemoryCapGB $(if ($JobMemoryCapGB -gt 0) { $JobMemoryCapGB } else { '0 (sized from the commit headroom)' })" })
-Pre 'RAM' (($availBytes / $gib - $RamFloorGB) -ge $memNeed.WorkingSetGB) ("start condition: available {0:N1} GB of {1:N1} GB physical, needs at least -RamFloorGB {2} GB + {4} GB for scenario {3}; during the run the game is killed when available RAM falls under {5} GB (-RamKillFloorGB) or the commit headroom under {6} GB (-CommitKillFloorGB), checked by a native watchdog every 100 ms and by the runner every 250 ms" -f ($availBytes / $gib), ($totalBytes / $gib), $RamFloorGB, $Scenario, $memNeed.WorkingSetGB, $RamKillFloorGB, $CommitKillFloorGB)
+Pre 'Available physical RAM (resident capacity)' ($null -ne $physicalAdmission -and $physicalAdmission.Ok) $(if ($physicalParameterError) { $physicalParameterError } else { "{0} profile: available {1:N2} GiB of {2:N2}; requires {3:N2} GiB = resident budget {4:N2} + reserve {5:N2}; shortfall {6:N2} GiB. Basis: {7}. Available includes reusable standby memory. Runtime kill floors unchanged: physical {8} / commit {9} GiB (100 ms native watchdog and 250 ms runner)." -f $physicalAdmission.Profile, $physicalAdmission.AvailableGB, ($totalBytes / $gib), $physicalAdmission.RequiredGB, $physicalAdmission.WorkingSetGB, $physicalAdmission.ReserveGB, $physicalAdmission.ShortfallGB, $physicalAdmission.Basis, $RamKillFloorGB, $CommitKillFloorGB })
 $capFits = ($cap / $gib) -ge $memNeed.JobGB -and ($JobMemoryCapGB -le 0 -or $cap -le ($commitAvail - $CommitMarginGB * 1GB))   # an explicit cap must also fit in the headroom
-Pre 'Commit headroom (job memory cap)' $capFits ("commit headroom {0:N1} GB of a {1:N1} GB commit limit; job commit cap {2:N1} GB ({3}); scenario {4} needs {5} GB" -f ($commitAvail / $gib), ($commitLimit / $gib), ($cap / $gib), $(if ($JobMemoryCapGB -gt 0) { 'set explicitly' } else { "headroom - $CommitMarginGB GB margin, at most $JobMemoryMaxGB GB" }), $Scenario, $memNeed.JobGB)
+Pre 'Available system commitment (job cap)' ($null -ne $memNeed -and $capFits) ("commit headroom {0:N1} GiB of a {1:N1} GiB commit limit; job commit cap {2:N1} GiB ({3}); scenario {4} needs {5} GiB. Commitment is distinct from resident RAM; cap plus margin must fit the commitment headroom." -f ($commitAvail / $gib), ($commitLimit / $gib), ($cap / $gib), $(if ($JobMemoryCapGB -gt 0) { 'set explicitly' } else { "headroom - $CommitMarginGB GiB margin, at most $JobMemoryMaxGB GiB" }), $Scenario, $memNeed.JobGB)
 foreach ($p in @(@($GamePath, $EvidenceRoot) | ForEach-Object { [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($_)) } | Sort-Object -Unique)) {
     $free = (New-Object IO.DriveInfo $p).AvailableFreeSpace / $gib
     Pre "Disk $p free" ($free -ge $MinFreeDiskGB) ("{0:N1} GB free (minimum {1} GB)" -f $free, $MinFreeDiskGB)

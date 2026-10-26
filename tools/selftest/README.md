@@ -360,9 +360,13 @@ Preflight refuses a real run when: the runner is not on `WinSta0\Default`; an ea
 `-Recover`); the game runs; Steam does not; the BepInEx console is on; the install lock is held; no WORK_LOG.md
 claim matches `-WorkLogClaim`; the memory safety parameters are out of range (`Test-SafetyParameters`:
 `-RamKillFloorGB`, `-CommitKillFloorGB` and `-CommitMarginGB` at least 2 GB, `-JobMemoryMaxGB` above 0, an explicit
-`-JobMemoryCapGB` not above it); at the start, available physical RAM is under `-RamFloorGB` (7) plus
-`-MinWorkingSetGB`, or the job commit cap is under `-MinJobMemoryGB` (per scenario, `Get-ScenarioMemoryNeed`: S0/S1
-4 GB and 12 GB, S2/S3 6 GB and 16 GB; policy values, the first S2 run measures the real need); a drive has less than
+`-JobMemoryCapGB` not above it); at the start, available physical RAM cannot cover the scenario's resident budget
+plus its reserve, or the job commit cap is under `-MinJobMemoryGB`. The measured G0/S1/S2 profiles below replace
+the former blanket 7 GiB reserve; unmeasured profiles retain it. `-RamFloorGB 0` selects the profile reserve;
+a positive value requests a larger author reserve and cannot go below the profile reserve or runtime kill floor.
+`-MinWorkingSetGB` and `-MinJobMemoryGB` accept explicit positive budgets; zero selects the profile. Negative and
+nonfinite budgets/reserves refuse; S3 explicit overrides still cannot lower its 16 GiB commit / 6 GiB resident
+minimums. A drive has less than
 `-MinFreeDiskGB` (15) free; baseline `AbiCheck --native` is not PASS; the harness DLL does not link (`AbiCheck
 --plugin`) or is not built from committed source; a verdict input (`known_issues.json` always, `s2_speed_targets.json`
 for S2) is untracked, modified or only staged (`Test-InputCommitted`; `-AllowUncommittedInputs` turns that into a NOTE,
@@ -380,6 +384,29 @@ job, the Chromium child included) are reported. Default timeout 480 s for S0
 and S1, 900 s for S2/S3 (`-TimeoutSeconds`, 150-3690); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
 driver's END line. The lock is taken for the timeout plus 10 minutes. The run-folder inputs are copied after the
 run state is saved; a failed copy writes `OVERALL REFUSED` and exits 3.
+
+Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
+
+| Scenario | Observed game peak resident RAM | Resident budget | Physical reserve | Required available RAM | Commitment budget |
+|---|---:|---:|---:|---:|---:|
+| G0 (`S0 -GraphicsStartup`) | 3.907 | 4.5 | 4 | 8.5 | 12 |
+| S1 | 4.555 | 5.5 | 4 | 9.5 | 12 |
+| S2 | 4.562 | 5.5 | 4 | 9.5 | 16 |
+| S0 without graphics | unmeasured | 4 | 7 | 11 | 12 |
+| S3 | unmeasured | 6 | 7 | 13 | 16 |
+| S4 | unmeasured | 4 | 7 | 11 | 12 |
+
+The observations are the actual installed I1 runs from 2026-10-22, retained under
+`_work/startup-resume-20261020-1/resume-20261021-2017-1/production-gait-layout-native-{g0,s1,s2}-1/CLOSED_NATIVE.json`
+(`memory.PeakWs`). Rounded budgets add at least 0.59 / 0.94 / 0.93 GiB to those peaks. They are admission
+estimates; new-candidate behavior still requires measurement. Available physical memory already includes reusable
+standby pages. Working sets include shared resident pages; commitment is a separate backing requirement, so the
+two columns must not be added. The former 13 GiB S2 gate was 7 GiB author reserve plus an unmeasured 6 GiB budget,
+not an observed game requirement. No new process is entitled to consume the reserve: the unchanged watchdog
+aborts the job if other work pushes available physical RAM below 4 GiB or commit headroom below 8 GiB.
+
+The same production calculator is exercised by `test_memory_admission.ps1` (including exact boundaries,
+one-byte deficits, larger author reserves, raised kill floors, invalid inputs and retained S3 safety).
 
 `-Recover <run folder>` refuses while that run's runner is still alive, while a Stronghold process runs, or while
 another session holds the lock. It continues under the dead runner's lock (or takes a new one), archives the test

@@ -363,19 +363,57 @@ function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [dou
 }
 
 <#
-  The preflight memory minimums of a scenario, in GB: JobGB = the job commit cap it needs, WorkingSetGB = the available
-  physical RAM it needs above -RamFloorGB. Explicit values (> 0) win. Defaults are policy, not measurements: S0/S1
-  12 / 4, S2 16 / 6 (S2 places about 27 units and realizes Vanguard art pages of hundreds of MB each, 19:06 log); the
-  first S2 run measures its real need (BZSTAT counter topic=s2-memory after every placement and leg).
-  S3 retains at least the S2 16 / 6 profile, including explicit overrides; it probes native economic setup/employment only.
+  Separate commitment and resident-capacity budgets, in GiB. The 2026-10-22 installed I1 runs measured game peak
+  working sets G0=3.907, S1=4.555, S2=4.562 GiB. Budgets round up to 4.5 / 5.5 / 5.5 (at least 0.59 / 0.94 / 0.93
+  GiB allowance), plus a 4 GiB physical reserve matching the unchanged runtime kill floor. These are conservative
+  admission estimates, not guarantees for a new candidate. The commitment budgets remain 12 / 12 / 16 GiB.
+  Unmeasured S0 without graphics, S3 and S4 retain their prior 7 GiB reserve and 4 / 6 / 4 GiB physical budgets.
+  Explicit positive JobGB/WorkingSetGB overrides win; zero selects the profile. S3 still cannot go below 16 / 6.
 #>
-function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0) {
-    $job = 12; $ws = 4
+function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0, [bool]$GraphicsStartup = $false) {
+    foreach ($value in @($JobGB, $WorkingSetGB)) {
+        if ([double]::IsNaN($value) -or [double]::IsInfinity($value) -or $value -lt 0) {
+            throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
+        }
+    }
+    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4')) { throw "Unknown memory scenario '$Scenario'." }
+    if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
+    $job = 12; $ws = 4; $reserve = 7; $measured = $false
     if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
+    if ($Scenario -in @('S1', 'S2')) { $ws = 5.5; $reserve = 4; $measured = $true }
+    if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
     if ($Scenario -eq 'S3') { $job = [Math]::Max(16, $job); $ws = [Math]::Max(6, $ws) }
-    return [pscustomobject]@{ JobGB = [double]$job; WorkingSetGB = [double]$ws }
+    return [pscustomobject]@{
+        JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
+        Profile = $(if ($GraphicsStartup) { 'G0' } else { $Scenario })
+        Basis = $(if ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+    }
+}
+
+<# Physical admission only: available RAM already includes reusable standby pages. Commitment is checked separately.
+   Reserve override 0 selects the scenario profile. A positive override cannot reduce its reserve or the runtime
+   kill floor; larger author reserves remain available. Raising the runtime kill floor also raises the auto reserve. #>
+function Get-PhysicalMemoryAdmission([UInt64]$AvailablePhysicalBytes, $MemoryNeed, [double]$RamFloorGB = 0, [double]$RamKillFloorGB = 4) {
+    foreach ($value in @($RamFloorGB, $RamKillFloorGB)) {
+        if ([double]::IsNaN($value) -or [double]::IsInfinity($value) -or $value -lt 0) {
+            throw 'Physical reserve and kill floor must be finite and nonnegative (reserve 0 selects the profile).'
+        }
+    }
+    $minimum = [Math]::Max($MemoryNeed.ReserveGB, $RamKillFloorGB)
+    if ($RamFloorGB -gt 0 -and $RamFloorGB -lt $minimum) {
+        throw "-RamFloorGB $RamFloorGB GiB is below the $minimum GiB minimum reserve for $($MemoryNeed.Profile); use 0 for its automatic reserve."
+    }
+    $reserve = $(if ($RamFloorGB -gt 0) { $RamFloorGB } else { $minimum })
+    $required = $reserve + $MemoryNeed.WorkingSetGB
+    $available = $AvailablePhysicalBytes / 1GB
+    return [pscustomobject]@{
+        Ok = $AvailablePhysicalBytes -ge [Math]::Ceiling($required * 1GB)
+        AvailableGB = $available; RequiredGB = $required; ReserveGB = $reserve
+        WorkingSetGB = $MemoryNeed.WorkingSetGB; ShortfallGB = [Math]::Max([double]0, $required - $available)
+        Profile = $MemoryNeed.Profile; Basis = $MemoryNeed.Basis
+    }
 }
 
 <# True when WORK_LOG.md has a line that contains $Claim and is not struck through (~~). #>
