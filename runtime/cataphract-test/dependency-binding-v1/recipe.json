@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "revision": "units-0.1.79-binding-1",
+  "catSource": "e09e59fd2ce05ba29aff375e4c1428f21fc66f5b",
+  "catDllSha256": "fa8e2cc339cc36033e48987c80dde70f1d01d7faac836033c06a75e5c107249b",
+  "oldUnitsSource": "b9413082c4b8c5339ee6d541ddf7c46bd2fc2ca1",
+  "newUnitsSource": "159501574fb7a81ff6cd33510ce802ffae179ee9",
+  "oldUnitsSha256": "442ae56e0193f7a4135a7db54bdba8b708d5743e4c092edd47af9d4214e96554",
+  "newUnitsSha256": "1f0d1c83ed8aa9be3c8c5518444bf06fa6a792bba1781356d27776a73fccd83d",
+  "originalManifestSha256": "97014938375f38623ac8979bf7ae04fdb1ca3b5479c31847b10a92ddddd778f4",
+  "originalQualificationSha256": "3b2841e26174a882d5482cfc5894d7992ee0f26231adb2c3d3ee4a5328785ae6",
+  "checksFiles": {
+    "Checks.dll": "543471f38437d41f55420a54c97088169ba955de19635acc8ea508c7bedaeee9",
+    "Checks.deps.json": "1805718bc5dba76f5b8b128bffa668985d26bdc4c6696d3734d2cf6203e4809e",
+    "Checks.runtimeconfig.json": "3c0bf772b95c93363a0a14e5df78e4ec408c90f04cb7103205af97b2d276fab0",
+    "Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6"
+  },
+  "unchangedSourceFiles": [
+    "runtime/units/src/UnitSprites.cs",
+    "runtime/units/src/UnitPlacement.cs",
+    "runtime/units/src/UnitCatalog.cs",
+    "runtime/shared/CataphractVariantState.cs"
+  ],
+  "clockMetadata": "_work/artclockprod1/metadata/ASSEMBLY_METADATA.json",
+  "clockMetadataSha256": "fef09d311ad33cc4a858d396d7aaccb24a3eea154c16683fe6dcc6f0cb2c7cdc",
+  "i3ManifestSha256": "ac8122db6cb1b019ddf9f7334b3fe31efd8b6ac8121951ddb1d3434a443cd4ce",
+  "i3ExpectedSha256": "4982af4f4d5311c0b3a5be2e6b936ba62f7c562eac3770dda842281f22bf29f2"
+}
