@@ -52,17 +52,21 @@ def main():
         while True:
             if (O/'STOP').exists():write(O/'JOB.json',{'state':'STOP_REQUESTED','source':ref});return
             physical,commit=available()
-            if not game_running() and physical>11.5*2**30 and commit>12*2**30:break
+            # A short pilot measures this producer's actual peak under the same
+            # four-GiB kill guard. It may start at the already-used bounded
+            # native-pilot admission instead of waiting on the full-job estimate.
+            admission=8.5 if a.pilot else 11.5
+            if not game_running() and physical>admission*2**30 and commit>12*2**30:break
             write(O/'JOB.json',{'state':'WAITING_FOR_GAME_OR_RESOURCE_RESERVE','source':ref,'physical_bytes':physical,'commit_bytes':commit});time.sleep(15)
         assert all(sha(Path(p))==v for p,v in pins.items()),'Producer changed during bake'
         attempt=1
         while (folder/f'job{attempt}.json').exists():attempt+=1
         command=['C:/Program Files/Blender Foundation/Blender 4.4/blender.exe','--background','--factory-startup','-t','2','--python-exit-code','1','--python',str(H/'export_action.py'),'--','--action',item['action'],'--out',str(O),'--producer',ref]
         if a.pilot:command+=['--limit','2']
-        tail=collections.deque(maxlen=800);start=time.monotonic();record={'source':ref,'command':command,'started':time.time(),'state':'RUNNING','minimum_physical':physical,'minimum_commit':commit}
+        tail=collections.deque(maxlen=800);start=time.monotonic();record={'source':ref,'command':command,'started':time.time(),'state':'RUNNING','initial_physical':physical,'initial_commit':commit,'minimum_physical':physical,'minimum_commit':commit,'pilot':a.pilot,'physical_kill_GiB':4}
         log=(folder/f'job{attempt}.log').open('w',encoding='utf8');err=(folder/f'job{attempt}.err').open('wb')
         child=subprocess.Popen(command,cwd=R,env=env,stdout=subprocess.PIPE,stderr=err,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-        record['pid']=child.pid;write(folder/f'job{attempt}.json',record)
+        record['pid']=child.pid;write(folder/f'job{attempt}.json',record);write(O/'JOB.json',record)
         k=ctypes.windll.kernel32;handle=k.OpenProcess(0x0200|0x0400,False,child.pid)
         if handle:k.SetProcessAffinityMask(handle,ctypes.c_size_t(49152 if os.cpu_count()>=16 else 3));k.CloseHandle(handle)
         def collect():
