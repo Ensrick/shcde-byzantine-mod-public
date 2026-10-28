@@ -19,13 +19,24 @@ The4GiB kill guard remains mandatory. If the game opens, the renderer stops its
 own process and retains a checkpoint; resume with the same committed producer
 only after the user session closes. Do not touch another application/process.
 
-The two-phase mace-rest pilot closed successfully:54,133,826 bytes in80 streams,
-81.06/109.86seconds per phase;11.02GiB initial available RAM and4.33GiB minimum.
+The two-phase mace-rest pilot closed successfully:54,133,826 bytes in80 streams.
 Actual C# validation passed1280 packet hashes/decodes and1152 body/shadow
-compositions. All six two-phase/eight-facing body/shadow sheets were inspected.
-This is a finite transport check, not complete-action or game acceptance. At the
-measured rate the full1504 source phases may take roughly1–2 days and~40GiB;
-actual sources/resources can change that estimate. Preserve the200GiB C reserve.
+compositions, and all six sheets were inspected. This is a finite transport check.
+
+The author requested an attempt with current RAM. The full producer is now active:
+Blender47020/supervisor44540, mace-walk phases1–3 at86.625/118.141/117.640seconds.
+Twenty-four samples observed a minimum4.927GiB physical reserve and maximum
+7.970GiB renderer working set; the unchanged4GiB stop guard remains. Do not state
+the earlier pilot projection as a fixed ETA or confuse these phases with a closed
+action. See `actual_production_measurement.json` and the actual live progress.
+
+The finite `continue_export.py` helper waits for the existing owned supervisor; it
+never starts a second simultaneous renderer. It may resume the exact frozen826
+producer after recognized game/resource/time preemption, at most8 times and only
+within its bounded continuation window. Unknown failures or STOP remain stopped.
+Read CONTINUATION.json/CONTINUATION_LOCK.json and actual process identity before
+starting another job. This helper changes no producer/recipe/admission/watchdog
+and never installs or launches the game.
 
 1. Complete the seventeen native banks. The driver verifies retained packet
    hashes, original sources/fists/actions/material graphs, exact native cadence
