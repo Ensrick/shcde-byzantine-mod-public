@@ -35,6 +35,19 @@ changes rotate snapshots, never the live modifier hierarchy. True other-part
 materials remain on secondary rays. Numeric means alone cannot approve contact
 edges, occlusion, alpha, owner masks or a complete action.
 
+`loadout.py` and `shield_select.py` assemble native choices on the original
+action source. Deaths retain the native R72 carrier/parts; they do not copy the
+round-only ground lift onto a larger shield. `contact_audit.py` records finite
+surface checks separately from original pose/fist/source preservation.
+
+`capture.py` generalizes the native transport into actual-slot, evaluated mesh
+snapshots and cropped PBR output. It also snapshots/turns shader object-coordinate
+frames. Team eligibility uses the same model-authored R101/R114 shader route as
+the accepted first test; beauty alpha is retained separately. Camera-depth AOVs
+are divided by their own native constant-AOV coverage for transparent decals,
+never by beauty alpha. See `FAILURES.md` for the reproduced rejected shortcuts.
+`tiled_capture.py` is a pending speed/fidelity pilot, not a qualified exporter.
+
 Current logs and partial/failed evidence are under the owned ignored
 `_work/cataphract-full-variants-20261028/`. Disposable proof pixels are under
 `C:/CodexArtReviews/byzantine-cataphract-variant-transport-20261028`, with required

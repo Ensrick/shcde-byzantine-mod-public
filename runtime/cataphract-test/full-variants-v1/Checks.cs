@@ -13,8 +13,10 @@ internal static class Checks
     { bool refused=false;try{action();}catch(InvalidDataException){refused=true;}Yes(refused,what); }
     private static byte[] Signed(byte[] body)
     { using(var sha=SHA256.Create())return body.Concat(sha.ComputeHash(body)).ToArray(); }
-    private static void Main()
+    private static void Main(string[] args)
     {
+        if(args.Length>0)
+        {if(args.Length!=4||args[0]!="--layers"||args[2]!="--out")throw new ArgumentException("Expected --layers DIRECTORY --out DIRECTORY");LayerChecks.RunNative(args[1],args[3]);return;}
         var finishPositions=new System.Collections.Generic.HashSet<string>();
         for(int seed=0;seed<256;seed++)
         {
@@ -81,5 +83,6 @@ internal static class Checks
         var rows=Enumerable.Range(0,84).Select(i=>Enumerable.Range(1,8).Select(p=>multi.Assign(i*8+p,p)).ToArray()).ToArray();
         for(int p=0;p<8;p++)for(int i=0;i<84;i+=7)Yes(rows.Skip(i).Take(7).Count(row=>row[p].Finish==Finish.FireGilded)==1,"Per-player finish bag");
         Console.WriteLine($"PASS {checks} production-state assertions; 256 seeds, 989184 draws, 23 shields/six coats/two weapons/two styles/6:1 finishes; save/corruption/migration/player checks. Integration/graphics/save-hook execution not measured.");
+        LayerChecks.Run();
     }
 }
