@@ -1,6 +1,6 @@
 # Full Cataphract appearance state
 
-2026-10-28: **offline candidate; not integrated or installed.** The author said
+2026-10-28: **integrated offline candidate; not installed.** The author said
 “it worked, we need all the variants.” This accepts the installed first test
 and authorizes the next stage. It does not accept a not-yet-installed full pool.
 
@@ -39,8 +39,8 @@ save migration from new recruitment. Render-order assignment is forbidden.
 
 Art authority and all source hashes are in
 `art/cataphract/production/full_variants_20261028/inputs.json`.
-Full export, bounded cache, integration, committed upgrade, native launch and
-author acceptance remain open. The accepted installed first test is untouched.
+Full export, committed upgrade, native cache/save/launch verification and author
+acceptance remain open. The accepted installed first test is untouched.
 
 The candidate now includes `NativeAssets.cs`, a hash-indexed bounded part reader,
 and `FrameCache.cs`, two background decoders/compositors plus Unity-thread-only
@@ -59,9 +59,30 @@ activation still require actual game verification. Metadata tests guard the exac
 new private identity field, original public method shapes and Load's same-type
 call graph; ordinary carriers remain excluded by the existing exact tag bridge.
 
-`build_candidate.py --attempt N --ref COMMIT` verifies committed inputs, current
-official dependencies, actual installed contracts and safe persistent-environment
-invariants, then runs the real state/codec tests and candidate native ABI check.
+`build_candidate.py --attempt N --ref COMMIT` exports the exact committed sources
+to its owned qualification directory, builds that export, verifies current official
+dependencies, actual installed contracts and safe persistent-environment invariants,
+then runs the real state/codec tests, candidate native ABI and packaging/log guards.
 It is not an installer. First uncommitted compilation passed with0 warnings;
 639 existing clock/metadata controls and21 additional actual metadata/negative
 controls passed. No native-hook/cache/save/graphics success is inferred.
+
+`release.py verify --qualification FILE --bank DIRECTORY --out DIRECTORY` requires
+all seventeen closed banks, checks complete source/producer/file identities, and
+runs the qualified C# decoder against every actual packet. `package` additionally
+takes `--ref COMMIT --verification VERIFIED.json`, verifies the accepted fallback,
+and creates content-verified hardlinks for the maintained installer's exact manifest.
+It retains all fallback art and only rebinds its two metadata files if the currently
+qualified Units hash requires it. `install --bundle DIRECTORY --out DIRECTORY`
+requires a separate committed live-install claim, fresh reserve/currency checks,
+the original exact baseline and the maintained lock/journal/backup/whole-ABI tool.
+These commands do not launch or certify the game. Full output visual self-review
+must precede promotion; use the supported silent native runner afterward.
+
+The new local `check_session.py` distinguishes0.2 load/route readiness from actual
+new enrollment and composed post-camera assignments. Its optional cycle check
+requires one complete observed84-recruit same-owner group; the persistence check
+requires a nonempty exact serialized payload to be observed loading back. All
+diagnostics are bounded: the first84 enrollments per map, sparse cache counters,
+and one digest per actual serialize/load callback. Synthetic gate tests establish
+refusal behavior only. They do not establish native activation or pixels.

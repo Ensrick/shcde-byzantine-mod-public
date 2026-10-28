@@ -119,6 +119,26 @@ namespace ByzantineCataphractVariants
             foreach(var bank in banks.Values.Where(b=>b.Index!=null&&counter-b.Used>4096))bank.Index=null;
             return frame;
         }
+        internal string VerifyComplete()
+        {
+            long packets=0,encoded=0;int compositions=0;
+            foreach(var action in actions.Values.OrderBy(v=>v.Name,StringComparer.Ordinal))
+            {
+                string[] keys=banks.Keys.Where(k=>k.StartsWith(action.Name+"/",StringComparison.Ordinal)).Select(k=>k.Substring(action.Name.Length+1)).ToArray();
+                for(int slot=0;slot<action.Phases*8;slot++)foreach(string key in keys)
+                {
+                    byte[] packet=Read(action.Name,key,slot);encoded+=packet.Length;packets++;
+                    if(key.StartsWith("shadow_",StringComparison.Ordinal))NativeShadow.Read(packet,action.Width,action.Height);
+                    else using(var stream=new MemoryStream(packet,false))
+                    {var layer=NativeLayer.Read(stream,packet.Length);if(layer.X+layer.Width>action.Width*2||layer.Y+layer.Height>action.Height*2)throw new InvalidDataException("Native part exceeds its action canvas.");}
+                }
+                foreach(int phase in new[]{0,action.Phases/2,action.Phases-1}.Distinct())for(int face=0;face<8;face++)
+                    foreach(Armor armor in new[]{Armor.Lamellar,Armor.Scale})foreach(Finish finish in new[]{Finish.Steel,Finish.FireGilded})foreach(byte shield in new byte[]{0,10,16})
+                    {Compose(action.Name,phase*8+face,new Appearance(Coat.Black,Weapon.Mace,armor,finish,shield),1);compositions++;}
+                foreach(var bank in banks.Values)bank.Index=null;
+            }
+            return "PASS "+packets+" complete actual native packet checksums/decodes, "+compositions+" source-phase/facing/style/finish/shield-envelope compositions; "+encoded+" bytes. Unity/cache/native save/hook/launch and author acceptance remain separate.";
+        }
         public void Dispose(){cached.Clear();foreach(var bank in banks.Values)bank.Index=null;bytes=0;}
     }
     internal static class NativeShadow

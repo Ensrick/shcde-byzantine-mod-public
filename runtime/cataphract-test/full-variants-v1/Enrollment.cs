@@ -24,7 +24,7 @@ namespace ByzantineCataphractTest
         private readonly Queue<int> order=new Queue<int>();
         private Add add;private Remove remove;private Clear clear;
         private bool registered,disposed,corrupt;private string loadedDigest;
-        private long enrolled,imported,removed;private int epoch;
+        private long enrolled,imported,removed;private int epoch,epochEnrolled;
         internal Enrollment(UnitsBridge bridge,object engineLock,ManualLogSource log)
         {this.bridge=bridge;this.engineLock=engineLock;this.log=log;}
         internal void Install()
@@ -32,7 +32,7 @@ namespace ByzantineCataphractTest
             try
             {
                 if(!ModSaveDataAPI.Instance.RegisterModDataHandler(SaveKey,context=>
-                {lock(engineLock){Drain(100000);if(corrupt)throw new InvalidDataException("Refusing to overwrite rejected Cataphract appearance data.");return state.Save();}},
+                {lock(engineLock){Drain(100000);if(corrupt)throw new InvalidDataException("Refusing to overwrite rejected Cataphract appearance data.");byte[] bytes=state.Save();log.LogInfo("[CAT_VARIANTS] appearance-serialize epoch="+epoch+" count="+state.Count+" pending="+pending.Count+" sha256="+NativeAssets.Hash(bytes));return bytes;}},
                 (bytes,context)=>
                 {
                     lock(engineLock)
@@ -70,7 +70,7 @@ namespace ByzantineCataphractTest
         {clear(self);try{if(bridge.Owns(self))lock(engineLock)Reset();}catch(Exception error){Fault(error);}}
         private void Fault(Exception error)
         {lock(engineLock){if(corrupt)return;corrupt=true;log.LogError("[CAT_VARIANTS] enrollment refused; original identity result preserved, appearance save disabled for this map: "+error);}}
-        private void Reset(){state.Clear();pending.Clear();order.Clear();loadedDigest=null;corrupt=false;epoch++;}
+        private void Reset(){state.Clear();pending.Clear();order.Clear();loadedDigest=null;corrupt=false;epochEnrolled=0;epoch++;}
         private static unsafe bool Owner(int global,out int player)
         {
             player=0;int id=GameUnitManagerAPI.Instance.GetByGlobalId(global);
@@ -93,8 +93,8 @@ namespace ByzantineCataphractTest
                     if(!bridge.Owns(identities)||!identities.TryGet(global,out var variant)||variant?.Key!="byzantine:cataphract")
                     {pending.Remove(global);order.Dequeue();continue;}
                     if(!Owner(global,out int player)){order.Dequeue();order.Enqueue(global);continue;}
-                    Appearance look=state.Assign(global,player);pending.Remove(global);order.Dequeue();enrolled++;
-                    if(enrolled<=32)log.LogInfo("[BZSTAT] profile writer=CataphractVariants identity=successful-saved-Add global="+global+" owner="+player+" coat="+look.Coat+" weapon="+look.Weapon+" armor="+look.Armor+" finish="+look.Finish+" shield="+look.Shield+" epoch="+epoch);
+                    Appearance look=state.Assign(global,player);pending.Remove(global);order.Dequeue();enrolled++;epochEnrolled++;
+                    if(epochEnrolled<=84)log.LogInfo("[BZSTAT] profile writer=CataphractVariants identity=successful-saved-Add global="+global+" owner="+player+" coat="+look.Coat+" weapon="+look.Weapon+" armor="+look.Armor+" finish="+look.Finish+" shield="+look.Shield+" epoch="+epoch+" sequence="+epochEnrolled);
                 }
             }
         }

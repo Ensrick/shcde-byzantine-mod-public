@@ -1,0 +1,77 @@
+# Continue the accepted Cataphract full-pool build
+
+The author's request is **all approved variants in game**, preserving the accepted
+animations. This task is not complete. The working installed0.1.0/fa8 build remains
+untouched. No native launch or game write has occurred in this preparation.
+
+The full owned bake supervisor was started with producer
+`826179ba507e59334417179da7214797dd2d8a75`:
+
+```
+<bundled Python> -X utf8 art/cataphract/production/full_variants_20261028/run_production.py --ref 826179ba507e59334417179da7214797dd2d8a75 --out _work/cataphract-full-variants-20261028/bank_measured_pilot_1
+```
+
+Inspect that root's `JOB.json`, each action's `jobN.json`, `progress.json` and
+`receipt.json`, plus actual process identity, before launching anything else.
+The original calling exec session was52653. It may wait for the game to close or
+the11.5GiB physical/12GiB commit admission. Never run a second owned GPU worker.
+The4GiB kill guard remains mandatory. If the game opens, the renderer stops its
+own process and retains a checkpoint; resume with the same committed producer
+only after the user session closes. Do not touch another application/process.
+
+The two-phase mace-rest pilot closed successfully:54,133,826 bytes in80 streams,
+81.06/109.86seconds per phase;11.02GiB initial available RAM and4.33GiB minimum.
+Actual C# validation passed1280 packet hashes/decodes and1152 body/shadow
+compositions. All six two-phase/eight-facing body/shadow sheets were inspected.
+This is a finite transport check, not complete-action or game acceptance. At the
+measured rate the full1504 source phases may take roughly1–2 days and~40GiB;
+actual sources/resources can change that estimate. Preserve the200GiB C reserve.
+
+1. Complete the seventeen native banks. The driver verifies retained packet
+   hashes, original sources/fists/actions/material graphs, exact native cadence
+   and all facings. Do not change approved motion, shape, textures or physics.
+   All17 full receipts are required before `CLOSED.json`/`CATV1` can exist.
+   A pilot receipt is not a release. Preserve failures before repairs.
+2. Commit current owned runtime-test additions, then run `build_candidate.py`
+   from that exact ref. Historical qualification source57629034 passed all7
+   steps: official2.14.3 currency,1730061 state assertions,30 codec controls,
+   639 existing +21 actual metadata controls,0-warning build and candidate
+   native ABI. Persistent environment and dependency pins stayed unchanged.
+   Newer source needs its own qualification; old results are not live proof.
+3. Run actual `Checks.dll --verify-full BANK_ROOT --out EVIDENCE_ROOT` on the
+   closed banks. It verifies every indexed packet checksum/decoder and samples
+   native compositions across actions/phases/facings/styles/finishes/shapes.
+   Complete the required whole-action multi-facing output self-review and keep
+   the author/art/game verdicts separate. Dispose generated full-frame media.
+4. Prepare a small owned upgrade recipe; **no full-pool packager/installer has
+   been executed yet**. Retain the accepted fallback `art` folder. Add only the
+   closed variant `.bin`/`.bin.idx` files, `catalog.tsv`/`catalog.sha256`, committed
+   candidate DLL/info and necessary exact dependency metadata. Avoid another
+   whole30–40GiB staging copy: content-verified hardlinks on C are appropriate.
+   The maintained `tools/abi/install_abi_migration.py` supports explicit
+   `replaces` hashes for existing targets and exact new-file rows. Do not replace
+   that tool or bypass its lock, journal, backup, protected inventory and ABI.
+5. Fresh dependency currency and exact cohort hashes are mandatory. If Units or
+   SE changed, requalify the actual guard/contracts. Preserve foreign staged code
+   and the other chat's `dependency-binding-v1` work. Claim the installation in
+   WORK_LOG separately; the current claim is source/preparation only. Check actual
+   C free space for the remaining installation peak before any>1GiB operation.
+6. Install from committed source with rollback, then run whole native ABI after
+   every game write. Use the maintained supported silent G0/S1/S2 native runner,
+   respecting current sessions/lock/resource limits. Verify actual menu progress,
+   exact enrollments including offscreen recruitment, complete variant assignments,
+   ordinary-Knight exclusion, owner remapping, separate save/reload persistence,
+   simulation clocks, texture/cache behavior and post-camera assignment where
+   feasible. Record timings/memory and preserve raw failures. A ready log/build
+   or metadata pass does not establish application/feature success.
+7. Only after installed-candidate programmatic checks give the author a concise
+   full-pool QA list. Expect6 horse colors,23 shield designs, both outfits and
+   weapons,1gold in each fresh7; each aligned84-recruit cycle has12gold,14per
+   coat and42of each weapon, with one gold per horse/weapon pair. Source/save
+   assigned appearances must survive reload. Author full-pool acceptance remains
+   pending until the author's actual verdict; update only owned U-CAT rows.
+
+No balance, audio, UI, existing-unit, native dependency or third-party binary
+change is part of this appearance expansion. No desktop/GUI automation or normal
+game launch. The full source and failure history are in the art producer's README,
+FAILURES, SELF_REVIEW and PROGRESS files, not in disposable review folders.

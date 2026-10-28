@@ -1,6 +1,6 @@
 """Committed-source candidate checks; safe child settings, no installation."""
 from pathlib import Path
-import argparse,hashlib,json,os,subprocess,time,winreg
+import argparse,hashlib,json,os,subprocess,sys,time,winreg
 H=Path(__file__).resolve().parent;R=H.parents[2];GAME=Path('C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition')
 p=argparse.ArgumentParser();p.add_argument('--attempt',type=int,required=True);p.add_argument('--ref',required=True);a=p.parse_args()
 W=R/'_work/cataphract-full-variants-20261028'/f'runtime_checks_{a.attempt}';W.mkdir(exist_ok=False)
@@ -16,15 +16,21 @@ def persistent():
     return rows
 def pins():return {p.relative_to(GAME).as_posix():sha(p) for parent in ['BepInEx/core','BepInEx/plugins','BepInEx/patchers','Stronghold Crusader Definitive Edition_Data/Managed'] for p in sorted((GAME/parent).rglob('*.dll'))}
 ref=subprocess.check_output(['git','-C',str(R),'rev-parse',a.ref+'^{commit}']).decode().strip()
+export=W/'source';export.mkdir();exported={}
 for prefix in ['runtime/cataphract-test/full-variants-v1','runtime/cataphract-test/src/ActionClock.cs','runtime/cataphract-test/src/ArtBank.cs','runtime/cataphract-test/checks/Program.cs']:
     for name in subprocess.check_output(['git','-C',str(R),'ls-tree','-r','--name-only',ref,'--',prefix]).decode().splitlines():
-        assert (R/name).read_bytes().replace(b'\r\n',b'\n')==subprocess.check_output(['git','-C',str(R),'show',ref+':'+name]),('Uncommitted input',name)
+        frozen=subprocess.check_output(['git','-C',str(R),'show',ref+':'+name])
+        assert (R/name).read_bytes().replace(b'\r\n',b'\n')==frozen,('Uncommitted input',name)
+        destination=export/name;destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(frozen);exported[name]=sha(destination)
+binary_home=export/H.relative_to(R)
 before=persistent();dependencies=pins();steps=[]
 commands=[['pwsh','-NoProfile','-NonInteractive','-File',str(R/'tools/dependencies/check_script_extender.ps1'),'-GamePath',str(GAME),'-OutputPath',str(W/'currency.json')]]
 for project in ['Variants','Checks','VariantContract']:
-    commands.append(['dotnet','build',str(H/(project+'.csproj')),'-c','Release','--nologo','/m:1','/nodeReuse:false','-p:UseSharedCompilation=false','-p:ContinuousIntegrationBuild=true','-p:SourceRevisionId='+ref])
-    if project!='Variants':commands.append(['dotnet',str(H/'bin/Release/net9.0'/(project+'.dll'))])
-commands.append(['dotnet',str(R/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll'),'--game',str(GAME),'--plugin',str(H/'bin/Release/net481/ByzantineCataphractTest.dll'),'--native','--json',str(W/'candidate-abi.json')])
+    commands.append(['dotnet','build',str(binary_home/(project+'.csproj')),'-c','Release','--nologo','/m:1','/nodeReuse:false','-p:UseSharedCompilation=false','-p:ContinuousIntegrationBuild=true','-p:SourceRevisionId='+ref])
+    if project!='Variants':commands.append(['dotnet',str(binary_home/'bin/Release/net9.0'/(project+'.dll'))])
+commands.append(['dotnet',str(R/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll'),'--game',str(GAME),'--plugin',str(binary_home/'bin/Release/net481/ByzantineCataphractTest.dll'),'--native','--json',str(W/'candidate-abi.json')])
+commands.append([sys.executable,'-X','utf8',str(binary_home/'check_session.py'),'--test'])
+commands.append([sys.executable,'-X','utf8',str(H/'test_release.py'),'--out',str(W/'release_guards')])
 try:
     for index,command in enumerate(commands):
         start=time.monotonic();result=subprocess.run(command,cwd=R,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240,creationflags=subprocess.CREATE_NO_WINDOW)
@@ -33,6 +39,8 @@ try:
         if result.returncode:raise SystemExit(result.returncode)
         if index==0:assert json.loads((W/'currency.json').read_text(encoding='utf8'))['current']
     assert dependencies==pins(),'Dependency drift; candidate must be requalified'
+    dll=binary_home/'bin/Release/net481/ByzantineCataphractTest.dll'
+    (W/'qualification.json').write_text(json.dumps({'passed':True,'sourceCommit':ref,'sourceExport':exported,'dll':str(dll),'dll_sha256':sha(dll),'info':str(binary_home/'info.json'),'info_sha256':sha(binary_home/'info.json'),'checks':str(binary_home/'bin/Release/net9.0/Checks.dll'),'checks_sha256':sha(binary_home/'bin/Release/net9.0/Checks.dll'),'dependencyPins':dependencies,'currency':json.loads((W/'currency.json').read_text(encoding='utf8')),'state':'QUALIFIED_OFFLINE_NOT_INSTALLED'},indent=2)+'\n',encoding='utf8')
 finally:
     after=persistent();(W/'result.json').write_text(json.dumps({'source':ref,'steps':steps,'dependency_pins':dependencies,'persistent_environment_unchanged':before==after,'safe_child_dotnet_defaults':True,'source_sha256':{p.name:sha(p) for p in H.iterdir() if p.is_file()},'status':'OFFLINE_ONLY_NATIVE_HOOK_CACHE_SAVE_RENDER_LAUNCH_ACCEPTANCE_PENDING'},indent=2)+'\n',encoding='utf8')
     assert before==after
