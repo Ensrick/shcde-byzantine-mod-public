@@ -32,25 +32,33 @@ actual sources/resources can change that estimate. Preserve the200GiB C reserve.
    and all facings. Do not change approved motion, shape, textures or physics.
    All17 full receipts are required before `CLOSED.json`/`CATV1` can exist.
    A pilot receipt is not a release. Preserve failures before repairs.
-2. Commit current owned runtime-test additions, then run `build_candidate.py`
-   from that exact ref. Historical qualification source57629034 passed all7
-   steps: official2.14.3 currency,1730061 state assertions,30 codec controls,
-   639 existing +21 actual metadata controls,0-warning build and candidate
-   native ABI. Persistent environment and dependency pins stayed unchanged.
-   Newer source needs its own qualification; old results are not live proof.
+2. Runtime source93f6cf34521880d3639897c5e1229069c0c8847a passed all9
+   committed-export gates in `_work/cataphract-full-variants-20261028/runtime_checks_3/`.
+   `qualification.json` pins the exact exported DLL5161c6eef44a and all26 source
+   blobs. Official2.14.3 currency,1730061 state assertions,30 codec controls,
+   639 existing +21 actual metadata controls,0-warning build/candidate ABI,
+   10 synthetic native-log controls and5 package guards passed. Persistent
+   environment and all dependency pins stayed unchanged; the packager's actual
+   qualification readback passed too. Attempt2's sandbox network refusal is
+   preserved. Requalify if dependencies or shipping inputs change.
 3. Run actual `Checks.dll --verify-full BANK_ROOT --out EVIDENCE_ROOT` on the
    closed banks. It verifies every indexed packet checksum/decoder and samples
    native compositions across actions/phases/facings/styles/finishes/shapes.
    Complete the required whole-action multi-facing output self-review and keep
    the author/art/game verdicts separate. Dispose generated full-frame media.
-4. Prepare a small owned upgrade recipe; **no full-pool packager/installer has
-   been executed yet**. Retain the accepted fallback `art` folder. Add only the
+4. The owned `release.py` recipe is prepared; **no full-pool package/installer has
+   been executed yet**. Use `verify`, then `package` with actual VERIFIED.json,
+   exact runtime qualification and committed packager ref. Retain the accepted
+   fallback `art` folder. Add only the
    closed variant `.bin`/`.bin.idx` files, `catalog.tsv`/`catalog.sha256`, committed
    candidate DLL/info and necessary exact dependency metadata. Avoid another
    whole30–40GiB staging copy: content-verified hardlinks on C are appropriate.
    The maintained `tools/abi/install_abi_migration.py` supports explicit
    `replaces` hashes for existing targets and exact new-file rows. Do not replace
    that tool or bypass its lock, journal, backup, protected inventory and ABI.
+   The wrapper requires a separately committed live-install claim, fresh exact
+   fallback/dependency hashes and official currency, and a FreeSpace gate against
+   the actual installation output directory. It does not launch/certify the game.
 5. Fresh dependency currency and exact cohort hashes are mandatory. If Units or
    SE changed, requalify the actual guard/contracts. Preserve foreign staged code
    and the other chat's `dependency-binding-v1` work. Claim the installation in
