@@ -95,6 +95,7 @@ class Session:
                 if key not in self.cache:
                     m=team_depth_copy(source,owner_palette==6)
                     if gold:m=calibrated_gold(m,role)
+                    m['CAT_Source_Material_Name']=source.name
                     self.cache[key]=m
                 slot.link='OBJECT';slot.material=self.cache[key]
         helmet=next(o for o in self.objects if not o.hide_render and o.name.endswith('Cataphract_Helmet'))

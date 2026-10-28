@@ -1,0 +1,24 @@
+{
+  "reviewer": "Sol self-review; not independent or author approval",
+  "date": "2026-10-28",
+  "scope": "One rest pose,74 native components at8 facings;32 independent native part comparisons;8 complete mixed-look native/C# comparisons;222 actual C# palette/appearance compositions. No shadows in this static diagnostic.",
+  "inspected": [
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\gallery4\\armor.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\gallery4\\coats.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\gallery4\\shields_0.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\gallery4\\shields_1.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\gallery4\\shields_2.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\gallery4\\shields_3.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\tiles4\\cross_look_0.jpg",
+    "C:\\CodexArtReviews\\byzantine-cataphract-full-pool-qc-20261028\\tiles4\\cross_look_1.jpg"
+  ],
+  "evidence_sha256": {
+    "_work\\cataphract-full-variants-20261028\\tile_probe_4\\tile_pixel_comparison.json": "c1dae65e788b391d72946693f8b931c388786b3937344055a14b7572258bc155",
+    "_work\\cataphract-full-variants-20261028\\tile_probe_4\\mixed_pixel_comparison.json": "91f442f0f4ec03ccaa2f5a25eadefe8635340bc28fe9d4553a7e521732c50582",
+    "_work\\cataphract-full-variants-20261028\\tile_probe_4\\receipt.json": "ec25bc88c4959ac03c210b2b13edffe775a2572fdd7c989979e6665f36a9dc0f",
+    "_work\\cataphract-full-variants-20261028\\state_checks_7\\result.json": "3348ca5bad4020845d8ddd24ee18bb8fd70e86b95ddea275c50ecb38fc7eb2ea",
+    "_work\\cataphract-full-variants-20261028\\contract_run_1.log": "88eaf37bfbf896efb848c48bc9235623e6793f9c78a0394dc6ca0476b238fd55"
+  },
+  "findings": "All23 designs visible; Yellow substitutes white only on14 gold-painted designs, Black team fields deeper; all four matching rider/horse armor finishes and six coats retained. Body/arm/hand source shapes intact. Texture detail retained. Small native sampling/interreflection/AA differences documented.",
+  "limits": "Finite static source/transport check only. Complete source actions are approved separately; new moving bank/shadow/export/cache/save/Unity/native runtime/install/game acceptance remain open."
+}

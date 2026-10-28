@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,ctypes,json,os,subprocess,time
 H=Path(__file__).resolve().parent;R=H.parents[3];W=R/'_work/cataphract-full-variants-20261028'
-p=argparse.ArgumentParser();p.add_argument('--script',choices=['probe','transport_proof','gallery_native','contact_audit','batch_probe','tile_probe','depth_probe'],required=True);p.add_argument('--attempt',type=int,required=True);p.add_argument('--only');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--script',choices=['probe','transport_proof','gallery_native','contact_audit','batch_probe','tile_probe','depth_probe'],required=True);p.add_argument('--attempt',type=int,required=True);p.add_argument('--only');p.add_argument('--native',action='store_true');a=p.parse_args()
 class Memory(ctypes.Structure):
     _fields_=[('length',ctypes.c_ulong),('load',ctypes.c_ulong)]+[(k,ctypes.c_ulonglong) for k in ['totalPhysical','availablePhysical','totalPage','availablePage','totalVirtual','availableVirtual','extended']]
 def available():
@@ -18,6 +18,8 @@ if a.script in ['transport_proof','gallery_native','contact_audit','batch_probe'
 if a.only:
     assert (a.script in ['contact_audit','batch_probe','tile_probe'] and a.only in ['deaths']+[v['action'] for v in json.loads((H/'inputs.json').read_text())['actions']]) or (a.script=='gallery_native' and a.only=='yellow')
     command+=['--only',a.only]
+if a.native:
+    assert a.script in ['depth_probe','tile_probe'];command+=['--native']
 timeout=1800 if a.script=='contact_audit' else 1200
 start=time.monotonic();v={'command':command,'started':time.time(),'timeout_seconds':timeout,'minimum_available_physical_bytes':physical,'minimum_available_commit_bytes':commit}
 with log.open('wb') as out,err.open('wb') as error:

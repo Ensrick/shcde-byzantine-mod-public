@@ -4,11 +4,11 @@ import argparse,json,sys,time
 import numpy as np
 H=Path(__file__).resolve().parent;R=H.parents[3];W=R/'_work/cataphract-full-variants-20261028'
 sys.path.insert(0,str(H));from tiled_capture import TiledCapture,n
-p=argparse.ArgumentParser();p.add_argument('--attempt',type=int,required=True);p.add_argument('--only',default='mace_rest');a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+p=argparse.ArgumentParser();p.add_argument('--attempt',type=int,required=True);p.add_argument('--only',default='mace_rest');p.add_argument('--native',action='store_true');a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 O=W/f'tile_probe_{a.attempt}';O.mkdir(exist_ok=False)
 item=next(v for v in n.read(H/'inputs.json')['actions'] if v['action']==a.only)
 extra={'mixed_reference':dict(coat='White',style='lamellar',finish='fire_gilded',palette=4,shield='long_kite/chevrons_gold')}
-capture=TiledCapture(item,O/'temporary',extra=extra);capture.snapshot(item['frames'][0]);started=time.monotonic();rows=[];keys=[k for k in capture.cases if k!='mixed_reference']
+capture=TiledCapture(item,O/'temporary',extra=extra,mask_mode='native' if a.native else 'emission');capture.snapshot(item['frames'][0]);started=time.monotonic();rows=[];keys=[k for k in capture.cases if k!='mixed_reference']
 groups=[keys[:14],keys[14:44],keys[44:]]
 for face in range(8):
     for group in groups:

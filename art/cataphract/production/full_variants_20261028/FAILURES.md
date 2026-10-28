@@ -40,3 +40,33 @@ guard stopped its owned process at the4GiB floor; it did not close other apps.
 The faster tiled route is a separate pending fidelity/cost pilot. The original
 single-context producer remains the reference. Original motion, native sources,
 accepted masks and current game assets must not be modified to make it pass.
+
+Later findings supersede the provisional mask/depth routing above. A same-look
+whole-versus-parts check reproduced a large emission-mask discrepancy even when
+native Principled alpha was wrapped: opaque team-channel mean error reached
+18.18/255. The beauty pixels remained close (0.02..0.13/255 opaque mean); changing
+unfiltered Z or wrapping alpha did not resolve that mask failure. Neither old
+emission-mask mode is production-qualified. Native PBR shader team/depth AOVs,
+each divided by native constant-AOV coverage, retained actual PBR opacity and
+reduced the same team error to0.008..0.177/255 at all8 facings. Maximum native
+coverage was1.0. No sprite-RGB key or bitmap painting was introduced.
+
+Tiled attempts1/2 were stopped by the unchanged4GiB memory guard. Exact failed
+helpers and logs remain. Temporary image copies now share identical packed
+bytes/interpretation, and identical mesh/material combinations use DATA slots
+for instancing. Attempt3 then exposed a separate material error: clearing the
+copied mesh's material collection reset face indices to0. The failed native
+pixel comparison reached0.1354 linear RGB mean and0.9995 team mean. Attempt4
+replaces slots in place and asserts every native face index is unchanged; it
+completed74 choices at8 facings with a6.29GiB minimum available physical reserve.
+It compares against32 independent single-context renders and eight complete
+mixed-look references. The largest component linear RGB mean was0.0111;
+complete mixed-look opaque encoded-RGB means1.41..2.83/255 and team means
+0.16..0.38/255 remain measured differences, not exact-pixel identity. All8
+whole/C# panels and222 native C# appearance/palette diagnostic views were
+self-reviewed. Full moving-bank/shadow integration and game coverage remain open.
+
+The comparison viewer initially rounded normalized display values before
+scaling to255, posterizing its sheets. Source EXR/CLY/CFR pixels and numeric
+metrics were unaffected. The failed viewer is preserved; corrected display
+and mask sheets were inspected. Do not reuse the posterized review images.

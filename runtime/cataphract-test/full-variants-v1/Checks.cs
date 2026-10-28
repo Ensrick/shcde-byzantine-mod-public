@@ -16,7 +16,7 @@ internal static class Checks
     private static void Main(string[] args)
     {
         if(args.Length>0)
-        {if(args.Length!=4||args[0]!="--layers"||args[2]!="--out")throw new ArgumentException("Expected --layers DIRECTORY --out DIRECTORY");LayerChecks.RunNative(args[1],args[3]);return;}
+        {if(args.Length!=4||args[2]!="--out")throw new ArgumentException("Expected --layers/--gallery DIRECTORY --out DIRECTORY");if(args[0]=="--layers")LayerChecks.RunNative(args[1],args[3]);else if(args[0]=="--gallery")LayerChecks.RunGallery(args[1],args[3]);else throw new ArgumentException("Unknown native check mode");return;}
         var finishPositions=new System.Collections.Generic.HashSet<string>();
         for(int seed=0;seed<256;seed++)
         {

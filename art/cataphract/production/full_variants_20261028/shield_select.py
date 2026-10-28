@@ -16,6 +16,11 @@ def white_paint_copy(material):
     # retain that semantic label on a short temporary copy before R114's guard.
     candidate=material.copy();candidate.name='CAT_Fixed_Paint_White_Source'
     return yellow_white_paint(candidate)
+def is_paint(material):
+    named=any(t in material.get('CAT_Source_Material_Name',material.name).lower() for t in ['paint','pattern'])
+    # Retained R72 round shields predate the R100 paint naming convention.
+    # Their authored fixed-art/team field is still explicit in the 3D graph.
+    return named or bool(material.use_nodes and material.node_tree.nodes.get('Fixed_pattern_over_team_field'))
 def append(key,holder):
     inp=n.read(H/'inputs.json');v=next(x for x in inp['shields'] if x['key']==key);p=R/v['library'];assert n.sha(p)==v['sha256']
     with bpy.data.libraries.load(str(p),link=False) as (a,b):b.objects=list(a.objects)
@@ -66,7 +71,7 @@ def death_select(key,update,owner_palette,paint):
                     # Native retained parts were already prepared by Session.select.
                     # Newly appended triangles still carry raw library materials.
                     material=source if found else team_depth_copy(source,owner_palette==6)
-                    if owner_palette==4 and key in yellow and any(t in source.name.lower() for t in ['paint','pattern']):material=white_paint_copy(material)
+                    if owner_palette==4 and key in yellow and is_paint(source):material=white_paint_copy(material)
                     copies[cache_key]=material
                 slot.link='OBJECT';slot.material=copies[cache_key]
     advance(scene.frame_current)
@@ -123,7 +128,7 @@ def select(key,update,owner_palette=1,death=False,paint=True):
             source=slot.material
             if source.name not in materials:
                 m=team_depth_copy(source,owner_palette==6)
-                if owner_palette==4 and key in yellow and any(t in source.name.lower() for t in ['paint','pattern']):m=white_paint_copy(m)
+                if owner_palette==4 and key in yellow and is_paint(source):m=white_paint_copy(m)
                 materials[source.name]=m
             slot.link='OBJECT';slot.material=materials[source.name]
     def advance(frame):

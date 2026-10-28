@@ -5,21 +5,33 @@ frames are snapshotted at the source phase before facing rotation. Original
 scenes/actions/fists/UVs stay protected by loadout.Session.verify().
 """
 from pathlib import Path
-import bpy,math,sys,time
+import bpy,math,sys,time,hashlib,zipfile
 import numpy as np
 from mathutils import Matrix
 H=Path(__file__).resolve().parent;R=H.parents[3]
 sys.path[:0]=[str(H),str(R/'art/hoplite/sprites')]
 import loadout,render_sprites as rs
-from materials import mask_copy
+from native_mask import copy_mask
 from shield_select import select as shield_select
 from layer_packet import encode
 from image_reuse import Images
 n=loadout.n
 
 class Capture:
-    def __init__(self,item,scratch,donors=None,refs=None,extra=None):
+    def __init__(self,item,scratch,donors=None,refs=None,extra=None,mask_mode='native'):
+        assert mask_mode in ['emission','native'];self.mask_mode=mask_mode
         self.item=item;self.scratch=Path(scratch);self.scratch.mkdir(parents=True,exist_ok=True)
+        assert self.scratch.resolve().is_relative_to((R/'_work/cataphract-full-variants-20261028').resolve())
+        stale=list(self.scratch.glob('current_*.exr'))
+        if stale:
+            evidence=self.scratch.parent/'forensics';evidence.mkdir(exist_ok=True);archive=evidence/('interrupted_fields_'+str(time.time_ns())+'.zip')
+            with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_STORED) as z:
+                for path in stale:z.write(path,path.name)
+            with zipfile.ZipFile(archive) as z:
+                for path in stale:
+                    assert hashlib.sha256(z.read(path.name)).digest()==hashlib.sha256(path.read_bytes()).digest();path.unlink()
+            for old in sorted(evidence.glob('interrupted_fields_*.zip'))[:-2]:
+                assert old.resolve().is_relative_to(evidence.resolve());old.unlink()
         self.session=loadout.Session(item,refs or loadout.sf.references(),donors or loadout.donor_references())
         self.s=bpy.context.scene;self.cases={};self.clones={};self.coordinates={};self.materials={};self.masks={};self.maximum=0.;self.rows=[];self.images=Images()
         self.inp=n.read(H/'inputs.json')
@@ -90,7 +102,12 @@ class Capture:
             if ob.name.startswith('Kenchoo_'):return 'horse'
             if shield_parts is not None:
                 if ob.name in shield_parts or (shield.startswith('sentinel_round/') and ob.name.startswith('R114_Round_')):return 'shield'
-            elif ob.name.startswith(('R114_Round_','R97_R72_10_','Cataphract_Round_flower_border_','R72_10_')):return 'shield'
+            else:
+                parent=ob.parent;native_carrier=False
+                while parent is not None:
+                    native_carrier|=parent.name=='Cataphract_Shield';parent=parent.parent
+                native_surface=any(slot.material and 'Sentinel_Alt_Round_R8_Source_Material' in slot.material.name for slot in ob.material_slots)
+                if native_carrier or native_surface or ob.name.startswith(('R114_Round_','R97_R72_10_','Cataphract_Round_flower_border_','R72_10_')):return 'shield'
             return 'core'
         groups={o.name:group(o) for o in visible}
         assert {'core','horse','shield'}.issubset(set(groups.values())),(key,groups)
@@ -117,7 +134,7 @@ class Capture:
         else:out.inputs['Value'].default_value=0
         weight=nt.nodes.new('ShaderNodeOutputAOV');weight.aov_name='CAT_NATIVE_WEIGHT';weight.inputs['Value'].default_value=1
         self.materials[source.as_pointer()]=m
-        self.masks[source.as_pointer()]=mask_copy(m)[0]
+        if self.mask_mode=='emission':self.masks[source.as_pointer()]=copy_mask(m)[0]
         return m
 
     def snapshot(self,frame):
@@ -128,6 +145,7 @@ class Capture:
         self.session.update(frame)
         for case in self.cases.values():
             if case['advance']:case['advance'](frame)
+        for source in self.sources.values():source.hide_render=True
         bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
         for name,source in self.sources.items():
             ev=source.evaluated_get(dg);mesh=bpy.data.meshes.new_from_object(ev,preserve_all_data_layers=True,depsgraph=dg)
@@ -183,12 +201,13 @@ class Capture:
         raw_difference=np.abs(z[covered]-aov_z[covered])
         raw_difference=raw_difference[np.isfinite(raw_difference)]
         z=aov_z
-        self.activate(key,whole,mask=True);self.fields.mute=True;bpy.context.view_layer.update();bpy.ops.render.render()
-        mask=array('rgba');self.fields.mute=False
+        if self.mask_mode=='emission':
+            self.activate(key,whole,mask=True);self.fields.mute=True;bpy.context.view_layer.update();bpy.ops.render.render()
+            mask=array('rgba');self.fields.mute=False
         # Preserve the accepted producer's R101/R114 3D shader eligibility route.
         # EXR is premultiplied; the old straight raw-mask PNG represented R/A.
         # The actual PBR alpha remains the sole packet-opacity authority.
-        eligibility=np.divide(mask[:,:,0],mask[:,:,3],out=np.zeros_like(alpha),where=mask[:,:,3]>0)
+        eligibility=np.divide(mask[:,:,0],mask[:,:,3],out=np.zeros_like(alpha),where=mask[:,:,3]>0) if self.mask_mode=='emission' else np.divide(raw_team,weight,out=np.zeros_like(alpha),where=weight>0)
         assert np.isfinite(eligibility).all() and eligibility.min()>=-.0001 and eligibility.max()<=1.001
         team=np.clip(eligibility,0,1)*alpha
         valid=np.isfinite(z)&(z>0)&(z<65.534)
@@ -201,7 +220,7 @@ class Capture:
             raise AssertionError(('Native covered depth missing',key,self.phase,face,int(bad.sum()),float(alpha[bad].max())))
         assert np.isfinite(team).all() and team.min()>-.0001 and float((team-alpha).max())<=.01
         team=np.clip(team,0,alpha)
-        packet,info=encode(rgba,z,team,(left,top));info.update(seconds=time.monotonic()-start,origin=[left,top],phase=self.phase,facing=face,case=key,whole=whole,depth_source='Native camera-depth AOV / native AOV coverage',unfiltered_z_difference_max_m=float(raw_difference.max()) if len(raw_difference) else None)
+        packet,info=encode(rgba,z,team,(left,top));info.update(seconds=time.monotonic()-start,origin=[left,top],phase=self.phase,facing=face,case=key,whole=whole,team_source=self.mask_mode,depth_source='Native camera-depth AOV / native AOV coverage',unfiltered_z_difference_max_m=float(raw_difference.max()) if len(raw_difference) else None,native_AOV_coverage_max=float(weight.max()))
         self.rows.append(info)
         return packet,info,(rgba,z,team)
 

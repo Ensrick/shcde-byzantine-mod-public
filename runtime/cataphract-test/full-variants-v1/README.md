@@ -41,3 +41,27 @@ Art authority and all source hashes are in
 `art/cataphract/production/full_variants_20261028/inputs.json`.
 Full export, bounded cache, integration, committed upgrade, native launch and
 author acceptance remain open. The accepted installed first test is untouched.
+
+The candidate now includes `NativeAssets.cs`, a hash-indexed bounded part reader,
+and `FrameCache.cs`, two background decoders/compositors plus Unity-thread-only
+uploads and bounded texture retention. No Unity resource is created by a worker.
+`Plugin.cs` keeps the accepted first-test art as cold fallback, holds the previous
+full appearance while a new frame is pending, and retains the original production
+`ActionClock.cs`. Current remapped palette4/6 chooses the source exceptions.
+
+`Enrollment.cs` observes successful original public identity Add notifications,
+including offscreen recruits; duplicates consume nothing. It never writes native
+stats/identities or changes shared Units save keys. Deferred owners resolve without
+blocking other recruits. The separate appearance handler preserves loaded choices,
+pending bags and accepted first-test migration; repeated identical load payloads
+are idempotent within a map epoch. Native callback ordering/save reload/managed-hook
+activation still require actual game verification. Metadata tests guard the exact
+new private identity field, original public method shapes and Load's same-type
+call graph; ordinary carriers remain excluded by the existing exact tag bridge.
+
+`build_candidate.py --attempt N --ref COMMIT` verifies committed inputs, current
+official dependencies, actual installed contracts and safe persistent-environment
+invariants, then runs the real state/codec tests and candidate native ABI check.
+It is not an installer. First uncommitted compilation passed with0 warnings;
+639 existing clock/metadata controls and21 additional actual metadata/negative
+controls passed. No native-hook/cache/save/graphics success is inferred.

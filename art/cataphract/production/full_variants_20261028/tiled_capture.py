@@ -17,7 +17,7 @@ from materials import mask_copy
 class TiledCapture(Capture):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        self.tiles={};self.tile_mats={};self.tile_collections={};self.tile_coords={};self.tile_lights={}
+        self.tiles={};self.tile_mats={};self.tile_collections={};self.tile_coords={};self.tile_lights={};self.tile_geometry={}
         self.source_lights=[bpy.data.objects[name] for name in ['Sprite_Key','Sprite_Fill']]
         self.source_light_matrices=[o.matrix_world.copy() for o in self.source_lights]
         self.camera_location=self.cam.cam.location.copy();self.camera_rotation=self.cam.cam.rotation_euler.copy()
@@ -27,6 +27,8 @@ class TiledCapture(Capture):
     def clear_tiles(self):
         for objects in self.tiles.values():
             for ob in objects.values():bpy.data.objects.remove(ob,do_unlink=True)
+        for mesh,_,_ in self.tile_geometry.values():bpy.data.meshes.remove(mesh)
+        self.tile_geometry={}
         self.tiles={}
 
     def snapshot(self,frame):
@@ -58,9 +60,20 @@ class TiledCapture(Capture):
                 self.tile_lights[key]=lights
             objects={}
             for name in case['objects']:
-                source=self.clones[name];ob=source.copy();ob.data=source.data;collection.objects.link(ob);ob.hide_render=True;ob.hide_set(False)
-                for slot,material in zip(ob.material_slots,case['slots'][name]):
-                    slot.link='OBJECT';slot.material=self.tile_material(key,material)[0] if material else None
+                source=self.clones[name];ob=source.copy()
+                material_pairs=[self.tile_material(key,m) if m else (None,None) for m in case['slots'][name]]
+                geometry_key=(source.data.as_pointer(),tuple(m[0].as_pointer() if m[0] else 0 for m in material_pairs))
+                if geometry_key not in self.tile_geometry:
+                    mesh=source.data.copy();assert len(mesh.materials)==len(material_pairs),'Native slot count changed'
+                    indices=np.empty(len(mesh.polygons),np.int32);mesh.polygons.foreach_get('material_index',indices)
+                    # Clearing the material collection silently resets face
+                    # indices to0. Replace slots in place and prove the face
+                    # assignment survives before this mesh is rendered.
+                    for i,(material,_) in enumerate(material_pairs):mesh.materials[i]=material
+                    actual=np.empty_like(indices);mesh.polygons.foreach_get('material_index',actual);assert np.array_equal(indices,actual),'Native face material indices changed'
+                    self.tile_geometry[geometry_key]=(mesh,[m[0] for m in material_pairs],[m[1] for m in material_pairs])
+                ob.data=self.tile_geometry[geometry_key][0];collection.objects.link(ob);ob.hide_render=True;ob.hide_set(False)
+                for slot in ob.material_slots:slot.link='DATA'
                 objects[name]=ob
             self.tiles[key]=objects
 
@@ -80,7 +93,7 @@ class TiledCapture(Capture):
             if node.type=='OUTPUT_AOV' and node.aov_name=='CAT_NATIVE_Z':
                 socket=node.inputs['Value'].links[0].from_socket
                 subtract=nt.nodes.new('ShaderNodeMath');subtract.name='CAT_Tile_Depth_Offset';subtract.operation='SUBTRACT';nt.links.new(socket,subtract.inputs[0]);info=nt.nodes.new('ShaderNodeObjectInfo');nt.links.new(info.outputs['Object Index'],subtract.inputs[1]);nt.links.new(subtract.outputs[0],node.inputs['Value'])
-        masked=mask_copy(material)[0];self.tile_mats[cache]=(material,masked);return material,masked
+        masked=mask_copy(material)[0] if self.mask_mode=='emission' else None;self.tile_mats[cache]=(material,masked);return material,masked
 
     def restore_single(self):
         for objects in self.tiles.values():
@@ -99,6 +112,8 @@ class TiledCapture(Capture):
         self.facing(face)
         for ob in self.clones.values():ob.hide_render=True
         for light in self.source_lights:light.hide_render=True
+        for mesh,color,_ in self.tile_geometry.values():
+            for i,material in enumerate(color):mesh.materials[i]=material
         for key,objects in self.tiles.items():
             for ob in objects.values():ob.hide_render=True
             for light in self.tile_lights[key]:light.hide_render=True
@@ -127,9 +142,7 @@ class TiledCapture(Capture):
             transform=Matrix.Translation(translation)
             for name,ob in self.tiles[key].items():
                 ob.hide_render=False;ob.visible_camera=case['groups'][name]==case['role'];ob.matrix_world=transform@self.clones[name].matrix_world;ob.pass_index=int(offset)
-                for slot,source in zip(ob.material_slots,case['slots'][name]):
-                    if source:
-                        material,_=self.tile_material(key,source);slot.link='OBJECT';slot.material=material
+                assert all(slot.link=='DATA' for slot in ob.material_slots),'Temporary object override would duplicate tile BVHs'
             for (context,coord_key),ob in self.tile_coords.items():
                 if context==key:ob.matrix_world=transform@self.coordinates[coord_key][1].matrix_world
             for light,matrix in zip(self.tile_lights[key],self.source_light_matrices):light.hide_render=False;light.matrix_world=transform@matrix
@@ -139,20 +152,21 @@ class TiledCapture(Capture):
         def array(name):
             path=next(self.scratch.glob('current_'+name+'_*.exr'));image=bpy.data.images.load(str(path),check_existing=False);w,h=image.size;data=np.empty(w*h*4,np.float32);image.pixels.foreach_get(data);bpy.data.images.remove(image);path.unlink()
             assert (w,h)==(width,height);return data.reshape(h,w,4)[::-1].copy()
-        rgba=array('rgba');depth=array('z')[:,:,0];aid=array('zaid')[:,:,0];weight=array('weight')[:,:,0];array('team')
-        for key in keys:
-            for name,ob in self.tiles[key].items():
-                for slot,source in zip(ob.material_slots,self.cases[key]['slots'][name]):
-                    if source:slot.material=self.tile_material(key,source)[1]
-        self.fields.mute=True;bpy.context.view_layer.update();bpy.ops.render.render();mask=array('rgba');self.fields.mute=False
+        rgba=array('rgba');depth=array('z')[:,:,0];aid=array('zaid')[:,:,0];weight=array('weight')[:,:,0];team_field=array('team')[:,:,0]
+        if self.mask_mode=='emission':
+            for mesh,_,masked in self.tile_geometry.values():
+                for i,material in enumerate(masked):mesh.materials[i]=material
+            self.fields.mute=True;bpy.context.view_layer.update();bpy.ops.render.render();mask=array('rgba');self.fields.mute=False
         result={}
         for key in keys:
             px,py=packing[key];left,top,w,h=boxes[key];color=rgba[py:py+h,px:px+w].copy();alpha=color[:,:,3]
-            z=depth[py:py+h,px:px+w].copy()-offsets[key];dz=aid[py:py+h,px:px+w];dw=weight[py:py+h,px:px+w];m=mask[py:py+h,px:px+w]
-            covered=alpha>0;missing=covered&(~np.isfinite(z)|(z<=0)|(z>=65.534));assert (dw[missing]>0).all(),('Native depth missing',key)
-            z[missing]=dz[missing]/dw[missing]
+            dz=aid[py:py+h,px:px+w];dw=weight[py:py+h,px:px+w]
+            covered=alpha>0;assert (dw[covered]>0).all(),('Native depth missing',key)
+            z=np.divide(dz,dw,out=np.full_like(alpha,np.inf),where=dw>0)
             assert np.isfinite(z[covered]).all() and z[covered].min()>0 and z[covered].max()<65.534,(key,'depth')
-            eligible=np.divide(m[:,:,0],m[:,:,3],out=np.zeros_like(alpha),where=m[:,:,3]>0)
+            if self.mask_mode=='emission':
+                m=mask[py:py+h,px:px+w];eligible=np.divide(m[:,:,0],m[:,:,3],out=np.zeros_like(alpha),where=m[:,:,3]>0)
+            else:eligible=np.divide(team_field[py:py+h,px:px+w],dw,out=np.zeros_like(alpha),where=dw>0)
             assert np.isfinite(eligible).all() and eligible.min()>=-.0001 and eligible.max()<=1.001
             team=np.clip(eligible,0,1)*alpha
             assert not np.any(alpha[[0,-1],:]>0) and not np.any(alpha[:,[0,-1]]>0),('Tile crop touched',key)

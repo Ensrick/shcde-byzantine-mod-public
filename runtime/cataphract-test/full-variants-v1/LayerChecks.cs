@@ -64,4 +64,20 @@ internal static class LayerChecks
         File.WriteAllLines(Path.Combine(output,"native_decode.tsv"),rows);
         Console.WriteLine("Decoded/composed24 actual native packets at8 facings; body-only comparison uses zero shadow input. First-call CPU timing includes JIT. Pixel comparison, Unity/cache and game remain separate.");
     }
+    internal static void RunGallery(string directory,string output)
+    {
+        Directory.CreateDirectory(output);int[] yellow={1,3,4,5,6,9,12,13,14,17,19,20,21,22};
+        Action<string,string,string,string> compose=(name,core,horse,shield)=>
+        {
+            NativeLayer[] layers=new[]{core,horse,shield}.Select(key=>{using(var input=File.OpenRead(Path.Combine(directory,key+"_f4.cly")))return NativeLayer.Read(input,checked((int)input.Length));}).ToArray();
+            var f=NativeComposer.Compose(layers,new byte[384*384],384,384,240);
+            using(var writer=new BinaryWriter(File.Create(Path.Combine(output,name+".cfr")))){writer.Write(0x31524643);writer.Write(f.Width);writer.Write(f.Height);writer.Write(f.Left);writer.Write(f.Top);writer.Write(f.Colour);writer.Write(f.Mask);}
+        };
+        for(int shield=0;shield<23;shield++)for(int palette=1;palette<=8;palette++)
+        {string key="shield_"+shield.ToString("D2");compose(key+"_owner"+palette,"core_scale_steel"+(palette==6?"_black":""),"horse_Black",key+(palette==6?"_black":palette==4&&yellow.Contains(shield)?"_yellow":""));}
+        foreach(string style in new[]{"scale","lamellar"})foreach(string finish in new[]{"steel","fire_gilded"})for(int palette=1;palette<=8;palette++)
+            compose(style+"_"+finish+"_owner"+palette,"core_"+style+"_"+finish+(palette==6?"_black":""),"horse_Black","shield_10"+(palette==6?"_black":""));
+        foreach(string coat in new[]{"Bay","Black","IronGrey","Chestnut","Palomino","White"})compose("coat_"+coat,"core_scale_steel","horse_"+coat,"shield_10");
+        Console.WriteLine("Composed222 native packet appearance/color diagnostics using the actual C# decoder/compositor. Shadow omitted; game/Unity acceptance separate.");
+    }
 }

@@ -43,10 +43,37 @@ surface checks separately from original pose/fist/source preservation.
 `capture.py` generalizes the native transport into actual-slot, evaluated mesh
 snapshots and cropped PBR output. It also snapshots/turns shader object-coordinate
 frames. Team eligibility uses the same model-authored R101/R114 shader route as
-the accepted first test; beauty alpha is retained separately. Camera-depth AOVs
-are divided by their own native constant-AOV coverage for transparent decals,
-never by beauty alpha. See `FAILURES.md` for the reproduced rejected shortcuts.
-`tiled_capture.py` is a pending speed/fidelity pilot, not a qualified exporter.
+the approved materials; beauty alpha is retained separately. **Production uses
+`mask_mode='native'`**, with shader-authored team eligibility and camera depth
+recorded alongside the unchanged PBR closure. Both value AOVs are normalized by
+their own native constant-AOV coverage, never by beauty alpha. Emission-mask
+substitution remains a rejected diagnostic mode. See `FAILURES.md`.
+
+`tiled_capture.py` reuses identical posed mesh data and byte-identical packed
+textures. It preserves face-material indices in place, bakes only temporary
+shader-coordinate attributes, and turns/offsets evaluated snapshots. Original
+key/fill lights and blocker/receiver collections are isolated per context using
+[Blender4.4 light linking](https://docs.blender.org/manual/en/4.4/render/lights/light_linking.html).
+The eight-facing phase0 pilot4 completed all74 native component choices; actual
+C# mixed-look pixels and222 appearance/palette diagnostics were inspected.
+This is a finite static fidelity/cost check, not completed motion-bank coverage
+or author acceptance. Small sampling/interreflection/AA differences remain.
+
+`run_production.py --ref COMMIT --out OWNED_WORK_ROOT` verifies committed producer
+bytes and frozen helpers, checks the working reserve, then bakes one guarded
+headless action at a time. Add `--pilot` for a two-phase non-installable pilot.
+It waits for the game to close and enough free RAM; it stops its own child if
+the game opens, the4GiB floor is crossed or C: reaches its200GiB working reserve.
+Create an owned `STOP` file to stop; no other application is terminated. Source
+recipes, partial packet indices/checkpoints and bounded failure logs are kept.
+Rerunning the same commit/output verifies retained packet hashes before resume.
+
+`export_action.py` writes74 native part streams and six style/shape silhouette
+streams per action, preserving every original phase and facing. `shadow_worker.py`
+uses the accepted first-test posed-triangle projection/quantization/Pillow union.
+It communicates through bounded pipes, with no full-frame intermediate tree.
+Only all17 closed actions produce the `CATV1` catalog and `CLOSED.json`.
+Those are input assets; they do not install anything or establish native success.
 
 Current logs and partial/failed evidence are under the owned ignored
 `_work/cataphract-full-variants-20261028/`. Disposable proof pixels are under
