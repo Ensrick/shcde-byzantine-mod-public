@@ -12,8 +12,8 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FROZEN = ROOT / 'art/cataphract/production/full_variants_20261028'
-sys.path.insert(0, str(FROZEN))
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(FROZEN))
 import bpy
 import reference
 from export_action import Shadow
