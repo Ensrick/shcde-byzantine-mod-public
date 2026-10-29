@@ -8,7 +8,7 @@
   "native_source_preparation": "Frozen sources; all13 non-death actions and four deaths have finite representative shield-envelope surface audits; original mesh/UV/skin/shader/action/fist guards passed in applicable runs",
   "material_preparation": "33 normal plus27 Black and14 Yellow native material cases captured. All23 designs x8palette, four matching armor style/finish sets x8palette and six coats inspected in actual C# compositions. Native3D mask controls retained.",
   "native_transport": "Static74-choice/eight-facing pilot and222 actual C# palette compositions passed finite self-review. Two-phase/all8-facing moving pilot passed1280 actual packet hashes/decodes and1152 body/shadow compositions; all six two-phase sheets inspected. Complete moving actions remain pending.",
-  "required_next": "Continue active frozen826/policy18318 export: mace_walk is CLOSED and finite whole-span/eight-facing self-review recorded; lance_walk active. Finish remaining16 full actions, full native-packet verification, committed qualification, guarded installation/silent native launch and author full-pool QA.",
+  "required_next": "Maintain queued stricter-start admission policy d8d56750c3 with preserved76-phase lance prefix and completed mace_walk. Require14GiB physical/20GiB commit stable30s before launch; original4GiB watchdog/source826/render settings unchanged. Finish17 native actions, full decoder/output review, guarded installation/silent native verification and author full-pool QA.",
   "not_claimed": "Full export, installation, Unity/cache performance, full-pool game acceptance, whole-unit acceptance, exact opaque/AA identity at every combination or continuous collision",
   "runtime_candidate": "Exact committed b3b3269edd source qualified in runtime_checks_4: all9 offline gates PASS, fresh officialSE2.14.3,0warnings,40 exported blobs, DLL9e57229f6c17; no install or native claim.",
   "moving_pilot": {
@@ -32,17 +32,17 @@
     "game_writes": false
   },
   "actual_production": {
-    "state": "LANCE_WALK_PROGRESS_AFTER_GUARDED_RESUME",
-    "observed_utc": "2026-10-29T20:12:46.790792+00:00",
+    "state": "QUEUED_AFTER_ZERO_PROGRESS_STARTUP_GUARD_REVIEW",
+    "observed_utc": "2026-10-29T21:28:33.834661+00:00",
     "producer": "826179ba507e59334417179da7214797dd2d8a75",
     "action_progress": {
       "complete": false,
       "action": "lance_walk",
-      "phases_done": 59,
+      "phases_done": 76,
       "phases_total": 128,
-      "bytes": 1636912885,
-      "elapsed_seconds": 1370.6399999999994,
-      "last_phase_seconds": 117.125,
+      "bytes": 2108456136,
+      "elapsed_seconds": 766.3289999999979,
+      "last_phase_seconds": 140.21899999999732,
       "producer_commit": "826179ba507e59334417179da7214797dd2d8a75"
     },
     "memory_issue": "CAT-EXPORT-RAM-01 OPEN; runtime/cataphract-test/full-variants-v1/MEMORY_INVESTIGATION.md",
@@ -70,18 +70,36 @@
     },
     "original_memory_floors_unchanged": true,
     "frozen_core_recipe_unchanged": true,
-    "renderer_pid": 39672,
-    "supervisor_pid": 39992,
-    "continuation_pid": 22160,
-    "execution_policy_source": "18318bc2ec729b5d339790e789d30d3a4b755f29",
-    "live_snapshot": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\resource_resume_snapshot_20261029T2011.json",
+    "renderer_pid": null,
+    "supervisor_pid": 16484,
+    "continuation_pid": 12064,
+    "execution_policy_source": "d8d56750c350ae7f6367641ddd41953c7df09d50",
+    "live_snapshot": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\startup_recovery_2111\\QUEUED.json",
     "complete_actions": [
       "mace_walk"
     ],
     "complete_action_count": 1,
     "required_action_count": 17,
     "finished_memory_observer": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe_policy_1\\summary.json",
-    "active_memory_observer": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe_policy_2"
+    "active_memory_observer": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe_policy_3",
+    "admission": {
+      "state": "WAITING_FOR_STABLE_START_RESERVE",
+      "pid": 16484,
+      "observed": 1793309311.973666,
+      "physical_bytes": 13908897792,
+      "commit_bytes": 32976232448,
+      "game_running": false,
+      "minimum_physical_bytes": 13695774720,
+      "minimum_commit_bytes": 32865943552,
+      "required_physical_GiB": 14,
+      "required_commit_GiB": 20,
+      "required_stable_seconds": 30,
+      "stable_seconds": 0,
+      "wait_seconds": 350.7350000000006,
+      "timeout_seconds": 7200,
+      "renderer_launched": false,
+      "original_watchdogs_unchanged": true
+    }
   },
   "memory_investigation": {
     "issue": "CAT-EXPORT-RAM-01",
@@ -100,7 +118,7 @@
       "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\disposable_packet_cleanup.json": "81ac085d4ea15fe3cf890601cf4600fb28b1dc00912860a3beb4d7212ffc3f93",
       "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\resource_resume_snapshot_20261029T2011.json": "f9c87a2158b63ff4d15ca1694f5a7db5df024b39589f4b018b6004bd1b0df13e"
     },
-    "scope": "Qualified image-buffer policy remains active; two-hour1341sample observation and later preserved physical-reserve stop recorded. Continuation resumed47 retained lance-walk phases and is advancing. Not a leak diagnosis or full17-action stability/installation acceptance."
+    "scope": "CAT-EXPORT-RAM-01 OPEN. New stable14/20GiB admission refuses recorded failed startup;10driver and6observer-predicate controls pass. Exact stopped source/logs retained;76 lance phases preserved. Queued, no new-phase/native/game recovery claim."
   },
   "closed_action_reviews": "art/cataphract/production/full_variants_20261028/closed_action_reviews.json"
 }

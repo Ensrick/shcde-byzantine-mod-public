@@ -12,31 +12,40 @@ with actual compositor/index/whole-bank checksum checks. This is finite
 self-review, not every-frame visual or whole-unit/game acceptance. Evidence:
 `art/cataphract/production/full_variants_20261028/closed_action_reviews.json`.
 
-The producer is actively rendering `lance_walk`. Its first attempt stopped at47
-checkpoint phases when system available physical RAM dipped below the unchanged
-4GiB floor. Existing continuation resumed the verified prefix with the same
-core/policy and is advancing (57+ phases at2026-10-29T20:11Z). Original failed
-logs/attempt and policy evidence are preserved. This is expected resource
-recovery, not a reason to weaken guards or change approved motion.
+The exporter is **queued for a safer startup**, retaining76 lance-walk phases
+and the complete reviewed mace-walk bank. Original resource guards stopped
+attempts2/3; attempt4 crossed the physical reserve before another phase, so the
+continuation stopped rather than looping without progress. Exact failed source,
+logs/counters and controls are preserved in
+`ram_investigation_20261029/startup_recovery_2111/`.
 
-Latest observed supervisor39992 owns Blender39672; continuation22160 remains
-active. These PIDs are observations; inspect actual identities, `JOB.json`,
-`CONTINUATION.json`, action progress/job logs and closed receipts before work.
-Never start a second owned GPU renderer. The first memory observer completed
-its1341 samples/two hours; another bounded observer is active in
-`ram_investigation_20261029/observe_policy_2/`. See the memory investigation and
-frozen resource-resume snapshot for precise coverage limits.
+Current execution policy `d8d56750c3` retains the qualified decoded-buffer
+method and adds real14GiB physical/20GiB commit available for30stable seconds
+before launch. Original core826/4GiB watchdog/render settings/source motion
+remain unchanged. Initial admission waits up to2hours; per-child admission up
+to120seconds. Do not lower guards, reset retained phases or blindly retry a
+zero-progress boot. Inspect `STRICT_ADMISSION.json` and actual process identity;
+`JOB.json` may still describe the finished previous renderer during queueing.
+
+Latest queued supervisor16484 has a bounded continuation attached; live PID
+is in STRICT_ADMISSION/CONTINUATION. Check those and actual processes before
+starting anything, and never duplicate the queued parent or a GPU child.
+The corrected bounded observer is in `observe_policy_3/`; old observer2's
+null-command-line failure and actual predicate RED/6finite GREEN controls are
+preserved. Driver admission/command controls10PASS; actual new-phase recovery
+and full-run stability remain pending while the gate waits.
 
 Runtime qualification4 from exact committed b3b3269edd passed all9 offline
 gates/currentSE2.14.3/0warnings,40 exported blobs and DLL9e57229f6c17. Recheck
 the actual dependency cohort before promotion; nothing is installed from it yet.
 
 Frozen producer: `826179ba507e59334417179da7214797dd2d8a75`.
-Committed memory policy: `18318bc2ec729b5d339790e789d30d3a4b755f29`.
+Current execution policy: `d8d56750c350ae7f6367641ddd41953c7df09d50`.
+Original qualified buffer method remains unchanged from18318bc2ec.
 The current launch is:
 
 ```
-<bundled Python> -X utf8 runtime/cataphract-test/full-variants-v1/run_memory_policy.py --ref 826179ba50 --policy-ref 18318bc2ec --out _work/cataphract-full-variants-20261028/bank_measured_pilot_1
+<bundled Python> -X utf8 runtime/cataphract-test/full-variants-v1/run_memory_policy.py --ref 826179ba50 --policy-ref d8d56750c3 --out _work/cataphract-full-variants-20261028/bank_measured_pilot_1
 ```
 
 Do not start this while the current supervisor or continuation owns the output.
@@ -55,8 +64,10 @@ saved1.64GiB private;13,248 actual compositor comparisons retained exact
 masks/extents, with only570 color bytes differing by one level. Full banks and
 in-game validation remain outstanding.
 
-Original11.5GiB physical/12GiB commit admission,4GiB stop guards, C working
-reserve, game-session preemption and action timeout are unchanged. The old
+The original core11.5/12GiB admission remains in its frozen source; effective
+launch now additionally requires the stricter14/20GiB stable reserve above.
+Original4GiB stop guards, C working reserve, game-session preemption and action
+timeout are unchanged. The old
 nine guarded attempts stopped at99 phases; the unchanged resume reached111,
 then the qualified policy resumed. Exact earlier failures are preserved.
 No fixed ETA follows from the pilot. The two-phase mace-rest pilot previously

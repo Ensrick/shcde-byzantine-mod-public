@@ -161,6 +161,42 @@ A second bounded two-hour read-only observer runs in `observe_policy_2/`.
 This is successful checkpoint recovery, not closure of CAT-EXPORT-RAM-01.
 No approved motion, source geometry/material, runtime or game file was changed.
 
+## Startup failure and stricter admission (21:11Z review)
+
+Lance-walk subsequently reached76 retained phases. Attempts2/3 were stopped by
+the existing commit/physical reserves; attempt2 recorded only113,324,032 bytes
+minimum available commit. Attempt4 began with12,743,163,904 bytes free physical
+(11.87GiB) and stopped before completing another phase, with4,135,575,552 bytes
+minimum free physical. Its bootstrap started but the unused-buffer release did
+not complete. The continuation correctly stopped after this zero-progress boot.
+No Blender allocation exception, corrupted frame or animation fault is inferred.
+Exact jobs/logs/policy records, failed driver/observer source and installedfa8
+proof were preserved under `ram_investigation_20261029/startup_recovery_2111/`.
+
+Policy `d8d56750c3` adds a stricter launch gate: real available physical14GiB
+and commit20GiB for30continuous seconds, both before the frozen supervisor and
+before each owned Blender launch. Initial waiting is bounded at two hours and
+per-child waiting at120seconds. Counters are not adjusted or forged. The core826
+producer, actual buffer-release algorithm, render settings, original4GiB watchdog,
+source actions, physics, fists, files and checkpoint recipe remain unchanged.
+The original failed startup counters pass the old11.5/12GiB gate but are refused
+by the candidate. Ten actual-function/command controls pass with explicit
+synthetic clock/counter boundaries. This is stricter admission, not a proven
+further reduction of Blender memory or a diagnosed leak.
+
+The read-only observer also exited when a dying process exposed a null command
+line. Its exact old predicate reproduces that error; the null-guarded predicate
+passes six identity fixtures. Those are synthetic controls, not a completed new
+observation. A new bounded observer uses `observe_policy_3/`.
+
+A committed-source supervisor and bounded continuation are now queued under the
+new gate, retaining76 lance-walk phases and the complete mace-walk bank. Read
+`STRICT_ADMISSION.json` and actual processes: `JOB.json` can still show the
+finished prior job while the admission supervisor waits. No render-progress
+recovery is claimed until a new verified phase exists. Latest frozen queued
+state is `startup_recovery_2111/QUEUED.json`; full17-action and game gates remain
+pending. The hourly continuation prompt was updated to use this policy.
+
 ## Remaining acceptance
 
 - Finish the complete frozen banks and verify every indexed packet; no full bank
