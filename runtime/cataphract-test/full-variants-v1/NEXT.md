@@ -120,8 +120,15 @@ change is part of this appearance expansion. No desktop/GUI automation or normal
 game launch. The full source and failure history are in the art producer's README,
 FAILURES, SELF_REVIEW and PROGRESS files, not in disposable review folders.
 
-An attempted hourly heartbeat was refused by automatic approval review because
-a recurring schedule lacked explicit authorization. No automation was created.
-An asynchronous permission question is pending; do not retry a recurring
-automation without the author's affirmative reply. Existing finite export jobs
-continue. This does not block foreground artifact or installation work.
+The author explicitly approved an hourly continuation on2026-10-29 (answer:
+"Allow hourly continuation"). The thread heartbeat `finish-cataphract-variants`
+was created ACTIVE, hourly, and resumes this exact task after long export jobs.
+Stay quiet for unchanged/running state and do not duplicate an owned renderer.
+After all approved variants are installed and the actual supported silent native
+checks pass, report evidence/author QA and pause that heartbeat. Source motion
+must remain unchanged. Whole-unit author acceptance remains separate.
+
+The prior creation was rejected for missing schedule authorization; that was
+resolved by the author's explicit reply. A subsequent missing-destination schema
+refusal created nothing; the successful call specified destination=thread.
+Do not create another schedule for the same work.
