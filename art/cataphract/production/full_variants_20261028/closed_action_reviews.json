@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-10-29T18:03:37.541642+00:00",
+  "status": "ONE_CLOSED_ACTION_FINITE_SPRITE_SELF_REVIEW_NOT_GAME_ACCEPTANCE",
+  "producer": "826179ba507e59334417179da7214797dd2d8a75",
+  "memory_policy": "18318bc2ec729b5d339790e789d30d3a4b755f29",
+  "review_tool_commit": "93cb579e07",
+  "actions": {
+    "mace_walk": {
+      "receipt": "_work\\cataphract-full-variants-20261028\\bank_measured_pilot_1\\mace_walk\\receipt.json",
+      "receipt_sha256": "885751dabfeba3f167cfed3d12e96a23937e647d559277534495b64af92c7d93",
+      "native_phases": 128,
+      "native_facings": 8,
+      "banks": 80,
+      "native_packets": 81920,
+      "complete_bank_hash_bytes": 3476391803,
+      "selected_packet_decodes": 3168,
+      "visual_sample_phases": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        127
+      ],
+      "sample_compositions": 1584,
+      "source_guards_unchanged": true,
+      "maximum_snapshot_error_m": 4.212425248617535e-07,
+      "sheets_opened": [
+        {
+          "file": "00_00.jpg",
+          "sha256": "8ceb590b83b19b05fd0b365b71d7003b7591fd297c9b1f541030aecb3d874116",
+          "bytes": 476725
+        },
+        {
+          "file": "01_00.jpg",
+          "sha256": "707bf5813846a44c95b266007aa2806b859a8c1c777358d3b3541f0b8fa94317",
+          "bytes": 465914
+        },
+        {
+          "file": "02_00.jpg",
+          "sha256": "f0b16cfdfd5bc8e0da486ea1be79ee0eaf3cf27b119ba345c79e1b11da2634b7",
+          "bytes": 490042
+        },
+        {
+          "file": "03_00.jpg",
+          "sha256": "a89772007a1981b7d3ea8f88c7ac65a58d09e33ca9a18a30efe303c2a88066ed",
+          "bytes": 480049
+        },
+        {
+          "file": "04_00.jpg",
+          "sha256": "533f2c15182a27221261035ab9b1dda4da2b0ecb520d287623a1b5a73ea05763",
+          "bytes": 469398
+        },
+        {
+          "file": "05_00.jpg",
+          "sha256": "0a791a850197741ae0c6a4bc086c964472d4f5bac548b25d910365f336ed6168",
+          "bytes": 493023
+        },
+        {
+          "file": "00_01.jpg",
+          "sha256": "c2be826a8d913cd67aded281107d5df634d4d7b6f99f46bd107e2c1ff6822203",
+          "bytes": 480424
+        },
+        {
+          "file": "01_01.jpg",
+          "sha256": "281acecccf19a52ce21d302080438ab7b1c0a7d6658ffe38c892cd93684a2f17",
+          "bytes": 469623
+        },
+        {
+          "file": "02_01.jpg",
+          "sha256": "aefd58a179b071a5cbb8c6d276a3bd34b38068ad2190a1c08e01ea117564e1be",
+          "bytes": 493793
+        },
+        {
+          "file": "03_01.jpg",
+          "sha256": "599a16d8ca315c8c3f650e8909f6acbf3577ae0f195c78ef4432d8b719f1057e",
+          "bytes": 483578
+        },
+        {
+          "file": "04_01.jpg",
+          "sha256": "40a61a18979c69190e4836bfbbaae6faf6d0e67f1fa1287293f2f32fe661b515",
+          "bytes": 472983
+        },
+        {
+          "file": "05_01.jpg",
+          "sha256": "5dd3cdacf7b51c4df79ebced327d221429fa3daca696fd36ad19fefdfa3b72c1",
+          "bytes": 496541
+        },
+        {
+          "file": "00_02.jpg",
+          "sha256": "ce8f3922134ea767656c2f6e9ce04c656c172bb8b23b595bfbe3fb6334e52197",
+          "bytes": 481590
+        },
+        {
+          "file": "01_02.jpg",
+          "sha256": "c7720f331087e5b6f9da4ca512d1d54fcab8f80187262ad87b26f772405ce965",
+          "bytes": 470754
+        },
+        {
+          "file": "02_02.jpg",
+          "sha256": "995478405c67353f25652885cba67f63dc9d431a2229440cdb77c6e29bd20445",
+          "bytes": 494922
+        },
+        {
+          "file": "03_02.jpg",
+          "sha256": "9d60fcf87fe30c4a78df90c2d02a1359a8356a9bd15d02cff463a95c09a34d25",
+          "bytes": 484857
+        },
+        {
+          "file": "04_02.jpg",
+          "sha256": "51b6b03ede2c709c25cc03e3013f14d92b3d3aeea02797cea8192d3109f49299",
+          "bytes": 474206
+        },
+        {
+          "file": "05_02.jpg",
+          "sha256": "9bccbb7e9687a6d23d938e58265b7a87563dd0482b4c927bd83f724f02d13f7c",
+          "bytes": 497658
+        },
+        {
+          "file": "00_03.jpg",
+          "sha256": "8e91830dbb74eb600738bf0a5d6cd11be8c9105321c0d5148a507cb51f79c196",
+          "bytes": 488284
+        },
+        {
+          "file": "01_03.jpg",
+          "sha256": "b8cbfbf2db8b7fa1f2576e3d591c35a45a8cd82b12609602f5182b8b50fe5823",
+          "bytes": 477480
+        },
+        {
+          "file": "02_03.jpg",
+          "sha256": "4c8067a14ca27e64920b15f16232d0bf47b1f789a4dc638be2cad168eab6e654",
+          "bytes": 501661
+        },
+        {
+          "file": "03_03.jpg",
+          "sha256": "2055fc08cdf36da00f5ae08fbaecf7aff408e022ada5fea4ea91adee5ea274a4",
+          "bytes": 491543
+        },
+        {
+          "file": "04_03.jpg",
+          "sha256": "481695343809015a09bf930ebcc47976f250a796781395f46eb90045a17ca7ba",
+          "bytes": 480947
+        },
+        {
+          "file": "05_03.jpg",
+          "sha256": "921f4ff213a674a27daad51dfa2babafb2003c367c2f961ddab91c80fa5af33c",
+          "bytes": 504508
+        },
+        {
+          "file": "00_04.jpg",
+          "sha256": "14c411ac048a30defe398857d3bb3f6bb635c9ed8c396bc3cf0041e51f8b06d4",
+          "bytes": 67937
+        },
+        {
+          "file": "01_04.jpg",
+          "sha256": "2a15a67059da0554fbd5db7ac0c7344ad3c24811a2bd8799d477b275afdd9f68",
+          "bytes": 66310
+        },
+        {
+          "file": "02_04.jpg",
+          "sha256": "cb633349bd78037539a461775f759a8ed4d10ed18327bfd7c61b8178d9057fa5",
+          "bytes": 69573
+        },
+        {
+          "file": "03_04.jpg",
+          "sha256": "60cf04ca4022c45d3f35da7dbc4f339e15fb3a68ce91ed26ed516507335d7c35",
+          "bytes": 68225
+        },
+        {
+          "file": "04_04.jpg",
+          "sha256": "1bcd186f4d679e6f183e02b24601581aa8be2fdbedf4fbab374fe64db0a4147f",
+          "bytes": 66639
+        },
+        {
+          "file": "05_04.jpg",
+          "sha256": "63503d757314ed02c6ef58f7156655a431751fd0202dbbfce6e2959e1fc49c7c",
+          "bytes": 69817
+        }
+      ],
+      "component_diagnostic": {
+        "file": "C:\\CodexArtReviews\\byzantine-cataphract-closed-walk-20261029\\component_phase0_face1.jpg",
+        "sha256": "efbdb14ef8dc02eaef7a82f85fe91a9058ae4e3ed15f04740dbb49a610272ccf",
+        "result": "Isolated core, Black horse and shield00/10/16: brown region is the actual shield back, no extra horse in these components."
+      },
+      "visual_notes": [
+        "All30 sheets actually opened; samples cover beginning, middle, end and all8 facings.",
+        "Both outfits/three shield envelopes retain coherent body/equipment layering and projected ground shadows in the inspected samples.",
+        "No pose, limb, fist, cloth, source material, timing or animation edits were made.",
+        "One steel finish/Black horse/Red owner, no redundant gilded motion preview."
+      ],
+      "limits": "Every fourth phase plus final; whole action span but not every-frame visual/collision proof. Whole17-action decoder/native runtime/save/cache/owner/author gates remain pending.",
+      "author_acceptance": "Existing approved source motion retained; no new full-pool game verdict."
+    }
+  },
+  "current_export_action": "lance_walk",
+  "full_export_closed": false,
+  "installed_upgrade": false
+}

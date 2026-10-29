@@ -4,12 +4,22 @@ The author's request is **all approved variants in game**, preserving the accept
 animations. This task is not complete. The working installed0.1.0/fa8 build remains
 untouched. No native launch or game write has occurred in this preparation.
 
-The full bake is **running**, last verified2026-10-29T17:31Z at117/128
-mace-walk phases (first of17 actions). Supervisor24632 owns Blender36180;
-continuation22160 waits for that supervisor. These PIDs are observations, not
-permanent identities. Check actual processes plus the bank root's `JOB.json`,
-`CONTINUATION.json`, each action's `progress.json`, job logs and `receipt.json`
-before launching work. Never run a second owned GPU renderer.
+The full bake is **running**. The first complete `mace_walk` action is closed:
+128 phases x8 facings x80 streams. Original source guards passed with maximum
+snapshot error0.422micrometres. The thirty actually opened sheets cover33
+phases/all8 facings/both outfits/three shield envelopes (1584 compositions),
+with actual compositor/index/whole-bank checksum checks. This is finite
+self-review, not every-frame visual or whole-unit/game acceptance. Evidence:
+`art/cataphract/production/full_variants_20261028/closed_action_reviews.json`.
+
+The producer has moved on to `lance_walk`; last observed2026-10-29 around18:02Z
+as Blender2636 under supervisor24632, continuation22160 waiting. These PIDs are
+observations, not permanent identities. Check actual processes plus `JOB.json`,
+`CONTINUATION.json`, action progress/job logs and closed receipts before work.
+Never start a second owned GPU renderer. Runtime qualification4 from exact
+committed b3b3269edd passed all9 offline gates/currentSE2.14.3/0warnings;
+40 exported blobs and DLL9e57229f6c17. Recheck the actual dependency cohort
+before eventual promotion; nothing is installed from this qualifier yet.
 
 Frozen producer: `826179ba507e59334417179da7214797dd2d8a75`.
 Committed memory policy: `18318bc2ec729b5d339790e789d30d3a4b755f29`.
@@ -58,12 +68,12 @@ and never installs or launches the game.
    and all facings. Do not change approved motion, shape, textures or physics.
    All17 full receipts are required before `CLOSED.json`/`CATV1` can exist.
    A pilot receipt is not a release. Preserve failures before repairs.
-2. Runtime source93f6cf34521880d3639897c5e1229069c0c8847a passed all9
-   committed-export gates in `_work/cataphract-full-variants-20261028/runtime_checks_3/`.
-   `qualification.json` pins the exact exported DLL5161c6eef44a and all26 source
+2. Latest runtime sourceb3b3269eddacc85091784d0eda7616125e156d7b passed all9
+   committed-export gates in `_work/cataphract-full-variants-20261028/runtime_checks_4/`.
+   `qualification.json` pins the exact exported DLL9e57229f6c17 and all40 source
    blobs. Official2.14.3 currency,1730061 state assertions,30 codec controls,
    639 existing +21 actual metadata controls,0-warning build/candidate ABI,
-   10 synthetic native-log controls and5 package guards passed. Persistent
+   10 synthetic native-log controls and7 package guards passed. Persistent
    environment and all dependency pins stayed unchanged; the packager's actual
    qualification readback passed too. Attempt2's sandbox network refusal is
    preserved. Requalify if dependencies or shipping inputs change.
@@ -109,3 +119,9 @@ No balance, audio, UI, existing-unit, native dependency or third-party binary
 change is part of this appearance expansion. No desktop/GUI automation or normal
 game launch. The full source and failure history are in the art producer's README,
 FAILURES, SELF_REVIEW and PROGRESS files, not in disposable review folders.
+
+An attempted hourly heartbeat was refused by automatic approval review because
+a recurring schedule lacked explicit authorization. No automation was created.
+An asynchronous permission question is pending; do not retry a recurring
+automation without the author's affirmative reply. Existing finite export jobs
+continue. This does not block foreground artifact or installation work.

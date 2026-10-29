@@ -8,9 +8,9 @@
   "native_source_preparation": "Frozen sources; all13 non-death actions and four deaths have finite representative shield-envelope surface audits; original mesh/UV/skin/shader/action/fist guards passed in applicable runs",
   "material_preparation": "33 normal plus27 Black and14 Yellow native material cases captured. All23 designs x8palette, four matching armor style/finish sets x8palette and six coats inspected in actual C# compositions. Native3D mask controls retained.",
   "native_transport": "Static74-choice/eight-facing pilot and222 actual C# palette compositions passed finite self-review. Two-phase/all8-facing moving pilot passed1280 actual packet hashes/decodes and1152 body/shadow compositions; all six two-phase sheets inspected. Complete moving actions remain pending.",
-  "required_next": "Continue active frozen826 export with policy18318 and forward-progress continuation; source111-phase prefix retained, live checkpoint now117/128 mace_walk in this snapshot. Finish all17 native banks, packet/whole-action review, committed qualification, guarded upgrade/silent launch and author full-pool QA.",
+  "required_next": "Continue active frozen826/policy18318 export: mace_walk is CLOSED and finite whole-span/eight-facing self-review recorded; lance_walk active. Finish remaining16 full actions, full native-packet verification, committed qualification, guarded installation/silent native launch and author full-pool QA.",
   "not_claimed": "Full export, installation, Unity/cache performance, full-pool game acceptance, whole-unit acceptance, exact opaque/AA identity at every combination or continuous collision",
-  "runtime_candidate": "Committed source93f6cf34521880d3639897c5e1229069c0c8847a: all9 exact committed-export gates PASS; officialSE2.14.3 CURRENT,0-warning build,1730061 state/30 codec/639 clock+21 actual metadata controls/candidate native ABI/10 synthetic log/5 package guards. Exported DLL5161c6eef44a; environment/dependencies unchanged. Actual Unity/hooks/enrollment/save/cache/launch pending.",
+  "runtime_candidate": "Exact committed b3b3269edd source qualified in runtime_checks_4: all9 offline gates PASS, fresh officialSE2.14.3,0warnings,40 exported blobs, DLL9e57229f6c17; no install or native claim.",
   "moving_pilot": {
     "source": "826179ba507e59334417179da7214797dd2d8a75",
     "root": "_work/cataphract-full-variants-20261028/bank_measured_pilot_1",
@@ -24,26 +24,25 @@
     "remaining_estimate": "Historical two-phase extrapolation only; author challenged the estimate. No fixed ETA. Actual production phases and sampled RAM now recorded in actual_production_measurement.json."
   },
   "runtime_qualification": {
-    "source": "93f6cf34521880d3639897c5e1229069c0c8847a",
-    "qualification": "_work/cataphract-full-variants-20261028/runtime_checks_3/qualification.json",
-    "qualification_sha256": "29ca019aea8118f2701450566bca8a32dae74e9e0dc4f4ba217da77f31f1fa95",
-    "dll_sha256": "5161c6eef44ae2aff3f5bd5a778515cbb3043cdc0ed8f472f40c058a2815eb44",
-    "actual_export_blobs_verified": 26,
-    "packager_readback": "_work/cataphract-full-variants-20261028/qualification_readback.json",
+    "source": "b3b3269eddacc85091784d0eda7616125e156d7b",
+    "qualification": "_work\\cataphract-full-variants-20261028\\runtime_checks_4\\qualification.json",
+    "qualification_sha256": "fa9c56a8b5c21cf5b48017fc932e021c457e0d705d6ca303e803dbff255995db",
+    "dll_sha256": "9e57229f6c17f48d79482b47c8e2b3dd4227ac82c40ae9dc90af23f759973737",
+    "actual_export_blobs_verified": 40,
     "game_writes": false
   },
   "actual_production": {
-    "state": "RUNNING_WITH_QUALIFIED_IMAGE_BUFFER_POLICY",
-    "observed_utc": "2026-10-29T17:31:18.291752+00:00",
+    "state": "ONE_ACTION_CLOSED_LANCE_WALK_RUNNING",
+    "observed_utc": "2026-10-29T18:03:37.541642+00:00",
     "producer": "826179ba507e59334417179da7214797dd2d8a75",
     "action_progress": {
       "complete": false,
-      "action": "mace_walk",
-      "phases_done": 117,
+      "action": "lance_walk",
+      "phases_done": 3,
       "phases_total": 128,
-      "bytes": 3180484609,
-      "elapsed_seconds": 639.9369999999981,
-      "last_phase_seconds": 110.39100000000326,
+      "bytes": 83049584,
+      "elapsed_seconds": 328.4369999999981,
+      "last_phase_seconds": 116.625,
       "producer_commit": "826179ba507e59334417179da7214797dd2d8a75"
     },
     "memory_issue": "CAT-EXPORT-RAM-01 OPEN; runtime/cataphract-test/full-variants-v1/MEMORY_INVESTIGATION.md",
@@ -71,11 +70,16 @@
     },
     "original_memory_floors_unchanged": true,
     "frozen_core_recipe_unchanged": true,
-    "renderer_pid": 36180,
+    "renderer_pid": 2636,
     "supervisor_pid": 24632,
     "continuation_pid": 22160,
     "execution_policy_source": "18318bc2ec729b5d339790e789d30d3a4b755f29",
-    "live_snapshot": "_work/cataphract-full-variants-20261028/ram_investigation_20261029/policy_live_snapshot_1.json"
+    "live_snapshot": "_work/cataphract-full-variants-20261028/ram_investigation_20261029/policy_live_snapshot_1.json",
+    "complete_actions": [
+      "mace_walk"
+    ],
+    "complete_action_count": 1,
+    "required_action_count": 17
   },
   "memory_investigation": {
     "issue": "CAT-EXPORT-RAM-01",
@@ -94,5 +98,6 @@
       "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\disposable_packet_cleanup.json": "81ac085d4ea15fe3cf890601cf4600fb28b1dc00912860a3beb4d7212ffc3f93"
     },
     "scope": "Unused decoded-image-buffer release is active under separately hashed policy18318; source/finite compositor controls passed, ten-minute production sample covers111\u2013117. Full17-action stability, complete bank/native/game coverage remain open. Not proof of a Blender leak."
-  }
+  },
+  "closed_action_reviews": "art/cataphract/production/full_variants_20261028/closed_action_reviews.json"
 }
