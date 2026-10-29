@@ -1,0 +1,130 @@
+# CAT-EXPORT-RAM-01 — open
+
+The author requested that the full Cataphract export continue with available RAM
+and that its high memory demand be investigated. The accepted0.1.0 game build,
+approved animations, original scenes/textures and frozen826179ba50 exporter remain
+unchanged. This is an export-resource investigation, not a game-memory measurement.
+
+## Observed failure and restart
+
+The initial attempt plus eight bounded resumes retained99/128 mace-walk phases
+(2,691,088,549 bytes), then stopped. The first attempt's recorded minimum system
+commit reserve was919,482,368 bytes; later attempts crossed the4GiB physical
+reserve. These were guard stops, not evidence of corrupt frames or a diagnosed
+Blender leak. Exact job/tail/resume logs and prior root status hashes are preserved
+in `_work/cataphract-full-variants-20261028/ram_investigation_20261029/`.
+
+On2026-10-29 the unchanged producer resumed that checkpoint as Blender15244,
+starting with15.50GiB available physical RAM and43.89GiB available commit. It had
+reached111/128 phases before another physical-reserve stop. Neither the memory floors nor render
+resolution, sampling, materials, masks, source motion or physics were weakened.
+
+## Measurements and confidence
+
+The read-only observer collected225 samples over20minutes, covering phases99–108:
+
+| Process | Peak resident working set | Peak private committed memory |
+|---|---:|---:|
+| Blender |8.524GiB|11.557GiB|
+| Shadow worker |0.123GiB|0.114GiB|
+
+The lowest sampled system reserves were5.786GiB physical and29.078GiB virtual.
+Blender's sampled private peak increased by roughly1GiB during this interval.
+That warrants a longer cache/allocation test; it does not identify an allocator
+leak or prove memory can grow without limit. GPU readings are whole-device values.
+
+A separate0.11-second `VirtualQueryEx` metadata scan of the exact owned Blender
+process found11,555,688,448 bytes in committed private regions,10,145,792 bytes in
+mapped regions and810,827,776 bytes in image regions. It did not read page contents,
+dump/suspend/inject into the process or identify allocation call stacks. Region
+classifications are not physical residency. See Microsoft's
+[region-query documentation](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualqueryex).
+
+## Findings
+
+1. **Confirmed attribution:** the shadow rasterizer is small; Blender is the main
+   measured consumer. Streaming output-bank verification reads one indexed packet
+   at a time. The exported multi-gigabyte banks are not loaded wholesale by that
+   code path. No claim is made about all other system allocations overnight.
+2. **Confirmed decoded-buffer waste:** `tiled_capture.py:array` returns RGBA32
+   arrays even for scalar passes. Taking `[:,:,0]` keeps the four-channel backing
+   array alive. Raw `depth=array('z')[:,:,0]` is also assigned but unused in that
+   production batch function. Color plus four scalar backing arrays retain80
+   bytes/pixel; color plus three compact scalar arrays require28 bytes/pixel.
+3. **Bounded equivalence control:** `field_buffer_check.py` used nine actual,
+   checksum-verified native packets and four explicit coverage fixtures each.
+   All36 controls retained exact normalized fields and identical encoded packets.
+   This demonstrates65% lower retained decoded-pass buffers, **not65% lower total
+   Blender memory**. The largest recorded static tile-pilot atlas,1536x673, would
+   save about51.26MiB (78.87 to27.60MiB) in those retained arrays. That alone cannot
+   explain the multi-gigabyte baseline. Fresh native render/AOV validation and a
+   frozen production integration remain pending; the live exporter was not edited.
+4. **Identified cost centers, not causal proof:** the exporter keeps74 appearance
+   contexts plus four silhouette contexts, evaluated native meshes and shader
+   copies, packed source textures and Cycles data. The frozen preset enables
+   `persistent_data` and disables denoising. Blender documents retained render
+   data as a speed/memory tradeoff in its
+   [performance manual](https://docs.blender.org/manual/en/5.4/render/cycles/render_settings/performance.html).
+   This is a candidate for a controlled test, not proof that it caused the stops.
+5. **Continuation defect:** the old fixed eight-resume budget stranded an otherwise
+   advancing export. The revised launcher bounds retries by unfinished phase count,
+   requires forward progress for RAM/time retries, preserves unknown failures as
+   stopped, uses separate session logs and retains the72-hour initiation bound.
+   Game-session preemption remains separately recognized. Original guards persist.
+
+## Qualified decoded-image policy
+
+An isolated follow-up kept the render cache enabled and compared the same native
+phases111/112 at four facings, including all74 component choices. Both processes
+used the same explicit Python hash seed. Only the treatment of unused decoded
+image buffers differed. Of529 loaded image buffers,61 were referenced by temporary
+render shader/world trees. The candidate released468 other packed FILE-image
+buffers using Blender's public `buffers_free()` method. It retained the image
+datablocks, packed bytes, source files and material graphs; needed buffers can reload.
+
+In that finite test peak private commitment fell from11,526,819,840 to9,770,639,360
+bytes, about1.64GiB. Runtime was204.83 versus213.91seconds. Original mesh/UV/skin,
+shader graph, action, fist and source-file guards passed in both runs. Raw packet
+hashes are not all identical: decode checks found zero alpha changes, approximately
+1.45e-8 mean opaque linear-RGB difference and2.39e-10 mean team-coverage difference.
+
+Using the actual production compositor on all13,248 sampled combinations of
+style/finish/coat/shield/palette class,12,732 color/mask/extent outputs were exactly
+equal. The remaining outputs differed in570 color bytes total, each by1/255;
+team-mask bytes and extents were identical throughout. This is a finite
+two-phase/four-facing result with zero projected-shadow input, not full-action or
+game acceptance. Scene geometry and the separate projected-shadow algorithm are
+unchanged. Do not describe the raw render fields as byte-identical.
+
+`run_memory_policy.py` adds a committed bootstrap before the frozen826 exporter.
+It validates its exact source, records per-attempt source/phase ranges and buffer
+evidence, and adds a hashed execution-policy ledger to the closed-bank provenance.
+The existing core `recipe.json` and111 retained phases are not rewritten. The
+release gate checks this additional ledger against committed policy source and
+actual evidence. No scalar-buffer optimization or cache-off policy is adopted.
+Full-run stability remains open until observed.
+
+## Remaining acceptance
+
+- Finish the complete frozen banks and verify every indexed packet; no full bank
+  or full-pool installation is claimed here.
+- Measure whether Blender's private allocations plateau across more phases with
+  the qualified decoded-image policy. The cache-off and compact-scalar options
+  remain separate proposals. Preserve the active bake; do not run a second competing GPU
+  exporter or clear original assets to obtain a smaller number.
+- Before adopting a memory optimization, retain the failed baseline, verify source
+  guards and actual native component/composite equivalence across facings, and pin
+  the exact revised recipe. The offline buffer controls do not replace that gate.
+- Installation, supported silent native launch/cache/save checks and author
+  full-pool acceptance remain pending. No game/dependency/desktop changes occurred.
+
+Evidence: owned `observe1/samples.jsonl` and `summary.json`, `regions1.json`,
+`field_buffer_check.json`, `cache_ab_5/`, `composition_comparison.json`,
+`prior_failure_manifest.json`, and original bank job
+records. Helpers use existing runtimes; no new package was installed. The existing
+Python lacks psutil, so the observer uses Windows/.NET process counters instead.
+Failed diagnostic attempts1/2/4 and their exact helpers/logs are retained: an
+unmanaged review destination was refused before launch, an early metadata read
+needed a pre-snapshot guard, and a Blender-specific helper import needed an explicit
+module path. None changed production banks. The corrected helper import was tested
+in an empty headless process before the successful image-policy run.

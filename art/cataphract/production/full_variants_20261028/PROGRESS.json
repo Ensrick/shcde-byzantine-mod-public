@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-28",
+  "date": "2026-10-29",
   "first_test": "AUTHOR_ACCEPTED 0.1.0/fa8; retained installed version",
   "full_variant_installation": "PENDING; no game files changed in this preparation",
   "approved_motion": "Exact17 first-test source tracks and native samples preserved",
@@ -8,7 +8,7 @@
   "native_source_preparation": "Frozen sources; all13 non-death actions and four deaths have finite representative shield-envelope surface audits; original mesh/UV/skin/shader/action/fist guards passed in applicable runs",
   "material_preparation": "33 normal plus27 Black and14 Yellow native material cases captured. All23 designs x8palette, four matching armor style/finish sets x8palette and six coats inspected in actual C# compositions. Native3D mask controls retained.",
   "native_transport": "Static74-choice/eight-facing pilot and222 actual C# palette compositions passed finite self-review. Two-phase/all8-facing moving pilot passed1280 actual packet hashes/decodes and1152 body/shadow compositions; all six two-phase sheets inspected. Complete moving actions remain pending.",
-  "required_next": "Production17-action bake is active; finish and verify full actual banks, inspect whole actions, then guarded upgrade/rollback, actual silent native checks and author full-pool review. Finite continuation helper resumes only recognized preemption; unknown failure stops.",
+  "required_next": "Resume source826 banks with the separately committed/recorded unused-image-buffer policy; existing111 phases retained. Then full packet/output review, guarded upgrade/native launch/full-pool author QA. Scalar-buffer saving is a separate unapplied proposal. Continuation is bounded by remaining workload and progress, not8 retries.",
   "not_claimed": "Full export, installation, Unity/cache performance, full-pool game acceptance, whole-unit acceptance, exact opaque/AA identity at every combination or continuous collision",
   "runtime_candidate": "Committed source93f6cf34521880d3639897c5e1229069c0c8847a: all9 exact committed-export gates PASS; officialSE2.14.3 CURRENT,0-warning build,1730061 state/30 codec/639 clock+21 actual metadata controls/candidate native ABI/10 synthetic log/5 package guards. Exported DLL5161c6eef44a; environment/dependencies unchanged. Actual Unity/hooks/enrollment/save/cache/launch pending.",
   "moving_pilot": {
@@ -33,27 +33,60 @@
     "game_writes": false
   },
   "actual_production": {
-    "state": "RUNNING_NOT_INSTALLED",
-    "observed_utc": "2026-10-28T23:25:12.468394+00:00",
+    "state": "GUARD_PAUSED_AT111_MEMORY_POLICY_QUALIFIED_FOR_RESUME",
+    "observed_utc": "2026-10-29T17:15:20.904492+00:00",
     "producer": "826179ba507e59334417179da7214797dd2d8a75",
-    "supervisor_pid": 44540,
-    "renderer_pid": 47020,
+    "last_renderer_pid": 15244,
     "action_progress": {
       "complete": false,
       "action": "mace_walk",
-      "phases_done": 4,
+      "phases_done": 111,
       "phases_total": 128,
-      "bytes": 108496268,
-      "elapsed_seconds": 441.4060000000027,
-      "last_phase_seconds": 118.9369999999908,
+      "bytes": 3017373138,
+      "elapsed_seconds": 1489.0149999999994,
+      "last_phase_seconds": 128.7970000000023,
       "producer_commit": "826179ba507e59334417179da7214797dd2d8a75"
     },
-    "measurement_samples": 24,
-    "minimum_sampled_available_physical_GiB": 4.927333831787109,
-    "maximum_sampled_renderer_working_set_GiB": 7.970096588134766,
-    "memory_stop_guard_GiB": 4,
-    "device": "RTX3080Ti/OptiX",
-    "author_direction": "Attempt it with what ram we have",
-    "limits": "Live sampled progress, not whole-bank/native/game acceptance. No fixed ETA. Existing producer and all approved motion remain unchanged."
+    "memory_issue": "CAT-EXPORT-RAM-01 OPEN; runtime/cataphract-test/full-variants-v1/MEMORY_INVESTIGATION.md",
+    "observer_summary": {
+      "StartedUtc": "2026-10-29T15:48:47.8375492Z",
+      "ObservedUtc": "2026-10-29T16:08:48.3552208Z",
+      "Samples": 225,
+      "FirstPhase": 99,
+      "LatestPhase": 108,
+      "MinimumFreePhysicalGiB": 5.786457061767578,
+      "MinimumFreeVirtualGiB": 29.077720642089844,
+      "Processes": [
+        {
+          "Role": "Blender",
+          "PeakWorkingSetGiB": 8.524078369140625,
+          "PeakPrivateGiB": 11.55691146850586
+        },
+        {
+          "Role": "ShadowWorker",
+          "PeakWorkingSetGiB": 0.12243270874023438,
+          "PeakPrivateGiB": 0.11309051513671875
+        }
+      ],
+      "Limits": "Read-only sampled process attribution; GPU metric is whole-device. Does not establish a leak or native pixel/whole-bank acceptance."
+    },
+    "original_memory_floors_unchanged": true,
+    "frozen_core_recipe_unchanged": true
+  },
+  "memory_investigation": {
+    "issue": "CAT-EXPORT-RAM-01",
+    "status": "OPEN",
+    "report": "runtime/cataphract-test/full-variants-v1/MEMORY_INVESTIGATION.md",
+    "evidence": {
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\prior_failure_manifest.json": "ba8aa387356c03078d9ecd793488970d17ce257b4032de6310e6d82b6897649a",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe1\\summary.json": "8406746831bd3314d354dbe7756226fb9e7165b3ff11b4b56d48beb047f00947",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe1\\samples.jsonl": "b7ba4230149f684af3dafad1db5d9bf4873919bb15773e5e7cb641d9db71c68f",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\regions1.json": "2808b14a120db163db6bfc7f03c64f6d71e1df8f7e7e98239eca80e036289e70",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\field_buffer_check.json": "6baef52b96afe777ef7f34a430c9222e8cfeea530a3e07d3a1c3a2984b6db393",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\cache_ab_5\\comparison.json": "ab3f676d29e82537cfc6a43fe38c3c497da8e59d189a9627bae3b886f1066768",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\cache_ab_5\\decoded_comparison.json": "75124a04bdcbe663c0e9ba7cb3e81aa01fde24762ec44b79ba13dab4eb6ad0ea",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\composition_comparison.json": "e4a3bc3cce0e37f85e25dff143afb81a5073f1813f56bd89c47fb5077d9c658a"
+    },
+    "scope": "Unused decoded image-buffer release passed finite source/packet/compositor checks; production stability and full17 action/native/game coverage remain open. Not proof of a Blender leak."
   }
 }

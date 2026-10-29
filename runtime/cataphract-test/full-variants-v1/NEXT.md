@@ -30,10 +30,23 @@ Twenty-four samples observed a minimum4.927GiB physical reserve and maximum
 the earlier pilot projection as a fixed ETA or confuse these phases with a closed
 action. See `actual_production_measurement.json` and the actual live progress.
 
+The old eight-resume session exhausted at99/128 mace-walk phases overnight. The
+author reports more RAM and requests the memory investigation in
+`MEMORY_INVESTIGATION.md`. The unchanged producer resumed as Blender15244 and
+reached111 phases before another guard stop. The isolated image-buffer policy
+then passed source/native-field and13,248 production-compositor comparisons;
+see the investigation report for exact small color differences and limits.
+Use `run_memory_policy.py --ref CORE --policy-ref POLICY --out BANK` to retain
+the frozen core recipe/prefix and record the separately committed memory policy.
+Read actual live state; historical PID/phase observations
+are not a current-process guarantee.
+
 The finite `continue_export.py` helper waits for the existing owned supervisor; it
 never starts a second simultaneous renderer. It may resume the exact frozen826
-producer after recognized game/resource/time preemption, at most8 times and only
-within its bounded continuation window. Unknown failures or STOP remain stopped.
+producer after recognized game/resource/time preemption. The revised budget is
+bounded by unfinished phase count, with new progress mandatory for RAM/time retries
+and unique session logs. No new resume begins after72hours. Unknown failures or
+STOP remain stopped. The original memory/time/game/disk guards remain unchanged.
 Read CONTINUATION.json/CONTINUATION_LOCK.json and actual process identity before
 starting another job. This helper changes no producer/recipe/admission/watchdog
 and never installs or launches the game.

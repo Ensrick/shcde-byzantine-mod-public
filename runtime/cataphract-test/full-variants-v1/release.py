@@ -65,6 +65,25 @@ def closed_bank(path):
         raise ValueError('All seventeen full native action banks are required')
     if sha(bank/'catalog.tsv')!=closed['catalog_sha256'] or (bank/'catalog.sha256').read_text().strip()!=closed['catalog_sha256']:
         raise ValueError('Closed catalog changed')
+    actual_attempts={p.relative_to(bank).as_posix() for p in bank.glob('*/execution_policies/*/attempt.json')}
+    if actual_attempts and not closed.get('execution_policy_ledger'): raise ValueError('Applied policy evidence is missing from the closed catalog provenance')
+    if closed.get('execution_policy_ledger'):
+        info=closed['execution_policy_ledger'];ledger=bank/info['path']
+        if not ledger.resolve().is_relative_to(bank) or sha(ledger)!=info['sha256']: raise ValueError('Changed execution-policy ledger')
+        entries=read(ledger)['attempts']
+        if {v['path'] for v in entries}!=actual_attempts or len(entries)!=len(actual_attempts): raise ValueError('Incomplete execution-policy evidence domain')
+        for entry in entries:
+            path=bank/entry['path']
+            if not path.resolve().is_relative_to(bank) or sha(path)!=entry['sha256']: raise ValueError('Changed policy attempt evidence')
+            policy=read(path)
+            for name,digest in policy['source_files'].items():
+                if not name.startswith('runtime/cataphract-test/full-variants-v1/') or hashlib.sha256(git('show',policy['source_commit']+':'+name)).hexdigest()!=digest: raise ValueError('Uncommitted memory-policy source')
+            if policy['phase_end']<policy['phase_begin']: raise ValueError('Invalid policy phase range')
+            if policy['phase_end']>policy['phase_begin']:
+                evidence=path.parent/'image_buffer_policy.json'
+                if sha(evidence)!=policy.get('buffer_evidence_sha256') or read(evidence)['not_applied_to_production']: raise ValueError('Missing actual applied-policy evidence')
+                recipe=bank/policy['action']/'recipe.json'
+                if sha(recipe)!=policy.get('frozen_core_recipe_sha256'): raise ValueError('Policy core recipe changed')
     input_name='art/cataphract/production/full_variants_20261028/inputs.json'
     inp=git('show',closed['producer']+':'+input_name);items=json.loads(inp)['actions']
     allowed={'catalog.tsv','catalog.sha256'};rows=[];total=0

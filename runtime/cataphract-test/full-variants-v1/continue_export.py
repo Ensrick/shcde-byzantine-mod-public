@@ -4,7 +4,7 @@ Wait for the existing owned supervisor first. Never alter its producer, admissio
 watchdogs, source scenes, failure logs or game installation. Unknown failures stop.
 """
 from pathlib import Path
-import argparse,ctypes,hashlib,importlib.util,json,os,subprocess,sys,time
+import argparse,ctypes,hashlib,importlib.util,json,os,re,subprocess,sys,time
 
 H=Path(__file__).resolve().parent;R=H.parents[2];W=R/'_work/cataphract-full-variants-20261028'
 P=R/'art/cataphract/production/full_variants_20261028/run_production.py'
@@ -31,7 +31,8 @@ def wait_existing(pid):
         while k.WaitForSingleObject(ctypes.c_void_p(handle),15000)==258: pass
     finally: k.CloseHandle(ctypes.c_void_p(handle))
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--ref',required=True);p.add_argument('--existing-pid',type=int,required=True);p.add_argument('--test',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--ref',required=True);p.add_argument('--existing-pid',type=int,required=True);p.add_argument('--policy-ref');p.add_argument('--label',default=time.strftime('%Y%m%d-%H%M%S',time.gmtime()));p.add_argument('--test',action='store_true');a=p.parse_args()
+    assert re.fullmatch('[a-zA-Z0-9_-]{1,40}',a.label),'Bounded filename-safe session label required'
     if a.test:
         good={'finished':100,'started':1,'exit_code':1,'failure':"RuntimeError('Owned bake resource/time guard')"}
         assert retry_reason(good,1,2)
@@ -47,11 +48,16 @@ def main():
         assert path.read_bytes().replace(b'\r\n',b'\n')==subprocess.check_output(['git','-C',str(R),'show',ref+':'+path.relative_to(R).as_posix()]),'Frozen producer changed'
     lock=out/'CONTINUATION_LOCK.json';fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
     with os.fdopen(fd,'w',encoding='utf8') as f: json.dump({'pid':os.getpid(),'existing_pid':a.existing_pid,'source':ref,'launcher_sha256':b.sha(Path(__file__)),'created':time.time()},f)
-    state={'pid':os.getpid(),'source':ref,'state':'WAITING_FOR_OWNED_SUPERVISOR','existing_pid':a.existing_pid,'automatic_install':False,'started':time.time()}
-    before=completed(out);b.write(out/'CONTINUATION.json',state)
+    state={'pid':os.getpid(),'source':ref,'execution_policy_source':a.policy_ref,'state':'WAITING_FOR_OWNED_SUPERVISOR','existing_pid':a.existing_pid,'automatic_install':False,'started':time.time(),'label':a.label}
+    before=completed(out)
+    # At least one new verified phase is required for each RAM/time retry.
+    # Bound the session by its actual unfinished workload rather than the old
+    # arbitrary eight-retry cap, which stranded the export at phase99.
+    total=sum(v['phases'] for v in b.read(P.parent/'inputs.json')['actions'])
+    budget=max(0,total-before+1);state['resume_budget']=budget;b.write(out/'CONTINUATION.json',state)
     try:
         wait_existing(a.existing_pid)
-        for attempt in range(1,9):
+        for attempt in range(1,budget+1):
             if (out/'CLOSED.json').exists(): state['state']='ALL_NATIVE_BANKS_CLOSED_NOT_INSTALLED';break
             if (out/'STOP').exists(): state['state']='STOP_REQUESTED';break
             job=b.read(out/'JOB.json');after=completed(out);reason=retry_reason(job,before,after)
@@ -61,7 +67,8 @@ def main():
             state.update(state='RESUMING_FROZEN_EXPORT',attempt=attempt,reason=reason,phases=after);b.write(out/'CONTINUATION.json',state)
             time.sleep(30);before=after
             command=[sys.executable,'-X','utf8',str(P),'--ref',ref,'--out',str(out)]
-            log=out/f'supervisor_resume_{attempt}.log'
+            if a.policy_ref:command=[sys.executable,'-X','utf8',str(H/'run_memory_policy.py'),'--ref',ref,'--policy-ref',a.policy_ref,'--out',str(out)]
+            log=out/f'supervisor_{a.label}_resume_{attempt}.log'
             if log.exists(): raise RuntimeError('Preserve existing resume log; review before restarting continuation')
             env=dict(os.environ,DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='1')
             with log.open('wb') as f:

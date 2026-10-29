@@ -34,6 +34,15 @@ class Guards(unittest.TestCase):
         self.assertEqual(root,m.GAME/'BepInEx/plugins/ByzantineCataphractTest')
         self.assertGreaterEqual(len(before),234)
         self.assertEqual(before,m.fallback()[1])
+    def test_unlisted_policy_evidence_blocks_release(self):
+        path=O/'unlisted_policy';path.mkdir();raw=b'CATV1\n';(path/'catalog.tsv').write_bytes(raw);digest=hashlib.sha256(raw).hexdigest();(path/'catalog.sha256').write_text(digest+'\n')
+        m.write(path/'CLOSED.json',{'state':'CLOSED_NATIVE_BANK_NOT_INSTALLED','actions':17,'banks':1360,'catalog_sha256':digest})
+        record=path/'mace_walk/execution_policies/fixture/attempt.json';record.parent.mkdir(parents=True);m.write(record,{'fixture':True})
+        with self.assertRaisesRegex(ValueError,'missing from the closed catalog provenance'): m.closed_bank(path)
+    def test_policy_ledger_cannot_escape_bank(self):
+        path=O/'escaped_policy';path.mkdir();raw=b'CATV1\n';(path/'catalog.tsv').write_bytes(raw);digest=hashlib.sha256(raw).hexdigest();(path/'catalog.sha256').write_text(digest+'\n')
+        m.write(path/'CLOSED.json',{'state':'CLOSED_NATIVE_BANK_NOT_INSTALLED','actions':17,'banks':1360,'catalog_sha256':digest,'execution_policy_ledger':{'path':'../outside.json','sha256':'0'*64}})
+        with self.assertRaisesRegex(ValueError,'Changed execution-policy ledger'): m.closed_bank(path)
 
 stream=io.StringIO()
 with contextlib.redirect_stdout(stream): result=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Guards))
