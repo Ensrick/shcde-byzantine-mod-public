@@ -4,42 +4,44 @@ The author's request is **all approved variants in game**, preserving the accept
 animations. This task is not complete. The working installed0.1.0/fa8 build remains
 untouched. No native launch or game write has occurred in this preparation.
 
-The full owned bake supervisor was started with producer
-`826179ba507e59334417179da7214797dd2d8a75`:
+The full bake is **running**, last verified2026-10-29T17:31Z at117/128
+mace-walk phases (first of17 actions). Supervisor24632 owns Blender36180;
+continuation22160 waits for that supervisor. These PIDs are observations, not
+permanent identities. Check actual processes plus the bank root's `JOB.json`,
+`CONTINUATION.json`, each action's `progress.json`, job logs and `receipt.json`
+before launching work. Never run a second owned GPU renderer.
+
+Frozen producer: `826179ba507e59334417179da7214797dd2d8a75`.
+Committed memory policy: `18318bc2ec729b5d339790e789d30d3a4b755f29`.
+The current launch is:
 
 ```
-<bundled Python> -X utf8 art/cataphract/production/full_variants_20261028/run_production.py --ref 826179ba507e59334417179da7214797dd2d8a75 --out _work/cataphract-full-variants-20261028/bank_measured_pilot_1
+<bundled Python> -X utf8 runtime/cataphract-test/full-variants-v1/run_memory_policy.py --ref 826179ba50 --policy-ref 18318bc2ec --out _work/cataphract-full-variants-20261028/bank_measured_pilot_1
 ```
 
-Inspect that root's `JOB.json`, each action's `jobN.json`, `progress.json` and
-`receipt.json`, plus actual process identity, before launching anything else.
-The original calling exec session was52653. It may wait for the game to close or
-the11.5GiB physical/12GiB commit admission. Never run a second owned GPU worker.
-The4GiB kill guard remains mandatory. If the game opens, the renderer stops its
-own process and retains a checkpoint; resume with the same committed producer
-only after the user session closes. Do not touch another application/process.
+Do not start this while the current supervisor or continuation owns the output.
+The policy releases only468 unused decoded packed-image buffers; needed61 render
+images, source files/datablocks/graphs, approved animations and the111 retained
+phase prefix remain intact. Actual provenance is in per-action
+`execution_policies/` and the root ledger on supervisor completion. The frozen
+core recipe is unchanged. No scalar-buffer or cache-off changes are applied.
 
-The two-phase mace-rest pilot closed successfully:54,133,826 bytes in80 streams.
-Actual C# validation passed1280 packet hashes/decodes and1152 body/shadow
-compositions, and all six sheets were inspected. This is a finite transport check.
+The first115 production-observer samples cover111–117: peak5.837GiB resident,
+8.581GiB private, minimum10.546GiB free physical. This is a ten-minute sample,
+not proof of full-run stability. The longer two-hour observer remains active in
+`ram_investigation_20261029/observe_policy_1/`; see `MEMORY_INVESTIGATION.md`
+and frozen `policy_live_snapshot_1.json`. The controlled two-phase policy test
+saved1.64GiB private;13,248 actual compositor comparisons retained exact
+masks/extents, with only570 color bytes differing by one level. Full banks and
+in-game validation remain outstanding.
 
-The author requested an attempt with current RAM. The full producer is now active:
-Blender47020/supervisor44540, mace-walk phases1–3 at86.625/118.141/117.640seconds.
-Twenty-four samples observed a minimum4.927GiB physical reserve and maximum
-7.970GiB renderer working set; the unchanged4GiB stop guard remains. Do not state
-the earlier pilot projection as a fixed ETA or confuse these phases with a closed
-action. See `actual_production_measurement.json` and the actual live progress.
-
-The old eight-resume session exhausted at99/128 mace-walk phases overnight. The
-author reports more RAM and requests the memory investigation in
-`MEMORY_INVESTIGATION.md`. The unchanged producer resumed as Blender15244 and
-reached111 phases before another guard stop. The isolated image-buffer policy
-then passed source/native-field and13,248 production-compositor comparisons;
-see the investigation report for exact small color differences and limits.
-Use `run_memory_policy.py --ref CORE --policy-ref POLICY --out BANK` to retain
-the frozen core recipe/prefix and record the separately committed memory policy.
-Read actual live state; historical PID/phase observations
-are not a current-process guarantee.
+Original11.5GiB physical/12GiB commit admission,4GiB stop guards, C working
+reserve, game-session preemption and action timeout are unchanged. The old
+nine guarded attempts stopped at99 phases; the unchanged resume reached111,
+then the qualified policy resumed. Exact earlier failures are preserved.
+No fixed ETA follows from the pilot. The two-phase mace-rest pilot previously
+closed54,133,826bytes/80streams with1280 packet checks/1152 compositions and
+six inspected sheets; it remains finite transport evidence.
 
 The finite `continue_export.py` helper waits for the existing owned supervisor; it
 never starts a second simultaneous renderer. It may resume the exact frozen826

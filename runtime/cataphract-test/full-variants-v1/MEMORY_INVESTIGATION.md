@@ -104,6 +104,38 @@ release gate checks this additional ledger against committed policy source and
 actual evidence. No scalar-buffer optimization or cache-off policy is adopted.
 Full-run stability remains open until observed.
 
+## Production follow-up (provisional)
+
+Policy18318bc2ec was committed and production resumed from111. At
+2026-10-29T17:31Z the first action had advanced to117/128 phases,3,180,484,609
+encoded bytes.115 read-only samples over about ten minutes recorded a
+5.837GiB resident peak,8.581GiB private peak and10.546GiB minimum available
+physical RAM. No new guard stop occurred within that sample. Later complete
+phase groups113–116 had private peaks7.623/7.665/7.676/7.795GiB. These few
+groups neither prove a plateau nor diagnose a leak; keep the longer observer.
+System conditions differ from the baseline. The controlled cache_ab_5 test,
+not this cross-run comparison, establishes the finite1.64GiB policy saving.
+
+The staging inventory illustrates why tiny final sprites need much more RAM
+while rendered:78 appearance/shadow contexts,550 loaded objects and1770
+materials become3812 evaluated/tile objects,789 meshes and2186 materials.
+Temporary native NumPy pose arrays account for only19,546,572 bytes in the
+measured snapshot. Blender/Cycles allocations and decoded textures dominate
+outside that small array set; a complete allocation-by-call-stack breakdown is
+not yet available. Do not blame multi-gigabyte output files or those19MiB
+arrays for the entire process peak.
+
+Evidence is frozen in `ram_investigation_20261029/policy_live_snapshot_1.json`;
+active observer files continue separately. The full export remains incomplete,
+the accepted0.1.0 installation is unchanged and no game was launched.
+
+After verification,2368 disposable probe packets (114,180,365 bytes) were
+removed from their exact owned review directories. All receipt/hash inventories,
+failed helpers/logs, numeric results and a verified24-packet regression fixture
+(2,065,156-byte archive) remain protected outside reviews. Manifest:
+`ram_investigation_20261029/disposable_packet_cleanup.json`. Post-retention
+passed; no original asset or production packet was deleted.
+
 ## Remaining acceptance
 
 - Finish the complete frozen banks and verify every indexed packet; no full bank
