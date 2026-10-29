@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../cataphract-test/full-variants-v1/NativeLayer.cs" />
+    <Compile Include="../../cataphract-test/full-variants-v1/NativeAssets.cs" />
+    <Compile Include="../../cataphract-test/full-variants-v1/AppearanceState.cs" />
+    <EmbeddedResource Include="../../cataphract-test/full-variants-v1/NativeLayer.cs" LogicalName="NativeLayer.cs" />
+    <EmbeddedResource Include="../../cataphract-test/full-variants-v1/NativeAssets.cs" LogicalName="NativeAssets.cs" />
+    <EmbeddedResource Include="../../cataphract-test/full-variants-v1/AppearanceState.cs" LogicalName="AppearanceState.cs" />
+  </ItemGroup>
+</Project>
