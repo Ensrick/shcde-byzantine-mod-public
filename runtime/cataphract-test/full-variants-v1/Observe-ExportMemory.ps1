@@ -21,7 +21,7 @@ try {
   $system=Get-CimInstance Win32_OperatingSystem;$processes=@();$phase=$null;$action=$null
   if(-not $job.finished -and $job.pid) {
    $identity=Get-CimInstance Win32_Process -Filter "ProcessId = $($job.pid)"
-   if($identity -and $identity.Name -eq 'blender.exe' -and $identity.CommandLine.Contains('--producer 826179ba507e59334417179da7214797dd2d8a75')) {
+   if($identity -and $identity.Name -eq 'blender.exe' -and $identity.CommandLine -and $identity.CommandLine.Contains('--producer 826179ba507e59334417179da7214797dd2d8a75')) {
     $items=@([pscustomobject]@{Id=[int]$job.pid;Role='Blender'})
     $items+=@(Get-CimInstance Win32_Process -Filter "ParentProcessId = $($job.pid)" | Where-Object { $_.CommandLine -like '*shadow_worker.py*' } | ForEach-Object { [pscustomobject]@{Id=$_.ProcessId;Role='ShadowWorker'} })
     foreach($item in $items) {
