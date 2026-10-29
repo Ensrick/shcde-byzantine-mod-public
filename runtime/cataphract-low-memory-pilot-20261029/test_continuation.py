@@ -1,5 +1,6 @@
 """Actual continuation loop/checkpoint/refusal controls; no Blender or bank writes."""
 import importlib.util
+import copy
 from pathlib import Path
 import sys
 import tempfile
@@ -237,6 +238,113 @@ class FileGateTests(unittest.TestCase):
         with patch.object(control.subprocess, 'check_output', side_effect=git):
             with self.assertRaises(AssertionError):
                 control.qualified(path, control.sha(path), root=self.root)
+
+    def variation_fixture(self):
+        path, q, evidence, git = self.qualification_fixture()
+        namespace = self.root / 'runtime/cataphract-low-memory-pilot-20261029'
+        (namespace / 'qualify_variation.py').write_bytes(b'qualify_variation.py\n')
+        manifests = []
+        for name in ['A', 'A2', 'C']:
+            target = path.parent / (name + '.json')
+            control.save(target, dict(arm=name))
+            manifests.append(control.pin(target))
+        metrics = dict(passed=True, packetPairs=1920, compositions=39744,
+            rawOriginExtentChanges=0, rawAlphaChanges=0, rawRgbUlpViolations=0, rawTeamUlpViolations=0,
+            constantTeamChanges=0, coveredDepthViolations=0, illegalCrossings=0, extentChanges=0,
+            changedColourAlphaBytes=0, changedMaskBytes=0, changedShadowBytes=0, maximumMaskByteDifference=0,
+            maximumRgbUlpDistance=1, maximumTeamUlpDistance=1, maximumDepthDifferenceMm=1,
+            maximumCrossingOriginalGapMm=1, maximumColourByteDifference=1)
+        report = dict(schema='cat-native-variation-comparison/1', passed=True, synthetic=False,
+            actualProductionDecoderCompositorAndShadow=True,
+            productionSourceCommit=control.PRODUCTION_SOURCE, productionSourceHashes=control.PRODUCTION_HASHES,
+            scenarios=[dict(action='lance_walk', phases=[74, 75], width=384, height=384, groundY=240),
+                       dict(action='mace_walk', phases=[127], width=384, height=384, groundY=240)],
+            manifests={name: dict(path=row['path'], sha256=row['sha256']) for name, row in zip(['original', 'repeat', 'candidate'], manifests)},
+            originalRepeat=copy.deepcopy(metrics), originalCandidate=copy.deepcopy(metrics))
+        report_path = path.parent / 'variation.json'; control.save(report_path, report)
+        strict = path.parent / 'historical.json'
+        control.save(strict, dict(schema='cat-low-memory-comparison/1', passed=False, synthetic=False,
+                                 actualProductionDecoderCompositorAndShadow=True, packetPairs=1920, compositions=39744))
+        baseline = path.parent / 'baseline-controls.json'; control.save(baseline, dict(passed=True))
+        q.update(schema='cat-low-memory-native-qualification/2', manifests=manifests,
+                 comparison={**control.pin(report_path), 'passed': True, 'kind': 'original-repeat-native-variation'},
+                 baselineControls=dict(passed=True, evidence=[control.pin(baseline)]),
+                 strictHistoricalComparison={**control.pin(strict), 'passed': False},
+                 qualificationSources=[control.pin(namespace / name) for name in ['qualify_variation.py', 'qualify.py', 'reference.py']])
+        control.save(path, q)
+        return path, q, report, git
+
+    def test_v2_passed_exact_variation_receipt(self):
+        path, q, report, git = self.variation_fixture()
+        with patch.object(control.subprocess, 'check_output', side_effect=git):
+            self.assertEqual(control.qualified(path, control.sha(path), root=self.root), q)
+
+    def test_v2_actual_report_failure_synthetic_or_wrong_schema_refuses(self):
+        path, q, report, git = self.variation_fixture()
+        for field, bad in [('passed', False), ('synthetic', True), ('schema', 'cat-low-memory-comparison/1'),
+                           ('actualProductionDecoderCompositorAndShadow', False), ('productionSourceCommit', '0' * 40),
+                           ('productionSourceHashes', {**control.PRODUCTION_HASHES, 'NativeLayer.cs': '0' * 64})]:
+            with self.subTest(field=field):
+                changed = {**report, field: bad}
+                control.save(q['comparison']['path'], changed)
+                q['comparison'].update(control.pin(q['comparison']['path'])); control.save(path, q)
+                with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaises(AssertionError):
+                    control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_both_domains_and_all_legality_boundaries_refuse(self):
+        path, q, report, git = self.variation_fixture()
+        bad_values = dict(passed=False, packetPairs=1919, compositions=39743,
+            rawOriginExtentChanges=1, rawAlphaChanges=1, rawRgbUlpViolations=1, rawTeamUlpViolations=1,
+            constantTeamChanges=1, coveredDepthViolations=1, illegalCrossings=1, extentChanges=1,
+            changedColourAlphaBytes=1, changedMaskBytes=1, changedShadowBytes=1, maximumMaskByteDifference=1,
+            maximumRgbUlpDistance=2, maximumTeamUlpDistance=2, maximumDepthDifferenceMm=2,
+            maximumCrossingOriginalGapMm=2, maximumColourByteDifference=2)
+        for arm in ['originalRepeat', 'originalCandidate']:
+            for field, bad in bad_values.items():
+                with self.subTest(arm=arm, field=field):
+                    changed = copy.deepcopy(report); changed[arm][field] = bad
+                    control.save(q['comparison']['path'], changed)
+                    q['comparison'].update(control.pin(q['comparison']['path'])); control.save(path, q)
+                    with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaises(AssertionError):
+                        control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_three_manifest_roles_and_exact_qualifier_sources_required(self):
+        path, q, report, git = self.variation_fixture()
+        changes = [dict(manifests=q['manifests'][:2]), dict(manifests=list(reversed(q['manifests']))),
+                   dict(manifests=[q['manifests'][0]] * 3), dict(qualificationSources=q['qualificationSources'][1:]),
+                   dict(comparison={**q['comparison'], 'kind': 'strict-historical-report'})]
+        for change in changes:
+            with self.subTest(change=change):
+                control.save(path, {**q, **change})
+                with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaises(AssertionError):
+                    control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_baseline_control_failure_and_changed_evidence_refuse(self):
+        path, q, report, git = self.variation_fixture()
+        for control_value in [dict(passed=False, evidence=q['baselineControls']['evidence']), dict(passed=True, evidence=[])]:
+            control.save(path, {**q, 'baselineControls': control_value})
+            with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaises(AssertionError):
+                control.qualified(path, control.sha(path), root=self.root)
+        control.save(path, q)
+        control.save(q['baselineControls']['evidence'][0]['path'], dict(passed=False))
+        with self.assertRaisesRegex(AssertionError, 'evidence changed'):
+            control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_historical_failure_is_pinned_and_still_false(self):
+        path, q, report, git = self.variation_fixture()
+        historical = control.read(q['strictHistoricalComparison']['path'])
+        historical['passed'] = True
+        control.save(q['strictHistoricalComparison']['path'], historical)
+        q['strictHistoricalComparison'].update(control.pin(q['strictHistoricalComparison']['path']))
+        control.save(path, q)
+        with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaisesRegex(AssertionError, 'failed strict historical'):
+            control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_evidence_size_is_verified(self):
+        path, q, report, git = self.variation_fixture()
+        q['baselineControls']['evidence'][0]['bytes'] += 1; control.save(path, q)
+        with self.assertRaisesRegex(AssertionError, 'evidence size changed'):
+            control.qualified(path, control.sha(path), root=self.root)
 
 
 if __name__ == '__main__':

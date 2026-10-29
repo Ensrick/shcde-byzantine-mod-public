@@ -16,6 +16,11 @@ ROOT = HERE.parents[1]
 WORK = ROOT / '_work/cataphract-full-variants-20261028'
 RUNS = WORK / 'low_memory_pilot_20261029'
 CORE = '826179ba507e59334417179da7214797dd2d8a75'
+PRODUCTION_SOURCE = 'b3b3269eddacc85091784d0eda7616125e156d7b'
+PRODUCTION_HASHES = {
+    'NativeLayer.cs': '9b6c8352512b09078f789847b6c603517484b13027b65e9223c0e415bb17463b',
+    'NativeAssets.cs': '3c9083e78e8c5259beb858c13566295a59df05c1ba156574d5852677b2db45a0',
+    'AppearanceState.cs': '1a049db7494c380338d42ecc06a121c9ea761df4d9a3c80c4c40b705552fc2c7'}
 SOURCE_FILES = ['capture.py', 'policy.py', 'reference.py', 'supervise.py', 'full_driver.py', 'continue_bank.py']
 
 
@@ -60,11 +65,43 @@ def source_pins(source_ref):
     return rows
 
 
+def variation_report(value):
+    """V2 accepts the explicit native-repeat model, never a renamed v1 failure."""
+    assert value['comparison']['kind'] == 'original-repeat-native-variation'
+    report = read(value['comparison']['path'])
+    assert report['schema'] == 'cat-native-variation-comparison/1' and report['passed'] is True
+    assert report['synthetic'] is False and report['actualProductionDecoderCompositorAndShadow'] is True
+    assert report['productionSourceCommit'] == PRODUCTION_SOURCE and report['productionSourceHashes'] == PRODUCTION_HASHES, 'Production decoder source differs'
+    assert report['scenarios'] == [
+        dict(action='lance_walk', phases=[74, 75], width=384, height=384, groundY=240),
+        dict(action='mace_walk', phases=[127], width=384, height=384, groundY=240)]
+    assert len(value['manifests']) == 3
+    assert len({Path(row['path']).resolve() for row in value['manifests']}) == 3
+    for name, row in zip(['original', 'repeat', 'candidate'], value['manifests']):
+        actual = report['manifests'][name]
+        assert Path(actual['path']).resolve() == Path(row['path']).resolve() and actual['sha256'] == row['sha256'], 'Variation manifest differs: ' + name
+    zero = ['rawOriginExtentChanges', 'rawAlphaChanges', 'rawRgbUlpViolations', 'rawTeamUlpViolations',
+            'constantTeamChanges', 'coveredDepthViolations', 'illegalCrossings', 'extentChanges',
+            'changedColourAlphaBytes', 'changedMaskBytes', 'changedShadowBytes', 'maximumMaskByteDifference']
+    bounded = ['maximumRgbUlpDistance', 'maximumTeamUlpDistance', 'maximumDepthDifferenceMm',
+               'maximumCrossingOriginalGapMm', 'maximumColourByteDifference']
+    for name in ['originalRepeat', 'originalCandidate']:
+        arm = report[name]
+        assert arm['passed'] is True and arm['packetPairs'] == 1920 and arm['compositions'] == 39744
+        assert all(type(arm[field]) is int and arm[field] == 0 for field in zero), 'Illegal native variation: ' + name
+        assert all(type(arm[field]) is int and 0 <= arm[field] <= 1 for field in bounded), 'Native one-step bound exceeded: ' + name
+    historical = read(value['strictHistoricalComparison']['path'])
+    assert historical['schema'] == 'cat-low-memory-comparison/1' and historical['passed'] is False, 'Preserve the failed strict historical comparison'
+    assert historical['synthetic'] is False and historical['actualProductionDecoderCompositorAndShadow'] is True
+    assert historical['packetPairs'] == 1920 and historical['compositions'] == 39744
+
+
 def qualified(path, expected_sha, *, root=ROOT):
     path = Path(path).resolve()
     assert sha(path) == expected_sha, 'Native qualification changed'
     value = read(path)
-    assert value['schema'] == 'cat-low-memory-native-qualification/1' and value['passed'] is True and value['core'] == CORE
+    assert value['schema'] in ('cat-low-memory-native-qualification/1', 'cat-low-memory-native-qualification/2') and value['passed'] is True and value['core'] == CORE
+    version2 = value['schema'] == 'cat-low-memory-native-qualification/2'
     expected = {'runtime/cataphract-low-memory-pilot-20261029/' + n for n in ['capture.py', 'policy.py']}
     assert set(value['captureSources']) == expected
     for name, digest in value['captureSources'].items():
@@ -74,24 +111,36 @@ def qualified(path, expected_sha, *, root=ROOT):
     evidence = ([value['comparison'], value['comparisonInvocation'], value['preservation']['before']] +
                 value['manifests'] + value['sourceGuards']['evidence'] + value['memory']['evidence'])
     assert value['manifests'] and value['sourceGuards']['evidence'] and value['memory']['evidence']
+    if version2:
+        assert value['baselineControls']['passed'] is True and value['baselineControls']['evidence']
+        assert value['strictHistoricalComparison']['passed'] is False
+        evidence += value['baselineControls']['evidence'] + [value['strictHistoricalComparison']]
     for row in evidence:
         target = Path(row['path']).resolve()
         assert target.is_relative_to((root / '_work').resolve()), 'Qualification evidence must remain in retained work'
         assert sha(target) == row['sha256'], 'Native qualification evidence changed'
+        if version2:
+            assert target.stat().st_size == row['bytes'], 'Native qualification evidence size changed'
     assert re.fullmatch('[0-9a-f]{40}', value['qualificationSourceRef'])
+    qualifier_names = ['qualify.py', 'reference.py']
+    if version2:
+        qualifier_names.insert(0, 'qualify_variation.py')
     assert {Path(row['path']).resolve() for row in value['qualificationSources']} == {
-        root / 'runtime/cataphract-low-memory-pilot-20261029/qualify.py', root / 'runtime/cataphract-low-memory-pilot-20261029/reference.py'}
-    assert len(value['qualificationSources']) == 2
+        root / 'runtime/cataphract-low-memory-pilot-20261029' / name for name in qualifier_names}
+    assert len(value['qualificationSources']) == len(qualifier_names)
     for row in value['qualificationSources']:
         target = Path(row['path']).resolve()
-        assert target in (root / 'runtime/cataphract-low-memory-pilot-20261029/qualify.py', root / 'runtime/cataphract-low-memory-pilot-20261029/reference.py')
         assert sha(target) == row['sha256'], 'Qualification implementation changed'
         canonical = subprocess.check_output(['git', '-C', str(root), 'show', value['qualificationSourceRef'] + ':' + target.relative_to(root).as_posix()])
         assert target.read_bytes().replace(b'\r\n', b'\n') == canonical
+        if version2:
+            assert target.stat().st_size == row['bytes'], 'Qualification implementation size changed'
     assert len(value['timing']['phaseSeconds']) == 3 and value['timing']['simultaneousAB'] is False
     assert all(math.isfinite(row['seconds']) and row['seconds'] > 0 for row in value['timing']['phaseSeconds'])
     for key in ['admissionPhysicalGiB', 'admissionCommitGiB']:
         assert math.isfinite(value['memory'][key]) and value['memory'][key] > 4
+    if version2:
+        variation_report(value)
     return value
 
 
