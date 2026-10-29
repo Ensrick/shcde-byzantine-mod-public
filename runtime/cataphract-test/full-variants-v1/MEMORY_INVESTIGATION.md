@@ -136,6 +136,31 @@ failed helpers/logs, numeric results and a verified24-packet regression fixture
 `ram_investigation_20261029/disposable_packet_cleanup.json`. Post-retention
 passed; no original asset or production packet was deleted.
 
+## Later two-hour observation and guarded recovery
+
+The first longer observer ended2026-10-29T19:21Z with1341 samples, spanning
+mace-walk111–128 and lance-walk initialization through37. Across that finite
+window Blender peaked5.868GiB resident/9.990GiB private; minimum system
+available physical memory was6.926GiB and virtual23.686GiB. The end-of-source
+guard can reload image metadata/buffers; render-only and source-close peaks
+must remain separate. No full-run stability claim follows from this sample.
+
+Lance-walk attempt1 subsequently crossed the unchanged physical reserve at
+2026-10-29T19:47Z:4,291,121,152 bytes available, slightly below4GiB, while
+commit reserve remained21,342,916,608 bytes. The observer had already ended;
+there is no sampled per-process attribution for that instant. This does not
+identify a leak or another application's allocation.
+
+The existing bounded continuation preserved all47 checkpoint phases and
+resumed the same core/policy after fresh guards and source/prefix verification.
+By the20:11Z collection it had advanced through additional phases; exact count,
+source/attempt hashes and current identities are in
+`ram_investigation_20261029/resource_resume_snapshot_20261029T2011.json`.
+Original stopped job/log/tail and execution-policy evidence remain in place.
+A second bounded two-hour read-only observer runs in `observe_policy_2/`.
+This is successful checkpoint recovery, not closure of CAT-EXPORT-RAM-01.
+No approved motion, source geometry/material, runtime or game file was changed.
+
 ## Remaining acceptance
 
 - Finish the complete frozen banks and verify every indexed packet; no full bank

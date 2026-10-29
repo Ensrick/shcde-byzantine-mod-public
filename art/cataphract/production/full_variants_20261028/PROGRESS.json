@@ -32,37 +32,37 @@
     "game_writes": false
   },
   "actual_production": {
-    "state": "ONE_ACTION_CLOSED_LANCE_WALK_RUNNING",
-    "observed_utc": "2026-10-29T18:03:37.541642+00:00",
+    "state": "LANCE_WALK_PROGRESS_AFTER_GUARDED_RESUME",
+    "observed_utc": "2026-10-29T20:12:46.790792+00:00",
     "producer": "826179ba507e59334417179da7214797dd2d8a75",
     "action_progress": {
       "complete": false,
       "action": "lance_walk",
-      "phases_done": 3,
+      "phases_done": 59,
       "phases_total": 128,
-      "bytes": 83049584,
-      "elapsed_seconds": 328.4369999999981,
-      "last_phase_seconds": 116.625,
+      "bytes": 1636912885,
+      "elapsed_seconds": 1370.6399999999994,
+      "last_phase_seconds": 117.125,
       "producer_commit": "826179ba507e59334417179da7214797dd2d8a75"
     },
     "memory_issue": "CAT-EXPORT-RAM-01 OPEN; runtime/cataphract-test/full-variants-v1/MEMORY_INVESTIGATION.md",
     "observer_summary": {
       "StartedUtc": "2026-10-29T17:21:07.1222358Z",
-      "ObservedUtc": "2026-10-29T17:31:13.3539652Z",
-      "Samples": 115,
+      "ObservedUtc": "2026-10-29T19:21:07.8812711Z",
+      "Samples": 1341,
       "FirstPhase": 111,
-      "LatestPhase": 117,
-      "MinimumFreePhysicalGiB": 10.54604721069336,
-      "MinimumFreeVirtualGiB": 33.05976104736328,
+      "LatestPhase": 37,
+      "MinimumFreePhysicalGiB": 6.926399230957031,
+      "MinimumFreeVirtualGiB": 23.6859130859375,
       "Processes": [
         {
           "Role": "Blender",
-          "PeakWorkingSetGiB": 5.836509704589844,
-          "PeakPrivateGiB": 8.580875396728516
+          "PeakWorkingSetGiB": 5.867668151855469,
+          "PeakPrivateGiB": 9.989654541015625
         },
         {
           "Role": "ShadowWorker",
-          "PeakWorkingSetGiB": 0.12142181396484375,
+          "PeakWorkingSetGiB": 0.12168121337890625,
           "PeakPrivateGiB": 0.11246109008789062
         }
       ],
@@ -70,16 +70,18 @@
     },
     "original_memory_floors_unchanged": true,
     "frozen_core_recipe_unchanged": true,
-    "renderer_pid": 2636,
-    "supervisor_pid": 24632,
+    "renderer_pid": 39672,
+    "supervisor_pid": 39992,
     "continuation_pid": 22160,
     "execution_policy_source": "18318bc2ec729b5d339790e789d30d3a4b755f29",
-    "live_snapshot": "_work/cataphract-full-variants-20261028/ram_investigation_20261029/policy_live_snapshot_1.json",
+    "live_snapshot": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\resource_resume_snapshot_20261029T2011.json",
     "complete_actions": [
       "mace_walk"
     ],
     "complete_action_count": 1,
-    "required_action_count": 17
+    "required_action_count": 17,
+    "finished_memory_observer": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe_policy_1\\summary.json",
+    "active_memory_observer": "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\observe_policy_2"
   },
   "memory_investigation": {
     "issue": "CAT-EXPORT-RAM-01",
@@ -95,9 +97,10 @@
       "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\cache_ab_5\\decoded_comparison.json": "75124a04bdcbe663c0e9ba7cb3e81aa01fde24762ec44b79ba13dab4eb6ad0ea",
       "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\composition_comparison.json": "e4a3bc3cce0e37f85e25dff143afb81a5073f1813f56bd89c47fb5077d9c658a",
       "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\policy_live_snapshot_1.json": "82b4408f570c0fa555bbe924d179f9514cd99d74c9b171fdd1a0e6ab588b10d1",
-      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\disposable_packet_cleanup.json": "81ac085d4ea15fe3cf890601cf4600fb28b1dc00912860a3beb4d7212ffc3f93"
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\disposable_packet_cleanup.json": "81ac085d4ea15fe3cf890601cf4600fb28b1dc00912860a3beb4d7212ffc3f93",
+      "_work\\cataphract-full-variants-20261028\\ram_investigation_20261029\\resource_resume_snapshot_20261029T2011.json": "f9c87a2158b63ff4d15ca1694f5a7db5df024b39589f4b018b6004bd1b0df13e"
     },
-    "scope": "Unused decoded-image-buffer release is active under separately hashed policy18318; source/finite compositor controls passed, ten-minute production sample covers111\u2013117. Full17-action stability, complete bank/native/game coverage remain open. Not proof of a Blender leak."
+    "scope": "Qualified image-buffer policy remains active; two-hour1341sample observation and later preserved physical-reserve stop recorded. Continuation resumed47 retained lance-walk phases and is advancing. Not a leak diagnosis or full17-action stability/installation acceptance."
   },
   "closed_action_reviews": "art/cataphract/production/full_variants_20261028/closed_action_reviews.json"
 }

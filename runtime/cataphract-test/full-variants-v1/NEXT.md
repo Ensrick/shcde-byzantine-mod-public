@@ -12,14 +12,24 @@ with actual compositor/index/whole-bank checksum checks. This is finite
 self-review, not every-frame visual or whole-unit/game acceptance. Evidence:
 `art/cataphract/production/full_variants_20261028/closed_action_reviews.json`.
 
-The producer has moved on to `lance_walk`; last observed2026-10-29 around18:02Z
-as Blender2636 under supervisor24632, continuation22160 waiting. These PIDs are
-observations, not permanent identities. Check actual processes plus `JOB.json`,
+The producer is actively rendering `lance_walk`. Its first attempt stopped at47
+checkpoint phases when system available physical RAM dipped below the unchanged
+4GiB floor. Existing continuation resumed the verified prefix with the same
+core/policy and is advancing (57+ phases at2026-10-29T20:11Z). Original failed
+logs/attempt and policy evidence are preserved. This is expected resource
+recovery, not a reason to weaken guards or change approved motion.
+
+Latest observed supervisor39992 owns Blender39672; continuation22160 remains
+active. These PIDs are observations; inspect actual identities, `JOB.json`,
 `CONTINUATION.json`, action progress/job logs and closed receipts before work.
-Never start a second owned GPU renderer. Runtime qualification4 from exact
-committed b3b3269edd passed all9 offline gates/currentSE2.14.3/0warnings;
-40 exported blobs and DLL9e57229f6c17. Recheck the actual dependency cohort
-before eventual promotion; nothing is installed from this qualifier yet.
+Never start a second owned GPU renderer. The first memory observer completed
+its1341 samples/two hours; another bounded observer is active in
+`ram_investigation_20261029/observe_policy_2/`. See the memory investigation and
+frozen resource-resume snapshot for precise coverage limits.
+
+Runtime qualification4 from exact committed b3b3269edd passed all9 offline
+gates/currentSE2.14.3/0warnings,40 exported blobs and DLL9e57229f6c17. Recheck
+the actual dependency cohort before promotion; nothing is installed from it yet.
 
 Frozen producer: `826179ba507e59334417179da7214797dd2d8a75`.
 Committed memory policy: `18318bc2ec729b5d339790e789d30d3a4b755f29`.
@@ -38,7 +48,7 @@ core recipe is unchanged. No scalar-buffer or cache-off changes are applied.
 
 The first115 production-observer samples cover111–117: peak5.837GiB resident,
 8.581GiB private, minimum10.546GiB free physical. This is a ten-minute sample,
-not proof of full-run stability. The longer two-hour observer remains active in
+not proof of full-run stability. That first longer two-hour observer has completed in
 `ram_investigation_20261029/observe_policy_1/`; see `MEMORY_INVESTIGATION.md`
 and frozen `policy_live_snapshot_1.json`. The controlled two-phase policy test
 saved1.64GiB private;13,248 actual compositor comparisons retained exact
