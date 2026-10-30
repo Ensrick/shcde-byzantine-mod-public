@@ -199,10 +199,13 @@ def instrumentation(profiler):
         for owner, name, original in reversed(patches): setattr(owner, name, original)
 
 
-def source_pins(source_ref):
+def source_pins(source_ref, capture_policy='original'):
     assert re.fullmatch('[0-9a-f]{40}', source_ref)
+    assert capture_policy in ('original', 'bulk')
     result = []
-    for path, ref in [(Path(__file__).resolve(), source_ref)] + [(H/name, BASE_SOURCE) for name in ['cache_capture.py', 'policy.py', 'reference.py']]:
+    selected = [(Path(__file__).resolve(), source_ref)]
+    if capture_policy == 'bulk': selected.append((HERE/'speed_capture.py', source_ref))
+    for path, ref in selected + [(H/name, BASE_SOURCE) for name in ['cache_capture.py', 'policy.py', 'reference.py']]:
         canonical = subprocess.check_output(['git', '-C', str(ROOT), 'show', ref + ':' + path.relative_to(ROOT).as_posix()])
         assert path.read_bytes().replace(b'\r\n', b'\n') == canonical, 'Uncommitted/pin-drift profiler input: ' + str(path)
         result.append(dict(**reference.pin(path), source_ref=ref))
@@ -215,6 +218,7 @@ def main():
     parser.add_argument('--phases', default='96,97')
     for name in ['out', 'evidence', 'source-ref']: parser.add_argument('--'+name, required=True)
     parser.add_argument('--exr-codec', choices=['ZIP', 'NONE'], default='ZIP')
+    parser.add_argument('--capture-policy', choices=['original', 'bulk'], default='original')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     phases = [int(value) for value in args.phases.split(',')]
     assert 1 <= len(phases) <= 2 and phases == sorted(set(phases))
@@ -222,7 +226,7 @@ def main():
     assert output.is_relative_to(Path('C:/CodexArtReviews').resolve()) and output != Path('C:/CodexArtReviews').resolve()
     assert evidence.is_relative_to(EVIDENCE_ROOT) and evidence != EVIDENCE_ROOT
     assert not output.exists() and not evidence.exists(), 'Preserve previous source/profile/native outputs'
-    executed = source_pins(args.source_ref)
+    executed = source_pins(args.source_ref, args.capture_policy)
     recipe_path = BANK / args.action / 'recipe.json'
     recipe = reference.read(recipe_path); reference.frozen_sources(recipe)
     item = next(row for row in reference.read(FROZEN/'inputs.json')['actions'] if row['action'] == args.action)
@@ -231,7 +235,8 @@ def main():
     output.mkdir(parents=True, exist_ok=False); evidence.mkdir(parents=True, exist_ok=False)
     reference.save(evidence/'recipe.json', recipe)
     profiler = Profiler(evidence)
-    module = importlib.util.spec_from_file_location('cat_speed_qualified_cache_capture', H/'cache_capture.py')
+    capture_path = H/'cache_capture.py' if args.capture_policy == 'original' else HERE/'speed_capture.py'
+    module = importlib.util.spec_from_file_location('cat_speed_explicit_capture_policy', capture_path)
     candidate = importlib.util.module_from_spec(module); module.loader.exec_module(candidate)
     extra, shadows = {}, {}
     for style in ['lamellar', 'scale']:
@@ -299,12 +304,13 @@ def main():
     assert guard_before['original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'] is True
     assert guard['original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'] is True
     assert len(rows) == len(phases)*8*80 and len({(row['phase'], row['face'], row['part']) for row in rows}) == len(rows)
-    assert reference.pin(recipe_path) == retained_recipe and source_pins(args.source_ref) == executed
+    assert reference.pin(recipe_path) == retained_recipe and source_pins(args.source_ref, args.capture_policy) == executed
     assert not profiler.observer_errors, 'Timing publication had errors; retain packets/evidence, review profile'
     canvas = capture.native_cfg['canvas']
     manifest = dict(schema='cat-low-memory-packets/1', directory=str(output), packets=rows,
         scenarios=[dict(action=args.action, phases=phases, width=canvas['width'], height=canvas['height'], groundY=canvas['height']-canvas['pivot_px'][1])],
         source_ref=args.source_ref, core=reference.CORE, executed=executed, retained_recipe=retained_recipe,
+        capture_policy=args.capture_policy, capture_module=str(capture_path),
         source_guard_before=guard_before, source_guard=guard, phase_seconds=timings, quality=quality,
         timing=reference.pin(evidence/'TIMINGS.json'), limits='Diagnostic inclusive timings; nested scopes overlap. ZIP is baseline; optional NONE changes only lossless file transport. No bank writes or install.')
     reference.save(evidence/'manifest.json', manifest)
