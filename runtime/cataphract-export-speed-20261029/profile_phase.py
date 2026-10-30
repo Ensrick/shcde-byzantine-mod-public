@@ -128,7 +128,9 @@ class ImageProxy:
 
 
 class ImagesProxy:
-    def __init__(self, raw, profiler): self.raw, self.profiler = raw, profiler
+    def __init__(self, resolve, profiler): self.resolve, self.profiler = resolve, profiler
+    @property
+    def raw(self): return self.resolve()
     def __getattr__(self, name): return getattr(self.raw, name)
     def load(self, *args, **kwargs):
         path = Path(args[0] if args else kwargs['filepath'])
@@ -151,11 +153,21 @@ class Delegate:
         return getattr(self.raw, name)
 
 
+class DynamicDelegate:
+    """Never retain BlendData/collection RNA across open_mainfile."""
+    def __init__(self, resolve, **overrides): self.resolve, self.overrides = resolve, overrides
+    def __getattr__(self, name):
+        if name in self.overrides: return self.overrides[name]
+        return getattr(self.resolve(), name)
+
+
 class BpyProxy(Delegate):
     def __init__(self, real, profiler):
-        images = ImagesProxy(real.data.images, profiler)
-        render = Delegate(real.ops.render, render=profiler.wrapper('render_operator', real.ops.render.render, live=True))
-        super().__init__(real, data=Delegate(real.data, images=images), ops=Delegate(real.ops, render=render))
+        images = ImagesProxy(lambda: real.data.images, profiler)
+        def render_call(*args, **kwargs): return real.ops.render.render(*args, **kwargs)
+        render = DynamicDelegate(lambda: real.ops.render, render=profiler.wrapper('render_operator', render_call, live=True))
+        super().__init__(real, data=DynamicDelegate(lambda: real.data, images=images),
+                         ops=DynamicDelegate(lambda: real.ops, render=render))
 
 
 class CompressorProxy(Delegate):
