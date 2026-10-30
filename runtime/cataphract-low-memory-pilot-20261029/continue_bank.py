@@ -17,6 +17,7 @@ WORK = ROOT / '_work/cataphract-full-variants-20261028'
 RUNS = WORK / 'low_memory_pilot_20261029'
 CORE = '826179ba507e59334417179da7214797dd2d8a75'
 IMPLEMENTATION = 'frozen-all-tiles-clean-cache-v1'
+PREVIOUS_VARIATION_SHA256 = '3545c66d3b76aca7957bd5a5919638227372dcb0f2aa705c7d8588ebdafcb8ac'
 PRODUCTION_SOURCE = 'b3b3269eddacc85091784d0eda7616125e156d7b'
 PRODUCTION_HASHES = {
     'NativeLayer.cs': '9b6c8352512b09078f789847b6c603517484b13027b65e9223c0e415bb17463b',
@@ -70,7 +71,7 @@ def variation_report(value):
     """V2 accepts the explicit native-repeat model, never a renamed v1 failure."""
     assert value['comparison']['kind'] == 'original-repeat-native-variation'
     report = read(value['comparison']['path'])
-    assert report['schema'] == 'cat-native-variation-comparison/1' and report['passed'] is True
+    assert report['schema'] == 'cat-native-variation-comparison/2' and report['passed'] is True
     assert report['synthetic'] is False and report['actualProductionDecoderCompositorAndShadow'] is True
     assert report['productionSourceCommit'] == PRODUCTION_SOURCE and report['productionSourceHashes'] == PRODUCTION_HASHES, 'Production decoder source differs'
     assert report['scenarios'] == [
@@ -89,12 +90,20 @@ def variation_report(value):
     for name in ['originalRepeat', 'originalCandidate']:
         arm = report[name]
         assert arm['passed'] is True and arm['packetPairs'] == 1920 and arm['compositions'] == 39744
+        assert type(arm['validatedTeamPropagations']) is int and type(arm['rawTeamChanges']) is int and \
+               0 <= arm['validatedTeamPropagations'] == arm['rawTeamChanges'], 'Incomplete validated team propagation: ' + name
         assert all(type(arm[field]) is int and arm[field] == 0 for field in zero), 'Illegal native variation: ' + name
         assert all(type(arm[field]) is int and 0 <= arm[field] <= 1 for field in bounded), 'Native one-step bound exceeded: ' + name
     historical = read(value['strictHistoricalComparison']['path'])
     assert historical['schema'] == 'cat-low-memory-comparison/1' and historical['passed'] is False, 'Preserve the failed strict historical comparison'
     assert historical['synthetic'] is False and historical['actualProductionDecoderCompositorAndShadow'] is True
     assert historical['packetPairs'] == 1920 and historical['compositions'] == 39744
+    previous_pin = value['previousVariationComparison']
+    assert previous_pin['passed'] is False and previous_pin['sha256'] == PREVIOUS_VARIATION_SHA256 and \
+           sha(previous_pin['path']) == PREVIOUS_VARIATION_SHA256, 'Preserve the pinned failed model1 comparison'
+    previous = read(previous_pin['path'])
+    assert previous['schema'] == 'cat-native-variation-comparison/1' and previous['passed'] is False, \
+           'Preserve the failed model1 comparison body'
 
 
 def qualified(path, expected_sha, *, root=ROOT):
@@ -119,7 +128,8 @@ def qualified(path, expected_sha, *, root=ROOT):
     if version2:
         assert value['baselineControls']['passed'] is True and value['baselineControls']['evidence']
         assert value['strictHistoricalComparison']['passed'] is False
-        evidence += value['baselineControls']['evidence'] + [value['strictHistoricalComparison']]
+        assert value['previousVariationComparison']['passed'] is False
+        evidence += value['baselineControls']['evidence'] + [value['strictHistoricalComparison'], value['previousVariationComparison']]
     for row in evidence:
         target = Path(row['path']).resolve()
         assert target.is_relative_to((root / '_work').resolve()), 'Qualification evidence must remain in retained work'

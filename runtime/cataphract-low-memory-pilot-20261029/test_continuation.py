@@ -251,11 +251,12 @@ class FileGateTests(unittest.TestCase):
             manifests.append(control.pin(target))
         metrics = dict(passed=True, packetPairs=1920, compositions=39744,
             rawOriginExtentChanges=0, rawAlphaChanges=0, rawRgbUlpViolations=0, rawTeamUlpViolations=0,
+            rawTeamChanges=8, validatedTeamPropagations=8,
             constantTeamChanges=0, coveredDepthViolations=0, illegalCrossings=0, extentChanges=0,
             changedColourAlphaBytes=0, changedMaskBytes=0, changedShadowBytes=0, maximumMaskByteDifference=0,
             maximumRgbUlpDistance=1, maximumTeamUlpDistance=1, maximumDepthDifferenceMm=1,
             maximumCrossingOriginalGapMm=1, maximumColourByteDifference=1)
-        report = dict(schema='cat-native-variation-comparison/1', passed=True, synthetic=False,
+        report = dict(schema='cat-native-variation-comparison/2', passed=True, synthetic=False,
             actualProductionDecoderCompositorAndShadow=True,
             productionSourceCommit=control.PRODUCTION_SOURCE, productionSourceHashes=control.PRODUCTION_HASHES,
             scenarios=[dict(action='lance_walk', phases=[74, 75], width=384, height=384, groundY=240),
@@ -266,6 +267,14 @@ class FileGateTests(unittest.TestCase):
         strict = path.parent / 'historical.json'
         control.save(strict, dict(schema='cat-low-memory-comparison/1', passed=False, synthetic=False,
                                  actualProductionDecoderCompositorAndShadow=True, packetPairs=1920, compositions=39744))
+        previous = path.parent / 'previous-variation.json'
+        control.save(previous, dict(schema='cat-native-variation-comparison/1', passed=False, synthetic=False))
+        # Portable fixture trust-pin substitution: this synthetic historical
+        # report cannot have the real retained report's frozen SHA256. The real
+        # report pin is independently checked outside these synthetic controls.
+        patcher = patch.object(control, 'PREVIOUS_VARIATION_SHA256', control.sha(previous))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         baseline = path.parent / 'baseline-controls.json'; control.save(baseline, dict(passed=True))
         q.update(schema='cat-low-memory-native-qualification/2', implementation=control.IMPLEMENTATION,
                  captureSources={target.relative_to(self.root).as_posix(): control.sha(target) for target in [namespace / 'cache_capture.py', namespace / 'policy.py']},
@@ -273,6 +282,7 @@ class FileGateTests(unittest.TestCase):
                  comparison={**control.pin(report_path), 'passed': True, 'kind': 'original-repeat-native-variation'},
                  baselineControls=dict(passed=True, evidence=[control.pin(baseline)]),
                  strictHistoricalComparison={**control.pin(strict), 'passed': False},
+                 previousVariationComparison={**control.pin(previous), 'passed': False},
                  qualificationSources=[control.pin(namespace / name) for name in ['qualify_variation.py', 'qualify.py', 'reference.py']])
         control.save(path, q)
         return path, q, report, git
@@ -285,6 +295,7 @@ class FileGateTests(unittest.TestCase):
     def test_v2_actual_report_failure_synthetic_or_wrong_schema_refuses(self):
         path, q, report, git = self.variation_fixture()
         for field, bad in [('passed', False), ('synthetic', True), ('schema', 'cat-low-memory-comparison/1'),
+                           ('schema', 'cat-native-variation-comparison/1'),
                            ('actualProductionDecoderCompositorAndShadow', False), ('productionSourceCommit', '0' * 40),
                            ('productionSourceHashes', {**control.PRODUCTION_HASHES, 'NativeLayer.cs': '0' * 64})]:
             with self.subTest(field=field):
@@ -309,6 +320,27 @@ class FileGateTests(unittest.TestCase):
                     control.save(q['comparison']['path'], changed)
                     q['comparison'].update(control.pin(q['comparison']['path'])); control.save(path, q)
                     with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaises(AssertionError):
+                        control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_both_arms_require_matching_nonnegative_integer_team_propagation_counts(self):
+        path, q, report, git = self.variation_fixture()
+        cases = [dict(rawTeamChanges=7, validatedTeamPropagations=8),
+                 dict(rawTeamChanges=8, validatedTeamPropagations=7),
+                 dict(rawTeamChanges=-1, validatedTeamPropagations=-1),
+                 dict(rawTeamChanges=True, validatedTeamPropagations=True),
+                 dict(rawTeamChanges=True, validatedTeamPropagations=1),
+                 dict(rawTeamChanges=1, validatedTeamPropagations=True),
+                 dict(rawTeamChanges=1.0, validatedTeamPropagations=1.0)]
+        for arm in ['originalRepeat', 'originalCandidate']:
+            for counters in cases:
+                with self.subTest(arm=arm, counters=counters):
+                    changed = copy.deepcopy(report)
+                    changed[arm].update(counters)
+                    control.save(q['comparison']['path'], changed)
+                    q['comparison'].update(control.pin(q['comparison']['path']))
+                    control.save(path, q)
+                    with patch.object(control.subprocess, 'check_output', side_effect=git), \
+                         self.assertRaisesRegex(AssertionError, 'Incomplete validated team propagation: ' + arm):
                         control.qualified(path, control.sha(path), root=self.root)
 
     def test_v2_three_manifest_roles_and_exact_qualifier_sources_required(self):
@@ -342,6 +374,57 @@ class FileGateTests(unittest.TestCase):
         control.save(path, q)
         with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaisesRegex(AssertionError, 'failed strict historical'):
             control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_previous_variation_field_and_metadata_are_required(self):
+        path, q, report, git = self.variation_fixture()
+        cases = [None,
+                 {**q['previousVariationComparison'], 'passed': True},
+                 {**q['previousVariationComparison'], 'sha256': '0' * 64},
+                 {**q['previousVariationComparison'], 'bytes': q['previousVariationComparison']['bytes'] + 1}]
+        for previous in cases:
+            with self.subTest(previous=previous):
+                changed = copy.deepcopy(q)
+                if previous is None:
+                    del changed['previousVariationComparison']
+                else:
+                    changed['previousVariationComparison'] = previous
+                control.save(path, changed)
+                with patch.object(control.subprocess, 'check_output', side_effect=git), self.assertRaises((AssertionError, KeyError)):
+                    control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_previous_variation_evidence_drift_refuses(self):
+        path, q, report, git = self.variation_fixture()
+        previous = Path(q['previousVariationComparison']['path'])
+        previous.write_bytes(previous.read_bytes() + b'\n')
+        with self.assertRaisesRegex(AssertionError, 'evidence changed'):
+            control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_previous_variation_rehashed_replacement_cannot_change_frozen_pin(self):
+        path, q, report, git = self.variation_fixture()
+        previous = Path(q['previousVariationComparison']['path'])
+        body = control.read(previous)
+        control.save(previous, {**body, 'changedEvidence': True})
+        q['previousVariationComparison'].update(control.pin(previous))
+        control.save(path, q)
+        with patch.object(control.subprocess, 'check_output', side_effect=git), \
+             self.assertRaisesRegex(AssertionError, 'Preserve the pinned failed model1 comparison'):
+            control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_previous_variation_body_must_remain_failed_v1_even_with_matching_pin(self):
+        path, q, report, git = self.variation_fixture()
+        previous = Path(q['previousVariationComparison']['path'])
+        body = control.read(previous)
+        for field, bad in [('schema', 'cat-native-variation-comparison/2'), ('passed', True)]:
+            with self.subTest(field=field):
+                control.save(previous, {**body, field: bad})
+                q['previousVariationComparison'].update(control.pin(previous))
+                control.save(path, q)
+                # Deliberately substitute the trust pin again so this negative
+                # reaches the historical body gate rather than a hash mismatch.
+                with patch.object(control, 'PREVIOUS_VARIATION_SHA256', control.sha(previous)), \
+                     patch.object(control.subprocess, 'check_output', side_effect=git), \
+                     self.assertRaisesRegex(AssertionError, 'Preserve the failed model1 comparison body'):
+                    control.qualified(path, control.sha(path), root=self.root)
 
     def test_v2_evidence_size_is_verified(self):
         path, q, report, git = self.variation_fixture()
