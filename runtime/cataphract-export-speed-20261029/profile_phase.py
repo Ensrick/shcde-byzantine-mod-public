@@ -182,7 +182,7 @@ class ZlibProxy(Delegate):
 
 
 @contextmanager
-def instrumentation(profiler):
+def instrumentation(profiler, shadow_class=None):
     patches = []
     def patch(owner, name, replacement):
         patches.append((owner, name, getattr(owner, name))); setattr(owner, name, replacement)
@@ -205,18 +205,23 @@ def instrumentation(profiler):
         patch(session_class, '__init__', session_init)
         patch(tiled, 'encode', profiler.wrapper('encode', tiled.encode))
         patch(layer_packet, 'zlib', ZlibProxy(layer_packet.zlib, profiler))
-        patch(Shadow, 'packet', profiler.wrapper('shadow_packet', Shadow.packet, live=True))
+        shadow_class = Shadow if shadow_class is None else shadow_class
+        patch(shadow_class, 'packet', profiler.wrapper('shadow_packet', shadow_class.packet, live=True))
         yield
     finally:
         for owner, name, original in reversed(patches): setattr(owner, name, original)
 
 
-def source_pins(source_ref, capture_policy='original'):
+def source_pins(source_ref, capture_policy='original', shadow_policy='original'):
     assert re.fullmatch('[0-9a-f]{40}', source_ref)
-    assert capture_policy in ('original', 'bulk')
+    assert capture_policy in ('original', 'bulk', 'efficient') and shadow_policy in ('original', 'grouped-union')
     result = []
     selected = [(Path(__file__).resolve(), source_ref)]
-    if capture_policy == 'bulk': selected.append((HERE/'speed_capture.py', source_ref))
+    if capture_policy in ('bulk', 'efficient'): selected.append((HERE/'speed_capture.py', source_ref))
+    if capture_policy == 'efficient':
+        selected.extend((HERE/name, source_ref) for name in ['redundant_writes.py', 'efficient_capture.py'])
+    if shadow_policy == 'grouped-union':
+        selected.extend((HERE/name, source_ref) for name in ['shadow_union.py', 'shadow_union_worker.py'])
     for path, ref in selected + [(H/name, BASE_SOURCE) for name in ['cache_capture.py', 'policy.py', 'reference.py']]:
         canonical = subprocess.check_output(['git', '-C', str(ROOT), 'show', ref + ':' + path.relative_to(ROOT).as_posix()])
         assert path.read_bytes().replace(b'\r\n', b'\n') == canonical, 'Uncommitted/pin-drift profiler input: ' + str(path)
@@ -230,7 +235,8 @@ def main():
     parser.add_argument('--phases', default='96,97')
     for name in ['out', 'evidence', 'source-ref']: parser.add_argument('--'+name, required=True)
     parser.add_argument('--exr-codec', choices=['ZIP', 'NONE'], default='ZIP')
-    parser.add_argument('--capture-policy', choices=['original', 'bulk'], default='original')
+    parser.add_argument('--capture-policy', choices=['original', 'bulk', 'efficient'], default='original')
+    parser.add_argument('--shadow-policy', choices=['original', 'grouped-union'], default='original')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     phases = [int(value) for value in args.phases.split(',')]
     assert 1 <= len(phases) <= 2 and phases == sorted(set(phases))
@@ -238,7 +244,7 @@ def main():
     assert output.is_relative_to(Path('C:/CodexArtReviews').resolve()) and output != Path('C:/CodexArtReviews').resolve()
     assert evidence.is_relative_to(EVIDENCE_ROOT) and evidence != EVIDENCE_ROOT
     assert not output.exists() and not evidence.exists(), 'Preserve previous source/profile/native outputs'
-    executed = source_pins(args.source_ref, args.capture_policy)
+    executed = source_pins(args.source_ref, args.capture_policy, args.shadow_policy)
     recipe_path = BANK / args.action / 'recipe.json'
     recipe = reference.read(recipe_path); reference.frozen_sources(recipe)
     item = next(row for row in reference.read(FROZEN/'inputs.json')['actions'] if row['action'] == args.action)
@@ -247,9 +253,14 @@ def main():
     output.mkdir(parents=True, exist_ok=False); evidence.mkdir(parents=True, exist_ok=False)
     reference.save(evidence/'recipe.json', recipe)
     profiler = Profiler(evidence)
-    capture_path = H/'cache_capture.py' if args.capture_policy == 'original' else HERE/'speed_capture.py'
+    capture_path = H/'cache_capture.py' if args.capture_policy == 'original' else HERE/('speed_capture.py' if args.capture_policy == 'bulk' else 'efficient_capture.py')
     module = importlib.util.spec_from_file_location('cat_speed_explicit_capture_policy', capture_path)
     candidate = importlib.util.module_from_spec(module); module.loader.exec_module(candidate)
+    shadow_class = Shadow
+    if args.shadow_policy == 'grouped-union':
+        module = importlib.util.spec_from_file_location('cat_speed_selected_shadow', HERE/'shadow_union.py')
+        shadow_module = importlib.util.module_from_spec(module); module.loader.exec_module(shadow_module)
+        shadow_class = shadow_module.Shadow
     extra, shadows = {}, {}
     for style in ['lamellar', 'scale']:
         for shape, shield in [('almond_kite', 'almond_kite/chevrons_white'), ('sentinel_round', None), ('long_kite', 'long_kite/chevrons_white')]:
@@ -266,7 +277,7 @@ def main():
         profiler.call('packet_write', write_packet)
         rows.append(dict(action=args.action, phase=phase, face=face, part=key, file=name, bytes=len(value), sha256=hashlib.sha256(value).hexdigest()))
     try:
-        with instrumentation(profiler):
+        with instrumentation(profiler, shadow_class):
             before = profiler.snapshot()
             capture = profiler.call('construction', candidate.LowMemoryCapture, item, evidence/'temporary', extra=extra, mask_mode='native', live=True)
             profiler.checkpoint('construction', before)
@@ -282,7 +293,7 @@ def main():
             keys = [key for key in capture.cases if not key.startswith('shadow_')]
             assert len(keys) == len(set(keys)) == 74
             groups = [keys[:14], keys[14:44], keys[44:]]
-            worker = Shadow(evidence)
+            worker = shadow_class(evidence)
             for phase in phases:
                 profiler.context = dict(action=args.action, phase=phase)
                 phase_start = time.perf_counter(); phase_before = profiler.snapshot()
@@ -316,13 +327,13 @@ def main():
     assert guard_before['original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'] is True
     assert guard['original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'] is True
     assert len(rows) == len(phases)*8*80 and len({(row['phase'], row['face'], row['part']) for row in rows}) == len(rows)
-    assert reference.pin(recipe_path) == retained_recipe and source_pins(args.source_ref, args.capture_policy) == executed
+    assert reference.pin(recipe_path) == retained_recipe and source_pins(args.source_ref, args.capture_policy, args.shadow_policy) == executed
     assert not profiler.observer_errors, 'Timing publication had errors; retain packets/evidence, review profile'
     canvas = capture.native_cfg['canvas']
     manifest = dict(schema='cat-low-memory-packets/1', directory=str(output), packets=rows,
         scenarios=[dict(action=args.action, phases=phases, width=canvas['width'], height=canvas['height'], groundY=canvas['height']-canvas['pivot_px'][1])],
         source_ref=args.source_ref, core=reference.CORE, executed=executed, retained_recipe=retained_recipe,
-        capture_policy=args.capture_policy, capture_module=str(capture_path),
+        capture_policy=args.capture_policy, capture_module=str(capture_path), shadow_policy=args.shadow_policy,
         source_guard_before=guard_before, source_guard=guard, phase_seconds=timings, quality=quality,
         timing=reference.pin(evidence/'TIMINGS.json'), limits='Diagnostic inclusive timings; nested scopes overlap. ZIP is baseline; optional NONE changes only lossless file transport. No bank writes or install.')
     reference.save(evidence/'manifest.json', manifest)
