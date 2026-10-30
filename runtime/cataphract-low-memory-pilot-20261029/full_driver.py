@@ -72,9 +72,10 @@ def main():
     done=progress['phases_done'] if progress else 0
     assert 0<=done<item['phases']
     assert item['phases']==len(item['frames'])
+    # qualified() admits schema2/3 to the same selected cache-only implementation.
     legacy=quality['schema']=='cat-low-memory-native-qualification/1'
     implementation='one-group-clean-packed-cache-eviction-v1' if legacy else control.IMPLEMENTATION
-    ledger=dict(schema='cat-low-memory-action-attempt/1',core=control.CORE,source_ref=args.source_ref,source_files=sources,native_qualification=control.pin(args.qualification),action=args.action,phase_begin=done,started=time.time(),implementation=implementation,loop_order='group-then-eight-facings' if legacy else 'phase-then-face-then-group',per_stream_slot='phase*8+face',frozen_recipe=control.pin(folder/'recipe.json'),release_gate_integration_pending=True)
+    ledger=dict(schema='cat-low-memory-action-attempt/1',core=control.CORE,source_ref=args.source_ref,source_files=sources,native_qualification=control.pin(args.qualification),action=args.action,phase_begin=done,started=time.time(),implementation=implementation,loop_order='group-then-eight-facings' if legacy else 'phase-then-face-then-group',per_stream_slot='phase*8+face',frozen_recipe=control.pin(folder/'recipe.json'),release_gate_integration_pending=True,**control.qualification_metadata(quality))
     control.save(attempt/'POLICY.json',ledger,exclusive=True)
     module=importlib.util.spec_from_file_location('cat_low_memory_full_capture',HERE/('capture.py' if legacy else 'cache_capture.py'));candidate=importlib.util.module_from_spec(module);module.loader.exec_module(candidate)
     extra,shadows={},{}

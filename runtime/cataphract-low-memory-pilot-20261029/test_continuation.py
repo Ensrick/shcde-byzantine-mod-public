@@ -287,6 +287,74 @@ class FileGateTests(unittest.TestCase):
         control.save(path, q)
         return path, q, report, git
 
+    def strict_final_fixture(self):
+        path, q, report, git = self.variation_fixture()
+        # The separate native diagnostic may fail while the unchanged strict
+        # final-output comparison and the original-repeat control both pass.
+        report['passed'] = False
+        report['originalCandidate'].update(passed=False, rawRgbUlpViolations=18,
+                                           maximumRgbUlpDistance=16)
+        report['originalRepeat']['coveredDepthChanges'] = 24
+        control_report_path = Path(q['comparison']['path'])
+        strict_path = path.parent / 'strict-final.json'
+        strict = dict(schema='cat-low-memory-comparison/1', passed=True, synthetic=False,
+            actualProductionDecoderCompositorAndShadow=True,
+            productionSourceCommit=control.PRODUCTION_SOURCE, productionSourceHashes=control.PRODUCTION_HASHES,
+            scenarios=copy.deepcopy(report['scenarios']),
+            manifests=dict(left=copy.deepcopy(report['manifests']['original']),
+                           right=copy.deepcopy(report['manifests']['candidate'])),
+            packetPairs=1920, compositions=39744, rawOriginExtentChanges=0, rawAlphaChanges=0,
+            extentChanges=0, changedColourAlphaBytes=0, changedMaskBytes=0, changedShadowBytes=0,
+            maximumMaskByteDifference=0, maximumColourByteDifference=1)
+        strict_binary = path.parent / 'strict-comparator.dll'
+        control_binary = path.parent / 'repeat-control-comparator.dll'
+        strict_binary.write_bytes(b'synthetic strict comparator identity; never executed\n')
+        control_binary.write_bytes(b'synthetic repeat-control comparator identity; never executed\n')
+        # Portable fixture authority substitutions: fake comparator identities
+        # and the synthetic historical failure cannot match the real frozen
+        # binaries/report. Production authority values are checked separately.
+        for name, digest in [('STRICT_COMPARATOR_SHA256', control.sha(strict_binary)),
+                             ('CONTROL_COMPARATOR_SHA256', control.sha(control_binary)),
+                             ('STRICT_HISTORICAL_SHA256', q['strictHistoricalComparison']['sha256'])]:
+            patcher = patch.object(control, name, digest)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        strict_job_path = path.parent / 'strict-final-job.json'
+        repeat_job_path = path.parent / 'repeat-control-job.json'
+        a, a2, candidate = [row['path'] for row in q['manifests']]
+        strict_job = dict(exit_code=0, failure=None, binary=control.pin(strict_binary),
+            argv=['dotnet', str(strict_binary), '--left', a, '--right', candidate, '--out', str(strict_path)])
+        repeat_job = dict(exit_code=1, failure=None, binary=control.pin(control_binary),
+            argv=['dotnet', str(control_binary), '--original', a, '--repeat', a2,
+                  '--candidate', candidate, '--out', str(control_report_path)])
+        for target, body in [(strict_path, strict), (control_report_path, report),
+                             (strict_job_path, strict_job), (repeat_job_path, repeat_job)]:
+            control.save(target, body)
+        q.update(schema='cat-low-memory-native-qualification/3',
+            comparison={**control.pin(strict_path), 'passed': True,
+                        'kind': 'strict-final-output-with-original-repeat-controls',
+                        'binary': control.pin(strict_binary)},
+            comparisonInvocation=control.pin(strict_job_path),
+            originalRepeatControl=dict(report=control.pin(control_report_path),
+                invocation=control.pin(repeat_job_path), binary=control.pin(control_binary),
+                originalRepeatPassed=True, reportPassed=False, candidateDiagnosticPassed=False))
+        control.save(path, q)
+        return types.SimpleNamespace(path=path, receipt=q, strict=strict, repeat=report,
+            strict_job=strict_job, repeat_job=repeat_job, git=git)
+
+    def persist_strict_final_fixture(self, fixture, **changes):
+        """Reset small fixture reports/jobs before each independent mutation."""
+        q = copy.deepcopy(fixture.receipt)
+        outputs = [('strict', q['comparison']),
+                   ('repeat', q['originalRepeatControl']['report']),
+                   ('strict_job', q['comparisonInvocation']),
+                   ('repeat_job', q['originalRepeatControl']['invocation'])]
+        for name, row in outputs:
+            control.save(row['path'], changes.get(name, getattr(fixture, name)))
+            row.update(control.pin(row['path']))
+        control.save(fixture.path, q)
+        return q
+
     def test_v2_passed_exact_variation_receipt(self):
         path, q, report, git = self.variation_fixture()
         with patch.object(control.subprocess, 'check_output', side_effect=git):
@@ -441,6 +509,242 @@ class FileGateTests(unittest.TestCase):
                 control.save(path, {**q, **change})
                 with self.assertRaises(AssertionError):
                     control.qualified(path, control.sha(path), root=self.root)
+
+    def test_qualification_metadata_preserves_each_explicit_schema_and_source_kind(self):
+        cases = [('cat-low-memory-native-qualification/1', {}, 'legacy-native-pilot'),
+                 ('cat-low-memory-native-qualification/2', {'kind': 'original-repeat-native-variation'},
+                  'original-repeat-native-variation'),
+                 ('cat-low-memory-native-qualification/3', {'kind': 'strict-final-output-with-original-repeat-controls'},
+                  'strict-final-output-with-original-repeat-controls')]
+        for schema, comparison, kind in cases:
+            with self.subTest(schema=schema):
+                self.assertEqual(control.qualification_metadata(dict(schema=schema, comparison=comparison)),
+                    dict(qualification_schema=schema, qualification_source_kind=kind))
+        with self.assertRaises(AssertionError):
+            control.qualification_metadata(dict(schema='cat-low-memory-native-qualification/4', comparison={}))
+
+    def test_v3_strict_final_pass_accepts_failed_candidate_native_diagnostic(self):
+        f = self.strict_final_fixture()
+        with patch.object(control.subprocess, 'check_output', side_effect=f.git):
+            self.assertEqual(control.qualified(f.path, control.sha(f.path), root=self.root), f.receipt)
+        self.assertTrue(f.strict['passed'])
+        self.assertTrue(f.repeat['originalRepeat']['passed'])
+        self.assertFalse(f.repeat['passed'])
+        self.assertFalse(f.repeat['originalCandidate']['passed'])
+        self.assertEqual(f.repeat['originalCandidate']['rawRgbUlpViolations'], 18)
+        self.assertEqual(f.repeat['originalCandidate']['maximumRgbUlpDistance'], 16)
+
+    def test_v3_control_overall_pass_requires_matching_status_metadata_and_zero_exit(self):
+        f = self.strict_final_fixture()
+        repeat = copy.deepcopy(f.repeat)
+        repeat['originalCandidate'] = copy.deepcopy(repeat['originalRepeat'])
+        repeat['passed'] = True
+        job = {**f.repeat_job, 'exit_code': 0}
+        q = self.persist_strict_final_fixture(f, repeat=repeat, repeat_job=job)
+        q['originalRepeatControl'].update(reportPassed=True, candidateDiagnosticPassed=True)
+        control.save(f.path, q)
+        with patch.object(control.subprocess, 'check_output', side_effect=f.git):
+            self.assertEqual(control.qualified(f.path, control.sha(f.path), root=self.root), q)
+
+    def test_v3_strict_final_requires_typed_complete_counts_exact_mask_and_bounded_rgb(self):
+        f = self.strict_final_fixture()
+        cases = [('passed', False), ('synthetic', True),
+                 ('schema', 'cat-native-variation-comparison/2'),
+                 ('actualProductionDecoderCompositorAndShadow', False),
+                 ('packetPairs', 1919), ('packetPairs', 1920.0),
+                 ('compositions', 39743), ('compositions', 39744.0),
+                 ('maximumColourByteDifference', 2), ('maximumColourByteDifference', -1),
+                 ('maximumColourByteDifference', True), ('maximumColourByteDifference', 1.0)]
+        for field in ['rawOriginExtentChanges', 'rawAlphaChanges', 'extentChanges',
+                      'changedColourAlphaBytes', 'changedMaskBytes', 'changedShadowBytes',
+                      'maximumMaskByteDifference']:
+            cases.extend([(field, 1), (field, False), (field, 0.0)])
+        for field, bad in cases:
+            with self.subTest(field=field, bad=bad):
+                strict = {**f.strict, field: bad}
+                self.persist_strict_final_fixture(f, strict=strict)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_strict_final_source_scenarios_and_manifest_bindings_cannot_change(self):
+        f = self.strict_final_fixture()
+        reports = [{**f.strict, 'productionSourceCommit': '0' * 40},
+                   {**f.strict, 'productionSourceHashes': {**control.PRODUCTION_HASHES, 'NativeLayer.cs': '0' * 64}},
+                   {**f.strict, 'scenarios': f.strict['scenarios'][:1]},
+                   {**f.strict, 'manifests': {**f.strict['manifests'], 'left': f.repeat['manifests']['repeat']}},
+                   {**f.strict, 'manifests': {**f.strict['manifests'], 'right': f.repeat['manifests']['repeat']}},
+                   {**f.strict, 'manifests': {**f.strict['manifests'], 'right': {
+                       **f.strict['manifests']['right'], 'sha256': '0' * 64}}}]
+        for index, strict in enumerate(reports):
+            with self.subTest(index=index):
+                self.persist_strict_final_fixture(f, strict=strict)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_receipt_preserves_three_ordered_manifest_roles_and_cache_implementation(self):
+        f = self.strict_final_fixture()
+        changes = [dict(manifests=f.receipt['manifests'][:2]),
+                   dict(manifests=list(reversed(f.receipt['manifests']))),
+                   dict(manifests=[f.receipt['manifests'][0]] * 3),
+                   dict(implementation='one-group-clean-packed-cache-eviction-v1'),
+                   dict(comparison={**f.receipt['comparison'], 'kind': 'original-repeat-native-variation'})]
+        for change in changes:
+            with self.subTest(change=change):
+                q = self.persist_strict_final_fixture(f)
+                q.update(change)
+                control.save(f.path, q)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_original_repeat_must_pass_every_native_legality_gate(self):
+        f = self.strict_final_fixture()
+        cases = dict(passed=False, packetPairs=1919, compositions=39743,
+            rawOriginExtentChanges=1, rawAlphaChanges=1, rawRgbUlpViolations=1, rawTeamUlpViolations=1,
+            constantTeamChanges=1, coveredDepthViolations=1, illegalCrossings=1, extentChanges=1,
+            changedColourAlphaBytes=1, changedMaskBytes=1, changedShadowBytes=1, maximumMaskByteDifference=1,
+            maximumRgbUlpDistance=2, maximumTeamUlpDistance=2, maximumDepthDifferenceMm=2,
+            maximumCrossingOriginalGapMm=2, maximumColourByteDifference=2,
+            validatedTeamPropagations=7)
+        for field, bad in cases.items():
+            with self.subTest(field=field):
+                repeat = copy.deepcopy(f.repeat)
+                repeat['originalRepeat'][field] = bad
+                self.persist_strict_final_fixture(f, repeat=repeat)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_control_source_scenarios_and_all_three_manifest_bindings_are_preserved(self):
+        f = self.strict_final_fixture()
+        reports = [{**f.repeat, 'schema': 'cat-native-variation-comparison/1'},
+                   {**f.repeat, 'synthetic': True},
+                   {**f.repeat, 'actualProductionDecoderCompositorAndShadow': False},
+                   {**f.repeat, 'productionSourceCommit': '0' * 40},
+                   {**f.repeat, 'productionSourceHashes': {**control.PRODUCTION_HASHES, 'NativeAssets.cs': '0' * 64}},
+                   {**f.repeat, 'scenarios': f.repeat['scenarios'][:1]}]
+        for role in ['original', 'repeat', 'candidate']:
+            changed = copy.deepcopy(f.repeat)
+            changed['manifests'][role]['sha256'] = '0' * 64
+            reports.append(changed)
+        for index, repeat in enumerate(reports):
+            with self.subTest(index=index):
+                self.persist_strict_final_fixture(f, repeat=repeat)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_control_diagnostic_status_and_coverage_are_typed_and_internally_consistent(self):
+        f = self.strict_final_fixture()
+        reports = [{**f.repeat, 'passed': True}, {**f.repeat, 'passed': 0}]
+        for arm in ['originalRepeat', 'originalCandidate']:
+            for field, bad in [('passed', 0), ('packetPairs', 1919), ('packetPairs', 1920.0),
+                               ('compositions', 39743), ('compositions', 39744.0)]:
+                changed = copy.deepcopy(f.repeat)
+                changed[arm][field] = bad
+                reports.append(changed)
+        for index, repeat in enumerate(reports):
+            with self.subTest(index=index):
+                self.persist_strict_final_fixture(f, repeat=repeat)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+        for field, bad in [('originalRepeatPassed', False), ('originalRepeatPassed', 1),
+                           ('reportPassed', True), ('reportPassed', 0),
+                           ('candidateDiagnosticPassed', True), ('candidateDiagnosticPassed', 0)]:
+            with self.subTest(metadata=field, bad=bad):
+                q = self.persist_strict_final_fixture(f)
+                q['originalRepeatControl'][field] = bad
+                control.save(f.path, q)
+                with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_comparator_invocations_require_exact_success_failure_inputs_and_binary_identity(self):
+        f = self.strict_final_fixture()
+        for name in ['strict_job', 'repeat_job']:
+            original = getattr(f, name)
+            cases = [{**original, 'exit_code': 1 if name == 'strict_job' else 0},
+                     {**original, 'exit_code': False if name == 'strict_job' else True},
+                     {**original, 'failure': 'injected-comparison-failure'},
+                     {**original, 'argv': original['argv'][:-1]},
+                     {**original, 'argv': original['argv'] + ['--extra']},
+                     {**original, 'binary': {**original['binary'], 'sha256': '0' * 64}}]
+            changed = copy.deepcopy(original)
+            changed['argv'][3] = f.receipt['manifests'][1]['path']
+            cases.append(changed)
+            for index, job in enumerate(cases):
+                with self.subTest(job=name, index=index):
+                    self.persist_strict_final_fixture(f, **{name: job})
+                    with patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                        control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_comparator_binaries_cannot_be_replaced_even_when_all_local_pins_match(self):
+        f = self.strict_final_fixture()
+        for name in ['strict_job', 'repeat_job']:
+            binary = Path(getattr(f, name)['binary']['path'])
+            original = binary.read_bytes()
+            try:
+                binary.write_bytes(original + b'replacement\n')
+                changed_pin = control.pin(binary)
+                job = {**getattr(f, name), 'binary': changed_pin}
+                q = self.persist_strict_final_fixture(f, **{name: job})
+                row = q['comparison'] if name == 'strict_job' else q['originalRepeatControl']
+                row['binary'] = changed_pin
+                control.save(f.path, q)
+                with self.subTest(binary=name), \
+                     patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+            finally:
+                binary.write_bytes(original)
+
+    def test_v3_all_new_comparison_evidence_is_pinned_and_retained(self):
+        f = self.strict_final_fixture()
+        paths = [f.receipt['comparison']['path'], f.receipt['comparisonInvocation']['path'],
+                 f.receipt['originalRepeatControl']['report']['path'],
+                 f.receipt['originalRepeatControl']['invocation']['path']]
+        for name in paths:
+            self.persist_strict_final_fixture(f)
+            target = Path(name)
+            original = target.read_bytes()
+            try:
+                target.write_bytes(original + b'\n')
+                with self.subTest(path=name), self.assertRaisesRegex(AssertionError, 'evidence changed'):
+                    control.qualified(f.path, control.sha(f.path), root=self.root)
+            finally:
+                target.write_bytes(original)
+        q = self.persist_strict_final_fixture(f)
+        outside = self.root / 'outside-retained-work.json'
+        control.save(outside, f.repeat)
+        q['originalRepeatControl']['report'] = control.pin(outside)
+        control.save(f.path, q)
+        with self.assertRaisesRegex(AssertionError, 'retained work'):
+            control.qualified(f.path, control.sha(f.path), root=self.root)
+
+    def test_v3_both_failed_historical_comparisons_remain_required_and_false(self):
+        f = self.strict_final_fixture()
+        for field in ['strictHistoricalComparison', 'previousVariationComparison']:
+            for remove in [False, True]:
+                with self.subTest(field=field, remove=remove):
+                    q = self.persist_strict_final_fixture(f)
+                    if remove:
+                        del q[field]
+                    else:
+                        q[field]['passed'] = True
+                    control.save(f.path, q)
+                    with self.assertRaises((AssertionError, KeyError)):
+                        control.qualified(f.path, control.sha(f.path), root=self.root)
+        for field, authority in [('strictHistoricalComparison', 'STRICT_HISTORICAL_SHA256'),
+                                 ('previousVariationComparison', 'PREVIOUS_VARIATION_SHA256')]:
+            with self.subTest(body=field):
+                q = self.persist_strict_final_fixture(f)
+                target = Path(q[field]['path'])
+                original = target.read_bytes()
+                try:
+                    control.save(target, {**control.read(target), 'passed': True})
+                    q[field].update(control.pin(target))
+                    control.save(f.path, q)
+                    # Match the substituted authority to reach the body gate.
+                    with patch.object(control, authority, control.sha(target)), \
+                         patch.object(control.subprocess, 'check_output', side_effect=f.git), self.assertRaises(AssertionError):
+                        control.qualified(f.path, control.sha(f.path), root=self.root)
+                finally:
+                    target.write_bytes(original)
 
 
 class CacheLoopTests(unittest.TestCase):

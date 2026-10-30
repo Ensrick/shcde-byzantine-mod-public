@@ -18,6 +18,9 @@ RUNS = WORK / 'low_memory_pilot_20261029'
 CORE = '826179ba507e59334417179da7214797dd2d8a75'
 IMPLEMENTATION = 'frozen-all-tiles-clean-cache-v1'
 PREVIOUS_VARIATION_SHA256 = '3545c66d3b76aca7957bd5a5919638227372dcb0f2aa705c7d8588ebdafcb8ac'
+STRICT_HISTORICAL_SHA256 = '5e8f9575dd87904ecfc8694ed1b48e890a26a8bce725da2a9c6f616f9fa8c4e5'
+STRICT_COMPARATOR_SHA256 = '6d64b96ecfd58b6e46ba0ecb18df580b78fa0f1a57a76d3048f403351949c562'
+CONTROL_COMPARATOR_SHA256 = 'e04d79c459dcef3f1611060f7c9455da83479bc987477e20ceb2a072c3bd3ffb'
 PRODUCTION_SOURCE = 'b3b3269eddacc85091784d0eda7616125e156d7b'
 PRODUCTION_HASHES = {
     'NativeLayer.cs': '9b6c8352512b09078f789847b6c603517484b13027b65e9223c0e415bb17463b',
@@ -67,33 +70,42 @@ def source_pins(source_ref):
     return rows
 
 
-def variation_report(value):
-    """V2 accepts the explicit native-repeat model, never a renamed v1 failure."""
-    assert value['comparison']['kind'] == 'original-repeat-native-variation'
-    report = read(value['comparison']['path'])
-    assert report['schema'] == 'cat-native-variation-comparison/2' and report['passed'] is True
+def _report_source_domain(report):
     assert report['synthetic'] is False and report['actualProductionDecoderCompositorAndShadow'] is True
     assert report['productionSourceCommit'] == PRODUCTION_SOURCE and report['productionSourceHashes'] == PRODUCTION_HASHES, 'Production decoder source differs'
     assert report['scenarios'] == [
         dict(action='lance_walk', phases=[74, 75], width=384, height=384, groundY=240),
         dict(action='mace_walk', phases=[127], width=384, height=384, groundY=240)]
-    assert len(value['manifests']) == 3
-    assert len({Path(row['path']).resolve() for row in value['manifests']}) == 3
-    for name, row in zip(['original', 'repeat', 'candidate'], value['manifests']):
+
+
+def _three_manifests(value):
+    rows = value['manifests']
+    assert len(rows) == 3 and len({Path(row['path']).resolve() for row in rows}) == 3
+    return rows
+
+
+def _variation_roles(report, value):
+    for name, row in zip(['original', 'repeat', 'candidate'], _three_manifests(value)):
         actual = report['manifests'][name]
         assert Path(actual['path']).resolve() == Path(row['path']).resolve() and actual['sha256'] == row['sha256'], 'Variation manifest differs: ' + name
+
+
+def _model2_arm(arm, name, *, typed_counts=False):
+    if typed_counts:
+        assert type(arm['packetPairs']) is int and type(arm['compositions']) is int, 'Control counts must be integers'
+    assert arm['passed'] is True and arm['packetPairs'] == 1920 and arm['compositions'] == 39744
+    assert type(arm['validatedTeamPropagations']) is int and type(arm['rawTeamChanges']) is int and \
+           0 <= arm['validatedTeamPropagations'] == arm['rawTeamChanges'], 'Incomplete validated team propagation: ' + name
     zero = ['rawOriginExtentChanges', 'rawAlphaChanges', 'rawRgbUlpViolations', 'rawTeamUlpViolations',
             'constantTeamChanges', 'coveredDepthViolations', 'illegalCrossings', 'extentChanges',
             'changedColourAlphaBytes', 'changedMaskBytes', 'changedShadowBytes', 'maximumMaskByteDifference']
     bounded = ['maximumRgbUlpDistance', 'maximumTeamUlpDistance', 'maximumDepthDifferenceMm',
                'maximumCrossingOriginalGapMm', 'maximumColourByteDifference']
-    for name in ['originalRepeat', 'originalCandidate']:
-        arm = report[name]
-        assert arm['passed'] is True and arm['packetPairs'] == 1920 and arm['compositions'] == 39744
-        assert type(arm['validatedTeamPropagations']) is int and type(arm['rawTeamChanges']) is int and \
-               0 <= arm['validatedTeamPropagations'] == arm['rawTeamChanges'], 'Incomplete validated team propagation: ' + name
-        assert all(type(arm[field]) is int and arm[field] == 0 for field in zero), 'Illegal native variation: ' + name
-        assert all(type(arm[field]) is int and 0 <= arm[field] <= 1 for field in bounded), 'Native one-step bound exceeded: ' + name
+    assert all(type(arm[field]) is int and arm[field] == 0 for field in zero), 'Illegal native variation: ' + name
+    assert all(type(arm[field]) is int and 0 <= arm[field] <= 1 for field in bounded), 'Native one-step bound exceeded: ' + name
+
+
+def _preserved_failures(value):
     historical = read(value['strictHistoricalComparison']['path'])
     assert historical['schema'] == 'cat-low-memory-comparison/1' and historical['passed'] is False, 'Preserve the failed strict historical comparison'
     assert historical['synthetic'] is False and historical['actualProductionDecoderCompositorAndShadow'] is True
@@ -106,14 +118,85 @@ def variation_report(value):
            'Preserve the failed model1 comparison body'
 
 
+
+def variation_report(value):
+    """Keep the existing schema2 native-model contract unchanged."""
+    assert value['comparison']['kind'] == 'original-repeat-native-variation'
+    report = read(value['comparison']['path'])
+    assert report['schema'] == 'cat-native-variation-comparison/2' and report['passed'] is True
+    _report_source_domain(report)
+    _variation_roles(report, value)
+    for name in ['originalRepeat', 'originalCandidate']:
+        _model2_arm(report[name], name)
+    _preserved_failures(value)
+
+
+def _binary_pin(row, expected_sha):
+    assert row['sha256'] == expected_sha and pin(row['path']) == row, 'Comparison binary pin changed'
+    return str(Path(row['path']).resolve())
+
+
+def _invocation(row, binary, expected_arguments, exit_code):
+    job = read(row['path'])
+    assert type(job['exit_code']) is int and job['exit_code'] == exit_code and job['failure'] is None, 'Comparison invocation status changed'
+    assert job['binary'] == binary and job['argv'][1:] == expected_arguments, 'Comparison invocation inputs changed'
+
+
+def strict_output_with_original_repeat(value):
+    """Schema3 keeps strict final-output acceptance and honest native diagnostics."""
+    comparison = value['comparison']
+    assert comparison['kind'] == 'strict-final-output-with-original-repeat-controls'
+    report = read(comparison['path'])
+    assert report['schema'] == 'cat-low-memory-comparison/1' and report['passed'] is True, 'Strict final-output comparison must pass'
+    _report_source_domain(report)
+    rows = _three_manifests(value)
+    for name, row in [('left', rows[0]), ('right', rows[2])]:
+        actual = report['manifests'][name]
+        assert Path(actual['path']).resolve() == Path(row['path']).resolve() and actual['sha256'] == row['sha256'], 'Strict manifest role differs: ' + name
+    assert type(report['packetPairs']) is int and report['packetPairs'] == 1920 and \
+           type(report['compositions']) is int and report['compositions'] == 39744, 'Strict comparison coverage changed'
+    zero = ['rawOriginExtentChanges', 'rawAlphaChanges', 'extentChanges', 'changedColourAlphaBytes',
+            'changedMaskBytes', 'changedShadowBytes', 'maximumMaskByteDifference']
+    assert all(type(report[field]) is int and report[field] == 0 for field in zero), 'Strict final-output identity failed'
+    assert type(report['maximumColourByteDifference']) is int and 0 <= report['maximumColourByteDifference'] <= 1, 'Strict final RGB bound exceeded'
+    binary = _binary_pin(comparison['binary'], STRICT_COMPARATOR_SHA256)
+    arguments = [binary, '--left', str(Path(rows[0]['path']).resolve()), '--right', str(Path(rows[2]['path']).resolve()), '--out', str(Path(comparison['path']).resolve())]
+    _invocation(value['comparisonInvocation'], comparison['binary'], arguments, 0)
+    control = value['originalRepeatControl']
+    numerical = read(control['report']['path'])
+    assert numerical['schema'] == 'cat-native-variation-comparison/2', 'Original-repeat control model changed'
+    _report_source_domain(numerical)
+    _variation_roles(numerical, value)
+    _model2_arm(numerical['originalRepeat'], 'originalRepeat', typed_counts=True)
+    diagnostic = numerical['originalCandidate']
+    assert type(diagnostic['packetPairs']) is int and diagnostic['packetPairs'] == 1920 and \
+           type(diagnostic['compositions']) is int and diagnostic['compositions'] == 39744, 'Candidate diagnostic coverage changed'
+    assert type(numerical['passed']) is bool and type(diagnostic['passed']) is bool, 'Numerical diagnostic status must be boolean'
+    assert control['originalRepeatPassed'] is True and type(control['reportPassed']) is bool and \
+           control['reportPassed'] is numerical['passed'] and type(control['candidateDiagnosticPassed']) is bool and \
+           control['candidateDiagnosticPassed'] is diagnostic['passed'], 'Numerical diagnostic status differs from body'
+    assert numerical['passed'] is (numerical['originalRepeat']['passed'] and diagnostic['passed']), 'Numerical overall status is inconsistent'
+    binary = _binary_pin(control['binary'], CONTROL_COMPARATOR_SHA256)
+    arguments = [binary, '--original', str(Path(rows[0]['path']).resolve()), '--repeat', str(Path(rows[1]['path']).resolve()), '--candidate', str(Path(rows[2]['path']).resolve()), '--out', str(Path(control['report']['path']).resolve())]
+    _invocation(control['invocation'], control['binary'], arguments, 0 if numerical['passed'] else 1)
+    _preserved_failures(value)
+    historical = value['strictHistoricalComparison']
+    assert historical['sha256'] == STRICT_HISTORICAL_SHA256 and sha(historical['path']) == STRICT_HISTORICAL_SHA256, 'Preserve the pinned strict historical comparison'
+
+
+def qualification_metadata(value):
+    assert value['schema'] in ('cat-low-memory-native-qualification/1', 'cat-low-memory-native-qualification/2', 'cat-low-memory-native-qualification/3')
+    return dict(qualification_schema=value['schema'], qualification_source_kind=value['comparison'].get('kind', 'legacy-native-pilot'))
+
+
 def qualified(path, expected_sha, *, root=ROOT):
     path = Path(path).resolve()
     assert sha(path) == expected_sha, 'Native qualification changed'
     value = read(path)
-    assert value['schema'] in ('cat-low-memory-native-qualification/1', 'cat-low-memory-native-qualification/2') and value['passed'] is True and value['core'] == CORE
-    version2 = value['schema'] == 'cat-low-memory-native-qualification/2'
+    assert value['schema'] in ('cat-low-memory-native-qualification/1', 'cat-low-memory-native-qualification/2', 'cat-low-memory-native-qualification/3') and value['passed'] is True and value['core'] == CORE
+    cache_receipt = value['schema'] in ('cat-low-memory-native-qualification/2', 'cat-low-memory-native-qualification/3')
     capture_name = 'capture.py'
-    if version2:
+    if cache_receipt:
         assert value['implementation'] == IMPLEMENTATION, 'Unselected capture implementation'
         capture_name = 'cache_capture.py'
     expected = {'runtime/cataphract-low-memory-pilot-20261029/' + n for n in [capture_name, 'policy.py']}
@@ -125,20 +208,22 @@ def qualified(path, expected_sha, *, root=ROOT):
     evidence = ([value['comparison'], value['comparisonInvocation'], value['preservation']['before']] +
                 value['manifests'] + value['sourceGuards']['evidence'] + value['memory']['evidence'])
     assert value['manifests'] and value['sourceGuards']['evidence'] and value['memory']['evidence']
-    if version2:
+    if cache_receipt:
         assert value['baselineControls']['passed'] is True and value['baselineControls']['evidence']
         assert value['strictHistoricalComparison']['passed'] is False
         assert value['previousVariationComparison']['passed'] is False
         evidence += value['baselineControls']['evidence'] + [value['strictHistoricalComparison'], value['previousVariationComparison']]
+        if value['schema'] == 'cat-low-memory-native-qualification/3':
+            evidence += [value['originalRepeatControl']['report'], value['originalRepeatControl']['invocation']]
     for row in evidence:
         target = Path(row['path']).resolve()
         assert target.is_relative_to((root / '_work').resolve()), 'Qualification evidence must remain in retained work'
         assert sha(target) == row['sha256'], 'Native qualification evidence changed'
-        if version2:
+        if cache_receipt:
             assert target.stat().st_size == row['bytes'], 'Native qualification evidence size changed'
     assert re.fullmatch('[0-9a-f]{40}', value['qualificationSourceRef'])
     qualifier_names = ['qualify.py', 'reference.py']
-    if version2:
+    if cache_receipt:
         qualifier_names.insert(0, 'qualify_variation.py')
     assert {Path(row['path']).resolve() for row in value['qualificationSources']} == {
         root / 'runtime/cataphract-low-memory-pilot-20261029' / name for name in qualifier_names}
@@ -148,14 +233,16 @@ def qualified(path, expected_sha, *, root=ROOT):
         assert sha(target) == row['sha256'], 'Qualification implementation changed'
         canonical = subprocess.check_output(['git', '-C', str(root), 'show', value['qualificationSourceRef'] + ':' + target.relative_to(root).as_posix()])
         assert target.read_bytes().replace(b'\r\n', b'\n') == canonical
-        if version2:
+        if cache_receipt:
             assert target.stat().st_size == row['bytes'], 'Qualification implementation size changed'
     assert len(value['timing']['phaseSeconds']) == 3 and value['timing']['simultaneousAB'] is False
     assert all(math.isfinite(row['seconds']) and row['seconds'] > 0 for row in value['timing']['phaseSeconds'])
     for key in ['admissionPhysicalGiB', 'admissionCommitGiB']:
         assert math.isfinite(value['memory'][key]) and value['memory'][key] > 4
-    if version2:
+    if value['schema'] == 'cat-low-memory-native-qualification/2':
         variation_report(value)
+    elif value['schema'] == 'cat-low-memory-native-qualification/3':
+        strict_output_with_original_repeat(value)
     return value
 
 
@@ -294,7 +381,7 @@ def main():
     lock = bank / 'LOW_MEMORY_WRITER_LOCK.json'
     save(lock, dict(pid=os.getpid(), source_ref=args.source_ref, run=str(run), qualification=pin(args.qualification)), exclusive=True)
     state = dict(schema='cat-low-memory-continuation/1', state='STARTING', source_ref=args.source_ref, core=CORE,
-                 source_files=sources, native_qualification=pin(args.qualification), started=time.time(), bank=str(bank), attempts=[], installed=False)
+                 source_files=sources, native_qualification=pin(args.qualification), started=time.time(), bank=str(bank), attempts=[], installed=False, **qualification_metadata(quality))
     state['legacy_policy_ledger'] = None
     environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
                        DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
@@ -381,7 +468,7 @@ def main():
         if len(verified) == len(items):
             save(run/'POLICY_LEDGER.json', dict(schema='cat-low-memory-policy-ledger/1', core=CORE,
                  native_qualification=pin(args.qualification), source_ref=args.source_ref, source_files=sources,
-                 attempts=state['attempts'], retained_closed_actions=state['retained_closed_actions'],
+                 attempts=state['attempts'], retained_closed_actions=state['retained_closed_actions'], **qualification_metadata(quality),
                  legacy_policy_ledger=state['legacy_policy_ledger'],
                  release_gate_integration_pending=True))
             seal_closed(bank, items, verified, run/'POLICY_LEDGER.json', pin(args.qualification))
@@ -391,7 +478,7 @@ def main():
     finally:
         state['finished']=time.time(); save(run/'STATE.json',state)
         if not (run/'POLICY_LEDGER.json').exists():
-            save(run/'POLICY_LEDGER.json',dict(schema='cat-low-memory-policy-ledger/1',core=CORE,native_qualification=pin(args.qualification),source_ref=args.source_ref,source_files=sources,attempts=state['attempts'],retained_closed_actions=state.get('retained_closed_actions',[]),legacy_policy_ledger=state['legacy_policy_ledger'],release_gate_integration_pending=True))
+            save(run/'POLICY_LEDGER.json',dict(schema='cat-low-memory-policy-ledger/1',core=CORE,native_qualification=pin(args.qualification),source_ref=args.source_ref,source_files=sources,attempts=state['attempts'],retained_closed_actions=state.get('retained_closed_actions',[]),legacy_policy_ledger=state['legacy_policy_ledger'],release_gate_integration_pending=True,**qualification_metadata(quality)))
         assert read(lock)['pid']==os.getpid(); lock.unlink()
 
 
