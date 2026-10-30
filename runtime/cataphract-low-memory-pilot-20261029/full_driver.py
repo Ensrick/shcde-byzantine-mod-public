@@ -17,7 +17,7 @@ import continue_bank as control
 from export_action import Writer,Shadow
 
 
-def emit_phase(capture,writers,shadow,groups,shadows,phase,frame):
+def emit_phase_legacy(capture,writers,shadow,groups,shadows,phase,frame):
     """One complete frozen packet checkpoint; no publication until all80 agree."""
     capture.snapshot(frame)
     for group in groups:
@@ -30,6 +30,20 @@ def emit_phase(capture,writers,shadow,groups,shadows,phase,frame):
         capture.release_group()
     for face in range(8):
         for key,native in shadows.items(): writers[key].add(control.slot_for(phase,face),shadow.packet(capture,native,face))
+    for writer in writers.values(): writer.flush()
+    return control.checkpoint_after(phase,{key:writer.count for key,writer in writers.items()})
+
+
+def emit_phase(capture,writers,shadow,groups,shadows,phase,frame):
+    """Exact frozen face/group order, followed by all80-stream checkpoint check."""
+    capture.snapshot(frame)
+    for face in range(8):
+        slot=control.slot_for(phase,face)
+        for group in groups:
+            rendered=capture.batch(group,face)
+            for key,(packet,_,_) in rendered.items(): writers[key].add(slot,packet)
+            rendered.clear();capture.rows.clear()
+        for key,native in shadows.items(): writers[key].add(slot,shadow.packet(capture,native,face))
     for writer in writers.values(): writer.flush()
     return control.checkpoint_after(phase,{key:writer.count for key,writer in writers.items()})
 
@@ -58,9 +72,11 @@ def main():
     done=progress['phases_done'] if progress else 0
     assert 0<=done<item['phases']
     assert item['phases']==len(item['frames'])
-    ledger=dict(schema='cat-low-memory-action-attempt/1',core=control.CORE,source_ref=args.source_ref,source_files=sources,native_qualification=control.pin(args.qualification),action=args.action,phase_begin=done,started=time.time(),loop_order='group-then-eight-facings',per_stream_slot='phase*8+face',frozen_recipe=control.pin(folder/'recipe.json'),release_gate_integration_pending=True)
+    legacy=quality['schema']=='cat-low-memory-native-qualification/1'
+    implementation='one-group-clean-packed-cache-eviction-v1' if legacy else control.IMPLEMENTATION
+    ledger=dict(schema='cat-low-memory-action-attempt/1',core=control.CORE,source_ref=args.source_ref,source_files=sources,native_qualification=control.pin(args.qualification),action=args.action,phase_begin=done,started=time.time(),implementation=implementation,loop_order='group-then-eight-facings' if legacy else 'phase-then-face-then-group',per_stream_slot='phase*8+face',frozen_recipe=control.pin(folder/'recipe.json'),release_gate_integration_pending=True)
     control.save(attempt/'POLICY.json',ledger,exclusive=True)
-    module=importlib.util.spec_from_file_location('cat_low_memory_full_capture',HERE/'capture.py');candidate=importlib.util.module_from_spec(module);module.loader.exec_module(candidate)
+    module=importlib.util.spec_from_file_location('cat_low_memory_full_capture',HERE/('capture.py' if legacy else 'cache_capture.py'));candidate=importlib.util.module_from_spec(module);module.loader.exec_module(candidate)
     extra,shadows={},{}
     for style in ['lamellar','scale']:
         for shape,shield in [('almond_kite','almond_kite/chevrons_white'),('sentinel_round',None),('long_kite','long_kite/chevrons_white')]:
@@ -80,7 +96,7 @@ def main():
         shadow=Shadow(attempt)
         for phase in range(done,len(item['frames'])):
             began=time.monotonic()
-            complete=emit_phase(capture,writers,shadow,groups,shadows,phase,item['frames'][phase])
+            complete=(emit_phase_legacy if legacy else emit_phase)(capture,writers,shadow,groups,shadows,phase,item['frames'][phase])
             timings.append(dict(phase=phase,seconds=time.monotonic()-began))
             control.save(folder/'progress.json',dict(complete=False,action=args.action,phases_done=complete,phases_total=item['phases'],bytes=sum(w.path.stat().st_size+w.index.stat().st_size for w in writers.values()),elapsed_seconds=time.monotonic()-start,last_phase_seconds=timings[-1]['seconds'],producer_commit=control.CORE,execution_policy=control.pin(attempt/'POLICY.json')))
             ledger.update(phase_end=complete,diagnostics=capture.diagnostics(),phase_seconds=timings)

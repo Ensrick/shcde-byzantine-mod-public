@@ -1,5 +1,6 @@
 """Actual continuation loop/checkpoint/refusal controls; no Blender or bank writes."""
 import importlib.util
+import ast
 import copy
 from pathlib import Path
 import sys
@@ -88,7 +89,7 @@ class LoopTests(unittest.TestCase):
         capture = Capture()
         self.assertEqual([len(group) for group in self.groups], [14, 30, 30])
         for phase in [76, 77]:
-            self.assertEqual(driver.emit_phase(capture, self.writers, Shadow(), self.groups, self.shadows, phase, phase + .5), phase + 1)
+            self.assertEqual(driver.emit_phase_legacy(capture, self.writers, Shadow(), self.groups, self.shadows, phase, phase + .5), phase + 1)
         expected = list(range(76 * 8, 78 * 8))
         for writer in self.writers.values():
             self.assertEqual([slot for slot, packet in writer.rows], expected)
@@ -99,11 +100,11 @@ class LoopTests(unittest.TestCase):
 
     def test_missing_component_refuses_checkpoint(self):
         with self.assertRaisesRegex(ValueError, 'All 80 streams'):
-            driver.emit_phase(Capture(omit=self.keys[0]), self.writers, Shadow(), self.groups, self.shadows, 76, 76)
+            driver.emit_phase_legacy(Capture(omit=self.keys[0]), self.writers, Shadow(), self.groups, self.shadows, 76, 76)
 
     def test_render_failure_never_claims_complete_checkpoint(self):
         with self.assertRaisesRegex(RuntimeError, 'Injected'):
-            driver.emit_phase(Capture(fail_at=3), self.writers, Shadow(), self.groups, self.shadows, 76, 76)
+            driver.emit_phase_legacy(Capture(fail_at=3), self.writers, Shadow(), self.groups, self.shadows, 76, 76)
         self.assertTrue(all(not writer.flushed for writer in self.writers.values()))
         with self.assertRaises(ValueError):
             control.checkpoint_after(76, {key: writer.count for key, writer in self.writers.items()})
@@ -201,7 +202,7 @@ class FileGateTests(unittest.TestCase):
     def qualification_fixture(self):
         namespace = self.root / 'runtime/cataphract-low-memory-pilot-20261029'
         namespace.mkdir(parents=True)
-        for name in ['capture.py', 'policy.py', 'qualify.py', 'reference.py']:
+        for name in ['capture.py', 'cache_capture.py', 'policy.py', 'qualify.py', 'reference.py']:
             (namespace / name).write_bytes((name + '\n').encode())
         work = self.root / '_work'; work.mkdir()
         evidence = work / 'evidence.json'; control.save(evidence, dict(passed=True))
@@ -266,7 +267,9 @@ class FileGateTests(unittest.TestCase):
         control.save(strict, dict(schema='cat-low-memory-comparison/1', passed=False, synthetic=False,
                                  actualProductionDecoderCompositorAndShadow=True, packetPairs=1920, compositions=39744))
         baseline = path.parent / 'baseline-controls.json'; control.save(baseline, dict(passed=True))
-        q.update(schema='cat-low-memory-native-qualification/2', manifests=manifests,
+        q.update(schema='cat-low-memory-native-qualification/2', implementation=control.IMPLEMENTATION,
+                 captureSources={target.relative_to(self.root).as_posix(): control.sha(target) for target in [namespace / 'cache_capture.py', namespace / 'policy.py']},
+                 manifests=manifests,
                  comparison={**control.pin(report_path), 'passed': True, 'kind': 'original-repeat-native-variation'},
                  baselineControls=dict(passed=True, evidence=[control.pin(baseline)]),
                  strictHistoricalComparison={**control.pin(strict), 'passed': False},
@@ -345,6 +348,108 @@ class FileGateTests(unittest.TestCase):
         q['baselineControls']['evidence'][0]['bytes'] += 1; control.save(path, q)
         with self.assertRaisesRegex(AssertionError, 'evidence size changed'):
             control.qualified(path, control.sha(path), root=self.root)
+
+    def test_v2_rejects_other_implementation_and_prototype_capture(self):
+        path, q, report, git = self.variation_fixture()
+        namespace = self.root / 'runtime/cataphract-low-memory-pilot-20261029'
+        legacy_sources = {target.relative_to(self.root).as_posix(): control.sha(target) for target in [namespace / 'capture.py', namespace / 'policy.py']}
+        for change in [dict(implementation='one-group-clean-packed-cache-eviction-v1'), dict(implementation=None), dict(captureSources=legacy_sources)]:
+            with self.subTest(change=change):
+                control.save(path, {**q, **change})
+                with self.assertRaises(AssertionError):
+                    control.qualified(path, control.sha(path), root=self.root)
+
+
+class CacheLoopTests(unittest.TestCase):
+    class Capture:
+        group = None
+
+        def __init__(self, groups, omit=None):
+            self.groups, self.omit = groups, omit
+            self.events, self.rows = [], []
+
+        def snapshot(self, frame): self.events.append(('snapshot', frame))
+
+        def batch(self, group, face):
+            self.events.append(('batch', face, self.groups.index(group)))
+            self.rows.append(face)
+            return {key: ((key, face), None, None) for key in group if key != self.omit}
+
+        def prepare_group(self, group): raise AssertionError('Cache-only must retain original all-tile residency')
+
+        def release_group(self): raise AssertionError('Cache-only must not destroy/rebuild tile groups')
+
+    def setUp(self):
+        self.keys = ['part_' + str(i) for i in range(74)]
+        self.groups = control.component_groups(self.keys)
+        self.shadows = {'shadow_' + str(i): 'reference_' + str(i) for i in range(6)}
+
+    def run_phases(self, phases):
+        capture = self.Capture(self.groups)
+        writers = {key: Writer(phases[0] * 8) for key in self.keys + list(self.shadows)}
+        for phase in phases:
+            self.assertEqual(driver.emit_phase(capture, writers, Shadow(), self.groups, self.shadows, phase, phase), phase + 1)
+        expected_events = [event for phase in phases for event in [('snapshot', phase)] + [('batch', face, group) for face in range(8) for group in range(3)]]
+        self.assertEqual(capture.events, expected_events)
+        self.assertEqual(capture.rows, [])
+        for writer in writers.values():
+            self.assertEqual([slot for slot, packet in writer.rows], list(range(phases[0] * 8, (phases[-1] + 1) * 8)))
+            self.assertTrue(writer.flushed)
+        return writers
+
+    def test_original_face_group_order_all80_streams_64_slots(self):
+        writers = self.run_phases(list(range(8)))
+        self.assertEqual(len(writers), 80)
+        self.assertTrue(all(writer.count == 64 for writer in writers.values()))
+
+    def test_original_order_resumes_complete_checkpoint(self):
+        writers = self.run_phases([76, 77])
+        self.assertTrue(all(writer.count == 624 for writer in writers.values()))
+
+    def test_missing_component_refuses_original_loop_checkpoint(self):
+        writers = {key: Writer(608) for key in self.keys + list(self.shadows)}
+        with self.assertRaisesRegex(ValueError, 'All 80 streams'):
+            driver.emit_phase(self.Capture(self.groups, omit=self.keys[0]), writers, Shadow(), self.groups, self.shadows, 76, 76)
+
+
+class CacheAdapterTests(unittest.TestCase):
+    def test_adapter_only_scopes_constructor_and_verify_and_inherits_renderer(self):
+        policy_spec = importlib.util.spec_from_file_location('cache_adapter_test_policy', HERE / 'policy.py')
+        image_policy = importlib.util.module_from_spec(policy_spec); policy_spec.loader.exec_module(image_policy)
+        image = types.SimpleNamespace(source='FILE', packed_file=object(), has_data=True, is_dirty=False)
+        evictions = []
+        def free(): image.has_data = False; evictions.append(True)
+        image.buffers_free = free
+        native = types.SimpleNamespace(sha_image=lambda value: 'original-source-guard')
+        class Images:
+            def image(self, value): return value
+        original_hash, original_image = native.sha_image, Images.image
+        class Frozen:
+            def __init__(self, item, scratch, **options):
+                self.tiles = {'case': {}}; self.tile_geometry = {}; self.tile_mats = {}
+                self.args = item, scratch, options
+                assert native.sha_image(image) == 'original-source-guard'
+            def snapshot(self, frame): return 'frozen snapshot', frame
+            def batch(self, keys, face): return 'frozen batch', keys, face
+            def verify(self):
+                image.has_data = True
+                assert native.sha_image(image) == 'original-source-guard'
+                return dict(original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged=True)
+        tree = ast.parse((HERE / 'cache_capture.py').read_text())
+        node = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'LowMemoryCapture')
+        self.assertEqual({node.name for node in node.body if isinstance(node, ast.FunctionDef)}, {'__init__', 'verify', 'diagnostics'})
+        namespace = dict(frozen=types.SimpleNamespace(TiledCapture=Frozen, n=native), Images=Images, policy=image_policy)
+        exec(compile(ast.Module(body=[node], type_ignores=[]), str(HERE / 'cache_capture.py'), 'exec'), namespace)
+        adapter = namespace['LowMemoryCapture']
+        self.assertIs(adapter.snapshot, Frozen.snapshot); self.assertIs(adapter.batch, Frozen.batch)
+        capture = adapter('item', 'scratch', mask_mode='native')
+        self.assertEqual(capture.args, ('item', 'scratch', dict(mask_mode='native')))
+        self.assertIs(native.sha_image, original_hash); self.assertIs(Images.image, original_image)
+        result = capture.verify()
+        self.assertTrue(result['original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'])
+        self.assertEqual(len(evictions), 2)
+        self.assertIs(native.sha_image, original_hash); self.assertIs(Images.image, original_image)
+        self.assertEqual(capture.diagnostics()['implementation'], control.IMPLEMENTATION)
 
 
 if __name__ == '__main__':

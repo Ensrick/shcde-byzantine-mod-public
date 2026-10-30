@@ -16,12 +16,13 @@ ROOT = HERE.parents[1]
 WORK = ROOT / '_work/cataphract-full-variants-20261028'
 RUNS = WORK / 'low_memory_pilot_20261029'
 CORE = '826179ba507e59334417179da7214797dd2d8a75'
+IMPLEMENTATION = 'frozen-all-tiles-clean-cache-v1'
 PRODUCTION_SOURCE = 'b3b3269eddacc85091784d0eda7616125e156d7b'
 PRODUCTION_HASHES = {
     'NativeLayer.cs': '9b6c8352512b09078f789847b6c603517484b13027b65e9223c0e415bb17463b',
     'NativeAssets.cs': '3c9083e78e8c5259beb858c13566295a59df05c1ba156574d5852677b2db45a0',
     'AppearanceState.cs': '1a049db7494c380338d42ecc06a121c9ea761df4d9a3c80c4c40b705552fc2c7'}
-SOURCE_FILES = ['capture.py', 'policy.py', 'reference.py', 'supervise.py', 'full_driver.py', 'continue_bank.py']
+SOURCE_FILES = ['capture.py', 'cache_capture.py', 'cache_pilot.py', 'policy.py', 'reference.py', 'supervise.py', 'full_driver.py', 'continue_bank.py']
 
 
 def read(path):
@@ -102,7 +103,11 @@ def qualified(path, expected_sha, *, root=ROOT):
     value = read(path)
     assert value['schema'] in ('cat-low-memory-native-qualification/1', 'cat-low-memory-native-qualification/2') and value['passed'] is True and value['core'] == CORE
     version2 = value['schema'] == 'cat-low-memory-native-qualification/2'
-    expected = {'runtime/cataphract-low-memory-pilot-20261029/' + n for n in ['capture.py', 'policy.py']}
+    capture_name = 'capture.py'
+    if version2:
+        assert value['implementation'] == IMPLEMENTATION, 'Unselected capture implementation'
+        capture_name = 'cache_capture.py'
+    expected = {'runtime/cataphract-low-memory-pilot-20261029/' + n for n in [capture_name, 'policy.py']}
     assert set(value['captureSources']) == expected
     for name, digest in value['captureSources'].items():
         assert hashlib.sha256((root / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest() == digest, 'Qualified capture changed'
