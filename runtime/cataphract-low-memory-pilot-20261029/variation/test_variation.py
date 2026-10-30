@@ -189,7 +189,7 @@ class Comparisons(unittest.TestCase):
         code, report, error = result
         self.assertEqual(code, 1, error)
         self.assertIsNotNone(report)
-        self.assertEqual(report['schema'], 'cat-native-variation-comparison/1')
+        self.assertEqual(report['schema'], 'cat-native-variation-comparison/2')
         self.assertFalse(report['passed'])
         self.assertFalse(report[failed]['passed'])
         return report[failed]
@@ -197,7 +197,7 @@ class Comparisons(unittest.TestCase):
     def passed(self, result):
         code, report, error = result
         self.assertEqual(code, 0, error)
-        self.assertEqual(report['schema'], 'cat-native-variation-comparison/1')
+        self.assertEqual(report['schema'], 'cat-native-variation-comparison/2')
         self.assertTrue(report['passed'])
         self.assertTrue(report['synthetic'])
         for arm in ('originalRepeat', 'originalCandidate'):
@@ -218,6 +218,28 @@ class Comparisons(unittest.TestCase):
         report = self.passed(self.run_case())
         self.assertEqual(report['productionSourceCommit'], SOURCE_COMMIT)
         self.assertEqual(report['productionSourceHashes'], SOURCE_HASHES)
+
+    def test_final_frame_guard_rejects_one_red_mask_byte_at_frame_boundary(self):
+        directory = ROOT / self._testMethodName
+        directory.mkdir()
+        result = subprocess.run(
+            [ARGS.dotnet, str(Path(ARGS.dll).resolve()), '--self-test-frame-guard'],
+            env=self.env, cwd=directory, capture_output=True, timeout=90,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        (directory / 'stdout.txt').write_bytes(result.stdout)
+        (directory / 'stderr.txt').write_bytes(result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        report = json.loads(result.stdout.decode('utf-8'))
+        self.assertEqual(report['schema'], 'cat-native-frame-guard-controls/1')
+        self.assertIs(report['passed'], True)
+        self.assertIs(report['nativeQualification'], False)
+        self.assertIs(report['identicalAccepted'], True)
+        self.assertIs(report['tamperedMaskRejected'], True)
+        self.assertEqual(report['changedMaskBytes'], 1)
+        self.assertEqual(report['maximumMaskByteDifference'], 1)
+        self.assertEqual({p.name for p in directory.iterdir()},
+                         {'stdout.txt', 'stderr.txt'},
+                         'Frame-guard self-test must not write a qualification report')
 
     def test_embedded_production_source_drift_refuses_without_report(self):
         canonical = Path(ARGS.dll).resolve()
@@ -288,20 +310,24 @@ class Comparisons(unittest.TestCase):
         self.assertGreater(metrics['rawTeamUlpViolations'], 0)
         self.assertEqual(metrics['maximumTeamUlpDistance'], 2)
 
-    def test_stable_order_one_team_ulp_cannot_change_final_mask(self):
+    def test_stable_order_one_team_ulp_propagates_to_legal_composition(self):
         original = layer(alpha=.01, team=half_value(7197), red=0, green=0, blue=0)
         candidate = layer(alpha=.01, team=half_value(7198), red=0, green=0, blue=0)
 
         def base(part):
             return original if part == 'shield_00' else empty_packet(part)
 
-        metrics = self.quality(self.run_case(base=base, packets={
+        report = self.passed(self.run_case(base=base, packets={
             'candidate': [('p0_f0_shield_00', candidate)]}))
+        metrics = report['originalCandidate']
         self.assertEqual(metrics['maximumTeamUlpDistance'], 1)
         self.assertEqual(metrics['rawTeamUlpViolations'], 0)
         self.assertEqual(metrics['constantTeamChanges'], 0)
-        self.assertGreater(metrics['changedMaskBytes'], 0)
-        self.assertEqual(metrics['maximumMaskByteDifference'], 1)
+        self.assertGreater(metrics['validatedTeamPropagations'], 0)
+        self.assertGreater(metrics['normalChangedMaskBytes'], 0)
+        self.assertEqual(metrics['normalMaximumMaskByteDifference'], 1)
+        self.assertEqual(metrics['changedMaskBytes'], 0)
+        self.assertEqual(metrics['maximumMaskByteDifference'], 0)
 
     def test_stable_order_one_rgb_ulp_cannot_change_final_rgb_by_more_than_one(self):
         tiny = half_value(1)
@@ -454,7 +480,7 @@ def main():
         tests=result.testsRun, failures=len(result.failures), errors=len(result.errors),
         synthetic=True, actualPilotVerified=False,
         productionSourcesMutated=False, builtByThisScript=False,
-        expectedReportSchema='cat-native-variation-comparison/1'), indent=2) + '\n',
+        expectedReportSchema='cat-native-variation-comparison/2'), indent=2) + '\n',
         encoding='utf-8')
     return 0 if result.wasSuccessful() else 1
 

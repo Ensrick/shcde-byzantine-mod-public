@@ -98,26 +98,31 @@ internal static class Program
     {
         internal long PacketPairs,IdenticalPackets,RawExtent,RawAlpha,RgbViolations,TeamViolations,ConstantTeam,DepthViolations,RawRgbChanges,RawTeamChanges,RawDepthChanges;
         internal int MaxRgbUlp,MaxTeamUlp,MaxDepthMm,MaxCrossingGap,MaxColour,MaxMask,NormalMaxColour,NormalMaxMask;
-        internal long PairCrossings,IllegalCrossings,AmbiguousCompositions,Compositions,ExactCompositions,ExtentChanges,ColourChanges,ColourAlphaChanges,MaskChanges,ShadowChanges,NormalExtentChanges,NormalColourChanges,NormalMaskChanges,DecodedPeak;
+        internal long PairCrossings,IllegalCrossings,AmbiguousCompositions,Compositions,ExactCompositions,ExtentChanges,ColourChanges,ColourAlphaChanges,MaskChanges,ShadowChanges,NormalExtentChanges,NormalColourChanges,NormalMaskChanges,DecodedPeak,ValidatedTeamPropagations;
         internal readonly List<object> Examples=new();
         internal bool Passed=>RawExtent==0&&RawAlpha==0&&RgbViolations==0&&TeamViolations==0&&ConstantTeam==0&&DepthViolations==0&&IllegalCrossings==0&&ExtentChanges==0&&ColourAlphaChanges==0&&MaskChanges==0&&ShadowChanges==0&&MaxColour<=1;
-        internal object Report()=>new{passed=Passed,packetPairs=PacketPairs,identicalPacketHashes=IdenticalPackets,rawOriginExtentChanges=RawExtent,rawAlphaChanges=RawAlpha,rawRgbChanges=RawRgbChanges,rawTeamChanges=RawTeamChanges,coveredDepthChanges=RawDepthChanges,rawRgbUlpViolations=RgbViolations,rawTeamUlpViolations=TeamViolations,constantTeamChanges=ConstantTeam,coveredDepthViolations=DepthViolations,maximumRgbUlpDistance=MaxRgbUlp,maximumTeamUlpDistance=MaxTeamUlp,maximumDepthDifferenceMm=MaxDepthMm,pairCrossings=PairCrossings,illegalCrossings=IllegalCrossings,maximumCrossingOriginalGapMm=MaxCrossingGap,ambiguousCompositions=AmbiguousCompositions,compositions=Compositions,exactLegalCompositions=ExactCompositions,extentChanges=ExtentChanges,changedColourBytes=ColourChanges,changedColourAlphaBytes=ColourAlphaChanges,changedMaskBytes=MaskChanges,changedShadowBytes=ShadowChanges,maximumColourByteDifference=MaxColour,maximumMaskByteDifference=MaxMask,normalExtentChanges=NormalExtentChanges,normalChangedColourBytes=NormalColourChanges,normalChangedMaskBytes=NormalMaskChanges,normalMaximumColourByteDifference=NormalMaxColour,normalMaximumMaskByteDifference=NormalMaxMask,maximumRetainedDecodedBytesPerFacing=DecodedPeak,examples=Examples};
+        internal object Report()=>new{passed=Passed,packetPairs=PacketPairs,identicalPacketHashes=IdenticalPackets,rawOriginExtentChanges=RawExtent,rawAlphaChanges=RawAlpha,rawRgbChanges=RawRgbChanges,rawTeamChanges=RawTeamChanges,coveredDepthChanges=RawDepthChanges,rawRgbUlpViolations=RgbViolations,rawTeamUlpViolations=TeamViolations,constantTeamChanges=ConstantTeam,coveredDepthViolations=DepthViolations,maximumRgbUlpDistance=MaxRgbUlp,maximumTeamUlpDistance=MaxTeamUlp,maximumDepthDifferenceMm=MaxDepthMm,validatedTeamPropagations=ValidatedTeamPropagations,pairCrossings=PairCrossings,illegalCrossings=IllegalCrossings,maximumCrossingOriginalGapMm=MaxCrossingGap,ambiguousCompositions=AmbiguousCompositions,compositions=Compositions,exactLegalCompositions=ExactCompositions,extentChanges=ExtentChanges,changedColourBytes=ColourChanges,changedColourAlphaBytes=ColourAlphaChanges,changedMaskBytes=MaskChanges,changedShadowBytes=ShadowChanges,maximumColourByteDifference=MaxColour,maximumMaskByteDifference=MaxMask,normalExtentChanges=NormalExtentChanges,normalChangedColourBytes=NormalColourChanges,normalChangedMaskBytes=NormalMaskChanges,normalMaximumColourByteDifference=NormalMaxColour,normalMaximumMaskByteDifference=NormalMaxMask,maximumRetainedDecodedBytesPerFacing=DecodedPeak,examples=Examples};
     }
-    private sealed record Pair(NativeLayer Original,NativeLayer Compared,NativeLayer Legal,int[] ChangedDepth);
+    private sealed record Pair(NativeLayer Original,NativeLayer Compared,NativeLayer Legal,int[] ChangedDepth,int TeamPropagations);
     private sealed record Order(int Crossings,int Illegal,int MaximumGap,object? Example);
     private static NativeLayer Layer(byte[] bytes){using var stream=new MemoryStream(bytes,false);return NativeLayer.Read(stream,bytes.Length);}
     private static int HalfBits(float value)=>value==0?0:BitConverter.HalfToUInt16Bits((Half)value);
     private static int Mm(float value)=>float.IsPositiveInfinity(value)?int.MaxValue:(int)Math.Round(value*1000.0);
     private static Pair Raw(NativeLayer a,NativeLayer b,NativeLayer legal,Metrics m)
     {
-        var changed=new List<int>();
-        if((a.X,a.Y,a.Width,a.Height)!=(b.X,b.Y,b.Width,b.Height)){m.RawExtent++;return new(a,b,legal,changed.ToArray());}
+        var changed=new List<int>();int propagated=0;
+        if((a.X,a.Y,a.Width,a.Height)!=(b.X,b.Y,b.Width,b.Height)){m.RawExtent++;return new(a,b,legal,changed.ToArray(),0);}
         for(int i=0;i<a.Values.Length;i+=6)
         {
             if(a.Values[i+3]!=b.Values[i+3])m.RawAlpha++;
             for(int k=0;k<3;k++){int d=Math.Abs(HalfBits(a.Values[i+k])-HalfBits(b.Values[i+k]));if(d>0)m.RawRgbChanges++;m.MaxRgbUlp=Math.Max(m.MaxRgbUlp,d);if(d>1)m.RgbViolations++;}
             float at=a.Values[i+4],bt=b.Values[i+4];int t=Math.Abs(HalfBits(at)-HalfBits(bt));if(t>0)m.RawTeamChanges++;m.MaxTeamUlp=Math.Max(m.MaxTeamUlp,t);if(t>1)m.TeamViolations++;
-            if(at!=bt&&(at==0||at==1||bt==0||bt==1))m.ConstantTeam++;
+            bool endpointChanged=at!=bt&&(at==0||at==1||bt==0||bt==1);
+            if(endpointChanged)m.ConstantTeam++;
+            // Model2 permits the observed adjacent-half team quantizer input,
+            // never a final mask-byte exception. Original RGB/alpha stay intact.
+            if(t>0&&t<=1&&!endpointChanged&&a.Values[i+3]==b.Values[i+3])
+            {legal.Values[i+4]=bt;propagated++;m.ValidatedTeamPropagations++;}
             if(a.Values[i+3]>0&&b.Values[i+3]>0)
             {
                 int d=Math.Abs(Mm(a.Values[i+5])-Mm(b.Values[i+5]));m.MaxDepthMm=Math.Max(m.MaxDepthMm,d);if(d>1)m.DepthViolations++;
@@ -126,7 +131,7 @@ internal static class Program
                 if(d<=1)legal.Values[i+5]=b.Values[i+5];
             }
         }
-        return new(a,b,legal,changed.ToArray());
+        return new(a,b,legal,changed.ToArray(),propagated);
     }
     private static Order Crossing(Pair a,Pair b)
     {
@@ -155,6 +160,16 @@ internal static class Program
         if(normal){m.NormalColourChanges+=colour;m.NormalMaskChanges+=mask;m.NormalMaxColour=Math.Max(m.NormalMaxColour,maxColour);m.NormalMaxMask=Math.Max(m.NormalMaxMask,maxMask);return;}
         m.ColourChanges+=colour;m.MaskChanges+=mask;m.MaxColour=Math.Max(m.MaxColour,maxColour);m.MaxMask=Math.Max(m.MaxMask,maxMask);if(colour==0&&mask==0)m.ExactCompositions++;
         if((mask>0||maxColour>1)&&m.Examples.Count<12)m.Examples.Add(new{context,changedColourBytes=colour,changedMaskBytes=mask,maximumColourByteDifference=maxColour,maximumMaskByteDifference=maxMask});
+    }
+    private static int FrameGuardControls()
+    {
+        Sources();
+        var legal=new ComposedFrame(1,1,2,3,new byte[]{10,20,30,255},new byte[]{128,170,0,255});
+        var identical=new ComposedFrame(1,1,2,3,(byte[])legal.Colour.Clone(),(byte[])legal.Mask.Clone());
+        var tampered=new ComposedFrame(1,1,2,3,(byte[])legal.Colour.Clone(),(byte[])legal.Mask.Clone());tampered.Mask[0]++;
+        var same=new Metrics();var altered=new Metrics();Frames(legal,identical,same,false,"synthetic identity");Frames(legal,tampered,altered,false,"synthetic final-mask tamper");
+        Need(same.Passed&&!altered.Passed&&altered.MaskChanges==1&&altered.MaxMask==1,"Actual final-frame mask guard control failed");
+        Console.WriteLine(JsonSerializer.Serialize(new{schema="cat-native-frame-guard-controls/1",passed=true,nativeQualification=false,identicalAccepted=same.Passed,tamperedMaskRejected=!altered.Passed,changedMaskBytes=altered.MaskChanges,maximumMaskByteDifference=altered.MaxMask}));return 0;
     }
     private static void CompareFace(Manifest original,Manifest repeat,Manifest candidate,Scenario s,int phase,int face,Metrics control,Metrics test)
     {
@@ -195,9 +210,9 @@ internal static class Program
                 }
                 if(crossings>0)m.AmbiguousCompositions++;
                 var compared=NativeComposer.Compose(keys.Select(k=>pairs[arm][k].Compared).ToArray(),shadow[arm+1],s.Width,s.Height,s.GroundY);
-                // If all covered pair orders are unchanged, native depth values
-                // cannot influence the compositor result. Reuse that exact frame.
-                var legal=crossings==0?originalFrame:NativeComposer.Compose(keys.Select(k=>pairs[arm][k].Legal).ToArray(),shadow[0],s.Width,s.Height,s.GroundY);
+                // Reuse only when neither covered ordering nor any selected
+                // component's validated team input can affect the exact frame.
+                var legal=crossings==0&&keys.All(k=>pairs[arm][k].TeamPropagations==0)?originalFrame:NativeComposer.Compose(keys.Select(k=>pairs[arm][k].Legal).ToArray(),shadow[0],s.Width,s.Height,s.GroundY);
                 object context=new{action=s.Action,phase,face,style,finish,coat,shield,palette};m.Compositions++;Frames(originalFrame,compared,m,true,context);Frames(legal,compared,m,false,context);
             }
         }
@@ -215,16 +230,17 @@ internal static class Program
         var paths=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var value in manifests)foreach(var packet in value.Packets.Values)Need(paths.Add(value.Resolve(packet)),"Comparison arms cannot reuse packet paths");
         var control=new Metrics();var test=new Metrics();var watch=Stopwatch.StartNew();foreach(var s in original.Scenarios)foreach(int phase in s.Phases)foreach(int face in Enumerable.Range(0,8))CompareFace(original,repeat,candidate,s,phase,face,control,test);
         long count=(long)original.Scenarios.Sum(s=>s.Phases.Length)*8*1656;Need(control.PacketPairs==original.Packets.Count&&test.PacketPairs==original.Packets.Count&&control.Compositions==count&&test.Compositions==count,"Incomplete comparison coverage");
-        using var process=Process.GetCurrentProcess();process.Refresh();return new{schema="cat-native-variation-comparison/1",passed=control.Passed&&test.Passed,synthetic=original.Synthetic,actualProductionDecoderCompositorAndShadow=true,productionSourceCommit=ProductionSource,productionSourceHashes=sources,
+        using var process=Process.GetCurrentProcess();process.Refresh();return new{schema="cat-native-variation-comparison/2",passed=control.Passed&&test.Passed,synthetic=original.Synthetic,actualProductionDecoderCompositorAndShadow=true,productionSourceCommit=ProductionSource,productionSourceHashes=sources,
             manifests=new{original=new{path=original.File,sha256=original.Hash},repeat=new{path=repeat.File,sha256=repeat.Hash},candidate=new{path=candidate.File,sha256=candidate.Hash}},scenarios=original.Scenarios.Select(s=>new{action=s.Action,phases=s.Phases,width=s.Width,height=s.Height,groundY=s.GroundY}),originalRepeat=control.Report(),originalCandidate=test.Report(),
             processPeakWorkingSetBytes=process.PeakWorkingSet64,processPeakPrivateCommitBytes=process.PeakPagedMemorySize64,elapsedSeconds=watch.Elapsed.TotalSeconds,
-            model="Exact raw origins/extents/alpha and decoded shadows; native RGB/team at most one adjacent positive binary16 step, team0/1 endpoints exact; covered depth at most one integer millimetre. Every changed covered pair order requires ORIGINAL gap at most1mm. Production compositor of original fields with only validated compared depths must match target mask/alpha/extents exactly and RGB within1byte. Original repeat must pass before candidate may qualify.",
+            model="Model2: exact raw origins/extents/alpha and decoded shadows; native RGB/team at most one adjacent positive binary16 step, team0/1 endpoints exact; covered depth at most one integer millimetre. Every changed covered pair order requires ORIGINAL gap at most1mm. Legal original fields retain original RGB/alpha and receive only validated compared depths and changed nonendpoint adjacent-half team inputs. Production composition must match target mask/alpha/extents exactly and RGB within1byte. Original repeat must pass before candidate may qualify.",
             limits="Finite supplied control/candidate evidence; no source/render/game/author acceptance. Parent must bind source guards, texture reload proof, process closure and resources separately. Decoded512MiB cap excludes encoded/decompression/compositor/CLR allocations. No output image corpus."};
     }
     internal static int Main(string[] args)
     {
         try
         {
+            if(args.Length==1&&args[0]=="--self-test-frame-guard")return FrameGuardControls();
             Need(args.Length==8&&args[0]=="--original"&&args[2]=="--repeat"&&args[4]=="--candidate"&&args[6]=="--out","Usage: --original MANIFEST --repeat MANIFEST --candidate MANIFEST --out NEW_REPORT");string output=Path.GetFullPath(args[7]);Need(!File.Exists(output)&&Directory.Exists(Path.GetDirectoryName(output)),"New report path with existing parent required");
             object report=Run(args[1],args[3],args[5]);string text=JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true});using(var file=new FileStream(output,FileMode.CreateNew,FileAccess.Write))using(var writer=new StreamWriter(file))writer.Write(text+Environment.NewLine);
             bool passed=JsonSerializer.SerializeToElement(report).GetProperty("passed").GetBoolean();Console.WriteLine($"{(passed?"PASS":"FAIL")} finite native variation comparison; report {output}");return passed?0:1;

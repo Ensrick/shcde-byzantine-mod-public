@@ -1,7 +1,7 @@
 # Finite native variation qualification
 
 The old strict comparator and its failed report remain unchanged. This separate,
-versioned CLI compares an unchanged original render, its actual repeat, and a
+model2 CLI compares an unchanged original render, its actual repeat, and a
 candidate. It links and embeds the same three production decoder/compositor/shadow
 sources at `b3b3269eddacc85091784d0eda7616125e156d7b`; embedded normalized hashes
 refuse changed build inputs.
@@ -27,19 +27,30 @@ an inaccurate float comparison against .001.
 The check inspects every changed covered-layer pair ordering in each actual
 three-layer appearance. A crossing requires an ORIGINAL depth gap of at most
 one millimetre. A separate original layer copy retains original RGB, alpha,
-team and extents and receives only validated compared depth values. The actual
+and extents and receives only validated compared depth values and changed
+nonendpoint adjacent-half team inputs. Original RGB and alpha remain unchanged. The actual
 production compositor uses those layers and the original real shadow to
-produce a legal reference. Compared output must match that reference's full
+produce a legal reference. Schema `cat-native-variation-comparison/2` reports
+`validatedTeamPropagations` per comparison and preserves all normal original
+mask differences beside the legal-reference comparison. Compared output must match that reference's full
 mask, alpha and extents exactly, with final RGB differences at most one byte.
 No pixel is ignored and no global large mask or RGB allowance is introduced.
-When no covered pair ordering changes, the legal result equals the original
-composition and that exact composition is reused.
+When neither covered pair ordering nor selected component team inputs change,
+the legal result equals the original composition and that exact composition is reused.
 
-A one-ULP team change that alters final mask rounding still fails. This is an
-intentional limit of this model, even when the original repeat fails it. Such
-an outcome requires separate evidence and review; limits must not be enlarged
-merely to obtain a pass. Normal original-versus-target differences remain in
-the report beside legal-reference results.
+Model1 and its failed native original-repeat report remain preserved at commit
+`8ffa844419b38fa8119cea75a4b278ea5a913aa4`; the reviewed model1 executable bundle
+also remains preserved locally. Its unchanged-renderer control demonstrated a
+one-adjacent-half nonendpoint team input changing the final byte across a
+rounding boundary. Model2 broadens the legal original-field reference only by
+that validated input propagation. It does not permit a final mask byte error.
+Two-step team changes, endpoint changes and every other original numeric bound
+still refuse. Original-repeat and candidate must each satisfy the same model.
+
+`--self-test-frame-guard` runs the actual final-frame gate on synthetic identical
+frames and on a frame with exactly one mask RED byte changed at the final-frame comparison
+boundary. It requires that the tampered frame fail, and emits explicitly
+non-qualification JSON. This gate control is not native render evidence.
 
 Only one facing's three input sets and two legal sets remain retained, bounded
 by a 512 MiB decoded-data budget. Encoded/decompression/CLR/compositor transients
