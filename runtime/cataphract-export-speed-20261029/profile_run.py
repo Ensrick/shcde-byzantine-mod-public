@@ -155,7 +155,8 @@ def main():
     parser.add_argument('--phases', choices=['96,97'], default='96,97')
     parser.add_argument('--affinity', type=int, choices=[49152, 20480], default=49152)
     parser.add_argument('--exr-codec', choices=['ZIP', 'NONE'], default='ZIP')
-    parser.add_argument('--capture-policy', choices=['original', 'bulk'], default='original')
+    parser.add_argument('--capture-policy', choices=['original', 'bulk', 'efficient'], default='original')
+    parser.add_argument('--shadow-policy', choices=['original', 'grouped-union'], default='original')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--evidence', required=True, type=Path)
     parser.add_argument('--admission-timeout', type=int, default=180)
@@ -214,7 +215,8 @@ def main():
         command = [str(BLENDER), '--background', '--factory-startup', '-t', '2', '--python-exit-code', '1',
                    '--python', str(HERE/'profile_phase.py'), '--', '--action', args.action, '--phases', args.phases,
                    '--out', str(output), '--evidence', str(evidence), '--source-ref', args.source_ref,
-                   '--exr-codec', args.exr_codec, '--capture-policy', args.capture_policy]
+                   '--exr-codec', args.exr_codec, '--capture-policy', args.capture_policy,
+                   '--shadow-policy', args.shadow_policy]
         record.update(argv=command, state='LAUNCHING')
         save(supervision/'SUPERVISION.json', record)
         with (supervision/'stdout.log').open('xb') as stdout, (supervision/'stderr.log').open('xb') as stderr:
