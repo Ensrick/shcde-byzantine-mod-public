@@ -1,3 +1,5 @@
+Current production selection and measured verdict are in [RESULTS.md](RESULTS.md). The cache-only adapter is selected; the one-group prototype below is preserved experimental work.
+
 # Bounded Cataphract export candidate
 
 This separate candidate retains the frozen `826179ba507e59334417179da7214797dd2d8a75`
