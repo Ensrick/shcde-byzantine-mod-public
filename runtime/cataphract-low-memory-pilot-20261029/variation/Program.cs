@@ -220,7 +220,10 @@ internal static class Program
     private static void ActualDomain(Manifest value)
     {
         if(value.Synthetic)return;
-        string[] expected={"lance_walk/74,75/384/384/240","mace_walk/127/384/384/240"};Need(value.Scenarios.Select(s=>s.Identity).SequenceEqual(expected)&&value.Packets.Count==1920,"Actual qualification requires exact two-action/three-phase1920packet domain");
+        string[] original={"lance_walk/74,75/384/384/240","mace_walk/127/384/384/240"},speed={"lance_walk/96,97/384/384/240"};
+        bool originalDomain=value.Scenarios.Select(s=>s.Identity).SequenceEqual(original)&&value.Packets.Count==1920;
+        bool speedDomain=value.Scenarios.Select(s=>s.Identity).SequenceEqual(speed)&&value.Packets.Count==1280;
+        Need(originalDomain||speedDomain,"Actual qualification requires exact original1920packet or speed96/971280packet domain");
     }
     private static object Run(string originalPath,string repeatPath,string candidatePath)
     {
