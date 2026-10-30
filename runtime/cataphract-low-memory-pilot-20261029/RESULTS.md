@@ -1,5 +1,12 @@
 # Low-memory export pilot — 2026-10-29
 
+**Superseding status, 2026-10-30:** the e921 controller described below stopped
+at lance phase 97/128 after five memory-reserve interruptions. Its evidence and
+all completed work are preserved. The measured speed investigation and exact
+replacement qualification/launch status are recorded in
+[the speed results](../cataphract-export-speed-20261029/RESULTS.md).
+The historical launch statements below are not a current process-status claim.
+
 Status: **strict final-output qualification passed; guarded full export launched**.
 The live run started at `2026-10-30T00:55:20Z` from the preserved 76-phase
 lance checkpoint. Completed mace walk (128 phases) is reused. Forward progress was observed through **80/128 lance phases**. Independent
