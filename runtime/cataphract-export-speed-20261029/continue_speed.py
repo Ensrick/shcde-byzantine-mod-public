@@ -228,6 +228,69 @@ def _archive_gate(value, manifests, root):
               isinstance(proof['verifiedUtc'],str) and bool(proof['verifiedUtc']), 'Native archive verification differs')
 
 
+def measured_action_admission(candidate_supervision_pin, candidate_manifest_pin, *, root=ROOT):
+    """Derive one action's physical admission from its closed native raw trace.
+
+    This is an optional calibration, not a different stop reserve. Historical
+    profile jobs still use10/13/13 admission and4/4/4 floors; the full receipt
+    validator verifies those jobs before accepting this additional derivation.
+    """
+    job=_retained(candidate_supervision_pin,root)
+    manifest=_retained(candidate_manifest_pin,root)
+    _need(job['schema']=='cat-native-speed-supervision/1' and job['state']=='CLOSED' and
+          type(job['exit_code']) is int and job['exit_code']==0 and job['reason'] is None and job['error'] is None and
+          job['executedUnchanged'] is True and job['closedProfileManifest'] is True,
+          'Measured admission requires a complete successful native candidate')
+    _need(job['action']=='lance_walk' and job['phases']==[96,97] and
+          manifest['schema']=='cat-low-memory-packets/1' and manifest['scenarios']==SCENARIOS and
+          Path(job['evidence']).resolve()==Path(candidate_manifest_pin['path']).parent and
+          Path(job['output']).resolve()==Path(manifest['directory']).resolve(),
+          'Measured admission action/domain/evidence differs')
+    _need(type(job['samples']) is int and 0<job['samples']<=20000 and
+          type(job['maximum_peak_ws']) is int and job['maximum_peak_ws']>0,
+          'Measured native sample count/peak missing')
+    path=Path(candidate_supervision_pin['path']).resolve().parent/'samples.jsonl'
+    samples=control.pin(path);_retained_pin(samples,root)
+    _need(0<samples['bytes']<=64*1024*1024,'Measured admission trace must remain bounded')
+    count,peak=0,0
+    with path.open('r',encoding='utf-8-sig') as stream:
+        for line in stream:
+            _need(len(line)<=128*1024,'Measured native sample line exceeds bound')
+            sample=json.loads(line);value=sample['child']['peak_ws']
+            _need(type(value) is int and value>0,'Measured resident peak must be positive integer bytes')
+            count+=1;peak=max(peak,value)
+            _need(count<=20000,'Measured native sample count exceeds bound')
+    _need(count==job['samples'] and peak==job['maximum_peak_ws'],'Raw resident peak/count differs from native summary')
+    _need(control.pin(path)==samples,'Measured native samples changed during derivation')
+    quantum=GIB//2
+    required=((peak+4*GIB+GIB+quantum-1)//quantum)*quantum
+    return dict(action='lance_walk',peakResidentBytes=peak,physicalReserveGiB=4,extraMarginGiB=1,
+                roundingGiB=.5,admissionPhysicalGiB=required/GIB,samples=samples)
+
+
+def _measured_admission_gate(value,root):
+    selected=value['memory'].get('measuredActionAdmission')
+    if selected is None: return
+    _need(isinstance(selected,dict) and type(selected['peakResidentBytes']) is int and
+          all(_finite(selected[key],positive=True) for key in
+              ('physicalReserveGiB','extraMarginGiB','roundingGiB','admissionPhysicalGiB')),
+          'Measured admission requires typed finite derivation values')
+    expected=measured_action_admission(value['memory']['evidence'][-1],value['manifests'][-1],root=root)
+    _need(selected==expected,'Measured action admission does not match pinned native derivation')
+
+
+def physical_admission_gib(quality,action):
+    """Use a previously validated calibration only for its measured action."""
+    selected=quality.get('memory',{}).get('measuredActionAdmission')
+    return selected['admissionPhysicalGiB'] if selected and action==selected['action']=='lance_walk' else 10
+
+
+def action_admission_ready(sample,conflicts,action,quality):
+    return (sample['scopeProcessCount']>=100 and not conflicts and
+            sample['availablePhysical']>=physical_admission_gib(quality,action)*GIB and
+            sample['processAvailableCommit']>=13*GIB and sample['systemAvailableCommit']>=13*GIB)
+
+
 def _legal_arm(arm):
     """A separate reference predicate; the model's raw-RGB verdict stays intact.
 
@@ -349,6 +412,7 @@ def validate_speed_receipt(value, base_qualification, source_ref, *, root=ROOT):
           'Candidate capture was not executed by native proof')
     (_legal_gate if legal else _strict_gate)(value,root)
     _timing_gate(value,manifests); _supervision_gate(value,manifests,root); _archive_gate(value,manifests,root)
+    _measured_admission_gate(value,root)
     qualifier=value['qualificationSources']
     _need(len(qualifier)==1 and Path(qualifier[0]['path']).resolve()==root/'runtime/cataphract-export-speed-20261029/qualify_speed.py',
           'Committed speed qualifier required')
@@ -410,21 +474,22 @@ class SpeedController:
                                       creationflags=subprocess.CREATE_NO_WINDOW)
             _need(result.returncode==0,'55GiB output and working storage reserve unavailable')
 
-    def _admit(self):
+    def _admit(self,item):
         began,stable=time.monotonic(),0
         while True:
             self._protected()
             sample=self.probe.snapshot();busy=legacy.conflicts(self.api.processes())
             _need(sample['scopeProcessCount']>=100,'Unrestricted host scope required; no action launched')
-            stable=stable+1 if profile_run.admission_ready(sample,busy) else 0
-            control.save(self.run_root/'ADMISSION.json',dict(memory=sample,conflicts=busy,stableSamples=stable))
+            stable=stable+1 if action_admission_ready(sample,busy,item['action'],self.quality) else 0
+            control.save(self.run_root/'ADMISSION.json',dict(memory=sample,conflicts=busy,stableSamples=stable,
+                action=item['action'],admissionPhysicalGiB=physical_admission_gib(self.quality,item['action'])))
             if stable==3: return sample
             _need(not self._owned_stop() and time.monotonic()-began<self.args.admission_timeout,
                   'Owned STOP/72h/admission deadline reached')
             time.sleep(2)
 
     def _attempt(self,folder,item,items):
-        self._admit()
+        self._admit(item)
         qualified_speed(self.args.speed_qualification,self.args.speed_qualification_sha256,self.base_pin,self.args.source_ref)
         _need(speed_source_pins(self.args.source_ref,self.quality['policy'])==self.sources,'Speed source changed before action')
         command=[str(profile_run.BLENDER),'--background','--factory-startup','-t','2','--python-exit-code','1',

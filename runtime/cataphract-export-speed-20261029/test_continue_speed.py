@@ -1422,6 +1422,243 @@ class ControllerEntrypointTests(unittest.TestCase):
                 self.assertEqual(methods & attributes, set(), 'Instance data shadows methods: ' + class_name)
 
 
+class MeasuredAdmissionTests(unittest.TestCase):
+    """Pure raw-trace calibration and admission predicates, never native launch."""
+    setUp = ReceiptTests.setUp
+    job_argv = staticmethod(ReceiptTests.job_argv)
+    authorities = ReceiptTests.authorities
+    PEAK = 4797587456
+
+    def fixture(self):
+        f = LegalReceiptTests.fixture(self)
+        f.jobs[-1].update(action='lance_walk', phases=[96, 97], samples=3, maximum_peak_ws=self.PEAK)
+        summary = f.value['memory']['evidence'][-1]
+        summary.update(save(summary['path'], f.jobs[-1]))
+        f.samples_path = Path(summary['path']).parent / 'samples.jsonl'
+        f.samples = [dict(seconds=index / 10, child=dict(peak_ws=peak))
+                     for index, peak in enumerate([subject.GIB, self.PEAK, self.PEAK])]
+        self.write_samples(f.samples_path, f.samples)
+        f.calibration = subject.measured_action_admission(summary, f.value['manifests'][-1], root=self.root)
+        f.value['memory']['measuredActionAdmission'] = copy.deepcopy(f.calibration)
+        return f
+
+    @staticmethod
+    def write_samples(path, rows):
+        Path(path).write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
+
+    def reset(self, f, *, job=None, rows=None):
+        value = copy.deepcopy(f.value)
+        summary = value['memory']['evidence'][-1]
+        summary.update(save(summary['path'], f.jobs[-1] if job is None else job))
+        self.write_samples(f.samples_path, f.samples if rows is None else rows)
+        return value
+
+    def test_measured_peak_derives_exact_conservative_canonical_admission_and_validates_full_receipt(self):
+        f = self.fixture()
+        quantum = subject.GIB // 2
+        expected_bytes = ((self.PEAK + 5 * subject.GIB + quantum - 1) // quantum) * quantum
+        self.assertEqual(expected_bytes, 19 * subject.GIB // 2)
+        self.assertEqual(f.calibration, dict(action='lance_walk', peakResidentBytes=self.PEAK,
+            physicalReserveGiB=4, extraMarginGiB=1, roundingGiB=.5, admissionPhysicalGiB=9.5,
+            samples=subject.control.pin(f.samples_path)))
+        with self.authorities(f):
+            self.assertIs(subject.validate_speed_receipt(f.value, f.base, SPEED_REF, root=self.root), f.value)
+
+    def test_half_gib_rounding_uses_integer_bytes_at_exact_boundary_and_one_byte_above(self):
+        f = self.fixture()
+        for peak, expected in [(9 * subject.GIB // 2, 9.5), (9 * subject.GIB // 2 + 1, 10.)]:
+            with self.subTest(peak=peak):
+                job = {**f.jobs[-1], 'maximum_peak_ws': peak}
+                rows = [dict(child=dict(peak_ws=peak)) for _ in range(3)]
+                value = self.reset(f, job=job, rows=rows)
+                calibration = subject.measured_action_admission(value['memory']['evidence'][-1],
+                    value['manifests'][-1], root=self.root)
+                self.assertEqual(calibration['admissionPhysicalGiB'], expected)
+
+    def test_closed_action_domain_summary_peak_count_and_retained_source_pins_are_required(self):
+        f = self.fixture()
+        cases = [('schema', 'wrong'), ('state', 'STOPPED_OR_FAILED'), ('exit_code', 1), ('exit_code', False),
+                 ('reason', 'memory-reserve'), ('error', 'injected'), ('executedUnchanged', False),
+                 ('closedProfileManifest', False), ('action', 'mace_walk'), ('phases', [96]),
+                 ('evidence', str(self.retained / 'wrong-evidence')),
+                 ('output', str(self.retained / 'wrong-output')),
+                 ('samples', 2), ('samples', 3.0), ('samples', True), ('samples', 0), ('samples', 20001),
+                 ('maximum_peak_ws', self.PEAK - 1), ('maximum_peak_ws', float(self.PEAK)),
+                 ('maximum_peak_ws', True), ('maximum_peak_ws', 0)]
+        for field, bad in cases:
+            with self.subTest(field=field, bad=bad):
+                value = self.reset(f, job={**f.jobs[-1], field: bad})
+                with self.assertRaises(ValueError):
+                    subject.measured_action_admission(value['memory']['evidence'][-1], value['manifests'][-1], root=self.root)
+        value = self.reset(f)
+        row = {**value['memory']['evidence'][-1], 'sha256': '0' * 64}
+        with self.assertRaisesRegex(ValueError, 'pin changed'):
+            subject.measured_action_admission(row, value['manifests'][-1], root=self.root)
+        outside = save(self.root / 'outside-retained-manifest.json', f.manifests[-1])
+        with self.assertRaisesRegex(ValueError, 'outside disposable'):
+            subject.measured_action_admission(value['memory']['evidence'][-1], outside, root=self.root)
+        wrong = copy.deepcopy(f.manifests[-1])
+        wrong['scenarios'] = []
+        manifest = save(value['manifests'][-1]['path'], wrong)
+        with self.assertRaisesRegex(ValueError, 'action/domain/evidence differs'):
+            subject.measured_action_admission(value['memory']['evidence'][-1], manifest, root=self.root)
+
+    def test_raw_trace_is_positive_integer_bounded_count_and_peak_evidence_and_cannot_be_replaced(self):
+        f = self.fixture()
+        cases = [[], f.samples[:2]]
+        cases += [[dict(child=dict(peak_ws=value)) for _ in range(3)]
+                  for value in [True, float(self.PEAK), 0, -1, self.PEAK + 1]]
+        cases.append([{}])
+        for index, rows in enumerate(cases):
+            with self.subTest(index=index):
+                value = self.reset(f, rows=rows)
+                with self.assertRaises((ValueError, KeyError)):
+                    subject.measured_action_admission(value['memory']['evidence'][-1], value['manifests'][-1], root=self.root)
+        value = self.reset(f)
+        f.samples_path.write_text('{' + ' ' * (128 * 1024) + '\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'line exceeds bound'):
+            subject.measured_action_admission(value['memory']['evidence'][-1], value['manifests'][-1], root=self.root)
+        # A different valid trace with the same maximum still has a different
+        # retained sample pin and cannot reuse the old calibration dictionary.
+        value = self.reset(f, rows=list(reversed(f.samples)))
+        with self.assertRaisesRegex(ValueError, 'pinned native derivation'):
+            subject._measured_admission_gate(value, self.root)
+
+    def test_canonical_action_reserve_margin_rounding_admission_types_and_sample_pin_are_recomputed(self):
+        f = self.fixture()
+        cases = [('action', 'mace_walk'), ('peakResidentBytes', self.PEAK - 1),
+                 ('peakResidentBytes', float(self.PEAK)), ('physicalReserveGiB', 3),
+                 ('extraMarginGiB', .5), ('extraMarginGiB', True), ('roundingGiB', .25),
+                 ('admissionPhysicalGiB', 9.), ('admissionPhysicalGiB', float('nan')),
+                 ('samples', {**f.calibration['samples'], 'path': str(self.retained / 'unrelated.jsonl')}),
+                 ('samples', {**f.calibration['samples'], 'sha256': '0' * 64})]
+        for field, bad in cases:
+            with self.subTest(field=field, bad=bad):
+                value = self.reset(f)
+                value['memory']['measuredActionAdmission'][field] = bad
+                with self.assertRaises(ValueError):
+                    subject._measured_admission_gate(value, self.root)
+
+    def test_runtime_calibration_is_only_for_lance_and_legacy_unknown_actions_keep_ten_gib(self):
+        f = self.fixture()
+        quality = f.value
+        sample = dict(scopeProcessCount=510, availablePhysical=int(9.6 * subject.GIB),
+                      processAvailableCommit=14 * subject.GIB, systemAvailableCommit=14 * subject.GIB)
+        self.assertEqual(subject.physical_admission_gib(quality, 'lance_walk'), 9.5)
+        self.assertTrue(subject.action_admission_ready(sample, [], 'lance_walk', quality))
+        self.assertFalse(subject.action_admission_ready({**sample, 'availablePhysical': int(9.4 * subject.GIB)}, [], 'lance_walk', quality))
+        threshold = 19 * subject.GIB // 2
+        self.assertTrue(subject.action_admission_ready({**sample, 'availablePhysical': threshold}, [], 'lance_walk', quality))
+        self.assertFalse(subject.action_admission_ready({**sample, 'availablePhysical': threshold - 1}, [], 'lance_walk', quality))
+        for action in ['mace_walk', 'unknown', 'lance_canter']:
+            with self.subTest(action=action):
+                self.assertEqual(subject.physical_admission_gib(quality, action), 10)
+                self.assertFalse(subject.action_admission_ready(sample, [], action, quality))
+        legacy = copy.deepcopy(quality)
+        del legacy['memory']['measuredActionAdmission']
+        self.assertEqual(subject.physical_admission_gib(legacy, 'lance_walk'), 10)
+        self.assertFalse(subject.action_admission_ready(sample, [], 'lance_walk', legacy))
+        self.assertEqual(subject.physical_admission_gib({}, 'lance_walk'), 10)
+
+    def test_commit_admission_scope_conflicts_and_all_three_hard_stop_reserves_remain_unchanged(self):
+        f = self.fixture()
+        sample = dict(scopeProcessCount=510, availablePhysical=int(9.6 * subject.GIB),
+                      processAvailableCommit=13 * subject.GIB, systemAvailableCommit=13 * subject.GIB)
+        self.assertTrue(subject.action_admission_ready(sample, [], 'lance_walk', f.value))
+        for key in ['processAvailableCommit', 'systemAvailableCommit']:
+            for low in [int(12.9 * subject.GIB), 13 * subject.GIB - 1]:
+                with self.subTest(field=key, low=low):
+                    self.assertFalse(subject.action_admission_ready({**sample, key: low}, [], 'lance_walk', f.value))
+        self.assertFalse(subject.action_admission_ready(sample, ['foreign-renderer'], 'lance_walk', f.value))
+        self.assertFalse(subject.action_admission_ready({**sample, 'scopeProcessCount': 99}, [], 'lance_walk', f.value))
+        floors = {key: 4 * subject.GIB for key in ['availablePhysical', 'processAvailableCommit', 'systemAvailableCommit']}
+        self.assertEqual(subject.profile_run.reserve_reasons(floors), [])
+        for key in floors:
+            with self.subTest(hard_stop=key):
+                self.assertEqual(subject.profile_run.reserve_reasons({**floors, key: 4 * subject.GIB - 1}), [key])
+
+    def test_optional_calibration_does_not_rewrite_historical_native_job_admission_or_stop_floors(self):
+        f = self.fixture()
+        for field, key, amount in [('admissionBytes', 'physical', 19 * subject.GIB // 2),
+                                   ('admissionBytes', 'processCommit', 12 * subject.GIB),
+                                   ('floorsBytes', 'physical', 3 * subject.GIB)]:
+            with self.subTest(field=field, key=key):
+                job = copy.deepcopy(f.jobs[-1])
+                job[field][key] = amount
+                value = self.reset(f, job=job)
+                with self.authorities(f), self.assertRaisesRegex(ValueError, 'Native resource policy differs'):
+                    subject.validate_speed_receipt(value, f.base, SPEED_REF, root=self.root)
+
+    def controller_entry_fixture(self, calibration, action, timeout):
+        entry = ControllerEntrypointTests('test_actual_public_main_constructs_controller_and_reaches_explicit_admission_boundary')
+        entry.setUp()
+        self.addCleanup(entry.doCleanups)
+        entry.quality['memory'] = dict(measuredActionAdmission=copy.deepcopy(calibration))
+        entry.args.admission_timeout = timeout
+        catalog = subject.control.read(entry.frozen / 'inputs.json')
+        catalog['actions'][0]['action'] = action
+        save(entry.frozen / 'inputs.json', catalog)
+
+        def snapshot():
+            sample = dict(scopeProcessCount=510, availablePhysical=int(9.6 * subject.GIB),
+                          processAvailableCommit=14 * subject.GIB, systemAvailableCommit=14 * subject.GIB)
+            entry.samples.append(sample)
+            return sample
+
+        entry.probe.snapshot = snapshot
+        argv = ['continue_speed.py']
+        for name in ['bank', 'run_root', 'source_ref', 'qualification', 'qualification_sha256',
+                     'speed_qualification', 'speed_qualification_sha256', 'admission_timeout']:
+            argv += ['--' + name.replace('_', '-'), str(getattr(entry.args, name))]
+        return entry, argv
+
+    def test_actual_public_controller_lance_calibration_reaches_only_mock_popen_after_three_stable_samples(self):
+        f = self.fixture()
+        entry, argv = self.controller_entry_fixture(f.calibration, 'lance_walk', 10)
+        closed = []
+        owned_job = types.SimpleNamespace(close=lambda: closed.append(True))
+        # No child exists: the explicit sentinel is raised before Popen can
+        # return, then handled by the actual supervisor failure/cleanup path.
+        with entry.boundaries(), patch.object(sys, 'argv', argv), \
+             patch.object(subject.time, 'sleep', return_value=None), \
+             patch.object(subject.profile_run, 'OwnedJob', return_value=owned_job), \
+             patch.object(subject.subprocess, 'Popen', side_effect=RuntimeError('Synthetic Popen boundary reached')) as child:
+            subject.main()
+            child.assert_called_once()
+        admission = subject.control.read(entry.run_root / 'ADMISSION.json')
+        self.assertEqual(admission['action'], 'lance_walk')
+        self.assertEqual(admission['admissionPhysicalGiB'], 9.5)
+        self.assertEqual(admission['stableSamples'], 3)
+        self.assertEqual(len(entry.samples), 4)
+        supervision = subject.control.read(entry.run_root / 'attempt_0001/SUPERVISION.json')
+        self.assertEqual(supervision['reason'], 'supervisor-error')
+        self.assertIn('Synthetic Popen boundary reached', supervision['error'])
+        self.assertIsNone(supervision['exit_code'])
+        self.assertEqual(subject.control.read(entry.run_root / 'STATE.json')['state'], 'UNKNOWN_OR_ZERO_PROGRESS_STOPPED')
+        self.assertEqual(closed, [True])
+        self.assertFalse((entry.bank / 'LOW_MEMORY_WRITER_LOCK.json').exists())
+        for name, before in entry.protected.items():
+            self.assertEqual(subject.control.pin(entry.bank / name), before)
+
+    def test_actual_public_controller_unknown_action_at_nine_point_six_gib_stays_below_legacy_admission(self):
+        f = self.fixture()
+        entry, argv = self.controller_entry_fixture(f.calibration, 'mace_walk', 0)
+        with entry.boundaries(), patch.object(sys, 'argv', argv), \
+             patch.object(subject.time, 'sleep', return_value=None), \
+             patch.object(subject.subprocess, 'Popen', side_effect=AssertionError('No unknown-action child')) as child, \
+             self.assertRaisesRegex(ValueError, 'Owned STOP/72h/admission deadline reached'):
+            subject.main()
+        child.assert_not_called()
+        admission = subject.control.read(entry.run_root / 'ADMISSION.json')
+        self.assertEqual(admission['action'], 'mace_walk')
+        self.assertEqual(admission['admissionPhysicalGiB'], 10)
+        self.assertEqual(admission['stableSamples'], 0)
+        self.assertFalse((entry.bank / 'LOW_MEMORY_WRITER_LOCK.json').exists())
+        self.assertEqual(subject.control.read(entry.run_root / 'STATE.json')['state'], 'FAILED_REVIEW_REQUIRED')
+        for name, before in entry.protected.items():
+            self.assertEqual(subject.control.pin(entry.bank / name), before)
+
+
 class SourceAndRetryTests(unittest.TestCase):
     def test_explicit_policy_closures_implementations_and_current_source_pins_include_every_adapter(self):
         prefix = ['speed_capture.py']
