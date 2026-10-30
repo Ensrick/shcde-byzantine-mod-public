@@ -89,6 +89,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source-ref')
     parser.add_argument('--action', choices=['lance_walk', 'mace_walk'])
+    parser.add_argument('--policy', choices=['prototype', 'cache-only'], default='prototype')
     parser.add_argument('--probe', action='store_true')
     parser.add_argument('--wait-seconds', type=int, default=900)
     args = parser.parse_args()
@@ -99,15 +100,19 @@ def main():
                           'competingProcesses': conflicts(api.processes())}))
         return
     assert args.action and args.source_ref and 0 <= args.wait_seconds <= 1800
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    destination = EVIDENCE / args.action
+    scope = EVIDENCE / 'cache_only' if args.policy == 'cache-only' else EVIDENCE
+    review_scope = REVIEW / 'cache_only' if args.policy == 'cache-only' else REVIEW / 'candidate'
+    script = HERE / ('cache_pilot.py' if args.policy == 'cache-only' else 'pilot.py')
+    minimum_physical, minimum_commit = (10, 12.5) if args.policy == 'cache-only' else (8.5, 12)
+    scope.mkdir(parents=True, exist_ok=True)
+    destination = scope / args.action
     assert not destination.exists(), 'Preserve prior pilot evidence'
     deadline = time.monotonic() + args.wait_seconds
     stable = 0
     while True:
         physical, commit = api.memory()
         busy = conflicts(api.processes())
-        stable = stable + 1 if not busy and physical >= 8.5 * 2**30 and commit >= 12 * 2**30 else 0
+        stable = stable + 1 if not busy and physical >= minimum_physical * 2**30 and commit >= minimum_commit * 2**30 else 0
         if stable >= 3:
             break
         if time.monotonic() >= deadline:
@@ -116,21 +121,21 @@ def main():
     environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
                        DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
     command = [str(BLENDER), '--background', '--factory-startup', '-t', '2', '--python-exit-code', '1',
-               '--python', str(HERE / 'pilot.py'), '--', '--action', args.action, '--source-ref', args.source_ref,
-               '--bank', str(BANK), '--out', str(REVIEW / 'candidate' / args.action), '--evidence', str(destination)]
+               '--python', str(script), '--', '--action', args.action, '--source-ref', args.source_ref,
+               '--bank', str(BANK), '--out', str(review_scope / args.action), '--evidence', str(destination)]
     start = time.monotonic()
-    job = {'source_ref': args.source_ref, 'action': args.action, 'argv': command, 'started': time.time(),
+    job = {'source_ref': args.source_ref, 'action': args.action, 'policy': args.policy, 'argv': command, 'started': time.time(),
            'initialPhysicalBytes': physical, 'initialCommitBytes': commit, 'samples': 0,
            'minimumPhysicalBytes': physical, 'minimumCommitBytes': commit, 'peakResidentBytes': 0,
            'peakPrivateBytes': 0, 'peakCommitBytes': 0, 'failure': None}
-    with (EVIDENCE / (args.action + '.log')).open('xb') as stdout, (EVIDENCE / (args.action + '.err')).open('xb') as stderr:
+    with (scope / (args.action + '.log')).open('xb') as stdout, (scope / (args.action + '.err')).open('xb') as stderr:
         child = subprocess.Popen(command, cwd=ROOT, env=environment, stdin=subprocess.DEVNULL, stdout=stdout,
                                  stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         job['pid'] = child.pid
         print('START owned pilot ' + json.dumps(job), flush=True)
         try:
             assert api.k.SetProcessAffinityMask(wintypes.HANDLE(int(child._handle)), 49152 if os.cpu_count() >= 16 else 3)
-            with (EVIDENCE / (args.action + '.samples.jsonl')).open('x', encoding='utf-8') as samples:
+            with (scope / (args.action + '.samples.jsonl')).open('x', encoding='utf-8') as samples:
                 while child.poll() is None:
                     physical, commit = api.memory()
                     counters = api.counters(child)
@@ -149,7 +154,7 @@ def main():
                         raise RuntimeError('Original physical/commit reserve reached')
                     if conflicts(api.processes(), child.pid):
                         raise RuntimeError('Other renderer/game started; yield owned pilot')
-                    if (EVIDENCE / 'STOP').exists() or time.monotonic() - start > 900:
+                    if (EVIDENCE / 'STOP').exists() or (scope / 'STOP').exists() or time.monotonic() - start > 900:
                         raise RuntimeError('Owned pilot stop/deadline reached')
                     if __import__('shutil').disk_usage('C:/').free < 200.25 * 2**30:
                         raise RuntimeError('C working reserve reached')
@@ -167,7 +172,7 @@ def main():
             if child.poll() is None:
                 child.terminate()
             job.update(exit_code=child.wait(timeout=30), elapsedSeconds=time.monotonic() - start, finished=time.time())
-            with (EVIDENCE / (args.action + '.job.json')).open('x', encoding='utf-8') as stream:
+            with (scope / (args.action + '.job.json')).open('x', encoding='utf-8') as stream:
                 json.dump(job, stream, indent=2)
     assert job['exit_code'] == 0 and not job['failure'], 'Pilot failed; preserve evidence'
     print('CLOSED owned pilot ' + json.dumps(job), flush=True)
