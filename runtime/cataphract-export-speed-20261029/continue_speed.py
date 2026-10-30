@@ -372,7 +372,7 @@ class SpeedController:
     """One bank lock and finite supervised action attempts; no legacy mutation."""
     def __init__(self,args):
         self.args=args
-        self.bank,self.run=Path(args.bank).resolve(),Path(args.run_root).resolve()
+        self.bank,self.run_root=Path(args.bank).resolve(),Path(args.run_root).resolve()
         self.base_pin=control.pin(args.qualification)
         _need(self.base_pin['sha256']==args.qualification_sha256, 'Base qualification launch pin changed')
         self.speed_pin=control.pin(args.speed_qualification)
@@ -389,7 +389,7 @@ class SpeedController:
             speed_quality_strategy=(LEGAL_REFERENCE_KIND if self.quality['schema']=='cat-native-speed-qualification/2' else 'strict-final-output'))
 
     def _owned_stop(self):
-        return (self.run/'STOP').exists() or time.time()-self.state['started']>=72*3600
+        return (self.run_root/'STOP').exists() or time.time()-self.state['started']>=72*3600
 
     def _protected(self):
         _need(control.pin(self.bank/'STOP')==self.state['legacy_stop'] and
@@ -398,14 +398,14 @@ class SpeedController:
 
     def _storage(self):
         seen=set()
-        for index,target in enumerate((self.bank,self.run)):
+        for index,target in enumerate((self.bank,self.run_root)):
             anchor=target.anchor.casefold()
             if anchor in seen: continue
             seen.add(anchor)
             command=['powershell.exe','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',
                 str(ROOT.parent/'.storage-maintenance/Invoke-AIStorageMaintenance.ps1'),'-Mode','FreeSpace',
                 '-ProtectPath',str(target),'-RequiredGiB','55']
-            with (self.run/f'storage_{index}.log').open('xb') as output:
+            with (self.run_root/f'storage_{index}.log').open('xb') as output:
                 result=subprocess.run(command,env=self.environment,stdout=output,stderr=subprocess.STDOUT,
                                       creationflags=subprocess.CREATE_NO_WINDOW)
             _need(result.returncode==0,'55GiB output and working storage reserve unavailable')
@@ -417,7 +417,7 @@ class SpeedController:
             sample=self.probe.snapshot();busy=legacy.conflicts(self.api.processes())
             _need(sample['scopeProcessCount']>=100,'Unrestricted host scope required; no action launched')
             stable=stable+1 if profile_run.admission_ready(sample,busy) else 0
-            control.save(self.run/'ADMISSION.json',dict(memory=sample,conflicts=busy,stableSamples=stable))
+            control.save(self.run_root/'ADMISSION.json',dict(memory=sample,conflicts=busy,stableSamples=stable))
             if stable==3: return sample
             _need(not self._owned_stop() and time.monotonic()-began<self.args.admission_timeout,
                   'Owned STOP/72h/admission deadline reached')
@@ -428,7 +428,7 @@ class SpeedController:
         qualified_speed(self.args.speed_qualification,self.args.speed_qualification_sha256,self.base_pin,self.args.source_ref)
         _need(speed_source_pins(self.args.source_ref,self.quality['policy'])==self.sources,'Speed source changed before action')
         command=[str(profile_run.BLENDER),'--background','--factory-startup','-t','2','--python-exit-code','1',
-            '--python',str(HERE/'speed_driver.py'),'--','--bank',str(self.bank),'--run-root',str(self.run),
+            '--python',str(HERE/'speed_driver.py'),'--','--bank',str(self.bank),'--run-root',str(self.run_root),
             '--attempt-root',str(folder),'--action',item['action'],'--source-ref',self.args.source_ref,
             '--qualification',str(Path(self.args.qualification).resolve()),'--qualification-sha256',self.args.qualification_sha256,
             '--speed-qualification',str(Path(self.args.speed_qualification).resolve()),
@@ -496,18 +496,18 @@ class SpeedController:
         return proof
 
     def run(self):
-        _need(self.bank.is_relative_to(control.WORK.resolve()) and self.run.is_relative_to(RUNS.resolve()) and
-              self.run!=RUNS.resolve() and not self.run.is_relative_to(self.bank), 'Owned speed bank/run paths required')
+        _need(self.bank.is_relative_to(control.WORK.resolve()) and self.run_root.is_relative_to(RUNS.resolve()) and
+              self.run_root!=RUNS.resolve() and not self.run_root.is_relative_to(self.bank), 'Owned speed bank/run paths required')
         _need(0<=self.args.admission_timeout<=7200 and (self.bank/'STOP').is_file(), 'Keep original producer stopped')
         items=reference.read(reference.FROZEN/'inputs.json')['actions'];_need(len(items)==17,'Full17-action source catalog required')
-        self.run.mkdir(parents=True,exist_ok=False)
+        self.run_root.mkdir(parents=True,exist_ok=False)
         lock=self.bank/'LOW_MEMORY_WRITER_LOCK.json';acquired=False
         try:
             self.state.update(legacy_stop=control.pin(self.bank/'STOP'),legacy_policy_ledger=control.pin(self.bank/'execution_policy_ledger.json'))
-            control.save(lock,dict(pid=os.getpid(),run=str(self.run),source_ref=self.args.source_ref,qualification=self.base_pin,
+            control.save(lock,dict(pid=os.getpid(),run=str(self.run_root),source_ref=self.args.source_ref,qualification=self.base_pin,
                 speed_qualification=self.speed_pin,legacy_stop=self.state['legacy_stop']),exclusive=True)
             acquired=True
-            control.save(self.run/'STARTUP.json',self.probe.startup,exclusive=True)
+            control.save(self.run_root/'STARTUP.json',self.probe.startup,exclusive=True)
             _need(self.probe.snapshot()['scopeProcessCount']>=100,'Unrestricted host scope required')
             verified={item['action']:self._verify_closed(item) for item in items if (self.bank/item['action']/'receipt.json').exists()}
             self.state['retained_closed_actions']=[proof['receipt_pin'] for proof in verified.values()]
@@ -518,18 +518,18 @@ class SpeedController:
                 self._protected()
                 item=next((item for item in items if item['action'] not in verified),None)
                 if item is None: break
-                folder=self.run/('attempt_'+str(index).zfill(4));folder.mkdir()
+                folder=self.run_root/('attempt_'+str(index).zfill(4));folder.mkdir()
                 record=self._attempt(folder,item,items)
                 self.state['attempts'].append(control.attempt_pins(folder))
                 if record['exit_code']==0 and record['reason'] is None:
                     verified[item['action']]=self._verify_closed(item)
                 elif not retry_allowed(record):
                     self.state['state']='UNKNOWN_OR_ZERO_PROGRESS_STOPPED';break
-                self.state['state']='CONTINUING_VERIFIED_PROGRESS';control.save(self.run/'STATE.json',self.state)
+                self.state['state']='CONTINUING_VERIFIED_PROGRESS';control.save(self.run_root/'STATE.json',self.state)
             else: self.state['state']='FINITE_ATTEMPT_BUDGET_EXHAUSTED'
             if len(verified)==len(items):
                 self.state['state']='ALL_ACTIONS_CLOSED_RELEASE_INTEGRATION_PENDING'
-                ledger=self.run/'POLICY_LEDGER.json';control.save(ledger,self.state,exclusive=True)
+                ledger=self.run_root/'POLICY_LEDGER.json';control.save(ledger,self.state,exclusive=True)
                 control.seal_closed(self.bank,items,verified,ledger,self.base_pin)
                 control.save(self.bank/'SPEED_CLOSED.json',dict(state='CLOSED_NATIVE_SPEED_BANK_NOT_INSTALLED',
                     native_qualification=self.base_pin,speed_qualification=self.speed_pin,source_ref=self.args.source_ref,
@@ -537,8 +537,8 @@ class SpeedController:
         except BaseException as error:
             self.state.update(state='FAILED_REVIEW_REQUIRED',error=repr(error));raise
         finally:
-            self.state['finished']=time.time();control.save(self.run/'STATE.json',self.state)
-            if not (self.run/'POLICY_LEDGER.json').exists(): control.save(self.run/'POLICY_LEDGER.json',self.state,exclusive=True)
+            self.state['finished']=time.time();control.save(self.run_root/'STATE.json',self.state)
+            if not (self.run_root/'POLICY_LEDGER.json').exists(): control.save(self.run_root/'POLICY_LEDGER.json',self.state,exclusive=True)
             if acquired:
                 _need(control.read(lock)['pid']==os.getpid(),'Do not release another controller lock')
                 lock.unlink()

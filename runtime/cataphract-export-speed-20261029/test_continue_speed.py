@@ -1324,6 +1324,104 @@ class LegalReceiptTests(unittest.TestCase):
             subject._legal_gate(value, self.root)
 
 
+class ControllerEntrypointTests(unittest.TestCase):
+    """Actual public entry points, with proof/OS authority seams and no child."""
+    def setUp(self):
+        WORK.mkdir(parents=True, exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(prefix='controller-entry-', dir=WORK)
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.retained = self.root / '_work'
+        self.bank = self.retained / 'synthetic-bank'
+        self.runs = self.retained / 'synthetic-runs'
+        self.run_root = self.runs / 'public-entry-test'
+        self.bank.mkdir(parents=True)
+        (self.bank / 'STOP').write_bytes(b'Keep synthetic legacy producer stopped\n')
+        save(self.bank / 'execution_policy_ledger.json', dict(syntheticProtectedLedger=True))
+        self.protected = {name: subject.control.pin(self.bank / name)
+                          for name in ['STOP', 'execution_policy_ledger.json']}
+        self.frozen = self.root / 'synthetic-frozen-inputs'
+        self.frozen.mkdir()
+        save(self.frozen / 'inputs.json', dict(actions=[dict(action='action_' + str(index), phases=1)
+                                                       for index in range(17)]))
+        base = save(self.retained / 'base.json', dict(schema='cat-low-memory-native-qualification/3'))
+        speed = save(self.retained / 'speed.json', dict(schema='cat-native-speed-qualification/2'))
+        self.args = types.SimpleNamespace(bank=str(self.bank), run_root=str(self.run_root), source_ref=SPEED_REF,
+            qualification=base['path'], qualification_sha256=base['sha256'], speed_qualification=speed['path'],
+            speed_qualification_sha256=speed['sha256'], admission_timeout=0)
+        self.quality = dict(schema='cat-native-speed-qualification/2', implementation=subject.IMPLEMENTATION,
+            policy=dict(affinity=20480, exrCodec='NONE', capturePolicy='bulk', threads=2, samples=64))
+        self.samples = []
+
+        def snapshot():
+            # Host scope is adequate and both commit budgets meet admission;
+            # physical9GiB deliberately falls short of the10GiB requirement.
+            value = dict(scopeProcessCount=510, availablePhysical=9 * subject.GIB,
+                         processAvailableCommit=14 * subject.GIB, systemAvailableCommit=14 * subject.GIB)
+            self.samples.append(value)
+            return value
+
+        self.probe = types.SimpleNamespace(startup=dict(syntheticProbe=True), snapshot=snapshot)
+
+    @contextmanager
+    def boundaries(self):
+        # The actual constructor, main, run, _attempt and _admit remain intact.
+        # Only proof/OS factories and external PowerShell storage work are seams.
+        with patch.object(subject.control, 'WORK', self.retained), patch.object(subject, 'RUNS', self.runs), \
+             patch.object(subject.reference, 'FROZEN', self.frozen), \
+             patch.object(subject, 'qualified_speed', return_value=self.quality), \
+             patch.object(subject, 'speed_source_pins', return_value={'synthetic/source.py': 'test-only'}), \
+             patch.object(subject.control, 'source_pins', return_value={}), \
+             patch.object(subject.legacy, 'Windows', return_value=types.SimpleNamespace(processes=lambda: [])), \
+             patch.object(subject, 'MemoryProbe', return_value=self.probe), \
+             patch.object(subject.SpeedController, '_storage', return_value=None), \
+             patch.object(subject.subprocess, 'Popen', side_effect=AssertionError('No child may start before admission')) as child:
+            yield child
+            child.assert_not_called()
+
+    def assert_refused_at_actual_admission(self):
+        admission = subject.control.read(self.run_root / 'ADMISSION.json')
+        self.assertEqual(admission['memory']['scopeProcessCount'], 510)
+        self.assertEqual(admission['memory']['availablePhysical'], 9 * subject.GIB)
+        self.assertEqual(admission['stableSamples'], 0)
+        self.assertEqual(len(self.samples), 2)  # Startup visibility check, then actual admission.
+        state = subject.control.read(self.run_root / 'STATE.json')
+        self.assertEqual(state['state'], 'FAILED_REVIEW_REQUIRED')
+        self.assertIn('admission deadline reached', state['error'])
+        self.assertFalse((self.bank / 'LOW_MEMORY_WRITER_LOCK.json').exists())
+        for name, before in self.protected.items():
+            self.assertEqual(subject.control.pin(self.bank / name), before)
+
+    def test_actual_public_main_constructs_controller_and_reaches_explicit_admission_boundary(self):
+        argv = ['continue_speed.py']
+        for name in ['bank', 'run_root', 'source_ref', 'qualification', 'qualification_sha256',
+                     'speed_qualification', 'speed_qualification_sha256', 'admission_timeout']:
+            argv += ['--' + name.replace('_', '-'), str(getattr(self.args, name))]
+        with self.boundaries(), patch.object(sys, 'argv', argv), \
+             self.assertRaisesRegex(ValueError, 'Owned STOP/72h/admission deadline reached'):
+            subject.main()
+        self.assert_refused_at_actual_admission()
+
+    def test_actual_constructed_controller_retains_callable_run_and_uses_real_admission_guard(self):
+        with self.boundaries():
+            controller = subject.SpeedController(self.args)
+            self.assertTrue(callable(controller.run), 'A path attribute must never shadow the public run method')
+            with self.assertRaisesRegex(ValueError, 'Owned STOP/72h/admission deadline reached'):
+                controller.run()
+        self.assert_refused_at_actual_admission()
+
+    def test_controller_and_bank_exporter_self_attributes_cannot_shadow_their_methods(self):
+        for filename, class_name in [('continue_speed.py', 'SpeedController'), ('speed_driver.py', 'BankExporter')]:
+            with self.subTest(class_name=class_name):
+                tree = ast.parse((HERE / filename).read_text(encoding='utf-8'))
+                cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+                methods = {node.name for node in cls.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+                attributes = {node.attr for node in ast.walk(cls) if isinstance(node, ast.Attribute)
+                              and isinstance(node.ctx, ast.Store) and isinstance(node.value, ast.Name)
+                              and node.value.id == 'self'}
+                self.assertEqual(methods & attributes, set(), 'Instance data shadows methods: ' + class_name)
+
+
 class SourceAndRetryTests(unittest.TestCase):
     def test_explicit_policy_closures_implementations_and_current_source_pins_include_every_adapter(self):
         prefix = ['speed_capture.py']
