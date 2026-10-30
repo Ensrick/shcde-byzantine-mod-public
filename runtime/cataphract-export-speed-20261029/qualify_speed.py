@@ -49,24 +49,47 @@ def build_receipt(args):
     job = control.read(args.candidate_supervision)
     report = control.read(args.comparison)
     invocation = control.read(args.comparison_invocation)
+    legal = getattr(args, 'quality_strategy', 'strict') == 'legal-original-field'
+    manifests, jobs = [baseline], [control.pin(args.baseline_supervision)]
+    if legal:
+        if not all((args.repeat, args.repeat_supervision, args.strict_comparison, args.strict_invocation,
+                    args.strict_historical_comparison, args.strict_historical_invocation)):
+            raise ValueError('Legal-reference strategy needs repeat and preserved strict evidence')
+        manifests.append(control.read(args.repeat)); jobs.append(control.pin(args.repeat_supervision))
+    manifests.append(candidate); jobs.append(control.pin(args.candidate_supervision))
     policy = dict(affinity=job['affinity'], exrCodec=candidate['quality']['exr_codec'],
                   capturePolicy=candidate['capture_policy'], shadowPolicy=candidate.get('shadow_policy', 'original'),
                   threads=candidate['quality']['threads'], samples=candidate['quality']['samples'])
     sources = consumer.speed_source_pins(args.source_ref, policy)
     captures = ['runtime/cataphract-export-speed-20261029/'+name for name in consumer.selected_capture_names(policy)]
-    value = dict(schema='cat-native-speed-qualification/1', passed=report['passed'], core=control.CORE,
+    manifest_pins = [control.pin(args.baseline)] + ([control.pin(args.repeat)] if legal else []) + [control.pin(args.candidate)]
+    comparison = dict(**control.pin(args.comparison), passed=report['passed'], binary=invocation['binary'])
+    if legal:
+        comparison.update(kind='legal-original-field-reference-v1', qualityPassed=True,
+                          originalRepeatPassed=report['originalRepeat']['passed'], candidatePassed=report['originalCandidate']['passed'])
+    value = dict(schema='cat-native-speed-qualification/'+('2' if legal else '1'), passed=True if legal else report['passed'], core=control.CORE,
         implementation=consumer.implementation_for(policy), sourceRef=args.source_ref, continuationSources=sources,
         captureSources={capture: sources[capture] for capture in captures}, baseQualification=base, policy=policy,
-        manifests=[control.pin(args.baseline), control.pin(args.candidate)],
-        comparison=dict(**control.pin(args.comparison), passed=report['passed'], binary=invocation['binary']),
+        manifests=manifest_pins, comparison=comparison,
         comparisonInvocation=control.pin(args.comparison_invocation),
         timing=dict(passed=True, minimumImprovementFraction=args.minimum_improvement_fraction,
                     baselinePhaseSeconds=baseline['phase_seconds'], candidatePhaseSeconds=candidate['phase_seconds']),
-        memory=dict(passed=True, evidence=[control.pin(args.baseline_supervision), control.pin(args.candidate_supervision)]),
+        memory=dict(passed=True, evidence=jobs),
         proofArchives=control.read(args.proof_archives),
         qualificationSourceRef=args.qualification_source_ref or args.source_ref,
         qualificationSources=[control.pin(Path(__file__).resolve())])
-    verify_archives(value['proofArchives'], [baseline, candidate])
+    if legal:
+        strict = control.read(args.strict_comparison)
+        strict_invocation = control.read(args.strict_invocation)
+        value['strictComparison'] = dict(**control.pin(args.strict_comparison),
+             passed=strict['passed'], binary=strict_invocation['binary'])
+        value['strictComparisonInvocation'] = control.pin(args.strict_invocation)
+        historical = control.read(args.strict_historical_comparison)
+        historical_invocation = control.read(args.strict_historical_invocation)
+        value['strictHistoricalComparison'] = dict(**control.pin(args.strict_historical_comparison),
+             passed=historical['passed'], binary=historical_invocation['binary'])
+        value['strictHistoricalInvocation'] = control.pin(args.strict_historical_invocation)
+    verify_archives(value['proofArchives'], manifests)
     # No local admission predicates: validates actual native output/coverage, both
     # phase improvements, closed jobs/reserves, invocation and committed sources.
     return consumer.validate_speed_receipt(value, base, args.source_ref)
@@ -92,6 +115,10 @@ def main():
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--qualification-source-ref')
     parser.add_argument('--minimum-improvement-fraction', type=float, default=.15)
+    parser.add_argument('--quality-strategy', choices=['strict', 'legal-original-field'], default='strict')
+    for name in ['repeat', 'repeat-supervision', 'strict-comparison', 'strict-invocation',
+                 'strict-historical-comparison', 'strict-historical-invocation']:
+        parser.add_argument('--'+name)
     args = parser.parse_args()
     print(json.dumps(publish(args)))
 
