@@ -1,4 +1,4 @@
-"""Explicit v2 qualification after demonstrated original-renderer variability."""
+"""Strict final-output qualification with separately reported repeat controls."""
 import argparse
 import hashlib
 import os
@@ -9,14 +9,18 @@ import qualify
 import reference
 
 HERE, ROOT, GIB = qualify.HERE, qualify.ROOT, qualify.GIB
-BINARY_SHA256 = '519ca7ca685d5a7441226d8f6f127a6ece01777b167d9fcd89310657727aedaa'
+BINARY_SHA256 = qualify.COMPARATOR_SHA256
+CONTROL_BINARY_SHA256 = 'e04d79c459dcef3f1611060f7c9455da83479bc987477e20ceb2a072c3bd3ffb'
 HISTORICAL_SHA256 = '5e8f9575dd87904ecfc8694ed1b48e890a26a8bce725da2a9c6f616f9fa8c4e5'
-COMPARATOR_SOURCE = '8ffa844419b38fa8119cea75a4b278ea5a913aa4'
+COMPARATOR_SOURCE = '50f4023709dc20fdbf05a8651b33ff02056feecf'
+CONTROL_COMPARATOR_SOURCE = '24b05fbaac8a07bba7995d9e122d3e93882d2288'
+PREVIOUS_VARIATION_SHA256 = '3545c66d3b76aca7957bd5a5919638227372dcb0f2aa705c7d8588ebdafcb8ac'
 require = qualify.require
 
 
-def report_gate(value, manifests):
-    require(value['schema'] == 'cat-native-variation-comparison/1' and value['passed'] is True and
+def report_gate(value, manifests, *, control_only=False):
+    require(value['schema'] == 'cat-native-variation-comparison/2' and
+            (control_only or value['passed'] is True) and
             value['synthetic'] is False and value['actualProductionDecoderCompositorAndShadow'] is True,
             'Actual full original-repeat and candidate comparison must pass')
     require(value['productionSourceCommit'] == qualify.PRODUCTION_SOURCE and
@@ -27,10 +31,11 @@ def report_gate(value, manifests):
     for name, path in zip(['original', 'repeat', 'candidate'], manifests):
         require(value['manifests'][name] == {'path': str(path.resolve()), 'sha256': reference.sha(path)},
                 'Compared manifest changed: ' + name)
-    for name in ['originalRepeat', 'originalCandidate']:
+    for name in (['originalRepeat'] if control_only else ['originalRepeat', 'originalCandidate']):
         result = value[name]
         require(result['passed'] is True and result['packetPairs'] == 1920 and result['compositions'] == 39744,
                 'Missing full native comparison: ' + name)
+        require(result['validatedTeamPropagations'] == result['rawTeamChanges'], 'Team quantizer propagation incomplete')
         for field in ['rawOriginExtentChanges', 'rawAlphaChanges', 'rawRgbUlpViolations', 'rawTeamUlpViolations',
                       'constantTeamChanges', 'coveredDepthViolations', 'illegalCrossings', 'extentChanges',
                       'changedColourAlphaBytes', 'changedMaskBytes', 'changedShadowBytes', 'maximumMaskByteDifference']:
@@ -39,6 +44,11 @@ def report_gate(value, manifests):
                       'maximumCrossingOriginalGapMm', 'maximumColourByteDifference']:
             require(0 <= result[field] <= 1, 'Native/final limit exceeded: ' + field)
     require(value['originalRepeat']['coveredDepthChanges'] > 0, 'Original variability must actually be observed')
+    for name in ['originalRepeat', 'originalCandidate']:
+        require(type(value[name]['passed']) is bool and value[name]['packetPairs'] == 1920 and
+                value[name]['compositions'] == 39744, 'Diagnostic status/coverage changed')
+    require(type(value['passed']) is bool and value['passed'] ==
+            (value['originalRepeat']['passed'] and value['originalCandidate']['passed']), 'Overall diagnostic status changed')
 
 
 def reload_gate(value):
@@ -121,19 +131,35 @@ def main():
     work, evidence, bank = args.work.resolve(), args.evidence.resolve(), args.bank.resolve()
     require(not args.out.exists(), 'Preserve prior qualification')
     paths = [work / 'baseline_A_manifest.json', work / 'baseline_A2_manifest.json', work / 'cache_candidate_manifest.json']
-    report = work / 'variation.json'
-    report_gate(reference.read(report), paths)
-    binary = HERE / 'variation/bin/Release/net9.0/Variation.dll'
-    require(reference.sha(binary) == BINARY_SHA256, 'Reviewed variation comparator changed')
-    invocation_path = work / 'variation_job.json'
+    report = work / 'cache_strict_comparison.json'
+    qualify.comparison_gate(reference.read(report), paths[0], paths[2])
+    binary = HERE / 'comparison/bin/Release/net9.0/Comparator.dll'
+    require(reference.sha(binary) == BINARY_SHA256, 'Unchanged strict comparator changed')
+    invocation_path = work / 'cache_strict_job.json'
     invocation = reference.read(invocation_path)
     require(invocation['exit_code'] == 0 and invocation['failure'] is None and invocation['binary'] == reference.pin(binary),
-            'Actual variation comparison did not close')
-    require(invocation['argv'][1:] == [str(binary), '--original', str(paths[0]), '--repeat', str(paths[1]),
-                                     '--candidate', str(paths[2]), '--out', str(report)], 'Different actual comparison inputs')
+            'Actual strict comparison did not close')
+    require(invocation['argv'][1:] == [str(binary), '--left', str(paths[0]), '--right', str(paths[2]),
+                                     '--out', str(report)], 'Different actual strict comparison inputs')
+    control_report_path = work / 'variation.json'
+    control_report = reference.read(control_report_path)
+    report_gate(control_report, paths, control_only=True)
+    control_binary = HERE / 'variation/bin/Release/net9.0/Variation.dll'
+    require(reference.sha(control_binary) == CONTROL_BINARY_SHA256, 'Repeat control comparator changed')
+    control_invocation_path = work / 'variation_job.json'
+    control_invocation = reference.read(control_invocation_path)
+    require(control_invocation['failure'] is None and control_invocation['exit_code'] ==
+            (0 if control_report['passed'] else 1) and control_invocation['binary'] == reference.pin(control_binary),
+            'Repeat control invocation/status changed')
+    require(control_invocation['argv'][1:] == [str(control_binary), '--original', str(paths[0]), '--repeat', str(paths[1]),
+            '--candidate', str(paths[2]), '--out', str(control_report_path)], 'Different repeat control inputs')
     historical = work / 'comparison.json'
     require(reference.sha(historical) == HISTORICAL_SHA256 and reference.read(historical)['passed'] is False,
             'Historical strict failure changed')
+    previous_variation = work / 'variation_preflight.json'
+    previous = reference.read(previous_variation)
+    require(reference.sha(previous_variation) == PREVIOUS_VARIATION_SHA256 and previous['passed'] is False and
+            previous['schema'] == 'cat-native-variation-comparison/1', 'Previous native model failure changed')
     preservation = work / 'reference/completed_work_before.json'
     require(reference.protected(bank) == reference.read(preservation), 'Completed/checkpointed work changed')
     candidate, jobs, baseline, baseline_evidence, source_evidence = {}, {}, {'A': {}, 'A2': {}}, [], []
@@ -182,24 +208,31 @@ def main():
         require(path.read_bytes().replace(b'\r\n', b'\n') == canonical, 'Uncommitted qualification implementation')
         qualification_sources.append(reference.pin(path))
     comparator_sources = []
-    for name in ['Program.cs', 'Variation.csproj', 'README.md', 'test_variation.py']:
-        path = HERE / 'variation' / name
-        canonical = subprocess.check_output(['git', '-C', str(ROOT), 'show', COMPARATOR_SOURCE + ':' + path.relative_to(ROOT).as_posix()])
-        require(path.read_bytes().replace(b'\r\n', b'\n') == canonical, 'Uncommitted comparison implementation')
-        comparator_sources.append(reference.pin(path))
-    result = dict(schema='cat-low-memory-native-qualification/2', passed=True, core=reference.CORE,
+    for directory, source_ref, names in [
+            ('comparison', COMPARATOR_SOURCE, ['Program.cs', 'Comparator.csproj', 'README.md', 'test_comparator.py']),
+            ('variation', CONTROL_COMPARATOR_SOURCE, ['Program.cs', 'Variation.csproj', 'README.md', 'test_variation.py'])]:
+        for name in names:
+            path = HERE / directory / name
+            canonical = subprocess.check_output(['git', '-C', str(ROOT), 'show', source_ref + ':' + path.relative_to(ROOT).as_posix()])
+            require(path.read_bytes().replace(b'\r\n', b'\n') == canonical, 'Uncommitted comparison implementation')
+            comparator_sources.append(dict(reference.pin(path), source_ref=source_ref))
+    result = dict(schema='cat-low-memory-native-qualification/3', passed=True, core=reference.CORE,
         implementation='frozen-all-tiles-clean-cache-v1',
         captureSources={p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
                         for p in [HERE / 'cache_capture.py', HERE / 'policy.py']},
-        comparison=dict(reference.pin(report), passed=True, kind='original-repeat-native-variation', binary=reference.pin(binary)),
+        comparison=dict(reference.pin(report), passed=True, kind='strict-final-output-with-original-repeat-controls', binary=reference.pin(binary)),
         comparisonInvocation=reference.pin(invocation_path), manifests=[reference.pin(p) for p in paths],
+        originalRepeatControl=dict(report=reference.pin(control_report_path), invocation=reference.pin(control_invocation_path),
+            binary=reference.pin(control_binary), originalRepeatPassed=True, reportPassed=control_report['passed'],
+            candidateDiagnosticPassed=control_report['originalCandidate']['passed']),
         qualificationSourceRef=args.qualification_source_ref, qualificationSources=qualification_sources,
         comparatorSourceRef=COMPARATOR_SOURCE, comparatorSources=comparator_sources, baselineControls=dict(passed=True, evidence=baseline_evidence),
         strictHistoricalComparison=dict(reference.pin(historical), passed=False),
+        previousVariationComparison=dict(reference.pin(previous_variation), passed=False),
         sourceGuards=dict(passed=True, evidence=source_evidence + baseline_evidence), memory=memory,
         timing=dict(phaseSeconds=times, historicalMedianSeconds=121.105, maximumAllowedSeconds=121.105 * 1.25, simultaneousAB=False),
         preservation=dict(passed=True, before=reference.pin(preservation)),
-        limits='Finite three-phase native qualification for this exact policy; legal original-field depth ordering, not a global mask tolerance. Full-run growth, full-action/author review and installation remain separate.')
+        limits='Finite three-phase unchanged strict FINAL output gates against a matched original renderer. Original-repeat numerical control is separate; overall/native-candidate diagnostic failures remain explicit. No raw RGB half-ULP promise. Full-run growth, full-action/author review and installation remain separate.')
     reference.save(args.out, result)
     print(reference.pin(args.out))
 

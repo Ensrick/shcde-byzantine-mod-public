@@ -12,21 +12,22 @@ import qualify_variation as gate
 class QualificationControls(unittest.TestCase):
     def test_actual_failure_refused_before_inputs(self):
         with self.assertRaisesRegex(ValueError, 'must pass'):
-            gate.report_gate(dict(schema='cat-native-variation-comparison/1', passed=False), [])
+            gate.report_gate(dict(schema='cat-native-variation-comparison/2', passed=False), [])
 
     def test_complete_report_and_role_metric_source_negatives(self):
         with tempfile.TemporaryDirectory() as temporary:
             paths = [Path(temporary) / name for name in ['A.json', 'A2.json', 'C.json']]
             for path in paths:
                 path.write_text('{}')
-            metrics = dict(passed=True, packetPairs=1920, compositions=39744, coveredDepthChanges=1)
+            metrics = dict(passed=True, packetPairs=1920, compositions=39744, coveredDepthChanges=1,
+                           rawTeamChanges=1, validatedTeamPropagations=1)
             for field in ['rawOriginExtentChanges', 'rawAlphaChanges', 'rawRgbUlpViolations', 'rawTeamUlpViolations',
                           'constantTeamChanges', 'coveredDepthViolations', 'illegalCrossings', 'extentChanges',
                           'changedColourAlphaBytes', 'changedMaskBytes', 'changedShadowBytes', 'maximumMaskByteDifference',
                           'maximumRgbUlpDistance', 'maximumTeamUlpDistance', 'maximumDepthDifferenceMm',
                           'maximumCrossingOriginalGapMm', 'maximumColourByteDifference']:
                 metrics[field] = 0
-            value = dict(schema='cat-native-variation-comparison/1', passed=True, synthetic=False,
+            value = dict(schema='cat-native-variation-comparison/2', passed=True, synthetic=False,
                          actualProductionDecoderCompositorAndShadow=True, productionSourceCommit=gate.qualify.PRODUCTION_SOURCE,
                          productionSourceHashes=gate.qualify.PRODUCTION_HASHES,
                          scenarios=[dict(action=a, phases=p, width=384, height=384, groundY=240)
@@ -35,9 +36,23 @@ class QualificationControls(unittest.TestCase):
                                     for n, p in zip(['original', 'repeat', 'candidate'], paths)},
                          originalRepeat=copy.deepcopy(metrics), originalCandidate=copy.deepcopy(metrics))
             gate.report_gate(value, paths)
+            diagnostic_failure = copy.deepcopy(value)
+            diagnostic_failure['passed'] = False
+            diagnostic_failure['originalCandidate']['passed'] = False
+            diagnostic_failure['originalCandidate']['rawRgbUlpViolations'] = 18
+            diagnostic_failure['originalCandidate']['maximumRgbUlpDistance'] = 16
+            gate.report_gate(diagnostic_failure, paths, control_only=True)
+            self.assertFalse(diagnostic_failure['passed'])
+            self.assertFalse(diagnostic_failure['originalCandidate']['passed'])
+            with self.assertRaises(ValueError):
+                gate.report_gate(diagnostic_failure, paths)
+            broken_control = copy.deepcopy(diagnostic_failure)
+            broken_control['originalRepeat']['passed'] = False
+            with self.assertRaises(ValueError):
+                gate.report_gate(broken_control, paths, control_only=True)
             for role in ['originalRepeat', 'originalCandidate']:
                 for field in ['changedMaskBytes', 'illegalCrossings', 'rawTeamUlpViolations',
-                              'maximumColourByteDifference', 'compositions']:
+                              'maximumColourByteDifference', 'compositions', 'validatedTeamPropagations']:
                     with self.subTest(role=role, field=field):
                         bad = copy.deepcopy(value)
                         bad[role][field] = 2
