@@ -956,6 +956,374 @@ class ReceiptTests(unittest.TestCase):
                         subject.validate_speed_receipt(value, f.base, SPEED_REF, root=self.root)
 
 
+class LegalReceiptTests(unittest.TestCase):
+    """Synthetic schema2 consumer gates; no composed pixels or renderer proof."""
+    setUp = ReceiptTests.setUp
+    fixture_scope = ReceiptTests.fixture_scope
+    job_argv = staticmethod(ReceiptTests.job_argv)
+    authorities = ReceiptTests.authorities
+
+    def fixture(self):
+        f = ReceiptTests.fixture(self)
+        value = f.value
+        repeat_root = self.retained / 'original-repeat'
+        repeat_root.mkdir()
+        repeat = copy.deepcopy(f.manifests[0])
+        repeat['directory'] = str(self.retained / 'original-repeat-synthetic-packet-root')
+        repeat['phase_seconds'] = [dict(phase=96, seconds=400.), dict(phase=97, seconds=400.)]
+        repeat_pin = save(repeat_root / 'manifest.json', repeat)
+        value['manifests'].insert(1, repeat_pin)
+        f.manifests.insert(1, repeat)
+        repeat_job = copy.deepcopy(f.jobs[0])
+        repeat_job.update(evidence=str(repeat_root), output=repeat['directory'])
+        repeat_job['argv'] = self.job_argv(repeat_job, repeat, 'original')
+        value['memory']['evidence'].insert(1, save(repeat_root / 'supervision.json', repeat_job))
+        f.jobs.insert(1, repeat_job)
+        archive = self.retained / 'fake-archive-repeat.zip'
+        archive.write_bytes(b'Synthetic repeat archive identity only; no ZIP content claim\n')
+        archive_row = dict(archive=subject.control.pin(archive), manifest=copy.deepcopy(repeat_pin))
+        archive_proof = dict(schema='cat-native-proof-archive/1', passed=True,
+            archive=copy.deepcopy(archive_row['archive']), manifest=copy.deepcopy(repeat_pin),
+            memberCount=1280, totalBytes=15360,
+            entries=[{key: row[key] for key in ['file', 'bytes', 'sha256']} for row in repeat['packets']],
+            verifiedUtc='synthetic-fixture-only')
+        archive_row['verification'] = save(repeat_root / 'archive-verification.json', archive_proof)
+        value['proofArchives'].insert(1, archive_row)
+        f.archive_proofs.insert(1, archive_proof)
+        arm = dict(passed=False, packetPairs=1280, compositions=26496,
+            rawOriginExtentChanges=0, rawAlphaChanges=0, rawRgbChanges=18,
+            rawRgbUlpViolations=18, maximumRgbUlpDistance=16,
+            rawTeamUlpViolations=0, constantTeamChanges=0, coveredDepthViolations=0,
+            illegalCrossings=0, extentChanges=0, changedColourAlphaBytes=0,
+            changedMaskBytes=0, changedShadowBytes=0, maximumMaskByteDifference=0,
+            maximumTeamUlpDistance=1, maximumDepthDifferenceMm=1, maximumCrossingOriginalGapMm=1,
+            maximumColourByteDifference=1, rawTeamChanges=8, validatedTeamPropagations=8,
+            coveredDepthChanges=24, pairCrossings=6, ambiguousCompositions=6,
+            normalExtentChanges=0, normalChangedColourBytes=18, normalChangedMaskBytes=6,
+            normalMaximumColourByteDifference=4, normalMaximumMaskByteDifference=52)
+        model = dict(schema='cat-native-variation-comparison/2', passed=False, synthetic=False,
+            actualProductionDecoderCompositorAndShadow=True, productionSourceCommit=subject.control.PRODUCTION_SOURCE,
+            productionSourceHashes=subject.control.PRODUCTION_HASHES, scenarios=copy.deepcopy(subject.SCENARIOS),
+            manifests={role: {key: row[key] for key in ['path', 'sha256']}
+                       for role, row in zip(['original', 'repeat', 'candidate'], value['manifests'])},
+            originalRepeat=copy.deepcopy(arm), originalCandidate=copy.deepcopy(arm))
+        strict = copy.deepcopy(f.report)
+        strict.update(passed=False, changedColourBytes=18, changedMaskBytes=6,
+                      maximumColourByteDifference=4, maximumMaskByteDifference=52)
+        strict_path = self.retained / 'current-strict-diagnostic.json'
+        strict_pin = dict(save(strict_path, strict), passed=False,
+                          binary=copy.deepcopy(value['comparison']['binary']))
+        strict_job = copy.deepcopy(f.invocation)
+        strict_job.update(exit_code=1)
+        strict_job['argv'][-1] = str(strict_path)
+        value['strictComparison'] = strict_pin
+        value['strictComparisonInvocation'] = save(self.retained / 'current-strict-job.json', strict_job)
+        old_candidate = save(self.retained / 'historical-first-candidate.json', dict(historicalSynthetic=True))
+        historical = copy.deepcopy(strict)
+        historical['manifests']['right'] = {key: old_candidate[key] for key in ['path', 'sha256']}
+        historical_path = self.retained / 'first-failed-strict-diagnostic.json'
+        value['strictHistoricalComparison'] = dict(save(historical_path, historical), passed=False,
+                                                  binary=copy.deepcopy(strict_pin['binary']))
+        historical_job = copy.deepcopy(strict_job)
+        historical_job['argv'][5] = old_candidate['path']
+        historical_job['argv'][-1] = str(historical_path)
+        value['strictHistoricalInvocation'] = save(self.retained / 'first-failed-strict-job.json', historical_job)
+        model_binary = self.retained / 'synthetic-legal-comparator.dll'
+        model_binary.write_bytes(b'Synthetic model2 comparator identity, never executed\n')
+        # Explicit authority substitutions for portable synthetic proof files.
+        # Real native comparator/failure pins are verified outside these tests.
+        for name, digest in [('LEGAL_COMPARATOR_SHA256', subject.control.sha(model_binary)),
+                             ('STRICT_SPEED_FAILURE_SHA256', subject.control.sha(historical_path))]:
+            patcher = patch.object(subject, name, digest)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        model_path = self.retained / 'legal-model.json'
+        value['comparison'] = dict(save(model_path, model), kind='legal-original-field-reference-v1',
+            qualityPassed=True, passed=False, originalRepeatPassed=False, candidatePassed=False,
+            binary=subject.control.pin(model_binary))
+        model_job = dict(exit_code=1, failure=None, binary=subject.control.pin(model_binary),
+            argv=['dotnet', str(model_binary), '--original', value['manifests'][0]['path'],
+                  '--repeat', value['manifests'][1]['path'], '--candidate', value['manifests'][2]['path'],
+                  '--out', str(model_path)])
+        value['comparisonInvocation'] = save(self.retained / 'legal-model-job.json', model_job)
+        value['schema'] = 'cat-native-speed-qualification/2'
+        f.report, f.strict, f.historical = model, strict, historical
+        f.invocation, f.strict_job, f.historical_job = model_job, strict_job, historical_job
+        return f
+
+    def persist(self, f, *, report=None, manifests=None, jobs=None, strict=None, historical=None,
+                invocation=None, strict_job=None, historical_job=None):
+        value = copy.deepcopy(f.value)
+        bodies = f.manifests if manifests is None else manifests
+        for row, body in zip(value['manifests'], bodies):
+            row.update(save(row['path'], body))
+        model = copy.deepcopy(f.report if report is None else report)
+        if report is None:
+            model['manifests'] = {role: {key: row[key] for key in ['path', 'sha256']}
+                                 for role, row in zip(['original', 'repeat', 'candidate'], value['manifests'])}
+        ordinary = copy.deepcopy(f.strict if strict is None else strict)
+        if strict is None:
+            ordinary['manifests'] = {role: {key: row[key] for key in ['path', 'sha256']}
+                                    for role, row in zip(['left', 'right'], [value['manifests'][0], value['manifests'][-1]])}
+        old = copy.deepcopy(f.historical if historical is None else historical)
+        for row, body in [(value['comparison'], model), (value['strictComparison'], ordinary),
+                          (value['strictHistoricalComparison'], old),
+                          (value['comparisonInvocation'], f.invocation if invocation is None else invocation),
+                          (value['strictComparisonInvocation'], f.strict_job if strict_job is None else strict_job),
+                          (value['strictHistoricalInvocation'], f.historical_job if historical_job is None else historical_job)]:
+            row.update(save(row['path'], body))
+        for row, body in zip(value['memory']['evidence'], f.jobs if jobs is None else jobs):
+            row.update(save(row['path'], body))
+        for index, row in enumerate(value['proofArchives']):
+            row['manifest'] = copy.deepcopy(value['manifests'][index])
+            proof = copy.deepcopy(f.archive_proofs[index])
+            proof['manifest'] = copy.deepcopy(row['manifest'])
+            proof['entries'] = [{key: item[key] for key in ['file', 'bytes', 'sha256']} for item in bodies[index]['packets']]
+            proof['totalBytes'] = sum(item['bytes'] for item in bodies[index]['packets'])
+            row['verification'].update(save(row['verification']['path'], proof))
+        value['timing'].update(baselinePhaseSeconds=copy.deepcopy(bodies[0]['phase_seconds']),
+                               candidatePhaseSeconds=copy.deepcopy(bodies[-1]['phase_seconds']))
+        return value
+
+    def test_schema2_legal_quality_accepts_honest_failed_raw_rgb_diagnostics_in_both_arms(self):
+        f = self.fixture()
+        with self.authorities(f):
+            self.assertIs(subject.validate_speed_receipt(f.value, f.base, SPEED_REF, root=self.root), f.value)
+        self.assertFalse(f.report['passed'])
+        self.assertFalse(f.report['originalRepeat']['passed'])
+        self.assertFalse(f.report['originalCandidate']['passed'])
+        self.assertEqual(f.report['originalCandidate']['normalMaximumMaskByteDifference'], 52)
+        self.assertEqual(f.report['originalCandidate']['maximumMaskByteDifference'], 0)
+        self.assertNotEqual(f.historical['manifests']['right'], f.strict['manifests']['right'])
+
+    def test_model_diagnostic_mixed_and_all_pass_statuses_keep_actual_job_exit_and_metadata(self):
+        f = self.fixture()
+        for repeat_passed, candidate_passed in [(True, False), (False, True), (True, True)]:
+            with self.subTest(repeat=repeat_passed, candidate=candidate_passed):
+                report = copy.deepcopy(f.report)
+                for key, passed in [('originalRepeat', repeat_passed), ('originalCandidate', candidate_passed)]:
+                    if passed:
+                        report[key].update(passed=True, rawRgbUlpViolations=0, maximumRgbUlpDistance=1)
+                report['passed'] = repeat_passed and candidate_passed
+                invocation = {**f.invocation, 'exit_code': 0 if report['passed'] else 1}
+                value = self.persist(f, report=report, invocation=invocation)
+                value['comparison'].update(passed=report['passed'], originalRepeatPassed=repeat_passed,
+                                           candidatePassed=candidate_passed)
+                with self.authorities(f):
+                    self.assertIs(subject.validate_speed_receipt(value, f.base, SPEED_REF, root=self.root), value)
+
+    def test_every_legal_identity_violation_and_native_or_final_bound_refuses_both_arms(self):
+        f = self.fixture()
+        zeros = ['rawOriginExtentChanges', 'rawAlphaChanges', 'rawTeamUlpViolations', 'constantTeamChanges',
+                 'coveredDepthViolations', 'illegalCrossings', 'extentChanges', 'changedColourAlphaBytes',
+                 'changedMaskBytes', 'changedShadowBytes', 'maximumMaskByteDifference']
+        bounded = ['maximumTeamUlpDistance', 'maximumDepthDifferenceMm',
+                   'maximumCrossingOriginalGapMm', 'maximumColourByteDifference']
+        for key in ['originalRepeat', 'originalCandidate']:
+            for field, bad in [(name, bad) for name in zeros for bad in [1, False, 0.0]] + \
+                              [(name, bad) for name in bounded for bad in [2, -1, True, 1.0]] + \
+                              [('packetPairs', 1279), ('packetPairs', 1280.0),
+                               ('compositions', 26495), ('compositions', 26496.0)]:
+                with self.subTest(arm=key, field=field, bad=bad):
+                    arm = {**f.report[key], field: bad}
+                    with self.assertRaises(ValueError):
+                        subject._legal_arm(arm)
+
+    def test_team_endpoints_unpropagated_changes_and_noninteger_diagnostics_never_receive_an_exception(self):
+        f = self.fixture()
+        for name in ['originalRepeat', 'originalCandidate']:
+            for change in [dict(rawTeamChanges=8, validatedTeamPropagations=7),
+                           dict(rawTeamChanges=-1, validatedTeamPropagations=-1),
+                           dict(rawTeamChanges=True, validatedTeamPropagations=True),
+                           dict(constantTeamChanges=1), dict(rawTeamUlpViolations=1),
+                           dict(coveredDepthChanges=True), dict(pairCrossings=-1),
+                           dict(rawRgbUlpViolations=-1), dict(maximumRgbUlpDistance=16.0)]:
+                with self.subTest(arm=name, change=change), self.assertRaises(ValueError):
+                    subject._legal_arm({**f.report[name], **change})
+
+    def test_reported_model_status_is_not_relabelled_as_quality_status(self):
+        f = self.fixture()
+        for change in [dict(passed=True), dict(passed=0), dict(rawRgbUlpViolations=0),
+                       dict(maximumRgbUlpDistance=1)]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'raw-RGB diagnostic verdict'):
+                subject._legal_arm({**f.report['originalCandidate'], **change})
+        for field, bad in [('qualityPassed', False), ('passed', True), ('passed', 0),
+                           ('originalRepeatPassed', True), ('candidatePassed', True),
+                           ('kind', 'strict-final-output-with-original-repeat-controls')]:
+            with self.subTest(metadata=field):
+                value = self.persist(f)
+                value['comparison'][field] = bad
+                with self.assertRaises(ValueError):
+                    subject._legal_gate(value, self.root)
+
+    def test_final_mask_byte_one_or_rgb_two_are_rejected_at_consumer_report_boundary_not_renderer_proof(self):
+        f = self.fixture()
+        for field, bad in [('changedMaskBytes', 1), ('maximumMaskByteDifference', 1),
+                           ('changedColourAlphaBytes', 1), ('extentChanges', 1),
+                           ('maximumColourByteDifference', 2)]:
+            with self.subTest(field=field):
+                report = copy.deepcopy(f.report)
+                report['originalCandidate'][field] = bad
+                value = self.persist(f, report=report)
+                with self.assertRaisesRegex(ValueError, 'Legal-reference'):
+                    subject._legal_gate(value, self.root)
+
+    def test_legal_model_production_source_domain_and_each_of_three_manifest_roles_are_pinned(self):
+        f = self.fixture()
+        for field, bad in [('schema', 'cat-native-variation-comparison/1'), ('synthetic', True),
+                           ('actualProductionDecoderCompositorAndShadow', False),
+                           ('productionSourceCommit', '0' * 40), ('productionSourceHashes', {}), ('scenarios', [])]:
+            with self.subTest(field=field):
+                value = self.persist(f, report={**f.report, field: bad})
+                with self.assertRaisesRegex(ValueError, 'pinned legal-reference model'):
+                    subject._legal_gate(value, self.root)
+        for role in ['original', 'repeat', 'candidate']:
+            with self.subTest(role=role):
+                report = copy.deepcopy(f.report)
+                report['manifests'][role]['sha256'] = '0' * 64
+                value = self.persist(f, report=report)
+                with self.assertRaisesRegex(ValueError, 'manifest role differs'):
+                    subject._legal_gate(value, self.root)
+
+    def test_three_independent_corpora_and_middle_original_control_source_domain_are_required(self):
+        f = self.fixture()
+        for rows in [f.value['manifests'][:2], list(reversed(f.value['manifests'])),
+                     [f.value['manifests'][0], f.value['manifests'][0], f.value['manifests'][2]]]:
+            with self.subTest(rows=rows):
+                value = self.persist(f)
+                value['manifests'] = rows
+                with self.authorities(f), self.assertRaises(ValueError):
+                    subject.validate_speed_receipt(value, f.base, SPEED_REF, root=self.root)
+        for operation in ['same-directory', 'missing-source', 'wrong-source-ref', 'missing-packet']:
+            with self.subTest(operation=operation):
+                manifests = copy.deepcopy(f.manifests)
+                if operation == 'same-directory':
+                    manifests[1]['directory'] = manifests[0]['directory']
+                elif operation == 'missing-source':
+                    manifests[1]['executed'].pop()
+                elif operation == 'wrong-source-ref':
+                    manifests[1]['executed'][0]['source_ref'] = HISTORICAL_REF
+                else:
+                    manifests[1]['packets'].pop()
+                value = self.persist(f, manifests=manifests)
+                with self.authorities(f), self.assertRaises(ValueError):
+                    subject.validate_speed_receipt(value, f.base, SPEED_REF, root=self.root)
+
+    def test_original_repeat_resource_job_and_archive_proof_cannot_be_omitted_or_relabelled(self):
+        f = self.fixture()
+        for field in ['memory', 'proofArchives']:
+            value = self.persist(f)
+            if field == 'memory':
+                value['memory']['evidence'].pop(1)
+            else:
+                value['proofArchives'].pop(1)
+            with self.subTest(missing=field), self.authorities(f), self.assertRaises(ValueError):
+                subject.validate_speed_receipt(value, f.base, SPEED_REF, root=self.root)
+        for field, bad in [('affinity', 20480), ('minimum_processAvailableCommit', 4 * subject.GIB - 1),
+                           ('minimum_systemAvailableCommit', 4 * subject.GIB - 1),
+                           ('initialMemory', dict(scopeProcessCount=4))]:
+            jobs = copy.deepcopy(f.jobs)
+            jobs[1][field] = bad
+            value = self.persist(f, jobs=jobs)
+            with self.subTest(job_field=field), self.authorities(f), self.assertRaises(ValueError):
+                subject._supervision_gate(value, f.manifests, self.root)
+        value = self.persist(f)
+        value['proofArchives'][1]['manifest'] = copy.deepcopy(value['manifests'][0])
+        with self.assertRaisesRegex(ValueError, 'archive role differs'):
+            subject._archive_gate(value, f.manifests, self.root)
+        value = self.persist(f)
+        proof = {**f.archive_proofs[1], 'passed': False}
+        row = value['proofArchives'][1]['verification']
+        row.update(save(row['path'], proof))
+        with self.assertRaisesRegex(ValueError, 'verification differs'):
+            subject._archive_gate(value, f.manifests, self.root)
+
+    def test_schema2_timing_is_original_a_versus_candidate_c_and_not_the_repeat(self):
+        f = self.fixture()
+        self.assertEqual([row['seconds'] for row in f.manifests[1]['phase_seconds']], [400., 400.])
+        subject._timing_gate(f.value, f.manifests)
+        manifests = copy.deepcopy(f.manifests)
+        for row in manifests[2]['phase_seconds']:
+            row['seconds'] = 96.
+        value = self.persist(f, manifests=manifests)
+        with self.assertRaisesRegex(ValueError, 'did not improve'):
+            subject._timing_gate(value, manifests)
+
+    def test_current_strict_diagnostic_must_exactly_match_all_five_model_normal_output_counters(self):
+        f = self.fixture()
+        for field in ['normalExtentChanges', 'normalChangedColourBytes', 'normalChangedMaskBytes',
+                      'normalMaximumColourByteDifference', 'normalMaximumMaskByteDifference']:
+            with self.subTest(field=field):
+                report = copy.deepcopy(f.report)
+                report['originalCandidate'][field] += 1
+                value = self.persist(f, report=report)
+                with self.assertRaisesRegex(ValueError, 'ordinary output differs from strict diagnostic'):
+                    subject._legal_gate(value, self.root)
+        for field, bad in [('passed', True), ('passed', 0), ('packetPairs', 1279),
+                           ('productionSourceCommit', '0' * 40), ('changedColourAlphaBytes', 1)]:
+            with self.subTest(strict_field=field):
+                value = self.persist(f, strict={**f.strict, field: bad})
+                with self.assertRaises(ValueError):
+                    subject._legal_gate(value, self.root)
+        value = self.persist(f)
+        value['strictComparison']['passed'] = True
+        with self.assertRaisesRegex(ValueError, 'ordinary strict diagnostic status'):
+            subject._legal_gate(value, self.root)
+
+    def test_model_and_both_strict_jobs_preserve_exact_exit_failure_binary_and_input_roles(self):
+        f = self.fixture()
+        for name in ['invocation', 'strict_job', 'historical_job']:
+            original = getattr(f, name)
+            cases = [{**original, 'exit_code': 0}, {**original, 'exit_code': True},
+                     {**original, 'failure': 'injected-failure'}, {**original, 'argv': original['argv'][:-1]},
+                     {**original, 'binary': {**original['binary'], 'sha256': '0' * 64}}]
+            wrong_role = copy.deepcopy(original)
+            wrong_role['argv'][3] = f.value['manifests'][1]['path']
+            cases.append(wrong_role)
+            for index, job in enumerate(cases):
+                with self.subTest(job=name, index=index):
+                    value = self.persist(f, **{name: job})
+                    with self.assertRaises(AssertionError):
+                        subject._legal_gate(value, self.root)
+        value = self.persist(f)
+        binary = Path(value['comparison']['binary']['path'])
+        binary.write_bytes(binary.read_bytes() + b'replacement\n')
+        replacement = subject.control.pin(binary)
+        invocation = {**f.invocation, 'binary': replacement}
+        value = self.persist(f, invocation=invocation)
+        value['comparison']['binary'] = replacement
+        with self.assertRaises(AssertionError):
+            subject._legal_gate(value, self.root)
+
+    def test_fixed_first_strict_failure_and_historical_candidate_remain_immutable_honest_evidence(self):
+        f = self.fixture()
+        for key in ['strictComparison', 'strictComparisonInvocation',
+                    'strictHistoricalComparison', 'strictHistoricalInvocation']:
+            with self.subTest(missing=key):
+                value = self.persist(f)
+                del value[key]
+                with self.assertRaises((ValueError, KeyError)):
+                    subject._legal_gate(value, self.root)
+        for change in [dict(passed=True), dict(sha256='0' * 64)]:
+            with self.subTest(change=change):
+                value = self.persist(f)
+                value['strictHistoricalComparison'].update(change)
+                with self.assertRaisesRegex(ValueError, 'fixed first strict speed failure'):
+                    subject._legal_gate(value, self.root)
+        value = self.persist(f, historical={**f.historical, 'changedColourBytes': 19})
+        with self.assertRaisesRegex(ValueError, 'fixed first strict speed failure'):
+            subject._legal_gate(value, self.root)
+        value = self.persist(f, historical={**f.historical, 'passed': True})
+        with patch.object(subject, 'STRICT_SPEED_FAILURE_SHA256', value['strictHistoricalComparison']['sha256']), \
+             self.assertRaisesRegex(ValueError, 'ordinary strict diagnostic status'):
+            subject._legal_gate(value, self.root)
+        value = self.persist(f)
+        old_candidate = Path(f.historical['manifests']['right']['path'])
+        old_candidate.write_bytes(old_candidate.read_bytes() + b'\n')
+        with self.assertRaisesRegex(ValueError, 'Historical strict manifest changed'):
+            subject._legal_gate(value, self.root)
+
+
 class SourceAndRetryTests(unittest.TestCase):
     def test_explicit_policy_closures_implementations_and_current_source_pins_include_every_adapter(self):
         prefix = ['speed_capture.py']

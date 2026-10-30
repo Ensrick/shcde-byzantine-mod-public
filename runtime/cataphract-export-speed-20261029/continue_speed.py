@@ -23,6 +23,9 @@ H = ROOT/'runtime/cataphract-low-memory-pilot-20261029'
 BASE_REF = 'e9210c0c928fecb132ffac1bead78d7116cf19d7'
 RUNS = ROOT/'_work/cataphract-full-variants-20261028/speed_audit_20261029'
 IMPLEMENTATION = 'frozen-all-tiles-bulk-temporary-cleanup-v1'
+LEGAL_COMPARATOR_SHA256 = '2a6292bea9e58805bdca6b11b2b30d41b254b850a6d5bac5c8f47716f9d4d2bb'
+STRICT_SPEED_FAILURE_SHA256 = '6a053013a10c06c8b7de6fa6afb62165669aba2de70fba18f769a41ec00835f5'
+LEGAL_REFERENCE_KIND = 'legal-original-field-reference-v1'
 SPEED_SOURCE_NAMES = ('continue_speed.py', 'speed_driver.py', 'speed_capture.py', 'profile_run.py', 'system_probe.py')
 SCENARIOS = [dict(action='lance_walk', phases=[96,97], width=384, height=384, groundY=240)]
 GIB = 2**30
@@ -159,7 +162,7 @@ def _strict_gate(value, root):
 
 
 def _timing_gate(value, manifests):
-    timing=value['timing']; baseline,candidate=[item['phase_seconds'] for item in manifests]
+    timing=value['timing']; baseline,candidate=manifests[0]['phase_seconds'],manifests[-1]['phase_seconds']
     _need(timing['passed'] is True and timing['baselinePhaseSeconds']==baseline and
           timing['candidatePhaseSeconds']==candidate, 'Timing must bind actual native phases')
     floor=timing['minimumImprovementFraction']
@@ -173,9 +176,9 @@ def _timing_gate(value, manifests):
 
 
 def _supervision_gate(value, manifests, root):
-    _need(value['memory']['passed'] is True and len(value['memory']['evidence'])==2, 'Both native resource jobs required')
+    _need(value['memory']['passed'] is True and len(value['memory']['evidence'])==len(manifests), 'All native resource jobs required')
     for index,(pin,manifest) in enumerate(zip(value['memory']['evidence'],manifests)):
-        job=_retained(pin,root); policy=value['policy']; baseline=index==0
+        job=_retained(pin,root); policy=value['policy']; baseline=index<len(manifests)-1
         _need(job['schema']=='cat-native-speed-supervision/1' and job['state']=='CLOSED' and
               type(job['exit_code']) is int and job['exit_code']==0 and job['reason'] is None and job['error'] is None and
               job['executedUnchanged'] is True and job['closedProfileManifest'] is True, 'Native profile did not close cleanly')
@@ -211,7 +214,7 @@ def _supervision_gate(value, manifests, root):
 
 def _archive_gate(value, manifests, root):
     rows=value['proofArchives']
-    _need(len(rows)==2, 'Retain both native proof archives')
+    _need(len(rows)==len(manifests), 'Retain all native proof archives')
     for index,(row,manifest) in enumerate(zip(rows,manifests)):
         _retained_pin(row['archive'],root)
         _need(row['manifest']==value['manifests'][index], 'Proof archive role differs')
@@ -225,12 +228,100 @@ def _archive_gate(value, manifests, root):
               isinstance(proof['verifiedUtc'],str) and bool(proof['verifiedUtc']), 'Native archive verification differs')
 
 
+def _legal_arm(arm):
+    """A separate reference predicate; the model's raw-RGB verdict stays intact.
+
+    The pinned model retains original RGB/alpha and propagates only validated
+    one-step depth/team into a legal reference. Its actual production composer
+    checks every target pixel against that reference. No mask exception or new
+    raw-RGB ULP allowance is introduced here.
+    """
+    for key,expected in (('packetPairs',1280),('compositions',26496)):
+        _need(type(arm[key]) is int and arm[key]==expected, 'Legal-reference coverage differs: '+key)
+    for key in ('rawOriginExtentChanges','rawAlphaChanges','rawTeamUlpViolations','constantTeamChanges',
+                'coveredDepthViolations','illegalCrossings','extentChanges','changedColourAlphaBytes',
+                'changedMaskBytes','changedShadowBytes','maximumMaskByteDifference'):
+        _need(type(arm[key]) is int and arm[key]==0, 'Legal-reference identity/legality failed: '+key)
+    for key in ('maximumTeamUlpDistance','maximumDepthDifferenceMm','maximumCrossingOriginalGapMm','maximumColourByteDifference'):
+        _need(type(arm[key]) is int and 0<=arm[key]<=1, 'Legal-reference native/output bound exceeded: '+key)
+    for key in ('rawTeamChanges','validatedTeamPropagations','rawRgbUlpViolations','maximumRgbUlpDistance',
+                'rawRgbChanges','coveredDepthChanges','pairCrossings','ambiguousCompositions',
+                'normalExtentChanges','normalChangedColourBytes','normalChangedMaskBytes',
+                'normalMaximumColourByteDifference','normalMaximumMaskByteDifference'):
+        _need(type(arm[key]) is int and arm[key]>=0, 'Typed nonnegative native diagnostic required: '+key)
+    _need(arm['validatedTeamPropagations']==arm['rawTeamChanges'], 'Every changed team sample must be legally propagated')
+    rgb_passed=arm['rawRgbUlpViolations']==0
+    _need(type(arm['passed']) is bool and arm['passed'] is rgb_passed and
+          ((arm['maximumRgbUlpDistance']<=1) is rgb_passed), 'Preserve the model raw-RGB diagnostic verdict')
+
+
+def _strict_diagnostic(row, invocation, left, right, root):
+    """Retain an ordinary strict result, including its honest failure status."""
+    report=_retained(row,root)
+    _need(report['schema']=='cat-low-memory-comparison/1' and report['synthetic'] is False and
+          report['actualProductionDecoderCompositorAndShadow'] is True and
+          report['productionSourceCommit']==control.PRODUCTION_SOURCE and report['productionSourceHashes']==control.PRODUCTION_HASHES and
+          report['scenarios']==SCENARIOS, 'Actual strict diagnostic production source/domain required')
+    _need(type(report['packetPairs']) is int and report['packetPairs']==1280 and
+          type(report['compositions']) is int and report['compositions']==26496, 'Strict diagnostic coverage differs')
+    for key in ('rawOriginExtentChanges','rawAlphaChanges','extentChanges','changedColourAlphaBytes','changedShadowBytes'):
+        _need(type(report[key]) is int and report[key]==0, 'Strict diagnostic native identity failed: '+key)
+    for key in ('changedColourBytes','changedMaskBytes','maximumColourByteDifference','maximumMaskByteDifference'):
+        _need(type(report[key]) is int and report[key]>=0, 'Typed strict output diagnostic required: '+key)
+    expected=report['changedMaskBytes']==0 and report['maximumMaskByteDifference']==0 and report['maximumColourByteDifference']<=1
+    _need(type(report['passed']) is bool and row['passed'] is report['passed'] and report['passed'] is expected,
+          'Preserve the ordinary strict diagnostic status')
+    for role,pin in (('left',left),('right',right)):
+        _need(report['manifests'][role]=={key:pin[key] for key in ('path','sha256')}, 'Strict diagnostic role differs')
+    binary=control._binary_pin(row['binary'],control.STRICT_COMPARATOR_SHA256)
+    _retained(invocation,root)
+    control._invocation(invocation,row['binary'],[binary,'--left',left['path'],'--right',right['path'],'--out',row['path']],
+                        0 if report['passed'] else 1)
+    return report
+
+
+def _legal_gate(value,root):
+    comparison=value['comparison'];report=_retained(comparison,root)
+    _need(comparison['kind']==LEGAL_REFERENCE_KIND and comparison['qualityPassed'] is True and
+          report['schema']=='cat-native-variation-comparison/2' and report['synthetic'] is False and
+          report['actualProductionDecoderCompositorAndShadow'] is True and
+          report['productionSourceCommit']==control.PRODUCTION_SOURCE and report['productionSourceHashes']==control.PRODUCTION_HASHES and
+          report['scenarios']==SCENARIOS, 'Actual pinned legal-reference model required')
+    rows=value['manifests']
+    for role,pin in zip(('original','repeat','candidate'),rows):
+        _need(report['manifests'][role]=={key:pin[key] for key in ('path','sha256')}, 'Legal-reference manifest role differs')
+    repeat,candidate=report['originalRepeat'],report['originalCandidate']
+    _legal_arm(repeat);_legal_arm(candidate)
+    _need(comparison['originalRepeatPassed'] is repeat['passed'] and comparison['candidatePassed'] is candidate['passed'] and
+          type(report['passed']) is bool and comparison['passed'] is report['passed'] and
+          report['passed'] is (repeat['passed'] and candidate['passed']), 'Preserve model overall/arm diagnostic statuses')
+    binary=control._binary_pin(comparison['binary'],LEGAL_COMPARATOR_SHA256)
+    _retained(value['comparisonInvocation'],root)
+    control._invocation(value['comparisonInvocation'],comparison['binary'],
+        [binary,'--original',rows[0]['path'],'--repeat',rows[1]['path'],'--candidate',rows[2]['path'],'--out',comparison['path']],
+        0 if report['passed'] else 1)
+    ordinary=_strict_diagnostic(value['strictComparison'],value['strictComparisonInvocation'],rows[0],rows[2],root)
+    for ordinary_key,normal_key in (('extentChanges','normalExtentChanges'),('changedColourBytes','normalChangedColourBytes'),
+        ('changedMaskBytes','normalChangedMaskBytes'),('maximumColourByteDifference','normalMaximumColourByteDifference'),
+        ('maximumMaskByteDifference','normalMaximumMaskByteDifference')):
+        _need(ordinary[ordinary_key]==candidate[normal_key], 'Legal model ordinary output differs from strict diagnostic')
+    historical=value['strictHistoricalComparison']
+    _need(historical['sha256']==STRICT_SPEED_FAILURE_SHA256 and historical['passed'] is False,
+          'Preserve the fixed first strict speed failure')
+    old=_retained(historical,root)
+    historical_right=control.pin(old['manifests']['right']['path'])
+    _need(historical_right['sha256']==old['manifests']['right']['sha256'], 'Historical strict manifest changed')
+    _retained_pin(historical_right,root)
+    _strict_diagnostic(historical,value['strictHistoricalInvocation'],rows[0],historical_right,root)
+
+
 def validate_speed_receipt(value, base_qualification, source_ref, *, root=ROOT):
     base=control.qualified(base_qualification['path'],base_qualification['sha256'],root=root)
     _need(base['schema']=='cat-low-memory-native-qualification/3' and control.pin(base_qualification['path'])==base_qualification,
           'Keep the complete original baseQ3 qualification')
     policy=value['policy']
-    _need(value['schema']=='cat-native-speed-qualification/1' and value['passed'] is True and
+    legal=value['schema']=='cat-native-speed-qualification/2'
+    _need(value['schema'] in ('cat-native-speed-qualification/1','cat-native-speed-qualification/2') and value['passed'] is True and
           value['core']==control.CORE and value['implementation']==implementation_for(policy) and
           value['baseQualification']==base_qualification and value['sourceRef']==source_ref, 'Unselected speed qualification')
     _need(value['continuationSources']==speed_source_pins(source_ref,policy,root=root), 'Speed continuation source changed')
@@ -240,18 +331,24 @@ def validate_speed_receipt(value, base_qualification, source_ref, *, root=ROOT):
     if 'shadowPolicy' in policy: expected_policy['shadowPolicy']=policy['shadowPolicy']
     _need(policy==expected_policy and
           policy['exrCodec'] in ('ZIP','NONE'), 'Unselected speed policy')
-    rows=value['manifests']; _need(len(rows)==2 and rows[0]['path']!=rows[1]['path'], 'Independent original/candidate roots required')
+    rows=value['manifests'];expected_count=3 if legal else 2
+    _need(len(rows)==expected_count and len({row['path'] for row in rows})==expected_count, 'Independent original/control/candidate roots required')
     manifests=[_retained(row,root) for row in rows]
-    _need(_manifest_gate(manifests[0],'original',root)==_manifest_gate(manifests[1],policy['capturePolicy'],root), 'Native packet domains differ')
-    _need(Path(manifests[0]['directory']).resolve()!=Path(manifests[1]['directory']).resolve(), 'Cannot compare a corpus with itself')
-    a,b=[dict(item['quality']) for item in manifests]
+    original_domain=_manifest_gate(manifests[0],'original',root)
+    for index,manifest in enumerate(manifests[1:],1):
+        _need(original_domain==_manifest_gate(manifest,policy['capturePolicy'] if index==len(manifests)-1 else 'original',root),
+              'Native packet domains differ')
+    _need(len({Path(item['directory']).resolve() for item in manifests})==expected_count, 'Cannot compare a corpus with itself')
+    a,b=dict(manifests[0]['quality']),dict(manifests[-1]['quality'])
     _need(a.pop('exr_codec')=='ZIP' and b.pop('exr_codec')==policy['exrCodec'] and a==b, 'Native settings changed beyond selected lossless transport')
-    tested={Path(row['path']).resolve():row for row in manifests[1]['executed']}
+    if legal: _need(manifests[1]['quality']==manifests[0]['quality'], 'Unchanged original repeat settings differ')
+    tested={Path(row['path']).resolve():row for row in manifests[-1]['executed']}
     _need(all((root/capture).resolve() in tested and
               _committed_row(tested[(root/capture).resolve()],root)==value['captureSources'][capture] and
               hashlib.sha256((root/capture).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==value['captureSources'][capture] for capture in captures),
           'Candidate capture was not executed by native proof')
-    _strict_gate(value,root); _timing_gate(value,manifests); _supervision_gate(value,manifests,root); _archive_gate(value,manifests,root)
+    (_legal_gate if legal else _strict_gate)(value,root)
+    _timing_gate(value,manifests); _supervision_gate(value,manifests,root); _archive_gate(value,manifests,root)
     qualifier=value['qualificationSources']
     _need(len(qualifier)==1 and Path(qualifier[0]['path']).resolve()==root/'runtime/cataphract-export-speed-20261029/qualify_speed.py',
           'Committed speed qualifier required')
@@ -287,7 +384,9 @@ class SpeedController:
         self.state=dict(schema='cat-speed-continuation/1',state='STARTING',source_ref=args.source_ref,
             base_source_ref=BASE_REF,core=control.CORE,source_files=control.source_pins(BASE_REF),speed_source_files=self.sources,
             native_qualification=self.base_pin,speed_qualification=self.speed_pin,started=time.time(),bank=str(self.bank),
-            attempts=[],installed=False,implementation=self.quality['implementation'])
+            attempts=[],installed=False,implementation=self.quality['implementation'],
+            speed_qualification_schema=self.quality['schema'],
+            speed_quality_strategy=(LEGAL_REFERENCE_KIND if self.quality['schema']=='cat-native-speed-qualification/2' else 'strict-final-output'))
 
     def _owned_stop(self):
         return (self.run/'STOP').exists() or time.time()-self.state['started']>=72*3600
