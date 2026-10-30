@@ -89,6 +89,9 @@ def build_receipt(args):
         value['strictHistoricalComparison'] = dict(**control.pin(args.strict_historical_comparison),
              passed=historical['passed'], binary=historical_invocation['binary'])
         value['strictHistoricalInvocation'] = control.pin(args.strict_historical_invocation)
+    if getattr(args, 'calibrate_memory', False):
+        value['memory']['measuredActionAdmission'] = consumer.measured_action_admission(
+            value['memory']['evidence'][-1], value['manifests'][-1])
     verify_archives(value['proofArchives'], manifests)
     # No local admission predicates: validates actual native output/coverage, both
     # phase improvements, closed jobs/reserves, invocation and committed sources.
@@ -115,6 +118,7 @@ def main():
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--qualification-source-ref')
     parser.add_argument('--minimum-improvement-fraction', type=float, default=.15)
+    parser.add_argument('--calibrate-memory', action='store_true')
     parser.add_argument('--quality-strategy', choices=['strict', 'legal-original-field'], default='strict')
     for name in ['repeat', 'repeat-supervision', 'strict-comparison', 'strict-invocation',
                  'strict-historical-comparison', 'strict-historical-invocation']:
