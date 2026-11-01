@@ -1,9 +1,22 @@
 # Cataphract export speed investigation
 
+**Current status, 2026-11-01:** the full export has resumed from its retained
+checkpoint with the same qualified source `fbd0d94dc` and receipt `d04fba11`.
+Hidden controller PID11320 passed three native admission samples (10.111 GiB
+physical, 26.671 GiB system commit), no game/renderer conflict and the 55-GiB
+output plus 200-GiB C: reserve check. Its first new phase completed: lance_walk
+98/128, about 49.906 seconds. All 64 samples and the frozen complete phase,
+facing and appearance domain remain selected. Native rendering is continuing;
+full closure, release integration, installation and game/author QA remain pending.
+Live pointer: `_work/cataphract-speed-audit-20261029/root/FULL_LAUNCH4.json`;
+first checkpoint proof: `root/resume_20261101/RESUME_VERIFIED.json` in that audit.
+The prior two-hour admission expiry had zero attempts and remains preserved.
+
+
 User request, 2026-10-29: find the cause of the 35–40-hour export estimate and
 speed it up without reducing animation quality.
 
-**Current status, 2026-10-30 04:45 UTC:** source `fbd0d94dc` is qualified and
+**Historical status, 2026-10-30 04:45 UTC:** source `fbd0d94dc` is qualified and
 frozen; hidden controller PID59768 has passed its actual public startup and is
 waiting for measured-action RAM admission. Lance remains 97/128; no new native
 checkpoint is claimed yet. It automatically starts when eligible, with a two-hour
