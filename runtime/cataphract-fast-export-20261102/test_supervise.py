@@ -1,0 +1,262 @@
+"""Real supervisor control flow; fake process/Job/OS boundaries, no native worker."""
+import ctypes as C
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('cat_fast_test_supervisor', HERE/'supervise.py')
+subject = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(subject)
+
+
+class Child:
+    pid, _handle = 1234, 5678
+    def __init__(self): self.code = None; self.terminated = False
+    def poll(self): return self.code
+    def terminate(self): self.terminated = True; self.code = 0
+    def wait(self, timeout):
+        assert timeout <= 10 and self.code is not None
+        return self.code
+
+
+class Boundary:
+    def __init__(self, root):
+        self.root = root; self.child = Child(); self.now = 0.; self.samples = 0
+        self.low = None; self.busy = False; self.scope = 400; self.normal = True
+        self.assignment_fails = self.affinity_fails = False
+        self.events = []; self.spawned = 0; self.closed = False
+        self.startup = {'currentJob': {'inAnyJob': False}, 'cpuTopology': {'twoPhysicalCoreTrialMask': {
+            'physicalCoreCount': 2, 'allLogicalProcessorsPresent': True}}}
+        self.k = types.SimpleNamespace(SetProcessAffinityMask=self.affinity)
+
+    def snapshot(self):
+        self.samples += 1
+        sample = dict(availablePhysical=13*subject.GIB, processAvailableCommit=30*subject.GIB,
+                      systemAvailableCommit=30*subject.GIB, scopeProcessCount=self.scope)
+        if self.low and (self.root/'run/START').exists(): sample[self.low] = 4*subject.GIB-1
+        return sample
+
+    def processes(self):
+        return [(99, 'blender.exe')] if self.busy else [(self.child.pid, 'blender.exe')] if self.spawned else []
+
+    def affinity(self, handle, mask):
+        self.events.append('affinity'); assert handle == self.child._handle and mask == 20480
+        return not self.affinity_fails
+
+    def counters(self, child):
+        assert child is self.child and (self.root/'run/START').exists()
+        self.events.append('started')
+        return dict(peak_ws=2*subject.GIB, private=3*subject.GIB, peak_commit=3*subject.GIB)
+
+    def job(self, budget):
+        self.events.append('configured')
+        boundary = self
+        class Job:
+            def usage(self): return dict(limitBytes=budget, flags=subject.JOB_FLAGS,
+                                        affinity=20480, peakJobCommitBytes=4*subject.GIB)
+            def assign(self, child):
+                assert child is boundary.child and not (boundary.root/'run/START').exists()
+                boundary.events.append('assigned')
+                if boundary.assignment_fails: raise RuntimeError('assignment rejected')
+            def close(self):
+                boundary.closed = True
+                if boundary.child.poll() is None: boundary.child.code = 0
+        return Job()
+
+    def spawn(self, command, **kwargs):
+        assert self.events == ['configured'] and not (self.root/'run/START').exists()
+        flags = subject.subprocess.CREATE_NO_WINDOW | subject.subprocess.BELOW_NORMAL_PRIORITY_CLASS
+        if self.startup['currentJob']['inAnyJob']: flags |= subject.subprocess.CREATE_BREAKAWAY_FROM_JOB
+        assert kwargs['creationflags'] == flags
+        assert kwargs['env']['DOTNET_ADD_GLOBAL_TOOLS_TO_PATH'] == 'false'
+        assert kwargs['env']['DOTNET_GENERATE_ASPNET_CERTIFICATE'] == 'false'
+        assert command[-2:] == ['--start-token', str(self.root/'run/START')]
+        self.spawned += 1
+        return self.child
+
+    def sleep(self, seconds):
+        assert 0 <= seconds <= .1
+        self.now += max(seconds, .001)
+        if self.normal: self.child.code = 0
+
+    def supervisor(self, **changes):
+        worker = self.root/'worker.py'; worker.write_text('# mock worker boundary\n')
+        args = dict(probe=self, windows=self, job_factory=self.job, spawn=self.spawn,
+                    clock=lambda: self.now, sleep=self.sleep, pin=lambda path: {'path': str(path)})
+        args.update(changes)
+        return subject.PilotSupervisor(self.root/'run', worker, **args)
+
+
+class SupervisorTests(unittest.TestCase):
+    def setUp(self):
+        subject.WORK.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix='supervisor-test-', dir=subject.WORK)
+        self.root = Path(self.temporary.name)
+        self.here = patch.object(subject, 'HERE', self.root); self.here.start()
+        self.boundary = Boundary(self.root)
+
+    def tearDown(self): self.here.stop(); self.temporary.cleanup()
+
+    def test_start_only_after_config_assignment_and_affinity_normal_exit_is_not_quality_proof(self):
+        before = dict(os.environ)
+        result = self.boundary.supervisor().run_pilot()
+        self.assertEqual(self.boundary.events, ['configured', 'assigned', 'affinity', 'started'])
+        self.assertEqual(result['state'], 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
+        self.assertTrue(result['startedTokenIssued']); self.assertTrue(self.boundary.closed)
+        self.assertEqual(result['finalJob']['peakJobCommitBytes'], 4*subject.GIB)
+        self.assertEqual(result['maximumObservedParent_private'], 3*subject.GIB)
+        token = json.loads((self.root/'run/START').read_text())
+        self.assertEqual(token['schema'], 'cat-fast-pilot-start/1')
+        self.assertEqual((token['pid'], token['supervisorPid'], token['jobCommitLimitBytes'], token['affinity']),
+                         (self.boundary.child.pid, os.getpid(), 6*subject.GIB, 20480))
+        self.assertEqual(token, result['startToken']); self.assertFalse((self.root/'run/START.pending').exists())
+        self.assertEqual(dict(os.environ), before)
+
+    def test_parent_job_requires_explicit_known_breakaway(self):
+        self.boundary.startup['currentJob'] = dict(inAnyJob=True, memoryLimitsKnown=True, limitFlags=0x2800)
+        result = self.boundary.supervisor().run_pilot()
+        self.assertEqual(result['state'], 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
+        with tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+            root = Path(directory); boundary = Boundary(root)
+            boundary.startup['currentJob'] = dict(inAnyJob=True, memoryLimitsKnown=False)
+            with patch.object(subject, 'HERE', root): result = boundary.supervisor().run_pilot()
+            self.assertEqual(result['state'], 'FAILED'); self.assertEqual(boundary.spawned, 0)
+
+    def test_windows_token_publish_never_overwrites_preexisting_token(self):
+        affinity = self.boundary.affinity
+        def stale(handle, mask):
+            result = affinity(handle, mask)
+            (self.root/'run/START').write_text('untrusted stale token')
+            return result
+        self.boundary.k.SetProcessAffinityMask = stale
+        result = self.boundary.supervisor().run_pilot()
+        self.assertEqual(result['state'], 'FAILED'); self.assertFalse(result['startedTokenIssued'])
+        self.assertEqual((self.root/'run/START').read_text(), 'untrusted stale token')
+        self.assertTrue(self.boundary.closed)
+
+    def test_each_reserve_guard_stops_owned_exit_zero_and_never_calls_it_success(self):
+        for field in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
+            with self.subTest(field=field), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+                root = Path(directory); boundary = Boundary(root); boundary.low = field
+                with patch.object(subject, 'HERE', root): result = boundary.supervisor().run_pilot()
+                self.assertEqual((result['state'], result['reason'], result['exitCode']),
+                                 ('STOPPED_BY_GUARD', 'memory-reserve', 0))
+                self.assertTrue(boundary.closed)
+
+    def test_preexisting_game_renderer_or_lost_scope_refuses_without_any_child(self):
+        self.boundary.busy = True
+        result = self.boundary.supervisor().run_pilot()
+        self.assertEqual(result['reason'], 'game-or-other-renderer')
+        self.assertEqual(self.boundary.spawned, 0)
+        # A separate run proves scope refusal independently of conflicts.
+        with tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+            root = Path(directory); boundary = Boundary(root); boundary.scope = 4
+            with patch.object(subject, 'HERE', root): result = boundary.supervisor().run_pilot()
+            self.assertEqual(result['reason'], 'host-scope-lost'); self.assertEqual(boundary.spawned, 0)
+
+    def test_budget_must_fit_available_physical_and_commit_headroom(self):
+        result = self.boundary.supervisor(job_gib=10).run_pilot()
+        self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
+        self.assertEqual(self.boundary.spawned, 0)
+
+    def test_assignment_or_affinity_failure_never_releases_start_and_cleans_own_child(self):
+        for field in ('assignment_fails', 'affinity_fails'):
+            with self.subTest(field=field), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+                root = Path(directory); boundary = Boundary(root); setattr(boundary, field, True)
+                with patch.object(subject, 'HERE', root): result = boundary.supervisor().run_pilot()
+                self.assertEqual(result['state'], 'FAILED'); self.assertFalse((root/'run/START').exists())
+                self.assertTrue(boundary.closed); self.assertEqual(boundary.child.poll(), 0)
+
+    def test_timeout_stops_only_own_child(self):
+        self.boundary.normal = False
+        result = self.boundary.supervisor(timeout=.2).run_pilot()
+        self.assertEqual(result['reason'], 'pilot-timeout'); self.assertLessEqual(result['seconds'], .3)
+        self.assertTrue(self.boundary.closed)
+
+    def test_deadline_during_job_setup_or_affinity_prevents_asset_start(self):
+        factory = self.boundary.job
+        def delayed(budget):
+            job = factory(budget); self.boundary.now = 601.; return job
+        result = self.boundary.supervisor(job_factory=delayed).run_pilot()
+        self.assertEqual(result['reason'], 'pilot-timeout'); self.assertEqual(self.boundary.spawned, 0)
+        self.assertFalse((self.root/'run/START').exists())
+        with tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+            root = Path(directory); boundary = Boundary(root); affinity = boundary.affinity
+            def late(handle, mask):
+                ok = affinity(handle, mask); boundary.now = 601.; return ok
+            boundary.k.SetProcessAffinityMask = late
+            with patch.object(subject, 'HERE', root): result = boundary.supervisor().run_pilot()
+            self.assertEqual(result['reason'], 'pilot-timeout'); self.assertEqual(boundary.spawned, 1)
+            self.assertFalse((root/'run/START').exists()); self.assertTrue(boundary.closed)
+
+    def test_owned_stop_before_start_and_while_running_preserves_guard_state(self):
+        def stop(path):
+            (self.root/'run/STOP').write_text('owned test stop'); return {'path': str(path)}
+        result = self.boundary.supervisor(pin=stop).run_pilot()
+        self.assertEqual(result['reason'], 'owned-stop'); self.assertEqual(self.boundary.spawned, 0)
+        with tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+            root = Path(directory); boundary = Boundary(root)
+            def running_stop(seconds):
+                boundary.now += seconds; (root/'run/STOP').write_text('owned test stop')
+            with patch.object(subject, 'HERE', root): result = boundary.supervisor(sleep=running_stop).run_pilot()
+            self.assertEqual((result['state'], result['reason']), ('STOPPED_BY_GUARD', 'owned-stop'))
+            self.assertTrue(boundary.closed)
+
+    def test_unknown_native_exit_remains_failed(self):
+        def finish(seconds): self.boundary.now += seconds; self.boundary.child.code = 1
+        result = self.boundary.supervisor(sleep=finish).run_pilot()
+        self.assertEqual(result['state'], 'NATIVE_FAILED'); self.assertEqual(result['exitCode'], 1)
+
+    def test_nonfinite_nonpositive_and_oversized_timeout_refuse(self):
+        for budget in (0, -1, math.inf, math.nan, True):
+            with self.subTest(budget=budget), self.assertRaises(ValueError): self.boundary.supervisor(job_gib=budget)
+        for timeout in (0, -1, 601, math.inf, math.nan, True):
+            with self.subTest(timeout=timeout), self.assertRaises(ValueError): self.boundary.supervisor(timeout=timeout)
+
+
+class Function:
+    def __init__(self, call): self.call = call
+    def __call__(self, *args): return self.call(*args)
+
+
+class JobTests(unittest.TestCase):
+    def api(self, bad=False):
+        state = types.SimpleNamespace(closed=False, limits=None)
+        def set_limits(handle, kind, pointer, length):
+            self.assertEqual((handle, kind, length), (12, 9, C.sizeof(subject.ExtendedLimit)))
+            state.limits = subject.ExtendedLimit.from_buffer_copy(C.string_at(pointer, length)); return 1
+        def query(handle, kind, pointer, length, returned):
+            C.memmove(pointer, C.byref(state.limits), length); returned._obj.value = length
+            if bad: pointer._obj.JobMemoryLimit -= 1
+            return 1
+        api = types.SimpleNamespace(SetInformationJobObject=Function(set_limits),
+              QueryInformationJobObject=Function(query), CloseHandle=Function(lambda handle: setattr(state, 'closed', True) or 1))
+        return api, state
+
+    def test_hard_job_limit_affinity_and_kill_flags_are_read_back_before_assignment(self):
+        api, state = self.api()
+        def initialize(job): job.api = api; job.handle = 12
+        with patch.object(subject.support.OwnedJob, '__init__', initialize):
+            job = subject.CappedJob(6*subject.GIB)
+            self.assertEqual(job.usage()['limitBytes'], 6*subject.GIB)
+            self.assertEqual(state.limits.BasicLimitInformation.LimitFlags, 0x2230)
+            self.assertEqual(state.limits.BasicLimitInformation.Affinity, 20480)
+            job.close(); self.assertTrue(state.closed)
+
+    def test_incorrect_native_limit_readback_closes_job_and_refuses(self):
+        api, state = self.api(bad=True)
+        def initialize(job): job.api = api; job.handle = 12
+        with patch.object(subject.support.OwnedJob, '__init__', initialize), self.assertRaisesRegex(RuntimeError, 'readback'):
+            subject.CappedJob(6*subject.GIB)
+        self.assertTrue(state.closed)
+
+
+if __name__ == '__main__': unittest.main()

@@ -1,0 +1,221 @@
+"""One pilot, a capped owned process tree, and a pre-asset START handshake.
+
+The worker must wait for --start-token before importing/loading source assets.
+The Job commit cap includes descendants, not GPU/driver memory. Parent working
+set/private counters and whole-Job commit are reported separately. No bank
+Writer, installer, desktop control, foreign-process termination, or retries.
+"""
+import argparse
+import ctypes as C
+from ctypes import wintypes as W
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+WORK = ROOT / '_work/cataphract-fast-export-20261102'
+SPEED = HERE.parent / 'cataphract-export-speed-20261029'
+sys.path.insert(0, str(SPEED))
+import profile_run as support
+from system_probe import ExtendedLimit, MemoryProbe
+
+assert Path(support.__file__).resolve() == SPEED / 'profile_run.py'
+spec = support.importlib.util.spec_from_file_location('cat_fast_supervisor_legacy', support.LEGACY)
+legacy = support.importlib.util.module_from_spec(spec)
+spec.loader.exec_module(legacy)
+GIB, AFFINITY, JOB_FLAGS = 2**30, 20480, 0x2230  # memory, affinity, priority, kill-on-close
+
+
+def source_pin(path):
+    relative = path.relative_to(ROOT).as_posix()
+    ref = subprocess.check_output(['git', '-C', str(ROOT), 'log', '-1', '--format=%H', '--', relative],
+                                  text=True, timeout=10).strip()
+    canonical = subprocess.check_output(['git', '-C', str(ROOT), 'show', ref+':'+relative], timeout=10)
+    raw = path.read_bytes()
+    if raw.replace(b'\r\n', b'\n') != canonical:
+        raise RuntimeError('Uncommitted pilot source: '+relative)
+    return dict(path=str(path), source_ref=ref, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+class CappedJob(support.OwnedJob):
+    def __init__(self, budget):
+        super().__init__()
+        try:
+            limits = ExtendedLimit()
+            limits.BasicLimitInformation.LimitFlags = JOB_FLAGS
+            limits.BasicLimitInformation.Affinity = AFFINITY
+            limits.BasicLimitInformation.PriorityClass = subprocess.BELOW_NORMAL_PRIORITY_CLASS
+            limits.JobMemoryLimit = budget
+            if not self.api.SetInformationJobObject(self.handle, 9, C.byref(limits), C.sizeof(limits)):
+                raise OSError(C.get_last_error(), 'Configure hard whole-pilot Job commit limit')
+            self.api.QueryInformationJobObject.argtypes = [W.HANDLE, C.c_int, C.c_void_p, W.DWORD, C.POINTER(W.DWORD)]
+            self.api.QueryInformationJobObject.restype = W.BOOL
+            value = self.usage()
+            if value['limitBytes'] != budget or value['flags'] != JOB_FLAGS or value['affinity'] != AFFINITY:
+                raise RuntimeError('Owned Job limit readback differs')
+        except BaseException:
+            self.close()
+            raise
+
+    def usage(self):
+        value, returned = ExtendedLimit(), W.DWORD()
+        if not self.api.QueryInformationJobObject(self.handle, 9, C.byref(value), C.sizeof(value), C.byref(returned)):
+            raise OSError(C.get_last_error(), 'Read owned pilot Job accounting')
+        if returned.value != C.sizeof(value):
+            raise RuntimeError('Unexpected owned Job accounting layout')
+        return dict(limitBytes=int(value.JobMemoryLimit), flags=int(value.BasicLimitInformation.LimitFlags),
+                    affinity=int(value.BasicLimitInformation.Affinity), peakJobCommitBytes=int(value.PeakJobMemoryUsed))
+
+
+class PilotSupervisor:
+    def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., timeout=600.,
+                 probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
+                 clock=time.monotonic, sleep=time.sleep, pin=source_pin):
+        self.run, self.worker = Path(run_root).resolve(), Path(worker).resolve()
+        if (not self.run.is_relative_to(WORK.resolve()) or self.run == WORK.resolve() or
+                not self.worker.is_relative_to(HERE) or not self.worker.is_file() or
+                self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
+            raise ValueError('Unique owned pilot run and fast-export worker script required')
+        if any(str(arg).startswith(('--start-token', '--bank', '--producer')) for arg in worker_args):
+            raise ValueError('Supervisor owns START; production bank arguments are forbidden')
+        if type(job_gib) not in (int, float) or not math.isfinite(job_gib) or job_gib <= 0:
+            raise ValueError('A finite positive whole-job commit budget is required')
+        if type(timeout) not in (int, float) or not math.isfinite(timeout) or not 0 < timeout <= 600:
+            raise ValueError('Pilot timeout must be positive and at most600 seconds')
+        self.budget, self.timeout, self.args = int(job_gib * GIB), timeout, list(worker_args)
+        if self.budget < 1:
+            raise ValueError('Whole-job commit budget must contain at least one byte')
+        self.probe, self.windows, self.job_factory, self.spawn = probe, windows, job_factory, spawn
+        self.clock, self.sleep, self.pin = clock, sleep, pin
+
+    def reason(self, sample, owned=None, admission=False):
+        if (self.run / 'STOP').exists(): return 'owned-stop'
+        if self.clock() >= self.deadline: return 'pilot-timeout'
+        if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
+        if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
+        if support.reserve_reasons(sample): return 'memory-reserve'
+        if admission and any(sample[key] < self.budget + 4*GIB for key in
+                            ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit')):
+            return 'insufficient-headroom-for-capped-pilot'
+        return None
+
+    def run_pilot(self):
+        self.run.mkdir(parents=True, exist_ok=False)
+        record = dict(schema='cat-fast-pilot-supervision/1', state='STARTING', reason=None, error=None,
+                      hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
+                      reserveBytes=4*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
+                      counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
+                      installed=False, bankWriter=False)
+        child, job, samples, outputs = None, None, None, []
+        began = self.clock(); self.deadline = began+self.timeout
+        try:
+            record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker,
+                                  SPEED/'profile_run.py', SPEED/'system_probe.py', support.LEGACY)]
+            self.probe = self.probe or MemoryProbe()
+            self.windows = self.windows or legacy.Windows()
+            record['startup'] = self.probe.startup
+            topology = self.probe.startup['cpuTopology']['twoPhysicalCoreTrialMask']
+            if topology['physicalCoreCount'] != 2 or not topology['allLogicalProcessorsPresent']:
+                raise RuntimeError('Mask20480 does not identify exactly two available physical cores')
+            flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
+            parent_job = self.probe.startup['currentJob']
+            if parent_job['inAnyJob']:
+                if not parent_job.get('memoryLimitsKnown') or not parent_job.get('limitFlags', 0) & 0x800:
+                    raise RuntimeError('Parent Job cannot explicitly release this new worker into its capped Job')
+                flags |= subprocess.CREATE_BREAKAWAY_FROM_JOB
+            initial = self.probe.snapshot(); record['initialMemory'] = initial
+            record['reason'] = self.reason(initial, admission=True)
+            if record['reason']: return record
+            token = self.run/'START'
+            command = [str(support.BLENDER), '--background', '--factory-startup', '-t', '2',
+                       '--python-exit-code', '1', '--python', str(self.worker), '--',
+                       *self.args, '--start-token', str(token)]
+            record['argv'] = command
+            environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
+                               DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
+            job = self.job_factory(self.budget)  # Configure before Popen; membership precedes START.
+            record['jobBeforeLaunch'] = job.usage()
+            record['reason'] = self.reason(self.probe.snapshot(), admission=True)
+            if record['reason']: return record
+            for name in ('stdout.log', 'stderr.log'): outputs.append((self.run/name).open('xb'))
+            child = self.spawn(command, cwd=ROOT, env=environment, stdin=subprocess.DEVNULL,
+                               stdout=outputs[0], stderr=outputs[1],
+                               creationflags=flags)
+            record['pid'] = child.pid
+            job.assign(child)
+            if not self.windows.k.SetProcessAffinityMask(int(child._handle), AFFINITY):
+                raise RuntimeError('Owned pilot affinity failed')
+            record['jobBeforeStart'] = job.usage()
+            record['reason'] = self.reason(self.probe.snapshot(), child.pid, admission=True)
+            if record['reason']: return record
+            payload = dict(schema='cat-fast-pilot-start/1', pid=child.pid, supervisorPid=os.getpid(),
+                           jobCommitLimitBytes=self.budget, affinity=AFFINITY,
+                           issuedUtc=datetime.now(timezone.utc).isoformat())
+            pending = self.run/'START.pending'
+            with pending.open('x', encoding='utf-8') as start:
+                json.dump(payload, start); start.flush(); os.fsync(start.fileno())
+            # Windows rename publishes complete contents and refuses an existing destination.
+            pending.rename(token)
+            record['startToken'] = payload
+            record.update(startedTokenIssued=True, state='RUNNING_OWNED_PILOT')
+            support.save(self.run/'SUPERVISION.json', record)
+            samples = (self.run/'samples.jsonl').open('x', encoding='utf-8')
+            while child.poll() is None:
+                tick = self.clock(); memory = self.probe.snapshot(); counters = self.windows.counters(child)
+                usage = job.usage()
+                if counters is None: break
+                for key in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
+                    record['minimum_'+key] = min(record.get('minimum_'+key, memory[key]), memory[key])
+                for key in ('peak_ws', 'private', 'peak_commit'):
+                    record['maximumObservedParent_'+key] = max(record.get('maximumObservedParent_'+key, 0), counters[key])
+                samples.write(json.dumps(dict(seconds=tick-began, memory=memory, parent=counters, job=usage))+'\n'); samples.flush()
+                record['reason'] = self.reason(memory, child.pid)
+                if record['reason']: break
+                self.sleep(max(0., .1-(self.clock()-tick)))
+        except BaseException as error:
+            record['error'] = repr(error)
+        finally:
+            cleanup = []
+            if samples is not None: samples.close()
+            if job is not None:
+                try: record['finalJob'] = job.usage()
+                except BaseException as error: cleanup.append(repr(error))
+                try: job.close()
+                except BaseException as error: cleanup.append(repr(error))
+            if child is not None:
+                try:
+                    if child.poll() is None: child.terminate()
+                    record['exitCode'] = child.wait(timeout=10)
+                except BaseException as error: cleanup.append(repr(error))
+            for output in outputs: output.close()
+            record.update(cleanupErrors=cleanup, seconds=self.clock()-began)
+            record['state'] = ('FAILED' if record['error'] or cleanup else 'STOPPED_BY_GUARD' if record['reason'] else
+                               'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' if record.get('exitCode') == 0 else 'NATIVE_FAILED')
+            support.save(self.run/'SUPERVISION.json', record)
+        return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-root', required=True, type=Path)
+    parser.add_argument('--worker', required=True, type=Path)
+    parser.add_argument('--job-gib', type=float, default=6.)
+    parser.add_argument('--timeout', type=float, default=600.)
+    parser.add_argument('worker_args', nargs=argparse.REMAINDER)
+    args = parser.parse_args(); rest = args.worker_args
+    result = PilotSupervisor(args.run_root, args.worker, rest[1:] if rest[:1] == ['--'] else rest,
+                             job_gib=args.job_gib, timeout=args.timeout).run_pilot()
+    print(json.dumps(dict(state=result['state'], reason=result['reason'], run=str(args.run_root))))
+    return 0 if result['state'] == 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
