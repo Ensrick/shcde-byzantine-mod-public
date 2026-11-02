@@ -1386,8 +1386,9 @@ class ControllerEntrypointTests(unittest.TestCase):
         self.assertEqual(admission['stableSamples'], 0)
         self.assertEqual(len(self.samples), 2)  # Startup visibility check, then actual admission.
         state = subject.control.read(self.run_root / 'STATE.json')
-        self.assertEqual(state['state'], 'FAILED_REVIEW_REQUIRED')
-        self.assertIn('admission deadline reached', state['error'])
+        self.assertEqual(state['state'], 'ADMISSION_WAIT_EXPIRED')
+        self.assertIn('admission wait expired', state['waitReason'])
+        self.assertNotIn('error', state)
         self.assertFalse((self.bank / 'LOW_MEMORY_WRITER_LOCK.json').exists())
         for name, before in self.protected.items():
             self.assertEqual(subject.control.pin(self.bank / name), before)
@@ -1397,8 +1398,7 @@ class ControllerEntrypointTests(unittest.TestCase):
         for name in ['bank', 'run_root', 'source_ref', 'qualification', 'qualification_sha256',
                      'speed_qualification', 'speed_qualification_sha256', 'admission_timeout']:
             argv += ['--' + name.replace('_', '-'), str(getattr(self.args, name))]
-        with self.boundaries(), patch.object(sys, 'argv', argv), \
-             self.assertRaisesRegex(ValueError, 'Owned STOP/72h/admission deadline reached'):
+        with self.boundaries(), patch.object(sys, 'argv', argv):
             subject.main()
         self.assert_refused_at_actual_admission()
 
@@ -1406,8 +1406,7 @@ class ControllerEntrypointTests(unittest.TestCase):
         with self.boundaries():
             controller = subject.SpeedController(self.args)
             self.assertTrue(callable(controller.run), 'A path attribute must never shadow the public run method')
-            with self.assertRaisesRegex(ValueError, 'Owned STOP/72h/admission deadline reached'):
-                controller.run()
+            controller.run()
         self.assert_refused_at_actual_admission()
 
     def test_controller_and_bank_exporter_self_attributes_cannot_shadow_their_methods(self):
@@ -1629,7 +1628,7 @@ class MeasuredAdmissionTests(unittest.TestCase):
         self.assertEqual(admission['action'], 'lance_walk')
         self.assertEqual(admission['admissionPhysicalGiB'], 9.5)
         self.assertEqual(admission['stableSamples'], 3)
-        self.assertEqual(len(entry.samples), 4)
+        self.assertEqual(len(entry.samples), 5)  # Startup, stable3, fresh post-storage observation.
         supervision = subject.control.read(entry.run_root / 'attempt_0001/SUPERVISION.json')
         self.assertEqual(supervision['reason'], 'supervisor-error')
         self.assertIn('Synthetic Popen boundary reached', supervision['error'])
@@ -1645,8 +1644,7 @@ class MeasuredAdmissionTests(unittest.TestCase):
         entry, argv = self.controller_entry_fixture(f.calibration, 'mace_walk', 0)
         with entry.boundaries(), patch.object(sys, 'argv', argv), \
              patch.object(subject.time, 'sleep', return_value=None), \
-             patch.object(subject.subprocess, 'Popen', side_effect=AssertionError('No unknown-action child')) as child, \
-             self.assertRaisesRegex(ValueError, 'Owned STOP/72h/admission deadline reached'):
+             patch.object(subject.subprocess, 'Popen', side_effect=AssertionError('No unknown-action child')) as child:
             subject.main()
         child.assert_not_called()
         admission = subject.control.read(entry.run_root / 'ADMISSION.json')
@@ -1654,9 +1652,427 @@ class MeasuredAdmissionTests(unittest.TestCase):
         self.assertEqual(admission['admissionPhysicalGiB'], 10)
         self.assertEqual(admission['stableSamples'], 0)
         self.assertFalse((entry.bank / 'LOW_MEMORY_WRITER_LOCK.json').exists())
-        self.assertEqual(subject.control.read(entry.run_root / 'STATE.json')['state'], 'FAILED_REVIEW_REQUIRED')
+        self.assertEqual(subject.control.read(entry.run_root / 'STATE.json')['state'], 'ADMISSION_WAIT_EXPIRED')
         for name, before in entry.protected.items():
             self.assertEqual(subject.control.pin(entry.bank / name), before)
+
+
+class ControllerRecoveryTests(unittest.TestCase):
+    """Real controller loop/admission/supervision; only OS/proof/native-child seams."""
+    setUp = ControllerEntrypointTests.setUp
+
+    @contextmanager
+    def recovery_boundaries(self, *, guard='memory-reserve', sentinel_second=True,
+                            native_exit=None, progress=False):
+        self.args.admission_timeout = 7200
+        clock = types.SimpleNamespace(now=0.)
+        children, jobs, sleeps, running_states = [], [], [], []
+
+        class Child:
+            pid, _handle = 700, 5
+            code = None
+
+            def poll(child):
+                return child.code
+
+            def wait(child, timeout):
+                return child.code
+
+            def terminate(child):
+                child.code = 1
+
+        class Job:
+            def __init__(job):
+                job.child = None
+                jobs.append(job)
+
+            def assign(job, child):
+                job.child = child
+
+            def close(job):
+                if job.child is not None and job.child.code is None:
+                    job.child.code = 0  # Actual Windows kill-on-close observation.
+
+        def launch(*args, **kwargs):
+            if sentinel_second and children:
+                raise RuntimeError('Synthetic second-launch boundary reached')
+            child = Child()
+            child.code = native_exit
+            children.append(child)
+            return child
+
+        def snapshot():
+            running = children and children[-1].poll() is None
+            physical = (3 if running and guard == 'memory-reserve' else 12) * subject.GIB
+            sample = dict(scopeProcessCount=510, availablePhysical=physical,
+                          processAvailableCommit=14 * subject.GIB, systemAvailableCommit=14 * subject.GIB)
+            self.samples.append(sample)
+            return sample
+
+        def census():
+            return [(701, 'blender.exe')] if (children and children[-1].poll() is None and
+                                              guard == 'game-or-renderer') else []
+
+        def counters(child):
+            running_states.append(subject.control.read(self.run_root/'STATE.json'))
+            if progress:
+                (self.bank / 'action_0').mkdir(exist_ok=True)
+                save(self.bank / 'action_0/progress.json', dict(phases_done=1,action='action_0',
+                                                              producer_commit=subject.control.CORE))
+            if guard == 'action-timeout':
+                clock.now += 4 * 3600
+            return dict(ws=5 * subject.GIB, peak_ws=5 * subject.GIB,
+                        private=6 * subject.GIB, peak_commit=6 * subject.GIB)
+
+        def sleep(seconds):
+            sleeps.append(seconds)
+            clock.now += seconds
+
+        self.probe.snapshot = snapshot
+        api = types.SimpleNamespace(processes=census, counters=counters,
+                                    k=types.SimpleNamespace(SetProcessAffinityMask=lambda *args: True))
+        with patch.object(subject.control, 'WORK', self.retained), patch.object(subject, 'RUNS', self.runs), \
+             patch.object(subject.reference, 'FROZEN', self.frozen), \
+             patch.object(subject, 'qualified_speed', return_value=self.quality), \
+             patch.object(subject, 'speed_source_pins', return_value={'synthetic/source.py': 'test-only'}), \
+             patch.object(subject.control, 'source_pins', return_value={}), \
+             patch.object(subject.legacy, 'Windows', return_value=api), \
+             patch.object(subject, 'MemoryProbe', return_value=self.probe), \
+             patch.object(subject.SpeedController, '_storage', return_value=None), \
+             patch.object(subject.profile_run, 'OwnedJob', Job), \
+             patch.object(subject.subprocess, 'Popen', side_effect=launch) as child_factory, \
+             patch.object(subject.shutil, 'disk_usage', return_value=types.SimpleNamespace(free=300 * subject.GIB)), \
+             patch.object(subject.time, 'time', side_effect=lambda: 1000. + clock.now), \
+             patch.object(subject.time, 'monotonic', side_effect=lambda: clock.now), \
+             patch.object(subject.time, 'sleep', side_effect=sleep):
+            yield types.SimpleNamespace(children=children, jobs=jobs, sleeps=sleeps,
+                                        popen=child_factory,clock=clock,api=api,sleep=sleep,
+                                        running_states=running_states)
+
+    def assert_protected(self):
+        self.assertFalse((self.bank / 'LOW_MEMORY_WRITER_LOCK.json').exists())
+        for name, before in self.protected.items():
+            self.assertEqual(subject.control.pin(self.bank / name), before)
+
+    def test_actual_loop_recovers_owned_zero_exit_without_checkpoint_after_memory_guard(self):
+        with self.recovery_boundaries() as f:
+            subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 2)
+            self.assertTrue(any(seconds > 0 for seconds in f.sleeps))
+            self.assertEqual(f.running_states[0]['state'],'RUNNING_NATIVE_ACTION')
+            self.assertEqual(f.running_states[0]['activeNative'],dict(action='action_0',pid=700,
+                attempt=str(self.run_root/'attempt_0001')))
+        first = subject.control.read(self.run_root / 'attempt_0001/SUPERVISION.json')
+        self.assertEqual(first['exit_code'], 0)
+        self.assertEqual(first['phase_count_before'], first['phase_count_after'])
+        self.assertTrue(subject.retry_allowed(first))
+        self.assertNotIn('activeNative',subject.control.read(self.run_root/'STATE.json'))
+        self.assert_protected()
+
+    def test_actual_loop_recovers_owned_zero_exit_with_forward_checkpoint_after_game_guard(self):
+        with self.recovery_boundaries(guard='game-or-renderer', progress=True) as f:
+            subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 2)
+        first = subject.control.read(self.run_root / 'attempt_0001/SUPERVISION.json')
+        self.assertGreater(first['phase_count_after'], first['phase_count_before'])
+        self.assertTrue(subject.retry_allowed(first))
+        self.assert_protected()
+
+    def test_three_zero_progress_owned_interruptions_stop_for_review_instead_of_looping_forever(self):
+        with self.recovery_boundaries(sentinel_second=False) as f:
+            subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 3)
+        state = subject.control.read(self.run_root / 'STATE.json')
+        self.assertEqual(state['state'], 'GUARD_RETRY_LIMIT_REVIEW_REQUIRED')
+        self.assertEqual(state['stalledGuards'], 3)
+        self.assertEqual(state['stalledCheckpoint'], ['action_0', 0])
+        self.assertEqual(len(list(self.run_root.glob('attempt_*/SUPERVISION.json'))), 3)
+        self.assert_protected()
+
+    def test_forward_checkpoint_resets_stalled_guard_cap(self):
+        catalog = subject.control.read(self.frozen / 'inputs.json')
+        catalog['actions'][0]['phases'] = 3
+        save(self.frozen / 'inputs.json', catalog)
+        with self.recovery_boundaries(sentinel_second=False) as f:
+            launch, counters = f.popen.side_effect, f.api.counters
+
+            def controlled_launch(*args, **kwargs):
+                if len(f.children) == 4:
+                    raise RuntimeError('Synthetic fifth-launch boundary reached')
+                return launch(*args, **kwargs)
+
+            def controlled_counter(child):
+                if len(f.children) >= 2:
+                    (self.bank / 'action_0').mkdir(exist_ok=True)
+                    save(self.bank / 'action_0/progress.json', dict(phases_done=1,action='action_0',
+                                                                  producer_commit=subject.control.CORE))
+                return counters(child)
+
+            f.popen.side_effect, f.api.counters = controlled_launch, controlled_counter
+            subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 5)
+        self.assertEqual(subject.control.read(self.run_root / 'STATE.json')['state'],
+                         'UNKNOWN_OR_ZERO_PROGRESS_STOPPED')
+        self.assert_protected()
+
+    def test_native_crash_without_owned_guard_never_retries_even_nonzero(self):
+        with self.recovery_boundaries(native_exit=11) as f:
+            subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 1)
+        record = subject.control.read(self.run_root / 'attempt_0001/SUPERVISION.json')
+        self.assertIsNone(record['reason'])
+        self.assertFalse(subject.retry_allowed(record))
+        self.assert_protected()
+
+    def test_native_zero_without_valid_closed_receipt_is_not_success_or_a_retry(self):
+        with self.recovery_boundaries(native_exit=0) as f, self.assertRaises(FileNotFoundError):
+            subject.SpeedController(self.args).run()
+        self.assertEqual(f.popen.call_count, 1)
+        self.assertEqual(subject.control.read(self.run_root / 'STATE.json')['state'], 'FAILED_REVIEW_REQUIRED')
+        self.assert_protected()
+
+    def test_stop_during_retry_cooldown_exits_cleanly_without_second_child(self):
+        with self.recovery_boundaries() as f:
+            def stopping_sleep(seconds):
+                f.sleep(seconds)
+                if f.children and f.children[-1].code is not None:
+                    (self.run_root / 'STOP').write_bytes(b'Own synthetic stop\n')
+            with patch.object(subject.time, 'sleep', side_effect=stopping_sleep):
+                subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 1)
+        self.assertEqual(subject.control.read(self.run_root / 'STATE.json')['state'], 'OWNED_STOP_OR_72H')
+        self.assert_protected()
+
+    def test_stop_on_third_ready_admission_sample_wins_before_native_launch(self):
+        with self.recovery_boundaries() as f:
+            snapshot = self.probe.snapshot
+            def stopping_snapshot():
+                sample = snapshot()
+                if len(self.samples) == 4:  # Startup then three admission samples.
+                    (self.run_root / 'STOP').write_bytes(b'Own ready-race stop\n')
+                return sample
+            self.probe.snapshot = stopping_snapshot
+            subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        self.assertEqual(subject.control.read(self.run_root / 'ADMISSION.json')['stableSamples'], 3)
+        self.assertEqual(subject.control.read(self.run_root / 'STATE.json')['state'], 'OWNED_STOP_OR_72H')
+        self.assert_protected()
+
+    def test_overall_72h_on_third_ready_sample_also_prevents_native_launch(self):
+        with self.recovery_boundaries() as f:
+            snapshot = self.probe.snapshot
+            def expired_snapshot():
+                sample = snapshot()
+                if len(self.samples) == 4:
+                    f.clock.now = subject.OVERALL_SECONDS
+                return sample
+            self.probe.snapshot = expired_snapshot
+            subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        self.assertEqual(subject.control.read(self.run_root / 'STATE.json')['state'], 'OWNED_STOP_OR_72H')
+        self.assert_protected()
+
+    def test_configured_wait_expiry_on_third_ready_sample_prevents_native_launch(self):
+        with self.recovery_boundaries(native_exit=11) as f:
+            self.args.admission_timeout=3
+            subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        self.assertEqual(subject.control.read(self.run_root/'ADMISSION.json')['stableSamples'],3)
+        self.assertEqual(subject.control.read(self.run_root/'STATE.json')['state'],'ADMISSION_WAIT_EXPIRED')
+        self.assert_protected()
+
+    def test_actual_admission_can_wait_beyond_two_hours_with_sleep_and_finite_overall_bound(self):
+        with self.recovery_boundaries(native_exit=11) as f:
+            self.args.admission_timeout = subject.OVERALL_SECONDS
+            snapshot = self.probe.snapshot
+            def recovering_snapshot():
+                sample = snapshot()
+                if f.clock.now <= 7200:
+                    sample['availablePhysical'] = 9 * subject.GIB
+                return sample
+            self.probe.snapshot = recovering_snapshot
+            # A synthetic suspended supervisor resumes hours later; the
+            # production wait still requests only two seconds per observation.
+            with patch.object(subject.time, 'sleep', side_effect=lambda seconds: setattr(f.clock,'now',f.clock.now+3601)):
+                subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count, 1)
+        admission = subject.control.read(self.run_root / 'ADMISSION.json')
+        self.assertGreater(admission['waitSeconds'], 7200)
+        self.assertEqual(admission['stableSamples'], 3)
+        self.assert_protected()
+
+    def test_optional_physical_floor_only_raises_admission_and_records_effective_threshold(self):
+        with self.recovery_boundaries() as f:
+            self.args.admission_timeout = 0
+            self.args.minimum_free_gib = 10.5
+            snapshot = self.probe.snapshot
+            def insufficient_snapshot():
+                sample = snapshot();sample['availablePhysical'] = int(10.4 * subject.GIB);return sample
+            self.probe.snapshot = insufficient_snapshot
+            subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        admission = subject.control.read(self.run_root / 'ADMISSION.json')
+        self.assertEqual(admission['admissionPhysicalGiB'], 10.5)
+        self.assertEqual(admission['qualifiedAdmissionPhysicalGiB'], 10)
+        self.assertEqual(admission['stableSamples'], 0)
+        self.assert_protected()
+
+    def test_optional_floor_never_lowers_qualified_calibration_and_invalid_values_refuse(self):
+        with self.recovery_boundaries() as f:
+            self.quality['memory'] = dict(measuredActionAdmission=dict(action='lance_walk',admissionPhysicalGiB=9.5))
+            catalog = subject.control.read(self.frozen / 'inputs.json')
+            catalog['actions'][0]['action'] = 'lance_walk'
+            save(self.frozen / 'inputs.json', catalog)
+            self.args.minimum_free_gib = .5
+            self.args.admission_timeout = 0
+            snapshot = self.probe.snapshot
+            def low_snapshot():
+                sample = snapshot();sample['availablePhysical'] = int(9.4 * subject.GIB);return sample
+            self.probe.snapshot = low_snapshot
+            subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+            for bad in [-1., float('nan'), float('inf'), True]:
+                with self.subTest(floor=bad), self.assertRaisesRegex(ValueError,'finite and nonnegative'):
+                    self.args.minimum_free_gib = bad
+                    subject.SpeedController(self.args)
+        self.assertEqual(subject.control.read(self.run_root / 'ADMISSION.json')['admissionPhysicalGiB'], 9.5)
+        self.assert_protected()
+
+    def test_guard_racing_valid_full_receipt_verifies_closure_without_restarting_closed_action(self):
+        with self.recovery_boundaries() as f:
+            counters = f.api.counters
+            def completing_counter(child):
+                (self.bank / 'action_0').mkdir(exist_ok=True)
+                save(self.bank / 'action_0/receipt.json',dict(syntheticClosedReceiptAuthority=True))
+                return counters(child)
+            f.api.counters = completing_counter
+            def closed_authority(bank,item,qualification):
+                self.assertEqual(item['action'],'action_0')
+                (self.run_root / 'STOP').write_bytes(b'Synthetic stop after closure validation\n')
+                return dict(receipt=dict(speed_qualification=subject.control.pin(self.args.speed_qualification)),
+                            receipt_pin=subject.control.pin(bank/'action_0/receipt.json'))
+            with patch.object(subject.control,'verify_closed',side_effect=closed_authority) as verify:
+                subject.SpeedController(self.args).run()
+                verify.assert_called_once()
+            self.assertEqual(f.popen.call_count,1)
+        self.assertEqual(subject.control.read(self.run_root/'STATE.json')['state'],'OWNED_STOP_OR_72H')
+        self.assert_protected()
+
+    def test_guard_racing_invalid_full_receipt_fails_for_review_instead_of_retrying(self):
+        with self.recovery_boundaries() as f:
+            counters = f.api.counters
+            def incomplete_counter(child):
+                (self.bank / 'action_0').mkdir(exist_ok=True)
+                save(self.bank / 'action_0/receipt.json',dict(syntheticInvalidReceipt=True))
+                return counters(child)
+            f.api.counters = incomplete_counter
+            with patch.object(subject.control,'verify_closed',side_effect=ValueError('Synthetic invalid closure')), \
+                 self.assertRaisesRegex(ValueError,'Synthetic invalid closure'):
+                subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count,1)
+        self.assertEqual(subject.control.read(self.run_root/'STATE.json')['state'],'FAILED_REVIEW_REQUIRED')
+        self.assert_protected()
+
+    def test_action_timeout_is_an_owned_recoverable_guard_not_a_native_crash(self):
+        with self.recovery_boundaries(guard='action-timeout') as f:
+            subject.SpeedController(self.args).run()
+            self.assertEqual(f.popen.call_count,2)
+        record=subject.control.read(self.run_root/'attempt_0001/SUPERVISION.json')
+        self.assertEqual(record['reason'],'action-timeout')
+        self.assertEqual(record['exit_code'],0)
+        self.assertTrue(subject.retry_allowed(record))
+        self.assert_protected()
+
+    def test_stop_written_during_post_admission_qualification_prevents_native_launch(self):
+        with self.recovery_boundaries() as f:
+            calls=[]
+            def qualification(*args):
+                calls.append(True)
+                if len(calls)>1:
+                    (self.run_root/'STOP').write_bytes(b'Own post-admission stop\n')
+                return self.quality
+            with patch.object(subject,'qualified_speed',side_effect=qualification):
+                subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        self.assertEqual(subject.control.read(self.run_root/'STATE.json')['state'],'OWNED_STOP_OR_72H')
+        self.assert_protected()
+
+    def test_post_wait_storage_refusal_prevents_native_launch(self):
+        with self.recovery_boundaries() as f:
+            checks=[]
+            def storage(log_root=None):
+                checks.append(log_root)
+                if log_root is not None:
+                    raise ValueError('Synthetic storage reserve lost during wait')
+            with patch.object(subject.SpeedController,'_storage',side_effect=storage), \
+                 self.assertRaisesRegex(ValueError,'reserve lost during wait'):
+                subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        self.assertEqual(len(checks),2)
+        self.assertTrue(checks[1].is_relative_to(self.run_root/'attempt_0001'))
+        self.assertEqual(subject.control.read(self.run_root/'STATE.json')['state'],'FAILED_REVIEW_REQUIRED')
+        self.assert_protected()
+
+    def test_lost_readiness_after_storage_returns_to_admission_instead_of_launching(self):
+        with self.recovery_boundaries(native_exit=11) as f:
+            snapshot=self.probe.snapshot
+            def changed_snapshot():
+                sample=snapshot()
+                if len(self.samples)==5:  # First fresh post-storage check.
+                    sample['availablePhysical']=9*subject.GIB
+                return sample
+            self.probe.snapshot=changed_snapshot
+            subject.SpeedController(self.args).run()
+            f.popen.assert_called_once()
+        first=subject.control.read(self.run_root/'attempt_0001/PRELAUNCH_0001.json')
+        second=subject.control.read(self.run_root/'attempt_0001/PRELAUNCH_0002.json')
+        self.assertFalse(first['ready'])
+        self.assertTrue(second['ready'])
+        self.assertNotEqual(first['storageEvidence'],second['storageEvidence'])
+        self.assert_protected()
+
+    def test_normal_zero_exit_still_requires_existing_full_closure_authority(self):
+        with self.recovery_boundaries(native_exit=0) as f:
+            launch=f.popen.side_effect
+            def completed_launch(*args,**kwargs):
+                (self.bank/'action_0').mkdir(exist_ok=True)
+                save(self.bank/'action_0/receipt.json',dict(syntheticValidClosedReceipt=True))
+                return launch(*args,**kwargs)
+            f.popen.side_effect=completed_launch
+            def closed(bank,item,qualification):
+                (self.run_root/'STOP').write_bytes(b'Synthetic stop after normal closure authority\n')
+                return dict(receipt=dict(speed_qualification=subject.control.pin(self.args.speed_qualification)),
+                            receipt_pin=subject.control.pin(bank/'action_0/receipt.json'))
+            with patch.object(subject.control,'verify_closed',side_effect=closed) as verify:
+                subject.SpeedController(self.args).run()
+                verify.assert_called_once()
+            f.popen.assert_called_once()
+        record=subject.control.read(self.run_root/'attempt_0001/SUPERVISION.json')
+        self.assertIsNone(record['reason'])
+        self.assertFalse(subject.retry_allowed(record))
+        self.assertFalse(record['owned_termination']['requested'])
+        self.assert_protected()
+
+    def test_public_cli_defaults_to_finite_72h_admission_and_optional_floor_zero(self):
+        argv=['continue_speed.py']
+        for name in ['bank','run_root','source_ref','qualification','qualification_sha256',
+                     'speed_qualification','speed_qualification_sha256']:
+            argv+=['--'+name.replace('_','-'),str(getattr(self.args,name))]
+        with patch.object(sys,'argv',argv),patch.object(subject,'SpeedController') as controller:
+            subject.main()
+        args=controller.call_args.args[0]
+        self.assertEqual(args.admission_timeout,72*3600)
+        self.assertEqual(args.minimum_free_gib,0.)
+        controller.return_value.run.assert_called_once()
+
+    def test_admission_wait_cannot_be_negative_noninteger_or_exceed_overall_72h(self):
+        with self.recovery_boundaries() as f:
+            for bad in [-1,72*3600+1,True,1.5]:
+                with self.subTest(timeout=bad),self.assertRaisesRegex(ValueError,'admission wait must be0..72h'):
+                    self.args.admission_timeout=bad
+                    subject.SpeedController(self.args).run()
+            f.popen.assert_not_called()
+        self.assertFalse(self.run_root.exists())
 
 
 class SourceAndRetryTests(unittest.TestCase):
@@ -1742,12 +2158,14 @@ class SourceAndRetryTests(unittest.TestCase):
                         subject.speed_source_pins(bad, root=root)
                 archive.assert_not_called()
 
-    def test_retry_requires_recognized_failure_progress_and_clean_supervisor_cleanup(self):
+    def test_retry_requires_positive_clean_owned_termination_and_recognized_guard(self):
         record = dict(exit_code=11, reason='memory-reserve', error=None,
-                      phase_count_before=97, phase_count_after=98)
+                      phase_count_before=97, phase_count_after=98,
+                      owned_termination=dict(requested=True,childWasRunning=True,jobAssigned=True,jobClosed=True))
         for reason in ['memory-reserve', 'game-or-renderer', 'action-timeout']:
             self.assertTrue(subject.retry_allowed({**record, 'reason': reason}))
-        changes = [dict(exit_code=0), dict(exit_code=True), dict(phase_count_after=97),
+        self.assertTrue(subject.retry_allowed({**record,'exit_code':0,'phase_count_after':97}))
+        changes = [dict(exit_code=True),dict(exit_code=None),
                    dict(phase_count_after=96), dict(error='unknown supervisor failure'),
                    dict(cleanupErrors=['owned cleanup failed'])]
         changes += [dict(reason=reason) for reason in ['unknown-crash', 'disk-reserve',
@@ -1755,6 +2173,12 @@ class SourceAndRetryTests(unittest.TestCase):
         for change in changes:
             with self.subTest(change=change):
                 self.assertFalse(subject.retry_allowed({**record, **change}))
+        for key in record['owned_termination']:
+            for bad in [False,1,None]:
+                with self.subTest(provenance=key,bad=bad):
+                    owned={**record['owned_termination'],key:bad}
+                    self.assertFalse(subject.retry_allowed({**record,'owned_termination':owned}))
+        self.assertFalse(subject.retry_allowed({key:value for key,value in record.items() if key!='owned_termination'}))
 
 
 if __name__ == '__main__':

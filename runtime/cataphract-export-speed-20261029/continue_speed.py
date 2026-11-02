@@ -29,6 +29,9 @@ LEGAL_REFERENCE_KIND = 'legal-original-field-reference-v1'
 SPEED_SOURCE_NAMES = ('continue_speed.py', 'speed_driver.py', 'speed_capture.py', 'profile_run.py', 'system_probe.py')
 SCENARIOS = [dict(action='lance_walk', phases=[96,97], width=384, height=384, groundY=240)]
 GIB = 2**30
+OVERALL_SECONDS = 72*3600
+MAX_STALLED_GUARDS = 3
+RECOVERABLE_GUARDS = ('memory-reserve','game-or-renderer','action-timeout')
 sys.path.insert(0, str(H))
 control = importlib.import_module('continue_bank')
 reference = importlib.import_module('reference')
@@ -427,15 +430,35 @@ def qualified_speed(path, expected_sha, base_qualification, source_ref):
 
 
 def retry_allowed(record):
-    return (type(record['exit_code']) is int and record['exit_code']!=0 and record.get('error') is None and
-            not record.get('cleanupErrors') and bool(control.retry_reason(record['reason'],record['phase_count_before'],
-                                                                          record['phase_count_after'],record['exit_code'])))
+    """Only a positively recorded, clean owned guard termination may recover.
+
+    Closing our Windows Job can return exit0. It is not native success, and a
+    partial startup has no checkpoint yet; neither prevents a bounded retry.
+    Bare exit0, native crashes and legacy records without ownership refuse.
+    """
+    before,after=record.get('phase_count_before'),record.get('phase_count_after')
+    owned=record.get('owned_termination',{})
+    return (type(record.get('exit_code')) is int and record.get('reason') in RECOVERABLE_GUARDS and
+            record.get('error') is None and not record.get('cleanupErrors') and
+            type(before) is int and type(after) is int and 0<=before<=after and
+            isinstance(owned,dict) and
+            all(owned.get(key) is True for key in ('requested','childWasRunning','jobAssigned','jobClosed')))
+
+
+class ControllerHalt(Exception):
+    """A requested or finite waiting stop, distinct from a production failure."""
+    def __init__(self,state,message):
+        super().__init__(message)
+        self.state=state
 
 
 class SpeedController:
     """One bank lock and finite supervised action attempts; no legacy mutation."""
     def __init__(self,args):
         self.args=args
+        self.minimum_free_gib=getattr(args,'minimum_free_gib',0.)
+        _need(_finite(self.minimum_free_gib) and self.minimum_free_gib>=0,
+              'Minimum free GiB must be finite and nonnegative; it may only raise admission')
         self.bank,self.run_root=Path(args.bank).resolve(),Path(args.run_root).resolve()
         self.base_pin=control.pin(args.qualification)
         _need(self.base_pin['sha256']==args.qualification_sha256, 'Base qualification launch pin changed')
@@ -453,14 +476,21 @@ class SpeedController:
             speed_quality_strategy=(LEGAL_REFERENCE_KIND if self.quality['schema']=='cat-native-speed-qualification/2' else 'strict-final-output'))
 
     def _owned_stop(self):
-        return (self.run_root/'STOP').exists() or time.time()-self.state['started']>=72*3600
+        return (self.run_root/'STOP').exists() or time.time()-self.state['started']>=OVERALL_SECONDS
+
+    def _halt_if_requested(self):
+        if self._owned_stop():
+            raise ControllerHalt('OWNED_STOP_OR_72H','Owned STOP or overall72h reached')
 
     def _protected(self):
         _need(control.pin(self.bank/'STOP')==self.state['legacy_stop'] and
               control.pin(self.bank/'execution_policy_ledger.json')==self.state['legacy_policy_ledger'],
               'Preserve old producer STOP and execution ledger')
 
-    def _storage(self):
+    def _storage(self,log_root=None):
+        log_root=self.run_root if log_root is None else Path(log_root).resolve()
+        _need(log_root.is_relative_to(self.run_root),'Storage evidence must stay in the owned run')
+        log_root.mkdir(parents=True,exist_ok=True)
         seen=set()
         for index,target in enumerate((self.bank,self.run_root)):
             anchor=target.anchor.casefold()
@@ -469,29 +499,72 @@ class SpeedController:
             command=['powershell.exe','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',
                 str(ROOT.parent/'.storage-maintenance/Invoke-AIStorageMaintenance.ps1'),'-Mode','FreeSpace',
                 '-ProtectPath',str(target),'-RequiredGiB','55']
-            with (self.run_root/f'storage_{index}.log').open('xb') as output:
+            with (log_root/f'storage_{index}.log').open('xb') as output:
                 result=subprocess.run(command,env=self.environment,stdout=output,stderr=subprocess.STDOUT,
                                       creationflags=subprocess.CREATE_NO_WINDOW)
             _need(result.returncode==0,'55GiB output and working storage reserve unavailable')
 
+    def _admission_threshold(self,item):
+        return max(physical_admission_gib(self.quality,item['action']),self.minimum_free_gib)
+
+    def _ready(self,sample,busy,item):
+        return (action_admission_ready(sample,busy,item['action'],self.quality) and
+                sample['availablePhysical']>=self._admission_threshold(item)*GIB)
+
     def _admit(self,item):
         began,stable=time.monotonic(),0
+        threshold=self._admission_threshold(item)
+        self.state.update(state='WAITING_FOR_RESOURCE_ADMISSION',waitingAction=item['action'],
+                          admissionPhysicalGiB=threshold)
+        control.save(self.run_root/'STATE.json',self.state)
         while True:
             self._protected()
             sample=self.probe.snapshot();busy=legacy.conflicts(self.api.processes())
             _need(sample['scopeProcessCount']>=100,'Unrestricted host scope required; no action launched')
-            stable=stable+1 if action_admission_ready(sample,busy,item['action'],self.quality) else 0
+            stable=stable+1 if self._ready(sample,busy,item) else 0
             control.save(self.run_root/'ADMISSION.json',dict(memory=sample,conflicts=busy,stableSamples=stable,
-                action=item['action'],admissionPhysicalGiB=physical_admission_gib(self.quality,item['action'])))
+                action=item['action'],admissionPhysicalGiB=threshold,
+                qualifiedAdmissionPhysicalGiB=physical_admission_gib(self.quality,item['action']),
+                requestedMinimumFreeGiB=self.minimum_free_gib,waitSeconds=time.monotonic()-began,
+                admissionTimeoutSeconds=self.args.admission_timeout))
+            self._halt_if_requested()  # STOP wins even when the third ready sample arrives.
+            if time.monotonic()-began>=self.args.admission_timeout:
+                raise ControllerHalt('ADMISSION_WAIT_EXPIRED','Configured resource admission wait expired')
             if stable==3: return sample
-            _need(not self._owned_stop() and time.monotonic()-began<self.args.admission_timeout,
-                  'Owned STOP/72h/admission deadline reached')
             time.sleep(2)
 
+    def _recover(self,item,record,stalled):
+        """Yield after a known owned interruption; no foreign process control."""
+        seconds=30*2**min(stalled,2)
+        self.state.update(state='WAITING_AFTER_OWNED_GUARD',recovery=dict(action=item['action'],
+            reason=record['reason'],checkpoint=record['phase_count_after'],stalledGuards=stalled,
+            maximumStalledGuards=MAX_STALLED_GUARDS,cooldownSeconds=seconds))
+        control.save(self.run_root/'STATE.json',self.state)
+        deadline=time.monotonic()+seconds
+        while time.monotonic()<deadline:
+            self._halt_if_requested()
+            self._protected()
+            time.sleep(max(0.,min(2,deadline-time.monotonic())))
+        self._halt_if_requested()
+
     def _attempt(self,folder,item,items):
-        self._admit(item)
-        qualified_speed(self.args.speed_qualification,self.args.speed_qualification_sha256,self.base_pin,self.args.source_ref)
-        _need(speed_source_pins(self.args.source_ref,self.quality['policy'])==self.sources,'Speed source changed before action')
+        admission_round=0
+        while True:
+            self._admit(item)
+            qualified_speed(self.args.speed_qualification,self.args.speed_qualification_sha256,self.base_pin,self.args.source_ref)
+            _need(speed_source_pins(self.args.source_ref,self.quality['policy'])==self.sources,'Speed source changed before action')
+            admission_round+=1
+            evidence=folder/('prelaunch_'+str(admission_round).zfill(4))
+            self._storage(evidence)  # The initial check may be hours old after admission wait.
+            self._halt_if_requested()
+            sample=self.probe.snapshot();busy=legacy.conflicts(self.api.processes())
+            _need(sample['scopeProcessCount']>=100,'Unrestricted host scope required before launch')
+            ready=self._ready(sample,busy,item)
+            control.save(folder/('PRELAUNCH_'+str(admission_round).zfill(4)+'.json'),dict(memory=sample,
+                conflicts=busy,ready=ready,admissionPhysicalGiB=self._admission_threshold(item),
+                storageEvidence=str(evidence)))
+            self._halt_if_requested()  # STOP also wins during expensive prelaunch checks.
+            if ready: break
         command=[str(profile_run.BLENDER),'--background','--factory-startup','-t','2','--python-exit-code','1',
             '--python',str(HERE/'speed_driver.py'),'--','--bank',str(self.bank),'--run-root',str(self.run_root),
             '--attempt-root',str(folder),'--action',item['action'],'--source-ref',self.args.source_ref,
@@ -502,15 +575,19 @@ class SpeedController:
             source_ref=self.args.source_ref,native_qualification=self.base_pin,speed_qualification=self.speed_pin,
             started=time.time(),reason=None,error=None,exit_code=None,phase_count_before=control.completed(self.bank,items),
             affinity=self.quality['policy']['affinity'],counterScope='Blender parent counters; physical/caller/system budgets separately sampled')
-        child,job=None,None
+        child,job,assigned=None,None,False
         try:
             with (folder/'stdout.log').open('xb') as stdout,(folder/'stderr.log').open('xb') as stderr:
                 job=profile_run.OwnedJob()
                 child=subprocess.Popen(command,cwd=ROOT,env=self.environment,stdin=subprocess.DEVNULL,
                     stdout=stdout,stderr=stderr,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-                record['pid']=child.pid;job.assign(child)
+                record['pid']=child.pid;job.assign(child);assigned=True
                 _need(bool(self.api.k.SetProcessAffinityMask(int(child._handle),self.quality['policy']['affinity'])),
                       'Owned action processor affinity unavailable')
+                self.state.update(state='RUNNING_NATIVE_ACTION',activeNative=dict(action=item['action'],
+                    pid=child.pid,attempt=str(folder)))
+                self.state.pop('waitingAction',None)
+                control.save(self.run_root/'STATE.json',self.state)
                 began,next_census=time.monotonic(),0.
                 with (folder/'samples.jsonl').open('x',encoding='utf-8') as samples:
                     while child.poll() is None:
@@ -526,8 +603,10 @@ class SpeedController:
                         elif tick-began>=4*3600: record['reason']='action-timeout'
                         elif self._owned_stop(): record['reason']='owned-stop-or-72h'
                         if tick>=next_census:
-                            if legacy.conflicts(self.api.processes(),child.pid) and not record['reason']:
+                            conflicts=legacy.conflicts(self.api.processes(),child.pid)
+                            if conflicts and not record['reason']:
                                 record['reason']='game-or-renderer'
+                                record['conflicts']=conflicts
                             self._protected()
                             for target,reserve in ((Path('C:/'),200.25*GIB),(self.bank,20.25*GIB)):
                                 if shutil.disk_usage(target).free<reserve and not record['reason']: record['reason']='disk-reserve'
@@ -538,8 +617,16 @@ class SpeedController:
             record.update(error=repr(error),reason=record['reason'] or 'supervisor-error')
         finally:
             errors=[]
+            record['owned_termination']=dict(requested=False,childWasRunning=False,
+                                             jobAssigned=assigned,jobClosed=False)
             if job is not None:
-                try: job.close()
+                try:
+                    running=child is not None and child.poll() is None
+                    record['owned_termination'].update(childWasRunning=running,
+                        requested=bool(running and assigned and record['reason'] in RECOVERABLE_GUARDS and
+                                       record['error'] is None))
+                    job.close()
+                    record['owned_termination']['jobClosed']=True
                 except BaseException as error: errors.append(repr(error))
             if child is not None:
                 try:
@@ -548,6 +635,7 @@ class SpeedController:
                 except BaseException as error: errors.append(repr(error))
             if errors:
                 record.update(cleanupErrors=errors,reason=record['reason'] or 'cleanup-failure')
+            self.state.pop('activeNative',None)
             record.update(finished=time.time(),phase_count_after=control.completed(self.bank,items))
             progress=self.bank/item['action']/'progress.json'
             record['action_checkpoint']=control.read(progress) if progress.exists() else None
@@ -563,7 +651,8 @@ class SpeedController:
     def run(self):
         _need(self.bank.is_relative_to(control.WORK.resolve()) and self.run_root.is_relative_to(RUNS.resolve()) and
               self.run_root!=RUNS.resolve() and not self.run_root.is_relative_to(self.bank), 'Owned speed bank/run paths required')
-        _need(0<=self.args.admission_timeout<=7200 and (self.bank/'STOP').is_file(), 'Keep original producer stopped')
+        _need(type(self.args.admission_timeout) is int and 0<=self.args.admission_timeout<=OVERALL_SECONDS and
+              (self.bank/'STOP').is_file(), 'Keep original producer stopped; admission wait must be0..72h')
         items=reference.read(reference.FROZEN/'inputs.json')['actions'];_need(len(items)==17,'Full17-action source catalog required')
         self.run_root.mkdir(parents=True,exist_ok=False)
         lock=self.bank/'LOW_MEMORY_WRITER_LOCK.json';acquired=False
@@ -577,7 +666,8 @@ class SpeedController:
             verified={item['action']:self._verify_closed(item) for item in items if (self.bank/item['action']/'receipt.json').exists()}
             self.state['retained_closed_actions']=[proof['receipt_pin'] for proof in verified.values()]
             self._storage()
-            budget=sum(item['phases'] for item in items)-control.completed(self.bank,items)+len(items)
+            budget=(sum(item['phases'] for item in items)-control.completed(self.bank,items)+len(items))*MAX_STALLED_GUARDS
+            stalled_checkpoint,stalled=None,0
             for index in range(1,budget+1):
                 if self._owned_stop(): self.state['state']='OWNED_STOP_OR_72H';break
                 self._protected()
@@ -586,10 +676,26 @@ class SpeedController:
                 folder=self.run_root/('attempt_'+str(index).zfill(4));folder.mkdir()
                 record=self._attempt(folder,item,items)
                 self.state['attempts'].append(control.attempt_pins(folder))
-                if record['exit_code']==0 and record['reason'] is None:
+                recoverable=retry_allowed(record)
+                if (record['exit_code']==0 and record['reason'] is None) or (recoverable and
+                        (self.bank/item['action']/'receipt.json').exists()):
                     verified[item['action']]=self._verify_closed(item)
-                elif not retry_allowed(record):
-                    self.state['state']='UNKNOWN_OR_ZERO_PROGRESS_STOPPED';break
+                    stalled_checkpoint,stalled=None,0
+                elif not recoverable:
+                    self.state['state']=('OWNED_STOP_OR_72H' if record['reason']=='owned-stop-or-72h'
+                                         else 'UNKNOWN_OR_ZERO_PROGRESS_STOPPED');break
+                else:
+                    checkpoint=(item['action'],record['phase_count_after'])
+                    if record['phase_count_after']==record['phase_count_before']:
+                        stalled=stalled+1 if stalled_checkpoint==checkpoint else 1
+                        stalled_checkpoint=checkpoint
+                    else:
+                        stalled_checkpoint,stalled=None,0
+                    if stalled>=MAX_STALLED_GUARDS:
+                        self.state.update(state='GUARD_RETRY_LIMIT_REVIEW_REQUIRED',
+                                          stalledCheckpoint=checkpoint,stalledGuards=stalled)
+                        break
+                    self._recover(item,record,stalled)
                 self.state['state']='CONTINUING_VERIFIED_PROGRESS';control.save(self.run_root/'STATE.json',self.state)
             else: self.state['state']='FINITE_ATTEMPT_BUDGET_EXHAUSTED'
             if len(verified)==len(items):
@@ -599,6 +705,8 @@ class SpeedController:
                 control.save(self.bank/'SPEED_CLOSED.json',dict(state='CLOSED_NATIVE_SPEED_BANK_NOT_INSTALLED',
                     native_qualification=self.base_pin,speed_qualification=self.speed_pin,source_ref=self.args.source_ref,
                     execution_policy_ledger=control.pin(ledger),release_gate_integration_pending=True,installed=False),exclusive=True)
+        except ControllerHalt as stop:
+            self.state.update(state=stop.state,waitReason=str(stop))
         except BaseException as error:
             self.state.update(state='FAILED_REVIEW_REQUIRED',error=repr(error));raise
         finally:
@@ -613,7 +721,9 @@ def main():
     parser=argparse.ArgumentParser()
     for name in ('bank','run-root','source-ref','qualification','qualification-sha256','speed-qualification','speed-qualification-sha256'):
         parser.add_argument('--'+name,required=True)
-    parser.add_argument('--admission-timeout',type=int,default=900)
+    parser.add_argument('--admission-timeout',type=int,default=OVERALL_SECONDS)
+    parser.add_argument('--minimum-free-gib',type=float,default=0.,
+                        help='Additional physical admission floor; never lowers qualified or commit requirements')
     SpeedController(parser.parse_args()).run()
 
 
