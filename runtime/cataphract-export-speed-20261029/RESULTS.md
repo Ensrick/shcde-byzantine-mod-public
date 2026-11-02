@@ -1,6 +1,11 @@
 # Cataphract export speed investigation
 
-**Latest status, 2026-11-01 22:28 UTC:** 232/1504 poses (15.4 percent) retained: mace_walk128 closed, lance_walk102/128, mace_rest2/72. The resumed run stopped at20:55UTC under its explicit game-or-renderer guard, after five new phases averaging51.9406s. This was not a RAM-floor stop (minimum5.62GiB physical; floor4). Historical conflicting PID was not recorded. The controller stayed stopped because frozen retry checks reject exit0, including this owned Job termination despite known guard reason and forward progress; this recovery limitation remains open, with no source change.
+**Current status, 2026-11-02:** still232/1504 poses (15.4 percent), with lance_walk102/128. The prior queue started but stopped at2026-11-01T22:31:50Z on the4GiB physical reserve before completing another pose. The confirmed controller recovery defect is corrected in source `6c822c545`:79 tests and23 independent controls passed, both baseline failure reproductions retained, real owned Windows Job exit0 reproduced. All native rendering/quality inputs remain unchanged.
+
+New immutable source qualification `83cfeca71ad085223efb3a952422b9c4e1cb2b9d54464fc6db320c9122a3169e` passed. Actual hidden controller40108 is alive, owns the bank lock and reports WAITING_FOR_RESOURCE_ADMISSION (9.083GiB free vs10.5 required at the recorded check). Wait/overall bounds72h, confirmed owned-stop retries/backoff with a3-stalled-checkpoint review limit; unknown failures remain terminal. Fresh storage and readiness are checked after waiting. Live pointer `_work/cataphract-speed-audit-20261029/root/FULL_LAUNCH6.json`; incident and limits: [RECOVERY_20261102.md](RECOVERY_20261102.md). No new phase or installation claimed. Remaining estimate18-23 productive render-hours remains conditional on the walking rate; action variation, resource pauses, closure/release/game verification are additional.
+
+
+**Historical status, 2026-11-01 22:28 UTC:** 232/1504 poses (15.4 percent) retained: mace_walk128 closed, lance_walk102/128, mace_rest2/72. The resumed run stopped at20:55UTC under its explicit game-or-renderer guard, after five new phases averaging51.9406s. This was not a RAM-floor stop (minimum5.62GiB physical; floor4). Historical conflicting PID was not recorded. The controller stayed stopped because frozen retry checks reject exit0, including this owned Job termination despite known guard reason and forward progress; this recovery limitation remains open, with no source change.
 
 Unchanged qualified export requeued as hidden controller9860 with its original two-hour admission bound. Actual admission/owned lock was verified; see `_work/cataphract-speed-audit-20261029/root/FULL_LAUNCH5.json` and `root/status_20261101T2225Z/STATUS_REQUEUED.json`. It resumes only after original source/storage/conflict/physical+commit gates pass. Conditional remaining estimate18-23 productive render-hours, based only on walking; other action rates, initialization/closure, resource pauses and release verification add uncertainty. No wall-clock finish time while waiting. Previous logs/checkpoints and installed game remain unchanged.
 
@@ -18,7 +23,7 @@ first checkpoint proof: `root/resume_20261101/RESUME_VERIFIED.json` in that audi
 The prior two-hour admission expiry had zero attempts and remains preserved.
 
 
-User request, 2026-10-29: find the cause of the 35â€“40-hour export estimate and
+User request, 2026-10-29: find the cause of the 35–40-hour export estimate and
 speed it up without reducing animation quality.
 
 **Historical status, 2026-10-30 04:45 UTC:** source `fbd0d94dc` is qualified and
@@ -51,7 +56,7 @@ No game installation is changed by this investigation.
   intervals total 561.61 seconds, 23.45% of wall time. These intervals do not
   classify every other CPU, I/O or GPU operation.
 - Earlier pilot snapshot time increased from 11.063 to 42.359 seconds; the
-  remaining non-render time was about 48â€“49 seconds in both phases.
+  remaining non-render time was about 48–49 seconds in both phases.
 - Per-pose cleanup individually removes 2,936 temporary tile objects and 170
   posed copies, together with 415 derived meshes.
 - Native CPU topology confirms the current two logical threads (mask 0xC000)
@@ -101,7 +106,7 @@ guards and ZIP float32 transport. Both exited zero; no resource floor triggered.
 
 The first candidate saves 20.38% over the two phases and 30.53% on the recurring
 phase. In the original recurring snapshot, tile deletion alone took 27.804 s.
-Original per-phase batch time was 56â€“58 s, including about 28 s in the blocking
+Original per-phase batch time was 56–58 s, including about 28 s in the blocking
 render operator, 2.4 s encoding and 1.5 s EXR readback/removal; repeated shadow
 work took 14 s. Inclusive timing scopes must not be summed.
 
@@ -225,5 +230,5 @@ not removed or reset.
 At the measured 63.102-second recurring rate, the 1,277 remaining phases are
 about **22.4 productive hours**, plus action startup/closure and resource pauses.
 This is a walking-pose projection, not a measured forecast for every death or
-combat bank. A further 9â€“11 seconds of snapshot evaluation per pose remains an
+combat bank. A further 9–11 seconds of snapshot evaluation per pose remains an
 open optimization; its graph-rebuild share has not yet been isolated.
