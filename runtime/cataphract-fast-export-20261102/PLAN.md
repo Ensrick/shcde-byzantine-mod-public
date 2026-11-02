@@ -1,0 +1,59 @@
+# Bounded fast export pilot
+
+The author resumed engineering on2026-11-02: "Ok, make it happen."
+Acceptance is under45minutes Blender-to-installed/verified graphics, bounded RAM,
+all approved animation phases/facings/appearances, and unchanged visual quality.
+This target is not yet achieved.
+
+The old production bank remains preserved at233/1504 poses. Its controller stays
+stopped; enough RAM alone does not authorize restarting the same multi-hour job.
+Original models, rigs, actions, UVs, materials and source approvals remain intact.
+
+## Selected direction
+
+1. Stage evaluated source geometry before linking any derived objects. Reuse
+   immutable geometry separately from rendered pixels, with bounded one-pose
+   residence. Source/test adapter exists; native fidelity/timing remains a gate.
+2. Read only needed scalar/color fields with compact ownership and prompt image
+   release. Source/test helper exists; whole-process memory remains a gate.
+3. Inspect actual source material graphs. Keep genuinely different geometry,
+   normals, roughness, metal and specular behavior separate. Test reuse of
+   lighting/UV/material response for eligible albedo-only appearances. A naive
+   color multiply is not a qualified substitute for the existing shaders.
+4. Batch facings and reuse render scene/material state after the representation
+   proves fidelity. Preserve complete phase coverage and native team colors.
+5. Stream native packing and invalidate only changed dependencies. A new GUI,
+   controller or documentation commit must not invalidate unchanged art.
+
+The existing sampling-only profile projects4.4hours for the full component job,
+so geometry cleanup, aliasing and smaller buffers alone are insufficient. The
+appearance/render workload must be reduced without dropping requested content.
+
+## Pilot safety
+
+- One hidden owned Blender child; no user/foreign processes stopped.
+- Explicit worker-start token released only after Job assignment and a hard
+  whole-job commit cap, default6GiB. No asset loading before that token.
+- BelowNormal priority, two physical CPU cores, finite10minute pilot timeout.
+- Sample host physical/caller/system commit floors at4GiB and stop only owned
+  descendants. Retain truthful termination and resource evidence, including
+  guard-induced exit0. Hard allocation limits complement reactive sampling.
+- Run required storage/retention preflights before any disposable art review.
+  Keep original/editable/provenance assets outside review storage; remove owned
+  full-frame scratch after verified evidence/deliverable is retained.
+- Source commits and independent reviews precede native pilot execution.
+
+## Initial gates
+
+The source-only geometry and buffer controls do not prove native quality or a
+45-minute export. Start with a finite source/material inspection, then one
+representative pose/facing with all relevant pass associations measured.
+Compare against the real prior native reference, not only against a synthetic
+shader equation. Reject unsupported/nonlinear source materials rather than
+quietly recoloring them. Measure source preparation, rendering, finishing,
+packing, memory and projected full-bank cost separately.
+
+Only a candidate that preserves the approved appearance and has an evidenced
+path to the complete time/memory budget proceeds to the full export. Installation
+uses the existing locked committed-source route, preserves the working game and
+rollback, and requires actual supported silent startup before author testing.

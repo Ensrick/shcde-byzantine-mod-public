@@ -1,0 +1,67 @@
+"""Finite native-reference contexts for profiling and material-transfer pilots.
+
+Source preparation and all original material/pose/render mathematics are reused.
+Unselected catalog entries are omitted from derived geometry, although source
+preparation still visits the catalog. It is pruned before snapshots. This is a subset pilot,
+not a complete bank or a qualification of omitted appearances.
+"""
+from pathlib import Path
+import importlib.util
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('cat_fast_staged_snapshot', HERE / 'snapshot.py')
+staged = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(staged)
+
+
+class SelectiveCapture(staged.LowMemoryCapture):
+    def __init__(self, item, scratch, *, selected):
+        self.selected_keys = tuple(dict.fromkeys(selected))
+        if not self.selected_keys or len(self.selected_keys) > 10:
+            raise ValueError('Pilot must explicitly select one to ten native contexts')
+        super().__init__(item, scratch, mask_mode='native')
+        absent = set(self.selected_keys) - self.cases.keys()
+        if absent:
+            raise ValueError('Unknown native contexts: ' + ', '.join(sorted(absent)))
+        self.cases = {key: self.cases[key] for key in self.selected_keys}
+        expected = {name for case in self.cases.values() for name in case['objects']}
+        if set(self.sources) != expected:
+            raise RuntimeError('Subset source union differs from selected full actors')
+        self._hide_all_renderables()
+
+    def _hide_all_renderables(self):
+        # Session selection visits every donor; the last unselected donor may
+        # remain visible but is intentionally absent from our source union.
+        for ob in self.s.objects:
+            if ob.type in ('MESH', 'CURVE'):
+                ob.hide_render = True
+
+    def snapshot(self, frame):
+        super().snapshot(frame)
+        # A source callback can reveal a donor. Only the later native activate/
+        # batch method may make selected posed clones/tiles renderable.
+        self._hide_all_renderables()
+
+    def assert_render_isolation(self):
+        allowed = {ob.as_pointer() for ob in self.clones.values()}
+        allowed.update(ob.as_pointer() for group in self.tiles.values() for ob in group.values())
+        unexpected = [ob.name for ob in self.s.objects if ob.type in ('MESH', 'CURVE')
+                      and not ob.hide_render and ob.as_pointer() not in allowed]
+        if unexpected:
+            raise RuntimeError('Unsnapshotted source geometry is renderable: ' + ', '.join(unexpected))
+
+    def add(self, key, *args, **kwargs):
+        result = super().add(key, *args, **kwargs)
+        if key not in self.selected_keys:
+            case = self.cases[key]
+            case['objects'] = set()
+            case['slots'] = {}
+            case['groups'] = {}
+        return result
+
+    def diagnostics(self):
+        value = super().diagnostics()
+        value.update(frozen_snapshot_and_batch=False, frozen_batch=True,
+                     snapshot_policy='stage-all-evaluations-before-linking-v1',
+                     selected_contexts=list(self.selected_keys), complete_bank=False)
+        return value
