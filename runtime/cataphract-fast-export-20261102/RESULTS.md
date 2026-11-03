@@ -928,3 +928,52 @@ Main, images, metadata and execution-input cleanup passes. No compact actor
 file, GPU response result, final pixel promotion or full export follows.
 The installed0.1.1 DDS candidate and G0/S1/S2 native QA remain pending; the
 complete45-minute scope is still unmet.
+## Native frozen API passes; original phase reference is materialized
+
+f651 native205310 completes copy/write/source close/append/A-B-A bindings/
+close with exact initial/final A fields and original factory state. Precise
+Library retirement reads users1/extraTrue to0/False then removes only that ID.
+All65 code+5 supervisor+10 execution pins and the70503-byte file verify in two
+independent audits. Native cost12.97s, physical200896512bytes, Job206966784bytes;
+zero renders. Full B fields were not separately verified in this first fixture.
+
+The lower-memory saved-scene probe211041 opens only the exact241560399-byte
+lance-walk source, SHA653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd.
+Its sole unsupported saved predicate is an empty sequencer container: zero
+strips, animation absent, one view layer and no library. Source bytes remain
+exact;16.58s, physical676347904bytes/Job707018752bytes. This observes the saved
+file, not the post-constructor Scene. The production call audit finds no direct
+sequencer sanitation; disabling render.use_sequencer does not remove the container.
+
+aae55 native211940 qualifies only an empty disabled editor. The source editor
+remains exact, the copied editor has a different pointer and is cleared through
+the public API, and the loaded editor remains absent. Source, native fields,
+Library and complete factory cleanup all pass.11.50s, physical200273920bytes,
+Job207106048bytes. Source/Exec/file pins independently verify. Actual actor
+extraction still awaits this support plus texture/vertex-color qualification.
+
+The preserved233-pose bank contains all80 streams at lance_walk96. Reviewed
+614353 extracts its640 original packets using the existing reference.packet
+path and exact retained e921 phase96 policy. The result is baseline-only:
+27658306 encoded bytes,29712384 actual allocated bytes on C:,13.78s. Every
+output hash matches its original index entry; all201 before/after proofs match.
+Only the selected phase is copied. Source bank bytes and original recipe remain
+unchanged. Manifest precedes the complete receipt. Evidence:
+bank_reference_lance_walk96_20261103 and
+shield_response_reuse_source/bank_reference_source/MATERIALIZED_REFERENCE_AUDIT.json.
+
+Reuse the tracked low-memory comparison/Comparator.dll (qualified6d64b96e)
+unchanged, not the abandoned untracked fast-export comparator. A later paired
+640-packet dataset can explicitly reuse624 companions and supply16 measured
+shield candidates; it must label that partial measurement coverage. It does
+not become a fresh592-view capture by performing13248 compositions. Require
+the existing exact alpha/mask/extents/shadow gates, RGBmax1, plus an external
+raw-team zero-change check. These originals use packed1536-wide films, whereas
+the current shield experiment uses a single768 canvas; their RNG/film basis
+and missing float32/lobe fields prevent treating them as matched-film A/A proof.
+
+Source audit identifies one actual VERTEX_COLOR node and two ColorRamps among
+39 material copies. Native copy/writer remain unchanged; typed image-user,
+packed-image, ramp and color-binding witnesses are now reviewed10641 source.
+The tiny textured copy/write/load fixture and actor/GPU/complete-time gates
+remain pending. No complete45-minute path or installed native QA is promoted.
