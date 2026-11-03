@@ -172,6 +172,7 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
         result["second_pose_pool_objects"]=len(cap._slots[0]["objects"])
         result["catalog_before_close"]=cap.render_catalog.report()
         result["pool_close"]=cap.close()
+        result["owner_close_receipts"]=[owner.close_receipts for owner in owners]
         need(result["pool_close"]["complete"],"Actual pool/catalog close incomplete")
         need(capture_layout(cap)==before_layout,"Protected source/case/clone dictionaries changed")
         after_geometry={name:signature(obj) for name,obj in (*sources.items(), *[("clone_"+n,o) for n,o in clones.items()])}

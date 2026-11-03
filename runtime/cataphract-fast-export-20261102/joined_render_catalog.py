@@ -218,15 +218,18 @@ class JoinedRenderCatalog(SourceRenderCatalog):
         return {key:set(values) for key,values in self.borrowed.items()}
 
     def release_pose(self):
+        owner_cleanup = None
         if self.owner is not None:
-            result = self.owner.close(preserved_ids=self._preserved_ids())
-            if result.get("complete") is not True or result.get("remaining_owned_ids") != 0:
+            owner_cleanup = self.owner.close(preserved_ids=self._preserved_ids())
+            if owner_cleanup.get("complete") is not True or owner_cleanup.get("remaining_owned_ids") != 0:
                 raise RuntimeError("Joined catalog owner cleanup incomplete")
             self.owner = None
         self.records.clear(); self.case_ids.clear(); self.states.clear()
         self.borrowed = dict(objects=set(), meshes=set())
         self.build_receipt = None; self.requested_entries.clear()
-        return super().release_pose()
+        result = super().release_pose()
+        if owner_cleanup is not None: result["owner_cleanup"] = owner_cleanup
+        return result
 
     def _preserved_ids(self):
         preserved = {kind:tuple(values.values()) for kind,values in self.capture._owned.items()}
@@ -234,7 +237,8 @@ class JoinedRenderCatalog(SourceRenderCatalog):
         return preserved
 
     def close(self):
-        result = super().close()
+        result = self.release_pose()
+        self.closed = True
         self.external_materials.clear()
         return result
 

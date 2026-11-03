@@ -125,6 +125,17 @@ class JoinedTests(unittest.TestCase):
             cap._own("meshes", owner.prototype.data)
         cap.close()
 
+    def test_pool_close_retains_primitive_owner_preservation_receipt(self):
+        cap,catalog,owner=fixture();catalog.prepare_pose()
+        close=owner.close
+        def observed_close(**kwargs):
+            result=close(**kwargs)
+            result["preserved_client_users_and_incoming_refs_unchanged"]=True
+            return result
+        owner.close=observed_close
+        result=cap.close()
+        self.assertTrue(result["render_catalog"]["owner_cleanup"]["preserved_client_users_and_incoming_refs_unchanged"])
+
     def test_new_pose_closes_catalog_after_parking_before_original_snapshot_replacement(self):
         cap, catalog, owner = fixture(); catalog.prepare_pose(); slot = base.real_slot(cap)
         cap._stage_pool(["horse_Bay__face_0"])
