@@ -671,3 +671,43 @@ lifetime, full592-view speed and memory remain native gates. The first selected
 attempt was correctly refused before START at9.164GiB available versus9.25GiB
 required. A retry uses a stricter5GiB Job cap and the unchanged4GiB host reserve.
 No production bank, installed runtime or approved source asset was changed.
+
+## Full direct readback: bounded, little speed gain, final quality gate failed
+
+Committed516853 full592 run direct_full_20261103T150218Z completes all24 groups
+with source/image/Exec/ownership cleanup passing. Pure stream45.250s versus
+46.032s original (1.70% reduction); render plus read26.499s, scope67.250s
+including21.891s policy checks. Whole worker242.172s, supervisor247.000s,
+resident peak3289800704bytes, Job5465243648bytes below its5.25GiB cap.
+All79 executed source pins and592 packet extents/SHAs/ranges pass independently.
+One outer render session is created and freed, with no live handles or errors.
+
+All592 headers, alpha fields and coverage are exact against the closed454b
+reference. Stored fields are entirely exact146/592; sparse differences include
+1334 RGB half values, three TEAM half values and7275 depth codes (maximum1mm).
+Component-only RGB8 diagnostics reach maximum1, but the actual existing C#
+compositor rejects the candidate:12241/13248 complete sprites are exact,
+1900 color bytes change (maximum12), and219 mask bytes change (maximum61).
+Alpha, shadows and extents remain exact. The final-composition failure is
+preserved; do not widen its tolerance or infer acceptance from raw-layer bounds.
+Depth-order amplification is being investigated, not yet established as cause.
+Both compared cached inputs retain the separate FAILED_STRICT_PHASE96_UV36
+qualification limit. No rendering/quality/bank/install promotion follows.
+Evidence: numeric/DIRECT_COMPARISON.json, pool_readback_integration_source/
+FULL_NATIVE_AUDIT.json, native_composer_source/existing_direct_inputs_20261103a/
+DIRECT_COMPOSITION.json. Source and prepared-payload bookends pass after C#.
+
+These HBP qualification timings include synchronous L6 compression and per-packet
+decode/verification. They are not production encoding floors: PhaseExporter
+already uses bounded two-worker L1 encoding, a phase spool and the original bank
+writer, retaining compressed CLY bytes without export-side DDS conversion.
+The full-variant runtime currently decodes/depth-composes CLY/CSH and uploads
+RGBA32 on a cache miss; it does not use the generic units' DDS atlas loader.
+The actual complete PhaseExporter timing remains a required measurement.
+
+The next action-lifetime API prerequisite d303a3fd passes actual three-job
+Mesh/material/visible-shape A/B/A replacement with one live outer session,
+bit-exact stock Combined references and protected Main/source/context cleanup.
+Supervisor2.620s, Job312602624bytes. This asset-free fixture establishes only
+the native lifetime mechanism; real actor persistence and quality are separate.
+Evidence: pose_api_20261103T151914Z. The45-minute goal remains unmet.
