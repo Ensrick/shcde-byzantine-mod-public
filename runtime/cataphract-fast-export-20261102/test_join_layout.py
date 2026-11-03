@@ -1,10 +1,11 @@
 """Pure numeric contract tests; not a native Blender join qualification."""
 import copy
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
-from join_layout import compile_layout, exact_topology, identity_layout, MAX_BYTES
+from join_layout import compile_layout, exact_topology, identity_layout, matches_topology, MAX_BYTES
 
 
 def topology(name, ordinal, count, edges, vertices, loop_edges, starts, sizes, dtype=np.int32):
@@ -28,6 +29,31 @@ def compiled(parts=None):
 
 
 class Tests(unittest.TestCase):
+    def test_warm_topology_match_hashes_cold_validated_bytes_without_rechecking_faces(self):
+        member=fixture()[0][0];key=exact_topology(member);compiled_key=compiled().source_topology_keys[3]
+        with patch("join_layout._check",side_effect=AssertionError("Cold connectivity must not repeat")):
+            self.assertTrue(matches_topology(member,key))
+            self.assertTrue(matches_topology(member,compiled_key))
+
+    def test_warm_topology_match_rejects_any_changed_edge_loop_winding_dtype_or_count(self):
+        original=fixture()[0][0];key=exact_topology(original)
+        for change in ("edge","loop","winding","dtype","count"):
+            member=copy.deepcopy(original)
+            if change=="edge":member["edge_vertices"][0]=[1,0]
+            elif change=="loop":member["loop_edges"][0]=1
+            elif change=="winding":member["loop_vertices"][:]=member["loop_vertices"][::-1]
+            elif change=="dtype":member["loop_edges"]=member["loop_edges"].astype(np.int64)
+            else:member["vertex_count"]+=1
+            with self.subTest(change=change):self.assertFalse(matches_topology(member,key))
+
+    def test_warm_topology_match_refuses_malformed_types_key_or_budget(self):
+        member=fixture()[0][0];key=exact_topology(member)
+        for bad in (None,"x"*64,key.upper(),"0"*63):
+            with self.assertRaises(ValueError):matches_topology(member,bad)
+        member["loop_edges"]=member["loop_edges"].astype(float)
+        with self.assertRaises(ValueError):matches_topology(member,key)
+        with self.assertRaises(ValueError):matches_topology(fixture()[0][0],key,maximum_bytes=1)
+
     def test_native_reorder_and_cyclic_rotation_compile_all_four_domains(self):
         layout=compiled()
         expected={

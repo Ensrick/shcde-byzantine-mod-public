@@ -92,6 +92,23 @@ def exact_topology(value, *, maximum_bytes=MAX_BYTES):
     return _key(arrays, counts)
 
 
+def matches_topology(value, proven_key, *, maximum_bytes=MAX_BYTES):
+    """Compare bytes to a caller's previously validated cold topology key.
+
+    This proves equality only. It does not qualify a new topology or repeat
+    connectivity/face checks: the supplied key must come from exact_topology
+    or a compiled layout. Changed topology returns False for caller fallback.
+    """
+    budget = _budget(maximum_bytes)
+    if (type(proven_key) is not str or len(proven_key) != 64
+            or any(char not in "0123456789abcdef" for char in proven_key)):
+        raise ValueError("Previously validated lowercase SHA256 topology key required")
+    arrays, counts = _inspect(value)
+    if sum(a.nbytes for a in arrays.values()) > budget:
+        raise ValueError("Topology comparison exceeds array budget")
+    return _key(arrays, counts) == proven_key
+
+
 def _readonly(array):
     # A bytes-backed view cannot be made writable by setflags(write=True).
     return np.frombuffer(array.tobytes(), dtype=array.dtype).reshape(array.shape)
