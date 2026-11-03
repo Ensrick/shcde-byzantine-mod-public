@@ -275,6 +275,22 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
              name + " cleanup incomplete")
         result[name] = primitive(receipt)
 
+    def milestone(label):
+        # Keep lifecycle facts independently of the final full receipt. Do not
+        # stringify native IDs or repair a contaminated producer receipt.
+        keys = ("complete", "errors", "cleanup_errors", "phase_order", "render_attempts",
+            "source_main_before_own_cleanup_exact", "source_inputs_exact", "source_factory_exact",
+            "loader_factory_exact", "final_factory_exact", "builder_cleanup", "source_cleanup", "loader_cleanup",
+            "library")
+        row = {key: result[key] for key in keys if key in result}
+        names = result.get("write", {}).get("material_names", ())
+        need(len(names) <= 512, "Bounded material-name diagnostic exceeded")
+        row.update(schema="cat-frozen-api-milestone/1", label=label,
+            receipt_material_name_types=[type(value).__name__ for value in names],
+            receipt_material_names_are_strings=all(type(value) is str for value in names),
+            quality_equivalence_verified=False, promoted=False)
+        publish(out / "API_MILESTONE.json", row)
+
     try:
         stage("frozen_api.before_source")
         source = make_source(bpy, np, cycles, out)
@@ -342,9 +358,11 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         closed(source, "source_cleanup"); source = None
         need(factory_snapshot(bpy) == before, "Source stage did not restore factory Main/users/context")
         result["source_factory_exact"] = True; result["phase_order"].append("source_closed_before_load")
+        milestone("source_closed_before_load")
         stage("frozen_api.before_clean_load")
         loader = api.FrozenPoseLoader(bpy, np, path, expected)
         scene = loader.load(); result["phase_order"].append("loaded_in_clean_factory")
+        milestone("loader_loaded")
         result["loaded_self_layer"] = check_layer(scene)
         result["load_verification"] = primitive(loader.verify())
         need(result["load_verification"].get("complete") is True, "Frozen API loaded fields differ")
@@ -374,6 +392,9 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         except BaseException as error:
             result["cleanup_errors"].append("factory: " + repr(error))
     result["complete"] = not result["errors"] and not result["cleanup_errors"] and result.get("loader_factory_exact") is True
+    try: milestone("fixture_closed_before_serialization")
+    except BaseException as error:
+        result["errors"].append("milestone: " + repr(error)); result["complete"] = False
     return primitive(result)
 
 
@@ -411,7 +432,8 @@ def main():
         result = run_fixture(bpy, np, cycles, out, stages)
     except BaseException as error:
         result = dict(complete=False, errors=["fixture entry: " + repr(error)], cleanup_errors=[],
-            source_ownership_unverified=True, render_attempts=0, quality_equivalence_verified=False, promoted=False)
+            source_ownership_unverified=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
+            failure_traceback=bounded_traceback(), durable_milestone="API_MILESTONE.json")
     try:
         execution.verify("frozen_api_final_close")
         loaded = [Path(module.__file__) for module in tuple(sys.modules.values())

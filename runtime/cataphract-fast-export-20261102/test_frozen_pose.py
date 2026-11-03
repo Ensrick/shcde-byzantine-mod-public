@@ -550,6 +550,72 @@ class OwnerTests(unittest.TestCase):
 
 
 class FileBoundaryTests(unittest.TestCase):
+    def test_committed_loader_append_alias_pollutes_receipt_current_copy_preserves_strings(self):
+        reference = "eacef5030c43e298ed02edda9046e173ce6a7f7b"
+        root = Path(__file__).resolve().parents[2]
+        relative = "runtime/cataphract-fast-export-20261102/frozen_pose.py"
+        source = subprocess.check_output(["git", "-C", str(root), "show", reference + ":" + relative],
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)
+        historical_class = next(value for value in ast.parse(source).body
+                                if isinstance(value, ast.ClassDef) and value.name == "FrozenPoseLoader")
+        functions = [value for value in historical_class.body
+                     if isinstance(value, ast.FunctionDef) and value.name == "load"]
+        self.assertEqual(len(functions), 1)
+        namespace = {}
+        exec(compile(ast.Module(body=functions, type_ignores=[]), reference + ":" + relative, "exec"),
+             vars(frozen), namespace)
+
+        class ControlledStop(RuntimeError):
+            """Stop after library exit, before native graph registration/emulation."""
+
+        class Material(ID):
+            pass
+
+        for reader, historical in ((namespace["load"], True), (frozen.FrozenPoseLoader.load, False)):
+            with self.subTest(historical=historical):
+                original_names = ["material A", "material B"]
+                expected = dict(scene_name="owned scene", material_names=original_names)
+                before = frozen.canonical(expected)
+                materials = [Material(name) for name in original_names]
+                native_scene = ID("appended scene")
+                target = NS(scenes=[], materials=[])
+                events = []
+
+                class LibraryAppend:
+                    def __enter__(self):
+                        events.append("enter")
+                        return NS(scenes=["owned scene"], materials=["material A", "material B"]), target
+                    def __exit__(self, exc_type, exc, tb):
+                        if exc_type is None:
+                            events.append("native in-place replacement")
+                            target.materials[:] = materials
+                            target.scenes[:] = [native_scene]
+                        return False
+
+                def add(kind, value):
+                    events.append(("first registration", kind, value))
+                    raise ControlledStop("append boundary reached")
+
+                loader = object.__new__(frozen.FrozenPoseLoader)
+                loader.scene, loader.path, loader.expected = None, Path("controlled.blend"), expected
+                loader.owner = NS(add=add)
+                loader.bpy = NS(data=NS(libraries=NS(load=lambda path, link: LibraryAppend())))
+                with self.assertRaises(ControlledStop):
+                    reader(loader)
+                self.assertEqual(events, ["enter", "native in-place replacement",
+                                          ("first registration", "scenes", native_scene)])
+                self.assertEqual(target.materials, materials)
+                self.assertIs(loader.expected["material_names"], original_names)
+                if historical:
+                    self.assertIs(target.materials, original_names)
+                    self.assertIs(expected["material_names"][0], materials[0])
+                    with self.assertRaisesRegex(TypeError, "Material"):
+                        frozen.canonical(expected)
+                else:
+                    self.assertIsNot(target.materials, original_names)
+                    self.assertEqual(original_names, ["material A", "material B"])
+                    self.assertEqual(frozen.canonical(expected), before)
+
     def test_writer_rejects_existing_outside_and_wrong_extension_before_native_calls(self):
         builder = object.__new__(frozen.FrozenPoseBuilder)
         builder.built = True

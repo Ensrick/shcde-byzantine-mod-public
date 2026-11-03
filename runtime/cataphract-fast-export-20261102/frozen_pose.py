@@ -747,7 +747,7 @@ class FrozenPoseLoader:
             require(set(available.materials) == set(self.expected["material_names"]),
                 "Frozen library material inventory differs")
             target.scenes = [self.expected["scene_name"]]
-            target.materials = self.expected["material_names"]
+            target.materials = list(self.expected["material_names"])
         self.scene = self.owner.add("scenes", target.scenes[0])
         require(not self.scene.collection.children, "Frozen library contains unexpected child collections")
         materials, images = {pointer(m): m for m in target.materials}, {}
