@@ -8,6 +8,7 @@ qualify that builder, a fresh GPU renderer, response reuse, or final pixels.
 import argparse
 from collections import Counter
 from itertools import islice
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -20,6 +21,8 @@ ROOT = HERE.parents[1]
 CASES = ("shield_01", "shield_01_yellow")
 MAX_JOB_BYTES = 3 * 2**30
 MAX_RECEIPT_BYTES = 8 * 2**20
+MAX_FROZEN_INPUT_BYTES = 128 * 2**20  # Existing frozen_pose.MAX_NUMERIC_BYTES contract.
+MAX_MILESTONE_BYTES = 512 * 2**10
 CROP_FIELDS = ("use_border", "use_crop_to_border", "border_min_x", "border_max_x",
                "border_min_y", "border_max_y")
 
@@ -36,11 +39,60 @@ def validate_budget(value):
 
 
 def publish(out, result):
-    raw = json.dumps(result, indent=2, allow_nan=False).encode("utf-8")
+    raw = (json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
     need(len(raw) <= MAX_RECEIPT_BYTES, "Frozen shield receipt exceeds8MiB")
     path = Path(out) / "SHIELD_FROZEN_EXTRACT.json"
     pending = path.with_suffix(".pending")
-    pending.write_bytes(raw + b"\n"); pending.replace(path)
+    pending.write_bytes(raw); pending.replace(path)
+
+
+def write_frozen_input(out, value):
+    """Persist the helper's full native witness before any source cleanup."""
+    need(value.get("schema") == "cat-frozen-pose-input/1", "Actual native frozen input receipt required")
+    raw = (json.dumps(value, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+    need(len(raw) <= MAX_FROZEN_INPUT_BYTES, "Native frozen input receipt exceeds128MiB")
+    path = Path(out) / "FROZEN_INPUT.json"
+    need(not path.exists() and not path.with_suffix(".pending").exists(), "Preserve existing frozen input witness")
+    pending = path.with_suffix(".pending")
+    with pending.open("xb") as stream: stream.write(raw)
+    pending.replace(path)
+    need(path.read_bytes() == raw, "Frozen input witness failed exact readback")
+    return dict(schema="cat-frozen-pose-input-reference/1", file=path.name, bytes=len(raw),
+        sha256=hashlib.sha256(raw).hexdigest(), native_file=value["file"],
+        conservative_input_bytes=value["conservative_input_bytes"], source_close_qualified_by="Closed extraction receipt only")
+
+
+def final_milestone(out, result, *, full_report_status, error=None):
+    keys = ("complete", "stage", "last_extraction_stage", "freeze_complete", "errors", "cleanup_errors",
+        "source_ref", "source_cleanup_allowed", "source_cleanup_deferred", "frozen_input", "builder_cleanup",
+        "observation_cleanup", "crop_cleanup", "snapshot_cleanup", "main_owner_bookend", "source_guard_after",
+        "qualified_metadata", "source_files", "execution_inputs", "total_seconds", "stage_memory")
+    row = {key: result[key] for key in keys if key in result}
+    image = result.get("image_bookend_after")
+    if isinstance(image, dict):
+        row["image_bookend_after"] = {key: value for key, value in image.items()
+            if type(value) in (bool, int, float, str, type(None))}
+    row.update(schema="cat-shield-frozen-extract-final-milestone/1", full_report_status=full_report_status,
+        full_report_required=True, quality_equivalence_verified=False, promoted=False)
+    if error is not None: row["full_report_error"] = repr(error)[:2048]
+    if full_report_status == "published":
+        path = Path(out) / "SHIELD_FROZEN_EXTRACT.json"
+        row["full_report"] = dict(file=path.name, bytes=path.stat().st_size,
+            sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    raw = (json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+    need(len(raw) <= MAX_MILESTONE_BYTES, "Final extraction milestone exceeds512KiB")
+    path = Path(out) / "FINAL_MILESTONE.json"
+    pending = path.with_suffix(".pending"); pending.write_bytes(raw); pending.replace(path)
+
+
+def publish_final(out, result):
+    final_milestone(out, result, full_report_status="pending")
+    try:
+        publish(out, result)
+    except BaseException as error:
+        final_milestone(out, result, full_report_status="failed", error=error)
+        raise
+    final_milestone(out, result, full_report_status="published")
 
 
 def fixed_spec(cap, api):
@@ -194,9 +246,11 @@ def freeze_evaluated(cap, bpy, np, out, result, stage, *, api, observations_type
         stage("after_frozen_builder")
         result["stage"] = "before_frozen_write"; publish(out, result)
         stage("before_frozen_write")
-        result["frozen_input"] = builder.write(Path(out) / "FROZEN_SHIELD.blend")
+        native_input = builder.write(Path(out) / "FROZEN_SHIELD.blend")
+        result["frozen_input"] = write_frozen_input(out, native_input)
         result["dependencies"]["shader_graphs_qualified"] = True
-        stage("after_frozen_write", file_bytes=result["frozen_input"]["file"]["bytes"],
+        stage("after_frozen_write", file_bytes=result["frozen_input"]["native_file"]["bytes"],
+            frozen_input_receipt_bytes=result["frozen_input"]["bytes"],
             conservative_input_bytes=result["frozen_input"]["conservative_input_bytes"])
         result["freeze_complete"] = True
     except BaseException as error:
@@ -340,7 +394,7 @@ def main():
             result["complete"] = False; result["cleanup_errors"].append("source_pins: " + repr(error))
         result.update(last_extraction_stage=result["stage"], source_files=pins, execution_inputs=execution.receipt(), total_seconds=time.monotonic() - began,
             stage_memory=stages.summary(), stage="closed")
-        stages.close(); publish(out, result)
+        stages.close(); publish_final(out, result)
     need(result["complete"], "Frozen shield extraction incomplete; inspect SHIELD_FROZEN_EXTRACT.json")
 
 

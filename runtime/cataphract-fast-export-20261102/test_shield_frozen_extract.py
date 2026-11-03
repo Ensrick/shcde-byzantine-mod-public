@@ -184,7 +184,8 @@ class LifecycleTests(unittest.TestCase):
                 if build_fails: raise RuntimeError("Unsupported frozen node: GROUP")
                 return {"complete": True}
             def write(self, path):
-                events.append("builder_write"); return dict(file=dict(bytes=17), conservative_input_bytes=32)
+                events.append("builder_write"); return dict(schema="cat-frozen-pose-input/1",
+                    file=dict(bytes=17, sha256="0" * 64), conservative_input_bytes=32)
             def close(self):
                 events.append("builder_close")
                 if close_fails: raise RuntimeError("Unresolved builder ownership")
@@ -290,9 +291,89 @@ class SceneDiagnosticTests(unittest.TestCase):
                 if isinstance(node, ast.Tuple):
                     node.elts = [entry for entry in node.elts if not
                         (isinstance(entry, ast.Constant) and entry.value == "frozen_shader_fields.py")]
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "publish_final":
+                    node.func.id = "publish"
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "stage":
+                    node.keywords = [kw for kw in node.keywords if kw.arg != "frozen_input_receipt_bytes"]
+                if isinstance(node, ast.Constant) and node.value == "native_file": node.value = "file"
+            freeze = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "freeze_evaluated")
+            for block in ast.walk(freeze):
+                if isinstance(block, ast.Try):
+                    for index, node in enumerate(block.body):
+                        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "native_input" for t in node.targets):
+                            reference = block.body[index + 1]
+                            self.assertEqual(ast.unparse(reference.value.func), "write_frozen_input")
+                            node.targets = reference.targets
+                            del block.body[index + 1]
+                            break
             return {n.name: ast.dump(n, include_attributes=False) for n in tree.body
                     if isinstance(n, ast.FunctionDef) and n.name in ("main", "freeze_evaluated", "fixed_spec", "fixed_crop")}
         self.assertEqual(contracts(old), contracts((HERE / "shield_frozen_extract.py").read_bytes()))
+
+
+class OutputContractTests(unittest.TestCase):
+    def test_split_native_witness_keeps_full_lossless_payload_out_of8m_report(self):
+        value = dict(schema="cat-frozen-pose-input/1", file=dict(bytes=62314883, sha256="e" * 64),
+            conservative_input_bytes=287292835, case_fields={"base": {"controlled_large_field": "x" * (8 * 2**20)}})
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            reference = subject.write_frozen_input(out, value)
+            self.assertGreater(reference["bytes"], subject.MAX_RECEIPT_BYTES)
+            self.assertLess(reference["bytes"], subject.MAX_FROZEN_INPUT_BYTES)
+            self.assertEqual(json.loads((out / reference["file"]).read_bytes()), value)
+            import hashlib
+            self.assertEqual(hashlib.sha256((out / reference["file"]).read_bytes()).hexdigest(), reference["sha256"])
+            result = dict(complete=True, errors=[], cleanup_errors=[], stage="closed", frozen_input=reference)
+            subject.publish_final(out, result)
+            self.assertEqual(json.loads((out / "SHIELD_FROZEN_EXTRACT.json").read_bytes()), result)
+            milestone = json.loads((out / "FINAL_MILESTONE.json").read_bytes())
+            self.assertEqual(milestone["full_report_status"], "published")
+            self.assertEqual(milestone["frozen_input"], reference)
+            self.assertLess(milestone["full_report"]["bytes"], 2048)
+
+    def test_actual_utf8_including_newline_bound_refuses_before_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory); path = out / "SHIELD_FROZEN_EXTRACT.json"
+            path.write_bytes(b"prior")
+            value = dict(field="abc")
+            compact = json.dumps(value, separators=(",", ":"), allow_nan=False).encode()
+            with patch.object(subject, "MAX_RECEIPT_BYTES", len(compact)), self.assertRaisesRegex(RuntimeError, "8MiB"):
+                subject.publish(out, value)
+            self.assertEqual(path.read_bytes(), b"prior")
+            self.assertFalse(path.with_suffix(".pending").exists())
+
+    def test_oversize_final_keeps_independent_closed_milestone_and_old_report(self):
+        result = dict(complete=False, freeze_complete=True, stage="closed", errors=["primary failure"],
+            cleanup_errors=["image failure"], source_cleanup_allowed=True,
+            builder_cleanup=dict(complete=True), main_owner_bookend=dict(complete=True),
+            image_bookend_after=dict(preserved=False, large_inventory=["omit"] * 1000),
+            source_files={"source.py": {"bytes": 2, "sha256": "0" * 64}},
+            execution_inputs=dict(bookends=[dict(unchanged=True)], last_failure=None),
+            controlled_large_body="x" * 10000)
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory); path = out / "SHIELD_FROZEN_EXTRACT.json"; path.write_bytes(b"prior")
+            with patch.object(subject, "MAX_RECEIPT_BYTES", 1024), self.assertRaisesRegex(RuntimeError, "8MiB"):
+                subject.publish_final(out, result)
+            row = json.loads((out / "FINAL_MILESTONE.json").read_bytes())
+            self.assertEqual(row["full_report_status"], "failed")
+            self.assertFalse(row["complete"]); self.assertEqual(row["errors"], result["errors"])
+            self.assertEqual(row["cleanup_errors"], result["cleanup_errors"])
+            self.assertEqual(row["image_bookend_after"], dict(preserved=False))
+            self.assertEqual(row["source_files"], result["source_files"])
+            self.assertEqual(path.read_bytes(), b"prior")
+
+    def test_native_input_bound_and_existing_witness_are_fail_closed(self):
+        value = dict(schema="cat-frozen-pose-input/1", file=dict(bytes=1), conservative_input_bytes=1)
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            with patch.object(subject, "MAX_FROZEN_INPUT_BYTES", 1), self.assertRaisesRegex(RuntimeError, "128MiB"):
+                subject.write_frozen_input(out, value)
+            self.assertFalse((out / "FROZEN_INPUT.json").exists())
+            subject.write_frozen_input(out, value)
+            before = (out / "FROZEN_INPUT.json").read_bytes()
+            with self.assertRaisesRegex(RuntimeError, "Preserve existing"):
+                subject.write_frozen_input(out, value)
+            self.assertEqual((out / "FROZEN_INPUT.json").read_bytes(), before)
 
 
 if __name__ == "__main__": unittest.main()
