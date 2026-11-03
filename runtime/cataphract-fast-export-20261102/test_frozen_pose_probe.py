@@ -17,9 +17,13 @@ import frozen_pose_probe as probe
 class Harness:
     def __init__(self, fault=None):
         self.fault = fault; self.live = set(); self.events = []; self.source = None
+        self.failure_error = None; self.factory_marker = "original"
         self.bpy = NS(app=NS(background=True, version=(4, 4, 0), build_hash=b"05377985c527"))
 
-    def snapshot(self, bpy): return dict(live=sorted(self.live))
+    def snapshot(self, bpy):
+        result = dict(live=sorted(self.live))
+        if self.fault == "factory_change": result["factory_marker"] = self.factory_marker
+        return result
     def inputs(self, source):
         result = dict(marker=source.marker)
         if self.fault == "first_read_materialization" and source.marker == "untouched":
@@ -86,13 +90,29 @@ class Harness:
                 if harness.fault == "receipt_alias":
                     class FakeMaterial: pass
                     self.expected["material_names"][0] = FakeMaterial()
+                if harness.fault == "load_witness": self.fail_with_witness()
                 return self.scene
             def activate(self, key): self.scene.case = key
+            def fail_with_witness(self):
+                error = RuntimeError("controlled exact native mismatch")
+                error.diagnostic = dict(stage="frozen_native_roundtrip", case="A",
+                    difference=dict(difference_count=1, records=[dict(path=["rows", 0, "value"],
+                        before="expected", after="actual")]))
+                error.witness = dict(expected=dict(rows=[dict(value="expected")]),
+                                     actual=dict(rows=[dict(value="actual")]))
+                harness.failure_error = error
+                raise error
             def verify(self):
                 if harness.fault == "verify": raise RuntimeError("reload fields differ")
+                if harness.fault == "verify_witness": self.fail_with_witness()
                 return dict(complete=True)
             def close(self):
                 harness.events.append("loader.close"); harness.live.discard("loader")
+                if harness.failure_error is not None:
+                    harness.failure_error.witness["expected"]["rows"][0]["value"] = "mutated during cleanup"
+                    harness.failure_error.witness["actual"]["rows"].append(dict(value="late cleanup row"))
+                    harness.failure_error.diagnostic["difference"]["records"][0]["after"] = "mutated during cleanup"
+                if harness.fault == "factory_change": harness.factory_marker = "changed after loader"
                 return dict(complete=True, remaining_owned_ids=0)
         return NS(FrozenBinding=lambda *args: args, FrozenCase=lambda *args: args,
             FrozenPoseSpec=lambda scene, objects, cases, **kw: NS(scene=scene, objects=objects, cases=cases, **kw),
@@ -276,6 +296,52 @@ class Tests(unittest.TestCase):
         self.assertFalse(result["failure_traceback"]["truncated"])
         self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
         self.assertEqual(result["render_attempts"], 0)
+
+    def test_loader_failure_witness_and_diagnostic_are_detached_before_cleanup(self):
+        for fault in ("load_witness", "verify_witness"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as out:
+                harness = Harness(fault); result = harness.run(out)
+                self.assertFalse(result["complete"])
+                self.assertEqual(result["errors"], ["RuntimeError('controlled exact native mismatch')"])
+                self.assertEqual(result["cleanup_errors"], [])
+                self.assertEqual(result["roundtrip_witness"], dict(
+                    expected=dict(rows=[dict(value="expected")]),
+                    actual=dict(rows=[dict(value="actual")])))
+                self.assertEqual(result["failure_diagnostic"], dict(stage="frozen_native_roundtrip", case="A",
+                    difference=dict(difference_count=1, records=[dict(path=["rows", 0, "value"],
+                        before="expected", after="actual")])))
+                self.assertEqual(harness.failure_error.witness["expected"]["rows"][0]["value"],
+                                 "mutated during cleanup")
+                self.assertEqual(len(harness.failure_error.witness["actual"]["rows"]), 2)
+                self.assertEqual(harness.failure_error.diagnostic["difference"]["records"][0]["after"],
+                                 "mutated during cleanup")
+                self.assertTrue(result["loader_cleanup"]["complete"])
+                self.assertTrue(result["final_factory_exact"])
+                self.assertEqual(result["factory_before"], result["factory_after"])
+                self.assertEqual(result["factory_difference"]["difference_count"], 0)
+                self.assertIn("controlled exact native mismatch", result["failure_traceback"]["text"])
+                self.assertEqual(harness.live, set())
+
+    def test_factory_mismatch_keeps_exact_paired_snapshots_and_difference_after_complete_owned_cleanup(self):
+        harness = Harness("factory_change")
+        with tempfile.TemporaryDirectory() as out: result = harness.run(out)
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["errors"], ["RuntimeError('Loader stage did not restore factory Main/users/context')"])
+        self.assertEqual(result["cleanup_errors"],
+            ["factory: RuntimeError('Final factory Main/users/incoming/context differs')"])
+        self.assertTrue(result["loader_cleanup"]["complete"])
+        self.assertEqual(result["loader_cleanup"]["remaining_owned_ids"], 0)
+        self.assertEqual(result["factory_before"], dict(live=[], factory_marker="original"))
+        self.assertEqual(result["factory_after"], dict(live=[], factory_marker="changed after loader"))
+        difference = result["factory_difference"]
+        self.assertEqual(difference["difference_count"], 1)
+        self.assertFalse(difference["truncated"])
+        self.assertEqual(difference["records"], [dict(path=["factory_marker"], before_exists=True,
+            after_exists=True, before="original", after="changed after loader")])
+        self.assertFalse(result["final_factory_exact"])
+        self.assertNotIn("loader_factory_exact", result)
+        self.assertTrue(result["source_factory_exact"])
+        self.assertEqual(harness.live, set())
 
     def test_alias_source_mutation_write_or_reload_failure_never_report_complete(self):
         for fault in ("alias", "source", "dormant", "write", "write_receipt", "verify"):
