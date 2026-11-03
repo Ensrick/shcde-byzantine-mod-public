@@ -1,8 +1,8 @@
 """Finite native-reference contexts for profiling and material-transfer pilots.
 
 Source preparation and all original material/pose/render mathematics are reused.
-Unselected catalog entries are omitted from derived geometry, although source
-preparation still visits the catalog. It is pruned before snapshots. This is a subset pilot,
+Unselected catalog entries are explicit empty placeholders: they do not select
+materials or import shield geometry. The catalog is pruned before snapshots. This is a subset pilot,
 not a complete bank or a qualification of omitted appearances.
 """
 from pathlib import Path
@@ -51,17 +51,19 @@ class SelectiveCapture(staged.LowMemoryCapture):
             raise RuntimeError('Unsnapshotted source geometry is renderable: ' + ', '.join(unexpected))
 
     def add(self, key, *args, **kwargs):
-        result = super().add(key, *args, **kwargs)
         if key not in self.selected_keys:
-            case = self.cases[key]
-            case['objects'] = set()
-            case['slots'] = {}
-            case['groups'] = {}
-        return result
+            # The frozen constructor checks its catalog cardinality before it
+            # builds the source union. Do not spend time selecting/importing
+            # contexts this explicitly partial pilot will never render.
+            self.cases[key] = dict(role='omitted', objects=set(), slots={},
+                                   groups={}, advance=None)
+            return None
+        return super().add(key, *args, **kwargs)
 
     def diagnostics(self):
         value = super().diagnostics()
         value.update(frozen_snapshot_and_batch=False, frozen_batch=True,
                      snapshot_policy='stage-all-evaluations-before-linking-v1',
+                     source_preparation_policy='selected-native-contexts-only',
                      selected_contexts=list(self.selected_keys), complete_bank=False)
         return value

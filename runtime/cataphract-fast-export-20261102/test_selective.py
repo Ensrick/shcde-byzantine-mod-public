@@ -20,6 +20,7 @@ class Object:
 class Native:
     def __init__(self, *_args, **_kwargs):
         self.cases, self.clones, self.tiles = {}, {}, {}
+        self.actual_selections = []
         self.objects = {'shared': Object('shared')}
         for index in range(74):
             key = 'case_' + str(index)
@@ -31,6 +32,7 @@ class Native:
         assert len(self.cases) == 74
 
     def add(self, key):
+        self.actual_selections.append(key)
         self.cases[key] = dict(objects={'shared', 'mesh_' + key},
                               slots={'shared': [1], 'mesh_' + key: [2]},
                               groups={'shared': 'core', 'mesh_' + key: 'horse'})
@@ -58,6 +60,7 @@ class SelectiveTests(unittest.TestCase):
         self.assertEqual(list(actor.cases), ['case_2', 'case_3'])
         self.assertEqual(set(actor.sources), {'shared', 'mesh_case_2', 'mesh_case_3'})
         self.assertEqual(actor.cases['case_2']['slots']['mesh_case_2'], [2])
+        self.assertEqual(actor.actual_selections, ['case_2', 'case_3'])
 
     def test_invalid_domain_refuses(self):
         for keys in ([], ['unknown'], [str(i) for i in range(11)]):
