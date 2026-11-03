@@ -32,6 +32,7 @@ spec = support.importlib.util.spec_from_file_location('cat_fast_supervisor_legac
 legacy = support.importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
 GIB, AFFINITY, JOB_FLAGS = 2**30, 20480, 0x2230  # memory, affinity, priority, kill-on-close
+CYCLES_ALLOCATION_LOG_ARGS = ('--debug-cycles', '--verbose', '3')
 
 
 def source_pin(path):
@@ -77,15 +78,18 @@ class CappedJob(support.OwnedJob):
 
 class PilotSupervisor:
     def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., timeout=600.,
-                 probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
+                 cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
                  clock=time.monotonic, sleep=time.sleep, pin=source_pin):
+        if type(cycles_allocation_log) is not bool:
+            raise ValueError('cycles_allocation_log must be a boolean')
+        self.cycles_allocation_log = cycles_allocation_log
         self.run, self.worker = Path(run_root).resolve(), Path(worker).resolve()
         if (not self.run.is_relative_to(WORK.resolve()) or self.run == WORK.resolve() or
                 not self.worker.is_relative_to(HERE) or not self.worker.is_file() or
                 self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
             raise ValueError('Unique owned pilot run and fast-export worker script required')
-        if any(str(arg).startswith(('--start-token', '--bank', '--producer')) for arg in worker_args):
-            raise ValueError('Supervisor owns START; production bank arguments are forbidden')
+        if any(str(arg).startswith(('--start-token', '--bank', '--producer', '--cycles-allocation-log')) for arg in worker_args):
+            raise ValueError('Supervisor owns START and logging; production bank arguments are forbidden')
         if type(job_gib) not in (int, float) or not math.isfinite(job_gib) or job_gib <= 0:
             raise ValueError('A finite positive whole-job commit budget is required')
         if type(timeout) not in (int, float) or not math.isfinite(timeout) or not 0 < timeout <= 600:
@@ -119,6 +123,9 @@ class PilotSupervisor:
         try:
             record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker,
                                   SPEED/'profile_run.py', SPEED/'system_probe.py', support.LEGACY)]
+            log_args = list(CYCLES_ALLOCATION_LOG_ARGS) if self.cycles_allocation_log else []
+            record['cyclesAllocationLog'] = dict(enabled=self.cycles_allocation_log, blenderArguments=log_args,
+                                                supervisorSource=record['sources'][0])
             self.probe = self.probe or MemoryProbe()
             self.windows = self.windows or legacy.Windows()
             record['startup'] = self.probe.startup
@@ -136,7 +143,7 @@ class PilotSupervisor:
             if record['reason']: return record
             token = self.run/'START'
             command = [str(support.BLENDER), '--background', '--factory-startup', '-t', '2',
-                       '--python-exit-code', '1', '--python', str(self.worker), '--',
+                       '--python-exit-code', '1', *log_args, '--python', str(self.worker), '--',
                        *self.args, '--start-token', str(token)]
             record['argv'] = command
             environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
@@ -209,10 +216,13 @@ def main():
     parser.add_argument('--worker', required=True, type=Path)
     parser.add_argument('--job-gib', type=float, default=6.)
     parser.add_argument('--timeout', type=float, default=600.)
+    parser.add_argument('--cycles-allocation-log', action='store_true',
+                        help='Opt in to logging-only Cycles named allocation diagnostics (verbosity3).')
     parser.add_argument('worker_args', nargs=argparse.REMAINDER)
     args = parser.parse_args(); rest = args.worker_args
     result = PilotSupervisor(args.run_root, args.worker, rest[1:] if rest[:1] == ['--'] else rest,
-                             job_gib=args.job_gib, timeout=args.timeout).run_pilot()
+                             job_gib=args.job_gib, timeout=args.timeout,
+                             cycles_allocation_log=args.cycles_allocation_log).run_pilot()
     print(json.dumps(dict(state=result['state'], reason=result['reason'], run=str(args.run_root))))
     return 0 if result['state'] == 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1
 
