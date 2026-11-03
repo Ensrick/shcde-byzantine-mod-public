@@ -131,8 +131,14 @@ Image-identity memoization passed every246 logical source checks but saved
 not a large gain. A separate header oracle validates all170 original image sizes
 and hashes before allowing any decode-free formatter. Actual170-image oracle
 and246-check formatter gates pass: qualified12.688s versus bare original16.406s
-(1.293x), with zero fallbacks. It does not remap original image nodes. Remaining
-guard cost is being profiled before choosing another optimization.
+(1.293x), with zero fallbacks. It does not remap original image nodes. Actual
+qualified guard profiling now passes every246 check with all callables restored:
+12.270s total, mesh hashing6.291s inclusive (4.002s nested JSON digest,2.289s
+extraction), image hashing2.582s, action hashing1.240s, source-file SHA2.103s.
+Constructor35.797s in this selected-case run was not internally profiled.
+Exact bulk extraction alone cannot save more than its2.289s ceiling per guard;
+that optimization is parked while phase/render costs are addressed. Evidence:
+headers_profile_20261103T032559Z/packets/RESULT.json.
 
 EXR ZIP-to-NONE was declined: warm0.2806s ZIP versus0.2899/0.2914s NONE,
 with temporary file bytes0.313MB versus1.732MB. The codec test retained exact
@@ -148,7 +154,17 @@ control now has exact alpha bits and team-half fields for all three roles.
 Disabling derived emission light sampling took0.187/0.172/0.172s versus
 AUTO0.860/0.907/0.750s. Native depth still differs by up to15.26micrometres;
 strict field equality fails and the new millimetre encoder does not eliminate
-that separate difference. Composition and native-color quality remain gates.
+that separate difference. The actual compositor reports exact final native
+RGBA/masks/extents when only these geometry fields replace the original fields
+and PBR2x colors stay fixed, for AUTO/NONE and old/new depth encoders. This is
+one pose/loadout, not a general precision qualification. Full hybrid1x-color
+composition fails against2x-role color:6,161RGB pixels/17,339bytes differ,
+maximum186, including opaque-data errors. Ordinary2x-role composition versus
+whole2x also has an existing independent mismatch (144RGB pixels,max30,
+29alpha bytes,60mask bytes). These failures remain separate; neither is passed
+by timing or by the exact geometry-only composition. Native1x whole-reference
+comparison and broader action/facing quality remain gates. Evidence:
+view_fidelity_audit/hybrid_white_030504/SUMMARY.json.
 No animation phase or appearance was cut. Evidence: hybrid_white_20261103T030504Z.
 
 The actual one-facing six-case shadow test now uses a project-owned C batching
