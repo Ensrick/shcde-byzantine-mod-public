@@ -94,3 +94,69 @@ depth bank belongs to the deferred full appearance/owner-bank expansion.
 - Rollback: `py -3 tools/abi/rollback_abi_migration.py --receipt
   _work/cataphract-first-test-20261022/install1/receipts/20261022-223427.json`.
   It checks every owned current hash before moving only this candidate aside.
+<!-- CAT-DDS-NATIVE-EVIDENCE-20261103 -->
+
+## November3: DDS0.1.1 startup and requested native page coverage
+
+The installed source23010213592674f1af108d102e726c2bbe78bfef/DLLe50623df remains
+`INSTALLED_NATIVE_QA_PENDING`. The original accepted PNG bank stays preserved;
+this records bounded DDS runtime observations, not new visual approval, whole
+unit completion or the deferred cosmetic pools.
+
+G0 `byz-20261103-160200-90a7de` exited naturally0 with driverEND and successful
+graphics progress:68UnityUpdates/60later same-thread Present-hook callbacks over
+17.813s. External menu polling bounds were29.825–30.089s after launch. Collector
+completed146samples with exact source/mode bindings. Peak gameWS was4,061,577,216B
+(3.783GiB), job-wide polledWS4,018,089,984B and jobcommit8,547,418,112B. There was
+no memory-floor abort or user-desktop window. Cat stayed at its original-art
+readiness wait, so G0 establishes no Cat page upload or sprite/pixel coverage.
+RawOVERALLFAIL remains: Animals plus existing Border Rider exception-gate blocks;
+the five recorded blocks include one original exception and four requotations.
+The known-error-line exclusion and exception gates remain separate and unchanged.
+
+S1 `byz-20261103-163243-833aca` also exited naturally0/END. It placed69units,
+including3exact tagged Cats through the ordinary editor button. The Cat bank
+reached art-route-ready and checked212DDS headers. Strictly parsed records bind
+to the installed DLL and contain28successful reads,28hashes,28upload calls,
+28upload returns and28texture-load returns:14distinct colour/mask pairs across
+mace_rest, lance_rest, mace_cheer and lance_rare_rest. Reads/hash inputs total
+100,667,440B; compressed uploaded payload totals100,663,296B (96MiB). No Cat error
+or failed/invalid-clock Cat phase was observed. The212header records remain
+preinit/tickunknown;140load-phase records are ready. This is requested indexed
+bank/upload-return evidence, not all106pair upload, terminal diagnostic-completeness,
+GPU completion, post-camera pixels or audio/input acceptance. Camera callbacks
+produced no Cat post-camera witness/counter records in this batch session.
+
+S1 rawEND is106PASS/2FAIL/6optionalSKIP/0requiredSKIP. Animals and PERF-02 stay
+open. The four windows over100ms were Sentinel#42 148.823ms, Cat#48 153.9309ms,
+Cat#50 167.5849ms and BorderRider#63 160.5356ms. Their source/cause is not isolated;
+the harness's legacy Units art deltas are distinct from companion Cat DDS records.
+Whole-run gameWS peaked5,071,343,616B (4.723GiB), job-wide polledWS4,997,201,920B
+and jobcommit10,855,321,600B; no memory floor or user-desktop window occurred.
+
+Both runs restored all6steps/32actions, independently matched5490before/after
+hashes including all235install targets, and passed5111other listing checks with
+no differences. Locks released; native ABI before/after remained34assemblies,
+0errors/14existing warnings. Native null-read report/dump pairs were retained;
+clean continuation establishes nonfatality for these runs, without cause or method
+attribution. Restoration preserves the DDS candidate; no rollback to0.1.0 occurred.
+The earlier watchdog-aborted G0 remains preserved. Fresh PNG trials never launched,
+so no causal loading/RAM improvement is claimed.
+
+A separate same-run Stopwatch10MHz/thread1 join uses the maintained interval
+reader and clipped union, without adding nested stage durations. In Cat window48,
+frame8561 (153.9309ms) has no observed Cat DDS scope overlap; frame8563
+(151.4922ms) contains15.1300ms of Cat texture-load union, leaving136.3622ms
+unattributed. Window50 frame8772 measures167.5723ms on Stopwatch (the Unity maximum
+was167.5849ms) and has no observed Cat DDS scope overlap. This does not exclude
+uninstrumented Cat sprite/material or other work and identifies no sole cause.
+Across all28loads, inclusive texture-load time totals231.3227ms/max18.7613ms;
+read127.4631ms/max14.7082ms, hash61.3694ms/max3.3732ms and upload_call33.8149ms/
+max1.7937ms. These nested totals must not be added. The212header checks total
+124.6128ms/max1.8019ms outside these placement windows. Exact bounds/sequence:
+`native_dds_s1_2/INDEPENDENT_CAT_TIMING_READBACK.json`, SHAe48433ccd0ab80678903110ab6de45c86b315be67798d04d66961ed22449338c.
+
+Exact audit evidence and input pins:
+
+- `_work/cataphract-first-test-dds-20261103/benchmark_dds_g0_3/INDEPENDENT_CLOSED_READBACK.json`, SHA964b1db013fb21b4086504dd82f28227bb4f2c2e7cde027ac5598d0fa23ca86f.
+- `_work/cataphract-first-test-dds-20261103/native_dds_s1_2/INDEPENDENT_CLOSED_READBACK.json`, SHAc088acb601b4d062beac0024362302092da61a7a92e986d30dc041f1cacd3a78.

@@ -66,7 +66,7 @@
     "native_dds_uploads_verified": false
   },
   "png_baseline": "Fresh0.1.0PNG baseline not admitted due availableRAM; historical0.1.0measurements are a separate cohort. No PNG-to-DDS loading/RAM improvement established.",
-  "remaining": "Successful actual installed silent startup and relevant nativeDDS/page/placement diagnostics; loading/RAM comparison where admissible; author visual/feel acceptance. Full cosmetic export and under45-minute end-to-end goal remain open.",
+  "remaining": "Author visual/feel acceptance of DDS0.1.1; unrequested native action/page coverage (14of106pairs uploaded in S1), post-camera/pixel/audio/input coverage, matched same-DLL PNG/DDS loading/RAM comparison, PERF-02 and native AV cause. Full cosmetic export and under45-minute end-to-end goal remain open. Existing source and historical PNG approvals remain unchanged.",
   "rollback": "python tools/abi/rollback_abi_migration.py --receipt _work/cataphract-first-test-dds-20261103/install_20261103T180400Z/receipts/20261103-120117.json",
   "previous_png_installation": {
     "status": "INSTALLED_FIRST_TEST_NATIVE_STARTUP_PLACEMENT_AND_TRAVEL_CHECKED_AUTHOR_VISUAL_QA_PENDING",
@@ -143,5 +143,136 @@
     "final_installed_files_readback": 234,
     "final_dll_sha256": "fa8e2cc339cc36033e48987c80dde70f1d01d7faac836033c06a75e5c107249b",
     "native_abi_after_all_runs": "PASS33 assemblies/0errors/14baseline warnings"
+  },
+  "g0_latest": {
+    "run": "_work/cataphract-first-test-dds-20261103/benchmark_dds_g0_3/run-20261103-160156",
+    "audit": {
+      "path": "_work\\cataphract-first-test-dds-20261103\\benchmark_dds_g0_3\\INDEPENDENT_CLOSED_READBACK.json",
+      "bytes": 13444,
+      "sha256": "964b1db013fb21b4086504dd82f28227bb4f2c2e7cde027ac5598d0fa23ca86f"
+    },
+    "raw_result": "OVERALL FAIL: driver9PASS/1AnimalsFAIL; existing Border Rider exception and requotation blocks retain runner exception-gate FAILs. No gate weakened.",
+    "game_exit": 0,
+    "driver_end_observed": true,
+    "menu_launch_polling_bounds_seconds": [
+      29.8252884,
+      30.0888342
+    ],
+    "unity_updates_after_marker": 68,
+    "later_present_hook_callbacks": 60,
+    "present_hook_interval_seconds": 17.813095099999998,
+    "successful_startup_progress_verified": true,
+    "pixels_and_present_completion_verified": false,
+    "cat_dds_pages_requested": false,
+    "game_peak_working_set_bytes": 4061577216,
+    "job_peak_committed_bytes": 8547418112,
+    "job_peak_polled_working_set_bytes": 4018089984,
+    "memory_floor": null,
+    "window_hits_on_user_desktop": 0,
+    "restore_steps": 6,
+    "restore_actions": 32,
+    "protected_hashes_after": 5490,
+    "other_listing_entries": 5111,
+    "hash_and_list_differences": 0,
+    "lock_released": true,
+    "native_abi": "PASS before/after34assemblies/0errors/14existingwarnings",
+    "native_report_disposition": "Native null-read report/dump retained; nonfatal for this clean-exit run. Cause/method attribution remains unknown."
+  },
+  "s1_latest": {
+    "run": "_work/cataphract-first-test-dds-20261103/native_dds_s1_2/run-20261103-163239",
+    "audit": {
+      "path": "_work\\cataphract-first-test-dds-20261103\\native_dds_s1_2\\INDEPENDENT_CLOSED_READBACK.json",
+      "bytes": 24872,
+      "sha256": "c088acb601b4d062beac0024362302092da61a7a92e986d30dc041f1cacd3a78"
+    },
+    "raw_result": "OVERALL FAIL:106PASS/2FAIL/6optionalSKIP/0requiredSKIP; Animals and PERF-02 remain. Known Border Rider error line excluded only by existing known-issue policy.",
+    "game_exit": 0,
+    "driver_end_observed": true,
+    "main_menu_after_armed": "17.9s (rounded driver check; no external S0 collector)",
+    "placements": 69,
+    "cataphract_editor_button_placements": 3,
+    "cataphract_exact_identities": [
+      "51:g77",
+      "52:g78",
+      "53:g79"
+    ],
+    "cataphract_errors": 0,
+    "indexed_header_files_checked": 212,
+    "observed_requested_dds_stages": {
+      "cat-dds-header": 212,
+      "read": 28,
+      "hash": 28,
+      "upload_call": 28,
+      "upload": 28,
+      "texture-load": 28
+    },
+    "observed_colour_mask_pairs_uploaded": 14,
+    "observed_distinct_textures_uploaded": 28,
+    "dds_bytes_read_and_hashed": 100667440,
+    "compressed_payload_bytes_uploaded": 100663296,
+    "observed_actions": [
+      "mace_rest",
+      "lance_rest",
+      "mace_cheer",
+      "lance_rare_rest"
+    ],
+    "post_camera_witnesses": 0,
+    "camera_counter_records": false,
+    "art_phase_scope": "212header records remain preinit/tickunknown;140requested-load records are ready. Zero observed Cat phase faults; no full terminal ArtEvidence gate or all106pair upload claim.",
+    "over_100ms_windows": [
+      {
+        "i": 42,
+        "label": "Sentinel",
+        "call_ms": 0.0543,
+        "max_frame_ms": 148.823,
+        "frames_over100": 1,
+        "frames_over_limit": 1
+      },
+      {
+        "i": 48,
+        "label": "Cataphract",
+        "call_ms": 3.5702000000000003,
+        "max_frame_ms": 153.9309,
+        "frames_over100": 2,
+        "frames_over_limit": 2
+      },
+      {
+        "i": 50,
+        "label": "Cataphract",
+        "call_ms": 0.1565,
+        "max_frame_ms": 167.58489608764648,
+        "frames_over100": 1,
+        "frames_over_limit": 1
+      },
+      {
+        "i": 63,
+        "label": "Border Rider",
+        "call_ms": 2.2242,
+        "max_frame_ms": 160.5356,
+        "frames_over100": 1,
+        "frames_over_limit": 1
+      }
+    ],
+    "performance_attribution": "No causal attribution: per-placement legacy Units art counters are distinct from this companion DDS stage evidence. No matched fresh PNG measurement.",
+    "game_peak_working_set_bytes": 5071343616,
+    "job_peak_committed_bytes": 10855321600,
+    "job_peak_polled_working_set_bytes": 4997201920,
+    "memory_floor": null,
+    "window_hits_on_user_desktop": 0,
+    "restore_steps": 6,
+    "restore_actions": 32,
+    "protected_hashes_after": 5490,
+    "other_listing_entries": 5111,
+    "hash_and_list_differences": 0,
+    "lock_released": true,
+    "native_abi": "PASS before/after34assemblies/0errors/14existingwarnings",
+    "native_report_disposition": "Native null-read report/dump retained; game continued through END and clean exit0. Cause/method attribution unknown.",
+    "author_pixel_audio_input_acceptance": false,
+    "timing_audit": {
+      "path": "_work/cataphract-first-test-dds-20261103/native_dds_s1_2/INDEPENDENT_CAT_TIMING_READBACK.json",
+      "bytes": 6081,
+      "sha256": "e48433ccd0ab80678903110ab6de45c86b315be67798d04d66961ed22449338c"
+    },
+    "timing_observation": "Same-run/Stopwatch10MHz/thread1 clipped union: Cat window48 frame8561(153.9309ms) has0observedCatDDS overlap; frame8563(151.4922ms) has15.1300ms CatDDS outer-load union; window50 frame8772(167.5723ms Stopwatch,167.5849ms Unity maximum) has0observedCatDDS overlap. Uninstrumented Cat/other work remains unknown; no CPU/GPU/sole-cause attribution."
   }
 }
