@@ -24,6 +24,7 @@ from bank import Q, SourceBank, read_json, require, sha, within
 def source_pins(reference):
     require(len(reference)==40 and all(c in "0123456789abcdef" for c in reference), "Full committed source ref required")
     names=("runtime/cataphract-dds-20261103/convert.py","runtime/cataphract-dds-20261103/bank.py",
+        "runtime/cataphract-dds-20261103/full.py",
         "runtime/cataphract-dds-20261103/baseline.json",
         "runtime/cataphract-fast-export-20261102/assembly_probe.py",
         "runtime/cataphract-fast-export-20261102/material_probe.py",
@@ -45,10 +46,10 @@ def output_path(value):
     return path
 
 
-def free_space(out):
+def free_space(out,full=False):
     script=ROOT.parent/".storage-maintenance/Invoke-AIStorageMaintenance.ps1"
     subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File",str(script),
-        "-Mode","FreeSpace","-ProtectPath",str(out),"-RequiredGiB","0.25"],check=True)
+        "-Mode","FreeSpace","-ProtectPath",str(out),"-RequiredGiB","2" if full else "0.25"],check=True)
 
 
 def allocation_estimate(root):
@@ -93,9 +94,10 @@ def load_core(bank):
 
 
 class Pilot:
-    def __init__(self,bank,core,policy,out,encoder,page):
+    def __init__(self,bank,core,policy,out,encoder,page,*,candidate=None):
         self.bank,self.core,self.policy,self.out,self.encoder,self.page=bank,core,policy,out,encoder,page
         self.stages=[]
+        self.candidate=Path(candidate) if candidate is not None else None
 
     def stage(self,name):
         self.stages.append(dict(name=name,seconds=time.monotonic()-self.started,
@@ -103,7 +105,7 @@ class Pilot:
 
     def run(self):
         self.started=time.monotonic();self.stage("before_pair")
-        candidate=self.out/"candidate";candidate.mkdir()
+        candidate=self.candidate or self.out/"candidate";candidate.mkdir(exist_ok=self.candidate is not None)
         records=[]
         for mask,digest in ((False,self.page.colour_sha),(True,self.page.mask_sha)):
             row=dict(source=self.page.relative(mask),oldSHA256=digest,width=self.page.width,height=self.page.height,
@@ -113,6 +115,7 @@ class Pilot:
                 timing_probe=True,mask_policy=self.policy)
             source=work/"encoder"/(Path(row["source"]).stem+".dds")
             target=within(candidate,converted["target"]);target.parent.mkdir(parents=True,exist_ok=True)
+            require(not target.exists(),"Preserve existing encoded page")
             shutil.copyfile(source,target);require(sha(target)==converted["newSHA256"],"Candidate payload copy differs")
             self.core.require_encoding(converted,self.policy) if mask else None
             source.unlink();(work/"padded-input"/Path(row["source"]).name).unlink()
@@ -139,21 +142,27 @@ def main():
     parser.add_argument("--out",required=True);parser.add_argument("--source-ref",required=True)
     parser.add_argument("--start-token",type=Path,required=True);parser.add_argument("--encoder",type=Path,required=True)
     parser.add_argument("--action",default="lance_rest");parser.add_argument("--page",type=int,default=0)
+    parser.add_argument("--all",action="store_true",help="Sequentially convert the complete accepted106-pair bank")
     args=parser.parse_args();pins=source_pins(args.source_ref)
     sys.path.insert(0,str(ROOT/"runtime/cataphract-fast-export-20261102"))
     from assembly_probe import await_budget
     require(await_budget(args.start_token)<=3*2**30,"DDS pilot hard Job must be <=3GiB")
-    out=output_path(args.out);free_space(out);out.mkdir(parents=True)
+    out=output_path(args.out);free_space(out,args.all);out.mkdir(parents=True)
     result=dict(schema="cat-first-test-dds-pair-pilot/1",complete=False,errors=[],source_ref=args.source_ref,source_before=pins)
-    bank=None
+    bank=full=None
     try:
         bank=SourceBank(ROOT,read_json(HERE/"baseline.json"));result["source_bank_before"]=bank.verify()
         result["native_shader_before"]=shader_bookend(bank)
         core,policy=load_core(bank);encoder=args.encoder.resolve()
         require(sha(encoder)==read_json(bank.pinned(bank.baseline["core"]["encoder-pin.json"]))["sha256"],"Official encoder pin differs")
-        require((args.action,args.page) in bank.pages,"Page is outside accepted complete bank")
-        result["pilot"]=Pilot(bank,core,policy,out,encoder,bank.pages[args.action,args.page]).run()
-        require(result["pilot"]["passed"],"Original native frame quality gate failed")
+        if args.all:
+            from full import FullConverter
+            full=FullConverter(bank,core,policy,out,encoder,Pilot)
+            result["full"]=full.run()
+        else:
+            require((args.action,args.page) in bank.pages,"Page is outside accepted complete bank")
+            result["pilot"]=Pilot(bank,core,policy,out,encoder,bank.pages[args.action,args.page]).run()
+            require(result["pilot"]["passed"],"Original native frame quality gate failed")
     except BaseException as error:result["errors"].append(repr(error))
     finally:
         try:
@@ -163,8 +172,13 @@ def main():
                 require(result["native_shader_before"]==result["native_shader_after"],"Native shader changed during pilot")
             result["source_after"]=source_pins(args.source_ref)
             require(result["source_before"]==result["source_after"],"Pilot/converter sources changed")
+            if full is not None and not result["errors"]:
+                result["bank"]=full.seal()
+                result["source_after_seal"]=source_pins(args.source_ref)
+                require(result["source_before"]==result["source_after_seal"],"Sources changed during bank seal")
         except BaseException as error:result["errors"].append("bookend: "+repr(error))
-        result["complete"]=not result["errors"] and result.get("pilot",{}).get("passed") is True
+        if full is not None:result["full"]=full.summary()
+        result["complete"]=not result["errors"] and (result.get("bank",{}).get("complete") is True if args.all else result.get("pilot",{}).get("passed") is True)
         raw=json.dumps(result,indent=2,allow_nan=False);require(len(raw.encode())<=8*2**20,"Finite pilot evidence exceeds8MiB")
         (out/"RESULT.json").write_text(raw,encoding="utf-8")
     return 0 if result["complete"] else 1
