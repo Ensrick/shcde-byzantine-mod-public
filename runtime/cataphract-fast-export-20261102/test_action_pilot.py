@@ -1,0 +1,221 @@
+"""Real supervisor/capability control flow; explicit OS/source/native boundaries.
+
+No native actor, Blender, DLL or game is launched. Fake DLL bytes satisfy only
+the existing static build receipt checker, never a native ABI/fidelity claim.
+"""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import ModuleType
+import unittest
+from unittest.mock import patch
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+CODE=globals().get('_DRAFT',HERE)
+sys.path.insert(0,str(HERE))
+
+
+def load(name,path,virtual):
+    module=ModuleType(name);module.__file__=str(virtual);sys.modules[name]=module
+    exec(compile(path.read_bytes(),str(virtual),'exec'),module.__dict__)
+    return module
+
+
+subject=load('action_pilot',CODE/'action_pilot.py',HERE/'action_pilot.py')
+supervisor=load('cat_finite_bank_test_supervisor',CODE/('supervise.candidate.py' if CODE!=HERE else 'supervise.py'),HERE/'supervise.py')
+import action_export as driver
+import test_supervise as boundary_source
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        subject.WORK.mkdir(exist_ok=True)
+        temporary=tempfile.TemporaryDirectory(prefix='finite-bank-tests-',dir=subject.WORK)
+        self.addCleanup(temporary.cleanup);self.root=Path(temporary.name).resolve();self.run=self.root/'run'
+        subject.PILOT_BANKS.mkdir(parents=True,exist_ok=True)
+        temporary=tempfile.TemporaryDirectory(prefix='finite-bank-tests-',dir=subject.PILOT_BANKS)
+        self.addCleanup(temporary.cleanup);self.bank=Path(temporary.name).resolve()/'bank'
+        prepared=subject.WORK/'prepared';prepared.mkdir(exist_ok=True)
+        self.cache=prepared/('finite-test-'+self.root.name+'.cpr');self.cache.write_bytes(b'fake preparation authority boundary')
+        self.addCleanup(self.cache.unlink)
+        build=self.root/'build';build.mkdir();self.dll=build/'shadow_batch.dll';self.dll.write_bytes(b'fake DLL, never loaded')
+        native=HERE/'native_shadow'
+        self.build=build/'BUILD.json';self.build.write_text(json.dumps(dict(success=True,environment_unchanged=True,
+            owner='runtime/cataphract-fast-export-20261102/native_shadow',binary_sha256=hashlib.sha256(self.dll.read_bytes()).hexdigest(),
+            source_sha256={n:hashlib.sha256((native/n).read_bytes()).hexdigest() for n in ('batch.c','pillow_polygon.inc','LICENSE.Pillow','build.py')})))
+        self.boundary=boundary_source.Boundary(self.root)
+        self.source_calls=[]
+
+    def verified_source(self,path,ref):
+        self.source_calls.append(path)
+        return dict(path=str(path),source_ref=ref,bytes=12,sha256='e'*64)
+
+    def capability(self,**changes):
+        options=dict(bank=self.bank,out=self.run/'numeric',scratch=subject.PILOT_SCRATCH/self.root.name/'scratch',cache=self.cache,
+            dll=self.dll,build_manifest=self.build,python=sys.executable,source_ref='a'*40,action='mace_rest',max_phases=1,
+            verify_source=self.verified_source)
+        options.update(changes)
+        return subject.FiniteBankCapability(self.run,**options)
+
+    def pilot(self,capability=None,**changes):
+        capability=capability or self.capability()
+        b=self.boundary
+        options=dict(job_gib=5.25,timeout=30.,probe=b,windows=b,job_factory=b.job,spawn=b.spawn,
+            clock=lambda:b.now,sleep=b.sleep,pin=lambda path:dict(path=str(path)),bank_capability=capability)
+        options.update(changes)
+        return supervisor.PilotSupervisor(self.run,subject.WORKER,capability.args,**options)
+
+    def test_exact_capability_reuses_real_job_start_order_and_records_bank_writer_evidence(self):
+        capability=self.capability();result=self.pilot(capability).run_pilot()
+        self.assertEqual(self.boundary.events,['configured','assigned','affinity','started'])
+        self.assertTrue(result['bankWriter']);self.assertFalse(result['installed'])
+        self.assertEqual(result['hardJobCommitLimitBytes'],subject.MAX_JOB_BYTES)
+        self.assertEqual(result['reserveBytes'],4*supervisor.GIB)
+        self.assertEqual(result['bankCapabilityBeforeStart']['bank_proof']['mode'],'fresh')
+        self.assertEqual(result['startToken']['bankCapabilitySha256'],result['bankCapabilityBeforeStart']['sha256'])
+        self.assertEqual(result['argv'][result['argv'].index('--')+1:-2],list(capability.args))
+        self.assertEqual(result['state'],'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
+        self.assertTrue({'material_probe.py','hybrid_batch_probe.py'}.issubset(
+            {Path(row['path']).name for row in result['bankCapabilityBeforeStart']['sources']}))
+        self.assertFalse(self.bank.exists())  # Fake worker never wrote native art.
+
+    def test_default_supervisor_still_refuses_all_bank_arguments_without_capability(self):
+        for args in (['--bank',str(self.bank)],['--bank='+str(self.bank)],['--producer','a'*40]):
+            with self.subTest(args=args),self.assertRaisesRegex(ValueError,'production bank arguments are forbidden'):
+                supervisor.PilotSupervisor(self.run,subject.WORKER,args)
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_default_route_rejects_bank_worker_even_with_argparse_bank_abbreviation(self):
+        for args in ([],['--ba',str(self.bank)],['--ban',str(self.bank)],['--ba='+str(self.bank)]):
+            with self.subTest(args=args),self.assertRaisesRegex(ValueError,'explicit reviewed capability'):
+                supervisor.PilotSupervisor(self.run,subject.WORKER,args)
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_forged_object_or_mutated_canonical_args_refuse_before_any_process(self):
+        cap=self.capability()
+        with self.assertRaisesRegex(ValueError,'reviewed finite bank capability'):
+            supervisor.PilotSupervisor(self.run,subject.WORKER,cap.args,bank_capability=object())
+        with self.assertRaisesRegex(ValueError,'canonical arguments'):
+            supervisor.PilotSupervisor(self.run,subject.WORKER,(*cap.args,'--max-phases','128'),bank_capability=cap,job_gib=5.25)
+        with self.assertRaisesRegex(ValueError,'exact action_export worker'):
+            supervisor.PilotSupervisor(self.run,HERE/'view_probe.py',cap.args,bank_capability=cap,job_gib=5.25)
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_finite_phase_budget_timeout_and_source_identity_are_strict(self):
+        for count in (0,5,True,None):
+            with self.subTest(count=count),self.assertRaisesRegex(ValueError,'explicit1..4-phase'):
+                self.capability(max_phases=count)
+        for change in (dict(job_gib=5.5),dict(timeout=601),dict(job_gib=float('nan'))):
+            with self.subTest(change=change),self.assertRaises(ValueError):self.pilot(**change)
+        for ref in ('short','g'*40):
+            with self.subTest(ref=ref),self.assertRaisesRegex(ValueError,'committed source'):self.capability(source_ref=ref)
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_protected_or_nonpilot_bank_existing_unknown_files_and_output_alias_refuse(self):
+        for bank in (driver.PROTECTED_BANK,subject.NATIVE/'other-work'):
+            with self.subTest(bank=bank),self.assertRaisesRegex(ValueError,'isolated fast_pilot_banks'):
+                self.pilot(self.capability(bank=bank))
+        self.bank.mkdir();(self.bank/'unrelated.txt').write_text('uncommitted work')
+        with self.assertRaisesRegex(ValueError,'verified-copy manifest'):self.pilot()
+        self.assertEqual((self.bank/'unrelated.txt').read_text(),'uncommitted work')
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_protected_scratch_and_nondedicated_native_scratch_refuse_before_process(self):
+        with self.assertRaisesRegex(RuntimeError,'scratch outside protected banks'):
+            self.pilot(self.capability(scratch=driver.PROTECTED_BANK/'new-scratch'))
+        with self.assertRaisesRegex(ValueError,'Dedicated fresh pilot scratch'):
+            self.pilot(self.capability(scratch=subject.NATIVE/'other-scratch'))
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_input_drift_after_admission_refuses_before_popen(self):
+        cap=self.capability();pilot=self.pilot(cap)
+        original=self.boundary.job
+        def changed_job(budget):
+            job=original(budget);self.cache.write_bytes(b'changed input');return job
+        pilot.job_factory=changed_job
+        result=pilot.run_pilot()
+        self.assertEqual(result['state'],'FAILED');self.assertEqual(self.boundary.spawned,0)
+        self.assertFalse((self.run/'START').exists());self.assertTrue(self.boundary.closed)
+
+    def test_destination_drift_after_spawn_refuses_start_and_cleans_only_owned_child(self):
+        cap=self.capability();pilot=self.pilot(cap)
+        original=self.boundary.affinity
+        def changed_destination(handle,mask):
+            result=original(handle,mask);self.bank.mkdir();(self.bank/'foreign.txt').write_text('keep');return result
+        self.boundary.k.SetProcessAffinityMask=changed_destination
+        result=pilot.run_pilot()
+        self.assertEqual(result['state'],'FAILED');self.assertFalse(result['startedTokenIssued'])
+        self.assertTrue(self.boundary.closed);self.assertEqual(self.boundary.spawned,1)
+        self.assertEqual((self.bank/'foreign.txt').read_text(),'keep')
+
+    def test_existing_foreign_renderer_guard_remains_active(self):
+        self.boundary.busy=True
+        result=self.pilot().run_pilot()
+        self.assertEqual(result['reason'],'game-or-other-renderer');self.assertEqual(self.boundary.spawned,0)
+
+    def test_each_memory_floor_stops_owned_zero_exit_with_capability(self):
+        for field in ('availablePhysical','processAvailableCommit','systemAvailableCommit'):
+            with self.subTest(field=field):
+                entry=Tests('test_existing_foreign_renderer_guard_remains_active');entry.setUp()
+                self.addCleanup(entry.doCleanups);entry.boundary.low=field
+                result=entry.pilot().run_pilot()
+                self.assertEqual((result['state'],result['reason'],result['exitCode']),
+                                 ('STOPPED_BY_GUARD','memory-reserve',0))
+                self.assertTrue(result['bankWriter']);self.assertTrue(entry.boundary.closed)
+
+    def test_actual_source_checker_refuses_uncommitted_blob_before_any_native_launch(self):
+        with patch.object(subject.subprocess,'check_output',return_value=b'wrong committed bytes'), \
+             self.assertRaisesRegex(ValueError,'Uncommitted finite pilot source'):
+            subject.committed(subject.WORKER,'a'*40)
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_verified_separate_copy_is_read_only_and_binds_selected_window(self):
+        import test_action_export as fixture
+        source=fixture.Tests('test_original_checkpoint_without_verified_copy_manifest_refuses');source.setUp()
+        self.addCleanup(source.doCleanups)
+        source.bank=self.bank;source.seed_original_copy(1)
+        manifest=Path(source.provenance['original_prefix_copy']['path'])
+        before={p.name:driver.sha(p) for p in (source.source/'mace_rest').iterdir()}
+        with patch.object(driver,'PROTECTED_BANK',source.source):
+            cap=self.capability(prefix_copy_manifest=manifest)
+            proof=cap.validate(self.run,subject.WORKER,cap.args,subject.MAX_JOB_BYTES,30.)
+            self.assertEqual(proof['bank_proof']['mode'],'verified-separate-copy')
+            self.assertEqual((proof['bank_proof']['phase_begin'],proof['bank_proof']['phase_end']),(1,2))
+        self.assertEqual(before,{p.name:driver.sha(p) for p in (source.source/'mace_rest').iterdir()})
+
+    def test_copied_action_domain_change_after_spawn_withholds_start_and_preserves_unknown_file(self):
+        import test_action_export as fixture
+        source=fixture.Tests('test_original_checkpoint_without_verified_copy_manifest_refuses');source.setUp()
+        self.addCleanup(source.doCleanups);source.bank=self.bank;source.seed_original_copy(1)
+        manifest=Path(source.provenance['original_prefix_copy']['path'])
+        original=self.boundary.affinity;unknown=self.bank/'mace_rest/unrelated.txt'
+        def changed_domain(handle,mask):
+            value=original(handle,mask);unknown.write_text('uncommitted data');return value
+        self.boundary.k.SetProcessAffinityMask=changed_domain
+        with patch.object(driver,'PROTECTED_BANK',source.source):
+            result=self.pilot(self.capability(prefix_copy_manifest=manifest)).run_pilot()
+        self.assertEqual(result['state'],'FAILED');self.assertFalse(result['startedTokenIssued'])
+        self.assertTrue(self.boundary.closed);self.assertEqual(unknown.read_text(),'uncommitted data')
+
+    def test_cli_exposes_no_worker_or_bulk_argument_escape_and_defaults_to_safe_bounds(self):
+        args=[]
+        options=dict(run_root=self.run,bank=self.bank,out=self.run/'numeric',scratch=self.bank.parent/'scratch',
+            cache=self.cache,dll=self.dll,build_manifest=self.build,python=sys.executable)
+        for name,value in options.items():args+=['--'+name.replace('_','-'),str(value)]
+        args+=['--source-ref','a'*40,'--action','mace_rest','--max-phases','1']
+        import types
+        calls=[]
+        class Pilot:
+            def __init__(self,*args,**kwargs):calls.append((args,kwargs))
+            def run_pilot(self):return dict(state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED',reason=None,bankWriter=True)
+        with patch.dict(sys.modules,{'supervise':types.SimpleNamespace(PilotSupervisor=Pilot)}),patch('builtins.print'):
+            self.assertEqual(subject.main(args),0)
+        self.assertEqual(calls[0][1]['job_gib'],5.25);self.assertEqual(calls[0][1]['timeout'],600.)
+        self.assertIsInstance(calls[0][1]['bank_capability'],subject.FiniteBankCapability)
+
+
+if __name__=='__main__':unittest.main()

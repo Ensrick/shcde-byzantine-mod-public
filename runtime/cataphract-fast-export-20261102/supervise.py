@@ -2,8 +2,9 @@
 
 The worker must wait for --start-token before importing/loading source assets.
 The Job commit cap includes descendants, not GPU/driver memory. Parent working
-set/private counters and whole-Job commit are reported separately. No bank
-Writer, installer, desktop control, foreign-process termination, or retries.
+set/private counters and whole-Job commit are reported separately. Bank writers
+are refused by default; only the exact optional finite-bank capability opts in.
+No installer, desktop control, foreign-process termination, or retries.
 """
 import argparse
 import ctypes as C
@@ -79,7 +80,7 @@ class CappedJob(support.OwnedJob):
 class PilotSupervisor:
     def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., timeout=600.,
                  cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
-                 clock=time.monotonic, sleep=time.sleep, pin=source_pin):
+                 clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None):
         if type(cycles_allocation_log) is not bool:
             raise ValueError('cycles_allocation_log must be a boolean')
         self.cycles_allocation_log = cycles_allocation_log
@@ -88,8 +89,11 @@ class PilotSupervisor:
                 not self.worker.is_relative_to(HERE) or not self.worker.is_file() or
                 self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
             raise ValueError('Unique owned pilot run and fast-export worker script required')
-        if any(str(arg).startswith(('--start-token', '--bank', '--producer', '--cycles-allocation-log')) for arg in worker_args):
+        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log')) or
+               (bank_capability is None and str(arg).startswith('--bank')) for arg in worker_args):
             raise ValueError('Supervisor owns START and logging; production bank arguments are forbidden')
+        if self.worker==(HERE/'action_export.py').resolve() and bank_capability is None:
+            raise ValueError('The finite bank worker requires its explicit reviewed capability')
         if type(job_gib) not in (int, float) or not math.isfinite(job_gib) or job_gib <= 0:
             raise ValueError('A finite positive whole-job commit budget is required')
         if type(timeout) not in (int, float) or not math.isfinite(timeout) or not 0 < timeout <= 600:
@@ -99,6 +103,12 @@ class PilotSupervisor:
             raise ValueError('Whole-job commit budget must contain at least one byte')
         self.probe, self.windows, self.job_factory, self.spawn = probe, windows, job_factory, spawn
         self.clock, self.sleep, self.pin = clock, sleep, pin
+        self.bank_capability=bank_capability
+        if bank_capability is not None:
+            from action_pilot import FiniteBankCapability
+            if type(bank_capability) is not FiniteBankCapability:
+                raise ValueError('Only the reviewed finite bank capability is permitted')
+            bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
 
     def reason(self, sample, owned=None, admission=False):
         if (self.run / 'STOP').exists(): return 'owned-stop'
@@ -117,10 +127,12 @@ class PilotSupervisor:
                       hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
                       reserveBytes=4*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
                       counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
-                      installed=False, bankWriter=False)
+                      installed=False, bankWriter=self.bank_capability is not None)
         child, job, samples, outputs = None, None, None, []
         began = self.clock(); self.deadline = began+self.timeout
         try:
+            if self.bank_capability is not None:
+                record['bankCapability']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker,
                                   SPEED/'profile_run.py', SPEED/'system_probe.py', support.LEGACY)]
             log_args = list(CYCLES_ALLOCATION_LOG_ARGS) if self.cycles_allocation_log else []
@@ -153,6 +165,8 @@ class PilotSupervisor:
             record['reason'] = self.reason(self.probe.snapshot(), admission=True)
             if record['reason']: return record
             for name in ('stdout.log', 'stderr.log'): outputs.append((self.run/name).open('xb'))
+            if self.bank_capability is not None:
+                record['bankCapabilityBeforeLaunch']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             child = self.spawn(command, cwd=ROOT, env=environment, stdin=subprocess.DEVNULL,
                                stdout=outputs[0], stderr=outputs[1],
                                creationflags=flags)
@@ -163,9 +177,13 @@ class PilotSupervisor:
             record['jobBeforeStart'] = job.usage()
             record['reason'] = self.reason(self.probe.snapshot(), child.pid, admission=True)
             if record['reason']: return record
+            if self.bank_capability is not None:
+                record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             payload = dict(schema='cat-fast-pilot-start/1', pid=child.pid, supervisorPid=os.getpid(),
                            jobCommitLimitBytes=self.budget, affinity=AFFINITY,
                            issuedUtc=datetime.now(timezone.utc).isoformat())
+            if self.bank_capability is not None:
+                payload['bankCapabilitySha256']=record['bankCapabilityBeforeStart']['sha256']
             pending = self.run/'START.pending'
             with pending.open('x', encoding='utf-8') as start:
                 json.dump(payload, start); start.flush(); os.fsync(start.fileno())

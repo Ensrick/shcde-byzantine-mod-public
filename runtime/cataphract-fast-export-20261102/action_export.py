@@ -87,6 +87,14 @@ def catalog_action(catalog,action):
     return next(row for row in rows if row['action']==action)
 
 
+def validate_scratch(value,bank):
+    scratch,bank=Path(value).resolve(),Path(bank).resolve()
+    need(scratch.is_relative_to(NATIVE) and scratch!=NATIVE and not scratch.exists()
+         and not scratch.is_relative_to(PROTECTED_BANK) and not scratch.is_relative_to(bank)
+         and not bank.is_relative_to(scratch),'Separate fresh owned native scratch outside protected banks required')
+    return scratch
+
+
 def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
     """Small index authentication; verify only this window's newly written data.
 
@@ -364,10 +372,7 @@ def main(argv=None):
     spec=importlib.util.spec_from_file_location('cat_fast_action_native_writer',FROZEN/'export_action.py')
     original=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)
     need(args.python.resolve()==Path(original.PYTHON).resolve(),'Use the frozen shadow Python runtime')
-    scratch=args.scratch.resolve();cache=args.cache.resolve()
-    need(scratch.is_relative_to(NATIVE) and scratch!=NATIVE and not scratch.exists()
-         and not scratch.is_relative_to(args.bank.resolve()) and not args.bank.resolve().is_relative_to(scratch),
-         'Separate fresh owned native scratch required')
+    scratch=validate_scratch(args.scratch,args.bank);cache=args.cache.resolve()
     need(cache.is_file() and cache.is_relative_to(FAST/'prepared'),'Existing owned verified preparation cache required')
     prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
     provenance=dict(source_ref=args.source_ref,source_files=pins)

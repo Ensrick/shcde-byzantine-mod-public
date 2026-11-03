@@ -263,6 +263,11 @@ class Tests(unittest.TestCase):
             self.exporter(bank=subject.PROTECTED_BANK)
         self.assertEqual(self.writer_calls,0)
 
+    def test_scratch_never_writes_into_protected_original_bank(self):
+        with self.assertRaisesRegex(RuntimeError,'scratch outside protected banks'):
+            subject.validate_scratch(subject.PROTECTED_BANK/'new-scratch',self.bank)
+        self.assertEqual(subject.validate_scratch(self.root/'fresh-scratch',self.bank),self.root/'fresh-scratch')
+
     def test_action_folder_resolving_outside_selected_bank_is_refused(self):
         # Explicit filesystem-resolution seam; no junction privilege is needed.
         resolve=Path.resolve
