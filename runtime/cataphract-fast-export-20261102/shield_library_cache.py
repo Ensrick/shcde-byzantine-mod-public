@@ -208,8 +208,17 @@ class PristineShieldCache:
                     copied.data = meshes[old.data]
                 copied.parent = objects.get(old.parent)
                 for index, slot in enumerate(old.material_slots):
-                    copied.material_slots[index].link = slot.link
-                    copied.material_slots[index].material = materials[slot.material] if slot.material else None
+                    copied_slot = copied.material_slots[index]
+                    # Object.copy retains even inactive Object.mat references.
+                    # Expose/remap that storage only on our fresh owned copy;
+                    # DATA assignments alone leave the old hidden ID alive.
+                    copied_slot.link = "OBJECT"
+                    hidden = copied_slot.material
+                    if hidden is not None and hidden not in materials:
+                        raise UnsupportedLibrary("Hidden object material outside qualified graph")
+                    copied_slot.material = materials[hidden] if hidden else None
+                    copied_slot.link = slot.link
+                    copied_slot.material = materials[slot.material] if slot.material else None
                 self.bpy.context.scene.collection.objects.link(copied)
                 copied.hide_render = False; copied.hide_viewport = False; copied.hide_set(False)
             root = objects[source["root"]]

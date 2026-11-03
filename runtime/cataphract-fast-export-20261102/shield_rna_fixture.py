@@ -15,6 +15,7 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FAILED_REF = "0f5a6cd754bf307b922f0fe2a1c7f0d02af05823"
+FAILED_CLONE_REF = "591aafd222478b1b3f00fbad60e3bd5e4b31b0b0"
 HELPER = "runtime/cataphract-fast-export-20261102/shield_library_cache.py"
 KINDS = ("objects", "meshes", "materials", "images", "node_groups", "collections", "scenes")
 
@@ -35,6 +36,15 @@ def historical_pointers(source, helper):
     namespace = dict(UnsupportedLibrary=helper.UnsupportedLibrary, _properties=helper._properties)
     exec(compile(ast.Module(body=nodes, type_ignores=[]), "failed-committed-pointer-gate", "exec"), namespace)
     return namespace["_pointers"]
+
+
+def historical_clone(source, helper):
+    classes=[node for node in ast.parse(source).body if isinstance(node,ast.ClassDef) and node.name=="PristineShieldCache"]
+    nodes=[node for cls in classes for node in cls.body if isinstance(node,ast.FunctionDef) and node.name=="_clone"]
+    if len(classes)!=1 or len(nodes)!=1:raise RuntimeError("Failed clone method is ambiguous")
+    namespace=dict(UnsupportedLibrary=helper.UnsupportedLibrary)
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),"failed-committed-clone","exec"),namespace)
+    return namespace["_clone"]
 
 
 def schema_record(owner, bpy):
@@ -157,6 +167,90 @@ def run_fixture(bpy, Matrix, helper, old_source, checkpoint):
     return result
 
 
+def run_slot_history(bpy, Matrix, helper, old_source, checkpoint):
+    """Real inactive Object.mat edge: historical RED, remapped copy GREEN."""
+    baseline,owned=main_ids(bpy),[]
+    result=dict(complete=False,checks={},errors=[])
+    def own(item):owned.append(item);return item
+    def empty(name):
+        ob=own(bpy.data.objects.new(name,None));bpy.context.scene.collection.objects.link(ob);return ob
+    namespace=dict(n=None,H=HERE,R=ROOT,Matrix=Matrix,is_paint=lambda material:False)
+    exec("def append(*a,**k): raise AssertionError('No asset append')\n"
+         "def select(*a,**k): raise AssertionError('No source selection')",namespace)
+    cache=helper.PristineShieldCache(bpy,namespace["select"],namespace["append"],stamp=lambda graph:())
+    def storage(part):
+        rows=[]
+        for slot in part.material_slots:
+            link,visible=slot.link,slot.material
+            slot.link="OBJECT"
+            try:hidden=slot.material
+            finally:slot.link=link
+            rows.append((link,visible,hidden))
+        return rows
+    def visible(part):
+        return dict(vertices=[list(v.co) for v in part.data.vertices],
+            slots=[dict(link=s.link,color=list(s.material.diffuse_color) if s.material else None) for s in part.material_slots])
+    def forget(items):
+        removed={id(item) for item in items};owned[:]=[item for item in owned if id(item) not in removed]
+    try:
+        holder=empty("CAT_Slot_SourceHolder");root=empty("CAT_Slot_Root");root.parent=holder
+        mesh=own(bpy.data.meshes.new("CAT_Slot_Mesh"));mesh.from_pydata([(0,0,0),(1,0,0),(0,1,0)],[],[(0,1,2)])
+        materials=[]
+        for index in range(3):
+            material=own(bpy.data.materials.new("CAT_Slot_Material"+str(index)))
+            material.diffuse_color=(.125*(index+1),.25,.5,1);materials.append(material);mesh.materials.append(material)
+        part=own(bpy.data.objects.new("CAT_Slot_SourcePart",mesh));part.parent=root;bpy.context.scene.collection.objects.link(part)
+        part.material_slots[0].link="OBJECT";part.material_slots[0].material=materials[1];part.material_slots[0].link="DATA"
+        part.material_slots[1].link="OBJECT";part.material_slots[1].material=materials[1]
+        bpy.context.view_layer.update()
+        source_ids=tuple(owned);before=visible(part);source_storage=storage(part)
+        graph=dict(objects=(root,part),root=root,parts=(part,),materials=tuple(materials))
+        helper.qualify_graph(graph["objects"],root,holder,bpy)
+        old_graph,old_ids=historical_clone(old_source,helper)(cache,graph,empty("CAT_Slot_OldHolder"));owned.extend(old_ids)
+        old_part=old_graph["parts"][0]
+        result["checks"]["history_has_different_hidden_material"]=source_storage[0]==("DATA",materials[0],materials[1])
+        result["checks"]["old_copy_retains_source_hidden_ID"]=storage(old_part)[0][2]==materials[1]
+        result["checks"]["old_visible_fields_exact"]=visible(old_part)==before
+        result["checks"]["old_user_map_RED"]=old_part in bpy.data.user_map(subset=(materials[1],))[materials[1]]
+        if not result["checks"]["old_user_map_RED"]:raise RuntimeError("Historical hidden edge was not reproduced")
+        main_before=main_ids(bpy)
+        try:cache._remove(source_ids)
+        except RuntimeError as error:
+            result["old_cleanup_error"]=str(error)
+            result["checks"]["old_cleanup_refuses_atomically"]="foreign ID users" in str(error) and main_ids(bpy)==main_before
+        else:raise RuntimeError("Historical source deletion unexpectedly succeeded")
+        new_graph,new_ids=cache._clone(graph,empty("CAT_Slot_NewHolder"));owned.extend(new_ids)
+        new_part=new_graph["parts"][0];actual=storage(new_part)
+        result["checks"]["hidden_maps_to_corresponding_fresh_material"]=(actual[0][0]=="DATA" and
+            actual[0][2]==new_part.data.materials[1] and actual[0][2]!=materials[1] and actual[0][2]!=actual[0][1])
+        result["checks"]["OBJECT_and_NULL_storage_preserved"]=(actual[1][0]=="OBJECT" and
+            actual[1][1]==new_part.data.materials[1] and actual[2][0]=="DATA" and actual[2][2] is None)
+        result["checks"]["new_visible_fields_exact"]=visible(new_part)==before
+        result["checks"]["source_untouched"]=visible(part)==before and storage(part)==source_storage
+        result["checks"]["new_user_map_GREEN"]=new_part not in bpy.data.user_map(subset=tuple(materials))[materials[1]]
+        checkpoint(result)
+        cache._remove(old_ids);forget(old_ids)
+        cache._remove(source_ids);forget(source_ids)
+        result["checks"]["source_cleanup_preserves_new_case"]=(visible(new_part)==before and
+            storage(new_part)[0][2]==new_part.data.materials[1])
+    except Exception as error:
+        result["errors"].append(repr(error))
+    finally:
+        try:
+            cache._remove(owned);owned.clear()
+            result["cleanup"]=dict(complete=True,factory_IDs_preserved=main_ids(bpy)==baseline)
+        except Exception as error:
+            result["errors"].append("owned cleanup: "+repr(error));result["cleanup"]=dict(complete=False)
+        required=("history_has_different_hidden_material","old_copy_retains_source_hidden_ID","old_visible_fields_exact",
+            "old_user_map_RED","old_cleanup_refuses_atomically","hidden_maps_to_corresponding_fresh_material",
+            "OBJECT_and_NULL_storage_preserved","new_visible_fields_exact","source_untouched","new_user_map_GREEN",
+            "source_cleanup_preserves_new_case")
+        result["complete"]=(not result["errors"] and all(result["checks"].get(key)is True for key in required)
+            and result["cleanup"].get("factory_IDs_preserved")is True)
+        checkpoint(result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("start-token", "out", "scratch"):
@@ -192,9 +286,15 @@ def main():
             failed_helper_sha256=hashlib.sha256(historical).hexdigest())
         result["fixture"] = run_fixture(bpy, Matrix, helper, historical.decode(),
             lambda current: publish(out/"PROGRESS.json", current))
+        if not result["fixture"]["complete"]:raise RuntimeError("Initial RNA fixture incomplete")
+        old_clone_source=subprocess.run(["git","-C",str(ROOT),"show",FAILED_CLONE_REF+":"+HELPER],
+            check=True,capture_output=True,timeout=15).stdout
+        result.update(failed_clone_ref=FAILED_CLONE_REF,failed_clone_sha256=hashlib.sha256(old_clone_source).hexdigest())
+        result["slot_history"]=run_slot_history(bpy,Matrix,helper,old_clone_source.decode(),
+            lambda current:publish(out/"SLOT_PROGRESS.json",current))
         if pin_sources(args.source_ref, paths=paths) != pins:
             raise RuntimeError("Pinned fixture/helper changed")
-        result["complete"] = result["fixture"]["complete"]
+        result["complete"] = result["fixture"]["complete"] and result["slot_history"]["complete"]
     except Exception as error:
         result.update(complete=False, error=repr(error))
     finally:

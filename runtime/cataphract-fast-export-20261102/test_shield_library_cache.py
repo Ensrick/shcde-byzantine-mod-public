@@ -232,8 +232,10 @@ class Environment:
             if target in result: result[target].add(owner)
         for ob in self.data.objects:
             use(ob.data,ob); use(ob.parent,ob)
-            for slot in ob.material_slots:
-                if slot.link=="OBJECT": use(slot.material,ob)
+            # Native Object.mat references survive DATA mode and are enumerated
+            # independently of matbits by object_foreach_id. Visibility is not
+            # an ownership filter (the earlier fake incorrectly ignored these).
+            for material in ob._slot_overrides.values():use(material,ob)
             for target in id_values(ob._custom): use(target,ob)
         for mesh in self.data.meshes:
             for material in mesh.materials: use(material,mesh)
@@ -268,6 +270,57 @@ class Environment:
 
 
 class CacheTests(unittest.TestCase):
+    def test_hidden_data_object_and_none_slot_histories_are_remapped_without_source_changes(self):
+        for history in ("DATA_KNOWN","OBJECT","DATA_NONE"):
+            with self.subTest(history=history):
+                env=Environment()
+                def setup(root,board,material):
+                    known=Material(env,"Shield_Known_Back",[]);known.tint=(.1,.2,.3)
+                    board.data.materials[1]=known
+                    slot=board.material_slots[0];slot.link="OBJECT"
+                    slot.material=None if history=="DATA_NONE" else known
+                    if history!="OBJECT":slot.link="DATA"
+                env.qualification_fault=setup
+                candidate=env.cache(enabled=True);key=env.catalog["key"]
+                _,first,_=candidate.append(key,env.holder())
+                def storage(graph):
+                    return tuple((ob.as_pointer(),tuple((slot.link,
+                        slot.material.as_pointer() if slot.material else None,
+                        ob._slot_overrides[index].as_pointer() if ob._slot_overrides.get(index) else None)
+                        for index,slot in enumerate(ob.material_slots))) for ob in graph["objects"])
+                entry=candidate.entries[key];before=storage(entry["raw"]),storage(entry["master"])
+                _,second,_=candidate.append(key,env.holder())
+                for part in (first[0],second[0]):
+                    slot=part.material_slots[0];hidden=part._slot_overrides[0]
+                    self.assertEqual(slot.link,"OBJECT" if history=="OBJECT" else "DATA")
+                    if history=="DATA_NONE":self.assertIsNone(hidden)
+                    else:self.assertIs(hidden,part.data.materials[1])
+                    visible=part.data.materials[1] if history=="OBJECT" else part.data.materials[0]
+                    self.assertIs(slot.material,visible)
+                self.assertEqual((storage(entry["raw"]),storage(entry["master"])),before)
+                all_case_ids={ob.as_pointer() for ob in (*first,*second)}
+                for graph in (entry["raw"],entry["master"]):
+                    for material in graph["materials"]:
+                        self.assertFalse(any(owner.as_pointer() in all_case_ids for owner in env.user_map(subset=(material,))[material]))
+                candidate.close()
+                self.assertTrue(candidate.report()["closed"])
+                self.assertTrue(all(not part.deleted and not part.data.deleted for part in (*first,*second)))
+
+    def test_unknown_inactive_object_material_refuses_cache_and_rolls_back(self):
+        env=Environment();unknown=[]
+        def setup(root,board,material):
+            hidden=Material(env,"Unknown_Inactive",[]);unknown.append(hidden)
+            slot=board.material_slots[0];slot.link="OBJECT";slot.material=hidden;slot.link="DATA"
+        env.qualification_fault=setup;candidate=env.cache(enabled=True);key=env.catalog["key"]
+        root,parts,_=candidate.append(key,env.holder())
+        self.assertIn("Hidden object material",candidate.report()["fallback_reasons"][key])
+        self.assertEqual(candidate.report()["keys"],0)
+        self.assertEqual(candidate.report()["owned_master_ids"],0)
+        self.assertIs(parts[0]._slot_overrides[0],unknown[0])
+        self.assertEqual(parts[0].material_slots[0].link,"DATA")
+        candidate.close()
+        self.assertFalse(root.deleted or unknown[0].deleted or any(part.deleted for part in parts))
+
     def test_exact_readonly_struct_rna_type_is_schema_even_when_fake_is_id(self):
         env=Environment()
         class SchemaOwner(RNA):
