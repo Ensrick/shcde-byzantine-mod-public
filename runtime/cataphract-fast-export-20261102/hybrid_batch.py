@@ -1,0 +1,601 @@
+"""Bounded persistent native tile pool; PBR2x default, hybrid1x experimental.
+
+Import only after the supervising START gate. Original source constructors and
+staged native snapshots remain authoritative. No eager per-case/facing tiles
+are created; reusable light/object slots and a bounded one-pose mesh cache own
+only derived data. Actual rendering/memory/fidelity require the native pilot.
+"""
+from collections import OrderedDict
+from contextlib import contextmanager
+import json
+import math
+from pathlib import Path
+import time
+
+import bpy
+import numpy as np
+from mathutils import Matrix
+
+from assembly_probe import full_capture_class
+from buffers import NativeFieldReader
+from hybrid_probe import (DerivedEmissionScope, aov_signature, shader_signature,
+                          white_geometry_material)
+from native_scale_probe import PixelScale
+from selective import SelectiveCapture, staged
+from native_mask import copy_mask  # Selective import establishes the frozen module path.
+from view_batch import (FaceBatchCapture, context_clip_end, plan_batches,
+                        set_changed_scalar, tile_translation)
+
+HERE = Path(__file__).resolve().parent
+FROZEN = HERE.parents[1]/"art/cataphract/production/full_variants_20261028"
+DEFAULT_CASES = tuple("core_"+armor+"_"+finish+black
+    for armor in ("lamellar", "scale") for finish in ("steel", "fire_gilded")
+    for black in ("", "_black")) + ("horse_Bay", "horse_White")
+TRANSFORMS = ("rotation_mode", "location", "rotation_euler", "rotation_quaternion",
+              "rotation_axis_angle", "scale", "delta_location", "delta_rotation_euler",
+              "delta_rotation_quaternion", "delta_scale")
+TILED = staged.efficient.speed_capture.cache.frozen.TiledCapture
+
+
+def inventory_cases():
+    recipe = json.loads((FROZEN/"inputs.json").read_text(encoding="utf-8"))
+    receipt = json.loads((FROZEN.parents[1]/"review/variant_fit_finish_r114/shield_exception_receipt_C.json")
+                         .read_text(encoding="utf-8"))
+    yellow = {row["key"] for row in receipt["rows"] if row["color"] == "Yellow"}
+    keys = list(DEFAULT_CASES[:8]) + ["horse_"+row["key"] for row in recipe["coats"]]
+    for row in recipe["shields"]:
+        keys += ["shield_"+str(row["index"]).zfill(2)+suffix
+                 for suffix in ("", "_black", "_yellow") if suffix != "_yellow" or row["key"] in yellow]
+    if len(keys) != 74 or len(set(keys)) != 74:
+        raise RuntimeError("Frozen full native render inventory must contain exactly74 contexts")
+    return tuple(keys)
+
+
+def nearest_crop(color, geometry):
+    """Nearest original1x straight RGB, aligned by real native crop origins."""
+    low, high = color["rgba"], geometry["rgba"]
+    lx, ly = color["origin"]
+    hx, hy = geometry["origin"]
+    h, w = high.shape[:2]
+    xx, yy = (np.arange(w)+hx)//2-lx, (np.arange(h)+hy)//2-ly
+    valid_x, valid_y = (xx >= 0) & (xx < low.shape[1]), (yy >= 0) & (yy < low.shape[0])
+    straight = np.divide(low[:, :, :3], low[:, :, 3:4], out=np.zeros_like(low[:, :, :3]),
+                         where=low[:, :, 3:4] > 0)
+    sampled = np.zeros((h, w, 3), np.float32)
+    sampled[np.ix_(valid_y, valid_x)] = straight[yy[valid_y, None], xx[None, valid_x]]
+    rgba = high.copy()
+    rgba[:, :, :3] = sampled*rgba[:, :, 3:4]
+    return rgba
+
+
+class _Pool:
+    full_source = False
+    _facing_matrices = FaceBatchCapture._facing_matrices
+    tile_material = TILED.tile_material
+    restore_single = TILED.restore_single
+
+    def __init__(self, item, scratch, *, selected=None, prepared=None, encoder=None,
+                 max_contexts=8, max_pixels=1024*1024, tile_width=1024,
+                 stage=None, verify_reuse=False):
+        if (type(max_contexts) is not int or not 1 <= max_contexts <= 32
+                or type(max_pixels) is not int or not 1 <= max_pixels <= 1024*1024
+                or type(tile_width) is not int or not 64 <= tile_width <= 2048
+                or not callable(encoder) or type(verify_reuse) is not bool):
+            raise ValueError("Explicit encoder,1..32 contexts and at most1Mi film pixels required")
+        self.max_contexts, self.max_pixels, self.tile_width = max_contexts, max_pixels, tile_width
+        self.encode, self.stage, self.verify_reuse = encoder, stage or (lambda *a, **k: None), verify_reuse
+        if self.full_source:
+            if selected is not None or prepared is None:
+                raise ValueError("Full native inventory requires prepared inputs and no subset")
+            super().__init__(item, scratch, prepared=prepared)
+            self.render_keys = inventory_cases()
+        else:
+            chosen = tuple(selected or DEFAULT_CASES)
+            if len(set(chosen)) != len(chosen) or any(key not in DEFAULT_CASES for key in chosen):
+                raise ValueError("Explicit initial native contexts required")
+            super().__init__(item, scratch, selected=chosen, prepared=prepared)
+            self.render_keys = chosen
+        self.base_cases = {key: self.cases[key] for key in self.render_keys}
+        self.entry_views = {key+"__face_"+str(face): (key, face) for key in self.render_keys for face in range(8)}
+        self.source_lights = [bpy.data.objects[name] for name in ("Sprite_Key", "Sprite_Fill")]
+        self.source_light_matrices = [light.matrix_world.copy() for light in self.source_lights]
+        self.original_clip_end = self.cam.cam.data.clip_end
+        self.coordinate_by_copy = {ob.as_pointer(): key for key, (_, ob) in self.coordinates.items()}
+        self.tiles, self.tile_geometry, self.tile_lights, self.tile_mats = {}, OrderedDict(), {}, {}
+        self._slots, self._mask_materials, self._shader_before = [], {}, {}
+        self._native_face_matrices, self._prototypes = {}, {}
+        self._render_calls, self._reuse_checks, self._reuse_seconds = 0, 0, 0.
+        self._max_objects = max(len(case["objects"]) for case in self.base_cases.values())
+        self._mesh_limit = self.max_contexts*self._max_objects
+        self.reader = NativeFieldReader(lambda: bpy.data.images, max_pixels=self.max_pixels)
+
+    def stats(self):
+        return dict(resident_slots=len(self._slots), resident_objects=sum(len(s["objects"]) for s in self._slots),
+            owned_meshes=len(self.tile_geometry), mesh_entry_limit=self._mesh_limit,
+            maximum_contexts=self.max_contexts, maximum_film_pixels=self.max_pixels,
+            actual_render_calls=self._render_calls, fresh_reuse_checks=self._reuse_checks,
+            fresh_reuse_check_seconds=self._reuse_seconds, reuse_matrix_qualified=False,
+            full_inventory=self.full_source, source_objects=len(self.sources), metadata_views=len(self.entry_views))
+
+    def diagnostics(self):
+        inherited = getattr(super(), "diagnostics", None)
+        result = inherited() if inherited else {}
+        result.update(self.stats() if hasattr(self, "_slots") else {})
+        return result
+
+    def assert_render_isolation(self):
+        allowed = {ob.as_pointer() for ob in self.clones.values()}
+        allowed.update(ob.as_pointer() for slot in self._slots for ob in slot["objects"])
+        unexpected = [ob.name for ob in self.s.objects if ob.type in ("MESH", "CURVE")
+                      and not ob.hide_render and ob.as_pointer() not in allowed]
+        if unexpected:
+            raise RuntimeError("Unexpected source geometry visible: " + ", ".join(unexpected))
+
+    def _release_meshes(self):
+        for slot in self._slots:
+            for ob in slot["objects"]:
+                ob.hide_render = True
+                ob.data = None
+            slot["keys"] = {}
+        self.tiles.clear()
+        for mesh, _, _ in self.tile_geometry.values():
+            if mesh.users != 0:
+                raise RuntimeError("Owned pooled mesh still has external users")
+            bpy.data.meshes.remove(mesh)
+        self.tile_geometry.clear()
+
+    def snapshot(self, frame):
+        self._release_meshes()
+        if self.clones:
+            meshes = [ob.data for ob in self.clones.values()]
+            protected = {ob.data.as_pointer() for ob in self.sources.values() if ob.data}
+            if (len({mesh.as_pointer() for mesh in meshes}) != len(meshes)
+                    or any(mesh.users != 1 or mesh.as_pointer() in protected for mesh in meshes)):
+                raise RuntimeError("Native snapshot meshes must be uniquely owned")
+            bpy.data.batch_remove(ids=tuple(self.clones.values()))
+            if any(mesh.users != 0 for mesh in meshes):
+                raise RuntimeError("Native snapshot mesh remains externally used")
+            bpy.data.batch_remove(ids=tuple(meshes))
+            self.clones = {}
+        self._native_face_matrices.clear()
+        staged.StagedNativeCapture.snapshot(self, frame)
+        self._prototypes = {name: {key: (getattr(ob, key) if key == "rotation_mode" else tuple(getattr(ob, key)))
+            for key in TRANSFORMS} for name, ob in self.clones.items()}
+        for ob in self.s.objects:
+            if ob.type in ("MESH", "CURVE"):
+                ob.hide_render = True
+        self.restore_single()
+
+    def _boxes(self, entries):
+        boxes = {}
+        for entry in entries:
+            key, face = self.entry_views[entry]
+            case = self.base_cases[key]
+            rot = np.array(Matrix.Rotation(math.radians((3-face)*45), 4, "Z"))[:3, :3]
+            points = np.vstack([self.cam.to_px(self.points[name]@rot.T) for name in case["objects"]
+                                if case["groups"][name] == case["role"]])
+            left, top = int(np.floor(points[:, 0].min()))-6, int(np.floor(points[:, 1].min()))-6
+            right, bottom = int(np.ceil(points[:, 0].max()))+6, int(np.ceil(points[:, 1].max()))+6
+            if not (left > 1 and top > 1 and right < self.cam.W-1 and bottom < self.cam.H-1):
+                raise RuntimeError((entry, "native canvas", left, top, right, bottom))
+            boxes[entry] = left, top, right-left, bottom-top
+        return boxes
+
+    def _ensure_slots(self, count):
+        if not 1 <= count <= self.max_contexts:
+            raise ValueError("Resident linked context count exceeds pool bound")
+        while len(self._slots) < count:
+            index = len(self._slots)
+            collection = bpy.data.collections.new("CAT_Bounded_Context_"+str(index))
+            self.s.collection.children.link(collection)
+            lights = []
+            for source in self.source_lights:
+                light = source.copy()
+                light.data = source.data.copy()
+                self.s.collection.objects.link(light)
+                light.light_linking.receiver_collection = collection
+                light.light_linking.blocker_collection = collection
+                light.hide_render = True
+                lights.append(light)
+            self._slots.append(dict(collection=collection, lights=lights, objects=[], keys={}))
+            self.tile_lights[index] = lights
+
+    def _mesh(self, key, source, colors):
+        if key in self.tile_geometry:
+            self.tile_geometry.move_to_end(key)
+            return self.tile_geometry[key][0]
+        if len(self.tile_geometry) >= self._mesh_limit:
+            raise RuntimeError("Preflight failed to reserve bounded mesh cache space")
+        mesh = source.data.copy()
+        protected = {ob.data.as_pointer() for ob in (*self.sources.values(), *self.clones.values()) if ob.data}
+        if mesh.as_pointer() in protected or mesh.users != 0:
+            raise RuntimeError("Pooled geometry must own a new unused complete mesh")
+        if len(mesh.materials) != len(colors):
+            bpy.data.meshes.remove(mesh)
+            raise RuntimeError("Native pooled material slot count changed")
+        self.tile_geometry[key] = (mesh, colors, None)  # Own immediately for error cleanup.
+        indices = np.empty(len(mesh.polygons), np.int32)
+        mesh.polygons.foreach_get("material_index", indices)
+        for i, material in enumerate(colors):
+            mesh.materials[i] = material
+        actual = np.empty_like(indices)
+        mesh.polygons.foreach_get("material_index", actual)
+        if not np.array_equal(indices, actual):
+            raise RuntimeError("Pooled material binding changed face indices")
+        return mesh
+
+    def _coordinate_attributes(self, name, mesh, case):
+        needed = set()
+        for source in case["slots"][name]:
+            if source:
+                for node in self.material(source).node_tree.nodes:
+                    if node.type == "TEX_COORD" and node.object and node.outputs["Object"].is_linked:
+                        needed.add(self.coordinate_by_copy[node.object.as_pointer()])
+        for key in needed:
+            inverse = np.array(self.coordinate_matrices[key].inverted())
+            values = self.points[name]@inverse[:3, :3].T+inverse[:3, 3]
+            attr = mesh.attributes.get("CAT_Native_Coord_"+str(key)) or mesh.attributes.new(
+                "CAT_Native_Coord_"+str(key), "FLOAT_VECTOR", "POINT")
+            attr.data.foreach_set("vector", values.astype(np.float32).ravel())
+
+    def _reset_transform(self, ob, name):
+        if ob.parent is not None or len(ob.constraints):
+            raise RuntimeError("Pool slot cannot own source parenting or constraints")
+        for key, value in self._prototypes[name].items():
+            setattr(ob, key, value)
+
+    def _assign(self, ob, name, target):
+        self._reset_transform(ob, name)
+        ob.matrix_world = target
+        if self.verify_reuse:
+            began = time.monotonic()
+            fresh = self.clones[name].copy()
+            try:
+                self.s.collection.objects.link(fresh)
+                fresh.hide_render = True
+                self._reset_transform(fresh, name)
+                fresh.matrix_world = target
+                if not np.array_equal(np.array(ob.matrix_world), np.array(fresh.matrix_world)):
+                    raise RuntimeError(("Reused slot RNA differs from fresh assignment", name))
+                self._reuse_checks += 1
+            finally:
+                bpy.data.objects.remove(fresh, do_unlink=True)
+                self._reuse_seconds += time.monotonic()-began
+
+    def _stage_pool(self, entries):
+        self.stage("before_pool", requested_contexts=len(entries), **self.stats())
+        self._ensure_slots(len(entries))
+        assignments, needed = [], set()
+        for index, entry in enumerate(entries):
+            case = self.base_cases[self.entry_views[entry][0]]
+            names = sorted(case["objects"])
+            values = []
+            for name in names:
+                colors = [self.tile_material(entry, m)[0] if m else None for m in case["slots"][name]]
+                key = (self.clones[name].data.as_pointer(), tuple(m.as_pointer() if m else 0 for m in colors))
+                values.append((name, key, colors))
+                needed.add(key)
+            assignments.append(values)
+        if len(needed) > self._mesh_limit:
+            raise RuntimeError("Current plan exceeds bounded mesh-cache entries")
+        for index, slot in enumerate(self._slots):
+            values = assignments[index] if index < len(assignments) else []
+            for ordinal, ob in enumerate(slot["objects"]):
+                ob.hide_render = True
+                key = values[ordinal][1] if ordinal < len(values) else None
+                if slot["keys"].get(ordinal) != key:
+                    ob.data = None
+            slot["keys"] = {i: key for i, (_, key, _) in enumerate(values)}
+        while len(self.tile_geometry)+len(needed-self.tile_geometry.keys()) > self._mesh_limit:
+            key = next((key for key in self.tile_geometry if key not in needed), None)
+            if key is None:
+                raise RuntimeError("No unneeded mesh available for bounded eviction")
+            mesh = self.tile_geometry[key][0]
+            if mesh.users:
+                raise RuntimeError("Refuse eviction of a bound pooled mesh")
+            bpy.data.meshes.remove(mesh)
+            del self.tile_geometry[key]
+        self.tiles.clear()
+        for index, values in enumerate(assignments):
+            slot, entry = self._slots[index], entries[index]
+            case, objects = self.base_cases[self.entry_views[entry][0]], {}
+            for ordinal, (name, key, colors) in enumerate(values):
+                source = self.clones[name]
+                if ordinal == len(slot["objects"]):
+                    ob = source.copy()
+                    slot["collection"].objects.link(ob)
+                    ob.hide_render = True
+                    slot["objects"].append(ob)
+                ob = slot["objects"][ordinal]
+                created = key not in self.tile_geometry
+                ob.data = self._mesh(key, source, colors)
+                if created:
+                    self._coordinate_attributes(name, ob.data, case)
+                for material_slot in ob.material_slots:
+                    material_slot.link = "DATA"
+                objects[name] = ob
+            self.tiles[index] = objects
+        self.stage("after_pool", requested_contexts=len(entries), **self.stats())
+
+    def _white(self, material):
+        key = material.as_pointer()
+        if key not in self._mask_materials:
+            before = shader_signature(material)
+            derived, route = copy_mask(material)
+            if derived.as_pointer() == key or derived.as_pointer() in {m.as_pointer() for m in self._mask_materials.values()}:
+                raise RuntimeError("Geometry helper must return a distinct owned material")
+            self._mask_materials[key] = derived  # Own before checking the new copy.
+            white_geometry_material(material, derived, "NONE")
+            if aov_signature(derived) != aov_signature(material) or shader_signature(material) != before:
+                raise RuntimeError("Geometry copy changed protected native AOV/PBR controls")
+            self._shader_before[key] = (material, before)
+        return self._mask_materials[key]
+
+    def _owned_field(self, name):
+        paths = list(self.scratch.glob("current_"+name+"_*.exr"))
+        if len(paths) != 1 or paths[0].resolve().parent != self.scratch.resolve():
+            raise RuntimeError("Exactly one owned scratch field required: "+name)
+        return paths[0]
+
+    def _render_arm(self, plan, boxes, arm, active):
+        scale = 1 if arm == "color1x" else 2
+        if (arm not in ("color1x", "pbr2x", "geometry2x") or plan.pixels > self.max_pixels
+                or not 1 <= len(plan.placements) <= self.max_contexts
+                or self.cam.W != self.native_cfg["canvas"]["width"]*scale
+                or self.cam.H != self.native_cfg["canvas"]["height"]*scale
+                or self.s.render.engine != "CYCLES" or self.s.cycles.device != "GPU"
+                or self.s.cycles.samples != 64 or self.s.cycles.use_denoising
+                or self.s.cycles.use_adaptive_sampling or self.s.render.threads != 2 or self.mask_mode != "native"):
+            raise RuntimeError("Actual native fixed64 arm/film/context bounds violated")
+        for clone in self.clones.values():
+            set_changed_scalar(clone, "hide_render", True)
+        for light in self.source_lights:
+            set_changed_scalar(light, "hide_render", True)
+        for mesh, colors, _ in self.tile_geometry.values():
+            for index, color in enumerate(colors):
+                value = self._white(color) if arm == "geometry2x" and color else color
+                if mesh.materials[index] != value:
+                    mesh.materials[index] = value
+        for slot in self._slots:
+            for obj in slot["objects"]:
+                set_changed_scalar(obj, "hide_render", True)
+            for light in slot["lights"]:
+                set_changed_scalar(light, "hide_render", True)
+        width, height = plan.width, plan.height
+        r = self.s.render
+        for name, value in (("use_border", False), ("use_crop_to_border", False),
+                            ("resolution_x", width), ("resolution_y", height)):
+            set_changed_scalar(r, name, value)
+        self.cam.cam.data.ortho_scale = max(width, height)/self.cam.ppm
+        clip = context_clip_end(len(plan.placements), self.original_clip_end)
+        self.cam.cam.data.clip_end = clip
+        if float(self.cam.cam.data.clip_end) < 100.*(len(plan.placements)-1)+self.original_clip_end:
+            raise RuntimeError("Actual far clip excludes a pooled context")
+        for offset_index, (entry, px, py) in enumerate(plan.placements):
+            slot_index = active[entry]
+            key, face = self.entry_views[entry]
+            case = self.base_cases[key]
+            offset = 100.*offset_index
+            transform = Matrix.Translation(tile_translation(self.cam, boxes[entry], (px, py), (width, height), offset))
+            matrices = self._facing_matrices(face)
+            for name, obj in self.tiles[slot_index].items():
+                self._assign(obj, name, transform@matrices[name])
+                set_changed_scalar(obj, "hide_render", False)
+                set_changed_scalar(obj, "visible_camera", case["groups"][name] == case["role"])
+                set_changed_scalar(obj, "pass_index", int(offset))
+                if any(slot.link != "DATA" for slot in obj.material_slots):
+                    raise RuntimeError("Pooled objects must retain shared DATA material bindings")
+            for light, matrix in zip(self._slots[slot_index]["lights"], self.source_light_matrices):
+                set_changed_scalar(light, "hide_render", False)
+                light.matrix_world = transform@matrix
+        self.out.file_slots[0].path = "current_rgba_"
+        for name, slot in zip(("zaid", "team", "weight"), self.fields.file_slots):
+            slot.path = "current_"+name+"_"
+        set_changed_scalar(self.fields, "mute", arm == "color1x")
+        self.assert_render_isolation()
+        bpy.context.view_layer.update()
+        self.stage("pre_render", arm=arm, width=width, height=height, entries=len(plan.placements), **self.stats())
+        began = time.monotonic()
+        bpy.ops.render.render()
+        seconds = time.monotonic()-began
+        self._render_calls += 1
+        self.stage("post_render", arm=arm, width=width, height=height, render_seconds=seconds, **self.stats())
+        reading = time.monotonic()
+        if arm == "color1x":
+            fields = self.reader.read_rgba(self._owned_field("rgba"), (width, height))
+        else:
+            fields = self.reader.read_native({name: self._owned_field(name)
+                for name in ("rgba", "zaid", "weight", "team")}, (width, height))
+        self.stage("after_field_read", arm=arm, width=width, height=height, **self.stats())
+        result = {}
+        for entry, px, py in plan.placements:
+            left, top, w, h = boxes[entry]
+            rgba = (fields if arm == "color1x" else fields.rgba)[py:py+h, px:px+w].copy()
+            alpha = rgba[:, :, 3]
+            if (not np.isfinite(rgba).all() or np.any(alpha[[0, -1], :] > 0)
+                    or np.any(alpha[:, [0, -1]] > 0)):
+                raise RuntimeError("Actual finite pooled color must fit inside measured crop")
+            record = dict(rgba=rgba, origin=(left, top))
+            if arm != "color1x":
+                weight = fields.weight[py:py+h, px:px+w]
+                aid = fields.aid[py:py+h, px:px+w]
+                covered = alpha > 0
+                if not np.all(weight[covered] > 0):
+                    raise RuntimeError("Native pooled AOV coverage missing")
+                depth = np.divide(aid, weight, out=np.full_like(alpha, np.inf), where=weight > 0)
+                if not (np.isfinite(depth[covered]).all() and (depth[covered] > 0).all()
+                        and (depth[covered] < 65.534).all()):
+                    raise RuntimeError("Native pooled covered depth missing")
+                eligible = np.divide(fields.team[py:py+h, px:px+w], weight,
+                                     out=np.zeros_like(alpha), where=weight > 0)
+                if not np.isfinite(eligible).all() or eligible.min() < -.0001 or eligible.max() > 1.001:
+                    raise RuntimeError("Native pooled authored team AOV outside bounds")
+                record.update(depth=depth, team=np.clip(eligible, 0, 1)*alpha)
+            result[entry] = record
+        return result, dict(arm=arm, width=width, height=height, entries=len(plan.placements),
+                            render_seconds=seconds, read_and_crop_seconds=time.monotonic()-reading)
+
+    def _field_layout(self, saved=None):
+        tree = self.s.node_tree
+        if saved is None:
+            saved = [(socket.name, slot.path, tuple(link.from_socket for link in socket.links))
+                     for socket, slot in zip(self.fields.inputs, self.fields.file_slots)]
+            chosen = [row for row in saved if row[0] != "z"]
+        else:
+            chosen = saved
+        self.fields.file_slots.clear()
+        for name, path, sources in chosen:
+            self.fields.file_slots.new(name)
+            self.fields.file_slots[-1].path = path
+            for source in sources:
+                tree.links.new(source, self.fields.inputs[name])
+        return saved
+
+    def stream_views(self, consume, *, mode="pbr2x", requested=None):
+        if not callable(consume) or mode not in ("pbr2x", "hybrid1x") or self.phase is None:
+            raise ValueError("Snapshot and explicit PBR2x/default or experimental hybrid1x mode required")
+        entries = list(self.entry_views) if requested is None else list(requested)
+        if (not entries or len(entries) != len(set(entries))
+                or any(entry not in self.entry_views for entry in entries)):
+            raise ValueError("Unique current metadata views required")
+        self.restore_single()
+        camera, saved_layout = PixelScale(self), None
+        saved_mute, reports, count = self.fields.mute, [], 0
+        pool_seconds = encode_seconds = consume_seconds = 0.
+        try:
+            camera.set(2)
+            high_boxes = self._boxes(entries)
+            plans = plan_batches(high_boxes, width=self.tile_width, max_pixels=self.max_pixels,
+                                 max_entries=self.max_contexts)
+            # No pool clones/material copies precede the actual film/layout proof.
+            if any(plan.pixels > self.max_pixels or len(plan.placements) > self.max_contexts for plan in plans):
+                raise RuntimeError("Native pool preflight bounds failed")
+            saved_layout = self._field_layout()
+            for plan in plans:
+                group = [entry for entry, _, _ in plan.placements]
+                staging = time.monotonic()
+                self._stage_pool(group)
+                pool_seconds += time.monotonic()-staging
+                active = {entry: index for index, entry in enumerate(group)}
+                color = None
+                if mode == "hybrid1x":
+                    self.restore_single()
+                    camera.set(1)
+                    low_boxes = self._boxes(group)
+                    low_plans = plan_batches(low_boxes, width=self.tile_width, max_pixels=self.max_pixels,
+                                             max_entries=self.max_contexts)
+                    color = {}
+                    for low_plan in low_plans:
+                        records, report = self._render_arm(low_plan, low_boxes, "color1x", active)
+                        color.update(records)
+                        records.clear()
+                        del records
+                        reports.append(report)
+                    self.restore_single()
+                    camera.set(2)
+                geometry, report = self._render_arm(plan, high_boxes,
+                    "geometry2x" if mode == "hybrid1x" else "pbr2x", active)
+                reports.append(report)
+                for entry in group:
+                    source = geometry[entry]
+                    rgba = nearest_crop(color[entry], source) if color is not None else source["rgba"]
+                    encoding = time.monotonic()
+                    packet, info = self.encode(rgba, source["depth"], source["team"], source["origin"])
+                    encode_seconds += time.monotonic()-encoding
+                    if info["scale"] != 2:
+                        raise RuntimeError("Corrected native encoder must retain actual scale2 fields")
+                    key, face = self.entry_views[entry]
+                    info.update(case=key, facing=face, phase=self.phase, origin=list(source["origin"]),
+                                representation=mode, quality_equivalence_verified=False)
+                    consuming = time.monotonic()
+                    consume(key, face, packet, info, (rgba, source["depth"], source["team"]),
+                            dict(color=color[entry] if color is not None else source,
+                                 geometry=source, representation=mode))
+                    consume_seconds += time.monotonic()-consuming
+                    count += 1
+                    del packet, info, rgba
+                geometry.clear()
+                if color is not None:
+                    color.clear()
+                del source
+                # Keep bounded reusable slots/meshes, release every raster before next group.
+                for slot in self._slots:
+                    for obj in slot["objects"]:
+                        obj.hide_render = True
+                    for light in slot["lights"]:
+                        light.hide_render = True
+                self.stage("after_pool_release", released_rasters=True, persistent_slots=True, **self.stats())
+            return dict(views=count, mode=mode, batches=reports, pool_stage_seconds=pool_seconds,
+                        synchronous_encode_seconds=encode_seconds, sink_callback_seconds=consume_seconds, **self.stats())
+        finally:
+            for mesh, colors, _ in self.tile_geometry.values():
+                for index, material in enumerate(colors):
+                    mesh.materials[index] = material
+            if saved_layout is not None:
+                self._field_layout(saved_layout)
+            self.fields.mute = saved_mute
+            self.restore_single()
+            camera.restore()
+
+    def direct_reference(self, case, face, scale, *, whole=False, role=None, geometry=False):
+        if case not in self.base_cases or not 0 <= face < 8 or scale not in (1, 2):
+            raise ValueError("Explicit existing native case/facing/scale required")
+        self.restore_single()
+        camera = PixelScale(self)
+        alias = "CAT_Direct_Control"
+        if alias in self.cases:
+            raise ValueError("Owned direct control alias already exists")
+        self.cases[alias] = dict(self.base_cases[case], role=role or self.base_cases[case]["role"])
+        try:
+            camera.set(scale)
+            if geometry:
+                if scale != 2:
+                    raise ValueError("Direct geometry control is2x only")
+                with self._clone_object_bindings(), DerivedEmissionScope(
+                        self, copy_mask, lambda m: bpy.data.materials.remove(m), emission_sampling="NONE"):
+                    packet, info, arrays = self.render(alias, face, whole=whole)
+            else:
+                packet, info, arrays = self.render(alias, face, whole=whole)
+            return packet if scale == 2 else None, info, arrays
+        finally:
+            self.cases.pop(alias)
+            self.restore_single()
+            camera.restore()
+
+    @contextmanager
+    def _clone_object_bindings(self):
+        """Prepare all derived clones for the strict mask scope; restore DATA too."""
+        saved = [(slot, slot.link, slot.material) for clone in self.clones.values()
+                 for slot in clone.material_slots]
+        try:
+            for slot, _, material in saved:
+                slot.link = "OBJECT"
+                slot.material = material
+            yield
+        finally:
+            for slot, link, material in saved:
+                slot.link = "OBJECT"
+                slot.material = material
+                slot.link = link
+
+    def verify(self):
+        for material, before in self._shader_before.values():
+            if shader_signature(material) != before:
+                raise RuntimeError("Source tile PBR shader changed across geometry arm")
+        return super().verify()
+
+
+class HybridFaceBatchCapture(_Pool, SelectiveCapture):
+    """Initial explicitly selected ten-context source, no eager tile staging."""
+
+
+class FullHybridFaceBatchCapture(_Pool, full_capture_class(staged)):
+    """Original full constructor,74 render contexts plus shadow metadata."""
+    full_source = True
+
+
+def create_capture(item, scratch, *, full_inventory=False, **kwargs):
+    if type(full_inventory) is not bool:
+        raise ValueError("Full inventory is a separate explicit opt-in")
+    cls = FullHybridFaceBatchCapture if full_inventory else HybridFaceBatchCapture
+    return cls(item, scratch, **kwargs)
