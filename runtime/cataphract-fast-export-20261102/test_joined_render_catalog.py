@@ -34,7 +34,10 @@ class Owner:
         obj.modifiers = []
         obj.visible_shadow = False
         self.prototype = obj
-        if self.bad == "frame": obj.matrix_world[0,3] += .1
+        if self.bad == "restored_frame": obj.matrix_world[0,0] += float(np.finfo(np.float32).eps)
+        if self.bad == "nonfinite_frame": obj.matrix_world[0,0] = float("nan")
+        if self.bad == "member_frame": self.cap.clones["hidden_b"].matrix_world[0,3] += .1
+        if self.bad == "snapshot_frame": self.cap.matrices["hidden_b"][0,3] += .1
         assignments = tuple((name, (101,)) for name in ("hidden_a", "hidden_b"))
         if self.bad == "coverage": assignments = assignments[:1]
         record = Descriptor("cohort_0", obj, "hidden_a", assignments)
@@ -106,7 +109,9 @@ class JoinedTests(unittest.TestCase):
         self.assertEqual(owner.close_observations, [(0, 1)])
 
     def test_failed_build_preserves_prototypes_until_caller_cleanup(self):
-        for bad, message in (("coverage", "every hidden source"), ("frame", "facing anchor")):
+        for bad, message in (("coverage", "every hidden source"),
+                ("member_frame", "original member"), ("snapshot_frame", "original member"),
+                ("nonfinite_frame", "Finite exact4x4")):
             with self.subTest(bad=bad):
                 cap, catalog, owner = fixture(bad=bad)
                 before = capture_layout(cap)
@@ -115,6 +120,34 @@ class JoinedTests(unittest.TestCase):
                 self.assertEqual(capture_layout(cap), before)
                 self.assertTrue(cap.close()["complete"])
                 self.assertIsNone(owner.prototype)
+
+    def test_unused_restored_prototype_frame_does_not_replace_original_render_frame(self):
+        cap,catalog,owner=fixture(bad="restored_frame")
+        before=capture_layout(cap)
+        catalog.prepare_pose()
+        evidence=catalog.report()["frame_validation"]
+        self.assertEqual(evidence["validated_descriptors"],1)
+        self.assertGreater(evidence["largest_prototype_anchor_delta"],0)
+        slot=base.real_slot(cap);cap._stage_pool(["horse_Bay__face_0"])
+        piece=slot["pieces"]["@occluder:cohort_0"]
+        target=np.eye(4);target[1,3]=.37
+        cap._assign(slot["objects"][1],piece,target)
+        self.assertTrue(np.array_equal(slot["objects"][1].matrix_world,target))
+        self.assertEqual(capture_layout(cap),before)
+        cap.close()
+
+    def test_refusal_retains_primitive_matrix_context_through_cleanup(self):
+        cap,catalog,owner=fixture(bad="member_frame")
+        with self.assertRaisesRegex(RuntimeError,"original member"):catalog.prepare_pose()
+        before=copy.deepcopy(catalog.report()["frame_validation"])
+        self.assertEqual(before["refused"]["member"],"hidden_b")
+        self.assertEqual(before["refused"]["anchor"],"hidden_a")
+        self.assertEqual(before["refused"]["prototype_anchor_max_abs_delta"],0)
+        self.assertAlmostEqual(before["refused"]["member_anchor_current_max_abs_delta"],.1)
+        json_value=__import__("json").dumps(before,allow_nan=False)
+        cap.close()
+        self.assertEqual(catalog.report()["frame_validation"],before)
+        self.assertIn('"prototype_matrix"',json_value)
 
     def test_borrowed_prototypes_are_protected_from_pool_ownership(self):
         cap, catalog, owner = fixture(); catalog.prepare_pose()

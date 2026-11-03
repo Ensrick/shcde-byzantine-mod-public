@@ -27,10 +27,10 @@ def publish(path,value):
 
 
 def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
-    from hybrid_batch import _Pool,TRANSFORMS
-    from joined_render_catalog import JoinedRenderCatalog,capture_layout
+    from hybrid_batch import _Pool,TRANSFORMS,TILED
+    from joined_render_catalog import JoinedRenderCatalog,capture_layout,matrix_values,matrix_delta
     from join_probe import OwnedIDs
-    from occluder_join import RenderDescriptor,signature
+    from occluder_join import OccluderJoin,RenderDescriptor,signature
 
     if before_alloc is not None:before_alloc()
 
@@ -55,24 +55,46 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
             collection=self.ids.add("collections",bpy.data.collections.new("CAT_Catalog_Descriptors"))
             cap.s.collection.children.link(collection)
             material=self.ids.add("materials",cap.raw_material.copy())
-            mesh=self.ids.add("meshes",bpy.data.meshes.new("CAT_Catalog_Union"))
-            vertices=[];faces=[]
+            objects=[];meshes=[];local_before=[]
             for name in ("hidden_a","hidden_b"):
-                source=cap.clones[name].data;offset=len(vertices)
-                vertices.extend(tuple(v.co) for v in source.vertices)
-                faces.extend(tuple(offset+index for index in face.vertices) for face in source.polygons)
-            mesh.from_pydata(vertices,[],faces);mesh.materials.append(material)
-            attr=mesh.attributes.new("CAT_Native_Coord_fixture","FLOAT_VECTOR","POINT")
-            values=np.arange(len(vertices)*3,dtype=np.float32)/32
-            attr.data.foreach_set("vector",values)
-            obj=self.ids.add("objects",bpy.data.objects.new("CAT_Catalog_Union",mesh))
-            collection.objects.link(obj);obj.visible_shadow=False
+                source=cap.clones[name]
+                mesh=self.ids.add("meshes",source.data.copy());meshes.append(mesh)
+                mesh.materials[0]=material
+                attr=mesh.attributes.new("CAT_Native_Coord_fixture","FLOAT_VECTOR","POINT")
+                values=np.arange(len(mesh.vertices)*3,dtype=np.float32)/32
+                attr.data.foreach_set("vector",values)
+                local_before.extend(tuple(vertex.co) for vertex in mesh.vertices)
+                obj=self.ids.add("objects",source.copy());obj.data=mesh
+                collection.objects.link(obj);obj.visible_shadow=False;obj.hide_render=False
+                objects.append(obj)
+            # Exercise the ACTUAL constructor's identity/join/restoration RNA
+            # history, replacing only its expensive actor/material preparation.
+            joiner=OccluderJoin.__new__(OccluderJoin)
+            joiner.owner=self.ids;joiner.bpy=bpy;joiner.frame=cap.phase
+            events=[];joiner.diagnostic=events.append
+            obj=joiner._join_common(objects,dict(scope="Controlled nonidentity two-triangle frame history"))
+            mesh=obj.data
+            need(sorted(tuple(vertex.co) for vertex in mesh.vertices)==sorted(local_before),
+                "Native identity-local join changed controlled local vertices")
+            for orphan in meshes:
+                if orphan==mesh:continue
+                need(orphan.users==0,"Consumed controlled join mesh retains users")
+                pointer=orphan.as_pointer();bpy.data.meshes.remove(orphan,do_unlink=False)
+                self.ids.owned["meshes"].remove(pointer)
             assignments=tuple((name,(cap.raw_material.as_pointer(),)) for name in ("hidden_a","hidden_b"))
             record=RenderDescriptor("controlled_union",obj,"hidden_a",assignments,True)
             self.render_descriptors={record.key:record}
             self.case_descriptors={"horse_Bay":(record.key,)}
             self.material,self.prototype=material,obj
             need(len(mesh.vertices)==6 and len(mesh.polygons)==2,"Controlled complete triangle union changed")
+            anchor=matrix_values(cap.clones["hidden_a"].matrix_world)
+            restored=matrix_values(obj.matrix_world)
+            result.setdefault("native_join_frame_history",[]).append(dict(phase=cap.phase,
+                prototype_matrix=restored,anchor_current_matrix=anchor,
+                anchor_snapshot_matrix=matrix_values(cap.matrices["hidden_a"]),
+                prototype_anchor_max_abs_delta=matrix_delta(restored,anchor),
+                old_exact_guard_would_refuse=restored!=anchor,events=events,
+                local_geometry_exact=True))
             return dict(complete=True,native_geometry_verified=True,geometry_not_duplicated=True,
                 render_calls=0,source_frame=cap.phase,scope="Controlled two-triangle protocol fixture; not actor join proof")
 
@@ -97,6 +119,14 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
             copy_mesh=outer.add("meshes",mesh.copy())
             clone=outer.add("objects",bpy.data.objects.new("CAT_Catalog_Snapshot",copy_mesh))
             collection.objects.link(clone);clone.hide_render=True;clones[name]=clone
+        # Nontrivial native TRS is essential: identity alone hid the production
+        # constructor's second matrix decomposition from the original fixture.
+        from mathutils import Quaternion
+        rotation=Quaternion((.83,.11,-.29,.43));rotation.normalize()
+        for obj in (*sources.values(),*clones.values()):
+            obj.rotation_mode="QUATERNION";obj.rotation_quaternion=rotation
+            obj.location=(.17,-.29,.41);obj.scale=(1.17,1.17,1.17)
+        bpy.context.view_layer.update()
         light=next(obj for obj in bpy.data.objects if obj.type=="LIGHT")
         case=dict(role="horse",objects=set(sources),groups=dict(body="horse",hidden_a="core",hidden_b="core"),
             slots={name:[material] for name in sources},advance=None)
@@ -116,6 +146,8 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
         cap._parking=None;cap._closed=False;cap._cleanup_number=0;cap._cleanup_records=[]
         cap._prototypes={name:{field:(getattr(obj,field) if field=="rotation_mode" else tuple(getattr(obj,field)))
             for field in TRANSFORMS} for name,obj in clones.items()}
+        cap.matrices={name:obj.matrix_world.copy() for name,obj in clones.items()}
+        cap.facing=TILED.facing.__get__(cap)
         cap.points={name:np.asarray([tuple(vertex.co) for vertex in obj.data.vertices]) for name,obj in clones.items()}
         cap.coordinates={};cap.coordinate_matrices={};cap.coordinate_by_copy={}
         cap.material=lambda source:source;cap.raw_material=material
@@ -129,14 +161,29 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
         before_layout=capture_layout(cap)
         before_geometry={name:signature(obj) for name,obj in (*sources.items(), *[("clone_"+n,o) for n,o in clones.items()])}
         cap.render_catalog.prepare_pose()
+        need(result["native_join_frame_history"][0]["old_exact_guard_would_refuse"],
+            "Nonidentity fixture did not reproduce old exact-matrix refusal")
         need(not cap.tile_mats,"Primary tile material was eagerly prepared")
         cap._stage_pool(["horse_Bay__face_0"])
         need(len(cap._slots[0]["objects"])==2 and len(cap.tile_mats)==1,"Actual pool did not consume joined hidden pieces lazily")
-        for key,obj in cap.tiles[0].items():
-            piece=cap._slots[0]["pieces"][key]
-            obj.visible_shadow=not piece.camera_visible
-            cap._assign(obj,piece,Matrix.Rotation(.31,4,"Z"))
-            need(obj.visible_shadow==piece.camera_visible,"Reused native ray state was not reset")
+        facing_receipts=[]
+        for face in range(8):
+            matrices=cap._facing_matrices(face)
+            readbacks={}
+            for key,obj in cap.tiles[0].items():
+                piece=cap._slots[0]["pieces"][key]
+                obj.visible_shadow=not piece.camera_visible
+                target=Matrix.Translation((.37,-.19,.13))@matrices[piece.facing_anchor]
+                cap._assign(obj,piece,target)
+                need(obj.visible_shadow==piece.camera_visible,"Reused native ray state was not reset")
+                readbacks[key]=matrix_values(obj.matrix_world)
+            need(readbacks["body"]==readbacks["@occluder:controlled_union"],
+                "Source and joined pool pieces differ at actual native facing assignment")
+            facing_receipts.append(dict(facing=face,source_readback=readbacks["body"],
+                joined_readback=readbacks["@occluder:controlled_union"],exact=True))
+        result["all_eight_native_facing_assignments"]=facing_receipts
+        for name,obj in clones.items():cap._reset_transform(obj,name)
+        bpy.context.view_layer.update();cap.face=None;cap._native_face_matrices.clear()
         hidden=cap.tiles[0]["@occluder:controlled_union"]
         before_users=owners[0].material.users
         hidden.material_slots[0].link="OBJECT";hidden.material_slots[0].material=owners[0].material

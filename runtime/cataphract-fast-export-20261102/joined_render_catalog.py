@@ -30,6 +30,10 @@ def matrix_values(matrix):
     return rows
 
 
+def matrix_delta(left, right):
+    return max(abs(a-b) for row_a,row_b in zip(left,right) for a,b in zip(row_a,row_b))
+
+
 def capture_layout(cap):
     """Dictionary/assignment identities only; source geometry guards remain separate."""
     result = []
@@ -93,6 +97,7 @@ class JoinedRenderCatalog(SourceRenderCatalog):
         self.records, self.case_ids, self.states = {}, {}, {}
         self.build_receipt = None
         self.build_seconds = 0.
+        self.frame_validation = {}
         self.borrowed = dict(objects=set(), meshes=set())
         self.requested_entries = set()
         self.external_materials = {pointer(pair[0]):pair[0] for pair in capture.tile_mats.values() if pair[0] is not None}
@@ -109,6 +114,8 @@ class JoinedRenderCatalog(SourceRenderCatalog):
 
     def prepare_pose(self):
         super().prepare_pose()
+        self.frame_validation = dict(validated_descriptors=0, largest_prototype_anchor_delta=0.,
+            largest_difference=None, refused=None)
         cap = self.capture
         before = capture_layout(cap)
         if self.owner_factory is None:
@@ -155,8 +162,36 @@ class JoinedRenderCatalog(SourceRenderCatalog):
                     or pointer(obj) in objects or obj.type != "MESH" or obj.parent is not None
                     or len(obj.constraints) or len(obj.modifiers)):
                 raise RuntimeError("Unqualified borrowed joined render descriptor")
-            if matrix_values(obj.matrix_world) != matrix_values(cap.clones[record.facing_anchor].matrix_world):
-                raise RuntimeError("Joined prototype differs from its original facing anchor")
+            # Native join restores only its owned prototype through another RNA
+            # decomposition. That unused world matrix need not match untouched
+            # snapshots bit-for-bit. The pool copies LOCAL mesh data, resets
+            # original anchor TRS, then assigns the ORIGINAL facing readback.
+            # Every consumed original must therefore share both original frames
+            # exactly; no matrix tolerance or replacement capture table applies.
+            anchor = record.facing_anchor
+            prototype = matrix_values(obj.matrix_world)
+            current = matrix_values(cap.clones[anchor].matrix_world)
+            snapshot = matrix_values(cap.matrices[anchor])
+            evidence = dict(descriptor=key, prototype_name=obj.name, prototype_pointer=pointer(obj),
+                anchor=anchor, prototype_matrix=prototype, anchor_current_matrix=current,
+                anchor_snapshot_matrix=snapshot, anchor_source_current_matrix=matrix_values(cap.sources[anchor].matrix_world),
+                prototype_anchor_max_abs_delta=matrix_delta(prototype,current),
+                prototype_snapshot_max_abs_delta=matrix_delta(prototype,snapshot),
+                anchor_current_snapshot_max_abs_delta=matrix_delta(current,snapshot))
+            if evidence["prototype_anchor_max_abs_delta"] > self.frame_validation["largest_prototype_anchor_delta"]:
+                self.frame_validation["largest_prototype_anchor_delta"] = evidence["prototype_anchor_max_abs_delta"]
+                self.frame_validation["largest_difference"] = evidence
+            for name,_ in record.logical_assignments:
+                member_current = matrix_values(cap.clones[name].matrix_world)
+                member_snapshot = matrix_values(cap.matrices[name])
+                if member_current != current or member_snapshot != snapshot:
+                    self.frame_validation["refused"] = dict(evidence, member=name,
+                        member_current_matrix=member_current, member_snapshot_matrix=member_snapshot,
+                        member_source_current_matrix=matrix_values(cap.sources[name].matrix_world),
+                        member_anchor_current_max_abs_delta=matrix_delta(member_current,current),
+                        member_anchor_snapshot_max_abs_delta=matrix_delta(member_snapshot,snapshot))
+                    raise RuntimeError("Joined original member differs from its original facing anchor: "+key+"/"+name)
+            self.frame_validation["validated_descriptors"] += 1
             objects.add(pointer(obj)); meshes.add(pointer(obj.data))
             self.states[pointer(obj)] = ObjectRenderState(obj)
         referenced = set()
@@ -248,4 +283,5 @@ class JoinedRenderCatalog(SourceRenderCatalog):
         return dict(mode="joined-hidden", prepared_phase=self.phase, build_seconds=self.build_seconds,
             descriptor_count=len(self.records), requested_views=len(self.requested_entries),
             pool_integrated=integrated, borrowed_objects=len(self.borrowed["objects"]),
-            borrowed_meshes=len(self.borrowed["meshes"]), quality_equivalence_verified=False)
+            borrowed_meshes=len(self.borrowed["meshes"]), frame_validation=self.frame_validation,
+            quality_equivalence_verified=False)
