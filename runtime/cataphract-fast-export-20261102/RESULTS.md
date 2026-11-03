@@ -641,3 +641,33 @@ Packet-count ratios do not equal time ratios because batching and cropping
 differ. Old exact pose aliases, partial-bank rebuilds and mask/shadow reuse are
 valuable; their current applicability must be proved. No several-day export was
 restarted, and the45-minute target remains unmet.
+
+## Native lifecycle and final head experiment, 2026-11-03
+
+The joined catalog now closes its actual tiny native lifecycle at516853:
+two poses each retire exactly one consumed input Object registration, preserve
+the surviving active identity, and match all eight original facing readbacks.
+Both owner receipts, source geometry/tables, factory Main/users and intended
+negative controls pass; errors and cleanup errors are empty. Worker5.594s,
+supervisor10.173s, peak Job204996608bytes. This fixture performs no rendering
+and establishes neither full actor fidelity nor export speed. Evidence:
+joined_api_20261103T145315Z and client_admission_incident/POSTRETIREMENT_NATIVE_AUDIT.json.
+
+The saved-head SIMPLE-level experiment completed all five controlled arms and
+source/image/ownership cleanup. It removes74.23% of evaluated head triangles
+but demonstrates no clear speed gain. Existing native C# composition compares
+13248 final sprites: unchanged repeat is entirely exact; the candidate changes
+1104 Bay appearances with maximum RGB-byte difference3. Alpha, team masks,
+shadows and extents remain exact. Only four Bay facings contain candidate data.
+The experiment stays unpromoted. Evidence: head_effect_20261103T134441Z and
+native_composer_source/existing_head_inputs_20261103a/*_COMPOSITION.json.
+
+Exact per-call projected bounds reuse is source-qualified at1ad987: four causal
+controls and40 existing pool controls pass. Native timing is not yet measured.
+The opt-in direct pool backend516853 uses the existing pool/crop/normalization
+and packet encoder, with one official-Cycles delegate scope across all groups
+of a pose. Source/lifecycle tests pass; real multi-group GPU fields, session
+lifetime, full592-view speed and memory remain native gates. The first selected
+attempt was correctly refused before START at9.164GiB available versus9.25GiB
+required. A retry uses a stricter5GiB Job cap and the unchanged4GiB host reserve.
+No production bank, installed runtime or approved source asset was changed.
