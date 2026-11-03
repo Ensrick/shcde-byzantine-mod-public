@@ -1,0 +1,58 @@
+"""CLY1 encoding with correctly rounded millimetres from float32 source depth.
+
+The frozen producer's crop, validation, five half channels, uncovered sentinel,
+header and DEFLATE transport are preserved. Only the intermediate multiplication
+for depth quantization is promoted: float32 *1000 can introduce an artificial
+half tie, whereas float64 exactly holds a finite float32 times integer1000.
+This module does not qualify a whole render, change the loader, or install data.
+"""
+import struct
+import zlib
+
+import numpy as np
+
+
+def quantize_depth_mm(depth):
+    """Nearest-even mm codes; retain the producer's float32 source contract."""
+    depth = np.asarray(depth, dtype=np.float32)
+    assert np.isfinite(depth).all(), "Finite source depth is required"
+    return np.rint(depth.astype(np.float64)*1000).clip(0, 65534).astype(np.uint16)
+
+
+def encode(rgba, depth, team, origin=(0, 0)):
+    rgba = np.asarray(rgba, dtype=np.float32)
+    depth = np.asarray(depth, dtype=np.float32)
+    team = np.asarray(team, dtype=np.float32)
+    assert rgba.ndim == 3 and rgba.shape[2] == 4 and depth.shape == team.shape == rgba.shape[:2]
+    assert np.isfinite(rgba).all() and np.isfinite(team).all() and (rgba >= 0).all() and rgba[:, :, :3].max() <= 64
+    assert rgba[:, :, 3].max() <= 1.001 and team.min() >= 0 and np.max(team-rgba[:, :, 3]) <= .002
+
+    active = rgba[:, :, 3] > 0
+    yy, xx = np.nonzero(active)
+    assert len(xx), "Empty source component"
+    x, y = int(xx.min()), int(yy.min())
+    right, bottom = int(xx.max()+1), int(yy.max()+1)
+    colours = rgba[y:bottom, x:right]
+    cropped_depth = depth[y:bottom, x:right]
+    cropped_team = team[y:bottom, x:right]
+    covered = colours[:, :, 3] > 0
+    assert (np.isfinite(cropped_depth[covered]).all() and cropped_depth[covered].min() > 0
+            and cropped_depth[covered].max() < 65.534), "Actual finite camera depth required on every covered native pixel"
+
+    height, width = colours.shape[:2]
+    x, y = x+origin[0], y+origin[1]
+    assert (width <= 2048 and height <= 2048 and width*height <= 1048576
+            and 0 <= x and 0 <= y and x+width <= 4096 and y+height <= 4096)
+    dtype = np.dtype([("fields", "<f2", (5,)), ("depth", "<u2")])
+    pixels = np.zeros((height, width), dtype=dtype)
+    pixels["fields"][:, :, :4] = colours
+    pixels["fields"][:, :, 4] = np.minimum(cropped_team, colours[:, :, 3])
+    pixels["depth"] = 65535
+    pixels["depth"][covered] = quantize_depth_mm(cropped_depth[covered])
+
+    compressor = zlib.compressobj(6, zlib.DEFLATED, -15)
+    raw = pixels.tobytes()
+    packet = (struct.pack("<4s6H", b"CLY1", width, height, x, y, 2, 0)
+              + compressor.compress(raw)+compressor.flush())
+    return packet, dict(x=x, y=y, width=width, height=height, bytes=len(packet),
+        source="Native scene-linear premultiplied RGB/alpha, authored3D team coverage, camera depth mm", scale=2)
