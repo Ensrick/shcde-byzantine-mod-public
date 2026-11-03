@@ -633,7 +633,13 @@ class PoolExperiment:
             exact_default_control_fields=(self.mode == "pbr2x" and all(row["fields_exact"] for row in comparisons.values())))
 
 
-def main():
+def main(*, catalog_factory=None, extra_sources=()):
+    """Shared finite runner; explicit catalogs do not replace loading/cleanup code."""
+    if catalog_factory is not None and not callable(catalog_factory):
+        raise ValueError("Optional render catalog factory must be callable")
+    extra_sources = tuple(Path(path).resolve() for path in extra_sources)
+    if len(extra_sources) > 16 or any(not path.is_relative_to(ROOT) or path.suffix != ".py" for path in extra_sources):
+        raise ValueError("At most16 explicit repository Python helper paths required")
     parser = argparse.ArgumentParser()
     for name in ("start-token", "out", "scratch"):
         parser.add_argument("--"+name, required=True, type=Path)
@@ -649,6 +655,8 @@ def main():
     parser.add_argument("--allocator-cache", choices=("off", "purge-once", "pressure-released"), default="off")
     parser.add_argument("--metadata-oracle", type=Path, default=None)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    if catalog_factory is not None and (not args.full_inventory or args.hybrid1x):
+        raise ValueError("Explicit derived catalog requires full-inventory PBR2x")
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
         raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
     if args.allocator_cache != "off" and args.image_residency != "inactive":
@@ -658,7 +666,7 @@ def main():
     if args.shield_library_cache == "pristine" and (not args.full_inventory or args.image_residency == "off"):
         raise ValueError("Pristine shield cache requires full-inventory and observed packed image/node bookends")
     out, scratch, cache = validate_paths(args.out, args.scratch, args.cache)
-    pins = pin_sources(args.source_ref)
+    pins = pin_sources(args.source_ref, paths=source_paths()+list(extra_sources))
     if args.allocator_cache != "off":
         pins.update(pin_sources(args.source_ref, paths=[HERE/"allocator_cache.py"]))
     if args.shield_library_cache == "pristine":
@@ -726,16 +734,19 @@ def main():
                 native_path=ROOT/"art/cataphract/review/relaxed_idle_r109/native.py",
                 image_path=FROZEN/"image_reuse.py")
         stages("before_constructor", cases=len(cases))
+        catalog_options = {} if catalog_factory is None else dict(catalog_factory=catalog_factory)
         if args.shield_library_cache == "pristine":
             from shield_pool import create_capture as create_shield_capture
             cap = create_shield_capture(item, scratch, enabled=True,
                 selected=None, full_inventory=True, prepared=prepared, max_contexts=args.max_contexts,
-                max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
+                max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle,
+                **catalog_options)
             shield_constructor = cap.shield_library_status()
         else:
             cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
                 full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
-                max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
+                max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle,
+                **catalog_options)
         stages("after_constructor", cases=len(cases))
         if args.image_residency != "off":
             from image_residency import ImageResidency

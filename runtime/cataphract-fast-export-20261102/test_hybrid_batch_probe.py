@@ -534,6 +534,35 @@ class WorkerTests(unittest.TestCase):
                 probe.main()
             self.assertEqual(failed.exception.code, 2)
 
+    def test_explicit_catalog_requires_full_pbr2x_before_paths_or_native_import(self):
+        for flags in ([], ["--full-inventory", "--hybrid1x"]):
+            argv = ["worker", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
+                    "--source-ref", "a"*40, *flags]
+            with self.subTest(flags=flags), patch.object(sys, "argv", argv), \
+                 patch.object(probe, "validate_paths", side_effect=AssertionError("Must reject before paths")), \
+                 self.assertRaisesRegex(ValueError, "full-inventory PBR2x"):
+                probe.main(catalog_factory=lambda cap:None)
+
+    def test_explicit_catalog_helpers_are_pinned_before_start_and_forwarded_to_both_constructors(self):
+        extra = HERE/"joined_render_catalog.py"
+        argv = ["worker", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
+                "--source-ref", "a"*40, "--full-inventory"]
+        seen = []
+        def pin(ref, paths):
+            seen.append(paths); raise RuntimeError("Stop before START/imports")
+        with patch.object(sys, "argv", argv), patch.object(probe, "validate_paths", return_value=(None,None,None)), \
+             patch.object(probe, "pin_sources", side_effect=pin), \
+             self.assertRaisesRegex(RuntimeError, "before START"):
+            probe.main(catalog_factory=lambda cap:None, extra_sources=(extra,))
+        self.assertIn(extra.resolve(), seen[0])
+        tree = ast.parse((HERE/"hybrid_batch_probe.py").read_text())
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+        calls = [node for node in ast.walk(main) if isinstance(node, ast.Call)
+                 and ast.unparse(node.func) in ("create_shield_capture", "hybrid_batch.create_capture")]
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(any(key.arg is None and ast.unparse(key.value) == "catalog_options"
+                                for key in call.keywords) for call in calls))
+
     def test_metadata_option_orders_prepared_constructor_bookends_restore_and_source_close(self):
         """Actual main lifecycle with explicit fake API edges, no pixel claim."""
         for failure in (None, "constructor", "stream", "metadata_close", "source_change", "metadata_invalid", "execution_close"):
