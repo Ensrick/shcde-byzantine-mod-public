@@ -2,7 +2,9 @@
 import ast
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace as NS
@@ -12,6 +14,27 @@ from unittest.mock import patch
 import allocator_cache as cache
 import allocator_cache_probe as probe
 from test_allocator_cache import Bridge, fake_hash
+
+ENTRYPOINT_SCRIPT = r'''
+import json,pathlib,runpy,sys
+root,worker,fast=map(pathlib.Path,sys.argv[1:])
+assert pathlib.Path.cwd()==root
+assert str(fast) not in sys.path
+assert 'hybrid_batch_probe' not in sys.modules and 'material_probe' not in sys.modules
+sys.argv=[str(worker),'--','--start-token','unused','--out',str(root),'--scratch',str(root),'--source-ref','a'*40]
+try:
+ runpy.run_path(str(worker),run_name='__main__')
+except Exception as error:
+ helpers={name:getattr(sys.modules.get(name),'__file__',None) for name in ('hybrid_batch_probe','material_probe')}
+ result=dict(exception=type(error).__name__,message=str(error),helpers=helpers,bpy_imported='bpy' in sys.modules)
+ print(json.dumps(result))
+ expected=isinstance(error,ValueError) and 'Separate owned output' in str(error)
+ assert expected,result
+ assert all(pathlib.Path(value).parent==fast for value in helpers.values()),result
+ assert not result['bpy_imported'],result
+else:
+ raise AssertionError('Deliberate unsafe path must refuse before START/assets')
+'''
 
 
 class Capture:
@@ -50,6 +73,17 @@ def sampler():
 
 
 class ProbeTests(unittest.TestCase):
+    def test_real_entrypoint_from_repo_cwd_bootstraps_missing_script_directory(self):
+        root, worker = probe.ROOT.resolve(), Path(probe.__file__).resolve()
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
+        result = subprocess.run([sys.executable,"-I","-c",ENTRYPOINT_SCRIPT,
+            str(root),str(worker),str(worker.parent)],cwd=root,env=env,text=True,capture_output=True,timeout=20)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        report=json.loads(result.stdout)
+        self.assertEqual(report["exception"],"ValueError")
+        self.assertFalse(report["bpy_imported"])
+
     def run_experiment(self, directory, *, bridge=None, images=None, cap=None, **kwargs):
         bridge, images, cap = bridge or Bridge(), images or Images(), cap or Capture()
         allocator = cache.AllocatorCache(bridge, hash_file=fake_hash)

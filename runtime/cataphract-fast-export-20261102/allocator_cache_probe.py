@@ -96,6 +96,7 @@ def main():
     parser.add_argument("--purge", action="store_true")
     parser.add_argument("--image-residency", choices=("observe", "inactive"), default="observe")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    sys.path.insert(0, str(HERE))
     from hybrid_batch_probe import (current_memory_sampler, failure_traceback, pin_sources,
                                     validate_paths)
     from material_probe import await_start
