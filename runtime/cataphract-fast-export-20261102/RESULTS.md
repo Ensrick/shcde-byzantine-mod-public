@@ -594,3 +594,50 @@ reuse only reduces74 contexts to at least19 response domains (2 core,2 horse,
 at least15 shield), an optimistic count factor3.895, not a measured time gain.
 Whole-outfit rendering would multiply combinations instead. No recolor cache,
 Eevee replacement, bulk export or installation is promoted from these findings.
+
+## Closed join correction, direct readback and historical workload
+
+Actual actor d0e2340e closes all source/image/Exec/code/ownership gates. Native
+features confirm the two leather-edge parts are FACE/no custom normals and the
+plume is POINT/no custom normals. Separating those domains yields12 verified
+cohorts and80→58 derived meshes, preserving283492 vertices/538398 triangles.
+The adapter build costs4.359s; whole no-render verification185.654s, peak Job
+2734108672bytes. This is fidelity proof, not an export-speed improvement: the
+repeated build alone exceeds the per-pose budget. Typed descriptor exposure50433
+and one shared, lazy source/catalog pool path4965/fe64 are source-qualified;
+actual joined pool consumption, persistent pose updates and timing remain gates.
+Evidence: occluder_domains_20261103T122533Z.
+
+Direct four-pass API d1d37027 now closes its separate-job positive fixture:
+all three actual stock Combined references are bit exact; Z/TEAM/WEIGHT analytic
+interiors, repeat/change, original Main IDs/source/context and full owned cleanup
+pass. Whole2.166s, peak Job313200640bytes. The default loop remains negative for
+stale B RGB and now also cleans up completely, with no cleanup error. No runtime
+pool uses this transport yet. Evidence: callback_api_20261103T123030Z,
+callback_api_20261103T123049Z.
+
+Cheap saved-head copy f403/a1d records exact geometry, normals, matrices and
+110010 world-coordinate doubles. Repeated copies differ in the same UV layer by
+16 then126 of290912 float32 values, each at most1ULP; six auto-texture-space
+scalars also differ. Actual four-image graph proof uses explicit fitted UVs and
+no Generated dependency. The first sample's count/absolute ceiling was overfit;
+the next head-specific experiment uses per-value1ULP admission and still reports
+copy bit identity and quality as false. This is an experiment threshold, not a
+universal library error bound. Original-source guards remain exact, and no LOD
+render or triangle reduction is yet qualified. Both cheap failed runs clean up
+all16 appended IDs and preserve factory IDs. Evidence: head_copy_20261103T123627Z,
+head_copy_20261103T125316Z.
+
+Historical logs support the author's fast-workflow recollection. Initial Ranger
+216 whole poses,192-square, script-policy16 Cycles samples, beauty+mask432 PNG
+saves completes in77.297s. Later approved Ranger has1232 semantic records/1160
+unique color paths,64 samples at256/384-square and776 mask/shadow reuse rows;
+interrupted/resume process clocks total approximately11m51s, not a clean-bake
+benchmark. Installed Hobilar v5 has1088 whole poses/2080 atlas aliases and reuses
+800 poses when replacing its two attacks; those attack bakes total25.13m.
+Current Cataphract has1504 phases×8 facings×74 layers=890368 color packets,
+64 samples at2x before crop, three extra native fields and depth composition.
+Packet-count ratios do not equal time ratios because batching and cropping
+differ. Old exact pose aliases, partial-bank rebuilds and mask/shadow reuse are
+valuable; their current applicability must be proved. No several-day export was
+restarted, and the45-minute target remains unmet.
