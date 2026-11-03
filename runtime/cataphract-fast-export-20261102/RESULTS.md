@@ -553,3 +553,44 @@ zero owned IDs. This optional API experiment has no production support claim;
 its metadata/identity handling is being corrected before another tiny trial.
 Evidence: callback_api_20261103T115537Z. No production bank, installation or game
 launch occurred during these experiments.
+
+## Actual API evidence before wider optimization
+
+Saved-head eligibility0777ae8e passes without the full constructor or renderer:
+raw4838 vertices/8820 triangles, ARMATURE then SIMPLE viewport/render1 then
+centered5mm shell; no shape keys. Frozen scene/code hashes match,13 appended
+IDs removed and factory IDs preserved. Whole11.321s, peak Job195330048bytes.
+Evidence: head_stack_20261103T120757Z. Its subsequent full effect attempt fails
+before rendering because unchanged owned evaluation does not match the broad
+native snapshot receipt. The failed guard does not identify a changed geometric
+field: paired raw diagnostics were missing. No LOD pixels or speed gain exist;
+all owned evaluation/pool cleanup and original guards pass. Whole83.914s,
+peak Job1571807232bytes. Evidence: head_effect_20261103T121322Z. A cheap actual
+copy/evaluation fixture and retained paired fields must precede its correction.
+
+The tiny75121d7d normal-domain fixture reproduces a separate real join mechanism:
+POINT+FACE and POINT+CORNER produce CORNER output, unchanged positions and
+normal error0.7071067811865475. Homogeneous POINT/FACE/CORNER controls preserve
+both positions and normals exactly. All five source signatures, factory users
+and owned-zero cleanup pass; whole2.092s, peak Job183533568bytes. Existing actor
+raw arrays show both leather pieces entirely flat and plume entirely smooth,
+but omitted native normal-domain/custom-state fields. Actual actor enum evidence
+and complete corrected join remain pending; no normal repair or tolerance change
+is authorized. Evidence: normal_api_20261103T121810Z.
+
+Actual callback30ea/d270 fields separate the supported and unsupported paths:
+three independent official-delegating jobs read four passes directly and match
+stock Combined exactly for A/B/A. One callback's B keeps A RGB bit-identically
+while its depth updates correctly. Its loop remains rejected. Native cleanup
+diagnostics identify one owned Scene users1/extraTrue with no Main owners;
+the other ten IDs match their owner counts. Public extra-user handling needs
+a narrow qualified correction before direct-readback lifecycle can close.
+Evidence: callback_api_20261103T120207Z, callback_api_20261103T121718Z.
+
+The response audit confirms proper lobe reuse does not preserve the horse coat
+pixels: actual Bay-to-White diffuse/glossy transport gives final RGB8 max20,
+p99=9 despite exact same-source reconstruction. Even hypothetical all-paint
+reuse only reduces74 contexts to at least19 response domains (2 core,2 horse,
+at least15 shield), an optimistic count factor3.895, not a measured time gain.
+Whole-outfit rendering would multiply combinations instead. No recolor cache,
+Eevee replacement, bulk export or installation is promoted from these findings.
