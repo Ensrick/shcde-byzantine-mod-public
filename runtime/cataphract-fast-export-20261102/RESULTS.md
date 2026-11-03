@@ -507,3 +507,49 @@ and source-qualified wrapper exist, but no production export or install ran.
 The45-minute target is still unmet.47.171s for this pose is far above its required
 amortized budget; a day-long full export has not been restarted. Final visual
 quality, all-phase coverage, installation and silent launch remain pending.
+
+## Closed full-pose memory gate and remaining speed problem
+
+The454b077a rerun closes successfully: all592 unique phase96 packets,24 batches,
+source/image/Exec/code bookends and complete owned cleanup pass. Final image
+inventory2351 trees/21480 nodes has no overflow, unknown graph, missing binding
+or changed binding; all362 packed image IDs and448,216,458 encoded bytes remain.
+All1344 pool objects,238 meshes,64 lights,32 collections and468 source-master
+IDs close. Stream46.032s; whole worker214.609s/supervisor219.027s includes source
+construction and12 additional direct controls. Continuous2177-sample resident
+peak3,444,944,896bytes; private peak5,632,745,472. Job high-water5,638,479,872
+exceeds configured5,637,144,576 by1,335,296bytes; no strictly-under-cap claim.
+Whole-device GPU peak7232MiB/minimum free4853MiB includes other applications.
+Evidence: full_cached_bookend_20261103T112801Z and
+image_residency_source/tree_budget_failure/native_rerun_audit.
+
+The targeted five-pass UV test preserves source, material/non-UV fields,
+restoration, image bindings, Exec/code pins and complete cleanup. Four facings
+show raw RGB effect up to6.489e-6 beyond repeat noise7.153e-7; alpha, team and
+weight are bit exact. A single-core diagnostic using the final RGB quantization
+finds RGB8/alpha8/team8 exact across all five passes/four facings. This does not
+establish strict raw equality or complete composed-sprite/runtime equivalence.
+Evidence: uv_effect_20261103T111845Z; source454b077a.
+
+The full component stream still projects about19.23hours across1504 poses before
+other work. Source complexity is a measured target: evaluated Cataphract269199
+triangles versus old SH2 Hobilar1843. Head armor alone72728tri has a largest
+native projected box about22x28 pixels. Four armor/tack parts account for62.68%
+of actor triangles;87.56% of logical triangle references are camera-hidden
+secondary-ray geometry. Projection bounds do not prove visible coverage, and
+triangle count alone does not prove a time multiplier. A derived-head experiment
+will measure actual pixel/lighting effects and performance while preserving
+editable originals and every approved animation/variant.
+
+The common-frame occluder join remains unqualified: cohort9 preserves positions
+but changes a plume corner normal by0.94486. Identity common/restore matrices are
+exact, so the previous matrix-roundtrip fix does not explain this failure.
+Cleanup reports no error. Unsupported pieces must be retained; normal tolerances
+and original source remain unchanged. Evidence: occluder_common_20261103T113844Z.
+
+The factory-only callback fixture9afb fails before rendering because factory
+startup already contains a native RenderResult. Source and cleanup pass with
+zero owned IDs. This optional API experiment has no production support claim;
+its metadata/identity handling is being corrected before another tiny trial.
+Evidence: callback_api_20261103T115537Z. No production bank, installation or game
+launch occurred during these experiments.
