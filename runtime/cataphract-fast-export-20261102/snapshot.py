@@ -35,6 +35,10 @@ def _world_geometry(mesh, matrix):
 class StagedNativeCapture(native):
     """Replace only the dirty-graph-sensitive native snapshot implementation."""
 
+    def world_geometry(self, mesh, matrix):
+        """Instance opt-in seam; the default retains the original read helper."""
+        return _world_geometry(mesh, matrix)
+
     def snapshot(self, frame):
         if self.clones or self.tiles or self.tile_geometry:
             raise RuntimeError('The inherited tile cleanup must precede native snapshot staging')
@@ -68,10 +72,10 @@ class StagedNativeCapture(native):
                 staged.append((name, mesh, matrix))  # Own it before geometry guards.
                 original = evaluated.to_mesh()
                 try:
-                    expected, triangles = _world_geometry(original, matrix)
+                    expected, triangles = self.world_geometry(original, matrix)
                 finally:
                     evaluated.to_mesh_clear()
-                actual, copied_triangles = _world_geometry(mesh, matrix)
+                actual, copied_triangles = self.world_geometry(mesh, matrix)
                 if expected.shape != actual.shape or not np.array_equal(triangles, copied_triangles):
                     raise RuntimeError(('Native source/snapshot topology mismatch', name))
                 error = float(np.max(np.abs(expected - actual))) if len(actual) else 0.
@@ -95,7 +99,7 @@ class StagedNativeCapture(native):
                 # producer publishes the actual RNA readback and guards the
                 # resulting world geometry, not the pre-assignment matrix.
                 readback = clone.matrix_world.copy()
-                actual, copied_triangles = _world_geometry(mesh, readback)
+                actual, copied_triangles = self.world_geometry(mesh, readback)
                 expected, triangles = self.points[name], self.triangles[name]
                 if expected.shape != actual.shape or not np.array_equal(triangles, copied_triangles):
                     raise RuntimeError(('Native clone RNA topology mismatch', name))

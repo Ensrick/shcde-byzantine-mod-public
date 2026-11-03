@@ -144,6 +144,79 @@ class Tests(unittest.TestCase):
             objects=cap._fixture_objects,meshes=cap._fixture_meshes,
             check_boundary=lambda c,b:assembly.assert_snapshot_boundary(c,b,cap._fixture_identity))
 
+    def add_facing_boundary(self,cap):
+        calls=[]
+        def facing(face):
+            calls.append(face)
+            # Deliberately model actual RNA readback differing from an ideal
+            # rotation. The audit must hash this live matrix, not recompute it.
+            for name,clone in cap.clones.items():
+                clone.matrix_world=cap.matrices[name].copy()
+                clone.matrix_world[1,3]=face+.0000002
+        cap.facing=facing
+        return calls
+
+    def test_default_class_identity_and_explicit_geometry_mixin_are_separate(self):
+        class Full:
+            def snapshot(self,frame):pass
+        class Mixin:
+            def world_geometry(self,*args):pass
+        self.assertIs(worker.geometry_capture_class(Full,native_float=False),Full)
+        candidate=worker.geometry_capture_class(Full,native_float=True,mixin=Mixin)
+        self.assertEqual(candidate.__bases__,(Mixin,Full))
+        self.assertIs(candidate.snapshot,Full.snapshot)
+        with self.assertRaisesRegex(RuntimeError,"Explicit native float"):
+            worker.geometry_capture_class(Full,native_float=True)
+
+    def test_all_eight_facing_RNA_fingerprints_are_outside_snapshot_profile_and_repeat_exactly(self):
+        runner,cap,*_=self.fixture(bulk=True)
+        calls=self.add_facing_boundary(cap)
+        runner.facing_audit=lambda c:worker.audit_facings(c,original_geometry=world_geometry,candidate_geometry=world_geometry)
+        result=runner.run()
+        self.assertEqual(calls,list(range(8))*6)
+        self.assertEqual(len(result["facing_arms"]),6)
+        self.assertTrue(all(row["exact_all8_facing_numeric_fingerprints_equal"] for row in result["facing_pairs"]))
+        self.assertTrue(all(row["phase96_repeat_exact"] for row in result["facing_arms"][-2:]))
+        for row in result["facing_arms"]:
+            receipt=row["receipt"]
+            self.assertEqual(len(receipt["faces"]),8)
+            self.assertTrue(receipt["all_candidate_bytes_equal_to_original"])
+            self.assertTrue(receipt["actual_clone_RNA_readback"])
+            self.assertFalse(receipt["inside_snapshot_timer"])
+            self.assertEqual(worker.sha_file(self.out/row["file"]),row["sha256"])
+        for row in result["arms"]:
+            if row["mode"]=="profiled":
+                self.assertEqual(row["profile"]["source_field_counts"]["world_geometry"]["calls"],2)
+
+    def test_facing_bit_mismatch_preserves_snapshot_and_facing_receipts_then_refuses(self):
+        runner,cap,*_=self.fixture()
+        self.add_facing_boundary(cap)
+        def changed(mesh,matrix):
+            points,triangles=world_geometry(mesh,matrix)
+            points[0,0]+=1e-8
+            return points,triangles
+        runner.facing_audit=lambda c:worker.audit_facings(c,original_geometry=world_geometry,candidate_geometry=changed)
+        with self.assertRaisesRegex(RuntimeError,"actual facing"):runner.run()
+        self.assertTrue((self.out/"arm_00_bare.json").exists())
+        facing=json.loads((self.out/"arm_00_bare_facings.json").read_text())
+        self.assertFalse(facing["all_candidate_bytes_equal_to_original"])
+        self.assertGreater(facing["faces"][0]["maximum_candidate_point_difference"],0)
+        self.assertEqual(json.loads((self.out/"FAILURE.json").read_text())["stage"],"arm_00_bare_facings")
+        self.assertFalse(cap.clones)
+
+    def test_reference_only_facing_record_does_not_claim_a_candidate_comparison(self):
+        runner,cap,_,_,_,snapshot,_=self.fixture();snapshot(cap,96)
+        self.add_facing_boundary(cap)
+        receipt=worker.audit_facings(cap,original_geometry=world_geometry)
+        self.assertFalse(receipt["candidate_comparison_executed"])
+        self.assertIsNone(receipt["all_candidate_bytes_equal_to_original"])
+
+    def test_live_clone_fingerprint_rejects_signed_zero_bit_difference(self):
+        runner,cap,_,_,_,snapshot,_=self.fixture();snapshot(cap,96)
+        cap.points["0"][0,1]=-0.
+        with self.assertRaisesRegex(RuntimeError,"actual clone RNA"):
+            worker.describe_numeric(cap,world_geometry)
+
     def test_existing_bulk_method_and_individual_protocol_have_identical_six_numeric_receipts(self):
         base=self.out;results=[]
         try:

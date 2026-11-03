@@ -4,9 +4,11 @@ The fake records dependency-graph invalidations and owned allocations. These
 controls do not establish Blender performance, rendered pixels or qualification.
 """
 import ast
+import importlib.util
 from pathlib import Path
 import types
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -14,6 +16,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FROZEN = ROOT / 'art/cataphract/production/full_variants_20261028'
+spec = importlib.util.spec_from_file_location('snapshot_native_float_test', HERE/'native_geometry.py')
+native_float = importlib.util.module_from_spec(spec); spec.loader.exec_module(native_float)
 
 
 class Buffer:
@@ -224,6 +228,46 @@ def actor(api, cls, count=4):
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_default_instance_hook_calls_original_helper_at_all_three_sites(self):
+        api=Api();_,cls,_=classes(api);ob=actor(api,cls)
+        namespace=cls.world_geometry.__globals__;original=namespace['_world_geometry'];calls=[]
+        def observed(mesh,matrix):calls.append(mesh);return original(mesh,matrix)
+        with patch.dict(namespace,{'_world_geometry':observed}):ob.snapshot(96)
+        self.assertEqual(len(calls),3*len(ob.sources))
+        self.assertIs(namespace['_world_geometry'],original)
+
+    def test_explicit_native_float_mixin_keeps_snapshot_fields_and_global_helper_exact(self):
+        default_api,candidate_api=Api(),Api()
+        _,default_cls,_=classes(default_api);_,base_cls,_=classes(candidate_api)
+        class Candidate(native_float.NativeFloatGeometrySnapshot,base_cls):pass
+        default,candidate=actor(default_api,default_cls),actor(candidate_api,Candidate)
+        namespace=base_cls.world_geometry.__globals__;original=namespace['_world_geometry']
+        def refuse(*args):raise AssertionError('Candidate bypassed explicit instance hook')
+        default.snapshot(96)
+        with patch.dict(namespace,{'_world_geometry':refuse}):candidate.snapshot(96)
+        self.assertIs(namespace['_world_geometry'],original)
+        self.assertIs(candidate.world_geometry,native_float.world_geometry)
+        for name in default.sources:
+            for field in ('points','triangles','matrices'):
+                self.assertEqual(np.array(getattr(default,field)[name]).tobytes(),
+                                 np.array(getattr(candidate,field)[name]).tobytes())
+            np.testing.assert_array_equal(default.clones[name].data.uv,candidate.clones[name].data.uv)
+            np.testing.assert_array_equal(default.clones[name].data.material_indices,candidate.clones[name].data.material_indices)
+        self.assertEqual((candidate_api.queries,candidate_api.flushes),(1,1))
+
+    def test_native_float_optin_keeps_total_error_refusal_and_owned_rollback(self):
+        for mutation in ('copy','RNA'):
+            api=Api();_,base_cls,_=classes(api)
+            class Candidate(native_float.NativeFloatGeometrySnapshot,base_cls):pass
+            ob=actor(api,Candidate)
+            protected_meshes,protected_objects=tuple(api.data.meshes.values),tuple(api.data.objects.values)
+            if mutation=='copy':api.copy_mutation=lambda mesh:mesh.vertices.values.__setitem__((0,0),.01)
+            else:api.matrix_mutation=lambda matrix:matrix.__setitem__((0,3),matrix[0,3]+1e-4)
+            with self.subTest(mutation=mutation),self.assertRaisesRegex(RuntimeError,'mismatch'):ob.snapshot(96)
+            self.assertEqual(tuple(api.data.meshes.values),protected_meshes)
+            self.assertEqual(tuple(api.data.objects.values),protected_objects)
+            self.assertEqual((ob.clones,ob.points,ob.phase),({},{},None))
+
     def test_original_clone_rna_readback_is_published_and_guarded(self):
         old_api, new_api = Api(), Api()
         old_cls, _, _ = classes(old_api)

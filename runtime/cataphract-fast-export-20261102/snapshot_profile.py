@@ -43,14 +43,15 @@ def committed_sources(source_ref):
     sys.path.insert(0, str(HERE))
     import assembly_probe
     result = assembly_probe.committed_sources(source_ref)
-    relative = Path(__file__).resolve().relative_to(ROOT).as_posix()
-    raw = Path(__file__).read_bytes()
-    canonical = subprocess.check_output(["git", "-C", str(ROOT), "show", source_ref+":"+relative],
-        creationflags=subprocess.CREATE_NO_WINDOW)
-    if raw.replace(b"\r\n", b"\n") != canonical:
-        raise RuntimeError("Uncommitted profiler worker: "+relative)
-    result[relative] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
-                           canonical_sha256=hashlib.sha256(canonical).hexdigest())
+    for path in (Path(__file__).resolve(), HERE/"native_geometry.py"):
+        relative = path.relative_to(ROOT).as_posix()
+        raw = path.read_bytes()
+        canonical = subprocess.check_output(["git", "-C", str(ROOT), "show", source_ref+":"+relative],
+            creationflags=subprocess.CREATE_NO_WINDOW)
+        if raw.replace(b"\r\n", b"\n") != canonical:
+            raise RuntimeError("Uncommitted profiler helper: "+relative)
+        result[relative] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                               canonical_sha256=hashlib.sha256(canonical).hexdigest())
     return result
 
 
@@ -132,7 +133,9 @@ def describe_numeric(capture, world_geometry):
         arrays[name] = {field:np.array(value, copy=True) for field, value in values.items()}
         if any(v.dtype.hasobject or not np.isfinite(v).all() for v in arrays[name].values()):
             raise RuntimeError("Nonfinite or nonnumeric snapshot field")
-        if any(not np.array_equal(arrays[name][a], arrays[name][b]) for a, b in
+        if any(not (arrays[name][a].shape == arrays[name][b].shape
+                    and arrays[name][a].dtype == arrays[name][b].dtype
+                    and arrays[name][a].tobytes() == arrays[name][b].tobytes()) for a, b in
                (("points", "clone_points"), ("triangles", "clone_triangles"), ("stored_matrix", "clone_matrix"))):
             raise RuntimeError("Published fields differ from actual clone RNA geometry")
         objects.append(dict(name=name, fields={field:dict(shape=list(v.shape), dtype=v.dtype.str,
@@ -167,6 +170,55 @@ def compare_receipts(left, right):
                 sources_equal=left["source_objects"] == right["source_objects"],
                 contexts_equal=left["contexts"] == right["contexts"],
                 cumulative_error_counter_compared=False, maximum_difference_not_available_without_arrays=True)
+
+
+def geometry_capture_class(full, *, native_float, mixin=None):
+    if not native_float: return full
+    if mixin is None: raise RuntimeError("Explicit native float geometry mixin required")
+    class NativeFloatFull(mixin, full):
+        pass
+    return NativeFloatFull
+
+
+def audit_facings(capture, *, original_geometry, candidate_geometry=None):
+    """Actual native facing/RNA readbacks; only immutable numeric data escapes."""
+    import numpy as np
+    faces = []
+    for face in range(8):
+        capture.facing(face)
+        digests = {field:hashlib.sha256() for field in ("clone_matrix", "clone_points", "clone_triangles")}
+        exact, maximum = True, 0.
+        for name in sorted(capture.sources):
+            clone = capture.clones[name]
+            matrix = clone.matrix_world.copy()
+            old_points, old_triangles = original_geometry(clone.data, matrix)
+            if candidate_geometry:
+                points, triangles = candidate_geometry(clone.data, matrix)
+                same_shape = points.shape == old_points.shape
+                exact &= (same_shape and points.dtype == old_points.dtype and points.tobytes() == old_points.tobytes()
+                    and triangles.shape == old_triangles.shape and triangles.dtype == old_triangles.dtype
+                    and triangles.tobytes() == old_triangles.tobytes())
+                if not same_shape: maximum = None
+                elif maximum is not None and points.size:
+                    maximum = max(maximum, float(np.max(np.abs(points.astype(np.float64)-old_points.astype(np.float64)))))
+            else: points, triangles = old_points, old_triangles
+            for field, value in (("clone_matrix",np.array(matrix)), ("clone_points",points), ("clone_triangles",triangles)):
+                if value.dtype.hasobject or not np.isfinite(value).all():
+                    raise RuntimeError("Nonnumeric or nonfinite actual facing geometry")
+                digests[field].update(json.dumps((name,value.dtype.str,value.shape),separators=(",",":")).encode("utf-8"))
+                digests[field].update(value.tobytes(order="C"))
+        faces.append(dict(face=face, source_objects=len(capture.sources),
+            fields={field:digest.hexdigest() for field,digest in digests.items()},
+            candidate_bytes_equal_to_original=bool(exact) if candidate_geometry else None,
+            maximum_candidate_point_difference=maximum if candidate_geometry else None))
+    return dict(faces=faces, native_facing_method_used=True, actual_clone_RNA_readback=True,
+        candidate_comparison_executed=candidate_geometry is not None,
+        all_candidate_bytes_equal_to_original=all(r["candidate_bytes_equal_to_original"] for r in faces) if candidate_geometry else None,
+        late_evaluated_source_reads=False, inside_snapshot_timer=False)
+
+
+def facing_fingerprints(receipt):
+    return [(r["face"],r["source_objects"],r["fields"]) for r in receipt["faces"]]
 
 
 def enable_existing_bulk(capture, boundary):
@@ -215,7 +267,8 @@ class SnapshotProfiler:
                  boundary, check_boundary, cleanup, describe, verify, callbacks,
                  geometry_key, boundary_key, expected_sources=170, expected_contexts=78,
                  clock=time.monotonic, profiler_factory=cProfile.Profile, native_execution=False,
-                 cleanup_strategy="assembly_individual_control"):
+                 cleanup_strategy="assembly_individual_control", geometry_strategy="original_float64_read",
+                 facing_audit=None):
         self.capture, self.out, self.item = capture, Path(out), item
         self.source_ref, self.source_files, self.snapshot = source_ref, source_files, snapshot
         self.boundary, self.check, self.cleanup, self.describe, self.verify = boundary, check_boundary, cleanup, describe, verify
@@ -224,6 +277,7 @@ class SnapshotProfiler:
         self.clock, self.profiler_factory = clock, profiler_factory
         self.native_execution, self.stage = native_execution, "initialization"
         self.cleanup_strategy = cleanup_strategy
+        self.geometry_strategy, self.facing_audit = geometry_strategy, facing_audit
 
     def _identity(self):
         self.check(self.capture, self.boundary)
@@ -245,7 +299,7 @@ class SnapshotProfiler:
             raise
 
     def _run(self):
-        arms, pairs, repeated = [], [], {}
+        arms, pairs, repeated, facing_arms, facing_pairs, repeated_facings = [], [], {}, [], [], {}
         for occurrence, phase in enumerate(PHASES):
             frame = self.item["frames"][phase]
             bare = None
@@ -265,6 +319,10 @@ class SnapshotProfiler:
                     source_ref=self.source_ref, source_files=self.source_files, snapshot_wall_seconds=elapsed,
                     includes_profiler_overhead=profiler is not None, cleanup_and_guard_in_snapshot_timer=False,
                     numeric=numeric["receipt"], native_execution=self.native_execution)
+                row["geometry_strategy"] = self.geometry_strategy
+                row["actual_geometry_function"] = {key:value for key,value in
+                    _function_row(self.geometry_key,(0,0,0.,0.,{})).items() if key in ("file","line","function")}
+                if self.facing_audit: row["facings_file"] = stem+"_facings.json"
                 if profiler is not None:
                     row["profile"] = profile_report(profiler, self.out/(stem+"_snapshot.pstats"),
                         callbacks=self.callbacks, geometry_key=self.geometry_key)
@@ -279,6 +337,20 @@ class SnapshotProfiler:
                 # source guard or later phase can fail. No raw geometry archive.
                 write_json(self.out/(stem+".json"), row)
                 arms.append(row)
+                if self.facing_audit:
+                    self.stage = stem+"_facings"
+                    facings = self.facing_audit(self.capture)
+                    write_json(self.out/row["facings_file"], facings)
+                    facing_row = dict(arm=index, phase=phase, mode=mode, file=row["facings_file"],
+                        sha256=sha_file(self.out/row["facings_file"]), receipt=facings)
+                    facing_arms.append(facing_row)
+                    if occurrence == 0: repeated_facings[mode] = facing_fingerprints(facings)
+                    elif occurrence == 2: facing_row["phase96_repeat_exact"] = repeated_facings[mode] == facing_fingerprints(facings)
+                    if mode == "bare": bare_facings = facing_fingerprints(facings)
+                    else: facing_pairs.append(dict(occurrence=occurrence, phase=phase,
+                        exact_all8_facing_numeric_fingerprints_equal=bare_facings == facing_fingerprints(facings)))
+                    if facings["all_candidate_bytes_equal_to_original"] is False:
+                        raise RuntimeError("Native float geometry differs from original at an actual facing")
                 self.stage = stem+"_cleanup"
                 cleanup_profile = self.profiler_factory() if mode == "profiled" else None
                 cleanup_began = self.clock()
@@ -305,6 +377,7 @@ class SnapshotProfiler:
             single_full_constructor_and_session=True, arms=arms, pairs=pairs,
             final_source_guard=guard, final_source_guard_seconds=guard_seconds,
             cleanup_strategy=self.cleanup_strategy,
+            geometry_strategy=self.geometry_strategy, facing_arms=facing_arms, facing_pairs=facing_pairs,
             final_clones_empty=not self.capture.clones, rgb_rendered=False, source_saved=False,
             persistent_cache=False, installed=False, complete_bank=False,
             native_execution=self.native_execution, pixel_fidelity_qualified=False,
@@ -318,6 +391,7 @@ def main():
     for key in ("start-token", "out", "scratch"): parser.add_argument("--"+key, required=True, type=Path)
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--bulk-cleanup", action="store_true")
+    parser.add_argument("--native-float-geometry", action="store_true")
     parser.add_argument("--cache", type=Path, default=ROOT/"_work/cataphract-fast-export-20261102/prepared/references.cpr")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sources = committed_sources(args.source_ref)
@@ -347,6 +421,11 @@ def main():
     if preparation["hit"] is not True: raise RuntimeError("Prepared-reference cache HIT required")
     preparation_seconds = time.monotonic()-began
     Full = assembly.full_capture_class(staged)
+    geometry = staged._world_geometry
+    if args.native_float_geometry:
+        from native_geometry import NativeFloatGeometrySnapshot, world_geometry
+        Full = geometry_capture_class(Full, native_float=True, mixin=NativeFloatGeometrySnapshot)
+        geometry = world_geometry
     began = time.monotonic(); capture = Full(item, scratch/"full", prepared=prepared)
     constructor_seconds = time.monotonic()-began
     identity = lambda:(bpy.data.filepath, tuple((s.name, s.as_pointer()) for s in bpy.data.scenes))
@@ -373,8 +452,11 @@ def main():
     runner = SnapshotProfiler(capture, out, item=item, source_ref=args.source_ref, source_files=sources,
         snapshot=staged.StagedNativeCapture.snapshot, boundary=boundary, check_boundary=check, cleanup=cleanup,
         describe=lambda c:describe_numeric(c, staged._world_geometry), verify=verify, callbacks=callbacks,
-        geometry_key=code_key(staged._world_geometry), boundary_key=code_key(assembly.assert_snapshot_boundary),
-        native_execution=True, cleanup_strategy="existing_speed_capture_bulk" if args.bulk_cleanup else "assembly_individual_control")
+        geometry_key=code_key(geometry), boundary_key=code_key(assembly.assert_snapshot_boundary),
+        native_execution=True, cleanup_strategy="existing_speed_capture_bulk" if args.bulk_cleanup else "assembly_individual_control",
+        geometry_strategy="native_float32_read_promote_float64" if args.native_float_geometry else "original_float64_read",
+        facing_audit=lambda c:audit_facings(c, original_geometry=staged._world_geometry,
+            candidate_geometry=geometry if args.native_float_geometry else None))
     result = runner.run()
     if committed_sources(args.source_ref) != sources: raise RuntimeError("Profiler source inputs changed during run")
     write_json(out/"NATIVE_COMPLETE.json", dict(schema="cat-full-staged-snapshot-profile-native/1",
@@ -382,6 +464,9 @@ def main():
         job_commit_limit_bytes=budget, snapshot_calls=result["snapshot_calls"], source_ref=args.source_ref,
         source_files=sources, source_guard_passed=True, helper_inputs_unchanged=True,
         cleanup_strategy=result["cleanup_strategy"],
+        geometry_strategy=result["geometry_strategy"],
+        all8_facing_native_float_bit_gate=(len(result["facing_arms"]) == 6 and all(
+            row["receipt"]["all_candidate_bytes_equal_to_original"] for row in result["facing_arms"])) if args.native_float_geometry else None,
         rgb_rendered=False, persistent_cache=False, installed=False))
     print(json.dumps(dict(out=str(out), snapshot_calls=result["snapshot_calls"], native_execution=True,
                          rgb_rendered=False, persistent_cache=False)), flush=True)
