@@ -179,7 +179,7 @@ class EeveeBatchExperiment:
         return result
 
 
-def scene_signature(cap, shader_signature):
+def scene_signature(cap, shader_signature, *, include_eevee_settings=True):
     """Read back all scene objects, material graphs and native link routing."""
     def pointer(value): return value.as_pointer() if value else 0
     def vector(value): return tuple(float(x) for x in value)
@@ -232,7 +232,7 @@ def scene_signature(cap, shader_signature):
         aovs=[(a.name,a.type) for a in cap.s.view_layers[0].aovs],
         eevee={key:getattr(cap.s.eevee,key) for key in
             ("use_raytracing","use_fast_gi","use_shadows","shadow_ray_count","shadow_step_count")
-            if hasattr(cap.s.eevee,key)},
+            if include_eevee_settings and hasattr(cap.s.eevee,key)},
         world=pointer(world),world_color=vector(world.color) if world else None,world_graph=world_graph)
     return digest(state)
 
@@ -382,7 +382,14 @@ class NativeBatchAdapter:
     def verify(self): return self.cap.verify()
 
 
-def main():
+def main(*,experiment_factory=None,adapter_factory=None,extra_sources=(),maximum_job_bytes=MAX_JOB_BYTES):
+    if (experiment_factory is not None and not callable(experiment_factory)) or (adapter_factory is not None and not callable(adapter_factory)):
+        raise ValueError("Optional finite experiment/adapter factories must be callable")
+    if type(maximum_job_bytes) is not int or not 0<maximum_job_bytes<=MAX_JOB_BYTES:
+        raise ValueError("Finite worker budget may only strengthen the existing cap")
+    extras=tuple(Path(p).resolve() for p in extra_sources)
+    if len(extras)>2 or any(not p.is_relative_to(ROOT) or p.suffix!=".py" for p in extras):
+        raise ValueError("At most two explicit repository Python helpers required")
     parser=argparse.ArgumentParser()
     for name in ("start-token","out","scratch","cache"): parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--source-ref",required=True)
@@ -393,10 +400,11 @@ def main():
     from material_probe import await_start
     from execution_inputs import ExecutionInputs
     out,scratch,cache=validate_paths(args.out,args.scratch,args.cache)
-    pins=pin_sources(args.source_ref,paths=source_paths()+[Path(__file__),HERE/"eevee_probe.py",HERE/"execution_inputs.py"])
+    pins=pin_sources(args.source_ref,paths=source_paths()+[Path(__file__),HERE/"eevee_probe.py",HERE/"execution_inputs.py",*extras])
     execution=ExecutionInputs(ROOT,args.source_ref,"lance_walk")
     await_start(args.start_token)
     budget=validate_budget(json.loads(args.start_token.read_text())["jobCommitLimitBytes"])
+    if budget>maximum_job_bytes: raise RuntimeError("Hard Job exceeds this experiment's stricter cap")
     out.mkdir(parents=True,exist_ok=True)
     sample,startup=current_memory_sampler(); stages=StageLog(out/"stages.jsonl",sample)
     began=time.monotonic()
@@ -428,7 +436,7 @@ def main():
         execution.verify("after-construction")
         pins.update(pin_sources(args.source_ref,paths=loaded_sources()))
         stages("after_constructor"); cap.snapshot(item["frames"][96])
-        result=EeveeBatchExperiment(NativeBatchAdapter(cap,bpy,np,out,stages),configure_engine,out,stages,
+        result=(experiment_factory or EeveeBatchExperiment)((adapter_factory or NativeBatchAdapter)(cap,bpy,np,out,stages),configure_engine,out,stages,
             sequence=args.sequence).run()
         result.update(preparation=preparation,phase=96,cases=CASES,faces=FACES,
             native_link_routing="Read-back native receiver/blocker collections and INCLUDE states; GPU bitsets not exposed/read",

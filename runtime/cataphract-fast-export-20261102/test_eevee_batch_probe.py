@@ -281,6 +281,7 @@ class GateTests(unittest.TestCase):
             cap.out=NS(file_slots=[NS(path="")])
             cap.fields=NS(file_slots=[NS(path="") for _ in range(3)],mute=True)
             entry=next(iter(cap.entry_views)); boxes={entry:(10,12,6,6)}
+            cap._slots[0]["pieces"]={piece.key:piece for piece in cap.render_catalog.pieces("horse_Bay",entry)}
             plan=fixture.view.plan_batches(boxes,width=64,max_pixels=1024)[0]
             attempts={"render":0,"read":0,"encode":0}
             def forbidden(name):
@@ -321,6 +322,12 @@ class GateTests(unittest.TestCase):
         for node in tree.body:
             if isinstance(node,ast.Import):
                 self.assertFalse({a.name for a in node.names}&{"bpy","numpy","hybrid_batch"})
+
+    def test_public_factory_hooks_refuse_relaxed_budgets_before_native_imports(self):
+        for kwargs in (dict(maximum_job_bytes=True),dict(maximum_job_bytes=0),
+                       dict(maximum_job_bytes=probe.MAX_JOB_BYTES+1),dict(experiment_factory=17),
+                       dict(adapter_factory="unqualified")):
+            with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):probe.main(**kwargs)
 
 
 if __name__=="__main__":unittest.main()
