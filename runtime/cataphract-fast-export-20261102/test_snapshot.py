@@ -61,6 +61,20 @@ class Object:
         self.evaluation_cleared = 0
         data.users += 1
 
+    @property
+    def matrix_world(self):
+        return self._matrix
+
+    @matrix_world.setter
+    def matrix_world(self, value):
+        # Controlled RNA boundary: real Blender decomposes/recomposes assigned
+        # object matrices. Only the derived snapshot setter may change here.
+        value = value.copy()
+        mutation = getattr(self.api, 'matrix_mutation', None)
+        if mutation is not None and self.name == 'CAT_Posed_Snapshot':
+            mutation(value)
+        self._matrix = value
+
     def hide_set(self, value):
         self.hidden = value
 
@@ -123,6 +137,7 @@ class Api:
         self.copy_mutation = None
         self.return_protected = False
         self.link_fail_at = None
+        self.matrix_mutation = None
         self.data = types.SimpleNamespace(meshes=Meshes(self), objects=Objects(self))
         self.context = types.SimpleNamespace(view_layer=types.SimpleNamespace(update=self.update),
                                              evaluated_depsgraph_get=self.depsgraph)
@@ -209,6 +224,49 @@ def actor(api, cls, count=4):
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_original_clone_rna_readback_is_published_and_guarded(self):
+        old_api, new_api = Api(), Api()
+        old_cls, _, _ = classes(old_api)
+        _, new_cls, _ = classes(new_api)
+        old, new = actor(old_api, old_cls), actor(new_api, new_cls)
+        # This models a small native object-matrix roundtrip difference, rather
+        # than claiming a fake NumPy setter reproduces Blender's Euler math.
+        for api in (old_api, new_api):
+            api.matrix_mutation = lambda matrix: matrix.__setitem__((0, 3), matrix[0, 3] + 2e-7)
+        old.snapshot(96); new.snapshot(96)
+        for name in old.sources:
+            np.testing.assert_array_equal(new.matrices[name], old.matrices[name])
+            np.testing.assert_array_equal(new.points[name], old.points[name])
+            np.testing.assert_array_equal(new.matrices[name], new.clones[name].matrix_world)
+        self.assertEqual(new.maximum, old.maximum)
+        self.assertGreater(new.maximum, 0.)
+        self.assertLess(new.maximum, 4e-6)
+        self.assertEqual(new_api.queries, 1)
+        self.assertEqual(new_api.flushes, 1)
+
+    def test_excessive_clone_rna_error_refuses_and_releases_owned_ids(self):
+        api = Api(); _, cls, _ = classes(api); ob = actor(api, cls)
+        protected_meshes, protected_objects = tuple(api.data.meshes.values), tuple(api.data.objects.values)
+        api.matrix_mutation = lambda matrix: matrix.__setitem__((0, 3), matrix[0, 3] + 1e-4)
+        with self.assertRaisesRegex(RuntimeError, 'mismatch'):
+            ob.snapshot(96)
+        self.assertEqual(tuple(api.data.meshes.values), protected_meshes)
+        self.assertEqual(tuple(api.data.objects.values), protected_objects)
+        self.assertEqual((ob.clones, ob.points, ob.matrices), ({}, {}, {}))
+        self.assertEqual((ob.maximum, ob.phase), (0., None))
+
+    def test_copy_and_rna_errors_cannot_individually_hide_excess_total_error(self):
+        api = Api(); _, cls, _ = classes(api); ob = actor(api, cls, count=1)
+        # Neither individual error crosses4e-6; their sum does. The final
+        # guard must compare real clone RNA geometry to the original source.
+        api.copy_mutation = lambda mesh: mesh.vertices.values.__setitem__((0, 1), -1.5e-6)
+        api.matrix_mutation = lambda matrix: matrix.__setitem__((0, 3), matrix[0, 3] + 3e-6)
+        protected_meshes, protected_objects = tuple(api.data.meshes.values), tuple(api.data.objects.values)
+        with self.assertRaisesRegex(RuntimeError, 'mismatch'):
+            ob.snapshot(96)
+        self.assertEqual(tuple(api.data.meshes.values), protected_meshes)
+        self.assertEqual(tuple(api.data.objects.values), protected_objects)
+
     def test_actual_old_method_flushes_per_clone_new_stages_before_links(self):
         old_api, new_api = Api(), Api()
         old_cls, _, _ = classes(old_api)

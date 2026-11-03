@@ -78,7 +78,10 @@ class StagedNativeCapture(native):
                 if not np.isfinite(error) or error >= 4e-6:
                     raise RuntimeError(('Native source/snapshot mismatch', name, error))
                 maximum = max(maximum, error)
-                self.points[name] = actual
+                # Retain source-space evidence until the clone RNA guard;
+                # copy error and assignment error must not be tested apart
+                # against different baselines and hide an excessive total.
+                self.points[name] = expected
                 self.triangles[name] = triangles
             coordinates = {key: source.matrix_world.copy()
                            for key, (source, _) in self.coordinates.items()}
@@ -88,8 +91,21 @@ class StagedNativeCapture(native):
                 objects.append(clone)
                 self.s.collection.objects.link(clone)
                 clone.matrix_world = matrix.copy()
+                # Blender decomposes assigned object matrices. The frozen
+                # producer publishes the actual RNA readback and guards the
+                # resulting world geometry, not the pre-assignment matrix.
+                readback = clone.matrix_world.copy()
+                actual, copied_triangles = _world_geometry(mesh, readback)
+                expected, triangles = self.points[name], self.triangles[name]
+                if expected.shape != actual.shape or not np.array_equal(triangles, copied_triangles):
+                    raise RuntimeError(('Native clone RNA topology mismatch', name))
+                error = float(np.max(np.abs(expected - actual))) if len(actual) else 0.
+                if not np.isfinite(error) or error >= 4e-6:
+                    raise RuntimeError(('Native clone RNA snapshot mismatch', name, error))
+                maximum = max(maximum, error)
                 self.clones[name] = clone
-                self.matrices[name] = matrix
+                self.matrices[name] = readback
+                self.points[name] = actual
         except BaseException:
             for clone in reversed(objects):
                 bpy.data.objects.remove(clone, do_unlink=True)
