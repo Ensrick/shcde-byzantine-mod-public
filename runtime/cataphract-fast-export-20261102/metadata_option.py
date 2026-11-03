@@ -6,6 +6,7 @@ No pixels, image properties or retained encoded buffers are owned here.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -107,4 +108,5 @@ class MetadataOption:
         with temporary.open("wb") as stream:
             stream.write(raw)
             stream.flush()
+            os.fsync(stream.fileno())
         temporary.replace(path)

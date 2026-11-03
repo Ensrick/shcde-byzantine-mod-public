@@ -1,5 +1,6 @@
 """Oracle-file and real scope lifecycle controls; no Blender/native run."""
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -38,6 +39,16 @@ class OptionTests(unittest.TestCase):
             option.finish()
         self.assertFalse(option.report()["enabled"])
         self.assertIsNone(option.scope)
+
+    def test_failed_durable_write_preserves_previous_receipt(self):
+        option = subject.MetadataOption(None, work_root=Path("unused"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/"metadata.json"
+            path.write_bytes(b"previous receipt")
+            with patch.object(os, "fsync", side_effect=OSError("durable write failed")):
+                with self.assertRaisesRegex(OSError, "durable write failed"):
+                    option.publish(path)
+            self.assertEqual(path.read_bytes(), b"previous receipt")
 
     def test_bounded_original_oracle_qualification_and_both_raw_file_bookends(self):
         with tempfile.TemporaryDirectory() as directory:
