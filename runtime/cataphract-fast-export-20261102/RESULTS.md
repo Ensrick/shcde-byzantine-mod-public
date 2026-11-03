@@ -451,3 +451,59 @@ unidentified. No final MANIFEST/source/image/Exec/pool-close proof exists for
 this failed run. No installation occurred. Live duplicated asset residency is
 the next measured target; another cap increase is not planned.
 Evidence: full_pressure32_20261103T091540Z.
+
+
+## Full source-cache comparison and first complete rendered pose
+
+The corrected source cache passes the tiny real-RNA history/ownership fixture
+and three original-library smoke. The latter performs3loads/3hits, preserves all
+six cases across master removal, removes every owned ID and preserves17 image
+IDs/properties/payloads. The actual hidden Object.mat history was a real dormant
+reference, now remapped only on owned copies; foreign-user refusal remains.
+Evidence: shield_rna_hidden_20261103T101950Z,
+shield_library_hidden_20261103T101950Z.
+
+The full paired raw comparison preserves all78 case/material/AOV/coordinate
+records and all but one of3682 raw fields. Only36 float32 UV values on
+R50_Physics_Cataphract_R6_Front_Quarter_Armor at phase96 differ: maximum2ULP /
+5.960464477539063e-8. Geometry, normals and all other arrays match. Strict
+byte-equivalence remains FAILED; a dedicated fixed-film UV-effect test is
+separate. All74 unique payloads/sizes and75 interpretation classes match.
+Packed IDs641→362; encoded bytes968,121,356→448,216,458. Paired peak Job
+2,734,841,856→2,268,200,960bytes saves445.023MiB. Constructor71.922→104.219s
+is slower without the separately qualified metadata path. Source/image/Exec,
+master removal and snapshot cleanup pass. Evidence:
+shield_raw_baseline_20261103T094729Z, shield_cached_full_20261103T102235Z.
+
+The experimental cached pool d5d346 finally renders every592 view at unchanged
+PBR2x/64 samples and5.25GiB cap, with queuefactor0.25:24 batches,
+snapshot+stream47.171s (stream46.453s), whole supervisor217.320s. Native sampling
+13.709s, native sessions23.234s and render operators27.361s belong only to those
+24 batches;12 additional direct controls are separate. Parent resident peak
+3,441,246,208bytes; private peak5,632,217,088; Job high-water5,639,372,800 is
+recorded explicitly against configured5,637,144,576. Host free minimum
+7,901,847,552bytes. Pool1344objects/238meshes/64lights/32collections and source
+masters close with zero owned IDs; source/Exec/metadata/pins pass.
+
+Overall d5 qualification still FAILS its image-binding bookend: initial1961
+shader trees, final incomplete inventory, packed IDs/bytes preserved. The old
+2000-tree bound and new temporary materials are a reproduced capacity mechanism;
+the historical observer omitted final overflow details, so no actual-binding
+mutation or exact historical overflow category is inferred. Correction454b077a
+keeps default2000, allows bounded4096 only for explicit pristine mode, retains
+100000-node cap and all mutation/unknown guards, and reports missing versus
+changed bindings plus before/after counts. Its native rerun is pending.
+Evidence: full_cached_quarter_20261103T105454Z.
+
+The separate source-only unchanged-RNA optimization0b175657 skips actual same-ID
+mesh and same DATA-link setters; old code fails3 performance controls, candidate
+and peer31 pass. Its first240-view native reuse run rendered all96/97/96 views,
+fresh-copy checks and cleanup, but a concurrent HBP edit invalidated final source
+pins. It is not a closed verification result. Root now records active source
+freezes in root/NATIVE_FREEZE.json before native launches and releases afterward.
+Evidence: pool_rna_native_20261103T104107Z. A small bank-aware1–4phase prototype
+and source-qualified wrapper exist, but no production export or install ran.
+
+The45-minute target is still unmet.47.171s for this pose is far above its required
+amortized budget; a day-long full export has not been restarted. Final visual
+quality, all-phase coverage, installation and silent launch remain pending.
