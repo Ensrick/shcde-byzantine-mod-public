@@ -141,9 +141,65 @@ class Tests(unittest.TestCase):
                         with self.assertRaises(RuntimeError):owner._join_common(objects,{"group":"test","members":["a","b"]})
                     else:
                         self.assertIs(owner._join_common(objects,{"group":"test","members":["a","b"]}),objects[0])
+                        self.assertEqual(owner.owner.owned["objects"],{11})
                 if failure in ("different_frame","foreign"):self.assertNotIn("join",events)
                 if failure in (None,"operator"):
                     for obj in live:np.testing.assert_array_equal(obj.matrix_world,original[objects.index(obj)])
+
+    def test_consumed_pointer_reuse_does_not_reclassify_new_client_as_join_owned(self):
+        from contextlib import nullcontext
+        from join_probe import OwnedIDs
+        class Obj:
+            def __init__(self,pointer):
+                self.pointer=pointer;self.matrix_world=np.diag([.64,.64,.64,1.]);self.use_fake_user=False
+            def as_pointer(self):return self.pointer
+        objects=[Obj(11),Obj(12)];live=list(objects);events=[]
+        class Join:
+            def poll(self):return True
+            def __call__(self,*args):live.remove(objects[1]);return {"FINISHED"}
+        owner=subject.OccluderJoin.__new__(subject.OccluderJoin)
+        owner.frame=96;owner.diagnostic=events.append
+        ids=OwnedIDs.__new__(OwnedIDs);ids.owned={"objects":{11,12}}
+        ids._client_original={};ids._initial_clients={}
+        owner.owner=ids;owner.bpy=NS(data=NS(objects=live),ops=NS(object=NS(join=Join())),
+            context=NS(view_layer=NS(update=lambda:None),temp_override=lambda **kw:nullcontext()))
+        ids.bpy=owner.bpy
+        with patch.dict(sys.modules,{"mathutils":NS(Matrix=NS(Identity=lambda n:np.eye(n)))}):
+            owner._join_common(objects,{"group":"reuse"})
+        client=Obj(12);live.append(client)
+        # Exercise the UNCHANGED production client-admission predicate. The
+        # old producer retained12 and incorrectly rejected this fresh client.
+        self.assertEqual(ids._clients({"objects":(client,)}),{"objects":{12:client}})
+        self.assertEqual(events[-1]["retired_consumed_object_pointers"],[12])
+        self.assertEqual(events[-1]["remaining_input_object_pointers"],[11])
+
+    def test_native_join_requires_same_active_survivor_and_never_restores_recycled_wrapper(self):
+        from contextlib import nullcontext
+        for kind in ("extra_survivor","recycled_consumed","recycled_active"):
+            with self.subTest(kind=kind):
+                class Obj:
+                    def __init__(self,pointer):self.pointer=pointer;self.matrix_world=np.diag([.64,.64,.64,1.])
+                    def as_pointer(self):return self.pointer
+                objects=[Obj(11),Obj(12)];live=list(objects);foreign=[]
+                class Join:
+                    def poll(self):return True
+                    def __call__(self,*args):
+                        if kind=="extra_survivor":return {"FINISHED"}
+                        live.remove(objects[1])
+                        pointer=12
+                        if kind=="recycled_active":live.remove(objects[0]);pointer=11
+                        other=Obj(pointer);other.matrix_world=np.diag([.91,.91,.91,1.])
+                        live.append(other);foreign.append(other)
+                        return {"FINISHED"}
+                owner=subject.OccluderJoin.__new__(subject.OccluderJoin)
+                owner.frame=96;owner.diagnostic=None;owner.owner=NS(owned={"objects":{11,12}})
+                owner.bpy=NS(data=NS(objects=live),ops=NS(object=NS(join=Join())),
+                    context=NS(view_layer=NS(update=lambda:None),temp_override=lambda **kw:nullcontext()))
+                with patch.dict(sys.modules,{"mathutils":NS(Matrix=NS(Identity=lambda n:np.eye(n)))}):
+                    with self.assertRaisesRegex(RuntimeError,"identity|survivor"):
+                        owner._join_common(objects,{"group":"refuse"})
+                self.assertEqual(owner.owner.owned["objects"],{11,12})
+                for obj in foreign:np.testing.assert_array_equal(obj.matrix_world,np.diag([.91,.91,.91,1.]))
 
     def test_bounded_group_diagnostics_and_normal_failure_keep_primary_and_worst_corner(self):
         original=record();candidate=copy.deepcopy(original);candidate.normal[0,0]=3.93e-5

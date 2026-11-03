@@ -101,6 +101,10 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
                 type=type(item).__name__,session_uid=getattr(item,"session_uid",None)) for item in objects]
             obj=joiner._join_common(objects,dict(scope="Controlled nonidentity two-triangle frame history",
                 input_objects=input_objects))
+            retired=events[-1]["retired_consumed_object_pointers"]
+            need(len(retired)==1 and not set(retired)&self.ids.owned["objects"]
+                and self.ids.owned["objects"]=={obj.as_pointer()},
+                "Native join did not retire exactly its consumed input Object registration")
             mesh=obj.data
             need(sorted(tuple(vertex.co) for vertex in mesh.vertices)==sorted(local_before),
                 "Native identity-local join changed controlled local vertices")
@@ -120,6 +124,8 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
             result.setdefault("native_join_frame_history",[]).append(dict(phase=cap.phase,
                 input_objects=input_objects,active_object=dict(pointer=obj.as_pointer(),name=obj.name,
                     type=type(obj).__name__,session_uid=getattr(obj,"session_uid",None)),
+                retired_consumed_object_count=len(retired),retired_consumed_object_pointers=retired,
+                live_owned_object_count=len(self.ids.owned["objects"]),
                 prototype_matrix=restored,anchor_current_matrix=anchor,
                 anchor_snapshot_matrix=matrix_values(cap.matrices["hidden_a"]),
                 prototype_anchor_max_abs_delta=matrix_delta(restored,anchor),

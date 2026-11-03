@@ -359,11 +359,13 @@ class OccluderJoin:
 
     def _join_common(self,objects,details):
         from mathutils import Matrix
-        pointers={obj.as_pointer() for obj in objects}
+        inputs={obj.as_pointer():obj for obj in objects};pointers=set(inputs)
         if (len(objects)<2 or len(pointers)!=len(objects) or not pointers<=self.owner.owned['objects']
                 or any(matrix_key(obj.matrix_world)!=matrix_key(objects[0].matrix_world) for obj in objects)):
             raise RuntimeError('Only exclusively owned exact-common-frame objects may join')
-        frame=objects[0].matrix_world.copy();self._emit('before_join',details);primary=None
+        active=objects[0];active_pointer=active.as_pointer();active_session=getattr(active,'session_uid',None)
+        frame=active.matrix_world.copy();self._emit('before_join',dict(details,
+            input_object_pointers=sorted(pointers),active_object_pointer=active_pointer));primary=None
         try:
             for obj in objects:obj.matrix_world=Matrix.Identity(4)
             self.bpy.context.view_layer.update()
@@ -375,9 +377,13 @@ class OccluderJoin:
         finally:
             failures=[]
             for obj in self.bpy.data.objects:
-                if obj.as_pointer() not in pointers:continue
+                pointer=obj.as_pointer()
+                if pointer not in inputs:continue
+                if inputs[pointer] is not obj:
+                    failures.append(('object '+str(pointer),RuntimeError('Owned join input identity changed before frame restoration')))
+                    continue
                 try:obj.matrix_world=frame
-                except BaseException as error:failures.append(('object '+str(obj.as_pointer()),error))
+                except BaseException as error:failures.append(('object '+str(pointer),error))
             try:self.bpy.context.view_layer.update()
             except BaseException as error:failures.append(('view layer update',error))
             if failures:
@@ -387,8 +393,19 @@ class OccluderJoin:
                     for label,other in failures[1:]:error.add_note(label+': '+repr(other))
                     raise error
                 for label,error in failures:primary.add_note('Owned-frame restoration failed at '+label+': '+repr(error))
-        active=objects[0]
+        survivors={obj.as_pointer():obj for obj in self.bpy.data.objects if obj.as_pointer() in pointers}
+        if (set(survivors)!={active_pointer} or survivors[active_pointer] is not active
+                or getattr(active,'session_uid',None)!=active_session
+                or not pointers<=self.owner.owned['objects']):
+            raise RuntimeError('Native join input survivor identity/ownership differs')
+        # Object.join has ALREADY deleted these exact input IDs. Retire only
+        # confirmed absent inputs now: their addresses may be reused by later
+        # pool allocations, which must still pass the unchanged client guard.
+        consumed=pointers-set(survivors)
+        self.owner.owned['objects'].difference_update(consumed)
         self._emit('joined',dict(details,restored_matrix=[list(row) for row in active.matrix_world],
+            input_object_pointers=sorted(pointers),active_object_pointer=active_pointer,
+            remaining_input_object_pointers=sorted(survivors),retired_consumed_object_pointers=sorted(consumed),
             matrix_restore_max_abs_error=float(np.max(np.abs(np.asarray(active.matrix_world)-np.asarray(frame))))))
         return active
 
