@@ -1,7 +1,7 @@
 """Asset-free, background-only public node.group_make API qualification.
 
 No native window creation, input, draws, render, library file or private flags.
-The failed embedded NodeTree.copy control remains frozen in variant_materials.
+The failed embedded NodeTree.copy control is preserved at immutable bcab baseline.
 """
 import argparse
 import hashlib
@@ -12,58 +12,11 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+sys.path.insert(0,str(HERE))
 
 
-def _p(value):
-    return value.as_pointer() if value is not None else None
-
-
-def context_state(bpy):
-    """Only the native background editor context fields this probe can touch."""
-    return dict(window=_p(bpy.context.window),screen=_p(bpy.context.screen),
-                area=_p(bpy.context.area),region=_p(bpy.context.region))
-
-
-def editor_state(space):
-    return dict(tree_type=space.tree_type,pin=bool(space.pin),tree=_p(space.node_tree),
-                edit_tree=_p(space.edit_tree),id=_p(space.id),id_from=_p(space.id_from),
-                path=[_p(item.node_tree) for item in space.path])
-
-
-def window_state(bpy):
-    return {_p(w):dict(screen=_p(w.screen),workspace=_p(w.workspace))
-            for w in bpy.context.window_manager.windows}
-
-
-def ownership_state(data):
-    """Read actual Main IDs, public extra-user state and every group-node owner."""
-    materials=list(data.materials);groups=list(data.node_groups)
-    trees=[m.node_tree for m in materials if m.node_tree]+groups
-    return dict(materials=[dict(pointer=_p(m),name=m.name,users=m.users,
-        fake_user=bool(m.use_fake_user),extra_user=bool(m.use_extra_user),tree=_p(m.node_tree),
-        tree_users=m.node_tree.users if m.node_tree else None,
-        tree_extra_user=bool(m.node_tree.use_extra_user) if m.node_tree else None) for m in materials],
-        groups=[dict(pointer=_p(g),name=g.name,users=g.users,fake_user=bool(g.use_fake_user),
-                     extra_user=bool(g.use_extra_user),embedded=bool(g.is_embedded_data)) for g in groups],
-        group_node_refs=[dict(tree=_p(t),node=_p(n),group=_p(n.node_tree))
-            for t in trees for n in t.nodes if getattr(n,"node_tree",None) is not None])
-
-
-def find_context(bpy):
-    """Use an existing unused node editor, including the factory Shading screen."""
-    if not bpy.app.background:raise RuntimeError("Background process required; no UI automation")
-    windows=list(bpy.context.window_manager.windows)
-    if not windows:raise RuntimeError("No existing background native wmWindow")
-    screens=sorted(bpy.data.screens,key=lambda s:("Shading" not in s.name,s.name))
-    for screen in screens:
-        for area in screen.areas:
-            if area.type!="NODE_EDITOR":continue
-            space=area.spaces.active
-            if (space.node_tree is not None or space.id is not None or space.id_from is not None
-                    or len(space.path)):continue
-            region=next((r for r in area.regions if r.type=="WINDOW"),None)
-            if region is not None:return windows[0],screen,area,region,space
-    raise RuntimeError("No unused existing native NodeEditor context; no windows or areas created")
+from native_node_groups import (_p,context_state,editor_state,window_state,ownership_state,
+    find_context,make_group,clear_owned_group_retention)
 
 
 def run_probe(bpy,graph):
@@ -122,81 +75,19 @@ def run_probe(bpy,graph):
                 {_p(n) for n in tree.nodes}&(protected_nodes|{_p(n) for n in source.node_tree.nodes})):
             unknown=True;raise RuntimeError("Material.copy aliased protected tree/nodes")
         if graph.material_state(carrier)!=before_source:raise RuntimeError("Native material copy graph differs")
-        copied_state=graph.tree_state(tree)
-        moved=[n for n in tree.nodes if n.type not in ("OUTPUT_MATERIAL","OUTPUT_AOV")]
-        moved_ids={_p(n) for n in moved};moved_names={n.name for n in moved}
-        exports=[(l.to_socket,_p(l.from_node),l.from_socket.identifier) for l in tree.links
-                 if l.from_node in moved and l.to_node not in moved]
-        for node in tree.nodes:node.select=node in moved
-        tree.nodes.active=moved[0]
-        prior_groups={_p(g) for g in data.node_groups}
-        at("context.native_override")
-        try:
-            with bpy.context.temp_override(window=win,screen=screen,area=area,region=region):
-                observe("bind.before",space)
-                space.tree_type="ShaderNodeTree";observe("bind.tree_type",space)
-                space.pin=True;observe("bind.pin",space)
-                space.node_tree=tree;observe("bind.node_tree",space)
-                if space.edit_tree!=tree:raise RuntimeError("Native edit_tree did not bind owned carrier")
-                at("group_make.poll")
-                if not bpy.ops.node.group_make.poll():raise RuntimeError("Public node.group_make poll refused")
-                at("group_make.exec")
-                status=bpy.ops.node.group_make()
-                observe("group_make.after",space)
-                new_groups=[g for g in data.node_groups if _p(g) not in prior_groups]
-                groups.extend(new_groups)
-                if status!={"FINISHED"} or len(new_groups)!=1:raise RuntimeError("Native group operator did not create exactly one group")
-                group=new_groups[0]
-                if group.is_embedded_data or group.bl_idname!="ShaderNodeTree":raise RuntimeError("Group is not standalone ShaderNodeTree")
-                if not moved_ids<={_p(n) for n in group.nodes}:raise RuntimeError("Native group did not move all selected node identities")
-                moved_state=graph.tree_state(group)
-                expected_nodes=[n for n in copied_state["nodes"] if n["name"] in moved_names]
-                actual_nodes=[n for n in moved_state["nodes"] if n["name"] in moved_names]
-                expected_links=[l for l in copied_state["links"] if l[0] in moved_names and l[2] in moved_names]
-                actual_links=[l for l in moved_state["links"] if l[0] in moved_names and l[2] in moved_names]
-                if actual_nodes!=expected_nodes or actual_links!=expected_links:raise RuntimeError("Native group changed moved node fields/internal links")
-                if any(n.type=="OUTPUT_AOV" for n in group.nodes):raise RuntimeError("Branch AOV writer moved into group")
-                # Follow every original outward edge through native interface
-                # identifiers back to the exact moved node/socket identity.
-                group_output=next(n for n in group.nodes if n.type=="GROUP_OUTPUT" and n.is_active_output)
-                if len(exports)!=3:raise RuntimeError("Synthetic closure/team/depth exports missing")
-                for sink,from_node,from_identifier in exports:
-                    outer=graph._from(sink)
-                    if outer is None or getattr(outer.node,"node_tree",None)!=group:
-                        raise RuntimeError("Native group lost an original outward edge")
-                    inner=next(s for s in group_output.inputs if s.identifier==outer.identifier)
-                    endpoint=graph._from(inner)
-                    if endpoint is None or (_p(endpoint.node),endpoint.identifier)!=(from_node,from_identifier):
-                        raise RuntimeError("Native group changed exported source socket")
-                at("group.assignable")
-                assignment=data.materials.new("CAT_Group_API_Assignment");mats.append(assignment);assignment.use_nodes=True
-                node=assignment.node_tree.nodes.new("ShaderNodeGroup");node.node_tree=group
-                if node.node_tree!=group:raise RuntimeError("Native standalone group assignment failed")
-                observe("assignment.after",space)
-                result.update(native_group_pointer=_p(group),standalone=True,assignable=True,
-                    native_material_copy_equal=True,native_moved_node_identity_count=len(moved_ids),
-                    moved_node_fields_and_internal_links_exact=True,branch_aov_writers=0,
-                    original_outward_edges_exact=len(exports),internal_link_count=len(expected_links),
-                    native_group_interface=[dict(name=s.name,kind=s.socket_type,in_out=s.in_out)
-                        for s in group.interface.items_tree if s.item_type=="SOCKET"])
-        finally:
-            # If the operator threw after allocation, classify the exact Main delta
-            # before cleanup. The synchronous operator is the only group creator.
-            groups[:]=[g for g in data.node_groups if _p(g) not in prior_groups]
-            with bpy.context.temp_override(window=win,screen=screen,area=area,region=region):
-                observe("restore.before",space)
-                # path.clear invokes tree_update and context re-query. Restore
-                # its original tree type first, so it cannot repopulate a shader
-                # Material into the originally empty Geometry editor.
-                space.tree_type=original_editor["tree_type"];observe("restore.tree_type",space)
-                space.path.clear();observe("restore.path_clear",space)
-                space.pin=original_editor["pin"];observe("restore.pin",space)
-            result["editor_restored"]=editor_state(space)==original_editor
-            result["native_context"]["after"]=editor_state(space)
-            if not result["editor_restored"]:
-                at("editor.restore");raise RuntimeError("Original unused native editor state not restored")
+        proof={}
+        group=make_group(bpy,carrier,graph=graph,tracked_groups=groups,proof=proof,
+                         on_stage=at,observe=observe)
+        result.update(proof)
+        at("group.assignable")
+        assignment=data.materials.new("CAT_Group_API_Assignment");mats.append(assignment);assignment.use_nodes=True
+        node=assignment.node_tree.nodes.new("ShaderNodeGroup");node.node_tree=group
+        if node.node_tree!=group:raise RuntimeError("Native standalone group assignment failed")
+        observe("assignment.after")
+        result.update(native_material_copy_equal=True,assignable=True)
         source_guard();result.update(native_api_supported=True,source_bookend_unchanged=True)
     except BaseException as error:
+        if "proof" in locals():result.update(proof)
         result.update(failing_stage=stage,error=repr(error),native_api_supported=False)
     finally:
         result["context_restored"]=context_state(bpy)==original_context
@@ -227,12 +118,7 @@ def run_probe(bpy,graph):
             # this owned group's public retention property after ALL identities,
             # real node-owner counts, protected IDs and editor state passed.
             # Never use user_clear, which would erase true reference counts.
-            for group in groups:
-                observe("cleanup.extra_user_before")
-                expected=refs[_p(group)];group.use_extra_user=False
-                observe("cleanup.extra_user_after")
-                if group.use_extra_user or group.users!=expected:
-                    raise RuntimeError("Public extra-user clear changed true group users; preserve remaining IDs")
+            clear_owned_group_retention(data,groups,refs,protected_groups,observe=observe)
             for material in mats:
                 name=material.name;data.materials.remove(material,do_unlink=False)
                 observe("cleanup.material_removed."+name)
@@ -259,7 +145,7 @@ def main():
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:]);sys.path.insert(0,str(HERE))
     import assembly_probe
     sources=assembly_probe.committed_sources(args.source_ref);initial_sources=dict(sources);own={}
-    for path in (Path(__file__).resolve(),HERE/"variant_materials.py"):
+    for path in (Path(__file__).resolve(),HERE/"variant_materials.py",HERE/"native_node_groups.py"):
         relative=path.relative_to(ROOT).as_posix();raw=path.read_bytes()
         canonical=subprocess.check_output(["git","-C",str(ROOT),"show",args.source_ref+":"+relative],creationflags=subprocess.CREATE_NO_WINDOW)
         if raw.replace(b"\r\n",b"\n")!=canonical:raise RuntimeError("Uncommitted native group probe dependency: "+relative)

@@ -150,7 +150,11 @@ class Tests(unittest.TestCase):
 
     def test_frozen_embedded_copy_control_causal_RED(self):
         data=fake.Data();data.embedded_copy=True;data.unregistered_copy=True;values=fake.sources(data)
-        owner=graph.VariantMaterials(data,[(values[0],),(values[1],)])
+        raw=subprocess.check_output(['git','-C',str(HERE.parents[1]),'show',
+            'bcabf16d0bc6a7f015d299b327d8d1541951a7ab:runtime/cataphract-fast-export-20261102/variant_materials.py'])
+        namespace={'__file__':str(HERE/'variant_materials.py'),'__name__':'frozen_bcab_copy_control'}
+        exec(compile(raw,'frozen_bcab_copy_control.py','exec'),namespace)
+        owner=namespace['VariantMaterials'](data,[(values[0],),(values[1],)])
         with self.assertRaisesRegex(RuntimeError,"not standalone in BlendData"):owner.build()
         self.assertEqual(owner.stage,"branch_0.native_tree_copy")
         # Only the public operator path above is candidate GREEN; this simulated
@@ -286,7 +290,8 @@ class Tests(unittest.TestCase):
         text=ast.get_source_segment(Path(subject.__file__).read_text(),main)
         self.assertLess(text.index("committed_sources"),text.index("await_budget"));self.assertLess(text.index("await_budget"),text.index("import bpy"))
         self.assertLess(text.index("API_PROBE.json"),text.index('if not result["native_api_supported"]'))
-        calls=[ast.unparse(n.func) for n in ast.walk(tree) if isinstance(n,ast.Call)]
+        helper=ast.parse((HERE/'native_node_groups.py').read_text())
+        calls=[ast.unparse(n.func) for n in ast.walk(helper) if isinstance(n,ast.Call)]
         self.assertCountEqual([c for c in calls if c.startswith("bpy.ops.")],["bpy.ops.node.group_make.poll","bpy.ops.node.group_make"])
         self.assertFalse(any(isinstance(n,ast.Import) and any(a.name=="bpy" for a in n.names) for n in tree.body))
         self.assertEqual([n for n in ast.walk(tree) if isinstance(n,ast.Attribute) and n.attr in ("pixels","save_as_mainfile","window_new","draw_handler_add")],[])

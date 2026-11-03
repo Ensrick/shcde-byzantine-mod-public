@@ -1,7 +1,7 @@
 """Two-choice opaque one-slot material-union prototype, never a pool override.
 
-Native ID.copy owns all graph copying. Unsupported embedded-tree APIs fail at
-their exact stage; there is no manual RNA graph-copy fallback. The asset-free
+Native Material.copy and qualified public node.group_make own graph copying.
+There is no embedded NodeTree.copy or manual RNA graph-copy fallback. The asset-free
 command-line probe requires committed sources and a <=2GiB START Job first.
 """
 import argparse
@@ -14,6 +14,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0,str(HERE))
+import native_node_groups as native
 AOVS = ("CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT")
 ALLOWED = {"BSDF_PRINCIPLED", "TEX_IMAGE", "NORMAL_MAP", "BUMP", "RGB", "VALUE", "MIX_RGB",
            "MATH", "VECT_MATH", "RGBTOBW", "SEPRGB", "SEPARATE_COLOR", "COMBINE_COLOR",
@@ -158,7 +160,8 @@ def eligibility(material):
 
 class VariantMaterials:
     """One owned two-branch prototype; callers retain all actor/pool ownership."""
-    def __init__(self, data, choices, *, on_stage=None):
+    def __init__(self, data, choices, *, bpy=None, on_stage=None):
+        self.bpy=bpy
         self.data, self.choices = data, tuple(tuple(c) for c in choices)
         if len(self.choices) != 2: raise ValueError("Exactly two original full material tuples required")
         self.keys = tuple(tuple_key(c) for c in self.choices)
@@ -177,6 +180,8 @@ class VariantMaterials:
         self.source_lifecycle = [(m.as_pointer(),m.name,m.node_tree.as_pointer(),bool(m.use_fake_user)) for m in self.sources]
         self.eligibility_proof = []
         self.material = None
+        self.native_operations=[]
+        self.original_ownership=native.ownership_state(data)
 
     def _stage(self, value):
         self.stage=value;self.on_stage(value)
@@ -191,44 +196,60 @@ class VariantMaterials:
         if lifecycle!=self.source_lifecycle or [material_state(m) for m in self.sources] != self.before:
             raise RuntimeError("Original shader/image bookend changed")
 
-    def _branch(self, material, index):
-        self._stage("branch_"+str(index)+".native_tree_copy")
-        source=material.node_tree;tree=source.copy()
-        pointer=tree.as_pointer()
-        if pointer in self.original_trees:
-            raise RuntimeError("Native copy aliased a protected original tree")
-        if pointer not in {g.as_pointer() for g in self.data.node_groups}:
+    def _copy_material(self,source,stage):
+        self._stage(stage);material=source.copy()
+        pointer=material.as_pointer()
+        if pointer in self.original_materials or pointer not in {m.as_pointer() for m in self.data.materials}:
             self.unclassified_copies.append(pointer)
-            raise RuntimeError("Copied material tree is not standalone in BlendData.node_groups")
-        self.groups.append(tree)
-        if tree.is_embedded_data or tree.bl_idname != "ShaderNodeTree":
-            raise RuntimeError("Copied material tree is not a standalone assignable ShaderNodeTree")
-        tree.use_fake_user=False
-        if tree_state(tree) != tree_state(source) or {n.as_pointer() for n in source.nodes}&{n.as_pointer() for n in tree.nodes}:
-            raise RuntimeError("Native tree copy did not preserve independent original graph")
-        graph_hash=hashlib.sha256(json.dumps(tree_state(source),sort_keys=True).encode("utf-8")).hexdigest()
-        self.copy_proofs.append(dict(source_tree=source.as_pointer(),copy_tree=pointer,standalone=True,
-            source_graph_sha256=graph_hash,copy_graph_sha256=graph_hash,
-            graph_equal_before_conversion=True,native_ID_copy=True))
+            raise RuntimeError("Native material copy did not return a new owned ID")
+        self.materials.append(material);material.use_fake_user=False
+        if (material.node_tree.as_pointer() in self.original_trees or
+                {n.as_pointer() for n in material.node_tree.nodes}&self.original_nodes):
+            raise RuntimeError("Native material copy aliased protected original tree/nodes")
+        if material_state(material)!=material_state(source):raise RuntimeError("Native material copy changed original settings/graph")
+        return material
+
+    def _branch(self, material, index):
+        if self.bpy is None:
+            import bpy
+            self.bpy=bpy
+        if self.bpy.data!=self.data:raise RuntimeError("Native API Main differs from owned material Main")
+        carrier=self._copy_material(material,"branch_"+str(index)+".native_material_copy")
+        tree=carrier.node_tree;before=tree_state(tree)
+        graph_hash=hashlib.sha256(json.dumps(before,sort_keys=True).encode("utf-8")).hexdigest()
+        info=eligibility(carrier);shader=_from(info["output"].inputs["Surface"])
+        team=info["aovs"][AOVS[1]].inputs["Value"];team_from=_from(team)
+        z_from=_from(info["aovs"][AOVS[0]].inputs["Value"])
+        constant_team=team_from is None
+        if constant_team:
+            value=tree.nodes.new("ShaderNodeValue");value.outputs[0].default_value=team.default_value
+            tree.links.new(value.outputs[0],team);team_from=value.outputs[0]
+        operation={};self.native_operations.append(operation)
+        self._stage("branch_"+str(index)+".context.preflight")
+        group=native.make_group(self.bpy,carrier,graph=sys.modules[__name__],tracked_groups=self.groups,
+            proof=operation,on_stage=lambda stage:self._stage("branch_"+str(index)+"."+stage))
         self._stage("branch_"+str(index)+".group_interface")
-        info=eligibility(material);byname={n.name:n for n in tree.nodes}
-        output=byname[info["output"].name]
-        shader=_from(output.inputs["Surface"])
-        team=byname[info["aovs"][AOVS[1]].name].inputs["Value"]
-        z=byname[info["aovs"][AOVS[0]].name].inputs["Value"]
-        team_from,z_from=_from(team),_from(z);team_default=team.default_value
-        if len(tree.interface.items_tree): raise RuntimeError("Unexpected preexisting embedded tree interface")
+        # All three endpoints remain the exact native moved socket identities.
+        # Rebuild only this finite public output interface, allowing Team and Z
+        # to share an original endpoint without losing deterministic port names.
+        for node in list(group.nodes):
+            if node.type in ("GROUP_INPUT","GROUP_OUTPUT"):group.nodes.remove(node)
+        for item in list(group.interface.items_tree):group.interface.remove(item)
         for name,kind in (("Shader","NodeSocketShader"),("Team","NodeSocketFloat"),("Z","NodeSocketFloat")):
-            tree.interface.new_socket(name=name,in_out="OUTPUT",socket_type=kind)
+            group.interface.new_socket(name=name,in_out="OUTPUT",socket_type=kind)
+        output=group.nodes.new("NodeGroupOutput");output.is_active_output=True
+        for name,socket in (("Shader",shader),("Team",team_from),("Z",z_from)):
+            group.links.new(socket,output.inputs[name])
         for node in list(tree.nodes):
-            if node.type in ("OUTPUT_AOV","OUTPUT_MATERIAL"): tree.nodes.remove(node)
-        group_output=tree.nodes.new("NodeGroupOutput");group_output.is_active_output=True
-        tree.links.new(shader,group_output.inputs["Shader"])
-        if team_from:tree.links.new(team_from,group_output.inputs["Team"])
-        else:group_output.inputs["Team"].default_value=team_default
-        tree.links.new(z_from,group_output.inputs["Z"])
-        if any(n.type in ("OUTPUT_AOV","OUTPUT_MATERIAL") for n in tree.nodes): raise RuntimeError("Branch AOV writer survived conversion")
-        return tree
+            if node.type in ("OUTPUT_AOV","OUTPUT_MATERIAL"):tree.nodes.remove(node)
+        if any(n.type in ("OUTPUT_AOV","OUTPUT_MATERIAL") for n in group.nodes):
+            raise RuntimeError("Branch AOV/material writer survived native grouping")
+        self.copy_proofs.append(dict(source_tree=material.node_tree.as_pointer(),copy_tree=tree.as_pointer(),
+            group_tree=group.as_pointer(),standalone=True,source_graph_sha256=graph_hash,
+            copy_graph_sha256=graph_hash,graph_equal_before_conversion=True,native_material_ID_copy=True,
+            native_group_make=True,constant_team_promoted=constant_team,operation=operation,
+            output_names=[s.name for s in group.interface.items_tree if s.item_type=="SOCKET" and s.in_out=="OUTPUT"]))
+        self.verify_sources();return group
 
     def build(self):
         if self.used: raise RuntimeError("Prototype build is single-use")
@@ -243,15 +264,7 @@ class VariantMaterials:
                 self.before[1]["settings"],self.before[1]["cycles"],infos[1]["z_recipe"]):
             raise ValueError("Original material flags or native depth recipes differ")
         groups=[self._branch(m,i) for i,m in enumerate(self.sources)]
-        self._stage("outer.native_material_copy")
-        material=self.sources[0].copy()
-        if material.as_pointer() in self.original_materials or material.as_pointer() not in {m.as_pointer() for m in self.data.materials}:
-            raise RuntimeError("Native material copy did not return a new owned ID")
-        self.materials.append(material);material.use_fake_user=False
-        if (material.node_tree.as_pointer() in self.original_trees or
-                {n.as_pointer() for n in material.node_tree.nodes}&self.original_nodes):
-            raise RuntimeError("Native material copy aliased protected original tree/nodes")
-        if material_state(material) != self.before[0]: raise RuntimeError("Native material copy changed original settings/graph")
+        material=self._copy_material(self.sources[0],"outer.native_material_copy")
         nt=material.node_tree;nt.nodes.clear()
         self._stage("outer.assign_native_groups")
         branches=[]
@@ -300,13 +313,18 @@ class VariantMaterials:
         self._stage("cleanup.preflight")
         if self.unclassified_copies:raise RuntimeError("Unclassified native copy ownership; preserve all IDs")
         self.verify_sources()
+        if any("native_context" in op and not all(op.get(key,False) for key in (
+                "editor_restored","context_restored","window_screen_area_identity_unchanged","protected_main_ownership_exact"))
+                for op in self.native_operations):
+            raise RuntimeError("Native group editor/context ownership not restored; preserve all IDs")
         material_ids={m.as_pointer() for m in self.materials};group_ids={g.as_pointer() for g in self.groups}
         before_materials={m.as_pointer() for m in self.data.materials};before_groups={g.as_pointer() for g in self.data.node_groups}
         owned_trees=[m.node_tree for m in self.materials]+self.groups
         if (len(material_ids)!=len(self.materials) or len(group_ids)!=len(self.groups)
                 or material_ids&self.original_materials or group_ids&self.original_groups
                 or not material_ids<=before_materials or not group_ids<=before_groups
-                or not self.original_materials<=before_materials or not self.original_groups<=before_groups):
+                or before_materials!=self.original_materials|material_ids
+                or before_groups!=self.original_groups|group_ids):
             raise RuntimeError("Refuse cleanup of protected, absent or duplicate prototype IDs")
         if any(tree.as_pointer() in self.original_trees or
                {n.as_pointer() for n in tree.nodes}&self.original_nodes for tree in owned_trees):
@@ -318,6 +336,9 @@ class VariantMaterials:
                 if child and child.as_pointer() in expected:expected[child.as_pointer()]+=1
         if any(m.users!=0 for m in self.materials) or any(g.is_embedded_data or g.users!=expected[g.as_pointer()] for g in self.groups):
             raise RuntimeError("Prototype ID has external users or embedded ownership")
+        if native.project_ownership(self.data,self.original_materials,self.original_groups,self.original_trees)!=self.original_ownership:
+            raise RuntimeError("Protected Main ownership changed; preserve all IDs")
+        native.clear_owned_group_retention(self.data,self.groups,expected,self.original_groups)
         for material in self.materials:self.data.materials.remove(material,do_unlink=False)
         for group in self.groups:
             if group.users!=0:raise RuntimeError("Owned group retained a user after material removal")
@@ -325,6 +346,8 @@ class VariantMaterials:
         if ({m.as_pointer() for m in self.data.materials}!=before_materials-material_ids or
                 {g.as_pointer() for g in self.data.node_groups}!=before_groups-group_ids):
             raise RuntimeError("Prototype cleanup changed unexpected IDs")
+        if native.ownership_state(self.data)!=self.original_ownership:
+            raise RuntimeError("Protected Main ownership lifecycle changed after cleanup")
         self.materials=[];self.groups=[];self.material=None;self.verify_sources()
         return dict(removed_materials=len(material_ids),removed_groups=len(group_ids),whole_preflight=True)
 
@@ -343,7 +366,7 @@ def _api_probe(bpy):
                 if name==AOVS[0]:nt.links.new(camera.outputs["View Z Depth"],aov.inputs["Value"])
                 else:aov.inputs["Value"].default_value=1 if name==AOVS[2] else .2+i*.6
         stage="owner_initialization"
-        owner=VariantMaterials(data,[(sources[0],),(sources[1],)],on_stage=lambda s:print(json.dumps(dict(stage=s)),flush=True))
+        owner=VariantMaterials(data,[(sources[0],),(sources[1],)],bpy=bpy,on_stage=lambda s:print(json.dumps(dict(stage=s)),flush=True))
         owner.build();proof=owner.proof();cleanup=owner.close()
         return dict(native_api_supported=True,proof=proof,cleanup=cleanup,no_assets=True,no_render=True)
     except BaseException as error:
@@ -370,10 +393,12 @@ def main():
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sys.path.insert(0,str(HERE));import assembly_probe
     sources=assembly_probe.committed_sources(args.source_ref);initial_sources=dict(sources)
-    relative=Path(__file__).resolve().relative_to(ROOT).as_posix();raw=Path(__file__).read_bytes()
-    canonical=subprocess.check_output(["git","-C",str(ROOT),"show",args.source_ref+":"+relative],creationflags=subprocess.CREATE_NO_WINDOW)
-    if raw.replace(b"\r\n",b"\n")!=canonical:raise RuntimeError("Uncommitted variant-material probe")
-    sources[relative]=dict(sha256=hashlib.sha256(raw).hexdigest(),canonical_sha256=hashlib.sha256(canonical).hexdigest())
+    own={}
+    for path in (Path(__file__).resolve(),HERE/"native_node_groups.py"):
+        relative=path.relative_to(ROOT).as_posix();raw=path.read_bytes()
+        canonical=subprocess.check_output(["git","-C",str(ROOT),"show",args.source_ref+":"+relative],creationflags=subprocess.CREATE_NO_WINDOW)
+        if raw.replace(b"\r\n",b"\n")!=canonical:raise RuntimeError("Uncommitted variant-material probe dependency: "+relative)
+        own[path]=raw;sources[relative]=dict(sha256=hashlib.sha256(raw).hexdigest(),canonical_sha256=hashlib.sha256(canonical).hexdigest())
     budget=validate_probe_budget(assembly_probe.await_budget(args.start_token))
     import bpy
     out=args.out.resolve();root=(ROOT/"_work/cataphract-fast-export-20261102").resolve()
@@ -384,7 +409,7 @@ def main():
     (out/"API_PROBE.json").write_text(json.dumps(result,indent=2,allow_nan=False),encoding="utf-8")
     print(json.dumps(dict(probe=str(out/"API_PROBE.json"),native_api_supported=result["native_api_supported"])),flush=True)
     if not result["native_api_supported"]:raise RuntimeError("Native graph-copy API unsupported; see exact failing stage")
-    if assembly_probe.committed_sources(args.source_ref)!=initial_sources or Path(__file__).read_bytes()!=raw:
+    if assembly_probe.committed_sources(args.source_ref)!=initial_sources or any(p.read_bytes()!=raw for p,raw in own.items()):
         raise RuntimeError("API probe source binding changed; retain API_PROBE as unqualified evidence")
     (out/"NATIVE_COMPLETE.json").write_text(json.dumps(dict(source_ref=args.source_ref,job_limit_bytes=budget,
         api_probe_sha256=hashlib.sha256((out/"API_PROBE.json").read_bytes()).hexdigest(),
