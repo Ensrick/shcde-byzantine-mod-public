@@ -872,6 +872,64 @@ class FrozenPoseLoader:
         self.scene = None
         self.active_case = expected["active_case"]
         self.materials = {}
+        self.image_metadata_restoration = []
+
+    def _restore_images(self, images):
+        """Restore append-rebased metadata on declared new images, never pixels."""
+        if not images:
+            return []
+        require(len(images) <= MAX_MATERIALS, "Frozen image metadata population exceeds bound")
+        wanted = {}
+        for state in self.expected["case_fields"].values():
+            for name, row in state["images"].items():
+                require(name not in wanted or wanted[name] == row, "Frozen image metadata differs across cases")
+                wanted[name] = row
+        require({image.name for image in images.values()} == set(wanted), "Frozen appended image names differ")
+        allowed = {p for kind in ("materials", "worlds", "lights") for p in self.owner.owned[kind]}
+        incoming = self.bpy.data.user_map(subset=set(images.values()))
+        for p, image in images.items():
+            require(p == pointer(image) and p not in self.owner.before["images"]
+                and p not in self.owner.owned["images"] and image.library is None and not image.use_extra_user
+                and any(value is image for value in self.bpy.data.images)
+                and all(pointer(user) in allowed for user in incoming.get(image, ())),
+                "Frozen metadata restoration requires exact new local owned-root images")
+        records, primary = [], None
+        try:
+            # All payloads/interpretation fields are checked before ANY setter.
+            for image in images.values():
+                before, target = image_state(image), wanted[image.name]
+                require(set(before) == set(target) and type(target["fake"]) is bool
+                    and type(target["filepath"]) is str and all(before[key] == target[key]
+                        for key in before if key not in ("fake", "filepath")),
+                    "Frozen appended image payload or interpretation differs")
+                records.append(dict(name=image.name, pointer=pointer(image), session_uid=int(image.session_uid),
+                    before=before, before_users=int(image.users), changed=before != target))
+            for image, row in zip(images.values(), records):
+                target = wanted[image.name]
+                if image.filepath != target["filepath"]: image.filepath_raw = target["filepath"]
+                if bool(image.use_fake_user) != target["fake"]: image.use_fake_user = target["fake"]
+                row.update(after=image_state(image), after_users=int(image.users))
+                require(row["after"] == target and row["after_users"] == row["before_users"]
+                    + int(target["fake"]) - int(row["before"]["fake"]),
+                    "Frozen owned image metadata restoration did not read back exactly")
+        except BaseException as error:
+            primary = error
+            try: error.diagnostic = bounded(dict(stage="frozen_image_metadata", images=records), MAX_DIFF_BYTES)
+            except BaseException:
+                error.diagnostic = dict(stage="frozen_image_metadata", observed_images=len(records),
+                    detail="Image metadata witness exceeds bounded diagnostic")
+        admissions = []
+        for image in images.values():
+            # These IDs were explicitly qualified above, including on a failed
+            # metadata setter. Capture their ACTUAL current fake flag for close.
+            try: self.owner.add("images", image)
+            except BaseException as error: admissions.append(error)
+        if admissions:
+            raise BaseExceptionGroup("Frozen image restoration and ownership registration failed",
+                ([primary] if primary is not None else []) + admissions)
+        if primary is not None:
+            raise primary
+        return bounded(records)
 
     def load(self):
         require(self.scene is None, "Frozen loader cannot reload")
@@ -906,8 +964,7 @@ class FrozenPoseLoader:
                 image = getattr(node, "image", None)
                 if image is not None:
                     images[pointer(image)] = image
-        for image in images.values():
-            self.owner.add("images", image)
+        self.image_metadata_restoration = self._restore_images(images)
         libraries = tuple(self.bpy.data.libraries)
         require(all(any(current is original for current in libraries)
             for original in self.owner.before["libraries"].values()), "Frozen append replaced an original Library")
@@ -930,8 +987,12 @@ class FrozenPoseLoader:
                 difference=source_difference(expected, actual))
             error.witness = json.loads(canonical(dict(expected=expected, actual=actual)))
             raise error
-        return dict(complete=True, native_fields_exact=True, closed_native_dependencies=True,
+        result = dict(complete=True, native_fields_exact=True, closed_native_dependencies=True,
             source_hash_exact=True, quality_equivalence_verified=False)
+        restoration = getattr(self, "image_metadata_restoration", ())
+        if any(row["changed"] for row in restoration):
+            result["image_metadata_restoration"] = restoration
+        return result
 
     def activate(self, key):
         require(self.scene is not None and key in self.expected["cases"], "Unknown/unloaded frozen case")
