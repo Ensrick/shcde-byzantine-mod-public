@@ -94,3 +94,18 @@ Export admission now separates an explicit measured physical estimate from the
 hard commit cap. Next shield gate is the unchanged5-render experiment with
 5GiB commit/3.25GiB resident plus4GiB reserves when physical free reaches7.25GiB.
 Do not lower that estimate merely to pass a current headroom check.
+## Measured throughput decisions after queue ABA
+
+Default Cycles queue measured19.7% shorter warm fixture render/read time at
+unchanged64samples, with about506MiB more Job commit and nearly unchanged
+physical working set. Do not promote it globally until actual actor/C# color,
+team/depth and throughput gates pass. Keep memory categories distinct.
+
+Shield-only reuse cannot meet45minutes: one actual phase still needs5.537s
+sampling in unchanged core/horse groups against1.795s whole-path allowance.
+Audit actual24-plan grouping/synchronization constraints and qualify a bounded
+larger improvement before another full bank. The exact evaluated frozen-pose
+split must first pass native source-state, write/reload and ownership fixtures;
+its current source-field guard failure requires paired causal diagnostics,
+not relaxed ownership checks. Then measure original versus compact input and
+render fidelity before claiming lower physical RAM or using it for full export.

@@ -835,3 +835,42 @@ estimate: physical requirement7.25GiB, both commit requirements9GiB, unchanged
 despite18.4GiB commitment headroom. Actual renderer/response verification awaits
 headroom; no bulk export restart follows. The45-minute full goal remains unmet.
 Evidence: memory_admission_audit and shield_memory_20261103T181700Z/182824Z.
+## Queue scheduling measured; compact pose process still unqualified
+
+The same original 13-node worn-helmet material and two exact source textures
+were rendered in a finite fixed-camera 1024-square/64-sample fixture in three
+fresh processes: quarter/default/quarter. All source, image, Main, context,
+ownership and preference cleanup gates pass. Blender's default queue uses
+1966080 path states versus491520. Measured warm render/read means are0.367s
+default versus0.457s pooled quarter,19.7% shorter for this fixture. Default
+adds roughly506MiB Job commitment; observed physical working set remains
+about619MiB. Both fit the measured admission and4GiB reserve. These are
+fixture measurements, not full actor speed or a universal memory reduction.
+
+Alpha, team and normalized depth/mm arrays match exactly. Small raw RGB
+differences include up to three diagnostic RGB8 pixels by one level, also
+present between same-factor quarter repeats. Final C# actor composition is
+unqualified. Persistent data isTrue in all cohorts; kernel, state, geometry
+and light setup appear only before each first render. An inner device/session
+pointer is not observed. No production factor or image-quality setting changes.
+Evidence: renderer_cost_audit/gpu_queue_source/ABA_AUDIT.json and
+ABA_NATIVE_LOG.json; native queue_quarter_194916/default_195117/quarter_195202.
+
+The actual592-view phase96 renders13.404448s of production sampling across
+24plans. Even hypothetical free shield and mixed groups leave5.536928s
+sampling in unchanged core/horse groups, above the1.795213s per-pose whole
+45-minute allowance before preparation, finishing, DDS, installation and launch.
+This is one measured pose, not a full-bank projection guaranteed for all poses.
+Shield reuse alone cannot achieve the target. Evidence:
+shield_response_reuse_source/cost_scope_592/AUDIT.json.
+
+An exact evaluated-geometry frozen-scene process split is implemented but not
+promoted. Tiny API193316 fails before builder due String/Enum RNA metadata;
+f2b344c4d8 corrects only that schema handling with causal regression coverage.
+Retry193838 stops at the unchanged source-ID/field/user guard after source
+construction. Final factory/source cleanup is exact, but copying/roundtrip and
+pixel fidelity are unverified. Paired bounded diagnostics are required before
+attributing or correcting that source-state difference. Original actor scenes
+and appearance are unchanged. Full shield195808 again refuses before START
+under the unchanged measured physical requirement; no render data is produced.
+The full45-minute export and installed native graphics/benchmark gates remain open.
