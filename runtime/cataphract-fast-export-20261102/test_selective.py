@@ -19,6 +19,7 @@ class Object:
 
 class Native:
     def __init__(self, *_args, **_kwargs):
+        self.received_options = _kwargs
         self.cases, self.clones, self.tiles = {}, {}, {}
         self.actual_selections = []
         self.objects = {'shared': Object('shared')}
@@ -66,6 +67,16 @@ class SelectiveTests(unittest.TestCase):
         for keys in ([], ['unknown'], [str(i) for i in range(11)]):
             with self.subTest(keys=keys), self.assertRaises(ValueError):
                 adapter()({}, 'scratch', selected=keys)
+
+    def test_prepared_references_are_forwarded_without_mutation_or_implicit_rebuild(self):
+        prepared = dict(refs={'source': 1}, donors={'source': 2})
+        actor = adapter()({}, 'scratch', selected=['case_2'], prepared=prepared)
+        self.assertIs(actor.received_options['refs'], prepared['refs'])
+        self.assertIs(actor.received_options['donors'], prepared['donors'])
+        for bad in ({}, dict(refs={}, donors={}), dict(refs={'source': 1}),
+                    dict(refs={'source': 1}, donors={'source': 2}, unexpected=1)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                adapter()({}, 'scratch', selected=['case_2'], prepared=bad)
 
     def test_construction_hides_unselected_donors(self):
         actor = adapter()({}, 'scratch', selected=['case_2'])

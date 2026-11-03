@@ -15,11 +15,17 @@ spec.loader.exec_module(staged)
 
 
 class SelectiveCapture(staged.LowMemoryCapture):
-    def __init__(self, item, scratch, *, selected):
+    def __init__(self, item, scratch, *, selected, prepared=None):
         self.selected_keys = tuple(dict.fromkeys(selected))
         if not self.selected_keys or len(self.selected_keys) > 10:
             raise ValueError('Pilot must explicitly select one to ten native contexts')
-        super().__init__(item, scratch, mask_mode='native')
+        options = dict(mask_mode='native')
+        if prepared is not None:
+            if (not isinstance(prepared, dict) or set(prepared) != {'refs', 'donors'}
+                    or any(not isinstance(value, dict) or not value for value in prepared.values())):
+                raise ValueError('Prepared native references and donors must be explicit nonempty dictionaries')
+            options.update(prepared)
+        super().__init__(item, scratch, **options)
         absent = set(self.selected_keys) - self.cases.keys()
         if absent:
             raise ValueError('Unknown native contexts: ' + ', '.join(sorted(absent)))
