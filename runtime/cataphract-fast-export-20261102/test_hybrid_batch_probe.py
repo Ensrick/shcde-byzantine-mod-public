@@ -107,6 +107,34 @@ class FakeCapture:
         return dict(fake_native_boundary=True, snapshots=len(self.snapshots))
 
 
+class FakeResidency:
+    """Worker protocol only: no image, Blender, buffers_free or graph emulation."""
+    def __init__(self, *getters, materials_getter=None, main_identity=None, preserved=True, unknown=False):
+        self.getters, self.calls = getters, []
+        self.materials, self.identity = materials_getter, main_identity
+        self.preserved, self.unknown = preserved, unknown
+        self.begins = self.finishes = 0
+
+    def begin_bookend(self):
+        self.begins += 1
+        return dict(initial_image_count=1, seconds=.01, fake_native_boundary=True)
+
+    def finish_bookend(self):
+        self.finishes += 1
+        return dict(preserved=self.preserved, seconds=.01, fake_native_boundary=True)
+
+    def capture(self, label, *, evict=False):
+        self.calls.append((label, evict))
+        released = [1] if evict and not self.unknown else []
+        return dict(label=label, summary=dict(image_count=1, loaded_count=1, loaded_known_cached_bytes=16,
+            loaded_unknown_size_count=0, eligible_count=1, protected_count=0, released_count=len(released),
+            eligible_known_min_image_bytes=None, eligible_known_max_image_bytes=None,
+            remaining_loaded_count=0 if released else 1, skipped_unknown_graph=self.unknown),
+            timings=dict(inventory_seconds=.001, eligibility_seconds=.001, release_seconds=.001, total_seconds=.003),
+            images=[dict(image_id=1, known_cached_bytes=16)], protected_image_ids=[], released_image_ids=released,
+            unknown_graphs=["fake unsupported graph"] if self.unknown else [])
+
+
 class WorkerTests(unittest.TestCase):
     def experiment(self, directory, cap=None, **kwargs):
         cap = cap or FakeCapture()
@@ -375,6 +403,8 @@ class WorkerTests(unittest.TestCase):
                 self.assertEqual(manifest["complete"], not fail_direct)
                 self.assertEqual(manifest["representation"], "pbr2x")
                 self.assertFalse(manifest["quality_equivalence_verified"])
+                self.assertEqual(manifest["image_residency"], dict(mode="off", enabled=False, bookend_performed=False))
+                self.assertFalse((out/"images.jsonl").exists())
 
     def test_context_choice_refuses_other_values_before_paths_sources_or_native_import(self):
         for requested in (0, 1, 7, 9, 33, 64):
@@ -386,6 +416,131 @@ class WorkerTests(unittest.TestCase):
                  self.assertRaises(SystemExit) as failed:
                 probe.main()
             self.assertEqual(failed.exception.code, 2)
+
+    def test_residency_wrapper_preserves_original_events_bounds_and_unknown_graph_skip(self):
+        for mode, unknown in (("observe", False), ("inactive", False), ("inactive", True)):
+            with self.subTest(mode=mode, unknown=unknown), tempfile.TemporaryDirectory() as directory:
+                events, manager = [], FakeResidency(unknown=unknown)
+                stage = lambda name, **metadata: events.append((name, metadata))
+                policy = probe.ResidencyEvidence(manager, stage, stage, Path(directory)/"images.jsonl", mode)
+                policy.start()
+                policy("unrelated_stage", phase=96)
+                policy("pre_render", width=4, height=4)
+                policy("after_field_read", width=4, height=4)
+                result = policy.finish()
+                self.assertEqual((manager.begins, manager.finishes), (1, 1))
+                self.assertEqual([evict for _, evict in manager.calls], [False, mode == "inactive", mode == "inactive"])
+                names = [name for name, _ in events]
+                self.assertIn("unrelated_stage", names)
+                self.assertLess(names.index("pre_render"), names.index("before_image_residency", names.index("pre_render")))
+                self.assertTrue(result["bookend_after"]["preserved"])
+                self.assertEqual(result["inventories"], 3)
+                self.assertEqual(result["released_image_events"], 2 if mode == "inactive" and not unknown else 0)
+                rows = [json.loads(line) for line in (Path(directory)/"images.jsonl").read_text().splitlines()]
+                self.assertEqual(len(rows), 3)
+                self.assertIsNone(rows[0]["summary"]["eligible_known_min_image_bytes"])
+                self.assertTrue(all(row["summary"]["skipped_unknown_graph"] == unknown for row in rows))
+                self.assertTrue(all("images" not in details and "protected_image_ids" not in details for _, details in events))
+        with self.assertRaises(ValueError):
+            probe.ResidencyEvidence(None, None, None, "unused", "off")
+
+    def test_residency_inventory_caps_fail_closed_and_original_event_survives(self):
+        for options in (dict(max_rows=1), dict(max_row_bytes=10), dict(max_bytes=10)):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as directory:
+                events, manager = [], FakeResidency()
+                stage = lambda name, **metadata: events.append(name)
+                policy = probe.ResidencyEvidence(manager, stage, stage, Path(directory)/"images.jsonl", "inactive", **options)
+                try:
+                    with self.assertRaisesRegex(RuntimeError, "capacity"):
+                        policy.start()
+                        policy("pre_render")
+                finally:
+                    policy.finish()
+                self.assertEqual(manager.finishes, 1)
+                if options.get("max_rows"):
+                    self.assertIn("pre_render", events)
+                self.assertLessEqual((Path(directory)/"images.jsonl").stat().st_size, options.get("max_bytes", 64*2**20))
+
+    def test_final_memory_monitor_failure_does_not_skip_source_bookend(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager, events = FakeResidency(), []
+            def stage(name, **metadata):
+                events.append(name)
+                if name == "before_final_image_bookend":
+                    raise RuntimeError("Synthetic final memory query failure")
+            policy = probe.ResidencyEvidence(manager, stage, stage, Path(directory)/"images.jsonl", "observe")
+            policy.start()
+            result = policy.finish()
+            self.assertEqual((manager.begins, manager.finishes), (1, 1))
+            self.assertTrue(result["bookend_after"]["preserved"])
+            self.assertIn("after_final_image_bookend", events)
+            self.assertIn("Synthetic final memory query failure", result["monitor_errors"][0])
+            self.assertTrue(policy.file.closed)
+
+    def test_actual_worker_image_modes_hook_stages_restore_callback_and_fail_bad_bookend(self):
+        for mode, preserved in (("off", True), ("observe", True), ("inactive", True), ("inactive", False)):
+            with self.subTest(mode=mode, preserved=preserved), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache.cpr", "START"))
+                token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.MAX_JOB_BYTES)), encoding="utf-8")
+                cases = (*probe.CONTROL_CASES, *("core_fixture_"+str(i) for i in range(7)))
+                captures, managers, originals = [], [], []
+                def create_capture(item, actual_scratch, **kwargs):
+                    cap = FakeCapture(cases=kwargs["selected"])
+                    cap.stage, cap.images = kwargs["stage"], NS(keys={})
+                    originals.append(cap.stage)
+                    def snapshot(frame):
+                        cap.snapshots.append(frame)
+                        cap.phase = 96
+                    cap.snapshot = snapshot
+                    original_stream = cap.stream_views
+                    def streamed(consume, **kw):
+                        cap.stage("pre_render", width=4, height=4)
+                        result = original_stream(consume, **kw)
+                        cap.stage("after_field_read", width=4, height=4)
+                        return result
+                    cap.stream_views = streamed
+                    captures.append(cap)
+                    return cap
+                def create_manager(*args, **kwargs):
+                    self.assertNotEqual(mode, "off", "Defaultoff must not construct image policy")
+                    manager = FakeResidency(*args, **kwargs, preserved=preserved)
+                    managers.append(manager)
+                    return manager
+                modules = dict(bpy=NS(data=NS(filepath="", scenes=[], images=[], materials=[]), context=NS(scene=NS())),
+                    hybrid_batch=NS(DEFAULT_CASES=cases, create_capture=create_capture),
+                    image_residency=NS(ImageResidency=create_manager),
+                    source_refs=NS(load_prepared=lambda *a, **k: self.fail("Native preparation is stubbed")),
+                    view_probe=NS(verified_preparation=lambda *a, **k: ({}, {"first": {"hit": True}})),
+                    material_probe=NS(await_start=lambda path: None),
+                    loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
+                sample = lambda: dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
+                argv = ["worker", "--", "--start-token", str(token), "--out", str(out), "--scratch", str(scratch),
+                        "--cache", str(cache), "--source-ref", "a"*40, "--image-residency", mode]
+                with patch.dict(sys.modules, modules), patch.object(probe, "validate_paths", return_value=(out, scratch, cache)), \
+                     patch.object(probe, "pin_sources", return_value={}), \
+                     patch.object(probe, "current_memory_sampler", return_value=(sample, {"fake_native_boundary": True})), \
+                     patch.object(sys, "argv", argv), patch.object(sys, "stdout", io.StringIO()):
+                    if preserved:
+                        probe.main()
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, "experiment incomplete"):
+                            probe.main()
+                self.assertIs(captures[0].stage, originals[0])
+                manifest = json.loads((out/"MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["complete"], preserved)
+                receipt = manifest["image_residency"]
+                self.assertEqual(receipt["mode"], mode)
+                if mode == "off":
+                    self.assertEqual(managers, [])
+                    self.assertFalse((out/"images.jsonl").exists())
+                else:
+                    self.assertEqual((managers[0].begins, managers[0].finishes), (1, 1))
+                    self.assertEqual(receipt["bookend_after"]["preserved"], preserved)
+                    self.assertEqual(receipt["inventories"], 3)
+                    if not preserved:
+                        self.assertIn("image_residency_error", manifest)
+                        self.assertIn("Protected packed image", (out/"FAILED.log").read_text())
 
 
 if __name__ == "__main__":

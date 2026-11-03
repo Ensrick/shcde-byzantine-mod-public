@@ -27,7 +27,8 @@ CONTROL_CASES = (CORE, *HORSES)
 RUNTIME_HELPERS = ("hybrid_batch_probe.py", "hybrid_batch.py", "hybrid_probe.py",
     "native_packet.py", "native_scale_probe.py", "adaptive_probe.py", "view_batch.py",
     "selective.py", "snapshot.py", "buffers.py", "guard_cache.py", "source_refs.py",
-    "prepared_refs.py", "material_probe.py", "view_probe.py", "assembly_probe.py", "samefilm_probe.py")
+    "prepared_refs.py", "material_probe.py", "view_probe.py", "assembly_probe.py", "samefilm_probe.py",
+    "image_residency.py")
 
 
 def source_paths():
@@ -116,6 +117,85 @@ class StageLog:
             maximum_observed_working_set_bytes=self.peak_ws, maximum_observed_job_peak_commit_bytes=self.peak_job,
             current_job_commit_available=False,
             scope="Stage observations; supervisor owns continuous sampling. GPU/driver memory is not included.")
+
+
+class ResidencyEvidence:
+    """Optional image policy with bounded inventory and once-only source proof."""
+    def __init__(self, manager, original_stage, stages, path, mode, *, max_rows=4096,
+                 max_row_bytes=4*2**20, max_bytes=64*2**20):
+        if mode not in ("observe", "inactive"):
+            raise ValueError("Residency evidence must be explicitly enabled")
+        self.manager, self.original, self.stages, self.mode = manager, original_stage, stages, mode
+        self.path, self.max_rows, self.max_row_bytes, self.max_bytes = Path(path), max_rows, max_row_bytes, max_bytes
+        self.rows = self.bytes = self.released = 0
+        self.policy_seconds, self.begin = 0., None
+        self.constructor = None
+        self.file = self.path.open("xb")
+
+    def start(self):
+        self.stages("before_image_bookend", policy=self.mode)
+        self.begin = self.manager.begin_bookend()
+        if not isinstance(self.begin, dict):
+            raise RuntimeError("Image bookend must provide primitive proof metadata")
+        self.stages("after_image_bookend", policy=self.mode)
+        self.constructor = self.capture("constructor_pre_gpu", evict=False)
+
+    def capture(self, label, *, evict):
+        if self.rows >= self.max_rows:
+            raise RuntimeError("Bounded image inventory row capacity exceeded")
+        self.stages("before_image_residency", label=label, policy=self.mode, evict=evict)
+        data = self.manager.capture(label, evict=evict)
+        summary, timings = data["summary"], data["timings"]
+        if (len(data["images"]) > 8192 or len(data["protected_image_ids"]) > 8192
+                or len(data["released_image_ids"]) > 8192
+                or (not evict and (summary["released_count"] or data["released_image_ids"]))):
+            raise RuntimeError("Image inventory/release contract exceeded")
+        # Only primitive scalar summaries enter the16KiB stage records. Full
+        # IDs, unknown graph notes and image rows have their own bounded file.
+        if (any(type(value) not in (bool, int, float, type(None)) for value in summary.values())
+                or any(type(value) not in (int, float) or value < 0 for value in timings.values())):
+            raise RuntimeError("Compact primitive image summary/timings required")
+        raw = (json.dumps(data, allow_nan=False) + "\n").encode("utf-8")
+        if len(raw) > self.max_row_bytes or self.bytes + len(raw) > self.max_bytes:
+            raise RuntimeError("Bounded image inventory byte capacity exceeded")
+        self.file.write(raw)
+        self.file.flush()
+        self.rows, self.bytes = self.rows+1, self.bytes+len(raw)
+        self.released += summary["released_count"]
+        self.policy_seconds += timings["total_seconds"]
+        self.stages("after_image_residency", label=label, policy=self.mode, evict=evict,
+                    image_summary=summary, image_timings=timings)
+        return dict(summary=summary, timings=timings)
+
+    def __call__(self, name, **metadata):
+        self.original(name, **metadata)  # Always preserve the original adapter event.
+        if name in ("pre_render", "after_field_read"):
+            self.capture(name + "_" + str(self.rows), evict=self.mode == "inactive")
+
+    def finish(self):
+        result = dict(mode=self.mode, enabled=True, inventories=self.rows, inventory_bytes=self.bytes,
+            released_image_events=self.released, policy_seconds=self.policy_seconds,
+            constructor_pre_gpu=self.constructor, bookend_before=self.begin,
+            current_job_commit_available=False,
+            limits="Host image buffers and GPU image cache may be released; renderer memory and decoded byte estimates are separate")
+        monitor_errors = []
+        try:
+            try:
+                self.stages("before_final_image_bookend", policy=self.mode)
+            except Exception as error:
+                monitor_errors.append(repr(error))
+            try:
+                result["bookend_after"] = self.manager.finish_bookend()
+            except Exception as error:
+                result["bookend_after"] = dict(preserved=False, error=repr(error))
+            try:
+                self.stages("after_final_image_bookend", policy=self.mode)
+            except Exception as error:
+                monitor_errors.append(repr(error))
+        finally:
+            self.file.close()
+        result["monitor_errors"] = monitor_errors
+        return result
 
 
 def current_memory_sampler():
@@ -418,6 +498,7 @@ def main():
     parser.add_argument("--reuse-cycle", action="store_true")
     parser.add_argument("--geometry-controls", action="store_true")
     parser.add_argument("--max-contexts", type=int, choices=(8, 16, 32), default=MAX_CONTEXTS)
+    parser.add_argument("--image-residency", choices=("off", "observe", "inactive"), default="off")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
         raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
@@ -433,6 +514,7 @@ def main():
     sample, startup = current_memory_sampler()
     stages = StageLog(out/"stages.jsonl", sample)
     result = dict(complete=False, source_ref=args.source_ref, source_files=pins)
+    residency, original_stage, cap = None, None, None
     began = time.monotonic()
     try:
         stages("before_source_imports")
@@ -469,6 +551,14 @@ def main():
             full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
             max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
         stages("after_constructor", cases=len(cases))
+        if args.image_residency != "off":
+            from image_residency import ImageResidency
+            manager = ImageResidency(lambda: bpy.data.images, lambda: cap.images.keys,
+                lambda: bpy.context.scene, materials_getter=lambda: bpy.data.materials, main_identity=identity)
+            original_stage = cap.stage
+            residency = ResidencyEvidence(manager, original_stage, stages, out/"images.jsonl", args.image_residency)
+            residency.start()
+            cap.stage = residency
         before_guard = cap.verify()
         mode = "hybrid1x" if args.hybrid1x else "pbr2x"
         result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
@@ -487,6 +577,22 @@ def main():
         except Exception as log_error:
             result["failure_traceback_error"] = repr(log_error)
     finally:
+        if residency is not None:
+            cap.stage = original_stage
+            try:
+                result["image_residency"] = residency.finish()
+                if result["image_residency"]["bookend_after"].get("preserved") is not True:
+                    raise RuntimeError("Protected packed image/node binding bookend failed; inspect image_residency proof")
+                if result["image_residency"]["monitor_errors"]:
+                    raise RuntimeError("Final image-residency memory observation failed; inspect monitor_errors")
+            except Exception as error:
+                result["complete"], result["image_residency_error"] = False, repr(error)
+                try:
+                    failure_traceback(out, error)
+                except Exception as log_error:
+                    result["failure_traceback_error"] = repr(log_error)
+        else:
+            result["image_residency"] = dict(mode=args.image_residency, enabled=False, bookend_performed=False)
         try:
             stages("worker_complete", complete=result["complete"])
         except Exception as error:
