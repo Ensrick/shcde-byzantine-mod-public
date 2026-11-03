@@ -284,6 +284,39 @@ def real_slot(cap, *, fail_link=False):
     return slot
 
 
+def binding_writes(target, events, *, fresh_rna_wrapper=False):
+    """Count actual staging setter calls; native dependency-graph effects are not emulated."""
+    original = Object.data
+    class Slot:
+        def __init__(self, slot):
+            self._link, self.material = slot.link, slot.material
+        @property
+        def link(self):
+            return self._link
+        @link.setter
+        def link(self, value):
+            events.append(("link", value))
+            self._link = value
+    class MeshRNA:
+        def __init__(self, mesh):
+            self.mesh = mesh
+        def as_pointer(self):
+            return self.mesh.as_pointer()
+        def __getattr__(self, name):
+            return getattr(self.mesh, name)
+    def read(ob):
+        data = original.fget(ob)
+        return MeshRNA(data) if ob is target and data is not None and fresh_rna_wrapper else data
+    def write(ob, value):
+        if ob is target:
+            events.append(("data", value.as_pointer() if value is not None else None))
+        original.fset(ob, value)
+        if ob is target:
+            ob.material_slots = [Slot(slot) for slot in ob.material_slots]
+    target.material_slots = [Slot(slot) for slot in target.material_slots]
+    return patch.object(Object, "data", property(read, write))
+
+
 def prepare_stream(cap, *, fail_render=False):
     cap.snapshot(96)
     cap.fields = NS(mute=False)
@@ -696,6 +729,93 @@ class PoolTests(unittest.TestCase):
         self.assertIs(slot["objects"][0], first)
         self.assertIs(slot["objects"][0].data, mesh)
         self.assertEqual(len(cap.tile_geometry), 1)
+
+    def test_repeated_pool_staging_skips_unchanged_binding_writes(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entries = list(cap.entry_views)
+        cap._stage_pool([entries[0]])
+        ob = slot["objects"][0]
+        mesh, users = ob.data, ob.data.users
+        before = (mesh.uvs.copy(), mesh.normals.copy(), mesh.materials.copy(), slot["keys"].copy())
+        events = []
+        with binding_writes(ob, events):
+            cap._stage_pool([entries[0]])
+            cap._stage_pool([entries[7]])
+        self.assertEqual(events, [])
+        self.assertIs(ob.data, mesh)
+        self.assertEqual(mesh.users, users)
+        self.assertEqual((mesh.uvs, mesh.normals, mesh.materials, slot["keys"]), before)
+        self.assertEqual(ob.material_slots[0].link, "DATA")
+
+    def test_repeated_pool_staging_compares_native_id_not_python_wrapper(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entry = next(iter(cap.entry_views))
+        cap._stage_pool([entry])
+        ob, events = slot["objects"][0], []
+        mesh = ob.data
+        with binding_writes(ob, events, fresh_rna_wrapper=True):
+            self.assertIsNot(ob.data, mesh)
+            self.assertIsNot(ob.data, ob.data)
+            cap._stage_pool([entry])
+        self.assertEqual(events, [])
+        self.assertIs(ob.data, mesh)
+
+    def test_pool_staging_repairs_actual_mesh_despite_unchanged_cached_key(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entry = next(iter(cap.entry_views))
+        cap._stage_pool([entry])
+        ob, expected = slot["objects"][0], slot["objects"][0].data
+        keys = slot["keys"].copy()
+        cap._park(ob)
+        events = []
+        with binding_writes(ob, events):
+            cap._stage_pool([entry])
+        self.assertEqual(slot["keys"], keys)
+        self.assertEqual(events, [("data", expected.as_pointer()), ("link", "DATA")])
+        self.assertIs(ob.data, expected)
+        self.assertEqual((expected.users, cap._parking.users), (1, 0))
+
+    def test_pool_staging_repairs_actual_object_link_without_mesh_reassignment(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entry = next(iter(cap.entry_views))
+        cap._stage_pool([entry])
+        ob, expected = slot["objects"][0], slot["objects"][0].data
+        ob.material_slots[0].link = "OBJECT"
+        events = []
+        with binding_writes(ob, events):
+            cap._stage_pool([entry])
+        self.assertEqual(events, [("link", "DATA")])
+        self.assertIs(ob.data, expected)
+        self.assertEqual(ob.material_slots[0].link, "DATA")
+
+    def test_changed_palette_still_parks_rebinds_and_preserves_source(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entries = list(cap.entry_views)
+        cap.tile_material = lambda entry, material: (Material(1 if entry == entries[0] else 2), None)
+        cap._stage_pool([entries[0]])
+        ob, old_mesh = slot["objects"][0], slot["objects"][0].data
+        source, source_users = cap.sources["body"].data, cap.sources["body"].data.users
+        events = []
+        with binding_writes(ob, events):
+            cap._stage_pool([entries[1]])
+        self.assertEqual(events, [("data", cap._parking.as_pointer()),
+                                 ("data", ob.data.as_pointer()), ("link", "DATA")])
+        self.assertNotEqual(ob.data.as_pointer(), old_mesh.as_pointer())
+        self.assertIn((old_mesh.as_pointer(), 0), deletion_calls)
+        self.assertEqual(ob.data.materials[0].as_pointer(), 2)
+        self.assertIs(cap.sources["body"].data, source)
+        self.assertEqual(source.users, source_users)
+        self.assertEqual((ob.data.uvs, ob.data.normals), (source.uvs, source.normals))
 
     def test_mesh_cache_refuses_external_users_and_preserves_source_meshes(self):
         cap = capture(selected=["horse_Bay"], max_contexts=1)

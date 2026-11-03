@@ -483,11 +483,15 @@ class _Pool:
                     ob.hide_render = True
                 ob = slot["objects"][ordinal]
                 created = key not in self.tile_geometry
-                ob.data = self._mesh(key, source, colors)
+                mesh = self._mesh(key, source, colors)
+                current = ob.data
+                if current is None or current.as_pointer() != mesh.as_pointer():
+                    ob.data = mesh
                 if created:
                     self._coordinate_attributes(name, ob.data, case)
                 for material_slot in ob.material_slots:
-                    material_slot.link = "DATA"
+                    if material_slot.link != "DATA":
+                        material_slot.link = "DATA"
                 slot["keys"][ordinal] = key
                 objects[name] = ob
             self.tiles[index] = objects
