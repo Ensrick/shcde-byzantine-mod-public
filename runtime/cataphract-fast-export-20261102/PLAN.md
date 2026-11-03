@@ -124,3 +124,30 @@ Library created by append. Preserve preexisting libraries, users and foreign
 readers. Record the original actor Scene predicate before changing its support.
 Reuse the preserved original233-pose bank for applicable pixel references only
 after verifying its recipe/phase/case/layout provenance.
+
+## Native gates closed and remaining scope, 2026-11-03 late run
+
+Full ActorWarm at one Blender thread now passes strict96/97/96 geometry,
+UV/normal/material and ownership checks. This qualifies that finite CPU path,
+not rendered pixels or the45-minute total. The textured frozen-scene fixture
+and fresh five-render tiny loader also pass source/Library/factory cleanup.
+
+The actual38-mesh extraction completes at1.30GiB physical, but its first file
+retains seven inactive-case slot-history differences. Preserve that artifact;
+the reviewed writer correction must pass a disjoint-case native fixture and a
+new actor extraction before actual compact GPU rendering. The first optional
+disjoint fixture instead catches a stale fixture transition expectation before
+writing, with exact cleanup. Correct that fixture contract, not the source-field
+guards. Do not consume the old actor file as qualified input.
+
+The original five-render shield experiment now completes at2.01GiB physical
+and3.89GiB Job commit. Alpha/team are exact for the tested material pair, while
+lighting transfer and depth have measured differences. Require production
+packet/composition checks; target diffuse color is still a rendered oracle.
+No shader quality reduction, complete-bank restart or transfer promotion follows.
+
+Installed DDS G0 now reaches menu in29.83–30.09s and exits cleanly after the
+graphics callback test. Its overall result remains FAIL on Animals compatibility
+and Border Rider exception evidence, and it does not exercise Cat DDS uploads.
+Ordinary S1 is running with the qualified retained harness and unchanged guards
+to test placement/art demand. Keep native QA and PNG/DDS causal savings pending.

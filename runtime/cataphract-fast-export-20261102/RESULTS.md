@@ -977,3 +977,48 @@ Source audit identifies one actual VERTEX_COLOR node and two ColorRamps among
 packed-image, ramp and color-binding witnesses are now reviewed10641 source.
 The tiny textured copy/write/load fixture and actor/GPU/complete-time gates
 remain pending. No complete45-minute path or installed native QA is promoted.
+
+## Late native verification: real pose, compact loader and original shield
+
+The textured native214827 fixture passes all typed source/copy/load fields,
+including packed PNG hash, ColorRamp/ImageUser/vertex-color bindings and exact
+image borrowers2->4->4->2. Full ActorWarm215631 at-t1 passes three58-descriptor
+96/97/96 comparisons and the return pose with exact geometry/UV/normal/material
+fields and final ownership. Supervision262.97s, peak2.158GiB physical/2.188GiB
+Job. Warm snapshots2.015/2.250s still exceed the entire1.795s/phase45-minute
+allowance before rendering/conversion. These are geometry gates, not pixel proof.
+
+Actual CPU extraction220509 finishes in103.23s, physical1.300GiB/Job1.334GiB,
+with38 meshes,39 materials and29 packed images in a62.3MB native scene. Source
+and factory cleanup pass, but independent inspection finds exactly seven inactive
+B slot-link history leaves inconsistent with the saved-case witness. Original
+file/receipts remain unchanged and unqualified. Reviewed e3a2 primes finite cases
+and rejects saved-state mismatch before native write. Its first disjoint native
+fixture223058 fails earlier at a fixture binding-transition assumption; cleanup
+passes. Actor rewrite/render stays pending this causal fixture correction.
+
+Optional13-output fixture222147 passes native pointer/link and strict roundtrip
+checks. Fresh tiny renderer222224 completes five A/A/B/B/A jobs at unchanged
+fixture settings, with exact A repeats/B repeats for all11 stored fields,13 EXRs
+per render, verified NPZ archival before EXR deletion and exact Library/factory
+cleanup. Worker10.968s, supervision22.714s, physical197.82MiB/Job394.83MiB.
+Independent evidence: frozen_render_source/TINY_222224_NUMERIC_GATE.json.
+This is a synthetic CPU API test, not actual actor GPU throughput.
+
+Original shield222406 completes five64-sample PBR jobs with source/owner/image
+bookends passing. Worker149.33s, supervision155.15s; physical2.008GiB,
+Job3.889GiB. Rendered alpha and team fields are exact across the tested pair;
+depth changes1942 float values, maximum1.335e-5m. Reused diffuse transport/base
+glossy differs from actual target by maximum0.00211838 linear; using actual
+target indirect transport reduces maximum to8.974e-5. Target diffuse color is
+still obtained by a target render. Production encoded/composed quality and
+cheap target-color extraction remain open; no transfer/full45-minute claim.
+
+Installed DDS G0_3 reaches menu29.825–30.089s, clean exit0 and driver END,
+68 Unity Updates/60 same-thread graphics callbacks over17.813s. Peak game
+physical3.783GiB/Job commit7.960GiB. Full restoration and ABI34/0errors/14existing
+warnings pass. Overall remains FAIL: Animals unreviewed-SE refusal and five
+Border Rider exception blocks; Cat art context waits without uploads. This
+after-only run cannot establish PNG/DDS savings. Ordinary S1_2 is a separate
+pending placement/art-demand test with retained159501 harness and9.5GiB physical
+admission. Evidence: native_dds_s1_2/run-20261103-163239. No handoff is marked ready.
