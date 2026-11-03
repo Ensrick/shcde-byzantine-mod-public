@@ -96,6 +96,71 @@ def source_shader_sentinels(tree, image, coordinate_mix):
     tree.links.new(combine.outputs[0], tree.nodes.get("Principled BSDF").inputs["Base Color"])
 
 
+def image_borrow_state(source, builder=None):
+    """Qualify the fixture's exact source/copy texture references in native Main."""
+    image = source.texture_image
+    original = {int(mat.as_pointer()): mat for mat in source.material_pair}
+    copied = {} if builder is None else builder.materials
+    need(len(original) == 2, "Exact two source texture materials required")
+    if builder is not None:
+        need(set(copied) == set(original), "Copied texture material map differs")
+        need(len({mat.as_pointer() for mat in copied.values()}) == 2, "Copied texture materials alias")
+        need(all(builder.owner.owned["materials"].get(mat.as_pointer()) is mat
+            and mat.as_pointer() not in original for mat in copied.values()), "Unknown copied texture material owner")
+    def references(materials):
+        rows = []
+        for mat in materials:
+            tree = mat.node_tree
+            nodes = [node for node in tree.nodes if getattr(node, "image", None) is image]
+            need(len(nodes) == 1 and nodes[0].type == "TEX_IMAGE"
+                and nodes[0].id_data.as_pointer() == tree.as_pointer(), "Exact fixture texture node reference required")
+            rows.append(dict(material=mat.as_pointer(), tree=tree.as_pointer(), node=nodes[0].as_pointer()))
+        return sorted(rows, key=lambda row: row["material"])
+    source_refs, copy_refs = references(original.values()), references(copied.values())
+    need(all(len({row[key] for row in (*source_refs, *copy_refs)}) == len(source_refs) + len(copy_refs)
+        for key in ("material", "tree", "node")), "Source/copied texture graph identities alias")
+    incoming = source.bpy.data.user_map(subset={image}).get(image, set())
+    need(len(incoming) <= 16, "Synthetic texture incoming-owner bound exceeded")
+    owners = sorted((dict(pointer=item.as_pointer(), session_uid=int(item.session_uid),
+        name=item.name, type=type(item).__name__) for item in incoming), key=lambda row: row["pointer"])
+    result = dict(image=dict(pointer=image.as_pointer(), session_uid=int(image.session_uid), users=int(image.users),
+        fake=bool(image.use_fake_user), extra=bool(image.use_extra_user), library=0 if image.library is None else image.library.as_pointer()),
+        source_refs=source_refs, copy_refs=copy_refs, incoming=owners)
+    expected_owners = {row["material"] for row in (*source_refs, *copy_refs)}
+    if not (len(original) == len(source_refs) == 2 and len(copy_refs) == (0 if builder is None else 2)
+            and {row["pointer"] for row in owners} == expected_owners
+            and image.users == len(source_refs) + len(copy_refs)
+            and not image.use_fake_user and not image.use_extra_user and image.library is None):
+        error = RuntimeError("Synthetic image references do not match exact declared borrowers")
+        error.diagnostic = primitive(dict(stage="synthetic_image_borrow", observed=result,
+            expected_owner_pointers=sorted(expected_owners)))
+        raise error
+    return primitive(result)
+
+
+def require_active_source(before, current, before_borrow, current_borrow):
+    """Retain raw witnesses, accepting only the precisely accounted live lease."""
+    need(not before_borrow["copy_refs"] and current_borrow["source_refs"] == before_borrow["source_refs"],
+        "Original source texture references changed")
+    initial_image, active_image = before_borrow["image"], current_borrow["image"]
+    need({k:v for k,v in initial_image.items() if k != "users"}
+        == {k:v for k,v in active_image.items() if k != "users"}, "Source texture identity/flags changed")
+    base_owners = {row["pointer"]: row for row in before_borrow["incoming"]}
+    active_owners = {row["pointer"]: row for row in current_borrow["incoming"]}
+    need(all(active_owners.get(p) == row for p,row in base_owners.items()), "Original texture incoming owner changed")
+    count = len(current_borrow["copy_refs"])
+    need(active_image["users"] == initial_image["users"] + count, "Unexplained active texture user delta")
+    expected = primitive(before)
+    rows = expected["fields"]["images"]
+    matches = [row for row in rows if row["pointer"] == initial_image["pointer"]]
+    need(len(matches) == 1 and matches[0]["users"] == initial_image["users"], "Original texture witness identity differs")
+    matches[0]["users"] += count
+    need(current == expected, "Frozen build changed source fields beyond declared image borrowers")
+    return dict(complete=True, raw_user_delta_retained=True, source_users=initial_image["users"],
+        active_users=active_image["users"], exact_owned_texture_references=count,
+        all_other_source_fields_exact=True)
+
+
 def need(value, message):
     if not value:
         raise RuntimeError(message)
@@ -376,6 +441,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         source.build(); result["phase_order"].append("source_built")
         result["synthetic_texture_file_before"] = texture_file_state(texture_path)
         result["source_sequencer_before"] = primitive(api.sequencer_contract(source.scene))
+        result["source_image_borrow_before"] = image_borrow_state(source)
         source_sequencer = result["source_sequencer_before"]
         need(source_sequencer["present"] and source_sequencer["strip_count"] == 0
              and not source_sequencer["use_sequencer"] and source_sequencer["admissible"],
@@ -425,9 +491,11 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
              and not result["copied_sequencer_after_build"]["present"],
              "Frozen editor copy/clear failed original-source identity or empty-copy contract")
         result["source_inputs_after_build"] = primitive(input_snapshot(source))
+        result["source_image_borrow_after_build"] = image_borrow_state(source, builder)
         observation["groups"]["after_build"] = custom_group_state(source)
         observation["build_difference"] = source_difference(original, result["source_inputs_after_build"])
-        need(result["source_inputs_after_build"] == original, "Frozen build changed source IDs/fields/users")
+        result["source_active_build"] = require_active_source(original, result["source_inputs_after_build"],
+            result["source_image_borrow_before"], result["source_image_borrow_after_build"])
         builder.activate("A"); state_a = read_bindings(builder.scene)
         builder.activate("B"); state_b = read_bindings(builder.scene)
         builder.activate("A")
@@ -445,13 +513,18 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
              and set(expected.get("cases", {})) == set(expected.get("case_fields", {})) == {"A", "B"},
              "Frozen API native library receipt does not bind exact file/cases")
         result["source_inputs_after_write"] = primitive(input_snapshot(source))
-        need(result["source_inputs_after_write"] == original, "Frozen activate/write changed source IDs/fields/users")
+        result["source_image_borrow_after_write"] = image_borrow_state(source, builder)
+        result["source_active_write"] = require_active_source(original, result["source_inputs_after_write"],
+            result["source_image_borrow_before"], result["source_image_borrow_after_write"])
         builder.activate("B")
         need(api.scene_fields(bpy, np, builder.scene) == expected["case_fields"]["B"], "Builder B fields changed after write")
         result["builder_B_fields_exact"] = True
         builder.activate("A")
         closed(builder, "builder_cleanup"); builder = None
         result["source_inputs_after_builder_cleanup"] = primitive(input_snapshot(source))
+        result["source_image_borrow_after_cleanup"] = image_borrow_state(source)
+        need(result["source_image_borrow_after_cleanup"] == result["source_image_borrow_before"],
+            "Builder cleanup changed original image users or incoming references")
         need(result["source_inputs_after_builder_cleanup"] == original, "Builder cleanup changed source IDs/fields/users")
         need(factory_snapshot(bpy) == source_main, "Builder cleanup changed source Main/users/incoming/context")
         result["source_main_before_own_cleanup_exact"] = True

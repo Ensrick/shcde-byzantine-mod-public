@@ -29,6 +29,47 @@ def fixture_scene(name, **fields):
         render=NS(use_sequencer=False), **fields)
 
 
+class BorrowID:
+    """Named native ID/tree/node identity boundary; no Blender users inferred."""
+    def __init__(self, name, pointer, **fields):
+        self.name, self.pointer, self.session_uid = name, pointer, pointer + 1000
+        self.__dict__.update(fields)
+    def as_pointer(self): return self.pointer
+
+
+class ImageBorrowBoundary:
+    """Two declared source and two copied material/node image borrowers."""
+    def __init__(self):
+        self.calls = []
+        self.image = BorrowID("synthetic image", 101, users=2, use_fake_user=False,
+            use_extra_user=False, library=None)
+        def material(name, pointer):
+            tree = BorrowID(name + " tree", pointer + 10)
+            node = BorrowID(name + " texture", pointer + 20, type="TEX_IMAGE",
+                image=self.image, id_data=tree)
+            tree.nodes = [node]
+            return BorrowID(name, pointer, node_tree=tree)
+        self.source_materials = (material("material_A", 201), material("material_B", 301))
+        self.copied_materials = (material("copied_A", 401), material("copied_B", 501))
+        self.incoming = set(self.source_materials)
+        def user_map(*, subset):
+            self.calls.append(subset)
+            if subset != {self.image}: raise AssertionError("Image-only native owner query required")
+            return {self.image: set(self.incoming)}
+        self.source = NS(texture_image=self.image, material_pair=self.source_materials,
+            bpy=NS(data=NS(user_map=user_map)))
+        self.builder = NS(materials=dict(zip((mat.as_pointer() for mat in self.source_materials),
+            self.copied_materials)), owner=NS(owned=dict(materials={mat.as_pointer(): mat
+                for mat in self.copied_materials})))
+    def activate(self):
+        self.image.users = 4; self.incoming.update(self.copied_materials)
+    def close(self):
+        self.image.users = 2; self.incoming = set(self.source_materials)
+    def witness(self):
+        return dict(fields=dict(images=[dict(pointer=self.image.as_pointer(), users=self.image.users,
+            payload="unchanged encoded PNG")]), texture=dict(sha256=probe.SYNTHETIC_PNG_SHA))
+
+
 class Harness:
     def __init__(self, fault=None):
         self.fault = fault; self.live = set(); self.events = []; self.source = None
@@ -40,7 +81,7 @@ class Harness:
         if self.fault == "factory_change": result["factory_marker"] = self.factory_marker
         return result
     def inputs(self, source):
-        result = dict(marker=source.marker, sequencer=sequencer_contract(source.scene))
+        result = dict(marker=source.marker, sequencer=sequencer_contract(source.scene), **source.borrow.witness())
         if self.fault == "first_read_materialization" and source.marker == "untouched":
             source.marker = "materialized"
         return result
@@ -65,16 +106,23 @@ class Harness:
                 harness.events.append("source.close")
                 if "builder" in harness.live: raise RuntimeError("foreign builder owner")
                 harness.live.discard("source"); self.result = dict(cleanup=dict(complete=True))
-        self.source = Source(); return self.source
+        self.source = Source(); self.source.borrow = ImageBorrowBoundary()
+        self.source.texture_image = self.source.borrow.image
+        self.source.material_pair = self.source.borrow.source_materials
+        self.source.bpy = self.source.borrow.source.bpy
+        return self.source
 
     def api(self):
         harness = self
         class Builder:
             def __init__(self, bpy, np, spec):
                 self.spec = spec; self.scene = fixture_scene("builder", case="A")
+                self.materials = harness.source.borrow.builder.materials
+                self.owner = harness.source.borrow.builder.owner
                 harness.live.add("builder")
             def build(self):
                 harness.events.append("builder.build")
+                harness.source.borrow.activate()
                 source_before = sequencer_contract(self.spec.scene)
                 copied_before = sequencer_contract(fixture_scene("independent copied editor"))
                 copied_before.update(present=True, pointer=Editor().as_pointer(), collection="strips", strip_count=0)
@@ -106,6 +154,9 @@ class Harness:
             def close(self):
                 harness.events.append("builder.close")
                 if harness.fault == "builder_cleanup": raise RuntimeError("builder cleanup failed")
+                harness.source.borrow.close()
+                if harness.fault == "image_cleanup_users": harness.source.texture_image.users = 3
+                if harness.fault == "postcleanup_source": harness.source.marker = "changed during builder cleanup"
                 harness.live.discard("builder"); return dict(complete=True, remaining_owned_ids=0)
         class Loader:
             def __init__(self, bpy, np, path, expected):
@@ -164,6 +215,118 @@ class Harness:
 
 
 class Tests(unittest.TestCase):
+    def test_exact_live_image_borrow_retains_raw_users_old_full_guard_red_current_green(self):
+        boundary = ImageBorrowBoundary()
+        before = boundary.witness(); before_borrow = probe.image_borrow_state(boundary.source)
+        boundary.activate()
+        current = boundary.witness(); current_borrow = probe.image_borrow_state(boundary.source, boundary.builder)
+        originals = json.dumps([before, current, before_borrow, current_borrow], sort_keys=True)
+        historical = subprocess.check_output(["git", "show",
+            "58bec7c018590e03ef2bb6f53db0f2b64b9f8eca:runtime/cataphract-fast-export-20261102/frozen_pose_probe.py"],
+            cwd=probe.ROOT, text=True)
+        tree = ast.parse(historical)
+        guard = next(node for node in ast.walk(tree) if isinstance(node, ast.Expr)
+            and isinstance(node.value, ast.Call) and any(isinstance(arg, ast.Constant)
+                and arg.value == "Frozen build changed source IDs/fields/users" for arg in node.value.args))
+        with self.assertRaisesRegex(RuntimeError, "Frozen build changed source IDs/fields/users"):
+            exec(compile(ast.Module(body=[guard], type_ignores=[]), "failed58bec_guard", "exec"),
+                dict(need=probe.need, result=dict(source_inputs_after_build=current), original=before))
+        receipt = probe.require_active_source(before, current, before_borrow, current_borrow)
+        self.assertEqual(receipt, dict(complete=True, raw_user_delta_retained=True, source_users=2,
+            active_users=4, exact_owned_texture_references=2, all_other_source_fields_exact=True))
+        self.assertEqual(before["fields"]["images"][0]["users"], 2)
+        self.assertEqual(current["fields"]["images"][0]["users"], 4)
+        self.assertEqual(len(current_borrow["source_refs"]), 2)
+        self.assertEqual(len(current_borrow["copy_refs"]), 2)
+        self.assertEqual({row["pointer"] for row in current_borrow["incoming"]}, {201, 301, 401, 501})
+        self.assertEqual(current_borrow["source_refs"], before_borrow["source_refs"])
+        self.assertEqual(boundary.calls, [{boundary.image}, {boundary.image}])
+        self.assertEqual(json.dumps([before, current, before_borrow, current_borrow], sort_keys=True), originals)
+        boundary.image.users = 99; boundary.copied_materials[0].name = "later mutation"
+        self.assertEqual(current_borrow["image"]["users"], 4)
+        self.assertNotIn("later mutation", json.dumps(current_borrow))
+
+    def test_image_borrow_rejects_wrong_references_counts_flags_and_foreign_readers(self):
+        faults = ("wrong_image", "wrong_type", "wrong_tree_owner", "duplicate_copied_material",
+            "aliased_tree", "aliased_node", "unowned_copy", "wrong_key", "foreign_reader_same_users",
+            "foreign_reader_same_delta", "wrong_users", "fake", "extra", "library", "incoming_bound")
+        for fault in faults:
+            with self.subTest(fault=fault):
+                boundary = ImageBorrowBoundary(); boundary.activate()
+                source, builder = boundary.source, boundary.builder
+                first_copy = boundary.copied_materials[0]
+                node = first_copy.node_tree.nodes[0]
+                foreign = BorrowID("foreign material reader", 901)
+                if fault == "wrong_image": node.image = object()
+                if fault == "wrong_type": node.type = "GROUP"
+                if fault == "wrong_tree_owner": node.id_data = source.material_pair[0].node_tree
+                if fault == "duplicate_copied_material":
+                    builder.materials[source.material_pair[1].as_pointer()] = first_copy
+                    boundary.incoming.discard(boundary.copied_materials[1])
+                if fault == "aliased_tree": first_copy.node_tree.pointer = source.material_pair[0].node_tree.as_pointer()
+                if fault == "aliased_node": node.pointer = source.material_pair[0].node_tree.nodes[0].as_pointer()
+                if fault == "unowned_copy": builder.owner.owned["materials"].pop(first_copy.as_pointer())
+                if fault == "wrong_key": builder.materials[999] = builder.materials.pop(201)
+                if fault in ("foreign_reader_same_users", "foreign_reader_same_delta"):
+                    boundary.incoming.discard(boundary.copied_materials[1]); boundary.incoming.add(foreign)
+                    if fault == "foreign_reader_same_delta":
+                        builder.materials[301] = foreign
+                        foreign.node_tree = boundary.copied_materials[1].node_tree
+                if fault == "wrong_users": boundary.image.users = 3
+                if fault == "fake": boundary.image.use_fake_user = True
+                if fault == "extra": boundary.image.use_extra_user = True
+                if fault == "library": boundary.image.library = BorrowID("foreign library", 902)
+                if fault == "incoming_bound":
+                    boundary.incoming.update(BorrowID("outsider" + str(i), 2000 + i) for i in range(17))
+                with self.assertRaises(RuntimeError): probe.image_borrow_state(source, builder)
+                self.assertEqual(boundary.image.users, 3 if fault == "wrong_users" else 4)
+
+    def test_active_source_comparison_refuses_other_payload_and_identity_changes_without_mutation(self):
+        for fault in ("payload", "other_image", "unknown_field", "source_node", "image_uid", "owner_uid", "users"):
+            with self.subTest(fault=fault):
+                boundary = ImageBorrowBoundary()
+                before = boundary.witness(); before_borrow = probe.image_borrow_state(boundary.source)
+                boundary.activate()
+                current = boundary.witness(); active = probe.image_borrow_state(boundary.source, boundary.builder)
+                if fault == "payload": current["texture"]["sha256"] = "0" * 64
+                if fault == "other_image": current["fields"]["images"].append(dict(pointer=999, users=2))
+                if fault == "unknown_field": current["unexpected"] = None
+                if fault == "source_node": active["source_refs"][0]["node"] += 1
+                if fault == "image_uid": active["image"]["session_uid"] += 1
+                if fault == "owner_uid": active["incoming"][0]["session_uid"] += 1
+                if fault == "users": active["image"]["users"] += 1
+                exact = json.dumps([before, current, before_borrow, active], sort_keys=True)
+                with self.assertRaises(RuntimeError): probe.require_active_source(before, current, before_borrow, active)
+                self.assertEqual(json.dumps([before, current, before_borrow, active], sort_keys=True), exact)
+
+    def test_active_source_raw_bookends_return_to_strict_original_after_builder_close(self):
+        for fault in (None, "image_cleanup_users", "postcleanup_source"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                harness = Harness(fault); result = harness.run(folder)
+            self.assertEqual(result["source_inputs_before"]["fields"]["images"][0]["users"], 2)
+            for suffix in ("build", "write"):
+                self.assertEqual(result["source_inputs_after_" + suffix]["fields"]["images"][0]["users"], 4)
+                self.assertTrue(result["source_active_" + suffix]["complete"])
+                self.assertEqual(result["source_image_borrow_after_" + suffix]["image"]["users"], 4)
+            self.assertEqual(result["source_observation"]["build_difference"]["difference_count"], 1)
+            self.assertTrue(result["final_factory_exact"])
+            self.assertEqual(harness.live, set())
+            if fault is None:
+                self.assertTrue(result["complete"], result)
+                self.assertEqual(result["source_inputs_after_builder_cleanup"], result["source_inputs_before"])
+                self.assertEqual(result["source_image_borrow_after_cleanup"], result["source_image_borrow_before"])
+            elif fault == "image_cleanup_users":
+                self.assertFalse(result["complete"])
+                self.assertTrue(any("exact declared borrowers" in error for error in result["errors"]))
+                self.assertEqual(result["source_inputs_after_builder_cleanup"]["fields"]["images"][0]["users"], 3)
+                self.assertNotIn("loader.construct", harness.events)
+            else:
+                self.assertFalse(result["complete"])
+                self.assertEqual(result["source_image_borrow_after_cleanup"], result["source_image_borrow_before"])
+                self.assertIn("Builder cleanup changed source IDs/fields/users", result["errors"][0])
+                self.assertEqual(result["source_inputs_after_builder_cleanup"]["marker"], "changed during builder cleanup")
+                self.assertNotIn("loader.construct", harness.events)
+
     def test_fixed_texture_uses_owned_file_load_pack_without_decoded_image_access(self):
         class Image:
             source = "FILE"; type = "IMAGE"; library = None; use_fake_user = False
@@ -401,16 +564,18 @@ class Tests(unittest.TestCase):
             result = harness.run(out)
         self.assertFalse(result["complete"])
         self.assertTrue(any("Frozen build changed source" in error for error in result["errors"]))
-        self.assertEqual(result["source_inputs_before"], dict(marker="untouched", sequencer=result["source_sequencer_before"]))
-        self.assertEqual(result["source_inputs_after_build"], dict(marker="materialized", sequencer=result["source_sequencer_before"]))
+        before = ImageBorrowBoundary().witness()
+        active = ImageBorrowBoundary(); active.activate()
+        self.assertEqual(result["source_inputs_before"], dict(marker="untouched", sequencer=result["source_sequencer_before"], **before))
+        self.assertEqual(result["source_inputs_after_build"], dict(marker="materialized", sequencer=result["source_sequencer_before"], **active.witness()))
         observed = result["source_observation"]
         self.assertEqual(observed["groups"], dict(before_first=dict(marker="untouched"),
             after_first=dict(marker="materialized"), after_repeat=dict(marker="materialized"),
             after_build=dict(marker="materialized")))
         self.assertEqual(observed["repeat_difference"]["difference_count"], 1)
-        self.assertEqual(observed["build_difference"]["difference_count"], 1)
+        self.assertEqual(observed["build_difference"]["difference_count"], 2)
         self.assertEqual(observed["repeat_witness_sha256"], hashlib.sha256(
-            json.dumps(dict(marker="materialized", sequencer=result["source_sequencer_before"]),
+            json.dumps(dict(marker="materialized", sequencer=result["source_sequencer_before"], **before),
                 sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest())
         self.assertNotIn("source_inputs_repeat", result)
         self.assertNotIn("builder.write", harness.events)
