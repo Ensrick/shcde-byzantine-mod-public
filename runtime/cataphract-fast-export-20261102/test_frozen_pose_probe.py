@@ -40,12 +40,39 @@ class BorrowID:
     def as_pointer(self): return self.pointer
 
 
+class BorrowImage(BorrowID):
+    """Named public fake-user/path RNA setter and encoded packed-file boundary."""
+    def __init__(self):
+        super().__init__("synthetic image", 101, users=2, use_extra_user=False, library=None,
+            bl_rna=NS(identifier="Image"), source="FILE", type="IMAGE", alpha_mode="STRAIGHT",
+            colorspace_settings=NS(name="sRGB"), is_dirty=False, is_multiview=False,
+            is_stereo_3d=False, use_multiview=False, use_half_precision=False, use_view_as_render=False)
+        self._fake = False; self._filepath = "C:/synthetic/SYNTHETIC_TEXTURE.png"
+        self.flag_writes = []; self.path_writes = []; self.failed_release = False
+        self.packed_file = BorrowID("encoded packed file", 151, size=len(probe.SYNTHETIC_PNG), data=probe.SYNTHETIC_PNG)
+        self.packed_files = [NS(packed_file=self.packed_file, filepath=self.filepath, view=0, tile_number=1001)]
+    @property
+    def use_fake_user(self): return self._fake
+    @use_fake_user.setter
+    def use_fake_user(self, value):
+        self.flag_writes.append(value)
+        if not (self.failed_release and not value): self.users += int(value) - int(self._fake)
+        self._fake = value
+    @property
+    def filepath(self): return self._filepath
+    @filepath.setter
+    def filepath(self, value): raise AssertionError("Reload-triggering filepath setter used")
+    @property
+    def filepath_raw(self): return self._filepath
+    @filepath_raw.setter
+    def filepath_raw(self, value): self.path_writes.append(value); self._filepath = value
+
+
 class ImageBorrowBoundary:
     """Two declared source and two copied material/node image borrowers."""
     def __init__(self):
         self.calls = []
-        self.image = BorrowID("synthetic image", 101, users=2, use_fake_user=False,
-            use_extra_user=False, library=None)
+        self.image = BorrowImage()
         def material(name, pointer):
             tree = BorrowID(name + " tree", pointer + 10)
             node = BorrowID(name + " texture", pointer + 20, type="TEX_IMAGE",
@@ -60,17 +87,21 @@ class ImageBorrowBoundary:
             if subset != {self.image}: raise AssertionError("Image-only native owner query required")
             return {self.image: set(self.incoming)}
         self.source = NS(texture_image=self.image, material_pair=self.source_materials,
-            bpy=NS(data=NS(user_map=user_map)))
+            bpy=NS(data=NS(user_map=user_map, images=[self.image]), types=NS(Image=BorrowImage)),
+            image_metadata_enabled=False, owned=dict(images=[self.image]), before=dict(images={}))
+        from frozen_shader_fields import image_state
+        self.source.synthetic_texture = dict(image=image_state(self.image, bpy=self.source.bpy))
         self.builder = NS(materials=dict(zip((mat.as_pointer() for mat in self.source_materials),
             self.copied_materials)), owner=NS(owned=dict(materials={mat.as_pointer(): mat
                 for mat in self.copied_materials})))
     def activate(self):
-        self.image.users = 4; self.incoming.update(self.copied_materials)
+        self.image.users = 4 + int(self.image.use_fake_user); self.incoming.update(self.copied_materials)
     def close(self):
-        self.image.users = 2; self.incoming = set(self.source_materials)
+        self.image.users = 2 + int(self.image.use_fake_user); self.incoming = set(self.source_materials)
     def witness(self):
+        from frozen_shader_fields import image_state
         return dict(fields=dict(images=[dict(pointer=self.image.as_pointer(), users=self.image.users,
-            payload="unchanged encoded PNG")]), texture=dict(sha256=probe.SYNTHETIC_PNG_SHA))
+            payload="unchanged encoded PNG")]), texture=image_state(self.image, bpy=self.source.bpy))
 
 
 class ResponseCompositorBoundary:
@@ -191,7 +222,7 @@ class Harness:
         scene.case = key; scene.visited.add(key)
     def bindings(self, scene): return probe.primitive(scene.binding_rows)
 
-    def make_source(self, *args):
+    def make_source(self, *args, image_metadata=False):
         harness = self
         out = Path(args[3])
         class Source:
@@ -206,7 +237,9 @@ class Harness:
                 self.scene.sequence_editor = Editor()
                 path = out / "SYNTHETIC_TEXTURE.png"; path.write_bytes(probe.SYNTHETIC_PNG)
                 if harness.fault != "early_png_unknown":
-                    self.synthetic_texture = dict(file=probe.texture_file_state(path))
+                    self.synthetic_texture = dict(file=probe.texture_file_state(path),
+                        image=probe.primitive(self.borrow.source.synthetic_texture["image"]))
+                    if image_metadata: probe.configure_source_image_metadata(self)
                 if harness.fault in ("early_png_known", "early_png_unknown", "early_png_tamper", "early_png_delete"):
                     if harness.fault == "early_png_tamper": path.write_bytes(probe.SYNTHETIC_PNG[:-1] + b"!")
                     if harness.fault == "early_png_delete": path.unlink()
@@ -229,11 +262,15 @@ class Harness:
             def close(self):
                 harness.events.append("source.close")
                 if "builder" in harness.live: raise RuntimeError("foreign builder owner")
+                release = probe.release_source_image_metadata(self) if self.image_metadata_enabled else None
                 harness.live.discard("source"); self.result = dict(cleanup=dict(complete=True))
+                if release is not None: self.result["cleanup"]["synthetic_image_fake_user_release"] = release
         self.source = Source(); self.source.borrow = ImageBorrowBoundary()
         self.source.texture_image = self.source.borrow.image
         self.source.material_pair = self.source.borrow.source_materials
         self.source.bpy = self.source.borrow.source.bpy
+        self.source.image_metadata_enabled = False
+        self.source.owned = self.source.borrow.source.owned; self.source.before = self.source.borrow.source.before
         return self.source
 
     def api(self):
@@ -340,7 +377,7 @@ class Harness:
             scene_fields=lambda bpy, np, scene:dict(case="wrong_B" if harness.fault == "builder_B"
                 and scene.case == "B" else scene.case))
 
-    def run(self, out, *, disjoint_cases=False):
+    def run(self, out, *, disjoint_cases=False, image_metadata=False):
         self.out=Path(out)
         def groups(source):
             self.events.append("groups:" + source.marker)
@@ -349,10 +386,89 @@ class Harness:
             return probe.run_fixture(self.bpy, np, None, out, lambda *args, **kwargs: None,
                 api=self.api(), make_source=self.make_source, factory_snapshot=self.snapshot,
                 input_snapshot=self.inputs, read_bindings=self.bindings, check_layer=self.layer,
-                disjoint_cases=disjoint_cases)
+                disjoint_cases=disjoint_cases, **({"image_metadata":True} if image_metadata else {}))
 
 
 class Tests(unittest.TestCase):
+    def test_optional_image_metadata_uses_raw_filepath_and_exact_fake_user_borrow_bookends(self):
+        boundary = ImageBorrowBoundary(); source = boundary.source
+        file_receipt = dict(file="SYNTHETIC_TEXTURE.png", bytes=len(probe.SYNTHETIC_PNG), sha256=probe.SYNTHETIC_PNG_SHA)
+        source.synthetic_texture["file"] = file_receipt.copy()
+        before = probe.primitive(source.synthetic_texture["image"])
+        construction = probe.configure_source_image_metadata(source)
+        expected = dict(before, filepath="//SYNTHETIC_TEXTURE.png", fake=True)
+        self.assertEqual(construction, dict(complete=True, image=expected))
+        self.assertEqual(source.synthetic_texture, dict(file=file_receipt, image=expected))
+        self.assertEqual(boundary.image.path_writes, ["//SYNTHETIC_TEXTURE.png"])
+        self.assertEqual(boundary.image.flag_writes, [True]); self.assertTrue(source.image_metadata_enabled)
+        first = probe.image_borrow_state(source); boundary.activate()
+        active = probe.image_borrow_state(source, boundary.builder); boundary.close()
+        last = probe.image_borrow_state(source)
+        self.assertEqual((first["image"]["users"], active["image"]["users"], last["image"]["users"]), (3, 5, 3))
+        self.assertEqual(first, last)
+        release = probe.release_source_image_metadata(source)
+        self.assertEqual(release["before"], expected); self.assertEqual(release["after"], dict(expected, fake=False))
+        self.assertEqual(release["after_users"], 2); self.assertEqual(boundary.image.flag_writes, [True, False])
+        self.assertEqual(source.synthetic_texture["image"], expected)  # Original witness is retained.
+        with tempfile.TemporaryDirectory() as folder:
+            harness = Harness(); result = harness.run(folder, disjoint_cases=True, image_metadata=True)
+        self.assertTrue(result["complete"], result); self.assertIs(result["image_metadata"], True)
+        self.assertEqual([result[key]["image"]["users"] for key in ("source_image_borrow_before",
+            "source_image_borrow_after_build", "source_image_borrow_after_cleanup")], [3, 5, 3])
+        self.assertEqual(result["source_inputs_after_builder_cleanup"], result["source_inputs_before"])
+        self.assertEqual(result["source_inputs_before"]["texture"]["filepath"], "//SYNTHETIC_TEXTURE.png")
+        self.assertTrue(result["source_inputs_before"]["texture"]["fake"])
+        self.assertEqual(result["source_cleanup"]["synthetic_image_fake_user_release"]["after_users"], 2)
+        self.assertTrue(result["source_inputs_exact"] and result["final_factory_exact"])
+
+    def test_image_fake_release_refuses_foreign_protected_changed_payload_and_readback_before_other_mutation(self):
+        for fault in ("protected", "unowned", "missing_main", "uid", "foreign_reader", "builder_borrow",
+                "metadata", "payload", "mode", "readback"):
+            with self.subTest(fault=fault):
+                boundary = ImageBorrowBoundary(); source = boundary.source
+                probe.configure_source_image_metadata(source)
+                if fault == "protected": source.before["images"][boundary.image.as_pointer()] = boundary.image
+                if fault == "unowned": source.owned["images"].clear()
+                if fault == "missing_main": source.bpy.data.images.clear()
+                if fault == "uid":
+                    other = BorrowImage(); other.session_uid += 1; source.bpy.data.images[:] = [other]
+                if fault == "foreign_reader": boundary.incoming.add(BorrowID("foreign reader", 901))
+                if fault == "builder_borrow": boundary.activate()
+                if fault == "metadata": boundary.image.colorspace_settings.name = "Linear"
+                if fault == "payload": boundary.image.packed_file.data = probe.SYNTHETIC_PNG[:-1] + b"!"
+                if fault == "mode": source.image_metadata_enabled = False
+                if fault == "readback": boundary.image.failed_release = True
+                with self.assertRaises(RuntimeError): probe.release_source_image_metadata(source)
+                self.assertEqual(boundary.image.flag_writes, [True, False] if fault == "readback" else [True])
+                self.assertEqual(boundary.image.path_writes, ["//SYNTHETIC_TEXTURE.png"])
+                if fault != "readback": self.assertTrue(boundary.image.use_fake_user)
+
+    def test_actual_source_close_releases_only_qualified_fake_before_inherited_guard_then_records_receipt(self):
+        for borrowed in (False, True):
+            with self.subTest(borrowed=borrowed):
+                boundary = ImageBorrowBoundary(); probe.configure_source_image_metadata(boundary.source)
+                events = []
+                class Base:
+                    def __init__(self, *args): self.result = {}
+                    def close(self):
+                        events.append("inherited fakeFalse guard")
+                        self.asserted = not self.texture_image.use_fake_user and self.texture_image.users == 2
+                        if not self.asserted: raise RuntimeError("inherited fakeFalse-only guard failed")
+                        self.result["cleanup"] = dict(complete=True)
+                modules = {"eevee_api_probe": NS(EeveeAPIFixture=Base), "cycles_callback_probe": NS(Fixture=object),
+                    "cycles_readback_probe": NS(ReadbackFixture=NS(pre_close_guard=lambda owner: None))}
+                with patch.dict(sys.modules, modules): source = probe.source_owner(None, None, None, None, image_metadata=True)
+                source.__dict__.update(boundary.source.__dict__)
+                if borrowed:
+                    boundary.activate()
+                    with self.assertRaises(RuntimeError): source.close()
+                    self.assertEqual(events, []); self.assertEqual(boundary.image.flag_writes, [True])
+                else:
+                    source.close()
+                    self.assertEqual(events, ["inherited fakeFalse guard"])
+                    self.assertTrue(source.result["cleanup"]["synthetic_image_fake_user_release"]["complete"])
+                    self.assertEqual(boundary.image.flag_writes, [True, False])
+
     def test_default_cases_preserve_both_mesh_bindings_and_material_swap(self):
         harness = Harness()
         with tempfile.TemporaryDirectory() as folder:
@@ -668,8 +784,10 @@ class Tests(unittest.TestCase):
 
     def test_response_flag_defaults_false_and_only_opt_in_installs_before_first_source_witness(self):
         self.assertIs(inspect.signature(probe.source_owner).parameters["response_passes"].default, False)
+        self.assertIs(inspect.signature(probe.source_owner).parameters["image_metadata"].default, False)
         self.assertIs(inspect.signature(probe.run_fixture).parameters["response_passes"].default, False)
         self.assertIs(inspect.signature(probe.run_fixture).parameters["disjoint_cases"].default, False)
+        self.assertIs(inspect.signature(probe.run_fixture).parameters["image_metadata"].default, False)
         tree = ast.parse(Path(probe.__file__).read_text())
         factory = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "source_owner")
         build = next(node for node in ast.walk(factory) if isinstance(node, ast.FunctionDef) and node.name == "build")
@@ -692,13 +810,15 @@ class Tests(unittest.TestCase):
         main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
         end = next(index for index, node in enumerate(main.body) if isinstance(node, ast.Assign)
             and any(isinstance(target, ast.Name) and target.id == "args" for target in node.targets))
-        for flags in ([], ["--response-passes"], ["--disjoint-cases"], ["--response-passes", "--disjoint-cases"]):
+        for flags in ([], ["--response-passes"], ["--disjoint-cases"], ["--image-metadata"],
+                ["--response-passes", "--disjoint-cases", "--image-metadata"]):
             argv = ["probe", "--", "--source-ref", "a" * 40, "--out", "owned-out", "--start-token", "START", *flags]
             scope = dict(argparse=argparse, Path=Path, sys=sys)
             with patch.object(sys, "argv", argv):
                 exec(compile(ast.Module(body=main.body[:end + 1], type_ignores=[]), probe.__file__, "exec"), scope)
             self.assertIs(scope["args"].response_passes, "--response-passes" in flags)
             self.assertIs(scope["args"].disjoint_cases, "--disjoint-cases" in flags)
+            self.assertIs(scope["args"].image_metadata, "--image-metadata" in flags)
 
     def test_exact_live_image_borrow_retains_raw_users_old_full_guard_red_current_green(self):
         boundary = ImageBorrowBoundary()
@@ -764,7 +884,7 @@ class Tests(unittest.TestCase):
                 if fault == "incoming_bound":
                     boundary.incoming.update(BorrowID("outsider" + str(i), 2000 + i) for i in range(17))
                 with self.assertRaises(RuntimeError): probe.image_borrow_state(source, builder)
-                self.assertEqual(boundary.image.users, 3 if fault == "wrong_users" else 4)
+                self.assertEqual(boundary.image.users, 3 if fault == "wrong_users" else 5 if fault == "fake" else 4)
 
     def test_active_source_comparison_refuses_other_payload_and_identity_changes_without_mutation(self):
         for fault in ("payload", "other_image", "unknown_field", "source_node", "image_uid", "owner_uid", "users"):
@@ -1134,10 +1254,11 @@ class Tests(unittest.TestCase):
             isinstance(call, ast.Call) and ast.unparse(call.func) == "run_fixture"
             for statement in node.body for call in ast.walk(statement)))
         def failed_fixture(*args, **kwargs):
-            self.assertEqual(kwargs, dict(response_passes=False, disjoint_cases=False))
+            self.assertEqual(kwargs, dict(response_passes=False, disjoint_cases=False, image_metadata=False))
             raise TypeError("Object of type FakeMaterial is not JSON serializable")
         scope = dict(run_fixture=failed_fixture, bpy=None, np=None, cycles=None, out=None, stages=None,
-                     bounded_traceback=probe.bounded_traceback, args=NS(response_passes=False, disjoint_cases=False))
+                     bounded_traceback=probe.bounded_traceback,
+                     args=NS(response_passes=False, disjoint_cases=False, image_metadata=False))
         exec(compile(ast.Module(body=[branch], type_ignores=[]), probe.__file__, "exec"), scope)
         result = scope["result"]
         self.assertFalse(result["complete"])
@@ -1323,15 +1444,17 @@ class Tests(unittest.TestCase):
                         self.assertIsNone(node.object)
 
     def test_budget_and_actual_job_mismatch_refuse_before_native_or_output(self):
-        for budget, actual, response, disjoint in ((probe.MAX_JOB_BYTES + 1, None, False, False),
-                (probe.MAX_JOB_BYTES, probe.MAX_JOB_BYTES - 1, False, False),
-                (probe.MAX_JOB_BYTES + 1, None, True, False), (probe.MAX_JOB_BYTES + 1, None, False, True)):
-            with self.subTest(budget=budget, response=response, disjoint=disjoint), tempfile.TemporaryDirectory() as folder:
+        for budget, actual, response, disjoint, metadata in ((probe.MAX_JOB_BYTES + 1, None, False, False, False),
+                (probe.MAX_JOB_BYTES, probe.MAX_JOB_BYTES - 1, False, False, False),
+                (probe.MAX_JOB_BYTES + 1, None, True, False, False),
+                (probe.MAX_JOB_BYTES + 1, None, False, True, False), (probe.MAX_JOB_BYTES + 1, None, False, False, True)):
+            with self.subTest(budget=budget, response=response, disjoint=disjoint, metadata=metadata), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder); token = root / "START"; out = root / "out"
                 token.write_text(json.dumps(dict(jobCommitLimitBytes=budget)))
                 argv = ["probe", "--", "--source-ref", "a" * 40, "--out", str(out), "--start-token", str(token)]
                 if response: argv.append("--response-passes")
                 if disjoint: argv.append("--disjoint-cases")
+                if metadata: argv.append("--image-metadata")
                 events=[];pinned=[]
                 def pin(*args,**kw): events.append("pins");pinned.extend(Path(p).name for p in kw["paths"]);return {}
                 worker = NS(pin_sources=pin, source_paths=lambda: [],

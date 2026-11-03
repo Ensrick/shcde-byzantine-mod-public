@@ -54,6 +54,47 @@ def create_source_texture(owner):
     return dict(file=before, image=packed)
 
 
+def configure_source_image_metadata(source):
+    """Opt-in metadata on the sole new fixture image, preserving packed bytes."""
+    from frozen_shader_fields import image_state
+    image = source.texture_image
+    expected = primitive(source.synthetic_texture["image"])
+    need(not source.image_metadata_enabled and not image.use_fake_user, "Synthetic metadata mode already enabled")
+    source.image_metadata_enabled = True
+    image.filepath_raw = "//SYNTHETIC_TEXTURE.png"
+    image.use_fake_user = True
+    expected.update(filepath="//SYNTHETIC_TEXTURE.png", fake=True)
+    actual = image_state(image, bpy=source.bpy)
+    need(actual == expected, "Synthetic image metadata configuration changed other fields")
+    source.synthetic_texture["image"] = primitive(actual)
+    return primitive(dict(complete=True, image=actual))
+
+
+def release_source_image_metadata(source):
+    """Release only the qualified new image fake user before old cleanup gates."""
+    from frozen_shader_fields import image_state
+    image = source.texture_image; p = image.as_pointer(); uid = int(image.session_uid)
+    owned = [item for item in source.owned["images"] if item.as_pointer() == p]
+    current = [item for item in source.bpy.data.images if item.as_pointer() == p]
+    need(source.image_metadata_enabled and p not in source.before["images"]
+        and len(owned) == len(current) == 1
+        and int(owned[0].session_uid) == int(current[0].session_uid) == uid,
+        "Synthetic metadata image is not the exact new owned Main image")
+    borrow = image_borrow_state(source)
+    before = image_state(image, bpy=source.bpy)
+    need(before == source.synthetic_texture["image"] and before["fake"] is True
+        and before["filepath"] == "//SYNTHETIC_TEXTURE.png"
+        and before["bytes"] == len(SYNTHETIC_PNG) and before["sha256"] == SYNTHETIC_PNG_SHA,
+        "Synthetic image metadata/payload changed before fake-user release")
+    image.use_fake_user = False
+    need(not image.use_fake_user and image.users == 2, "Synthetic fake-user release did not reach exact two users")
+    expected = primitive(before); expected["fake"] = False
+    after = image_state(image, bpy=source.bpy)
+    need(after == expected, "Synthetic fake-user release changed image metadata/payload")
+    return primitive(dict(complete=True, pointer=p, session_uid=uid, source_only_borrow=borrow,
+        before=before, after=after, after_users=int(image.users)))
+
+
 def source_color_sentinels(meshes, np):
     from frozen_shader_fields import color_attribute_bindings
     for mesh in meshes:
@@ -221,10 +262,12 @@ def image_borrow_state(source, builder=None):
         fake=bool(image.use_fake_user), extra=bool(image.use_extra_user), library=0 if image.library is None else image.library.as_pointer()),
         source_refs=source_refs, copy_refs=copy_refs, incoming=owners)
     expected_owners = {row["material"] for row in (*source_refs, *copy_refs)}
+    mode = getattr(source, "image_metadata_enabled", False)
+    need(type(mode) is bool, "Explicit synthetic image metadata mode required")
     if not (len(original) == len(source_refs) == 2 and len(copy_refs) == (0 if builder is None else 2)
             and {row["pointer"] for row in owners} == expected_owners
-            and image.users == len(source_refs) + len(copy_refs)
-            and not image.use_fake_user and not image.use_extra_user and image.library is None):
+            and image.users == len(source_refs) + len(copy_refs) + int(mode)
+            and bool(image.use_fake_user) == mode and not image.use_extra_user and image.library is None):
         error = RuntimeError("Synthetic image references do not match exact declared borrowers")
         error.diagnostic = primitive(dict(stage="synthetic_image_borrow", observed=result,
             expected_owner_pointers=sorted(expected_owners)))
@@ -401,7 +444,7 @@ def create_source_sequencer(scene):
     return state
 
 
-def source_owner(bpy, np, cycles, out, *, response_passes=False):
+def source_owner(bpy, np, cycles, out, *, response_passes=False, image_metadata=False):
     from eevee_api_probe import EeveeAPIFixture
     from cycles_callback_probe import Fixture
     from cycles_readback_probe import ReadbackFixture
@@ -410,6 +453,7 @@ def source_owner(bpy, np, cycles, out, *, response_passes=False):
         def __init__(self):
             super().__init__(bpy, np, cycles, out)
             self.coordinate_nodes = []
+            self.image_metadata_enabled = False
 
         def build(self):
             Fixture.build(self)  # Actual existing tiny source builder, no render/run.
@@ -453,6 +497,7 @@ def source_owner(bpy, np, cycles, out, *, response_passes=False):
                 hidden_material=hidden.name, hidden_pointer=hidden.as_pointer(), link="DATA",
                 data_material=self.material.name, effective_material=self.material.name)
             self.synthetic_texture = create_source_texture(self)
+            if image_metadata: self.image_metadata_construction = configure_source_image_metadata(self)
             source_color_sentinels((first.data, second.data), self.np)
             for index, mat in enumerate(self.material_pair):
                 tree = mat.node_tree
@@ -477,6 +522,7 @@ def source_owner(bpy, np, cycles, out, *, response_passes=False):
             if response_passes: self.response_contract = install_response_passes(self)
 
         def close(self):
+            metadata_release = release_source_image_metadata(self) if self.image_metadata_enabled else None
             if self.coordinate_nodes:
                 # Native owner policy is unchanged. Only fixture-owned shader
                 # references are released, after complete source/Main preflight.
@@ -493,13 +539,15 @@ def source_owner(bpy, np, cycles, out, *, response_passes=False):
                 self.result["owned_coordinate_references_released"] = released
                 self.coordinate_nodes.clear()
             super().close()  # Existing owned self-RLayers and extra-user policy.
+            if metadata_release is not None:
+                self.result["cleanup"]["synthetic_image_fake_user_release"] = metadata_release
 
     return Source()
 
 
 def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
                 factory_snapshot=None, input_snapshot=None, read_bindings=None, check_layer=None,
-                response_passes=False, disjoint_cases=False):
+                response_passes=False, disjoint_cases=False, image_metadata=False):
     if api is None:
         import frozen_pose as api
     make_source = make_source or source_owner
@@ -513,7 +561,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
     texture_path = out / "SYNTHETIC_TEXTURE.png"
     result = dict(schema="cat-frozen-pose-api/1", complete=False, errors=[], cleanup_errors=[],
         source_assets_loaded=False, synthetic_fixture_image=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
-        phase_order=[], disjoint_cases=disjoint_cases,
+        phase_order=[], disjoint_cases=disjoint_cases, image_metadata=image_metadata,
         source_version=dict(background=bpy.app.background, version=list(bpy.app.version),
             build_hash=bpy.app.build_hash.decode("ascii")))
     result["factory_before"] = primitive(before)
@@ -532,7 +580,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         # Keep lifecycle facts independently of the final full receipt. Do not
         # stringify native IDs or repair a contaminated producer receipt.
         keys = ("complete", "errors", "cleanup_errors", "phase_order", "render_attempts",
-            "disjoint_cases", "declared_case_membership",
+            "disjoint_cases", "declared_case_membership", "image_metadata",
             "source_main_before_own_cleanup_exact", "source_inputs_exact", "source_factory_exact",
             "loader_factory_exact", "final_factory_exact", "builder_cleanup", "source_cleanup", "loader_cleanup",
             "library", "failure_diagnostic", "factory_difference", "failure_traceback",
@@ -548,7 +596,10 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
 
     try:
         stage("frozen_api.before_source")
-        source = make_source(bpy, np, cycles, out, **({"response_passes":True} if response_passes else {}))
+        source_options = {}
+        if response_passes: source_options["response_passes"] = True
+        if image_metadata: source_options["image_metadata"] = True
+        source = make_source(bpy, np, cycles, out, **source_options)
         source.build(); result["phase_order"].append("source_built")
         if response_passes:
             result["response_passes"] = primitive(source.response_contract)
@@ -738,6 +789,7 @@ def main():
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--response-passes", action="store_true")
     parser.add_argument("--disjoint-cases", action="store_true")
+    parser.add_argument("--image-metadata", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
     from material_probe import await_start
@@ -767,7 +819,7 @@ def main():
     stages = StageLog(out / "stages.jsonl", sample)
     try:
         result = run_fixture(bpy, np, cycles, out, stages, response_passes=args.response_passes,
-            disjoint_cases=args.disjoint_cases)
+            disjoint_cases=args.disjoint_cases, image_metadata=args.image_metadata)
     except BaseException as error:
         result = dict(complete=False, errors=["fixture entry: " + repr(error)], cleanup_errors=[],
             source_ownership_unverified=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
