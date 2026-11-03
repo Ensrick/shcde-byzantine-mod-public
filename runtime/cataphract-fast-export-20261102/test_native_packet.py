@@ -102,6 +102,36 @@ class PacketTests(unittest.TestCase):
         fields = self.fields()
         self.assertEqual(original.encode(*fields, origin=(5, 7)), candidate.encode(*fields, origin=(5, 7)))
 
+    def test_all_compression_levels_preserve_header_and_complete_pixel_payload(self):
+        rgba, depth, team = self.fields(6, 7)
+        rgba[0, :, 3] = 0
+        rgba[2, 3, 3] = 0
+        team[:] = np.minimum(team, rgba[:, :, 3])
+        depth[1, 1] = np.float32(29.6825008392334)
+        default, _ = candidate.encode(rgba, depth, team, (7, 13))
+        explicit, _ = candidate.encode(rgba, depth, team, (7, 13), compression_level=6)
+        self.assertEqual(default, explicit)
+        for level in (1, 3, 6):
+            with self.subTest(level=level):
+                packet, info = candidate.encode(rgba, depth, team, (7, 13), compression_level=level)
+                self.assertEqual(packet[:16], default[:16])
+                self.assertEqual(zlib.decompress(packet[16:], -15), zlib.decompress(default[16:], -15))
+                self.assertEqual(info["bytes"], len(packet))
+                self.assertEqual(int(decoded(packet)["depth"][0, 1]), 29683)
+
+    def test_invalid_or_unexpected_compression_levels_refuse_before_array_work(self):
+        class RefuseArray:
+            def __array__(self, *args, **kwargs):
+                raise AssertionError("Invalid level reached source-array conversion")
+        source = RefuseArray()
+        for invalid in (True, False, np.int64(1), 1., 3., "6", None, -1, 0, 2, 4, 5, 7, 9):
+            with self.subTest(level=invalid), self.assertRaises(ValueError):
+                candidate.encode(source, source, source, compression_level=invalid)
+        with self.assertRaises(TypeError):
+            candidate.encode(source, source, source, (0, 0), 1)
+        with self.assertRaises(TypeError):
+            candidate.encode(source, source, source, level=1)
+
     def test_source_arrays_are_never_mutated(self):
         fields = self.fields()
         fields[1][0, 0] = np.float32(29.6825008392334)
@@ -141,11 +171,24 @@ class PacketTests(unittest.TestCase):
                     encoder(*fields)
 
 
-def actual_evidence(control_path):
+def actual_evidence(control_path, expected_f64_receipt=None):
     """Optional read-only corpus gate; never bundle/copy the retained raw corpus."""
     control = json.loads(control_path.read_text())
     assert control["schema"] == "cat-fast-samefilm-control/1" and len(control["phases"]) == 2
-    total, changed, rows = 0, 0, []
+    total, changed, rows, expected_packets = 0, 0, [], {}
+    if expected_f64_receipt is not None:
+        expected = json.loads(expected_f64_receipt.read_text())
+        assert expected["schema"] == "cat-depth-f64-rounding-hypothesis/1"
+        assert expected["original_CONTROL_sha256"] == hashlib.sha256(control_path.read_bytes()).hexdigest()
+        for row in expected["packets"]:
+            assert Path(row["file"]).name == row["file"] and row["file"].startswith("f64_")
+            path = expected_f64_receipt.parent/row["file"]
+            assert 16 <= row["bytes"] <= 8*2**20 and path.stat().st_size == row["bytes"]
+            packet = path.read_bytes()
+            assert hashlib.sha256(packet).hexdigest() == row["sha256"]
+            assert row["file"][4:] not in expected_packets
+            expected_packets[row["file"][4:]] = packet
+        assert len(expected_packets) == 8
     for phase in control["phases"]:
         assert phase["state_equal"] and len(phase["packets"]) == 4
         for row in phase["packets"]:
@@ -154,9 +197,9 @@ def actual_evidence(control_path):
             with zipfile.ZipFile(path) as archive:
                 assert sum(e.file_size for e in archive.infolist()) <= 20*2**20
             with np.load(path, allow_pickle=False, max_header_size=1024) as arrays:
-                rgba, depth = arrays["rgba"], arrays["depth"]
+                rgba, depth, team = (arrays[name] for name in ("rgba", "depth", "team"))
                 assert rgba.shape == (*depth.shape, 4) and depth.size <= 768*768
-                assert rgba.dtype == depth.dtype == np.float32
+                assert team.shape == depth.shape and rgba.dtype == depth.dtype == team.dtype == np.float32
                 values = depth[rgba[:, :, 3] > 0]
             expected = np.fromiter((ideal(value) for value in values), np.uint16, count=values.size)
             actual = candidate.quantize_depth_mm(values)
@@ -164,10 +207,26 @@ def actual_evidence(control_path):
             old = np.rint(values*1000).clip(0, 65534).astype(np.uint16)
             count = int(np.count_nonzero(old != expected))
             total += values.size; changed += count
-            rows.append(dict(path=str(path.resolve()), sha256=hashlib.sha256(path.read_bytes()).hexdigest(), covered_values=int(values.size), old_incorrect_codes=count))
+            yy, xx = np.nonzero(rgba[:, :, 3] > 0)
+            origin = (row["info"]["x"]-int(xx.min()), row["info"]["y"]-int(yy.min()))
+            default, _ = candidate.encode(rgba, depth, team, origin)
+            explicit, _ = candidate.encode(rgba, depth, team, origin, compression_level=6)
+            assert default == explicit
+            if expected_packets:
+                assert default == expected_packets[row["file"]]
+            level_bytes = {}
+            for level in (1, 3, 6):
+                packet, _ = candidate.encode(rgba, depth, team, origin, compression_level=level)
+                assert packet[:16] == default[:16]
+                assert zlib.decompress(packet[16:], -15) == zlib.decompress(default[16:], -15)
+                level_bytes[str(level)] = len(packet)
+            rows.append(dict(path=str(path.resolve()), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                covered_values=int(values.size), old_incorrect_codes=count, compression_level_bytes=level_bytes,
+                default6_matches_explicit6=True, default6_matches_saved_f64=bool(expected_packets)))
     return dict(schema="cat-native-packet-actual-fraction-oracle/1", covered_values=int(total), old_incorrect_codes=changed,
         exact_fraction_matches=True, source_sha256=hashlib.sha256((HERE/"native_packet.py").read_bytes()).hexdigest(),
         control_sha256=hashlib.sha256(control_path.read_bytes()).hexdigest(), raw_inputs=rows,
+        compression_payloads_identical_all_levels=True, default6_saved_packet_matches=sum(r["default6_matches_saved_f64"] for r in rows),
         limits="Source rounding only. Whole-model physical reference, all components/facings/actions and integration remain unqualified.")
 
 
@@ -175,12 +234,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--actual-evidence", type=Path)
     parser.add_argument("--evidence-out", type=Path)
+    parser.add_argument("--expected-f64-receipt", type=Path)
     args, remaining = parser.parse_known_args()
     tests = unittest.main(argv=[sys.argv[0]]+remaining, exit=False)
     if not tests.result.wasSuccessful():
         raise SystemExit(1)
     if args.actual_evidence:
-        proof = actual_evidence(args.actual_evidence.resolve())
+        proof = actual_evidence(args.actual_evidence.resolve(), args.expected_f64_receipt.resolve() if args.expected_f64_receipt else None)
         if args.evidence_out:
             with args.evidence_out.open("x", encoding="utf-8") as stream:
                 json.dump(proof, stream, indent=2, allow_nan=False)

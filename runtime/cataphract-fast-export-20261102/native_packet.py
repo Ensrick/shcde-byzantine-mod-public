@@ -5,6 +5,7 @@ header and DEFLATE transport are preserved. Only the intermediate multiplication
 for depth quantization is promoted: float32 *1000 can introduce an artificial
 half tie, whereas float64 exactly holds a finite float32 times integer1000.
 This module does not qualify a whole render, change the loader, or install data.
+Optional compression levels affect only lossless DEFLATE; level6 remains default.
 """
 import struct
 import zlib
@@ -19,7 +20,9 @@ def quantize_depth_mm(depth):
     return np.rint(depth.astype(np.float64)*1000).clip(0, 65534).astype(np.uint16)
 
 
-def encode(rgba, depth, team, origin=(0, 0)):
+def encode(rgba, depth, team, origin=(0, 0), *, compression_level=6):
+    if type(compression_level) is not int or compression_level not in (1, 3, 6):
+        raise ValueError("compression_level must be a Python integer: 1, 3 or 6")
     rgba = np.asarray(rgba, dtype=np.float32)
     depth = np.asarray(depth, dtype=np.float32)
     team = np.asarray(team, dtype=np.float32)
@@ -50,7 +53,7 @@ def encode(rgba, depth, team, origin=(0, 0)):
     pixels["depth"] = 65535
     pixels["depth"][covered] = quantize_depth_mm(cropped_depth[covered])
 
-    compressor = zlib.compressobj(6, zlib.DEFLATED, -15)
+    compressor = zlib.compressobj(compression_level, zlib.DEFLATED, -15)
     raw = pixels.tobytes()
     packet = (struct.pack("<4s6H", b"CLY1", width, height, x, y, 2, 0)
               + compressor.compress(raw)+compressor.flush())
