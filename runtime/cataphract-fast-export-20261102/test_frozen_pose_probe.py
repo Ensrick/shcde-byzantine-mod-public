@@ -76,7 +76,7 @@ class ImageBorrowBoundary:
 class ResponseCompositorBoundary:
     """Public compositor slots/AOV labels only; existing installer is a boundary."""
     def __init__(self, folder):
-        self.events = []; self.links = []; self.outputs = []
+        self.events = []; self.links = []; self.outputs = []; self.wrapper_views = False
         boundary = self
         self.serial = 20000
         def native(name, **fields):
@@ -103,7 +103,11 @@ class ResponseCompositorBoundary:
                 self.append(node); boundary.outputs.append(node)
                 return node
         def link(left, right):
-            value = NS(from_node=left.node, from_socket=left, to_node=right.node, to_socket=right)
+            origin, socket = left.node, left
+            if self.wrapper_views:
+                origin = BorrowID(origin.name, origin.as_pointer(), type=origin.type, bl_idname=origin.bl_idname)
+                socket = BorrowID(left.name, left.as_pointer(), identifier=left.identifier, type=left.type, node=origin)
+            value = NS(from_node=origin, from_socket=socket, to_node=right.node, to_socket=right)
             self.links.append(value); right.links.append(value); return value
         nodes = Nodes()
         self.layer = native("Render Layers", type="R_LAYERS", bl_idname="CompositorNodeRLayers", outputs=Sockets())
@@ -186,11 +190,17 @@ class Harness:
                     if harness.fault == "early_png_tamper": path.write_bytes(probe.SYNTHETIC_PNG[:-1] + b"!")
                     if harness.fault == "early_png_delete": path.unlink()
                     raise RuntimeError("controlled early source build failure")
-                if harness.fault == "response_display_name":
+                if harness.fault == "response_wrong_socket":
                     import aov_probe
                     boundary = harness.response_boundary = ResponseCompositorBoundary(out)
                     boundary.layer.outputs["DiffCol"].name = "Diffuse Color Display"
-                    with patch.object(aov_probe, "install_observations", boundary.install_observations):
+                    def installer(capture, bpy):
+                        output, descriptions = boundary.install_observations(capture, bpy)
+                        socket = boundary.layer.outputs["DiffCol"]
+                        output.inputs["diffuse_color"].links[0].from_socket = BorrowID(socket.name,
+                            socket.as_pointer() + 10000, identifier=socket.identifier, type=socket.type)
+                        return output, descriptions
+                    with patch.object(aov_probe, "install_observations", installer):
                         try: probe.install_response_passes(boundary.source)
                         except BaseException as error:
                             harness.failure_error = error
@@ -308,8 +318,33 @@ class Harness:
 
 
 class Tests(unittest.TestCase):
-    def test_divergent_socket_display_name_still_refuses_and_retains_exact_pointer_diagnostic_before_cleanup(self):
-        harness = Harness("response_display_name")
+    def test_native_pointer_link_identity_old_wrapper_guard_red_current_green_and_wrong_pointer_diagnostic(self):
+        import aov_probe
+        historical = subprocess.check_output(["git", "show",
+            "8d213fea697b2dcbf19a615b0630a7cb27ec948b:runtime/cataphract-fast-export-20261102/frozen_pose_probe.py"],
+            cwd=probe.ROOT, text=True)
+        function = next(node for node in ast.parse(historical).body if isinstance(node, ast.FunctionDef)
+            and node.name == "install_response_passes")
+        scope = dict(probe.__dict__)
+        exec(compile(ast.Module(body=[function], type_ignores=[]), "failed8d213fea", "exec"), scope)
+        for old in (True, False):
+            with self.subTest(old=old), tempfile.TemporaryDirectory() as folder:
+                boundary = ResponseCompositorBoundary(folder); boundary.wrapper_views = True
+                if not old: boundary.layer.outputs["DiffCol"].name = "Diffuse Color Display"
+                with patch.object(aov_probe, "install_observations", boundary.install_observations):
+                    if old:
+                        with self.assertRaisesRegex(RuntimeError, "Tiny13-output link order differs"):
+                            scope["install_response_passes"](boundary.source)
+                    else:
+                        receipt = probe.install_response_passes(boundary.source)
+                        self.assertTrue(receipt["complete"]); self.assertEqual(receipt["output_count"], 13)
+                link = boundary.outputs[0].inputs[0].links[0]
+                self.assertIsNot(link.from_node, boundary.layer)
+                self.assertIs(type(link.from_node), type(boundary.layer))
+                self.assertEqual(link.from_node.as_pointer(), boundary.layer.as_pointer())
+                self.assertIsNot(link.from_socket, boundary.layer.outputs["Image"])
+                self.assertEqual(link.from_socket.as_pointer(), boundary.layer.outputs["Image"].as_pointer())
+        harness = Harness("response_wrong_socket")
         with tempfile.TemporaryDirectory() as folder:
             result = harness.run(folder)
             self.assertFalse((Path(folder) / "FROZEN_API.blend").exists())
@@ -326,7 +361,9 @@ class Tests(unittest.TestCase):
         self.assertEqual((expected["socket"]["name"], expected["socket"]["identifier"]),
             ("Diffuse Color Display", "DiffCol"))
         self.assertEqual(actual["link_count"], 1)
-        self.assertEqual(actual["links"][0]["from_socket"], expected["socket"])
+        self.assertEqual(actual["links"][0]["from_socket"]["name"], expected["socket"]["name"])
+        self.assertEqual(actual["links"][0]["from_socket"]["identifier"], expected["socket"]["identifier"])
+        self.assertNotEqual(actual["links"][0]["from_socket"]["pointer"], expected["socket"]["pointer"])
         self.assertEqual(actual["links"][0]["from_node"]["pointer"], harness.response_boundary.layer.as_pointer())
         self.assertEqual([row["path"] for row in diagnostic["file_slots"]],
             ["diffuse_color", "diffuse_direct", "diffuse_indirect", "glossy_color", "glossy_direct",
@@ -363,7 +400,11 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             boundary = ResponseCompositorBoundary(folder)
             boundary.layer.outputs["DiffCol"].name = "x" * (64 * 1024)
-            with patch.object(aov_probe, "install_observations", boundary.install_observations), \
+            def wrong_pointer(capture, bpy):
+                output, descriptions = boundary.install_observations(capture, bpy)
+                output.inputs["diffuse_color"].links[0].from_socket = boundary.layer.outputs["GlossCol"]
+                return output, descriptions
+            with patch.object(aov_probe, "install_observations", wrong_pointer), \
                     self.assertRaises(RuntimeError) as caught:
                 probe.install_response_passes(boundary.source)
             self.assertIs(type(caught.exception), RuntimeError)
@@ -453,7 +494,8 @@ class Tests(unittest.TestCase):
         for fault in ("foreign_layer", "existing_output", "missing_alias", "new_alias", "wrong_writer",
                 "missing_socket", "wrong_observation_order", "metadata_false", "foreign_description",
                 "observation_format", "observation_mode", "observation_depth", "observation_codec",
-                "observation_mute", "film", "percentage"):
+                "observation_mute", "wrong_node_pointer", "wrong_socket_pointer", "zero_links", "two_links",
+                "film", "percentage"):
             with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
                 boundary = ResponseCompositorBoundary(folder)
                 if fault == "foreign_layer": boundary.layer.scene = object()
@@ -468,6 +510,17 @@ class Tests(unittest.TestCase):
                     output, materials = boundary.install_observations(capture, bpy)
                     if fault == "wrong_observation_order":
                         output.inputs["diffuse_color"].links[0].from_socket = boundary.layer.outputs["GlossCol"]
+                    if fault == "wrong_node_pointer":
+                        output.inputs["diffuse_color"].links[0].from_node = BorrowID(boundary.layer.name,
+                            boundary.layer.as_pointer() + 10000, type=boundary.layer.type,
+                            bl_idname=boundary.layer.bl_idname)
+                    if fault == "wrong_socket_pointer":
+                        socket = boundary.layer.outputs["DiffCol"]
+                        output.inputs["diffuse_color"].links[0].from_socket = BorrowID(socket.name,
+                            socket.as_pointer() + 10000, identifier=socket.identifier, type=socket.type)
+                    if fault == "zero_links": output.inputs["diffuse_color"].links.clear()
+                    if fault == "two_links":
+                        output.inputs["diffuse_color"].links.append(output.inputs["diffuse_color"].links[0])
                     if fault == "metadata_false": materials["source_A"]["base_color_aov_supported"] = False
                     if fault == "foreign_description": materials["foreign"] = materials.pop("source_A")
                     if fault == "observation_format": output.format.file_format = "PNG"

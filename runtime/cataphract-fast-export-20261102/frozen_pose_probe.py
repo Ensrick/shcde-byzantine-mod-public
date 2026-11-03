@@ -168,14 +168,17 @@ def install_response_passes(source):
                 node.format.color_depth, node.format.exr_codec) == ("OPEN_EXR", mode, "32", "ZIP"),
                 "Tiny13-output native format differs")
             for slot in node.file_slots: slot.use_node_format = True
-            actual = tuple(socket.links[0].from_socket.name for socket in node.inputs
-                if len(socket.links) == 1 and socket.links[0].from_node is layers[0])
-            if not (actual == sockets and len(node.inputs) == len(sockets)):
+            valid = len(node.inputs) == len(sockets) and all(len(socket.links) == 1
+                and socket.links[0].from_node.as_pointer() == layers[0].as_pointer()
+                and socket.links[0].from_socket.as_pointer() == layers[0].outputs[key].as_pointer()
+                for socket, key in zip(node.inputs, sockets))
+            if not valid:
                 error = RuntimeError("Tiny13-output link order differs")
                 try: error.diagnostic = response_link_diagnostic(node, layers[0], sockets)
                 except BaseException as observation:
                     error.diagnostic = dict(stage="tiny_response_link_guard", diagnostic_error=repr(observation)[:512])
                 raise error
+            actual = tuple(socket.links[0].from_socket.identifier for socket in node.inputs)
             rows.append(dict(name=node.name, color_mode=node.format.color_mode, sockets=list(actual)))
     render.use_border = render.use_crop_to_border = True
     render.border_min_x = render.border_min_y = 0.; render.border_max_x = render.border_max_y = 1.
