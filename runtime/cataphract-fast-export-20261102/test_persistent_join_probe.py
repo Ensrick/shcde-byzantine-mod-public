@@ -33,7 +33,7 @@ class Tests(unittest.TestCase):
         tree=ast.parse(Path(probe.__file__).read_text())
         calls={ast.unparse(node.func) for node in ast.walk(tree) if isinstance(node,ast.Call)}
         for name in ("self._join_common","self._compile_recipe","PersistentJoinedRenderCatalog",
-                "cap._stage_pool","cap._assign","cap._release_meshes","cap.render_catalog.release_pose"):
+                "cap._stage_pool","cap._assign","cap._release_meshes","cap.render_catalog.release_pose","retire_snapshot_ids"):
             self.assertIn(name,calls)
         self.assertNotIn("recipe.prove",calls)
         self.assertNotIn("recipe.layout.gather",calls)

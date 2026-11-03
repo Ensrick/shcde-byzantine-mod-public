@@ -16,6 +16,42 @@ ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE))
 from joined_catalog_probe import need,publish
 
+FACTORY_KINDS=("objects","meshes","materials","collections","lights","node_groups",
+    "images","cameras","worlds","scenes","actions")
+
+
+def retire_snapshot_ids(owner,expected,current,*,registered_before):
+    """Forget only known fixture snapshots proved consumed by pool cleanup."""
+    need(type(expected) is dict and set(expected)=={"objects","meshes"}
+        and all(type(rows) is tuple for rows in expected.values()),"Exact snapshot retirement identities required")
+    need(type(registered_before) is dict and set(registered_before)==set(owner.owned)
+        and all(type(rows) is frozenset for rows in registered_before.values())
+        and registered_before=={kind:frozenset(rows) for kind,rows in owner.owned.items()},
+        "Fixture ownership registration changed during snapshot cleanup")
+    need(type(current) is dict and set(current)==set(FACTORY_KINDS)
+        and all(type(rows) is dict for rows in current.values()),"Actual complete fixture Main IDs required")
+    pointers={};all_expected=set()
+    live=set().union(*(set(rows) for rows in current.values()))
+    for kind,rows in expected.items():
+        pointers[kind]=set()
+        for row in rows:
+            need(type(row) is dict and set(row)=={"pointer","name","python_type","session_uid"},
+                "Primitive captured snapshot identity required")
+            value=row["pointer"]
+            need(type(value) is int and value>0 and value not in all_expected
+                and type(row["name"]) is str and type(row["python_type"]) is str
+                and (row["session_uid"] is None or type(row["session_uid"]) is int),
+                "Distinct primitive captured snapshot identity required")
+            need(value in owner.owned[kind],"Expected snapshot is not registered to fixture owner")
+            need(value not in live,"Expected consumed snapshot ID is still live or reused")
+            pointers[kind].add(value);all_expected.add(value)
+            need(len(all_expected)<=4096,"Bounded fixture snapshot retirement required")
+    # Complete preflight precedes ANY ownership mutation. Never infer consumed
+    # IDs from arbitrary missing Main entries or sweep unrelated registrations.
+    for kind,values in pointers.items():owner.owned[kind].difference_update(values)
+    return dict(objects=len(pointers["objects"]),meshes=len(pointers["meshes"]),native_absence_verified=True,
+        identities={kind:[dict(row) for row in rows] for kind,rows in expected.items()})
+
 
 def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
     from hybrid_batch import _Pool,TRANSFORMS,TILED
@@ -26,7 +62,7 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
     from mathutils import Quaternion
 
     if before_alloc is not None:before_alloc()
-    kinds=("objects","meshes","materials","collections","lights","node_groups","images","cameras","worlds","scenes","actions")
+    kinds=FACTORY_KINDS
     def main_ids():return {kind:{value.as_pointer():value.users for value in getattr(bpy.data,kind)} for kind in kinds}
     factory=main_ids();outer=OwnedIDs(bpy);cap=None
     result=dict(complete=False,errors=[],cleanup_errors=[],render_calls=0,source_assets_loaded=False,
@@ -214,8 +250,15 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
         result.update(persistent_object_mesh_ids_exact=True,pool_slot_ids_exact=True,warm_refreshes=arena.refreshes,
             current_source_fields_exact=True,packed_and_decoded_custom_normals_exact=True,original96_recovered_exact=True,
             arena_pose_timings=list(arena.timings),numeric_retained_bytes=arena.bytes)
+        expected_final_snapshots={kind:tuple(dict(pointer=item.as_pointer(),name=item.name,
+            python_type=type(item).__name__,session_uid=getattr(item,"session_uid",None)) for item in items)
+            for kind,items in (("objects",tuple(cap.clones.values())),
+                ("meshes",tuple(obj.data for obj in cap.clones.values())))}
+        registered_before={kind:frozenset(rows) for kind,rows in outer.owned.items()}
         result["pool_close"]=cap.close()
         need(result["pool_close"]["complete"],"Persistent pool close failed")
+        result["final_snapshot_ownership_retirement"]=retire_snapshot_ids(outer,expected_final_snapshots,main_ids(),
+            registered_before=registered_before)
         need({name:signature(obj) for name,obj in sources.items()}==original,"Original source geometry/material/attributes changed")
         result["original_sources_exact"]=True
     except BaseException as error:
