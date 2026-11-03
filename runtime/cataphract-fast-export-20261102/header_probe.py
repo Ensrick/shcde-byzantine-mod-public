@@ -10,6 +10,7 @@ from dataclasses import asdict
 import hashlib
 import inspect
 import json
+import marshal
 from pathlib import Path
 import re
 import subprocess
@@ -20,6 +21,123 @@ import time
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 FROZEN=ROOT/"art/cataphract/production/full_variants_20261028"
+
+
+class GuardProfiler:
+    """Six synchronous call adapters; no per-call files, payloads or results kept."""
+    def __init__(self,targets,*,identity,clock_ns=time.perf_counter_ns):
+        if (not 1<=len(targets)<=6 or len({(id(o),a) for _,o,a in targets})!=len(targets)
+                or len({label for label,_,_ in targets})!=len(targets)):
+            raise ValueError("One finite unique native guard target set required")
+        self.targets,self.identity,self.clock=tuple(targets),identity,clock_ns
+        self.rows={label:dict(calls=0,errors=0,inclusive_ns=0,exclusive_ns=0,maximum_ns=0)
+                   for label,_,_ in targets}
+        self.stack,self.edges,self.originals,self.wrappers=[],{},[],[]
+        self.active=self.used=False
+
+    def _check(self):
+        if not self.active or threading.get_ident()!=self.thread or self.identity()!=self.scene:
+            raise RuntimeError("Guard profiler Main/scene/thread/lifetime changed")
+
+    def _wrap(self,label,original):
+        def measured(*args,**kwargs):
+            self._check()
+            row=self.rows[label]
+            if row["calls"]>=100000 or len(self.stack)>=64:
+                raise RuntimeError("Guard profiler bounded call/depth limit exceeded")
+            parent=self.stack[-1] if self.stack else None
+            if parent is not None:
+                edge=(parent["label"],label);self.edges[edge]=self.edges.get(edge,0)+1
+            frame=dict(label=label,children=0,start=self.clock())
+            self.stack.append(frame);row["calls"]+=1
+            try:
+                return original(*args,**kwargs)  # Preserve exact object/exception forwarding.
+            except BaseException:
+                row["errors"]+=1
+                raise
+            finally:
+                elapsed=self.clock()-frame["start"]
+                if elapsed<frame["children"] or self.stack.pop() is not frame:
+                    raise RuntimeError("Guard profiler clock/stack invariant failed")
+                row["inclusive_ns"]+=elapsed
+                row["exclusive_ns"]+=elapsed-frame["children"]
+                row["maximum_ns"]=max(row["maximum_ns"],elapsed)
+                if parent is not None:parent["children"]+=elapsed
+        measured._guard_profile_wrapper=True
+        return measured
+
+    def __enter__(self):
+        if self.active or self.used:raise RuntimeError("Guard profiler cannot be reused or nested")
+        self.scene,self.thread=self.identity(),threading.get_ident()
+        self.provenance={}
+        for label,owner,attr in self.targets:
+            original=getattr(owner,attr)
+            if getattr(original,"_guard_profile_wrapper",False):
+                raise RuntimeError("Nested guard profiler target refused")
+            if not inspect.isfunction(original):raise TypeError("Actual Python guard function required")
+            path=Path(inspect.getfile(original)).resolve()
+            self.provenance[label]=dict(path=str(path),file_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                first_line=original.__code__.co_firstlineno,name=original.__name__,
+                code_sha256=hashlib.sha256(marshal.dumps(original.__code__)).hexdigest())
+            self.originals.append((owner,attr,original))
+        self.active=self.used=True;self.started=self.clock()
+        try:
+            for (label,_,_), (owner,attr,original) in zip(self.targets,self.originals):
+                wrapper=self._wrap(label,original);self.wrappers.append(wrapper);setattr(owner,attr,wrapper)
+        except BaseException:
+            for owner,attr,original in self.originals:setattr(owner,attr,original)
+            self.active=False
+            raise
+        return self
+
+    def __exit__(self,kind,value,traceback):
+        problem=None
+        try:
+            self._check()
+            if self.stack:raise RuntimeError("Guard profiler has an active native call")
+            for (owner,attr,_),wrapper in zip(self.originals,self.wrappers):
+                if getattr(owner,attr) is not wrapper:
+                    raise RuntimeError("Foreign guard wrapper outlived scoped profiler")
+        except BaseException as error:problem=error
+        finally:
+            for owner,attr,original in self.originals:setattr(owner,attr,original)
+            self.active=False;self.wall_ns=self.clock()-self.started
+        if problem is not None:
+            if kind is None:raise problem
+            if hasattr(value,"add_note"):value.add_note("Guard profiler cleanup: "+str(problem))
+        return False
+
+    def report(self):
+        exclusive=sum(row["exclusive_ns"] for row in self.rows.values())
+        if self.active or exclusive>self.wall_ns:
+            raise RuntimeError("Guard profiler wall accounting is invalid")
+        return dict(functions=copy.deepcopy(self.rows),source_provenance=self.provenance,
+            nested_edges=[dict(parent=p,child=c,calls=n) for (p,c),n in sorted(self.edges.items())],
+            wall_ns=self.wall_ns,summed_exclusive_ns=exclusive,
+            uninstrumented_and_wrapper_residual_ns=self.wall_ns-exclusive,
+            residual_scope="Uninstrumented guard/eviction/fist/source work plus instrumentation/setup cost",
+            instrumentation_overhead_isolated=False,all_callables_restored=True,
+            results_retained=0,per_call_io=False)
+
+
+def native_profile_targets(native):
+    """Refuse a similarly named/common namespace from another art helper."""
+    common=(ROOT/"art/cataphract/candidates/rear_trim_r7/common.py").resolve()
+    original=(ROOT/"art/cataphract/review/relaxed_idle_r109/native.py").resolve()
+    if Path(native.c.__file__).resolve()!=common:
+        raise RuntimeError("Underived rear_trim_r7 common namespace required")
+    targets=(("n.c.mesh_hash",native.c,"mesh_hash"),("n.c.digest",native.c,"digest"),
+             ("n.graph",native,"graph"),("n.sha_image",native,"sha_image"),
+             ("n.action_hash",native,"action_hash"),("n.sha",native,"sha"))
+    for label,owner,name in targets:
+        fn=getattr(owner,name)
+        expected=common if owner is native.c else original
+        if name=="sha_image":expected=Path(__file__).resolve()  # Current qualified temporary_hash adapter.
+        if Path(inspect.getfile(fn)).resolve()!=expected:
+            raise RuntimeError("Unexpected actual guard function source: "+label)
+        if name!="sha_image" and fn.__globals__ is not vars(owner):
+            raise RuntimeError("Guard function is detached from its original namespace: "+label)
+    return targets
 
 
 @contextmanager
@@ -99,6 +217,7 @@ def main():
     for name in ("start-token","out","scratch"):
         parser.add_argument("--"+name,required=True,type=Path)
     parser.add_argument("--source-ref",required=True)
+    parser.add_argument("--profile-guard",action="store_true",help="Profile one additional qualified guard")
     parser.add_argument("--cache",type=Path,
         default=ROOT/"_work/cataphract-fast-export-20261102/prepared/references.cpr")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
@@ -166,6 +285,23 @@ def main():
     start=time.monotonic()
     baseline,baseline_diagnostics=guard_value(capture)
     baseline_seconds=time.monotonic()-start
+    profile=None
+    if args.profile_guard:
+        common_path=(ROOT/"art/cataphract/candidates/rear_trim_r7/common.py").resolve()
+        common_sha=pin(common_path,args.source_ref)
+        # Resolve digest dynamically so its actual module adapter sees calls
+        # inside HeaderFormatter, rather than bypassing it via a stored function.
+        profiled_formatter=headers.HeaderFormatter(original,lambda value:native.c.digest(value),registry,
+            scene_identity=identity)
+        with temporary_hash(native,profiled_formatter,identity):
+            with GuardProfiler(native_profile_targets(native),identity=identity) as profiler:
+                profiled_guard,profiled_diagnostics=guard_value(capture)
+        profile=profiler.report()
+        profile.update(guard_exact=profiled_guard==baseline,
+            logical_image_checks=profiled_diagnostics["image_scopes"][-1]["original_hash_calls"],
+            formatter=profiled_formatter.report(),common_source_sha256=common_sha,
+            common_source_unchanged=pin(common_path,args.source_ref)==common_sha,
+            compared_to_unprofiled_guard_seconds=candidate_seconds)
     counts=[d["image_scopes"][-1]["original_hash_calls"] for d in
             (validation_diagnostics,candidate_diagnostics,baseline_diagnostics)]
     checks=dict(all170_native_oracle=True,all246_logical_checks=counts==[246]*3
@@ -174,6 +310,9 @@ def main():
         every_guard_field_exact=validation==candidate==baseline,
         image_node_bindings_unchanged=image_bindings(capture,bpy)==bindings,
         original_hash_restored=native.sha_image is original,no_draw_rows=len(capture.rows)==0,
+        profile_exact_and_restored=profile is None or (profile["guard_exact"]
+            and profile["logical_image_checks"]==246 and profile["formatter"]["logical_calls"]==246
+            and profile["all_callables_restored"] and profile["common_source_unchanged"]),
         helpers_unchanged=helper_hashes()==helpers and all(pin(HERE/n,args.source_ref)==v for n,v in own.items())
             and pin(original_path,args.source_ref)==original_source_sha)
     result=dict(schema="cat-native-image-header-probe/1",source_ref=args.source_ref,helpers=helpers,
@@ -187,6 +326,7 @@ def main():
         diagnostics=dict(validation=validation_diagnostics,candidate=candidate_diagnostics,baseline=baseline_diagnostics),
         images=list(observer.rows.values()),catalog_payloads=len(registry.entries),
         no_image_or_node_mutation=True,render_calls=0,constructor_acceleration_integrated=False,
+        optional_guard_profile=profile,
         installed=False,full_budget_qualified=False)
     (out/"RESULT.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(dict(result=str(out/"RESULT.json"),checks=checks,formatter=formatter.report(),
