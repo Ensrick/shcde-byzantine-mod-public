@@ -157,5 +157,161 @@ class AllocatorTests(unittest.TestCase):
         self.assertEqual(len(conventions), 2)
 
 
+class PressureAllocatorTests(unittest.TestCase):
+    def candidate(self, bridge=None, **kwargs):
+        return cache.PressureAllocatorCache(bridge or Bridge(), hash_file=fake_hash, **kwargs)
+
+    def test_pressure_reuses_single_verification_and_native_command_for_bounded_calls(self):
+        bridge = Bridge()
+        candidate = self.candidate(bridge, threshold_bytes=100, max_calls=3)
+        proof = candidate.proof
+        self.assertEqual((candidate.threshold_bytes, candidate.max_calls, candidate.calls), (100, 3, 0))
+        self.assertFalse(candidate.command_attempted)
+        self.assertIsNone(candidate.last_command)
+        for index, status in enumerate((0, 4, 0), 1):
+            bridge.result = status
+            result = candidate.clean_released_group(101, released_rasters=True)
+            self.assertTrue(result["accepted"])
+            self.assertEqual(result["cleanup_reported"], status == 0)
+            self.assertEqual(candidate.calls, index)
+            self.assertTrue(candidate.command_attempted)
+            self.assertIs(candidate.proof, proof)
+            self.assertEqual(bridge.calls[-1], ("command", bridge.handles["tbbmalloc.dll"]+33808, 0, None))
+        self.assertEqual(sum(call[0] == "proxy_log" for call in bridge.calls), 1)
+        self.assertEqual(sum(call[0] == "command" for call in bridge.calls), 3)
+
+    def test_default_policy_is_exact_and_threshold_and_release_gates_skip_without_native_call(self):
+        bridge = Bridge()
+        candidate = self.candidate(bridge)
+        self.assertEqual(candidate.threshold_bytes, 48*2**30//10)
+        self.assertEqual(candidate.max_calls, 64)
+        for released in (False, None, 0, 1, "true", [], object()):
+            with self.subTest(released=released):
+                self.assertFalse(candidate.needs_cleanup(candidate.threshold_bytes+1, released_rasters=released))
+                self.assertIsNone(candidate.clean_released_group(candidate.threshold_bytes+1, released_rasters=released))
+        for private in (0, candidate.threshold_bytes-1, candidate.threshold_bytes):
+            self.assertFalse(candidate.needs_cleanup(private, released_rasters=True))
+            self.assertIsNone(candidate.clean_released_group(private, released_rasters=True))
+        self.assertTrue(candidate.needs_cleanup(candidate.threshold_bytes+1, released_rasters=True))
+        self.assertEqual(candidate.calls, 0)
+        self.assertFalse(candidate.command_attempted)
+        self.assertIsNone(candidate.last_command)
+        self.assertEqual([call[0] for call in bridge.calls], ["proxy_log"])
+
+    def test_configuration_refuses_before_any_bridge_or_hash_access(self):
+        invalid_positive = (None, False, True, 0, -1, 1.0, "1", [], object())
+        cases = [(dict(threshold_bytes=value), "threshold_bytes") for value in invalid_positive]
+        cases += [(dict(max_calls=value), "max_calls") for value in invalid_positive]
+        cases += [(dict(threshold_bytes=value), "threshold_bytes") for value in (21*2**30//4, 21*2**30//4+1)]
+        cases += [(dict(max_calls=65), "max_calls")]
+        class NoBindings:
+            def __getattr__(self, name):
+                raise AssertionError("Configuration must validate before any bridge access: "+name)
+        def no_hash(path):
+            raise AssertionError("Configuration must validate before hashing")
+        for kwargs, field in cases:
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(ValueError, field):
+                cache.PressureAllocatorCache(NoBindings(), hash_file=no_hash, **kwargs)
+
+    def test_private_bytes_are_strict_nonnegative_in_both_gates(self):
+        bridge = Bridge()
+        candidate = self.candidate(bridge, threshold_bytes=100)
+        for private in (None, False, True, -1, 1.0, "101", [], object()):
+            for method in (candidate.needs_cleanup, candidate.clean_released_group):
+                with self.subTest(private=private, method=method.__name__), self.assertRaisesRegex(ValueError, "private_bytes"):
+                    method(private, released_rasters=True)
+                with self.assertRaisesRegex(ValueError, "private_bytes"):
+                    method(private)  # A missing release proof does not hide invalid measurements.
+        self.assertEqual(candidate.calls, 0)
+        self.assertEqual([call[0] for call in bridge.calls], ["proxy_log"])
+
+    def test_exact_64_attempt_budget_refuses_pressure_before_command_and_still_skips_unreleased_or_cool(self):
+        bridge = Bridge(4)
+        candidate = self.candidate(bridge, threshold_bytes=100, max_calls=64)
+        for _ in range(64):
+            candidate.clean_released_group(101, released_rasters=True)
+        self.assertEqual(candidate.calls, 64)
+        for method in (candidate.needs_cleanup, candidate.clean_released_group):
+            with self.assertRaisesRegex(RuntimeError, "budget"):
+                method(101, released_rasters=True)
+            self.assertFalse(method(100, released_rasters=True))
+            self.assertFalse(method(101))
+        self.assertEqual(sum(call[0] == "command" for call in bridge.calls), 64)
+
+    def test_unexpected_results_are_terminal_without_retries(self):
+        for status in (1, 2, 3, 5, -1):
+            bridge = Bridge(status)
+            candidate = self.candidate(bridge, threshold_bytes=100)
+            with self.subTest(status=status), self.assertRaisesRegex(RuntimeError, "cleanup failed"):
+                candidate.clean_released_group(101, released_rasters=True)
+            self.assertEqual(candidate.calls, 1)
+            self.assertEqual(candidate.last_command["result"], status)
+            self.assertFalse(candidate.last_command["accepted"])
+            for method in (candidate.needs_cleanup, candidate.clean_released_group):
+                with self.assertRaisesRegex(RuntimeError, "terminal"):
+                    method(101, released_rasters=True)
+                with self.assertRaisesRegex(RuntimeError, "terminal"):
+                    method(0)
+            self.assertEqual(sum(call[0] == "command" for call in bridge.calls), 1)
+
+    def test_new_attempt_is_counted_and_clears_last_result_before_native_boundary(self):
+        bridge = Bridge()
+        candidate = self.candidate(bridge, threshold_bytes=100)
+        candidate.clean_released_group(101, released_rasters=True)
+        previous = candidate.last_command
+        original = bridge.command
+        def observe(address, command, parameter):
+            self.assertEqual(candidate.calls, 2)
+            self.assertIsNone(candidate.last_command)
+            self.assertTrue(candidate.command_attempted)
+            return original(address, command, parameter)
+        bridge.command = observe
+        result = candidate.clean_released_group(101, released_rasters=True)
+        self.assertIsNot(result, previous)
+        self.assertIs(candidate.last_command, result)
+
+    def test_raised_native_boundary_is_terminal_and_cannot_leave_stale_success(self):
+        for error in (OSError("fake native failure"), KeyboardInterrupt("fake interrupted command")):
+            bridge = Bridge()
+            candidate = self.candidate(bridge, threshold_bytes=100)
+            candidate.clean_released_group(101, released_rasters=True)
+            bridge.result = error
+            original = bridge.command
+            def raise_boundary(address, command, parameter):
+                if isinstance(bridge.result, BaseException) and not isinstance(bridge.result, Exception):
+                    bridge.calls.append(("command", address, command, parameter))
+                    raise bridge.result
+                return original(address, command, parameter)
+            bridge.command = raise_boundary
+            with self.subTest(error=type(error).__name__), self.assertRaises(type(error)):
+                candidate.clean_released_group(101, released_rasters=True)
+            self.assertEqual(candidate.calls, 2)
+            self.assertTrue(candidate.command_attempted)
+            self.assertIsNone(candidate.last_command)
+            with self.assertRaisesRegex(RuntimeError, "terminal"):
+                candidate.clean_released_group(101, released_rasters=True)
+            self.assertEqual(sum(call[0] == "command" for call in bridge.calls), 2)
+
+    def test_pressure_uses_the_same_pin_and_proxy_protocol_refusals_before_command(self):
+        for mismatch in ("path", "hash", "export", "iat", "missing", "proxy"):
+            bridge = Bridge()
+            hashed = fake_hash
+            if mismatch == "path":
+                bridge.path_override = Path("C:/wrong/tbbmalloc.dll")
+            elif mismatch == "hash":
+                hashed = lambda path: dict(fake_hash(path), sha256="0"*64)
+            elif mismatch == "export":
+                bridge.export_override = 123
+            elif mismatch == "iat":
+                bridge.iat_override = 123
+            elif mismatch == "missing":
+                bridge.module = lambda name: (_ for _ in ()).throw(RuntimeError("missing module"))
+            else:
+                bridge.log_status = 7
+            with self.subTest(mismatch=mismatch), self.assertRaises(RuntimeError):
+                cache.PressureAllocatorCache(bridge, hash_file=hashed)
+            self.assertFalse(any(call[0] == "command" for call in bridge.calls))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -808,5 +808,230 @@ class WorkerTests(unittest.TestCase):
                         self.assertIn("Protected packed image", (out/"FAILED.log").read_text())
 
 
+class PressureBoundaryTests(unittest.TestCase):
+    def fixture(self, directory, *, private=101, result=0, max_calls=64, memory=None):
+        bridge, events = Bridge(result), []
+        allocator = allocator_source.PressureAllocatorCache(bridge, threshold_bytes=100,
+            max_calls=max_calls, hash_file=fake_hash)
+        sample = memory or (lambda: dict(private_bytes=private, working_set_bytes=80,
+            job_peak_commit_bytes=120, job_limit_bytes=probe.PRESSURE_JOB_BYTES))
+        stages = NS(sample=sample)
+        class Stages:
+            def __call__(self, name, **metadata):events.append(name)
+        stages = Stages()
+        stages.sample = sample
+        boundary = probe.AllocatorPressureEvidence(allocator,
+            lambda name, **metadata:events.append(name), stages, Path(directory)/"pressure.json",
+            job_limit_bytes=probe.PRESSURE_JOB_BYTES)
+        return boundary, allocator, bridge, events
+
+    def test_pressure_boundary_repeats_only_after_release_and_persists_before_native_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            boundary, allocator, bridge, events = self.fixture(directory)
+            original_command = bridge.command
+            def command(*args):
+                receipt = json.loads(boundary.path.read_text())
+                self.assertEqual(receipt["state"], "CALLING")
+                self.assertEqual(receipt["cleanup_calls"], allocator.calls-1)
+                self.assertIsNone(receipt["attempts"][-1]["command"])
+                self.assertEqual(events[-2:], ["after_pool_release", "before_allocator_pressure"])
+                events.append("native_command")
+                return original_command(*args)
+            bridge.command = command
+            boundary("pre_render", released_rasters=True)
+            boundary("after_field_read", released_rasters=True)
+            self.assertEqual(allocator.calls, 0)
+            for _ in range(2):boundary("after_pool_release", released_rasters=True)
+            receipt = json.loads(boundary.path.read_text())
+            self.assertEqual((receipt["released_groups"], receipt["cleanup_calls"]), (2, 2))
+            self.assertEqual(receipt["state"], "ACTIVE")
+            for index, row in enumerate(receipt["attempts"], 1):
+                self.assertEqual(row["sequence"], index)
+                self.assertEqual(row["released_group"], index)
+                self.assertTrue(row["command_attempted"])
+                self.assertEqual(row["before"]["private_bytes"], 101)
+                self.assertEqual(row["after"]["private_bytes"], 101)
+                self.assertEqual(row["command"]["command"], 0)
+                self.assertGreaterEqual(row["seconds"], 0)
+            self.assertLessEqual(boundary.path.stat().st_size, 256*1024)
+
+    def test_pressure_boundary_skips_below_threshold_and_has_finite_call_and_group_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            boundary, allocator, bridge, _ = self.fixture(directory, private=100)
+            for _ in range(592):boundary("after_pool_release", released_rasters=True)
+            self.assertEqual((allocator.calls, boundary.skipped, boundary.groups), (0, 592, 592))
+            self.assertEqual(boundary.summary()["attempts"], [])
+            with self.assertRaisesRegex(ExceptionGroup, "pressure boundary"):
+                boundary("after_pool_release", released_rasters=True)
+            self.assertEqual(allocator.calls, 0)
+        with tempfile.TemporaryDirectory() as directory:
+            boundary, allocator, bridge, _ = self.fixture(directory)
+            for _ in range(64):boundary("after_pool_release", released_rasters=True)
+            with self.assertRaisesRegex(ExceptionGroup, "pressure boundary"):
+                boundary("after_pool_release", released_rasters=True)
+            self.assertEqual(allocator.calls, 64)
+            self.assertIn("budget", boundary.errors[0])
+            self.assertLessEqual(boundary.path.stat().st_size, 256*1024)
+
+    def test_pressure_boundary_invalid_release_counters_or_cap_stop_before_native(self):
+        for invalid in (None, False, 1, "true"):
+            with self.subTest(released=invalid), tempfile.TemporaryDirectory() as directory:
+                boundary, allocator, bridge, _ = self.fixture(directory)
+                with self.assertRaises(ExceptionGroup):boundary("after_pool_release", released_rasters=invalid)
+                self.assertEqual(allocator.calls, 0)
+                self.assertEqual(boundary.state, "FAILED")
+        for key, value in (("private_bytes", True), ("private_bytes", -1), ("working_set_bytes", 1.5),
+                ("job_peak_commit_bytes", None), ("job_limit_bytes", probe.MAX_JOB_BYTES)):
+            with self.subTest(key=key, value=value), tempfile.TemporaryDirectory() as directory:
+                memory = dict(private_bytes=101, working_set_bytes=80, job_peak_commit_bytes=120,
+                    job_limit_bytes=probe.PRESSURE_JOB_BYTES)
+                memory[key] = value
+                boundary, allocator, bridge, _ = self.fixture(directory, memory=lambda:memory)
+                with self.assertRaises(ExceptionGroup):boundary("after_pool_release", released_rasters=True)
+                self.assertEqual(allocator.calls, 0)
+                with self.assertRaisesRegex(RuntimeError, "terminal"):
+                    boundary("after_pool_release", released_rasters=True)
+
+    def test_pressure_boundary_native_and_monitor_failure_keep_attempt_result_and_no_retry(self):
+        for failure in ("native", "before_monitor", "after_monitor", "write"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                boundary, allocator, bridge, events = self.fixture(directory,
+                    result=OSError("fake native failure") if failure == "native" else 4)
+                stages = boundary.stages
+                class BrokenStage:
+                    sample = staticmethod(stages.sample)
+                    def __call__(self, name, **kwargs):
+                        if name == ("before_allocator_pressure" if failure == "before_monitor" else
+                                    "after_allocator_pressure" if failure == "after_monitor" else "never"):
+                            raise RuntimeError("fake monitor failure")
+                        return stages(name, **kwargs)
+                boundary.stages = BrokenStage()
+                if failure == "write":boundary.write = lambda: (_ for _ in ()).throw(OSError("fake proof failure"))
+                with self.assertRaises(ExceptionGroup):boundary("after_pool_release", released_rasters=True)
+                expected = 0 if failure in ("before_monitor", "write") else 1
+                self.assertEqual(allocator.calls, expected)
+                row = boundary.attempts[-1]
+                self.assertEqual(row["command_attempted"], bool(expected))
+                if failure == "after_monitor":self.assertEqual(row["command"]["result"], 4)
+                if failure == "native":self.assertIsNone(row["command"])
+                self.assertEqual(boundary.state, "FAILED")
+                with self.assertRaisesRegex(RuntimeError, "terminal"):
+                    boundary("after_pool_release", released_rasters=True)
+                self.assertEqual(allocator.calls, expected)
+
+    def test_pressure_original_stage_failure_prevents_command_and_after_counter_error_retains_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            boundary, allocator, bridge, events = self.fixture(directory)
+            def refuse_stage(name, **metadata):
+                events.append(name)
+                raise RuntimeError("fake forwarded image-stage failure")
+            boundary.original = refuse_stage
+            with self.assertRaisesRegex(RuntimeError, "forwarded image-stage"):
+                boundary("after_pool_release", released_rasters=True)
+            self.assertEqual(events, ["after_pool_release"])
+            self.assertEqual(allocator.calls, 0)
+            self.assertFalse(boundary.entered)
+        with tempfile.TemporaryDirectory() as directory:
+            samples = 0
+            def memory():
+                nonlocal samples
+                samples += 1
+                return dict(private_bytes=101 if samples == 1 else True, working_set_bytes=80,
+                    job_peak_commit_bytes=120, job_limit_bytes=probe.PRESSURE_JOB_BYTES)
+            boundary, allocator, bridge, events = self.fixture(directory, memory=memory)
+            with self.assertRaises(ExceptionGroup):boundary("after_pool_release", released_rasters=True)
+            receipt=json.loads(boundary.path.read_text())
+            self.assertEqual(allocator.calls, 1)
+            self.assertEqual(receipt["state"], "FAILED")
+            self.assertTrue(receipt["attempts"][0]["command_attempted"])
+            self.assertEqual(receipt["attempts"][0]["command"]["result"], 0)
+            self.assertIsNone(receipt["attempts"][0]["after"])
+
+    def test_pressure_mode_cli_rejects_unsafe_scope_before_paths_or_assets(self):
+        base = ["worker", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
+            "--source-ref", "a"*40, "--allocator-cache", "pressure-released"]
+        for flags in (("--image-residency", "inactive"),
+                ("--full-inventory", "--image-residency", "observe"),
+                ("--full-inventory", "--image-residency", "inactive", "--hybrid1x"),
+                ("--full-inventory", "--image-residency", "inactive", "--reuse-cycle")):
+            with self.subTest(flags=flags), patch.object(sys, "argv", [*base, *flags]), \
+                 patch.object(probe, "validate_paths", side_effect=AssertionError("Paths/assets must not be reached")):
+                with self.assertRaises(ValueError):probe.main()
+
+    def test_pressure_mode_enforces_token_and_actual_job_caps_before_assets(self):
+        for token_budget, actual_budget in ((probe.MAX_JOB_BYTES, probe.PRESSURE_JOB_BYTES),
+                (probe.PRESSURE_JOB_BYTES, probe.MAX_JOB_BYTES), (probe.PRESSURE_JOB_BYTES, True)):
+            with self.subTest(token=token_budget, actual=actual_budget), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache", "START"))
+                token.write_text(json.dumps(dict(jobCommitLimitBytes=token_budget)))
+                argv = ["worker", "--", "--start-token", str(token), "--out", str(out), "--scratch", str(scratch),
+                    "--source-ref", "a"*40, "--full-inventory", "--image-residency", "inactive",
+                    "--allocator-cache", "pressure-released"]
+                modules = dict(material_probe=NS(await_start=lambda p:None))
+                sample = lambda:dict(job_limit_bytes=actual_budget)
+                with patch.dict(sys.modules, modules), patch.object(sys, "argv", argv), \
+                     patch.object(probe, "validate_paths", return_value=(out,scratch,cache)), \
+                     patch.object(probe, "pin_sources", return_value={}), \
+                     patch.object(probe, "current_memory_sampler", return_value=(sample, {})):
+                    with self.assertRaisesRegex(RuntimeError, "whole-Job"):probe.main()
+                self.assertFalse((out/"stages.jsonl").exists())
+
+    def test_pressure_mode_real_main_uses_release_policy_and_accepts_no_pressure_without_command(self):
+        for high in (False, True):
+            with self.subTest(high=high), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache", "START"))
+                token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.PRESSURE_JOB_BYTES)))
+                cases = (*probe.CONTROL_CASES, *("fixture_"+str(i) for i in range(71)))
+                captures, bridges, originals = [], [], []
+                def factory(*args, **kwargs):
+                    self.assertIsNone(kwargs["selected"])
+                    self.assertTrue(kwargs["full_inventory"])
+                    cap = FakeCapture(cases=cases)
+                    cap.stage, cap.images = kwargs["stage"], NS(keys={})
+                    captures.append(cap);originals.append(cap.stage)
+                    return cap
+                class Experiment:
+                    def __init__(self, cap, *args, **kwargs):self.cap=cap
+                    def run(self):
+                        self.cap.stage("pre_render", width=4, height=4)
+                        self.cap.stage("after_field_read", width=4, height=4)
+                        self.cap.stage("after_pool_release", released_rasters=True)
+                        self.cap.stage("after_pool_release", released_rasters=True)
+                        return dict(complete=True, passes=[])
+                def create_bridge():
+                    bridge=Bridge();bridges.append(bridge);return bridge
+                modules = dict(bpy=NS(data=NS(filepath="", scenes=[], images=[], materials=[]), context=NS(scene=NS())),
+                    hybrid_batch=NS(inventory_cases=lambda:cases, create_capture=factory),
+                    image_residency=NS(ImageResidency=FakeResidency), material_probe=NS(await_start=lambda p:None),
+                    execution_inputs=NS(ExecutionInputs=FakeExecutionInputs),
+                    source_refs=NS(load_prepared=lambda *a,**k:None),
+                    view_probe=NS(verified_preparation=lambda *a,**k:({}, {"first":{"hit":True}})),
+                    allocator_cache=NS(WindowsModules=create_bridge,
+                        PressureAllocatorCache=lambda b:allocator_source.PressureAllocatorCache(b,hash_file=fake_hash)),
+                    loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
+                sample = lambda:dict(private_bytes=(5*2**30 if high else 10), working_set_bytes=20,
+                    job_peak_commit_bytes=30, job_limit_bytes=probe.PRESSURE_JOB_BYTES)
+                argv = ["worker", "--", "--start-token", str(token), "--out", str(out), "--scratch", str(scratch),
+                    "--source-ref", "a"*40, "--full-inventory", "--image-residency", "inactive",
+                    "--allocator-cache", "pressure-released"]
+                with patch.dict(sys.modules, modules), patch.object(sys,"argv",argv), \
+                     patch.object(sys,"stdout",io.StringIO()), patch.object(probe,"validate_paths",return_value=(out,scratch,cache)), \
+                     patch.object(probe,"pin_sources",return_value={}), patch.object(probe,"PoolExperiment",Experiment), \
+                     patch.object(probe,"current_memory_sampler",return_value=(sample,{})):
+                    probe.main()
+                manifest=json.loads((out/"MANIFEST.json").read_text())
+                policy=manifest["allocator_cache"]
+                self.assertTrue(manifest["complete"])
+                self.assertEqual(policy["mode"],"pressure-released")
+                self.assertEqual(policy["cleanup_calls"],2 if high else 0)
+                self.assertEqual(policy["skipped_groups"],0 if high else 2)
+                self.assertEqual(sum(call[0]=="command" for call in bridges[0].calls),2 if high else 0)
+                self.assertIs(captures[0].stage, originals[0])
+                self.assertTrue(captures[0].closed)
+                self.assertFalse(manifest["quality_equivalence_verified"])
+
+
 if __name__ == "__main__":
     unittest.main()

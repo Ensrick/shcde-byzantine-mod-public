@@ -106,10 +106,10 @@ class WindowsModules:
         return int(function(command, parameter))
 
 
-class AllocatorCache:
-    """One opt-in command after exact loaded-binary/export/import proof."""
+class _VerifiedAllocatorCommand:
+    """Shared, once-only binding proof for the same named public command."""
     def __init__(self, bridge, *, pins=PINS, hash_file=fingerprint):
-        self.bridge, self._calls, self.last_command = bridge, 0, None
+        self.bridge = bridge
         self.modules, self.exports = {}, {}
         for name, pin in pins.items():
             handle, actual = bridge.module(name)
@@ -139,6 +139,20 @@ class AllocatorCache:
             direct_main_allocator_bound=True, all_process_allocations_proven=False, api_source=API,
             limits="Default oneTBB pool only; proxy log is not an exhaustive allocation trace. No finite call latency or RAM reduction guarantee.")
 
+    def _command_result(self):
+        began = time.monotonic()
+        result = self.bridge.command(self.exports["tbbmalloc.dll", "scalable_allocation_command"], 0, None)
+        return dict(command=0, parameter_is_null=True, result=result,
+            result_name={0: "TBBMALLOC_OK", 4: "TBBMALLOC_NO_EFFECT"}.get(result, "UNEXPECTED"),
+            seconds=time.monotonic()-began, accepted=result in (0, 4), cleanup_reported=result == 0)
+
+
+class AllocatorCache(_VerifiedAllocatorCommand):
+    """One opt-in command after exact loaded-binary/export/import proof."""
+    def __init__(self, bridge, *, pins=PINS, hash_file=fingerprint):
+        self._calls, self.last_command = 0, None
+        super().__init__(bridge, pins=pins, hash_file=hash_file)
+
     @property
     def command_attempted(self):
         return self._calls != 0
@@ -147,11 +161,67 @@ class AllocatorCache:
         if self._calls:
             raise RuntimeError("Finite allocator probe permits at most one cleanup call")
         self._calls += 1  # Never retry a failed or interrupted native command.
-        began = time.monotonic()
-        result = self.bridge.command(self.exports["tbbmalloc.dll", "scalable_allocation_command"], 0, None)
-        self.last_command = dict(command=0, parameter_is_null=True, result=result,
-            result_name={0: "TBBMALLOC_OK", 4: "TBBMALLOC_NO_EFFECT"}.get(result, "UNEXPECTED"),
-            seconds=time.monotonic()-began, accepted=result in (0, 4), cleanup_reported=result == 0)
-        if result not in (0, 4):
+        self.last_command = self._command_result()
+        if not self.last_command["accepted"]:
             raise RuntimeError("Public allocator cleanup failed: "+repr(self.last_command))
+        return self.last_command
+
+
+class PressureAllocatorCache(_VerifiedAllocatorCommand):
+    """Explicit finite cleanup after released rasters exceed a private-byte threshold.
+
+    The caller supplies the literal release proof and current measurement. This
+    policy neither releases rasters nor changes a resource limit; the verified
+    public allocator command has no commit-reduction or latency guarantee.
+    """
+    def __init__(self, bridge, *, threshold_bytes=48*2**30//10, max_calls=64,
+                 pins=PINS, hash_file=fingerprint):
+        # Invalid policy must fail before module inspection or any native binding.
+        if type(threshold_bytes) is not int or not 0 < threshold_bytes < 21*2**30//4:
+            raise ValueError("threshold_bytes must be a positive integer below5.25GiB")
+        if type(max_calls) is not int or not 0 < max_calls <= 64:
+            raise ValueError("max_calls must be a positive integer at most64")
+        self._threshold_bytes, self._max_calls = threshold_bytes, max_calls
+        self._calls, self.last_command, self._terminal_failed = 0, None, False
+        super().__init__(bridge, pins=pins, hash_file=hash_file)
+
+    @property
+    def threshold_bytes(self):
+        return self._threshold_bytes
+
+    @property
+    def max_calls(self):
+        return self._max_calls
+
+    @property
+    def calls(self):
+        return self._calls
+
+    @property
+    def command_attempted(self):
+        return self._calls != 0
+
+    def needs_cleanup(self, private_bytes, *, released_rasters=False):
+        if type(private_bytes) is not int or private_bytes < 0:
+            raise ValueError("private_bytes must be a nonnegative integer")
+        if self._terminal_failed:
+            raise RuntimeError("Pressure allocator cleanup is terminal after a failed command")
+        if released_rasters is not True or private_bytes <= self.threshold_bytes:
+            return False
+        if self._calls >= self.max_calls:
+            raise RuntimeError("Pressure allocator cleanup call budget exhausted")
+        return True
+
+    def clean_released_group(self, private_bytes, *, released_rasters=False):
+        if not self.needs_cleanup(private_bytes, released_rasters=released_rasters):
+            return None
+        self._calls += 1  # Account before entering native code, including interruption.
+        self.last_command = None  # A raised new attempt must not retain an earlier success.
+        try:
+            self.last_command = self._command_result()
+            if not self.last_command["accepted"]:
+                raise RuntimeError("Public allocator cleanup failed: "+repr(self.last_command))
+        except BaseException:
+            self._terminal_failed = True
+            raise
         return self.last_command

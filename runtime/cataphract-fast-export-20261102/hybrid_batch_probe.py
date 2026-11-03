@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FROZEN = ROOT / "art/cataphract/production/full_variants_20261028"
 MAX_JOB_BYTES, MAX_PIXELS, MAX_CONTEXTS = 11 * 2**29, 2**20, 8
+PRESSURE_JOB_BYTES = 21 * 2**28  # New finite policy never inherits the historical5.5GiB allowance.
 CORE, HORSES = "core_scale_steel", ("horse_Bay", "horse_White")
 CONTROL_CASES = (CORE, *HORSES)
 RUNTIME_HELPERS = ("hybrid_batch_probe.py", "hybrid_batch.py", "hybrid_probe.py",
@@ -244,6 +245,102 @@ class AllocatorEvidence:
             self.errors, self.state = [repr(error) for error in failures], "FAILED"
         if failures:
             raise ExceptionGroup("Allocator boundary failed", failures)
+
+
+class AllocatorPressureEvidence:
+    """Default-off finite cache cleanup, only after a raster group is released.
+
+    Private commit is a trigger, never a replacement for the enforced whole-Job
+    cap. Cleanup may return NO_EFFECT; this policy makes no RAM or speed claim.
+    """
+    def __init__(self, allocator, original_stage, stages, path, *, job_limit_bytes):
+        if type(job_limit_bytes) is not int or not 0 < job_limit_bytes <= PRESSURE_JOB_BYTES:
+            raise ValueError("Pressure cleanup requires at most5.25GiB whole-Job commit")
+        self.allocator, self.original, self.stages, self.path = allocator, original_stage, stages, Path(path)
+        self.job_limit_bytes = job_limit_bytes
+        self.entered, self.seconds, self.errors, self.state = False, 0., [], "WAITING"
+        self.groups, self.skipped, self.attempts = 0, 0, []
+
+    def memory(self):
+        sample = self.stages.sample()
+        result = {}
+        for key in ("private_bytes", "working_set_bytes", "job_peak_commit_bytes", "job_limit_bytes"):
+            value = sample[key]
+            if type(value) is not int or value < 0:
+                raise RuntimeError("Pressure cleanup requires actual nonnegative integer memory counters")
+            result[key] = value
+        if result["job_limit_bytes"] != self.job_limit_bytes:
+            raise RuntimeError("Pressure cleanup whole-Job cap changed or mismatched START")
+        return result
+
+    def summary(self):
+        return dict(mode="pressure-released", enabled=True, boundary_entered=self.entered,
+            command_attempted=self.allocator.command_attempted, command=self.allocator.last_command,
+            threshold_private_bytes=self.allocator.threshold_bytes, maximum_cleanup_calls=self.allocator.max_calls,
+            cleanup_calls=self.allocator.calls, released_groups=self.groups, skipped_groups=self.skipped,
+            maximum_released_groups=592, hard_job_limit_bytes=self.job_limit_bytes,
+            attempts=self.attempts, policy_seconds=self.seconds, errors=self.errors, state=self.state,
+            proof=self.allocator.proof,
+            limits="One full-inventory PBR2x pose only; after released groups, private commit trigger only; no RAM/quality/time/full-bank claim")
+
+    def write(self):
+        raw = json.dumps(self.summary(), indent=2, allow_nan=False)
+        if len(raw.encode("utf-8")) > 256*1024:
+            raise RuntimeError("Allocator pressure proof exceeds256KiB")
+        self.path.write_text(raw, encoding="utf-8")
+
+    def __call__(self, name, **metadata):
+        self.original(name, **metadata)  # Preserve the complete adapter/image stage before inspection.
+        if name != "after_pool_release":
+            return
+        if self.state == "FAILED":
+            raise RuntimeError("Allocator pressure policy is terminal after failure")
+        began, failures, row = time.monotonic(), [], None
+        try:
+            if metadata.get("released_rasters") is not True:
+                raise RuntimeError("Allocator pressure boundary requires explicit released_rasters=True")
+            self.entered = True
+            if self.groups >= 592:
+                raise RuntimeError("Finite one-pose allocator release-group capacity exceeded")
+            self.groups += 1
+            before = self.memory()
+            if self.allocator.needs_cleanup(before["private_bytes"], released_rasters=True):
+                row = dict(sequence=len(self.attempts)+1, released_group=self.groups,
+                    before=before, after=None, command_attempted=False, command=None, seconds=None)
+                self.attempts.append(row)
+                self.stages("before_allocator_pressure", policy="pressure-released", attempt=row["sequence"])
+                self.state = "CALLING"
+                self.write()  # Flush the pre-call breadcrumb before entering native code.
+                prior_calls = self.allocator.calls
+                try:
+                    self.allocator.clean_released_group(before["private_bytes"], released_rasters=True)
+                finally:
+                    row["command_attempted"] = self.allocator.calls > prior_calls
+                    row["command"] = self.allocator.last_command
+            else:
+                self.skipped += 1
+        except Exception as error:
+            failures.append(error)
+        if row is not None and row["command_attempted"]:
+            try:
+                row["after"] = self.memory()
+                self.stages("after_allocator_pressure", policy="pressure-released", attempt=row["sequence"],
+                    command_attempted=True, command=row["command"])
+            except Exception as error:
+                failures.append(error)
+        elapsed = time.monotonic()-began
+        self.seconds += elapsed
+        if row is not None:
+            row["seconds"] = elapsed
+            row["errors"] = [repr(error) for error in failures]
+        self.errors, self.state = [repr(error) for error in failures], "FAILED" if failures else "ACTIVE"
+        try:
+            self.write()
+        except Exception as error:
+            failures.append(error)
+            self.errors, self.state = [repr(error) for error in failures], "FAILED"
+        if failures:
+            raise ExceptionGroup("Allocator pressure boundary failed", failures)
 
 
 def current_memory_sampler():
@@ -547,13 +644,15 @@ def main():
     parser.add_argument("--geometry-controls", action="store_true")
     parser.add_argument("--max-contexts", type=int, choices=(8, 16, 32), default=MAX_CONTEXTS)
     parser.add_argument("--image-residency", choices=("off", "observe", "inactive"), default="off")
-    parser.add_argument("--allocator-cache", choices=("off", "purge-once"), default="off")
+    parser.add_argument("--allocator-cache", choices=("off", "purge-once", "pressure-released"), default="off")
     parser.add_argument("--metadata-oracle", type=Path, default=None)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
         raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
     if args.allocator_cache != "off" and args.image_residency != "inactive":
-        raise ValueError("Allocator purge-once requires explicit inactive image residency")
+        raise ValueError("Allocator cleanup requires explicit inactive image residency")
+    if args.allocator_cache == "pressure-released" and (not args.full_inventory or args.hybrid1x or args.reuse_cycle):
+        raise ValueError("Allocator pressure trial requires full-inventory one-pose PBR2x")
     out, scratch, cache = validate_paths(args.out, args.scratch, args.cache)
     pins = pin_sources(args.source_ref)
     if args.allocator_cache != "off":
@@ -564,8 +663,14 @@ def main():
     budget = json.loads(args.start_token.read_text(encoding="utf-8"))["jobCommitLimitBytes"]
     if type(budget) is not int or not 0 < budget <= MAX_JOB_BYTES:
         raise RuntimeError("Worker requires at most5.5GiB hard whole-Job commit")
+    if args.allocator_cache == "pressure-released" and budget > PRESSURE_JOB_BYTES:
+        raise RuntimeError("Allocator pressure trial requires at most5.25GiB hard whole-Job commit")
     out.mkdir(parents=True, exist_ok=True)
     sample, startup = current_memory_sampler()
+    if args.allocator_cache == "pressure-released":
+        actual_budget = sample()["job_limit_bytes"]
+        if type(actual_budget) is not int or actual_budget != budget:
+            raise RuntimeError("Allocator pressure actual whole-Job cap must match START")
     stages = StageLog(out/"stages.jsonl", sample)
     result = dict(complete=False, source_ref=args.source_ref, source_files=pins)
     residency, original_stage, cap, allocator_boundary = None, None, None, None
@@ -627,10 +732,15 @@ def main():
             residency.start()
             cap.stage = residency
         before_guard = cap.verify()
-        if args.allocator_cache != "off":
+        if args.allocator_cache == "purge-once":
             from allocator_cache import AllocatorCache, WindowsModules
             allocator_boundary = AllocatorEvidence(AllocatorCache(WindowsModules()), cap.stage, stages,
                                                    out/"allocator_policy.json")
+        elif args.allocator_cache == "pressure-released":
+            from allocator_cache import PressureAllocatorCache, WindowsModules
+            allocator_boundary = AllocatorPressureEvidence(PressureAllocatorCache(WindowsModules()), cap.stage, stages,
+                out/"allocator_policy.json", job_limit_bytes=budget)
+        if allocator_boundary is not None:
             cap.stage = allocator_boundary
         mode = "hybrid1x" if args.hybrid1x else "pbr2x"
         result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
@@ -651,7 +761,8 @@ def main():
             if allocator_boundary is not None:
                 cap.stage = allocator_boundary.original
                 result["allocator_cache"] = allocator_boundary.summary()
-                if allocator_boundary.errors or not allocator_boundary.allocator.command_attempted:
+                if (allocator_boundary.errors or not allocator_boundary.entered or
+                        (args.allocator_cache == "purge-once" and not allocator_boundary.allocator.command_attempted)):
                     result["complete"] = False
             else:
                 result["allocator_cache"] = dict(mode=args.allocator_cache, enabled=args.allocator_cache != "off",
