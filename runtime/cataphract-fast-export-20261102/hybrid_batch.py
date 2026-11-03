@@ -116,6 +116,7 @@ class _Pool:
         self._max_objects = max(len(case["objects"]) for case in self.base_cases.values())
         self._mesh_limit = self.max_contexts*self._max_objects
         self.reader = NativeFieldReader(lambda: bpy.data.images, max_pixels=self.max_pixels)
+        self.render_backend = None
         self.render_catalog = (catalog_factory or SourceRenderCatalog)(self)
 
     def stats(self):
@@ -308,6 +309,8 @@ class _Pool:
 
     def close(self):
         """Release only explicitly owned pool IDs, after source/image bookends."""
+        if getattr(self,"render_backend",None) is not None:
+            raise RuntimeError("Close the active render backend before pool deletion")
         if self._closed:
             return dict(complete=True, already_closed=True, remaining_owned_ids=0)
         objects = list(self._owned["objects"].values())
@@ -382,6 +385,8 @@ class _Pool:
                     ownership_receipts=self._cleanup_records, render_catalog=catalog_cleanup)
 
     def snapshot(self, frame):
+        if getattr(self,"render_backend",None) is not None:
+            raise RuntimeError("Close the active render backend before snapshot deletion")
         if self._closed:
             raise RuntimeError("Closed pool cannot snapshot")
         self._release_meshes(frame)
@@ -606,11 +611,14 @@ class _Pool:
 
     def _render_arm(self, plan, boxes, arm, active):
         scale = 1 if arm == "color1x" else 2
+        backend = getattr(self, "render_backend", None)
+        if backend is not None:
+            backend.validate(arm)
         if (arm not in ("color1x", "pbr2x", "geometry2x") or plan.pixels > self.max_pixels
                 or not 1 <= len(plan.placements) <= self.max_contexts
                 or self.cam.W != self.native_cfg["canvas"]["width"]*scale
                 or self.cam.H != self.native_cfg["canvas"]["height"]*scale
-                or self.s.render.engine != "CYCLES" or self.s.cycles.device != "GPU"
+                or self.s.render.engine != (backend.engine_id if backend is not None else "CYCLES") or self.s.cycles.device != "GPU"
                 or self.s.cycles.samples != 64 or self.s.cycles.use_denoising
                 or self.s.cycles.use_adaptive_sampling or self.s.render.threads != 2 or self.mask_mode != "native"):
             raise RuntimeError("Actual native fixed64 arm/film/context bounds violated")
@@ -663,12 +671,17 @@ class _Pool:
         bpy.context.view_layer.update()
         self.stage("pre_render", arm=arm, width=width, height=height, entries=len(plan.placements), **self.stats())
         began = time.monotonic()
-        bpy.ops.render.render()
+        if backend is None:
+            bpy.ops.render.render()
+        else:
+            fields, _ = backend.render(arm, (width, height))
         seconds = time.monotonic()-began
         self._render_calls += 1
         self.stage("post_render", arm=arm, width=width, height=height, render_seconds=seconds, **self.stats())
         reading = time.monotonic()
-        if arm == "color1x":
+        if backend is not None:
+            pass  # Already copied by the owned engine callback, before job teardown.
+        elif arm == "color1x":
             fields = self.reader.read_rgba(self._owned_field("rgba"), (width, height))
         else:
             fields = self.reader.read_native({name: self._owned_field(name)
@@ -700,7 +713,9 @@ class _Pool:
                 record.update(depth=depth, team=np.clip(eligible, 0, 1)*alpha)
             result[entry] = record
         return result, dict(arm=arm, width=width, height=height, entries=len(plan.placements),
-                            render_seconds=seconds, read_and_crop_seconds=time.monotonic()-reading)
+                            render_seconds=seconds, read_and_crop_seconds=time.monotonic()-reading,
+                            transport="direct" if backend is not None else "exr",
+                            render_includes_field_readback=backend is not None)
 
     def _field_layout(self, saved=None):
         tree = self.s.node_tree

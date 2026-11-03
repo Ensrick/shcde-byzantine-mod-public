@@ -163,6 +163,43 @@ class FakeExecutionInputs:
 
 
 class WorkerTests(unittest.TestCase):
+    def test_backend_scope_covers_each_phase_stream_and_closes_before_snapshots_and_stock_controls(self):
+        events=[];clock=[0.]
+        class Capture(FakeCapture):
+            active=False
+            def snapshot(self,frame):
+                self_test.assertFalse(self.active);events.append(("snapshot",frame));super().snapshot(frame)
+            def stream_views(self,*args,**kwargs):
+                self_test.assertTrue(self.active);events.append(("stream",self.phase))
+                result=super().stream_views(*args,**kwargs);clock[0]+=2.;return result
+            def direct_reference(self,*args,**kwargs):
+                self_test.assertFalse(self.active);events.append(("stock",self.phase));return super().direct_reference(*args,**kwargs)
+        class Scope:
+            def __init__(self,cap,mode,guard):self.cap,self.guard=cap,guard;self.record={};self_test.assertEqual(mode,"pbr2x")
+            def __enter__(self):self.cap.active=True;events.append(("open",self.cap.phase));clock[0]+=10.;return self
+            def __exit__(self,*args):
+                self.guard();events.append(("close",self.cap.phase));self.cap.active=False;self.record["complete"]=True;clock[0]+=20.
+        self_test=self;cap=Capture()
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(probe.time,"monotonic",side_effect=lambda:clock[0]):
+                result,_,_=self.experiment(directory,cap,reuse_cycle=True,backend_scope_factory=Scope,
+                    backend_pre_close=lambda:events.append(("guard",cap.phase)))
+        self.assertTrue(result["complete"],result)
+        self.assertEqual([x for x in events if x[0]!="stock"],
+            [(k,p) for p in (96,97,96) for k in ("snapshot","open","stream","guard","close")])
+        self.assertEqual(len(result["render_backends"]),3)
+        self.assertTrue(all(r["complete"] for r in result["render_backends"]))
+        self.assertTrue(all(p["stream_seconds"]==2. for p in result["passes"]))
+        self.assertTrue(all(p["backend_scope_total_seconds"]==32. for p in result["passes"]))
+
+    def test_direct_backend_rejects_hybrid_or_missing_existing_image_policy_before_source_import(self):
+        for options in ([],["--hybrid1x","--image-residency","observe"]):
+            argv=["worker","--","--start-token","unused","--out","unused","--scratch","unused",
+                  "--source-ref","a"*40,*options]
+            with patch.object(sys,"argv",argv),patch.object(probe,"validate_paths",side_effect=AssertionError("beforepaths")):
+                with self.assertRaisesRegex(ValueError,"PBR2x.*bookends"):
+                    probe.main(backend_scope_factory=lambda *args:None)
+
     def test_allocator_boundary_forwards_image_sweep_before_one_cleanup(self):
         for status in (0, 4):
             with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:

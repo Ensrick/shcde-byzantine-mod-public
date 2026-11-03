@@ -438,6 +438,20 @@ def original_stream():
 
 
 class PoolTests(unittest.TestCase):
+    def test_active_backend_blocks_pool_and_pose_deletion_before_any_release(self):
+        cap=capture(selected=["horse_Bay"])
+        cap.snapshot(96);before=dict(cap.clones);releases=[]
+        cap._release_meshes=lambda *args:releases.append(args)
+        cap.render_backend=object()
+        with self.assertRaisesRegex(RuntimeError,"active render backend.*pool deletion"):
+            cap.close()
+        with self.assertRaisesRegex(RuntimeError,"active render backend.*snapshot deletion"):
+            cap.snapshot(97)
+        self.assertEqual(releases,[])
+        self.assertEqual(cap.clones,before)
+        self.assertEqual(cap.phase,96)
+        self.assertFalse(cap._closed)
+
     def test_default_packets_metadata_and_fields_match_original93413_method(self):
         original = original_stream()
         selected = ["core_lamellar_steel", "horse_Bay"]
@@ -941,6 +955,23 @@ class PoolTests(unittest.TestCase):
             self.assertEqual(events, ["pre_render", "post_render", "after_field_read"])
             self.assertFalse(list(Path(directory).glob("current_z_*")))
             self.assertIn("read_and_crop_seconds", report)
+            direct_calls=[]
+            cap.render_backend=NS(engine_id="OWNED_DIRECT",validate=lambda arm: direct_calls.append(("validate",arm)),
+                render=lambda arm,extent:(direct_calls.append(("render",arm,extent)) or (values,{})))
+            cap.s.render.engine="OWNED_DIRECT"
+            cap.reader=NS(read_native=lambda *args: self.fail("Direct arm used file transport"))
+            runtime.ops.render.render=lambda: self.fail("Direct arm used stock bpy operator")
+            with patch.object(pool,"bpy",runtime):
+                direct,direct_report=cap._render_arm(plan,boxes,"pbr2x",{entry:0})
+                cap.s.render.engine="CYCLES"
+                with self.assertRaisesRegex(RuntimeError,"bounds violated"):
+                    cap._render_arm(plan,boxes,"pbr2x",{entry:0})
+            for key in ("rgba","depth","team"):
+                np.testing.assert_array_equal(direct[entry][key],result[entry][key])
+            self.assertEqual(direct[entry]["origin"],result[entry]["origin"])
+            self.assertEqual(sum(c[0]=="render" for c in direct_calls),1)
+            self.assertEqual(direct_report["transport"],"direct")
+            self.assertTrue(direct_report["render_includes_field_readback"])
 
 
 class DormantParkingTests(unittest.TestCase):

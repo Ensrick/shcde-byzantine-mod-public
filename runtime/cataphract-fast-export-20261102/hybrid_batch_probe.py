@@ -5,6 +5,7 @@ experiment. Pixel arrays live in the adapter's current pool or a few named
 controls, never a retained dictionary of every case/facing.
 """
 import argparse
+from contextlib import nullcontext
 import hashlib
 import importlib.util
 import json
@@ -509,15 +510,19 @@ def compare_records(candidate, reference, width, height, native, np, quantize):
 
 class PoolExperiment:
     def __init__(self, capture, out, cases, frames, np, native, quantize, stage, *, mode="pbr2x",
-                 reuse_cycle=False, geometry_controls=False):
+                 reuse_cycle=False, geometry_controls=False, backend_scope_factory=None, backend_pre_close=None):
         self.cap, self.out, self.cases, self.frames = capture, Path(out), tuple(cases), frames
         self.np, self.native, self.quantize, self.stage = np, native, quantize, stage
         self.mode, self.reuse, self.geometry_controls = mode, reuse_cycle, geometry_controls
+        if backend_scope_factory is not None and (not callable(backend_scope_factory) or not callable(backend_pre_close) or mode!="pbr2x"):
+            raise ValueError("PBR2x backend scope requires its pre-close guard")
+        self.backend_scope_factory,self.backend_pre_close=backend_scope_factory,backend_pre_close
 
     def run(self):
         cap, np = self.cap, self.np
         passes, controls, direct, errors = [], {}, {}, []
         first_hashes, active_sink, partial = None, None, None
+        backend_scopes=[]
         try:
             for index, phase in enumerate((96, 97, 96) if self.reuse else (96,)):
                 label = "pass" + str(index) + "_phase" + str(phase)
@@ -529,7 +534,14 @@ class PoolExperiment:
                                   controls=index == 0, mode=self.mode)
                 active_sink = sink
                 started = time.monotonic()
-                stats = cap.stream_views(sink, mode=self.mode)
+                scope=(self.backend_scope_factory(cap,self.mode,self.backend_pre_close)
+                       if self.backend_scope_factory is not None else None)
+                if scope is not None:backend_scopes.append(scope.record)
+                with scope if scope is not None else nullcontext():
+                    stream_started=time.monotonic() if scope is not None else None
+                    stats = cap.stream_views(sink, mode=self.mode)
+                    pure_stream_seconds=time.monotonic()-stream_started if scope is not None else None
+                scope_seconds=time.monotonic()-started if scope is not None else None
                 rows = sink.finish()
                 hashes = {(row["case"], row["face"]): row["sha256"] for row in rows}
                 repeat = None if index < 2 else dict(compared=len(hashes), changed=sum(
@@ -537,7 +549,8 @@ class PoolExperiment:
                 if index == 0:
                     first_hashes, controls = hashes, sink.control_paths
                 passes.append(dict(phase=phase, snapshot_and_stream_seconds=time.monotonic()-began,
-                    stream_seconds=time.monotonic()-started, packets=rows, stats=stats, repeat96=repeat))
+                    stream_seconds=pure_stream_seconds if scope is not None else time.monotonic()-started,
+                    backend_scope_total_seconds=scope_seconds,packets=rows, stats=stats, repeat96=repeat))
                 active_sink = None
                 del sink
             direct = self.run_controls(controls)
@@ -551,6 +564,7 @@ class PoolExperiment:
                 partial = dict(phase=active_sink.phase, label=active_sink.label, packets=active_sink.rows,
                     missing_views=len(active_sink.expected-active_sink.seen))
         result = dict(passes=passes, controls=direct, errors=errors,
+            render_backends=backend_scopes,
             complete=len(passes) == (3 if self.reuse else 1) and bool(direct) and not errors,
             representation=self.mode, reuse_cycle_measured=self.reuse, partial_pass=partial,
             quality_equivalence_verified=False, complete_bank=False, installed=False,
@@ -633,10 +647,12 @@ class PoolExperiment:
             exact_default_control_fields=(self.mode == "pbr2x" and all(row["fields_exact"] for row in comparisons.values())))
 
 
-def main(*, catalog_factory=None, extra_sources=()):
+def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None):
     """Shared finite runner; explicit catalogs do not replace loading/cleanup code."""
     if catalog_factory is not None and not callable(catalog_factory):
         raise ValueError("Optional render catalog factory must be callable")
+    if backend_scope_factory is not None and not callable(backend_scope_factory):
+        raise ValueError("Optional backend scope factory must be callable")
     extra_sources = tuple(Path(path).resolve() for path in extra_sources)
     if len(extra_sources) > 16 or any(not path.is_relative_to(ROOT) or path.suffix != ".py" for path in extra_sources):
         raise ValueError("At most16 explicit repository Python helper paths required")
@@ -655,6 +671,8 @@ def main(*, catalog_factory=None, extra_sources=()):
     parser.add_argument("--allocator-cache", choices=("off", "purge-once", "pressure-released"), default="off")
     parser.add_argument("--metadata-oracle", type=Path, default=None)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    if backend_scope_factory is not None and (args.hybrid1x or args.image_residency=="off"):
+        raise ValueError("Direct backend requires PBR2x and existing image residency bookends")
     if catalog_factory is not None and (not args.full_inventory or args.hybrid1x):
         raise ValueError("Explicit derived catalog requires full-inventory PBR2x")
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
@@ -770,8 +788,17 @@ def main(*, catalog_factory=None, extra_sources=()):
         if allocator_boundary is not None:
             cap.stage = allocator_boundary
         mode = "hybrid1x" if args.hybrid1x else "pbr2x"
+        def backend_pre_close():
+            source_proof=cap.verify()
+            execution_proof=execution.verify("before_direct_backend_release")
+            proof=residency.manager.finish_bookend()
+            if proof.get("preserved") is not True:
+                raise RuntimeError("Protected image/node/payload pre-close bookend failed")
+            return dict(source_guard=source_proof,execution_inputs=execution_proof,image_bookend=proof)
+        backend_options={} if backend_scope_factory is None else dict(
+            backend_scope_factory=backend_scope_factory,backend_pre_close=backend_pre_close)
         result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
-            mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls).run()
+            mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls,**backend_options).run()
         result.update(source_ref=args.source_ref, source_files=pins)
         result.update(source_ref=args.source_ref, source_files=pins, preparation=preparation,
             source_guard_before=before_guard, selected_cases=list(cases), facings=list(range(8)),
