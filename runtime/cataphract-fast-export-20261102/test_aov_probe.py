@@ -28,6 +28,20 @@ def arrays(color_weight=1., light_weight=1.):
 
 
 class CalibrationTests(unittest.TestCase):
+    def test_actual_slot_iteration_objects_need_only_path(self):
+        class SlotFile:
+            __slots__ = ("path",)
+            def __init__(self):
+                self.path = "unchanged"
+        slots = [SlotFile() for _ in probe.PASS_NAMES]
+        probe.assign_output_paths(NS(file_slots=slots), "fast_horse_Bay_")
+        self.assertEqual([s.path for s in slots], ["fast_horse_Bay_" + n + "_" for n in probe.PASS_NAMES])
+        self.assertTrue(all(not hasattr(s, "name") for s in slots))
+        invalid = [SlotFile()]
+        with self.assertRaisesRegex(RuntimeError, "slot count"):
+            probe.assign_output_paths(NS(file_slots=invalid), "fast_horse_Bay_")
+        self.assertEqual(invalid[0].path, "unchanged")
+
     def test_straight_measured_lobes_reconstruct_combined(self):
         rows = probe.calibrate(arrays(), np)
         self.assertEqual(len(rows), 9)

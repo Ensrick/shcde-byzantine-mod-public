@@ -23,6 +23,16 @@ PASSES = {
     "glossy_indirect": ("use_pass_glossy_indirect", "GlossInd"),
 }
 ALBEDO = "CAT_FAST_BASE_COLOR"
+PASS_NAMES = (*PASSES, "albedo", "coverage")
+
+
+def assign_output_paths(observations, prefix):
+    # file_slots.new() returns a socket; iteration returns SlotFile(path only).
+    slots = list(observations.file_slots)
+    if len(slots) != len(PASS_NAMES):
+        raise RuntimeError("Observational file-slot count differs from semantic pass order")
+    for name, slot in zip(PASS_NAMES, slots):
+        slot.path = prefix + name + "_"
 
 
 def calibrate(arrays, np):
@@ -173,15 +183,14 @@ def main():
     rows = []
     for key in args.cases:
         prefix = "fast_" + key + "_"
-        for slot in observations.file_slots:
-            slot.path = prefix + slot.name + "_"
+        assign_output_paths(observations, prefix)
         render_start = time.monotonic()
         packet, info, (rgba, depth, team) = capture.render(key, args.face)
         rendered = time.monotonic()
         capture.assert_render_isolation()
         arrays = dict(rgba=rgba, depth=depth, team=team)
         extent = (rgba.shape[1], rgba.shape[0])
-        for name in list(PASSES) + ["albedo", "coverage"]:
+        for name in PASS_NAMES:
             paths = list(scratch.glob(prefix + name + "_*.exr"))
             if len(paths) != 1:
                 raise RuntimeError("Expected exactly one observational EXR: " + name)
