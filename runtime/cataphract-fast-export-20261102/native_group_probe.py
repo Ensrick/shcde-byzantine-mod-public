@@ -77,6 +77,12 @@ def run_probe(bpy,graph):
     protected_nodes|={_p(n) for g in data.node_groups for n in g.nodes}
     original_context=context_state(bpy);original_windows=window_state(bpy)
     original_screens={_p(s) for s in data.screens};original_areas={_p(a):a.type for s in data.screens for a in s.areas}
+    initial_ownership=ownership_state(data)
+    def protected_ownership():
+        current=ownership_state(data)
+        return dict(materials=[row for row in current["materials"] if row["pointer"] in protected_mats],
+                    groups=[row for row in current["groups"] if row["pointer"] in protected_groups],
+                    group_node_refs=[row for row in current["group_node_refs"] if row["tree"] in protected_trees])
     result["lifecycle_actions"]=[]
     def observe(action,space=None):
         if len(result["lifecycle_actions"])>=24:raise RuntimeError("Bounded lifecycle diagnostic capacity")
@@ -179,10 +185,11 @@ def run_probe(bpy,graph):
             groups[:]=[g for g in data.node_groups if _p(g) not in prior_groups]
             with bpy.context.temp_override(window=win,screen=screen,area=area,region=region):
                 observe("restore.before",space)
-                # Deliberately retain the failed be31 action order to diagnose
-                # exact native context repopulation before any correction.
-                space.path.clear();observe("restore.path_clear",space)
+                # path.clear invokes tree_update and context re-query. Restore
+                # its original tree type first, so it cannot repopulate a shader
+                # Material into the originally empty Geometry editor.
                 space.tree_type=original_editor["tree_type"];observe("restore.tree_type",space)
+                space.path.clear();observe("restore.path_clear",space)
                 space.pin=original_editor["pin"];observe("restore.pin",space)
             result["editor_restored"]=editor_state(space)==original_editor
             result["native_context"]["after"]=editor_state(space)
@@ -213,6 +220,19 @@ def run_probe(bpy,graph):
                     or not result.get("editor_restored",source is None)
                     or not result["context_restored"] or not result["window_screen_area_identity_unchanged"]):
                 raise RuntimeError("Native probe retained external users/context; preserve IDs")
+            if protected_ownership()!=initial_ownership:
+                raise RuntimeError("Protected Main ID users/extra-user/node owners changed; preserve IDs")
+            # Native ED_node_tree_push sets extra-user retention intent. It
+            # recreates one user when the last real node ref drops. Clear only
+            # this owned group's public retention property after ALL identities,
+            # real node-owner counts, protected IDs and editor state passed.
+            # Never use user_clear, which would erase true reference counts.
+            for group in groups:
+                observe("cleanup.extra_user_before")
+                expected=refs[_p(group)];group.use_extra_user=False
+                observe("cleanup.extra_user_after")
+                if group.use_extra_user or group.users!=expected:
+                    raise RuntimeError("Public extra-user clear changed true group users; preserve remaining IDs")
             for material in mats:
                 name=material.name;data.materials.remove(material,do_unlink=False)
                 observe("cleanup.material_removed."+name)
@@ -222,8 +242,11 @@ def run_probe(bpy,graph):
                 observe("cleanup.group_removed")
             if ({_p(m) for m in data.materials}!=protected_mats or {_p(g) for g in data.node_groups}!=protected_groups):
                 raise RuntimeError("Unexpected protected Main ID delta after cleanup")
+            if ownership_state(data)!=initial_ownership:
+                raise RuntimeError("Protected Main ownership lifecycle changed after cleanup")
             result["cleanup"]=dict(removed_materials=len(mids),removed_groups=len(gids),whole_preflight=True,
-                                    protected_main_ids_exact=True)
+                                    protected_main_ids_exact=True,protected_main_ownership_exact=True,
+                                    owned_public_extra_user_cleared=len(gids))
         except BaseException as error:
             result.update(cleanup_error=repr(error),native_api_supported=False)
     return result

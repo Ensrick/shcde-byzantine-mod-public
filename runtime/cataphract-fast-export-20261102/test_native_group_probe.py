@@ -125,6 +125,13 @@ class Tests(unittest.TestCase):
     def run_quiet(self,bpy):
         with redirect_stdout(io.StringIO()):return subject.run_probe(bpy,graph)
 
+    def frozen_probe(self,ref):
+        relative="runtime/cataphract-fast-export-20261102/native_group_probe.py"
+        raw=subprocess.check_output(["git","-C",str(HERE.parents[1]),"show",ref+":"+relative])
+        namespace={"__file__":str(HERE/"native_group_probe.py"),"__name__":"frozen_native_group_control"}
+        exec(compile(raw,"frozen_native_group_probe.py","exec"),namespace)
+        return namespace["run_probe"]
+
     def test_native_operator_boundary_and_full_owned_cleanup(self):
         bpy=Native();before=subject.context_state(bpy);result=self.run_quiet(bpy)
         self.assertTrue(result["native_api_supported"],result)
@@ -134,7 +141,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["native_moved_node_identity_count"],4)
         self.assertEqual(result["original_outward_edges_exact"],3);self.assertEqual(result["internal_link_count"],1)
         self.assertTrue(result["moved_node_fields_and_internal_links_exact"])
-        self.assertEqual(result["cleanup"],dict(removed_materials=3,removed_groups=1,whole_preflight=True,protected_main_ids_exact=True))
+        self.assertEqual(result["cleanup"],dict(removed_materials=3,removed_groups=1,whole_preflight=True,
+            protected_main_ids_exact=True,protected_main_ownership_exact=True,owned_public_extra_user_cleared=1))
         self.assertEqual(subject.context_state(bpy),before);self.assertEqual(bpy.data.materials,[]);self.assertEqual(bpy.data.node_groups,[])
         self.assertLessEqual(len(result["lifecycle_actions"]),24)
         actions={row["action"]:row for row in result["lifecycle_actions"]}
@@ -217,40 +225,61 @@ class Tests(unittest.TestCase):
         result=self.run_quiet(bpy)
         self.assertFalse(result["window_screen_area_identity_unchanged"]);self.assertEqual(bpy.data.deletions,[])
 
-    def test_exact_native_geometry_restore_RED_records_context_repopulation_and_refuses_deletion(self):
-        bpy=Native(native_lifecycle=True,geometry=True,repopulate=True);result=self.run_quiet(bpy)
-        self.assertTrue(result["standalone"] and result["assignable"])
-        self.assertEqual(result["failing_stage"],"editor.restore");self.assertFalse(result["editor_restored"])
-        self.assertTrue(result["context_restored"] and result["window_screen_area_identity_unchanged"])
-        self.assertEqual(bpy.data.deletions,[])
-        actions={row["action"]:row for row in result["lifecycle_actions"]}
+    def test_exact_native_geometry_same_fixture_frozen2f3c_RED_candidate_GREEN(self):
+        old=Native(native_lifecycle=True,geometry=True,repopulate=True)
+        with redirect_stdout(io.StringIO()):red=self.frozen_probe("2f3c4bcd534eedf53f59f6722dffe9c892858d4b")(old,graph)
+        self.assertTrue(red["standalone"] and red["assignable"])
+        self.assertEqual(red["failing_stage"],"editor.restore");self.assertFalse(red["editor_restored"])
+        self.assertEqual(old.data.deletions,[])
+        actions={row["action"]:row for row in red["lifecycle_actions"]}
         state=actions["restore.path_clear"]["editor"]
-        self.assertEqual(state["tree"],bpy.context_material.node_tree.as_pointer())
+        self.assertEqual(state["tree"],old.context_material.node_tree.as_pointer())
         self.assertEqual(state["tree_type"],"ShaderNodeTree")
         self.assertEqual(actions["restore.tree_type"]["editor"]["tree"],state["tree"])
         self.assertTrue(actions["group_make.after"]["ownership"]["groups"][0]["extra_user"])
-        self.assertIn("external users/context",result["cleanup_error"])
+        self.assertIn("external users/context",red["cleanup_error"])
+        bpy=Native(native_lifecycle=True,geometry=True,repopulate=True)
+        protected=subject.ownership_state(bpy.data);result=self.run_quiet(bpy)
+        self.assertTrue(result["native_api_supported"],result)
+        self.assertTrue(result["editor_restored"] and result["context_restored"])
+        self.assertEqual(subject.ownership_state(bpy.data),protected)
+        names=[row["action"] for row in result["lifecycle_actions"]]
+        self.assertLess(names.index("restore.tree_type"),names.index("restore.path_clear"))
+        self.assertFalse(bpy.context_material.node_tree.use_extra_user)
 
     def test_preserved_be31_same_fixture_RED_partial_cleanup_then_candidate_refuses(self):
-        repo=HERE.parents[1];relative="runtime/cataphract-fast-export-20261102/native_group_probe.py"
-        raw=subprocess.check_output(["git","-C",str(repo),"show",
-            "be31ae05f6c465ebb6fb28c8cea0cfa3e4997323:"+relative])
-        namespace={"__file__":str(HERE/"native_group_probe.py"),"__name__":"frozen_be31_control"}
-        exec(compile(raw,"frozen_be31_native_group_probe.py","exec"),namespace)
         old=Native(native_lifecycle=True,geometry=True,repopulate=True)
-        with redirect_stdout(io.StringIO()):red=namespace["run_probe"](old,graph)
+        with redirect_stdout(io.StringIO()):red=self.frozen_probe("be31ae05f6c465ebb6fb28c8cea0cfa3e4997323")(old,graph)
         self.assertFalse(red["editor_restored"]);self.assertIn("retained users",red["cleanup_error"])
         self.assertEqual([kind for kind,pointer in old.data.deletions],["material"]*3)
         candidate=Native(native_lifecycle=True,geometry=True,repopulate=True);observed=self.run_quiet(candidate)
-        self.assertFalse(observed["editor_restored"]);self.assertEqual(candidate.data.deletions,[])
+        self.assertTrue(observed["editor_restored"]);self.assertTrue(observed["cleanup"]["protected_main_ownership_exact"])
 
-    def test_exact_native_extra_user_RED_survives_last_real_node_owner(self):
-        bpy=Native(native_lifecycle=True);result=self.run_quiet(bpy)
-        self.assertTrue(result["editor_restored"])
-        self.assertFalse(result["native_api_supported"]);self.assertIn("retained users",result["cleanup_error"])
-        final=result["lifecycle_actions"][-1]["ownership"]
+    def test_exact_native_extra_user_same_fixture_frozen2f3c_RED_candidate_GREEN(self):
+        old=Native(native_lifecycle=True)
+        with redirect_stdout(io.StringIO()):red=self.frozen_probe("2f3c4bcd534eedf53f59f6722dffe9c892858d4b")(old,graph)
+        self.assertTrue(red["editor_restored"])
+        self.assertFalse(red["native_api_supported"]);self.assertIn("retained users",red["cleanup_error"])
+        final=red["lifecycle_actions"][-1]["ownership"]
         self.assertEqual(final["materials"],[]);self.assertEqual(final["group_node_refs"],[])
         self.assertEqual(final["groups"][0]["users"],1);self.assertTrue(final["groups"][0]["extra_user"])
+        bpy=Native(native_lifecycle=True);result=self.run_quiet(bpy)
+        self.assertTrue(result["native_api_supported"],result)
+        actions={row["action"]:row for row in result["lifecycle_actions"]}
+        before=actions["cleanup.extra_user_before"]["ownership"]["groups"][0]
+        after=actions["cleanup.extra_user_after"]["ownership"]["groups"][0]
+        self.assertTrue(before["extra_user"]);self.assertFalse(after["extra_user"])
+        self.assertEqual(before["users"],2);self.assertEqual(after["users"],2)
+        self.assertEqual(bpy.data.node_groups,[])
+
+    def test_external_user_or_protected_main_delta_refuses_even_extra_user_clear(self):
+        for change in (lambda b,t,g:setattr(g,"users",g.users+1),
+                       lambda b,t,g:setattr(b.context_material.node_tree,"use_extra_user",True)):
+            bpy=Native(native_lifecycle=True,geometry=True,repopulate=True);bpy.operator.fail=change
+            result=self.run_quiet(bpy)
+            self.assertFalse(result["native_api_supported"]);self.assertEqual(bpy.data.deletions,[])
+            self.assertNotIn("cleanup.extra_user_after",[row["action"] for row in result["lifecycle_actions"]])
+            self.assertTrue(bpy.data.node_groups[0].use_extra_user)
 
     def test_main_gates_before_bpy_and_no_UI_or_render_calls(self):
         tree=ast.parse(Path(subject.__file__).read_text());main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main")
