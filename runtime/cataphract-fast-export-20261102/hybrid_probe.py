@@ -1,10 +1,11 @@
 """One-pose native PBR1x color plus emission2x fields experiment, not a bank.
 
-Eleven original direct renders retain the source motion/material inputs. The
+Fourteen original direct renders retain the source motion/material inputs. The
 emission arm changes only temporary derived closure copies, never source graphs
 or images. Native field equality and appearance are hypotheses measured here.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -15,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASE, ROLES = "core_scale_steel", ("core", "horse", "shield")
 AOVS = {"CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT"}
+RECIPES = ("AUTO", "NONE")
 
 
 def aov_signature(material):
@@ -31,11 +33,73 @@ def aov_signature(material):
     return rows
 
 
+def shader_signature(material):
+    """Bookend source shader controls without opening/decoding any image buffer."""
+    def value(socket):
+        raw = getattr(socket, "default_value", None)
+        if raw is None or isinstance(raw, (bool, int, float, str)):
+            return raw
+        return list(raw)
+    nodes = []
+    for node in material.node_tree.nodes:
+        row = dict(name=node.name, type=node.bl_idname,
+            inputs=[(s.identifier, value(s)) for s in node.inputs.values()],
+            outputs=[(s.identifier, value(s)) for s in node.outputs.values()])
+        for name in ("operation", "blend_type", "data_type", "attribute_name", "interpolation",
+                     "projection", "extension", "distribution"):
+            if hasattr(node, name):
+                row[name] = getattr(node, name)
+        image = getattr(node, "image", None)
+        if image:
+            row["image"] = (image.as_pointer(), image.filepath, image.alpha_mode, image.colorspace_settings.name)
+        nodes.append(row)
+    links = [(link.from_node.name, link.from_socket.identifier, link.to_node.name, link.to_socket.identifier)
+             for link in material.node_tree.links]
+    payload = dict(nodes=nodes, links=links, emission_sampling=material.cycles.emission_sampling)
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def white_geometry_material(source, derived, sampling):
+    """Whiten ONLY helper-created emission closures; preserve authored branches."""
+    if sampling not in RECIPES:
+        raise ValueError("Only explicit AUTO/NONE geometry-light sampling recipes allowed")
+    prop = derived.cycles.bl_rna.properties.get("emission_sampling")
+    supported = {item.identifier for item in prop.enum_items} if prop is not None and prop.type == "ENUM" else set()
+    if (prop is None or prop.type != "ENUM" or prop.is_readonly
+            or not set(RECIPES) <= supported):
+        raise RuntimeError("Installed material emission_sampling RNA lacks writable AUTO/NONE")
+    original_emission = {node.name for node in source.node_tree.nodes if node.type == "EMISSION"}
+    created = [node for node in derived.node_tree.nodes if node.type == "EMISSION" and node.name not in original_emission]
+    if not created:
+        raise ValueError("Mask helper created no distinct emission closure to whiten")
+    changed = []
+    for node in created:
+        color, strength = node.inputs["Color"], node.inputs["Strength"]
+        if strength.links or strength.default_value != 1:
+            raise ValueError("Unexpected helper emission strength; retain failed candidate")
+        removed = len(color.links)
+        for link in list(color.links):
+            derived.node_tree.links.remove(link)
+        color.default_value = (1., 1., 1., 1.)
+        if color.links or tuple(color.default_value) != (1., 1., 1., 1.):
+            raise RuntimeError("Helper emission white-color readback failed")
+        changed.append(dict(name=node.name, removed_eligibility_color_links=removed, color=list(color.default_value)))
+    inherited = derived.cycles.emission_sampling
+    derived.cycles.emission_sampling = sampling
+    if derived.cycles.emission_sampling != sampling:
+        raise RuntimeError("Derived emission sampling readback differs")
+    return dict(helper_created_emissions=changed, inherited_emission_sampling=inherited,
+                actual_emission_sampling=derived.cycles.emission_sampling,
+                material_sampling_rna=dict(type=prop.type, writable=not prop.is_readonly,
+                                           supported_modes=sorted(supported)))
+
+
 class DerivedEmissionScope:
     """Swap only the derived lookup; restore clone object-slot bindings exactly."""
-    def __init__(self, capture, copy_mask, remove_material):
+    def __init__(self, capture, copy_mask, remove_material, *, emission_sampling="AUTO"):
         self.cap, self.copy_mask, self.remove = capture, copy_mask, remove_material
         self.original, self.copies, self.routes, self.bindings = capture.materials, [], [], []
+        self.sampling, self.before = emission_sampling, {}
 
     def __enter__(self):
         cap = self.cap
@@ -55,14 +119,19 @@ class DerivedEmissionScope:
         try:
             for key, material in self.original.items():
                 before = aov_signature(material)
+                self.before[key] = shader_signature(material)
                 copy, route = self.copy_mask(material)
                 if copy.as_pointer() in source_ids | derived_ids or copy.as_pointer() in {m.as_pointer() for m in self.copies}:
                     raise ValueError("Mask helper did not return a distinct derived material")
                 self.copies.append(copy)
+                geometry = white_geometry_material(material, copy, self.sampling)
                 if aov_signature(material) != before or aov_signature(copy) != before:
                     raise ValueError("Mask helper changed native AOV wiring")
+                if shader_signature(material) != self.before[key]:
+                    raise ValueError("Mask helper changed the protected PBR shader graph")
                 replacement[key] = copy
-                self.routes.append(dict(source_key=key, material=material.name, derived=copy.name, route=route))
+                self.routes.append(dict(source_key=key, material=material.name, derived=copy.name, route=route,
+                                        geometry=geometry, source_shader_before=self.before[key]))
             cap.materials = replacement
             return self
         except Exception:
@@ -72,6 +141,16 @@ class DerivedEmissionScope:
     def __exit__(self, kind, error, tb):
         self.cap.materials = self.original
         errors = []
+        for key, before in self.before.items():
+            try:
+                after = shader_signature(self.original[key])
+                for row in self.routes:
+                    if row["source_key"] == key:
+                        row["source_shader_after"] = after
+                if after != before:
+                    errors.append("protected PBR shader graph changed: " + str(key))
+            except Exception as failure:
+                errors.append("source graph bookend: " + repr(failure))
         for slot, material in self.bindings:
             try:
                 slot.material = material
@@ -145,7 +224,7 @@ class HybridComparison:
         cap, np, native = self.cap, self.np, self.native
         camera = sampling = None
         rows, fields, aliases, errors, equality, comparisons, packets = [], {}, [], [], {}, {}, []
-        routes, support = [], {}
+        routes, support, recipe_equal, recipe_comparison = {}, {}, {}, {}
         try:
             sampling, camera = self.sampling_scope(cap.s), native.PixelScale(cap)
             base = cap.cases[CASE]
@@ -173,11 +252,11 @@ class HybridComparison:
                 fields[arm, role] = record
                 name = arm + "_" + role
                 np.savez_compressed(self.out/(name + ".npz"), **record)
-                if arm in ("pbr2x", "geometry2x") and role != "whole":
+                if (arm == "pbr2x" or arm.startswith("geometry_")) and role != "whole":
                     (self.out/(name + ".cly")).write_bytes(packet)
                     packets.append(name + ".cly")
                 timing_stage = ("first_cold_pbr_call" if not rows else
-                    "first_geometry_material_call" if arm == "geometry2x" and role == "core" else
+                    "first_geometry_material_call" if arm.startswith("geometry_") and role == "core" else
                     "subsequent_direct_call_same_material_family")
                 rows.append(dict(arm=arm, role=role, native_info=info,
                     render_and_fields_seconds=seconds, warm_sequence_index=len(rows),
@@ -190,28 +269,8 @@ class HybridComparison:
                 for role, key in zip(("whole", *ROLES), (CASE, *aliases)):
                     render("pbr" + str(scale) + "x", role, key)
             camera.set(2)
-            with DerivedEmissionScope(cap, self.copy_mask, self.remove_material) as emission:
-                routes = emission.routes
-                for role, key in zip(ROLES, aliases):
-                    render("geometry2x", role, key)
-            hybrids = []
-            for role in ROLES:
-                equality[role] = field_equality(fields["pbr2x", role], fields["geometry2x", role], np)
-                record, support[role] = nearest_color(fields["pbr1x", role], fields["geometry2x", role],
-                                                      cap.cam.W, cap.cam.H, native, np)
-                hybrids.append(record)
-                np.savez_compressed(self.out/("hybrid2x_" + role + ".npz"), **record)
-                packet, info = self.encode(record["rgba"], record["depth"], record["team"], record["origin"])
-                if info["scale"] != 2:
-                    raise RuntimeError("Original CLY1 encoder must retain scale2")
-                name = "hybrid2x_" + role + ".cly"
-                (self.out/name).write_bytes(packet)
-                packets.append(name)
             width, height = cap.cam.W, cap.cam.H
-            composed, alphas = native.compose(hybrids, width, height, np)
-            composed = native.native_grid(composed, 2, np)
-            alphas = np.stack([native.native_grid(alpha, 2, np) for alpha in alphas])
-            full = {"hybrid": composed}
+            full = {}
             for scale in (1, 2):
                 factor = 2//scale
                 full["whole"+str(scale)] = native.native_grid(native.field_canvas(
@@ -219,13 +278,41 @@ class HybridComparison:
                 body, _ = native.compose([fields["pbr"+str(scale)+"x", role] for role in ROLES],
                                            width//factor, height//factor, np)
                 full["composed"+str(scale)] = native.native_grid(body, scale, np)
-            for reference in ("whole1", "whole2", "composed2"):
-                target = full[reference]
-                covered = (target[:, :, 3] > 0) | (composed[:, :, 3] > 0)
-                opaque = (target[:, :, 3] >= 254.5/255) & (composed[:, :, 3] >= 254.5/255)
-                delta = composed[:, :, :3]-target[:, :, :3]
-                comparisons[reference] = dict(native.contact_metrics(target, composed, alphas, np),
-                    rgb_occupied=self.error_stats(delta, covered, np), rgb_opaque=self.error_stats(delta, opaque, np))
+            for recipe in RECIPES:
+                arm = "geometry_" + recipe.lower() + "2x"
+                with DerivedEmissionScope(cap, self.copy_mask, self.remove_material,
+                                          emission_sampling=recipe) as emission:
+                    routes[recipe] = emission.routes
+                    for role, key in zip(ROLES, aliases):
+                        render(arm, role, key)
+                hybrids, equality[recipe], support[recipe] = [], {}, {}
+                for role in ROLES:
+                    equality[recipe][role] = field_equality(fields["pbr2x", role], fields[arm, role], np)
+                    record, support[recipe][role] = nearest_color(fields["pbr1x", role], fields[arm, role],
+                                                                  width, height, native, np)
+                    hybrids.append(record)
+                    prefix = "hybrid_" + recipe.lower() + "2x_" + role
+                    np.savez_compressed(self.out/(prefix + ".npz"), **record)
+                    packet, info = self.encode(record["rgba"], record["depth"], record["team"], record["origin"])
+                    if info["scale"] != 2:
+                        raise RuntimeError("Original CLY1 encoder must retain scale2")
+                    (self.out/(prefix + ".cly")).write_bytes(packet)
+                    packets.append(prefix + ".cly")
+                recipe_equal[recipe] = all(row["raw_and_encoded_fields_exact"] for row in equality[recipe].values())
+                composed, alphas = native.compose(hybrids, width, height, np)
+                composed = native.native_grid(composed, 2, np)
+                alphas = np.stack([native.native_grid(alpha, 2, np) for alpha in alphas])
+                full["hybrid_" + recipe.lower()] = composed
+                comparisons[recipe] = {}
+                for reference in ("whole1", "whole2", "composed2"):
+                    target = full[reference]
+                    covered = (target[:, :, 3] > 0) | (composed[:, :, 3] > 0)
+                    opaque = (target[:, :, 3] >= 254.5/255) & (composed[:, :, 3] >= 254.5/255)
+                    delta = composed[:, :, :3]-target[:, :, :3]
+                    comparisons[recipe][reference] = dict(native.contact_metrics(target, composed, alphas, np),
+                        rgb_occupied=self.error_stats(delta, covered, np), rgb_opaque=self.error_stats(delta, opaque, np))
+            recipe_comparison = {role: field_equality(fields["geometry_auto2x", role],
+                                   fields["geometry_none2x", role], np) for role in ROLES}
             np.savez_compressed(self.out/"native_comparisons.npz", **full)
         except Exception as error:
             errors.append(repr(error))
@@ -240,9 +327,15 @@ class HybridComparison:
             for key in aliases:
                 cap.cases.pop(key)
         result = dict(renders=rows, geometry_field_equality=equality, comparisons=comparisons,
-            geometry_fields_exact=len(equality) == 3 and all(row["raw_and_encoded_fields_exact"] for row in equality.values()),
+            geometry_fields_exact=len(recipe_equal) == 2 and all(recipe_equal.values()),
+            geometry_recipe_fields_exact=recipe_equal, auto_vs_none_field_equality=recipe_comparison,
             emission_material_routes=routes, unsupported_2x_color_samples=support, partial_packets=packets,
-            errors=errors, complete=len(rows) == 11 and len(comparisons) == 3 and not errors)
+            field_gate="Exact native raw/half/mm equality; nonzero differences remain failures, no relaxed tolerance",
+            repeated_pbr_depth_bound_measured=False,
+            errors=errors, complete=len(rows) == 14 and len(comparisons) == 2
+                                    and all(len(value) == 3 for value in comparisons.values()) and not errors)
+        result["recipe_timings"] = {recipe: [row["render_and_fields_seconds"] for row in rows
+            if row["arm"] == "geometry_" + recipe.lower() + "2x"] for recipe in RECIPES}
         try:
             result["source_guard"] = cap.verify()
         except Exception as error:
@@ -285,12 +378,14 @@ def main():
     cap.assert_render_isolation()
     result = HybridComparison(cap, np, out, native, SamplingScope, error_stats, copy_mask,
                               lambda material: bpy.data.materials.remove(material), encode).run()
-    result.update(schema="cat-fast-hybrid-native-fields/1", action="lance_walk", phase=96, facing=0,
+    result.update(schema="cat-fast-hybrid-native-fields/2", action="lance_walk", phase=96, facing=0,
         source_frame=item["frames"][96], case=CASE, total_seconds=time.monotonic()-began,
         complete_bank=False, quality_equivalence_verified=False, promoted=False,
         reference1_scope="Fresh native1x wholeactor at accepted first-test pixel density; not accepted first-test byte comparison",
         limits=["One pose/facing/context; no animation/all-variant, shadow, bank or installation qualification",
             "Emission Alpha/AOV equality is measured, not presumed from closure conversion",
+            "Only helper-created emission becomes constant white; AUTO/NONE material sampling measured separately",
+            "Any nonexact raw native depth remains a failed equality gate; no repeated-PBR noise bound is inferred",
             "Existing original scale2 CLY1 encoder only; partial diagnostic packets are not a bank",
             "Cold and warm direct timings do not prove tiled/full-export performance"])
     (out/"COMPARISON.json").write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
