@@ -5,10 +5,12 @@ mesh extraction is used. Root must qualify this path on a tiny frozen input
 before an actor trial. A successful numeric run is not a quality/speed gate.
 """
 import argparse
+import ast
 from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import time
 import traceback
@@ -23,6 +25,7 @@ MAX_INPUT_BYTES = 512 * 2**20
 MAX_JSON_BYTES = 8 * 2**20
 MAX_FROZEN_WITNESS_BYTES = 128 * 2**20
 MAX_REPORT_BYTES = 2 * 2**20
+FROZEN_HELPER = "runtime/cataphract-fast-export-20261102/frozen_pose.py"
 CROP_FIELDS = ("use_border", "use_crop_to_border", "border_min_x", "border_max_x", "border_min_y", "border_max_y")
 NATIVE = (("rgba", "Image"), ("z", "Depth"), ("zaid", "CAT_NATIVE_Z"),
           ("team", "CAT_NATIVE_TEAM"), ("weight", "CAT_NATIVE_WEIGHT"))
@@ -106,9 +109,78 @@ def validate_crop(crop, *, tiny=False):
     return dict(width=width, height=height, pixels=pixels, reserved_peak_output_bytes=reserve)
 
 
+def producer_ast(source):
+    """Retain every producer statement and Loader header; permit inert defs only."""
+    tree = ast.parse(source)
+    loaders = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "FrozenPoseLoader"]
+    need(len(loaders) == 1, "Exactly one top-level FrozenPoseLoader required")
+    loader = loaders[0]
+    need(not loader.decorator_list and not loader.bases and not loader.keywords
+         and not getattr(loader, "type_params", ()), "Loader class header must be inert and unchanged")
+    for index, node in enumerate(loader.body):
+        if index == 0 and isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+            continue
+        need(isinstance(node, ast.FunctionDef), "Loader class body must contain only inert method definitions")
+        need(node.name not in ("__slots__", "__qualname__", "__classcell__"),
+             "Loader method name must not invoke class-namespace construction policy")
+        args = node.args
+        need(not node.decorator_list and not args.defaults and not any(value is not None for value in args.kw_defaults)
+             and node.returns is None and not getattr(node, "type_params", ())
+             and all(arg.annotation is None for arg in (*args.posonlyargs, *args.args, *args.kwonlyargs,
+                 *((args.vararg,) if args.vararg else ()), *((args.kwarg,) if args.kwarg else ()))),
+             "Loader method definition must have no executable defaults/decorators/annotations")
+    loader.body = [ast.Pass()]
+    need(not any(isinstance(node, ast.Name) and node.id == "FrozenPoseLoader" for node in ast.walk(tree)),
+         "Producer module must not reference Loader outside its class")
+    return ast.dump(tree, include_attributes=False)
+
+
+def verify_producer_sources(cpu, consumer_source_ref, *, root=ROOT):
+    """Historical producer proof is separate from the current committed consumer."""
+    from execution_inputs import git_blob, logical_path
+    from hybrid_batch_probe import pin_sources
+    need(isinstance(consumer_source_ref, str) and re.fullmatch("[0-9a-f]{40}", consumer_source_ref),
+         "Explicit complete committed consumer source reference required")
+    producer_ref, pins = cpu["source_ref"], cpu["source_files"]
+    need(isinstance(producer_ref, str) and re.fullmatch("[0-9a-f]{40}", producer_ref),
+         "Complete historical producer source reference required")
+    need(isinstance(pins, dict) and 0 < len(pins) <= 160, "Bounded CPU executed-source proof required")
+    keys = [logical_path(key) for key in pins]
+    need(FROZEN_HELPER in pins, "CPU frozen helper source pin required")
+    root = Path(root).resolve()
+    current = pin_sources(consumer_source_ref, paths=[root / FROZEN_HELPER], root=root)[FROZEN_HELPER]
+    others = [key for key in keys if key != FROZEN_HELPER]
+    need(pin_sources(producer_ref, paths=[root / key for key in others], root=root) ==
+         {key: pins[key] for key in others}, "CPU executed source files changed since extraction")
+    original = cpu["schema"] == "cat-shield-frozen-extract/1"
+    proof = dict(producer_source_ref=producer_ref, consumer_source_ref=consumer_source_ref,
+        source_file_count=len(pins), helper_path=FROZEN_HELPER, historical_helper=pins[FROZEN_HELPER],
+        current_consumer_helper=current, current_loader_native_qualified=False)
+    if current == pins[FROZEN_HELPER]:
+        need(pin_sources(producer_ref, paths=[root / FROZEN_HELPER], root=root)[FROZEN_HELPER] == current,
+             "CPU executed helper differs from historical committed producer")
+        return dict(proof, mode="strict_current_sources")
+    need(original, "Tiny producer executes Loader and requires strict current source matching")
+    historical = git_blob(root, producer_ref, FROZEN_HELPER)
+    need(dict(bytes=len(historical), sha256=hashlib.sha256(historical).hexdigest()) == pins[FROZEN_HELPER],
+         "Historical committed helper bytes/SHA differ from CPU producer pin")
+    # Current raw bytes already match the explicit consumer commit through the
+    # existing pin_sources policy. No witness, source field or expected value is rebased.
+    current_raw = (root / FROZEN_HELPER).read_bytes()
+    need(dict(bytes=len(current_raw), sha256=hashlib.sha256(current_raw).hexdigest()) == current,
+         "Current consumer helper changed during compatibility proof")
+    before, after = producer_ast(historical), producer_ast(current_raw)
+    need(before == after, "Producer AST outside FrozenPoseLoader changed")
+    return dict(proof, mode="historical_original_producer_current_loader",
+        historical_git_blob_exact=True, producer_ast_outside_loader_exact=True,
+        loader_header_exact=True, loader_definitions_inert=True,
+        qualification_scope="Historical original CPU producer only; current Loader requires its separate native gate")
+
+
 class FrozenRenderInput:
     """Separate truthful adapter; never turn an incomplete CPU result green."""
-    def __init__(self, path):
+    def __init__(self, path, *, consumer_source_ref):
+        self.consumer_source_ref = consumer_source_ref
         self.path = Path(path).resolve()
         self.manifest_pin = pin(self.path, 128 * 1024)
         self.value = read_json(self.path)
@@ -159,16 +231,12 @@ class FrozenRenderInput:
         actual = pin(self.blend, MAX_INPUT_BYTES)
         need(actual == self.value["frozen_file"] and
              {key: actual[key] for key in ("bytes", "sha256")} == self.expected["file"], "Frozen native file changed")
-        from hybrid_batch_probe import pin_sources
-        cpu_pins = self.cpu["source_files"]
-        need(isinstance(cpu_pins, dict) and 0 < len(cpu_pins) <= 160, "Bounded CPU executed-source proof required")
-        need(pin_sources(self.cpu["source_ref"], paths=[ROOT / path for path in cpu_pins]) == cpu_pins,
-             "CPU executed source files changed since extraction")
+        sources = verify_producer_sources(self.cpu, self.consumer_source_ref)
         return dict(complete=True, adapter=self.manifest_pin, cpu_receipt=self.value["cpu_receipt"],
-                    frozen_file=actual, kind=self.value["kind"])
+                    frozen_file=actual, kind=self.value["kind"], producer_consumer_sources=sources)
 
 
-def write_input_manifest(cpu_path, destination, *, kind="original_shield", tiny_crop=None):
+def write_input_manifest(cpu_path, destination, *, consumer_source_ref, kind="original_shield", tiny_crop=None):
     """Host-only adapter preparation; no Blender import, copy, or qualification."""
     cpu_path, destination = Path(cpu_path).resolve(), Path(destination).resolve()
     need(kind in ("original_shield", "tiny_api") and cpu_path.is_relative_to(WORK.resolve())
@@ -202,7 +270,7 @@ def write_input_manifest(cpu_path, destination, *, kind="original_shield", tiny_
     raw = (json.dumps(value, indent=2, allow_nan=False) + "\n").encode()
     need(len(raw) <= 128 * 1024, "Bounded input adapter required")
     with destination.open("xb") as stream: stream.write(raw)
-    FrozenRenderInput(destination)  # Same complete admission as the native consumer.
+    FrozenRenderInput(destination, consumer_source_ref=consumer_source_ref)  # Same admission as the native consumer.
     return value
 
 
@@ -616,7 +684,7 @@ def main():
     budget = validate_budget(await_budget(args.start_token))
     sample, startup = current_memory_sampler()
     need(sample()["job_limit_bytes"] == budget, "Actual whole Job differs from START")
-    source = FrozenRenderInput(args.input_manifest)
+    source = FrozenRenderInput(args.input_manifest, consumer_source_ref=args.source_ref)
     need(not source.path.is_relative_to(out) and not source.path.is_relative_to(scratch)
          and not source.blend.is_relative_to(out) and not source.blend.is_relative_to(scratch), "Input/output ownership overlaps")
     out.mkdir(parents=True, exist_ok=True); scratch.mkdir(parents=True, exist_ok=True)

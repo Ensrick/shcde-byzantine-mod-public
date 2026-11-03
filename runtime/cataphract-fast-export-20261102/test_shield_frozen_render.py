@@ -39,9 +39,9 @@ class SplitInputTests(unittest.TestCase):
                 source_ref="a" * 40, dependencies=dict(shader_graphs_qualified=True))
             cpu_path = root / "SHIELD_FROZEN_EXTRACT.json"
             producer.publish(root, cpu)
-            with patch.object(subject, "WORK", root), patch.object(hybrid_batch_probe, "pin_sources", return_value=pins):
-                value = subject.write_input_manifest(cpu_path, root / "INPUT.json")
-                loaded = subject.FrozenRenderInput(root / "INPUT.json")
+            with patch.object(subject, "WORK", root), patch.object(subject, "verify_producer_sources", return_value=dict(complete=True)):
+                value = subject.write_input_manifest(cpu_path, root / "INPUT.json", consumer_source_ref="b" * 40)
+                loaded = subject.FrozenRenderInput(root / "INPUT.json", consumer_source_ref="b" * 40)
                 self.assertEqual(loaded.expected, expected)
                 self.assertEqual(loaded.facing, 5)
                 self.assertEqual(value["native_input_receipt"]["sha256"], reference["sha256"])
@@ -75,6 +75,125 @@ class SplitInputTests(unittest.TestCase):
         self.assertEqual(subject.MAX_JOB_BYTES, 5 * 2**30)
         for value in (True, 0, -1, 5 * 2**30 + 1):
             with self.assertRaises(RuntimeError): subject.validate_budget(value)
+
+
+class HistoricalProducerTests(unittest.TestCase):
+    """Real pin/AST policy; Git object reads are the named controlled boundary."""
+    OLD = b'''VALUE = 1
+class FrozenPoseBuilder:
+    def build(self): return VALUE
+class FrozenPoseLoader:
+    """Loader is unused by the original CPU extractor."""
+    def load(self): return 1
+'''
+    NEW = OLD.replace(b"def load(self): return 1", b"def load(self): return 2\n    def restore(self, images): return images")
+
+    @contextmanager
+    def inputs(self, *, current=None, kind="cat-shield-frozen-extract/1"):
+        import hybrid_batch_probe as hbp
+        import execution_inputs
+        current = self.NEW if current is None else current
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            helper = root / subject.FROZEN_HELPER
+            helper.parent.mkdir(parents=True)
+            helper.write_bytes(current)
+            other = root / "other.py"; other.write_bytes(b"SOURCE = 1\n")
+            old_ref, consumer_ref = "a" * 40, "b" * 40
+            committed = {old_ref: {subject.FROZEN_HELPER: self.OLD, "other.py": other.read_bytes()},
+                         consumer_ref: {subject.FROZEN_HELPER: current, "other.py": other.read_bytes()}}
+            pins = {key: dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+                    for key, raw in committed[old_ref].items()}
+            cpu = dict(schema=kind, source_ref=old_ref, source_files=pins)
+            actual_pin_sources = hbp.pin_sources
+            def pin_sources(ref, paths, *, root):
+                return actual_pin_sources(ref, paths=paths, root=root, read_git=lambda key: committed[ref][key])
+            def blob(root, ref, key): return committed[ref][key]
+            with patch.object(hbp, "pin_sources", side_effect=pin_sources), patch.object(execution_inputs, "git_blob", side_effect=blob):
+                yield NS(root=root, helper=helper, other=other, cpu=cpu, consumer_ref=consumer_ref,
+                    committed=committed, strict=lambda: actual_pin_sources(old_ref, paths=[helper, other], root=root,
+                        read_git=lambda key: committed[old_ref][key]))
+
+    def test_actual_old_strict_red_and_loader_only_compatibility_green(self):
+        with self.inputs() as f:
+            with self.assertRaisesRegex(RuntimeError, "Uncommitted streamed-pool helper"):
+                f.strict()
+            before = json.dumps(f.cpu, sort_keys=True)
+            result = subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+            self.assertEqual(result["mode"], "historical_original_producer_current_loader")
+            self.assertTrue(result["producer_ast_outside_loader_exact"])
+            self.assertEqual(result["producer_source_ref"], "a" * 40)
+            self.assertEqual(result["consumer_source_ref"], "b" * 40)
+            self.assertFalse(result["current_loader_native_qualified"])
+            self.assertEqual(json.dumps(f.cpu, sort_keys=True), before)
+            self.assertEqual(result, subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root))
+
+    def test_same_sources_remain_strict_for_original_and_tiny(self):
+        for kind in ("cat-shield-frozen-extract/1", "cat-frozen-pose-api/1"):
+            with self.subTest(kind=kind), self.inputs(current=self.OLD, kind=kind) as f:
+                self.assertEqual(subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)["mode"], "strict_current_sources")
+        with self.inputs(kind="cat-frozen-pose-api/1") as f:
+            with self.assertRaisesRegex(RuntimeError, "Tiny producer executes Loader"):
+                subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+
+    def test_builder_extra_top_level_and_class_header_changes_refuse(self):
+        for raw in (self.NEW.replace(b"return VALUE", b"return 3"), self.NEW + b"EXTRA = 1\n",
+                    self.NEW.replace(b"class FrozenPoseLoader:", b"class FrozenPoseLoader(object):"),
+                    self.NEW + b"\nloader = FrozenPoseLoader()\n",
+                    self.NEW + b"\nclass FrozenPoseLoader:\n    pass\n"):
+            with self.subTest(raw=raw), self.inputs(current=raw) as f:
+                with self.assertRaisesRegex(RuntimeError, "Producer AST|class header|reference Loader|Exactly one"):
+                    subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+
+    def test_executable_class_statements_method_defaults_and_annotations_refuse(self):
+        for body in (b"    value = 1\n", b"    value: int\n", b"    initialize()\n",
+                     b"    @decorate\n    def method(self): pass\n", b"    def method(self, x=1): pass\n",
+                     b"    def method(self, *, x=1): pass\n", b"    def method(self, x: int): pass\n",
+                     b"    def method(self) -> int: pass\n"):
+            raw = self.NEW + body
+            with self.subTest(body=body), self.inputs(current=raw) as f:
+                with self.assertRaisesRegex(RuntimeError, "only inert|no executable"):
+                    subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+
+    def test_historical_pin_wrong_ref_uncommitted_consumer_and_other_sources_refuse(self):
+        with self.inputs() as f:
+            for ref in (None, "HEAD", "a" * 39, True):
+                with self.subTest(ref=ref), self.assertRaisesRegex(RuntimeError, "Explicit complete committed consumer"):
+                    subject.verify_producer_sources(f.cpu, ref, root=f.root)
+            with self.assertRaisesRegex(RuntimeError, "Uncommitted streamed-pool helper"):
+                subject.verify_producer_sources(f.cpu, f.cpu["source_ref"], root=f.root)
+            f.cpu["source_files"][subject.FROZEN_HELPER]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(RuntimeError, "Historical committed helper bytes/SHA"):
+                subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+        with self.inputs() as f:
+            f.helper.write_bytes(self.NEW + b"# uncommitted\n")
+            with self.assertRaisesRegex(RuntimeError, "Uncommitted streamed-pool helper"):
+                subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+        with self.inputs() as f:
+            f.other.write_bytes(b"SOURCE = 2\n")
+            with self.assertRaisesRegex(RuntimeError, "Uncommitted streamed-pool helper"):
+                subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+
+    def test_reserved_class_namespace_method_names_refuse_before_import(self):
+        for name in ("__slots__", "__qualname__", "__classcell__"):
+            raw = self.NEW + ("    def " + name + "(self): pass\n").encode()
+            with self.subTest(name=name), self.inputs(current=raw) as f:
+                with self.assertRaises(TypeError):
+                    exec(compile(raw, "controlled_class_creation", "exec"), {})
+                with self.assertRaisesRegex(RuntimeError, "class-namespace construction policy"):
+                    subject.verify_producer_sources(f.cpu, f.consumer_ref, root=f.root)
+
+    def test_explicit_consumer_is_required_at_both_admission_entry_points(self):
+        import inspect
+        for entry in (subject.FrozenRenderInput, subject.write_input_manifest):
+            parameter = inspect.signature(entry).parameters["consumer_source_ref"]
+            self.assertIs(parameter.default, inspect.Parameter.empty)
+            self.assertEqual(parameter.kind, inspect.Parameter.KEYWORD_ONLY)
+        main = next(node for node in ast.parse((HERE / "shield_frozen_render.py").read_bytes()).body
+                    if isinstance(node, ast.FunctionDef) and node.name == "main")
+        call = next(node for node in ast.walk(main) if isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Name) and node.func.id == "FrozenRenderInput")
+        self.assertEqual(ast.unparse(next(item.value for item in call.keywords if item.arg == "consumer_source_ref")), "args.source_ref")
 
 
 class Atom(NS):
