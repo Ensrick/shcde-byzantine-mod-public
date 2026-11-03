@@ -66,6 +66,40 @@ def callback_fixture():
 
 
 class CallbackTests(unittest.TestCase):
+    def test_factory_native_result_reaches_scene_build_without_altering_its_id(self):
+        image=NS(type="RENDER_RESULT",name="Render Result",source="VIEWER",users=1,use_fake_user=False,library=None,
+            has_data=False,as_pointer=lambda:41)
+        class ReachedSceneBuild(Exception):pass
+        owner=object.__new__(subject.Fixture);owner.result={};owner.at=lambda stage:None
+        calls=[]
+        def new_scene(name):calls.append(name);raise ReachedSceneBuild("after slot qualification")
+        owner.bpy=NS(data=NS(filepath="",images=[image],scenes=NS(new=new_scene)))
+        before=image.__dict__.copy()
+        with self.assertRaisesRegex(ReachedSceneBuild,"after slot qualification"):owner.build()
+        self.assertEqual(calls,["CAT_Callback_API"])
+        self.assertEqual(image.__dict__,before)
+        self.assertEqual(owner.result["factory_render_result_before"][0]["pointer"],41)
+        self.assertEqual(owner.result["factory_render_result_before"][0]["users"],1)
+
+    def test_factory_result_validation_rejects_unknown_slot_or_saved_scene(self):
+        def image():return NS(type="RENDER_RESULT",name="Render Result",source="VIEWER",users=1,
+            use_fake_user=False,library=None,has_data=False,as_pointer=lambda:41)
+        for field,value in (("name","Other"),("source","FILE"),("users",2),("use_fake_user",True),("library",object())):
+            item=image();setattr(item,field,value)
+            with self.assertRaisesRegex(RuntimeError,"Unrecognized factory"):subject.factory_render_results(NS(filepath="",images=[item]))
+        with self.assertRaisesRegex(RuntimeError,"Unrecognized factory"):
+            subject.factory_render_results(NS(filepath="",images=[image(),image()]))
+        with self.assertRaisesRegex(RuntimeError,"Unsaved factory"):
+            subject.factory_render_results(NS(filepath="source.blend",images=[image()]))
+
+    def test_factory_result_payload_advisory_can_change_without_identity_mutation(self):
+        item=NS(type="RENDER_RESULT",name="Render Result",source="VIEWER",users=1,use_fake_user=False,
+            library=None,has_data=False,as_pointer=lambda:41);data=NS(filepath="",images=[item])
+        before=subject.factory_render_results(data);item.has_data=True;after=subject.factory_render_results(data)
+        self.assertFalse(before[0].pop("has_data_advisory"));self.assertTrue(after[0].pop("has_data_advisory"))
+        self.assertEqual(before,after)
+        self.assertEqual(subject.factory_render_results(NS(filepath="",images=[])),[])
+
     def test_cold_runpy_import_from_repository_cwd_is_stdlib_only(self):
         code="import runpy,sys; runpy.run_path(sys.argv[1],run_name='cold_fixture'); assert 'bpy' not in sys.modules and 'numpy' not in sys.modules"
         p=subprocess.run([sys.executable,"-B","-c",code,str(HERE/"cycles_callback_probe.py")],cwd=subject.ROOT,capture_output=True,text=True)

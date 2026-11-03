@@ -66,6 +66,18 @@ def context_state(bpy):
 def main_ids(data):return {kind:{pointer(x):x for x in getattr(data,kind)} for kind in KINDS}
 
 
+def factory_render_results(data):
+    """Keep the native factory viewer ID; its renderer payload is an output sink."""
+    need(data.filepath=="","Unsaved factory-only callback scene required")
+    slots=[x for x in data.images if x.type=="RENDER_RESULT"]
+    need(len(slots)<=1 and all(x.name=="Render Result" and x.source=="VIEWER"
+        and x.users in (0,1) and not x.use_fake_user and x.library is None for x in slots),
+        "Unrecognized factory RenderResult slot; preserve identities")
+    return [dict(pointer=pointer(x),name=x.name,type=x.type,source=x.source,users=x.users,
+        fake=x.use_fake_user,library=pointer(x.library),has_data_advisory=bool(x.has_data),
+        payload_scope="Native renderer payload may change; ImageUser-free pixels are not inspected") for x in slots]
+
+
 def source_state(ids):
     """Protected Main identities/users, object transforms/data, and node graph fields."""
     result={}
@@ -74,6 +86,7 @@ def source_state(ids):
         for p,x in sorted(items.items()):
             row=dict(pointer=p,name=x.name,users=x.users,fake=x.use_fake_user)
             if kind=="objects":row.update(data=pointer(x.data),matrix=[list(v) for v in x.matrix_world],hide=x.hide_render)
+            if kind=="images":row.update(type=x.type,source=x.source,library=pointer(x.library))
             if kind=="meshes":
                 need(len(x.vertices)<=1024,"Factory-only protected mesh limit exceeded")
                 row["geometry"]=dict(vertices=[list(v.co) for v in x.vertices],
@@ -147,7 +160,7 @@ class Fixture:
         self.owned[kind].append(value);return value
     def build(self):
         b=self.bpy;self.at("build")
-        need(not any(x.type=="RENDER_RESULT" for x in b.data.images),"Preserve existing RenderResult; factory-only fixture required")
+        self.result["factory_render_result_before"]=factory_render_results(b.data)
         self.scene=self.own("scenes",b.data.scenes.new("CAT_Callback_API"));s=self.scene
         s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=64
         s.cycles.use_adaptive_sampling=False;s.cycles.use_denoising=False;s.cycles.seed=0;s.cycles.use_animated_seed=False
@@ -333,6 +346,14 @@ class Fixture:
                 reason="Native RenderResult initial reference retained; not user_clear/forced removal") for x in transients],
             context_exact=True,stock_registration_preserved=True,owned_classes_unregistered=True,
             remaining_owned_source_ids=0,removed={k:len(a) for k,a in self.owned.items()})
+        if "factory_render_result_before" in self.result:
+            self.result["factory_render_result_after"]=factory_render_results(b.data)
+            fields=("pointer","name","type","source","users","fake","library")
+            before=[tuple(row[k] for k in fields) for row in self.result["factory_render_result_before"]]
+            after=[tuple(row[k] for k in fields) for row in self.result["factory_render_result_after"]
+                   if row["pointer"] in self.before["images"]]
+            need(after==before,"Factory RenderResult identity/metadata changed")
+            self.result["cleanup"]["factory_render_result_identity_metadata_exact"]=True
 
 
 def main():
