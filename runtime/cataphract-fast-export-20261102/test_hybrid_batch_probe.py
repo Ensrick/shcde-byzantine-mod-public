@@ -122,10 +122,12 @@ class FakeCapture:
 
 class FakeResidency:
     """Worker protocol only: no image, Blender, buffers_free or graph emulation."""
-    def __init__(self, *getters, materials_getter=None, main_identity=None, preserved=True, unknown=False):
+    def __init__(self, *getters, materials_getter=None, main_identity=None, preserved=True, unknown=False,
+                 max_trees=None):
         self.getters, self.calls = getters, []
         self.materials, self.identity = materials_getter, main_identity
         self.preserved, self.unknown = preserved, unknown
+        self.max_trees = max_trees
         self.begins = self.finishes = 0
 
     def begin_bookend(self):
@@ -905,6 +907,8 @@ class ShieldLibraryOptionTests(unittest.TestCase):
         self.assertEqual(calls[0]["tile_width"], 1024)
         self.assertFalse(calls[0]["verify_reuse"])
         self.assertFalse(manifest["quality_equivalence_verified"])
+        if managers:
+            self.assertEqual(managers[0].max_trees, 4096 if pristine else None)
         return manifest, events, pin_calls
 
     def test_default_off_keeps_old_factory_and_does_not_pin_or_import_shield_helpers(self):
@@ -938,6 +942,7 @@ class ShieldLibraryOptionTests(unittest.TestCase):
                 self.assertTrue(manifest["complete"])
                 policy = manifest["shield_library_cache"]
                 self.assertTrue(policy["enabled"] and policy["experimental"] and policy["packed_bookend_required"])
+                self.assertEqual(policy["graph_tree_budget"], 4096)
                 self.assertEqual(policy["constructor"]["cache"]["owned_master_ids"], 7)
                 self.assertFalse(policy["before_close"]["cache"]["closed"])
                 self.assertTrue(policy["after_close"]["cache"]["closed"])
@@ -946,6 +951,30 @@ class ShieldLibraryOptionTests(unittest.TestCase):
                 self.assertLess(events.index("source.after"), events.index("image.finish"))
                 self.assertLess(events.index("image.finish"), events.index("close"))
                 self.assertIn((probe.HERE/"shield_pool.py", probe.HERE/"shield_library_cache.py"), pins)
+
+    def test_nonpristine_image_policy_keeps_its_original_default_tree_budget(self):
+        for image_mode in ("observe", "inactive"):
+            with self.subTest(image_mode=image_mode), tempfile.TemporaryDirectory() as directory:
+                manifest, _, _ = self.run_worker(directory, full=True, image_mode=image_mode)
+                self.assertTrue(manifest["complete"])
+                self.assertEqual(manifest["shield_library_cache"]["graph_tree_budget"], 2000)
+
+    def test_final_graph_unknown_reasons_and_counts_survive_the_worker_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FakeResidency(preserved=False)
+            details = dict(preserved=False, node_binding_inventory_complete=False,
+                unknown_graphs_before=[], unknown_graphs_after=["Shader root inventory exceeds bounded capacity: observed_at_least=4097, max_trees=4096"],
+                graph_inventory_after=dict(max_trees=4096, max_nodes=100000,
+                    root_trees_collected=4096, root_trees_observed_at_least=4097,
+                    overflow_kinds=["root_trees"], inventory_complete=False),
+                initial_node_binding_missing_count=17, initial_node_binding_changed_count=0)
+            manager.finish_bookend = lambda:details
+            stage = lambda name, **metadata:None
+            evidence = probe.ResidencyEvidence(manager, stage, stage, Path(directory)/"images.jsonl", "observe")
+            evidence.start()
+            receipt = evidence.finish()
+            self.assertEqual(receipt["bookend_after"], details)
+            self.assertTrue(evidence.file.closed)
 
     def test_pristine_failed_bookend_still_closes_and_remains_incomplete(self):
         with tempfile.TemporaryDirectory() as directory:

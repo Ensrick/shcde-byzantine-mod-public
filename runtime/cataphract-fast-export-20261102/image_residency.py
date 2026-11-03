@@ -10,11 +10,26 @@ import json
 import time
 
 MAX_IMAGES, MAX_NODES, MAX_TREES = 8192, 100000, 2000
+HARD_MAX_TREES = 4096
 
 
-def _tree_walk(roots):
+def _tree_budget(value):
+    if type(value) is not int or not 1 <= value <= HARD_MAX_TREES:
+        raise ValueError("Shader tree budget must be an integer from1 through4096")
+    return value
+
+
+class _InventoryLimit(RuntimeError):
+    def __init__(self, kind, message):
+        super().__init__(message)
+        self.kind = kind
+
+
+def _tree_walk(roots, *, max_trees=MAX_TREES):
     """Conservative recursive shader image references; unknown means no sweep."""
+    max_trees = _tree_budget(max_trees)
     stack, seen, images, bindings, errors, nodes = list(roots), set(), set(), {}, [], 0
+    overflow = []
     while stack:
         tree = stack.pop()
         if tree is None:
@@ -24,14 +39,16 @@ def _tree_walk(roots):
             key = int(tree.as_pointer())
             if key in seen:
                 continue
-            if len(seen) >= MAX_TREES:
-                raise RuntimeError("Shader tree inventory exceeds bounded capacity")
+            if len(seen) >= max_trees:
+                raise _InventoryLimit("recursive_trees", "Shader tree inventory exceeds bounded capacity: "
+                    f"observed_at_least={len(seen)+1}, max_trees={max_trees}")
             seen.add(key)
             values = []
             for node in tree.nodes:
                 nodes += 1
                 if nodes > MAX_NODES:
-                    raise RuntimeError("Shader node inventory exceeds bounded capacity")
+                    raise _InventoryLimit("nodes", "Shader node inventory exceeds bounded capacity: "
+                        f"observed_at_least={nodes}, max_nodes={MAX_NODES}")
                 kind, name = node.type, node.name
                 image = getattr(node, "image", None)
                 pointer = int(image.as_pointer()) if image is not None else None
@@ -47,14 +64,18 @@ def _tree_walk(roots):
             bindings[key] = tuple(sorted(values))
         except Exception as error:
             errors.append(repr(error)[:240])
-            if nodes > MAX_NODES or len(seen) >= MAX_TREES:
+            if isinstance(error, _InventoryLimit):
+                overflow.append(error.kind)
+            if isinstance(error, _InventoryLimit) or nodes > MAX_NODES or len(seen) >= max_trees:
                 break
-    return images, bindings, errors[:100]
+    return images, bindings, errors[:100], dict(trees_visited=len(seen), nodes_visited=nodes,
+        binding_trees=len(bindings), overflow_kinds=overflow)
 
 
 class ImageResidency:
     def __init__(self, images_getter, cache_keys_getter, scene_getter, *, materials_getter=None,
-                 main_identity=None):
+                 main_identity=None, max_trees=MAX_TREES):
+        self._max_trees = _tree_budget(max_trees)
         if not all(callable(value) for value in (images_getter, cache_keys_getter, scene_getter)):
             raise TypeError("Current image/cache/scene resolvers required")
         self.images, self.keys, self.scene = images_getter, cache_keys_getter, scene_getter
@@ -63,27 +84,35 @@ class ImageResidency:
         self.main = self.main_identity()
         self._bookend = None
 
+    @property
+    def max_trees(self):
+        return self._max_trees
+
     def _check_main(self):
         if self.main_identity() != self.main:
             raise RuntimeError("Image residency cannot cross a replaced Blender Main")
 
     def _roots(self, *, all_materials=False):
         roots, errors, root_ids = [], [], set()
+        overflow, observed = [], 0
         def append(tree):
+            nonlocal observed
             key = int(tree.as_pointer()) if tree is not None else None
             if key not in root_ids:
-                if len(root_ids) >= MAX_TREES:
-                    raise RuntimeError("Shader root inventory exceeds bounded capacity")
+                observed = len(root_ids)+1
+                if len(root_ids) >= self.max_trees:
+                    raise _InventoryLimit("root_trees", "Shader root inventory exceeds bounded capacity: "
+                        f"observed_at_least={observed}, max_trees={self.max_trees}")
                 root_ids.add(key)
                 roots.append(tree)
         scene = self.scene()
         try:
             if len(scene.objects) > 50000:
-                raise RuntimeError("Scene object inventory exceeds bounded capacity")
+                raise _InventoryLimit("scene_objects", "Scene object inventory exceeds bounded capacity50000")
             if all_materials and self.materials is not None:
                 materials = self.materials()
                 if len(materials) > 20000:
-                    raise RuntimeError("Material inventory exceeds bounded capacity")
+                    raise _InventoryLimit("materials", "Material inventory exceeds bounded capacity20000")
                 for material in materials:
                     if material.use_nodes:
                         append(material.node_tree)
@@ -102,12 +131,23 @@ class ImageResidency:
                             append(material.node_tree)
         except Exception as error:
             errors.append(repr(error)[:240])
-        return roots, errors
+            if isinstance(error, _InventoryLimit):
+                overflow.append(error.kind)
+        return roots, errors, dict(root_trees_collected=len(roots),
+            root_trees_observed_at_least=observed, overflow_kinds=overflow)
 
     def _protected(self, *, all_materials=False):
-        roots, errors = self._roots(all_materials=all_materials)
-        images, bindings, unknown = _tree_walk(roots)
-        return images, bindings, errors+unknown
+        roots, errors, root_counts = self._roots(all_materials=all_materials)
+        images, bindings, unknown, walk_counts = _tree_walk(roots, max_trees=self.max_trees)
+        combined = (errors+unknown)[:100]
+        counts = dict(all_materials=all_materials, max_trees=self.max_trees, max_nodes=MAX_NODES,
+            root_trees_collected=root_counts["root_trees_collected"],
+            root_trees_observed_at_least=root_counts["root_trees_observed_at_least"],
+            trees_visited=walk_counts["trees_visited"], nodes_visited=walk_counts["nodes_visited"],
+            binding_trees=walk_counts["binding_trees"],
+            overflow_kinds=root_counts["overflow_kinds"]+walk_counts["overflow_kinds"],
+            inventory_complete=not combined)
+        return images, bindings, combined, counts
 
     @staticmethod
     def _metadata(image, cache):
@@ -153,7 +193,7 @@ class ImageResidency:
         began = time.monotonic()
         rows = self._inventory()
         inventoried = time.monotonic()
-        protected, bindings, unknown = self._protected()
+        protected, bindings, unknown, graph_inventory = self._protected()
         eligible = [row for row in rows if row["has_data"] and row["eligible_static"]
                     and row["pointer"] not in protected]
         selected = time.monotonic()
@@ -174,7 +214,7 @@ class ImageResidency:
                     released.append(row["pointer"])
         released_at = time.monotonic()
         after_rows = self._inventory() if evict and not unknown else rows
-        after_protected, after_bindings, after_unknown = self._protected()
+        after_protected, after_bindings, after_unknown, _ = self._protected()
         if protected != after_protected or bindings != after_bindings or unknown != after_unknown:
             raise RuntimeError("Buffer release changed active shader image bindings")
         self._check_main()
@@ -194,6 +234,7 @@ class ImageResidency:
             timings=dict(inventory_seconds=inventoried-began, eligibility_seconds=selected-inventoried,
                          release_seconds=released_at-selected, total_seconds=time.monotonic()-began),
             images=rows, protected_image_ids=sorted(protected), released_image_ids=released, unknown_graphs=unknown,
+            graph_inventory=graph_inventory,
             limits=["Cached dimensions/storage are estimates, not actual allocator/GPU byte accounting",
                     "buffers_free releases Blender GPU textures too; pixel/time/resource proof remains required"])
 
@@ -222,10 +263,11 @@ class ImageResidency:
                     "alpha_mode", "use_view_as_render", "packed_count", "packed_bytes", "dirty", "multiple_views")}
                 identity["packed_payloads"] = payloads
                 packed[row["pointer"]] = identity
-        _, bindings, unknown = self._protected(all_materials=True)
+        _, bindings, unknown, graph_inventory = self._protected(all_materials=True)
         return dict(image_ids={row["pointer"] for row in rows}, packed=packed, bindings=bindings,
                     image_kinds={row["pointer"]: (row["source"], row["image_type"], row["packed"])
-                                 for row in rows}, unknown=unknown, hashed_bytes=hashed_bytes)
+                                 for row in rows}, unknown=unknown, hashed_bytes=hashed_bytes,
+                    graph_inventory=graph_inventory)
 
     def begin_bookend(self):
         if self._bookend is not None:
@@ -234,6 +276,7 @@ class ImageResidency:
         self._bookend = self._fingerprint()
         return dict(initial_image_count=len(self._bookend["image_ids"]), packed_image_count=len(self._bookend["packed"]),
                     node_binding_trees=len(self._bookend["bindings"]), unknown_graphs=self._bookend["unknown"],
+                    graph_inventory=self._bookend["graph_inventory"],
                     packed_payload_bytes_hashed=self._bookend["hashed_bytes"], seconds=time.monotonic()-began,
                     scope="Once-per-experiment QA; not per-render policy timing")
 
@@ -244,7 +287,10 @@ class ImageResidency:
         after, before = self._fingerprint(), self._bookend
         missing = before["image_ids"]-after["image_ids"]
         packed_equal = before["packed"] == after["packed"]
-        bindings_equal = all(after["bindings"].get(key) == value for key, value in before["bindings"].items())
+        binding_missing = [key for key in before["bindings"] if key not in after["bindings"]]
+        binding_changed = [key for key, value in before["bindings"].items()
+                           if key in after["bindings"] and after["bindings"][key] != value]
+        bindings_equal = not binding_missing and not binding_changed
         complete = not before["unknown"] and not after["unknown"]
         added = after["image_ids"]-before["image_ids"]
         renderer = {key for key in added if after["image_kinds"][key] in
@@ -253,6 +299,13 @@ class ImageResidency:
         return dict(preserved=not missing and not unexpected and packed_equal and bindings_equal and complete,
                     missing_initial_image_ids=sorted(missing), packed_images_and_bytes_equal=packed_equal,
                     initial_node_image_bindings_equal=bindings_equal, node_binding_inventory_complete=complete,
+                    node_binding_trees_before=len(before["bindings"]), node_binding_trees_after=len(after["bindings"]),
+                    unknown_graphs_before=before["unknown"], unknown_graphs_after=after["unknown"],
+                    graph_inventory_before=before["graph_inventory"], graph_inventory_after=after["graph_inventory"],
+                    initial_node_binding_missing_count=len(binding_missing),
+                    initial_node_binding_changed_count=len(binding_changed),
+                    initial_node_binding_missing_tree_ids=sorted(binding_missing)[:16],
+                    initial_node_binding_changed_tree_ids=sorted(binding_changed)[:16],
                     added_renderer_image_ids=sorted(renderer), unexpected_new_image_ids=sorted(unexpected),
                     packed_payload_bytes_hashed=after["hashed_bytes"], seconds=time.monotonic()-began,
                     scope="Once-per-experiment QA; new nonpacked renderer IDs allowed, initial image IDs preserved")

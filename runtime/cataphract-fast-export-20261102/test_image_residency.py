@@ -1,5 +1,6 @@
 """Non-loading image API, active graph and cache-policy controls; no Blender."""
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace as NS
 import unittest
@@ -78,6 +79,33 @@ class Fixture:
         self.main = "same-main"
         self.policy = policy.ImageResidency(lambda: self.images, lambda: self.keys, lambda: self.scene,
             materials_getter=lambda: self.materials, main_identity=lambda: self.main)
+
+
+class TreeBudgetFixture(Fixture):
+    """Actual helper traversal of distinct fake material/node-tree identities."""
+    def __init__(self, roots, *, max_trees=None):
+        super().__init__()
+        self.materials = [material(Tree([texture(self.active, "initial-"+str(i))]))
+                          for i in range(roots)]
+        self.tree = self.materials[0].node_tree
+        self.sync_scene()
+        options = dict(materials_getter=lambda: self.materials, main_identity=lambda: self.main)
+        if max_trees is not None:
+            options["max_trees"] = max_trees
+        self.policy = policy.ImageResidency(lambda: self.images, lambda: self.keys,
+                                            lambda: self.scene, **options)
+
+    def sync_scene(self):
+        self.scene.objects = [NS(type="MESH", hide_render=False,
+                                 material_slots=[NS(material=mat) for mat in self.materials])]
+
+    def add_roots(self, count, *, prepend=False):
+        added = [material(Tree([texture(self.active, "added-"+str(i))])) for i in range(count)]
+        if prepend:
+            self.materials[:0] = added
+        else:
+            self.materials.extend(added)
+        self.sync_scene()
 
 
 class ImagePolicyTests(unittest.TestCase):
@@ -252,6 +280,185 @@ class ImagePolicyTests(unittest.TestCase):
         self.assertEqual(fixture.unused.freed, 0)
         fixture.policy.capture("pre_render", evict=True)
         self.assertEqual(fixture.unused.freed, 1)
+
+
+class TreeBudgetTests(unittest.TestCase):
+    """Capacity diagnostics only; no Blender/RNA evaluation or native decoding."""
+    def assert_graph(self, graph, *, limit, roots, trees, complete, overflow):
+        self.assertEqual(graph["max_trees"], limit)
+        self.assertEqual(graph["max_nodes"], policy.MAX_NODES)
+        self.assertEqual(graph["root_trees_collected"], roots)
+        self.assertEqual(graph["trees_visited"], trees)
+        self.assertIs(graph["inventory_complete"], complete)
+        self.assertEqual(graph["overflow_kinds"], overflow)
+        self.assertEqual(json.loads(json.dumps(graph, allow_nan=False)), graph)
+
+    def test_explicit_4096_preserves_1961_initial_bindings_after_40_new_roots(self):
+        fixture = TreeBudgetFixture(1961, max_trees=4096)
+        before = fixture.policy.begin_bookend()
+        fixture.add_roots(40)
+        capture = fixture.policy.capture("2001-roots-observe")
+        after = fixture.policy.finish_bookend()
+        self.assertEqual(fixture.policy.max_trees, 4096)
+        with self.assertRaises(AttributeError):
+            fixture.policy.max_trees = 4097
+        self.assertEqual(before["node_binding_trees"], 1961)
+        self.assertEqual(after["node_binding_trees_before"], 1961)
+        self.assertEqual(after["node_binding_trees_after"], 2001)
+        self.assertIs(after["preserved"], True)
+        self.assertIs(after["initial_node_image_bindings_equal"], True)
+        self.assertIs(after["packed_images_and_bytes_equal"], True)
+        self.assertEqual(after["initial_node_binding_missing_count"], 0)
+        self.assertEqual(after["initial_node_binding_changed_count"], 0)
+        self.assertEqual(after["unknown_graphs_before"], [])
+        self.assertEqual(after["unknown_graphs_after"], [])
+        self.assert_graph(before["graph_inventory"], limit=4096, roots=1961,
+                          trees=1961, complete=True, overflow=[])
+        self.assert_graph(capture["graph_inventory"], limit=4096, roots=2001,
+                          trees=2001, complete=True, overflow=[])
+        self.assert_graph(after["graph_inventory_after"], limit=4096, roots=2001,
+                          trees=2001, complete=True, overflow=[])
+        self.assertEqual(fixture.active.freed+fixture.unused.freed, 0)
+
+    def test_default_2000_refuses_growth_with_actionable_root_limit_diagnostics(self):
+        fixture = TreeBudgetFixture(1961)
+        before = fixture.policy.begin_bookend()
+        fixture.add_roots(40)
+        after = fixture.policy.finish_bookend()
+        self.assertEqual(fixture.policy.max_trees, 2000)
+        self.assertIs(before["graph_inventory"]["inventory_complete"], True)
+        self.assertIs(after["preserved"], False)
+        self.assertIs(after["packed_images_and_bytes_equal"], True)
+        self.assertIs(after["initial_node_image_bindings_equal"], True)
+        self.assertIs(after["node_binding_inventory_complete"], False)
+        self.assertEqual(after["unknown_graphs_before"], [])
+        self.assertLessEqual(len(after["unknown_graphs_after"]), 100)
+        self.assertIn("observed_at_least=2001", " ".join(after["unknown_graphs_after"]))
+        self.assertIn("max_trees=2000", " ".join(after["unknown_graphs_after"]))
+        graph = after["graph_inventory_after"]
+        self.assert_graph(graph, limit=2000, roots=2000, trees=2000,
+                          complete=False, overflow=["root_trees"])
+        self.assertEqual(graph["root_trees_observed_at_least"], 2001)
+        self.assertEqual(after["initial_node_binding_missing_count"], 0)
+        self.assertEqual(after["initial_node_binding_changed_count"], 0)
+
+    def test_default_partial_prefix_reports_missing_instead_of_changed_binding(self):
+        fixture = TreeBudgetFixture(1961)
+        initial_ids = {mat.node_tree.pointer for mat in fixture.materials}
+        fixture.policy.begin_bookend()
+        fixture.add_roots(40, prepend=True)
+        after = fixture.policy.finish_bookend()
+        self.assertIs(after["preserved"], False)
+        self.assertEqual(after["initial_node_binding_missing_count"], 1)
+        self.assertEqual(after["initial_node_binding_changed_count"], 0)
+        self.assertEqual(after["initial_node_binding_changed_tree_ids"], [])
+        self.assertTrue(set(after["initial_node_binding_missing_tree_ids"]) <= initial_ids)
+        self.assertIs(after["packed_images_and_bytes_equal"], True)
+        self.assertEqual(after["graph_inventory_after"]["overflow_kinds"], ["root_trees"])
+
+    def test_recursive_2001_subtrees_use_the_configured_budget_separately(self):
+        for maximum in (None, 4096):
+            fixture = TreeBudgetFixture(1, max_trees=maximum)
+            parent = fixture.tree
+            for index in range(2000):
+                child = Tree([texture(fixture.active, "nested-texture-"+str(index))])
+                parent.nodes.append(NS(name="nested-"+str(index), type="GROUP", node_tree=child))
+                parent = child
+            with self.subTest(max_trees=maximum):
+                before = fixture.policy.begin_bookend()
+                after = fixture.policy.finish_bookend()
+                graph = after["graph_inventory_after"]
+                self.assertEqual(graph["root_trees_collected"], 1)
+                self.assertEqual(graph["root_trees_observed_at_least"], 1)
+                if maximum is None:
+                    self.assertIs(after["preserved"], False)
+                    self.assertEqual(graph["trees_visited"], 2000)
+                    self.assertEqual(graph["overflow_kinds"], ["recursive_trees"])
+                    self.assertIn("max_trees=2000", " ".join(after["unknown_graphs_after"]))
+                else:
+                    self.assertEqual(before["node_binding_trees"], 2001)
+                    self.assertIs(after["preserved"], True)
+                    self.assertEqual(graph["trees_visited"], 2001)
+                    self.assertEqual(graph["overflow_kinds"], [])
+
+    def test_4097_roots_remain_refused_at_the_4096_hard_limit_without_eviction(self):
+        fixture = TreeBudgetFixture(4097, max_trees=4096)
+        before = fixture.policy.begin_bookend()
+        capture = fixture.policy.capture("hard-limit", evict=True)
+        after = fixture.policy.finish_bookend()
+        self.assertIs(after["preserved"], False)
+        self.assertIs(capture["summary"]["skipped_unknown_graph"], True)
+        self.assertEqual(capture["released_image_ids"], [])
+        self.assertEqual(fixture.active.freed+fixture.unused.freed, 0)
+        for graph in (before["graph_inventory"], capture["graph_inventory"], after["graph_inventory_after"]):
+            self.assert_graph(graph, limit=4096, roots=4096, trees=4096,
+                              complete=False, overflow=["root_trees"])
+            self.assertEqual(graph["root_trees_observed_at_least"], 4097)
+        self.assertIn("max_trees=4096", " ".join(after["unknown_graphs_after"]))
+
+    def test_invalid_budget_values_are_rejected_before_resolver_calls(self):
+        def forbidden():
+            raise AssertionError("Invalid tree budget evaluated a resolver")
+        for value in (True, False, 0, -1, 4097, 4096.0, "4096", None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "Shader tree budget"):
+                policy.ImageResidency(forbidden, forbidden, forbidden,
+                                      main_identity=forbidden, max_trees=value)
+
+    def test_binding_and_packed_mutations_still_fail_with_4096_budget(self):
+        for fault in ("binding", "packed"):
+            fixture = TreeBudgetFixture(1961, max_trees=4096)
+            fixture.policy.begin_bookend()
+            fixture.add_roots(40)
+            if fault == "binding":
+                fixture.tree.nodes[0].image = fixture.unused
+            else:
+                fixture.unused.packed_file.data = b"changed-packed-bytes"
+            with self.subTest(fault=fault):
+                after = fixture.policy.finish_bookend()
+                self.assertIs(after["preserved"], False)
+                self.assertIs(after["node_binding_inventory_complete"], True)
+                self.assertEqual(after["graph_inventory_after"]["overflow_kinds"], [])
+                self.assertEqual(after["initial_node_binding_missing_count"], 0)
+                self.assertEqual(after["initial_node_binding_changed_count"], int(fault == "binding"))
+                self.assertIs(after["packed_images_and_bytes_equal"], fault != "packed")
+
+    def test_node_limit_is_unchanged_when_tree_budget_is_4096(self):
+        self.assertEqual(policy.MAX_NODES, 100000)
+        fixture = TreeBudgetFixture(1, max_trees=4096)
+        fixture.tree.nodes = [texture(fixture.active, "node-"+str(i)) for i in range(9)]
+        # Scale only the independent node limit for this asset-free fixture.
+        with patch.object(policy, "MAX_NODES", 8):
+            before = fixture.policy.begin_bookend()
+            capture = fixture.policy.capture("node-limit", evict=True)
+            after = fixture.policy.finish_bookend()
+        self.assertIs(after["preserved"], False)
+        self.assertEqual(capture["released_image_ids"], [])
+        self.assertEqual(fixture.active.freed+fixture.unused.freed, 0)
+        for graph in (before["graph_inventory"], capture["graph_inventory"], after["graph_inventory_after"]):
+            self.assertEqual(graph["max_trees"], 4096)
+            self.assertEqual(graph["max_nodes"], 8)
+            self.assertEqual(graph["nodes_visited"], 9)
+            self.assertEqual(graph["overflow_kinds"], ["nodes"])
+            self.assertIs(graph["inventory_complete"], False)
+        self.assertIn("max_nodes=8", " ".join(after["unknown_graphs_after"]))
+
+    def test_missing_and_changed_binding_counts_have_separate_bounded_id_samples(self):
+        fixture = TreeBudgetFixture(40, max_trees=4096)
+        changed = sorted(mat.node_tree.pointer for mat in fixture.materials[:20])
+        missing = sorted(mat.node_tree.pointer for mat in fixture.materials[20:])
+        fixture.policy.begin_bookend()
+        for mat in fixture.materials[:20]:
+            mat.node_tree.nodes[0].image = fixture.unused
+        del fixture.materials[20:]
+        fixture.sync_scene()
+        after = fixture.policy.finish_bookend()
+        self.assertIs(after["preserved"], False)
+        self.assertIs(after["node_binding_inventory_complete"], True)
+        self.assertEqual(after["initial_node_binding_missing_count"], 20)
+        self.assertEqual(after["initial_node_binding_changed_count"], 20)
+        self.assertEqual(after["initial_node_binding_missing_tree_ids"], missing[:16])
+        self.assertEqual(after["initial_node_binding_changed_tree_ids"], changed[:16])
+        self.assertEqual(json.loads(json.dumps(after, allow_nan=False)), after)
 
 
 if __name__ == "__main__":

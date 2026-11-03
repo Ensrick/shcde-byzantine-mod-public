@@ -738,8 +738,10 @@ def main():
         stages("after_constructor", cases=len(cases))
         if args.image_residency != "off":
             from image_residency import ImageResidency
+            graph_options = {"max_trees": 4096} if args.shield_library_cache == "pristine" else {}
             manager = ImageResidency(lambda: bpy.data.images, lambda: cap.images.keys,
-                lambda: bpy.context.scene, materials_getter=lambda: bpy.data.materials, main_identity=identity)
+                lambda: bpy.context.scene, materials_getter=lambda: bpy.data.materials, main_identity=identity,
+                **graph_options)
             original_stage = cap.stage
             residency = ResidencyEvidence(manager, original_stage, stages, out/"images.jsonl", args.image_residency)
             residency.start()
@@ -773,6 +775,7 @@ def main():
         result["shield_library_cache"] = dict(mode=args.shield_library_cache,
             enabled=args.shield_library_cache == "pristine", experimental=args.shield_library_cache == "pristine",
             packed_bookend_required=args.shield_library_cache == "pristine", constructor=shield_constructor,
+            graph_tree_budget=4096 if args.shield_library_cache == "pristine" else 2000,
             quality_equivalence_verified=False)
         try:
             if allocator_boundary is not None:
