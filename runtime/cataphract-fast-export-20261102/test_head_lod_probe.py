@@ -1058,6 +1058,19 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             self.assertEqual(probe.main(),"copy")
         self.assertIs(fixture.call_args.kwargs["evaluate"],True)
 
+    def test_uv_repeat_flag_uses_only_append_loader_and_excludes_old_modes(self):
+        common=["head","--","--start-token","START","--out","OUT","--scratch","SCRATCH",
+            "--cache","CACHE","--source-ref","f"*40,"--source-uv-repeat-only"]
+        with patch.object(sys,"argv",common),patch.object(probe,"source_stack_probe",return_value="uv") as fixture, \
+                patch.object(probe.parent,"run_probe",side_effect=AssertionError("Full Capture forbidden")):
+            self.assertEqual(probe.main(),"uv")
+        self.assertEqual(fixture.call_args.kwargs,{"uv_repeat":True})
+        for other in ("--source-stack-only","--source-copy-only"):
+            with self.subTest(other=other),patch.object(sys,"argv",common+[other]),patch.object(sys,"stderr",io.StringIO()), \
+                    patch.object(probe,"source_stack_probe") as fixture,patch.object(probe.parent,"run_probe") as full:
+                with self.assertRaises(SystemExit):probe.main()
+                fixture.assert_not_called();full.assert_not_called()
+
     def test_stack_and_copy_flags_are_mutually_exclusive_before_any_fixture_or_full_loader(self):
         argv=["head","--","--start-token","START","--out","OUT","--scratch","SCRATCH",
             "--cache","CACHE","--source-ref","f"*40,"--source-copy-only","--source-stack-only"]
@@ -1304,6 +1317,58 @@ class StackFixtureTests(unittest.TestCase):
                 self.assertEqual(report["complete"],not failed)
                 self.assertTrue(report["cleanup"]["complete"])
                 self.assertEqual(len(main),1)
+
+    def test_uv_repeat_uses_pinned_append_fixture_and_strict_factory_bookends(self):
+        # The UV collector/native snapshot is a named boundary here; its actual
+        # three-pose orchestration and numeric limits have separate controls.
+        for fault in (None,"users","scene","wrapper"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory)
+                protected=next(iter(main));protected.name="factory scene";protected.users=1
+                protected.use_fake_user=False;protected.use_extra_user=False;protected.session_uid=10
+                protected.frame_current=1;protected.frame_subframe=0.;protected.frame_start=1;protected.frame_end=250
+                protected.camera=protected.world=None;protected.use_nodes=False
+                protected.render=NS(engine="BLENDER_EEVEE_NEXT",resolution_x=1920,resolution_y=1080,resolution_percentage=100)
+                bpy=modules["bpy"];bpy.context=NS(scene=protected,view_layer=StackID(2));bpy.data.scenes=[protected]
+                pinned=[]
+                def pin(ref,*,paths):
+                    pinned.append(tuple(Path(path).name for path in paths));events.append("pins")
+                    return {"runtime/cataphract-fast-export-20261102/head_lod_probe.py":{"sha256":"fake_source_pin"}}
+                modules["hybrid_batch_probe"].pin_sources=pin
+                def repeat(target,received,np_,out,stages,*,appended_ids,modifier_reader,pair_stats):
+                    self.assertIs(received,bpy);self.assertIs(np_,np)
+                    self.assertIs(modifier_reader,probe.modifier_state);self.assertIs(pair_stats,probe.array_pair_stats)
+                    self.assertEqual({item.as_pointer() for item in appended_ids},{501,502,503,504})
+                    self.assertLess(events.index("START"),events.index("append_exit"))
+                    events.append("uv_repeat")
+                    if fault=="users":protected.users+=1
+                    elif fault=="scene":protected.frame_current+=1
+                    elif fault=="wrapper":
+                        del main[protected];main[StackID(1,**{k:v for k,v in vars(protected).items() if k!="pointer"})]=set()
+                    return dict(complete=True,repeat_bit_exact=False,reproduced_full_actor_pattern=True,
+                        quality_equivalence_verified=False)
+                modules["source_uv_repeat"]=NS(run_fixture=repeat)
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected), \
+                        patch.object(probe,"run_copy_fixture",side_effect=AssertionError("HeadCopy forbidden")), \
+                        patch.object(sys,"stdout",io.StringIO()):
+                    if fault:
+                        with self.assertRaisesRegex(RuntimeError,"fixture incomplete"):
+                            probe.source_stack_probe(options,uv_repeat=True)
+                    else:result=probe.source_stack_probe(options,uv_repeat=True)
+                self.assertIn("source_uv_repeat.py",pinned[0])
+                self.assertLess(events.index("pins"),events.index("START"))
+                self.assertLess(events.index("uv_repeat"),events.index("batch_remove"))
+                report=json.loads((options.out/"SOURCE_UV_REPEAT.json").read_text())
+                self.assertFalse((options.out/"SOURCE_STACK.json").exists())
+                self.assertEqual(report["complete"],fault is None)
+                if fault:
+                    self.assertFalse(report["cleanup"]["complete"])
+                    self.assertIn("UV factory original",report["cleanup"]["error"])
+                else:
+                    self.assertFalse(result["uv_repeat_probe"]["repeat_bit_exact"])
+                    self.assertTrue(result["cleanup"]["original_ids_users_and_incoming_refs_exact"])
+                    self.assertTrue(result["cleanup"]["original_scene_and_context_exact"])
+                    self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
 
     def test_partial_append_and_missing_target_still_restore_main_and_preserve_failure(self):
         for mode in ("partial","missing"):

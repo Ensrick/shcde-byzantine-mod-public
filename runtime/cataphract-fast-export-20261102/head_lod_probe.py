@@ -810,12 +810,36 @@ def fixture_source_paths(paths):
     return [Path(path) for path in paths if Path(path).resolve() not in unused]
 
 
-def source_stack_probe(args,*,evaluate=False):
+def uv_factory_main_state(bpy):
+    """Full factory ID/user/incoming-edge receipt for the UV-only diagnostic."""
+    incoming=bpy.data.user_map()
+    if len(incoming)>4096:raise RuntimeError("UV factory Main proof exceeds4096IDs")
+    return {item.as_pointer():dict(name=item.name,python_type=type(item).__name__,users=item.users,
+        fake=bool(item.use_fake_user),extra=bool(getattr(item,"use_extra_user",False)),
+        session_uid=getattr(item,"session_uid",None),
+        incoming=sorted((type(user).__name__,user.as_pointer()) for user in users))
+        for item,users in incoming.items()}
+
+
+def uv_factory_scene_state(bpy):
+    """Protect the caller's scene/context while the owned scene advances."""
+    return dict(context_scene=bpy.context.scene.as_pointer(),context_layer=bpy.context.view_layer.as_pointer(),
+        scenes=[dict(pointer=scene.as_pointer(),name=scene.name,frame=scene.frame_current,
+            subframe=scene.frame_subframe,frame_start=scene.frame_start,frame_end=scene.frame_end,
+            camera=scene.camera.as_pointer() if scene.camera else 0,world=scene.world.as_pointer() if scene.world else 0,
+            use_nodes=scene.use_nodes,engine=scene.render.engine,
+            resolution=[scene.render.resolution_x,scene.render.resolution_y,scene.render.resolution_percentage])
+            for scene in bpy.data.scenes])
+
+
+def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
     """Append only the saved head and inspect eligibility, without a Capture/render."""
+    if evaluate and uv_repeat:raise ValueError("One finite append-only diagnostic required")
     from hybrid_batch_probe import validate_paths,pin_sources,source_paths,current_memory_sampler,StageLog
     from material_probe import await_start
     out,_,_=validate_paths(args.out,args.scratch,args.cache)
     paths=fixture_source_paths(source_paths())+[Path(__file__),HERE/"variant_field_probe.py"]
+    if uv_repeat:paths.append(HERE/"source_uv_repeat.py")
     pins=pin_sources(args.source_ref,paths=paths)
     await_start(args.start_token)
     budget=json.loads(args.start_token.read_text(encoding="utf-8"))["jobCommitLimitBytes"]
@@ -830,15 +854,17 @@ def source_stack_probe(args,*,evaluate=False):
     source=parent.ROOT/item["scene"]
     if file_sha(source)!=item["sha256"]:raise RuntimeError("Frozen lance_walk scene SHA differs before append")
     out.mkdir(parents=True,exist_ok=True);stages=StageLog(out/"stages.jsonl",sample)
-    result=dict(schema="cat-head-copy-baseline/1" if evaluate else "cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
+    result=dict(schema="cat-head-source-uv-repeat/1" if uv_repeat else "cat-head-copy-baseline/1" if evaluate else "cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
         source_ref=args.source_ref,source_files=pins,scene=item["scene"],scene_sha256=item["sha256"],
         unused_sources_excluded=["hybrid_batch.py","render_catalog.py"],
         target=TARGET,hard_job_limit_bytes=budget,memory_startup=startup,render_attempts=0,
         original_assets_written=False,promoted=False,quality_equivalence_verified=False,errors=[],cleanup={})
-    bpy=None;before=None;owned=[]
+    bpy=None;before=None;owned=[];factory_main=factory_scene=None
     try:
         import bpy
         before={ob.as_pointer():ob for ob in bpy.data.user_map()}
+        if uv_repeat:
+            factory_main=uv_factory_main_state(bpy);factory_scene=uv_factory_scene_state(bpy)
         stages("before_head_append")
         with bpy.data.libraries.load(str(source),link=False) as (available,requested):
             if TARGET not in available.objects:raise RuntimeError("Saved scene has no exact head object")
@@ -865,6 +891,14 @@ def source_stack_probe(args,*,evaluate=False):
             result.update(baseline_copy_bit_exact=result["copy_probe"].get("baseline_copy_bit_exact"),
                 copy_identity_qualified=result["copy_probe"].get("copy_identity_qualified",False),effect_scope=EFFECT_SCOPE)
             if result["copy_probe"]["complete"] is not True:raise RuntimeError("One-head unchanged-copy baseline remains unqualified")
+        if uv_repeat:
+            if not result["eligible"]:raise RuntimeError("Saved head is ineligible; no UV alternative stack")
+            import numpy as np
+            from source_uv_repeat import run_fixture
+            result["uv_repeat_probe"]=run_fixture(target,bpy,np,out,stages,appended_ids=tuple(owned),
+                modifier_reader=modifier_state,pair_stats=array_pair_stats)
+            if result["uv_repeat_probe"].get("complete") is not True:
+                raise RuntimeError("One-head source UV observation incomplete")
     except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
     finally:
         if bpy is not None and before is not None:
@@ -878,6 +912,16 @@ def source_stack_probe(args,*,evaluate=False):
                 after={ob.as_pointer() for ob in bpy.data.user_map()}
                 if after!=set(before):raise RuntimeError("Original Main ID inventory differs after appended closure cleanup")
                 result["cleanup"]=dict(complete=True,removed_appended_ids=len(owned),original_ids_preserved=True)
+                if uv_repeat and factory_main is not None:
+                    current={ob.as_pointer():ob for ob in bpy.data.user_map()}
+                    if any(current.get(key) is not item for key,item in before.items()):
+                        raise RuntimeError("UV factory original ID wrappers changed")
+                    if uv_factory_main_state(bpy)!=factory_main:
+                        raise RuntimeError("UV factory original users/incoming references changed")
+                    if uv_factory_scene_state(bpy)!=factory_scene:
+                        raise RuntimeError("UV factory original scene/context changed")
+                    result["cleanup"].update(original_ids_users_and_incoming_refs_exact=True,
+                        original_scene_and_context_exact=True)
             except BaseException as error:
                 result["complete"]=False;result["cleanup"]=dict(complete=False,error=repr(error))
         try:
@@ -891,9 +935,9 @@ def source_stack_probe(args,*,evaluate=False):
         except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
         stages("head_eligibility_complete",complete=result["complete"],eligible=result["eligible"])
         stages.close();result["stage_memory"]=stages.summary()
-        path=out/"SOURCE_STACK.json";pending=path.with_suffix(".pending")
+        path=out/("SOURCE_UV_REPEAT.json" if uv_repeat else "SOURCE_STACK.json");pending=path.with_suffix(".pending")
         pending.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf-8");pending.replace(path)
-    if not result["complete"]:raise RuntimeError("Saved head eligibility fixture incomplete; inspect SOURCE_STACK.json")
+    if not result["complete"]:raise RuntimeError("Saved head eligibility fixture incomplete; inspect "+path.name)
     print(json.dumps(dict(source_stack=str(path),complete=True,eligible=result["eligible"],render_attempts=0)))
     return result
 
@@ -905,9 +949,11 @@ def main():
     fixture=parser.add_mutually_exclusive_group()
     fixture.add_argument("--source-stack-only",action="store_true")
     fixture.add_argument("--source-copy-only",action="store_true")
+    fixture.add_argument("--source-uv-repeat-only",action="store_true")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if args.source_stack_only:return source_stack_probe(args)
     if args.source_copy_only:return source_stack_probe(args,evaluate=True)
+    if args.source_uv_repeat_only:return source_stack_probe(args,uv_repeat=True)
     return parent.run_probe(args,cases=(CASE,),faces=FACES,target=TARGET,adapter_factory=HeadLODAdapter,
         extra_sources=(Path(__file__),),experiment="derived-head-lod")
 
