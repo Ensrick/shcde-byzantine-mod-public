@@ -96,6 +96,27 @@ def source_shader_sentinels(tree, image, coordinate_mix):
     tree.links.new(combine.outputs[0], tree.nodes.get("Principled BSDF").inputs["Base Color"])
 
 
+def response_link_diagnostic(node, layer, expected):
+    """Bound actual public socket identities before changing any link policy."""
+    need(len(node.inputs) <= 32 and len(node.file_slots) <= 32 and len(layer.outputs) <= 64,
+        "Tiny response socket diagnostic population exceeds bound")
+    def identity(value):
+        if value is None: return None
+        native = getattr(value, "as_pointer", None)
+        return dict(pointer=int(native()) if callable(native) else None,
+            **{key:getattr(value, key, None) for key in ("name", "identifier", "bl_idname", "type")})
+    result = dict(stage="tiny_response_link_guard", output=identity(node), layer=identity(layer),
+        expected=[dict(lookup=key, socket=identity(layer.outputs.get(key))) for key in expected],
+        inputs=[dict(socket=identity(socket), links=[dict(from_node=identity(link.from_node),
+            from_socket=identity(link.from_socket)) for link in list(socket.links)[:4]],
+            link_count=len(socket.links)) for socket in node.inputs],
+        file_slots=[dict(path=slot.path, use_node_format=bool(slot.use_node_format)) for slot in node.file_slots],
+        layer_outputs=[identity(socket) for socket in layer.outputs])
+    raw = json.dumps(result, allow_nan=False).encode("utf-8")
+    need(len(raw) <= MAX_DIFF_BYTES, "Tiny response socket diagnostic exceeds64KiB")
+    return primitive(result)
+
+
 def install_response_passes(source):
     """Optional native13-output recipe on solely fixture-owned synthetic data."""
     from types import SimpleNamespace
@@ -149,7 +170,12 @@ def install_response_passes(source):
             for slot in node.file_slots: slot.use_node_format = True
             actual = tuple(socket.links[0].from_socket.name for socket in node.inputs
                 if len(socket.links) == 1 and socket.links[0].from_node is layers[0])
-            need(actual == sockets and len(node.inputs) == len(sockets), "Tiny13-output link order differs")
+            if not (actual == sockets and len(node.inputs) == len(sockets)):
+                error = RuntimeError("Tiny13-output link order differs")
+                try: error.diagnostic = response_link_diagnostic(node, layers[0], sockets)
+                except BaseException as observation:
+                    error.diagnostic = dict(stage="tiny_response_link_guard", diagnostic_error=repr(observation)[:512])
+                raise error
             rows.append(dict(name=node.name, color_mode=node.format.color_mode, sockets=list(actual)))
     render.use_border = render.use_crop_to_border = True
     render.border_min_x = render.border_min_y = 0.; render.border_max_x = render.border_max_y = 1.
@@ -651,11 +677,19 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
             need(result["final_factory_exact"], "Final factory Main/users/incoming/context differs")
         except BaseException as error:
             result["cleanup_errors"].append("factory: " + repr(error))
-        if "synthetic_texture_file_before" in result or texture_path.exists():
+        created = getattr(source, "synthetic_texture", None) if source is not None else None
+        creation_baseline = created.get("file") if isinstance(created, dict) else None
+        if "synthetic_texture_file_before" in result or creation_baseline is not None or texture_path.exists():
             try:
                 result["synthetic_texture_file_after"] = texture_file_state(texture_path)
-                need(result["synthetic_texture_file_after"] == result.get("synthetic_texture_file_before"),
-                    "Synthetic PNG file bookend differs")
+                baseline = result.get("synthetic_texture_file_before")
+                if baseline is None:
+                    baseline = creation_baseline
+                    if baseline is not None: result["synthetic_texture_creation_baseline"] = primitive(baseline)
+                if baseline is not None:
+                    need(result["synthetic_texture_file_after"] == baseline, "Synthetic PNG file bookend differs")
+                result["synthetic_texture_bookend"] = dict(baseline_observed=baseline is not None,
+                    unchanged_from_baseline=True if baseline is not None else None, declared_bytes_exact=True)
             except BaseException as error:
                 result["cleanup_errors"].append("synthetic PNG: " + repr(error))
     result["complete"] = not result["errors"] and not result["cleanup_errors"] and result.get("loader_factory_exact") is True

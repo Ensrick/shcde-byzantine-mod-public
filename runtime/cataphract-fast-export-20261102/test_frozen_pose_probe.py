@@ -78,6 +78,10 @@ class ResponseCompositorBoundary:
     def __init__(self, folder):
         self.events = []; self.links = []; self.outputs = []
         boundary = self
+        self.serial = 20000
+        def native(name, **fields):
+            self.serial += 1
+            return BorrowID(name, self.serial, **fields)
         class Sockets(dict):
             def __iter__(self): return iter(self.values())
             def __getitem__(self, key):
@@ -86,15 +90,15 @@ class ResponseCompositorBoundary:
             def __init__(self, node): super().__init__(); self.node = node
             def clear(self): super().clear(); self.node.inputs.clear()
             def new(self, name):
-                socket = NS(name=name, node=self.node, links=[])
+                socket = native(name, identifier=name, type="RGBA", node=self.node, links=[])
                 self.node.inputs[name] = socket
                 self.append(NS(path=name, use_node_format=True))
                 return socket  # Actual native new() returns a socket, not SlotFile.
         class Nodes(list):
             def new(self, kind):
                 if kind != "CompositorNodeOutputFile": raise AssertionError("Unknown compositor constructor " + kind)
-                node = NS(type="OUTPUT_FILE", name="File Output " + str(len(boundary.outputs)),
-                    inputs=Sockets(), format=NS(), mute=False, base_path="")
+                node = native("File Output " + str(len(boundary.outputs)), type="OUTPUT_FILE",
+                    bl_idname="CompositorNodeOutputFile", inputs=Sockets(), format=NS(), mute=False, base_path="")
                 node.file_slots = Slots(node); node.file_slots.new("Image")
                 self.append(node); boundary.outputs.append(node)
                 return node
@@ -102,10 +106,10 @@ class ResponseCompositorBoundary:
             value = NS(from_node=left.node, from_socket=left, to_node=right.node, to_socket=right)
             self.links.append(value); right.links.append(value); return value
         nodes = Nodes()
-        self.layer = NS(type="R_LAYERS", name="Render Layers", outputs=Sockets())
+        self.layer = native("Render Layers", type="R_LAYERS", bl_idname="CompositorNodeRLayers", outputs=Sockets())
         for name in ("Image", "Depth", "CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT",
                 "DiffCol", "DiffDir", "DiffInd", "GlossCol", "GlossDir", "GlossInd", "CAT_FAST_BASE_COLOR"):
-            self.layer.outputs[name] = NS(name=name, node=self.layer)
+            self.layer.outputs[name] = native(name, identifier=name, type="RGBA", node=self.layer)
         nodes.append(self.layer)
         class AOVs(list):
             def get(self, name): return next((aov for aov in self if aov.name == name), None)
@@ -175,7 +179,22 @@ class Harness:
             def build(self):
                 harness.events.append("source.build"); harness.live.add("source")
                 self.scene.sequence_editor = Editor()
-                (out / "SYNTHETIC_TEXTURE.png").write_bytes(probe.SYNTHETIC_PNG)
+                path = out / "SYNTHETIC_TEXTURE.png"; path.write_bytes(probe.SYNTHETIC_PNG)
+                if harness.fault != "early_png_unknown":
+                    self.synthetic_texture = dict(file=probe.texture_file_state(path))
+                if harness.fault in ("early_png_known", "early_png_unknown", "early_png_tamper", "early_png_delete"):
+                    if harness.fault == "early_png_tamper": path.write_bytes(probe.SYNTHETIC_PNG[:-1] + b"!")
+                    if harness.fault == "early_png_delete": path.unlink()
+                    raise RuntimeError("controlled early source build failure")
+                if harness.fault == "response_display_name":
+                    import aov_probe
+                    boundary = harness.response_boundary = ResponseCompositorBoundary(out)
+                    boundary.layer.outputs["DiffCol"].name = "Diffuse Color Display"
+                    with patch.object(aov_probe, "install_observations", boundary.install_observations):
+                        try: probe.install_response_passes(boundary.source)
+                        except BaseException as error:
+                            harness.failure_error = error
+                            raise
             def close(self):
                 harness.events.append("source.close")
                 if "builder" in harness.live: raise RuntimeError("foreign builder owner")
@@ -289,6 +308,102 @@ class Harness:
 
 
 class Tests(unittest.TestCase):
+    def test_divergent_socket_display_name_still_refuses_and_retains_exact_pointer_diagnostic_before_cleanup(self):
+        harness = Harness("response_display_name")
+        with tempfile.TemporaryDirectory() as folder:
+            result = harness.run(folder)
+            self.assertFalse((Path(folder) / "FROZEN_API.blend").exists())
+            self.assertEqual((Path(folder) / "SYNTHETIC_TEXTURE.png").read_bytes(), probe.SYNTHETIC_PNG)
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["errors"], ["RuntimeError('Tiny13-output link order differs')"])
+        self.assertEqual(result["cleanup_errors"], [])
+        diagnostic = result["failure_diagnostic"]
+        self.assertEqual(diagnostic["stage"], "tiny_response_link_guard")
+        expected = next(row for row in diagnostic["expected"] if row["lookup"] == "DiffCol")
+        actual = next(row for row in diagnostic["inputs"] if row["socket"]["name"] == "diffuse_color")
+        socket = harness.response_boundary.layer.outputs["DiffCol"]
+        self.assertEqual(expected["socket"]["pointer"], socket.as_pointer())
+        self.assertEqual((expected["socket"]["name"], expected["socket"]["identifier"]),
+            ("Diffuse Color Display", "DiffCol"))
+        self.assertEqual(actual["link_count"], 1)
+        self.assertEqual(actual["links"][0]["from_socket"], expected["socket"])
+        self.assertEqual(actual["links"][0]["from_node"]["pointer"], harness.response_boundary.layer.as_pointer())
+        self.assertEqual([row["path"] for row in diagnostic["file_slots"]],
+            ["diffuse_color", "diffuse_direct", "diffuse_indirect", "glossy_color", "glossy_direct",
+                "glossy_indirect", "albedo", "coverage"])
+        self.assertIn(expected["socket"], diagnostic["layer_outputs"])
+        self.assertLessEqual(len(json.dumps(diagnostic).encode()), 64 * 1024)
+        exact = json.dumps(diagnostic, sort_keys=True)
+        socket.name = "mutated after observation"
+        harness.failure_error.diagnostic["expected"][0]["lookup"] = "late cleanup mutation"
+        self.assertEqual(json.dumps(diagnostic, sort_keys=True), exact)
+        self.assertIn("Tiny13-output link order differs", result["failure_traceback"]["text"])
+        self.assertEqual(harness.events, ["source.build", "source.close"])
+        self.assertEqual(harness.live, set()); self.assertTrue(result["source_cleanup"]["complete"])
+        self.assertTrue(result["final_factory_exact"])
+        self.assertEqual(result["synthetic_texture_creation_baseline"], result["synthetic_texture_file_after"])
+        self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
+
+    def test_response_diagnostic_bounds_refuse_and_observation_failure_preserves_primary_link_error(self):
+        import aov_probe
+        for fault in ("inputs", "slots", "outputs", "bytes"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                boundary = ResponseCompositorBoundary(folder)
+                with patch.object(aov_probe, "install_observations", boundary.install_observations):
+                    probe.install_response_passes(boundary.source)
+                output = boundary.outputs[-1]
+                if fault == "inputs":
+                    for index in range(33): output.file_slots.new("extra" + str(index))
+                if fault == "slots": output.file_slots.extend([NS(path="extra", use_node_format=True)] * 33)
+                if fault == "outputs":
+                    for index in range(65): boundary.layer.outputs["extra" + str(index)] = NS(name="extra")
+                if fault == "bytes": boundary.layer.outputs["DiffCol"].name = "x" * (64 * 1024)
+                with self.assertRaisesRegex(RuntimeError, "bound|64KiB"):
+                    probe.response_link_diagnostic(output, boundary.layer, ("DiffCol",))
+        with tempfile.TemporaryDirectory() as folder:
+            boundary = ResponseCompositorBoundary(folder)
+            boundary.layer.outputs["DiffCol"].name = "x" * (64 * 1024)
+            with patch.object(aov_probe, "install_observations", boundary.install_observations), \
+                    self.assertRaises(RuntimeError) as caught:
+                probe.install_response_passes(boundary.source)
+            self.assertIs(type(caught.exception), RuntimeError)
+            self.assertEqual(caught.exception.args, ("Tiny13-output link order differs",))
+            self.assertEqual(caught.exception.diagnostic["stage"], "tiny_response_link_guard")
+            self.assertIn("64KiB", caught.exception.diagnostic["diagnostic_error"])
+            self.assertLessEqual(len(json.dumps(caught.exception.diagnostic).encode()), 64 * 1024)
+
+    def test_early_source_failure_uses_known_png_creation_baseline_or_explicit_unknown_and_rejects_tamper(self):
+        for fault in ("early_png_known", "early_png_unknown", "early_png_tamper", "early_png_delete"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                harness = Harness(fault); result = harness.run(folder)
+                path = Path(folder) / "SYNTHETIC_TEXTURE.png"
+                raw = path.read_bytes() if path.exists() else None
+                self.assertFalse((Path(folder) / "FROZEN_API.blend").exists())
+            self.assertFalse(result["complete"])
+            self.assertEqual(result["errors"], ["RuntimeError('controlled early source build failure')"])
+            self.assertNotIn("synthetic_texture_file_before", result)
+            self.assertTrue(result["source_cleanup"]["complete"] and result["final_factory_exact"])
+            self.assertEqual(harness.events, ["source.build", "source.close"])
+            if fault == "early_png_delete":
+                self.assertIsNone(raw)
+                self.assertEqual(result["cleanup_errors"], ["synthetic PNG: RuntimeError('Bounded synthetic PNG required')"])
+                self.assertNotIn("synthetic_texture_bookend", result)
+                self.assertNotIn("source_inputs_before", result)
+            elif fault == "early_png_tamper":
+                self.assertNotEqual(raw, probe.SYNTHETIC_PNG)
+                self.assertEqual(result["cleanup_errors"],
+                    ["synthetic PNG: RuntimeError('Synthetic PNG source bytes changed')"])
+                self.assertNotIn("synthetic_texture_bookend", result)
+            else:
+                self.assertEqual(raw, probe.SYNTHETIC_PNG); self.assertEqual(result["cleanup_errors"], [])
+                self.assertEqual(result["synthetic_texture_bookend"], dict(
+                    baseline_observed=fault == "early_png_known",
+                    unchanged_from_baseline=True if fault == "early_png_known" else None,
+                    declared_bytes_exact=True))
+                if fault == "early_png_known":
+                    self.assertEqual(result["synthetic_texture_creation_baseline"], result["synthetic_texture_file_after"])
+                else: self.assertNotIn("synthetic_texture_creation_baseline", result)
+
     def test_optional_response_uses_existing_installer_exact_thirteen_slot_links_formats_and_crop(self):
         import aov_probe
         with tempfile.TemporaryDirectory() as folder:
