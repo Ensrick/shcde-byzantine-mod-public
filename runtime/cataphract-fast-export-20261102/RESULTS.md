@@ -1022,3 +1022,44 @@ Border Rider exception blocks; Cat art context waits without uploads. This
 after-only run cannot establish PNG/DDS savings. Ordinary S1_2 is a separate
 pending placement/art-demand test with retained159501 harness and9.5GiB physical
 admission. Evidence: native_dds_s1_2/run-20261103-163239. No handoff is marked ready.
+
+## Visible paint rejects reuse; corrected CPU archive closes
+
+Corrected disjoint fixture224326 passes real native first-B write/roundtrip and
+exact A/B/A visibility/bindings, source/factory/Library cleanup. New face5 CPU
+224733 is complete with zero errors/cleanup errors and saved fields exactly
+equal to its active-case fields.100.969s; physical1394544640bytes/Job1406889984.
+Native file62320870bytes, SHA5c6afd9f15fa9ee5ecfcfabd9d81593cb423c2506707b53c5b9f292fdb379b66.
+
+Original face5 run224359 completes five unchanged two-thread64-sample OptiX
+renders at73x153. Face5 is selected from original geometry normals and16
+preserved packet hashes. Unlike face0, it shows2105 pixels with actual BaseColor
+change>.01. Reference-source reconstruction remains at repeat noise, but simple
+reused transport differs by maximum0.221734 linear. Native C# composition rejects
+it:10149 changed color bytes, maximum47/255, zero alpha/mask changes,20 raw
+covered depth-code differences. Only24 of13248 compositions use the one measured
+replacement;639 companion packets per arm are identical historical originals.
+This is not full-bank or matched-companion-film quality evidence. The formula
+is excluded from production.
+
+The finite face0 C# diagnostic has640 pairs/13248 exact compositions and no
+output color/mask changes. Independent depth/alpha analysis finds its significant
+139-half-ULP GI error pixel contributes zero in all24 affected compositions:
+the common torso occludes it. This cannot qualify visible recoloring.
+
+Actual compact GPU225018 refuses before any render on42 image metadata leaves:
+native append clears fake-user flags and makes relative paths absolute, repeated
+in image/shader witnesses. Other frozen fields and final factory cleanup pass;
+no rendered-pixel claim. Reuse224733 after a qualified loader-only correction.
+Two earlier attempts remain preserved:224002 refuses abbreviated source ref
+before assets;224024-t1 refuses the original two-thread recipe before rendering.
+The controller now rejects both wrong inputs before launch.
+
+Installed DDS ordinary S1_2 closes cleanly and verifies212 headers,14 complete
+uploaded color/mask pairs (96MiB), three exact Cat placements and four actions.
+Game physical peak4.723GiB, Job commit10.110GiB; protected hashes and restoration
+pass. Overall remains FAIL on Animals and four>100ms placement windows. Recorded
+Cat DDS scopes overlap only15.13ms of one151.49ms interval and none of the
+153.93/167.57ms intervals; remaining work is unattributed. No causal PNG/DDS
+savings are claimed. Installed evidence is recorded in
+runtime/cataphract-test/NATIVE_TEST_REPORT.md at565276339b.

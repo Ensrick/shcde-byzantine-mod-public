@@ -151,3 +151,22 @@ graphics callback test. Its overall result remains FAIL on Animals compatibility
 and Border Rider exception evidence, and it does not exercise Cat DDS uploads.
 Ordinary S1 is running with the qualified retained harness and unchanged guards
 to test placement/art demand. Keep native QA and PNG/DDS causal savings pending.
+
+## Reject transfer; retain compact-scene work
+
+The corrected disjoint-case native fixture224326 passes exact case/visibility,
+source/Library/factory checks. New actual face5 extraction224733 also closes,
+with saved fields exactly equal to the active case witness. Preserve and reuse
+that62.3MB file for loader-only fixes; do not repeat the CPU constructor.
+
+Front-facing paint rejects the current lighting-transfer formula: final native
+compositor RGB differs by up to47/255. Do not promote it or weaken quality gates.
+Face0's earlier zero-output difference came from an occluded error pixel and
+did not establish visible paint equivalence. Keep these findings separate.
+
+The first compact actor GPU225018 refuses before rendering on native append
+metadata changes: image fake-user flags and relative file paths. Packed bytes,
+geometry and final cleanup pass. Qualify a narrow metadata loading correction
+on precisely owned appended images through the small native fixture, then rerun
+the same immutable actor file. Do not ignore fields or rewrite its original
+expected witness. Full592 performance remains unqualified.
