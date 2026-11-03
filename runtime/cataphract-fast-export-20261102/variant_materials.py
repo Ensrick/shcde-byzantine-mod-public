@@ -19,12 +19,12 @@ import native_node_groups as native
 AOVS = ("CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT")
 ALLOWED = {"BSDF_PRINCIPLED", "TEX_IMAGE", "NORMAL_MAP", "BUMP", "RGB", "VALUE", "MIX_RGB",
            "MATH", "VECT_MATH", "RGBTOBW", "SEPRGB", "SEPARATE_COLOR", "COMBINE_COLOR",
-           "MAPPING", "TEX_COORD", "ATTRIBUTE", "CAMERA", "OBJECT_INFO", "REROUTE",
+           "MAPPING", "TEX_COORD", "UVMAP", "HUE_SAT", "MAP_RANGE", "ATTRIBUTE", "CAMERA", "OBJECT_INFO", "REROUTE",
            "OUTPUT_MATERIAL", "OUTPUT_AOV"}
 NODE_PROPS = ("operation", "blend_type", "data_type", "mode", "space", "uv_map", "interpolation",
               "extension", "projection", "projection_blend", "distribution", "subsurface_method",
               "attribute_type", "attribute_name", "from_instancer", "vector_type", "invert",
-              "use_clamp", "mute", "target", "is_active_output", "aov_name")
+              "use_clamp", "clamp", "interpolation_type", "mute", "target", "is_active_output", "aov_name")
 MAT_PROPS = ("use_nodes", "use_backface_culling", "surface_render_method", "displacement_method",
              "use_transparency_overlap", "pass_index")
 CYCLE_PROPS = ("use_transparent_shadow", "emission_sampling", "displacement_method", "volume_sampling",
@@ -140,6 +140,11 @@ def eligibility(material):
         if node.type == "TEX_COORD" and getattr(node,"object",None) and node.outputs["Object"].is_linked:
             raise ValueError("Explicit source coordinate frames must already be baked")
         if node.type == "ATTRIBUTE" and node.attribute_type != "GEOMETRY": raise ValueError("Object/instancer attributes unsupported")
+        if node.type == "UVMAP" and node.from_instancer:
+            raise ValueError("Instancer UV maps unsupported; original mesh UV required")
+        if node.type == "MAP_RANGE" and (node.data_type != "FLOAT" or type(node.clamp) is not bool
+                or node.interpolation_type not in ("LINEAR","STEPPED","SMOOTHSTEP","SMOOTHERSTEP")):
+            raise ValueError("Only inspected scalar Map Range modes/clamp supported")
         image = getattr(node,"image",None)
         if image and (image.source != "FILE" or image.packed_file is None or image.is_dirty
                       or getattr(image,"is_multiview",True) or getattr(image,"is_stereo_3d",True)):
@@ -360,6 +365,18 @@ def _api_probe(bpy):
             m=data.materials.new("CAT_Variant_API_Source");sources.append(m);m.use_nodes=True
             nt=m.node_tree;bs=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
             bs.inputs["Base Color"].default_value=(.2+i*.4,.3,.4,1)
+            uv=nt.nodes.new("ShaderNodeUVMap");uv.uv_map="CAT_API_Nondefault_UV";uv.from_instancer=False
+            hue=nt.nodes.new("ShaderNodeHueSaturation")
+            for name,value in (("Hue",.61),("Saturation",.73),("Value",.82),("Fac",.67)):
+                hue.inputs[name].default_value=value
+            mapping=nt.nodes.new("ShaderNodeMapRange");mapping.data_type="FLOAT"
+            mapping.interpolation_type="STEPPED";mapping.clamp=False
+            for name,value in (("From Min",-.25),("From Max",1.75),("To Min",.125),("To Max",.875),("Steps",5.)):
+                mapping.inputs[name].default_value=value
+            nt.links.new(uv.outputs["UV"],hue.inputs["Color"])
+            nt.links.new(hue.outputs["Color"],mapping.inputs["Value"])
+            nt.links.new(hue.outputs["Color"],bs.inputs["Base Color"])
+            nt.links.new(mapping.outputs["Result"],bs.inputs["Roughness"])
             camera=nt.nodes.new("ShaderNodeCameraData")
             for name in AOVS:
                 aov=nt.nodes.new("ShaderNodeOutputAOV");aov.aov_name=name
@@ -368,7 +385,15 @@ def _api_probe(bpy):
         stage="owner_initialization"
         owner=VariantMaterials(data,[(sources[0],),(sources[1],)],bpy=bpy,on_stage=lambda s:print(json.dumps(dict(stage=s)),flush=True))
         owner.build();proof=owner.proof();cleanup=owner.close()
-        return dict(native_api_supported=True,proof=proof,cleanup=cleanup,no_assets=True,no_render=True)
+        fixture=[]
+        for material in sources:
+            state=tree_state(material.node_tree)
+            nodes=[n for n in state["nodes"] if n["type"] in ("ShaderNodeUVMap","ShaderNodeHueSaturation","ShaderNodeMapRange")]
+            names={n["name"] for n in nodes}
+            fixture.append(dict(material=material.name,nodes=nodes,
+                links=[link for link in state["links"] if link[0] in names or link[2] in names]))
+        return dict(native_api_supported=True,proof=proof,cleanup=cleanup,synthetic_standard_node_fixture=fixture,
+                    no_assets=True,no_render=True)
     except BaseException as error:
         cleanup_error=None
         if owner:

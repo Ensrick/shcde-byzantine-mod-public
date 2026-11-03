@@ -47,7 +47,8 @@ class Sockets(list):
 TYPES={'ShaderNodeBsdfPrincipled':'BSDF_PRINCIPLED','ShaderNodeOutputMaterial':'OUTPUT_MATERIAL',
        'ShaderNodeOutputAOV':'OUTPUT_AOV','ShaderNodeCameraData':'CAMERA','NodeGroupOutput':'GROUP_OUTPUT',
        'ShaderNodeGroup':'GROUP','ShaderNodeObjectInfo':'OBJECT_INFO','ShaderNodeSeparateColor':'SEPARATE_COLOR',
-       'ShaderNodeValue':'VALUE','ShaderNodeMath':'MATH','ShaderNodeMixShader':'MIX_SHADER','ShaderNodeTexImage':'TEX_IMAGE'}
+       'ShaderNodeValue':'VALUE','ShaderNodeMath':'MATH','ShaderNodeMixShader':'MIX_SHADER','ShaderNodeTexImage':'TEX_IMAGE',
+       'ShaderNodeUVMap':'UVMAP','ShaderNodeHueSaturation':'HUE_SAT','ShaderNodeMapRange':'MAP_RANGE'}
 
 
 class Node(ID):
@@ -57,7 +58,7 @@ class Node(ID):
         def inputs(values):self.inputs.extend(Socket(self,n,v) for n,v in values)
         def outputs(values):self.outputs.extend(Socket(self,n,v) for n,v in values)
         if self.type=='BSDF_PRINCIPLED':
-            inputs([('Base Color',[.8,.8,.8,1.]),('Alpha',1.),('Subsurface Weight',0.),('Emission Strength',0.)]);outputs([('BSDF',None)])
+            inputs([('Base Color',[.8,.8,.8,1.]),('Roughness',.5),('Alpha',1.),('Subsurface Weight',0.),('Emission Strength',0.)]);outputs([('BSDF',None)])
         elif self.type=='OUTPUT_MATERIAL':
             inputs([('Surface',None),('Volume',None),('Displacement',[0.,0.,0.])]);self.target='ALL';self.is_active_output=True
         elif self.type=='OUTPUT_AOV':inputs([('Color',[0.,0.,0.]),('Value',0.)]);self.aov_name=''
@@ -65,6 +66,12 @@ class Node(ID):
         elif self.type=='OBJECT_INFO':outputs([('Color',[1.,1.,1.,1.]),('Object Index',0.),('Random',0.)])
         elif self.type=='SEPARATE_COLOR':inputs([('Color',[0.,0.,0.,1.])]);outputs([('Red',0.),('Green',0.),('Blue',0.)]);self.mode='RGB'
         elif self.type=='VALUE':outputs([('Value',0.)])
+        elif self.type=='UVMAP':outputs([('UV',[0.,0.,0.])]);self.uv_map='';self.from_instancer=False
+        elif self.type=='HUE_SAT':
+            inputs([('Hue',.5),('Saturation',1.),('Value',1.),('Fac',1.),('Color',[.8,.8,.8,1.])]);outputs([('Color',[0.,0.,0.,1.])])
+        elif self.type=='MAP_RANGE':
+            inputs([('Value',1.),('From Min',0.),('From Max',1.),('To Min',0.),('To Max',1.),('Steps',4.)]);outputs([('Result',0.)])
+            self.data_type='FLOAT';self.interpolation_type='LINEAR';self.clamp=True
         elif self.type=='MATH':inputs([('Value',0.),('Value_001',0.),('Value_002',0.)]);outputs([('Value',0.)]);self.operation='ADD';self.use_clamp=False
         elif self.type=='MIX_SHADER':inputs([('Fac',.5),('Shader',None),('Shader_001',None)]);outputs([('Shader',None)])
         elif self.type=='GROUP_OUTPUT':inputs([(s.name,None if s.socket_type=='NodeSocketShader' else 0.) for s in tree.interface.items_tree]);self.is_active_output=True
@@ -337,6 +344,46 @@ class Tests(unittest.TestCase):
         source_aov=next(n for n in values[0].node_tree.nodes if n.type=='OUTPUT_AOV')
         source_aov.aov_name='unexpected_changed_writer'
         with self.assertRaisesRegex(RuntimeError,'bookend'):owner.verify_sources()
+
+    def test_frozen336_three_standard_node_whitelist_RED_candidate_exact_props_GREEN(self):
+        raw=subprocess.check_output(['git','-C',str(HERE.parents[1]),'show',
+            '336ffd4a1e02a32edd3f073d2fb207394b2a15e0:runtime/cataphract-fast-export-20261102/variant_materials.py'])
+        namespace={'__file__':str(HERE/'variant_materials.py'),'__name__':'frozen336_standard_node_control'}
+        exec(compile(raw,'frozen336_standard_node_control.py','exec'),namespace)
+        for kind in ('ShaderNodeUVMap','ShaderNodeHueSaturation','ShaderNodeMapRange'):
+            data=Data();values=sources(data);node=values[0].node_tree.nodes.new(kind)
+            if node.type=='UVMAP':node.uv_map='Fitted_armor_lamellae';node.from_instancer=False
+            if node.type=='MAP_RANGE':node.interpolation_type='STEPPED';node.clamp=False
+            with self.assertRaisesRegex(ValueError,'Unsupported flat node'):namespace['eligibility'](values[0])
+            subject.eligibility(values[0])
+            before=subject.material_state(values[0])
+            owner=subject.VariantMaterials(data,[(values[0],),(values[1],)],bpy=native_api(data));owner.build()
+            copied=next(n for n in owner.groups[0].nodes if n.type==node.type)
+            self.assertEqual(subject._props(copied,subject.NODE_PROPS),subject._props(node,subject.NODE_PROPS))
+            self.assertEqual(subject.material_state(values[0]),before);owner.close()
+
+    def test_instancer_uv_and_uninspected_map_modes_refuse_before_copy(self):
+        for kind,prop,value in (('ShaderNodeUVMap','from_instancer',True),
+                ('ShaderNodeMapRange','data_type','FLOAT_VECTOR'),('ShaderNodeMapRange','interpolation_type','UNINSPECTED'),
+                ('ShaderNodeMapRange','clamp',1)):
+            data=Data();values=sources(data);node=values[0].node_tree.nodes.new(kind);setattr(node,prop,value)
+            owner=subject.VariantMaterials(data,[(values[0],),(values[1],)],bpy=native_api(data))
+            with self.assertRaises(ValueError):owner.build()
+            self.assertEqual(len(data.materials),2);self.assertFalse(data.node_groups or data.deletions)
+
+    def test_native_API_synthetic_standard_node_fixture_uses_nondefaults_and_all_links(self):
+        data=Data()
+        with redirect_stdout(io.StringIO()):result=subject._api_probe(native_api(data))
+        self.assertTrue(result['native_api_supported'],result)
+        for fixture in result['synthetic_standard_node_fixture']:
+            nodes={n['type']:n for n in fixture['nodes']}
+            self.assertEqual(set(nodes),{'ShaderNodeUVMap','ShaderNodeHueSaturation','ShaderNodeMapRange'})
+            self.assertEqual(nodes['ShaderNodeUVMap']['props']['uv_map'],'CAT_API_Nondefault_UV')
+            self.assertFalse(nodes['ShaderNodeUVMap']['props']['from_instancer'])
+            props=nodes['ShaderNodeMapRange']['props']
+            self.assertEqual((props['data_type'],props['interpolation_type'],props['clamp']),('FLOAT','STEPPED',False))
+            self.assertEqual(len(fixture['links']),4)
+        self.assertFalse(data.materials or data.node_groups)
 
     def test_constant_and_shared_endpoint_team_keep_three_exact_named_outputs(self):
         for linked in (False,True):
