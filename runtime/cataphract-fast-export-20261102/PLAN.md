@@ -81,3 +81,16 @@ The all-appearance export remains a separate open gate. Persistent geometry
 still needs causal source-field and final material-user cleanup proof; shield
 lighting reuse still needs actual renders. No multi-hour full export restarts
 until measured complete-path quality and throughput justify the45-minute target.
+
+The accepted DDS bank is now installed0.1.1 with rollback and whole ABI passing.
+Actual G0 reached the menu in30s but ended on the physical-RAM watchdog before
+graphics completion; native Cat uploads and controlled before/after measurements
+remain pending. Retain the failed run and startup fault-attribution limits.
+
+Persistent final cleanup is natively verified. The separate UV repeat variation
+is reproduced by the small original-source snapshot path without the arena;
+do not repeat a full actor run to rediscover it or silently widen its guard.
+Export admission now separates an explicit measured physical estimate from the
+hard commit cap. Next shield gate is the unchanged5-render experiment with
+5GiB commit/3.25GiB resident plus4GiB reserves when physical free reaches7.25GiB.
+Do not lower that estimate merely to pass a current headroom check.

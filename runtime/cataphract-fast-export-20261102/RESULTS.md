@@ -761,3 +761,77 @@ is refused before START:7.63GiB physical available versus8.5GiB required by its
 4.5GiB hard cap plus unchanged4GiB reserve. It has no native quality/timing
 result. Neither API success nor workload-count estimates establish the required
 under45-minute full export.
+
+## Installed first-test DDS and actual launch attempt
+
+Committed loader230102 passes278 managed checks and the real net481 shipping
+build/ABI gate. Installation235files completes through the maintained locked
+transaction; DLL e50623df2acd67edba180638e640d99d3e97785581bd0323919d66f1f4f0e4b0,
+version0.1.1. The232 original PNG files,234configs and243 dependency DLL domain
+are independently checked; only the intended Cat DLL changes. Both replaced
+originals are retained for rollback. Whole-install ABI34/0errors/14existing
+warnings passes. Current installation state is INSTALLED_NATIVE_QA_PENDING.
+Evidence: runtime/cataphract-test/INSTALLED.json and install_20261103T180400Z.
+
+Actual G0 reaches the menu30.082-30.345s after launch, then the physical-memory
+watchdog ends the owned process123 when available RAM falls below4GiB. Peak
+game WS4526837760bytes (4.216GiB), job commitment8872685568bytes. No driver END
+or complete graphics gate, no Cat art-route-ready or DDS uploads are observed.
+All6 restoration steps/32actions succeed;5490 hashes and5111 listing checks
+match, the lock is released and ABI passes. Raw OVERALL FAIL is retained.
+Fresh PNG baselines were not admitted, so these are partial startup observations,
+not a measured PNG-to-DDS improvement or a ready-for-author-test result.
+Evidence: benchmark_dds_g0_1/INDEPENDENT_CLOSED_READBACK.json.
+
+The five captured Unity exception blocks are one known Border Rider refusal
+and copies, not five distinct Cat failures. Animals independently refuses an
+unreviewed SE contract. A separate native AV report matches an older normalized
+Mono null-check instruction pattern but lacks method/disposition attribution;
+neither harmlessness nor an unhandled coexistence fault is established. Menu
+continuation and the later memory stop do not resolve it. Evidence:
+benchmark_dds_g0_1/NATIVE_AV_READBACK.json. These startup limits remain open.
+
+## Cleanup corrected; native source UV variation isolated
+
+Actual incoming-reference diagnostics identify381 added snapshot-Mesh references
+across347 original materials (319 nonfake and28 fake). Final persistent close
+now reuses the existing guarded snapshot release before original ownership
+verification, without changing Owner/fake-user rules. Tiny175503 and full
+actor175758 both close with original IDs/users/incoming refs exact and zero
+owned IDs remaining. Full actor peak Job2367545344bytes below3GiB; warm arena
+updates1.079/1.047s. Overall actor quality still fails the separate UV repeat
+condition. All85 worker/5 supervisor pins and cleanup are independently checked.
+
+The target-only183045 native probe reproduces the same126-value/1ULP UV change
+without Arena, join or refresh. The known96 payloads appear reversed (22cc to
+67ef);97 yields a third payload. Positions, topology, tessellation, normals and
+other mesh settings recover exactly. This disproves an arena-only cause and a
+fixed cold/warm explanation. It does not identify the underlying modifier/copy
+cause, prove pixel impact, alter UVs or relax the strict guard. Job254480384bytes,
+15.578s supervisor, strict source/Main/users/refs/scene/context cleanup passes.
+Evidence: source_uv_20261103T183045Z and actor_cleanup_incident audits.
+
+## Export physical admission separated from commitment
+
+Native supervisor previously required physical RAM to cover the entire commit
+cap plus4GiB. acdfc093 adds an explicit measured resident estimate for physical
+admission, retaining conservative defaults, hard Job cap, both commit checks,
+START/ownership/timeout and all4GiB runtime floors. Root and independent24
+controls pass, including the old false-refusal RED and preserved low-commit/
+reserve refusals. This is a corrected admission model, not reduced safety floors.
+
+The image-metadata shield trial181700 reaches the first original CUDA render
+with actual pair/geometry/material preflight passing, then fails its allocation
+under a3.25GiB Job cap. Parent WS peaks1.906GiB versus Job3.294GiB; minimum
+physical free4.931GiB and whole-device GPU free5696MiB. No fields or response
+result exist. All78 worker/5 supervisor pins and source/image/Main/Exec/metadata
+cleanup pass. Exact allocation causality remains unproven. The metadata policy
+avoids inactive decoding; its first residency sweep releases zero bytes and must
+not be credited with the earlier1.64GiB saving from another run.
+
+One identical shield retry is prepared with5GiB commit cap/3.25GiB resident
+estimate: physical requirement7.25GiB, both commit requirements9GiB, unchanged
+4GiB reserves.182824 correctly refuses before START at5.656GiB physical free
+despite18.4GiB commitment headroom. Actual renderer/response verification awaits
+headroom; no bulk export restart follows. The45-minute full goal remains unmet.
+Evidence: memory_admission_audit and shield_memory_20261103T181700Z/182824Z.
