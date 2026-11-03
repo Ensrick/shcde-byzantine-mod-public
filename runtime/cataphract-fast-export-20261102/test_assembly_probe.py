@@ -33,6 +33,33 @@ def record(delta=0.):
                for key in probe.SELECTED}))
 
 
+class RNA:
+    def __init__(self, pointer, *, data=None, users=0):
+        self.pointer, self.data, self.users = pointer, data, users
+    def as_pointer(self): return self.pointer
+
+
+class RNACollection(list):
+    def __init__(self, values, events, kind):
+        super().__init__(values); self.events, self.kind = events, kind
+    def remove(self, value, **kwargs):
+        self.events.append((self.kind, value.as_pointer(), kwargs))
+        if self.kind == "object" and value.data is not None: value.data.users -= 1
+        super().remove(value)
+
+
+def inventory_record(delta=0.):
+    result = record(delta)
+    first = result["metadata"]["objects"][0]
+    keys = {}
+    for field, key in first["arrays"].items():
+        keys[field] = "unselected_"+key
+        result["arrays"][keys[field]] = result["arrays"][key].copy()
+    result["metadata"]["objects"].append(dict(name="unselected_source", arrays=keys))
+    result["metadata"].update(source_union_count=2, full_case_count=2, selected_case_count=2)
+    return result
+
+
 class Tests(unittest.TestCase):
     def setUp(self):
         WORK.mkdir(parents=True, exist_ok=True)
@@ -204,6 +231,159 @@ class Tests(unittest.TestCase):
         self.assertFalse(any(any(alias.name.split(".")[0] in ("numpy", "bpy", "selective") for alias in node.names)
                              for node in imports))
         self.assertNotIn("bpy.ops.render", (HERE/"assembly_probe.py").read_text(encoding="utf-8"))
+
+    def owned_fixture(self):
+        events = []
+        source_mesh, source = RNA(100), RNA(1)
+        source.data = source_mesh
+        coordinate = RNA(2)
+        cap = NS(s=RNA(3), session=object(), cases={"all":dict(objects={"a", "b"}, advance=None)},
+            sources={"a":source, "b":RNA(4, data=RNA(101))}, coordinates={1:(source, coordinate)},
+            clones={}, tiles={}, tile_geometry={}, matrices={}, points={}, triangles={},
+            coordinate_matrices={}, phase=None, face=None)
+        objects = RNACollection([source, coordinate, cap.s, cap.sources["b"]], events, "object")
+        meshes = RNACollection([source_mesh, cap.sources["b"].data], events, "mesh")
+        identity = lambda: ("source.blend", 3)
+        return cap, objects, meshes, identity, events
+
+    def add_owned_clones(self, cap, objects, meshes):
+        for index, name in enumerate(cap.sources):
+            mesh = RNA(200+index, users=1)
+            clone = RNA(20+index, data=mesh)
+            meshes.append(mesh); objects.append(clone); cap.clones[name] = clone
+        for field in ("matrices", "points", "triangles"):
+            setattr(cap, field, {name:object() for name in cap.clones})
+        cap.coordinate_matrices = {1:object()}; cap.phase, cap.face = 96, None
+
+    def test_owned_cleanup_removes_only_new_snapshots_and_is_idempotent(self):
+        cap, objects, meshes, identity, events = self.owned_fixture()
+        boundary = probe.freeze_snapshot_boundary(cap, objects=objects, meshes=meshes, main_identity=identity)
+        self.add_owned_clones(cap, objects, meshes)
+        result = probe.clear_owned_snapshot(cap, boundary, objects=objects, meshes=meshes, main_identity=identity)
+        self.assertEqual((result["removed_objects"], result["removed_meshes"]), (2, 2))
+        self.assertEqual([row[:2] for row in events], [("object",20),("mesh",200),("object",21),("mesh",201)])
+        self.assertEqual({v.as_pointer() for v in objects}, {1,2,3,4})
+        self.assertEqual({v.as_pointer() for v in meshes}, {100,101})
+        again = probe.clear_owned_snapshot(cap, boundary, objects=objects, meshes=meshes, main_identity=identity)
+        self.assertEqual((again["removed_objects"], again["removed_meshes"]), (0,0))
+        self.assertEqual(len(events), 4)
+        self.assertFalse(any((cap.clones, cap.matrices, cap.points, cap.triangles)))
+
+    def test_cleanup_preflights_entire_inventory_before_any_deletion(self):
+        for bad in ("shared-second", "unused-mesh", "source-object", "source-mesh", "old-object",
+                    "old-mesh", "duplicate-object", "duplicate-mesh", "tile", "main", "inventory"):
+            cap, objects, meshes, identity, events = self.owned_fixture()
+            boundary = probe.freeze_snapshot_boundary(cap, objects=objects, meshes=meshes, main_identity=identity)
+            self.add_owned_clones(cap, objects, meshes)
+            if bad == "shared-second": cap.clones["b"].data.users = 2
+            if bad == "unused-mesh": cap.clones["b"].data.users = 0
+            if bad == "source-object": cap.clones["b"] = cap.sources["b"]
+            if bad == "source-mesh": cap.clones["b"].data = cap.sources["b"].data
+            if bad == "old-object": cap.clones["b"].pointer = 3
+            if bad == "old-mesh": cap.clones["b"].data.pointer = 100
+            if bad == "duplicate-object": cap.clones["b"].pointer = 20
+            if bad == "duplicate-mesh": cap.clones["b"].data = cap.clones["a"].data
+            if bad == "tile": cap.tiles["not-owned"] = object()
+            if bad == "main": identity = lambda: ("other.blend", 3)
+            if bad == "inventory": cap.session = object()
+            with self.subTest(bad=bad), self.assertRaises(RuntimeError):
+                probe.clear_owned_snapshot(cap, boundary, objects=objects, meshes=meshes, main_identity=identity)
+            self.assertEqual(events, [], bad)
+
+    def test_restage_calls_exact_staged_method_on_same_capture_and_checks_identity(self):
+        cap, objects, meshes, identity, events = self.owned_fixture()
+        boundary = probe.freeze_snapshot_boundary(cap, objects=objects, meshes=meshes, main_identity=identity)
+        cap.snapshot = lambda *a:self.fail("Full override original snapshot used twice")
+        class Staged:
+            @staticmethod
+            def snapshot(actual, frame):
+                self.assertIs(actual, cap); events.append(("exact-staged", frame))
+        result = probe.restage_full(cap, 96, boundary, staged=NS(StagedNativeCapture=Staged), main_identity=identity)
+        self.assertTrue(result["same_full_inventory_and_session"])
+        self.assertGreaterEqual(result["exact_method_seconds"], 0.)
+        self.assertEqual(result["inventory_before"], result["inventory_after"])
+        self.assertEqual(events, [("exact-staged",96)])
+        class Mutating:
+            @staticmethod
+            def snapshot(actual, frame): actual.session = object()
+        with self.assertRaisesRegex(RuntimeError, "inventory"):
+            probe.restage_full(cap, 96, boundary, staged=NS(StagedNativeCapture=Mutating), main_identity=identity)
+
+    def run_optional_full_staging(self, *, fail_selected=False):
+        events, refs = [], []
+        class Actor:
+            def __init__(self, tag): self.tag, self.staged = tag, False
+            def snapshot(self, frame): events.append((self.tag,"original-snapshot",frame))
+        def full(p):
+            actor = Actor("full"); refs.append(weakref.ref(actor)); events.append(("full","construct")); return actor
+        def selected(p):
+            self.assertIsNone(refs[0]()); events.append(("selected","construct"))
+            if fail_selected: raise RuntimeError("selected fixture refused")
+            return Actor("selected")
+        def stage(actor, frame, boundary):
+            self.assertIs(actor, refs[0]()); self.assertEqual(boundary,{"test-only":True})
+            actor.staged = True; events.append(("full","exact-staged",frame))
+            return {"same_full_inventory_and_session":True, "exact_method_seconds":0.}
+        def clear(actor, boundary):
+            control = json.loads((self.out/"FULL_INVENTORY_ORIGINAL.json").read_text())
+            self.assertEqual(control["original"]["source_union_count"], 2)
+            self.assertFalse(control["native_assembly_executed"])
+            self.assertEqual(control["original"]["archive"]["sha256"],
+                             probe.sha_file(self.out/"full_inventory_original_geometry.npz"))
+            events.append(("full","owned-cleanup")); return {"removed_objects":2}
+        def all_description(actor):
+            result = inventory_record()
+            if actor.staged:
+                key = result["metadata"]["objects"][1]["arrays"]["points"]
+                result["arrays"][key][0,0] += 1e-8
+            return result
+        result = probe.run_numeric(self.out, item={"action":"lance_walk","frames":list(range(128))},
+            prepared={}, full_factory=full, selected_factory=selected, describe=lambda a:record(),
+            verify=lambda a:{"test-only":True}, project=lambda a,f:(384,384,[],{}),
+            native_cases=tuple(probe.shadow_catalog()[1].values()), same_prepared=lambda a,b:a==b,
+            source_ref="a"*40, source_files={}, compare_full_staged=True,
+            freeze_full=lambda a:{"test-only":True}, clear_full=clear, stage_full=stage,
+            describe_full=all_description)
+        return result, events
+
+    def test_optional_full_staging_adds_proof_without_another_full_constructor(self):
+        result, events = self.run_optional_full_staging()
+        self.assertEqual(events, [("full","construct"),("full","original-snapshot",96),
+            ("full","owned-cleanup"),("full","exact-staged",96),("selected","construct"),
+            ("selected","original-snapshot",96)])
+        self.assertEqual(result["full_staged_comparison"]["shared_objects"], 2)
+        self.assertFalse(result["full_staged_comparison"]["all_numeric_bytes_equal"])
+        self.assertTrue(result["comparison"]["all_numeric_bytes_equal"])
+        self.assertTrue(result["full_staged_control"]["enabled"])
+        self.assertFalse(result["native_assembly_executed"])
+        self.assertEqual(result["timings"]["full_staged_snapshot"], 0.)
+        self.assertGreaterEqual(result["timings"]["full_staged_snapshot_with_boundary_checks"], 0.)
+        for name in ("full_inventory_original_geometry.npz", "full_staged_geometry.npz"):
+            self.assertTrue((self.out/name).is_file())
+
+    def test_full_staged_receipts_survive_later_selected_constructor_failure(self):
+        with self.assertRaisesRegex(RuntimeError, "selected fixture refused"):
+            self.run_optional_full_staging(fail_selected=True)
+        control = json.loads((self.out/"FULL_INVENTORY_STAGED.json").read_text())
+        self.assertFalse(control["native_assembly_executed"])
+        self.assertEqual(control["full_staged_control"]["full_source_objects"], 2)
+        self.assertEqual(control["full_staged"]["archive"]["sha256"],
+                         probe.sha_file(self.out/"full_staged_geometry.npz"))
+        self.assertEqual(control["timings"]["full_staged_snapshot"], 0.)
+        self.assertEqual(control["full_staged_comparison"]["shared_objects"], 2)
+        self.assertFalse(control["full_staged_comparison"]["all_numeric_bytes_equal"])
+        self.assertFalse((self.out/"selected_geometry.npz").exists())
+        self.assertFalse((self.out/"MANIFEST.json").exists())
+
+    def test_complete_inventory_rejects_subset_and_default_has_no_added_proof(self):
+        result, events = self.run_numeric()
+        self.assertFalse(result["full_staged_control"]["enabled"])
+        self.assertNotIn("full_staged_snapshot", result["timings"])
+        self.assertFalse((self.out/"full_staged_geometry.npz").exists())
+        partial = inventory_record()
+        partial["metadata"]["source_union_count"] = 170
+        with self.assertRaisesRegex(RuntimeError, "complete"):
+            probe.require_complete_inventory(partial)
 
 
 if __name__ == "__main__": unittest.main()

@@ -116,6 +116,114 @@ def full_capture_class(staged):
     return FullInventoryCapture
 
 
+def inventory_identity(capture):
+    """Plain identities of the full Session and protected assembly, not RNA refs."""
+    def data_pointer(obj):
+        data = getattr(obj, "data", None)
+        return data.as_pointer() if data is not None else None
+    return dict(session=id(capture.session), scene=capture.s.as_pointer(),
+        source_dictionary=id(capture.sources), case_dictionary=id(capture.cases),
+        sources=tuple((name, obj.as_pointer(), data_pointer(obj))
+                      for name, obj in sorted(capture.sources.items())),
+        cases=tuple((name, id(case), tuple(sorted(case["objects"])), id(case["advance"]))
+                    for name, case in sorted(capture.cases.items())),
+        coordinates=tuple((key, source.as_pointer(), data_pointer(source),
+                           clone.as_pointer(), data_pointer(clone))
+                          for key, (source, clone) in sorted(capture.coordinates.items())))
+
+
+def freeze_snapshot_boundary(capture, *, objects, meshes, main_identity):
+    """Freeze all pre-snapshot IDs before the original snapshot creates clones."""
+    if capture.clones or capture.tiles or capture.tile_geometry:
+        raise RuntimeError("An empty untiled capture is required before ownership freezing")
+    return dict(main=main_identity(), inventory=inventory_identity(capture),
+        objects=frozenset(obj.as_pointer() for obj in objects),
+        meshes=frozenset(mesh.as_pointer() for mesh in meshes))
+
+
+def assert_snapshot_boundary(capture, boundary, main_identity):
+    if main_identity() != boundary["main"] or inventory_identity(capture) != boundary["inventory"]:
+        raise RuntimeError("Full snapshot Main, Session or protected inventory identity changed")
+    if capture.tiles or capture.tile_geometry:
+        raise RuntimeError("Full numeric snapshot cleanup cannot own tiled objects")
+
+
+def clear_owned_snapshot(capture, boundary, *, objects, meshes, main_identity):
+    """Preflight every new clone/unique mesh before deleting any derived RNA.
+
+    This synchronous worker owns only the original snapshot's new clones. It
+    never deletes source IDs, coordinate frames, preexisting IDs or shared mesh
+    data. Successful empty cleanup is idempotent; partial cleanup failure stops
+    the probe instead of attempting a broad recovery or orphan purge.
+    """
+    assert_snapshot_boundary(capture, boundary, main_identity)
+    names = set(capture.clones)
+    if names and names != set(capture.sources):
+        raise RuntimeError("Owned snapshot does not cover the entire source inventory")
+    if any(set(getattr(capture, field)) != names for field in ("matrices", "points", "triangles")):
+        raise RuntimeError("Owned snapshot geometry dictionaries are inconsistent")
+    current_objects = {obj.as_pointer() for obj in objects}
+    current_meshes = {mesh.as_pointer() for mesh in meshes}
+    protected_objects, protected_meshes = set(boundary["objects"]), set(boundary["meshes"])
+    # Include current source and coordinate data even if an advance callback
+    # created additional IDs after the original pre-snapshot boundary.
+    protected = list(capture.sources.values())
+    protected += [obj for pair in capture.coordinates.values() for obj in pair]
+    for obj in protected:
+        protected_objects.add(obj.as_pointer())
+        data = getattr(obj, "data", None)
+        if data is not None: protected_meshes.add(data.as_pointer())
+    entries, owned_objects, owned_meshes = [], set(), set()
+    for name, clone in capture.clones.items():
+        pointer = clone.as_pointer()
+        mesh = clone.data
+        mesh_pointer = mesh.as_pointer()
+        if (pointer in protected_objects or mesh_pointer in protected_meshes
+                or pointer in owned_objects or mesh_pointer in owned_meshes
+                or pointer not in current_objects or mesh_pointer not in current_meshes
+                or mesh.users != 1):
+            raise RuntimeError("Refuse cleanup of protected, reused or externally used snapshot ID: " + name)
+        owned_objects.add(pointer); owned_meshes.add(mesh_pointer)
+        entries.append((clone, mesh))
+    # Only after the complete inventory passes does the first removal occur.
+    for clone, mesh in entries:
+        objects.remove(clone, do_unlink=True)
+        if mesh.users != 0:
+            raise RuntimeError("Snapshot mesh retained an external user after owned clone removal")
+        meshes.remove(mesh)
+    capture.clones = {}; capture.matrices = {}; capture.points = {}; capture.triangles = {}
+    capture.coordinate_matrices = {}; capture.phase = None; capture.face = None
+    assert_snapshot_boundary(capture, boundary, main_identity)
+    return dict(removed_objects=len(entries), removed_meshes=len(entries),
+        preexisting_object_ids_protected=len(boundary["objects"]),
+        preexisting_mesh_ids_protected=len(boundary["meshes"]),
+        all_mesh_users_one_before_removal=True, all_mesh_users_zero_before_mesh_removal=True,
+        source_objects=len(capture.sources), same_full_inventory_and_session=True,
+        tiled_objects_present=False)
+
+
+def restage_full(capture, frame, boundary, *, staged, main_identity):
+    """Invoke the exact staged method on the existing full capture, no ctor."""
+    assert_snapshot_boundary(capture, boundary, main_identity)
+    began = time.monotonic()
+    staged.StagedNativeCapture.snapshot(capture, frame)
+    seconds = time.monotonic()-began
+    assert_snapshot_boundary(capture, boundary, main_identity)
+    return dict(same_full_inventory_and_session=True, source_objects=len(capture.sources),
+        exact_method="StagedNativeCapture.snapshot", exact_method_seconds=seconds,
+        inventory_before=boundary["inventory"], inventory_after=inventory_identity(capture),
+        full_constructor_repeated=False)
+
+
+def require_complete_inventory(record):
+    metadata = record["metadata"]
+    names = [row["name"] for row in metadata["objects"]]
+    if (len(names) != len(set(names)) or len(names) != metadata["source_union_count"]
+            or metadata["selected_case_count"] != metadata["full_case_count"]
+            or len(metadata["cases"]) != metadata["full_case_count"]):
+        raise RuntimeError("Full staged comparison requires a complete source/context inventory")
+
+
 def describe_capture(capture, cases, *, world_geometry, material_graph):
     """Plain arrays and values only; no evaluated-graph accesses after snapshot."""
     import numpy as np
@@ -197,15 +305,20 @@ def compare_assemblies(full, selected):
 
 
 def run_numeric(out, *, item, prepared, full_factory, selected_factory, describe, verify,
-                project, native_cases, same_prepared, source_ref, source_files, native_execution=False):
+                project, native_cases, same_prepared, source_ref, source_files, native_execution=False,
+                compare_full_staged=False, freeze_full=None, clear_full=None, stage_full=None, describe_full=None):
     """Actual control flow; tests replace constructors/native reads explicitly."""
     import numpy as np
     if tuple(native_cases) != tuple(shadow_catalog()[1].values()):
         raise RuntimeError("The exact original six-case shadow order is required")
+    if compare_full_staged and not all(callable(fn) for fn in (freeze_full, clear_full, stage_full, describe_full)):
+        raise RuntimeError("Full staged comparison requires explicit ownership, staging and complete description adapters")
     before = copy.deepcopy(prepared)
     began = time.monotonic()
     full = full_factory(prepared)
     full_constructed = time.monotonic()
+    boundary = freeze_full(full) if compare_full_staged else None
+    snapshot_began = time.monotonic()
     full.snapshot(item["frames"][96])
     full_snapshot = time.monotonic()
     full_guard = verify(full)
@@ -228,7 +341,50 @@ def run_numeric(out, *, item, prepared, full_factory, selected_factory, describe
         archive=write_arrays(out/"shadow_groups_face0.npz", shadow_arrays, maximum_file_bytes=32*2**20),
         rasterized=False, original_projector=bool(native_execution))
     (out/"SHADOW_GROUPS.json").write_text(json.dumps(shadow, indent=2), encoding="utf-8")
-    del groups, shadow_arrays, full
+    del groups, shadow_arrays  # Persisted numeric inputs need not survive the second full snapshot.
+    extra, extra_timings = dict(full_staged_control=dict(enabled=False)), {}
+    if compare_full_staged:
+        original_inventory = describe_full(full)
+        require_complete_inventory(original_inventory)
+        original_inventory["metadata"]["archive"] = write_arrays(
+            out/"full_inventory_original_geometry.npz", original_inventory["arrays"])
+        (out/"FULL_INVENTORY_ORIGINAL.json").write_text(json.dumps(dict(
+            schema="cat-native-full-original-inventory/1", source_ref=source_ref, source_files=source_files,
+            action=item["action"], phase=96, source_frame=item["frames"][96],
+            snapshot_seconds=full_snapshot-snapshot_began, original=original_inventory["metadata"],
+            source_guard=full_guard, native_assembly_executed=bool(native_execution),
+            rgb_rendered=False), indent=2), encoding="utf-8")
+        cleanup_began = time.monotonic()
+        cleanup = clear_full(full, boundary)
+        staged_began = time.monotonic()
+        staged_proof = stage_full(full, item["frames"][96], boundary)
+        staged_done = time.monotonic()
+        staged_guard = verify(full)
+        staged_inventory = describe_full(full)
+        require_complete_inventory(staged_inventory)
+        staged_inventory["metadata"]["archive"] = write_arrays(
+            out/"full_staged_geometry.npz", staged_inventory["arrays"])
+        extra = dict(full_inventory_original=original_inventory["metadata"],
+            full_staged=staged_inventory["metadata"], full_staged_guard=staged_guard,
+            full_staged_comparison=compare_assemblies(original_inventory, staged_inventory),
+            full_staged_control=dict(enabled=True, cleanup=cleanup, staging=staged_proof,
+                full_source_objects=len(original_inventory["metadata"]["objects"]),
+                full_contexts=len(original_inventory["metadata"]["cases"]),
+                original_authority="NativeCapture.snapshot", candidate="StagedNativeCapture.snapshot",
+                same_constructor_instance=True, source_inventory_subset_used_for_timing=False))
+        extra_timings = dict(full_owned_snapshot_cleanup=staged_began-cleanup_began,
+            full_staged_snapshot=staged_proof["exact_method_seconds"],
+            full_staged_snapshot_with_boundary_checks=staged_done-staged_began)
+        # Retain the full control's receipts and bare method time even if the
+        # later selected constructor or comparison fails after replacing Main.
+        (out/"FULL_INVENTORY_STAGED.json").write_text(json.dumps(dict(
+            schema="cat-native-full-staged-inventory/1", source_ref=source_ref, source_files=source_files,
+            action=item["action"], phase=96, source_frame=item["frames"][96],
+            timings=dict(full_original_snapshot=full_snapshot-snapshot_began, **extra_timings),
+            native_assembly_executed=bool(native_execution), rgb_rendered=False, **extra),
+            indent=2), encoding="utf-8")
+        del original_inventory, staged_inventory
+    del full
     gc.collect()  # Only plain data remains when the selected constructor replaces Main.
     released = time.monotonic()
     if not same_prepared(before, prepared):
@@ -248,14 +404,16 @@ def run_numeric(out, *, item, prepared, full_factory, selected_factory, describe
         selected_cases=list(SELECTED), full_original=full_record["metadata"], selected_staged=selected_record["metadata"],
         comparison=comparison, full_guard=full_guard, selected_guard=selected_guard,
         prepared_values_unchanged=True, full_capture_reference_released_before_selected_constructor=True,
-        timings=dict(full_constructor=full_constructed-began, full_original_snapshot=full_snapshot-full_constructed,
+        timings=dict(full_constructor=full_constructed-began, full_original_snapshot=full_snapshot-snapshot_began,
             full_guard_description_shadow_and_release=released-full_snapshot,
             selected_constructor=selected_constructed-released, selected_snapshot=selected_snapshot-selected_constructed,
             total_seconds=time.monotonic()-began),
         rgb_rendered=False, source_saved=False, complete_bank=False, installed=False,
         native_assembly_executed=bool(native_execution),
         native_pixel_fidelity_qualified=False,
-        limits="One phase, two shared contexts, face0 shadow inputs only; all-action callbacks/contexts, RGB, mask compositing and native game routing are not qualified")
+        limits="One phase; two shared contexts for selected comparison, optional complete full-context numeric comparison, face0 shadow inputs only. All-action callbacks, RGB, mask compositing and native game routing are not qualified")
+    result.update(extra)
+    result["timings"].update(extra_timings)
     (out/"MANIFEST.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 
@@ -266,6 +424,7 @@ def main():
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--cache", type=Path, default=ROOT/"_work/cataphract-fast-export-20261102/prepared/references.cpr")
     parser.add_argument("--memo-guards", action="store_true")
+    parser.add_argument("--compare-full-staged", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sources = committed_sources(args.source_ref)
     budget = await_budget(args.start_token)
@@ -302,6 +461,10 @@ def main():
         with cache.policy.ScopedImageBuffers(loadout.n, cache.Images):
             return describe_capture(capture, SELECTED, world_geometry=staged._world_geometry,
                                     material_graph=loadout.n.graph)
+    def describe_all(capture):
+        with cache.policy.ScopedImageBuffers(loadout.n, cache.Images):
+            return describe_capture(capture, tuple(capture.cases), world_geometry=staged._world_geometry,
+                                    material_graph=loadout.n.graph)
     shadow_path = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
     spec = importlib.util.spec_from_file_location("cat_assembly_original_shadow_projection", shadow_path)
     shadows = importlib.util.module_from_spec(spec); spec.loader.exec_module(shadows)
@@ -310,7 +473,14 @@ def main():
         selected_factory=lambda p: selective.SelectiveCapture(item, scratch/"selected", selected=SELECTED, prepared=p),
         describe=describe, verify=verify, project=shadows.project_groups, native_cases=shadows.NATIVE_CASES,
         same_prepared=lambda a,b:same_typed(a,b,matrix_type=loadout.sf.Matrix),
-        source_ref=args.source_ref, source_files=sources, native_execution=True)
+        source_ref=args.source_ref, source_files=sources, native_execution=True,
+        compare_full_staged=args.compare_full_staged,
+        freeze_full=lambda c:freeze_snapshot_boundary(c, objects=bpy.data.objects, meshes=bpy.data.meshes,
+                                                    main_identity=identity),
+        clear_full=lambda c,b:clear_owned_snapshot(c, b, objects=bpy.data.objects, meshes=bpy.data.meshes,
+                                                 main_identity=identity),
+        stage_full=lambda c,f,b:restage_full(c, f, b, staged=staged, main_identity=identity),
+        describe_full=describe_all)
     if committed_sources(args.source_ref) != sources:
         raise RuntimeError("Executed assembly helpers changed during inspection")
     result.update(job_commit_limit_bytes=budget, preparation=preparation,
