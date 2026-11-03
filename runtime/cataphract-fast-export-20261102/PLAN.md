@@ -5,6 +5,19 @@ Acceptance is under45minutes Blender-to-installed/verified graphics, bounded RAM
 all approved animation phases/facings/appearances, and unchanged visual quality.
 This target is not yet achieved.
 
+Current verified prototype: original phase96/facing5, two shield cases, compact
+CPU archive plus fresh GPU process. Source/ownership and native pixel checks pass;
+24 affected production compositions are byte-exact in color/mask/alpha. GPU
+physical peak1.198GiB; CPU peak1.299GiB. This is not the full74-case/592-view path.
+Simple lighting transfer is rejected (maximum47/255 final RGB error). Exact
+content reuse cannot rescue a fresh whole bank: no complete phase aliases are
+established, and body/pose changes affect secondary-ray dependencies too.
+
+The installed one-appearance DDS bank remains unchanged by these prototypes.
+Its native uploads/placements are observed. A separate guarded same-DLL PNG/DDS
+measurement is in progress; its coordinator must restore all233 DDS files before
+handoff. No simultaneous Blender/game/installer work is allowed.
+
 The old production bank remains preserved at233/1504 poses. Its controller stays
 stopped; enough RAM alone does not authorize restarting the same multi-hour job.
 Original models, rigs, actions, UVs, materials and source approvals remain intact.
@@ -20,6 +33,8 @@ Original models, rigs, actions, UVs, materials and source approvals remain intac
    normals, roughness, metal and specular behavior separate. Test reuse of
    lighting/UV/material response for eligible albedo-only appearances. A naive
    color multiply is not a qualified substitute for the existing shaders.
+   The tested pass-based transfer also fails visible paint; any replacement
+   algorithm needs a new native final-pixel gate before production use.
 4. Batch facings and reuse render scene/material state after the representation
    proves fidelity. Preserve complete phase coverage and native team colors.
 5. Stream native packing and invalidate only changed dependencies. A new GUI,

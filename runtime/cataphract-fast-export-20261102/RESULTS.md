@@ -1063,3 +1063,51 @@ Cat DDS scopes overlap only15.13ms of one151.49ms interval and none of the
 153.93/167.57ms intervals; remaining work is unattributed. No causal PNG/DDS
 savings are claimed. Installed evidence is recorded in
 runtime/cataphract-test/NATIVE_TEST_REPORT.md at565276339b.
+
+## Actual compact GPU passes the finite final-pixel gate
+
+Native metadata fixture230333 reproduces six old-Loader fake/path leaves with
+exact final cleanup.64753 restores only declared new appended images after
+checking every packed byte/interpretation field and all incoming owners. Public
+filepath_raw avoids reload; actual flags are registered for unchanged cleanup.
+Native231354 is complete, including exact A/B/A fields and factory/Library cleanup:
+11.983s, physical208097280bytes/Job267001856. No original image edits.
+
+Renderer817c separates historical original-shield producer proof from the current
+Loader. All84 other producer files remain strict; the historical helper matches
+its committed bytes, current helper matches the explicit consumer commit, and
+module AST outside the inert Loader is exact. Tiny fixtures remain strict because
+their producer executes Loader. Native input/blob/expected witnesses are unchanged.
+This prevents loader-only fixes from requiring another CPU model export.
+
+Actual GPU232015 consumes the unchanged224733 face5 archive and completes all
+five original64-sample PBR jobs. Worker51.390s, supervision66.824s; physical
+1286393856bytes (1.198GiB), Job3180134400bytes (2.962GiB). Original162.359s worker/
+168.531s supervision includes source construction; CPU106.902s plus fresh GPU
+66.824s is not an end-to-end speedup for this first trial. Do not compare an
+isolated render operator with the original render+read span. Operators measure
+1.266/.218/.312/.438/.313s; complete-path throughput remains unmeasured.
+
+Independent source/closure audit verifies19 consumer/85 producer/10 execution/
+5 supervisor pins, four immutable input bookends, six full native field checks,
+all29 packed image payloads/metadata and precise18 changed-image restoration.
+All41 objects/38 meshes/39 materials and appended Library retire exactly;65 EXRs
+are removed only after verified archives, scratch is empty, factory RenderResult/
+Viewer identities and all original Main/users/context restore. No warnings or
+unfreed-block diagnostic in this run; this does not prove all native allocations.
+
+All five original/compact pairs have exact alpha/team/coverage and matching
+extent/occupancy. Five half-RGB components differ by one step total; native
+repeats also show half-step/depth quantization changes. Cross depth differs14–22
+stored mm codes, maximum1mm. The actual C# test replaces one face5 Yellow packet
+per arm with original/compact actual fields and shares639 historical companions.
+All24 affected composites are byte-exact (0 RGB/mask/alpha/extent/shadow changes);
+13224 other composites are identical by construction.640 packet pairs/13248
+compositions are coverage of the comparator, not592 fresh views or a full action.
+
+Evidence: frozen_render_actor_20261103T232015Z;
+shield_response_reuse_source/frozen_face5/peer_GPU_232015/CLOSURE_REVIEW.json
+(3c28065195f2fcb0131e497068fc3c457e0f1686094e819a578c258e23f372a0);
+shield_response_numeric_audit/COMPACT_ACTUAL_FRONT5_QUALITY_AUDIT.json;
+actual_compact_packet_compare_face5_20261103_2. Current full45-minute goal remains
+unachieved. The preserved233-pose controller stays stopped.
