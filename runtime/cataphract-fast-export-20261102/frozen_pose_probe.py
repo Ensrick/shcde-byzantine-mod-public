@@ -47,8 +47,20 @@ def native_state(bpy):
 
 def source_state(owner):
     from cycles_callback_probe import source_state as original
+    from frozen_pose import _mesh, _policy, _data_state, _object_state
     ids = {kind: {item.as_pointer(): item for item in values} for kind, values in owner.owned.items()}
+    hidden = owner.hidden_material
+    incoming = owner.bpy.data.user_map(subset={hidden}).get(hidden, set())
     return primitive(dict(fields=original(ids),
+        raw_meshes={obj.name: _mesh(obj.data, owner.np) for obj in owner.mesh_objects},
+        policy=_policy(owner.scene),
+        object_states={obj.name: _object_state(obj, owner.np)
+            for obj in (*owner.mesh_objects, *owner.coordinates, owner.camera, *owner.lights)},
+        camera=_data_state(owner.camera.data), world=_data_state(owner.scene.world),
+        lights={obj.name: _data_state(obj.data) for obj in owner.lights},
+        dormant_object_material=dict(construction=owner.hidden_construction,
+            name=hidden.name, pointer=hidden.as_pointer(), users=hidden.users,
+            incoming=sorted((type(item).__name__, item.name, item.as_pointer()) for item in incoming)),
         slots={obj.name: dict(data=[m.as_pointer() if m else 0 for m in obj.data.materials],
             effective=[(slot.link, slot.material.as_pointer() if slot.material else 0) for slot in obj.material_slots],
             auto_texspace=bool(obj.data.use_auto_texspace), texspace_location=list(obj.data.texspace_location),
@@ -113,6 +125,20 @@ def source_owner(bpy, np, cycles, out):
             second.material_slots[0].link = "OBJECT"
             second.material_slots[0].material = material
             self.material_pair = (self.material, material)
+            # Construct the exact inactive pointer deliberately, before either
+            # active material acquires coordinate references. Source witnesses
+            # never flip this protected slot merely to inspect dormant data.
+            hidden = self.own("materials", self.material.copy())
+            hidden.name = "CAT_Frozen_Source_Dormant"
+            first.material_slots[0].link = "OBJECT"
+            first.material_slots[0].material = hidden
+            first.material_slots[0].link = "DATA"
+            need(first.data.materials[0] is self.material and first.material_slots[0].material is self.material,
+                 "Deliberate dormant source slot changed its DATA/effective binding")
+            self.hidden_material = hidden
+            self.hidden_construction = dict(object=first.name, object_pointer=first.as_pointer(), slot=0,
+                hidden_material=hidden.name, hidden_pointer=hidden.as_pointer(), link="DATA",
+                data_material=self.material.name, effective_material=self.material.name)
             for index, mat in enumerate(self.material_pair):
                 tree = mat.node_tree
                 coordinate = tree.nodes.new("ShaderNodeTexCoord")
@@ -130,7 +156,7 @@ def source_owner(bpy, np, cycles, out):
                 self.render_layer = self.scene.node_tree.nodes.new("CompositorNodeRLayers")
                 self.render_layer.scene = self.scene
                 self.render_layer.layer = self.scene.view_layers[0].name
-            bpy.context.view_layer.update()
+                bpy.context.view_layer.update()
             self_layer(self.scene)
 
         def close(self):
@@ -196,10 +222,19 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         builder = api.FrozenPoseBuilder(bpy, np, spec)
         result["build"] = primitive(builder.build())
         need(result["build"].get("complete") is True, "Frozen API build incomplete")
+        dormant = [row for row in result["build"].get("canonicalization", ())
+            if row.get("original_hidden_object_material") == source.hidden_material.name]
+        need(len(dormant) == 1 and dormant[0].get("slot") == 0 and dormant[0].get("original_link") == "DATA"
+             and dormant[0].get("original_data_material") == a.name
+             and dormant[0].get("original_effective_material") == a.name
+             and dormant[0].get("canonical_effective_material") == a.name,
+             "Frozen copied-slot observation did not prove the known dormant source material")
+        result["dormant_object_material_witness"] = dict(source=source.hidden_construction, copied_observation=dormant[0])
         result["scene_copy_identity"] = dict(source=check_layer(source.scene), frozen=check_layer(builder.scene))
         need(builder.scene is not source.scene and builder.scene.collection is not source.scene.collection
              and builder.scene.node_tree is not source.scene.node_tree, "Scene.copy embedded IDs alias source")
-        need(input_snapshot(source) == original, "Frozen build changed source IDs/fields/users")
+        result["source_inputs_after_build"] = primitive(input_snapshot(source))
+        need(result["source_inputs_after_build"] == original, "Frozen build changed source IDs/fields/users")
         builder.activate("A"); state_a = read_bindings(builder.scene)
         builder.activate("B"); state_b = read_bindings(builder.scene)
         builder.activate("A")
@@ -216,9 +251,11 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
              and expected.get("scene_name") == builder.scene.name and expected.get("active_case") == "A"
              and set(expected.get("cases", {})) == set(expected.get("case_fields", {})) == {"A", "B"},
              "Frozen API native library receipt does not bind exact file/cases")
-        need(input_snapshot(source) == original, "Frozen activate/write changed source IDs/fields/users")
+        result["source_inputs_after_write"] = primitive(input_snapshot(source))
+        need(result["source_inputs_after_write"] == original, "Frozen activate/write changed source IDs/fields/users")
         closed(builder, "builder_cleanup"); builder = None
-        need(input_snapshot(source) == original, "Builder cleanup changed source IDs/fields/users")
+        result["source_inputs_after_builder_cleanup"] = primitive(input_snapshot(source))
+        need(result["source_inputs_after_builder_cleanup"] == original, "Builder cleanup changed source IDs/fields/users")
         need(factory_snapshot(bpy) == source_main, "Builder cleanup changed source Main/users/incoming/context")
         result["source_main_before_own_cleanup_exact"] = True
         result["source_inputs_exact"] = True
@@ -268,7 +305,8 @@ def main():
     from material_probe import await_start
     from execution_inputs import ExecutionInputs
     extra = [HERE / name for name in ("frozen_pose_probe.py", "frozen_pose.py", "eevee_api_probe.py",
-        "cycles_readback_probe.py", "cycles_callback_probe.py", "cycles_readback.py", "execution_inputs.py")]
+        "cycles_readback_probe.py", "cycles_callback_probe.py", "cycles_readback.py", "execution_inputs.py",
+        "variant_field_probe.py", "variant_materials.py", "native_node_groups.py")]
     pins = pin_sources(args.source_ref, paths=source_paths() + extra)
     execution = ExecutionInputs(ROOT, args.source_ref, "lance_walk")
     await_start(args.start_token)
@@ -285,6 +323,8 @@ def main():
     import cycles
     need(bpy.app.background and bpy.app.version == (4, 4, 0) and bpy.app.build_hash == b"05377985c527",
          "Pinned background Blender4.4.0/05377985c527 required")
+    from cycles_readback import official_signature
+    official = primitive(official_signature(bpy, cycles))
     stages = StageLog(out / "stages.jsonl", sample)
     try:
         result = run_fixture(bpy, np, cycles, out, stages)
@@ -302,7 +342,7 @@ def main():
     except BaseException as error:
         result["errors"].append("source bookend: " + repr(error)); result["complete"] = False
     result.update(source_ref=args.source_ref, source_files=pins, execution_inputs=execution.receipt(),
-        hard_job_bytes=budget, memory_startup=startup, stage_memory=stages.summary())
+        hard_job_bytes=budget, memory_startup=startup, official_cycles=official, stage_memory=stages.summary())
     stages.close(); publish(out / "API_PROBE.json", result)
     need(result["complete"], "Frozen API incomplete; inspect API_PROBE.json")
 

@@ -29,7 +29,9 @@ class Harness:
         class Source:
             marker = "untouched"
             scene = NS(name="source", collection=object(), node_tree=object())
-            mesh_objects = (object(), object()); material_pair = (object(), object()); coordinates = (object(),); lights = (object(),)
+            mesh_objects = (object(), object()); material_pair = (NS(name="material_A"), NS(name="material_B")); coordinates = (object(),); lights = (object(),)
+            hidden_material = NS(name="material_dormant")
+            hidden_construction = dict(object="source_DATA", link="DATA", slot=0, hidden_material="material_dormant")
             result = {}
             def build(self): harness.events.append("source.build"); harness.live.add("source")
             def close(self):
@@ -48,7 +50,12 @@ class Harness:
                 harness.events.append("builder.build")
                 if harness.fault == "alias": self.scene.collection = self.spec.scene.collection
                 if harness.fault == "source": harness.source.marker = "changed"
-                return dict(complete=True)
+                original = harness.source.material_pair[0].name
+                hidden = harness.source.hidden_material.name
+                if harness.fault == "dormant": hidden = "unknown dormant material"
+                return dict(complete=True, canonicalization=[dict(object="frozen_DATA", slot=0, original_link="DATA",
+                    original_hidden_object_material=hidden, original_data_material=original,
+                    original_effective_material=original, canonical_effective_material=original)])
             def activate(self, key): self.scene.case = key
             def write(self, path):
                 harness.events.append("builder.write")
@@ -99,7 +106,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["render_attempts"], 0)
 
     def test_alias_source_mutation_write_or_reload_failure_never_report_complete(self):
-        for fault in ("alias", "source", "write", "write_receipt", "verify"):
+        for fault in ("alias", "source", "dormant", "write", "write_receipt", "verify"):
             with self.subTest(fault=fault), tempfile.TemporaryDirectory() as out:
                 harness = Harness(fault); result = harness.run(out)
                 self.assertFalse(result["complete"]); self.assertTrue(result["errors"])
@@ -131,6 +138,12 @@ class Tests(unittest.TestCase):
         self.assertLess(lines["pin_sources"], lines["await_start"])
         self.assertLess(lines["await_start"], lines["current_memory_sampler"])
         self.assertLess(lines["current_memory_sampler"], imported)
+        signature=next(node for node in ast.walk(main) if isinstance(node,ast.Call)
+            and ast.unparse(node.func)=="official_signature")
+        run=next(node for node in ast.walk(main) if isinstance(node,ast.Call)
+            and ast.unparse(node.func)=="run_fixture")
+        self.assertLess(imported,signature.lineno)
+        self.assertLess(signature.lineno,run.lineno)
 
     def test_source_coordinate_release_uses_complete_guard_before_only_owned_edges(self):
         for fault in (None, "foreign", "coordinate"):
@@ -176,14 +189,76 @@ class Tests(unittest.TestCase):
                 root = Path(folder); token = root / "START"; out = root / "out"
                 token.write_text(json.dumps(dict(jobCommitLimitBytes=budget)))
                 argv = ["probe", "--", "--source-ref", "a" * 40, "--out", str(out), "--start-token", str(token)]
-                worker = NS(pin_sources=lambda *args, **kw: {}, source_paths=lambda: [],
+                events=[];pinned=[]
+                def pin(*args,**kw): events.append("pins");pinned.extend(Path(p).name for p in kw["paths"]);return {}
+                worker = NS(pin_sources=pin, source_paths=lambda: [],
                     current_memory_sampler=lambda: (lambda: dict(job_limit_bytes=actual), {}),
                     StageLog=lambda *args: self.fail("StageLog allocated before Job guard"))
-                modules = {"hybrid_batch_probe": worker, "material_probe": NS(await_start=lambda path: None),
+                modules = {"hybrid_batch_probe": worker, "material_probe": NS(await_start=lambda path: events.append("START")),
                     "execution_inputs": NS(ExecutionInputs=lambda *args: None)}
                 with patch.dict(sys.modules, modules), patch.object(sys, "argv", argv), self.assertRaises(RuntimeError):
                     probe.main()
                 self.assertFalse(out.exists())
+                self.assertEqual(events,["pins","START"])
+                self.assertTrue({"variant_field_probe.py","variant_materials.py","native_node_groups.py"}<=set(pinned))
+
+    def test_source_witness_reads_raw_mesh_normals_policy_and_dormant_owner_without_slot_flips(self):
+        class ID:
+            def __init__(self, pointer, name, **fields): self.pointer=pointer; self.name=name; self.__dict__.update(fields)
+            def as_pointer(self): return self.pointer
+        material = ID(1, "active", node_tree=ID(2, "tree"))
+        hidden = ID(3, "dormant", users=1)
+        mesh = ID(4, "mesh", materials=[material], use_auto_texspace=False,
+            texspace_location=(0, 0, 0), texspace_size=(1, 1, 1), uv="original_uv", normals="original_normals")
+        coord = ID(5, "coordinate")
+        class Slot:
+            material = None
+            @property
+            def link(self): return "DATA"
+            @link.setter
+            def link(self, value): raise AssertionError("Source witness flipped protected slot")
+        slot = Slot(); slot.material=material
+        first = ID(6, "first", data=mesh, material_slots=[slot])
+        second = ID(7, "second", data=mesh, material_slots=[slot])
+        camera = ID(8, "camera", data=ID(9, "camera_data", marker="original_camera"))
+        light = ID(10, "light", data=ID(11, "light_data", marker="original_light"))
+        scene = NS(world=ID(12, "world", marker="original_world"), marker="original_policy")
+        node = ID(13, "node", object=coord)
+        owner = NS(owned=dict(objects=[first, second]), hidden_material=hidden, hidden_construction=dict(link="DATA"),
+            bpy=NS(data=NS(user_map=lambda **kw:{hidden:{first}})), np=np, mesh_objects=(first, second),
+            coordinates=(coord,), camera=camera, lights=(light,), scene=scene, coordinate_nodes=[(material,node)])
+        calls=[]
+        def read_mesh(data, received):
+            self.assertIs(received,np); calls.append("mesh")
+            return dict(uv=data.uv, decoded_normals=data.normals, raw_custom_fields="known")
+        helpers=NS(_mesh=read_mesh, _policy=lambda s:dict(marker=s.marker),
+            _data_state=lambda data:dict(marker=data.marker), _object_state=lambda ob,np:dict(name=ob.name))
+        with patch.dict(sys.modules,{"frozen_pose":helpers,"cycles_callback_probe":NS(source_state=lambda rows:dict(original="unchanged"))}):
+            first_receipt=probe.source_state(owner)
+            mesh.uv="changed_uv"; mesh.normals="changed_normals"; hidden.users=2; scene.marker="changed_policy"
+            changed=probe.source_state(owner)
+        self.assertEqual(calls,["mesh"]*4)
+        self.assertEqual(first_receipt["raw_meshes"]["first"]["uv"],"original_uv")
+        self.assertEqual(first_receipt["raw_meshes"]["first"]["decoded_normals"],"original_normals")
+        self.assertEqual(changed["raw_meshes"]["first"]["uv"],"changed_uv")
+        self.assertNotEqual(first_receipt["policy"],changed["policy"])
+        self.assertEqual(first_receipt["dormant_object_material"]["users"],1)
+        self.assertEqual(changed["dormant_object_material"]["users"],2)
+        self.assertEqual(first_receipt["dormant_object_material"]["incoming"],[["ID","first",6]])
+
+    def test_source_native_matrix_update_runs_inside_its_owned_scene_layer_override(self):
+        tree=ast.parse(Path(probe.__file__).read_text())
+        factory=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=="source_owner")
+        source=next(node for node in factory.body if isinstance(node,ast.ClassDef))
+        build=next(node for node in source.body if isinstance(node,ast.FunctionDef) and node.name=="build")
+        updates=[node for node in ast.walk(build) if isinstance(node,ast.Call)
+            and ast.unparse(node.func)=="bpy.context.view_layer.update"]
+        self.assertEqual(len(updates),1)
+        override=next(node for node in build.body if isinstance(node,ast.With)
+            and "bpy.context.temp_override" in ast.unparse(node.items[0].context_expr))
+        self.assertIn(updates[0],list(ast.walk(override)))
+        self.assertIn("scene=self.scene",ast.unparse(override.items[0].context_expr))
+        self.assertIn("view_layer=self.scene.view_layers[0]",ast.unparse(override.items[0].context_expr))
 
 
 if __name__ == "__main__": unittest.main()
