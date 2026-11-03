@@ -38,6 +38,11 @@ def validate_budget(value):
     return value
 
 
+def validate_face(value):
+    need(type(value) is int and 0 <= value < 8, "Explicit original facing0..7 required")
+    return value
+
+
 def publish(out, result):
     raw = (json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
     need(len(raw) <= MAX_RECEIPT_BYTES, "Frozen shield receipt exceeds8MiB")
@@ -95,7 +100,7 @@ def publish_final(out, result):
     final_milestone(out, result, full_report_status="published")
 
 
-def fixed_spec(cap, api):
+def fixed_spec(cap, api, *, face=0):
     """Bind evaluated clones to the actual original render-copy materials."""
     need(tuple(cap.cases) == CASES and set(cap.clones) == set(cap.sources),
          "Exact two-case original evaluated source union required")
@@ -118,13 +123,13 @@ def fixed_spec(cap, api):
         for name in sorted(cap.cases[key]["objects"]))) for key in CASES)
     return api.FrozenPoseSpec(cap.s, tuple(cap.clones[name] for name in sorted(cap.clones)), cases,
         coordinates=tuple(pair[1] for pair in cap.coordinates.values()),
-        lights=tuple(cap.source_lights), name="CAT_Shield_Original_P96_F0").validate()
+        lights=tuple(cap.source_lights), name="CAT_Shield_Original_P96_F" + str(validate_face(face))).validate()
 
 
-def fixed_crop(cap, boxes):
+def fixed_crop(cap, boxes, *, face=0):
     """Reuse the existing single-view crop helper, without another evaluation."""
     proxy = SimpleNamespace(cam=cap.cam, points=cap.points, cases=cap.cases,
-        entry_views={key: (key, 0) for key in CASES}, phase=cap.phase)
+        entry_views={key: (key, validate_face(face)) for key in CASES}, phase=cap.phase)
     rows = boxes(proxy, CASES)
     need(set(rows) == set(CASES) and rows[CASES[0]] == rows[CASES[1]],
          "Original base/Yellow native crops differ")
@@ -219,9 +224,10 @@ def dependencies(spec):
         scene_contract=scene_contract(spec.scene), static_source_contract=static_contract(spec))
 
 
-def freeze_evaluated(cap, bpy, np, out, result, stage, *, api, observations_type, boxes):
+def freeze_evaluated(cap, bpy, np, out, result, stage, *, api, observations_type, boxes, face=0):
     """Own only observation additions and the builder; close before snapshots."""
     observations = builder = None
+    face = validate_face(face)
     original_crop = {name: getattr(cap.s.render, name) for name in CROP_FIELDS}
     result["freeze_complete"] = False
     result["source_cleanup_allowed"] = True
@@ -231,12 +237,12 @@ def freeze_evaluated(cap, bpy, np, out, result, stage, *, api, observations_type
             observations = observations_type(cap, bpy)
             result["observations"] = observations.install()
             cap.restore_single()  # Original cap.render applies this before facing/crop.
-            cap.facing(0)
-            crop = fixed_crop(cap, boxes)
+            cap.facing(face)
+            crop = fixed_crop(cap, boxes, face=face)
             for name, value in crop["border"].items(): setattr(cap.s.render, name, value)
             crop["actual_native_border"] = {name: getattr(cap.s.render, name) for name in CROP_FIELDS}
             result["crop"] = crop
-            spec = fixed_spec(cap, api)
+            spec = fixed_spec(cap, api, face=face)
             result["dependencies"] = dependencies(spec)
         result["stage"] = "before_frozen_builder"
         publish(out, result)  # Retain mapping/crop/graph inventory if _graph refuses.
@@ -287,6 +293,7 @@ def main():
     for name in ("start-token", "out", "scratch", "cache", "metadata-oracle"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--face", type=int, choices=range(8), default=0)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     sys.path.insert(0, str(HERE))
     from hybrid_batch_probe import validate_paths, pin_sources, source_paths, StageLog, current_memory_sampler
@@ -324,7 +331,7 @@ def main():
     result = dict(schema="cat-shield-frozen-extract/1", complete=False, stage="entry", errors=[], cleanup_errors=[],
         source_ref=args.source_ref, hard_job_bytes=budget, memory_startup=startup,
         official_cycles=official_signature(bpy, cycles), render_attempts=0, render_sessions_created=0,
-        original_constructor_queries_optix_devices=True, action="lance_walk", phase=96, facing=0, cases=CASES,
+        original_constructor_queries_optix_devices=True, action="lance_walk", phase=96, facing=args.face, cases=CASES,
         quality_equivalence_verified=False, target_transfer_qualified=False, promoted=False, installed=False)
     cap = boundary = images = main_before = None
     began = time.monotonic()
@@ -360,6 +367,7 @@ def main():
         result["stage"] = "paired_original_preflight"
         execution.verify("after-snapshot"); result["pair_preflight"] = preflight(cap, np, bpy)
         result["complete"] = freeze_evaluated(cap, bpy, np, out, result, stages,
+            face=args.face,
             api=api, observations_type=Observations, boxes=FaceBatchCapture._boxes)
     except BaseException as error:
         result["complete"] = False; result["errors"].append(repr(error))

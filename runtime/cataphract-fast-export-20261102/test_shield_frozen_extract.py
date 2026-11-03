@@ -122,6 +122,19 @@ class MappingTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "crops differ"):
             subject.fixed_crop(cap, lambda *args: {subject.CASES[0]: (10, 20, 30, 40), subject.CASES[1]: (11, 20, 30, 40)})
 
+    def test_selected_face_reaches_original_crop_proxy_and_native_pose_name(self):
+        cap, _ = fixture()
+        def boxes(proxy, keys):
+            self.assertEqual(proxy.entry_views, {key: (key, 5) for key in subject.CASES})
+            return {key: (10, 20, 30, 40) for key in keys}
+        crop = subject.fixed_crop(cap, boxes, face=5)
+        self.assertEqual(crop["origin"], [10, 20])
+        self.assertEqual(subject.fixed_spec(cap, self.api, face=5).name, "CAT_Shield_Original_P96_F5")
+        self.assertEqual(subject.fixed_spec(cap, self.api).name, "CAT_Shield_Original_P96_F0")
+        for value in (True, False, -1, 8, 1., "5"):
+            with self.assertRaisesRegex(RuntimeError, "facing0..7"): subject.validate_face(value)
+        self.assertEqual([subject.validate_face(value) for value in range(8)], list(range(8)))
+
     def test_default_import_and_extraction_source_have_no_render_or_evaluation_call(self):
         tree = ast.parse((HERE / "shield_frozen_extract.py").read_bytes())
         calls = [ast.unparse(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)]
@@ -152,17 +165,17 @@ class MappingTests(unittest.TestCase):
         for value in (True, False, 0, -1, 3 * 2**30 + 1, float(2**30)):
             with self.subTest(value=value), self.assertRaises(RuntimeError): subject.validate_budget(value)
 
-    def test_cli_cannot_select_another_action_phase_facing_or_render(self):
+    def test_cli_cannot_select_another_action_phase_invalid_facing_or_render(self):
         args = ["extract", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
             "--cache", "unused", "--metadata-oracle", "unused", "--source-ref", "unused"]
-        for extra in (["--phase", "97"], ["--face", "1"], ["--action", "mace_walk"], ["--render"]):
+        for extra in (["--phase", "97"], ["--face", "8"], ["--face", "-1"], ["--action", "mace_walk"], ["--render"]):
             with self.subTest(extra=extra), patch.object(sys, "argv", args + extra), patch.object(sys, "stderr", io.StringIO()):
                 with self.assertRaises(SystemExit) as raised: subject.main()
                 self.assertEqual(raised.exception.code, 2)
 
 
 class LifecycleTests(unittest.TestCase):
-    def run_extract(self, *, build_fails=False, close_fails=False):
+    def run_extract(self, *, build_fails=False, close_fails=False, face=0):
         cap, events = fixture(); original_crop = vars(cap.s.render).copy()
         @contextmanager
         def override(**kwargs):
@@ -195,7 +208,7 @@ class LifecycleTests(unittest.TestCase):
             out = Path(directory); result = dict(errors=[], cleanup_errors=[])
             complete = subject.freeze_evaluated(cap, NS(context=NS(temp_override=override)), np, out, result,
                 lambda name, **kw: events.append(name), api=api, observations_type=Observations,
-                boxes=lambda *args: {key: (10, 20, 30, 40) for key in subject.CASES})
+                boxes=lambda *args: {key: (10, 20, 30, 40) for key in subject.CASES}, face=face)
             failure = (out / "FAILED.log").read_text() if (out / "FAILED.log").exists() else None
             return complete, result, events, vars(cap.s.render), original_crop, failure
 
@@ -207,6 +220,14 @@ class LifecycleTests(unittest.TestCase):
         self.assertLess(events.index(("facing", 0)), events.index("builder_open"))
         self.assertLess(events.index("builder_write"), events.index("builder_close"))
         self.assertLess(events.index("builder_close"), events.index("observations_close"))
+        self.assertEqual(crop, original)
+
+    def test_face5_uses_existing_rotation_once_after_restore_before_builder(self):
+        complete, result, events, crop, original, _ = self.run_extract(face=5)
+        self.assertTrue(complete)
+        self.assertEqual([value for value in events if isinstance(value, tuple)], [("facing", 5)])
+        self.assertLess(events.index("restore_single"), events.index(("facing", 5)))
+        self.assertLess(events.index(("facing", 5)), events.index("builder_open"))
         self.assertEqual(crop, original)
 
     def test_unsupported_graph_preserves_original_error_and_staged_numeric_receipt(self):
@@ -281,31 +302,34 @@ class SceneDiagnosticTests(unittest.TestCase):
         self.assertEqual(len(report["lights"]), 2)
         self.assertEqual(report["unobserved_lazy_getters"], ["cycles", "cycles_visibility", "field", "light_linking"])
 
-    def test_diagnostic_change_leaves_actual_extraction_and_cleanup_code_identical(self):
-        old = subprocess.check_output(["git", "show", "400321a3f316d42605ea429bd75d5d6ddadad745:runtime/cataphract-fast-export-20261102/shield_frozen_extract.py"], cwd=HERE.parents[1])
+    def test_face_option_preserves_default_extraction_and_cleanup_contract(self):
+        old = subprocess.check_output(["git", "show", "5c0614d398fffd28afe4f6d16c8c8cc5b5056c14:runtime/cataphract-fast-export-20261102/shield_frozen_extract.py"], cwd=HERE.parents[1])
+        class DefaultFace(ast.NodeTransformer):
+            def visit_FunctionDef(self, node):
+                node = self.generic_visit(node)
+                kept = [(arg, default) for arg, default in zip(node.args.kwonlyargs, node.args.kw_defaults) if arg.arg != "face"]
+                node.args.kwonlyargs = [row[0] for row in kept]; node.args.kw_defaults = [row[1] for row in kept]
+                node.body = [row for row in node.body if not (isinstance(row, ast.Assign) and
+                    any(isinstance(target, ast.Name) and target.id == "face" for target in row.targets))]
+                return node
+            def visit_Name(self, node):
+                return ast.Constant(0) if node.id == "face" and isinstance(node.ctx, ast.Load) else node
+            def visit_Attribute(self, node):
+                return ast.Constant(0) if isinstance(node.value, ast.Name) and node.value.id == "args" and node.attr == "face" else self.generic_visit(node)
+            def visit_Expr(self, node):
+                if isinstance(node.value, ast.Call) and any(isinstance(arg, ast.Constant) and arg.value == "--face" for arg in node.value.args): return None
+                return self.generic_visit(node)
+            def visit_Call(self, node):
+                node = self.generic_visit(node); node.keywords = [kw for kw in node.keywords if kw.arg != "face"]
+                if isinstance(node.func, ast.Name) and node.func.id == "validate_face": return node.args[0]
+                if isinstance(node.func, ast.Name) and node.func.id == "str" and len(node.args) == 1 and isinstance(node.args[0], ast.Constant) and node.args[0].value == 0: return ast.Constant("0")
+                return node
+            def visit_BinOp(self, node):
+                node = self.generic_visit(node)
+                if isinstance(node.op, ast.Add) and isinstance(node.left, ast.Constant) and isinstance(node.right, ast.Constant) and isinstance(node.left.value, str) and isinstance(node.right.value, str): return ast.Constant(node.left.value + node.right.value)
+                return node
         def contracts(source):
-            tree = ast.parse(source)
-            # The sole later behavior delta is explicit early dependency
-            # closure; remove just that tuple entry for the historical guard.
-            for node in ast.walk(tree):
-                if isinstance(node, ast.Tuple):
-                    node.elts = [entry for entry in node.elts if not
-                        (isinstance(entry, ast.Constant) and entry.value == "frozen_shader_fields.py")]
-                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "publish_final":
-                    node.func.id = "publish"
-                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "stage":
-                    node.keywords = [kw for kw in node.keywords if kw.arg != "frozen_input_receipt_bytes"]
-                if isinstance(node, ast.Constant) and node.value == "native_file": node.value = "file"
-            freeze = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "freeze_evaluated")
-            for block in ast.walk(freeze):
-                if isinstance(block, ast.Try):
-                    for index, node in enumerate(block.body):
-                        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "native_input" for t in node.targets):
-                            reference = block.body[index + 1]
-                            self.assertEqual(ast.unparse(reference.value.func), "write_frozen_input")
-                            node.targets = reference.targets
-                            del block.body[index + 1]
-                            break
+            tree = DefaultFace().visit(ast.parse(source))
             return {n.name: ast.dump(n, include_attributes=False) for n in tree.body
                     if isinstance(n, ast.FunctionDef) and n.name in ("main", "freeze_evaluated", "fixed_spec", "fixed_crop")}
         self.assertEqual(contracts(old), contracts((HERE / "shield_frozen_extract.py").read_bytes()))

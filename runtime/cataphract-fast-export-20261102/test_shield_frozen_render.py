@@ -35,7 +35,7 @@ class SplitInputTests(unittest.TestCase):
             reference = producer.write_frozen_input(root, expected)
             pins = {"controlled.py": dict(bytes=1, sha256="0" * 64)}
             cpu = dict(schema="cat-shield-frozen-extract/1", complete=True, freeze_complete=True,
-                errors=[], cleanup_errors=[], crop=crop, frozen_input=reference, source_files=pins,
+                errors=[], cleanup_errors=[], facing=5, crop=crop, frozen_input=reference, source_files=pins,
                 source_ref="a" * 40, dependencies=dict(shader_graphs_qualified=True))
             cpu_path = root / "SHIELD_FROZEN_EXTRACT.json"
             producer.publish(root, cpu)
@@ -43,6 +43,7 @@ class SplitInputTests(unittest.TestCase):
                 value = subject.write_input_manifest(cpu_path, root / "INPUT.json")
                 loaded = subject.FrozenRenderInput(root / "INPUT.json")
                 self.assertEqual(loaded.expected, expected)
+                self.assertEqual(loaded.facing, 5)
                 self.assertEqual(value["native_input_receipt"]["sha256"], reference["sha256"])
                 self.assertGreater(value["native_input_receipt"]["bytes"], subject.MAX_JSON_BYTES)
                 self.assertLess(cpu_path.stat().st_size, subject.MAX_JSON_BYTES)
@@ -51,6 +52,19 @@ class SplitInputTests(unittest.TestCase):
                 (root / "FROZEN_INPUT.json").write_bytes(raw[:-2] + b" \n")
                 with self.assertRaisesRegex(RuntimeError, "witness changed|checksum"):
                     loaded.verify()
+
+    def test_closed_cpu_face_is_mandatory_and_range_checked_without_fallback(self):
+        tree = ast.parse((HERE / "shield_frozen_render.py").read_bytes())
+        init = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == "__init__"
+            and any(isinstance(item, ast.Attribute) and item.attr == "facing" for item in ast.walk(node)))
+        assignment = next(node for node in ast.walk(init) if isinstance(node, ast.Assign)
+            and any(isinstance(t, ast.Attribute) and t.attr == "facing" for t in node.targets))
+        self.assertEqual(ast.unparse(assignment.value), "0 if tiny else self.cpu['facing']")
+        for value in (True, -1, 8, 5.):
+            cpu = NS(facing=value)
+            predicate = next(node.args[0] for node in ast.walk(init) if isinstance(node, ast.Call)
+                and any(isinstance(arg, ast.Constant) and arg.value == "Closed CPU original facing0..7 required" for arg in node.args))
+            self.assertFalse(eval(compile(ast.Expression(predicate), "face_contract", "eval"), dict(self=cpu)))
 
     def test_native_and_small_report_caps_are_explicit_and_unchanged(self):
         import shield_frozen_extract as producer
@@ -127,6 +141,7 @@ def fixture():
     bpy = NS(data=data, context=context)
     bpy.ops = NS(render=NS(render=lambda **kwargs: {"FINISHED"}))
     source = NS(value=dict(kind="tiny_api"), crop=crop, extent=dict(width=2, height=2, pixels=4),
+        facing=0,
         cases=dict(shield_01="A", shield_01_yellow="B"), expected={}, blend=Path("controlled.blend"),
         verify=lambda: dict(complete=True))
     original_outputs = subject.OutputScope(scene, nodes, crop, Path("scratch"), "controlled_").state()

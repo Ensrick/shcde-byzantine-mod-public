@@ -120,6 +120,8 @@ class FrozenRenderInput:
              "Frozen input must remain with its owned CPU receipt")
         self.cpu = read_json(self.cpu_path)
         tiny = self.value["kind"] == "tiny_api"
+        self.facing = 0 if tiny else self.cpu["facing"]
+        need(type(self.facing) is int and 0 <= self.facing < 8, "Closed CPU original facing0..7 required")
         expected_schema = "cat-frozen-pose-api/1" if tiny else "cat-shield-frozen-extract/1"
         need(self.cpu["schema"] == expected_schema and self.cpu["complete"] is True
              and self.cpu["errors"] == [] and self.cpu["cleanup_errors"] == [], "CPU freeze did not close successfully")
@@ -478,7 +480,7 @@ def run_loaded(bpy, np, source, out, scratch, stage, *, api=None):
     result = dict(schema="cat-shield-frozen-render/1", complete=False, errors=[], cleanup_errors=[], passes=[],
         stage="entry", kind=source.value["kind"], render_attempts=0, fixed=dict(sequence=[list(row) for row in SEQUENCE],
             cases=source.cases, action="lance_walk" if source.value["kind"] == "original_shield" else "tiny_api",
-            phase=96 if source.value["kind"] == "original_shield" else None, facing=0 if source.value["kind"] == "original_shield" else None),
+            phase=96 if source.value["kind"] == "original_shield" else None, facing=source.facing),
         source_actor_loaded=False, source_evaluation_performed=False, numeric_response_only=True,
         quality_equivalence_verified=False, target_transfer_qualified=False, complete_bank=False, installed=False,
         hard_timeout_seconds=MAX_SECONDS, output_limit_bytes=MAX_OUTPUT_BYTES)
