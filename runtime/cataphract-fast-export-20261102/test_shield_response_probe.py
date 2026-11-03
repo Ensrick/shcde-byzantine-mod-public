@@ -271,15 +271,46 @@ class ReferenceDiagnosticTests(unittest.TestCase):
         self.assertEqual(report["users"], 1); self.assertTrue(report["extra"])
         self.assertEqual(report["incoming_owners"], [21, 22])
 
-    def test_actual_888_guard_predicate_is_unchanged(self):
+    def test_actual_old_guard_fails_and_exact_source_guard_passes_native_receipt(self):
         path = "runtime/cataphract-fast-export-20261102/shield_response_probe.py"
-        old = subprocess.check_output(["git", "show", "888afc42e9c694efa76677fe113c61d34dbb2502:" + path], cwd=HERE.parents[1])
-        def guard(source):
+        old = subprocess.check_output(["git", "show", "72151b9e131417dbeda03f876be7597bb029815d:" + path], cwd=HERE.parents[1])
+        def actual_parts(source):
             fn = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "api_fixture")
-            return next(n.test for n in ast.walk(fn) if isinstance(n, ast.If) and any(
+            body = next(n for n in fn.body if isinstance(n, ast.Try)).body
+            expected = [n for n in body if (isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "expected" for t in n.targets))
+                or (isinstance(n, ast.For) and isinstance(n.target, ast.Name) and n.target.id == "row")]
+            guard = next(n.test for n in ast.walk(fn) if isinstance(n, ast.If) and any(
                 isinstance(x, ast.Constant) and x.value == "Legacy borrowed Scene reference lacks exact source/context/ownership proof"
                 for statement in n.body for x in ast.walk(statement)))
-        self.assertEqual(ast.dump(guard(old)), ast.dump(guard((HERE / "shield_response_probe.py").read_bytes())))
+            return expected, guard
+        class Value:
+            def __init__(self, pointer, **fields): self.p = pointer; self.__dict__.update(fields)
+            def as_pointer(self): return self.p
+        # Actual162814 receipt: users1/extraTrue before AND after, original
+        # SourceState EXACT, incoming Main-owner SET adds the one owned Scene.
+        factory = Value(1906724315232, users=1)
+        window = Value(1906724334368)
+        scene = Value(1906790621256)
+        tree = Value(44, is_embedded_data=True); scene.node_tree = tree
+        node = Value(45, type="R_LAYERS", id_data=tree, scene=factory); tree.nodes = [node]
+        original = {"scenes": [dict(pointer=factory.p, users=1, fake=False)]}
+        owners = {window, scene}; context = {"scene": factory.p}
+        namespace = dict(json=__import__("json"), owner=NS(protected=original), current=copy.deepcopy(original),
+            context_state=lambda bpy: context, bpy=NS(data=NS(user_map=lambda **kw: {factory: owners})),
+            source_context=context, factory_scene=factory, factory_users=1, factory_owners={window},
+            scene=scene, legacy_layer=node, pointer=lambda value: value.as_pointer())
+        def evaluate(source):
+            expected, guard = actual_parts(source)
+            local = dict(namespace)
+            exec(compile(ast.Module(body=expected, type_ignores=[]), "actual_expected_state", "exec"), local)
+            return eval(compile(ast.Expression(guard), "actual_reference_guard", "eval"), local)
+        self.assertTrue(evaluate(old))  # Actual old production predicate RED.
+        candidate = (HERE / "shield_response_probe.py").read_bytes()
+        self.assertFalse(evaluate(candidate))  # Same actual facts, strict equality GREEN.
+        namespace["current"]["scenes"][0]["users"] = 2
+        self.assertTrue(evaluate(candidate))  # No public count/source tolerance.
+        namespace["current"] = copy.deepcopy(original); owners.add(Value(999))
+        self.assertTrue(evaluate(candidate))  # No foreign owner allowance.
 
 
 if __name__ == "__main__": unittest.main()

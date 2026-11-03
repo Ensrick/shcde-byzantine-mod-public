@@ -502,26 +502,24 @@ def api_fixture(args, out, bpy, pins, execution):
             finally:
                 result["legacy_restoration"] = scope.close()
         # Qualify exactly one known borrowed reference before clearing it.
-        # The factory Scene's only permitted difference is this owned node's
-        # one reference; do not relax the existing source/owner cleanup guard.
+        # Its known incoming-owner SET gains this node's owned Scene. Public
+        # users and protected SourceState remain EXACT; a SET is not a count.
         now = main_ids(bpy.data)
         if any(set(now[k]) != set(owner.before[k]) | {pointer(x) for x in owner.owned[k]} for k in now):
             raise RuntimeError("Unknown Main ID before releasing legacy owned node reference")
         current = source_state({k: {p: now[k][p] for p in owner.before[k]} for k in now})
         expected = json.loads(json.dumps(owner.protected))
-        for row in expected["scenes"]:
-            if row["pointer"] == pointer(factory_scene): row["users"] += 1
         result["factory_reference_after_legacy"] = scene_reference_diagnostic(factory_scene, bpy)
         result["legacy_source_state_diagnostic"] = source_state_diagnostic(owner.protected, current, expected)
         result["legacy_release_preflight"] = dict(factory_scene=pointer(factory_scene),
-            actual_users=factory_scene.users, expected_users=factory_users + 1,
+            actual_users=factory_scene.users, expected_users=factory_users,
             actual_incoming_owners=sorted(pointer(x) for x in bpy.data.user_map(subset={factory_scene}).get(factory_scene, set())),
             expected_incoming_owners=sorted(pointer(x) for x in factory_owners | {scene}),
             protected_source_except_known_reference_exact=json.loads(json.dumps(current)) == expected,
             original_context_exact=context_state(bpy) == source_context)
         # JSON roundtrip makes only tuple/list graph representations uniform.
         if (json.loads(json.dumps(current)) != expected or context_state(bpy) != source_context
-                or factory_scene.users != factory_users + 1
+                or factory_scene.users != factory_users
                 or set(bpy.data.user_map(subset={factory_scene}).get(factory_scene, set())) != factory_owners | {scene}
                 or not scene.node_tree.is_embedded_data or pointer(legacy_layer.id_data) != pointer(scene.node_tree)
                 or [n for n in scene.node_tree.nodes if n.type == "R_LAYERS"] != [legacy_layer]
