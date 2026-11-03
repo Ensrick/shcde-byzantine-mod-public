@@ -130,6 +130,23 @@ class MappingTests(unittest.TestCase):
         self.assertEqual(calls.count("staged.StagedNativeCapture.snapshot"), 1)
         self.assertEqual(subject.MAX_JOB_BYTES, 3 * 2**30)
 
+    def test_shader_fields_dependency_is_pinned_before_start_and_frozen_import(self):
+        tree = ast.parse((HERE / "shield_frozen_extract.py").read_bytes())
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+        extra = next(node for node in main.body if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "extra" for target in node.targets))
+        names = [node.value for node in extra.value.generators[0].iter.elts]
+        self.assertEqual(names, ["shield_frozen_extract.py", "shield_response_probe.py", "frozen_pose.py",
+            "frozen_shader_fields.py", "cycles_callback_probe.py", "variant_field_probe.py",
+            "variant_materials.py", "native_node_groups.py"])
+        pin = next(node for node in ast.walk(main) if isinstance(node, ast.Call) and ast.unparse(node.func) == "pin_sources")
+        start = next(node for node in ast.walk(main) if isinstance(node, ast.Call) and ast.unparse(node.func) == "await_start")
+        frozen_import = next(node for node in main.body if isinstance(node, ast.Import)
+            and any(alias.name == "frozen_pose" for alias in node.names))
+        self.assertEqual(ast.unparse(pin.keywords[0].value), "source_paths() + extra")
+        self.assertLess(extra.lineno, pin.lineno); self.assertLess(pin.lineno, start.lineno)
+        self.assertLess(start.lineno, frozen_import.lineno)
+
     def test_hard_job_budget_refuses_booleans_and_more_than_the_root_cpu_cap(self):
         self.assertEqual(subject.validate_budget(3 * 2**30), 3 * 2**30)
         for value in (True, False, 0, -1, 3 * 2**30 + 1, float(2**30)):
@@ -266,7 +283,14 @@ class SceneDiagnosticTests(unittest.TestCase):
     def test_diagnostic_change_leaves_actual_extraction_and_cleanup_code_identical(self):
         old = subprocess.check_output(["git", "show", "400321a3f316d42605ea429bd75d5d6ddadad745:runtime/cataphract-fast-export-20261102/shield_frozen_extract.py"], cwd=HERE.parents[1])
         def contracts(source):
-            return {n.name: ast.dump(n, include_attributes=False) for n in ast.parse(source).body
+            tree = ast.parse(source)
+            # The sole later behavior delta is explicit early dependency
+            # closure; remove just that tuple entry for the historical guard.
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Tuple):
+                    node.elts = [entry for entry in node.elts if not
+                        (isinstance(entry, ast.Constant) and entry.value == "frozen_shader_fields.py")]
+            return {n.name: ast.dump(n, include_attributes=False) for n in tree.body
                     if isinstance(n, ast.FunctionDef) and n.name in ("main", "freeze_evaluated", "fixed_spec", "fixed_crop")}
         self.assertEqual(contracts(old), contracts((HERE / "shield_frozen_extract.py").read_bytes()))
 

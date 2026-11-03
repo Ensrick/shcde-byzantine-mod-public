@@ -238,7 +238,7 @@ def main():
     from hybrid_batch_probe import validate_paths, pin_sources, source_paths, StageLog, current_memory_sampler
     from execution_inputs import ExecutionInputs
     from material_probe import await_start
-    extra = [HERE / name for name in ("shield_frozen_extract.py", "shield_response_probe.py", "frozen_pose.py",
+    extra = [HERE / name for name in ("shield_frozen_extract.py", "shield_response_probe.py", "frozen_pose.py", "frozen_shader_fields.py",
         "cycles_callback_probe.py", "variant_field_probe.py", "variant_materials.py", "native_node_groups.py")]
     pins = pin_sources(args.source_ref, paths=source_paths() + extra)
     execution = ExecutionInputs(ROOT, args.source_ref, "lance_walk")
