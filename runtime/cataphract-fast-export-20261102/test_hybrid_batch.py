@@ -440,11 +440,14 @@ def original_stream():
 class PoolTests(unittest.TestCase):
     def test_explicit_backend_pose_handshake_wraps_actual_snapshot_release_and_preparation(self):
         cap=capture(selected=["horse_Bay"]);cap.snapshot(96);events=[]
+        release=cap._release_snapshots
+        def snapshots():events.append(("release",cap.phase));release()
+        cap._release_snapshots=snapshots
         cap.render_backend=NS(allows_pose_transition=True,
             begin_pose=lambda frame:events.append(("begin",frame,cap.phase)),
             end_pose=lambda frame:events.append(("end",frame,cap.phase)))
         cap.snapshot(97)
-        self.assertEqual(events,[("begin",97,96),("end",97,97)])
+        self.assertEqual(events,[("begin",97,96),("release",96),("end",97,97)])
         before=dict(cap.clones)
         def refuse(frame):raise RuntimeError("idle/ownership park refused")
         cap.render_backend.begin_pose=refuse

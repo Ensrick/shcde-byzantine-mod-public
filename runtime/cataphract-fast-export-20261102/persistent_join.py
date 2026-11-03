@@ -366,6 +366,11 @@ class PersistentJoinedRenderCatalog(JoinedRenderCatalog):
 
     def close(self):
         self.release_pose()
+        # This owner predates EVERY snapshot. End the caller's final snapshot
+        # lifetime before checking its original material user-count baseline.
+        # Per-pose owners include current snapshots in their baseline instead.
+        self.arena._parked()
+        self.capture._release_snapshots()
         cleanup=self.arena.close(self._preserved_ids())
         self.closed=True;self.external_materials.clear()
         return dict(complete=True,remaining_owned_ids=0,persistent_arena_cleanup=cleanup)

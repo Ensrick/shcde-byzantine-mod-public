@@ -385,16 +385,8 @@ class _Pool:
         return dict(complete=True, already_closed=False, removed=counts, remaining_owned_ids=0,
                     ownership_receipts=self._cleanup_records, render_catalog=catalog_cleanup)
 
-    def snapshot(self, frame):
-        backend=getattr(self,"render_backend",None)
-        if backend is not None:
-            if getattr(backend,"allows_pose_transition",False) is not True:
-                raise RuntimeError("Close the active render backend before snapshot deletion")
-            backend.begin_pose(frame)
-        if self._closed:
-            raise RuntimeError("Closed pool cannot snapshot")
-        self._release_meshes(frame)
-        self.render_catalog.release_pose()
+    def _release_snapshots(self):
+        """Release only the caller's evaluated snapshots after pose parking."""
         if self.clones:
             meshes = [ob.data for ob in self.clones.values()]
             protected = {ob.data.as_pointer() for ob in self.sources.values() if ob.data}
@@ -406,6 +398,18 @@ class _Pool:
                 raise RuntimeError("Native snapshot mesh remains externally used")
             bpy.data.batch_remove(ids=tuple(meshes))
             self.clones = {}
+
+    def snapshot(self, frame):
+        backend=getattr(self,"render_backend",None)
+        if backend is not None:
+            if getattr(backend,"allows_pose_transition",False) is not True:
+                raise RuntimeError("Close the active render backend before snapshot deletion")
+            backend.begin_pose(frame)
+        if self._closed:
+            raise RuntimeError("Closed pool cannot snapshot")
+        self._release_meshes(frame)
+        self.render_catalog.release_pose()
+        self._release_snapshots()
         self._native_face_matrices.clear()
         staged.StagedNativeCapture.snapshot(self, frame)
         self._prototypes = {name: {key: (getattr(ob, key) if key == "rotation_mode" else tuple(getattr(ob, key)))
