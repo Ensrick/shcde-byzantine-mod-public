@@ -3,7 +3,7 @@
 No Blender, source scene, native writer/loader or render is run. Native copies,
 dormant RNA material slots and the complete roundtrip remain fixture obligations.
 """
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from dataclasses import FrozenInstanceError, replace
 import ast
 import hashlib
@@ -260,6 +260,27 @@ class Main:
         return value
 
 
+class LibraryID(ID):
+    """Controlled public extra-user transition; native reference accounting is external."""
+    def __init__(self, path):
+        self._extra, self.flag_writes = False, []
+        super().__init__(Path(path).name, filepath=str(Path(path).resolve()), parent=None,
+                         bl_rna=NS(identifier="Library"))
+        self.use_extra_user = True
+        self.flag_writes.clear()
+
+    @property
+    def use_extra_user(self):
+        return self._extra
+
+    @use_extra_user.setter
+    def use_extra_user(self, value):
+        if value != self._extra:
+            self.users += 1 if value else -1
+            self.flag_writes.append(value)
+        self._extra = value
+
+
 def native_adapter():
     data = Main()
     context = NS(scene=ID("original scene"), view_layer=ID("original view layer"))
@@ -401,6 +422,78 @@ class GraphTests(unittest.TestCase):
 
 
 class OwnerTests(unittest.TestCase):
+    def test_qualified_library_closes_only_owned_id_and_preserves_existing_library(self):
+        bpy = native_adapter()
+        bpy.types = NS(Library=LibraryID)
+        existing = LibraryID("preexisting.blend")
+        bpy.data.libraries.append(existing)
+        owner = frozen._Owner(bpy)
+        owned = LibraryID("controlled.blend")
+        bpy.data.libraries.append(owned)
+        self.assertIs(owner.add_library(owned, Path(owned.filepath)), owned)
+        owner.preflight()
+        result = owner.close()
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["library_cleanup"][0]["before_users"], 1)
+        self.assertEqual(result["library_cleanup"][0]["after_users"], 0)
+        self.assertTrue(result["library_cleanup"][0]["removed"])
+        self.assertEqual(bpy.data.events, [("remove", "libraries", owned, False)])
+        self.assertEqual(owned.flag_writes, [False])
+        self.assertEqual((owned.users, owned.use_extra_user), (0, False))
+        self.assertEqual(list(bpy.data.libraries), [existing])
+        self.assertEqual((existing.users, existing.use_extra_user, existing.use_fake_user), (1, True, False))
+        self.assertEqual(existing.flag_writes, [])
+
+    def test_library_admission_refuses_protected_wrong_path_flags_and_readers_without_mutation(self):
+        for fault in ("protected", "path", "relative", "fake", "extra", "users", "foreign reader", "linked reader"):
+            with self.subTest(fault=fault):
+                bpy = native_adapter()
+                bpy.types = NS(Library=LibraryID)
+                reader = bpy.data.add("objects")
+                lib = LibraryID("controlled.blend")
+                if fault == "protected": bpy.data.libraries.append(lib)
+                owner = frozen._Owner(bpy)
+                if fault != "protected": bpy.data.libraries.append(lib)
+                if fault == "fake": lib.use_fake_user = True
+                if fault == "extra": lib.use_extra_user = False
+                if fault == "users": lib.users = 2
+                if fault == "foreign reader": bpy.data.references[lib] = {reader}
+                if fault == "linked reader": reader.library = lib
+                if fault == "relative": lib.filepath = "controlled.blend"
+                expected_path = Path("other.blend") if fault == "path" else Path(lib.filepath)
+                lib.flag_writes.clear()
+                registered = {kind: dict(values) for kind, values in owner.owned.items()}
+                with self.assertRaises(RuntimeError): owner.add_library(lib, expected_path)
+                self.assertEqual(owner.owned, registered)
+                self.assertEqual(bpy.data.events, [])
+                self.assertEqual(lib.flag_writes, [])
+
+    def test_registered_library_requalification_refuses_drift_before_any_delete_or_flag_write(self):
+        for fault in ("path", "fake", "extra", "users", "foreign reader", "linked reader", "uid"):
+            with self.subTest(fault=fault):
+                bpy = native_adapter()
+                bpy.types = NS(Library=LibraryID)
+                reader = bpy.data.add("objects")
+                owner = frozen._Owner(bpy)
+                lib = LibraryID("controlled.blend")
+                bpy.data.libraries.append(lib)
+                owner.add_library(lib, Path(lib.filepath))
+                owned_mesh = owner.add("meshes", bpy.data.add("meshes"))
+                if fault == "path": lib.filepath = str(Path("other.blend").resolve())
+                if fault == "fake": lib.use_fake_user = True
+                if fault == "extra": lib.use_extra_user = False
+                if fault == "users": lib.users = 2
+                if fault == "foreign reader": bpy.data.references[lib] = {reader}
+                if fault == "linked reader": reader.library = lib
+                if fault == "uid": lib.session_uid += 1
+                lib.flag_writes.clear()
+                with self.assertRaises(RuntimeError): owner.close()
+                self.assertEqual(bpy.data.events, [])
+                self.assertEqual(lib.flag_writes, [])
+                self.assertIn(owned_mesh, bpy.data.meshes)
+                self.assertIn(lib, bpy.data.libraries)
+                self.assertFalse(owner.closed)
+
     def test_add_refuses_protected_duplicate_and_unregistered_rna(self):
         bpy = native_adapter()
         protected = bpy.data.add("meshes")
@@ -551,6 +644,82 @@ class OwnerTests(unittest.TestCase):
 
 
 class FileBoundaryTests(unittest.TestCase):
+    def test_committed_loader_verifies_stale_matrices_current_updates_owned_layer_first(self):
+        reference = "4ddf6bf3912abb72c0870ec7cc3dd897bd142483"
+        root = Path(__file__).resolve().parents[2]
+        relative = "runtime/cataphract-fast-export-20261102/frozen_pose.py"
+        source = subprocess.check_output(["git", "-C", str(root), "show", reference + ":" + relative],
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)
+        historical_class = next(value for value in ast.parse(source).body
+                                if isinstance(value, ast.ClassDef) and value.name == "FrozenPoseLoader")
+        function = next(value for value in historical_class.body
+                        if isinstance(value, ast.FunctionDef) and value.name == "load")
+        namespace = {}
+        exec(compile(ast.Module(body=[function], type_ignores=[]), reference + ":" + relative, "exec"),
+             vars(frozen), namespace)
+        for reader, historical in ((namespace["load"], True), (frozen.FrozenPoseLoader.load, False)):
+            with self.subTest(historical=historical):
+                events, override = [], []
+                identity = [[1., 0., 0., 0.], [0., 1., 0., 0.], [0., 0., 1., 0.], [0., 0., 0., 1.]]
+                objects = [ID("mesh " + str(i), type="MESH", data=ID(materials=[]),
+                              material_slots=[], location=(i + 1., 0., 0.),
+                              matrix_world=json.loads(frozen.canonical(identity))) for i in range(2)]
+                expected_matrices = {}
+                for ob in objects:
+                    value = json.loads(frozen.canonical(identity))
+                    value[0][3] = ob.location[0]
+                    expected_matrices[ob.name] = value
+                world = ID("world", node_tree=None)
+                layer = object()
+                scene = ID("appended scene", collection=NS(children=[]), objects=objects,
+                           world=world, view_layers=[layer])
+                target = NS(scenes=[], materials=[])
+                class Append:
+                    def __enter__(self): return NS(scenes=[scene.name], materials=[]), target
+                    def __exit__(self, exc_type, exc, tb):
+                        if exc_type is None:
+                            target.scenes[:] = [scene]
+                            libraries.append(ID("source Library", filepath=str(Path("controlled.blend").resolve()),
+                                                users=1, use_extra_user=True))
+                        return False
+                class Libraries(list):
+                    def load(self, path, *, link): return Append()
+                libraries = Libraries()
+                @contextmanager
+                def owned_override(**values):
+                    self.assertEqual(values, dict(scene=scene, view_layer=layer))
+                    override.append(values)
+                    try: yield
+                    finally: override.pop()
+                def update():
+                    self.assertEqual(override, [dict(scene=scene, view_layer=layer)])
+                    events.append("owned layer update")
+                    for ob in objects:
+                        ob.matrix_world = json.loads(frozen.canonical(expected_matrices[ob.name]))
+                def read_fields(bpy, np, received):
+                    self.assertIs(received, scene)
+                    events.append("strict matrix witness")
+                    return dict(matrices={ob.name: ob.matrix_world for ob in objects})
+                loader = object.__new__(frozen.FrozenPoseLoader)
+                loader.scene, loader.path, loader.np, loader.active_case = None, Path("controlled.blend"), None, "A"
+                loader.expected = dict(scene_name=scene.name, material_names=[],
+                                       case_fields=dict(A=dict(matrices=expected_matrices)))
+                loader.materials = {}
+                loader.owner = NS(add=lambda kind, value: value, add_library=lambda value, path: value,
+                                  before=dict(libraries={}),
+                                  preflight=lambda: events.append("owner preflight"))
+                loader.bpy = NS(data=NS(libraries=libraries), context=NS(
+                    temp_override=owned_override, view_layer=NS(update=update)))
+                with patch.object(frozen, "scene_fields", read_fields):
+                    if historical:
+                        with self.assertRaisesRegex(RuntimeError, "roundtrip changed exact fields"):
+                            reader(loader)
+                        self.assertEqual(events, ["owner preflight", "strict matrix witness"])
+                    else:
+                        self.assertIs(reader(loader), scene)
+                        self.assertEqual(events, ["owned layer update", "owner preflight", "strict matrix witness"])
+                        self.assertEqual([ob.location for ob in objects], [(1., 0., 0.), (2., 0., 0.)])
+
     def test_loader_verify_keeps_strict_error_and_detached_full_witness_before_cleanup(self):
         expected = dict(objects=dict(mesh=dict(matrix=[[1.0]], uv=dict(sha256="original UV"))),
                         materials=dict(shader=dict(roughness=.7)), images=dict(packed_sha256="original image"),
@@ -647,7 +816,13 @@ class FileBoundaryTests(unittest.TestCase):
                             events.append("native in-place replacement")
                             target.materials[:] = materials
                             target.scenes[:] = [native_scene]
+                            libraries.append(LibraryID("controlled.blend"))
                         return False
+
+                class Libraries(list):
+                    def load(self, path, *, link): return LibraryAppend()
+
+                libraries = Libraries()
 
                 def add(kind, value):
                     events.append(("first registration", kind, value))
@@ -655,8 +830,9 @@ class FileBoundaryTests(unittest.TestCase):
 
                 loader = object.__new__(frozen.FrozenPoseLoader)
                 loader.scene, loader.path, loader.expected = None, Path("controlled.blend"), expected
-                loader.owner = NS(add=add)
-                loader.bpy = NS(data=NS(libraries=NS(load=lambda path, link: LibraryAppend())))
+                loader.owner = NS(add=add, add_library=lambda value, path: value,
+                                  before=dict(libraries={}))
+                loader.bpy = NS(data=NS(libraries=libraries))
                 with self.assertRaises(ControlledStop):
                     reader(loader)
                 self.assertEqual(events, ["enter", "native in-place replacement",

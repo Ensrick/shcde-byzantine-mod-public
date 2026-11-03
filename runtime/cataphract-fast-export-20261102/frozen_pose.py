@@ -11,7 +11,9 @@ import json
 import math
 from pathlib import Path
 
-from cycles_callback_probe import KINDS, context_state, main_ids, pointer
+from cycles_callback_probe import KINDS as BASE_KINDS, context_state, pointer
+
+KINDS = (*BASE_KINDS, "libraries")
 
 MAX_INPUT_BYTES = 512 * 2**20
 MAX_NUMERIC_BYTES = 128 * 2**20
@@ -114,7 +116,7 @@ def _custom_value(item, depth):
 
 
 def _id_state(bpy):
-    ids = main_ids(bpy.data)
+    ids = _main_ids(bpy.data)
     require(sum(map(len, ids.values())) <= MAX_IDS, "Frozen Main identity inventory exceeds8192 IDs")
     incoming = bpy.data.user_map(subset={item for rows in ids.values() for item in rows.values()})
     refs = sum(len(values) for values in incoming.values())
@@ -126,6 +128,10 @@ def _id_state(bpy):
     return ids, rows
 
 
+def _main_ids(data):
+    return {kind: {pointer(item): item for item in getattr(data, kind)} for kind in KINDS}
+
+
 class _Owner:
     """Explicit static native IDs; no registration from an unexplained Main delta."""
     def __init__(self, bpy):
@@ -134,10 +140,13 @@ class _Owner:
         self.context = context_state(bpy)
         self.owned = {kind: {} for kind in KINDS}
         self.image_fake = {}
+        self.library_proofs = {}
         self.closed = False
 
     def add(self, kind, item):
         p = pointer(item)
+        require(kind != "libraries" or p in self.library_proofs,
+            "Frozen Library requires precise append qualification")
         require(kind in self.owned and p > 0 and p not in self.before[kind]
             and p not in self.owned[kind], "Frozen allocation aliases a protected/owned ID")
         require(any(value is item for value in getattr(self.bpy.data, kind)), "Frozen allocation is not current native RNA")
@@ -146,9 +155,36 @@ class _Owner:
             self.image_fake[p] = bool(item.use_fake_user)
         return item
 
+    def _library_check(self, item, proof):
+        require(any(value is item for value in self.bpy.data.libraries)
+            and item.bl_rna.identifier == "Library" and item.session_uid == proof["uid"]
+            and item.name == proof["name"] and item.library is None and item.parent is None
+            and Path(item.filepath).is_absolute() and Path(item.filepath).resolve() == proof["path"]
+            and item.users == 1 and item.use_extra_user and not item.use_fake_user,
+            "Frozen append Library identity/path/user qualification differs")
+        users = self.bpy.data.user_map()
+        require(not users.get(item) and not any(getattr(value, "library", None) is item for value in users),
+            "Frozen append Library has foreign or linked readers")
+        live = {pointer(value): value for value in users}
+        require(all(live[p] is value and getattr(value, "library", None) is None
+            for kind, rows in self.owned.items() if kind != "libraries"
+            for p, value in rows.items() if p in live), "Frozen appended IDs must remain local")
+
+    def add_library(self, item, path):
+        proof = dict(path=Path(path).resolve(), uid=int(item.session_uid), name=item.name)
+        p = pointer(item)
+        require(not self.library_proofs and p not in self.before["libraries"],
+            "Exactly one new frozen append Library required")
+        self._library_check(item, proof)
+        self.library_proofs[p] = proof
+        try: return self.add("libraries", item)
+        except BaseException:
+            self.library_proofs.pop(p, None)
+            raise
+
     def preflight(self):
         require(not self.closed, "Frozen owner is closed")
-        now = main_ids(self.bpy.data)
+        now = _main_ids(self.bpy.data)
         for kind in KINDS:
             require(set(now[kind]) == set(self.before[kind]) | set(self.owned[kind]),
                 "Unknown/missing frozen Main ID: " + kind)
@@ -167,7 +203,11 @@ class _Owner:
         require(all(not item.use_fake_user or pointer(item) in image_ids for item in values),
             "Frozen owned ID has unqualified fake user")
         scene_ids = set(self.owned["scenes"])
-        require(all(not item.use_extra_user or pointer(item) in scene_ids for item in values),
+        require(set(self.library_proofs) == set(self.owned["libraries"]), "Frozen Library proof population differs")
+        for p, item in self.owned["libraries"].items():
+            self._library_check(item, self.library_proofs[p])
+        qualified_extra = scene_ids | set(self.library_proofs)
+        require(all(not item.use_extra_user or pointer(item) in qualified_extra for item in values),
             "Frozen non-Scene ID has an unqualified extra user")
         require(all(bool(item.use_fake_user) == self.image_fake[p] and not item.use_extra_user
             for p, item in self.owned["images"].items()), "Frozen appended image ownership flags changed")
@@ -228,6 +268,21 @@ class _Owner:
             for item in reversed(tuple(self.owned[kind].values())):
                 require(item.users == 0, "Frozen ID retained users during cleanup: " + kind + "/" + item.name)
                 getattr(self.bpy.data, kind).remove(item, do_unlink=False)
+        library_cleanup = []
+        for p, item in self.owned["libraries"].items():
+            self._library_check(item, self.library_proofs[p])
+            row = dict(pointer=p, session_uid=item.session_uid, filepath=item.filepath,
+                before_users=item.users, before_extra=bool(item.use_extra_user), no_incoming_or_linked_readers=True)
+            # rna_ID_extra_user_set -> id_us_clear_real. Never user_clear,
+            # never recursive Library deletion; exact zero readback required.
+            item.use_extra_user = False
+            row.update(after_users=item.users, after_extra=bool(item.use_extra_user))
+            require(item.users == 0 and not item.use_extra_user and not item.use_fake_user
+                and not self.bpy.data.user_map(subset={item}).get(item),
+                "Qualified frozen Library extra-user release did not reach zero")
+            self.bpy.data.libraries.remove(item, do_unlink=False)
+            row["removed"] = True
+            library_cleanup.append(row)
         final, rows = _id_state(self.bpy)
         require(all(set(final[k]) == set(self.before[k]) and all(final[k][p] is item
             for p, item in self.before[k].items()) for k in KINDS), "Frozen cleanup changed original ID identities")
@@ -235,9 +290,11 @@ class _Owner:
         require(context_state(self.bpy) == self.context, "Frozen cleanup changed original context")
         self.owned = {kind: {} for kind in KINDS}
         self.image_fake.clear()
+        self.library_proofs.clear()
         self.closed = True
         return dict(complete=True, all_main_ids_users_and_incoming_exact=True,
-            original_context_exact=True, remaining_owned_ids=0, removed=removed)
+            original_context_exact=True, remaining_owned_ids=0, removed=removed,
+            tracked_main_kinds=list(KINDS), library_cleanup=library_cleanup)
 
 
 @dataclass(frozen=True)
@@ -815,6 +872,14 @@ class FrozenPoseLoader:
                     images[pointer(image)] = image
         for image in images.values():
             self.owner.add("images", image)
+        libraries = tuple(self.bpy.data.libraries)
+        require(all(any(current is original for current in libraries)
+            for original in self.owner.before["libraries"].values()), "Frozen append replaced an original Library")
+        new_libraries = [item for item in libraries if pointer(item) not in self.owner.before["libraries"]]
+        require(len(new_libraries) == 1, "Exactly one new native frozen append Library required")
+        self.owner.add_library(new_libraries[0], self.path)
+        with self.bpy.context.temp_override(scene=self.scene, view_layer=self.scene.view_layers[0]):
+            self.bpy.context.view_layer.update()
         self.verify()
         return self.scene
 
