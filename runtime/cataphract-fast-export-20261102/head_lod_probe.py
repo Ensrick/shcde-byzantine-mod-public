@@ -4,6 +4,7 @@ Only a camera-hidden horse_Bay head mesh changes. This experiment does not
 decimate, bake normals, change motion, or qualify sprite quality/performance.
 """
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -18,6 +19,96 @@ CASE="horse_Bay"
 FACES=(0,2,4,6)
 TARGET="Cataphract_R9_Joined_Poll_Face_Armor"
 MAX_DIAGNOSTIC_RAW=64*2**20
+HEAD_UV="Fitted_armor_lamellae"
+EFFECT_SCOPE="Combined derived LOD and measured copy roundoff; not an isolated LOD causal measurement"
+
+
+def uv_bindings(mesh):
+    return dict(active_index=mesh.uv_layers.active_index,layers=[dict(name=layer.name,
+        active_render=bool(layer.active_render),active_clone=bool(layer.active_clone)) for layer in mesh.uv_layers])
+
+
+def prove_head_uv_material(material):
+    """Closed current-head graph proof; no implicit texture coordinate defaults."""
+    from variant_materials import material_state
+    allowed={"BSDF_PRINCIPLED","OUTPUT_MATERIAL","TEX_IMAGE","NORMAL_MAP","HUE_SAT","MIX_RGB",
+        "MAP_RANGE","UVMAP","VECT_MATH","CAMERA","OUTPUT_AOV","MATH","OBJECT_INFO","RGBTOBW","RGB","VALUE","REROUTE"}
+    if material is None or not material.use_nodes or material.node_tree is None:
+        raise RuntimeError("Original head requires an explicit UV node graph")
+    nodes=list(material.node_tree.nodes)
+    if not 1<=len(nodes)<=64 or any(node.type not in allowed for node in nodes):
+        raise RuntimeError("Head experiment refuses unknown, Generated, group or procedural graph nodes")
+    def trace(socket,seen=()):
+        if not socket.is_linked or len(socket.links)!=1:raise RuntimeError("Head image vectors require one explicit UV link")
+        link=socket.links[0];node=link.from_node;pointer=node.as_pointer()
+        if pointer in seen or len(seen)>=8:raise RuntimeError("Head UV graph cycle/depth unsupported")
+        row=dict(node=node.name,type=node.type,output=link.from_socket.name)
+        if node.type=="UVMAP":
+            if node.uv_map!=HEAD_UV or node.from_instancer or link.from_socket.name!="UV":
+                raise RuntimeError("Exact original Fitted head UV binding required")
+            return [row]
+        if node.type=="REROUTE":return [row]+trace(node.inputs[0],(*seen,pointer))
+        if node.type=="VECT_MATH" and node.operation=="MULTIPLY" and link.from_socket.name=="Vector":
+            if any(value.is_linked for value in list(node.inputs)[1:]):raise RuntimeError("Only constant head UV repeat multipliers supported")
+            values=list(node.inputs[1].default_value)
+            json.dumps(values,allow_nan=False);row["constant_multiplier"]=values
+            return [row]+trace(node.inputs[0],(*seen,pointer))
+        raise RuntimeError("Head image vector depends on unsupported coordinates: "+node.type)
+    images=[node for node in nodes if node.type=="TEX_IMAGE"]
+    if len(images)!=4:raise RuntimeError("Exact four original head image textures required")
+    paths=[dict(image=node.name,path=trace(node.inputs["Vector"])) for node in images]
+    normals=[node for node in nodes if node.type=="NORMAL_MAP"]
+    if len(normals)!=1 or normals[0].space!="TANGENT" or normals[0].uv_map!=HEAD_UV:
+        raise RuntimeError("Original tangent normal-map UV binding required")
+    return dict(verified=True,generated_dependency=False,uv_map=HEAD_UV,material=material.name,
+        graph_sha256=parent.digest(material_state(material)),image_vector_paths=paths)
+
+
+def experimental_copy_preconditions(reference,copied,diagnostics,*,matrix_exact,world_points_exact,uv_binding_exact,shader_proof):
+    """Head-specific experiment admission, separate from failed copy identity."""
+    if matrix_exact is not True or world_points_exact is not True or uv_binding_exact is not True:
+        raise RuntimeError("Head experiment requires exact world/matrix/UV bindings")
+    if (shader_proof.get("verified") is not True or shader_proof.get("generated_dependency") is not False
+            or shader_proof.get("uv_map")!=HEAD_UV or not shader_proof.get("materials")
+            or any(row.get("verified") is not True or row.get("generated_dependency") is not False
+                or row.get("uv_map")!=HEAD_UV for row in shader_proof["materials"])):
+        raise RuntimeError("Live effective head shader must prove explicit UV without Generated")
+    def geometry(record):
+        value=copy.deepcopy(record)
+        if value["vertices"]["count"]!=36670 or value["triangles"]["count"]!=72728:
+            raise RuntimeError("Exact full head geometry required")
+        uv=value["attributes"][HEAD_UV]
+        field=uv["fields"]["vector"]
+        if (uv["type"]!="FLOAT2" or uv["domain"]!="CORNER"
+                or (field["count"],field["width"],field["dtype"])!=(145456,2,"float32")):
+            raise RuntimeError("Exact original float32 head UV layout required")
+        field.pop("sha256")
+        for key in ("texspace_location","texspace_size"):
+            values=value["settings"].pop(key)
+            if len(values)!=3:raise RuntimeError("Exact three-component texspace required")
+            json.dumps(values,allow_nan=False)
+        return value
+    if geometry(reference)!=geometry(copied):raise RuntimeError("Head experiment rejects changed geometry/normals/other attributes")
+    aliases={"attributes/"+HEAD_UV+"/vector","uv/0/"+HEAD_UV}
+    rows=diagnostics.get("changed_raw_fields",[])
+    hashes_differ=reference["attributes"][HEAD_UV]["fields"]["vector"]["sha256"]!=copied["attributes"][HEAD_UV]["fields"]["vector"]["sha256"]
+    if len(rows)!=(2 if hashes_differ else 0) or {row["path"] for row in rows}!=(aliases if hashes_differ else set()):
+        raise RuntimeError("Only the measured duplicated head UV field may differ")
+    for row in rows:
+        for side,record in (("before",reference),("after",copied)):
+            value=row[side]
+            if (value["shape"]!=[145456,2] or value["dtype"]!="float32" or value["bytes"]!=1163648
+                    or value["sha256"]!=record["attributes"][HEAD_UV]["fields"]["vector"]["sha256"]):
+                raise RuntimeError("UV roundoff diagnostic layout/hash differs")
+        for key,limit in (("value_changes",16),("byte_changes",16),("maximum_finite_ulp",1)):
+            if type(row[key]) is not int or not 0<=row[key]<=limit:raise RuntimeError("Head UV roundoff exceeds measured bound")
+        if (row["same_layout"] is not True or type(row["finite_pairs"]) is not int or row["finite_pairs"]!=290912
+                or type(row["nonfinite_pattern_changes"]) is not int or row["nonfinite_pattern_changes"]!=0
+                or type(row["maximum_absolute"]) not in (int,float) or not 0<=row["maximum_absolute"]<=7.450580596923828e-9):
+            raise RuntimeError("Head UV finite/absolute roundoff bound failed")
+    exact=reference==copied
+    return dict(experimental_admission=True,baseline_copy_bit_exact=exact,copy_identity_qualified=exact,
+        uv_roundoff=rows,shader_proof=shader_proof,effect_scope=EFFECT_SCOPE,quality_equivalence_verified=False)
 
 
 def receipt_differences(before,after,path=""):
@@ -130,7 +221,8 @@ def mesh_pair_diagnostics(reference,current,np,out,label,*,receipts=None):
     if len(raw.encode())>512*1024:raise RuntimeError("Head diagnostic metadata exceeds512KiB")
     metadata.write_text(raw,encoding="utf-8")
     return dict(file=metadata.name,sha256=file_sha(metadata),archive=result["archive"],archive_sha256=result["archive_sha256"],
-        changed_receipt_paths=[r["path"] for r in changes],changed_raw_paths=[r["path"] for r in rows])
+        changed_receipt_paths=[r["path"] for r in changes],changed_raw_paths=[r["path"] for r in rows],
+        changed_raw_fields=rows,changed_receipt_fields=changes)
 
 
 def modifier_state(obj,*,identities=False):
@@ -209,6 +301,12 @@ class HeadCopy:
     def assert_source(self):
         if self.source_state()!=self.before:raise RuntimeError("Original head source mesh/modifiers/binding changed")
 
+    def admit_copy(self,reference,receipt,mesh,diagnostics):
+        """Default remains the original strict copy-identity control."""
+        if parent.base_geometry(receipt)!=parent.base_geometry(reference):
+            raise RuntimeError("Unchanged owned source evaluation differs from full native snapshot, including normals/UVs")
+        return dict(baseline_copy_bit_exact=True,copy_identity_qualified=True,experimental_admission=False)
+
     def _new_owned_mesh(self,attribute,mesh):
         setattr(self,attribute,mesh)  # Register before every fallible ownership check.
         pointer=mesh.as_pointer()
@@ -250,12 +348,16 @@ class HeadCopy:
         reference=parent.mesh_receipt(self.cap.clones[TARGET].data,self.np)
         receipt=parent.mesh_receipt(mesh,self.np)
         self.checkpoint("unchanged_copy_read",reference_geometry=reference,owned_reference_geometry=receipt,
+            baseline_copy_bit_exact=parent.base_geometry(receipt)==parent.base_geometry(reference),
             unchanged_world_points=array_pair_stats(self.cap.points[TARGET],points,self.np))
+        diagnostics=dict(changed_raw_fields=[],changed_receipt_fields=[])
         if parent.base_geometry(receipt)!=parent.base_geometry(reference):
             if self.out is not None:
-                self.checkpoint("unchanged_copy_mismatch",baseline_diagnostics=mesh_pair_diagnostics(
-                    self.cap.clones[TARGET].data,mesh,self.np,self.out,"unchanged_copy",receipts=(reference,receipt)))
-            raise RuntimeError("Unchanged owned source evaluation differs from full native snapshot, including normals/UVs")
+                diagnostics=mesh_pair_diagnostics(self.cap.clones[TARGET].data,mesh,self.np,self.out,"unchanged_copy",receipts=(reference,receipt))
+                self.checkpoint("unchanged_copy_mismatch",baseline_diagnostics=diagnostics)
+        admission=self.admit_copy(reference,receipt,mesh,diagnostics)
+        self.checkpoint("copy_preconditions_recorded",copy_admission=admission,**{key:admission[key]
+            for key in ("baseline_copy_bit_exact","copy_identity_qualified")})
         if not self.np.array_equal(points,self.cap.points[TARGET]):
             raise RuntimeError("Unchanged owned head world points differ from original snapshot")
         self._remove_mesh("probe_mesh")
@@ -314,6 +416,31 @@ class HeadCopy:
         return dict(complete=True,source_unchanged=True,remaining_temporary_ids=0)
 
 
+class ExperimentalHeadCopy(HeadCopy):
+    """Deliberate LOD test, retaining the failed strict copy-identity verdict."""
+    def __init__(self,cap,bpy,np,*,out=None,materials=None):
+        materials=tuple(materials) if materials is not None else tuple(slot.material for slot in cap.sources[TARGET].material_slots)
+        if not materials or any(material is None for material in materials):raise RuntimeError("Actual effective head materials required")
+        records=[prove_head_uv_material(material) for material in materials]
+        self.shader_proof=dict(verified=True,generated_dependency=False,uv_map=HEAD_UV,materials=records)
+        super().__init__(cap,bpy,np,out=out)
+        self.checkpoint("experimental_shader_proven",shader_proof=self.shader_proof,effect_scope=EFFECT_SCOPE)
+
+    def admit_copy(self,reference,receipt,mesh,diagnostics):
+        bindings=dict(reference=uv_bindings(self.cap.clones[TARGET].data),copied=uv_bindings(mesh))
+        self.checkpoint("experimental_copy_preconditions",exact_uv_bindings=bindings)
+        return experimental_copy_preconditions(reference,receipt,diagnostics,
+            matrix_exact=self.proof.get("evaluation_matrix_equal") is True,
+            world_points_exact=self.proof["unchanged_world_points"].get("byte_changes")==0,
+            uv_binding_exact=bindings["reference"]==bindings["copied"],shader_proof=self.shader_proof)
+
+    def build(self):
+        mesh,proof=super().build()
+        if uv_bindings(mesh)!=uv_bindings(self.cap.clones[TARGET].data):raise RuntimeError("Derived LOD changed exact native UV bindings")
+        self.checkpoint("experimental_candidate_derived",candidate_uv_bindings=uv_bindings(mesh),effect_scope=EFFECT_SCOPE)
+        return mesh,proof
+
+
 def coordinate_attributes(cap,mesh,points,case):
     """Use the existing coordinate baker with candidate world points, no source mutation."""
     proxy=SimpleNamespace(material=cap.material,coordinate_by_copy=cap.coordinate_by_copy,
@@ -338,17 +465,18 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
                 or case["groups"][TARGET]==case["role"] or len(case["slots"][TARGET])!=1
                 or cap.s.frame_current_final!=96):
             raise RuntimeError("Exact phase96 horse_Bay camera-hidden one-slot head required")
-        self.head=HeadCopy(cap,bpy,np,out=self.out)
-        (self.out/"TARGET_PREFLIGHT.json").write_text(json.dumps(dict(target=TARGET,case=CASE,faces=FACES,
-            original_source=self.head.before,gpu_render_attempts=0),indent=2,allow_nan=False),encoding="utf-8")
-        self.original_mesh_ids={m.as_pointer() for m in bpy.data.meshes}
-        _,derivation=self.head.build()
-        self.mesh=self.head.take_candidate();self.mesh_owned=True
         self.entries=[CASE+"__face_"+str(face) for face in FACES]
         for entry in self.entries:
             for name in sorted(case["objects"]):
                 for material in case["slots"][name]:
                     if material:cap.tile_material(entry,material)
+        effective=tuple(cap.tile_material(self.entries[0],material)[0] for material in case["slots"][TARGET])
+        self.head=ExperimentalHeadCopy(cap,bpy,np,out=self.out,materials=effective)
+        (self.out/"TARGET_PREFLIGHT.json").write_text(json.dumps(dict(target=TARGET,case=CASE,faces=FACES,
+            original_source=self.head.before,gpu_render_attempts=0),indent=2,allow_nan=False),encoding="utf-8")
+        self.original_mesh_ids={m.as_pointer() for m in bpy.data.meshes}
+        _,derivation=self.head.build()
+        self.mesh=self.head.take_candidate();self.mesh_owned=True
         identity=lambda:(bpy.data.filepath,tuple((scene.name,scene.as_pointer()) for scene in bpy.data.scenes))
         self.images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:cap.s,
             materials_getter=lambda:bpy.data.materials,main_identity=identity)
@@ -378,6 +506,8 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
         self.non_targets=self.non_target_state()
         original_binding=self.binding_receipt();self.apply(True);candidate_binding=self.binding_receipt();self.restore()
         return dict(target=TARGET,case=CASE,faces=FACES,phase=96,original_pbr_scale=2,samples=64,
+            baseline_copy_bit_exact=derivation["baseline_copy_bit_exact"],copy_identity_qualified=derivation["copy_identity_qualified"],
+            effect_scope=EFFECT_SCOPE,
             derivation=derivation,image_bookend_before=before_images,
             plan=dict(width=self.plan.width,height=self.plan.height,placements=list(self.plan.placements)),boxes=self.boxes,
             reference_binding=original_binding,candidate_binding=candidate_binding,
@@ -451,7 +581,8 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
         result=super().compare(current,reference)
         result["final_diagnostics"]=dict(scope="Archived CLY half/mm component layers only; no whole-actor final compositor or runtime proof",
             all_component_packets_equal=all(row["packet_byte_equal"] for row in result["contexts"].values()),
-            quality_equivalence_verified=False)
+            quality_equivalence_verified=False,effect_scope=EFFECT_SCOPE,
+            baseline_copy_bit_exact=self.head.proof["baseline_copy_bit_exact"])
         return result
 
     def close(self):
@@ -497,9 +628,11 @@ def run_copy_fixture(target,bpy,np,out,stages,*,appended_ids):
             stages("before_one_head_staged_snapshot",appended_objects=len(objects))
             staged.StagedNativeCapture.snapshot(cap,96)
             stages("after_one_head_staged_snapshot",vertices=len(cap.clones[TARGET].data.vertices),triangles=len(cap.triangles[TARGET]))
-            head=HeadCopy(cap,bpy,np,out=out)
+            head=ExperimentalHeadCopy(cap,bpy,np,out=out)
             _,proof=head.build()
             result.update(complete=True,derivation=proof,baseline_method="StagedNativeCapture.snapshot",
+                baseline_copy_bit_exact=proof["baseline_copy_bit_exact"],copy_identity_qualified=proof["copy_identity_qualified"],
+                effect_scope=EFFECT_SCOPE,
                 candidate_vertices=proof["candidate_vertices"],candidate_triangles=proof["candidate_triangles"])
     except BaseException as error:
         result["errors"].append(repr(error))
@@ -575,6 +708,8 @@ def source_stack_probe(args,*,evaluate=False):
             if not result["eligible"]:raise RuntimeError("Saved head is ineligible; no alternative copy experiment")
             import numpy as np
             result["copy_probe"]=run_copy_fixture(target,bpy,np,out,stages,appended_ids=tuple(owned))
+            result.update(baseline_copy_bit_exact=result["copy_probe"].get("baseline_copy_bit_exact"),
+                copy_identity_qualified=result["copy_probe"].get("copy_identity_qualified",False),effect_scope=EFFECT_SCOPE)
             if result["copy_probe"]["complete"] is not True:raise RuntimeError("One-head unchanged-copy baseline remains unqualified")
     except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
     finally:

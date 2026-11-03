@@ -47,6 +47,81 @@ class Modifier:
         return self.pointer
 
 
+class Sockets(list):
+    def __getitem__(self,key):
+        return next(socket for socket in self if socket.name==key) if isinstance(key,str) else super().__getitem__(key)
+    def get(self,key,default=None):
+        return next((socket for socket in self if socket.name==key),default)
+
+
+def graph_node(kind,name,inputs=(),outputs=(),**fields):
+    def socket(label,value):return NS(name=label,identifier=label,default_value=value,links=[],is_linked=False)
+    node=NS(type=kind,name=name,bl_idname="ShaderNode"+kind,inputs=Sockets(socket(label,value) for label,value in inputs),
+        outputs=Sockets(socket(label,value) for label,value in outputs),**fields)
+    node.as_pointer=lambda:id(node)
+    return node
+
+
+def explicit_uv_material():
+    """Named leaf-node graph fake with the actual R91 multiply wiring."""
+    uv=graph_node("UVMAP","R91 Existing horse armor UV",outputs=[("UV",(0.,0.,0.))],
+        uv_map="Fitted_armor_lamellae",from_instancer=False)
+    multiply=graph_node("VECT_MATH","R91 Physical rider scale repeats",
+        inputs=[("Vector",(0.,0.,0.)),("Vector_001",(2.,3.,1.)),("Vector_002",(0.,0.,0.)),("Scale",1.)],
+        outputs=[("Vector",(0.,0.,0.)),("Value",0.)],operation="MULTIPLY")
+    images=[graph_node("TEX_IMAGE","Image"+str(i),inputs=[("Vector",(0.,0.,0.))],
+        outputs=[("Color",(0.,0.,0.,1.)),("Alpha",1.)],image=NS(name="Native map"+str(i),
+            packed_file=None,as_pointer=lambda i=i:500+i,source="FILE",filepath="owned-native-map",
+            colorspace_settings=NS(name="Non-Color"),alpha_mode="STRAIGHT",use_view_as_render=False,is_dirty=False),
+        projection="FLAT",extension="REPEAT",interpolation="Linear") for i in range(4)]
+    normal=graph_node("NORMAL_MAP","Native normal",inputs=[("Strength",1.),("Color",(.5,.5,1.,1.))],
+        outputs=[("Normal",(0.,0.,1.))],uv_map="Fitted_armor_lamellae",space="TANGENT")
+    bsdf=graph_node("BSDF_PRINCIPLED","Native PBR",inputs=[("Base Color",(.8,.8,.8,1.)),("Metallic",0.),
+        ("Roughness",.5),("Alpha",1.),("Normal",(0.,0.,0.)),("Emission Color",(0.,0.,0.,1.)),("Emission Strength",0.)],
+        outputs=[("BSDF",None)])
+    output=graph_node("OUTPUT_MATERIAL","Output",inputs=[("Surface",None),("Volume",None),("Displacement",0.)],
+        is_active_output=True)
+    nodes=[uv,multiply,*images,normal,bsdf,output];links=[]
+    def link(origin,source,dest,target):
+        before=origin.outputs[source] if isinstance(source,str) else origin.outputs[source]
+        after=dest.inputs[target] if isinstance(target,str) else dest.inputs[target]
+        item=NS(from_node=origin,from_socket=before,to_node=dest,to_socket=after,is_valid=True)
+        before.links.append(item);after.links.append(item);before.is_linked=after.is_linked=True;links.append(item)
+    link(uv,"UV",multiply,0)
+    for image in images:link(multiply,"Vector",image,"Vector")
+    for image,target in zip(images[:3],("Base Color","Metallic","Roughness")):link(image,"Color",bsdf,target)
+    link(images[3],"Color",normal,"Color");link(normal,"Normal",bsdf,"Normal");link(bsdf,"BSDF",output,"Surface")
+    material=NS(name="Native head material",use_nodes=True,node_tree=NS(nodes=nodes,links=links),cycles=NS())
+    return material,NS(uv=uv,multiply=multiply,images=images,normal=normal,bsdf=bsdf,output=output,link=link)
+
+
+def experimental_exception():
+    """Synthetic shape of the observed head exception; no native proof implied."""
+    def field(count,width=1,dtype="int32",sha="c"*64):return dict(count=count,width=width,dtype=dtype,sha256=sha)
+    reference=dict(vertices=field(36670,3,"float32"),edges=field(72728,2),loops=field(145456),
+        triangles=field(72728,3),triangle_loops=field(72728,3),corner_normals=field(145456,3,"float32"),
+        polygons={name:field(36364,dtype="bool" if name=="use_smooth" else "int32")
+            for name in ("loop_start","loop_total","material_index","use_smooth")},
+        attributes={"Fitted_armor_lamellae":dict(type="FLOAT2",domain="CORNER",count=145456,
+            fields=dict(vector=field(145456,2,"float32","a"*64)))},
+        uv_layers=[["Fitted_armor_lamellae",True]],settings=dict(has_custom_normals=False,normals_domain="POINT",
+            use_auto_texspace=True,texspace_location=[0.,1.,2.],texspace_size=[1.,2.,3.]))
+    copied=copy.deepcopy(reference)
+    copied["attributes"]["Fitted_armor_lamellae"]["fields"]["vector"]["sha256"]="b"*64
+    copied["settings"]["texspace_location"]=[.1,1.1,2.1]
+    copied["settings"]["texspace_size"]=[1.1,2.1,3.1]
+    def array(sha):return dict(shape=[145456,2],dtype="float32",bytes=1163648,sha256=sha)
+    raw=[dict(path=path,before=array("a"*64),after=array("b"*64),same_layout=True,
+        byte_changes=16,value_changes=16,finite_pairs=290912,nonfinite_pattern_changes=0,
+        maximum_absolute=7.450580596923828e-9,mean_absolute=4.0977783505246e-13,maximum_finite_ulp=1)
+        for path in ("attributes/Fitted_armor_lamellae/vector","uv/0/Fitted_armor_lamellae")]
+    diagnostics=dict(changed_receipt_fields=probe.receipt_differences(reference,copied),changed_raw_fields=raw,
+        initial_reference_receipt=reference,initial_copied_receipt=copied)
+    flags=dict(verified=True,generated_dependency=False,uv_map="Fitted_armor_lamellae")
+    shader=dict(flags,materials=[dict(flags)])
+    return reference,copied,diagnostics,shader
+
+
 def source_object():
     return NS(type="MESH", name=probe.TARGET, data=NS(shape_keys=None),
         modifiers=[Modifier("ARMATURE", object=NS(name="Native rig", as_pointer=lambda: 81)),
@@ -526,6 +601,7 @@ class DiagnosticTests(unittest.TestCase):
                 head=probe.HeadCopy(world.cap,world.bpy,np,out=Path(directory))
                 with self.assertRaisesRegex(RuntimeError,"Unchanged owned source evaluation"):head.build()
                 self.assertEqual(head.proof["stage"],"unchanged_copy_mismatch")
+                self.assertIs(head.proof["baseline_copy_bit_exact"],False)
                 self.assertTrue(head.proof["evaluation_matrix_equal"])
                 self.assertIn("owned_reference_geometry",head.proof)
                 saved=json.loads((Path(directory)/"DERIVATION_PROOF.json").read_text())
@@ -535,6 +611,89 @@ class DiagnosticTests(unittest.TestCase):
                 self.assertTrue(head.close()["complete"])
                 self.assertEqual(set(world.meshes),protected)
                 self.assertEqual({p.name:probe.file_sha(p) for p in Path(directory).iterdir()},before)
+
+
+class ExperimentalAdmissionTests(unittest.TestCase):
+    def admit(self,reference,copied,diagnostics,shader,**flags):
+        options=dict(matrix_exact=True,world_points_exact=True,uv_binding_exact=True,shader_proof=shader)
+        options.update(flags)
+        return probe.experimental_copy_preconditions(reference,copied,diagnostics,**options)
+
+    def test_exact_observed_exception_is_experimental_and_stays_explicitly_non_bit_exact(self):
+        inputs=experimental_exception();before=copy.deepcopy(inputs)
+        result=self.admit(*inputs)
+        self.assertTrue(result["experimental_admission"])
+        self.assertIs(result["baseline_copy_bit_exact"],False)
+        self.assertIs(result["copy_identity_qualified"],False)
+        self.assertIs(result["quality_equivalence_verified"],False)
+        self.assertIn("not an isolated LOD",result["effect_scope"])
+        self.assertEqual(inputs,before)
+        json.dumps(result,allow_nan=False)
+
+    def test_geometry_normals_uv_binding_auto_texspace_and_identity_flags_are_not_relaxed(self):
+        mutations=[lambda r,c,d,s:c["vertices"].update(sha256="d"*64),
+            lambda r,c,d,s:c["corner_normals"].update(sha256="d"*64),
+            lambda r,c,d,s:c["polygons"]["material_index"].update(sha256="d"*64),
+            lambda r,c,d,s:c["triangles"].update(count=72727),
+            lambda r,c,d,s:c["uv_layers"].__setitem__(0,["OtherUV",True]),
+            lambda r,c,d,s:c["settings"].update(use_auto_texspace=False),
+            lambda r,c,d,s:c["attributes"]["Fitted_armor_lamellae"].update(domain="POINT")]
+        for index,mutate in enumerate(mutations):
+            inputs=experimental_exception();mutate(*inputs)
+            with self.subTest(index=index),self.assertRaises((RuntimeError,ValueError)):self.admit(*inputs)
+        for key in ("matrix_exact","world_points_exact","uv_binding_exact"):
+            for value in (False,1,None):
+                with self.subTest(key=key,value=value),self.assertRaises((RuntimeError,ValueError)):
+                    self.admit(*experimental_exception(),**{key:value})
+
+    def test_roundoff_counts_layout_finiteness_hashes_and_maxima_are_strictly_bounded(self):
+        changes=[("value_changes",17),("byte_changes",17),("finite_pairs",290911),
+            ("nonfinite_pattern_changes",1),("maximum_finite_ulp",2),
+            ("maximum_absolute",7.45058059692383e-9),("same_layout",False)]
+        for key,value in changes:
+            inputs=experimental_exception();inputs[2]["changed_raw_fields"][0][key]=value
+            with self.subTest(key=key),self.assertRaises((RuntimeError,ValueError)):self.admit(*inputs)
+        for key,value in (("shape",[145455,2]),("dtype","float64"),("sha256","f"*64)):
+            inputs=experimental_exception();inputs[2]["changed_raw_fields"][0]["after"][key]=value
+            with self.subTest(key=key),self.assertRaises((RuntimeError,ValueError)):self.admit(*inputs)
+        for change in (lambda rows:rows.pop(),lambda rows:rows.append(copy.deepcopy(rows[0])),
+                lambda rows:rows[0].update(path="corner_normals")):
+            inputs=experimental_exception();change(inputs[2]["changed_raw_fields"])
+            with self.assertRaises((RuntimeError,ValueError)):self.admit(*inputs)
+
+    def test_missing_or_generated_shader_proof_is_not_admitted(self):
+        mutations=[lambda shader:shader.update(verified=False),lambda shader:shader.update(generated_dependency=True),
+            lambda shader:shader.update(uv_map="OtherUV"),lambda shader:shader.update(materials=[]),
+            lambda shader:shader["materials"][0].update(verified=False),
+            lambda shader:shader["materials"][0].update(generated_dependency=True)]
+        for index,mutate in enumerate(mutations):
+            inputs=experimental_exception();mutate(inputs[3])
+            with self.subTest(index=index),self.assertRaises((RuntimeError,ValueError)):self.admit(*inputs)
+
+    def test_actual_leaf_r91_multiply_uv_route_is_proven_without_source_writes(self):
+        material,nodes=explicit_uv_material()
+        links=list(material.node_tree.links)
+        result=probe.prove_head_uv_material(material)
+        self.assertIs(result["verified"],True)
+        self.assertIs(result["generated_dependency"],False)
+        self.assertEqual(result["uv_map"],"Fitted_armor_lamellae")
+        self.assertEqual(material.node_tree.links,links)
+        self.assertEqual(nodes.multiply.operation,"MULTIPLY")
+
+    def test_leaf_graph_refuses_generated_procedural_group_unbound_uv_dynamic_math_and_nonfinite_values(self):
+        mutations=[lambda m,n:m.node_tree.nodes.append(graph_node("TEX_COORD","Generated coordinates")),
+            lambda m,n:m.node_tree.nodes.append(graph_node("TEX_NOISE","Implicit Generated noise")),
+            lambda m,n:m.node_tree.nodes.append(graph_node("GROUP","Uninspected group")),
+            lambda m,n:setattr(n.uv,"uv_map","OtherUV"),
+            lambda m,n:setattr(n.uv,"from_instancer",True),
+            lambda m,n:setattr(n.multiply,"operation","SINE"),
+            lambda m,n:setattr(n.multiply.inputs[1],"default_value",(float("nan"),1.,1.)),
+            lambda m,n:n.link(n.uv,"UV",n.multiply,1),
+            lambda m,n:(n.images[0].inputs[0].links.clear(),setattr(n.images[0].inputs[0],"is_linked",False))]
+        for index,mutate in enumerate(mutations):
+            material,nodes=explicit_uv_material();mutate(material,nodes)
+            with self.subTest(index=index),self.assertRaises((RuntimeError,ValueError)):
+                probe.prove_head_uv_material(material)
 
 
 class EntryTests(unittest.TestCase):
@@ -645,7 +804,8 @@ class CopyFixtureTests(unittest.TestCase):
                         if context.scene is not owned_scene:raise AssertionError("HeadCopy must use owned override")
                         if actual_bpy is not bpy or numpy is not np:raise AssertionError("Actual helper arguments changed")
                         self.proof=dict(stage="baseline_mismatch" if failed else "candidate_qualified",
-                            candidate_vertices=100,candidate_triangles=200)
+                            candidate_vertices=100,candidate_triangles=200,
+                            baseline_copy_bit_exact=False,copy_identity_qualified=False)
                         events.append("HeadCopy")
                     def build(self):
                         events.append("head_build")
@@ -655,7 +815,7 @@ class CopyFixtureTests(unittest.TestCase):
                         if context.scene is not owned_scene:raise AssertionError("HeadCopy close must use owned override")
                         events.append("head_close");return dict(complete=True)
                 staged=NS(StagedNativeCapture=NS(snapshot=snapshot),_world_geometry=object())
-                with patch.dict(sys.modules,{"snapshot":staged}),patch.object(probe,"HeadCopy",Head):
+                with patch.dict(sys.modules,{"snapshot":staged}),patch.object(probe,"ExperimentalHeadCopy",Head):
                     result=probe.run_copy_fixture(world.source,bpy,np,Path(directory),lambda *args,**kwargs:None,
                         appended_ids=(world.source,world.material))
                 self.assertEqual(result["complete"],not failed)
@@ -668,6 +828,9 @@ class CopyFixtureTests(unittest.TestCase):
                 self.assertEqual(events[-1],"exit_override")
                 self.assertTrue(result["cleanup"]["complete"])
                 if failed:self.assertEqual(result["derivation"]["stage"],"baseline_mismatch")
+                else:
+                    self.assertIs(result["baseline_copy_bit_exact"],False)
+                    self.assertIs(result["copy_identity_qualified"],False)
 
     def test_linked_or_missing_target_closure_refuses_before_creating_scene(self):
         for linked in (False,True):
@@ -801,7 +964,8 @@ class StackFixtureTests(unittest.TestCase):
                     self.assertEqual({item.as_pointer() for item in appended_ids},{501,502,503,504})
                     events.append("copy_fixture")
                     if failed:raise RuntimeError("fake actual HeadCopy fixture gate failure")
-                    return dict(complete=True,source_unchanged=True,fixture_only=True)
+                    return dict(complete=True,source_unchanged=True,fixture_only=True,
+                        baseline_copy_bit_exact=False,copy_identity_qualified=False)
                 with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected), \
                         patch.object(probe,"run_copy_fixture",side_effect=copy_fixture) as run,patch.object(sys,"stdout",io.StringIO()):
                     if failed:
