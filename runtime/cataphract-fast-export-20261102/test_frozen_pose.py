@@ -9,6 +9,7 @@ import ast
 import hashlib
 import inspect
 from pathlib import Path
+import subprocess
 import tempfile
 import textwrap
 from types import SimpleNamespace as NS
@@ -46,6 +47,89 @@ class RNA:
 
     def items(self):
         return self.custom.items()
+
+
+class SchemaProperty:
+    """Only common schema fields actually read by the scalar receipt helper."""
+    __slots__ = ("identifier", "is_readonly", "type")
+
+    def __init__(self, kind):
+        self.identifier, self.is_readonly, self.type = "value", False, kind
+
+
+class StringProperty(SchemaProperty):
+    __slots__ = ()  # StringProperty exposes neither numeric array field.
+
+
+class EnumProperty(SchemaProperty):
+    __slots__ = ()  # EnumProperty exposes neither numeric array field.
+
+
+class NumericProperty(SchemaProperty):
+    __slots__ = ("is_array", "_array_length", "length_reads")
+
+    def __init__(self, kind, is_array, length):
+        super().__init__(kind)
+        self.is_array, self._array_length, self.length_reads = is_array, length, 0
+
+    @property
+    def array_length(self):
+        self.length_reads += 1
+        return self._array_length
+
+
+class ScalarSchemaTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Exact failed committed production function; no reimplementation or
+        # guard ablation. Other helper globals are unchanged receipt primitives.
+        reference = "f8c0687e109fe73724e2a8be2bb051ce61a64f5f"
+        root = Path(__file__).resolve().parents[2]
+        relative = "runtime/cataphract-fast-export-20261102/frozen_pose.py"
+        source = subprocess.check_output(["git", "-C", str(root), "show", reference + ":" + relative],
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)
+        parsed = ast.parse(source)
+        functions = [value for value in parsed.body
+                     if isinstance(value, ast.FunctionDef) and value.name == "scalars"]
+        if len(functions) != 1:
+            raise AssertionError("Failed production scalar function must be uniquely present")
+        namespace = {}
+        exec(compile(ast.Module(body=functions, type_ignores=[]), reference + ":" + relative, "exec"),
+             vars(frozen), namespace)
+        cls.failed_scalars = staticmethod(namespace["scalars"])
+
+    def test_failed_production_string_and_enum_schema_red_current_green(self):
+        for prop, value, expected in ((StringProperty("STRING"), "literal", "literal"),
+                                      (EnumProperty("ENUM"), {"Z", "A"}, ["A", "Z"])):
+            with self.subTest(kind=prop.type):
+                self.assertFalse(hasattr(prop, "is_array"))
+                self.assertFalse(hasattr(prop, "array_length"))
+                owner = NS(bl_rna=NS(properties=[prop]), value=value)
+                with self.assertRaisesRegex(AttributeError, "is_array"):
+                    self.failed_scalars(owner)
+                self.assertEqual(frozen.scalars(owner), {"value": expected})
+
+    def test_numeric_scalar_metadata_never_reads_array_length(self):
+        for kind, value in (("BOOLEAN", True), ("INT", 7), ("FLOAT", 1.25)):
+            with self.subTest(kind=kind):
+                prop = NumericProperty(kind, False, 0)
+                owner = NS(bl_rna=NS(properties=[prop]), value=value)
+                self.assertEqual(frozen.scalars(owner), {"value": value})
+                self.assertEqual(prop.length_reads, 0)
+
+    def test_all_numeric_array_schemas_retain_exact64_limit_and65_refusal(self):
+        for kind, item in (("BOOLEAN", True), ("INT", 7), ("FLOAT", 1.25)):
+            for reader in (self.failed_scalars, frozen.scalars):
+                with self.subTest(kind=kind, reader=reader.__name__):
+                    prop = NumericProperty(kind, True, 64)
+                    owner = NS(bl_rna=NS(properties=[prop]), value=(item,) * 64)
+                    self.assertEqual(reader(owner), {"value": [item] * 64})
+                    self.assertEqual(prop.length_reads, 1)
+                    prop = NumericProperty(kind, True, 65)
+                    owner = NS(bl_rna=NS(properties=[prop]), value=(item,) * 65)
+                    with self.assertRaisesRegex(RuntimeError, "exceeds64"):
+                        reader(owner)
+                    self.assertEqual(prop.length_reads, 1)
 
 
 def node(kind="RGB", **values):

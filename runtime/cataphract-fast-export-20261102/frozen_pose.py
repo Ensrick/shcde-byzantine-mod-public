@@ -75,7 +75,8 @@ def scalars(owner):
                     ("name", "use_fake_user", "use_extra_user", "tag"))
                 or prop.type not in ("BOOLEAN", "INT", "FLOAT", "STRING", "ENUM")):
             continue
-        require(not prop.is_array or prop.array_length <= 64, "Frozen RNA array exceeds64 values")
+        is_array = prop.type in ("BOOLEAN", "INT", "FLOAT") and prop.is_array
+        require(not is_array or prop.array_length <= 64, "Frozen RNA array exceeds64 values")
         value = getattr(owner, prop.identifier)
         result[prop.identifier] = sorted(value) if prop.type == "ENUM" and isinstance(value, set) else primitive(value)
     return result
