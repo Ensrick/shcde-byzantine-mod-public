@@ -7,6 +7,7 @@ qualify that builder, a fresh GPU renderer, response reuse, or final pixels.
 """
 import argparse
 from collections import Counter
+from itertools import islice
 import json
 from pathlib import Path
 import sys
@@ -87,6 +88,62 @@ def fixed_crop(cap, boxes):
             border_max_y=(cap.cam.H - top + .001) / cap.cam.H))
 
 
+def _id_ref(value):
+    return None if value is None else dict(pointer=int(value.as_pointer()), name=str(value.name)[:96])
+
+
+def _animation_contract(animation):
+    if animation is None:
+        return dict(present=False)
+    drivers, tracks = animation.drivers, animation.nla_tracks
+    return dict(present=True, pointer=int(animation.as_pointer()), action=_id_ref(animation.action),
+        driver_count=len(drivers), drivers_truncated=len(drivers) > 8,
+        drivers=[dict(data_path=str(curve.data_path)[:192], array_index=int(curve.array_index))
+                 for curve in islice(drivers, 8)],
+        nla_track_count=len(tracks), nla_tracks_truncated=len(tracks) > 8,
+        nla_tracks=[dict(name=str(track.name)[:96], strip_count=len(track.strips),
+            strips_truncated=len(track.strips) > 8,
+            strips=[dict(name=str(strip.name)[:96], action=_id_ref(getattr(strip, "action", None)))
+                    for strip in islice(track.strips, 8)]) for track in islice(tracks, 8)])
+
+
+def scene_contract(scene):
+    """Public first-guard values only; never prime lazy Cycles/property groups."""
+    library, animation, editor, layers = scene.library, scene.animation_data, scene.sequence_editor, scene.view_layers
+    sequencer = dict(present=editor is not None)
+    if editor is not None:
+        sequencer["pointer"] = int(editor.as_pointer())
+        strips = getattr(editor, "strips", None)
+        if strips is None: strips = getattr(editor, "sequences", None)
+        if strips is not None:
+            sequencer.update(strip_count=len(strips), strips_truncated=len(strips) > 8,
+                strip_names=[str(strip.name)[:96] for strip in islice(strips, 8)])
+    return dict(scene=_id_ref(scene), library=_id_ref(library), animation_data=_animation_contract(animation),
+        sequencer=sequencer, view_layer_count=len(layers),
+        view_layer_names=[str(layer.name)[:96] for layer in islice(layers, 8)], view_layers_truncated=len(layers) > 8,
+        original_guard_predicates=dict(library_is_none=library is None, animation_data_is_none=animation is None,
+            sequence_editor_is_none=editor is None, exactly_one_view_layer=len(layers) == 1),
+        scope="Read-only diagnosis; the original builder guard remains authoritative")
+
+
+def static_contract(spec):
+    """Targeted existing ID/collection fields; no broad RNA/scalars sweep."""
+    def row(ob):
+        data = getattr(ob, "data", None)
+        return dict(object=_id_ref(ob), type=ob.type, library=_id_ref(ob.library), parent=_id_ref(ob.parent),
+            animation_data=_animation_contract(ob.animation_data), modifier_count=len(ob.modifiers),
+            constraint_count=len(ob.constraints), particle_system_count=len(ob.particle_systems),
+            instance_type=ob.instance_type, instance_collection=_id_ref(ob.instance_collection),
+            data=None if data is None else dict(id=_id_ref(data), library=_id_ref(data.library),
+                animation_data=_animation_contract(data.animation_data)))
+    return dict(mesh_objects=[row(ob) for ob in spec.objects], coordinates=[row(ob) for ob in spec.coordinates],
+        camera=row(spec.scene.camera), lights=[row(ob) for ob in spec.lights],
+        world=dict(id=_id_ref(spec.scene.world), library=_id_ref(spec.scene.world.library),
+            animation_data=_animation_contract(spec.scene.world.animation_data)),
+        unobserved_lazy_getters=["cycles", "cycles_visibility", "field", "light_linking"],
+        scope="Primitive source conditions only; no static-object admission or source mutation")
+
+
 def dependencies(spec):
     """Bounded primitive evidence BEFORE the builder's unchanged graph gate."""
     mats = {m.as_pointer(): m for case in spec.cases for binding in case.bindings
@@ -106,7 +163,8 @@ def dependencies(spec):
         coordinate_objects=[dict(name=ob.name, pointer=ob.as_pointer()) for ob in spec.coordinates],
         lights=[dict(name=ob.name, pointer=ob.as_pointer()) for ob in spec.lights],
         camera=spec.scene.camera.name, world=spec.scene.world.name, materials=material_rows,
-        shader_graphs_qualified=False, secondary_objects_per_case=34)
+        shader_graphs_qualified=False, secondary_objects_per_case=34,
+        scene_contract=scene_contract(spec.scene), static_source_contract=static_contract(spec))
 
 
 def freeze_evaluated(cap, bpy, np, out, result, stage, *, api, observations_type, boxes):

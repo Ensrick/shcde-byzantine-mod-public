@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
@@ -21,6 +22,10 @@ subject = importlib.util.module_from_spec(spec); spec.loader.exec_module(subject
 
 
 class Native(NS):
+    def __init__(self, **fields):
+        super().__init__(name="fixture", library=None, animation_data=None, parent=None, data=None,
+            type="MESH", modifiers=(), constraints=(), particle_systems=(), instance_type="NONE", instance_collection=None)
+        self.__dict__.update(fields)
     def as_pointer(self): return id(self)
 
 
@@ -62,7 +67,8 @@ def fixture():
             groups={n: "shield" if n in parts else "horse" if n in ("actor_0", "actor_1", "actor_2") else "core" for n in members},
             slots={n: (mat if n in parts else material,) for n in members})
     render = NS(use_border=False, use_crop_to_border=False, border_min_x=0., border_max_x=1., border_min_y=0., border_max_y=1.)
-    scene = NS(render=render, view_layers=[Native()], camera=NS(name="original_camera"), world=NS(name="original_world"))
+    scene = Native(render=render, sequence_editor=None, view_layers=[Native(name="ViewLayer")],
+        camera=Native(name="original_camera", type="CAMERA", data=Native()), world=Native(name="original_world"))
     events = []
     cap = NS(cases=cases, clones=clones, sources=dict(clones), coordinates={}, source_lights=(Native(name="key"), Native(name="fill")),
         material=lambda m: render_materials[id(m)], s=scene, cam=NS(W=768, H=768), points={}, phase=96,
@@ -157,6 +163,7 @@ class LifecycleTests(unittest.TestCase):
                 saved = json.loads((out / "SHIELD_FROZEN_EXTRACT.json").read_text())
                 test.assertEqual(saved["stage"], "before_frozen_builder")
                 test.assertEqual(len(saved["dependencies"]["mesh_objects"]), 38)
+                test.assertTrue(all(saved["dependencies"]["scene_contract"]["original_guard_predicates"].values()))
                 if build_fails: raise RuntimeError("Unsupported frozen node: GROUP")
                 return {"complete": True}
             def write(self, path):
@@ -197,6 +204,71 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn("Unsupported frozen node", failure)  # Primary failure survives later cleanup failure.
         self.assertNotIn("observations_close", events); self.assertNotEqual(crop, original)
         self.assertIn("builder_cleanup", result["cleanup_errors"][0])
+
+
+class SceneDiagnosticTests(unittest.TestCase):
+    def animation(self, *, drivers=(), tracks=(), action=None):
+        return Native(action=action, drivers=drivers, nla_tracks=tracks)
+
+    def test_each_failed_scene_predicate_is_reported_without_mutation(self):
+        for field, predicate in (("library", "library_is_none"), ("animation_data", "animation_data_is_none"),
+                                 ("sequence_editor", "sequence_editor_is_none"), ("view_layers", "exactly_one_view_layer")):
+            cap, _ = fixture(); scene = cap.s
+            value = self.animation() if field == "animation_data" else Native(strips=())
+            if field == "view_layers": value = [Native(name="one"), Native(name="two")]
+            setattr(scene, field, value)
+            before = vars(scene).copy()
+            report = subject.scene_contract(scene)
+            self.assertFalse(report["original_guard_predicates"][predicate])
+            self.assertEqual(sum(not v for v in report["original_guard_predicates"].values()), 1)
+            self.assertEqual(vars(scene), before)
+            self.assertIs(getattr(scene, field), value)
+
+    def test_empty_animation_container_is_observed_and_failed_original_guard_still_rejects(self):
+        cap, _ = fixture(); animation = cap.s.animation_data = self.animation()
+        report = subject.scene_contract(cap.s)
+        self.assertTrue(report["animation_data"]["present"])
+        self.assertIsNone(report["animation_data"]["action"])
+        self.assertEqual((report["animation_data"]["driver_count"], report["animation_data"]["nla_track_count"]), (0, 0))
+        old = subprocess.check_output(["git", "show", "400321a3f316d42605ea429bd75d5d6ddadad745:runtime/cataphract-fast-export-20261102/frozen_pose.py"], cwd=HERE.parents[1])
+        guard = next(node for node in ast.walk(ast.parse(old)) if isinstance(node, ast.Call)
+            and any(isinstance(arg, ast.Constant) and arg.value == "Frozen Scene has unsupported library/animation/sequencer/layers" for arg in node.args))
+        self.assertFalse(eval(compile(ast.Expression(guard.args[0]), "actual_failed_scene_guard", "eval"), dict(s=cap.s)))
+        self.assertIs(cap.s.animation_data, animation)
+
+    def test_driver_nla_and_sequencer_records_have_finite_row_and_string_bounds(self):
+        cap, _ = fixture(); action = Native(name="action" * 100)
+        curve = NS(data_path="x" * 1000, array_index=2)
+        strip = Native(name="strip" * 100, action=action)
+        track = Native(name="track" * 100, strips=[strip] * 1000)
+        cap.s.animation_data = self.animation(drivers=[curve] * 1000, tracks=[track] * 1000, action=action)
+        cap.s.sequence_editor = Native(strips=[strip] * 1000)
+        report = subject.scene_contract(cap.s); animation = report["animation_data"]
+        self.assertEqual((animation["driver_count"], animation["nla_track_count"]), (1000, 1000))
+        self.assertEqual(len(animation["drivers"]), 8); self.assertEqual(len(animation["nla_tracks"]), 8)
+        self.assertEqual(len(animation["nla_tracks"][0]["strips"]), 8)
+        self.assertEqual(len(animation["drivers"][0]["data_path"]), 192)
+        self.assertEqual(len(report["sequencer"]["strip_names"]), 8)
+        self.assertLess(len(json.dumps(report)), 32 * 1024)
+
+    def test_targeted_static_diagnostics_never_read_lazy_property_groups(self):
+        class Trap(Native):
+            def forbidden(self): raise AssertionError("Lazy property getter must not run")
+            cycles = cycles_visibility = field = light_linking = property(forbidden)
+        cap, _ = fixture(); pose = subject.fixed_spec(cap, MappingTests.api)
+        for ob in (*pose.objects, *pose.lights, pose.scene.camera): ob.__class__ = Trap
+        pose.scene.world.__class__ = Trap
+        report = subject.static_contract(pose)
+        self.assertEqual(len(report["mesh_objects"]), 38)
+        self.assertEqual(len(report["lights"]), 2)
+        self.assertEqual(report["unobserved_lazy_getters"], ["cycles", "cycles_visibility", "field", "light_linking"])
+
+    def test_diagnostic_change_leaves_actual_extraction_and_cleanup_code_identical(self):
+        old = subprocess.check_output(["git", "show", "400321a3f316d42605ea429bd75d5d6ddadad745:runtime/cataphract-fast-export-20261102/shield_frozen_extract.py"], cwd=HERE.parents[1])
+        def contracts(source):
+            return {n.name: ast.dump(n, include_attributes=False) for n in ast.parse(source).body
+                    if isinstance(n, ast.FunctionDef) and n.name in ("main", "freeze_evaluated", "fixed_spec", "fixed_crop")}
+        self.assertEqual(contracts(old), contracts((HERE / "shield_frozen_extract.py").read_bytes()))
 
 
 if __name__ == "__main__": unittest.main()
