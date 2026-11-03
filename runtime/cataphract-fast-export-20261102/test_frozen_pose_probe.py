@@ -13,6 +13,20 @@ from unittest.mock import patch
 import numpy as np
 
 import frozen_pose_probe as probe
+from frozen_pose import sequencer_contract
+
+
+class Editor:
+    """Named non-ID SequenceEditor boundary with independent RNA identities."""
+    serial = 8000
+    def __init__(self):
+        Editor.serial += 1; self.pointer = Editor.serial; self.strips = []
+    def as_pointer(self): return self.pointer
+
+
+def fixture_scene(name, **fields):
+    return NS(name=name, collection=object(), node_tree=object(), sequence_editor=None,
+        render=NS(use_sequencer=False), **fields)
 
 
 class Harness:
@@ -26,7 +40,7 @@ class Harness:
         if self.fault == "factory_change": result["factory_marker"] = self.factory_marker
         return result
     def inputs(self, source):
-        result = dict(marker=source.marker)
+        result = dict(marker=source.marker, sequencer=sequencer_contract(source.scene))
         if self.fault == "first_read_materialization" and source.marker == "untouched":
             source.marker = "materialized"
         return result
@@ -37,12 +51,14 @@ class Harness:
         harness = self
         class Source:
             marker = "untouched"
-            scene = NS(name="source", collection=object(), node_tree=object())
+            scene = fixture_scene("source")
             mesh_objects = (object(), object()); material_pair = (NS(name="material_A"), NS(name="material_B")); coordinates = (object(),); lights = (object(),)
             hidden_material = NS(name="material_dormant")
             hidden_construction = dict(object="source_DATA", link="DATA", slot=0, hidden_material="material_dormant")
             result = {}
-            def build(self): harness.events.append("source.build"); harness.live.add("source")
+            def build(self):
+                harness.events.append("source.build"); harness.live.add("source")
+                self.scene.sequence_editor = Editor()
             def close(self):
                 harness.events.append("source.close")
                 if "builder" in harness.live: raise RuntimeError("foreign builder owner")
@@ -53,18 +69,27 @@ class Harness:
         harness = self
         class Builder:
             def __init__(self, bpy, np, spec):
-                self.spec = spec; self.scene = NS(name="builder", collection=object(), node_tree=object(), case="A")
+                self.spec = spec; self.scene = fixture_scene("builder", case="A")
                 harness.live.add("builder")
             def build(self):
                 harness.events.append("builder.build")
+                source_before = sequencer_contract(self.spec.scene)
+                copied_before = sequencer_contract(fixture_scene("independent copied editor"))
+                copied_before.update(present=True, pointer=Editor().as_pointer(), collection="strips", strip_count=0)
                 if harness.fault == "alias": self.scene.collection = self.spec.scene.collection
                 if harness.fault == "source": harness.source.marker = "changed"
+                if harness.fault == "sequencer_source": self.spec.scene.sequence_editor = None
+                if harness.fault == "sequencer_copy": self.scene.sequence_editor = Editor()
+                if harness.fault == "sequencer_alias": copied_before["pointer"] = source_before["pointer"]
                 original = harness.source.material_pair[0].name
                 hidden = harness.source.hidden_material.name
                 if harness.fault == "dormant": hidden = "unknown dormant material"
                 return dict(complete=True, canonicalization=[dict(object="frozen_DATA", slot=0, original_link="DATA",
                     original_hidden_object_material=hidden, original_data_material=original,
-                    original_effective_material=original, canonical_effective_material=original)])
+                    original_effective_material=original, canonical_effective_material=original)],
+                    sequencer_canonicalization=dict(source_before=source_before, copied_before=copied_before,
+                        copied_after=sequencer_contract(self.scene), source_after=sequencer_contract(self.spec.scene),
+                        source_unchanged=sequencer_contract(self.spec.scene) == source_before))
             def activate(self, key): self.scene.case = key
             def write(self, path):
                 harness.events.append("builder.write")
@@ -84,7 +109,7 @@ class Harness:
             def __init__(self, bpy, np, path, expected):
                 harness.events.append("loader.construct")
                 if harness.live: raise AssertionError("Load did not start in clean factory")
-                self.scene = NS(name="loader", collection=object(), node_tree=object(), case="A")
+                self.scene = fixture_scene("loader", case="A")
                 self.expected = expected
             def load(self):
                 harness.events.append("loader.load"); harness.live.add("loader")
@@ -92,6 +117,7 @@ class Harness:
                     class FakeMaterial: pass
                     self.expected["material_names"][0] = FakeMaterial()
                 if harness.fault == "load_witness": self.fail_with_witness()
+                if harness.fault == "sequencer_loaded": self.scene.sequence_editor = Editor()
                 return self.scene
             def activate(self, key): self.scene.case = key
             def fail_with_witness(self):
@@ -117,7 +143,7 @@ class Harness:
                 return dict(complete=True, remaining_owned_ids=0)
         return NS(FrozenBinding=lambda *args: args, FrozenCase=lambda *args: args,
             FrozenPoseSpec=lambda scene, objects, cases, **kw: NS(scene=scene, objects=objects, cases=cases, **kw),
-            FrozenPoseBuilder=Builder, FrozenPoseLoader=Loader)
+            FrozenPoseBuilder=Builder, FrozenPoseLoader=Loader, sequencer_contract=sequencer_contract)
 
     def run(self, out):
         def groups(source):
@@ -130,6 +156,79 @@ class Harness:
 
 
 class Tests(unittest.TestCase):
+    def test_source_constructs_only_an_empty_disabled_editor_after_existing_native_fixture_build(self):
+        scene = fixture_scene("owned source")
+        scene.render.use_sequencer = True
+        events = []
+        def create():
+            events.append("create owned editor")
+            scene.sequence_editor = Editor()
+            return scene.sequence_editor
+        scene.sequence_editor_create = create
+        receipt = probe.create_source_sequencer(scene)
+        self.assertEqual(events, ["create owned editor"])
+        self.assertEqual(receipt, sequencer_contract(scene))
+        self.assertEqual(receipt["pointer"], scene.sequence_editor.as_pointer())
+        self.assertTrue(receipt["present"] and receipt["admissible"])
+        self.assertEqual(receipt["strip_count"], 0)
+        self.assertFalse(receipt["use_sequencer"])
+        with self.assertRaisesRegex(RuntimeError, "begin absent"):
+            probe.create_source_sequencer(scene)
+        self.assertEqual(events, ["create owned editor"])
+        scene.sequence_editor = None
+        def create_nonempty():
+            value = create(); value.strips.append("controlled nonempty strip"); return value
+        scene.sequence_editor_create = create_nonempty
+        with self.assertRaisesRegex(RuntimeError, "empty and disabled"):
+            probe.create_source_sequencer(scene)
+        self.assertEqual(scene.sequence_editor.strips, ["controlled nonempty strip"])
+        tree = ast.parse(Path(probe.__file__).read_text())
+        factory = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "source_owner")
+        source = next(node for node in factory.body if isinstance(node, ast.ClassDef))
+        build = next(node for node in source.body if isinstance(node, ast.FunctionDef) and node.name == "build")
+        self.assertEqual(ast.unparse(build.body[0]), "Fixture.build(self)")
+        self.assertEqual(ast.unparse(build.body[1]), "self.sequencer_construction = create_source_sequencer(self.scene)")
+
+    def test_empty_source_editor_identity_survives_build_write_cleanup_and_loaded_scene_has_none(self):
+        harness = Harness()
+        with tempfile.TemporaryDirectory() as folder: result = harness.run(folder)
+        self.assertTrue(result["complete"], result)
+        before = result["source_sequencer_before"]
+        self.assertTrue(before["present"] and before["admissible"])
+        self.assertEqual(before["strip_count"], 0); self.assertFalse(before["use_sequencer"])
+        witness = result["sequencer_canonicalization"]
+        self.assertEqual(witness["source_before"], before)
+        self.assertEqual(witness["source_after"], before)
+        self.assertTrue(witness["source_unchanged"])
+        self.assertNotEqual(witness["copied_before"]["pointer"], before["pointer"])
+        self.assertTrue(witness["copied_before"]["present"])
+        self.assertFalse(witness["copied_after"]["present"])
+        self.assertEqual(result["source_sequencer_after_build"], before)
+        for label in ("source_inputs_before", "source_inputs_after_build", "source_inputs_after_write",
+                      "source_inputs_after_builder_cleanup"):
+            self.assertEqual(result[label]["sequencer"], before)
+        self.assertFalse(result["loaded_sequencer"]["present"])
+        self.assertFalse(result["loaded_sequencer"]["use_sequencer"])
+        self.assertEqual(result["phase_order"], ["source_built", "source_closed_before_load",
+            "loaded_in_clean_factory", "loader_closed"])
+
+    def test_changed_source_aliased_or_uncleared_copied_or_loaded_editor_is_not_accepted(self):
+        for fault in ("sequencer_source", "sequencer_alias", "sequencer_copy", "sequencer_loaded"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                harness = Harness(fault); result = harness.run(folder)
+            self.assertFalse(result["complete"])
+            self.assertTrue(result["errors"])
+            self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
+            self.assertEqual(harness.live, set())
+            if fault == "sequencer_loaded":
+                self.assertTrue(result["loaded_sequencer"]["present"])
+                self.assertIn("unexpectedly retains", result["errors"][0])
+                self.assertIn("builder.write", harness.events)
+            else:
+                self.assertIn("editor copy/clear", result["errors"][0])
+                self.assertNotIn("builder.write", harness.events)
+                self.assertNotIn("loader.construct", harness.events)
+
     def test_source_difference_preserves_missing_null_paths_detachment_and_bounds(self):
         before = dict(light=dict(custom={}), world=dict(custom=dict(cycles=None)), rows=[1])
         after = dict(light=dict(custom=dict(cycles={})), world=dict(custom={}), rows=[1, None])
@@ -201,8 +300,8 @@ class Tests(unittest.TestCase):
             result = harness.run(out)
         self.assertFalse(result["complete"])
         self.assertTrue(any("Frozen build changed source" in error for error in result["errors"]))
-        self.assertEqual(result["source_inputs_before"], dict(marker="untouched"))
-        self.assertEqual(result["source_inputs_after_build"], dict(marker="materialized"))
+        self.assertEqual(result["source_inputs_before"], dict(marker="untouched", sequencer=result["source_sequencer_before"]))
+        self.assertEqual(result["source_inputs_after_build"], dict(marker="materialized", sequencer=result["source_sequencer_before"]))
         observed = result["source_observation"]
         self.assertEqual(observed["groups"], dict(before_first=dict(marker="untouched"),
             after_first=dict(marker="materialized"), after_repeat=dict(marker="materialized"),
@@ -210,7 +309,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(observed["repeat_difference"]["difference_count"], 1)
         self.assertEqual(observed["build_difference"]["difference_count"], 1)
         self.assertEqual(observed["repeat_witness_sha256"], hashlib.sha256(
-            json.dumps(dict(marker="materialized"), sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest())
+            json.dumps(dict(marker="materialized", sequencer=result["source_sequencer_before"]),
+                sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest())
         self.assertNotIn("source_inputs_repeat", result)
         self.assertNotIn("builder.write", harness.events)
         self.assertNotIn("loader.construct", harness.events)
@@ -509,7 +609,8 @@ class Tests(unittest.TestCase):
         second = ID(7, "second", data=mesh, material_slots=[slot])
         camera = ID(8, "camera", data=ID(9, "camera_data", marker="original_camera"))
         light = ID(10, "light", data=ID(11, "light_data", marker="original_light"))
-        scene = NS(world=ID(12, "world", marker="original_world"), marker="original_policy")
+        scene = NS(world=ID(12, "world", marker="original_world"), marker="original_policy",
+            sequence_editor=Editor(), render=NS(use_sequencer=False))
         node = ID(13, "node", object=coord)
         owner = NS(owned=dict(objects=[first, second]), hidden_material=hidden, hidden_construction=dict(link="DATA"),
             bpy=NS(data=NS(user_map=lambda **kw:{hidden:{first}})), np=np, mesh_objects=(first, second),
@@ -519,7 +620,8 @@ class Tests(unittest.TestCase):
             self.assertIs(received,np); calls.append("mesh")
             return dict(uv=data.uv, decoded_normals=data.normals, raw_custom_fields="known")
         helpers=NS(_mesh=read_mesh, _policy=lambda s:dict(marker=s.marker),
-            _data_state=lambda data:dict(marker=data.marker), _object_state=lambda ob,np:dict(name=ob.name))
+            _data_state=lambda data:dict(marker=data.marker), _object_state=lambda ob,np:dict(name=ob.name),
+            sequencer_contract=sequencer_contract)
         with patch.dict(sys.modules,{"frozen_pose":helpers,"cycles_callback_probe":NS(source_state=lambda rows:dict(original="unchanged"))}):
             first_receipt=probe.source_state(owner)
             mesh.uv="changed_uv"; mesh.normals="changed_normals"; hidden.users=2; scene.marker="changed_policy"
@@ -532,6 +634,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(first_receipt["dormant_object_material"]["users"],1)
         self.assertEqual(changed["dormant_object_material"]["users"],2)
         self.assertEqual(first_receipt["dormant_object_material"]["incoming"],[["ID","first",6]])
+        self.assertEqual(first_receipt["sequencer"], sequencer_contract(scene))
+        self.assertTrue(first_receipt["sequencer"]["present"])
 
     def test_source_native_matrix_update_runs_inside_its_owned_scene_layer_override(self):
         tree=ast.parse(Path(probe.__file__).read_text())

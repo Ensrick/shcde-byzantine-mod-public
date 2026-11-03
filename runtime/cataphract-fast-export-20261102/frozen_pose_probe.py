@@ -95,13 +95,13 @@ def native_state(bpy):
 
 def source_state(owner):
     from cycles_callback_probe import source_state as original
-    from frozen_pose import _mesh, _policy, _data_state, _object_state
+    from frozen_pose import _mesh, _policy, _data_state, _object_state, sequencer_contract
     ids = {kind: {item.as_pointer(): item for item in values} for kind, values in owner.owned.items()}
     hidden = owner.hidden_material
     incoming = owner.bpy.data.user_map(subset={hidden}).get(hidden, set())
     return primitive(dict(fields=original(ids),
         raw_meshes={obj.name: _mesh(obj.data, owner.np) for obj in owner.mesh_objects},
-        policy=_policy(owner.scene),
+        policy=_policy(owner.scene), sequencer=sequencer_contract(owner.scene),
         object_states={obj.name: _object_state(obj, owner.np)
             for obj in (*owner.mesh_objects, *owner.coordinates, owner.camera, *owner.lights)},
         camera=_data_state(owner.camera.data), world=_data_state(owner.scene.world),
@@ -137,6 +137,18 @@ def self_layer(scene):
         tree=scene.node_tree.as_pointer(), render_layer=nodes[0].as_pointer(), source_scene=nodes[0].scene.as_pointer())
 
 
+def create_source_sequencer(scene):
+    """Construct the observed saved-source condition on the sole fixture Scene."""
+    from frozen_pose import sequencer_contract
+    need(scene.sequence_editor is None, "Tiny source editor must begin absent")
+    scene.render.use_sequencer = False
+    editor = scene.sequence_editor_create()
+    state = sequencer_contract(scene)
+    need(editor is not None and int(editor.as_pointer()) == state["pointer"] and state["present"] and state["strip_count"] == 0
+         and not state["use_sequencer"] and state["admissible"], "Tiny source editor must be empty and disabled")
+    return state
+
+
 def source_owner(bpy, np, cycles, out):
     from eevee_api_probe import EeveeAPIFixture
     from cycles_callback_probe import Fixture
@@ -149,6 +161,7 @@ def source_owner(bpy, np, cycles, out):
 
         def build(self):
             Fixture.build(self)  # Actual existing tiny source builder, no render/run.
+            self.sequencer_construction = create_source_sequencer(self.scene)
             self.camera.location = (1.25, 0., 3.)
             self.camera.data.ortho_scale = 6.
             self.mesh_objects = [obj for obj in self.owned["objects"] if obj.type == "MESH"]
@@ -277,6 +290,11 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         stage("frozen_api.before_source")
         source = make_source(bpy, np, cycles, out)
         source.build(); result["phase_order"].append("source_built")
+        result["source_sequencer_before"] = primitive(api.sequencer_contract(source.scene))
+        source_sequencer = result["source_sequencer_before"]
+        need(source_sequencer["present"] and source_sequencer["strip_count"] == 0
+             and not source_sequencer["use_sequencer"] and source_sequencer["admissible"],
+             "Tiny frozen source must exercise an empty disabled editor")
         source_main = factory_snapshot(bpy)
         observation = dict(groups=dict(before_first=custom_group_state(source)))
         result["source_observation"] = observation
@@ -309,6 +327,18 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         result["scene_copy_identity"] = dict(source=check_layer(source.scene), frozen=check_layer(builder.scene))
         need(builder.scene is not source.scene and builder.scene.collection is not source.scene.collection
              and builder.scene.node_tree is not source.scene.node_tree, "Scene.copy embedded IDs alias source")
+        result["sequencer_canonicalization"] = primitive(result["build"]["sequencer_canonicalization"])
+        sequencer = result["sequencer_canonicalization"]
+        result["source_sequencer_after_build"] = primitive(api.sequencer_contract(source.scene))
+        result["copied_sequencer_after_build"] = primitive(api.sequencer_contract(builder.scene))
+        need(sequencer["source_before"] == source_sequencer == sequencer["source_after"]
+             == result["source_sequencer_after_build"] and sequencer["source_unchanged"] is True
+             and sequencer["copied_before"]["present"] and sequencer["copied_before"]["strip_count"] == 0
+             and not sequencer["copied_before"]["use_sequencer"]
+             and sequencer["copied_before"]["pointer"] != source_sequencer["pointer"]
+             and sequencer["copied_after"] == result["copied_sequencer_after_build"]
+             and not result["copied_sequencer_after_build"]["present"],
+             "Frozen editor copy/clear failed original-source identity or empty-copy contract")
         result["source_inputs_after_build"] = primitive(input_snapshot(source))
         observation["groups"]["after_build"] = custom_group_state(source)
         observation["build_difference"] = source_difference(original, result["source_inputs_after_build"])
@@ -345,6 +375,8 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         stage("frozen_api.before_clean_load")
         loader = api.FrozenPoseLoader(bpy, np, path, expected)
         scene = loader.load(); result["phase_order"].append("loaded_in_clean_factory")
+        result["loaded_sequencer"] = primitive(api.sequencer_contract(scene))
+        need(not result["loaded_sequencer"]["present"], "Frozen loaded Scene unexpectedly retains a sequencer editor")
         milestone("loader_loaded")
         result["loaded_self_layer"] = check_layer(scene)
         result["load_verification"] = primitive(loader.verify())

@@ -44,6 +44,35 @@ def require(value, message):
         raise RuntimeError(message)
 
 
+def sequencer_contract(scene):
+    """Observe only the absent or empty disabled sequencer admission case."""
+    editor = scene.sequence_editor
+    result = dict(present=editor is not None, use_sequencer=bool(scene.render.use_sequencer))
+    if editor is not None:
+        name = "strips" if hasattr(editor, "strips") else "sequences"
+        strips = getattr(editor, name, None)
+        require(strips is not None, "Unknown frozen sequencer strip collection")
+        result.update(pointer=pointer(editor), collection=name, strip_count=len(strips))
+    result["admissible"] = editor is None or (not result["use_sequencer"] and result["strip_count"] == 0)
+    return result
+
+
+def clear_owned_sequencer(copy, source):
+    """Clear a qualified independent empty copy; never mutate the source editor."""
+    before, copied = sequencer_contract(source), sequencer_contract(copy)
+    require(copy is not source and pointer(copy) != pointer(source), "Frozen sequencer Scene copy aliases source")
+    require(before["admissible"] and copied["admissible"], "Frozen sequencer is not absent or empty and disabled")
+    require(before["present"] == copied["present"], "Frozen sequencer copy presence differs")
+    if before["present"]:
+        require(before["pointer"] != copied["pointer"], "Frozen copied sequencer aliases source")
+        copy.sequence_editor_clear()
+        require(copy.sequence_editor is None, "Owned frozen sequencer did not clear")
+    after = sequencer_contract(source)
+    require(after == before, "Clearing owned frozen sequencer changed source")
+    return dict(source_before=before, copied_before=copied, copied_after=sequencer_contract(copy),
+        source_after=after, source_unchanged=True)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
 
@@ -524,7 +553,7 @@ class FrozenPoseBuilder:
     def build(self):
         require(not self.built and self.scene is None, "Frozen builder cannot rebuild")
         s = self.spec.scene
-        require(s.library is None and s.animation_data is None and s.sequence_editor is None and len(s.view_layers) == 1,
+        require(s.library is None and s.animation_data is None and sequencer_contract(s)["admissible"] and len(s.view_layers) == 1,
             "Frozen Scene has unsupported library/animation/sequencer/layers")
         require(s.render.engine == "CYCLES" and s.cycles.samples == 64
             and not s.cycles.use_adaptive_sampling and not s.cycles.use_denoising
@@ -555,6 +584,7 @@ class FrozenPoseBuilder:
             "Native Scene.copy aliases protected master collection or compositor")
         require(not {pointer(n) for n in self.scene.node_tree.nodes} & {pointer(n) for n in s.node_tree.nodes},
             "Native Scene.copy aliases protected compositor nodes")
+        self.sequencer_canonicalization = clear_owned_sequencer(self.scene, s)
         # Never descend into or mutate a shared source child collection.
         require(all(pointer(c) in self.owner.before["collections"] for c in self.scene.collection.children),
             "Native Scene.copy produced unqualified new child collections")
@@ -647,7 +677,8 @@ class FrozenPoseBuilder:
         self.activate(self.spec.cases[0].key)
         self.owner.preflight()
         return dict(complete=True, native=self.native, independent_scene_master_and_compositor=True,
-            canonicalization=self.canonicalization, cases=self.cases)
+            canonicalization=self.canonicalization, sequencer_canonicalization=self.sequencer_canonicalization,
+            cases=self.cases)
 
     def activate(self, key):
         require(self.built and key in self.cases, "Unknown/unbuilt frozen case")
@@ -704,6 +735,8 @@ class FrozenPoseBuilder:
 
 def scene_fields(bpy, np, scene):
     """Semantic, pointer-independent roundtrip witness for the closed pilot graph."""
+    sequencer = sequencer_contract(scene)
+    require(not sequencer["present"], "Owned frozen scene retained a sequencer")
     aliases = {pointer(ob): ob.name for ob in scene.objects}
     materials = {pointer(slot.material): slot.material for ob in scene.objects
         for slot in ob.material_slots if slot.material}
@@ -753,7 +786,7 @@ def scene_fields(bpy, np, scene):
             row["format"] = scalars(node.format)
             row["slots"] = [scalars(slot) for slot in node.file_slots]
         compositor.append(row)
-    result = dict(policy=_policy(scene), objects=objects,
+    result = dict(policy=_policy(scene), sequencer=sequencer, objects=objects,
         camera=scene.camera.name, world=_data_state(scene.world, aliases),
         materials={m.name: dict(original_recipe=_normal(material_state(m), aliases),
             settings=scalars(m), cycles=scalars(m.cycles), custom=_custom(m),

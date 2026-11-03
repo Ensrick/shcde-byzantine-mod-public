@@ -209,6 +209,120 @@ class DataStateOrderTests(unittest.TestCase):
                 self.assertEqual(changed["custom"], frozen._custom(current))
 
 
+class SequencerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        reference = "f65172e77564c09ecbc0e33e7db8675e706b339a"
+        root = Path(__file__).resolve().parents[2]
+        relative = "runtime/cataphract-fast-export-20261102/frozen_pose.py"
+        old = subprocess.check_output(["git", "-C", str(root), "show", reference + ":" + relative],
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)
+        def guard(source, filename):
+            parsed = ast.parse(source)
+            require = next(value for value in ast.walk(parsed) if isinstance(value, ast.Call)
+                and isinstance(value.func, ast.Name) and value.func.id == "require"
+                and any(isinstance(arg, ast.Constant) and arg.value ==
+                        "Frozen Scene has unsupported library/animation/sequencer/layers" for arg in value.args))
+            module = ast.fix_missing_locations(ast.Module(body=[ast.Expr(value=require)], type_ignores=[]))
+            return compile(module, filename, "exec")
+        cls.old_guard = guard(old, reference + ":SceneGuard")
+        cls.current_guard = guard(textwrap.dedent(inspect.getsource(frozen.FrozenPoseBuilder.build)), "current:SceneGuard")
+
+    @staticmethod
+    def scene(*, present=True, enabled=False, strips=(), collection="strips"):
+        class Scene(ID):
+            def sequence_editor_clear(self):
+                self.clear_calls.append(self.sequence_editor)
+                self.sequence_editor = None
+        editor = ID("stored editor", **{collection: list(strips)}) if present else None
+        return Scene("source scene", sequence_editor=editor, render=NS(use_sequencer=enabled),
+                     view_layers=[NS(name="one")], clear_calls=[])
+
+    def test_absent_default_parity_and_builder_copy_checks_precede_owned_clear(self):
+        source, copied = self.scene(present=False, enabled=True), self.scene(present=False, enabled=True)
+        exec(self.old_guard, dict(vars(frozen), s=source))
+        exec(self.current_guard, dict(vars(frozen), s=source))
+        self.assertEqual(frozen.sequencer_contract(source), dict(present=False, use_sequencer=True, admissible=True))
+        receipt = frozen.clear_owned_sequencer(copied, source)
+        self.assertTrue(receipt["source_unchanged"])
+        self.assertEqual(source.clear_calls + copied.clear_calls, [])
+        parsed = ast.parse(textwrap.dedent(inspect.getsource(frozen.FrozenPoseBuilder.build)))
+        calls = [value for value in ast.walk(parsed) if isinstance(value, ast.Call)]
+        admission = next(value for value in calls if ast.unparse(value.func) == "sequencer_contract")
+        copy = next(value for value in calls if ast.unparse(value.func) == "s.copy")
+        clear = next(value for value in calls if ast.unparse(value.func) == "clear_owned_sequencer")
+        independent = next(value for value in calls if ast.unparse(value.func) == "require"
+                           and any(isinstance(arg, ast.Constant) and arg.value ==
+                                   "Native Scene.copy aliases protected compositor nodes" for arg in value.args))
+        self.assertLess(admission.lineno, copy.lineno)
+        self.assertLess(independent.lineno, clear.lineno)
+
+    def test_empty_disabled_strips_and_legacy_sequences_clear_only_independent_copy(self):
+        for collection in ("strips", "sequences"):
+            with self.subTest(collection=collection):
+                source, copied = self.scene(collection=collection), self.scene(collection=collection)
+                original_editor, copied_editor = source.sequence_editor, copied.sequence_editor
+                with self.assertRaisesRegex(RuntimeError, "unsupported library/animation/sequencer/layers"):
+                    exec(self.old_guard, dict(vars(frozen), s=source))
+                exec(self.current_guard, dict(vars(frozen), s=source))
+                original = frozen.sequencer_contract(source)
+                self.assertTrue(original["admissible"])
+                self.assertEqual((original["collection"], original["strip_count"]), (collection, 0))
+                receipt = frozen.clear_owned_sequencer(copied, source)
+                self.assertEqual(receipt["source_before"], original)
+                self.assertEqual(receipt["source_after"], original)
+                self.assertTrue(receipt["source_unchanged"])
+                self.assertFalse(receipt["copied_after"]["present"])
+                self.assertIs(source.sequence_editor, original_editor)
+                self.assertEqual(source.clear_calls, [])
+                self.assertEqual(copied.clear_calls, [copied_editor])
+                self.assertIsNone(copied.sequence_editor)
+                self.assertFalse(source.render.use_sequencer or copied.render.use_sequencer)
+
+    def test_enabled_empty_nonempty_or_mismatched_editor_presence_refuses_before_clear(self):
+        for fault in ("enabled source", "enabled copy", "nonempty source", "nonempty copy", "presence"):
+            with self.subTest(fault=fault):
+                source, copied = self.scene(), self.scene()
+                if fault == "enabled source": source.render.use_sequencer = True
+                if fault == "enabled copy": copied.render.use_sequencer = True
+                if fault == "nonempty source": source.sequence_editor.strips.append(object())
+                if fault == "nonempty copy": copied.sequence_editor.strips.append(object())
+                if fault == "presence": copied.sequence_editor = None
+                original_editor = source.sequence_editor
+                with self.assertRaises(RuntimeError): frozen.clear_owned_sequencer(copied, source)
+                self.assertEqual(source.clear_calls + copied.clear_calls, [])
+                self.assertIs(source.sequence_editor, original_editor)
+
+    def test_aliased_scene_or_native_editor_pointer_refuses_before_any_clear(self):
+        for fault in ("same Scene", "Scene pointer", "editor pointer"):
+            with self.subTest(fault=fault):
+                source, copied = self.scene(), self.scene()
+                if fault == "same Scene": copied = source
+                if fault == "Scene pointer": copied.pointer = source.pointer
+                if fault == "editor pointer":
+                    self.assertIsNot(copied.sequence_editor, source.sequence_editor)
+                    copied.sequence_editor.pointer = source.sequence_editor.pointer
+                with self.assertRaisesRegex(RuntimeError, "aliases source"):
+                    frozen.clear_owned_sequencer(copied, source)
+                self.assertEqual(source.clear_calls + copied.clear_calls, [])
+
+    def test_clear_readback_or_changed_source_is_detected_without_restoring_source(self):
+        source, copied = self.scene(), self.scene()
+        copied.sequence_editor_clear = Mock()  # Controlled failed native clear readback.
+        with self.assertRaisesRegex(RuntimeError, "did not clear"):
+            frozen.clear_owned_sequencer(copied, source)
+        copied.sequence_editor_clear.assert_called_once()
+        self.assertEqual(source.clear_calls, [])
+        source, copied = self.scene(), self.scene()
+        def changed_source():
+            copied.sequence_editor = None
+            source.render.use_sequencer = True
+        copied.sequence_editor_clear = changed_source
+        with self.assertRaisesRegex(RuntimeError, "changed source"):
+            frozen.clear_owned_sequencer(copied, source)
+        self.assertTrue(source.render.use_sequencer)
+
+
 def node(kind="RGB", **values):
     return RNA(type=kind, bl_idname="ShaderNode" + kind, name=kind,
                node_tree=None, object=None, image=None, inputs=[], outputs=[], **values)
