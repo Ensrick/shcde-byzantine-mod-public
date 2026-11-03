@@ -117,14 +117,22 @@ selected scenes. Maximum field differences are:
 - `triangles`: `0`.
 - `clone_triangles`: `0`.
 
-A same-full-session170-object staged snapshot measurement is being added;
-the40-object subset timing must not be extrapolated as a full-source result.
+The same-full-session170-object control now completed252.610s under a4GiB
+Job cap, peak Job2.637GiB. Bare original snapshot10.125s versus staged0.860s
+(11.77x); owned cleanup2.281s is separate. All1020 array shapes/dtypes, both
+triangle fields, all78 context memberships and material receipts match.
+Floating point bytes do not all match: maximum point delta9.836e-7m and matrix
+delta2.980e-7. Stored arrays equal actual clone RNA within each inventory.
+Both source guards pass. This measures one phase's assembly, without RGB or
+complete-action qualification. Evidence: assembly_full_staged_20261103T031635Z.
 
 Image-identity memoization passed every246 logical source checks but saved
 76 of246 decode calls, leaving170 distinct Image decodes:18.391s to17.062s. This is1.078x,
 not a large gain. A separate header oracle validates all170 original image sizes
-and hashes before allowing any decode-free formatter; native measurement is
-pending. It does not remap original image nodes.
+and hashes before allowing any decode-free formatter. Actual170-image oracle
+and246-check formatter gates pass: qualified12.688s versus bare original16.406s
+(1.293x), with zero fallbacks. It does not remap original image nodes. Remaining
+guard cost is being profiled before choosing another optimization.
 
 EXR ZIP-to-NONE was declined: warm0.2806s ZIP versus0.2899/0.2914s NONE,
 with temporary file bytes0.313MB versus1.732MB. The codec test retained exact
@@ -135,9 +143,13 @@ Plain native1x component composition was declined: four opaque-reference
 holes, alpha error up to50/255. The2x component control has no such holes in
 this pose. A native-color/high-resolution-geometry experiment remains
 unqualified. Its first emission geometry pass lost fixed black surfaces;
-all original failed fields/source remain preserved. A white-emission control
-and separate mesh-light-sampling comparison must establish actual opacity,
-team and depth equivalence before use. No animation phase or appearance was cut.
+all original failed fields/source remain preserved. The corrected white-emission
+control now has exact alpha bits and team-half fields for all three roles.
+Disabling derived emission light sampling took0.187/0.172/0.172s versus
+AUTO0.860/0.907/0.750s. Native depth still differs by up to15.26micrometres;
+strict field equality fails and the new millimetre encoder does not eliminate
+that separate difference. Composition and native-color quality remain gates.
+No animation phase or appearance was cut. Evidence: hybrid_white_20261103T030504Z.
 
 The actual one-facing six-case shadow test now uses a project-owned C batching
 adapter with licensed Pillow12.3.0 raster routines. Root rebuilt committed
@@ -148,7 +160,21 @@ priority CPU cores. Full-range fuzz and retained failure regressions accompany
 the source. The original raster/projection/encoder remain untouched. These are
 one-pose/facing measurements, not a full-pipeline45-minute result.
 
-Capacity32 remains the default. The explicit source-only63 option uses Blender's
+Native OR follow-up d9955cdb also passes every raw mask and CSH1 byte against
+the pinned actual six-group input in both accumulation orders. Root's fresh
+committed-source build measured0.33243s original versus0.04612s native (7.21x),
+with61.22MiB peak resident memory for the whole comparison. Source, inputs and
+persistent environment remained unchanged. Evidence:
+ACTUAL_NATIVE_OR_ROOT_20261103T032208Z.json.
+
+Capacity32 remains the default. The explicit unqualified63 option uses Blender's
 separate64-slot receiver/blocker namespaces with ID0 reserved, and extends the
-far clip beyond translated contexts. Native table, far-depth precision, memory
-and actual render-call improvement still require the capacity pilot.
+far clip beyond translated contexts. The actual80-view pilot failed under its
+5.25GiB Job cap while writing EXR fields in the first32-context arm; no63-context
+arm completed. Source pins were unchanged, the process exited1, and host memory
+remained protected. This is a real memory qualification failure. Staging all
+facing contexts eagerly is not a bounded full592-view strategy; a current-batch
+resident pool and smaller actual film/field budget are required before retry.
+Evidence: capacity_20261103T032317Z/{SUPERVISION.json,stderr.log,packets/FAILURE.json}.
+Two earlier wrapper-only failures are retained separately; neither loaded the
+source actor. No capacity timing or precision qualification is claimed.
