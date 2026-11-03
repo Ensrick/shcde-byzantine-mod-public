@@ -15,6 +15,7 @@ from cycles_callback_probe import KINDS, context_state, main_ids, pointer
 
 MAX_INPUT_BYTES = 512 * 2**20
 MAX_NUMERIC_BYTES = 128 * 2**20
+MAX_DIFF_BYTES = 64 * 1024
 MAX_IDS = 8192
 MAX_OBJECTS = 128
 MAX_MATERIALS = 512
@@ -724,6 +725,45 @@ def _independent_tree(copy, source):
         "Native data copy aliases protected embedded graph")
 
 
+def source_difference(before, after):
+    """Bounded primitive evidence only; never suppress a differing field."""
+    rows = []; count = 0; used = 0
+    missing = object()
+    def atom(value):
+        if value is missing: return None
+        raw = json.dumps(value, sort_keys=True, allow_nan=False).encode("utf-8")
+        if len(raw) <= 2048: return json.loads(raw)
+        return dict(value_type=type(value).__name__, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    def record(path, left, right):
+        nonlocal count, used
+        count += 1
+        row = dict(path=list(path), before_exists=left is not missing, after_exists=right is not missing,
+            before=atom(left), after=atom(right))
+        size = len(json.dumps(row, allow_nan=False).encode("utf-8"))
+        if len(rows) < 128 and used + size <= MAX_DIFF_BYTES - 2048:
+            rows.append(row); used += size
+    def walk(left, right, path=()):
+        if type(left) is not type(right): record(path, left, right)
+        elif isinstance(left, dict):
+            for key in sorted(set(left) | set(right)):
+                a, b = left.get(key, missing), right.get(key, missing)
+                if a is missing or b is missing: record((*path, key), a, b)
+                else: walk(a, b, (*path, key))
+        elif isinstance(left, list):
+            for i in range(max(len(left), len(right))):
+                a = left[i] if i < len(left) else missing
+                b = right[i] if i < len(right) else missing
+                if a is missing or b is missing: record((*path, i), a, b)
+                else: walk(a, b, (*path, i))
+        elif left != right: record(path, left, right)
+    walk(before, after)
+    result = dict(difference_count=count, records=rows, truncated=len(rows) != count,
+        maximum_bytes=MAX_DIFF_BYTES, maximum_records=128)
+    require(len(json.dumps(result, allow_nan=False).encode("utf-8")) <= MAX_DIFF_BYTES,
+        "Bounded source difference overflow")
+    return result
+
+
 class FrozenPoseLoader:
     """Load only a source-bound native Scene; no editable actor/bootstrap imports."""
     def __init__(self, bpy, np, path, expected):
@@ -781,8 +821,14 @@ class FrozenPoseLoader:
     def verify(self):
         require(self.scene is not None, "Frozen loader has no native Scene")
         self.owner.preflight()
-        require(scene_fields(self.bpy, self.np, self.scene) == self.expected["case_fields"][self.active_case],
-            "Native frozen-pose roundtrip changed exact fields")
+        expected = self.expected["case_fields"][self.active_case]
+        actual = scene_fields(self.bpy, self.np, self.scene)
+        if actual != expected:
+            error = RuntimeError("Native frozen-pose roundtrip changed exact fields")
+            error.diagnostic = dict(stage="frozen_native_roundtrip", case=self.active_case,
+                difference=source_difference(expected, actual))
+            error.witness = json.loads(canonical(dict(expected=expected, actual=actual)))
+            raise error
         return dict(complete=True, native_fields_exact=True, closed_native_dependencies=True,
             source_hash_exact=True, quality_equivalence_verified=False)
 

@@ -38,42 +38,9 @@ def publish(path, result):
 
 
 def source_difference(before, after):
-    """Bounded primitive evidence only; never suppress a differing field."""
-    rows = []; count = 0; used = 0
-    missing = object()
-    def atom(value):
-        if value is missing: return None
-        raw = json.dumps(value, sort_keys=True, allow_nan=False).encode("utf-8")
-        if len(raw) <= 2048: return json.loads(raw)
-        return dict(value_type=type(value).__name__, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
-    def record(path, left, right):
-        nonlocal count, used
-        count += 1
-        row = dict(path=list(path), before_exists=left is not missing, after_exists=right is not missing,
-            before=atom(left), after=atom(right))
-        size = len(json.dumps(row, allow_nan=False).encode("utf-8"))
-        if len(rows) < 128 and used + size <= MAX_DIFF_BYTES - 2048:
-            rows.append(row); used += size
-    def walk(left, right, path=()):
-        if type(left) is not type(right): record(path, left, right)
-        elif isinstance(left, dict):
-            for key in sorted(set(left) | set(right)):
-                a, b = left.get(key, missing), right.get(key, missing)
-                if a is missing or b is missing: record((*path, key), a, b)
-                else: walk(a, b, (*path, key))
-        elif isinstance(left, list):
-            for i in range(max(len(left), len(right))):
-                a = left[i] if i < len(left) else missing
-                b = right[i] if i < len(right) else missing
-                if a is missing or b is missing: record((*path, i), a, b)
-                else: walk(a, b, (*path, i))
-        elif left != right: record(path, left, right)
-    walk(before, after)
-    result = dict(difference_count=count, records=rows, truncated=len(rows) != count,
-        maximum_bytes=MAX_DIFF_BYTES, maximum_records=128)
-    need(len(json.dumps(result, allow_nan=False).encode("utf-8")) <= MAX_DIFF_BYTES,
-        "Bounded source difference overflow")
-    return result
+    """Shared bounded primitive comparator; no acceptance normalization."""
+    from frozen_pose import source_difference as compare
+    return compare(before, after)
 
 
 def custom_group_state(source):
@@ -101,6 +68,15 @@ def bounded_traceback():
     raw = traceback.format_exc().encode("utf-8")
     return dict(text=raw[-MAX_TRACE_BYTES:].decode("utf-8", errors="ignore"),
         truncated=len(raw) > MAX_TRACE_BYTES, original_bytes=len(raw), maximum_bytes=MAX_TRACE_BYTES)
+
+
+def cycles_registration(bpy, cycles):
+    if cycles is None: return None  # Explicit source-only harness boundary.
+    from cycles_callback_probe import registered_engine
+    current = registered_engine(bpy, "CYCLES")
+    return dict(registered=current is not None, official=current is cycles.CyclesRender,
+        registry_class_id=id(current) if current is not None else 0,
+        stock_class_id=id(cycles.CyclesRender), context_engine=bpy.context.scene.render.engine)
 
 
 def native_state(bpy):
@@ -265,6 +241,8 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         source_assets_loaded=False, render_attempts=0, quality_equivalence_verified=False, promoted=False,
         phase_order=[], source_version=dict(background=bpy.app.background, version=list(bpy.app.version),
             build_hash=bpy.app.build_hash.decode("ascii")))
+    result["factory_before"] = primitive(before)
+    result["cycles_registration_before_source"] = cycles_registration(bpy, cycles)
 
     def closed(value, name):
         receipt = value.close()
@@ -359,6 +337,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         need(factory_snapshot(bpy) == before, "Source stage did not restore factory Main/users/context")
         result["source_factory_exact"] = True; result["phase_order"].append("source_closed_before_load")
         milestone("source_closed_before_load")
+        result["cycles_registration_before_loader"] = cycles_registration(bpy, cycles)
         stage("frozen_api.before_clean_load")
         loader = api.FrozenPoseLoader(bpy, np, path, expected)
         scene = loader.load(); result["phase_order"].append("loaded_in_clean_factory")
@@ -381,13 +360,22 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         result["failure_traceback"] = bounded_traceback()
         try: result["failure_diagnostic"] = primitive(getattr(error, "diagnostic", None))
         except BaseException as diagnostic: result["failure_observation_error"] = repr(diagnostic)
+        try:
+            if hasattr(error, "witness"):
+                result["roundtrip_witness"] = primitive(error.witness)
+        except BaseException as diagnostic:
+            result["witness_observation_error"] = repr(diagnostic)
     finally:
         for name, value in (("loader_cleanup", loader), ("builder_cleanup", builder), ("source_cleanup", source)):
             if value is not None:
                 try: closed(value, name)
                 except BaseException as error: result["cleanup_errors"].append(name + ": " + repr(error))
         try:
-            result["final_factory_exact"] = factory_snapshot(bpy) == before
+            final_factory = factory_snapshot(bpy)
+            result["factory_after"] = primitive(final_factory)
+            result["factory_difference"] = source_difference(before, final_factory)
+            result["cycles_registration_after_fixture"] = cycles_registration(bpy, cycles)
+            result["final_factory_exact"] = final_factory == before
             need(result["final_factory_exact"], "Final factory Main/users/incoming/context differs")
         except BaseException as error:
             result["cleanup_errors"].append("factory: " + repr(error))

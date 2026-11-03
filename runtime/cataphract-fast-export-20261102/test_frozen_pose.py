@@ -8,6 +8,7 @@ from dataclasses import FrozenInstanceError, replace
 import ast
 import hashlib
 import inspect
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -550,6 +551,62 @@ class OwnerTests(unittest.TestCase):
 
 
 class FileBoundaryTests(unittest.TestCase):
+    def test_loader_verify_keeps_strict_error_and_detached_full_witness_before_cleanup(self):
+        expected = dict(objects=dict(mesh=dict(matrix=[[1.0]], uv=dict(sha256="original UV"))),
+                        materials=dict(shader=dict(roughness=.7)), images=dict(packed_sha256="original image"),
+                        policy=dict(samples=64), custom=dict(cycles={}))
+        actual = json.loads(frozen.canonical(expected))
+        actual["objects"]["mesh"]["matrix"][0][0] += 1e-12
+        first_expected, first_actual = json.loads(frozen.canonical(expected)), json.loads(frozen.canonical(actual))
+        loader = object.__new__(frozen.FrozenPoseLoader)
+        loader.scene, loader.bpy, loader.np, loader.active_case = object(), object(), None, "A"
+        loader.expected = dict(case_fields=dict(A=expected))
+        loader.owner = Mock()
+        with patch.object(frozen, "scene_fields", return_value=actual) as read_fields:
+            with self.assertRaisesRegex(RuntimeError, "^Native frozen-pose roundtrip changed exact fields$") as caught:
+                loader.verify()
+        loader.owner.preflight.assert_called_once()
+        read_fields.assert_called_once_with(loader.bpy, None, loader.scene)
+        loader.owner.close.assert_not_called()
+        error = caught.exception
+        self.assertIs(type(error), RuntimeError)
+        self.assertEqual(error.diagnostic["stage"], "frozen_native_roundtrip")
+        self.assertEqual(error.diagnostic["case"], "A")
+        difference = error.diagnostic["difference"]
+        self.assertEqual(difference["difference_count"], 1)
+        self.assertEqual(difference["records"][0]["path"], ["objects", "mesh", "matrix", 0, 0])
+        self.assertFalse(difference["truncated"])
+        self.assertLessEqual(len(json.dumps(error.diagnostic).encode("utf-8")), 64 * 1024)
+        self.assertEqual(error.witness["expected"], first_expected)
+        self.assertEqual(error.witness["actual"], first_actual)
+        self.assertEqual(json.loads(frozen.canonical(error.witness)), error.witness)
+        self.assertEqual(expected, first_expected)
+        self.assertEqual(actual, first_actual)
+        before_cleanup = frozen.canonical(error.witness)
+        def cleanup():
+            expected["objects"]["mesh"]["matrix"][0][0] = -999
+            actual["materials"]["shader"]["roughness"] = -999
+            return dict(complete=True)
+        loader.owner.close.side_effect = cleanup
+        self.assertTrue(loader.close()["complete"])
+        self.assertEqual(frozen.canonical(error.witness), before_cleanup)
+        self.assertEqual(error.witness["expected"], first_expected)
+        self.assertEqual(error.witness["actual"], first_actual)
+
+    def test_loader_verify_equal_fields_keeps_existing_success_and_preflight_boundary(self):
+        loader = object.__new__(frozen.FrozenPoseLoader)
+        fields = dict(custom=dict(cycles={}), objects=dict(mesh=dict(uv="exact")))
+        loader.scene, loader.bpy, loader.np, loader.active_case = object(), object(), None, "A"
+        loader.expected, loader.owner = dict(case_fields=dict(A=fields)), Mock()
+        with patch.object(frozen, "scene_fields", return_value=json.loads(frozen.canonical(fields))) as read_fields:
+            self.assertEqual(loader.verify(), dict(complete=True, native_fields_exact=True,
+                closed_native_dependencies=True, source_hash_exact=True, quality_equivalence_verified=False))
+            loader.owner.preflight.side_effect = RuntimeError("controlled foreign owner")
+            with self.assertRaisesRegex(RuntimeError, "foreign owner"):
+                loader.verify()
+        self.assertEqual(read_fields.call_count, 1)
+        loader.owner.close.assert_not_called()
+
     def test_committed_loader_append_alias_pollutes_receipt_current_copy_preserves_strings(self):
         reference = "eacef5030c43e298ed02edda9046e173ce6a7f7b"
         root = Path(__file__).resolve().parents[2]
