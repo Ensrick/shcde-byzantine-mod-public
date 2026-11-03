@@ -388,7 +388,13 @@ class NativeVariantAdapter:
         if self.close_result is not None:return self.close_result
         result=dict(complete=True,steps={},errors=[],render_attempts=self.render_attempts)
         def attempt(name,fn):
-            try:result["steps"][name]=fn()
+            try:
+                value=fn()
+                # Reject a reporting leak at its own step while continuing the
+                # remaining cleanup. Never stringify native RNA or hide it with
+                # a permissive JSON encoder.
+                json.dumps(value,allow_nan=False)
+                result["steps"][name]=value
             except BaseException as error:result["complete"]=False;result["errors"].append(name+": "+repr(error))
         attempt("restore_bindings",self.restore)
         attempt("source_guard",self.cap.verify)
@@ -403,7 +409,11 @@ class NativeVariantAdapter:
             pointer=self.mesh.as_pointer();self.bpy.data.meshes.remove(self.mesh,do_unlink=False);self.mesh=None
             return dict(removed=pointer)
         attempt("candidate_mesh",release_mesh)
-        if self.layout is not None:attempt("field_layout",lambda:self.cap._field_layout(self.layout))
+        if self.layout is not None:
+            def restore_layout():
+                self.cap._field_layout(self.layout)
+                return dict(restored=True,slots=len(self.layout))
+            attempt("field_layout",restore_layout)
         attempt("single_camera",self.cap.restore_single)
         if self.camera is not None:attempt("pixel_scale",self.camera.restore)
         def close_pool():

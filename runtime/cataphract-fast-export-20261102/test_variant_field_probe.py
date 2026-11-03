@@ -138,6 +138,52 @@ def mesh():
 
 
 class GeometryAndOwnershipTests(unittest.TestCase):
+    def cleanup_fixture(self,adapter_class,*,source_result=None):
+        events=[];adapter=adapter_class.__new__(adapter_class)
+        adapter.mesh=None;adapter.mesh_owned=False;adapter.original_mesh_ids=set()
+        adapter.close_result=None;adapter.render_attempts=5
+        adapter.bpy=NS(data=NS(meshes=[],objects=[]));adapter.restore=lambda:events.append('restore')
+        class NodeSocketFloat:pass
+        adapter.layout=[('z','native_z_',(NodeSocketFloat(),))]
+        def layout(saved):events.append('layout');return saved
+        adapter.cap=NS(verify=lambda:(events.append('guard') or source_result),_field_layout=layout,
+            restore_single=lambda:events.append('single'),close=lambda:(events.append('pool') or dict(complete=True)))
+        adapter.camera=None;adapter.owner=NS(close=lambda:(events.append('variant') or dict(whole_preflight=True)))
+        adapter.images=NS(finish_bookend=lambda:(events.append('images') or dict(preserved=True)))
+        return adapter,events,NodeSocketFloat
+
+    def test_frozen273_actual_cleanup_RNA_JSON_RED_candidate_publishes_all_results_GREEN(self):
+        raw=subprocess.check_output(['git','-C',str(HERE.parents[1]),'show',
+            '273484f94fe6841cc8fa465cab870f2b43cfd2ee:runtime/cataphract-fast-export-20261102/variant_field_probe.py'])
+        namespace={'__file__':str(HERE/'variant_field_probe.py'),'__name__':'frozen273_json_control'}
+        exec(compile(raw,'frozen273_variant_field_probe.py','exec'),namespace)
+        old,events,_=self.cleanup_fixture(namespace['NativeVariantAdapter'])
+        red=old.close()
+        with tempfile.TemporaryDirectory() as folder:
+            sentinel=dict(complete=False,passes=['lastdurablepass'])
+            subject.publish(folder,sentinel)
+            with self.assertRaisesRegex(TypeError,'NodeSocketFloat'):
+                namespace['publish'](folder,dict(complete=True,cleanup=red))
+            self.assertEqual(json.loads((Path(folder)/'COMPARISON.json').read_text()),sentinel)
+            candidate,events,_=self.cleanup_fixture(subject.NativeVariantAdapter)
+            green=candidate.close();self.assertTrue(green['complete'])
+            subject.publish(folder,dict(complete=True,cleanup=green))
+            saved=json.loads((Path(folder)/'COMPARISON.json').read_text())
+            self.assertEqual(saved['cleanup']['steps']['field_layout'],dict(restored=True,slots=1))
+            self.assertIn('source_images',saved['cleanup']['steps']);self.assertIn('variant_materials',saved['cleanup']['steps'])
+            self.assertEqual(events,['restore','guard','layout','single','pool','variant','images'])
+
+    def test_unexpected_native_or_nonfinite_step_metadata_is_incomplete_but_still_publishes(self):
+        for value in (object(),dict(nonfinite=float('nan'))):
+            candidate,events,_=self.cleanup_fixture(subject.NativeVariantAdapter,source_result=value)
+            result=candidate.close()
+            self.assertFalse(result['complete']);self.assertIn('source_guard:',result['errors'][0])
+            self.assertIn('images',events)
+            with tempfile.TemporaryDirectory() as folder:
+                subject.publish(folder,dict(complete=False,primary_error='preserved_renderer_error',cleanup=result))
+                saved=json.loads((Path(folder)/'COMPARISON.json').read_text())
+                self.assertEqual(saved['primary_error'],'preserved_renderer_error')
+
     def test_actual_render_entry_wrong_active_scene_or_layer_refuses_before_gpu(self):
         layer=NS(as_pointer=lambda:17);scene=NS(view_layers=[layer])
         for current_scene,current_layer in ((NS(),layer),(scene,NS(as_pointer=lambda:18))):
