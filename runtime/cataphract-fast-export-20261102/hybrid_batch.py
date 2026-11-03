@@ -277,6 +277,11 @@ class _Pool:
         cache_count = len(self.tile_geometry)
         cache_ids = {value[0].as_pointer() for value in self.tile_geometry.values()}
         self._release_meshes()
+        # Pose geometry/material references are detached, while persistent pool
+        # IDs still exist for the catalog's explicit client preservation proof.
+        catalog_cleanup = self.render_catalog.close()
+        if catalog_cleanup.get("complete") is not True or catalog_cleanup.get("remaining_owned_ids") != 0:
+            raise RuntimeError("Render catalog did not establish owned cleanup")
         counts = {kind: len(values) for kind, values in self._owned.items()}
         removed_ids = {kind: set(values) for kind, values in self._owned.items()}
         removed_ids["meshes"].update(cache_ids)
@@ -312,9 +317,6 @@ class _Pool:
                      for kind in self._owned}
         if any(remaining.values()):
             raise RuntimeError("Native pool IDs remain registered after close: "+repr(remaining))
-        catalog_cleanup = self.render_catalog.close()
-        if catalog_cleanup.get("complete") is not True or catalog_cleanup.get("remaining_owned_ids") != 0:
-            raise RuntimeError("Render catalog did not establish owned cleanup")
         self._closed = True
         return dict(complete=True, already_closed=False, removed=counts, remaining_owned_ids=0,
                     ownership_receipts=self._cleanup_records, render_catalog=catalog_cleanup)

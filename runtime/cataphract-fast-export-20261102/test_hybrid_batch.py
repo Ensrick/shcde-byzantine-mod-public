@@ -931,6 +931,21 @@ class CatalogPoolTests(unittest.TestCase):
         cap.render_catalog.close = native_close
         self.assertTrue(cap.close()["complete"])
 
+    def test_catalog_close_runs_after_parking_before_persistent_pool_id_deletion(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96); slot = real_slot(cap)
+        cap._stage_pool([next(iter(cap.entry_views))])
+        close = cap.render_catalog.close
+        observed = []
+        def catalog_close():
+            observed.append((not cap.tile_geometry, slot["objects"][0].data is cap._parking,
+                             slot["objects"][0].as_pointer() in objects,
+                             slot["collection"].as_pointer() in collections))
+            return close()
+        cap.render_catalog.close = catalog_close
+        cap.close()
+        self.assertEqual(observed, [(True, True, True, True)])
+
 
 if __name__ == "__main__":
     unittest.main()
