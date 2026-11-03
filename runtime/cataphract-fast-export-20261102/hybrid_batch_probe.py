@@ -417,6 +417,7 @@ def main():
     parser.add_argument("--hybrid1x", action="store_true")
     parser.add_argument("--reuse-cycle", action="store_true")
     parser.add_argument("--geometry-controls", action="store_true")
+    parser.add_argument("--max-contexts", type=int, choices=(8, 16, 32), default=MAX_CONTEXTS)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
         raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
@@ -465,7 +466,7 @@ def main():
             raise RuntimeError("Exact finite10/74 native context inventory required")
         stages("before_constructor", cases=len(cases))
         cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
-            full_inventory=args.full_inventory, prepared=prepared, max_contexts=MAX_CONTEXTS,
+            full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
             max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
         stages("after_constructor", cases=len(cases))
         before_guard = cap.verify()
@@ -478,8 +479,7 @@ def main():
         result.update(source_ref=args.source_ref, source_files=pins, preparation=preparation,
             source_guard_before=before_guard, selected_cases=list(cases), facings=list(range(8)),
             hard_job_limit_bytes=budget, memory_startup=startup, action="lance_walk", phase=96,
-            source_frame=item["frames"][96], full_inventory_measured=args.full_inventory,
-            fixed_pool_bounds=dict(contexts=MAX_CONTEXTS, film_pixels=MAX_PIXELS, tile_width=1024))
+            source_frame=item["frames"][96], full_inventory_measured=args.full_inventory)
     except Exception as error:
         result["complete"], result["worker_error"] = False, repr(error)
         try:
@@ -494,7 +494,8 @@ def main():
         stages.close()
         result.update(schema="cat-native-bounded-pool-probe/1", stage_memory=stages.summary(),
             total_seconds=time.monotonic()-began, quality_equivalence_verified=False,
-            complete_bank=False, installed=False, full_budget_qualified=False)
+            complete_bank=False, installed=False, full_budget_qualified=False,
+            fixed_pool_bounds=dict(contexts=args.max_contexts, film_pixels=MAX_PIXELS, tile_width=1024))
         (out/"MANIFEST.json").write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     if not result["complete"]:
         raise RuntimeError("Bounded pool experiment incomplete; inspect preserved manifest/stages")

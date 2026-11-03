@@ -5,11 +5,13 @@ These tests do not establish actual Blender pool/RNA, rendering, time or RAM.
 import ast
 import gc
 import importlib.util
+import io
 import json
 from pathlib import Path
 import struct
 import sys
 import tempfile
+from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 import weakref
@@ -321,6 +323,69 @@ class WorkerTests(unittest.TestCase):
             with patch.object(sys, "argv", ["worker", "--", "--start-token", "unused", "--out", "unused",
                     "--scratch", "unused", "--source-ref", "a"*40, *flags]), self.assertRaises(ValueError):
                 probe.main()
+
+    def test_actual_worker_cli_forwards_default8_and_explicit32_without_mutating_adapter_on_failure(self):
+        """Real main/manifest; native APIs/preparation/adapter are explicit fakes."""
+        for requested, fail_direct in ((None, False), (16, False), (32, False), (32, True)):
+            with self.subTest(requested=requested, fail_direct=fail_direct), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache.cpr", "START"))
+                token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.MAX_JOB_BYTES)), encoding="utf-8")
+                cases = (*probe.CONTROL_CASES, *("core_fixture_"+str(i) for i in range(7)))
+                constructors, captures = [], []
+                def factory(item, actual_scratch, **kwargs):
+                    constructors.append(dict(kwargs))
+                    self.assertEqual(actual_scratch, scratch)
+                    cap = FakeCapture(cases=kwargs["selected"], fail_direct=fail_direct)
+                    cap.max_contexts = kwargs["max_contexts"]
+                    # Animation is not emulated: retain real source-frame request
+                    # but return the same bounded synthetic96 arrays to the worker.
+                    def snapshot(frame):
+                        cap.snapshots.append(frame)
+                        cap.phase = 96
+                    cap.snapshot = snapshot
+                    captures.append(cap)
+                    return cap
+                modules = dict(bpy=NS(data=NS(filepath="", scenes=[])),
+                    hybrid_batch=NS(DEFAULT_CASES=cases, create_capture=factory),
+                    source_refs=NS(load_prepared=lambda *a, **k: self.fail("Native preparation is stubbed")),
+                    view_probe=NS(verified_preparation=lambda *a, **k: ({}, {"first": {"hit": True}})),
+                    material_probe=NS(await_start=lambda path: self.assertEqual(path, token)),
+                    loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
+                sample = lambda: dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
+                argv = ["worker", "--", "--start-token", str(token), "--out", str(out),
+                    "--scratch", str(scratch), "--cache", str(cache), "--source-ref", "a"*40]
+                if requested is not None:
+                    argv += ["--max-contexts", str(requested)]
+                with patch.dict(sys.modules, modules), patch.object(probe, "validate_paths", return_value=(out, scratch, cache)), \
+                     patch.object(probe, "pin_sources", return_value={}), \
+                     patch.object(probe, "current_memory_sampler", return_value=(sample, {"fake_native_boundary": True})), \
+                     patch.object(sys, "argv", argv), patch.object(sys, "stdout", io.StringIO()):
+                    if fail_direct:
+                        with self.assertRaisesRegex(RuntimeError, "experiment incomplete"):
+                            probe.main()
+                    else:
+                        probe.main()
+                expected = 8 if requested is None else requested
+                self.assertEqual(constructors[0]["max_contexts"], expected)
+                self.assertEqual(captures[0].max_contexts, expected)
+                self.assertEqual(constructors[0]["max_pixels"], probe.MAX_PIXELS)
+                manifest = json.loads((out/"MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["fixed_pool_bounds"], dict(contexts=expected, film_pixels=probe.MAX_PIXELS, tile_width=1024))
+                self.assertEqual(manifest["complete"], not fail_direct)
+                self.assertEqual(manifest["representation"], "pbr2x")
+                self.assertFalse(manifest["quality_equivalence_verified"])
+
+    def test_context_choice_refuses_other_values_before_paths_sources_or_native_import(self):
+        for requested in (0, 1, 7, 9, 33, 64):
+            argv = ["worker", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
+                    "--source-ref", "a"*40, "--max-contexts", str(requested)]
+            with self.subTest(requested=requested), patch.object(sys, "argv", argv), \
+                 patch.object(sys, "stderr", io.StringIO()), \
+                 patch.object(probe, "validate_paths", side_effect=AssertionError("Paths must not be reached")), \
+                 self.assertRaises(SystemExit) as failed:
+                probe.main()
+            self.assertEqual(failed.exception.code, 2)
 
 
 if __name__ == "__main__":
