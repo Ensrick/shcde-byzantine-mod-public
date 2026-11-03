@@ -16,7 +16,7 @@ from unittest.mock import patch
 import numpy as np
 
 import frozen_pose_probe as probe
-from frozen_pose import sequencer_contract
+from frozen_pose import FrozenBinding, FrozenCase, sequencer_contract
 
 
 class Editor:
@@ -168,7 +168,10 @@ class Harness:
             source.marker = "materialized"
         return result
     def layer(self, scene): return dict(name=scene.name)
-    def bindings(self, scene): return dict(case=scene.case, objects=["DATA", "OBJECT"])
+    def bindings(self, scene):
+        case = next(case for case in self.spec.cases if case.key == scene.case)
+        return dict(case=scene.case, objects=[binding.source.name for binding in case.bindings],
+            materials=[[mat.name for mat in binding.materials] for binding in case.bindings])
 
     def make_source(self, *args):
         harness = self
@@ -176,7 +179,7 @@ class Harness:
         class Source:
             marker = "untouched"
             scene = fixture_scene("source")
-            mesh_objects = (object(), object()); material_pair = (NS(name="material_A"), NS(name="material_B")); coordinates = (object(),); lights = (object(),)
+            mesh_objects = (NS(name="source_DATA"), NS(name="source_OBJECT")); material_pair = (NS(name="material_A"), NS(name="material_B")); coordinates = (object(),); lights = (object(),)
             hidden_material = NS(name="material_dormant")
             hidden_construction = dict(object="source_DATA", link="DATA", slot=0, hidden_material="material_dormant")
             result = {}
@@ -220,6 +223,7 @@ class Harness:
         class Builder:
             def __init__(self, bpy, np, spec):
                 self.spec = spec; self.scene = fixture_scene("builder", case="A")
+                harness.spec = spec
                 self.materials = harness.source.borrow.builder.materials
                 self.owner = harness.source.borrow.builder.owner
                 harness.live.add("builder")
@@ -300,13 +304,13 @@ class Harness:
                     harness.failure_error.diagnostic["difference"]["records"][0]["after"] = "mutated during cleanup"
                 if harness.fault == "factory_change": harness.factory_marker = "changed after loader"
                 return dict(complete=True, remaining_owned_ids=0)
-        return NS(FrozenBinding=lambda *args: args, FrozenCase=lambda *args: args,
+        return NS(FrozenBinding=FrozenBinding, FrozenCase=FrozenCase,
             FrozenPoseSpec=lambda scene, objects, cases, **kw: NS(scene=scene, objects=objects, cases=cases, **kw),
             FrozenPoseBuilder=Builder, FrozenPoseLoader=Loader, sequencer_contract=sequencer_contract,
             scene_fields=lambda bpy, np, scene:dict(case="wrong_B" if harness.fault == "builder_B"
                 and scene.case == "B" else scene.case))
 
-    def run(self, out):
+    def run(self, out, *, disjoint_cases=False):
         self.out=Path(out)
         def groups(source):
             self.events.append("groups:" + source.marker)
@@ -314,10 +318,59 @@ class Harness:
         with patch.object(probe, "custom_group_state", groups):
             return probe.run_fixture(self.bpy, np, None, out, lambda *args, **kwargs: None,
                 api=self.api(), make_source=self.make_source, factory_snapshot=self.snapshot,
-                input_snapshot=self.inputs, read_bindings=self.bindings, check_layer=self.layer)
+                input_snapshot=self.inputs, read_bindings=self.bindings, check_layer=self.layer,
+                disjoint_cases=disjoint_cases)
 
 
 class Tests(unittest.TestCase):
+    def test_default_cases_preserve_both_mesh_bindings_and_material_swap(self):
+        harness = Harness()
+        with tempfile.TemporaryDirectory() as folder:
+            result = harness.run(folder)
+            milestone = json.loads((Path(folder) / "API_MILESTONE.json").read_text())
+        first, second = harness.source.mesh_objects; a, b = harness.source.material_pair
+        self.assertEqual(harness.spec.objects, (first, second))
+        self.assertEqual(harness.spec.cases, (FrozenCase("A", (FrozenBinding(first, (a,)), FrozenBinding(second, (b,)))),
+            FrozenCase("B", (FrozenBinding(first, (b,)), FrozenBinding(second, (a,))))))
+        self.assertFalse(result["disjoint_cases"])
+        self.assertEqual(result["declared_case_membership"], dict(A=[first.name, second.name], B=[first.name, second.name]))
+        self.assertEqual(milestone["declared_case_membership"], result["declared_case_membership"])
+        self.assertIs(milestone["disjoint_cases"], False)
+        self.assertTrue(result["complete"] and result["builder_B_fields_exact"])
+        self.assertTrue(result["B_load_verification"]["complete"] and result["final_load_verification"]["complete"])
+        self.assertEqual(result["source_inputs_after_builder_cleanup"], result["source_inputs_before"])
+        self.assertTrue(result["source_inputs_exact"] and result["final_factory_exact"])
+
+    def test_disjoint_cases_preserve_union_source_borrow_guards_B_checks_and_full_cleanup(self):
+        for fault in (None, "source", "builder_B", "loader_B", "postcleanup_source"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                harness = Harness(fault); result = harness.run(folder, disjoint_cases=True)
+                milestone = json.loads((Path(folder) / "API_MILESTONE.json").read_text())
+            first, second = harness.source.mesh_objects; a, b = harness.source.material_pair
+            self.assertEqual(harness.spec.objects, (first, second))
+            self.assertEqual(harness.spec.cases, (FrozenCase("A", (FrozenBinding(first, (a,)),)),
+                FrozenCase("B", (FrozenBinding(second, (b,)),))))
+            self.assertIs(result["disjoint_cases"], True)
+            self.assertEqual(result["declared_case_membership"], dict(A=[first.name], B=[second.name]))
+            self.assertIs(milestone["disjoint_cases"], True)
+            self.assertEqual(milestone["declared_case_membership"], result["declared_case_membership"])
+            self.assertEqual(result["source_image_borrow_before"]["image"]["users"], 2)
+            self.assertEqual(result["source_image_borrow_after_build"]["image"]["users"], 4)
+            self.assertEqual(harness.live, set()); self.assertTrue(result["final_factory_exact"])
+            self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
+            if fault is None:
+                self.assertTrue(result["complete"], result)
+                self.assertTrue(result["builder_B_fields_exact"] and result["B_load_verification"]["complete"]
+                    and result["final_load_verification"]["complete"])
+                self.assertEqual(result["source_inputs_after_builder_cleanup"], result["source_inputs_before"])
+                self.assertEqual(result["source_image_borrow_after_cleanup"], result["source_image_borrow_before"])
+                self.assertTrue(result["source_inputs_exact"])
+                self.assertTrue(result["dormant_object_material_witness"]["copied_observation"])
+            else:
+                self.assertFalse(result["complete"]); self.assertTrue(result["errors"])
+                if fault in ("source", "builder_B", "postcleanup_source"):
+                    self.assertNotIn("loader.construct", harness.events)
+
     def test_native_pointer_link_identity_old_wrapper_guard_red_current_green_and_wrong_pointer_diagnostic(self):
         import aov_probe
         historical = subprocess.check_output(["git", "show",
@@ -539,6 +592,7 @@ class Tests(unittest.TestCase):
     def test_response_flag_defaults_false_and_only_opt_in_installs_before_first_source_witness(self):
         self.assertIs(inspect.signature(probe.source_owner).parameters["response_passes"].default, False)
         self.assertIs(inspect.signature(probe.run_fixture).parameters["response_passes"].default, False)
+        self.assertIs(inspect.signature(probe.run_fixture).parameters["disjoint_cases"].default, False)
         tree = ast.parse(Path(probe.__file__).read_text())
         factory = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "source_owner")
         build = next(node for node in ast.walk(factory) if isinstance(node, ast.FunctionDef) and node.name == "build")
@@ -561,12 +615,13 @@ class Tests(unittest.TestCase):
         main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
         end = next(index for index, node in enumerate(main.body) if isinstance(node, ast.Assign)
             and any(isinstance(target, ast.Name) and target.id == "args" for target in node.targets))
-        for flags in ([], ["--response-passes"]):
+        for flags in ([], ["--response-passes"], ["--disjoint-cases"], ["--response-passes", "--disjoint-cases"]):
             argv = ["probe", "--", "--source-ref", "a" * 40, "--out", "owned-out", "--start-token", "START", *flags]
             scope = dict(argparse=argparse, Path=Path, sys=sys)
             with patch.object(sys, "argv", argv):
                 exec(compile(ast.Module(body=main.body[:end + 1], type_ignores=[]), probe.__file__, "exec"), scope)
-            self.assertIs(scope["args"].response_passes, bool(flags))
+            self.assertIs(scope["args"].response_passes, "--response-passes" in flags)
+            self.assertIs(scope["args"].disjoint_cases, "--disjoint-cases" in flags)
 
     def test_exact_live_image_borrow_retains_raw_users_old_full_guard_red_current_green(self):
         boundary = ImageBorrowBoundary()
@@ -1002,10 +1057,10 @@ class Tests(unittest.TestCase):
             isinstance(call, ast.Call) and ast.unparse(call.func) == "run_fixture"
             for statement in node.body for call in ast.walk(statement)))
         def failed_fixture(*args, **kwargs):
-            self.assertEqual(kwargs, dict(response_passes=False))
+            self.assertEqual(kwargs, dict(response_passes=False, disjoint_cases=False))
             raise TypeError("Object of type FakeMaterial is not JSON serializable")
         scope = dict(run_fixture=failed_fixture, bpy=None, np=None, cycles=None, out=None, stages=None,
-                     bounded_traceback=probe.bounded_traceback, args=NS(response_passes=False))
+                     bounded_traceback=probe.bounded_traceback, args=NS(response_passes=False, disjoint_cases=False))
         exec(compile(ast.Module(body=[branch], type_ignores=[]), probe.__file__, "exec"), scope)
         result = scope["result"]
         self.assertFalse(result["complete"])
@@ -1191,13 +1246,15 @@ class Tests(unittest.TestCase):
                         self.assertIsNone(node.object)
 
     def test_budget_and_actual_job_mismatch_refuse_before_native_or_output(self):
-        for budget, actual, response in ((probe.MAX_JOB_BYTES + 1, None, False),
-                (probe.MAX_JOB_BYTES, probe.MAX_JOB_BYTES - 1, False), (probe.MAX_JOB_BYTES + 1, None, True)):
-            with self.subTest(budget=budget, response=response), tempfile.TemporaryDirectory() as folder:
+        for budget, actual, response, disjoint in ((probe.MAX_JOB_BYTES + 1, None, False, False),
+                (probe.MAX_JOB_BYTES, probe.MAX_JOB_BYTES - 1, False, False),
+                (probe.MAX_JOB_BYTES + 1, None, True, False), (probe.MAX_JOB_BYTES + 1, None, False, True)):
+            with self.subTest(budget=budget, response=response, disjoint=disjoint), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder); token = root / "START"; out = root / "out"
                 token.write_text(json.dumps(dict(jobCommitLimitBytes=budget)))
                 argv = ["probe", "--", "--source-ref", "a" * 40, "--out", str(out), "--start-token", str(token)]
                 if response: argv.append("--response-passes")
+                if disjoint: argv.append("--disjoint-cases")
                 events=[];pinned=[]
                 def pin(*args,**kw): events.append("pins");pinned.extend(Path(p).name for p in kw["paths"]);return {}
                 worker = NS(pin_sources=pin, source_paths=lambda: [],

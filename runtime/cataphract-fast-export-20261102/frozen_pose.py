@@ -708,12 +708,18 @@ class FrozenPoseBuilder:
             "New absolute owned-work .blend path required")
         self.owner.preflight()
         saved = self.active_case
+        # Every finite case must establish its owned slot bindings before any
+        # case witness is retained, including geometry hidden by the first case.
+        for key in self.cases:
+            self.activate(key)
+        self.activate(saved)
         case_fields = {}
         for key in self.cases:
             self.activate(key)
             case_fields[key] = scene_fields(self.bpy, self.np, self.scene)
         self.activate(saved)
         fields = scene_fields(self.bpy, self.np, self.scene)
+        require(fields == case_fields[saved], "Frozen saved-case fields depend on activation history")
         all_images = {name: row for state in case_fields.values() for name, row in state["images"].items()}
         image_bytes = sum(row["bytes"] for row in all_images.values())
         estimated = (32 * 2**20 + 4 * _field_bytes(fields["objects"]) + image_bytes

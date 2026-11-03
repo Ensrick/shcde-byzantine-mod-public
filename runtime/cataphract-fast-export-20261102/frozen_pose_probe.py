@@ -486,7 +486,7 @@ def source_owner(bpy, np, cycles, out, *, response_passes=False):
 
 def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
                 factory_snapshot=None, input_snapshot=None, read_bindings=None, check_layer=None,
-                response_passes=False):
+                response_passes=False, disjoint_cases=False):
     if api is None:
         import frozen_pose as api
     make_source = make_source or source_owner
@@ -500,7 +500,8 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
     texture_path = out / "SYNTHETIC_TEXTURE.png"
     result = dict(schema="cat-frozen-pose-api/1", complete=False, errors=[], cleanup_errors=[],
         source_assets_loaded=False, synthetic_fixture_image=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
-        phase_order=[], source_version=dict(background=bpy.app.background, version=list(bpy.app.version),
+        phase_order=[], disjoint_cases=disjoint_cases,
+        source_version=dict(background=bpy.app.background, version=list(bpy.app.version),
             build_hash=bpy.app.build_hash.decode("ascii")))
     result["factory_before"] = primitive(before)
     result["cycles_registration_before_source"] = cycles_registration(bpy, cycles)
@@ -518,6 +519,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         # Keep lifecycle facts independently of the final full receipt. Do not
         # stringify native IDs or repair a contaminated producer receipt.
         keys = ("complete", "errors", "cleanup_errors", "phase_order", "render_attempts",
+            "disjoint_cases", "declared_case_membership",
             "source_main_before_own_cleanup_exact", "source_inputs_exact", "source_factory_exact",
             "loader_factory_exact", "final_factory_exact", "builder_cleanup", "source_cleanup", "loader_cleanup",
             "library", "failure_diagnostic", "factory_difference", "failure_traceback",
@@ -561,8 +563,14 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         repeat = None
         a, b = source.material_pair
         first, second = source.mesh_objects
-        cases = (api.FrozenCase("A", (api.FrozenBinding(first, (a,)), api.FrozenBinding(second, (b,)))),
-                 api.FrozenCase("B", (api.FrozenBinding(first, (b,)), api.FrozenBinding(second, (a,)))))
+        if disjoint_cases:
+            cases = (api.FrozenCase("A", (api.FrozenBinding(first, (a,)),)),
+                     api.FrozenCase("B", (api.FrozenBinding(second, (b,)),)))
+            result["declared_case_membership"] = dict(A=[first.name], B=[second.name])
+        else:
+            cases = (api.FrozenCase("A", (api.FrozenBinding(first, (a,)), api.FrozenBinding(second, (b,)))),
+                     api.FrozenCase("B", (api.FrozenBinding(first, (b,)), api.FrozenBinding(second, (a,)))))
+            result["declared_case_membership"] = dict(A=[first.name, second.name], B=[first.name, second.name])
         spec = api.FrozenPoseSpec(source.scene, tuple(source.mesh_objects), cases,
             coordinates=tuple(source.coordinates), lights=tuple(source.lights), name="CAT_FrozenPose_API")
         builder = api.FrozenPoseBuilder(bpy, np, spec)
@@ -707,6 +715,7 @@ def main():
     for name in ("start-token", "out"): parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--response-passes", action="store_true")
+    parser.add_argument("--disjoint-cases", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
     from material_probe import await_start
@@ -735,7 +744,8 @@ def main():
     official = primitive(official_signature(bpy, cycles))
     stages = StageLog(out / "stages.jsonl", sample)
     try:
-        result = run_fixture(bpy, np, cycles, out, stages, response_passes=args.response_passes)
+        result = run_fixture(bpy, np, cycles, out, stages, response_passes=args.response_passes,
+            disjoint_cases=args.disjoint_cases)
     except BaseException as error:
         result = dict(complete=False, errors=["fixture entry: " + repr(error)], cleanup_errors=[],
             source_ownership_unverified=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
