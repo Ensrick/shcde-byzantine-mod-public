@@ -1,0 +1,58 @@
+{
+  "schema": "cat-first-test-dds-baseline/1",
+  "source": "_work/cataphract-first-test-20261022/bundle1/ByzantineCataphractTest/art",
+  "inventory": {
+    "path": "_work/cataphract-first-test-20261022/bundle1/ByzantineCataphractTest/art/sha256.tsv",
+    "sha256": "f7f2654a554d0c5271d03263c65f318e4acccea310132a9d5117d57fcad9bee6",
+    "bytes": 20830
+  },
+  "release": {
+    "path": "_work/cataphract-first-test-20261022/bundle1/release.json",
+    "sha256": "b9db92a4d286c05b88e83e28bcc960cf7d8879496c7fe9be45747a6a4dc12c0b",
+    "bytes": 127601
+  },
+  "installation": {
+    "path": "_work/cataphract-first-test-20261022/install1/receipts/20261022-223427.json",
+    "sha256": "8af395ff6c026dbeb41bd01232e3282002c0f9e3a49bb9aa07634dcea57d3f48",
+    "bytes": 79022
+  },
+  "frozen": {
+    "path": "art/cataphract/production/full_variants_20261028/inputs.json",
+    "sha256": "c563a7e547003714180efe1d43d5a5da5cd7ea004f25a1e24d6563a64dc7a796",
+    "bytes": 48775
+  },
+  "shader_proof": {
+    "path": "_work/bc7-dds-20261012/root-current-teamcolour-shader-comparison-1/CURRENT_SHADER_COMPARISON.json",
+    "sha256": "96034e2b1995ef3e6e30e38db428faadf4750014c5513168b3eafa9d71fd9df9",
+    "bytes": 4047
+  },
+  "core": {
+    "pipeline.py": {
+      "path": "runtime/troop-dds-20261012/conversion/pipeline.py",
+      "sha256": "bcfd41b6f87bbc9fc009c892f91ad511812acca03e2543dd14051f523469da7e",
+      "bytes": 68063
+    },
+    "quality.py": {
+      "path": "runtime/troop-dds-20261012/conversion/quality.py",
+      "sha256": "6795a66d07d0545da7de1dbc68f2117976b6260a70ce3f0c913bb597c60fe0b1",
+      "bytes": 8013
+    },
+    "mask_policy.py": {
+      "path": "runtime/troop-dds-20261012/conversion/mask_policy.py",
+      "sha256": "161ba8f3f42b999c1faae6159e06b560911088724f626a3e75036a6b155f7a1a",
+      "bytes": 5217
+    },
+    "encoder-pin.json": {
+      "path": "runtime/troop-dds-20261012/conversion/encoder-pin.json",
+      "sha256": "68367ee58e8e31d8f6e3d8aa58b9e2e1158b52c9ba4d13d88b61a6c1337a69d6",
+      "bytes": 619
+    }
+  },
+  "expected": {
+    "actions": 17,
+    "frames": 12032,
+    "pairs": 106,
+    "source_files": 231
+  },
+  "scope": "Accepted one-appearance/both-weapons native source bank only. No full cosmetic scope is removed or completed."
+}

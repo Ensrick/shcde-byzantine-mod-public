@@ -215,7 +215,7 @@ def run_encoder(encoder, source, output, format_name, backend, alpha_weight):
     peak = {}
     with (output / 'encoder.log').open('w', encoding='utf-8') as log:
         process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
-                                   env=dict(os.environ, OMP_NUM_THREADS='1', OMP_THREAD_LIMIT='1'))
+                                   env=dict(os.environ, OMP_NUM_THREADS='1', OMP_THREAD_LIMIT='1'), creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         while process.poll() is None:
             sample = process_memory(process)
             for key, value in (sample or {}).items():
