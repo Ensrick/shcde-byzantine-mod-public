@@ -358,3 +358,59 @@ phase-bank integration remain pending. The full592-view purge pilot initially
 stopped at admission with8.312GiB available versus9.25GiB required and no START
 issued; it was retried after memory recovered. This is not a failed render or
 permission to restart the old233/1504 production job. No installation occurred.
+
+
+## Native closure and remaining full-render limit (2026-11-03)
+
+The qualified lazy image-metadata trial55d64bfe preserves all393 native keys,
+170 source digests, canonical image/material bindings and source guards. It
+uses1154 fast digests/393 new keys with zero fallback in this observed corpus;
+unknown or already-loaded images retain the original getter. Constructor time
+was55.297s versus the earlier75.969s oracle control, with separate-run noise.
+Whole native trial96.767s, peak Job2.072GiB. The opt-in18ebc91b HBP integration
+pins the original oracle and restores source functions on every exit. No image
+pixels or properties change. Evidence: metadata_fast_20261103T073235Z.
+
+PhaseReplay now closes80 isolated banks and80 indexes for one complete preserved
+pose:592 CLY headers and raw decoded payloads match, and all48 CSH packets match
+the frozen original Pillow implementation byte-for-byte. Existing103-bank prefix
+(2,854,862,976bytes), source recipes, checkpoints and indexes remain unchanged.
+Snapshot cleanup removes170 owned objects/meshes with original IDs protected.
+Whole trial270.608s includes two prefix audits and source construction; this is
+not new-render throughput. Peak Job2.543GiB under3.5GiB. This writes test banks,
+not production banks; supervisor bankWriter:false is not a denial of those test
+writes. Evidence: phase_replay_20261103T075940Z. No installation occurred.
+
+Native standard-node variant API807875e5 passes with all temporary materials,
+groups, source references and editor context restored. GPU field equivalence is
+separate and still pending. Native public object.join controls preserve positive
+translation, rotation and uniform scale (maximum position2.384e-7m; normal
+1.314e-7). Nonuniform scaling fails the original-normal requirement (0.259893)
+and remains unsupported/retained individually. The actual occluder planner's
+first constructor trial fails before rendering on an RNA StringProperty
+is_array query; source/cleanup evidence is preserved for a narrow correction.
+Evidence: variant_standard_api_20261103T081402Z,
+join_controls_20261103T071633Z, occluder_native_20261103T084923Z.
+
+Full-inventory default-state trials still fail their first GPU render at5.25
+and5.5GiB hard Job caps. Named allocation logging identifies1,966,080 concurrent
+path slots:652.5MiB main/shadow state requests, separately from748MiB CUDA local
+memory and host/driver allocations. The installed, source-qualified child-only
+CYCLES_CONCURRENT_STATES_FACTOR changes work concurrency without reducing the
+64 samples, resolution, shaders, bounces or exported phases. Factor0.25 completes
+three render groups;0.0625 completes13, then exits11 near the same5.25GiB cap.
+The latter last completed group has32 contexts at1024x446,64 samples,1.579s.
+Before group14 private commit is5286.53MiB, about89.5MiB below cap; the last
+named8MiB texture allocation explicitly succeeds, so the exact failing request
+is unknown. Host free RAM remains above7.64GiB. Private commit and resident use
+are distinct; neither generic GPU errors nor these logs establish exhausted VRAM.
+Evidence: full_alloclog32_20261103T081448Z,
+full_quarter_states_20261103T082325Z,
+full_sixteenth_states_20261103T084213Z. Further cap increases are not the plan.
+
+The45-minute complete installed/launch-verified target remains unmet. Next
+experiments reduce repeated library residency and qualify geometry/material
+sharing; bounded post-release allocator cleanup is a hypothesis, not a proven
+fix. Original approved assets and the stopped233/1504 production bank remain
+preserved. No complete new-render592-view pose, full export, install or launch
+verification has been claimed.

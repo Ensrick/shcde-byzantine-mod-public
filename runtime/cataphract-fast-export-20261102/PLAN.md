@@ -33,7 +33,7 @@ appearance/render workload must be reduced without dropping requested content.
 
 - One hidden owned Blender child; no user/foreign processes stopped.
 - Explicit worker-start token released only after Job assignment and a hard
-  whole-job commit cap, default6GiB. No asset loading before that token.
+  whole-job commit cap; current full-pose pilots use5.25GiB. No asset loading before that token.
 - BelowNormal priority, two physical CPU cores, finite10minute pilot timeout.
 - Sample host physical/caller/system commit floors at4GiB and stop only owned
   descendants. Retain truthful termination and resource evidence, including
