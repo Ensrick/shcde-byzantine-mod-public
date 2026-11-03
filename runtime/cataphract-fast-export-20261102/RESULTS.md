@@ -82,3 +82,73 @@ steps; no phases, directions, variants or approved source quality have been cut.
 Installation remains pending full representation, precision, native team color,
 complete coverage and time/RAM qualification. The installed game must then pass
 its supported silent launch and scripted diagnostics before author GUI review.
+
+## Additional measured gates
+
+The first staged helper reported pre-RNA copy error0. That did not cover
+Blender's object-matrix assignment/readback. Source fixes ee8200564 and
+cd372d15ef now retain both original RNA roundtrips and guard actual clone world
+geometry against original source geometry under the unchanged4e-6 limit.
+The corrected same-film native control (d6e8d5f1) completed99.331s, peak resident
+2.016GiB and Job commit4.385GiB under an actual5.25GiB cap. Its matrices, lights,
+camera and settings match the frozen renderer exactly in both phases. Bounds,
+alpha, team and coverage match exactly; RGB max4.18e-7; native depths differ by
+at most1mm, consistent with float32 accumulation and existing millimetre encoding.
+
+That does not imply full composition passed: the original strict gate finds
+one contact pixel repeated across six appearance requests (18RGB bytes,
+max11), with masks/alpha/extents/shadows exact. Diagnosis identifies an avoidable
+float32 product in frozen depth encoding:29.682500839m becomes29682.5 in a
+float32 multiplication and rounds down, although exact arithmetic rounds29683.
+New encoder f1eaf12af uses float64 scaling before half-even rounding, retaining
+CLY1 layout, bounds, half fields and uncovered sentinel. All125,452 actual values
+match exact rational arithmetic. Both corrected horse arms produce identical
+144 compositions. The old strict failure and changed reference pixel remain
+recorded; whole-reference qualification and production integration are pending.
+
+The no-render assembly control completed182.799s, peak resident2.500GiB and
+Job commit2.625GiB. All40 shared objects, memberships and material graphs match.
+Exact numeric bytes do not all match across separately initialized full and
+selected scenes. Maximum field differences are:
+- `points`: `9.83643588581e-07`.
+- `clone_points`: `9.83643588581e-07`.
+- `stored_matrix`: `2.98023223877e-07`.
+- `clone_matrix`: `2.98023223877e-07`.
+- `triangles`: `0`.
+- `clone_triangles`: `0`.
+
+A same-full-session170-object staged snapshot measurement is being added;
+the40-object subset timing must not be extrapolated as a full-source result.
+
+Image-identity memoization passed every246 logical source checks but saved
+76 of246 decode calls, leaving170 distinct Image decodes:18.391s to17.062s. This is1.078x,
+not a large gain. A separate header oracle validates all170 original image sizes
+and hashes before allowing any decode-free formatter; native measurement is
+pending. It does not remap original image nodes.
+
+EXR ZIP-to-NONE was declined: warm0.2806s ZIP versus0.2899/0.2914s NONE,
+with temporary file bytes0.313MB versus1.732MB. The codec test retained exact
+alpha/team and only the same small RGB/depth roundoff seen in repeat controls;
+no production codec changed.
+
+Plain native1x component composition was declined: four opaque-reference
+holes, alpha error up to50/255. The2x component control has no such holes in
+this pose. A native-color/high-resolution-geometry experiment remains
+unqualified. Its first emission geometry pass lost fixed black surfaces;
+all original failed fields/source remain preserved. A white-emission control
+and separate mesh-light-sampling comparison must establish actual opacity,
+team and depth equivalence before use. No animation phase or appearance was cut.
+
+The actual one-facing six-case shadow test now uses a project-owned C batching
+adapter with licensed Pillow12.3.0 raster routines. Root rebuilt committed
+39c0478e and compared all six raw masks and CSH1 packets exactly:0.3237s original
+versus0.0917s native (3.53x). Covered-bbox optimization9edff705 also passed all
+six byte-exact,0.3491s original versus0.06236s native (5.60x), on separate low
+priority CPU cores. Full-range fuzz and retained failure regressions accompany
+the source. The original raster/projection/encoder remain untouched. These are
+one-pose/facing measurements, not a full-pipeline45-minute result.
+
+Capacity32 remains the default. The explicit source-only63 option uses Blender's
+separate64-slot receiver/blocker namespaces with ID0 reserved, and extends the
+far clip beyond translated contexts. Native table, far-depth precision, memory
+and actual render-call improvement still require the capacity pilot.
