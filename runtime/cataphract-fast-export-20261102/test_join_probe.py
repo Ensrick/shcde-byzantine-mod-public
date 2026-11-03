@@ -2,6 +2,7 @@
 import ast
 import copy
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace as NS
 import unittest
@@ -114,6 +115,60 @@ class ClientMain:
 
 
 class PreservedClientTests(unittest.TestCase):
+    def test_admission_refusal_reports_live_owned_identity_without_relaxing_policy(self):
+        main=ClientMain();owner=subject.OwnedIDs(main.bpy)
+        obj,_,_,_=allocated(main.bpy,owner)
+        obj.name="owned-client-"*30;obj.session_uid=404
+        with self.assertRaisesRegex(RuntimeError, "^Unknown, aliased, stale or externally pinned client ID$") as caught:
+            owner.close(preserved_ids=dict(objects=(obj,)))
+        details=caught.exception.diagnostic
+        self.assertEqual(details["stage"], "client_admission")
+        self.assertEqual(details["kind"], "objects")
+        self.assertEqual(details["pointer"], obj.pointer)
+        self.assertEqual(details["pointer_type"], "int")
+        self.assertIs(details["initial_registration"], False)
+        self.assertIs(details["pyWrapperMatch"], True)
+        self.assertIs(details["seenInRegistration"], False)
+        self.assertEqual(details["pointerInOwnedKinds"], ["objects"])
+        self.assertEqual(details["beforeKinds"], [])
+        self.assertEqual(details["initialClientKinds"], [])
+        for identity in (details["provided"], details["current"]):
+            self.assertEqual(identity["name"], obj.name[:128])
+            self.assertEqual(identity["python_type"], "ID")
+            self.assertIs(identity["use_fake_user"], False)
+            self.assertEqual(identity["session_uid"], 404)
+        self.assertIn(obj.pointer, owner.owned["objects"])
+        self.assertEqual(main.deleted, [])
+        self.assertEqual(json.loads(json.dumps(details, allow_nan=False)), details)
+
+    def test_admission_diagnostics_survive_stale_getters_and_nonfinite_pointer_context(self):
+        def stale_get(self, name):
+            if name in ("name", "use_fake_user", "session_uid") and object.__getattribute__(self, "__dict__").get("stale"):
+                raise ReferenceError("Injected destroyed RNA wrapper")
+            return object.__getattribute__(self, name)
+        stale_type=type("Stale_"+"R"*160, (ID,), {"__getattribute__":stale_get})
+        main=ClientMain();owner=subject.OwnedIDs(main.bpy)
+        obj=stale_type("objects",data=None,users_collection=[])
+        main.bpy.data.objects.append(obj);owner.add("objects",obj);obj.stale=True
+        with self.assertRaisesRegex(RuntimeError, "^Unknown, aliased, stale or externally pinned client ID$") as caught:
+            owner.close(preserved_ids=dict(objects=(obj,)))
+        details=caught.exception.diagnostic
+        self.assertIs(details["pyWrapperMatch"], True)
+        for identity in (details["provided"],details["current"]):
+            self.assertEqual(len(identity["python_type"]),96)
+            for field in ("name", "use_fake_user", "session_uid"):
+                self.assertEqual(identity[field],dict(error="ReferenceError"))
+        self.assertEqual(main.deleted, [])
+        self.assertLess(len(json.dumps(details,allow_nan=False)),4096)
+        main=ClientMain();bad=main.new("materials");bad.pointer=float("nan")
+        with self.assertRaisesRegex(RuntimeError, "^Unknown, aliased, stale or externally pinned client ID$") as caught:
+            subject.OwnedIDs(main.bpy,preserved_ids=dict(materials=(bad,)))
+        details=caught.exception.diagnostic
+        self.assertEqual(details["pointer_type"], "float")
+        self.assertEqual(details["pointer"],dict(type="float"))
+        self.assertIs(details["initial_registration"], True)
+        self.assertEqual(json.loads(json.dumps(details,allow_nan=False)),details)
+
     def test_registered_initial_parking_users_can_grow_and_late_ids_are_explicit(self):
         main = ClientMain();parking = main.new("meshes");slot = main.new("objects", data=parking)
         protected = main.new("materials")

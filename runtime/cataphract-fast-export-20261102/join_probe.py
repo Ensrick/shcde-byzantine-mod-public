@@ -114,6 +114,32 @@ class OwnedIDs:
         if preserved_ids is not None:
             self._initial_clients = self._clients(preserved_ids, initial=True)
 
+    def _client_failure(self,kind,pointer,item,current,seen,initial):
+        """Bounded primitive context at refusal; never alter the admission policy."""
+        def scalar(value):
+            if type(value) is int and not -(2**63)<=value<2**64:return {"type":"int","outside_64bit":True}
+            return value if type(value) in (int,bool,type(None)) else {"type":type(value).__name__[:96]}
+        def identity(value):
+            if value is None:return None
+            result={"python_type":type(value).__name__[:96]}
+            for name in ("name","use_fake_user","session_uid"):
+                try:
+                    value_field=getattr(value,name)
+                    result[name]=value_field[:128] if type(value_field) is str else scalar(value_field)
+                except Exception as error:result[name]={"error":type(error).__name__[:96]}
+            return result
+        valid=type(pointer) is int;live=current.get(pointer) if valid else None
+        error=RuntimeError("Unknown, aliased, stale or externally pinned client ID")
+        error.diagnostic=dict(schema="cat-owned-client-admission/1",stage="client_admission",kind=kind,
+            pointer=scalar(pointer),
+            pointer_type=type(pointer).__name__[:96],initial_registration=initial,
+            provided=identity(item),current=identity(live),pyWrapperMatch=live is item,
+            seenInRegistration=valid and pointer in seen,
+            pointerInOwnedKinds=[name for name,rows in self.owned.items() if valid and pointer in rows],
+            beforeKinds=[name for name,rows in self._client_original.items() if valid and pointer in rows],
+            initialClientKinds=[name for name,rows in self._initial_clients.items() if valid and pointer in rows])
+        return error
+
     def _clients(self, supplied, *, initial=False):
         """Only caller-registered native IDs; never infer clients from Main deltas."""
         if type(supplied) is not dict or set(supplied)-set(CLIENT_KINDS):
@@ -129,7 +155,7 @@ class OwnedIDs:
                 if (type(pointer) is not int or pointer<=0 or pointer in seen or pointer in owned
                         or current.get(pointer) is not item or type(current[pointer]) is not type(item)
                         or item.use_fake_user):
-                    raise RuntimeError("Unknown, aliased, stale or externally pinned client ID")
+                    raise self._client_failure(kind,pointer,item,current,seen,initial)
                 if (not initial and pointer in self._client_original.get(kind,())
                         and pointer not in self._initial_clients.get(kind,{})):
                     raise RuntimeError("Cannot reclassify an original native ID as a client")
