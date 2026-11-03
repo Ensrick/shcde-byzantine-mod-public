@@ -9,12 +9,15 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import traceback
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 MAX_JOB_BYTES = 2 * 1024**3
 MAX_FILE_BYTES = 16 * 1024**2
+MAX_DIFF_BYTES = 64 * 1024
+MAX_TRACE_BYTES = 16 * 1024
 
 
 def need(value, message):
@@ -32,6 +35,72 @@ def publish(path, result):
     pending = path.with_suffix(".pending")
     pending.write_text(json.dumps(primitive(result), indent=2) + "\n", encoding="utf-8")
     pending.replace(path)
+
+
+def source_difference(before, after):
+    """Bounded primitive evidence only; never suppress a differing field."""
+    rows = []; count = 0; used = 0
+    missing = object()
+    def atom(value):
+        if value is missing: return None
+        raw = json.dumps(value, sort_keys=True, allow_nan=False).encode("utf-8")
+        if len(raw) <= 2048: return json.loads(raw)
+        return dict(value_type=type(value).__name__, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    def record(path, left, right):
+        nonlocal count, used
+        count += 1
+        row = dict(path=list(path), before_exists=left is not missing, after_exists=right is not missing,
+            before=atom(left), after=atom(right))
+        size = len(json.dumps(row, allow_nan=False).encode("utf-8"))
+        if len(rows) < 128 and used + size <= MAX_DIFF_BYTES - 2048:
+            rows.append(row); used += size
+    def walk(left, right, path=()):
+        if type(left) is not type(right): record(path, left, right)
+        elif isinstance(left, dict):
+            for key in sorted(set(left) | set(right)):
+                a, b = left.get(key, missing), right.get(key, missing)
+                if a is missing or b is missing: record((*path, key), a, b)
+                else: walk(a, b, (*path, key))
+        elif isinstance(left, list):
+            for i in range(max(len(left), len(right))):
+                a = left[i] if i < len(left) else missing
+                b = right[i] if i < len(right) else missing
+                if a is missing or b is missing: record((*path, i), a, b)
+                else: walk(a, b, (*path, i))
+        elif left != right: record(path, left, right)
+    walk(before, after)
+    result = dict(difference_count=count, records=rows, truncated=len(rows) != count,
+        maximum_bytes=MAX_DIFF_BYTES, maximum_records=128)
+    need(len(json.dumps(result, allow_nan=False).encode("utf-8")) <= MAX_DIFF_BYTES,
+        "Bounded source difference overflow")
+    return result
+
+
+def custom_group_state(source):
+    """Read stored ID properties; NEVER access lazy .cycles RNA getters."""
+    from frozen_pose import _custom_value
+    targets = [(ob.data, "cycles") for ob in source.lights]
+    targets += [(source.scene.world, "cycles"), (source.scene.world, "cycles_visibility")]
+    need(len(targets) <= 10, "Bounded observer property population exceeded")
+    incoming = source.bpy.data.user_map(subset={item for item, _ in targets})
+    result = {}
+    for item, name in targets:
+        keys = tuple(item.keys())
+        present = name in keys
+        result[item.name + "." + name] = dict(pointer=item.as_pointer(), session_uid=int(item.session_uid),
+            users=int(item.users), fake=bool(item.use_fake_user), extra=bool(item.use_extra_user),
+            incoming=sorted((type(user).__name__, user.name, user.as_pointer())
+                for user in incoming.get(item, ())), property_name=name, present=present,
+            value=_custom_value(item[name], 0) if present else None)
+    need(len(json.dumps(result, allow_nan=False).encode("utf-8")) <= MAX_DIFF_BYTES,
+        "Bounded source property observation overflow")
+    return primitive(result)
+
+
+def bounded_traceback():
+    raw = traceback.format_exc().encode("utf-8")
+    return dict(text=raw[-MAX_TRACE_BYTES:].decode("utf-8", errors="ignore"),
+        truncated=len(raw) > MAX_TRACE_BYTES, original_bytes=len(raw), maximum_bytes=MAX_TRACE_BYTES)
 
 
 def native_state(bpy):
@@ -211,8 +280,17 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         source = make_source(bpy, np, cycles, out)
         source.build(); result["phase_order"].append("source_built")
         source_main = factory_snapshot(bpy)
+        observation = dict(groups=dict(before_first=custom_group_state(source)))
+        result["source_observation"] = observation
         original = input_snapshot(source)
         result["source_inputs_before"] = primitive(original)
+        observation["groups"]["after_first"] = custom_group_state(source)
+        repeat = input_snapshot(source)
+        observation["repeat_difference"] = source_difference(original, repeat)
+        observation["repeat_witness_sha256"] = hashlib.sha256(
+            json.dumps(repeat, sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest()
+        observation["groups"]["after_repeat"] = custom_group_state(source)
+        repeat = None
         a, b = source.material_pair
         first, second = source.mesh_objects
         cases = (api.FrozenCase("A", (api.FrozenBinding(first, (a,)), api.FrozenBinding(second, (b,)))),
@@ -234,6 +312,8 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         need(builder.scene is not source.scene and builder.scene.collection is not source.scene.collection
              and builder.scene.node_tree is not source.scene.node_tree, "Scene.copy embedded IDs alias source")
         result["source_inputs_after_build"] = primitive(input_snapshot(source))
+        observation["groups"]["after_build"] = custom_group_state(source)
+        observation["build_difference"] = source_difference(original, result["source_inputs_after_build"])
         need(result["source_inputs_after_build"] == original, "Frozen build changed source IDs/fields/users")
         builder.activate("A"); state_a = read_bindings(builder.scene)
         builder.activate("B"); state_b = read_bindings(builder.scene)
@@ -280,6 +360,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         result["phase_order"].append("loader_closed")
     except BaseException as error:
         result["errors"].append(repr(error))
+        result["failure_traceback"] = bounded_traceback()
         try: result["failure_diagnostic"] = primitive(getattr(error, "diagnostic", None))
         except BaseException as diagnostic: result["failure_observation_error"] = repr(diagnostic)
     finally:

@@ -20,7 +20,11 @@ class Harness:
         self.bpy = NS(app=NS(background=True, version=(4, 4, 0), build_hash=b"05377985c527"))
 
     def snapshot(self, bpy): return dict(live=sorted(self.live))
-    def inputs(self, source): return dict(marker=source.marker)
+    def inputs(self, source):
+        result = dict(marker=source.marker)
+        if self.fault == "first_read_materialization" and source.marker == "untouched":
+            source.marker = "materialized"
+        return result
     def layer(self, scene): return dict(name=scene.name)
     def bindings(self, scene): return dict(case=scene.case, objects=["DATA", "OBJECT"])
 
@@ -88,12 +92,117 @@ class Harness:
             FrozenPoseBuilder=Builder, FrozenPoseLoader=Loader)
 
     def run(self, out):
-        return probe.run_fixture(self.bpy, np, None, out, lambda *args, **kwargs: None,
-            api=self.api(), make_source=self.make_source, factory_snapshot=self.snapshot,
-            input_snapshot=self.inputs, read_bindings=self.bindings, check_layer=self.layer)
+        def groups(source):
+            self.events.append("groups:" + source.marker)
+            return dict(marker=source.marker)
+        with patch.object(probe, "custom_group_state", groups):
+            return probe.run_fixture(self.bpy, np, None, out, lambda *args, **kwargs: None,
+                api=self.api(), make_source=self.make_source, factory_snapshot=self.snapshot,
+                input_snapshot=self.inputs, read_bindings=self.bindings, check_layer=self.layer)
 
 
 class Tests(unittest.TestCase):
+    def test_source_difference_preserves_missing_null_paths_detachment_and_bounds(self):
+        before = dict(light=dict(custom={}), world=dict(custom=dict(cycles=None)), rows=[1])
+        after = dict(light=dict(custom=dict(cycles={})), world=dict(custom={}), rows=[1, None])
+        result = probe.source_difference(before, after)
+        self.assertEqual(result["difference_count"], 3)
+        self.assertFalse(result["truncated"])
+        rows = {tuple(row["path"]): row for row in result["records"]}
+        added = rows[("light", "custom", "cycles")]
+        self.assertEqual((added["before_exists"], added["after_exists"], added["before"], added["after"]),
+                         (False, True, None, {}))
+        removed_null = rows[("world", "custom", "cycles")]
+        self.assertEqual((removed_null["before_exists"], removed_null["after_exists"],
+                          removed_null["before"], removed_null["after"]), (True, False, None, None))
+        self.assertEqual(rows[("rows", 1)]["after"], None)
+        after["light"]["custom"]["cycles"]["late"] = "mutated"
+        self.assertEqual(added["after"], {})
+        many = probe.source_difference({}, {str(i): "x" * 3000 for i in range(200)})
+        self.assertEqual(many["difference_count"], 200)
+        self.assertTrue(many["truncated"])
+        self.assertLess(len(many["records"]), 200)
+        self.assertLessEqual(len(json.dumps(many).encode("utf-8")), 64 * 1024)
+        self.assertEqual(many["records"][0]["after"]["sha256"],
+                         hashlib.sha256(json.dumps("x" * 3000).encode("utf-8")).hexdigest())
+
+    def test_custom_group_observer_uses_stored_properties_without_lazy_rna_getters(self):
+        reads = []
+        class StoredID:
+            def __init__(self, name, pointer, groups):
+                self.name, self.pointer, self.groups = name, pointer, groups
+                self.session_uid, self.users = pointer + 100, 2
+                self.use_fake_user, self.use_extra_user = False, True
+            def as_pointer(self): return self.pointer
+            def keys(self): reads.append((self.name, "keys")); return self.groups.keys()
+            def __getitem__(self, key): reads.append((self.name, key)); return self.groups[key]
+            @property
+            def cycles(self): raise AssertionError("Observer accessed lazy cycles RNA")
+            @property
+            def cycles_visibility(self): raise AssertionError("Observer accessed lazy visibility RNA")
+        light = StoredID("light", 1, {})
+        world = StoredID("world", 2, dict(cycles={}, cycles_visibility=dict(camera=True)))
+        incoming = StoredID("source owner", 3, {})
+        calls = []
+        def user_map(*, subset):
+            calls.append(subset)
+            return {light: {incoming}, world: set()}
+        source = NS(lights=[NS(data=light)], scene=NS(world=world),
+                    bpy=NS(data=NS(user_map=user_map)))
+        result = probe.custom_group_state(source)
+        self.assertEqual(calls, [{light, world}])
+        self.assertNotIn(("light", "cycles"), reads)
+        self.assertEqual(result["light.cycles"]["present"], False)
+        self.assertEqual(result["world.cycles"]["value"], {})
+        self.assertEqual(result["world.cycles_visibility"]["value"], dict(camera=True))
+        self.assertEqual({key: result["light.cycles"][key]
+                          for key in ("pointer", "session_uid", "users", "fake", "extra", "incoming")},
+                         dict(pointer=1, session_uid=101, users=2, fake=False, extra=True,
+                              incoming=[["StoredID", "source owner", 3]]))
+        world.groups["cycles_visibility"]["camera"] = False
+        self.assertEqual(result["world.cycles_visibility"]["value"], dict(camera=True))
+        self.assertLessEqual(len(json.dumps(result).encode("utf-8")), 64 * 1024)
+
+    def test_first_read_materialization_is_observed_but_original_source_guard_still_fails(self):
+        harness = Harness("first_read_materialization")
+        native_traceback = probe.bounded_traceback
+        def trace():
+            harness.events.append("failure.traceback")
+            return native_traceback()
+        with tempfile.TemporaryDirectory() as out, patch.object(probe, "bounded_traceback", trace):
+            result = harness.run(out)
+        self.assertFalse(result["complete"])
+        self.assertTrue(any("Frozen build changed source" in error for error in result["errors"]))
+        self.assertEqual(result["source_inputs_before"], dict(marker="untouched"))
+        self.assertEqual(result["source_inputs_after_build"], dict(marker="materialized"))
+        observed = result["source_observation"]
+        self.assertEqual(observed["groups"], dict(before_first=dict(marker="untouched"),
+            after_first=dict(marker="materialized"), after_repeat=dict(marker="materialized"),
+            after_build=dict(marker="materialized")))
+        self.assertEqual(observed["repeat_difference"]["difference_count"], 1)
+        self.assertEqual(observed["build_difference"]["difference_count"], 1)
+        self.assertEqual(observed["repeat_witness_sha256"], hashlib.sha256(
+            json.dumps(dict(marker="materialized"), sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest())
+        self.assertNotIn("source_inputs_repeat", result)
+        self.assertNotIn("builder.write", harness.events)
+        self.assertNotIn("loader.construct", harness.events)
+        self.assertLess(harness.events.index("failure.traceback"), harness.events.index("builder.close"))
+        self.assertLess(harness.events.index("builder.close"), harness.events.index("source.close"))
+        self.assertIn("Frozen build changed source", result["failure_traceback"]["text"])
+        self.assertEqual(harness.source.marker, "materialized")  # No source restoration.
+        self.assertEqual(harness.live, set())
+        self.assertTrue(result["final_factory_exact"])
+
+    def test_failure_traceback_is_bounded_without_losing_primary_failure_tail(self):
+        try:
+            raise RuntimeError("x" * 20000 + " exact primary tail")
+        except RuntimeError:
+            result = probe.bounded_traceback()
+        self.assertTrue(result["truncated"])
+        self.assertGreater(result["original_bytes"], 16 * 1024)
+        self.assertLessEqual(len(result["text"].encode("utf-8")), 16 * 1024)
+        self.assertIn("exact primary tail", result["text"])
+
     def test_actual_orchestration_closes_source_before_second_clean_loader_stage(self):
         harness = Harness()
         with tempfile.TemporaryDirectory() as out: result = harness.run(out)
