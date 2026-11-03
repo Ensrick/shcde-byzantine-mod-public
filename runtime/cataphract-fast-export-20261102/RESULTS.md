@@ -711,3 +711,53 @@ bit-exact stock Combined references and protected Main/source/context cleanup.
 Supervisor2.620s, Job312602624bytes. This asset-free fixture establishes only
 the native lifetime mechanism; real actor persistence and quality are separate.
 Evidence: pose_api_20261103T151914Z. The45-minute goal remains unmet.
+
+## Accepted first-test DDS bank, 2026-11-03
+
+The separate accepted first-test bank has completed conversion:17 motions,
+12032 directional frames,106 paired atlases/212 BC7 pages. This is one approved
+appearance with both weapons, not the outstanding full cosmetic expansion.
+The supervised full conversion takes485.388s with peak Job743325696bytes;
+all12032 frame gates pass the existing policy. Source PNGs, frame metadata,
+shader/code bookends and original inventory remain unchanged. Closed output
+has233 files/833275485bytes, inventory30fe2b135b8859ec3dd7418f3934b56378915ea1490ec662a4d2b8c7119e14cf.
+Actual compressed texture payload is832569344bytes,75% below its RGBA32
+equivalent; this is not a measured game-memory or startup improvement.
+Evidence: _work/cataphract-dds-20261103/full_20261103T163805Z/numeric/RESULT.json
+and native_composer_source/DDS_FULL_INDEPENDENT_AUDIT.json.
+
+The managed loader fixture compiles but its initial execution rejects its own
+dds-bank.tsv marker through SafeRelative. The214-check failure is preserved in
+_work/cataphract-first-test-dds-20261103/managed_20261103T171312Z. A minimal
+marker-path correction and actual fixture rerun precede the shipping build.
+The maintained release route now supports the additive art_dds sibling bank,
+fresh baseline/ABI/currency gates and the existing transaction/rollback.
+Shipping qualification, installation, actual DDS activation and silent launch
+time/RAM remain pending. Do not repeat the completed conversion for a loader fix.
+
+## Persistent geometry and render reuse remain experiments
+
+Action-level direct readback completes96/97/96 with one outer Cycles session,
+source/image/Exec/ownership cleanup and bounded peak Job4796751872bytes. Repeat
+96 has sparse RGB/depth differences; full cosmetic quality remains unqualified.
+The heavy action-end qualification guard is not production per-pose overhead.
+Evidence: action_reuse_20261103T154044Z and action_readback_source/NATIVE_REUSE_AUDIT.json.
+
+The persistent arena's tiny native fixture preserves actual Object/Mesh IDs,
+typed local fields, all8 facing assignments and complete cleanup. Full-actor
+warm updates take about0.94s rather than the24.77s cold build, but its native
+trial fails final protected material-user counts. The diagnostic retry170122
+also fails persistent-versus-fresh attrs/UV for two Poll_Face_Armor descriptors.
+No missing/new Main IDs are reported;347 material user-count changes require
+incoming-reference provenance. Eight saved samples retain fake users and exact
+identity. No fake-user exception, numeric tolerance or production promotion is
+justified. Evidence: actor_warm_20261103T162833Z, actor_warm_20261103T170122Z,
+native_composer_source/OWNER_170122_READONLY_AUDIT.json. A bounded causal probe
+is being prepared; the old233/1504 bank remains preserved and stopped.
+
+The shield-response API-only fixture165308 now preserves exact source/users,
+context and complete Main cleanup. The actual five-render shield trial172354
+is refused before START:7.63GiB physical available versus8.5GiB required by its
+4.5GiB hard cap plus unchanged4GiB reserve. It has no native quality/timing
+result. Neither API success nor workload-count estimates establish the required
+under45-minute full export.

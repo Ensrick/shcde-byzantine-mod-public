@@ -69,3 +69,15 @@ final JSON/cleanup path, including rejected foreign owners. These fixtures prove
 API behavior only; complete source, appearance, render and export checks remain
 separate. Retain raw fields for any digest that must diagnose a future mismatch.
 Do not repeat a full actor trial merely to rediscover an unmeasured API failure.
+
+## Current promotion gates, 2026-11-03
+
+The accepted one-appearance first-test DDS conversion is complete in8m05s,
+peak709MiB Job. Preserve and reuse that verified bank while qualifying its
+loader; do not rerender or reconvert it for a runtime fix. After managed checks,
+use the maintained committed-source release, existing locked transaction and
+rollback, then actual supported silent launch to measure startup and memory.
+The all-appearance export remains a separate open gate. Persistent geometry
+still needs causal source-field and final material-user cleanup proof; shield
+lighting reuse still needs actual renders. No multi-hour full export restarts
+until measured complete-path quality and throughput justify the45-minute target.
