@@ -408,10 +408,17 @@ class _Pool:
         self.render_catalog.prepare_pose()
 
     def _boxes(self, entries):
-        boxes = {}
+        boxes, projected = {}, {}
         for entry in entries:
             key, face = self.entry_views[entry]
             case = self.base_cases[key]
+            # One invocation has one immutable pose and camera. Paint/finish
+            # changes do not change these same source points or facing.
+            projection_key = (face, tuple(sorted(name for name in case["objects"]
+                if case["groups"][name] == case["role"])))
+            if projection_key in projected:
+                boxes[entry] = projected[projection_key]
+                continue
             rot = np.array(Matrix.Rotation(math.radians((3-face)*45), 4, "Z"))[:3, :3]
             points = np.vstack([self.cam.to_px(self.points[name]@rot.T) for name in case["objects"]
                                 if case["groups"][name] == case["role"]])
@@ -420,6 +427,7 @@ class _Pool:
             if not (left > 1 and top > 1 and right < self.cam.W-1 and bottom < self.cam.H-1):
                 raise RuntimeError((entry, "native canvas", left, top, right, bottom))
             boxes[entry] = left, top, right-left, bottom-top
+            projected[projection_key] = boxes[entry]
         return boxes
 
     def _ensure_slots(self, count):
