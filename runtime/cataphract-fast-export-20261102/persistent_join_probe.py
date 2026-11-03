@@ -212,7 +212,8 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
         need(len(set(slot_ids))==1,"Persistent pool object slots were replaced")
         need(result["cold_native_join_calls"]==1 and arena.refreshes==2,"Expected one cold join and two warm updates")
         result.update(persistent_object_mesh_ids_exact=True,pool_slot_ids_exact=True,warm_refreshes=arena.refreshes,
-            current_source_fields_exact=True,packed_and_decoded_custom_normals_exact=True,original96_recovered_exact=True)
+            current_source_fields_exact=True,packed_and_decoded_custom_normals_exact=True,original96_recovered_exact=True,
+            arena_pose_timings=list(arena.timings),numeric_retained_bytes=arena.bytes)
         result["pool_close"]=cap.close()
         need(result["pool_close"]["complete"],"Persistent pool close failed")
         need({name:signature(obj) for name,obj in sources.items()}==original,"Original source geometry/material/attributes changed")
