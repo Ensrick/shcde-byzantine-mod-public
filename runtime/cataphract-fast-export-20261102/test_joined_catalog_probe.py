@@ -38,5 +38,30 @@ class Tests(unittest.TestCase):
             with self.assertRaises(RuntimeError):probe.publish(path,dict(value="x"*(256*1024)))
             with self.assertRaises(ValueError):probe.publish(path,dict(value=float("nan")))
 
+    def test_negative_requires_its_actual_owner_stage_and_preserves_diagnostic(self):
+        error=RuntimeError("Owned join object has foreign data/users")
+        error.diagnostic=dict(kind="objects",pointer=123)
+        receipt=probe.expected_rejection(error,"Owned join object has foreign data/users","Foreign owner")
+        self.assertTrue(receipt["intended_stage_verified"])
+        self.assertEqual(receipt["diagnostic"],error.diagnostic)
+        for unrelated in (None,RuntimeError("Unknown, aliased, stale or externally pinned client ID"),ValueError("Owned join object has foreign data/users")):
+            with self.subTest(error=unrelated),self.assertRaisesRegex(RuntimeError,"intended stage"):
+                probe.expected_rejection(unrelated,"Owned join object has foreign data/users","Foreign owner")
+
+    def test_wrong_negative_stage_always_cleans_injection_and_preserves_primary(self):
+        events=[];original=RuntimeError("Unknown, aliased, stale or externally pinned client ID")
+        def operation():raise original
+        with self.assertRaisesRegex(RuntimeError,"intended stage") as caught:
+            probe.rejection_probe(operation,"Owned join object has foreign data/users","Foreign owner",
+                lambda:events.append("verify"),lambda:events.append("cleanup"))
+        self.assertIs(caught.exception.__cause__,original)
+        self.assertEqual(events,["cleanup"])
+        secondary=OSError("cleanup failure")
+        def cleanup():raise secondary
+        with self.assertRaises(BaseExceptionGroup) as grouped:
+            probe.rejection_probe(operation,"Owned join object has foreign data/users","Foreign owner",lambda:None,cleanup)
+        self.assertIs(grouped.exception.exceptions[0].__cause__,original)
+        self.assertIs(grouped.exception.exceptions[1],secondary)
+
 
 if __name__=="__main__":unittest.main()

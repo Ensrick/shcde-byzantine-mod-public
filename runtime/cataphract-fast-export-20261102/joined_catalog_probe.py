@@ -26,6 +26,31 @@ def publish(path,value):
     path.write_text(raw,encoding="utf-8")
 
 
+def expected_rejection(error, prefix, label):
+    """A refusal at an earlier admission stage cannot prove a later negative."""
+    if not isinstance(error, RuntimeError) or not str(error).startswith(prefix):
+        raise RuntimeError(label+" was not rejected at its intended stage: "+repr(error)) from error
+    return dict(error=repr(error), diagnostic=getattr(error,"diagnostic",None), intended_stage_verified=True)
+
+
+def rejection_probe(call, prefix, label, verify, cleanup):
+    """Always release this fixture's injection; preserve its original failure."""
+    primary=None;receipt=None
+    try:
+        caught=None
+        try:call()
+        except RuntimeError as error:caught=error
+        receipt=expected_rejection(caught,prefix,label)
+        verify()
+    except BaseException as error:primary=error
+    try:cleanup()
+    except BaseException as secondary:
+        if primary is not None:raise BaseExceptionGroup("Fixture negative and injection cleanup failed",[primary,secondary])
+        raise
+    if primary is not None:raise primary
+    return receipt
+
+
 def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
     from hybrid_batch import _Pool,TRANSFORMS,TILED
     from joined_render_catalog import JoinedRenderCatalog,capture_layout,matrix_values,matrix_delta
@@ -72,7 +97,10 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
             joiner=OccluderJoin.__new__(OccluderJoin)
             joiner.owner=self.ids;joiner.bpy=bpy;joiner.frame=cap.phase
             events=[];joiner.diagnostic=events.append
-            obj=joiner._join_common(objects,dict(scope="Controlled nonidentity two-triangle frame history"))
+            input_objects=[dict(pointer=item.as_pointer(),name=item.name,
+                type=type(item).__name__,session_uid=getattr(item,"session_uid",None)) for item in objects]
+            obj=joiner._join_common(objects,dict(scope="Controlled nonidentity two-triangle frame history",
+                input_objects=input_objects))
             mesh=obj.data
             need(sorted(tuple(vertex.co) for vertex in mesh.vertices)==sorted(local_before),
                 "Native identity-local join changed controlled local vertices")
@@ -90,6 +118,8 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
             anchor=matrix_values(cap.clones["hidden_a"].matrix_world)
             restored=matrix_values(obj.matrix_world)
             result.setdefault("native_join_frame_history",[]).append(dict(phase=cap.phase,
+                input_objects=input_objects,active_object=dict(pointer=obj.as_pointer(),name=obj.name,
+                    type=type(obj).__name__,session_uid=getattr(obj,"session_uid",None)),
                 prototype_matrix=restored,anchor_current_matrix=anchor,
                 anchor_snapshot_matrix=matrix_values(cap.matrices["hidden_a"]),
                 prototype_anchor_max_abs_delta=matrix_delta(restored,anchor),
@@ -99,7 +129,13 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
                 render_calls=0,source_frame=cap.phase,scope="Controlled two-triangle protocol fixture; not actor join proof")
 
         def close(self,*,preserved_ids=None):
-            receipt=self.ids.close(preserved_ids=preserved_ids)
+            try:receipt=self.ids.close(preserved_ids=preserved_ids)
+            except BaseException as error:
+                attempts=result.setdefault("owner_close_failures",[])
+                if len(attempts)<8:
+                    attempts.append(dict(phase=self.cap.phase,error=repr(error),
+                        diagnostic=getattr(error,"diagnostic",None)))
+                raise
             self.close_receipts.append(receipt)
             self.render_descriptors.clear();self.case_descriptors.clear()
             self.prototype=self.material=None
@@ -196,22 +232,26 @@ def run_fixture(bpy,np,Matrix,out,*,before_alloc=None):
 
         # Unknown new IDs must fail before the join owner's first deletion.
         unknown=outer.add("materials",bpy.data.materials.new("CAT_Catalog_Unknown_Negative"))
-        owner_ids=set(owners[0].ids.owned["objects"])
-        try:cap.render_catalog.release_pose()
-        except RuntimeError:result["unknown_new_id_rejected"]=True
-        else:raise RuntimeError("Unknown new material was admitted as a client")
-        need(owner_ids<={obj.as_pointer() for obj in bpy.data.objects},"Unknown-ID rejection deleted owned prototypes")
-        pointer=unknown.as_pointer();need(unknown.users==0,"Unknown fixture material acquired users")
-        bpy.data.materials.remove(unknown,do_unlink=False);outer.owned["materials"].remove(pointer)
+        # The operator already consumed some constructor input IDs. Preserve
+        # exactly the owned IDs that are LIVE at this control's entry, without
+        # reclassifying any caller or changing the owner's own admission rules.
+        owner_ids=set(owners[0].ids.owned["objects"])&{obj.as_pointer() for obj in bpy.data.objects}
+        def preserved():
+            need(owner_ids<={obj.as_pointer() for obj in bpy.data.objects},"Negative rejection deleted live owned prototypes")
+        def remove_unknown():
+            pointer=unknown.as_pointer();need(unknown.users==0,"Unknown fixture material acquired users")
+            bpy.data.materials.remove(unknown,do_unlink=False);outer.owned["materials"].remove(pointer)
+        result["unknown_new_id_rejection"]=rejection_probe(cap.render_catalog.release_pose,
+            "Unexpected/missing native ID;", "Unknown new material",preserved,remove_unknown)
+        result["unknown_new_id_rejected"]=True
 
         # Even a registered primary material may not retain a joined prototype.
         primary=next(iter(cap.tile_mats.values()))[0]
         node=primary.node_tree.nodes.new("ShaderNodeTexCoord");node.object=owners[0].prototype
-        try:cap.render_catalog.release_pose()
-        except RuntimeError:result["registered_client_foreign_owner_rejected"]=True
-        else:raise RuntimeError("Registered client retaining a prototype was admitted")
-        need(owner_ids<={obj.as_pointer() for obj in bpy.data.objects},"Foreign-owner rejection deleted owned prototypes")
-        primary.node_tree.nodes.remove(node)
+        result["registered_client_foreign_owner_rejection"]=rejection_probe(cap.render_catalog.release_pose,
+            "Owned join object has foreign data/users", "Registered client retaining a prototype",preserved,
+            lambda:primary.node_tree.nodes.remove(node))
+        result["registered_client_foreign_owner_rejected"]=True
         cap.render_catalog.release_pose()
         cap.phase=97;cap.render_catalog.prepare_pose()
         cap._stage_pool(["horse_Bay__face_4"])
