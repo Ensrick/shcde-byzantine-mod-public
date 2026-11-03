@@ -16,7 +16,7 @@ import sys
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 import shield_cache_probe as probe
@@ -151,9 +151,46 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(row["corner_normals"]["shape"],[3,3])
         self.assertEqual(row["uvs"][0]["data"]["shape"],[3,2])
         self.assertEqual(row["sprite_team"]["dtype"],"float32")
-        self.assertEqual(set(arrays),{"a_world","a_triangles"})
+        records={name:row[name] for name in ("world","triangles","positions","loops","edges","material_indices",
+            "smooth","corner_normals","sharp_edges","sharp_faces","sprite_team")}
+        records["uv0"]=row["uvs"][0]["data"]
+        self.assertEqual(set(arrays),{"a_"+name for name in records})
+        for name,metadata in records.items():
+            raw=arrays["a_"+name]
+            self.assertEqual(metadata["shape"],list(raw.shape))
+            if "dtype"in metadata:self.assertEqual(metadata["dtype"],str(raw.dtype))
+            self.assertEqual(metadata["sha256"],hashlib.sha256(raw.tobytes()).hexdigest())
         np.testing.assert_array_equal(arrays["a_world"],world)
         np.testing.assert_array_equal(arrays["a_triangles"],tri)
+
+    def test_all_raw_geometry_fields_survive_npz_roundtrip_exactly(self):
+        arrays={};world=np.array([[0.,0.,0.],[1.,.5,.25]],dtype=np.float64);tri=np.array([[0,1,0]],dtype=np.int32)
+        probe.mesh_record(mesh_fields(),world,tri,np,arrays,"s0")
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"phase.npz";np.savez_compressed(path,**arrays)
+            with np.load(path,allow_pickle=False) as restored:
+                self.assertEqual(set(restored.files),set(arrays))
+                for key,expected in arrays.items():
+                    actual=restored[key]
+                    self.assertEqual((actual.shape,actual.dtype),(expected.shape,expected.dtype))
+                    self.assertEqual(actual.tobytes(),expected.tobytes())
+
+    def test_raw_field_and_phase_budgets_refuse_before_allocation_or_native_read(self):
+        class HugeField:
+            reads=0
+            def __len__(self):return 64*2**20//12+1
+            def foreach_get(self,*args):self.reads+=1;raise AssertionError("Oversized native read")
+        for oversized_field in (True,False):
+            with self.subTest(oversized_field=oversized_field):
+                mesh=mesh_fields();huge=HugeField()
+                if oversized_field:mesh.vertices=huge
+                arrays={} if oversized_field else {"prior":NS(nbytes=384*2**20-64)}
+                allocator=Mock(side_effect=AssertionError("Budget must precede np.empty"))
+                bounded_np=NS(dtype=np.dtype,float64=np.float64,float32=np.float32,int32=np.int32,bool_=np.bool_,asarray=np.asarray,empty=allocator)
+                world=np.zeros((2,3),dtype=np.float64);tri=np.array([[0,1,0]],dtype=np.int32)
+                with self.assertRaisesRegex(RuntimeError,"64MiB|384MiB"):
+                    probe.mesh_record(mesh,world,tri,bounded_np,arrays,"s0")
+                allocator.assert_not_called();self.assertEqual(huge.reads,0)
 
     def test_comparison_reports_case_material_origin_and_geometry_categories_honestly(self):
         expected=dict(cases={"shield":dict(materials=["native"]),"horse":{}},phases={"0":{"token":{"uv":"same"}}})

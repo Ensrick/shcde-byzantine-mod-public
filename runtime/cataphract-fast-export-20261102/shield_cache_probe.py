@@ -81,27 +81,36 @@ def material_record(cap, material, image_memo=None):
 
 
 def mesh_record(mesh, world_points, triangles, np, arrays, key):
-    def field(collection, property, columns, dtype):
+    def retain(label, result):
+        # Raw fields are evidence for a failed exact digest, never a tolerance.
+        if result.nbytes > 64*2**20 or sum(a.nbytes for a in arrays.values())+result.nbytes > 384*2**20:
+            raise RuntimeError("Raw geometry proof exceeds64MiB field/384MiB phase")
+        arrays[key+"_"+label] = result
+    def field(label, collection, property, columns, dtype):
+        size = len(collection)*columns*np.dtype(dtype).itemsize
+        if size > 64*2**20 or sum(a.nbytes for a in arrays.values())+size > 384*2**20:
+            raise RuntimeError("Raw geometry proof exceeds64MiB field/384MiB phase")
         result = np.empty(len(collection)*columns, dtype=dtype)
         collection.foreach_get(property, result)
         result = result.reshape(len(collection), columns) if columns != 1 else result
+        retain(label, result)
         return dict(shape=list(result.shape), dtype=str(result.dtype), sha256=hashlib.sha256(result.tobytes()).hexdigest())
     points = np.asarray(world_points, dtype=np.float64)
-    arrays[key+"_world"] = points
-    arrays[key+"_triangles"] = triangles
+    retain("world", points)
+    retain("triangles", triangles)
     return dict(world=dict(shape=list(points.shape), sha256=hashlib.sha256(points.tobytes()).hexdigest()),
         triangles=dict(shape=list(triangles.shape), sha256=hashlib.sha256(triangles.tobytes()).hexdigest()),
-        positions=field(mesh.vertices,"co",3,np.float32), loops=field(mesh.loops,"vertex_index",1,np.int32),
-        edges=field(mesh.edges,"vertices",2,np.int32),
-        material_indices=field(mesh.polygons,"material_index",1,np.int32),
-        smooth=field(mesh.polygons,"use_smooth",1,np.bool_),
-        corner_normals=field(mesh.corner_normals,"vector",3,np.float32),
-        sharp_edges=field(mesh.attributes["sharp_edge"].data,"value",1,np.bool_) if "sharp_edge" in mesh.attributes else None,
-        sharp_faces=field(mesh.attributes["sharp_face"].data,"value",1,np.bool_) if "sharp_face" in mesh.attributes else None,
+        positions=field("positions",mesh.vertices,"co",3,np.float32), loops=field("loops",mesh.loops,"vertex_index",1,np.int32),
+        edges=field("edges",mesh.edges,"vertices",2,np.int32),
+        material_indices=field("material_indices",mesh.polygons,"material_index",1,np.int32),
+        smooth=field("smooth",mesh.polygons,"use_smooth",1,np.bool_),
+        corner_normals=field("corner_normals",mesh.corner_normals,"vector",3,np.float32),
+        sharp_edges=field("sharp_edges",mesh.attributes["sharp_edge"].data,"value",1,np.bool_) if "sharp_edge" in mesh.attributes else None,
+        sharp_faces=field("sharp_faces",mesh.attributes["sharp_face"].data,"value",1,np.bool_) if "sharp_face" in mesh.attributes else None,
         uvs=[dict(name=uv.name,active_render=uv.active_render,active_clone=uv.active_clone,
-                  data=field(uv.data,"uv",2,np.float32)) for uv in mesh.uv_layers],
+                  data=field("uv"+str(index),uv.data,"uv",2,np.float32)) for index,uv in enumerate(mesh.uv_layers)],
         texspace=dict(auto=mesh.use_auto_texspace,location=list(mesh.texspace_location),size=list(mesh.texspace_size)),
-        sprite_team=field(mesh.attributes["sprite_team"].data,"value",1,np.float32) if "sprite_team" in mesh.attributes else None)
+        sprite_team=field("sprite_team",mesh.attributes["sprite_team"].data,"value",1,np.float32) if "sprite_team" in mesh.attributes else None)
 
 
 def source_tokens(cap):

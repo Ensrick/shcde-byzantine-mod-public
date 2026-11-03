@@ -267,6 +267,39 @@ class Environment:
 
 
 class CacheTests(unittest.TestCase):
+    def test_exact_readonly_struct_rna_type_is_schema_even_when_fake_is_id(self):
+        env=Environment()
+        class SchemaOwner(RNA):
+            @property
+            def bl_rna(self):return self.schema
+        # Deliberately inherits the fake ID class: this reproduces the old
+        # isinstance(item, bpy.types.ID) rejection instead of bypassing it.
+        class StructRNA(ID):pass
+        owner=SchemaOwner();schema=StructRNA(env,"Object schema","schemas")
+        prop=NS(type="POINTER",identifier="rna_type",is_readonly=True,fixed_type=NS(identifier="Struct"))
+        schema.properties=[prop];owner.schema=schema;owner.rna_type=schema
+        self.assertIsInstance(owner.rna_type,env.types.ID)
+        cache._pointers(owner,env,lambda *args:False)
+
+    def test_rna_type_lookalikes_and_unknown_real_id_pointers_remain_rejected(self):
+        env=Environment()
+        class SchemaOwner(RNA):
+            @property
+            def bl_rna(self):return self.schema
+        for fault in ("writable","wrong_fixed_type","wrong_schema_pointer","real_main_id","other_property"):
+            with self.subTest(fault=fault):
+                owner=SchemaOwner();schema=ID(env,"Expected schema","schemas")
+                prop=NS(type="POINTER",identifier="rna_type",is_readonly=True,fixed_type=NS(identifier="Struct"))
+                schema.properties=[prop];owner.schema=schema;owner.rna_type=schema
+                if fault=="writable":prop.is_readonly=False
+                elif fault=="wrong_fixed_type":prop.fixed_type=NS(identifier="Object")
+                elif fault=="wrong_schema_pointer":owner.rna_type=ID(env,"Different schema","schemas")
+                elif fault=="real_main_id":owner.rna_type=Object(env,"rna_type")
+                else:
+                    prop.identifier="unknown_target";owner.unknown_target=Object(env,"ordinary dependency")
+                with self.assertRaisesRegex(cache.UnsupportedLibrary,"Unknown ID dependency"):
+                    cache._pointers(owner,env,lambda *args:False)
+
     def test_private_dependency_injection_retains_original_code_and_globals(self):
         env=Environment(); candidate=env.cache(enabled=True)
         self.assertIs(candidate._selector.__code__, env.original_select.__code__)

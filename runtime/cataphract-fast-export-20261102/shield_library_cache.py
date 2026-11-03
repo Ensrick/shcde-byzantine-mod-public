@@ -46,6 +46,13 @@ def _pointers(owner, bpy, allowed):
     for prop in owner.bl_rna.properties:
         if prop.type == "POINTER":
             item = getattr(owner, prop.identifier)
+            # RNA's schema is metadata, not a Blender Main ownership edge.
+            # Require the actual owner schema identity; a similarly named ID
+            # property or another Struct must still pass the normal ID gate.
+            if (prop.identifier == "rna_type" and prop.is_readonly is True
+                    and getattr(prop.fixed_type, "identifier", None) == "Struct"
+                    and item.as_pointer() == owner.bl_rna.as_pointer()):
+                continue
             if isinstance(item, bpy.types.ID) and item != owner and not allowed(prop.identifier, item):
                 raise UnsupportedLibrary("Unknown ID dependency: "+prop.identifier)
     _properties(owner, bpy)
