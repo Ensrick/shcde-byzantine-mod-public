@@ -101,6 +101,105 @@ worker = importlib.util.module_from_spec(worker_spec); worker_spec.loader.exec_m
 
 
 class Tests(unittest.TestCase):
+    def test_exact_matrix_partition_never_rounds_nearby_or_signed_zero_frames(self):
+        matrix=np.eye(4);near=matrix.copy();near[0,3]=1e-12
+        self.assertNotEqual(subject.matrix_key(matrix),subject.matrix_key(near))
+        negative=matrix.copy();negative[0,1]=-0.
+        self.assertNotEqual(subject.matrix_key(matrix),subject.matrix_key(negative))
+        for value in (np.eye(3),np.full((4,4),np.nan)):
+            with self.assertRaises(ValueError):subject.matrix_key(value)
+
+    def test_common_local_join_publishes_before_operator_restores_live_owned_frames_and_refuses_others(self):
+        from contextlib import nullcontext
+        for failure in (None,"operator","different_frame","foreign"):
+            class Obj:
+                def __init__(self,pointer):self.pointer=pointer;self.matrix_world=np.diag([.64,.64,.64,1.])
+                def as_pointer(self):return self.pointer
+            objects=[Obj(11),Obj(12)];original=[obj.matrix_world.copy() for obj in objects]
+            if failure=="different_frame":objects[1].matrix_world[0,3]=1e-12
+            live=list(objects);events=[]
+            with tempfile.TemporaryDirectory() as directory:
+                reporter=worker.GroupDiagnostics(Path(directory))
+                class Join:
+                    def poll(self):return True
+                    def __call__(self,*args):
+                        events.append("join")
+                        data=json.loads((Path(directory)/"GROUP_DIAGNOSTICS.json").read_text())
+                        self_test.assertEqual(data["events"][-1]["stage"],"before_join")
+                        for obj in objects:np.testing.assert_array_equal(obj.matrix_world,np.eye(4))
+                        if failure=="operator":raise RuntimeError("injected operator")
+                        live.remove(objects[1]);return {"FINISHED"}
+                self_test=self
+                owner=subject.OccluderJoin.__new__(subject.OccluderJoin)
+                owner.frame=96;owner.diagnostic=reporter
+                owner.owner=NS(owned={"objects":{11} if failure=="foreign" else {11,12}})
+                owner.bpy=NS(data=NS(objects=live),ops=NS(object=NS(join=Join())),
+                    context=NS(view_layer=NS(update=lambda:None),temp_override=lambda **kw:nullcontext()))
+                with patch.dict(sys.modules,{"mathutils":NS(Matrix=NS(Identity=lambda n:np.eye(n)))}):
+                    if failure:
+                        with self.assertRaises(RuntimeError):owner._join_common(objects,{"group":"test","members":["a","b"]})
+                    else:
+                        self.assertIs(owner._join_common(objects,{"group":"test","members":["a","b"]}),objects[0])
+                if failure in ("different_frame","foreign"):self.assertNotIn("join",events)
+                if failure in (None,"operator"):
+                    for obj in live:np.testing.assert_array_equal(obj.matrix_world,original[objects.index(obj)])
+
+    def test_bounded_group_diagnostics_and_normal_failure_keep_primary_and_worst_corner(self):
+        original=record();candidate=copy.deepcopy(original);candidate.normal[0,0]=3.93e-5
+        with self.assertRaises(RuntimeError) as caught:subject.compare_records(original,candidate)
+        error=caught.exception
+        self.assertEqual(error.diagnostic["normal_atol"],2e-5)
+        self.assertEqual(error.diagnostic["worst_corners"]["normal"]["source_loop_key"],[1,10])
+        with tempfile.TemporaryDirectory() as directory:
+            reporter=worker.GroupDiagnostics(Path(directory));owner=subject.OccluderJoin.__new__(subject.OccluderJoin)
+            owner.frame=96;owner.diagnostic=reporter
+            owner._failed({"group":"cohort_0","members":["body"]},error)
+            path=Path(directory)/"GROUP_DIAGNOSTICS.json";before=path.read_bytes()
+            self.assertEqual(json.loads(before)["events"][0]["proof"]["worst_corners"]["normal"]["source_loop_key"],[1,10])
+            with patch.object(reporter,"MAX_EVENTS",1):
+                with self.assertRaises(RuntimeError):reporter({"stage":"before_join"})
+            self.assertEqual(path.read_bytes(),before)
+            with patch.object(reporter,"MAX_BYTES",1):
+                with self.assertRaises(RuntimeError):reporter({"stage":"before_join"})
+            self.assertEqual(path.read_bytes(),before)
+            with patch.object(worker,"publish",side_effect=OSError("injected storage")):
+                owner._failed({"group":"cohort_0"},error)
+            self.assertIn("injected storage",str(error.__notes__))
+            self.assertEqual(path.read_bytes(),before)
+
+    def test_each_live_owned_restore_and_final_update_are_attempted_after_a_setter_failure(self):
+        from contextlib import nullcontext
+        for operator_failure in (False,True):
+            events=[];frame=np.diag([.64,.64,.64,1.])
+            class Obj:
+                def __init__(self,pointer):self.pointer=pointer;self._matrix=frame.copy()
+                def as_pointer(self):return self.pointer
+                @property
+                def matrix_world(self):return self._matrix
+                @matrix_world.setter
+                def matrix_world(self,value):
+                    identity=np.array_equal(value,np.eye(4));events.append(("identity" if identity else "restore",self.pointer))
+                    if not identity and self.pointer==11:raise OSError("injected restore11")
+                    self._matrix=np.array(value)
+            objects=[Obj(11),Obj(12)]
+            class Join:
+                def poll(self):return True
+                def __call__(self,*args):
+                    if operator_failure:raise ValueError("injected primary operator")
+                    return {"FINISHED"}
+            owner=subject.OccluderJoin.__new__(subject.OccluderJoin)
+            owner.frame=96;owner.diagnostic=None;owner.owner=NS(owned={"objects":{11,12}})
+            owner.bpy=NS(data=NS(objects=objects),ops=NS(object=NS(join=Join())),
+                context=NS(view_layer=NS(update=lambda:events.append(("update",0))),temp_override=lambda **kw:nullcontext()))
+            with patch.dict(sys.modules,{"mathutils":NS(Matrix=NS(Identity=lambda n:np.eye(n)))}):
+                with self.assertRaises(ValueError if operator_failure else OSError) as caught:
+                    owner._join_common(objects,{"group":"test"})
+            self.assertIn(("restore",12),events);self.assertEqual(events[-1],("update",0))
+            np.testing.assert_array_equal(objects[1].matrix_world,frame)
+            if operator_failure:
+                self.assertEqual(str(caught.exception),"injected primary operator")
+                self.assertIn("injected restore11",str(caught.exception.__notes__))
+
     def test_render_control_readback_is_scalar_readonly_and_never_guesses_absent_defaults(self):
         scene=NS(name="Original",frame_current_final=96.25,
             cycles=NS(max_bounces=7,diffuse_bounces=2,seed=313,use_denoising=False,sampling_pattern="SOBOL_BURLEY"),

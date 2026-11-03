@@ -60,6 +60,21 @@ def publish(out,result,*,name='API_PROBE.json'):
     pending.replace(path)
 
 
+class GroupDiagnostics:
+    MAX_EVENTS=240
+    MAX_BYTES=2*1024**2
+    def __init__(self,out):self.out,self.events=out,[]
+    def __call__(self,event):
+        if type(event) is not dict:raise ValueError('Plain bounded group diagnostic required')
+        record=dict(schema='cat-occluder-group-diagnostics/1',events=self.events+[event])
+        encoded=json.dumps(record,indent=2,allow_nan=False)+'\n'
+        if len(record['events'])>self.MAX_EVENTS or len(encoded.encode())>self.MAX_BYTES:
+            raise RuntimeError('Bounded group diagnostic budget exceeded')
+        record=json.loads(encoded)
+        publish(self.out,record,name='GROUP_DIAGNOSTICS.json')
+        self.events=record['events']
+
+
 def require_build(value):
     if (type(value) is not dict or value.get('complete') is not True
             or value.get('native_geometry_verified') is not True
@@ -204,7 +219,8 @@ def main():
         images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:cap.s,
             materials_getter=lambda:bpy.data.materials,main_identity=identity)
         result['native_render_settings_before_build']=native_render_settings(cap.s)
-        result['experiment']=run_no_render(adapter_factory=lambda:OccluderJoin(cap,render_keys=tuple(inventory_cases()),bpy=bpy,allow_hue=True),
+        groups=GroupDiagnostics(out)
+        result['experiment']=run_no_render(adapter_factory=lambda:OccluderJoin(cap,render_keys=tuple(inventory_cases()),bpy=bpy,allow_hue=True,diagnostic=groups),
             source_guard=guard,state=state,images=images,clear_snapshot=clear,stage=stages,out=out)
         if not result['experiment']['complete']:raise RuntimeError('Occluder construction/ownership/bookend gate failed')
         result['complete']=True

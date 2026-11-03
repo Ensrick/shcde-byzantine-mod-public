@@ -48,6 +48,12 @@ def material_key(case,name):
     return tuple(m.as_pointer() if m else 0 for m in case["slots"][name])
 
 
+def matrix_key(matrix):
+    values=np.asarray(matrix,dtype='<f8')
+    if values.shape!=(4,4) or not np.isfinite(values).all():raise ValueError("Finite exact4x4 frame required")
+    return values.tobytes()
+
+
 def plan_hidden(cases, keys):
     if not 1 <= len(keys) <= 74 or len(set(keys)) != len(keys): raise ValueError("Bounded explicit render catalog required")
     hidden = {key:tuple(sorted(n for n in cases[key]["objects"] if cases[key]["groups"][n] != cases[key]["role"])) for key in keys}
@@ -209,14 +215,28 @@ class CornerRecords:
         self.order = canonical_order(self.keys)
 
 
+class GeometryMismatch(RuntimeError):
+    def __init__(self,errors,worst,position_atol,normal_atol):
+        self.diagnostic=dict(passed=False,maximum_abs_error=errors,worst_corners=worst,
+            position_atol=position_atol,normal_atol=normal_atol,exact_fields_checked=True)
+        super().__init__("Native join world geometry/normal mismatch: "+str(errors))
+
+
 def compare_records(reference, candidate, *, position_atol=4e-6, normal_atol=2e-5):
     if reference.keys.shape != candidate.keys.shape: raise RuntimeError("Native join triangle count changed")
-    errors, fields = {"position":0.,"normal":0.}, set()
+    errors, fields, worst = {"position":0.,"normal":0.}, set(), {}
     for offset in range(0,len(reference.order),8192):
         a,b = reference.order[offset:offset+8192],candidate.order[offset:offset+8192]
         if not np.array_equal(reference.keys[a],candidate.keys[b]): raise RuntimeError("Native join triangulation/winding/source identity changed")
         if not np.array_equal(reference.materials[a],candidate.materials[b]): raise RuntimeError("Native join per-face material identity changed")
-        for name in errors: errors[name] = max(errors[name],float(np.max(np.abs(getattr(reference,name)[a]-getattr(candidate,name)[b]))))
+        for name in errors:
+            left,right=getattr(reference,name)[a],getattr(candidate,name)[b]
+            delta=np.abs(left-right);maximum=float(np.max(delta))
+            if maximum>errors[name]:
+                row,component=divmod(int(np.argmax(delta)),3)
+                worst[name]=dict(source_loop_key=reference.keys[a[row]].tolist(),component=component,
+                    before=left[row].tolist(),after=right[row].tolist(),maximum_abs_error=maximum)
+                errors[name]=maximum
         for name,values in reference.fields.items():
             mask = reference.present[name][a]
             if not mask.any(): continue
@@ -226,9 +246,9 @@ def compare_records(reference, candidate, *, position_atol=4e-6, normal_atol=2e-
             if left.dtype != right.dtype or left.shape != right.shape or left.tobytes() != right.tobytes():
                 raise RuntimeError("Native join changed exact field: "+name)
             fields.add(name)
-    if errors["position"] > position_atol or errors["normal"] > normal_atol: raise RuntimeError("Native join world geometry/normal mismatch: "+str(errors))
+    if errors["position"] > position_atol or errors["normal"] > normal_atol: raise GeometryMismatch(errors,worst,position_atol,normal_atol)
     return dict(passed=True,triangles=len(reference.keys)//3,corners=len(reference.keys),maximum_abs_error=errors,
-        position_atol=position_atol,normal_atol=normal_atol,exact_fields=sorted(fields),
+        position_atol=position_atol,normal_atol=normal_atol,exact_fields=sorted(fields),worst_corners=worst,
         winding_and_material_identity_exact=True,typed_bytes=reference.bytes+candidate.bytes,pixel_fidelity_qualified=False)
 
 
@@ -239,13 +259,15 @@ class _PBR:
 
 
 class OccluderJoin:
-    def __init__(self,capture,*,render_keys,bpy,allow_hue=False):
+    def __init__(self,capture,*,render_keys,bpy,allow_hue=False,diagnostic=None):
         from hybrid_batch import _Pool,TILED
         if type(allow_hue) is not bool: raise ValueError("Explicit boolean HUE admission required")
+        if diagnostic is not None and not callable(diagnostic):raise ValueError("Optional diagnostic must be callable")
         if len(render_keys) != 74 or len(capture.sources) != 170 or len(capture.cases) != 78 or capture.phase is None:
             raise ValueError("This prototype requires the actual full170/78 snapshot and74 render cases")
         self.capture,self.bpy,self.frame = capture,bpy,capture.phase
         self.allow_hue = allow_hue
+        self.diagnostic = diagnostic
         self.plan = plan_hidden(capture.cases,tuple(render_keys))
         self.owner = OwnedIDs(bpy); self.descriptors,self.semantic,self.cache = {},{},{}
         self.tile_mats,self.mask_mode = {},"native"
@@ -257,6 +279,48 @@ class OccluderJoin:
         self._built = self._closed = False
 
     def material(self,source): return _PBR(self.capture.material(source),self.owner)
+
+    def _emit(self,stage,details):
+        if self.diagnostic is not None:self.diagnostic(dict(details,stage=stage,source_frame=self.frame))
+
+    def _failed(self,details,error):
+        try:self._emit('failed',dict(details,error=repr(error),error_notes=list(getattr(error,'__notes__',())),proof=getattr(error,'diagnostic',None)))
+        except BaseException as failure:error.add_note('Group diagnostic publication failed: '+repr(failure))
+
+    def _join_common(self,objects,details):
+        from mathutils import Matrix
+        pointers={obj.as_pointer() for obj in objects}
+        if (len(objects)<2 or len(pointers)!=len(objects) or not pointers<=self.owner.owned['objects']
+                or any(matrix_key(obj.matrix_world)!=matrix_key(objects[0].matrix_world) for obj in objects)):
+            raise RuntimeError('Only exclusively owned exact-common-frame objects may join')
+        frame=objects[0].matrix_world.copy();self._emit('before_join',details);primary=None
+        try:
+            for obj in objects:obj.matrix_world=Matrix.Identity(4)
+            self.bpy.context.view_layer.update()
+            with self.bpy.context.temp_override(active_object=objects[0],object=objects[0],
+                    selected_objects=objects,selected_editable_objects=objects):
+                if not self.bpy.ops.object.join.poll() or self.bpy.ops.object.join('EXEC_DEFAULT',False)!={'FINISHED'}:
+                    raise RuntimeError('Native owned occluder join did not finish')
+        except BaseException as error:primary=error;raise
+        finally:
+            failures=[]
+            for obj in self.bpy.data.objects:
+                if obj.as_pointer() not in pointers:continue
+                try:obj.matrix_world=frame
+                except BaseException as error:failures.append(('object '+str(obj.as_pointer()),error))
+            try:self.bpy.context.view_layer.update()
+            except BaseException as error:failures.append(('view layer update',error))
+            if failures:
+                if primary is None:
+                    label,error=failures[0]
+                    error.add_note('Owned-frame restoration failed at '+label)
+                    for label,other in failures[1:]:error.add_note(label+': '+repr(other))
+                    raise error
+                for label,error in failures:primary.add_note('Owned-frame restoration failed at '+label+': '+repr(error))
+        active=objects[0]
+        self._emit('joined',dict(details,restored_matrix=[list(row) for row in active.matrix_world],
+            matrix_restore_max_abs_error=float(np.max(np.abs(np.asarray(active.matrix_world)-np.asarray(frame))))))
+        return active
 
     def _copy(self,name,case,ordinal):
         key = name,material_key(case,name)
@@ -299,49 +363,53 @@ class OccluderJoin:
             if (not len(mesh.loop_triangles) or len(np.unique(used_vertices)) != len(mesh.vertices)
                     or len(np.unique(used_edges)) != len(mesh.edges)): why.append("Unused/wire geometry retained individually")
             reasons[key] = why
+        frames={key:matrix_key(obj.matrix_world) for key,obj in parts.items() if not reasons[key]}
         joined, consumed, groups = {},set(),[]
         for cohort in self.plan["part_cohorts"]:
             eligible = [key for key in cohort if not reasons[key]]
             buckets = []
             for key in eligible:
                 for bucket in buckets:
-                    if (ray_key(parts[bucket[0]]) == ray_key(parts[key])
+                    if (frames[bucket[0]] == frames[key] and ray_key(parts[bucket[0]]) == ray_key(parts[key])
                             and not cohort_rejections([parts[value] for value in (*bucket,key)],allow_hue=self.allow_hue)):
                         bucket.append(key); break
                 else: buckets.append([key])
             for bucket in buckets:
                 if len(bucket) < 2: continue
                 objects = [parts[key] for key in bucket]
-                if any(obj.as_pointer() not in self.owner.owned["objects"]
+                group_id="cohort_"+str(len(groups))
+                details=dict(group=group_id,join_strategy='exact_matrix_identity_local_frame',
+                    members=[dict(name=name,materials=list(mats),source_ordinal=ordinals[name],
+                        matrix=[list(row) for row in parts[(name,mats)].matrix_world]) for name,mats in bucket])
+                try:
+                    if any(obj.as_pointer() not in self.owner.owned["objects"]
                         or obj.data.as_pointer() not in self.owner.owned["meshes"]
                         or obj.data.users != 1 or obj.data.use_fake_user or obj.users != 1
                         or tuple(obj.users_collection) != (self.collection,) for obj in objects):
-                    raise RuntimeError("Join inputs are not exclusively owned objects/meshes")
-                reference = CornerRecords([(obj,None) for obj in objects],semantic=self.semantic)
-                input_meshes = [obj.data for obj in objects]
-                counts = (sum(len(obj.data.vertices) for obj in objects),sum(len(obj.data.edges) for obj in objects),
+                        raise RuntimeError("Join inputs are not exclusively owned objects/meshes")
+                    reference = CornerRecords([(obj,None) for obj in objects],semantic=self.semantic)
+                    input_meshes = [obj.data for obj in objects]
+                    counts = (sum(len(obj.data.vertices) for obj in objects),sum(len(obj.data.edges) for obj in objects),
                           sum(len(obj.data.polygons) for obj in objects),sum(len(obj.data.loops) for obj in objects))
-                with self.bpy.context.temp_override(active_object=objects[0],object=objects[0],selected_objects=objects,selected_editable_objects=objects):
-                    if not self.bpy.ops.object.join.poll() or self.bpy.ops.object.join("EXEC_DEFAULT",False) != {"FINISHED"}:
-                        raise RuntimeError("Native owned occluder join did not finish")
-                active = objects[0]; mesh = active.data
-                if mesh.as_pointer() not in {value.as_pointer() for value in input_meshes}:
-                    raise RuntimeError("Native join created an unclassified mesh ID")
-                if counts != (len(mesh.vertices),len(mesh.edges),len(mesh.polygons),len(mesh.loops)): raise RuntimeError("Native join dropped mesh elements")
-                candidate = CornerRecords([(active,None)],semantic=self.semantic)
-                proof = compare_records(reference,candidate); del reference,candidate
-                orphaned = [value for value in input_meshes if value != mesh]
-                if any(value.users or value.use_fake_user or value.as_pointer() not in self.owner.owned["meshes"]
+                    active = self._join_common(objects,details);mesh=active.data
+                    if mesh.as_pointer() not in {value.as_pointer() for value in input_meshes}:
+                        raise RuntimeError("Native join created an unclassified mesh ID")
+                    if counts != (len(mesh.vertices),len(mesh.edges),len(mesh.polygons),len(mesh.loops)): raise RuntimeError("Native join dropped mesh elements")
+                    candidate = CornerRecords([(active,None)],semantic=self.semantic)
+                    proof = compare_records(reference,candidate); del reference,candidate
+                    orphaned = [value for value in input_meshes if value != mesh]
+                    if any(value.users or value.use_fake_user or value.as_pointer() not in self.owner.owned["meshes"]
                        or any(obj.data == value for obj in self.bpy.data.objects) for value in orphaned):
-                    raise RuntimeError("Consumed join mesh still has users; refuse removal")
-                pointers = {value.as_pointer() for value in orphaned}
-                if orphaned: self.bpy.data.batch_remove(ids=tuple(orphaned))
-                self.owner.owned["meshes"].difference_update(pointers)
-                group_id = "cohort_"+str(len(groups))
-                for key in bucket: joined[key] = group_id
-                consumed.update(bucket)
-                self.descriptors[group_id] = (active,)
-                groups.append(dict(id=group_id,names=[name for name,_ in bucket],proof=proof))
+                        raise RuntimeError("Consumed join mesh still has users; refuse removal")
+                    pointers = {value.as_pointer() for value in orphaned}
+                    if orphaned: self.bpy.data.batch_remove(ids=tuple(orphaned))
+                    self.owner.owned["meshes"].difference_update(pointers)
+                    for key in bucket: joined[key] = group_id
+                    consumed.update(bucket)
+                    self.descriptors[group_id] = (active,)
+                    groups.append(dict(id=group_id,names=[name for name,_ in bucket],proof=proof))
+                    self._emit('passed',dict(details,proof=proof))
+                except BaseException as error:self._failed(details,error);raise
         for key,obj in parts.items():
             if key not in consumed: self.descriptors["piece_"+str(len(self.descriptors))] = (obj,)
         by_key = {key:joined.get(key) for key in parts}
@@ -370,7 +438,7 @@ class OccluderJoin:
                 mesh=obj.data.as_pointer(),ray_state=ray_key(obj),matrix=[list(row) for row in obj.matrix_world],
                 vertices=len(obj.data.vertices),triangles=len(obj.data.loop_triangles)) for obj in value]
                 for key,value in self.descriptors.items()},
-            retained=[dict(name=key[0],materials=list(key[1]),reasons=reasons[key] or ["Varying material or incompatible cohort"])
+            retained=[dict(name=key[0],materials=list(key[1]),reasons=reasons[key] or ["No compatible exact-frame cohort"])
                       for key in parts if key not in consumed],seconds=time.monotonic()-started,
             render_calls=0,pool_integrated=False,source_assets_saved=False)
 
