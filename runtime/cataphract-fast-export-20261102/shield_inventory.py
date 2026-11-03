@@ -487,6 +487,35 @@ def inventory_attempt(out,capture,inventory,collect,source_bookend,publish=None,
         raise
 
 
+def execution_attempt(out,execution,operation,context,operation_stage):
+    stage=operation_stage;value=None
+    try:
+        value=operation();stage="execution_inputs_after_"+operation_stage
+        execution.verify("after_"+operation_stage)
+        context["execution_inputs"]=execution.receipt()
+        return value
+    except BaseException as error:
+        verification_error=None
+        try:execution.verify(operation_stage+"_error")
+        except BaseException as failure:verification_error=type(failure).__name__+": "+str(failure)[:2048]
+        context["execution_inputs"]=execution.receipt()
+        guard=dict(status="unavailable_no_completed_capture")
+        if value is not None and callable(getattr(value,"verify",None)):
+            try:guard=dict(status="executed",result=value.verify())
+            except BaseException as failure:guard=dict(status="failed",error=type(failure).__name__+": "+str(failure)[:2048])
+        report=dict(schema="cat-shield-inventory-failure/1",stage=stage,source_context=context,
+            error=type(error).__name__+": "+str(error)[:2048],execution_close_error=verification_error,
+            original_source_guard=guard,rgb_rendered=False)
+        try:write_bounded(Path(out)/"FAILURE.json",report,limit=256*1024)
+        except BaseException as failure:
+            print("Constructor failure receipt error: "+type(failure).__name__+": "+str(failure)[:2048],file=sys.stderr,flush=True)
+        raise
+
+
+def construct_with_execution(out,execution,construct,context):
+    return execution_attempt(out,execution,construct,context,"constructor")
+
+
 def main():
     parser=argparse.ArgumentParser()
     for name in ("start-token","out","scratch"):
@@ -499,12 +528,14 @@ def main():
     budget=assembly.await_budget(args.start_token)
     if budget>4*1024**3:raise RuntimeError("Shield inventory requires a hard cap at most4GiB")
     sources=assembly.committed_sources(args.source_ref)
-    relative=Path(__file__).resolve().relative_to(ROOT).as_posix()
-    raw=Path(__file__).read_bytes()
-    canonical=subprocess.check_output(["git","-C",str(ROOT),"show",args.source_ref+":"+relative],
-        creationflags=subprocess.CREATE_NO_WINDOW)
-    if raw.replace(b"\r\n",b"\n")!=canonical:raise RuntimeError("Uncommitted shield inventory source")
-    sources[relative]=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+    own_sources={}
+    for path in (Path(__file__).resolve(),HERE/"execution_inputs.py"):
+        relative=path.relative_to(ROOT).as_posix();raw=path.read_bytes()
+        canonical=subprocess.check_output(["git","-C",str(ROOT),"show",args.source_ref+":"+relative],
+            creationflags=subprocess.CREATE_NO_WINDOW)
+        if raw.replace(b"\r\n",b"\n")!=canonical:raise RuntimeError("Uncommitted inventory helper: "+relative)
+        own_sources[relative]=raw
+        sources[relative]=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
     out,scratch=args.out.resolve(),args.scratch.resolve()
     work=(ROOT/"_work").resolve();native_work=work/"cataphract-full-variants-20261028"
     if (out==work or not out.is_relative_to(work) or scratch==native_work or not scratch.is_relative_to(native_work)
@@ -514,30 +545,52 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     if any(out.iterdir()):raise ValueError("Preserve previous inventory evidence")
     if scratch.exists() and any(scratch.iterdir()):raise ValueError("Owned scratch must start empty")
-    import bpy
-    import selective
-    from source_refs import load_prepared
-    from material_probe import material_description
-    loadout=sys.modules["loadout"];native=loadout.n
+    from execution_inputs import ExecutionInputs
+    try:execution=ExecutionInputs(ROOT,args.source_ref,"lance_walk")
+    except BaseException as error:
+        try:
+            write_bounded(out/"FAILURE.json",dict(schema="cat-shield-inventory-failure/1",stage="execution_inputs_before_import",
+                error=type(error).__name__+": "+str(error)[:2048],source_ref=args.source_ref,sources=sources,
+                assets_loaded=False,rgb_rendered=False),limit=256*1024)
+        except BaseException as failure:error.add_note("Execution input receipt error: "+str(failure)[:2048])
+        raise
+    context=dict(source_ref=args.source_ref,sources=sources,hard_job_bytes=budget,
+                 execution_inputs=execution.receipt())
     started=time.monotonic()
-    prepared,preparation=load_prepared(args.cache,ROOT,loadout)
-    catalog=json.loads((assembly.FROZEN/"inputs.json").read_text())
-    item=next(x for x in catalog["actions"] if x["action"]=="lance_walk")
-    Full=assembly.full_capture_class(selective.staged)
-    before=time.monotonic();capture=Full(item,scratch,prepared=prepared);constructed=time.monotonic()
+    def bootstrap():
+        import bpy
+        import selective
+        from source_refs import load_prepared
+        from material_probe import material_description
+        loadout=sys.modules["loadout"]
+        prepared,preparation=load_prepared(args.cache,ROOT,loadout)
+        catalog=json.loads((assembly.FROZEN/"inputs.json").read_text())
+        item=next(x for x in catalog["actions"] if x["action"]=="lance_walk")
+        return SimpleNamespace(selective=selective,native=loadout.n,prepared=prepared,preparation=preparation,
+            catalog=catalog,item=item,Full=assembly.full_capture_class(selective.staged),description=material_description)
+    state=execution_attempt(out,execution,bootstrap,context,"bootstrap")
+    selective,native,prepared,preparation,catalog,item,Full=(state.selective,state.native,state.prepared,
+        state.preparation,state.catalog,state.item,state.Full)
+    before=time.monotonic()
+    capture=construct_with_execution(out,execution,lambda:Full(item,scratch,prepared=prepared),context)
+    constructed=time.monotonic()
     if len(capture.sources)!=170 or len(capture.cases)!=78 or capture.clones or capture.tiles or capture.rows:
         raise RuntimeError("Actual full170/78 constructor without snapshot/draw required")
     cache=selective.staged.efficient.speed_capture.cache
     factory=lambda:cache.policy.ScopedImageBuffers(native,cache.Images)
     releaser=cache.policy.ScopedImageBuffers(native,cache.Images)
-    inventory=MaterialInventory(native,material_description,factory,releaser)
-    yellow={x["key"] for x in json.loads((ROOT/"art/cataphract/review/variant_fit_finish_r114/shield_exception_receipt_C.json").read_text())["rows"] if x["color"]=="Yellow"}
-    expected={"shield_"+str(x["index"]).zfill(2)+suffix for x in catalog["shields"]
-        for suffix in (["","_black","_yellow"] if x["key"] in yellow else ["","_black"])}
+    inventory=MaterialInventory(native,state.description,factory,releaser)
+    def collect():
+        yellow={x["key"] for x in json.loads((ROOT/"art/cataphract/review/variant_fit_finish_r114/shield_exception_receipt_C.json").read_text())["rows"] if x["color"]=="Yellow"}
+        expected={"shield_"+str(x["index"]).zfill(2)+suffix for x in catalog["shields"]
+            for suffix in (["","_black","_yellow"] if x["key"] in yellow else ["","_black"])}
+        return collect_shields(capture,case_selection(capture,expected),inventory)
     def bookend():
-        if assembly.committed_sources(args.source_ref)!= {k:v for k,v in sources.items() if k!=relative}:
+        if assembly.committed_sources(args.source_ref)!= {k:v for k,v in sources.items() if k not in own_sources}:
             raise RuntimeError("Actual assembly inputs changed")
-        if Path(__file__).read_bytes()!=raw:raise RuntimeError("Shield inventory source changed")
+        if any((ROOT/key).read_bytes()!=value for key,value in own_sources.items()):
+            raise RuntimeError("Shield inventory helper source changed")
+        execution.verify("final_bookend")
     def publish(value,before_guard,after_guard):
         cases,objects=value
         result=dict(schema="cat-actual-full-shield-material-inventory/2",source_ref=args.source_ref,sources=sources,
@@ -549,6 +602,7 @@ def main():
                 source_matrix_world=plain(source.matrix_world),derived_matrix_world=plain(derived.matrix_world))
                 for pointer,(source,derived) in capture.coordinates.items()},
             preparation=preparation,source_guard_before=before_guard,source_guard_after=after_guard,
+            execution_inputs=execution.receipt(),
             construction_seconds=constructed-before,total_seconds=time.monotonic()-started,
             clean_image_release=releaser.report(),node_cap=MAX_NODES,json_cap=MAX_JSON_BYTES,
             progress=inventory.progress(),logical_expanded_cap=MAX_EXPANDED_BYTES,
@@ -557,9 +611,11 @@ def main():
         size=write_bounded(out/"SHIELD_INVENTORY.json",result)
         print(json.dumps(dict(inventory=str(out/"SHIELD_INVENTORY.json"),bytes=size,
             appearances=len(inventory.appearances),render_materials=len(inventory.materials),images=len(inventory.images))),flush=True)
-    inventory_attempt(out,capture,inventory,
-        lambda:collect_shields(capture,case_selection(capture,expected),inventory),bookend,publish,
-        context=dict(source_ref=args.source_ref,sources=sources,hard_job_bytes=budget))
+    context["execution_inputs"]=execution.receipt()
+    def close():
+        try:bookend()
+        finally:context["execution_inputs"]=execution.receipt()
+    inventory_attempt(out,capture,inventory,collect,close,publish,context=context)
 
 
 if __name__=="__main__":main()
