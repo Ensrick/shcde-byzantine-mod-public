@@ -67,6 +67,7 @@ class Harness:
                 path.write_bytes(b"controlled native writer boundary")
                 result = dict(schema="cat-frozen-pose-input/1", scene_name=self.scene.name, active_case="A",
                     cases=dict(A=[], B=[]), case_fields=dict(A={}, B={}),
+                    material_names=["material_A", "material_B"],
                     file=dict(bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
                 if harness.fault == "write_receipt": result["file"]["sha256"] = "0" * 64
                 return result
@@ -79,7 +80,13 @@ class Harness:
                 harness.events.append("loader.construct")
                 if harness.live: raise AssertionError("Load did not start in clean factory")
                 self.scene = NS(name="loader", collection=object(), node_tree=object(), case="A")
-            def load(self): harness.events.append("loader.load"); harness.live.add("loader"); return self.scene
+                self.expected = expected
+            def load(self):
+                harness.events.append("loader.load"); harness.live.add("loader")
+                if harness.fault == "receipt_alias":
+                    class FakeMaterial: pass
+                    self.expected["material_names"][0] = FakeMaterial()
+                return self.scene
             def activate(self, key): self.scene.case = key
             def verify(self):
                 if harness.fault == "verify": raise RuntimeError("reload fields differ")
@@ -211,6 +218,62 @@ class Tests(unittest.TestCase):
         self.assertLess(harness.events.index("source.close"), harness.events.index("loader.construct"))
         self.assertEqual(result["phase_order"], ["source_built", "source_closed_before_load", "loaded_in_clean_factory", "loader_closed"])
         self.assertTrue(result["source_inputs_exact"] and result["final_factory_exact"])
+        self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
+        self.assertEqual(result["render_attempts"], 0)
+
+    def test_receipt_alias_serialization_failure_keeps_durable_closed_lifecycle_milestone(self):
+        harness = Harness("receipt_alias"); checkpoints = []
+        original_publish = probe.publish
+        def publish(path, row):
+            original_publish(path, row)
+            checkpoints.append(json.loads(path.read_text()))
+        with tempfile.TemporaryDirectory() as folder, patch.object(probe, "publish", publish):
+            out = Path(folder)
+            with self.assertRaisesRegex(TypeError, "FakeMaterial"):
+                harness.run(out)
+            durable = json.loads((out / "API_MILESTONE.json").read_text())
+            self.assertEqual(durable, checkpoints[-1])
+            self.assertTrue((out / "FROZEN_API.blend").is_file())
+        self.assertEqual([row["label"] for row in checkpoints],
+            ["source_closed_before_load", "loader_loaded", "fixture_closed_before_serialization"])
+        self.assertEqual(checkpoints[0]["receipt_material_name_types"], ["str", "str"])
+        self.assertTrue(checkpoints[0]["receipt_material_names_are_strings"])
+        self.assertEqual(checkpoints[1]["receipt_material_name_types"], ["FakeMaterial", "str"])
+        self.assertEqual(durable["receipt_material_name_types"], ["FakeMaterial", "str"])
+        self.assertFalse(durable["receipt_material_names_are_strings"])
+        self.assertEqual(durable["phase_order"], ["source_built", "source_closed_before_load",
+            "loaded_in_clean_factory", "loader_closed"])
+        self.assertEqual(durable["errors"], [])
+        self.assertEqual(durable["cleanup_errors"], [])
+        for key in ("source_main_before_own_cleanup_exact", "source_inputs_exact", "source_factory_exact",
+                    "loader_factory_exact", "final_factory_exact"):
+            self.assertIs(durable[key], True)
+        for key in ("builder_cleanup", "source_cleanup", "loader_cleanup"):
+            self.assertIs(durable[key]["complete"], True)
+        self.assertEqual(durable["render_attempts"], 0)
+        self.assertFalse(durable["quality_equivalence_verified"] or durable["promoted"])
+        self.assertEqual(harness.live, set())
+        self.assertEqual(harness.events[-1], "loader.close")
+
+    def test_actual_outer_entry_catch_retains_traceback_and_durable_milestone_path(self):
+        tree = ast.parse(Path(probe.__file__).read_text())
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+        branch = next(node for node in main.body if isinstance(node, ast.Try) and any(
+            isinstance(call, ast.Call) and ast.unparse(call.func) == "run_fixture"
+            for statement in node.body for call in ast.walk(statement)))
+        def failed_fixture(*args):
+            raise TypeError("Object of type FakeMaterial is not JSON serializable")
+        scope = dict(run_fixture=failed_fixture, bpy=None, np=None, cycles=None, out=None, stages=None,
+                     bounded_traceback=probe.bounded_traceback)
+        exec(compile(ast.Module(body=[branch], type_ignores=[]), probe.__file__, "exec"), scope)
+        result = scope["result"]
+        self.assertFalse(result["complete"])
+        self.assertTrue(result["source_ownership_unverified"])
+        self.assertEqual(result["errors"], ["fixture entry: TypeError('Object of type FakeMaterial is not JSON serializable')"])
+        self.assertEqual(result["cleanup_errors"], [])
+        self.assertEqual(result["durable_milestone"], "API_MILESTONE.json")
+        self.assertIn("FakeMaterial", result["failure_traceback"]["text"])
+        self.assertFalse(result["failure_traceback"]["truncated"])
         self.assertFalse(result["quality_equivalence_verified"] or result["promoted"])
         self.assertEqual(result["render_attempts"], 0)
 
