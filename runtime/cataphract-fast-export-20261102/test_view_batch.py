@@ -70,6 +70,7 @@ class FakeSelective:
         self.rows, self.phase = [], None
         self.clones, self.tiles, self.tile_geometry = {}, {}, {}
         self.face, self.coordinates, self.coordinate_matrices = None, {}, {}
+        self.original_clip_end = 60.
 
     def snapshot(self, frame):
         for case in self.cases.values():
@@ -148,7 +149,7 @@ class PlannerTests(unittest.TestCase):
 
     def test_invalid_or_unfittable_budget_refuses(self):
         box = {"one": (10, 10, 100, 100)}
-        for kw in (dict(max_pixels=1000), dict(max_entries=33), dict(max_pixels=8*1024*1024+1),
+        for kw in (dict(max_pixels=1000), dict(max_entries=64), dict(max_pixels=8*1024*1024+1),
                    dict(width=True), dict(width=100)):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
                 view.plan_batches(box, **kw)
@@ -164,6 +165,39 @@ class PlannerTests(unittest.TestCase):
         for faces in ([], [0, 0], [8], [-1], [True], [1.0]):
             with self.assertRaises(ValueError):
                 view.validate_faces(faces)
+
+    def test_default32_and_explicit33_63_split_same_views_without_loss(self):
+        boxes = {f"entry{i:03d}": (10, 10, 10, 10) for i in range(80)}
+        for capacity, counts in ((32, [32, 32, 16]), (33, [33, 33, 14]), (63, [63, 17])):
+            kwargs = {} if capacity == 32 else dict(max_entries=capacity)
+            plans = view.plan_batches(boxes, width=1536, max_pixels=4*1024*1024, **kwargs)
+            self.assertEqual([len(p.placements) for p in plans], counts)
+            self.assertEqual([e for p in plans for e, _, _ in p.placements], sorted(boxes))
+
+    def test_clip_default_unchanged_and_expanded_contexts_cover_original_range(self):
+        for count in (1, 16, 32, 33):
+            self.assertEqual(view.context_clip_end(count, 60.), 3400.)
+        for count in (35, 63):
+            clip = view.context_clip_end(count, 60.)
+            self.assertEqual(clip, 100.*(count-1)+62.)
+            self.assertGreater(clip, 100.*(count-1)+60.)
+        for count in (0, -1, 64, True, 33.):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                view.context_clip_end(count, 60.)
+        for far in (0, -1, True, float("nan"), float("inf")):
+            with self.subTest(far=far), self.assertRaises(ValueError):
+                view.context_clip_end(63, far)
+
+    def test_context_capacity_requires_explicit_bounded_integer(self):
+        c = capture()
+        self.assertEqual(c.max_contexts, 32)
+        for capacity in (33, 63, 32):
+            c.max_contexts = capacity
+            self.assertEqual(c.max_contexts, capacity)
+        for capacity in (0, -1, 64, True, 32., float("nan")):
+            with self.subTest(capacity=capacity), self.assertRaises(ValueError):
+                c.max_contexts = capacity
+        self.assertEqual(c.max_contexts, 32)
 
 
 class MetadataTests(unittest.TestCase):
@@ -215,6 +249,23 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(set(c.batch_faces([("horse_Bay", 3)])), {("horse_Bay", 3)})
         with self.assertRaises(ValueError):
             c.batch_faces([("horse_Bay", 3), ("horse_Bay", 3)])
+
+    def test_actual_batch_capacity_opt_in_and_default_restore(self):
+        c = capture(selected=tuple(f"case{i:02d}" for i in range(10)), max_contexts=63,
+                    max_pixels=4*1024*1024)
+        c.phase = 96
+        c._boxes = lambda entries: {e: (10, 10, 10, 10) for e in entries}
+        groups = []
+        def group(plan, boxes):
+            groups.append(len(plan.placements))
+            return {c.entry_views[e]: e for e, _, _ in plan.placements}
+        c._render_group = group
+        self.assertEqual(len(c.batch_faces()), 80)
+        self.assertEqual(groups, [63, 17])
+        c.max_contexts = 32
+        groups.clear()
+        self.assertEqual(len(c.batch_faces()), 80)
+        self.assertEqual(groups, [32, 32, 16])
 
     def test_output_retention_budget_refuses_before_render(self):
         c = capture(max_output_pixels=1)
@@ -307,6 +358,8 @@ class RenderMethodTests(unittest.TestCase):
             before = len(render_calls)
             result = c._render_group(plan, boxes)
             self.assertEqual(len(render_calls)-before, 1)
+            self.assertEqual(c.cam.cam.data.clip_end, 3400.)
+            self.assertEqual(c.diagnostics()["last_batches"][0]["actual_clip_end"], 3400.)
             # Temporary clones follow native facing; original source matrices do not.
             np.testing.assert_array_equal(c.matrices["body"], source_matrix)
             self.assertEqual(c.clones["body"].writes, 2)
