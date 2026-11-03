@@ -644,6 +644,7 @@ def main():
     parser.add_argument("--geometry-controls", action="store_true")
     parser.add_argument("--max-contexts", type=int, choices=(8, 16, 32), default=MAX_CONTEXTS)
     parser.add_argument("--image-residency", choices=("off", "observe", "inactive"), default="off")
+    parser.add_argument("--shield-library-cache", choices=("off", "pristine"), default="off")
     parser.add_argument("--allocator-cache", choices=("off", "purge-once", "pressure-released"), default="off")
     parser.add_argument("--metadata-oracle", type=Path, default=None)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
@@ -653,10 +654,14 @@ def main():
         raise ValueError("Allocator cleanup requires explicit inactive image residency")
     if args.allocator_cache == "pressure-released" and (not args.full_inventory or args.hybrid1x or args.reuse_cycle):
         raise ValueError("Allocator pressure trial requires full-inventory one-pose PBR2x")
+    if args.shield_library_cache == "pristine" and (not args.full_inventory or args.image_residency == "off"):
+        raise ValueError("Pristine shield cache requires full-inventory and observed packed image/node bookends")
     out, scratch, cache = validate_paths(args.out, args.scratch, args.cache)
     pins = pin_sources(args.source_ref)
     if args.allocator_cache != "off":
         pins.update(pin_sources(args.source_ref, paths=[HERE/"allocator_cache.py"]))
+    if args.shield_library_cache == "pristine":
+        pins.update(pin_sources(args.source_ref, paths=[HERE/"shield_pool.py", HERE/"shield_library_cache.py"]))
     sys.path.insert(0, str(HERE))
     from material_probe import await_start
     await_start(args.start_token)
@@ -675,6 +680,7 @@ def main():
     result = dict(complete=False, source_ref=args.source_ref, source_files=pins)
     residency, original_stage, cap, allocator_boundary = None, None, None, None
     metadata_option, execution = None, None
+    shield_constructor = None
     began = time.monotonic()
     try:
         from execution_inputs import ExecutionInputs
@@ -719,9 +725,16 @@ def main():
                 native_path=ROOT/"art/cataphract/review/relaxed_idle_r109/native.py",
                 image_path=FROZEN/"image_reuse.py")
         stages("before_constructor", cases=len(cases))
-        cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
-            full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
-            max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
+        if args.shield_library_cache == "pristine":
+            from shield_pool import create_capture as create_shield_capture
+            cap = create_shield_capture(item, scratch, enabled=True,
+                selected=None, full_inventory=True, prepared=prepared, max_contexts=args.max_contexts,
+                max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
+            shield_constructor = cap.shield_library_status()
+        else:
+            cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
+                full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
+                max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
         stages("after_constructor", cases=len(cases))
         if args.image_residency != "off":
             from image_residency import ImageResidency
@@ -757,6 +770,10 @@ def main():
         except Exception as log_error:
             result["failure_traceback_error"] = repr(log_error)
     finally:
+        result["shield_library_cache"] = dict(mode=args.shield_library_cache,
+            enabled=args.shield_library_cache == "pristine", experimental=args.shield_library_cache == "pristine",
+            packed_bookend_required=args.shield_library_cache == "pristine", constructor=shield_constructor,
+            quality_equivalence_verified=False)
         try:
             if allocator_boundary is not None:
                 cap.stage = allocator_boundary.original
@@ -784,6 +801,12 @@ def main():
             else:
                 result["image_residency"] = dict(mode=args.image_residency, enabled=False, bookend_performed=False)
             if cap is not None:
+                if args.shield_library_cache == "pristine":
+                    try:
+                        result["shield_library_cache"]["before_close"] = cap.shield_library_status()
+                    except Exception as error:
+                        result["complete"] = False
+                        result["shield_library_cache"]["before_close_error"] = repr(error)
                 close_monitor_errors = []
                 try:
                     stages("before_pool_close")
@@ -807,6 +830,12 @@ def main():
                 if close_monitor_errors:
                     result["complete"] = False
                     result["pool_cleanup"]["monitor_errors"] = close_monitor_errors
+                if args.shield_library_cache == "pristine":
+                    try:
+                        result["shield_library_cache"]["after_close"] = cap.shield_library_status()
+                    except Exception as error:
+                        result["complete"] = False
+                        result["shield_library_cache"]["after_close_error"] = repr(error)
             else:
                 result["pool_cleanup"] = dict(complete=False, skipped="constructor did not return a capture")
             if execution is not None:

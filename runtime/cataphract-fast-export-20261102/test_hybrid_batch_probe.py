@@ -808,6 +808,172 @@ class WorkerTests(unittest.TestCase):
                         self.assertIn("Protected packed image", (out/"FAILED.log").read_text())
 
 
+class ShieldLibraryOptionTests(unittest.TestCase):
+    """Actual CLI branches, with fake native/source/image lifecycle boundaries."""
+    def run_worker(self, directory, *, pristine=False, image_mode="off", full=False,
+                   run_error=False, close_error=False, preserved=True, status_error=None):
+        root = Path(directory)
+        out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache", "START"))
+        token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.MAX_JOB_BYTES)))
+        cases = (*probe.CONTROL_CASES, *("shield_fixture_"+str(i) for i in range(71 if full else 7)))
+        events, captures, calls, managers, pin_calls = [], [], [], [], []
+
+        def factory(*args, **kwargs):
+            events.append("constructor")
+            calls.append(kwargs)
+            self.assertEqual(kwargs.get("enabled"), True if pristine else None)
+            self.assertEqual(kwargs["full_inventory"], full)
+            self.assertEqual(kwargs["selected"], None if full else cases)
+            cap = FakeCapture(cases=cases)
+            cap.stage, cap.images = kwargs["stage"], NS(keys={})
+            cap.fail_close = close_error
+            original_close = cap.close
+            def close():
+                events.append("close")
+                if image_mode != "off":
+                    self.assertEqual(managers[0].finishes, 1)
+                    self.assertIn("image.finish", events)
+                self.assertIn("source.after", events)
+                return original_close()
+            cap.close = close
+            original_verify = cap.verify
+            def verify():
+                events.append("source.before" if cap.verify_calls == 0 else "source.after")
+                return original_verify()
+            cap.verify = verify
+            def status():
+                index = sum(event == "status" for event in events)
+                events.append("status")
+                if index == status_error:
+                    raise RuntimeError("Synthetic shield status failure")
+                return dict(status="EXPERIMENTAL_UNQUALIFIED", quality_equivalence_verified=False,
+                    strict_source_numeric_status="FAILED_STRICT_PHASE96_UV36",
+                    cache=dict(closed=cap.closed, owned_master_ids=0 if cap.closed else 7,
+                        native_library_loads=23, cache_hits=53))
+            cap.shield_library_status = status
+            captures.append(cap)
+            return cap
+
+        class Residency(FakeResidency):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs, preserved=preserved)
+                managers.append(self)
+            def finish_bookend(self):
+                events.append("image.finish")
+                return super().finish_bookend()
+
+        class Experiment:
+            def __init__(self, cap, *args, **kwargs):self.cap = cap
+            def run(self):
+                self.cap.stage("pre_render", width=4, height=4)
+                self.cap.stage("after_field_read", width=4, height=4)
+                self.cap.verify()
+                if run_error:raise RuntimeError("Synthetic primary rendering failure")
+                return dict(complete=True, passes=[])
+
+        def pins(ref, paths=None):
+            pin_calls.append(None if paths is None else tuple(paths))
+            return {}
+
+        modules = dict(bpy=NS(data=NS(filepath="", scenes=[], images=[], materials=[]), context=NS(scene=NS())),
+            hybrid_batch=NS(DEFAULT_CASES=cases, inventory_cases=lambda:cases,
+                create_capture=(lambda *a, **k:self.fail("Pristine must not call old factory")) if pristine else factory),
+            shield_pool=NS(create_capture=factory) if pristine else None,
+            shield_library_cache=None, image_residency=NS(ImageResidency=Residency),
+            material_probe=NS(await_start=lambda p:None), execution_inputs=NS(ExecutionInputs=FakeExecutionInputs),
+            source_refs=NS(load_prepared=lambda *a, **k:None),
+            view_probe=NS(verified_preparation=lambda *a, **k:({}, {"first":{"hit":True}})),
+            loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
+        sample = lambda:dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
+        argv = ["worker", "--", "--start-token", str(token), "--out", str(out), "--scratch", str(scratch),
+            "--cache", str(cache), "--source-ref", "a"*40, "--image-residency", image_mode,
+            "--max-contexts", "32"]
+        if full:argv += ["--full-inventory"]
+        if pristine:argv += ["--shield-library-cache", "pristine"]
+        with patch.dict(sys.modules, modules), patch.object(sys, "argv", argv), \
+             patch.object(sys, "stdout", io.StringIO()), \
+             patch.object(probe, "validate_paths", return_value=(out, scratch, cache)), \
+             patch.object(probe, "pin_sources", side_effect=pins), patch.object(probe, "PoolExperiment", Experiment), \
+             patch.object(probe, "current_memory_sampler", return_value=(sample, {})):
+            if run_error or close_error or not preserved or status_error is not None:
+                with self.assertRaisesRegex(RuntimeError, "experiment incomplete"):probe.main()
+            else:probe.main()
+        manifest = json.loads((out/"MANIFEST.json").read_text())
+        self.assertEqual(captures[0].close_calls, 1)
+        self.assertEqual(calls[0]["max_contexts"], 32)
+        self.assertEqual(calls[0]["max_pixels"], probe.MAX_PIXELS)
+        self.assertEqual(calls[0]["tile_width"], 1024)
+        self.assertFalse(calls[0]["verify_reuse"])
+        self.assertFalse(manifest["quality_equivalence_verified"])
+        return manifest, events, pin_calls
+
+    def test_default_off_keeps_old_factory_and_does_not_pin_or_import_shield_helpers(self):
+        for full in (False, True):
+            with self.subTest(full=full), tempfile.TemporaryDirectory() as directory:
+                manifest, events, pins = self.run_worker(directory, full=full)
+                self.assertTrue(manifest["complete"])
+                policy = manifest["shield_library_cache"]
+                self.assertFalse(policy["enabled"])
+                self.assertFalse(policy["packed_bookend_required"])
+                self.assertIsNone(policy["constructor"])
+                self.assertNotIn("status", events)
+                paths = {path for call in pins if call for path in call}
+                self.assertNotIn(probe.HERE/"shield_pool.py", paths)
+                self.assertNotIn(probe.HERE/"shield_library_cache.py", paths)
+
+    def test_pristine_requires_full_inventory_and_packed_bookends_before_paths_or_imports(self):
+        base = ["worker", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
+            "--source-ref", "a"*40, "--shield-library-cache", "pristine"]
+        for flags in ((), ("--full-inventory",), ("--image-residency", "observe"),
+                      ("--image-residency", "inactive")):
+            with self.subTest(flags=flags), patch.object(sys, "argv", [*base, *flags]), \
+                 patch.object(probe, "validate_paths", side_effect=AssertionError("Must reject before paths/assets")), \
+                 patch.dict(sys.modules, {"bpy": None, "shield_pool": None, "shield_library_cache": None}):
+                with self.assertRaisesRegex(ValueError, "full-inventory.*bookends"):probe.main()
+
+    def test_pristine_records_explicit_experimental_counts_bookends_and_after_close_state(self):
+        for image_mode in ("observe", "inactive"):
+            with self.subTest(image_mode=image_mode), tempfile.TemporaryDirectory() as directory:
+                manifest, events, pins = self.run_worker(directory, pristine=True, full=True, image_mode=image_mode)
+                self.assertTrue(manifest["complete"])
+                policy = manifest["shield_library_cache"]
+                self.assertTrue(policy["enabled"] and policy["experimental"] and policy["packed_bookend_required"])
+                self.assertEqual(policy["constructor"]["cache"]["owned_master_ids"], 7)
+                self.assertFalse(policy["before_close"]["cache"]["closed"])
+                self.assertTrue(policy["after_close"]["cache"]["closed"])
+                self.assertEqual(policy["after_close"]["cache"]["owned_master_ids"], 0)
+                self.assertEqual(policy["constructor"]["strict_source_numeric_status"], "FAILED_STRICT_PHASE96_UV36")
+                self.assertLess(events.index("source.after"), events.index("image.finish"))
+                self.assertLess(events.index("image.finish"), events.index("close"))
+                self.assertIn((probe.HERE/"shield_pool.py", probe.HERE/"shield_library_cache.py"), pins)
+
+    def test_pristine_failed_bookend_still_closes_and_remains_incomplete(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest, _, _ = self.run_worker(directory, pristine=True, full=True, image_mode="observe", preserved=False)
+            self.assertFalse(manifest["complete"])
+            self.assertFalse(manifest["image_residency"]["bookend_after"]["preserved"])
+            self.assertTrue(manifest["pool_cleanup"]["complete"])
+
+    def test_pristine_primary_and_close_failure_are_both_preserved(self):
+        for primary in (False, True):
+            with self.subTest(primary=primary), tempfile.TemporaryDirectory() as directory:
+                manifest, _, _ = self.run_worker(directory, pristine=True, full=True, image_mode="inactive",
+                    run_error=primary, close_error=True)
+                self.assertFalse(manifest["complete"])
+                self.assertIn("pool close failure", manifest["pool_cleanup"]["error"])
+                self.assertFalse(manifest["shield_library_cache"]["after_close"]["cache"]["closed"])
+                if primary:self.assertIn("primary rendering failure", manifest["worker_error"])
+
+    def test_pristine_status_monitor_failure_does_not_skip_actual_close(self):
+        for stage, field in ((1, "before_close_error"), (2, "after_close_error")):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as directory:
+                manifest, _, _ = self.run_worker(directory, pristine=True, full=True,
+                    image_mode="inactive", status_error=stage)
+                self.assertFalse(manifest["complete"])
+                self.assertTrue(manifest["pool_cleanup"]["complete"])
+                self.assertIn("shield status failure", manifest["shield_library_cache"][field])
+
+
 class PressureBoundaryTests(unittest.TestCase):
     def fixture(self, directory, *, private=101, result=0, max_calls=64, memory=None):
         bridge, events = Bridge(result), []
