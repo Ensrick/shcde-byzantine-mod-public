@@ -660,8 +660,10 @@ class PoolExperiment:
             exact_default_control_fields=(self.mode == "pbr2x" and all(row["fields_exact"] for row in comparisons.values())))
 
 
-def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,backend_scope_lifetime="phase"):
+def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,backend_scope_lifetime="phase",experiment_factory=None):
     """Shared finite runner; explicit catalogs do not replace loading/cleanup code."""
+    if experiment_factory is not None and not callable(experiment_factory):
+        raise ValueError("Optional experiment factory must be callable")
     if catalog_factory is not None and not callable(catalog_factory):
         raise ValueError("Optional render catalog factory must be callable")
     if backend_scope_factory is not None and not callable(backend_scope_factory):
@@ -815,7 +817,9 @@ def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,b
         if backend_scope_lifetime=="action":backend_options.update(backend_scope_lifetime="action",
             backend_entry_policy=dict(source_guard=before_guard,image_bookend=residency.begin,
                 execution_inputs=execution.receipt(),source_ref=args.source_ref,action=item["action"],main_identity=identity()))
-        result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
+        if experiment_factory is not None and "backend_pre_close" not in backend_options:
+            backend_options["backend_pre_close"] = backend_pre_close
+        result = (experiment_factory or PoolExperiment)(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
             mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls,**backend_options).run()
         result.update(source_ref=args.source_ref, source_files=pins)
         result.update(source_ref=args.source_ref, source_files=pins, preparation=preparation,

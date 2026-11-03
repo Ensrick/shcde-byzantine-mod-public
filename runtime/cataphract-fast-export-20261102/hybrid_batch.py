@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 import time
+from types import MappingProxyType
 
 import bpy
 import numpy as np
@@ -613,7 +614,9 @@ class _Pool:
             raise RuntimeError("Exactly one owned scratch field required: "+name)
         return paths[0]
 
-    def _render_arm(self, plan, boxes, arm, active):
+    def _render_arm(self, plan, boxes, arm, active, *, field_observer=None):
+        if field_observer is not None and (not callable(field_observer) or arm != "pbr2x"):
+            raise ValueError("Raw observer requires explicit PBR2x callback")
         scale = 1 if arm == "color1x" else 2
         backend = getattr(self, "render_backend", None)
         if backend is not None:
@@ -691,6 +694,12 @@ class _Pool:
             fields = self.reader.read_native({name: self._owned_field(name)
                 for name in ("rgba", "zaid", "weight", "team")}, (width, height))
         self.stage("after_field_read", arm=arm, width=width, height=height, **self.stats())
+        if field_observer is not None:
+            borrowed = type(fields)(*(value.view() for value in fields))
+            for value in borrowed:
+                value.flags.writeable = False
+            field_observer(borrowed)
+            del borrowed, value
         result = {}
         for entry, px, py in plan.placements:
             left, top, w, h = boxes[entry]
@@ -737,8 +746,14 @@ class _Pool:
                 tree.links.new(source, self.fields.inputs[name])
         return saved
 
-    def stream_views(self, consume, *, mode="pbr2x", requested=None):
-        return self._stream(consume, mode=mode, requested=requested, encoded=True)
+    def stream_views(self, consume, *, mode="pbr2x", requested=None, plan_indices=None, field_observer=None, plan_validator=None):
+        """Optional plan indices select from the complete original packing; never repack.
+
+        The raw-field observer borrows read-only full-film views for this callback
+        only. Explicit diagnostics must copy just their bounded retained crops.
+        """
+        return self._stream(consume, mode=mode, requested=requested, encoded=True,
+                            plan_indices=plan_indices, field_observer=field_observer, plan_validator=plan_validator)
 
     def stream_fields(self, consume, *, mode="pbr2x", requested=None):
         """Deliver ((case, source_phase, face), rgba, depth, team, origin, metadata).
@@ -749,7 +764,15 @@ class _Pool:
         """
         return self._stream(consume, mode=mode, requested=requested, encoded=False)
 
-    def _stream(self, consume, *, mode, requested, encoded):
+    def _stream(self, consume, *, mode, requested, encoded, plan_indices=None, field_observer=None, plan_validator=None):
+        if (plan_indices is not None and (requested is not None or type(plan_indices) is not tuple
+                or not plan_indices or any(type(value) is not int or value < 0 for value in plan_indices)
+                or len(set(plan_indices)) != len(plan_indices))):
+            raise ValueError("Unique original plan indices cannot be combined with requested-view repacking")
+        if plan_validator is not None and (not callable(plan_validator) or mode != "pbr2x"):
+            raise ValueError("Original plan validator is restricted to PBR2x")
+        if field_observer is not None and (not callable(field_observer) or mode != "pbr2x"):
+            raise ValueError("Raw full-film observer is restricted to PBR2x")
         if not callable(consume) or mode not in ("pbr2x", "hybrid1x") or self.phase is None:
             raise ValueError("Snapshot and explicit PBR2x/default or experimental hybrid1x mode required")
         if self.render_catalog.requires_pbr2x and mode != "pbr2x":
@@ -770,8 +793,17 @@ class _Pool:
             # No pool clones/material copies precede the actual film/layout proof.
             if any(plan.pixels > self.max_pixels or len(plan.placements) > self.max_contexts for plan in plans):
                 raise RuntimeError("Native pool preflight bounds failed")
+            chosen = tuple(enumerate(plans))
+            if plan_indices is not None:
+                if any(index >= len(plans) for index in plan_indices):
+                    raise ValueError("Original plan index exceeds complete inventory layout")
+                chosen = tuple((index, plans[index]) for index in plan_indices)
+            diagnostic_boxes = MappingProxyType(high_boxes) if (plan_validator is not None or field_observer is not None) else None
+            if plan_validator is not None:
+                for plan_index, plan in chosen:
+                    plan_validator(plan_index, plan, diagnostic_boxes)
             saved_layout = self._field_layout()
-            for plan in plans:
+            for plan_index, plan in chosen:
                 group = [entry for entry, _, _ in plan.placements]
                 staging = time.monotonic()
                 self._stage_pool(group)
@@ -793,8 +825,10 @@ class _Pool:
                         reports.append(report)
                     self.restore_single()
                     camera.set(2)
+                observer_options = {} if field_observer is None else dict(field_observer=
+                    lambda fields: field_observer(plan_index, plan, diagnostic_boxes, fields))
                 geometry, report = self._render_arm(plan, high_boxes,
-                    "geometry2x" if mode == "hybrid1x" else "pbr2x", active)
+                    "geometry2x" if mode == "hybrid1x" else "pbr2x", active, **observer_options)
                 reports.append(report)
                 for entry in group:
                     source = geometry[entry]
