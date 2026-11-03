@@ -21,6 +21,29 @@ typedef ImageL *Imaging;
 #include "pillow_polygon.inc"
 #pragma warning(pop)
 
+static int covered_bbox(Imaging im, const int32_t *xy) {
+    int xmin = xy[0], xmax = xy[0], ymin = xy[1], ymax = xy[1];
+    int corner, x, y;
+    for (corner = 0; corner < 3; corner++) {
+        int px = xy[corner * 2], py = xy[corner * 2 + 1];
+        /* Original projection guarantees native vertices inside the canvas.
+         * Outside/extreme input must retain the original engine's clipping
+         * and float-cancellation behavior, which can exceed vertex bounds. */
+        if (px < 0 || py < 0 || px >= im->xsize || py >= im->ysize) return 0;
+        if (px < xmin) xmin = px;
+        if (px > xmax) xmax = px;
+        if (py < ymin) ymin = py;
+        if (py > ymax) ymax = py;
+    }
+    for (y = ymin; y <= ymax; y++) {
+        const UINT8 *row = im->image8[y];
+        for (x = xmin; x <= xmax; x++) {
+            if (row[x] != 255) return 0;
+        }
+    }
+    return 1;
+}
+
 static int fill_triangle(Imaging im, const int32_t *xy) {
     /* ImagingDrawPolygon's filled edge setup, count=3, stack-owned edges.
      * Stack storage changes allocation only; every edge/merge rule is retained.
@@ -85,7 +108,9 @@ __declspec(dllexport) int RasterTriangles(
             uint64_t vertex = (uint64_t)triangles[index * 3 + corner] * 2;
             xy[corner * 2] = pixels[vertex]; xy[corner * 2 + 1] = pixels[vertex + 1];
         }
-        if (fill_triangle(&image, xy) != 0) { result = 3; break; }
+        if (!covered_bbox(&image, xy) && fill_triangle(&image, xy) != 0) {
+            result = 3; break;
+        }
     }
     free(image.image8); free(pixels);
     return result;

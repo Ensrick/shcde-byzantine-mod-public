@@ -86,6 +86,16 @@ class Controls(unittest.TestCase):
         self.assertEqual(self.raster.draw(points, triangles, (37, 29)).tobytes(),
                          oracle(points, triangles, (37, 29)).tobytes())
 
+    def test_extreme_outside_bbox_retains_original_cancellation_pixel(self):
+        # Every vertex is left of the canvas, but Pillow's float scanline
+        # arithmetic draws pixel(y4,x0). Outside geometry must not be skipped.
+        points = np.array([[-652185502, -922378823], [-24, 56],
+                           [-1432817138, -1154397930]], dtype='<i4')
+        triangles = np.array([[0, 1, 2]], dtype='<i4')
+        expected = oracle(points, triangles, (37, 29))
+        self.assertEqual(expected.getpixel((0, 4)), 255)
+        self.assertEqual(self.raster.draw(points, triangles, (37, 29)).tobytes(), expected.tobytes())
+
     def test_invalid_geometry_native_topology_and_canaries(self):
         points = np.array([[32, 32], [64, 32], [32, 64]], dtype='<i4')
         triangles = np.array([[0, 1, 2]], dtype='<i4')
@@ -105,6 +115,30 @@ class Controls(unittest.TestCase):
             triangles.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), 1)
         self.assertEqual(result, 0)
         self.assertEqual((storage[0], storage[-1]), (37, 37))
+
+    def test_covered_partial_and_fully_outside_boxes_keep_exact_seed_pixels(self):
+        triangles = np.array([[0, 1, 2]], dtype='<i4')
+        for outside in (False, True):
+            points = np.array([[32, 32], [96, 32], [32, 96]], dtype='<i4')
+            if outside: points += 1024
+            for hole in (None, (3, 3), (9, 9)):
+                mask = np.full((12, 12), 255, np.uint8)
+                if hole: mask[hole] = 0
+                expected = Image.fromarray(mask.copy())
+                ImageDraw.Draw(expected).polygon((points/32.*3-.5)[triangles].astype(np.int32).ravel().tolist(), fill=255)
+                result = self.raster.call(mask.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), mask.nbytes, 12, 12,
+                    points.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), 3,
+                    triangles.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), 1)
+                self.assertEqual(result, 0)
+                self.assertEqual(mask.tobytes(), expected.tobytes(), (outside, hole))
+
+    def test_many_overlapping_tiny_triangles_keep_point_and_line_pixels(self):
+        rng = np.random.default_rng(5501)
+        points = rng.integers(-32, 300, (120, 2), dtype='<i4')
+        triangles = np.arange(120, dtype='<i4').reshape(-1, 3)
+        triangles = np.vstack((np.tile(triangles, (30, 1)), [[0, 0, 0], [0, 0, 1]])).astype('<i4')
+        self.assertEqual(self.raster.draw(points, triangles, (27, 27)).tobytes(),
+                         oracle(points, triangles, (27, 27)).tobytes())
 
     def test_version_receipt_and_dll_identity_refuse(self):
         with patch.object(bridge.PIL, '__version__', 'other'):

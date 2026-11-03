@@ -24,6 +24,14 @@ topology before writing, limits vertices/triangles/canvas allocation, writes
 only the caller-owned byte mask, and releases its row/pixel buffers. A failure
 discards the bridge-owned result. No Pillow/Python internal pointers are used.
 
+Before invoking the unchanged engine, the batch loop skips a triangle only when
+all vertices lie inside the canvas and its inclusive pixel bounding box is
+already255. The original projector guarantees native vertices are inside.
+Outside/extreme inputs always use the original engine because float scanline
+cancellation can draw beyond their vertex bounds. Degenerate points/lines and
+partially covered boxes retain the original engine. Bounding coordinates follow
+the same integer-to-float32 conversion.
+
 The only warning exemptions are MSVC C4244/C4100 around the unchanged upstream
 include: its intentional integer/byte and double/float conversions and unused
 `eofill` parameter. Our adapter/batch code compiles under `/W4 /WX /fp:precise`.
