@@ -65,6 +65,52 @@ def callback_fixture():
     return owner,engine,dg
 
 
+def scene_cleanup_fixture(*,counted_extra=True):
+    """Model only the pinned public EXTRA setter and zero-user false removal."""
+    events=[]
+    class Scene:
+        name="owned scene";users=1;use_fake_user=False;library=None;is_embedded_data=False
+        bl_rna=NS(identifier="Scene");camera=world=None
+        def __init__(self,p):self.p=p;self._extra=True;self.collection=NS(as_pointer=lambda:23,objects=[])
+        def as_pointer(self):return self.p
+        @property
+        def use_extra_user(self):return self._extra
+        @use_extra_user.setter
+        def use_extra_user(self,value):
+            events.append(("extra",value))
+            if self._extra and not value and counted_extra:self.users-=1
+            self._extra=value
+    class Stock:bl_idname="CYCLES"
+    class Owned:bl_idname="OWNED"
+    scene,factory=Scene(22),Scene(99)
+    owner=object.__new__(subject.Fixture);owner.scene=scene;owner.at=lambda stage:None;owner.classes=[Owned]
+    owner.context={"scene":99};owner.protected={};owner.result={};owner.stock_class=Stock;owner.cycles=NS(CyclesRender=Stock)
+    owner.before={k:{} for k in subject.KINDS};owner.before["scenes"][99]=factory
+    owner.owned={k:[] for k in subject.KINDS};owner.owned["scenes"]=[scene]
+    now={k:{} for k in subject.KINDS};now["scenes"]={22:scene,99:factory}
+    data=NS(**{k:NS(remove=lambda *a,**kw:events.append("unexpected deletion")) for k in subject.KINDS})
+    def remove_scene(item,*,do_unlink):
+        assert not do_unlink and item.users==0 and not item.use_extra_user
+        events.append(("remove_scene",do_unlink));del now["scenes"][item.p]
+    data.scenes.remove=remove_scene;data.user_map=lambda **kw:{}
+    registry={"CYCLES":Stock,"OWNED":Owned}
+    def unregister(cls):events.append(("unregister",cls.bl_idname));del registry[cls.bl_idname]
+    owner.bpy=NS(data=data,types=NS(RenderEngine=NS(bl_rna_get_subclass_py=lambda n,d:registry.get(n,d))),utils=NS(unregister_class=unregister))
+    return owner,now,scene,factory,events
+
+
+def rendered_fixture(*,separate):
+    owner,_,_=callback_fixture();owner.separate_jobs_only=separate
+    owner.result.update(api_supported=False,callback_entries=dict(single=3) if separate else dict(single=3,candidate=1))
+    owner.result["references"]["delegating_all_passes"]=[dict(state=s) for s in subject.STATES]
+    owner.result["candidate"]=[] if separate else [dict(state=s) for s in subject.STATES]
+    for i,state in enumerate(subject.STATES):
+        owner.arrays["single_"+str(i)]=fields(state)
+        owner.arrays["stock_"+str(i)]={"Combined":fields(state)["Combined"]}
+        if not separate:owner.arrays["candidate_"+str(i)]=fields(state)
+    return owner
+
+
 class CallbackTests(unittest.TestCase):
     def test_factory_native_result_reaches_scene_build_without_altering_its_id(self):
         image=NS(type="RENDER_RESULT",name="Render Result",source="VIEWER",users=1,use_fake_user=False,library=None,
@@ -272,6 +318,64 @@ class CallbackTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,"Bounded cleanup"):
             subject.cleanup_user_rows({"scenes":[item]*65},{})
 
+    def test_only_qualified_owned_scene_extra_is_released_then_removed_without_unlink(self):
+        owner,now,scene,factory,events=scene_cleanup_fixture()
+        with patch.object(subject,"main_ids",return_value=now),patch.object(subject,"source_state",return_value={}),\
+             patch.object(subject,"context_state",return_value=owner.context):owner.close()
+        self.assertEqual(events,[("extra",False),("unregister","OWNED"),("remove_scene",False)])
+        self.assertEqual((factory.users,factory.use_extra_user),(1,True))
+        self.assertEqual(owner.result["owned_scene_extra_release"]["after_users"],0)
+        self.assertTrue(owner.result["cleanup"]["complete"])
+
+    def test_scene_extra_allowance_refuses_every_other_identity_or_owner_case(self):
+        for fault in ("foreign_owner","extra_false","fake","library","embedded","type","protected","wrong_scene","active","no_factory","users2"):
+            owner,now,scene,_,events=scene_cleanup_fixture();user_map={}
+            if fault=="foreign_owner":user_map[scene]={object()}
+            elif fault=="extra_false":scene._extra=False
+            elif fault=="fake":scene.use_fake_user=True
+            elif fault=="library":scene.library=object()
+            elif fault=="embedded":scene.is_embedded_data=True
+            elif fault=="type":scene.bl_rna=NS(identifier="Material")
+            elif fault=="protected":owner.before["scenes"][22]=scene
+            elif fault=="wrong_scene":owner.scene=NS(as_pointer=lambda:123)
+            elif fault=="active":owner.context["scene"]=22
+            elif fault=="no_factory":owner.before["scenes"]={}
+            else:scene.users=2
+            self.assertIsNone(owner.qualified_scene_extra(now,user_map),fault)
+            self.assertEqual(events,[],fault)
+
+    def test_extra_setter_readback_nonzero_stops_before_registry_or_id_deletion(self):
+        owner,now,_,_,events=scene_cleanup_fixture(counted_extra=False)
+        with patch.object(subject,"main_ids",return_value=now),patch.object(subject,"source_state",return_value={}),\
+             patch.object(subject,"context_state",return_value=owner.context):
+            with self.assertRaisesRegex(RuntimeError,"did not reach zero"):owner.close()
+        self.assertEqual(events,[("extra",False)])
+
+    def test_separate_jobs_qualify_all_three_states_and_all_passes_without_loop_claim(self):
+        owner=rendered_fixture(separate=True);owner.qualify_fields()
+        self.assertTrue(owner.result["api_supported"])
+        self.assertIn("loop untested",owner.result["support_scope"])
+        self.assertEqual(len(owner.result["comparisons"]),3)
+        self.assertTrue(all(not row["delegating_all_passes"] for row in owner.result["comparisons"]))
+        self.assertTrue(all(r["max_abs"]==0 for r in owner.result["repeat"].values()))
+
+    def test_default_stale_B_loop_remains_failed_with_original_tolerance(self):
+        owner=rendered_fixture(separate=False)
+        owner.arrays["candidate_1"]["Combined"]=fields("A")["Combined"]
+        with self.assertRaisesRegex(RuntimeError,"beyond1e-5"):owner.qualify_fields()
+        self.assertFalse(owner.result["api_supported"])
+        self.assertGreater(owner.result["comparisons"][1]["delegating_all_passes"]["Combined"]["max_abs"],.01)
+
+    def test_separate_jobs_refuse_stock_mismatch_and_stale_B(self):
+        for fault in ("stock","stale_B"):
+            owner=rendered_fixture(separate=True)
+            if fault=="stock":owner.arrays["stock_1"]["Combined"]*=2
+            else:
+                owner.arrays["single_1"]["Combined"]=fields("A")["Combined"]
+                owner.arrays["stock_1"]["Combined"]=fields("A")["Combined"]
+            with self.assertRaises(RuntimeError):owner.qualify_fields()
+            self.assertFalse(owner.result["api_supported"])
+
     def test_known_native_render_result_initial_user_is_retained_explicitly(self):
         class ID:
             def __init__(self,p,kind="MATERIAL",users=0):
@@ -327,7 +431,7 @@ class CallbackTests(unittest.TestCase):
 
     def test_failure_receipt_keeps_primary_and_cleanup_errors_without_completion(self):
         class Failing:
-            def __init__(self,*args):self.result=dict(stage="native.render",errors=[],cleanup_errors=[],api_supported=False)
+            def __init__(self,*args,**kwargs):self.result=dict(stage="native.render",errors=[],cleanup_errors=[],api_supported=False)
             def run(self):raise RuntimeError("actual callback unsupported")
             def close(self):raise RuntimeError("cleanup refused")
         fake_bpy=NS(app=NS(background=True,version=(4,4,0),build_hash=b"05377985c527"))

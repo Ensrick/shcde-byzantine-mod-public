@@ -5,6 +5,7 @@ A separate official-delegating
 single-render engine supplies four-pass references. The candidate delegates the
 same installed functions three times inside one live callback. This is an API
 qualification, never a PBR/production/45-minute acceptance claim.
+--separate-jobs-only explicitly excludes the known-negative multi-render loop.
 """
 import argparse
 import hashlib
@@ -161,8 +162,10 @@ def cleanup_user_rows(owned,user_map):
 
 
 class Fixture:
-    def __init__(self,bpy,np,cycles,out):
+    def __init__(self,bpy,np,cycles,out,*,separate_jobs_only=False):
+        need(type(separate_jobs_only) is bool,"Explicit separate-job mode required")
         self.bpy,self.np,self.cycles,self.out=bpy,np,cycles,out
+        self.separate_jobs_only=separate_jobs_only
         self.before=main_ids(bpy.data);self.protected=source_state(self.before);self.context=context_state(bpy)
         self.owned={kind:[] for kind in KINDS};self.classes=[];self.single_index=0
         self.result=dict(complete=False,api_supported=False,stage="initial",errors=[],cleanup_errors=[],
@@ -170,6 +173,7 @@ class Fixture:
             delegates=dict(create_updates=0,resets_inside_callback=0,renders=0,frame_finishes=0,frees=0),
             source_coverage="Factory Main ID/users, original object transforms/data and node graph fields",
             fixed=dict(film=[32,32],samples=64,device="CPU",threads=2,states=list(STATES),roi="fixed full film"),
+            mode="separate-jobs-only" if separate_jobs_only else "callback-loop",loop_tested=not separate_jobs_only,
             quality_equivalence_verified=False,complete_bank=False,installed=False)
         self.arrays={};self.stock_class=cycles.CyclesRender
 
@@ -310,20 +314,41 @@ class Fixture:
         single=self.engine_class(False)
         for index in range(3):
             self.single_index=index;self.apply(STATES[index]);self.at("single.before_job."+str(index));self.render_job(single.bl_idname)
-        loop=self.engine_class(True);self.apply("A");self.at("candidate.before_job");self.render_job(loop.bl_idname)
-        need(self.result["callback_entries"]==dict(single=3,candidate=1),"Expected three reference jobs and one three-render callback")
-        need(len(self.result["candidate"])==len(self.result["references"]["delegating_all_passes"])==3 and not self.result["errors"],"Missing callback pass coverage")
+        if not self.separate_jobs_only:
+            loop=self.engine_class(True);self.apply("A");self.at("candidate.before_job");self.render_job(loop.bl_idname)
+        self.qualify_fields()
+
+    def qualify_fields(self):
+        expected=dict(single=3) if self.separate_jobs_only else dict(single=3,candidate=1)
+        need(self.result["callback_entries"]==expected,"Exact mode-specific callback coverage required")
+        need(len(self.result["references"]["delegating_all_passes"])==3 and not self.result["errors"],"Missing callback pass coverage")
+        need(len(self.result["candidate"])==(0 if self.separate_jobs_only else 3),"Unexpected loop coverage for selected mode")
+        label="single" if self.separate_jobs_only else "candidate"
         comparisons=[];self.result["comparisons"]=comparisons
         for index in range(3):
-            candidate=self.arrays["candidate_"+str(index)];reference=self.arrays["single_"+str(index)]
-            p=differences(candidate,reference,self.np);stock=differences({"Combined":candidate["Combined"]},self.arrays["stock_"+str(index)],self.np)
-            comparisons.append(dict(delegating_all_passes=p,actual_stock_combined=stock))
+            candidate=self.arrays[label+"_"+str(index)];reference=self.arrays["single_"+str(index)]
+            analytic=check_fields(candidate,STATES[index],self.np)
+            p={} if self.separate_jobs_only else differences(candidate,reference,self.np)
+            stock=differences({"Combined":candidate["Combined"]},self.arrays["stock_"+str(index)],self.np)
+            comparisons.append(dict(delegating_all_passes=p,actual_stock_combined=stock,analytic_scalars=analytic))
             need(all(r["max_abs"]<=1e-5 for r in (*p.values(),*stock.values())),"Fixed-film native API fields differ beyond1e-5")
-        repeat=differences(self.arrays["candidate_0"],self.arrays["candidate_2"],self.np)
+        repeat=differences(self.arrays[label+"_0"],self.arrays[label+"_2"],self.np)
         need(all(r["max_abs"]<=1e-5 for r in repeat.values()),"A repeat changed")
-        changed=differences(self.arrays["candidate_0"],self.arrays["candidate_1"],self.np)
+        changed=differences(self.arrays[label+"_0"],self.arrays[label+"_1"],self.np)
         need(changed["Combined"]["max_abs"]>.01 and changed[PASSES[1]]["max_abs"]>.5,"B state did not actually update")
-        self.result.update(comparisons=comparisons,repeat=repeat,changed_state=changed,api_supported=True)
+        self.result.update(comparisons=comparisons,repeat=repeat,changed_state=changed,api_supported=True,
+            support_scope="Separate native render jobs; loop untested" if self.separate_jobs_only else "One native callback A/B/A")
+
+    def qualified_scene_extra(self,now,user_map):
+        scene=getattr(self,"scene",None);scenes=self.owned["scenes"]
+        if scene is None or len(scenes)!=1 or pointer(scenes[0])!=pointer(scene):return None
+        p=pointer(scene)
+        if (p in self.before["scenes"] or p not in now["scenes"] or scene.library is not None
+                or scene.is_embedded_data or scene.bl_rna.identifier!="Scene" or scene.use_fake_user
+                or scene.users!=1 or not scene.use_extra_user or user_map.get(scene)
+                or p==self.context["scene"] or not any(s.library is None for s in self.before["scenes"].values())):
+            return None
+        return scene
 
     def close(self):
         b=self.bpy;self.at("cleanup.preflight")
@@ -349,9 +374,18 @@ class Fixture:
         self.at("cleanup.user_inventory")  # Durable before the unchanged refusal or any registry/ID mutation.
         need(all(pointer(user) in allowed for users in user_map.values() for user in users),"Owned fixture retained external users; preserve IDs")
         need(all(not user_map.get(x) for x in transients),"Native RenderResult acquired Main owners; preserve IDs")
-        need(all(x.users==len(user_map.get(x,set())) and not x.use_fake_user for a in self.owned.values() for x in a),
+        extra_scene=self.qualified_scene_extra(now,user_map)
+        need(all((x.users==len(user_map.get(x,set())) or (extra_scene is not None and pointer(x)==pointer(extra_scene)))
+            and not x.use_fake_user for a in self.owned.values() for x in a),
              "Owned fixture user counts do not match complete incoming-owner preflight")
         need(source_state({k:{p:now[k][p] for p in self.before[k]} for k in KINDS})==self.protected,"Protected source fields/users changed")
+        if extra_scene is not None:
+            row=dict(pointer=pointer(extra_scene),before_users=extra_scene.users,before_extra=extra_scene.use_extra_user)
+            self.result["owned_scene_extra_release"]=row
+            extra_scene.use_extra_user=False  # Public rna_ID setter -> id_us_clear_real, never user_clear/private tags.
+            row.update(after_users=extra_scene.users,after_extra=extra_scene.use_extra_user)
+            self.at("cleanup.owned_scene_extra_released")
+            need(extra_scene.users==0 and not extra_scene.use_extra_user,"Qualified owned Scene extra-user release did not reach zero")
         # RNA unregister frees persistent render data globally. All identities,
         # incoming Main owners, source/context and registry checks precede it.
         for cls in reversed(self.classes):b.utils.unregister_class(cls)
@@ -385,7 +419,9 @@ class Fixture:
 def main():
     parser=argparse.ArgumentParser()
     for name in ("out","start-token"):parser.add_argument("--"+name,type=Path,required=True)
-    parser.add_argument("--source-ref",required=True);args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    parser.add_argument("--source-ref",required=True)
+    parser.add_argument("--separate-jobs-only",action="store_true",help="Qualify one-render direct-pass delegates only; do not run/promote the known-negative loop.")
+    args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sources=pin_sources(args.source_ref)
     import assembly_probe
     budget=assembly_probe.await_budget(args.start_token);need(0<budget<=2*2**30,"Callback API fixture requires at most2GiB hard Job")
@@ -398,7 +434,7 @@ def main():
     need(bpy.app.background and bpy.app.version==(4,4,0) and bpy.app.build_hash==b"05377985c527","Exact background Blender4.4.0 required")
     need(Path(cycles.__file__).resolve()==(ADDON/"__init__.py").resolve(),"Unexpected imported Cycles addon")
     need(Path(cycles.engine.__file__).resolve()==(ADDON/"engine.py").resolve(),"Unexpected imported Cycles engine delegate")
-    fixture=Fixture(bpy,np,cycles,out)
+    fixture=Fixture(bpy,np,cycles,out,separate_jobs_only=args.separate_jobs_only)
     try:fixture.run()
     except BaseException as error:fixture.result["errors"].append(dict(stage=fixture.result["stage"],error=repr(error)))
     finally:
@@ -411,7 +447,8 @@ def main():
     save(out/"API_PROBE.json",result)
     if not result["complete"]:raise RuntimeError("Cycles callback API fixture failed; preserved API_PROBE.json")
     save(out/"NATIVE_COMPLETE.json",dict(source_ref=args.source_ref,api_probe_sha256=hashlib.sha256((out/"API_PROBE.json").read_bytes()).hexdigest(),
-        api_supported=True,quality_equivalence_verified=False,complete_bank=False,installed=False))
+        api_supported=True,mode=result["mode"],loop_tested=result["loop_tested"],support_scope=result["support_scope"],
+        quality_equivalence_verified=False,complete_bank=False,installed=False))
 
 
 if __name__=="__main__":main()
