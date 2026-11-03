@@ -4,6 +4,8 @@ The worker must wait for --start-token before importing/loading source assets.
 The Job commit cap includes descendants, not GPU/driver memory. Parent working
 set/private counters and whole-Job commit are reported separately. Bank writers
 are refused by default; only the exact optional finite-bank capability opts in.
+Physical admission may use an explicit measured resident estimate; without it,
+the hard commit cap remains the conservative physical estimate.
 No installer, desktop control, foreign-process termination, or retries.
 """
 import argparse
@@ -78,7 +80,7 @@ class CappedJob(support.OwnedJob):
 
 
 class PilotSupervisor:
-    def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., timeout=600.,
+    def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., resident_gib=None, timeout=600.,
                  cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
                  clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None):
         if type(cycles_allocation_log) is not bool:
@@ -89,9 +91,9 @@ class PilotSupervisor:
                 not self.worker.is_relative_to(HERE) or not self.worker.is_file() or
                 self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
             raise ValueError('Unique owned pilot run and fast-export worker script required')
-        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log')) or
+        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log', '--resident-gib')) or
                (bank_capability is None and str(arg).startswith('--bank')) for arg in worker_args):
-            raise ValueError('Supervisor owns START and logging; production bank arguments are forbidden')
+            raise ValueError('Supervisor owns START, admission and logging; production bank arguments are forbidden')
         if self.worker==(HERE/'action_export.py').resolve() and bank_capability is None:
             raise ValueError('The finite bank worker requires its explicit reviewed capability')
         if type(job_gib) not in (int, float) or not math.isfinite(job_gib) or job_gib <= 0:
@@ -101,6 +103,16 @@ class PilotSupervisor:
         self.budget, self.timeout, self.args = int(job_gib * GIB), timeout, list(worker_args)
         if self.budget < 1:
             raise ValueError('Whole-job commit budget must contain at least one byte')
+        self.resident, self.resident_explicit = self.budget, resident_gib is not None
+        if self.resident_explicit:
+            try:
+                estimate = resident_gib * GIB if type(resident_gib) in (int, float) else 0
+                valid = math.isfinite(estimate) and estimate >= 1
+            except OverflowError:
+                valid = False
+            if not valid:
+                raise ValueError('Resident admission estimate must be finite, positive and contain at least one byte')
+            self.resident = int(estimate)
         self.probe, self.windows, self.job_factory, self.spawn = probe, windows, job_factory, spawn
         self.clock, self.sleep, self.pin = clock, sleep, pin
         self.bank_capability=bank_capability
@@ -116,8 +128,9 @@ class PilotSupervisor:
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
         if support.reserve_reasons(sample): return 'memory-reserve'
-        if admission and any(sample[key] < self.budget + 4*GIB for key in
-                            ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit')):
+        if admission and (sample['availablePhysical'] < self.resident + 4*GIB or
+                any(sample[key] < self.budget + 4*GIB for key in
+                    ('processAvailableCommit', 'systemAvailableCommit'))):
             return 'insufficient-headroom-for-capped-pilot'
         return None
 
@@ -125,6 +138,9 @@ class PilotSupervisor:
         self.run.mkdir(parents=True, exist_ok=False)
         record = dict(schema='cat-fast-pilot-supervision/1', state='STARTING', reason=None, error=None,
                       hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
+                      admissionResidentEstimateBytes=self.resident, residentEstimateExplicit=self.resident_explicit,
+                      admissionPhysicalRequirementBytes=self.resident+4*GIB,
+                      admissionCommitRequirementBytes=self.budget+4*GIB,
                       reserveBytes=4*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
                       counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
                       installed=False, bankWriter=self.bank_capability is not None)
@@ -233,13 +249,15 @@ def main():
     parser.add_argument('--run-root', required=True, type=Path)
     parser.add_argument('--worker', required=True, type=Path)
     parser.add_argument('--job-gib', type=float, default=6.)
+    parser.add_argument('--resident-gib', type=float, default=None,
+                        help='Measured resident estimate for physical admission only; defaults to the hard Job cap.')
     parser.add_argument('--timeout', type=float, default=600.)
     parser.add_argument('--cycles-allocation-log', action='store_true',
                         help='Opt in to logging-only Cycles named allocation diagnostics (verbosity3).')
     parser.add_argument('worker_args', nargs=argparse.REMAINDER)
     args = parser.parse_args(); rest = args.worker_args
     result = PilotSupervisor(args.run_root, args.worker, rest[1:] if rest[:1] == ['--'] else rest,
-                             job_gib=args.job_gib, timeout=args.timeout,
+                             job_gib=args.job_gib, resident_gib=args.resident_gib, timeout=args.timeout,
                              cycles_allocation_log=args.cycles_allocation_log).run_pilot()
     print(json.dumps(dict(state=result['state'], reason=result['reason'], run=str(args.run_root))))
     return 0 if result['state'] == 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1

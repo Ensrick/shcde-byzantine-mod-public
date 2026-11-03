@@ -169,6 +169,65 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
         self.assertEqual(self.boundary.spawned, 0)
 
+    def test_measured_resident_estimate_separates_physical_admission_from_hard_commit_cap(self):
+        for estimate in (None, 3.25):
+            with self.subTest(resident_gib=estimate), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+                root = Path(directory); boundary = Boundary(root); sample = boundary.snapshot
+                boundary.snapshot = lambda: dict(sample(), availablePhysical=8*subject.GIB)
+                with patch.object(subject, 'HERE', root):
+                    result = boundary.supervisor(job_gib=5, resident_gib=estimate).run_pilot()
+                self.assertEqual(result['hardJobCommitLimitBytes'], 5*subject.GIB)
+                self.assertEqual(result['admissionCommitRequirementBytes'], 9*subject.GIB)
+                self.assertEqual(result['residentEstimateExplicit'], estimate is not None)
+                if estimate is None:
+                    self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
+                    self.assertEqual(result['admissionResidentEstimateBytes'], 5*subject.GIB)
+                    self.assertEqual(boundary.spawned, 0)
+                else:
+                    self.assertEqual(result['state'], 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
+                    self.assertEqual(result['admissionResidentEstimateBytes'], int(3.25*subject.GIB))
+                    self.assertEqual(result['admissionPhysicalRequirementBytes'], int(7.25*subject.GIB))
+                    self.assertEqual(result['jobBeforeStart']['limitBytes'], 5*subject.GIB)
+                    self.assertEqual(result['startToken']['jobCommitLimitBytes'], 5*subject.GIB)
+                    self.assertFalse(any('--resident-gib' in arg for arg in result['argv']))
+                    self.assertEqual(boundary.events, ['configured', 'assigned', 'affinity', 'started'])
+
+    def test_explicit_resident_admission_keeps_both_commit_requirements_and_exact_thresholds(self):
+        requirements = dict(availablePhysical=int(7.25*subject.GIB),
+                            processAvailableCommit=9*subject.GIB, systemAvailableCommit=9*subject.GIB)
+        for below in (None, *requirements):
+            with self.subTest(below=below), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+                root = Path(directory); boundary = Boundary(root); sample = boundary.snapshot
+                values = dict(requirements)
+                if below: values[below] -= 1
+                boundary.snapshot = lambda: dict(sample(), **values)
+                with patch.object(subject, 'HERE', root):
+                    result = boundary.supervisor(job_gib=5, resident_gib=3.25).run_pilot()
+                if below is None:
+                    self.assertEqual(result['state'], 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
+                else:
+                    self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
+                    self.assertEqual(boundary.spawned, 0)
+
+    def test_explicit_resident_estimate_never_changes_running_reserve_floors(self):
+        for field in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
+            with self.subTest(field=field), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
+                root = Path(directory); boundary = Boundary(root); boundary.low = field
+                with patch.object(subject, 'HERE', root):
+                    result = boundary.supervisor(job_gib=5, resident_gib=3.25).run_pilot()
+                self.assertTrue(result['startedTokenIssued'])
+                self.assertEqual((result['state'], result['reason']), ('STOPPED_BY_GUARD', 'memory-reserve'))
+                self.assertEqual(result['reserveBytes'], 4*subject.GIB)
+                self.assertTrue(boundary.closed)
+
+    def test_invalid_resident_estimates_refuse_before_start_or_process(self):
+        for estimate in (0, -1, 0.5/subject.GIB, math.inf, -math.inf, math.nan, True, False,
+                         '3.25', [], object(), 1e308, 10**400):
+            with self.subTest(resident_gib=estimate), self.assertRaisesRegex(ValueError, 'Resident admission estimate'):
+                self.boundary.supervisor(resident_gib=estimate)
+        self.assertEqual(self.boundary.spawned, 0)
+        self.assertFalse((self.root/'run/START').exists())
+
     def test_assignment_or_affinity_failure_never_releases_start_and_cleans_own_child(self):
         for field in ('assignment_fails', 'affinity_fails'):
             with self.subTest(field=field), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
@@ -266,7 +325,7 @@ class SupervisorTests(unittest.TestCase):
         self.assertFalse((self.root/'run/START').exists())
 
     def test_worker_args_cannot_take_ownership_of_supervisor_logging_flag(self):
-        for value in ('--cycles-allocation-log', '--cycles-allocation-log=true'):
+        for value in ('--cycles-allocation-log', '--cycles-allocation-log=true', '--resident-gib', '--resident-gib=3.25'):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Supervisor owns'):
                 self.boundary.supervisor(worker_args=[value])
         self.assertEqual(self.boundary.spawned, 0)
@@ -286,6 +345,7 @@ class SupervisorTests(unittest.TestCase):
                 self.assertEqual(subject.main(), 0)
             self.assertEqual(len(calls), 1)
             self.assertIs(calls[0][1]['cycles_allocation_log'], enabled)
+            self.assertIsNone(calls[0][1]['resident_gib'])
             self.assertEqual(calls[0][0][2], ['--out', 'unchanged worker argument'])
         with patch.object(subject.sys, 'argv', ['supervise.py', '--run-root', str(self.root/'run'),
                           '--worker', str(self.root/'worker.py'), '--cycles-allocation-log=false']), \
@@ -294,6 +354,19 @@ class SupervisorTests(unittest.TestCase):
             subject.main()
         self.assertEqual(caught.exception.code, 2)
         constructor.assert_not_called()
+
+    def test_cli_resident_estimate_is_forwarded_only_to_supervisor(self):
+        calls = []
+        def constructor(*args, **kwargs):
+            calls.append((args, kwargs))
+            return types.SimpleNamespace(run_pilot=lambda: dict(state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED', reason=None))
+        argv = ['supervise.py', '--run-root', str(self.root/'run'), '--worker', str(self.root/'worker.py'),
+                '--job-gib', '5', '--resident-gib', '3.25', '--', '--out', 'unchanged worker argument']
+        with patch.object(subject.sys, 'argv', argv), patch.object(subject, 'PilotSupervisor', constructor), patch('builtins.print'):
+            self.assertEqual(subject.main(), 0)
+        self.assertEqual(calls[0][1]['job_gib'], 5.)
+        self.assertEqual(calls[0][1]['resident_gib'], 3.25)
+        self.assertEqual(calls[0][0][2], ['--out', 'unchanged worker argument'])
 
 
 class Function:
