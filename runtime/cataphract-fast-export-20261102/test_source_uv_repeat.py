@@ -1,6 +1,7 @@
 """Named fake native boundaries; actual diagnostic control flow, no bpy proof."""
 from contextlib import contextmanager
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
@@ -216,6 +217,142 @@ class SourceRepeatTests(unittest.TestCase):
         native.target.location[0] = -1; native.source_mesh.marker = "later"
         self.assertEqual(result["poses"][0]["source_world"]["location"][0], 96.)
         self.assertEqual(result["source_before"]["raw_mesh"]["marker"], "source")
+
+
+class NumericData:
+    def __init__(self, **fields):self.fields = fields
+    def __len__(self):return len(next(iter(self.fields.values())))
+    def foreach_get(self, field, destination):destination[:] = self.fields[field]
+
+
+class RaceNative(FakeNative):
+    """Direct evaluated/data-copy boundary; snapshot helper is a trap."""
+    def __init__(self, *, corrupt_source=False, external_mesh=False, failure=False):
+        super().__init__()
+        self.corrupt_source, self.external_mesh, self.failure = corrupt_source, external_mesh, failure
+        self.raw = np.array([[0,0],[1,0],[1,1],[0,1]], dtype='<f4')
+        self.source_mesh.uv_layers = {probe.UV_NAME:NS(data=UVData(self.raw))}
+        self.source_mesh.vertices = [0]*4
+        self.source_mesh.loops = NumericData(vertex_index=np.arange(4,dtype='<i4'))
+        self.source_mesh.polygons = NumericData(loop_start=np.array([0],dtype='<i4'),loop_total=np.array([4],dtype='<i4'))
+        self.evaluated_mesh = Mesh('Evaluated Mesh',np.full((4,2),.5,dtype='<f4'))
+        self.evaluated = NS(data=self.evaluated_mesh)
+        self.target.evaluated_get = self.evaluated_get
+        self.data.meshes.new_from_object = self.new_from_object
+        self.copy_calls = []; self.graph = object()
+        self.context.evaluated_depsgraph_get = lambda:self.graph
+        self.snapshot_module.StagedNativeCapture.snapshot = lambda *args:(_ for _ in ()).throw(AssertionError('Snapshot helper called'))
+    def new_scene(self,name):
+        value=super().new_scene(name);value.view_layers[0].update=lambda:None;return value
+    def evaluated_get(self,graph):
+        if graph is not self.graph:raise AssertionError('Wrong evaluated graph')
+        self.calls.append(self.context.scene.frame_current)
+        return self.evaluated
+    def new_from_object(self,evaluated,*,preserve_all_data_layers,depsgraph):
+        if evaluated is not self.evaluated or preserve_all_data_layers is not True or depsgraph is not self.graph:
+            raise AssertionError('Changed native extraction arguments')
+        self.copy_calls.append(self.context.scene.frame_current)
+        if self.failure and len(self.copy_calls)==2:raise RuntimeError('Native extraction failed')
+        values=np.full((4,2),.5,dtype='<f4');values.view('<u4')[0,0] += len(self.copy_calls)%2
+        mesh=self.add(Mesh('Direct Copy',values))
+        if self.corrupt_source:self.source_mesh.marker='changed'
+        if self.external_mesh:mesh.users=1
+        return mesh
+    def remove_mesh(self,value):
+        self.deletions.append(('mesh',value.as_pointer()));self.ids.remove(value)
+    def run_race(self,out):
+        with patch.dict(sys.modules,snapshot=self.snapshot_module,variant_field_probe=self.receipt_module), \
+             patch.object(probe,'UV_SHAPE',(4,2)),patch.object(probe,'RAW_COUNTS',(4,4,1)):
+            return probe.run_race_fixture(self.target,self,np,out,
+                lambda name,**values:self.stages.append((name,values)),appended_ids=self.originals,
+                modifier_reader=self.modifier_reader,pair_stats=head.array_pair_stats)
+
+
+class UVRaceTests(unittest.TestCase):
+    def test_exact_native_background_version_build_contract_and_refusals(self):
+        native=NS(app=NS(background=True,version=(4,4,0),build_hash=b'05377985c527'))
+        self.assertEqual(probe.race_native_contract(native),dict(background=True,version=[4,4,0],build_hash='05377985c527'))
+        for name,value in (('background',False),('background',1),('version',(4,4,1)),('version',(4,3,0)),
+                ('build_hash',b'other-build'),('build_hash','05377985c527')):
+            kwargs=dict(background=True,version=(4,4,0),build_hash=b'05377985c527');kwargs[name]=value
+            with self.subTest(name=name,value=value),self.assertRaisesRegex(RuntimeError,'requires background'):
+                probe.race_native_contract(NS(app=NS(**kwargs)))
+    def test_wrong_native_contract_refuses_in_actual_entry_before_append_or_main_reads(self):
+        import test_head_lod_probe as head_tests
+        with tempfile.TemporaryDirectory() as directory:
+            options,events,main,modules,expected=head_tests.StackFixtureTests().fixture(directory)
+            original=set(main);modules['bpy'].app=NS(background=True,version=(4,4,1),build_hash=b'05377985c527')
+            modules['source_uv_repeat']=probe
+            with patch.dict(sys.modules,modules),patch.object(head,'file_sha',return_value=expected),patch.object(sys,'stdout',io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError,'fixture incomplete'):head.source_stack_probe(options,uv_race=True)
+            self.assertNotIn('libraries_load',events);self.assertNotIn('append_enter',events)
+            self.assertNotIn('user_map',events);self.assertEqual(set(main),original)
+            receipt=json.loads((options.out/'SOURCE_UV_RACE.json').read_text())
+            self.assertFalse(receipt['complete']);self.assertIn('build05377985c527',receipt['errors'][0])
+    def test_new_explicit_cli_route_and_existing_repeat_recipe_are_separate(self):
+        base=['worker','--','--start-token','start','--out','out','--scratch','scratch','--cache','cache','--source-ref','ref']
+        for flag,kwargs in (('--uv-race-diagnostic',dict(uv_race=True)),('--source-uv-repeat-only',dict(uv_repeat=True))):
+            with patch.object(sys,'argv',base+[flag]),patch.object(head,'source_stack_probe',return_value='called') as call:
+                self.assertEqual(head.main(),'called');self.assertEqual(call.call_args.kwargs,kwargs)
+        with patch.object(sys,'argv',base+['--uv-race-diagnostic','--source-uv-repeat-only']), \
+             patch.object(sys,'stderr',io.StringIO()),patch.object(head,'source_stack_probe') as call,self.assertRaises(SystemExit):
+            head.main()
+        call.assert_not_called()
+    def test_official_grouping_merges_near_bits_but_keeps_winding_and_vertex_boundaries(self):
+        a=np.array([[0,0],[1,0],[0,1],[0,0],[1,0],[0,1],[0,0],[0,1],[1,0]],dtype='<f4')
+        a.view('<u4')[3,0]=1  # Positive smallest subnormal is inside strict threshold.
+        corners=np.array([0,1,2,0,1,2,0,2,1],dtype='<i4')
+        fields,result=probe.uv_groups(a,corners,np.array([0,3,6,9],dtype='<i4'),3,np)
+        self.assertEqual(result['ambiguous_groups'],1)
+        self.assertEqual(fields['group_indices'][0],fields['group_indices'][3])
+        self.assertNotEqual(fields['group_indices'][0],fields['group_indices'][6])
+        self.assertEqual(result['examples'][0]['vertex'],0)
+        self.assertFalse(result['examples_truncated'])
+    def test_representative_comparison_is_not_transitive_union(self):
+        a=np.array([[0,0],[1,0],[0,1],[.00009,0],[1,0],[0,1],[.00018,0],[1,0],[0,1]],dtype='<f4')
+        corners=np.array([0,1,2]*3,dtype='<i4')
+        fields,result=probe.uv_groups(a,corners,np.array([0,3,6,9],dtype='<i4'),3,np)
+        self.assertNotEqual(fields['group_indices'][0],fields['group_indices'][3])
+        self.assertEqual(fields['group_indices'][3],fields['group_indices'][6])
+        self.assertEqual(result['ambiguous_groups'],1)
+    def test_actual_direct_recipe_no_snapshot_and_all_four_read_artifacts_per_pose(self):
+        native=RaceNative()
+        with tempfile.TemporaryDirectory() as folder:
+            result=native.run_race(folder)
+            self.assertTrue(result['complete'],result)
+            self.assertEqual(native.calls,[96,97,96]);self.assertEqual(native.copy_calls,[96,96,97,97,96,96])
+            self.assertEqual(len(result['artifacts']),18)  # Six raw fields plus twelve evaluated arrays.
+            self.assertEqual(len(result['removed_meshes']),6);self.assertEqual(result['pending_owned_meshes'],[])
+            self.assertEqual(len(result['remaining_known_ids']),2)
+            self.assertEqual([len(row['reads']) for row in result['poses']],[4,4,4])
+            self.assertEqual(result['poses'][0]['comparisons']['eval_before_to_copy1']['maximum_finite_ulp'],1)
+            self.assertEqual(result['poses'][0]['comparisons']['eval_before_to_copy2']['value_changes'],0)
+            for row in result['artifacts']:
+                path=Path(folder)/row['file'];self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),row['sha256'])
+                with path.open('rb') as stream:values=np.load(stream,allow_pickle=False)
+                self.assertEqual(hashlib.sha256(values.tobytes()).hexdigest(),row['payload_sha256'])
+            self.assertLess(sum(row['bytes'] for row in result['artifacts']),probe.MAX_RACE_OUTPUT_BYTES)
+        self.assertIs(native.context.scene,native.factory_scene)
+        self.assertEqual(result['render_attempts'],0);self.assertFalse(result['scheduling_cause_verified'])
+    def test_source_mutation_and_native_copy_failure_remain_failed_with_partial_evidence(self):
+        for kwargs,message in ((dict(corrupt_source=True),'Saved source changed'),(dict(failure=True),'Native extraction failed')):
+            native=RaceNative(**kwargs)
+            with tempfile.TemporaryDirectory() as folder:result=native.run_race(folder)
+            self.assertFalse(result['complete']);self.assertIn(message,result['errors'][0])
+            self.assertTrue(result['artifacts']);self.assertFalse(result['quality_equivalence_verified'])
+    def test_foreign_user_is_not_deleted_and_budget_refuses_before_native_evaluation(self):
+        native=RaceNative(external_mesh=True)
+        with tempfile.TemporaryDirectory() as folder:result=native.run_race(folder)
+        self.assertFalse(result['complete']);self.assertEqual(native.deletions,[])
+        native=RaceNative()
+        with tempfile.TemporaryDirectory() as folder,patch.object(probe,'MAX_RACE_OUTPUT_BYTES',1):result=native.run_race(folder)
+        self.assertFalse(result['complete']);self.assertEqual(native.calls,[]);self.assertEqual(result['artifacts'],[])
+    def test_group_input_invalid_layout_and_nonfinite_refuse(self):
+        arrays=(np.array([[0,0],[1,0],[0,1]],dtype='<f4'),np.array([0,1,2],dtype='<i4'),np.array([0,3],dtype='<i4'))
+        for which,replacement in ((0,np.zeros((3,2),dtype=np.float64)),(1,np.array([0,1,9],dtype='<i4')),
+                (2,np.array([1,3],dtype='<i4')),(0,np.full((3,2),np.nan,dtype='<f4'))):
+            changed=list(arrays);changed[which]=replacement
+            with self.assertRaises(RuntimeError):probe.uv_groups(*changed,3,np)
 
 
 if __name__ == "__main__":unittest.main()

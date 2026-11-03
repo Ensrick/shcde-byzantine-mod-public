@@ -832,14 +832,14 @@ def uv_factory_scene_state(bpy):
             for scene in bpy.data.scenes])
 
 
-def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
+def source_stack_probe(args,*,evaluate=False,uv_repeat=False,uv_race=False):
     """Append only the saved head and inspect eligibility, without a Capture/render."""
-    if evaluate and uv_repeat:raise ValueError("One finite append-only diagnostic required")
+    if sum((bool(evaluate),bool(uv_repeat),bool(uv_race)))>1:raise ValueError("One finite append-only diagnostic required")
     from hybrid_batch_probe import validate_paths,pin_sources,source_paths,current_memory_sampler,StageLog
     from material_probe import await_start
     out,_,_=validate_paths(args.out,args.scratch,args.cache)
     paths=fixture_source_paths(source_paths())+[Path(__file__),HERE/"variant_field_probe.py"]
-    if uv_repeat:paths.append(HERE/"source_uv_repeat.py")
+    if uv_repeat or uv_race:paths.append(HERE/"source_uv_repeat.py")
     pins=pin_sources(args.source_ref,paths=paths)
     await_start(args.start_token)
     budget=json.loads(args.start_token.read_text(encoding="utf-8"))["jobCommitLimitBytes"]
@@ -854,7 +854,7 @@ def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
     source=parent.ROOT/item["scene"]
     if file_sha(source)!=item["sha256"]:raise RuntimeError("Frozen lance_walk scene SHA differs before append")
     out.mkdir(parents=True,exist_ok=True);stages=StageLog(out/"stages.jsonl",sample)
-    result=dict(schema="cat-head-source-uv-repeat/1" if uv_repeat else "cat-head-copy-baseline/1" if evaluate else "cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
+    result=dict(schema="cat-head-source-uv-race/1" if uv_race else "cat-head-source-uv-repeat/1" if uv_repeat else "cat-head-copy-baseline/1" if evaluate else "cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
         source_ref=args.source_ref,source_files=pins,scene=item["scene"],scene_sha256=item["sha256"],
         unused_sources_excluded=["hybrid_batch.py","render_catalog.py"],
         target=TARGET,hard_job_limit_bytes=budget,memory_startup=startup,render_attempts=0,
@@ -862,8 +862,11 @@ def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
     bpy=None;before=None;owned=[];factory_main=factory_scene=None
     try:
         import bpy
+        if uv_race:
+            from source_uv_repeat import race_native_contract
+            result["native_contract"]=race_native_contract(bpy)
         before={ob.as_pointer():ob for ob in bpy.data.user_map()}
-        if uv_repeat:
+        if uv_repeat or uv_race:
             factory_main=uv_factory_main_state(bpy);factory_scene=uv_factory_scene_state(bpy)
         stages("before_head_append")
         with bpy.data.libraries.load(str(source),link=False) as (available,requested):
@@ -899,6 +902,14 @@ def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
                 modifier_reader=modifier_state,pair_stats=array_pair_stats)
             if result["uv_repeat_probe"].get("complete") is not True:
                 raise RuntimeError("One-head source UV observation incomplete")
+        if uv_race:
+            if not result["eligible"]:raise RuntimeError("Saved head is ineligible; no UV alternative stack")
+            import numpy as np
+            from source_uv_repeat import run_race_fixture
+            result["uv_race_probe"]=run_race_fixture(target,bpy,np,out,stages,appended_ids=tuple(owned),
+                modifier_reader=modifier_state,pair_stats=array_pair_stats)
+            if result["uv_race_probe"].get("complete") is not True:
+                raise RuntimeError("One-head direct UV race observation incomplete")
     except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
     finally:
         if bpy is not None and before is not None:
@@ -912,7 +923,7 @@ def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
                 after={ob.as_pointer() for ob in bpy.data.user_map()}
                 if after!=set(before):raise RuntimeError("Original Main ID inventory differs after appended closure cleanup")
                 result["cleanup"]=dict(complete=True,removed_appended_ids=len(owned),original_ids_preserved=True)
-                if uv_repeat and factory_main is not None:
+                if (uv_repeat or uv_race) and factory_main is not None:
                     current={ob.as_pointer():ob for ob in bpy.data.user_map()}
                     if any(current.get(key) is not item for key,item in before.items()):
                         raise RuntimeError("UV factory original ID wrappers changed")
@@ -935,8 +946,14 @@ def source_stack_probe(args,*,evaluate=False,uv_repeat=False):
         except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
         stages("head_eligibility_complete",complete=result["complete"],eligible=result["eligible"])
         stages.close();result["stage_memory"]=stages.summary()
-        path=out/("SOURCE_UV_REPEAT.json" if uv_repeat else "SOURCE_STACK.json");pending=path.with_suffix(".pending")
-        pending.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf-8");pending.replace(path)
+        path=out/("SOURCE_UV_RACE.json" if uv_race else "SOURCE_UV_REPEAT.json" if uv_repeat else "SOURCE_STACK.json");pending=path.with_suffix(".pending")
+        payload=json.dumps(result,indent=2,allow_nan=False)+"\n"
+        if uv_race:
+            from source_uv_repeat import MAX_RACE_OUTPUT_BYTES,MAX_RACE_RECEIPT_BYTES
+            size=len(payload.encode("utf-8"))
+            if size>MAX_RACE_RECEIPT_BYTES or size+sum(p.stat().st_size for p in out.iterdir() if p.is_file())>MAX_RACE_OUTPUT_BYTES:
+                raise RuntimeError("UV race receipt/total numeric output exceeds bounded recipe")
+        pending.write_text(payload,encoding="utf-8");pending.replace(path)
     if not result["complete"]:raise RuntimeError("Saved head eligibility fixture incomplete; inspect "+path.name)
     print(json.dumps(dict(source_stack=str(path),complete=True,eligible=result["eligible"],render_attempts=0)))
     return result
@@ -950,10 +967,12 @@ def main():
     fixture.add_argument("--source-stack-only",action="store_true")
     fixture.add_argument("--source-copy-only",action="store_true")
     fixture.add_argument("--source-uv-repeat-only",action="store_true")
+    fixture.add_argument("--uv-race-diagnostic",action="store_true")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if args.source_stack_only:return source_stack_probe(args)
     if args.source_copy_only:return source_stack_probe(args,evaluate=True)
     if args.source_uv_repeat_only:return source_stack_probe(args,uv_repeat=True)
+    if args.uv_race_diagnostic:return source_stack_probe(args,uv_race=True)
     return parent.run_probe(args,cases=(CASE,),faces=FACES,target=TARGET,adapter_factory=HeadLODAdapter,
         extra_sources=(Path(__file__),),experiment="derived-head-lod")
 
