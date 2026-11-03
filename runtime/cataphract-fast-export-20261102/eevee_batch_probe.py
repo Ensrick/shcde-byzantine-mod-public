@@ -25,6 +25,36 @@ SEQUENCE = (("cycles_first", "CYCLES"), ("cycles_repeat", "CYCLES"),
     ("eevee_cold", "BLENDER_EEVEE_NEXT"), ("eevee_hot1", "BLENDER_EEVEE_NEXT"),
     ("eevee_hot2", "BLENDER_EEVEE_NEXT"), ("eevee_hot3", "BLENDER_EEVEE_NEXT"),
     ("cycles_bookend", "CYCLES"))
+EEVEE_ONLY = tuple(row for row in SEQUENCE if row[1]=="BLENDER_EEVEE_NEXT")
+
+
+class _StagedWithoutRender(Exception):
+    """Private stop at the original pool's pre-render callback boundary."""
+
+
+def stage_without_render(cap, invoke, on_staged):
+    """Run original placement/guards, stopping before render/read/encoding.
+
+    The actual pinned pool method does not catch this private signal. A normal
+    return is rejected, as is a different instance of the exception. Reader and
+    stage callback are restored even when staging or its observation fails.
+    """
+    previous_reader,previous_stage=cap.reader,cap.stage
+    signal=_StagedWithoutRender()
+    def stop(name,**metadata):
+        if name=="pre_render":
+            previous_stage(name,render_suppressed=True,**metadata)
+            on_staged()
+            raise signal
+        previous_stage(name,**metadata)
+    try:
+        cap.stage=stop
+        try: invoke()
+        except _StagedWithoutRender as stopped:
+            if stopped is not signal: raise
+        else: raise RuntimeError("Native staging did not stop at its pre-render boundary")
+    finally:
+        cap.reader,cap.stage=previous_reader,previous_stage
 
 
 def digest(value):
@@ -80,8 +110,10 @@ def compare_fields(candidate, reference, np):
 
 class EeveeBatchExperiment:
     """Engine orchestration with an explicit adapter, independently fake-testable."""
-    def __init__(self, adapter, configure, out, stage):
+    def __init__(self, adapter, configure, out, stage, *, sequence="matched"):
+        if sequence not in ("matched","eevee-only"): raise ValueError("Explicit supported engine sequence required")
         self.adapter, self.configure, self.out, self.stage = adapter, configure, Path(out), stage
+        self.sequence=sequence
 
     def run(self):
         adapter, scene = self.adapter, self.adapter.scene
@@ -90,30 +122,43 @@ class EeveeBatchExperiment:
         result = dict(complete=False, passes=[], errors=[], restoration_errors=[],
             quality_equivalence_verified=False, promoted=False, complete_bank=False,
             scalar_aov_precision="EEVEE R16F sample and accumulation; unchanged native AOVs",
-            gpu_memory_scope="External supervisor/adapter telemetry; not inferred from image sizes")
+            gpu_memory_scope="External supervisor/adapter telemetry; not inferred from image sizes",
+            sequence=self.sequence,reference_label="eevee_cold" if self.sequence=="eevee-only" else "cycles_first",
+            cycles_reference_available=False,renderer_order=[],
+            renderer_order_scope="Successful packed operator/field passes; whole controls separately listed",
+            preparation_scope="Original prepared-cache HIT, CPU threads2 and constructor device discovery unchanged",
+            memory_counter_scope="Whole-Job commit, parent private/working set and external GPU counters are separate")
         reference, signature = None, None
         try:
             if original_engine != "CYCLES":
                 raise RuntimeError("Original Cycles scene required")
-            for index, (label, engine) in enumerate(SEQUENCE):
+            selected=EEVEE_ONLY if self.sequence=="eevee-only" else SEQUENCE
+            if self.sequence=="eevee-only": adapter.prepare_without_render()
+            for index, (label, engine) in enumerate(selected):
                 settings = self.configure(scene, engine)
                 adapter.update_passes()
                 self.stage("before_engine_pass", label=label, engine=engine)
-                records, report = adapter.render(first=index==0)
+                records, report = adapter.render(first=index==0 and self.sequence=="matched")
                 current = adapter.signature()
                 if index == 0:
                     signature, reference = current, records
+                    result["cycles_reference_available"]=engine=="CYCLES"
                 elif current != signature:
                     raise RuntimeError("Fixed scene changed between engine renders")
                 row = dict(label=label, engine=engine, settings=settings, report=report,
                     fixed_scene_sha256=current, archive=adapter.archive(label, records),
                     comparisons={} if reference is records else adapter.compare(records, reference))
                 result["passes"].append(row)
+                result["renderer_order"].append(engine)
                 publish(self.out, result)
                 self.stage("after_engine_pass", label=label, engine=engine)
                 if index: del records
             adapter.finish_packed()
-            result["whole_actor_controls"] = adapter.whole_controls(self.configure)
+            if self.sequence=="matched":
+                result["whole_actor_controls"] = adapter.whole_controls(self.configure)
+            else:
+                result["whole_actor_controls"]=[]
+                result["whole_actor_controls_skipped"]="Explicit eevee-only: no Cycles or whole-actor rendering"
             result["complete"] = True
         except Exception as error:
             result["errors"].append(repr(error))
@@ -128,6 +173,8 @@ class EeveeBatchExperiment:
             try: result["source_guard"] = adapter.verify()
             except Exception as error: result["source_guard_error"] = repr(error)
             if result["restoration_errors"] or "source_guard_error" in result: result["complete"] = False
+            result["renderer_attempt_order"]=list(getattr(adapter,"renderer_attempts",()))
+            result["completed_context_renders"]=sum(row["report"]["entries"] for row in result["passes"])
             publish(self.out, result)
         return result
 
@@ -199,6 +246,7 @@ class NativeBatchAdapter:
         self.layout,self.aux,self.fixed,self.captured = None,None,None,None
         self.original_reader,self.original_stage = cap.reader,cap.stage
         self.plan,self.boxes,self.entries = None,None,None
+        self.renderer_attempts=[]
 
     def update_passes(self): self.bpy.context.view_layer.update_render_passes()
 
@@ -235,27 +283,43 @@ class NativeBatchAdapter:
                 invalid_native_coverage=self.np.array([int(invalid.sum()),int(invalid_team.sum())],np.int64))
         return records
 
+    def _prepare(self):
+        cap = self.cap
+        from view_batch import plan_batches
+        cap.restore_single(); self.camera.set(2)
+        self.entries = [case+"__face_"+str(face) for case in CASES for face in FACES]
+        self.boxes = cap._boxes(self.entries)
+        plans = plan_batches(self.boxes,width=1024,max_pixels=2**20,max_entries=4)
+        if len(plans)!=1 or len(plans[0].placements)!=4: raise RuntimeError("One four-context film required")
+        self.plan = plans[0]
+        depth_socket = cap.fields.inputs["z"].links[0].from_socket
+        self.aux = cap.s.node_tree.nodes.new("CompositorNodeOutputFile")
+        self.aux.base_path = str(cap.scratch)
+        self.aux.format.file_format = "OPEN_EXR"; self.aux.format.color_mode = "BW"
+        self.aux.format.color_depth = "32"; self.aux.format.exr_codec = "ZIP"
+        self.aux.file_slots[0].path = "current_raw_depth_"
+        cap.s.node_tree.links.new(depth_socket,self.aux.inputs[0])
+        self.layout = cap._field_layout()
+        group = [entry for entry,_,_ in self.plan.placements]
+        cap._stage_pool(group)
+        return group
+
+    def prepare_without_render(self):
+        cap=self.cap
+        if cap.s.render.engine!="CYCLES": raise RuntimeError("Original engine required for native placement guards")
+        group=self._prepare(); before=cap._render_calls
+        def ready(): self.fixed=self.signature()
+        stage_without_render(cap,lambda:cap._render_arm(self.plan,self.boxes,"pbr2x",
+            {entry:i for i,entry in enumerate(group)}),ready)
+        if cap._render_calls!=before: raise RuntimeError("Staging unexpectedly rendered")
+        self.stage("native_staged_without_render",contexts=4,native_render_calls=0)
+
     def render(self, *, first):
         cap = self.cap
         if first:
-            from view_batch import plan_batches
-            cap.restore_single(); self.camera.set(2)
-            self.entries = [case+"__face_"+str(face) for case in CASES for face in FACES]
-            self.boxes = cap._boxes(self.entries)
-            plans = plan_batches(self.boxes,width=1024,max_pixels=2**20,max_entries=4)
-            if len(plans)!=1 or len(plans[0].placements)!=4: raise RuntimeError("One four-context film required")
-            self.plan = plans[0]
-            depth_socket = cap.fields.inputs["z"].links[0].from_socket
-            self.aux = cap.s.node_tree.nodes.new("CompositorNodeOutputFile")
-            self.aux.base_path = str(cap.scratch)
-            self.aux.format.file_format = "OPEN_EXR"; self.aux.format.color_mode = "BW"
-            self.aux.format.color_depth = "32"; self.aux.format.exr_codec = "ZIP"
-            self.aux.file_slots[0].path = "current_raw_depth_"
-            cap.s.node_tree.links.new(depth_socket,self.aux.inputs[0])
-            self.layout = cap._field_layout()
-            group = [entry for entry,_,_ in self.plan.placements]
-            cap._stage_pool(group)
+            group=self._prepare()
             cap.reader,cap.stage = self,self._observe
+            self.renderer_attempts.append(cap.s.render.engine)
             _,report = cap._render_arm(self.plan,self.boxes,"pbr2x",{entry:i for i,entry in enumerate(group)})
             records = self._records(self.captured); self.captured = None
             report["source"] = "Original pool _render_arm; diagnostic extra raw Depth read excluded from native report"
@@ -263,6 +327,7 @@ class NativeBatchAdapter:
             return records,report
         self._observe("pre_render",engine=cap.s.render.engine)
         self.update_passes(); self.bpy.context.view_layer.update()
+        self.renderer_attempts.append(cap.s.render.engine)
         tick = time.monotonic(); self.bpy.ops.render.render(); rendered = time.monotonic()
         cap._render_calls += 1
         fields = self.original_reader.read_native({name:cap._owned_field(name)
@@ -321,6 +386,7 @@ def main():
     parser=argparse.ArgumentParser()
     for name in ("start-token","out","scratch","cache"): parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--source-ref",required=True)
+    parser.add_argument("--sequence",choices=("matched","eevee-only"),default="matched")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sys.path.insert(0,str(HERE))
     from hybrid_batch_probe import (validate_paths,pin_sources,source_paths,StageLog,current_memory_sampler)
@@ -335,7 +401,7 @@ def main():
     sample,startup=current_memory_sampler(); stages=StageLog(out/"stages.jsonl",sample)
     began=time.monotonic()
     cap=None; result=dict(complete=False,source_ref=args.source_ref,source_files=pins,
-        cases=CASES,faces=FACES,phase=96,hard_job_limit_bytes=budget,memory_startup=startup)
+        cases=CASES,faces=FACES,phase=96,sequence=args.sequence,hard_job_limit_bytes=budget,memory_startup=startup)
     try:
         import bpy
         import numpy as np
@@ -362,7 +428,8 @@ def main():
         execution.verify("after-construction")
         pins.update(pin_sources(args.source_ref,paths=loaded_sources()))
         stages("after_constructor"); cap.snapshot(item["frames"][96])
-        result=EeveeBatchExperiment(NativeBatchAdapter(cap,bpy,np,out,stages),configure_engine,out,stages).run()
+        result=EeveeBatchExperiment(NativeBatchAdapter(cap,bpy,np,out,stages),configure_engine,out,stages,
+            sequence=args.sequence).run()
         result.update(preparation=preparation,phase=96,cases=CASES,faces=FACES,
             native_link_routing="Read-back native receiver/blocker collections and INCLUDE states; GPU bitsets not exposed/read",
             memory_startup=startup,hard_job_limit_bytes=budget)

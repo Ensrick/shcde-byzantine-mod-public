@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -26,17 +27,21 @@ def scene():
 class Adapter:
     def __init__(self):
         self.scene=scene(); self.calls=[]; self.closed=0; self.finished=0
+        self.prepared=0; self.whole_calls=0; self.renderer_attempts=[]
         self.fail_render=None; self.fail_close=False; self.fail_verify=False; self.change_signature=False
     def update_passes(self): pass
     def render(self,*,first):
         self.calls.append((self.scene.render.engine,first,self.scene.eevee.taa_render_samples))
+        self.renderer_attempts.append(self.scene.render.engine)
         if len(self.calls)==self.fail_render: raise RuntimeError("primary native field error")
         return {"four":len(self.calls)},dict(render_seconds=.1,read_and_crop_seconds=.02,entries=4)
     def signature(self): return "changed" if self.change_signature and len(self.calls)>1 else "fixed"
     def archive(self,label,records): return dict(label=label,arrays=4)
     def compare(self,records,reference): return dict(exact=records==reference,quality_equivalence_verified=False)
     def finish_packed(self): self.finished+=1
+    def prepare_without_render(self): self.prepared+=1
     def whole_controls(self,configure):
+        self.whole_calls+=1
         configure(self.scene,"BLENDER_EEVEE_NEXT")
         return [dict(engine="CYCLES"),dict(engine="BLENDER_EEVEE_NEXT")]
     def close(self):
@@ -58,7 +63,11 @@ class SequenceTests(unittest.TestCase):
             self.assertTrue(result["complete"])
             self.assertFalse(result["quality_equivalence_verified"])
             self.assertFalse(result["promoted"])
-            self.assertEqual([(r["label"],r["engine"]) for r in result["passes"]],list(probe.SEQUENCE))
+            expected=[("cycles_first","CYCLES"),("cycles_repeat","CYCLES"),
+                ("eevee_cold","BLENDER_EEVEE_NEXT"),("eevee_hot1","BLENDER_EEVEE_NEXT"),
+                ("eevee_hot2","BLENDER_EEVEE_NEXT"),("eevee_hot3","BLENDER_EEVEE_NEXT"),
+                ("cycles_bookend","CYCLES")]
+            self.assertEqual([(r["label"],r["engine"]) for r in result["passes"]],expected)
             self.assertEqual([r[0] for r in adapter.calls],[row[1] for row in probe.SEQUENCE])
             self.assertEqual([r[1] for r in adapter.calls],[True]+[False]*6)
             self.assertTrue(all(samples==64 for e,_,samples in adapter.calls if e=="BLENDER_EEVEE_NEXT"))
@@ -69,6 +78,52 @@ class SequenceTests(unittest.TestCase):
             saved=json.loads((Path(folder)/"COMPARISON.json").read_text())
             self.assertEqual(len(saved["passes"]),7)
             self.assertIn("whole_actor_controls",saved)
+            self.assertEqual(adapter.prepared,0)
+            self.assertEqual(adapter.whole_calls,1)
+            self.assertEqual(result["renderer_order"],[row[1] for row in probe.SEQUENCE])
+            self.assertTrue(result["cycles_reference_available"])
+
+    def test_explicit_eevee_only_never_renders_cycles_or_whole_actor(self):
+        adapter=Adapter()
+        with tempfile.TemporaryDirectory() as folder:
+            result=probe.EeveeBatchExperiment(adapter,engine.configure_engine,folder,
+                lambda *a,**k:None,sequence="eevee-only").run()
+            self.assertTrue(result["complete"])
+            self.assertEqual(adapter.prepared,1)
+            self.assertEqual(adapter.whole_calls,0)
+            self.assertEqual([c[0] for c in adapter.calls],["BLENDER_EEVEE_NEXT"]*4)
+            self.assertEqual([c[1] for c in adapter.calls],[False]*4)
+            self.assertEqual([r["label"] for r in result["passes"]],
+                ["eevee_cold","eevee_hot1","eevee_hot2","eevee_hot3"])
+            self.assertEqual(result["reference_label"],"eevee_cold")
+            self.assertFalse(result["cycles_reference_available"])
+            self.assertFalse(result["quality_equivalence_verified"])
+            self.assertEqual(result["completed_context_renders"],16)
+            self.assertEqual(result["renderer_attempt_order"],["BLENDER_EEVEE_NEXT"]*4)
+            self.assertEqual(result["whole_actor_controls"],[])
+            self.assertEqual(adapter.scene.render.engine,"CYCLES")
+            self.assertEqual(adapter.scene.eevee.taa_render_samples,17)
+
+    def test_eevee_only_render_failure_restores_without_a_cycles_call(self):
+        adapter=Adapter(); adapter.fail_render=2
+        with tempfile.TemporaryDirectory() as folder:
+            result=probe.EeveeBatchExperiment(adapter,engine.configure_engine,folder,
+                lambda *a,**k:None,sequence="eevee-only").run()
+            self.assertFalse(result["complete"])
+            self.assertEqual(result["renderer_attempt_order"],["BLENDER_EEVEE_NEXT"]*2)
+            self.assertEqual(result["renderer_order"],["BLENDER_EEVEE_NEXT"])
+            self.assertIn("primary native field error",result["errors"][0])
+            self.assertEqual(adapter.scene.render.engine,"CYCLES")
+            self.assertEqual(adapter.scene.eevee.taa_render_samples,17)
+            self.assertEqual(adapter.whole_calls,0)
+
+    def test_unknown_sequence_refuses_before_any_preparation_or_render(self):
+        adapter=Adapter()
+        with self.assertRaises(ValueError):
+            probe.EeveeBatchExperiment(adapter,engine.configure_engine,"unused",
+                lambda *a,**k:None,sequence="fast")
+        self.assertEqual(adapter.calls,[])
+        self.assertEqual(adapter.prepared,0)
 
     def test_render_failure_keeps_completed_passes_primary_error_and_restores(self):
         adapter=Adapter(); adapter.fail_render=4
@@ -194,6 +249,60 @@ class FieldsTests(unittest.TestCase):
 
 
 class GateTests(unittest.TestCase):
+    def test_stage_boundary_restores_reader_callback_and_propagates_real_errors(self):
+        original_reader=object(); events=[]; original_stage=lambda name,**kw:events.append((name,kw))
+        cap=NS(reader=original_reader,stage=original_stage)
+        def bad():
+            cap.reader=object()
+            raise RuntimeError("real staging failure")
+        with self.assertRaisesRegex(RuntimeError,"real staging failure"):
+            probe.stage_without_render(cap,bad,lambda:None)
+        self.assertIs(cap.reader,original_reader)
+        self.assertIs(cap.stage,original_stage)
+        with self.assertRaisesRegex(RuntimeError,"did not stop"):
+            probe.stage_without_render(cap,lambda:None,lambda:None)
+        with self.assertRaises(probe._StagedWithoutRender):
+            probe.stage_without_render(cap,lambda:(_ for _ in ()).throw(probe._StagedWithoutRender()),lambda:None)
+
+    def test_actual_pool_staging_stops_before_render_read_and_encode(self):
+        # Import the existing actual _Pool class with its documented fake bpy
+        # boundary; no renderer is imported or launched by that fixture.
+        fixture_spec=importlib.util.spec_from_file_location("eevee_actual_pool_boundary",HERE/"test_hybrid_batch.py")
+        fixture=importlib.util.module_from_spec(fixture_spec); fixture_spec.loader.exec_module(fixture)
+        with tempfile.TemporaryDirectory() as folder:
+            cap=fixture.capture(folder,selected=["horse_Bay"],max_contexts=1,tile_width=64)
+            cap.snapshot(96)
+            obj=fixture.Object(cap.clones["body"].data.copy()); obj.material_slots[0].link="DATA"
+            light=NS(hide_render=True,matrix_world=np.eye(4))
+            cap._slots=[dict(objects=[obj],lights=[light])]
+            cap.tiles,cap.tile_lights={0:{"body":obj}},{0:[light]}
+            cap.s.cycles=NS(device="GPU",samples=64,use_denoising=False,use_adaptive_sampling=False)
+            cap.cam.right,cap.cam.up,cap.cam.d=np.eye(3)
+            cap.out=NS(file_slots=[NS(path="")])
+            cap.fields=NS(file_slots=[NS(path="") for _ in range(3)],mute=True)
+            entry=next(iter(cap.entry_views)); boxes={entry:(10,12,6,6)}
+            plan=fixture.view.plan_batches(boxes,width=64,max_pixels=1024)[0]
+            attempts={"render":0,"read":0,"encode":0}
+            def forbidden(name):
+                def fail(*a,**k):
+                    attempts[name]+=1
+                    raise AssertionError("Unexpected "+name)
+                return fail
+            reader=NS(read_native=forbidden("read")); cap.reader=reader
+            cap.encode=forbidden("encode"); stages=[]
+            old_stage=lambda name,**metadata:stages.append((name,metadata)); cap.stage=old_stage
+            runtime=NS(context=NS(view_layer=NS(update=lambda:None)),ops=NS(render=NS(render=forbidden("render"))))
+            observed=[]
+            with patch.object(fixture.pool,"bpy",runtime):
+                probe.stage_without_render(cap,lambda:cap._render_arm(plan,boxes,"pbr2x",{entry:0}),
+                    lambda:observed.append((obj.hide_render,light.hide_render)))
+            self.assertEqual(attempts,{"render":0,"read":0,"encode":0})
+            self.assertEqual(cap._render_calls,0)
+            self.assertEqual(observed,[(False,False)])
+            self.assertIs(cap.reader,reader); self.assertIs(cap.stage,old_stage)
+            self.assertEqual(stages[0][0],"pre_render")
+            self.assertTrue(stages[0][1]["render_suppressed"])
+
     def test_budget_refuses_bool_zero_negative_and_more_than_five_quarter_gib(self):
         self.assertEqual(probe.validate_budget(21*2**28),21*2**28)
         for value in (True,0,-1,5.25,21*2**28+1):
