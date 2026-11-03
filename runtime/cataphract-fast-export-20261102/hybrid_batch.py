@@ -190,7 +190,7 @@ class _Pool:
         return report
 
     def _park(self, ob):
-        if ob.as_pointer() not in self._owned["objects"]:
+        if ob.as_pointer() not in self._owned["objects"] or ob.type != "MESH":
             raise RuntimeError("Refuse parking an unowned pool object")
         if self._parking is None:
             self._parking = self._own("meshes", bpy.data.meshes.new("CAT_Bounded_Empty"))
@@ -198,10 +198,70 @@ class _Pool:
                 or self._parking.as_pointer() in self._protected_geometry()
                 or any(self._parking == value[0] for value in self.tile_geometry.values())):
             raise RuntimeError("Invalid owned parking mesh")
-        ob.hide_render = True
-        ob.data = self._parking  # MESH.data=None is ignored by Blender4.4.0 RNA.
-        if ob.data != self._parking:
-            raise RuntimeError("Native MESH parking assignment did not take effect")
+        original_data, original_hidden = ob.data, ob.hide_render
+
+        @contextmanager
+        def object_storage(index, restore_link):
+            slot, primary = ob.material_slots[index], None
+            try:
+                if slot.link != "OBJECT": slot.link = "OBJECT"
+                if slot.link != "OBJECT": raise RuntimeError("Owned object material storage was not exposed")
+                yield slot
+            except BaseException as error:
+                primary = error
+                raise
+            finally:
+                try:
+                    if slot.link != restore_link: slot.link = restore_link
+                    if slot.link != restore_link: raise RuntimeError("Owned material-slot link was not restored")
+                except BaseException as error:
+                    if primary is not None:
+                        raise BaseExceptionGroup("Object material operation and link restoration failed", [primary, error])
+                    raise
+
+        # DATA getters hide Object.mat, and assigning an empty Mesh does not
+        # release it. Snapshot only this owned object's override storage first.
+        saved = {}
+        links = tuple(slot.link for slot in ob.material_slots)
+        materials = tuple(m.as_pointer() if m else 0 for m in original_data.materials)
+        try:
+            for index, link in enumerate(links):
+                with object_storage(index, link) as exposed:
+                    saved[index] = exposed.material
+            ob.hide_render = True
+            for index, hidden in saved.items():
+                if hidden is not None:
+                    with object_storage(index, "DATA") as slot:
+                        slot.material = None
+                        if slot.material is not None: raise RuntimeError("Owned object material override was not cleared")
+                elif ob.material_slots[index].link != "DATA":
+                    ob.material_slots[index].link = "DATA"
+            if tuple(m.as_pointer() if m else 0 for m in original_data.materials) != materials:
+                raise RuntimeError("Parking changed mesh material bindings")
+            ob.data = self._parking  # MESH.data=None is ignored by Blender4.4.0 RNA.
+            if ob.data != self._parking:
+                raise RuntimeError("Native MESH parking assignment did not take effect")
+        except BaseException as primary:
+            failures = []
+            try:
+                if ob.data is None or ob.data.as_pointer() != original_data.as_pointer(): ob.data = original_data
+                if ob.data is None or ob.data.as_pointer() != original_data.as_pointer():
+                    raise RuntimeError("Original pool mesh was not restored during parking rollback")
+                for index, link in enumerate(links):
+                    try:
+                        if index in saved:
+                            with object_storage(index, link) as slot:
+                                if slot.material != saved[index]: slot.material = saved[index]
+                        else:
+                            slot = ob.material_slots[index]
+                            if slot.link != link: slot.link = link
+                            if slot.link != link: raise RuntimeError("Uncaptured owned slot link was not restored")
+                    except BaseException as error: failures.append(error)
+            except BaseException as error: failures.append(error)
+            try: ob.hide_render = original_hidden
+            except BaseException as error: failures.append(error)
+            if failures: raise BaseExceptionGroup("Pool parking and owned-state rollback failed", [primary, *failures])
+            raise
 
     def _cleanup_receipt(self, report):
         self._cleanup_number += 1

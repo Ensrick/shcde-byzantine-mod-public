@@ -5,6 +5,7 @@ The owning Root must run the finite actual controls before any qualification.
 """
 import ast
 import copy
+from contextlib import contextmanager
 import gc
 import hashlib
 import importlib.util
@@ -315,6 +316,63 @@ def binding_writes(target, events, *, fresh_rna_wrapper=False):
             ob.material_slots = [Slot(slot) for slot in ob.material_slots]
     target.material_slots = [Slot(slot) for slot in target.material_slots]
     return patch.object(Object, "data", property(read, write))
+
+
+@contextmanager
+def dormant_object_materials(target, hidden, *, failure=None, links=None):
+    """Model actual inactive Object.mat retention, independent of DATA slots.
+
+    Unlike the old simple fake slot, assigning empty Mesh.data does not delete
+    hidden Object.mat. Native cfb13a fixture independently establishes this.
+    """
+    native = Object.data
+    hidden = list(hidden)
+    links = list(links or ["DATA"]*len(hidden))
+    events, failed = [], [False]
+    def inject(kind,index,value):
+        if failure == kind and not failed[0] and (index==len(hidden)-1 or kind.startswith("data")):
+            failed[0]=True
+            raise RuntimeError("injected "+kind)
+    class Slot:
+        def __init__(self,index):self.index=index
+        @property
+        def link(self):return links[self.index]
+        @link.setter
+        def link(self,value):
+            if failure=="capture_restore_before" and not failed[0] and value=="DATA":
+                failed[0]=True;raise RuntimeError("injected capture_restore_before")
+            links[self.index]=value;events.append(("link",self.index,value))
+            if value=="DATA" and hidden[self.index] is None:inject("restore_link",self.index,value)
+        @property
+        def material(self):
+            if failure=="capture_material_get" and not failed[0] and self.link=="OBJECT":
+                failed[0]=True;raise RuntimeError("injected capture_material_get")
+            return hidden[self.index] if self.link=="OBJECT" else target.data.materials[self.index]
+        @material.setter
+        def material(self,value):
+            if self.link=="OBJECT":hidden[self.index]=value
+            else:target.data.materials[self.index]=value
+            events.append(("material",self.index,value))
+            if value is None:inject("clear_material",self.index,value)
+    def read(obj):return native.fget(obj)
+    def write(obj,value):
+        if obj is target and failure=="rollback_data_ignored" and failed[0] and value is before_data:
+            events.append(("ignored_rollback_data",value));return
+        if obj is target:inject("data_before",0,value)
+        native.fset(obj,value)
+        if obj is target:
+            obj.material_slots=[Slot(index) for index in range(len(value.materials))]
+            if failure=="rollback_data_ignored" and not failed[0]:
+                failed[0]=True;raise RuntimeError("injected data_after")
+            inject("data_after",0,value)
+    before=target.material_slots;before_data=target.data
+    target.material_slots=[Slot(index) for index in range(len(target.data.materials))]
+    try:
+        with patch.object(Object,"data",property(read,write)):
+            yield NS(hidden=hidden,links=links,events=events,failed=failed)
+    finally:
+        target.material_slots=(before if target.data is before_data else
+            [NS(link="DATA",material=value) for value in target.data.materials])
 
 
 def prepare_stream(cap, *, fail_render=False):
@@ -808,7 +866,9 @@ class PoolTests(unittest.TestCase):
         events = []
         with binding_writes(ob, events):
             cap._stage_pool([entries[1]])
-        self.assertEqual(events, [("data", cap._parking.as_pointer()),
+        self.assertEqual(events, [("link", "OBJECT"), ("link", "DATA"),
+                                 ("link", "OBJECT"), ("link", "DATA"),
+                                 ("data", cap._parking.as_pointer()),
                                  ("data", ob.data.as_pointer()), ("link", "DATA")])
         self.assertNotEqual(ob.data.as_pointer(), old_mesh.as_pointer())
         self.assertIn((old_mesh.as_pointer(), 0), deletion_calls)
@@ -881,6 +941,83 @@ class PoolTests(unittest.TestCase):
             self.assertEqual(events, ["pre_render", "post_render", "after_field_read"])
             self.assertFalse(list(Path(directory).glob("current_z_*")))
             self.assertIn("read_and_crop_seconds", report)
+
+
+class DormantParkingTests(unittest.TestCase):
+    def fixture(self):
+        cap=capture(selected=["horse_Bay"],max_contexts=1)
+        materials=[Material(101),Material(102)]
+        cap.sources["body"].data.materials=materials.copy()
+        cap.base_cases["horse_Bay"]["slots"]["body"]=materials.copy()
+        cap.snapshot(96);slot=real_slot(cap);entry=next(iter(cap.entry_views))
+        cap._stage_pool([entry])
+        return cap,slot["objects"][0],entry
+
+    def test_late_inactive_object_materials_are_cleared_without_mesh_or_source_changes(self):
+        cap,obj,entry=self.fixture()
+        cap._park(obj);cap._stage_pool([entry])  # A late override must not trust an earlier park.
+        mesh=obj.data;materials=list(mesh.materials);source=list(cap.sources["body"].data.materials)
+        hidden=[Material(201),Material(202)]
+        with dormant_object_materials(obj,hidden) as state:
+            cap._park(obj)
+            self.assertEqual(state.hidden,[None,None])
+            self.assertEqual(state.links,["DATA","DATA"])
+            self.assertIs(obj.data,cap._parking)
+            self.assertEqual(mesh.materials,materials)
+            self.assertEqual(cap.sources["body"].data.materials,source)
+        cap.close()
+
+    def test_material_link_and_data_setter_failures_restore_owned_object_state(self):
+        for failure in ("clear_material","restore_link","data_before","data_after"):
+            with self.subTest(failure=failure):
+                cap,obj,entry=self.fixture();obj.hide_render=False
+                mesh=obj.data;materials=list(mesh.materials);hidden=[Material(201),Material(202)]
+                with dormant_object_materials(obj,hidden,failure=failure) as state:
+                    with self.assertRaisesRegex(RuntimeError,"injected "+failure):cap._park(obj)
+                    self.assertIs(obj.data,mesh)
+                    self.assertEqual(state.hidden,hidden)
+                    self.assertEqual(state.links,["DATA","DATA"])
+                    self.assertFalse(obj.hide_render)
+                    self.assertEqual(mesh.materials,materials)
+                cap.close()
+
+    def test_unowned_object_refusal_does_not_expose_or_clear_its_slots(self):
+        cap,obj,entry=self.fixture();source=cap.clones["body"]
+        hidden=[Material(201),Material(202)]
+        with dormant_object_materials(source,hidden) as state:
+            with self.assertRaisesRegex(RuntimeError,"unowned pool object"):cap._park(source)
+            self.assertEqual(state.hidden,hidden)
+            self.assertEqual(state.events,[])
+        cap.close()
+
+    def test_hidden_slot_capture_failures_restore_original_links_before_any_clear(self):
+        for failure in ("capture_restore_before","capture_material_get"):
+            with self.subTest(failure=failure):
+                cap,obj,entry=self.fixture();obj.hide_render=False
+                mesh=obj.data;materials=list(mesh.materials);hidden=[Material(201),Material(202)]
+                with dormant_object_materials(obj,hidden,failure=failure) as state:
+                    with self.assertRaisesRegex(RuntimeError,"injected "+failure):cap._park(obj)
+                    self.assertIs(obj.data,mesh)
+                    self.assertEqual(state.hidden,hidden)
+                    self.assertEqual(state.links,["DATA","DATA"])
+                    self.assertFalse(obj.hide_render)
+                    self.assertFalse(any(event[0]=="material" for event in state.events))
+                    self.assertEqual(mesh.materials,materials)
+                cap.close()
+
+    def test_ignored_data_rollback_is_reported_without_writing_hidden_refs_to_wrong_mesh(self):
+        cap,obj,entry=self.fixture();mesh=obj.data;materials=list(mesh.materials)
+        hidden=[Material(201),Material(202)]
+        with dormant_object_materials(obj,hidden,failure="rollback_data_ignored") as state:
+            with self.assertRaises(BaseExceptionGroup) as caught:cap._park(obj)
+            self.assertIn("injected data_after",str(caught.exception.exceptions[0]))
+            self.assertTrue(any("Original pool mesh was not restored" in str(error)
+                                for error in caught.exception.exceptions[1:]))
+            self.assertIs(obj.data,cap._parking)
+            self.assertEqual(state.hidden,[None,None])
+            self.assertEqual(mesh.materials,materials)
+        obj.data=mesh  # Remove only this test's ignored-setter injection before owned cleanup.
+        cap.close()
 
 
 class CatalogPoolTests(unittest.TestCase):
