@@ -148,6 +148,18 @@ class FakeResidency:
             unknown_graphs=["fake unsupported graph"] if self.unknown else [])
 
 
+class FakeExecutionInputs:
+    """Only the worker manifest boundary; no source qualification is emulated."""
+    def __init__(self, *args):
+        self.bookends = []
+
+    def verify(self, stage):
+        self.bookends.append(stage)
+
+    def receipt(self):
+        return dict(fake_execution_boundary=True, bookends=list(self.bookends))
+
+
 class WorkerTests(unittest.TestCase):
     def test_allocator_boundary_forwards_image_sweep_before_one_cleanup(self):
         for status in (0, 4):
@@ -464,6 +476,7 @@ class WorkerTests(unittest.TestCase):
                     source_refs=NS(load_prepared=lambda *a, **k: self.fail("Native preparation is stubbed")),
                     view_probe=NS(verified_preparation=lambda *a, **k: ({}, {"first": {"hit": True}})),
                     material_probe=NS(await_start=lambda path: self.assertEqual(path, token)),
+                    execution_inputs=NS(ExecutionInputs=FakeExecutionInputs),
                     loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
                 sample = lambda: dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
                 class StageWithCloseMonitorFailure(probe.StageLog):
@@ -518,6 +531,120 @@ class WorkerTests(unittest.TestCase):
                  self.assertRaises(SystemExit) as failed:
                 probe.main()
             self.assertEqual(failed.exception.code, 2)
+
+    def test_metadata_option_orders_prepared_constructor_bookends_restore_and_source_close(self):
+        """Actual main lifecycle with explicit fake API edges, no pixel claim."""
+        for failure in (None, "constructor", "stream", "metadata_close", "source_change", "metadata_invalid", "execution_close"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                out, scratch, cache, token, oracle = (root/name for name in ("out", "scratch", "cache", "START", "ORACLE.json"))
+                token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.MAX_JOB_BYTES)))
+                events, options, captures = [], [], []
+                cases = (*probe.CONTROL_CASES, *("core_fixture_"+str(i) for i in range(7)))
+                class Option:
+                    def __init__(self, path, **kwargs):
+                        events.append("oracle_validated")
+                        self.enabled, self.active, self.finished = True, False, False
+                        if failure == "metadata_invalid":
+                            raise RuntimeError("invalid metadata proof")
+                        options.append(self)
+                    def report(self):
+                        return dict(enabled=True, active=self.active, helpers_restored=self.finished)
+                    def publish(self, path):
+                        path.write_text(json.dumps(self.report()))
+                    def activate(self, *args, **kwargs):
+                        self_test.assertIn("prepared_hit", events)
+                        self.active = True;events.append("metadata_active")
+                    def finish(self):
+                        self_test.assertTrue(self.active)
+                        self.active = False;self.finished = True;events.append("metadata_restored")
+                        if failure == "metadata_close":
+                            raise RuntimeError("metadata reference changed")
+                self_test = self
+                def preparation(*args, **kwargs):
+                    events.append("prepared_hit");return {}, {"first": {"hit": True}}
+                def factory(*args, **kwargs):
+                    self.assertTrue(options[0].active);events.append("constructor")
+                    if failure == "constructor":raise RuntimeError("constructor primary")
+                    cap = FakeCapture(cases=cases)
+                    cap.stage, cap.images = kwargs["stage"], NS(keys={})
+                    def guard():
+                        self.assertTrue(options[0].active);events.append("source_guard")
+                        return dict(fake_source_guard=True)
+                    def close():
+                        self.assertTrue(options[0].active);events.append("pool_close")
+                        return dict(complete=True)
+                    cap.verify, cap.close = guard, close
+                    captures.append(cap);return cap
+                class Experiment:
+                    def __init__(self, cap, *args, **kwargs):self.cap=cap
+                    def run(self):
+                        self_test.assertTrue(options[0].active);events.append("stream")
+                        if failure == "stream":raise RuntimeError("stream primary")
+                        return dict(complete=True, passes=[], source_guard=self.cap.verify())
+                class Residency(FakeResidency):
+                    def finish_bookend(self):
+                        self_test.assertTrue(options[0].active);events.append("image_bookend")
+                        return super().finish_bookend()
+                class Execution(FakeExecutionInputs):
+                    def receipt(self):
+                        if failure == "execution_close":raise RuntimeError("execution receipt failed")
+                        return super().receipt()
+                def pin(*args, **kwargs):
+                    if options and options[0].finished:
+                        events.append("final_source_check")
+                        if failure == "source_change":raise RuntimeError("helper source changed")
+                    return {}
+                modules = dict(bpy=NS(data=NS(filepath="", scenes=[], images=[], materials=[]), context=NS(scene=NS()),
+                        app=NS(version_string="fixture", build_hash=b"build")),
+                    hybrid_batch=NS(DEFAULT_CASES=cases, create_capture=factory,
+                        staged=NS(efficient=NS(speed_capture=NS(cache=NS(Images=object))))),
+                    source_refs=NS(load_prepared=lambda *a, **k:None),
+                    view_probe=NS(verified_preparation=preparation),
+                    material_probe=NS(await_start=lambda path:None),
+                    execution_inputs=NS(ExecutionInputs=Execution), image_residency=NS(ImageResidency=Residency),
+                    metadata_option=NS(MetadataOption=Option), loadout=NS(__file__=str(probe.FROZEN/"loadout.py"), n=NS()))
+                argv = ["worker", "--", "--start-token", str(token), "--out", str(out), "--scratch", str(scratch),
+                        "--cache", str(cache), "--source-ref", "a"*40, "--metadata-oracle", str(oracle),
+                        "--image-residency", "observe"]
+                sample = lambda:dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
+                with patch.dict(sys.modules, modules), patch.object(probe, "validate_paths", return_value=(out,scratch,cache)), \
+                     patch.object(probe, "pin_sources", side_effect=pin), patch.object(probe, "PoolExperiment", Experiment), \
+                     patch.object(probe, "current_memory_sampler", return_value=(sample, {})), \
+                     patch.object(sys, "argv", argv), patch.object(sys, "stdout", io.StringIO()):
+                    if failure:
+                        with self.assertRaisesRegex(RuntimeError, "experiment incomplete"):probe.main()
+                    else:probe.main()
+                manifest = json.loads((out/"MANIFEST.json").read_text())
+                self.assertEqual(manifest["complete"], failure is None)
+                if failure == "metadata_invalid":
+                    self.assertEqual(events, ["oracle_validated"])
+                    self.assertEqual(captures, [])
+                    continue
+                self.assertLess(events.index("prepared_hit"), events.index("metadata_active"))
+                self.assertLess(events.index("metadata_active"), events.index("constructor"))
+                self.assertLess(events.index("metadata_restored"), events.index("final_source_check"))
+                self.assertFalse(options[0].active)
+                self.assertTrue(manifest["qualified_metadata"]["helpers_restored"])
+                if captures:
+                    self.assertLess(events.index("image_bookend"), events.index("metadata_restored"))
+                    self.assertLess(events.index("pool_close"), events.index("metadata_restored"))
+                if failure in ("constructor", "stream"):
+                    self.assertIn(failure+" primary", manifest["worker_error"])
+
+    def test_metadata_and_execution_sources_are_pinned_and_cli_defaults_off(self):
+        for name in ("metadata_option.py", "native_image_metadata.py", "image_headers.py", "execution_inputs.py"):
+            self.assertIn(HERE/name, probe.source_paths())
+        tree=ast.parse((HERE/"hybrid_batch_probe.py").read_text())
+        main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main")
+        calls=[n for n in ast.walk(main) if isinstance(n,ast.Call)]
+        flag=next(n for n in calls if any(isinstance(a,ast.Constant) and a.value=="--metadata-oracle" for a in n.args))
+        self.assertIn(("default", "None"),[(k.arg,ast.unparse(k.value)) for k in flag.keywords])
+        validate=next(n.lineno for n in calls if ast.unparse(n.func)=="MetadataOption")
+        execution=next(n.lineno for n in calls if ast.unparse(n.func)=="ExecutionInputs")
+        asset_imports=[n.lineno for n in ast.walk(main) if isinstance(n,ast.Import)
+                      and any(a.name in ("bpy","hybrid_batch") for a in n.names)]
+        self.assertTrue(all(validate<line and execution<line for line in asset_imports))
 
     def test_residency_wrapper_preserves_original_events_bounds_and_unknown_graph_skip(self):
         for mode, unknown in (("observe", False), ("inactive", False), ("inactive", True)):
@@ -636,6 +763,7 @@ class WorkerTests(unittest.TestCase):
                     source_refs=NS(load_prepared=lambda *a, **k: self.fail("Native preparation is stubbed")),
                     view_probe=NS(verified_preparation=lambda *a, **k: ({}, {"first": {"hit": True}})),
                     material_probe=NS(await_start=lambda path: None),
+                    execution_inputs=NS(ExecutionInputs=FakeExecutionInputs),
                     allocator_cache=NS(WindowsModules=create_bridge,
                         AllocatorCache=lambda bridge:allocator_source.AllocatorCache(bridge,hash_file=fake_hash)),
                     loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))

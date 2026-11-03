@@ -28,7 +28,8 @@ RUNTIME_HELPERS = ("hybrid_batch_probe.py", "hybrid_batch.py", "hybrid_probe.py"
     "native_packet.py", "native_scale_probe.py", "adaptive_probe.py", "view_batch.py",
     "selective.py", "snapshot.py", "buffers.py", "guard_cache.py", "source_refs.py",
     "prepared_refs.py", "material_probe.py", "view_probe.py", "assembly_probe.py", "samefilm_probe.py",
-    "image_residency.py")
+    "image_residency.py", "metadata_option.py", "native_image_metadata.py",
+    "image_headers.py", "execution_inputs.py")
 
 
 def source_paths():
@@ -547,6 +548,7 @@ def main():
     parser.add_argument("--max-contexts", type=int, choices=(8, 16, 32), default=MAX_CONTEXTS)
     parser.add_argument("--image-residency", choices=("off", "observe", "inactive"), default="off")
     parser.add_argument("--allocator-cache", choices=("off", "purge-once"), default="off")
+    parser.add_argument("--metadata-oracle", type=Path, default=None)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
         raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
@@ -567,8 +569,15 @@ def main():
     stages = StageLog(out/"stages.jsonl", sample)
     result = dict(complete=False, source_ref=args.source_ref, source_files=pins)
     residency, original_stage, cap, allocator_boundary = None, None, None, None
+    metadata_option, execution = None, None
     began = time.monotonic()
     try:
+        from execution_inputs import ExecutionInputs
+        from metadata_option import MetadataOption
+        execution = ExecutionInputs(ROOT, args.source_ref, "lance_walk")
+        metadata_option = MetadataOption(args.metadata_oracle, work_root=ROOT/"_work")
+        result["qualified_metadata"] = metadata_option.report()
+        metadata_option.publish(out/"metadata.json")
         stages("before_source_imports")
         import bpy
         import numpy as np
@@ -598,6 +607,12 @@ def main():
         cases = tuple(hybrid_batch.inventory_cases() if args.full_inventory else hybrid_batch.DEFAULT_CASES)
         if len(cases) != (74 if args.full_inventory else 10) or len(set(cases)) != len(cases):
             raise RuntimeError("Exact finite10/74 native context inventory required")
+        if metadata_option.enabled:
+            image_class = hybrid_batch.staged.efficient.speed_capture.cache.Images
+            metadata_option.activate(loadout.n, image_class, identity=identity,
+                decoder=(bpy.app.version_string, bpy.app.build_hash.hex()),
+                native_path=ROOT/"art/cataphract/review/relaxed_idle_r109/native.py",
+                image_path=FROZEN/"image_reuse.py")
         stages("before_constructor", cases=len(cases))
         cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
             full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
@@ -621,8 +636,6 @@ def main():
         result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
             mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls).run()
         result.update(source_ref=args.source_ref, source_files=pins)
-        if pin_sources(args.source_ref, paths=[ROOT/path for path in pins]) != pins:
-            raise RuntimeError("Executed worker/helper sources changed during experiment")
         result.update(source_ref=args.source_ref, source_files=pins, preparation=preparation,
             source_guard_before=before_guard, selected_cases=list(cases), facings=list(range(8)),
             hard_job_limit_bytes=budget, memory_startup=startup, action="lance_walk", phase=96,
@@ -634,56 +647,86 @@ def main():
         except Exception as log_error:
             result["failure_traceback_error"] = repr(log_error)
     finally:
-        if allocator_boundary is not None:
-            cap.stage = allocator_boundary.original
-            result["allocator_cache"] = allocator_boundary.summary()
-            if allocator_boundary.errors or not allocator_boundary.allocator.command_attempted:
-                result["complete"] = False
-        else:
-            result["allocator_cache"] = dict(mode=args.allocator_cache, enabled=args.allocator_cache != "off",
-                                            boundary_entered=False, command_attempted=False)
-        if residency is not None:
-            cap.stage = original_stage
+        try:
+            if allocator_boundary is not None:
+                cap.stage = allocator_boundary.original
+                result["allocator_cache"] = allocator_boundary.summary()
+                if allocator_boundary.errors or not allocator_boundary.allocator.command_attempted:
+                    result["complete"] = False
+            else:
+                result["allocator_cache"] = dict(mode=args.allocator_cache, enabled=args.allocator_cache != "off",
+                                                boundary_entered=False, command_attempted=False)
+            if residency is not None:
+                cap.stage = original_stage
+                try:
+                    result["image_residency"] = residency.finish()
+                    if result["image_residency"]["bookend_after"].get("preserved") is not True:
+                        raise RuntimeError("Protected packed image/node binding bookend failed; inspect image_residency proof")
+                    if result["image_residency"]["monitor_errors"]:
+                        raise RuntimeError("Final image-residency memory observation failed; inspect monitor_errors")
+                except Exception as error:
+                    result["complete"], result["image_residency_error"] = False, repr(error)
+                    try:
+                        failure_traceback(out, error)
+                    except Exception as log_error:
+                        result["failure_traceback_error"] = repr(log_error)
+            else:
+                result["image_residency"] = dict(mode=args.image_residency, enabled=False, bookend_performed=False)
+            if cap is not None:
+                close_monitor_errors = []
+                try:
+                    stages("before_pool_close")
+                except Exception as error:
+                    close_monitor_errors.append(repr(error))
+                try:
+                    result["pool_cleanup"] = cap.close()
+                    if result["pool_cleanup"].get("complete") is not True:
+                        raise RuntimeError("Pool close did not establish complete owned-ID release")
+                except Exception as error:
+                    result["complete"] = False
+                    result["pool_cleanup"] = dict(complete=False, error=repr(error))
+                    try:
+                        failure_traceback(out, error)
+                    except Exception as log_error:
+                        result["pool_cleanup"]["traceback_error"] = repr(log_error)
+                try:
+                    stages("after_pool_close", **result["pool_cleanup"])
+                except Exception as error:
+                    close_monitor_errors.append(repr(error))
+                if close_monitor_errors:
+                    result["complete"] = False
+                    result["pool_cleanup"]["monitor_errors"] = close_monitor_errors
+            else:
+                result["pool_cleanup"] = dict(complete=False, skipped="constructor did not return a capture")
+            if execution is not None:
+                try:
+                    execution.verify("after_pool_source_and_image_bookends")
+                finally:
+                    result["execution_inputs"] = execution.receipt()
+        except Exception as error:
+            result["complete"], result["cleanup_or_execution_error"] = False, repr(error)
+        finally:
             try:
-                result["image_residency"] = residency.finish()
-                if result["image_residency"]["bookend_after"].get("preserved") is not True:
-                    raise RuntimeError("Protected packed image/node binding bookend failed; inspect image_residency proof")
-                if result["image_residency"]["monitor_errors"]:
-                    raise RuntimeError("Final image-residency memory observation failed; inspect monitor_errors")
+                if metadata_option is not None:
+                    metadata_option.finish()
             except Exception as error:
-                result["complete"], result["image_residency_error"] = False, repr(error)
+                result["complete"], result["qualified_metadata_error"] = False, repr(error)
                 try:
                     failure_traceback(out, error)
                 except Exception as log_error:
                     result["failure_traceback_error"] = repr(log_error)
-        else:
-            result["image_residency"] = dict(mode=args.image_residency, enabled=False, bookend_performed=False)
-        if cap is not None:
-            close_monitor_errors = []
-            try:
-                stages("before_pool_close")
-            except Exception as error:
-                close_monitor_errors.append(repr(error))
-            try:
-                result["pool_cleanup"] = cap.close()
-                if result["pool_cleanup"].get("complete") is not True:
-                    raise RuntimeError("Pool close did not establish complete owned-ID release")
-            except Exception as error:
-                result["complete"] = False
-                result["pool_cleanup"] = dict(complete=False, error=repr(error))
-                try:
-                    failure_traceback(out, error)
-                except Exception as log_error:
-                    result["pool_cleanup"]["traceback_error"] = repr(log_error)
-            try:
-                stages("after_pool_close", **result["pool_cleanup"])
-            except Exception as error:
-                close_monitor_errors.append(repr(error))
-            if close_monitor_errors:
-                result["complete"] = False
-                result["pool_cleanup"]["monitor_errors"] = close_monitor_errors
-        else:
-            result["pool_cleanup"] = dict(complete=False, skipped="constructor did not return a capture")
+            finally:
+                if metadata_option is not None:
+                    try:
+                        result["qualified_metadata"] = metadata_option.report()
+                        metadata_option.publish(out/"metadata.json")
+                    except Exception as error:
+                        result["complete"], result["qualified_metadata_receipt_error"] = False, repr(error)
+        try:
+            if pin_sources(args.source_ref, paths=[ROOT/path for path in pins]) != pins:
+                raise RuntimeError("Executed worker/helper sources changed during experiment")
+        except Exception as error:
+            result["complete"], result["source_files_error"] = False, repr(error)
         try:
             stages("worker_complete", complete=result["complete"])
         except Exception as error:
