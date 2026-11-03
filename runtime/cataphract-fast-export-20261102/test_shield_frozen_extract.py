@@ -1,0 +1,202 @@
+"""Finite extraction mapping/ordering controls; no Blender or native execution."""
+import ast
+from contextlib import contextmanager
+from dataclasses import dataclass
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace as NS
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+spec = importlib.util.spec_from_file_location("shield_frozen_extract_subject", HERE / "shield_frozen_extract.py")
+subject = importlib.util.module_from_spec(spec); spec.loader.exec_module(subject)
+
+
+class Native(NS):
+    def as_pointer(self): return id(self)
+
+
+@dataclass
+class Binding:
+    source: object
+    materials: tuple
+    visible_camera: bool = True
+
+
+@dataclass
+class Case:
+    key: str
+    bindings: tuple
+
+
+@dataclass
+class Pose:
+    scene: object
+    objects: tuple
+    cases: tuple
+    coordinates: tuple = ()
+    lights: tuple = ()
+    name: str = "owned"
+    def validate(self): return self
+
+
+def fixture():
+    material = Native(name="original", node_tree=NS(nodes=[Native(name="PBR", type="BSDF_PRINCIPLED")]))
+    yellow = Native(name="yellow", node_tree=NS(nodes=[Native(name="PBR", type="BSDF_PRINCIPLED")]))
+    render_materials = {id(m): Native(name="render_" + m.name, node_tree=m.node_tree) for m in (material, yellow)}
+    common = {"actor_" + str(i) for i in range(34)}
+    names = common | {"base0", "base1", "yellow0", "yellow1"}
+    clones = {name: Native(name=name, data=Native(), material_slots=[NS()]) for name in names}
+    cases = {}
+    for key, parts, mat in zip(subject.CASES, (("base0", "base1"), ("yellow0", "yellow1")), (material, yellow)):
+        members = common | set(parts)
+        cases[key] = dict(objects=members, role="shield",
+            groups={n: "shield" if n in parts else "horse" if n in ("actor_0", "actor_1", "actor_2") else "core" for n in members},
+            slots={n: (mat if n in parts else material,) for n in members})
+    render = NS(use_border=False, use_crop_to_border=False, border_min_x=0., border_max_x=1., border_min_y=0., border_max_y=1.)
+    scene = NS(render=render, view_layers=[Native()], camera=NS(name="original_camera"), world=NS(name="original_world"))
+    events = []
+    cap = NS(cases=cases, clones=clones, sources=dict(clones), coordinates={}, source_lights=(Native(name="key"), Native(name="fill")),
+        material=lambda m: render_materials[id(m)], s=scene, cam=NS(W=768, H=768), points={}, phase=96,
+        restore_single=lambda: events.append("restore_single"),
+        facing=lambda face: events.append(("facing", face)))
+    return cap, events
+
+
+class MappingTests(unittest.TestCase):
+    api = NS(FrozenBinding=Binding, FrozenCase=Case, FrozenPoseSpec=Pose)
+
+    def test_both_original_material_sets_keep_all_secondary_meshes_and_visibility(self):
+        cap, _ = fixture(); pose = subject.fixed_spec(cap, self.api)
+        self.assertEqual(len(pose.objects), 38)
+        self.assertEqual(pose.coordinates, ())
+        self.assertIs(pose.scene, cap.s); self.assertEqual(pose.lights, cap.source_lights)
+        for case in pose.cases:
+            self.assertEqual(len(case.bindings), 36)
+            self.assertEqual(sum(b.visible_camera for b in case.bindings), 2)
+            for binding in case.bindings:
+                name = binding.source.name
+                self.assertIs(binding.source, cap.clones[name])  # Already evaluated object, not a reconstruction.
+                self.assertEqual(binding.materials, tuple(cap.material(m) for m in cap.cases[case.key]["slots"][name]))
+                if name.startswith("actor_"): self.assertFalse(binding.visible_camera)
+        self.assertNotEqual(pose.cases[0].bindings, pose.cases[1].bindings)
+
+    def test_mapping_satisfies_the_actual_current_public_spec_api(self):
+        import frozen_pose as api
+        cap, _ = fixture()
+        pose = subject.fixed_spec(cap, api)
+        self.assertIsInstance(pose, api.FrozenPoseSpec)
+        self.assertIs(pose.validate(), pose)
+        self.assertEqual(len(pose.objects), 38)
+
+    def test_missing_secondary_extra_source_and_changed_secondary_material_refuse(self):
+        for fault in ("missing", "extra", "material"):
+            cap, _ = fixture()
+            if fault == "missing": cap.cases[subject.CASES[0]]["objects"].remove("actor_1")
+            elif fault == "extra": cap.clones["unknown"] = Native(); cap.sources["unknown"] = cap.clones["unknown"]
+            else: cap.cases[subject.CASES[1]]["slots"]["actor_1"] = (Native(),)
+            with self.subTest(fault=fault), self.assertRaises(RuntimeError): subject.fixed_spec(cap, self.api)
+
+    def test_existing_box_seam_requires_exact_case_crops(self):
+        cap, _ = fixture()
+        def boxes(proxy, keys):
+            self.assertIs(proxy.points, cap.points); self.assertEqual(proxy.entry_views, {key: (key, 0) for key in keys})
+            return {key: (10, 20, 30, 40) for key in keys}
+        crop = subject.fixed_crop(cap, boxes)
+        self.assertEqual(crop["origin"], [10, 20]); self.assertEqual(crop["width"], 30)
+        self.assertEqual(crop["border"]["border_min_y"], (768 - 20 - 40 + .001) / 768)
+        with self.assertRaisesRegex(RuntimeError, "crops differ"):
+            subject.fixed_crop(cap, lambda *args: {subject.CASES[0]: (10, 20, 30, 40), subject.CASES[1]: (11, 20, 30, 40)})
+
+    def test_default_import_and_extraction_source_have_no_render_or_evaluation_call(self):
+        tree = ast.parse((HERE / "shield_frozen_extract.py").read_bytes())
+        calls = [ast.unparse(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)]
+        self.assertNotIn("cap.render", calls); self.assertNotIn("bpy.ops.render.render", calls)
+        self.assertFalse(any(c.endswith(("new_from_object", "evaluated_get", "to_mesh")) for c in calls))
+        self.assertEqual(calls.count("staged.StagedNativeCapture.snapshot"), 1)
+        self.assertEqual(subject.MAX_JOB_BYTES, 3 * 2**30)
+
+    def test_hard_job_budget_refuses_booleans_and_more_than_the_root_cpu_cap(self):
+        self.assertEqual(subject.validate_budget(3 * 2**30), 3 * 2**30)
+        for value in (True, False, 0, -1, 3 * 2**30 + 1, float(2**30)):
+            with self.subTest(value=value), self.assertRaises(RuntimeError): subject.validate_budget(value)
+
+    def test_cli_cannot_select_another_action_phase_facing_or_render(self):
+        args = ["extract", "--", "--start-token", "unused", "--out", "unused", "--scratch", "unused",
+            "--cache", "unused", "--metadata-oracle", "unused", "--source-ref", "unused"]
+        for extra in (["--phase", "97"], ["--face", "1"], ["--action", "mace_walk"], ["--render"]):
+            with self.subTest(extra=extra), patch.object(sys, "argv", args + extra), patch.object(sys, "stderr", io.StringIO()):
+                with self.assertRaises(SystemExit) as raised: subject.main()
+                self.assertEqual(raised.exception.code, 2)
+
+
+class LifecycleTests(unittest.TestCase):
+    def run_extract(self, *, build_fails=False, close_fails=False):
+        cap, events = fixture(); original_crop = vars(cap.s.render).copy()
+        @contextmanager
+        def override(**kwargs):
+            self.assertIs(kwargs["scene"], cap.s)
+            yield
+        class Observations:
+            def __init__(self, *args): events.append("observations_open")
+            def install(self): events.append("observations_install"); return {"complete": True}
+            def close(self): events.append("observations_close"); return {"complete": True}
+        test = self
+        class Builder:
+            def __init__(self, bpy, np, pose): events.append("builder_open")
+            def build(self):
+                events.append("builder_build")
+                saved = json.loads((out / "SHIELD_FROZEN_EXTRACT.json").read_text())
+                test.assertEqual(saved["stage"], "before_frozen_builder")
+                test.assertEqual(len(saved["dependencies"]["mesh_objects"]), 38)
+                if build_fails: raise RuntimeError("Unsupported frozen node: GROUP")
+                return {"complete": True}
+            def write(self, path):
+                events.append("builder_write"); return dict(file=dict(bytes=17), conservative_input_bytes=32)
+            def close(self):
+                events.append("builder_close")
+                if close_fails: raise RuntimeError("Unresolved builder ownership")
+                return {"complete": True}
+        api = NS(FrozenBinding=Binding, FrozenCase=Case, FrozenPoseSpec=Pose, FrozenPoseBuilder=Builder)
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory); result = dict(errors=[], cleanup_errors=[])
+            complete = subject.freeze_evaluated(cap, NS(context=NS(temp_override=override)), np, out, result,
+                lambda name, **kw: events.append(name), api=api, observations_type=Observations,
+                boxes=lambda *args: {key: (10, 20, 30, 40) for key in subject.CASES})
+            failure = (out / "FAILED.log").read_text() if (out / "FAILED.log").exists() else None
+            return complete, result, events, vars(cap.s.render), original_crop, failure
+
+    def test_native_write_and_builder_close_precede_observation_cleanup(self):
+        complete, result, events, crop, original, _ = self.run_extract()
+        self.assertTrue(complete); self.assertTrue(result["source_cleanup_allowed"])
+        self.assertLess(events.index("observations_install"), events.index("builder_open"))
+        self.assertLess(events.index("restore_single"), events.index(("facing", 0)))
+        self.assertLess(events.index(("facing", 0)), events.index("builder_open"))
+        self.assertLess(events.index("builder_write"), events.index("builder_close"))
+        self.assertLess(events.index("builder_close"), events.index("observations_close"))
+        self.assertEqual(crop, original)
+
+    def test_unsupported_graph_preserves_original_error_and_staged_numeric_receipt(self):
+        complete, result, events, crop, original, failure = self.run_extract(build_fails=True)
+        self.assertFalse(complete); self.assertIn("Unsupported frozen node", failure)
+        self.assertNotIn("builder_write", events); self.assertIn("builder_close", events)
+        self.assertIn("observations_close", events); self.assertEqual(crop, original)
+        self.assertEqual(result["cleanup_errors"], [])
+
+    def test_unresolved_builder_preserves_its_protected_source_state(self):
+        complete, result, events, crop, original, failure = self.run_extract(build_fails=True, close_fails=True)
+        self.assertFalse(complete); self.assertFalse(result["source_cleanup_allowed"])
+        self.assertIn("Unsupported frozen node", failure)  # Primary failure survives later cleanup failure.
+        self.assertNotIn("observations_close", events); self.assertNotEqual(crop, original)
+        self.assertIn("builder_cleanup", result["cleanup_errors"][0])
+
+
+if __name__ == "__main__": unittest.main()
