@@ -35,6 +35,20 @@ def window_state(bpy):
             for w in bpy.context.window_manager.windows}
 
 
+def ownership_state(data):
+    """Read actual Main IDs, public extra-user state and every group-node owner."""
+    materials=list(data.materials);groups=list(data.node_groups)
+    trees=[m.node_tree for m in materials if m.node_tree]+groups
+    return dict(materials=[dict(pointer=_p(m),name=m.name,users=m.users,
+        fake_user=bool(m.use_fake_user),extra_user=bool(m.use_extra_user),tree=_p(m.node_tree),
+        tree_users=m.node_tree.users if m.node_tree else None,
+        tree_extra_user=bool(m.node_tree.use_extra_user) if m.node_tree else None) for m in materials],
+        groups=[dict(pointer=_p(g),name=g.name,users=g.users,fake_user=bool(g.use_fake_user),
+                     extra_user=bool(g.use_extra_user),embedded=bool(g.is_embedded_data)) for g in groups],
+        group_node_refs=[dict(tree=_p(t),node=_p(n),group=_p(n.node_tree))
+            for t in trees for n in t.nodes if getattr(n,"node_tree",None) is not None])
+
+
 def find_context(bpy):
     """Use an existing unused node editor, including the factory Shading screen."""
     if not bpy.app.background:raise RuntimeError("Background process required; no UI automation")
@@ -63,6 +77,12 @@ def run_probe(bpy,graph):
     protected_nodes|={_p(n) for g in data.node_groups for n in g.nodes}
     original_context=context_state(bpy);original_windows=window_state(bpy)
     original_screens={_p(s) for s in data.screens};original_areas={_p(a):a.type for s in data.screens for a in s.areas}
+    result["lifecycle_actions"]=[]
+    def observe(action,space=None):
+        if len(result["lifecycle_actions"])>=24:raise RuntimeError("Bounded lifecycle diagnostic capacity")
+        item=dict(action=action,ownership=ownership_state(data))
+        if space is not None:item["editor"]=editor_state(space)
+        result["lifecycle_actions"].append(item)
     def at(value):
         nonlocal stage
         stage=value;print(json.dumps(dict(stage=value)),flush=True)
@@ -73,6 +93,7 @@ def run_probe(bpy,graph):
         win,screen,area,region,space=find_context(bpy);original_editor=editor_state(space)
         result["native_context"]=dict(window=_p(win),screen=screen.name,area=_p(area),region=_p(region),
                                       before=original_editor)
+        observe("context.original",space)
         at("source.synthetic")
         source=data.materials.new("CAT_Group_API_Source");mats.append(source);source.use_nodes=True
         nt=source.node_tree;camera=nt.nodes.new("ShaderNodeCameraData")
@@ -106,12 +127,16 @@ def run_probe(bpy,graph):
         at("context.native_override")
         try:
             with bpy.context.temp_override(window=win,screen=screen,area=area,region=region):
-                space.tree_type="ShaderNodeTree";space.pin=True;space.node_tree=tree
+                observe("bind.before",space)
+                space.tree_type="ShaderNodeTree";observe("bind.tree_type",space)
+                space.pin=True;observe("bind.pin",space)
+                space.node_tree=tree;observe("bind.node_tree",space)
                 if space.edit_tree!=tree:raise RuntimeError("Native edit_tree did not bind owned carrier")
                 at("group_make.poll")
                 if not bpy.ops.node.group_make.poll():raise RuntimeError("Public node.group_make poll refused")
                 at("group_make.exec")
                 status=bpy.ops.node.group_make()
+                observe("group_make.after",space)
                 new_groups=[g for g in data.node_groups if _p(g) not in prior_groups]
                 groups.extend(new_groups)
                 if status!={"FINISHED"} or len(new_groups)!=1:raise RuntimeError("Native group operator did not create exactly one group")
@@ -141,6 +166,7 @@ def run_probe(bpy,graph):
                 assignment=data.materials.new("CAT_Group_API_Assignment");mats.append(assignment);assignment.use_nodes=True
                 node=assignment.node_tree.nodes.new("ShaderNodeGroup");node.node_tree=group
                 if node.node_tree!=group:raise RuntimeError("Native standalone group assignment failed")
+                observe("assignment.after",space)
                 result.update(native_group_pointer=_p(group),standalone=True,assignable=True,
                     native_material_copy_equal=True,native_moved_node_identity_count=len(moved_ids),
                     moved_node_fields_and_internal_links_exact=True,branch_aov_writers=0,
@@ -152,9 +178,16 @@ def run_probe(bpy,graph):
             # before cleanup. The synchronous operator is the only group creator.
             groups[:]=[g for g in data.node_groups if _p(g) not in prior_groups]
             with bpy.context.temp_override(window=win,screen=screen,area=area,region=region):
-                space.path.clear();space.tree_type=original_editor["tree_type"];space.pin=original_editor["pin"]
+                observe("restore.before",space)
+                # Deliberately retain the failed be31 action order to diagnose
+                # exact native context repopulation before any correction.
+                space.path.clear();observe("restore.path_clear",space)
+                space.tree_type=original_editor["tree_type"];observe("restore.tree_type",space)
+                space.pin=original_editor["pin"];observe("restore.pin",space)
             result["editor_restored"]=editor_state(space)==original_editor
-            if not result["editor_restored"]:raise RuntimeError("Original unused native editor state not restored")
+            result["native_context"]["after"]=editor_state(space)
+            if not result["editor_restored"]:
+                at("editor.restore");raise RuntimeError("Original unused native editor state not restored")
         source_guard();result.update(native_api_supported=True,source_bookend_unchanged=True)
     except BaseException as error:
         result.update(failing_stage=stage,error=repr(error),native_api_supported=False)
@@ -164,7 +197,7 @@ def run_probe(bpy,graph):
             and original_screens=={_p(s) for s in data.screens}
             and original_areas=={_p(a):a.type for s in data.screens for a in s.areas})
         try:
-            at("cleanup.preflight");source_guard()
+            at("cleanup.preflight");observe("cleanup.before");source_guard()
             mids={_p(m) for m in mats};gids={_p(g) for g in groups}
             if (unknown or len(mids)!=len(mats) or len(gids)!=len(groups) or mids&protected_mats or gids&protected_groups
                     or {_p(m) for m in data.materials}!=protected_mats|mids
@@ -177,12 +210,16 @@ def run_probe(bpy,graph):
                 for node in tree.nodes:
                     if _p(getattr(node,"node_tree",None)) in refs:refs[_p(node.node_tree)]+=1
             if (any(m.users!=0 for m in mats) or any(g.is_embedded_data or g.users!=refs[_p(g)] for g in groups)
+                    or not result.get("editor_restored",source is None)
                     or not result["context_restored"] or not result["window_screen_area_identity_unchanged"]):
                 raise RuntimeError("Native probe retained external users/context; preserve IDs")
-            for material in mats:data.materials.remove(material,do_unlink=False)
+            for material in mats:
+                name=material.name;data.materials.remove(material,do_unlink=False)
+                observe("cleanup.material_removed."+name)
             for group in groups:
                 if group.users!=0:raise RuntimeError("Owned group retained users after carrier deletion")
                 data.node_groups.remove(group,do_unlink=False)
+                observe("cleanup.group_removed")
             if ({_p(m) for m in data.materials}!=protected_mats or {_p(g) for g in data.node_groups}!=protected_groups):
                 raise RuntimeError("Unexpected protected Main ID delta after cleanup")
             result["cleanup"]=dict(removed_materials=len(mids),removed_groups=len(gids),whole_preflight=True,
