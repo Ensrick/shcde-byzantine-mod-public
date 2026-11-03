@@ -1,0 +1,569 @@
+"""Actual frozen-helper refusal controls; adapters do not emulate Blender fidelity.
+
+No Blender, source scene, native writer/loader or render is run. Native copies,
+dormant RNA material slots and the complete roundtrip remain fixture obligations.
+"""
+from contextlib import nullcontext
+from dataclasses import FrozenInstanceError, replace
+import ast
+import hashlib
+import inspect
+from pathlib import Path
+import tempfile
+import textwrap
+from types import SimpleNamespace as NS
+import unittest
+from unittest.mock import Mock, patch
+
+import frozen_pose as frozen
+
+
+class ID:
+    sequence = 100
+
+    def __init__(self, name="id", **values):
+        ID.sequence += 1
+        self.pointer = ID.sequence
+        self.name, self.session_uid = name, ID.sequence
+        self.users = 0
+        self.use_fake_user = self.use_extra_user = False
+        self.library = self.animation_data = None
+        self.custom = {}
+        self.__dict__.update(values)
+
+    def as_pointer(self):
+        return self.pointer
+
+    def items(self):
+        return self.custom.items()
+
+
+class RNA:
+    def __init__(self, **values):
+        self.custom = {}
+        self.bl_rna = NS(properties=[])
+        self.__dict__.update(values)
+
+    def items(self):
+        return self.custom.items()
+
+
+def node(kind="RGB", **values):
+    return RNA(type=kind, bl_idname="ShaderNode" + kind, name=kind,
+               node_tree=None, object=None, image=None, inputs=[], outputs=[], **values)
+
+
+def tree(*nodes, **values):
+    result = RNA(is_embedded_data=True, animation_data=None, nodes=list(nodes),
+                 links=[], interface=NS(items_tree=[]))
+    result.__dict__.update(values)
+    return result
+
+
+def specification():
+    mesh = ID("mesh", material_slots=[object(), object()])
+    coordinate, light = ID("coordinate"), ID("light")
+    scene = NS(camera=ID("camera"), world=ID("world"))
+    binding = frozen.FrozenBinding(mesh, (ID("material"), None))
+    spec = frozen.FrozenPoseSpec(scene, (mesh,), (frozen.FrozenCase("A", (binding,)),),
+                                 coordinates=(coordinate,), lights=(light,))
+    return spec, binding
+
+
+class Registry(list):
+    def __init__(self, kind, data):
+        super().__init__()
+        self.kind, self.data = kind, data
+
+    def remove(self, value, *, do_unlink):
+        self.data.events.append(("remove", self.kind, value, do_unlink))
+        super().remove(value)
+
+
+class Main:
+    """Identity/reference adapter only; native user accounting is not emulated."""
+    def __init__(self):
+        self.events, self.references = [], {}
+        for kind in frozen.KINDS:
+            setattr(self, kind, Registry(kind, self))
+        self.window_managers = [NS(windows=[])]
+
+    def user_map(self, subset=None):
+        live = {value for kind in frozen.KINDS for value in getattr(self, kind)}
+        targets = live if subset is None else subset
+        return {target: set(self.references.get(target, ())) for target in targets}
+
+    def add(self, kind, **values):
+        value = ID(kind, **values)
+        getattr(self, kind).append(value)
+        return value
+
+
+def native_adapter():
+    data = Main()
+    context = NS(scene=ID("original scene"), view_layer=ID("original view layer"))
+    return NS(data=data, context=context,
+              app=NS(background=True, version=(4, 4, 0), build_hash=b"05377985c527"))
+
+
+class SpecTests(unittest.TestCase):
+    def test_valid_explicit_binding_preserves_source_and_is_immutable(self):
+        spec, binding = specification()
+        self.assertIs(spec.validate(), spec)
+        self.assertIs(spec.cases[0].bindings[0].source, spec.objects[0])
+        self.assertIsNone(binding.materials[1])
+        with self.assertRaises(FrozenInstanceError):
+            spec.name = "changed"
+
+    def test_container_types_and_finite_population_bounds_refuse(self):
+        spec, _ = specification()
+        for field, value in (("objects", []), ("objects", ()),
+                             ("objects", (spec.objects[0],) * 129),
+                             ("coordinates", []), ("coordinates", (ID(),) * 129),
+                             ("lights", []), ("lights", ()), ("lights", (ID(),) * 9),
+                             ("cases", []), ("cases", ()), ("cases", spec.cases * 3)):
+            with self.subTest(field=field, size=len(value)), self.assertRaises(RuntimeError):
+                replace(spec, **{field: value}).validate()
+
+    def test_dependencies_must_be_unique_live_and_have_camera_and_world(self):
+        spec, _ = specification()
+        for change in (dict(coordinates=spec.objects), dict(lights=spec.objects),
+                       dict(scene=NS(camera=None, world=spec.scene.world)),
+                       dict(scene=NS(camera=spec.scene.camera, world=None))):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                replace(spec, **change).validate()
+        spec.objects[0].pointer = 0
+        with self.assertRaisesRegex(RuntimeError, "dead"):
+            spec.validate()
+
+    def test_bindings_refuse_foreign_duplicate_visibility_and_wrong_slots(self):
+        spec, binding = specification()
+        invalid = (replace(binding, source=ID(material_slots=[None, None])),
+                   replace(binding, visible_camera=1), replace(binding, materials=[]),
+                   replace(binding, materials=(None,)))
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(RuntimeError):
+                replace(spec, cases=(frozen.FrozenCase("A", (value,)),)).validate()
+        with self.assertRaisesRegex(RuntimeError, "Duplicate"):
+            replace(spec, cases=(frozen.FrozenCase("A", (binding, binding)),)).validate()
+
+    def test_case_keys_complete_coverage_and_owned_name_are_bounded(self):
+        spec, binding = specification()
+        for cases in ((frozen.FrozenCase("A", [binding]),),
+                      (frozen.FrozenCase("A", ()),),
+                      (frozen.FrozenCase("", (binding,)),),
+                      (frozen.FrozenCase("x" * 97, (binding,)),), spec.cases * 2):
+            with self.subTest(cases=cases), self.assertRaises(RuntimeError):
+                replace(spec, cases=cases).validate()
+        with self.assertRaisesRegex(RuntimeError, "omit"):
+            replace(spec, objects=(*spec.objects, ID(material_slots=[]))).validate()
+        for name in (None, "", "x" * 81):
+            with self.subTest(name=name), self.assertRaises(RuntimeError):
+                replace(spec, name=name).validate()
+
+
+class VersionTests(unittest.TestCase):
+    def test_only_exact_background_version_and_build_are_admitted(self):
+        bpy = native_adapter()
+        self.assertEqual(frozen.native_version(bpy),
+                         dict(version=[4, 4, 0], build_hash="05377985c527", background=True))
+        for field, value in (("background", False), ("version", (4, 4, 1)),
+                             ("version", (4, 3, 0)), ("build_hash", b"different"),
+                             ("build_hash", "05377985c527")):
+            with self.subTest(field=field), patch.object(bpy.app, field, value), self.assertRaises(RuntimeError):
+                frozen.native_version(bpy)
+
+
+class GraphTests(unittest.TestCase):
+    def test_closed_static_graph_accepts_only_declared_coordinate_edge(self):
+        coordinate = ID()
+        value = node("TEX_COORD")
+        value.object = coordinate
+        frozen._graph(tree(value), {coordinate.as_pointer()})
+        frozen._graph(None, set())
+
+    def test_graph_static_embedded_interface_and_population_bounds(self):
+        for changes in (dict(animation_data=object()), dict(is_embedded_data=False),
+                        dict(nodes=[node()] * 401), dict(links=[object()] * 1201),
+                        dict(interface=NS(items_tree=[object()]))):
+            with self.subTest(changes=changes.keys()), self.assertRaises(RuntimeError):
+                frozen._graph(tree(**changes), set())
+
+    def test_script_unknown_and_nested_graphs_refuse(self):
+        for kind in ("SCRIPT", "GROUP", "FUTURE_UNKNOWN"):
+            with self.subTest(kind=kind), self.assertRaises(RuntimeError):
+                frozen._graph(tree(node(kind)), set())
+        value = node()
+        value.node_tree = tree()
+        with self.assertRaisesRegex(RuntimeError, "Nested"):
+            frozen._graph(tree(value), set())
+
+    def test_unknown_coordinates_instancing_and_identity_random_refuse(self):
+        value = node("TEX_COORD")
+        value.object = ID()
+        with self.assertRaisesRegex(RuntimeError, "coordinate"):
+            frozen._graph(tree(value), set())
+        for kind in ("TEX_COORD", "UVMAP"):
+            with self.subTest(kind=kind), self.assertRaisesRegex(RuntimeError, "instancer"):
+                frozen._graph(tree(node(kind, from_instancer=True)), set())
+        value = node("OBJECT_INFO")
+        value.outputs = {"Random": NS(is_linked=True)}
+        with self.assertRaisesRegex(RuntimeError, "random"):
+            frozen._graph(tree(value), set())
+
+    def test_id_defaults_custom_properties_and_unknown_id_edges_refuse(self):
+        value = node()
+        value.inputs = [RNA(default_value=ID())]
+        with self.assertRaisesRegex(RuntimeError, "native ID default"):
+            frozen._graph(tree(value), set())
+        value = node()
+        value.custom = {"hidden": {"foreign": ID()}}
+        with self.assertRaisesRegex(RuntimeError, "custom property"):
+            frozen._graph(tree(value), set())
+        value = node()
+        value.other_id = ID()
+        value.bl_rna.properties = [NS(type="POINTER", identifier="other_id")]
+        with self.assertRaisesRegex(RuntimeError, "Unknown frozen node ID"):
+            frozen._graph(tree(value), set())
+
+    def test_image_dependencies_must_be_clean_static_single_packed_files(self):
+        image = ID(source="FILE", packed_file=object(), packed_files=[object()],
+                   is_dirty=False, is_multiview=False, is_stereo_3d=False)
+        value = node("TEX_IMAGE")
+        value.image = image
+        frozen._graph(tree(value), set())
+        for field, bad in (("source", "MOVIE"), ("packed_file", None),
+                           ("packed_files", [object(), object()]), ("library", object()),
+                           ("is_dirty", True), ("is_multiview", True), ("is_stereo_3d", True)):
+            with self.subTest(field=field), patch.object(image, field, bad), self.assertRaises(RuntimeError):
+                frozen._graph(tree(value), set())
+
+
+class OwnerTests(unittest.TestCase):
+    def test_add_refuses_protected_duplicate_and_unregistered_rna(self):
+        bpy = native_adapter()
+        protected = bpy.data.add("meshes")
+        owner = frozen._Owner(bpy)
+        for kind, value in (("meshes", protected), ("meshes", ID()), ("unknown", ID())):
+            with self.subTest(kind=kind), self.assertRaises(RuntimeError):
+                owner.add(kind, value)
+        mesh = bpy.data.add("meshes")
+        self.assertIs(owner.add("meshes", mesh), mesh)
+        with self.assertRaises(RuntimeError):
+            owner.add("meshes", mesh)
+
+    def test_unknown_missing_and_replaced_main_ids_refuse_before_deletion(self):
+        for fault in ("unknown", "missing", "replacement"):
+            with self.subTest(fault=fault):
+                bpy = native_adapter()
+                source = bpy.data.add("meshes")
+                owner = frozen._Owner(bpy)
+                if fault == "unknown":
+                    bpy.data.add("meshes")
+                else:
+                    bpy.data.meshes.clear()
+                    if fault == "replacement":
+                        bpy.data.add("meshes", pointer=source.pointer)
+                with self.assertRaises(RuntimeError):
+                    owner.close()
+                self.assertFalse(bpy.data.events)
+                self.assertFalse(owner.closed)
+
+    def test_context_and_foreign_incoming_owners_refuse_before_mutation(self):
+        for fault in ("context", "foreign owner"):
+            with self.subTest(fault=fault):
+                bpy = native_adapter()
+                source = bpy.data.add("objects")
+                owner = frozen._Owner(bpy)
+                target = owner.add("meshes", bpy.data.add("meshes"))
+                if fault == "context":
+                    bpy.context.scene = ID()
+                else:
+                    bpy.data.references[target] = {source}
+                with self.assertRaises(RuntimeError):
+                    owner.close()
+                self.assertFalse(bpy.data.events)
+
+    def test_outgoing_dependencies_admit_only_original_clean_packed_images(self):
+        for valid in (True, False):
+            with self.subTest(valid=valid):
+                bpy = native_adapter()
+                image = bpy.data.add("images", source="FILE", packed_file=object(), is_dirty=not valid)
+                owner = frozen._Owner(bpy)
+                material = owner.add("materials", bpy.data.add("materials"))
+                bpy.data.references[image] = {material}
+                if valid:
+                    owner.preflight()
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "external native dependency"):
+                        owner.preflight()
+                self.assertFalse(bpy.data.events)
+
+    def test_owned_fake_flags_and_appended_image_flags_cannot_drift(self):
+        bpy = native_adapter()
+        owner = frozen._Owner(bpy)
+        mesh = owner.add("meshes", bpy.data.add("meshes"))
+        mesh.use_fake_user = True
+        with self.assertRaisesRegex(RuntimeError, "fake user"):
+            owner.preflight()
+        mesh.use_fake_user = False
+        image = owner.add("images", bpy.data.add("images", use_fake_user=True))
+        owner.preflight()
+        image.use_fake_user = False
+        with self.assertRaisesRegex(RuntimeError, "image ownership flags"):
+            owner.preflight()
+        image.use_fake_user = True
+        image.use_extra_user = True
+        with self.assertRaisesRegex(RuntimeError, "non-Scene ID.*extra user"):
+            owner.preflight()
+
+    def test_non_scene_extra_user_refuses_before_partial_object_mesh_cleanup(self):
+        def fixture():
+            bpy = native_adapter()
+            owner = frozen._Owner(bpy)
+            mesh = owner.add("meshes", bpy.data.add("meshes", users=2, use_extra_user=True))
+            ob = owner.add("objects", bpy.data.add("objects", users=0, data=mesh))
+            bpy.data.references[mesh] = {ob}
+            remove = bpy.data.objects.remove
+            def remove_object(value, *, do_unlink):
+                remove(value, do_unlink=do_unlink)
+                mesh.users -= 1  # Controlled single Object -> Mesh reference release.
+                bpy.data.references[mesh].remove(value)
+            bpy.data.objects.remove = remove_object
+            return bpy, owner, ob, mesh
+
+        # Causal negative control: execute the current production preflight with
+        # only its named extra-user require removed, not a rewritten owner model.
+        source = textwrap.dedent(inspect.getsource(frozen._Owner.preflight))
+        parsed = ast.parse(source)
+        function = parsed.body[0]
+        guards = [statement for statement in function.body
+                  if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call)
+                  and isinstance(statement.value.func, ast.Name)
+                  and statement.value.func.id == "require"
+                  and any(isinstance(arg, ast.Constant) and arg.value ==
+                          "Frozen non-Scene ID has an unqualified extra user"
+                          for arg in statement.value.args)]
+        self.assertEqual(len(guards), 1, "Extra-user negative control must remove exactly one named guard")
+        function.body.remove(guards[0])
+        namespace = {}
+        exec(compile(parsed, "<controlled-production-preflight-without-extra-user-guard>", "exec"),
+             vars(frozen), namespace)
+        old_preflight = namespace[function.name]
+        bpy, owner, ob, mesh = fixture()
+        old_preflight(owner)  # The uncontrolled extra user was otherwise admitted.
+        with patch.object(frozen._Owner, "preflight", old_preflight):
+            with self.assertRaisesRegex(RuntimeError, "retained users.*meshes"):
+                owner.close()
+        self.assertEqual(bpy.data.events, [("remove", "objects", ob, False)])
+        self.assertEqual((mesh.users, mesh.use_extra_user), (1, True))
+
+        bpy, owner, ob, mesh = fixture()
+        registered = {kind: dict(values) for kind, values in owner.owned.items()}
+        with self.assertRaisesRegex(RuntimeError, "non-Scene ID.*extra user"):
+            owner.close()
+        self.assertFalse(bpy.data.events)
+        self.assertEqual(owner.owned, registered)
+        self.assertEqual((mesh.users, mesh.use_extra_user), (2, True))
+        self.assertIn(ob, bpy.data.objects)
+        self.assertIn(mesh, bpy.data.meshes)
+        self.assertFalse(owner.closed)
+
+    def test_cleanup_failure_retains_registration_and_exact_close_is_idempotent(self):
+        bpy = native_adapter()
+        source = bpy.data.add("meshes")
+        owner = frozen._Owner(bpy)
+        owned = owner.add("meshes", bpy.data.add("meshes", users=1))
+        with self.assertRaisesRegex(RuntimeError, "retained users"):
+            owner.close()
+        self.assertFalse(owner.closed)
+        self.assertFalse(bpy.data.events)
+        self.assertIn(owned.pointer, owner.owned["meshes"])
+        owned.users = 0
+        result = owner.close()
+        self.assertTrue(result["complete"] and result["all_main_ids_users_and_incoming_exact"])
+        self.assertEqual(list(bpy.data.meshes), [source])
+        self.assertEqual(bpy.data.events, [("remove", "meshes", owned, False)])
+        self.assertTrue(owner.close()["already_closed"])
+        with self.assertRaisesRegex(RuntimeError, "closed"):
+            owner.preflight()
+
+
+class FileBoundaryTests(unittest.TestCase):
+    def test_writer_rejects_existing_outside_and_wrong_extension_before_native_calls(self):
+        builder = object.__new__(frozen.FrozenPoseBuilder)
+        builder.built = True
+        builder.owner = Mock()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            existing = root / "existing.blend"
+            existing.write_bytes(b"preserve")
+            with patch.object(frozen, "WORK_ROOT", root):
+                for path in (existing, root / "wrong.txt", root.parent / "foreign.blend"):
+                    with self.subTest(path=path), self.assertRaises(RuntimeError):
+                        builder.write(path)
+            self.assertEqual(existing.read_bytes(), b"preserve")
+        builder.owner.preflight.assert_not_called()
+
+    def test_loader_checks_schema_build_and_source_hash_before_owner_or_library_api(self):
+        bpy = native_adapter()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "frozen.blend"
+            path.write_bytes(b"small source binding witness")
+            expected = self.receipt(path, bpy)
+            for changes in (dict(schema="other"), dict(native={}),
+                            dict(file=dict(bytes=path.stat().st_size, sha256="0" * 64))):
+                with self.subTest(changes=changes), patch.object(frozen, "_Owner") as owner:
+                    with self.assertRaises(RuntimeError):
+                        frozen.FrozenPoseLoader(bpy, None, path, dict(expected, **changes))
+                    owner.assert_not_called()
+            with patch.object(frozen, "_Owner") as owner:
+                loader = frozen.FrozenPoseLoader(bpy, None, path, expected)
+                self.assertIsNone(loader.scene)
+                owner.assert_called_once_with(bpy)
+
+    @staticmethod
+    def receipt(path, bpy):
+        return dict(schema="cat-frozen-pose-input/1", native=frozen.native_version(bpy),
+                    file=dict(bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                    active_case="A")
+
+    def test_missing_empty_size_mismatch_and_capped_input_refuse_without_large_files(self):
+        bpy = native_adapter()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "frozen.blend"
+            path.write_bytes(b"four")
+            expected = self.receipt(path, bpy)
+            for size in (0, 3, 5):
+                bad = dict(expected, file=dict(expected["file"], bytes=size))
+                with self.subTest(size=size), patch.object(frozen, "_Owner") as owner:
+                    with self.assertRaises(RuntimeError):
+                        frozen.FrozenPoseLoader(bpy, None, path, bad)
+                    owner.assert_not_called()
+            with patch.object(frozen, "MAX_INPUT_BYTES", 3), patch.object(frozen, "_Owner") as owner:
+                with self.assertRaises(RuntimeError):
+                    frozen.FrozenPoseLoader(bpy, None, path, expected)
+                owner.assert_not_called()
+            path.unlink()
+            with patch.object(frozen, "_Owner") as owner, self.assertRaises(RuntimeError):
+                frozen.FrozenPoseLoader(bpy, None, path, expected)
+            owner.assert_not_called()
+
+    def test_numeric_receipts_and_custom_values_are_bounded_and_finite(self):
+        with self.assertRaisesRegex(RuntimeError, "numeric byte bound"):
+            frozen.bounded({"value": "too long"}, limit=2)
+        with self.assertRaises((RuntimeError, ValueError)):
+            frozen.bounded({"value": float("nan")})
+        with self.assertRaisesRegex(RuntimeError, "Nonfinite"):
+            frozen.primitive(float("inf"))
+        with self.assertRaisesRegex(RuntimeError, "4096"):
+            frozen._custom_value([0] * 4097, 0)
+        with self.assertRaisesRegex(RuntimeError, "depth"):
+            frozen._custom_value({}, 9)
+
+
+class MaterialTests(unittest.TestCase):
+    def test_material_preflight_and_native_copy_alias_refuse_without_source_writes(self):
+        spec, _ = specification()
+        builder = object.__new__(frozen.FrozenPoseBuilder)
+        builder.spec, builder.materials, builder.coordinates = spec, {}, {}
+        source = ID("source", use_nodes=True, node_tree=tree())
+        source.copy = Mock(return_value=ID("copy", node_tree=source.node_tree))
+        builder._own = lambda kind, item, semantic: item
+        self.assertIsNone(builder._material(None))
+        with patch.object(source, "animation_data", object()), self.assertRaisesRegex(RuntimeError, "animation"):
+            builder._material(source)
+        source.copy.assert_not_called()
+        with self.assertRaisesRegex(RuntimeError, "aliases protected graph"):
+            builder._material(source)
+        self.assertEqual(source.name, "source")
+        self.assertEqual(builder.materials, {})
+
+    def test_material_copy_remaps_only_owned_coordinate_and_reuses_known_copy(self):
+        spec, _ = specification()
+        original_coordinate = spec.coordinates[0]
+        copied_coordinate = ID("owned coordinate")
+        original_node, copied_node = node("TEX_COORD"), node("TEX_COORD")
+        original_node.object, copied_node.object = original_coordinate, original_coordinate
+        original_node.as_pointer, copied_node.as_pointer = lambda: 500, lambda: 501
+        original_tree, copied_tree = tree(original_node), tree(copied_node)
+        source = ID("source", use_nodes=True, node_tree=original_tree)
+        copied = ID("owned material", node_tree=copied_tree)
+        source.copy = Mock(return_value=copied)
+        builder = object.__new__(frozen.FrozenPoseBuilder)
+        builder.spec, builder.materials = spec, {}
+        builder.coordinates = {original_coordinate.pointer: copied_coordinate}
+        builder._own = lambda kind, value, semantic: value
+        def semantic_receipt(value, aliases):
+            return {"coordinate": aliases[value.nodes[0].object.pointer]}
+        with patch.object(frozen, "_tree", semantic_receipt):
+            self.assertIs(builder._material(source), copied)
+            self.assertIs(builder._material(source), copied)
+        source.copy.assert_called_once()
+        self.assertIs(original_node.object, original_coordinate)
+        self.assertIs(copied_node.object, copied_coordinate)
+
+    def test_activate_declared_owned_cases_preserves_source_and_none_material_binding(self):
+        source = ID("source", material_slots=[NS(link="DATA", material=ID("source material"))])
+        copied = ID("owned", material_slots=[NS(link="DATA", material=ID("old owned material"))])
+        omitted = ID("omitted", material_slots=[])
+        scene = NS(view_layers=[object()])
+        builder = object.__new__(frozen.FrozenPoseBuilder)
+        builder.built, builder.scene = True, scene
+        builder.owner = Mock()
+        builder.objects, builder.materials = {1: copied, 2: omitted}, {}
+        builder.cases = {"A": (dict(object=copied.name, materials=[None], visible_camera=False),)}
+        update = Mock()
+        builder.bpy = NS(context=NS(temp_override=lambda **kwargs: nullcontext(),
+                                   view_layer=NS(update=update)))
+        self.assertEqual(builder.activate("A"), "A")
+        self.assertIsNone(copied.material_slots[0].material)
+        self.assertEqual(copied.material_slots[0].link, "OBJECT")
+        self.assertFalse(copied.hide_render or copied.visible_camera)
+        self.assertTrue(omitted.hide_render)
+        self.assertFalse(omitted.visible_camera)
+        self.assertEqual(source.material_slots[0].link, "DATA")
+        builder.owner.preflight.assert_called_once()
+        update.assert_called_once()
+
+    def test_loader_activation_uses_owned_material_map_despite_global_name_collision(self):
+        owned_material, foreign_material = ID("same name"), ID("same name")
+        original = ID("prior material")
+        slot = NS(link="DATA", material=original)
+        mesh = ID("loaded mesh", type="MESH", material_slots=[slot],
+                  hide_render=True, visible_camera=False)
+        update = Mock()
+        loader = object.__new__(frozen.FrozenPoseLoader)
+        loader.scene = NS(objects=[mesh], view_layers=[object()])
+        loader.materials = {owned_material.name: owned_material}
+        loader.expected = dict(cases={"A": [dict(object=mesh.name,
+            materials=[owned_material.name], visible_camera=True)]})
+        loader.owner = Mock()
+        global_materials = Mock()
+        global_materials.__getitem__ = Mock(return_value=foreign_material)
+        loader.bpy = NS(data=NS(materials=global_materials),
+                        context=NS(temp_override=lambda **kwargs: nullcontext(),
+                                   view_layer=NS(update=update)))
+        self.assertEqual(loader.activate("A"), "A")
+        self.assertIs(slot.material, owned_material)
+        self.assertIsNot(slot.material, foreign_material)
+        global_materials.__getitem__.assert_not_called()
+        loader.owner.preflight.assert_called_once()
+        self.assertEqual(slot.link, "OBJECT")
+        self.assertTrue(mesh.visible_camera)
+        self.assertFalse(mesh.hide_render)
+
+        slot.link, slot.material = "DATA", original
+        mesh.hide_render, mesh.visible_camera = True, False
+        loader.owner.preflight.side_effect = RuntimeError("controlled foreign dependency")
+        with self.assertRaisesRegex(RuntimeError, "foreign dependency"):
+            loader.activate("A")
+        self.assertEqual(slot.link, "DATA")
+        self.assertIs(slot.material, original)
+        self.assertTrue(mesh.hide_render)
+        self.assertFalse(mesh.visible_camera)
+        self.assertEqual(update.call_count, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
