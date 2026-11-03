@@ -628,6 +628,18 @@ class _Pool:
         return saved
 
     def stream_views(self, consume, *, mode="pbr2x", requested=None):
+        return self._stream(consume, mode=mode, requested=requested, encoded=True)
+
+    def stream_fields(self, consume, *, mode="pbr2x", requested=None):
+        """Deliver ((case, source_phase, face), rgba, depth, team, origin, metadata).
+
+        Float32 views are read-only and borrowed only until the callback returns.
+        A bounded queue must copy them before returning; do not retain the views.
+        This path never calls the packet encoder. Pool close remains caller-owned.
+        """
+        return self._stream(consume, mode=mode, requested=requested, encoded=False)
+
+    def _stream(self, consume, *, mode, requested, encoded):
         if not callable(consume) or mode not in ("pbr2x", "hybrid1x") or self.phase is None:
             raise ValueError("Snapshot and explicit PBR2x/default or experimental hybrid1x mode required")
         entries = list(self.entry_views) if requested is None else list(requested)
@@ -675,21 +687,34 @@ class _Pool:
                 for entry in group:
                     source = geometry[entry]
                     rgba = nearest_crop(color[entry], source) if color is not None else source["rgba"]
-                    encoding = time.monotonic()
-                    packet, info = self.encode(rgba, source["depth"], source["team"], source["origin"])
-                    encode_seconds += time.monotonic()-encoding
-                    if info["scale"] != 2:
-                        raise RuntimeError("Corrected native encoder must retain actual scale2 fields")
                     key, face = self.entry_views[entry]
-                    info.update(case=key, facing=face, phase=self.phase, origin=list(source["origin"]),
-                                representation=mode, quality_equivalence_verified=False)
-                    consuming = time.monotonic()
-                    consume(key, face, packet, info, (rgba, source["depth"], source["team"]),
-                            dict(color=color[entry] if color is not None else source,
-                                 geometry=source, representation=mode))
+                    if encoded:
+                        encoding = time.monotonic()
+                        packet, info = self.encode(rgba, source["depth"], source["team"], source["origin"])
+                        encode_seconds += time.monotonic()-encoding
+                        if info["scale"] != 2:
+                            raise RuntimeError("Corrected native encoder must retain actual scale2 fields")
+                        info.update(case=key, facing=face, phase=self.phase, origin=list(source["origin"]),
+                                    representation=mode, quality_equivalence_verified=False)
+                        consuming = time.monotonic()
+                        consume(key, face, packet, info, (rgba, source["depth"], source["team"]),
+                                dict(color=color[entry] if color is not None else source,
+                                     geometry=source, representation=mode))
+                        del packet, info
+                    else:
+                        fields = tuple(value.view() for value in (rgba, source["depth"], source["team"]))
+                        if any(value.dtype != np.float32 for value in fields):
+                            raise RuntimeError("Raw native fields must retain float32 precision")
+                        for value in fields:
+                            value.flags.writeable = False
+                        metadata = dict(scale=2, case=key, facing=face, phase=self.phase,
+                            origin=list(source["origin"]), representation=mode, quality_equivalence_verified=False)
+                        consuming = time.monotonic()
+                        consume((key, self.phase, face), *fields, tuple(source["origin"]), metadata)
+                        del fields, metadata, value
                     consume_seconds += time.monotonic()-consuming
                     count += 1
-                    del packet, info, rgba
+                    del rgba
                 geometry.clear()
                 if color is not None:
                     color.clear()

@@ -6,11 +6,13 @@ The owning Root must run the finite actual controls before any qualification.
 import ast
 import copy
 import gc
+import hashlib
 import importlib.util
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
-from types import SimpleNamespace as NS
+from types import MethodType, SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 import weakref
@@ -313,7 +315,114 @@ def prepare_stream(cap, *, fail_render=False):
     return cap
 
 
+def varied_stream(cap):
+    cap = prepare_stream(cap)
+    render = cap._render_arm
+    ranks = {entry: index+1 for index, entry in enumerate(cap.entry_views)}
+    cap._boxes = lambda entries: {entry: (5 if cap.cam.W == 64 else 10,
+        5 if cap.cam.H == 64 else 10, 6, 6) for entry in entries}
+    def varied(plan, boxes, arm, active):
+        result, report = render(plan, boxes, arm, active)
+        for entry, record in result.items():
+            record["origin"] = tuple(boxes[entry][:2])
+            record["rgba"][:, :, :3] *= np.float32(.3+ranks[entry]/200)
+            if arm != "color1x":
+                record["depth"] += np.float32(ranks[entry]/1000)
+                record["team"] *= np.float32(.5+ranks[entry]/200)
+        return result, report
+    cap._render_arm = varied
+    return cap
+
+
+def original_stream():
+    path = "runtime/cataphract-fast-export-20261102/hybrid_batch.py"
+    source = subprocess.run(["git", "show", "93413c42eb45f2eaefa5296420c74f40a24831b0:"+path],
+        cwd=HERE.parents[1], check=True, capture_output=True).stdout
+    assert hashlib.sha256(source).hexdigest() == "3cc284ea9d27c1694523f126fbf923e92439b9964ac24478f9c936beb1867fbb"
+    cls = next(node for node in ast.parse(source).body if isinstance(node, ast.ClassDef) and node.name == "_Pool")
+    method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "stream_views")
+    namespace = dict(pool.__dict__)
+    exec(compile(ast.Module(body=[method], type_ignores=[]), path+"@93413c42", "exec"), namespace)
+    return namespace["stream_views"]
+
+
 class PoolTests(unittest.TestCase):
+    def test_default_packets_metadata_and_fields_match_original93413_method(self):
+        original = original_stream()
+        selected = ["core_lamellar_steel", "horse_Bay"]
+        for mode in ("pbr2x", "hybrid1x"):
+            old, current = [], []
+            def collect(rows):
+                return lambda key, face, packet, info, fields, extras: rows.append((key, face, packet,
+                    copy.deepcopy(info), tuple(value.tobytes() for value in fields), extras["representation"]))
+            baseline = varied_stream(capture(selected=selected, max_contexts=3, tile_width=64))
+            candidate = varied_stream(capture(selected=selected, max_contexts=3, tile_width=64))
+            MethodType(original, baseline)(collect(old), mode=mode)
+            candidate.stream_views(collect(current), mode=mode)
+            self.assertEqual(current, old)
+            self.assertEqual(len(current), 16)
+
+    def test_raw_fields_feed_actual_queue_and_spool_without_pool_encoding_or_owner_freeze(self):
+        from packet_pipeline import PacketEncodePipeline
+        from phase_spool import PhaseSpool
+        selected = ["core_lamellar_steel", "horse_Bay"]
+        baseline = varied_stream(capture(selected=selected, max_contexts=3, tile_width=64))
+        expected = {}
+        baseline.stream_views(lambda key, face, packet, *args: expected.__setitem__((key, face), packet))
+        cap = varied_stream(capture(selected=selected, max_contexts=3, tile_width=64))
+        cap.encode = lambda *args: self.fail("Raw delivery must never encode in the pool")
+        class Bank:
+            def __init__(self, key): self.key, self.count, self.rows = key, 16, []
+            def add(self, slot, packet):
+                self.assert_slot(slot); self.rows.append((slot, packet)); self.count += 1
+            def assert_slot(self, slot):
+                if slot != self.count: raise RuntimeError("Noncontiguous fixture slot")
+            def flush(self): pass
+        writers, calls = {key:Bank(key) for key in selected}, []
+        work = HERE.parents[1]/"_work/cataphract-fast-export-20261102/raw_fields_source"
+        work.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=work) as directory:
+            with PhaseSpool(writers, 2, Path(directory)/"phase.spool", {key:b"CLY1" for key in selected}) as spool:
+                def queued_encoder(*args, **kwargs): calls.append(1); return encode(*args, **kwargs)
+                with PacketEncodePipeline(encoder=queued_encoder, sink=spool.accept, max_pending=3) as queue:
+                    def consume(identity, rgba, depth, team, origin, metadata):
+                        self.assertEqual((identity[1], metadata["phase"]), (96, 96))
+                        self.assertEqual(metadata["scale"], 2)
+                        self.assertIs(type(origin), tuple)
+                        for value in (rgba, depth, team):
+                            self.assertEqual(value.dtype, np.float32)
+                            self.assertFalse(value.flags.writeable)
+                            self.assertTrue(value.base.flags.writeable)
+                        queue.submit((identity[0], 2, identity[2]), rgba, depth, team, origin)
+                        rgba.base[:] = 0  # Queue has already copied; borrowed owning arrays remain writable.
+                    report = cap.stream_fields(consume)
+                self.assertFalse(any(writer.rows for writer in writers.values()))
+                receipt = spool.finish()
+            self.assertEqual(receipt["packets"], 16)
+            for key, writer in writers.items():
+                self.assertEqual(writer.rows, [(16+face, expected[key, face]) for face in range(8)])
+        self.assertEqual((len(calls), report["views"], report["synchronous_encode_seconds"]), (16, 16, 0.))
+        gc.collect()
+        self.assertFalse(any(ref() is not None for ref in cap.previous))
+
+    def test_raw_consumer_failure_restores_controls_then_caller_closes_real_owned_pool(self):
+        cap = prepare_stream(capture(selected=["horse_Bay"], max_contexts=1, tile_width=64))
+        real_slot(cap)
+        cap._stage_pool = MethodType(pool._Pool._stage_pool, cap)
+        before = copy.deepcopy(cap.cfg), vars(cap.s.render).copy(), cap.cam.cam.data.ortho_scale
+        source, clone = cap.sources["body"].data, cap.clones["body"].data
+        def fail(*args): raise RuntimeError("Injected raw consumer failure")
+        try:
+            with self.assertRaisesRegex(RuntimeError, "raw consumer failure"):
+                cap.stream_fields(fail)
+            self.assertEqual((cap.cfg, vars(cap.s.render), cap.cam.cam.data.ortho_scale), before)
+            self.assertFalse(cap._closed or cap.fields.mute)
+            self.assertTrue(all(not light.hide_render for light in cap.source_lights))
+        finally:
+            result = cap.close()  # Same caller-owned lifecycle as native source bookends.
+        self.assertEqual(result["remaining_owned_ids"], 0)
+        self.assertEqual((source.users, clone.users), (1, 1))
+
     def test_actual_slot_builder_copies_root_lights_and_closes_dependency_ids(self):
         cap = capture(selected=["horse_Bay"], max_contexts=1)
         source_ids = {ob.as_pointer(): (ob.data.as_pointer(), ob.data.users) for ob in cap.source_lights}
