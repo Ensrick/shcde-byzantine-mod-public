@@ -17,6 +17,120 @@ import variant_field_probe as parent  # stdlib only; native imports remain behin
 CASE="horse_Bay"
 FACES=(0,2,4,6)
 TARGET="Cataphract_R9_Joined_Poll_Face_Armor"
+MAX_DIAGNOSTIC_RAW=64*2**20
+
+
+def receipt_differences(before,after,path=""):
+    """Bounded plain field paths, including metadata rather than inferred UV errors."""
+    if type(before) is not type(after):
+        return [dict(path=path,before=before,after=after,before_type=type(before).__name__,after_type=type(after).__name__)]
+    if type(before) is type(after) and isinstance(before,dict):
+        rows=[]
+        for key in sorted(before.keys()|after.keys()):
+            if key not in before or key not in after:
+                rows.append(dict(path=path+"/"+str(key),before=before.get(key),after=after.get(key),
+                    before_present=key in before,after_present=key in after))
+            else:rows.extend(receipt_differences(before[key],after[key],path+"/"+str(key)))
+        return rows
+    if type(before) is type(after) and isinstance(before,list) and len(before)==len(after):
+        rows=[]
+        for index,(left,right) in enumerate(zip(before,after)):
+            rows.extend(receipt_differences(left,right,path+"/"+str(index)))
+        return rows
+    return [] if before==after else [dict(path=path,before=before,after=after)]
+
+
+def array_pair_stats(before,after,np):
+    def record(value):
+        return dict(shape=list(value.shape),dtype=str(value.dtype),bytes=int(value.nbytes),
+            sha256=hashlib.sha256(value.tobytes()).hexdigest())
+    row=dict(before=record(before),after=record(after),same_layout=before.shape==after.shape and before.dtype==after.dtype)
+    if not row["same_layout"]:return row
+    row["byte_changes"]=int(np.count_nonzero(np.frombuffer(before.tobytes(),np.uint8)!=np.frombuffer(after.tobytes(),np.uint8)))
+    row["value_changes"]=int(np.count_nonzero(before!=after))
+    if before.dtype.kind=="f":
+        finite=np.isfinite(before)&np.isfinite(after)
+        row["finite_pairs"]=int(finite.sum());row["nonfinite_pattern_changes"]=int(np.count_nonzero(np.isfinite(before)!=np.isfinite(after)))
+        if finite.any():
+            delta=np.abs(before[finite].astype(np.float64)-after[finite].astype(np.float64))
+            row["maximum_absolute"]=float(delta.max());row["mean_absolute"]=float(delta.mean())
+            unsigned=np.dtype("u"+str(before.dtype.itemsize));sign=1<<(8*before.dtype.itemsize-1)
+            def ordered(value):
+                bits=value[finite].view(unsigned)
+                return np.where(bits&sign,~bits,bits|sign).astype(np.uint64)
+            left,right=ordered(before),ordered(after)
+            distance=np.where(left>=right,left-right,right-left)
+            row["maximum_finite_ulp"]=int(distance.max())
+            row["ulp_definition"]="Ordered IEEE bit-pattern distance; signed zero remains distinguishable"
+    return row
+
+
+def mesh_field_arrays(mesh,np):
+    """Read the same bounded numeric fields as the strict receipt; no RNA writes."""
+    arrays={};retained=0
+    def field(path,collection,key,width=1,dtype=None):
+        nonlocal retained
+        dtype=np.dtype(dtype or np.float32);size=len(collection)*width*dtype.itemsize
+        if size>16*2**20 or retained+size>MAX_DIAGNOSTIC_RAW//2 or len(arrays)>=128:
+            raise RuntimeError("Head numeric diagnostic field budget exceeded")
+        value=np.empty((len(collection),width),dtype) if width>1 else np.empty(len(collection),dtype)
+        collection.foreach_get(key,value.ravel());arrays[path]=value;retained+=size
+    field("vertices",mesh.vertices,"co",3)
+    field("edges",mesh.edges,"vertices",2,np.int32)
+    field("loops",mesh.loops,"vertex_index",dtype=np.int32)
+    for key,dtype in (("loop_start",np.int32),("loop_total",np.int32),("material_index",np.int32),("use_smooth",np.bool_)):
+        field("polygons/"+key,mesh.polygons,key,dtype=dtype)
+    mesh.calc_loop_triangles()
+    field("triangles",mesh.loop_triangles,"vertices",3,np.int32)
+    field("triangle_loops",mesh.loop_triangles,"loops",3,np.int32)
+    field("corner_normals",mesh.corner_normals,"vector",3)
+    for index,layer in enumerate(mesh.uv_layers):field("uv/"+str(index)+"/"+layer.name,layer.data,"uv",2)
+    for attribute in mesh.attributes:
+        if not len(attribute.data):continue
+        for prop in attribute.data[0].bl_rna.properties:
+            if prop.identifier=="rna_type" or prop.type not in ("BOOLEAN","INT","FLOAT"):continue
+            width=prop.array_length if prop.is_array else 1
+            if not 1<=width<=16:raise RuntimeError("Unsupported diagnostic attribute width")
+            field("attributes/"+attribute.name+"/"+prop.identifier,attribute.data,prop.identifier,width,
+                {"BOOLEAN":np.bool_,"INT":np.int32,"FLOAT":np.float32}[prop.type])
+    return arrays
+
+
+def mesh_pair_diagnostics(reference,current,np,out,label,*,receipts=None):
+    """Archive actual changed arrays and initial receipts before a failing guard."""
+    if label not in ("unchanged_copy",):raise ValueError("Named finite diagnostic label required")
+    out=Path(out);metadata=out/(label+"_mesh_pair.json");archive=out/(label+"_changed_fields.npz")
+    if metadata.exists() or archive.exists():raise FileExistsError("Preserve prior mesh diagnostic evidence")
+    before,after=receipts or (parent.mesh_receipt(reference,np),parent.mesh_receipt(current,np))
+    changes=receipt_differences(before,after)
+    if len(changes)>1024:raise RuntimeError("Head receipt difference capacity exceeded")
+    left,right=mesh_field_arrays(reference,np),mesh_field_arrays(current,np)
+    rows=[];retained={};raw_bytes=0
+    for path in sorted(left.keys()|right.keys()):
+        a,b=left.get(path),right.get(path)
+        if a is not None and b is not None and a.dtype==b.dtype and a.shape==b.shape and a.tobytes()==b.tobytes():continue
+        row=dict(path=path)
+        if a is not None and b is not None:row.update(array_pair_stats(a,b,np))
+        else:row["missing_side"]="before" if a is None else "after"
+        for side,value in (("before",a),("after",b)):
+            if value is None:continue
+            raw_bytes+=value.nbytes
+            if raw_bytes>MAX_DIAGNOSTIC_RAW:raise RuntimeError("Paired raw head diagnostic exceeds64MiB")
+            key="field"+str(len(rows))+"_"+side;retained[key]=value;row[side+"_array"]=key
+        rows.append(row)
+    if retained:
+        with archive.open("xb") as stream:np.savez_compressed(stream,**retained)
+    result=dict(initial_receipt_equal=before==after,changed_receipt_fields=changes,changed_raw_fields=rows,
+        initial_reference_receipt=before,initial_copied_receipt=after,
+        receipts_after_raw_reads=dict(reference=parent.mesh_receipt(reference,np),copied=parent.mesh_receipt(current,np)),
+        archive=archive.name if retained else None,raw_bytes=int(raw_bytes),
+        archive_sha256=file_sha(archive) if retained else None,strict_gate_unchanged=True,
+        limits="Float RNA arrays retain float32; world-coordinate evidence is separately float64. Metadata-only changes do not imply changed UVs/normals.")
+    raw=json.dumps(result,indent=2,allow_nan=False)
+    if len(raw.encode())>512*1024:raise RuntimeError("Head diagnostic metadata exceeds512KiB")
+    metadata.write_text(raw,encoding="utf-8")
+    return dict(file=metadata.name,sha256=file_sha(metadata),archive=result["archive"],archive_sha256=result["archive_sha256"],
+        changed_receipt_paths=[r["path"] for r in changes],changed_raw_paths=[r["path"] for r in rows])
 
 
 def modifier_state(obj,*,identities=False):
@@ -63,14 +177,23 @@ def world_points(mesh,matrix,np):
 
 class HeadCopy:
     """Own the evaluation object/data and transfer only the final derived mesh."""
-    def __init__(self,cap,bpy,np):
+    def __init__(self,cap,bpy,np,*,out=None):
         self.cap,self.bpy,self.np=cap,bpy,np
         self.source=cap.sources[TARGET]
         self.object=self.base_mesh=self.probe_mesh=self.candidate=None
         self.original_objects={o.as_pointer() for o in bpy.data.objects}
         self.original_meshes={m.as_pointer() for m in bpy.data.meshes}
         self.before=self.source_state()
-        self.proof=None
+        self.out=Path(out) if out is not None else None
+        self.proof=dict(stage="source_frozen",source_before=self.before)
+
+    def checkpoint(self,stage,**details):
+        self.proof.update(stage=stage,**details)
+        if self.out is not None:
+            path=self.out/"DERIVATION_PROOF.json";pending=path.with_suffix(".pending")
+            raw=json.dumps(self.proof,indent=2,allow_nan=False)
+            if len(raw.encode())>512*1024:raise RuntimeError("Head derivation proof exceeds512KiB")
+            pending.write_text(raw,encoding="utf-8");pending.replace(path)
 
     def source_state(self):
         ob=self.source
@@ -102,6 +225,8 @@ class HeadCopy:
         self._new_owned_mesh(attribute,mesh)
         matrix=self.np.asarray(evaluated.matrix_world,dtype=self.np.float64)
         expected=self.np.asarray(self.cap.clones[TARGET].matrix_world,dtype=self.np.float64)
+        self.checkpoint(attribute+"_evaluated",evaluation_matrix=matrix.tolist(),reference_matrix=expected.tolist(),
+            evaluation_matrix_equal=bool(self.np.array_equal(matrix,expected)))
         if not self.np.array_equal(matrix,expected):raise RuntimeError("Derived head local basis differs from original snapshot")
         return mesh,world_points(mesh,matrix,self.np)
 
@@ -110,6 +235,7 @@ class HeadCopy:
             raise RuntimeError("Head derivation is single-use")
         index=eligible_simple(self.source)
         source_settings=modifier_state(self.source)
+        self.checkpoint("source_eligible",source_stack=source_settings,modifier_index=index)
         self.object=self.source.copy()  # Own immediately, including an unlinked partial copy.
         if self.object.as_pointer() in self.original_objects:raise RuntimeError("Head object copy aliases a protected source")
         self.base_mesh=self.source.data.copy()
@@ -123,7 +249,12 @@ class HeadCopy:
         mesh,points=self._evaluate("probe_mesh")
         reference=parent.mesh_receipt(self.cap.clones[TARGET].data,self.np)
         receipt=parent.mesh_receipt(mesh,self.np)
+        self.checkpoint("unchanged_copy_read",reference_geometry=reference,owned_reference_geometry=receipt,
+            unchanged_world_points=array_pair_stats(self.cap.points[TARGET],points,self.np))
         if parent.base_geometry(receipt)!=parent.base_geometry(reference):
+            if self.out is not None:
+                self.checkpoint("unchanged_copy_mismatch",baseline_diagnostics=mesh_pair_diagnostics(
+                    self.cap.clones[TARGET].data,mesh,self.np,self.out,"unchanged_copy",receipts=(reference,receipt)))
             raise RuntimeError("Unchanged owned source evaluation differs from full native snapshot, including normals/UVs")
         if not self.np.array_equal(points,self.cap.points[TARGET]):
             raise RuntimeError("Unchanged owned head world points differ from original snapshot")
@@ -135,6 +266,7 @@ class HeadCopy:
         if modifier_state(self.object)!=expected:raise RuntimeError("Owned LOD changed settings beyond one SIMPLE flag pair")
         mesh,points=self._evaluate("candidate")
         candidate_receipt=parent.mesh_receipt(mesh,self.np)
+        self.checkpoint("candidate_read",candidate_geometry=candidate_receipt)
         counts=lambda row:(row["vertices"]["count"],row["triangles"]["count"])
         if (counts(reference)!=(36670,72728) or not 0<counts(candidate_receipt)[0]<36670
                 or not 0<counts(candidate_receipt)[1]<72728):
@@ -143,11 +275,12 @@ class HeadCopy:
                 or len(mesh.materials)!=len(self.cap.clones[TARGET].data.materials)):
             raise RuntimeError("LOD lost original UV layer bindings or material slots")
         self.assert_source()
-        self.proof=dict(source_before=self.before,source_stack=source_settings,owned_stack=expected,
+        self.proof.update(source_before=self.before,source_stack=source_settings,owned_stack=expected,
             unchanged_copy_geometry_sha256=parent.digest(receipt),reference_geometry=reference,
             candidate_geometry=candidate_receipt,reference_vertices=36670,reference_triangles=72728,
             candidate_vertices=counts(candidate_receipt)[0],candidate_triangles=counts(candidate_receipt)[1],
             mutation="Only show_viewport/show_render=False on owned SIMPLE level1; no decimation, normal bake or source edits")
+        self.checkpoint("candidate_qualified")
         self.points=points
         self.release_temporary()
         return mesh,self.proof
@@ -205,7 +338,7 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
                 or case["groups"][TARGET]==case["role"] or len(case["slots"][TARGET])!=1
                 or cap.s.frame_current_final!=96):
             raise RuntimeError("Exact phase96 horse_Bay camera-hidden one-slot head required")
-        self.head=HeadCopy(cap,bpy,np)
+        self.head=HeadCopy(cap,bpy,np,out=self.out)
         (self.out/"TARGET_PREFLIGHT.json").write_text(json.dumps(dict(target=TARGET,case=CASE,faces=FACES,
             original_source=self.head.before,gpu_render_attempts=0),indent=2,allow_nan=False),encoding="utf-8")
         self.original_mesh_ids={m.as_pointer() for m in bpy.data.meshes}
@@ -345,7 +478,42 @@ def file_sha(path):
     return h.hexdigest()
 
 
-def source_stack_probe(args):
+def run_copy_fixture(target,bpy,np,out,stages,*,appended_ids):
+    """One owned Scene and the real staged snapshot/HeadCopy; never a Capture."""
+    result=dict(complete=False,errors=[],cleanup={},phase=96,render_attempts=0,
+        scope="Appended saved-source frame96 only; no production Session.select/update or full assembly authority")
+    head=scene=None
+    try:
+        objects=[ob for ob in appended_ids if isinstance(ob,bpy.types.Object)]
+        if target not in objects or not 1<=len(objects)<=16 or any(ob.users_collection for ob in objects):
+            raise RuntimeError("One bounded unlinked appended object/rig closure required")
+        scene=bpy.data.scenes.new("CAT_Head_Copy_Fixture")
+        for ob in objects:scene.collection.objects.link(ob);ob.hide_render=True;ob.hide_viewport=False
+        with bpy.context.temp_override(scene=scene,view_layer=scene.view_layers[0]):
+            import snapshot as staged
+            cap=SimpleNamespace(s=scene,sources={TARGET:target},clones={},tiles={},tile_geometry={},cases={},
+                coordinates={},maximum=0.,session=SimpleNamespace(update=lambda frame:scene.frame_set(frame)),
+                world_geometry=staged._world_geometry)
+            stages("before_one_head_staged_snapshot",appended_objects=len(objects))
+            staged.StagedNativeCapture.snapshot(cap,96)
+            stages("after_one_head_staged_snapshot",vertices=len(cap.clones[TARGET].data.vertices),triangles=len(cap.triangles[TARGET]))
+            head=HeadCopy(cap,bpy,np,out=out)
+            _,proof=head.build()
+            result.update(complete=True,derivation=proof,baseline_method="StagedNativeCapture.snapshot",
+                candidate_vertices=proof["candidate_vertices"],candidate_triangles=proof["candidate_triangles"])
+    except BaseException as error:
+        result["errors"].append(repr(error))
+        if head is not None:result["derivation"]=head.proof
+    finally:
+        if head is not None:
+            try:
+                with bpy.context.temp_override(scene=scene,view_layer=scene.view_layers[0]):result["cleanup"]=head.close()
+            except BaseException as error:
+                result["complete"]=False;result["cleanup"]=dict(complete=False,error=repr(error))
+    return result
+
+
+def source_stack_probe(args,*,evaluate=False):
     """Append only the saved head and inspect eligibility, without a Capture/render."""
     from hybrid_batch_probe import validate_paths,pin_sources,source_paths,current_memory_sampler,StageLog
     from material_probe import await_start
@@ -365,7 +533,7 @@ def source_stack_probe(args):
     source=parent.ROOT/item["scene"]
     if file_sha(source)!=item["sha256"]:raise RuntimeError("Frozen lance_walk scene SHA differs before append")
     out.mkdir(parents=True,exist_ok=True);stages=StageLog(out/"stages.jsonl",sample)
-    result=dict(schema="cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
+    result=dict(schema="cat-head-copy-baseline/1" if evaluate else "cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
         source_ref=args.source_ref,source_files=pins,scene=item["scene"],scene_sha256=item["sha256"],
         target=TARGET,hard_job_limit_bytes=budget,memory_startup=startup,render_attempts=0,
         original_assets_written=False,promoted=False,quality_equivalence_verified=False,errors=[],cleanup={})
@@ -391,7 +559,13 @@ def source_stack_probe(args):
             result["simple_modifier_index"]=eligible_simple(target);result["eligible"]=True
         except Exception as error:result["eligibility_error"]=repr(error)
         result["complete"]=True
-    except BaseException as error:result["errors"].append(repr(error))
+        if evaluate:
+            result["evaluation_requested"]=True
+            if not result["eligible"]:raise RuntimeError("Saved head is ineligible; no alternative copy experiment")
+            import numpy as np
+            result["copy_probe"]=run_copy_fixture(target,bpy,np,out,stages,appended_ids=tuple(owned))
+            if result["copy_probe"]["complete"] is not True:raise RuntimeError("One-head unchanged-copy baseline remains unqualified")
+    except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
     finally:
         if bpy is not None and before is not None:
             try:
@@ -408,6 +582,10 @@ def source_stack_probe(args):
                 result["complete"]=False;result["cleanup"]=dict(complete=False,error=repr(error))
         try:
             if file_sha(source)!=item["sha256"]:raise RuntimeError("Frozen source scene changed")
+            loaded=[Path(module.__file__) for module in list(sys.modules.values())
+                if isinstance(getattr(module,"__file__",None),str) and Path(module.__file__).is_relative_to(parent.ROOT)
+                and Path(module.__file__).suffix==".py"]
+            pins.update(pin_sources(args.source_ref,paths=loaded))
             if pin_sources(args.source_ref,paths=[parent.ROOT/p for p in pins])!=pins:
                 raise RuntimeError("Eligibility sources changed")
         except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
@@ -424,9 +602,12 @@ def main():
     parser=argparse.ArgumentParser()
     for name in ("start-token","out","scratch","cache"):parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--source-ref",required=True)
-    parser.add_argument("--source-stack-only",action="store_true")
+    fixture=parser.add_mutually_exclusive_group()
+    fixture.add_argument("--source-stack-only",action="store_true")
+    fixture.add_argument("--source-copy-only",action="store_true")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if args.source_stack_only:return source_stack_probe(args)
+    if args.source_copy_only:return source_stack_probe(args,evaluate=True)
     return parent.run_probe(args,cases=(CASE,),faces=FACES,target=TARGET,adapter_factory=HeadLODAdapter,
         extra_sources=(Path(__file__),),experiment="derived-head-lod")
 

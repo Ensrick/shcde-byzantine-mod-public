@@ -2,6 +2,7 @@
 import ast
 import copy
 import importlib.abc
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -409,6 +410,133 @@ class EligibilityTests(unittest.TestCase):
         self.assertEqual(old, probe.modifier_state(first))
 
 
+class DiagnosticTests(unittest.TestCase):
+    def test_float32_pair_preserves_exact_dtype_hashes_finite_patterns_and_signed_ulp(self):
+        before=np.array([1.,-1.,0.,np.inf,np.nan],np.float32)
+        after=before.copy();after[0]=np.nextafter(before[0],np.float32(np.inf))
+        after[1]=np.nextafter(before[1],np.float32(-np.inf));after[2]=-0.;after[4]=0.
+        result=probe.array_pair_stats(before,after,np)
+        self.assertEqual(result["before"]["dtype"],"float32")
+        self.assertEqual(result["before"]["shape"],[5])
+        self.assertEqual(result["before"]["sha256"],probe.hashlib.sha256(before.tobytes()).hexdigest())
+        self.assertEqual(result["finite_pairs"],3)
+        self.assertEqual(result["nonfinite_pattern_changes"],1)
+        self.assertEqual(result["maximum_finite_ulp"],1)
+        self.assertEqual(result["maximum_absolute"],float(np.spacing(np.float32(1))))
+        self.assertTrue(result["byte_changes"]>0)
+        self.assertIn("signed zero",result["ulp_definition"])
+        json.dumps(result,allow_nan=False)
+        layout=probe.array_pair_stats(np.zeros(2,np.float32),np.zeros(2,np.float64),np)
+        self.assertFalse(layout["same_layout"])
+        self.assertEqual(layout["after"]["dtype"],"float64")
+
+    def test_receipt_paths_distinguish_recursive_metadata_type_and_missing_keys(self):
+        before={"settings":{"auto":True},"uv_layers":[["NativeUV",True]]}
+        after={"settings":{"auto":False},"uv_layers":[["OtherUV",True]]}
+        self.assertEqual({r["path"] for r in probe.receipt_differences(before,after)},
+            {"/settings/auto","/uv_layers/0/0"})
+        self.assertTrue(probe.receipt_differences({"flag":False},{"flag":0}))
+        self.assertTrue(probe.receipt_differences({}, {"new":None}))
+
+    def test_actual_numeric_reader_retains_float32_uv_normals_and_typed_integer_boolean_fields(self):
+        from test_variant_field_probe import mesh,Collection
+        native=mesh();native.uv_layers[0].data=Collection([NS(uv=(.1,.2)),NS(uv=(.3,.4)),NS(uv=(.5,.6))])
+        arrays=probe.mesh_field_arrays(native,np)
+        self.assertEqual(arrays["vertices"].shape,(3,3))
+        self.assertEqual(arrays["vertices"].dtype,np.float32)
+        self.assertEqual(arrays["corner_normals"].dtype,np.float32)
+        self.assertEqual(arrays["uv/0/Fitted_armor_lamellae"].dtype,np.float32)
+        self.assertEqual(arrays["triangles"].dtype,np.int32)
+        self.assertEqual(arrays["polygons/use_smooth"].dtype,np.bool_)
+        self.assertEqual(arrays["attributes/sprite_team/value"].dtype,np.float32)
+        np.testing.assert_array_equal(arrays["uv/0/Fitted_armor_lamellae"],np.array([[.1,.2],[.3,.4],[.5,.6]],np.float32))
+        class Huge:
+            def __len__(self):return 2**24
+            def foreach_get(self,*args):raise AssertionError("Budget must refuse before numeric allocation/read")
+        native.vertices=Huge()
+        with self.assertRaisesRegex(RuntimeError,"budget"):probe.mesh_field_arrays(native,np)
+
+    def pair(self, directory, *, arrays=None, receipts=None):
+        reference,current=object(),object()
+        before=np.array([[.1,.2],[.3,.4]],np.float32);after=before.copy()
+        after[0,0]=np.nextafter(after[0,0],np.float32(1))
+        fields=arrays or ({"uv/0/NativeUV":before,"vertices":np.zeros((2,3),np.float32)},
+            {"uv/0/NativeUV":after,"vertices":np.zeros((2,3),np.float32)})
+        states=receipts or ({"uv":{"sha256":"before"},"settings":{"auto":True}},
+            {"uv":{"sha256":"after"},"settings":{"auto":True}})
+        def numeric(mesh,numpy):return fields[0] if mesh is reference else fields[1]
+        def metadata(mesh,numpy):return states[0] if mesh is reference else states[1]
+        with patch.object(probe,"mesh_field_arrays",side_effect=numeric),patch.object(probe.parent,"mesh_receipt",side_effect=metadata):
+            result=probe.mesh_pair_diagnostics(reference,current,np,Path(directory),"unchanged_copy")
+        return result,fields,states
+
+    def test_changed_pair_archive_retains_actual_float32_bits_and_matching_sha_before_cleanup(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result,fields,states=self.pair(directory)
+            self.assertEqual(result["changed_raw_paths"],["uv/0/NativeUV"])
+            self.assertEqual(result["changed_receipt_paths"],["/uv/sha256"])
+            report=json.loads((Path(directory)/result["file"]).read_text())
+            self.assertTrue(report["strict_gate_unchanged"])
+            row=report["changed_raw_fields"][0]
+            with np.load(Path(directory)/report["archive"],allow_pickle=False) as raw:
+                for side,index in (("before",0),("after",1)):
+                    value=raw[row[side+"_array"]]
+                    self.assertEqual(value.dtype,np.float32)
+                    self.assertEqual(value.tobytes(),fields[index]["uv/0/NativeUV"].tobytes())
+                    self.assertEqual(row[side]["sha256"],probe.hashlib.sha256(value.tobytes()).hexdigest())
+            self.assertEqual(row["maximum_finite_ulp"],1)
+            self.assertEqual(report["raw_bytes"],32)
+            self.assertEqual(report["initial_reference_receipt"],states[0])
+
+    def test_metadata_only_difference_creates_no_false_changed_arrays_or_npz(self):
+        with tempfile.TemporaryDirectory() as directory:
+            same=np.zeros((2,3),np.float32)
+            result,_,_=self.pair(directory,arrays=({"vertices":same},{"vertices":same.copy()}),
+                receipts=({"settings":{"auto":True}},{"settings":{"auto":False}}))
+            self.assertEqual(result["changed_receipt_paths"],["/settings/auto"])
+            self.assertEqual(result["changed_raw_paths"],[])
+            self.assertIsNone(result["archive"])
+            self.assertFalse(list(Path(directory).glob("*.npz")))
+
+    def test_raw_and_receipt_budgets_and_existing_evidence_refuse_before_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory,patch.object(probe,"MAX_DIAGNOSTIC_RAW",16):
+            with self.assertRaisesRegex(RuntimeError,"64MiB"):self.pair(directory)
+            self.assertFalse(list(Path(directory).glob("*.npz")))
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"unchanged_copy_mesh_pair.json";path.write_bytes(b"protected evidence")
+            with patch.object(probe,"mesh_field_arrays",side_effect=AssertionError("Must refuse before RNA reads")):
+                with self.assertRaises(FileExistsError):probe.mesh_pair_diagnostics(object(),object(),np,directory,"unchanged_copy")
+            self.assertEqual(path.read_bytes(),b"protected evidence")
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(probe,"mesh_field_arrays") as fields:
+                with self.assertRaisesRegex(RuntimeError,"capacity"):
+                    probe.mesh_pair_diagnostics(object(),object(),np,directory,"unchanged_copy",
+                        receipts=({str(i):0 for i in range(1025)},{str(i):1 for i in range(1025)}))
+                fields.assert_not_called()
+            with self.assertRaises(ValueError):probe.mesh_pair_diagnostics(object(),object(),np,directory,"../escape")
+
+    def test_actual_headcopy_failure_preserves_progressive_receipts_and_paired_arrays_after_close(self):
+        with tempfile.TemporaryDirectory() as directory:
+            world=World("baseline_drift");protected=set(world.meshes)
+            def arrays(mesh,numpy):
+                value=np.array([1.],np.float32)
+                if mesh.stamp=="different_uv":value[0]=np.nextafter(value[0],np.float32(2))
+                return {"uv/0/NativeUV":value}
+            with patch.object(probe.parent,"mesh_receipt",side_effect=receipt),patch.object(probe,"mesh_field_arrays",side_effect=arrays):
+                head=probe.HeadCopy(world.cap,world.bpy,np,out=Path(directory))
+                with self.assertRaisesRegex(RuntimeError,"Unchanged owned source evaluation"):head.build()
+                self.assertEqual(head.proof["stage"],"unchanged_copy_mismatch")
+                self.assertTrue(head.proof["evaluation_matrix_equal"])
+                self.assertIn("owned_reference_geometry",head.proof)
+                saved=json.loads((Path(directory)/"DERIVATION_PROOF.json").read_text())
+                diagnostic=saved["baseline_diagnostics"]
+                self.assertEqual(diagnostic["changed_raw_paths"],["uv/0/NativeUV"])
+                before={p.name:probe.file_sha(p) for p in Path(directory).iterdir()}
+                self.assertTrue(head.close()["complete"])
+                self.assertEqual(set(world.meshes),protected)
+                self.assertEqual({p.name:probe.file_sha(p) for p in Path(directory).iterdir()},before)
+
+
 class EntryTests(unittest.TestCase):
     def test_import_never_reaches_blender_numpy_mathutils_or_native_allocator(self):
         script = """import importlib.abc,importlib.util,sys
@@ -448,6 +576,23 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             self.assertEqual(probe.main(),"stack")
         self.assertTrue(fixture.call_args.args[0].source_stack_only)
 
+    def test_main_source_copy_flag_uses_only_evaluated_copy_fixture(self):
+        argv=["head","--","--start-token","START","--out","OUT","--scratch","SCRATCH",
+            "--cache","CACHE","--source-ref","f"*40,"--source-copy-only"]
+        with patch.object(sys,"argv",argv),patch.object(probe,"source_stack_probe",return_value="copy") as fixture, \
+                patch.object(probe.parent,"run_probe",side_effect=AssertionError("Full Capture forbidden")):
+            self.assertEqual(probe.main(),"copy")
+        self.assertIs(fixture.call_args.kwargs["evaluate"],True)
+
+    def test_stack_and_copy_flags_are_mutually_exclusive_before_any_fixture_or_full_loader(self):
+        argv=["head","--","--start-token","START","--out","OUT","--scratch","SCRATCH",
+            "--cache","CACHE","--source-ref","f"*40,"--source-copy-only","--source-stack-only"]
+        with patch.object(sys,"argv",argv),patch.object(sys,"stderr",io.StringIO()), \
+                patch.object(probe,"source_stack_probe") as fixture,patch.object(probe.parent,"run_probe") as full:
+            with self.assertRaises(SystemExit) as error:probe.main()
+        self.assertEqual(error.exception.code,2)
+        fixture.assert_not_called();full.assert_not_called()
+
     def test_inherited_controller_still_has_original_repeat_lod_repeat_original_and_failure_restore(self):
         from test_variant_field_probe import Adapter
         for failed_render in (None, 3):
@@ -467,6 +612,73 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class StackID:
     def __init__(self, pointer, **fields): self.pointer=pointer;self.__dict__.update(fields)
     def as_pointer(self): return self.pointer
+
+
+class CopyFixtureTests(unittest.TestCase):
+    def test_actual_fixture_uses_one_owned_scene_override_staged_phase96_and_headcopy_then_restores_context(self):
+        for failed in (False,True):
+            with self.subTest(failed=failed),tempfile.TemporaryDirectory() as directory:
+                world=World();events=[];original_scene=object()
+                owned_scene=NS(view_layers=[object()],collection=world.collection,
+                    frame_set=lambda frame:events.append(("frame",frame)))
+                context=NS(scene=original_scene)
+                class Override:
+                    def __enter__(self):events.append("enter_override");context.scene=owned_scene
+                    def __exit__(self,*error):events.append("exit_override");context.scene=original_scene
+                def override(*,scene,view_layer):
+                    self.assertIs(scene,owned_scene);self.assertIs(view_layer,owned_scene.view_layers[0])
+                    return Override()
+                context.temp_override=override
+                bpy=NS(types=NS(Object=Object),context=context,data=NS(scenes=NS(new=lambda name:owned_scene)))
+                def snapshot(cap,frame):
+                    self.assertIs(context.scene,owned_scene)
+                    self.assertEqual(set(cap.sources),{probe.TARGET})
+                    self.assertIs(cap.sources[probe.TARGET],world.source)
+                    self.assertEqual(owned_scene.collection.objects.members,[world.source])
+                    self.assertEqual(cap.cases,{})
+                    self.assertEqual(frame,96);cap.session.update(frame)
+                    cap.clones[probe.TARGET]=world.baseline
+                    cap.triangles={probe.TARGET:Count(72728)}
+                    events.append("staged_snapshot")
+                class Head:
+                    def __init__(self,cap,actual_bpy,numpy,*,out):
+                        if context.scene is not owned_scene:raise AssertionError("HeadCopy must use owned override")
+                        if actual_bpy is not bpy or numpy is not np:raise AssertionError("Actual helper arguments changed")
+                        self.proof=dict(stage="baseline_mismatch" if failed else "candidate_qualified",
+                            candidate_vertices=100,candidate_triangles=200)
+                        events.append("HeadCopy")
+                    def build(self):
+                        events.append("head_build")
+                        if failed:raise RuntimeError("fake full native field baseline mismatch")
+                        return object(),self.proof
+                    def close(self):
+                        if context.scene is not owned_scene:raise AssertionError("HeadCopy close must use owned override")
+                        events.append("head_close");return dict(complete=True)
+                staged=NS(StagedNativeCapture=NS(snapshot=snapshot),_world_geometry=object())
+                with patch.dict(sys.modules,{"snapshot":staged}),patch.object(probe,"HeadCopy",Head):
+                    result=probe.run_copy_fixture(world.source,bpy,np,Path(directory),lambda *args,**kwargs:None,
+                        appended_ids=(world.source,world.material))
+                self.assertEqual(result["complete"],not failed)
+                self.assertEqual(result["render_attempts"],0)
+                self.assertEqual(result["phase"],96)
+                self.assertIn("no production Session",result["scope"])
+                self.assertIs(context.scene,original_scene)
+                self.assertEqual(events.count("head_close"),1)
+                self.assertLess(events.index("staged_snapshot"),events.index("HeadCopy"))
+                self.assertEqual(events[-1],"exit_override")
+                self.assertTrue(result["cleanup"]["complete"])
+                if failed:self.assertEqual(result["derivation"]["stage"],"baseline_mismatch")
+
+    def test_linked_or_missing_target_closure_refuses_before_creating_scene(self):
+        for linked in (False,True):
+            world=World()
+            if linked:world.source.users_collection=[object()]
+            def no_scene(name):raise AssertionError("Invalid closure must refuse before scene creation")
+            bpy=NS(types=NS(Object=Object),data=NS(scenes=NS(new=no_scene)))
+            result=probe.run_copy_fixture(world.source,bpy,np,Path("unused"),lambda *a,**k:None,
+                appended_ids=(world.source,) if linked else ())
+            self.assertFalse(result["complete"])
+            self.assertTrue(any("unlinked" in error for error in result["errors"]))
 
 
 class StackFixtureTests(unittest.TestCase):
@@ -550,6 +762,35 @@ class StackFixtureTests(unittest.TestCase):
                 self.assertEqual(set(main),protected)
                 self.assertLess(events.index("START"),events.index("libraries_load"))
                 self.assertEqual(json.loads((options.out/"SOURCE_STACK.json").read_text())["eligible"],mode=="eligible")
+
+    def test_evaluation_fixture_delegates_only_after_start_append_and_cleans_closure_on_success_or_failure(self):
+        for failed in (False,True):
+            with self.subTest(failed=failed),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory)
+                def copy_fixture(target,bpy,numpy,out,stages,*,appended_ids):
+                    self.assertLess(events.index("START"),events.index("append_exit"))
+                    self.assertIs(target,next(identifier for identifier in main if identifier.as_pointer()==501))
+                    self.assertIs(bpy,modules["bpy"]);self.assertIs(numpy,np)
+                    self.assertEqual(Path(out),options.out)
+                    self.assertTrue(callable(stages))
+                    self.assertEqual({item.as_pointer() for item in appended_ids},{501,502,503,504})
+                    events.append("copy_fixture")
+                    if failed:raise RuntimeError("fake actual HeadCopy fixture gate failure")
+                    return dict(complete=True,source_unchanged=True,fixture_only=True)
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected), \
+                        patch.object(probe,"run_copy_fixture",side_effect=copy_fixture) as run,patch.object(sys,"stdout",io.StringIO()):
+                    if failed:
+                        with self.assertRaisesRegex(RuntimeError,"fixture incomplete"):
+                            probe.source_stack_probe(options,evaluate=True)
+                    else:
+                        result=probe.source_stack_probe(options,evaluate=True)
+                        self.assertTrue(result["complete"])
+                run.assert_called_once()
+                self.assertLess(events.index("copy_fixture"),events.index("batch_remove"))
+                report=json.loads((options.out/"SOURCE_STACK.json").read_text())
+                self.assertEqual(report["complete"],not failed)
+                self.assertTrue(report["cleanup"]["complete"])
+                self.assertEqual(len(main),1)
 
     def test_partial_append_and_missing_target_still_restore_main_and_preserve_failure(self):
         for mode in ("partial","missing"):
