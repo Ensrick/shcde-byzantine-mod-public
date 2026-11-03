@@ -443,7 +443,7 @@ def run_probe(args,*,cases=CASES,faces=FACES,target=TARGET,adapter_factory=Nativ
     if (not cases or len(cases)*len(faces)!=4 or len(set(cases))!=len(cases) or len(set(faces))!=len(faces)
             or any(type(face)is not int or not 0<=face<8 for face in faces)
             or not isinstance(target,str) or not target or not callable(adapter_factory)
-            or experiment not in ("material-variant","saved-native-uv")):
+            or experiment not in ("material-variant","saved-native-uv","derived-head-lod")):
         raise ValueError("Explicit four-context finite probe specification required")
     sys.path.insert(0,str(HERE))
     from hybrid_batch_probe import validate_paths,pin_sources,source_paths,StageLog,current_memory_sampler

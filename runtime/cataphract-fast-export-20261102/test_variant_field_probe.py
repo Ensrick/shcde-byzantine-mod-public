@@ -295,5 +295,18 @@ class EntryAndScopeTests(unittest.TestCase):
         self.assertEqual([event[0] for event in events],["pins","execution","gate"])
         self.assertIn(Path(subject.__file__),events[0][1]);self.assertIn(extra,events[0][1])
 
+    def test_shared_runner_admits_derived_head_lod_label_with_pins_before_start(self):
+        events=[];extra=HERE/"head_lod_probe.py"
+        def pins(ref,*,paths):events.append(("pins",list(paths)));return {}
+        def gate(path):events.append(("gate",path));raise RuntimeError("not admitted")
+        modules={"hybrid_batch_probe":NS(validate_paths=lambda *a:a,pin_sources=pins,source_paths=lambda:[],
+            StageLog=Mock(),current_memory_sampler=Mock()),"execution_inputs":NS(ExecutionInputs=lambda *a:events.append(("execution",))),
+            "material_probe":NS(await_start=gate)}
+        args=NS(out=Path("OUT"),scratch=Path("SCRATCH"),cache=Path("CACHE"),source_ref="f"*40,start_token=Path("START"))
+        with patch.dict(sys.modules,modules),self.assertRaisesRegex(RuntimeError,"not admitted"):
+            subject.run_probe(args,cases=("horse_Bay",),faces=(0,2,4,6),extra_sources=(extra,),experiment="derived-head-lod")
+        self.assertEqual([row[0] for row in events],["pins","execution","gate"])
+        self.assertIn(extra,events[0][1])
+
 
 if __name__=="__main__":unittest.main()

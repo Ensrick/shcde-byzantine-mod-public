@@ -1,0 +1,591 @@
+"""Derived-only head LOD controls; named bpy/RNA boundaries, never a renderer."""
+import ast
+import copy
+import importlib.abc
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace as NS
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+import head_lod_probe as probe
+
+
+class Property:
+    def __init__(self, name, kind, *, readonly=False, array=False, length=0):
+        self.identifier, self.type, self.is_readonly = name, kind, readonly
+        self.is_array, self.array_length = array, length
+
+
+class Modifier:
+    """Writable RNA values and pointer identities supplied by a named fake."""
+    serial = 100
+    def __init__(self, kind, name=None, **settings):
+        Modifier.serial += 1
+        self.pointer = Modifier.serial
+        self.name, self.type = name or kind, kind
+        self.show_viewport = self.show_render = True
+        self.settings = dict(settings)
+        for key, value in settings.items():
+            setattr(self, key, value)
+        properties = [Property("rna_type", "POINTER", readonly=True),
+            Property("name", "STRING"), Property("type", "ENUM", readonly=True),
+            Property("show_viewport", "BOOLEAN"), Property("show_render", "BOOLEAN")]
+        for key, value in settings.items():
+            kind = ("BOOLEAN" if type(value) is bool else "INT" if type(value) is int else "FLOAT"
+                if type(value) is float else "ENUM" if key == "subdivision_type" else "STRING"
+                if isinstance(value, str) else "POINTER")
+            properties.append(Property(key, kind))
+        self.bl_rna = NS(properties=properties)
+    def as_pointer(self):
+        return self.pointer
+
+
+def source_object():
+    return NS(type="MESH", name=probe.TARGET, data=NS(shape_keys=None),
+        modifiers=[Modifier("ARMATURE", object=NS(name="Native rig", as_pointer=lambda: 81)),
+            Modifier("SUBSURF", subdivision_type="SIMPLE", levels=1, render_levels=1),
+            Modifier("SOLIDIFY", thickness=.005, offset=0.)])
+
+
+class Coordinates:
+    def __init__(self, count, value=0.):
+        self.count, self.value = count, value
+    def __len__(self):
+        return self.count
+    def foreach_get(self, key, target):
+        if key != "co":
+            raise AssertionError("Unexpected coordinate read: "+key)
+        target[:] = self.value
+
+
+class Count:
+    def __init__(self, count): self.count = count
+    def __len__(self): return self.count
+
+
+class Mesh:
+    """Named source/evaluated mesh fake, not a Blender geometry evaluator."""
+    serial = 1000
+    def __init__(self, world, vertices=100, triangles=200, stamp="base"):
+        Mesh.serial += 1
+        self.pointer, self.world = Mesh.serial, world
+        self.users, self.use_fake_user, self.shape_keys = 0, False, None
+        self.vertices, self.loop_triangles = Coordinates(vertices), Count(triangles)
+        self.materials, self.stamp = [world.material], stamp
+        world.meshes.append(self)
+    def as_pointer(self): return self.pointer
+    def copy(self):
+        self.world.events.append("copy_mesh")
+        if self.world.failure == "mesh_copy": raise RuntimeError("fake mesh copy failure")
+        return Mesh(self.world, len(self.vertices), len(self.loop_triangles), self.stamp)
+
+
+class Object:
+    serial = 2000
+    def __init__(self, world, mesh, *, modifiers=(), name="derived"):
+        Object.serial += 1
+        self.pointer, self.world = Object.serial, world
+        self.name, self.type, self._data = name, "MESH", None
+        self.data = mesh
+        self.modifiers, self.constraints = list(modifiers), []
+        self.parent, self.parent_type, self.parent_bone = None, "OBJECT", ""
+        self.matrix_world = np.eye(4)
+        self.hide_render, self.hide_viewport, self.use_fake_user = True, False, False
+        self.visible_camera, self.visible_shadow, self.visible_diffuse = False, True, True
+        self.visible_glossy, self.visible_transmission, self.visible_volume_scatter = True, True, True
+        self.color, self.pass_index, self.instance_type = (.1, .2, .3, 1.), 7, "NONE"
+        self.users_collection = []
+        world.objects.append(self)
+    def as_pointer(self): return self.pointer
+    @property
+    def data(self): return self._data
+    @data.setter
+    def data(self, value):
+        if self._data is not None: self._data.users -= 1
+        self._data = value
+        if value is not None: value.users += 1
+    @property
+    def material_slots(self):
+        return [NS(link="DATA", material=material) for material in self.data.materials]
+    def is_modified(self, scene, mode): return False
+    def hide_set(self, value): self.hidden = value
+    def copy(self):
+        self.world.events.append("copy_object")
+        if self.world.failure == "object_copy": raise RuntimeError("fake object copy failure")
+        if self.world.failure == "object_alias": return self
+        modifiers = [Modifier(m.type, name=m.name, **m.settings) for m in self.modifiers]
+        result = Object(self.world, self.data, modifiers=modifiers)
+        result.parent, result.parent_type, result.parent_bone = self.parent, self.parent_type, self.parent_bone
+        result.matrix_world = self.matrix_world.copy()
+        return result
+    def evaluated_get(self, graph):
+        self.world.events.append("evaluated")
+        if graph.revision != self.world.revision or self.world.last_update != self.world.revision:
+            raise AssertionError("Evaluation used stale graph or skipped view-layer update")
+        self.world.evaluation_graphs.append(graph)
+        return NS(original=self, graph=graph, matrix_world=self.matrix_world.copy())
+
+
+class Objects(list):
+    def __init__(self, world): super().__init__(); self.world = world
+    def remove(self, obj, *, do_unlink):
+        if not do_unlink: raise AssertionError("Owned temporary object must unlink itself")
+        self.world.events.append("remove_object")
+        obj.data = None
+        for collection in list(obj.users_collection): collection.objects.members.remove(obj)
+        obj.users_collection.clear()
+        super().remove(obj)
+
+
+class Meshes(list):
+    def __init__(self, world): super().__init__(); self.world = world
+    def new_from_object(self, evaluated, *, preserve_all_data_layers, depsgraph):
+        self.world.events.append("new_from_object")
+        if not preserve_all_data_layers or depsgraph is not evaluated.graph:
+            raise AssertionError("Exact evaluated object, fresh graph and all native data layers required")
+        index = len(self.world.evaluation_graphs)
+        if self.world.failure == "evaluation_"+str(index): raise RuntimeError("fake evaluated mesh failure")
+        sub = evaluated.original.modifiers[1]
+        full = sub.show_viewport is True and sub.show_render is True
+        stamp = "different_uv" if self.world.failure == "baseline_drift" and full else "full" if full else "coarse"
+        return Mesh(self.world, 36670 if full else 100, 72728 if full else 200, stamp)
+    def remove(self, mesh, *, do_unlink):
+        if do_unlink or mesh.users: raise AssertionError("Mesh removal requires unused explicitly owned data")
+        self.world.events.append("remove_mesh")
+        super().remove(mesh)
+
+
+class World:
+    def __init__(self, failure=None):
+        self.failure, self.events, self.revision, self.last_update = failure, [], 0, -1
+        self.evaluation_graphs = []
+        self.material = NS(name="Native material", as_pointer=lambda: 90)
+        self.objects, self.meshes = Objects(self), Meshes(self)
+        self.collection = NS()
+        def link(obj):
+            self.events.append("link")
+            if self.failure == "link": raise RuntimeError("fake link failure")
+            self.revision += 1
+            self.collection.objects.members.append(obj); obj.users_collection.append(self.collection)
+        self.collection.objects = NS(link=link, members=[])
+        source = source_object()
+        self.source = Object(self, Mesh(self), modifiers=source.modifiers, name=probe.TARGET)
+        self.baseline = Object(self, Mesh(self, 36670, 72728, "full"))
+        self.cap = NS(sources={probe.TARGET:self.source}, clones={probe.TARGET:self.baseline},
+            points={probe.TARGET:np.zeros((36670,3))}, s=NS(collection=self.collection))
+        def update():
+            self.events.append("update"); self.revision += 1; self.last_update = self.revision
+        def graph():
+            self.events.append("graph"); return NS(revision=self.revision)
+        self.bpy = NS(data=NS(objects=self.objects, meshes=self.meshes),
+            context=NS(view_layer=NS(update=update), evaluated_depsgraph_get=graph))
+
+
+def receipt(mesh, numpy):
+    """Mesh hashing boundary is controlled; actual Blender fields are not mocked as proven."""
+    return dict(vertices=dict(count=len(mesh.vertices)), triangles=dict(count=len(mesh.loop_triangles)),
+        uv_layers=[("NativeUV", True)], attributes={}, geometry=mesh.stamp)
+
+
+class HeadCopyTests(unittest.TestCase):
+    def build(self, world):
+        return probe.HeadCopy(world.cap, world.bpy, np)
+
+    def test_owned_full_evaluation_matches_baseline_before_only_copied_simple_is_disabled(self):
+        world = World()
+        protected_objects = set(world.objects); protected_meshes = set(world.meshes)
+        source_before = probe.modifier_state(world.source, identities=True)
+        with patch.object(probe.parent, "mesh_receipt", side_effect=receipt):
+            head = self.build(world)
+            candidate, proof = head.build()
+            self.assertEqual((len(candidate.vertices), len(candidate.loop_triangles)), (100, 200))
+            self.assertEqual(probe.modifier_state(world.source, identities=True), source_before)
+            self.assertIsNone(head.object); self.assertIsNone(head.base_mesh); self.assertIsNone(head.probe_mesh)
+            self.assertIs(head.candidate, candidate)
+            self.assertEqual(len(world.evaluation_graphs), 2)
+            self.assertIsNot(world.evaluation_graphs[0], world.evaluation_graphs[1])
+            self.assertEqual(world.events.count("update"), 2)
+            self.assertLess(world.events.index("link"), world.events.index("update"))
+            self.assertEqual(proof["reference_triangles"], 72728)
+            self.assertEqual(proof["candidate_triangles"], 200)
+            self.assertEqual(set(world.objects), protected_objects)
+            self.assertEqual(set(world.meshes), protected_meshes|{candidate})
+            taken = head.take_candidate()
+            self.assertIs(taken, candidate); self.assertIsNone(head.candidate)
+            self.assertTrue(head.close()["complete"])
+            self.assertIn(candidate, world.meshes)  # Ownership transferred; HeadCopy may not delete it.
+            with self.assertRaises(RuntimeError): head.take_candidate()
+
+    def test_ineligible_source_refuses_before_any_object_or_mesh_copy(self):
+        world = World(); world.source.modifiers[1].levels = 2
+        with patch.object(probe.parent, "mesh_receipt", side_effect=receipt):
+            head = self.build(world)
+            with self.assertRaisesRegex(RuntimeError, "SIMPLE level1"): head.build()
+            self.assertEqual(world.events, [])
+            self.assertTrue(head.close()["complete"])
+
+    def test_wrong_baseline_uv_or_evaluation_failure_never_yields_candidate_and_close_reclaims_only_owned_ids(self):
+        for failure in ("object_copy", "mesh_copy", "link", "evaluation_1", "baseline_drift", "evaluation_2"):
+            with self.subTest(failure=failure):
+                world = World(failure)
+                protected_objects, protected_meshes = set(world.objects), set(world.meshes)
+                source_before = probe.modifier_state(world.source, identities=True)
+                with patch.object(probe.parent, "mesh_receipt", side_effect=receipt):
+                    head = self.build(world)
+                    with self.assertRaises(RuntimeError): head.build()
+                    self.assertTrue(head.close()["complete"])
+                self.assertEqual(set(world.objects), protected_objects)
+                self.assertEqual(set(world.meshes), protected_meshes)
+                self.assertEqual(probe.modifier_state(world.source, identities=True), source_before)
+
+    def test_untransferred_candidate_is_cleaned_but_external_users_and_protected_alias_are_preserved(self):
+        with patch.object(probe.parent, "mesh_receipt", side_effect=receipt):
+            world = World(); head = self.build(world); candidate, _ = head.build()
+            self.assertTrue(head.close()["complete"]); self.assertNotIn(candidate, world.meshes)
+            world = World(); head = self.build(world); candidate, _ = head.build()
+            foreign = Object(world, candidate)
+            with self.assertRaisesRegex(RuntimeError, "used owned"):
+                head.close()
+            self.assertIn(candidate, world.meshes); self.assertIs(foreign.data, candidate)
+            world = World("object_alias"); head = self.build(world)
+            with self.assertRaisesRegex(RuntimeError, "protected"): head.build()
+            with self.assertRaises(RuntimeError): head.close()
+            self.assertIn(world.source, world.objects)
+
+    def test_source_modifier_or_mesh_mutation_refuses_guard(self):
+        for mutate in (lambda w: setattr(w.source.modifiers[1], "show_render", False),
+                lambda w: setattr(w.source.data, "stamp", "changed_source"),
+                lambda w: w.source.data.materials.__setitem__(0,NS(name="Foreign material",as_pointer=lambda:91))):
+            world = World()
+            with patch.object(probe.parent, "mesh_receipt", side_effect=receipt):
+                head = self.build(world); mutate(world)
+                with self.assertRaisesRegex(RuntimeError, "Original head source"): head.assert_source()
+
+    def test_coordinate_proxy_uses_candidate_world_points_without_overwriting_original_points(self):
+        original = np.arange(12, dtype=np.float64).reshape(4,3)
+        candidate = np.array([[9., 7., 5.], [1., 3., 5.]])
+        seen = []
+        class Cap:
+            def _coordinate_attributes(self, name, mesh, case):
+                seen.append((self, name, mesh, case))
+                self.assert_points = self.points[name]
+        cap = Cap(); cap.points = {probe.TARGET:original}
+        cap.material = object(); cap.coordinate_by_copy = {8:12}; cap.coordinate_matrices = {12:np.eye(4)}
+        mesh, case = object(), {"native_case":"same"}
+        probe.coordinate_attributes(cap, mesh, candidate, case)
+        self.assertIs(cap.points[probe.TARGET], original)
+        proxy, name, seen_mesh, seen_case = seen[0]
+        self.assertIsNot(proxy, cap)
+        self.assertIs(proxy.points[probe.TARGET], candidate)
+        self.assertIs(proxy.coordinate_matrices, cap.coordinate_matrices)
+        self.assertEqual((name,seen_mesh,seen_case), (probe.TARGET,mesh,case))
+
+    def test_actual_pool_coordinate_baker_receives_and_bakes_lower_topology_points(self):
+        path = Path(probe.__file__).with_name("hybrid_batch.py")
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        pool = next(node for node in tree.body if isinstance(node,ast.ClassDef) and node.name=="_Pool")
+        method = next(node for node in pool.body if isinstance(node,ast.FunctionDef) and node.name=="_coordinate_attributes")
+        namespace = {"np":np}
+        exec(compile(ast.Module(body=[method],type_ignores=[]),str(path),"exec"),namespace)
+        class Cap:
+            _coordinate_attributes = namespace["_coordinate_attributes"]
+        class Attributes(dict):
+            def new(self, name, kind, domain):
+                if (kind,domain)!=("FLOAT_VECTOR","POINT"):raise AssertionError("Native coordinate format changed")
+                attribute=NS(data=NS(foreach_set=lambda key,values:self.values.append((key,values.copy()))))
+                self[name]=attribute
+                return attribute
+        attributes=Attributes();attributes.values=[]
+        cap=Cap();cap.coordinate_by_copy={71:9}
+        frame=np.eye(4);frame[:3,:3]=np.diag([2.,4.,5.]);frame[:3,3]=(1.,2.,3.)
+        cap.coordinate_matrices={9:NS(inverted=lambda:np.linalg.inv(frame))}
+        node=NS(type="TEX_COORD",object=NS(as_pointer=lambda:71),outputs={"Object":NS(is_linked=True)})
+        cap.material=lambda source:NS(node_tree=NS(nodes=[node]))
+        cap.points={probe.TARGET:np.full((36670,3),999.)}
+        points=np.array([[3.,10.,18.],[5.,14.,23.]])
+        mesh=NS(attributes=attributes)
+        probe.coordinate_attributes(cap,mesh,points,{"slots":{probe.TARGET:[object()]}})
+        self.assertEqual(set(attributes),{"CAT_Native_Coord_9"})
+        self.assertEqual(attributes.values[0][0],"vector")
+        self.assertEqual(attributes.values[0][1].dtype,np.float32)
+        np.testing.assert_array_equal(attributes.values[0][1].reshape(-1,3),[[1.,2.,3.],[2.,3.,4.]])
+        self.assertEqual(cap.points[probe.TARGET].shape,(36670,3))
+
+
+class BindingTests(unittest.TestCase):
+    def adapter(self):
+        world = World()
+        reference = Mesh(world, 36670, 72728, "full"); candidate = Mesh(world, 100, 200, "coarse")
+        targets = [Object(world, reference) for _ in range(4)]
+        adapter = probe.HeadLODAdapter.__new__(probe.HeadLODAdapter)
+        adapter.head = NS(assert_source=lambda:None)
+        adapter.mesh, adapter.targets, adapter.bpy = candidate, [dict(object=o,data=reference,color=o.color,entry=str(i)) for i,o in enumerate(targets)], world.bpy
+        adapter.cap = NS(s=NS(objects=world.objects), _owned={"objects":{o.as_pointer():o for o in targets}})
+        adapter.non_targets = adapter.non_target_state()
+        return adapter, world, targets, reference, candidate
+
+    def test_only_hidden_data_changes_and_exact_reference_binding_restores(self):
+        adapter, world, targets, reference, candidate = self.adapter()
+        before = [{k:copy.deepcopy(getattr(o,k)) for k in ("color","pass_index","matrix_world","visible_camera", "visible_shadow","visible_diffuse","visible_glossy","visible_transmission","visible_volume_scatter")} for o in targets]
+        adapter.apply(True)
+        self.assertTrue(all(o.data is candidate for o in targets))
+        self.assertEqual(adapter.binding_receipt()["distinct_data_ids"], 1)
+        for obj, record in zip(targets, before):
+            for key, value in record.items():
+                np.testing.assert_equal(getattr(obj,key), value)
+        adapter.restore()
+        self.assertTrue(all(o.data is reference for o in targets))
+        self.assertTrue(adapter.binding_receipt()["camera_hidden_only"])
+        with self.assertRaises(ValueError): adapter.apply(1)
+
+    def test_visible_target_or_foreign_mesh_user_refuses_binding_receipt(self):
+        adapter, world, targets, reference, candidate = self.adapter()
+        targets[0].visible_camera = True
+        with self.assertRaisesRegex(RuntimeError, "camera-hidden"): adapter.binding_receipt()
+        targets[0].visible_camera = False
+        foreign = Object(world, reference)
+        with self.assertRaisesRegex(RuntimeError, "camera-hidden"): adapter.binding_receipt()
+        self.assertIs(foreign.data, reference)
+
+    def test_source_guard_failure_still_attempts_every_reference_data_restore(self):
+        adapter, world, targets, reference, candidate = self.adapter()
+        adapter.apply(True)
+        def refuse(): raise RuntimeError("fake changed source guard")
+        adapter.head.assert_source = refuse
+        with self.assertRaises((RuntimeError, BaseExceptionGroup)):
+            adapter.restore()
+        self.assertTrue(all(obj.data is reference for obj in targets))
+
+
+class EligibilityTests(unittest.TestCase):
+    def test_exact_single_simple_level_one_with_native_shell_is_eligible(self):
+        source = source_object()
+        before = [(m.as_pointer(), vars(m).copy()) for m in source.modifiers]
+        self.assertEqual(probe.eligible_simple(source), 1)
+        self.assertEqual([(m.as_pointer(), vars(m).copy()) for m in source.modifiers], before)
+
+    def test_wrong_modifier_kind_order_count_level_shell_or_shape_key_refuses_before_copy(self):
+        changes = [lambda s: setattr(s, "type", "CURVE"),
+            lambda s: s.modifiers.reverse(), lambda s: s.modifiers.pop(),
+            lambda s: s.modifiers.append(Modifier("BEVEL")),
+            lambda s: setattr(s.modifiers[1], "type", "BEVEL"),
+            lambda s: setattr(s.modifiers[1], "subdivision_type", "CATMULL_CLARK"),
+            lambda s: setattr(s.modifiers[1], "levels", 0),
+            lambda s: setattr(s.modifiers[1], "levels", 2),
+            lambda s: setattr(s.modifiers[1], "render_levels", 2),
+            lambda s: setattr(s.modifiers[1], "show_viewport", False),
+            lambda s: setattr(s.modifiers[1], "show_render", False),
+            lambda s: setattr(s.modifiers[0], "show_viewport", False),
+            lambda s: setattr(s.modifiers[0], "object", None),
+            lambda s: setattr(s.modifiers[2], "show_render", False),
+            lambda s: setattr(s.modifiers[2], "thickness", .006),
+            lambda s: setattr(s.modifiers[2], "offset", -1.),
+            lambda s: setattr(s.data, "shape_keys", NS())]
+        for index, change in enumerate(changes):
+            source = source_object()
+            source.copy = lambda: self.fail("Eligibility may not allocate or copy")
+            change(source)
+            before = [(m.as_pointer(), vars(m).copy()) for m in source.modifiers]
+            with self.subTest(index=index), self.assertRaises((RuntimeError, ValueError)):
+                probe.eligible_simple(source)
+            self.assertEqual([(m.as_pointer(), vars(m).copy()) for m in source.modifiers], before)
+
+    def test_modifier_receipt_is_plain_json_and_distinguishes_values_from_identity(self):
+        first = source_object()
+        second = source_object()
+        old = probe.modifier_state(first)
+        self.assertIsInstance(old, list)
+        json.dumps(old, allow_nan=False)
+        self.assertEqual(old, probe.modifier_state(second))
+        self.assertNotEqual(probe.modifier_state(first, identities=True), probe.modifier_state(second, identities=True))
+        second.modifiers[1].show_render = False
+        self.assertNotEqual(old, probe.modifier_state(second))
+        self.assertEqual(old, probe.modifier_state(first))
+
+
+class EntryTests(unittest.TestCase):
+    def test_import_never_reaches_blender_numpy_mathutils_or_native_allocator(self):
+        script = """import importlib.abc,importlib.util,sys
+class Refuse(importlib.abc.MetaPathFinder):
+ def find_spec(self,name,path=None,target=None):
+  if name.split('.')[0] in ('bpy','numpy','mathutils','allocator_cache'):
+   raise AssertionError('Cold import crossed native boundary: '+name)
+sys.meta_path.insert(0,Refuse())
+spec=importlib.util.spec_from_file_location('head_lod_cold',sys.argv[1])
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", script, str(Path(probe.__file__))],
+            capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+
+    def test_main_delegates_exact_fixed_pose_four_hidden_horse_contexts_without_global_mutation(self):
+        argv = ["head-lod", "--", "--start-token", "START", "--out", "OUT", "--scratch", "SCRATCH",
+            "--cache", "CACHE", "--source-ref", "f"*40]
+        old = (probe.parent.CASES, probe.parent.FACES, probe.parent.TARGET)
+        with patch.object(sys, "argv", argv), patch.object(probe.parent, "run_probe", return_value="finished") as run:
+            self.assertEqual(probe.main(), "finished")
+            self.assertIs(sys.argv, argv)
+        self.assertEqual((probe.parent.CASES, probe.parent.FACES, probe.parent.TARGET), old)
+        options = run.call_args.kwargs
+        self.assertEqual(options["cases"], ("horse_Bay",))
+        self.assertEqual(options["faces"], (0, 2, 4, 6))
+        self.assertEqual(options["target"], "Cataphract_R9_Joined_Poll_Face_Armor")
+        self.assertEqual(options["experiment"], "derived-head-lod")
+        self.assertIn(Path(probe.__file__), options["extra_sources"])
+        self.assertTrue(callable(options["adapter_factory"]))
+
+    def test_main_source_stack_flag_uses_only_append_fixture(self):
+        argv=["head","--","--start-token","START","--out","OUT","--scratch","SCRATCH",
+            "--cache","CACHE","--source-ref","f"*40,"--source-stack-only"]
+        with patch.object(sys,"argv",argv),patch.object(probe,"source_stack_probe",return_value="stack") as fixture, \
+                patch.object(probe.parent,"run_probe",side_effect=AssertionError("Full constructor forbidden")):
+            self.assertEqual(probe.main(),"stack")
+        self.assertTrue(fixture.call_args.args[0].source_stack_only)
+
+    def test_inherited_controller_still_has_original_repeat_lod_repeat_original_and_failure_restore(self):
+        from test_variant_field_probe import Adapter
+        for failed_render in (None, 3):
+            adapter = Adapter()
+            adapter.fail = failed_render
+            with self.subTest(failed_render=failed_render), tempfile.TemporaryDirectory() as directory:
+                result = probe.parent.VariantFieldExperiment(adapter, directory, lambda *a, **k: None).run()
+                expected = 5 if failed_render is None else 2
+                self.assertEqual(len(result["passes"]), expected)
+                self.assertEqual(result["complete"], failed_render is None)
+                self.assertFalse(adapter.candidate)
+                self.assertEqual(adapter.closed, 1)
+                self.assertEqual([row["candidate"] for row in result["passes"]], [False, False, True, True, False][:expected])
+                self.assertFalse(result["quality_equivalence_verified"] or result["promoted"] or result["complete_bank"])
+
+
+class StackID:
+    def __init__(self, pointer, **fields): self.pointer=pointer;self.__dict__.update(fields)
+    def as_pointer(self): return self.pointer
+
+
+class StackFixtureTests(unittest.TestCase):
+    def fixture(self, directory, *, token_budget=2*2**30, actual_budget=None, mode="eligible"):
+        root=Path(directory)
+        options=NS(out=root/"out",scratch=root/"scratch",cache=root/"cache",source_ref="f"*40,start_token=root/"START")
+        options.start_token.write_text(json.dumps(dict(jobCommitLimitBytes=token_budget)))
+        events=[];protected=StackID(1);base=source_object()
+        material=StackID(504,name="Native source material")
+        mesh=StackID(502,vertices=Count(100),loop_triangles=Count(200),shape_keys=None,
+            uv_layers=[NS(name="NativeUV")],calc_loop_triangles=lambda:events.append("triangles"))
+        target=StackID(501,**vars(base));target.data=mesh;target.users_collection=[]
+        target.material_slots=[NS(material=material)]
+        rig=StackID(503);target.modifiers[0].object=rig
+        if mode=="unsupported":target.modifiers[1].subdivision_type="CATMULL_CLARK"
+        main={protected:set()}
+        def user_map(): events.append("user_map");return {key:set(users) for key,users in main.items()}
+        def remove(*,ids):
+            events.append("batch_remove")
+            if protected in ids:raise AssertionError("Protected Main ID deletion")
+            for key in ids:del main[key]
+        class Library:
+            def __enter__(self):
+                events.append("append_enter")
+                self.requested=NS(objects=[])
+                return NS(objects=[] if mode=="missing" else [probe.TARGET]),self.requested
+            def __exit__(self, error_type, error, tb):
+                if error_type is not None:return False
+                if self.requested.objects!=[probe.TARGET]:raise AssertionError("Only exact head may be requested")
+                main.update({target:set(),mesh:{target},rig:{target},material:{mesh}})
+                if mode=="external":main[mesh].add(protected)
+                self.requested.objects=[target]
+                events.append("append_exit")
+                if mode=="partial":raise RuntimeError("fake partial append failure")
+        def load(path,*,link):
+            if link is not False:raise AssertionError("Saved source fixture must append, not link")
+            events.append("libraries_load");return Library()
+        bpy=NS(data=NS(user_map=user_map,batch_remove=remove,libraries=NS(load=load)))
+        class Stages:
+            def __init__(self,path,sample):events.append("stage_construct")
+            def __call__(self,name,**metadata):events.append(name)
+            def close(self):events.append("stage_close")
+            def summary(self):return dict(named_fake_memory_only=True)
+        budget=token_budget if actual_budget is None else actual_budget
+        hbp=NS(validate_paths=lambda *args:(options.out,options.scratch,options.cache),
+            pin_sources=lambda *args,**kwargs:{"runtime/cataphract-fast-export-20261102/head_lod_probe.py":{"sha256":"fake_source_pin"}},
+            source_paths=lambda:[Path(probe.__file__)],current_memory_sampler=lambda:(lambda:dict(job_limit_bytes=budget),{}),StageLog=Stages)
+        modules={"hybrid_batch_probe":hbp,"material_probe":NS(await_start=lambda token:events.append("START")),"bpy":bpy}
+        frozen=probe.parent.ROOT/"art/cataphract/production/full_variants_20261028/inputs.json"
+        item=next(row for row in json.loads(frozen.read_text(encoding="utf-8"))["actions"] if row["action"]=="lance_walk")
+        return options,events,main,modules,item["sha256"]
+
+    def test_token_and_actual_job_guards_precede_append_or_bpy_access(self):
+        cases=[(value,None) for value in (None,False,True,0,-1,2*2**30+1,2.*2**30,"2147483648")]
+        cases += [(2*2**30,2*2**30+1),(1,True)]
+        for token,actual in cases:
+            with self.subTest(token=token,actual=actual),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory,token_budget=token,actual_budget=actual)
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected):
+                    with self.assertRaisesRegex(RuntimeError,"GiB|cap|integer"):
+                        probe.source_stack_probe(options)
+                self.assertNotIn("libraries_load",events)
+                self.assertNotIn("user_map",events)
+                self.assertNotIn("stage_construct",events)
+
+    def test_append_only_actual_stack_result_is_distinct_from_eligibility_and_closure_is_removed(self):
+        for mode in ("eligible","unsupported"):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory,mode=mode)
+                protected=set(main)
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected), \
+                        patch.object(sys,"stdout"):
+                    result=probe.source_stack_probe(options)
+                self.assertTrue(result["complete"])
+                self.assertEqual(result["eligible"],mode=="eligible")
+                self.assertEqual(result["render_attempts"],0)
+                self.assertFalse(result["original_assets_written"] or result["promoted"] or result["quality_equivalence_verified"])
+                self.assertEqual(result["raw_saved_mesh"]["vertices"],100)
+                self.assertTrue(result["cleanup"]["original_ids_preserved"])
+                self.assertEqual(result["cleanup"]["removed_appended_ids"],4)
+                self.assertEqual(set(main),protected)
+                self.assertLess(events.index("START"),events.index("libraries_load"))
+                self.assertEqual(json.loads((options.out/"SOURCE_STACK.json").read_text())["eligible"],mode=="eligible")
+
+    def test_partial_append_and_missing_target_still_restore_main_and_preserve_failure(self):
+        for mode in ("partial","missing"):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory,mode=mode);protected=set(main)
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected):
+                    with self.assertRaisesRegex(RuntimeError,"fixture incomplete"):probe.source_stack_probe(options)
+                report=json.loads((options.out/"SOURCE_STACK.json").read_text())
+                self.assertFalse(report["complete"]);self.assertTrue(report["cleanup"]["complete"])
+                self.assertEqual(set(main),protected)
+                self.assertTrue(any("partial append" in error or "no exact head" in error for error in report["errors"]))
+
+    def test_protected_external_user_refuses_closure_deletion_and_keeps_unverified_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            options,events,main,modules,expected=self.fixture(directory,mode="external")
+            with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected):
+                with self.assertRaisesRegex(RuntimeError,"fixture incomplete"):probe.source_stack_probe(options)
+            report=json.loads((options.out/"SOURCE_STACK.json").read_text())
+            self.assertFalse(report["complete"]);self.assertFalse(report["cleanup"]["complete"])
+            self.assertIn("protected/external",report["cleanup"]["error"])
+            self.assertNotIn("batch_remove",events);self.assertEqual(len(main),5)
+
+    def test_frozen_scene_change_before_append_or_after_inspection_refuses(self):
+        for after in (False,True):
+            with self.subTest(after=after),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory)
+                values=[expected,"changed"] if after else ["changed"]
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",side_effect=values):
+                    with self.assertRaisesRegex(RuntimeError,"SHA differs|fixture incomplete"):
+                        probe.source_stack_probe(options)
+                if after:
+                    report=json.loads((options.out/"SOURCE_STACK.json").read_text())
+                    self.assertFalse(report["complete"]);self.assertTrue(report["cleanup"]["complete"])
+                    self.assertEqual(len(main),1)
+                else:self.assertNotIn("libraries_load",events)
+
+
+if __name__ == "__main__":
+    unittest.main()

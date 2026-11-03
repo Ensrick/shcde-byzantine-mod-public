@@ -1,0 +1,434 @@
+"""Finite derived head-armor LOD effect; editable sources and defaults stay intact.
+
+Only a camera-hidden horse_Bay head mesh changes. This experiment does not
+decimate, bake normals, change motion, or qualify sprite quality/performance.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import variant_field_probe as parent  # stdlib only; native imports remain behind START.
+
+CASE="horse_Bay"
+FACES=(0,2,4,6)
+TARGET="Cataphract_R9_Joined_Poll_Face_Armor"
+
+
+def modifier_state(obj,*,identities=False):
+    """Observe writable modifier settings; never copy RNA properties generically."""
+    result=[]
+    for modifier in obj.modifiers:
+        row=dict(name=modifier.name,type=modifier.type,settings={})
+        if identities:row["pointer"]=modifier.as_pointer()
+        for prop in modifier.bl_rna.properties:
+            if prop.identifier=="rna_type" or prop.is_readonly:continue
+            value=getattr(modifier,prop.identifier)
+            if prop.type=="POINTER":
+                value=value.as_pointer() if value is not None else 0
+            elif prop.type in ("BOOLEAN","INT","FLOAT","STRING","ENUM"):
+                if getattr(prop,"is_array",False):value=list(value)
+                elif isinstance(value,set):value=sorted(value)
+            else:raise RuntimeError("Unsupported writable modifier property: "+modifier.name+"."+prop.identifier)
+            json.dumps(value,allow_nan=False)
+            row["settings"][prop.identifier]=value
+        result.append(row)
+    return result
+
+
+def eligible_simple(obj):
+    mods=list(obj.modifiers)
+    if (obj.type!="MESH" or obj.data.shape_keys is not None
+            or [m.type for m in mods]!=["ARMATURE","SUBSURF","SOLIDIFY"]
+            or any(m.show_viewport is not True or m.show_render is not True for m in mods)):
+        raise RuntimeError("Expected enabled ARMATURE/SUBSURF/SOLIDIFY source head stack without shape keys")
+    arm,sub,shell=mods
+    if (arm.object is None or sub.subdivision_type!="SIMPLE" or sub.levels!=1 or sub.render_levels!=1
+            or abs(shell.thickness-.005)>1e-8 or shell.offset!=0):
+        raise RuntimeError("Actual head requires original rig, SIMPLE level1 and centered5mm shell; no alternative LOD")
+    return 1
+
+
+def world_points(mesh,matrix,np):
+    points=np.empty((len(mesh.vertices),3),np.float64)
+    mesh.vertices.foreach_get("co",points.ravel())
+    transform=np.asarray(matrix,dtype=np.float64)
+    if transform.shape!=(4,4) or not np.isfinite(transform).all():raise RuntimeError("Finite native transform required")
+    return points@transform[:3,:3].T+transform[:3,3]
+
+
+class HeadCopy:
+    """Own the evaluation object/data and transfer only the final derived mesh."""
+    def __init__(self,cap,bpy,np):
+        self.cap,self.bpy,self.np=cap,bpy,np
+        self.source=cap.sources[TARGET]
+        self.object=self.base_mesh=self.probe_mesh=self.candidate=None
+        self.original_objects={o.as_pointer() for o in bpy.data.objects}
+        self.original_meshes={m.as_pointer() for m in bpy.data.meshes}
+        self.before=self.source_state()
+        self.proof=None
+
+    def source_state(self):
+        ob=self.source
+        return dict(object=ob.as_pointer(),data=ob.data.as_pointer(),
+            modifiers=modifier_state(ob,identities=True),mesh=parent.mesh_receipt(ob.data,self.np),
+            matrix=[list(row) for row in ob.matrix_world],parent=ob.parent.as_pointer() if ob.parent else 0,
+            parent_type=ob.parent_type,parent_bone=ob.parent_bone,
+            data_materials=[m.as_pointer() if m else 0 for m in ob.data.materials],
+            material_slots=[(slot.link,slot.material.as_pointer() if slot.material else 0) for slot in ob.material_slots],
+            constraints=[(c.name,c.type,c.as_pointer()) for c in ob.constraints],
+            hide_render=ob.hide_render,hide_viewport=ob.hide_viewport)
+
+    def assert_source(self):
+        if self.source_state()!=self.before:raise RuntimeError("Original head source mesh/modifiers/binding changed")
+
+    def _new_owned_mesh(self,attribute,mesh):
+        setattr(self,attribute,mesh)  # Register before every fallible ownership check.
+        pointer=mesh.as_pointer()
+        if (pointer in self.original_meshes or mesh.users!=0 or mesh.use_fake_user
+                or pointer not in {m.as_pointer() for m in self.bpy.data.meshes}):
+            raise RuntimeError("Derived head must own a new unused mesh")
+        return mesh
+
+    def _evaluate(self,attribute):
+        self.bpy.context.view_layer.update()
+        graph=self.bpy.context.evaluated_depsgraph_get()
+        evaluated=self.object.evaluated_get(graph)
+        mesh=self.bpy.data.meshes.new_from_object(evaluated,preserve_all_data_layers=True,depsgraph=graph)
+        self._new_owned_mesh(attribute,mesh)
+        matrix=self.np.asarray(evaluated.matrix_world,dtype=self.np.float64)
+        expected=self.np.asarray(self.cap.clones[TARGET].matrix_world,dtype=self.np.float64)
+        if not self.np.array_equal(matrix,expected):raise RuntimeError("Derived head local basis differs from original snapshot")
+        return mesh,world_points(mesh,matrix,self.np)
+
+    def build(self):
+        if any(x is not None for x in (self.object,self.base_mesh,self.probe_mesh,self.candidate)):
+            raise RuntimeError("Head derivation is single-use")
+        index=eligible_simple(self.source)
+        source_settings=modifier_state(self.source)
+        self.object=self.source.copy()  # Own immediately, including an unlinked partial copy.
+        if self.object.as_pointer() in self.original_objects:raise RuntimeError("Head object copy aliases a protected source")
+        self.base_mesh=self.source.data.copy()
+        if (self.base_mesh.as_pointer() in self.original_meshes or self.base_mesh.users!=0
+                or self.base_mesh.use_fake_user):raise RuntimeError("Head source mesh copy ownership is not exclusive")
+        self.object.data=self.base_mesh
+        if modifier_state(self.object)!=source_settings:raise RuntimeError("Copied modifier settings differ before LOD")
+        self.object.hide_render=True;self.object.hide_viewport=False
+        self.cap.s.collection.objects.link(self.object);self.object.hide_set(False)
+        self.assert_source()
+        mesh,points=self._evaluate("probe_mesh")
+        reference=parent.mesh_receipt(self.cap.clones[TARGET].data,self.np)
+        receipt=parent.mesh_receipt(mesh,self.np)
+        if parent.base_geometry(receipt)!=parent.base_geometry(reference):
+            raise RuntimeError("Unchanged owned source evaluation differs from full native snapshot, including normals/UVs")
+        if not self.np.array_equal(points,self.cap.points[TARGET]):
+            raise RuntimeError("Unchanged owned head world points differ from original snapshot")
+        self._remove_mesh("probe_mesh")
+        owned_sub=self.object.modifiers[index]
+        owned_sub.show_viewport=False;owned_sub.show_render=False
+        expected=source_settings.copy()
+        expected[index]=dict(expected[index],settings=dict(expected[index]["settings"],show_viewport=False,show_render=False))
+        if modifier_state(self.object)!=expected:raise RuntimeError("Owned LOD changed settings beyond one SIMPLE flag pair")
+        mesh,points=self._evaluate("candidate")
+        candidate_receipt=parent.mesh_receipt(mesh,self.np)
+        counts=lambda row:(row["vertices"]["count"],row["triangles"]["count"])
+        if (counts(reference)!=(36670,72728) or not 0<counts(candidate_receipt)[0]<36670
+                or not 0<counts(candidate_receipt)[1]<72728):
+            raise RuntimeError("Expected exact full head and a strictly smaller derived head")
+        if (candidate_receipt["uv_layers"]!=reference["uv_layers"]
+                or len(mesh.materials)!=len(self.cap.clones[TARGET].data.materials)):
+            raise RuntimeError("LOD lost original UV layer bindings or material slots")
+        self.assert_source()
+        self.proof=dict(source_before=self.before,source_stack=source_settings,owned_stack=expected,
+            unchanged_copy_geometry_sha256=parent.digest(receipt),reference_geometry=reference,
+            candidate_geometry=candidate_receipt,reference_vertices=36670,reference_triangles=72728,
+            candidate_vertices=counts(candidate_receipt)[0],candidate_triangles=counts(candidate_receipt)[1],
+            mutation="Only show_viewport/show_render=False on owned SIMPLE level1; no decimation, normal bake or source edits")
+        self.points=points
+        self.release_temporary()
+        return mesh,self.proof
+
+    def _remove_mesh(self,attribute):
+        mesh=getattr(self,attribute)
+        if mesh is None:return
+        pointer=mesh.as_pointer()
+        if (pointer in self.original_meshes or mesh.users!=0 or mesh.use_fake_user
+                or any(getattr(o,"data",None)==mesh for o in self.bpy.data.objects)):
+            raise RuntimeError("Unclassified/used owned head mesh; preserve ID: "+attribute)
+        self.bpy.data.meshes.remove(mesh,do_unlink=False);setattr(self,attribute,None)
+
+    def release_temporary(self):
+        if self.object is not None:
+            ob=self.object
+            if (ob.as_pointer() in self.original_objects or ob.use_fake_user
+                    or any(c!=self.cap.s.collection for c in ob.users_collection)):
+                raise RuntimeError("Unclassified owned head object users; preserve ID")
+            self.bpy.data.objects.remove(ob,do_unlink=True);self.object=None
+        self._remove_mesh("base_mesh");self._remove_mesh("probe_mesh")
+        self.assert_source()
+
+    def take_candidate(self):
+        if self.candidate is None:raise RuntimeError("No owned derived head to transfer")
+        result=self.candidate;self.candidate=None
+        return result
+
+    def close(self):
+        self.release_temporary();self._remove_mesh("candidate");self.assert_source()
+        return dict(complete=True,source_unchanged=True,remaining_temporary_ids=0)
+
+
+def coordinate_attributes(cap,mesh,points,case):
+    """Use the existing coordinate baker with candidate world points, no source mutation."""
+    proxy=SimpleNamespace(material=cap.material,coordinate_by_copy=cap.coordinate_by_copy,
+        coordinate_matrices=cap.coordinate_matrices,points={TARGET:points})
+    type(cap)._coordinate_attributes(proxy,TARGET,mesh,case)
+
+
+class HeadLODAdapter(parent.NativeVariantAdapter):
+    def __init__(self,cap,bpy,np,out,stage):
+        super().__init__(cap,bpy,np,out,stage)
+        self.head=None;self.geometry_receipts={};self.non_targets=None
+
+    def prepare(self):
+        from native_scale_probe import PixelScale
+        from view_batch import plan_batches
+        from eevee_batch_probe import stage_without_render
+        from image_residency import ImageResidency
+        cap,bpy,np=self.cap,self.bpy,self.np
+        self.expected_view_layer=bpy.context.view_layer.as_pointer();self.assert_active_context()
+        case=cap.base_cases[CASE]
+        if (tuple(cap.render_keys)!=(CASE,) or case["role"]!="horse" or TARGET not in case["objects"]
+                or case["groups"][TARGET]==case["role"] or len(case["slots"][TARGET])!=1
+                or cap.s.frame_current_final!=96):
+            raise RuntimeError("Exact phase96 horse_Bay camera-hidden one-slot head required")
+        self.head=HeadCopy(cap,bpy,np)
+        (self.out/"TARGET_PREFLIGHT.json").write_text(json.dumps(dict(target=TARGET,case=CASE,faces=FACES,
+            original_source=self.head.before,gpu_render_attempts=0),indent=2,allow_nan=False),encoding="utf-8")
+        self.original_mesh_ids={m.as_pointer() for m in bpy.data.meshes}
+        _,derivation=self.head.build()
+        self.mesh=self.head.take_candidate();self.mesh_owned=True
+        self.entries=[CASE+"__face_"+str(face) for face in FACES]
+        for entry in self.entries:
+            for name in sorted(case["objects"]):
+                for material in case["slots"][name]:
+                    if material:cap.tile_material(entry,material)
+        identity=lambda:(bpy.data.filepath,tuple((scene.name,scene.as_pointer()) for scene in bpy.data.scenes))
+        self.images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:cap.s,
+            materials_getter=lambda:bpy.data.materials,main_identity=identity)
+        before_images=self.images.begin_bookend()
+        self.camera=PixelScale(cap);cap.restore_single();self.camera.set(2)
+        self.boxes=cap._boxes(self.entries)
+        plans=plan_batches(self.boxes,width=1024,max_pixels=2**20,max_entries=4)
+        if len(plans)!=1 or len(plans[0].placements)!=4:raise RuntimeError("Exactly four unchanged native-film placements required")
+        self.plan=plans[0];self.layout=cap._field_layout()
+        group=[entry for entry,_,_ in self.plan.placements];cap._stage_pool(group)
+        stage_without_render(cap,lambda:cap._render_arm(self.plan,self.boxes,"pbr2x",{e:i for i,e in enumerate(group)}),lambda:None)
+        for index,entry in enumerate(group):
+            ob=cap.tiles[index][TARGET]
+            if ob.visible_camera is not False:raise RuntimeError("LOD target must remain camera-hidden in every pool slot")
+            self.targets.append(dict(object=ob,data=ob.data,color=tuple(ob.color),entry=entry))
+        reference_meshes={row["data"].as_pointer():row["data"] for row in self.targets}
+        if len(reference_meshes)!=1:raise RuntimeError("One original horse-case head mesh required")
+        reference=next(iter(reference_meshes.values()))
+        colors=tuple(reference.materials)
+        if len(self.mesh.materials)!=len(colors):raise RuntimeError("Candidate native material-slot count differs")
+        indices=np.empty(len(self.mesh.polygons),np.int32);self.mesh.polygons.foreach_get("material_index",indices)
+        for index,material in enumerate(colors):self.mesh.materials[index]=material
+        after=np.empty_like(indices);self.mesh.polygons.foreach_get("material_index",after)
+        if not np.array_equal(indices,after):raise RuntimeError("LOD effective material binding changed face indices")
+        coordinate_attributes(cap,self.mesh,self.head.points,case)
+        for mesh in (reference,self.mesh):self.geometry_receipts[mesh.as_pointer()]=parent.mesh_receipt(mesh,np)
+        self.non_targets=self.non_target_state()
+        original_binding=self.binding_receipt();self.apply(True);candidate_binding=self.binding_receipt();self.restore()
+        return dict(target=TARGET,case=CASE,faces=FACES,phase=96,original_pbr_scale=2,samples=64,
+            derivation=derivation,image_bookend_before=before_images,
+            plan=dict(width=self.plan.width,height=self.plan.height,placements=list(self.plan.placements)),boxes=self.boxes,
+            reference_binding=original_binding,candidate_binding=candidate_binding,
+            reference_pool_geometry=self.geometry_receipts[reference.as_pointer()],
+            candidate_pool_geometry=self.geometry_receipts[self.mesh.as_pointer()],
+            primary_camera_meshes_unchanged=True,final_composition_performed=False,
+            limits="Camera-hidden component experiment only; unchanged primary geometry does not prove unchanged secondary lighting")
+
+    def non_target_state(self):
+        targets={row["object"].as_pointer() for row in self.targets}
+        return [(o.as_pointer(),o.data.as_pointer() if o.data else 0) for o in self.cap.s.objects if o.as_pointer() not in targets]
+
+    def binding_receipt(self):
+        rows=[];expected_objects={row["object"].as_pointer() for row in self.targets}
+        for row in self.targets:
+            ob=row["object"];mesh=ob.data
+            owners={o.as_pointer() for o in self.bpy.data.objects if getattr(o,"data",None)==mesh}
+            if (mesh not in (self.mesh,row["data"]) or mesh.users!=4 or owners!=expected_objects
+                    or ob.as_pointer() not in self.cap._owned["objects"] or ob.visible_camera is not False
+                    or ob.parent or ob.modifiers or ob.constraints or mesh.shape_keys or mesh.use_fake_user
+                    or ob.instance_type!="NONE" or ob.is_modified(self.cap.s,"RENDER")
+                    or tuple(ob.color)!=row["color"] or any(s.link!="DATA" for s in ob.material_slots)
+                    or tuple(s.material for s in ob.material_slots)!=tuple(row["data"].materials)):
+                raise RuntimeError("Owned camera-hidden head binding changed outside DATA-only LOD")
+            rows.append(dict(entry=row["entry"],object=ob.as_pointer(),data=mesh.as_pointer(),users=mesh.users,
+                visible_camera=False,vertices=len(mesh.vertices),triangles=len(mesh.loop_triangles),
+                material_slots=[(s.link,s.material.as_pointer() if s.material else 0) for s in ob.material_slots]))
+        return dict(rows=rows,distinct_data_ids=len({r["data"] for r in rows}),camera_hidden_only=True)
+
+    def signature(self):
+        self.head.assert_source()
+        if self.non_target_state()!=self.non_targets:raise RuntimeError("Non-target/primary geometry DATA changed")
+        for row in self.targets:
+            mesh=row["object"].data
+            if parent.mesh_receipt(mesh,self.np)!=self.geometry_receipts[mesh.as_pointer()]:
+                raise RuntimeError("Prepared head geometry/UV/normals/attributes changed during arm")
+        return super().signature()
+
+    def apply(self,candidate):
+        if type(candidate) is not bool:raise ValueError("Explicit reference/LOD flag required")
+        if not candidate:return self.restore()
+        if self.head is not None:self.head.assert_source()
+        for row in self.targets:row["object"].data=self.mesh
+        self.bpy.context.view_layer.update()
+        for row in self.targets:
+            if row["object"].data!=self.mesh:raise RuntimeError("Actual pooled head DATA assignment failed")
+        if self.non_targets is not None and self.non_target_state()!=self.non_targets:
+            raise RuntimeError("LOD assignment changed non-target/primary DATA")
+
+    def restore(self):
+        failures=[]
+        if self.head is not None:
+            try:self.head.assert_source()
+            except BaseException as error:failures.append(error)
+        for row in self.targets:
+            try:row["object"].data=row["data"]
+            except BaseException as error:failures.append(error)
+        try:self.bpy.context.view_layer.update()
+        except BaseException as error:failures.append(error)
+        for row in self.targets:
+            try:
+                if row["object"].data!=row["data"]:raise RuntimeError("Original pooled head DATA restoration failed")
+            except BaseException as error:failures.append(error)
+        if self.non_targets is not None:
+            try:
+                if self.non_target_state()!=self.non_targets:raise RuntimeError("Non-target DATA changed during restoration")
+            except BaseException as error:failures.append(error)
+        if failures:raise BaseExceptionGroup("Head LOD restoration failed",failures)
+
+    def compare(self,current,reference):
+        result=super().compare(current,reference)
+        result["final_diagnostics"]=dict(scope="Archived CLY half/mm component layers only; no whole-actor final compositor or runtime proof",
+            all_component_packets_equal=all(row["packet_byte_equal"] for row in result["contexts"].values()),
+            quality_equivalence_verified=False)
+        return result
+
+    def close(self):
+        if self.close_result is not None:return self.close_result
+        failure=None;proof=None
+        if self.head is not None:
+            try:proof=self.head.close()
+            except BaseException as error:failure=repr(error)
+        result=super().close()
+        if failure is not None:
+            result["complete"]=False;result["errors"].append("owned_source_evaluation: "+failure)
+        elif proof is not None:result["steps"]["owned_source_evaluation"]=proof
+        if self.head is not None:
+            try:self.head.assert_source();result["steps"]["original_head_after_pool_close"]=dict(unchanged=True)
+            except BaseException as error:
+                result["complete"]=False;result["errors"].append("original_head_after_pool_close: "+repr(error))
+        return result
+
+
+def file_sha(path):
+    h=hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        while block:=stream.read(2**20):h.update(block)
+    return h.hexdigest()
+
+
+def source_stack_probe(args):
+    """Append only the saved head and inspect eligibility, without a Capture/render."""
+    from hybrid_batch_probe import validate_paths,pin_sources,source_paths,current_memory_sampler,StageLog
+    from material_probe import await_start
+    out,_,_=validate_paths(args.out,args.scratch,args.cache)
+    paths=source_paths()+[Path(__file__),HERE/"variant_field_probe.py"]
+    pins=pin_sources(args.source_ref,paths=paths)
+    await_start(args.start_token)
+    budget=json.loads(args.start_token.read_text(encoding="utf-8"))["jobCommitLimitBytes"]
+    if type(budget) is not int or not 0<budget<=2*2**30:
+        raise RuntimeError("Append-only head eligibility fixture requires at most2GiB whole-Job commit")
+    sample,startup=current_memory_sampler()
+    actual_budget=sample()["job_limit_bytes"]
+    if type(actual_budget) is not int or actual_budget!=budget:
+        raise RuntimeError("Actual eligibility Job cap differs from START")
+    frozen=parent.ROOT/"art/cataphract/production/full_variants_20261028/inputs.json"
+    item=next(row for row in json.loads(frozen.read_text(encoding="utf-8"))["actions"] if row["action"]=="lance_walk")
+    source=parent.ROOT/item["scene"]
+    if file_sha(source)!=item["sha256"]:raise RuntimeError("Frozen lance_walk scene SHA differs before append")
+    out.mkdir(parents=True,exist_ok=True);stages=StageLog(out/"stages.jsonl",sample)
+    result=dict(schema="cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
+        source_ref=args.source_ref,source_files=pins,scene=item["scene"],scene_sha256=item["sha256"],
+        target=TARGET,hard_job_limit_bytes=budget,memory_startup=startup,render_attempts=0,
+        original_assets_written=False,promoted=False,quality_equivalence_verified=False,errors=[],cleanup={})
+    bpy=None;before=None;owned=[]
+    try:
+        import bpy
+        before={ob.as_pointer():ob for ob in bpy.data.user_map()}
+        stages("before_head_append")
+        with bpy.data.libraries.load(str(source),link=False) as (available,requested):
+            if TARGET not in available.objects:raise RuntimeError("Saved scene has no exact head object")
+            requested.objects=[TARGET]
+        target=requested.objects[0]
+        owned=[ob for ob in bpy.data.user_map() if ob.as_pointer() not in before]
+        stages("after_head_append",appended_ids=len(owned))
+        if (target is None or target.as_pointer() in before or target.type!="MESH"
+                or target.users_collection):raise RuntimeError("Expected one unlinked appended source head")
+        target.data.calc_loop_triangles()
+        result["actual_saved_stack"]=modifier_state(target,identities=True)
+        result["raw_saved_mesh"]=dict(vertices=len(target.data.vertices),triangles=len(target.data.loop_triangles),
+            shape_keys=target.data.shape_keys is not None,uv_layers=[uv.name for uv in target.data.uv_layers],
+            material_slots=[slot.material.name if slot.material else None for slot in target.material_slots])
+        try:
+            result["simple_modifier_index"]=eligible_simple(target);result["eligible"]=True
+        except Exception as error:result["eligibility_error"]=repr(error)
+        result["complete"]=True
+    except BaseException as error:result["errors"].append(repr(error))
+    finally:
+        if bpy is not None and before is not None:
+            try:
+                users=bpy.data.user_map()
+                owned=[ob for ob in users if ob.as_pointer() not in before]
+                owned_ids={ob.as_pointer() for ob in owned}
+                if any(user.as_pointer() not in owned_ids for ob in owned for user in users[ob]):
+                    raise RuntimeError("Appended ID has a protected/external user; preserve closure")
+                bpy.data.batch_remove(ids=tuple(owned))
+                after={ob.as_pointer() for ob in bpy.data.user_map()}
+                if after!=set(before):raise RuntimeError("Original Main ID inventory differs after appended closure cleanup")
+                result["cleanup"]=dict(complete=True,removed_appended_ids=len(owned),original_ids_preserved=True)
+            except BaseException as error:
+                result["complete"]=False;result["cleanup"]=dict(complete=False,error=repr(error))
+        try:
+            if file_sha(source)!=item["sha256"]:raise RuntimeError("Frozen source scene changed")
+            if pin_sources(args.source_ref,paths=[parent.ROOT/p for p in pins])!=pins:
+                raise RuntimeError("Eligibility sources changed")
+        except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
+        stages("head_eligibility_complete",complete=result["complete"],eligible=result["eligible"])
+        stages.close();result["stage_memory"]=stages.summary()
+        path=out/"SOURCE_STACK.json";pending=path.with_suffix(".pending")
+        pending.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf-8");pending.replace(path)
+    if not result["complete"]:raise RuntimeError("Saved head eligibility fixture incomplete; inspect SOURCE_STACK.json")
+    print(json.dumps(dict(source_stack=str(path),complete=True,eligible=result["eligible"],render_attempts=0)))
+    return result
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    for name in ("start-token","out","scratch","cache"):parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--source-ref",required=True)
+    parser.add_argument("--source-stack-only",action="store_true")
+    args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    if args.source_stack_only:return source_stack_probe(args)
+    return parent.run_probe(args,cases=(CASE,),faces=FACES,target=TARGET,adapter_factory=HeadLODAdapter,
+        extra_sources=(Path(__file__),),experiment="derived-head-lod")
+
+
+if __name__=="__main__":main()
