@@ -29,6 +29,17 @@ def packet():
     return encode(rgba,np.full((2,3),30.,np.float32),rgba[:,:,3]*.5,(4,5))[0]
 
 
+def canonical_ast_dump(node):
+    """Explicit3.11 field schema; only empty3.12+ type_params may be removed."""
+    for item in ast.walk(node):
+        if 'type_params' in item._fields:
+            if item.type_params!=[]:raise ValueError('Nonempty type parameters change the qualified AST')
+            item._fields=tuple(name for name in item._fields if name!='type_params')
+    options={'include_attributes':False}
+    if sys.version_info>=(3,13):options['show_empty']=True
+    return ast.dump(node,**options)
+
+
 class ReaderTests(unittest.TestCase):
     def test_promoted_decode_matches_qualified_function_source_and_ast(self):
         text=(HERE/'native_packet_read.py').read_text();tree=ast.parse(text)
@@ -36,8 +47,19 @@ class ReaderTests(unittest.TestCase):
         source=ast.get_source_segment(text,function)
         self.assertEqual(hashlib.sha256(source.encode()).hexdigest(),
             '90f5a392f123582678d4d2b3f8d345b94bbd59e1ab3864814de2eabfc0663ad5')
-        self.assertEqual(hashlib.sha256(ast.dump(function,include_attributes=False).encode()).hexdigest(),
-            reader.QUALIFIED_FUNCTION_AST_SHA256)
+        # Keep the historical raw3.12 receipt; compare a portable, explicitly
+        # empty-field AST schema instead of each interpreter's display defaults.
+        self.assertEqual(reader.QUALIFIED_FUNCTION_AST_SHA256,
+            '1885b5111d875371cbdabad33ae3d29aa74e04693c54d74e57ea7dffc8452a5c')
+        self.assertIn('CPython3.12',reader.QUALIFIED_FUNCTION_AST_SCHEMA)
+        self.assertEqual(hashlib.sha256(canonical_ast_dump(function).encode()).hexdigest(),
+            'a989cb132675834dbeb02880b1330bd764adaf5a5c291a05820f13b72c7fda79')
+
+    def test_portable_ast_rejects_nonempty_type_parameters(self):
+        function=ast.parse('def decode(packet): pass').body[0]
+        if 'type_params' not in function._fields:function._fields+=('type_params',)
+        function.type_params=[ast.Name(id='Changed',ctx=ast.Load())]
+        with self.assertRaisesRegex(ValueError,'Nonempty type parameters'):canonical_ast_dump(function)
 
     def test_half_mm_fields_reencode_with_exact_native_header_and_payload(self):
         old=packet();rgba,depth,team,origin=reader.fields(old,np)

@@ -2,7 +2,10 @@
 
 decode source provenance: codec_audit/audit.py SHA256
 93628eef68132a673cdea04372af85e2a758995e80fea72dddabb3d9fce1a0fb.
-Function AST SHA2561885b5111d875371cbdabad33ae3d29aa74e04693c54d74e57ea7dffc8452a5c.
+Historical CPython3.12 default ast.dump SHA256
+1885b5111d875371cbdabad33ae3d29aa74e04693c54d74e57ea7dffc8452a5c.
+That serializer includes empty type_params; CPython3.11 omits that field and
+3.13 omits empty lists by default. Exact function-source provenance is portable.
 The later packet_pipeline_audit compatibility gate used this decoder and compared
 all592 old/reencoded packets through the actual committed C# NativeLayer. The
 earlier codec-only audit did not run C#.
@@ -13,6 +16,7 @@ import zlib
 
 MAX_RAW=256*1024*1024
 QUALIFIED_FUNCTION_AST_SHA256='1885b5111d875371cbdabad33ae3d29aa74e04693c54d74e57ea7dffc8452a5c'
+QUALIFIED_FUNCTION_AST_SCHEMA='CPython3.12 ast.dump(include_attributes=False), default empty-list formatting'
 
 
 def decode(packet):
