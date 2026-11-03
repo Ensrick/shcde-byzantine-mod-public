@@ -1,6 +1,9 @@
 """Named helper/ownership boundaries only; actual native API remains unverified."""
 import ast
+import argparse
+from contextlib import nullcontext
 import hashlib
+import inspect
 import json
 from pathlib import Path
 import subprocess
@@ -68,6 +71,77 @@ class ImageBorrowBoundary:
     def witness(self):
         return dict(fields=dict(images=[dict(pointer=self.image.as_pointer(), users=self.image.users,
             payload="unchanged encoded PNG")]), texture=dict(sha256=probe.SYNTHETIC_PNG_SHA))
+
+
+class ResponseCompositorBoundary:
+    """Public compositor slots/AOV labels only; existing installer is a boundary."""
+    def __init__(self, folder):
+        self.events = []; self.links = []; self.outputs = []
+        boundary = self
+        class Sockets(dict):
+            def __iter__(self): return iter(self.values())
+            def __getitem__(self, key):
+                return list(self.values())[key] if isinstance(key, int) else super().__getitem__(key)
+        class Slots(list):
+            def __init__(self, node): super().__init__(); self.node = node
+            def clear(self): super().clear(); self.node.inputs.clear()
+            def new(self, name):
+                socket = NS(name=name, node=self.node, links=[])
+                self.node.inputs[name] = socket
+                self.append(NS(path=name, use_node_format=True))
+                return socket  # Actual native new() returns a socket, not SlotFile.
+        class Nodes(list):
+            def new(self, kind):
+                if kind != "CompositorNodeOutputFile": raise AssertionError("Unknown compositor constructor " + kind)
+                node = NS(type="OUTPUT_FILE", name="File Output " + str(len(boundary.outputs)),
+                    inputs=Sockets(), format=NS(), mute=False, base_path="")
+                node.file_slots = Slots(node); node.file_slots.new("Image")
+                self.append(node); boundary.outputs.append(node)
+                return node
+        def link(left, right):
+            value = NS(from_node=left.node, from_socket=left, to_node=right.node, to_socket=right)
+            self.links.append(value); right.links.append(value); return value
+        nodes = Nodes()
+        self.layer = NS(type="R_LAYERS", name="Render Layers", outputs=Sockets())
+        for name in ("Image", "Depth", "CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT",
+                "DiffCol", "DiffDir", "DiffInd", "GlossCol", "GlossDir", "GlossInd", "CAT_FAST_BASE_COLOR"):
+            self.layer.outputs[name] = NS(name=name, node=self.layer)
+        nodes.append(self.layer)
+        class AOVs(list):
+            def get(self, name): return next((aov for aov in self if aov.name == name), None)
+        aovs = AOVs(NS(name="CAT_API_" + suffix, type="VALUE") for suffix in ("Z", "TEAM", "WEIGHT"))
+        self.view = NS(name="fixture view", aovs=aovs, update=lambda:self.events.append("view.update"),
+            update_render_passes=lambda:self.events.append("view.update_render_passes"))
+        self.scene = NS(view_layers=[self.view], node_tree=NS(nodes=nodes, links=NS(new=link)),
+            render=NS(resolution_x=32, resolution_y=32, resolution_percentage=100))
+        self.layer.scene = self.scene
+        def material(name, pointer):
+            writers = [NS(type="OUTPUT_AOV", aov_name="CAT_API_" + suffix)
+                for suffix in ("Z", "TEAM", "WEIGHT")]
+            return NS(name=name, as_pointer=lambda:pointer, node_tree=NS(nodes=writers))
+        self.materials = (material("source_A", 101), material("source_B", 102))
+        self.source = NS(scene=self.scene, render_layer=self.layer, material_pair=self.materials,
+            out=Path(folder), bpy=NS(context=NS(view_layer=self.view,
+                temp_override=lambda **kw:nullcontext())))
+        self.descriptions = {mat.name:dict(base_color_aov_supported=True, signature=dict(boundary=mat.name))
+            for mat in self.materials}
+    def install_observations(self, capture, bpy):
+        self.events.append("existing.install_observations")
+        if bpy is not self.source.bpy or capture.s is not self.scene:
+            raise AssertionError("Installer did not receive exact fixture scene/API")
+        if tuple(capture.materials.values()) != self.materials:
+            raise AssertionError("Installer did not receive only the two existing source materials")
+        output = self.scene.node_tree.nodes.new("CompositorNodeOutputFile")
+        output.format.file_format, output.format.color_mode = "OPEN_EXR", "RGBA"
+        output.format.color_depth, output.format.exr_codec = "32", "ZIP"
+        output.file_slots.clear()
+        for name, socket in zip(("diffuse_color", "diffuse_direct", "diffuse_indirect", "glossy_color",
+                "glossy_direct", "glossy_indirect", "albedo", "coverage"),
+                ("DiffCol", "DiffDir", "DiffInd", "GlossCol", "GlossDir", "GlossInd",
+                 "CAT_FAST_BASE_COLOR", "CAT_NATIVE_WEIGHT")):
+            target = output.file_slots.new(name)
+            self.scene.node_tree.links.new(self.layer.outputs[socket], output.inputs[target.name])
+        return output, self.descriptions
 
 
 class Harness:
@@ -215,6 +289,117 @@ class Harness:
 
 
 class Tests(unittest.TestCase):
+    def test_optional_response_uses_existing_installer_exact_thirteen_slot_links_formats_and_crop(self):
+        import aov_probe
+        with tempfile.TemporaryDirectory() as folder:
+            boundary = ResponseCompositorBoundary(folder)
+            material_trees = tuple(mat.node_tree for mat in boundary.materials)
+            writer_lists = tuple(tuple(mat.node_tree.nodes) for mat in boundary.materials)
+            with patch.object(aov_probe, "install_observations", boundary.install_observations):
+                receipt = probe.install_response_passes(boundary.source)
+            self.assertEqual(boundary.events.count("existing.install_observations"), 1)
+            self.assertEqual([node.type for node in boundary.scene.node_tree.nodes],
+                ["R_LAYERS", "OUTPUT_FILE", "OUTPUT_FILE", "OUTPUT_FILE"])
+            self.assertIs(boundary.scene.node_tree.nodes[0], boundary.layer)
+            expected_sockets = [["Image"], ["Depth", "CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT"],
+                ["DiffCol", "DiffDir", "DiffInd", "GlossCol", "GlossDir", "GlossInd",
+                    "CAT_FAST_BASE_COLOR", "CAT_NATIVE_WEIGHT"]]
+            expected_slots = [["rgba"], ["z", "zaid", "team", "weight"],
+                ["diffuse_color", "diffuse_direct", "diffuse_indirect", "glossy_color", "glossy_direct",
+                    "glossy_indirect", "albedo", "coverage"]]
+            self.assertEqual([row["sockets"] for row in receipt["outputs"]], expected_sockets)
+            self.assertEqual([row["color_mode"] for row in receipt["outputs"]], ["RGBA", "BW", "RGBA"])
+            for node, slots, sockets in zip(boundary.outputs, expected_slots, expected_sockets):
+                self.assertEqual((node.format.file_format, node.format.color_depth, node.format.exr_codec),
+                    ("OPEN_EXR", "32", "ZIP"))
+                self.assertFalse(node.mute)
+                self.assertEqual([slot.path for slot in node.file_slots], slots)
+                self.assertTrue(all(slot.use_node_format for slot in node.file_slots))
+                self.assertEqual([socket.links[0].from_socket.name for socket in node.inputs], sockets)
+                self.assertTrue(all(socket.links[0].from_node is boundary.layer for socket in node.inputs))
+            self.assertEqual(receipt["output_count"], 13); self.assertTrue(receipt["complete"])
+            self.assertEqual(receipt["installer"], "aov_probe.install_observations")
+            self.assertEqual(receipt["materials"], boundary.descriptions)
+            self.assertEqual(receipt["crop"], dict(width=32, height=32, canvas=[32, 32], origin=[0, 0],
+                actual_native_border=dict(use_border=True, use_crop_to_border=True,
+                    border_min_x=0., border_max_x=1., border_min_y=0., border_max_y=1.)))
+            self.assertEqual([aov.name for aov in boundary.view.aovs],
+                ["CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT"])
+            self.assertEqual(tuple(mat.node_tree for mat in boundary.materials), material_trees)
+            self.assertEqual(tuple(tuple(mat.node_tree.nodes) for mat in boundary.materials), writer_lists)
+            for mat in boundary.materials:
+                self.assertEqual([node.aov_name for node in mat.node_tree.nodes],
+                    ["CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT"])
+            boundary.descriptions["source_A"]["signature"]["boundary"] = "later mutation"
+            self.assertEqual(receipt["materials"]["source_A"]["signature"]["boundary"], "source_A")
+
+    def test_optional_response_refuses_unknown_layer_alias_writer_socket_link_order_or_film(self):
+        import aov_probe
+        for fault in ("foreign_layer", "existing_output", "missing_alias", "new_alias", "wrong_writer",
+                "missing_socket", "wrong_observation_order", "metadata_false", "foreign_description",
+                "observation_format", "observation_mode", "observation_depth", "observation_codec",
+                "observation_mute", "film", "percentage"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                boundary = ResponseCompositorBoundary(folder)
+                if fault == "foreign_layer": boundary.layer.scene = object()
+                if fault == "existing_output": boundary.scene.node_tree.nodes.new("CompositorNodeOutputFile")
+                if fault == "missing_alias": boundary.view.aovs.pop()
+                if fault == "new_alias": boundary.view.aovs.append(NS(name="CAT_NATIVE_Z", type="VALUE"))
+                if fault == "wrong_writer": boundary.materials[0].node_tree.nodes[0].aov_name = "unknown"
+                if fault == "missing_socket": boundary.layer.outputs.pop("CAT_NATIVE_TEAM")
+                if fault == "film": boundary.scene.render.resolution_x = 64
+                if fault == "percentage": boundary.scene.render.resolution_percentage = 50
+                def installer(capture, bpy):
+                    output, materials = boundary.install_observations(capture, bpy)
+                    if fault == "wrong_observation_order":
+                        output.inputs["diffuse_color"].links[0].from_socket = boundary.layer.outputs["GlossCol"]
+                    if fault == "metadata_false": materials["source_A"]["base_color_aov_supported"] = False
+                    if fault == "foreign_description": materials["foreign"] = materials.pop("source_A")
+                    if fault == "observation_format": output.format.file_format = "PNG"
+                    if fault == "observation_mode": output.format.color_mode = "BW"
+                    if fault == "observation_depth": output.format.color_depth = "16"
+                    if fault == "observation_codec": output.format.exr_codec = "NONE"
+                    if fault == "observation_mute": output.mute = True
+                    return output, materials
+                with patch.object(aov_probe, "install_observations", installer), self.assertRaises(RuntimeError):
+                    probe.install_response_passes(boundary.source)
+                if fault in ("film", "percentage"):
+                    self.assertEqual(boundary.outputs, []); self.assertEqual(boundary.events, [])
+                    self.assertEqual([aov.name for aov in boundary.view.aovs],
+                        ["CAT_API_Z", "CAT_API_TEAM", "CAT_API_WEIGHT"])
+
+    def test_response_flag_defaults_false_and_only_opt_in_installs_before_first_source_witness(self):
+        self.assertIs(inspect.signature(probe.source_owner).parameters["response_passes"].default, False)
+        self.assertIs(inspect.signature(probe.run_fixture).parameters["response_passes"].default, False)
+        tree = ast.parse(Path(probe.__file__).read_text())
+        factory = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "source_owner")
+        build = next(node for node in ast.walk(factory) if isinstance(node, ast.FunctionDef) and node.name == "build")
+        branch = next(node for node in build.body if isinstance(node, ast.If)
+            and any(isinstance(call, ast.Call) and ast.unparse(call.func) == "install_response_passes"
+                for call in ast.walk(node)))
+        for enabled in (False, True):
+            calls = []; source = NS()
+            def install(owner): calls.append(owner); return dict(complete=True, output_count=13)
+            exec(compile(ast.Module(body=[branch], type_ignores=[]), probe.__file__, "exec"),
+                dict(response_passes=enabled, self=source, install_response_passes=install))
+            self.assertEqual(calls, [source] if enabled else [])
+            self.assertEqual(hasattr(source, "response_contract"), enabled)
+        run = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "run_fixture")
+        source_build = next(node for node in ast.walk(run) if isinstance(node, ast.Call)
+            and ast.unparse(node.func) == "source.build")
+        snapshot = min(node.lineno for node in ast.walk(run) if isinstance(node, ast.Call)
+            and ast.unparse(node.func) == "input_snapshot")
+        self.assertLess(source_build.lineno, snapshot)
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+        end = next(index for index, node in enumerate(main.body) if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "args" for target in node.targets))
+        for flags in ([], ["--response-passes"]):
+            argv = ["probe", "--", "--source-ref", "a" * 40, "--out", "owned-out", "--start-token", "START", *flags]
+            scope = dict(argparse=argparse, Path=Path, sys=sys)
+            with patch.object(sys, "argv", argv):
+                exec(compile(ast.Module(body=main.body[:end + 1], type_ignores=[]), probe.__file__, "exec"), scope)
+            self.assertIs(scope["args"].response_passes, bool(flags))
+
     def test_exact_live_image_borrow_retains_raw_users_old_full_guard_red_current_green(self):
         boundary = ImageBorrowBoundary()
         before = boundary.witness(); before_borrow = probe.image_borrow_state(boundary.source)
@@ -648,10 +833,11 @@ class Tests(unittest.TestCase):
         branch = next(node for node in main.body if isinstance(node, ast.Try) and any(
             isinstance(call, ast.Call) and ast.unparse(call.func) == "run_fixture"
             for statement in node.body for call in ast.walk(statement)))
-        def failed_fixture(*args):
+        def failed_fixture(*args, **kwargs):
+            self.assertEqual(kwargs, dict(response_passes=False))
             raise TypeError("Object of type FakeMaterial is not JSON serializable")
         scope = dict(run_fixture=failed_fixture, bpy=None, np=None, cycles=None, out=None, stages=None,
-                     bounded_traceback=probe.bounded_traceback)
+                     bounded_traceback=probe.bounded_traceback, args=NS(response_passes=False))
         exec(compile(ast.Module(body=[branch], type_ignores=[]), probe.__file__, "exec"), scope)
         result = scope["result"]
         self.assertFalse(result["complete"])
@@ -837,11 +1023,13 @@ class Tests(unittest.TestCase):
                         self.assertIsNone(node.object)
 
     def test_budget_and_actual_job_mismatch_refuse_before_native_or_output(self):
-        for budget, actual in ((probe.MAX_JOB_BYTES + 1, None), (probe.MAX_JOB_BYTES, probe.MAX_JOB_BYTES - 1)):
-            with self.subTest(budget=budget), tempfile.TemporaryDirectory() as folder:
+        for budget, actual, response in ((probe.MAX_JOB_BYTES + 1, None, False),
+                (probe.MAX_JOB_BYTES, probe.MAX_JOB_BYTES - 1, False), (probe.MAX_JOB_BYTES + 1, None, True)):
+            with self.subTest(budget=budget, response=response), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder); token = root / "START"; out = root / "out"
                 token.write_text(json.dumps(dict(jobCommitLimitBytes=budget)))
                 argv = ["probe", "--", "--source-ref", "a" * 40, "--out", str(out), "--start-token", str(token)]
+                if response: argv.append("--response-passes")
                 events=[];pinned=[]
                 def pin(*args,**kw): events.append("pins");pinned.extend(Path(p).name for p in kw["paths"]);return {}
                 worker = NS(pin_sources=pin, source_paths=lambda: [],
@@ -855,6 +1043,8 @@ class Tests(unittest.TestCase):
                 self.assertEqual(events,["pins","START"])
                 self.assertTrue({"variant_field_probe.py","variant_materials.py","native_node_groups.py",
                     "frozen_shader_fields.py"}<=set(pinned))
+                self.assertEqual({"aov_probe.py", "transfer.py"} & set(pinned),
+                    {"aov_probe.py", "transfer.py"} if response else set())
 
     def test_source_witness_reads_raw_mesh_normals_policy_and_dormant_owner_without_slot_flips(self):
         class ID:

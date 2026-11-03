@@ -96,6 +96,71 @@ def source_shader_sentinels(tree, image, coordinate_mix):
     tree.links.new(combine.outputs[0], tree.nodes.get("Principled BSDF").inputs["Base Color"])
 
 
+def install_response_passes(source):
+    """Optional native13-output recipe on solely fixture-owned synthetic data."""
+    from types import SimpleNamespace
+    from aov_probe import install_observations, PASSES, ALBEDO
+    scene, bpy = source.scene, source.bpy
+    render = scene.render
+    need((render.resolution_x, render.resolution_y, render.resolution_percentage) == (32, 32, 100),
+        "Tiny response film must remain exactly32x32")
+    tree, view = scene.node_tree, scene.view_layers[0]
+    layers = [node for node in tree.nodes if node.type == "R_LAYERS"]
+    need(len(layers) == 1 and layers[0].scene is scene
+        and not any(node.type == "OUTPUT_FILE" for node in tree.nodes), "One unmodified tiny render layer required")
+    names = {"CAT_API_Z":"CAT_NATIVE_Z", "CAT_API_TEAM":"CAT_NATIVE_TEAM", "CAT_API_WEIGHT":"CAT_NATIVE_WEIGHT"}
+    with bpy.context.temp_override(scene=scene, view_layer=view):
+        for old, new in names.items():
+            aov = view.aovs.get(old)
+            need(aov is not None and view.aovs.get(new) is None, "Tiny native AOV aliases differ")
+            aov.name = new
+        for material in source.material_pair:
+            writers = [node for node in material.node_tree.nodes if node.type == "OUTPUT_AOV"]
+            need(len(writers) == 3 and {node.aov_name for node in writers} == set(names), "Tiny native AOV writers differ")
+            for node in writers: node.aov_name = names[node.aov_name]
+        view.use_pass_z = True
+        view.update_render_passes(); bpy.context.view_layer.update()
+        def output(mode, slots):
+            node = tree.nodes.new("CompositorNodeOutputFile"); node.base_path = str(source.out)
+            node.format.file_format, node.format.color_mode = "OPEN_EXR", mode
+            node.format.color_depth, node.format.exr_codec = "32", "ZIP"
+            node.file_slots.clear(); node.mute = False
+            for name, socket in slots:
+                need(layers[0].outputs.get(socket) is not None, "Tiny native output socket absent: " + socket)
+                slot = node.file_slots.new(name)
+                tree.links.new(layers[0].outputs[socket], node.inputs[slot.name])
+            return node
+        beauty = output("RGBA", (("rgba", "Image"),))
+        native = output("BW", (("z", "Depth"), ("zaid", "CAT_NATIVE_Z"),
+            ("team", "CAT_NATIVE_TEAM"), ("weight", "CAT_NATIVE_WEIGHT")))
+        cap = SimpleNamespace(s=scene, scratch=source.out,
+            materials={material.as_pointer():material for material in source.material_pair})
+        observations, materials = install_observations(cap, bpy)
+        need(set(materials) == {material.name for material in source.material_pair}
+            and all(row["base_color_aov_supported"] is True for row in materials.values()),
+            "Tiny response requires both actual Base Color AOV writers")
+        expected = (("Image",), ("Depth", *names.values()),
+            (*[value[1] for value in PASSES.values()], ALBEDO, "CAT_NATIVE_WEIGHT"))
+        rows = []
+        for node, mode, sockets in zip((beauty, native, observations), ("RGBA", "BW", "RGBA"), expected):
+            need(not node.mute and (node.format.file_format, node.format.color_mode,
+                node.format.color_depth, node.format.exr_codec) == ("OPEN_EXR", mode, "32", "ZIP"),
+                "Tiny13-output native format differs")
+            for slot in node.file_slots: slot.use_node_format = True
+            actual = tuple(socket.links[0].from_socket.name for socket in node.inputs
+                if len(socket.links) == 1 and socket.links[0].from_node is layers[0])
+            need(actual == sockets and len(node.inputs) == len(sockets), "Tiny13-output link order differs")
+            rows.append(dict(name=node.name, color_mode=node.format.color_mode, sockets=list(actual)))
+    render.use_border = render.use_crop_to_border = True
+    render.border_min_x = render.border_min_y = 0.; render.border_max_x = render.border_max_y = 1.
+    border = {name:getattr(render, name) for name in ("use_border", "use_crop_to_border", "border_min_x",
+        "border_max_x", "border_min_y", "border_max_y")}
+    return primitive(dict(complete=True, output_count=sum(len(row["sockets"]) for row in rows), outputs=rows,
+        installer="aov_probe.install_observations", materials=materials,
+        crop=dict(width=render.resolution_x, height=render.resolution_y,
+            canvas=[render.resolution_x, render.resolution_y], origin=[0, 0], actual_native_border=border)))
+
+
 def image_borrow_state(source, builder=None):
     """Qualify the fixture's exact source/copy texture references in native Main."""
     image = source.texture_image
@@ -294,7 +359,7 @@ def create_source_sequencer(scene):
     return state
 
 
-def source_owner(bpy, np, cycles, out):
+def source_owner(bpy, np, cycles, out, *, response_passes=False):
     from eevee_api_probe import EeveeAPIFixture
     from cycles_callback_probe import Fixture
     from cycles_readback_probe import ReadbackFixture
@@ -367,6 +432,7 @@ def source_owner(bpy, np, cycles, out):
                 self.render_layer.layer = self.scene.view_layers[0].name
                 bpy.context.view_layer.update()
             self_layer(self.scene)
+            if response_passes: self.response_contract = install_response_passes(self)
 
         def close(self):
             if self.coordinate_nodes:
@@ -390,7 +456,8 @@ def source_owner(bpy, np, cycles, out):
 
 
 def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
-                factory_snapshot=None, input_snapshot=None, read_bindings=None, check_layer=None):
+                factory_snapshot=None, input_snapshot=None, read_bindings=None, check_layer=None,
+                response_passes=False):
     if api is None:
         import frozen_pose as api
     make_source = make_source or source_owner
@@ -437,8 +504,13 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
 
     try:
         stage("frozen_api.before_source")
-        source = make_source(bpy, np, cycles, out)
+        source = make_source(bpy, np, cycles, out, **({"response_passes":True} if response_passes else {}))
         source.build(); result["phase_order"].append("source_built")
+        if response_passes:
+            result["response_passes"] = primitive(source.response_contract)
+            need(result["response_passes"]["complete"] and result["response_passes"]["output_count"] == 13,
+                "Tiny response output preparation incomplete")
+            result["crop"] = primitive(result["response_passes"]["crop"])
         result["synthetic_texture_file_before"] = texture_file_state(texture_path)
         result["source_sequencer_before"] = primitive(api.sequencer_contract(source.scene))
         result["source_image_borrow_before"] = image_borrow_state(source)
@@ -597,6 +669,7 @@ def main():
     parser = argparse.ArgumentParser()
     for name in ("start-token", "out"): parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--response-passes", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
     from material_probe import await_start
@@ -604,6 +677,7 @@ def main():
     extra = [HERE / name for name in ("frozen_pose_probe.py", "frozen_pose.py", "eevee_api_probe.py",
         "cycles_readback_probe.py", "cycles_callback_probe.py", "cycles_readback.py", "execution_inputs.py",
         "variant_field_probe.py", "variant_materials.py", "native_node_groups.py", "frozen_shader_fields.py")]
+    if args.response_passes: extra += [HERE / name for name in ("aov_probe.py", "transfer.py")]
     pins = pin_sources(args.source_ref, paths=source_paths() + extra)
     execution = ExecutionInputs(ROOT, args.source_ref, "lance_walk")
     await_start(args.start_token)
@@ -624,7 +698,7 @@ def main():
     official = primitive(official_signature(bpy, cycles))
     stages = StageLog(out / "stages.jsonl", sample)
     try:
-        result = run_fixture(bpy, np, cycles, out, stages)
+        result = run_fixture(bpy, np, cycles, out, stages, response_passes=args.response_passes)
     except BaseException as error:
         result = dict(complete=False, errors=["fixture entry: " + repr(error)], cleanup_errors=[],
             source_ownership_unverified=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
