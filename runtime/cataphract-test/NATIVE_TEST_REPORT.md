@@ -160,3 +160,76 @@ Exact audit evidence and input pins:
 
 - `_work/cataphract-first-test-dds-20261103/benchmark_dds_g0_3/INDEPENDENT_CLOSED_READBACK.json`, SHA964b1db013fb21b4086504dd82f28227bb4f2c2e7cde027ac5598d0fa23ca86f.
 - `_work/cataphract-first-test-dds-20261103/native_dds_s1_2/INDEPENDENT_CLOSED_READBACK.json`, SHAc088acb601b4d062beac0024362302092da61a7a92e986d30dc041f1cacd3a78.
+## 2026-11-03 paired PNG/DDS observations — same 0.1.1 DLL, QA pending
+
+The later paired run now supplies a fresh PNG observation; earlier notes saying
+no fresh PNG launch existed describe the earlier sessions only. Coordinator
+source `7a9e5e0e825c8bb02d471556eb0e70d2c3752888` completed exactly four launches:
+PNG G0/S1, followed by DDS G0/S1. Cat runtime stayed source `23010213592674f1af108d102e726c2bbe78bfef`/
+DLL `e50623df...`; selftest stayed source `15950157...`/DLL `7eb7fc50...` and SE2.14.3
+stayed `5cb1c33b...`. The first f179 attempt's import failure occurred before
+withdrawal or game dispatch and remains preserved; it is not a native test.
+
+Only the 233 DDS bank files were withdrawn through the maintained locked rollback;
+DLL/info, original 232 PNG files and other plugins/configs stayed protected. The
+maintained installer restored the exact bank before the DDS runs. All four games
+exited naturally with code0 and restored all six runner steps, with no memory-floor
+abort or user-desktop window. Independently compared before/after hash maps match
+all 5257 PNG-route files and 5490 DDS-route files; 5111 other listing entries match.
+The final independent bank readback matches all 233 hashes/833,275,485B/no extras,
+DLL/info remain exact and the lock is free. Final static native ABI is 34 targets,
+0 broken/0 errors/14 existing warnings with 370/370 SE patterns matched.
+
+| Observed metric | PNG | DDS |
+|---|---:|---:|
+| G0 launch→first-menu polling bounds |29.048–29.313s|28.887–29.151s|
+| G0 game peak OS working set |4.010GiB|3.916GiB|
+| G0 job peak committed memory |8.471GiB|8.358GiB|
+| S1 game peak OS working set |4.662GiB|4.581GiB|
+| S1 job peak polled working set |4.443GiB|4.337GiB|
+| S1 job peak committed memory |10.326GiB|9.965GiB|
+| S1 placement windows over100ms |11|4|
+| S1 worst Byzantine window |256.343ms|152.653ms|
+
+The menu polling intervals overlap; the bounded PNG-minus-DDS interval is
+−0.103 to +0.426 s, not a confidence interval or resolved startup improvement.
+Whole-process peak WS was lower 2.33% in this DDS G0 and 1.74% in this DDS S1.
+These are single ordered observations, **not established DDS memory savings**:
+G0 requests no observed Cat pages, and host/cache/order/random action work differs.
+
+Both S1 runs placed 69 units, including three Cats. DDS logged 212 successful header
+checks and 24 successful reads, hashes, upload calls/returns and texture-load returns:
+12 colour/mask pairs across lance_rest (5), mace_rest (3), lance_cheer (1) and
+mace_rare_rest (3). Uploaded payload was85,983,232B (82MiB); read/hash input each
+85,986,784B. Inclusive outer texture-load sum/max was216.244/21.670ms; read
+123.521/17.964ms, hash58.475/5.796ms and upload-call31.571/2.028ms. Do not add
+nested totals. This proves those requests/returns, not all 106 pairs uploaded,
+GPU completion or pixels.
+
+The PNG path has no equivalent per-page phase instrumentation: its page/byte
+counts are **unknown**, not zero. The third Cat changed mace_rest→lance_rest;
+PNG also observed mace_cheer whereas DDS did not. Legacy Units horse coats and
+body pages varied, with 25,952,552 B fewer unrelated legacy reads in DDS. Cat window
+maxima were228.449/240.665/256.343ms in PNG and93.389/149.514/84.333ms in DDS.
+No compression-only benefit or sole frame cause follows. The four actual DDS
+slow windows were Sentinel#42 152.653ms, Cataphract#49 149.514ms, Border Rider#63 110.599ms, Hoplite#68 113.858ms; all raw windows remain in the audit.
+
+Raw QA stays **FAIL**: Animals in every run; both G0 gates still count the five
+known BR exception/quotation blocks; PERF-02 remains failed in both S1 runs.
+PNG S1 ended 106 PASS/2 FAIL/6 optional SKIP; DDS 105 PASS/2 FAIL/7 optional SKIP, with
+0 required SKIP. DDS added Cataphract and IconBearer preview(#2) skips and removed
+the Knight preview(#2) skip; this does not establish a DDS-caused preview change.
+Native null-read reports/dumps were retained despite clean continuation, without
+cause or method attribution. No verdict filter or resource guard was relaxed.
+
+Root's User/Machine PATH and two DOTNET-setting type/hash snapshots were unchanged
+from 23:36:47 UTC to 23:48:36 UTC. This bounded observation does not cover the first
+withdrawal build, which preceded the first snapshot. No environment values are
+published. Runtime status remains `INSTALLED_NATIVE_QA_PENDING`; author appearance,
+feel, input and audio acceptance remain pending.
+
+Evidence under `_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/`:
+
+- `INDEPENDENT_PAIRED_CLOSED_READBACK.json`, SHA`efcea0833fc22b7f4a95a9007570de8880df94bcc46e55f5c54cb233f5f61741`; exact inputs, all slow windows, raw failures and skip details.
+- `INDEPENDENT_FINAL_STATE.json`, SHA`febd0c4bbb5c0d9cd3b0c0d460f7f4f5251210d867ba7aeaf996e95b2e00feed`; independent final233 hashes and actual native ABI.
+- `restore-receipts/20261103-174017.json`, SHA`1b02d94aa5f351412843800bccb35f2a43f4721b8382802e29aac63d7a8b9acb`; actual233-file restoration.

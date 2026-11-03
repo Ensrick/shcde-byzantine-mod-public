@@ -274,5 +274,530 @@
       "sha256": "e48433ccd0ab80678903110ab6de45c86b315be67798d04d66961ed22449338c"
     },
     "timing_observation": "Same-run/Stopwatch10MHz/thread1 clipped union: Cat window48 frame8561(153.9309ms) has0observedCatDDS overlap; frame8563(151.4922ms) has15.1300ms CatDDS outer-load union; window50 frame8772(167.5723ms Stopwatch,167.5849ms Unity maximum) has0observedCatDDS overlap. Uninstrumented Cat/other work remains unknown; no CPU/GPU/sole-cause attribution."
+  },
+  "latest_observation": "paired_png_dds_observation",
+  "paired_png_dds_observation": {
+    "state": "FOUR_RUNS_CLOSED_RAW_QA_FAIL_RETAINED",
+    "coordinator_source_commit": "7a9e5e0e825c8bb02d471556eb0e70d2c3752888",
+    "runtime_source_unchanged": "23010213592674f1af108d102e726c2bbe78bfef",
+    "runtime_dll_unchanged": "e50623df2acd67edba180638e640d99d3e97785581bd0323919d66f1f4f0e4b0",
+    "harness_source": "159501574fb7a81ff6cd33510ce802ffae179ee9",
+    "harness_dll_sha256": "7eb7fc508e0c21f76ad23d49e096554402a132680172d10cbbd336ee9a7fcd57",
+    "bank_withdrawal_scope": "233 original art_dds targets only; DLL/info/original232 PNG files/config/dependencies protected",
+    "actual_restoration_receipt": {
+      "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/restore-receipts/20261103-174017.json",
+      "sha256": "1b02d94aa5f351412843800bccb35f2a43f4721b8382802e29aac63d7a8b9acb",
+      "bytes": 79573
+    },
+    "independent_evidence": {
+      "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/INDEPENDENT_PAIRED_CLOSED_READBACK.json",
+      "sha256": "efcea0833fc22b7f4a95a9007570de8880df94bcc46e55f5c54cb233f5f61741",
+      "bytes": 108908
+    },
+    "final_target_abi_evidence": {
+      "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/INDEPENDENT_FINAL_STATE.json",
+      "sha256": "febd0c4bbb5c0d9cd3b0c0d460f7f4f5251210d867ba7aeaf996e95b2e00feed",
+      "bytes": 1029
+    },
+    "runs": {
+      "png_g0": {
+        "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/png_g0/run-20261103-173518",
+        "run_id": "byz-20261103-173522-daccec",
+        "raw_overall": "OVERALL FAIL",
+        "driver_end": {
+          "schema": "byz-selftest/1",
+          "run": "byz-20261103-173522-daccec",
+          "type": "end",
+          "status": "FAIL",
+          "pass": 9,
+          "fail": 1,
+          "skip": 0,
+          "required_skip": 0,
+          "incomplete": "",
+          "utc": "2026-11-03T23:36:20.092Z"
+        },
+        "resources_bytes": {
+          "LaunchAtUtc": "2026-11-03T23:35:42.0078987Z",
+          "ExitAtUtc": "2026-11-03T23:36:21.0289192Z",
+          "PeakWs": 4305199104,
+          "PeakJobWs": 4303233024,
+          "Peak": 9095249920,
+          "Cap": 16998203392,
+          "MemoryFloor": null
+        },
+        "restoration": {
+          "steps": 6,
+          "actions": 31,
+          "hashCount": 5257,
+          "listingCount": 5111,
+          "mapsIndependentlyExact": true,
+          "lockReleased": true,
+          "nativeAbi": [
+            "PASS [runner] AbiCheck --native after the run: before: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings.; after: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings."
+          ]
+        },
+        "placement_count": 0,
+        "windows_over100ms": [],
+        "optional_skip_names": [],
+        "menu_poll_interval_seconds": [
+          29.0479864,
+          29.3127418
+        ],
+        "nearest_menu_sample": {
+          "launchSeconds": 29.3138194,
+          "privateBytes": 6883233792,
+          "workingSetBytes": 3803488256,
+          "processPeakWorkingSetBytes": 3833851904
+        },
+        "collector_data_complete": true,
+        "collector_source_stable": true
+      },
+      "png_s1": {
+        "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/png_s1/run-20261103-173712",
+        "run_id": "byz-20261103-173717-71179d",
+        "raw_overall": "OVERALL FAIL",
+        "driver_end": {
+          "schema": "byz-selftest/1",
+          "run": "byz-20261103-173717-71179d",
+          "type": "end",
+          "status": "FAIL",
+          "pass": 106,
+          "fail": 2,
+          "skip": 6,
+          "required_skip": 0,
+          "incomplete": "",
+          "utc": "2026-11-03T23:39:29.649Z"
+        },
+        "resources_bytes": {
+          "LaunchAtUtc": "2026-11-03T23:37:35.6508359Z",
+          "ExitAtUtc": "2026-11-03T23:39:30.7119180Z",
+          "PeakWs": 5005787136,
+          "PeakJobWs": 4771151872,
+          "Peak": 11086999552,
+          "Cap": 16623869952,
+          "MemoryFloor": null
+        },
+        "restoration": {
+          "steps": 6,
+          "actions": 31,
+          "hashCount": 5257,
+          "listingCount": 5111,
+          "mapsIndependentlyExact": true,
+          "lockReleased": true,
+          "nativeAbi": [
+            "PASS [runner] AbiCheck --native after the run: before: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings.; after: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings."
+          ]
+        },
+        "placement_count": 69,
+        "windows_over100ms": [
+          {
+            "i": 42,
+            "label": "Sentinel",
+            "call_ms": 0.0772,
+            "max_frame_ms": 134.3845,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 48,
+            "label": "Cataphract",
+            "call_ms": 3.2916000000000003,
+            "max_frame_ms": 228.4492,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 49,
+            "label": "Cataphract",
+            "call_ms": 0.08940000000000001,
+            "max_frame_ms": 240.6651,
+            "frames_over100": 3,
+            "frames_over_limit": 3
+          },
+          {
+            "i": 50,
+            "label": "Cataphract",
+            "call_ms": 0.077,
+            "max_frame_ms": 256.3433,
+            "frames_over100": 2,
+            "frames_over_limit": 2
+          },
+          {
+            "i": 51,
+            "label": "IconBearer",
+            "call_ms": 0.1647,
+            "max_frame_ms": 176.9222,
+            "frames_over100": 2,
+            "frames_over_limit": 2
+          },
+          {
+            "i": 55,
+            "label": "Varangian (danish_axe)",
+            "call_ms": 0.0978,
+            "max_frame_ms": 121.004,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 60,
+            "label": "Varangian (one_hand_axe)",
+            "call_ms": 0.0648,
+            "max_frame_ms": 133.3737,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 61,
+            "label": "Varangian (one_hand_axe)",
+            "call_ms": 0.0692,
+            "max_frame_ms": 123.5844,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 63,
+            "label": "Border Rider",
+            "call_ms": 1.9829,
+            "max_frame_ms": 112.0034,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 66,
+            "label": "Hoplite",
+            "call_ms": 0.1618,
+            "max_frame_ms": 105.09070008993149,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 67,
+            "label": "Hoplite",
+            "call_ms": 0.07440000000000001,
+            "max_frame_ms": 100.592,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          }
+        ],
+        "optional_skip_names": [
+          "S1 editor placement preview (#2): Varangian (sword_shield)",
+          "S1 editor placement preview (#2): Varangian (one_hand_axe)",
+          "S1 editor placement preview (#2): Hoplite",
+          "S1 editor placement preview (#2): Skirmisher",
+          "S1 editor placement preview (#2): Knight",
+          "S1 speed outcome (travel)"
+        ]
+      },
+      "dds_g0": {
+        "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/dds_g0/run-20261103-174117",
+        "run_id": "byz-20261103-174122-1096a3",
+        "raw_overall": "OVERALL FAIL",
+        "driver_end": {
+          "schema": "byz-selftest/1",
+          "run": "byz-20261103-174122-1096a3",
+          "type": "end",
+          "status": "FAIL",
+          "pass": 9,
+          "fail": 1,
+          "skip": 0,
+          "required_skip": 0,
+          "incomplete": "",
+          "utc": "2026-11-03T23:42:20.400Z"
+        },
+        "resources_bytes": {
+          "LaunchAtUtc": "2026-11-03T23:41:42.1070321Z",
+          "ExitAtUtc": "2026-11-03T23:42:21.5291295Z",
+          "PeakWs": 4204728320,
+          "PeakJobWs": 4190715904,
+          "Peak": 8974839808,
+          "Cap": 17195204608,
+          "MemoryFloor": null
+        },
+        "restoration": {
+          "steps": 6,
+          "actions": 32,
+          "hashCount": 5490,
+          "listingCount": 5111,
+          "mapsIndependentlyExact": true,
+          "lockReleased": true,
+          "nativeAbi": [
+            "PASS [runner] AbiCheck --native after the run: before: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings.; after: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings."
+          ]
+        },
+        "placement_count": 0,
+        "windows_over100ms": [],
+        "optional_skip_names": [],
+        "menu_poll_interval_seconds": [
+          28.8867915,
+          29.1513606
+        ],
+        "nearest_menu_sample": {
+          "launchSeconds": 29.1528044,
+          "privateBytes": 6781566976,
+          "workingSetBytes": 3626033152,
+          "processPeakWorkingSetBytes": 3653238784
+        },
+        "collector_data_complete": true,
+        "collector_source_stable": true
+      },
+      "dds_s1": {
+        "path": "_work/cataphract-first-test-dds-20261103/paired_actual_20261103_2/dds_s1/run-20261103-174326",
+        "run_id": "byz-20261103-174331-4f42c4",
+        "raw_overall": "OVERALL FAIL",
+        "driver_end": {
+          "schema": "byz-selftest/1",
+          "run": "byz-20261103-174331-4f42c4",
+          "type": "end",
+          "status": "FAIL",
+          "pass": 105,
+          "fail": 2,
+          "skip": 7,
+          "required_skip": 0,
+          "incomplete": "",
+          "utc": "2026-11-03T23:45:45.806Z"
+        },
+        "resources_bytes": {
+          "LaunchAtUtc": "2026-11-03T23:43:51.5522342Z",
+          "ExitAtUtc": "2026-11-03T23:45:46.7882044Z",
+          "PeakWs": 4918636544,
+          "PeakJobWs": 4656406528,
+          "Peak": 10699530240,
+          "Cap": 17222987776,
+          "MemoryFloor": null
+        },
+        "restoration": {
+          "steps": 6,
+          "actions": 32,
+          "hashCount": 5490,
+          "listingCount": 5111,
+          "mapsIndependentlyExact": true,
+          "lockReleased": true,
+          "nativeAbi": [
+            "PASS [runner] AbiCheck --native after the run: before: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings.; after: PASS: 34 assemblies link against SE 2.14.3.0; 14 warnings."
+          ]
+        },
+        "placement_count": 69,
+        "windows_over100ms": [
+          {
+            "i": 42,
+            "label": "Sentinel",
+            "call_ms": 0.1272,
+            "max_frame_ms": 152.6528,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 49,
+            "label": "Cataphract",
+            "call_ms": 0.09910000000000001,
+            "max_frame_ms": 149.5142,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 63,
+            "label": "Border Rider",
+            "call_ms": 1.8859000000000001,
+            "max_frame_ms": 110.5993,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          },
+          {
+            "i": 68,
+            "label": "Hoplite",
+            "call_ms": 0.0577,
+            "max_frame_ms": 113.85759711265564,
+            "frames_over100": 1,
+            "frames_over_limit": 1
+          }
+        ],
+        "optional_skip_names": [
+          "S1 editor placement preview (#2): Cataphract",
+          "S1 editor placement preview (#2): IconBearer",
+          "S1 editor placement preview (#2): Varangian (sword_shield)",
+          "S1 editor placement preview (#2): Varangian (one_hand_axe)",
+          "S1 editor placement preview (#2): Hoplite",
+          "S1 editor placement preview (#2): Skirmisher",
+          "S1 speed outcome (travel)"
+        ]
+      }
+    },
+    "observed_memory_comparisons_not_causal_savings": {
+      "g0": {
+        "PeakWs": {
+          "png": 4305199104,
+          "dds": 4204728320,
+          "observedDdsReductionPercent": 2.3337081880057897
+        },
+        "PeakJobWs": {
+          "png": 4303233024,
+          "dds": 4190715904,
+          "observedDdsReductionPercent": 2.6147112966569352
+        },
+        "Peak": {
+          "png": 9095249920,
+          "dds": 8974839808,
+          "observedDdsReductionPercent": 1.3238790913839948
+        }
+      },
+      "s1": {
+        "PeakWs": {
+          "png": 5005787136,
+          "dds": 4918636544,
+          "observedDdsReductionPercent": 1.740996762991398
+        },
+        "PeakJobWs": {
+          "png": 4771151872,
+          "dds": 4656406528,
+          "observedDdsReductionPercent": 2.4049820059888427
+        },
+        "Peak": {
+          "png": 11086999552,
+          "dds": 10699530240,
+          "observedDdsReductionPercent": 3.4948076815796703
+        }
+      }
+    },
+    "g0_menu_polling_bounds": {
+      "pngSeconds": [
+        29.0479864,
+        29.3127418
+      ],
+      "ddsSeconds": [
+        28.8867915,
+        29.1513606
+      ],
+      "pngMinusDdsBoundsSeconds": [
+        -0.10337420000000108,
+        0.4259503000000002
+      ],
+      "pollingBoundsNotConfidenceIntervals": true
+    },
+    "dds_cat_uploads": {
+      "headers": 212,
+      "textures": 24,
+      "color_mask_pairs": 12,
+      "payload_bytes": 85983232,
+      "read_and_hash_bytes_each": 85986784,
+      "action_pages": {
+        "lance_rest": [
+          "page0.dds",
+          "page1.dds",
+          "page2.dds",
+          "page3.dds",
+          "page4.dds"
+        ],
+        "mace_rest": [
+          "page0.dds",
+          "page1.dds",
+          "page2.dds"
+        ],
+        "lance_cheer": [
+          "page0.dds"
+        ],
+        "mace_rare_rest": [
+          "page0.dds",
+          "page1.dds",
+          "page2.dds"
+        ]
+      },
+      "stage_metrics": {
+        "cat-dds-header": {
+          "count": 212,
+          "elapsedSumMs": 135.8311,
+          "elapsedMaxMs": 1.8925,
+          "bytes": 0,
+          "payloadBytes": 0,
+          "lines": [
+            6927,
+            7138
+          ]
+        },
+        "read": {
+          "count": 24,
+          "elapsedSumMs": 123.5207,
+          "elapsedMaxMs": 17.9639,
+          "bytes": 85986784,
+          "payloadBytes": 0,
+          "lines": [
+            12214,
+            14251
+          ]
+        },
+        "hash": {
+          "count": 24,
+          "elapsedSumMs": 58.475,
+          "elapsedMaxMs": 5.7963,
+          "bytes": 85986784,
+          "payloadBytes": 0,
+          "lines": [
+            12215,
+            14252
+          ]
+        },
+        "upload_call": {
+          "count": 24,
+          "elapsedSumMs": 31.5706,
+          "elapsedMaxMs": 2.0279,
+          "bytes": 0,
+          "payloadBytes": 85983232,
+          "lines": [
+            12216,
+            14253
+          ]
+        },
+        "upload": {
+          "count": 24,
+          "elapsedSumMs": 32.2629,
+          "elapsedMaxMs": 2.0583,
+          "bytes": 0,
+          "payloadBytes": 85983232,
+          "lines": [
+            12217,
+            14254
+          ]
+        },
+        "texture-load": {
+          "count": 24,
+          "elapsedSumMs": 216.244,
+          "elapsedMaxMs": 21.6698,
+          "bytes": 0,
+          "payloadBytes": 0,
+          "lines": [
+            12218,
+            14255
+          ]
+        }
+      },
+      "nested_stage_totals_must_not_be_added": true
+    },
+    "png_cat_read_hash_upload_page_counts": "Unknown: existing PNG route has no phase instrumentation. Not zero.",
+    "action_and_legacy_coat_confounds": "Third Cat mace_rest\u2192lance_rest; PNG included mace_cheer, DDS did not. Legacy Units coats/pages changed; DDS had25952552B fewer unrelated legacy Units reads. First-test bank page work is not proven matched.",
+    "optional_skip_changes": {
+      "addedDDS": [
+        "S1 editor placement preview (#2): Cataphract",
+        "S1 editor placement preview (#2): IconBearer"
+      ],
+      "removedDDS": [
+        "S1 editor placement preview (#2): Knight"
+      ]
+    },
+    "raw_failures": "Animals all4; known five BR exception blocks counted by G0 gates; PERF-02 both S1; native null-read reports/dumps retained despite natural exit0. No gate relaxed.",
+    "final_state": "Exact233 DDS hashes/833275485B/no extras, current DLL/info unchanged, shared lock free; final static native ABI34targets/0broken/0errors/14existingwarnings and370/370patterns.",
+    "environment": {
+      "ownerObservedUnchanged": true,
+      "fromUtc": "2026-11-03T23:36:47.008369+00:00",
+      "toUtc": "2026-11-03T23:48:36.800247+00:00",
+      "scope": "User/Machine PATH and two DOTNET flags; first withdrawal build preceded first snapshot"
+    },
+    "limits": [
+      "Single ordered PNG then DDS observation per mode, not a controlled speedup claim.",
+      "G0 observed no Cat page loads; whole-process differences are not Cat-format causality.",
+      "PNG Cat page/byte work is uninstrumented and unknown, not zero.",
+      "S1 action/legacy horse-coat and page work differ. No matched compression-only, CPU/GPU or sole-cause attribution.",
+      "Raw Animals/PERF/known G0 BR exception failures and native reports retained; author acceptance pending.",
+      "Parent reported coordinator process closed0; reviewer controlled no game/installer process."
+    ],
+    "author_visual_audio_input_acceptance": false
   }
 }
