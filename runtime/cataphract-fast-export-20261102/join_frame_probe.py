@@ -10,10 +10,11 @@ from pathlib import Path
 import subprocess
 import sys
 
-import join_probe as base
-
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+sys.path.insert(0,str(HERE))
+import join_probe as base
+
 GRIP=((.23726995289325714,-.027642158791422844,.5944303274154663,.4179867208003998),
       (.4123499393463135,.46903082728385925,-.1427805870771408,-.4364639222621918),
       (-.42904478311538696,.4354934096336365,.1915065348148346,1.6752036809921265),
@@ -179,7 +180,7 @@ def main():
     parser=argparse.ArgumentParser()
     for name in ('start-token','out'):parser.add_argument('--'+name,required=True,type=Path)
     parser.add_argument('--source-ref',required=True)
-    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);sys.path.insert(0,str(HERE))
+    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     import assembly_probe
     sources=assembly_probe.committed_sources(args.source_ref);raw={}
     for path in (Path(__file__).resolve(),HERE/'join_probe.py'):

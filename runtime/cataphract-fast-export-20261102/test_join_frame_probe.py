@@ -1,7 +1,10 @@
 """Finite geometry/strict-gate/owned-frame control flow; no Blender simulation claim."""
 import ast
 import copy
+import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 from types import SimpleNamespace as NS
 import unittest
@@ -35,6 +38,27 @@ class Obj:
 
 
 class Tests(unittest.TestCase):
+    def test_cold_runpy_entry_from_repository_cwd_finds_only_its_local_helper(self):
+        code=r'''
+import json,runpy,sys
+from pathlib import Path
+script=Path(sys.argv[1]).resolve();root=Path(sys.argv[2]).resolve()
+assert Path.cwd()==root
+sys.path=[entry for entry in sys.path if Path(entry or '.').resolve() not in (root,script.parent)]
+assert 'join_probe' not in sys.modules and 'join_frame_probe' not in sys.modules
+assert all(Path(entry or '.').resolve()!=script.parent for entry in sys.path)
+namespace=runpy.run_path(str(script),run_name='cold_join_frame_entry')
+assert Path(namespace['base'].__file__).resolve()==script.parent/'join_probe.py'
+assert 'bpy' not in sys.modules
+print(json.dumps(dict(cold=True,helper_local=True,native_imported=False)))
+'''
+        env=dict(os.environ);env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None)
+        root=HERE.parents[1]
+        result=subprocess.run([sys.executable,'-I','-c',code,str(HERE/'join_frame_probe.py'),str(root)],
+            cwd=root,env=env,capture_output=True,text=True,timeout=15)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(json.loads(result.stdout),dict(cold=True,helper_local=True,native_imported=False))
+
     def test_finite_fixture_preserves_real_nonidentity_frame_and_thin_triangle(self):
         self.assertEqual(subject.points('skinny'),[(0.,0.,0.),(.01,.005,.003),(.011,.00551,.0033)])
         np.testing.assert_allclose(np.array(subject.points('offset_skinny'))-subject.points('skinny'),
