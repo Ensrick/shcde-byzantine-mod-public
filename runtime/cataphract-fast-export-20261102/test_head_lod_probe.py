@@ -744,6 +744,31 @@ class StackFixtureTests(unittest.TestCase):
                 self.assertNotIn("user_map",events)
                 self.assertNotIn("stage_construct",events)
 
+    def test_dirty_unused_hybrid_batch_is_omitted_but_loaded_exact_file_refuses_before_append(self):
+        unused={Path(probe.__file__).with_name(name).resolve() for name in ("hybrid_batch.py","render_catalog.py")}
+        for active,loaded in ((path,loaded) for path in sorted(unused) for loaded in (False,True)):
+            with self.subTest(active=active.name,loaded=loaded),tempfile.TemporaryDirectory() as directory:
+                options,events,main,modules,expected=self.fixture(directory)
+                hbp=modules["hybrid_batch_probe"]
+                hbp.source_paths=lambda:[Path(probe.__file__),*sorted(unused)]
+                pinned=[]
+                def pin_sources(ref,*,paths):
+                    paths=[Path(path).resolve() for path in paths];pinned.extend(paths)
+                    if unused.intersection(paths):raise AssertionError("Dirty unused pool/catalog must not be pinned by fixture")
+                    return {"runtime/cataphract-fast-export-20261102/head_lod_probe.py":{"sha256":"fake_source_pin"}}
+                hbp.pin_sources=pin_sources
+                if loaded:modules["fixture_loaded_pool_or_catalog_alias"]=NS(__file__=str(active))
+                with patch.dict(sys.modules,modules),patch.object(probe,"file_sha",return_value=expected),patch.object(sys,"stdout",io.StringIO()):
+                    if loaded:
+                        with self.assertRaisesRegex(RuntimeError,"loaded|exclude|fixture"):
+                            probe.source_stack_probe(options)
+                        self.assertNotIn("libraries_load",events)
+                    else:
+                        self.assertTrue(probe.source_stack_probe(options)["complete"])
+                        self.assertIn("libraries_load",events)
+                        self.assertTrue(pinned)
+                        self.assertTrue(unused.isdisjoint(pinned))
+
     def test_append_only_actual_stack_result_is_distinct_from_eligibility_and_closure_is_removed(self):
         for mode in ("eligible","unsupported"):
             with self.subTest(mode=mode),tempfile.TemporaryDirectory() as directory:

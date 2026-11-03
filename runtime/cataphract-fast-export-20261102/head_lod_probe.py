@@ -513,12 +513,22 @@ def run_copy_fixture(target,bpy,np,out,stages,*,appended_ids):
     return result
 
 
+def fixture_source_paths(paths):
+    """Exclude only two unexecuted pool modules; refuse any actual import."""
+    unused={(HERE/name).resolve() for name in ("hybrid_batch.py","render_catalog.py")}
+    for module in list(sys.modules.values()):
+        filename=getattr(module,"__file__",None)
+        if isinstance(filename,str) and Path(filename).name in ("hybrid_batch.py","render_catalog.py"):
+            if Path(filename).resolve() in unused:raise RuntimeError("Source-only fixture forbids loaded "+Path(filename).name)
+    return [Path(path) for path in paths if Path(path).resolve() not in unused]
+
+
 def source_stack_probe(args,*,evaluate=False):
     """Append only the saved head and inspect eligibility, without a Capture/render."""
     from hybrid_batch_probe import validate_paths,pin_sources,source_paths,current_memory_sampler,StageLog
     from material_probe import await_start
     out,_,_=validate_paths(args.out,args.scratch,args.cache)
-    paths=source_paths()+[Path(__file__),HERE/"variant_field_probe.py"]
+    paths=fixture_source_paths(source_paths())+[Path(__file__),HERE/"variant_field_probe.py"]
     pins=pin_sources(args.source_ref,paths=paths)
     await_start(args.start_token)
     budget=json.loads(args.start_token.read_text(encoding="utf-8"))["jobCommitLimitBytes"]
@@ -535,6 +545,7 @@ def source_stack_probe(args,*,evaluate=False):
     out.mkdir(parents=True,exist_ok=True);stages=StageLog(out/"stages.jsonl",sample)
     result=dict(schema="cat-head-copy-baseline/1" if evaluate else "cat-head-saved-stack-eligibility/1",complete=False,eligible=False,
         source_ref=args.source_ref,source_files=pins,scene=item["scene"],scene_sha256=item["sha256"],
+        unused_sources_excluded=["hybrid_batch.py","render_catalog.py"],
         target=TARGET,hard_job_limit_bytes=budget,memory_startup=startup,render_attempts=0,
         original_assets_written=False,promoted=False,quality_equivalence_verified=False,errors=[],cleanup={})
     bpy=None;before=None;owned=[]
@@ -585,7 +596,7 @@ def source_stack_probe(args,*,evaluate=False):
             loaded=[Path(module.__file__) for module in list(sys.modules.values())
                 if isinstance(getattr(module,"__file__",None),str) and Path(module.__file__).is_relative_to(parent.ROOT)
                 and Path(module.__file__).suffix==".py"]
-            pins.update(pin_sources(args.source_ref,paths=loaded))
+            pins.update(pin_sources(args.source_ref,paths=fixture_source_paths(loaded)))
             if pin_sources(args.source_ref,paths=[parent.ROOT/p for p in pins])!=pins:
                 raise RuntimeError("Eligibility sources changed")
         except BaseException as error:result["complete"]=False;result["errors"].append(repr(error))
