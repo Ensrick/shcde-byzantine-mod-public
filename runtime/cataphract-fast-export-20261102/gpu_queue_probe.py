@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import traceback
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -109,6 +110,40 @@ def append_function(path, bpy):
     return namespace["append_materials"]
 
 
+def image_user_proof(owner, tree, bpy):
+    """ImageUser has RNA but no custom-property storage in pinned Blender4.4.
+
+    Keep the complete public pointer closure; never call its unsupported items().
+    The saved source DNA scene pointer is zero (separate dependency proof). This
+    runtime RNA contract does not inspect private DNA or invent a scene getter.
+    """
+    need(isinstance(owner,bpy.types.ImageUser) and owner.bl_rna.identifier=="ImageUser"
+        and pointer(owner.id_data)==pointer(tree), "Exact owned ImageUser RNA required")
+    scene_exposed=False
+    for prop in owner.bl_rna.properties:
+        if prop.type!="POINTER":continue
+        value=getattr(owner,prop.identifier)
+        if prop.identifier=="rna_type":
+            need(prop.is_readonly is True and getattr(prop.fixed_type,"identifier",None)=="Struct"
+                and pointer(value)==pointer(owner.bl_rna),"ImageUser schema identity changed")
+        elif prop.identifier=="id_data":
+            need(pointer(value)==pointer(tree),"Foreign ImageUser owner")
+        elif prop.identifier=="scene":
+            scene_exposed=True
+            need(value is None,"Foreign ImageUser scene")
+        else:need(False,"Unknown ImageUser pointer: "+prop.identifier)
+    return dict(scalars=scalar_settings(owner),scene_pointer_exposed=scene_exposed,
+        private_scene_not_inspected=True,custom_properties_supported=False)
+
+
+def bounded_exception(error):
+    raw="".join(traceback.format_exception(type(error),error,error.__traceback__,limit=-12)).encode("utf-8")
+    limit=16384
+    if len(raw)<=limit:return raw.decode("utf-8")
+    prefix=b"[traceback tail; bounded to16384UTF8bytes]\n"
+    return prefix.decode()+raw[-(limit-len(prefix)):].decode("utf-8",errors="ignore")
+
+
 def material_proof(material, images, bpy):
     from shield_library_cache import _pointers, _properties
     tree = material.node_tree
@@ -138,6 +173,7 @@ def material_proof(material, images, bpy):
     need(len(outputs) == 1 and outputs[0].is_active_output and outputs[0].target in ("ALL", "CYCLES")
         and not outputs[0].inputs["Volume"].is_linked
         and not outputs[0].inputs["Displacement"].is_linked, "Original surface output changed")
+    image_users=[]
     for node in tree.nodes:
         need(not node.mute, "Muted project graph unsupported")
         _pointers(node, bpy, lambda prop, item: (prop == "id_data" and item == tree)
@@ -150,9 +186,9 @@ def material_proof(material, images, bpy):
                 "Project normal map requires fixed factory UVMap")
         if node.type == "TEX_IMAGE": need(node.image in images, "Unknown material image")
         if hasattr(node,"image_user"):
-            _pointers(node.image_user,bpy,lambda prop,item: prop=="id_data" and item==tree)
+            image_users.append(image_user_proof(node.image_user,tree,bpy))
     return dict(material=MATERIAL, source_scene=str(SCENE.relative_to(ROOT)), source_sha256=SCENE_SHA,
-        packed_images=sorted(expected), original_nodes=13, external_id_dependencies=False,
+        packed_images=sorted(expected), image_users=image_users, original_nodes=13, external_id_dependencies=False,
         coordinates="Original implicit texture UV and explicit NormalMap UVMap on fixed factory quad; Object coordinates use that quad. This is not actor geometry or an actor-look comparison.")
 
 
@@ -171,9 +207,7 @@ def material_state(material):
                 color_mode=node.color_ramp.color_mode, hue_interpolation=node.color_ramp.hue_interpolation,
                 elements=[(float(e.position), list(e.color)) for e in node.color_ramp.elements])
         if hasattr(node, "image_user"):
-            record["image_user"] = {k:getattr(node.image_user, k) for k in
-                ("frame_current", "frame_duration", "frame_offset", "frame_start",
-                 "use_cyclic", "use_auto_refresh")}
+            record["image_user"] = scalar_settings(node.image_user)
     return value
 
 
@@ -409,15 +443,19 @@ def main():
     fixture=QueueFixture(bpy,np,cycles,out,factor=args.factor,execution=execution)
     fixture.source_files=sources
     try:fixture.run()
-    except BaseException as error:fixture.result["errors"].append(dict(stage=fixture.result["stage"],error=repr(error)))
+    except BaseException as error:fixture.result["errors"].append(dict(stage=fixture.result["stage"],
+        error=repr(error)[:2048],traceback=bounded_exception(error)))
     finally:
         try:fixture.close()
-        except BaseException as error:fixture.result["cleanup_errors"].append(repr(error))
+        except BaseException as error:
+            fixture.result["cleanup_errors"].append(repr(error)[:2048])
+            fixture.result.setdefault("cleanup_tracebacks",[]).append(bounded_exception(error))
     try:
         execution.verify("after_queue_fixture_close")
         need(source_pins(args.source_ref)==sources and sha_file(SCENE)==SCENE_SHA,"Queue source bookend changed")
         factor_contract(args.factor,os.environ,FACTOR_AT_IMPORT)
-    except BaseException as error:fixture.result["errors"].append(dict(stage="source_bookend",error=repr(error)))
+    except BaseException as error:fixture.result["errors"].append(dict(stage="source_bookend",
+        error=repr(error)[:2048],traceback=bounded_exception(error)))
     fixture.result.update(source_ref=args.source_ref,source_files=sources,hard_job_bytes=budget,
         execution_inputs=execution.receipt(),quality_equivalence_verified=False,complete_bank=False,installed=False,
         complete=bool(fixture.result["api_supported"] and fixture.result.get("cleanup",{}).get("complete")

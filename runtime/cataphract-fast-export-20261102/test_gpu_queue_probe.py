@@ -7,6 +7,9 @@ import ast
 import copy
 from datetime import datetime, timezone
 import gc
+import hashlib
+import json
+import linecache
 from pathlib import Path
 import subprocess
 import sys
@@ -358,6 +361,214 @@ class ImportGuard(unittest.TestCase):
         result = subprocess.run([sys.executable, "-B", "-c", code], cwd=HERE,
                                 capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class RNAOwner:
+    """Supported custom-property owner; no Blender RNA is simulated as proof."""
+    def __init__(self, identifier, **attributes):
+        self.bl_rna = NS(identifier=identifier, properties=[])
+        self.bl_rna.as_pointer = lambda: id(self.bl_rna)
+        self.custom = {}
+        self.__dict__.update(attributes)
+
+    def items(self):
+        return self.custom.items()
+
+
+class RNAID(RNAOwner):
+    def as_pointer(self):
+        return id(self)
+
+
+class UnsupportedImageUser(RNAOwner):
+    def __init__(self, tree):
+        super().__init__("ImageUser", id_data=tree, items_calls=0)
+        values = dict(use_auto_refresh=False, frame_current=1, use_cyclic=False,
+                      frame_duration=1, frame_offset=0, frame_start=1,
+                      multilayer_layer=0, multilayer_pass=0, multilayer_view=0, tile=0)
+        self.__dict__.update(values)
+        self.bl_rna.properties = [NS(identifier=name, type="BOOLEAN" if type(value) is bool else "INT")
+                                  for name, value in values.items()]
+
+    def items(self):
+        self.items_calls += 1
+        raise TypeError("bpy_struct.items(): this type doesn't support IDProperties")
+
+
+class SocketList(list):
+    def __getitem__(self, key):
+        return next(value for value in self if value.name == key) if isinstance(key, str) else super().__getitem__(key)
+
+
+def material_boundary():
+    """Tiny payloads replace only image-hash admission for caller-path tests."""
+    bpy = NS(types=NS(ID=RNAID, ImageUser=UnsupportedImageUser))
+    tree = RNAID("ShaderNodeTree", is_embedded_data=True, animation_data=None)
+    images, payloads = [], {}
+    for suffix in (b"first", b"second"):
+        raw = b"\x89PNG\r\n\x1a\n" + b"\0" * 8 + b"\0\0\x04\0\0\0\x04\0" + b"\x08" + suffix
+        payloads[hashlib.sha256(raw).hexdigest()] = len(raw)
+        images.append(RNAID("Image", library=None, use_fake_user=False, is_dirty=False,
+                            source="FILE", packed_files=[NS(packed_file=NS(data=raw))]))
+    nodes, image_users = [], []
+    image_index = 0
+    for kind, count in subject.NODE_COUNTS.items():
+        for _ in range(count):
+            socket = RNAOwner("NodeSocketFloat", name="Value", is_linked=False)
+            node = RNAOwner("ShaderNode", type=kind, mute=False, inputs=SocketList([socket]), outputs=[])
+            if kind == "OUTPUT_MATERIAL":
+                node.is_active_output, node.target = True, "ALL"
+                node.inputs = SocketList([RNAOwner("NodeSocketShader", name=name, is_linked=False)
+                                          for name in ("Surface", "Volume", "Displacement")])
+            elif kind == "TEX_IMAGE":
+                node.image = images[image_index]
+                image_index += 1
+                node.image_user = UnsupportedImageUser(tree)
+                image_users.append(node.image_user)
+            elif kind == "TEX_COORD":
+                node.object, node.from_instancer = None, False
+            elif kind == "NORMAL_MAP":
+                node.space, node.uv_map = "TANGENT", "UVMap"
+            nodes.append(node)
+    tree.nodes = nodes
+    material = RNAID("Material", name=subject.MATERIAL, library=None, use_nodes=True,
+                     animation_data=None, node_tree=tree)
+    return material, images, image_users, bpy, payloads
+
+
+class ImageUserContract(unittest.TestCase):
+    def test_exact_public_image_user_scalars_need_no_items_or_public_scene(self):
+        tree = RNAID("ShaderNodeTree")
+        owner = UnsupportedImageUser(tree)
+        record = subject.image_user_proof(owner, tree, NS(types=NS(ID=RNAID, ImageUser=UnsupportedImageUser)))
+        self.assertTrue(primitive(record))
+        self.assertEqual(set(record["scalars"]), {p.identifier for p in owner.bl_rna.properties})
+        self.assertEqual(record["scalars"]["frame_current"], 1)
+        self.assertFalse(record["scene_pointer_exposed"])
+        self.assertTrue(record["private_scene_not_inspected"])
+        self.assertEqual(owner.items_calls, 0)
+
+    def test_wrong_rna_owner_or_hidden_pointer_refuses_without_items(self):
+        for fault in ("identifier", "python_type", "id_data", "scene", "unknown_null", "unknown_id"):
+            tree = RNAID("ShaderNodeTree")
+            owner = UnsupportedImageUser(tree)
+            if fault == "identifier":
+                owner.bl_rna.identifier = "NotImageUser"
+            elif fault == "python_type":
+                owner = RNAOwner("ImageUser", id_data=tree, items_calls=0)
+            elif fault == "id_data":
+                owner.id_data = RNAID("ForeignTree")
+            else:
+                name = "scene" if fault == "scene" else "unknown_dependency"
+                owner.bl_rna.properties.append(NS(identifier=name, type="POINTER"))
+                setattr(owner, name, None if fault == "unknown_null" else RNAID("ForeignID"))
+            with self.subTest(fault=fault), self.assertRaises(REFUSAL):
+                subject.image_user_proof(owner, tree, NS(types=NS(ID=RNAID, ImageUser=UnsupportedImageUser)))
+            self.assertEqual(owner.items_calls, 0)
+
+    def test_known_schema_owner_and_optional_null_scene_are_explicit(self):
+        tree = RNAID("ShaderNodeTree")
+        owner = UnsupportedImageUser(tree)
+        owner.rna_type = owner.bl_rna
+        owner.scene = None
+        owner.bl_rna.properties += [NS(identifier="rna_type", type="POINTER", is_readonly=True,
+                                       fixed_type=NS(identifier="Struct")),
+                                    NS(identifier="id_data", type="POINTER"),
+                                    NS(identifier="scene", type="POINTER")]
+        record = subject.image_user_proof(owner, tree, NS(types=NS(ID=RNAID, ImageUser=UnsupportedImageUser)))
+        self.assertTrue(record["scene_pointer_exposed"])
+        self.assertEqual(owner.items_calls, 0)
+        owner.rna_type = NS(as_pointer=lambda: -1)
+        with self.assertRaises(REFUSAL):
+            subject.image_user_proof(owner, tree, NS(types=NS(ID=RNAID, ImageUser=UnsupportedImageUser)))
+
+
+class ImageUserCausalRegression(unittest.TestCase):
+    OLD_REF = "f8c0687e109fe73724e2a8be2bb051ce61a64f5f"
+
+    @classmethod
+    def setUpClass(cls):
+        relative = "runtime/cataphract-fast-export-20261102/gpu_queue_probe.py"
+        raw = subprocess.check_output(["git", "show", cls.OLD_REF + ":" + relative], cwd=ROOT,
+                                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        old = ast.parse(raw.decode())
+        functions = [node for node in old.body if isinstance(node, ast.FunctionDef)
+                     and node.name == "material_proof"]
+        if len(functions) != 1:
+            raise AssertionError("Expected exact committed failing material_proof")
+        cls.old_node = functions[0]
+        cls.old_source_sha256 = hashlib.sha256(raw).hexdigest()
+        cls.old_filename = "gpu_queue_probe.py@" + cls.OLD_REF
+        linecache.cache[cls.old_filename] = (len(raw), None, raw.decode().splitlines(keepends=True), cls.old_filename)
+
+    @classmethod
+    def tearDownClass(cls):
+        linecache.cache.pop(cls.old_filename, None)
+
+    def old_function(self, payloads):
+        namespace = dict(vars(subject), IMAGES=payloads)
+        exec(compile(ast.Module(body=[self.old_node], type_ignores=[]),
+                     self.old_filename, "exec"), namespace)
+        return namespace["material_proof"]
+
+    def test_actual_failed_material_proof_red_and_corrected_path_green(self):
+        material, images, users, bpy, payloads = material_boundary()
+        with self.assertRaisesRegex(TypeError, "doesn't support IDProperties"):
+            self.old_function(payloads)(material, images, bpy)
+        self.assertEqual([user.items_calls for user in users], [1, 0])
+        for user in users:
+            user.items_calls = 0
+        with patch.object(subject, "IMAGES", payloads):
+            result = subject.material_proof(material, images, bpy)
+        self.assertEqual(result["original_nodes"], 13)
+        self.assertEqual([user.items_calls for user in users], [0, 0])
+
+    def test_capable_node_socket_custom_id_guard_still_refuses(self):
+        material, images, users, bpy, payloads = material_boundary()
+        material.node_tree.nodes[0].inputs[0].custom["foreign"] = RNAID("ForeignID")
+        with patch.object(subject, "IMAGES", payloads), self.assertRaises(RuntimeError):
+            subject.material_proof(material, images, bpy)
+        self.assertTrue(all(user.items_calls == 0 for user in users))
+
+
+class BoundedException(unittest.TestCase):
+    def test_traceback_preserves_actual_caller_and_error_message(self):
+        def failing_items():
+            raise TypeError("bpy_struct.items(): this type doesn't support IDProperties")
+        try:
+            failing_items()
+        except TypeError as error:
+            record = subject.bounded_exception(error)
+        self.assertIsInstance(record, str)
+        self.assertIn("failing_items", record)
+        self.assertIn("TypeError", record)
+        self.assertIn("doesn't support IDProperties", record)
+        self.assertLessEqual(len(record.encode("utf-8")), 16384)
+
+    def test_deep_traceback_keeps_innermost_caller(self):
+        def deepest_items():
+            raise TypeError("controlled inner failure")
+
+        def outer(depth):
+            if depth:
+                return outer(depth - 1)
+            return deepest_items()
+
+        try:
+            outer(20)
+        except TypeError as error:
+            record = subject.bounded_exception(error)
+        self.assertIn("deepest_items", record)
+        self.assertIn("controlled inner failure", record)
+        self.assertLessEqual(len(record.encode("utf-8")), 16384)
+
+    def test_large_unicode_traceback_stays_byte_bounded_and_keeps_tail(self):
+        try:
+            raise RuntimeError("prefix_" + "\u00e9" * 20000 + "_FINAL_MESSAGE_SENTINEL")
+        except RuntimeError as error:
+            record = subject.bounded_exception(error)
+        self.assertLessEqual(len(record.encode("utf-8")), 16384)
+        self.assertIn("_FINAL_MESSAGE_SENTINEL", record)
 
 
 if __name__ == "__main__":
