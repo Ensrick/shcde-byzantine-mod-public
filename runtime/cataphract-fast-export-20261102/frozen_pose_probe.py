@@ -18,6 +18,7 @@ MAX_JOB_BYTES = 2 * 1024**3
 MAX_FILE_BYTES = 16 * 1024**2
 MAX_DIFF_BYTES = 64 * 1024
 MAX_TRACE_BYTES = 16 * 1024
+MAX_RECEIPT_BYTES = 2 * 1024**2
 
 
 def need(value, message):
@@ -27,13 +28,15 @@ def need(value, message):
 
 def primitive(value):
     raw = json.dumps(value, allow_nan=False)
-    need(len(raw.encode("utf-8")) <= 512 * 1024, "Bounded frozen API receipt required")
+    need(len(raw.encode("utf-8")) <= MAX_RECEIPT_BYTES, "Bounded frozen API receipt required")
     return json.loads(raw)
 
 
 def publish(path, result):
+    raw = json.dumps(primitive(result), indent=2) + "\n"
+    need(len(raw.encode("utf-8")) <= MAX_RECEIPT_BYTES, "Bounded published frozen API receipt required")
     pending = path.with_suffix(".pending")
-    pending.write_text(json.dumps(primitive(result), indent=2) + "\n", encoding="utf-8")
+    pending.write_bytes(raw.encode("utf-8"))
     pending.replace(path)
 
 
@@ -259,7 +262,8 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         keys = ("complete", "errors", "cleanup_errors", "phase_order", "render_attempts",
             "source_main_before_own_cleanup_exact", "source_inputs_exact", "source_factory_exact",
             "loader_factory_exact", "final_factory_exact", "builder_cleanup", "source_cleanup", "loader_cleanup",
-            "library")
+            "library", "failure_diagnostic", "factory_difference", "failure_traceback",
+            "cycles_registration_before_source", "cycles_registration_before_loader", "cycles_registration_after_fixture")
         row = {key: result[key] for key in keys if key in result}
         names = result.get("write", {}).get("material_names", ())
         need(len(names) <= 512, "Bounded material-name diagnostic exceeded")
