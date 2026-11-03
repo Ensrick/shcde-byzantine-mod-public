@@ -49,6 +49,7 @@ class Harness:
 
     def make_source(self, *args):
         harness = self
+        out = Path(args[3])
         class Source:
             marker = "untouched"
             scene = fixture_scene("source")
@@ -59,6 +60,7 @@ class Harness:
             def build(self):
                 harness.events.append("source.build"); harness.live.add("source")
                 self.scene.sequence_editor = Editor()
+                (out / "SYNTHETIC_TEXTURE.png").write_bytes(probe.SYNTHETIC_PNG)
             def close(self):
                 harness.events.append("source.close")
                 if "builder" in harness.live: raise RuntimeError("foreign builder owner")
@@ -96,7 +98,7 @@ class Harness:
                 if harness.fault == "write": raise OSError("write failed")
                 path.write_bytes(b"controlled native writer boundary")
                 result = dict(schema="cat-frozen-pose-input/1", scene_name=self.scene.name, active_case="A",
-                    cases=dict(A=[], B=[]), case_fields=dict(A={}, B={}),
+                    cases=dict(A=[], B=[]), case_fields=dict(A=dict(case="A"), B=dict(case="B")),
                     material_names=["material_A", "material_B"],
                     file=dict(bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
                 if harness.fault == "write_receipt": result["file"]["sha256"] = "0" * 64
@@ -130,11 +132,14 @@ class Harness:
                 harness.failure_error = error
                 raise error
             def verify(self):
+                harness.events.append("loader.verify:" + self.scene.case)
                 if harness.fault == "verify": raise RuntimeError("reload fields differ")
                 if harness.fault == "verify_witness": self.fail_with_witness()
+                if harness.fault == "loader_B" and self.scene.case == "B": return dict(complete=False)
                 return dict(complete=True)
             def close(self):
                 harness.events.append("loader.close"); harness.live.discard("loader")
+                if harness.fault == "texture_deleted": (harness.out/"SYNTHETIC_TEXTURE.png").unlink()
                 if harness.failure_error is not None:
                     harness.failure_error.witness["expected"]["rows"][0]["value"] = "mutated during cleanup"
                     harness.failure_error.witness["actual"]["rows"].append(dict(value="late cleanup row"))
@@ -143,9 +148,12 @@ class Harness:
                 return dict(complete=True, remaining_owned_ids=0)
         return NS(FrozenBinding=lambda *args: args, FrozenCase=lambda *args: args,
             FrozenPoseSpec=lambda scene, objects, cases, **kw: NS(scene=scene, objects=objects, cases=cases, **kw),
-            FrozenPoseBuilder=Builder, FrozenPoseLoader=Loader, sequencer_contract=sequencer_contract)
+            FrozenPoseBuilder=Builder, FrozenPoseLoader=Loader, sequencer_contract=sequencer_contract,
+            scene_fields=lambda bpy, np, scene:dict(case="wrong_B" if harness.fault == "builder_B"
+                and scene.case == "B" else scene.case))
 
     def run(self, out):
+        self.out=Path(out)
         def groups(source):
             self.events.append("groups:" + source.marker)
             return dict(marker=source.marker)
@@ -156,6 +164,99 @@ class Harness:
 
 
 class Tests(unittest.TestCase):
+    def test_fixed_texture_uses_owned_file_load_pack_without_decoded_image_access(self):
+        class Image:
+            source = "FILE"; type = "IMAGE"; library = None; use_fake_user = False
+            def __init__(self, path, events): self.path=path; self.events=events; self.name="before pack"
+            @property
+            def pixels(self): raise AssertionError("Decoded pixels were acquired")
+            @property
+            def size(self): raise AssertionError("Decoded image dimensions were acquired")
+            def pack(self): self.events.append("pack"); self.raw=self.path.read_bytes()
+        for corrupt_packed in (False, True):
+            with self.subTest(corrupt_packed=corrupt_packed), tempfile.TemporaryDirectory() as folder:
+                events=[];owned=[];owner=NS(out=Path(folder))
+                def load(path, *, check_existing):
+                    events.append(("load", Path(path).name, check_existing))
+                    return Image(Path(path), events)
+                def own(kind, image): events.append(("own",kind)); owned.append(image); return image
+                owner.bpy=NS(data=NS(images=NS(load=load))); owner.own=own
+                def image_state(image, *, bpy):
+                    self.assertIs(bpy,owner.bpy); events.append("packed metadata")
+                    return dict(bytes=len(image.raw),sha256="0"*64 if corrupt_packed
+                        else hashlib.sha256(image.raw).hexdigest())
+                with patch("frozen_shader_fields.image_state",image_state):
+                    if corrupt_packed:
+                        with self.assertRaisesRegex(RuntimeError,"packed synthetic texture differs"):
+                            probe.create_source_texture(owner)
+                    else:
+                        receipt=probe.create_source_texture(owner)
+                        self.assertEqual(receipt["file"],probe.texture_file_state(owner.texture_path))
+                        self.assertEqual(receipt["image"]["sha256"],probe.SYNTHETIC_PNG_SHA)
+                        before=list(events)
+                        with self.assertRaises(FileExistsError):probe.create_source_texture(owner)
+                        self.assertEqual(events,before)
+                self.assertEqual(owner.texture_path.read_bytes(),probe.SYNTHETIC_PNG)
+                self.assertEqual(events,[("load","SYNTHETIC_TEXTURE.png",False),("own","images"),"pack","packed metadata"])
+                self.assertEqual(owned,[owner.texture_image])
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"corrupt.png";raw=probe.SYNTHETIC_PNG[:-1]+b"!";path.write_bytes(raw)
+            with self.assertRaisesRegex(RuntimeError,"source bytes changed"):probe.texture_file_state(path)
+            self.assertEqual(path.read_bytes(),raw)
+
+    def test_source_color_sentinels_create_distinct_typed_corner_layers_and_selectors(self):
+        from frozen_shader_fields import color_attribute_bindings
+        class Data:
+            def foreach_set(self, field, values):
+                if field!="color":raise AssertionError(field)
+                self.values=np.array(values,copy=True).reshape(4,4)
+        class Colors(list):
+            active_color_index=-1;render_color_index=-1
+            @property
+            def active_color_name(self):return self[self.active_color_index].name if self.active_color_index>=0 else ""
+            @property
+            def default_color_name(self):return self[self.render_color_index].name if self.render_color_index>=0 else ""
+            def new(self, *, name, type, domain):
+                layer=NS(name=name,data_type=type,domain=domain,data=Data());self.append(layer);return layer
+        mesh=NS(bl_rna=NS(identifier="Mesh"),as_pointer=lambda:4321,loops=range(4),color_attributes=Colors())
+        probe.source_color_sentinels((mesh,),np)
+        colors=mesh.color_attributes;before=color_attribute_bindings(mesh)
+        self.assertEqual([(layer.data_type,layer.domain) for layer in colors],[("FLOAT_COLOR","CORNER")]*2)
+        for layer,rgba in zip(colors,((.8,.12,.04,1.),(.04,.2,.8,1.))):
+            expected=np.tile(np.asarray(rgba,np.float32),(4,1))
+            self.assertEqual(layer.data.values.dtype,np.float32)
+            self.assertEqual(layer.data.values.tobytes(),expected.tobytes())
+        self.assertEqual((before["active_color_name"],before["default_color_name"]),
+            ("CAT_Fixture_Active","CAT_Fixture_Default"))
+        colors.render_color_index=1
+        self.assertNotEqual(color_attribute_bindings(mesh),before)
+        with self.assertRaisesRegex(RuntimeError,"begin without color layers"):probe.source_color_sentinels((mesh,),np)
+        self.assertEqual(len(colors),2)
+
+    def test_actual_builder_and_loader_B_field_checks_run_and_refuse_mismatch(self):
+        for fault in (None,"builder_B","loader_B","texture_deleted"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as folder:
+                harness=Harness(fault);result=harness.run(folder)
+                if fault=="texture_deleted":self.assertFalse((Path(folder)/"SYNTHETIC_TEXTURE.png").exists())
+                else:
+                    self.assertEqual((Path(folder)/"SYNTHETIC_TEXTURE.png").read_bytes(),probe.SYNTHETIC_PNG)
+                    self.assertEqual(result["synthetic_texture_file_before"],result["synthetic_texture_file_after"])
+            self.assertEqual(harness.live,set())
+            if fault is None:
+                self.assertTrue(result["complete"],result)
+                self.assertTrue(result["builder_B_fields_exact"])
+                self.assertTrue(result["B_load_verification"]["complete"])
+                self.assertIn("loader.verify:B",harness.events)
+            elif fault=="texture_deleted":
+                self.assertFalse(result["complete"])
+                self.assertTrue(any("synthetic PNG" in error for error in result["cleanup_errors"]))
+                self.assertIn("loader.verify:B",harness.events)
+            else:
+                self.assertFalse(result["complete"])
+                self.assertIn("B fields",result["errors"][0])
+                if fault=="builder_B":self.assertNotIn("loader.construct",harness.events)
+                else:self.assertIn("loader.verify:B",harness.events)
+
     def test_source_constructs_only_an_empty_disabled_editor_after_existing_native_fixture_build(self):
         scene = fixture_scene("owned source")
         scene.render.use_sequencer = True
@@ -587,16 +688,18 @@ class Tests(unittest.TestCase):
                     probe.main()
                 self.assertFalse(out.exists())
                 self.assertEqual(events,["pins","START"])
-                self.assertTrue({"variant_field_probe.py","variant_materials.py","native_node_groups.py"}<=set(pinned))
+                self.assertTrue({"variant_field_probe.py","variant_materials.py","native_node_groups.py",
+                    "frozen_shader_fields.py"}<=set(pinned))
 
     def test_source_witness_reads_raw_mesh_normals_policy_and_dormant_owner_without_slot_flips(self):
         class ID:
             def __init__(self, pointer, name, **fields): self.pointer=pointer; self.name=name; self.__dict__.update(fields)
             def as_pointer(self): return self.pointer
-        material = ID(1, "active", node_tree=ID(2, "tree"))
+        material = ID(1, "active", node_tree=ID(2, "tree", nodes=[NS(name="shader",marker="original_shader")]))
         hidden = ID(3, "dormant", users=1)
         mesh = ID(4, "mesh", materials=[material], use_auto_texspace=False,
-            texspace_location=(0, 0, 0), texspace_size=(1, 1, 1), uv="original_uv", normals="original_normals")
+            texspace_location=(0, 0, 0), texspace_size=(1, 1, 1), uv="original_uv", normals="original_normals",
+            color_selector="original_selector")
         coord = ID(5, "coordinate")
         class Slot:
             material = None
@@ -614,7 +717,8 @@ class Tests(unittest.TestCase):
         node = ID(13, "node", object=coord)
         owner = NS(owned=dict(objects=[first, second]), hidden_material=hidden, hidden_construction=dict(link="DATA"),
             bpy=NS(data=NS(user_map=lambda **kw:{hidden:{first}})), np=np, mesh_objects=(first, second),
-            coordinates=(coord,), camera=camera, lights=(light,), scene=scene, coordinate_nodes=[(material,node)])
+            coordinates=(coord,), camera=camera, lights=(light,), scene=scene, coordinate_nodes=[(material,node)],
+            material_pair=(material,),texture_image=NS(marker="original_packed_image"),texture_path=Path("owned_texture.png"))
         calls=[]
         def read_mesh(data, received):
             self.assertIs(received,np); calls.append("mesh")
@@ -622,9 +726,15 @@ class Tests(unittest.TestCase):
         helpers=NS(_mesh=read_mesh, _policy=lambda s:dict(marker=s.marker),
             _data_state=lambda data:dict(marker=data.marker), _object_state=lambda ob,np:dict(name=ob.name),
             sequencer_contract=sequencer_contract)
-        with patch.dict(sys.modules,{"frozen_pose":helpers,"cycles_callback_probe":NS(source_state=lambda rows:dict(original="unchanged"))}):
+        shaders=NS(node_fields=lambda value,**kwargs:dict(marker=value.marker),
+            color_attribute_bindings=lambda value:dict(marker=value.color_selector),
+            image_state=lambda value:dict(marker=value.marker))
+        with patch.dict(sys.modules,{"frozen_pose":helpers,"cycles_callback_probe":NS(source_state=lambda rows:dict(original="unchanged")),
+                "frozen_shader_fields":shaders}),patch.object(probe,"texture_file_state",return_value=dict(owned_file="unchanged")):
             first_receipt=probe.source_state(owner)
             mesh.uv="changed_uv"; mesh.normals="changed_normals"; hidden.users=2; scene.marker="changed_policy"
+            mesh.color_selector="changed_selector";material.node_tree.nodes[0].marker="changed_shader"
+            owner.texture_image.marker="changed_packed_image"
             changed=probe.source_state(owner)
         self.assertEqual(calls,["mesh"]*4)
         self.assertEqual(first_receipt["raw_meshes"]["first"]["uv"],"original_uv")
@@ -636,6 +746,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(first_receipt["dormant_object_material"]["incoming"],[["ID","first",6]])
         self.assertEqual(first_receipt["sequencer"], sequencer_contract(scene))
         self.assertTrue(first_receipt["sequencer"]["present"])
+        for field in ("color_bindings","shader_storage","texture"):self.assertNotEqual(first_receipt[field],changed[field])
+        self.assertEqual(first_receipt["texture_file"],changed["texture_file"])
 
     def test_source_native_matrix_update_runs_inside_its_owned_scene_layer_override(self):
         tree=ast.parse(Path(probe.__file__).read_text())

@@ -19,6 +19,81 @@ MAX_FILE_BYTES = 16 * 1024**2
 MAX_DIFF_BYTES = 64 * 1024
 MAX_TRACE_BYTES = 16 * 1024
 MAX_RECEIPT_BYTES = 2 * 1024**2
+MAX_TEXTURE_BYTES = 64 * 1024
+SYNTHETIC_PNG = bytes.fromhex("89504e470d0a1a0a0000000d4948445200000004000000040806000000a9f19e7e"
+    "0000002849444154789c63b8a32cf49f7fd5b3ff51776cfe3fdb27f99f019903926440e6802419903920490034"
+    "35276dd2112b570000000049454e44ae426082")
+SYNTHETIC_PNG_SHA = "42e251bcba536231929da33c90e8943e266d3be7c42dc37eacacb35cbd177b52"
+
+
+def texture_file_state(path):
+    need(path.is_file() and 0 < path.stat().st_size <= MAX_TEXTURE_BYTES, "Bounded synthetic PNG required")
+    raw = path.read_bytes()
+    need(len(raw) == len(SYNTHETIC_PNG) and hashlib.sha256(raw).hexdigest() == SYNTHETIC_PNG_SHA,
+        "Synthetic PNG source bytes changed")
+    return dict(file=path.name, bytes=len(raw), sha256=SYNTHETIC_PNG_SHA)
+
+
+def create_source_texture(owner):
+    """One fixed owned PNG and native packed FILE; never acquire decoded pixels."""
+    from frozen_shader_fields import image_state
+    path = owner.out / "SYNTHETIC_TEXTURE.png"
+    with path.open("xb") as stream: stream.write(SYNTHETIC_PNG)
+    owner.texture_path = path
+    before = texture_file_state(path)
+    image = owner.own("images", owner.bpy.data.images.load(str(path), check_existing=False))
+    owner.texture_image = image
+    image.name = "CAT_Frozen_Synthetic_Texture"
+    need(image.source == "FILE" and image.type == "IMAGE" and image.library is None
+         and not image.use_fake_user, "Native synthetic texture must be an owned FILE/typeIMAGE")
+    image.pack()
+    packed = image_state(image, bpy=owner.bpy)
+    need(packed["bytes"] == before["bytes"] and packed["sha256"] == before["sha256"],
+        "Native packed synthetic texture differs from original PNG bytes")
+    need(texture_file_state(path) == before, "Packing changed synthetic PNG")
+    return dict(file=before, image=packed)
+
+
+def source_color_sentinels(meshes, np):
+    from frozen_shader_fields import color_attribute_bindings
+    for mesh in meshes:
+        colors = mesh.color_attributes
+        need(len(colors) == 0, "Tiny source mesh must begin without color layers")
+        for name, rgba in (("CAT_Fixture_Default", (.8, .12, .04, 1.)),
+                           ("CAT_Fixture_Active", (.04, .2, .8, 1.))):
+            layer = colors.new(name=name, type="FLOAT_COLOR", domain="CORNER")
+            layer.data.foreach_set("color", np.tile(np.asarray(rgba, np.float32), (len(mesh.loops), 1)).ravel())
+        colors.active_color_index = 1; colors.render_color_index = 0
+        state = color_attribute_bindings(mesh)
+        need(state["active_color_name"] == "CAT_Fixture_Active"
+             and state["default_color_name"] == "CAT_Fixture_Default"
+             and state["active_color_index"] == 1 and state["render_color_index"] == 0,
+             "Tiny color layers must distinguish active from default render selector")
+
+
+def source_shader_sentinels(tree, image, coordinate_mix):
+    from frozen_shader_fields import node_fields
+    vertex = tree.nodes.new("ShaderNodeVertexColor"); vertex.layer_name = ""
+    ramp = tree.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "EASE"
+    ramp.color_ramp.elements[0].position = .125; ramp.color_ramp.elements[0].color = (.12, .3, .66, 1.)
+    ramp.color_ramp.elements[1].position = .875; ramp.color_ramp.elements[1].color = (.9, .22, .05, 1.)
+    ramp.color_ramp.elements.new(.625).color = (.2, .8, .35, 1.)
+    texture = tree.nodes.new("ShaderNodeTexImage"); texture.image = image
+    texture.interpolation = "Closest"
+    texture.image_user.frame_duration = 9; texture.image_user.frame_start = 4
+    texture.image_user.frame_offset = 3; texture.image_user.use_cyclic = True
+    texture.image_user.tile = 1001
+    need(node_fields(texture, tree=tree)["image_user"]["scalars"]["tile"] == 1001,
+        "Typed synthetic ImageUser tile sentinel differs")
+    paint = tree.nodes.new("ShaderNodeMixRGB"); paint.inputs[0].default_value = .375
+    combine = tree.nodes.new("ShaderNodeMixRGB"); combine.blend_type = "MULTIPLY"
+    combine.inputs[0].default_value = .5
+    tree.links.new(vertex.outputs["Color"], ramp.inputs["Fac"])
+    tree.links.new(ramp.outputs["Color"], paint.inputs[1])
+    tree.links.new(texture.outputs["Color"], paint.inputs[2])
+    tree.links.new(coordinate_mix.outputs[0], combine.inputs[1])
+    tree.links.new(paint.outputs[0], combine.inputs[2])
+    tree.links.new(combine.outputs[0], tree.nodes.get("Principled BSDF").inputs["Base Color"])
 
 
 def need(value, message):
@@ -96,11 +171,16 @@ def native_state(bpy):
 def source_state(owner):
     from cycles_callback_probe import source_state as original
     from frozen_pose import _mesh, _policy, _data_state, _object_state, sequencer_contract
+    from frozen_shader_fields import node_fields, color_attribute_bindings, image_state
     ids = {kind: {item.as_pointer(): item for item in values} for kind, values in owner.owned.items()}
     hidden = owner.hidden_material
     incoming = owner.bpy.data.user_map(subset={hidden}).get(hidden, set())
     return primitive(dict(fields=original(ids),
         raw_meshes={obj.name: _mesh(obj.data, owner.np) for obj in owner.mesh_objects},
+        color_bindings={obj.name: color_attribute_bindings(obj.data) for obj in owner.mesh_objects},
+        shader_storage={mat.name: {node.name: node_fields(node, tree=mat.node_tree)
+            for node in mat.node_tree.nodes} for mat in owner.material_pair},
+        texture=image_state(owner.texture_image), texture_file=texture_file_state(owner.texture_path),
         policy=_policy(owner.scene), sequencer=sequencer_contract(owner.scene),
         object_states={obj.name: _object_state(obj, owner.np)
             for obj in (*owner.mesh_objects, *owner.coordinates, owner.camera, *owner.lights)},
@@ -200,6 +280,8 @@ def source_owner(bpy, np, cycles, out):
             self.hidden_construction = dict(object=first.name, object_pointer=first.as_pointer(), slot=0,
                 hidden_material=hidden.name, hidden_pointer=hidden.as_pointer(), link="DATA",
                 data_material=self.material.name, effective_material=self.material.name)
+            self.synthetic_texture = create_source_texture(self)
+            source_color_sentinels((first.data, second.data), self.np)
             for index, mat in enumerate(self.material_pair):
                 tree = mat.node_tree
                 coordinate = tree.nodes.new("ShaderNodeTexCoord")
@@ -210,6 +292,7 @@ def source_owner(bpy, np, cycles, out):
                 tree.links.new(coordinate.outputs["Generated"], mix.inputs[1])
                 tree.links.new(coordinate.outputs["Object"], mix.inputs[2])
                 tree.links.new(mix.outputs[0], tree.nodes.get("Principled BSDF").inputs["Base Color"])
+                source_shader_sentinels(tree, self.texture_image, mix)
             self.mesh_objects = (first, second)
             self.scene.use_nodes = True; self.scene.render.use_compositing = True
             self.scene.node_tree.nodes.clear()
@@ -253,8 +336,9 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
     out = Path(out)
     before = factory_snapshot(bpy)
     source = builder = loader = None
+    texture_path = out / "SYNTHETIC_TEXTURE.png"
     result = dict(schema="cat-frozen-pose-api/1", complete=False, errors=[], cleanup_errors=[],
-        source_assets_loaded=False, render_attempts=0, quality_equivalence_verified=False, promoted=False,
+        source_assets_loaded=False, synthetic_fixture_image=True, render_attempts=0, quality_equivalence_verified=False, promoted=False,
         phase_order=[], source_version=dict(background=bpy.app.background, version=list(bpy.app.version),
             build_hash=bpy.app.build_hash.decode("ascii")))
     result["factory_before"] = primitive(before)
@@ -290,6 +374,7 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         stage("frozen_api.before_source")
         source = make_source(bpy, np, cycles, out)
         source.build(); result["phase_order"].append("source_built")
+        result["synthetic_texture_file_before"] = texture_file_state(texture_path)
         result["source_sequencer_before"] = primitive(api.sequencer_contract(source.scene))
         source_sequencer = result["source_sequencer_before"]
         need(source_sequencer["present"] and source_sequencer["strip_count"] == 0
@@ -361,6 +446,10 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
              "Frozen API native library receipt does not bind exact file/cases")
         result["source_inputs_after_write"] = primitive(input_snapshot(source))
         need(result["source_inputs_after_write"] == original, "Frozen activate/write changed source IDs/fields/users")
+        builder.activate("B")
+        need(api.scene_fields(bpy, np, builder.scene) == expected["case_fields"]["B"], "Builder B fields changed after write")
+        result["builder_B_fields_exact"] = True
+        builder.activate("A")
         closed(builder, "builder_cleanup"); builder = None
         result["source_inputs_after_builder_cleanup"] = primitive(input_snapshot(source))
         need(result["source_inputs_after_builder_cleanup"] == original, "Builder cleanup changed source IDs/fields/users")
@@ -383,6 +472,8 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         need(result["load_verification"].get("complete") is True, "Frozen API loaded fields differ")
         loader.activate("A"); loaded_a = read_bindings(scene)
         loader.activate("B"); loaded_b = read_bindings(scene)
+        result["B_load_verification"] = primitive(loader.verify())
+        need(result["B_load_verification"].get("complete") is True, "Loaded B fields differ")
         loader.activate("A")
         need(loaded_a != loaded_b and read_bindings(scene) == loaded_a, "Loader actual A/B/A binding transition failed")
         result["final_load_verification"] = primitive(loader.verify())
@@ -415,6 +506,13 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
             need(result["final_factory_exact"], "Final factory Main/users/incoming/context differs")
         except BaseException as error:
             result["cleanup_errors"].append("factory: " + repr(error))
+        if "synthetic_texture_file_before" in result or texture_path.exists():
+            try:
+                result["synthetic_texture_file_after"] = texture_file_state(texture_path)
+                need(result["synthetic_texture_file_after"] == result.get("synthetic_texture_file_before"),
+                    "Synthetic PNG file bookend differs")
+            except BaseException as error:
+                result["cleanup_errors"].append("synthetic PNG: " + repr(error))
     result["complete"] = not result["errors"] and not result["cleanup_errors"] and result.get("loader_factory_exact") is True
     try: milestone("fixture_closed_before_serialization")
     except BaseException as error:
@@ -432,7 +530,7 @@ def main():
     from execution_inputs import ExecutionInputs
     extra = [HERE / name for name in ("frozen_pose_probe.py", "frozen_pose.py", "eevee_api_probe.py",
         "cycles_readback_probe.py", "cycles_callback_probe.py", "cycles_readback.py", "execution_inputs.py",
-        "variant_field_probe.py", "variant_materials.py", "native_node_groups.py")]
+        "variant_field_probe.py", "variant_materials.py", "native_node_groups.py", "frozen_shader_fields.py")]
     pins = pin_sources(args.source_ref, paths=source_paths() + extra)
     execution = ExecutionInputs(ROOT, args.source_ref, "lance_walk")
     await_start(args.start_token)

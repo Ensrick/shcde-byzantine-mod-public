@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 
 from cycles_callback_probe import KINDS as BASE_KINDS, context_state, pointer
+from frozen_shader_fields import node_fields, color_attribute_bindings, image_state
 
 KINDS = (*BASE_KINDS, "libraries")
 
@@ -35,7 +36,7 @@ SHADER_NODES = {"BSDF_PRINCIPLED", "BSDF_DIFFUSE", "BSDF_GLOSSY", "BSDF_TRANSPAR
     "REROUTE", "OUTPUT_MATERIAL", "OUTPUT_AOV", "BACKGROUND", "OUTPUT_WORLD",
     "OUTPUT_LIGHT", "LIGHT_PATH", "TEX_NOISE", "TEX_VORONOI", "TEX_GRADIENT",
     "TEX_CHECKER", "VALTORGB", "BRIGHTCONTRAST", "GAMMA", "INVERT", "VECTOR_ROTATE",
-    "VECTOR_TRANSFORM", "NEW_GEOMETRY", "SEPARATE_XYZ", "COMBINE_XYZ", "TEX_ENVIRONMENT"}
+    "VECTOR_TRANSFORM", "NEW_GEOMETRY", "SEPARATE_XYZ", "COMBINE_XYZ", "TEX_ENVIRONMENT", "VERTEX_COLOR"}
 COMPOSITOR_NODES = {"R_LAYERS", "OUTPUT_FILE", "COMPOSITE"}
 
 
@@ -454,6 +455,7 @@ def _mesh(mesh, np):
     result["uv_bindings"] = dict(active_index=mesh.uv_layers.active_index,
         active_render=[u.name for u in mesh.uv_layers if u.active_render],
         active_clone=[u.name for u in mesh.uv_layers if u.active_clone])
+    result["color_bindings"] = color_attribute_bindings(mesh)
     return result
 
 
@@ -484,6 +486,7 @@ def _tree(tree, aliases):
         return None
     return dict(graph=_normal(tree_state(tree), aliases),
         node_settings={node.name: scalars(node) for node in tree.nodes},
+        node_storage={node.name: node_fields(node, tree=tree) for node in tree.nodes},
         custom=_custom(tree), node_custom={node.name: _custom(node) for node in tree.nodes})
 
 
@@ -749,13 +752,7 @@ def scene_fields(bpy, np, scene):
             image = getattr(node, "image", None)
             if image is not None:
                 aliases[pointer(image)] = image.name
-                packed = image.packed_file
-                require(packed is not None and 0 < packed.size <= 256 * 2**20,
-                    "Frozen image payload bound exceeded")
-                images[image.name] = dict(source=image.source, filepath=image.filepath,
-                    fake=bool(image.use_fake_user), colorspace=image.colorspace_settings.name,
-                    alpha_mode=image.alpha_mode, use_view_as_render=bool(image.use_view_as_render),
-                    bytes=int(packed.size), sha256=hashlib.sha256(packed.data).hexdigest())
+                images[image.name] = image_state(image)
     objects = {}
     for ob in sorted(scene.objects, key=lambda item: item.name):
         row = _object_state(ob, np)
