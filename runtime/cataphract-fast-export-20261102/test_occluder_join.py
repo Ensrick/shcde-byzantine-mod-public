@@ -101,6 +101,105 @@ worker = importlib.util.module_from_spec(worker_spec); worker_spec.loader.exec_m
 
 
 class Tests(unittest.TestCase):
+    def test_render_control_readback_is_scalar_readonly_and_never_guesses_absent_defaults(self):
+        scene=NS(name="Original",frame_current_final=96.25,
+            cycles=NS(max_bounces=7,diffuse_bounces=2,seed=313,use_denoising=False,sampling_pattern="SOBOL_BURLEY"),
+            render=NS(engine="CYCLES",use_persistent_data=False,film_transparent=True,threads=2))
+        before=copy.deepcopy(scene);result=worker.native_render_settings(scene)
+        self.assertEqual(scene,before)
+        self.assertEqual(result["cycles"],vars(scene.cycles));self.assertEqual(result["render"],vars(scene.render))
+        self.assertEqual(result["frame_current_final"],96.25)
+        self.assertIn("cycles.min_bounces",result["missing"])
+        self.assertIn("cycles.integrator",result["missing"])
+        self.assertNotIn("max_bounces",result["missing"])
+        for value in (float("nan"),[1,2],"x"*129):
+            scene.cycles.seed=value
+            with self.assertRaises(RuntimeError):worker.native_render_settings(scene)
+        tree=ast.parse((HERE/"occluder_join_probe.py").read_bytes())
+        main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main")
+        calls={name:[n.lineno for n in ast.walk(main) if isinstance(n,ast.Call)
+                and isinstance(n.func,ast.Name) and n.func.id==name] for name in ("native_render_settings","run_no_render")}
+        self.assertLess(calls["native_render_settings"][0],calls["run_no_render"][0])
+
+    def test_actual_zero_join_inventory_partitions_existing_copies_without_replication(self):
+        # Lossless membership projection of actual9faa receipt: 40 source names,
+        # two native material tuples each, five assignments covering74 cases.
+        # Tuple identity is sanitized bijectively per source; no asset required.
+        names = """Byzantine_Mail_Front_Slit_Liner CC0_Eyebrows CC0_Eyes Cataphract_Lance
+Cataphract_R10_Eye_Blinder_L Cataphract_R10_Eye_Blinder_R Cataphract_R10_Leather_Reins
+Cataphract_R10_Team_Leather_Bridle Cataphract_R12_Leather_Tail_Parting_Edges
+Cataphract_R13_Arched_Tail_Opening_Leather Cataphract_R13_Upper_Tail_Lamellar_Closure
+Cataphract_R6_Curved_Cantle Cataphract_R6_Curved_Leather_Flap_L Cataphract_R6_Curved_Leather_Flap_R
+Cataphract_R6_Curved_Pommel Cataphract_R6_Curved_Saddle_Seat
+Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges Cataphract_R6_Original_Straps_Stirrups
+Cataphract_R6_Team_Saddle_Blanket Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges
+Cataphract_R8_Fitted_Throat_Neck_Armor Cataphract_R9_Joined_Poll_Face_Armor
+Cataphract_Varangian_Gloved_Hands_R2 Kenchoo_Body_CC0_Gaits_PROOF Kenchoo_Sphere Kenchoo_Sphere.001
+R114_Round_Actual_Palm_Grip R114_Round_Forearm_Support R114_Round_Support_Board_Link_0
+R114_Round_Support_Board_Link_1 R50_Physics_Cataphract_Plume R50_Physics_Cataphract_R6_Front_Quarter_Armor
+R50_Physics_Cataphract_R7_Hind_Quarter_Armor R92_Cataphract_Cloak_Brooch R92_Cataphract_Helmet
+R92_Cataphract_Native_Cloth_Cloak_R1 R92_Cataphract_R83_Full_Original_Torso
+R92_Cataphract_R83_Full_Original_boots R97_R72_10_00 R97_R72_10_01""".split()
+        patterns = ((4,"0000000000000000000000011122220000000022"),
+            (4,"0000000000000000000000022211110000000011"),
+            (6,"1112111111111111111111100022221112222222"),
+            (37,"1112111111111111111111111100001112222200"),
+            (23,"2221222222222222222222222200002221111100"))
+        data = {}
+        for copies,pattern in patterns:
+            self.assertEqual(len(pattern),len(names))
+            for _ in range(copies):
+                slots = {name:[Material(index*10+int(value))] for index,(name,value) in enumerate(zip(names,pattern)) if value!="0"}
+                data["case_"+str(len(data))] = dict(objects=tuple(slots),slots=slots,
+                    role="visible",groups={name:"hidden" for name in slots})
+        self.assertEqual(len(data),74)
+        plan = subject.plan_hidden(data,tuple(data))
+        cohorts = plan.get("part_cohorts",())
+        self.assertEqual(sorted(map(len,cohorts)),[3,3,6,6,31,31])
+        parts = [part for cohort in cohorts for part in cohort]
+        self.assertEqual(len(parts),80); self.assertEqual(len(set(parts)),80)
+        # Native per-object policy after HUE-only admission. Other unsupported
+        # pieces, including the brooch, stay individual; pair checks stay native.
+        allowed = {names[index] for index in (0,1,2,3,4,5,6,7,8,9,10,16,17,19,24,25,26,27,28,29,30,35,36,37,38,39)}
+        eligible = [tuple(part for part in cohort if part[0] in allowed) for cohort in cohorts]
+        self.assertEqual(sorted(map(len,eligible)),[2,2,6,6,18,18])
+        self.assertEqual(80-sum(len(group)-1 for group in eligible),34)
+        assigned = {part:index for index,cohort in enumerate(cohorts) for part in cohort}
+        for case in data.values():
+            original = {(name,subject.material_key(case,name)) for name in case["objects"]}
+            selected = {assigned[part] for part in original}
+            expanded = {part for index in selected for part in cohorts[index]}
+            self.assertEqual(expanded,original)  # Never add another appearance's part.
+
+    def test_only_explicit_standard_hue_option_relaxes_original_native_policy(self):
+        node = NS(type="HUE_SAT",bl_idname="ShaderNodeHueSaturation",mute=False,
+            inputs=[NS(name=name,type="VALUE",is_linked=False,default_value=value) for name,value in
+                    (("Hue",.61),("Saturation",.73),("Value",.82),("Fac",.67))]+
+                   [NS(name="Color",type="RGBA",is_linked=False,default_value=(.2,.3,.4,1.))],
+            outputs=[NS(name="Color",type="RGBA",is_linked=False)])
+        obj = mesh_object(); obj.type="MESH"; obj.parent=None; obj.constraints=[]; obj.modifiers=[]
+        obj.material_slots=[NS(link="DATA")]
+        for name in subject.FLAGS: setattr(obj,name,False)
+        material=obj.data.materials[0]; material.use_nodes=True; material.node_tree=NS(nodes=[node])
+        before=copy.deepcopy(node)
+        self.assertTrue(subject.cohort_rejections([obj]))
+        self.assertFalse(subject.cohort_rejections([obj],allow_hue=True))
+        self.assertEqual(vars(node),vars(before))
+        for field,value in (("bl_idname","UnknownHue"),("mute",True)):
+            old=getattr(node,field);setattr(node,field,value)
+            self.assertTrue(subject.cohort_rejections([obj],allow_hue=True));setattr(node,field,old)
+        node.inputs[0].type="VECTOR"
+        self.assertTrue(subject.cohort_rejections([obj],allow_hue=True));node.inputs[0].type="VALUE"
+        for kind in ("BUMP","TEX_NOISE","VERTEX_COLOR","GAMMA","VALTORGB"):
+            material.node_tree.nodes=[NS(type=kind,inputs=[],outputs=[])]
+            self.assertTrue(subject.cohort_rejections([obj],allow_hue=True),kind)
+
+    def test_worker_refuses_native_success_without_any_actual_mesh_reduction(self):
+        receipt=dict(complete=True,native_geometry_verified=True,geometry_not_duplicated=True,
+            source_hidden_sets=3,source_material_assignments=5,render_calls=0,pool_integrated=False,
+            joined_cohort_count=0,geometry_before=dict(meshes=80),geometry_after=dict(meshes=80))
+        with self.assertRaises(RuntimeError): worker.require_build(receipt)
+
     def test_ray_state_reads_scalar_string_enum_and_numeric_array_rna_subclasses(self):
         # Native StringProperty/EnumProperty do not expose numeric is_array.
         props = [NS(identifier="rna_type",type="POINTER"),
@@ -135,15 +234,16 @@ class Tests(unittest.TestCase):
         import hashlib
         self.assertEqual(subject.digest(np.empty((0,3),np.float32)),hashlib.sha256(b"").hexdigest())
 
-    def test_constant_global_membership_cohorts_do_not_duplicate_body_by_appearance_or_family(self):
+    def test_usage_cohorts_do_not_duplicate_body_or_mix_differently_selected_materials(self):
         data = cases(); plan = subject.plan_hidden(data,tuple(data))
         self.assertEqual(len(plan["families"]),3)
         self.assertEqual(plan["varying_names"],("trim",))
-        grouped = [name for cohort in plan["constant_cohorts"] for name in cohort]
+        grouped = [part for cohort in plan["part_cohorts"] for part in cohort]
         self.assertEqual(len(grouped),len(set(grouped)))
-        self.assertEqual(set(grouped),{"body","helmet","brooch","horse","shield"})
-        self.assertTrue(any({"body","helmet","brooch"} <= set(group) for group in plan["constant_cohorts"]))
-        self.assertNotIn("trim",grouped)
+        self.assertEqual({name for name,_ in grouped},{"body","helmet","brooch","horse","shield","trim"})
+        self.assertTrue(any({"body","helmet","brooch"} <= {name for name,_ in group} for group in plan["part_cohorts"]))
+        self.assertEqual(sum(name=="trim" for name,_ in grouped),2)
+        self.assertTrue(all(len(group)==1 for group in plan["part_cohorts"] if any(name=="trim" for name,_ in group)))
         self.assertGreater(plan["source_material_assignments"],len(plan["families"]))
 
     def test_plan_scope_refuses_unknown_fourth_hidden_set_and_duplicate_catalog(self):
@@ -225,7 +325,8 @@ class Tests(unittest.TestCase):
         for value in (True,0,-1,worker.MAX_JOB_BYTES+1):
             with self.assertRaises(RuntimeError): worker.validate_budget(value)
         good = dict(complete=True,native_geometry_verified=True,source_hidden_sets=3,source_material_assignments=5,
-            geometry_not_duplicated=True,render_calls=0,pool_integrated=False)
+            geometry_not_duplicated=True,render_calls=0,pool_integrated=False,
+            joined_cohort_count=6,geometry_before=dict(meshes=80),geometry_after=dict(meshes=34))
         self.assertIs(worker.require_build(good),good)
         for key,value in (("native_geometry_verified",False),("source_hidden_sets",2),("pool_integrated",True),
                           ("geometry_not_duplicated",False)):
@@ -237,14 +338,16 @@ class Tests(unittest.TestCase):
         self.assertIn(worker.SOURCE_OK,keys)
 
     def test_worker_failures_still_attempt_cleanup_source_image_and_snapshot_bookends(self):
-        for failing in ("build","close","image","none_close","none_image",None):
+        for failing in ("build","zero_reduction","close","image","none_close","none_image",None):
             events = []
             class Owner:
                 def build(self):
                     events.append("build")
                     if failing == "build": raise RuntimeError("injected build")
                     return dict(complete=True,native_geometry_verified=True,source_hidden_sets=3,
-                        source_material_assignments=5,geometry_not_duplicated=True,render_calls=0,pool_integrated=False)
+                        source_material_assignments=5,geometry_not_duplicated=True,render_calls=0,pool_integrated=False,
+                        joined_cohort_count=0 if failing=="zero_reduction" else 6,
+                        geometry_before=dict(meshes=80),geometry_after=dict(meshes=80 if failing=="zero_reduction" else 34))
                 def close(self):
                     events.append("close")
                     if failing == "close": raise RuntimeError("injected close")
@@ -265,6 +368,7 @@ class Tests(unittest.TestCase):
                 self.assertIn("snapshot_clear",events); self.assertIn("image_after",events)
                 self.assertTrue((Path(directory)/"EXPERIMENT.json").exists())
                 self.assertFalse((Path(directory)/"API_PROBE.json").exists())
+                if failing=="zero_reduction": self.assertEqual(result["build"]["joined_cohort_count"],0)
 
     def test_worker_start_precedes_assets_and_native_import(self):
         tree = ast.parse((HERE/"occluder_join_probe.py").read_bytes())

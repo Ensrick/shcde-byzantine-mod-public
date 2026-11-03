@@ -1,6 +1,6 @@
 """Once-per-pose shared invisible cohorts; no renderer or source mutation.
 
-Only globally constant-material compatible cohorts join. Varying/unsupported
+Only existing copies selected by exactly the same cases can join. Unsupported
 pieces retain individual complete meshes cached by source/material tuple.
 Typed proofs are bounded and released one cohort at a time. Caller closes this
 adapter before changing pose/Main or closing its source capture.
@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-from join_probe import FLAGS, OwnedIDs, join_rejections, material_rejections
+from join_probe import FLAGS, OwnedIDs, join_rejections
 
 MAX_RECORD_BYTES = 128*1024**2
 TAGS = ("__CAT_Occ_Source", "__CAT_Occ_Loop")
@@ -58,13 +58,33 @@ def plan_hidden(cases, keys):
     for name in names:
         patterns[name] = {material_key(cases[key],name) for key in keys if name in hidden[key]}
         members[name] = tuple(index for index,family in enumerate(families) if name in family)
-    cohorts = defaultdict(list)
-    for name in names:
-        if len(patterns[name]) == 1: cohorts[members[name]].append(name)
+    uses, cohorts = defaultdict(list), defaultdict(list)
+    for key in keys:
+        for name in hidden[key]: uses[(name,material_key(cases[key],name))].append(key)
+    for part,usage in sorted(uses.items()): cohorts[tuple(usage)].append(part)
     assignments = {(hidden[key],tuple((n,material_key(cases[key],n)) for n in hidden[key])) for key in keys}
     return dict(hidden=hidden,families=families,patterns=patterns,members=members,
-        constant_cohorts=tuple(tuple(value) for _,value in sorted(cohorts.items())),
+        part_cohorts=tuple(tuple(value) for _,value in sorted(cohorts.items())),
         source_material_assignments=len(assignments),varying_names=tuple(n for n in names if len(patterns[n]) != 1))
+
+
+def cohort_rejections(objects, *, allow_hue=False):
+    """Retain the frozen policy; optionally admit one inspected pure-color node."""
+    if type(allow_hue) is not bool: raise ValueError("Explicit boolean HUE admission required")
+    reasons = join_rejections(objects)
+    if not allow_hue: return reasons
+    for obj in objects:
+        for material in obj.data.materials:
+            for node in material.node_tree.nodes if material and material.use_nodes else ():
+                if node.type != "HUE_SAT": continue
+                # Audited standard node has no object/geometry implicit inputs;
+                # all original values/links stay in the existing native copy.
+                if (node.bl_idname != "ShaderNodeHueSaturation" or node.mute
+                        or [(s.name,s.type) for s in node.inputs] != [("Hue","VALUE"),("Saturation","VALUE"),
+                            ("Value","VALUE"),("Fac","VALUE"),("Color","RGBA")]
+                        or [(s.name,s.type) for s in node.outputs] != [("Color","RGBA")]):
+                    return sorted(set(reasons+["Uninspected HUE node layout/state"]))
+    return [reason for reason in reasons if reason != "Uninspected shader node: HUE_SAT"]
 
 
 def transform_reasons(matrix):
@@ -219,11 +239,13 @@ class _PBR:
 
 
 class OccluderJoin:
-    def __init__(self,capture,*,render_keys,bpy):
+    def __init__(self,capture,*,render_keys,bpy,allow_hue=False):
         from hybrid_batch import _Pool,TILED
+        if type(allow_hue) is not bool: raise ValueError("Explicit boolean HUE admission required")
         if len(render_keys) != 74 or len(capture.sources) != 170 or len(capture.cases) != 78 or capture.phase is None:
             raise ValueError("This prototype requires the actual full170/78 snapshot and74 render cases")
         self.capture,self.bpy,self.frame = capture,bpy,capture.phase
+        self.allow_hue = allow_hue
         self.plan = plan_hidden(capture.cases,tuple(render_keys))
         self.owner = OwnedIDs(bpy); self.descriptors,self.semantic,self.cache = {},{},{}
         self.tile_mats,self.mask_mode = {},"native"
@@ -271,21 +293,20 @@ class OccluderJoin:
             name,_ = key; obj = self._copy(name,cases[case_key],ordinals[name]); mesh = obj.data; mesh.calc_loop_triangles()
             baseline["vertices"] += len(mesh.vertices); baseline["triangles"] += len(mesh.loop_triangles)
             parts[key] = obj
-            why = transform_reasons(obj.matrix_world)+material_rejections_from_object(obj)
+            why = transform_reasons(obj.matrix_world)+cohort_rejections([obj],allow_hue=self.allow_hue)
             used_vertices = fetch(mesh.loops,"vertex_index","i4")[:,0]
             used_edges = fetch(mesh.loops,"edge_index","i4")[:,0]
             if (not len(mesh.loop_triangles) or len(np.unique(used_vertices)) != len(mesh.vertices)
                     or len(np.unique(used_edges)) != len(mesh.edges)): why.append("Unused/wire geometry retained individually")
             reasons[key] = why
         joined, consumed, groups = {},set(),[]
-        for cohort in self.plan["constant_cohorts"]:
-            eligible = [(name,next(iter(self.plan["patterns"][name]))) for name in cohort]
-            eligible = [key for key in eligible if not reasons[key]]
+        for cohort in self.plan["part_cohorts"]:
+            eligible = [key for key in cohort if not reasons[key]]
             buckets = []
             for key in eligible:
                 for bucket in buckets:
                     if (ray_key(parts[bucket[0]]) == ray_key(parts[key])
-                            and not join_rejections([parts[value] for value in (*bucket,key)])):
+                            and not cohort_rejections([parts[value] for value in (*bucket,key)],allow_hue=self.allow_hue)):
                         bucket.append(key); break
                 else: buckets.append([key])
             for bucket in buckets:
@@ -344,7 +365,7 @@ class OccluderJoin:
         return dict(complete=True,native_geometry_verified=True,source_frame=self.frame,source_hidden_sets=len(self.plan["families"]),
             source_material_assignments=self.plan["source_material_assignments"],
             unique_source_mesh_material_combinations_before=baseline["meshes"],geometry_before=baseline,geometry_after=after,
-            geometry_not_duplicated=True,groups=groups,case_descriptors=case_descriptors,
+            geometry_not_duplicated=True,audited_hue_sat_enabled=self.allow_hue,groups=groups,case_descriptors=case_descriptors,
             joined_cohort_count=len(groups),output_objects={key:[dict(name=obj.name,pointer=obj.as_pointer(),
                 mesh=obj.data.as_pointer(),ray_state=ray_key(obj),matrix=[list(row) for row in obj.matrix_world],
                 vertices=len(obj.data.vertices),triangles=len(obj.data.loop_triangles)) for obj in value]
@@ -360,8 +381,3 @@ class OccluderJoin:
         self.points,self.coordinate_matrices,self.coordinates,self.capture = {},{},{},None
         self._closed = True
         return result
-
-
-def material_rejections_from_object(obj):
-    # A one-object group checks complete flags/UV/attribute/shader admission.
-    return join_rejections([obj])

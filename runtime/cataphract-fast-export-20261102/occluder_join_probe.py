@@ -6,6 +6,7 @@ snapshot cleanup and source/image bookends. Root owns the native execution.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -16,6 +17,35 @@ ROOT=HERE.parents[1]
 FROZEN=ROOT/'art/cataphract/production/full_variants_20261028'
 MAX_JOB_BYTES=7*2**29
 SOURCE_OK='original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'
+
+
+def native_render_settings(scene):
+    """Bounded scalar readback only; missing properties are unknown, not defaults."""
+    fields={
+        'cycles':('device feature_set shading_system samples sample_offset time_limit use_layer_samples '
+            'max_bounces diffuse_bounces glossy_bounces transmission_bounces transparent_max_bounces volume_bounces '
+            'min_bounces min_light_bounces min_transparent_bounces seed use_animated_seed sampling_pattern '
+            'use_adaptive_sampling adaptive_threshold adaptive_min_samples use_denoising denoiser '
+            'denoising_prefilter denoising_input_passes denoising_quality denoising_use_gpu '
+            'integrator direct_light_sampling_type use_light_tree light_sampling_threshold use_guiding '
+            'caustics_reflective caustics_refractive blur_glossy sample_clamp_direct sample_clamp_indirect '
+            'use_fast_gi fast_gi_method ao_bounces ao_bounces_render pixel_filter_type filter_width').split(),
+        'render':('engine use_persistent_data film_transparent filter_width threads_mode threads '
+            'resolution_x resolution_y resolution_percentage use_motion_blur motion_blur_shutter').split()}
+    result=dict(cycles={},render={},missing=[],scene_name=scene.name,frame_current_final=scene.frame_current_final,
+        scope='Actual source snapshot scene before occluder build; no settings edits/render or pool-film inference')
+    for namespace,names in fields.items():
+        owner=getattr(scene,namespace,None)
+        for name in names:
+            try:value=getattr(owner,name)
+            except AttributeError:result['missing'].append(namespace+'.'+name);continue
+            if (type(value) not in (bool,int,float,str) or (type(value) is float and not math.isfinite(value))
+                    or (type(value) is str and len(value)>128)):
+                raise RuntimeError('Unexpected render setting scalar: '+namespace+'.'+name)
+            result[namespace][name]=value
+    if type(result['frame_current_final']) not in (int,float) or not math.isfinite(result['frame_current_final']):
+        raise RuntimeError('Finite actual source frame readback required')
+    return result
 
 
 def validate_budget(value):
@@ -38,6 +68,12 @@ def require_build(value):
             or type(value.get('render_calls')) is not int or value['render_calls']!=0
             or value.get('pool_integrated') is not False):
         raise RuntimeError('Complete verified3-set/5-assignment no-render adapter proof required')
+    before,after=value.get('geometry_before'),value.get('geometry_after')
+    if (type(value.get('joined_cohort_count')) is not int or value['joined_cohort_count']<1
+            or type(before) is not dict or type(after) is not dict
+            or type(before.get('meshes')) is not int or type(after.get('meshes')) is not int
+            or not 0<after['meshes']<before['meshes']):
+        raise RuntimeError('Positive native joined-cohort and actual resident mesh reduction required')
     return value
 
 
@@ -57,7 +93,7 @@ def run_no_render(*,adapter_factory,source_guard,state,images,clear_snapshot,sta
         stage('after_image_bookend');result['source_guard_before']=source_guard()
         before=state();result['state_before']=before
         owner=adapter_factory();stage('before_occluder_build')
-        began=time.monotonic();result['build']=require_build(owner.build())
+        began=time.monotonic();result['build']=owner.build();require_build(result['build'])
         result['build_seconds']=time.monotonic()-began;stage('after_occluder_build')
     except BaseException as error:
         result['errors'].append(repr(error))
@@ -167,7 +203,8 @@ def main():
                 protected_inventory=inventory_identity(cap),ids=ids)
         images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:cap.s,
             materials_getter=lambda:bpy.data.materials,main_identity=identity)
-        result['experiment']=run_no_render(adapter_factory=lambda:OccluderJoin(cap,render_keys=tuple(inventory_cases()),bpy=bpy),
+        result['native_render_settings_before_build']=native_render_settings(cap.s)
+        result['experiment']=run_no_render(adapter_factory=lambda:OccluderJoin(cap,render_keys=tuple(inventory_cases()),bpy=bpy,allow_hue=True),
             source_guard=guard,state=state,images=images,clear_snapshot=clear,stage=stages,out=out)
         if not result['experiment']['complete']:raise RuntimeError('Occluder construction/ownership/bookend gate failed')
         result['complete']=True
