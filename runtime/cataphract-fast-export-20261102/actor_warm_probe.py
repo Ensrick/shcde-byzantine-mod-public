@@ -13,6 +13,8 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE))
 
+from actor_material_diagnostics import material_state,changed_materials
+
 
 def need(value,message):
     if not value:raise RuntimeError(message)
@@ -85,11 +87,16 @@ class WarmExperiment:
         from occluder_join import OccluderJoin,signature
         from joined_render_catalog import capture_layout,matrix_values
         from joined_pool_probe import publish
+        from persistent_join import fields
+        from actor_field_diagnostics import ActorFieldHistory
         cap=self.cap;result=dict(complete=False,errors=[],poses=[],render_calls=0,native_pixels_verified=False,
             quality_equivalence_verified=False,complete_bank=False,installed=False,passes=[])
-        first_ids=None;first_local=None
+        first_ids=None;first_local=None;material_before=None
+        field_history=ActorFieldHistory(self.np,fields)
         try:
-            for phase in (96,97,96):
+            material_before=material_state(cap,bpy)
+            publish(self.out/"SOURCE_MATERIALS_BEFORE.json",material_before)
+            for index,phase in enumerate((96,97,96)):
                 row=dict(phase=phase,source_frame=self.frames[phase]);result["poses"].append(row)
                 self.stage("before_actor_warm_snapshot",phase=phase)
                 began=time.monotonic();cap.snapshot(self.frames[phase]);row["snapshot_prepare_seconds"]=time.monotonic()-began
@@ -103,15 +110,28 @@ class WarmExperiment:
                 row["persistent_descriptor_count"]=len(ids)
                 frozen_layout=capture_layout(cap);frozen_source=source_receipt(cap,signature,TRANSFORMS,self.np)
                 persistent=local_signatures(arena.records,arena.builder.semantic,signature)
+                label=str(index)+"_"+str(phase)
+                row["incident_fields"]=field_history.capture(label,cap,arena.records)
+                if index:row["incident_repeat_fields"]=field_history.compare(label,"0_96")
+                repeat_error=None
                 if first_local is None:first_local=persistent
-                elif phase==96:row["recovered96"]=compare_local(persistent,first_local)
+                elif phase==96:
+                    try:row["recovered96"]=compare_local(persistent,first_local)
+                    except BaseException as error:
+                        # Preserve the exact failure, but finish the current
+                        # independent reference to identify the changed input.
+                        repeat_error=error;row["recovered96_error"]=repr(error)
                 # Validate original frames again immediately before reference
                 # construction, without comparing unused prototype world caches.
-                for record in arena.records.values():
-                    anchor=record.facing_anchor
-                    for name,_ in record.logical_assignments:
-                        need(matrix_values(cap.clones[name].matrix_world)==matrix_values(cap.clones[anchor].matrix_world)
-                            and matrix_values(cap.matrices[name])==matrix_values(cap.matrices[anchor]),"Original descriptor member frame differs")
+                try:
+                    for record in arena.records.values():
+                        anchor=record.facing_anchor
+                        for name,_ in record.logical_assignments:
+                            need(matrix_values(cap.clones[name].matrix_world)==matrix_values(cap.clones[anchor].matrix_world)
+                                and matrix_values(cap.matrices[name])==matrix_values(cap.matrices[anchor]),"Original descriptor member frame differs")
+                except BaseException as error:
+                    if repeat_error is not None:raise BaseExceptionGroup("Repeat and original-frame validation failed",[repeat_error,error])
+                    raise
                 reference=None;primary=None
                 try:
                     self.stage("before_actor_fresh_reference",phase=phase);began=time.monotonic()
@@ -120,16 +140,29 @@ class WarmExperiment:
                     need(build.get("complete") and build.get("native_geometry_verified") and build.get("render_calls")==0,
                         "Fresh native reference construction failed")
                     row["fresh_reference_geometry"]=dict(before=build["geometry_before"],after=build["geometry_after"])
+                    row["incident_fresh_fields"]=field_history.capture(label+"_reference",cap,reference.render_descriptors)
+                    row["incident_fresh_comparison"]=field_history.compare(label+"_reference",label)
                     row["comparison"]=compare_local(persistent,local_signatures(reference.render_descriptors,reference.semantic,signature))
-                except BaseException as error:primary=error
+                except BaseException as error:
+                    primary=error if repeat_error is None else BaseExceptionGroup("Repeat and fresh-reference comparison failed",[repeat_error,error])
                 finally:
-                    if reference is not None:row["fresh_reference_cleanup"]=close_reference(reference,primary)
+                    if reference is not None:
+                        try:row["fresh_reference_cleanup"]=close_reference(reference,primary)
+                        except BaseException as error:
+                            if repeat_error is not None and primary is None:
+                                raise BaseExceptionGroup("Repeat and fresh-reference cleanup failed",[repeat_error,error])
+                            raise
                     elif primary is not None:raise primary
-                self.stage("after_actor_fresh_reference",phase=phase)
-                need(capture_layout(cap)==frozen_layout and source_receipt(cap,signature,TRANSFORMS,self.np)==frozen_source,
-                    "Fresh reference changed current source snapshots/capture tables/channels")
-                row["source_snapshot_fields_channels_frames_exact"]=True
-                publish(self.out/"ACTOR_WARM.json",result)
+                try:
+                    self.stage("after_actor_fresh_reference",phase=phase)
+                    need(capture_layout(cap)==frozen_layout and source_receipt(cap,signature,TRANSFORMS,self.np)==frozen_source,
+                        "Fresh reference changed current source snapshots/capture tables/channels")
+                    row["source_snapshot_fields_channels_frames_exact"]=True
+                    publish(self.out/"ACTOR_WARM.json",result)
+                except BaseException as error:
+                    if repeat_error is not None:raise BaseExceptionGroup("Repeat and post-reference validation failed",[repeat_error,error])
+                    raise
+                if repeat_error is not None:raise repeat_error
             need(arena.refreshes==2 and len(arena.timings)==3,"Exactly one cold and two warm preparations required")
             result.update(persistent_ids_exact=True,warm_refreshes=2,arena_timings=list(arena.timings),numeric_retained_bytes=arena.bytes)
         except BaseException as error:
@@ -137,6 +170,18 @@ class WarmExperiment:
             result["errors"].append(repr(error));result["traceback"]="".join(traceback.format_exception(error))[-32000:]
             try:result["persistent_catalog_failure"]=cap.render_catalog.report()
             except BaseException as diagnostic:result["failure_observation_error"]=repr(diagnostic)
+        try:
+            result["incident_field_history"]=field_history.receipt()
+            if material_before is not None:
+                current=material_state(cap,bpy)
+                publish(self.out/"SOURCE_MATERIALS_AFTER.json",current)
+                changes=changed_materials(material_before,current)
+                publish(self.out/"SOURCE_MATERIAL_CHANGES.json",changes)
+                result["source_material_borrowing"]=dict(changed=changes["changed"],material_domain=changes["material_domain"],
+                    files={name:hashlib.sha256((self.out/name).read_bytes()).hexdigest() for name in
+                        ("SOURCE_MATERIALS_BEFORE.json","SOURCE_MATERIALS_AFTER.json","SOURCE_MATERIAL_CHANGES.json")},
+                    ownership_policy_changed=False)
+        except BaseException as diagnostic:result["errors"].append("incident diagnostics: "+repr(diagnostic))
         # One action-boundary original-source guard is required even after a
         # failed snapshot/comparison. Never infer preservation from cleanup.
         try:
@@ -166,7 +211,8 @@ def main():
         return PersistentJoinedRenderCatalog(cap)
     from hybrid_batch_probe import main as run
     extras=tuple(HERE/name for name in ("actor_warm_probe.py","persistent_join.py","join_layout.py",
-        "joined_render_catalog.py","joined_pool_probe.py","occluder_join.py","join_probe.py","native_group_probe.py"))
+        "joined_render_catalog.py","joined_pool_probe.py","occluder_join.py","join_probe.py","native_group_probe.py",
+        "actor_material_diagnostics.py","actor_field_diagnostics.py"))
     return run(catalog_factory=factory,experiment_factory=WarmExperiment,extra_sources=extras)
 
 

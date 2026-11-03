@@ -18,6 +18,14 @@ class ID:
     def as_pointer(self):return self.pointer
 
 
+class History:
+    """Controlled numeric-diagnostic boundary; native reader tested separately."""
+    def __init__(self,*args):self.captures=[]
+    def capture(self,label,*args):self.captures.append(label);return dict(label=label)
+    def compare(self,left,right):return dict(left=left,right=right)
+    def receipt(self):return dict(captures=list(self.captures))
+
+
 class Tests(unittest.TestCase):
     def test_exact_local_fields_keep_unused_matrix_cache_separate(self):
         key=(("a",(1,)),)
@@ -94,7 +102,9 @@ class Tests(unittest.TestCase):
             def build(self):return dict(complete=True,native_geometry_verified=True,render_calls=0,geometry_before={"meshes":80},geometry_after={"meshes":58})
             def close(self):closed.append(phase[0]);return dict(complete=True,remaining_owned_ids=0)
         signature=lambda *args,**kwargs:dict(matrix="unused",vertices=str(phase[0]),normals=str(phase[0]))
-        with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules,{"bpy":object(),"hybrid_batch":NS(TRANSFORMS=())}), \
+        with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules,{"bpy":object(),"hybrid_batch":NS(TRANSFORMS=()),
+                "actor_field_diagnostics":NS(ActorFieldHistory=History)}), \
+                patch.object(worker,"material_state",return_value=dict(materials=[])), \
                 patch.object(occluder_join,"OccluderJoin",Reference),patch.object(occluder_join,"signature",signature), \
                 patch.object(joined_render_catalog,"capture_layout",return_value="same"), \
                 patch.object(worker,"source_receipt",return_value="same"):
@@ -106,10 +116,57 @@ class Tests(unittest.TestCase):
         self.assertFalse(result["native_pixels_verified"])
         # The shared bootstrap reports total raster views after cleanup.
         self.assertEqual(sum(len(row["packets"]) for row in result["passes"]),0)
+        self.assertEqual(result["source_material_borrowing"]["changed"],0)
+        self.assertEqual(len(result["incident_field_history"]["captures"]),6)
+        # A returned96 mismatch remains a failure, but the fresh third native
+        # reference and its cleanup run before the original error is rethrown.
+        arena.timings.clear();arena.refreshes=0;phase[0]=None;closed.clear();guarded.clear()
+        changed=lambda *args,**kwargs:dict(matrix="unused",uv="later" if len(arena.timings)==3 else "first")
+        with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules,{"bpy":object(),"hybrid_batch":NS(TRANSFORMS=()),
+                "actor_field_diagnostics":NS(ActorFieldHistory=History)}), \
+                patch.object(worker,"material_state",return_value=dict(materials=[])), \
+                patch.object(occluder_join,"OccluderJoin",Reference),patch.object(occluder_join,"signature",changed), \
+                patch.object(joined_render_catalog,"capture_layout",return_value="same"), \
+                patch.object(worker,"source_receipt",return_value="same"):
+            result=worker.WarmExperiment(cap,directory,cap.render_keys,list(range(128)),np,None,None,
+                lambda *args,**kwargs:None,mode="pbr2x").run()
+        self.assertFalse(result["complete"])
+        self.assertIn("local fields differ",result["errors"][0])
+        self.assertEqual(closed,[96,97,96]);self.assertEqual(guarded,["once"])
+        self.assertTrue(result["poses"][2]["comparison"]["all_local_topology_position_corner_normal_UV_attribute_material_fields_exact"])
+        self.assertIn("recovered96_error",result["poses"][2])
+        self.assertEqual(len(result["incident_field_history"]["captures"]),6)
+        for boundary in ("cleanup","source"):
+            arena.timings.clear();arena.refreshes=0;phase[0]=None;closed.clear();guarded.clear()
+            source_calls=[]
+            def close():
+                closed.append(phase[0])
+                if boundary=="cleanup" and len(arena.timings)==3:raise RuntimeError("controlled reference cleanup failure")
+                return dict(complete=True,remaining_owned_ids=0)
+            def source(*args):
+                source_calls.append("read")
+                return "changed" if boundary=="source" and len(source_calls)==6 else "same"
+            with self.subTest(boundary=boundary),tempfile.TemporaryDirectory() as directory, \
+                    patch.dict(sys.modules,{"bpy":object(),"hybrid_batch":NS(TRANSFORMS=()),
+                        "actor_field_diagnostics":NS(ActorFieldHistory=History)}), \
+                    patch.object(worker,"material_state",return_value=dict(materials=[])), \
+                    patch.object(occluder_join,"OccluderJoin",Reference),patch.object(Reference,"close",side_effect=close), \
+                    patch.object(occluder_join,"signature",changed), \
+                    patch.object(joined_render_catalog,"capture_layout",return_value="same"), \
+                    patch.object(worker,"source_receipt",side_effect=source):
+                result=worker.WarmExperiment(cap,directory,cap.render_keys,list(range(128)),np,None,None,
+                    lambda *args,**kwargs:None,mode="pbr2x").run()
+            self.assertFalse(result["complete"])
+            self.assertIn("ExceptionGroup",result["errors"][0])
+            self.assertEqual(closed,[96,97,96]);self.assertEqual(guarded,["once"])
+            secondary="controlled reference cleanup failure" if boundary=="cleanup" else "Fresh reference changed"
+            self.assertLess(result["errors"][0].index("local fields differ"),result["errors"][0].index(secondary))
         # A failed early snapshot still requires the original source bookend.
         def failed_snapshot(frame):raise RuntimeError("snapshot failed")
         cap.snapshot=failed_snapshot;guarded.clear()
-        with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules,{"bpy":object(),"hybrid_batch":NS(TRANSFORMS=())}):
+        with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules,{"bpy":object(),"hybrid_batch":NS(TRANSFORMS=()),
+                "actor_field_diagnostics":NS(ActorFieldHistory=History)}), \
+                patch.object(worker,"material_state",return_value=dict(materials=[])):
             result=worker.WarmExperiment(cap,directory,cap.render_keys,list(range(128)),np,None,None,
                 lambda *args,**kwargs:None,mode="pbr2x").run()
         self.assertFalse(result["complete"]);self.assertEqual(guarded,["once"])
