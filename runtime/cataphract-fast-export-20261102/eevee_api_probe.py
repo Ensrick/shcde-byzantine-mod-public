@@ -135,7 +135,7 @@ class EeveeAPIFixture(Fixture):
         self.result["material_output"]=dict(target=outputs[0].target,active=outputs[0].is_active_output)
         s.use_nodes=True; s.render.use_compositing=True
         tree=s.node_tree; tree.nodes.clear()
-        layer=tree.nodes.new("CompositorNodeRLayers"); layer.scene=s
+        layer=tree.nodes.new("CompositorNodeRLayers"); self.render_layer=layer; layer.scene=s
         self.outputs={}
         for name in FIELDS:
             node=tree.nodes.new("CompositorNodeOutputFile"); node.base_path=str(self.out)
@@ -187,6 +187,41 @@ class EeveeAPIFixture(Fixture):
         self.result["repeat"]=differences(self.arrays["corrected_repeat"],self.arrays["corrected_flat"],self.np)
         self.result.update(api_supported=True,temporary_exrs_remaining=len(list(self.out.glob("*.exr"))))
         need(self.result["temporary_exrs_remaining"]==0,"Temporary full-field EXRs retained")
+
+    def close(self):
+        layer=getattr(self,"render_layer",None)
+        if layer is not None:
+            from cycles_readback_probe import ReadbackFixture
+            # Reuse the complete source/Main/context/foreign-owner gate before
+            # touching even a helper-owned embedded node reference.
+            ReadbackFixture.pre_close_guard(self)
+            scene=self.scene;tree=scene.node_tree
+            need(len(self.owned["scenes"])==1 and pointer(self.owned["scenes"][0])==pointer(scene)
+                and pointer(scene) not in self.before["scenes"] and pointer(scene)!=self.context["scene"],
+                "Compositor reference is not in the sole owned non-context Scene")
+            need(scene.use_nodes and tree is not None and tree.is_embedded_data
+                and pointer(layer.id_data)==pointer(tree)
+                and [pointer(n) for n in tree.nodes if n.type=="R_LAYERS"]==[pointer(layer)]
+                and pointer(layer.scene)==pointer(scene),"Unknown embedded compositor scene reference; preserve IDs")
+            owners=self.bpy.data.user_map(subset={scene}).get(scene,set())
+            need(owners=={scene} and scene.users==1 and scene.use_extra_user and not scene.use_fake_user,
+                "Unknown/foreign compositor Scene owners or user state; preserve references")
+            row=dict(scene=pointer(scene),embedded_tree=pointer(tree),layer=pointer(layer),
+                before_users=scene.users,before_extra=scene.use_extra_user,
+                before_incoming_owners=sorted(pointer(x) for x in owners),preflight_complete=True)
+            self.result["owned_compositor_self_reference"]=row
+            self.at("cleanup.compositor_self_reference_qualified")
+            layer.scene=None  # Public setter on this sole, owned embedded node.
+            owners=self.bpy.data.user_map(subset={scene}).get(scene,set())
+            row.update(after_users=scene.users,after_extra=scene.use_extra_user,
+                after_incoming_owners=sorted(pointer(x) for x in owners),reference_cleared=layer.scene is None)
+            need(layer.scene is None and not owners and not scene.use_fake_user
+                and ((scene.users==1 and scene.use_extra_user) or (scene.users==0 and not scene.use_extra_user)),
+                "Public compositor reference release left unknown Scene state")
+            self.at("cleanup.compositor_self_reference_released")
+        # Keep the original second preflight, qualified public extra-user
+        # handling, zero-user removals and protected-source bookends unchanged.
+        super().close()
 
 
 def main():
