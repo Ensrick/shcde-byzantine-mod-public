@@ -57,3 +57,15 @@ Only a candidate that preserves the approved appearance and has an evidenced
 path to the complete time/memory budget proceeds to the full export. Installation
 uses the existing locked committed-source route, preserves the working game and
 rollback, and requires actual supported silent startup before author testing.
+
+
+## Native API checks before full-actor trials
+
+New RNA, ID ownership, node lifecycle and report-serialization paths must first
+run a small actual-Blender fixture before the expensive actor constructor. Keep
+that fixture asset-free when possible; use a few original libraries next when
+asset-specific references matter. Exercise the same implementation and strict
+final JSON/cleanup path, including rejected foreign owners. These fixtures prove
+API behavior only; complete source, appearance, render and export checks remain
+separate. Retain raw fields for any digest that must diagnose a future mismatch.
+Do not repeat a full actor trial merely to rediscover an unmeasured API failure.
