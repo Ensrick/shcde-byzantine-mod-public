@@ -190,15 +190,17 @@ def mesh_field_arrays(mesh,np):
     return arrays
 
 
-def mesh_pair_diagnostics(reference,current,np,out,label,*,receipts=None):
+def mesh_pair_diagnostics(reference,current,np,out,label,*,receipts=None,reference_fields=None,current_fields=None):
     """Archive actual changed arrays and initial receipts before a failing guard."""
-    if label not in ("unchanged_copy",):raise ValueError("Named finite diagnostic label required")
+    allowed={"unchanged_copy"}|{f"prepared_{role}_{i}" for role in ("reference","candidate") for i in range(1,17)}
+    if label not in allowed:raise ValueError("Named finite diagnostic label required")
     out=Path(out);metadata=out/(label+"_mesh_pair.json");archive=out/(label+"_changed_fields.npz")
     if metadata.exists() or archive.exists():raise FileExistsError("Preserve prior mesh diagnostic evidence")
     before,after=receipts or (parent.mesh_receipt(reference,np),parent.mesh_receipt(current,np))
     changes=receipt_differences(before,after)
     if len(changes)>1024:raise RuntimeError("Head receipt difference capacity exceeded")
-    left,right=mesh_field_arrays(reference,np),mesh_field_arrays(current,np)
+    left=mesh_field_arrays(reference,np) if reference_fields is None else reference_fields
+    right=mesh_field_arrays(current,np) if current_fields is None else current_fields
     rows=[];retained={};raw_bytes=0
     for path in sorted(left.keys()|right.keys()):
         a,b=left.get(path),right.get(path)
@@ -216,7 +218,8 @@ def mesh_pair_diagnostics(reference,current,np,out,label,*,receipts=None):
         with archive.open("xb") as stream:np.savez_compressed(stream,**retained)
     result=dict(initial_receipt_equal=before==after,changed_receipt_fields=changes,changed_raw_fields=rows,
         initial_reference_receipt=before,initial_copied_receipt=after,
-        receipts_after_raw_reads=dict(reference=parent.mesh_receipt(reference,np),copied=parent.mesh_receipt(current,np)),
+        receipts_after_raw_reads=dict(reference=parent.mesh_receipt(reference,np) if reference_fields is None else before,
+            copied=parent.mesh_receipt(current,np)),reference_fields_source="live_mesh" if reference_fields is None else "frozen_prepared_fields",
         archive=archive.name if retained else None,raw_bytes=int(raw_bytes),
         archive_sha256=file_sha(archive) if retained else None,strict_gate_unchanged=True,
         limits="Float RNA arrays retain float32; world-coordinate evidence is separately float64. Metadata-only changes do not imply changed UVs/normals.")
@@ -226,6 +229,67 @@ def mesh_pair_diagnostics(reference,current,np,out,label,*,receipts=None):
     return dict(file=metadata.name,sha256=file_sha(metadata),archive=result["archive"],archive_sha256=result["archive_sha256"],
         changed_receipt_paths=[r["path"] for r in changes],changed_raw_paths=[r["path"] for r in rows],
         changed_raw_fields=rows,changed_receipt_fields=changes)
+
+
+def capture_prepared_mesh(mesh,np,out,label):
+    """Retain the exact prepared typed baseline before any later DATA binding."""
+    if label not in ("reference","candidate"):raise ValueError("Named prepared head role required")
+    out=Path(out);archive=out/(label+"_prepared_fields.npz");path=out/(label+"_prepared_mesh.json")
+    if archive.exists() or path.exists():raise FileExistsError("Preserve prepared mesh evidence")
+    receipt=parent.mesh_receipt(mesh,np);fields=mesh_field_arrays(mesh,np)
+    if sum(value.nbytes for value in fields.values())>MAX_DIAGNOSTIC_RAW//2:raise RuntimeError("Prepared head raw field bound exceeded")
+    arrays={};mapping={}
+    for index,(name,value) in enumerate(sorted(fields.items())):
+        value=value.copy();value.flags.writeable=False;fields[name]=value
+        key="field"+str(index);arrays[key]=value;mapping[name]=key
+    with archive.open("xb") as stream:np.savez_compressed(stream,**arrays)
+    binding=uv_bindings(mesh)
+    artifact=dict(file=path.name,archive=archive.name,archive_sha256=file_sha(archive),receipt=receipt,
+        uv_bindings=binding,arrays=mapping,raw_bytes=sum(int(v.nbytes) for v in fields.values()))
+    path.write_text(json.dumps(artifact,indent=2,allow_nan=False),encoding="utf-8")
+    return dict(receipt=receipt,fields=fields,uv_bindings=binding,artifact=artifact)
+
+
+def inspect_prepared_mesh(state,mesh,np,out,label,*,shader_proof,source_guard):
+    """Retain a mismatch, then classify only shader-unused AUTO texspace scalars."""
+    if label not in {f"prepared_{role}_{i}" for role in ("reference","candidate") for i in range(1,17)}:
+        raise ValueError("Named finite prepared inspection label required")
+    current=parent.mesh_receipt(mesh,np);binding=uv_bindings(mesh)
+    changes=receipt_differences(state["receipt"],current)
+    graph_ok=(shader_proof.get("verified") is True and shader_proof.get("generated_dependency") is False
+        and shader_proof.get("uv_map")==HEAD_UV and bool(shader_proof.get("materials"))
+        and all(row.get("verified") is True and row.get("generated_dependency") is False
+            and row.get("uv_map")==HEAD_UV for row in shader_proof["materials"]))
+    source_error=None
+    try:source_guard()
+    except BaseException as error:source_error=repr(error)
+    if not changes and binding==state["uv_bindings"] and graph_ok and source_error is None:
+        return dict(changed=False,typed_fields_exact=True,metadata_advisory=False,source_exact=True)
+    fields=mesh_field_arrays(mesh,np)
+    diagnostic=mesh_pair_diagnostics(None,mesh,np,out,label,receipts=(state["receipt"],current),
+        reference_fields=state["fields"],current_fields=fields)
+    typed_exact=(state["fields"].keys()==fields.keys() and all(
+        before.dtype==fields[name].dtype and before.shape==fields[name].shape and before.tobytes()==fields[name].tobytes()
+        for name,before in state["fields"].items()))
+    if source_error is None:
+        try:source_guard()
+        except BaseException as error:source_error=repr(error)
+    allowed={f"/settings/{field}/{i}" for field in ("texspace_location","texspace_size") for i in range(3)}
+    auto=(state["receipt"]["settings"].get("use_auto_texspace") is True and current["settings"].get("use_auto_texspace") is True)
+    finite=all(len(receipt["settings"][field])==3 and all(type(v) in (int,float) and math.isfinite(v)
+        for v in receipt["settings"][field]) for receipt in (state["receipt"],current)
+        for field in ("texspace_location","texspace_size"))
+    advisory=(bool(changes) and {row["path"] for row in changes}<=allowed and auto and finite and typed_exact
+        and binding==state["uv_bindings"] and graph_ok and source_error is None)
+    observation=dict(changed=bool(changes) or binding!=state["uv_bindings"],changed_paths=[row["path"] for row in changes],typed_fields_exact=typed_exact,
+        metadata_advisory=advisory,source_exact=source_error is None,source_error=source_error,
+        exact_uv_bindings=binding==state["uv_bindings"],uv_bindings_before=state["uv_bindings"],uv_bindings_after=binding,
+        live_explicit_uv_shader=graph_ok,diagnostic=diagnostic,prepared_artifact=state["artifact"]["file"],
+        quality_equivalence_verified=False,limits="Only derived AUTO texspace scalars may be advisory; prepared typed evidence remains immutable")
+    path=Path(out)/(label+"_observation.json")
+    path.write_text(json.dumps(observation,indent=2,allow_nan=False),encoding="utf-8")
+    if not advisory:raise RuntimeError("Prepared head typed/binding/source/shader guard failed; inspect "+path.name)
+    return observation
 
 
 def modifier_state(obj,*,identities=False):
@@ -425,9 +489,17 @@ class ExperimentalHeadCopy(HeadCopy):
         materials=tuple(materials) if materials is not None else tuple(slot.material for slot in cap.sources[TARGET].material_slots)
         if not materials or any(material is None for material in materials):raise RuntimeError("Actual effective head materials required")
         records=[prove_head_uv_material(material) for material in materials]
+        self.materials=materials
         self.shader_proof=dict(verified=True,generated_dependency=False,uv_map=HEAD_UV,materials=records)
         super().__init__(cap,bpy,np,out=out)
         self.checkpoint("experimental_shader_proven",shader_proof=self.shader_proof,effect_scope=EFFECT_SCOPE)
+
+    def current_shader_proof(self):
+        try:
+            if [prove_head_uv_material(material) for material in self.materials]!=self.shader_proof["materials"]:
+                raise RuntimeError("Effective head shader changed after proof")
+            return self.shader_proof
+        except BaseException as error:return dict(verified=False,error=repr(error))
 
     def admit_copy(self,reference,receipt,mesh,diagnostics):
         bindings=dict(reference=uv_bindings(self.cap.clones[TARGET].data),copied=uv_bindings(mesh))
@@ -455,6 +527,8 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
     def __init__(self,cap,bpy,np,out,stage):
         super().__init__(cap,bpy,np,out,stage)
         self.head=None;self.geometry_receipts={};self.non_targets=None
+        self.prepared_states={};self.last_mesh_receipts={};self.mesh_observations=[];self.inspection_counts={}
+        self.pending_payload=None;self.failure_evidence=None
 
     def prepare(self):
         from native_scale_probe import PixelScale
@@ -505,9 +579,14 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
         after=np.empty_like(indices);self.mesh.polygons.foreach_get("material_index",after)
         if not np.array_equal(indices,after):raise RuntimeError("LOD effective material binding changed face indices")
         coordinate_attributes(cap,self.mesh,self.head.points,case)
-        for mesh in (reference,self.mesh):self.geometry_receipts[mesh.as_pointer()]=parent.mesh_receipt(mesh,np)
+        for role,mesh in (("reference",reference),("candidate",self.mesh)):
+            state=capture_prepared_mesh(mesh,np,self.out,role)
+            self.prepared_states[mesh.as_pointer()]=state
+            self.geometry_receipts[mesh.as_pointer()]=state["receipt"]
+            self.output_bytes+=(self.out/state["artifact"]["archive"]).stat().st_size+(self.out/state["artifact"]["file"]).stat().st_size
         self.non_targets=self.non_target_state()
-        original_binding=self.binding_receipt();self.apply(True);candidate_binding=self.binding_receipt();self.restore()
+        original_binding=self.binding_receipt();self.apply(True);self.inspect_active_meshes()
+        candidate_binding=self.binding_receipt();self.restore()
         return dict(target=TARGET,case=CASE,faces=FACES,phase=96,original_pbr_scale=2,samples=64,
             baseline_copy_bit_exact=derivation["baseline_copy_bit_exact"],copy_identity_qualified=derivation["copy_identity_qualified"],
             effect_scope=EFFECT_SCOPE,
@@ -516,6 +595,8 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
             reference_binding=original_binding,candidate_binding=candidate_binding,
             reference_pool_geometry=self.geometry_receipts[reference.as_pointer()],
             candidate_pool_geometry=self.geometry_receipts[self.mesh.as_pointer()],
+            prepared_mesh_artifacts={role:state["artifact"]["file"] for role,mesh in (("reference",reference),("candidate",self.mesh))
+                for state in (self.prepared_states[mesh.as_pointer()],)},mesh_metadata_observations=self.mesh_observations,
             primary_camera_meshes_unchanged=True,final_composition_performed=False,
             limits="Camera-hidden component experiment only; unchanged primary geometry does not prove unchanged secondary lighting")
 
@@ -540,14 +621,44 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
                 material_slots=[(s.link,s.material.as_pointer() if s.material else 0) for s in ob.material_slots]))
         return dict(rows=rows,distinct_data_ids=len({r["data"] for r in rows}),camera_hidden_only=True)
 
+    def inspect_active_meshes(self):
+        proof=self.head.current_shader_proof()
+        meshes={row["object"].data.as_pointer():row["object"].data for row in self.targets}
+        for pointer,mesh in meshes.items():
+            state=self.prepared_states[pointer];current=parent.mesh_receipt(mesh,self.np)
+            if (current==self.last_mesh_receipts.get(pointer) and uv_bindings(mesh)==state["uv_bindings"]
+                    and proof==self.head.shader_proof):
+                self.head.assert_source();continue
+            count=self.inspection_counts.get(pointer,0)+1;self.inspection_counts[pointer]=count
+            role="candidate" if mesh==self.mesh else "reference"
+            observation=inspect_prepared_mesh(state,mesh,self.np,self.out,f"prepared_{role}_{count}",
+                shader_proof=proof,source_guard=self.head.assert_source)
+            self.mesh_observations.append(dict(role=role,**observation))
+            self.last_mesh_receipts[pointer]=current  # Observation cache only; frozen prepared receipts/fields never change.
+
     def signature(self):
-        self.head.assert_source()
-        if self.non_target_state()!=self.non_targets:raise RuntimeError("Non-target/primary geometry DATA changed")
-        for row in self.targets:
-            mesh=row["object"].data
-            if parent.mesh_receipt(mesh,self.np)!=self.geometry_receipts[mesh.as_pointer()]:
-                raise RuntimeError("Prepared head geometry/UV/normals/attributes changed during arm")
-        return super().signature()
+        try:
+            self.head.assert_source()
+            if self.non_target_state()!=self.non_targets:raise RuntimeError("Non-target/primary geometry DATA changed")
+            self.inspect_active_meshes()
+            return super().signature()
+        except BaseException as error:
+            if self.pending_payload is not None:
+                try:self.failure_evidence=self.archive("signature_failed_attempt_"+str(self.render_attempts),self.pending_payload)
+                except BaseException as archive_error:raise BaseExceptionGroup("Head signature and rendered evidence failed",[error,archive_error])
+            raise
+
+    def render(self):
+        self.pending_payload=None
+        payload,report=super().render();self.pending_payload=payload
+        report.update(head_mesh_metadata_observations=list(self.mesh_observations),effect_scope=EFFECT_SCOPE,
+            baseline_copy_bit_exact=self.head.proof["baseline_copy_bit_exact"])
+        return payload,report
+
+    def archive(self,label,payload):
+        result=super().archive(label,payload)
+        if payload is self.pending_payload:self.pending_payload=None
+        return result
 
     def apply(self,candidate):
         if type(candidate) is not bool:raise ValueError("Explicit reference/LOD flag required")
@@ -602,6 +713,9 @@ class HeadLODAdapter(parent.NativeVariantAdapter):
             try:self.head.assert_source();result["steps"]["original_head_after_pool_close"]=dict(unchanged=True)
             except BaseException as error:
                 result["complete"]=False;result["errors"].append("original_head_after_pool_close: "+repr(error))
+        result["steps"]["prepared_mesh_observations"]=list(self.mesh_observations)
+        if self.failure_evidence is not None:result["steps"]["signature_failure_rendered_fields"]=self.failure_evidence
+        self.prepared_states.clear();self.pending_payload=None
         return result
 
 
@@ -610,6 +724,41 @@ def file_sha(path):
     with Path(path).open("rb") as stream:
         while block:=stream.read(2**20):h.update(block)
     return h.hexdigest()
+
+
+def probe_candidate_binding(head,bpy,np,out,stages):
+    """Use the same prepared inspector after only owned binding/view-layer update."""
+    mesh=head.candidate
+    if mesh is None or mesh.users!=0:raise RuntimeError("Cheap binding probe requires an unused owned candidate")
+    state=capture_prepared_mesh(mesh,np,out,"candidate")
+    protected={ob.as_pointer() for ob in bpy.data.objects};obj=None
+    result=dict(complete=False,errors=[],cleanup={},prepared_artifact=state["artifact"]["file"],
+        operations="Owned object creation/link/DATA binding and view_layer.update only; no bounds read, Mesh.update or rendering")
+    try:
+        obj=bpy.data.objects.new("CAT_Head_LOD_Binding_Probe",mesh)
+        if obj.as_pointer() in protected:raise RuntimeError("Binding probe object aliases protected Main ID")
+        obj.hide_render=True;obj.hide_viewport=False
+        head.cap.s.collection.objects.link(obj);obj.hide_set(False)
+        obj.matrix_world=head.cap.clones[TARGET].matrix_world.copy()
+        stages("before_owned_candidate_binding_update")
+        bpy.context.view_layer.update()
+        result["observation"]=inspect_prepared_mesh(state,mesh,np,out,"prepared_candidate_1",
+            shader_proof=head.current_shader_proof(),source_guard=head.assert_source)
+        stages("after_owned_candidate_binding_update",metadata_advisory=result["observation"]["metadata_advisory"])
+        result["complete"]=True
+    except BaseException as error:result["errors"].append(repr(error))
+    finally:
+        try:
+            if obj is not None:
+                if (obj.as_pointer() in protected or obj.use_fake_user
+                        or any(collection!=head.cap.s.collection for collection in obj.users_collection)):
+                    raise RuntimeError("Unclassified binding-probe object users; preserve ID")
+                bpy.data.objects.remove(obj,do_unlink=True)
+            if mesh.users!=0:raise RuntimeError("Candidate retains users after binding-probe cleanup")
+            head.assert_source();result["cleanup"]=dict(complete=True,remaining_probe_objects=0,candidate_users=mesh.users,source_exact=True)
+        except BaseException as error:
+            result["complete"]=False;result["cleanup"]=dict(complete=False,error=repr(error))
+    return result
 
 
 def run_copy_fixture(target,bpy,np,out,stages,*,appended_ids):
@@ -633,6 +782,8 @@ def run_copy_fixture(target,bpy,np,out,stages,*,appended_ids):
             stages("after_one_head_staged_snapshot",vertices=len(cap.clones[TARGET].data.vertices),triangles=len(cap.triangles[TARGET]))
             head=ExperimentalHeadCopy(cap,bpy,np,out=out)
             _,proof=head.build()
+            result["binding_probe"]=probe_candidate_binding(head,bpy,np,out,stages)
+            if result["binding_probe"]["complete"] is not True:raise RuntimeError("Cheap candidate binding inspection failed")
             result.update(complete=True,derivation=proof,baseline_method="StagedNativeCapture.snapshot",
                 baseline_copy_bit_exact=proof["baseline_copy_bit_exact"],copy_identity_qualified=proof["copy_identity_qualified"],
                 effect_scope=EFFECT_SCOPE,

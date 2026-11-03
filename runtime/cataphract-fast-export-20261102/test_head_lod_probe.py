@@ -613,6 +613,277 @@ class DiagnosticTests(unittest.TestCase):
                 self.assertEqual({p.name:probe.file_sha(p) for p in Path(directory).iterdir()},before)
 
 
+class PreparedMeshTests(unittest.TestCase):
+    """Actual typed readers over named RNA collections; never Blender evaluation."""
+    def native(self):
+        from test_variant_field_probe import mesh,Collection
+        native=mesh()
+        class Layers(list):active_index=0
+        class UV:
+            def __init__(self,value):
+                self.vector=value
+                self.bl_rna=NS(properties=[Property("vector","FLOAT",array=True,length=2)])
+            @property
+            def uv(self):return self.vector
+        values=Collection(UV(value) for value in ((.1,.2),(.3,.4),(.5,.6)))
+        native.uv_layers=Layers([NS(name=probe.HEAD_UV,active_render=True,active_clone=False,data=values)])
+        native.attributes.append(NS(name=probe.HEAD_UV,data_type="FLOAT2",domain="CORNER",data=values))
+        native.as_pointer=lambda:73
+        return native
+
+    def shader(self):
+        material,_=explicit_uv_material()
+        return dict(verified=True,generated_dependency=False,uv_map=probe.HEAD_UV,
+            materials=[probe.prove_head_uv_material(material)])
+
+    def inspect(self,state,native,directory,*,shader=None,guard=lambda:None,label="prepared_candidate_1"):
+        return probe.inspect_prepared_mesh(state,native,np,Path(directory),label,
+            shader_proof=self.shader() if shader is None else shader,source_guard=guard)
+
+    def test_prepared_artifact_freezes_independent_typed_arrays_and_refuses_overwrite(self):
+        native=self.native()
+        with tempfile.TemporaryDirectory() as directory:
+            state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+            record=json.loads((Path(directory)/state["artifact"]["file"]).read_text())
+            self.assertEqual(record["receipt"],json.loads(json.dumps(state["receipt"])))
+            self.assertEqual(record["uv_bindings"],probe.uv_bindings(native))
+            self.assertEqual(record["archive_sha256"],probe.file_sha(Path(directory)/record["archive"]))
+            with np.load(Path(directory)/record["archive"],allow_pickle=False) as raw:
+                for field,key in record["arrays"].items():
+                    self.assertEqual(raw[key].dtype,state["fields"][field].dtype)
+                    self.assertEqual(raw[key].tobytes(),state["fields"][field].tobytes())
+                    self.assertFalse(state["fields"][field].flags.writeable)
+            frozen={key:value.tobytes() for key,value in state["fields"].items()}
+            native.vertices[0].co=(3.,2.,1.)
+            self.assertEqual({key:value.tobytes() for key,value in state["fields"].items()},frozen)
+            before={p.name:probe.file_sha(p) for p in Path(directory).iterdir()}
+            with self.assertRaises(FileExistsError):probe.capture_prepared_mesh(native,np,directory,"candidate")
+            self.assertEqual({p.name:probe.file_sha(p) for p in Path(directory).iterdir()},before)
+        with patch.object(probe.parent,"mesh_receipt",side_effect=AssertionError("Invalid label must precede reads")):
+            with self.assertRaises(ValueError):probe.capture_prepared_mesh(native,np,"unused","../candidate")
+
+    def test_only_finite_auto_texspace_scalars_are_advisory_after_paired_evidence_is_retained(self):
+        for changed_count in (1,6):
+            with self.subTest(changed_count=changed_count),tempfile.TemporaryDirectory() as directory:
+                native=self.native();state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+                unchanged=self.inspect(state,native,directory)
+                self.assertFalse(unchanged["changed"] or unchanged["metadata_advisory"])
+                self.assertTrue(unchanged["typed_fields_exact"])
+                native.texspace_location=(.25,0.,0.) if changed_count==1 else (.25,.5,.75)
+                if changed_count==6:native.texspace_size=(1.25,1.5,1.75)
+                baseline=copy.deepcopy(state["receipt"])
+                result=self.inspect(state,native,directory)
+                self.assertTrue(result["metadata_advisory"] and result["typed_fields_exact"])
+                self.assertTrue(result["exact_uv_bindings"] and result["source_exact"] and result["live_explicit_uv_shader"])
+                self.assertFalse(result["quality_equivalence_verified"])
+                self.assertEqual(len(result["changed_paths"]),changed_count)
+                self.assertEqual(state["receipt"],baseline)
+                diagnostic=json.loads((Path(directory)/result["diagnostic"]["file"]).read_text())
+                self.assertEqual(diagnostic["reference_fields_source"],"frozen_prepared_fields")
+                self.assertEqual(diagnostic["changed_raw_fields"],[])
+                self.assertIsNone(diagnostic["archive"])
+                self.assertEqual(diagnostic["initial_reference_receipt"],json.loads(json.dumps(baseline)))
+                self.assertEqual(diagnostic["initial_copied_receipt"],json.loads(json.dumps(probe.parent.mesh_receipt(native,np))))
+                saved=json.loads((Path(directory)/"prepared_candidate_1_observation.json").read_text())
+                self.assertEqual(saved,result)
+
+    def test_position_normal_uv_attribute_and_topology_drift_retain_exact_failed_raw_pairs(self):
+        changes={
+            "vertices":lambda m:setattr(m.vertices[0],"co",(0.,0.,.125)),
+            "corner_normals":lambda m:setattr(m.corner_normals[0],"vector",(0.,.125,1.)),
+            "uv/0/"+probe.HEAD_UV:lambda m:setattr(m.uv_layers[0].data[0],"vector",(.125,.2)),
+            "attributes/sprite_team/value":lambda m:setattr(m.attributes[0].data[0],"value",.5),
+            "polygons/material_index":lambda m:setattr(m.polygons[0],"material_index",1),
+            "edges":lambda m:m.edges.append(NS(vertices=(1,2))),
+        }
+        for field,change in changes.items():
+            with self.subTest(field=field),tempfile.TemporaryDirectory() as directory:
+                native=self.native();state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+                expected=state["fields"][field].tobytes();change(native)
+                with self.assertRaisesRegex(RuntimeError,"Prepared head typed/binding/source/shader guard"):
+                    self.inspect(state,native,directory)
+                report=json.loads((Path(directory)/"prepared_candidate_1_observation.json").read_text())
+                self.assertFalse(report["metadata_advisory"] or report["typed_fields_exact"])
+                diagnostic=json.loads((Path(directory)/report["diagnostic"]["file"]).read_text())
+                row=next(row for row in diagnostic["changed_raw_fields"] if row["path"]==field)
+                with np.load(Path(directory)/diagnostic["archive"],allow_pickle=False) as raw:
+                    self.assertEqual(raw[row["before_array"]].tobytes(),expected)
+                    self.assertEqual(raw[row["after_array"]].tobytes(),probe.mesh_field_arrays(native,np)[field].tobytes())
+
+    def test_exact_uv_index_render_and_clone_bindings_remain_required(self):
+        for name in ("active_index","active_render","active_clone"):
+            with self.subTest(name=name),tempfile.TemporaryDirectory() as directory:
+                native=self.native();state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+                if name=="active_index":native.uv_layers.active_index=1
+                else:setattr(native.uv_layers[0],name,not getattr(native.uv_layers[0],name))
+                with self.assertRaisesRegex(RuntimeError,"Prepared head typed/binding/source/shader guard"):
+                    self.inspect(state,native,directory)
+                report=json.loads((Path(directory)/"prepared_candidate_1_observation.json").read_text())
+                self.assertFalse(report["exact_uv_bindings"] or report["metadata_advisory"])
+                self.assertTrue(report["typed_fields_exact"])
+                self.assertTrue((Path(directory)/report["diagnostic"]["file"]).is_file())
+
+    def test_auto_other_metadata_and_shader_or_source_failures_are_not_advisory(self):
+        def bad_source():raise RuntimeError("fake original source changed")
+        cases=(
+            ("manual texspace",lambda m:setattr(m,"use_auto_texspace",False),None,lambda:None),
+            ("normal domain",lambda m:setattr(m,"normals_domain","POINT"),None,lambda:None),
+            ("generated",lambda m:None,dict(self.shader(),generated_dependency=True),lambda:None),
+            ("unverified",lambda m:None,dict(self.shader(),verified=False),lambda:None),
+            ("wrong UV",lambda m:None,dict(self.shader(),uv_map="OtherUV"),lambda:None),
+            ("missing materials",lambda m:None,dict(self.shader(),materials=[]),lambda:None),
+            ("source changed",lambda m:None,None,bad_source),
+        )
+        for name,change,shader,guard in cases:
+            with self.subTest(name=name),tempfile.TemporaryDirectory() as directory:
+                native=self.native();state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+                native.texspace_location=(.25,.5,.75);change(native)
+                with self.assertRaisesRegex(RuntimeError,"Prepared head typed/binding/source/shader guard"):
+                    self.inspect(state,native,directory,shader=shader,guard=guard)
+                report=json.loads((Path(directory)/"prepared_candidate_1_observation.json").read_text())
+                self.assertFalse(report["metadata_advisory"])
+                self.assertTrue((Path(directory)/report["diagnostic"]["file"]).is_file())
+                if name=="source changed":
+                    self.assertFalse(report["source_exact"])
+                    self.assertIn("fake original source changed",report["source_error"])
+
+    def test_inspection_labels_are_bounded_before_reads_even_for_unchanged_fields(self):
+        native=self.native()
+        with tempfile.TemporaryDirectory() as directory:
+            state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+            for label in ("../escape","prepared_candidate_0","prepared_candidate_17","prepared_candidate_True"):
+                with self.subTest(label=label),patch.object(probe.parent,"mesh_receipt",side_effect=AssertionError("Invalid label must precede RNA reads")):
+                    with self.assertRaises(ValueError):self.inspect(state,native,directory,label=label)
+
+    def test_live_material_reproof_refuses_even_a_supported_graph_constant_change(self):
+        material,nodes=explicit_uv_material()
+        head=probe.ExperimentalHeadCopy.__new__(probe.ExperimentalHeadCopy)
+        head.materials=(material,)
+        head.shader_proof=dict(verified=True,generated_dependency=False,uv_map=probe.HEAD_UV,
+            materials=[probe.prove_head_uv_material(material)])
+        self.assertEqual(head.current_shader_proof(),head.shader_proof)
+        nodes.bsdf.inputs["Roughness"].default_value=.75
+        self.assertFalse(head.current_shader_proof()["verified"])
+        with tempfile.TemporaryDirectory() as directory:
+            native=self.native();state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+            native.texspace_location=(.25,.5,.75)
+            with self.assertRaisesRegex(RuntimeError,"Prepared head typed/binding/source/shader guard"):
+                self.inspect(state,native,directory,shader=head.current_shader_proof())
+            report=json.loads((Path(directory)/"prepared_candidate_1_observation.json").read_text())
+            self.assertFalse(report["metadata_advisory"] or report["live_explicit_uv_shader"])
+
+    def test_nonfinite_or_malformed_texspace_never_receives_advisory_admission(self):
+        for value in ((float("nan"),0.,0.),(float("inf"),0.,0.),(True,0.,0.),(.5,.5)):
+            with self.subTest(value=value),tempfile.TemporaryDirectory() as directory:
+                native=self.native();state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+                native.texspace_location=value
+                with self.assertRaises((RuntimeError,ValueError)):
+                    self.inspect(state,native,directory)
+                observation=Path(directory)/"prepared_candidate_1_observation.json"
+                if observation.exists():self.assertFalse(json.loads(observation.read_text())["metadata_advisory"])
+                self.assertTrue((Path(directory)/state["artifact"]["file"]).is_file())
+
+    def test_adapter_observation_cache_does_not_replace_frozen_evidence_or_admit_later_raw_changes(self):
+        native=self.native();shader=self.shader();source_calls=[]
+        with tempfile.TemporaryDirectory() as directory:
+            state=probe.capture_prepared_mesh(native,np,directory,"candidate")
+            frozen=copy.deepcopy(state["receipt"])
+            adapter=probe.HeadLODAdapter.__new__(probe.HeadLODAdapter)
+            adapter.head=NS(shader_proof=shader,current_shader_proof=lambda:shader,
+                assert_source=lambda:source_calls.append("source_guard"))
+            adapter.targets=[dict(object=NS(data=native))];adapter.mesh=native;adapter.np=np;adapter.out=Path(directory)
+            adapter.prepared_states={73:state};adapter.last_mesh_receipts={73:copy.deepcopy(frozen)}
+            adapter.mesh_observations=[];adapter.inspection_counts={}
+            native.texspace_location=(.25,.5,.75)
+            adapter.inspect_active_meshes()
+            self.assertEqual(len(adapter.mesh_observations),1)
+            self.assertTrue(adapter.mesh_observations[0]["metadata_advisory"])
+            self.assertEqual(state["receipt"],frozen)
+            self.assertNotEqual(adapter.last_mesh_receipts[73],frozen)
+            files={p.name:probe.file_sha(p) for p in Path(directory).iterdir()}
+            adapter.inspect_active_meshes()
+            self.assertEqual(len(adapter.mesh_observations),1)
+            self.assertEqual({p.name:probe.file_sha(p) for p in Path(directory).iterdir()},files)
+            self.assertGreaterEqual(len(source_calls),2)
+            native.vertices[0].co=(.125,0.,0.)
+            with self.assertRaisesRegex(RuntimeError,"Prepared head typed/binding/source/shader guard"):
+                adapter.inspect_active_meshes()
+            failed=json.loads((Path(directory)/"prepared_candidate_2_observation.json").read_text())
+            self.assertFalse(failed["metadata_advisory"] or failed["typed_fields_exact"])
+            self.assertEqual(state["receipt"],frozen)
+            self.assertTrue((Path(directory)/failed["diagnostic"]["archive"]).is_file())
+
+    def test_cheap_binding_uses_actual_inspector_after_only_owned_object_update_and_cleans_all_paths(self):
+        for mode in ("unchanged","metadata","raw","create_failure","link_failure","update_failure"):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as directory:
+                world=World("link" if mode=="link_failure" else None);native=self.native()
+                native.users=0;native.use_fake_user=False
+                protected=set(world.objects);source_calls=[];stages=[];created=[]
+                def create(name,mesh):
+                    if mode=="create_failure":raise RuntimeError("fake owned object creation failure")
+                    self.assertIs(mesh,native)
+                    obj=Object(world,mesh,name=name);created.append(obj);return obj
+                world.objects.new=create
+                head=NS(candidate=native,cap=world.cap,assert_source=lambda:source_calls.append("source_guard"),
+                    current_shader_proof=self.shader)
+                update=world.bpy.context.view_layer.update
+                def actual_update():
+                    obj=created[0]
+                    self.assertEqual(world.collection.objects.members,[obj])
+                    self.assertTrue(obj.hide_render)
+                    self.assertFalse(obj.hide_viewport or obj.hidden)
+                    np.testing.assert_array_equal(obj.matrix_world,world.baseline.matrix_world)
+                    if mode=="update_failure":raise RuntimeError("fake view-layer update failure")
+                    update()
+                    if mode=="metadata":native.texspace_location=(.25,.5,.75)
+                    if mode=="raw":native.vertices[0].co=(.125,0.,0.)
+                world.bpy.context.view_layer.update=actual_update
+                with patch.object(probe,"inspect_prepared_mesh",wraps=probe.inspect_prepared_mesh) as inspect:
+                    result=probe.probe_candidate_binding(head,world.bpy,np,Path(directory),
+                        lambda name,**fields:stages.append((name,fields)))
+                self.assertEqual(result["complete"],mode in ("unchanged","metadata"))
+                self.assertTrue(result["cleanup"]["complete"])
+                self.assertEqual(set(world.objects),protected)
+                self.assertEqual(world.collection.objects.members,[])
+                self.assertEqual(native.users,0)
+                self.assertTrue(source_calls)
+                self.assertTrue((Path(directory)/result["prepared_artifact"]).is_file())
+                self.assertIn("no bounds read, Mesh.update or rendering",result["operations"])
+                self.assertEqual(inspect.call_count,1 if mode in ("unchanged","metadata","raw") else 0)
+                if inspect.called:
+                    self.assertIs(inspect.call_args.args[1],native)
+                    self.assertEqual(inspect.call_args.args[4],"prepared_candidate_1")
+                if mode in ("unchanged","metadata"):
+                    self.assertEqual(result["observation"]["metadata_advisory"],mode=="metadata")
+                    self.assertEqual(stages[-1][0],"after_owned_candidate_binding_update")
+                if mode=="raw":
+                    failed=json.loads((Path(directory)/"prepared_candidate_1_observation.json").read_text())
+                    self.assertFalse(failed["metadata_advisory"])
+
+    def test_cheap_binding_refuses_used_mesh_and_preserves_protected_or_foreign_user_objects(self):
+        native=self.native();native.users=1
+        with patch.object(probe,"capture_prepared_mesh",side_effect=AssertionError("Used candidate must refuse before reads")):
+            with self.assertRaisesRegex(RuntimeError,"unused owned candidate"):
+                probe.probe_candidate_binding(NS(candidate=native),object(),np,"unused",lambda *a,**k:None)
+        for mode in ("protected_alias","foreign_collection"):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as directory:
+                world=World();native=self.native();native.users=0;native.use_fake_user=False
+                original=set(world.objects);created=[]
+                def create(name,mesh):
+                    if mode=="protected_alias":return world.source
+                    obj=Object(world,mesh,name=name);created.append(obj);return obj
+                world.objects.new=create
+                def update():
+                    created[0].users_collection.append(object())
+                    raise RuntimeError("fake foreign collection prevents automatic removal")
+                world.bpy.context.view_layer.update=update
+                head=NS(candidate=native,cap=world.cap,assert_source=lambda:None,current_shader_proof=self.shader)
+                result=probe.probe_candidate_binding(head,world.bpy,np,Path(directory),lambda *a,**k:None)
+                self.assertFalse(result["complete"] or result["cleanup"]["complete"])
+                self.assertTrue(original<=set(world.objects))
+                if created:self.assertIn(created[0],world.objects)
+
+
 class ExperimentalAdmissionTests(unittest.TestCase):
     def admit(self,reference,copied,diagnostics,shader,**flags):
         options=dict(matrix_exact=True,world_points_exact=True,uv_binding_exact=True,shader_proof=shader)
@@ -819,8 +1090,8 @@ class StackID:
 
 class CopyFixtureTests(unittest.TestCase):
     def test_actual_fixture_uses_one_owned_scene_override_staged_phase96_and_headcopy_then_restores_context(self):
-        for failed in (False,True):
-            with self.subTest(failed=failed),tempfile.TemporaryDirectory() as directory:
+        for failed,binding_failed in ((False,False),(True,False),(False,True)):
+            with self.subTest(failed=failed,binding_failed=binding_failed),tempfile.TemporaryDirectory() as directory:
                 world=World();events=[];original_scene=object()
                 owned_scene=NS(view_layers=[object()],collection=world.collection,
                     frame_set=lambda frame:events.append(("frame",frame)))
@@ -859,10 +1130,16 @@ class CopyFixtureTests(unittest.TestCase):
                         if context.scene is not owned_scene:raise AssertionError("HeadCopy close must use owned override")
                         events.append("head_close");return dict(complete=True)
                 staged=NS(StagedNativeCapture=NS(snapshot=snapshot),_world_geometry=object())
-                with patch.dict(sys.modules,{"snapshot":staged}),patch.object(probe,"ExperimentalHeadCopy",Head):
+                def binding(head,actual_bpy,numpy,out,stages):
+                    self.assertIs(context.scene,owned_scene)
+                    self.assertIs(actual_bpy,bpy);self.assertIs(numpy,np)
+                    events.append("binding_probe")
+                    return dict(complete=not binding_failed,render_attempts=0)
+                with patch.dict(sys.modules,{"snapshot":staged}),patch.object(probe,"ExperimentalHeadCopy",Head), \
+                        patch.object(probe,"probe_candidate_binding",side_effect=binding) as bind:
                     result=probe.run_copy_fixture(world.source,bpy,np,Path(directory),lambda *args,**kwargs:None,
                         appended_ids=(world.source,world.material))
-                self.assertEqual(result["complete"],not failed)
+                self.assertEqual(result["complete"],not failed and not binding_failed)
                 self.assertEqual(result["render_attempts"],0)
                 self.assertEqual(result["phase"],96)
                 self.assertIn("no production Session",result["scope"])
@@ -872,9 +1149,12 @@ class CopyFixtureTests(unittest.TestCase):
                 self.assertEqual(events[-1],"exit_override")
                 self.assertTrue(result["cleanup"]["complete"])
                 if failed:self.assertEqual(result["derivation"]["stage"],"baseline_mismatch")
+                elif binding_failed:self.assertTrue(any("binding inspection failed" in error for error in result["errors"]))
                 else:
                     self.assertIs(result["baseline_copy_bit_exact"],False)
                     self.assertIs(result["copy_identity_qualified"],False)
+                self.assertEqual(bind.call_count,0 if failed else 1)
+                if not failed:self.assertLess(events.index("binding_probe"),events.index("head_close"))
 
     def test_linked_or_missing_target_closure_refuses_before_creating_scene(self):
         for linked in (False,True):
