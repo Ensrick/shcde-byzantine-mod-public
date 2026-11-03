@@ -207,12 +207,13 @@ class CallbackTests(unittest.TestCase):
         # Main snapshots and user_map are controlled boundaries. Actual close
         # preflights execute; Blender user counting/deletion is not emulated.
         class ID:
-            def __init__(self,p,kind="MESH"):self.p,self.type,self.users,self.name=p,kind,0,"fixture";self.use_fake_user=False
+            def __init__(self,p,kind="MESH"):
+                self.p,self.type,self.users,self.name=p,kind,0,"fixture";self.use_fake_user=False;self.data=None
             def as_pointer(self):return self.p
         class Owned:bl_idname="OWNED"
         class Stock:bl_idname="CYCLES"
         for fault in ("foreign_main","external_user","protected_source","unknown_image","unexplained_users"):
-            owner=object.__new__(subject.Fixture);owner.at=lambda stage:None;owner.classes=[Owned]
+            owner=object.__new__(subject.Fixture);owner.at=lambda stage:None;owner.classes=[Owned];owner.result={}
             owner.before={k:{} for k in subject.KINDS};owner.owned={k:[] for k in subject.KINDS};owner.protected={}
             owner.context={};owner.stock_class=Stock;owner.cycles=NS(CyclesRender=Stock)
             now={k:{} for k in subject.KINDS};deletes=[]
@@ -234,6 +235,42 @@ class CallbackTests(unittest.TestCase):
                  patch.object(subject,"source_state",return_value={"changed":True} if fault=="protected_source" else {}):
                 with self.assertRaises(RuntimeError,msg=fault):owner.close()
             self.assertEqual(deletes,[],fault)
+
+    def test_actual_count_refusal_retains_diagnostic_rows_before_any_cleanup_mutation(self):
+        class Stock:bl_idname="CYCLES"
+        class Scene:
+            name="owned scene";users=1;use_fake_user=False;use_extra_user=True
+            camera=world=None
+            def as_pointer(self):return 22
+        scene=Scene();scene.collection=NS(as_pointer=lambda:23,objects=[])
+        owner=object.__new__(subject.Fixture);owner.at=lambda stage:None;owner.classes=[];owner.context={};owner.protected={};owner.result={}
+        owner.stock_class=Stock;owner.cycles=NS(CyclesRender=Stock)
+        owner.before={k:{} for k in subject.KINDS};owner.owned={k:[] for k in subject.KINDS};owner.owned["scenes"]=[scene]
+        now={k:{} for k in subject.KINDS};now["scenes"][22]=scene;events=[]
+        data=NS(**{k:NS(remove=lambda *a,**kw:events.append("delete")) for k in subject.KINDS});data.user_map=lambda **kw:{}
+        owner.bpy=NS(data=data,types=NS(RenderEngine=NS(bl_rna_get_subclass_py=lambda name,default:Stock if name=="CYCLES" else default)),
+            utils=NS(unregister_class=lambda cls:events.append("unregister")))
+        with patch.object(subject,"main_ids",return_value=now),patch.object(subject,"source_state",return_value={}),\
+             patch.object(subject,"context_state",return_value={}):
+            with self.assertRaisesRegex(RuntimeError,"user counts"):owner.close()
+        row=owner.result["cleanup_user_rows"][0]
+        self.assertEqual((row["kind"],row["users"],row["extra"],row["owner_count"]),("scenes",1,True,0))
+        self.assertEqual(owner.result["cleanup_structural_refs"]["scenes"][0]["master_collection"],23)
+        self.assertEqual(events,[])
+
+    def test_cleanup_inventory_does_not_equate_owner_set_size_to_counted_users(self):
+        class ID:
+            def __init__(self,p,users,fake=False):
+                self.p,self.users,self.use_fake_user=p,users,fake;self.name=str(p);self.use_extra_user=True
+                self.bl_rna=NS(identifier="Scene")
+            def as_pointer(self):return self.p
+        item=ID(1,3,True);owner=ID(2,1)
+        row=subject.cleanup_user_rows({"scenes":[item]},{item:{owner}})[0]
+        self.assertEqual((row["users"],row["owner_count"],row["users_minus_fake"]),(3,1,2))
+        self.assertEqual(row["incoming_owners"][0]["rna_type"],"Scene")
+        self.assertIn("not a counted-reference total",row["count_scope"])
+        with self.assertRaisesRegex(RuntimeError,"Bounded cleanup"):
+            subject.cleanup_user_rows({"scenes":[item]*65},{})
 
     def test_known_native_render_result_initial_user_is_retained_explicitly(self):
         class ID:

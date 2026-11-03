@@ -141,6 +141,25 @@ def differences(left,right,np):
     return rows
 
 
+def cleanup_user_rows(owned,user_map):
+    """RNA users and incoming MAIN-owner SETs are different observables."""
+    def identity(x):
+        return dict(pointer=pointer(x),name=x.name,rna_type=getattr(getattr(x,"bl_rna",None),"identifier",type(x).__name__),
+            users=int(x.users),fake=bool(x.use_fake_user),extra=bool(getattr(x,"use_extra_user",False)),
+            embedded=bool(getattr(x,"is_embedded_data",False)))
+    need(sum(map(len,owned.values()))<=64,"Bounded cleanup user inventory exceeded")
+    rows=[]
+    for kind,items in owned.items():
+        for item in items:
+            incoming=user_map.get(item,set());need(len(incoming)<=64,"Bounded incoming-owner inventory exceeded")
+            row=identity(item);row.update(kind=kind,owner_count=len(incoming),
+                incoming_owners=sorted((identity(x) for x in incoming),key=lambda x:x["pointer"]),
+                users_minus_fake=int(item.users)-int(item.use_fake_user),
+                count_scope="user_map is a MAIN-owner SET, not a counted-reference total; private EXTRAUSER_SET not inspected")
+            rows.append(row)
+    return rows
+
+
 class Fixture:
     def __init__(self,bpy,np,cycles,out):
         self.bpy,self.np,self.cycles,self.out=bpy,np,cycles,out
@@ -294,12 +313,12 @@ class Fixture:
         loop=self.engine_class(True);self.apply("A");self.at("candidate.before_job");self.render_job(loop.bl_idname)
         need(self.result["callback_entries"]==dict(single=3,candidate=1),"Expected three reference jobs and one three-render callback")
         need(len(self.result["candidate"])==len(self.result["references"]["delegating_all_passes"])==3 and not self.result["errors"],"Missing callback pass coverage")
-        comparisons=[]
+        comparisons=[];self.result["comparisons"]=comparisons
         for index in range(3):
             candidate=self.arrays["candidate_"+str(index)];reference=self.arrays["single_"+str(index)]
             p=differences(candidate,reference,self.np);stock=differences({"Combined":candidate["Combined"]},self.arrays["stock_"+str(index)],self.np)
-            need(all(r["max_abs"]<=1e-5 for r in (*p.values(),*stock.values())),"Fixed-film native API fields differ beyond1e-5")
             comparisons.append(dict(delegating_all_passes=p,actual_stock_combined=stock))
+            need(all(r["max_abs"]<=1e-5 for r in (*p.values(),*stock.values())),"Fixed-film native API fields differ beyond1e-5")
         repeat=differences(self.arrays["candidate_0"],self.arrays["candidate_2"],self.np)
         need(all(r["max_abs"]<=1e-5 for r in repeat.values()),"A repeat changed")
         changed=differences(self.arrays["candidate_0"],self.arrays["candidate_1"],self.np)
@@ -321,6 +340,13 @@ class Fixture:
         allowed=set().union(*owned.values())|{pointer(s.collection) for s in self.owned["scenes"]}
         subset={x for a in self.owned.values() for x in a}|set(transients)
         user_map=b.data.user_map(subset=subset)
+        self.result["cleanup_user_rows"]=cleanup_user_rows(self.owned,user_map)
+        self.result["cleanup_structural_refs"]=dict(
+            scenes=[dict(pointer=pointer(s),camera=pointer(s.camera),world=pointer(s.world),
+                master_collection=pointer(s.collection),objects=[pointer(o) for o in s.collection.objects]) for s in self.owned["scenes"]],
+            objects=[dict(pointer=pointer(o),data=pointer(o.data)) for o in self.owned["objects"]],
+            meshes=[dict(pointer=pointer(m),materials=[pointer(x) for x in m.materials]) for m in self.owned["meshes"]])
+        self.at("cleanup.user_inventory")  # Durable before the unchanged refusal or any registry/ID mutation.
         need(all(pointer(user) in allowed for users in user_map.values() for user in users),"Owned fixture retained external users; preserve IDs")
         need(all(not user_map.get(x) for x in transients),"Native RenderResult acquired Main owners; preserve IDs")
         need(all(x.users==len(user_map.get(x,set())) and not x.use_fake_user for a in self.owned.values() for x in a),
