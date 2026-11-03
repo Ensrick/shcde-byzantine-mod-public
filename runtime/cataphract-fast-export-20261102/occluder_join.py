@@ -109,6 +109,19 @@ def normal_features(obj):
         vertices=len(mesh.vertices),faces=len(mesh.polygons),corners=len(mesh.loops))
 
 
+def normal_domain_cohorts(cohorts, parts):
+    """Retain Blender's normal evaluation domain; never promote POINT to CORNER."""
+    result=[]
+    for cohort in cohorts:
+        groups={}
+        for key in cohort:
+            domain=parts[key].data.normals_domain
+            if domain not in ("POINT","FACE","CORNER"):raise ValueError("Unknown native normal domain")
+            groups.setdefault(domain,[]).append(key)
+        result.extend(tuple(group) for group in groups.values())
+    return tuple(result)
+
+
 def transform_reasons(matrix):
     linear = np.asarray(matrix,dtype=np.float64)[:3,:3]
     if linear.shape != (3,3) or not np.isfinite(linear).all(): return ["Nonfinite/invalid transform"]
@@ -379,9 +392,11 @@ class OccluderJoin:
             if (not len(mesh.loop_triangles) or len(np.unique(used_vertices)) != len(mesh.vertices)
                     or len(np.unique(used_edges)) != len(mesh.edges)): why.append("Unused/wire geometry retained individually")
             reasons[key] = why
+        self._emit('normal_domain_partition',dict(members=[dict(name=name,materials=list(mats),
+            source_ordinal=ordinals[name],normal_features=normal_features(parts[(name,mats)])) for name,mats in parts]))
         frames={key:matrix_key(obj.matrix_world) for key,obj in parts.items() if not reasons[key]}
         joined, consumed, groups = {},set(),[]
-        for cohort in self.plan["part_cohorts"]:
+        for cohort in normal_domain_cohorts(self.plan["part_cohorts"],parts):
             eligible = [key for key in cohort if not reasons[key]]
             buckets = []
             for key in eligible:

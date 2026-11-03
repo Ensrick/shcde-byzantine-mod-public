@@ -478,6 +478,61 @@ R92_Cataphract_R83_Full_Original_boots R97_R72_10_00 R97_R72_10_01""".split()
         self.assertLess(budget[0],imports[0]); self.assertLess(budget[0],execution[0])
 
 
+class NormalDomainPartitionTests(unittest.TestCase):
+    def fixture(self):
+        keys = tuple((name, (index+100,)) for index,name in enumerate(("first", "second", "third", "fourth")))
+        domains = ("POINT", "FACE", "POINT", "CORNER")
+        parts = {}
+        for key,domain in zip(keys, domains):
+            obj = mesh_object()
+            obj.data.normals_domain, obj.data.has_custom_normals = domain, False
+            parts[key] = obj
+        return keys, parts
+
+    def test_mixed_domains_partition_without_loss_reorder_or_cross_cohort_merge(self):
+        keys, parts = self.fixture()
+        second = (("separate", (999,)),)
+        parts[second[0]] = NS(data=NS(normals_domain="POINT"))
+        cohorts = (keys, second)
+        actual = subject.normal_domain_cohorts(cohorts, parts)
+        self.assertEqual(actual, ((keys[0], keys[2]), (keys[1],), (keys[3],), second))
+        self.assertEqual(sorted(key for cohort in actual for key in cohort), sorted(parts))
+        self.assertTrue(all(len({parts[key].data.normals_domain for key in cohort}) == 1 for cohort in actual))
+        homogeneous = ((keys[0], keys[2]), (keys[1],), (keys[3],))
+        self.assertEqual(subject.normal_domain_cohorts(homogeneous, parts), homogeneous)
+        self.assertEqual(cohorts, (keys, second))
+
+    def test_unknown_native_domain_refuses_instead_of_guessing_or_dropping_part(self):
+        keys, parts = self.fixture()
+        for value in (None, "UNKNOWN", "point", 1):
+            parts[keys[1]].data.normals_domain = value
+            with self.subTest(domain=value), self.assertRaisesRegex(ValueError, "Unknown native normal domain"):
+                subject.normal_domain_cohorts((keys,), parts)
+
+    def test_actual_build_iterates_partition_and_diagnostics_include_domain_singletons(self):
+        keys, parts = self.fixture()
+        tree = ast.parse((HERE/"occluder_join.py").read_bytes())
+        owner = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "OccluderJoin")
+        build = next(n for n in owner.body if isinstance(n, ast.FunctionDef) and n.name == "build")
+        loop = next(n for n in ast.walk(build) if isinstance(n, ast.For)
+                    and isinstance(n.target, ast.Name) and n.target.id == "cohort")
+        self.assertIsInstance(loop.iter, ast.Call)
+        self.assertEqual(loop.iter.func.id, "normal_domain_cohorts")
+        namespace = dict(self=NS(plan={"part_cohorts":(keys,)}), parts=parts,
+            normal_domain_cohorts=subject.normal_domain_cohorts, normal_features=subject.normal_features,
+            ordinals={key[0]:index for index,key in enumerate(keys)})
+        actual = eval(compile(ast.Expression(loop.iter), "<actual build iteration>", "eval"), namespace)
+        self.assertEqual(actual, ((keys[0], keys[2]), (keys[1],), (keys[3],)))
+        emit = next(n for n in ast.walk(build) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                    and n.func.attr == "_emit" and n.args and isinstance(n.args[0], ast.Constant)
+                    and n.args[0].value == "normal_domain_partition")
+        metadata = eval(compile(ast.Expression(emit.args[1]), "<actual build diagnostics>", "eval"), namespace)
+        self.assertEqual([row["name"] for row in metadata["members"]], [key[0] for key in keys])
+        self.assertEqual([row["normal_features"]["domain"] for row in metadata["members"]],
+                         ["POINT", "FACE", "POINT", "CORNER"])
+        self.assertEqual(json.loads(json.dumps(metadata, allow_nan=False)), metadata)
+
+
 class NormalFeatureDiagnosticsTests(unittest.TestCase):
     def test_native_normal_metadata_counts_are_primitive_readonly_diagnostics(self):
         obj = mesh_object()
