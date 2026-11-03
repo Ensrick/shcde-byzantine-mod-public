@@ -168,10 +168,28 @@ class Harness:
             source.marker = "materialized"
         return result
     def layer(self, scene): return dict(name=scene.name)
-    def bindings(self, scene):
-        case = next(case for case in self.spec.cases if case.key == scene.case)
-        return dict(case=scene.case, objects=[binding.source.name for binding in case.bindings],
-            materials=[[mat.name for mat in binding.materials] for binding in case.bindings])
+    def rows(self):
+        # Named native object/slot readback boundary: inactive slots retain
+        # DATA until first activation; no Blender mutation is inferred here.
+        return {obj.name:dict(object=1100 + index, mesh=1200 + index,
+            slots=[["DATA", self.source.material_pair[index].as_pointer()]],
+            visible_camera=False, hide_render=True) for index, obj in enumerate(self.spec.objects)}
+    def activate_rows(self, scene, key):
+        case = next(case for case in self.spec.cases if case.key == key)
+        active = {binding.source.name:binding for binding in case.bindings}
+        was_b = "B" in scene.visited
+        for name, row in scene.binding_rows.items():
+            binding = active.get(name)
+            row["hide_render"] = binding is None
+            row["visible_camera"] = binding is not None and binding.visible_camera
+            if binding is not None:
+                row["slots"] = [["OBJECT", mat.as_pointer() if mat else 0] for mat in binding.materials]
+            if key == "B" and binding is not None and self.fault == "disjoint_hide": row["hide_render"] = True
+            if key == "B" and binding is not None and self.fault == "disjoint_camera": row["visible_camera"] = False
+            if key == "A" and scene.primed and was_b and binding is not None and self.fault == "disjoint_material_return":
+                row["slots"][0][1] = 9999
+        scene.case = key; scene.visited.add(key)
+    def bindings(self, scene): return probe.primitive(scene.binding_rows)
 
     def make_source(self, *args):
         harness = self
@@ -224,6 +242,7 @@ class Harness:
             def __init__(self, bpy, np, spec):
                 self.spec = spec; self.scene = fixture_scene("builder", case="A")
                 harness.spec = spec
+                self.scene.binding_rows = harness.rows(); self.scene.visited = set(); self.scene.primed = False
                 self.materials = harness.source.borrow.builder.materials
                 self.owner = harness.source.borrow.builder.owner
                 harness.live.add("builder")
@@ -241,19 +260,27 @@ class Harness:
                 original = harness.source.material_pair[0].name
                 hidden = harness.source.hidden_material.name
                 if harness.fault == "dormant": hidden = "unknown dormant material"
+                self.activate("A")
                 return dict(complete=True, canonicalization=[dict(object="frozen_DATA", slot=0, original_link="DATA",
                     original_hidden_object_material=hidden, original_data_material=original,
                     original_effective_material=original, canonical_effective_material=original)],
                     sequencer_canonicalization=dict(source_before=source_before, copied_before=copied_before,
                         copied_after=sequencer_contract(self.scene), source_after=sequencer_contract(self.spec.scene),
                         source_unchanged=sequencer_contract(self.spec.scene) == source_before))
-            def activate(self, key): self.scene.case = key
+            def activate(self, key):
+                harness.events.append("builder.activate:" + key); harness.activate_rows(self.scene, key)
             def write(self, path):
                 harness.events.append("builder.write")
                 if harness.fault == "write": raise OSError("write failed")
+                # Named native writer boundary: its successful output is
+                # primed across the finite union, including hidden slots.
+                for row in self.scene.binding_rows.values(): row["slots"][0][0] = "OBJECT"
+                self.scene.primed = True
                 path.write_bytes(b"controlled native writer boundary")
                 result = dict(schema="cat-frozen-pose-input/1", scene_name=self.scene.name, active_case="A",
-                    cases=dict(A=[], B=[]), case_fields=dict(A=dict(case="A"), B=dict(case="B")),
+                    cases={case.key:[dict(object=binding.source.name, materials=[mat.name for mat in binding.materials],
+                        visible_camera=binding.visible_camera) for binding in case.bindings] for case in harness.spec.cases},
+                    case_fields=dict(A=dict(case="A"), B=dict(case="B")),
                     material_names=["material_A", "material_B"],
                     file=dict(bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
                 if harness.fault == "write_receipt": result["file"]["sha256"] = "0" * 64
@@ -270,6 +297,9 @@ class Harness:
                 harness.events.append("loader.construct")
                 if harness.live: raise AssertionError("Load did not start in clean factory")
                 self.scene = fixture_scene("loader", case="A")
+                self.scene.binding_rows = harness.rows(); self.scene.visited = set(); self.scene.primed = True
+                for row in self.scene.binding_rows.values(): row["slots"][0][0] = "OBJECT"
+                harness.activate_rows(self.scene, "A")
                 self.expected = expected
             def load(self):
                 harness.events.append("loader.load"); harness.live.add("loader")
@@ -279,7 +309,7 @@ class Harness:
                 if harness.fault == "load_witness": self.fail_with_witness()
                 if harness.fault == "sequencer_loaded": self.scene.sequence_editor = Editor()
                 return self.scene
-            def activate(self, key): self.scene.case = key
+            def activate(self, key): harness.activate_rows(self.scene, key)
             def fail_with_witness(self):
                 error = RuntimeError("controlled exact native mismatch")
                 error.diagnostic = dict(stage="frozen_native_roundtrip", case="A",
@@ -340,9 +370,51 @@ class Tests(unittest.TestCase):
         self.assertTrue(result["B_load_verification"]["complete"] and result["final_load_verification"]["complete"])
         self.assertEqual(result["source_inputs_after_builder_cleanup"], result["source_inputs_before"])
         self.assertTrue(result["source_inputs_exact"] and result["final_factory_exact"])
+        self.assertLess(harness.events.index("builder.activate:B"), harness.events.index("builder.write"))
+
+    def test_old_disjoint_fixture_refuses_before_writer_current_writes_before_B_and_proves_postwrite_masks(self):
+        historical = subprocess.check_output(["git", "show",
+            "e3a2d12a2be07519742fe07e5814e5274d4a233d:runtime/cataphract-fast-export-20261102/frozen_pose_probe.py"],
+            cwd=probe.ROOT, text=True)
+        function = next(node for node in ast.parse(historical).body if isinstance(node, ast.FunctionDef)
+            and node.name == "run_fixture")
+        scope = dict(probe.__dict__)
+        exec(compile(ast.Module(body=[function], type_ignores=[]), "failede3a2_fixture", "exec"), scope)
+        scope["custom_group_state"] = lambda source: probe.custom_group_state(source)
+        current = probe.run_fixture
+        for old in (True, False):
+            with self.subTest(old=old), tempfile.TemporaryDirectory() as folder:
+                harness = Harness()
+                with patch.object(probe, "run_fixture", scope["run_fixture"] if old else current):
+                    result = harness.run(folder, disjoint_cases=True)
+                self.assertEqual(harness.live, set()); self.assertTrue(result["final_factory_exact"])
+                if old:
+                    self.assertFalse(result["complete"])
+                    self.assertEqual(result["errors"], ["RuntimeError('Builder actual A/B/A binding transition failed')"])
+                    self.assertNotIn("builder.write", harness.events)
+                    self.assertFalse((Path(folder) / "FROZEN_API.blend").exists())
+                else:
+                    self.assertTrue(result["complete"], result)
+                    self.assertLess(harness.events.index("builder.write"), harness.events.index("builder.activate:B"))
+                    first = result["builder_first_A_bindings"]
+                    post_a, post_b = result["builder_postwrite_A_bindings"], result["builder_postwrite_B_bindings"]
+                    self.assertEqual(first["source_OBJECT"]["slots"][0][0], "DATA")
+                    self.assertEqual(post_a["source_OBJECT"]["slots"][0][0], "OBJECT")
+                    self.assertTrue(first["source_OBJECT"]["hide_render"] and post_a["source_OBJECT"]["hide_render"])
+                    self.assertEqual(result["disjoint_visibility"], dict(complete=True,
+                        visible_objects=dict(A=["source_DATA"], B=["source_OBJECT"])))
+                    self.assertEqual(set(post_a), {"source_DATA", "source_OBJECT"})
+                    self.assertFalse(post_a["source_DATA"]["hide_render"])
+                    self.assertTrue(post_a["source_DATA"]["visible_camera"])
+                    self.assertFalse(post_b["source_OBJECT"]["hide_render"])
+                    self.assertTrue(post_b["source_OBJECT"]["visible_camera"])
+                    self.assertTrue(result["builder_B_fields_exact"] and result["B_load_verification"]["complete"]
+                        and result["final_load_verification"]["complete"])
+                    self.assertEqual(result["source_inputs_after_builder_cleanup"], result["source_inputs_before"])
 
     def test_disjoint_cases_preserve_union_source_borrow_guards_B_checks_and_full_cleanup(self):
-        for fault in (None, "source", "builder_B", "loader_B", "postcleanup_source"):
+        for fault in (None, "source", "builder_B", "loader_B", "postcleanup_source",
+                "disjoint_hide", "disjoint_camera", "disjoint_material_return"):
             with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
                 harness = Harness(fault); result = harness.run(folder, disjoint_cases=True)
                 milestone = json.loads((Path(folder) / "API_MILESTONE.json").read_text())
@@ -368,8 +440,13 @@ class Tests(unittest.TestCase):
                 self.assertTrue(result["dormant_object_material_witness"]["copied_observation"])
             else:
                 self.assertFalse(result["complete"]); self.assertTrue(result["errors"])
-                if fault in ("source", "builder_B", "postcleanup_source"):
+                if fault in ("source", "builder_B", "postcleanup_source",
+                        "disjoint_hide", "disjoint_camera", "disjoint_material_return"):
                     self.assertNotIn("loader.construct", harness.events)
+                if fault in ("disjoint_hide", "disjoint_camera"):
+                    self.assertIn("Disjoint native visibility/camera bindings differ", result["errors"][0])
+                if fault == "disjoint_material_return":
+                    self.assertIn("Builder postwrite disjoint A/B/A binding transition failed", result["errors"][0])
 
     def test_native_pointer_link_identity_old_wrapper_guard_red_current_green_and_wrong_pointer_diagnostic(self):
         import aov_probe

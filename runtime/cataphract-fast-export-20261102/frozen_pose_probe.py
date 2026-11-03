@@ -367,6 +367,19 @@ def bindings(scene):
     return primitive(rows)
 
 
+def require_disjoint_visibility(state_a, state_b, cases):
+    """Validate the declared native case masks independently of slot history."""
+    membership = {key:{row["object"] for row in cases[key]} for key in ("A", "B")}
+    union = membership["A"] | membership["B"]
+    need(len(membership["A"]) == len(membership["B"]) == 1 and len(union) == 2,
+        "Exact one-object disjoint native cases required")
+    for key, state in (("A", state_a), ("B", state_b)):
+        need(set(state) == union and {name for name,row in state.items() if not row["hide_render"]} == membership[key]
+            and all(row["visible_camera"] == (name in membership[key]) for name,row in state.items()),
+            "Disjoint native visibility/camera bindings differ from declared case")
+    return dict(complete=True, visible_objects={key:sorted(names) for key,names in membership.items()})
+
+
 def self_layer(scene):
     nodes = [node for node in scene.node_tree.nodes if node.type == "R_LAYERS"]
     need(len(scene.view_layers) == len(nodes) == 1 and scene.node_tree.is_embedded_data
@@ -606,9 +619,11 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         result["source_active_build"] = require_active_source(original, result["source_inputs_after_build"],
             result["source_image_borrow_before"], result["source_image_borrow_after_build"])
         builder.activate("A"); state_a = read_bindings(builder.scene)
-        builder.activate("B"); state_b = read_bindings(builder.scene)
-        builder.activate("A")
-        need(state_a != state_b and read_bindings(builder.scene) == state_a, "Builder actual A/B/A binding transition failed")
+        result["builder_first_A_bindings"] = primitive(state_a)
+        if not disjoint_cases:
+            builder.activate("B"); state_b = read_bindings(builder.scene)
+            builder.activate("A")
+            need(state_a != state_b and read_bindings(builder.scene) == state_a, "Builder actual A/B/A binding transition failed")
         path = out / "FROZEN_API.blend"
         need(not path.exists(), "Preserve previous frozen API file")
         expected = primitive(builder.write(path)); result["write"] = expected
@@ -625,10 +640,17 @@ def run_fixture(bpy, np, cycles, out, stage, *, api=None, make_source=None,
         result["source_image_borrow_after_write"] = image_borrow_state(source, builder)
         result["source_active_write"] = require_active_source(original, result["source_inputs_after_write"],
             result["source_image_borrow_before"], result["source_image_borrow_after_write"])
-        builder.activate("B")
+        state_a = read_bindings(builder.scene)
+        builder.activate("B"); state_b = read_bindings(builder.scene)
         need(api.scene_fields(bpy, np, builder.scene) == expected["case_fields"]["B"], "Builder B fields changed after write")
         result["builder_B_fields_exact"] = True
         builder.activate("A")
+        if disjoint_cases:
+            result["builder_postwrite_A_bindings"] = primitive(state_a)
+            result["builder_postwrite_B_bindings"] = primitive(state_b)
+            result["disjoint_visibility"] = require_disjoint_visibility(state_a, state_b, expected["cases"])
+            need(state_a != state_b and read_bindings(builder.scene) == state_a,
+                "Builder postwrite disjoint A/B/A binding transition failed")
         closed(builder, "builder_cleanup"); builder = None
         result["source_inputs_after_builder_cleanup"] = primitive(input_snapshot(source))
         result["source_image_borrow_after_cleanup"] = image_borrow_state(source)
