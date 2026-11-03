@@ -66,7 +66,20 @@ static int fill_triangle(Imaging im, const int32_t *xy) {
     return polygon_generic(im, n, e, 255, 0, hline8, NULL);
 }
 
-__declspec(dllexport) uint32_t shadow_abi(void) { return 0x00010000; }
+__declspec(dllexport) uint32_t shadow_abi(void) { return 0x00010001; }
+
+__declspec(dllexport) int MaskOr(uint8_t *destination, const uint8_t *source, uint64_t bytes) {
+    uintptr_t dst = (uintptr_t)destination, src = (uintptr_t)source;
+    uint64_t index;
+    if (bytes > 16 * 1024 * 1024) return 1;
+    if (!bytes) return 0;
+    if (!destination || !source || dst > UINTPTR_MAX - bytes || src > UINTPTR_MAX - bytes) return 1;
+    if (dst == src) return 0;
+    /* Reject every different overlapping range before touching output. */
+    if (dst < src + bytes && src < dst + bytes) return 2;
+    for (index = 0; index < bytes; index++) destination[index] |= source[index];
+    return 0;
+}
 
 __declspec(dllexport) int RasterTriangles(
     uint8_t *mask, uint64_t mask_bytes, uint32_t width, uint32_t height,

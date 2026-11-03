@@ -4,6 +4,7 @@ import importlib.util
 import os
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -139,6 +140,74 @@ class Controls(unittest.TestCase):
         triangles = np.vstack((np.tile(triangles, (30, 1)), [[0, 0, 0], [0, 0, 1]])).astype('<i4')
         self.assertEqual(self.raster.draw(points, triangles, (27, 27)).tobytes(),
                          oracle(points, triangles, (27, 27)).tobytes())
+
+    def test_inplace_or_same_buffer_partial_overlap_and_output_canaries(self):
+        rng = np.random.default_rng(172)
+        destination = rng.integers(0, 256, (9, 9), dtype=np.uint8)
+        source = rng.integers(0, 256, (9, 9), dtype=np.uint8)
+        expected = np.bitwise_or(destination, source)
+        original_source = source.tobytes()
+        self.raster.or_into(destination, source)
+        self.assertEqual(destination.tobytes(), expected.tobytes())
+        self.assertEqual(source.tobytes(), original_source)
+        before = destination.tobytes()
+        self.raster.or_into(destination, destination.view())
+        self.assertEqual(destination.tobytes(), before)
+        overlapping = np.arange(83, dtype=np.uint8)
+        before = overlapping.tobytes()
+        views = overlapping[1:].reshape(2, 41), overlapping[:-1].reshape(2, 41)
+        for dst, src in (views, views[::-1]):
+            with self.assertRaises(RuntimeError): self.raster.or_into(dst, src)
+        self.assertEqual(overlapping.tobytes(), before)
+        storage = np.full(83, 37, np.uint8)
+        self.raster.or_into(storage[1:-1].reshape(9, 9), source)
+        self.assertEqual((storage[0], storage[-1]), (37, 37))
+        self.assertEqual(storage[1:-1].tobytes(), np.bitwise_or(np.full((9, 9), 37, np.uint8), source).tobytes())
+
+    def test_pil_views_share_owned_buffers_across_adds_and_encoding(self):
+        union = bridge.BinaryUnion(9, 9, self.raster)
+        views = tuple(union.cases)
+        addresses = [buffer.ctypes.data for buffer in union._buffers]
+        for view, buffer in zip(views, union._buffers):
+            self.assertEqual((view.mode, view.size, view.readonly), ('L', (27, 27), 1))
+            buffer[0, 0] = 255
+            self.assertEqual(view.getpixel((0, 0)), 255)
+            buffer[0, 0] = 0
+        points = np.array([[32, 32], [96, 32], [32, 96]], dtype='<i4')
+        triangles = np.array([[0, 1, 2]], dtype='<i4')
+        union.add(63, points, triangles)
+        union.packets(original.encode)
+        union.add(1, points+32, triangles)
+        for index, (view, buffer) in enumerate(zip(views, union._buffers)):
+            self.assertIs(union.cases[index], view)
+            self.assertEqual(buffer.ctypes.data, addresses[index])
+            self.assertEqual(view.readonly, 1)
+            self.assertEqual(view.tobytes(), buffer.tobytes())
+        self.assertEqual(union.rows[-1]['orCalls'], 1)
+
+    def test_or_refuses_invalid_storage_and_allows_readonly_source(self):
+        destination = np.zeros((9, 9), np.uint8)
+        source = np.full((9, 9), 255, np.uint8)
+        source.flags.writeable = False
+        self.raster.or_into(destination, source)
+        self.assertTrue((destination == 255).all())
+        destination.flags.writeable = False
+        with self.assertRaises(ValueError): self.raster.or_into(destination, source)
+        for bad in (np.zeros((9, 9), np.int16), np.zeros((9, 9), np.uint8)[:, ::-1]):
+            with self.assertRaises(ValueError): self.raster.or_into(bad, source)
+        with self.assertRaises(ValueError): self.raster.or_into(np.zeros((9, 9), np.uint8), source[:8])
+        with self.assertRaises(ValueError): self.raster.or_into([[np.uint8(0)]], np.zeros((1, 1), np.uint8))
+        self.raster.or_into(np.empty((0, 0), np.uint8), np.empty((0, 0), np.uint8))
+        self.assertEqual(self.raster.or_call(None, None, 0), 0)
+        self.assertEqual(self.raster.or_call(None, None, 1), 1)
+        self.assertEqual(self.raster.or_call(None, None, 16*1024*1024+1), 1)
+
+    def test_old_abi_is_refused_before_accessing_new_export(self):
+        class OldVersion:
+            def __call__(self): return 0x00010000
+        with patch.object(bridge.ctypes, 'CDLL', return_value=SimpleNamespace(shadow_abi=OldVersion())):
+            with self.assertRaisesRegex(ValueError, 'ABI'):
+                bridge.Rasterizer(Path(os.environ['SHADOW_BATCH_DLL']))
 
     def test_version_receipt_and_dll_identity_refuse(self):
         with patch.object(bridge.PIL, '__version__', 'other'):

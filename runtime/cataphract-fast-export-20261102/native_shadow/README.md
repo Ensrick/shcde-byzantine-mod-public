@@ -62,3 +62,12 @@ encoding remain external. This candidate is not wired into the frozen worker
 or a production bank. Actual native group equality, CPU/memory measurements,
 complete animation coverage and the full45-minute delivery budget remain
 separate qualification gates; synthetic controls do not establish them.
+
+The union owns six contiguous NumPy byte buffers with persistent PIL L read
+views in `.cases`. Callers may read those views; external writes are unsupported.
+Adds write only to the backing buffers through bounded `MaskOr`, which performs
+bytewise in-place OR. Source and destination may be identical; different
+overlapping ranges fail before any write. Binary0/255 masks make byte OR exactly
+the original Lighter union. The C ABI is now`0x00010001`; the loader refuses the
+previous DLL even though its raster entry has the same signature. Original
+encoder reads and future adds retain the same views/buffers without detaching.

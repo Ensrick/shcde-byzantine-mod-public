@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import PIL
-from PIL import Image, ImageChops
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -34,15 +34,18 @@ class Rasterizer:
         self.library = ctypes.CDLL(str(dll))
         self.library.shadow_abi.argtypes = []
         self.library.shadow_abi.restype = ctypes.c_uint32
-        if self.library.shadow_abi() != 0x00010000:
+        if self.library.shadow_abi() != 0x00010001:
             raise ValueError('Native shadow ABI mismatch')
         self.call = self.library.RasterTriangles
         self.call.restype = ctypes.c_int
         self.call.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint64,
             ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_int32), ctypes.c_uint64,
             ctypes.POINTER(ctypes.c_int32), ctypes.c_uint64]
+        self.or_call = self.library.MaskOr
+        self.or_call.restype = ctypes.c_int
+        self.or_call.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint64]
 
-    def draw(self, points32, triangles, size):
+    def draw_buffer(self, points32, triangles, size):
         width, height = size
         if (type(width) is not int or type(height) is not int
                 or not 1 <= width <= 6144 or not 1 <= height <= 6144
@@ -56,13 +59,42 @@ class Rasterizer:
             triangles.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)), len(triangles))
         if result:
             raise RuntimeError('Native shadow batch refused or failed: '+str(result))
-        return Image.fromarray(mask)
+        return mask
+
+    def draw(self, points32, triangles, size):
+        return Image.fromarray(self.draw_buffer(points32, triangles, size))
+
+    def or_into(self, destination, source):
+        if not isinstance(destination, np.ndarray) or not isinstance(source, np.ndarray):
+            raise ValueError('Owned NumPy byte masks required')
+        destination, source = np.asarray(destination), np.asarray(source)
+        if (destination.dtype != np.uint8 or source.dtype != np.uint8
+                or destination.ndim != 2 or source.shape != destination.shape
+                or not destination.flags.c_contiguous or not source.flags.c_contiguous
+                or not destination.flags.writeable or destination.nbytes > 16*1024*1024):
+            raise ValueError('Matching owned contiguous byte masks required')
+        result = self.or_call(destination.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
+            source.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), destination.nbytes)
+        if result:
+            raise RuntimeError('Native mask OR refused: '+str(result))
 
 
 class BinaryUnion(bounds.BinaryUnion):
     """Same six masks/encoder interface; one C call per membership group."""
     def __init__(self, width, height, rasterizer):
-        super().__init__(width, height)
+        if (type(width) is not int or type(height) is not int
+                or not 1 <= width <= 2048 or not 1 <= height <= 2048
+                or width*height*9*9 > bounds.MAX_MASK_BYTES):
+            raise ValueError('Shadow union exceeds bounded canvas budget')
+        self.width, self.height = width, height
+        self.size = width*3, height*3
+        self._buffers = [np.zeros((height*3, width*3), np.uint8) for _ in range(6)]
+        # L-mode fromarray shares each contiguous byte buffer. These are read
+        # views only; all future writes go through the owned buffers below.
+        self.cases = [Image.fromarray(buffer) for buffer in self._buffers]
+        self.groups = set()
+        self.vertices = self.triangles = 0
+        self.rows = []
         self.rasterizer = rasterizer
 
     def add(self, membership, points32, triangles):
@@ -71,11 +103,13 @@ class BinaryUnion(bounds.BinaryUnion):
         points, triangles = bounds._geometry(points32, triangles)
         if self.vertices+len(points) > bounds.MAX_VERTICES or self.triangles+len(triangles) > bounds.MAX_TRIANGLES:
             raise ValueError('Shadow union geometry exceeds request bounds')
-        big = self.rasterizer.draw(points, triangles, self.size)
+        big = self.rasterizer.draw_buffer(points, triangles, self.size)
+        or_calls = 0
         for index in range(6):
             if membership & (1 << index):
-                self.cases[index] = ImageChops.lighter(self.cases[index], big)
+                self.rasterizer.or_into(self._buffers[index], big)
+                or_calls += 1
         self.vertices += len(points)
         self.triangles += len(triangles)
         self.groups.add(membership)
-        self.rows.append(dict(membership=membership, inputTriangles=len(triangles), nativeCalls=1))
+        self.rows.append(dict(membership=membership, inputTriangles=len(triangles), nativeCalls=1, orCalls=or_calls))
