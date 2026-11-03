@@ -1,0 +1,399 @@
+"""Finite FAST action windows over the existing phase spool and native writers.
+
+Import is stdlib-only. The CLI requires a supervised START and1..4 phases;
+there is deliberately no unqualified full-production launch option. Output is
+not installable or a claim of rendering quality/45-minute qualification.
+The finite window is one checkpoint transaction: each phase's640 written tails
+is verified, then source/cleanup guards pass before progress advances. A failed
+later phase leaves earlier window output uncheckpointed for native Writer resume.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import re
+import struct
+import sys
+import time
+import uuid
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+WORK=ROOT/'_work'
+NATIVE=WORK/'cataphract-full-variants-20261028'
+FAST=WORK/'cataphract-fast-export-20261102'
+PROTECTED_BANK=NATIVE/'bank_measured_pilot_1'
+FROZEN=ROOT/'art/cataphract/production/full_variants_20261028'
+CORE='826179ba507e59334417179da7214797dd2d8a75'
+GUARD='original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'
+COUNTS=dict(mace_walk=128,lance_walk=128,mace_canter=128,lance_canter=128,
+    mace_rest=72,lance_rest=72,mace_rare_rest=72,lance_rare_rest=72,
+    medium_lance=50,downward_lance=50,mace_melee=36,mace_cheer=90,lance_cheer=90,
+    mace_death=97,mace_arrow_death=97,lance_death=97,lance_arrow_death=97)
+
+
+def need(ok,message):
+    if not ok: raise RuntimeError(message)
+
+
+def sha(path):
+    digest=hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        while chunk:=stream.read(2**20): digest.update(chunk)
+    return digest.hexdigest()
+
+
+def read(path): return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def pin(path):
+    path=Path(path).resolve()
+    return dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path))
+
+
+def pinned(row):
+    need(type(row) is dict and set(row)=={'path','bytes','sha256'},'Explicit owned provenance pin required')
+    path=Path(row['path']).resolve()
+    need(path.is_relative_to(WORK) and path!=WORK and 0<path.stat().st_size<=16*1024**2
+         and pin(path)==row,'Owned provenance pin changed')
+    return read(path)
+
+
+def save(path,value,*,exclusive=False):
+    path=Path(path)
+    if exclusive:
+        with path.open('x',encoding='utf-8') as stream:
+            json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+        return
+    temporary=path.with_name(path.name+'.'+uuid.uuid4().hex+'.new')
+    try:
+        with temporary.open('x',encoding='utf-8') as stream:
+            json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+        os.replace(temporary,path)
+    finally:
+        if temporary.exists(): temporary.unlink()
+
+
+def catalog_action(catalog,action):
+    rows=catalog['actions']
+    need(len(rows)==17 and {r['action']:r['phases'] for r in rows}==COUNTS,'Exact frozen17-action phase catalog required')
+    for row in rows:
+        need(row['frames']==list(range(row['start'],row['end'],row['step'])) and
+             len(row['frames'])==row['phases'] and all(type(f) is int and f>=0 for f in row['frames']),
+             'Complete ordered frozen source frames required')
+    return next(row for row in rows if row['action']==action)
+
+
+def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
+    """Small index authentication; verify only this window's newly written data.
+
+    The actual frozen Writer separately authenticates every retained packet on
+    resume. Index hashes here bind that authentication to the saved checkpoint.
+    """
+    packets=None
+    if records is not None:
+        packets={(r['key'],r['face']):r for r in records}
+        need(len(records)==640 and set(packets)=={(k,f) for k in keys for f in range(8)},
+             'Exactly640 distinct phase packet receipts required')
+    result={}
+    for key in keys:
+        data,index=folder/(key+'.bin.partial'),folder/(key+'.idx.partial')
+        need(data.resolve().parent==folder.resolve() and index.resolve().parent==folder.resolve(),
+             'Native partial files must resolve inside the owned action folder')
+        if slots==0 and not data.exists() and not index.exists():
+            result[key]=dict(slots=0,data_bytes=0,index_sha256=hashlib.sha256(b'').hexdigest());continue
+        need(data.is_file() and index.is_file(),'Both native partial files must exist: '+key)
+        need(data.stat().st_nlink==index.stat().st_nlink==1,'Do not mutate shared hardlinked bank files')
+        with index.open('rb') as table:
+            raw=table.read(slots*44)
+        need(len(raw)==slots*44 and (not strict or index.stat().st_size==len(raw)),
+             'Retained native index count changed: '+key)
+        end=0
+        with data.open('rb') as stream:
+            for slot in range(slots):
+                row=raw[slot*44:(slot+1)*44];offset,length=struct.unpack('<qI',row[:12])
+                need(offset==end and 8<=length<=64*1024**2,'Canonical native index range changed')
+                end+=length
+                if packets is not None and slot>=slots-8:
+                    expected_packet=packets[key,slot%8]
+                    need(expected_packet['bytes']==length and expected_packet['sha256']==row[12:].hex(),
+                         'Written native index differs from phase receipt')
+                    stream.seek(offset);packet=stream.read(length)
+                    magic=b'CSH1' if key.startswith('shadow_') else b'CLY1'
+                    need(len(packet)==length and packet[:4]==magic and hashlib.sha256(packet).digest()==row[12:],
+                         'Written native packet differs from verified phase spool')
+        need(data.stat().st_size>=end and (not strict or data.stat().st_size==end),'Native data extent changed')
+        result[key]=dict(slots=slots,data_bytes=end,index_sha256=hashlib.sha256(raw).hexdigest())
+    if expected is not None: need(result==expected,'Retained checkpoint index fingerprint changed')
+    return result
+
+
+class ActionExporter:
+    """One locked, finite contiguous window; caller supplies actual resources."""
+    def __init__(self,catalog,action,bank,attempt,recipe,provenance,keys,*,capture_factory,
+                 writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None):
+        self.item=json.loads(json.dumps(catalog_action(catalog,action)))
+        self.bank,self.attempt=Path(bank).resolve(),Path(attempt).resolve()
+        need(self.bank.is_relative_to(NATIVE) and self.bank!=NATIVE and self.attempt.is_relative_to(FAST)
+             and self.attempt!=FAST and not self.bank.is_relative_to(self.attempt)
+             and not self.attempt.is_relative_to(self.bank)
+             and not self.bank.is_relative_to(PROTECTED_BANK),'Separate owned pilot bank required; original233-pose bank is read-only')
+        need(recipe['producer_commit']==CORE and recipe['action']==self.item,'Frozen native recipe identity required')
+        need(re.fullmatch('[0-9a-f]{40}',provenance['source_ref']) and provenance['source_ref']!=CORE
+             and provenance.get('source_files'),'Committed FAST execution identity required')
+        self.keys=tuple(keys)
+        need(len(self.keys)==len(set(self.keys))==80 and
+             all(re.fullmatch('[A-Za-z0-9_]+',key) for key in self.keys),'Exactly80 native stream identities required')
+        self.recipe,self.provenance=json.loads(json.dumps(recipe)),provenance
+        self.capture_factory,self.writer_factory=capture_factory,writer_factory
+        self.shadow_factory,self.phase_factory=shadow_factory,phase_factory
+        self.verify_inputs=verify_inputs
+        self.stop_path=Path(stop_path) if stop_path is not None else self.attempt/'STOP'
+        self.folder=(self.bank/action).resolve()
+        need(self.folder.parent==self.bank,'Action folder must resolve inside the selected bank')
+
+    def _check(self):
+        need(pin(self.lock)==self.lock_pin,'Exclusive FAST writer ownership changed')
+        need(not self.stop_path.exists(),'Owned finite export STOP requested')
+        for name,before in self.protected.items():
+            path=self.bank/name
+            need((pin(path) if path.exists() else None)==before,'Preserve stopped original producer metadata')
+
+    def _guard(self,capture):
+        guard=capture.verify();error=guard.get('maximum_snapshot_error_m')
+        need(guard.get(GUARD) is True and type(error) in (int,float) and math.isfinite(error)
+             and 0<=error<4e-6 and guard.get('source')==self.item,'Native source/pose preservation failed')
+        return guard
+
+    def _resume(self):
+        recipe=self.folder/'recipe.json'
+        need(recipe.resolve().parent==self.folder and (self.folder/'progress.json').resolve().parent==self.folder,
+             'Action metadata must resolve inside its owned folder')
+        stored=read(recipe) if recipe.exists() else None
+        wrapped=stored is not None and stored.get('schema')=='cat-fast-destination-recipe/1'
+        if wrapped:
+            need(pinned(stored['frozen_recipe'])==self.recipe and stored['keys']==list(self.keys)
+                 and stored['representation']=='pbr2x' and stored['compression_level']==1,
+                 'Retained FAST destination recipe changed')
+        elif stored is not None:need(stored==self.recipe,'Retained frozen recipe changed')
+        else:need(not (self.folder/'progress.json').exists() and not list(self.folder.glob('*.partial')),
+                  'Retained native files require an existing recipe provenance')
+        progress=self.folder/'progress.json'
+        value=read(progress) if progress.exists() else None
+        done=value['phases_done'] if value else 0
+        need(type(done) is int and 0<=done<self.item['phases'],'Retained phase checkpoint requires review')
+        self.previous_policy=None
+        if value:
+            need(value['action']==self.item['action'],'Retained action identity changed')
+            if value.get('schema')=='cat-fast-action-progress/1':
+                policy=pinned(value['fast_policy']);completion=pinned(value['fast_completion'])
+                need(wrapped and policy.get('schema')=='cat-fast-action-policy/1' and done>0
+                     and value['producer_commit']==policy['source_ref'] and policy['recipe']==pin(recipe)
+                     and policy['keys']==list(self.keys) and policy['compression_level']==1
+                     and policy['representation']=='pbr2x' and value['frozen_recipe_producer']==CORE
+                     and value['phases_total']==self.item['phases'] and value['source_frame']==self.item['frames'][done-1]
+                     and completion['complete'] is True and completion['cleanup_errors']==[]
+                     and completion['source_ref']==policy['source_ref'] and completion['action']==self.item['action']
+                     and completion['phase_end']==done and completion['policy']==value['fast_policy'],
+                     'Retained FAST checkpoint provenance changed')
+                self.previous_policy=policy
+            else:
+                need(value['producer_commit']==CORE,'Unrecognized original checkpoint producer')
+                for name in ('execution_policy','speed_qualification'):
+                    if name in value: pinned(value[name])
+        # Never let Writer create empty partials around a half-finalized action.
+        need(not any((self.folder/(key+suffix)).exists() for key in self.keys for suffix in ('.bin','.bin.idx')),
+             'Finalized native files without completed FAST closure require review')
+        before=prefix_state(self.folder,self.keys,done*8,expected=value.get('prefixes') if value and
+                            value.get('schema')=='cat-fast-action-progress/1' else None)
+        if value and self.previous_policy is None:
+            need('original_prefix_copy' in self.provenance,
+                 'Original prefixes require an explicit verified separate copy')
+            copied=pinned(self.provenance.get('original_prefix_copy',{}))
+            source=Path(copied['source_bank']).resolve()
+            need(source==PROTECTED_BANK and copied['schema']=='cat-fast-verified-prefix-copy/1'
+                 and copied['destination_bank']==str(self.bank) and copied['action']==self.item['action']
+                 and copied['phases_done']==done and copied['prefixes']==before,
+                 'Original prefixes require an explicit verified separate copy')
+            need(pinned(copied['source_progress'])==value and pinned(copied['source_recipe'])==self.recipe,
+                 'Original checkpoint/copy source provenance changed')
+            inherited=stored['frozen_recipe'] if wrapped else pin(recipe)
+            need(all(inherited[k]==copied['source_recipe'][k] for k in ('bytes','sha256')),
+                 'Copied original recipe bytes must match their source exactly')
+            prefix_state(source/self.item['action'],self.keys,done*8,expected=before)
+        if not wrapped:
+            inherited=self.attempt/'INHERITED_RECIPE.json'
+            if stored is None:save(inherited,self.recipe,exclusive=True)
+            else:
+                with inherited.open('xb') as stream:
+                    stream.write(recipe.read_bytes());stream.flush();os.fsync(stream.fileno())
+            stored=dict(schema='cat-fast-destination-recipe/1',frozen_recipe=pin(inherited),
+                        keys=list(self.keys),representation='pbr2x',compression_level=1)
+            # Only a fresh bank or an explicitly verified separate copy reaches
+            # this migration; the protected original bank was refused at entry.
+            save(recipe,stored,exclusive=not recipe.exists())
+        self.frozen_recipe_pin=stored['frozen_recipe']
+        return done,value,before
+
+    def run(self,max_phases):
+        need(type(max_phases) is int and 1<=max_phases<=4,'A finite1..4-phase window is required; production qualification is pending')
+        self.bank.mkdir(parents=True,exist_ok=True)
+        self.attempt.mkdir(parents=True,exist_ok=False)
+        self.lock=self.bank/'LOW_MEMORY_WRITER_LOCK.json'
+        save(self.lock,dict(schema='cat-fast-action-lock/1',pid=os.getpid(),attempt=str(self.attempt),
+             source_ref=self.provenance['source_ref'],nonce=uuid.uuid4().hex),exclusive=True)
+        self.lock_pin=pin(self.lock)
+        self.protected={name:pin(self.bank/name) if (self.bank/name).exists() else None
+                        for name in ('STOP','execution_policy_ledger.json')}
+        capture=shadow=None;writers={};errors=[];result=dict(complete=False,phase_begin=None,phase_end=None,
+            quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
+        failure=None;new_progress=closure=None
+        try:
+            self._check();self.folder.mkdir(exist_ok=True)
+            need(not (self.folder/'receipt.json').exists(),'Retain closed actions; this finite driver does not reopen them')
+            self.verify_inputs('before-construction')
+            done,old,before=self._resume();stop=min(done+max_phases,self.item['phases'])
+            result.update(phase_begin=done,phase_end=done)
+            save(self.attempt/'RESUME.json',dict(progress=pin(self.folder/'progress.json') if old else None,
+                 recipe=pin(self.folder/'recipe.json'),prefixes=before),exclusive=True)
+            capture=self.capture_factory(json.loads(json.dumps(self.item)));shadow=self.shadow_factory()
+            self.verify_inputs('after-construction');guard=self._guard(capture)
+            if self.previous_policy is not None:
+                need(self.previous_policy['source_files']==self.provenance['source_files'],
+                     'Retained FAST renderer/execution helper bytes changed')
+            policy=dict(schema='cat-fast-action-policy/1',**self.provenance,recipe=pin(self.folder/'recipe.json'),
+                frozen_recipe=self.frozen_recipe_pin,
+                keys=list(self.keys),compression_level=1,representation='pbr2x',
+                resume=pin(self.attempt/'RESUME.json'),source_guard_before=guard,
+                quality_equivalence_verified=False,full45minute_qualified=False)
+            save(self.attempt/'POLICY.json',policy,exclusive=True);policy_pin=pin(self.attempt/'POLICY.json')
+            for key in self.keys: writers[key]=self.writer_factory(self.folder,key,done*8)
+            prefix_state(self.folder,self.keys,done*8,expected=before,strict=True)
+            save(self.attempt/'TAILS.json',dict(tails=[writer.tail for writer in writers.values()]),exclusive=True)
+            exporter=self.phase_factory(capture,writers,shadow,self.attempt/'spool')
+            rows=[]
+            for phase in range(done,stop):
+                self._check();started=time.monotonic()
+                receipt=exporter.export_phase(phase,self.item['frames'][phase])
+                need(receipt['phase']==phase and receipt['source_frame']==self.item['frames'][phase]
+                     and receipt['render_packets']==592 and receipt['shadow_packets']==48
+                     and receipt['writers_flushed'] is True
+                     and all(writer.count==(phase+1)*8 for writer in writers.values()),'Complete native phase receipt required')
+                prefixes=prefix_state(self.folder,self.keys,(phase+1)*8,records=receipt['records'],strict=True)
+                rows.append(dict(phase=phase,source_frame=self.item['frames'][phase],seconds=time.monotonic()-started,
+                                 spool_sha256=receipt['spool_sha256']))
+                result['phase_end']=phase+1
+            self._check();guard=self._guard(capture);self.verify_inputs('before-close')
+            new_progress=dict(schema='cat-fast-action-progress/1',complete=False,action=self.item['action'],
+                phases_done=stop,phases_total=self.item['phases'],producer_commit=self.provenance['source_ref'],
+                frozen_recipe_producer=CORE,source_frame=self.item['frames'][stop-1],fast_policy=policy_pin,
+                prefixes=prefixes,quality_equivalence_verified=False,full45minute_qualified=False)
+            if stop==self.item['phases']:
+                banks=[writer.finish(stop*8) for writer in writers.values()]
+                closure=dict(guard,status='CLOSED_FAST_ACTION_QUALITY_AND_RELEASE_PENDING',partial=False,
+                    producer=self.recipe,fast_policy=policy_pin,banks=banks,slots=stop*8,phases=stop,
+                    phase_seconds=rows,release_gate_integration_pending=True,quality_equivalence_verified=False,
+                    full45minute_qualified=False,installed=False)
+            result.update(complete=True,policy=policy_pin,phase_seconds=rows,source_guard_after=guard)
+        except BaseException as error:
+            failure=error;result['error']=repr(error)
+        finally:
+            for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
+                if resource is not None:
+                    try:
+                        if name in writers and resource.data.closed: continue
+                        resource.close()
+                    except BaseException as error: errors.append(name+': '+repr(error))
+            try:self._check();self.verify_inputs('final-close')
+            except BaseException as error: errors.append('final_inputs: '+repr(error))
+            if errors: result['complete']=False
+            result.update(cleanup_errors=errors,source_ref=self.provenance['source_ref'],action=self.item['action'])
+            try:
+                save(self.attempt/'END.json',result,exclusive=True)
+                if result['complete']:
+                    new_progress['fast_completion']=pin(self.attempt/'END.json')
+                    if closure is not None:
+                        closure['fast_completion']=new_progress['fast_completion']
+                        save(self.folder/'receipt.json',closure,exclusive=True);new_progress['complete']=True
+                    self._check();save(self.folder/'progress.json',new_progress)
+            finally:
+                need(pin(self.lock)==self.lock_pin,'Do not release another writer lock')
+                self.lock.unlink()
+        if failure is not None: raise failure
+        if errors: raise RuntimeError('Owned action cleanup/input verification failed: '+repr(errors))
+        return result
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser()
+    for name in ('start-token','bank','out','scratch','cache','dll','build-manifest','python'):
+        parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--source-ref',required=True);parser.add_argument('--action',choices=COUNTS,required=True)
+    parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
+    parser.add_argument('--prefix-copy-manifest',type=Path)
+    args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
+    sys.path.insert(0,str(HERE))
+    from material_probe import await_start
+    await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
+    from hybrid_batch_probe import pin_sources,source_paths
+    from execution_inputs import ExecutionInputs
+    own=[HERE/name for name in ('action_export.py','phase_export.py','phase_spool.py','packet_pipeline.py',
+        'shadow_client.py','shadow_service.py','shadow_raster.py','native_packet.py','native_shadow/bridge.py',
+        'native_shadow/build.py','native_shadow/batch.c','native_shadow/pillow_polygon.inc','native_shadow/LICENSE.Pillow')]
+    own.append(FROZEN.parent/'first_test_20261022/fast_shadow.py')
+    pins=pin_sources(args.source_ref,paths=source_paths()+own)
+    execution=ExecutionInputs(ROOT,args.source_ref,args.action)
+    import bpy
+    from hybrid_batch import create_capture,inventory_cases
+    from assembly_probe import shadow_catalog,freeze_snapshot_boundary,clear_owned_snapshot
+    from source_refs import load_prepared
+    from native_packet import encode
+    from phase_export import PhaseExporter
+    from shadow_client import ShadowClient
+    from shadow_service import verify_build
+    low=HERE.parent/'cataphract-low-memory-pilot-20261029'
+    spec=importlib.util.spec_from_file_location('cat_fast_action_reference',low/'reference.py')
+    reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
+    catalog=read(FROZEN/'inputs.json');item=catalog_action(catalog,args.action)
+    recipe=dict(producer_commit=CORE,recipe_sha256={p.name:reference.sha(p) for p in FROZEN.glob('*.py')},
+                input_catalog_sha256=reference.sha(FROZEN/'inputs.json'),action=item)
+    reference.frozen_sources(recipe)
+    spec=importlib.util.spec_from_file_location('cat_fast_action_native_writer',FROZEN/'export_action.py')
+    original=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)
+    need(args.python.resolve()==Path(original.PYTHON).resolve(),'Use the frozen shadow Python runtime')
+    scratch=args.scratch.resolve();cache=args.cache.resolve()
+    need(scratch.is_relative_to(NATIVE) and scratch!=NATIVE and not scratch.exists()
+         and not scratch.is_relative_to(args.bank.resolve()) and not args.bank.resolve().is_relative_to(scratch),
+         'Separate fresh owned native scratch required')
+    need(cache.is_file() and cache.is_relative_to(FAST/'prepared'),'Existing owned verified preparation cache required')
+    prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
+    provenance=dict(source_ref=args.source_ref,source_files=pins)
+    if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
+    identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes))
+    class Capture:
+        def __init__(self,action):
+            self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode)
+            self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+        def __getattr__(self,name):return getattr(self.capture,name)
+        def close(self):
+            self.capture.close()
+            return clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+    def verify(stage):
+        execution.verify(stage);reference.frozen_sources(recipe);verify_build(args.dll,args.build_manifest)
+        loaded=[Path(m.__file__) for m in list(sys.modules.values()) if isinstance(getattr(m,'__file__',None),str)
+                and Path(m.__file__).is_relative_to(ROOT) and Path(m.__file__).suffix=='.py']
+        actual=pin_sources(args.source_ref,paths=[ROOT/p for p in pins]+loaded)
+        if stage in ('before-construction','after-construction'):pins.update(actual)
+        else:need(actual==pins,'Executed FAST helper set or bytes changed')
+    _,shadows=shadow_catalog()
+    result=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
+        (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
+        shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow'),
+        phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP').run(args.max_phases)
+    print('## FAST finite action window',args.action,result['phase_begin'],result['phase_end'],flush=True)
+
+
+if __name__=='__main__': main()
