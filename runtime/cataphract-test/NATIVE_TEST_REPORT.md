@@ -1,3 +1,47 @@
+# Cataphract first test0.1.1 — installed2026-11-03; native QA pending
+
+Current state: **INSTALLED_NATIVE_QA_PENDING**. The accepted single appearance
+now uses the committed0.1.1 lazy BC7 loader and sibling `art_dds` bank: all17
+source tracks/12032 facing-pose records,106color/mask pairs and212DDS files.
+Saved mace/lance choices and original animation inputs are retained. The original
+232-file PNG `art` bank remains byte-for-byte intact. Full cosmetic pools are a
+separate candidate; this installation does not establish the under45-minute goal.
+
+The maintained locked transaction wrote235files (233new art files and2replacements)
+from source `23010213592674f1af108d102e726c2bbe78bfef`. Installed DLL SHA-256:
+`e50623df2acd67edba180638e640d99d3e97785581bd0323919d66f1f4f0e4b0`.
+Actual managed278checks/8cases and shipping qualification passed. Whole-install
+native ABI passed before/after:34assemblies,0broken/0errors,14existing warnings,
+370/370SEpatterns. This proves the offline/installation boundaries only.
+
+Receipt: `_work/cataphract-first-test-dds-20261103/install_20261103T180400Z/receipts/20261103-120117.json`.
+Independent audit: `_work/cataphract-dds-20261103/release_source/INSTALL_230102_AUDIT.json`.
+All235installed hashes,232originalPNG hashes,234config hashes and243dependency
+DLL hashes match the expected post-install state. Both replaced originals are
+preserved and hash-verified for the maintained rollback recorded in `INSTALLED.json`.
+
+The actual silent graphics startup attempt
+`_work/cataphract-first-test-dds-20261103/benchmark_dds_g0_1/run-20261103-120406`
+is **OVERALL FAIL**: the RAM watchdog killed the game with exit123 when available
+RAM fell to3.9GiB, below the unchanged4GiB reserve. The run also retains5Unity
+exception blocks and2native crash artifacts; their attribution requires diagnostic
+review. This is not successful startup or DDS-upload proof. Game peak working set
+was4,526,837,760bytes and job peak commitment8,872,685,568bytes. All6restoration
+steps/32actions succeeded,5490protected hashes matched, no file/list differences
+remained, the lock was released and the post-run ABI passed. No user-desktop
+window hits were reported. The exact failed run remains available for investigation.
+
+A fresh PNG baseline was not admitted for availableRAM; historical0.1.0measurements
+below are from a separate cohort. No loading-time or RAM improvement is claimed.
+Native DDS upload/page/placement coverage and successful startup remain pending,
+followed by the author's visual/feel review. The candidate is not ready for handoff.
+
+## Historical accepted PNG installation0.1.0
+
+The following records belong to the previous DLL/PNG bank and do not verify0.1.1.
+
+---
+
 # Cataphract first test0.1.0 — installed2026-10-22
 
 One appearance: regular steel full-scale rider/horse armor, Black horse,
