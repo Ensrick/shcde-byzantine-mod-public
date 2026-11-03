@@ -114,6 +114,84 @@ class ClientMain:
         return self.map_hook(incoming, subset) if self.map_hook is not None else incoming
 
 
+class ProtectedCleanupDiagnosticsTests(unittest.TestCase):
+    def test_final_users_guard_reports_native_delta_without_changing_refusal(self):
+        protected=None
+        def mutate(item):
+            if item.kind=="objects":protected.users=5
+        bpy,deleted=runtime(after_remove=mutate)
+        protected=ID("materials",users=2);bpy.data.materials.append(protected)
+        owner=subject.OwnedIDs(bpy);allocated(bpy,owner)
+        with self.assertRaisesRegex(RuntimeError,"^Join cleanup changed protected ID identities/users$") as caught:owner.close()
+        details=caught.exception.diagnostic
+        self.assertEqual(details["stage"],"protected_cleanup_final")
+        self.assertEqual(details["excluded_registered_client_counts"],{})
+        diff=details["kinds"]["materials"]
+        self.assertEqual(diff["counts"],dict(missing=0,new=0,users_changed=1))
+        row=diff["records"][0]
+        self.assertEqual((row["expected_users"],row["current_users"]),(2,5))
+        self.assertEqual(row["pointer"],protected.pointer)
+        self.assertEqual(row["original"]["name"],protected.name)
+        self.assertEqual(row["current"]["name"],protected.name)
+        self.assertIs(row["pyWrapperMatch"],True)
+        self.assertEqual([kind for kind,_ in deleted],["objects","meshes","materials","collections"])
+        self.assertTrue(owner.owned["objects"])  # Existing failure state is retained.
+        self.assertEqual(json.loads(json.dumps(details,allow_nan=False)),details)
+
+    def test_final_missing_and_new_native_ids_are_distinguished(self):
+        protected=replacement=None
+        def mutate(item):
+            nonlocal replacement
+            if item.kind=="collections":
+                bpy.data.materials.remove(protected)
+                replacement=ID("materials");bpy.data.materials.append(replacement)
+        bpy,_=runtime(after_remove=mutate)
+        protected=ID("materials");bpy.data.materials.append(protected)
+        owner=subject.OwnedIDs(bpy);allocated(bpy,owner)
+        with self.assertRaisesRegex(RuntimeError,"^Join cleanup changed protected ID identities/users$") as caught:owner.close()
+        diff=caught.exception.diagnostic["kinds"]["materials"]
+        self.assertEqual(diff["counts"],dict(missing=1,new=1,users_changed=0))
+        missing,new=diff["records"]
+        self.assertEqual((missing["reason"],missing["pointer"]),("missing",protected.pointer))
+        self.assertIsNone(missing["current"])
+        self.assertEqual((new["reason"],new["pointer"]),("new",replacement.pointer))
+        self.assertIsNone(new["original"])
+
+    def test_context_is_bounded_primitive_and_survives_stale_identity_getters(self):
+        bpy,_=runtime();items=[]
+        for _ in range(500):
+            item=ID("materials",name="material-"*100);bpy.data.materials.append(item);items.append(item)
+        owner=subject.OwnedIDs(bpy)
+        for item in items:item.users=1
+        after={kind:{item.as_pointer():item.users for item in getattr(bpy.data,kind)} for kind in subject.KINDS}
+        error=owner._protected_cleanup_failure(owner.before,after,{})
+        diff=error.diagnostic["kinds"]["materials"]
+        self.assertEqual(diff["counts"]["users_changed"],500)
+        self.assertLessEqual(len(diff["records"]),8)
+        self.assertIs(diff["records_truncated"],True)
+        self.assertEqual(len(diff["records"][0]["current"]["name"]),128)
+        self.assertLess(len(json.dumps(error.diagnostic,allow_nan=False)),65536)
+        class Stale(ID):
+            def __getattribute__(self,name):
+                if name in ("name","use_fake_user","session_uid"):raise ReferenceError("Destroyed RNA")
+                return object.__getattribute__(self,name)
+        item=Stale("materials");bpy,_=runtime();bpy.data.materials.append(item)
+        owner=subject.OwnedIDs(bpy);item.users=1
+        after={kind:{v.as_pointer():v.users for v in getattr(bpy.data,kind)} for kind in subject.KINDS}
+        row=owner._protected_cleanup_failure(owner.before,after,{}).diagnostic["kinds"]["materials"]["records"][0]
+        self.assertEqual(row["current"]["name"],dict(error="ReferenceError"))
+        self.assertEqual(json.loads(json.dumps(row,allow_nan=False)),row)
+
+    def test_diagnostic_failure_never_replaces_original_exception(self):
+        bpy,_=runtime();owner=subject.OwnedIDs(bpy)
+        class Broken:
+            def __iter__(self):raise ReferenceError("Injected diagnostic inventory failure")
+        bpy.data.materials=Broken()
+        error=owner._protected_cleanup_failure(owner.before,owner.before,{})
+        self.assertEqual(str(error),"Join cleanup changed protected ID identities/users")
+        self.assertEqual(error.diagnostic,dict(schema="cat-owned-protected-cleanup/1",stage="protected_cleanup_final",diagnostic_error="ReferenceError"))
+
+
 class PreservedClientTests(unittest.TestCase):
     def test_admission_refusal_reports_live_owned_identity_without_relaxing_policy(self):
         main=ClientMain();owner=subject.OwnedIDs(main.bpy)

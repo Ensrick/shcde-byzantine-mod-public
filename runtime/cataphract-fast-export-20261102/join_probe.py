@@ -29,6 +29,22 @@ def canonical(value):
     return json.dumps(value,sort_keys=True,allow_nan=False,separators=(",", ":"))
 
 
+def _diagnostic_scalar(value):
+    if type(value) is int and not -(2**63)<=value<2**64:return {"type":"int","outside_64bit":True}
+    return value if type(value) in (int,bool,type(None)) else {"type":type(value).__name__[:96]}
+
+
+def _diagnostic_identity(value):
+    if value is None:return None
+    result={"python_type":type(value).__name__[:96]}
+    for name in ("name","use_fake_user","session_uid"):
+        try:
+            field=getattr(value,name)
+            result[name]=field[:128] if type(field) is str else _diagnostic_scalar(field)
+        except Exception as error:result[name]={"error":type(error).__name__[:96]}
+    return result
+
+
 def validate_budget(value):
     if type(value) is not int or not 0 < value <= 2*2**30:
         raise RuntimeError("Join API probe requires a positive hard Job cap at most2GiB")
@@ -116,28 +132,52 @@ class OwnedIDs:
 
     def _client_failure(self,kind,pointer,item,current,seen,initial):
         """Bounded primitive context at refusal; never alter the admission policy."""
-        def scalar(value):
-            if type(value) is int and not -(2**63)<=value<2**64:return {"type":"int","outside_64bit":True}
-            return value if type(value) in (int,bool,type(None)) else {"type":type(value).__name__[:96]}
-        def identity(value):
-            if value is None:return None
-            result={"python_type":type(value).__name__[:96]}
-            for name in ("name","use_fake_user","session_uid"):
-                try:
-                    value_field=getattr(value,name)
-                    result[name]=value_field[:128] if type(value_field) is str else scalar(value_field)
-                except Exception as error:result[name]={"error":type(error).__name__[:96]}
-            return result
         valid=type(pointer) is int;live=current.get(pointer) if valid else None
         error=RuntimeError("Unknown, aliased, stale or externally pinned client ID")
         error.diagnostic=dict(schema="cat-owned-client-admission/1",stage="client_admission",kind=kind,
-            pointer=scalar(pointer),
+            pointer=_diagnostic_scalar(pointer),
             pointer_type=type(pointer).__name__[:96],initial_registration=initial,
-            provided=identity(item),current=identity(live),pyWrapperMatch=live is item,
+            provided=_diagnostic_identity(item),current=_diagnostic_identity(live),pyWrapperMatch=live is item,
             seenInRegistration=valid and pointer in seen,
             pointerInOwnedKinds=[name for name,rows in self.owned.items() if valid and pointer in rows],
             beforeKinds=[name for name,rows in self._client_original.items() if valid and pointer in rows],
             initialClientKinds=[name for name,rows in self._initial_clients.items() if valid and pointer in rows])
+        return error
+
+    def _protected_cleanup_failure(self,original,remaining,clients):
+        """Error-only primitive diff; the original cleanup guard remains strict."""
+        error=RuntimeError("Join cleanup changed protected ID identities/users")
+        details=dict(schema="cat-owned-protected-cleanup/1",stage="protected_cleanup_final",
+            excluded_registered_client_counts={kind:len(rows) for kind,rows in clients.items()},
+            maximum_records=32,kinds={})
+        try:
+            live={kind:{item.as_pointer():item for item in getattr(self.bpy.data,kind)} for kind in KINDS}
+            recorded=0
+            for kind in KINDS:
+                before,after=original[kind],remaining[kind]
+                differences=dict(missing=sorted(before.keys()-after.keys()),new=sorted(after.keys()-before.keys()),
+                    users_changed=sorted(p for p in before.keys()&after.keys() if before[p]!=after[p]))
+                rows=[]
+                for reason,pointers in differences.items():
+                    for pointer in pointers[:8]:
+                        if recorded>=32:break
+                        prior=self._original_ids.get(kind,{}).get(pointer)
+                        current=live[kind].get(pointer)
+                        rows.append(dict(reason=reason,pointer=_diagnostic_scalar(pointer),
+                            expected_users=_diagnostic_scalar(before.get(pointer)),current_users=_diagnostic_scalar(after.get(pointer)),
+                            original=_diagnostic_identity(prior),current=_diagnostic_identity(current),
+                            pyWrapperMatch=prior is current,
+                            pointerInOwnedKinds=[name for name,values in self.owned.items() if pointer in values]))
+                        recorded+=1
+                counts={reason:len(values) for reason,values in differences.items()}
+                details["kinds"][kind]=dict(original_count=len(before),remaining_count=len(after),counts=counts,
+                    records=rows,records_truncated=sum(counts.values())>len(rows))
+            # Never let diagnostics replace the production failure or retain RNA.
+            if len(canonical(details).encode())>65536:raise RuntimeError("Diagnostic byte bound")
+        except Exception as failure:
+            details=dict(schema="cat-owned-protected-cleanup/1",stage="protected_cleanup_final",
+                diagnostic_error=type(failure).__name__[:96])
+        error.diagnostic=details
         return error
 
     def _clients(self, supplied, *, initial=False):
@@ -245,7 +285,7 @@ class OwnedIDs:
                   for kind,rows in self.before.items()}
         remaining={kind:{pointer:users for pointer,users in rows.items() if pointer not in clients.get(kind,{})}
                    for kind,rows in after.items()}
-        if remaining != original: raise RuntimeError("Join cleanup changed protected ID identities/users")
+        if remaining != original: raise self._protected_cleanup_failure(original,remaining,clients)
         if client_mode:
             self._original_identities()
             for kind,before in self._extra_before.items():
