@@ -169,12 +169,53 @@ def compare_receipts(left, right):
                 cumulative_error_counter_compared=False, maximum_difference_not_available_without_arrays=True)
 
 
+def enable_existing_bulk(capture, boundary):
+    """Seed the unchanged production cleanup before its first owned snapshot."""
+    if capture.clones or capture.tiles or capture.tile_geometry or any(
+            hasattr(capture, field) for field in ("_speed_original_objects", "_speed_original_meshes")):
+        raise RuntimeError("Enable existing bulk cleanup exactly once before the first snapshot")
+    capture.bulk_cleanup = True
+    capture._speed_original_objects = set(boundary["objects"])
+    capture._speed_original_meshes = set(boundary["meshes"])
+
+
+def clear_existing_bulk(capture, boundary, *, method, objects, meshes, check_boundary):
+    """Adapt exact speed_capture.clear_tiles; do not copy its ownership logic."""
+    check_boundary(capture, boundary)
+    if (not getattr(capture, "bulk_cleanup", False) or
+            capture._speed_original_objects != set(boundary["objects"]) or
+            capture._speed_original_meshes != set(boundary["meshes"])):
+        raise RuntimeError("Existing bulk cleanup lost its frozen original ID sets")
+    names = set(capture.clones)
+    if capture.tiles or capture.tile_geometry or (names and names != set(capture.sources)) or any(
+            set(getattr(capture, field)) != names for field in ("matrices", "points", "triangles")):
+        raise RuntimeError("Untiled full snapshot required before existing bulk cleanup")
+    before_objects = {value.as_pointer() for value in objects}
+    before_meshes = {value.as_pointer() for value in meshes}
+    owned_objects = {value.as_pointer() for value in capture.clones.values()}
+    owned_meshes = {value.data.as_pointer() for value in capture.clones.values()}
+    # This is the unchanged, source-pinned production method. It preflights
+    # every object/mesh, deletes objects, proves users0, then deletes meshes.
+    method(capture)
+    if ({value.as_pointer() for value in objects} != before_objects-owned_objects or
+            {value.as_pointer() for value in meshes} != before_meshes-owned_meshes or capture.clones):
+        raise RuntimeError("Existing bulk cleanup did not remove exactly the owned IDs")
+    capture.matrices = {}; capture.points = {}; capture.triangles = {}
+    capture.coordinate_matrices = {}; capture.phase = None; capture.face = None
+    check_boundary(capture, boundary)
+    return dict(removed_objects=len(owned_objects), removed_meshes=len(owned_meshes),
+        strategy="existing_speed_capture.clear_tiles", original_method_reused=True,
+        exact_remaining_object_and_mesh_ids_checked=True, same_full_inventory_and_session=True,
+        tiled_objects_present=False)
+
+
 class SnapshotProfiler:
     """One bounded six-arm transaction on one full native capture."""
     def __init__(self, capture, out, *, item, source_ref, source_files, snapshot,
                  boundary, check_boundary, cleanup, describe, verify, callbacks,
                  geometry_key, boundary_key, expected_sources=170, expected_contexts=78,
-                 clock=time.monotonic, profiler_factory=cProfile.Profile, native_execution=False):
+                 clock=time.monotonic, profiler_factory=cProfile.Profile, native_execution=False,
+                 cleanup_strategy="assembly_individual_control"):
         self.capture, self.out, self.item = capture, Path(out), item
         self.source_ref, self.source_files, self.snapshot = source_ref, source_files, snapshot
         self.boundary, self.check, self.cleanup, self.describe, self.verify = boundary, check_boundary, cleanup, describe, verify
@@ -182,6 +223,7 @@ class SnapshotProfiler:
         self.expected_sources, self.expected_contexts = expected_sources, expected_contexts
         self.clock, self.profiler_factory = clock, profiler_factory
         self.native_execution, self.stage = native_execution, "initialization"
+        self.cleanup_strategy = cleanup_strategy
 
     def _identity(self):
         self.check(self.capture, self.boundary)
@@ -244,6 +286,7 @@ class SnapshotProfiler:
                 else: removed = cleanup_profile.runcall(self.cleanup, self.capture, self.boundary)
                 cleanup_seconds = self.clock()-cleanup_began
                 cleanup_row = dict(arm=index, phase=phase, mode=mode, seconds=cleanup_seconds,
+                    strategy=self.cleanup_strategy,
                     includes_profiler_overhead=cleanup_profile is not None, owned_cleanup=removed,
                     snapshot_profiler_includes_cleanup=False)
                 if cleanup_profile is not None:
@@ -261,6 +304,7 @@ class SnapshotProfiler:
             source_objects=self.expected_sources, contexts=self.expected_contexts,
             single_full_constructor_and_session=True, arms=arms, pairs=pairs,
             final_source_guard=guard, final_source_guard_seconds=guard_seconds,
+            cleanup_strategy=self.cleanup_strategy,
             final_clones_empty=not self.capture.clones, rgb_rendered=False, source_saved=False,
             persistent_cache=False, installed=False, complete_bank=False,
             native_execution=self.native_execution, pixel_fidelity_qualified=False,
@@ -273,6 +317,7 @@ def main():
     parser = argparse.ArgumentParser()
     for key in ("start-token", "out", "scratch"): parser.add_argument("--"+key, required=True, type=Path)
     parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--bulk-cleanup", action="store_true")
     parser.add_argument("--cache", type=Path, default=ROOT/"_work/cataphract-fast-export-20261102/prepared/references.cpr")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     sources = committed_sources(args.source_ref)
@@ -314,7 +359,14 @@ def main():
         source_objects=len(capture.sources), contexts=len(capture.cases), carrier_callbacks=callbacks["callbacks"],
         job_commit_limit_bytes=budget, no_render_called=True))
     def check(c, b): assembly.assert_snapshot_boundary(c, b, identity)
-    def cleanup(c, b): return assembly.clear_owned_snapshot(c, b, objects=bpy.data.objects, meshes=bpy.data.meshes, main_identity=identity)
+    if args.bulk_cleanup:
+        enable_existing_bulk(capture, boundary)
+        production_cleanup = staged.efficient.speed_capture.LowMemoryCapture.clear_tiles
+        def cleanup(c, b): return clear_existing_bulk(c, b, method=production_cleanup,
+            objects=bpy.data.objects, meshes=bpy.data.meshes, check_boundary=check)
+    else:
+        def cleanup(c, b): return assembly.clear_owned_snapshot(c, b,
+            objects=bpy.data.objects, meshes=bpy.data.meshes, main_identity=identity)
     def verify(c):
         with ReadOnlyImageHashScope(loadout.n, scene_identity=identity) as scope: result = c.verify()
         return dict(result=result, memo_enabled=True, memo=scope.report())
@@ -322,13 +374,14 @@ def main():
         snapshot=staged.StagedNativeCapture.snapshot, boundary=boundary, check_boundary=check, cleanup=cleanup,
         describe=lambda c:describe_numeric(c, staged._world_geometry), verify=verify, callbacks=callbacks,
         geometry_key=code_key(staged._world_geometry), boundary_key=code_key(assembly.assert_snapshot_boundary),
-        native_execution=True)
+        native_execution=True, cleanup_strategy="existing_speed_capture_bulk" if args.bulk_cleanup else "assembly_individual_control")
     result = runner.run()
     if committed_sources(args.source_ref) != sources: raise RuntimeError("Profiler source inputs changed during run")
     write_json(out/"NATIVE_COMPLETE.json", dict(schema="cat-full-staged-snapshot-profile-native/1",
         profile="PROFILE.json", sha256=sha_file(out/"PROFILE.json"), native_execution=True,
         job_commit_limit_bytes=budget, snapshot_calls=result["snapshot_calls"], source_ref=args.source_ref,
         source_files=sources, source_guard_passed=True, helper_inputs_unchanged=True,
+        cleanup_strategy=result["cleanup_strategy"],
         rgb_rendered=False, persistent_cache=False, installed=False))
     print(json.dumps(dict(out=str(out), snapshot_calls=result["snapshot_calls"], native_execution=True,
                          rgb_rendered=False, persistent_cache=False)), flush=True)

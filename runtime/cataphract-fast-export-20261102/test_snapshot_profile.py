@@ -32,6 +32,26 @@ class Collection(list):
         super().remove(value)
 
 
+class Mesh(RNA): pass
+class Object(RNA):
+    type = "MESH"
+
+
+def production_bulk_method(api):
+    """Compile the unchanged production class body with explicit fake RNA only.
+
+    The substituted base is never reached: bulk mode is seeded before snapshot.
+    No implementation statement is rewritten, and no Blender import occurs.
+    """
+    path=HERE.parent/"cataphract-export-speed-20261029/speed_capture.py"
+    tree=ast.parse(path.read_text())
+    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=="LowMemoryCapture")
+    cls.bases=[ast.Name(id="object",ctx=ast.Load())]
+    module=ast.fix_missing_locations(ast.Module(body=[cls],type_ignores=[]))
+    namespace={"bpy":api};exec(compile(module,str(path),"exec"),namespace)
+    return namespace["LowMemoryCapture"].clear_tiles
+
+
 def world_geometry(mesh, matrix):
     p = mesh.points @ np.array(matrix)[:3,:3].T + np.array(matrix)[:3,3]
     return p.copy(), mesh.triangles.copy()
@@ -46,29 +66,41 @@ class Tests(unittest.TestCase):
         self.assertTrue(self.out.resolve().is_relative_to(WORK.resolve()))
         self.temporary.cleanup()
 
-    def fixture(self, *, fail_cleanup=None, fail_guard=False, changed_profile=False):
+    def fixture(self, *, fail_cleanup=None, fail_guard=False, changed_profile=False, bulk=False):
         events, calls, profile_calls = [], [], []
         def update(frame): events.append(("update",frame))
         def advance(frame): events.append(("advance",frame))
-        source_meshes = [RNA(100+i) for i in range(2)]
-        sources = {str(i):RNA(1+i,data=mesh) for i,mesh in enumerate(source_meshes)}
+        source_meshes = [Mesh(100+i) for i in range(2)]
+        sources = {str(i):Object(1+i,data=mesh) for i,mesh in enumerate(source_meshes)}
         cap = NS(s=RNA(9),session=NS(update=update),sources=sources,
             cases={"full":dict(objects=set(sources),advance=advance)},coordinates={},
             clones={},tiles={},tile_geometry={},matrices={},points={},triangles={},
             coordinate_matrices={},phase=None,face=None,maximum=0.)
         objects, meshes = Collection([*sources.values(),cap.s]), Collection(source_meshes)
+        cap.s.collection=RNA(10)
+        batch_calls=[]
+        def batch_remove(*,ids):
+            batch_calls.append(tuple(value.as_pointer() for value in ids))
+            collection=objects if isinstance(ids[0],Object) else meshes
+            for value in ids:collection.remove(value)
+        api=NS(types=NS(Object=Object,Mesh=Mesh),data=NS(batch_remove=batch_remove))
+        bulk_method=production_bulk_method(api)
         identity = lambda:("fixture.blend",9)
         boundary = assembly.freeze_snapshot_boundary(cap,objects=objects,meshes=meshes,main_identity=identity)
+        if bulk:worker.enable_existing_bulk(cap,boundary)
+        cap._fixture_bulk_method=bulk_method;cap._fixture_batch_calls=batch_calls
+        cap._fixture_objects=objects;cap._fixture_meshes=meshes;cap._fixture_identity=identity
         def snapshot(actual, frame):
             self.assertIs(actual,cap); self.assertFalse(actual.clones)
             calls.append(frame); events.append(("snapshot",frame))
             actual.session.update(frame)
             for case in actual.cases.values(): case["advance"](frame)
             for i,name in enumerate(actual.sources):
-                mesh = RNA(200+len(calls)*10+i,users=1)
+                mesh = Mesh(200+len(calls)*10+i,users=1)
                 mesh.points = np.array([[0.,0.,0.],[1.,0.,0.],[0.,1.,0.]])
                 mesh.triangles = np.array([[0,1,2]],dtype=np.int32)
-                clone = RNA(20+len(calls)*10+i,data=mesh)
+                clone = Object(20+len(calls)*10+i,data=mesh,users=1)
+                clone.users_collection=(actual.s.collection,)
                 clone.matrix_world = np.eye(4);clone.matrix_world[0,3] = frame/1000
                 if changed_profile and len(calls)%2 == 0: clone.matrix_world[0,3] += 1e-8
                 actual.clones[name]=clone;objects.append(clone);meshes.append(mesh)
@@ -86,6 +118,8 @@ class Tests(unittest.TestCase):
             if mode == "profiled": self.assertTrue((self.out/row["profile"]["archive"]["file"]).exists())
             if fail_cleanup == arm: raise RuntimeError("injected cleanup failure")
             events.append(("cleanup",arm))
+            if bulk:return worker.clear_existing_bulk(actual,b,method=bulk_method,objects=objects,meshes=meshes,
+                check_boundary=lambda c,b:assembly.assert_snapshot_boundary(c,b,identity))
             return assembly.clear_owned_snapshot(actual,b,objects=objects,meshes=meshes,main_identity=identity)
         def verify(actual):
             self.assertFalse(actual.clones);self.assertEqual(len(calls),6)
@@ -101,8 +135,64 @@ class Tests(unittest.TestCase):
             cleanup=cleanup,describe=lambda c:worker.describe_numeric(c,world_geometry),verify=verify,
             callbacks=worker.callback_expectations(cap),geometry_key=worker.code_key(world_geometry),
             boundary_key=worker.code_key(assembly.assert_snapshot_boundary),expected_sources=2,
-            expected_contexts=1,profiler_factory=Profile)
+            expected_contexts=1,profiler_factory=Profile,
+            cleanup_strategy="existing_speed_capture_bulk" if bulk else "assembly_individual_control")
         return runner,cap,calls,profile_calls,events,snapshot,cleanup
+
+    def direct_bulk_cleanup(self,runner,cap,*,method=None):
+        return worker.clear_existing_bulk(cap,runner.boundary,method=method or cap._fixture_bulk_method,
+            objects=cap._fixture_objects,meshes=cap._fixture_meshes,
+            check_boundary=lambda c,b:assembly.assert_snapshot_boundary(c,b,cap._fixture_identity))
+
+    def test_existing_bulk_method_and_individual_protocol_have_identical_six_numeric_receipts(self):
+        base=self.out;results=[]
+        try:
+            for bulk in (False,True):
+                self.out=base/str(bulk);self.out.mkdir()
+                runner,cap,*_=self.fixture(bulk=bulk)
+                results.append(runner.run())
+                self.assertEqual(len(cap._fixture_batch_calls),12 if bulk else 0)
+                self.assertFalse(cap.clones or cap.points or cap.triangles or cap.matrices)
+            self.assertEqual([r["numeric"] for r in results[0]["arms"]],[r["numeric"] for r in results[1]["arms"]])
+            self.assertEqual(results[0]["cleanup_strategy"],"assembly_individual_control")
+            self.assertEqual(results[1]["cleanup_strategy"],"existing_speed_capture_bulk")
+        finally:self.out=base
+
+    def test_existing_bulk_preflights_all_ownership_before_any_batch_removal(self):
+        for bad in ("external-object","source-object","source-mesh","duplicate-object","shared-mesh",
+                    "foreign-collection","missing-points","original-sets"):
+            runner,cap,_,_,_,snapshot,_=self.fixture(bulk=True)
+            snapshot(cap,96)
+            if bad=="external-object":cap.clones["1"].users=2
+            if bad=="source-object":cap.clones["1"]=cap.sources["1"]
+            if bad=="source-mesh":cap.clones["1"].data=cap.sources["1"].data
+            if bad=="duplicate-object":cap.clones["1"]=cap.clones["0"]
+            if bad=="shared-mesh":cap.clones["1"].data=cap.clones["0"].data
+            if bad=="foreign-collection":cap.clones["1"].users_collection=(RNA(999),)
+            if bad=="missing-points":cap.points.pop("1")
+            if bad=="original-sets":cap._speed_original_objects.add(999)
+            with self.subTest(bad=bad),self.assertRaises(RuntimeError):self.direct_bulk_cleanup(runner,cap)
+            self.assertEqual(cap._fixture_batch_calls,[],bad)
+
+    def test_existing_bulk_checks_exact_remaining_ids_and_empty_cleanup_is_idempotent(self):
+        runner,cap,_,_,_,snapshot,_=self.fixture(bulk=True);snapshot(cap,96)
+        removed=self.direct_bulk_cleanup(runner,cap)
+        self.assertEqual((removed["removed_objects"],removed["removed_meshes"]),(2,2))
+        self.assertEqual(self.direct_bulk_cleanup(runner,cap)["removed_objects"],0)
+        self.assertEqual(len(cap._fixture_batch_calls),2)
+        snapshot(cap,97)
+        def unexpected_creation(actual):
+            cap._fixture_bulk_method(actual)
+            cap._fixture_objects.append(RNA(123456))
+        with self.assertRaisesRegex(RuntimeError,"exactly the owned IDs"):
+            self.direct_bulk_cleanup(runner,cap,method=unexpected_creation)
+
+    def test_bulk_must_be_enabled_once_before_first_snapshot(self):
+        runner,cap,_,_,_,snapshot,_=self.fixture()
+        worker.enable_existing_bulk(cap,runner.boundary)
+        with self.assertRaisesRegex(RuntimeError,"exactly once"):worker.enable_existing_bulk(cap,runner.boundary)
+        other,othercap,_,_,_,othersnapshot,_=self.fixture();othersnapshot(othercap,96)
+        with self.assertRaisesRegex(RuntimeError,"before the first"):worker.enable_existing_bulk(othercap,other.boundary)
 
     def test_six_real_profiles_preserve_control_flow_and_separate_cleanup(self):
         runner,cap,calls,profiles,events,snapshot,cleanup=self.fixture()
