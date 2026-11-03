@@ -1,0 +1,51 @@
+{
+  "Draw.c": {
+    "url": "https://raw.githubusercontent.com/python-pillow/Pillow/12.3.0/src/libImaging/Draw.c",
+    "bytes": 53928,
+    "sha256": "c3b3f68ccb894d9eab5806f19dc9162cbf95d57f740c991129622b1ed13a3824"
+  },
+  "LICENSE": {
+    "url": "https://raw.githubusercontent.com/python-pillow/Pillow/12.3.0/LICENSE",
+    "bytes": 1457,
+    "sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b"
+  },
+  "excerpts": {
+    "ROUND macros": {
+      "bytes": 171,
+      "sha256": "0770999a5e1bb230ecd6b7e2236bda01509683ae4b9216596c5468e769b86a8f"
+    },
+    "Edge and hline_handler": {
+      "bytes": 254,
+      "sha256": "d832cf23c469ac5a9729c165d20ca7a7e9a82472c6e4b2d9a6141576bc732c5a"
+    },
+    "hline8": {
+      "bytes": 1444,
+      "sha256": "d922ef5a42e200fc14c9f15f96fdbeacebce3e38de39684fb11344f11412cd75"
+    },
+    "x_cmp": {
+      "bytes": 225,
+      "sha256": "d0d3dc880a64b37124c8b38b971cbb52a0c66fdbf483e24d50447b71be529f02"
+    },
+    "draw_horizontal_lines": {
+      "bytes": 913,
+      "sha256": "5b7bc2b734d5e0af770a54b77bf6531014d1ec2ecc602815bae7ded1fdf713cf"
+    },
+    "polygon_generic": {
+      "bytes": 5906,
+      "sha256": "b62318164917238ac6fd5a195d3cf38eae5c83bbf00b9684a66b469d9f517ece"
+    },
+    "add_edge": {
+      "bytes": 615,
+      "sha256": "37803e994167003e3c2b1b6a68e94ee894ed2e51cb27927265038afe637fa2a7"
+    }
+  },
+  "notes": "Exact excerpts retain polygon arithmetic; batch.c supplies only L-mode adapter and filled triangle setup from ImagingDrawPolygon, avoiding Pillow/Python ABI coupling.",
+  "integer_input_conversion": {
+    "path_source": "https://raw.githubusercontent.com/python-pillow/Pillow/12.3.0/src/path.c",
+    "function": "assign_item_to_array",
+    "integer_path": "Python integer to float32 then double",
+    "consumer": "https://raw.githubusercontent.com/python-pillow/Pillow/12.3.0/src/_imaging.c",
+    "consumer_function": "_draw_polygon: flattened double coordinates cast back to int",
+    "reason": "The frozen raster sends Python integer lists; preserve its large-coordinate precision loss before the unchanged polygon engine."
+  }
+}
