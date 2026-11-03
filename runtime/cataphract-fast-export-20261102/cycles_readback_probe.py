@@ -22,11 +22,13 @@ FILMS=((32,24),(24,32),(32,24))
 RENAMES=dict(zip(PASSES[1:],("CAT_NATIVE_Z","CAT_NATIVE_TEAM","CAT_NATIVE_WEIGHT")))
 
 
-def pin_sources(ref):
+def pin_sources(ref,extra_sources=()):
     need(len(ref)==40 and all(c in "0123456789abcdef" for c in ref),"Committed full source reference required")
     rows={}
+    extras=tuple(Path(p).resolve() for p in extra_sources)
+    need(len(extras)<=4 and all(p.is_relative_to(ROOT) and p.suffix==".py" for p in extras),"At most4 explicit repository Python helpers required")
     for path in (Path(__file__).resolve(),HERE/"cycles_readback.py",HERE/"cycles_callback_probe.py",HERE/"buffers.py",
-                 HERE/"assembly_probe.py",HERE/"material_probe.py",HERE.parent/"cataphract-export-speed-20261029/system_probe.py"):
+                 HERE/"assembly_probe.py",HERE/"material_probe.py",HERE.parent/"cataphract-export-speed-20261029/system_probe.py",*extras):
         relative=path.relative_to(ROOT).as_posix();raw=path.read_bytes()
         original=subprocess.check_output(["git","-C",str(ROOT),"show",ref+":"+relative],
             creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),timeout=20)
@@ -187,12 +189,13 @@ class ReadbackFixture(Fixture):
         super().close()
 
 
-def main():
+def main(*,fixture_factory=None,extra_sources=()):
+    need(fixture_factory is None or callable(fixture_factory),"Explicit optional fixture factory must be callable")
     parser=argparse.ArgumentParser()
     for name in ("out","start-token"):parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--source-ref",required=True)
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
-    sources=pin_sources(args.source_ref)
+    sources=pin_sources(args.source_ref,extra_sources)
     import assembly_probe
     budget=assembly_probe.await_budget(args.start_token);need(0<budget<=2*2**30,"Readback fixture requires <=2GiB hard Job")
     out=args.out.resolve();root=(ROOT/"_work/cataphract-fast-export-20261102").resolve()
@@ -202,13 +205,13 @@ def main():
     import numpy as np
     import cycles
     official_signature(bpy,cycles)
-    fixture=ReadbackFixture(bpy,np,cycles,out)
+    fixture=(fixture_factory or ReadbackFixture)(bpy,np,cycles,out)
     try:fixture.run()
     except BaseException as error:fixture.result["errors"].append(dict(stage=fixture.result["stage"],error=repr(error)))
     finally:
         try:fixture.close()
         except BaseException as error:fixture.result["cleanup_errors"].append(repr(error))
-    try:need(pin_sources(args.source_ref)==sources,"Readback source/addon bookend changed")
+    try:need(pin_sources(args.source_ref,extra_sources)==sources,"Readback source/addon bookend changed")
     except BaseException as error:fixture.result["errors"].append(dict(stage="source_bookend",error=repr(error)))
     result=fixture.result;result.update(source_ref=args.source_ref,source_files=sources,addon_sha256=ADDON_SHA,hard_job_bytes=budget,
         complete=bool(result["api_supported"] and result.get("cleanup",{}).get("complete") and not result["errors"] and not result["cleanup_errors"]))
