@@ -148,6 +148,37 @@ internal static class Program
         Write(Path.Combine(root, CatDdsBank.Marker), string.Join("\n", lines) + "\n"); Seal(root); return root;
     }
 
+    private static void MarkerInventoryPaths(string template)
+    {
+        string positive = Copy(template, "required-marker-positive"); var io = new PageIo();
+        Check(File.ReadAllLines(Path.Combine(positive, "sha256.tsv")).Any(line => line.Split('\t')[1] == "dds-bank.tsv"),
+            "the compulsory hyphenated marker is an actual inventory input");
+        using (var bank = new ArtBank(positive, io))
+        { Check(io.Inspections == 212 && io.Loads == 0, "exact marker permits full metadata/header validation without payload loading"); }
+        int pngBefore = Texture2D.PngLoads;
+        string[] invalid = { "../dds-bank.tsv", "/dds-bank.tsv", @"C:\dds-bank.tsv", @"mace_walk\page0.dds",
+            "mace_walk/../page0.dds", "mace_walk//page0.dds", "mace_walk/page0.dds/", "dds-other.tsv", "mace_walk/page0-extra.dds" };
+        for (int i = 0; i < invalid.Length; i++)
+        {
+            string root = Copy(template, "invalid-inventory-path-" + i); var rejected = new PageIo();
+            File.AppendAllText(Path.Combine(root, "sha256.tsv"), new string('1', 64) + "\t" + invalid[i] + "\n", Utf8);
+            Exception error = Error(() => new ArtBank(root, rejected));
+            Check(error is InvalidDataException && error.Message == "Invalid Cataphract DDS inventory." && rejected.Inspections == 0 && rejected.Loads == 0,
+                "unsafe or non-marker hyphen path is refused at inventory admission: " + invalid[i]);
+        }
+        string[] unknown = { "extra.tsv", "mace_walk/extra.dds" };
+        for (int i = 0; i < unknown.Length; i++)
+        {
+            string root = Copy(template, "unknown-inventory-path-" + i); var rejected = new PageIo();
+            File.AppendAllText(Path.Combine(root, "sha256.tsv"), new string('1', 64) + "\t" + unknown[i] + "\n", Utf8);
+            Exception error = Error(() => new ArtBank(root, rejected));
+            Check(error is InvalidDataException && error.Message == "Unexpected or missing DDS-bank inventory entry." && rejected.Inspections == 0 && rejected.Loads == 0,
+                "otherwise safe unknown path reaches and fails the closed inventory check: " + unknown[i]);
+        }
+        Check(Texture2D.PngLoads == pngBefore, "invalid DDS inventory paths never invoke PNG fallback");
+        completed.Add("required-marker-and-closed-inventory-paths");
+    }
+
     private static void Happy(string template)
     {
         string root = Copy(template, "happy"); var io = new PageIo();
@@ -359,7 +390,7 @@ internal static class Program
         try
         {
             string template = BuildBoundFixture(source);
-            Happy(template); PolicyRefusals(template); LazyCorruptionAndFailure(template); Trim(template); LegacyPng(); RootSelection(template); QualifiedSmallReader();
+            MarkerInventoryPaths(template); Happy(template); PolicyRefusals(template); LazyCorruptionAndFailure(template); Trim(template); LegacyPng(); RootSelection(template); QualifiedSmallReader();
             complete = true; return 0;
         }
         catch (Exception error) { failure = error.ToString(); Console.Error.WriteLine(error); return 1; }

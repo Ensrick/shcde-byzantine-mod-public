@@ -279,7 +279,7 @@ namespace ByzantineCataphractTest
         { string actual; Need(inventory.TryGetValue(relative, out actual) && actual == digest, "DDS inventory differs from its page/source binding " + relative); }
         private string Full(string relative) { Need(SafeRelative(relative), "Invalid DDS bank relative path"); return Path.Combine(root, relative.Replace('/', Path.DirectorySeparatorChar)); }
         private static bool SafeRelative(string value)
-        { return !string.IsNullOrEmpty(value) && value.Length <= 160 && !Path.IsPathRooted(value) && value.Split('/').All(p => p.Length > 0 && p != "." && p != ".." && p.All(c => c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '_' || c == '.')); }
+        { return value == Marker || (!string.IsNullOrEmpty(value) && value.Length <= 160 && !Path.IsPathRooted(value) && value.Split('/').All(p => p.Length > 0 && p != "." && p != ".." && p.All(c => c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '_' || c == '.'))); }
         private static bool Name(string value) { return value.Length > 0 && value.Length <= 40 && value.All(c => c >= 'a' && c <= 'z' || c == '_'); }
         private static int Number(string value, int minimum, int maximum)
         { int result; Need(int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out result) && result >= minimum && result <= maximum && value == result.ToString(CultureInfo.InvariantCulture), "Invalid DDS metadata integer"); return result; }
