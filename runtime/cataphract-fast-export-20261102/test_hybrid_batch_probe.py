@@ -1,0 +1,327 @@
+"""Offline worker boundaries; fake native adapter, actual NumPy and CLY codec.
+
+These tests do not establish actual Blender pool/RNA, rendering, time or RAM.
+"""
+import ast
+import gc
+import importlib.util
+import json
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import weakref
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import hybrid_batch_probe as probe
+import native_scale_probe as native
+from native_packet import encode, quantize_depth_mm
+
+spec = importlib.util.spec_from_file_location("worker_test_original_codec",
+    HERE.parents[1]/"art/cataphract/production/full_variants_20261028/layer_packet.py")
+old_codec = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(old_codec)
+
+
+def fixture(case=probe.CORE, scale=2, role=None, phase=96):
+    side = 2*scale
+    role = role or ("horse" if case in probe.HORSES else "core")
+    if role == "whole":
+        parts = [fixture(case, scale, name, phase) for name in ("core", "horse", "shield")]
+        composed, _ = native.compose(parts, side, side, np)
+        rgba, team = composed[:, :, :4].astype(np.float32), composed[:, :, 4].astype(np.float32)
+        depth = np.ones((side, side), np.float32)
+    else:
+        rgba, team = np.zeros((side, side, 4), np.float32), np.zeros((side, side), np.float32)
+        depth = np.full((side, side), np.inf, np.float32)
+        if role == "core":
+            rgba[:, :scale] = [1 + (phase-96)*.125, 0, 0, 1]
+            team[:, :scale], depth[:, :scale] = 1, 1
+        elif role == "horse":
+            colour = [.2, .1, .05, 1] if case == "horse_Bay" else [.8, .8, .8, 1] if case == "horse_White" else [0, 0, 1, 1]
+            rgba[:, scale:] = colour
+            depth[:, scale:] = 2
+        elif role == "shield":
+            rgba[:scale, :scale] = [0, .5, 0, .5]
+            team[:scale, :scale], depth[:scale, :scale] = .25, .5
+        else:
+            raise ValueError(role)
+    return dict(rgba=rgba, depth=depth, team=team, origin=(0, 0))
+
+
+class FakeCapture:
+    """Only the worker-facing stream/direct API; no pool or Blender emulation."""
+    def __init__(self, cases=probe.CONTROL_CASES, *, skip_last=False, fail_direct=False, changed=False):
+        self.cases, self.skip_last, self.fail_direct, self.changed = cases, skip_last, fail_direct, changed
+        self.native_cfg = {"canvas": {"width": 2, "height": 2}}
+        self.phase, self.snapshots, self.directs, self.live, self.streaming = None, [], [], [], 0
+        self.fail_guard, self.fail_stats = False, False
+
+    def snapshot(self, frame):
+        self.phase = frame
+        self.snapshots.append(frame)
+
+    def stream_views(self, consume, *, mode="pbr2x", requested=None):
+        assert requested is None
+        for index, (case, face) in enumerate((c, f) for c in self.cases for f in range(8)):
+            gc.collect()
+            assert not any(ref() is not None for ref in self.live), "Worker retained the prior callback's arrays"
+            if self.skip_last and index == len(self.cases)*8-1:
+                break
+            actual = fixture(case, phase=self.phase)
+            fields = tuple(actual[name] for name in ("rgba", "depth", "team"))
+            packet, info = encode(*fields, actual["origin"])
+            info.update(case=case, facing=face, origin=actual["origin"])
+            self.live = [weakref.ref(array) for array in fields]
+            consume(case, face, packet, info, fields,
+                    dict(representation=mode, color=actual, geometry=actual))
+            self.streaming += 1
+            del actual, fields, packet, info
+        return dict(callbacks=self.streaming, fake_native_boundary=True)
+
+    def direct_reference(self, case, face, scale, *, whole=False, role=None, geometry=False):
+        if self.fail_direct:
+            raise RuntimeError("Synthetic direct render failure")
+        self.directs.append((case, face, scale, whole, role, geometry))
+        actual = fixture(case, scale, "whole" if whole else role, self.phase)
+        if self.changed and scale == 2 and not whole and case == probe.CORE and role == "core":
+            actual["depth"][0, 0] += .0001
+        fields = tuple(actual[name] for name in ("rgba", "depth", "team"))
+        return None, dict(origin=actual["origin"]), fields
+
+    def verify(self):
+        if self.fail_guard:
+            raise RuntimeError("Synthetic source guard failure")
+        return dict(fake_source_guard=True)
+
+    def stats(self):
+        if self.fail_stats:
+            raise RuntimeError("Synthetic adapter stats failure")
+        return dict(fake_native_boundary=True, snapshots=len(self.snapshots))
+
+
+class WorkerTests(unittest.TestCase):
+    def experiment(self, directory, cap=None, **kwargs):
+        cap = cap or FakeCapture()
+        stages = []
+        run = probe.PoolExperiment(cap, directory, cap.cases, list(range(128)), np, native,
+            quantize_depth_mm, lambda name, **metadata: stages.append((name, metadata)), **kwargs)
+        return run.run(), cap, stages
+
+    def test_default_stream_releases_each_callback_and_keeps_only_named_controls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, cap, stages = self.experiment(directory)
+            self.assertTrue(result["complete"], result)
+            self.assertEqual(result["representation"], "pbr2x")
+            self.assertEqual(len(result["passes"][0]["packets"]), 24)
+            self.assertTrue(result["controls"]["exact_default_control_fields"])
+            self.assertEqual(len(cap.directs), 12)
+            self.assertEqual(cap.snapshots, [96])
+            self.assertEqual(len(list(Path(directory).rglob("*_control.npz"))), 3)
+            self.assertEqual(len(list((Path(directory)/"direct_controls").glob("*.npz"))), 12)
+            self.assertEqual(len(list(Path(directory).rglob("*.cly"))), 24)
+            self.assertEqual(set(result["controls"]["fresh_core_whole_vs_three_role_composition"]), {"1", "2"})
+            self.assertFalse(result["quality_equivalence_verified"])
+            self.assertFalse(result["complete_bank"])
+            self.assertIn(("after_snapshot", {"phase": 96}), stages)
+        gc.collect()
+        self.assertFalse(any(ref() is not None for ref in cap.live))
+
+    def test_fresh_depth_difference_stays_failure_without_tolerance_relaxation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, _, _ = self.experiment(directory, FakeCapture(changed=True))
+        self.assertTrue(result["complete"])
+        controls = result["controls"]
+        self.assertFalse(controls["exact_default_control_fields"])
+        row = controls["streamed_vs_fresh2x"][probe.CORE]
+        self.assertEqual(row["depth"]["changed_float32_bits"], 1)
+        self.assertEqual(row["depth"]["corrected_mm_changes"], 0)
+        self.assertFalse(row["fields_exact"])
+
+    def test_missing_stream_view_retains_partial_receipt_and_blocks_controls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, cap, _ = self.experiment(directory, FakeCapture(skip_last=True))
+            self.assertFalse(result["complete"])
+            self.assertEqual(result["partial_pass"]["missing_views"], 1)
+            self.assertEqual(len(result["partial_pass"]["packets"]), 23)
+            self.assertEqual(len(list(Path(directory).rglob("*.cly"))), 23)
+            self.assertEqual(cap.directs, [])
+
+    def test_direct_failure_preserves_stream_and_source_guard_errors_block_completion(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, _, _ = self.experiment(directory, FakeCapture(fail_direct=True))
+            self.assertFalse(result["complete"])
+            self.assertEqual(len(result["passes"][0]["packets"]), 24)
+            failed = (Path(directory)/"FAILED.log").read_text(encoding="utf-8")
+            self.assertIn("Traceback (most recent call last)", failed)
+            self.assertIn("Synthetic direct render failure", failed)
+        for kind in ("fail_guard", "fail_stats"):
+            cap = FakeCapture()
+            setattr(cap, kind, True)
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                result, _, _ = self.experiment(directory, cap)
+            self.assertFalse(result["complete"])
+            self.assertIn("source_guard_error" if kind == "fail_guard" else "stats_error", result)
+
+    def test_reuse_cycle_hashes_all_views_without_retaining_arrays(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, cap, _ = self.experiment(directory, reuse_cycle=True)
+            self.assertTrue(result["complete"], result)
+            self.assertEqual(cap.snapshots, [96, 97, 96])
+            self.assertEqual([row["phase"] for row in result["passes"]], [96, 97, 96])
+            self.assertEqual(result["passes"][2]["repeat96"], dict(compared=24, changed=0, exact=True))
+            self.assertEqual(len(list(Path(directory).rglob("*.cly"))), 72)
+            self.assertEqual(len(list(Path(directory).rglob("*_control.npz"))), 3)
+            self.assertNotEqual(result["passes"][0]["packets"][0]["sha256"], result["passes"][1]["packets"][0]["sha256"])
+            self.assertFalse(result["quality_equivalence_verified"])
+
+    def test_hybrid_requires_explicit_mode_and_geometry_controls_remain_diagnostic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, cap, _ = self.experiment(directory, mode="hybrid1x", geometry_controls=True)
+        self.assertTrue(result["complete"], result)
+        self.assertFalse(result["controls"]["exact_default_control_fields"])
+        self.assertEqual(len(result["controls"]["geometry_vs_fresh2x"]), 3)
+        self.assertEqual(sum(row[-1] for row in cap.directs), 3)
+
+    def test_packet_payload_uses_correct_rounding_and_refuses_old_float32_half_tie(self):
+        actual = fixture()
+        actual["depth"][actual["rgba"][:, :, 3] > 0] = np.float32(.1235)
+        fields = tuple(actual[key] for key in ("rgba", "depth", "team"))
+        packet, _ = encode(*fields)
+        self.assertEqual(probe.verify_packet(packet, fields, (0, 0), np, quantize_depth_mm)["scale"], 2)
+        wrong, _ = old_codec.encode(*fields)
+        self.assertNotEqual(packet, wrong)
+        with self.assertRaisesRegex(RuntimeError, "correctly rounded native depth"):
+            probe.verify_packet(wrong, fields, (0, 0), np, quantize_depth_mm)
+        with self.assertRaisesRegex(RuntimeError, "payload extent"):
+            probe.verify_packet(packet+b"trailing", fields, (0, 0), np, quantize_depth_mm)
+        with self.assertRaisesRegex(RuntimeError, "header"):
+            probe.verify_packet(packet, fields, (1, 0), np, quantize_depth_mm)
+
+    def test_sink_refuses_duplicate_wrong_identity_mode_or_corrupt_packet(self):
+        for defect in ("duplicate", "identity", "mode", "packet"):
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as directory:
+                sink = probe.PacketSink(directory, [probe.CORE], 96, "pass", np, quantize_depth_mm)
+                actual = fixture()
+                fields = tuple(actual[key] for key in ("rgba", "depth", "team"))
+                packet, info = encode(*fields)
+                info.update(origin=(0, 0), case=probe.CORE, facing=0)
+                extras = dict(representation="pbr2x", color=actual, geometry=actual)
+                if defect == "identity": info["facing"] = 2
+                if defect == "mode": extras["representation"] = "hybrid1x"
+                if defect == "packet": packet = packet[:-1]
+                if defect == "duplicate": sink(probe.CORE, 0, packet, info, fields, extras)
+                with self.assertRaises(RuntimeError):
+                    sink(probe.CORE, 0, packet, info, fields, extras)
+
+    def test_invalid_native_fields_and_nonfinite_covered_depth_are_refused(self):
+        for defect in ("empty", "depth", "team", "rgba", "dtype"):
+            actual = fixture()
+            if defect == "empty": actual["rgba"][:] = 0
+            if defect == "depth": actual["depth"][0, 0] = np.inf
+            if defect == "team": actual["team"][0, 0] = np.nan
+            if defect == "rgba": actual["rgba"][0, 0, 0] = np.inf
+            if defect == "dtype": actual["rgba"] = actual["rgba"].astype(np.float64)
+            with self.subTest(defect=defect), self.assertRaises(RuntimeError):
+                probe.validate_fields(tuple(actual[key] for key in ("rgba", "depth", "team")), np)
+
+    def test_stage_log_records_real_counter_contract_and_refuses_unbounded_metadata_film_rows(self):
+        sample = lambda: dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30,
+            current_job_commit_bytes=None, current_job_commit_available=False)
+        with tempfile.TemporaryDirectory() as directory:
+            stage = probe.StageLog(Path(directory)/"stages.jsonl", sample, max_rows=2)
+            try:
+                stage("pre_render", width=1024, height=1024, contexts=8)
+                with self.assertRaisesRegex(RuntimeError, "one-megapixel"):
+                    stage("pre_render", width=1024, height=1025)
+                with self.assertRaises((TypeError, RuntimeError)):
+                    stage("bad", pixels=np.zeros(4))
+                stage("after_release")
+                with self.assertRaisesRegex(RuntimeError, "capacity"):
+                    stage("excess")
+            finally:
+                stage.close()
+            rows = [json.loads(row) for row in stage.path.read_text().splitlines()]
+            self.assertEqual([row["stage"] for row in rows], ["pre_render", "after_release"])
+            self.assertEqual(stage.summary()["maximum_observed_private_bytes"], 10)
+            self.assertFalse(stage.summary()["current_job_commit_available"])
+
+    def test_committed_pin_normalizes_newlines_and_refuses_dirty_helpers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            helper = root/"helper.py"
+            helper.write_bytes(b"one\r\ntwo\r\n")
+            pins = probe.pin_sources("a"*40, [helper], root=root, read_git=lambda path:b"one\ntwo\n")
+            self.assertEqual(pins["helper.py"]["bytes"], 10)
+            with self.assertRaisesRegex(RuntimeError, "Uncommitted"):
+                probe.pin_sources("a"*40, [helper], root=root, read_git=lambda path:b"changed\n")
+            with self.assertRaises(ValueError):
+                probe.pin_sources("HEAD", [helper], root=root)
+
+    def test_failure_traceback_preserves_cause_tail_with_a_hard_file_bound(self):
+        with tempfile.TemporaryDirectory() as directory:
+            try:
+                raise RuntimeError("long Ω causal context "*10000 + "END_OF_CAUSE")
+            except RuntimeError as error:
+                probe.failure_traceback(directory, error)
+            path = Path(directory)/"FAILED.log"
+            self.assertLessEqual(path.stat().st_size, 65536)
+            self.assertTrue(path.read_text(encoding="utf-8").endswith("END_OF_CAUSE\n"))
+            try:
+                raise ValueError("second stage")
+            except ValueError as error:
+                probe.failure_traceback(directory, error)
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("END_OF_CAUSE", text)
+            self.assertTrue(text.endswith("ValueError: second stage\n"))
+            self.assertLessEqual(path.stat().st_size, 65536)
+
+    def test_inventory_yellow_exception_receipt_is_a_pinned_source_input(self):
+        expected = probe.FROZEN.parents[1]/"review/variant_fit_finish_r114/shield_exception_receipt_C.json"
+        self.assertIn(expected, probe.source_paths())
+
+    def test_resolved_path_guards_preserve_existing_evidence_and_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prepared = root/"_work/cataphract-fast-export-20261102/prepared"
+            prepared.mkdir(parents=True)
+            cache = prepared/"references.cpr"
+            cache.write_bytes(b"fixture cache")
+            out, scratch = root/"_work/output", root/"_work/cataphract-full-variants-20261028/scratch"
+            self.assertEqual(probe.validate_paths(out, scratch, cache, root=root), (out, scratch, cache))
+            for badout, badscratch in ((root, scratch), (out, out), (out, out/"scratch"), (prepared, scratch)):
+                with self.subTest(out=badout, scratch=badscratch), self.assertRaises(ValueError):
+                    probe.validate_paths(badout, badscratch, cache, root=root)
+            out.mkdir()
+            (out/"keep").write_text("prior evidence")
+            with self.assertRaisesRegex(ValueError, "Retain prior evidence"):
+                probe.validate_paths(out, scratch, cache, root=root)
+            self.assertEqual((out/"keep").read_text(), "prior evidence")
+
+    def test_start_gate_source_pins_and_finite_flags_precede_heavy_imports(self):
+        tree = ast.parse((HERE/"hybrid_batch_probe.py").read_text(encoding="utf-8"))
+        heavy = {"bpy", "numpy", "hybrid_batch", "native_scale_probe", "native_packet", "source_refs", "view_probe"}
+        top = {n.module for n in tree.body if isinstance(n, ast.ImportFrom)}
+        top |= {alias.name for n in tree.body if isinstance(n, ast.Import) for alias in n.names}
+        self.assertTrue(top.isdisjoint(heavy))
+        main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main")
+        flattened = list(ast.walk(main))
+        gate = next(n for n in flattened if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "await_start")
+        pins = next(n for n in flattened if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "pin_sources")
+        imports = [n for n in flattened if isinstance(n, ast.ImportFrom) and n.module in heavy
+                   or isinstance(n, ast.Import) and any(a.name in heavy for a in n.names)]
+        self.assertLess(pins.lineno, gate.lineno)
+        self.assertTrue(all(gate.lineno < node.lineno for node in imports))
+        for flags in (("--full-inventory", "--reuse-cycle"), ("--geometry-controls",)):
+            with patch.object(sys, "argv", ["worker", "--", "--start-token", "unused", "--out", "unused",
+                    "--scratch", "unused", "--source-ref", "a"*40, *flags]), self.assertRaises(ValueError):
+                probe.main()
+
+
+if __name__ == "__main__":
+    unittest.main()

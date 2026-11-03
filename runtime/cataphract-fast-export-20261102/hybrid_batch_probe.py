@@ -1,0 +1,506 @@
+"""Finite streamed native-pool experiment; no bank, installation or qualification.
+
+The default is original PBR2x fields. Approximate PBR1x colour is an explicit
+experiment. Pixel arrays live in the adapter's current pool or a few named
+controls, never a retained dictionary of every case/facing.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import time
+import traceback
+from types import SimpleNamespace
+import zlib
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+FROZEN = ROOT / "art/cataphract/production/full_variants_20261028"
+MAX_JOB_BYTES, MAX_PIXELS, MAX_CONTEXTS = 11 * 2**29, 2**20, 8
+CORE, HORSES = "core_scale_steel", ("horse_Bay", "horse_White")
+CONTROL_CASES = (CORE, *HORSES)
+RUNTIME_HELPERS = ("hybrid_batch_probe.py", "hybrid_batch.py", "hybrid_probe.py",
+    "native_packet.py", "native_scale_probe.py", "adaptive_probe.py", "view_batch.py",
+    "selective.py", "snapshot.py", "buffers.py", "guard_cache.py", "source_refs.py",
+    "prepared_refs.py", "material_probe.py", "view_probe.py", "assembly_probe.py", "samefilm_probe.py")
+
+
+def source_paths():
+    paths = [HERE / name for name in RUNTIME_HELPERS]
+    paths += [HERE.parent / "cataphract-export-speed-20261029" / name for name in
+              ("system_probe.py", "efficient_capture.py", "redundant_writes.py", "speed_capture.py", "shadow_union.py")]
+    paths += [HERE.parent / "cataphract-low-memory-pilot-20261029" / name for name in
+              ("cache_capture.py", "policy.py", "supervise.py")]
+    return paths + sorted(FROZEN.glob("*.py")) + [FROZEN / "inputs.json",
+        FROZEN.parents[1] / "review/variant_fit_finish_r114/shield_exception_receipt_C.json"]
+
+
+def pin_sources(source_ref, paths=None, *, root=ROOT, read_git=None):
+    """Refuse dirty executed helpers before assets; normalize checkout newlines."""
+    if not re.fullmatch("[0-9a-f]{40}", source_ref):
+        raise ValueError("A complete committed source reference is required")
+    def canonical(relative):
+        return subprocess.check_output(["git", "-C", str(root), "show", source_ref + ":" + relative],
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)
+    read_git = read_git or canonical
+    result = {}
+    for path in sorted(set(source_paths() if paths is None else paths), key=str):
+        relative = path.relative_to(root).as_posix()
+        raw = path.read_bytes()
+        if raw.replace(b"\r\n", b"\n") != read_git(relative):
+            raise RuntimeError("Uncommitted streamed-pool helper: " + relative)
+        result[relative] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    return result
+
+
+def validate_paths(out, scratch, cache, *, root=ROOT):
+    out, scratch, cache = (Path(p).resolve() for p in (out, scratch, cache))
+    work = (root / "_work").resolve()
+    native = (work / "cataphract-full-variants-20261028").resolve()
+    prepared = (work / "cataphract-fast-export-20261102/prepared").resolve()
+    if (out == work or not out.is_relative_to(work) or scratch == native
+            or not scratch.is_relative_to(native) or out == scratch
+            or out.is_relative_to(scratch) or scratch.is_relative_to(out)
+            or cache == prepared or not cache.is_relative_to(prepared)
+            or cache.is_relative_to(out) or cache.is_relative_to(scratch)):
+        raise ValueError("Separate owned output, native scratch and existing prepared cache required")
+    if not cache.is_file():
+        raise ValueError("An existing verified preparation cache is required")
+    for path in (out, scratch):
+        if path.exists() and (not path.is_dir() or any(path.iterdir())):
+            raise ValueError("Retain prior evidence; select fresh owned output and scratch")
+    return out, scratch, cache
+
+
+class StageLog:
+    """Bounded stage samples from existing read-only process/Job APIs."""
+    def __init__(self, path, sample, *, max_rows=8192):
+        self.path, self.sample, self.max_rows = Path(path), sample, max_rows
+        self.rows, self.started = 0, time.monotonic()
+        self.peak_private = self.peak_ws = self.peak_job = 0
+        self.file = self.path.open("x", encoding="utf-8")
+
+    def __call__(self, name, **metadata):
+        if self.rows >= self.max_rows or not isinstance(name, str) or len(name) > 120:
+            raise RuntimeError("Bounded stage evidence capacity exceeded")
+        if "width" in metadata and "height" in metadata:
+            width, height = metadata["width"], metadata["height"]
+            if type(width) is not int or type(height) is not int or min(width, height) < 1 or width * height > MAX_PIXELS:
+                raise RuntimeError("Stage film exceeds hard one-megapixel bound")
+        sample = self.sample()
+        for name_, key in (("peak_private", "private_bytes"), ("peak_ws", "working_set_bytes"),
+                           ("peak_job", "job_peak_commit_bytes")):
+            value = sample[key]
+            if type(value) is not int or value < 0:
+                raise RuntimeError("Actual nonnegative native memory counter required")
+            setattr(self, name_, max(getattr(self, name_), value))
+        row = dict(stage=name, sequence=self.rows, seconds=time.monotonic() - self.started,
+                   memory=sample, details=metadata)
+        raw = json.dumps(row, allow_nan=False)
+        if len(raw.encode("utf-8")) > 16384:
+            raise RuntimeError("Stage metadata must be compact; pixel arrays are forbidden")
+        self.file.write(raw + "\n")
+        self.file.flush()
+        self.rows += 1
+
+    def close(self):
+        self.file.close()
+
+    def summary(self):
+        return dict(rows=self.rows, maximum_observed_private_bytes=self.peak_private,
+            maximum_observed_working_set_bytes=self.peak_ws, maximum_observed_job_peak_commit_bytes=self.peak_job,
+            current_job_commit_available=False,
+            scope="Stage observations; supervisor owns continuous sampling. GPU/driver memory is not included.")
+
+
+def current_memory_sampler():
+    """Reuse existing MemoryProbe and Windows.counters, querying this process only."""
+    speed = HERE.parent / "cataphract-export-speed-20261029/system_probe.py"
+    spec = importlib.util.spec_from_file_location("cat_stream_worker_memory", speed)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    old = HERE.parent / "cataphract-low-memory-pilot-20261029/supervise.py"
+    spec = importlib.util.spec_from_file_location("cat_stream_worker_counters", old)
+    counters = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(counters)
+    probe, windows = module.MemoryProbe(), counters.Windows()
+    job = probe.startup["currentJob"]
+    if not job.get("jobMemoryLimitEnabled") or not 0 < job["jobMemoryLimit"] <= MAX_JOB_BYTES:
+        raise RuntimeError("Actual whole-Job memory cap must be at most5.5GiB")
+    own = SimpleNamespace(_handle=probe._api.kernel.GetCurrentProcess(), poll=lambda: None)
+    def sample():
+        process, host, current = windows.counters(own), probe.snapshot(), probe._api.current_job()
+        if not current.get("jobMemoryLimitEnabled") or current["jobMemoryLimit"] != job["jobMemoryLimit"]:
+            raise RuntimeError("Worker whole-Job cap changed")
+        return dict(private_bytes=process["private"], working_set_bytes=process["ws"],
+            process_peak_working_set_bytes=process["peak_ws"], process_peak_commit_bytes=process["peak_commit"],
+            job_peak_commit_bytes=current["peakJobMemory"], job_limit_bytes=current["jobMemoryLimit"],
+            current_job_commit_bytes=None, current_job_commit_available=False,
+            available_physical_bytes=host["availablePhysical"], caller_available_commit_bytes=host["processAvailableCommit"],
+            system_available_commit_bytes=host["systemAvailableCommit"])
+    return sample, probe.startup
+
+
+def record(fields, origin):
+    return dict(zip(("rgba", "depth", "team", "origin"), (*fields, tuple(origin))))
+
+
+def failure_traceback(out, error):
+    """Preserve the causal traceback tail, without locals, in at most64KiB."""
+    path, limit = Path(out) / "FAILED.log", 65536
+    tail = b""
+    if path.exists():
+        with path.open("rb") as stream:
+            stream.seek(max(0, path.stat().st_size-limit))
+            tail = stream.read(limit)
+    detail = traceback.TracebackException.from_exception(error, limit=40, capture_locals=False)
+    for chunk in detail.format():
+        tail = (tail + chunk.encode("utf-8", errors="replace"))[-limit:]
+    path.write_text(tail.decode("utf-8", errors="ignore"), encoding="utf-8", newline="")
+
+
+def validate_fields(fields, np):
+    rgba, depth, team = fields
+    if (rgba.ndim != 3 or rgba.shape[2] != 4 or depth.shape != rgba.shape[:2] or team.shape != depth.shape
+            or any(a.dtype != np.float32 for a in fields) or rgba.shape[0] * rgba.shape[1] > MAX_PIXELS
+            or not np.isfinite(rgba).all() or not np.isfinite(team).all()
+            or (rgba < 0).any() or rgba[:, :, :3].max() > 64 or rgba[:, :, 3].max() > 1.001
+            or (team < 0).any() or (team - rgba[:, :, 3]).max() > .002):
+        raise RuntimeError("Invalid actual native float32 field layout/range")
+    active = rgba[:, :, 3] > 0
+    if not active.any() or not np.isfinite(depth[active]).all() or not (depth[active] > 0).all() or not (depth[active] < 65.534).all():
+        raise RuntimeError("Actual finite covered depth and nonempty native alpha required")
+    return active
+
+
+def verify_packet(packet, fields, origin, np, quantize):
+    """Check bounded original CLY1 half fields and corrected millimetres."""
+    active = validate_fields(fields, np)
+    if not isinstance(packet, bytes) or len(packet) < 17:
+        raise RuntimeError("Missing native packet")
+    magic, width, height, x, y, scale, reserved = struct.unpack("<4s6H", packet[:16])
+    yy, xx = np.nonzero(active)
+    left, top, right, bottom = int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1)
+    expected = (b"CLY1", right-left, bottom-top, origin[0]+left, origin[1]+top, 2, 0)
+    if ((magic, width, height, x, y, scale, reserved) != expected or width*height > MAX_PIXELS
+            or max(width, height) > 2048 or x+width > 4096 or y+height > 4096):
+        raise RuntimeError("CLY1 packet header differs from actual2x crop")
+    reader = zlib.decompressobj(-15)
+    raw = reader.decompress(packet[16:], width*height*12+1)
+    if len(raw) != width*height*12 or not reader.eof or reader.unused_data or reader.unconsumed_tail:
+        raise RuntimeError("Invalid bounded CLY1 payload extent")
+    pixels = np.frombuffer(raw, dtype=np.dtype([("fields", "<f2", (5,)), ("depth", "<u2")])).reshape(height, width)
+    rgba, depth, team = fields
+    colours = rgba[top:bottom, left:right]
+    packed = np.empty((height, width, 5), "<f2")
+    packed[:, :, :4] = colours
+    packed[:, :, 4] = np.minimum(team[top:bottom, left:right], colours[:, :, 3])
+    codes = np.full((height, width), 65535, np.uint16)
+    covered = colours[:, :, 3] > 0
+    codes[covered] = quantize(depth[top:bottom, left:right][covered])
+    if pixels["fields"].tobytes() != packed.tobytes() or not np.array_equal(pixels["depth"], codes):
+        raise RuntimeError("CLY1 payload differs from actual half fields/correctly rounded native depth")
+    return dict(width=width, height=height, origin=[x, y], scale=scale, covered_pixels=int(active.sum()))
+
+
+class PacketSink:
+    """Consume one live adapter callback; keep only compact identity/hash rows."""
+    def __init__(self, out, cases, phase, label, np, quantize, *, controls=False, mode="pbr2x"):
+        self.out, self.np, self.quantize = Path(out), np, quantize
+        self.expected = {(case, face) for case in cases for face in range(8)}
+        self.phase, self.label, self.mode, self.controls = phase, label, mode, controls
+        self.rows, self.seen, self.control_paths = [], set(), {}
+        self.directory = self.out / label
+        self.directory.mkdir(exist_ok=False)
+
+    def __call__(self, case, face, packet, info, fields, extras):
+        pair = (case, face)
+        if (pair not in self.expected or pair in self.seen or type(face) is not int
+                or not re.fullmatch("[a-zA-Z0-9_]+", case)):
+            raise RuntimeError("Duplicate/unexpected streamed native view")
+        if info.get("case", case) != case or info.get("facing", face) != face:
+            raise RuntimeError("Streamed packet identity mismatch")
+        if extras.get("representation") != self.mode:
+            raise RuntimeError("Streamed representation differs from explicit selected mode")
+        origin = tuple(info["origin"])
+        if len(origin) != 2 or any(type(v) is not int or v < 0 for v in origin):
+            raise RuntimeError("Actual native crop origin required")
+        checked = verify_packet(packet, fields, origin, self.np, self.quantize)
+        filename = "p" + str(self.phase) + "_f" + str(face) + "_" + case + ".cly"
+        path = self.directory / filename
+        with path.open("xb") as stream:
+            stream.write(packet)
+        if self.controls and case in CONTROL_CASES and face == 0:
+            values = record(fields, origin)
+            for kind in ("color", "geometry"):
+                native = extras[kind]
+                values[kind+"_rgba"], values[kind+"_origin"] = native["rgba"], native["origin"]
+                for key in ("depth", "team"):
+                    if key in native:
+                        values[kind+"_"+key] = native[key]
+            control = self.directory / (case + "_control.npz")
+            self.np.savez_compressed(control, **values)
+            self.control_paths[case] = control
+        self.rows.append(dict(case=case, face=face, file=str(path.relative_to(self.out)), phase=self.phase,
+            bytes=len(packet), sha256=hashlib.sha256(packet).hexdigest(), **checked))
+        self.seen.add(pair)
+
+    def finish(self):
+        if self.seen != self.expected:
+            raise RuntimeError("Stream omitted requested native case/facing views")
+        return self.rows
+
+
+def compare_records(candidate, reference, width, height, native, np, quantize):
+    """Align real origins before comparing bits; never loosen a field threshold."""
+    left, ld = native.field_canvas(candidate, width, height, np)
+    right, rd = native.field_canvas(reference, width, height, np)
+    active = (left[:, :, 3] > 0) | (right[:, :, 3] > 0)
+    common = (left[:, :, 3] > 0) & (right[:, :, 3] > 0)
+    def stats(a, b, mask):
+        aa, bb = a[mask].astype(np.float32), b[mask].astype(np.float32)
+        delta = np.abs(aa.astype(np.float64) - bb)
+        return dict(values=int(aa.size), changed_float32_bits=int((aa.view(np.uint32) != bb.view(np.uint32)).sum()),
+            changed_float16_bits=int((aa.astype(np.float16).view(np.uint16) != bb.astype(np.float16).view(np.uint16)).sum()),
+            maximum_absolute=float(delta.max()) if delta.size else None)
+    result = {name: stats(left[:, :, index], right[:, :, index], active) for name, index in
+              (("rgb", slice(0, 3)), ("alpha", 3), ("team", 4))}
+    result["occupancy_changes"] = int(((left[:, :, 3] > 0) != (right[:, :, 3] > 0)).sum())
+    result["depth"] = stats(ld, rd, common)
+    result["depth"]["corrected_mm_changes"] = int((quantize(ld[common]) != quantize(rd[common])).sum())
+    result["depth"]["unpaired_covered_pixels"] = int((active & ~common).sum())
+    result["fields_exact"] = (result["occupancy_changes"] == 0 and
+        all(row["changed_float32_bits"] == 0 for row in (result["rgb"], result["alpha"], result["team"], result["depth"]))
+        and result["depth"]["corrected_mm_changes"] == 0)
+    result["scope"] = "Different film coordinates/contexts may change Monte Carlo samples; every measured difference is retained"
+    return result
+
+
+class PoolExperiment:
+    def __init__(self, capture, out, cases, frames, np, native, quantize, stage, *, mode="pbr2x",
+                 reuse_cycle=False, geometry_controls=False):
+        self.cap, self.out, self.cases, self.frames = capture, Path(out), tuple(cases), frames
+        self.np, self.native, self.quantize, self.stage = np, native, quantize, stage
+        self.mode, self.reuse, self.geometry_controls = mode, reuse_cycle, geometry_controls
+
+    def run(self):
+        cap, np = self.cap, self.np
+        passes, controls, direct, errors = [], {}, {}, []
+        first_hashes, active_sink, partial = None, None, None
+        try:
+            for index, phase in enumerate((96, 97, 96) if self.reuse else (96,)):
+                label = "pass" + str(index) + "_phase" + str(phase)
+                self.stage("before_snapshot", phase=phase)
+                began = time.monotonic()
+                cap.snapshot(self.frames[phase])
+                self.stage("after_snapshot", phase=phase)
+                sink = PacketSink(self.out, self.cases, phase, label, np, self.quantize,
+                                  controls=index == 0, mode=self.mode)
+                active_sink = sink
+                started = time.monotonic()
+                stats = cap.stream_views(sink, mode=self.mode)
+                rows = sink.finish()
+                hashes = {(row["case"], row["face"]): row["sha256"] for row in rows}
+                repeat = None if index < 2 else dict(compared=len(hashes), changed=sum(
+                    hashes[key] != first_hashes[key] for key in hashes), exact=hashes == first_hashes)
+                if index == 0:
+                    first_hashes, controls = hashes, sink.control_paths
+                passes.append(dict(phase=phase, snapshot_and_stream_seconds=time.monotonic()-began,
+                    stream_seconds=time.monotonic()-started, packets=rows, stats=stats, repeat96=repeat))
+                active_sink = None
+                del sink
+            direct = self.run_controls(controls)
+        except Exception as error:
+            errors.append(repr(error))
+            try:
+                failure_traceback(self.out, error)
+            except Exception as log_error:
+                errors.append("failure traceback: " + repr(log_error))
+            if active_sink is not None:
+                partial = dict(phase=active_sink.phase, label=active_sink.label, packets=active_sink.rows,
+                    missing_views=len(active_sink.expected-active_sink.seen))
+        result = dict(passes=passes, controls=direct, errors=errors,
+            complete=len(passes) == (3 if self.reuse else 1) and bool(direct) and not errors,
+            representation=self.mode, reuse_cycle_measured=self.reuse, partial_pass=partial,
+            quality_equivalence_verified=False, complete_bank=False, installed=False,
+            limits=["One action/phase (optional96->97->96 reuse), not a full export or45-minute projection",
+                "Process success and coverage are separate from native field equality and visual acceptance",
+                "Fresh native1x whole actor is a separate diagnostic, not accepted first-test byte evidence",
+                "No shadow, all-animation, runtime, install or launch qualification"])
+        try:
+            result["source_guard"] = cap.verify()
+        except Exception as error:
+            result["source_guard_error"], result["complete"] = repr(error), False
+        try:
+            result["adapter_stats"] = cap.stats()
+        except Exception as error:
+            result["stats_error"], result["complete"] = repr(error), False
+        return result
+
+    def run_controls(self, controls):
+        cap, np, native = self.cap, self.np, self.native
+        missing = set(CONTROL_CASES) - controls.keys()
+        if missing:
+            raise RuntimeError("Selected diagnostic controls absent: " + repr(sorted(missing)))
+        # Reuse proof may end on96; explicitly restore the same source snapshot.
+        # No new pose is needed after the normal single-phase pass.
+        directory = self.out / "direct_controls"
+        directory.mkdir(exist_ok=False)
+        paths, comparisons, rows = {}, {}, []
+        canvas = cap.native_cfg["canvas"]
+        for case in CONTROL_CASES:
+            for scale in (1, 2):
+                for role in (("whole", "core", "horse", "shield") if case == CORE else (None,)):
+                    name = case + "_" + str(scale) + "x_" + (role or "component")
+                    self.stage("before_direct_control", case=case, scale=scale, role=role)
+                    began = time.monotonic()
+                    _, info, fields = cap.direct_reference(case, 0, scale, whole=role == "whole",
+                                                          role=None if role == "whole" else role)
+                    validate_fields(fields, np)
+                    actual = record(fields, info["origin"])
+                    path = directory / (name + ".npz")
+                    np.savez_compressed(path, **actual)
+                    paths[case, scale, role] = path
+                    rows.append(dict(case=case, scale=scale, role=role, seconds=time.monotonic()-began,
+                        file=str(path.relative_to(self.out))))
+                    if scale == 2 and role in ("core", None):
+                        with np.load(controls[case], allow_pickle=False) as saved:
+                            candidate = {key: saved[key] for key in ("rgba", "depth", "team", "origin")}
+                            comparisons[case] = compare_records(candidate, actual, canvas["width"]*2,
+                                canvas["height"]*2, native, np, self.quantize)
+                    del fields, actual
+                    self.stage("after_direct_control", case=case, scale=scale, role=role)
+        contacts = {}
+        for scale in (1, 2):
+            records = []
+            for role in ("core", "horse", "shield"):
+                with np.load(paths[CORE, scale, role], allow_pickle=False) as saved:
+                    records.append({key: saved[key] for key in ("rgba", "depth", "team", "origin")})
+            width, height = canvas["width"]*scale, canvas["height"]*scale
+            composed, alphas = native.compose(records, width, height, np)
+            with np.load(paths[CORE, scale, "whole"], allow_pickle=False) as saved:
+                whole = native.field_canvas({key: saved[key] for key in ("rgba", "depth", "team", "origin")}, width, height, np)[0]
+            whole, composed = (native.native_grid(v, scale, np) for v in (whole, composed))
+            alphas = np.stack([native.native_grid(v, scale, np) for v in alphas])
+            contacts[str(scale)] = native.contact_metrics(whole, composed, alphas, np)
+            del records, whole, composed, alphas
+        geometry = {}
+        if self.geometry_controls:
+            if self.mode != "hybrid1x":
+                raise ValueError("White geometry controls belong only to the explicit hybrid1x experiment")
+            for case in CONTROL_CASES:
+                _, info, fields = cap.direct_reference(case, 0, 2, geometry=True)
+                validate_fields(fields, np)
+                with np.load(controls[case], allow_pickle=False) as saved:
+                    actual = {key: saved["geometry_"+key] for key in ("rgba", "depth", "team", "origin")}
+                    geometry[case] = compare_records(actual, record(fields, info["origin"]),
+                        canvas["width"]*2, canvas["height"]*2, native, np, self.quantize)
+                del fields
+        return dict(direct_renders=rows, streamed_vs_fresh2x=comparisons, geometry_vs_fresh2x=geometry,
+            fresh_core_whole_vs_three_role_composition=contacts,
+            scope="Fresh whole1x/2x references are diagnostic; component comparisons do not establish complete streamed actor fidelity",
+            exact_default_control_fields=(self.mode == "pbr2x" and all(row["fields_exact"] for row in comparisons.values())))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for name in ("start-token", "out", "scratch"):
+        parser.add_argument("--"+name, required=True, type=Path)
+    parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--cache", type=Path, default=ROOT/"_work/cataphract-fast-export-20261102/prepared/references.cpr")
+    parser.add_argument("--full-inventory", action="store_true")
+    parser.add_argument("--hybrid1x", action="store_true")
+    parser.add_argument("--reuse-cycle", action="store_true")
+    parser.add_argument("--geometry-controls", action="store_true")
+    args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
+        raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
+    out, scratch, cache = validate_paths(args.out, args.scratch, args.cache)
+    pins = pin_sources(args.source_ref)
+    sys.path.insert(0, str(HERE))
+    from material_probe import await_start
+    await_start(args.start_token)
+    budget = json.loads(args.start_token.read_text(encoding="utf-8"))["jobCommitLimitBytes"]
+    if type(budget) is not int or not 0 < budget <= MAX_JOB_BYTES:
+        raise RuntimeError("Worker requires at most5.5GiB hard whole-Job commit")
+    out.mkdir(parents=True, exist_ok=True)
+    sample, startup = current_memory_sampler()
+    stages = StageLog(out/"stages.jsonl", sample)
+    result = dict(complete=False, source_ref=args.source_ref, source_files=pins)
+    began = time.monotonic()
+    try:
+        stages("before_source_imports")
+        import bpy
+        import numpy as np
+        import hybrid_batch
+        import native_scale_probe as native
+        from native_packet import encode, quantize_depth_mm
+        from source_refs import load_prepared
+        from view_probe import verified_preparation
+        loadout = sys.modules["loadout"]
+        if Path(loadout.__file__).resolve() != FROZEN/"loadout.py":
+            raise RuntimeError("Actual retained native loadout module required")
+        loaded = [Path(module.__file__) for module in list(sys.modules.values())
+                  if isinstance(getattr(module, "__file__", None), str)
+                  and Path(module.__file__).is_relative_to(ROOT) and Path(module.__file__).suffix == ".py"]
+        pins.update(pin_sources(args.source_ref, paths=loaded))
+        identity = lambda: (bpy.data.filepath, tuple((scene.name, scene.as_pointer()) for scene in bpy.data.scenes))
+        def cached_only(path, root, loadout, **kwargs):
+            def refuse_discovery():
+                raise RuntimeError("This finite pool pilot requires an existing valid prepared cache hit")
+            return load_prepared(path, root, loadout,
+                discovery_context_factory=kwargs.get("discovery_context_factory", refuse_discovery))
+        prepared, preparation = verified_preparation(cached_only, cache, ROOT, loadout, identity)
+        if preparation["first"]["hit"] is not True:
+            raise RuntimeError("Existing verified prepared cache hit required")
+        catalog = json.loads((FROZEN/"inputs.json").read_text(encoding="utf-8"))
+        item = next(row for row in catalog["actions"] if row["action"] == "lance_walk")
+        cases = tuple(hybrid_batch.inventory_cases() if args.full_inventory else hybrid_batch.DEFAULT_CASES)
+        if len(cases) != (74 if args.full_inventory else 10) or len(set(cases)) != len(cases):
+            raise RuntimeError("Exact finite10/74 native context inventory required")
+        stages("before_constructor", cases=len(cases))
+        cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
+            full_inventory=args.full_inventory, prepared=prepared, max_contexts=MAX_CONTEXTS,
+            max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle)
+        stages("after_constructor", cases=len(cases))
+        before_guard = cap.verify()
+        mode = "hybrid1x" if args.hybrid1x else "pbr2x"
+        result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
+            mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls).run()
+        result.update(source_ref=args.source_ref, source_files=pins)
+        if pin_sources(args.source_ref, paths=[ROOT/path for path in pins]) != pins:
+            raise RuntimeError("Executed worker/helper sources changed during experiment")
+        result.update(source_ref=args.source_ref, source_files=pins, preparation=preparation,
+            source_guard_before=before_guard, selected_cases=list(cases), facings=list(range(8)),
+            hard_job_limit_bytes=budget, memory_startup=startup, action="lance_walk", phase=96,
+            source_frame=item["frames"][96], full_inventory_measured=args.full_inventory,
+            fixed_pool_bounds=dict(contexts=MAX_CONTEXTS, film_pixels=MAX_PIXELS, tile_width=1024))
+    except Exception as error:
+        result["complete"], result["worker_error"] = False, repr(error)
+        try:
+            failure_traceback(out, error)
+        except Exception as log_error:
+            result["failure_traceback_error"] = repr(log_error)
+    finally:
+        try:
+            stages("worker_complete", complete=result["complete"])
+        except Exception as error:
+            result["complete"], result["stage_error"] = False, repr(error)
+        stages.close()
+        result.update(schema="cat-native-bounded-pool-probe/1", stage_memory=stages.summary(),
+            total_seconds=time.monotonic()-began, quality_equivalence_verified=False,
+            complete_bank=False, installed=False, full_budget_qualified=False)
+        (out/"MANIFEST.json").write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
+    if not result["complete"]:
+        raise RuntimeError("Bounded pool experiment incomplete; inspect preserved manifest/stages")
+    print(json.dumps(dict(manifest=str(out/"MANIFEST.json"), seconds=result["total_seconds"],
+                         views=sum(len(row["packets"]) for row in result["passes"]))), flush=True)
+
+
+if __name__ == "__main__":
+    main()
