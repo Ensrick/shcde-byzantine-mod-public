@@ -30,25 +30,41 @@ class PixelScale:
         self.render_saved = {name: getattr(self.render, name) for name in RENDER_FIELDS}
         self.config = copy.deepcopy(capture.cfg)
         self.ortho = self.cam.cam.data.ortho_scale
+        self.pixel_ratio = max(self.cam.W, self.cam.H) / self.cam.ppm
+        self.physical = self._physical_state()
         canvas = capture.native_cfg["canvas"]
         if self.cam.W != canvas["width"] * 2 or self.cam.H != canvas["height"] * 2:
             raise ValueError("The comparison must start from the original2x camera")
 
+    def _physical_state(self):
+        return (float(self.cam.cam.data.ortho_scale),
+                tuple(tuple(float(value) for value in row) for row in self.cam.cam.matrix_world))
+
+    def _assert_physical_unchanged(self):
+        current = self._physical_state()
+        if current != self.physical:
+            raise RuntimeError(("Physical camera changed during pixel retune", self.physical, current))
+
     def set(self, scale):
         if scale not in (1, 2):
             raise ValueError("Only explicit1x/2x comparison scales are allowed")
+        self._assert_physical_unchanged()
         cfg, cam = self.capture.native_cfg, self.cam
         canvas = cfg["canvas"]
         cam.W, cam.H = canvas["width"] * scale, canvas["height"] * scale
         cam.px, cam.py = [value * scale for value in canvas["pivot_px"]]
         cam.ppm = cfg["px_per_m"] * scale
         cam.pivot_check = [value * scale / 2 for value in self.saved["pivot_check"]]
-        if abs(max(cam.W, cam.H) / cam.ppm - self.ortho) > 1e-9:
-            raise RuntimeError("Pixel retune would alter physical orthographic scale")
+        # Python framing ratios are compared with Python ratios; Blender's
+        # existing float32 RNA camera values are independently kept EXACT.
+        ratio = max(cam.W, cam.H) / cam.ppm
+        if ratio != self.pixel_ratio:
+            raise RuntimeError(("Pixel retune changed Python framing ratio", self.pixel_ratio, ratio))
         self.render.resolution_x, self.render.resolution_y = cam.W, cam.H
         self.capture.cfg["px_per_m"] = cam.ppm
         self.capture.cfg["canvas"] = dict(canvas, width=cam.W, height=cam.H,
                                           pivot_px=[cam.px, cam.py])
+        self._assert_physical_unchanged()
 
     def restore(self):
         for name, value in self.saved.items():
@@ -57,6 +73,7 @@ class PixelScale:
             setattr(self.render, name, value)
         self.capture.cfg.clear()
         self.capture.cfg.update(self.config)
+        self._assert_physical_unchanged()
 
 
 def field_canvas(record, width, height, np):

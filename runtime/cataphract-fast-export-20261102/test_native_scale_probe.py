@@ -3,6 +3,7 @@ import ast
 import copy
 import importlib.util
 from pathlib import Path
+import struct
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
@@ -40,7 +41,10 @@ class Capture:
         self.cfg = dict(px_per_m=114.74, canvas=dict(width=4, height=4, pivot_px=[2, 2]))
         self.native_cfg = dict(px_per_m=57.37, canvas=dict(width=2, height=2, pivot_px=[1, 1]))
         self.cam = NS(W=4, H=4, px=2, py=2, ppm=114.74, pivot_check=[2., 2.],
-                      cam=NS(data=NS(ortho_scale=4/114.74)), physical_location=[0., -30., 20.])
+                      cam=NS(data=NS(ortho_scale=4/114.74),
+                             matrix_world=((1., 0., 0., 0.), (0., 1., 0., 0.),
+                                           (0., 0., 1., 0.), (0., 0., 0., 1.))),
+                      physical_location=[0., -30., 20.])
         self.cam.info = lambda: dict(canvas=[self.cam.W, self.cam.H], px_per_m=self.cam.ppm)
         self.s = NS(render=NS(**dict(resolution_x=4, resolution_y=4, use_border=False,
             use_crop_to_border=False, border_min_x=0., border_max_x=1., border_min_y=0., border_max_y=1.)))
@@ -72,6 +76,23 @@ class Capture:
 
 
 class NativeScaleTests(unittest.TestCase):
+    def test_float32_rna_readback_is_not_mistaken_for_physical_camera_motion(self):
+        cap = Capture()
+        cap.native_cfg["canvas"] = dict(width=384, height=384, pivot_px=[192, 144])
+        cap.cam.W, cap.cam.H, cap.cam.px, cap.cam.py = 768, 768, 384, 288
+        ratio = cap.cam.W/cap.cam.ppm
+        rna = struct.unpack("<f", struct.pack("<f", ratio))[0]
+        cap.cam.cam.data.ortho_scale = rna
+        self.assertGreater(abs(ratio-rna), 1e-9)  # Exercise the actual precision mismatch.
+        scope = probe.PixelScale(cap)
+        before = cap.cam.cam.matrix_world
+        scope.set(2)
+        scope.set(1)
+        self.assertEqual(cap.cam.W/cap.cam.ppm, ratio)
+        self.assertEqual(cap.cam.cam.data.ortho_scale, rna)
+        self.assertEqual(cap.cam.cam.matrix_world, before)
+        scope.restore()
+
     def test_camera_pixel_retune_preserves_physical_scale_and_restores_all_changed_fields(self):
         cap = Capture()
         original = copy.deepcopy(cap.cfg), copy.deepcopy(vars(cap.s.render))
@@ -84,6 +105,27 @@ class NativeScaleTests(unittest.TestCase):
         scope.restore()
         self.assertEqual((cap.cfg, vars(cap.s.render)), original)
         self.assertEqual((cap.cam.W, cap.cam.H, cap.cam.ppm), (4, 4, 114.74))
+
+    def test_actual_physical_ortho_or_matrix_motion_is_still_rejected(self):
+        for target in ("ortho", "matrix"):
+            cap = Capture()
+            scope = probe.PixelScale(cap)
+            if target == "ortho":
+                cap.cam.cam.data.ortho_scale += 1e-4
+            else:
+                cap.cam.cam.matrix_world = ((1., 0., 0., .0001), *cap.cam.cam.matrix_world[1:])
+            with self.subTest(target=target), self.assertRaisesRegex(RuntimeError, "Physical camera changed"):
+                scope.set(1)
+            self.assertEqual(cap.cam.W, 4)
+
+    def test_changed_python_pixel_framing_is_not_accepted_as_rna_rounding(self):
+        cap = Capture()
+        scope = probe.PixelScale(cap)
+        cap.native_cfg["px_per_m"] *= 1.001
+        with self.assertRaisesRegex(RuntimeError, "changed Python framing ratio"):
+            scope.set(1)
+        scope.restore()
+        self.assertEqual(cap.cam.W, 4)
 
     def test_two_adjacent_partial_roles_expose_real_composition_coverage_loss_at1x(self):
         composed, alpha = probe.compose([fields(role, 1) for role in probe.ROLES], 1, 1, np)
