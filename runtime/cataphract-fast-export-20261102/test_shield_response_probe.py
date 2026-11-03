@@ -1,9 +1,12 @@
 """Array/control admission tests; no actual Blender or shield quality claim."""
 import ast
+from contextlib import contextmanager
 import copy
+import hashlib
 import importlib.util
 from pathlib import Path
 import sys
+import subprocess
 from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
@@ -126,6 +129,125 @@ class AdmissionTests(unittest.TestCase):
         self.assertLess(start, native)
         calls = {n.func.attr for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
         self.assertTrue(calls.isdisjoint({"save_as_mainfile", "save_mainfile", "user_clear", "orphan_purge"}))
+
+
+class NativeLike(NS):
+    def as_pointer(self): return id(self)
+
+
+class Context:
+    @contextmanager
+    def temp_override(self, **values):
+        old = {key: getattr(self, key) for key in values}
+        try:
+            for key, value in values.items(): setattr(self, key, value)
+            yield self
+        finally:
+            for key, value in old.items(): setattr(self, key, value)
+
+
+class ContextNodes(list):
+    """Stub only Blender4.4's CTX_data_scene node initializer boundary."""
+    def __init__(self, tree, context): super().__init__(); self.tree, self.context = tree, context
+    def new(self, kind):
+        assert kind == "CompositorNodeRLayers"
+        scene = self.context.scene
+        node = NativeLike(type="R_LAYERS", scene=scene, layer=scene.view_layers[0].name,
+            id_data=self.tree, outputs=[NS(name="Image", identifier="Image")])
+        self.append(node); return node
+
+
+class ContextScene(NativeLike):
+    def __init__(self, name, context):
+        super().__init__(name=name, render=NS(engine="BLENDER_EEVEE_NEXT"),
+            view_layers=[NativeLike(name=name + "Layer")], node_tree=None)
+        self.context = context
+    @property
+    def use_nodes(self): return self.node_tree is not None
+    @use_nodes.setter
+    def use_nodes(self, value):
+        if value and self.node_tree is None:
+            self.node_tree = NativeLike(is_embedded_data=True)
+            self.node_tree.nodes = ContextNodes(self.node_tree, self.context)
+            self.node_tree.nodes.new("CompositorNodeRLayers")
+
+
+class ContextContractTests(unittest.TestCase):
+    def fixture(self):
+        context = Context(); factory = ContextScene("factory", context)
+        context.scene, context.view_layer = factory, factory.view_layers[0]
+        bpy = NS(context=context, data=NS(scenes=NS(new=lambda name: ContextScene(name, context))))
+        return bpy, factory
+
+    def test_actual_failed_constructor_red_and_owned_creation_green(self):
+        # Execute the exact failed API construction statements, not a rewritten
+        # candidate renderer. Only native context-dependent initialization is a
+        # fake; Root's paired API control must establish that boundary natively.
+        path = "runtime/cataphract-fast-export-20261102/shield_response_probe.py"
+        raw = subprocess.check_output(["git", "show", "3d17db26adb54918e70082c464cf52f78dcc9622:" + path], cwd=HERE.parents[1])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "4f4e01208e9c8898559c44112a8ab3a8924021cfc1c53c8f125330d228a45625")
+        api = next(n for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef) and n.name == "api_fixture")
+        body = next(n for n in api.body if isinstance(n, ast.Try)).body
+        construction = []
+        for node in body:
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "scene" for t in node.targets): construction.append(node)
+            elif isinstance(node, ast.Assign) and any(ast.unparse(t) in ("scene.render.engine", "scene.use_nodes") for t in node.targets): construction.append(node)
+        self.assertEqual(len(construction), 3)
+        bpy, factory = self.fixture(); namespace = dict(bpy=bpy)
+        exec(compile(ast.Module(body=construction, type_ignores=[]), path + "@3d17", "exec"), namespace)
+        scene = namespace["scene"]; cap = NS(s=scene)
+        self.assertIs(scene.node_tree.nodes[0].scene, factory)
+        with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
+            with self.assertRaisesRegex(RuntimeError, "source scene/layer/context") as raised:
+                subject.render_layer_context(cap, bpy)
+        self.assertFalse(raised.exception.diagnostic["owned_source_context_exact"])
+        scene.node_tree.nodes.clear()  # Fake owned negative-control teardown only.
+        node, receipt = subject.create_owned_render_layer(cap, bpy)
+        self.assertIs(node.scene, scene); self.assertTrue(receipt["owned_source_context_exact"])
+        self.assertIs(bpy.context.scene, factory)
+        self.assertIs(bpy.context.view_layer, factory.view_layers[0])
+
+    def test_existing_node_cannot_be_replaced_or_retargeted_by_creator(self):
+        bpy, factory = self.fixture(); scene = ContextScene("owned", bpy.context); scene.use_nodes = True
+        before = list(scene.node_tree.nodes)
+        with self.assertRaisesRegex(RuntimeError, "cannot replace"): subject.create_owned_render_layer(NS(s=scene), bpy)
+        self.assertEqual(list(scene.node_tree.nodes), before); self.assertIs(before[0].scene, factory)
+
+    def test_wrong_layer_context_or_tree_refuses_with_primitive_diagnostic(self):
+        for fault in ("layer", "context", "tree"):
+            bpy, factory = self.fixture(); scene = ContextScene("owned", bpy.context); scene.use_nodes = True
+            scene.node_tree.nodes.clear(); node, _ = subject.create_owned_render_layer(NS(s=scene), bpy)
+            with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
+                if fault == "layer": node.layer = "foreign"
+                elif fault == "context": bpy.context.view_layer = factory.view_layers[0]
+                else: node.id_data = NativeLike()
+                with self.subTest(fault=fault), self.assertRaisesRegex(RuntimeError, "source scene/layer/context") as raised:
+                    subject.render_layer_context(NS(s=scene), bpy)
+                self.assertFalse(raised.exception.diagnostic["owned_source_context_exact"])
+
+    def test_foreign_owned_id_user_refuses_before_reference_mutation(self):
+        class OwnedID:
+            def __init__(self, users=0): self.users, self.use_fake_user = users, False
+            def as_pointer(self): return id(self)
+        scene, material, foreign = OwnedID(), OwnedID(), OwnedID()
+        scene.collection = OwnedID()
+        mappings = {scene: set(), material: set()}
+        owner = NS(owned={"scenes": [scene], "materials": [material]},
+            bpy=NS(data=NS(user_map=lambda **kwargs: mappings)),
+            qualified_scene_extra=lambda now, users: None)
+        self.assertTrue(subject.legacy_owned_preflight(owner, {})["complete"])
+        mappings[material] = {foreign}; material.users = 1
+        mutations = []
+        with self.assertRaisesRegex(RuntimeError, "Foreign user"):
+            subject.legacy_owned_preflight(owner, {})
+            mutations.append("clear borrowed reference")
+        self.assertEqual(mutations, [])
+        mappings[material] = set()
+        with self.assertRaisesRegex(RuntimeError, "Unqualified owned users"):
+            subject.legacy_owned_preflight(owner, {})
+        material.users = 0; material.use_fake_user = True
+        with self.assertRaisesRegex(RuntimeError, "Unqualified owned users"):
+            subject.legacy_owned_preflight(owner, {})
 
 
 if __name__ == "__main__": unittest.main()

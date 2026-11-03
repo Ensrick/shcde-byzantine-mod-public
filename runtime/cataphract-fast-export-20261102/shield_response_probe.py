@@ -352,24 +352,97 @@ def main_owners(bpy):
         if not isinstance(value, bpy.types.Image)}
 
 
+def render_layer_context(cap, bpy, *, require_owned=True):
+    """Read the actual source ID: a tree owner alone does not bind RLayers."""
+    scene = cap.s; tree = scene.node_tree
+    layers = [n for n in tree.nodes if n.type == "R_LAYERS"] if tree else []
+    if len(scene.view_layers) != 1 or len(layers) != 1:
+        raise RuntimeError("One owned scene view layer and RenderLayers node required")
+    node, view = layers[0], scene.view_layers[0]
+    ptr = lambda value: value.as_pointer() if value is not None else 0
+    row = dict(scene=ptr(scene), tree=ptr(tree), embedded=bool(tree.is_embedded_data),
+        render_layer=ptr(node), node_tree=ptr(node.id_data), source_scene=ptr(node.scene),
+        selected_layer=node.layer, expected_layer=view.name, view_layer=ptr(view),
+        context_scene=ptr(bpy.context.scene), context_view_layer=ptr(bpy.context.view_layer),
+        engine=scene.render.engine,
+        source_engine=node.scene.render.engine if node.scene is not None else None,
+        outputs=[dict(name=s.name, identifier=s.identifier) for s in node.outputs])
+    owned = (row["embedded"] and row["node_tree"] == row["tree"] and row["source_scene"] == row["scene"]
+        and row["selected_layer"] == row["expected_layer"] and row["context_scene"] == row["scene"]
+        and row["context_view_layer"] == row["view_layer"])
+    row["owned_source_context_exact"] = owned
+    if require_owned and not owned:
+        refuse("RenderLayers source scene/layer/context differs from owned observation scene", row)
+    return row
+
+
+def create_owned_render_layer(cap, bpy):
+    """Create one new owned node under the context its initializer consumes."""
+    if any(node.type == "R_LAYERS" for node in cap.s.node_tree.nodes):
+        raise RuntimeError("Owned RenderLayers creation cannot replace an existing node")
+    with bpy.context.temp_override(scene=cap.s, view_layer=cap.s.view_layers[0]):
+        node = cap.s.node_tree.nodes.new("CompositorNodeRLayers")
+        receipt = render_layer_context(cap, bpy)
+    return node, receipt
+
+
+def legacy_owned_preflight(owner, now):
+    """Same finite owner/count/fake admission used by the existing API owner.
+
+    Its protected-source comparison is done separately for the single declared
+    borrowed Scene reference. No owned ID is changed before both gates pass.
+    """
+    ptr = lambda value: value.as_pointer()
+    items = [value for values in owner.owned.values() for value in values]
+    if len(items) > 64:
+        raise RuntimeError("Bounded legacy owned-ID population exceeded")
+    allowed = {ptr(value) for value in items} | {ptr(scene.collection) for scene in owner.owned["scenes"]}
+    users = owner.bpy.data.user_map(subset=set(items))
+    if any(len(incoming) > 64 for incoming in users.values()):
+        raise RuntimeError("Bounded legacy incoming-owner population exceeded")
+    if any(ptr(user) not in allowed for incoming in users.values() for user in incoming):
+        raise RuntimeError("Foreign user before legacy owned node reference release")
+    extra = owner.qualified_scene_extra(now, users)
+    if any(value.use_fake_user or (value.users != len(users.get(value, set())) and value is not extra) for value in items):
+        raise RuntimeError("Unqualified owned users before legacy node reference release")
+    return dict(complete=True, owned_ids=len(items), incoming_owners_qualified=True,
+        user_counts_and_fake_flags_qualified=True, qualified_scene_extra=ptr(extra) if extra is not None else None,
+        before_owned_reference_mutation=True)
+
+
 def api_fixture(args, out, bpy, pins, execution):
     """Asset-free proof of tracked existing AOV construction/removal only."""
     from hybrid_batch_probe import pin_sources
     from hybrid_probe import shader_signature, aov_signature
+    from cycles_callback_probe import main_ids, source_state, context_state, factory_render_results, pointer
+    from cycles_readback_probe import ReadbackFixture
+    from cycles_readback import official_signature
+    from eevee_api_probe import EeveeAPIFixture
+    import numpy as np
+    import cycles
+    official = official_signature(bpy, cycles)
     if bpy.data.filepath:
         raise RuntimeError("Observation API fixture requires untouched factory Main")
     if json.loads(args.start_token.read_text())["jobCommitLimitBytes"] > 2 * 2**30:
         raise RuntimeError("Observation API fixture requires at most2GiB hard Job")
     out.mkdir(parents=True, exist_ok=True)
-    before = {value.as_pointer(): value.users for value in bpy.data.user_map()}
+    pins.update(pin_sources(args.source_ref, paths=loaded_paths()))
+    owner = EeveeAPIFixture(bpy, np, cycles, out)
+    owner.result["factory_render_result_before"] = factory_render_results(bpy.data)
+    source_context = context_state(bpy)
+    factory_scene = bpy.context.scene
+    factory_users = factory_scene.users
+    factory_owners = set(bpy.data.user_map(subset={factory_scene}).get(factory_scene, set()))
     scene = source = copy = scope = None
     result = dict(schema="cat-shield-observation-api/1", complete=False, render_attempts=0,
-        source_ref=args.source_ref, errors=[], cleanup_errors=[], original_assets_written=False)
+        source_ref=args.source_ref, official_source=official, errors=[], cleanup_errors=[], original_assets_written=False)
     try:
-        scene = bpy.data.scenes.new("CAT_Shield_Observation_API")
+        scene = owner.own("scenes", bpy.data.scenes.new("CAT_Shield_Observation_API")); owner.scene = scene
+        # Causal negative: this is the exact failed outside-context creation.
+        # Blender's node initializer uses CTX_data_scene(C), not tree ownership.
         scene.render.engine = "CYCLES"; scene.use_nodes = True
-        source = bpy.data.materials.new("CAT_Shield_API_Protected"); source.use_nodes = True
-        copy = source.copy(); copy.name = "CAT_Shield_API_Owned_Copy"
+        source = owner.own("materials", bpy.data.materials.new("CAT_Shield_API_Protected")); source.use_nodes = True
+        copy = owner.own("materials", source.copy()); copy.name = "CAT_Shield_API_Owned_Copy"
         # Same constructor-owned AOV layout as the real native render copies.
         for material in (source, copy):
             for name in ("CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT"):
@@ -380,8 +453,64 @@ def api_fixture(args, out, bpy, pins, execution):
         with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
             for name in ("CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT"):
                 aov = bpy.context.view_layer.aovs.add(); aov.name = name; aov.type = "VALUE"
+            result["legacy_context_before"] = render_layer_context(cap, bpy, require_owned=False)
+            legacy_layer = next(n for n in scene.node_tree.nodes if n.type == "R_LAYERS")
+            if legacy_layer.scene != factory_scene:
+                raise RuntimeError("Legacy initializer did not reproduce the actual foreign factory Scene binding")
+            scope = Observations(cap, bpy)
+            try:
+                scope.install()
+            except RuntimeError as error:
+                if str(error) != "Missing actual render pass socket: DiffCol": raise
+                result["legacy_expected_failure"] = dict(error=str(error),
+                    context=render_layer_context(cap, bpy, require_owned=False))
+            else:
+                raise RuntimeError("Legacy outside-context pass-binding negative did not fail as recorded")
+            finally:
+                result["legacy_restoration"] = scope.close()
+        # Qualify exactly one known borrowed reference before clearing it.
+        # The factory Scene's only permitted difference is this owned node's
+        # one reference; do not relax the existing source/owner cleanup guard.
+        now = main_ids(bpy.data)
+        if any(set(now[k]) != set(owner.before[k]) | {pointer(x) for x in owner.owned[k]} for k in now):
+            raise RuntimeError("Unknown Main ID before releasing legacy owned node reference")
+        current = source_state({k: {p: now[k][p] for p in owner.before[k]} for k in now})
+        expected = json.loads(json.dumps(owner.protected))
+        for row in expected["scenes"]:
+            if row["pointer"] == pointer(factory_scene): row["users"] += 1
+        result["legacy_release_preflight"] = dict(factory_scene=pointer(factory_scene),
+            actual_users=factory_scene.users, expected_users=factory_users + 1,
+            actual_incoming_owners=sorted(pointer(x) for x in bpy.data.user_map(subset={factory_scene}).get(factory_scene, set())),
+            expected_incoming_owners=sorted(pointer(x) for x in factory_owners | {scene}),
+            protected_source_except_known_reference_exact=json.loads(json.dumps(current)) == expected,
+            original_context_exact=context_state(bpy) == source_context)
+        # JSON roundtrip makes only tuple/list graph representations uniform.
+        if (json.loads(json.dumps(current)) != expected or context_state(bpy) != source_context
+                or factory_scene.users != factory_users + 1
+                or set(bpy.data.user_map(subset={factory_scene}).get(factory_scene, set())) != factory_owners | {scene}
+                or not scene.node_tree.is_embedded_data or pointer(legacy_layer.id_data) != pointer(scene.node_tree)
+                or [n for n in scene.node_tree.nodes if n.type == "R_LAYERS"] != [legacy_layer]
+                or legacy_layer.scene != factory_scene):
+            raise RuntimeError("Legacy borrowed Scene reference lacks exact source/context/ownership proof")
+        result["legacy_owned_users_preflight"] = legacy_owned_preflight(owner, now)
+        with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
+            legacy_layer.scene = None
+            if legacy_layer.scene is not None: raise RuntimeError("Known owned borrowed reference was not released")
+            scene.node_tree.nodes.remove(legacy_layer)
+        if (factory_scene.users != factory_users
+                or set(bpy.data.user_map(subset={factory_scene}).get(factory_scene, set())) != factory_owners):
+            raise RuntimeError("Factory Scene users did not restore after explicit borrowed reference release")
+        ReadbackFixture.pre_close_guard(owner)
+        result["legacy_borrowed_reference_release"] = dict(complete=True, factory_users_exact=True,
+            protected_source_context_exact=True, reused_pre_close_guard=True)
+        scope = None
+        # Corrected creation uses the exact own-scene/own-layer context that
+        # the original loaded actor constructor naturally has.
+        owner.render_layer, result["owned_context_before"] = create_owned_render_layer(cap, bpy)
+        with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
             scope = Observations(cap, bpy)
             result["installation"] = scope.install()
+            result["owned_context_after"] = render_layer_context(cap, bpy)
             result["restoration"] = scope.close()
         if (shader_signature(source), aov_signature(source)) != source_before:
             raise RuntimeError("Protected source material changed during API observations")
@@ -399,14 +528,15 @@ def api_fixture(args, out, bpy, pins, execution):
             except BaseException as error:
                 result["complete"] = False; result["cleanup_errors"].append(repr(error))
         try:
-            users = bpy.data.user_map(); owned = [value for value in users if value.as_pointer() not in before]
-            owned_ids = {value.as_pointer() for value in owned}
-            if any(user.as_pointer() not in owned_ids for value in owned for user in users[value]):
-                raise RuntimeError("Owned API fixture acquired a protected/foreign Main user")
-            bpy.data.batch_remove(ids=tuple(owned))
-            if {value.as_pointer(): value.users for value in bpy.data.user_map()} != before:
-                raise RuntimeError("Factory original Main/users changed after observation fixture")
-            result["owned_cleanup"] = dict(complete=True, removed_ids=len(owned), factory_ids_and_users_exact=True)
+            # Reuse the closed EEVEE API cleanup policy: exact embedded self
+            # reference qualification/release, then the original complete
+            # Main/source/context/owner gates and public extra-user handling.
+            owner.close()
+            result["owned_compositor_self_reference"] = owner.result.get("owned_compositor_self_reference")
+            result["owned_scene_extra_release"] = owner.result.get("owned_scene_extra_release")
+            result["owned_cleanup"] = owner.result["cleanup"]
+            if context_state(bpy) != source_context:
+                raise RuntimeError("Original source context changed after API cleanup")
         except BaseException as error:
             result["complete"] = False; result["cleanup_errors"].append(repr(error))
         try:
@@ -488,6 +618,7 @@ def main():
         staged.StagedNativeCapture.snapshot(cap, item["frames"][96])
         execution.verify("after-snapshot")
         result["pair_preflight"] = preflight(cap, np, bpy)
+        result["observation_source_context"] = render_layer_context(cap, bpy)
         observations = Observations(cap, bpy)
         result["observations"] = observations.install()
         reader = NativeFieldReader(lambda: bpy.data.images, max_pixels=MAX_PIXELS)
