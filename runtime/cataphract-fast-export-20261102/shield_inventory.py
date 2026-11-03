@@ -24,9 +24,113 @@ MAX_ITEMS=256
 MAX_ELEMENTS=2_000_000
 MAX_TOTAL_NODES=20_000
 MAX_RECORD_BYTES=14*1024**2
+MAX_EXPANDED_BYTES=128*1024**2
 
 
 class InventoryLimit(ValueError):pass
+
+
+def encoded_size(value):
+    return sum(len(chunk.encode("utf-8")) for chunk in
+        json.JSONEncoder(ensure_ascii=True,allow_nan=False,separators=(",",":")).iterencode(value))
+
+
+class MetadataPool:
+    """Exact typed JSON values; references occur only in schema-owned fields.
+
+    JSON keys preserve metadata record identity separately from Material/Image
+    identity. Canonical bytes distinguish bool/int, int/float and signed zero;
+    no graph digest or Python equality is used to merge physical closures.
+    """
+    def __init__(self,account):self.rows,self.keys,self.account={},{},account
+    def intern(self,kind,value):
+        canonical=json.dumps([kind,value],ensure_ascii=True,allow_nan=False,
+                             separators=(",",":"),sort_keys=True).encode("utf-8")
+        if canonical in self.keys:return self.keys[canonical]
+        key="d"+str(len(self.rows));row=dict(kind=kind,value=value)
+        self.account(row,"metadata:"+kind,key)
+        self.rows[key],self.keys[canonical]=row,key
+        return key
+    def resolve(self,key,kind):
+        row=self.rows[key]
+        if row["kind"]!=kind:raise ValueError("Wrong typed metadata reference")
+        return row["value"]
+
+
+def compact_material(record,pool):
+    """Retain every field, replacing only explicit metadata fields with IDs."""
+    def typed(row,name,kind="rna"):
+        row[name+"_ref"]=pool.intern(kind,row.pop(name))
+    def color_ramp(row):typed(row,"rna");return row
+    for name in ("rna","node_tree_rna","cycles"):typed(record,name)
+    for node in record["nodes"]:
+        typed(node,"rna")
+        for direction in ("inputs","outputs"):
+            refs=[]
+            for socket in node.pop(direction):
+                typed(socket,"rna");refs.append(pool.intern("socket",socket))
+            node[direction+"_refs"]=refs
+        if "image_user" in node:typed(node,"image_user")
+        if "color_ramp" in node:node["color_ramp"]=color_ramp(node["color_ramp"])
+        for name in ("texture_mapping","color_mapping"):
+            if name in node:
+                mapping=node.pop(name)
+                if "color_ramp" in mapping:
+                    node[name+"_color_ramp"]=color_ramp(mapping.pop("color_ramp"))
+                node[name+"_ref"]=pool.intern("rna",mapping)
+    description=record.pop("legacy_readable_description")
+    for node in description.get("nodes",[]):
+        node["inputs_refs"]=[pool.intern("legacy_socket",v) for v in node.pop("inputs",[])]
+        if "image" in node:typed(node,"image","legacy_image")
+    record["legacy_readable_description_ref"]=pool.intern("legacy_description",description)
+    return record
+
+
+def expand_material(record,metadata):
+    """Offline schema-specific reader; arbitrary custom dictionaries stay raw."""
+    # Copies give the caller owned values. Expansion is finite and separately
+    # capped; only schema-owned fields trigger references, never source custom data.
+    import copy
+    total=0
+    def get(key,kind):
+        nonlocal total
+        row=metadata[key]
+        if row["kind"]!=kind:raise ValueError("Wrong typed metadata reference")
+        total+=encoded_size(row["value"])
+        if total>MAX_EXPANDED_BYTES:raise InventoryLimit("Metadata expansion exceeded")
+        return copy.deepcopy(row["value"])
+    def typed(row,name,kind="rna"):row[name]=get(row.pop(name+"_ref"),kind)
+    def color_ramp(row):typed(row,"rna");return row
+    result=copy.deepcopy(record)
+    for name in ("rna","node_tree_rna","cycles"):typed(result,name)
+    for node in result["nodes"]:
+        typed(node,"rna")
+        for direction in ("inputs","outputs"):
+            node[direction]=[get(key,"socket") for key in node.pop(direction+"_refs")]
+            for socket in node[direction]:typed(socket,"rna")
+        if "image_user_ref" in node:typed(node,"image_user")
+        if "color_ramp" in node:node["color_ramp"]=color_ramp(node["color_ramp"])
+        for name in ("texture_mapping","color_mapping"):
+            if name+"_ref" in node:
+                typed(node,name)
+                if name+"_color_ramp" in node:
+                    node[name]["color_ramp"]=color_ramp(node.pop(name+"_color_ramp"))
+    typed(result,"legacy_readable_description","legacy_description")
+    for node in result["legacy_readable_description"].get("nodes",[]):
+        node["inputs"]=[get(key,"legacy_socket") for key in node.pop("inputs_refs")]
+        if "image_ref" in node:typed(node,"image","legacy_image")
+    return result
+
+
+def expand_image(record,metadata):
+    import copy
+    result=copy.deepcopy(record)
+    for name in ("rna","colorspace_rna"):
+        row=metadata[result.pop(name+"_ref")]
+        if row["kind"]!="rna":raise ValueError("Wrong typed image metadata reference")
+        if encoded_size(row["value"])>MAX_EXPANDED_BYTES:raise InventoryLimit("Image metadata expansion exceeded")
+        result[name]=copy.deepcopy(row["value"])
+    return result
 
 
 def plain(value,depth=0):
@@ -148,15 +252,35 @@ class MaterialInventory:
         self.native,self.description,self.hash_scope,self.releaser=native,description,hash_scope,releaser
         self.images,self.materials,self.appearances={},{},{}
         self.image_objects,self.material_objects={},{}
-        self.total_nodes,self.record_bytes=0,0
+        self.total_nodes,self.record_bytes,self.expanded_bytes=0,0,0
+        self.categories,self.largest={},[]
+        self.current={};self.last_record=None
+        self.metadata=MetadataPool(self.account)
 
-    def account(self,row):
+    def account(self,row,category="unclassified",identity=None):
         # Count encoded bytes without another full string or waiting until all
         # live records have accumulated. Final streaming publication has its
         # own16MiB gate;2MiB remains for cases/UV digests/source guards.
-        for chunk in json.JSONEncoder(ensure_ascii=True,allow_nan=False,separators=(",",":")).iterencode(row):
-            self.record_bytes+=len(chunk.encode("utf-8"))
-            if self.record_bytes>MAX_RECORD_BYTES:raise InventoryLimit("Aggregate inventory metadata byte budget exceeded")
+        count=encoded_size(row)
+        record=dict(category=category,identity=identity,bytes=count)
+        self.last_record=record
+        self.largest=sorted(self.largest+[record],key=lambda v:v["bytes"],reverse=True)[:8]
+        group=self.categories.setdefault(category,dict(attempts=0,bytes=0))
+        group["attempts"]+=1;group["bytes"]+=count
+        if self.record_bytes+count>MAX_RECORD_BYTES:
+            raise InventoryLimit("Aggregate inventory metadata byte budget exceeded")
+        self.record_bytes+=count
+
+    def account_expansion(self,row):
+        self.expanded_bytes+=encoded_size(row)
+        if self.expanded_bytes>MAX_EXPANDED_BYTES:
+            raise InventoryLimit("Aggregate logical metadata expansion exceeded")
+
+    def progress(self):
+        return dict(current=self.current,material_identities=len(self.materials),image_identities=len(self.images),
+            appearances=len(self.appearances),metadata_definitions=len(self.metadata.rows),total_nodes=self.total_nodes,
+            accepted_record_bytes=self.record_bytes,logical_expanded_bytes=self.expanded_bytes,
+            last_record=self.last_record,categories=self.categories,largest_records=self.largest)
 
     def image(self,image):
         pointer=int(image.as_pointer());key="i"+str(pointer)
@@ -189,7 +313,10 @@ class MaterialInventory:
             row["colorspace"]=image.colorspace_settings.name
             row["colorspace_rna"]=properties(image.colorspace_settings)
         finally:self.releaser.release(image)
-        self.account(row)
+        self.account_expansion(row)
+        for name in ("rna","colorspace_rna"):
+            row[name+"_ref"]=self.metadata.intern("rna",row.pop(name))
+        self.account(row,"image",key)
         self.images[key],self.image_objects[key]=row,image
         return key
 
@@ -261,7 +388,9 @@ class MaterialInventory:
                     target=l.to_node.name,target_socket=l.to_socket.identifier) for l in tree.links] if tree else [],
                 legacy_readable_description=self._legacy(material),
                 classification={"status":"not_attempted","raw_inventory_is_not_lossless_transfer_qualification":True})
-            self.account(result)
+            self.account_expansion(result)
+            result=compact_material(result,self.metadata)
+            self.account(result,"material",key)
             self.materials[key],self.material_objects[key]=result,material
             return key
         finally:
@@ -276,7 +405,7 @@ class MaterialInventory:
             with self.hash_scope():digest=self.native.graph(source)
             self.appearances[key]=dict(identity=ref(source),native_graph_sha256=digest,
                                        actual_render_material=render,custom=custom_properties(source))
-            self.account(self.appearances[key])
+            self.account(self.appearances[key],"appearance",key)
         elif self.appearances[key]["actual_render_material"]!=render:
             raise RuntimeError("Appearance source changed its actual render material")
         return key,render
@@ -293,6 +422,69 @@ def write_bounded(path,value,limit=MAX_JSON_BYTES):
             stream.write(block);count+=len(block)
     partial.rename(path)
     return count
+
+
+def collect_shields(capture,selected,inventory):
+    cases,objects={},{}
+    for key,case in selected.items():
+        inventory.current=dict(case=key)
+        if case["role"]!="shield":raise RuntimeError("Shield case has a different camera role")
+        rows={}
+        for name in sorted(case["objects"]):
+            if case["groups"][name]!="shield":continue
+            inventory.current=dict(case=key,object=name)
+            obj=capture.sources[name]
+            if len(case["slots"][name])!=len(obj.material_slots):
+                raise RuntimeError("Camera-role source slot population changed")
+            if len(obj.material_slots)>MAX_ITEMS:raise InventoryLimit("Camera-role material slot population exceeded")
+            if name not in objects:objects[name]=mesh_description(obj)
+            slots=[]
+            for index,source in enumerate(case["slots"][name]):
+                if source is None:slots.append(dict(index=index,appearance=None,render=None));continue
+                actual=capture.materials.get(source.as_pointer())
+                inventory.current=dict(case=key,object=name,slot=index,source=ref(source),actual=ref(actual))
+                if actual is None:raise RuntimeError("Constructor did not create actual PBR/AOV material")
+                appearance,render=inventory.appearance(source,actual)
+                slots.append(dict(index=index,appearance=appearance,render=render,
+                    source_slot_link_at_inventory=obj.material_slots[index].link))
+            rows[name]=slots
+        if not rows:raise RuntimeError("Shield case has no camera-role objects")
+        cases[key]=dict(role="shield",ordered_slots=rows)
+    return cases,objects
+
+
+def inventory_attempt(out,capture,inventory,collect,source_bookend,publish=None,context=None):
+    """Preserve the primary error; original final guard also runs on failure."""
+    before=after=None;stage="source_guard_before"
+    try:
+        before=capture.verify()
+        stage="collection"
+        value=collect()
+        stage="source_guard_after"
+        after=capture.verify()
+        if before!=after:raise RuntimeError("Original source guard changed during inventory")
+        stage="source_bookend"
+        source_bookend()
+        stage="publication"
+        if publish is not None:publish(value,before,after)
+        return value,before,after
+    except BaseException as error:
+        guard_error=bookend_error=None
+        if after is None:
+            try:after=capture.verify()
+            except BaseException as failure:guard_error=type(failure).__name__+": "+str(failure)[:2048]
+        try:source_bookend()
+        except BaseException as failure:bookend_error=type(failure).__name__+": "+str(failure)[:2048]
+        report=dict(schema="cat-shield-inventory-failure/1",stage=stage,source_context=context,
+            error=type(error).__name__+": "+str(error)[:2048],
+            progress=inventory.progress(),source_guard_before=before,source_guard_after=after,
+            source_guard_equal=after==before if after is not None else False,
+            source_guard_error=guard_error,source_bookend_error=bookend_error,
+            classification="Failed inventory; no transfer or rendering qualification",rgb_rendered=False)
+        try:write_bounded(Path(out)/"FAILURE.json",report,limit=256*1024)
+        except BaseException as failure:
+            print("Failure receipt error: "+type(failure).__name__+": "+str(failure)[:2048],file=sys.stderr,flush=True)
+        raise
 
 
 def main():
@@ -335,7 +527,6 @@ def main():
     before=time.monotonic();capture=Full(item,scratch,prepared=prepared);constructed=time.monotonic()
     if len(capture.sources)!=170 or len(capture.cases)!=78 or capture.clones or capture.tiles or capture.rows:
         raise RuntimeError("Actual full170/78 constructor without snapshot/draw required")
-    before_guard=capture.verify()
     cache=selective.staged.efficient.speed_capture.cache
     factory=lambda:cache.policy.ScopedImageBuffers(native,cache.Images)
     releaser=cache.policy.ScopedImageBuffers(native,cache.Images)
@@ -343,49 +534,32 @@ def main():
     yellow={x["key"] for x in json.loads((ROOT/"art/cataphract/review/variant_fit_finish_r114/shield_exception_receipt_C.json").read_text())["rows"] if x["color"]=="Yellow"}
     expected={"shield_"+str(x["index"]).zfill(2)+suffix for x in catalog["shields"]
         for suffix in (["","_black","_yellow"] if x["key"] in yellow else ["","_black"])}
-    selected=case_selection(capture,expected);cases={};objects={}
-    for key,case in selected.items():
-        if case["role"]!="shield":raise RuntimeError("Shield case has a different camera role")
-        rows={}
-        for name in sorted(case["objects"]):
-            if case["groups"][name]!="shield":continue
-            obj=capture.sources[name]
-            if len(case["slots"][name])!=len(obj.material_slots):
-                raise RuntimeError("Camera-role source slot population changed")
-            if len(obj.material_slots)>MAX_ITEMS:raise InventoryLimit("Camera-role material slot population exceeded")
-            if name not in objects:objects[name]=mesh_description(obj)
-            slots=[]
-            for index,source in enumerate(case["slots"][name]):
-                if source is None:slots.append(dict(index=index,appearance=None,render=None));continue
-                actual=capture.materials.get(source.as_pointer())
-                if actual is None:raise RuntimeError("Constructor did not create actual PBR/AOV material")
-                appearance,render=inventory.appearance(source,actual)
-                slots.append(dict(index=index,appearance=appearance,render=render,
-                    source_slot_link_at_inventory=obj.material_slots[index].link))
-            rows[name]=slots
-        if not rows:raise RuntimeError("Shield case has no camera-role objects")
-        cases[key]=dict(role="shield",ordered_slots=rows)
-    after_guard=capture.verify()
-    if before_guard!=after_guard:raise RuntimeError("Original source guard changed during inventory")
-    if assembly.committed_sources(args.source_ref)!= {k:v for k,v in sources.items() if k!=relative}:
-        raise RuntimeError("Actual assembly inputs changed")
-    if Path(__file__).read_bytes()!=raw:raise RuntimeError("Shield inventory source changed")
-    result=dict(schema="cat-actual-full-shield-material-inventory/1",source_ref=args.source_ref,sources=sources,
-        action="lance_walk",stage="Original full constructor frame, no snapshot/action advancement/render",
-        source_count=170,case_count=78,shield_cases=cases,objects=objects,
-        appearances=inventory.appearances,materials=inventory.materials,images=inventory.images,
-        coordinate_frames={str(pointer):dict(source=ref(source),derived=ref(derived),
-            source_matrix_world=plain(source.matrix_world),derived_matrix_world=plain(derived.matrix_world))
-            for pointer,(source,derived) in capture.coordinates.items()},
-        preparation=preparation,source_guard_before=before_guard,source_guard_after=after_guard,
-        construction_seconds=constructed-before,total_seconds=time.monotonic()-started,
-        clean_image_release=releaser.report(),node_cap=MAX_NODES,json_cap=MAX_JSON_BYTES,
-        total_nodes=inventory.total_nodes,record_encoded_bytes=inventory.record_bytes,
-        classification="Not attempted; unsupported RNA subtrees remain explicit",
-        transfer_qualified=False,rgb_rendered=False,source_assets_written=False)
-    size=write_bounded(out/"SHIELD_INVENTORY.json",result)
-    print(json.dumps(dict(inventory=str(out/"SHIELD_INVENTORY.json"),bytes=size,
-        appearances=len(inventory.appearances),render_materials=len(inventory.materials),images=len(inventory.images))),flush=True)
+    def bookend():
+        if assembly.committed_sources(args.source_ref)!= {k:v for k,v in sources.items() if k!=relative}:
+            raise RuntimeError("Actual assembly inputs changed")
+        if Path(__file__).read_bytes()!=raw:raise RuntimeError("Shield inventory source changed")
+    def publish(value,before_guard,after_guard):
+        cases,objects=value
+        result=dict(schema="cat-actual-full-shield-material-inventory/2",source_ref=args.source_ref,sources=sources,
+            action="lance_walk",stage="Original full constructor frame, no snapshot/action advancement/render",
+            source_count=170,case_count=78,shield_cases=cases,objects=objects,
+            appearances=inventory.appearances,materials=inventory.materials,images=inventory.images,
+            metadata=inventory.metadata.rows,
+            coordinate_frames={str(pointer):dict(source=ref(source),derived=ref(derived),
+                source_matrix_world=plain(source.matrix_world),derived_matrix_world=plain(derived.matrix_world))
+                for pointer,(source,derived) in capture.coordinates.items()},
+            preparation=preparation,source_guard_before=before_guard,source_guard_after=after_guard,
+            construction_seconds=constructed-before,total_seconds=time.monotonic()-started,
+            clean_image_release=releaser.report(),node_cap=MAX_NODES,json_cap=MAX_JSON_BYTES,
+            progress=inventory.progress(),logical_expanded_cap=MAX_EXPANDED_BYTES,
+            classification="Not attempted; unsupported RNA subtrees remain explicit",
+            transfer_qualified=False,rgb_rendered=False,source_assets_written=False)
+        size=write_bounded(out/"SHIELD_INVENTORY.json",result)
+        print(json.dumps(dict(inventory=str(out/"SHIELD_INVENTORY.json"),bytes=size,
+            appearances=len(inventory.appearances),render_materials=len(inventory.materials),images=len(inventory.images))),flush=True)
+    inventory_attempt(out,capture,inventory,
+        lambda:collect_shields(capture,case_selection(capture,expected),inventory),bookend,publish,
+        context=dict(source_ref=args.source_ref,sources=sources,hard_job_bytes=budget))
 
 
 if __name__=="__main__":main()

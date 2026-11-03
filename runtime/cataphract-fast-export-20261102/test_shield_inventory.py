@@ -5,8 +5,9 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
-from types import SimpleNamespace as NS
+from types import SimpleNamespace as NS,ModuleType
 import unittest
 
 HERE=Path(__file__).resolve().parent
@@ -32,6 +33,10 @@ class RNA:
         return self
     def keys(self):return self.custom.keys()
     def __getitem__(self,key):return self.custom[key]
+    def props(self,**values):
+        self.__dict__.update(values)
+        return self.properties(**{k:"BOOLEAN" if type(v) is bool else "STRING" if type(v) is str else "INT"
+                                  for k,v in values.items()})
 
 
 class Image(RNA):
@@ -98,6 +103,36 @@ def inventory():
     return result,releaser,calls
 
 
+def repeated_material(pointer,special=False):
+    s=RNA(name="Default",identifier="Default",bl_socket_idname="NodeSocketFloat",default_value=.5).props(
+        **{"metadata_"+str(i):"unchanged RNA scalar metadata value" for i in range(16)})
+    n=RNA(name="Fixture",bl_idname="ShaderNodeRGB",type="RGB",inputs=[s]*12,outputs=[s],
+          internal_links=[],parent=None).props(type="RGB",name="Fixture",mute=False)
+    if special:
+        s.default_value=-0.0
+        s.props(**{**{p.identifier:getattr(s,p.identifier) for p in s.bl_rna.properties},"boolean":True,"integer":1})
+        n.custom={"literal":{"ref":"m0","rna_ref":"r0","inputs_refs":["s0"]}}
+    result=RNA(name="distinct-live-material",use_nodes=True,node_tree=RNA(nodes=[n]*8,links=[]),cycles=RNA())
+    result.as_pointer=lambda:pointer
+    return result
+
+
+def repeated_inventory(module):
+    return module.MaterialInventory(NS(graph=lambda value:"same-original-graph"),
+        lambda value:{"readable_only":True},Scope,NS(release=lambda image:None))
+
+
+def frozen_worker():
+    ref="0b3f68b09cbf54792e61be957c21be723b327811"
+    path="runtime/cataphract-fast-export-20261102/shield_inventory.py"
+    raw=subprocess.check_output(["git","-C",str(HERE.parents[1]),"show",ref+":"+path])
+    if hashlib.sha256(raw).hexdigest()!="aadf7bb513e4051f83b29ae7b053c7623574dab959587532be0131eed8d3533b":
+        raise AssertionError("Failed source pin changed")
+    result=ModuleType("shield_inventory_frozen_red");result.__file__=str(HERE/"shield_inventory.py")
+    exec(compile(raw,result.__file__,"exec"),result.__dict__)
+    return result
+
+
 class InventoryTests(unittest.TestCase):
     def test_actual_material_identity_not_digest_name_dedup(self):
         subject,_,calls=inventory();a,b=material(11),material(12)
@@ -119,7 +154,7 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(image.format_reads,1)
         self.assertFalse(image.has_data)
         self.assertIn((1,True,False),releaser.calls)
-        actual=subject.materials[key]
+        actual=worker.expand_material(subject.materials[key],subject.metadata.rows)
         self.assertEqual(actual["legacy_readable_description"]["nodes"][0]["image"]["size"],[16,32])
         self.assertEqual(actual["nodes"][0]["image_user"]["scalars"]["frame_offset"],7)
         self.assertEqual(row["file_format"],"PNG")
@@ -143,7 +178,7 @@ class InventoryTests(unittest.TestCase):
         n.object=RNA(name="UV-frame",matrix_world=[[1,0],[0,1]])
         n.object.as_pointer=lambda:3
         subject,_,_=inventory();key=subject.material(material(nodes=[n]))
-        actual=subject.materials[key]["nodes"][0]
+        actual=worker.expand_material(subject.materials[key],subject.metadata.rows)["nodes"][0]
         self.assertEqual(actual["outputs"][0]["default"],[.1,.2,.3,1])
         self.assertTrue(actual["unsupported_subtree"])
         self.assertEqual(actual["rna"]["references"]["node_tree"]["classification"],"unsupported_or_identity_only")
@@ -245,10 +280,112 @@ class BoundaryTests(unittest.TestCase):
                     self.assertGreater(node.lineno,gate);self.assertGreater(node.lineno,pin)
         self.assertFalse(any("snapshot" in name or "render" in name or "save_as" in name or "advance" in name
                              for name in named))
-        self.assertEqual(sum(ast.unparse(n.func)=="capture.verify" for n in calls),2)
-        self.assertIn("capture.materials.get",named)
-        self.assertNotIn("capture.material",named)
-        self.assertGreater(named["write_bounded"],max(n.lineno for n in calls if ast.unparse(n.func)=="capture.verify"))
+        attempt=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="inventory_attempt")
+        self.assertEqual(sum(ast.unparse(n.func)=="capture.verify" for n in ast.walk(attempt) if isinstance(n,ast.Call)),3)
+        collect=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="collect_shields")
+        methods=[ast.unparse(n.func) for n in ast.walk(collect) if isinstance(n,ast.Call)]
+        self.assertIn("capture.materials.get",methods)
+        self.assertNotIn("capture.material",methods)
+        self.assertIn("inventory_attempt",named)
+
+
+class CompactRegressionTests(unittest.TestCase):
+    def test_failed_source_red_then240_exact_distinct_materials_under_original_caps(self):
+        old=frozen_worker();baseline=repeated_inventory(old);completed=0
+        with self.assertRaisesRegex(old.InventoryLimit,"metadata byte budget"):
+            for pointer in range(1,241):
+                baseline.material(repeated_material(pointer));completed+=1
+        self.assertEqual(completed,141)
+        self.assertEqual(baseline.record_bytes,14_680_093)
+        candidate=repeated_inventory(worker)
+        for pointer in range(1,241):
+            key=candidate.material(repeated_material(pointer,special=(pointer==240)))
+            oracle=repeated_inventory(old)
+            expected=oracle.materials[oracle.material(repeated_material(pointer,special=(pointer==240)))]
+            expanded=worker.expand_material(candidate.materials[key],candidate.metadata.rows)
+            self.assertEqual(json.dumps(expanded,sort_keys=True,allow_nan=False),
+                             json.dumps(expected,sort_keys=True,allow_nan=False))
+        self.assertEqual(len(candidate.materials),240)
+        self.assertLess(candidate.record_bytes,worker.MAX_RECORD_BYTES)
+        self.assertLess(worker.encoded_size(dict(materials=candidate.materials,metadata=candidate.metadata.rows)),worker.MAX_JSON_BYTES)
+        self.assertLess(len(candidate.metadata.rows),30)
+        self.assertEqual(candidate.progress()["material_identities"],240)
+        self.assertTrue(candidate.progress()["largest_records"])
+
+    def test_metadata_typed_interning_preserves_literals_and_exact_value_types(self):
+        subject,_,_=inventory();pool=subject.metadata
+        keys=[pool.intern("rna",v) for v in (True,1,1.0,-0.0,0.0,{"rna_ref":"d0","inputs_refs":["d1"]})]
+        self.assertEqual(len(set(keys)),6)
+        self.assertEqual(pool.resolve(keys[-1],"rna"),{"rna_ref":"d0","inputs_refs":["d1"]})
+        with self.assertRaisesRegex(ValueError,"typed"):pool.resolve(keys[0],"socket")
+
+    def test_all_optional_shader_fields_and_images_expand_to_original_records(self):
+        def source():
+            n=node(Image());n.custom={"looks_like_ref":{"rna_ref":"d0"}}
+            n.color_ramp=RNA(elements=[NS(position=.4,color=(1.,.2,.3,1.))]).properties()
+            n.texture_mapping=RNA(translation=(1,2,3)).properties(translation="FLOAT")
+            n.color_mapping=RNA(bright=.8,color_ramp=RNA(elements=[]).properties()).properties(bright="FLOAT")
+            value=material(77,[n]);value.node_tree.custom={"raw_dictionary":{"inputs_refs":["not-an-id"]}}
+            return value
+        old=frozen_worker()
+        reference=old.MaterialInventory(NS(graph=lambda v:"native-graph"),legacy.material_description,Scope,Releaser())
+        candidate=worker.MaterialInventory(NS(graph=lambda v:"native-graph"),legacy.material_description,Scope,Releaser())
+        key=reference.material(source());candidate.material(source())
+        self.assertEqual(json.dumps(reference.materials[key],sort_keys=True),
+                         json.dumps(worker.expand_material(candidate.materials[key],candidate.metadata.rows),sort_keys=True))
+        self.assertEqual(reference.images["i1"],worker.expand_image(candidate.images["i1"],candidate.metadata.rows))
+
+    def test_logical_expansion_cap_and_wrong_reference_kind_fail(self):
+        subject,_,_=inventory();subject.expanded_bytes=worker.MAX_EXPANDED_BYTES
+        with self.assertRaisesRegex(worker.InventoryLimit,"logical metadata expansion"):
+            subject.account_expansion({"next":"row"})
+        subject,_,_=inventory()
+        key=subject.material(material(1))
+        row=subject.materials[key]
+        subject.metadata.rows[row["rna_ref"]]["kind"]="not-rna"
+        with self.assertRaisesRegex(ValueError,"typed"):worker.expand_material(row,subject.metadata.rows)
+
+    def test_failure_receipt_original_guard_bookend_and_primary_error_preserved(self):
+        subject,_,_=inventory();subject.current=dict(case="shield_01",object="source",slot=2)
+        subject.account({"example":"record"},"material","m1")
+        calls=[];capture=NS(verify=lambda:calls.append("guard") or {"all_original_checks":True})
+        failure=worker.InventoryLimit("original metadata failure")
+        def collect():raise failure
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaises(worker.InventoryLimit) as caught:
+                worker.inventory_attempt(root,capture,subject,collect,lambda:calls.append("bookend"),
+                    context={"source_ref":"pinned","hard_job_bytes":4*1024**3})
+            self.assertIs(caught.exception,failure)
+            report=json.loads((Path(root)/"FAILURE.json").read_text())
+            self.assertEqual(calls,["guard","guard","bookend"])
+            self.assertTrue(report["source_guard_equal"])
+            self.assertEqual(report["stage"],"collection")
+            self.assertEqual(report["source_context"]["source_ref"],"pinned")
+            self.assertEqual(report["progress"]["current"]["slot"],2)
+            self.assertEqual(report["progress"]["last_record"]["identity"],"m1")
+            self.assertEqual(report["progress"]["categories"]["material"]["attempts"],1)
+            self.assertLess((Path(root)/"FAILURE.json").stat().st_size,256*1024)
+
+    def test_cleanup_guard_failure_does_not_replace_original_error_and_publish_failure_is_reported(self):
+        subject,_,_=inventory();calls=[]
+        def verify():
+            calls.append("guard")
+            if len(calls)>1:raise RuntimeError("close guard failed")
+            return {"all_original_checks":True}
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaisesRegex(ValueError,"primary"):
+                worker.inventory_attempt(root,NS(verify=verify),subject,
+                    lambda:(_ for _ in ()).throw(ValueError("primary")),
+                    lambda:(_ for _ in ()).throw(RuntimeError("bookend failed")))
+            report=json.loads((Path(root)/"FAILURE.json").read_text())
+            self.assertIn("close guard failed",report["source_guard_error"])
+            self.assertIn("bookend failed",report["source_bookend_error"])
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaisesRegex(ValueError,"publication failed"):
+                worker.inventory_attempt(root,NS(verify=lambda:{"pass":True}),subject,lambda:None,lambda:None,
+                    lambda *_:(_ for _ in ()).throw(ValueError("publication failed")))
+            report=json.loads((Path(root)/"FAILURE.json").read_text())
+            self.assertEqual(report["stage"],"publication")
 
 
 if __name__=="__main__":unittest.main()
