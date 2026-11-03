@@ -132,6 +132,82 @@ class ScalarSchemaTests(unittest.TestCase):
                     self.assertEqual(prop.length_reads, 1)
 
 
+class DataStateOrderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        reference = "3fa20300624947f19f3063fb5dba002463a04cc4"
+        root = Path(__file__).resolve().parents[2]
+        relative = "runtime/cataphract-fast-export-20261102/frozen_pose.py"
+        source = subprocess.check_output(["git", "-C", str(root), "show", reference + ":" + relative],
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)
+        functions = [value for value in ast.parse(source).body
+                     if isinstance(value, ast.FunctionDef) and value.name == "_data_state"]
+        if len(functions) != 1:
+            raise AssertionError("Failed production data-state function must be uniquely present")
+        namespace = {}
+        exec(compile(ast.Module(body=functions, type_ignores=[]), reference + ":" + relative, "exec"),
+             vars(frozen), namespace)
+        cls.failed_data_state = staticmethod(namespace["_data_state"])
+
+    @staticmethod
+    def data(kind):
+        class IDPropertyGroup(dict):
+            """Stored mapping consumed by the actual _custom/_custom_value readers."""
+
+        class Light(ID):
+            def __init__(self):
+                super().__init__("source " + kind, node_tree=None, bl_rna=NS(properties=[]))
+            @property
+            def cycles(self):
+                self.custom.setdefault("cycles", IDPropertyGroup())
+                return RNA()
+
+        class World(Light):
+            @property
+            def cycles_visibility(self):
+                self.custom.setdefault("cycles_visibility", IDPropertyGroup())
+                return RNA()
+
+        return World() if kind == "World" else Light()
+
+    def test_committed_data_state_first_custom_witness_is_stale_current_first_is_complete(self):
+        for kind in ("Light", "World"):
+            with self.subTest(kind=kind):
+                old = self.data(kind)
+                first_old = self.failed_data_state(old)
+                materialized = frozen._custom(old)
+                self.assertEqual(first_old["custom"], {})
+                self.assertEqual(materialized, {"cycles": {}, **(
+                    {"cycles_visibility": {}} if kind == "World" else {})})
+                self.assertNotEqual(first_old, self.failed_data_state(old))
+
+                current = self.data(kind)
+                first = frozen._data_state(current)
+                self.assertEqual(first["custom"], materialized)
+                self.assertEqual(first["custom"], frozen._custom(current))
+                self.assertEqual(first, frozen._data_state(current))
+
+    def test_nonempty_custom_fields_are_preserved_and_changes_remain_visible(self):
+        for kind in ("Light", "World"):
+            with self.subTest(kind=kind):
+                current = self.data(kind)
+                current.custom.update(artist=dict(version=7, enabled=False, note=None),
+                                      cycles=dict(max_bounces=3))
+                if kind == "World":
+                    current.custom["cycles_visibility"] = dict(camera=False)
+                first = frozen._data_state(current)
+                self.assertEqual(first["custom"], frozen._custom(current))
+                self.assertEqual(first["custom"]["artist"], dict(version=7, enabled=False, note=None))
+                self.assertEqual(first["custom"]["cycles"], dict(max_bounces=3))
+                self.assertEqual(first, frozen._data_state(current))
+                current.custom["cycles"]["max_bounces"] = 4
+                changed = frozen._data_state(current)
+                self.assertNotEqual(first, changed)
+                self.assertEqual(first["custom"]["cycles"]["max_bounces"], 3)
+                self.assertEqual(changed["custom"]["cycles"]["max_bounces"], 4)
+                self.assertEqual(changed["custom"], frozen._custom(current))
+
+
 def node(kind="RGB", **values):
     return RNA(type=kind, bl_idname="ShaderNode" + kind, name=kind,
                node_tree=None, object=None, image=None, inputs=[], outputs=[], **values)

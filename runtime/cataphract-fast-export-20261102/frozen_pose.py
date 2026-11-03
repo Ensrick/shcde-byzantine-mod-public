@@ -706,11 +706,15 @@ def scene_fields(bpy, np, scene):
 
 
 def _data_state(data, aliases=None):
-    result = dict(settings=scalars(data), custom=_custom(data),
+    result = dict(settings=scalars(data),
         tree=_tree(getattr(data, "node_tree", None), aliases or {}))
     for name in ("cycles", "cycles_visibility", "mist_settings", "dof", "stereo"):
         if hasattr(data, name):
             result[name] = scalars(getattr(data, name))
+    # Cycles PointerProperty getters can materialize their empty ID-property
+    # groups. Capture raw storage after those reads, so this ONE receipt is
+    # coherent; every property remains subject to unchanged exact equality.
+    result["custom"] = _custom(data)
     return result
 
 
