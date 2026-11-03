@@ -81,8 +81,11 @@ class CappedJob(support.OwnedJob):
 
 class PilotSupervisor:
     def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., resident_gib=None, timeout=600.,
-                 cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
+                 blender_threads=2, cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
                  clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None):
+        if type(blender_threads) is not int or blender_threads not in (1, 2):
+            raise ValueError('blender_threads must be the integer1 or2')
+        self.blender_threads = blender_threads
         if type(cycles_allocation_log) is not bool:
             raise ValueError('cycles_allocation_log must be a boolean')
         self.cycles_allocation_log = cycles_allocation_log
@@ -91,7 +94,7 @@ class PilotSupervisor:
                 not self.worker.is_relative_to(HERE) or not self.worker.is_file() or
                 self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
             raise ValueError('Unique owned pilot run and fast-export worker script required')
-        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log', '--resident-gib')) or
+        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log', '--resident-gib', '--blender-threads')) or
                (bank_capability is None and str(arg).startswith('--bank')) for arg in worker_args):
             raise ValueError('Supervisor owns START, admission and logging; production bank arguments are forbidden')
         if self.worker==(HERE/'action_export.py').resolve() and bank_capability is None:
@@ -138,6 +141,7 @@ class PilotSupervisor:
         self.run.mkdir(parents=True, exist_ok=False)
         record = dict(schema='cat-fast-pilot-supervision/1', state='STARTING', reason=None, error=None,
                       hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
+                      blenderThreads=self.blender_threads,
                       admissionResidentEstimateBytes=self.resident, residentEstimateExplicit=self.resident_explicit,
                       admissionPhysicalRequirementBytes=self.resident+4*GIB,
                       admissionCommitRequirementBytes=self.budget+4*GIB,
@@ -170,7 +174,7 @@ class PilotSupervisor:
             record['reason'] = self.reason(initial, admission=True)
             if record['reason']: return record
             token = self.run/'START'
-            command = [str(support.BLENDER), '--background', '--factory-startup', '-t', '2',
+            command = [str(support.BLENDER), '--background', '--factory-startup', '-t', str(self.blender_threads),
                        '--python-exit-code', '1', *log_args, '--python', str(self.worker), '--',
                        *self.args, '--start-token', str(token)]
             record['argv'] = command
@@ -196,7 +200,7 @@ class PilotSupervisor:
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             payload = dict(schema='cat-fast-pilot-start/1', pid=child.pid, supervisorPid=os.getpid(),
-                           jobCommitLimitBytes=self.budget, affinity=AFFINITY,
+                           jobCommitLimitBytes=self.budget, affinity=AFFINITY, blenderThreads=self.blender_threads,
                            issuedUtc=datetime.now(timezone.utc).isoformat())
             if self.bank_capability is not None:
                 payload['bankCapabilitySha256']=record['bankCapabilityBeforeStart']['sha256']
@@ -252,12 +256,15 @@ def main():
     parser.add_argument('--resident-gib', type=float, default=None,
                         help='Measured resident estimate for physical admission only; defaults to the hard Job cap.')
     parser.add_argument('--timeout', type=float, default=600.)
+    parser.add_argument('--blender-threads', type=int, choices=(1, 2), default=2,
+                        help='Global Blender task-scheduler thread count; defaults to2.')
     parser.add_argument('--cycles-allocation-log', action='store_true',
                         help='Opt in to logging-only Cycles named allocation diagnostics (verbosity3).')
     parser.add_argument('worker_args', nargs=argparse.REMAINDER)
     args = parser.parse_args(); rest = args.worker_args
     result = PilotSupervisor(args.run_root, args.worker, rest[1:] if rest[:1] == ['--'] else rest,
                              job_gib=args.job_gib, resident_gib=args.resident_gib, timeout=args.timeout,
+                             blender_threads=args.blender_threads,
                              cycles_allocation_log=args.cycles_allocation_log).run_pilot()
     print(json.dumps(dict(state=result['state'], reason=result['reason'], run=str(args.run_root))))
     return 0 if result['state'] == 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1

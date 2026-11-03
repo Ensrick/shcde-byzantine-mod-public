@@ -294,6 +294,31 @@ class SupervisorTests(unittest.TestCase):
                          subject.subprocess.list2cmdline(expected).encode('utf-16-le'))
         self.assertFalse(result['cyclesAllocationLog']['enabled'])
         self.assertEqual(result['cyclesAllocationLog']['blenderArguments'], [])
+        self.assertEqual(result['blenderThreads'], 2)
+        self.assertEqual(result['startToken']['blenderThreads'], 2)
+
+    def test_single_thread_changes_only_blender_thread_argument_and_records_selection(self):
+        result = self.boundary.supervisor(blender_threads=1).run_pilot()
+        expected = [str(subject.support.BLENDER), '--background', '--factory-startup', '-t', '1',
+                    '--python-exit-code', '1', '--python', str(self.root/'worker.py'), '--',
+                    '--start-token', str(self.root/'run/START')]
+        self.assertEqual(self.boundary.commands, [expected])
+        self.assertEqual(result['argv'], expected)
+        self.assertEqual(result['blenderThreads'], 1)
+        self.assertEqual(result['startToken']['blenderThreads'], 1)
+        saved = json.loads((self.root/'run/SUPERVISION.json').read_text())
+        self.assertEqual(saved['blenderThreads'], 1)
+        self.assertEqual(saved['affinity'], 20480)
+        self.assertEqual(saved['hardJobCommitLimitBytes'], 6*subject.GIB)
+        self.assertEqual(saved['reserveBytes'], 4*subject.GIB)
+        self.assertEqual(self.boundary.events, ['configured', 'assigned', 'affinity', 'started'])
+
+    def test_thread_count_rejects_noninteger_or_unreviewed_values_before_process(self):
+        for value in (None, 0, 3, -1, 1., 2., True, False, '1', [], object()):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'blender_threads'):
+                self.boundary.supervisor(blender_threads=value)
+        self.assertEqual(self.boundary.spawned, 0)
+        self.assertFalse((self.root/'run/START').exists())
 
     def test_opt_in_adds_only_allowlisted_logging_before_worker_and_records_actual_command(self):
         before = dict(os.environ)
@@ -325,7 +350,8 @@ class SupervisorTests(unittest.TestCase):
         self.assertFalse((self.root/'run/START').exists())
 
     def test_worker_args_cannot_take_ownership_of_supervisor_logging_flag(self):
-        for value in ('--cycles-allocation-log', '--cycles-allocation-log=true', '--resident-gib', '--resident-gib=3.25'):
+        for value in ('--cycles-allocation-log', '--cycles-allocation-log=true', '--resident-gib', '--resident-gib=3.25',
+                      '--blender-threads', '--blender-threads=1'):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Supervisor owns'):
                 self.boundary.supervisor(worker_args=[value])
         self.assertEqual(self.boundary.spawned, 0)
@@ -367,6 +393,29 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(calls[0][1]['job_gib'], 5.)
         self.assertEqual(calls[0][1]['resident_gib'], 3.25)
         self.assertEqual(calls[0][0][2], ['--out', 'unchanged worker argument'])
+
+    def test_cli_threads_defaults_to_two_and_accepts_only_explicit_one_or_two(self):
+        for value, expected in ((None, 2), ('1', 1), ('2', 2)):
+            calls = []
+            def constructor(*args, **kwargs):
+                calls.append((args, kwargs))
+                return types.SimpleNamespace(run_pilot=lambda: dict(state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED', reason=None))
+            argv = ['supervise.py', '--run-root', str(self.root/'run'), '--worker', str(self.root/'worker.py')]
+            if value is not None: argv += ['--blender-threads', value]
+            argv += ['--', '--out', 'unchanged worker argument']
+            with patch.object(subject.sys, 'argv', argv), patch.object(subject, 'PilotSupervisor', constructor), patch('builtins.print'):
+                self.assertEqual(subject.main(), 0)
+            self.assertEqual(calls[0][1]['blender_threads'], expected)
+            self.assertIs(type(calls[0][1]['blender_threads']), int)
+            self.assertEqual(calls[0][0][2], ['--out', 'unchanged worker argument'])
+        for value in ('0', '3', 'true', '1.0'):
+            with self.subTest(value=value), patch.object(subject.sys, 'argv', [
+                 'supervise.py', '--run-root', str(self.root/'run'), '--worker', str(self.root/'worker.py'),
+                 '--blender-threads', value]), patch.object(subject.sys, 'stderr', io.StringIO()), \
+                 patch.object(subject, 'PilotSupervisor') as constructor, self.assertRaises(SystemExit) as caught:
+                subject.main()
+            self.assertEqual(caught.exception.code, 2)
+            constructor.assert_not_called()
 
 
 class Function:
