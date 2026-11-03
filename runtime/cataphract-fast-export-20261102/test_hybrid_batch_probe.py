@@ -1319,5 +1319,26 @@ class PressureBoundaryTests(unittest.TestCase):
                 self.assertFalse(manifest["quality_equivalence_verified"])
 
 
+class CleanupDiagnosticTests(unittest.TestCase):
+    def test_primitive_detail_is_detached_and_unavailable_detail_cannot_replace_failure(self):
+        error=RuntimeError("Join cleanup changed protected ID identities/users")
+        error.diagnostic=dict(stage="protected_cleanup_final",materials=[dict(pointer=123,before=1,after=2)])
+        result=probe.cleanup_diagnostic(error)
+        self.assertEqual(result,error.diagnostic)
+        error.diagnostic["materials"][0]["after"]=9
+        self.assertEqual(result["materials"][0]["after"],2)
+        self.assertEqual(str(error),"Join cleanup changed protected ID identities/users")
+        for value in (dict(value=float("nan")),dict(value=object()),dict(value="x"*128)):
+            error.diagnostic=value
+            result=probe.cleanup_diagnostic(error,maximum_bytes=64)
+            self.assertIn("unavailable",result)
+            json.dumps(result,allow_nan=False)
+        self.assertIsNone(probe.cleanup_diagnostic(RuntimeError("no detail")))
+        class FailedGetter(RuntimeError):
+            @property
+            def diagnostic(self):raise OSError("diagnostic getter failed")
+        self.assertEqual(probe.cleanup_diagnostic(FailedGetter("primary")),dict(unavailable="OSError"))
+
+
 if __name__ == "__main__":
     unittest.main()

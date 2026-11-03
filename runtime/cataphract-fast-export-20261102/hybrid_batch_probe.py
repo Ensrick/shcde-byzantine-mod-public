@@ -391,6 +391,18 @@ def failure_traceback(out, error):
     path.write_text(tail.decode("utf-8", errors="ignore"), encoding="utf-8", newline="")
 
 
+def cleanup_diagnostic(error, *, maximum_bytes=256*1024):
+    """Detached primitive telemetry; never replace the original close failure."""
+    try:
+        value=getattr(error,"diagnostic",None)
+        if value is None:return None
+        encoded=json.dumps(value,allow_nan=False,separators=(",",":"))
+        if len(encoded.encode("utf-8"))>maximum_bytes:raise ValueError("Cleanup diagnostic byte limit exceeded")
+        return json.loads(encoded)
+    except BaseException as diagnostic_error:
+        return dict(unavailable=type(diagnostic_error).__name__[:96])
+
+
 def validate_fields(fields, np):
     rgba, depth, team = fields
     if (rgba.ndim != 3 or rgba.shape[2] != 4 or depth.shape != rgba.shape[:2] or team.shape != depth.shape
@@ -883,6 +895,8 @@ def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,b
                 except Exception as error:
                     result["complete"] = False
                     result["pool_cleanup"] = dict(complete=False, error=repr(error))
+                    detail=cleanup_diagnostic(error)
+                    if detail is not None:result["pool_cleanup_diagnostic"]=detail
                     try:
                         failure_traceback(out, error)
                     except Exception as log_error:
