@@ -436,17 +436,22 @@ class NativeVariantAdapter:
         self.close_result=result;return result
 
 
-def main():
-    parser=argparse.ArgumentParser()
-    for name in ("start-token","out","scratch","cache"):parser.add_argument("--"+name,type=Path,required=True)
-    parser.add_argument("--source-ref",required=True);args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+def run_probe(args,*,cases=CASES,faces=FACES,target=TARGET,adapter_factory=NativeVariantAdapter,
+              extra_sources=(),experiment="material-variant"):
+    """Shared finite loader; adapters supply one four-context comparison."""
+    cases,faces=tuple(cases),tuple(faces)
+    if (not cases or len(cases)*len(faces)!=4 or len(set(cases))!=len(cases) or len(set(faces))!=len(faces)
+            or any(type(face)is not int or not 0<=face<8 for face in faces)
+            or not isinstance(target,str) or not target or not callable(adapter_factory)
+            or experiment not in ("material-variant","saved-native-uv")):
+        raise ValueError("Explicit four-context finite probe specification required")
     sys.path.insert(0,str(HERE))
     from hybrid_batch_probe import validate_paths,pin_sources,source_paths,StageLog,current_memory_sampler
     from execution_inputs import ExecutionInputs
     from material_probe import await_start
     out,scratch,cache=validate_paths(args.out,args.scratch,args.cache)
     extra=[Path(__file__),HERE/"variant_materials.py",HERE/"native_node_groups.py",HERE/"native_packet_read.py",
-           HERE/"eevee_batch_probe.py",HERE/"execution_inputs.py"]
+           HERE/"eevee_batch_probe.py",HERE/"execution_inputs.py",*extra_sources]
     pins=pin_sources(args.source_ref,paths=source_paths()+extra);execution=ExecutionInputs(ROOT,args.source_ref,"lance_walk")
     await_start(args.start_token);budget=validate_budget(json.loads(args.start_token.read_text())["jobCommitLimitBytes"])
     out.mkdir(parents=True,exist_ok=True);sample,startup=current_memory_sampler();stages=StageLog(out/"stages.jsonl",sample)
@@ -470,11 +475,11 @@ def main():
         if not preparation["first"]["hit"]:raise RuntimeError("Prepared cache must HIT")
         item=next(row for row in json.loads((ROOT/"art/cataphract/production/full_variants_20261028/inputs.json").read_text())["actions"] if row["action"]=="lance_walk")
         stages("before_constructor")
-        cap=hybrid_batch.create_capture(item,scratch,selected=CASES,prepared=prepared,encoder=encode,
+        cap=hybrid_batch.create_capture(item,scratch,selected=cases,prepared=prepared,encoder=encode,
             max_contexts=4,max_pixels=2**20,tile_width=1024,stage=stages)
         execution.verify("after-construction");pins.update(pin_sources(args.source_ref,paths=loaded()))
         stages("after_constructor");cap.snapshot(item["frames"][96]);execution.verify("after-snapshot")
-        adapter=NativeVariantAdapter(cap,bpy,np,out,stages)
+        adapter=adapter_factory(cap,bpy,np,out,stages)
         result=VariantFieldExperiment(adapter,out,stages).run();result.update(preparation=preparation,source_frame=item["frames"][96])
     except BaseException as error:
         result["complete"],result["worker_error"]=False,repr(error)
@@ -494,13 +499,21 @@ def main():
             execution.verify("final-close")
         except BaseException as error:result["complete"],result["source_input_error"]=False,repr(error)
         result.update(schema="cat-finite-material-variant-fields/1",source_ref=args.source_ref,source_files=pins,
-            execution_inputs=execution.receipt(),cases=CASES,faces=FACES,phase=96,target=TARGET,
+            execution_inputs=execution.receipt(),cases=cases,faces=faces,phase=96,target=target,experiment=experiment,
             hard_job_limit_bytes=budget,memory_startup=startup,stage_memory=stages.summary(),
             worker_total_seconds=time.monotonic()-began,installed=False,promoted=False,quality_equivalence_verified=False,
             hardware_blas_observed=False)
         stages.close();publish(out,result)
     if not result["complete"]:raise RuntimeError("Finite variant field experiment incomplete; inspect COMPARISON.json")
     print(json.dumps(dict(comparison=str(out/"COMPARISON.json"),complete=True,quality_equivalence_verified=False)))
+    return result
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    for name in ("start-token","out","scratch","cache"):parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--source-ref",required=True)
+    return run_probe(parser.parse_args(sys.argv[sys.argv.index("--")+1:]))
 
 
 if __name__=="__main__":main()

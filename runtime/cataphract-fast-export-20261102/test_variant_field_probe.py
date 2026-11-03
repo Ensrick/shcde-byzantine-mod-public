@@ -9,6 +9,7 @@ import sys
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import Mock,patch
 
 import numpy as np
 
@@ -245,7 +246,7 @@ class EntryAndScopeTests(unittest.TestCase):
 
     def test_source_and_execution_hard_job_before_assets_and_fixed_scope(self):
         raw=Path(subject.__file__).read_text();tree=ast.parse(raw)
-        main=ast.get_source_segment(raw,next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main"))
+        main=ast.get_source_segment(raw,next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="run_probe"))
         self.assertLess(main.index("pin_sources(args.source_ref"),main.index("await_start(args.start_token)"))
         self.assertLess(main.index("ExecutionInputs(ROOT"),main.index("await_start(args.start_token)"))
         self.assertLess(main.index("validate_budget"),main.index("import bpy"));self.assertLess(main.index("validate_budget"),main.index("import numpy"))
@@ -264,6 +265,35 @@ class EntryAndScopeTests(unittest.TestCase):
         code='import runpy,sys,json;runpy.run_path(sys.argv[1],run_name="cold_probe");print(json.dumps({k:k in sys.modules for k in ("bpy","numpy","hybrid_batch")}))'
         p=subprocess.run([sys.executable,'-I','-c',code,str(HERE/'variant_field_probe.py')],cwd=HERE.parents[1],capture_output=True,text=True,check=True)
         self.assertEqual(json.loads(p.stdout),dict(bpy=False,numpy=False,hybrid_batch=False))
+
+    def test_original_main_retains_default_spec_without_mutating_arguments(self):
+        argv=["worker","--","--start-token","START","--out","OUT","--scratch","SCRATCH","--cache","CACHE","--source-ref","f"*40]
+        with patch.object(sys,"argv",argv),patch.object(subject,"run_probe",return_value="done") as run:
+            self.assertEqual(subject.main(),"done")
+            self.assertIs(sys.argv,argv)
+            self.assertEqual(run.call_args.kwargs,{})
+            self.assertEqual(run.call_args.args[0].source_ref,"f"*40)
+        defaults=subject.run_probe.__kwdefaults__
+        self.assertEqual((defaults["cases"],defaults["faces"],defaults["target"]),(subject.CASES,subject.FACES,subject.TARGET))
+        self.assertIs(defaults["adapter_factory"],subject.NativeVariantAdapter)
+
+    def test_shared_runner_rejects_non_four_context_specs_before_dependency_import(self):
+        for options in (dict(cases=()),dict(cases=("a",),faces=(0,)),dict(faces=(0,0)),dict(faces=(0,True)),dict(experiment="promoted")):
+            with self.subTest(options=options),self.assertRaisesRegex(ValueError,"four-context"):
+                subject.run_probe(NS(),**options)
+
+    def test_shared_runner_pins_parent_and_adapter_before_start_or_assets(self):
+        events=[];extra=HERE/"uv_effect_probe.py"
+        def pins(ref,*,paths):events.append(("pins",list(paths)));return {}
+        def await_start(path):events.append(("gate",path));raise RuntimeError("not admitted")
+        modules={"hybrid_batch_probe":NS(validate_paths=lambda *a:a,pin_sources=pins,source_paths=lambda:[],
+            StageLog=Mock(),current_memory_sampler=Mock()),"execution_inputs":NS(ExecutionInputs=lambda *a:events.append(("execution",))),
+            "material_probe":NS(await_start=await_start)}
+        args=NS(out=Path("OUT"),scratch=Path("SCRATCH"),cache=Path("CACHE"),source_ref="f"*40,start_token=Path("START"))
+        with patch.dict(sys.modules,modules),self.assertRaisesRegex(RuntimeError,"not admitted"):
+            subject.run_probe(args,cases=("core_scale_steel",),faces=(0,2,4,6),extra_sources=(extra,),experiment="saved-native-uv")
+        self.assertEqual([event[0] for event in events],["pins","execution","gate"])
+        self.assertIn(Path(subject.__file__),events[0][1]);self.assertIn(extra,events[0][1])
 
 
 if __name__=="__main__":unittest.main()
