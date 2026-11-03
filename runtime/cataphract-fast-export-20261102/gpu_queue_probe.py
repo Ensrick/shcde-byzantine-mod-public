@@ -1,0 +1,433 @@
+"""Bounded project-material GPU queue diagnostic; Root launches separate cohorts.
+
+Reuses the qualified factory and official-Cycles readback. No actor/Session,
+renderer implementation, scene save, review image, bank or install is created.
+The entry environment is immutable; one warmup and two measured fixed jobs.
+"""
+import argparse
+import ast
+from collections import Counter
+from datetime import datetime
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+FACTOR_AT_IMPORT = os.environ.get("CYCLES_CONCURRENT_STATES_FACTOR")
+FILM = (1024, 1024)
+MAX_JOB_BYTES = 8 * 2**30
+SCENE = ROOT/"art/cataphract/review/lance_walk_r112/_work/Cataphract_Scale_Lance_Walk_R112A.blend"
+SCENE_SHA = "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd"
+MATERIAL = "R108_R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+APPENDER = ROOT/"art/cataphract/production/full_variants_20261028/loadout.py"
+IMAGES = {"1cdb9d43a0bfa7bafeaa6df11e81ed928b945e048d7412fa55cc3c0c03c7d082": 1096588,
+          "717ab416a87fcbe3b6b45195c8bc0ff0cba92555b502c6a1b07b24b46a615d94": 1378232}
+NODE_COUNTS = {"BSDF_PRINCIPLED": 1, "OUTPUT_MATERIAL": 1, "TEX_IMAGE": 2,
+    "NORMAL_MAP": 1, "MIX": 1, "TEX_COORD": 1, "TEX_NOISE": 1,
+    "VALTORGB": 1, "MIX_RGB": 1, "MAP_RANGE": 1, "BUMP": 1, "GAMMA": 1}
+
+from cycles_callback_probe import (Fixture, KINDS, need, save, pointer, main_ids,
+    source_state, context_state)
+from cycles_readback_probe import ReadbackFixture
+from cycles_readback import CyclesReadback, official_signature
+from buffers import NativeFields
+
+
+def sha_file(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        while value := f.read(2**20): h.update(value)
+    return h.hexdigest()
+
+
+def factor_contract(mode, environ, imported):
+    need(mode in ("quarter", "default"), "Explicit finite queue factor required")
+    expected = "0.25" if mode == "quarter" else None
+    actual = environ.get("CYCLES_CONCURRENT_STATES_FACTOR")
+    need(actual == imported == expected, "Queue factor must match immutable process-entry environment")
+    return dict(mode=mode, raw_environment=actual, expected_factor=.25 if actual else 1.,
+        source="Inherited before worker/native imports; never changed by this worker",
+        actual_state_slots=None, actual_state_allocation_requires_supervisor_log=True)
+
+
+def validate_start(token, pid, parent, job, now):
+    need(token.get("schema") == "cat-fast-pilot-start/1"
+        and type(token.get("pid")) is int and token["pid"] == pid
+        and token.get("supervisorPid") == parent, "START does not identify this worker")
+    budget = token.get("jobCommitLimitBytes")
+    need(type(budget) is int and 0 < budget <= MAX_JOB_BYTES
+        and job.get("jobMemoryLimitEnabled") is True
+        and job.get("jobMemoryLimit") == budget, "Matching actual hard Job <=8GiB required")
+    age = now - datetime.fromisoformat(token["issuedUtc"]).timestamp()
+    need(0 <= age <= 600, "Fresh START required")
+    return budget
+
+
+def await_budget(path):
+    deadline = time.monotonic() + 30
+    while not path.exists():
+        need(time.monotonic() < deadline, "Supervisor START timeout")
+        time.sleep(.05)
+    p = HERE.parent/"cataphract-export-speed-20261029/system_probe.py"
+    spec = importlib.util.spec_from_file_location("cat_queue_budget", p)
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return validate_start(json.loads(path.read_text()), os.getpid(), os.getppid(),
+        module.MemoryProbe().startup["currentJob"], time.time())
+
+
+def source_pins(ref):
+    from execution_inputs import git_blob
+    need(len(ref)==40 and all(c in "0123456789abcdef" for c in ref),
+        "Full immutable committed source reference required")
+    paths = [Path(__file__), HERE/"cycles_callback_probe.py", HERE/"cycles_readback_probe.py",
+        HERE/"cycles_readback.py", HERE/"buffers.py", HERE/"execution_inputs.py",
+        HERE/"variant_materials.py", HERE/"native_node_groups.py", HERE/"shield_library_cache.py",
+        HERE.parent/"cataphract-export-speed-20261029/system_probe.py", APPENDER]
+    rows = {}
+    for path in paths:
+        key = path.relative_to(ROOT).as_posix(); raw = path.read_bytes()
+        need(raw.replace(b"\r\n", b"\n") == git_blob(ROOT, ref, key),
+            "Executed helper differs from committed source: " + key)
+        rows[key] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    return rows
+
+
+def append_function(path, bpy):
+    """Compile only the pinned existing append-only function, no Session imports."""
+    source = Path(path).read_text()
+    functions = [n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef)
+        and n.name == "append_materials"]
+    need(len(functions) == 1, "Unique existing append-only helper required")
+    namespace = dict(bpy=bpy, Path=Path)
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
+    return namespace["append_materials"]
+
+
+def material_proof(material, images, bpy):
+    from shield_library_cache import _pointers, _properties
+    tree = material.node_tree
+    need(material.name == MATERIAL and material.library is None and material.use_nodes
+        and tree is not None and tree.is_embedded_data and not material.animation_data
+        and not tree.animation_data, "Exact local static project material required")
+    need(dict(Counter(n.type for n in tree.nodes)) == NODE_COUNTS,
+        "Pinned 13-node project material changed")
+    need(len(images) == 2, "Exactly two appended project images required")
+    expected = set()
+    for image in images:
+        need(image.library is None and not image.use_fake_user and not image.is_dirty
+            and image.source == "FILE" and len(image.packed_files) == 1,
+            "Unknown external/nonpacked project image")
+        packed = image.packed_files[0].packed_file
+        raw = packed.data; digest = hashlib.sha256(raw).hexdigest()
+        need(digest in IMAGES and len(raw) == IMAGES[digest]
+            and raw[:8] == b"\x89PNG\r\n\x1a\n"
+            and raw[16:24] == b"\x00\x00\x04\x00\x00\x00\x04\x00" and raw[24] == 8,
+            "Project image payload/1024-square8-bit header changed")
+        expected.add(digest)
+        _pointers(image, bpy, lambda prop, item: False)
+    need(expected == set(IMAGES), "Both exact project image payloads required")
+    _pointers(material, bpy, lambda prop, item: prop == "node_tree" and item == tree)
+    _pointers(tree, bpy, lambda prop, item: False)
+    outputs = [n for n in tree.nodes if n.type == "OUTPUT_MATERIAL"]
+    need(len(outputs) == 1 and outputs[0].is_active_output and outputs[0].target in ("ALL", "CYCLES")
+        and not outputs[0].inputs["Volume"].is_linked
+        and not outputs[0].inputs["Displacement"].is_linked, "Original surface output changed")
+    for node in tree.nodes:
+        need(not node.mute, "Muted project graph unsupported")
+        _pointers(node, bpy, lambda prop, item: (prop == "id_data" and item == tree)
+            or (prop == "image" and item in images))
+        for socket in (*node.inputs, *node.outputs): _properties(socket, bpy)
+        if node.type == "TEX_COORD":
+            need(node.object is None and not node.from_instancer, "External coordinate object refused")
+        if node.type == "NORMAL_MAP":
+            need(node.space == "TANGENT" and node.uv_map == "UVMap",
+                "Project normal map requires fixed factory UVMap")
+        if node.type == "TEX_IMAGE": need(node.image in images, "Unknown material image")
+        if hasattr(node,"image_user"):
+            _pointers(node.image_user,bpy,lambda prop,item: prop=="id_data" and item==tree)
+    return dict(material=MATERIAL, source_scene=str(SCENE.relative_to(ROOT)), source_sha256=SCENE_SHA,
+        packed_images=sorted(expected), original_nodes=13, external_id_dependencies=False,
+        coordinates="Original implicit texture UV and explicit NormalMap UVMap on fixed factory quad; Object coordinates use that quad. This is not actor geometry or an actor-look comparison.")
+
+
+def material_state(material):
+    from variant_materials import material_state as existing
+    value = existing(material)
+    value["cycles"] = scalar_settings(material.cycles)
+    # Pointer-independent cohort fingerprint; supplement the existing serializer
+    # for the actual Noise/ramp/ImageUser fields which this fixture exercises.
+    for node, record in zip(material.node_tree.nodes, value["tree"]["nodes"]):
+        if record["image"]: record["image"].pop("pointer")
+        for name in ("noise_dimensions", "noise_type", "normalize"):
+            if hasattr(node, name): record["props"][name] = getattr(node, name)
+        if hasattr(node, "color_ramp"):
+            record["ramp"] = dict(interpolation=node.color_ramp.interpolation,
+                color_mode=node.color_ramp.color_mode, hue_interpolation=node.color_ramp.hue_interpolation,
+                elements=[(float(e.position), list(e.color)) for e in node.color_ramp.elements])
+        if hasattr(node, "image_user"):
+            record["image_user"] = {k:getattr(node.image_user, k) for k in
+                ("frame_current", "frame_duration", "frame_offset", "frame_start",
+                 "use_cyclic", "use_auto_refresh")}
+    return value
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+        allow_nan=False).encode()).hexdigest()
+
+
+def scalar_settings(owner):
+    props=[p.identifier for p in owner.bl_rna.properties if p.type in
+        ("BOOLEAN","INT","FLOAT","STRING","ENUM") and p.identifier!="rna_type"]
+    need(len(props)<=256,"Bounded RNA setting inventory exceeded")
+    values={name:getattr(owner,name) for name in props}
+    json.dumps(values,allow_nan=False)
+    return values
+
+
+def frame_record(fields, np, extent=FILM):
+    need(isinstance(fields, NativeFields), "Actual four-field NativeFields required")
+    w, h = extent
+    need(0 < w*h <= FILM[0]*FILM[1] and sum(v.nbytes for v in fields) == w*h*28,
+        "Exact bounded28-byte native frame required")
+    rows = {}
+    for name, value in zip(("rgba", "aid", "weight", "team"), fields):
+        need(value.dtype == np.float32 and value.shape == ((h,w,4) if name=="rgba" else (h,w))
+            and np.isfinite(value).all(), "Finite actual float32 field/layout required: " + name)
+        rows[name] = dict(shape=list(value.shape), dtype=value.dtype.str, bytes=value.nbytes,
+            sha256=hashlib.sha256(memoryview(value).cast("B")).hexdigest())
+    alpha = fields.rgba[:,:,3]
+    need(float(alpha.max()) > .99 and int((alpha>0).sum()) > w*h//4
+        and float(alpha.min()) >= 0 and float(alpha.max()) <= 1.001,
+        "Substantial opaque project-material support required")
+    need(float(fields.weight.min()) >= 0 and float(fields.weight.max()) <= 1.001
+        and np.all(fields.weight[alpha>0] > 0), "Native AOV coverage missing/outside unit bounds")
+    return rows
+
+
+def run_frames(manager, np, emit, extent=FILM):
+    rows = []
+    warm, receipt = manager.render()
+    rows.append(dict(label="warmup", fields=frame_record(warm,np,extent), receipt=receipt,
+        seconds=receipt["seconds"]))
+    del warm
+    emit(rows[-1])
+    previous, receipt = manager.render()
+    rows.append(dict(label="repeat_0", fields=frame_record(previous,np,extent), receipt=receipt,
+        seconds=receipt["seconds"]))
+    emit(rows[-1])
+    last, receipt = manager.render()
+    rows.append(dict(label="repeat_1", fields=frame_record(last,np,extent), receipt=receipt,
+        seconds=receipt["seconds"]))
+    repeat = {}
+    for name, left, right in zip(("rgba","aid","weight","team"), previous, last):
+        repeat[name] = dict(bit_changes=int(np.count_nonzero(left.view(np.uint32)!=right.view(np.uint32))),
+            max_abs=float(np.max(np.abs(left-right))))
+    del previous, left, right
+    emit(rows[-1])
+    return last, rows, repeat
+
+
+class QueueFixture(Fixture):
+    def __init__(self, *args, factor, execution):
+        super().__init__(*args, separate_jobs_only=True)
+        self.factor, self.execution, self.manager, self.gpu_saved = factor, execution, None, None
+        self.recipe = None
+        self.result.update(mode="project-material-gpu-queue", loop_tested=False,
+            fixed=dict(film=list(FILM), samples=64, threads=2, seed=0, jobs=3),
+            diagnostic_only=True, actor_quality_verified=False, array_policy="One warmup released; at most2returned frames; onlylast4fieldNPZ retained",
+            factor=factor_contract(factor,os.environ,FACTOR_AT_IMPORT), candidate=[])
+
+    def semantic(self):
+        s=self.scene;mesh=self.owned["meshes"][0]
+        prefs=self.bpy.context.preferences.addons["cycles"].preferences
+        active=[d for d in prefs.devices if d.use]
+        need(s.cycles.samples==64 and s.cycles.device=="GPU" and s.cycles.seed==0
+            and not s.cycles.use_animated_seed and not s.cycles.use_adaptive_sampling
+            and not s.cycles.use_denoising and s.cycles.filter_width==.75
+            and s.cycles.pixel_filter_type=="BLACKMAN_HARRIS"
+            and (s.render.resolution_x,s.render.resolution_y)==FILM
+            and prefs.compute_device_type=="OPTIX" and len(active)==1
+            and active[0].type=="OPTIX" and active[0].name=="NVIDIA GeForce RTX 3080 Ti",
+            "Actual fixed64sample/film/OptiX policy changed")
+        return dict(frame=int(s.frame_current),film=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage],
+            render={k:getattr(s.render,k) for k in ("engine","threads","threads_mode","use_border","use_crop_to_border",
+                "film_transparent","use_compositing","use_sequencer","use_persistent_data","use_motion_blur")},
+            cycles=scalar_settings(s.cycles),world_cycles=scalar_settings(s.world.cycles),
+            gpu=dict(backend=prefs.compute_device_type,active_ids=[d.id for d in active]),
+            camera=dict(matrix=[list(v) for v in self.camera.matrix_world],type=self.camera.data.type,
+                ortho=self.camera.data.ortho_scale,near=self.camera.data.clip_start,far=self.camera.data.clip_end),
+            mesh=dict(vertices=[list(v.co) for v in mesh.vertices],
+                faces=[list(p.vertices) for p in mesh.polygons],
+                uv=[list(v.uv) for v in mesh.uv_layers["UVMap"].data],
+                object_matrices=[[list(v) for v in o.matrix_world] for o in self.owned["objects"] if o.type=="MESH"]),
+            lights=[dict(matrix=[list(v) for v in o.matrix_world],type=o.data.type,energy=o.data.energy,size=o.data.size) for o in self.lights],
+            world=material_state(self.scene.world),
+            material=material_state(self.material))
+
+    def release_imported_fake(self, material):
+        now=main_ids(self.bpy.data)
+        owned={k:{pointer(x) for x in values} for k,values in self.owned.items()}
+        need(all(set(now[k])==set(self.before[k])|owned[k] for k in KINDS)
+            and source_state({k:{p:now[k][p] for p in self.before[k]} for k in KINDS})==self.protected
+            and context_state(self.bpy)==self.context, "Append changed protected Main/source/context")
+        users=self.bpy.data.user_map(subset={x for values in self.owned.values() for x in values})
+        allowed=set().union(*owned.values())|{pointer(self.scene.collection)}
+        extra=self.qualified_scene_extra(now,users)
+        need(all(pointer(u) in allowed for owners in users.values() for u in owners)
+            and all((not x.use_fake_user or x is material) and
+                (x.users==len(users.get(x,set()))+int(x.use_fake_user) or x is extra)
+                for values in self.owned.values() for x in values),
+            "Unknown fake/count/incoming owner before imported fake-user release")
+        need(material in self.owned["materials"] and pointer(material) not in self.before["materials"]
+            and not users.get(material) and material.users==int(material.use_fake_user),
+            "Only the unattached owned imported material fake user can be released")
+        self.result["imported_fake_user"] = dict(before=bool(material.use_fake_user), users_before=material.users)
+        if material.use_fake_user: material.use_fake_user=False
+        need(material.users==0 and not material.use_fake_user, "Owned fake-user release failed")
+
+    def build(self):
+        super().build();self.apply("A")
+        need(sha_file(SCENE)==SCENE_SHA, "Pinned project scene bytes changed")
+        before=main_ids(self.bpy.data)
+        imported=append_function(APPENDER,self.bpy)(SCENE,[MATERIAL])
+        after=main_ids(self.bpy.data)
+        delta={k:[x for p,x in after[k].items() if p not in before[k]] for k in KINDS}
+        # Register the finite expected kinds immediately; unknown IDs are never
+        # adopted or forcibly unlinked, and will make the inherited close refuse.
+        for kind,limit in (("materials",1),("images",2)):
+            need(len(delta[kind])<=limit, "Appended dependency population exceeded")
+            for value in delta[kind]: self.own(kind,value)
+        need(len(imported)==1 and delta["materials"]==imported and len(delta["images"])==2
+            and all(not values for k,values in delta.items() if k not in ("materials","images")),
+            "Unknown library ID dependency; refuse whole-actor import")
+        self.material=imported[0]
+        self.result["project_material"]=material_proof(self.material,delta["images"],self.bpy)
+        self.release_imported_fake(self.material)
+        mesh=self.owned["meshes"][0];mesh.materials[0]=self.material
+        tree=self.material.node_tree
+        camera=tree.nodes.new("ShaderNodeCameraData")
+        for name in ("CAT_NATIVE_Z","CAT_NATIVE_TEAM","CAT_NATIVE_WEIGHT"):
+            aov=self.scene.view_layers[0].aovs.get(name) or self.scene.view_layers[0].aovs.add();aov.name=name;aov.type="VALUE"
+            node=tree.nodes.new("ShaderNodeOutputAOV");node.aov_name=name
+            if name=="CAT_NATIVE_Z":tree.links.new(camera.outputs["View Z Depth"],node.inputs["Value"])
+            else:node.inputs["Value"].default_value=.25 if name=="CAT_NATIVE_TEAM" else 1.
+        # Remove only the now-unused fixture AOV declarations, not graph nodes.
+        for aov in list(self.scene.view_layers[0].aovs):
+            if aov.name.startswith("CAT_API_"):self.scene.view_layers[0].aovs.remove(aov)
+        s=self.scene;s.render.resolution_x,s.render.resolution_y=FILM
+        s.render.use_crop_to_border=False;s.cycles.device="GPU";s.cycles.filter_width=.75
+        s.cycles.pixel_filter_type="BLACKMAN_HARRIS"
+        prefs=self.bpy.context.preferences.addons["cycles"].preferences
+        self.gpu_saved=dict(type=prefs.compute_device_type,devices=[])
+        prefs.compute_device_type="OPTIX";prefs.get_devices()
+        self.gpu_saved["devices"]=[(d.id,d.type,bool(d.use)) for d in prefs.devices]
+        selected=[d for d in prefs.devices if d.type=="OPTIX" and d.name=="NVIDIA GeForce RTX 3080 Ti"]
+        need(len(selected)==1,"Exact one RTX3080Ti OptiX device required")
+        for device in prefs.devices:device.use=device==selected[0]
+        self.result["gpu"]=dict(compute_device_type=prefs.compute_device_type,
+            devices=[dict(id=d.id,name=d.name,type=d.type,use=bool(d.use)) for d in prefs.devices])
+        self.execution.verify("after_project_material_append")
+        self.result["project_source_after_append"]=sha_file(SCENE)
+        need(self.result["project_source_after_append"]==SCENE_SHA,"Project source changed during append")
+
+    def guard(self):
+        factor_contract(self.factor,os.environ,FACTOR_AT_IMPORT)
+        if self.recipe is not None:need(digest(self.semantic())==self.recipe,"Fixed project fixture changed between jobs")
+        need(sha_file(SCENE)==SCENE_SHA,"Original project scene changed")
+        need(source_pins(self.execution.source_ref)==self.source_files,"Executed queue helper changed before release")
+        self.execution.verify("before_queue_engine_release")
+        ReadbackFixture.pre_close_guard(self)
+
+    def run(self):
+        self.build()
+        self.manager=CyclesReadback(self.bpy,self.np,self.cycles,self.scene,self.scene.view_layers[0],
+            max_pixels=FILM[0]*FILM[1],pre_close=self.guard)
+        with self.manager:
+            self.bpy.context.view_layer.update()
+            with self.bpy.context.temp_override(scene=self.scene,view_layer=self.scene.view_layers[0]):
+                self.bpy.context.view_layer.update()
+            semantic=self.semantic();self.recipe=digest(semantic)
+            self.result["fixed_semantic"]=semantic;self.result["fixed_semantic_sha256"]=self.recipe
+            def emit(row):
+                factor_contract(self.factor,os.environ,FACTOR_AT_IMPORT)
+                need(digest(self.semantic())==self.recipe,"Render changed fixed project inputs")
+                self.result["candidate"].append(row);self.at(row["label"]+".read")
+            last,rows,repeat=run_frames(self.manager,self.np,emit)
+            self.result["repeat"]=repeat;self.result["last_frame"]=frame_record(last,self.np)
+            path=self.out/"last_fields.npz";need(not path.exists(),"Preserve existing raw fields")
+            self.np.savez(path,**dict(zip(("rgba","aid","weight","team"),last)))
+            self.result["last_archive"]=dict(file=path.name,bytes=path.stat().st_size,
+                sha256=sha_file(path),logical_array_bytes=sum(v.nbytes for v in last))
+            need(path.stat().st_size<=28*2**20+4096,"Last-only raw archive exceeded bound")
+            del last
+        self.result.update(api_supported=True,manager_after_close=self.manager.stats())
+
+    def close(self):
+        try:
+            if self.manager is not None:self.result["manager_close"]=self.manager.close()
+        finally:
+            if self.gpu_saved is not None:
+                prefs=self.bpy.context.preferences.addons["cycles"].preferences
+                saved={(key,typ):use for key,typ,use in self.gpu_saved["devices"]}
+                for device in prefs.devices:
+                    if (device.id,device.type) in saved:device.use=saved[(device.id,device.type)]
+                prefs.compute_device_type=self.gpu_saved["type"]
+                current={(d.id,d.type):bool(d.use) for d in prefs.devices}
+                self.result["gpu_preferences_restored"]=(prefs.compute_device_type==self.gpu_saved["type"]
+                    and all(current.get(key)==use for key,use in saved.items()))
+                self.result["gpu_preference_restore_scope"]="Original backend and post-discovery use flags; discovery may add process-local device entries. User preferences are never saved."
+                need(self.result["gpu_preferences_restored"],"Process-local GPU preferences not restored")
+        super().close()
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    for name in ("out","start-token"):parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--source-ref",required=True);parser.add_argument("--factor",choices=("quarter","default"),required=True)
+    args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    factor_contract(args.factor,os.environ,FACTOR_AT_IMPORT)
+    native_args=sys.argv[:sys.argv.index("--")]
+    need("--debug-cycles" in native_args and any(native_args[i:i+2]==["--verbose","3"]
+        for i in range(len(native_args)-1)), "Actual named Cycles allocation logging required")
+    sources=source_pins(args.source_ref);budget=await_budget(args.start_token)
+    out=args.out.resolve();work=(ROOT/"_work/cataphract-fast-export-20261102").resolve()
+    need(out!=work and out.is_relative_to(work),"Owned numeric output required")
+    out.mkdir(parents=True,exist_ok=True);need(not any(out.iterdir()),"Preserve previous evidence")
+    from execution_inputs import ExecutionInputs
+    execution=ExecutionInputs(ROOT,args.source_ref,"lance_walk")
+    import bpy
+    import numpy as np
+    import cycles
+    official_signature(bpy,cycles)
+    fixture=QueueFixture(bpy,np,cycles,out,factor=args.factor,execution=execution)
+    fixture.source_files=sources
+    try:fixture.run()
+    except BaseException as error:fixture.result["errors"].append(dict(stage=fixture.result["stage"],error=repr(error)))
+    finally:
+        try:fixture.close()
+        except BaseException as error:fixture.result["cleanup_errors"].append(repr(error))
+    try:
+        execution.verify("after_queue_fixture_close")
+        need(source_pins(args.source_ref)==sources and sha_file(SCENE)==SCENE_SHA,"Queue source bookend changed")
+        factor_contract(args.factor,os.environ,FACTOR_AT_IMPORT)
+    except BaseException as error:fixture.result["errors"].append(dict(stage="source_bookend",error=repr(error)))
+    fixture.result.update(source_ref=args.source_ref,source_files=sources,hard_job_bytes=budget,
+        execution_inputs=execution.receipt(),quality_equivalence_verified=False,complete_bank=False,installed=False,
+        complete=bool(fixture.result["api_supported"] and fixture.result.get("cleanup",{}).get("complete")
+            and not fixture.result["errors"] and not fixture.result["cleanup_errors"]))
+    save(out/"API_PROBE.json",fixture.result)
+    need(fixture.result["complete"],"Project-material queue diagnostic incomplete; preserve API_PROBE.json")
+    save(out/"NATIVE_COMPLETE.json",dict(source_ref=args.source_ref,
+        api_probe_sha256=sha_file(out/"API_PROBE.json"),diagnostic_only=True,quality_equivalence_verified=False,
+        actual_queue_slots_require_supervisor_allocation_log=True))
+
+
+if __name__=="__main__":main()
+
