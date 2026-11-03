@@ -300,6 +300,61 @@ The asset-free material-sharing API probebcabf16 failed safely at
 branch_0.native_tree_copy: copying an embedded Material tree does not produce
 an assignable standalone Main node group in installed Blender4.4. The exact
 failed source and ownership evidence remain preserved; no source material was
-deleted to force cleanup. A supported native node-group operation is being
-tested before any actor/GPU integration. Evidence: variant_api_20261103T055757Z.
+deleted to force cleanup. Evidence: variant_api_20261103T055757Z.
 The45-minute installed/launch-verified acceptance remains open.
+
+## Native allocator, metadata and alternative-renderer evidence
+
+The public oneTBB constructor-only trialfb8cbcd8 completed under a3GiB hard
+Job cap, with all641 images/968,121,356 packed bytes/1761 node trees and original
+source guards preserved. Image-buffer eviction alone reduced private bytes by
+zero. One pinned CLEAN_ALL_BUFFERS call returned OK in0.016s and reduced private
+memory by217,329,664bytes (207.262MiB) and resident memory by207,253,504bytes
+(197.652MiB). This is a measured constructor-cache reduction, not a GPU fit
+result. The first worker launch failed before imports and was corrected by the
+actual repository-cwd entry regression; an intervening admission stop loaded no
+actor. Evidence: allocator_cache_3g_20261103T061827Z and
+allocator_cache_source/native_3g_audit/AUDIT.json. The explicit worker flagcb04d7b8
+runs this at most once after the first inactive-image sweep; default remains off.
+
+The native image-key oracle0e0f3f10 completed with every393 original seven-field
+key and every170 source-image digest input/result matching encoded-header
+predictions. Original761 key calls/492 image hashes, canonical bindings and
+source guards pass. It added no decoded getters, fast substitutions or retained
+encoded payloads. Observed constructor75.969s/whole process106.285s are not a
+fast-path benchmark. This establishes the actual corpus's metadata, allowing a
+separately verified lazy-metadata candidate; it does not yet change production.
+Evidence: image_key_oracle_20261103T064321Z/{numeric/ORACLE.json,numeric/RESULT.json}.
+
+The supported background-only node.group_make API now passes native6683f166.
+Four moved nodes, internal/outward edges, standalone assignment, editor/context
+restoration and source ownership all pass. All three synthetic materials and the
+group are removed with protected Main IDs and true reference counts unchanged.
+Two earlier native failures exposed editor restore ordering and Blender's public
+extra-user lifecycle; their diagnostics remain preserved. No visible window,
+asset, renderer or private ID flag was used. Real variant-material integration,
+actor image references, shared geometry and field quality remain unqualified.
+Evidence: native_group_fixed_20261103T064840Z.
+
+The finite Eevee-only1886e2eb trial completed four renders and cleanup under a
+3.5GiB configured Job cap (observed Job peak3.516GiB, recorded without rounding
+away the overshoot). Cold render20.031s; three warm renders0.438/0.438/0.468s
+for four contexts at1024x397. Whole process110.544s includes preparation and
+construction. No Cycles render or matched Cycles quality/speed comparison ran.
+Alpha, team, weight and occupancy repeat exactly, but sampled depth jumps by
+0.015625m at one pixel in every hot repeat, confirming native scalar R16F AOV
+precision loss. Built-in R32 Depth misses8205 covered pixels, so it cannot simply
+replace the filtered native field. Eevee is parked as a production alternative;
+its timing does not establish the45-minute target. Source/link/ownership guards
+pass. GPU measurements are device-wide, and monitor argv column provenance is
+retrospectively attested from the executed root command, not an original receipt.
+Evidence: eevee_only_20261103T062339Z and eevee_success_audit.
+
+The raw-field boundary3df8cf6e and PhaseExporter18ede567 now connect the actual
+bounded queue and canonical80-bank spool, with explicit source-frame to export
+index mapping and success-only external checkpoint responsibility. Original
+packet behavior is preserved in controls. Native all-facing shadow and closed
+phase-bank integration remain pending. The full592-view purge pilot initially
+stopped at admission with8.312GiB available versus9.25GiB required and no START
+issued; it was retried after memory recovered. This is not a failed render or
+permission to restart the old233/1504 production job. No installation occurred.
