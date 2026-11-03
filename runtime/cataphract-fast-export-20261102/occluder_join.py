@@ -6,6 +6,7 @@ Typed proofs are bounded and released one cohort at a time. Caller closes this
 adapter before changing pose/Main or closing its source capture.
 """
 from collections import defaultdict
+from dataclasses import dataclass
 import hashlib
 import json
 import time
@@ -21,6 +22,44 @@ LAYOUT = {"FLOAT":("value","f4",1),"INT":("value","i4",1),"INT8":("value","i1",1
     "BOOLEAN":("value","?",1),"FLOAT_VECTOR":("vector","f4",3),"FLOAT2":("vector","f4",2),
     "FLOAT_COLOR":("color","f4",4),"BYTE_COLOR":("color_srgb","f4",4),
     "INT16_2D":("value","i2",2),"INT32_2D":("value","i4",2)}
+
+
+@dataclass(frozen=True)
+class RenderDescriptor:
+    key: str
+    prototype: object
+    facing_anchor: str
+    logical_assignments: tuple
+    already_baked_coords_and_materials: bool = True
+
+
+def descriptor_coverage(records, case_descriptors, expected):
+    """Verify typed logical coverage without consulting consumed RNA objects."""
+    def valid(part):
+        return (type(part) is tuple and len(part)==2 and type(part[0]) is str and bool(part[0])
+            and type(part[1]) is tuple and all(type(pointer) is int and pointer>=0 for pointer in part[1]))
+    if set(case_descriptors)!=set(expected):raise RuntimeError("Descriptor case coverage differs")
+    for key,record in records.items():
+        if type(record) is not RenderDescriptor:raise RuntimeError("Typed render descriptor required")
+        assignments=record.logical_assignments
+        if (type(key) is not str or not key or record.key!=key or record.prototype is None
+                or type(assignments) is not tuple or not assignments or not all(map(valid,assignments))
+                or len(set(assignments))!=len(assignments)
+                or record.facing_anchor not in {name for name,_ in assignments}
+                or record.already_baked_coords_and_materials is not True):
+            raise RuntimeError("Invalid prepared render descriptor")
+    used=set()
+    for key,ids in case_descriptors.items():
+        if type(ids) is not tuple or ids!=tuple(sorted(set(ids))) or set(ids)-set(records):
+            raise RuntimeError("Unknown/duplicate/noncanonical render descriptor IDs")
+        assignments=[part for descriptor in ids for part in records[descriptor].logical_assignments]
+        if (not all(map(valid,expected[key])) or len(assignments)!=len(set(assignments))
+                or len(expected[key])!=len(set(expected[key]))
+                or set(assignments)!=set(expected[key])):
+            raise RuntimeError("Descriptor logical assignment coverage differs: "+key)
+        used.update(ids)
+    if used!=set(records):raise RuntimeError("Unreferenced render descriptor")
+    return True
 
 
 def digest(array): return hashlib.sha256(np.ascontiguousarray(array)).hexdigest()
@@ -299,6 +338,7 @@ class OccluderJoin:
         self.diagnostic = diagnostic
         self.plan = plan_hidden(capture.cases,tuple(render_keys))
         self.owner = OwnedIDs(bpy); self.descriptors,self.semantic,self.cache = {},{},{}
+        self.render_descriptors,self.case_descriptors = {},{}
         self.tile_mats,self.mask_mode = {},"native"
         self.coordinates,self.points,self.coordinate_matrices = capture.coordinates,capture.points,capture.coordinate_matrices
         self.coordinate_by_copy = {ob.as_pointer():key for key,(_,ob) in self.coordinates.items()}
@@ -395,7 +435,7 @@ class OccluderJoin:
         self._emit('normal_domain_partition',dict(members=[dict(name=name,materials=list(mats),
             source_ordinal=ordinals[name],normal_features=normal_features(parts[(name,mats)])) for name,mats in parts]))
         frames={key:matrix_key(obj.matrix_world) for key,obj in parts.items() if not reasons[key]}
-        joined, consumed, groups = {},set(),[]
+        joined, consumed, groups, records = {},set(),[],{}
         for cohort in normal_domain_cohorts(self.plan["part_cohorts"],parts):
             eligible = [key for key in cohort if not reasons[key]]
             buckets = []
@@ -408,6 +448,7 @@ class OccluderJoin:
             for bucket in buckets:
                 if len(bucket) < 2: continue
                 objects = [parts[key] for key in bucket]
+                assignments=tuple(bucket)  # Preserve original identities before the join consumes objects.
                 group_id="cohort_"+str(len(groups))
                 details=dict(group=group_id,join_strategy='exact_matrix_identity_local_frame',
                     members=[dict(name=name,materials=list(mats),source_ordinal=ordinals[name],
@@ -439,11 +480,15 @@ class OccluderJoin:
                     for key in bucket: joined[key] = group_id
                     consumed.update(bucket)
                     self.descriptors[group_id] = (active,)
+                    records[group_id]=RenderDescriptor(group_id,active,assignments[0][0],assignments)
                     groups.append(dict(id=group_id,names=[name for name,_ in bucket],proof=proof))
                     self._emit('passed',dict(details,proof=proof))
                 except BaseException as error:self._failed(details,error);raise
         for key,obj in parts.items():
-            if key not in consumed: self.descriptors["piece_"+str(len(self.descriptors))] = (obj,)
+            if key not in consumed:
+                descriptor="piece_"+str(len(self.descriptors))
+                self.descriptors[descriptor] = (obj,)
+                records[descriptor]=RenderDescriptor(descriptor,obj,key[0],(key,))
         by_key = {key:joined.get(key) for key in parts}
         for descriptor,objects in self.descriptors.items():
             for key,obj in parts.items():
@@ -461,6 +506,11 @@ class OccluderJoin:
                 for name in TAGS:
                     tag = obj.data.attributes.get(name)
                     if tag: obj.data.attributes.remove(tag)
+        verified_cases={key:tuple(ids) for key,ids in case_descriptors.items()}
+        expected={key:tuple((name,material_key(cases[key],name)) for name in hidden)
+                  for key,hidden in self.plan["hidden"].items()}
+        descriptor_coverage(records,verified_cases,expected)
+        self.render_descriptors,self.case_descriptors=records,verified_cases
         self._built = True
         return dict(complete=True,native_geometry_verified=True,source_frame=self.frame,source_hidden_sets=len(self.plan["families"]),
             source_material_assignments=self.plan["source_material_assignments"],
@@ -476,6 +526,7 @@ class OccluderJoin:
 
     def close(self):
         if self._closed: return dict(complete=True,already_closed=True,remaining_owned_ids=0)
+        self.render_descriptors.clear(); self.case_descriptors.clear()
         result = self.owner.close()
         self.descriptors.clear(); self.cache.clear(); self.tile_mats.clear(); self.semantic.clear()
         self.points,self.coordinate_matrices,self.coordinates,self.capture = {},{},{},None

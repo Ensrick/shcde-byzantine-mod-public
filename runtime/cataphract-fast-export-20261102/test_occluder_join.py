@@ -1,6 +1,7 @@
 """Planner/typed record/worker lifecycle boundaries; no Blender/native render."""
 import ast
 import copy
+from dataclasses import FrozenInstanceError, replace
 import importlib.util
 import json
 from pathlib import Path
@@ -476,6 +477,158 @@ R92_Cataphract_R83_Full_Original_boots R97_R72_10_00 R97_R72_10_01""".split()
         budget = [n.lineno for n in ast.walk(main) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id == "validate_budget"]
         execution = [n.lineno for n in ast.walk(main) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id == "ExecutionInputs"]
         self.assertLess(budget[0],imports[0]); self.assertLess(budget[0],execution[0])
+
+
+class RenderDescriptorTests(unittest.TestCase):
+    def fixture(self):
+        class Prototype:
+            def __getattribute__(self, name):
+                if name in {"name", "data", "matrix_world", "as_pointer"}:
+                    raise AssertionError("Coverage consulted native prototype state")
+                return object.__getattribute__(self, name)
+        prototype, single = Prototype(), Prototype()
+        joined = subject.RenderDescriptor("joined", prototype, "body", (("body", (101,)), ("helmet", (102,))))
+        piece = subject.RenderDescriptor("piece", single, "plume", (("plume", (103,)),))
+        records = dict(joined=joined, piece=piece)
+        cases = dict(core=("joined", "piece"), other=("joined",))
+        expected = dict(core=joined.logical_assignments+piece.logical_assignments, other=joined.logical_assignments)
+        return records, cases, expected
+
+    def test_frozen_records_retain_exact_prototype_anchor_and_original_assignments(self):
+        records, cases, expected = self.fixture()
+        record = records["joined"]
+        self.assertIs(record.prototype, records["joined"].prototype)
+        self.assertEqual(record.facing_anchor, "body")
+        self.assertEqual(record.logical_assignments, (("body", (101,)), ("helmet", (102,))))
+        self.assertIs(record.already_baked_coords_and_materials, True)
+        for name,value in (("key", "other"), ("prototype", object()), ("facing_anchor", "helmet"),
+                           ("logical_assignments", ()), ("already_baked_coords_and_materials", False)):
+            with self.subTest(field=name), self.assertRaises(FrozenInstanceError):setattr(record, name, value)
+        self.assertIs(subject.descriptor_coverage(records, cases, expected), True)
+        self.assertIs(subject.descriptor_coverage(records, cases, expected), True)
+
+    def test_coverage_refuses_near_valid_records_and_case_assignment_mismatches(self):
+        records, cases, expected = self.fixture()
+        joined, piece = records["joined"], records["piece"]
+        faults = [
+            ("wrong mapping key", dict(records, joined=replace(joined, key="wrong")), cases, expected),
+            ("untyped record", dict(records, joined=NS(**vars(joined))), cases, expected),
+            ("missing prototype", dict(records, joined=replace(joined, prototype=None)), cases, expected),
+            ("foreign anchor", dict(records, joined=replace(joined, facing_anchor="missing")), cases, expected),
+            ("unbaked", dict(records, joined=replace(joined, already_baked_coords_and_materials=False)), cases, expected),
+            ("truthy flag", dict(records, joined=replace(joined, already_baked_coords_and_materials=1)), cases, expected),
+            ("empty assignments", dict(records, joined=replace(joined, logical_assignments=())), cases, expected),
+            ("mutable assignments", dict(records, joined=replace(joined, logical_assignments=list(joined.logical_assignments))), cases, expected),
+            ("duplicate own assignment", dict(records, joined=replace(joined, logical_assignments=joined.logical_assignments*2)), cases, expected),
+            ("missing case", records, dict(core=cases["core"]), expected),
+            ("mutable IDs", records, dict(cases, core=list(cases["core"])), expected),
+            ("unsorted IDs", records, dict(cases, core=("piece", "joined")), expected),
+            ("duplicate IDs", records, dict(cases, core=("joined", "joined", "piece")), expected),
+            ("unknown ID", records, dict(cases, core=("joined", "piece", "unknown")), expected),
+            ("missing original", records, dict(cases, core=("joined",)), expected),
+            ("wrong material identity", records, cases, dict(expected, core=(("body", (999,)),)+expected["core"][1:])),
+            ("extra original", records, cases, dict(expected, core=expected["core"]+(("extra", (104,)),))),
+            ("duplicate expected", records, cases, dict(expected, core=expected["core"]+(expected["core"][0],))),
+            ("duplicate across records", dict(records, piece=replace(piece, facing_anchor="body", logical_assignments=(joined.logical_assignments[0],))), cases, expected),
+            ("unreferenced record", dict(records, unused=subject.RenderDescriptor("unused", object(), "unused", (("unused", (104,)),))), cases, expected),
+            ("float pointer", dict(records, joined=replace(joined, logical_assignments=(("body", (101.0,)), ("helmet", (102,))))), cases, expected),
+            ("float expected pointer", records, cases, dict(expected, core=(("body", (101.0,)),)+expected["core"][1:])),
+            ("mutable material slots", dict(records, joined=replace(joined, logical_assignments=(("body", [101]), ("helmet", (102,))))), cases, expected),
+            ("missing original name", dict(records, joined=replace(joined, facing_anchor="", logical_assignments=(("", (101,)), ("helmet", (102,))))), cases, expected),
+            ("negative material pointer", dict(records, piece=replace(piece, logical_assignments=(("plume", (-1,)),))), cases, expected),
+            ("empty descriptor key", {"":replace(joined, key=""), "piece":piece}, dict(core=("", "piece"), other=("",)), expected),
+        ]
+        zero_piece = replace(piece, logical_assignments=(("plume", (0,)),))
+        zero_records = dict(records, piece=zero_piece)
+        zero_expected = dict(expected, core=joined.logical_assignments+zero_piece.logical_assignments)
+        self.assertTrue(subject.descriptor_coverage(zero_records, cases, zero_expected))
+        faults.extend([
+            ("bool pointer aliasing zero", dict(records, piece=replace(piece, logical_assignments=(("plume", (False,)),))), cases, zero_expected),
+            ("bool expected pointer aliasing zero", zero_records, cases,
+             dict(zero_expected, core=joined.logical_assignments+(("plume", (False,)),))),
+        ])
+        for name,actual_records,actual_cases,actual_expected in faults:
+            with self.subTest(fault=name), self.assertRaises(RuntimeError):
+                subject.descriptor_coverage(actual_records, actual_cases, actual_expected)
+
+    def test_actual_build_captures_logical_keys_before_join_and_publishes_only_after_proofs(self):
+        tree = ast.parse((HERE/"occluder_join.py").read_bytes())
+        owner = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "OccluderJoin")
+        build = next(n for n in owner.body if isinstance(n, ast.FunctionDef) and n.name == "build")
+        calls = [n for n in ast.walk(build) if isinstance(n, ast.Call)]
+        capture = next(n for n in ast.walk(build) if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "assignments" for t in n.targets))
+        join = next(n for n in calls if isinstance(n.func, ast.Attribute) and n.func.attr == "_join_common")
+        coverage = next(n for n in calls if isinstance(n.func, ast.Name) and n.func.id == "descriptor_coverage")
+        publication = next(n for n in ast.walk(build) if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Attribute) and t.attr == "render_descriptors" for target in n.targets for t in ast.walk(target)))
+        built = next(n for n in ast.walk(build) if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Attribute) and t.attr == "_built" for t in n.targets))
+        self.assertEqual(ast.unparse(capture.value), "tuple(bucket)")
+        self.assertLess(capture.lineno, join.lineno)
+        self.assertLess(coverage.lineno, publication.lineno)
+        self.assertLess(publication.lineno, built.lineno)
+        self.assertEqual({n.attr for target in publication.targets for n in ast.walk(target)
+                          if isinstance(n, ast.Attribute)}, {"render_descriptors", "case_descriptors"})
+        for call in calls:
+            if ((isinstance(call.func, ast.Name) and call.func.id == "compare_records")
+                    or (isinstance(call.func, ast.Attribute) and call.func.attr == "remove")):
+                self.assertLess(call.lineno, coverage.lineno)
+        # Evaluate the actual joined-record constructor with no accessible source
+        # objects: anchor and memberships must come from pre-join primitive keys.
+        record_call = next(n for n in calls if isinstance(n.func, ast.Name) and n.func.id == "RenderDescriptor"
+                           and isinstance(n.args[0], ast.Name) and n.args[0].id == "group_id")
+        records, _, _ = self.fixture()
+        prototype = records["joined"].prototype
+        assignments = records["joined"].logical_assignments
+        result = eval(compile(ast.Expression(record_call), "<actual joined record>", "eval"),
+            dict(RenderDescriptor=subject.RenderDescriptor, group_id="joined", active=prototype, assignments=assignments))
+        self.assertIs(result.prototype, prototype)
+        self.assertEqual(result.facing_anchor, assignments[0][0])
+        self.assertIs(result.logical_assignments, assignments)
+        # Execute the actual final gate/publication statements. A refused proof
+        # must leave both public typed maps empty, even after earlier local work.
+        adapter = NS(render_descriptors={}, case_descriptors={}, _built=False)
+        def refuse(*args):raise RuntimeError("Injected descriptor coverage refusal")
+        statements = ast.fix_missing_locations(ast.Module(body=[ast.Expr(coverage), publication, built], type_ignores=[]))
+        with self.assertRaisesRegex(RuntimeError, "coverage refusal"):
+            exec(compile(statements, "<actual typed publication gate>", "exec"), dict(self=adapter,
+                descriptor_coverage=refuse, records=records, verified_cases={}, expected={}))
+        self.assertEqual(adapter.render_descriptors, {})
+        self.assertEqual(adapter.case_descriptors, {})
+        self.assertFalse(adapter._built)
+
+    def test_failed_close_clears_typed_references_before_owner_and_keeps_retry_identity(self):
+        records, cases, _ = self.fixture()
+        adapter = subject.OccluderJoin.__new__(subject.OccluderJoin)
+        adapter._closed = False
+        adapter.render_descriptors, adapter.case_descriptors = records, cases
+        for name in ("descriptors", "cache", "tile_mats", "semantic", "points", "coordinate_matrices", "coordinates"):
+            setattr(adapter, name, {"retained": object()})
+        adapter.capture = capture = object()
+        test = self
+        class Owner:
+            def __init__(self):self.calls, self.owned = 0, {"objects": {11}}
+            def close(self):
+                self.calls += 1
+                test.assertEqual(adapter.render_descriptors, {})
+                test.assertEqual(adapter.case_descriptors, {})
+                if self.calls == 1:raise RuntimeError("Injected owned close refusal")
+                self.owned["objects"].clear()
+                return dict(complete=True, remaining_owned_ids=0)
+        adapter.owner = original_owner = Owner()
+        with self.assertRaisesRegex(RuntimeError, "owned close refusal"):adapter.close()
+        self.assertIs(adapter.owner, original_owner)
+        self.assertEqual(original_owner.owned["objects"], {11})
+        self.assertIs(adapter.capture, capture)
+        self.assertFalse(adapter._closed)
+        self.assertTrue(adapter.close()["complete"])
+        self.assertIs(adapter.owner, original_owner)
+        self.assertTrue(adapter._closed)
+        self.assertIsNone(adapter.capture)
+        self.assertEqual(adapter.descriptors, {})
+        self.assertTrue(adapter.close()["already_closed"])
+        self.assertEqual(original_owner.calls, 2)
 
 
 class NormalDomainPartitionTests(unittest.TestCase):
