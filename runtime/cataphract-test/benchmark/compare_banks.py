@@ -279,7 +279,7 @@ def main():
             save(restore / "new-files.json", rows)
             save(out / "RESTORE_EXPECTED_TARGETS.json", {"Game": str(game), "Rows": [r for r in expected["Rows"]
                                                         if Path(r["Target"]).relative_to(game).as_posix() in absent]})
-            require(command([sys.executable, "-I", "-B", REPO / "tools/abi/install_abi_migration.py", "--game", game,
+            require(command([sys.executable, "-E", "-s", "-B", REPO / "tools/abi/install_abi_migration.py", "--game", game,
                              "--bundle", restore, "--expected-targets", out / "RESTORE_EXPECTED_TARGETS.json",
                              "--receipt-dir", out / "restore-receipts"], "restore_install") == 0, "DDS restoration installer failed")
         require(not missing(), "DDS bank restoration incomplete")
@@ -296,7 +296,7 @@ def main():
                     "Initial runner admission refused; no bank withdrawal")
         for row in restore_rows:
             require(sha(row["source"]) == row["sha256"].lower(), "Sealed restoration asset changed")
-        require(command([sys.executable, "-I", "-B", REPO / "tools/abi/rollback_abi_migration.py", "--receipt",
+        require(command([sys.executable, "-E", "-s", "-B", REPO / "tools/abi/rollback_abi_migration.py", "--receipt",
                          out / "DERIVED_WITHDRAWAL_NOT_HISTORICAL_RECEIPT.json"], "withdraw") == 0, "Bank withdrawal failed")
         require(len(missing()) == 233, "Whole bank was not withdrawn")
         trial("png", "g0")
