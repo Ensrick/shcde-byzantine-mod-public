@@ -56,17 +56,22 @@ def compare_state(candidate,stock,state,np):
 
 def qualify_reuse(stats,records):
     need(len(records)==3 and [tuple(r["extent"]) for r in records]==list(FILMS),"All three actual variable films required")
-    need(stats["constructors"]==stats["created_outer_sessions"]==1 and stats["freed_outer_sessions"]==0,
-         "Expected one persistent engine/outer session before scope close")
+    need(stats["created_outer_sessions"]==1 and stats["freed_outer_sessions"]==0,
+         "Expected one persistent outer session before scope close")
     need(stats["native_renders"]==stats["official_finishes"]==stats["official_updates"]==3,
          "Exactly three separate official jobs required")
     need(len(stats["live_outer_session_handles"])==1 and not stats["cleanup_errors"],"Expected one live outer session")
     for name in ("engine_pointer","constructor_generation","outer_session_handle"):
         need(len({r[name] for r in records})==1 and records[0][name]!=0,"Actual engine/outer handle changed: "+name)
+    generations=sorted({r["constructor_generation"] for r in records});total=stats["constructors"]
+    need(type(total) is int and total>0 and all(type(g) is int and 0<g<=total for g in generations),
+         "Rendered generation exceeds actual constructor inventory")
     need(records[0]["outer_session_handle"]==stats["live_outer_session_handles"][0],"Live session bookkeeping differs")
-    return dict(one_engine_instance_observed=True,one_outer_session_handle_observed=True,
+    return dict(one_rendered_engine_instance_observed=True,one_outer_session_handle_observed=True,
+        total_initializer_calls=total,rendered_initializer_generations=generations,
+        initializer_generations_without_render_receipts=total-len(generations),initializer_call_cause_observed=False,
         inner_session_reuse_directly_observed=False,hardware_blas_reuse_proven=False,
-        scope="Outer BlenderSession identity across three separate jobs, not internal Cycles Session/BLAS")
+        scope="One actual rendered engine pointer/initializer generation and outer BlenderSession across three separate jobs. Counter constructors counts __init__ invocations, not distinct engine instances. Other initializer generations have no render receipts; their causes and internal Cycles Session/BLAS are not observed")
 
 
 class ReadbackFixture(Fixture):

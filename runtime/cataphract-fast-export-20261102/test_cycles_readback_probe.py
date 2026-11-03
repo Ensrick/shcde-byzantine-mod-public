@@ -69,10 +69,10 @@ class ProbeTests(unittest.TestCase):
 
     def test_reuse_requires_generation_handle_all_jobs_and_no_premature_free(self):
         proof=subject.qualify_reuse(stats(),records())
-        self.assertTrue(proof["one_engine_instance_observed"]);self.assertFalse(proof["hardware_blas_reuse_proven"])
+        self.assertTrue(proof["one_rendered_engine_instance_observed"]);self.assertFalse(proof["hardware_blas_reuse_proven"])
         for fault in ("ctor","free","updates","live","errors","generation","pointer","session","film","missing"):
             s,r=stats(),records()
-            if fault=="ctor":s["constructors"]=2
+            if fault=="ctor":s["constructors"]=0
             elif fault=="free":s["freed_outer_sessions"]=1
             elif fault=="updates":s["official_updates"]=2
             elif fault=="live":s["live_outer_session_handles"]=[78]
@@ -81,6 +81,35 @@ class ProbeTests(unittest.TestCase):
                 r[1][{"generation":"constructor_generation","pointer":"engine_pointer","session":"outer_session_handle"}[fault]]+=1
             elif fault=="film":r[1]["extent"]=(32,24)
             else:r.pop()
+            with self.subTest(fault=fault),self.assertRaises(RuntimeError):subject.qualify_reuse(s,r)
+
+    def test_actual_676_two_initializer_calls_one_rendered_generation_is_qualified_and_reported(self):
+        # Measured676 readback_api_20261103T130330Z: no render receipt for init1,
+        # all3 renders used generation2, one native create, zero pre-close frees.
+        s,r=stats(),records();s["constructors"]=2
+        for row in r:row.update(constructor_generation=2,constructors=2,
+            engine_pointer=2696129262600,outer_session_handle=2696128008384)
+        s["live_outer_session_handles"]=[2696128008384]
+        proof=subject.qualify_reuse(s,r)
+        self.assertEqual(proof["total_initializer_calls"],2)
+        self.assertEqual(proof["rendered_initializer_generations"],[2])
+        self.assertEqual(proof["initializer_generations_without_render_receipts"],1)
+        self.assertFalse(proof["initializer_call_cause_observed"])
+        self.assertFalse(proof["inner_session_reuse_directly_observed"])
+
+    def test_two_actual_rendered_generations_refuse_even_if_pointer_was_recycled(self):
+        s,r=stats(),records();s["constructors"]=2
+        r[1]["constructor_generation"]=2
+        with self.assertRaisesRegex(RuntimeError,"constructor_generation"):subject.qualify_reuse(s,r)
+
+    def test_session_recreate_or_intermediate_free_refuses_with_extra_unrendered_init(self):
+        for fault in ("recreate","free","invalid_generation"):
+            s,r=stats(),records();s["constructors"]=2
+            for row in r:row["constructor_generation"]=2
+            if fault=="recreate":s["created_outer_sessions"]=2
+            elif fault=="free":s["freed_outer_sessions"]=1
+            else:
+                for row in r:row["constructor_generation"]=3
             with self.subTest(fault=fault),self.assertRaises(RuntimeError):subject.qualify_reuse(s,r)
 
     def test_flow_collects_stock_first_then_three_separate_jobs_in_one_manager(self):
