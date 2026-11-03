@@ -410,6 +410,37 @@ def legacy_owned_preflight(owner, now):
         before_owned_reference_mutation=True)
 
 
+def scene_reference_diagnostic(scene, bpy):
+    incoming = bpy.data.user_map(subset={scene}).get(scene, set())
+    if len(incoming) > 64:
+        raise RuntimeError("Scene reference diagnostic exceeds64 incoming owners")
+    return dict(pointer=scene.as_pointer(), users=int(scene.users), fake=bool(scene.use_fake_user),
+        extra=bool(scene.use_extra_user), incoming_owners=sorted(value.as_pointer() for value in incoming),
+        scope="Public users/extra flag and incoming Main-owner SET; private EXTRAUSER_SET is not read")
+
+
+def source_state_diagnostic(before, actual, expected):
+    """Bounded canonical diagnostics; never repair or admit a differing field."""
+    encoded = json.dumps(dict(before=before, actual=actual, expected=expected), allow_nan=False)
+    if len(encoded.encode("utf-8")) > 1024**2:
+        raise RuntimeError("Protected SourceState diagnostic exceeds1MiB")
+    values = json.loads(encoded); differences = {}
+    def compare(left, right, path, rows):
+        if len(rows) >= 512:
+            raise RuntimeError("Protected SourceState diagnostic exceeds512 differences")
+        if isinstance(left, dict) and isinstance(right, dict) and left.keys() == right.keys():
+            for key in left: compare(left[key], right[key], path + [key], rows)
+        elif isinstance(left, list) and isinstance(right, list) and len(left) == len(right):
+            for index, (a, b) in enumerate(zip(left, right)): compare(a, b, path + [index], rows)
+        elif type(left) is not type(right) or left != right:
+            rows.append(dict(path=path, left=left, right=right))
+    for name in ("before", "expected"):
+        rows = []; compare(values[name], values["actual"], [], rows); differences[name + "_versus_actual"] = rows
+    return dict(complete=True, original_source_exact=not differences["before_versus_actual"],
+        assumed_source_exact=not differences["expected_versus_actual"], differences=differences,
+        comparison_scope="Exact canonical existing SourceState values; no user-count adjustment or tolerance")
+
+
 def api_fixture(args, out, bpy, pins, execution):
     """Asset-free proof of tracked existing AOV construction/removal only."""
     from hybrid_batch_probe import pin_sources
@@ -433,9 +464,11 @@ def api_fixture(args, out, bpy, pins, execution):
     factory_scene = bpy.context.scene
     factory_users = factory_scene.users
     factory_owners = set(bpy.data.user_map(subset={factory_scene}).get(factory_scene, set()))
+    factory_reference_before = scene_reference_diagnostic(factory_scene, bpy)
     scene = source = copy = scope = None
     result = dict(schema="cat-shield-observation-api/1", complete=False, render_attempts=0,
         source_ref=args.source_ref, official_source=official, errors=[], cleanup_errors=[], original_assets_written=False)
+    result["factory_reference_before"] = factory_reference_before
     try:
         scene = owner.own("scenes", bpy.data.scenes.new("CAT_Shield_Observation_API")); owner.scene = scene
         # Causal negative: this is the exact failed outside-context creation.
@@ -478,6 +511,8 @@ def api_fixture(args, out, bpy, pins, execution):
         expected = json.loads(json.dumps(owner.protected))
         for row in expected["scenes"]:
             if row["pointer"] == pointer(factory_scene): row["users"] += 1
+        result["factory_reference_after_legacy"] = scene_reference_diagnostic(factory_scene, bpy)
+        result["legacy_source_state_diagnostic"] = source_state_diagnostic(owner.protected, current, expected)
         result["legacy_release_preflight"] = dict(factory_scene=pointer(factory_scene),
             actual_users=factory_scene.users, expected_users=factory_users + 1,
             actual_incoming_owners=sorted(pointer(x) for x in bpy.data.user_map(subset={factory_scene}).get(factory_scene, set())),

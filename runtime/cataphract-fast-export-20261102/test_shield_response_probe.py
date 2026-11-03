@@ -250,4 +250,36 @@ class ContextContractTests(unittest.TestCase):
             subject.legacy_owned_preflight(owner, {})
 
 
+class ReferenceDiagnosticTests(unittest.TestCase):
+    def test_placeholder_count_difference_is_reported_without_admission(self):
+        before = {"scenes": [dict(pointer=11, users=1, fake=False)]}
+        actual = copy.deepcopy(before); expected = copy.deepcopy(before); expected["scenes"][0]["users"] = 2
+        report = subject.source_state_diagnostic(before, actual, expected)
+        self.assertTrue(report["complete"]); self.assertTrue(report["original_source_exact"])
+        self.assertFalse(report["assumed_source_exact"])
+        self.assertEqual(report["differences"]["expected_versus_actual"],
+            [dict(path=["scenes", 0, "users"], left=2, right=1)])
+        self.assertEqual(expected["scenes"][0]["users"], 2)
+
+    def test_public_scene_diagnostic_retains_set_and_count_as_distinct_values(self):
+        class Value:
+            def __init__(self, pointer): self.p = pointer
+            def as_pointer(self): return self.p
+        scene = Value(10); scene.users = 1; scene.use_extra_user = True; scene.use_fake_user = False
+        owners = {Value(22), Value(21)}
+        report = subject.scene_reference_diagnostic(scene, NS(data=NS(user_map=lambda **kw: {scene: owners})))
+        self.assertEqual(report["users"], 1); self.assertTrue(report["extra"])
+        self.assertEqual(report["incoming_owners"], [21, 22])
+
+    def test_actual_888_guard_predicate_is_unchanged(self):
+        path = "runtime/cataphract-fast-export-20261102/shield_response_probe.py"
+        old = subprocess.check_output(["git", "show", "888afc42e9c694efa76677fe113c61d34dbb2502:" + path], cwd=HERE.parents[1])
+        def guard(source):
+            fn = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "api_fixture")
+            return next(n.test for n in ast.walk(fn) if isinstance(n, ast.If) and any(
+                isinstance(x, ast.Constant) and x.value == "Legacy borrowed Scene reference lacks exact source/context/ownership proof"
+                for statement in n.body for x in ast.walk(statement)))
+        self.assertEqual(ast.dump(guard(old)), ast.dump(guard((HERE / "shield_response_probe.py").read_bytes())))
+
+
 if __name__ == "__main__": unittest.main()
