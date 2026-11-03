@@ -4,9 +4,10 @@
 has been installed. The stopped full export and its233/1504 completed poses,
 source scenes, approved actions and appearances are preserved.
 
-All native runs below used one hidden owned Blender4.4.0 child, GPU Cycles64
-unless explicitly marked Eevee, two CPU cores, and a6GiB Windows Job commit
-cap installed before asset imports. Host physical/system commit floors were
+The initial four native runs used one hidden owned Blender4.4.0 child, GPU
+Cycles64 unless explicitly marked Eevee, two CPU cores, and a6GiB Windows Job
+commit cap installed before asset imports. Later trials record their smaller
+individual caps below. Host physical/system commit floors were
 4GiB. GPU/driver allocations are outside the Job cap. Output verification is
 separate from a successful child exit.
 
@@ -414,3 +415,39 @@ sharing; bounded post-release allocator cleanup is a hypothesis, not a proven
 fix. Original approved assets and the stopped233/1504 production bank remain
 preserved. No complete new-render592-view pose, full export, install or launch
 verification has been claimed.
+
+
+## Closed material field proof and pressure follow-up
+
+The corrected1df4eef4 material-union experiment completes five unchanged-film
+PBR2x/64-sample renders. The36,670-vertex/72,728-triangle target shares one
+DATA-bound mesh across two finishes instead of two; actual instance users,
+source guards, image bindings, execution pins and full ownership cleanup pass.
+Alpha, authored team and occupancy are exact. RGB/depth differences remain at
+original-repeat scale; half-color changes are adjacent codes and depth changes
+at most1mm at encoding boundaries. This is not bit equality, hardware BLAS
+observation, a complete-bank quality verdict or a45-minute measurement.
+Warm renders: reference0.547s, candidate0.531/0.531s, reference bookend0.562s.
+Whole100.727s, peak Job4,379,316,224bytes under5.25GiB.
+Evidence: variant_fields_fixed_20261103T090936Z. Earlier final JSON serialization
+failure is preserved separately; it did not alter render math or source art.
+
+The corrected9faa5d63 actual occluder constructor trial passes strict geometry,
+source/image/Exec/pin and cleanup bookends, but joins zero cohorts:80→80meshes,
+283,492vertices/538,398triangles unchanged. This is preservation proof with no
+performance reduction. Grouping by exact existing source/material use membership
+is now a separate candidate; unsupported shaders/transforms remain retained.
+Evidence: occluder_fixed_20261103T090426Z; whole185.880s, Job2,733,113,344bytes.
+
+The explicit finite0f5a6cd7 pressure-cleanup trial improves progress but still
+fails:19 completed renders/448 of592 CLY views, then native exit11 during image
+loading in render20. Nineteen TBBMALLOC_OK calls cost0.077s in total and reclaim
+29.05–198.97MiB private commit immediately (median70.51MiB). These are transient
+repeated savings; after-clean private grows5025.92→5260.13MiB. Parent private
+peak5.24273GiB; resident peak3.35238GiB; host free minimum7.55254GiB. Configured
+cap remains5.25GiB, while final Job high-water5.28950GiB is recorded explicitly.
+The last named4MiB device allocation succeeds; exact failing allocation is
+unidentified. No final MANIFEST/source/image/Exec/pool-close proof exists for
+this failed run. No installation occurred. Live duplicated asset residency is
+the next measured target; another cap increase is not planned.
+Evidence: full_pressure32_20261103T091540Z.
