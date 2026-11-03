@@ -163,6 +163,30 @@ class FakeExecutionInputs:
 
 
 class WorkerTests(unittest.TestCase):
+    def test_action_backend_stays_live_across_all_snapshots_and_guards_once_before_stock_controls(self):
+        events=[];entry={"actual_entry_bundle":"controlled boundary"};self_test=self
+        class Capture(FakeCapture):
+            active=False
+            def snapshot(self,frame):events.append(("snapshot",frame,self.active));super().snapshot(frame)
+            def stream_views(self,*args,**kwargs):
+                self_test.assertTrue(self.active);events.append(("stream",self.phase));return super().stream_views(*args,**kwargs)
+            def direct_reference(self,*args,**kwargs):
+                self_test.assertFalse(self.active);return super().direct_reference(*args,**kwargs)
+        class Scope:
+            def __init__(self,cap,mode,guard,proof):
+                self.cap,self.guard=cap,guard;self.record={};self_test.assertIs(proof,entry)
+            def __enter__(self):self.cap.active=True;events.append(("open",self.cap.phase));return self
+            def __exit__(self,*args):
+                self.guard();events.append(("close",self.cap.phase));self.cap.active=False;self.record["complete"]=True
+        cap=Capture()
+        with tempfile.TemporaryDirectory() as directory:
+            result,_,_=self.experiment(directory,cap,reuse_cycle=True,backend_scope_factory=Scope,
+                backend_pre_close=lambda:events.append(("guard",cap.phase)),backend_scope_lifetime="action",backend_entry_policy=entry)
+        self.assertTrue(result['complete'],result);self.assertEqual(len(result['render_backends']),1)
+        self.assertEqual(events,[("snapshot",96,False),("open",96),("stream",96),
+            ("snapshot",97,True),("stream",97),("snapshot",96,True),("stream",96),("guard",96),("close",96)])
+        self.assertTrue(all(p['backend_scope_total_seconds'] is None for p in result['passes']))
+
     def test_backend_scope_covers_each_phase_stream_and_closes_before_snapshots_and_stock_controls(self):
         events=[];clock=[0.]
         class Capture(FakeCapture):

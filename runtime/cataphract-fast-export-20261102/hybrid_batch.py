@@ -385,8 +385,11 @@ class _Pool:
                     ownership_receipts=self._cleanup_records, render_catalog=catalog_cleanup)
 
     def snapshot(self, frame):
-        if getattr(self,"render_backend",None) is not None:
-            raise RuntimeError("Close the active render backend before snapshot deletion")
+        backend=getattr(self,"render_backend",None)
+        if backend is not None:
+            if getattr(backend,"allows_pose_transition",False) is not True:
+                raise RuntimeError("Close the active render backend before snapshot deletion")
+            backend.begin_pose(frame)
         if self._closed:
             raise RuntimeError("Closed pool cannot snapshot")
         self._release_meshes(frame)
@@ -411,6 +414,7 @@ class _Pool:
                 ob.hide_render = True
         self.restore_single()
         self.render_catalog.prepare_pose()
+        if backend is not None:backend.end_pose(frame)
 
     def _boxes(self, entries):
         boxes, projected = {}, {}

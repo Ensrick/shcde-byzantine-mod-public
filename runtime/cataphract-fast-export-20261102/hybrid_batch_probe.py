@@ -5,7 +5,7 @@ experiment. Pixel arrays live in the adapter's current pool or a few named
 controls, never a retained dictionary of every case/facing.
 """
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack,nullcontext
 import hashlib
 import importlib.util
 import json
@@ -510,13 +510,18 @@ def compare_records(candidate, reference, width, height, native, np, quantize):
 
 class PoolExperiment:
     def __init__(self, capture, out, cases, frames, np, native, quantize, stage, *, mode="pbr2x",
-                 reuse_cycle=False, geometry_controls=False, backend_scope_factory=None, backend_pre_close=None):
+                 reuse_cycle=False, geometry_controls=False, backend_scope_factory=None, backend_pre_close=None,
+                 backend_scope_lifetime="phase",backend_entry_policy=None):
         self.cap, self.out, self.cases, self.frames = capture, Path(out), tuple(cases), frames
         self.np, self.native, self.quantize, self.stage = np, native, quantize, stage
         self.mode, self.reuse, self.geometry_controls = mode, reuse_cycle, geometry_controls
         if backend_scope_factory is not None and (not callable(backend_scope_factory) or not callable(backend_pre_close) or mode!="pbr2x"):
             raise ValueError("PBR2x backend scope requires its pre-close guard")
         self.backend_scope_factory,self.backend_pre_close=backend_scope_factory,backend_pre_close
+        if backend_scope_lifetime not in ("phase","action") or (backend_scope_lifetime=="action" and
+            (backend_scope_factory is None or not isinstance(backend_entry_policy,dict))):
+            raise ValueError("Explicit action backend requires worker entry policy")
+        self.backend_lifetime,self.backend_entry_policy=backend_scope_lifetime,backend_entry_policy
 
     def run(self):
         cap, np = self.cap, self.np
@@ -524,35 +529,43 @@ class PoolExperiment:
         first_hashes, active_sink, partial = None, None, None
         backend_scopes=[]
         try:
-            for index, phase in enumerate((96, 97, 96) if self.reuse else (96,)):
-                label = "pass" + str(index) + "_phase" + str(phase)
-                self.stage("before_snapshot", phase=phase)
-                began = time.monotonic()
-                cap.snapshot(self.frames[phase])
-                self.stage("after_snapshot", phase=phase)
-                sink = PacketSink(self.out, self.cases, phase, label, np, self.quantize,
-                                  controls=index == 0, mode=self.mode)
-                active_sink = sink
-                started = time.monotonic()
-                scope=(self.backend_scope_factory(cap,self.mode,self.backend_pre_close)
-                       if self.backend_scope_factory is not None else None)
-                if scope is not None:backend_scopes.append(scope.record)
-                with scope if scope is not None else nullcontext():
-                    stream_started=time.monotonic() if scope is not None else None
-                    stats = cap.stream_views(sink, mode=self.mode)
-                    pure_stream_seconds=time.monotonic()-stream_started if scope is not None else None
-                scope_seconds=time.monotonic()-started if scope is not None else None
-                rows = sink.finish()
-                hashes = {(row["case"], row["face"]): row["sha256"] for row in rows}
-                repeat = None if index < 2 else dict(compared=len(hashes), changed=sum(
-                    hashes[key] != first_hashes[key] for key in hashes), exact=hashes == first_hashes)
-                if index == 0:
-                    first_hashes, controls = hashes, sink.control_paths
-                passes.append(dict(phase=phase, snapshot_and_stream_seconds=time.monotonic()-began,
-                    stream_seconds=pure_stream_seconds if scope is not None else time.monotonic()-started,
-                    backend_scope_total_seconds=scope_seconds,packets=rows, stats=stats, repeat96=repeat))
-                active_sink = None
-                del sink
+            with ExitStack() as action_stack:
+                action_scope=None
+                for index, phase in enumerate((96, 97, 96) if self.reuse else (96,)):
+                    label = "pass" + str(index) + "_phase" + str(phase)
+                    self.stage("before_snapshot", phase=phase)
+                    began = time.monotonic()
+                    cap.snapshot(self.frames[phase])
+                    self.stage("after_snapshot", phase=phase)
+                    sink = PacketSink(self.out, self.cases, phase, label, np, self.quantize,
+                                      controls=index == 0, mode=self.mode)
+                    active_sink = sink
+                    started = time.monotonic()
+                    if self.backend_lifetime=="action" and action_scope is None:
+                        action_scope=self.backend_scope_factory(cap,self.mode,self.backend_pre_close,self.backend_entry_policy)
+                        backend_scopes.append(action_scope.record)
+                        action_stack.enter_context(action_scope)
+                    scope=(self.backend_scope_factory(cap,self.mode,self.backend_pre_close)
+                           if self.backend_scope_factory is not None and self.backend_lifetime=="phase" else None)
+                    if scope is not None:backend_scopes.append(scope.record)
+                    has_backend=scope is not None or action_scope is not None
+                    with scope if scope is not None else nullcontext():
+                        stream_started=time.monotonic() if has_backend else None
+                        stats = cap.stream_views(sink, mode=self.mode)
+                        pure_stream_seconds=time.monotonic()-stream_started if has_backend else None
+                    scope_seconds=time.monotonic()-started if scope is not None else None
+                    rows = sink.finish()
+                    hashes = {(row["case"], row["face"]): row["sha256"] for row in rows}
+                    repeat = None if index < 2 else dict(compared=len(hashes), changed=sum(
+                        hashes[key] != first_hashes[key] for key in hashes), exact=hashes == first_hashes)
+                    if index == 0:
+                        first_hashes, controls = hashes, sink.control_paths
+                    passes.append(dict(phase=phase, snapshot_and_stream_seconds=time.monotonic()-began,
+                        stream_seconds=pure_stream_seconds if has_backend else time.monotonic()-started,
+                        backend_scope_total_seconds=scope_seconds,backend_lifetime=self.backend_lifetime,
+                        packets=rows, stats=stats, repeat96=repeat))
+                    active_sink = None
+                    del sink
             direct = self.run_controls(controls)
         except Exception as error:
             errors.append(repr(error))
@@ -647,12 +660,14 @@ class PoolExperiment:
             exact_default_control_fields=(self.mode == "pbr2x" and all(row["fields_exact"] for row in comparisons.values())))
 
 
-def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None):
+def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,backend_scope_lifetime="phase"):
     """Shared finite runner; explicit catalogs do not replace loading/cleanup code."""
     if catalog_factory is not None and not callable(catalog_factory):
         raise ValueError("Optional render catalog factory must be callable")
     if backend_scope_factory is not None and not callable(backend_scope_factory):
         raise ValueError("Optional backend scope factory must be callable")
+    if backend_scope_lifetime not in ("phase","action") or (backend_scope_lifetime=="action" and backend_scope_factory is None):
+        raise ValueError("Explicit action backend factory required")
     extra_sources = tuple(Path(path).resolve() for path in extra_sources)
     if len(extra_sources) > 16 or any(not path.is_relative_to(ROOT) or path.suffix != ".py" for path in extra_sources):
         raise ValueError("At most16 explicit repository Python helper paths required")
@@ -797,6 +812,9 @@ def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None):
             return dict(source_guard=source_proof,execution_inputs=execution_proof,image_bookend=proof)
         backend_options={} if backend_scope_factory is None else dict(
             backend_scope_factory=backend_scope_factory,backend_pre_close=backend_pre_close)
+        if backend_scope_lifetime=="action":backend_options.update(backend_scope_lifetime="action",
+            backend_entry_policy=dict(source_guard=before_guard,image_bookend=residency.begin,
+                execution_inputs=execution.receipt(),source_ref=args.source_ref,action=item["action"],main_identity=identity()))
         result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
             mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls,**backend_options).run()
         result.update(source_ref=args.source_ref, source_files=pins)
