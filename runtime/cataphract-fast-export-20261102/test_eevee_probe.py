@@ -70,6 +70,39 @@ class Capture:
 
 
 class EngineTests(unittest.TestCase):
+    def test_output_scope_allows_owned_numeric_or_direct_review_child(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, reviews = Path(directory) / "repo", Path(directory) / "reviews"
+            scratch = root / "_work/cataphract-full-variants-20261028/eevee-scratch"
+            for out in (root / "_work/numeric-evidence", reviews / "byzantine-fast-export-review-01"):
+                with self.subTest(out=out):
+                    self.assertEqual(probe.validate_paths(out, scratch, root=root, review_root=reviews),
+                                     (out.resolve(), scratch.resolve()))
+
+    def test_output_scope_refuses_other_families_root_traversal_or_nested_review_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, reviews = Path(directory) / "repo", Path(directory) / "reviews"
+            scratch = root / "_work/cataphract-full-variants-20261028/eevee-scratch"
+            invalid = (reviews, reviews / "other-project", reviews / "byzantine-fast-export-",
+                       reviews / "byzantine-fast-export-good/child",
+                       reviews / "byzantine-fast-export-good/../../elsewhere",
+                       Path(directory) / "elsewhere", root / "_work")
+            for out in invalid:
+                with self.subTest(out=out), self.assertRaises(ValueError):
+                    probe.validate_paths(out, scratch, root=root, review_root=reviews)
+
+    def test_scratch_scope_and_output_separation_cannot_be_bypassed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, reviews = Path(directory) / "repo", Path(directory) / "reviews"
+            native = root / "_work/cataphract-full-variants-20261028"
+            for out, scratch in ((root / "_work/numeric", native),
+                                 (root / "_work/numeric", root / "scratch"),
+                                 (native / "one", native / "one"),
+                                 (native / "one", native / "one/child"),
+                                 (native / "one/child", native / "one")):
+                with self.subTest(out=out, scratch=scratch), self.assertRaises(ValueError):
+                    probe.validate_paths(out, scratch, root=root, review_root=reviews)
+
     def test_cycles_is_read_only_beyond_explicit_engine_and_requires_original_settings(self):
         original = scene()
         before = vars(original.cycles).copy()

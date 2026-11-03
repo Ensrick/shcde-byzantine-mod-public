@@ -17,6 +17,22 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASE = "core_scale_steel"
 ENGINES = ("CYCLES", "BLENDER_EEVEE_NEXT")
+REVIEW_ROOT = Path("C:/CodexArtReviews")
+REVIEW_PREFIX = "byzantine-fast-export-"
+
+
+def validate_paths(out, scratch, *, root=ROOT, review_root=REVIEW_ROOT):
+    out, scratch = Path(out).resolve(), Path(scratch).resolve()
+    work, reviews = (root / "_work").resolve(), review_root.resolve()
+    native_scratch = (work / "cataphract-full-variants-20261028").resolve()
+    review = (out.parent == reviews and out.name.startswith(REVIEW_PREFIX)
+              and len(out.name) > len(REVIEW_PREFIX))
+    numeric = out != work and out.is_relative_to(work)
+    if (not (review or numeric) or scratch == native_scratch
+            or not scratch.is_relative_to(native_scratch)
+            or out == scratch or out.is_relative_to(scratch) or scratch.is_relative_to(out)):
+        raise ValueError("Separate owned project/review output and native scratch paths are required")
+    return out, scratch
 
 
 def configure_engine(scene, engine):
@@ -152,11 +168,7 @@ def main():
     import bpy
     import numpy as np
     from selective import SelectiveCapture
-    out, scratch = args.out.resolve(), args.scratch.resolve()
-    if (not out.is_relative_to((ROOT / "_work").resolve())
-            or not scratch.is_relative_to((ROOT / "_work/cataphract-full-variants-20261028").resolve())
-            or out == scratch or out.is_relative_to(scratch) or scratch.is_relative_to(out)):
-        raise ValueError("Separate owned evidence and native scratch paths are required")
+    out, scratch = validate_paths(args.out, args.scratch)
     if scratch.exists() and any(scratch.iterdir()):
         raise ValueError("Retain previous scratch; choose a fresh owned directory")
     out.mkdir(parents=True, exist_ok=True)
