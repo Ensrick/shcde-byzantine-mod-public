@@ -3,6 +3,7 @@ import ast
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace as NS
@@ -320,11 +321,16 @@ class Tests(unittest.TestCase):
                 self.assertEqual(result["factory_before"], result["factory_after"])
                 self.assertEqual(result["factory_difference"]["difference_count"], 0)
                 self.assertIn("controlled exact native mismatch", result["failure_traceback"]["text"])
+                milestone = json.loads((Path(out) / "API_MILESTONE.json").read_text())
+                for key in ("failure_diagnostic", "factory_difference", "failure_traceback"):
+                    self.assertEqual(milestone[key], result[key])
                 self.assertEqual(harness.live, set())
 
     def test_factory_mismatch_keeps_exact_paired_snapshots_and_difference_after_complete_owned_cleanup(self):
         harness = Harness("factory_change")
-        with tempfile.TemporaryDirectory() as out: result = harness.run(out)
+        with tempfile.TemporaryDirectory() as out:
+            result = harness.run(out)
+            milestone = json.loads((Path(out) / "API_MILESTONE.json").read_text())
         self.assertFalse(result["complete"])
         self.assertEqual(result["errors"], ["RuntimeError('Loader stage did not restore factory Main/users/context')"])
         self.assertEqual(result["cleanup_errors"],
@@ -341,7 +347,50 @@ class Tests(unittest.TestCase):
         self.assertFalse(result["final_factory_exact"])
         self.assertNotIn("loader_factory_exact", result)
         self.assertTrue(result["source_factory_exact"])
+        self.assertEqual(milestone["factory_difference"], difference)
+        self.assertEqual(milestone["failure_traceback"], result["failure_traceback"])
+        self.assertEqual(milestone["errors"], result["errors"])
+        self.assertEqual(milestone["cleanup_errors"], result["cleanup_errors"])
         self.assertEqual(harness.live, set())
+
+    def test_historical_half_mib_receipt_refuses_paired_report_current_publication_preserves_evidence(self):
+        historical = subprocess.check_output(["git", "show",
+            "400321:runtime/cataphract-fast-export-20261102/frozen_pose_probe.py"],
+            cwd=probe.ROOT, text=True)
+        tree = ast.parse(historical)
+        function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "primitive")
+        scope = dict(json=json, need=probe.need)
+        exec(compile(ast.Module(body=[function], type_ignores=[]), "historical400321", "exec"), scope)
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder); result = Harness("verify_witness").run(out)
+            result["roundtrip_witness"]["expected"]["large_exact_field"] = "a" * 280000
+            result["roundtrip_witness"]["actual"]["large_exact_field"] = "b" * 280000
+            compact = json.dumps(result, allow_nan=False).encode("utf-8")
+            self.assertGreater(len(compact), 512 * 1024)
+            self.assertLess(len(compact), probe.MAX_RECEIPT_BYTES)
+            with self.assertRaisesRegex(RuntimeError, "Bounded frozen API receipt"):
+                scope["primitive"](result)
+            path = out / "PAIRED_FAILURE.json"
+            probe.publish(path, result)
+            self.assertLessEqual(path.stat().st_size, probe.MAX_RECEIPT_BYTES)
+            reloaded = json.loads(path.read_text())
+            self.assertEqual(reloaded, result)
+            self.assertEqual(reloaded["errors"], ["RuntimeError('controlled exact native mismatch')"])
+            self.assertEqual(reloaded["failure_diagnostic"]["difference"]["difference_count"], 1)
+            self.assertTrue(reloaded["loader_cleanup"]["complete"])
+            self.assertTrue(reloaded["final_factory_exact"])
+
+    def test_actual_published_byte_overflow_preserves_existing_file_before_pending_or_replace(self):
+        result = dict(rows=[[0]] * 110000)
+        self.assertLess(len(json.dumps(result).encode("utf-8")), probe.MAX_RECEIPT_BYTES)
+        self.assertGreater(len((json.dumps(result, indent=2) + "\n").encode("utf-8")),
+                           probe.MAX_RECEIPT_BYTES)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "PRESERVED.json"; original = b"existing exact evidence\n"
+            path.write_bytes(original)
+            with self.assertRaises(RuntimeError): probe.publish(path, result)
+            self.assertEqual(path.read_bytes(), original)
+            self.assertFalse(path.with_suffix(".pending").exists())
 
     def test_alias_source_mutation_write_or_reload_failure_never_report_complete(self):
         for fault in ("alias", "source", "dormant", "write", "write_receipt", "verify"):
@@ -365,7 +414,7 @@ class Tests(unittest.TestCase):
         copied = probe.primitive(value); value["rows"][0]["number"] = 2
         self.assertEqual(copied["rows"][0]["number"], 1)
         with self.assertRaises(ValueError): probe.primitive(dict(value=float("nan")))
-        with self.assertRaises(RuntimeError): probe.primitive(dict(value="x" * 600000))
+        with self.assertRaises(RuntimeError): probe.primitive(dict(value="x" * (probe.MAX_RECEIPT_BYTES + 1)))
 
     def test_native_imports_follow_committed_start_and_actual_job_gate(self):
         tree = ast.parse(Path(probe.__file__).read_text())
