@@ -109,3 +109,18 @@ split must first pass native source-state, write/reload and ownership fixtures;
 its current source-field guard failure requires paired causal diagnostics,
 not relaxed ownership checks. Then measure original versus compact input and
 render fidelity before claiming lower physical RAM or using it for full export.
+## One-thread source evaluation next gate
+
+Original-source UV ABA is exact in both fresh one-thread processes and varies
+in two threads before our snapshot helper. Run the unchanged full ActorWarm
+96/97/96 equality/ownership gate with --blender-threads1 when its measured
+2.5GiB resident estimate+4GiB reserve fits; no UV edits or looser comparisons.
+Keep actual complete-test memory, not only warm-loop memory, as admission basis.
+Do not change GPU samples/quality from this CPU evaluation finding.
+
+Before compact actor rendering, qualify loaded derived matrices via an owned
+view-layer update and explicitly account for/retire only the precise native
+Library created by append. Preserve preexisting libraries, users and foreign
+readers. Record the original actor Scene predicate before changing its support.
+Reuse the preserved original233-pose bank for applicable pixel references only
+after verifying its recipe/phase/case/layout provenance.

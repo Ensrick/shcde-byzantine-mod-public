@@ -874,3 +874,57 @@ attributing or correcting that source-state difference. Original actor scenes
 and appearance are unchanged. Full shield195808 again refuses before START
 under the unchanged measured physical requirement; no render data is produced.
 The full45-minute export and installed native graphics/benchmark gates remain open.
+## Original UV variation traced before snapshot; one-thread ABA is stable
+
+The bounded native source-only96/97/96 diagnostic now retains raw UVs, corner
+vertices, face offsets and reproduced winding/groups, followed by direct
+evaluated.data / new_from_object / new_from_object / evaluated.data reads.
+The exact original source has60 of4755 reproduced groups containing unequal
+input bits within Blender's UV grouping threshold. An independent literal
+translation reproduces every group index; this is not native FVar introspection.
+
+Fresh -t1/-t2/-t1 processes use the same frozen inputs and hard2GiB Job, with
+no Arena, geometry helper or renderer. Both one-thread cohorts have all12
+reads exactly22cc. The two-thread cohort produces22cc/9384/de7b/67ef, including
+274 changed values at maximum1ULP within a single pose. Its evaluated field
+remains stable around the two native copies, which can differ from each other.
+All source, original Main identities/users/incoming refs, scene and context
+cleanup gates pass. One-thread peaks are about218MiB physical and228MiB Job;
+each job takes13s. This establishes upstream native evaluation variability and
+strongly supports the audited parallel shared-UV-index writes as its cause;
+the individual native winning write and pixel effect are not instrumented.
+No source UV, original asset or equality tolerance changes.
+
+Evidence: uv_race_t1_20261103T203245Z, uv_race_t2_20261103T203321Z,
+uv_race_t1_20261103T203918Z; uv_race_causal_audit/INDEPENDENT_AUDIT.json
+and ABA_RETURN_AUDIT.json. The full ActorWarm one-thread gate remains pending:
+203905 refuses before START under the measured2.5GiB physical estimate+4GiB
+reserve. Historical complete-test peak2.182GiB includes final verification;
+warm-loop-only memory would underestimate it. Preserve the admission floors.
+
+## Compact scene native integration remains an open diagnostic gate
+
+Native source-observer201236 proves first RNA reads themselves create four
+empty Cycles property groups; eacef captures raw storage after those reads,
+retaining all keys and exact equality. The native library append mutates its
+destination list to Material objects;8680 gives it a fresh list, preserving
+the immutable receipt. Tiny tests now write a70KiB library and close the
+source and builder exactly. Diagnostic output d7ee is bounded to2MiB actual
+UTF8 and retains failure/cleanup diffs durably;204221 publishes1151735bytes.
+
+The exact204221 roundtrip differs in21 derived matrix_world values before a
+loaded view-layer update. A separate factory difference is one appended native
+Library ID with extra user, omitted from the helper's former inventory scope.
+Known Scene/object/material cleanup passes, but complete factory equality
+fails. Neither matrix normalization nor ignoring the Library is permitted;
+explicit update and exact append-Library ownership are pending causal fixes.
+Official Cycles registration is identical throughout, disproving that hypothesis.
+
+Actual38-mesh source extraction203423 stops before copying at the original
+Scene library/animation/sequencer/layers condition. Which predicate failed
+is not yet recorded; diagnostic replay is prepared. Peak Job1272147968bytes,
+physical1260744704bytes,90.98s. All original source, observation, snapshot,
+Main, images, metadata and execution-input cleanup passes. No compact actor
+file, GPU response result, final pixel promotion or full export follows.
+The installed0.1.1 DDS candidate and G0/S1/S2 native QA remain pending; the
+complete45-minute scope is still unmet.
