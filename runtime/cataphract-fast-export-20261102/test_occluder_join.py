@@ -478,4 +478,35 @@ R92_Cataphract_R83_Full_Original_boots R97_R72_10_00 R97_R72_10_01""".split()
         self.assertLess(budget[0],imports[0]); self.assertLess(budget[0],execution[0])
 
 
+class NormalFeatureDiagnosticsTests(unittest.TestCase):
+    def test_native_normal_metadata_counts_are_primitive_readonly_diagnostics(self):
+        obj = mesh_object()
+        obj.data.normals_domain, obj.data.has_custom_normals = "CORNER", True
+        for name, domain, values in (("sharp_face", "FACE", [[True]]),
+                                     ("sharp_edge", "EDGE", [[True], [False], [True]])):
+            obj.data.attributes[name] = NS(name=name, data_type="BOOLEAN", domain=domain,
+                                           data=Data(values, "value"))
+        before = {name:attr.data.values.copy() for name,attr in obj.data.attributes.items()}
+        result = subject.normal_features(obj)
+        self.assertEqual(result["domain"], "CORNER")
+        self.assertIs(result["has_custom_normals"], True)
+        self.assertEqual(result["custom_storage"], dict(type="INT16_2D", domain="CORNER", count=3))
+        self.assertEqual(result["sharp_face"], dict(present=True, type="BOOLEAN", domain="FACE", true_count=1, count=1))
+        self.assertEqual(result["sharp_edge"]["true_count"], 2)
+        self.assertEqual((result["vertices"], result["faces"], result["corners"]), (3, 1, 3))
+        self.assertEqual(json.loads(json.dumps(result, allow_nan=False)), result)
+        for name,values in before.items():np.testing.assert_array_equal(obj.data.attributes[name].data.values, values)
+
+    def test_absent_and_nonboolean_sharp_storage_is_reported_without_payload_guess(self):
+        obj = mesh_object()
+        obj.data.normals_domain, obj.data.has_custom_normals = "POINT", False
+        del obj.data.attributes["custom_normal"]
+        obj.data.attributes["sharp_face"] = NS(data_type="INT", domain="FACE", data=object())
+        result = subject.normal_features(obj)
+        self.assertIsNone(result["custom_storage"])
+        self.assertEqual(result["sharp_face"], dict(present=True, type="INT", domain="FACE"))
+        self.assertEqual(result["sharp_edge"], dict(present=False, true_count=0))
+        self.assertEqual(json.loads(json.dumps(result, allow_nan=False)), result)
+
+
 if __name__ == "__main__": unittest.main(verbosity=2)

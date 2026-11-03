@@ -93,6 +93,22 @@ def cohort_rejections(objects, *, allow_hue=False):
     return [reason for reason in reasons if reason != "Uninspected shader node: HUE_SAT"]
 
 
+def normal_features(obj):
+    """Read-only diagnostics, not an admission exception or normal repair."""
+    mesh=obj.data
+    def sharp(name):
+        item=mesh.attributes.get(name)
+        if item is None:return dict(present=False,true_count=0)
+        if item.data_type!="BOOLEAN":return dict(present=True,type=item.data_type,domain=item.domain)
+        values=fetch(item.data,"value","?")
+        return dict(present=True,type=item.data_type,domain=item.domain,true_count=int(values.sum()),count=len(values))
+    custom=mesh.attributes.get("custom_normal")
+    return dict(domain=mesh.normals_domain,has_custom_normals=mesh.has_custom_normals,
+        custom_storage=dict(type=custom.data_type,domain=custom.domain,count=len(custom.data)) if custom else None,
+        sharp_face=sharp("sharp_face"),sharp_edge=sharp("sharp_edge"),
+        vertices=len(mesh.vertices),faces=len(mesh.polygons),corners=len(mesh.loops))
+
+
 def transform_reasons(matrix):
     linear = np.asarray(matrix,dtype=np.float64)[:3,:3]
     if linear.shape != (3,3) or not np.isfinite(linear).all(): return ["Nonfinite/invalid transform"]
@@ -380,7 +396,8 @@ class OccluderJoin:
                 group_id="cohort_"+str(len(groups))
                 details=dict(group=group_id,join_strategy='exact_matrix_identity_local_frame',
                     members=[dict(name=name,materials=list(mats),source_ordinal=ordinals[name],
-                        matrix=[list(row) for row in parts[(name,mats)].matrix_world]) for name,mats in bucket])
+                        matrix=[list(row) for row in parts[(name,mats)].matrix_world],
+                        normal_features=normal_features(parts[(name,mats)])) for name,mats in bucket])
                 try:
                     if any(obj.as_pointer() not in self.owner.owned["objects"]
                         or obj.data.as_pointer() not in self.owner.owned["meshes"]
