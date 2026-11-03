@@ -327,17 +327,20 @@ class _PBR:
 
 
 class OccluderJoin:
-    def __init__(self,capture,*,render_keys,bpy,allow_hue=False,diagnostic=None,preserved_ids=None):
+    def __init__(self,capture,*,render_keys,bpy,allow_hue=False,diagnostic=None,preserved_ids=None,
+                 owner=None,recipe_sink=None):
         from hybrid_batch import _Pool,TILED
         if type(allow_hue) is not bool: raise ValueError("Explicit boolean HUE admission required")
         if diagnostic is not None and not callable(diagnostic):raise ValueError("Optional diagnostic must be callable")
+        if recipe_sink is not None and not callable(recipe_sink):raise ValueError("Optional readonly recipe sink must be callable")
         if len(render_keys) != 74 or len(capture.sources) != 170 or len(capture.cases) != 78 or capture.phase is None:
             raise ValueError("This prototype requires the actual full170/78 snapshot and74 render cases")
         self.capture,self.bpy,self.frame = capture,bpy,capture.phase
         self.allow_hue = allow_hue
         self.diagnostic = diagnostic
         self.plan = plan_hidden(capture.cases,tuple(render_keys))
-        self.owner = OwnedIDs(bpy,**({"preserved_ids":preserved_ids} if preserved_ids is not None else {}))
+        self.owner = owner if owner is not None else OwnedIDs(bpy,**({"preserved_ids":preserved_ids} if preserved_ids is not None else {}))
+        self.recipe_sink=recipe_sink
         self.descriptors,self.semantic,self.cache = {},{},{}
         self.render_descriptors,self.case_descriptors = {},{}
         self.tile_mats,self.mask_mode = {},"native"
@@ -356,6 +359,17 @@ class OccluderJoin:
     def _failed(self,details,error):
         try:self._emit('failed',dict(details,error=repr(error),error_notes=list(getattr(error,'__notes__',())),proof=getattr(error,'diagnostic',None)))
         except BaseException as failure:error.add_note('Group diagnostic publication failed: '+repr(failure))
+
+    def _compile_recipe(self,records,ordinals):
+        if self.recipe_sink is None:return
+        def state():
+            return {key:(record.prototype.as_pointer(),record.prototype.data.as_pointer(),
+                signature(record.prototype,semantic=self.semantic),ray_key(record.prototype),
+                tuple((tag,digest(attribute(record.prototype.data.attributes[tag]))) for tag in TAGS))
+                for key,record in records.items()}
+        before=state()
+        self.recipe_sink(dict(records),dict(ordinals))
+        if state()!=before:raise RuntimeError("Readonly join recipe sink changed native prototype fields")
 
     def _join_common(self,objects,details):
         from mathutils import Matrix
@@ -519,6 +533,9 @@ class OccluderJoin:
         if after["vertices"] != baseline["vertices"] or after["triangles"] != baseline["triangles"]:
             raise RuntimeError("Derived geometry duplicated/dropped across appearances")
         if set(live_meshes) != self.owner.owned["meshes"]: raise RuntimeError("Unexpected retained derived mesh storage")
+        # Explicit cold-compile seam: proof tags still identify original domain
+        # elements here. A sink may retain plain mappings, never mutate RNA.
+        self._compile_recipe(records,ordinals)
         for value in self.descriptors.values():
             for obj in value:
                 for name in TAGS:

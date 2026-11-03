@@ -201,6 +201,35 @@ class Tests(unittest.TestCase):
                 self.assertEqual(owner.owner.owned["objects"],{11,12})
                 for obj in foreign:np.testing.assert_array_equal(obj.matrix_world,np.diag([.91,.91,.91,1.]))
 
+    def test_optional_recipe_sink_is_readonly_and_default_has_no_cost(self):
+        owner=subject.OccluderJoin.__new__(subject.OccluderJoin)
+        owner.recipe_sink=None;owner.semantic={}
+        with patch.object(subject,"signature") as read:
+            owner._compile_recipe({},{});read.assert_not_called()
+        mesh=NS(attributes={tag:tag for tag in subject.TAGS},as_pointer=lambda:22)
+        obj=NS(data=mesh,as_pointer=lambda:11)
+        records={"piece":NS(prototype=obj)};ordinals={"source":0};seen=[]
+        def sink(entries,ids):
+            seen.append((tuple(entries),dict(ids)));entries.clear();ids.clear()
+        owner.recipe_sink=sink
+        with patch.object(subject,"signature",return_value={"normal":"exact"}), \
+                patch.object(subject,"ray_key",return_value="exact"), \
+                patch.object(subject,"attribute",return_value=np.array([[1]],np.int32)):
+            owner._compile_recipe(records,ordinals)
+        self.assertEqual(seen,[(('piece',),{'source':0})])
+        self.assertEqual(tuple(records),('piece',));self.assertEqual(ordinals,{'source':0})
+        owner.recipe_sink=lambda *args:None
+        with patch.object(subject,"signature",side_effect=[{"normal":"old"},{"normal":"changed"}]), \
+                patch.object(subject,"ray_key",return_value="exact"), \
+                patch.object(subject,"attribute",return_value=np.array([[1]],np.int32)):
+            with self.assertRaisesRegex(RuntimeError,"Readonly join recipe sink changed"):
+                owner._compile_recipe(records,ordinals)
+        with patch.object(subject,"signature",return_value={"normal":"exact"}), \
+                patch.object(subject,"ray_key",side_effect=["old","changed"]), \
+                patch.object(subject,"attribute",return_value=np.array([[1]],np.int32)):
+            with self.assertRaisesRegex(RuntimeError,"Readonly join recipe sink changed"):
+                owner._compile_recipe(records,ordinals)
+
     def test_bounded_group_diagnostics_and_normal_failure_keep_primary_and_worst_corner(self):
         original=record();candidate=copy.deepcopy(original);candidate.normal[0,0]=3.93e-5
         with self.assertRaises(RuntimeError) as caught:subject.compare_records(original,candidate)
@@ -575,10 +604,13 @@ class RenderDescriptorTests(unittest.TestCase):
                     calls.append(preserved_ids)
                     return created
                 factory = legacy_owner if preserved is None else explicit_owner
-                result = eval(expression, dict(OwnedIDs=factory, bpy=bpy, preserved_ids=preserved))
+                result = eval(expression, dict(OwnedIDs=factory, bpy=bpy, preserved_ids=preserved,owner=None))
                 self.assertIs(result, created)
                 self.assertEqual(len(calls), 1)
                 self.assertIs(calls[0], preserved)
+        provided=object()
+        def unexpected(*args,**kwargs):raise AssertionError("Injected arena owner was replaced")
+        self.assertIs(eval(expression,dict(OwnedIDs=unexpected,bpy=bpy,preserved_ids={},owner=provided)),provided)
 
     def test_close_forwarding_keeps_legacy_signature_exact_maps_and_retry_order(self):
         for explicit,preserved in ((False, None), (True, None), (True, {}),
