@@ -129,6 +129,7 @@ class FaceBatchCapture(SelectiveCapture):
         self.max_pixels = _integer(max_pixels, "max_pixels")
         self.max_output_pixels = _integer(max_output_pixels, "max_output_pixels")
         self.tile_width = _integer(tile_width, "tile_width")
+        self._native_face_matrices = {}
         if self.max_pixels > MAX_PIXELS or self.max_output_pixels > MAX_PIXELS:
             raise ValueError("Face batches and retained crops have a hard eight-megapixel bound")
         super().__init__(item, scratch, selected=selected, prepared=prepared)
@@ -153,7 +154,23 @@ class FaceBatchCapture(SelectiveCapture):
 
     def snapshot(self, frame):
         self._advanced.clear()
+        self._native_face_matrices.clear()
         return super().snapshot(frame)
+
+    def _facing_matrices(self, face):
+        """Keep the original facing assignment/RNA readback before translation.
+
+        Blender decomposes an assigned matrix. Multiplying T@(R@base) directly
+        skips that real native boundary and differs from T@clone.matrix_world.
+        Cache copied readbacks only within this immutable source snapshot.
+        """
+        if face not in self._native_face_matrices:
+            if len(self._native_face_matrices) >= 8:
+                raise RuntimeError("Native facing matrix cache exceeds eight facings")
+            self.facing(face)
+            self._native_face_matrices[face] = {
+                name: clone.matrix_world.copy() for name, clone in self.clones.items()}
+        return self._native_face_matrices[face]
 
     def _boxes(self, entries):
         boxes = {}
@@ -208,12 +225,12 @@ class FaceBatchCapture(SelectiveCapture):
             offset = 100. * index
             translation = tile_translation(self.cam, boxes[entry], (px, py), (width, height), offset)
             transform = Matrix.Translation(translation)
-            rotation = Matrix.Rotation(math.radians((3-face)*45), 4, "Z")
+            matrices = self._facing_matrices(face)
             for name, obj in self.tiles[entry].items():
                 set_changed_scalar(obj, "hide_render", False)
                 set_changed_scalar(obj, "visible_camera", case["groups"][name] == case["role"])
-                # Keep original multiplication order: rotate first, translate second.
-                obj.matrix_world = transform @ (rotation @ self.matrices[name])
+                # Original rotation passed through clone RNA before this read.
+                obj.matrix_world = transform @ matrices[name]
                 set_changed_scalar(obj, "pass_index", int(offset))
                 if any(slot.link != "DATA" for slot in obj.material_slots):
                     raise RuntimeError("Temporary object material override would duplicate native BVHs")

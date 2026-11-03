@@ -36,6 +36,28 @@ class FakeMatrix:
         return result
 
 
+class RoundTripClone:
+    """Deliberately lossy RNA boundary, not Blender decomposition emulation."""
+    def __init__(self, matrix):
+        self._matrix = matrix.copy()
+        self.writes = 0
+
+    @staticmethod
+    def roundtrip(matrix):
+        result = matrix.copy()
+        result[:3, :3] = np.round(result[:3, :3], 5)
+        return result
+
+    @property
+    def matrix_world(self):
+        return self._matrix
+
+    @matrix_world.setter
+    def matrix_world(self, value):
+        self.writes += 1
+        self._matrix = self.roundtrip(value)
+
+
 class FakeSelective:
     def __init__(self, item, scratch, *, selected, prepared=None):
         self.prepared_received = prepared
@@ -47,12 +69,14 @@ class FakeSelective:
         self.sources = {"body": object()}
         self.rows, self.phase = [], None
         self.clones, self.tiles, self.tile_geometry = {}, {}, {}
+        self.face, self.coordinates, self.coordinate_matrices = None, {}, {}
 
     def snapshot(self, frame):
         for case in self.cases.values():
             if case["advance"]:
                 case["advance"](frame)
         self.phase = frame
+        self.face = None
 
     def diagnostics(self):
         return dict(frozen_batch=True)
@@ -64,6 +88,14 @@ class FakeSelective:
 render_calls = []
 fake_bpy = NS(data=NS(images=None), context=NS(view_layer=NS(update=lambda: None)),
               ops=NS(render=NS(render=lambda: render_calls.append(True))))
+# Execute the actual frozen facing function at controlled Blender/Matrix edges.
+frozen_capture = HERE.parents[1]/"art/cataphract/production/full_variants_20261028/capture.py"
+native_tree = ast.parse(frozen_capture.read_text(encoding="utf-8"))
+native_cls = next(n for n in native_tree.body if isinstance(n, ast.ClassDef) and n.name == "Capture")
+native_face = next(n for n in native_cls.body if isinstance(n, ast.FunctionDef) and n.name == "facing")
+native_ns = dict(math=math, Matrix=FakeMatrix, bpy=fake_bpy)
+exec(compile(ast.Module(body=[native_face], type_ignores=[]), str(frozen_capture), "exec"), native_ns)
+FakeSelective.facing = native_ns["facing"]
 spec = importlib.util.spec_from_file_location("face_batch_under_test", HERE / "view_batch.py")
 view = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = view
@@ -194,6 +226,26 @@ class MetadataTests(unittest.TestCase):
 
 
 class RenderMethodTests(unittest.TestCase):
+    def test_facing_readbacks_are_copied_and_cached_only_until_snapshot(self):
+        c = capture(faces=range(8))
+        c.matrices = {"body": FakeMatrix.Translation([.2, .3, .4])}
+        clone = RoundTripClone(np.eye(4))
+        c.clones = {"body": clone}
+        first = c._facing_matrices(0)
+        expected = clone.matrix_world.copy()
+        self.assertEqual(clone.writes, 1)
+        self.assertIs(c._facing_matrices(0), first)
+        self.assertEqual(clone.writes, 1)
+        clone.matrix_world[0, 3] += 100  # Cached values cannot be a live RNA view.
+        np.testing.assert_array_equal(first["body"], expected)
+        for face in range(1, 8): c._facing_matrices(face)
+        self.assertEqual(len(c._native_face_matrices), 8)
+        with self.assertRaises(RuntimeError): c._facing_matrices(8)
+        c.snapshot(97)
+        self.assertEqual(c._native_face_matrices, {})
+        c._facing_matrices(0)
+        self.assertEqual(clone.writes, 9)
+
     def test_equal_bool_int_writes_skip_setters_and_changed_values_forward(self):
         class Properties:
             def __init__(self):
@@ -226,7 +278,7 @@ class RenderMethodTests(unittest.TestCase):
             source_matrix = FakeMatrix.Translation([.2, .3, .4])
             clone_matrix = FakeMatrix.Translation([1., 2., 3.])
             c.matrices = {"body": source_matrix}
-            c.clones = {"body": NS(matrix_world=clone_matrix.copy())}
+            c.clones = {"body": RoundTripClone(clone_matrix)}
             c.source_lights = [NS(hide_render=False)]
             c.source_light_matrices = [FakeMatrix.Translation([2., 3., 4.])]
             c.tiles = {e: {"body": NS(material_slots=[NS(link="DATA")])} for e in c.entry_views}
@@ -255,7 +307,11 @@ class RenderMethodTests(unittest.TestCase):
             before = len(render_calls)
             result = c._render_group(plan, boxes)
             self.assertEqual(len(render_calls)-before, 1)
-            np.testing.assert_array_equal(c.clones["body"].matrix_world, clone_matrix)
+            # Temporary clones follow native facing; original source matrices do not.
+            np.testing.assert_array_equal(c.matrices["body"], source_matrix)
+            self.assertEqual(c.clones["body"].writes, 2)
+            np.testing.assert_array_equal(c.clones["body"].matrix_world,
+                RoundTripClone.roundtrip(FakeMatrix.Rotation(math.radians(90), 4, "Z") @ source_matrix))
             for i, (entry, px, py) in enumerate(plan.placements):
                 face = c.entry_views[entry][1]
                 translation = view.tile_translation(c.cam, boxes[entry], (px, py),
@@ -263,7 +319,7 @@ class RenderMethodTests(unittest.TestCase):
                 transform = FakeMatrix.Translation(translation)
                 rotation = FakeMatrix.Rotation(math.radians((3-face)*45), 4, "Z")
                 np.testing.assert_array_equal(c.tiles[entry]["body"].matrix_world,
-                                              transform @ (rotation @ source_matrix))
+                                              transform @ RoundTripClone.roundtrip(rotation @ source_matrix))
                 np.testing.assert_array_equal(c.tile_lights[entry][0].matrix_world,
                                               transform @ c.source_light_matrices[0])
                 self.assertEqual(c.tiles[entry]["body"].pass_index, 100*i)
@@ -285,7 +341,8 @@ class RenderMethodTests(unittest.TestCase):
         render = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "_render_group")
         calls = [n for n in ast.walk(render) if isinstance(n, ast.Call)]
         self.assertFalse(any(isinstance(n.func, ast.Attribute) and n.func.attr == "facing" for n in calls))
-        self.assertIn("transform @ (rotation @ self.matrices[name])", text)
+        self.assertIn("transform @ matrices[name]", text)
+        self.assertIn("matrices = self._facing_matrices(face)", text)
         self.assertIn("light.matrix_world = transform @ matrix", text)
         self.assertIn('set_changed_scalar(obj, "pass_index", int(offset))', text)
         self.assertIn('frozen_batch=False', text)
