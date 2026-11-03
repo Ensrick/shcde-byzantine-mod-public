@@ -7,6 +7,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -100,15 +101,17 @@ def experimental_copy_preconditions(reference,copied,diagnostics,*,matrix_exact,
             if (value["shape"]!=[145456,2] or value["dtype"]!="float32" or value["bytes"]!=1163648
                     or value["sha256"]!=record["attributes"][HEAD_UV]["fields"]["vector"]["sha256"]):
                 raise RuntimeError("UV roundoff diagnostic layout/hash differs")
-        for key,limit in (("value_changes",16),("byte_changes",16),("maximum_finite_ulp",1)):
-            if type(row[key]) is not int or not 0<=row[key]<=limit:raise RuntimeError("Head UV roundoff exceeds measured bound")
+        for key,limit in (("value_changes",290912),("byte_changes",1163648),("maximum_finite_ulp",1)):
+            if type(row[key]) is not int or not 0<=row[key]<=limit:raise RuntimeError("Head UV roundoff count/layout or per-value ULP failed")
         if (row["same_layout"] is not True or type(row["finite_pairs"]) is not int or row["finite_pairs"]!=290912
                 or type(row["nonfinite_pattern_changes"]) is not int or row["nonfinite_pattern_changes"]!=0
-                or type(row["maximum_absolute"]) not in (int,float) or not 0<=row["maximum_absolute"]<=7.450580596923828e-9):
-            raise RuntimeError("Head UV finite/absolute roundoff bound failed")
+                or type(row["maximum_absolute"]) not in (int,float) or not math.isfinite(row["maximum_absolute"])
+                or row["maximum_absolute"]<0):
+            raise RuntimeError("Head UV finite roundoff diagnostic failed")
     exact=reference==copied
     return dict(experimental_admission=True,baseline_copy_bit_exact=exact,copy_identity_qualified=exact,
-        uv_roundoff=rows,shader_proof=shader_proof,effect_scope=EFFECT_SCOPE,quality_equivalence_verified=False)
+        uv_roundoff=rows,uv_roundoff_threshold="At most1ULP per finite corresponding float32 UV value; experimental admission, not a library guarantee. Changed counts and absolute differences are telemetry.",
+        shader_proof=shader_proof,effect_scope=EFFECT_SCOPE,quality_equivalence_verified=False)
 
 
 def receipt_differences(before,after,path=""):

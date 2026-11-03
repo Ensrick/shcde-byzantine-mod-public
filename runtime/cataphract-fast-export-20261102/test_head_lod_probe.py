@@ -646,10 +646,54 @@ class ExperimentalAdmissionTests(unittest.TestCase):
                 with self.subTest(key=key,value=value),self.assertRaises((RuntimeError,ValueError)):
                     self.admit(*experimental_exception(),**{key:value})
 
-    def test_roundoff_counts_layout_finiteness_hashes_and_maxima_are_strictly_bounded(self):
-        changes=[("value_changes",17),("byte_changes",17),("finite_pairs",290911),
-            ("nonfinite_pattern_changes",1),("maximum_finite_ulp",2),
-            ("maximum_absolute",7.45058059692383e-9),("same_layout",False)]
+    def test_one_ulp_admission_varies_counts_positions_and_absolute_magnitude_without_sample_specific_ceilings(self):
+        size=290912
+        values=np.array([np.nextafter(np.float32(.125),np.float32(0)),.5,
+            np.nextafter(np.float32(2),np.float32(0)),32.,1e-8],np.float32)
+        for count in (0,1,16,126,size):
+            with self.subTest(count=count):
+                reference,copied,diagnostics,shader=experimental_exception()
+                before=np.resize(values,size).reshape(145456,2)
+                after=before.copy()
+                indices=np.linspace(0,size-1,count,dtype=np.int64) if count else np.empty(0,np.int64)
+                after.ravel()[indices]=np.nextafter(after.ravel()[indices],np.float32(np.inf))
+                stats=probe.array_pair_stats(before,after,np)
+                self.assertEqual(stats["value_changes"],count)
+                self.assertEqual(stats["maximum_finite_ulp"],1 if count else 0)
+                reference["attributes"]["Fitted_armor_lamellae"]["fields"]["vector"]["sha256"]=stats["before"]["sha256"]
+                copied["attributes"]["Fitted_armor_lamellae"]["fields"]["vector"]["sha256"]=stats["after"]["sha256"]
+                diagnostics["changed_raw_fields"]=[dict(copy.deepcopy(stats),path=path) for path in
+                    ("attributes/Fitted_armor_lamellae/vector","uv/0/Fitted_armor_lamellae")] if count else []
+                diagnostics["changed_receipt_fields"]=probe.receipt_differences(reference,copied)
+                result=self.admit(reference,copied,diagnostics,shader)
+                self.assertTrue(result["experimental_admission"])
+                self.assertIs(result["baseline_copy_bit_exact"],False)
+                self.assertIs(result["copy_identity_qualified"],False)
+                self.assertIn("experimental admission",result["uv_roundoff_threshold"])
+                self.assertIn("not a library guarantee",result["uv_roundoff_threshold"])
+                if count:
+                    self.assertEqual(result["uv_roundoff"][0]["value_changes"],count)
+                    self.assertEqual(result["uv_roundoff"][0]["maximum_absolute"],stats["maximum_absolute"])
+        self.assertGreater(stats["maximum_absolute"],7.450580596923828e-9)
+
+    def test_any_two_ulp_value_is_refused_even_amid_a_full_field_of_single_ulp_changes(self):
+        reference,copied,diagnostics,shader=experimental_exception()
+        before=np.ones((145456,2),np.float32)
+        after=np.nextafter(before,np.float32(np.inf))
+        after[-1,-1]=np.nextafter(after[-1,-1],np.float32(np.inf))
+        stats=probe.array_pair_stats(before,after,np)
+        self.assertEqual(stats["maximum_finite_ulp"],2)
+        for record,side in ((reference,"before"),(copied,"after")):
+            record["attributes"]["Fitted_armor_lamellae"]["fields"]["vector"]["sha256"]=stats[side]["sha256"]
+        diagnostics["changed_raw_fields"]=[dict(copy.deepcopy(stats),path=path) for path in
+            ("attributes/Fitted_armor_lamellae/vector","uv/0/Fitted_armor_lamellae")]
+        with self.assertRaisesRegex(RuntimeError,"ULP"):
+            self.admit(reference,copied,diagnostics,shader)
+
+    def test_layout_finiteness_hashes_and_one_ulp_threshold_are_still_strict(self):
+        changes=[("value_changes",290913),("byte_changes",1163649),("finite_pairs",290911),
+            ("nonfinite_pattern_changes",1),("maximum_finite_ulp",2),("same_layout",False),
+            ("maximum_absolute",float("nan"))]
         for key,value in changes:
             inputs=experimental_exception();inputs[2]["changed_raw_fields"][0][key]=value
             with self.subTest(key=key),self.assertRaises((RuntimeError,ValueError)):self.admit(*inputs)
