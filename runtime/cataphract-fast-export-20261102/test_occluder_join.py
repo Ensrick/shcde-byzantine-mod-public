@@ -2,6 +2,7 @@
 import ast
 import copy
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -100,6 +101,36 @@ worker = importlib.util.module_from_spec(worker_spec); worker_spec.loader.exec_m
 
 
 class Tests(unittest.TestCase):
+    def test_ray_state_reads_scalar_string_enum_and_numeric_array_rna_subclasses(self):
+        # Native StringProperty/EnumProperty do not expose numeric is_array.
+        props = [NS(identifier="rna_type",type="POINTER"),
+            NS(identifier="name",type="STRING"),NS(identifier="mode",type="ENUM")]
+        values = dict(name="CyclesVisibilitySettings",mode="AUTO")
+        for name,kind,value,is_array in (("enabled","BOOLEAN",True,False),("samples","INT",7,False),
+                ("weight","FLOAT",.25,False),("channels","BOOLEAN",(True,False),True),
+                ("indices","INT",(2,3),True),("weights","FLOAT",(.25,.75),True)):
+            props.append(NS(identifier=name,type=kind,is_array=is_array)); values[name] = value
+        cycles = NS(bl_rna=NS(properties=props),**values)
+        obj = NS(**{name:False for name in subject.FLAGS},color=(1.,.5,.25,1.),lightgroup="",
+            cycles=cycles,light_linking=NS(receiver_collection=Material(811),blocker_collection=None))
+        before = subject.ray_key(obj)
+        result = json.loads(before)
+        self.assertEqual(result["cycles"],values|dict(channels=[True,False],indices=[2,3],weights=[.25,.75]))
+        self.assertEqual(result["light_linking"],dict(receiver_collection=811,blocker_collection=None))
+        for name,value in (("name","Other"),("mode","MANUAL"),("enabled",False),("samples",8),
+                           ("weight",.5),("channels",(False,False)),("indices",(2,4)),("weights",(.5,.5))):
+            old = getattr(cycles,name); setattr(cycles,name,value)
+            self.assertNotEqual(subject.ray_key(obj),before,name)
+            setattr(cycles,name,old)
+
+    def test_ray_state_does_not_guess_missing_numeric_metadata_or_nonfinite_values(self):
+        prop = NS(identifier="weight",type="FLOAT")
+        obj = NS(**{name:False for name in subject.FLAGS},color=(1.,1.,1.,1.),
+            cycles=NS(bl_rna=NS(properties=[prop]),weight=.25))
+        with self.assertRaises(AttributeError): subject.ray_key(obj)
+        prop.is_array = False; obj.cycles.weight = float("nan")
+        with self.assertRaises(ValueError): subject.ray_key(obj)
+
     def test_empty_complete_mesh_arrays_have_stable_hashes(self):
         import hashlib
         self.assertEqual(subject.digest(np.empty((0,3),np.float32)),hashlib.sha256(b"").hexdigest())

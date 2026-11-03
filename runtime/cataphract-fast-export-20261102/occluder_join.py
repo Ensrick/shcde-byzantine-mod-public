@@ -87,7 +87,8 @@ def ray_key(obj):
     for prop in cycles.bl_rna.properties if cycles else ():
         if prop.identifier == "rna_type" or prop.type not in ("BOOLEAN","INT","FLOAT","ENUM","STRING"): continue
         value = getattr(cycles,prop.identifier)
-        values["cycles"][prop.identifier] = list(value) if prop.is_array else value
+        # Only numeric RNA subclasses expose is_array; strings/enums are scalar.
+        values["cycles"][prop.identifier] = list(value) if prop.type in ("BOOLEAN","INT","FLOAT") and prop.is_array else value
     return json.dumps(values,sort_keys=True,allow_nan=False)
 
 
