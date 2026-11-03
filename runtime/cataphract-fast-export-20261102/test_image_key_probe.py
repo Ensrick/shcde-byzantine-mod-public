@@ -3,6 +3,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import struct
 import sys
@@ -136,16 +137,17 @@ class OracleTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'binding differs'):subject.native_bindings(capture)
 
     def test_entry_from_repo_cwd_local_path_before_gate_and_no_asset_operations(self):
-        saved=list(sys.path);marker=RuntimeError('STOP before assets')
+        saved=list(sys.path);saved_cwd=Path.cwd();marker=RuntimeError('STOP before assets')
         def gate(_):
             self.assertEqual(sys.path[0],str(HERE));self.assertEqual(Path.cwd(),ROOT)
             raise marker
         argv=['blender','--','--start-token','unused','--out','unused','--scratch','unused','--source-ref','a'*40]
         try:
+            os.chdir(ROOT)
             with patch.dict(sys.modules,assembly_probe=NS(await_budget=gate)),patch.object(sys,'argv',argv):
                 with self.assertRaises(RuntimeError) as caught:subject.main()
             self.assertIs(caught.exception,marker)
-        finally:sys.path[:]=saved
+        finally:os.chdir(saved_cwd);sys.path[:]=saved
         tree=ast.parse((HERE/'image_key_probe.py').read_text())
         main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
         calls=[n for n in ast.walk(main) if isinstance(n,ast.Call)]
