@@ -1111,3 +1111,42 @@ shield_response_reuse_source/frozen_face5/peer_GPU_232015/CLOSURE_REVIEW.json
 shield_response_numeric_audit/COMPACT_ACTUAL_FRONT5_QUALITY_AUDIT.json;
 actual_compact_packet_compare_face5_20261103_2. Current full45-minute goal remains
 unachieved. The preserved233-pose controller stays stopped.
+
+## Controlled installed PNG/DDS observations closed
+
+The first coordinator stops before transaction/game on isolated-Python sibling
+import. Existing233 DDS hashes are unchanged.7a9 changes only the two ABI child
+invocations to-E -s -B; actual help controls prove old rollbackRED/newGREEN and
+both install controlsGREEN. No installer code changes or relaxed checks.
+
+Corrected paired_actual_20261103_2 completes exactly four private-desktop runs:
+PNG G0/S1 then restored DDS G0/S1. All exit naturally0, keep their raw QA FAILs,
+and complete all six restoration steps. Final independent readback verifies all
+233 DDS files/833275485bytes, no extras, protected DLL/info/configs and lock free;
+native ABI34assemblies/0errors/14existing warnings,370/370 patterns. Source/DLL/
+settings are fixed, but random looks/actions and requested work differ.
+
+| Observation | PNG | DDS |
+|---|---:|---:|
+| G0 menu polling interval, s |29.048–29.313|28.887–29.151|
+| G0 peak game working set, bytes |4305199104|4204728320|
+| S1 peak game working set, bytes |5005787136|4918636544|
+| S1 peak Job commit, bytes |11086999552|10699530240|
+| S1 placement windows over100ms |11|4|
+| Maximum placement-window frame, ms |256.343|152.653|
+
+The startup intervals overlap. G0 does not load Cat pages; no resolved startup
+speedup or Cat compression causality follows. S1 physical difference83.113MiB
+and commit difference369.520MiB are single paired observations. DDS S1 uploads
+12 pairs/82MiB, while PNG's owner route lacks page/byte phase records; distinct
+Cat actions and unrelated legacy coats/body work change. DDS also reads25952552
+fewer unrelated Units bytes. Do not attribute the memory/stall difference solely
+to Cat DDS. Raw Animals/PERF and G0 Border Rider/native reports remain open, with
+the exact optional-skip differences retained. No author visual/feel verdict.
+
+Environment fingerprints (User/Machine PATH and two DOTNET defaults, types/hash)
+remain unchanged from23:36 to23:48UTC; the first withdrawal build predates that
+snapshot. Child flags are process-local. Resource claims are retired. Evidence:
+paired_actual_20261103_2/INDEPENDENT_PAIRED_CLOSED_READBACK.json (efcea083...);
+INDEPENDENT_FINAL_STATE.json (febd0c4b...). Installed evidence atd6f7580e81
+remains INSTALLED_NATIVE_QA_PENDING. The full45-minute export goal stays open.

@@ -14,9 +14,11 @@ content reuse cannot rescue a fresh whole bank: no complete phase aliases are
 established, and body/pose changes affect secondary-ray dependencies too.
 
 The installed one-appearance DDS bank remains unchanged by these prototypes.
-Its native uploads/placements are observed. A separate guarded same-DLL PNG/DDS
-measurement is in progress; its coordinator must restore all233 DDS files before
-handoff. No simultaneous Blender/game/installer work is allowed.
+Its native uploads/placements are observed. The guarded same-DLL PNG/DDS four-run
+measurement is closed with all233 DDS files/protected state restored and native
+ABI passing. Both menu intervals overlap at about29s. S1 memory/stalls are lower
+in the DDS observation, with unmatched random action/appearance/page work; this
+does not isolate a compression-only improvement. No concurrent installs remain.
 
 The old production bank remains preserved at233/1504 poses. Its controller stays
 stopped; enough RAM alone does not authorize restarting the same multi-hour job.
