@@ -8,6 +8,7 @@ root collection to Material/Scene. RNA evaluation, COW storage, fit, pixels,
 Blender's exact generated names, memory and native library loads are unverified.
 """
 import copy
+import json
 from pathlib import Path
 from types import SimpleNamespace as NS
 import unittest
@@ -463,6 +464,77 @@ class CacheTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,"foreign|scene custom"):candidate.close()
                 self.assertEqual(len(env.removed_batches),before)
                 self.assertTrue(all(not item.deleted for item in candidate._owned.values()))
+
+    def test_cleanup_refusal_reports_actual_external_target_and_owner_without_deleting(self):
+        env=Environment();candidate=env.cache(enabled=True);key=env.catalog["key"]
+        _,parts,_=candidate.append(key,env.holder())
+        target=candidate.entries[key]["master"]["parts"][0].data
+        foreign=Object(env,"Actual foreign mesh owner",target)
+        foreign.library=NS(filepath="C:/library/source.blend")
+        before=len(env.removed_batches)
+        with self.assertRaisesRegex(RuntimeError,"foreign ID users") as raised:candidate.close()
+        diagnostic=candidate.report().get("last_cleanup_refusal")
+        self.assertIsInstance(diagnostic,dict)
+        self.assertEqual(diagnostic["candidate_count"],len(candidate._owned))
+        self.assertEqual(diagnostic["blocked_target_count"],1)
+        edge=diagnostic["edges"][0];owner=edge["incoming"][0]
+        self.assertEqual((edge["target"]["pointer"],edge["target"]["name"],edge["target"]["rna_type"]),
+                         (target.as_pointer(),target.name,"Mesh"))
+        self.assertEqual(edge["target"]["id_scope"],"delete_candidate")
+        self.assertEqual((owner["pointer"],owner["name"],owner["rna_type"],owner["id_scope"]),
+                         (foreign.as_pointer(),foreign.name,"Object","external_main"))
+        self.assertEqual(owner["library_path"],foreign.library.filepath)
+        self.assertFalse(owner["is_embedded_data"] or owner["is_evaluated"])
+        self.assertIsNone(owner["known_instance_origin"])
+        payload=str(raised.exception).split(": ",1)[1]
+        self.assertEqual(json.loads(payload),json.loads(json.dumps(diagnostic,allow_nan=False)))
+        self.assertEqual(len(env.removed_batches),before)
+        self.assertFalse(foreign.deleted or any(part.deleted for part in parts))
+        self.assertTrue(all(not item.deleted for item in candidate._owned.values()))
+
+    def test_cleanup_refusal_identifies_known_case_source_origin(self):
+        env=Environment();candidate=env.cache(enabled=True);key=env.catalog["key"]
+        _,parts,_=candidate.append(key,env.holder())
+        target=candidate.entries[key]["master"]["root"]
+        parts[0].parent=target  # Inject the forbidden case-to-master dependency.
+        with self.assertRaisesRegex(RuntimeError,"foreign ID users"):candidate.close()
+        diagnostic=candidate.report().get("last_cleanup_refusal")
+        self.assertIsInstance(diagnostic,dict)
+        owner=next(owner for edge in diagnostic["edges"] for owner in edge["incoming"]
+                   if owner["pointer"]==parts[0].as_pointer())
+        self.assertEqual(owner["id_scope"],"known_case_source")
+        self.assertEqual(tuple(owner["known_instance_origin"]),(key,0))
+        self.assertIs(parts[0].parent,target)
+        self.assertFalse(parts[0].deleted or target.deleted)
+
+    def test_cleanup_refusal_bounds_targets_owners_and_metadata_with_true_counts(self):
+        env=Environment();candidate=env.cache(enabled=True)
+        candidate.append(env.catalog["key"],env.holder())
+        targets=sorted((item for item in candidate._owned.values() if isinstance(item,Object)),key=lambda item:item.as_pointer())
+        self.assertGreater(len(targets),4)
+        for target in targets:
+            for index in range(7):
+                owner=Object(env,"External owner "+str(index)+"x"*500)
+                owner.parent=target;owner.library=NS(filepath="C:/"+"long-library-path/"*40)
+        before=len(env.removed_batches)
+        with self.assertRaisesRegex(RuntimeError,"foreign ID users") as raised:candidate.close()
+        diagnostic=candidate.report().get("last_cleanup_refusal")
+        self.assertIsInstance(diagnostic,dict)
+        self.assertEqual((diagnostic["max_targets"],diagnostic["max_incoming_per_target"]),(4,4))
+        self.assertEqual(diagnostic["blocked_target_count"],len(targets))
+        self.assertEqual(len(diagnostic["edges"]),4)
+        for edge in diagnostic["edges"]:
+            self.assertEqual(edge["foreign_owner_count"],7)
+            self.assertEqual(len(edge["incoming"]),4)
+            for descriptor in [edge["target"],*edge["incoming"]]:
+                self.assertLessEqual(len(descriptor["name"]),96)
+                self.assertLessEqual(len(descriptor["rna_type"]),96)
+                self.assertLessEqual(len(descriptor["library_path"] or ""),160)
+        payload=str(raised.exception).split(": ",1)[1]
+        self.assertLess(len(payload.encode()),16*1024)
+        self.assertEqual(json.loads(payload),json.loads(json.dumps(diagnostic,allow_nan=False)))
+        self.assertEqual(len(env.removed_batches),before)
+        self.assertTrue(all(not item.deleted for item in candidate._owned.values()))
 
 
 if __name__=="__main__":unittest.main()

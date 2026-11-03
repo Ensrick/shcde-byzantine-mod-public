@@ -139,6 +139,7 @@ def run_smoke(bpy, np, selector, helper, mesh_record, image_semantic, packed_inv
                 result["retained_image_IDs"]=len(after)
             except Exception as error:
                 result["errors"].append("cleanup: "+repr(error))
+                result["cache_after_cleanup_failure"]=cache.report()
         result["complete"]=(not result["errors"] and result.get("images_preserved") is True
             and result.get("cleanup",{}).get("factory_IDs_preserved") is True
             and result.get("cleanup",{}).get("remaining_owned_IDs")==0)

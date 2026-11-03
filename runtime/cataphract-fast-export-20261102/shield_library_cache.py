@@ -5,6 +5,7 @@ IDs are shared. Unknown dependencies use the original append path for that key.
 No bpy import or native operation occurs when this module is imported.
 """
 from pathlib import Path
+import json
 import types
 
 
@@ -135,6 +136,7 @@ class PristineShieldCache:
         self._selector = private_function(original_select, append=self.append)
         self.entries, self.fallbacks, self.origins, self._owned = {}, {}, {}, {}
         self.calls, self.loads, self.hits, self._identity, self._closed = 0, 0, 0, None, False
+        self.last_cleanup_refusal = None
 
     def _main(self):
         identity = (self.bpy.data.filepath, tuple((scene.name, scene.as_pointer(), getattr(scene,"session_uid",None))
@@ -240,10 +242,30 @@ class PristineShieldCache:
         if (custom_refs(dict(scene.items())) | custom_refs(dict(scene.collection.items()))) & ids:
             raise RuntimeError("Refuse pristine cleanup with scene custom-property users")
         users = self.bpy.data.user_map(subset=ids)
+        blocked = []
         for item, incoming in users.items():
             allowed = ids | ({scene, scene.collection} if isinstance(item, self.bpy.types.Object) else set())
             if incoming-allowed:
-                raise RuntimeError("Refuse pristine cleanup with foreign ID users")
+                blocked.append((item, incoming-allowed))
+        if blocked:
+            def describe(item):
+                pointer = item.as_pointer()
+                scope = ("delete_candidate" if item in ids else "owned_master" if pointer in self._owned
+                    else "known_case_source" if pointer in self.origins else "external_main")
+                library = getattr(item, "library", None)
+                return dict(pointer=pointer, rna_type=getattr(item.bl_rna,"identifier",type(item).__name__)[:96],
+                    name=item.name[:96], id_scope=scope,
+                    library_path=library.filepath[:160] if library else None,
+                    is_embedded_data=bool(getattr(item,"is_embedded_data",False)),
+                    is_evaluated=bool(getattr(item,"is_evaluated",False)),
+                    known_instance_origin=self.origins.get(pointer))
+            self.last_cleanup_refusal = dict(candidate_count=len(ids), blocked_target_count=len(blocked),
+                max_targets=4, max_incoming_per_target=4, edges=[dict(target=describe(item),
+                    foreign_owner_count=len(incoming), incoming=[describe(owner) for owner in
+                        sorted(incoming,key=lambda owner:owner.as_pointer())[:4]])
+                    for item,incoming in sorted(blocked,key=lambda row:row[0].as_pointer())[:4]])
+            raise RuntimeError("Refuse pristine cleanup with foreign ID users: "+
+                json.dumps(self.last_cleanup_refusal,sort_keys=True,allow_nan=False))
         self.bpy.data.batch_remove(ids=tuple(ids))
 
     def append(self, key, holder):
@@ -310,7 +332,8 @@ class PristineShieldCache:
     def report(self):
         return dict(enabled=self.enabled, observe=self.observe, logical_appends=self.calls,
             native_library_loads=self.loads, cache_hits=self.hits, keys=len(self.entries),
-            fallback_reasons=dict(self.fallbacks), owned_master_ids=len(self._owned), closed=self._closed)
+            fallback_reasons=dict(self.fallbacks), owned_master_ids=len(self._owned), closed=self._closed,
+            last_cleanup_refusal=self.last_cleanup_refusal)
 
     def close(self):
         if self._closed:
