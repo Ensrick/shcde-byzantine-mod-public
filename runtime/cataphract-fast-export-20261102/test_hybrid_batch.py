@@ -23,6 +23,67 @@ from native_packet import encode
 from test_view_batch import FakeMatrix, view
 
 
+class IDs(dict):
+    def __iter__(self):
+        return iter(self.values())
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            return next(item for item in self.values() if item.name == key)
+        return super().__getitem__(key)
+
+
+objects, meshes, collections, light_data = IDs(), IDs(), IDs(), IDs()
+
+
+class LightData:
+    count = 10000
+    def __init__(self):
+        LightData.count += 1
+        self.pointer, self.users = LightData.count, 0
+        light_data[self.pointer] = self
+    def as_pointer(self):
+        return self.pointer
+    def copy(self):
+        return LightData()
+
+
+class Links(list):
+    def __contains__(self, key):
+        return any(item.name == key for item in self) if isinstance(key, str) else super().__contains__(key)
+    def link(self, item):
+        self.append(item)
+    def unlink(self, item):
+        self.remove(item)
+
+
+class ObjectLinks(Links):
+    def __init__(self, owner):
+        super().__init__()
+        self.owner = owner
+    def link(self, item):
+        super().link(item)
+        item.users_collection.append(self.owner)
+    def unlink(self, item):
+        super().unlink(item)
+        item.users_collection.remove(self.owner)
+
+
+class Collection:
+    count = 20000
+    def __init__(self, name):
+        Collection.count += 1
+        self.pointer, self.name = Collection.count, name
+        self.objects, self.children = ObjectLinks(self), Links()
+        collections[self.pointer] = self
+    def as_pointer(self):
+        return self.pointer
+    @property
+    def users(self):
+        return sum(self in item.children for item in collections)+sum(
+            getattr(ob.light_linking, field, None) == self for ob in objects
+            for field in ("receiver_collection", "blocker_collection"))
+
+
 class Material:
     def __init__(self, pointer):
         self.pointer = pointer
@@ -44,6 +105,8 @@ class Mesh:
     def __init__(self):
         Mesh.count += 1
         self.pointer, self.users = Mesh.count, 0
+        self.name, self.use_fake_user = "mesh"+str(self.pointer), False
+        meshes[self.pointer] = self
         self.materials, self.polygons = [Material(1)], Polygons()
         self.uvs, self.normals = [(.2, .7)], [(0., 0., 1.)]
     def as_pointer(self):
@@ -60,7 +123,10 @@ class Object:
     def __init__(self, mesh=None):
         Object.created += 1
         self.pointer, self._data = Object.created, None
+        objects[self.pointer] = self
         self.name, self.type, self.hide_render = "owned", "MESH", True
+        self.light_linking = NS(receiver_collection=None, blocker_collection=None)
+        self.users_collection, self.material_slots = [], []
         self.parent, self.constraints, self.rotation_mode = None, [], "XYZ"
         self.location = self.rotation_euler = self.delta_location = self.delta_rotation_euler = (0., 0., 0.)
         self.scale = self.delta_scale = (1., 1., 1.)
@@ -71,26 +137,57 @@ class Object:
     def as_pointer(self):
         return self.pointer
     @property
+    def users(self):
+        return len(self.users_collection)
+    @property
     def data(self):
         return self._data
     @data.setter
     def data(self, value):
+        if value is None and self.type != "EMPTY":
+            return  # Actual4.4.0 rna_Object_data_set: None ignored for MESH.
         if self._data is not None:
             self._data.users -= 1
         self._data = value
         if value is not None:
             value.users += 1
-        self.material_slots = [NS(link="OBJECT", material=material) for material in value.materials] if value else []
+        self.material_slots = [NS(link="OBJECT", material=material)
+                               for material in getattr(value, "materials", ())]
     def copy(self):
         result = Object(self.data)
+        result.type = self.type
+        result.light_linking = NS(receiver_collection=self.light_linking.receiver_collection,
+                                  blocker_collection=self.light_linking.blocker_collection)
         result.matrix_world = self.matrix_world.copy()
         return result
 
 
 removed = []
+deletion_calls = []
 def remove_mesh(mesh):
-    assert mesh.users == 0
+    deletion_calls.append((mesh.pointer, mesh.users))
     removed.append(mesh.as_pointer())
+    meshes.pop(mesh.pointer, None)
+
+
+def batch_remove(*, ids):
+    for item in ids:
+        if isinstance(item, Object):
+            deletion_calls.append((item.pointer, item.users))
+            if item._data is not None:
+                item._data.users -= 1  # ID deletion is not RNA data=None.
+            objects.pop(item.pointer)
+            for collection in list(item.users_collection):
+                collection.objects.unlink(item)
+        elif isinstance(item, Mesh):
+            remove_mesh(item)
+        elif isinstance(item, Collection):
+            collections.pop(item.pointer)
+        elif isinstance(item, LightData):
+            deletion_calls.append((item.pointer, item.users))
+            light_data.pop(item.pointer)
+        else:
+            raise AssertionError(type(item))
 
 
 class Source:
@@ -106,6 +203,7 @@ class Source:
         self.s = NS(render=NS(engine="CYCLES", threads=2, resolution_x=128, resolution_y=128,
             use_border=False, use_crop_to_border=False, border_min_x=0., border_max_x=1.,
             border_min_y=0., border_max_y=1.), objects=[])
+        self.s.collection = Collection("root"+str(Collection.count))
         self.clones, self.tiles, self.tile_geometry, self.coordinates, self.rows = {}, {}, {}, {}, []
         self.sources = {"body": Object(Mesh())}
         self.cases = {key: dict(role="horse", objects={"body"}, groups=dict(body="horse"),
@@ -147,9 +245,14 @@ def restore_single(cap):
     cap.s.render.resolution_x, cap.s.render.resolution_y = cap.cam.W, cap.cam.H
 
 
-fake_bpy = NS(data=NS(images=None, objects=NS(), meshes=NS(remove=remove_mesh)))
-fake_bpy.data.objects = {name: NS(matrix_world=np.eye(4), hide_render=False)
-                         for name in ("Sprite_Key", "Sprite_Fill")}
+for name in ("Sprite_Key", "Sprite_Fill"):
+    light = Object(LightData())
+    light.name, light.type = name, "LIGHT"
+fake_bpy = NS(data=NS(images=None, objects=objects, meshes=meshes, collections=collections,
+    lights=light_data, batch_remove=batch_remove))
+meshes.new = lambda name: Mesh()
+meshes.remove = remove_mesh
+collections.new = Collection
 tiled = NS(tile_material=lambda cap, key, material: (material, None), restore_single=restore_single)
 staged = NS(StagedNativeCapture=Stage,
             efficient=NS(speed_capture=NS(cache=NS(frozen=NS(TiledCapture=tiled)))))
@@ -162,7 +265,21 @@ with patch.dict(sys.modules, {"bpy": fake_bpy, "mathutils": NS(Matrix=FakeMatrix
 
 
 def capture(directory="unused", **kwargs):
-    return pool.create_capture({}, directory, encoder=encode, **kwargs)
+    cap = pool.create_capture({}, directory, encoder=encode, **kwargs)
+    cap.cleanup_reports = []
+    cap._cleanup_receipt = lambda report: cap.cleanup_reports.append(copy.deepcopy(report))
+    return cap
+
+
+def real_slot(cap, *, fail_link=False):
+    collection = cap._own("collections", Collection("pool"+str(Collection.count)))
+    cap.s.collection.children.link(collection)
+    if fail_link:
+        collection.objects.link = lambda ob: (_ for _ in ()).throw(RuntimeError("injected link failure"))
+    slot = dict(objects=[], keys={}, collection=collection, lights=[])
+    cap._slots.append(slot)
+    cap._ensure_slots = lambda count: None
+    return slot
 
 
 def prepare_stream(cap, *, fail_render=False):
@@ -197,6 +314,180 @@ def prepare_stream(cap, *, fail_render=False):
 
 
 class PoolTests(unittest.TestCase):
+    def test_actual_slot_builder_copies_root_lights_and_closes_dependency_ids(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        source_ids = {ob.as_pointer(): (ob.data.as_pointer(), ob.data.users) for ob in cap.source_lights}
+        cap.snapshot(96)
+        cap._ensure_slots(1)
+        slot = cap._slots[0]
+        self.assertEqual(len(slot["lights"]), 2)
+        for light in slot["lights"]:
+            self.assertEqual(light.users_collection, [cap.s.collection])
+            self.assertIs(light.light_linking.receiver_collection, slot["collection"])
+            self.assertIs(light.light_linking.blocker_collection, slot["collection"])
+            self.assertEqual(light.data.users, 1)
+        self.assertEqual(slot["collection"].users, 5)
+        cap._stage_pool([next(iter(cap.entry_views))])
+        report = cap.close()
+        self.assertEqual(report["removed"]["objects"], 3)
+        self.assertEqual(report["removed"]["lights"], 2)
+        self.assertEqual(report["remaining_owned_ids"], 0)
+        self.assertEqual({ob.as_pointer(): (ob.data.as_pointer(), ob.data.users) for ob in cap.source_lights}, source_ids)
+
+    def test_actual_mesh_none_semantics_then_valid_parking_releases_phase_meshes(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entry = next(iter(cap.entry_views))
+        cap._stage_pool([entry])
+        ob, cached = slot["objects"][0], slot["objects"][0].data
+        pointer, source = ob.as_pointer(), cap.sources["body"].data
+        ob.data = None
+        self.assertIs(ob.data, cached)
+        self.assertEqual(cached.users, 1)
+        for phase in (97, 96):
+            cap.snapshot(phase)
+            self.assertIs(ob.data, cap._parking)
+            self.assertEqual(cap._parking.users, 1)
+            self.assertEqual(cap.tile_geometry, {})
+            cap._stage_pool([entry])
+            self.assertEqual(ob.as_pointer(), pointer)
+        self.assertIs(cap.sources["body"].data, source)
+        self.assertTrue(all(report["complete"] for report in cap.cleanup_reports))
+        self.assertTrue(all(row["users"] == 0 for report in cap.cleanup_reports
+                            for row in report["after_parking"]))
+
+    def test_real_cache_eviction_preserves_slot_id_complete_mesh_and_source(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entries = list(cap.entry_views)
+        cap.tile_material = lambda entry, material: (Material(1 if entry == entries[0] else 2), None)
+        cap._stage_pool([entries[0]])
+        ob, first = slot["objects"][0], slot["objects"][0].data
+        cap._stage_pool([entries[1]])
+        self.assertIs(slot["objects"][0], ob)
+        self.assertIsNot(ob.data, first)
+        self.assertIn((first.pointer, 0), deletion_calls)
+        self.assertEqual(ob.data.uvs, cap.clones["body"].data.uvs)
+        self.assertEqual(ob.data.normals, cap.clones["body"].data.normals)
+        self.assertEqual(len(cap.tile_geometry), 1)
+
+    def test_stage_foreign_owner_refuses_before_parking_or_slot_key_mutation(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        entries = list(cap.entry_views)
+        cap._stage_pool([entries[0]])
+        ob, mesh = slot["objects"][0], slot["objects"][0].data
+        Object(mesh)
+        before_keys, before_deletes = slot["keys"].copy(), len(deletion_calls)
+        with self.assertRaisesRegex(RuntimeError, "external users"):
+            cap._stage_pool([entries[1]])
+        self.assertIs(ob.data, mesh)
+        self.assertEqual(slot["keys"], before_keys)
+        self.assertEqual(len(deletion_calls), before_deletes)
+        self.assertIsNone(cap._parking)
+
+    def test_later_nonpool_owner_refuses_before_any_cache_deletion_or_parking(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=2)
+        cap.snapshot(96)
+        source = cap.clones["body"]
+        first = cap._mesh((1,), source, [Material(1)])
+        later = cap._mesh((2,), source, [Material(2)])
+        foreign = Object(later)
+        foreign.name = "nonpool owner"
+        before = len(deletion_calls)
+        with self.assertRaisesRegex(RuntimeError, "external users"):
+            cap._release_meshes(97)
+        self.assertEqual(len(deletion_calls), before)
+        self.assertEqual(len(cap.tile_geometry), 2)
+        self.assertIsNone(cap._parking)
+        row = cap.cleanup_reports[-1]["before"][1]
+        self.assertEqual(row["owners"][0]["name"], "nonpool owner")
+        self.assertEqual(row["owners"][0]["classification"], "nonpool_object")
+        self.assertNotIn(first.pointer, removed)
+
+    def test_pool_cannot_claim_current_native_snapshot_object_as_new_owned_id(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        clone = cap.clones["body"]
+        self.assertNotIn(clone.pointer, cap._protected["objects"])
+        with self.assertRaisesRegex(RuntimeError, "not a new owned ID"):
+            cap._own("objects", clone)
+        self.assertNotIn(clone.pointer, cap._owned["objects"])
+
+    def test_link_failure_registers_copy_before_failure_and_close_releases_only_pool(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap, fail_link=True)
+        native = cap.clones["body"].data
+        with self.assertRaisesRegex(RuntimeError, "injected link"):
+            cap._stage_pool([next(iter(cap.entry_views))])
+        self.assertEqual(len(slot["objects"]), 1)
+        self.assertEqual(native.users, 2)
+        report = cap.close()
+        self.assertTrue(report["complete"])
+        self.assertEqual(report["remaining_owned_ids"], 0)
+        self.assertEqual(native.users, 1)
+        self.assertNotIn(native.pointer, removed)
+
+    def test_close_twice_parks_then_deletes_owned_ids_preserving_sources(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        cap._stage_pool([next(iter(cap.entry_views))])
+        source, clone = cap.sources["body"].data, cap.clones["body"].data
+        owned_object = slot["objects"][0].pointer
+        report = cap.close()
+        self.assertEqual(report["remaining_owned_ids"], 0)
+        self.assertNotIn(owned_object, objects)
+        self.assertEqual((source.users, clone.users), (1, 1))
+        self.assertNotIn(source.pointer, removed)
+        self.assertNotIn(clone.pointer, removed)
+        count = len(deletion_calls)
+        self.assertTrue(cap.close()["already_closed"])
+        self.assertEqual(len(deletion_calls), count)
+
+    def test_foreign_sentinel_owner_refuses_before_any_delete(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        slot = real_slot(cap)
+        cap._stage_pool([next(iter(cap.entry_views))])
+        cap._release_meshes()
+        foreign = Object(cap._parking)
+        before = len(deletion_calls)
+        with self.assertRaisesRegex(RuntimeError, "parking mesh has foreign users"):
+            cap.close()
+        self.assertEqual(len(deletion_calls), before)
+        self.assertIn(foreign.pointer, objects)
+        self.assertFalse(cap._closed)
+
+    def test_receipt_write_failure_preserves_primary_ownership_error(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        source = cap.clones["body"]
+        mesh = cap._mesh((1,), source, [Material(1)])
+        Object(mesh)
+        cap._cleanup_receipt = lambda report: (_ for _ in ()).throw(OSError("receipt write denied"))
+        with self.assertRaises(BaseExceptionGroup) as caught:
+            cap._release_meshes()
+        self.assertIn("external users", str(caught.exception.exceptions[0]))
+        self.assertIn("receipt write denied", str(caught.exception.exceptions[1]))
+        self.assertNotIn(mesh.pointer, removed)
+
+    def test_foreign_collection_membership_refuses_close_before_any_delete(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        cap._ensure_slots(1)
+        foreign = Object(Mesh())
+        cap._slots[0]["collection"].objects.link(foreign)
+        before = len(deletion_calls)
+        with self.assertRaisesRegex(RuntimeError, "collection has foreign owners"):
+            cap.close()
+        self.assertEqual(len(deletion_calls), before)
+        self.assertIn(foreign.pointer, objects)
+
     def test_fresh_import_establishes_native_path_before_mask_helper(self):
         tree = ast.parse((HERE/"hybrid_batch.py").read_text(encoding="utf-8"))
         imports = [node.module for node in tree.body if isinstance(node, ast.ImportFrom)]

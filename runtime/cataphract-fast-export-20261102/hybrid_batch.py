@@ -21,6 +21,7 @@ from buffers import NativeFieldReader
 from hybrid_probe import (DerivedEmissionScope, aov_signature, shader_signature,
                           white_geometry_material)
 from native_scale_probe import PixelScale
+from mesh_ownership_probe import ownership
 from selective import SelectiveCapture, staged
 from native_mask import copy_mask  # Selective import establishes the frozen module path.
 from view_batch import (FaceBatchCapture, context_clip_end, plan_batches,
@@ -105,6 +106,11 @@ class _Pool:
         self._slots, self._mask_materials, self._shader_before = [], {}, {}
         self._native_face_matrices, self._prototypes = {}, {}
         self._render_calls, self._reuse_checks, self._reuse_seconds = 0, 0, 0.
+        self._owned = {kind: {} for kind in ("objects", "meshes", "lights", "collections")}
+        self._protected = {kind: {item.as_pointer() for item in getattr(bpy.data, kind)}
+                           for kind in self._owned}
+        self._parking, self._closed = None, False
+        self._cleanup_number, self._cleanup_records = 0, []
         self._max_objects = max(len(case["objects"]) for case in self.base_cases.values())
         self._mesh_limit = self.max_contexts*self._max_objects
         self.reader = NativeFieldReader(lambda: bpy.data.images, max_pixels=self.max_pixels)
@@ -131,21 +137,182 @@ class _Pool:
         if unexpected:
             raise RuntimeError("Unexpected source geometry visible: " + ", ".join(unexpected))
 
-    def _release_meshes(self):
-        for slot in self._slots:
-            for ob in slot["objects"]:
-                ob.hide_render = True
-                ob.data = None
-            slot["keys"] = {}
-        self.tiles.clear()
-        for mesh, _, _ in self.tile_geometry.values():
-            if mesh.users != 0:
-                raise RuntimeError("Owned pooled mesh still has external users")
-            bpy.data.meshes.remove(mesh)
-        self.tile_geometry.clear()
+    def _own(self, kind, item):
+        pointer = item.as_pointer()
+        protected = self._protected[kind]
+        if kind == "objects":
+            protected = protected | {ob.as_pointer() for ob in (*self.sources.values(), *self.clones.values())}
+        if pointer in protected or pointer in self._owned[kind]:
+            raise RuntimeError("Pool allocation is not a new owned ID")
+        self._owned[kind][pointer] = item
+        return item
+
+    def _protected_geometry(self):
+        return {ob.data.as_pointer() for ob in (*self.sources.values(), *self.clones.values()) if ob.data}
+
+    def _mesh_owners(self, meshes):
+        if not meshes:
+            return []
+        slots = {ob.as_pointer(): dict(slot=index, ordinal=ordinal)
+                 for index, slot in enumerate(self._slots) for ordinal, ob in enumerate(slot["objects"])}
+        return ownership(meshes, bpy.data.objects, slots,
+            protected_objects={ob.as_pointer() for ob in (*self.sources.values(), *self.clones.values())},
+            protected_meshes=self._protected_geometry())
+
+    def _preflight_parking(self):
+        if self._parking is not None:
+            pointer = self._parking.as_pointer()
+            rows = self._mesh_owners([self._parking])
+            if (pointer not in self._owned["meshes"] or pointer in self._protected_geometry()
+                    or pointer in self._protected["meshes"] or rows[0]["users_minus_object_owners"] != 0
+                    or rows[0]["use_fake_user"]
+                    or any(owner["classification"] != "pool_slot" for owner in rows[0]["owners"])):
+                raise RuntimeError("Owned parking mesh has foreign users; refuse cleanup")
+
+    def _preflight_meshes(self, meshes, *, allow_slots):
+        pointers = [mesh.as_pointer() for mesh in meshes]
+        if (len(set(pointers)) != len(pointers) or any(pointer not in self._owned["meshes"]
+                or pointer in self._protected_geometry() or pointer in self._protected["meshes"]
+                or (self._parking is not None and pointer == self._parking.as_pointer())
+                for pointer in pointers)):
+            raise RuntimeError("Refuse removal of unowned/protected pooled geometry")
+        report = self._mesh_owners(meshes)
+        if any(row["users_minus_object_owners"] != 0 or row["use_fake_user"]
+                or any(owner["classification"] != "pool_slot" for owner in row["owners"])
+                or (not allow_slots and row["users"] != 0) for row in report):
+            raise RuntimeError("Owned pooled mesh still has external users; inspect ownership receipt")
+        return report
+
+    def _park(self, ob):
+        if ob.as_pointer() not in self._owned["objects"]:
+            raise RuntimeError("Refuse parking an unowned pool object")
+        if self._parking is None:
+            self._parking = self._own("meshes", bpy.data.meshes.new("CAT_Bounded_Empty"))
+        if (self._parking.as_pointer() not in self._owned["meshes"]
+                or self._parking.as_pointer() in self._protected_geometry()
+                or any(self._parking == value[0] for value in self.tile_geometry.values())):
+            raise RuntimeError("Invalid owned parking mesh")
+        ob.hide_render = True
+        ob.data = self._parking  # MESH.data=None is ignored by Blender4.4.0 RNA.
+        if ob.data != self._parking:
+            raise RuntimeError("Native MESH parking assignment did not take effect")
+
+    def _cleanup_receipt(self, report):
+        self._cleanup_number += 1
+        path = self.scratch/("pool_ownership_"+str(self._cleanup_number % 4)+".json")
+        report.update(sequence=self._cleanup_number, previous_phase=getattr(self, "phase", None))
+        payload = json.dumps(report, indent=2)
+        if len(payload.encode("utf-8")) > 4*1024*1024:
+            raise RuntimeError("Pool ownership receipt exceeds4MiB bound")
+        path.write_text(payload, encoding="utf-8")
+        self._cleanup_records = (self._cleanup_records+[str(path)])[-4:]
+
+    def _release_meshes(self, next_phase=None):
+        meshes = [value[0] for value in self.tile_geometry.values()]
+        report = dict(next_phase=next_phase, before=self._mesh_owners(meshes), complete=False)
+        primary = None
+        try:
+            self._preflight_parking()
+            self._preflight_meshes(meshes, allow_slots=True)
+            for slot in self._slots:
+                for ob in slot["objects"]:
+                    self._park(ob)
+                slot["keys"] = {}
+            report["after_parking"] = self._preflight_meshes(meshes, allow_slots=False)
+            if meshes:
+                bpy.data.batch_remove(ids=tuple(meshes))
+            for row in report["before"]:
+                self._owned["meshes"].pop(row["pointer"])
+            self.tile_geometry.clear()
+            self.tiles.clear()
+            report["complete"] = True
+        except BaseException as error:
+            primary = error
+            report["error"] = repr(error)
+            raise
+        finally:
+            if meshes or self._slots:
+                try:
+                    self._cleanup_receipt(report)
+                except BaseException as error:
+                    if primary is not None:
+                        raise BaseExceptionGroup("Pool cleanup and receipt both failed", [primary, error])
+                    raise
+
+    def close(self):
+        """Release only explicitly owned pool IDs, after source/image bookends."""
+        if self._closed:
+            return dict(complete=True, already_closed=True, remaining_owned_ids=0)
+        objects = list(self._owned["objects"].values())
+        collections = list(self._owned["collections"].values())
+        collection_ids = {item.as_pointer() for item in collections}
+        for ob in objects:
+            parents = tuple(ob.users_collection)
+            allowed = collection_ids | {self.s.collection.as_pointer()}
+            if (any(item.as_pointer() not in allowed for item in parents)
+                    or ob.users != len(parents)):
+                raise RuntimeError("Pool object has foreign owners; refuse close")
+        for data in self._owned["lights"].values():
+            owners = [ob for ob in bpy.data.objects if ob.data == data]
+            if (data.users != len(owners)
+                    or any(ob.as_pointer() not in self._owned["objects"] for ob in owners)):
+                raise RuntimeError("Pool light data has foreign owners; refuse close")
+        for collection in collections:
+            parents = list({item.as_pointer(): item for item in [self.s.collection, *bpy.data.collections]
+                            if collection.name in item.children}.values())
+            refs = [(ob, field) for ob in bpy.data.objects for field in ("receiver_collection", "blocker_collection")
+                    if getattr(getattr(ob, "light_linking", None), field, None) == collection]
+            if (any(parent != self.s.collection for parent in parents)
+                    or any(ob.as_pointer() not in self._owned["objects"] for ob in collection.objects)
+                    or any(ob.as_pointer() not in self._owned["objects"] for ob, _ in refs)
+                    or collection.users != len(parents)+len(refs)):
+                raise RuntimeError("Pool collection has foreign owners; refuse close")
+        cache_count = len(self.tile_geometry)
+        cache_ids = {value[0].as_pointer() for value in self.tile_geometry.values()}
+        self._release_meshes()
+        counts = {kind: len(values) for kind, values in self._owned.items()}
+        removed_ids = {kind: set(values) for kind, values in self._owned.items()}
+        removed_ids["meshes"].update(cache_ids)
+        counts["meshes"] += cache_count
+        if objects:
+            bpy.data.batch_remove(ids=tuple(objects))
+        self._owned["objects"].clear()
+        self.tiles.clear(); self.tile_lights.clear(); self._slots.clear()
+        lights = list(self._owned["lights"].values())
+        if any(item.users != 0 for item in lights):
+            raise RuntimeError("Owned light data remains in use after object close")
+        if lights:
+            bpy.data.batch_remove(ids=tuple(lights))
+        self._owned["lights"].clear()
+        for collection in collections:
+            if collection.name in self.s.collection.children:
+                self.s.collection.children.unlink(collection)
+        if any(item.users != 0 for item in collections):
+            raise RuntimeError("Owned collection remains in use after unlink")
+        if collections:
+            bpy.data.batch_remove(ids=tuple(collections))
+        self._owned["collections"].clear()
+        if self._parking is not None:
+            if self._parking.users != 0:
+                raise RuntimeError("Owned parking mesh remains in use after close")
+            pointer = self._parking.as_pointer()
+            bpy.data.meshes.remove(self._parking)
+            self._owned["meshes"].pop(pointer)
+            self._parking = None
+        if any(self._owned.values()):
+            raise RuntimeError("Owned pool IDs remain after close")
+        remaining = {kind: sorted(removed_ids[kind] & {item.as_pointer() for item in getattr(bpy.data, kind)})
+                     for kind in self._owned}
+        if any(remaining.values()):
+            raise RuntimeError("Native pool IDs remain registered after close: "+repr(remaining))
+        self._closed = True
+        return dict(complete=True, already_closed=False, removed=counts, remaining_owned_ids=0,
+                    ownership_receipts=self._cleanup_records)
 
     def snapshot(self, frame):
-        self._release_meshes()
+        if self._closed:
+            raise RuntimeError("Closed pool cannot snapshot")
+        self._release_meshes(frame)
         if self.clones:
             meshes = [ob.data for ob in self.clones.values()]
             protected = {ob.data.as_pointer() for ob in self.sources.values() if ob.data}
@@ -182,16 +349,18 @@ class _Pool:
         return boxes
 
     def _ensure_slots(self, count):
+        if self._closed:
+            raise RuntimeError("Closed pool cannot allocate slots")
         if not 1 <= count <= self.max_contexts:
             raise ValueError("Resident linked context count exceeds pool bound")
         while len(self._slots) < count:
             index = len(self._slots)
-            collection = bpy.data.collections.new("CAT_Bounded_Context_"+str(index))
+            collection = self._own("collections", bpy.data.collections.new("CAT_Bounded_Context_"+str(index)))
             self.s.collection.children.link(collection)
             lights = []
             for source in self.source_lights:
-                light = source.copy()
-                light.data = source.data.copy()
+                light = self._own("objects", source.copy())
+                light.data = self._own("lights", source.data.copy())
                 self.s.collection.objects.link(light)
                 light.light_linking.receiver_collection = collection
                 light.light_linking.blocker_collection = collection
@@ -213,6 +382,7 @@ class _Pool:
         if len(mesh.materials) != len(colors):
             bpy.data.meshes.remove(mesh)
             raise RuntimeError("Native pooled material slot count changed")
+        self._own("meshes", mesh)
         self.tile_geometry[key] = (mesh, colors, None)  # Own immediately for error cleanup.
         indices = np.empty(len(mesh.polygons), np.int32)
         mesh.polygons.foreach_get("material_index", indices)
@@ -278,22 +448,27 @@ class _Pool:
             assignments.append(values)
         if len(needed) > self._mesh_limit:
             raise RuntimeError("Current plan exceeds bounded mesh-cache entries")
+        excess = len(self.tile_geometry)+len(needed-self.tile_geometry.keys())-self._mesh_limit
+        evict = [key for key in self.tile_geometry if key not in needed][:max(0, excess)]
+        if len(evict) != max(0, excess):
+            raise RuntimeError("No unneeded mesh available for bounded eviction")
+        meshes = [self.tile_geometry[key][0] for key in evict]
+        self._preflight_meshes([value[0] for value in self.tile_geometry.values()], allow_slots=True)
+        self._preflight_parking()
         for index, slot in enumerate(self._slots):
             values = assignments[index] if index < len(assignments) else []
             for ordinal, ob in enumerate(slot["objects"]):
                 ob.hide_render = True
                 key = values[ordinal][1] if ordinal < len(values) else None
                 if slot["keys"].get(ordinal) != key:
-                    ob.data = None
-            slot["keys"] = {i: key for i, (_, key, _) in enumerate(values)}
-        while len(self.tile_geometry)+len(needed-self.tile_geometry.keys()) > self._mesh_limit:
-            key = next((key for key in self.tile_geometry if key not in needed), None)
-            if key is None:
-                raise RuntimeError("No unneeded mesh available for bounded eviction")
-            mesh = self.tile_geometry[key][0]
-            if mesh.users:
-                raise RuntimeError("Refuse eviction of a bound pooled mesh")
-            bpy.data.meshes.remove(mesh)
+                    self._park(ob)
+                    slot["keys"].pop(ordinal, None)
+        self._preflight_meshes(meshes, allow_slots=False)
+        evicted_pointers = [mesh.as_pointer() for mesh in meshes]
+        if meshes:
+            bpy.data.batch_remove(ids=tuple(meshes))
+        for key, pointer in zip(evict, evicted_pointers):
+            self._owned["meshes"].pop(pointer)
             del self.tile_geometry[key]
         self.tiles.clear()
         for index, values in enumerate(assignments):
@@ -302,10 +477,10 @@ class _Pool:
             for ordinal, (name, key, colors) in enumerate(values):
                 source = self.clones[name]
                 if ordinal == len(slot["objects"]):
-                    ob = source.copy()
+                    ob = self._own("objects", source.copy())
+                    slot["objects"].append(ob)  # Register before fallible scene linking.
                     slot["collection"].objects.link(ob)
                     ob.hide_render = True
-                    slot["objects"].append(ob)
                 ob = slot["objects"][ordinal]
                 created = key not in self.tile_geometry
                 ob.data = self._mesh(key, source, colors)
@@ -313,6 +488,7 @@ class _Pool:
                     self._coordinate_attributes(name, ob.data, case)
                 for material_slot in ob.material_slots:
                     material_slot.link = "DATA"
+                slot["keys"][ordinal] = key
                 objects[name] = ob
             self.tiles[index] = objects
         self.stage("after_pool", requested_contexts=len(entries), **self.stats())

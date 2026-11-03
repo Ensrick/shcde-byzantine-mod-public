@@ -63,6 +63,16 @@ class FakeCapture:
         self.native_cfg = {"canvas": {"width": 2, "height": 2}}
         self.phase, self.snapshots, self.directs, self.live, self.streaming = None, [], [], [], 0
         self.fail_guard, self.fail_stats = False, False
+        self.closed, self.fail_close = False, False
+        self.close_calls = 0
+        self.verify_calls = 0
+
+    def close(self):
+        self.close_calls += 1
+        if self.fail_close:
+            raise RuntimeError("Synthetic pool close failure")
+        self.closed = True
+        return dict(complete=True, remaining_owned_ids=0)
 
     def snapshot(self, frame):
         self.phase = frame
@@ -97,6 +107,7 @@ class FakeCapture:
         return None, dict(origin=actual["origin"]), fields
 
     def verify(self):
+        self.verify_calls += 1
         if self.fail_guard:
             raise RuntimeError("Synthetic source guard failure")
         return dict(fake_source_guard=True)
@@ -354,8 +365,12 @@ class WorkerTests(unittest.TestCase):
 
     def test_actual_worker_cli_forwards_default8_and_explicit32_without_mutating_adapter_on_failure(self):
         """Real main/manifest; native APIs/preparation/adapter are explicit fakes."""
-        for requested, fail_direct in ((None, False), (16, False), (32, False), (32, True)):
-            with self.subTest(requested=requested, fail_direct=fail_direct), tempfile.TemporaryDirectory() as directory:
+        for requested, fail_direct, fail_close, fail_close_stage in ((None, False, False, None),
+                (16, False, False, None), (32, False, False, None), (32, True, False, None),
+                (32, False, True, None), (32, True, True, None),
+                (32, False, False, "before_pool_close"), (32, False, False, "after_pool_close")):
+            with self.subTest(requested=requested, fail_direct=fail_direct, fail_close=fail_close,
+                    fail_close_stage=fail_close_stage), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache.cpr", "START"))
                 token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.MAX_JOB_BYTES)), encoding="utf-8")
@@ -365,6 +380,7 @@ class WorkerTests(unittest.TestCase):
                     constructors.append(dict(kwargs))
                     self.assertEqual(actual_scratch, scratch)
                     cap = FakeCapture(cases=kwargs["selected"], fail_direct=fail_direct)
+                    cap.fail_close = fail_close
                     cap.max_contexts = kwargs["max_contexts"]
                     # Animation is not emulated: retain real source-frame request
                     # but return the same bounded synthetic96 arrays to the worker.
@@ -381,6 +397,11 @@ class WorkerTests(unittest.TestCase):
                     material_probe=NS(await_start=lambda path: self.assertEqual(path, token)),
                     loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
                 sample = lambda: dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
+                class StageWithCloseMonitorFailure(probe.StageLog):
+                    def __call__(self, name, **metadata):
+                        if name == fail_close_stage:
+                            raise RuntimeError("Synthetic close monitor failure: "+name)
+                        return super().__call__(name, **metadata)
                 argv = ["worker", "--", "--start-token", str(token), "--out", str(out),
                     "--scratch", str(scratch), "--cache", str(cache), "--source-ref", "a"*40]
                 if requested is not None:
@@ -388,8 +409,9 @@ class WorkerTests(unittest.TestCase):
                 with patch.dict(sys.modules, modules), patch.object(probe, "validate_paths", return_value=(out, scratch, cache)), \
                      patch.object(probe, "pin_sources", return_value={}), \
                      patch.object(probe, "current_memory_sampler", return_value=(sample, {"fake_native_boundary": True})), \
+                     patch.object(probe, "StageLog", StageWithCloseMonitorFailure), \
                      patch.object(sys, "argv", argv), patch.object(sys, "stdout", io.StringIO()):
-                    if fail_direct:
+                    if fail_direct or fail_close or fail_close_stage:
                         with self.assertRaisesRegex(RuntimeError, "experiment incomplete"):
                             probe.main()
                     else:
@@ -400,7 +422,18 @@ class WorkerTests(unittest.TestCase):
                 self.assertEqual(constructors[0]["max_pixels"], probe.MAX_PIXELS)
                 manifest = json.loads((out/"MANIFEST.json").read_text(encoding="utf-8"))
                 self.assertEqual(manifest["fixed_pool_bounds"], dict(contexts=expected, film_pixels=probe.MAX_PIXELS, tile_width=1024))
-                self.assertEqual(manifest["complete"], not fail_direct)
+                self.assertEqual(manifest["complete"], not (fail_direct or fail_close or fail_close_stage))
+                self.assertEqual(captures[0].closed, not fail_close)
+                self.assertEqual(captures[0].close_calls, 1)
+                self.assertEqual(manifest["pool_cleanup"]["complete"], not fail_close)
+                if fail_close:
+                    self.assertIn("Synthetic pool close failure", manifest["pool_cleanup"]["error"])
+                if fail_close_stage:
+                    self.assertEqual(len(manifest["pool_cleanup"]["monitor_errors"]), 1)
+                    self.assertIn(fail_close_stage, manifest["pool_cleanup"]["monitor_errors"][0])
+                    self.assertTrue(manifest["pool_cleanup"]["complete"])
+                if fail_direct:
+                    self.assertIn("Synthetic direct render failure", " ".join(manifest["errors"]))
                 self.assertEqual(manifest["representation"], "pbr2x")
                 self.assertFalse(manifest["quality_equivalence_verified"])
                 self.assertEqual(manifest["image_residency"], dict(mode="off", enabled=False, bookend_performed=False))
@@ -500,6 +533,14 @@ class WorkerTests(unittest.TestCase):
                         cap.stage("after_field_read", width=4, height=4)
                         return result
                     cap.stream_views = streamed
+                    original_close = cap.close
+                    def close_after_bookends():
+                        self.assertGreaterEqual(cap.verify_calls, 2)
+                        self.assertIs(cap.stage, originals[-1])
+                        if mode != "off":
+                            self.assertEqual(managers[-1].finishes, 1)
+                        return original_close()
+                    cap.close = close_after_bookends
                     captures.append(cap)
                     return cap
                 def create_manager(*args, **kwargs):

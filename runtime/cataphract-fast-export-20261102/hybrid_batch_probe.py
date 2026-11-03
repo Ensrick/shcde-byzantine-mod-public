@@ -593,6 +593,32 @@ def main():
                     result["failure_traceback_error"] = repr(log_error)
         else:
             result["image_residency"] = dict(mode=args.image_residency, enabled=False, bookend_performed=False)
+        if cap is not None:
+            close_monitor_errors = []
+            try:
+                stages("before_pool_close")
+            except Exception as error:
+                close_monitor_errors.append(repr(error))
+            try:
+                result["pool_cleanup"] = cap.close()
+                if result["pool_cleanup"].get("complete") is not True:
+                    raise RuntimeError("Pool close did not establish complete owned-ID release")
+            except Exception as error:
+                result["complete"] = False
+                result["pool_cleanup"] = dict(complete=False, error=repr(error))
+                try:
+                    failure_traceback(out, error)
+                except Exception as log_error:
+                    result["pool_cleanup"]["traceback_error"] = repr(log_error)
+            try:
+                stages("after_pool_close", **result["pool_cleanup"])
+            except Exception as error:
+                close_monitor_errors.append(repr(error))
+            if close_monitor_errors:
+                result["complete"] = False
+                result["pool_cleanup"]["monitor_errors"] = close_monitor_errors
+        else:
+            result["pool_cleanup"] = dict(complete=False, skipped="constructor did not return a capture")
         try:
             stages("worker_complete", complete=result["complete"])
         except Exception as error:
