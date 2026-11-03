@@ -194,3 +194,55 @@ resident pool and smaller actual film/field budget are required before retry.
 Evidence: capacity_20261103T032317Z/{SUPERVISION.json,stderr.log,packets/FAILURE.json}.
 Two earlier wrapper-only failures are retained separately; neither loaded the
 source actor. No capacity timing or precision qualification is claimed.
+
+## Bounded-pool and lossless follow-up
+
+The first bounded-pool native trial7742192 completed all80 requested views,
+source guards passed, and scratch contained no leftover EXRs. It used320
+reusable objects in8 slots and114 mesh-cache entries, rather than staging
+every facing. Peak observed resident2.286GiB/Job4.945GiB stayed below5.25GiB.
+This is a memory/coverage result, not fidelity or45-minute qualification.
+Stream time12.797s included11 render calls (9.062s total, first2.078s),
+pool staging0.312s, field reads/crops0.562s, synchronous L6 encoding1.205s
+and diagnostic sink0.578s. Actual control fields are not exact, including
+opaque RGB. Fresh and pooled film coordinates differ; the cause is not proven
+to be sampling alone. Evidence: bounded_pool_20261103T040103Z and
+hybrid_batch_source/native8_audit/AUDIT.json.
+
+The complete74-case/592-view32-slot trial failed before its first batch
+completed, with Cycles GPU-allocation errors and native exit11. The attempted
+film was1024x836 with11 resident slots; it had170 source objects. Observed
+private5.242GiB/Job5.295GiB reached the5.25GiB hard allocation limit; resident
+peak3.131GiB and host minimum free7.859GiB are distinct counters. After exit,
+nvidia-smi reported8,606MiB free VRAM, which does not establish VRAM availability
+at failure. A constructor-cache/Job-commit cause is being investigated; raising
+the cap or declaring real VRAM exhaustion is not supported by this evidence.
+Crash, logs and last stage are retained at full_pool32_20261103T042353Z.
+
+The native float-coordinate bulk read0b2ee82 also passed its explicit trial.
+All6,120 base-field receipts match the earlier float64 control exactly;
+8,160 actual object/facing comparisons match with zero difference. Source
+guards and41 committed-source checks pass. Bare snapshot mean0.651s versus
+0.838s previously (22.3% lower; separate-run noise applies). Existing production
+bulk cleanup measured0.031s; the earlier2.172s individual cleanup was a control,
+not the already-optimized producer. Peak Job2.706GiB under4GiB. Default geometry
+has not changed. Evidence: native_geometry_20261103T042011Z.
+
+Lossless codec auditing used one complete preserved592-packet pose:99.61MB
+decoded,27.59MB stored. Compression-only L6 measured2.333/2.487s; L1 measured
+1.036s with6.33% more bytes, L3 measured1.220s with4.04% more. Every header and
+decoded byte matches. A bounded two-thread L1 read/decode/recompress/verification
+stream took0.916s, peak resident30.82MiB; this includes more than compression
+and does not prove GPU overlap. New encoder aeafe5f13 supports explicit1/3/6,
+default6 unchanged. New FIFO pipeline f40324f11 is source-reviewed, not integrated;
+native bank slot order still requires a bounded phase assembler. Evidence:
+codec_audit/{RESULT.json,SUPERVISION.json,REPORT.md,PEER_REVIEW.json}.
+
+The new shadow service/client94db94b2 passed an actual owned1GiB Job trial.
+Six CSH packets match the original Pillow byte-for-byte, including an observable
+duplicate-membership control. RPC0.07174s versus original0.33240s; startup0.25033s
+is separate. Peak whole-Job commit71.19MiB; EOF exit0 and an empty Job PID set
+were verified before closing it. Two additional Job members were positively
+identified as parent-linked System32 console hosts. Earlier gate failures were
+the observer's incorrect exact-two-PID assumption, with production code unchanged.
+Evidence: shadow_service_audit/run_20261103T042607Z. No installation occurred.
