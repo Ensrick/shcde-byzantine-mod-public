@@ -494,6 +494,78 @@ class RenderDescriptorTests(unittest.TestCase):
         expected = dict(core=joined.logical_assignments+piece.logical_assignments, other=joined.logical_assignments)
         return records, cases, expected
 
+    def test_constructor_owner_expression_omits_default_keyword_and_forwards_exact_preserved_map(self):
+        tree = ast.parse((HERE/"occluder_join.py").read_bytes())
+        owner = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "OccluderJoin")
+        constructor = next(n for n in owner.body if isinstance(n, ast.FunctionDef) and n.name == "__init__")
+        defaults = dict(zip((arg.arg for arg in constructor.args.kwonlyargs), constructor.args.kw_defaults))
+        self.assertIsInstance(defaults["preserved_ids"], ast.Constant)
+        self.assertIsNone(defaults["preserved_ids"].value)
+        allocation = next(n for n in ast.walk(constructor) if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Attribute) and isinstance(t.value, ast.Name)
+                    and t.value.id == "self" and t.attr == "owner" for t in n.targets))
+        # Run the actual allocation expression without executing the native-heavy
+        # constructor. Strict call signatures make an unwanted default kw fail.
+        expression = compile(ast.Expression(allocation.value), "<actual owner allocation>", "eval")
+        bpy, created = object(), object()
+        for preserved in (None, {}, {"objects": {11: 2}, "meshes": {21: 1}}):
+            with self.subTest(preserved=preserved):
+                calls = []
+                def legacy_owner(actual_bpy):
+                    self.assertIs(actual_bpy, bpy); calls.append(None)
+                    return created
+                def explicit_owner(actual_bpy, *, preserved_ids):
+                    self.assertIs(actual_bpy, bpy); self.assertIs(preserved_ids, preserved)
+                    calls.append(preserved_ids)
+                    return created
+                factory = legacy_owner if preserved is None else explicit_owner
+                result = eval(expression, dict(OwnedIDs=factory, bpy=bpy, preserved_ids=preserved))
+                self.assertIs(result, created)
+                self.assertEqual(len(calls), 1)
+                self.assertIs(calls[0], preserved)
+
+    def test_close_forwarding_keeps_legacy_signature_exact_maps_and_retry_order(self):
+        for explicit,preserved in ((False, None), (True, None), (True, {}),
+                                   (True, {"objects": {11: 2}, "meshes": {21: 1}})):
+            with self.subTest(explicit=explicit, preserved=preserved):
+                records, cases, _ = self.fixture()
+                adapter = subject.OccluderJoin.__new__(subject.OccluderJoin)
+                adapter._closed = False
+                adapter.render_descriptors, adapter.case_descriptors = records, cases
+                for name in ("descriptors", "cache", "tile_mats", "semantic", "points", "coordinate_matrices", "coordinates"):
+                    setattr(adapter, name, {"retained": object()})
+                adapter.capture = capture = object()
+                test = self
+                def attempt(owner):
+                    owner.calls += 1
+                    test.assertEqual(adapter.render_descriptors, {})
+                    test.assertEqual(adapter.case_descriptors, {})
+                    if owner.calls == 1:raise RuntimeError("Injected forwarding close refusal")
+                    owner.owned["objects"].clear()
+                    return dict(complete=True, remaining_owned_ids=0)
+                class LegacyOwner:
+                    def __init__(self):self.calls, self.owned = 0, {"objects": {11}}
+                    def close(self):return attempt(self)
+                class ExplicitOwner(LegacyOwner):
+                    def close(self, *, preserved_ids):
+                        test.assertIs(preserved_ids, preserved)
+                        return attempt(self)
+                adapter.owner = original_owner = LegacyOwner() if preserved is None else ExplicitOwner()
+                kwargs = {"preserved_ids": preserved} if explicit else {}
+                with self.assertRaisesRegex(RuntimeError, "forwarding close refusal"):
+                    adapter.close(**kwargs)
+                self.assertIs(adapter.owner, original_owner)
+                self.assertEqual(original_owner.owned["objects"], {11})
+                self.assertIs(adapter.capture, capture)
+                self.assertFalse(adapter._closed)
+                self.assertTrue(adapter.close(**kwargs)["complete"])
+                self.assertEqual(original_owner.calls, 2)
+                self.assertTrue(adapter._closed)
+                self.assertIsNone(adapter.capture)
+                self.assertEqual(adapter.descriptors, {})
+                self.assertTrue(adapter.close(**kwargs)["already_closed"])
+                self.assertEqual(original_owner.calls, 2)
+
     def test_frozen_records_retain_exact_prototype_anchor_and_original_assignments(self):
         records, cases, expected = self.fixture()
         record = records["joined"]

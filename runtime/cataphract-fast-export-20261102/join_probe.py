@@ -13,6 +13,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 KINDS = ("objects", "meshes", "materials", "collections")
+CLIENT_KINDS = KINDS+("lights",)
+MAX_CLIENT_IDS = 8192
 FLAGS = ("hide_render", "visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission",
          "visible_volume_scatter", "visible_shadow", "is_holdout", "is_shadow_catcher", "pass_index")
 NODES = {"BSDF_PRINCIPLED","OUTPUT_MATERIAL","TEX_IMAGE","CAMERA","OUTPUT_AOV","MIX","MIX_RGB",
@@ -96,11 +98,69 @@ def join_rejections(objects):
 
 
 class OwnedIDs:
-    def __init__(self, bpy, *, allowed_collections=()):
+    def __init__(self, bpy, *, allowed_collections=(), preserved_ids=None):
         self.bpy = bpy
         self.allowed_collections = set(allowed_collections)
         self.before = {kind:{item.as_pointer():item.users for item in getattr(bpy.data, kind)} for kind in KINDS}
         self.owned = {kind:set() for kind in KINDS}
+        self._client_original = {kind:set(rows) for kind,rows in self.before.items()}
+        self._extra_before = {kind:{item.as_pointer():item.users for item in getattr(bpy.data,kind,())}
+                              for kind in ("lights","node_groups")}
+        self._client_original.update({kind:set(rows) for kind,rows in self._extra_before.items()})
+        self._original_ids = {kind:{item.as_pointer():item for item in getattr(bpy.data,kind,())}
+                              for kind in (*KINDS,"lights","node_groups")}
+        self._client_mode = preserved_ids is not None
+        self._initial_clients = {}
+        if preserved_ids is not None:
+            self._initial_clients = self._clients(preserved_ids, initial=True)
+
+    def _clients(self, supplied, *, initial=False):
+        """Only caller-registered native IDs; never infer clients from Main deltas."""
+        if type(supplied) is not dict or set(supplied)-set(CLIENT_KINDS):
+            raise RuntimeError("Explicit known client ID kinds required")
+        if any(type(rows) is not tuple for rows in supplied.values()) or sum(map(len,supplied.values()))>MAX_CLIENT_IDS:
+            raise RuntimeError("Bounded explicit client ID tuples required")
+        result={};seen=set();owned=set().union(*self.owned.values())
+        for kind,rows in supplied.items():
+            current={item.as_pointer():item for item in getattr(self.bpy.data,kind)}
+            result[kind]={}
+            for item in rows:
+                pointer=item.as_pointer()
+                if (type(pointer) is not int or pointer<=0 or pointer in seen or pointer in owned
+                        or current.get(pointer) is not item or type(current[pointer]) is not type(item)
+                        or item.use_fake_user):
+                    raise RuntimeError("Unknown, aliased, stale or externally pinned client ID")
+                if (not initial and pointer in self._client_original.get(kind,())
+                        and pointer not in self._initial_clients.get(kind,{})):
+                    raise RuntimeError("Cannot reclassify an original native ID as a client")
+                seen.add(pointer);result[kind][pointer]=item
+        if not initial and any(set(rows)-set(result.get(kind,{})) for kind,rows in self._initial_clients.items()):
+            raise RuntimeError("Initial registered client ID is missing")
+        return result
+
+    def _client_state(self, clients):
+        ids={item for rows in clients.values() for item in rows.values()}
+        if not ids:return {}
+        incoming=self.bpy.data.user_map(subset=ids)
+        if set(incoming)-ids:raise RuntimeError("Unexpected native client user-map target")
+        owned=set().union(*self.owned.values());state={};count=0
+        for kind,rows in clients.items():
+            live={item.as_pointer():item for item in getattr(self.bpy.data,kind)}
+            for pointer,item in rows.items():
+                if live.get(pointer) is not item:raise RuntimeError("Registered client identity changed")
+                references=tuple(sorted((type(user).__name__,user.as_pointer()) for user in incoming.get(item,())))
+                count+=len(references)
+                if count>131072 or any(pointer in owned for _,pointer in references):
+                    raise RuntimeError("Client still has join-owned references or exceeds native reference bound")
+                state[(kind,pointer)]=(item.users,references)
+        return state
+
+    def _original_identities(self):
+        for kind,rows in self._original_ids.items():
+            live={item.as_pointer():item for item in getattr(self.bpy.data,kind,())}
+            if any(live.get(pointer) is not item or type(live[pointer]) is not type(item)
+                   or item.as_pointer()!=pointer for pointer,item in rows.items()):
+                raise RuntimeError("Protected native ID identity/type changed: "+kind)
 
     def add(self, kind, item):
         pointer = item.as_pointer()
@@ -109,12 +169,23 @@ class OwnedIDs:
         self.owned[kind].add(pointer)
         return item
 
-    def close(self):
+    def close(self, *, preserved_ids=None):
         data = self.bpy.data
+        supplied=preserved_ids if preserved_ids is not None else {
+            kind:tuple(rows.values()) for kind,rows in self._initial_clients.items()}
+        clients=self._clients(supplied) if preserved_ids is not None or self._initial_clients else {}
+        client_before=self._client_state(clients)
+        client_mode=self._client_mode or preserved_ids is not None
+        if client_mode:
+            self._original_identities()
+            for kind,before in self._extra_before.items():
+                current={item.as_pointer() for item in getattr(data,kind,())}
+                if not set(before)<=current or current-set(before)-set(clients.get(kind,{})):
+                    raise RuntimeError("Unknown/missing native client-boundary ID: "+kind)
         current = {kind:{item.as_pointer():item for item in getattr(data, kind)} for kind in KINDS}
         for kind in KINDS:
             if (not self.before[kind].keys() <= current[kind].keys()
-                    or current[kind].keys() - self.before[kind].keys() - self.owned[kind]):
+                    or current[kind].keys() - self.before[kind].keys() - self.owned[kind] - clients.get(kind,{}).keys()):
                 raise RuntimeError("Unexpected/missing native ID; preserve join probe IDs")
         live = {kind:[item for pointer,item in current[kind].items() if pointer in self.owned[kind]] for kind in KINDS}
         for obj in live["objects"]:
@@ -144,9 +215,25 @@ class OwnedIDs:
             if collection.users: raise RuntimeError("Owned collection retained users")
             data.collections.remove(collection, do_unlink=False)
         after = {kind:{item.as_pointer():item.users for item in getattr(data, kind)} for kind in KINDS}
-        if after != self.before: raise RuntimeError("Join cleanup changed protected ID identities/users")
+        original={kind:{pointer:users for pointer,users in rows.items() if pointer not in clients.get(kind,{})}
+                  for kind,rows in self.before.items()}
+        remaining={kind:{pointer:users for pointer,users in rows.items() if pointer not in clients.get(kind,{})}
+                   for kind,rows in after.items()}
+        if remaining != original: raise RuntimeError("Join cleanup changed protected ID identities/users")
+        if client_mode:
+            self._original_identities()
+            for kind,before in self._extra_before.items():
+                after={item.as_pointer():item.users for item in getattr(data,kind,())}
+                if ({pointer:users for pointer,users in after.items() if pointer not in clients.get(kind,{})}
+                        != {pointer:users for pointer,users in before.items() if pointer not in clients.get(kind,{})}):
+                    raise RuntimeError("Join cleanup changed protected native client-boundary users: "+kind)
+        if self._client_state(clients)!=client_before:raise RuntimeError("Join cleanup changed registered client users/references")
         self.owned = {kind:set() for kind in KINDS}
-        return dict(complete=True, protected_ids_and_users_unchanged=True, remaining_owned_ids=0)
+        self._initial_clients.clear(); self._original_ids.clear()
+        result=dict(complete=True, protected_ids_and_users_unchanged=True, remaining_owned_ids=0)
+        if clients:result.update(preserved_client_ids={kind:len(rows) for kind,rows in clients.items()},
+            preserved_client_users_and_incoming_refs_unchanged=True)
+        return result
 
 
 def corners(objects):

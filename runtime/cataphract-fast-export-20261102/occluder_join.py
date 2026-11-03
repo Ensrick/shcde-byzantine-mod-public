@@ -327,7 +327,7 @@ class _PBR:
 
 
 class OccluderJoin:
-    def __init__(self,capture,*,render_keys,bpy,allow_hue=False,diagnostic=None):
+    def __init__(self,capture,*,render_keys,bpy,allow_hue=False,diagnostic=None,preserved_ids=None):
         from hybrid_batch import _Pool,TILED
         if type(allow_hue) is not bool: raise ValueError("Explicit boolean HUE admission required")
         if diagnostic is not None and not callable(diagnostic):raise ValueError("Optional diagnostic must be callable")
@@ -337,7 +337,8 @@ class OccluderJoin:
         self.allow_hue = allow_hue
         self.diagnostic = diagnostic
         self.plan = plan_hidden(capture.cases,tuple(render_keys))
-        self.owner = OwnedIDs(bpy); self.descriptors,self.semantic,self.cache = {},{},{}
+        self.owner = OwnedIDs(bpy,**({"preserved_ids":preserved_ids} if preserved_ids is not None else {}))
+        self.descriptors,self.semantic,self.cache = {},{},{}
         self.render_descriptors,self.case_descriptors = {},{}
         self.tile_mats,self.mask_mode = {},"native"
         self.coordinates,self.points,self.coordinate_matrices = capture.coordinates,capture.points,capture.coordinate_matrices
@@ -524,10 +525,10 @@ class OccluderJoin:
                       for key in parts if key not in consumed],seconds=time.monotonic()-started,
             render_calls=0,pool_integrated=False,source_assets_saved=False)
 
-    def close(self):
+    def close(self, *, preserved_ids=None):
         if self._closed: return dict(complete=True,already_closed=True,remaining_owned_ids=0)
         self.render_descriptors.clear(); self.case_descriptors.clear()
-        result = self.owner.close()
+        result = self.owner.close(**({"preserved_ids":preserved_ids} if preserved_ids is not None else {}))
         self.descriptors.clear(); self.cache.clear(); self.tile_mats.clear(); self.semantic.clear()
         self.points,self.coordinate_matrices,self.coordinates,self.capture = {},{},{},None
         self._closed = True
