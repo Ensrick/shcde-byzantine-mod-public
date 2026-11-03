@@ -37,7 +37,8 @@ class FakeMatrix:
 
 
 class FakeSelective:
-    def __init__(self, item, scratch, *, selected):
+    def __init__(self, item, scratch, *, selected, prepared=None):
+        self.prepared_received = prepared
         self.advance_calls = []
         self.scratch = Path(scratch)
         self.cases = {key: dict(key=key, role="horse", objects={"body"},
@@ -134,6 +135,11 @@ class PlannerTests(unittest.TestCase):
 
 
 class MetadataTests(unittest.TestCase):
+    def test_prepared_data_is_forwarded_as_exact_object_and_defaults_to_none(self):
+        data = {"refs": {"original": object()}, "donors": {"original": object()}}
+        self.assertIs(capture(prepared=data).prepared_received, data)
+        self.assertIsNone(capture().prepared_received)
+
     def test_faces_share_source_objects_slots_and_advance_once_per_snapshot(self):
         c = capture(faces=range(8), selected=("horse_Bay", "horse_White"))
         self.assertEqual(len(c.cases), 16)
@@ -188,6 +194,27 @@ class MetadataTests(unittest.TestCase):
 
 
 class RenderMethodTests(unittest.TestCase):
+    def test_equal_bool_int_writes_skip_setters_and_changed_values_forward(self):
+        class Properties:
+            def __init__(self):
+                object.__setattr__(self, "values", dict(hide_render=True, pass_index=100))
+                object.__setattr__(self, "writes", [])
+            def __getattr__(self, name):
+                return self.values[name]
+            def __setattr__(self, name, value):
+                self.writes.append((name, value))
+                self.values[name] = value
+        props = Properties()
+        view.set_changed_scalar(props, "hide_render", True)
+        view.set_changed_scalar(props, "pass_index", 100)
+        self.assertEqual(props.writes, [])
+        view.set_changed_scalar(props, "hide_render", False)
+        view.set_changed_scalar(props, "pass_index", 200)
+        self.assertEqual(props.writes, [("hide_render", False), ("pass_index", 200)])
+        for value in (1., np.int64(1), np.eye(4)):
+            with self.assertRaises(TypeError):
+                view.set_changed_scalar(props, "pass_index", value)
+
     def test_real_render_method_preserves_transforms_lights_masks_and_native_encoder(self):
         with tempfile.TemporaryDirectory(prefix="face-batch-test-") as temp:
             c = capture(temp, faces=[0, 1])
@@ -260,7 +287,7 @@ class RenderMethodTests(unittest.TestCase):
         self.assertFalse(any(isinstance(n.func, ast.Attribute) and n.func.attr == "facing" for n in calls))
         self.assertIn("transform @ (rotation @ self.matrices[name])", text)
         self.assertIn("light.matrix_world = transform @ matrix", text)
-        self.assertIn("obj.pass_index = int(offset)", text)
+        self.assertIn('set_changed_scalar(obj, "pass_index", int(offset))', text)
         self.assertIn('frozen_batch=False', text)
 
 

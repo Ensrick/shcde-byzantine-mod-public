@@ -113,16 +113,25 @@ def _native_encoder():
     return module.encode
 
 
+def set_changed_scalar(owner, name, value):
+    """Avoid dirtying RNA for already-equal bool/int values only."""
+    if type(value) not in (bool, int):
+        raise TypeError("Only exact bool/int render properties may skip equal writes")
+    current = getattr(owner, name, None)
+    if type(current) is not type(value) or current != value:
+        setattr(owner, name, value)
+
+
 class FaceBatchCapture(SelectiveCapture):
     def __init__(self, item, scratch, *, selected, faces=range(8), max_pixels=2*1024*1024,
-                 max_output_pixels=MAX_PIXELS, tile_width=1536):
+                 max_output_pixels=MAX_PIXELS, tile_width=1536, prepared=None):
         faces = validate_faces(faces)
         self.max_pixels = _integer(max_pixels, "max_pixels")
         self.max_output_pixels = _integer(max_output_pixels, "max_output_pixels")
         self.tile_width = _integer(tile_width, "tile_width")
         if self.max_pixels > MAX_PIXELS or self.max_output_pixels > MAX_PIXELS:
             raise ValueError("Face batches and retained crops have a hard eight-megapixel bound")
-        super().__init__(item, scratch, selected=selected)
+        super().__init__(item, scratch, selected=selected, prepared=prepared)
         self.base_cases, self.entry_views, self._advanced = dict(self.cases), {}, set()
         self.cases = {}
         for key, case in self.base_cases.items():
@@ -174,22 +183,24 @@ class FaceBatchCapture(SelectiveCapture):
                 or self.cam.H != self.native_cfg["canvas"]["height"]*2):
             raise RuntimeError("Frozen native GPU/64-sample/2x render configuration required")
         for clone in self.clones.values():
-            clone.hide_render = True
+            set_changed_scalar(clone, "hide_render", True)
         for light in self.source_lights:
-            light.hide_render = True
+            set_changed_scalar(light, "hide_render", True)
         for mesh, colors, _ in self.tile_geometry.values():
             for i, material in enumerate(colors):
                 if mesh.materials[i] != material:
                     mesh.materials[i] = material
         for entry, objects in self.tiles.items():
             for obj in objects.values():
-                obj.hide_render = True
+                set_changed_scalar(obj, "hide_render", True)
             for light in self.tile_lights[entry]:
-                light.hide_render = True
+                set_changed_scalar(light, "hide_render", True)
         width, height = plan.width, plan.height
         r = self.s.render
-        r.use_border = r.use_crop_to_border = False
-        r.resolution_x, r.resolution_y = width, height
+        set_changed_scalar(r, "use_border", False)
+        set_changed_scalar(r, "use_crop_to_border", False)
+        set_changed_scalar(r, "resolution_x", width)
+        set_changed_scalar(r, "resolution_y", height)
         self.cam.cam.data.ortho_scale = max(width, height)/self.cam.ppm
         self.cam.cam.data.clip_end = 3400
         for index, (entry, px, py) in enumerate(plan.placements):
@@ -199,20 +210,20 @@ class FaceBatchCapture(SelectiveCapture):
             transform = Matrix.Translation(translation)
             rotation = Matrix.Rotation(math.radians((3-face)*45), 4, "Z")
             for name, obj in self.tiles[entry].items():
-                obj.hide_render = False
-                obj.visible_camera = case["groups"][name] == case["role"]
+                set_changed_scalar(obj, "hide_render", False)
+                set_changed_scalar(obj, "visible_camera", case["groups"][name] == case["role"])
                 # Keep original multiplication order: rotate first, translate second.
                 obj.matrix_world = transform @ (rotation @ self.matrices[name])
-                obj.pass_index = int(offset)
+                set_changed_scalar(obj, "pass_index", int(offset))
                 if any(slot.link != "DATA" for slot in obj.material_slots):
                     raise RuntimeError("Temporary object material override would duplicate native BVHs")
             for light, matrix in zip(self.tile_lights[entry], self.source_light_matrices):
-                light.hide_render = False
+                set_changed_scalar(light, "hide_render", False)
                 light.matrix_world = transform @ matrix
         self.out.file_slots[0].path = "current_rgba_"
         for name, slot in zip(("z", "zaid", "team", "weight"), self.fields.file_slots):
             slot.path = "current_" + name + "_"
-        self.fields.mute = False
+        set_changed_scalar(self.fields, "mute", False)
         self.assert_render_isolation()
         bpy.context.view_layer.update()
         bpy.ops.render.render()
