@@ -19,6 +19,8 @@ NODES = {"BSDF_PRINCIPLED","OUTPUT_MATERIAL","TEX_IMAGE","CAMERA","OUTPUT_AOV","
     "SEPARATE_COLOR","MATH","RGBTOBW","TEX_COORD","VECT_MATH","MAP_RANGE","UVMAP","ATTRIBUTE",
     "BSDF_TRANSPARENT","MIX_SHADER","NORMAL_MAP","RGB","VALUE","REROUTE","SEPRGB","COMBINE_COLOR",
     "OBJECT_INFO","NEW_GEOMETRY","MAPPING","FRAME"}
+CONTROLS = ("rigid_control", "rigid_rotation", "positive_uniform_scale")
+CASES = CONTROLS+("nonuniform",)
 
 
 def canonical(value):
@@ -215,9 +217,22 @@ def original_state(objects):
 
 def case_summary(cases, bookends_passed):
     return dict(rigid_control_supported=cases.get("rigid_control",{}).get("supported",False),
+        rigid_rotation_supported=cases.get("rigid_rotation",{}).get("supported",False),
+        positive_uniform_scale_supported=cases.get("positive_uniform_scale",{}).get("supported",False),
+        positive_controls_supported=bookends_passed and all(cases.get(label,{}).get("supported",False) for label in CONTROLS),
         nonuniform_supported=cases.get("nonuniform",{}).get("supported",False),
-        native_operator_supported=len(cases) == 2 and all(case.get("native_operator_finished",False) for case in cases.values()),
-        native_api_supported=bookends_passed and len(cases) == 2 and all(case["supported"] for case in cases.values()))
+        native_operator_supported=set(cases) == set(CASES) and all(case.get("native_operator_finished",False) for case in cases.values()),
+        native_api_supported=bookends_passed and set(cases) == set(CASES) and all(case["supported"] for case in cases.values()))
+
+
+def control_matrix(Matrix, label):
+    if label not in CASES: raise ValueError("Unknown finite native join case")
+    if label == "nonuniform": return None  # Retain the adversarial original-copy matrix.
+    matrix = Matrix.Translation((3.,0.,0.))
+    if label in ("rigid_rotation","positive_uniform_scale"):
+        matrix = matrix@Matrix.Rotation(.37,4,"Z")@Matrix.Rotation(-.23,4,"Y")
+    if label == "positive_uniform_scale": matrix = matrix@Matrix.Diagonal((1.75,1.75,1.75,1.))
+    return matrix
 
 
 def _join_case(bpy, sources, collection, before, label):
@@ -231,7 +246,8 @@ def _join_case(bpy, sources, collection, before, label):
             collection.objects.link(obj); copies.append(obj)
         result["native_copy_exact"] = canonical(corners(copies)) == canonical(before["geometry"])
         if not result["native_copy_exact"]: raise RuntimeError("Owned copy changed original corner properties")
-        if label == "rigid_control": copies[1].matrix_world = Matrix.Translation((3.,0.,0.))
+        matrix = control_matrix(Matrix,label)
+        if matrix is not None: copies[1].matrix_world = matrix
         reference = corners(copies)
         result["input_world_matrices"] = [[list(row) for row in obj.matrix_world] for obj in copies]
         stage = "semantic_preflight"
@@ -292,7 +308,7 @@ def _api_probe(bpy):
             obj.matrix_world = Matrix.Translation((i*3.,0.,0.))@Matrix.Diagonal((1. if i == 0 else 2.,1.,1.,1.))
             sources.append(obj)
         before = original_state(sources)
-        for label in ("rigid_control","nonuniform"):
+        for label in CASES:
             stage = label
             case = _join_case(bpy,sources,collection,before,label)
             result["cases"][label] = case

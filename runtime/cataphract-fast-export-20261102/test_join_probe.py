@@ -114,15 +114,49 @@ class Tests(unittest.TestCase):
         self.assertFalse(subject.compare(original,candidate)["uv_generic_attributes_and_face_material_identity_exact"])
 
     def test_rigid_control_never_launders_failed_nonuniform_contract_or_bookends(self):
-        cases = dict(rigid_control=dict(supported=True,native_operator_finished=True),
-                     nonuniform=dict(supported=False,native_operator_finished=True))
+        cases = {label:dict(supported=label != "nonuniform",native_operator_finished=True) for label in subject.CASES}
         result = subject.case_summary(cases,True)
         self.assertTrue(result["rigid_control_supported"] and result["native_operator_supported"])
+        self.assertTrue(result["positive_controls_supported"] and result["rigid_rotation_supported"]
+                        and result["positive_uniform_scale_supported"])
         self.assertFalse(result["native_api_supported"] or result["nonuniform_supported"])
         cases["nonuniform"]["supported"] = True
         self.assertTrue(subject.case_summary(cases,True)["native_api_supported"])
         self.assertFalse(subject.case_summary(cases,False)["native_api_supported"])
         self.assertFalse(subject.case_summary({"rigid_control":cases["rigid_control"]},True)["native_api_supported"])
+        self.assertFalse(subject.case_summary(cases,False)["positive_controls_supported"])
+        cases.pop("rigid_rotation")
+        self.assertFalse(subject.case_summary(cases,True)["positive_controls_supported"])
+
+    def test_explicit_rigid_rotation_and_positive_uniform_matrices_keep_negative_original(self):
+        import numpy as np
+        class Matrix:
+            @staticmethod
+            def Translation(values):
+                result = np.eye(4); result[:3,3] = values; return result
+            @staticmethod
+            def Rotation(angle,dimensions,axis):
+                self.assertEqual(dimensions,4)
+                c,s = np.cos(angle),np.sin(angle)
+                result = np.eye(4)
+                if axis == "Z": result[:3,:3] = [[c,-s,0],[s,c,0],[0,0,1]]
+                elif axis == "Y": result[:3,:3] = [[c,0,s],[0,1,0],[-s,0,c]]
+                else: self.fail("Unexpected rotation axis")
+                return result
+            @staticmethod
+            def Diagonal(values): return np.diag(values)
+        translation = subject.control_matrix(Matrix,"rigid_control")
+        rotation = subject.control_matrix(Matrix,"rigid_rotation")
+        uniform = subject.control_matrix(Matrix,"positive_uniform_scale")
+        np.testing.assert_array_equal(translation[:3,:3],np.eye(3))
+        self.assertFalse(np.array_equal(rotation[:3,:3],np.eye(3)))
+        np.testing.assert_allclose(rotation[:3,:3].T@rotation[:3,:3],np.eye(3),atol=1e-15)
+        np.testing.assert_allclose(np.linalg.svd(uniform[:3,:3],compute_uv=False),[1.75]*3,atol=1e-15)
+        np.testing.assert_allclose(uniform[:3,:3]/1.75,rotation[:3,:3],atol=1e-15)
+        self.assertGreater(np.linalg.det(rotation[:3,:3]),0)
+        self.assertGreater(np.linalg.det(uniform[:3,:3]),0)
+        self.assertIsNone(subject.control_matrix(Matrix,"nonuniform"))
+        with self.assertRaises(ValueError): subject.control_matrix(Matrix,"unknown")
 
     def test_coordinate_geometry_instancer_and_reserved_attribute_policy_rejects(self):
         for n in (node("TEX_COORD","Generated"),node("TEX_COORD","Object"),node("NEW_GEOMETRY","Position"),
