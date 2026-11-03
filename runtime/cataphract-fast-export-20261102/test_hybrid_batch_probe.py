@@ -23,6 +23,8 @@ sys.path.insert(0, str(HERE))
 import hybrid_batch_probe as probe
 import native_scale_probe as native
 from native_packet import encode, quantize_depth_mm
+import allocator_cache as allocator_source
+from test_allocator_cache import Bridge, fake_hash
 
 spec = importlib.util.spec_from_file_location("worker_test_original_codec",
     HERE.parents[1]/"art/cataphract/production/full_variants_20261028/layer_packet.py")
@@ -147,6 +149,73 @@ class FakeResidency:
 
 
 class WorkerTests(unittest.TestCase):
+    def test_allocator_boundary_forwards_image_sweep_before_one_cleanup(self):
+        for status in (0, 4):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
+                bridge, events = Bridge(status), []
+                allocator = allocator_source.AllocatorCache(bridge, hash_file=fake_hash)
+                original_command = bridge.command
+                def command(*args):
+                    events.append("command")
+                    return original_command(*args)
+                bridge.command = command
+                boundary = probe.AllocatorEvidence(allocator,
+                    lambda name,**kw:events.extend([name,"inactive_sweep"]),
+                    lambda name,**kw:events.append(name),Path(directory)/"allocator.json")
+                boundary("pre_render", width=64)
+                boundary("pre_render", width=64)
+                boundary("after_field_read", width=64)
+                self.assertEqual(events[:5], ["pre_render","inactive_sweep","before_allocator_cache",
+                                            "command","after_allocator_cache"])
+                self.assertEqual(events.count("command"),1)
+                receipt=json.loads(boundary.path.read_text())
+                self.assertTrue(receipt["command_attempted"])
+                self.assertEqual(receipt["command"]["result"],status)
+                self.assertEqual(receipt["state"],"COMPLETE")
+
+    def test_allocator_boundary_image_error_never_calls_allocator(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bridge=Bridge();allocator=allocator_source.AllocatorCache(bridge,hash_file=fake_hash)
+            boundary=probe.AllocatorEvidence(allocator,
+                lambda *a,**k:(_ for _ in ()).throw(RuntimeError("image sweep failed")),
+                lambda *a,**k:None,Path(directory)/"allocator.json")
+            with self.assertRaisesRegex(RuntimeError,"image sweep failed"):
+                boundary("pre_render")
+            self.assertFalse(boundary.entered)
+            self.assertFalse(allocator.command_attempted)
+
+    def test_allocator_boundary_errors_keep_actual_result_and_never_retry(self):
+        for failure in ("before_allocator_cache","after_allocator_cache","before_write","after_write","native"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                bridge=Bridge(1 if failure=="native" else 0)
+                allocator=allocator_source.AllocatorCache(bridge,hash_file=fake_hash)
+                def stage(name,**metadata):
+                    if name==failure:raise RuntimeError("monitor error: "+name)
+                boundary=probe.AllocatorEvidence(allocator,lambda *a,**k:None,stage,Path(directory)/"allocator.json")
+                if failure.endswith("write"):
+                    original_write=boundary.write
+                    def write():
+                        if (failure=="before_write" and boundary.state=="CALLING") or \
+                                (failure=="after_write" and boundary.state=="COMPLETE"):
+                            raise OSError("proof write error")
+                        return original_write()
+                    boundary.write=write
+                with self.assertRaises(ExceptionGroup):boundary("pre_render")
+                boundary("pre_render")
+                attempted=failure not in ("before_allocator_cache","before_write")
+                self.assertEqual(allocator.command_attempted,attempted)
+                self.assertEqual(sum(call[0]=="command" for call in bridge.calls),int(attempted))
+                self.assertTrue(boundary.errors)
+                if attempted:self.assertEqual(boundary.summary()["command"]["result"],bridge.result)
+
+    def test_allocator_cli_requires_inactive_policy_before_paths_or_sources(self):
+        for mode in ("off","observe"):
+            argv=["worker","--","--start-token","unused","--out","unused","--scratch","unused",
+                  "--source-ref","a"*40,"--allocator-cache","purge-once","--image-residency",mode]
+            with self.subTest(mode=mode),patch.object(sys,"argv",argv), \
+                    patch.object(probe,"validate_paths",side_effect=AssertionError("No path/source/native work allowed")):
+                with self.assertRaisesRegex(ValueError,"requires explicit inactive"):probe.main()
+
     def experiment(self, directory, cap=None, **kwargs):
         cap = cap or FakeCapture()
         stages = []
@@ -511,13 +580,15 @@ class WorkerTests(unittest.TestCase):
             self.assertTrue(policy.file.closed)
 
     def test_actual_worker_image_modes_hook_stages_restore_callback_and_fail_bad_bookend(self):
-        for mode, preserved in (("off", True), ("observe", True), ("inactive", True), ("inactive", False)):
-            with self.subTest(mode=mode, preserved=preserved), tempfile.TemporaryDirectory() as directory:
+        for mode, preserved, allocator_mode in (("off", True, "off"), ("observe", True, "off"),
+                ("inactive", True, "off"), ("inactive", False, "off"),
+                ("inactive", True, "purge-once"), ("inactive", False, "purge-once")):
+            with self.subTest(mode=mode, preserved=preserved, allocator=allocator_mode), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 out, scratch, cache, token = (root/name for name in ("out", "scratch", "cache.cpr", "START"))
                 token.write_text(json.dumps(dict(jobCommitLimitBytes=probe.MAX_JOB_BYTES)), encoding="utf-8")
                 cases = (*probe.CONTROL_CASES, *("core_fixture_"+str(i) for i in range(7)))
-                captures, managers, originals = [], [], []
+                captures, managers, originals, allocator_bridges = [], [], [], []
                 def create_capture(item, actual_scratch, **kwargs):
                     cap = FakeCapture(cases=kwargs["selected"])
                     cap.stage, cap.images = kwargs["stage"], NS(keys={})
@@ -548,16 +619,30 @@ class WorkerTests(unittest.TestCase):
                     manager = FakeResidency(*args, **kwargs, preserved=preserved)
                     managers.append(manager)
                     return manager
+                def create_bridge():
+                    self.assertEqual(allocator_mode,"purge-once","DefaultOFF must not construct native bindings")
+                    bridge=Bridge()
+                    original_command=bridge.command
+                    def command(*args):
+                        self.assertTrue(managers[-1].calls[-1][0].startswith("pre_render"))
+                        self.assertTrue(managers[-1].calls[-1][1])
+                        return original_command(*args)
+                    bridge.command=command
+                    allocator_bridges.append(bridge)
+                    return bridge
                 modules = dict(bpy=NS(data=NS(filepath="", scenes=[], images=[], materials=[]), context=NS(scene=NS())),
                     hybrid_batch=NS(DEFAULT_CASES=cases, create_capture=create_capture),
                     image_residency=NS(ImageResidency=create_manager),
                     source_refs=NS(load_prepared=lambda *a, **k: self.fail("Native preparation is stubbed")),
                     view_probe=NS(verified_preparation=lambda *a, **k: ({}, {"first": {"hit": True}})),
                     material_probe=NS(await_start=lambda path: None),
+                    allocator_cache=NS(WindowsModules=create_bridge,
+                        AllocatorCache=lambda bridge:allocator_source.AllocatorCache(bridge,hash_file=fake_hash)),
                     loadout=NS(__file__=str(probe.FROZEN/"loadout.py")))
                 sample = lambda: dict(private_bytes=10, working_set_bytes=20, job_peak_commit_bytes=30)
                 argv = ["worker", "--", "--start-token", str(token), "--out", str(out), "--scratch", str(scratch),
                         "--cache", str(cache), "--source-ref", "a"*40, "--image-residency", mode]
+                if allocator_mode!="off":argv += ["--allocator-cache",allocator_mode]
                 with patch.dict(sys.modules, modules), patch.object(probe, "validate_paths", return_value=(out, scratch, cache)), \
                      patch.object(probe, "pin_sources", return_value={}), \
                      patch.object(probe, "current_memory_sampler", return_value=(sample, {"fake_native_boundary": True})), \
@@ -570,6 +655,17 @@ class WorkerTests(unittest.TestCase):
                 self.assertIs(captures[0].stage, originals[0])
                 manifest = json.loads((out/"MANIFEST.json").read_text(encoding="utf-8"))
                 self.assertEqual(manifest["complete"], preserved)
+                policy=manifest["allocator_cache"]
+                self.assertEqual(policy["mode"],allocator_mode)
+                if allocator_mode=="off":
+                    self.assertEqual(allocator_bridges,[])
+                    self.assertFalse(policy["enabled"])
+                    self.assertFalse((out/"allocator_policy.json").exists())
+                else:
+                    self.assertTrue(policy["command_attempted"])
+                    self.assertEqual(policy["command"]["result"],0)
+                    self.assertEqual(sum(call[0]=="command" for call in allocator_bridges[0].calls),1)
+                    self.assertTrue((out/"allocator_policy.json").exists())
                 receipt = manifest["image_residency"]
                 self.assertEqual(receipt["mode"], mode)
                 if mode == "off":

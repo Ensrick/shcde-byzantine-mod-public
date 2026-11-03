@@ -198,6 +198,53 @@ class ResidencyEvidence:
         return result
 
 
+class AllocatorEvidence:
+    """One explicit public cleanup, after the forwarded inactive image sweep."""
+    def __init__(self, allocator, original_stage, stages, path):
+        self.allocator, self.original, self.stages, self.path = allocator, original_stage, stages, Path(path)
+        self.entered, self.seconds, self.errors, self.state = False, 0., [], "WAITING"
+
+    def summary(self):
+        return dict(mode="purge-once", enabled=True, boundary_entered=self.entered,
+            command_attempted=self.allocator.command_attempted, command=self.allocator.last_command,
+            policy_seconds=self.seconds, errors=self.errors, state=self.state, proof=self.allocator.proof,
+            limits="At most one cleanup attempt per worker, after first pre_render inactive sweep; no RAM/quality/full-bank claim")
+
+    def write(self):
+        raw = json.dumps(self.summary(), indent=2, allow_nan=False)
+        if len(raw.encode("utf-8")) > 64*1024:
+            raise RuntimeError("Allocator boundary proof exceeds64KiB")
+        self.path.write_text(raw, encoding="utf-8")
+
+    def __call__(self, name, **metadata):
+        self.original(name, **metadata)  # Includes the complete inactive-image sweep.
+        if name != "pre_render" or self.entered:
+            return
+        self.entered = True  # No retry, including a failed monitor or proof write.
+        began, failures = time.monotonic(), []
+        try:
+            self.stages("before_allocator_cache", policy="purge-once")
+            self.state = "CALLING"  # Durable breadcrumb; result is not yet available.
+            self.write()
+            self.allocator.clean()
+        except Exception as error:
+            failures.append(error)
+        try:
+            self.stages("after_allocator_cache", policy="purge-once",
+                command_attempted=self.allocator.command_attempted, command=self.allocator.last_command)
+        except Exception as error:
+            failures.append(error)
+        self.seconds = time.monotonic()-began
+        self.errors, self.state = [repr(error) for error in failures], "FAILED" if failures else "COMPLETE"
+        try:
+            self.write()
+        except Exception as error:
+            failures.append(error)
+            self.errors, self.state = [repr(error) for error in failures], "FAILED"
+        if failures:
+            raise ExceptionGroup("Allocator boundary failed", failures)
+
+
 def current_memory_sampler():
     """Reuse existing MemoryProbe and Windows.counters, querying this process only."""
     speed = HERE.parent / "cataphract-export-speed-20261029/system_probe.py"
@@ -499,11 +546,16 @@ def main():
     parser.add_argument("--geometry-controls", action="store_true")
     parser.add_argument("--max-contexts", type=int, choices=(8, 16, 32), default=MAX_CONTEXTS)
     parser.add_argument("--image-residency", choices=("off", "observe", "inactive"), default="off")
+    parser.add_argument("--allocator-cache", choices=("off", "purge-once"), default="off")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if (args.full_inventory and args.reuse_cycle) or (args.geometry_controls and not args.hybrid1x):
         raise ValueError("Full inventory is onephase only; white controls require explicit hybrid1x")
+    if args.allocator_cache != "off" and args.image_residency != "inactive":
+        raise ValueError("Allocator purge-once requires explicit inactive image residency")
     out, scratch, cache = validate_paths(args.out, args.scratch, args.cache)
     pins = pin_sources(args.source_ref)
+    if args.allocator_cache != "off":
+        pins.update(pin_sources(args.source_ref, paths=[HERE/"allocator_cache.py"]))
     sys.path.insert(0, str(HERE))
     from material_probe import await_start
     await_start(args.start_token)
@@ -514,7 +566,7 @@ def main():
     sample, startup = current_memory_sampler()
     stages = StageLog(out/"stages.jsonl", sample)
     result = dict(complete=False, source_ref=args.source_ref, source_files=pins)
-    residency, original_stage, cap = None, None, None
+    residency, original_stage, cap, allocator_boundary = None, None, None, None
     began = time.monotonic()
     try:
         stages("before_source_imports")
@@ -560,6 +612,11 @@ def main():
             residency.start()
             cap.stage = residency
         before_guard = cap.verify()
+        if args.allocator_cache != "off":
+            from allocator_cache import AllocatorCache, WindowsModules
+            allocator_boundary = AllocatorEvidence(AllocatorCache(WindowsModules()), cap.stage, stages,
+                                                   out/"allocator_policy.json")
+            cap.stage = allocator_boundary
         mode = "hybrid1x" if args.hybrid1x else "pbr2x"
         result = PoolExperiment(cap, out, cases, item["frames"], np, native, quantize_depth_mm, stages,
             mode=mode, reuse_cycle=args.reuse_cycle, geometry_controls=args.geometry_controls).run()
@@ -577,6 +634,14 @@ def main():
         except Exception as log_error:
             result["failure_traceback_error"] = repr(log_error)
     finally:
+        if allocator_boundary is not None:
+            cap.stage = allocator_boundary.original
+            result["allocator_cache"] = allocator_boundary.summary()
+            if allocator_boundary.errors or not allocator_boundary.allocator.command_attempted:
+                result["complete"] = False
+        else:
+            result["allocator_cache"] = dict(mode=args.allocator_cache, enabled=args.allocator_cache != "off",
+                                            boundary_entered=False, command_attempted=False)
         if residency is not None:
             cap.stage = original_stage
             try:
