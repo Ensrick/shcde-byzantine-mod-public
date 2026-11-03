@@ -637,6 +637,7 @@ class WorkerTests(unittest.TestCase):
     def test_metadata_and_execution_sources_are_pinned_and_cli_defaults_off(self):
         for name in ("metadata_option.py", "native_image_metadata.py", "image_headers.py", "execution_inputs.py"):
             self.assertIn(HERE/name, probe.source_paths())
+        self.assertIn(HERE/"render_catalog.py", probe.source_paths())
         tree=ast.parse((HERE/"hybrid_batch_probe.py").read_text())
         main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main")
         calls=[n for n in ast.walk(main) if isinstance(n,ast.Call)]

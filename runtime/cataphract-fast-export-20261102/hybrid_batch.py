@@ -22,6 +22,7 @@ from hybrid_probe import (DerivedEmissionScope, aov_signature, shader_signature,
                           white_geometry_material)
 from native_scale_probe import PixelScale
 from mesh_ownership_probe import ownership
+from render_catalog import SourceRenderCatalog
 from selective import SelectiveCapture, staged
 from native_mask import copy_mask  # Selective import establishes the frozen module path.
 from view_batch import (FaceBatchCapture, context_clip_end, plan_batches,
@@ -77,11 +78,12 @@ class _Pool:
 
     def __init__(self, item, scratch, *, selected=None, prepared=None, encoder=None,
                  max_contexts=8, max_pixels=1024*1024, tile_width=1024,
-                 stage=None, verify_reuse=False):
+                 stage=None, verify_reuse=False, catalog_factory=None):
         if (type(max_contexts) is not int or not 1 <= max_contexts <= 32
                 or type(max_pixels) is not int or not 1 <= max_pixels <= 1024*1024
                 or type(tile_width) is not int or not 64 <= tile_width <= 2048
-                or not callable(encoder) or type(verify_reuse) is not bool):
+                or not callable(encoder) or type(verify_reuse) is not bool
+                or (catalog_factory is not None and not callable(catalog_factory))):
             raise ValueError("Explicit encoder,1..32 contexts and at most1Mi film pixels required")
         self.max_contexts, self.max_pixels, self.tile_width = max_contexts, max_pixels, tile_width
         self.encode, self.stage, self.verify_reuse = encoder, stage or (lambda *a, **k: None), verify_reuse
@@ -114,6 +116,7 @@ class _Pool:
         self._max_objects = max(len(case["objects"]) for case in self.base_cases.values())
         self._mesh_limit = self.max_contexts*self._max_objects
         self.reader = NativeFieldReader(lambda: bpy.data.images, max_pixels=self.max_pixels)
+        self.render_catalog = (catalog_factory or SourceRenderCatalog)(self)
 
     def stats(self):
         return dict(resident_slots=len(self._slots), resident_objects=sum(len(s["objects"]) for s in self._slots),
@@ -142,13 +145,16 @@ class _Pool:
         protected = self._protected[kind]
         if kind == "objects":
             protected = protected | {ob.as_pointer() for ob in (*self.sources.values(), *self.clones.values())}
+        if kind in ("objects", "meshes"):
+            protected = protected | self.render_catalog.borrowed_ids()[kind]
         if pointer in protected or pointer in self._owned[kind]:
             raise RuntimeError("Pool allocation is not a new owned ID")
         self._owned[kind][pointer] = item
         return item
 
     def _protected_geometry(self):
-        return {ob.data.as_pointer() for ob in (*self.sources.values(), *self.clones.values()) if ob.data}
+        return ({ob.data.as_pointer() for ob in (*self.sources.values(), *self.clones.values()) if ob.data}
+                | self.render_catalog.borrowed_ids()["meshes"])
 
     def _mesh_owners(self, meshes):
         if not meshes:
@@ -218,6 +224,7 @@ class _Pool:
                 for ob in slot["objects"]:
                     self._park(ob)
                 slot["keys"] = {}
+                slot.pop("pieces", None)
             report["after_parking"] = self._preflight_meshes(meshes, allow_slots=False)
             if meshes:
                 bpy.data.batch_remove(ids=tuple(meshes))
@@ -305,14 +312,18 @@ class _Pool:
                      for kind in self._owned}
         if any(remaining.values()):
             raise RuntimeError("Native pool IDs remain registered after close: "+repr(remaining))
+        catalog_cleanup = self.render_catalog.close()
+        if catalog_cleanup.get("complete") is not True or catalog_cleanup.get("remaining_owned_ids") != 0:
+            raise RuntimeError("Render catalog did not establish owned cleanup")
         self._closed = True
         return dict(complete=True, already_closed=False, removed=counts, remaining_owned_ids=0,
-                    ownership_receipts=self._cleanup_records)
+                    ownership_receipts=self._cleanup_records, render_catalog=catalog_cleanup)
 
     def snapshot(self, frame):
         if self._closed:
             raise RuntimeError("Closed pool cannot snapshot")
         self._release_meshes(frame)
+        self.render_catalog.release_pose()
         if self.clones:
             meshes = [ob.data for ob in self.clones.values()]
             protected = {ob.data.as_pointer() for ob in self.sources.values() if ob.data}
@@ -332,6 +343,7 @@ class _Pool:
             if ob.type in ("MESH", "CURVE"):
                 ob.hide_render = True
         self.restore_single()
+        self.render_catalog.prepare_pose()
 
     def _boxes(self, entries):
         boxes = {}
@@ -376,7 +388,7 @@ class _Pool:
         if len(self.tile_geometry) >= self._mesh_limit:
             raise RuntimeError("Preflight failed to reserve bounded mesh cache space")
         mesh = source.data.copy()
-        protected = {ob.data.as_pointer() for ob in (*self.sources.values(), *self.clones.values()) if ob.data}
+        protected = self._protected_geometry()
         if mesh.as_pointer() in protected or mesh.users != 0:
             raise RuntimeError("Pooled geometry must own a new unused complete mesh")
         if len(mesh.materials) != len(colors):
@@ -414,19 +426,19 @@ class _Pool:
         for key, value in self._prototypes[name].items():
             setattr(ob, key, value)
 
-    def _assign(self, ob, name, target):
-        self._reset_transform(ob, name)
+    def _assign(self, ob, piece, target):
+        self.render_catalog.reset_transform(ob, piece)
         ob.matrix_world = target
         if self.verify_reuse:
             began = time.monotonic()
-            fresh = self.clones[name].copy()
+            fresh = piece.prototype.copy()
             try:
                 self.s.collection.objects.link(fresh)
                 fresh.hide_render = True
-                self._reset_transform(fresh, name)
+                self.render_catalog.reset_transform(fresh, piece)
                 fresh.matrix_world = target
                 if not np.array_equal(np.array(ob.matrix_world), np.array(fresh.matrix_world)):
-                    raise RuntimeError(("Reused slot RNA differs from fresh assignment", name))
+                    raise RuntimeError(("Reused slot RNA differs from fresh assignment", piece.key))
                 self._reuse_checks += 1
             finally:
                 bpy.data.objects.remove(fresh, do_unlink=True)
@@ -437,13 +449,15 @@ class _Pool:
         self._ensure_slots(len(entries))
         assignments, needed = [], set()
         for index, entry in enumerate(entries):
-            case = self.base_cases[self.entry_views[entry][0]]
-            names = sorted(case["objects"])
+            case_key = self.entry_views[entry][0]
+            pieces = self.render_catalog.pieces(case_key, entry)
+            if len(pieces) > self._max_objects or len({piece.key for piece in pieces}) != len(pieces):
+                raise RuntimeError("Render catalog exceeds original piece bound or repeats a key")
             values = []
-            for name in names:
-                colors = [self.tile_material(entry, m)[0] if m else None for m in case["slots"][name]]
-                key = (self.clones[name].data.as_pointer(), tuple(m.as_pointer() if m else 0 for m in colors))
-                values.append((name, key, colors))
+            for piece in pieces:
+                colors = list(piece.materials)
+                key = (piece.prototype.data.as_pointer(), tuple(m.as_pointer() if m else 0 for m in colors))
+                values.append((piece, key, colors))
                 needed.add(key)
             assignments.append(values)
         if len(needed) > self._mesh_limit:
@@ -474,8 +488,9 @@ class _Pool:
         for index, values in enumerate(assignments):
             slot, entry = self._slots[index], entries[index]
             case, objects = self.base_cases[self.entry_views[entry][0]], {}
-            for ordinal, (name, key, colors) in enumerate(values):
-                source = self.clones[name]
+            piece_map = {}
+            for ordinal, (piece, key, colors) in enumerate(values):
+                source = piece.prototype
                 if ordinal == len(slot["objects"]):
                     ob = self._own("objects", source.copy())
                     slot["objects"].append(ob)  # Register before fallible scene linking.
@@ -488,12 +503,14 @@ class _Pool:
                 if current is None or current.as_pointer() != mesh.as_pointer():
                     ob.data = mesh
                 if created:
-                    self._coordinate_attributes(name, ob.data, case)
+                    self.render_catalog.prepare_mesh(piece, ob.data, case)
                 for material_slot in ob.material_slots:
                     if material_slot.link != "DATA":
                         material_slot.link = "DATA"
                 slot["keys"][ordinal] = key
-                objects[name] = ob
+                objects[piece.key] = ob
+                piece_map[piece.key] = piece
+            slot["pieces"] = piece_map
             self.tiles[index] = objects
         self.stage("after_pool", requested_contexts=len(entries), **self.stats())
 
@@ -554,14 +571,14 @@ class _Pool:
         for offset_index, (entry, px, py) in enumerate(plan.placements):
             slot_index = active[entry]
             key, face = self.entry_views[entry]
-            case = self.base_cases[key]
             offset = 100.*offset_index
             transform = Matrix.Translation(tile_translation(self.cam, boxes[entry], (px, py), (width, height), offset))
             matrices = self._facing_matrices(face)
             for name, obj in self.tiles[slot_index].items():
-                self._assign(obj, name, transform@matrices[name])
+                piece = self._slots[slot_index]["pieces"][name]
+                self._assign(obj, piece, transform@matrices[piece.facing_anchor])
                 set_changed_scalar(obj, "hide_render", False)
-                set_changed_scalar(obj, "visible_camera", case["groups"][name] == case["role"])
+                set_changed_scalar(obj, "visible_camera", piece.camera_visible)
                 set_changed_scalar(obj, "pass_index", int(offset))
                 if any(slot.link != "DATA" for slot in obj.material_slots):
                     raise RuntimeError("Pooled objects must retain shared DATA material bindings")
@@ -646,6 +663,8 @@ class _Pool:
     def _stream(self, consume, *, mode, requested, encoded):
         if not callable(consume) or mode not in ("pbr2x", "hybrid1x") or self.phase is None:
             raise ValueError("Snapshot and explicit PBR2x/default or experimental hybrid1x mode required")
+        if self.render_catalog.requires_pbr2x and mode != "pbr2x":
+            raise ValueError("Derived render catalog is restricted to PBR2x")
         entries = list(self.entry_views) if requested is None else list(requested)
         if (not entries or len(entries) != len(set(entries))
                 or any(entry not in self.entry_views for entry in entries)):

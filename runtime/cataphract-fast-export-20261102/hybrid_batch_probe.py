@@ -26,6 +26,7 @@ PRESSURE_JOB_BYTES = 21 * 2**28  # New finite policy never inherits the historic
 CORE, HORSES = "core_scale_steel", ("horse_Bay", "horse_White")
 CONTROL_CASES = (CORE, *HORSES)
 RUNTIME_HELPERS = ("hybrid_batch_probe.py", "hybrid_batch.py", "hybrid_probe.py",
+    "render_catalog.py",
     "native_packet.py", "native_scale_probe.py", "adaptive_probe.py", "view_batch.py",
     "selective.py", "snapshot.py", "buffers.py", "guard_cache.py", "source_refs.py",
     "prepared_refs.py", "material_probe.py", "view_probe.py", "assembly_probe.py", "samefilm_probe.py",

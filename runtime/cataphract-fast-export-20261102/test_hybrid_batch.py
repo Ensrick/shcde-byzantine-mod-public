@@ -848,6 +848,8 @@ class PoolTests(unittest.TestCase):
             cap.fields = NS(file_slots=[NS(path="") for _ in range(3)], mute=True)
             entry = next(iter(cap.entry_views))
             boxes = {entry: (10, 12, 6, 6)}
+            cap._slots[0]["pieces"] = {piece.key: piece for piece in
+                cap.render_catalog.pieces("horse_Bay", entry)}
             plan = view.plan_batches(boxes, width=64, max_pixels=1024)[0]
             rgba = np.zeros((plan.height, plan.width, 4), np.float32)
             _, px, py = plan.placements[0]
@@ -879,6 +881,55 @@ class PoolTests(unittest.TestCase):
             self.assertEqual(events, ["pre_render", "post_render", "after_field_read"])
             self.assertFalse(list(Path(directory).glob("current_z_*")))
             self.assertIn("read_and_crop_seconds", report)
+
+
+class CatalogPoolTests(unittest.TestCase):
+    def test_default_catalog_is_lazy_and_preserves_capture_tables(self):
+        cap = capture(selected=["core_lamellar_steel", "horse_Bay"], max_contexts=1)
+        calls = []
+        cap.tile_material = lambda entry, material: (calls.append(entry) or material, None)
+        tables = {key: (id(getattr(cap, key)), copy.deepcopy(getattr(cap, key)))
+                  for key in ("cases", "base_cases")}
+        cap.snapshot(96)
+        self.assertEqual(calls, [])
+        real_slot(cap)
+        entry = "horse_Bay__face_0"
+        cap._stage_pool([entry])
+        self.assertEqual(calls, [entry])
+        self.assertEqual(set(cap._slots[0]["pieces"]), {"body"})
+        for key, (identity, table) in tables.items():
+            self.assertEqual(id(getattr(cap, key)), identity)
+            self.assertEqual(getattr(cap, key).keys(), table.keys())
+            self.assertEqual({k: tuple(sorted(v["objects"])) for k,v in getattr(cap, key).items()},
+                             {k: tuple(sorted(v["objects"])) for k,v in table.items()})
+        cap.close()
+
+    def test_catalog_release_follows_pool_parking_before_next_snapshot(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96); slot = real_slot(cap)
+        cap._stage_pool([next(iter(cap.entry_views))])
+        native_release = cap.render_catalog.release_pose
+        observed = []
+        def release():
+            observed.append((not cap.tile_geometry, slot["objects"][0].data is cap._parking,
+                             bool(cap.clones), cap.phase))
+            return native_release()
+        cap.render_catalog.release_pose = release
+        cap.snapshot(97)
+        self.assertEqual(observed, [(True, True, True, 96)])
+        self.assertEqual(cap.render_catalog.phase, 97)
+        cap.close()
+
+    def test_catalog_close_failure_is_not_reported_as_pool_complete(self):
+        cap = capture(selected=["horse_Bay"], max_contexts=1)
+        cap.snapshot(96)
+        native_close = cap.render_catalog.close
+        cap.render_catalog.close = lambda: dict(complete=False, remaining_owned_ids=1)
+        with self.assertRaisesRegex(RuntimeError, "catalog did not establish"):
+            cap.close()
+        self.assertFalse(cap._closed)
+        cap.render_catalog.close = native_close
+        self.assertTrue(cap.close()["complete"])
 
 
 if __name__ == "__main__":
