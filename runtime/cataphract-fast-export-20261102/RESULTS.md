@@ -246,3 +246,60 @@ were verified before closing it. Two additional Job members were positively
 identified as parent-linked System32 console hosts. Earlier gate failures were
 the observer's incorrect exact-two-PID assumption, with production code unchanged.
 Evidence: shadow_service_audit/run_20261103T042607Z. No installation occurred.
+
+## Actual reuse lifecycle and allocation follow-up
+
+The first multi-phase inactive-image trial exposed a real Blender API defect in
+the pool: assigning None to a MESH object's data is ignored. The original fake
+setter had hidden that behavior. An asset-free native probe663fd857 confirmed
+all nine ownership checks, including valid empty-mesh parking, source protection
+and refusal to delete a mesh with a non-pool owner. Correction93413c42 uses one
+owned parking mesh and preflights all ownership before any removal.
+
+The corrected actual96/97/96 trial completed240 views and9600 fresh-copy
+comparisons. Each phase released114 cached meshes; final cleanup removed336
+objects,115 meshes,16 lights and8 collections with zero owned IDs remaining.
+Source/image bookends passed. The continuous resident peak was2.607GiB and
+Job peak5.062GiB under5.25GiB. This establishes actual pool reuse and cleanup,
+not image equivalence: repeated phase96 still differs at611 half-float RGB
+values (maximum0.0009766) and5375 depth codes by1mm, while headers, alpha,
+team and coverage match. Those strict failures remain recorded, independently
+of upstream repeated-render noise. The stream's25-second timings contain about
+10seconds of fresh-copy diagnostics and are not production timings.
+Evidence: image_inactive8_fixed_20261103T053725Z and
+pool_ownership_source/native_fixed_audit.
+
+Inactive image-buffer release is not a demonstrated large memory improvement.
+The selected trial cleared six buffers but showed no measurable private-memory
+reduction. The full74-case/592-view trial still failed on its first11-slot
+1024x836 render with native exit11 and Job peak5.273GiB at the5.25GiB cap.
+During-run GPU telemetry showed at least6280MiB free VRAM; host minimum free
+RAM was7.879GiB. Private allocations reached5.235GiB while peak resident use
+was3.082GiB. The cap/allocation failure is observed; allocator-retained pages
+are a hypothesis being tested through the installed allocator's public API.
+No cap increase, full-bank success or production promotion is implied.
+Evidence: full_inactive32_20261103T054459Z and its owned GPU telemetry.
+
+The actual bounded packet queue now also passes the unchanged native C#
+NativeLayer decoder:592 headers,99,606,768 decoded bytes and49,803,384 float
+bits/bounds agree. Actual two-thread L1 queue time was1.511seconds versus a
+3.794second serial L6 mean; input ownership peaked at11.52MB and returned to
+zero with every worker joined. Output grew6.326%. A separate bounded phase
+spool preserves required canonical bank slot order. These are codec/ordering
+gates, not a complete-bank export or measured GPU overlap.
+Evidence: packet_pipeline_audit/{RESULT.json,REPORT.md} and phase_spool_source.
+
+The exact full constructor profile46985e5 completed with170 sources/78 cases,
+prepared-cache HIT and original source guards intact. Constructor79.75seconds,
+preparation9.032seconds, supervisor111.784seconds; Job peak2.539GiB under4GiB.
+The principal measured costs are hashing/image reads/serialization, not the
+78 selection calls (1.52seconds). Attribution is main-thread elapsed time;
+profiler overhead is not isolated. Evidence: constructor_profile_20261103T055837Z.
+
+The asset-free material-sharing API probebcabf16 failed safely at
+branch_0.native_tree_copy: copying an embedded Material tree does not produce
+an assignable standalone Main node group in installed Blender4.4. The exact
+failed source and ownership evidence remain preserved; no source material was
+deleted to force cleanup. A supported native node-group operation is being
+tested before any actor/GPU integration. Evidence: variant_api_20261103T055757Z.
+The45-minute installed/launch-verified acceptance remains open.
