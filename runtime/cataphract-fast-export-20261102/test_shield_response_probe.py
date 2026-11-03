@@ -7,6 +7,7 @@ import importlib.util
 from pathlib import Path
 import sys
 import subprocess
+import tempfile
 from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
@@ -311,6 +312,100 @@ class ReferenceDiagnosticTests(unittest.TestCase):
         self.assertTrue(evaluate(candidate))  # No public count/source tolerance.
         namespace["current"] = copy.deepcopy(original); owners.add(Value(999))
         self.assertTrue(evaluate(candidate))  # No foreign owner allowance.
+
+
+class MemoryPolicyTests(unittest.TestCase):
+    def test_asset_free_api_refuses_actor_memory_options_before_source_or_native_imports(self):
+        args = ["probe", "--", "--start-token", "unused", "--source-ref", "unused", "--out", "unused", "--scratch", "unused", "--cache", "unused", "--api-only"]
+        for extra in (["--image-residency", "observe"], ["--image-residency", "inactive"],
+                      ["--metadata-oracle", "unused/ORACLE.json"]):
+            with self.subTest(extra=extra), patch.object(sys, "argv", args + extra):
+                with self.assertRaisesRegex(ValueError, "Asset-free API"):
+                    subject.main()
+
+    def test_default_off_keeps_original_render_activation_untouched(self):
+        subject.validate_memory_options(NS(api_only=False, image_residency="off", metadata_oracle=None))
+        cap = NS(facing=lambda face: self.fail("OFF must leave original activation to render"))
+        subject.prepare_residency_render(cap, None, key="shield_01", face=0, label="first")
+
+    def test_existing_inactive_policy_preserves_current_camera_hidden_indirect_actor(self):
+        import test_image_residency as fixture
+        from hybrid_batch_probe import ResidencyEvidence
+        f = fixture.Fixture(); events = []
+        f.scene.objects[0].hide_render = True
+        class Cap:
+            def facing(self, face): events.append(("facing", face))
+            def activate(self, key):
+                self.assert_facing = events[-1] == ("facing", 0)
+                events.append(("activate", key)); f.scene.objects[0].hide_render = False
+            def assert_render_isolation(self): events.append("isolation")
+        cap = Cap()
+        for mode in ("observe", "inactive"):
+            f.active._loaded = f.unused._loaded = True
+            with tempfile.TemporaryDirectory() as directory:
+                evidence = ResidencyEvidence(f.policy, lambda *a, **k: None,
+                    lambda *a, **k: None, Path(directory) / "images.jsonl", mode)
+                evidence.start()
+                self.assertEqual(f.unused.freed, 0)  # Constructor inventory never evicts.
+                subject.prepare_residency_render(cap, evidence, key="shield_01_yellow", face=0, label="yellow")
+                report = evidence.finish()
+            self.assertTrue(cap.assert_facing)
+            self.assertFalse(f.scene.objects[0].visible_camera)
+            self.assertEqual(f.active.freed, 0)  # Secondary rays still read this actor.
+            self.assertEqual(f.unused.freed, int(mode == "inactive"))
+            self.assertTrue(report["bookend_after"]["preserved"])
+            f.policy._bookend = None
+
+    def test_actual_observation_read_boundary_precedes_post_sweep_and_failure_skips_it(self):
+        tree = ast.parse((HERE / "shield_response_probe.py").read_bytes())
+        main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main")
+        sequence = next(n for n in ast.walk(main) if isinstance(n, ast.For)
+            and isinstance(n.iter, ast.Name) and n.iter.id == "SEQUENCE")
+        def relevant(n):
+            return (isinstance(n, ast.For) and isinstance(n.iter, ast.Name) and n.iter.id == "PASS_NAMES") or (
+                isinstance(n, ast.If) and any(isinstance(x, ast.Constant) and x.value == "after_field_read" for x in ast.walk(n)))
+        code = compile(ast.Module(body=[n for n in sequence.body if relevant(n)], type_ignores=[]), "actual_read_boundary", "exec")
+        names = ("diffuse_color", "diffuse_direct", "diffuse_indirect", "glossy_color", "glossy_direct", "glossy_indirect", "albedo", "coverage")
+        for fail in (False, True):
+            events = []
+            class Reader:
+                def read_rgba(self, path, shape):
+                    events.append(path.name)
+                    if fail: raise RuntimeError("read failed")
+                    return 1
+                read_scalar = read_rgba
+            def post(name, **kw):
+                self.assertEqual(len(events), 8); events.append(name)
+            with tempfile.TemporaryDirectory() as directory:
+                scratch = Path(directory)
+                for name in names: (scratch / ("prefix_" + name + "_0001.exr")).touch()
+                scope = dict(PASS_NAMES=names, scratch=scratch, prefix="prefix_", arrays={}, reader=Reader(),
+                    rgba=np.zeros((2, 3, 4)), residency=post, label="base", key="shield_01")
+                if fail:
+                    with self.assertRaisesRegex(RuntimeError, "read failed"): exec(code, scope)
+                    self.assertNotIn("after_field_read", events)
+                else:
+                    exec(code, scope); self.assertEqual(events[-1], "after_field_read")
+
+    def test_real_metadata_scope_restores_even_when_monitor_and_reference_fail(self):
+        import test_metadata_option as fixture
+        option_module, native_fixture = fixture.subject, fixture.fixtures
+        native = native_fixture.fixtures.fixtures.native(); images = native_fixture.fixtures.original.Images
+        original = native.sha_image, images.image
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); path = fixture.OptionTests().references(root)
+            with patch.object(option_module.QualifiedMetadata, "from_oracle", return_value=fixture.fixture_catalog()):
+                option = option_module.MetadataOption(path, work_root=root)
+            option.activate(native, images, decoder=("fixture", "build"), identity=lambda: 1,
+                native_path=native.sha_image.__code__.co_filename, image_path=images.image.__code__.co_filename)
+            path.write_text(path.read_text() + " ")
+            def broken_monitor(*args): raise RuntimeError("monitor failed")
+            with self.assertRaises(BaseExceptionGroup) as raised:
+                subject.finish_metadata_option(option, root / "metadata.json", broken_monitor)
+            self.assertEqual((native.sha_image, images.image), original)
+            self.assertFalse(option.scope.active)
+            self.assertIsNotNone(raised.exception.diagnostic)
+            self.assertTrue((root / "metadata.json").is_file())
 
 
 if __name__ == "__main__": unittest.main()

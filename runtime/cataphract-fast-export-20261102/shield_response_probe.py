@@ -50,6 +50,43 @@ def validate_budget(value):
     return value
 
 
+def validate_memory_options(args):
+    if args.image_residency not in ("off", "observe", "inactive"):
+        raise ValueError("Explicit existing image residency mode required")
+    if args.api_only and (args.image_residency != "off" or args.metadata_oracle is not None):
+        raise ValueError("Asset-free API proof cannot exercise actor memory policies")
+
+
+def prepare_residency_render(cap, residency, *, key, face, label):
+    """Protect the complete current indirect actor before the existing sweep."""
+    if residency is not None:
+        cap.facing(face)
+        cap.activate(key)
+        cap.assert_render_isolation()
+        residency("pre_render", label=label, case=key)
+
+
+def finish_metadata_option(option, path, stages):
+    """Monitoring failures cannot skip the existing wrapper restoration."""
+    errors, report = [], None
+    for action in (lambda: stages("before_metadata_close"), option.finish,
+                   lambda: stages("after_metadata_close")):
+        try:
+            action()
+        except BaseException as error:
+            errors.append(error)
+    try:
+        report = option.report()
+        option.publish(path)
+    except BaseException as error:
+        errors.append(error)
+    if errors:
+        error = BaseExceptionGroup("Qualified metadata close incomplete", errors)
+        error.diagnostic = report
+        raise error
+    return report
+
+
 def role_parts(case):
     """Explicit source-family pairing; never strip arbitrary object suffixes."""
     found = {}
@@ -594,7 +631,10 @@ def main():
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--api-only", action="store_true")
     parser.add_argument("--face", type=int, choices=range(8), default=0)
+    parser.add_argument("--image-residency", choices=("off", "observe", "inactive"), default="off")
+    parser.add_argument("--metadata-oracle", type=Path, default=None)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    validate_memory_options(args)
     sys.path.insert(0, str(HERE))
     from hybrid_batch_probe import validate_paths, pin_sources, source_paths, StageLog, current_memory_sampler
     from execution_inputs import ExecutionInputs
@@ -608,6 +648,16 @@ def main():
     import bpy
     if args.api_only:
         return api_fixture(args, out, bpy, pins, execution)
+    out.mkdir(parents=True, exist_ok=True); scratch.mkdir(parents=True, exist_ok=True)
+    metadata_option = None
+    metadata_read_seconds = 0.
+    if args.metadata_oracle is not None:
+        # Read/pin the original oracle before importing the actor modules.
+        from metadata_option import MetadataOption
+        started = time.monotonic()
+        metadata_option = MetadataOption(args.metadata_oracle, work_root=ROOT / "_work")
+        metadata_option.publish(out / "metadata.json")
+        metadata_read_seconds = time.monotonic() - started
     import numpy as np
     from selective import SelectiveCapture, staged
     from assembly_probe import freeze_snapshot_boundary, clear_owned_snapshot
@@ -617,7 +667,6 @@ def main():
     from image_residency import ImageResidency
     from aov_probe import PASS_NAMES, assign_output_paths, calibrate
     from samefilm_probe import render_state
-    out.mkdir(parents=True, exist_ok=True); scratch.mkdir(parents=True, exist_ok=True)
     sample, startup = current_memory_sampler()
     if sample()["job_limit_bytes"] != budget:
         raise RuntimeError("Actual native hard Job differs from START")
@@ -625,8 +674,10 @@ def main():
     result = dict(schema="cat-one-shield-response/1", complete=False, passes=[], errors=[], cleanup_errors=[],
         source_ref=args.source_ref, cases=CASES, phase=96, facing=args.face, hard_job_limit_bytes=budget,
         memory_startup=startup, promoted=False, quality_equivalence_verified=False,
-        target_transfer_qualified=False, complete_bank=False, installed=False)
-    cap = boundary = observations = images = main_before = None
+        target_transfer_qualified=False, complete_bank=False, installed=False,
+        memory_policies=dict(image_residency=args.image_residency, qualified_metadata=metadata_option is not None,
+            native_memory_fit_verified=False, pristine_shield_cache=False))
+    cap = boundary = observations = images = residency = main_before = None
     began = time.monotonic(); arrays_by_label = {}; written = 0
     identity = lambda: (bpy.data.filepath, tuple((s.name, s.as_pointer()) for s in bpy.data.scenes))
     try:
@@ -636,16 +687,33 @@ def main():
             def refuse(): raise RuntimeError("Verified existing prepared-cache HIT required")
             return load_prepared(path, root, module, discovery_context_factory=refuse)
         prepared, result["preparation"] = verified_preparation(hit_only, cache, ROOT, loadout, identity)
+        if metadata_option is not None:
+            if result["preparation"]["first"]["hit"] is not True:
+                raise RuntimeError("Qualified metadata requires the verified prepared-cache HIT")
+            stages("before_metadata_activation", oracle_read_seconds=metadata_read_seconds)
+            metadata_option.activate(loadout.n, staged.efficient.speed_capture.cache.Images, identity=identity,
+                decoder=(bpy.app.version_string, bpy.app.build_hash.hex()),
+                native_path=ROOT / "art/cataphract/review/relaxed_idle_r109/native.py",
+                image_path=ROOT / "art/cataphract/production/full_variants_20261028/image_reuse.py")
+            stages("after_metadata_activation")
         item = next(x for x in json.loads((ROOT / "art/cataphract/production/full_variants_20261028/inputs.json").read_text())["actions"] if x["action"] == "lance_walk")
         stages("before_constructor")
         cap = SelectiveCapture(item, scratch, selected=CASES, prepared=prepared)
+        stages("after_constructor")
         execution.verify("after-construction")
         result["source_guard_before"] = cap.verify()
         boundary = freeze_snapshot_boundary(cap, objects=bpy.data.objects, meshes=bpy.data.meshes, main_identity=identity)
         main_before = main_owners(bpy)
         images = ImageResidency(lambda: bpy.data.images, lambda: cap.images.keys, lambda: cap.s,
             materials_getter=lambda: bpy.data.materials, main_identity=identity)
-        result["image_bookend_before"] = images.begin_bookend()
+        if args.image_residency == "off":
+            result["image_bookend_before"] = images.begin_bookend()
+        else:
+            from hybrid_batch_probe import ResidencyEvidence
+            residency = ResidencyEvidence(images, stages, stages, out / "images.jsonl", args.image_residency,
+                max_rows=16, max_row_bytes=2**20, max_bytes=8 * 2**20)
+            residency.start()
+            result["image_bookend_before"] = residency.begin
         stages("before_snapshot")
         # Existing original snapshot implementation, no eager tiled geometry.
         staged.StagedNativeCapture.snapshot(cap, item["frames"][96])
@@ -667,6 +735,7 @@ def main():
             prefix = "fast_shield_response_" + label + "_"
             assign_output_paths(observations.output, prefix)
             stages("before_original_render", label=label, case=key)
+            prepare_residency_render(cap, residency, key=key, face=args.face, label=label)
             packet, info, (rgba, depth, team) = cap.render(key, args.face)
             state = render_state(cap)
             if same_state is None: same_state, origin = state, info["origin"]
@@ -677,6 +746,8 @@ def main():
                 paths = list(scratch.glob(prefix + name + "_*.exr"))
                 if len(paths) != 1: raise RuntimeError("Expected one original observation field: " + name)
                 arrays[name] = (reader.read_scalar if name == "coverage" else reader.read_rgba)(paths[0], (rgba.shape[1], rgba.shape[0]))
+            if residency is not None:
+                residency("after_field_read", label=label, case=key)
             if rgba.shape[0] * rgba.shape[1] > MAX_PIXELS:
                 raise RuntimeError("Original field exceeds one-megapixel bound")
             path = out / (label + ".npz")
@@ -729,7 +800,14 @@ def main():
                 return dict(complete=True, exact_original_nonimage_ids_users=True, protected_ids=len(after))
             clean("main_owner_bookend", verify_main)
         if images is not None:
-            clean("image_bookend_after", images.finish_bookend)
+            def finish_images():
+                if residency is None:
+                    return images.finish_bookend()
+                result["image_residency"] = residency.finish()
+                if result["image_residency"]["monitor_errors"]:
+                    raise RuntimeError("Final image residency stage observations failed")
+                return result["image_residency"]["bookend_after"]
+            clean("image_bookend_after", finish_images)
             if result.get("image_bookend_after", {}).get("preserved") is not True:
                 result["complete"] = False
         try:
@@ -739,6 +817,8 @@ def main():
             execution.verify("final-close")
         except BaseException as error:
             result["complete"] = False; result["cleanup_errors"].append("source_inputs: " + repr(error))
+        if metadata_option is not None:
+            clean("qualified_metadata", lambda: finish_metadata_option(metadata_option, out / "metadata.json", stages))
         result.update(source_files=pins, execution_inputs=execution.receipt(),
             output_bytes=written, total_seconds=time.monotonic() - began, stage_memory=stages.summary())
         stages.close(); publish(out, result)
