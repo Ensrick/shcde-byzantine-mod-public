@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(TestWork)/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(TestWork)/obj/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>CatDdsChecks</AssemblyName><DefineConstants>$(DefineConstants);CAT_DDS</DefineConstants>
+    <OutputPath>$(TestWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" /><Compile Include="BoundaryStubs.cs" />
+    <Compile Include="../src/ArtBank.cs" Link="production/ArtBank.cs" />
+    <Compile Include="../src/CatDdsBank.cs" Link="production/CatDdsBank.cs" />
+    <Compile Include="../../troop-dds-20261012/loader/DdsHeader.cs" Link="qualified/DdsHeader.cs" />
+    <Compile Include="../../troop-dds-20261012/loader/DdsTexture.cs" Link="qualified/DdsTexture.cs" />
+    <Compile Include="../../troop-dds-20261012/loader/ArtEvidence.cs" Link="qualified/ArtEvidence.cs" />
+    <Compile Include="../../troop-dds-20261012/loader/ArtTimeCapability.cs" Link="qualified/ArtTimeCapability.cs" />
+    <Compile Include="../../startup-hash-20261012/FastHash.cs" Link="qualified/FastHash.cs" />
+  </ItemGroup>
+  <Target Name="ValidateTestWork" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(TestWork)' == ''" Text="An explicit owned TestWork directory is required." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

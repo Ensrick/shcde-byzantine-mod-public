@@ -10,11 +10,25 @@ using System.Reflection;
 using UnityEngine;
 namespace ByzantineCataphractTest
 {
- [BepInPlugin("ByzantineCataphractTest","Cataphract first art test","0.1.0")]
+ [BepInPlugin("ByzantineCataphractTest","Cataphract first art test",Plugin.Version)]
  [BepInDependency("000shcdese")][BepInDependency("ByzantineUnits")]
  public sealed class Plugin:BaseUnityPlugin
  {
-  private void Awake(){Runtime.Begin(Logger,Path.GetDirectoryName(typeof(Plugin).Assembly.Location));}
+#if CAT_DDS
+  internal const string Version="0.1.1";
+#else
+  internal const string Version="0.1.0";
+#endif
+  private void Awake(){
+   string folder=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
+#if CAT_DDS
+   var selectedRoot=ArtBank.ResolveRoot(folder);
+   if(selectedRoot.IsDds&&File.Exists(Path.Combine(selectedRoot.Root,CatDdsBank.Marker)))ByzantineTroopDds.ArtEvidence.BootstrapOwner(this,false);
+   Runtime.Begin(Logger,folder,selectedRoot);
+#else
+   Runtime.Begin(Logger,folder);
+#endif
+  }
  }
  public sealed class Driver:MonoBehaviour
  {
@@ -29,10 +43,23 @@ namespace ByzantineCataphractTest
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly HashSet<string> messages=new HashSet<string>(),observed=new HashSet<string>();private static long paints,matches,lost;
+#if CAT_DDS
+  private static float ddsCounterAt=-1;
+  private static ArtBank.RootSelection selectedArt;
+#endif
+#if CAT_DDS
+  internal static void Begin(ManualLogSource logger,string folder,ArtBank.RootSelection selectedRoot=null)
+#else
   internal static void Begin(ManualLogSource logger,string folder)
+#endif
   {
-   log=logger;root=Path.Combine(folder,"art");
-   try{bridge=new UnitsBridge(File.ReadAllText(Path.Combine(root,"units.sha256")).Trim());var gate=typeof(EngineInterface).GetField("threadLock",BindingFlags.Static|BindingFlags.NonPublic);if(gate==null||gate.FieldType!=typeof(object))throw new MissingFieldException("EngineInterface.threadLock:System.Object");engineLock=gate.GetValue(null)??throw new MissingFieldException("EngineInterface.threadLock value");Driver.StartDriver();log.LogInfo("[CAT_TEST] loaded version=0.1.0 dependency-contract=accepted; driver started, assets/startup/draw remain separate");}
+   log=logger;
+#if CAT_DDS
+   selectedArt=selectedRoot??new ArtBank.RootSelection(Path.Combine(folder,"art"),false);root=selectedArt.Root;
+#else
+   root=Path.Combine(folder,"art");
+#endif
+   try{bridge=new UnitsBridge(File.ReadAllText(Path.Combine(root,"units.sha256")).Trim());var gate=typeof(EngineInterface).GetField("threadLock",BindingFlags.Static|BindingFlags.NonPublic);if(gate==null||gate.FieldType!=typeof(object))throw new MissingFieldException("EngineInterface.threadLock:System.Object");engineLock=gate.GetValue(null)??throw new MissingFieldException("EngineInterface.threadLock value");Driver.StartDriver();log.LogInfo("[CAT_TEST] loaded version="+Plugin.Version+" dependency-contract=accepted; driver started, assets/startup/draw remain separate");}
    catch(Exception e){failed=true;log.LogError("[CAT_TEST] startup refused; existing Cataphracts retained: "+e);}
   }
   private static bool Existing(Sprite s)=>s!=null&&s.name.StartsWith("ByzantineUnits_body_knight-",StringComparison.Ordinal);
@@ -44,7 +71,12 @@ namespace ByzantineCataphractTest
     if(!ready)
     {
      if(!bridge.Ready||spriteLoader.instance==null||!spriteLoader.instance.spritesLoaded||Shader.Find("Unlit/TeamColour")==null){if(messages.Add("wait"))log.LogInfo("[CAT_TEST] driver alive; waiting for native sprite/shader/identity readiness");return;}
-     bank=new ArtBank(root);var method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
+#if CAT_DDS
+     bank=new ArtBank(root,null,selectedArt.IsDds);
+#else
+     bank=new ArtBank(root);
+#endif
+     var method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      if(method==null)throw new MissingMethodException("SpriteMapping.SetBodySprite");hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;Camera.onPreCull+=BeforeCamera;Camera.onPostRender+=AfterCamera;
      log.LogInfo("[BZSTAT] writer-registry writer=CataphractTest category=per-unit-art identity=exact-saved-Units-global stock=excluded nativeWrites=none");
      log.LogInfo("[BZSTAT] profile writer=CataphractTest appearance=steel-scale/Black-horse/round-white-flower weapons=saved-mace+lance actions=17 source-motion=unchanged clock=simulation/40");
@@ -82,7 +114,17 @@ namespace ByzantineCataphractTest
     log.LogInfo("[BZSTAT] readback writer=CataphractTest unit="+b.Id+" global="+b.Global+" bank="+b.Action+" phase="+b.Phase+" facing="+b.Facing+" nativeImage="+b.Image);
     log.LogInfo("[BZSTAT] observed-outcome writer=CataphractTest global="+b.Global+" observation=post-camera-assignment match="+match+" pixelAppearance=author-QA");
    }
-   if(messages.Add("counters"))log.LogInfo("[BZSTAT] counters writer=CataphractTest paints="+paints+" assignedMatches="+matches+" assignedLost="+lost+" sampleCap=64; unsampled/offscreen=unknown");
+   bool emitCounters=messages.Add("counters");
+#if CAT_DDS
+   if(bank.IsDds&&(ddsCounterAt<0||Time.realtimeSinceStartup-ddsCounterAt>=10)){ddsCounterAt=Time.realtimeSinceStartup;emitCounters=true;}
+#endif
+   if(emitCounters){
+    string ddsCounters="";
+#if CAT_DDS
+    if(bank.IsDds)ddsCounters=" "+bank.DdsCounters();
+#endif
+    log.LogInfo("[BZSTAT] counters writer=CataphractTest paints="+paints+" assignedMatches="+matches+" assignedLost="+lost+" sampleCap=64; unsampled/offscreen=unknown"+ddsCounters);
+   }
   }
   private static void AfterPaint(SpriteRenderer r,int file,int image,int colour,bool alternate,int chop,int transparency)
   {

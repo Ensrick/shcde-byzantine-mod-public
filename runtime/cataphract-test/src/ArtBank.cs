@@ -17,15 +17,45 @@ namespace ByzantineCataphractTest
    internal void Drop(){foreach(var o in Objects)if(o!=null)UnityEngine.Object.Destroy(o);Objects.Clear();Sprites=null;Colors=null;Materials=null;Bytes=0;}
   }
   private readonly string root;private readonly Dictionary<string,Track> tracks=new Dictionary<string,Track>();
+#if CAT_DDS
+  private readonly CatDdsBank dds;
+  internal sealed class RootSelection
+  {
+   internal readonly string Root;internal readonly bool IsDds;
+   internal RootSelection(string root,bool isDds){Root=Path.GetFullPath(root);IsDds=isDds;}
+  }
+  internal static RootSelection ResolveRoot(string pluginFolder)
+  {
+   string ddsRoot=Path.Combine(pluginFolder,"art_dds");
+   bool selected=File.Exists(Path.Combine(ddsRoot,CatDdsBank.Marker));
+   return new RootSelection(selected?ddsRoot:Path.Combine(pluginFolder,"art"),selected);
+  }
+#endif
   internal ArtBank(string directory)
+#if CAT_DDS
+   :this(directory,null,null){}
+  internal ArtBank(string directory,CatDdsBank.IPageIo pageIo)
+   :this(directory,pageIo,null){}
+  internal ArtBank(string directory,CatDdsBank.IPageIo pageIo,bool? expectedDds)
+#endif
   {
    root=directory;var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+#if CAT_DDS
+   bool marker=File.Exists(Path.Combine(root,CatDdsBank.Marker));
+   if(expectedDds.HasValue&&expectedDds.Value!=marker)throw new InvalidDataException("Selected Cataphract art bank format changed before opening.");
+   if(marker)dds=pageIo==null?new CatDdsBank(root):new CatDdsBank(root,pageIo);
+   else
+   {
+#endif
    foreach(string line in File.ReadAllLines(Path.Combine(root,"sha256.tsv")))
    {
     var p=line.Split('\t');if(p.Length!=2||p[0].Length!=64||p[1].Contains("..")||p[1].Contains(":")||Path.IsPathRooted(p[1])||!seen.Add(p[1]))throw new InvalidDataException("Invalid Cataphract asset inventory.");
     using(var sha=SHA256.Create())using(var s=File.OpenRead(Path.Combine(root,p[1])))if(BitConverter.ToString(sha.ComputeHash(s)).Replace("-","").ToLowerInvariant()!=p[0])throw new InvalidDataException("Changed Cataphract asset "+p[1]);
    }
    foreach(string path in Directory.GetFiles(root,"*",SearchOption.AllDirectories))if(path!=Path.Combine(root,"sha256.tsv")&&!seen.Contains(path.Substring(root.Length+1).Replace('\\','/')))throw new InvalidDataException("Unhashed Cataphract file.");
+#if CAT_DDS
+   }
+#endif
    foreach(string line in File.ReadAllLines(Path.Combine(root,"catalog.tsv")))
    {
     var p=line.Split('\t');if(p.Length!=3||p[0].Contains(".")||p[0].Contains("/")||p[0].Contains("\\"))throw new InvalidDataException("Invalid action catalog.");
@@ -38,15 +68,25 @@ namespace ByzantineCataphractTest
      int slot=I(f[0]);if(slot<0||slot>=t.Rows.Length||!hit.Add(slot))throw new InvalidDataException("Duplicate/missing phase.");
      t.Rows[slot]=new Row{Page=I(f[2]),X=I(f[3]),Y=I(f[4]),W=I(f[5]),H=I(f[6]),PX=F(f[7]),PY=F(f[8])};
     }
-    if(hit.Count!=t.Rows.Length)throw new InvalidDataException("Incomplete Cataphract action.");tracks.Add(t.Name,t);
+    if(hit.Count!=t.Rows.Length)throw new InvalidDataException("Incomplete Cataphract action.");
+#if CAT_DDS
+    dds?.ValidateTrack(t.Name,t.Phases,t.Rows);
+#endif
+    tracks.Add(t.Name,t);
    }
    string[] required={"mace_walk","lance_walk","mace_canter","lance_canter","mace_rest","lance_rest","mace_rare_rest","lance_rare_rest","medium_lance","downward_lance","mace_melee","mace_cheer","lance_cheer","mace_death","mace_arrow_death","lance_death","lance_arrow_death"};
    if(tracks.Count!=required.Length||required.Any(x=>!tracks.ContainsKey(x)))throw new InvalidDataException("Full seventeen-action first test required.");
+#if CAT_DDS
+   dds?.ValidateComplete();
+#endif
   }
   private static int I(string s)=>int.Parse(s,CultureInfo.InvariantCulture);
   private static float F(string s){float v=float.Parse(s,CultureInfo.InvariantCulture);if(float.IsNaN(v)||float.IsInfinity(v))throw new InvalidDataException("Nonfinite frame.");return v;}
   internal Track Get(string name,int slot)
   {
+#if CAT_DDS
+   dds?.AssertOwner();
+#endif
    Track t=tracks[name];t.Used=Time.realtimeSinceStartup;if(slot<0||slot>=t.Rows.Length)throw new InvalidDataException("Frame outside action.");
    Shader shader=Shader.Find("Unlit/TeamColour");if(shader==null)throw new InvalidOperationException("Native team shader missing.");
    int pages=t.Rows.Max(r=>r.Page)+1;if(t.Sprites==null){t.Sprites=new Sprite[t.Rows.Length];t.Colors=new Texture2D[pages];t.Materials=new Material[pages][];}
@@ -55,9 +95,19 @@ namespace ByzantineCataphractTest
     int page=t.Rows[slot].Page;
     if(t.Colors[page]==null)
     {
-     Texture2D c=Texture(Path.Combine(root,name,$"page{page}.png")),m=Texture(Path.Combine(root,name,$"page{page}_m.png"));t.Objects.Add(c);t.Objects.Add(m);
-     if(c.width!=m.width||c.height!=m.height)throw new InvalidDataException("Color/mask dimensions differ.");t.Colors[page]=c;t.Bytes+=(long)c.width*c.height*8;t.Materials[page]=new Material[7];
-     for(int level=0;level<7;level++){var mat=new Material(shader){hideFlags=HideFlags.HideAndDontSave};mat.SetTexture("_TeamMask",m);mat.SetFloat("_SpriteCutoff",level==0?0:(level+4f)/20);t.Materials[page][level]=mat;t.Objects.Add(mat);}
+     Texture2D c,m;long pageBytes;
+#if CAT_DDS
+     if(dds!=null){t.Objects.Capacity=Math.Max(t.Objects.Capacity,t.Objects.Count+9);var pair=dds.LoadPair(name,page);c=pair.Colour;m=pair.Mask;pageBytes=pair.Bytes;}
+     else
+     {
+#endif
+      c=Texture(Path.Combine(root,name,$"page{page}.png"));m=Texture(Path.Combine(root,name,$"page{page}_m.png"));pageBytes=(long)c.width*c.height*8;
+#if CAT_DDS
+     }
+#endif
+     t.Objects.Add(c);t.Objects.Add(m);
+     if(c.width!=m.width||c.height!=m.height)throw new InvalidDataException("Color/mask dimensions differ.");t.Colors[page]=c;t.Bytes+=pageBytes;t.Materials[page]=new Material[7];
+     for(int level=0;level<7;level++){var mat=new Material(shader);t.Objects.Add(mat);mat.hideFlags=HideFlags.HideAndDontSave;mat.SetTexture("_TeamMask",m);mat.SetFloat("_SpriteCutoff",level==0?0:(level+4f)/20);t.Materials[page][level]=mat;}
     }
     if(t.Sprites[slot]==null)
     {
@@ -75,9 +125,24 @@ namespace ByzantineCataphractTest
   }
   internal void Trim(HashSet<string> active)
   {
+#if CAT_DDS
+   dds?.AssertOwner();
+#endif
    long bytes=tracks.Values.Sum(t=>t.Bytes);
-   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;t.Drop();}
+   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
+#if CAT_DDS
+    dds?.RecordTrim(t.Bytes);
+#endif
+    t.Drop();}
   }
-  public void Dispose(){foreach(var t in tracks.Values)t.Drop();}
+  public void Dispose(){
+#if CAT_DDS
+   dds?.AssertOwner();
+#endif
+   foreach(var t in tracks.Values)t.Drop();}
+#if CAT_DDS
+  internal bool IsDds{get{return dds!=null;}}
+  internal string DdsCounters(){return dds==null?"format=PNG":dds.Counters()+" residentPayloadBytes="+tracks.Values.Sum(t=>t.Bytes)+" residentTracks="+tracks.Values.Count(t=>t.Bytes>0);}
+#endif
  }
 }
