@@ -14,7 +14,7 @@ import traceback
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from camera_geometry_keeper import CameraGeometryKeepers
+from camera_geometry_keeper import CameraGeometryKeepers, VISIBILITY
 from cycles_readback_probe import ReadbackFixture, pin_sources, fields_dict
 from cycles_callback_probe import need, save, differences, pointer, source_state
 from cycles_readback import CyclesReadback, official_signature
@@ -36,18 +36,52 @@ def semantic_digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
+def set_changed_bool(owner, name, value):
+    """Avoid RNA invalidation for an equal bool; verify the actual setter readback."""
+    need(name in (*VISIBILITY, "hide_render") and type(value) is bool,
+         "Only declared bool visibility properties are writable")
+    actual = getattr(owner, name)
+    need(type(actual) is bool, "Native visibility property must be a bool")
+    if actual == value:
+        return False
+    setattr(owner, name, value)
+    need(getattr(owner, name) is value, "Native visibility setter did not read back")
+    return True
+
+
+def activate_geometry(first, second, state, activation):
+    """Hide arm preserves its historical writes; opt-in ray arm never hides."""
+    need(state in ("A", "B") and activation in ("hide", "ray-flags"), "Explicit finite activation/state required")
+    if activation == "hide":
+        first.hide_render, second.hide_render = state != "A", state != "B"
+        return dict(mode=activation, state=state, writes=["first.hide_render", "second.hide_render"])
+    need(first.hide_render is False and second.hide_render is False,
+         "Ray-flag activation requires both originals unhidden during build")
+    writes = []
+    for label, ob, enabled in (("first", first, state == "A"), ("second", second, state == "B")):
+        for name in VISIBILITY:
+            if set_changed_bool(ob, name, enabled):
+                writes.append(label+"."+name)
+    return dict(mode=activation, state=state, writes=writes)
+
+
 class KeeperFixture(ReadbackFixture):
-    def __init__(self, *args, device, collect_after_raw_mismatch=False):
+    def __init__(self, *args, device, collect_after_raw_mismatch=False, activation="hide", keepers_per_mesh=1):
         super().__init__(*args)
         need(type(collect_after_raw_mismatch) is bool, "Explicit diagnostic continuation flag required")
+        need(activation in ("hide", "ray-flags"), "Explicit finite activation mode required")
+        need(type(keepers_per_mesh) is int and keepers_per_mesh in (1, 2), "One or two explicit keepers per mesh required")
+        self.activation = activation
+        self.keepers_per_mesh = keepers_per_mesh
         self.collect_after_raw_mismatch = collect_after_raw_mismatch
         self.device, self.keepers, self.gpu_saved = device, None, None
         self.result.update(mode="geometry-keeper-native-aba", fixed=dict(film=[32, 32],
-            samples=64, threads=2, states=["A", "B", "A"], device=device),
+            samples=64, threads=2, states=["A", "B", "A"], device=device, activation=activation,
+            keepers_per_mesh=keepers_per_mesh),
             native_blas_counts_require_supervisor_log=True,
             hardware_blas_reuse_proven=False, keeper_records=[], candidate=[], comparisons=[],
             collect_after_raw_mismatch=collect_after_raw_mismatch, raw_float_comparisons=[],
-            strict_raw_float_failures=[], shipping_pixel_gate="NOT_RUN_EXTERNAL_COMPOSITOR_REQUIRED")
+            strict_raw_float_failures=[], activation_records=[], shipping_pixel_gate="NOT_RUN_EXTERNAL_COMPOSITOR_REQUIRED")
 
     def build(self):
         super().build()
@@ -62,8 +96,15 @@ class KeeperFixture(ReadbackFixture):
         second_mesh.update()
         self.second = self.own("objects", b.data.objects.new("CAT_Keeper_B_Object", second_mesh))
         s.collection.objects.link(self.second)
-        self.second.hide_render = True
-        self.first.hide_render = False
+        if self.activation == "hide":
+            self.second.hide_render = True
+            self.first.hide_render = False
+        else:
+            # These are the only allowed hide_render setters in the ray arm;
+            # equal native defaults deliberately issue no RNA write at all.
+            for ob in (self.first, self.second):
+                set_changed_bool(ob, "hide_render", False)
+            self.result["activation_records"].append(activate_geometry(self.first, self.second, "A", self.activation))
         if self.device == "optix":
             prefs = b.context.preferences.addons["cycles"].preferences
             self.gpu_saved = dict(type=prefs.compute_device_type, devices=[])
@@ -81,8 +122,8 @@ class KeeperFixture(ReadbackFixture):
             b.context.view_layer.update()
 
     def activate(self, state):
-        need(state in ("A", "B"), "Finite geometry state required")
-        self.first.hide_render, self.second.hide_render = state != "A", state != "B"
+        need(len(self.result["activation_records"]) < 8, "Finite activation receipt bound exceeded")
+        self.result["activation_records"].append(activate_geometry(self.first, self.second, state, self.activation))
         if self.keepers is not None:
             self.result["keeper_records"].append(self.keepers.validate())
 
@@ -136,7 +177,7 @@ class KeeperFixture(ReadbackFixture):
         if retained:
             self.keepers = CameraGeometryKeepers(self.bpy, self.scene, self.camera,
                 (self.first.data, self.second.data), protected_meshes=self.before["meshes"],
-                on_create=lambda ob: self.own("objects", ob))
+                on_create=lambda ob: self.own("objects", ob), keepers_per_mesh=self.keepers_per_mesh)
             self.result["keeper_build"] = self.keepers.build()
         self.manager = CyclesReadback(self.bpy, self.np, self.cycles, self.scene,
             self.scene.view_layers[0], max_pixels=32*32, pre_close=self.pre_close_guard)
@@ -157,6 +198,10 @@ class KeeperFixture(ReadbackFixture):
                     fields=self.archive(label+"_"+str(i), values),
                     shipping_packet=self.shipping_archive(label+"_"+str(i), values),
                     semantic_before=semantic, semantic_before_sha256=semantic_sha)
+                copies = self.keepers_per_mesh if retained else 0
+                row["expected_native_mesh_object_users"] = dict(
+                    first=copies+int(state == "A"), second=copies+int(state == "B"),
+                    scope="Expected Cycles object inclusion from explicit ray flags; native debug log must independently establish actual geometry builds")
                 after = self.semantic()
                 row.update(semantic_after_sha256=semantic_digest(after), semantic_exact=semantic == after)
                 if semantic != after:
@@ -213,6 +258,8 @@ def main():
         parser.add_argument("--"+key, required=True, type=Path)
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--device", choices=("cpu", "optix"), default="cpu")
+    parser.add_argument("--activation", choices=("hide", "ray-flags"), default="hide")
+    parser.add_argument("--keepers-per-mesh", type=int, choices=(1, 2), default=1)
     parser.add_argument("--collect-after-raw-mismatch", action="store_true",
         help="Diagnostics only: collect remaining jobs after a raw-float FAIL; never change the strict verdict.")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
@@ -233,7 +280,8 @@ def main():
     import cycles
     official_signature(bpy, cycles)
     fixture = KeeperFixture(bpy, np, cycles, out, device=args.device,
-        collect_after_raw_mismatch=args.collect_after_raw_mismatch)
+        collect_after_raw_mismatch=args.collect_after_raw_mismatch, activation=args.activation,
+        keepers_per_mesh=args.keepers_per_mesh)
     try:
         fixture.run()
     except BaseException as error:

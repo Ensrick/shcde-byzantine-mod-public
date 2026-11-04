@@ -78,6 +78,18 @@ class OwnershipTests(unittest.TestCase):
                 subject.CameraGeometryKeepers(b, s, c, meshes, protected_meshes=protected, on_create=lambda ob: None)
             self.assertEqual(b.data.objects, [])
 
+    def test_explicit_keeper_count_is_one_or_two_and_bounded_before_allocation(self):
+        b, s, c, m = self.make()
+        for copies in (0, 3, True, 1., "2"):
+            with self.subTest(copies=copies), self.assertRaises(RuntimeError):
+                subject.CameraGeometryKeepers(b, s, c, [m], protected_meshes=[],
+                    on_create=lambda ob: None, keepers_per_mesh=copies)
+        keeper = subject.CameraGeometryKeepers(b, s, c, [m], protected_meshes=[],
+            on_create=lambda ob: None, keepers_per_mesh=2)
+        self.assertEqual(keeper.bindings, (m, m))
+        self.assertEqual(keeper.keepers_per_mesh, 2)
+        self.assertEqual(b.data.objects, [])
+
     def live(self):
         b, s, c, m = self.make()
         keeper = subject.CameraGeometryKeepers(b, s, c, [m], protected_meshes=[], on_create=lambda ob: None)
@@ -129,6 +141,45 @@ class OwnershipTests(unittest.TestCase):
         self.assertTrue(keeper.close()["already_closed"])
         self.assertEqual(m.users, 1)
 
+    def test_two_copies_require_both_owners_and_retire_both_before_mesh_release(self):
+        import copy
+        keeper, b, s, c, m, ob = self.live()
+        keeper.keepers_per_mesh, keeper.bindings = 2, (m, m)
+        duplicate = copy.copy(ob)
+        duplicate.as_pointer = lambda: 41
+        keeper.objects.append(duplicate)
+        keeper.records.append(copy.deepcopy(keeper.records[0]))
+        b.data.objects.append(duplicate)
+        m.users = 3
+        result = keeper.validate()
+        self.assertEqual((result["objects"], result["meshes"], result["keepers_per_mesh"]), (2, 1, 2))
+        m.users = 2
+        with self.assertRaisesRegex(RuntimeError, "owner"): keeper.validate()
+        m.users = 3
+        class Objects(list):
+            def remove(self, value, *, do_unlink):
+                assert value in (ob, duplicate) and do_unlink
+                super().remove(value)
+                m.users -= 1
+        b.data.objects = Objects([ob, duplicate])
+        self.assertEqual(keeper.close()["removed"], 2)
+        self.assertEqual(m.users, 1)
+
+    def test_two_copy_partial_build_close_counts_actual_created_objects(self):
+        keeper, b, s, c, m, ob = self.live()
+        keeper.keepers_per_mesh, keeper.bindings = 2, (m, m)
+        # One created object and its known reference are valid partial state;
+        # validate() refuses full success but close() must safely retire it.
+        with self.assertRaisesRegex(RuntimeError, "Complete"): keeper.validate()
+        class Objects(list):
+            def remove(self, value, *, do_unlink):
+                assert value is ob and do_unlink
+                super().remove(value)
+                m.users -= 1
+        b.data.objects = Objects([ob])
+        self.assertEqual(keeper.close()["removed"], 1)
+        self.assertEqual(m.users, 1)
+
 
 class ProbeTests(unittest.TestCase):
     def test_cold_probe_import_has_no_blender_or_numpy_import(self):
@@ -177,6 +228,69 @@ class ProbeTests(unittest.TestCase):
                             probe.semantic_digest(dict(camera=4., seed=0)))
         with self.assertRaises(ValueError):
             probe.semantic_digest(dict(camera=float("nan")))
+
+
+class ActivationTests(unittest.TestCase):
+    class Visibility:
+        def __init__(self):
+            self.__dict__.update(hide_render=False, _writes=[],
+                **{name: True for name in subject.VISIBILITY})
+
+        def __setattr__(self, name, value):
+            self._writes.append((name, value))
+            object.__setattr__(self, name, value)
+
+    def test_ray_flags_all_six_per_object_and_no_hide_or_equal_writes(self):
+        import geometry_keeper_probe as probe
+        first, second = self.Visibility(), self.Visibility()
+        initial = probe.activate_geometry(first, second, "A", "ray-flags")
+        self.assertEqual(set(initial["writes"]), {"second."+n for n in subject.VISIBILITY})
+        counts = []
+        for state in ("A", "B", "A", "A", "B", "A"):
+            row = probe.activate_geometry(first, second, state, "ray-flags")
+            counts.append(len(row["writes"]))
+            self.assertTrue(all(getattr(first, n) is (state == "A") for n in subject.VISIBILITY))
+            self.assertTrue(all(getattr(second, n) is (state == "B") for n in subject.VISIBILITY))
+        self.assertEqual(counts, [0, 12, 12, 0, 12, 12])
+        self.assertFalse(any(k == "hide_render" for ob in (first, second) for k, v in ob._writes))
+
+    def test_historical_hide_arm_preserves_even_equal_setter_calls(self):
+        import geometry_keeper_probe as probe
+        first, second = self.Visibility(), self.Visibility()
+        for state in ("A", "B", "A", "A"):
+            row = probe.activate_geometry(first, second, state, "hide")
+            self.assertEqual(row["writes"], ["first.hide_render", "second.hide_render"])
+        self.assertEqual(first._writes, [("hide_render", False), ("hide_render", True),
+                                        ("hide_render", False), ("hide_render", False)])
+        self.assertEqual(second._writes, [("hide_render", True), ("hide_render", False),
+                                         ("hide_render", True), ("hide_render", True)])
+
+    def test_changed_only_setter_checks_bool_type_and_actual_readback(self):
+        import geometry_keeper_probe as probe
+        obj = self.Visibility()
+        self.assertFalse(probe.set_changed_bool(obj, "hide_render", False))
+        self.assertEqual(obj._writes, [])
+        self.assertTrue(probe.set_changed_bool(obj, "hide_render", True))
+        self.assertEqual(obj._writes, [("hide_render", True)])
+        for name, value in (("hide_render", 1), ("location", False)):
+            with self.subTest(name=name, value=value), self.assertRaises(RuntimeError):
+                probe.set_changed_bool(obj, name, value)
+        class Ignored:
+            @property
+            def hide_render(self): return False
+            @hide_render.setter
+            def hide_render(self, value): pass
+        with self.assertRaisesRegex(RuntimeError, "read back"):
+            probe.set_changed_bool(Ignored(), "hide_render", True)
+
+    def test_invalid_mode_state_or_hidden_original_refuses_before_ray_changes(self):
+        import geometry_keeper_probe as probe
+        for state, mode, hidden in (("C", "ray-flags", False), ("A", "bad", False), ("A", "ray-flags", True)):
+            first, second = self.Visibility(), self.Visibility()
+            first.__dict__["hide_render"] = hidden
+            with self.subTest(state=state, mode=mode, hidden=hidden), self.assertRaises(RuntimeError):
+                probe.activate_geometry(first, second, state, mode)
+            self.assertEqual(first._writes+second._writes, [])
 
 
 if __name__ == "__main__":
