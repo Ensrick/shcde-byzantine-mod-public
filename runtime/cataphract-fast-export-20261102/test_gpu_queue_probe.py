@@ -4,10 +4,13 @@ Tiny arrays and a weak-reference renderer exercise admission, source isolation,
 field validation and retention. These are not GPU, shader or performance proof.
 """
 import ast
+import argparse
 import copy
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import gc
 import hashlib
+import inspect
 import json
 import linecache
 from pathlib import Path
@@ -529,6 +532,304 @@ class ImageUserCausalRegression(unittest.TestCase):
         with patch.object(subject, "IMAGES", payloads), self.assertRaises(RuntimeError):
             subject.material_proof(material, images, bpy)
         self.assertTrue(all(user.items_calls == 0 for user in users))
+
+
+class StockFileImage:
+    """Fresh FILE image and bulk pixels only; native renderer is not emulated."""
+    serial = 5000
+    def __init__(self, rgba, *, fail_pixels=False):
+        StockFileImage.serial += 1
+        self.serial = StockFileImage.serial
+        self.type, self.source, self.library = "IMAGE", "FILE", None
+        self.users = 0
+        self.use_fake_user = self.use_extra_user = False
+        self.size = (rgba.shape[1], rgba.shape[0])
+        def read(target):
+            if fail_pixels: raise RuntimeError("controlled RGBA bulk read failure")
+            target[:] = rgba[::-1].reshape(-1)
+        self.pixels = NS(foreach_get=read)
+    def as_pointer(self): return self.serial
+
+
+class StockImages(list):
+    """Exact native FILE load/remove/user-map boundary for the real bulk reader."""
+    def __init__(self, rgba, fault=None):
+        self.rgba, self.fault, self.calls, self.removed = rgba, fault, [], []
+        super().__init__([StockFileImage(rgba)])  # An existing image is protected.
+    def load(self, path, *, check_existing):
+        self.calls.append((path, check_existing))
+        if self.fault == "preexisting": return self[0]
+        image = StockFileImage(self.rgba, fail_pixels=self.fault == "read")
+        if self.fault == "users": image.users = 1
+        if self.fault == "fake": image.use_fake_user = True
+        if self.fault == "extra": image.use_extra_user = True
+        if self.fault == "linked": image.library = object()
+        self.append(image)
+        if self.fault == "foreign_delta": self.append(StockFileImage(self.rgba))
+        return image
+    def remove(self, image, *, do_unlink):
+        self.removed.append((image, do_unlink))
+        super().remove(image)
+
+
+def stock_fixture(folder, fault=None):
+    """No production build: supply only stock_beauty/close native boundaries."""
+    fixture = object.__new__(subject.QueueFixture)
+    fixture.out, fixture.np = Path(folder), np
+    rgba = tiny_fields().rgba.copy(); rgba[0, :, 0] = .7
+    images = StockImages(rgba, fault)
+    render = NS(filepath="original-image-path", use_persistent_data=False,
+        image_settings=NS(file_format="PNG", color_mode="RGB", color_depth="8", exr_codec="NONE"))
+    fixture.scene = NS(name="owned_stock_scene", render=render,
+        view_layers=[NS(name="owned_layer")], cycles=NS(shading_system=False))
+    events = []
+    def native_render(**kwargs):
+        events.append(("render", kwargs))
+        Path(render.filepath).write_bytes(b"controlled EXR transport boundary")
+        if fault == "render": raise RuntimeError("controlled stock render failure")
+        return {"FINISHED"}
+    fixture.bpy = NS(data=NS(images=images,
+        user_map=lambda subset: {image:({object()} if fault == "incoming" else set()) for image in subset}),
+        ops=NS(render=NS(render=native_render)),
+        context=NS(temp_override=lambda **kwargs:nullcontext()))
+    return fixture, images, rgba, events
+
+
+class StockBeautyControls(unittest.TestCase):
+    def test_both_stock_modes_keep_original_thirteen_nodes_and_zero_aovs_default_still_adds_three(self):
+        owner = next(node for node in ast.parse(Path(subject.__file__).read_text()).body
+            if isinstance(node, ast.ClassDef) and node.name == "QueueFixture")
+        build = next(node for node in owner.body if isinstance(node,ast.FunctionDef) and node.name=="build")
+        setup = next(node for node in build.body if isinstance(node,ast.If)
+            and ast.unparse(node.test)=="self.shader_mode is None")
+        clear = next(node for node in build.body if isinstance(node,ast.For)
+            and ast.unparse(node.iter)=="list(self.scene.view_layers[0].aovs)")
+        guard = next(node for node in build.body if isinstance(node,ast.If)
+            and ast.unparse(node.test)=="self.shader_mode is not None")
+        code = compile(ast.Module(body=[setup,clear,guard],type_ignores=[]),"actual_queue_fair_graph_branches","exec")
+        class AOVs(list):
+            def get(self,name):return next((row for row in self if row.name==name),None)
+            def add(self):
+                row=NS(name="",type="VALUE");self.append(row);return row
+        class Nodes(list):
+            def new(self,kind):
+                node=NS(type={"ShaderNodeCameraData":"CAMERA","ShaderNodeOutputAOV":"OUTPUT_AOV"}[kind],
+                    outputs={"View Z Depth":object()},inputs={"Value":NS(default_value=0.)})
+                self.append(node);return node
+        for mode in (None,"svm","osl"):
+            nodes=Nodes(NS(type=kind) for kind,count in subject.NODE_COUNTS.items() for _ in range(count))
+            original=tuple(nodes);links=[]
+            tree=NS(nodes=nodes,links=NS(new=lambda a,b:links.append((a,b))))
+            declarations=AOVs(NS(name="CAT_API_"+name,type="VALUE") for name in ("Z","TEAM","WEIGHT"))
+            settings=NS(shading_system=False,bl_rna=NS(properties={"shading_system":NS(type="BOOLEAN",is_readonly=False)}))
+            scene=NS(view_layers=[NS(aovs=declarations)],cycles=settings)
+            fixture=NS(shader_mode=mode,scene=scene,result={},cycles=NS(engine=NS(with_osl=lambda:True,osl_version=lambda:(1,14,4))))
+            scope=dict(vars(subject),self=fixture,tree=tree,s=scene)
+            exec(code,scope)
+            self.assertEqual(tuple(nodes[:13]),original)
+            if mode is None:
+                self.assertEqual(len(nodes),17)
+                self.assertEqual([node.type for node in nodes[13:]],["CAMERA","OUTPUT_AOV","OUTPUT_AOV","OUTPUT_AOV"])
+                self.assertEqual([row.name for row in declarations],["CAT_NATIVE_Z","CAT_NATIVE_TEAM","CAT_NATIVE_WEIGHT"])
+                self.assertEqual(len(links),1);self.assertNotIn("beauty_graph",fixture.result)
+            else:
+                self.assertEqual(tuple(nodes),original);self.assertEqual(declarations,[]);self.assertEqual(links,[])
+                self.assertEqual(fixture.result["beauty_graph"],dict(node_counts=subject.NODE_COUNTS,nodes=13,
+                    aov_declarations=[],original_graph_unchanged=True))
+                self.assertEqual(settings.shading_system,mode=="osl")
+                declarations.append(NS(name="foreign_AOV",type="VALUE"))
+                with self.assertRaisesRegex(RuntimeError,"original13nodes and no AOV"):
+                    exec(compile(ast.Module(body=[guard],type_ignores=[]),"actual_queue_aov_guard","exec"),scope)
+
+    def test_public_shader_contract_and_actual_gpu_policy_refuse_unsupported_modes(self):
+        def contract(mode="osl", **changed):
+            prop = NS(type="BOOLEAN", is_readonly=False)
+            setting = NS(shading_system=mode == "osl", bl_rna=NS(properties={"shading_system":prop}))
+            engine = NS(with_osl=lambda: True, osl_version=lambda:(1, 14, 4))
+            if "setting" in changed: setting.shading_system = changed["setting"]
+            if "compiled" in changed: engine.with_osl = lambda:changed["compiled"]
+            if "version" in changed: engine.osl_version = lambda:changed["version"]
+            if "schema" in changed: prop.type = changed["schema"]
+            return subject.shader_contract(mode, NS(cycles=setting), NS(engine=engine))
+        for mode in ("svm", "osl"):
+            row = contract(mode)
+            self.assertEqual(row["shading_system"], mode == "osl")
+            self.assertTrue(row["beauty_only"])
+            self.assertFalse(row["custom_aovs_supported"] or row["custom_aovs_read"]
+                or row["actual_gpu_execution_verified"] or row["export_supported"])
+        for changed in (dict(setting=False), dict(setting=1), dict(compiled=False),
+                dict(version=(1,12,0)), dict(version=(1,14)), dict(schema="ENUM")):
+            with self.subTest(changed=changed), self.assertRaises(REFUSAL): contract(**changed)
+        with self.assertRaises(REFUSAL): contract("unknown")
+        # Execute the actual first semantic admission block, before unrelated
+        # camera/mesh/material witness boundaries, to cover CPU/device fallback.
+        owner = next(node for node in ast.parse(Path(subject.__file__).read_text()).body
+            if isinstance(node, ast.ClassDef) and node.name == "QueueFixture")
+        function = next(node for node in owner.body if isinstance(node, ast.FunctionDef) and node.name == "semantic")
+        prefix = []
+        for statement in function.body:
+            prefix.append(statement)
+            if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call) \
+                    and ast.unparse(statement.value.func) == "need": break
+        code = compile(ast.Module(body=prefix, type_ignores=[]), "actual_queue_gpu_admission", "exec")
+        for fault in (None, "CPU", "CUDA", "two_devices", "wrong_gpu"):
+            settings = NS(samples=64, device="CPU" if fault=="CPU" else "GPU", seed=0,
+                use_animated_seed=False, use_adaptive_sampling=False, use_denoising=False,
+                filter_width=.75, pixel_filter_type="BLACKMAN_HARRIS")
+            device = NS(use=True, type="OPTIX", name="wrong" if fault=="wrong_gpu" else "NVIDIA GeForce RTX 3080 Ti")
+            prefs = NS(compute_device_type="CUDA" if fault=="CUDA" else "OPTIX", devices=[device])
+            if fault == "two_devices": prefs.devices.append(device)
+            fixture = NS(scene=NS(cycles=settings, render=NS(resolution_x=subject.FILM[0], resolution_y=subject.FILM[1])),
+                owned={"meshes":[object()]}, bpy=NS(context=NS(preferences=NS(addons={"cycles":NS(preferences=prefs)}))))
+            scope = dict(vars(subject), self=fixture)
+            if fault is None: exec(code, scope)
+            else:
+                with self.subTest(fault=fault), self.assertRaisesRegex(RuntimeError, "OptiX policy changed"):
+                    exec(code, scope)
+
+    def test_optin_defaults_cache_bounds_and_cli_pin_budget_order_preserve_legacy_path(self):
+        self.assertIsNone(inspect.signature(subject.QueueFixture).parameters["shader_mode"].default)
+        work = ROOT/"_work/cataphract-fast-export-20261102/test-stock-cache"
+        cache = dict(OPTIX_CACHE_PATH=str(work/"optix"), CUDA_CACHE_PATH=str(work/"cuda"),
+            OPTIX_CACHE_MAXSIZE=str(2**20), CUDA_CACHE_MAXSIZE=str(2**20))
+        baseline = copy.deepcopy(cache)
+        self.assertTrue(subject.beauty_cache_contract(MappingProxyType(cache), cache)["immutable_process_entry"])
+        self.assertEqual(cache, baseline)
+        for fault in ("drift", "outside", "nested", "zero", "oversize"):
+            env = dict(cache); imported = dict(cache)
+            if fault == "drift": env["OPTIX_CACHE_MAXSIZE"] = "7"
+            if fault == "outside": env["OPTIX_CACHE_PATH"] = str(ROOT/"outside-owned-cache")
+            if fault == "nested": env["CUDA_CACHE_PATH"] = str(work/"optix"/"nested")
+            if fault == "zero": env["OPTIX_CACHE_MAXSIZE"] = "0"
+            if fault == "oversize": env["OPTIX_CACHE_MAXSIZE"] = str(256*2**20+1)
+            if fault != "drift": imported = dict(env)
+            with self.subTest(fault=fault), self.assertRaises(REFUSAL):
+                subject.beauty_cache_contract(MappingProxyType(env), imported)
+        def base_init(owner, *args, **kwargs):
+            self.assertEqual(kwargs, dict(separate_jobs_only=True)); owner.result = {}
+        for mode in (None, "svm", "osl"):
+            with patch.object(subject.Fixture, "__init__", base_init), \
+                    patch.object(subject.os, "environ", MappingProxyType(dict(cache, **{FACTOR:"0.25"}))), \
+                    patch.object(subject, "FACTOR_AT_IMPORT", "0.25"), patch.object(subject, "CACHE_AT_IMPORT", cache):
+                fixture = subject.QueueFixture(None, factor="quarter", execution=None, shader_mode=mode)
+            self.assertEqual(fixture.result["fixed"]["jobs"], 3 if mode is None else 5)
+            self.assertEqual(fixture.result["mode"], "project-material-gpu-queue" if mode is None else "project-material-gpu-beauty")
+        with patch.object(subject.Fixture, "__init__", base_init), \
+                patch.object(subject.os, "environ", MappingProxyType(cache)), patch.object(subject, "FACTOR_AT_IMPORT", None), \
+                self.assertRaisesRegex(RuntimeError, "original quarter"):
+            subject.QueueFixture(None, factor="default", execution=None, shader_mode="osl")
+        main = next(node for node in ast.parse(Path(subject.__file__).read_text()).body
+            if isinstance(node, ast.FunctionDef) and node.name == "main")
+        end = next(i for i,node in enumerate(main.body) if isinstance(node, ast.Assign)
+            and any(isinstance(target,ast.Name) and target.id=="args" for target in node.targets))
+        for mode in (None, "svm", "osl"):
+            args = ["probe", "--", "--out", "owned", "--start-token", "START", "--source-ref", "a"*40, "--factor", "quarter"]
+            if mode: args += ["--shader-mode",mode]
+            scope = dict(argparse=argparse, Path=Path, sys=sys)
+            with patch.object(sys, "argv", args):
+                exec(compile(ast.Module(body=main.body[:end+1],type_ignores=[]),"actual_queue_cli","exec"),scope)
+            self.assertEqual(scope["args"].shader_mode, mode)
+        native_import = min(node.lineno for node in ast.walk(main) if isinstance(node,ast.Import)
+            and any(alias.name=="bpy" for alias in node.names))
+        for name in ("source_pins","await_budget"):
+            call = next(node for node in ast.walk(main) if isinstance(node,ast.Call) and ast.unparse(node.func)==name)
+            self.assertLess(call.lineno, native_import)
+
+    def test_exact_five_beauty_jobs_only_rgba_repeats_and_last_array_are_retained(self):
+        calls, emitted, refs = [], [], []
+        def render(index):
+            calls.append(index); rgba = tiny_fields(.5 if index==0 else .125).rgba
+            refs.append(weakref.ref(rgba)); return rgba, dict(seconds=.001*(index+1), render_calls=1)
+        with patch.object(np,"savez",side_effect=AssertionError("archive inside finite loop")):
+            last, rows, repeat = subject.run_beauty_frames(render,np,emitted.append,extent=SMALL)
+        self.assertEqual(calls,list(range(5)))
+        self.assertEqual([row["label"] for row in rows],["warmup","repeat_0","repeat_1","repeat_2","repeat_3"])
+        self.assertEqual(rows,emitted); self.assertEqual(len(repeat),3)
+        self.assertTrue(all(set(row["fields"])=={"rgba"} for row in rows))
+        self.assertTrue(all(row["rgba"]==dict(bit_changes=0,max_abs=0.) for row in repeat))
+        gc.collect(); self.assertTrue(all(ref() is None for ref in refs[:-1])); self.assertIs(refs[-1](),last)
+        self.assertTrue(primitive(rows) and primitive(repeat))
+
+    def test_beauty_field_or_job_or_evidence_failures_stop_without_retry(self):
+        for fault in ("render", "nan", "dtype", "alpha", "evidence"):
+            calls, emitted = [], []
+            def render(index):
+                calls.append(index)
+                if fault=="render" and index==2: raise RuntimeError("controlled stock job failure")
+                rgba=tiny_fields().rgba.copy()
+                if index==2 and fault=="nan": rgba[0,0,0]=np.nan
+                if index==2 and fault=="dtype": rgba=rgba.astype(np.float64)
+                if index==2 and fault=="alpha": rgba[:,:,3]=0
+                return rgba,dict(seconds=.001)
+            def emit(row):
+                if fault=="evidence" and row["label"]=="repeat_1": raise RuntimeError("controlled evidence failure")
+                emitted.append(row)
+            with self.subTest(fault=fault), self.assertRaises(REFUSAL):
+                subject.run_beauty_frames(render,np,emit,extent=SMALL)
+            self.assertEqual(calls,[0,1,2]); self.assertEqual(len(emitted),2)
+
+    def test_actual_existing_reader_reads_only_rgba_removes_exact_new_image_and_exr(self):
+        import buffers
+        with tempfile.TemporaryDirectory() as folder:
+            fixture, images, expected, events=stock_fixture(folder)
+            before=list(images)
+            with patch.object(subject,"FILM",SMALL), \
+                    patch.object(buffers.NativeFieldReader,"read_scalar",side_effect=AssertionError("scalar read")), \
+                    patch.object(buffers.NativeFieldReader,"read_native",side_effect=AssertionError("AOV read")):
+                actual,receipt=fixture.stock_beauty(0)
+            np.testing.assert_array_equal(actual,expected)
+            self.assertEqual(images,before); self.assertEqual(len(images.calls),1)
+            self.assertIs(images.calls[0][1],False)
+            self.assertEqual(len(images.removed),1); self.assertIs(images.removed[0][1],False)
+            self.assertFalse((Path(folder)/"beauty_transport.exr").exists())
+            self.assertTrue(receipt["temporary_exr_and_image_removed"])
+            self.assertEqual(events,[("render",dict(scene="owned_stock_scene",write_still=True))])
+
+    def test_transport_failure_preserves_file_and_foreign_images_before_any_forced_removal(self):
+        for fault in ("read","render","users","fake","extra","linked","incoming","preexisting","foreign_delta"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                fixture,images,expected,events=stock_fixture(folder,fault)
+                original=images[0]
+                with patch.object(subject,"FILM",SMALL), self.assertRaises(REFUSAL): fixture.stock_beauty(0)
+                self.assertIn(original,images)
+                self.assertTrue((Path(folder)/"beauty_transport.exr").exists())
+                self.assertEqual(len(events),1)
+                self.assertEqual(len(images.removed),1 if fault=="read" else 0)
+                if fault=="read": self.assertEqual(images,[original])
+
+    def test_actual_close_restores_io_shader_gpu_after_failure_and_guards_before_release(self):
+        for foreign in (False,True):
+            with self.subTest(foreign=foreign), tempfile.TemporaryDirectory() as folder:
+                fixture,images,expected,events=stock_fixture(folder)
+                r=fixture.scene.render
+                saved=dict(persistent=False,filepath=r.filepath,
+                    image={k:getattr(r.image_settings,k) for k in ("file_format","color_mode","color_depth","exr_codec")})
+                fixture.manager=None;fixture.result={};fixture.stock_saved=saved;fixture.shader_saved=False
+                fixture.scene.cycles.shading_system=True
+                r.use_persistent_data=True;r.filepath="temporary-exr-path"
+                for name,value in dict(file_format="OPEN_EXR",color_mode="RGBA",color_depth="32",exr_codec="ZIP").items():setattr(r.image_settings,name,value)
+                device=NS(id="owned-gpu",type="OPTIX",use=True)
+                prefs=NS(compute_device_type="OPTIX",devices=[device])
+                fixture.bpy.context.preferences=NS(addons={"cycles":NS(preferences=prefs)})
+                fixture.gpu_saved=dict(type="NONE",devices=[(device.id,device.type,False)])
+                def guard():
+                    events.append("preclose.guard")
+                    if foreign: raise RuntimeError("foreign image preclose refusal")
+                fixture.guard=guard
+                with patch.object(subject.Fixture,"close",lambda owner:events.append("inherited.close")):
+                    if foreign:
+                        with self.assertRaisesRegex(RuntimeError,"foreign image preclose"):fixture.close()
+                    else: fixture.close()
+                self.assertEqual(prefs.compute_device_type,"NONE");self.assertFalse(device.use)
+                self.assertTrue(fixture.result["gpu_preferences_restored"])
+                self.assertEqual(events,["preclose.guard"] if foreign else ["preclose.guard","inherited.close"])
+                if foreign:
+                    self.assertTrue(r.use_persistent_data);self.assertNotIn("stock_io_restored",fixture.result)
+                else:
+                    self.assertTrue(fixture.result["stock_io_restored"] and fixture.result["shader_mode_restored"])
+                    self.assertFalse(r.use_persistent_data or fixture.scene.cycles.shading_system)
+                    self.assertEqual(r.filepath,saved["filepath"])
+                    self.assertEqual({k:getattr(r.image_settings,k) for k in saved["image"]},saved["image"])
 
 
 class BoundedException(unittest.TestCase):

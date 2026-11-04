@@ -2,7 +2,8 @@
 
 Reuses the qualified factory and official-Cycles readback. No actor/Session,
 renderer implementation, scene save, review image, bank or install is created.
-The entry environment is immutable; one warmup and two measured fixed jobs.
+The entry environment is immutable; default one warmup and two measured jobs.
+Explicit shader-mode cohorts use matched stock beauty transport for five jobs.
 """
 import argparse
 import ast
@@ -21,6 +22,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 FACTOR_AT_IMPORT = os.environ.get("CYCLES_CONCURRENT_STATES_FACTOR")
+CACHE_NAMES = ("OPTIX_CACHE_PATH", "CUDA_CACHE_PATH", "OPTIX_CACHE_MAXSIZE", "CUDA_CACHE_MAXSIZE")
+CACHE_AT_IMPORT = {name: os.environ.get(name) for name in CACHE_NAMES}
 FILM = (1024, 1024)
 MAX_JOB_BYTES = 8 * 2**30
 SCENE = ROOT/"art/cataphract/review/lance_walk_r112/_work/Cataphract_Scale_Lance_Walk_R112A.blend"
@@ -55,6 +58,75 @@ def factor_contract(mode, environ, imported):
     return dict(mode=mode, raw_environment=actual, expected_factor=.25 if actual else 1.,
         source="Inherited before worker/native imports; never changed by this worker",
         actual_state_slots=None, actual_state_allocation_requires_supervisor_log=True)
+
+
+
+def beauty_cache_contract(environ, imported):
+    current = {name: environ.get(name) for name in CACHE_NAMES}
+    need(current == imported, "Beauty cache environment changed since process entry")
+    work = (ROOT/"_work/cataphract-fast-export-20261102").resolve()
+    paths = []
+    for name in CACHE_NAMES[:2]:
+        raw = current[name]
+        need(type(raw) is str and Path(raw).is_absolute(), "Explicit owned child cache path required")
+        path = Path(raw).resolve()
+        need(path != work and path.is_relative_to(work), "Beauty cache must remain in owned work root")
+        paths.append(path)
+    need(paths[0] != paths[1] and not paths[0].is_relative_to(paths[1])
+        and not paths[1].is_relative_to(paths[0]), "Separate nonnested CUDA/OptiX cache directories required")
+    for name in CACHE_NAMES[2:]:
+        raw = current[name]
+        need(type(raw) is str and raw.isascii() and raw.isdecimal()
+            and 0 < int(raw) <= 256*2**20, "Each child disk cache must be bounded to256MiB")
+    return dict(environment=current, immutable_process_entry=True,
+        scope="Inherited copied child environment only; no user/machine settings or cache deletion")
+
+
+def shader_contract(mode, scene, cycles):
+    need(mode in ("svm", "osl"), "Explicit matched beauty shader mode required")
+    prop = scene.cycles.bl_rna.properties.get("shading_system")
+    need(prop is not None and prop.type == "BOOLEAN" and not prop.is_readonly
+        and type(scene.cycles.shading_system) is bool
+        and scene.cycles.shading_system == (mode == "osl"), "Public shader-system setting did not read back")
+    with_osl, version = bool(cycles.engine.with_osl()), tuple(cycles.engine.osl_version())
+    if mode == "osl":
+        need(with_osl and len(version) == 3 and all(type(x) is int for x in version)
+            and version >= (1, 13, 0), "Compiled OptiX OSL>=1.13 required")
+    return dict(mode=mode, shading_system=scene.cycles.shading_system,
+        compiled_with_osl=with_osl, osl_version=list(version), custom_aovs_supported=False,
+        custom_aovs_read=False, beauty_only=True, actual_gpu_execution_verified=False,
+        actual_gpu_execution_requires_supervisor_log=True, export_supported=False,
+        quality_equivalence_verified=False)
+
+
+def beauty_record(rgba, np, extent=FILM):
+    w, h = extent
+    need(type(w) is int and type(h) is int and 0 < w*h <= FILM[0]*FILM[1]
+        and rgba.dtype == np.float32 and rgba.shape == (h, w, 4)
+        and rgba.nbytes == w*h*16 and np.isfinite(rgba).all(), "Finite bounded float32 beauty RGBA required")
+    alpha = rgba[:, :, 3]
+    need(float(alpha.max()) > .99 and int((alpha > 0).sum()) > w*h//4
+        and float(alpha.min()) >= 0 and float(alpha.max()) <= 1.001
+        and float(rgba[:, :, :3].max()) > .01, "Substantial finite project beauty support required")
+    return dict(rgba=dict(shape=list(rgba.shape), dtype=rgba.dtype.str, bytes=rgba.nbytes,
+        sha256=hashlib.sha256(memoryview(rgba).cast("B")).hexdigest()))
+
+
+def run_beauty_frames(render, np, emit, extent=FILM):
+    rows, repeat, previous = [], [], None
+    for index in range(5):
+        current, receipt = render(index)
+        label = "warmup" if index == 0 else "repeat_"+str(index-1)
+        row = dict(label=label, fields=beauty_record(current, np, extent), receipt=receipt,
+            seconds=receipt["seconds"])
+        if previous is not None:
+            repeat.append(dict(left="repeat_"+str(index-2), right=label,
+                rgba=dict(bit_changes=int(np.count_nonzero(previous.view(np.uint32) != current.view(np.uint32))),
+                    max_abs=float(np.max(np.abs(previous-current))))))
+        previous = current if index else None
+        rows.append(row); emit(row)
+        if index == 0: del current
+    return current, rows, repeat
 
 
 def validate_start(token, pid, parent, job, now):
@@ -268,15 +340,48 @@ def run_frames(manager, np, emit, extent=FILM):
     return last, rows, repeat
 
 
+class BeautyFileImages:
+    """Guard only the owned transient FILE image used by the existing reader."""
+    def __init__(self, bpy, path):
+        self.bpy, self.path, self.loaded = bpy, Path(path).resolve(), None
+        self.before = {pointer(x) for x in bpy.data.images}
+
+    def load(self, path, *, check_existing):
+        need(self.loaded is None and check_existing is False and Path(path).resolve() == self.path,
+            "Only the declared fresh beauty FILE image may be loaded")
+        self.loaded = self.bpy.data.images.load(str(path), check_existing=False)
+        return self.loaded
+
+    def remove(self, image):
+        need(image is self.loaded and pointer(image) not in self.before
+            and {pointer(x) for x in self.bpy.data.images} == self.before | {pointer(image)}
+            and image.type == "IMAGE" and image.source == "FILE" and image.library is None
+            and image.users == 0 and not image.use_fake_user and not image.use_extra_user
+            and not self.bpy.data.user_map(subset={image}).get(image),
+            "Refuse foreign/borrowed beauty FILE image removal")
+        self.bpy.data.images.remove(image, do_unlink=False)
+        self.loaded = None
+
+
 class QueueFixture(Fixture):
-    def __init__(self, *args, factor, execution):
+    def __init__(self, *args, factor, execution, shader_mode=None):
         super().__init__(*args, separate_jobs_only=True)
         self.factor, self.execution, self.manager, self.gpu_saved = factor, execution, None, None
         self.recipe = None
+        self.shader_mode, self.stock_saved, self.shader_saved = shader_mode, None, None
+        need(shader_mode in (None, "svm", "osl"), "Unknown optional shader mode")
         self.result.update(mode="project-material-gpu-queue", loop_tested=False,
             fixed=dict(film=list(FILM), samples=64, threads=2, seed=0, jobs=3),
             diagnostic_only=True, actor_quality_verified=False, array_policy="One warmup released; at most2returned frames; onlylast4fieldNPZ retained",
             factor=factor_contract(factor,os.environ,FACTOR_AT_IMPORT), candidate=[])
+        if shader_mode is not None:
+            need(factor == "quarter", "Matched beauty screen requires original quarter queue")
+            self.result.update(mode="project-material-gpu-beauty", shader_mode=shader_mode,
+                fixed=dict(film=list(FILM), samples=64, threads=2, seed=0, jobs=5),
+                array_policy="Only beauty read; at most2RGBA frames, last-only16MiB archive",
+                custom_aovs_supported=False, custom_aovs_read=False, export_supported=False,
+                comparison_scope="Compare ONLY optional SVM/OSL matched stock transport; not default direct timings",
+                child_cache=beauty_cache_contract(os.environ, CACHE_AT_IMPORT))
 
     def semantic(self):
         s=self.scene;mesh=self.owned["meshes"][0]
@@ -290,6 +395,7 @@ class QueueFixture(Fixture):
             and prefs.compute_device_type=="OPTIX" and len(active)==1
             and active[0].type=="OPTIX" and active[0].name=="NVIDIA GeForce RTX 3080 Ti",
             "Actual fixed64sample/film/OptiX policy changed")
+        if self.shader_mode is not None: shader_contract(self.shader_mode, s, self.cycles)
         return dict(frame=int(s.frame_current),film=[s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage],
             render={k:getattr(s.render,k) for k in ("engine","threads","threads_mode","use_border","use_crop_to_border",
                 "film_transparent","use_compositing","use_sequencer","use_persistent_data","use_motion_blur")},
@@ -346,13 +452,14 @@ class QueueFixture(Fixture):
         self.release_imported_fake(self.material)
         mesh=self.owned["meshes"][0];mesh.materials[0]=self.material
         tree=self.material.node_tree
-        camera=tree.nodes.new("ShaderNodeCameraData")
-        for name in ("CAT_NATIVE_Z","CAT_NATIVE_TEAM","CAT_NATIVE_WEIGHT"):
-            aov=self.scene.view_layers[0].aovs.get(name) or self.scene.view_layers[0].aovs.add();aov.name=name;aov.type="VALUE"
-            node=tree.nodes.new("ShaderNodeOutputAOV");node.aov_name=name
-            if name=="CAT_NATIVE_Z":tree.links.new(camera.outputs["View Z Depth"],node.inputs["Value"])
-            else:node.inputs["Value"].default_value=.25 if name=="CAT_NATIVE_TEAM" else 1.
-        # Remove only the now-unused fixture AOV declarations, not graph nodes.
+        if self.shader_mode is None:
+            camera=tree.nodes.new("ShaderNodeCameraData")
+            for name in ("CAT_NATIVE_Z","CAT_NATIVE_TEAM","CAT_NATIVE_WEIGHT"):
+                aov=self.scene.view_layers[0].aovs.get(name) or self.scene.view_layers[0].aovs.add();aov.name=name;aov.type="VALUE"
+                node=tree.nodes.new("ShaderNodeOutputAOV");node.aov_name=name
+                if name=="CAT_NATIVE_Z":tree.links.new(camera.outputs["View Z Depth"],node.inputs["Value"])
+                else:node.inputs["Value"].default_value=.25 if name=="CAT_NATIVE_TEAM" else 1.
+        # Remove only the now-unused inherited declarations, not graph nodes.
         for aov in list(self.scene.view_layers[0].aovs):
             if aov.name.startswith("CAT_API_"):self.scene.view_layers[0].aovs.remove(aov)
         s=self.scene;s.render.resolution_x,s.render.resolution_y=FILM
@@ -367,6 +474,15 @@ class QueueFixture(Fixture):
         for device in prefs.devices:device.use=device==selected[0]
         self.result["gpu"]=dict(compute_device_type=prefs.compute_device_type,
             devices=[dict(id=d.id,name=d.name,type=d.type,use=bool(d.use)) for d in prefs.devices])
+        if self.shader_mode is not None:
+            counts = dict(Counter(node.type for node in tree.nodes))
+            declarations = [dict(name=aov.name,type=aov.type) for aov in s.view_layers[0].aovs]
+            need(counts == NODE_COUNTS and not declarations, "Beauty fixture must retain original13nodes and no AOV declarations")
+            self.result["beauty_graph"] = dict(node_counts=counts, nodes=sum(counts.values()),
+                aov_declarations=declarations, original_graph_unchanged=True)
+            self.shader_saved = bool(s.cycles.shading_system)
+            s.cycles.shading_system = self.shader_mode == "osl"
+            self.result["shader"] = shader_contract(self.shader_mode, s, self.cycles)
         self.execution.verify("after_project_material_append")
         self.result["project_source_after_append"]=sha_file(SCENE)
         need(self.result["project_source_after_append"]==SCENE_SHA,"Project source changed during append")
@@ -379,8 +495,55 @@ class QueueFixture(Fixture):
         self.execution.verify("before_queue_engine_release")
         ReadbackFixture.pre_close_guard(self)
 
+    def stock_beauty(self, index):
+        from buffers import NativeFieldReader
+        path = self.out/"beauty_transport.exr"
+        need(type(index) is int and 0 <= index < 5 and not path.exists(), "Finite fresh beauty transport required")
+        r = self.scene.render; r.filepath = str(path)
+        before = {pointer(x) for x in self.bpy.data.images}
+        began = time.monotonic()
+        with self.bpy.context.temp_override(scene=self.scene, view_layer=self.scene.view_layers[0]):
+            result = self.bpy.ops.render.render(scene=self.scene.name, write_still=True)
+        render_seconds = time.monotonic()-began
+        need(result == {"FINISHED"} and path.is_file() and 0 < path.stat().st_size <= 32*2**20,
+            "Bounded stock beauty EXR missing or render unfinished")
+        file = dict(bytes=path.stat().st_size, sha256=sha_file(path))
+        images = BeautyFileImages(self.bpy, path)
+        rgba = NativeFieldReader(lambda: images, max_pixels=FILM[0]*FILM[1], unlink=True).read_rgba(path, FILM)
+        need(not path.exists() and {pointer(x) for x in self.bpy.data.images} == before,
+            "Beauty FILE transport retained an image or file")
+        return rgba, dict(seconds=time.monotonic()-began, render_write_seconds=render_seconds,
+            native_sampling_seconds_requires_supervisor_log=True, render_calls=1,
+            transport="Stock CYCLES RGBA32EXR/public bulk FILE read; no custom AOV reads", file=file,
+            temporary_exr_and_image_removed=True)
+
+    def run_beauty(self):
+        r = self.scene.render; settings = r.image_settings
+        self.stock_saved = dict(persistent=r.use_persistent_data,
+            shading_system=self.shader_saved, filepath=r.filepath,
+            image={name:getattr(settings,name) for name in ("file_format","color_mode","color_depth","exr_codec")})
+        r.use_persistent_data=True
+        settings.file_format="OPEN_EXR";settings.color_mode="RGBA";settings.color_depth="32";settings.exr_codec="ZIP"
+        semantic=self.semantic();self.recipe=digest(semantic)
+        self.result["fixed_semantic"]=semantic;self.result["fixed_semantic_sha256"]=self.recipe
+        def emit(row):
+            beauty_cache_contract(os.environ, CACHE_AT_IMPORT)
+            factor_contract(self.factor,os.environ,FACTOR_AT_IMPORT)
+            need(digest(self.semantic())==self.recipe,"Beauty render changed fixed project inputs")
+            self.result["candidate"].append(row);self.at(row["label"]+".read")
+        last, rows, repeat = run_beauty_frames(self.stock_beauty, self.np, emit)
+        self.result["repeat"]=repeat;self.result["last_frame"]=beauty_record(last,self.np)
+        path=self.out/"last_beauty.npz";need(not path.exists(),"Preserve existing raw beauty")
+        self.np.savez(path,rgba=last)
+        self.result["last_archive"]=dict(file=path.name,bytes=path.stat().st_size,sha256=sha_file(path),logical_array_bytes=last.nbytes)
+        need(path.stat().st_size<=16*2**20+4096,"Last-only beauty archive exceeded bound")
+        self.guard()
+        self.result.update(api_supported=True,stock_jobs=5,actual_gpu_execution_requires_supervisor_log=True)
+
     def run(self):
         self.build()
+        if self.shader_mode is not None:
+            self.run_beauty(); return
         self.manager=CyclesReadback(self.bpy,self.np,self.cycles,self.scene,self.scene.view_layers[0],
             max_pixels=FILM[0]*FILM[1],pre_close=self.guard)
         with self.manager:
@@ -406,6 +569,19 @@ class QueueFixture(Fixture):
     def close(self):
         try:
             if self.manager is not None:self.result["manager_close"]=self.manager.close()
+            if self.stock_saved is not None:
+                self.guard()  # Qualify all sources/owners BEFORE persistent data release.
+                r=self.scene.render;saved=self.stock_saved
+                r.use_persistent_data=saved["persistent"]
+                r.filepath=saved["filepath"]
+                for name,value in saved["image"].items():setattr(r.image_settings,name,value)
+                self.result["stock_io_restored"]=(r.use_persistent_data==saved["persistent"]
+                    and r.filepath==saved["filepath"] and all(getattr(r.image_settings,k)==v for k,v in saved["image"].items()))
+                need(self.result["stock_io_restored"],"Beauty IO/persistence flags not restored")
+            if self.shader_saved is not None:
+                self.scene.cycles.shading_system=self.shader_saved
+                need(self.scene.cycles.shading_system==self.shader_saved,"Shader mode not restored")
+                self.result["shader_mode_restored"]=True
         finally:
             if self.gpu_saved is not None:
                 prefs=self.bpy.context.preferences.addons["cycles"].preferences
@@ -425,8 +601,12 @@ def main():
     parser=argparse.ArgumentParser()
     for name in ("out","start-token"):parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--source-ref",required=True);parser.add_argument("--factor",choices=("quarter","default"),required=True)
+    parser.add_argument("--shader-mode",choices=("svm","osl"),default=None)
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     factor_contract(args.factor,os.environ,FACTOR_AT_IMPORT)
+    if args.shader_mode is not None:
+        need(args.factor == "quarter", "Matched beauty screen requires original quarter queue")
+        beauty_cache_contract(os.environ, CACHE_AT_IMPORT)
     native_args=sys.argv[:sys.argv.index("--")]
     need("--debug-cycles" in native_args and any(native_args[i:i+2]==["--verbose","3"]
         for i in range(len(native_args)-1)), "Actual named Cycles allocation logging required")
@@ -440,7 +620,7 @@ def main():
     import numpy as np
     import cycles
     official_signature(bpy,cycles)
-    fixture=QueueFixture(bpy,np,cycles,out,factor=args.factor,execution=execution)
+    fixture=QueueFixture(bpy,np,cycles,out,factor=args.factor,execution=execution,shader_mode=args.shader_mode)
     fixture.source_files=sources
     try:fixture.run()
     except BaseException as error:fixture.result["errors"].append(dict(stage=fixture.result["stage"],
