@@ -15,6 +15,7 @@ import time
 import traceback
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # Blender -P does not add the script directory.
 ROOT = HERE.parents[1]
 MAX_PACKET_BYTES = 512*2**20
 MAX_REPORT_BYTES = 8*2**20

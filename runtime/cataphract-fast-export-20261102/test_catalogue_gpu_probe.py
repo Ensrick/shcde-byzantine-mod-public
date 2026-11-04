@@ -1,11 +1,69 @@
 """Finite worker orchestration and refusal controls; no render/field emulation."""
 import json
+import hashlib
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
 
 import catalogue_gpu_probe as subject
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+FAILED_ENTRY_REF = "0312378d51102e30e10742164dd4d3785c8f8acc"
+FAILED_ENTRY_SHA = "b2edf91b8b9ce1ef66232b1d5dc912c6206bfaba6b3a85a2a0844a4310b4e7cd"
+
+
+def cold_entry(worker, directory):
+    """Model Blender -P's file execution without a supplied script directory.
+
+    The child is isolated, starts outside the repository, imports the actual
+    maintained helper, and stops at its invalid-source-reference gate before
+    START or any Blender import. No helper module is preloaded or replaced.
+    """
+    environment = dict(os.environ)
+    environment.pop("PYTHONPATH", None)
+    environment.pop("PYTHONHOME", None)
+    bootstrap = (
+        "import os,runpy,sys; from pathlib import Path; "
+        "worker=sys.argv.pop(1); fast=Path(sys.argv.pop(1)).resolve(); "
+        "assert all(Path(p).resolve()!=fast for p in sys.path); "
+        "assert 'hybrid_batch_probe' not in sys.modules; "
+        "assert 'PYTHONPATH' not in os.environ; "
+        "runpy.run_path(worker,run_name='__main__')"
+    )
+    return subprocess.run([sys.executable, "-I", "-B", "-c", bootstrap,
+        str(worker), str(HERE), "--", "--source-ref", "deliberately-invalid",
+        "--start-token", str(directory/"START.json"), "--out", str(directory/"output"),
+        "--scratch", str(directory/"scratch"), "--input", str(directory/"input"), "--api-only"],
+        cwd=directory, env=environment, capture_output=True, text=True, timeout=20)
+
+
+class ColdEntryTests(unittest.TestCase):
+    def test_actual_031_source_reproduces_missing_import_in_isolated_file_entry(self):
+        raw = subprocess.check_output(["git", "-C", str(ROOT), "show", FAILED_ENTRY_REF+
+            ":runtime/cataphract-fast-export-20261102/catalogue_gpu_probe.py"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), FAILED_ENTRY_SHA)
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            failed = directory/"failed_031.py"; failed.write_bytes(raw)
+            result = cold_entry(failed, directory)
+            self.assertFalse((directory/"output").exists())
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ModuleNotFoundError: No module named 'hybrid_batch_probe'", result.stderr)
+
+    def test_current_actual_script_reaches_real_source_pin_gate_from_cold_entry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            result = cold_entry(HERE/"catalogue_gpu_probe.py", directory)
+            self.assertEqual(list(directory.iterdir()), [])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("ModuleNotFoundError", result.stderr)
+        self.assertIn("hybrid_batch_probe.py", result.stderr)
+        self.assertIn("A complete committed source reference is required", result.stderr)
 
 
 def fixture(*, threads=2, stream_fail=False, post_verify_fail=False):
