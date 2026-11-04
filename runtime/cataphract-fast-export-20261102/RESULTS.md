@@ -16,6 +16,15 @@ remains unknown; unnecessary100msGPU polling on CPU-only paths was removed.
 See [the open incident](incidents/20261104-desktop-freeze/README.md). No more
 heavy tests follow merely from restored post-reboot free RAM.
 
+Reviewed source440fe2e0 now enforces max8GiB/25%physical and max8GiB/20%commit
+reserves, fresh coherent telemetry, independent2s progress cancellation, early
+hold and directJob hold, and kill-before-log cleanup.73source/fake controls and
+independent review pass; five baselineRED-to-candidateGREEN controls retained.
+Root actualsixlauncher/directJob holds pass; pure actual-counter replay rejects
+the initial/preSTART/lastsamples that the old policy admitted. No native Job,
+render, driver recovery or pressure qualification follows. HOLD remains active;
+legacy direct reserve loops need migration/retirement before reuse.
+
 ## Latest closed gates and remaining blockers, 2026-11-04
 
 Full CPU reader212257(sourcec52858ae0e85ce4096116a48658028c3c3435002) now

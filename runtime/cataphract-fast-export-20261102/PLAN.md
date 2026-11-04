@@ -252,3 +252,9 @@ resource reserves, telemetry freshness and bounded cancellation with tiny
 non-pressure controls before a documented staged recovery. See
 incidents/20261104-desktop-freeze/README.md. Full fresh45-minute scope and quality
 remain unchanged; desktop safety is a prerequisite.
+
+Source safety checkpoint440fe2e0 passes73targeted controls/independent review.
+Root actualhold entrypoints and pure historical-counter replay also pass; this
+does not release the heavy hold. Next safety work is bounded staged native
+cancellation qualification and migration/retirement of legacy direct reserve
+loops. OS/driver/GIL stalls and final interrupted native cleanup stay open.

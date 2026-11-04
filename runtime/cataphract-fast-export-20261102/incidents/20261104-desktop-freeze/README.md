@@ -43,6 +43,62 @@ in place. The old ACTIVE source hold is marked interrupted, not successfully
 closed. Editable sources, approved animations and installed game files remain
 unchanged by this incident response.
 
+## Independent source-only cleanup audit
+
+`freeze_cleanup_audit` inspected the immediate arena close path without running
+it. For 407 owned meshes, the existing implementation would perform 408 full
+object-ownership passes, 407 whole-mesh absence scans, and 1,222 rebuilds of the
+protected geometry set. `mesh_ownership_probe.ownership` materializes Main
+objects before applying its 50,000-object count limit. The immediate close path
+does not call `user_map`; that is a separate later source-cleanup operation.
+
+These are concrete repeated-work and local time-bound defects, not an identified
+cause of the desktop freeze. No source-established gigabyte allocation burst
+was found; native deletion scratch requirements are unmeasured. A future
+correction should preserve a fresh combined ownership census, exact native
+identity/library/user checks and `do_unlink=False`, while retiring owned IDs in
+bounded chunks with progress/cancellation checks. Do not substitute implicit
+unlinking or remove foreign-ownership rejection to speed up cleanup. No such
+native cleanup correction is qualified by this audit.
+
+## Reviewed source protections; heavy work remains held
+
+Source `440fe2e0c698cac8d7080a9ec113fdd4d672c482` adds fail-closed hold checks
+to the maintained supervisor, finite action pilot and direct local CappedJob
+construction. It preserves the underlying Job implementation and default-OFF
+preSTART credit. Physical reserve is `max(8 GiB, ceil(total physical / 4))`;
+commit reserve is `max(8 GiB, ceil(system commit limit / 5))`. Admission adds the
+resident estimate/commit cap to those reserves. Slow, stale or incoherent
+telemetry refuses work. An independent thread requests one owned Job close
+after a two-second progress gap/deadline. Job close is attempted before log
+teardown; closed-handle queries and cleanup-error loss are guarded.
+
+All 73 targeted source/fake-boundary controls pass, independently reviewed.
+Five production-flow controls fail on the preserved baseline and pass on the
+candidate. No native job, graphics workload or pressure test qualified this
+source. Source audit: `_work/cataphract-fast-export-20261102/desktop_safety_source/SOURCE_AUDIT.json`.
+
+Root separately exercised six real Python launcher hold entrypoints (maximum
+0.181 seconds) and the direct CappedJob hold (0.0002 seconds); all refused before
+heavy/native child creation. The source-freeze marker and active hold stayed
+unchanged. Pure historical replay through the committed reserve policy rejects
+the original initial/preSTART samples and the last durable running sample.
+The original run did issue START under the old policy. These results prove
+changed admission arithmetic and hold enforcement, not the freeze's cause or
+native watchdog cancellation. Receipts are `ROOT_HOLD_TESTS.json`,
+`DIRECT_JOB_HOLD.json` and `POLICY_REPLAY.json` beside the observation evidence.
+
+Root GPU telemetry is now off by default; explicit diagnostic polling is slowed
+to one/two-second intervals. Root native wrappers have an outer deadline beyond
+the maintained supervisor. Legacy direct DDS/witness/comparison loops remain
+blocked: their old reserve loops must be migrated or retired before use after
+any future hold release. A local Job hold gate alone does not apply the new
+running reserve/watchdog policy to every historical caller.
+
+The watcher still depends on OS scheduling, the GIL and native handle close.
+It cannot guarantee recovery from a kernel/driver stall. Aggregate admission
+outside the maintained supervisor and native cancellation remain unqualified.
+
 ## Safeguards and release gates
 
 `RESOURCE_SAFETY_HOLD.json` blocks heavy work. Root launchers check it before
