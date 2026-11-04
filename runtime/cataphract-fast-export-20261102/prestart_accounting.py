@@ -60,6 +60,7 @@ class JobPids(C.Structure):
 class NativeReadBridge:
     """Only existing owned handles and temporary read-only Toolhelp snapshots."""
     def __init__(self):
+        self.job_query_rows = []
         need(os.name == "nt" and C.sizeof(C.c_void_p) == 8 and C.sizeof(ProcessMemoryEx2) == 96
              and C.sizeof(ProcessEntry) == 568 and C.sizeof(JobPids) == 24, "Unsupported native accounting ABI")
         version = sys.getwindowsversion()
@@ -119,9 +120,16 @@ class NativeReadBridge:
         return {key: value[key] for key in ("limitBytes", "flags", "affinity")}
 
     def job_processes(self, handle):
+        need(len(self.job_query_rows) < 2, "Bounded two-bookend Job query history required")
         value, returned = JobPids(), W.DWORD()
-        self._ok(self.k.QueryInformationJobObject(handle, 3, C.byref(value), C.sizeof(value), C.byref(returned)),
-            "QueryInformationJobObject(BasicProcessIdList)")
+        C.set_last_error(0)
+        ok = self.k.QueryInformationJobObject(handle, 3, C.byref(value), C.sizeof(value), C.byref(returned))
+        error = C.get_last_error()
+        self.job_query_rows.append(dict(schema="cat-job-pid-query/1", job_handle=handle, query_class=3,
+            buffer_bytes=C.sizeof(value), returned_bytes=int(returned.value), api_result=int(ok), last_error=error,
+            assigned=int(value.assigned), count=int(value.count), capacity=2,
+            pids_capacity=list(value.pids), raw_hex=C.string_at(C.byref(value), C.sizeof(value)).hex()))
+        self._ok(ok, "QueryInformationJobObject(BasicProcessIdList)")
         need(value.count <= 2 and 8+value.count*8 <= returned.value <= C.sizeof(value), "Invalid Job PID-list extent")
         return dict(assigned=int(value.assigned), count=int(value.count), pids=list(value.pids)[:value.count])
 
@@ -162,6 +170,25 @@ def _census(rows, pid):
         sha256=hashlib.sha256(raw).hexdigest())
 
 
+def _job_query_snapshot(bridge):
+    rows = getattr(bridge, "job_query_rows", [])
+    need(type(rows) is list and len(rows) <= 2, "Bounded native Job query diagnostics required")
+    keys = {"schema", "job_handle", "query_class", "buffer_bytes", "returned_bytes", "api_result",
+            "last_error", "assigned", "count", "capacity", "pids_capacity", "raw_hex"}
+    for row in rows:
+        need(type(row) is dict and set(row) == keys and row["schema"] == "cat-job-pid-query/1"
+             and all(integer(row[key]) for key in keys-{"schema", "api_result", "pids_capacity", "raw_hex"})
+             and type(row["api_result"]) is int and -2**31 <= row["api_result"] < 2**31
+             and row["query_class"] == 3 and row["buffer_bytes"] == 24 and row["capacity"] == 2
+             and type(row["pids_capacity"]) is list and len(row["pids_capacity"]) == 2
+             and all(integer(value) for value in row["pids_capacity"])
+             and type(row["raw_hex"]) is str and len(row["raw_hex"]) == 48
+             and all(c in "0123456789abcdef" for c in row["raw_hex"]), "Malformed native Job query diagnostics")
+    raw = json.dumps(rows, separators=(",", ":"), allow_nan=False)
+    need(len(raw.encode()) <= 2048, "Native Job query diagnostics exceed2KiB")
+    return json.loads(raw)  # Detached bytes/values, never live ctypes storage/history.
+
+
 def _bookend(bridge, child, job, process_handle, job_handle, pid, expected):
     need(type(child.pid) is int and child.pid == pid and _handle(child._handle) == process_handle
          and _handle(job.handle) == job_handle, "Popen or Job handle identity changed")
@@ -194,8 +221,12 @@ def read_owned_prestart(child, job, token, *, budget, flags, affinity, clock=tim
     """
     result = dict(schema=SCHEMA, complete=False, pid=None, process_handle=None, job_handle=None,
         physical_private_resident_bytes=0, commit_credit_bytes=0, commit_credit_reason=COMMIT_REASON,
-        sampled_monotonic=None, query_seconds=0., current_counters={}, ownership={}, reason="unavailable")
+        sampled_monotonic=None, query_seconds=0., current_counters={}, ownership={}, reason="unavailable",
+        native_job_pid_queries=[])
+    current_history = None
     try:
+        if bridge is not None:
+            bridge.job_query_rows = []; current_history = bridge
         began = clock(); need(type(began) in (int, float) and math.isfinite(began), "Finite monotonic clock required")
         need(all(integer(v, positive=True) for v in (budget, flags, affinity)), "Exact positive accounting policy required")
         pid, process_handle, job_handle = child.pid, _handle(child._handle), _handle(job.handle)
@@ -207,6 +238,8 @@ def read_owned_prestart(child, job, token, *, budget, flags, affinity, clock=tim
             need(not any(path.exists() or path.is_symlink() for path in (token, pending)), "START or pending token already exists")
         unstarted()
         bridge = NativeReadBridge() if bridge is None else bridge
+        bridge.job_query_rows = []  # A reused private bridge must report only THIS read.
+        current_history = bridge
         support = bridge.support()
         need(type(support) is dict and set(support) == {"supported", "pointer_bytes", "ex2_bytes", "offsets", "os_build", "os_revision"}
              and support["supported"] is True and type(support["pointer_bytes"]) is type(support["ex2_bytes"]) is int
@@ -228,10 +261,14 @@ def read_owned_prestart(child, job, token, *, budget, flags, affinity, clock=tim
              and began <= sampled <= ended and ended-began <= MAX_QUERY_SECONDS, "Accounting sample is slow or nonmonotonic")
         result.update(complete=True, physical_private_resident_bytes=counters["private_working_set_bytes"],
             sampled_monotonic=sampled, query_seconds=ended-began, current_counters=counters,
-            ownership=dict(support=support, before=before, after=after), reason=None)
+            ownership=dict(support=support, before=before, after=after), reason=None,
+            native_job_pid_queries=_job_query_snapshot(bridge))
         need(len(json.dumps(result, allow_nan=False).encode()) <= 8192, "Accounting receipt exceeds8KiB")
         return result
     except Exception as error:
         result.update(complete=False, physical_private_resident_bytes=0, current_counters={}, ownership={},
             reason=(type(error).__name__+": "+str(error))[:512])
+        try: result["native_job_pid_queries"] = _job_query_snapshot(current_history)
+        except Exception as diagnostic_error:
+            result["reason"] = (result["reason"]+"; diagnostics: "+str(diagnostic_error))[:512]
         return result

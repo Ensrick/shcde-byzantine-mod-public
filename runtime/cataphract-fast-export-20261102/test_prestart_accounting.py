@@ -4,6 +4,7 @@ import ctypes as C
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
@@ -144,6 +145,48 @@ class AccountingTests(unittest.TestCase):
             Process32FirstW=lambda *a:(_ for _ in ()).throw(KeyboardInterrupt()),CloseHandle=lambda h:False)
         with patch.object(C,'get_last_error',return_value=5),patch.object(C,'set_last_error'):
             with self.assertRaises(KeyboardInterrupt):bridge.census()
+
+    def raw_job_bridge(self, assigned=1, count=1, pids=(55,0), returned=16, api_result=1, error=0):
+        class RawBridge(FakeBridge):
+            job_processes=subject.NativeReadBridge.job_processes
+            _ok=staticmethod(subject.NativeReadBridge._ok)
+        value=RawBridge();value.job_query_rows=[];value.native_queries=0
+        def query(handle,kind,pointer,capacity,out):
+            self.assertEqual((handle,kind,capacity),(202,3,24));value.native_queries+=1
+            raw=struct.pack('<IIQQ',assigned,count,*pids)
+            C.memmove(pointer,raw,24);out._obj.value=returned;C.set_last_error(error)
+            return api_result
+        value.k=NS(QueryInformationJobObject=query)
+        return value
+
+    def test_actual_class3_raw_refusal_is_retained_before_single_process_validation(self):
+        value=self.read(bridge=self.raw_job_bridge(assigned=2,count=2,pids=(55,88),returned=24))
+        self.assertFalse(value['complete']);self.assertEqual(value['physical_private_resident_bytes'],0)
+        rows=value.get('native_job_pid_queries',[]);self.assertEqual(len(rows),1)
+        self.assertEqual((rows[0]['assigned'],rows[0]['count'],rows[0]['pids_capacity']), (2,2,[55,88]))
+        self.assertEqual(rows[0]['raw_hex'],struct.pack('<IIQQ',2,2,55,88).hex())
+        self.assertIn('single-process',value['reason'])
+
+    def test_actual_class3_api_and_extent_errors_keep_raw_diagnostics(self):
+        for bridge in (self.raw_job_bridge(returned=8),self.raw_job_bridge(api_result=0,error=122)):
+            value=self.read(bridge=bridge);self.assertFalse(value['complete'])
+            rows=value.get('native_job_pid_queries',[]);self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['job_handle'],202);self.assertEqual(rows[0]['query_class'],3)
+            self.assertEqual(rows[0]['buffer_bytes'],24);self.assertEqual(rows[0]['pids_capacity'],[55,0])
+            self.assertEqual(rows[0]['last_error'],122 if rows[0]['api_result']==0 else 0)
+
+    def test_actual_class3_success_detaches_and_clears_history_for_each_read(self):
+        bridge=self.raw_job_bridge();first=self.read(bridge=bridge)
+        self.assertTrue(first['complete']);self.assertEqual(len(first.get('native_job_pid_queries',[])),2)
+        bridge.job_query_rows[0]['pids_capacity'][0]=999
+        self.assertEqual(first['native_job_pid_queries'][0]['pids_capacity'],[55,0])
+        second=self.read(bridge=bridge)
+        self.assertTrue(second['complete']);self.assertEqual(len(second['native_job_pid_queries']),2)
+        self.assertEqual(bridge.native_queries,4)
+        self.token.write_text('another publisher')
+        failed=self.read(bridge=bridge)
+        self.assertFalse(failed['complete']);self.assertEqual(failed['native_job_pid_queries'],[])
+        self.assertEqual(bridge.job_query_rows,[]);self.assertEqual(bridge.native_queries,4)
 
 
 if __name__=='__main__':unittest.main()
