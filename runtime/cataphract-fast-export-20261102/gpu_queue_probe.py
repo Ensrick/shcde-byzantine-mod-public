@@ -487,9 +487,18 @@ class QueueFixture(Fixture):
         self.result["project_source_after_append"]=sha_file(SCENE)
         need(self.result["project_source_after_append"]==SCENE_SHA,"Project source changed during append")
 
+    def check_semantic(self, message):
+        actual = self.semantic()
+        if digest(actual) != self.recipe:
+            raw = json.dumps(actual, sort_keys=True, allow_nan=False).encode("utf-8")
+            self.result.setdefault("failed_semantic", actual if len(raw) <= 64*1024 else
+                dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),detail="Witness exceeds64KiB"))
+            self.result.setdefault("semantic_failure_message", message)
+        need(digest(actual) == self.recipe, message)
+
     def guard(self):
         factor_contract(self.factor,os.environ,FACTOR_AT_IMPORT)
-        if self.recipe is not None:need(digest(self.semantic())==self.recipe,"Fixed project fixture changed between jobs")
+        if self.recipe is not None:self.check_semantic("Fixed project fixture changed between jobs")
         need(sha_file(SCENE)==SCENE_SHA,"Original project scene changed")
         need(source_pins(self.execution.source_ref)==self.source_files,"Executed queue helper changed before release")
         self.execution.verify("before_queue_engine_release")
@@ -524,12 +533,19 @@ class QueueFixture(Fixture):
             image={name:getattr(settings,name) for name in ("file_format","color_mode","color_depth","exr_codec")})
         r.use_persistent_data=True
         settings.file_format="OPEN_EXR";settings.color_mode="RGBA";settings.color_depth="32";settings.exr_codec="ZIP"
+        def matrices():
+            return dict(camera=[list(row) for row in self.camera.matrix_world],
+                lights=[[list(row) for row in light.matrix_world] for light in self.lights])
+        self.result["owned_layer_update"] = dict(before=matrices())
+        with self.bpy.context.temp_override(scene=self.scene, view_layer=self.scene.view_layers[0]):
+            self.bpy.context.view_layer.update()
+        self.result["owned_layer_update"]["after"] = matrices()
         semantic=self.semantic();self.recipe=digest(semantic)
         self.result["fixed_semantic"]=semantic;self.result["fixed_semantic_sha256"]=self.recipe
         def emit(row):
             beauty_cache_contract(os.environ, CACHE_AT_IMPORT)
             factor_contract(self.factor,os.environ,FACTOR_AT_IMPORT)
-            need(digest(self.semantic())==self.recipe,"Beauty render changed fixed project inputs")
+            self.check_semantic("Beauty render changed fixed project inputs")
             self.result["candidate"].append(row);self.at(row["label"]+".read")
         last, rows, repeat = run_beauty_frames(self.stock_beauty, self.np, emit)
         self.result["repeat"]=repeat;self.result["last_frame"]=beauty_record(last,self.np)

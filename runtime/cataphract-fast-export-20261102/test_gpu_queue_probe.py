@@ -6,7 +6,7 @@ field validation and retention. These are not GPU, shader or performance proof.
 import ast
 import argparse
 import copy
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import gc
 import hashlib
@@ -596,6 +596,102 @@ def stock_fixture(folder, fault=None):
 
 
 class StockBeautyControls(unittest.TestCase):
+    def test_exact_old_stock_run_stale_matrix_baseline_red_owned_update_before_semantic_green(self):
+        reference="2364924b4a331f2475c6b29237d1b98cd496f8fd"
+        path="runtime/cataphract-fast-export-20261102/gpu_queue_probe.py"
+        raw=subprocess.check_output(["git","show",reference+":"+path],cwd=ROOT,
+            creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),timeout=20)
+        old_class=next(node for node in ast.parse(raw).body if isinstance(node,ast.ClassDef) and node.name=="QueueFixture")
+        old=next(node for node in old_class.body if isinstance(node,ast.FunctionDef) and node.name=="run_beauty")
+        namespace={}
+        exec(compile(ast.Module(body=[old],type_ignores=[]),reference+":run_beauty","exec"),vars(subject),namespace)
+        original_frames,original_record=subject.run_beauty_frames,subject.beauty_record
+        for failed in (True,False):
+            with self.subTest(failed=failed), tempfile.TemporaryDirectory() as folder:
+                fixture,images,rgba,events=stock_fixture(folder)
+                identity=[[1.,0.,0.,0.],[0.,1.,0.,0.],[0.,0.,1.,0.],[0.,0.,0.,1.]]
+                fixture.camera=NS(matrix_world=copy.deepcopy(identity))
+                fixture.lights=[NS(matrix_world=copy.deepcopy(identity)) for _ in range(2)]
+                desired=copy.deepcopy(identity);desired[2][3]=3.
+                def native_update():
+                    events.append("owned.update")
+                    fixture.camera.matrix_world=copy.deepcopy(desired)
+                    for index,light in enumerate(fixture.lights):
+                        light.matrix_world=copy.deepcopy(desired);light.matrix_world[0][3]=index+1.
+                owned=NS(update=native_update)
+                original_view=NS(update=lambda:(_ for _ in ()).throw(AssertionError("unowned view update")))
+                fixture.scene.view_layers=[owned];fixture.bpy.context.view_layer=original_view
+                @contextmanager
+                def override(**values):
+                    self.assertEqual(values,dict(scene=fixture.scene,view_layer=owned))
+                    events.append("owned.override.enter");fixture.bpy.context.view_layer=owned
+                    try:yield
+                    finally:fixture.bpy.context.view_layer=original_view;events.append("owned.override.exit")
+                fixture.bpy.context.temp_override=override
+                def semantic():
+                    events.append("semantic")
+                    return dict(camera=copy.deepcopy(fixture.camera.matrix_world),
+                        lights=[copy.deepcopy(light.matrix_world) for light in fixture.lights])
+                fixture.semantic=semantic;fixture.result=dict(candidate=[])
+                fixture.shader_saved=False;fixture.factor="quarter";fixture.recipe=None
+                fixture.at=lambda label:events.append(label)
+                fixture.guard=lambda:fixture.check_semantic("Final stock semantic changed")
+                def render(index):
+                    events.append("native.render:"+str(index));native_update()
+                    return rgba.copy(),dict(seconds=.001)
+                fixture.stock_beauty=render
+                work=ROOT/"_work/cataphract-fast-export-20261102/test-sync-cache"
+                cache=dict(OPTIX_CACHE_PATH=str(work/"optix"),CUDA_CACHE_PATH=str(work/"cuda"),
+                    OPTIX_CACHE_MAXSIZE="1048576",CUDA_CACHE_MAXSIZE="1048576")
+                with patch.object(subject.os,"environ",MappingProxyType(dict(cache,**{FACTOR:"0.25"}))), \
+                        patch.object(subject,"CACHE_AT_IMPORT",cache),patch.object(subject,"FACTOR_AT_IMPORT","0.25"), \
+                        patch.object(subject,"run_beauty_frames",lambda render,np,emit:original_frames(render,np,emit,extent=SMALL)), \
+                        patch.object(subject,"beauty_record",lambda rgba,np,extent=SMALL:original_record(rgba,np,extent=extent)):
+                    if failed:
+                        with self.assertRaisesRegex(RuntimeError,"^Beauty render changed fixed project inputs$"):
+                            namespace["run_beauty"](fixture)
+                    else:fixture.run_beauty()
+                self.assertIs(fixture.bpy.context.view_layer,original_view)
+                if failed:
+                    self.assertEqual(fixture.result["fixed_semantic"]["camera"],identity)
+                    self.assertEqual([event for event in events if event.startswith("native.render:")],["native.render:0"])
+                    self.assertLess(events.index("semantic"),events.index("owned.update"))
+                    self.assertFalse((Path(folder)/"last_beauty.npz").exists())
+                else:
+                    self.assertLess(events.index("owned.update"),events.index("semantic"))
+                    self.assertEqual(fixture.result["owned_layer_update"]["before"],dict(camera=identity,lights=[identity,identity]))
+                    self.assertEqual(fixture.result["owned_layer_update"]["after"]["camera"],desired)
+                    self.assertEqual(fixture.result["fixed_semantic"]["camera"],desired)
+                    self.assertEqual(len(fixture.result["candidate"]),5)
+                    self.assertTrue(fixture.result["api_supported"])
+                    self.assertTrue((Path(folder)/"last_beauty.npz").exists())
+                    detached=copy.deepcopy(fixture.result["owned_layer_update"])
+                    fixture.camera.matrix_world[0][0]=999.
+                    self.assertEqual(fixture.result["owned_layer_update"],detached)
+
+    def test_strict_semantic_mismatch_retains_first_actual_primitive_or_bounded_hash(self):
+        fixture=object.__new__(subject.QueueFixture)
+        expected=dict(camera=[[1.,0.],[0.,1.]])
+        current=dict(camera=[[1.,3.],[0.,1.]])
+        fixture.recipe=subject.digest(expected);fixture.result={}
+        fixture.semantic=lambda:copy.deepcopy(current)
+        with self.assertRaisesRegex(RuntimeError,"^unchanged strict failure$"):
+            fixture.check_semantic("unchanged strict failure")
+        first=copy.deepcopy(fixture.result["failed_semantic"])
+        self.assertEqual(first,current);self.assertTrue(primitive(first))
+        current["camera"][0][1]=9.
+        with self.assertRaisesRegex(RuntimeError,"^later close failure$"):
+            fixture.check_semantic("later close failure")
+        self.assertEqual(fixture.result["failed_semantic"],first)
+        self.assertEqual(fixture.result["semantic_failure_message"],"unchanged strict failure")
+        fixture.result={};current=dict(large="x"*(64*1024+1))
+        with self.assertRaisesRegex(RuntimeError,"^bounded strict failure$"):
+            fixture.check_semantic("bounded strict failure")
+        row=fixture.result["failed_semantic"]
+        raw=json.dumps(current,sort_keys=True,allow_nan=False).encode("utf-8")
+        self.assertEqual(row["bytes"],len(raw));self.assertEqual(row["sha256"],hashlib.sha256(raw).hexdigest())
+        self.assertLess(len(json.dumps(row).encode()),1024)
+
     def test_both_stock_modes_keep_original_thirteen_nodes_and_zero_aovs_default_still_adds_three(self):
         owner = next(node for node in ast.parse(Path(subject.__file__).read_text()).body
             if isinstance(node, ast.ClassDef) and node.name == "QueueFixture")
