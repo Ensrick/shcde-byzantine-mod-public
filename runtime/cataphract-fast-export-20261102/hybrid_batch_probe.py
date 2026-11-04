@@ -672,8 +672,10 @@ class PoolExperiment:
             exact_default_control_fields=(self.mode == "pbr2x" and all(row["fields_exact"] for row in comparisons.values())))
 
 
-def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,backend_scope_lifetime="phase",experiment_factory=None):
+def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,backend_scope_lifetime="phase",experiment_factory=None,capture_factory=None):
     """Shared finite runner; explicit catalogs do not replace loading/cleanup code."""
+    if capture_factory is not None and not callable(capture_factory):
+        raise ValueError("Optional capture factory must be callable")
     if experiment_factory is not None and not callable(experiment_factory):
         raise ValueError("Optional experiment factory must be callable")
     if catalog_factory is not None and not callable(catalog_factory):
@@ -784,13 +786,13 @@ def main(*, catalog_factory=None, extra_sources=(), backend_scope_factory=None,b
         catalog_options = {} if catalog_factory is None else dict(catalog_factory=catalog_factory)
         if args.shield_library_cache == "pristine":
             from shield_pool import create_capture as create_shield_capture
-            cap = create_shield_capture(item, scratch, enabled=True,
+            cap = (capture_factory or create_shield_capture)(item, scratch, enabled=True,
                 selected=None, full_inventory=True, prepared=prepared, max_contexts=args.max_contexts,
                 max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle,
                 **catalog_options)
             shield_constructor = cap.shield_library_status()
         else:
-            cap = hybrid_batch.create_capture(item, scratch, selected=None if args.full_inventory else cases,
+            cap = (capture_factory or hybrid_batch.create_capture)(item, scratch, selected=None if args.full_inventory else cases,
                 full_inventory=args.full_inventory, prepared=prepared, max_contexts=args.max_contexts,
                 max_pixels=MAX_PIXELS, tile_width=1024, encoder=encode, stage=stages, verify_reuse=args.reuse_cycle,
                 **catalog_options)
