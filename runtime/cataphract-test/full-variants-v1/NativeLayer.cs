@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.IO.Compression;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace ByzantineCataphractVariants
@@ -13,47 +12,10 @@ namespace ByzantineCataphractVariants
     internal sealed class NativeLayer
     {
         internal readonly int X,Y,Width,Height;
-        private readonly byte[] pixels; // Five original halfs and exact depth word; owned, validated, never exposed.
-        internal readonly PackedValues Values; // Read-only RGB, alpha, team-premult, depth-metres view.
-        internal long Bytes=>pixels.LongLength;
-        private NativeLayer(int x,int y,int width,int height,byte[] pixels)
-        { X=x;Y=y;Width=width;Height=height;this.pixels=pixels;Values=new PackedValues(this); }
-        internal sealed class PackedValues
-        {
-            private readonly NativeLayer layer;
-            internal PackedValues(NativeLayer layer){this.layer=layer;}
-            internal int Length=>layer.pixels.Length/2;
-            internal float this[int index]
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get
-                {
-                    if((uint)index>=(uint)Length)throw new IndexOutOfRangeException();
-                    int at=index*2,word=layer.pixels[at]|layer.pixels[at+1]<<8;
-                    return index%6==5?(word==65535?float.PositiveInfinity:word*.001f):Halfs[word];
-                }
-            }
-        }
-        // Caller-owned, bounded scratch; the immutable retained pixels never
-        // escape. Out-of-range rows are ignored by the original Pixel guard.
-        internal int ReadRow(int y,float[] target)
-        {
-            if(target==null||target.Length!=Width*6)throw new ArgumentException("One complete native row buffer required.",nameof(target));
-            if(y<Y||y>=Y+Height)return 0;
-            int row=y-Y,at=row*Width*12;
-            for(int x=0;x<Width;x++,at+=12)
-            {
-                int p=x*6;
-                target[p]=Halfs[pixels[at]|pixels[at+1]<<8];
-                target[p+1]=Halfs[pixels[at+2]|pixels[at+3]<<8];
-                target[p+2]=Halfs[pixels[at+4]|pixels[at+5]<<8];
-                target[p+3]=Halfs[pixels[at+6]|pixels[at+7]<<8];
-                target[p+4]=Halfs[pixels[at+8]|pixels[at+9]<<8];
-                int depth=pixels[at+10]|pixels[at+11]<<8;
-                target[p+5]=depth==65535?float.PositiveInfinity:depth*.001f;
-            }
-            return row*Width*6;
-        }
+        internal readonly float[] Values; // RGB, alpha, team-premult, depth metres
+        internal long Bytes=>(long)Values.Length*4;
+        private NativeLayer(int x,int y,int width,int height,float[] values)
+        { X=x;Y=y;Width=width;Height=height;Values=values; }
         [StructLayout(LayoutKind.Explicit)] private struct FloatBits
         { [FieldOffset(0)]internal uint Bits;[FieldOffset(0)]internal float Value; }
         private static readonly float[] Halfs=MakeHalfs();
@@ -85,16 +47,18 @@ namespace ByzantineCataphractVariants
                     throw new InvalidDataException("Invalid native layer dimensions/scale/flags.");
                 byte[] raw=new byte[w*h*12];using(var deflate=new DeflateStream(s,CompressionMode.Decompress,true))
                 { ReadExact(deflate,raw);if(deflate.ReadByte()!=-1)throw new InvalidDataException("Native layer expands beyond its declared bounds."); }
+                float[] values=new float[w*h*6];
                 for(int pixel=0;pixel<w*h;pixel++)
                 {
-                    int a=pixel*12;float alpha=0,team=0;
+                    int a=pixel*12,b=pixel*6;
                     for(int k=0;k<5;k++)
-                    {float v=Halfs[raw[a+k*2]|raw[a+k*2+1]<<8];if(float.IsNaN(v)||float.IsInfinity(v)||v<0||v>64)throw new InvalidDataException("Invalid native radiance/coverage.");if(k==3)alpha=v;else if(k==4)team=v;}
-                    if(alpha>1.001f||team>alpha+.002f)throw new InvalidDataException("Invalid native alpha/team coverage.");
+                    {float v=Halfs[raw[a+k*2]|raw[a+k*2+1]<<8];if(float.IsNaN(v)||float.IsInfinity(v)||v<0||v>64)throw new InvalidDataException("Invalid native radiance/coverage.");values[b+k]=v;}
+                    if(values[b+3]>1.001f||values[b+4]>values[b+3]+.002f)throw new InvalidDataException("Invalid native alpha/team coverage.");
                     int depth=raw[a+10]|raw[a+11]<<8;
-                    if(alpha>0&&depth==65535)throw new InvalidDataException("Missing depth on covered native pixel.");
+                    if(values[b+3]>0&&depth==65535)throw new InvalidDataException("Missing depth on covered native pixel.");
+                    values[b+5]=depth==65535?float.PositiveInfinity:depth*.001f;
                 }
-                return new NativeLayer(x,y,w,h,raw);
+                return new NativeLayer(x,y,w,h,values);
             }
         }
         private static void ReadExact(Stream input,byte[] bytes)
@@ -131,42 +95,29 @@ namespace ByzantineCataphractVariants
             int w=right-left,h=bottom-top;var colour=new byte[w*h*4];var mask=new byte[colour.Length];
             // Fixed three-element sort and scalar locals avoid per-pixel allocations.
             int[] offsets=new int[3];float[] z=new float[3];
-            // Two source rows per component, allocated once for this call.
-            // At the accepted 2048px limit the float row payload is at most 288 KiB.
-            var rows=new float[6][];var rowOffsets=new int[6];
-            for(int k=0;k<3;k++)for(int dy=0;dy<2;dy++)rows[k*2+dy]=new float[layers[k].Width*6];
-            for(int py=top;py<bottom;py++)
+            for(int py=top;py<bottom;py++)for(int px=left;px<right;px++)
             {
-                for(int k=0;k<3;k++)for(int dy=0;dy<2;dy++)rowOffsets[k*2+dy]=layers[k].ReadRow(py*2+dy,rows[k*2+dy]);
-                for(int px=left;px<right;px++)
+                double red=0,green=0,blue=0,alpha=0,team=0;
+                for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++)
                 {
-                    double red=0,green=0,blue=0,alpha=0,team=0;
-                    for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++)
+                    for(int k=0;k<3;k++){int p=layers[k].Pixel(px*2+dx,py*2+dy);offsets[k]=p;z[k]=p<0||layers[k].Values[p+3]<=0?float.PositiveInfinity:layers[k].Values[p+5];}
+                    int a=0,b=1,c=2;
+                    if(z[a]<z[b]){int t=a;a=b;b=t;}if(z[b]<z[c]){int t=b;b=c;c=t;}if(z[a]<z[b]){int t=a;a=b;b=t;}
+                    double rr=0,gg=0,bb=0,aa=0,tt=0;
+                    for(int n=0;n<3;n++)
                     {
-                        for(int k=0;k<3;k++)
-                        {
-                            int p=layers[k].Pixel(px*2+dx,py*2+dy);
-                            if(p>=0)p-=rowOffsets[k*2+dy];offsets[k]=p;float[] v=rows[k*2+dy];
-                            z[k]=p<0||v[p+3]<=0?float.PositiveInfinity:v[p+5];
-                        }
-                        int a=0,b=1,c=2;
-                        if(z[a]<z[b]){int t=a;a=b;b=t;}if(z[b]<z[c]){int t=b;b=c;c=t;}if(z[a]<z[b]){int t=a;a=b;b=t;}
-                        double rr=0,gg=0,bb=0,aa=0,tt=0;
-                        for(int n=0;n<3;n++)
-                        {
-                            int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;float[] v=rows[k*2+dy];double remain=1-v[p+3];
-                            rr=v[p]+rr*remain;gg=v[p+1]+gg*remain;bb=v[p+2]+bb*remain;tt=v[p+4]+tt*remain;aa=v[p+3]+aa*remain;
-                        }
-                        red+=rr*.25;green+=gg*.25;blue+=bb*.25;alpha+=aa*.25;team+=tt*.25;
+                        int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;float[] v=layers[k].Values;double remain=1-v[p+3];
+                        rr=v[p]+rr*remain;gg=v[p+1]+gg*remain;bb=v[p+2]+bb*remain;tt=v[p+4]+tt*remain;aa=v[p+3]+aa*remain;
                     }
-                    double final=alpha+shadow[py*width+px]/255.0*(1-alpha);int index=((py-top)*w+px-left)*4;
-                    if(final<=0)continue;
-                    // Match the established finishing path: encode the body first,
-                    // then alpha-composite it over black shadow in encoded RGB.
-                    if(alpha>0)
-                    { double share=alpha/final;colour[index]=B(Encoded(red/alpha)*share);colour[index+1]=B(Encoded(green/alpha)*share);colour[index+2]=B(Encoded(blue/alpha)*share); }
-                    colour[index+3]=mask[index+3]=B(final*255);mask[index]=B(255*team/final);mask[index+1]=B(189.84+2.23457*(py-groundY));
+                    red+=rr*.25;green+=gg*.25;blue+=bb*.25;alpha+=aa*.25;team+=tt*.25;
                 }
+                double final=alpha+shadow[py*width+px]/255.0*(1-alpha);int index=((py-top)*w+px-left)*4;
+                if(final<=0)continue;
+                // Match the established finishing path: encode the body first,
+                // then alpha-composite it over black shadow in encoded RGB.
+                if(alpha>0)
+                { double share=alpha/final;colour[index]=B(Encoded(red/alpha)*share);colour[index+1]=B(Encoded(green/alpha)*share);colour[index+2]=B(Encoded(blue/alpha)*share); }
+                colour[index+3]=mask[index+3]=B(final*255);mask[index]=B(255*team/final);mask[index+1]=B(189.84+2.23457*(py-groundY));
             }
             return new ComposedFrame(w,h,left,top,colour,mask);
         }
