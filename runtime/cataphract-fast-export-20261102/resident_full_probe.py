@@ -4,6 +4,8 @@ Requires its reviewed optional capture_factory hook. No class swaps, instance
 patching, bootstrap duplication or historical archive compatibility relaxation.
 """
 import inspect
+import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -33,12 +35,45 @@ def resident_capture_factory(item,scratch,*,enabled=False,full_inventory=False,*
 
 
 def main():
-    from hybrid_batch_probe import main as shared_main
+    from hybrid_batch_probe import main as shared_main, pin_sources
     from pool_readback import DirectPoolReadback
+    from source_file_hashes import SourceFileHashScope
+    parser=argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--source-ref",required=True)
+    parser.add_argument("--out",required=True,type=Path)
+    args,_=parser.parse_known_args(sys.argv[sys.argv.index("--")+1:])
+    root=HERE.parents[1]
+    source_path=root/"art/cataphract/review/relaxed_idle_r109/native.py"
+    scope=SourceFileHashScope(source_path)
+    def capture_factory(*positional,**options):
+        # The maintained runner has already passed START and imported the exact
+        # frozen recipe. The scope remains live through all its cleanup paths.
+        import loadout
+        pinned=pin_sources(args.source_ref,paths=[source_path])
+        scope.bind(loadout.n,expected_sha256=pinned[source_path.relative_to(root).as_posix()]["sha256"])
+        return resident_capture_factory(*positional,**options)
     helpers=("resident_full_probe.py","resident_pool.py","camera_geometry_keeper.py",
-             "pool_readback.py","cycles_readback.py","shield_pool.py","shield_library_cache.py")
-    return shared_main(capture_factory=resident_capture_factory,backend_scope_factory=DirectPoolReadback,
-        extra_sources=tuple(HERE/name for name in helpers))
+             "pool_readback.py","cycles_readback.py","shield_pool.py","shield_library_cache.py",
+             "source_file_hashes.py")
+    try:
+        with scope:
+            return shared_main(capture_factory=capture_factory,backend_scope_factory=DirectPoolReadback,
+                extra_sources=tuple(HERE/name for name in helpers))
+    finally:
+        # No output before START/actual binding. Preserve the shared-runner
+        # error if publishing its additional, bounded cleanup evidence fails.
+        if scope.bound:
+            primary=sys.exc_info()[1]
+            try:
+                report=dict(scope.report(),source_ref=args.source_ref)
+                raw=(json.dumps(report,indent=2,allow_nan=False)+"\n").encode()
+                if len(raw)>16384: raise RuntimeError("Source SHA receipt exceeds16KiB")
+                target=args.out/"SOURCE_FILE_HASHES.json"
+                if target.exists(): raise RuntimeError("Preserve previous source SHA receipt")
+                with target.open("xb") as stream: stream.write(raw)
+            except BaseException as error:
+                if primary is not None: primary.add_note("Source SHA receipt: "+repr(error))
+                else: raise
 
 
 if __name__=="__main__":
