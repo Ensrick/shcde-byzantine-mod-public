@@ -83,9 +83,13 @@ Evidence is under
 `_work/cataphract-fast-export-20261102/shared-layer-cache-regression/`:
 `small_20261104_1/kernel.json`, `small_20261104_2/RESULT.json` and
 `real_20261104_1/RESULT.json`. The first runner path-collision failure and its
-narrow correction are preserved separately. The independent closed audit is
+narrow correction are preserved separately. The production author's pin self-audit is
 `SHARED_CACHE_CLOSED_AUDIT.json` (SHA-256
 `883c40529cce95977dfdd589c198656b0ad868be2bdea2c5d6fb2d0e0a49f49b`).
+An independent source/result review by `compact_pool_adapter` corroborated the
+closed evidence. The partial-start cases directly observe thread exit; disposal
+of each inaccessible failed-constructor cache is source-reviewed. Normal and
+blocked-stop cases directly observe final cache disposal and zero reservations.
 All 641 original corpus pins, 5,446 fixture paths, exported sources, executable,
 resource helpers and persistent environment bookends remained unchanged. Every
 child exited naturally under the 1 GiB job cap and 4 GiB host reserve floors;
