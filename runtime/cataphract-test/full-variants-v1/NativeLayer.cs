@@ -132,7 +132,7 @@ namespace ByzantineCataphractVariants
             // Fixed three-element sort and scalar locals avoid per-pixel allocations.
             int[] offsets=new int[3];float[] z=new float[3];
             // Two source rows per component, allocated once for this call.
-            // At the accepted 2048px limit this scratch totals at most 288 KiB.
+            // At the accepted 2048px limit the float row payload is at most 288 KiB.
             var rows=new float[6][];var rowOffsets=new int[6];
             for(int k=0;k<3;k++)for(int dy=0;dy<2;dy++)rows[k*2+dy]=new float[layers[k].Width*6];
             for(int py=top;py<bottom;py++)
