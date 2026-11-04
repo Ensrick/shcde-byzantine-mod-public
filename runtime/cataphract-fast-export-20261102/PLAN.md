@@ -7,7 +7,22 @@ This target is not yet achieved. On2026-11-04 the author explicitly confirmed
 that45minutes covers a FRESH unit with ALL animations and cosmetic variations;
 updates must be much faster. A cached edit is not a substitute for this target.
 
-Current verified prototype: original phase96/facing5, two shield cases, compact
+The full CPU catalogue now exports all170 evaluated source objects and78 case
+tables (74color cases plus4original shadow definitions) into one95.2MiB native
+file. The closed producer took228.986s with2.140GiB peak working memory and
+2.160GiB peak Job commit. All source/ownership checks passed. Fresh-process
+reload, complete native-pixel equivalence, animation streaming and full-bank
+throughput remain separate gates; this file is not a completed unit export.
+
+The retained-geometry native API control avoids repeated bottom-level BVH
+builds using changed-only ray visibility and two camera-only keepers per mesh.
+Its production-compositor comparisons are byte-exact on the small fixture.
+The first full592-view trial reached the commit boundary before sampling; no
+full-model render speedup is established. Raw CUDA controls independently show
+device allocation can exhaust a Windows Job commit budget while VRAM is free.
+The next full render uses the compact input before considering larger budgets.
+
+Current verified render prototype: original phase96/facing5, two shield cases, compact
 CPU archive plus fresh GPU process. Source/ownership and native pixel checks pass;
 24 affected production compositions are byte-exact in color/mask/alpha. GPU
 physical peak1.198GiB; CPU peak1.299GiB. This is not the full74-case/592-view path.

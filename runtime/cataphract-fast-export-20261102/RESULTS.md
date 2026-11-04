@@ -1,8 +1,47 @@
 # Fast export measurements, 2026-11-02
 
-**The under-45-minute complete export is not yet achieved.** No new candidate
-has been installed. The stopped full export and its233/1504 completed poses,
+**The under-45-minute complete export is not yet achieved.** No full-cosmetic
+fast-export candidate has been installed. The stopped export and its233/1504 poses,
 source scenes, approved actions and appearances are preserved.
+
+## Closed controls and full catalogue, 2026-11-04
+
+The fresh-unit scope is17actions,1504phases,8facings and all approved cosmetics.
+The full colour workload is74component cases/592views per phase,890368views
+before shadows. No direction, phase, cosmetic or sample count has been removed.
+
+The full CPU catalogue producer (`full_catalogue_20261104T194332Z`, source
+`4fcb717886edf1384c0ef0f5d65befcab0761f51`) closed successfully:170source
+objects,78binding tables,412materials,59images and22coordinate roots. The78
+tables include74colour cases and4original shadow definitions, not78PBR jobs.
+The native file is99829084bytes; SHA256
+`581e75c196d4e05ce152520f36b9b2b52e46b24892a32e9c4ca8b201e20710bd`.
+Supervised elapsed228.986s; working-set peak2297970688bytes; Job commit
+peak2319233024bytes. Source guard maximum error0; source/builder cleanup passed.
+The622785466byte conservative scene-allocation estimate is separate from the
+512MiB serialized-file bound. Fresh reload/render and full-bank streaming remain
+unverified; historical phase96 UV-repeat qualification limits remain open.
+
+The small resident-pool integration control (`resident_pool_20261104T192038Z`)
+observed native BLAS counts1,1,1,2,0,0 across baseline/resident A/B/A. All five
+production-compositor comparisons were byte-exact. Source, normal cleanup,
+injected partial-cleanup and double-release checks passed. Raw float differences
+remain recorded separately; this is API/fixture coverage, not all animation
+coverage. The first full592-view resident trial failed before sampling near its
+5.25GiB commit cap, with physical VRAM still free, so no full throughput claim
+can be made from it. Its failed cleanup/source/log evidence is preserved.
+
+Asset-free CUDA controls (`cuda_low_20261104T195112Z`,
+`cuda_high_20261104T195126Z`, source8c3ecd226f334b65e36bff26e54edc1202967093)
+held allocation sizes and physical admission fixed while changing only the
+whole-child commit cap from2GiB to4.5GiB. The low cap failed its ninth64MiB
+device allocation with raw `CUDA_ERROR_OUT_OF_MEMORY` and11100225536bytes of
+device memory free. The high cap accepted all16allocations/1GiB. Both released
+all owned allocations and restored native state. This reproduces a commit/VRAM
+failure distinction; it does not by itself establish the full renderer's exact
+allocation failure or an acceptable production budget.
+
+The accepted one-appearance DDS install is unchanged by these controls.
 
 The initial four native runs used one hidden owned Blender4.4.0 child, GPU
 Cycles64 unless explicitly marked Eevee, two CPU cores, and a6GiB Windows Job
@@ -64,7 +103,7 @@ match the current prepared actor, not that every assembly matches the baseline.
 
 The view worker's literal selected-case-linear full projection is not a useful
 full-workload timing claim: horse components are much larger than most shield
-components. The measured full baseline sampling still projects about4.4hours.
+components. The measured full baseline sampling projects about5.6hours.
 Batching, snapshot and buffer improvements alone have not established45minutes.
 Native-scale/contact tests and exact shadow-union optimization are investigation
 steps; no phases, directions, variants or approved source quality have been cut.
