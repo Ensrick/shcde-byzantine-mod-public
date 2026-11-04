@@ -1,5 +1,7 @@
 """Pure protocol/foreign-owner controls; native residency/pixels are separate gates."""
 import ast
+import importlib.util
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -8,7 +10,8 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import resident_pool as subject
+spec=importlib.util.spec_from_file_location("resident_guard_subject",os.environ.get("RESIDENT_GUARD_SUBJECT",str(HERE/"resident_pool.py")))
+subject=importlib.util.module_from_spec(spec);spec.loader.exec_module(subject)
 
 
 def item(ptr, **fields):
@@ -28,6 +31,60 @@ class Native:
     def __setattr__(self, name, value):
         self.writes.append((name, value))
         object.__setattr__(self, name, value)
+
+
+class SliceCounter(list):
+    def __init__(self,values=()):super().__init__(values);self.slices=0
+    def __getitem__(self,key):
+        if isinstance(key,slice):self.slices+=1
+        return super().__getitem__(key)
+
+
+class MembershipIndexTests(unittest.TestCase):
+    @staticmethod
+    def original_getter(data,ob):
+        # Verbatim body of installed/official bpy_types.Object.users_collection
+        # for Blender4.4.0. It is an independent tiny API reference, not a pool.
+        return (tuple(collection for collection in data.collections if ob in collection.objects[:])
+            + tuple(scene.collection for scene in data.scenes if ob in scene.collection.objects[:]))
+
+    def test_exact_getter_order_duplicates_direct_ids_and_all_container_kinds(self):
+        a,b=Native(10),Native(11)
+        # Orphaned, linked, hidden and same-name containers still contribute.
+        main=[item(30,name="same",objects=[a,a],library=item(90),hide_viewport=True),
+            item(31,name="same",objects=[b,a],children=[],orphaned=True)]
+        master=item(32,objects=[a,b])
+        data=NS(collections=main,scenes=[NS(collection=master),NS(collection=main[0])])
+        actual=subject.fresh_collection_memberships(data,{10,11,12})
+        self.assertEqual(actual[10],self.original_getter(data,a))
+        self.assertEqual(actual[11],self.original_getter(data,b));self.assertEqual(actual[12],())
+        self.assertEqual(actual[10],(main[0],main[1],master,main[0]))
+
+    def test_never_uses_recursive_parent_or_viewlayer_membership(self):
+        ob=Native(10);child=item(30,objects=[ob]);parent=item(31,objects=[],children=[child],all_objects=[ob])
+        master=item(32,objects=[],all_objects=[ob],children=[parent])
+        data=NS(collections=[parent,child],scenes=[NS(collection=master,objects=[ob],view_layers=[NS(objects=[ob])])])
+        self.assertEqual(subject.fresh_collection_memberships(data,{10})[10],(child,))
+
+    def test_container_slices_are_one_per_call_independent_of_target_count(self):
+        targets=[Native(i+10) for i in range(100)]
+        collections=[item(i+1000,objects=SliceCounter(targets[i::4])) for i in range(4)]
+        root=item(2000,objects=SliceCounter(targets))
+        data=NS(collections=collections,scenes=[NS(collection=root)])
+        actual=subject.fresh_collection_memberships(data,{o.as_pointer() for o in targets})
+        self.assertEqual(len(actual),100)
+        self.assertEqual([c.objects.slices for c in [*collections,root]],[1]*5)
+        # The actual old getter body repeats the same container slices per Object.
+        for ob in targets:self.assertEqual(actual[ob.as_pointer()],self.original_getter(data,ob))
+        self.assertEqual([c.objects.slices for c in [*collections,root]],[101]*5)
+
+    def test_every_call_observes_added_and_removed_memberships_without_cache(self):
+        ob=Native(10);first=item(30,objects=[ob]);foreign=item(31,objects=[])
+        data=NS(collections=[first,foreign],scenes=[])
+        before=subject.fresh_collection_memberships(data,{10})
+        first.objects=[];foreign.objects.append(ob)
+        after=subject.fresh_collection_memberships(data,{10})
+        self.assertEqual(before[10],(first,));self.assertEqual(after[10],(foreign,))
 
 
 class HandleTests(unittest.TestCase):
@@ -195,8 +252,8 @@ class ReferenceDiagnosticTests(unittest.TestCase):
 class RegistryTests(unittest.TestCase):
     def make(self):
         mesh = item(20, name="derived", users=3, use_fake_user=False, use_extra_user=False, materials=[item(50)])
-        slot = item(30)
-        master = item(31)
+        slot = item(30,objects=[])
+        master = item(31,objects=[])
         first = Native(10, data=mesh)
         first.users_collection = (slot,)
         handle = subject.ResidentObjectHandle(first)
@@ -208,6 +265,8 @@ class RegistryTests(unittest.TestCase):
         for ob in lights:
             ob.users_collection = (master,)
             ob.light_linking = NS(receiver_collection=slot,blocker_collection=slot)
+        slot.objects=[first]
+        master.objects=[*keepers,*lights]
         light_handles = [subject.ResidentLightHandle(ob) for ob in lights]
         key = (100, (50,), "source")
         cap = NS(phase=96, s=NS(collection=master), _slots=[dict(collection=slot,lights=light_handles)],
@@ -216,7 +275,7 @@ class RegistryTests(unittest.TestCase):
         cap._owned = dict(objects={o.as_pointer():o for o in [first,*keepers,*lights]},
             collections={slot.as_pointer():slot},lights={o.data.as_pointer():o.data for o in lights})
         cap.source_lights = []
-        bpy = NS(data=NS(objects=[first, *keepers, *lights]))
+        bpy = NS(data=NS(objects=[first, *keepers, *lights],collections=[slot],scenes=[NS(collection=master)]))
         registry = subject.ResidentGeometryRegistry(cap, bpy)
         registry.frozen = True
         registry.instances = {("instance",):handle}
@@ -244,6 +303,44 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual({x["classification"] for x in owners["owners"]}, {"registry_instance","registry_keeper"})
         self.assertEqual(owners["users_minus_object_owners"], 0)
 
+    def test_validate_never_calls_per_object_collection_getter(self):
+        registry, cap, bpy, *_ = self.make()
+        class GetterTrap(Native):
+            @property
+            def users_collection(self):raise AssertionError("Repeated per-Object collection scan")
+        for ob in bpy.data.objects:object.__setattr__(ob,"__class__",GetterTrap)
+        self.assertTrue(registry.validate()["complete"])
+
+    def test_unknown_direct_collection_or_scene_master_is_not_filtered_out(self):
+        for kind in ("orphan", "linked_hidden", "foreign_scene", "light"):
+            reg,cap,bpy,mesh,first,_=self.make()
+            ob=cap._slots[0]["lights"][0].native if kind=="light" else first
+            foreign=item(999,objects=[ob],library=item(88),hide_viewport=True)
+            if kind=="foreign_scene":bpy.data.scenes.append(NS(collection=foreign))
+            else:bpy.data.collections.append(foreign)
+            ob.users=2
+            with self.subTest(kind=kind),self.assertRaisesRegex(RuntimeError,"collection|structural"):
+                reg.validate()
+
+    def test_partial_empty_membership_requires_zero_actual_users(self):
+        reg,cap,bpy,mesh,first,_=self.make();cap._slots[0]["collection"].objects=[]
+        with self.assertRaisesRegex(RuntimeError,"foreign"):reg.structural_preflight(partial=True)
+        first.users=0
+        self.assertTrue(reg.structural_preflight(partial=True)["complete"])
+        first.users=1
+        with self.assertRaisesRegex(RuntimeError,"foreign"):reg.structural_preflight(partial=True)
+
+    def test_membership_enumeration_failure_refuses_before_cleanup_mutation(self):
+        reg,old,bpy,mesh,first,_=self.make()
+        class Broken:
+            def __getitem__(self,key):raise RuntimeError("Controlled collection iteration failure")
+        bpy.data.collections.append(item(999,objects=Broken()))
+        class Cap(subject.ResidentCaptureMixin):pass
+        cap=Cap();cap.__dict__.update(old.__dict__);cap.resident_registry=reg;cap.render_backend=None;reg.cap=cap
+        parked=[];cap._park=lambda ob:parked.append(ob)
+        with self.assertRaisesRegex(RuntimeError,"Controlled"):cap._release_meshes()
+        self.assertEqual(parked,[])
+
     def test_foreign_structural_and_material_changes_fail(self):
         for fault in ("material", "data", "keeper_matrix", "keeper_flags", "count", "collection", "foreign_user", "keeper_link", "camera"):
             reg, cap, bpy, mesh, first, keepers = self.make()
@@ -252,7 +349,9 @@ class RegistryTests(unittest.TestCase):
             if fault == "keeper_matrix": keepers[0].matrix_world = ((1.,0.,0.,0.),(0.,1.,0.,0.),(0.,0.,1.,0.),(0.,0.,0.,1.))
             if fault == "keeper_flags": keepers[0].visible_shadow = True
             if fault == "count": reg.owners.pop(12)
-            if fault == "collection": first.users_collection = (item(99),)
+            if fault == "collection":
+                cap._slots[0]["collection"].objects=[]
+                bpy.data.collections.append(item(99,objects=[first]))
             if fault == "foreign_user": mesh.users += 1
             if fault == "keeper_link": keepers[0].material_slots[0].link = "OBJECT"
             if fault == "camera": cap.cam.cam.data.clip_start = 20.
@@ -304,6 +403,7 @@ class RegistryTests(unittest.TestCase):
             reg.keeper_matrices[ob.as_pointer()] = ob.matrix_world
             reg.keeper_bounds[ob.as_pointer()] = reg.keeper_bounds[11]
         bpy.data.objects.extend(more)
+        cap.s.collection.objects.extend(more)
         reg.mesh_materials[21] = (50,)
         reg.expected_users[21] = 2
         reg.mesh_bindings[(101,(50,),"other")] = 21

@@ -52,6 +52,25 @@ def changed_bool(owner, name, value):
     need(getattr(owner, name) is value, "Native ray flag did not read back")
 
 
+def fresh_collection_memberships(data, targets):
+    """Exact Blender4.4 Object.users_collection order, one fresh container scan.
+
+    bpy_types.Object.users_collection scans every Main Collection followed by
+    every Scene embedded master, using BOOLEAN direct-object membership. Include
+    unlinked/library/hidden containers; never recurse or substitute evaluated IDs.
+    No result or container list is retained beyond this one guard invocation.
+    """
+    owners = {p: [] for p in targets}
+    for collection in (*data.collections, *(scene.collection for scene in data.scenes)):
+        seen = set()
+        for ob in collection.objects[:]:
+            p = pointer(ob)
+            if p in owners and p not in seen:
+                owners[p].append(collection)
+                seen.add(p)
+    return {p: tuple(values) for p, values in owners.items()}
+
+
 class ResidentObjectHandle:
     """Typed legacy-slot protocol; hide_render is logical intent, never native hiding."""
     def __init__(self, native, *, desired=None):
@@ -246,18 +265,25 @@ class ResidentGeometryRegistry:
             cap.tiles[slot] = objects
         return self.validate()
 
-    def structural_preflight(self, *, partial=False):
-        """Check every owned object before the first cleanup mutation, including failed setup."""
+    @timed
+    def _memberships(self, targets):
+        return fresh_collection_memberships(self.bpy.data, targets)
+
+    @timed
+    def _structural_memberships(self, *, partial):
+        """Full native checks and their fresh local membership evidence."""
         need(not self.released and self.cap.phase == self.phase, "Current unreleased registry required")
         live = {pointer(ob): ob for ob in self.bpy.data.objects}
+        lights = [ob for ob in self.cap._owned["objects"].values() if ob.type == "LIGHT"]
+        memberships = self._memberships(set(self.owners) | {pointer(ob) for ob in lights})
         for p, info in self.owners.items():
             ob = live.get(p)
             need(ob is not None and ob.library is None and not ob.use_fake_user and not ob.use_extra_user
-                 and ob.users == len(ob.users_collection)
+                 and ob.users == len(memberships[p])
                  and ob.parent is None and not ob.constraints and not ob.modifiers,
                  "Resident object acquired foreign ownership or structural state")
             allowed = (self.cap.s.collection,) if info["kind"] == "registry_keeper" else (self.cap._slots[info["slot"]]["collection"],)
-            need(tuple(ob.users_collection) == allowed or (partial and not ob.users_collection),
+            need(memberships[p] == allowed or (partial and not memberships[p]),
                  "Resident object collection binding changed")
             permitted = {info["mesh"]}
             if partial:
@@ -269,25 +295,28 @@ class ResidentGeometryRegistry:
         # Include lights even when setup failed before the final binding table.
         owned_collections = set(self.cap._owned["collections"])
         source_light_data = {pointer(ob.data) for ob in self.cap.source_lights}
-        for ob in self.cap._owned["objects"].values():
-            if ob.type != "LIGHT":
-                continue
+        for ob in lights:
             need(ob.library is None and not ob.use_fake_user and not ob.use_extra_user
                  and ob.parent is None and not ob.constraints and not ob.modifiers
-                 and ob.users == len(ob.users_collection)
-                 and (tuple(ob.users_collection) == (self.cap.s.collection,) or (partial and not ob.users_collection)),
+                 and ob.users == len(memberships[pointer(ob)])
+                 and (memberships[pointer(ob)] == (self.cap.s.collection,) or (partial and not memberships[pointer(ob)])),
                  "Resident light acquired foreign structural owners")
             allowed_data = set(self.cap._owned["lights"]) | (source_light_data if partial else set())
             need(pointer(ob.data) in allowed_data, "Resident light acquired an undeclared data ID")
             for field in ("receiver_collection", "blocker_collection"):
                 linked = pointer(getattr(ob.light_linking, field))
                 need(linked in owned_collections or (partial and linked == 0), "Resident light acquired a foreign link")
+        return memberships
+
+    def structural_preflight(self, *, partial=False):
+        """Check every owned object before any cleanup mutation, including failed setup."""
+        self._structural_memberships(partial=partial)
         return dict(complete=True, partial=partial, checked_objects=len(self.owners))
 
     @timed
     def validate(self):
         need(self.frozen and not self.released and self.cap.phase == self.phase, "Frozen current pose required")
-        self.structural_preflight()
+        memberships = self._structural_memberships(partial=False)
         for handle in self.instances.values():
             need(pointer(handle.native.data) == handle._data and all(s.link == "DATA" for s in handle.native.material_slots),
                  "Frozen resident data/material link changed")
@@ -320,7 +349,7 @@ class ResidentGeometryRegistry:
                 expected_collection = self.cap._slots[index]["collection"]
                 need(pointer(ob.data) == data and ob.hide_render is False and ob.parent is None
                      and not ob.constraints and not ob.modifiers and not ob.use_fake_user and not ob.use_extra_user
-                     and tuple(ob.users_collection) == (self.cap.s.collection,) and ob.users == 1
+                     and memberships[pointer(ob)] == (self.cap.s.collection,) and ob.users == 1
                      and ob.light_linking.receiver_collection == expected_collection
                      and ob.light_linking.blocker_collection == expected_collection
                      and float(ob.data.energy) == (0. if handle.hide_render else handle._energy),
