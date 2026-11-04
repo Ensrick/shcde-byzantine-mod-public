@@ -3,7 +3,9 @@
 The author resumed engineering on2026-11-02: "Ok, make it happen."
 Acceptance is under45minutes Blender-to-installed/verified graphics, bounded RAM,
 all approved animation phases/facings/appearances, and unchanged visual quality.
-This target is not yet achieved.
+This target is not yet achieved. On2026-11-04 the author explicitly confirmed
+that45minutes covers a FRESH unit with ALL animations and cosmetic variations;
+updates must be much faster. A cached edit is not a substitute for this target.
 
 Current verified prototype: original phase96/facing5, two shield cases, compact
 CPU archive plus fresh GPU process. Source/ownership and native pixel checks pass;
@@ -47,7 +49,7 @@ Original models, rigs, actions, UVs, materials and source approvals remain intac
 5. Stream native packing and invalidate only changed dependencies. A new GUI,
    controller or documentation commit must not invalidate unchanged art.
 
-The existing sampling-only profile projects4.4hours for the full component job,
+The existing sampling-only profile projects5.6hours for the full component job,
 so geometry cleanup, aliasing and smaller buffers alone are insufficient. The
 appearance/render workload must be reduced without dropping requested content.
 

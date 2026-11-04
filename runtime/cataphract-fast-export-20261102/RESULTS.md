@@ -1186,7 +1186,29 @@ data companion pass is unqualified at full scope. Do not widen quality guards.
 
 Evidence: renderer_cost_audit/osl_source/CLOSED_AUDIT.json,
 SHAc56c7a10c71e3e2290cd99983ad4c2b95cad2cb8705395fc6fa4eabaa0775531.
-The fresh full-bank45-minute goal is still unmet. Author clarification is pending
-on whether45minutes covers a fresh unit including all cosmetic variations or
-updates that reuse unchanged graphics; the current full-variation target has
-not been silently narrowed.
+The fresh full-bank45-minute goal is still unmet. On2026-11-04 the author
+explicitly confirmed a FRESH unit including ALL animations and cosmetic
+variations; updates should be much faster. Cached edits cannot satisfy the
+fresh-export gate. No scope reduction is authorized.
+
+## Fresh-export scope and next measured cost controls, 2026-11-04
+
+The exact target retains17actions/1504phases/8facings and every approved cosmetic
+choice. Current74color cases produce592component views per phase,890368 across
+the bank, plus shadows. At13.404448s measured sampling per representative pose,
+1504poses project20160.3s (5.6hours) of sampling, before other stages. This is a
+one-pose extrapolation, not a fresh completed-bank benchmark or hard lower bound.
+The entire45-minute pipeline allows1.7952s per pose before fixed costs.
+
+Legacy approved Ranger/Hobilar exports also used64sample Cycles. Their much
+smaller frame/appearance/geometry workloads explain why comparing job names or
+GPU memory alone is insufficient. Existing failed head simplification,1x
+rendering, EEVEE, pass recoloring and OSL trials are not being repeated.
+
+Two bounded cost controls are being prepared: retain inactive derived geometry
+through camera-only off-film owned instances to test repeated BLAS work; and
+measure the isolated cost of procedural helmet shading using a deliberately
+non-promotable neutralized-branch profiling arm. Any production optimization
+still needs unchanged source ownership, final-pixel quality and full-path timing.
+Neither control is an approved appearance change or proof of45-minute export.
+Original233-pose bank and current installed DDS candidate remain preserved.
