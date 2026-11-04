@@ -7,6 +7,7 @@ checked. No native import or asset load occurs at module import.
 """
 from dataclasses import dataclass, field
 import json
+import os
 from pathlib import Path
 import zipfile
 from types import MappingProxyType
@@ -50,6 +51,35 @@ def finite_vector(value, length):
     import math
     return type(value) is list and len(value) == length and all(
         type(item) in (int, float) and math.isfinite(item) for item in value)
+
+
+def compositor_reference(scene):
+    """Read native reference identity before any self-reference guard."""
+    tree = scene.node_tree
+    return dict(scene=native.pointer(scene), tree=native.pointer(tree) if tree is not None else 0,
+        embedded=bool(tree.is_embedded_data) if tree is not None else False,
+        layers=[dict(node=native.pointer(node), owner=native.pointer(node.id_data),
+            reference=native.pointer(node.scene) if node.scene is not None else 0,
+            python_is_self=node.scene is scene) for node in tree.nodes if node.type == "R_LAYERS"]
+            if tree is not None else [])
+
+
+def require_compositor_self_reference(record):
+    need(record["scene"] > 0 and record["tree"] > 0 and record["embedded"] is True
+        and len(record["layers"]) == 1 and record["layers"][0]["owner"] == record["tree"]
+        and record["layers"][0]["reference"] == record["scene"],
+        "Exact owned compositor self-reference required")
+
+
+def require_compositor_copy(source, copied):
+    """Pinned native Scene.copy remaps its self-reference; do not set it again."""
+    require_compositor_self_reference(source)
+    require_compositor_self_reference(copied)
+    need(source["scene"] != copied["scene"] and source["tree"] != copied["tree"]
+        and source["layers"][0]["node"] != copied["layers"][0]["node"],
+        "Scene.copy must own its independent compositor and self-reference")
+    return dict(complete=True, canonical_reference="source_self", copied_reference="copy_self",
+        native_reference_setters=0)
 
 
 def validate_frame(frame, bindings):
@@ -307,6 +337,14 @@ class CatalogueSnapshot:
     def copy_material(self, source):
         return self.own("materials", self.material(source).copy())
 
+    def _record_compositor_reference(self, stage, record):
+        """Keep actual full-input pointers durable even when the guard refuses."""
+        path = self.scratch/("COMPOSITOR_REFERENCE_"+stage+".json")
+        raw = (native.canonical(record)+"\n").encode()
+        need(len(raw) <= 8192 and not path.exists(), "Fresh bounded compositor-reference evidence required")
+        with path.open("xb") as stream:
+            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+
     def guard_derived_meshes(self, mapping):
         """Read-only endpoint admission; borrowed canonical data always refuses."""
         need(self.loaded and not self.closed and type(mapping) is dict and 0 < len(mapping) <= 512
@@ -335,14 +373,16 @@ class CatalogueSnapshot:
         self.canonical_scene = self.loader.load()
         self.canonical_fields = self.loader.verify()
         source = self.canonical_scene
+        source_reference = compositor_reference(source)
+        self._record_compositor_reference("SOURCE", source_reference)
+        require_compositor_self_reference(source_reference)
         self.s = self.own("scenes", source.copy())
+        copied_reference = compositor_reference(self.s)
+        self._record_compositor_reference("COPY", copied_reference)
+        self.compositor_copy_proof = require_compositor_copy(source_reference, copied_reference)
         native.clear_owned_sequencer(self.s, source)
         for child in tuple(self.s.collection.children): self.s.collection.children.unlink(child)
         for ob in tuple(self.s.collection.objects): self.s.collection.objects.unlink(ob)
-        need(self.s.node_tree is not source.node_tree, "Owned compositor must be independent")
-        layers = [node for node in self.s.node_tree.nodes if node.type == "R_LAYERS"]
-        need(len(layers) == 1 and layers[0].scene is source, "Exact canonical compositor Scene reference required")
-        layers[0].scene = self.s
         self.sources = {name: source.objects[alias] for name, alias in bundle.bindings["logical_objects"].items()}
         self.clones = {}
         for name, original in self.sources.items():

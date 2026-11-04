@@ -3,10 +3,12 @@ import ast
 from copy import deepcopy
 import hashlib
 import io
+import json
 from pathlib import Path
 from types import SimpleNamespace as NS
 import unittest
 import tempfile
+import subprocess
 import zipfile
 from unittest.mock import patch
 
@@ -271,6 +273,77 @@ class RetainedRecordTests(unittest.TestCase):
             records[index]["unexpected"] = True
             with self.subTest(index=index), self.assertRaisesRegex(RuntimeError, "were mutated"):
                 bundle.verify_records()
+
+
+class CompositorCopyTests(unittest.TestCase):
+    def actual_native_records(self):
+        # Exact pointer/ownership subset of Root's closed native204747 proof.
+        # The numeric addresses are diagnostic identity, never renderer data.
+        return dict(scene=2560461963400, tree=2560461171720, embedded=True,
+            layers=[dict(node=2560461317768, owner=2560461171720,
+                reference=2560461963400, python_is_self=True)]), \
+            dict(scene=2560460398664, tree=2560461164040, embedded=True,
+                layers=[dict(node=2560461317000, owner=2560461164040,
+                    reference=2560460398664, python_is_self=True)])
+
+    def test_actual_628_guard_rejects_native_self_remap_correct_contract_accepts_it(self):
+        root = Path(__file__).resolve().parents[2]
+        path = "runtime/cataphract-fast-export-20261102/catalogue_snapshot.py"
+        raw = subprocess.check_output(["git", "-C", str(root), "show",
+            "628b519ec9d2c25b634059bca6c8c7abce8e19c4:"+path], text=True)
+        old = next(node for node in ast.walk(ast.parse(raw)) if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name) and node.func.id == "need" and len(node.args) == 2
+            and isinstance(node.args[1], ast.Constant)
+            and node.args[1].value == "Exact canonical compositor Scene reference required")
+        source, copied = self.actual_native_records()
+        source_identity, copy_identity = object(), object()
+        with self.assertRaisesRegex(RuntimeError, "Exact canonical compositor Scene"):
+            exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.Expr(value=old)], type_ignores=[])),
+                "<actual628-guard>", "exec"),
+                dict(need=subject.need, source=source_identity, layers=[NS(scene=copy_identity)]))
+        before = deepcopy((source, copied))
+        proof = subject.require_compositor_copy(source, copied)
+        self.assertEqual(proof["native_reference_setters"], 0)
+        self.assertEqual((source, copied), before)
+
+    def test_only_independent_exact_self_references_are_accepted(self):
+        for fault in ("canonical_none", "copied_none", "copied_source", "foreign", "shared_tree", "node_owner"):
+            source, copied = self.actual_native_records()
+            if fault == "canonical_none": source["layers"][0]["reference"] = 0
+            elif fault == "copied_none": copied["layers"][0]["reference"] = 0
+            elif fault == "copied_source": copied["layers"][0]["reference"] = source["scene"]
+            elif fault == "foreign": copied["layers"][0]["reference"] = 123
+            elif fault == "shared_tree": copied["tree"] = source["tree"]
+            else: copied["layers"][0]["owner"] = source["tree"]
+            with self.subTest(fault=fault), self.assertRaises(RuntimeError):
+                subject.require_compositor_copy(source, copied)
+
+    def test_native_pointer_identity_is_required_python_wrapper_identity_is_diagnostic(self):
+        source, copied = self.actual_native_records()
+        source["layers"][0]["python_is_self"] = False
+        copied["layers"][0]["python_is_self"] = False
+        self.assertTrue(subject.require_compositor_copy(source, copied)["complete"])
+
+    def test_actual_load_writes_source_reference_before_refusing_and_never_copies(self):
+        class ID:
+            def __init__(self, value, **fields): self.value = value; self.__dict__.update(fields)
+            def as_pointer(self): return self.value
+        tree = ID(20, is_embedded_data=True)
+        node = ID(30, type="R_LAYERS", id_data=tree, scene=None)
+        tree.nodes = [node]
+        source = ID(10, node_tree=tree, copy=lambda: self.fail("Invalid source must refuse before native copy"))
+        snapshot = subject.CatalogueSnapshot.__new__(subject.CatalogueSnapshot)
+        snapshot.loaded = snapshot.closed = False
+        snapshot.bpy = NS()
+        snapshot.bundle = NS(verify_records=lambda: None)
+        snapshot.loader = NS(load=lambda: source, verify=lambda: dict(complete=True))
+        with tempfile.TemporaryDirectory() as directory, patch.dict("sys.modules", {"mathutils": NS(Matrix=object)}):
+            snapshot.scratch = Path(directory)
+            with self.assertRaisesRegex(RuntimeError, "self-reference"):
+                snapshot.load()
+            record = json.loads((snapshot.scratch/"COMPOSITOR_REFERENCE_SOURCE.json").read_text())
+            self.assertEqual(record["layers"][0]["reference"], 0)
+            self.assertFalse((snapshot.scratch/"COMPOSITOR_REFERENCE_COPY.json").exists())
 
 
 if __name__ == "__main__": unittest.main()
