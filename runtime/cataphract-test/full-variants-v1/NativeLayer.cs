@@ -34,24 +34,25 @@ namespace ByzantineCataphractVariants
                 }
             }
         }
-        internal readonly struct PixelSample
+        // Caller-owned, bounded scratch; the immutable retained pixels never
+        // escape. Out-of-range rows are ignored by the original Pixel guard.
+        internal int ReadRow(int y,float[] target)
         {
-            internal readonly float Red,Green,Blue,Alpha,Team,Depth;
-            internal PixelSample(float red,float green,float blue,float alpha,float team,float depth)
-            {Red=red;Green=green;Blue=blue;Alpha=alpha;Team=team;Depth=depth;}
-        }
-        // Decode one covered-canvas sample once. The compositor reuses this
-        // value for depth sorting and blending instead of decoding each channel
-        // repeatedly through the diagnostic-compatible read-only Values view.
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal PixelSample ReadPixel(int index)
-        {
-            if((uint)index>=(uint)Values.Length||index%6!=0)throw new IndexOutOfRangeException();
-            int at=index*2,depth=pixels[at+10]|pixels[at+11]<<8;
-            return new PixelSample(Halfs[pixels[at]|pixels[at+1]<<8],
-                Halfs[pixels[at+2]|pixels[at+3]<<8],Halfs[pixels[at+4]|pixels[at+5]<<8],
-                Halfs[pixels[at+6]|pixels[at+7]<<8],Halfs[pixels[at+8]|pixels[at+9]<<8],
-                depth==65535?float.PositiveInfinity:depth*.001f);
+            if(target==null||target.Length!=Width*6)throw new ArgumentException("One complete native row buffer required.",nameof(target));
+            if(y<Y||y>=Y+Height)return 0;
+            int row=y-Y,at=row*Width*12;
+            for(int x=0;x<Width;x++,at+=12)
+            {
+                int p=x*6;
+                target[p]=Halfs[pixels[at]|pixels[at+1]<<8];
+                target[p+1]=Halfs[pixels[at+2]|pixels[at+3]<<8];
+                target[p+2]=Halfs[pixels[at+4]|pixels[at+5]<<8];
+                target[p+3]=Halfs[pixels[at+6]|pixels[at+7]<<8];
+                target[p+4]=Halfs[pixels[at+8]|pixels[at+9]<<8];
+                int depth=pixels[at+10]|pixels[at+11]<<8;
+                target[p+5]=depth==65535?float.PositiveInfinity:depth*.001f;
+            }
+            return row*Width*6;
         }
         [StructLayout(LayoutKind.Explicit)] private struct FloatBits
         { [FieldOffset(0)]internal uint Bits;[FieldOffset(0)]internal float Value; }
@@ -129,35 +130,43 @@ namespace ByzantineCataphractVariants
             if(left<1||top<1||right>=width||bottom>=height)throw new InvalidDataException("Native layer/shadow touches canvas; enlarge canvas without shrinking model.");
             int w=right-left,h=bottom-top;var colour=new byte[w*h*4];var mask=new byte[colour.Length];
             // Fixed three-element sort and scalar locals avoid per-pixel allocations.
-            int[] offsets=new int[3];float[] z=new float[3];var samples=new NativeLayer.PixelSample[3];
-            for(int py=top;py<bottom;py++)for(int px=left;px<right;px++)
+            int[] offsets=new int[3];float[] z=new float[3];
+            // Two source rows per component, allocated once for this call.
+            // At the accepted 2048px limit this scratch totals at most 288 KiB.
+            var rows=new float[6][];var rowOffsets=new int[6];
+            for(int k=0;k<3;k++)for(int dy=0;dy<2;dy++)rows[k*2+dy]=new float[layers[k].Width*6];
+            for(int py=top;py<bottom;py++)
             {
-                double red=0,green=0,blue=0,alpha=0,team=0;
-                for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++)
+                for(int k=0;k<3;k++)for(int dy=0;dy<2;dy++)rowOffsets[k*2+dy]=layers[k].ReadRow(py*2+dy,rows[k*2+dy]);
+                for(int px=left;px<right;px++)
                 {
-                    for(int k=0;k<3;k++)
+                    double red=0,green=0,blue=0,alpha=0,team=0;
+                    for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++)
                     {
-                        int p=layers[k].Pixel(px*2+dx,py*2+dy);offsets[k]=p;
-                        if(p<0){z[k]=float.PositiveInfinity;continue;}
-                        samples[k]=layers[k].ReadPixel(p);z[k]=samples[k].Alpha<=0?float.PositiveInfinity:samples[k].Depth;
+                        for(int k=0;k<3;k++)
+                        {
+                            int p=layers[k].Pixel(px*2+dx,py*2+dy);
+                            if(p>=0)p-=rowOffsets[k*2+dy];offsets[k]=p;float[] v=rows[k*2+dy];
+                            z[k]=p<0||v[p+3]<=0?float.PositiveInfinity:v[p+5];
+                        }
+                        int a=0,b=1,c=2;
+                        if(z[a]<z[b]){int t=a;a=b;b=t;}if(z[b]<z[c]){int t=b;b=c;c=t;}if(z[a]<z[b]){int t=a;a=b;b=t;}
+                        double rr=0,gg=0,bb=0,aa=0,tt=0;
+                        for(int n=0;n<3;n++)
+                        {
+                            int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;float[] v=rows[k*2+dy];double remain=1-v[p+3];
+                            rr=v[p]+rr*remain;gg=v[p+1]+gg*remain;bb=v[p+2]+bb*remain;tt=v[p+4]+tt*remain;aa=v[p+3]+aa*remain;
+                        }
+                        red+=rr*.25;green+=gg*.25;blue+=bb*.25;alpha+=aa*.25;team+=tt*.25;
                     }
-                    int a=0,b=1,c=2;
-                    if(z[a]<z[b]){int t=a;a=b;b=t;}if(z[b]<z[c]){int t=b;b=c;c=t;}if(z[a]<z[b]){int t=a;a=b;b=t;}
-                    double rr=0,gg=0,bb=0,aa=0,tt=0;
-                    for(int n=0;n<3;n++)
-                    {
-                        int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;var v=samples[k];double remain=1-v.Alpha;
-                        rr=v.Red+rr*remain;gg=v.Green+gg*remain;bb=v.Blue+bb*remain;tt=v.Team+tt*remain;aa=v.Alpha+aa*remain;
-                    }
-                    red+=rr*.25;green+=gg*.25;blue+=bb*.25;alpha+=aa*.25;team+=tt*.25;
+                    double final=alpha+shadow[py*width+px]/255.0*(1-alpha);int index=((py-top)*w+px-left)*4;
+                    if(final<=0)continue;
+                    // Match the established finishing path: encode the body first,
+                    // then alpha-composite it over black shadow in encoded RGB.
+                    if(alpha>0)
+                    { double share=alpha/final;colour[index]=B(Encoded(red/alpha)*share);colour[index+1]=B(Encoded(green/alpha)*share);colour[index+2]=B(Encoded(blue/alpha)*share); }
+                    colour[index+3]=mask[index+3]=B(final*255);mask[index]=B(255*team/final);mask[index+1]=B(189.84+2.23457*(py-groundY));
                 }
-                double final=alpha+shadow[py*width+px]/255.0*(1-alpha);int index=((py-top)*w+px-left)*4;
-                if(final<=0)continue;
-                // Match the established finishing path: encode the body first,
-                // then alpha-composite it over black shadow in encoded RGB.
-                if(alpha>0)
-                { double share=alpha/final;colour[index]=B(Encoded(red/alpha)*share);colour[index+1]=B(Encoded(green/alpha)*share);colour[index+2]=B(Encoded(blue/alpha)*share); }
-                colour[index+3]=mask[index+3]=B(final*255);mask[index]=B(255*team/final);mask[index+1]=B(189.84+2.23457*(py-groundY));
             }
             return new ComposedFrame(w,h,left,top,colour,mask);
         }
