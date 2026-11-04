@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace ByzantineCataphractVariants
@@ -24,6 +25,7 @@ namespace ByzantineCataphractVariants
             internal int Length=>layer.pixels.Length/2;
             internal float this[int index]
             {
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
                 get
                 {
                     if((uint)index>=(uint)Length)throw new IndexOutOfRangeException();
@@ -41,6 +43,7 @@ namespace ByzantineCataphractVariants
         // Decode one covered-canvas sample once. The compositor reuses this
         // value for depth sorting and blending instead of decoding each channel
         // repeatedly through the diagnostic-compatible read-only Values view.
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal PixelSample ReadPixel(int index)
         {
             if((uint)index>=(uint)Values.Length||index%6!=0)throw new IndexOutOfRangeException();
