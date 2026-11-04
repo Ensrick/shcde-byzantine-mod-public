@@ -8,6 +8,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -16,6 +17,7 @@ import traceback
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 MAX_REPORT_BYTES = 2*2**20
+MAX_CATALOGUE_JOB_BYTES = 7*2**29  # Existing 3.5GiB producer hard cap; never enlarged here.
 SHADOW_PROJECTION = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
 
 
@@ -33,7 +35,20 @@ def publish(path, value):
     raw = (json.dumps(value, indent=2, allow_nan=False)+"\n").encode()
     need(len(raw) <= MAX_REPORT_BYTES, "Full catalogue diagnostic exceeds2MiB")
     temporary = path.with_suffix(path.suffix+".pending")
-    temporary.write_bytes(raw); temporary.replace(path)
+    with temporary.open("wb") as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def start_budget(path):
+    """Read only after the maintained runner has awaited/validated START."""
+    path = Path(path)
+    need(path.is_file() and path.stat().st_size <= 65536, "Bounded validated START required")
+    value = json.loads(path.read_text(encoding="utf-8"))
+    limit = value.get("jobCommitLimitBytes") if type(value) is dict else None
+    need(type(limit) is int and 0 < limit <= MAX_CATALOGUE_JOB_BYTES,
+        "Full catalogue START must preserve the existing3.5GiB whole-Job cap")
+    return limit
 
 
 def spec_from_capture(cap, expected_cases):
@@ -186,12 +201,15 @@ class CaptureCloseLease:
 class CatalogueExperiment:
     def __init__(self, cap, out, cases, frames, np, native, quantize, stage, *, mode,
                  reuse_cycle=False, geometry_controls=False, backend_scope_factory=None,
-                 backend_pre_close=None, **options):
+                 backend_pre_close=None, expected_job_limit_bytes=None, **options):
         need(mode == "pbr2x" and cap.full_source and len(cases) == 74 and len(cap.sources) == 170
             and not reuse_cycle and not geometry_controls and backend_scope_factory is None and not options,
             "Explicit full-source single-pose no-render catalogue gate required")
+        need(type(expected_job_limit_bytes) is int and 0 < expected_job_limit_bytes <= MAX_CATALOGUE_JOB_BYTES,
+            "Validated START hard-Job cap required for catalogue producer")
         self.cap, self.out, self.cases, self.frames = cap, Path(out), tuple(cases), frames
         self.np, self.stage = np, stage
+        self.expected_job_limit_bytes = expected_job_limit_bytes
 
     def run(self):
         import bpy
@@ -216,12 +234,19 @@ class CatalogueExperiment:
                 color_union=len(census["color_union"]), shadow_only_sources=len(census["color_omitted_sources"]))
             began = time.monotonic(); spec = spec_from_capture(cap, self.cases)
             timings["spec_seconds"] = time.monotonic()-began
+            budget = api.SceneMemoryBudget.from_sample(expected_job_limit_bytes=self.expected_job_limit_bytes,
+                sample=self.stage.sample())
             builder = api.CatalogueBuilder(bpy, self.np, spec); lease.attach(builder)
             self.stage("before_full_catalogue_build")
             began = time.monotonic(); result["build"] = builder.build()
             timings["native_copy_seconds"] = time.monotonic()-began
             self.stage("before_full_catalogue_write")
-            began = time.monotonic(); manifest = builder.write(self.out/"FROZEN_FULL_CATALOGUE.blend")
+            def retain_estimate(resources):
+                publish(self.out/"CATALOGUE_RESOURCE_ESTIMATE.json", resources)
+                result["resource_estimate"] = dict(file="CATALOGUE_RESOURCE_ESTIMATE.json",
+                    sha256=digest(resources))
+            began = time.monotonic(); manifest = builder.write(self.out/"FROZEN_FULL_CATALOGUE.blend",
+                memory_budget=budget, estimate_callback=retain_estimate)
             timings["union_witness_and_write_seconds"] = time.monotonic()-began
             raw = (native.canonical(manifest)+"\n").encode()
             need(len(raw) <= native.MAX_NUMERIC_BYTES, "Full catalogue manifest exceeds128MiB")
@@ -252,7 +277,8 @@ class CatalogueExperiment:
                     maximum_case_objects=max(len(case.bindings) for case in spec.cases),
                     materials=len(manifest["material_names"]), images=len(manifest["fields"]["images"]),
                     coordinates=len(spec.coordinates), image_payload_bytes=sum(row["bytes"] for row in manifest["fields"]["images"].values()),
-                    conservative_native_input_bytes=manifest["conservative_input_bytes"]),
+                    scene_bytes_estimate=manifest["resources"]["estimate"]["scene_bytes_estimate"],
+                    native_file_limit_bytes=manifest["resources"]["native_file_limit_bytes"]),
                 actual_source_thread_policy=manifest["fields"]["policy"]["render"]["threads"],
                 consumer_thread_bridge="UNQUALIFIED: preserve recorded CPU policy; no GPU rebase",
                 capture_bindings_sha256=bindings["sha256"])
@@ -291,6 +317,7 @@ class CatalogueExperiment:
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--full-inventory", action="store_true")
+    parser.add_argument("--start-token", required=True, type=Path)
     for key in ("hybrid1x", "reuse-cycle", "geometry-controls"):
         parser.add_argument("--"+key, action="store_true")
     parser.add_argument("--allocator-cache", default="off")
@@ -298,7 +325,9 @@ def main():
     need(args.full_inventory and not args.hybrid1x and not args.reuse_cycle and not args.geometry_controls
         and args.allocator_cache == "off", "Full catalogue requires one native PBR pose and no allocator/render controls")
     from hybrid_batch_probe import main as run
-    return run(experiment_factory=CatalogueExperiment, extra_sources=(Path(__file__), HERE/"frozen_catalogue.py",
+    def experiment_factory(*positional, **options):
+        return CatalogueExperiment(*positional, expected_job_limit_bytes=start_budget(args.start_token), **options)
+    return run(experiment_factory=experiment_factory, extra_sources=(Path(__file__), HERE/"frozen_catalogue.py",
         HERE/"frozen_pose.py", HERE/"frozen_shader_fields.py", SHADOW_PROJECTION))
 
 

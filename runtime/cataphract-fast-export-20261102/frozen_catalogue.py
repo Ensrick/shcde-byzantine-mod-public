@@ -13,10 +13,114 @@ from pathlib import Path
 import frozen_pose as native
 
 SCHEMA = "cat-frozen-catalogue-input/1"
+RESOURCE_SCHEMA = "cat-frozen-catalogue-input/2"
 MAX_OBJECTS = 256
 MAX_CASES = 78  # 74 color cases plus four original whole-assembly shadow definitions.
 MAX_MATERIALS = native.MAX_MATERIALS
 CATALOGUE_CASE = "__canonical_catalogue__"
+
+
+@dataclass(frozen=True)
+class SceneMemoryBudget:
+    """Producer admission against an observed hard Job, never a consumer claim."""
+    expected_job_limit_bytes: int
+    actual_job_limit_bytes: int
+    baseline_job_peak_commit_bytes: int
+
+    def __post_init__(self):
+        values = (self.expected_job_limit_bytes, self.actual_job_limit_bytes,
+            self.baseline_job_peak_commit_bytes)
+        native.require(all(type(value) is int and value > 0 for value in values)
+            and self.expected_job_limit_bytes == self.actual_job_limit_bytes
+            and self.baseline_job_peak_commit_bytes <= self.actual_job_limit_bytes,
+            "Observed whole-Job baseline and hard limit must match START")
+
+    @classmethod
+    def from_sample(cls, *, expected_job_limit_bytes, sample):
+        native.require(type(sample) is dict, "Actual pre-copy whole-Job sample required")
+        return cls(expected_job_limit_bytes, sample.get("job_limit_bytes"),
+            sample.get("job_peak_commit_bytes"))
+
+    def projection(self, scene_estimate_bytes):
+        native.require(type(scene_estimate_bytes) is int and scene_estimate_bytes > 0,
+            "Positive complete conservative Scene estimate required")
+        return dict(expected_job_limit_bytes=self.expected_job_limit_bytes,
+            actual_job_limit_bytes=self.actual_job_limit_bytes,
+            baseline_job_peak_commit_bytes=self.baseline_job_peak_commit_bytes,
+            scene_bytes_estimate=scene_estimate_bytes,
+            projected_job_peak_commit_bytes=self.baseline_job_peak_commit_bytes+scene_estimate_bytes)
+
+    def admit(self, scene_estimate_bytes):
+        # The estimate already contains the historical fourfold geometry
+        # allowance. Applying that multiplier again would change its units.
+        result = self.projection(scene_estimate_bytes)
+        native.require(result["projected_job_peak_commit_bytes"] <= self.actual_job_limit_bytes,
+            "Conservative Scene allocation exceeds observed whole-Job headroom")
+        return result
+
+
+def resource_estimate(fields, material_count, object_count):
+    """Recompute the original allocation formula; aliases remain counted.
+
+    Equal receipt signatures are diagnostics, not proof of shared native
+    storage. In particular UV and generic attribute witnesses stay intact.
+    """
+    native.require(type(fields) is dict and type(fields.get("objects")) is dict
+        and type(fields.get("materials")) is dict and type(fields.get("images")) is dict
+        and type(material_count) is int and material_count == len(fields["materials"])
+        and 0 < material_count <= MAX_MATERIALS and type(object_count) is int
+        and object_count == len(fields["objects"]) and object_count > 0,
+        "Exact Scene object/material counts required for allocation estimate")
+    geometry, duplicate_groups = [], []
+    for name, row in sorted(fields["objects"].items()):
+        signatures = {}
+        def visit(value, path):
+            if type(value) is dict:
+                if all(key in value for key in ("count", "width", "dtype")):
+                    native.require(type(value["count"]) is int and value["count"] >= 0
+                        and type(value["width"]) is int and value["width"] > 0
+                        and value["dtype"] in ("float32", "int32", "bool"),
+                        "Typed bounded numeric field receipt required")
+                    size = native._field_bytes(value)
+                    signature = (value["count"], value["width"], value["dtype"], value.get("sha256"))
+                    signatures.setdefault(signature, []).append((path, size))
+                    return
+                for key, child in sorted(value.items()): visit(child, path+"/"+str(key))
+            elif type(value) is list:
+                for i, child in enumerate(value): visit(child, path+"/"+str(i))
+        visit(row, "")
+        geometry.append(dict(object=name, numeric_field_bytes=native._field_bytes(row),
+            numeric_fields=sum(len(paths) for paths in signatures.values())))
+        for signature, paths in signatures.items():
+            if len(paths) > 1 and signature[3] is not None:
+                duplicate_groups.append(dict(object=name, count=signature[0], width=signature[1],
+                    dtype=signature[2], sha256=signature[3], paths=[path for path, size in paths],
+                    repeated_witness_bytes=(len(paths)-1)*paths[0][1]))
+    image_groups = {}
+    for name, row in sorted(fields["images"].items()):
+        native.require(type(row["bytes"]) is int and row["bytes"] >= 0
+            and type(row["sha256"]) is str, "Packed image payload receipt required")
+        image_groups.setdefault((row["bytes"], row["sha256"]), []).append(name)
+    raw = native._field_bytes(fields["objects"])
+    images = sum(row["bytes"] for row in fields["images"].values())
+    components = dict(base_bytes=32*2**20, geometry_numeric_field_bytes=raw,
+        geometry_allocation_multiplier=4, geometry_allocation_bytes=4*raw,
+        packed_image_payload_bytes=images, material_overhead_bytes=material_count*65536,
+        object_overhead_bytes=object_count*32768)
+    total = (components["base_bytes"]+components["geometry_allocation_bytes"]+images
+        +components["material_overhead_bytes"]+components["object_overhead_bytes"])
+    return dict(schema="cat-catalogue-scene-estimate/1", components=components,
+        scene_bytes_estimate=total, material_count=material_count, object_count=object_count,
+        packed_image_count=len(fields["images"]), geometry_fields=geometry,
+        duplicate_field_diagnostics=dict(groups=len(duplicate_groups),
+            repeated_witness_bytes=sum(row["repeated_witness_bytes"] for row in duplicate_groups),
+            examples=duplicate_groups[:16], estimate_deduplication_performed=False),
+        packed_image_diagnostics=dict(unique_payload_signatures=len(image_groups),
+            unique_signature_bytes=sum(key[0] for key in image_groups),
+            duplicate_payload_groups=[dict(bytes=key[0], sha256=key[1], images=names)
+                for key, names in sorted(image_groups.items()) if len(names) > 1],
+            native_id_deduplication_performed=False),
+        scope="Conservative producer Scene allocation; serialized size and consumer RAM are separate")
 
 
 def digest(value):
@@ -35,9 +139,13 @@ def validate_manifest(value):
     """Validate the sealed plain-data contract without touching native RNA."""
     value = native.bounded(json.loads(native.canonical(value)))
     required = {"schema", "native", "scene_name", "file", "fields", "cases", "object_aliases",
-        "material_names", "conservative_input_bytes", "catalogue_sha256",
+        "material_names", "catalogue_sha256",
         "quality_equivalence_verified", "complete_bank", "installed"}
-    native.require(type(value) is dict and set(value) == required and value["schema"] == SCHEMA,
+    native.require(type(value) is dict and value.get("schema") in (SCHEMA, RESOURCE_SCHEMA),
+        "Exact catalogue schema required")
+    legacy = value["schema"] == SCHEMA
+    required.add("conservative_input_bytes" if legacy else "resources")
+    native.require(set(value) == required,
         "Exact catalogue schema required")
     recorded = value.pop("catalogue_sha256")
     native.require(type(recorded) is str and len(recorded) == 64 and digest(value) == recorded,
@@ -85,9 +193,29 @@ def validate_manifest(value):
         and type(file["bytes"]) is int and 0 < file["bytes"] <= native.MAX_INPUT_BYTES
         and type(file["sha256"]) is str and len(file["sha256"]) == 64
         and all(c in "0123456789abcdef" for c in file["sha256"]), "Bounded native file pin required")
-    native.require(type(value["conservative_input_bytes"]) is int
-        and 0 < value["conservative_input_bytes"] <= native.MAX_INPUT_BYTES,
-        "Bounded conservative input allocation required")
+    if legacy:
+        native.require(type(value["conservative_input_bytes"]) is int
+            and 0 < value["conservative_input_bytes"] <= native.MAX_INPUT_BYTES,
+            "Bounded conservative input allocation required")
+    else:
+        resources = value["resources"]
+        native.require(type(resources) is dict
+            and set(resources) == {"estimate", "admission", "native_file_limit_bytes"}
+            and type(resources["native_file_limit_bytes"]) is int
+            and resources["native_file_limit_bytes"] == native.MAX_INPUT_BYTES,
+            "Exact separate Scene/file resource contract required")
+        estimate = resource_estimate(fields, len(names), len(fields["objects"]))
+        native.require(native.canonical(resources["estimate"]) == native.canonical(estimate),
+            "Recomputed Scene allocation estimate differs")
+        admission = resources["admission"]
+        native.require(type(admission) is dict and set(admission) == {
+            "expected_job_limit_bytes", "actual_job_limit_bytes", "baseline_job_peak_commit_bytes",
+            "scene_bytes_estimate", "projected_job_peak_commit_bytes"},
+            "Exact producer admission with pre-copy baseline required")
+        budget = SceneMemoryBudget(admission["expected_job_limit_bytes"], admission["actual_job_limit_bytes"],
+            admission["baseline_job_peak_commit_bytes"])
+        native.require(native.canonical(admission) == native.canonical(budget.admit(estimate["scene_bytes_estimate"])),
+            "Recomputed whole-Job admission differs")
     return value
 
 
@@ -197,28 +325,42 @@ class CatalogueBuilder(native.FrozenPoseBuilder):
             union_material_roots=len(self.materials))
         return result
 
-    def write(self, path):
+    def write(self, path, *, memory_budget=None, estimate_callback=None):
         native.require(self.built, "Catalogue builder is not complete")
         path = Path(path).resolve()
         native.require(path.suffix.lower() == ".blend" and not path.exists()
             and path.is_relative_to(native.WORK_ROOT.resolve()), "Fresh owned-work native file required")
         self.owner.preflight()
         fields = catalogue_fields(self.bpy, self.np, self.scene, self.materials)
-        estimated = (32*2**20 + 4*native._field_bytes(fields["objects"])
-            + sum(row["bytes"] for row in fields["images"].values())
-            + len(self.materials)*65536 + len(self.scene.objects)*32768)
-        native.require(estimated <= native.MAX_INPUT_BYTES, "Catalogue exceeds native512MiB input bound")
+        estimate = resource_estimate(fields, len(self.materials), len(self.scene.objects))
+        estimated = estimate["scene_bytes_estimate"]
+        native.require(memory_budget is None or type(memory_budget) is SceneMemoryBudget,
+            "Explicit observed Scene memory budget required")
+        resources = dict(estimate=estimate, admission=memory_budget.projection(estimated)
+            if memory_budget is not None else None, native_file_limit_bytes=native.MAX_INPUT_BYTES)
+        if estimate_callback is not None:
+            native.require(callable(estimate_callback), "Callable durable estimate observer required")
+            estimate_callback(json.loads(native.canonical(resources)))
+        if memory_budget is None:
+            native.require(estimated <= native.MAX_INPUT_BYTES, "Catalogue exceeds native512MiB input bound")
+        else:
+            resources["admission"] = memory_budget.admit(estimated)
         self.bpy.data.libraries.write(str(path), {self.scene, *self.materials.values()},
             fake_user=False, compress=True, path_remap="NONE")
         native.require(path.is_file() and 0 < path.stat().st_size <= native.MAX_INPUT_BYTES,
             "Native catalogue output absent or exceeds512MiB")
-        value = seal(dict(schema=SCHEMA, native=self.native, scene_name=self.scene.name,
+        value = dict(schema=SCHEMA if memory_budget is None else RESOURCE_SCHEMA,
+            native=self.native, scene_name=self.scene.name,
             file=dict(bytes=path.stat().st_size, sha256=native._file_sha(path)), fields=fields,
             cases=self.cases, object_aliases={source.name: self.objects[native.pointer(source)].name
                 for source in self.spec.objects},
-            material_names=sorted(m.name for m in self.materials.values()), conservative_input_bytes=estimated,
-            quality_equivalence_verified=False, complete_bank=False, installed=False))
-        return validate_manifest(value)
+            material_names=sorted(m.name for m in self.materials.values()),
+            quality_equivalence_verified=False, complete_bank=False, installed=False)
+        if memory_budget is None:
+            value["conservative_input_bytes"] = estimated
+        else:
+            value["resources"] = resources
+        return validate_manifest(seal(value))
 
 
 @dataclass(frozen=True)

@@ -6,6 +6,7 @@ It performs no rendering, source-actor loading, game changes or art promotion.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -34,7 +35,10 @@ def publish(path, value):
     raw = (json.dumps(value, indent=2, allow_nan=False) + "\n").encode("utf-8")
     need(len(raw) <= MAX_RECEIPT_BYTES, "Catalogue API receipt exceeds2MiB")
     temporary = path.with_suffix(path.suffix + ".pending")
-    temporary.write_bytes(raw)
+    with temporary.open("wb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
     temporary.replace(path)
 
 
@@ -106,13 +110,14 @@ def make_source(bpy, np, cycles, out):
     return Source(bpy, np, cycles, out)
 
 
-def run_fixture(bpy, np, cycles, out, stage):
+def run_fixture(bpy, np, cycles, out, stage, *, memory_limit_bytes=None):
     import frozen_pose as native
     import frozen_catalogue as api
     from frozen_pose_probe import native_state, cycles_registration, texture_file_state
 
     result = dict(schema="cat-frozen-catalogue-api/1", complete=False, errors=[], cleanup_errors=[],
         stage="entry", source_assets_loaded=False, synthetic_fixture_image=True,
+        scene_resource_budget_enabled=memory_limit_bytes is not None,
         render_attempts=0, quality_equivalence_verified=False, complete_bank=False, installed=False,
         case_order=list(ORDER), coverage="Three disjoint synthetic objects, four material roots, one packed PNG")
     source = builder = loader = None
@@ -150,12 +155,27 @@ def run_fixture(bpy, np, cycles, out, stage):
         spec = api.CatalogueSpec(source.scene, tuple(source.mesh_objects), cases,
             lights=tuple(source.lights), extra_materials=(source.extra_material,), name="CAT_Catalogue_API")
         at("catalogue.before_builder")
+        memory_budget = None
+        if memory_limit_bytes is not None:
+            need(type(memory_limit_bytes) is int and 0 < memory_limit_bytes <= MAX_JOB_BYTES,
+                "Explicit scene budget requires the unchanged native fixture hard Job limit")
+            memory_budget = api.SceneMemoryBudget.from_sample(
+                expected_job_limit_bytes=memory_limit_bytes, sample=stage.sample())
         builder = api.CatalogueBuilder(bpy, np, spec)
         result["builder_build"] = builder.build()
         extra_name = builder.materials[source.extra_material.as_pointer()].name
         native_path = out / "FROZEN_CATALOGUE.blend"
         at("catalogue.before_write")
-        manifest = builder.write(native_path)
+        if memory_budget is None:
+            manifest = builder.write(native_path)
+        else:
+            def retain_estimate(estimate):
+                # The writer invokes this before admission. The actual estimate
+                # remains durable even if the unchanged hard Job guard refuses.
+                publish(out / "SCENE_RESOURCE_ESTIMATE.json", estimate)
+                result["scene_resource_estimate_sha256"] = digest(estimate)
+            manifest = builder.write(native_path, memory_budget=memory_budget,
+                estimate_callback=retain_estimate)
         need("case_fields" not in manifest and set(manifest["cases"]) == set("ABC")
             and len(manifest["fields"]["materials"]) == 4 and len(manifest["fields"]["images"]) == 1,
             "Expected one union witness, three cases, four material roots and one image")
@@ -268,6 +288,8 @@ def main():
     for name in ("start-token", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--scene-resource-budget", action="store_true",
+        help="Opt in to v2 scene-memory admission; serialized native-file cap and Job remain unchanged.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else None)
     from hybrid_batch_probe import pin_sources, current_memory_sampler, StageLog
     from assembly_probe import await_budget
@@ -292,7 +314,8 @@ def main():
         "Pinned background Blender4.4.0/05377985c527 required")
     official = official_signature(bpy, cycles)
     stages = StageLog(out / "stages.jsonl", sample, max_rows=96)
-    result = run_fixture(bpy, np, cycles, out, stages)
+    result = run_fixture(bpy, np, cycles, out, stages,
+        memory_limit_bytes=budget if args.scene_resource_budget else None)
     try:
         loaded = [Path(module.__file__).resolve() for module in tuple(sys.modules.values())
             if isinstance(getattr(module, "__file__", None), str)

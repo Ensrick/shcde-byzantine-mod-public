@@ -1,8 +1,10 @@
 """Full capture adapter and source-close lease controls; no Blender emulation."""
 from types import SimpleNamespace as NS
 import ast
+import json
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 import full_catalogue_probe as subject
@@ -67,6 +69,51 @@ class Borrower:
 
 
 class FullCatalogueTests(unittest.TestCase):
+    def test_start_budget_keeps_actual_existing_cap_and_rejects_invalid_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/"START.json"
+            path.write_text(json.dumps(dict(jobCommitLimitBytes=subject.MAX_CATALOGUE_JOB_BYTES)), encoding="utf-8")
+            self.assertEqual(subject.start_budget(path), 7*2**29)
+            for limit in (True, 0, -1, 3.5*2**30, subject.MAX_CATALOGUE_JOB_BYTES+1, None):
+                path.write_text(json.dumps(dict(jobCommitLimitBytes=limit)), encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "existing3.5GiB"):
+                    subject.start_budget(path)
+            path.write_bytes(b" "*65537)
+            with self.assertRaisesRegex(RuntimeError, "Bounded"):
+                subject.start_budget(path)
+
+    def test_full_export_records_budget_before_constructing_native_borrower(self):
+        # Execute the maintained run method up to a deliberately failing
+        # builder constructor; no fake native geometry or fidelity claim.
+        from unittest.mock import patch
+        import frozen_catalogue as api
+        events = []
+        cap, cases = capture()
+        cap.snapshot = lambda frame: None
+        cap.restore_single = lambda: None
+        cap.facing = lambda facing: None
+        prior_close = lambda: dict(complete=True)
+        cap.close = prior_close
+        cap.verify = lambda: dict(original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged=True)
+        class Stage:
+            def __call__(self, key): pass
+            def sample(self):
+                events.append("precopy_sample")
+                return dict(job_limit_bytes=2*2**30, job_peak_commit_bytes=200*2**20)
+        def refuse_builder(*arguments):
+            events.append("native_copy_constructor")
+            raise RuntimeError("bounded constructor stop")
+        with tempfile.TemporaryDirectory() as directory, patch.dict("sys.modules", {"bpy": NS()}), \
+                patch.object(api, "CatalogueBuilder", refuse_builder):
+            experiment = subject.CatalogueExperiment(cap, directory, cases, {96: 96}, None, None, None,
+                Stage(), mode="pbr2x", expected_job_limit_bytes=2*2**30)
+            result = experiment.run()
+        self.assertEqual(events, ["precopy_sample", "native_copy_constructor"])
+        self.assertFalse(result["complete"])
+        self.assertIn("bounded constructor stop", result["errors"][0])
+        self.assertIs(cap.close, prior_close)
+        self.assertEqual(result["cleanup_errors"], [])
+
     def test_actual_shape_maps_170_sources_74_colors_four_shadow_definitions(self):
         cap, keys = capture()
         before = [(key, set(case["objects"]), dict(case["slots"])) for key, case in cap.base_cases.items()]
