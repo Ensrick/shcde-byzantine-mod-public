@@ -4,7 +4,64 @@
 fast-export candidate has been installed. The stopped export and its233/1504 poses,
 source scenes, approved actions and appearances are preserved.
 
-## Closed controls and full catalogue, 2026-11-04
+## Latest closed gates and remaining blockers, 2026-11-04
+
+Corrected full CPU producer201802 (sourceaf88f0278d4cb779b2d885ccfaeadf9fa82a00b0)
+retains the pre-facing authority missing from194332:330374byte sealed JSON plus
+19258698byte binary (10705512point bytes,8470884triangle bytes). Capturing it
+took0.812s. Native catalogue99825945bytes, SHA256
+`4e9d9196fb626fa5c23ab5523e950d7b258f3476f9fb913efcb38dca0a553e7f`.
+All79 code pins,170sources/78tables/412materials/59images/22coordinates,
+original-source guard(max0) and cleanup pass. Supervision232.756s; working-set
+peak2300645376bytes; Job peak2331119616bytes under the same3.5GiB cap. Audit
+`FULL_FRAME_201802_CLOSED_READBACK.json` SHA256
+`f9196f81a9895d995f7c57afccad56c96140b993a64d03213cabdc833af88cf4`.
+
+Reader gates remain incomplete.202840 refused before assets because the worker
+lacked a Blender script module-path bootstrap;628b fixes this with a cold-entry
+regression.203419 loaded the archive but refused the working Scene reference.
+Native tiny204747 proves Scene.copy remaps a self-referencing RenderLayers node
+to the copied Scene;6a7cdc implements that exact contract.205637 then refused
+`NodeOutputFileSlotFile.name`, an invalid RNA property. It ran68.094s, no GPU
+query/render, cleanup errors empty. The next gate exercises the whole actual
+Snapshot.load on a tiny native bundle before any further full retry. Original
+201802 input pins and all failed source/logs remain preserved. These failures
+are not RAM exhaustion and establish no full GPU throughput or quality result.
+
+The CPU1/CLI2 role pair202233/202517 passes: strict default rejects exactly
+`policy.render.threads`1-to2, cleans up, then the explicit supervised role loads
+the same file with all other fields exact and zero policy RNA writes. Original
+manifest/file hashes remain unchanged. Pair audit SHA256
+`a78696909dd2f03ea0ac504922052fcb4a04d1e43504153339373ddac7db8433`.
+
+Native typed-Mesh fixture204417(sourcef121e94b6367a9eb90f5532d35b1ac86df783d7e)
+passes62fields across four tiny meshes, source-defined B-to-A updates, byte-color
+linear/sRGB values, packed/derived normals, UVs, both texspace modes and actual
+foreign-borrower refusal.40native writes/4flushes,17full/106local guards; all
+source/factory cleanup exact. Working set178708480bytes, Job196468736bytes.
+Worker0.047s/supervision10.770s; coarse sub-span timers must not be called zero
+cost. Audit SHA256
+`bf9525adc84d96f101e9a670634924ed39a9de231346cf3c55a20512786dfd82`.
+This is not the full170-source/237-cohort refresh or animation coverage.
+
+Separate DDS batch pilot210453(sourcef384c42acc5347e6000d00073ee67ea14cbf3f3a)
+preserves complete bytes for all four files versus both isolated single encodes
+and old production DDS outputs. Both cohorts pass the same301frame gates.
+Encoder wall2.963400-to1.924675s(35.05% shorter); validation5.0831/5.1147s.
+Worker16.1577s/supervisor20.6623s; Job768876544bytes under3GiB. All source,
+encoder, shader, input and output bookends pass. Fixed singles-then-batch order,
+four textures only; no full-pipeline extrapolation or production change. Audit
+SHA256`d6af94eb440499855d0c90e3a67f87cf2867a08d80be93737ce5af5140eda19a`.
+
+The full cosmetic CATV1 path uses HDR half/depth/team CLY components and CPU
+composition, unlike the installed whole-appearance DDS bank. Direct BC7 UNORM
+conversion would lose its data. Retained233-phase census projects roughly41.2GB
+of compressed CLY/CSH for1504phases, based mostly on walk phases; it is not a
+measured full-bank bound. NativeLayer packed-storage experiments preserve all
+49.8million raw values and13248composition outputs, but regress CPU and remain
+unpromoted/uninstalled. A separate immutable shared-cache approach is pending.
+
+## Earlier closed controls and full catalogue, 2026-11-04
 
 The fresh-unit scope is17actions,1504phases,8facings and all approved cosmetics.
 The full colour workload is74component cases/592views per phase,890368views

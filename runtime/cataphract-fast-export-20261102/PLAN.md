@@ -9,10 +9,25 @@ updates must be much faster. A cached edit is not a substitute for this target.
 
 The full CPU catalogue now exports all170 evaluated source objects and78 case
 tables (74color cases plus4original shadow definitions) into one95.2MiB native
-file. The closed producer took228.986s with2.140GiB peak working memory and
-2.160GiB peak Job commit. All source/ownership checks passed. Fresh-process
+file. The corrected producer201802 also seals exact original pre-facing
+transforms/camera plus19.3MB of typed point/triangle data. It took232.756s with
+2.143GiB peak working memory and2.171GiB peak Job commit. Source/ownership checks
+passed. Fresh-process
 reload, complete native-pixel equivalence, animation streaming and full-bank
 throughput remain separate gates; this file is not a completed unit export.
+
+The full compact reader is not qualified yet. Its cold entry and Scene.copy
+self-reference defects are reproduced/corrected; a file-output slot RNA error
+remains under a new actual tiny Snapshot.load fixture. Keep its failed runs and
+original input hashes; do not repeat full actor trials for untested RNA setup.
+The CPU1-to-CLI2 one-effective-thread-field bridge is natively qualified without
+changing any art field or the sealed archive. No full GPU render has passed.
+
+The bounded numeric pose channel and native Mesh endpoint pass a four-Mesh
+actual API test, including custom normals, byte colors, ownership refusal and
+cleanup. The next gate is real96/97/96 across170 sources and237 owned cohorts.
+Incremental packet keys/store/exporter and a runnable cache pilot are committed,
+with native acceptance still pending the full reader/render prerequisites.
 
 The retained-geometry native API control avoids repeated bottom-level BVH
 builds using changed-only ray visibility and two camera-only keepers per mesh.
