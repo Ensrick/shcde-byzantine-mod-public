@@ -40,9 +40,15 @@ class Boundary:
 
     def snapshot(self):
         self.samples += 1
-        sample = dict(availablePhysical=13*subject.GIB, processAvailableCommit=30*subject.GIB,
+        sample = dict(schema='cat-native-memory-probe/1', monotonicSeconds=self.now, querySeconds=0.,
+                      totalPhysical=32*subject.GIB, availablePhysical=17*subject.GIB,
+                      processCommitLimit=40*subject.GIB, processAvailableCommit=30*subject.GIB,
+                      systemCommitLimit=40*subject.GIB, systemCommitTotal=10*subject.GIB,
                       systemAvailableCommit=30*subject.GIB, scopeProcessCount=self.scope)
-        if self.low and (self.root/'run/START').exists(): sample[self.low] = 4*subject.GIB-1
+        if self.low and (self.root/'run/START').exists():
+            sample[self.low] = 8*subject.GIB-1
+            if self.low=='systemAvailableCommit':
+                sample['systemCommitTotal']=sample['systemCommitLimit']-sample[self.low]
         return sample
 
     def processes(self):
@@ -98,6 +104,12 @@ class Boundary:
         return subject.PilotSupervisor(self.root/'run', worker, **args)
 
 
+def install_released_hold(case, root):
+    hold=root/'released_hold.json'
+    hold.write_text(json.dumps(dict(schema='cat-export-resource-safety-hold/1',active=False)))
+    gate=patch.object(subject.resource_safety,'HOLD_PATH',hold);gate.start();case.addCleanup(gate.stop)
+
+
 class SupervisorTests(unittest.TestCase):
     def setUp(self):
         subject.WORK.mkdir(parents=True, exist_ok=True)
@@ -105,6 +117,7 @@ class SupervisorTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.here = patch.object(subject, 'HERE', self.root); self.here.start()
         self.boundary = Boundary(self.root)
+        install_released_hold(self, self.root)
 
     def tearDown(self): self.here.stop(); self.temporary.cleanup()
 
@@ -174,11 +187,11 @@ class SupervisorTests(unittest.TestCase):
         for estimate in (None, 3.25):
             with self.subTest(resident_gib=estimate), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
                 root = Path(directory); boundary = Boundary(root); sample = boundary.snapshot
-                boundary.snapshot = lambda: dict(sample(), availablePhysical=8*subject.GIB)
+                boundary.snapshot = lambda: dict(sample(), availablePhysical=12*subject.GIB)
                 with patch.object(subject, 'HERE', root):
                     result = boundary.supervisor(job_gib=5, resident_gib=estimate).run_pilot()
                 self.assertEqual(result['hardJobCommitLimitBytes'], 5*subject.GIB)
-                self.assertEqual(result['admissionCommitRequirementBytes'], 9*subject.GIB)
+                self.assertEqual(result['admissionCommitRequirementBytes'], 13*subject.GIB)
                 self.assertEqual(result['residentEstimateExplicit'], estimate is not None)
                 if estimate is None:
                     self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
@@ -187,21 +200,21 @@ class SupervisorTests(unittest.TestCase):
                 else:
                     self.assertEqual(result['state'], 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
                     self.assertEqual(result['admissionResidentEstimateBytes'], int(3.25*subject.GIB))
-                    self.assertEqual(result['admissionPhysicalRequirementBytes'], int(7.25*subject.GIB))
+                    self.assertEqual(result['admissionPhysicalRequirementBytes'], int(11.25*subject.GIB))
                     self.assertEqual(result['jobBeforeStart']['limitBytes'], 5*subject.GIB)
                     self.assertEqual(result['startToken']['jobCommitLimitBytes'], 5*subject.GIB)
                     self.assertFalse(any('--resident-gib' in arg for arg in result['argv']))
                     self.assertEqual(boundary.events, ['configured', 'assigned', 'affinity', 'started'])
 
     def test_explicit_resident_admission_keeps_both_commit_requirements_and_exact_thresholds(self):
-        requirements = dict(availablePhysical=int(7.25*subject.GIB),
-                            processAvailableCommit=9*subject.GIB, systemAvailableCommit=9*subject.GIB)
+        requirements = dict(availablePhysical=int(11.25*subject.GIB),
+                            processAvailableCommit=13*subject.GIB, systemAvailableCommit=13*subject.GIB)
         for below in (None, *requirements):
             with self.subTest(below=below), tempfile.TemporaryDirectory(dir=subject.WORK) as directory:
                 root = Path(directory); boundary = Boundary(root); sample = boundary.snapshot
                 values = dict(requirements)
                 if below: values[below] -= 1
-                boundary.snapshot = lambda: dict(sample(), **values)
+                boundary.snapshot = lambda: dict(sample(), **values, systemCommitTotal=40*subject.GIB-values['systemAvailableCommit'])
                 with patch.object(subject, 'HERE', root):
                     result = boundary.supervisor(job_gib=5, resident_gib=3.25).run_pilot()
                 if below is None:
@@ -218,7 +231,7 @@ class SupervisorTests(unittest.TestCase):
                     result = boundary.supervisor(job_gib=5, resident_gib=3.25).run_pilot()
                 self.assertTrue(result['startedTokenIssued'])
                 self.assertEqual((result['state'], result['reason']), ('STOPPED_BY_GUARD', 'memory-reserve'))
-                self.assertEqual(result['reserveBytes'], 4*subject.GIB)
+                self.assertEqual(result['reserveBytes'], 8*subject.GIB)
                 self.assertTrue(boundary.closed)
 
     def test_invalid_resident_estimates_refuse_before_start_or_process(self):
@@ -311,7 +324,7 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(saved['blenderThreads'], 1)
         self.assertEqual(saved['affinity'], 20480)
         self.assertEqual(saved['hardJobCommitLimitBytes'], 6*subject.GIB)
-        self.assertEqual(saved['reserveBytes'], 4*subject.GIB)
+        self.assertEqual(saved['reserveBytes'], 8*subject.GIB)
         self.assertEqual(self.boundary.events, ['configured', 'assigned', 'affinity', 'started'])
 
     def test_thread_count_rejects_noninteger_or_unreviewed_values_before_process(self):
@@ -340,7 +353,7 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(saved['cyclesAllocationLog'], result['cyclesAllocationLog'])
         self.assertEqual(self.boundary.events, ['configured', 'assigned', 'affinity', 'started'])
         self.assertEqual(saved['hardJobCommitLimitBytes'], 6*subject.GIB)
-        self.assertEqual(saved['reserveBytes'], 4*subject.GIB)
+        self.assertEqual(saved['reserveBytes'], 8*subject.GIB)
         self.assertEqual(dict(os.environ), before)
 
     def test_logging_argument_is_strict_boolean_before_any_start_or_process(self):
@@ -431,6 +444,7 @@ class PrestartCreditTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix='owned-credit-', dir=subject.WORK)
         self.addCleanup(self.temporary.cleanup)
         self.root, self.ordinal = Path(self.temporary.name), 0
+        install_released_hold(self, self.root)
 
     def run_case(self, *, enabled=True, edit=None, initial_low=False, commit_field=None,
                  running_low=None, stale_after_sample=False, reader_error=None):
@@ -443,9 +457,11 @@ class PrestartCreditTests(unittest.TestCase):
         def sample():
             value = original()
             if not (root/'run/START').exists():
-                value['availablePhysical'] = int((6.9 if initial_low else 6.75 if boundary.spawned else 7.25)*subject.GIB)
+                value['availablePhysical'] = int((10.9 if initial_low else 10.75 if boundary.spawned else 11.25)*subject.GIB)
                 if commit_field:
-                    value[commit_field] = int((9.0 if boundary.spawned else 9.5)*subject.GIB)
+                    value[commit_field] = int((13.0 if boundary.spawned else 13.5)*subject.GIB)
+                    if commit_field=='systemAvailableCommit':
+                        value['systemCommitTotal']=value['systemCommitLimit']-value[commit_field]
                 if stale_after_sample and boundary.spawned: boundary.now += 2.
             return value
         boundary.snapshot = sample
@@ -482,12 +498,12 @@ class PrestartCreditTests(unittest.TestCase):
         self.assertEqual(reads, [True])
         decision = result['preStartAdmission']
         self.assertEqual(decision['physicalCreditBytes'], subject.GIB//2)
-        self.assertEqual(decision['physicalRequirementBytes'], int(6.5*subject.GIB))
+        self.assertEqual(decision['physicalRequirementBytes'], int(10.5*subject.GIB))
         self.assertEqual(decision['commitCreditBytes'], 0)
-        self.assertEqual(decision['commitRequirementBytes'], int(9.25*subject.GIB))
-        self.assertEqual(result['admissionPhysicalRequirementBytes'], 7*subject.GIB)
+        self.assertEqual(decision['commitRequirementBytes'], int(13.25*subject.GIB))
+        self.assertEqual(result['admissionPhysicalRequirementBytes'], 11*subject.GIB)
         self.assertEqual(result['hardJobCommitLimitBytes'], int(5.25*subject.GIB))
-        self.assertEqual(result['reserveBytes'], 4*subject.GIB)
+        self.assertEqual(result['reserveBytes'], 8*subject.GIB)
         self.assertEqual(boundary.events, ['configured', 'assigned', 'affinity', 'started'])
         self.assertFalse(any('--prestart-physical-credit' in part for part in result['argv']))
 
@@ -524,17 +540,16 @@ class PrestartCreditTests(unittest.TestCase):
 
     def test_owned_read_must_still_be_fresh_after_host_sample_and_cancellation_is_not_fallback(self):
         result, _, _ = self.run_case(stale_after_sample=True)
-        self.assertEqual(result['preStartAdmission']['physicalCreditBytes'], 0)
-        result, boundary, _ = self.run_case(reader_error=KeyboardInterrupt())
-        self.assertEqual(result['state'], 'FAILED'); self.assertIn('KeyboardInterrupt', result['error'])
-        self.assertFalse(result['startedTokenIssued']); self.assertTrue(boundary.closed)
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertIn('stale-or-slow-memory-telemetry', result['error'])
+        with self.assertRaises(KeyboardInterrupt): self.run_case(reader_error=KeyboardInterrupt())
 
     def test_physical_credit_never_changes_running_reserve_floors(self):
         for field in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
             result, boundary, _ = self.run_case(running_low=field)
             self.assertTrue(result['startedTokenIssued'])
             self.assertEqual((result['state'], result['reason']), ('STOPPED_BY_GUARD', 'memory-reserve'))
-            self.assertEqual(result['reserveBytes'], 4*subject.GIB); self.assertTrue(boundary.closed)
+            self.assertEqual(result['reserveBytes'], 8*subject.GIB); self.assertTrue(boundary.closed)
 
     def test_mode_is_strict_and_worker_arguments_cannot_enable_it(self):
         root = self.root/'invalid'; root.mkdir(); boundary = Boundary(root)
@@ -579,6 +594,11 @@ class PrestartCreditTests(unittest.TestCase):
 
 
 class JobTests(unittest.TestCase):
+    def setUp(self):
+        temporary=tempfile.TemporaryDirectory(prefix='job-safety-source-')
+        self.addCleanup(temporary.cleanup)
+        install_released_hold(self,Path(temporary.name))
+
     def api(self, bad=False):
         state = types.SimpleNamespace(closed=False, limits=None)
         def set_limits(handle, kind, pointer, length):
@@ -608,6 +628,21 @@ class JobTests(unittest.TestCase):
         with patch.object(subject.support.OwnedJob, '__init__', initialize), self.assertRaisesRegex(RuntimeError, 'readback'):
             subject.CappedJob(6*subject.GIB)
         self.assertTrue(state.closed)
+
+    def test_hold_prevents_even_direct_local_capped_job_native_initialization(self):
+        subject.resource_safety.HOLD_PATH.write_text(json.dumps(dict(schema='cat-export-resource-safety-hold/1',active=True)))
+        with patch.object(subject.support.OwnedJob,'__init__') as native:
+            with self.assertRaises(subject.resource_safety.ResourceSafetyError): subject.CappedJob(subject.GIB)
+        native.assert_not_called()
+
+    def test_closed_job_never_queries_null_callers_current_job(self):
+        api,state=self.api()
+        def initialize(job): job.api=api;job.handle=12
+        with patch.object(subject.support.OwnedJob,'__init__',initialize):
+            job=subject.CappedJob(subject.GIB);job.close()
+            with patch.object(api,'QueryInformationJobObject') as query:
+                with self.assertRaisesRegex(RuntimeError,'NULL/current-Job'): job.usage()
+                query.assert_not_called()
 
 
 if __name__ == '__main__': unittest.main()

@@ -48,6 +48,7 @@ class Tests(unittest.TestCase):
             owner='runtime/cataphract-fast-export-20261102/native_shadow',binary_sha256=hashlib.sha256(self.dll.read_bytes()).hexdigest(),
             source_sha256={n:hashlib.sha256((native/n).read_bytes()).hexdigest() for n in ('batch.c','pillow_polygon.inc','LICENSE.Pillow','build.py')})))
         self.boundary=boundary_source.Boundary(self.root)
+        boundary_source.install_released_hold(self,self.root)
         self.source_calls=[]
 
     def verified_source(self,path,ref):
@@ -74,7 +75,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.boundary.events,['configured','assigned','affinity','started'])
         self.assertTrue(result['bankWriter']);self.assertFalse(result['installed'])
         self.assertEqual(result['hardJobCommitLimitBytes'],subject.MAX_JOB_BYTES)
-        self.assertEqual(result['reserveBytes'],4*supervisor.GIB)
+        self.assertEqual(result['reserveBytes'],8*supervisor.GIB)
         self.assertEqual(result['bankCapabilityBeforeStart']['bank_proof']['mode'],'fresh')
         self.assertEqual(result['startToken']['bankCapabilitySha256'],result['bankCapabilityBeforeStart']['sha256'])
         self.assertEqual(result['argv'][result['argv'].index('--')+1:-2],list(capability.args))

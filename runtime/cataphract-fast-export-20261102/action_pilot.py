@@ -16,6 +16,9 @@ import subprocess
 import sys
 
 HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import resource_safety
+assert Path(resource_safety.__file__).resolve()==HERE/'resource_safety.py'
 ROOT=HERE.parents[1]
 WORK=ROOT/'_work/cataphract-fast-export-20261102'
 NATIVE=ROOT/'_work/cataphract-full-variants-20261028'
@@ -102,13 +105,14 @@ class FiniteBankCapability:
                     phase_end=min(done+self.maximum,item['phases']),file_domain=sorted(allowed)),files
 
     def validate(self,run_root,worker,args,budget,timeout):
+        resource_safety.require_released_hold()
         need(Path(run_root).resolve()==self.run and Path(worker).resolve()==WORKER and tuple(args)==self.args,
              'Finite capability authorizes only its exact action_export worker and canonical arguments')
         need(type(budget) is int and 0<budget<=MAX_JOB_BYTES and type(timeout) in (int,float)
              and math.isfinite(timeout) and 0<timeout<=600,'Finite bank pilot requires<=5.25GiB and<=600seconds')
         need(all(path.resolve()==path for path in self.paths.values()),'Finite-pilot input/output paths changed resolution')
         sources=[self.verify_source(path,self.source_ref) for path in
-                 (HERE/'action_pilot.py',WORKER,HERE/'supervise.py',HERE/'shadow_service.py',
+                 (HERE/'action_pilot.py',WORKER,HERE/'supervise.py',HERE/'resource_safety.py',HERE/'shadow_service.py',
                   HERE/'material_probe.py',HERE/'hybrid_batch_probe.py')]
         if self.action_readback:
             sources.extend(self.verify_source(HERE/name,self.source_ref) for name in (
@@ -166,6 +170,7 @@ def main(argv=None):
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float,default=600.)
     args=parser.parse_args(argv)
+    resource_safety.require_released_hold()
     from supervise import PilotSupervisor
     options={name:getattr(args,name) for name in ('bank','out','scratch','cache','dll','build_manifest','python',
                 'source_ref','action','max_phases','prefix_copy_manifest','action_readback')}

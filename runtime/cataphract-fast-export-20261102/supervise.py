@@ -23,6 +23,9 @@ from datetime import datetime, timezone
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import resource_safety
+assert Path(resource_safety.__file__).resolve() == HERE / 'resource_safety.py'
 ROOT = HERE.parents[1]
 WORK = ROOT / '_work/cataphract-fast-export-20261102'
 SPEED = HERE.parent / 'cataphract-export-speed-20261029'
@@ -54,6 +57,7 @@ def source_pin(path):
 
 class CappedJob(support.OwnedJob):
     def __init__(self, budget):
+        resource_safety.require_released_hold()
         super().__init__()
         try:
             limits = ExtendedLimit()
@@ -73,8 +77,11 @@ class CappedJob(support.OwnedJob):
             raise
 
     def usage(self):
+        handle = self.handle
+        if not handle:
+            raise RuntimeError('Owned Job is already closed; refusing NULL/current-Job query')
         value, returned = ExtendedLimit(), W.DWORD()
-        if not self.api.QueryInformationJobObject(self.handle, 9, C.byref(value), C.sizeof(value), C.byref(returned)):
+        if not self.api.QueryInformationJobObject(handle, 9, C.byref(value), C.sizeof(value), C.byref(returned)):
             raise OSError(C.get_last_error(), 'Read owned pilot Job accounting')
         if returned.value != C.sizeof(value):
             raise RuntimeError('Unexpected owned Job accounting layout')
@@ -87,6 +94,9 @@ class PilotSupervisor:
                  blender_threads=2, cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
                  clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None,
                  physical_prestart_credit=False, prestart_reader=None):
+        resource_safety.require_released_hold()
+        self.policy = resource_safety.DesktopReservePolicy()
+        self.watchdog = None
         if type(blender_threads) is not int or blender_threads not in (1, 2):
             raise ValueError('blender_threads must be the integer1 or2')
         self.blender_threads = blender_threads
@@ -138,25 +148,25 @@ class PilotSupervisor:
         if (type(physical_credit) is not int or not 0 <= physical_credit <= self.resident
                 or physical_credit and (owned is None or not admission or not self.physical_prestart_credit)):
             raise ValueError('Only bounded owned preSTART physical credit is permitted')
+        resource_safety.require_released_hold()
+        if self.watchdog is not None and self.watchdog.check(): return self.watchdog.reason
         if (self.run / 'STOP').exists(): return 'owned-stop'
         if self.clock() >= self.deadline: return 'pilot-timeout'
+        self.policy.validate(sample, self.clock())
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
-        if support.reserve_reasons(sample): return 'memory-reserve'
-        if admission and (sample['availablePhysical'] < self.resident-physical_credit + 4*GIB or
-                any(sample[key] < self.budget + 4*GIB for key in
-                    ('processAvailableCommit', 'systemAvailableCommit'))):
-            return 'insufficient-headroom-for-capped-pilot'
-        return None
+        reason, self.last_reserves = self.policy.reason(sample, self.clock(), resident=self.resident,
+            budget=self.budget, admission=admission, physical_credit=physical_credit)
+        return reason
 
     def prestart_admission(self, child, job, token):
         """Fresh private-resident credit only; unsupported proof keeps old checks."""
         decision = dict(enabled=self.physical_prestart_credit, physicalCreditBytes=0, commitCreditBytes=0,
-            physicalRequirementBytes=self.resident+4*GIB, commitRequirementBytes=self.budget+4*GIB,
             commitCreditReason='Current charged Job commit is unqualified after unsuspended pre-assignment startup')
         if not self.physical_prestart_credit:
             decision['fallbackReason'] = 'explicit-opt-in-disabled'
             decision['hostSample'] = self.probe.snapshot()
+            self.prestart_requirements(decision)
             return decision
         proof = None
         try:
@@ -182,6 +192,7 @@ class PilotSupervisor:
         # Sample host availability after the owned read, then enforce freshness
         # at the actual decision boundary. A failed host query is never retried.
         decision['hostSample'] = self.probe.snapshot()
+        self.prestart_requirements(decision)
         if proof is None:
             return decision
         try:
@@ -200,29 +211,38 @@ class PilotSupervisor:
                     or child.poll() is not None or token.exists() or token.with_name(token.name+'.pending').exists()):
                 raise RuntimeError('Owned current counter identity, freshness, estimate or preSTART boundary differs')
             decision.update(physicalCreditBytes=measured,
-                physicalRequirementBytes=self.resident-measured+4*GIB, fallbackReason=None)
+                physicalRequirementBytes=decision['physicalRequirementBytes']-measured, fallbackReason=None)
         except Exception as error:
             decision['fallbackReason'] = repr(error)
         return decision
 
+    def prestart_requirements(self, decision):
+        reserves = self.policy.validate(decision['hostSample'], self.clock())
+        decision.update(reserves, physicalRequirementBytes=self.resident+reserves['physicalReserveBytes'],
+                        commitRequirementBytes=self.budget+reserves['commitReserveBytes'])
+
     def run_pilot(self):
+        resource_safety.require_released_hold()
         self.run.mkdir(parents=True, exist_ok=False)
         record = dict(schema='cat-fast-pilot-supervision/1', state='STARTING', reason=None, error=None,
                       hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
                       blenderThreads=self.blender_threads,
                       admissionResidentEstimateBytes=self.resident, residentEstimateExplicit=self.resident_explicit,
-                      admissionPhysicalRequirementBytes=self.resident+4*GIB,
-                      admissionCommitRequirementBytes=self.budget+4*GIB,
                       physicalPrestartCreditEnabled=self.physical_prestart_credit,
-                      reserveBytes=4*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
+                      reserveBytes=8*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
+                      reservePolicy='physical=max(8GiB,ceil(totalPhysical/4)); commit=max(8GiB,ceil(systemCommitLimit/5))',
+                      maximumTelemetryAgeSeconds=resource_safety.MAX_SAMPLE_AGE,
+                      maximumTelemetryQuerySeconds=resource_safety.MAX_QUERY_SECONDS,
+                      maximumProgressGapSeconds=resource_safety.MAX_PROGRESS_GAP,
                       counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
                       installed=False, bankWriter=self.bank_capability is not None)
         child, job, samples, outputs = None, None, None, []
+        cancellation, last_job, fatal = None, None, None
         began = self.clock(); self.deadline = began+self.timeout
         try:
             if self.bank_capability is not None:
                 record['bankCapability']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
-            record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker,
+            record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker, Path(resource_safety.__file__).resolve(),
                                   SPEED/'profile_run.py', SPEED/'system_probe.py', support.LEGACY)]
             if self.physical_prestart_credit:
                 record['sources'].append(self.pin(ACCOUNTING_PATH))
@@ -243,6 +263,9 @@ class PilotSupervisor:
                     raise RuntimeError('Parent Job cannot explicitly release this new worker into its capped Job')
                 flags |= subprocess.CREATE_BREAKAWAY_FROM_JOB
             initial = self.probe.snapshot(); record['initialMemory'] = initial
+            reserves = self.policy.validate(initial, self.clock())
+            record.update(reserves, admissionPhysicalRequirementBytes=self.resident+reserves['physicalReserveBytes'],
+                          admissionCommitRequirementBytes=self.budget+reserves['commitReserveBytes'])
             record['reason'] = self.reason(initial, admission=True)
             if record['reason']: return record
             token = self.run/'START'
@@ -253,7 +276,8 @@ class PilotSupervisor:
             environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
                                DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
             job = self.job_factory(self.budget)  # Configure before Popen; membership precedes START.
-            record['jobBeforeLaunch'] = job.usage()
+            cancellation = resource_safety.OwnedJobCancellation(job.close)
+            record['jobBeforeLaunch'] = last_job = job.usage()
             record['reason'] = self.reason(self.probe.snapshot(), admission=True)
             if record['reason']: return record
             for name in ('stdout.log', 'stderr.log'): outputs.append((self.run/name).open('xb'))
@@ -264,15 +288,23 @@ class PilotSupervisor:
                                creationflags=flags)
             record['pid'] = child.pid
             job.assign(child)
+            self.watchdog = resource_safety.ProgressWatchdog(cancellation, self.deadline, clock=self.clock)
+            self.watchdog.start()
             if not self.windows.k.SetProcessAffinityMask(int(child._handle), AFFINITY):
                 raise RuntimeError('Owned pilot affinity failed')
-            record['jobBeforeStart'] = job.usage()
+            record['jobBeforeStart'] = last_job = job.usage()
             record['preStartAdmission'] = self.prestart_admission(child, job, token)
             record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
                 physical_credit=record['preStartAdmission']['physicalCreditBytes'])
             if record['reason']: return record
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
+            # Capability/file checks may themselves consume the telemetry lease.
+            record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
+                physical_credit=record['preStartAdmission']['physicalCreditBytes'])
+            if record['reason']: return record
+            if self.watchdog.heartbeat():
+                record['reason'] = self.watchdog.reason; return record
             payload = dict(schema='cat-fast-pilot-start/1', pid=child.pid, supervisorPid=os.getpid(),
                            jobCommitLimitBytes=self.budget, affinity=AFFINITY, blenderThreads=self.blender_threads,
                            issuedUtc=datetime.now(timezone.utc).isoformat())
@@ -289,8 +321,9 @@ class PilotSupervisor:
             samples = (self.run/'samples.jsonl').open('x', encoding='utf-8')
             while child.poll() is None:
                 tick = self.clock(); memory = self.probe.snapshot(); counters = self.windows.counters(child)
-                usage = job.usage()
-                if counters is None: break
+                usage = last_job = job.usage()
+                if counters is None: raise RuntimeError('Owned process telemetry unavailable')
+                self.policy.validate(memory, self.clock())
                 for key in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
                     record['minimum_'+key] = min(record.get('minimum_'+key, memory[key]), memory[key])
                 for key in ('peak_ws', 'private', 'peak_commit'):
@@ -298,27 +331,49 @@ class PilotSupervisor:
                 samples.write(json.dumps(dict(seconds=tick-began, memory=memory, parent=counters, job=usage))+'\n'); samples.flush()
                 record['reason'] = self.reason(memory, child.pid)
                 if record['reason']: break
+                if self.watchdog.heartbeat():
+                    record['reason'] = self.watchdog.reason; break
                 self.sleep(max(0., .1-(self.clock()-tick)))
         except BaseException as error:
             record['error'] = repr(error)
+            if not isinstance(error, Exception): fatal = error
         finally:
             cleanup = []
-            if samples is not None: samples.close()
-            if job is not None:
-                try: record['finalJob'] = job.usage()
-                except BaseException as error: cleanup.append(repr(error))
-                try: job.close()
-                except BaseException as error: cleanup.append(repr(error))
+            # Kill-on-close precedes every potentially failing/blocking log close
+            # and receipt write. Never query native telemetry during teardown.
+            if cancellation is not None:
+                cancellation.close()
+            if self.watchdog is not None:
+                try:
+                    if not self.watchdog.stop(): cleanup.append('owned watchdog did not stop within .25 seconds')
+                except BaseException as error:
+                    cleanup.append('watchdog stop: '+repr(error))
+                    if not isinstance(error, Exception) and fatal is None: fatal = error
+                record['watchdogReason'] = self.watchdog.reason
+                if self.watchdog.reason: record['reason'] = self.watchdog.reason
+            if cancellation is not None:
+                record['ownedJobCloseCompleted'] = cancellation.completed
+                if not cancellation.completed: cleanup.append('owned Job close remains pending')
+                if cancellation.error: cleanup.append('owned Job close: '+cancellation.error)
+                if cancellation.fatal is not None and fatal is None: fatal = cancellation.fatal
+            if last_job is not None:
+                record['finalJob'] = last_job
+                record['finalJobObservation'] = 'last successful read before owned close; not post-exit accounting'
             if child is not None:
                 try:
                     if child.poll() is None: child.terminate()
                     record['exitCode'] = child.wait(timeout=10)
                 except BaseException as error: cleanup.append(repr(error))
-            for output in outputs: output.close()
+            for output in ([samples] if samples is not None else [])+outputs:
+                try: output.close()
+                except BaseException as error:
+                    cleanup.append('log close: '+repr(error))
+                    if not isinstance(error, Exception) and fatal is None: fatal = error
             record.update(cleanupErrors=cleanup, seconds=self.clock()-began)
             record['state'] = ('FAILED' if record['error'] or cleanup else 'STOPPED_BY_GUARD' if record['reason'] else
                                'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' if record.get('exitCode') == 0 else 'NATIVE_FAILED')
             support.save(self.run/'SUPERVISION.json', record)
+        if fatal is not None: raise fatal
         return record
 
 
@@ -338,6 +393,7 @@ def main():
                         help='Opt in to qualified current owned private-resident credit after spawn; commit guards stay full.')
     parser.add_argument('worker_args', nargs=argparse.REMAINDER)
     args = parser.parse_args(); rest = args.worker_args
+    resource_safety.require_released_hold()
     result = PilotSupervisor(args.run_root, args.worker, rest[1:] if rest[:1] == ['--'] else rest,
                              job_gib=args.job_gib, resident_gib=args.resident_gib, timeout=args.timeout,
                              blender_threads=args.blender_threads,
