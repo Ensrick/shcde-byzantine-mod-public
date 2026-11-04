@@ -15,7 +15,12 @@ namespace ByzantineCataphractTest
  [BepInDependency("000shcdese")][BepInDependency("ByzantineUnits")]
  public sealed class Plugin:BaseUnityPlugin
  {
-  private void Awake(){Runtime.Begin(Logger,Path.GetDirectoryName(typeof(Plugin).Assembly.Location));}
+  private void Awake(){
+   string folder=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
+   var selectedRoot=ArtBank.ResolveRoot(folder);
+   if(selectedRoot.IsDds&&File.Exists(Path.Combine(selectedRoot.Root,CatDdsBank.Marker)))ByzantineTroopDds.ArtEvidence.BootstrapOwner(this,false);
+   Runtime.Begin(Logger,folder,selectedRoot);
+  }
   private void OnDestroy(){Runtime.Stop();}
  }
  public sealed class Driver:MonoBehaviour
@@ -32,9 +37,10 @@ namespace ByzantineCataphractTest
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly HashSet<string> messages=new HashSet<string>(),observed=new HashSet<string>();private static long paints,matches,lost;
   private static FrameCache cache;private static Enrollment enrollment;private static long fullFrames,heldFrames,fallbackFrames;private static int pumpFrame=-1;private static double counterAt=-1;
-  internal static void Begin(ManualLogSource logger,string folder)
+  private static ArtBank.RootSelection selectedArt;
+  internal static void Begin(ManualLogSource logger,string folder,ArtBank.RootSelection selectedRoot=null)
   {
-   log=logger;root=Path.Combine(folder,"art");
+   log=logger;selectedArt=selectedRoot??new ArtBank.RootSelection(Path.Combine(folder,"art"),false);root=selectedArt.Root;
    try{bridge=new UnitsBridge(File.ReadAllText(Path.Combine(root,"units.sha256")).Trim());var gate=typeof(EngineInterface).GetField("threadLock",BindingFlags.Static|BindingFlags.NonPublic);if(gate==null||gate.FieldType!=typeof(object))throw new MissingFieldException("EngineInterface.threadLock:System.Object");engineLock=gate.GetValue(null)??throw new MissingFieldException("EngineInterface.threadLock value");enrollment=new Enrollment(bridge,engineLock,log);enrollment.Install();cache=new FrameCache(Path.Combine(folder,"variants"));Driver.StartDriver();log.LogInfo("[CAT_TEST] loaded version=0.2.0 dependency-contract=accepted; assets/enrollment/draw remain separate");}
    catch(Exception e){failed=true;enrollment?.Dispose();cache?.Dispose();log.LogError("[CAT_TEST] startup refused; existing Cataphracts retained: "+e);}
   }
@@ -47,7 +53,7 @@ namespace ByzantineCataphractTest
     if(!ready)
     {
      if(!bridge.Ready||spriteLoader.instance==null||!spriteLoader.instance.spritesLoaded||Shader.Find("Unlit/TeamColour")==null){if(messages.Add("wait"))log.LogInfo("[CAT_TEST] driver alive; waiting for native sprite/shader/identity readiness");return;}
-     bank=new ArtBank(root);var method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
+     bank=new ArtBank(root,null,selectedArt.IsDds);var method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      foreach(string action in new[]{"mace_rest","lance_rest"})for(int face=0;face<8;face++)bank.Get(action,face);
      if(method==null)throw new MissingMethodException("SpriteMapping.SetBodySprite");hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;Camera.onPreCull+=BeforeCamera;Camera.onPostRender+=AfterCamera;
      log.LogInfo("[BZSTAT] writer-registry writer=CataphractTest category=per-unit-art identity=exact-saved-Units-global stock=excluded nativeWrites=none");
@@ -146,7 +152,7 @@ namespace ByzantineCataphractTest
    bound.Clear();clocks.Clear();Camera.onPreCull-=BeforeCamera;Camera.onPostRender-=AfterCamera;
    try{hook?.Dispose();hook=null;cache?.StopWorkers();if(restored){cache?.Dispose();cache=null;bank?.Dispose();bank=null;}}catch(Exception cleanup){log.LogError("[CAT_TEST] cleanup retained resources: "+cleanup.Message);}
   }
-  private static void Counters(){log?.LogInfo("[BZSTAT] counters writer=CataphractVariants fullFrames="+fullFrames+" heldFrames="+heldFrames+" firstTestFallbackFrames="+fallbackFrames+" matches="+matches+" lost="+lost+" "+enrollment?.Counters()+" "+cache?.Counters());}
+  private static void Counters(){log?.LogInfo("[BZSTAT] counters writer=CataphractVariants fullFrames="+fullFrames+" heldFrames="+heldFrames+" firstTestFallbackFrames="+fallbackFrames+" matches="+matches+" lost="+lost+" "+enrollment?.Counters()+" "+cache?.Counters()+" "+bank?.DdsCounters());}
   internal static void Stop()
   {
    Counters();if(!failed)Release(null,false);

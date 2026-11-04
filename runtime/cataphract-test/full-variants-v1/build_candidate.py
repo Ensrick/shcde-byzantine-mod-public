@@ -17,7 +17,8 @@ def persistent():
 def pins():return {p.relative_to(GAME).as_posix():sha(p) for parent in ['BepInEx/core','BepInEx/plugins','BepInEx/patchers','Stronghold Crusader Definitive Edition_Data/Managed'] for p in sorted((GAME/parent).rglob('*.dll'))}
 ref=subprocess.check_output(['git','-C',str(R),'rev-parse',a.ref+'^{commit}']).decode().strip()
 export=W/'source';export.mkdir();exported={}
-for prefix in ['runtime/cataphract-test/full-variants-v1','runtime/cataphract-test/src/ActionClock.cs','runtime/cataphract-test/src/ArtBank.cs','runtime/cataphract-test/checks/Program.cs']:
+for prefix in ['runtime/cataphract-test/full-variants-v1','runtime/cataphract-test/src/ActionClock.cs','runtime/cataphract-test/src/ArtBank.cs','runtime/cataphract-test/src/CatDdsBank.cs','runtime/cataphract-test/checks/Program.cs',
+               'runtime/troop-dds-20261012/loader/DdsHeader.cs','runtime/troop-dds-20261012/loader/DdsTexture.cs','runtime/troop-dds-20261012/loader/ArtEvidence.cs','runtime/troop-dds-20261012/loader/ArtTimeCapability.cs','runtime/startup-hash-20261012/FastHash.cs']:
     for name in subprocess.check_output(['git','-C',str(R),'ls-tree','-r','--name-only',ref,'--',prefix]).decode().splitlines():
         frozen=subprocess.check_output(['git','-C',str(R),'show',ref+':'+name])
         assert (R/name).read_bytes().replace(b'\r\n',b'\n')==frozen,('Uncommitted input',name)
@@ -27,7 +28,10 @@ before=persistent();dependencies=pins();steps=[]
 commands=[['pwsh','-NoProfile','-NonInteractive','-File',str(R/'tools/dependencies/check_script_extender.ps1'),'-GamePath',str(GAME),'-OutputPath',str(W/'currency.json')]]
 for project in ['Variants','Checks','VariantContract']:
     commands.append(['dotnet','build',str(binary_home/(project+'.csproj')),'-c','Release','--nologo','/m:1','/nodeReuse:false','-p:UseSharedCompilation=false','-p:ContinuousIntegrationBuild=true','-p:SourceRevisionId='+ref])
-    if project!='Variants':commands.append(['dotnet',str(binary_home/'bin/Release/net9.0'/(project+'.dll'))])
+    if project!='Variants':
+        command=['dotnet',str(binary_home/'bin/Release/net9.0'/(project+'.dll'))]
+        if project=='VariantContract':command.extend([str(GAME),str(binary_home/'bin/Release/net481/ByzantineCataphractTest.dll')])
+        commands.append(command)
 commands.append(['dotnet',str(R/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll'),'--game',str(GAME),'--plugin',str(binary_home/'bin/Release/net481/ByzantineCataphractTest.dll'),'--native','--json',str(W/'candidate-abi.json')])
 commands.append([sys.executable,'-X','utf8',str(binary_home/'check_session.py'),'--test'])
 commands.append([sys.executable,'-X','utf8',str(H/'test_release.py'),'--out',str(W/'release_guards')])

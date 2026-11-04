@@ -11,6 +11,7 @@
   <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
   <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
  </PropertyGroup>
+ <PropertyGroup><DefineConstants>$(DefineConstants);CAT_DDS</DefineConstants></PropertyGroup>
  <ItemGroup>
   <Compile Include="AppearanceState.cs" />
   <Compile Include="NativeLayer.cs" />
@@ -20,7 +21,13 @@
   <Compile Include="UnitsBridge.cs" />
   <Compile Include="Plugin.cs" />
   <Compile Include="../src/ArtBank.cs" />
+  <Compile Include="../src/CatDdsBank.cs" />
   <Compile Include="../src/ActionClock.cs" />
+  <Compile Include="../../troop-dds-20261012/loader/DdsHeader.cs" Link="qualified/DdsHeader.cs" />
+  <Compile Include="../../troop-dds-20261012/loader/DdsTexture.cs" Link="qualified/DdsTexture.cs" />
+  <Compile Include="../../troop-dds-20261012/loader/ArtEvidence.cs" Link="qualified/ArtEvidence.cs" />
+  <Compile Include="../../troop-dds-20261012/loader/ArtTimeCapability.cs" Link="qualified/ArtTimeCapability.cs" />
+  <Compile Include="../../startup-hash-20261012/FastHash.cs" Link="qualified/FastHash.cs" />
  </ItemGroup>
  <ItemGroup>
   <Reference Include="BepInEx">
