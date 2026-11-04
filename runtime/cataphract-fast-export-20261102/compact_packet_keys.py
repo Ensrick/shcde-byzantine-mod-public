@@ -60,6 +60,23 @@ def complete_shape(value, template):
     return type(value) is type(template)
 
 
+def compositor_shape(value, template):
+    if complete_shape(value, template): return True
+    # The maintained pool's _field_layout removes only unused raw Depth/z.
+    # Admit that one explicit layout, still hashing the unmodified actual row.
+    projected = copy.deepcopy(template)
+    routes = [link for link in projected["links"] if link[1] == "Depth" and link[3] == "z"]
+    if len(routes) != 1: return False
+    route = routes[0]
+    outputs = [node for node in projected["nodes"] if node["name"] == route[2]
+        and node["type"] == "OUTPUT_FILE" and node["format"]["color_mode"] == "BW"]
+    if len(outputs) != 1 or [slot["path"] for slot in outputs[0]["slots"]] != ["z", "zaid", "team", "weight"]:
+        return False
+    outputs[0]["slots"] = outputs[0]["slots"][1:]
+    projected["links"].remove(route)
+    return value["links"] == projected["links"] and complete_shape(value, projected)
+
+
 def packet_key(kind, dependencies):
     need(kind in ("color", "shadow"), "Explicit native packet kind required")
     value = dict(schema=SCHEMA, kind=kind, dependencies=copy.deepcopy(dependencies))
@@ -323,7 +340,8 @@ class CompactPacketKeys:
         state = film["render_state"]
         need(type(state) is dict and set(state) == set(self.render_template)
             and all(complete_shape(state[key], self.render_template[key])
-                for key in self.render_template if key != "lights")
+                for key in self.render_template if key not in ("lights", "compositor"))
+            and compositor_shape(state["compositor"], self.render_template["compositor"])
             and type(state["lights"]) in (list, tuple) and 2 <= len(state["lights"]) <= 66
             and all(any(complete_shape(light, template) for template in self.render_template["lights"])
                 for light in state["lights"])

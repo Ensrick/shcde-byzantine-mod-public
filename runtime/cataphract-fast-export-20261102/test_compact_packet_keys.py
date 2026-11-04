@@ -275,6 +275,21 @@ class KeyTests(unittest.TestCase):
         with patch.object(subject,"_receipt_runtime",side_effect=AssertionError("must stay lazy")):
             with self.assertRaisesRegex(ValueError,"Loaded owned snapshot"):subject.actual_render_state(s)
 
+    def test_actual_maintained_raw_depth_slot_removal_has_explicit_admission(self):
+        s=fixture();comp=s.bundle.manifest["fields"]["compositor"]
+        comp["nodes"].append(dict(name="Fields",type="OUTPUT_FILE",settings=dict(mute=False),
+            slots=[dict(path=p) for p in ("z","zaid","team","weight")],format=dict(color_mode="BW")))
+        comp["links"]=[["Render Layers",p,"Fields",q] for p,q in
+            (("Depth","z"),("CAT_NATIVE_Z","zaid"),("CAT_NATIVE_TEAM","team"),("CAT_NATIVE_WEIGHT","weight"))]
+        reseal(s);k=subject.CompactPacketKeys(s);f=film(k);actual=f["render_state"]["compositor"]
+        actual["nodes"][-1]["slots"].pop(0);actual["links"].pop(0)
+        self.assertFalse(subject.complete_shape(actual,k.render_template["compositor"]))
+        self.assertTrue(subject.compositor_shape(actual,k.render_template["compositor"]))
+        k.color_batch([entry()],film=f,renderer_semantics=sha("renderer"),encoder_semantics=sha("encoder"))
+        actual["links"][0][1]="Unqualified replacement"
+        with self.assertRaisesRegex(ValueError,"Complete actual"):
+            k.color_batch([entry()],film=f,renderer_semantics=sha("renderer"),encoder_semantics=sha("encoder"))
+
     def test_unknown_schema_or_broken_seal_refuses(self):
         for edit in (lambda s:s.bundle.manifest.update(schema="unknown"),
                 lambda s:s.bundle.bindings.update(sha256="a"*64)):
