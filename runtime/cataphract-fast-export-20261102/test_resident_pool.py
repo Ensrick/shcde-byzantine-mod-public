@@ -110,6 +110,30 @@ class HandleTests(unittest.TestCase):
         self.assertIsInstance(handle.modifiers,tuple)
 
 
+class ReferenceDiagnosticTests(unittest.TestCase):
+    def test_bad_reference_diagnostic_publishes_flags_and_actual_owner_set_without_allowance(self):
+        import resident_pool_probe as probe
+        owner=Native(90)
+        ob=Native(10)
+        ob.users=2
+        actual=probe.owned_reference_diagnostics(dict(objects=[ob]),{ob:{owner}},None,{})
+        self.assertEqual(len(actual["bad_owned_users"]),1)
+        row=actual["bad_owned_users"][0]
+        self.assertEqual((row["users"],row["owner_count"]),(2,1))
+        self.assertFalse(row["accepted_by_existing_predicate"])
+        self.assertFalse(row["extra"])
+        self.assertEqual(row["incoming_owners"][0]["pointer"],90)
+        allowed=probe.owned_reference_diagnostics(dict(objects=[ob]),{ob:{owner}},None,{10:dict(explicit=True)})
+        self.assertEqual(allowed["bad_owned_users"],[])
+        self.assertTrue(allowed["rows"][0]["qualified_counted_collection"])
+
+    def test_owner_set_overcount_is_observed_not_silently_permitted(self):
+        import resident_pool_probe as probe
+        ob=Native(10)
+        actual=probe.owned_reference_diagnostics(dict(objects=[ob]),{ob:{Native(90),Native(91)}},None,{})
+        self.assertEqual((actual["bad_owned_users"][0]["users"],actual["bad_owned_users"][0]["owner_count"]),(1,2))
+
+
 class RegistryTests(unittest.TestCase):
     def make(self):
         mesh = item(20, name="derived", users=3, use_fake_user=False, use_extra_user=False, materials=[item(50)])

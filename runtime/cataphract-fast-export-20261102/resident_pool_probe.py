@@ -18,9 +18,26 @@ sys.path.insert(0, str(HERE))
 
 from geometry_keeper_probe import KeeperFixture
 from cycles_callback_probe import (need, pointer, save, main_ids, source_state,
-    context_state, factory_render_results, KINDS)
+    context_state, factory_render_results, cleanup_user_rows, KINDS)
 from cycles_readback import official_signature
 from resident_pool import ResidentCaptureMixin, ResidentGeometryRegistry
+
+
+def owned_reference_diagnostics(owned, users, extra, counted):
+    """Exact actual observations before the unchanged reference-count refusal."""
+    rows=cleanup_user_rows(owned,users)
+    by_pointer={pointer(x):x for values in owned.values() for x in values}
+    bad=[]
+    for row in rows:
+        x=by_pointer[row["pointer"]]
+        row["qualified_counted_collection"]=pointer(x) in counted
+        row["qualified_scene_extra"]=x is extra
+        row["accepted_by_existing_predicate"]=(not x.use_fake_user and
+            (x.users==len(users.get(x,set())) or x is extra or pointer(x) in counted))
+        if not row["accepted_by_existing_predicate"]:
+            bad.append(row)
+    return dict(rows=rows,bad_owned_users=bad,counted_collection_references=counted,
+        scope="Actual RNA counts/flags and user_map owner SET; no inferred counted-reference allowance")
 
 
 def tiny_capture(fixture, *, fail_mesh=False):
@@ -114,10 +131,20 @@ class ResidentFixture(KeeperFixture):
                  and collection.users==len(actual_parents)+len(links) and not collection.use_fake_user,
                  "Collection users do not match complete owned parent/light-link references")
             counted[pointer(collection)]=dict(users=collection.users,parent_references=len(actual_parents),
-                light_link_references=len(links),distinct_user_map_owners=len(users.get(collection,set())))
+                light_link_references=len(links),distinct_user_map_owners=len(users.get(collection,set())),
+                parents=[dict(pointer=p,name=x.name) for p,x in actual_parents.items()],
+                light_links=[dict(object=pointer(ob),name=ob.name,field=field) for ob,field in links])
         extra=self.qualified_scene_extra(now,users)
-        need(all(not x.use_fake_user and (x.users==len(users.get(x,set())) or x is extra or pointer(x) in counted)
-                 for rows in self.owned.values() for x in rows),"Unqualified owned resident reference count")
+        diagnostic=owned_reference_diagnostics(self.owned,users,extra,counted)
+        self.result["owned_reference_diagnostics"]=diagnostic
+        self.result["owned_structural_references"]=dict(
+            scenes=[dict(pointer=pointer(s),camera=pointer(s.camera),world=pointer(s.world),master_collection=pointer(s.collection))
+                    for s in self.owned["scenes"]],
+            objects=[dict(pointer=pointer(ob),data=pointer(ob.data),parent=pointer(ob.parent),
+                collections=[pointer(c) for c in ob.users_collection]) for ob in self.owned["objects"]],
+            meshes=[dict(pointer=pointer(m),materials=[pointer(x) for x in m.materials]) for m in self.owned["meshes"]])
+        self.at("manager.owned_references_observed")  # Durable even when the following unchanged guard refuses.
+        need(not diagnostic["bad_owned_users"],"Unqualified owned resident reference count")
         need(all(not users.get(x) for x in transients),"Native result acquired Main owners")
         keys=("pointer","name","type","source","users","fake","library")
         before=[tuple(x[k] for k in keys) for x in self.result["factory_render_result_before"]]
