@@ -97,18 +97,22 @@ def native_translation_proof(cap, plans, boxes, *, translator=None, vector_type=
 
 def capture_policy(snapshot, *, resident, out, np, stage, budget, api_only,
                    pool_factory, sink_type, encoder, quantize, backend_factory, planner,
-                   api_plan_checker=None):
+                   api_plan_checker=None, exact_tile_materials=False):
     """One pool lifetime; the caller owns and closes the loaded snapshot."""
+    need(type(exact_tile_materials) is bool, "Explicit exact-tile-materials policy required")
     cap, result = None, dict(complete=False, errors=[], cleanup_errors=[], passes=[],
         resident=resident, api_only=api_only, phase=96, render_attempts=0, render_calls=0,
+        exact_tile_materials_enabled=exact_tile_materials,
         quality_equivalence_verified=False, complete_bank=False, installed=False)
     began = time.monotonic()
     try:
         def observed_stage(name, **metadata):
             if name == "pre_render": result["render_attempts"] += 1
             return stage(name, **metadata)
-        cap = pool_factory(resident=resident)(snapshot, encoder=encoder, stage=observed_stage,
+        pool_options = dict(encoder=encoder, stage=observed_stage,
             max_contexts=32, max_pixels=2**20, tile_width=1024)
+        if exact_tile_materials: pool_options["exact_tile_materials"] = True
+        cap = pool_factory(resident=resident)(snapshot, **pool_options)
         result["entry_input_proof"] = snapshot.input_proof()
         result["source_before"] = cap.verify()
         boxes = cap._boxes(list(cap.entry_views))
@@ -160,6 +164,11 @@ def capture_policy(snapshot, *, resident, out, np, stage, budget, api_only,
                 result["render_calls"] = cap._render_calls
         result["source_after"] = cap.verify()
         result["exit_input_proof"] = snapshot.input_proof()
+        if exact_tile_materials:
+            result["exact_tile_materials"] = cap.exact_tile_material_report()
+            need(result["exact_tile_materials"].get("enabled") is True
+                and result["exact_tile_materials"].get("original_ids_reassigned") == 0,
+                "Exact material interning must report unchanged canonical IDs")
         result["complete"] = True
     except BaseException as error:
         result["errors"].append(repr(error))
@@ -181,8 +190,10 @@ def capture_policy(snapshot, *, resident, out, np, stage, budget, api_only,
 
 
 def run_comparison(bpy, np, input_directory, out, scratch, stage, *, api_only,
-                   working_threads, policies=(False, True), thread_role=None):
+                   working_threads, policies=(False, True), thread_role=None,
+                   exact_tile_materials=False):
     validate_mode(api_only, working_threads, thread_role is not None)
+    need(type(exact_tile_materials) is bool, "Explicit exact-tile-materials policy required")
     from catalogue_snapshot import CatalogueSnapshot
     from catalogue_pool import capture_class
     from hybrid_batch_probe import PacketSink
@@ -195,6 +206,7 @@ def run_comparison(bpy, np, input_directory, out, scratch, stage, *, api_only,
         phase=96, api_only=api_only, policies=[], render_attempts=0, packet_bytes=0,
         original_actor_constructor_called=False, canonical_source_threads=1, working_threads=working_threads,
         cpu1_to_gpu2_role_enabled=thread_role is not None,
+        exact_tile_materials_enabled=exact_tile_materials,
         source_geometry_scope="Same sealed CPU1 pre-facing authority for both native pool policies",
         quality_equivalence_verified=False, complete_bank=False, installed=False)
     budget = PacketBudget()
@@ -214,7 +226,8 @@ def run_comparison(bpy, np, input_directory, out, scratch, stage, *, api_only,
             active_stage = "capture_policy"
             policy = capture_policy(snapshot, resident=resident, out=directory, np=np, stage=stage,
                 budget=budget, api_only=api_only, pool_factory=capture_class, sink_type=PacketSink,
-                encoder=encode, quantize=quantize_depth_mm, backend_factory=DirectPoolReadback, planner=plan_batches)
+                encoder=encode, quantize=quantize_depth_mm, backend_factory=DirectPoolReadback,
+                planner=plan_batches, exact_tile_materials=exact_tile_materials)
             result["policies"].append(policy)
             need(policy["complete"], "Compact "+label+" policy failed; evidence retained")
         except BaseException as error:
@@ -264,6 +277,8 @@ def main():
     parser.add_argument("--api-only", action="store_true")
     parser.add_argument("--working-threads", type=int, choices=(1, 2), default=1)
     parser.add_argument("--cpu1-to-gpu2-role", action="store_true")
+    parser.add_argument("--exact-tile-materials", action="store_true",
+        help="Explicit complete-record interning of owned tile copies; default off")
     parser.add_argument("--policy", choices=("ordinary", "resident", "both"), default="both")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
     from hybrid_batch_probe import pin_sources, current_memory_sampler, StageLog, source_paths
@@ -273,6 +288,7 @@ def main():
         "camera_geometry_keeper.py", "pool_readback.py", "cycles_readback.py", "cycles_callback_probe.py",
         "shield_frozen_render.py")]
     if args.cpu1_to_gpu2_role: helpers.append(HERE/"catalogue_thread_role.py")
+    if args.exact_tile_materials: helpers.append(HERE/"exact_tile_materials.py")
     pins = pin_sources(args.source_ref, paths=source_paths()+helpers)
     budget = await_budget(args.start_token)
     need(type(budget) is int and 0 < budget <= (2*2**30 if args.api_only else MAX_JOB_BYTES),
@@ -300,14 +316,15 @@ def main():
     need(bpy.app.background and bpy.app.version == (4, 4, 0) and bpy.app.build_hash == b"05377985c527",
         "Pinned background Blender4.4.0 required")
     stage, devices = StageLog(out/"stages.jsonl", sample), DeviceScope(bpy, tiny=args.api_only)
-    result = dict(complete=False, errors=[], cleanup_errors=[])
+    result = dict(complete=False, errors=[], cleanup_errors=[],
+        exact_tile_materials_enabled=args.exact_tile_materials)
     began = time.monotonic()
     try:
         selection = devices.apply()
         policies = (False, True) if args.policy == "both" else (args.policy == "resident",)
         result = run_comparison(bpy, np, input_directory, out, scratch, stage,
             api_only=args.api_only, working_threads=args.working_threads, policies=policies,
-            thread_role=thread_role)
+            thread_role=thread_role, exact_tile_materials=args.exact_tile_materials)
         result["gpu_selection"] = selection
     except BaseException as error:
         result["errors"].append(repr(error)); result["traceback"] = traceback.format_exc()[-32768:]
