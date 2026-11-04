@@ -6,6 +6,7 @@ BLAS allocations must be counted from the named debug log independently.
 """
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import sys
 import traceback
@@ -15,7 +16,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from camera_geometry_keeper import CameraGeometryKeepers
 from cycles_readback_probe import ReadbackFixture, pin_sources, fields_dict
-from cycles_callback_probe import need, save, differences, pointer
+from cycles_callback_probe import need, save, differences, pointer, source_state
 from cycles_readback import CyclesReadback, official_signature
 
 
@@ -25,14 +26,28 @@ def qualify_fields(left, right, np):
     return rows
 
 
+def comparison_record(left, right, np, label):
+    """Publish exact raw differences before the unchanged strict verdict."""
+    rows = differences(left, right, np)
+    return dict(label=label, exact=all(r["bit_changes"] == 0 for r in rows.values()), fields=rows)
+
+
+def semantic_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
 class KeeperFixture(ReadbackFixture):
-    def __init__(self, *args, device):
+    def __init__(self, *args, device, collect_after_raw_mismatch=False):
         super().__init__(*args)
+        need(type(collect_after_raw_mismatch) is bool, "Explicit diagnostic continuation flag required")
+        self.collect_after_raw_mismatch = collect_after_raw_mismatch
         self.device, self.keepers, self.gpu_saved = device, None, None
         self.result.update(mode="geometry-keeper-native-aba", fixed=dict(film=[32, 32],
             samples=64, threads=2, states=["A", "B", "A"], device=device),
             native_blas_counts_require_supervisor_log=True,
-            hardware_blas_reuse_proven=False, keeper_records=[], candidate=[], comparisons=[])
+            hardware_blas_reuse_proven=False, keeper_records=[], candidate=[], comparisons=[],
+            collect_after_raw_mismatch=collect_after_raw_mismatch, raw_float_comparisons=[],
+            strict_raw_float_failures=[], shipping_pixel_gate="NOT_RUN_EXTERNAL_COMPOSITOR_REQUIRED")
 
     def build(self):
         super().build()
@@ -71,6 +86,52 @@ class KeeperFixture(ReadbackFixture):
         if self.keepers is not None:
             self.result["keeper_records"].append(self.keepers.validate())
 
+    def semantic(self):
+        """Actual original fixture inputs; renderer outputs/extra scene user are excluded."""
+        s = self.scene
+        objects = [self.first, self.second, self.camera, *self.lights]
+        return dict(source=source_state({
+            "objects": {pointer(o): o for o in objects},
+            "meshes": {pointer(m): m for m in (self.first.data, self.second.data)},
+            "materials": {pointer(self.material): self.material},
+            "worlds": {pointer(s.world): s.world}}),
+            object_visibility=[dict(pointer=pointer(o), flags={k: bool(getattr(o, k)) for k in
+                ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_shadow", "visible_volume_scatter")},
+                materials=[dict(link=v.link, material=pointer(v.material)) for v in o.material_slots]) for o in objects],
+            camera={k: getattr(self.camera.data, k) for k in ("type", "ortho_scale", "clip_start", "clip_end", "shift_x", "shift_y")},
+            lights=[{k: getattr(o.data, k) for k in ("type", "energy", "size", "use_shadow", "diffuse_factor", "specular_factor")}
+                    for o in self.lights],
+            render={k: getattr(s.render, k) for k in ("engine", "resolution_x", "resolution_y", "resolution_percentage",
+                "use_border", "use_crop_to_border", "film_transparent", "use_motion_blur", "threads_mode", "threads", "use_persistent_data")},
+            cycles={k: getattr(s.cycles, k) for k in ("device", "samples", "seed", "use_animated_seed", "use_adaptive_sampling",
+                "use_denoising", "max_bounces", "diffuse_bounces", "glossy_bounces", "filter_width", "pixel_filter_type")})
+
+    def compare(self, left, right, label):
+        row = comparison_record(left, right, self.np, label)
+        self.result["raw_float_comparisons"].append(row)
+        if not row["exact"]:
+            self.result["strict_raw_float_failures"].append(label)
+            self.at(label+".raw_float_FAIL")
+            need(self.collect_after_raw_mismatch,
+                 "Raw float bit-identity failed; diagnostics preserved before strict refusal")
+        return row
+
+    def shipping_archive(self, label, fields):
+        # This is the unchanged shipping encoder. Its half-float quantization is
+        # not itself the final production-compositor byte gate.
+        from native_packet import encode
+        np = self.np
+        rgba, weight = fields["Combined"], fields["CAT_API_WEIGHT"][:, :, 0]
+        depth = np.divide(fields["CAT_API_Z"][:, :, 0], weight,
+            out=np.full_like(weight, np.inf), where=weight > 0)
+        team = np.divide(fields["CAT_API_TEAM"][:, :, 0], weight,
+            out=np.zeros_like(weight), where=weight > 0)*rgba[:, :, 3]
+        packet, info = encode(rgba, depth, team)
+        path = self.out/(label+".cly")
+        need(not path.exists(), "Preserve existing shipping packet")
+        path.write_bytes(packet)
+        return dict(file=path.name, sha256=hashlib.sha256(packet).hexdigest(), bytes=len(packet), info=info)
+
     def arm(self, label, retained):
         if retained:
             self.keepers = CameraGeometryKeepers(self.bpy, self.scene, self.camera,
@@ -83,17 +144,29 @@ class KeeperFixture(ReadbackFixture):
         with self.manager:
             for i, state in enumerate(("A", "B", "A")):
                 self.activate(state)
+                with self.bpy.context.temp_override(scene=self.scene, view_layer=self.scene.view_layers[0]):
+                    self.bpy.context.view_layer.update()
+                semantic = self.semantic()
+                semantic_sha = semantic_digest(semantic)
                 self.at(label+".before_render."+str(i))
                 print("CAT_KEEPER_JOB_BEGIN "+label+" "+str(i), flush=True)
                 fields, receipt = self.manager.render()
                 print("CAT_KEEPER_JOB_END "+label+" "+str(i), flush=True)
                 values = fields_dict(fields)
                 row = dict(arm=label, index=i, state=state, receipt=receipt,
-                    fields=self.archive(label+"_"+str(i), values))
+                    fields=self.archive(label+"_"+str(i), values),
+                    shipping_packet=self.shipping_archive(label+"_"+str(i), values),
+                    semantic_before=semantic, semantic_before_sha256=semantic_sha)
+                after = self.semantic()
+                row.update(semantic_after_sha256=semantic_digest(after), semantic_exact=semantic == after)
+                if semantic != after:
+                    row["semantic_after"] = after
                 rows.append(row)
                 self.result["candidate"].append(row)
+                need(row["semantic_exact"], "Actual source/camera/light/geometry/sampling changed during render")
                 self.at(label+".after_render."+str(i))
-            self.result[label+"_repeat"] = qualify_fields(self.arrays[label+"_0"], self.arrays[label+"_2"], self.np)
+            self.result[label+"_repeat"] = self.compare(self.arrays[label+"_0"], self.arrays[label+"_2"], label+"_repeat")
+            need(rows[0]["semantic_before"] == rows[2]["semantic_before"], "A state did not restore identical actual inputs")
             changed = differences(self.arrays[label+"_0"], self.arrays[label+"_1"], self.np)
             need(changed["Combined"]["max_abs"] > .1, "Geometry B did not actually alter the image")
             self.result[label+"_changed"] = changed
@@ -105,8 +178,8 @@ class KeeperFixture(ReadbackFixture):
         self.arm("baseline", False)
         self.arm("keepers", True)
         for i in range(3):
-            self.result["comparisons"].append(qualify_fields(self.arrays["baseline_"+str(i)],
-                self.arrays["keepers_"+str(i)], self.np))
+            self.result["comparisons"].append(self.compare(self.arrays["baseline_"+str(i)],
+                self.arrays["keepers_"+str(i)], "baseline_vs_keepers_"+str(i)))
         self.result.update(api_supported=True, native_jobs=6,
             support_scope="Two synthetic geometries, exact four-field ABA comparison only; BLAS retention requires separate log audit")
 
@@ -140,11 +213,14 @@ def main():
         parser.add_argument("--"+key, required=True, type=Path)
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--device", choices=("cpu", "optix"), default="cpu")
+    parser.add_argument("--collect-after-raw-mismatch", action="store_true",
+        help="Diagnostics only: collect remaining jobs after a raw-float FAIL; never change the strict verdict.")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     native = sys.argv[:sys.argv.index("--")]
     need("--debug-cycles" in native and any(native[i:i+2] == ["--verbose", "3"] for i in range(len(native)-1)),
          "Named native allocation logging required")
-    sources = pin_sources(args.source_ref, (Path(__file__), HERE/"camera_geometry_keeper.py"))
+    extras = (Path(__file__), HERE/"camera_geometry_keeper.py", HERE/"native_packet.py")
+    sources = pin_sources(args.source_ref, extras)
     from assembly_probe import await_budget
     budget = await_budget(args.start_token)
     need(0 < budget <= (4 if args.device == "optix" else 2)*2**30, "Finite tiny-fixture Job required")
@@ -156,7 +232,8 @@ def main():
     import numpy as np
     import cycles
     official_signature(bpy, cycles)
-    fixture = KeeperFixture(bpy, np, cycles, out, device=args.device)
+    fixture = KeeperFixture(bpy, np, cycles, out, device=args.device,
+        collect_after_raw_mismatch=args.collect_after_raw_mismatch)
     try:
         fixture.run()
     except BaseException as error:
@@ -167,15 +244,21 @@ def main():
         except BaseException as error:
             fixture.result["cleanup_errors"].append(dict(error=repr(error), traceback=traceback.format_exc()[-12000:]))
     try:
-        need(pin_sources(args.source_ref, (Path(__file__), HERE/"camera_geometry_keeper.py")) == sources,
+        need(pin_sources(args.source_ref, extras) == sources,
              "Committed source bookend changed")
     except BaseException as error:
         fixture.result["errors"].append(dict(stage="source_bookend", error=repr(error)))
     result = fixture.result
+    closed = bool(result["api_supported"] and result.get("cleanup", {}).get("complete")
+                  and not result["errors"] and not result["cleanup_errors"])
     result.update(source_ref=args.source_ref, source_files=sources, hard_job_bytes=budget,
-        complete=bool(result["api_supported"] and result.get("cleanup", {}).get("complete")
-                      and not result["errors"] and not result["cleanup_errors"]))
+        observations_complete=closed, strict_raw_float_verdict="FAIL" if result["strict_raw_float_failures"] else "PASS",
+        complete=closed and not result["strict_raw_float_failures"])
     save(out/"API_PROBE.json", result)
+    if closed:
+        save(out/"NATIVE_OBSERVATIONS_CLOSED.json", dict(source_ref=args.source_ref,
+            api_probe_sha256=hashlib.sha256((out/"API_PROBE.json").read_bytes()).hexdigest(), native_jobs=6,
+            strict_raw_float_verdict=result["strict_raw_float_verdict"], shipping_pixel_gate=result["shipping_pixel_gate"]))
     need(result["complete"], "Keeper fixture failed; preserve API_PROBE.json")
     save(out/"NATIVE_COMPLETE.json", dict(source_ref=args.source_ref,
         api_probe_sha256=hashlib.sha256((out/"API_PROBE.json").read_bytes()).hexdigest(), native_jobs=6))

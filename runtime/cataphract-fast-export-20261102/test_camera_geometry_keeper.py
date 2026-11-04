@@ -147,6 +147,37 @@ class ProbeTests(unittest.TestCase):
             right[field].flat[0] = np.nextafter(np.float32(0), np.float32(1))
             with self.subTest(field=field), self.assertRaises(RuntimeError): probe.qualify_fields(left, right, np)
 
+    def test_diagnostic_continuation_preserves_raw_FAIL_and_default_still_stops(self):
+        import numpy as np
+        import geometry_keeper_probe as probe
+        left = {k: np.zeros((2, 3, 4 if k == "Combined" else 1), np.float32)
+                for k in ("Combined", "CAT_API_Z", "CAT_API_TEAM", "CAT_API_WEIGHT")}
+        right = {k: v.copy() for k, v in left.items()}
+        right["Combined"][0, 0, 0] = np.nextafter(np.float32(0), np.float32(1))
+        for collect in (False, True):
+            fixture = probe.KeeperFixture.__new__(probe.KeeperFixture)
+            fixture.np, fixture.collect_after_raw_mismatch = np, collect
+            fixture.result = dict(raw_float_comparisons=[], strict_raw_float_failures=[])
+            fixture.at = lambda stage: fixture.result.update(stage=stage)
+            if collect:
+                result = fixture.compare(left, right, "control")
+                self.assertFalse(result["exact"])
+            else:
+                with self.assertRaisesRegex(RuntimeError, "strict refusal"):
+                    fixture.compare(left, right, "control")
+            self.assertEqual(fixture.result["strict_raw_float_failures"], ["control"])
+            self.assertFalse(fixture.result["raw_float_comparisons"][0]["exact"])
+            self.assertEqual(fixture.result["raw_float_comparisons"][0]["fields"]["Combined"]["bit_changes"], 1)
+
+    def test_semantic_digest_preserves_values_and_refuses_nonfinite_input(self):
+        import geometry_keeper_probe as probe
+        self.assertEqual(probe.semantic_digest(dict(camera=3., seed=0)),
+                         probe.semantic_digest(dict(seed=0, camera=3.)))
+        self.assertNotEqual(probe.semantic_digest(dict(camera=3., seed=0)),
+                            probe.semantic_digest(dict(camera=4., seed=0)))
+        with self.assertRaises(ValueError):
+            probe.semantic_digest(dict(camera=float("nan")))
+
 
 if __name__ == "__main__":
     unittest.main()
