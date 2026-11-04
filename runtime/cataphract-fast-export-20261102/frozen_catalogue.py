@@ -373,16 +373,21 @@ class CatalogBinding:
 
 class CatalogueLoader(native.FrozenPoseLoader):
     """Reuse the native append/ownership backend; verify one union-root state."""
-    def __init__(self, bpy, np, path, manifest):
+    def __init__(self, bpy, np, path, manifest, *, thread_role=None):
         self._catalogue = validate_manifest(manifest)
         self._bindings = None
+        self._thread_role = thread_role
+        if thread_role is not None:
+            from catalogue_thread_role import Cpu1ToGpu2Role
+            native.require(type(thread_role) is Cpu1ToGpu2Role, "Exact reviewed catalogue thread role required")
         # This explicit backend projection contains ONE sealed canonical state,
         # including every material/image root. It is not a rewritten producer
         # witness or an expanded collection of per-case geometry snapshots.
         value = self._catalogue
+        fields = value["fields"] if thread_role is None else thread_role.project(value["fields"])
         projection = dict(schema="cat-frozen-pose-input/1", native=value["native"],
-            scene_name=value["scene_name"], file=value["file"], fields=value["fields"],
-            case_fields={CATALOGUE_CASE: value["fields"]}, active_case=CATALOGUE_CASE,
+            scene_name=value["scene_name"], file=value["file"], fields=fields,
+            case_fields={CATALOGUE_CASE: fields}, active_case=CATALOGUE_CASE,
             cases={CATALOGUE_CASE: []}, material_names=value["material_names"])
         super().__init__(bpy, np, path, projection)
 
@@ -398,15 +403,24 @@ class CatalogueLoader(native.FrozenPoseLoader):
         native.require(self.scene is not None, "Catalogue is not loaded")
         self.owner.preflight()
         expected = validate_manifest(self._catalogue)["fields"]
+        if self._thread_role is not None:
+            expected = self._thread_role.project(expected)
         actual = catalogue_fields(self.bpy, self.np, self.scene, self.materials)
         if actual != expected:
             error = RuntimeError("Native canonical catalogue roundtrip changed exact fields")
             error.diagnostic = dict(stage="catalogue_union_roundtrip",
                 difference=native.source_difference(expected, actual))
             raise error
-        return dict(complete=True, union_native_fields_exact=True, native_case_activation_performed=False,
+        result = dict(complete=True, union_native_fields_exact=True, native_case_activation_performed=False,
             material_roots=len(actual["materials"]), image_roots=len(actual["images"]),
             quality_equivalence_verified=False)
+        if self._thread_role is not None:
+            role = self._thread_role.receipt(actual)
+            result.update(recorded_source_threads=role["recorded_source_threads"],
+                actual_source_threads=role["actual_source_threads"], thread_role=role,
+                union_native_fields_comparison="explicit_execution_role_projection",
+                raw_union_native_fields_exact=False, art_fields_exact_under_role=True)
+        return result
 
     def bindings(self, key):
         native.require(self._bindings is not None and not self.owner.closed
