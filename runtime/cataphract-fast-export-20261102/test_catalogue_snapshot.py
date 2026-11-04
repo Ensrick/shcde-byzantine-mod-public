@@ -334,6 +334,7 @@ class CompositorCopyTests(unittest.TestCase):
         source = ID(10, node_tree=tree, copy=lambda: self.fail("Invalid source must refuse before native copy"))
         snapshot = subject.CatalogueSnapshot.__new__(subject.CatalogueSnapshot)
         snapshot.loaded = snapshot.closed = False
+        snapshot.load_stage, snapshot.load_stages = "initialized", []
         snapshot.bpy = NS()
         snapshot.bundle = NS(verify_records=lambda: None)
         snapshot.loader = NS(load=lambda: source, verify=lambda: dict(complete=True))
@@ -344,6 +345,55 @@ class CompositorCopyTests(unittest.TestCase):
             record = json.loads((snapshot.scratch/"COMPOSITOR_REFERENCE_SOURCE.json").read_text())
             self.assertEqual(record["layers"][0]["reference"], 0)
             self.assertFalse((snapshot.scratch/"COMPOSITOR_REFERENCE_COPY.json").exists())
+
+
+class WholeLoadBoundaryTests(unittest.TestCase):
+    def test_actual_6a7_file_slot_name_assumption_red_input_socket_schema_green(self):
+        root = Path(__file__).resolve().parents[2]
+        path = "runtime/cataphract-fast-export-20261102/catalogue_snapshot.py"
+        raw = subprocess.check_output(["git", "-C", str(root), "show",
+            "6a7cdc1c173a0f92fb454ef6bb44feb2890b47e6:"+path], text=True)
+        assignment = next(node for node in ast.walk(ast.parse(raw)) if isinstance(node, ast.Assign)
+            and len(node.targets) == 1 and isinstance(node.targets[0], ast.Tuple)
+            and len(node.targets[0].elts) == 1 and isinstance(node.targets[0].elts[0], ast.Attribute)
+            and node.targets[0].elts[0].attr == "out")
+        def output(names):
+            return NS(type="OUTPUT_FILE", inputs=[NS(name=name) for name in names],
+                file_slots=[NS(path=name) for name in names])
+        rgba, fields = output(["rgba"]), output(["z", "zaid", "team", "weight"])
+        with self.assertRaisesRegex(AttributeError, "name"):
+            exec(compile(ast.Module(body=[assignment], type_ignores=[]), "<actual6a7-output-guard>", "exec"),
+                dict(self=NS(), outputs=[rgba, fields]))
+        self.assertEqual(subject.native_output_nodes(NS(node_tree=NS(nodes=[rgba, fields]))), (rgba, fields))
+
+    def test_unknown_duplicate_or_incomplete_output_sockets_refuse(self):
+        for names in (["zaid", "team", "weight"], ["z", "zaid", "team", "foreign"], ["rgba"]):
+            nodes = [NS(type="OUTPUT_FILE", inputs=[NS(name="rgba")]),
+                NS(type="OUTPUT_FILE", inputs=[NS(name=name) for name in names])]
+            with self.subTest(names=names), self.assertRaises(RuntimeError):
+                subject.native_output_nodes(NS(node_tree=NS(nodes=nodes)))
+
+    def test_tiny_verified_bundle_route_is_explicit_and_uses_same_initializer(self):
+        tiny = object.__new__(subject.VerifiedAPIBundle)
+        calls = []
+        def initialize(instance, *arguments, **options): calls.append((instance, arguments, options))
+        with patch.object(subject.VerifiedAPIBundle, "verify_fixture", return_value=True), \
+                patch.object(subject.CatalogueSnapshot, "_initialize", initialize), \
+                patch.object(subject.CatalogueBundle, "read", side_effect=AssertionError("No full reader bypass by flag")):
+            value = subject.CatalogueSnapshot.from_verified_api_bundle("bpy", "numpy", tiny, "scratch")
+        self.assertIs(type(value), subject.CatalogueSnapshot)
+        self.assertEqual(calls[0][1], ("bpy", "numpy", tiny, "scratch"))
+        self.assertEqual(calls[0][2], dict(working_threads=1, thread_role=None))
+        with self.assertRaisesRegex(RuntimeError, "Explicit verified"):
+            subject.CatalogueSnapshot.from_verified_api_bundle(None, None, NS(verify_fixture=lambda: True), ".")
+
+    def test_full_frame_defaults_still_refuse_synthetic_phase(self):
+        frame, bindings = frame_fixture()
+        frame.update(action="synthetic-fixture", phase=0, source_frame=0)
+        with self.assertRaisesRegex(RuntimeError, "single-pose"):
+            subject.validate_frame(reseal(frame), bindings)
+        self.assertEqual(subject.validate_frame(reseal(frame), bindings,
+            expected_action="synthetic-fixture", expected_phase=0)["phase"], 0)
 
 
 if __name__ == "__main__": unittest.main()

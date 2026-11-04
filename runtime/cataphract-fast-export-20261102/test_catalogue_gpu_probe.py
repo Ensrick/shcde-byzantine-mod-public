@@ -8,6 +8,7 @@ import sys
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 import catalogue_gpu_probe as subject
 
@@ -124,6 +125,33 @@ def fixture(*, threads=2, stream_fail=False, post_verify_fail=False):
 
 
 class WorkerTests(unittest.TestCase):
+    def test_snapshot_load_failure_retains_stage_traceback_and_closes_input_owner(self):
+        events = []
+        class Snapshot:
+            load_stage = "file_outputs"
+            def __init__(self, *arguments, **options): events.append("constructor")
+            def load(self): raise AttributeError("actual Snapshot.load boundary")
+            def close(self): events.append("source_close"); return dict(complete=True)
+        # Only the dependency/lifecycle boundary is controlled. The independent
+        # cold-entry tests still import the real maintained pin gate in -I children.
+        modules = {"catalogue_snapshot": NS(CatalogueSnapshot=Snapshot),
+            "hybrid_batch_probe": NS(PacketSink=None),
+            "native_packet": NS(encode=None, quantize_depth_mm=None),
+            "pool_readback": NS(DirectPoolReadback=None), "view_batch": NS(plan_batches=None)}
+        with tempfile.TemporaryDirectory() as folder, patch.dict(sys.modules, modules):
+            root = Path(folder); out, scratch = root/"out", root/"scratch"
+            out.mkdir(); scratch.mkdir()
+            result = subject.run_comparison(None, None, root/"input", out, scratch,
+                lambda name, **values: events.append(name), api_only=True, working_threads=1)
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["failure_stage"], "snapshot_load")
+        self.assertEqual(result["failure_policy"], "ordinary")
+        self.assertEqual(result["snapshot_load_stage"], "file_outputs")
+        self.assertIn("AttributeError: actual Snapshot.load boundary", result["traceback"])
+        self.assertLessEqual(len(result["traceback"]), 32768)
+        self.assertEqual(events[-1], "source_close")
+        self.assertEqual(result["cleanup_errors"], [])
+
     def test_api_and_gpu_role_are_explicit_and_invalid_combinations_refuse(self):
         subject.validate_mode(True, 1, False)
         subject.validate_mode(False, 2, True)

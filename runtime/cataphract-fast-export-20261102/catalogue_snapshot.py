@@ -8,6 +8,7 @@ checked. No native import or asset load occurs at module import.
 from dataclasses import dataclass, field
 import json
 import os
+import time
 from pathlib import Path
 import zipfile
 from types import MappingProxyType
@@ -82,15 +83,25 @@ def require_compositor_copy(source, copied):
         native_reference_setters=0)
 
 
-def validate_frame(frame, bindings):
+def native_output_nodes(scene):
+    """File slots expose paths; actual input sockets carry their names."""
+    outputs = [node for node in scene.node_tree.nodes if node.type == "OUTPUT_FILE"]
+    names = [tuple(socket.name for socket in node.inputs) for node in outputs]
+    need(len(outputs) == 2 and names.count(("rgba",)) == 1
+        and names.count(("z", "zaid", "team", "weight")) == 1,
+        "Exact original output input-socket schema required")
+    return outputs[names.index(("rgba",))], outputs[names.index(("z", "zaid", "team", "weight"))]
+
+
+def validate_frame(frame, bindings, *, expected_action="lance_walk", expected_phase=96):
     frame = sealed(frame, "frame_sha256")
     required = {"schema", "action", "phase", "source_frame", "source_facing", "canonical_facing",
         "matrices", "prototypes", "coordinate_matrices", "camera", "points_file", "point_arrays",
         "triangle_arrays", "frame_sha256"}
     names = set(bindings["logical_objects"])
     need(set(frame) == required and frame["schema"] == FRAME_SCHEMA
-        and frame["action"] == "lance_walk" and type(frame["phase"]) is int
-        and type(frame["source_frame"]) is int and frame["phase"] == frame["source_frame"] == 96
+        and frame["action"] == expected_action and type(frame["phase"]) is int
+        and type(frame["source_frame"]) is int and frame["phase"] == frame["source_frame"] == expected_phase
         and frame["source_facing"] is None and type(frame["canonical_facing"]) is int
         and frame["canonical_facing"] == 3,
         "Exact single-pose pre-facing authority required")
@@ -257,6 +268,72 @@ class CatalogueBundle:
         return dict(complete=True, input_files=len(self.input_pins), input_pins=self.input_pins)
 
 
+class VerifiedAPIBundle(CatalogueBundle):
+    """Explicit asset-free fixture boundary; never a full170/74 input reader."""
+    @classmethod
+    def from_fixture(cls, directory, manifest, bindings, frame, points, triangles):
+        import hashlib
+        import numpy as np
+        directory = Path(directory).resolve()
+        manifest = catalogue.validate_manifest(manifest)
+        bindings = sealed(bindings, "sha256")
+        frame = validate_frame(frame, bindings, expected_action="synthetic-fixture", expected_phase=0)
+        need(sum(value.nbytes for values in (points, triangles) for value in values.values()) <= 2**20,
+            "Tiny API fixture numeric authority exceeds1MiB")
+        for values, rows in ((points, frame["point_arrays"]), (triangles, frame["triangle_arrays"])):
+            need(set(values) == set(rows) and all(type(array) is np.ndarray
+                and array.dtype.str == rows[key]["dtype"] and list(array.shape) == rows[key]["shape"]
+                and array.nbytes == rows[key]["bytes"] and array.flags.c_contiguous
+                and hashlib.sha256(array).hexdigest() == rows[key]["sha256"]
+                for key, array in values.items()), "Exact typed original API fixture arrays required")
+        rows = {row["key"]: row for group in (frame["point_arrays"], frame["triangle_arrays"]) for row in group.values()}
+        arrays = load_frame_arrays(directory/"FRAME_POINTS.npz", rows, np)
+        immutable = lambda records: MappingProxyType({key: arrays[row["key"]] for key, row in records.items()})
+        result = dict(schema="cat-verified-snapshot-api-input/1", api_fixture_only=True,
+            source_actor_constructed=False, catalogue_sha256=manifest["catalogue_sha256"])
+        paths = ("CATALOGUE_INPUT.json", "CAPTURE_BINDINGS.json", "FRAME_REFERENCE.json",
+            "FRAME_POINTS.npz", "FROZEN_FULL_CATALOGUE.blend")
+        pins = {name: pin(directory/name) for name in paths}
+        records = (manifest, bindings, frame, result, pins)
+        value = cls(directory, manifest, bindings, frame, result, immutable(frame["point_arrays"]), immutable(frame["triangle_arrays"]),
+            pins, tuple(catalogue.digest(record) for record in records))
+        value.verify_fixture()
+        return value
+
+    def verify_fixture(self):
+        import hashlib
+        import numpy as np
+        self.verify_records()
+        need(self.directory.is_relative_to(native.WORK_ROOT.resolve())
+            and self.result["schema"] == "cat-verified-snapshot-api-input/1"
+            and self.result["api_fixture_only"] is True
+            and self.bindings["schema"] == "cat-capture-catalogue-bindings-api/1"
+            and self.bindings["catalogue_sha256"] == self.manifest["catalogue_sha256"]
+            and self.manifest["fields"]["policy"]["render"]["threads"] == 1
+            and len(self.manifest["object_aliases"]) == 3 and set(self.manifest["cases"]) == set("ABC")
+            and len(self.manifest["material_names"]) == 4 and len(self.manifest["fields"]["images"]) == 1
+            and len(self.bindings["logical_objects"]) == 3
+            and set(self.bindings["logical_objects"].values()) == set(self.manifest["object_aliases"].values())
+            and self.bindings["color_case_order"] == list("ABC") and len(self.bindings["coordinates"]) == 1,
+            "Exact explicitly labelled three-object native API fixture required")
+        validate_frame(self.frame, self.bindings, expected_action="synthetic-fixture", expected_phase=0)
+        for values, rows in ((self.points, self.frame["point_arrays"]), (self.triangles, self.frame["triangle_arrays"])):
+            need(set(values) == set(rows) and all(array.dtype.str == rows[key]["dtype"]
+                and list(array.shape) == rows[key]["shape"] and array.nbytes == rows[key]["bytes"]
+                and not array.flags.writeable and np.isfinite(array).all()
+                and hashlib.sha256(array).hexdigest() == rows[key]["sha256"]
+                for key, array in values.items()), "Exact immutable API frame numeric authority required")
+        self.verify_files()
+        need(self.input_pins["FROZEN_FULL_CATALOGUE.blend"] == self.manifest["file"],
+            "Native API fixture archive pin differs")
+        need(self.input_pins["FRAME_POINTS.npz"] == {key: self.frame["points_file"][key] for key in ("bytes", "sha256")}
+            and read_json(self.directory/"CATALOGUE_INPUT.json", native.MAX_NUMERIC_BYTES) == self.manifest
+            and read_json(self.directory/"CAPTURE_BINDINGS.json", MAX_FRAME_JSON) == self.bindings
+            and read_json(self.directory/"FRAME_REFERENCE.json", MAX_FRAME_JSON) == self.frame,
+            "API fixture physical sidecars differ from validated records")
+        return True
+
+
 @dataclass(frozen=True)
 class CaseBinding:
     logical_name: str
@@ -290,18 +367,37 @@ class CatalogueSnapshot:
     mask_mode = "native"
 
     def __init__(self, bpy, np, input_directory, scratch, *, working_threads=1, thread_role=None):
+        self._check_scratch(scratch)
+        bundle = CatalogueBundle.read(input_directory, np)
+        self._initialize(bpy, np, bundle, scratch, working_threads=working_threads, thread_role=thread_role)
+
+    @staticmethod
+    def _check_scratch(scratch):
+        scratch = Path(scratch).resolve()
+        need(scratch.is_relative_to(native.WORK_ROOT.resolve()) and scratch.is_dir()
+            and not any(scratch.glob("current_*.exr")), "Fresh owned compact GPU scratch required")
+        return scratch
+
+    @classmethod
+    def from_verified_api_bundle(cls, bpy, np, bundle, scratch):
+        need(cls is CatalogueSnapshot and type(bundle) is VerifiedAPIBundle and bundle.verify_fixture() is True,
+            "Explicit verified native API bundle required; full input guards are unchanged")
+        value = cls.__new__(cls)
+        value._initialize(bpy, np, bundle, scratch, working_threads=1, thread_role=None)
+        return value
+
+    def _initialize(self, bpy, np, bundle, scratch, *, working_threads, thread_role):
         self.bpy, self.np = bpy, np
         need(type(working_threads) is int and working_threads in (1, 2), "Explicit compact working thread policy required")
         self.working_threads = working_threads
         self.thread_role = thread_role
-        self.scratch = Path(scratch).resolve()
-        need(self.scratch.is_relative_to(native.WORK_ROOT.resolve()) and self.scratch.is_dir()
-            and not any(self.scratch.glob("current_*.exr")), "Fresh owned compact GPU scratch required")
-        self.bundle = CatalogueBundle.read(input_directory, np)
+        self.scratch = self._check_scratch(scratch)
+        self.bundle = bundle
         options = {} if thread_role is None else dict(thread_role=thread_role)
         self.loader = catalogue.CatalogueLoader(bpy, np,
             self.bundle.directory/"FROZEN_FULL_CATALOGUE.blend", self.bundle.manifest, **options)
         self.loaded = self.closed = False
+        self.load_stage, self.load_stages = "initialized", []
         self.s = None
         self.working_ids = {kind: {} for kind in native.KINDS}
 
@@ -345,6 +441,14 @@ class CatalogueSnapshot:
         with path.open("xb") as stream:
             stream.write(raw); stream.flush(); os.fsync(stream.fileno())
 
+    def _load_stage(self, name):
+        self.load_stage = name
+        self.load_stages.append(dict(stage=name, seconds=time.monotonic()))
+        need(len(self.load_stages) <= 24, "Bounded cold-load stage journal required")
+        raw = (native.canonical(self.load_stages)+"\n").encode()
+        with (self.scratch/"SNAPSHOT_LOAD_STAGES.json").open("wb") as stream:
+            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+
     def guard_derived_meshes(self, mapping):
         """Read-only endpoint admission; borrowed canonical data always refuses."""
         need(self.loaded and not self.closed and type(mapping) is dict and 0 < len(mapping) <= 512
@@ -370,12 +474,16 @@ class CatalogueSnapshot:
         from mathutils import Matrix
         bundle, bpy = self.bundle, self.bpy
         bundle.verify_records()
+        self._load_stage("canonical_append")
         self.canonical_scene = self.loader.load()
+        self._load_stage("canonical_verify")
         self.canonical_fields = self.loader.verify()
         source = self.canonical_scene
+        self._load_stage("canonical_compositor_reference")
         source_reference = compositor_reference(source)
         self._record_compositor_reference("SOURCE", source_reference)
         require_compositor_self_reference(source_reference)
+        self._load_stage("working_scene_copy")
         self.s = self.own("scenes", source.copy())
         copied_reference = compositor_reference(self.s)
         self._record_compositor_reference("COPY", copied_reference)
@@ -383,12 +491,14 @@ class CatalogueSnapshot:
         native.clear_owned_sequencer(self.s, source)
         for child in tuple(self.s.collection.children): self.s.collection.children.unlink(child)
         for ob in tuple(self.s.collection.objects): self.s.collection.objects.unlink(ob)
+        self._load_stage("working_object_carriers")
         self.sources = {name: source.objects[alias] for name, alias in bundle.bindings["logical_objects"].items()}
         self.clones = {}
         for name, original in self.sources.items():
             ob = self.own("objects", original.copy())
             self.s.collection.objects.link(ob)
             self.clones[name] = ob
+        self._load_stage("working_coordinate_carriers")
         self.coordinates, self.coordinate_by_copy, self.coordinate_matrices = {}, {}, {}
         for row in bundle.bindings["coordinates"]:
             original = source.objects[row["prototype"]]
@@ -397,6 +507,7 @@ class CatalogueSnapshot:
             self.coordinates[key] = (original, ob)
             for value in (original, ob): self.coordinate_by_copy[native.pointer(value)] = key
             self.coordinate_matrices[key] = Matrix(bundle.frame["coordinate_matrices"][row["attribute_name"]])
+        self._load_stage("working_lights_camera")
         self.source_lights = []
         lights = [ob for ob in source.objects if ob.type == "LIGHT"]
         need(len(lights) == 2, "Exact two original native lights required")
@@ -409,11 +520,10 @@ class CatalogueSnapshot:
         camera.data = self.own("cameras", source.camera.data.copy())
         self.s.collection.objects.link(camera); self.s.camera = camera
         self.cam = ProjectionCamera(self.np, camera, bundle.frame["camera"])
-        outputs = [node for node in self.s.node_tree.nodes if node.type == "OUTPUT_FILE"]
-        self.out, = [node for node in outputs if [slot.name for slot in node.file_slots] == ["rgba"]]
-        self.fields, = [node for node in outputs if [slot.name for slot in node.file_slots] == ["z", "zaid", "team", "weight"]]
-        need(len(outputs) == 2, "Exact original two native output nodes required")
-        for node in outputs: node.base_path = str(self.scratch)
+        self._load_stage("working_output_socket_schema")
+        self.out, self.fields = native_output_nodes(self.s)
+        for node in (self.out, self.fields): node.base_path = str(self.scratch)
+        self._load_stage("working_material_frame_bindings")
         self.material_by_pointer = {native.pointer(value): value for value in self.loader.materials.values()}
         self.materials = dict(self.material_by_pointer)
         self.matrices = {name: Matrix(value) for name, value in bundle.frame["matrices"].items()}
@@ -441,7 +551,9 @@ class CatalogueSnapshot:
             and source.render.threads == (1 if self.thread_role is None else 2),
             "Canonical recorded CPU1 / explicit owned GPU role policy did not read back")
         self.loaded = True
+        self._load_stage("working_source_bookend")
         self.verify()
+        self._load_stage("complete")
         return self
 
     def facing(self, face):

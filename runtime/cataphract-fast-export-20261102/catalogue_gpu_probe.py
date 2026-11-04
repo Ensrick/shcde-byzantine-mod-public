@@ -203,10 +203,15 @@ def run_comparison(bpy, np, input_directory, out, scratch, stage, *, api_only,
         directory, temporary = out/label, scratch/label
         directory.mkdir(); temporary.mkdir()
         snapshot, policy = None, None
+        active_stage = "snapshot_constructor"
         try:
+            stage("before_compact_snapshot_constructor", policy=label)
             snapshot = CatalogueSnapshot(bpy, np, input_directory, temporary,
                 working_threads=working_threads, thread_role=thread_role)
+            active_stage = "snapshot_load"
+            stage("before_compact_snapshot_load", policy=label)
             snapshot.load()
+            active_stage = "capture_policy"
             policy = capture_policy(snapshot, resident=resident, out=directory, np=np, stage=stage,
                 budget=budget, api_only=api_only, pool_factory=capture_class, sink_type=PacketSink,
                 encoder=encode, quantize=quantize_depth_mm, backend_factory=DirectPoolReadback, planner=plan_batches)
@@ -214,6 +219,9 @@ def run_comparison(bpy, np, input_directory, out, scratch, stage, *, api_only,
             need(policy["complete"], "Compact "+label+" policy failed; evidence retained")
         except BaseException as error:
             result["errors"].append(repr(error))
+            result["failure_stage"], result["failure_policy"] = active_stage, label
+            result["snapshot_load_stage"] = getattr(snapshot, "load_stage", None)
+            result["traceback"] = traceback.format_exc()[-32768:]
         finally:
             if snapshot is not None:
                 if policy is not None and policy["cleanup_errors"]:
