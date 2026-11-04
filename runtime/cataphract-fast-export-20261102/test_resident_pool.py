@@ -1,0 +1,278 @@
+"""Pure protocol/foreign-owner controls; native residency/pixels are separate gates."""
+import ast
+from pathlib import Path
+import subprocess
+import sys
+from types import SimpleNamespace as NS
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import resident_pool as subject
+
+
+def item(ptr, **fields):
+    return NS(as_pointer=lambda: ptr, **fields)
+
+
+class Native:
+    def __init__(self, ptr=10, kind="MESH", data=None):
+        self.__dict__.update(_ptr=ptr, type=kind, name="fixture", data=data or item(20, energy=100.),
+            hide_render=False, writes=[], parent=None, constraints=[], modifiers=[], library=None,
+            use_fake_user=False, use_extra_user=False, users=1, users_collection=(),
+            material_slots=[NS(link="DATA",material=item(50))], matrix_world=((1.,0.,0.,0.),(0.,1.,0.,0.),(0.,0.,1.,5.),(0.,0.,0.,1.)),
+            **{n: True for n in subject.VISIBILITY})
+
+    def as_pointer(self): return self._ptr
+
+    def __setattr__(self, name, value):
+        self.writes.append((name, value))
+        object.__setattr__(self, name, value)
+
+
+class HandleTests(unittest.TestCase):
+    def test_native_hide_never_written_and_hidden_camera_change_does_not_activate(self):
+        ob = Native()
+        handle = subject.ResidentObjectHandle(ob)
+        self.assertTrue(handle.hide_render)
+        self.assertFalse(any(getattr(ob, n) for n in subject.VISIBILITY))
+        handle.visible_camera = True
+        self.assertTrue(handle.visible_camera)
+        self.assertFalse(ob.visible_camera)
+        handle.hide_render = False
+        self.assertTrue(all(getattr(ob, n) for n in subject.VISIBILITY))
+        handle.visible_camera = False
+        self.assertFalse(ob.visible_camera)
+        handle.hide_render = True
+        handle.hide_render = False
+        self.assertFalse(ob.visible_camera)
+        self.assertTrue(all(getattr(ob, n) for n in subject.VISIBILITY if n != "visible_camera"))
+        self.assertFalse(any(n == "hide_render" for n, _ in ob.writes))
+
+    def test_real_legacy_scalar_helper_observes_logical_desired_state(self):
+        source = ast.parse((HERE/"view_batch.py").read_text(encoding="utf8"))
+        node = next(n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == "set_changed_scalar")
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), "actual_legacy_scalar", "exec"), namespace)
+        set_scalar = namespace["set_changed_scalar"]
+        ob = Native()
+        handle = subject.ResidentObjectHandle(ob)
+        set_scalar(handle, "visible_camera", False)
+        self.assertFalse(handle.visible_camera)
+        self.assertFalse(ob.visible_camera)
+        set_scalar(handle, "hide_render", False)
+        self.assertFalse(ob.visible_camera)
+        self.assertTrue(ob.visible_diffuse)
+        set_scalar(handle, "pass_index", 100)
+        self.assertEqual(ob.pass_index, 100)
+
+    def test_immutable_data_and_relationships_and_foreign_native_hide_refused(self):
+        ob = Native()
+        handle = subject.ResidentObjectHandle(ob)
+        before = list(ob.writes)
+        handle.data = ob.data
+        self.assertEqual(ob.writes, before)
+        for name, value in (("data", item(99)), ("parent", item(80)), ("material_slots", []), ("hide_render", 1)):
+            with self.subTest(name=name), self.assertRaises(RuntimeError): setattr(handle, name, value)
+        ob.hide_render = True
+        with self.assertRaisesRegex(RuntimeError, "outside"): handle.hide_render = True
+
+    def test_source_secondary_flags_are_restored_without_invention(self):
+        ob = Native()
+        desired = {n: n not in ("visible_camera", "visible_shadow") for n in subject.VISIBILITY}
+        handle = subject.ResidentObjectHandle(ob, desired=desired)
+        handle.hide_render = False
+        self.assertEqual({n:getattr(ob, n) for n in subject.VISIBILITY}, desired)
+
+    def test_light_protocol_restores_exact_energy_and_never_native_hides(self):
+        ob = Native(kind="LIGHT")
+        handle = subject.ResidentLightHandle(ob)
+        self.assertEqual(ob.data.energy, 0.)
+        self.assertTrue(handle.hide_render)
+        handle.hide_render = False
+        self.assertEqual(ob.data.energy, 100.)
+        handle.hide_render = True
+        self.assertEqual(ob.data.energy, 0.)
+        self.assertFalse(any(n == "hide_render" for n, _ in ob.writes))
+        with self.assertRaises(RuntimeError): handle.data = item(33)
+        with self.assertRaises(RuntimeError): handle.hide_render = 0
+
+    def test_pointer_and_native_properties_forward_without_owner_substitution(self):
+        ob = Native()
+        handle = subject.ResidentObjectHandle(ob)
+        self.assertEqual(subject.pointer(handle), subject.pointer(ob))
+        self.assertEqual(handle.material_slots[0].link, ob.material_slots[0].link)
+        self.assertIs(handle.data, ob.data)
+        self.assertEqual(handle.matrix_world, ob.matrix_world)
+        with self.assertRaises(AttributeError): handle.material_slots[0].link = "OBJECT"
+        with self.assertRaises(RuntimeError): handle.name = "structural rename"
+        self.assertIsInstance(handle.constraints,tuple)
+        self.assertIsInstance(handle.modifiers,tuple)
+
+
+class RegistryTests(unittest.TestCase):
+    def make(self):
+        mesh = item(20, name="derived", users=3, use_fake_user=False, use_extra_user=False, materials=[item(50)])
+        slot = item(30)
+        master = item(31)
+        first = Native(10, data=mesh)
+        first.users_collection = (slot,)
+        handle = subject.ResidentObjectHandle(first)
+        keepers = [Native(11, data=mesh), Native(12, data=mesh)]
+        for ob in keepers:
+            ob.users_collection = (master,)
+            for flag in subject.VISIBILITY: setattr(ob, flag, flag == "visible_camera")
+        lights = [Native(40,kind="LIGHT",data=item(60,energy=100.)),Native(41,kind="LIGHT",data=item(61,energy=55.))]
+        for ob in lights:
+            ob.users_collection = (master,)
+            ob.light_linking = NS(receiver_collection=slot,blocker_collection=slot)
+        light_handles = [subject.ResidentLightHandle(ob) for ob in lights]
+        key = (100, (50,), "source")
+        cap = NS(phase=96, s=NS(collection=master), _slots=[dict(collection=slot,lights=light_handles)],
+            tile_geometry={key:(mesh, mesh.materials, None)}, _parking=None,
+            cam=NS(cam=NS(matrix_world=first.matrix_world, data=NS(clip_start=.1))))
+        cap._owned = dict(objects={o.as_pointer():o for o in [first,*keepers,*lights]},
+            collections={slot.as_pointer():slot},lights={o.data.as_pointer():o.data for o in lights})
+        cap.source_lights = []
+        bpy = NS(data=NS(objects=[first, *keepers, *lights]))
+        registry = subject.ResidentGeometryRegistry(cap, bpy)
+        registry.frozen = True
+        registry.instances = {("instance",):handle}
+        registry.keepers = {subject.pointer(o):o for o in keepers}
+        registry.owners = {10:dict(kind="registry_instance", slot=0, mesh=20),
+            11:dict(kind="registry_keeper", mesh=20),12:dict(kind="registry_keeper", mesh=20)}
+        registry.mesh_bindings = {key:20}
+        registry.mesh_materials = {20:(50,)}
+        registry.expected_users = {20:3}
+        registry.keeper_matrices = {subject.pointer(o):o.matrix_world for o in keepers}
+        registry.keeper_bounds = {subject.pointer(o):((-1.,-1.,0.),(1.,1.,0.)) for o in keepers}
+        # Fixture camera is at z5; park keepers at z10, strictly behind it.
+        for ob in keepers:
+            ob.matrix_world = ((1.,0.,0.,0.),(0.,1.,0.,0.),(0.,0.,1.,10.),(0.,0.,0.,1.))
+        registry.keeper_matrices = {subject.pointer(o):o.matrix_world for o in keepers}
+        registry.camera_state = (first.matrix_world,.1)
+        registry.light_bindings = {o.as_pointer():(o.data.as_pointer(),0) for o in lights}
+        return registry, cap, bpy, mesh, first, keepers
+
+    def test_explicit_native_owner_classes_and_reference_counts_validate(self):
+        registry, cap, bpy, mesh, *_ = self.make()
+        result = registry.validate()
+        self.assertEqual((result["meshes"],result["instances"],result["keepers"]),(1,1,2))
+        owners = registry.ownership([mesh])[0]
+        self.assertEqual({x["classification"] for x in owners["owners"]}, {"registry_instance","registry_keeper"})
+        self.assertEqual(owners["users_minus_object_owners"], 0)
+
+    def test_foreign_structural_and_material_changes_fail(self):
+        for fault in ("material", "data", "keeper_matrix", "keeper_flags", "count", "collection", "foreign_user", "keeper_link", "camera"):
+            reg, cap, bpy, mesh, first, keepers = self.make()
+            if fault == "material": mesh.materials = [item(88)]
+            if fault == "data": keepers[0].data = item(99)
+            if fault == "keeper_matrix": keepers[0].matrix_world = ((1.,0.,0.,0.),(0.,1.,0.,0.),(0.,0.,1.,0.),(0.,0.,0.,1.))
+            if fault == "keeper_flags": keepers[0].visible_shadow = True
+            if fault == "count": reg.owners.pop(12)
+            if fault == "collection": first.users_collection = (item(99),)
+            if fault == "foreign_user": mesh.users += 1
+            if fault == "keeper_link": keepers[0].material_slots[0].link = "OBJECT"
+            if fault == "camera": cap.cam.cam.data.clip_start = 20.
+            with self.subTest(fault=fault), self.assertRaises(RuntimeError): reg.validate()
+
+    def test_foreign_owner_is_labelled_and_never_renamed_pool_slot(self):
+        registry, cap, bpy, mesh, *_ = self.make()
+        bpy.data.objects.append(Native(99,data=mesh))
+        mesh.users += 1
+        row = registry.ownership([mesh])[0]
+        self.assertIn("foreign_object", [o["classification"] for o in row["owners"]])
+        self.assertNotIn("pool_slot", [o["classification"] for o in row["owners"]])
+
+    def test_light_data_link_energy_parent_or_native_hide_mutation_refuses(self):
+        for fault in ("data","receiver","blocker","energy","parent","hide"):
+            reg,cap,*_ = self.make()
+            light = cap._slots[0]["lights"][0].native
+            if fault == "data": light.data = item(99,energy=0.)
+            if fault == "receiver": light.light_linking.receiver_collection = item(99)
+            if fault == "blocker": light.light_linking.blocker_collection = item(99)
+            if fault == "energy": light.data.energy = 7.
+            if fault == "parent": light.parent = item(90)
+            if fault == "hide": light.hide_render = True
+            with self.subTest(fault=fault), self.assertRaises(RuntimeError): reg.validate()
+
+    def test_geometry_key_includes_coordinate_recipe(self):
+        proto = NS(data=item(10))
+        a = NS(prototype=proto,materials=[item(20)],coordinate_source="a")
+        b = NS(prototype=proto,materials=a.materials,coordinate_source="b")
+        self.assertNotEqual(subject.ResidentGeometryRegistry.mesh_key(a),subject.ResidentGeometryRegistry.mesh_key(b))
+
+    def test_wrong_render_modes_refuse_before_any_native_or_registry_work(self):
+        class Cap(subject.ResidentCaptureMixin): pass
+        cap = Cap()
+        with self.assertRaisesRegex(RuntimeError,"PBR2x"): cap._stream(lambda:None,mode="hybrid1x")
+        with self.assertRaisesRegex(RuntimeError,"PBR2x"): cap._render_arm(None,None,"geometry2x",{})
+        self.assertFalse(hasattr(cap,"resident_registry"))
+
+    def test_swapped_keepers_refuse_even_with_balanced_mesh_user_counts(self):
+        reg, cap, bpy, mesh, first, keepers = self.make()
+        other = item(21,name="other",users=2,use_fake_user=False,use_extra_user=False,materials=mesh.materials)
+        more = [Native(13,data=other),Native(14,data=other)]
+        for ob in more:
+            ob.users_collection = keepers[0].users_collection
+            ob.matrix_world = keepers[0].matrix_world
+            for flag in subject.VISIBILITY: setattr(ob,flag,flag=="visible_camera")
+            reg.keepers[ob.as_pointer()] = ob
+            reg.owners[ob.as_pointer()] = dict(kind="registry_keeper",mesh=21)
+            reg.keeper_matrices[ob.as_pointer()] = ob.matrix_world
+            reg.keeper_bounds[ob.as_pointer()] = reg.keeper_bounds[11]
+        bpy.data.objects.extend(more)
+        reg.mesh_materials[21] = (50,)
+        reg.expected_users[21] = 2
+        reg.mesh_bindings[(101,(50,),"other")] = 21
+        cap.tile_geometry[(101,(50,),"other")] = (other,other.materials,None)
+        reg.validate()
+        keepers[0].data,more[0].data = other,mesh
+        with self.assertRaisesRegex(RuntimeError,"fixed Mesh"): reg.validate()
+
+    def test_cleanup_refuses_foreign_parent_before_any_park_or_native_import(self):
+        reg, old, bpy, mesh, first, keepers = self.make()
+        class Cap(subject.ResidentCaptureMixin): pass
+        cap = Cap()
+        cap.__dict__.update(old.__dict__)
+        cap.resident_registry = reg
+        cap.render_backend = None
+        reg.cap = cap
+        called = []
+        cap._park = lambda ob: called.append(ob)
+        first.parent = item(90)
+        with self.assertRaisesRegex(RuntimeError,"foreign"): cap._release_meshes()
+        self.assertEqual(called,[])
+
+    def test_release_is_idempotent_and_active_backend_or_next_snapshot_refuse(self):
+        reg, old, *_ = self.make()
+        class Cap(subject.ResidentCaptureMixin): pass
+        cap = Cap()
+        cap.__dict__.update(old.__dict__)
+        cap.resident_registry = reg
+        cap.render_backend = object()
+        reg.cap = cap
+        with self.assertRaisesRegex(RuntimeError,"backend"): cap._release_meshes()
+        with self.assertRaisesRegex(RuntimeError,"one pose"): cap.snapshot(97)
+        reg.released = True
+        self.assertTrue(cap._release_meshes()["already_released"])
+
+    def test_partial_preflight_qualifies_only_registered_source_mesh_or_parking(self):
+        reg, cap, bpy, mesh, first, keepers = self.make()
+        reg.frozen = False
+        reg.owners[10]["prototype_mesh"] = 200
+        first.data = item(200)
+        reg.structural_preflight(partial=True)
+        first.data = item(999)
+        with self.assertRaisesRegex(RuntimeError,"fixed Mesh"): reg.structural_preflight(partial=True)
+
+    def test_cold_module_import_has_no_blender_numpy_or_source_constructor(self):
+        code = "import runpy,sys;runpy.run_path(sys.argv[1],run_name='cold');assert 'bpy' not in sys.modules and 'numpy' not in sys.modules and 'hybrid_batch' not in sys.modules"
+        result = subprocess.run([sys.executable,"-I","-B","-c",code,str(HERE/"resident_pool.py")],capture_output=True,text=True,timeout=15)
+        self.assertEqual(result.returncode,0,result.stderr)
+        result = subprocess.run([sys.executable,"-I","-B","-c",code,str(HERE/"resident_pool_probe.py")],capture_output=True,text=True,timeout=15)
+        self.assertEqual(result.returncode,0,result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
