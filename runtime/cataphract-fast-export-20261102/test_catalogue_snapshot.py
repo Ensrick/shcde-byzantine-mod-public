@@ -1,0 +1,276 @@
+"""Frame/source/ownership contract controls; no Blender emulation or launch."""
+import ast
+from copy import deepcopy
+import hashlib
+import io
+from pathlib import Path
+from types import SimpleNamespace as NS
+import unittest
+import tempfile
+import zipfile
+from unittest.mock import patch
+
+import catalogue_snapshot as subject
+import frozen_catalogue as catalogue
+import frozen_pose as native
+
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+
+def frame_fixture():
+    names = ("body", "occluder")
+    transform = {key: "XYZ" if key == "rotation_mode" else [0.]*
+        (4 if key in ("rotation_quaternion", "rotation_axis_angle", "delta_rotation_quaternion") else 3)
+        for key in subject.TRANSFORMS}
+    matrix = [[float(i == j) for j in range(4)] for i in range(4)]
+    coordinates = [dict(attribute_name="CAT_Native_Coord_987654321", prototype="coord_0")]
+    bindings = dict(logical_objects={name: "frozen_"+name for name in names}, coordinates=coordinates,
+        native_canvas=[768, 768], pixels_per_metre=114.74)
+    records = lambda prefix, dtype: {name: dict(key=prefix+str(i), dtype=dtype,
+        shape=[0, 3], bytes=0, sha256=hashlib.sha256(b"").hexdigest()) for i, name in enumerate(names)}
+    frame = dict(schema=subject.FRAME_SCHEMA, action="lance_walk", phase=96, source_frame=96,
+        source_facing=None, canonical_facing=3, matrices={name: matrix for name in names},
+        prototypes={name: deepcopy(transform) for name in names},
+        coordinate_matrices={coordinates[0]["attribute_name"]: matrix},
+        camera=dict(W=768, H=768, px=384, py=288, ppm=114.74, pivot_check=[384., 288.],
+            R=[1., 0., 0.], U=[0., .5, .866], D=[0., .866, -.5], C=[0., -26., 16.],
+            right=[1., 0., 0.], up=[0., .5, .866], d=[0., .866, -.5], loc=[0., -26., 16.], ground=[0., 0., -.004]),
+        points_file=dict(file="FRAME_POINTS.npz", bytes=100, sha256="b"*64),
+        point_arrays=records("p", "<f8"), triangle_arrays=records("t", "<i4"))
+    frame["frame_sha256"] = catalogue.digest(frame)
+    return frame, bindings
+
+
+def reseal(value):
+    value = deepcopy(value)
+    value.pop("frame_sha256")
+    value["frame_sha256"] = catalogue.digest(value)
+    return value
+
+
+class FrameContractTests(unittest.TestCase):
+    def test_exact_original_frames_accept_empty_numeric_fields_and_detach_records(self):
+        frame, bindings = frame_fixture()
+        result = subject.validate_frame(frame, bindings)
+        self.assertEqual(frame, result)
+        result["matrices"]["body"][0][0] = 99.
+        self.assertEqual(frame["matrices"]["body"][0][0], 1.)
+
+    def test_changed_precise_frame_data_requires_fresh_seal(self):
+        frame, bindings = frame_fixture()
+        frame["matrices"]["body"][0][3] = 1e-8
+        with self.assertRaisesRegex(RuntimeError, "seal differs"):
+            subject.validate_frame(frame, bindings)
+
+    def test_wrong_pose_or_missing_prefacing_authority_refuses_even_resealed(self):
+        for field, value in (("phase", 97), ("phase", 96.), ("canonical_facing", 3.),
+                ("source_frame", 97), ("source_facing", 3), ("action", "other")):
+            frame, bindings = frame_fixture(); frame[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(RuntimeError):
+                subject.validate_frame(reseal(frame), bindings)
+        for field in ("matrices", "prototypes", "point_arrays", "triangle_arrays"):
+            frame, bindings = frame_fixture(); frame[field].pop("occluder")
+            with self.subTest(field=field), self.assertRaises(RuntimeError):
+                subject.validate_frame(reseal(frame), bindings)
+
+    def test_saved_coordinate_attribute_is_semantics_not_new_object_address(self):
+        frame, bindings = frame_fixture()
+        row = next(iter(frame["coordinate_matrices"].values()))
+        frame["coordinate_matrices"] = {"CAT_Native_Coord_coord_0": row}
+        with self.assertRaisesRegex(RuntimeError, "namespace"):
+            subject.validate_frame(reseal(frame), bindings)
+
+    def test_array_type_extent_bounds_and_unique_binary_keys_refuse(self):
+        for change in ("dtype", "width", "bytes", "repeat", "bound"):
+            frame, bindings = frame_fixture()
+            row = frame["point_arrays"]["body"]
+            if change == "dtype": row["dtype"] = "<f4"
+            elif change == "width": row["shape"] = [0, 4]
+            elif change == "bytes": row["bytes"] = 1
+            elif change == "repeat": frame["point_arrays"]["occluder"]["key"] = row["key"]
+            else:
+                row["shape"] = [subject.MAX_ARRAY_BYTES//24+1, 3]
+                row["bytes"] = row["shape"][0]*24
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                subject.validate_frame(reseal(frame), bindings)
+
+    def test_camera_projection_metadata_is_required_without_reconstruction(self):
+        for change in ("missing", "nonfinite", "canvas", "density"):
+            frame, bindings = frame_fixture()
+            if change == "missing": frame["camera"].pop("C")
+            elif change == "nonfinite": frame["camera"]["R"][0] = "nan"
+            elif change == "canvas": frame["camera"]["W"] = 384
+            else: frame["camera"]["ppm"] = 57.37
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                subject.validate_frame(reseal(frame), bindings)
+
+    @unittest.skipIf(np is None, "Use existing bundled numpy runtime")
+    def test_projection_matches_actual_original_method_bit_for_bit(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root/"art/hoplite/sprites/render_sprites.py"
+        camera = next(node for node in ast.parse(path.read_text()).body
+            if isinstance(node, ast.ClassDef) and node.name == "Camera")
+        method = next(node for node in camera.body if isinstance(node, ast.FunctionDef) and node.name == "to_px")
+        namespace = dict(np=np)
+        exec(compile(ast.Module(body=[method], type_ignores=[]), str(path), "exec"), namespace)
+        frame, _ = frame_fixture()
+        record = frame["camera"]
+        projection = subject.ProjectionCamera(np, object(), record, vector_factory=tuple)
+        points = np.array([[0., 0., 0.], [.0123456789, 17.2, -3.4], [-5e-6, 8.9, 21.]], np.float64)
+        actual = projection.to_px(points)
+        expected = namespace["to_px"](projection, points)
+        self.assertEqual(actual.dtype, np.float64)
+        self.assertEqual(actual.tobytes(), expected.tobytes())
+
+    @unittest.skipIf(np is None, "Use existing bundled numpy runtime")
+    def test_actual_translation_helper_receives_native_vector_factory_values(self):
+        # The controlled factory proves the type boundary only. Actual native
+        # mathutils arithmetic/rounding is reserved for Root's Blender API gate.
+        class VectorBoundary:
+            def __init__(self, values): self.values = tuple(values)
+            def __mul__(self, scalar): return type(self)(value*scalar for value in self.values)
+            def __sub__(self, other): return type(self)(a-b for a, b in zip(self.values, other.values))
+            def __add__(self, other): return type(self)(a+b for a, b in zip(self.values, other.values))
+        root = Path(__file__).resolve().parents[2]
+        path = root/"runtime/cataphract-fast-export-20261102/view_batch.py"
+        function = next(node for node in ast.parse(path.read_text()).body
+            if isinstance(node, ast.FunctionDef) and node.name == "tile_translation")
+        namespace = {}
+        exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+        frame, _ = frame_fixture()
+        camera = subject.ProjectionCamera(np, object(), frame["camera"], vector_factory=VectorBoundary)
+        for key in ("right", "up", "d", "loc", "ground"):
+            self.assertIsInstance(getattr(camera, key), VectorBoundary)
+            self.assertEqual(getattr(camera, key).values, tuple(frame["camera"][key]))
+        self.assertIsInstance(namespace["tile_translation"](camera,
+            (10, 20, 30, 40), (4, 4), (1024, 800), 100.), VectorBoundary)
+
+
+class OwnerRetirementTests(unittest.TestCase):
+    def test_pose_endpoint_admits_only_registered_derived_mesh_with_exact_users(self):
+        class ID:
+            def __init__(self, pointer, **fields): self.pointer = pointer; self.__dict__.update(fields)
+            def as_pointer(self): return self.pointer
+        for fault in (None, "canonical", "foreign_user", "extra", "count", "duplicate"):
+            mesh = ID(2, users=1, use_fake_user=False, use_extra_user=False)
+            ob = ID(3, data=mesh)
+            owner = NS(preflight=lambda: None, owned={"meshes": {2: mesh}})
+            snapshot = subject.CatalogueSnapshot.__new__(subject.CatalogueSnapshot)
+            snapshot.loaded, snapshot.closed = True, False
+            snapshot.loader = NS(owner=owner)
+            snapshot.bpy = NS(data=NS(objects=[ob]))
+            snapshot.working_ids = {"meshes": {2: mesh}, "objects": {3: ob}}
+            mapping = {"body:steel": mesh}
+            if fault == "canonical": snapshot.working_ids["meshes"].clear()
+            elif fault == "foreign_user": snapshot.working_ids["objects"].clear()
+            elif fault == "extra": mesh.use_extra_user = True
+            elif fault == "count": mesh.users = 2
+            elif fault == "duplicate": mapping["body:gold"] = mesh
+            with self.subTest(fault=fault):
+                if fault is None: self.assertIs(snapshot.guard_derived_meshes(mapping), True)
+                else:
+                    with self.assertRaises(RuntimeError): snapshot.guard_derived_meshes(mapping)
+
+    def make_snapshot(self):
+        snapshot = subject.CatalogueSnapshot.__new__(subject.CatalogueSnapshot)
+        snapshot.bpy = NS(data=object())
+        snapshot.working_ids = {kind: {} for kind in native.KINDS}
+        owner = NS(before={kind: {} for kind in native.KINDS},
+            owned={kind: {} for kind in native.KINDS}, checks=0)
+        def preflight(): owner.checks += 1
+        owner.preflight = preflight
+        snapshot.loader = NS(owner=owner)
+        canonical, client = object(), object()
+        owner.owned["meshes"] = {1: canonical, 2: client}
+        snapshot.working_ids["meshes"] = {2: client}
+        now = {kind: dict(rows) for kind, rows in owner.owned.items()}
+        now["meshes"].pop(2)
+        return snapshot, owner, now
+
+    def test_precise_already_deleted_client_retirement_keeps_canonical_owner(self):
+        snapshot, owner, now = self.make_snapshot()
+        with patch.object(native, "_main_ids", return_value=now):
+            result = snapshot.retire_deleted({"meshes": {2}}, dict(complete=True, remaining_owned_ids=0))
+        self.assertTrue(result["complete"])
+        self.assertEqual(set(owner.owned["meshes"]), {1})
+        self.assertEqual(owner.checks, 1)
+
+    def test_live_unknown_canonical_or_unproven_retirement_is_atomic_refusal(self):
+        for failure in ("live", "foreign", "canonical", "incomplete", "remaining"):
+            snapshot, owner, now = self.make_snapshot()
+            retired, receipt = {"meshes": {2}}, dict(complete=True, remaining_owned_ids=0)
+            if failure == "live": now["meshes"][2] = owner.owned["meshes"][2]
+            elif failure == "foreign": now["meshes"][99] = object()
+            elif failure == "canonical": retired = {"meshes": {1}}
+            elif failure == "incomplete": receipt["complete"] = False
+            else: receipt["remaining_owned_ids"] = 1
+            with self.subTest(failure=failure), patch.object(native, "_main_ids", return_value=now), \
+                    self.assertRaises(RuntimeError):
+                snapshot.retire_deleted(retired, receipt)
+            self.assertEqual(set(owner.owned["meshes"]), {1, 2})
+            self.assertEqual(owner.checks, 0)
+
+
+@unittest.skipIf(np is None, "Use existing bundled numpy runtime")
+class BinaryAuthorityTests(unittest.TestCase):
+    def test_float64_bits_and_empty_arrays_have_immutable_backing(self):
+        source = dict(p0000=np.array([[np.nextafter(1., 2.), -0., 123.]], np.float64),
+            t0000=np.empty((0, 3), np.int32))
+        records = {key: dict(dtype=value.dtype.str, shape=list(value.shape), bytes=value.nbytes,
+            sha256=hashlib.sha256(value).hexdigest()) for key, value in source.items()}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/"points.npz"
+            np.savez(path, **source)
+            result = subject.load_frame_arrays(path, records, np)
+        for key, value in result.items():
+            self.assertEqual(value.tobytes(), source[key].tobytes())
+            self.assertFalse(value.flags.writeable)
+            with self.assertRaises(ValueError): value.flags.writeable = True
+        self.assertEqual(result["p0000"].view(np.uint64)[0, 1], 1 << 63)
+
+    def test_untrusted_npy_header_is_rejected_before_numpy_allocation(self):
+        record = dict(dtype="<f8", shape=[1, 3], bytes=24, sha256="a"*64)
+        for dtype, shape, fortran in (("<f8", (2**40, 3), False), ("|O", (1, 3), False),
+                ("<f8", (1, 3), True)):
+            header = io.BytesIO()
+            np.lib.format.write_array_header_1_0(header,
+                dict(descr=dtype, fortran_order=fortran, shape=shape))
+            with self.subTest(dtype=dtype, shape=shape), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory)/"points.npz"
+                with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+                    archive.writestr("p0000.npy", header.getvalue()+b"x"*24)
+                with patch.object(np, "load", side_effect=AssertionError("allocation must not run")), \
+                        self.assertRaisesRegex(RuntimeError, "header differs"):
+                    subject.load_frame_arrays(path, {"p0000": record}, np)
+
+    def test_compressed_or_extra_binary_members_refuse_before_allocation(self):
+        array = np.zeros((1, 3), np.float64)
+        record = dict(dtype="<f8", shape=[1, 3], bytes=24, sha256=hashlib.sha256(array).hexdigest())
+        for fault in ("compressed", "extra"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory)/"points.npz"
+                if fault == "compressed": np.savez_compressed(path, p0000=array)
+                else: np.savez(path, p0000=array, extra=array)
+                with patch.object(np, "load", side_effect=AssertionError("allocation must not run")), \
+                        self.assertRaises(RuntimeError):
+                    subject.load_frame_arrays(path, {"p0000": record}, np)
+
+
+class RetainedRecordTests(unittest.TestCase):
+    def test_nested_record_or_pin_mutation_refuses_at_use_boundary(self):
+        values = ({"nested": {"value": 1}}, {"case": ["A"]}, {"phase": 96},
+            {"complete": True}, {"file": {"sha256": "a"*64}})
+        for index in range(len(values)):
+            records = deepcopy(values)
+            bundle = subject.CatalogueBundle(Path("."), *records[:4], {}, {}, records[4],
+                tuple(catalogue.digest(value) for value in records))
+            self.assertTrue(bundle.verify_records()["complete"])
+            records[index]["unexpected"] = True
+            with self.subTest(index=index), self.assertRaisesRegex(RuntimeError, "were mutated"):
+                bundle.verify_records()
+
+
+if __name__ == "__main__": unittest.main()

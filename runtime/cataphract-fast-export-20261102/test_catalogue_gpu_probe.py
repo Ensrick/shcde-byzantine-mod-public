@@ -1,0 +1,201 @@
+"""Finite worker orchestration and refusal controls; no render/field emulation."""
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace as NS
+import unittest
+
+import catalogue_gpu_probe as subject
+
+
+def fixture(*, threads=2, stream_fail=False, post_verify_fail=False):
+    events = []
+    keys = tuple("case_"+str(i) for i in range(74))
+    entries = [key+"__face_"+str(face) for key in keys for face in range(8)]
+    boxes = {entry: (2, 2, 10, 10) for entry in entries}
+    plans = []
+    for index in range(24):
+        group = entries[index*25:(index+1)*25] if index < 23 else entries[575:]
+        plans.append(NS(width=100, height=100, pixels=10000,
+            placements=[(entry, i, 0) for i, entry in enumerate(group)]))
+    class Snapshot:
+        color_case_order = keys
+        phase = source_frame = 96
+        def input_proof(self): events.append("input_proof"); return dict(complete=True)
+    class Cap:
+        def __init__(self, snapshot, **options):
+            self.stage = options["stage"]
+            self.phase = 96; self.render_backend = None; self._render_calls = 0
+            self.s = NS(render=NS(threads=threads), cycles=NS(device="GPU"))
+            self.max_pixels, self.max_contexts, self.tile_width = 2**20, 32, 1024
+            self.entry_views = dict.fromkeys(entries)
+            self.render_catalog = NS(report=lambda: dict(complete=True))
+        def verify(self):
+            events.append("verify")
+            if post_verify_fail and events.count("verify") == 2:
+                raise RuntimeError("post-facing canonical field difference")
+            return dict(complete=True)
+        def _facing_matrices(self, face): events.append(("face", face))
+        def _boxes(self, actual): return boxes
+        def stream_views(self, sink, **options):
+            events.append("stream")
+            for index, plan in enumerate(plans):
+                options["plan_validator"](index, plan, boxes)
+                self.stage("pre_render")
+                if stream_fail: raise RuntimeError("render boundary failure")
+                self._render_calls += 1
+            for key in keys:
+                for face in range(8): sink(key, face, b"source protocol", {}, None, {})
+            return dict(views=592, batches=[{}]*24)
+        def close(self): events.append("pool_close"); return dict(complete=True, remaining_owned_ids=0)
+    class Sink:
+        def __init__(self, *arguments, **options): self.rows = []
+        def __call__(self, key, face, packet, *rest):
+            self.rows.append(dict(case=key, face=face, phase=96, sha256=str(face), file="proof.cly", bytes=len(packet)))
+        def finish(self): return self.rows
+    class Backend:
+        def __init__(self, cap, mode, guard): self.cap, self.guard, self.record = cap, guard, {}
+        def __enter__(self):
+            events.append("backend_enter"); self.cap.render_backend = self; return self
+        def __exit__(self, *error):
+            events.append("backend_close"); self.guard(); self.cap.render_backend = None
+            self.record["complete"] = True
+    def factory(*, resident): events.append(("policy", resident)); return Cap
+    return NS(snapshot=Snapshot(), factory=factory, sink=Sink, backend=Backend,
+        planner=lambda *a, **k: plans, events=events, boxes=boxes)
+
+
+class WorkerTests(unittest.TestCase):
+    def test_api_and_gpu_role_are_explicit_and_invalid_combinations_refuse(self):
+        subject.validate_mode(True, 1, False)
+        subject.validate_mode(False, 2, True)
+        for api_only, threads, enabled in ((True, 2, False), (True, 1, True), (False, 1, False),
+                (False, 2, False), (False, 1, True), (1, 1, False), (True, True, False), (False, 2, 1)):
+            with self.subTest(api_only=api_only, threads=threads, enabled=enabled), self.assertRaises(RuntimeError):
+                subject.validate_mode(api_only, threads, enabled)
+        # Invalid mode refuses before optional native/numerical dependencies are imported.
+        with self.assertRaisesRegex(RuntimeError, "GPU2"):
+            subject.run_comparison(None, None, None, None, None, None,
+                api_only=False, working_threads=2, thread_role=None)
+
+    def run_policy(self, value, out, *, api_only=False, budget=None):
+        return subject.capture_policy(value.snapshot, resident=False, out=out, np=None,
+            stage=lambda *a, **k: None, budget=budget or subject.PacketBudget(), api_only=api_only,
+            pool_factory=value.factory, sink_type=value.sink, encoder=lambda *a: None,
+            quantize=lambda *a: None, backend_factory=value.backend, planner=value.planner,
+            api_plan_checker=lambda *a: value.events.append("native_translation_boundary") or dict(complete=True))
+
+    def test_api_path_uses_native_facing_protocol_without_backend_or_packets(self):
+        value = fixture(threads=1)
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_policy(value, Path(folder), api_only=True)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["metadata_views"], 592)
+        self.assertEqual([row for row in value.events if isinstance(row, tuple) and row[0] == "face"],
+            [("face", i) for i in range(8)])
+        self.assertNotIn("backend_enter", value.events)
+        self.assertIn("native_translation_boundary", value.events)
+        self.assertEqual(sum(len(row["placements"]) for row in result["plans"]), 592)
+        self.assertEqual(result["render_attempts"], 0)
+        self.assertEqual(value.events[-1], "pool_close")
+
+    def test_api_post_facing_native_field_failure_refuses_and_still_closes_pool(self):
+        value = fixture(threads=1, post_verify_fail=True)
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_policy(value, Path(folder), api_only=True)
+        self.assertFalse(result["complete"])
+        self.assertIn("post-facing canonical field difference", result["errors"][0])
+        self.assertEqual(value.events[-1], "pool_close")
+        self.assertEqual(result["cleanup_errors"], [])
+
+    def test_native_translation_boundary_rejects_python_list_camera_vectors(self):
+        cap = NS(cam=NS(right=[1., 0., 0.], up=[0., 1., 0.], d=[0., 0., 1.]))
+        class RequiredNativeVector: pass
+        with self.assertRaisesRegex(RuntimeError, "native mathutils.Vector"):
+            subject.native_translation_proof(cap, [], {}, translator=lambda *a: self.fail("type guard skipped"),
+                vector_type=RequiredNativeVector)
+
+    def test_api_planning_type_failure_refuses_and_still_closes_pool(self):
+        value = fixture(threads=1)
+        def refuse(*arguments): raise RuntimeError("native camera vector boundary failed")
+        with tempfile.TemporaryDirectory() as folder:
+            result = subject.capture_policy(value.snapshot, resident=False, out=Path(folder), np=None,
+                stage=lambda *a, **k: None, budget=subject.PacketBudget(), api_only=True,
+                pool_factory=value.factory, sink_type=value.sink, encoder=lambda *a: None,
+                quantize=lambda *a: None, backend_factory=value.backend, planner=value.planner,
+                api_plan_checker=refuse)
+        self.assertFalse(result["complete"])
+        self.assertIn("native camera vector boundary failed", result["errors"][0])
+        self.assertEqual(value.events[-1], "pool_close")
+
+    def test_full_three_repeats_keep_all_views_plans_and_close_scope_before_pool(self):
+        value = fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            result = self.run_policy(value, root)
+            self.assertEqual(list(root.iterdir()), [])  # Closed reports are deferred until global bookends.
+        self.assertTrue(result["complete"])
+        self.assertEqual([len(row["packets"]) for row in result["passes"]], [592]*3)
+        self.assertEqual(result["render_attempts"], 72)
+        self.assertEqual(result["render_calls"], 72)
+        self.assertEqual(len(result["plans"]), 24)
+        self.assertTrue(result["passes"][2]["repeat96"]["exact"])
+        self.assertLess(value.events.index("backend_close"), value.events.index("pool_close"))
+
+    def test_render_failure_counts_attempt_and_closes_backend_and_pool(self):
+        value = fixture(stream_fail=True)
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_policy(value, Path(folder))
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["render_attempts"], 1)
+        self.assertIn("render boundary failure", result["errors"][0])
+        self.assertIn("backend_close", value.events)
+        self.assertEqual(value.events[-1], "pool_close")
+
+    def test_gpu_thread_conflict_refuses_without_backend_entry(self):
+        value = fixture(threads=1)
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_policy(value, Path(folder))
+        self.assertFalse(result["complete"])
+        self.assertIn("two-thread", result["errors"][0])
+        self.assertNotIn("backend_enter", value.events)
+
+    def test_packet_estimate_refuses_before_backend_entry(self):
+        value = fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_policy(value, Path(folder), budget=subject.PacketBudget(128))
+        self.assertFalse(result["complete"])
+        self.assertIn("output estimate", result["errors"][0])
+        self.assertNotIn("backend_enter", value.events)
+
+    def test_packet_byte_budget_rejects_invalid_or_overflow_reservations(self):
+        budget = subject.PacketBudget(100)
+        budget.reserve(100)
+        for count in (True, 0, -1, 1, 1.0):
+            with self.subTest(count=count), self.assertRaises(RuntimeError): budget.reserve(count)
+        for limit in (True, 0, -1, subject.MAX_PACKET_BYTES+1):
+            with self.subTest(limit=limit), self.assertRaises(RuntimeError): subject.PacketBudget(limit)
+
+    def test_actual_box_estimate_keeps_all592_and_deflate_overhead(self):
+        value = fixture()
+        estimated = subject.output_estimate(value.boxes, 6)
+        self.assertGreater(estimated, 592*10*10*12*6)
+        with self.assertRaises(RuntimeError): subject.output_estimate(dict(list(value.boxes.items())[:-1]), 6)
+        broken = dict(value.boxes); broken[next(iter(broken))] = (2, 2, 10., 10)
+        with self.assertRaises(RuntimeError): subject.output_estimate(broken, 6)
+
+    def test_pass_reports_never_publish_closed_after_global_source_failure(self):
+        value = fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder); (out/"ordinary").mkdir()
+            policy = self.run_policy(value, out/"ordinary")
+            result = dict(complete=False, errors=["source bookend changed"], cleanup_errors=[], policies=[policy])
+            subject.publish_policy_reports(out, result)
+            report = json.loads((out/"ordinary/PASS0.json").read_text())
+            self.assertFalse(report["complete"])
+            self.assertIn("source bookend changed", report["errors"])
+            self.assertEqual(len(report["passes"]), 1)
+            self.assertEqual(len(report["passes"][0]["packets"]), 592)
+
+
+if __name__ == "__main__": unittest.main()
