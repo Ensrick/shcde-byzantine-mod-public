@@ -4,6 +4,18 @@
 fast-export candidate has been installed. The stopped export and its233/1504 poses,
 source scenes, approved actions and appearances are preserved.
 
+## Desktop-safety interruption, 2026-11-04
+
+The author reports a second desktop freeze and forced restart. Heavy launches
+are on persistent hold; normal desktop use takes precedence over throughput.
+CPU fanout224950 passed all three numeric96/97/96 rows but was interrupted
+before final source/factory cleanup, so it is NOT a closed qualification.
+Last preserved free RAM was5.04GiB (minimum4.74GiB), owned peakWS2.36GiB,
+peakJob2.39GiB. Old4GiB reserves did not establish desktop safety. Root cause
+remains unknown; unnecessary100msGPU polling on CPU-only paths was removed.
+See [the open incident](incidents/20261104-desktop-freeze/README.md). No more
+heavy tests follow merely from restored post-reboot free RAM.
+
 ## Latest closed gates and remaining blockers, 2026-11-04
 
 Full CPU reader212257(sourcec52858ae0e85ce4096116a48658028c3c3435002) now

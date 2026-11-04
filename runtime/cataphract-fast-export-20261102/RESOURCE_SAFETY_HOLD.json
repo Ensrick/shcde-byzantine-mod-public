@@ -1,0 +1,8 @@
+{
+  "schema": "cat-export-resource-safety-hold/1",
+  "active": true,
+  "recordedUtc": "2026-11-04T23:06:46.108216+00:00",
+  "reason": "The author reported a second desktop freeze requiring a forced restart during the owned full CPU diagnostic. No heavy export, Blender render, GPU trial or game benchmark may start until resource safeguards are reviewed and qualified.",
+  "incident": "incidents/20261104-desktop-freeze/README.md",
+  "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run."
+}

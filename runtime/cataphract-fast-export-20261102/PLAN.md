@@ -240,3 +240,15 @@ geometry and final cleanup pass. Qualify a narrow metadata loading correction
 on precisely owned appended images through the small native fixture, then rerun
 the same immutable actor file. Do not ignore fields or rewrite its original
 expected witness. Full592 performance remains unqualified.
+
+## Desktop stability gate, 2026-11-04
+
+The second author-reported forced restart opens the desktop-safety incident.
+RESOURCE_SAFETY_HOLD.json takes precedence over every native queue item above.
+Do not resume heavy Blender/GPU/export/game benchmarks or ask the user to close
+normal apps. Preserve numeric pose successes as interrupted evidence, with no
+final-cleanup or performance qualification. Review and qualify stronger global
+resource reserves, telemetry freshness and bounded cancellation with tiny
+non-pressure controls before a documented staged recovery. See
+incidents/20261104-desktop-freeze/README.md. Full fresh45-minute scope and quality
+remain unchanged; desktop safety is a prerequisite.
