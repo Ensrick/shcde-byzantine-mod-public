@@ -170,6 +170,26 @@ class Tests(unittest.TestCase):
         for key,writer in self.writers.items():
             self.assertEqual(writer.count,16); self.assertTrue(writer.path.read_bytes().startswith(prefixes[key]))
 
+    def test_owned_scope_hook_runs_after_each_verified_snapshot_before_stream(self):
+        seen=[];stream=self.capture.stream_fields
+        def after(): seen.append(('snapshot',self.capture.phase))
+        def fields(*args,**kwargs):
+            self.assertEqual(seen[-1],('snapshot',self.capture.phase))
+            seen.append(('stream',self.capture.phase));return stream(*args,**kwargs)
+        self.capture.stream_fields=fields
+        exporter=PhaseExporter(self.capture,self.writers,self.client,self.root/'spool',after_snapshot=after)
+        exporter.export_phase(0,96);exporter.export_phase(1,97)
+        self.assertEqual(self.capture.snapshots,[96,97])
+        self.assertEqual(seen,[('snapshot',96),('stream',96),('snapshot',97),('stream',97)])
+
+    def test_scope_hook_failure_preserves_spool_without_writing_or_closing_caller(self):
+        def after(): raise RuntimeError('owned scope entry failed')
+        exporter=PhaseExporter(self.capture,self.writers,self.client,self.root/'spool',after_snapshot=after)
+        with self.assertRaisesRegex(RuntimeError,'owned scope entry failed'):exporter.export_phase(0,96)
+        self.assertTrue(exporter.last_spool_path.exists())
+        self.assertTrue(all(writer.count==0 for writer in self.writers.values()))
+        self.assertFalse(self.capture.closed or self.client.closed)
+
     def test_catalog_and_phase_prefix_refuse_before_snapshot_or_spool_creation(self):
         for change in ("writer", "source", "views", "render", "extra"):
             with self.subTest(change=change):

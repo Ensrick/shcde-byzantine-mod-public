@@ -83,6 +83,26 @@ class Tests(unittest.TestCase):
             {Path(row['path']).name for row in result['bankCapabilityBeforeStart']['sources']}))
         self.assertFalse(self.bank.exists())  # Fake worker never wrote native art.
 
+    def test_action_readback_is_default_off_and_canonical_finite_lance_only(self):
+        ordinary=self.capability();self.assertNotIn('--action-readback',ordinary.args)
+        direct=self.capability(action='lance_walk',action_readback=True)
+        self.assertEqual(direct.args[-1],'--action-readback')
+        for changes in (dict(action_readback=True),dict(action_readback=1),dict(action_readback=None)):
+            with self.subTest(changes=changes),self.assertRaisesRegex(ValueError,'finite lance_walk gate'):
+                self.capability(**changes)
+        for capability,args in ((direct,direct.args[:-1]),(ordinary,ordinary.args+('--action-readback',))):
+            with self.assertRaisesRegex(ValueError,'canonical arguments'):
+                capability.validate(self.run,subject.WORKER,args,subject.MAX_JOB_BYTES,30.)
+        self.assertEqual(self.boundary.spawned,0)
+
+    def test_action_readback_capability_pins_exact_existing_scope_helpers(self):
+        direct=self.capability(action='lance_walk',action_readback=True)
+        proof=direct.validate(self.run,subject.WORKER,direct.args,subject.MAX_JOB_BYTES,30.)
+        self.assertTrue({'action_export_readback.py','action_readback.py','pool_readback.py',
+            'cycles_readback.py','image_residency.py','view_probe.py','phase_export.py'}.issubset(
+            {Path(row['path']).name for row in proof['sources']}))
+        self.assertFalse(proof['quality_equivalence_verified'] or proof['full45minute_qualified'])
+
     def test_default_supervisor_still_refuses_all_bank_arguments_without_capability(self):
         for args in (['--bank',str(self.bank)],['--bank='+str(self.bank)],['--producer','a'*40]):
             with self.subTest(args=args),self.assertRaisesRegex(ValueError,'production bank arguments are forbidden'):

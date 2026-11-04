@@ -142,8 +142,11 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
 class ActionExporter:
     """One locked, finite contiguous window; caller supplies actual resources."""
     def __init__(self,catalog,action,bank,attempt,recipe,provenance,keys,*,capture_factory,
-                 writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None):
+                 writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None,readback_factory=None):
         self.item=json.loads(json.dumps(catalog_action(catalog,action)))
+        need(readback_factory is None or (callable(readback_factory) and action=='lance_walk'),
+             'Opt-in action readback is restricted to the existing finite lance_walk gate')
+        self.readback_factory=readback_factory
         self.bank,self.attempt=Path(bank).resolve(),Path(attempt).resolve()
         need(self.bank.is_relative_to(NATIVE) and self.bank!=NATIVE and self.attempt.is_relative_to(FAST)
              and self.attempt!=FAST and not self.bank.is_relative_to(self.attempt)
@@ -256,7 +259,7 @@ class ActionExporter:
         self.lock_pin=pin(self.lock)
         self.protected={name:pin(self.bank/name) if (self.bank/name).exists() else None
                         for name in ('STOP','execution_policy_ledger.json')}
-        capture=shadow=None;writers={};errors=[];result=dict(complete=False,phase_begin=None,phase_end=None,
+        capture=shadow=readback=None;writers={};errors=[];result=dict(complete=False,phase_begin=None,phase_end=None,
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
         failure=None;new_progress=closure=None
         try:
@@ -272,20 +275,33 @@ class ActionExporter:
             if self.previous_policy is not None:
                 need(self.previous_policy['source_files']==self.provenance['source_files'],
                      'Retained FAST renderer/execution helper bytes changed')
+                need(self.previous_policy.get('readback_scope','stock')==
+                     ('action-direct-v1' if self.readback_factory is not None else 'stock'),
+                     'Retained FAST readback transport changed')
             policy=dict(schema='cat-fast-action-policy/1',**self.provenance,recipe=pin(self.folder/'recipe.json'),
                 frozen_recipe=self.frozen_recipe_pin,
                 keys=list(self.keys),compression_level=1,representation='pbr2x',
                 resume=pin(self.attempt/'RESUME.json'),source_guard_before=guard,
                 quality_equivalence_verified=False,full45minute_qualified=False)
+            if self.readback_factory is not None: policy['readback_scope']='action-direct-v1'
             save(self.attempt/'POLICY.json',policy,exclusive=True);policy_pin=pin(self.attempt/'POLICY.json')
             for key in self.keys: writers[key]=self.writer_factory(self.folder,key,done*8)
             prefix_state(self.folder,self.keys,done*8,expected=before,strict=True)
             save(self.attempt/'TAILS.json',dict(tails=[writer.tail for writer in writers.values()]),exclusive=True)
-            exporter=self.phase_factory(capture,writers,shadow,self.attempt/'spool')
+            def after_snapshot():
+                nonlocal readback
+                if readback is None:
+                    readback=self.readback_factory(capture,guard)
+                    result['action_readback']=readback.record
+                    readback.__enter__()
+            options={} if self.readback_factory is None else dict(after_snapshot=after_snapshot)
+            exporter=self.phase_factory(capture,writers,shadow,self.attempt/'spool',**options)
             rows=[]
             for phase in range(done,stop):
                 self._check();started=time.monotonic()
                 receipt=exporter.export_phase(phase,self.item['frames'][phase])
+                need(self.readback_factory is None or (readback is not None and readback.entered is True
+                     and readback.closed is False),'Action readback scope was not active for the production phase')
                 need(receipt['phase']==phase and receipt['source_frame']==self.item['frames'][phase]
                      and receipt['render_packets']==592 and receipt['shadow_packets']==48
                      and receipt['writers_flushed'] is True
@@ -294,6 +310,7 @@ class ActionExporter:
                 rows.append(dict(phase=phase,source_frame=self.item['frames'][phase],seconds=time.monotonic()-started,
                                  spool_sha256=receipt['spool_sha256']))
                 result['phase_end']=phase+1
+            if readback is not None: readback.close()
             self._check();guard=self._guard(capture);self.verify_inputs('before-close')
             new_progress=dict(schema='cat-fast-action-progress/1',complete=False,action=self.item['action'],
                 phases_done=stop,phases_total=self.item['phases'],producer_commit=self.provenance['source_ref'],
@@ -309,9 +326,17 @@ class ActionExporter:
         except BaseException as error:
             failure=error;result['error']=repr(error)
         finally:
+            readback_closed=readback is None
+            if readback is not None:
+                try:
+                    readback.close();readback_closed=readback.closed is True
+                    need(readback_closed,'Action readback did not establish close')
+                except BaseException as error: errors.append('readback: '+repr(error))
             for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
                 if resource is not None:
                     try:
+                        if name=='capture' and not readback_closed:
+                            errors.append('capture: preserved while action readback close is unresolved');continue
                         if name in writers and resource.data.closed: continue
                         resource.close()
                     except BaseException as error: errors.append(name+': '+repr(error))
@@ -342,7 +367,10 @@ def main(argv=None):
     parser.add_argument('--source-ref',required=True);parser.add_argument('--action',choices=COUNTS,required=True)
     parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
     parser.add_argument('--prefix-copy-manifest',type=Path)
+    parser.add_argument('--action-readback',action='store_true')
     args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
+    need(not args.action_readback or args.action=='lance_walk',
+         'Opt-in action readback is restricted to the existing finite lance_walk gate')
     sys.path.insert(0,str(HERE))
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
@@ -352,6 +380,9 @@ def main(argv=None):
         'shadow_client.py','shadow_service.py','shadow_raster.py','native_packet.py','native_shadow/bridge.py',
         'native_shadow/build.py','native_shadow/batch.c','native_shadow/pillow_polygon.inc','native_shadow/LICENSE.Pillow')]
     own.append(FROZEN.parent/'first_test_20261022/fast_shadow.py')
+    if args.action_readback:
+        own.extend(HERE/name for name in ('action_export_readback.py','action_readback.py','pool_readback.py',
+            'cycles_readback.py','image_residency.py','view_probe.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
     import bpy
@@ -374,8 +405,20 @@ def main(argv=None):
     need(args.python.resolve()==Path(original.PYTHON).resolve(),'Use the frozen shadow Python runtime')
     scratch=validate_scratch(args.scratch,args.bank);cache=args.cache.resolve()
     need(cache.is_file() and cache.is_relative_to(FAST/'prepared'),'Existing owned verified preparation cache required')
-    prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
+    if args.action_readback:
+        from view_probe import verified_preparation
+        from action_export_readback import action_scope
+        from action_readback import ActionPoolReadback
+        from image_residency import ImageResidency
+        def cached_only(path,root,loadout,**kwargs):
+            def refuse(): raise RuntimeError('Action readback requires an existing verified prepared cache hit')
+            return load_prepared(path,root,loadout,discovery_context_factory=kwargs.get('discovery_context_factory',refuse))
+        prepared,preparation=verified_preparation(cached_only,cache,ROOT,sys.modules['loadout'],
+            lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes)))
+        need(preparation['first']['hit'] is True,'Existing verified prepared cache hit required')
+    else: prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
     provenance=dict(source_ref=args.source_ref,source_files=pins)
+    if args.action_readback:provenance['prepared_cache']=preparation
     if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
     identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes))
     class Capture:
@@ -383,6 +426,8 @@ def main(argv=None):
             self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode)
             self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         def __getattr__(self,name):return getattr(self.capture,name)
+        @property
+        def readback_capture(self):return self.capture
         def close(self):
             self.capture.close()
             return clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
@@ -394,10 +439,12 @@ def main(argv=None):
         if stage in ('before-construction','after-construction'):pins.update(actual)
         else:need(actual==pins,'Executed FAST helper set or bytes changed')
     _,shadows=shadow_catalog()
+    options={} if not args.action_readback else dict(readback_factory=lambda capture,guard:action_scope(
+        capture,guard,bpy=bpy,execution=execution,source_ref=args.source_ref,identity=identity,verify_inputs=verify))
     result=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow'),
-        phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP').run(args.max_phases)
+        phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',**options).run(args.max_phases)
     print('## FAST finite action window',args.action,result['phase_begin'],result['phase_end'],flush=True)
 
 

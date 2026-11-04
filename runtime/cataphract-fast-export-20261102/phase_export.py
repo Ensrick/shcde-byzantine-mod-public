@@ -21,11 +21,14 @@ PROJECTION = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
 
 
 class PhaseExporter:
-    def __init__(self, capture, writers, shadow_client, spool_directory, *, compression_level=1):
+    def __init__(self, capture, writers, shadow_client, spool_directory, *, compression_level=1,
+                 after_snapshot=None):
         from hybrid_batch import inventory_cases
         from assembly_probe import shadow_catalog
         if type(compression_level) is not int or compression_level not in (1, 3, 6):
             raise ValueError("Explicit lossless compression level1,3 or6 required")
+        if after_snapshot is not None and not callable(after_snapshot):
+            raise TypeError("Optional owned after-snapshot callback must be callable")
         render_keys = tuple(inventory_cases())
         extra, shadows = shadow_catalog()
         if (len(render_keys) != 74 or len(set(render_keys)) != 74 or len(shadows) != 6
@@ -56,6 +59,7 @@ class PhaseExporter:
         self.directory, self.level, self._project = directory, compression_level, projection.project_groups
         self.projection_sha256 = hashlib.sha256(source).hexdigest()
         self._owner, self._busy, self.last_spool_path = threading.get_ident(), False, None
+        self.after_snapshot = after_snapshot
 
     def export_phase(self, export_phase, source_frame):
         if threading.get_ident() != self._owner or self._busy:
@@ -74,6 +78,8 @@ class PhaseExporter:
                 self.capture.snapshot(source_frame)
                 if type(self.capture.phase) is not int or self.capture.phase != source_frame:
                     raise RuntimeError("Native snapshot source frame mismatch")
+                if self.after_snapshot is not None:
+                    self.after_snapshot()
                 seen, shadow_stats = set(), []
                 with PacketEncodePipeline(encoder=encode, sink=spool.accept, compression_level=self.level,
                         max_workers=2, max_pending=8, max_owned_input_bytes=32*1024**2) as queue:

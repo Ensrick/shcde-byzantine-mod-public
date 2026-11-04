@@ -45,9 +45,12 @@ def state(path):
 class FiniteBankCapability:
     """Canonical worker args and read-only admission proof, rechecked pre-START."""
     def __init__(self,run_root,*,bank,out,scratch,cache,dll,build_manifest,python,source_ref,action,max_phases,
-                 prefix_copy_manifest=None,verify_source=committed):
+                 prefix_copy_manifest=None,verify_source=committed,action_readback=False):
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(type(max_phases) is int and 1<=max_phases<=4,'Only an explicit1..4-phase pilot is permitted')
+        need(type(action_readback) is bool and (not action_readback or action=='lance_walk'),
+             'Opt-in action readback is restricted to the existing finite lance_walk gate')
+        self.action_readback=action_readback
         self.run=Path(run_root).resolve();self.source_ref=source_ref
         self.paths={name:Path(value).resolve() for name,value in dict(bank=bank,out=out,scratch=scratch,
             cache=cache,dll=dll,build_manifest=build_manifest,python=python).items()}
@@ -58,6 +61,7 @@ class FiniteBankCapability:
                         for value in ('--'+name.replace('_','-'),str(self.paths[name])))
         self.args+=('--source-ref',source_ref,'--action',action,'--max-phases',str(max_phases))
         if self.copy_manifest is not None:self.args+=('--prefix-copy-manifest',str(self.copy_manifest))
+        if self.action_readback:self.args+=('--action-readback',)
 
     def _bank(self,driver,item):
         bank=self.paths['bank']
@@ -106,6 +110,10 @@ class FiniteBankCapability:
         sources=[self.verify_source(path,self.source_ref) for path in
                  (HERE/'action_pilot.py',WORKER,HERE/'supervise.py',HERE/'shadow_service.py',
                   HERE/'material_probe.py',HERE/'hybrid_batch_probe.py')]
+        if self.action_readback:
+            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in (
+                'action_export_readback.py','action_readback.py','pool_readback.py','cycles_readback.py',
+                'image_residency.py','view_probe.py','phase_export.py'))
         import action_export as driver  #stdlib-only; no actor, NumPy or Blender import.
         catalog_path=driver.FROZEN/'inputs.json';sources.append(self.verify_source(catalog_path,self.source_ref))
         need(self.action in driver.COUNTS,'Exact frozen action name required')
@@ -155,11 +163,12 @@ def main(argv=None):
     parser.add_argument('--source-ref',required=True);parser.add_argument('--action',required=True)
     parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
     parser.add_argument('--prefix-copy-manifest',type=Path)
+    parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float,default=600.)
     args=parser.parse_args(argv)
     from supervise import PilotSupervisor
     options={name:getattr(args,name) for name in ('bank','out','scratch','cache','dll','build_manifest','python',
-                'source_ref','action','max_phases','prefix_copy_manifest')}
+                'source_ref','action','max_phases','prefix_copy_manifest','action_readback')}
     capability=FiniteBankCapability(args.run_root,**options)
     result=PilotSupervisor(args.run_root,WORKER,capability.args,job_gib=args.job_gib,timeout=args.timeout,
                            bank_capability=capability).run_pilot()
