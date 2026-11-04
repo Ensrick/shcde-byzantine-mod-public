@@ -32,6 +32,24 @@ namespace ByzantineCataphractVariants
                 }
             }
         }
+        internal readonly struct PixelSample
+        {
+            internal readonly float Red,Green,Blue,Alpha,Team,Depth;
+            internal PixelSample(float red,float green,float blue,float alpha,float team,float depth)
+            {Red=red;Green=green;Blue=blue;Alpha=alpha;Team=team;Depth=depth;}
+        }
+        // Decode one covered-canvas sample once. The compositor reuses this
+        // value for depth sorting and blending instead of decoding each channel
+        // repeatedly through the diagnostic-compatible read-only Values view.
+        internal PixelSample ReadPixel(int index)
+        {
+            if((uint)index>=(uint)Values.Length||index%6!=0)throw new IndexOutOfRangeException();
+            int at=index*2,depth=pixels[at+10]|pixels[at+11]<<8;
+            return new PixelSample(Halfs[pixels[at]|pixels[at+1]<<8],
+                Halfs[pixels[at+2]|pixels[at+3]<<8],Halfs[pixels[at+4]|pixels[at+5]<<8],
+                Halfs[pixels[at+6]|pixels[at+7]<<8],Halfs[pixels[at+8]|pixels[at+9]<<8],
+                depth==65535?float.PositiveInfinity:depth*.001f);
+        }
         [StructLayout(LayoutKind.Explicit)] private struct FloatBits
         { [FieldOffset(0)]internal uint Bits;[FieldOffset(0)]internal float Value; }
         private static readonly float[] Halfs=MakeHalfs();
@@ -108,20 +126,25 @@ namespace ByzantineCataphractVariants
             if(left<1||top<1||right>=width||bottom>=height)throw new InvalidDataException("Native layer/shadow touches canvas; enlarge canvas without shrinking model.");
             int w=right-left,h=bottom-top;var colour=new byte[w*h*4];var mask=new byte[colour.Length];
             // Fixed three-element sort and scalar locals avoid per-pixel allocations.
-            int[] offsets=new int[3];float[] z=new float[3];
+            int[] offsets=new int[3];float[] z=new float[3];var samples=new NativeLayer.PixelSample[3];
             for(int py=top;py<bottom;py++)for(int px=left;px<right;px++)
             {
                 double red=0,green=0,blue=0,alpha=0,team=0;
                 for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++)
                 {
-                    for(int k=0;k<3;k++){int p=layers[k].Pixel(px*2+dx,py*2+dy);offsets[k]=p;z[k]=p<0||layers[k].Values[p+3]<=0?float.PositiveInfinity:layers[k].Values[p+5];}
+                    for(int k=0;k<3;k++)
+                    {
+                        int p=layers[k].Pixel(px*2+dx,py*2+dy);offsets[k]=p;
+                        if(p<0){z[k]=float.PositiveInfinity;continue;}
+                        samples[k]=layers[k].ReadPixel(p);z[k]=samples[k].Alpha<=0?float.PositiveInfinity:samples[k].Depth;
+                    }
                     int a=0,b=1,c=2;
                     if(z[a]<z[b]){int t=a;a=b;b=t;}if(z[b]<z[c]){int t=b;b=c;c=t;}if(z[a]<z[b]){int t=a;a=b;b=t;}
                     double rr=0,gg=0,bb=0,aa=0,tt=0;
                     for(int n=0;n<3;n++)
                     {
-                        int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;var v=layers[k].Values;double remain=1-v[p+3];
-                        rr=v[p]+rr*remain;gg=v[p+1]+gg*remain;bb=v[p+2]+bb*remain;tt=v[p+4]+tt*remain;aa=v[p+3]+aa*remain;
+                        int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;var v=samples[k];double remain=1-v.Alpha;
+                        rr=v.Red+rr*remain;gg=v.Green+gg*remain;bb=v.Blue+bb*remain;tt=v.Team+tt*remain;aa=v.Alpha+aa*remain;
                     }
                     red+=rr*.25;green+=gg*.25;blue+=bb*.25;alpha+=aa*.25;team+=tt*.25;
                 }
