@@ -36,6 +36,9 @@ legacy = support.importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
 GIB, AFFINITY, JOB_FLAGS = 2**30, 20480, 0x2230  # memory, affinity, priority, kill-on-close
 CYCLES_ALLOCATION_LOG_ARGS = ('--debug-cycles', '--verbose', '3')
+ACCOUNTING_PATH = Path(__file__).resolve().with_name('prestart_accounting.py')
+MAX_ACCOUNTING_AGE_SECONDS = 1.
+MAX_ACCOUNTING_SOURCE_BYTES = 256*1024
 
 
 def source_pin(path):
@@ -82,19 +85,25 @@ class CappedJob(support.OwnedJob):
 class PilotSupervisor:
     def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., resident_gib=None, timeout=600.,
                  blender_threads=2, cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
-                 clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None):
+                 clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None,
+                 physical_prestart_credit=False, prestart_reader=None):
         if type(blender_threads) is not int or blender_threads not in (1, 2):
             raise ValueError('blender_threads must be the integer1 or2')
         self.blender_threads = blender_threads
         if type(cycles_allocation_log) is not bool:
             raise ValueError('cycles_allocation_log must be a boolean')
         self.cycles_allocation_log = cycles_allocation_log
+        if type(physical_prestart_credit) is not bool or (prestart_reader is not None and not callable(prestart_reader)):
+            raise ValueError('Owned preSTART physical credit requires an explicit boolean and optional callable reader')
+        self.physical_prestart_credit, self.prestart_reader = physical_prestart_credit, prestart_reader
+        self._accounting_source_pin = None
         self.run, self.worker = Path(run_root).resolve(), Path(worker).resolve()
         if (not self.run.is_relative_to(WORK.resolve()) or self.run == WORK.resolve() or
                 not self.worker.is_relative_to(HERE) or not self.worker.is_file() or
                 self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
             raise ValueError('Unique owned pilot run and fast-export worker script required')
-        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log', '--resident-gib', '--blender-threads')) or
+        if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log', '--resident-gib', '--blender-threads',
+                                    '--prestart-physical-credit')) or
                (bank_capability is None and str(arg).startswith('--bank')) for arg in worker_args):
             raise ValueError('Supervisor owns START, admission and logging; production bank arguments are forbidden')
         if self.worker==(HERE/'action_export.py').resolve() and bank_capability is None:
@@ -125,17 +134,76 @@ class PilotSupervisor:
                 raise ValueError('Only the reviewed finite bank capability is permitted')
             bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
 
-    def reason(self, sample, owned=None, admission=False):
+    def reason(self, sample, owned=None, admission=False, physical_credit=0):
+        if (type(physical_credit) is not int or not 0 <= physical_credit <= self.resident
+                or physical_credit and (owned is None or not admission or not self.physical_prestart_credit)):
+            raise ValueError('Only bounded owned preSTART physical credit is permitted')
         if (self.run / 'STOP').exists(): return 'owned-stop'
         if self.clock() >= self.deadline: return 'pilot-timeout'
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
         if support.reserve_reasons(sample): return 'memory-reserve'
-        if admission and (sample['availablePhysical'] < self.resident + 4*GIB or
+        if admission and (sample['availablePhysical'] < self.resident-physical_credit + 4*GIB or
                 any(sample[key] < self.budget + 4*GIB for key in
                     ('processAvailableCommit', 'systemAvailableCommit'))):
             return 'insufficient-headroom-for-capped-pilot'
         return None
+
+    def prestart_admission(self, child, job, token):
+        """Fresh private-resident credit only; unsupported proof keeps old checks."""
+        decision = dict(enabled=self.physical_prestart_credit, physicalCreditBytes=0, commitCreditBytes=0,
+            physicalRequirementBytes=self.resident+4*GIB, commitRequirementBytes=self.budget+4*GIB,
+            commitCreditReason='Current charged Job commit is unqualified after unsuspended pre-assignment startup')
+        if not self.physical_prestart_credit:
+            decision['fallbackReason'] = 'explicit-opt-in-disabled'
+            decision['hostSample'] = self.probe.snapshot()
+            return decision
+        proof = None
+        try:
+            reader = self.prestart_reader
+            if reader is None:
+                # Read the pinned source directly, without a stale bytecode cache.
+                expected = self._accounting_source_pin
+                if (type(expected) is not dict or type(expected.get('bytes')) is not int
+                        or not 0 < expected['bytes'] <= MAX_ACCOUNTING_SOURCE_BYTES):
+                    raise RuntimeError('Bounded initial accounting source pin required')
+                with ACCOUNTING_PATH.open('rb') as stream:
+                    raw = stream.read(expected['bytes']+1)
+                if len(raw) != expected['bytes'] or hashlib.sha256(raw).hexdigest() != expected.get('sha256'):
+                    raise RuntimeError('Accounting helper bytes changed before their pinned compilation')
+                module = support.importlib.util.module_from_spec(
+                    support.importlib.util.spec_from_file_location('cat_owned_prestart_accounting', ACCOUNTING_PATH))
+                exec(compile(raw, str(ACCOUNTING_PATH), 'exec'), module.__dict__)
+                reader = module.read_owned_prestart
+            proof = reader(child, job, token, budget=self.budget, flags=JOB_FLAGS, affinity=AFFINITY, clock=self.clock)
+            decision['proof'] = proof
+        except Exception as error:
+            decision['fallbackReason'] = repr(error)
+        # Sample host availability after the owned read, then enforce freshness
+        # at the actual decision boundary. A failed host query is never retried.
+        decision['hostSample'] = self.probe.snapshot()
+        if proof is None:
+            return decision
+        try:
+            if type(proof) is not dict or proof.get('schema') != 'cat-owned-prestart-memory/1' or proof.get('complete') is not True:
+                raise RuntimeError('Owned preSTART counter unavailable: '+str(proof.get('reason') if type(proof) is dict else 'invalid proof'))
+            measured = proof.get('physical_private_resident_bytes')
+            measured_at = proof.get('sampled_monotonic')
+            if (type(proof.get('pid')) is not int or proof.get('pid') != child.pid
+                    or type(proof.get('process_handle')) is not int or proof.get('process_handle') != int(child._handle)
+                    or type(proof.get('job_handle')) is not int
+                    or proof.get('job_handle') != int(job.handle)
+                    or type(proof.get('commit_credit_bytes')) is not int or proof.get('commit_credit_bytes') != 0
+                    or type(measured) is not int or not 0 <= measured <= self.resident
+                    or type(measured_at) not in (int, float) or not math.isfinite(measured_at)
+                    or not 0 <= self.clock()-measured_at <= MAX_ACCOUNTING_AGE_SECONDS
+                    or child.poll() is not None or token.exists() or token.with_name(token.name+'.pending').exists()):
+                raise RuntimeError('Owned current counter identity, freshness, estimate or preSTART boundary differs')
+            decision.update(physicalCreditBytes=measured,
+                physicalRequirementBytes=self.resident-measured+4*GIB, fallbackReason=None)
+        except Exception as error:
+            decision['fallbackReason'] = repr(error)
+        return decision
 
     def run_pilot(self):
         self.run.mkdir(parents=True, exist_ok=False)
@@ -145,6 +213,7 @@ class PilotSupervisor:
                       admissionResidentEstimateBytes=self.resident, residentEstimateExplicit=self.resident_explicit,
                       admissionPhysicalRequirementBytes=self.resident+4*GIB,
                       admissionCommitRequirementBytes=self.budget+4*GIB,
+                      physicalPrestartCreditEnabled=self.physical_prestart_credit,
                       reserveBytes=4*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
                       counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
                       installed=False, bankWriter=self.bank_capability is not None)
@@ -155,6 +224,9 @@ class PilotSupervisor:
                 record['bankCapability']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker,
                                   SPEED/'profile_run.py', SPEED/'system_probe.py', support.LEGACY)]
+            if self.physical_prestart_credit:
+                record['sources'].append(self.pin(ACCOUNTING_PATH))
+                self._accounting_source_pin = record['sources'][-1]
             log_args = list(CYCLES_ALLOCATION_LOG_ARGS) if self.cycles_allocation_log else []
             record['cyclesAllocationLog'] = dict(enabled=self.cycles_allocation_log, blenderArguments=log_args,
                                                 supervisorSource=record['sources'][0])
@@ -195,7 +267,9 @@ class PilotSupervisor:
             if not self.windows.k.SetProcessAffinityMask(int(child._handle), AFFINITY):
                 raise RuntimeError('Owned pilot affinity failed')
             record['jobBeforeStart'] = job.usage()
-            record['reason'] = self.reason(self.probe.snapshot(), child.pid, admission=True)
+            record['preStartAdmission'] = self.prestart_admission(child, job, token)
+            record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
+                physical_credit=record['preStartAdmission']['physicalCreditBytes'])
             if record['reason']: return record
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
@@ -260,12 +334,15 @@ def main():
                         help='Global Blender task-scheduler thread count; defaults to2.')
     parser.add_argument('--cycles-allocation-log', action='store_true',
                         help='Opt in to logging-only Cycles named allocation diagnostics (verbosity3).')
+    parser.add_argument('--prestart-physical-credit', action='store_true',
+                        help='Opt in to qualified current owned private-resident credit after spawn; commit guards stay full.')
     parser.add_argument('worker_args', nargs=argparse.REMAINDER)
     args = parser.parse_args(); rest = args.worker_args
     result = PilotSupervisor(args.run_root, args.worker, rest[1:] if rest[:1] == ['--'] else rest,
                              job_gib=args.job_gib, resident_gib=args.resident_gib, timeout=args.timeout,
                              blender_threads=args.blender_threads,
-                             cycles_allocation_log=args.cycles_allocation_log).run_pilot()
+                             cycles_allocation_log=args.cycles_allocation_log,
+                             physical_prestart_credit=args.prestart_physical_credit).run_pilot()
     print(json.dumps(dict(state=result['state'], reason=result['reason'], run=str(args.run_root))))
     return 0 if result['state'] == 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1
 

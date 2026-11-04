@@ -61,6 +61,7 @@ class Boundary:
         self.events.append('configured')
         boundary = self
         class Job:
+            handle = 8765
             def usage(self): return dict(limitBytes=budget, flags=subject.JOB_FLAGS,
                                         affinity=20480, peakJobCommitBytes=4*subject.GIB)
             def assign(self, child):
@@ -421,6 +422,160 @@ class SupervisorTests(unittest.TestCase):
 class Function:
     def __init__(self, call): self.call = call
     def __call__(self, *args): return self.call(*args)
+
+
+class PrestartCreditTests(unittest.TestCase):
+    """Actual supervisor flow; only OS/process/accounting responses are fakes."""
+    def setUp(self):
+        subject.WORK.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix='owned-credit-', dir=subject.WORK)
+        self.addCleanup(self.temporary.cleanup)
+        self.root, self.ordinal = Path(self.temporary.name), 0
+
+    def run_case(self, *, enabled=True, edit=None, initial_low=False, commit_field=None,
+                 running_low=None, stale_after_sample=False, reader_error=None):
+        self.ordinal += 1
+        root = self.root/str(self.ordinal); root.mkdir()
+        boundary = Boundary(root)
+        boundary.low = running_low
+        original = boundary.snapshot
+        reads = []
+        def sample():
+            value = original()
+            if not (root/'run/START').exists():
+                value['availablePhysical'] = int((6.9 if initial_low else 6.75 if boundary.spawned else 7.25)*subject.GIB)
+                if commit_field:
+                    value[commit_field] = int((9.0 if boundary.spawned else 9.5)*subject.GIB)
+                if stale_after_sample and boundary.spawned: boundary.now += 2.
+            return value
+        boundary.snapshot = sample
+        def reader(child, job, token, **options):
+            self.assertEqual(boundary.events, ['configured', 'assigned', 'affinity'])
+            self.assertFalse(token.exists())
+            self.assertEqual(options['budget'], int(5.25*subject.GIB))
+            self.assertEqual((options['flags'], options['affinity']), (subject.JOB_FLAGS, subject.AFFINITY))
+            reads.append(True)
+            if reader_error: raise reader_error
+            value = dict(schema='cat-owned-prestart-memory/1', complete=True,
+                pid=child.pid, process_handle=int(child._handle), job_handle=int(job.handle),
+                physical_private_resident_bytes=subject.GIB//2, commit_credit_bytes=0,
+                sampled_monotonic=boundary.now,
+                historical_peaks_are_not_current=dict(peak_ws=99*subject.GIB, peak_commit=99*subject.GIB))
+            if edit: value.update(edit)
+            return value
+        with patch.object(subject, 'HERE', root):
+            result = boundary.supervisor(job_gib=5.25, resident_gib=3,
+                physical_prestart_credit=enabled, prestart_reader=reader).run_pilot()
+        return result, boundary, reads
+
+    def test_default_off_keeps_actual_postspawn_baseline_refusal_and_never_queries(self):
+        result, boundary, reads = self.run_case(enabled=False)
+        self.assertEqual((result['state'], result['reason']), ('STOPPED_BY_GUARD', 'insufficient-headroom-for-capped-pilot'))
+        self.assertEqual(reads, [])
+        self.assertFalse(result['startedTokenIssued'])
+        self.assertEqual(result['preStartAdmission']['fallbackReason'], 'explicit-opt-in-disabled')
+        self.assertTrue(boundary.closed)
+
+    def test_current_owned_private_resident_only_fixes_double_count_without_changing_caps(self):
+        result, boundary, reads = self.run_case()
+        self.assertEqual(result['state'], 'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
+        self.assertEqual(reads, [True])
+        decision = result['preStartAdmission']
+        self.assertEqual(decision['physicalCreditBytes'], subject.GIB//2)
+        self.assertEqual(decision['physicalRequirementBytes'], int(6.5*subject.GIB))
+        self.assertEqual(decision['commitCreditBytes'], 0)
+        self.assertEqual(decision['commitRequirementBytes'], int(9.25*subject.GIB))
+        self.assertEqual(result['admissionPhysicalRequirementBytes'], 7*subject.GIB)
+        self.assertEqual(result['hardJobCommitLimitBytes'], int(5.25*subject.GIB))
+        self.assertEqual(result['reserveBytes'], 4*subject.GIB)
+        self.assertEqual(boundary.events, ['configured', 'assigned', 'affinity', 'started'])
+        self.assertFalse(any('--prestart-physical-credit' in part for part in result['argv']))
+
+    def test_initial_admission_still_requires_full_estimate_before_any_child(self):
+        result, boundary, reads = self.run_case(initial_low=True)
+        self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
+        self.assertEqual((boundary.spawned, reads), (0, []))
+        self.assertFalse(result['startedTokenIssued'])
+
+    def test_both_full_commit_requirements_remain_unchanged_after_spawn(self):
+        for field in ('processAvailableCommit', 'systemAvailableCommit'):
+            result, boundary, reads = self.run_case(commit_field=field)
+            self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
+            self.assertEqual(result['preStartAdmission']['physicalCreditBytes'], subject.GIB//2)
+            self.assertEqual(result['preStartAdmission']['commitCreditBytes'], 0)
+            self.assertFalse(result['startedTokenIssued']); self.assertTrue(boundary.closed)
+
+    def test_unsupported_invalid_stale_or_wrong_owned_counter_falls_back_to_full_admission(self):
+        bad = [dict(complete=False, reason='EX2 unsupported'), dict(schema='unknown'),
+            dict(physical_private_resident_bytes=True), dict(physical_private_resident_bytes=-1),
+            dict(physical_private_resident_bytes=4*subject.GIB), dict(pid=999), dict(process_handle=999),
+            dict(job_handle=999), dict(commit_credit_bytes=1), dict(commit_credit_bytes=False),
+            dict(commit_credit_bytes=0.), dict(sampled_monotonic=-2.),
+            dict(sampled_monotonic=2.), dict(sampled_monotonic=math.nan)]
+        for edit in bad:
+            with self.subTest(edit=edit):
+                result, boundary, reads = self.run_case(edit=edit)
+                self.assertEqual(result['reason'], 'insufficient-headroom-for-capped-pilot')
+                self.assertEqual(result['preStartAdmission']['physicalCreditBytes'], 0)
+                self.assertTrue(result['preStartAdmission']['fallbackReason'])
+                self.assertFalse(result['startedTokenIssued']); self.assertTrue(boundary.closed)
+        result, _, _ = self.run_case(reader_error=OSError('unsupported native current counter'))
+        self.assertIn('unsupported native current counter', result['preStartAdmission']['fallbackReason'])
+
+    def test_owned_read_must_still_be_fresh_after_host_sample_and_cancellation_is_not_fallback(self):
+        result, _, _ = self.run_case(stale_after_sample=True)
+        self.assertEqual(result['preStartAdmission']['physicalCreditBytes'], 0)
+        result, boundary, _ = self.run_case(reader_error=KeyboardInterrupt())
+        self.assertEqual(result['state'], 'FAILED'); self.assertIn('KeyboardInterrupt', result['error'])
+        self.assertFalse(result['startedTokenIssued']); self.assertTrue(boundary.closed)
+
+    def test_physical_credit_never_changes_running_reserve_floors(self):
+        for field in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
+            result, boundary, _ = self.run_case(running_low=field)
+            self.assertTrue(result['startedTokenIssued'])
+            self.assertEqual((result['state'], result['reason']), ('STOPPED_BY_GUARD', 'memory-reserve'))
+            self.assertEqual(result['reserveBytes'], 4*subject.GIB); self.assertTrue(boundary.closed)
+
+    def test_mode_is_strict_and_worker_arguments_cannot_enable_it(self):
+        root = self.root/'invalid'; root.mkdir(); boundary = Boundary(root)
+        with patch.object(subject, 'HERE', root):
+            for value in (None, 0, 1, 'yes', []):
+                with self.assertRaises(ValueError): boundary.supervisor(physical_prestart_credit=value)
+            with self.assertRaises(ValueError): boundary.supervisor(worker_args=['--prestart-physical-credit'])
+        self.assertEqual(boundary.spawned, 0)
+
+    def test_cli_default_off_and_opt_in_are_supervisor_only(self):
+        for enabled in (False, True):
+            calls = []
+            def constructor(*args, **options):
+                calls.append((args, options))
+                return types.SimpleNamespace(run_pilot=lambda:dict(state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED',reason=None))
+            args = ['supervise.py', '--run-root', str(self.root/'run'), '--worker', str(self.root/'worker.py')]
+            if enabled: args.append('--prestart-physical-credit')
+            args += ['--', '--out', 'unchanged']
+            with patch.object(subject.sys, 'argv', args), patch.object(subject, 'PilotSupervisor', constructor), patch('builtins.print'):
+                self.assertEqual(subject.main(), 0)
+            self.assertIs(calls[0][1]['physical_prestart_credit'], enabled)
+            self.assertEqual(calls[0][0][2], ['--out', 'unchanged'])
+
+    def test_lazy_accounting_executes_only_the_exact_initially_pinned_bytes(self):
+        root = self.root/'source_drift';root.mkdir();boundary=Boundary(root)
+        helper=root/'accounting.py'
+        helper.write_text("def read_owned_prestart(*a,**k): return dict(complete=False,reason='controlled')\n")
+        original=boundary.affinity
+        marker=root/'executed'
+        def affinity(*args):
+            helper.write_text("from pathlib import Path\nPath("+repr(str(marker))+ ").write_text('untrusted')\n")
+            return original(*args)
+        boundary.k.SetProcessAffinityMask=affinity
+        def pinned(path):
+            raw=path.read_bytes()
+            return dict(path=str(path),bytes=len(raw),sha256=subject.hashlib.sha256(raw).hexdigest())
+        with patch.object(subject,'HERE',root),patch.object(subject,'ACCOUNTING_PATH',helper):
+            result=boundary.supervisor(physical_prestart_credit=True,pin=pinned).run_pilot()
+        self.assertIn('bytes changed',result['preStartAdmission']['fallbackReason'])
+        self.assertFalse(marker.exists())
+        self.assertEqual(result['preStartAdmission']['physicalCreditBytes'],0)
 
 
 class JobTests(unittest.TestCase):
