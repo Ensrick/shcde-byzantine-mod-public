@@ -20,6 +20,11 @@ ABI passing. Both menu intervals overlap at about29s. S1 memory/stalls are lower
 in the DDS observation, with unmatched random action/appearance/page work; this
 does not isolate a compression-only improvement. No concurrent installs remain.
 
+The matched SVM/OSL beauty screen is closed. SVM passes; OSL hits its240s guard
+and rejects the first beauty output, leaving no valid warm sequence. Do not
+promote it or build a two-pass exporter from these results. Its experimental
+5.55GiB physical peak is separate from the verified1.20GiB compact GPU path.
+
 The old production bank remains preserved at233/1504 poses. Its controller stays
 stopped; enough RAM alone does not authorize restarting the same multi-hour job.
 Original models, rigs, actions, UVs, materials and source approvals remain intact.

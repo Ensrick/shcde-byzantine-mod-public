@@ -1150,3 +1150,43 @@ snapshot. Child flags are process-local. Resource claims are retired. Evidence:
 paired_actual_20261103_2/INDEPENDENT_PAIRED_CLOSED_READBACK.json (efcea083...);
 INDEPENDENT_FINAL_STATE.json (febd0c4b...). Installed evidence atd6f7580e81
 remains INSTALLED_NATIVE_QA_PENDING. The full45-minute export goal stays open.
+
+## Matched shader execution screen: no qualified alternative
+
+Both optional modes use the exact original13-node project material with zero
+custom AOVs,1024square/64samples/seed0/quarter queue and the same stockRGBA32EXR
+transport. The normal direct reader and shared export helpers are unchanged.
+Initial SVM000810 catches stale identity camera/light matrices: the stock path
+omitted the owned view-layer update already used by the direct path. a3f23 adds
+that update before retaining the witness, raw before/after matrices and bounded
+failure fields; all exact input/cleanup guards remain intact.40 controls pass.
+
+Corrected SVM001340 completes five accepted jobs, source/factory/IO/shader/GPU
+restoration passing. Render+write+read spans1.859/.500/.516/.547/.500s. These are
+the matched stock baseline, not timings comparable to the old direct transport.
+
+OSL001439 is not a speed or quality pass. Its first OptiX64-sample trace completes
+after long cold kernel compilation (session228.488s; trace0.782025s), then the
+beauty-support validator rejects the frame. The exact failed support subcondition
+and RGBA are not retained. Zero accepted jobs/warm repeats; do not infer black
+pixels, CPU fallback, relative warm speed or an export benefit. The supervisor
+stops at240.094s. Peakphysical5957038080bytes/Job7228882944bytes, host minimum
+about5.35GiB; hard8GiB Job and physical/commit floors remain intact. The initial
+1.5GiB resident estimate underestimated OSL JIT; future optional OSL admission is
+6GiB if explicitly reconsidered. This does not change production admission.
+
+Worker IO/shader/GPU preference restoration reports true with cleanup_errors[],
+but timeout interrupts later cleanup: no complete factory/Main or final execution
+bookend receipt. All three owned process IDs are independently absent, current
+eleven source pins/committed code and original241560399byte Scene SHA are exact.
+Bounded compiled caches remain preserved with file hashes:46514432 allocated
+bytes across SVM/OSL, avoiding loss of completed compilation work. No game/runtime
+or original asset changes. Custom AOVs are unsupported by this OSL version; a
+data companion pass is unqualified at full scope. Do not widen quality guards.
+
+Evidence: renderer_cost_audit/osl_source/CLOSED_AUDIT.json,
+SHAc56c7a10c71e3e2290cd99983ad4c2b95cad2cb8705395fc6fa4eabaa0775531.
+The fresh full-bank45-minute goal is still unmet. Author clarification is pending
+on whether45minutes covers a fresh unit including all cosmetic variations or
+updates that reuse unchanged graphics; the current full-variation target has
+not been silently narrowed.
