@@ -6,6 +6,12 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
+
+try:
+    import numpy as np
+except ImportError:
+    np = None  # Array controls run with the existing NumPy-equipped runtime.
 
 import full_catalogue_probe as subject
 import frozen_pose as native
@@ -89,9 +95,9 @@ class FullCatalogueTests(unittest.TestCase):
         import frozen_catalogue as api
         events = []
         cap, cases = capture()
-        cap.snapshot = lambda frame: None
-        cap.restore_single = lambda: None
-        cap.facing = lambda facing: None
+        cap.snapshot = lambda frame: events.append("snapshot")
+        cap.restore_single = lambda: events.append("restore_single")
+        cap.facing = lambda facing: events.append("facing_"+str(facing))
         prior_close = lambda: dict(complete=True)
         cap.close = prior_close
         cap.verify = lambda: dict(original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged=True)
@@ -103,12 +109,18 @@ class FullCatalogueTests(unittest.TestCase):
         def refuse_builder(*arguments):
             events.append("native_copy_constructor")
             raise RuntimeError("bounded constructor stop")
+        def frame_reference(cap, array_module, out, **metadata):
+            events.append("frame_reference")
+            self.assertEqual(metadata, dict(action="lance_walk", phase=96, source_frame=96, canonical_facing=3))
+            return dict(file="FRAME_REFERENCE.json", bytes=1, sha256="a"*64, frame_sha256="b"*64)
         with tempfile.TemporaryDirectory() as directory, patch.dict("sys.modules", {"bpy": NS()}), \
-                patch.object(api, "CatalogueBuilder", refuse_builder):
+                patch.object(api, "CatalogueBuilder", refuse_builder), \
+                patch.object(subject, "write_frame_reference", side_effect=frame_reference):
             experiment = subject.CatalogueExperiment(cap, directory, cases, {96: 96}, None, None, None,
                 Stage(), mode="pbr2x", expected_job_limit_bytes=2*2**30)
             result = experiment.run()
-        self.assertEqual(events, ["precopy_sample", "native_copy_constructor"])
+        self.assertEqual(events, ["snapshot", "restore_single", "frame_reference", "facing_3",
+            "precopy_sample", "native_copy_constructor"])
         self.assertFalse(result["complete"])
         self.assertIn("bounded constructor stop", result["errors"][0])
         self.assertIs(cap.close, prior_close)
@@ -248,6 +260,161 @@ class FullCatalogueTests(unittest.TestCase):
         source = Source(); lease = subject.CaptureCloseLease(source)
         source.close = lambda: None
         with self.assertRaisesRegex(RuntimeError, "replaced"): lease.restore()
+
+
+@unittest.skipIf(np is None, "Use the existing NumPy-equipped runtime for exact binary frame controls")
+class FrameReferenceTests(unittest.TestCase):
+    def frame(self):
+        names = ("logical_A", "logical_B")
+        identity = np.eye(4, dtype=np.float32)
+        identity[0, 3] = np.nextafter(np.float32(.25), np.float32(1.))
+        prototypes = {}
+        for name in names:
+            row = {key: (0., 0., 0.) for key in subject.FRAME_TRANSFORMS}
+            row.update(rotation_mode="XYZ", rotation_quaternion=(1., 0., 0., 0.),
+                rotation_axis_angle=(0., 0., 0., 1.), delta_rotation_quaternion=(1., 0., 0., 0.),
+                scale=(1., 1., 1.), delta_scale=(1., 1., 1.))
+            prototypes[name] = row
+        camera = NS(W=768, H=768, px=384, py=128, ppm=96., pivot_check=[384.00000001, 128.00000001],
+            R=np.array([1., 0., 0.]), U=np.array([0., .5, .8660254037844386]),
+            D=np.array([0., .8660254037844386, -.5]),
+            C=np.array([np.nextafter(1., 2.), 2., 3.]), right=(1., 0., 0.),
+            up=(0., .5, .8660254037844386), d=(0., .8660254037844386, -.5),
+            loc=(1., 2., 3.), ground=(0., 0., 0.))
+        return NS(clones={name: object() for name in names}, phase=96, face=None,
+            matrices={name: identity.copy() for name in names}, _prototypes=prototypes,
+            points={names[0]: np.array([[np.nextafter(1., 2.), 0., 0.], [0., 1., 0.], [0., 0., 1.]], dtype="<f8"),
+                names[1]: np.empty((0, 3), dtype="<f8")},
+            triangles={names[0]: np.array([[0, 1, 2]], dtype="<i4"), names[1]: np.empty((0, 3), dtype="<i4")},
+            coordinate_matrices={123456789: identity.copy()}, coordinates={123456789: (object(), object())},
+            cam=camera)
+
+    def paths(self, folder):
+        here = Path(folder)/"runtime/fast"
+        out = Path(folder)/"_work/cataphract-fast-export-20261102/numeric"
+        out.mkdir(parents=True)
+        return here, out
+
+    def write(self, cap, out):
+        return subject.write_frame_reference(cap, np, out, action="lance_walk", phase=96,
+            source_frame=96, canonical_facing=3)
+
+    def test_exact_binary_points_triangles_and_original_python_frames(self):
+        cap = self.frame()
+        original = {name: value.tobytes() for name, value in cap.points.items()}
+        scalar = subject.frame_scalar_fields(cap)
+        with tempfile.TemporaryDirectory() as folder:
+            here, out = self.paths(folder)
+            with patch.object(subject, "HERE", here):
+                pin = self.write(cap, out)
+            doc = json.loads((out/"FRAME_REFERENCE.json").read_text())
+            self.assertEqual(pin["file"], "FRAME_REFERENCE.json")
+            self.assertEqual(pin["sha256"], subject._frame_file_pin(out/pin["file"])["sha256"])
+            unsealed = dict(doc); recorded = unsealed.pop("frame_sha256")
+            self.assertEqual(subject.digest(unsealed), recorded)
+            self.assertEqual(recorded, pin["frame_sha256"])
+            self.assertEqual(doc["schema"], subject.FRAME_SCHEMA)
+            self.assertEqual(set(doc), {"schema", "action", "phase", "source_frame", "source_facing", "canonical_facing",
+                "matrices", "prototypes", "coordinate_matrices", "camera", "points_file", "point_arrays",
+                "triangle_arrays", "frame_sha256"})
+            self.assertIsNone(doc["source_facing"])
+            self.assertEqual(doc["canonical_facing"], 3)
+            self.assertEqual({key: doc[key] for key in scalar}, scalar)
+            self.assertEqual(list(doc["coordinate_matrices"]), ["CAT_Native_Coord_123456789"])
+            self.assertEqual(doc["camera"]["C"][0], np.nextafter(1., 2.))
+            self.assertNotEqual(doc["camera"]["C"][0], float(np.float32(doc["camera"]["C"][0])))
+            self.assertEqual(subject._frame_file_pin(out/"FRAME_POINTS.npz"), doc["points_file"])
+            with np.load(out/"FRAME_POINTS.npz", allow_pickle=False) as arrays:
+                self.assertEqual(set(arrays.files), {"p0000", "t0000", "p0001", "t0001"})
+                for source, records in ((cap.points, doc["point_arrays"]), (cap.triangles, doc["triangle_arrays"])):
+                    for name, row in records.items():
+                        actual = arrays[row["key"]]
+                        self.assertEqual(actual.tobytes(), source[name].tobytes())
+                        self.assertEqual(row["dtype"], source[name].dtype.str)
+                        self.assertEqual(row["sha256"], __import__("hashlib").sha256(actual.tobytes()).hexdigest())
+                        self.assertEqual(set(row), {"key", "dtype", "shape", "bytes", "sha256"})
+            self.assertEqual(sorted(p.name for p in out.iterdir()), ["FRAME_POINTS.npz", "FRAME_REFERENCE.json"])
+        self.assertEqual(subject.frame_scalar_fields(cap), scalar)
+        self.assertEqual({name: value.tobytes() for name, value in cap.points.items()}, original)
+        self.assertTrue(all(value.flags.writeable for value in cap.points.values()))
+
+    def test_capture_refuses_facing_or_incomplete_original_authority_before_io(self):
+        for edit in ("facing", "matrix", "prototype", "coordinate", "camera"):
+            cap = self.frame()
+            if edit == "facing": cap.face = 3
+            elif edit == "matrix": del cap.matrices["logical_A"]
+            elif edit == "prototype": del cap._prototypes["logical_A"]["delta_scale"]
+            elif edit == "coordinate": cap.coordinates = {}
+            else: cap.cam.W = True
+            with self.subTest(edit=edit), tempfile.TemporaryDirectory() as folder:
+                here, out = self.paths(folder)
+                with patch.object(subject, "HERE", here), self.assertRaises(RuntimeError):
+                    self.write(cap, out)
+                self.assertEqual(list(out.iterdir()), [])
+
+    def test_exact_array_types_shapes_and_topology_are_not_recomputed(self):
+        for edit in ("float32", "int64", "shape", "nonfinite", "index"):
+            cap = self.frame()
+            if edit == "float32": cap.points["logical_A"] = cap.points["logical_A"].astype(np.float32)
+            elif edit == "int64": cap.triangles["logical_A"] = cap.triangles["logical_A"].astype(np.int64)
+            elif edit == "shape": cap.points["logical_A"] = cap.points["logical_A"][:, :2]
+            elif edit == "nonfinite": cap.points["logical_A"][0, 0] = np.nan
+            else: cap.triangles["logical_A"][0, 2] = 3
+            with self.subTest(edit=edit), tempfile.TemporaryDirectory() as folder:
+                here, out = self.paths(folder)
+                with patch.object(subject, "HERE", here), self.assertRaises(RuntimeError):
+                    self.write(cap, out)
+                self.assertEqual(list(out.iterdir()), [])
+
+    def test_source_attribute_strings_cannot_collide_after_serialization(self):
+        cap = self.frame()
+        matrix = cap.coordinate_matrices[123456789]
+        cap.coordinates = {1: (object(), object()), "1": (object(), object())}
+        cap.coordinate_matrices = {1: matrix, "1": matrix}
+        with self.assertRaisesRegex(RuntimeError, "unique coordinate"):
+            subject.frame_scalar_fields(cap)
+
+    def test_array_and_total_allocation_guards_stop_before_file_creation(self):
+        for bound, limit in (("MAX_FRAME_ARRAY_BYTES", 1), ("MAX_FRAME_BYTES", 100)):
+            cap = self.frame()
+            with self.subTest(bound=bound), tempfile.TemporaryDirectory() as folder:
+                here, out = self.paths(folder)
+                with patch.object(subject, "HERE", here), patch.object(subject, bound, limit), self.assertRaises(RuntimeError):
+                    self.write(cap, out)
+                self.assertEqual(list(out.iterdir()), [])
+
+    def test_existing_frame_evidence_is_not_overwritten(self):
+        cap = self.frame()
+        with tempfile.TemporaryDirectory() as folder:
+            here, out = self.paths(folder)
+            with patch.object(subject, "HERE", here):
+                self.write(cap, out)
+                before = {p.name: p.read_bytes() for p in out.iterdir()}
+                with self.assertRaisesRegex(RuntimeError, "Preserve existing"):
+                    self.write(cap, out)
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, before)
+
+    def test_corrupt_reload_does_not_publish_a_frame_authority(self):
+        cap = self.frame()
+        original_load = np.load
+        class CorruptArchive:
+            def __init__(self, *args, **options):
+                self.archive = original_load(*args, **options)
+                self.files = self.archive.files
+            def __enter__(self): return self
+            def __exit__(self, *args): self.archive.close()
+            def __getitem__(self, key):
+                value = self.archive[key]
+                if key == "p0000": value = value.copy(); value[0, 0] += 1.
+                return value
+        with tempfile.TemporaryDirectory() as folder:
+            here, out = self.paths(folder)
+            with patch.object(subject, "HERE", here), patch.object(np, "load", CorruptArchive), \
+                    self.assertRaisesRegex(RuntimeError, "exact typed/hash readback"):
+                self.write(cap, out)
+            self.assertFalse((out/"FRAME_REFERENCE.json").exists())
+            self.assertFalse((out/"FRAME_POINTS.npz").exists())
+            self.assertTrue((out/"FRAME_POINTS.npz.pending").exists())
 
 
 if __name__ == "__main__": unittest.main()

@@ -8,17 +8,26 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
+from numbers import Real
 import os
 from pathlib import Path
 import sys
 import time
 import traceback
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 MAX_REPORT_BYTES = 2*2**20
 MAX_CATALOGUE_JOB_BYTES = 7*2**29  # Existing 3.5GiB producer hard cap; never enlarged here.
 SHADOW_PROJECTION = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
+FRAME_SCHEMA = "cat-capture-frame-reference/1"
+MAX_FRAME_ARRAY_BYTES = 96*2**20
+MAX_FRAME_BYTES = 128*2**20
+FRAME_TRANSFORMS = ("rotation_mode", "location", "rotation_euler", "rotation_quaternion",
+    "rotation_axis_angle", "scale", "delta_location", "delta_rotation_euler",
+    "delta_rotation_quaternion", "delta_scale")
 
 
 def need(value, message):
@@ -49,6 +58,146 @@ def start_budget(path):
     need(type(limit) is int and 0 < limit <= MAX_CATALOGUE_JOB_BYTES,
         "Full catalogue START must preserve the existing3.5GiB whole-Job cap")
     return limit
+
+
+def _frame_real(value):
+    need(isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value),
+        "Finite original frame scalar required")
+    return value if type(value) is int else float(value)
+
+
+def _frame_vector(value, size):
+    values = list(value)
+    need(len(values) == size, "Original frame vector extent differs")
+    return [_frame_real(v) for v in values]
+
+
+def _frame_matrix(value):
+    rows = list(value.copy() if hasattr(value, "copy") else value)
+    need(len(rows) == 4, "Original frame matrix must have four rows")
+    return [_frame_vector(row, 4) for row in rows]
+
+
+def frame_scalar_fields(cap):
+    """Read only the actual pre-facing values, never reconstructed frame math."""
+    names = tuple(sorted(cap.clones))
+    need(0 < len(names) <= 256 and all(type(name) is str and 0 < len(name) <= 256 for name in names),
+        "Bounded explicit frame source names required")
+    need(set(cap.matrices) == set(cap._prototypes) == set(cap.points) == set(cap.triangles) == set(names),
+        "Pre-facing geometry/frame dictionaries cover different sources")
+    need(cap.face is None, "Frame reference must precede the first facing assignment")
+    matrices = {name: _frame_matrix(cap.matrices[name]) for name in names}
+    prototypes = {}
+    for name in names:
+        row = cap._prototypes[name]
+        need(type(row) is dict and set(row) == set(FRAME_TRANSFORMS), "Exact original transform prototype required")
+        mode = row["rotation_mode"]
+        need(type(mode) is str and 0 < len(mode) <= 32, "Original rotation mode required")
+        prototypes[name] = {key: mode if key == "rotation_mode" else _frame_vector(row[key],
+            4 if key in ("rotation_quaternion", "rotation_axis_angle", "delta_rotation_quaternion") else 3)
+            for key in FRAME_TRANSFORMS}
+    need(set(cap.coordinate_matrices) == set(cap.coordinates), "Pre-facing coordinate frame inventory differs")
+    coordinates = {}
+    for key, matrix in cap.coordinate_matrices.items():
+        attribute = "CAT_Native_Coord_"+str(key)
+        need(len(attribute) <= 256 and attribute not in coordinates, "Exact unique coordinate attribute strings required")
+        coordinates[attribute] = _frame_matrix(matrix)
+    cam = cap.cam
+    need(type(cam.W) is int and type(cam.H) is int and 0 < cam.W <= 8192 and 0 < cam.H <= 8192,
+        "Finite original Python camera canvas required")
+    camera = dict(W=cam.W, H=cam.H, px=_frame_real(cam.px), py=_frame_real(cam.py),
+        ppm=_frame_real(cam.ppm), pivot_check=_frame_vector(cam.pivot_check, 2))
+    need(camera["ppm"] > 0, "Positive original Python pixel density required")
+    for key in ("R", "U", "D", "C"):
+        camera[key] = _frame_vector(getattr(cam, key), 3)
+    for key in ("right", "up", "d", "loc", "ground"):
+        if hasattr(cam, key): camera[key] = _frame_vector(getattr(cam, key), 3)
+    return dict(matrices=matrices, prototypes=prototypes, coordinate_matrices=coordinates, camera=camera)
+
+
+def _frame_file_pin(path):
+    need(path.is_file() and 0 < path.stat().st_size <= MAX_FRAME_BYTES, "Bounded frame authority file required")
+    sha = hashlib.sha256()
+    with path.open("rb") as stream:
+        while chunk := stream.read(2**20): sha.update(chunk)
+    return dict(file=path.name, bytes=path.stat().st_size, sha256=sha.hexdigest())
+
+
+def write_frame_reference(cap, np, out, *, action, phase, source_frame, canonical_facing):
+    """Freeze original snapshot arrays and native/Python frames BEFORE facing.
+
+    One bounded uncompressed NPZ retains exact float64 points and int32 triangles.
+    The JSON contains small frame values and signatures only, never point lists.
+    No source array, native ID, transform, material or thread setting is written.
+    """
+    need(type(action) is str and 0 < len(action) <= 96 and type(phase) is int and phase >= 0
+        and type(source_frame) is int and source_frame >= 0 and cap.phase == source_frame
+        and type(canonical_facing) is int and 0 <= canonical_facing < 8,
+        "Explicit original action/phase/frame/facing contract required")
+    out = Path(out).resolve()
+    work = (HERE.parents[1]/"_work/cataphract-fast-export-20261102").resolve()
+    need(out != work and out.is_relative_to(work) and out.is_dir(), "Owned existing frame output required")
+    target, reference = out/"FRAME_POINTS.npz", out/"FRAME_REFERENCE.json"
+    pending = target.with_suffix(target.suffix+".pending")
+    need(not any(path.exists() for path in (target, reference, pending,
+        reference.with_suffix(reference.suffix+".pending"))), "Preserve existing frame authority")
+    small = frame_scalar_fields(cap)
+    point_rows, triangle_rows, owned = {}, {}, {}
+    raw_bytes = 0
+    try:
+        for i, name in enumerate(sorted(cap.clones)):
+            point_count = len(cap.points[name])
+            for prefix, source, expected_dtype, records in (("p", cap.points[name], np.dtype("<f8"), point_rows),
+                    ("t", cap.triangles[name], np.dtype("<i4"), triangle_rows)):
+                need(type(source) is np.ndarray and source.dtype == expected_dtype and source.ndim == 2
+                    and source.shape[1] == 3 and np.isfinite(source).all(),
+                    "Original points/triangles must retain exact finite float64/int32 Nx3 arrays")
+                if prefix == "t" and source.size:
+                    need(int(source.min()) >= 0 and int(source.max()) < point_count,
+                        "Original triangle indices exceed original point array")
+                raw_bytes += source.nbytes
+                need(raw_bytes <= MAX_FRAME_ARRAY_BYTES, "Original frame arrays exceed96MiB")
+                key = prefix+str(i).zfill(4)
+                value = np.frombuffer(source.tobytes(order="C"), dtype=source.dtype).reshape(source.shape)
+                need(not value.flags.writeable, "Owned frame copy must be immutable")
+                owned[key] = value
+                records[name] = dict(key=key, dtype=value.dtype.str, shape=list(value.shape),
+                    bytes=value.nbytes, sha256=hashlib.sha256(value.tobytes()).hexdigest())
+        overhead = len(owned)*4096 + 65536
+        need(raw_bytes+overhead+MAX_REPORT_BYTES <= MAX_FRAME_BYTES, "Frame binary/JSON allocation exceeds128MiB")
+        with pending.open("xb") as stream:
+            np.savez(stream, **owned)  # Numeric dtypes only; no pickle and no compression work.
+            stream.flush(); os.fsync(stream.fileno())
+        need(pending.stat().st_size <= raw_bytes+overhead, "Frame NPZ exceeds numeric/header byte reservation")
+        with zipfile.ZipFile(pending) as archive:
+            entries = archive.infolist()
+            need(len(entries) == len(owned) and {item.filename for item in entries} == {key+".npy" for key in owned}
+                and all(item.compress_type == zipfile.ZIP_STORED for item in entries)
+                and sum(item.file_size for item in entries) <= raw_bytes+overhead,
+                "Frame NPZ inventory, compression or decoded byte bound differs")
+        with np.load(pending, allow_pickle=False) as archive:
+            need(set(archive.files) == set(owned), "Saved frame array inventory differs")
+            for records in (point_rows, triangle_rows):
+                for row in records.values():
+                    value = archive[row["key"]]
+                    need(value.dtype.str == row["dtype"] and list(value.shape) == row["shape"]
+                        and value.nbytes == row["bytes"] and hashlib.sha256(value.tobytes()).hexdigest() == row["sha256"],
+                        "Saved frame array failed exact typed/hash readback")
+                    del value
+        need(frame_scalar_fields(cap) == small and cap.phase == source_frame, "Source frame changed during authority capture")
+        for source_map, records in ((cap.points, point_rows), (cap.triangles, triangle_rows)):
+            need(all(hashlib.sha256(source_map[name].tobytes(order="C")).hexdigest() == row["sha256"]
+                for name, row in records.items()), "Original frame arrays changed during serialization")
+        pending.replace(target)
+        value = dict(schema=FRAME_SCHEMA, action=action, phase=phase, source_frame=source_frame,
+            source_facing=None, canonical_facing=canonical_facing, **small,
+            points_file=_frame_file_pin(target), point_arrays=point_rows, triangle_arrays=triangle_rows)
+        value["frame_sha256"] = digest(value)
+        publish(reference, value)
+        need(target.stat().st_size+reference.stat().st_size <= MAX_FRAME_BYTES, "Combined frame artifacts exceed128MiB")
+        return dict(**_frame_file_pin(reference), frame_sha256=value["frame_sha256"])
+    finally:
+        owned.clear()
 
 
 def spec_from_capture(cap, expected_cases):
@@ -225,8 +374,17 @@ class CatalogueExperiment:
         try:
             self.stage("before_full_catalogue_snapshot")
             began = time.monotonic(); cap.snapshot(self.frames[96])
-            cap.restore_single(); cap.facing(3)
+            cap.restore_single()
             timings["snapshot_seconds"] = time.monotonic()-began
+            self.stage("before_full_catalogue_frame_reference")
+            began = time.monotonic()
+            result["frame_reference"] = write_frame_reference(cap, self.np, self.out,
+                action=result["action"], phase=result["phase"], source_frame=result["source_frame"],
+                canonical_facing=result["canonical_facing"])
+            timings["frame_reference_seconds"] = time.monotonic()-began
+            self.stage("after_full_catalogue_frame_reference")
+            began = time.monotonic(); cap.facing(3)
+            timings["canonical_facing_seconds"] = time.monotonic()-began
             self.stage("before_full_catalogue_spec")
             census = capture_census(cap, self.cases)
             publish(self.out/"CATALOGUE_SOURCE_CENSUS.json", census)
@@ -257,6 +415,7 @@ class CatalogueExperiment:
             from assembly_probe import shadow_catalog
             shadow_extra, shadow_routes = shadow_catalog()
             bindings = dict(schema="cat-capture-catalogue-bindings/1", catalogue_sha256=manifest["catalogue_sha256"],
+                frame_reference=result["frame_reference"],
                 logical_objects=aliases, coordinates=coordinates, color_case_order=list(self.cases),
                 noncolor_capture_case_keys=sorted(set(cap.cases)-set(self.cases)),
                 shadow_metadata_case_order=sorted(shadow_extra), shadow_output_routes=shadow_routes,
