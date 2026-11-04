@@ -83,7 +83,12 @@ class _SnapshotBridge:
         return getattr(object.__getattribute__(self, "input"), name)
 
     def verify(self):
-        return self.input.verify()
+        result = self.input.verify()
+        interner = getattr(self, "_exact_tile_materials", None)
+        if interner is not None:
+            interner.verify_records(self.input.bundle.manifest["fields"]["materials"],
+                self.input.loader.materials)
+        return result
 
     def diagnostics(self):
         return dict(compact_catalogue=True, original_actor_constructor_called=False,
@@ -95,16 +100,23 @@ class _CompactPool:
     full_source = True
 
     def __init__(self, snapshot, *, encoder, stage, max_contexts=32,
-                 max_pixels=1024*1024, tile_width=1024, verify_reuse=False):
+                 max_pixels=1024*1024, tile_width=1024, verify_reuse=False,
+                 exact_tile_materials=False):
         need(callable(encoder) and callable(stage) and type(max_contexts) is int
             and 1 <= max_contexts <= 32 and type(max_pixels) is int
             and 1 <= max_pixels <= 1024*1024 and type(tile_width) is int
-            and 64 <= tile_width <= 2048 and type(verify_reuse) is bool,
+            and 64 <= tile_width <= 2048 and type(verify_reuse) is bool
+            and type(exact_tile_materials) is bool,
             "Original finite pool encoder/context/film contract required")
         need(snapshot.phase == 96 and len(snapshot.color_case_order) == 74
             and len(snapshot.sources) == len(snapshot.clones) == 170,
             "Exact full phase96 compact snapshot required")
         self.input = snapshot
+        self._exact_tile_materials = None
+        if exact_tile_materials:
+            from exact_tile_materials import ExactTileMaterials
+            self._exact_tile_materials = ExactTileMaterials(
+                snapshot.bundle.manifest["fields"]["materials"], snapshot.loader.materials)
         self.max_contexts, self.max_pixels, self.tile_width = max_contexts, max_pixels, tile_width
         self.encode, self.stage, self.verify_reuse = encoder, stage, verify_reuse
         self.render_keys = tuple(snapshot.color_case_order)
@@ -145,7 +157,14 @@ class _CompactPool:
     def tile_material(self, key, source):
         # Keep the authoritative shader rewrite verbatim. Registration happens
         # inside copy_material, before any subsequent rewrite can fail.
+        if self._exact_tile_materials is not None:
+            self.input.material(source)  # Existing strict original-ID protocol.
+            source = self._exact_tile_materials.representative(source)
         return self._pool_module.TILED.tile_material(self._tile_context, key, source)
+
+    def exact_tile_material_report(self):
+        interner = self._exact_tile_materials
+        return dict(enabled=False) if interner is None else interner.report()
 
     def _own(self, kind, item):
         result = super()._own(kind, item)
