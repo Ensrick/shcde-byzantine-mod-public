@@ -6,6 +6,65 @@ source scenes, approved actions and appearances are preserved.
 
 ## Latest closed gates and remaining blockers, 2026-11-04
 
+Full CPU reader212257(sourcec52858ae0e85ce4096116a48658028c3c3435002) now
+passes all170sources/412materials/59images,592bounds/24original plans, eight
+native facings/Vector translations, all88 executed source pins, seven original
+input pins and complete pool/source/Main/context/library cleanup. No GPU query
+or rendering. Worker148.438s/supervision154.992s; working-set1082839040bytes,
+Job1088847872bytes under2GiB. Audit SHA256
+`7af50f4a918f2ca69e9fb720ae5c2c34cc0c3f828232549d697126eb9779ce70`.
+Its tiny whole-Snapshot precursor212123 has17exact code pins, all setup/facings/
+copy/cleanup checks and5.820s supervision. Audit SHA256
+`751fe892f8b53d54db20a15025460c93ac24dbaa6c987f73e222e85ad680513f`.
+
+First full GPU213235 was refused at initial admission, BEFORE worker/assets/GPU,
+because physical availability7246594048bytes was below3GiB+4GiB. The3GiB
+estimate is source-backed:1082839040compactAPI +284999680oldfullprep +1535873024
+oldGPUincrement =2903711744bytes, rounded up with317513728bytes headroom.
+Do not describe this as a GPU allocation failure, successful render, or reason
+to relax the reserve. Later host readings remained below the threshold; no
+unused owned helper process was found. Ordinary/resident GPU children remain
+queued separately under the same5.25GiB commit cap/600s timeout/64samples/2x.
+
+Full CPU memory diagnostic220016(source94a577e537ca9874e2e58e22339b1e34f382bff6)
+passes all85 code pins, original inputs, native/canonical and mutable working
+state/IDs/users/context and full cleanup. Public pinned oneTBB command0/null
+returned OK once. Immediateprivate/WS release51671040/37842944bytes was NOT
+durable: pre-command950030336/943632384; immediately after898359296/905789440;
+after canonical readback979976192/970223616; after all supporting bookends
+967294976/961732608. Coarse reported command0s is not zero-latency evidence.
+PeakWS1088782336/Job1100591104bytes; worker174.781s/supervision183.509s.
+Audit SHA256`24e06fcc141415f2d4d406f8d775c6218942a96b6ca3dd6111670f9ed1fbca16`.
+
+Pure bundled-Python witness222449(sourcef7727821864309b3a77dc7d440bab70cc722f6e6)
+measures SELECTED reachable data only:69275114bundle bytes,116633297CPU1,
+162456945GPU2. The additional role graph is45823648bytes. Counterfactual
+sharing saves47356202CPU1/93175978GPU2 selected bytes; alias/seal/lifecycle and
+actual OS savings remain unqualified. Do not attribute the whole native process
+to these figures. All8 code/seven input pins and1GiBJob/4GiB floors pass;
+worker25.859s/enclosing26.821s. Audit SHA256
+`f2301b6f49ccd6d6cf7d43be2711db801a0070ce19b7ca2c578b436b9e4cd3ef`.
+
+The separate shared decoded-layer cache retains the original9b6c8352 float
+decoder/compositor and per-worker readers. Actual old/private versus shared
+managed-source regression passes26496 real-phase96 compositions plus6other
+synthetic phase controls; all final bytes/extents match. Two-reader retained
+pixels398427072-to199213536bytes; peakWS652447744-to406048768bytes. Aggregate
+reader elapsed53.99435-to46.14055s is one ordered observation, not CPU time or
+statistical/in-game proof.324kernel,68007tiny integration and79lifecycle checks
+pass; all sources/641original packets/fixtures and environment stable. Stop
+return is explicitly distinct from actual last-worker/cache closure. Source
+69186b004af9e9834e10208abb6acf5cbddec1c4, closureb9d9a2cb54fd7c961c16acbc8ecaca606ba6758b;
+independent audit883c40529cce95977dfdd589c198656b0ad868be2bdea2c5d6fb2d0e0a49f49b.
+
+Separate fallbackDDSsource5e13185b88f740fe70b4946faaf794c1ca1592ca reuses
+the qualified0.1.1 root/loader/helpers in the full-pool candidate.278managed DDS
+checks,294compiled wiring checks/eightnegative mutations, clean net481 builds,
+current official SE2.14.3 gate and candidate ABI0errors/370native patterns pass.
+The actual historical full-pool DLL fails specifically for missing CatDdsBank.
+No game/Unity execution or installation; selectedart_dds Units-pin packaging
+remains a future promotion gate. Closure751ec2dadd2993ca946cb20e8cb0f4470c97bec9.
+
 Corrected full CPU producer201802 (sourceaf88f0278d4cb779b2d885ccfaeadf9fa82a00b0)
 retains the pre-facing authority missing from194332:330374byte sealed JSON plus
 19258698byte binary (10705512point bytes,8470884triangle bytes). Capturing it

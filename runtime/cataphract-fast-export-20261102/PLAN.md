@@ -16,18 +16,34 @@ passed. Fresh-process
 reload, complete native-pixel equivalence, animation streaming and full-bank
 throughput remain separate gates; this file is not a completed unit export.
 
-The full compact reader is not qualified yet. Its cold entry and Scene.copy
-self-reference defects are reproduced/corrected; a file-output slot RNA error
-remains under a new actual tiny Snapshot.load fixture. Keep its failed runs and
-original input hashes; do not repeat full actor trials for untested RNA setup.
+The full compact CPU reader is qualified by212257: all170 sources,592 view
+bounds/24 plans, exact canonical fields and owner cleanup pass. The complete
+tiny Snapshot.load gate212123 precedes it; the earlier cold-entry, Scene.copy
+self-reference and output-slot RNA failures remain preserved with regressions.
 The CPU1-to-CLI2 one-effective-thread-field bridge is natively qualified without
 changing any art field or the sealed archive. No full GPU render has passed.
+
+The first GPU launch213235 was refused before loading because current host
+physical headroom fell below the measured3GiB estimate plus4GiB reserve. No
+leftover project helpers were found. Do not claim an allocation failure or
+lower the estimate to pass. Native memory220016 shows unused oneTBB cleanup
+releases only36.1MiB WS temporarily and verification refills it. Selected Python
+witness graphs measure111.2MiB CPU1/154.9MiB GPU2; proposed sharing is limited
+and unqualified, not an explanation of the whole process footprint.
 
 The bounded numeric pose channel and native Mesh endpoint pass a four-Mesh
 actual API test, including custom normals, byte colors, ownership refusal and
 cleanup. The next gate is real96/97/96 across170 sources and237 owned cohorts.
 Incremental packet keys/store/exporter and a runnable cache pilot are committed,
 with native acceptance still pending the full reader/render prerequisites.
+
+Separate full-pool runtime candidates are qualified offline only: shared decoded
+data gives26496 byte-exact compositions and reduces observed working-set peak
+652447744-to406048768bytes without observed elapsed-time regression. The exact
+original float decoder/compositor is retained; slower packed variants were
+rejected/restored. Full-pool fallback now links the already-qualified DDS route,
+with managed/build/ABI and actual old-DLL refusal checks. Neither is installed;
+full-bank completion, packaging and actual silent game launch remain gates.
 
 The retained-geometry native API control avoids repeated bottom-level BVH
 builds using changed-only ray visibility and two camera-only keepers per mesh.
