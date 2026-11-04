@@ -27,19 +27,39 @@ namespace ByzantineCataphractTest
         private readonly Queue<Request> queue=new Queue<Request>();private readonly Queue<Ready> ready=new Queue<Ready>();
         private readonly HashSet<string> pending=new HashSet<string>();private readonly Dictionary<string,Frame> frames=new Dictionary<string,Frame>();
         private readonly Thread[] workers;private readonly AutoResetEvent wake=new AutoResetEvent(false);
+        private readonly NativeLayerCache sharedLayers=new NativeLayerCache();private int remainingWorkers;
         private volatile bool running=true;private Exception failure;private long gpuBytes,readyBytes,clock,composed,cacheHits,refused;private double maxComposeMs;
         private const long SoftGPU=256L*1024*1024,HardGPU=384L*1024*1024,MaxReady=32L*1024*1024;
-        internal FrameCache(string root)
+        internal FrameCache(string root):this(root,worker=>worker.Start()){}
+        internal FrameCache(string root,Action<Thread> startWorker)
         {
-            this.root=root;workers=new Thread[2];
-            for(int i=0;i<workers.Length;i++){workers[i]=new Thread(Work){IsBackground=true,Priority=System.Threading.ThreadPriority.BelowNormal,Name="Cataphract native parts "+i};workers[i].Start();}
+            if(startWorker==null)throw new ArgumentNullException(nameof(startWorker));
+            this.root=root;workers=new Thread[2];remainingWorkers=workers.Length;
+            try
+            {
+                for(int i=0;i<workers.Length;i++)
+                {
+                    workers[i]=new Thread(Work){IsBackground=true,Priority=System.Threading.ThreadPriority.BelowNormal,Name="Cataphract native parts "+i};
+                    startWorker(workers[i]);
+                    if(!WasStarted(workers[i]))throw new InvalidOperationException("Worker starter did not start the owned thread.");
+                }
+            }
+            catch
+            {
+                running=false;wake.Set();
+                int unstarted=workers.Count(worker=>!WasStarted(worker));
+                if(Interlocked.Add(ref remainingWorkers,-unstarted)==0)sharedLayers.Dispose();
+                foreach(var worker in workers)if(WasStarted(worker))worker.Join(200);
+                throw;
+            }
         }
+        private static bool WasStarted(Thread worker)=>worker!=null&&(worker.ThreadState&System.Threading.ThreadState.Unstarted)==0;
         private void Work()
         {
             NativeAssets assets=null;
             try
             {
-                assets=new NativeAssets(root);
+                assets=new NativeAssets(root,sharedLayers);
                 while(running)
                 {
                     Request request=null;
@@ -54,7 +74,7 @@ namespace ByzantineCataphractTest
                 }
             }
             catch(Exception error){lock(gate){if(failure==null)failure=error;running=false;}}
-            finally{assets?.Dispose();}
+            finally{try{assets?.Dispose();}finally{if(Interlocked.Decrement(ref remainingWorkers)==0)sharedLayers.Dispose();}}
         }
         internal bool Get(Request request,out Frame frame)
         {
@@ -112,19 +132,30 @@ namespace ByzantineCataphractTest
             foreach(string key in frames.OrderBy(p=>p.Value.Used).Where(p=>!pinned.Contains(p.Key)).Select(p=>p.Key).ToArray())
             {if(gpuBytes<=target)break;var frame=frames[key];gpuBytes-=frame.Bytes;frame.Drop();frames.Remove(key);}
         }
-        internal string Counters(){lock(gate)return "composed="+composed+" hits="+cacheHits+" pending="+pending.Count+" queued="+queue.Count+" readyBytes="+readyBytes+" gpuBytes="+gpuBytes+" admissionRefused="+refused+" maxComposeMs="+maxComposeMs.ToString("F2",System.Globalization.CultureInfo.InvariantCulture);}
+        internal string Counters()
+        {
+            lock(gate)
+            {
+                var data=sharedLayers.Snapshot();
+                return "composed="+composed+" hits="+cacheHits+" pending="+pending.Count+" queued="+queue.Count+" readyBytes="+readyBytes+" gpuBytes="+gpuBytes+" admissionRefused="+refused+" maxComposeMs="+maxComposeMs.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+
+                    " sharedLayerBytes="+data.DecodedBytes+" sharedReservedBytes="+data.ReservedDecodedBytes+" sharedRetiredBytes="+data.RetiredDecodedBytes+
+                    " sharedPeakDecodedBytes="+data.PeakDecodedAndReservedBytes+" sharedPeakPayloadReserve="+data.PeakTrackedPayloadBytes+
+                    " sharedHits="+data.Hits+" sharedLoads="+data.Loads+" sharedWaits="+data.Waits+" sharedEvictions="+data.Evictions;
+            }
+        }
         public void Dispose()
         {
             StopWorkers();
             foreach(var frame in frames.Values)frame.Drop();frames.Clear();gpuBytes=0;
             lock(gate){queue.Clear();ready.Clear();pending.Clear();readyBytes=0;}
-            // NativeAssets remain owned by their workers until those stop.
+            // Readers remain owned by their workers. The last worker releases
+            // the shared managed cache, including after partial startup failure.
             // Never abort a read/decoder thread or touch Unity there.
         }
         internal void StopWorkers()
         {
             running=false;wake.Set();
-            foreach(var worker in workers)worker.Join(200);
+            foreach(var worker in workers)if(WasStarted(worker))worker.Join(200);
         }
     }
 }
