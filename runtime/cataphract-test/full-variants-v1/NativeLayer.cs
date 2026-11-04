@@ -12,10 +12,26 @@ namespace ByzantineCataphractVariants
     internal sealed class NativeLayer
     {
         internal readonly int X,Y,Width,Height;
-        internal readonly float[] Values; // RGB, alpha, team-premult, depth metres
-        internal long Bytes=>(long)Values.Length*4;
-        private NativeLayer(int x,int y,int width,int height,float[] values)
-        { X=x;Y=y;Width=width;Height=height;Values=values; }
+        private readonly byte[] pixels; // Five original halfs and exact depth word; owned, validated, never exposed.
+        internal readonly PackedValues Values; // Read-only RGB, alpha, team-premult, depth-metres view.
+        internal long Bytes=>pixels.LongLength;
+        private NativeLayer(int x,int y,int width,int height,byte[] pixels)
+        { X=x;Y=y;Width=width;Height=height;this.pixels=pixels;Values=new PackedValues(this); }
+        internal sealed class PackedValues
+        {
+            private readonly NativeLayer layer;
+            internal PackedValues(NativeLayer layer){this.layer=layer;}
+            internal int Length=>layer.pixels.Length/2;
+            internal float this[int index]
+            {
+                get
+                {
+                    if((uint)index>=(uint)Length)throw new IndexOutOfRangeException();
+                    int at=index*2,word=layer.pixels[at]|layer.pixels[at+1]<<8;
+                    return index%6==5?(word==65535?float.PositiveInfinity:word*.001f):Halfs[word];
+                }
+            }
+        }
         [StructLayout(LayoutKind.Explicit)] private struct FloatBits
         { [FieldOffset(0)]internal uint Bits;[FieldOffset(0)]internal float Value; }
         private static readonly float[] Halfs=MakeHalfs();
@@ -47,18 +63,16 @@ namespace ByzantineCataphractVariants
                     throw new InvalidDataException("Invalid native layer dimensions/scale/flags.");
                 byte[] raw=new byte[w*h*12];using(var deflate=new DeflateStream(s,CompressionMode.Decompress,true))
                 { ReadExact(deflate,raw);if(deflate.ReadByte()!=-1)throw new InvalidDataException("Native layer expands beyond its declared bounds."); }
-                float[] values=new float[w*h*6];
                 for(int pixel=0;pixel<w*h;pixel++)
                 {
-                    int a=pixel*12,b=pixel*6;
+                    int a=pixel*12;float alpha=0,team=0;
                     for(int k=0;k<5;k++)
-                    {float v=Halfs[raw[a+k*2]|raw[a+k*2+1]<<8];if(float.IsNaN(v)||float.IsInfinity(v)||v<0||v>64)throw new InvalidDataException("Invalid native radiance/coverage.");values[b+k]=v;}
-                    if(values[b+3]>1.001f||values[b+4]>values[b+3]+.002f)throw new InvalidDataException("Invalid native alpha/team coverage.");
+                    {float v=Halfs[raw[a+k*2]|raw[a+k*2+1]<<8];if(float.IsNaN(v)||float.IsInfinity(v)||v<0||v>64)throw new InvalidDataException("Invalid native radiance/coverage.");if(k==3)alpha=v;else if(k==4)team=v;}
+                    if(alpha>1.001f||team>alpha+.002f)throw new InvalidDataException("Invalid native alpha/team coverage.");
                     int depth=raw[a+10]|raw[a+11]<<8;
-                    if(values[b+3]>0&&depth==65535)throw new InvalidDataException("Missing depth on covered native pixel.");
-                    values[b+5]=depth==65535?float.PositiveInfinity:depth*.001f;
+                    if(alpha>0&&depth==65535)throw new InvalidDataException("Missing depth on covered native pixel.");
                 }
-                return new NativeLayer(x,y,w,h,values);
+                return new NativeLayer(x,y,w,h,raw);
             }
         }
         private static void ReadExact(Stream input,byte[] bytes)
@@ -106,7 +120,7 @@ namespace ByzantineCataphractVariants
                     double rr=0,gg=0,bb=0,aa=0,tt=0;
                     for(int n=0;n<3;n++)
                     {
-                        int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;float[] v=layers[k].Values;double remain=1-v[p+3];
+                        int k=n==0?a:n==1?b:c,p=offsets[k];if(p<0)continue;var v=layers[k].Values;double remain=1-v[p+3];
                         rr=v[p]+rr*remain;gg=v[p+1]+gg*remain;bb=v[p+2]+bb*remain;tt=v[p+4]+tt*remain;aa=v[p+3]+aa*remain;
                     }
                     red+=rr*.25;green+=gg*.25;blue+=bb*.25;alpha+=aa*.25;team+=tt*.25;
