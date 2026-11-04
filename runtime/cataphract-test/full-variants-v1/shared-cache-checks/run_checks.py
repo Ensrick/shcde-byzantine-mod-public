@@ -22,7 +22,7 @@ WORK=ROOT/'_work/cataphract-fast-export-20261102/shared-layer-cache-regression'
 BASE='runtime/cataphract-test/full-variants-v1/'
 PACKED=ROOT/(BASE+'packed-layer-checks/run_checks.py')
 OWN=('SharedCacheChecks.csproj','Program.cs','KernelChecks.cs','IntegrationChecks.cs',
-    'FrameLifecycleChecks.cs','UnityBoundary.cs','run_checks.py','fixtures.py','test_fixtures.py')
+    'FrameLifecycleChecks.cs','UnityBoundary.cs','run_checks.py','fixtures.py','test_fixtures.py','test_runner.py')
 STEPS=('kernel','tiny','lifecycle','compare','old-memory','shared-memory')
 
 
@@ -132,7 +132,7 @@ def main():
         for step in steps:
             token=out/(step+'.START.json');numeric=out/(step+'.json')
             child=packed.run_child([dotnet,str(dll),'--mode',step,'--tiny',info['tiny']['root'],'--hybrid',info['hybrid']['root'],
-                '--out',str(numeric),'--start-token',str(token)],out/step,env,timeout=600,token=token)
+                '--out',str(numeric),'--start-token',str(token)],out/('check-'+step),env,timeout=600,token=token)
             result['steps'].append(dict(mode=step,process=child,numeric=packed.pin(numeric) if numeric.exists() else None))
             if child.get('exitCode')!=0 or child['stopReason'] is not None or not json.loads(numeric.read_text())['passed']:
                 raise RuntimeError('Actual control failed; preserve exact result')
