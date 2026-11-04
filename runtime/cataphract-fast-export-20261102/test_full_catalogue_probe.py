@@ -1,5 +1,8 @@
 """Full capture adapter and source-close lease controls; no Blender emulation."""
 from types import SimpleNamespace as NS
+import ast
+from pathlib import Path
+import subprocess
 import unittest
 
 import full_catalogue_probe as subject
@@ -27,10 +30,20 @@ def capture():
     roles = ["core"]*8 + ["horse"]*6 + ["shield"]*60
     cases = {}
     for i, (key, role) in enumerate(zip(keys, roles)):
-        members = {names[(i*3+j) % 170] for j in range(3)}
+        members = {names[(i*3+j) % 162] for j in range(3)}
         cases[key] = dict(role=role, objects=members, groups={name: role for name in members},
             slots={name: (material,) for name in members})
-    cap = NS(full_source=True, phase=96, clones=clones, sources=dict(clones), base_cases=cases,
+    all_cases = dict(cases)
+    shadow_keys = ("shadow_lamellar_almond_kite", "shadow_lamellar_long_kite",
+        "shadow_scale_almond_kite", "shadow_scale_long_kite")
+    for i, key in enumerate(shadow_keys):
+        primary = {names[(i*34+j) % 162] for j in range(34)}
+        extra = {names[162+i*2], names[163+i*2]}
+        members = primary | extra
+        all_cases[key] = dict(role="core", objects=members,
+            groups={name: "shield" if name in extra else "core" for name in members},
+            slots={name: (material,) for name in members})
+    cap = NS(full_source=True, phase=96, clones=clones, sources=dict(clones), base_cases=cases, cases=all_cases,
         s=NS(camera=ID(), world=ID()), coordinates={}, source_lights=(ID(), ID()),
         materials={material.as_pointer(): render}, masks={}, material=lambda m: render)
     return cap, keys
@@ -54,17 +67,60 @@ class Borrower:
 
 
 class FullCatalogueTests(unittest.TestCase):
-    def test_actual_shape_maps_170_sources_74_cases_without_mutating_tables(self):
+    def test_actual_shape_maps_170_sources_74_colors_four_shadow_definitions(self):
         cap, keys = capture()
         before = [(key, set(case["objects"]), dict(case["slots"])) for key, case in cap.base_cases.items()]
         spec = subject.spec_from_capture(cap, keys)
-        self.assertEqual((len(spec.objects), len(spec.cases)), (170, 74))
-        self.assertEqual(tuple(case.key for case in spec.cases), keys)
+        self.assertEqual((len(spec.objects), len(spec.cases)), (170, 78))
+        self.assertEqual(tuple(case.key for case in spec.cases[:74]), keys)
         self.assertEqual({row.source.name for case in spec.cases for row in case.bindings},
             {ob.name for ob in cap.clones.values()})
         self.assertTrue(all(row.visible_camera for case in spec.cases for row in case.bindings))
         self.assertEqual(before, [(key, set(case["objects"]), dict(case["slots"])) for key, case in cap.base_cases.items()])
         self.assertEqual(native.MAX_OBJECTS, 128)
+
+    def test_old_74_union_guard_fails_actual_shape_new_78_contract_preserves_all(self):
+        root = Path(__file__).resolve().parents[2]
+        path = "runtime/cataphract-fast-export-20261102/full_catalogue_probe.py"
+        old = subprocess.check_output(["git", "-C", str(root), "show",
+            "93247e5a8bf5e580a833f8fbabd80e7aa4ecd3b5:"+path], text=True)
+        function = next(n for n in ast.parse(old).body if isinstance(n, ast.FunctionDef)
+            and n.name == "spec_from_capture")
+        namespace = dict(Counter=subject.Counter, need=subject.need)
+        exec(compile(ast.Module(body=[function], type_ignores=[]), "<actual932-adapter>", "exec"), namespace)
+        cap, keys = capture()
+        with self.assertRaisesRegex(RuntimeError, "Color catalogue omits"):
+            namespace["spec_from_capture"](cap, keys)
+        spec = subject.spec_from_capture(cap, keys)
+        self.assertEqual(len(spec.cases), 78)
+        self.assertEqual({row.source.as_pointer() for case in spec.cases for row in case.bindings},
+            {ob.as_pointer() for ob in cap.clones.values()})
+
+    def test_actual_census_records_eight_shadow_only_parts_before_any_copy(self):
+        cap, keys = capture()
+        data = subject.capture_census(cap, keys)
+        self.assertEqual((len(data["source_objects"]), len(data["color_union"])), (170, 162))
+        self.assertEqual(len(data["color_omitted_sources"]), 8)
+        self.assertEqual(len(data["noncolor_case_keys"]), 4)
+        self.assertEqual(data["omitted_by_every_source_case"], [])
+        self.assertTrue(all(len(row["cases"]) == 1 and row["cases"][0]["component_role"] == "shield"
+            for row in data["color_omitted_sources"]))
+
+    def test_original_shadow_tables_select_whole_assembly_even_other_roles(self):
+        cap, keys = capture(); spec = subject.spec_from_capture(cap, keys)
+        self.assertTrue(all(row.visible_camera for case in spec.cases[74:] for row in case.bindings))
+        self.assertTrue(any(cap.cases[case.key]["groups"][name] == "shield"
+            for case in spec.cases[74:] for name in cap.cases[case.key]["objects"]))
+
+    def test_unknown_missing_or_additional_auxiliary_definitions_refuse(self):
+        for edit in ("missing", "unknown", "extra"):
+            cap, keys = capture()
+            key = next(k for k in cap.cases if k.startswith("shadow_"))
+            if edit == "missing": del cap.cases[key]
+            elif edit == "unknown": cap.cases["shadow_unknown"] = cap.cases.pop(key)
+            else: cap.cases["unexpected_auxiliary"] = cap.cases[key]
+            with self.assertRaisesRegex(RuntimeError, "original shadow"):
+                subject.spec_from_capture(cap, keys)
 
     def test_inventory_and_source_coverage_refuse_wrong_scope(self):
         for edit in ("phase", "case_count", "roles", "source", "coverage"):
@@ -75,7 +131,7 @@ class FullCatalogueTests(unittest.TestCase):
             elif edit == "source": cap.sources.pop(next(iter(cap.sources)))
             else:
                 omitted = "logical_169"
-                for case in cap.base_cases.values(): case["objects"].discard(omitted)
+                for case in cap.cases.values(): case["objects"].discard(omitted)
             with self.assertRaises(RuntimeError): subject.spec_from_capture(cap, keys)
 
     def test_materials_must_be_authoritative_pbr_copies_never_masks(self):

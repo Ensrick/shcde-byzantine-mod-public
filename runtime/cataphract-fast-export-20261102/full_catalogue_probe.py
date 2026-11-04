@@ -16,6 +16,7 @@ import traceback
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 MAX_REPORT_BYTES = 2*2**20
+SHADOW_PROJECTION = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
 
 
 def need(value, message):
@@ -39,6 +40,7 @@ def spec_from_capture(cap, expected_cases):
     """Bind authoritative evaluated clones to original render-copy materials."""
     import frozen_catalogue as api
     import frozen_pose as native
+    from assembly_probe import shadow_catalog
     expected_cases = tuple(expected_cases)
     need(cap.full_source and cap.phase is not None and len(expected_cases) == 74
         and len(set(expected_cases)) == 74 and set(cap.base_cases) == set(expected_cases),
@@ -47,10 +49,16 @@ def spec_from_capture(cap, expected_cases):
         "Exact170 evaluated source clones required")
     roles = Counter(case["role"] for case in cap.base_cases.values())
     need(roles == dict(core=8, horse=6, shield=60), "Exact8core/6horse/60shield color inventory required")
+    shadow_extra, _ = shadow_catalog()
+    need(len(shadow_extra) == 4 and set(cap.cases) == set(expected_cases) | set(shadow_extra),
+        "Exact four original shadow source cases required; unknown/missing auxiliary cases refuse")
     need(len({ob.name for ob in cap.clones.values()}) == 170, "Evaluated clone aliases repeat")
     cases, covered = [], set()
-    for key in expected_cases:
-        case = cap.base_cases[key]
+    color_covered = set()
+    for key in (*expected_cases, *sorted(shadow_extra)):
+        is_shadow = key in shadow_extra
+        case = cap.cases[key] if is_shadow else cap.base_cases[key]
+        need(not is_shadow or case["role"] == "core", "Original shadow source case role differs")
         names = sorted(case["objects"])
         need(0 < len(names) <= 40 and set(names) <= set(cap.clones)
             and set(names) <= set(case["slots"]) and set(names) <= set(case["groups"]),
@@ -71,13 +79,41 @@ def spec_from_capture(cap, expected_cases):
                 materials.append(material)
             materials = tuple(materials)
             bindings.append(native.FrozenBinding(source, materials,
-                visible_camera=case["groups"][name] == case["role"]))
+                # Shadow definitions select the whole assembly. The native
+                # projector separately excludes lance/Blood objects; these
+                # four tables are geometry metadata, never extra PBR jobs.
+                visible_camera=is_shadow or case["groups"][name] == case["role"]))
         cases.append(native.FrozenCase(key, tuple(bindings))); covered.update(names)
-    need(covered == set(cap.clones), "Color catalogue omits source geometry from the full snapshot")
+        if not is_shadow: color_covered.update(names)
+    need(len(color_covered) == 162 and len(set(cap.clones)-color_covered) == 8,
+        "Frozen74 color cases must cover162 sources plus eight original shadow-only parts")
+    need(covered == set(cap.clones), "Complete color+shadow catalogue omits declared source geometry")
     spec = api.CatalogueSpec(cap.s, tuple(cap.clones[name] for name in sorted(cap.clones)), tuple(cases),
         coordinates=tuple(pair[1] for pair in cap.coordinates.values()), lights=tuple(cap.source_lights),
         name="CAT_Full_Colour_P96_F3")
     return spec.validate()
+
+
+def capture_census(cap, expected_cases):
+    """Retain actual membership BEFORE any completeness refusal or native copy."""
+    expected = set(expected_cases)
+    color = {key: case for key, case in cap.base_cases.items() if key in expected}
+    color_union = set().union(*(set(case["objects"]) for case in color.values())) if color else set()
+    all_union = set().union(*(set(case["objects"]) for case in cap.cases.values())) if cap.cases else set()
+    missing = sorted(set(cap.clones)-color_union)
+    extra = {key: case for key, case in cap.cases.items() if key not in expected}
+    rows = []
+    for name in missing:
+        source = cap.sources.get(name)
+        rows.append(dict(source=name, source_type=getattr(source, "type", None), clone=cap.clones[name].name,
+            cases=[dict(case=key, primary_role=case["role"], component_role=case["groups"].get(name),
+                material_sources=[m.name if m is not None else None for m in case["slots"][name]])
+                for key, case in extra.items() if name in case["objects"]]))
+    return dict(schema="cat-full-capture-membership/1", source_objects=sorted(cap.clones),
+        color_case_keys=sorted(color), color_role_counts=dict(Counter(c["role"] for c in color.values())),
+        color_union=sorted(color_union), noncolor_case_keys=sorted(extra), color_omitted_sources=rows,
+        omitted_by_every_source_case=sorted(set(cap.clones)-all_union),
+        source_case_count=len(cap.cases), color_case_count=len(color), color_view_metadata=len(color)*8)
 
 
 def coordinate_bindings(cap, builder):
@@ -174,6 +210,10 @@ class CatalogueExperiment:
             cap.restore_single(); cap.facing(3)
             timings["snapshot_seconds"] = time.monotonic()-began
             self.stage("before_full_catalogue_spec")
+            census = capture_census(cap, self.cases)
+            publish(self.out/"CATALOGUE_SOURCE_CENSUS.json", census)
+            result["source_membership_census"] = dict(file="CATALOGUE_SOURCE_CENSUS.json", sha256=digest(census),
+                color_union=len(census["color_union"]), shadow_only_sources=len(census["color_omitted_sources"]))
             began = time.monotonic(); spec = spec_from_capture(cap, self.cases)
             timings["spec_seconds"] = time.monotonic()-began
             builder = api.CatalogueBuilder(bpy, self.np, spec); lease.attach(builder)
@@ -189,9 +229,16 @@ class CatalogueExperiment:
             with path.open("xb") as stream: stream.write(raw)
             aliases = {key: manifest["object_aliases"][clone.name] for key, clone in sorted(cap.clones.items())}
             coordinates = coordinate_bindings(cap, builder)
+            from assembly_probe import shadow_catalog
+            shadow_extra, shadow_routes = shadow_catalog()
             bindings = dict(schema="cat-capture-catalogue-bindings/1", catalogue_sha256=manifest["catalogue_sha256"],
                 logical_objects=aliases, coordinates=coordinates, color_case_order=list(self.cases),
                 noncolor_capture_case_keys=sorted(set(cap.cases)-set(self.cases)),
+                shadow_metadata_case_order=sorted(shadow_extra), shadow_output_routes=shadow_routes,
+                shadow_projection=dict(source=SHADOW_PROJECTION.relative_to(HERE.parents[1]).as_posix(),
+                    sha256=hashlib.sha256(SHADOW_PROJECTION.read_bytes()).hexdigest(),
+                    membership="Whole original case objects; exclude names containing Cataphract_Lance or Blood",
+                    extra_pbr_jobs=0, rasterized=False),
                 native_canvas=[cap.cam.W, cap.cam.H], pixels_per_metre=float(cap.cam.ppm),
                 native_source_config=cap.native_cfg)
             bindings["sha256"] = digest(bindings)
@@ -200,7 +247,9 @@ class CatalogueExperiment:
                 native_file=dict(file="FROZEN_FULL_CATALOGUE.blend", **manifest["file"]),
                 catalogue_sha256=manifest["catalogue_sha256"],
                 source_census=dict(objects=len(spec.objects), cases=len(spec.cases),
-                    views=len(spec.cases)*8, maximum_case_objects=max(len(case.bindings) for case in spec.cases),
+                    color_cases=len(self.cases), color_view_metadata=len(self.cases)*8,
+                    shadow_metadata_cases=len(shadow_extra), shadow_output_streams=len(shadow_routes),
+                    maximum_case_objects=max(len(case.bindings) for case in spec.cases),
                     materials=len(manifest["material_names"]), images=len(manifest["fields"]["images"]),
                     coordinates=len(spec.coordinates), image_payload_bytes=sum(row["bytes"] for row in manifest["fields"]["images"].values()),
                     conservative_native_input_bytes=manifest["conservative_input_bytes"]),
@@ -250,7 +299,7 @@ def main():
         and args.allocator_cache == "off", "Full catalogue requires one native PBR pose and no allocator/render controls")
     from hybrid_batch_probe import main as run
     return run(experiment_factory=CatalogueExperiment, extra_sources=(Path(__file__), HERE/"frozen_catalogue.py",
-        HERE/"frozen_pose.py", HERE/"frozen_shader_fields.py"))
+        HERE/"frozen_pose.py", HERE/"frozen_shader_fields.py", SHADOW_PROJECTION))
 
 
 if __name__ == "__main__": main()

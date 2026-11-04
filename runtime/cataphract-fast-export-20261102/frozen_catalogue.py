@@ -14,7 +14,7 @@ import frozen_pose as native
 
 SCHEMA = "cat-frozen-catalogue-input/1"
 MAX_OBJECTS = 256
-MAX_CASES = 74
+MAX_CASES = 78  # 74 color cases plus four original whole-assembly shadow definitions.
 MAX_MATERIALS = native.MAX_MATERIALS
 CATALOGUE_CASE = "__canonical_catalogue__"
 
