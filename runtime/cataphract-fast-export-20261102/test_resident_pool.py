@@ -111,6 +111,64 @@ class HandleTests(unittest.TestCase):
 
 
 class ReferenceDiagnosticTests(unittest.TestCase):
+    def weak_scene_case(self):
+        scene=Native(70,kind="SCENE")
+        collection=Native(30,kind="COLLECTION")
+        scene.collection=Native(31,kind="COLLECTION")
+        ob=Native(10,data=item(20))
+        ob.users_collection=(collection,)
+        scene.objects=[ob]
+        scene.view_layers=[NS(objects=[ob])]
+        cap=NS(resident_registry=NS(owners={10:dict(kind="registry_instance",slot=0,mesh=20)}),
+            _owned=dict(objects={10:ob}),_slots=[dict(collection=collection)])
+        users={ob:{collection,scene}}
+        counted={30:dict(parent_references=1,light_link_references=4,parents=[dict(pointer=31)])}
+        return cap,scene,collection,ob,users,counted
+
+    def test_actual_failure_shape_is_RED_old_predicate_GREEN_precise_weak_scene_proof(self):
+        import resident_pool_probe as probe
+        cap,scene,collection,ob,users,counted=self.weak_scene_case()
+        old=probe.owned_reference_diagnostics(dict(objects=[ob]),users,None,counted)
+        self.assertEqual(len(old["bad_owned_users"]),1)
+        qualified=probe.qualified_registry_instance_references(cap,scene,users,counted)
+        self.assertEqual(set(qualified),{10})
+        new=probe.owned_reference_diagnostics(dict(objects=[ob]),users,None,counted,
+            declared_instances={10},qualified_instances=qualified)
+        self.assertEqual(new["bad_owned_users"],[])
+        self.assertFalse(new["rows"][0]["accepted_by_existing_predicate"])
+        self.assertTrue(new["rows"][0]["accepted_by_current_predicate"])
+        self.assertEqual(new["rows"][0]["owner_count"],2)
+
+    def test_weak_scene_proof_refuses_each_unqualified_reference_or_structural_state(self):
+        import resident_pool_probe as probe
+        faults=("wrong_users","unknown_owner","foreign_scene","second_collection","no_scene_membership",
+                "no_layer_membership","fake","extra","parent","constraint","modifier","data",
+                "keeper","undeclared","wrong_parent","missing_light_ref")
+        for fault in faults:
+            cap,scene,collection,ob,users,counted=self.weak_scene_case()
+            if fault=="wrong_users": ob.users=2
+            if fault=="unknown_owner": users[ob].add(Native(90))
+            if fault=="foreign_scene": users[ob]={collection,Native(71,kind="SCENE")}
+            if fault=="second_collection": ob.users_collection=(collection,Native(32,kind="COLLECTION"))
+            if fault=="no_scene_membership": scene.objects=[]
+            if fault=="no_layer_membership": scene.view_layers[0].objects=[]
+            if fault=="fake": ob.use_fake_user=True
+            if fault=="extra": ob.use_extra_user=True
+            if fault=="parent": ob.parent=Native(90)
+            if fault=="constraint": ob.constraints=[object()]
+            if fault=="modifier": ob.modifiers=[object()]
+            if fault=="data": ob.data=item(21)
+            if fault=="keeper": cap.resident_registry.owners[10]["kind"]="registry_keeper"
+            if fault=="undeclared": cap.resident_registry.owners={}
+            if fault=="wrong_parent": counted[30]["parents"]=[dict(pointer=99)]
+            if fault=="missing_light_ref": counted[30]["light_link_references"]=3
+            with self.subTest(fault=fault):
+                qualified=probe.qualified_registry_instance_references(cap,scene,users,counted)
+                self.assertEqual(qualified,{})
+                result=probe.owned_reference_diagnostics(dict(objects=[ob]),users,None,counted,
+                    declared_instances={10},qualified_instances=qualified)
+                self.assertEqual(len(result["bad_owned_users"]),1)
+
     def test_bad_reference_diagnostic_publishes_flags_and_actual_owner_set_without_allowance(self):
         import resident_pool_probe as probe
         owner=Native(90)

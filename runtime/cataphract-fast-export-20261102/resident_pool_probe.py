@@ -23,18 +23,55 @@ from cycles_readback import official_signature
 from resident_pool import ResidentCaptureMixin, ResidentGeometryRegistry
 
 
-def owned_reference_diagnostics(owned, users, extra, counted):
+def qualified_registry_instance_references(cap, scene, users, counted):
+    """Count the fixed Collection edge; qualify exactly one known weak Scene edge.
+
+    Pinned Blender05377985 scene.cc886 marks ViewLayer Base.object NOP/WEAK;
+    collection.cc215 marks CollectionObject.ob USER. user_map's callback in
+    python/intern/bpy_rna_id_collection.cc85 adds BOTH owners to a SET.
+    """
+    if cap is None:
+        return {}
+    qualified={}
+    for p, info in cap.resident_registry.owners.items():
+        if info["kind"]!="registry_instance":
+            continue
+        ob=cap._owned["objects"].get(p)
+        collection=cap._slots[info["slot"]]["collection"]
+        proof=counted.get(pointer(collection))
+        expected={pointer(collection),pointer(scene)}
+        if (ob is None or pointer(ob)!=p or ob.type!="MESH" or pointer(ob.data)!=info["mesh"]
+                or ob.users!=1 or ob.use_fake_user or ob.use_extra_user or ob.library is not None
+                or ob.parent is not None or ob.constraints or ob.modifiers
+                or tuple(ob.users_collection)!=(collection,)
+                or {pointer(x) for x in users.get(ob,set())}!=expected
+                or proof is None or proof["parent_references"]!=1 or proof["light_link_references"]!=4
+                or [x["pointer"] for x in proof["parents"]]!=[pointer(scene.collection)]
+                or p not in {pointer(x) for x in scene.objects}
+                or len(scene.view_layers)!=1 or p not in {pointer(x) for x in scene.view_layers[0].objects}):
+            continue
+        qualified[p]=dict(strong_collection_reference=pointer(collection),strong_reference_count=1,
+            weak_scene_base_reference=pointer(scene),actual_user_map_owner_set=sorted(expected),
+            actual_users=ob.users,scene_and_view_layer_containment=True)
+    return qualified
+
+
+def owned_reference_diagnostics(owned, users, extra, counted, *, declared_instances=(), qualified_instances=None):
     """Exact actual observations before the unchanged reference-count refusal."""
     rows=cleanup_user_rows(owned,users)
     by_pointer={pointer(x):x for values in owned.values() for x in values}
     bad=[]
+    qualified_instances=qualified_instances or {}
     for row in rows:
         x=by_pointer[row["pointer"]]
         row["qualified_counted_collection"]=pointer(x) in counted
         row["qualified_scene_extra"]=x is extra
         row["accepted_by_existing_predicate"]=(not x.use_fake_user and
             (x.users==len(users.get(x,set())) or x is extra or pointer(x) in counted))
-        if not row["accepted_by_existing_predicate"]:
+        row["qualified_registry_instance"]=qualified_instances.get(pointer(x))
+        row["accepted_by_current_predicate"]=(not x.use_fake_user and pointer(x) in qualified_instances
+            if pointer(x) in declared_instances else row["accepted_by_existing_predicate"])
+        if not row["accepted_by_current_predicate"]:
             bad.append(row)
     return dict(rows=rows,bad_owned_users=bad,counted_collection_references=counted,
         scope="Actual RNA counts/flags and user_map owner SET; no inferred counted-reference allowance")
@@ -135,7 +172,13 @@ class ResidentFixture(KeeperFixture):
                 parents=[dict(pointer=p,name=x.name) for p,x in actual_parents.items()],
                 light_links=[dict(object=pointer(ob),name=ob.name,field=field) for ob,field in links])
         extra=self.qualified_scene_extra(now,users)
-        diagnostic=owned_reference_diagnostics(self.owned,users,extra,counted)
+        if self.cap is not None:
+            self.cap.resident_registry.validate()
+        declared=({p for p,info in self.cap.resident_registry.owners.items() if info["kind"]=="registry_instance"}
+                  if self.cap is not None else set())
+        qualified=qualified_registry_instance_references(self.cap,self.scene,users,counted)
+        diagnostic=owned_reference_diagnostics(self.owned,users,extra,counted,
+            declared_instances=declared,qualified_instances=qualified)
         self.result["owned_reference_diagnostics"]=diagnostic
         self.result["owned_structural_references"]=dict(
             scenes=[dict(pointer=pointer(s),camera=pointer(s.camera),world=pointer(s.world),master_collection=pointer(s.collection))
