@@ -86,3 +86,10 @@ requires a nonempty exact serialized payload to be observed loading back. All
 diagnostics are bounded: the first84 enrollments per map, sparse cache counters,
 and one digest per actual serialize/load callback. Synthetic gate tests establish
 refusal behavior only. They do not establish native activation or pixels.
+## DDS fallback compatibility
+
+The full-pool source candidate now reuses the qualified first-test DDS loader
+for its fallback bank. [DDS_FALLBACK.md](DDS_FALLBACK.md) records the committed
+source, compiled wiring regression, managed loader checks and candidate ABI.
+The factorized full-pool components retain their existing HDR formats. The
+candidate is uninstalled; complete-bank and native launch gates remain open.
