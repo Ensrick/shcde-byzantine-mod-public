@@ -1575,3 +1575,14 @@ There is no half-state timing or speed result. The active hold is restored.
 Preserve root/HALF_STORAGE_REFUSAL.json and do not treat a source-reviewed
 controller as a completed experiment. Further work is source-only or separately
 admitted byte-preserving maintenance of owned completed diagnostic data.
+
+Storage follow-up measured the known OptiX cache at21757952 allocated bytes;
+native logs report20.2MiB data at both open and close for this and two earlier
+phases. It does not explain the remaining roughly240MB volume decrease beyond
+retained output. Other allocations remain unattributed, so the256MiB estimate
+is source-reviewed but not empirically validated. Evidence:
+_work/cataphract-fast-export-20261102/phase_half_source/STORAGE_DELTA_FOLLOWUP.json.
+Five owned closed HDR archives total only119869440 allocated bytes, insufficient
+to cover the refusal even with complete reclaim. No compression or deletion
+was performed. A reviewed fingerprint-only cost mode could reduce persistence,
+but its176MiB estimate also exceeds current reserve headroom; it remains a design.
