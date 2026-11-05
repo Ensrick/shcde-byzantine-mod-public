@@ -54,6 +54,23 @@ def authorize():
     return hold["workEnvelope"]
 
 
+
+def gpu_scheduling_sources(hold):
+    selected = hold.get("gpuScheduling")
+    if selected is None: return ()
+    helper = HERE/"gpu_process_priority.py"
+    need(type(selected) is dict and set(selected) == {"schema", "priorityClass", "helperSha256"}
+        and selected["schema"] == "cat-owned-gpu-scheduling/1" and type(selected["priorityClass"]) is int
+        and selected["priorityClass"] == 1 and type(selected["helperSha256"]) is str
+        and re.fullmatch("[0-9a-f]{64}", selected["helperSha256"]) is not None,
+        "Exact owned GPU-scheduling authority required")
+    need(helper.is_file() and not helper.is_symlink(), "Fixed owned GPU-priority helper required")
+    with helper.open("rb") as stream: raw = stream.read(65537)
+    need(len(raw) <= 65536 and hashlib.sha256(raw).hexdigest() == selected["helperSha256"],
+        "Owned GPU-priority helper hash differs")
+    return (helper,)
+
+
 def native_contract(argv):
     expected = ["--background", "--factory-startup", "-t", "2", "--python-exit-code", "1",
         "--debug-cycles", "--verbose", "3", "--python", str(Path(__file__).resolve())]
@@ -264,11 +281,16 @@ def main():
     args = parse_args(sys.argv[split+1:])
     authorize()  # Active/current CPU-only authority refuses before native/asset imports.
     native_contract(sys.argv[:split])
-    sources = pin_sources(args.source_ref, (Path(__file__), HERE/"test_gpu_safety_probe.py",
-        HERE/"resource_safety.py", HERE/"work_envelope.py"))
+    source_paths = (Path(__file__), HERE/"test_gpu_safety_probe.py", HERE/"resource_safety.py", HERE/"work_envelope.py")
+    sources = pin_sources(args.source_ref, source_paths)
     from assembly_probe import await_budget
     budget = validate_budget(await_budget(args.start_token))
     authorize()  # Renew after the bounded START/native Job inspection.
+    hold = safety.require_released_hold()
+    priority_sources = gpu_scheduling_sources(hold)
+    if priority_sources:
+        source_paths += priority_sources
+        sources = pin_sources(args.source_ref, source_paths)
     out = args.out.resolve()
     need(out != WORK.resolve() and out.is_relative_to(WORK.resolve()) and out.name == "numeric",
         "Empty owned run/numeric output required")
@@ -282,6 +304,17 @@ def main():
     fixture = GpuSafetyFixture(bpy, np, cycles, out, unit=unit)
     try:
         fixture.run()
+        if priority_sources:
+            need(safety.require_released_hold().get("gpuScheduling") == hold["gpuScheduling"]
+                and gpu_scheduling_sources(hold) == priority_sources, "GPU-scheduling authority changed after contexts")
+            import gpu_process_priority as priority
+            need(Path(priority.__file__).resolve() == priority_sources[0].resolve(), "Exact GPU-priority module required")
+            api = priority.NativeApi()
+            observed = api.query(api.k.GetCurrentProcess())
+            need(type(observed) is int and observed == 1, "Owned GPU priority changed after native contexts")
+            fixture.result["gpu_scheduling_after_context"] = dict(schema="cat-gpu-priority-after-context/1",
+                priority_class=observed, read_only=True, helper_sha256=hold["gpuScheduling"]["helperSha256"],
+                scope="Process setting readback only; CUDA/OptiX scheduling effect and desktop latency unqualified")
     except BaseException as error:
         fixture.result["errors"].append(dict(stage=fixture.result["stage"], error=repr(error),
             traceback=traceback.format_exc()[-8192:]))
@@ -292,8 +325,7 @@ def main():
             fixture.result["cleanup_errors"].append(dict(error=repr(error), traceback=traceback.format_exc()[-8192:]))
     result = fixture.result
     try:
-        need(pin_sources(args.source_ref, (Path(__file__), HERE/"test_gpu_safety_probe.py",
-            HERE/"resource_safety.py", HERE/"work_envelope.py")) == sources, "Committed source bookend changed")
+        need(pin_sources(args.source_ref, source_paths) == sources, "Committed source bookend changed")
         log = out.parent / "stderr.log"
         with log.open("rb") as stream:
             result["native_gpu_execution"] = parse_native_log(stream.read(MAX_LOG_BYTES+1), fixture.device_id, fixture.log_nonce)

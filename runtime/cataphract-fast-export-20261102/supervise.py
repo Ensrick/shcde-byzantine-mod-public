@@ -49,6 +49,7 @@ MAX_WORKER_SOURCE_BYTES = 256*1024
 ADAPTIVE_POLICY_PATH = HERE / 'adaptive_memory.py'
 PRESSURE_GATE_PATH = HERE / 'pressure_gate.py'
 JOB_PRIVATE_PATH = HERE / 'job_private_commit.py'
+GPU_PRIORITY_PATH = HERE / 'gpu_process_priority.py'
 ADAPTIVE_WORKER = 'runtime/cataphract-fast-export-20261102/adaptive_control_probe.py'
 ADAPTIVE_BOOTSTRAP_BYTES = 64*2**20
 ADAPTIVE_CLEANUP_GRACE_SECONDS = 3.
@@ -129,6 +130,9 @@ class PilotSupervisor:
             raise ValueError('adaptive_memory must be an exact boolean')
         self.adaptive_memory = adaptive_memory
         self._adaptive_policy = self._adaptive_module = self._pressure_protocol = None
+        self._gpu_module = self._gpu_source_identity = self._gpu_process = None
+        self._gpu_selection_checked = False
+        self._gpu_record = None
         self._adaptive_child = self._adaptive_job = None
         self._adaptive_started = False
         self._adaptive_request = self._adaptive_requested_at = self._adaptive_decision = None
@@ -215,8 +219,67 @@ class PilotSupervisor:
             physical_prestart_credit=self.physical_prestart_credit, worker_runtime=runtime)
         if self.adaptive_memory:
             self._validate_adaptive_authority(hold, authority, hashlib.sha256(raw).hexdigest())
+        self._validate_gpu_scheduling(hold, authority)
         self.worker_runtime = runtime
         return hold['workEnvelope']
+
+    def _validate_gpu_scheduling(self, hold, authority):
+        """Optional explicit child-only GPU process scheduling, never a VRAM cap."""
+        value = hold.get('gpuScheduling')
+        if value is None:
+            if self._gpu_source_identity is not None:
+                raise ValueError('Required GPU scheduling cannot disappear during a session')
+            self._gpu_selection_checked = True
+            return
+        if self._gpu_selection_checked and self._gpu_source_identity is None:
+            raise ValueError('GPU scheduling cannot activate after the session selected OFF')
+        if (type(value) is not dict or set(value) != {'schema', 'priorityClass', 'helperSha256'}
+                or value.get('schema') != 'cat-owned-gpu-scheduling/1'
+                or type(value.get('priorityClass')) is not int or value['priorityClass'] != 1
+                or not authority.profile.gpu_scope or authority.worker_runtime != 'blender'):
+            raise ValueError('Exact below-normal GPU scheduling for a scoped Blender role required')
+        expected = value['helperSha256']
+        if type(expected) is not str or len(expected) != 64 or any(c not in '0123456789abcdef' for c in expected):
+            raise ValueError('Exact GPU scheduling helper SHA required')
+        with GPU_PRIORITY_PATH.open('rb') as stream:
+            raw = stream.read(MAX_WORKER_SOURCE_BYTES+1)
+        if not 0 < len(raw) <= MAX_WORKER_SOURCE_BYTES or hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError('GPU scheduling helper bytes differ from authority')
+        identity = (value['schema'], value['priorityClass'], expected)
+        if self._gpu_source_identity is not None and self._gpu_source_identity != identity:
+            raise ValueError('GPU scheduling authority cannot change during a session')
+        if self._gpu_module is None:
+            name = 'cat_owned_gpu_priority_' + expected
+            module = support.importlib.util.module_from_spec(
+                support.importlib.util.spec_from_file_location(name, GPU_PRIORITY_PATH))
+            exec(compile(raw, str(GPU_PRIORITY_PATH), 'exec'), module.__dict__)
+            self._gpu_module, self._gpu_source_identity = module, identity
+            self._gpu_selection_checked = True
+            self._gpu_record = dict(requiredPriorityClass=1, helperSha256=expected,
+                beforeStartSet=None, lastReadback=None, verifiedReadbacks=0, postExitQueryError=None,
+                scope='Owned child GPU process scheduling only; no VRAM or desktop-latency guarantee')
+
+    def _start_gpu_scheduling(self, child, job):
+        if self._gpu_module is None: return
+        self._gpu_process = self._gpu_module.GpuProcessPriority(int(child._handle), child.pid, int(job.handle))
+        proof = self._gpu_process.set_below_normal()
+        if type(proof) is not dict or type(proof.get('priority_class')) is not int or proof['priority_class'] != 1:
+            raise RuntimeError('Owned GPU process priority set/readback failed')
+        self._gpu_record.update(beforeStartSet=proof, lastReadback=proof)
+
+    def _check_gpu_scheduling(self, child):
+        if self._gpu_process is None or child.poll() is not None: return
+        try:
+            proof = self._gpu_process.query()
+        except Exception as error:
+            if child.poll() is not None:
+                self._gpu_record['postExitQueryError'] = repr(error)
+                return
+            raise
+        if type(proof) is not dict or type(proof.get('priority_class')) is not int or proof['priority_class'] != 1:
+            raise RuntimeError('Owned GPU process priority changed or is unsupported')
+        self._gpu_record['lastReadback'] = proof
+        self._gpu_record['verifiedReadbacks'] += 1
 
     def _validate_adaptive_authority(self, hold, authority, worker_sha256):
         """Only the exact tiny control or typed cooperative one-phase export role."""
@@ -477,6 +540,8 @@ class PilotSupervisor:
         self.policy.validate(sample, self.clock())
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
+        if self._gpu_process is not None:
+            self._check_gpu_scheduling(self._gpu_child)
         if self.adaptive_memory:
             return self._adaptive_reason(sample, admission)
         reason, self.last_reserves = self.policy.reason(sample, self.clock(), resident=self.resident,
@@ -584,6 +649,9 @@ class PilotSupervisor:
                 self._accounting_source_pin = record['sources'][-1]
             if self.adaptive_memory:
                 record['sources'].extend(self.pin(path) for path in (ADAPTIVE_POLICY_PATH, PRESSURE_GATE_PATH, JOB_PRIVATE_PATH))
+            if self._gpu_module is not None:
+                record['sources'].append(self.pin(GPU_PRIORITY_PATH))
+                record['gpuScheduling'] = self._gpu_record
             log_args = list(CYCLES_ALLOCATION_LOG_ARGS) if self.cycles_allocation_log else []
             record['cyclesAllocationLog'] = dict(enabled=self.cycles_allocation_log, blenderArguments=log_args,
                                                 supervisorSource=record['sources'][0])
@@ -642,6 +710,8 @@ class PilotSupervisor:
             self.watchdog.start()
             if not self.windows.k.SetProcessAffinityMask(int(child._handle), AFFINITY):
                 raise RuntimeError('Owned pilot affinity failed')
+            self._gpu_child = child
+            self._start_gpu_scheduling(child, job)
             record['jobBeforeStart'] = last_job = job.usage()
             record['preStartAdmission'] = self.prestart_admission(child, job, token)
             record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
