@@ -113,7 +113,34 @@ class ExecutedHelperWitness:
             construction_verified=self.constructed,newly_authenticated_helpers=added,source_files=dict(self.pins))
 
 
-def authorize_cooperative_memory(action_readback=False):
+def authorize_metadata_reference(hold,oracle):
+    """Bind the optional original two-file proof before any actor imports."""
+    names=('metadataOracle','metadataResult')
+    if oracle is None:
+        need(not any(name in hold for name in names),'Metadata CLI/HOLD selection differs')
+        return
+    oracle=Path(oracle).resolve()
+    need(oracle.is_relative_to(WORK) and oracle!=WORK and oracle.name=='ORACLE.json',
+         'Original owned metadata oracle path required')
+    for name,path in zip(names,(oracle,oracle.with_name('RESULT.json'))):
+        row=hold.get(name)
+        need(type(row) is dict and set(row)=={'path','bytes','sha256'}
+             and row.get('path')==str(path) and type(row.get('bytes')) is int and 0<row['bytes']<=16*1024**2
+             and type(row.get('sha256')) is str and re.fullmatch('[0-9a-f]{64}',row['sha256']),
+             'Exact metadata CLI/HOLD raw pin required')
+        before=path.stat();identity=lambda value:(value.st_dev,value.st_ino,value.st_size,value.st_mtime_ns)
+        need(before.st_size==row['bytes'] and path.resolve()==path,'Bounded metadata HOLD input required')
+        digest=hashlib.sha256();size=0
+        with path.open('rb') as stream:
+            need(identity(os.fstat(stream.fileno()))==identity(before),'Metadata HOLD file identity changed')
+            while block:=stream.read(min(2**20,16*1024**2+1-size)):
+                size+=len(block);need(size<=16*1024**2,'Bounded metadata HOLD input required');digest.update(block)
+            need(identity(os.fstat(stream.fileno()))==identity(before),'Metadata HOLD input changed during read')
+        need(identity(path.stat())==identity(before) and size==row['bytes'] and digest.hexdigest()==row['sha256'],
+             'Metadata HOLD input bytes or identity changed')
+
+
+def authorize_cooperative_memory(action_readback=False,metadata_oracle=None):
     """Candidate role is intentionally unavailable until separately approved.
 
     A late pause can race with verified natural completion. The parent must
@@ -129,6 +156,7 @@ def authorize_cooperative_memory(action_readback=False):
     declared=hold.get('actionReadback',False)
     need(type(action_readback) is bool and type(declared) is bool and action_readback==declared,
          'Adaptive action readback selection must match exact HOLD boolean')
+    authorize_metadata_reference(hold,metadata_oracle)
     factor=hold.get('cyclesConcurrentStatesFactor')
     need(type(factor) is str and factor=='0.25' and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')==factor,
          'Exact adaptive Cycles state factor 0.25 HOLD and child environment required')
@@ -198,11 +226,45 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
     return result
 
 
+class MetadataFinalizer:
+    """Restore the existing opt-in once, before checkpoint publication."""
+    def __init__(self,option,path,*,images_factory=None):
+        self.option,self.path,self.finished,self.report=option,path,False,None
+        self.images_factory,self.images,self.image_report=images_factory,None,None
+
+    def begin_images(self,capture):
+        if self.images_factory is not None:
+            need(self.images is None,'Qualified metadata image bookend is single-use')
+            self.images=self.images_factory(capture)
+            self.images.begin_bookend()
+
+    def finish_images(self):
+        if self.images is not None and self.image_report is None:
+            self.image_report=self.images.finish_bookend()
+            need(self.image_report.get('preserved') is True,'Qualified metadata protected image bookend failed')
+        return self.image_report
+
+    def __call__(self):
+        if self.finished:return self.report
+        errors=[]
+        try:self.option.finish()
+        except BaseException as error:errors.append(error)
+        finally:
+            scope=self.option.scope
+            self.finished=scope is None or not scope.active
+            try:self.report=self.option.report()
+            except BaseException as error:errors.append(error)
+            try:self.option.publish(self.path)
+            except BaseException as error:errors.append(error)
+        if errors:raise BaseExceptionGroup('Qualified action metadata finalization failed',errors)
+        return self.report
+
+
 class ActionExporter:
     """One locked, finite contiguous window; caller supplies actual resources."""
     def __init__(self,catalog,action,bank,attempt,recipe,provenance,keys,*,capture_factory,
                  writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None,readback_factory=None,
-                 pressure_gate=None):
+                 pressure_gate=None,metadata_finish=None):
         self.item=json.loads(json.dumps(catalog_action(catalog,action)))
         need(readback_factory is None or (callable(readback_factory) and action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
@@ -223,6 +285,8 @@ class ActionExporter:
         self.shadow_factory,self.phase_factory=shadow_factory,phase_factory
         self.verify_inputs=verify_inputs
         self.pressure_gate=pressure_gate
+        need(metadata_finish is None or isinstance(metadata_finish,MetadataFinalizer),'Explicit qualified metadata finalizer required')
+        self.metadata_finish=metadata_finish
         self.stop_path=Path(stop_path) if stop_path is not None else self.attempt/'STOP'
         self.folder=(self.bank/action).resolve()
         need(self.folder.parent==self.bank,'Action folder must resolve inside the selected bank')
@@ -341,7 +405,9 @@ class ActionExporter:
             result.update(phase_begin=done,phase_end=done)
             save(self.attempt/'RESUME.json',dict(progress=pin(self.folder/'progress.json') if old else None,
                  recipe=pin(self.folder/'recipe.json'),prefixes=before),exclusive=True)
-            capture=self.capture_factory(json.loads(json.dumps(self.item)));shadow=self.shadow_factory()
+            capture=self.capture_factory(json.loads(json.dumps(self.item)))
+            if self.metadata_finish is not None:self.metadata_finish.begin_images(capture)
+            shadow=self.shadow_factory()
             self.verify_inputs('after-construction');guard=self._guard(capture)
             if self.previous_policy is not None:
                 need(self.previous_policy['source_files']==self.provenance['source_files'],
@@ -411,6 +477,9 @@ class ActionExporter:
                         readback.close();readback_closed=readback.closed is True
                         need(readback_closed,'Action readback did not establish close')
                     except BaseException as error: errors.append('readback: '+repr(error))
+                if self.metadata_finish is not None:
+                    try:result['qualified_metadata_images']=self.metadata_finish.finish_images()
+                    except BaseException as error:errors.append('qualified_metadata_images: '+repr(error))
                 for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
                     if resource is not None:
                         try:
@@ -433,6 +502,9 @@ class ActionExporter:
                 except BaseException as error:
                     result['final_source_witness']=dict(complete=False,error=repr(error))
                     errors.append('final_inputs: '+repr(error))
+                if self.metadata_finish is not None:
+                    try:result['qualified_metadata']=self.metadata_finish()
+                    except BaseException as error:errors.append('qualified_metadata: '+repr(error))
                 if errors: result['complete']=False
                 result.update(cleanup_errors=errors,source_ref=self.provenance['source_ref'],action=self.item['action'])
                 try:
@@ -462,17 +534,20 @@ def main(argv=None):
     parser.add_argument('--prefix-copy-manifest',type=Path)
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--cooperative-memory',action='store_true')
+    parser.add_argument('--metadata-oracle',type=Path)
     args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
     need(not args.action_readback or args.action=='lance_walk',
          'Opt-in action readback is restricted to the existing finite lance_walk gate')
     need(not args.cooperative_memory or args.max_phases==1,'Adaptive export requires exactly one phase per worker')
     sys.path.insert(0,str(HERE))
-    if args.cooperative_memory:authorize_cooperative_memory(action_readback=args.action_readback)
+    authority_options=dict(action_readback=args.action_readback)
+    if args.metadata_oracle is not None:authority_options['metadata_oracle']=args.metadata_oracle
+    if args.cooperative_memory:authorize_cooperative_memory(**authority_options)
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
     pressure_gate=None
     if args.cooperative_memory:
-        authorize_cooperative_memory(action_readback=args.action_readback)  # Renew before importing bpy/preparing actors.
+        authorize_cooperative_memory(**authority_options)  # Renew before importing bpy/preparing actors.
         from pressure_gate import PressureGate,_read
         pressure_gate=PressureGate.from_start(args.start_token)
         need(_read(pressure_gate.token)[0].get('jobCommitLimitBytes')==ADAPTIVE_JOB_BYTES,
@@ -491,6 +566,13 @@ def main(argv=None):
             'cycles_readback.py','image_residency.py','view_probe.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
+    metadata_option=None
+    if args.metadata_oracle is not None:
+        from metadata_option import MetadataOption
+        metadata_option=MetadataOption(args.metadata_oracle,work_root=ROOT/'_work')
+        metadata_receipt=Path(args.start_token).parent/'QUALIFIED_METADATA.json'
+        need(not metadata_receipt.exists(),'Fresh qualified metadata receipt required; preserve prior proof')
+        metadata_option.publish(metadata_receipt)
     from shadow_client import ShadowClient
     runtime_proof=ShadowClient.preflight_runtime(args.python,args.dll,args.build_manifest,
         Path(args.start_token).parent/'shadow_preflight')
@@ -518,20 +600,22 @@ def main(argv=None):
     need(args.python.resolve()==Path(original.PYTHON).resolve(),'Use the frozen shadow Python runtime')
     scratch=validate_scratch(args.scratch,args.bank);cache=args.cache.resolve()
     need(cache.is_file() and cache.is_relative_to(FAST/'prepared'),'Existing owned verified preparation cache required')
-    if args.action_readback:
+    if args.action_readback or metadata_option is not None:
         from view_probe import verified_preparation
-        from action_export_readback import action_scope
-        from action_readback import ActionPoolReadback
-        from image_residency import ImageResidency
         def cached_only(path,root,loadout,**kwargs):
-            def refuse(): raise RuntimeError('Action readback requires an existing verified prepared cache hit')
+            def refuse(): raise RuntimeError('Action readback/metadata requires an existing verified prepared cache hit')
             return load_prepared(path,root,loadout,discovery_context_factory=kwargs.get('discovery_context_factory',refuse))
         prepared,preparation=verified_preparation(cached_only,cache,ROOT,sys.modules['loadout'],
             lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes)))
         need(preparation['first']['hit'] is True,'Existing verified prepared cache hit required')
     else: prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
+    if args.action_readback:
+        from action_export_readback import action_scope
+        from action_readback import ActionPoolReadback
+        from image_residency import ImageResidency
     provenance=dict(source_ref=args.source_ref,source_files=pins,shadow_runtime_preflight=runtime_proof_pin)
-    if args.action_readback:provenance['prepared_cache']=preparation
+    if args.action_readback or metadata_option is not None:provenance['prepared_cache']=preparation
+    if metadata_option is not None:provenance['qualified_metadata_reference']=metadata_option.report()
     if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
     identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes))
     class Capture:
@@ -570,11 +654,36 @@ def main(argv=None):
     _,shadows=shadow_catalog()
     options={} if not args.action_readback else dict(readback_factory=lambda capture,guard:action_scope(
         capture,guard,bpy=bpy,execution=execution,source_ref=args.source_ref,identity=identity,verify_inputs=verify))
-    result=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
+    def metadata_images(capture):
+        from image_residency import ImageResidency
+        cap=capture.readback_capture
+        return ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
+            materials_getter=lambda:bpy.data.materials,main_identity=identity)
+    metadata_finish=None if metadata_option is None else MetadataFinalizer(metadata_option,
+        Path(args.start_token).parent/'QUALIFIED_METADATA.json',images_factory=metadata_images)
+    driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow'),
         phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
-        pressure_gate=pressure_gate,**options).run(args.max_phases)
+        pressure_gate=pressure_gate,metadata_finish=metadata_finish,**options)
+    failure=None
+    try:
+        if metadata_option is not None:
+            loadout=sys.modules['loadout']
+            need(Path(loadout.__file__).resolve()==FROZEN/'loadout.py','Actual retained native loadout required')
+            image_class=sys.modules['hybrid_batch'].staged.efficient.speed_capture.cache.Images
+            metadata_option.activate(loadout.n,image_class,identity=identity,
+                decoder=(bpy.app.version_string,bpy.app.build_hash.hex()),
+                native_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py',image_path=FROZEN/'image_reuse.py')
+        result=driver.run(args.max_phases)
+    except BaseException as error:
+        failure=error;raise
+    finally:
+        if metadata_finish is not None:
+            try:metadata_finish()
+            except BaseException as cleanup:
+                if failure is not None:raise BaseExceptionGroup('Action and metadata cleanup failed',[failure,cleanup])
+                raise
     print('## FAST finite action window',args.action,result['phase_begin'],result['phase_end'],flush=True)
 
 

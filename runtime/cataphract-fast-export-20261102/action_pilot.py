@@ -305,12 +305,14 @@ class FiniteBankCapability:
     """Canonical worker args and read-only admission proof, rechecked pre-START."""
     def __init__(self,run_root,*,bank,out,scratch,cache,dll,build_manifest,python,source_ref,action,max_phases,
                  prefix_copy_manifest=None,verify_source=committed,action_readback=False,
-                 cooperative_memory=False,closed_checkpoint_proof=None):
+                 cooperative_memory=False,closed_checkpoint_proof=None,metadata_oracle=None):
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(type(max_phases) is int and 1<=max_phases<=4,'Only an explicit1..4-phase pilot is permitted')
         need(type(action_readback) is bool and (not action_readback or action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
         self.action_readback=action_readback
+        self.metadata_oracle=Path(metadata_oracle).resolve() if metadata_oracle is not None else None
+        self._metadata_proof=None
         need(type(cooperative_memory) is bool and (not cooperative_memory or max_phases==1),
              'Cooperative export requires exactly one phase')
         need(closed_checkpoint_proof is None or cooperative_memory and prefix_copy_manifest is None,
@@ -330,6 +332,7 @@ class FiniteBankCapability:
         if self.copy_manifest is not None:self.args+=('--prefix-copy-manifest',str(self.copy_manifest))
         if self.action_readback:self.args+=('--action-readback',)
         if self.cooperative_memory:self.args+=('--cooperative-memory',)
+        if self.metadata_oracle is not None:self.args+=('--metadata-oracle',str(self.metadata_oracle))
 
     def _bank(self,driver,item):
         bank=self.paths['bank']
@@ -384,6 +387,12 @@ class FiniteBankCapability:
                 budget=budget,resident=3*2**30,timeout=timeout,blender_threads=2,bank_capability=self,cycles_allocation_log=True)
         need(Path(run_root).resolve()==self.run and Path(worker).resolve()==WORKER and tuple(args)==self.args,
              'Finite capability authorizes only its exact action_export worker and canonical arguments')
+        metadata_flag='--metadata-oracle'
+        need((self.metadata_oracle is None and metadata_flag not in self.args) or
+             (isinstance(self.metadata_oracle,Path) and self.metadata_oracle.resolve()==self.metadata_oracle
+              and self.args.count(metadata_flag)==1
+              and self.args[self.args.index(metadata_flag)+1]==str(self.metadata_oracle)),
+             'Qualified metadata path differs from its canonical worker argument')
         need(type(budget) is int and 0<budget<=MAX_JOB_BYTES and type(timeout) in (int,float)
              and math.isfinite(timeout) and 0<timeout<=600,'Finite bank pilot requires<=5.25GiB and<=600seconds')
         need(all(path.resolve()==path for path in self.paths.values()),'Finite-pilot input/output paths changed resolution')
@@ -397,6 +406,15 @@ class FiniteBankCapability:
         if self.cooperative_memory:
             sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
                 ('work_envelope.py','adaptive_memory.py','pressure_gate.py'))
+        metadata_proof=None
+        if self.metadata_oracle is not None:
+            from metadata_option import MetadataOption
+            option=MetadataOption(self.metadata_oracle,work_root=ROOT/'_work')
+            metadata_proof=option.report()
+            if self._metadata_proof is None:self._metadata_proof=deepcopy(metadata_proof)
+            else:need(metadata_proof==self._metadata_proof,'Admitted qualified metadata oracle bytes changed before START')
+            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
+                ('metadata_option.py','native_image_metadata.py','image_headers.py','view_probe.py','image_residency.py'))
         import action_export as driver  #stdlib-only; no actor, NumPy or Blender import.
         catalog_path=driver.FROZEN/'inputs.json';sources.append(self.verify_source(catalog_path,self.source_ref))
         need(self.action in driver.COUNTS,'Exact frozen action name required')
@@ -435,6 +453,7 @@ class FiniteBankCapability:
             source_frames=item['frames'][self._bank_proof['phase_begin']:self._bank_proof['phase_end']],
             timeoutSeconds=timeout,native_build=[value.hex() for value in build],
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
+        if metadata_proof is not None:body['qualified_metadata']=metadata_proof
         body['sha256']=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         return body
 
@@ -449,13 +468,14 @@ def main(argv=None):
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--cooperative-memory',action='store_true')
     parser.add_argument('--closed-checkpoint-proof',type=Path)
+    parser.add_argument('--metadata-oracle',type=Path)
     parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float)
     args=parser.parse_args(argv)
     resource_safety.require_released_hold()
     from supervise import PilotSupervisor
     options={name:getattr(args,name) for name in ('bank','out','scratch','cache','dll','build_manifest','python',
                 'source_ref','action','max_phases','prefix_copy_manifest','action_readback',
-                'cooperative_memory','closed_checkpoint_proof')}
+                'cooperative_memory','closed_checkpoint_proof','metadata_oracle')}
     capability=FiniteBankCapability(args.run_root,**options)
     timeout=args.timeout if args.timeout is not None else 300. if args.cooperative_memory else 600.
     modes={} if not args.cooperative_memory else dict(adaptive_memory=True,resident_gib=3,
