@@ -1,22 +1,22 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-05T11:59:09.515035+00:00",
-  "reason": "STOP after independently closed tiny arithmetic qualification. Actor depth and final quality remain unverified; performance scheduling needs separate exact authority. No full export, bank, installation, production codec or quality gate changes.",
+  "active": false,
+  "recordedUtc": "2026-11-05T12:11:14.988931+00:00",
+  "reason": "Authorize ONLY one fixed24-film/592-color current-source phase scheduling cost control. Quality remains OPEN; no full bank, installation, production codec or quality gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-tiny-gpu-work-envelope/1",
-    "stage": "tiny-gpu-api",
-    "maxJobBytes": 4294967296,
-    "maxResidentBytes": 1342177280,
-    "maxTimeoutSeconds": 45,
+    "schema": "cat-actor-single-phase-work-envelope/1",
+    "stage": "actor-single-phase",
+    "maxJobBytes": 5637144576,
+    "maxResidentBytes": 3221225472,
+    "maxTimeoutSeconds": 300,
     "blenderThreads": 2,
     "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/aov_split_probe.py",
-        "sha256": "3a9d1781a382e26d853c21d5c2fe98e5cd14f3e679750461487d02d209522aed"
+        "path": "runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",
+        "sha256": "cea7b8b83572371e17ba64c4626f9735583cdb0881ecd4d701de73aa53dbbc25"
       }
     ]
   },
@@ -29,7 +29,7 @@
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "dc068f28f2a48daf964d90656348f0bacc494d28b63f6481558542ee7d74f7c7",
+  "launcherPeerSha256": "a97d03f29f1065bb219cc25efbc6a3777509d848707e0433f2db0a2e1b08e51e",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -86,9 +86,11 @@
   "requiredRootArgv": [
     "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
     "-B",
-    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_aov_split.py",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_phase_quarter.py",
     "--source-ref",
-    "6f5977c1d8af300977b2acf546b6dfcae61bb31f"
+    "6f5977c1d8af300977b2acf546b6dfcae61bb31f",
+    "--exact-tile-materials",
+    "--preserve-geometry-cohorts"
   ],
   "scopedActorClosedAuditSha256": "3d94307f299c9b770342bbf5f7a29f54eee63dd537ec732b9839d0ee97ab7d5e",
   "closedLogCompressionAuditSha256": "85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302",
@@ -97,5 +99,9 @@
   "tinySplitEvidence": "_work/cataphract-fast-export-20261102/aov_split_20261105T115746Z",
   "tinySplitReceiptSha256": "f7b519c9905c071253fa707012cf7fda2bf729ce0c4281cdda76acb7fd27ee0d",
   "tinySplitSupervisionSha256": "fd80e4c1a6b88f1ce02e7bebaec5f34f517f39b1551825695fdf80500bb84868",
-  "tinySplitClosedAuditSha256": "89a08f661e77ac3bd89bf10c45479ea5ef02d749248cb144c3afa0f4608e5d63"
+  "tinySplitClosedAuditSha256": "89a08f661e77ac3bd89bf10c45479ea5ef02d749248cb144c3afa0f4608e5d63",
+  "cyclesConcurrentStatesFactor": "0.25",
+  "preserveGeometryCohorts": true,
+  "exactTileMaterialsRequired": true,
+  "priorPhaseCostStopSha256": "e357375d729ba35222a01a0639dbee104513efeda1a39966353681c08ff02033"
 }
