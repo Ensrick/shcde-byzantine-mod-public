@@ -70,3 +70,22 @@ The canonical authority now permits only the two exact CPU fixture SHA values,
 Full/actor/GPU/legacy roles still refuse. Root trials use25s supervisor/30s
 outer limits and child-only numeric-library thread limits1. No other stage is
 authorized by this transition.
+
+## Stage 2 closed; synthetic GPU-only authority
+
+Source2687 cleanup020718 passes clean/cancel/foreign-owner/retry/factory checks
+at4.748s, peakWS152068096B/Job156205056B. Material020740 passes exact shader
+rewrite/interner/source/factory checks at12.059s, peakWS198524928B/Job213065728B.
+Minimum recorded freeRAM15985119232/15829741568B. Closed receipts independently
+audited, all15/89worker and7supervisor code pins exact at their source versions.
+Material shutdown warns about2unfreedblocks/0.002670MB; do not claim zero native
+allocations. Those receipts cover CLI1/OpenBLAS1 but OMP2; sourcee9 now sets
+childOMP to the selected Blender count, leaving GPU2 unchanged.
+
+The next authority admits only fixed synthetic gpu_safety_probe.py, six small
+OptiX renders/no art inputs,4GiB hardJob/1.25GiB resident/45s maximum/CPU2 and
+required bounded device logs. Root uses40s supervisor/45s outer, one-shot idle
+GPU/freeVRAMpreflight (>=6GiB free,<=15%util), conservative4GiBphysicaladmission
+plus desktopreserve. No continuousGPUmonitoring. Eleven old raw temporary
+launchers are retired; GPUJobs also require one-use validated supervisor scope.
+Full actors, banks, game tests and legacy rawJobs remain forbidden.

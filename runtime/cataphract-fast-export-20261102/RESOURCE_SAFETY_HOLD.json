@@ -1,28 +1,30 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T02:07:01.341583+00:00",
-  "reason": "Stage1 tiny native Job/watchdog qualification closed; only the two exact CPU-only API fixtures below are authorized. Full exports, actors, GPU work and legacy runners remain blocked.",
+  "recordedUtc": "2026-11-05T02:28:52.654994+00:00",
+  "reason": "CPU fixtures closed. Only the pinned tiny synthetic GPU safety/API control is authorized; no actor, full export, legacy runner or game test.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-tiny-cpu-work-envelope/1",
-    "stage": "tiny-cpu-api",
-    "maxJobBytes": 536870912,
-    "maxResidentBytes": 268435456,
-    "maxTimeoutSeconds": 30,
-    "blenderThreads": 1,
+    "schema": "cat-tiny-gpu-work-envelope/1",
+    "stage": "tiny-gpu-api",
+    "maxJobBytes": 4294967296,
+    "maxResidentBytes": 1342177280,
+    "maxTimeoutSeconds": 45,
+    "blenderThreads": 2,
+    "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/bounded_mesh_cleanup_probe.py",
-        "sha256": "d257abcf87780c2d67c2279eafe91559a4221d424202983f33b1c31a9881947b"
-      },
-      {
-        "path": "runtime/cataphract-fast-export-20261102/exact_tile_materials_probe.py",
-        "sha256": "d0d7ad56adb4de7fd954705760e05bb79caafcd366e34564acf6977893794202"
+        "path": "runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",
+        "sha256": "91e304b4df8b0d0ea6e134693e0afa37230a55b537740a393c94f6c37e16f46a"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
-  "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378"
+  "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
+  "authoritySource": "e9b1296de9f20813ca5075c8756f0ce96967bfb9",
+  "cpuStageEvidence": [
+    "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
+    "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
+  ]
 }
