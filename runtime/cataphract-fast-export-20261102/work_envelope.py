@@ -1,4 +1,4 @@
-"""Pure admission authority for separately reviewed, finite tiny API stages.
+"""Pure admission authority for separately reviewed, finite qualification stages.
 
 A missing envelope never releases work. This module reads no files, launches
 nothing and cannot release the incident HOLD. The caller must supply current
@@ -19,6 +19,8 @@ KEYS = frozenset(("schema", "stage", "maxJobBytes", "maxResidentBytes", "maxTime
     "blenderThreads", "allowedWorkers"))
 GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES, GPU_MAX_TIMEOUT_SECONDS = 4*GIB, 5*GIB//4, 45.
 GPU_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",))
+ACTOR_MAX_JOB_BYTES, ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS = 21*GIB//4, 3*GIB, 300.
+ACTOR_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py",))
 
 
 @dataclass(frozen=True)
@@ -32,7 +34,7 @@ class StagePolicy:
     keys: frozenset
     allocation_log: bool
     required_record_fields: tuple = ()
-    scoped_native_job: bool = False
+    gpu_scope: bool = False
 
 
 STAGES = MappingProxyType({
@@ -40,6 +42,10 @@ STAGES = MappingProxyType({
         MAX_TIMEOUT_SECONDS, 1, ALLOWED_WORKERS, KEYS, False),
     "tiny-gpu-api": StagePolicy("cat-tiny-gpu-work-envelope/1", GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES,
         GPU_MAX_TIMEOUT_SECONDS, 2, GPU_ALLOWED_WORKERS, KEYS | {"cyclesAllocationLog"}, True,
+        (("cyclesAllocationLog", True),), True),
+    "actor-single-film": StagePolicy("cat-actor-single-film-work-envelope/1", ACTOR_MAX_JOB_BYTES,
+        ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS, 2, ACTOR_ALLOWED_WORKERS,
+        KEYS | {"cyclesAllocationLog"}, True,
         (("cyclesAllocationLog", True),), True)})
 
 
@@ -73,23 +79,23 @@ class WorkEnvelope:
 
     def __init__(self, record):
         need(type(record) is dict and type(record.get("stage")) is str,
-            "Complete reviewed tiny work envelope required")
+            "Complete reviewed staged work envelope required")
         profile = STAGES.get(record["stage"])
         need(profile is not None and set(record) == profile.keys and record["schema"] == profile.schema
             and all(record[key] is value for key, value in profile.required_record_fields),
-            "Complete matching reviewed tiny stage schema/roles required")
+            "Complete matching reviewed stage schema/roles required")
         need(integer(record["maxJobBytes"], profile.max_job)
             and integer(record["maxResidentBytes"], profile.max_resident)
             and seconds(record["maxTimeoutSeconds"], profile.max_timeout)
             and type(record["blenderThreads"]) is int and record["blenderThreads"] == profile.threads,
-            "Work envelope exceeds reviewed tiny stage bounds")
+            "Work envelope exceeds reviewed stage bounds")
         workers = record["allowedWorkers"]
-        need(type(workers) is list and 0 < len(workers) <= len(profile.workers), "Explicit tiny worker authority required")
+        need(type(workers) is list and 0 < len(workers) <= len(profile.workers), "Explicit staged worker authority required")
         allowed = {}
         for row in workers:
             need(type(row) is dict and set(row) == {"path", "sha256"}
                 and type(row["path"]) is str and row["path"] in profile.workers
-                and row["path"] not in allowed and sha256(row["sha256"]), "Invalid tiny worker path/SHA authority")
+                and row["path"] not in allowed and sha256(row["sha256"]), "Invalid staged worker path/SHA authority")
             allowed[row["path"]] = row["sha256"]
         self.max_job, self.max_resident = record["maxJobBytes"], record["maxResidentBytes"]
         self.max_timeout, self.workers = record["maxTimeoutSeconds"], MappingProxyType(allowed)
@@ -100,9 +106,9 @@ class WorkEnvelope:
         return True
 
     def validate_native_job(self, budget, *, pilot_verified=False):
-        """The larger GPU cap never authorizes an unscoped legacy Job caller."""
+        """Every GPU scope forbids unscoped legacy Job callers, regardless of size."""
         self.validate_job(budget)
-        need(type(pilot_verified) is bool and (pilot_verified or not self.profile.scoped_native_job),
+        need(type(pilot_verified) is bool and (pilot_verified or not self.profile.gpu_scope),
             "This stage requires a freshly verified exact supervisor pilot before native Job construction")
         return True
 
@@ -116,5 +122,5 @@ class WorkEnvelope:
             and worker_sha256 == self.workers[worker], "Pilot worker path/SHA differs from released authority")
         need(bank_capability is None and cycles_allocation_log is self.profile.allocation_log
             and physical_prestart_credit is False,
-            "Tiny stage requires its exact logging role and forbids bank/preSTART credit modes")
+            "Stage requires its exact logging role and forbids bank/preSTART credit modes")
         return True

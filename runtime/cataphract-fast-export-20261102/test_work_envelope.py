@@ -43,6 +43,21 @@ def gpu_pilot(**changes):
     return value
 
 
+def actor_authority():
+    return dict(schema="cat-actor-single-film-work-envelope/1", stage="actor-single-film",
+        maxJobBytes=subject.ACTOR_MAX_JOB_BYTES, maxResidentBytes=subject.ACTOR_MAX_RESIDENT_BYTES,
+        maxTimeoutSeconds=300, blenderThreads=2, cyclesAllocationLog=True,
+        allowedWorkers=[dict(path=next(iter(subject.ACTOR_ALLOWED_WORKERS)), sha256="4"*64)])
+
+
+def actor_pilot(**changes):
+    value = dict(worker=next(iter(subject.ACTOR_ALLOWED_WORKERS)), worker_sha256="4"*64,
+        budget=21*subject.GIB//4, resident=3*subject.GIB, timeout=300, blender_threads=2,
+        cycles_allocation_log=True)
+    value.update(changes)
+    return value
+
+
 class WorkEnvelopeTests(unittest.TestCase):
     def test_only_complete_released_authority_and_exact_boundaries_admit(self):
         envelope = subject.WorkEnvelope.from_hold(hold())
@@ -209,6 +224,66 @@ class GpuWorkEnvelopeTests(unittest.TestCase):
         self.assertTrue(envelope.validate_pilot(**gpu_pilot()))
         with self.assertRaises(TypeError): subject.STAGES["full-bank"] = subject.STAGES["tiny-gpu-api"]
         with self.assertRaises(AttributeError): subject.STAGES["tiny-gpu-api"].threads = 4
+
+
+class ActorWorkEnvelopeTests(unittest.TestCase):
+    def test_exact_actor_film_scope_and_old_stage_memberships_remain_explicit(self):
+        envelope = subject.WorkEnvelope(actor_authority())
+        self.assertTrue(envelope.validate_pilot(**actor_pilot()))
+        self.assertTrue(envelope.validate_native_job(21*subject.GIB//4, pilot_verified=True))
+        self.assertEqual(subject.ACTOR_ALLOWED_WORKERS,
+            {"runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py"})
+        self.assertEqual(subject.GPU_ALLOWED_WORKERS,
+            {"runtime/cataphract-fast-export-20261102/gpu_safety_probe.py"})
+        self.assertEqual(subject.ALLOWED_WORKERS, {
+            "runtime/cataphract-fast-export-20261102/bounded_mesh_cleanup_probe.py",
+            "runtime/cataphract-fast-export-20261102/exact_tile_materials_probe.py",
+            "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py"})
+        self.assertFalse(subject.STAGES["tiny-cpu-api"].gpu_scope)
+        self.assertTrue(subject.STAGES["tiny-gpu-api"].gpu_scope)
+        self.assertTrue(subject.STAGES["actor-single-film"].gpu_scope)
+
+    def test_no_worker_membership_crosses_any_stage_even_when_caps_fit(self):
+        cases = ((authority(), pilot()), (gpu_authority(), gpu_pilot()), (actor_authority(), actor_pilot()))
+        for index, (record, own) in enumerate(cases):
+            envelope = subject.WorkEnvelope(record)
+            for other_index, (other_record, other) in enumerate(cases):
+                if index == other_index: continue
+                with self.subTest(stage=record["stage"], worker=other["worker"]), self.assertRaises(subject.WorkEnvelopeError):
+                    envelope.validate_pilot(**dict(own, worker=other["worker"], worker_sha256=other["worker_sha256"]))
+                with self.subTest(stage=record["stage"], record=other_record["stage"]), self.assertRaises(subject.WorkEnvelopeError):
+                    subject.WorkEnvelope(dict(record, allowedWorkers=other_record["allowedWorkers"]))
+
+    def test_actor_schema_stage_keys_logging_and_bounds_cannot_be_inferred_or_widened(self):
+        records = [dict(actor_authority(), schema=gpu_authority()["schema"]),
+            dict(actor_authority(), stage="tiny-gpu-api"), dict(gpu_authority(), stage="actor-single-film"),
+            dict(actor_authority(), stage="actor-full-phase"), dict(actor_authority(), fullPhase=True)]
+        for key in actor_authority():
+            record = actor_authority(); record.pop(key); records.append(record)
+        for field, values in {"maxJobBytes": (True, 0, 21*subject.GIB//4+1),
+                "maxResidentBytes": (True, 0, 3*subject.GIB+1), "maxTimeoutSeconds": (True, math.nan, 300.01),
+                "blenderThreads": (True, 1, 2.), "cyclesAllocationLog": (False, 0, 1, None)}.items():
+            records.extend(dict(actor_authority(), **{field: value}) for value in values)
+        for record in records:
+            with self.subTest(record=record), self.assertRaises(subject.WorkEnvelopeError): subject.WorkEnvelope(record)
+
+    def test_actor_runtime_caps_and_roles_reject_before_native_and_asset_boundary(self):
+        envelope = subject.WorkEnvelope(actor_authority())
+        for changes in (dict(budget=21*subject.GIB//4+1), dict(resident=3*subject.GIB+1), dict(timeout=300.01),
+                dict(blender_threads=1), dict(cycles_allocation_log=False), dict(bank_capability=object()),
+                dict(physical_prestart_credit=True), dict(worker_sha256="0"*64)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                envelope.validate_pilot(**actor_pilot(**changes))
+        for name in ("catalogue_gpu_probe.py", "action_export.py", "pose_fanout_probe.py", "shield_frozen_render.py"):
+            with self.subTest(name=name), self.assertRaises(subject.WorkEnvelopeError):
+                envelope.validate_pilot(**actor_pilot(worker="runtime/cataphract-fast-export-20261102/"+name))
+
+    def test_all_gpu_scopes_refuse_unscoped_direct_jobs_including_small_legacy_helpers(self):
+        for record in (gpu_authority(), actor_authority()):
+            envelope = subject.WorkEnvelope(record)
+            for budget in (1, subject.GIB//2, 4*subject.GIB):
+                with self.subTest(stage=record["stage"], budget=budget), self.assertRaises(subject.WorkEnvelopeError):
+                    envelope.validate_native_job(budget)
 
 
 if __name__ == "__main__": unittest.main()

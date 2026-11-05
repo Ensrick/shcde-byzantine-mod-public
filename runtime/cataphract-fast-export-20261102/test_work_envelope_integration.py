@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 import resource_safety as safety
 import test_supervise as flow
 import work_envelope as envelope
-from test_work_envelope import authority, gpu_authority
+from test_work_envelope import authority, gpu_authority, actor_authority
 
 
 class ProductionEnvelopeTests(unittest.TestCase):
@@ -214,6 +214,92 @@ class ProductionEnvelopeTests(unittest.TestCase):
             pilot._job_creation_scope = object()  # Simulate the sole production construction point, not native work.
             with self.assertRaises(envelope.WorkEnvelopeError): pilot.create_job()
             native.assert_not_called()
+
+    def actor_role(self):
+        self.record["workEnvelope"] = actor_authority()
+        self.worker = self.subject.HERE/"catalogue_slice_probe.py"
+        self.record["workEnvelope"]["allowedWorkers"][0]["sha256"] = hashlib.sha256(self.worker.read_bytes()).hexdigest()
+        self.write_hold()
+
+    def actor_pilot(self, **changes):
+        args = dict(job_gib=5.25, resident_gib=3, timeout=300, blender_threads=2, cycles_allocation_log=True)
+        args.update(changes)
+        return self.pilot(**args)
+
+    def test_actor_scope_constructs_only_fixed_slice_fake_command(self):
+        self.actor_role()
+        result = self.actor_pilot().run_pilot()
+        self.assertTrue(result["startedTokenIssued"], result)
+        self.assertEqual((result["hardJobCommitLimitBytes"], result["admissionResidentEstimateBytes"],
+            result["timeoutSeconds"], result["blenderThreads"]), (21*envelope.GIB//4, 3*envelope.GIB, 300, 2))
+        command = self.boundary.commands[0]
+        self.assertEqual(Path(command[command.index("--python")+1]), self.worker)
+        self.assertEqual(command[command.index("--verbose")+1], "3")
+        self.assertTrue(self.boundary.closed)
+
+    def test_final_actor_worker_authorization_matches_registry_before_native_import(self):
+        self.actor_role()
+        import catalogue_slice_probe
+        self.assertIsNone(catalogue_slice_probe.authorize())
+
+    def test_actor_wrong_caps_worker_flags_refuse_before_probe_native_or_output(self):
+        self.actor_role()
+        for changes in (dict(job_gib=5.250001), dict(resident_gib=3.000001), dict(timeout=300.01),
+                dict(blender_threads=1), dict(cycles_allocation_log=False), dict(physical_prestart_credit=True),
+                dict(worker=self.subject.HERE/"gpu_safety_probe.py"), dict(worker=self.subject.HERE/"pose_mesh_probe.py"),
+                dict(worker=self.subject.HERE/"catalogue_gpu_probe.py")):
+            with self.subTest(changes=changes), self.assertRaises((safety.ResourceSafetyError, envelope.WorkEnvelopeError)):
+                self.actor_pilot(**changes)
+        self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))
+        self.assertFalse((self.root/"run").exists())
+
+    def test_cpu_and_tiny_gpu_records_do_not_authorize_actor_slice(self):
+        for role in (None, self.gpu_role):
+            if role: role()
+            with self.assertRaises((safety.ResourceSafetyError, envelope.WorkEnvelopeError)):
+                self.actor_pilot(worker=self.subject.HERE/"catalogue_slice_probe.py")
+        self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))
+
+    def test_actor_gpu_scope_does_not_revive_any_unscoped_native_job(self):
+        self.actor_role()
+        with patch.object(self.subject.support.OwnedJob, "__init__", return_value=None) as native, \
+                patch.object(self.subject.CappedJob, "_configure_limits", return_value=None):
+            for budget in (envelope.GIB//2, 4*envelope.GIB, 21*envelope.GIB//4):
+                with self.subTest(budget=budget), self.assertRaises(envelope.WorkEnvelopeError): self.subject.CappedJob(budget)
+            native.assert_not_called()
+
+    def test_actor_default_native_factory_uses_same_one_use_verified_gpu_scope(self):
+        self.actor_role()
+        pilot = self.actor_pilot(job_factory=self.subject.CappedJob)
+        def configure(instance, budget, affinity):
+            fake = self.boundary.job(budget)
+            instance.handle, instance.usage, instance.assign, instance.close = fake.handle, fake.usage, fake.assign, fake.close
+        with patch.object(self.subject.support.OwnedJob, "__init__", return_value=None) as native, \
+                patch.object(self.subject.CappedJob, "_configure_limits", autospec=True, side_effect=configure) as limits:
+            with self.assertRaisesRegex(ValueError, "exact current supervisor"): pilot.create_job()
+            result = pilot.run_pilot()
+            self.assertTrue(result["startedTokenIssued"], result)
+            native.assert_called_once()
+            self.assertEqual(limits.call_args.args[1:], (21*envelope.GIB//4, self.subject.AFFINITY))
+            self.assertIsNone(pilot._job_creation_scope)
+            with self.assertRaisesRegex(ValueError, "exact current supervisor"):
+                self.subject.CappedJob(21*envelope.GIB//4, pilot=pilot)
+
+    def test_actor_authority_switch_after_assignment_cancels_without_start(self):
+        self.actor_role()
+        original = self.boundary.job
+        def factory(budget):
+            job = original(budget)
+            assigned = job.assign
+            def change(child):
+                assigned(child)
+                self.gpu_role()
+            job.assign = change
+            return job
+        result = self.actor_pilot(job_factory=factory).run_pilot()
+        self.assertFalse(result["startedTokenIssued"])
+        self.assertTrue(self.boundary.closed)
+        self.assertFalse((self.root/"run/START").exists())
 
 
 if __name__ == "__main__": unittest.main()
