@@ -142,3 +142,25 @@ compositions; it cannot claim640fresh render coverage. Full phase/bank, target
 under45minutes, desktop responsiveness and original freeze attribution remain
 open. The27-second guard timings are fixed diagnostic QA here, not proven
 per-phase production export costs.
+## Actor closed-audit pass; finite CPU compositor authority
+
+First-film CLOSED_AUDIT.json7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7
+passes2480 source/bookend/resource/lifecycle controls; complementary packet
+audit verifies all7inputs,170points,24plans/rawHDR and11CLY re-encodings.
+No complete fresh phase/bank or production-compositor quality is credited yet.
+
+Next native role is CPU-only production C# QA through the existing supervisor,
+fixed Python-I-B worker/START barrier, inherited wholeJob512MiB/resident512MiB,
+75s inner/90s outer/one configured worker thread. It uses the unchanged pinned
+historical Comparator.dll, two full640-entry/all80-part/all8-facing manifests,
+11fresh/629reused packets and explicit2346fresh-influenced/13248 total
+compositions. Runtime is fixed by immutable StagePolicy, never a CLI/JSON
+executable selector; old Blender argv/START shape remain unchanged.
+
+Bridgefa8e source168/independent111 controls pass, worker source peer required
+before exactSHA activation. Root launcher666c3cd5 independently approved;
+current actor-only authority refuses it before dirs/query/native. A separate
+27-byte real NTFS same-volume hardlink fixture passes and both owned names
+are removed; actual1280-link production proof remains the worker's job.
+No normal app closes, game installation, broad bank/GPU release or quality
+claim follows from this finite CPU authority.

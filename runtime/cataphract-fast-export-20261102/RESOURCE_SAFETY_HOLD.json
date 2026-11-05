@@ -1,33 +1,34 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T03:23:46.886283+00:00",
-  "reason": "All finite process/CPU/syntheticGPU/read-receipt stages closed and independently audited. Authorize only one original phase96 actor film, at most32views; no complete phase or bank.",
+  "recordedUtc": "2026-11-05T03:57:06.055724+00:00",
+  "reason": "Independently audited real actor film closed. Authorize only finite CPU production-compositor QA with11fresh/629reused packets; no Blender/GPU/fullphase/bank.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-single-film-work-envelope/1",
-    "stage": "actor-single-film",
-    "maxJobBytes": 5637144576,
-    "maxResidentBytes": 3221225472,
-    "maxTimeoutSeconds": 300,
-    "blenderThreads": 2,
-    "cyclesAllocationLog": true,
+    "schema": "cat-actor-composition-qa/1",
+    "stage": "actor-composition-qa",
+    "maxJobBytes": 536870912,
+    "maxResidentBytes": 536870912,
+    "maxTimeoutSeconds": 75,
+    "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py",
-        "sha256": "dc45544c55c56bb6dde595b8df29ed705b97e34cd5ccc74691f969bca60773e6"
+        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
+        "sha256": "fc6c8de1ec55bba10085ceca700930946f67254f014192070716eba4aece1337"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "50cba515513e5fab432deacc4efe2630896ebe33",
+  "authoritySource": "9658d34e4b9ebb07dae4da6913d606844fddad6e",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "4524471d6ab5884461870fbac819a9726e8d19dc189788b617cc3d0c455ca625"
+  "launcherPeerSha256": "666c3cd557e627b04a74e8c91f7882212f0e79750a5a80b215c6ccfdfc81cdae",
+  "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
+  "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7"
 }
