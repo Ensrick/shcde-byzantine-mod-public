@@ -1,35 +1,34 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-05T12:19:36.611593+00:00",
-  "reason": "Author changed C working reserve to100GiB plus peak on2026-11-05. Actual storage preflight passes. Heavy work remains held on existing desktop RAM reserves and pending exact native actor authority; source-only/small nonpressure work may continue.",
+  "active": false,
+  "recordedUtc": "2026-11-05T16:11:10.921525+00:00",
+  "reason": "Authorize only tiny20MiB CPU cooperative-pause/exit/checkpoint/automatic-resume control. Userrequests incremental memory use instead of11GiB all-or-nothing admission. No deliberate memory pressure, actor/GPU/bank/export/install or quality promotion.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-single-phase-work-envelope/1",
-    "stage": "actor-single-phase",
-    "maxJobBytes": 5637144576,
-    "maxResidentBytes": 3221225472,
-    "maxTimeoutSeconds": 300,
-    "blenderThreads": 2,
-    "cyclesAllocationLog": true,
+    "schema": "cat-adaptive-cpu-work-envelope/1",
+    "stage": "adaptive-cpu-control",
+    "maxJobBytes": 134217728,
+    "maxResidentBytes": 67108864,
+    "maxTimeoutSeconds": 30,
+    "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",
-        "sha256": "cea7b8b83572371e17ba64c4626f9735583cdb0881ecd4d701de73aa53dbbc25"
+        "path": "runtime/cataphract-fast-export-20261102/adaptive_control_probe.py",
+        "sha256": "fdeba5d5ee1926161991706500a522e6a88fe76190247eeca3ba24cdd11b74b1"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "6f5977c1d8af300977b2acf546b6dfcae61bb31f",
+  "authoritySource": "d11f5520fe4cc57abdc1e204607dd7fae0643e3a",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "0ded6069139a5a1ce5ad8169a6ef3008df421789ff7f062193446e6f81794467",
+  "launcherPeerSha256": "56bbaa3b45ab7329e8743918312c357dac718a4a88b1b80e7260e8be5e652a80",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -86,11 +85,9 @@
   "requiredRootArgv": [
     "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
     "-B",
-    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_phase_half.py",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_adaptive_safety.py",
     "--source-ref",
-    "6f5977c1d8af300977b2acf546b6dfcae61bb31f",
-    "--exact-tile-materials",
-    "--preserve-geometry-cohorts"
+    "d11f5520fe4cc57abdc1e204607dd7fae0643e3a"
   ],
   "scopedActorClosedAuditSha256": "3d94307f299c9b770342bbf5f7a29f54eee63dd537ec732b9839d0ee97ab7d5e",
   "closedLogCompressionAuditSha256": "85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302",
@@ -114,5 +111,10 @@
     "conservativePeakRequired": true,
     "authorDate": "2026-11-05",
     "receipt": "docs/storage-policy/20261105-100gib/receipt.json"
+  },
+  "adaptiveMemory": {
+    "enabled": true,
+    "policySha256": "ecf753ffc39943c2ca370ab8cdcef4e47878c6ef6e16fc52040918643be07d96",
+    "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   }
 }
