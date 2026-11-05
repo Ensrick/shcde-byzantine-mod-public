@@ -1,119 +1,55 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T19:19:09.459581+00:00",
-  "reason": "Only the reviewed bounded two-phase real action-export qualification is released. One controlled logical pause; no artificial RAM pressure, full-bank export or installation.",
-  "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "cd5a7a776ab31418f6952d6603d3ad451dc375b1",
-  "cyclesConcurrentStatesFactor": "0.25",
-  "actionReadback": true,
-  "metadataOracle": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\image_key_oracle_20261103T064321Z\\numeric\\ORACLE.json",
-    "bytes": 565593,
-    "sha256": "a6838af1848da7fb3e876878f5627d4581289bd169c4549e763857883608f53a"
-  },
-  "metadataResult": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\image_key_oracle_20261103T064321Z\\numeric\\RESULT.json",
-    "bytes": 71657,
-    "sha256": "90fefa7f3c5a77a8eb8baa65571a80b9c13d178ca6affcbfd45a660a05559f83"
-  },
+  "recordedUtc": "2026-11-05T19:52:29.187893+00:00",
+  "reason": "Only the fixed asset-free six-job OptiX after-context process-priority readback control. No actors, full export, installation or desktop input.",
+  "authoritySource": "8413543cdc993c9d145d8e2ce185922886a839ca",
   "workEnvelope": {
-    "schema": "cat-adaptive-export-phase-work-envelope/1",
-    "stage": "adaptive-export-phase",
-    "maxJobBytes": 5637144576,
-    "maxResidentBytes": 3221225472,
-    "maxTimeoutSeconds": 300,
+    "schema": "cat-tiny-gpu-work-envelope/1",
+    "stage": "tiny-gpu-api",
+    "maxJobBytes": 4294967296,
+    "maxResidentBytes": 1342177280,
+    "maxTimeoutSeconds": 45,
     "blenderThreads": 2,
     "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "9693e6a028710c1bd6b4cc49cb57e5127dba3e6522347b91d20773c3ddb87b4d"
+        "path": "runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",
+        "sha256": "58321eea0fbd6b1ca039f45ea625c855366d4fd3de3b78f6728f574c2d360c8b"
       }
     ]
   },
-  "adaptiveMemory": {
-    "enabled": true,
-    "policySha256": "5b3d702e03479be70950764157848a6edfdf7cc6a1d526103fc6a9d6c916f2b1",
-    "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
+  "gpuScheduling": {
+    "schema": "cat-owned-gpu-scheduling/1",
+    "priorityClass": 1,
+    "helperSha256": "d0812816540eda3e61b31dfec06ae4ffaff8685faa4cbfcd3632f38a9ad7ffd5"
   },
-  "qualificationControllerSha256": "12121c7bc8ec469c831b32ee9e7e00e1469df41f92a2fa6313b2ce017a4202f4",
+  "qualificationControllerSha256": "25c459325d6d8a1ebc91e2c540ed49dc2680264f833715436c71430d502d6f89",
   "qualificationScope": {
-    "action": "lance_walk",
-    "targetPhases": 2,
-    "maxAttempts": 4,
-    "phaseWindow": 1,
-    "controlledLogicalPauseOnly": true,
-    "queueDeadlineSeconds": 1000,
-    "outerDeadlineSeconds": 1040,
-    "workerCpuThreads": 2,
-    "physicalPauseGiB": 4,
-    "physicalCriticalGiB": 2,
-    "physicalResumeGiB": 5.5,
-    "projectedResumeAfterGrowthGiB": 4.25,
-    "recoveryStableSeconds": 2,
-    "cleanupGraceSeconds": 60
+    "nativeJobs": 6,
+    "workerTimeoutSeconds": 45,
+    "outerTimeoutSeconds": 90,
+    "freeVramMiBRequired": 8192,
+    "gpuUtilization": "Recorded only for this tiny controlled diagnostic; actor admission unchanged",
+    "cyclesConcurrentStatesFactor": null
   },
   "evidence": {
-    "tinyControlClosedAudit": "adaptive_safety_20261105T161129Z/CLOSED_AUDIT.json",
-    "tinyControlClosedAuditSha256": "005b702f00eb7cdb7fe9d400dd4a7dd6172e2037ef31498a268105e5dca660fa",
-    "controllerSourceReview": "adaptive_export_controller_peer/SOURCE_REVIEW.json",
-    "controllerSourceReviewSha256": "b7ec09d7baa621847118adcb909a2af741b1932fe9bcaf9385498e0ef7fa9cc9",
-    "productionSupervisorReview": "adaptive_export_supervisor_peer/SOURCE_REVIEW.json",
-    "productionSupervisorReviewSha256": "337c2a9758879183546418bb6810777e39eb23a844c06da132039f17419e2ee8",
-    "closedCapabilityReview": "catalogue_frontend_source/CLOSED_FAST_CAPABILITY_SOURCE_REVIEW.json",
-    "closedCapabilityReviewSha256": "1e34a26178172ace26add9dd0a673993e0762f219142d92d55615be6659f1f63",
-    "queueReview": "catalogue_frontend_source/ADAPTIVE_EXPORT_QUEUE_SOURCE_REVIEW.json",
-    "queueReviewSha256": "93821e2e43cf2e605612ede4bd79dca1b9ee639e5aa3a6e8e5219ecc2ab9ab9e",
-    "shadowBuildClosedAudit": "worker_pressure_source/SHADOW_BUILD_CLOSED_ARTIFACT_AUDIT.json",
-    "shadowBuildClosedAuditSha256": "d81278ee716c056f8d3c6a5f015262101b5112919f077834cf4a26944b7b11fc",
-    "shadowRuntimeQualification": "shadow_runtime_source/SOURCE_QUALIFICATION.json",
-    "shadowRuntimeQualificationSha256": "a552118e8e9a4049d2d319d857d70da5764c185fc2af5ed9eb33a5c5cfc96215",
-    "preActorHookPeer": "shadow_preflight_action_source/FRESH_PEER_TESTS.json",
-    "preActorHookPeerSha256": "0347f845af1f27d17a3fd7f638c106fddb335c25fd02652ee31e3569d0994c7a",
-    "failedRealRunClosedAudit": "adaptive_export_20261105T165930Z/CLOSED_AUDIT.json",
-    "failedRealRunClosedAuditSha256": "0e7139eae4a4d82ffc132efbad63cb4c77b0868f7325416542004a209d78585b",
-    "failedAllocationRunClosedAudit": "adaptive_export_20261105T173308Z/CLOSED_AUDIT.json",
-    "failedAllocationRunClosedAuditSha256": "e1a65d3d2278b4f21590350a2db5b253d882c5b1f92a8a07d992edcf8473f0da",
-    "factorSourcePeer": "adaptive_state_factor_source/PEER_CLEANUP_CONTRACT_REVIEW.json",
-    "factorSourcePeerSha256": "ecbe85c4d62f6da1627645ce745dc481bc48198f15fe906b0fac10161f0d001e",
-    "criticalReasonPeer": "catalogue_frontend_source/QUEUE_CRITICAL_REASON_SOURCE_REVIEW.json",
-    "criticalReasonPeerSha256": "2bf181278feed257965c4b82dc7b461309c750abd707b4c95bae65868f7a95d6",
-    "failedCompositingRunClosedAudit": "adaptive_export_20261105T174712Z/CLOSED_AUDIT.json",
-    "failedCompositingRunClosedAuditSha256": "2e10c062cb3944ec1a5af25eff510dec04d3eb6f14542755c49d80548cf80cb0",
-    "readbackBindingPeer": "action_readback_binding_source/PEER_CLEANUP_CONTRACT_REVIEW.json",
-    "readbackBindingPeerSha256": "4647881cb4e43d4df07de1885b4b78ec9b479f34abf89b9ef13e43305e6fff4c",
-    "directOnlyFailedRunClosedAudit": "adaptive_export_20261105T181007Z/CLOSED_AUDIT.json",
-    "directOnlyFailedRunClosedAuditSha256": "41847d39f1522ffbb7f892e5e35a076e1df832dd0a221fe20836d35b66150fc5",
-    "metadataSourceQualification": "adaptive_metadata_source/SOURCE_QUALIFICATION.json",
-    "metadataSourceQualificationSha256": "3b238e725eb54f630f852651e9b8796e06480a90da02a9509a79557b4be81c61",
-    "metadataSourcePeer": "adaptive_metadata_source/peer_review/AUTHORITY_SOURCE_REVIEW.json",
-    "metadataSourcePeerSha256": "c31f1c7976d0e57ae1050775152bed3d8fc544f9c206ca9493c17851c0801c53",
-    "metadataQueuePeer": "catalogue_frontend_source/QUEUE_METADATA_SOURCE_REVIEW.json",
-    "metadataQueuePeerSha256": "fe6eb78994f11f6a208bd203828ffbd27ff31042b0b4d0d03228db321916bed9",
-    "preStartLeasePeer": "prestart_lease_peer_source/SOURCE_REVIEW.json",
-    "preStartLeasePeerSha256": "0226bc41a9fe47e0e8c7d5783693b4eda6960c8acf4f9870b3d035640507b206",
-    "failedPreStartRunClosedAudit": "adaptive_export_20261105T182704Z/CLOSED_AUDIT.json",
-    "failedPreStartRunClosedAuditSha256": "886da59eefe6985aa975f4aaf2e089f6ee62d4e9678f88ce2341520b685dfa37",
-    "currentTinyClosedAudit": "tiny_current_job_counter_20261105T190145Z/CLOSED_AUDIT.json",
-    "currentTinyClosedAuditSha256": "21b9c7489c52c556f80b91ffea035af853c58ee8ba3415647f4ddf94bead13b0",
-    "currentSupervisorPeer": "current_private_supervisor_peer/SOURCE_REVIEW.json",
-    "currentSupervisorPeerSha256": "2c6a8687f608f82ae771afb76fb13d913edcd623d46067d8818740731b516928",
-    "currentPolicyPeer": "current_private_policy_source/ROOT_SOURCE_REVIEW.json",
-    "currentPolicyPeerSha256": "4e14204cbba28112e28b414eac0c8b8c357a4d187e2efce34f27dee57298a30e",
-    "queueReloadPeer": "catalogue_frontend_source/QUEUE_RELOAD_ACCOUNTING_SOURCE_REVIEW.json",
-    "queueReloadPeerSha256": "78df0d0b777f28f6f14ddb9496be9cd19ba5098f8eb85c8c89a96f1931cd053d",
-    "residentWorkerPeer": "catalogue_frontend_source/RESIDENT_WORKER_REBASE_SOURCE_REVIEW.json",
-    "residentWorkerPeerSha256": "3ab22e961724ac2fbda891ec37dd3903125722a4443e50758b62670fd961d01b",
-    "residentCapabilityPeer": "resident_action_source/CAPABILITY_INDEPENDENT_SOURCE_REVIEW.json",
-    "residentCapabilityPeerSha256": "0a6f1d6e040f2d4d0401c65a254ccf1ace5f2d4651238781bb72028f29dce2f3",
-    "latestHistoricalPeakFailure": "adaptive_export_20261105T183754Z/CLOSED_AUDIT.json",
-    "latestHistoricalPeakFailureSha256": "5351e3e1655e7ac358c2c4fca7b53197f434a86541d07e275de9f700c9953775"
+    "ownedChildApiClosedAudit": {
+      "path": "tiny_gpu_priority_20261105T193114Z/CLOSED_AUDIT.json",
+      "sha256": "fe75b7691cd1782ffef8322208350656bb7ffcddb530039edb4dbca3ac33e65f"
+    },
+    "supervisorPeer": {
+      "path": "catalogue_frontend_source/GPU_SCHEDULING_FINAL_SOURCE_REVIEW.json",
+      "sha256": "0c6c4a218c16297b37c35fc4720857bc8a1c53711253117520ae988fb26fb6b0"
+    },
+    "workerPeer": {
+      "path": "gpu_probe_scheduling_source/peer_review/SOURCE_REVIEW.json",
+      "sha256": "4e0de4839e085e0206094560f7f379323f24f9ea464d4e3f2d5d77dbc0b7502f"
+    },
+    "controllerPeer": {
+      "path": "gpu_priority_optix_controller_peer/SOURCE_REVIEW.json",
+      "sha256": "5cc54fec9a0ad0a484914bad0054f070f20f2b0524346bb70454b647cfdf6958"
+    }
   },
-  "sourceOnlyLimitations": [
-    "Pre-POLICY zero-credit yields fail closed and require later source correction.",
-    "Resident worker/capability source is default OFF; current native supervisor and queue remain one-phase qualification only.",
-    "Full17-action1504-phase quality and45-minute throughput are unverified."
-  ],
   "installed": false
 }
