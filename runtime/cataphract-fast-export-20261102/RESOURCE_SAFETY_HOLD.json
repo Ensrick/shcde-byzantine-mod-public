@@ -1,34 +1,34 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
+  "active": false,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "STOP after closed237-cohort isolation. Large core regression is removed, but strict final depth-boundary quality stillFAILS. Only source work and small nonpressure tests may continue until separately reviewed native context-control authority. No bank/full export/install/gate changes.",
+  "reason": "Authorize ONLY asset-free CPU context/matrix observation:3ownedEmpty objects/8observations, no rendering/Cycles/GPU/actor/desktop input or productionfix. Existing quality failures and45min/fullbank/install remainOPEN.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-composition-qa/1",
-    "stage": "actor-composition-qa",
+    "schema": "cat-tiny-cpu-work-envelope/1",
+    "stage": "tiny-cpu-api",
     "maxJobBytes": 536870912,
-    "maxResidentBytes": 536870912,
-    "maxTimeoutSeconds": 75,
+    "maxResidentBytes": 268435456,
+    "maxTimeoutSeconds": 30,
     "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
-        "sha256": "675ad4501beb4caa3230b922e63417ae6ddf8267e6303299e9127335fe4f5c00"
+        "path": "runtime/cataphract-fast-export-20261102/context_update_probe.py",
+        "sha256": "63cec4d69347d86603d8e440e413592b8afd7470479e9f10b5f78fa4855b3698"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "12004cb017449ad720641531e1aa883bf96327cf",
+  "authoritySource": "fe42aa14f2609445bbb5b6fb054723a9dfd5dc7c",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "88993117c09ad331b221671e9eca90ea9e4d9def16a94ea7612b7271b101b464",
+  "launcherPeerSha256": "1c37d419f7e09e63ce0d8173d255320ca34dfc710ddee870017542be9ebd343a",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -44,7 +44,7 @@
   "recipeReplayClosedAuditSha256": "fa547d220779bdcbd5154a9fc2f6ef3530349ff15261bb8f477c366d44dd20a6",
   "qualityIncident": "incidents/20261105-full-color-quality/README.md",
   "qualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T050628Z",
-  "priorQualityStopSha256": "ef61d52fd47a06918f5a9dd4dd979dd1c7c65fd6ec8ea0b7ac637a8e00879a93",
+  "priorQualityStopSha256": "eda4c4f644ff67c40176b34034921615cd0df822c336ab58ec7be1a847d9c945",
   "transportFeasibilitySha256": "3b34802b9562bf548509350b71e9957230ccedc4a14a7573c3d54b816e35ccd6",
   "transportEarlyRefusalEvidence": "_work/cataphract-fast-export-20261102/transport_control_20261105T061137Z",
   "registrationSourceAuditSha256": "63f9ad459f1f91b23f7ed579a85e3ddba314868a70c957372aed0ae5adb3218b",
@@ -71,7 +71,6 @@
   "repeatWitnessSource": "7864fc40a05b81e039ab198616a72df92047f9f4",
   "correctedRepeatClosedAuditSha256": "28ef4f58b35555799553fa2650bda82f48083e7a7d8428be77f4d94fe4a34f8b",
   "geometryCohortPeerSha256": "6a2830437b0f65aa38ab7af3775cdde209fc7f7b90013d1a672db33f5c6529fd",
-  "ordinaryBaselineDiagnostic": true,
   "phaseClosureEvidence": {
     "rootOutcomeSha256": "6dcaed76340f91a2db1f484b47a4b50aef2da45e18e1c79c72536599047bf0b1",
     "receiptSha256": "be586a4c0b705f10ec58156b4e8022a89c1a21b7ee78f0a60a42489c8f9d34c5",
@@ -79,5 +78,6 @@
     "independentAuditPending": false
   },
   "geometryIsolationClosedAuditSha256": "bcafd085a76bc0af1e8cafa0bf61938f75ab95d7061a4e9c0c7178d28d19cbc4",
-  "geometryIsolationQualityAuditSha256": "0def21494cfcdc19de93b9de54930e7930963b525a2399c4b4b568af1393778f"
+  "geometryIsolationQualityAuditSha256": "0def21494cfcdc19de93b9de54930e7930963b525a2399c4b4b568af1393778f",
+  "contextSourceQualificationSha256": "2614268d4342bdc36266ecfae99e6b5defa1c671bc733209fcf58b81088cf25a"
 }
