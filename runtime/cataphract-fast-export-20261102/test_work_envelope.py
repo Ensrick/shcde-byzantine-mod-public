@@ -28,6 +28,21 @@ def pilot(**changes):
     return value
 
 
+def gpu_authority():
+    return dict(schema="cat-tiny-gpu-work-envelope/1", stage="tiny-gpu-api",
+        maxJobBytes=subject.GPU_MAX_JOB_BYTES, maxResidentBytes=subject.GPU_MAX_RESIDENT_BYTES,
+        maxTimeoutSeconds=45, blenderThreads=2, cyclesAllocationLog=True,
+        allowedWorkers=[dict(path=next(iter(subject.GPU_ALLOWED_WORKERS)), sha256="3"*64)])
+
+
+def gpu_pilot(**changes):
+    value = dict(worker=next(iter(subject.GPU_ALLOWED_WORKERS)), worker_sha256="3"*64,
+        budget=4*subject.GIB, resident=5*subject.GIB//4, timeout=45, blender_threads=2,
+        cycles_allocation_log=True)
+    value.update(changes)
+    return value
+
+
 class WorkEnvelopeTests(unittest.TestCase):
     def test_only_complete_released_authority_and_exact_boundaries_admit(self):
         envelope = subject.WorkEnvelope.from_hold(hold())
@@ -113,6 +128,76 @@ class WorkEnvelopeTests(unittest.TestCase):
         self.assertTrue(envelope.validate_pilot(**pilot(budget=1024, resident=512, timeout=1)))
         with self.assertRaises(subject.WorkEnvelopeError): envelope.validate_job(1025)
         with self.assertRaises(TypeError): envelope.workers[WORKERS[1]] = "2"*64
+
+
+class GpuWorkEnvelopeTests(unittest.TestCase):
+    def test_separately_explicit_gpu_record_admits_only_fixed_gpu_role(self):
+        record = dict(hold(), workEnvelope=gpu_authority())
+        envelope = subject.WorkEnvelope.from_hold(record)
+        self.assertTrue(envelope.validate_pilot(**gpu_pilot()))
+        self.assertTrue(envelope.validate_native_job(4*subject.GIB, pilot_verified=True))
+        self.assertEqual((subject.MAX_JOB_BYTES, subject.MAX_RESIDENT_BYTES, subject.MAX_TIMEOUT_SECONDS),
+            (subject.GIB//2, subject.GIB//4, 30.))
+        self.assertEqual(len(subject.ALLOWED_WORKERS), 2)
+
+    def test_stage_and_schema_pair_keys_and_required_logging_cannot_be_inferred(self):
+        records = [dict(gpu_authority(), schema=authority()["schema"]),
+            dict(authority(), stage="tiny-gpu-api"), dict(gpu_authority(), stage="tiny-cpu-api"),
+            dict(gpu_authority(), stage="full-bank"), dict(gpu_authority(), stage=[]),
+            dict(gpu_authority(), mode="production"), dict(authority(), cyclesAllocationLog=False)]
+        for key in gpu_authority():
+            value = gpu_authority(); value.pop(key); records.append(value)
+        for value in (False, 0, 1, None, "true"):
+            records.append(dict(gpu_authority(), cyclesAllocationLog=value))
+        for record in records:
+            with self.subTest(record=record), self.assertRaises(subject.WorkEnvelopeError): subject.WorkEnvelope(record)
+
+    def test_worker_roles_do_not_cross_stage_even_at_smaller_budgets(self):
+        cpu, gpu = subject.WorkEnvelope(authority()), subject.WorkEnvelope(gpu_authority())
+        with self.assertRaises(subject.WorkEnvelopeError):
+            cpu.validate_pilot(**gpu_pilot(budget=subject.MAX_JOB_BYTES, resident=subject.MAX_RESIDENT_BYTES,
+                timeout=30, blender_threads=1, cycles_allocation_log=False))
+        for worker in WORKERS:
+            with self.subTest(worker=worker), self.assertRaises(subject.WorkEnvelopeError):
+                gpu.validate_pilot(**gpu_pilot(worker=worker))
+        for workers in ([dict(path=WORKERS[0], sha256="1"*64)],
+                gpu_authority()["allowedWorkers"]*2, [], authority()["allowedWorkers"]):
+            with self.subTest(workers=workers), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(gpu_authority(), allowedWorkers=workers))
+
+    def test_gpu_caps_threads_and_logging_runtime_flags_are_strict(self):
+        envelope = subject.WorkEnvelope(gpu_authority())
+        for changes in (dict(budget=True), dict(budget=4*subject.GIB+1), dict(resident=5*subject.GIB//4+1),
+                dict(timeout=45.0001), dict(timeout=math.nan), dict(timeout=math.inf), dict(blender_threads=1),
+                dict(blender_threads=True), dict(cycles_allocation_log=False), dict(cycles_allocation_log=1),
+                dict(cycles_allocation_log=None), dict(bank_capability=False), dict(bank_capability=object()),
+                dict(physical_prestart_credit=True), dict(physical_prestart_credit=0)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                envelope.validate_pilot(**gpu_pilot(**changes))
+        missing = gpu_pilot(); missing.pop("cycles_allocation_log")
+        with self.assertRaises(subject.WorkEnvelopeError): envelope.validate_pilot(**missing)
+        for field, value in (("maxJobBytes", 4*subject.GIB+1), ("maxResidentBytes", 5*subject.GIB//4+1),
+                ("maxTimeoutSeconds", 45.0001), ("blenderThreads", 1), ("blenderThreads", True)):
+            with self.subTest(field=field), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(gpu_authority(), **{field: value}))
+
+    def test_unscoped_native_gpu_jobs_refuse_even_with_legacy_fitting_budget(self):
+        envelope = subject.WorkEnvelope(gpu_authority())
+        for budget in (1, subject.GIB//2, 7*subject.GIB//2, 4*subject.GIB):
+            with self.subTest(budget=budget), self.assertRaises(subject.WorkEnvelopeError):
+                envelope.validate_native_job(budget)
+        for verified in (None, 0, 1, "true"):
+            with self.subTest(verified=verified), self.assertRaises(subject.WorkEnvelopeError):
+                envelope.validate_native_job(subject.GIB, pilot_verified=verified)
+        self.assertTrue(subject.WorkEnvelope(authority()).validate_native_job(subject.MAX_JOB_BYTES))
+
+    def test_registry_is_immutable_and_gpu_worker_sha_is_detached(self):
+        record = gpu_authority()
+        envelope = subject.WorkEnvelope(record)
+        record["allowedWorkers"][0]["sha256"] = "0"*64
+        self.assertTrue(envelope.validate_pilot(**gpu_pilot()))
+        with self.assertRaises(TypeError): subject.STAGES["full-bank"] = subject.STAGES["tiny-gpu-api"]
+        with self.assertRaises(AttributeError): subject.STAGES["tiny-gpu-api"].threads = 4
 
 
 if __name__ == "__main__": unittest.main()

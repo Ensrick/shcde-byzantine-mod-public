@@ -92,8 +92,17 @@ class CappedJobLimits:
 
 
 class CappedJob(CappedJobLimits, support.OwnedJob):
-    def __init__(self, budget):
-        resource_safety.load_work_envelope(resource_safety.require_released_hold()).validate_job(budget)
+    def __init__(self, budget, *, pilot=None):
+        authority = resource_safety.load_work_envelope(resource_safety.require_released_hold())
+        verified = False
+        if pilot is not None:
+            if (type(pilot) is not PilotSupervisor or pilot.budget != budget or pilot.job_factory is not CappedJob
+                    or pilot._job_creation_scope is None):
+                raise ValueError('Only the exact current supervisor may scope a native Job')
+            pilot._job_creation_scope = None  # Consume the one attempt opened only inside run_pilot.
+            pilot.validate_work_envelope()  # Fresh actual worker bytes, caps and role checks before native construction.
+            verified = True
+        authority.validate_native_job(budget, pilot_verified=verified)
         super().__init__()
         self._configure_limits(budget, AFFINITY)
 
@@ -106,6 +115,7 @@ class PilotSupervisor:
         resource_safety.require_released_hold()
         self.policy = resource_safety.DesktopReservePolicy()
         self.watchdog = None
+        self._job_creation_scope = None
         if type(blender_threads) is not int or blender_threads not in (1, 2):
             raise ValueError('blender_threads must be the integer1 or2')
         self.blender_threads = blender_threads
@@ -167,6 +177,12 @@ class PilotSupervisor:
             bank_capability=self.bank_capability, cycles_allocation_log=self.cycles_allocation_log,
             physical_prestart_credit=self.physical_prestart_credit)
         return hold['workEnvelope']
+
+    def create_job(self):
+        """Bind production native construction to this exact validated pilot."""
+        if self.job_factory is CappedJob:
+            return self.job_factory(self.budget, pilot=self)
+        return self.job_factory(self.budget)  # Explicit injected fake/native boundary retains its existing API.
 
     def reason(self, sample, owned=None, admission=False, physical_credit=0):
         if (type(physical_credit) is not int or not 0 <= physical_credit <= self.resident
@@ -299,9 +315,13 @@ class PilotSupervisor:
                        '--python-exit-code', '1', *log_args, '--python', str(self.worker), '--',
                        *self.args, '--start-token', str(token)]
             record['argv'] = command
-            environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
+            environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS=str(self.blender_threads),
                                DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
-            job = self.job_factory(self.budget)  # Configure before Popen; membership precedes START.
+            self._job_creation_scope = object()
+            try:
+                job = self.create_job()  # Configure before Popen; membership precedes START.
+            finally:
+                self._job_creation_scope = None
             cancellation = resource_safety.OwnedJobCancellation(job.close)
             record['jobBeforeLaunch'] = last_job = job.usage()
             record['reason'] = self.reason(self.probe.snapshot(), admission=True)

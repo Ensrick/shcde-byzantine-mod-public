@@ -38,6 +38,12 @@ class SourceTestEnvelope:
             raise ValueError('Outside explicit source-test Job authority')
         return True
 
+    def validate_native_job(self, budget, *, pilot_verified=False):
+        self.validate_job(budget)
+        if type(pilot_verified) is not bool:
+            raise ValueError('Explicit source-test native role flag required')
+        return True
+
     def validate_pilot(self, worker, sha256, *, budget, resident, timeout, blender_threads, **roles):
         self.validate_job(budget)
         if (type(resident) is not int or not 0 < resident <= self.row['maxResidentBytes']

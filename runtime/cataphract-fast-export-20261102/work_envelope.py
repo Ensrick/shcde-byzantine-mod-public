@@ -1,4 +1,4 @@
-"""Pure admission authority for the reviewed tiny CPU-only stage.
+"""Pure admission authority for separately reviewed, finite tiny API stages.
 
 A missing envelope never releases work. This module reads no files, launches
 nothing and cannot release the incident HOLD. The caller must supply current
@@ -6,6 +6,7 @@ worker bytes' SHA and renew this authority before native construction/START.
 """
 import math
 import re
+from dataclasses import dataclass
 from types import MappingProxyType
 
 GIB = 2**30
@@ -15,6 +16,30 @@ ALLOWED_WORKERS = frozenset((
     "runtime/cataphract-fast-export-20261102/exact_tile_materials_probe.py"))
 KEYS = frozenset(("schema", "stage", "maxJobBytes", "maxResidentBytes", "maxTimeoutSeconds",
     "blenderThreads", "allowedWorkers"))
+GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES, GPU_MAX_TIMEOUT_SECONDS = 4*GIB, 5*GIB//4, 45.
+GPU_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",))
+
+
+@dataclass(frozen=True)
+class StagePolicy:
+    schema: str
+    max_job: int
+    max_resident: int
+    max_timeout: float
+    threads: int
+    workers: frozenset
+    keys: frozenset
+    allocation_log: bool
+    required_record_fields: tuple = ()
+    scoped_native_job: bool = False
+
+
+STAGES = MappingProxyType({
+    "tiny-cpu-api": StagePolicy("cat-tiny-cpu-work-envelope/1", MAX_JOB_BYTES, MAX_RESIDENT_BYTES,
+        MAX_TIMEOUT_SECONDS, 1, ALLOWED_WORKERS, KEYS, False),
+    "tiny-gpu-api": StagePolicy("cat-tiny-gpu-work-envelope/1", GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES,
+        GPU_MAX_TIMEOUT_SECONDS, 2, GPU_ALLOWED_WORKERS, KEYS | {"cyclesAllocationLog"}, True,
+        (("cyclesAllocationLog", True),), True)})
 
 
 class WorkEnvelopeError(ValueError):
@@ -46,37 +71,49 @@ class WorkEnvelope:
         return cls(hold.get("workEnvelope"))
 
     def __init__(self, record):
-        need(type(record) is dict and set(record) == KEYS
-            and record["schema"] == "cat-tiny-cpu-work-envelope/1" and record["stage"] == "tiny-cpu-api",
-            "Complete reviewed tiny CPU work envelope required")
-        need(integer(record["maxJobBytes"], MAX_JOB_BYTES)
-            and integer(record["maxResidentBytes"], MAX_RESIDENT_BYTES)
-            and seconds(record["maxTimeoutSeconds"], MAX_TIMEOUT_SECONDS)
-            and type(record["blenderThreads"]) is int and record["blenderThreads"] == 1,
+        need(type(record) is dict and type(record.get("stage")) is str,
+            "Complete reviewed tiny work envelope required")
+        profile = STAGES.get(record["stage"])
+        need(profile is not None and set(record) == profile.keys and record["schema"] == profile.schema
+            and all(record[key] is value for key, value in profile.required_record_fields),
+            "Complete matching reviewed tiny stage schema/roles required")
+        need(integer(record["maxJobBytes"], profile.max_job)
+            and integer(record["maxResidentBytes"], profile.max_resident)
+            and seconds(record["maxTimeoutSeconds"], profile.max_timeout)
+            and type(record["blenderThreads"]) is int and record["blenderThreads"] == profile.threads,
             "Work envelope exceeds reviewed tiny stage bounds")
         workers = record["allowedWorkers"]
-        need(type(workers) is list and 0 < len(workers) <= len(ALLOWED_WORKERS), "Explicit tiny worker authority required")
+        need(type(workers) is list and 0 < len(workers) <= len(profile.workers), "Explicit tiny worker authority required")
         allowed = {}
         for row in workers:
             need(type(row) is dict and set(row) == {"path", "sha256"}
-                and type(row["path"]) is str and row["path"] in ALLOWED_WORKERS
+                and type(row["path"]) is str and row["path"] in profile.workers
                 and row["path"] not in allowed and sha256(row["sha256"]), "Invalid tiny worker path/SHA authority")
             allowed[row["path"]] = row["sha256"]
         self.max_job, self.max_resident = record["maxJobBytes"], record["maxResidentBytes"]
         self.max_timeout, self.workers = record["maxTimeoutSeconds"], MappingProxyType(allowed)
+        self.profile = profile
 
     def validate_job(self, budget):
         need(integer(budget, self.max_job), "Job exceeds released work envelope")
+        return True
+
+    def validate_native_job(self, budget, *, pilot_verified=False):
+        """The larger GPU cap never authorizes an unscoped legacy Job caller."""
+        self.validate_job(budget)
+        need(type(pilot_verified) is bool and (pilot_verified or not self.profile.scoped_native_job),
+            "This stage requires a freshly verified exact supervisor pilot before native Job construction")
         return True
 
     def validate_pilot(self, worker, worker_sha256, *, budget, resident, timeout, blender_threads,
             bank_capability=None, cycles_allocation_log=False, physical_prestart_credit=False):
         self.validate_job(budget)
         need(integer(resident, self.max_resident) and seconds(timeout, self.max_timeout)
-            and type(blender_threads) is int and blender_threads == 1,
+            and type(blender_threads) is int and blender_threads == self.profile.threads,
             "Pilot exceeds released work envelope")
         need(type(worker) is str and worker in self.workers and sha256(worker_sha256)
             and worker_sha256 == self.workers[worker], "Pilot worker path/SHA differs from released authority")
-        need(bank_capability is None and cycles_allocation_log is False and physical_prestart_credit is False,
-            "Tiny CPU stage forbids bank, allocation logging and preSTART credit modes")
+        need(bank_capability is None and cycles_allocation_log is self.profile.allocation_log
+            and physical_prestart_credit is False,
+            "Tiny stage requires its exact logging role and forbids bank/preSTART credit modes")
         return True
