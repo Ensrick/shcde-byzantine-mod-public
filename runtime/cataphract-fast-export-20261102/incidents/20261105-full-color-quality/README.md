@@ -145,3 +145,13 @@ changed depth codes. Its independent closed audit82e1b00662ee0f5db7642e605be3f3a
 exonerates the tested readback conversion, without proving an intrinsic renderer
 cause. A two-job, one-staging control is the next bounded diagnostic. Quality
 gates, original references, completed assets and the installation remain intact.
+
+The first one-staging attempt083604 stopped after one native render: its passive
+metadata witness changed from1268749 to1268807 serialized bytes. Population
+counts were identical, but only hashes/counts had been retained, so the changed
+field cannot be recovered. This diagnostic failure proves neither rendering
+nondeterminism nor a geometry change. Preserve its original receipt and logs.
+All six canonical checks and owned cleanup completed; supervisor175.830s,
+peak working set2345594880B/Job4430696448B, minimum free physical14927634432B.
+The narrow diagnostic correction records bounded actual metadata differences
+and treats them as observations; it leaves the production quality guards intact.

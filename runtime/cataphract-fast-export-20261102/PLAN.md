@@ -292,3 +292,12 @@ native jobs before crop, encoding or restaging. It observes partial staged
 metadata and actual full-field differences without claiming complete evaluated
 input identity. The first launch attempt083154 refused before native startup on
 the storage forecast; preserve that result. No resource reserve is waived.
+
+The admitted083604 attempt then stopped after one render on passive metadata
+drift, with safe closed cleanup and all six canonical checks. Exact changed
+fields were not retained; correct that evidence gap before interpreting the
+repeat experiment. Separately qualify the existing exact-material opt-in with
+the full24-film color phase. This is a cost/quality experiment only. Distinguish
+historical-reference quality from direct ordinary-versus-optimized comparison,
+and do not attribute total-time changes solely to material sharing when the
+new metadata census also differs from the earlier baseline.

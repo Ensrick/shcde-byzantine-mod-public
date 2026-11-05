@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T08:27:59.481922+00:00",
-  "reason": "Authorize ONLY one original film8 staged once and two separate native jobs without explicit restaging or stock IO between. Quality incident remains OPEN; no performance candidate, full phase/bank, install or gate changes.",
+  "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
+  "reason": "Authorize ONLY one original phase96/24films/592colors EXACT-TILE-MATERIALS cost experiment. Required Root argv includes --exact-tile-materials. Ordinary592 quality FAIL and repeat witness failure remain OPEN; no bank/shadows/install/quality-gate or render-setting changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-repeat-control-work-envelope/1",
-    "stage": "actor-repeat-control",
+    "schema": "cat-actor-single-phase-work-envelope/1",
+    "stage": "actor-single-phase",
     "maxJobBytes": 5637144576,
     "maxResidentBytes": 3221225472,
     "maxTimeoutSeconds": 300,
@@ -15,27 +15,27 @@
     "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py",
-        "sha256": "2d225bb3f9e0f25fdc014fe6632180577c84012c44a34d561e465c3f6449acb4"
+        "path": "runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",
+        "sha256": "9d29fe49cf7112f3cb93c262d317d4bdafd15eff1870316d884de6b39286cef4"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "0256d2a228e8a388ac339871db428d5edac7f1b6",
+  "authoritySource": "7864fc40a05b81e039ab198616a72df92047f9f4",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "193b33d7cf95c5e6931d91531f99ed88cd0d922f99f4a15af616bd805f140e88",
+  "launcherPeerSha256": "5f167b6c37d83c82de4dea7a682bad181f6da1b3b41edee6be75b1c4ae9d5bd5",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
   "compositionClosedAuditSha256": "42a45102085d7ef9b93f52a54c028985091d96d00babd76b7443ff3df00dff45",
   "physicalAdmissionAuditSha256": "e6eaffca240685b275c4352b15eeb913fe88fc4803deeedb4acdb97ada2e9bc6",
-  "renderVariantLimits": "Ordinary default; --exact-tile-materials is a reviewed opt-in experiment. Same geometry/shader fields/64samples/2x/guards/caps. Baseline-before-candidate required for timing attribution.",
+  "renderVariantLimits": "ONLY exact_tile_materials=True for this cost experiment; fixed original64samples/2x/24films/592colors/6guards. Check requested/enabled True and24 exact record proofs; no quality-equivalence or speed claim.",
   "materialReuseCostAudit": "_work/cataphract-fast-export-20261102/material_interner_all24_audit/ALL24_COST_AUDIT.json",
   "qualityCase": {
     "recipeId": "phase592-phase96",
@@ -61,10 +61,23 @@
   "pairedTransportClosedAuditSha256": "82e1b00662ee0f5db7642e605be3f3a08ae58b81369e200fcc7dfbc64399514f",
   "pairedClosedAuditSha256": "82e1b00662ee0f5db7642e605be3f3a08ae58b81369e200fcc7dfbc64399514f",
   "diskForecastEvidence": {
-    "path": "_work/cataphract-fast-export-20261102/repeat_stage_source/DISK_BUDGET_AUDIT.json",
-    "sha256": "0e55dfd22d25efc31548f4f1611944d0d2eb41116c222beededd76793aceb2cf",
     "requiredGiB": 0.5,
     "reserveGiB": 200,
-    "scope": "Fixed32packet2job control only; conservative planning estimate, not cache filesystem quota"
-  }
+    "controlledOutputMiB": 96,
+    "componentForecastMiB": 288,
+    "remainingAllowanceMiB": 224,
+    "scope": "Fixed592color phase plus first HDR. Conservative warm planning forecast; external cache/temp/log peaks are not a hard all-volume quota."
+  },
+  "priorRepeatAuthoritySha256": "4d8871397801264c6ee54c3c33fc936559999ba38d6c05622dc1cb378ff2e46f",
+  "repeatFailedClosedAuditSha256": "0eedcfc37112b4218c96e134c3643429493bb61e26b669d3f3109ea0da39f6ea",
+  "ordinaryFailedQualityAuditSha256": "e3bb2347e9554e3067d5b005470497681237b7aad8bc1980116008545fe38e86",
+  "requiredRootArgv": [
+    "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_phase.py",
+    "--source-ref",
+    "7864fc40a05b81e039ab198616a72df92047f9f4",
+    "--exact-tile-materials"
+  ],
+  "exactTileMaterialsRequired": true
 }
