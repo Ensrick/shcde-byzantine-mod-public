@@ -80,7 +80,7 @@ class WorkEnvelopeTests(unittest.TestCase):
                 with self.subTest(field=field, value=value), self.assertRaises(subject.WorkEnvelopeError):
                     subject.WorkEnvelope(dict(authority(), **{field: value}))
 
-    def test_only_exact_two_canonical_paths_with_strict_sha_and_no_duplicates(self):
+    def test_only_exact_canonical_paths_with_strict_sha_and_no_duplicates(self):
         invalid = [[], (), None, [dict(path=WORKERS[0], sha256="1"*64)]*2,
             authority()["allowedWorkers"]+[dict(path="foreign.py", sha256="1"*64)]]
         for path in ("../"+WORKERS[0], WORKERS[0].upper(), WORKERS[0].replace("/", "\\"),
@@ -129,6 +129,17 @@ class WorkEnvelopeTests(unittest.TestCase):
         with self.assertRaises(subject.WorkEnvelopeError): envelope.validate_job(1025)
         with self.assertRaises(TypeError): envelope.workers[WORKERS[1]] = "2"*64
 
+    def test_asset_free_pose_mesh_fixture_requires_unchanged_cpu_stage_limits(self):
+        path = "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py"
+        record = authority()
+        record["allowedWorkers"] = [dict(path=path, sha256="3"*64)]
+        envelope = subject.WorkEnvelope(record)
+        self.assertTrue(envelope.validate_pilot(**pilot(worker=path, worker_sha256="3"*64)))
+        for changes in (dict(budget=subject.MAX_JOB_BYTES+1), dict(resident=subject.MAX_RESIDENT_BYTES+1),
+                dict(timeout=30.1), dict(blender_threads=2), dict(cycles_allocation_log=True)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                envelope.validate_pilot(**pilot(worker=path, worker_sha256="3"*64, **changes))
+
 
 class GpuWorkEnvelopeTests(unittest.TestCase):
     def test_separately_explicit_gpu_record_admits_only_fixed_gpu_role(self):
@@ -138,7 +149,7 @@ class GpuWorkEnvelopeTests(unittest.TestCase):
         self.assertTrue(envelope.validate_native_job(4*subject.GIB, pilot_verified=True))
         self.assertEqual((subject.MAX_JOB_BYTES, subject.MAX_RESIDENT_BYTES, subject.MAX_TIMEOUT_SECONDS),
             (subject.GIB//2, subject.GIB//4, 30.))
-        self.assertEqual(len(subject.ALLOWED_WORKERS), 2)
+        self.assertEqual(len(subject.ALLOWED_WORKERS), 3)
 
     def test_stage_and_schema_pair_keys_and_required_logging_cannot_be_inferred(self):
         records = [dict(gpu_authority(), schema=authority()["schema"]),

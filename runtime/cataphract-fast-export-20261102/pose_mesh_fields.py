@@ -16,7 +16,7 @@ from types import MappingProxyType
 
 from pose_update_channel import (FieldSpec, PoseDelta, PoseFrame, RebuildRequired,
     MAX_TRANSACTION_BYTES, PoseReceiver, VALIDATION_SCRATCH_BYTES,
-    check_bytes, digest, inventory, need, valid_digest)
+    check_bytes, digest, inventory, need, valid_digest, ReadObservation, ValidatedFieldReader)
 
 
 ATTRIBUTE_LAYOUTS = {
@@ -119,7 +119,7 @@ def bindings_for(key, mesh):
     return tuple(rows)
 
 
-class MeshFieldEndpoint:
+class MeshFieldEndpoint(ValidatedFieldReader):
     """Read one source frame or mutate one admitted derived-mesh segment.
 
     validate(mapping) must freshly prove exact native IDs, exclusive permitted
@@ -136,7 +136,8 @@ class MeshFieldEndpoint:
         self._lease_invalid = False
         self._read_ordinal = 0
         self._full_observation = False
-        self.profile = {key: 0 for key in ("full_guards", "local_guards", "native_writes", "mesh_flushes")}
+        self.profile = {key: 0 for key in ("full_guards", "local_guards", "native_writes", "mesh_flushes",
+            "native_reads", "receipt_reads", "legacy_reads")}
         self.profile.update(full_guard_seconds=0., local_guard_seconds=0., native_write_seconds=0.)
         need(len({pointer(m) for m in meshes.values()}) == len(meshes)
             and all(pointer(m) > 0 for m in meshes.values()), "One explicit logical key per distinct native Mesh required")
@@ -226,7 +227,7 @@ class MeshFieldEndpoint:
             return mesh.attributes[row.attribute].data
         return mesh if row.collection == "mesh" else getattr(mesh, row.collection)
 
-    def read(self, name):
+    def _read_native(self, name):
         import numpy as np
         row = self.bindings[name]
         values = np.empty(row.spec.shape, dtype=row.spec.dtype)
@@ -234,7 +235,10 @@ class MeshFieldEndpoint:
         if row.collection == "mesh": values[0] = tuple(getattr(collection, row.property))
         else: collection.foreach_get(row.property, values.reshape(-1))
         data = values.tobytes(order="C")
-        check_bytes(row.spec, data)
+        self.profile["native_reads"] += 1
+        return data
+
+    def _observed_read(self, name):
         # The generic receiver calls guard immediately after its full ordered
         # observation. That call must perform the expensive source/structural
         # bookend BEFORE an ACK, including rollback and initialization reads.
@@ -245,13 +249,27 @@ class MeshFieldEndpoint:
                 self._read_ordinal = 0
         else:
             self._read_ordinal = 1 if name == self.specs[0].name else 0
+    def read(self, name):
+        """Preserve the legacy exact immutable, fully validated bytes contract."""
+        data = self._read_native(name)
+        check_bytes(self.bindings[name].spec, data)
+        self._observed_read(name)
+        self.profile["legacy_reads"] += 1
         return data
+
+    def read_validated(self, name, observation):
+        need(type(observation) is ReadObservation, "Current consumer-owned read observation required")
+        data = self._read_native(name)  # Fresh native foreach read on EVERY call, never a cached receipt/payload.
+        receipt = observation.validated(self.bindings[name].spec, data)
+        self._observed_read(name)
+        self.profile["receipt_reads"] += 1
+        return receipt
 
     def frame(self):
         self.guard()
-        values = {spec.name: self.read(spec.name) for spec in self.specs}
+        result = PoseFrame.from_reader(self.specs, self, self.frame_roots)
         self.guard()
-        return PoseFrame(self.specs, values, self.frame_roots)
+        return result
 
     def receiver(self, first, *, maximum_bytes=MAX_TRANSACTION_BYTES):
         """Include actual foreach read workspace in the total transaction cap."""

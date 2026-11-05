@@ -124,6 +124,95 @@ def state_digest(schema, seals):
     return digest([schema, sorted(seals.items())])
 
 
+class ReadReceipt:
+    """Immutable one-use evidence issued only by the current read observation."""
+    __slots__ = ("_spec", "_data", "_seal")
+
+    def __new__(cls, *args, **kwargs):
+        raise ValueError("Only a current observation may issue a validated read receipt")
+
+    def __setattr__(self, name, value):
+        raise AttributeError("Validated read receipts are immutable")
+
+    def __delattr__(self, name):
+        raise AttributeError("Validated read receipts are immutable")
+
+    @property
+    def spec(self): return self._spec
+
+    @property
+    def data(self): return self._data
+
+    @property
+    def seal(self): return self._seal
+
+
+def _spec_key(spec):
+    return (spec.name, spec.dtype, spec.shape, spec.role, spec.domain, spec.native_type)
+
+
+class ReadObservation:
+    """At most one freshly validated field; no receipt/hash survives its scope.
+
+    The consumer owns this scope. A prior receipt cannot prove a new native
+    read: only an object issued and consumed once by this exact scope admits.
+    Immutable issued values are retained separately to detect forged/tampered
+    wrappers without hashing the same bytes a second time.
+    """
+    __slots__ = ("_open", "_pending")
+
+    def __init__(self):
+        self._open, self._pending = True, {}
+
+    def __enter__(self):
+        need(self._open, "Read observation is closed")
+        return self
+
+    def __exit__(self, *args):
+        self._pending.clear()
+        self._open = False
+
+    def validated(self, spec, data):
+        need(self._open and not self._pending and type(spec) is FieldSpec,
+            "One current typed native field must be consumed before reading another")
+        seal = check_bytes(spec, data)
+        receipt = object.__new__(ReadReceipt)
+        for name, value in (("_spec", spec), ("_data", data), ("_seal", seal)):
+            object.__setattr__(receipt, name, value)
+        self._pending[receipt] = (_spec_key(spec), data, seal)
+        return receipt
+
+    def consume(self, receipt, spec):
+        need(self._open and type(receipt) is ReadReceipt and type(spec) is FieldSpec,
+            "Current exact validated native read receipt required")
+        issued = self._pending.pop(receipt, None)
+        need(issued is not None and type(getattr(receipt, "spec", None)) is FieldSpec
+            and _spec_key(spec) == issued[0] == _spec_key(receipt.spec)
+            and getattr(receipt, "data", None) is issued[1] and getattr(receipt, "seal", None) == issued[2],
+            "Stale, consumed, forged or wrong-spec native read receipt")
+        return issued[1], issued[2]
+
+
+class ValidatedFieldReader:
+    """Explicit adapter opt-in; implementation must freshly read each field."""
+    def read_validated(self, name, observation):
+        raise NotImplementedError
+
+
+def _read_field(target, spec, observation):
+    if isinstance(target, ValidatedFieldReader):
+        return observation.consume(target.read_validated(spec.name, observation), spec)
+    data = target.read(spec.name)
+    return data, check_bytes(spec, data)  # Generic/untrusted raw targets retain complete validation.
+
+
+def _frame_state(specs, by_name, copied, roots, seals):
+    schema = digest([roots, [s.record() for s in specs],
+        [(s.name, seals[s.name]) for s in specs if s.role == "topology"]])
+    return dict(specs=specs, by_name=MappingProxyType(by_name), values=MappingProxyType(copied),
+        seals=MappingProxyType(seals), roots=roots, schema=schema, digest=state_digest(schema, seals))
+
+
 @dataclass(frozen=True, init=False)
 class PoseFrame:
     """One immutable complete evaluated pose; caller releases it after prepare()."""
@@ -141,12 +230,23 @@ class PoseFrame:
         need(type(values) is dict and set(values) == set(by_name), "Complete evaluated field coverage required")
         copied = dict(values)  # bytes are shared immutably, never recopied.
         seals = {s.name: check_bytes(s, copied[s.name]) for s in specs}
-        schema = digest([roots, [s.record() for s in specs],
-            [(s.name, seals[s.name]) for s in specs if s.role == "topology"]])
-        for name, value in dict(specs=specs, by_name=MappingProxyType(by_name),
-                values=MappingProxyType(copied), seals=MappingProxyType(seals), roots=roots,
-                schema=schema, digest=state_digest(schema,seals)).items():
-            object.__setattr__(self,name,value)
+        for name, value in _frame_state(specs, by_name, copied, roots, seals).items():
+            object.__setattr__(self, name, value)
+
+    @classmethod
+    def from_reader(cls, specs, reader, roots):
+        """Validate fresh reader bytes once; never accept caller-supplied seals."""
+        need(cls is PoseFrame, "Exact immutable pose frame required")
+        by_name = inventory(specs)
+        need(valid_digest(roots), "Exact immutable shader/image/case root digest required")
+        values, seals = {}, {}
+        with ReadObservation() as observation:
+            for spec in specs:
+                values[spec.name], seals[spec.name] = _read_field(reader, spec, observation)
+        result = object.__new__(cls)
+        for name, value in _frame_state(specs, by_name, values, roots, seals).items():
+            object.__setattr__(result, name, value)
+        return result
 
 
 @dataclass(frozen=True)
@@ -273,7 +373,8 @@ class PoseReceiver:
         need(self.target.guard() is True, "Owned target/root guard did not establish exact ownership")
 
     def _observe(self):
-        observed = {s.name: check_bytes(s, self.target.read(s.name)) for s in self.specs}
+        with ReadObservation() as observation:
+            observed = {s.name: _read_field(self.target, s, observation)[1] for s in self.specs}
         self._guard()  # A native read may itself invalidate ownership/root proof.
         return observed
 
@@ -299,9 +400,12 @@ class PoseReceiver:
         began = time.monotonic()
         self._guard()
         need(self._observe() == self.seals, "Owned target changed outside the pose channel")
-        old = tuple((name, self.target.read(name)) for name, _ in mutable)
-        need(all(check_bytes(self.by_name[name], data) == self.seals[name] for name, data in old),
+        with ReadObservation() as observation:
+            old_fields = tuple((name, *_read_field(self.target, self.by_name[name], observation)) for name, _ in mutable)
+        need(all(seal == self.seals[name] for name, data, seal in old_fields),
              "Target changed while collecting rollback fields")
+        old = tuple((name, data) for name, data, seal in old_fields)
+        del old_fields
         names = tuple(name for name, _ in delta.changes)
         try:
             for name, data in mutable:

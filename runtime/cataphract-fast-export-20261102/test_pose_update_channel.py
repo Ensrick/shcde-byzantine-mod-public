@@ -78,6 +78,103 @@ class FakeTarget:
         self.values["mesh/corner_normals"] = self.values["mesh/position"]
 
 
+class ReceiptTarget(FakeTarget, subject.ValidatedFieldReader):
+    """Explicit fresh read/receipt boundary; no retained receipts or seals."""
+    def __init__(self, first):
+        super().__init__(first)
+        self.specs = dict(first.by_name)
+
+    def read_validated(self, name, observation):
+        return observation.validated(self.specs[name], self.read(name))
+
+
+class ReceiptTests(unittest.TestCase):
+    def test_same_frame_delta_and_digest_without_accepting_public_seals(self):
+        first, desired = frame(), frame(2.)
+        for expected in (first, desired):
+            raw = subject.PoseFrame.from_reader(expected.specs, FakeTarget(expected), ROOTS)
+            sealed = subject.PoseFrame.from_reader(expected.specs, ReceiptTarget(expected), ROOTS)
+            self.assertEqual((dict(raw.values), dict(raw.seals), raw.schema, raw.digest),
+                (dict(sealed.values), dict(sealed.seals), sealed.schema, sealed.digest))
+            self.assertEqual(sealed.digest, expected.digest)
+        got = subject.PoseFrame.from_reader(desired.specs, ReceiptTarget(desired), ROOTS)
+        self.assertEqual(subject.PoseSender(first).prepare(got, "next"), subject.PoseSender(first).prepare(desired, "next"))
+        with self.assertRaises(ValueError): subject.ReadReceipt(first.specs[0], b"bad", "0"*64)
+        with subject.ReadObservation() as observation:
+            with self.assertRaises(TypeError): observation.validated(first.specs[0], first.values[first.specs[0].name], seal="0"*64)
+
+    def test_factory_refuses_mutable_truncated_nonfinite_and_noncanonical_data(self):
+        spec = subject.FieldSpec("field", "<f4", (1,), "mutable", "POINT", "FLOAT")
+        for data in (bytearray(f32(1.)), memoryview(f32(1.)), b"bad", f32(float("nan")), f32(float("inf"))):
+            with self.subTest(data=type(data)), subject.ReadObservation() as observation, self.assertRaises(ValueError):
+                observation.validated(spec, data)
+        spec = subject.FieldSpec("field", "|b1", (1,), "mutable", "POINT", "BOOLEAN")
+        with subject.ReadObservation() as observation, self.assertRaises(ValueError): observation.validated(spec, b"\x02")
+
+    def test_receipt_is_immutable_and_one_pending_field_is_bounded(self):
+        spec, data = frame().specs[0], frame().values[frame().specs[0].name]
+        with subject.ReadObservation() as observation:
+            receipt = observation.validated(spec, data)
+            for field in ("_spec", "_data", "_seal", "data", "seal"):
+                with self.subTest(field=field), self.assertRaises(AttributeError): setattr(receipt, field, None)
+                with self.subTest(field=field), self.assertRaises(AttributeError): delattr(receipt, field)
+            with self.assertRaises(ValueError): observation.validated(spec, data)
+            self.assertEqual(observation.consume(receipt, spec), (data, subject.sha(data)))
+            with self.assertRaises(ValueError): observation.consume(receipt, spec)
+
+    def test_wrong_spec_cross_scope_closed_and_forged_receipts_refuse(self):
+        first = frame(); spec = first.specs[0]; data = first.values[spec.name]
+        with subject.ReadObservation() as old:
+            receipt = old.validated(spec, data)
+            with subject.ReadObservation() as current, self.assertRaises(ValueError): current.consume(receipt, spec)
+            with self.assertRaises(ValueError): old.consume(receipt, dataclasses.replace(spec, domain="SCENE"))
+        with self.assertRaises(ValueError): old.consume(receipt, spec)
+        forged = object.__new__(subject.ReadReceipt)
+        for name, value in (("_spec", spec), ("_data", data), ("_seal", subject.sha(data))):
+            object.__setattr__(forged, name, value)
+        with subject.ReadObservation() as current, self.assertRaises(ValueError): current.consume(forged, spec)
+
+    def test_tampered_issued_payload_spec_or_seal_is_not_trusted(self):
+        first = frame(); spec = first.specs[0]; data = first.values[spec.name]
+        for name, value in (("_seal", "0"*64), ("_data", b"x"*len(data)),
+                ("_spec", dataclasses.replace(spec, domain="SCENE"))):
+            with self.subTest(name=name), subject.ReadObservation() as observation:
+                receipt = observation.validated(spec, data)
+                object.__setattr__(receipt, name, value)  # Deliberately bypass public immutability to test issuer proof.
+                with self.assertRaises(ValueError): observation.consume(receipt, spec)
+
+    def test_generic_raw_reader_does_not_gain_trust_by_having_receipt_named_method(self):
+        first = frame(); target = FakeTarget(first)
+        target.read_validated = lambda *args: self.fail("Untrusted duck-typed receipt path used")
+        with patch.object(subject, "check_bytes", wraps=subject.check_bytes) as check:
+            result = subject.PoseFrame.from_reader(first.specs, target, ROOTS)
+        self.assertEqual(check.call_count, len(first.specs))
+        self.assertEqual(result.digest, first.digest)
+        target.values[first.specs[0].name] = b"bad"
+        with self.assertRaises(ValueError): subject.PoseFrame.from_reader(first.specs, target, ROOTS)
+
+    def test_stale_receipt_refuses_before_write_and_bad_postwrite_receipt_rolls_back(self):
+        first = frame(); target = ReceiptTarget(first)
+        receiver = subject.PoseReceiver(first, target)
+        with subject.ReadObservation() as old:
+            stale = old.validated(first.specs[0], first.values[first.specs[0].name])
+        original = target.read_validated
+        target.read_validated = lambda name, observation: stale
+        delta = subject.PoseSender(first).prepare(frame(2.), "next")
+        with self.assertRaises(ValueError): receiver.apply(delta)
+        self.assertFalse(target.writes)
+        def corrupt_after_mutation(name, observation):
+            result = original(name, observation)
+            if name == first.specs[-1].name and target.values["mesh/position"] == f32(2., 2., 3.):
+                object.__setattr__(result, "_seal", "0"*64)
+            return result
+        target.read_validated = corrupt_after_mutation
+        with self.assertRaises(subject.ApplyFailed): receiver.apply(delta)
+        self.assertEqual(target.values, first.values)
+        self.assertEqual(receiver.sequence, 0)
+        self.assertFalse(receiver.poisoned)
+
+
 class FrameTests(unittest.TestCase):
     def test_validation_masks_are_chunk_bounded(self):
         import numpy as np
@@ -365,6 +462,28 @@ class ImportTests(unittest.TestCase):
         code="import runpy,sys;runpy.run_path(sys.argv[1],run_name='cold');assert 'bpy' not in sys.modules and 'numpy' not in sys.modules"
         result=subprocess.run([sys.executable,"-I","-B","-c",code,str(HERE/"pose_update_channel.py")],capture_output=True,text=True,timeout=15)
         self.assertEqual(result.returncode,0,result.stderr)
+
+
+class ReceiptTransactionTests(TransactionTests):
+    """Every unchanged raw transaction/ownership/rollback control on receipt reads."""
+    def make(self, *, limit=subject.MAX_TRANSACTION_BYTES):
+        first = frame()
+        sender, target = subject.PoseSender(first), ReceiptTarget(first)
+        receiver = subject.PoseReceiver(first, target, transaction_bytes=limit)
+        target.reads.clear()
+        return sender, target, receiver
+
+    def test_late_initial_readback_owner_loss_refuses_receiver(self):
+        first = frame()
+        target = ReceiptTarget(first)
+        original = target.read
+        def late_loss(name):
+            data = original(name)
+            if name == first.specs[-1].name: target.owned = False
+            return data
+        target.read = late_loss
+        with self.assertRaisesRegex(ValueError, "ownership"): subject.PoseReceiver(first, target)
+        self.assertEqual(target.writes, [])
 
 
 if __name__ == "__main__":

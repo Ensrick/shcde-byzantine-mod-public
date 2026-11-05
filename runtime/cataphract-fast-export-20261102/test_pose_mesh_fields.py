@@ -5,10 +5,12 @@ import subprocess
 import sys
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 import pose_mesh_fields as subject
+import pose_update_channel as channel
 from pose_update_channel import ApplyFailed, PoseSender, RebuildRequired
 
 
@@ -192,14 +194,14 @@ class MeshEndpointTests(unittest.TestCase):
     def test_foreign_ownership_loss_after_source_read_cannot_publish_a_frame(self):
         owned = True
         mesh, endpoint = self.endpoint(validate=lambda mapping: owned)
-        read = endpoint.read
+        read = endpoint.read_validated
         last = endpoint.specs[-1].name
-        def lose(name):
+        def lose(name, observation):
             nonlocal owned
-            result = read(name)
+            result = read(name, observation)
             if name == last: owned = False
             return result
-        endpoint.read = lose
+        endpoint.read_validated = lose
         with self.assertRaisesRegex(ValueError, "unqualified"):
             endpoint.frame()
         self.assertEqual(mesh.vertices.writes, [])
@@ -267,13 +269,13 @@ class MeshEndpointTests(unittest.TestCase):
         first = endpoint.frame()
         receiver = endpoint.receiver(first)
         sender = PoseSender(first)
-        read, reads = endpoint.read, 0
-        def late_change(name):
+        read, reads = endpoint.read_validated, 0
+        def late_change(name, observation):
             nonlocal reads, roots_ok
-            value = read(name); reads += 1
+            value = read(name, observation); reads += 1
             if reads == 2*len(endpoint.specs): roots_ok = False
             return value
-        endpoint.read = late_change
+        endpoint.read_validated = late_change
         with self.assertRaises(BaseException):
             endpoint.apply(receiver, sender.prepare(first, "same"), bpy=self.bpy(mesh))
         self.assertTrue(receiver.poisoned)
@@ -290,15 +292,15 @@ class MeshEndpointTests(unittest.TestCase):
         self.restore_fixture(endpoint, first)
         receiver = endpoint.receiver(first)
         sender = PoseSender(first)
-        read, observations = endpoint.read, 0
-        def lose_after_candidate(name):
+        read, observations = endpoint.read_validated, 0
+        def lose_after_candidate(name, observation):
             nonlocal roots_ok, observations
-            value = read(name)
+            value = read(name, observation)
             if name == endpoint.specs[-1].name and endpoint._full_observation:
                 observations += 1
                 if observations == 2: roots_ok = False
             return value
-        endpoint.read = lose_after_candidate
+        endpoint.read_validated = lose_after_candidate
         with self.assertRaises(BaseException):
             endpoint.apply(receiver, sender.prepare(second, "next"), bpy=self.bpy(mesh))
         self.assertEqual(mesh.vertices.writes, ["co"])
@@ -326,6 +328,69 @@ class MeshEndpointTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "nonreentrant"):
                 endpoint.apply(actual_receiver, actual_delta, bpy=self.bpy(mesh))
             self.assertIsNone(endpoint._lease)
+
+    def test_frame_receipts_remove_only_duplicate_validation_not_reads_or_guards(self):
+        mesh, endpoint = self.endpoint()
+        fields = len(endpoint.specs)
+        before = dict(endpoint.profile)
+        with patch.object(subject, "check_bytes", wraps=subject.check_bytes) as adapter_check, \
+                patch.object(channel, "check_bytes", wraps=channel.check_bytes) as channel_check:
+            endpoint.guard()
+            values = {spec.name: endpoint.read(spec.name) for spec in endpoint.specs}
+            endpoint.guard()
+            legacy = channel.PoseFrame(endpoint.specs, values, endpoint.frame_roots)
+        self.assertEqual(adapter_check.call_count+channel_check.call_count, 2*fields)
+        legacy_profile = {key:endpoint.profile[key]-before[key] for key in before}
+        before = dict(endpoint.profile)
+        with patch.object(subject, "check_bytes", wraps=subject.check_bytes) as adapter_check, \
+                patch.object(channel, "check_bytes", wraps=channel.check_bytes) as channel_check:
+            actual = endpoint.frame()
+        self.assertEqual(adapter_check.call_count+channel_check.call_count, fields)
+        receipt_profile = {key:endpoint.profile[key]-before[key] for key in before}
+        self.assertEqual(actual.digest, legacy.digest)
+        self.assertEqual(actual.seals, legacy.seals)
+        self.assertEqual(legacy_profile["native_reads"], receipt_profile["native_reads"])
+        self.assertEqual(legacy_profile["full_guards"], receipt_profile["full_guards"])
+
+    def test_raw_adapter_still_validates_every_read_and_typed_observation_validates_once(self):
+        mesh, endpoint = self.endpoint(writable=True)
+        first = endpoint.frame()
+        class RawAdapter:
+            guard, read = endpoint.guard, endpoint.read
+        for target, expected in ((RawAdapter(), 2*len(first.specs)), (endpoint, len(first.specs))):
+            before = endpoint.profile["native_reads"]
+            with patch.object(subject, "check_bytes", wraps=subject.check_bytes) as adapter_check, \
+                    patch.object(channel, "check_bytes", wraps=channel.check_bytes) as channel_check:
+                receiver = channel.PoseReceiver(first, target)
+            self.assertEqual(adapter_check.call_count+channel_check.call_count, expected)
+            self.assertEqual(endpoint.profile["native_reads"]-before, len(first.specs))
+            self.assertEqual(receiver.current, first.digest)
+
+    def test_successful_lease_keeps_every_read_guard_write_and_flush(self):
+        mesh, endpoint = self.endpoint(writable=True)
+        first = endpoint.frame()
+        mesh.vertices.fields["co"][0, 0] = .25; mesh.update()
+        desired = endpoint.frame()
+        self.restore_fixture(endpoint, first)
+        receiver = endpoint.receiver(first)
+        delta = PoseSender(first).prepare(desired, "next")
+        mutable = sum(receiver.by_name[name].role == "mutable" for name, data in delta.changes)
+        meshes = len({endpoint.bindings[name].mesh_key for name, data in delta.changes
+            if receiver.by_name[name].role == "mutable"})
+        fields = len(first.specs)
+        before = dict(endpoint.profile)
+        with patch.object(subject, "check_bytes", wraps=subject.check_bytes) as adapter_check, \
+                patch.object(channel, "check_bytes", wraps=channel.check_bytes) as channel_check:
+            ack = endpoint.apply(receiver, delta, bpy=self.bpy(mesh))
+        observed = {key:endpoint.profile[key]-before[key] for key in before}
+        self.assertEqual(adapter_check.call_count+channel_check.call_count, 2*fields+2*mutable+len(delta.changes))
+        self.assertEqual(observed["native_reads"], 2*fields+mutable)
+        self.assertEqual(observed["receipt_reads"], 2*fields+mutable)
+        self.assertEqual(observed["native_writes"], mutable)
+        self.assertEqual(observed["mesh_flushes"], meshes)
+        self.assertEqual(observed["full_guards"], 4)
+        self.assertEqual(observed["local_guards"], 11+2*mutable+meshes)
+        self.assertEqual(ack["observed_digest"], desired.digest)
 
 
 class ImportTests(unittest.TestCase):
