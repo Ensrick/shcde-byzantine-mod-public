@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-05T12:18:22.068043+00:00",
-  "reason": "Authorize ONLY one fixed24-film/592-color current-source phase scheduling cost control. Quality remains OPEN; no full bank, installation, production codec or quality gate changes.",
+  "active": true,
+  "recordedUtc": "2026-11-05T12:19:36.611593+00:00",
+  "reason": "STOP: half scheduling attempt121842 refused by C200GiB+.25GiB storage admission before Blender/temp/Job creation. No B observation. Continue source work and bounded owned-data maintenance only; no reserve waiver.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -106,5 +106,6 @@
   "priorPhaseCostStopSha256": "a3906a83fdf9b823dab163684077b6f98f0b9b618d181e4e6986a0a38d1db556",
   "matchedQuarterEvidence": "_work/cataphract-fast-export-20261102/actor_phase_quarter_20261105T121134Z",
   "matchedQuarterReceiptSha256": "8f4552dac7ad10361d37df392a92322b065f5725478a5b96f2d04681de7fbbb1",
-  "matchedQuarterSupervisionSha256": "9b6f568bdbb7a4e9a88b2d592985bae778963da7f15887729f68b8b5cb5a3a03"
+  "matchedQuarterSupervisionSha256": "9b6f568bdbb7a4e9a88b2d592985bae778963da7f15887729f68b8b5cb5a3a03",
+  "matchedQuarterClosedAuditSha256": "0c6c6300a6f01efe926eddfe550f738814d6d47dfa1aeeff420444dd430896af"
 }

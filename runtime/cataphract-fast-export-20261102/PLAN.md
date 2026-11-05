@@ -341,3 +341,10 @@ Next inspect a separately scoped actor diagnostic; do not change the production
 codec or quality gates from this synthetic result. A matched current-source
 quarter/half GPU state-factor cost experiment is also prepared, under unchanged
 caps. Existing timing does not support a45-minute full-bank claim.
+
+Matched current-source quarter baseline121134 is independently closed; the
+half-state attempt121842 was refused before native startup on storage. Preserve
+the refusal and existing reserves. Reclaim only reproducible owned test data
+through reviewed byte-preserving maintenance, or keep the alternate run pending.
+The actor split-depth scope is a source-only candidate until separately reviewed
+and admitted. Full-bank rendering and installation remain blocked.

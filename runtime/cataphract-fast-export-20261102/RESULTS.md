@@ -1551,3 +1551,27 @@ The full export remains held. Current representative native sampling8.906655s
 alone exceeds the1.795213s total phase allowance for1504phases in45minutes.
 Prepared quarter/half state scheduling is a bounded cost experiment; its
 potential full-actor gain is unmeasured and no5x improvement is established.
+
+## Matched scheduling baseline and safe refusal, 2026-11-05
+
+Current-source quarter-state baseline121134 completed all24films/592colors,
+145materials/237geometry cohorts,64samples/2x and all six canonical guards.
+Independent audit0c6c6300a6f01efe926eddfe550f738814d6d47dfa1aeeff420444dd430896af
+verified packet/HDR contents, contexts, source pins, ownership and process closure.
+Supervisor225.489474s; worker212.392329s; six guards143.076973s;
+native sampling9.174599s; peak working set2648911872B/Job4954984448B;
+minimum free physical14147903488B. Actual path-state capacity491520 and final
+shader count453 were observed. This is a cost baseline, not final quality.
+
+The matched half-state controller passed15 focused controls and independent
+source review. The same phase's conservative disk forecast was corrected from
+384MiB to256MiB using its96MiB worker output census, bounded transients and
+explicit supervisor/temp/cache allowances; the previous same-scope output was
+60.81MiB. The C:200GiB reserve, output limits and all resource caps stayed fixed.
+
+Attempt121842 then refused before Blender or a Job was created: C: had
+214804066304B free against215016800256B required, a212733952B shortfall.
+There is no half-state timing or speed result. The active hold is restored.
+Preserve root/HALF_STORAGE_REFUSAL.json and do not treat a source-reviewed
+controller as a completed experiment. Further work is source-only or separately
+admitted byte-preserving maintenance of owned completed diagnostic data.
