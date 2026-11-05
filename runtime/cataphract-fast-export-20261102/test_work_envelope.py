@@ -193,6 +193,27 @@ class WorkEnvelopeTests(unittest.TestCase):
                 envelope.validate_pilot(**pilot(worker=path, worker_sha256="3"*64, **changes))
 
 
+    def test_asset_free_postprocess_fixture_requires_unchanged_cpu_roles(self):
+        path = "runtime/cataphract-fast-export-20261102/render_postprocess_probe.py"
+        record = authority(); record["allowedWorkers"] = [dict(path=path, sha256="8"*64)]
+        own = subject.WorkEnvelope(record)
+        self.assertTrue(own.validate_pilot(**pilot(worker=path, worker_sha256="8"*64)))
+        self.assertEqual((own.max_job, own.max_resident, own.max_timeout, own.profile.threads),
+            (subject.GIB//2, subject.GIB//4, 30, 1))
+        self.assertEqual(own.worker_runtime, "blender")
+        self.assertFalse(own.profile.allocation_log)
+        self.assertFalse(own.profile.gpu_scope)
+        for changes in (dict(budget=subject.GIB//2+1), dict(resident=subject.GIB//4+1),
+                dict(timeout=30.01), dict(blender_threads=2), dict(cycles_allocation_log=True),
+                dict(worker_runtime="python"), dict(bank_capability=object()), dict(physical_prestart_credit=True)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**pilot(worker=path, worker_sha256="8"*64, **changes))
+        for other in (gpu_authority(), actor_authority(), phase_authority(),
+                composition_authority(), transport_authority()):
+            with self.subTest(stage=other["stage"]), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(other, allowedWorkers=record["allowedWorkers"]))
+
+
 class GpuWorkEnvelopeTests(unittest.TestCase):
     def test_separately_explicit_gpu_record_admits_only_fixed_gpu_role(self):
         record = dict(hold(), workEnvelope=gpu_authority())
@@ -201,7 +222,7 @@ class GpuWorkEnvelopeTests(unittest.TestCase):
         self.assertTrue(envelope.validate_native_job(4*subject.GIB, pilot_verified=True))
         self.assertEqual((subject.MAX_JOB_BYTES, subject.MAX_RESIDENT_BYTES, subject.MAX_TIMEOUT_SECONDS),
             (subject.GIB//2, subject.GIB//4, 30.))
-        self.assertEqual(len(subject.ALLOWED_WORKERS), 3)
+        self.assertEqual(len(subject.ALLOWED_WORKERS), 4)
 
     def test_stage_and_schema_pair_keys_and_required_logging_cannot_be_inferred(self):
         records = [dict(gpu_authority(), schema=authority()["schema"]),
@@ -275,7 +296,8 @@ class ActorWorkEnvelopeTests(unittest.TestCase):
         self.assertEqual(subject.ALLOWED_WORKERS, {
             "runtime/cataphract-fast-export-20261102/bounded_mesh_cleanup_probe.py",
             "runtime/cataphract-fast-export-20261102/exact_tile_materials_probe.py",
-            "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py"})
+            "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py",
+            "runtime/cataphract-fast-export-20261102/render_postprocess_probe.py"})
         self.assertFalse(subject.STAGES["tiny-cpu-api"].gpu_scope)
         self.assertTrue(subject.STAGES["tiny-gpu-api"].gpu_scope)
         self.assertTrue(subject.STAGES["actor-single-film"].gpu_scope)

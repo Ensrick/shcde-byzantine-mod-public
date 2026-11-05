@@ -14,7 +14,8 @@ MAX_JOB_BYTES, MAX_RESIDENT_BYTES, MAX_TIMEOUT_SECONDS = GIB//2, GIB//4, 30.
 ALLOWED_WORKERS = frozenset((
     "runtime/cataphract-fast-export-20261102/bounded_mesh_cleanup_probe.py",
     "runtime/cataphract-fast-export-20261102/exact_tile_materials_probe.py",
-    "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py"))
+    "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py",
+    "runtime/cataphract-fast-export-20261102/render_postprocess_probe.py"))
 KEYS = frozenset(("schema", "stage", "maxJobBytes", "maxResidentBytes", "maxTimeoutSeconds",
     "blenderThreads", "allowedWorkers"))
 GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES, GPU_MAX_TIMEOUT_SECONDS = 4*GIB, 5*GIB//4, 45.
