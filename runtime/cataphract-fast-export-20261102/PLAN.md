@@ -392,3 +392,6 @@ retained source before claiming output quality. A separate peer-approved
 resident phase-prefix candidate remains unpublished and must be rebased onto
 these fixes after actual lifecycle qualification. No full export is qualified.
 
+## Current bottleneck after the metadata-enabled run
+
+Correct the reproduced historical-peak/current-use confusion and the treatment of a 3 GiB admission estimate as a hard working-set ceiling. Keep the OS memory cap, global physical/commit watermarks, freshness and shutdown guards. Qualify counter semantics with a tiny allocation/release control before retrying the same bounded actor run. In parallel, rebase the resident phase-window worker and extend the existing typed parent-closed capability to real window bounds. A full export must reuse Blender across phases; 1504 cold starts cannot represent the production design. These are pending corrections, not verified throughput or quality.

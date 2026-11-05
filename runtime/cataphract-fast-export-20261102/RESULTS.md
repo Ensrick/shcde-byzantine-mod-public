@@ -1698,3 +1698,8 @@ SUPERVISION evidence remains under the run directory. This is a failed launch,
 not a pause/resume, quality, throughput or installation qualification. The full
 17-action1504-phase/all-cosmetic45-minute objective remains OPEN.
 
+## Metadata-enabled bounded export, 2026-11-05 18:37 UTC
+
+Run adaptive_export_20261105T183754Z used source ea14a282d5f4971b154da7c52ccd22637b20e4c2, metadata and direct native-pass readback, quarter Cycles state scheduling, unchanged 64 samples/2x, and the 5.25 GiB OS Job cap. It stopped after 130.023 seconds under adaptive-critical: critical-pressure-or-job-cap. Two films finished; no encoded packets or complete phases were credited. Maximum working set was 3422179328 bytes; minimum available physical memory was 10233712640 bytes. The triggering observation charged historical PeakJobMemoryUsed=5637492736 against cap=5637144576, a 348160-byte excess. Free host commit was 31642001408 bytes. This was not a host physical/commit shortage. Whether the peak also represents a current allocation constraint remains under investigation.
+
+OUTCOME confirms process/Job closure and unchanged frozen inputs. Active HOLD was restored, preserving the released authority and raw evidence. Documented class13 JobMemory is a notification-time snapshot when its violation flag is present, so it is not accepted as a general current-use counter. Current exact-Job private accounting and forecast semantics are being qualified with tiny controlled allocation/release tests; no new actor run or hard-cap increase is authorized by this note. Full quality, full export and under45 minutes remain unverified.
