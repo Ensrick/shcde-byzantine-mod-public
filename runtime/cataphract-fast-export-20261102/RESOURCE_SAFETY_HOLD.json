@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-05T16:11:10.921525+00:00",
-  "reason": "Authorize only tiny20MiB CPU cooperative-pause/exit/checkpoint/automatic-resume control. Userrequests incremental memory use instead of11GiB all-or-nothing admission. No deliberate memory pressure, actor/GPU/bank/export/install or quality promotion.",
+  "active": true,
+  "recordedUtc": "2026-11-05T16:17:05.867225+00:00",
+  "reason": "Real tiny CPU pause/release/checkpoint/resume independently closed and verified. Production one-phase exporter integration is under source review; no actor/full-bank/install authority is released.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -116,5 +116,9 @@
     "enabled": true,
     "policySha256": "ecf753ffc39943c2ca370ab8cdcef4e47878c6ef6e16fc52040918643be07d96",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
-  }
+  },
+  "adaptiveControlEvidence": "_work/cataphract-fast-export-20261102/adaptive_safety_20261105T161129Z",
+  "adaptiveControlResultSha256": "8e7b7ddbbf91a0a3bac5d6fb8fe84b5bf547c474d2e169abedaacb6087e6eb3f",
+  "adaptiveControlClosedAudit": "_work/cataphract-fast-export-20261102/adaptive_safety_20261105T161129Z/CLOSED_AUDIT.json",
+  "adaptiveControlClosedAuditSha256": "005b702f00eb7cdb7fe9d400dd4a7dd6172e2037ef31498a268105e5dca660fa"
 }

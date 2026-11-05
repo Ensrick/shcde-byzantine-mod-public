@@ -363,3 +363,20 @@ preflight passes at197.5GiB free with a0.5GiB output allowance. Prior C200
 refusals remain historical evidence. Resume native work only after fresh RAM,
 commit and GPU admission; the latest desktop-memory check refused at7.26GiB
 free. Physical-memory/per-job safeguards and all quality requirements remain.
+## Adaptive production integration, 2026-11-05
+
+The real tiny pause/release/checkpoint/resume control is independently closed
+(86 checks). The fixed11GiB admission approach is being replaced by incremental
+admission and cooperative renderer shutdown; pure trajectories cover normal
+70-80percent desktop use. No deliberate RAM pressure was generated.
+
+Next verify the actual exporter one complete phase at a time, parent-authenticate
+END/progress/CIX/source/cleanup after process and Job closure, retain an immutable
+last-closed progress snapshot, then resume automatically. An early pause cannot
+credit an incomplete phase. A pause arriving after natural phase completion
+requires full parent completion proof. Unknown locks are never deleted. The
+active HOLD remains until exact reviewed production authority is ready.
+
+The full1504-phase/all-cosmetic45-minute target and strict quality remain OPEN;
+the tiny control is not production throughput evidence.
+

@@ -1643,3 +1643,32 @@ sample reported7.26GiB available physical memory and returned memory-reserve;
 no heavy process was launched. Historical receipts/frozen recipes retain their
 original policy evidence. Auditable shared-code diff and policy receipt:
 docs/storage-policy/20261105-100gib/receipt.json.
+## Real adaptive control qualification, 2026-11-05
+
+The old admission rule required the whole resident allowance plus an8GiB
+reserve before launch. The new source policy admits incremental bounded growth,
+requests cooperative exit below4GiB available physical/commit headroom, and
+restarts only after global headroom reaches5.5GiB with projected post-growth
+headroom at least4.25GiB stable for2seconds. Critical2GiB, STOP, stale telemetry
+and watchdog failures cancel the owned Job. Waiting happens after process/Job
+closure, with no renderer or buffer held. Existing legacy roles retain their
+old policy until the new production role is separately verified.
+
+A real128MiB-capped CPU control allocated only20MiB, checkpointed chunk1,
+received a controlled logical pause, unwound and exited0. Parent verified Job
+closure before minting its checkpoint proof. A fresh session inherited chunk1
+and completed chunks2-3 without repeating it. Both Jobs closed; maximum measured
+worker working set was45,293,568B and queue waiting totaled4.0149652s.
+Independent audit passed86 checks with no errors. No artificial RAM pressure
+was created; actual minimum free physical RAM was13,963,468,800B. Low-memory
+trajectories are pure-test coverage, not a claim that this run had low RAM.
+
+Evidence: _work/cataphract-fast-export-20261102/adaptive_safety_20261105T161129Z
+Closed audit SHA256:005b702f00eb7cdb7fe9d400dd4a7dd6172e2037ef31498a268105e5dca660fa.
+
+This proves the control mechanism only. Actual Blender action export, strict
+sprite quality, the full17-action/1504-phase/all-cosmetic45-minute target and
+installation remain OPEN. Next connect one durable complete phase to the same
+policy with immutable parent-closed progress and authenticated native streams.
+No original asset, animation, quality gate, installed game or ordinary app changed.
+
