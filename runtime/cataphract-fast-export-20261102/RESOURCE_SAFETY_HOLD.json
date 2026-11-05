@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
+  "active": false,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "STOP after closed ordinary repeat. Material-sharing candidate failed core sprite quality; mapping and coordinate-alias hypotheses refuted. Source-only factor-isolation work permitted. Any next native control requires a separately reviewed finite stage; no export/fullbank/install/quality-gate change.",
+  "reason": "Authorize ONLY one phase96 original24films/592colors factor-isolation trial: exact material sharingON while preserving original237 geometry cohorts. Both CLI flags required. Previous188-cohort candidate qualityFAIL remainsOPEN; no bank/shadows/install/gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-repeat-control-work-envelope/1",
-    "stage": "actor-repeat-control",
+    "schema": "cat-actor-single-phase-work-envelope/1",
+    "stage": "actor-single-phase",
     "maxJobBytes": 5637144576,
     "maxResidentBytes": 3221225472,
     "maxTimeoutSeconds": 300,
@@ -15,21 +15,21 @@
     "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py",
-        "sha256": "068056bb34a6111233166a133b1fa7903edaff7648c385abee3a2232e85b7cf7"
+        "path": "runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",
+        "sha256": "cea7b8b83572371e17ba64c4626f9735583cdb0881ecd4d701de73aa53dbbc25"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "6be29d1ade479d9e723fa006365964328dd06a21",
+  "authoritySource": "12004cb017449ad720641531e1aa883bf96327cf",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "193b33d7cf95c5e6931d91531f99ed88cd0d922f99f4a15af616bd805f140e88",
+  "launcherPeerSha256": "12f1acda540726e6040ed3dfe9f1b852102c45d6820f53000b891a2ce9dd211b",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -45,7 +45,7 @@
   "recipeReplayClosedAuditSha256": "fa547d220779bdcbd5154a9fc2f6ef3530349ff15261bb8f477c366d44dd20a6",
   "qualityIncident": "incidents/20261105-full-color-quality/README.md",
   "qualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T050628Z",
-  "priorQualityStopSha256": "6fc241c8aa339b3f3c4f3d905de10512adcfc048dfec45186b717c5b750f03ea",
+  "priorQualityStopSha256": "ef61d52fd47a06918f5a9dd4dd979dd1c7c65fd6ec8ea0b7ac637a8e00879a93",
   "transportFeasibilitySha256": "3b34802b9562bf548509350b71e9957230ccedc4a14a7573c3d54b816e35ccd6",
   "transportEarlyRefusalEvidence": "_work/cataphract-fast-export-20261102/transport_control_20261105T061137Z",
   "registrationSourceAuditSha256": "63f9ad459f1f91b23f7ed579a85e3ddba314868a70c957372aed0ae5adb3218b",
@@ -70,5 +70,24 @@
   "priorInternerQualityStopSha256": "adc9a856f85ff1824ef470d0a69962365295afe126fe3aad911ac67273c0a719",
   "failedOnOffClosedAuditSha256": "da2646a200fc479bc89f3fa6243eff65de01db6be5c85e577da6a9bd13e994f7",
   "repeatWitnessSource": "7864fc40a05b81e039ab198616a72df92047f9f4",
-  "correctedRepeatClosedAuditSha256": "28ef4f58b35555799553fa2650bda82f48083e7a7d8428be77f4d94fe4a34f8b"
+  "correctedRepeatClosedAuditSha256": "28ef4f58b35555799553fa2650bda82f48083e7a7d8428be77f4d94fe4a34f8b",
+  "geometryCohortPeerSha256": "6a2830437b0f65aa38ab7af3775cdde209fc7f7b90013d1a672db33f5c6529fd",
+  "exactTileMaterialsRequired": true,
+  "preserveGeometryCohorts": true,
+  "requiredRootArgv": [
+    "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_phase.py",
+    "--source-ref",
+    "12004cb017449ad720641531e1aa883bf96327cf",
+    "--exact-tile-materials",
+    "--preserve-geometry-cohorts"
+  ],
+  "diskForecastEvidence": {
+    "requiredGiB": 0.375,
+    "reserveGiB": 200,
+    "componentForecastMiB": 288,
+    "extraAllowanceMiB": 96,
+    "scope": "Single fixed24film592packet phase,96MiB controlled output ceiling; warm planning estimate, not external cache/temp/log quota."
+  }
 }

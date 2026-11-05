@@ -165,3 +165,18 @@ failure. The comparison mapping and material/cohort aliasing paths are being
 audited independently. Cause remains unknown; the candidate is rejected and
 the HOLD is active. Original receipts, tool/input hashes, logs and packet
 payloads are preserved. No installation, reference rewrite or tolerance change.
+
+Independent raw audit a8dfc8c536ff3e4ff147abc33aa5f6debca137d47e8163041677c131c4a62b99
+verified actual provider file identities and reproduced every raw count, ruling
+out comparison routing. Core packets contain all820 alpha changes and the73mm
+maximum depth difference; horse/shield differences are much smaller. The depth
+maximum does not itself establish a73mm geometry movement.
+
+Two independent metadata audits also ruled out the proposed coordinate alias:
+170 logical meshes have170 distinct native data identities, and all49 merged
+geometry buckets stay within one logical source with identical coordinate/UV
+recipes and zero explicit object-coordinate attributes. This does not establish
+that native mesh sharing is pixel-equivalent. The next default-off control keeps
+all237 original geometry cohorts while sharing145 materials, isolating the two
+changes that the rejected candidate combined. Missing socket/link flags remain
+a bounded observation proposal; no record or source-material change was made.
