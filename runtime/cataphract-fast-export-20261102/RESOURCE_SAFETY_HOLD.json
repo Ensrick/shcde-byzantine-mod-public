@@ -1,7 +1,7 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T04:19:10.618333+00:00",
+  "recordedUtc": "2026-11-05T04:25:52.485257+00:00",
   "reason": "Independently audited first-film production-compositor subset passed. Authorize only one original24-film/592-color phase; no fresh shadows, complete bank or game work.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
@@ -29,9 +29,10 @@
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "13c7b9ed4541a72f21c4b318b133e28038039d810f32b88b94349e5c89268d55",
+  "launcherPeerSha256": "b125862e3e43644396c7d36f8a80d7bcc21b7b93f6c30ee41677e9d5d15ca679",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
-  "compositionClosedAuditSha256": "42a45102085d7ef9b93f52a54c028985091d96d00babd76b7443ff3df00dff45"
+  "compositionClosedAuditSha256": "42a45102085d7ef9b93f52a54c028985091d96d00babd76b7443ff3df00dff45",
+  "physicalAdmissionAuditSha256": "e6eaffca240685b275c4352b15eeb913fe88fc4803deeedb4acdb97ada2e9bc6"
 }
