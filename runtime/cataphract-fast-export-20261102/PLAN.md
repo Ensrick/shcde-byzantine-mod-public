@@ -348,3 +348,12 @@ the refusal and existing reserves. Reclaim only reproducible owned test data
 through reviewed byte-preserving maintenance, or keep the alternate run pending.
 The actor split-depth scope is a source-only candidate until separately reviewed
 and admitted. Full-bank rendering and installation remain blocked.
+
+Actor split-depth diagnostic source is now committedcb59fef0, independently
+reviewed and52-test qualified from FAST; default mode remains OFF. Next resume
+requires fresh storage/RAM/GPU admission and exact staged authority for its
+two-job actor control. Verify real stock fields, range/count guards, cleanup and
+RAM before any production depth change. Re-run both scheduling arms from one
+current committed source after the capability-helper change; do not combine
+the old persisted quarter arm with a changed diagnostic. Keep strict complete
+quality checks and all1504 phases/cosmetics. No under45-minute result exists.

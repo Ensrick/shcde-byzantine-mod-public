@@ -1586,3 +1586,28 @@ Five owned closed HDR archives total only119869440 allocated bytes, insufficient
 to cover the refusal even with complete reclaim. No compression or deletion
 was performed. A reviewed fingerprint-only cost mode could reduce persistence,
 but its176MiB estimate also exceeds current reserve headroom; it remains a design.
+
+## Actor precision diagnostic source checkpoint
+
+Commitcb59fef099badc5a3dc662af122c818dbe1ccd0c adds a default-OFF
+`--split-aov-stock` mode to the existing repeat diagnostic, an owned
+`ActorSplitAOVScope`, and the exact named capability consumer. Original Z/PBR
+links, direct seven-channel readback, CLY encoding, geometry, samples and quality
+gates remain unchanged. The mode requires explicit `splitAOVStock: true`, an
+exact helper SHA and the existing closed capability proof before actor work.
+No native authority was released.
+
+Independent review and52 focused controls pass; the same52 pass from the normal
+FAST location in1.340s on CPU1/BelowNormal. Review caught an unadmitted-Scene
+rollback update; three causal regressions fail on the preserved candidate and
+pass after exact owned Scene/tree/view/pass preflight was added. All six source
+hashes and the active hold stayed unchanged during verification. Root also
+exercised the actual published opt-in entrypoint: active-HOLD refusal in0.201s,
+before output creation or native imports.
+
+Source qualification:
+_work/cataphract-fast-export-20261102/actor_split_source/SOURCE_QUALIFICATION.json,
+SHA1c70b1496ab38e8e2516149938a3efaea58eec1d26d31813ee5c5e2e489b5bf1.
+This is source/pure-test qualification only. Native actor EXRs, writer bounds,
+RAM fit, repeated precision and final sprite quality remain unverified. Nothing
+was installed. The full1504-phase/all-cosmetic45-minute target remains OPEN.
