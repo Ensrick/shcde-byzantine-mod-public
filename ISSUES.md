@@ -569,3 +569,6 @@ Sources for this ledger: [current installed status](CURRENT_STATUS.md), [design]
 ### CAT-EXPORT-RAM-01 desktop-safety regression — OPEN (2026-11-04)
 
 Author reports a second full-desktop freeze requiring forced restart. Heavy export/render/game benchmarks are on persistent hold; restored free RAM is not permission to restart them. The full CPU224950 diagnostic has three passing numeric poses but interrupted cleanup, with no closed qualification. Cause remains unestablished. Evidence, safety requirements and release gates: runtime/cataphract-fast-export-20261102/incidents/20261104-desktop-freeze/README.md. No reduction to approved animation quality or the fresh-unit scope; normal desktop function is mandatory.
+## CAT-EXPORT-QUALITY-01 â€” full cosmetic color gate (OPEN, 2026-11-04)
+
+Ordinary24-film/592-color phase closes safely but full13248 production compositions fail exact team-mask/RGB gates. Heavy export/candidate promotion held. [Incident and preserved evidence](runtime/cataphract-fast-export-20261102/incidents/20261105-full-color-quality/README.md). Cause unknown; source approvals/installed assets unchanged. Corrected full-domain qualification and the under45-minute goal remain open.

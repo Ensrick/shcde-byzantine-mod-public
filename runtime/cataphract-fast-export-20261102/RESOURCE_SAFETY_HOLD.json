@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-05T05:06:13.193995+00:00",
-  "reason": "Authorize only finite CPU production-compositor QA for the exact bound phase592-phase96 recipe. Fresh coverage derives from that validated recipe; no Blender/GPU/full bank.",
+  "active": true,
+  "recordedUtc": "2026-11-05T05:10:55.094655+00:00",
+  "reason": "Full592-color production-compositor QA failed exact masks and RGB<=1. Stop heavy rendering/export/candidate promotion until causal pixel investigation and bounded corrected quality qualification; source/read-only diagnostics may continue.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -41,5 +41,7 @@
     "sha256": "f9d8a6ca42e74fac82d7731b2518321d440700c90de3ab3422c43a52ce23e732"
   },
   "recipeReplayStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T044334Z",
-  "recipeReplayClosedAuditSha256": "fa547d220779bdcbd5154a9fc2f6ef3530349ff15261bb8f477c366d44dd20a6"
+  "recipeReplayClosedAuditSha256": "fa547d220779bdcbd5154a9fc2f6ef3530349ff15261bb8f477c366d44dd20a6",
+  "qualityIncident": "incidents/20261105-full-color-quality/README.md",
+  "qualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T050628Z"
 }

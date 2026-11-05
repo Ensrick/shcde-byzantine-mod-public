@@ -1,0 +1,57 @@
+# CAT-EXPORT-QUALITY-01: full-color compositor gate failed
+
+Status: OPEN, diagnostic failure; no installation or author live rejection.
+The under45-minute export goal remains open. Original art, animation approvals,
+installed one-appearance assets and the unchanged historical C# comparator are
+preserved. Performance promotion and heavy rendering are held pending causal
+quality investigation; bounded source/read-only diagnostics may continue.
+
+The author requires a fresh unit with all animations and cosmetic variants in
+under45minutes, preserving quality and normal desktop function. Native color
+qualification requires exact raw alpha/origins, exact final alpha/team masks/
+extents/projected shadows, and final RGB difference at most1byte. No gate is
+being relaxed to obtain a performance result.
+
+## Preserved failed path
+
+- Ordinary phase source401b5f35e05ed7805d43d3fd801ec1d82dd58891,
+  worker4de66b9be04d6273dd105da9901b4bc5ead546aedbdc42adb2f6da50842dff2e,
+  `_work/cataphract-fast-export-20261102/actor_phase_20261105T045009Z`.
+- All24 original films/592 fresh colors, 64samples/2x; no exact-material opt-in.
+  Phase source, owner, input and resource audits passed. This does not establish
+  final compositor quality.
+- CPU QA source523abc3bcea351594c9a21a1a8eb0a39ac3e660f,
+  `_work/cataphract-fast-export-20261102/composition_quality_20261105T050628Z`.
+  Frozen recipe f9d8a6ca42e74fac82d7731b2518321d440700c90de3ab3422c43a52ce23e732
+  binds592 fresh colors/48 reused reference shadows, all13248 compositions.
+- Unchanged Comparator.dll SHA6d64b96ecfd58b6e46ba0ecb18df580b78fa0f1a57a76d3048f403351949c562;
+  the report records its historical production source hashes.
+
+The comparator returns1 and records failed quality. Raw alpha/origin/extent
+changes0; raw team changes1; covered depth changes7450, max0.001001358m.
+Final color changes2745bytes/max12; mask changes276bytes/max61. Final alpha,
+extent and shadow changes0.11999/13248 compositions are bit-exact. Earlier
+11-color subset success was limited coverage; it did not cover this failure.
+
+Resource and teardown gates passed: wholeJob351174656B under512MiB, no resource
+stop, errors or cleanup failures, child exited1 and Job closed. Root source/
+input bookends unchanged; freeze CLOSED. The earlier HOLD074066b6 is retained
+in `_work/cataphract-fast-export-20261102/full_color_quality_failure_20261105`.
+Current HOLD blocks heavy work. No game log/installation was overwritten.
+
+## Investigation and acceptance
+
+Facts above are separate from cause, which is UNKNOWN. Locate the one raw-team
+pixel and per-part RGB/depth differences, bind final mask/color failures to
+actual production composition and audit all640 provider mappings. Do not infer
+that depth quantization, shader retention, direct readback or the material-reuse
+candidate caused the failure. The candidate has never rendered.
+
+Preserve failed receipts, logs, recipes, input hashes and source before any
+correction. Reproduce the causal case with a bounded test of the existing
+production algorithm; record baseline RED, minimal correction, same-case GREEN
+and independent review. Corrected rendering needs a separately reviewed finite
+authority and resource admission. Keep all quality gates and original source
+approvals. Only a corrected full-domain C# pass can qualify the color phase;
+fresh shadows, full animation bank, native install/launch and author live
+acceptance remain later separate gates.
