@@ -72,6 +72,17 @@ def composition_pilot(**changes):
     return value
 
 
+def phase_authority():
+    return dict(actor_authority(), schema="cat-actor-single-phase-work-envelope/1", stage="actor-single-phase",
+        allowedWorkers=[dict(path=next(iter(subject.PHASE_ALLOWED_WORKERS)), sha256="6"*64)])
+
+
+def phase_pilot(**changes):
+    value = dict(actor_pilot(), worker=next(iter(subject.PHASE_ALLOWED_WORKERS)), worker_sha256="6"*64)
+    value.update(changes)
+    return value
+
+
 class WorkEnvelopeTests(unittest.TestCase):
     def test_only_complete_released_authority_and_exact_boundaries_admit(self):
         envelope = subject.WorkEnvelope.from_hold(hold())
@@ -341,9 +352,9 @@ class CompositionWorkEnvelopeTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
                 own.validate_pilot(**composition_pilot(**changes))
 
-    def test_all_four_stages_refuse_other_worker_memberships(self):
+    def test_all_five_stages_refuse_other_worker_memberships(self):
         cases = ((authority(), pilot()), (gpu_authority(), gpu_pilot()), (actor_authority(), actor_pilot()),
-            (composition_authority(), composition_pilot()))
+            (composition_authority(), composition_pilot()), (phase_authority(), phase_pilot()))
         for i, (record, args) in enumerate(cases):
             own = subject.WorkEnvelope(record)
             for j, (other, other_args) in enumerate(cases):
@@ -359,6 +370,67 @@ class CompositionWorkEnvelopeTests(unittest.TestCase):
             with self.subTest(budget=budget), self.assertRaises(subject.WorkEnvelopeError): own.validate_native_job(budget)
         self.assertTrue(own.validate_native_job(subject.GIB//2, pilot_verified=True))
         self.assertTrue(subject.WorkEnvelope(authority()).validate_native_job(subject.GIB//2))
+
+
+class PhaseWorkEnvelopeTests(unittest.TestCase):
+    def test_phase_is_a_distinct_sole_worker_with_identical_reviewed_actor_caps(self):
+        own = subject.WorkEnvelope(phase_authority())
+        self.assertTrue(own.validate_pilot(**phase_pilot()))
+        self.assertEqual((own.max_job, own.max_resident, own.max_timeout, own.profile.threads),
+            (21*subject.GIB//4, 3*subject.GIB, 300, 2))
+        self.assertEqual(own.worker_runtime, 'blender')
+        self.assertTrue(own.profile.allocation_log)
+        self.assertTrue(own.profile.gpu_scope)
+        self.assertTrue(own.profile.requires_scoped_job)
+        self.assertEqual(own.profile.workers,
+            {'runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py'})
+        self.assertEqual(subject.ACTOR_ALLOWED_WORKERS,
+            {'runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py'})
+
+    def test_phase_schema_stage_keys_and_required_logging_are_exact(self):
+        records = [dict(phase_authority(), schema=actor_authority()['schema']),
+            dict(phase_authority(), stage='actor-single-film'),
+            dict(actor_authority(), stage='actor-single-phase'),
+            dict(phase_authority(), stage='actor-full-bank'),
+            dict(phase_authority(), workerRuntime='blender'), dict(phase_authority(), fullBank=True)]
+        for key in phase_authority():
+            row=phase_authority();row.pop(key);records.append(row)
+        for value in (False, 0, 1, None, 'true'):
+            records.append(dict(phase_authority(), cyclesAllocationLog=value))
+        for row in records:
+            with self.subTest(row=row), self.assertRaises(subject.WorkEnvelopeError): subject.WorkEnvelope(row)
+
+    def test_phase_caps_and_roles_cannot_be_widened_or_coerced(self):
+        own=subject.WorkEnvelope(phase_authority())
+        for changes in (dict(budget=21*subject.GIB//4+1), dict(resident=3*subject.GIB+1), dict(timeout=300.01),
+                dict(blender_threads=True), dict(blender_threads=1), dict(cycles_allocation_log=False),
+                dict(cycles_allocation_log=1), dict(physical_prestart_credit=True), dict(bank_capability=object()),
+                dict(worker_runtime='python'), dict(worker_sha256='0'*64)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**phase_pilot(**changes))
+        for field,value in (('maxJobBytes',21*subject.GIB//4+1),('maxResidentBytes',3*subject.GIB+1),
+                ('maxTimeoutSeconds',300.01),('blenderThreads',1)):
+            with self.subTest(field=field), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(phase_authority(),**{field:value}))
+
+    def test_phase_native_job_requires_fresh_scoped_supervisor_at_every_fitting_budget(self):
+        own=subject.WorkEnvelope(phase_authority())
+        for budget in (1,subject.GIB//2,4*subject.GIB,21*subject.GIB//4):
+            with self.subTest(budget=budget), self.assertRaises(subject.WorkEnvelopeError): own.validate_native_job(budget)
+        self.assertTrue(own.validate_native_job(21*subject.GIB//4,pilot_verified=True))
+        for value in (None,0,1,'true'):
+            with self.subTest(value=value), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_native_job(1,pilot_verified=value)
+
+    def test_phase_authority_detaches_sha_and_can_only_narrow_the_single_path(self):
+        row=phase_authority();own=subject.WorkEnvelope(row)
+        row['allowedWorkers'][0]['sha256']='0'*64
+        self.assertTrue(own.validate_pilot(**phase_pilot()))
+        with self.assertRaises(TypeError): own.workers['foreign.py']='6'*64
+        for name in ('catalogue_slice_probe.py','action_export.py','catalogue_gpu_probe.py'):
+            path='runtime/cataphract-fast-export-20261102/'+name
+            with self.subTest(path=path),self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(phase_authority(),allowedWorkers=[dict(path=path,sha256='6'*64)]))
 
 
 if __name__ == "__main__": unittest.main()
