@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T18:26:39.916797+00:00",
+  "recordedUtc": "2026-11-05T18:37:31.792671+00:00",
   "reason": "Only the reviewed bounded two-phase real action-export qualification is released. One controlled logical pause; no artificial RAM pressure, full-bank export or installation.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "38bfed4dd569f7bb2b83f552b495b04903556d91",
+  "authoritySource": "ea14a282d5f4971b154da7c52ccd22637b20e4c2",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "metadataOracle": {
@@ -90,7 +90,11 @@
     "metadataSourcePeer": "adaptive_metadata_source/peer_review/AUTHORITY_SOURCE_REVIEW.json",
     "metadataSourcePeerSha256": "c31f1c7976d0e57ae1050775152bed3d8fc544f9c206ca9493c17851c0801c53",
     "metadataQueuePeer": "catalogue_frontend_source/QUEUE_METADATA_SOURCE_REVIEW.json",
-    "metadataQueuePeerSha256": "fe6eb78994f11f6a208bd203828ffbd27ff31042b0b4d0d03228db321916bed9"
+    "metadataQueuePeerSha256": "fe6eb78994f11f6a208bd203828ffbd27ff31042b0b4d0d03228db321916bed9",
+    "preStartLeasePeer": "prestart_lease_peer_source/SOURCE_REVIEW.json",
+    "preStartLeasePeerSha256": "0226bc41a9fe47e0e8c7d5783693b4eda6960c8acf4f9870b3d035640507b206",
+    "failedPreStartRunClosedAudit": "adaptive_export_20261105T182704Z/CLOSED_AUDIT.json",
+    "failedPreStartRunClosedAuditSha256": "886da59eefe6985aa975f4aaf2e089f6ee62d4e9678f88ce2341520b685dfa37"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields fail closed and require later source correction.",
