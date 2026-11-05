@@ -1,0 +1,476 @@
+"""Real adaptive supervisor/parser; fake host, child and Job boundaries only.
+
+No worker, native Job, process, telemetry query or memory pressure is launched.
+Every authority document belongs to a disposable synthetic repository root.
+"""
+from contextlib import ExitStack
+from copy import deepcopy
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import pressure_gate
+from test_supervise import Boundary, subject
+
+
+HERE = Path(__file__).resolve().parent
+MIB, GIB = 2**20, 2**30
+WORKER = "runtime/cataphract-fast-export-20261102/adaptive_control_probe.py"
+
+
+class AdaptiveBoundary(Boundary):
+    """Fresh synthetic observations include the assigned preSTART child."""
+    def __init__(self, root):
+        super().__init__(root)
+        self.available = 17*GIB
+        self.runtime_available = self.runtime_commit = None
+        self.runtime_stale = False
+        self.current_ws, self.job_peak = 16*MIB, 16*MIB
+        self.counter_reads = []
+        self.runtime_hook = None
+        self.ack_mode, self.ack_edit = "valid", None
+        self.request_seen = None
+        self.close_error = False
+        self.supervised = None
+
+    def snapshot(self):
+        # The real policy deliberately rejects reused host/owned timestamps.
+        self.now += .01
+        value = super().snapshot()
+        value["availablePhysical"] = self.available
+        if (self.root/"run/START").exists():
+            if self.runtime_available is not None:
+                value["availablePhysical"] = self.runtime_available
+            if self.runtime_commit is not None:
+                value["processAvailableCommit"] = self.runtime_commit
+                value["systemAvailableCommit"] = self.runtime_commit
+                value["systemCommitTotal"] = value["systemCommitLimit"]-self.runtime_commit
+            if self.runtime_stale:
+                value["monotonicSeconds"] = self.now-2.
+        return value
+
+    def counters(self, child):
+        assert child is self.child and "assigned" in self.events
+        started = (self.root/"run/START").exists()
+        self.counter_reads.append(dict(started=started, seconds=self.now, ws=self.current_ws))
+        if started and self.runtime_hook is not None:
+            operation, self.runtime_hook = self.runtime_hook, None
+            operation()
+        # Deliberately distinct values: parent private/peak WS must not replace
+        # fresh own WS or the separate conservative whole-Job peak charge.
+        return dict(ws=self.current_ws, peak_ws=48*MIB, private=32*MIB, peak_commit=40*MIB)
+
+    def job(self, budget):
+        result = super().job(budget)
+        usage, close = result.usage, result.close
+        def bounded_usage():
+            return dict(usage(), peakJobCommitBytes=self.job_peak,
+                priorityClass=subject.subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        def owned_close():
+            close()
+            if self.close_error:
+                raise RuntimeError("injected owned Job close failure")
+        result.usage, result.close = bounded_usage, owned_close
+        return result
+
+    def acknowledge(self):
+        token = self.root/"run/START"
+        gate = pressure_gate.PressureGate.from_start(token, allowed_root=self.root,
+            pid=self.child.pid, parent_pid=os.getpid())
+        try:
+            gate.poll("after_owned_chunk")
+        except pressure_gate.CooperativeMemoryYield:
+            pass
+        else:
+            raise AssertionError("A published pressure request must latch a real gate yield")
+        value = gate.acknowledge_cleanup(dict(complete=True, remaining_owned_resources=0, errors=[]))
+        if self.ack_edit is not None:
+            self.ack_edit(value)
+            (self.root/"run/MEMORY_QUIESCED.json").write_text(json.dumps(value), encoding="utf8")
+
+    def sleep(self, seconds):
+        assert 0 <= seconds <= .1
+        self.now += max(seconds, .001)
+        request = self.root/"run/MEMORY_PRESSURE.json"
+        if request.exists():
+            if self.request_seen is None:
+                self.request_seen = json.loads(request.read_text())
+                if self.ack_mode == "valid":
+                    self.acknowledge()
+                    self.child.code = 0
+                elif self.ack_mode == "exit_without_ack":
+                    self.child.code = 0
+            # A stalled worker neither ACKs nor exits; the parent grace is finite.
+        elif self.normal:
+            self.child.code = 0
+
+
+class AdaptiveSupervisorTests(unittest.TestCase):
+    def setUp(self):
+        subject.WORK.mkdir(parents=True, exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(prefix="supervisor-adaptive-test-", dir=subject.WORK)
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.fast = self.root/"runtime/cataphract-fast-export-20261102"
+        self.fast.mkdir(parents=True)
+        self.work = self.root
+        self.worker = self.root/WORKER
+        self.worker.write_text("# Explicit source-fake worker; never executed.\n", encoding="utf8")
+        self.hold_path = self.root/"OWNED_HOLD.json"
+        self.hold = dict(schema="cat-export-resource-safety-hold/1", active=False,
+            workEnvelope=dict(schema="cat-adaptive-cpu-work-envelope/1", stage="adaptive-cpu-control",
+                maxJobBytes=128*MIB, maxResidentBytes=64*MIB, maxTimeoutSeconds=30.,
+                blenderThreads=1, allowedWorkers=[dict(path=WORKER,
+                    sha256=hashlib.sha256(self.worker.read_bytes()).hexdigest())]),
+            adaptiveMemory=dict(enabled=True,
+                policySha256=hashlib.sha256((HERE/"adaptive_memory.py").read_bytes()).hexdigest(),
+                pressureGateSha256=hashlib.sha256((HERE/"pressure_gate.py").read_bytes()).hexdigest()))
+        self.save_hold()
+        stack = ExitStack(); self.addCleanup(stack.close)
+        for owner, name, value in ((subject, "ROOT", self.root), (subject, "HERE", self.fast),
+                (subject, "WORK", self.work), (subject.resource_safety, "HOLD_PATH", self.hold_path),
+                (subject, "ADAPTIVE_POLICY_PATH", HERE/"adaptive_memory.py"),
+                (subject, "PRESSURE_GATE_PATH", HERE/"pressure_gate.py")):
+            stack.enter_context(patch.object(owner, name, value))
+        # The fake run is below the real parser's synthetic owned WORK root.
+        self.boundary = AdaptiveBoundary(self.root)
+
+    def save_hold(self):
+        self.hold_path.write_text(json.dumps(self.hold), encoding="utf8")
+
+    def supervisor(self, **changes):
+        args = dict(job_gib=1/8, resident_gib=1/16, timeout=30., blender_threads=1,
+            adaptive_memory=True, probe=self.boundary, windows=self.boundary,
+            job_factory=self.boundary.job, spawn=self.boundary.spawn,
+            clock=lambda: self.boundary.now, sleep=self.boundary.sleep,
+            pin=lambda path: dict(path=str(path)))
+        # The pin boundary is synthetic; production Git/source pinning is not
+        # bypassed by a fake authority or by invoking an actual subprocess.
+        args.update(changes)
+        result = subject.PilotSupervisor(self.root/"run", self.worker, **args)
+        self.boundary.supervised = result
+        return result
+
+    def run_case(self, **changes):
+        return self.supervisor(**changes).run_pilot()
+
+    def assert_before_probe(self):
+        self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))
+        self.assertFalse((self.root/"run").exists())
+        self.assertEqual(self.boundary.events, [])
+
+    def assert_retired(self, record):
+        self.assertTrue(self.boundary.closed)
+        self.assertTrue(record["ownedJobCloseCompleted"])
+        self.assertEqual(record["cleanupErrors"], [])
+
+    def test_real_stage_parser_enforces_exact_caps_and_worker_before_probe(self):
+        cases = (dict(job_gib=1/8+1/GIB), dict(resident_gib=1/16+1/GIB),
+            dict(timeout=30.01), dict(blender_threads=2), dict(cycles_allocation_log=True),
+            dict(physical_prestart_credit=True), dict(bank_capability=object()))
+        for change in cases:
+            with self.subTest(change=change), self.assertRaises((ValueError, RuntimeError)):
+                self.supervisor(**change)
+            self.assert_before_probe()
+        self.worker.write_text("# Changed after exact authority.\n", encoding="utf8")
+        with self.assertRaises((ValueError, RuntimeError)):
+            self.supervisor()
+        self.assert_before_probe()
+
+    def test_adaptive_mode_requires_strict_boolean_and_exact_enabled_hash_authority(self):
+        original = deepcopy(self.hold)
+        for invalid in (None, 0, 1, "true"):
+            with self.subTest(flag=invalid), self.assertRaises((ValueError, RuntimeError)):
+                self.supervisor(adaptive_memory=invalid)
+            self.assert_before_probe()
+        for field, value in (("enabled", False), ("enabled", 1), ("policySha256", "0"*64),
+                ("pressureGateSha256", "0"*64), ("extra", True)):
+            self.hold = deepcopy(original); self.hold["adaptiveMemory"][field] = value; self.save_hold()
+            with self.subTest(field=field, value=value), self.assertRaises((ValueError, RuntimeError)):
+                self.supervisor()
+            self.assert_before_probe()
+        self.hold = deepcopy(original); del self.hold["adaptiveMemory"]; self.save_hold()
+        with self.assertRaises((ValueError, RuntimeError)):
+            self.supervisor()
+        self.assert_before_probe()
+
+    def test_active_or_mismatched_stage_never_reaches_probe_or_spawn(self):
+        original = deepcopy(self.hold)
+        for change in ("active", "schema", "worker"):
+            self.hold = deepcopy(original)
+            if change == "active": self.hold["active"] = True
+            if change == "schema": self.hold["workEnvelope"]["schema"] = "cat-tiny-cpu-work-envelope/1"
+            if change == "worker": self.hold["workEnvelope"]["allowedWorkers"][0]["path"] = WORKER.replace("adaptive_control", "pose_mesh")
+            self.save_hold()
+            with self.subTest(change=change), self.assertRaises((ValueError, RuntimeError)):
+                self.supervisor()
+            self.assert_before_probe()
+
+    def test_worker_and_authority_cannot_both_change_after_constructor(self):
+        pilot = self.supervisor()
+        self.worker.write_text("# Different source-fake worker for a later session.\n", encoding="utf8")
+        self.hold["workEnvelope"]["allowedWorkers"][0]["sha256"] = hashlib.sha256(self.worker.read_bytes()).hexdigest()
+        self.save_hold()
+        with self.assertRaisesRegex(ValueError, "identities cannot change"):
+            pilot.run_pilot()
+        self.assert_before_probe()
+
+    def test_helper_and_authority_cannot_both_change_while_old_policy_is_loaded(self):
+        original = deepcopy(self.hold)
+        for name, global_name, field in (("adaptive_memory.py", "ADAPTIVE_POLICY_PATH", "policySha256"),
+                ("pressure_gate.py", "PRESSURE_GATE_PATH", "pressureGateSha256")):
+            self.hold = deepcopy(original); self.save_hold()
+            owned = self.fast/name
+            raw = (HERE/name).read_bytes(); owned.write_bytes(raw)
+            with self.subTest(helper=name), patch.object(subject, global_name, owned):
+                pilot = self.supervisor()
+                owned.write_bytes(raw+b"\n# A new helper identity requires a new session.\n")
+                self.hold["adaptiveMemory"][field] = hashlib.sha256(owned.read_bytes()).hexdigest()
+                self.save_hold()
+                with self.assertRaisesRegex(ValueError, "identities cannot change"):
+                    pilot.run_pilot()
+                self.assert_before_probe()
+
+    def test_start_is_exact_session_bound_python_and_follows_assignment(self):
+        before = dict(os.environ)
+        record = self.run_case()
+        self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        token = json.loads((self.root/"run/START").read_text())
+        self.assertEqual(token, record["startToken"])
+        adaptive = token["adaptiveMemory"]
+        self.assertEqual(set(adaptive), {"schema", "session"})
+        self.assertEqual(adaptive["schema"], "cat-adaptive-start/1")
+        self.assertIsNotNone(re.fullmatch("[0-9a-f]{32}", adaptive["session"]))
+        self.assertEqual((token["jobCommitLimitBytes"], token["blenderThreads"], token["workerRuntime"]),
+            (128*MIB, 1, "python"))
+        self.assertEqual(self.boundary.commands[0][1:3], ["-I", "-B"])
+        self.assertNotIn("--background", self.boundary.commands[0])
+        self.assertTrue(all(row["started"] for row in self.boundary.counter_reads))
+        self.assertTrue(any(row["started"] for row in self.boundary.counter_reads))
+        self.assertEqual(self.boundary.events[:3], ["configured", "assigned", "affinity"])
+        self.assertEqual(record["finalJob"]["peakJobCommitBytes"], 16*MIB)
+        self.assertFalse((self.root/"run/MEMORY_PRESSURE.json").exists())
+        self.assert_retired(record)
+        self.assertEqual(dict(os.environ), before)
+
+    def test_adaptive_admission_uses_bounded_growth_instead_of_static_eight_gib_floor(self):
+        self.boundary.available = 5*GIB
+        record = self.run_case()
+        self.assertTrue(record["startedTokenIssued"])
+        self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assert_retired(record)
+
+    def test_bootstrap_charges_whole_job_peak_plus_full_declared_growth_before_spawn(self):
+        self.boundary.job_peak = 80*MIB
+        record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertIn("adaptive-admission-deferred", record["reason"])
+        self.assertEqual(self.boundary.spawned, 0)
+        self.assertFalse(record["startedTokenIssued"])
+        self.assertEqual(record["finalJob"]["peakJobCommitBytes"], 80*MIB)
+        self.assert_retired(record)
+
+    def test_runtime_uses_current_ws_target_and_zero_additional_commit_growth(self):
+        self.boundary.current_ws = 64*MIB
+        self.boundary.runtime_available = 4*GIB
+        self.boundary.runtime_hook = lambda: setattr(self.boundary, "job_peak", 96*MIB)
+        record = self.run_case()
+        self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertFalse((self.root/"run/MEMORY_PRESSURE.json").exists())
+        self.assertEqual(record["finalJob"]["peakJobCommitBytes"], 96*MIB)
+        decision = record["adaptiveMemory"]["lastDecision"]
+        self.assertEqual(decision["physical_growth_bytes"], 0)
+        self.assertEqual(decision["projected_available_physical_bytes"], 4*GIB)
+        self.assertEqual(decision["projected_job_commit_bytes"], 96*MIB)
+        self.assert_retired(record)
+
+    def test_default_off_keeps_static_reserve(self):
+        self.boundary.available = 5*GIB
+        record = self.run_case(adaptive_memory=False)
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertFalse(record["startedTokenIssued"])
+        self.assertEqual(self.boundary.spawned, 0)
+        self.assertFalse((self.root/"run/MEMORY_PRESSURE.json").exists())
+
+    def test_default_off_normal_exit_omits_adaptive_session_and_pressure_files(self):
+        record = self.run_case(adaptive_memory=False)
+        self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertNotIn("adaptiveMemory", record["startToken"])
+        self.assertEqual(self.boundary.counter_reads, [dict(started=True,
+            seconds=self.boundary.counter_reads[0]["seconds"], ws=16*MIB)])
+        self.assertFalse((self.root/"run/MEMORY_PRESSURE.json").exists())
+        self.assert_retired(record)
+
+    def test_soft_pressure_requires_matching_gate_ack_and_clean_zero_exit(self):
+        self.boundary.runtime_available = 3*GIB
+        record = self.run_case()
+        self.assertEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertEqual(record["exitCode"], 0)
+        request = self.boundary.request_seen
+        self.assertEqual(set(request), {"schema", "session", "sequence", "reason"})
+        self.assertEqual(request["schema"], "cat-memory-pressure-request/1")
+        self.assertEqual(request["session"], record["startToken"]["adaptiveMemory"]["session"])
+        self.assertIs(type(request["sequence"]), int)
+        self.assertGreaterEqual(request["sequence"], 1)
+        ack = json.loads((self.root/"run/MEMORY_QUIESCED.json").read_text())
+        self.assertEqual(set(ack), {"schema", "status", "session", "sequence", "pid", "boundary",
+            "cleanup_report", "checkpoint", "proof_sha256", "parent_must_verify_exit"})
+        self.assertEqual((ack["session"], ack["sequence"], ack["pid"]),
+            (request["session"], request["sequence"], self.boundary.child.pid))
+        self.assert_retired(record)
+
+    def test_public_pause_event_only_requests_yield_and_cannot_credit_memory(self):
+        self.boundary.runtime_hook = lambda: self.boundary.supervised.request_cooperative_pause("host workload requested pause")
+        record = self.run_case()
+        self.assertEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertEqual(self.boundary.request_seen["reason"], "host workload requested pause")
+        self.assertEqual(record["finalJob"]["peakJobCommitBytes"], self.boundary.job_peak)
+        self.assert_retired(record)
+
+    def test_zero_exit_without_ack_is_not_successful_memory_yield(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertNotEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertEqual(record["exitCode"], 0)
+        self.assert_retired(record)
+
+    def test_missing_ack_worker_is_retired_after_three_second_grace(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "stall"
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertGreaterEqual(record["seconds"], 3.)
+        self.assertLess(record["seconds"], 4.)
+        self.assertTrue(self.boundary.request_seen)
+        self.assert_retired(record)
+
+    def test_foreign_ack_cannot_promote_clean_exit_to_yield(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_edit = lambda value: value.update(session="f"*32)
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertNotEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assert_retired(record)
+
+    def test_ack_proof_hash_is_not_substituted_for_owner_cleanup(self):
+        self.boundary.runtime_available = 3*GIB
+        def dirty(value):
+            value["cleanup_report"]["remaining_owned_resources"] = 1
+            encoded = json.dumps(dict(cleanup_report=value["cleanup_report"], checkpoint=value["checkpoint"]),
+                allow_nan=False, separators=(",", ":")).encode()
+            value["proof_sha256"] = hashlib.sha256(encoded).hexdigest()
+        self.boundary.ack_edit = dirty
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertNotEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assert_retired(record)
+
+    def test_job_close_failure_prevents_yield_even_with_valid_worker_ack(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.close_error = True
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertEqual(record["state"], "FAILED")
+        self.assertTrue(record["cleanupErrors"])
+
+    def test_valid_ack_followed_by_stop_cannot_promote_to_yield(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_edit = lambda value: (self.root/"run/STOP").write_text("stop after ACK", encoding="utf8")
+        record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertEqual(record["reason"], "owned-stop")
+        self.assertIs(record["adaptiveYielded"], False)
+        self.assertEqual(json.loads((self.root/"run/MEMORY_QUIESCED.json").read_text())["status"], "CLEANED_UP")
+        self.assert_retired(record)
+
+    def test_deadline_after_valid_ack_still_overrides_clean_exit(self):
+        self.boundary.runtime_available = 3*GIB
+        def expire(value):
+            self.boundary.now = self.boundary.supervised.deadline
+        self.boundary.ack_edit = expire
+        record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertEqual(record["reason"], "pilot-timeout")
+        self.assertIs(record["adaptiveYielded"], False)
+        self.assert_retired(record)
+
+    def test_stop_arriving_during_final_ack_validation_is_checked_again(self):
+        self.boundary.runtime_available = 3*GIB
+        pilot = self.supervisor()
+        read = pilot._pressure_protocol._read
+        def late_stop(path):
+            value = read(path)
+            if Path(path).name == "MEMORY_QUIESCED.json":
+                self.assertTrue(self.boundary.closed)
+                (self.root/"run/STOP").write_text("stop during final ACK validation", encoding="utf8")
+            return value
+        with patch.object(pilot._pressure_protocol, "_read", late_stop):
+            record = pilot.run_pilot()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertEqual(record["reason"], "owned-stop")
+        self.assertIs(record["adaptiveYielded"], False)
+        self.assert_retired(record)
+
+    def test_critical_pressure_is_fatal_even_with_external_pause_event(self):
+        self.boundary.runtime_available = GIB
+        self.boundary.runtime_hook = lambda: self.boundary.supervised.request_cooperative_pause("soft event cannot override critical")
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertNotEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertFalse((self.root/"run/MEMORY_QUIESCED.json").exists())
+        self.assert_retired(record)
+
+    def test_stale_runtime_telemetry_is_fatal_and_never_becomes_soft_yield(self):
+        self.boundary.runtime_stale = True
+        record = self.run_case()
+        self.assertNotEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertNotEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertFalse((self.root/"run/MEMORY_QUIESCED.json").exists())
+        self.assert_retired(record)
+
+    def test_reused_fresh_runtime_sample_is_fatal_without_retrying_into_admission(self):
+        self.boundary.normal = False
+        snapshot, sleep = self.boundary.snapshot, self.boundary.sleep
+        runtime_samples = []
+        def replay_once():
+            value = snapshot()
+            if (self.root/"run/START").exists():
+                if len(runtime_samples) == 1:
+                    value["monotonicSeconds"] = runtime_samples[0]["monotonicSeconds"]
+                runtime_samples.append(dict(value))
+            return value
+        def finish_if_replay_was_hidden(seconds):
+            sleep(seconds)
+            if len(runtime_samples) >= 2:
+                self.boundary.child.code = 0
+        with patch.object(self.boundary, "snapshot", replay_once), \
+                patch.object(self.boundary, "sleep", finish_if_replay_was_hidden):
+            record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertEqual(record["reason"], "adaptive-critical: reused-or-regressed-telemetry")
+        self.assertEqual(len(runtime_samples), 2)
+        age = self.boundary.now-runtime_samples[-1]["monotonicSeconds"]
+        self.assertGreater(age, 0.)
+        self.assertLess(age, 1.)
+        self.assertEqual(record["adaptiveMemory"]["lastDecision"]["mode"], "CRITICAL")
+        self.assertFalse((self.root/"run/MEMORY_PRESSURE.json").exists())
+        self.assert_retired(record)
+
+    def test_owned_stop_during_runtime_remains_fatal(self):
+        self.boundary.runtime_hook = lambda: (self.root/"run/STOP").write_text("stop", encoding="utf8")
+        record = self.run_case()
+        self.assertEqual(record["reason"], "owned-stop")
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertFalse((self.root/"run/MEMORY_QUIESCED.json").exists())
+        self.assert_retired(record)
+
+
+if __name__ == "__main__":
+    unittest.main()
