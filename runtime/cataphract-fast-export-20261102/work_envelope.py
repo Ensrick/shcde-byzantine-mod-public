@@ -30,6 +30,8 @@ TRANSPORT_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/
 REPEAT_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py",))
 COMPOSITION_MAX_JOB_BYTES, COMPOSITION_MAX_RESIDENT_BYTES, COMPOSITION_MAX_TIMEOUT_SECONDS = GIB//2, GIB//2, 75.
 COMPOSITION_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/composition_quality_probe.py",))
+ADAPTIVE_MAX_JOB_BYTES, ADAPTIVE_MAX_RESIDENT_BYTES, ADAPTIVE_MAX_TIMEOUT_SECONDS = GIB//8, GIB//16, 30.
+ADAPTIVE_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/adaptive_control_probe.py",))
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,9 @@ STAGES = MappingProxyType({
         (("cyclesAllocationLog", True),), True),
     "actor-composition-qa": StagePolicy("cat-actor-composition-qa/1", COMPOSITION_MAX_JOB_BYTES,
         COMPOSITION_MAX_RESIDENT_BYTES, COMPOSITION_MAX_TIMEOUT_SECONDS, 1, COMPOSITION_ALLOWED_WORKERS,
+        KEYS, False, worker_runtime="python"),
+    "adaptive-cpu-control": StagePolicy("cat-adaptive-cpu-work-envelope/1", ADAPTIVE_MAX_JOB_BYTES,
+        ADAPTIVE_MAX_RESIDENT_BYTES, ADAPTIVE_MAX_TIMEOUT_SECONDS, 1, ADAPTIVE_ALLOWED_WORKERS,
         KEYS, False, worker_runtime="python")})
 
 

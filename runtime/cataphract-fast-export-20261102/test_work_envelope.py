@@ -107,6 +107,89 @@ def repeat_pilot(**changes):
     return value
 
 
+def adaptive_authority():
+    return dict(schema="cat-adaptive-cpu-work-envelope/1", stage="adaptive-cpu-control",
+        maxJobBytes=128*2**20, maxResidentBytes=64*2**20, maxTimeoutSeconds=30, blenderThreads=1,
+        allowedWorkers=[dict(path="runtime/cataphract-fast-export-20261102/adaptive_control_probe.py", sha256="a"*64)])
+
+
+def adaptive_pilot(**changes):
+    value = dict(worker=adaptive_authority()["allowedWorkers"][0]["path"], worker_sha256="a"*64,
+        budget=128*2**20, resident=64*2**20, timeout=30, blender_threads=1, worker_runtime="python")
+    value.update(changes)
+    return value
+
+
+class AdaptiveCPUWorkEnvelopeTests(unittest.TestCase):
+    def test_isolated_python_scope_has_exact_caps_keys_and_sole_worker(self):
+        own = subject.WorkEnvelope.from_hold(hold(workEnvelope=adaptive_authority()))
+        self.assertTrue(own.validate_pilot(**adaptive_pilot()))
+        self.assertEqual((own.max_job, own.max_resident, own.max_timeout, own.profile.threads),
+            (128*2**20, 64*2**20, 30, 1))
+        self.assertEqual(own.worker_runtime, "python")
+        self.assertEqual(own.profile.keys, subject.KEYS)
+        self.assertFalse(own.profile.gpu_scope)
+        self.assertFalse(own.profile.allocation_log)
+        self.assertTrue(own.profile.requires_scoped_job)
+        self.assertEqual(own.profile.workers, {adaptive_pilot()["worker"]})
+
+    def test_schema_keys_and_positive_caps_fail_closed_without_selectors(self):
+        rows = [dict(adaptive_authority(), schema=authority()["schema"]),
+            dict(adaptive_authority(), stage="tiny-cpu-api"), dict(authority(), stage="adaptive-cpu-control"),
+            dict(adaptive_authority(), workerRuntime="python"), dict(adaptive_authority(), cyclesAllocationLog=False),
+            dict(adaptive_authority(), adaptiveMemory={})]
+        for key in adaptive_authority():
+            row = adaptive_authority(); row.pop(key); rows.append(row)
+        for field, values in {"maxJobBytes": (True, 0, 128*2**20+1),
+                "maxResidentBytes": (True, 0, 64*2**20+1), "maxTimeoutSeconds": (True, math.inf, 30.01),
+                "blenderThreads": (True, 2, 1.)}.items():
+            rows.extend(dict(adaptive_authority(), **{field:value}) for value in values)
+        for row in rows:
+            with self.subTest(row=row), self.assertRaises(subject.WorkEnvelopeError): subject.WorkEnvelope(row)
+        with self.assertRaises(subject.WorkEnvelopeError):
+            subject.WorkEnvelope.from_hold(hold(active=True, workEnvelope=adaptive_authority()))
+
+    def test_runtime_caps_hash_and_no_bank_credit_or_logging_modes(self):
+        own = subject.WorkEnvelope(adaptive_authority())
+        args = adaptive_pilot(); args.pop("worker_runtime")
+        with self.assertRaises(subject.WorkEnvelopeError): own.validate_pilot(**args)
+        for changes in (dict(budget=128*2**20+1), dict(resident=64*2**20+1), dict(timeout=30.01),
+                dict(blender_threads=2), dict(blender_threads=True), dict(worker_runtime="blender"),
+                dict(worker_runtime=None), dict(cycles_allocation_log=True), dict(cycles_allocation_log=0),
+                dict(bank_capability=False), dict(bank_capability=object()), dict(physical_prestart_credit=True),
+                dict(physical_prestart_credit=0), dict(worker_sha256="0"*64)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**adaptive_pilot(**changes))
+
+    def test_fresh_exact_supervisor_scope_is_required_at_every_job_size(self):
+        own = subject.WorkEnvelope(adaptive_authority())
+        for budget in (1, 64*2**20, 128*2**20):
+            with self.subTest(budget=budget), self.assertRaises(subject.WorkEnvelopeError): own.validate_native_job(budget)
+        self.assertTrue(own.validate_native_job(128*2**20, pilot_verified=True))
+        for value in (None, 0, 1, "true"):
+            with self.subTest(value=value), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_native_job(1, pilot_verified=value)
+
+    def test_adaptive_membership_does_not_enter_any_existing_role_or_the_reverse(self):
+        own = subject.WorkEnvelope(adaptive_authority())
+        cases = ((authority(), pilot()), (gpu_authority(), gpu_pilot()), (actor_authority(), actor_pilot()),
+            (composition_authority(), composition_pilot()), (phase_authority(), phase_pilot()),
+            (transport_authority(), transport_pilot()), (repeat_authority(), repeat_pilot()))
+        for row, args in cases:
+            other = subject.WorkEnvelope(row)
+            with self.subTest(stage=row["stage"]), self.assertRaises(subject.WorkEnvelopeError):
+                other.validate_pilot(**dict(args, worker=adaptive_pilot()["worker"], worker_sha256="a"*64))
+            with self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(row, allowedWorkers=adaptive_authority()["allowedWorkers"]))
+            with self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**adaptive_pilot(worker=args["worker"], worker_sha256=args["worker_sha256"]))
+            with self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(adaptive_authority(), allowedWorkers=row["allowedWorkers"]))
+        for path in ("../adaptive_control_probe.py", adaptive_pilot()["worker"].upper(), "action_export.py"):
+            with self.subTest(path=path), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(adaptive_authority(), allowedWorkers=[dict(path=path, sha256="a"*64)]))
+
+
 class WorkEnvelopeTests(unittest.TestCase):
     def test_only_complete_released_authority_and_exact_boundaries_admit(self):
         envelope = subject.WorkEnvelope.from_hold(hold())
