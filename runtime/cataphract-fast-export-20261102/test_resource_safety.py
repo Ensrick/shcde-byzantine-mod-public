@@ -48,6 +48,10 @@ class HoldTests(unittest.TestCase):
                         hold.write_bytes(raw)
                         with self.assertRaises(safety.ResourceSafetyError): safety.require_released_hold()
                 hold.write_text(json.dumps(dict(schema='cat-export-resource-safety-hold/1',active=False)))
+                with self.assertRaises(safety.ResourceSafetyError): safety.require_released_hold()
+                from test_work_envelope import authority
+                hold.write_text(json.dumps(dict(schema='cat-export-resource-safety-hold/1',active=False,
+                    workEnvelope=authority())))
                 self.assertIs(safety.require_released_hold()['active'],False)
 
 

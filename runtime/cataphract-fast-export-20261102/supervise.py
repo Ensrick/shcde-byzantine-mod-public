@@ -42,6 +42,7 @@ CYCLES_ALLOCATION_LOG_ARGS = ('--debug-cycles', '--verbose', '3')
 ACCOUNTING_PATH = Path(__file__).resolve().with_name('prestart_accounting.py')
 MAX_ACCOUNTING_AGE_SECONDS = 1.
 MAX_ACCOUNTING_SOURCE_BYTES = 256*1024
+MAX_WORKER_SOURCE_BYTES = 256*1024
 
 
 def source_pin(path):
@@ -92,7 +93,7 @@ class CappedJobLimits:
 
 class CappedJob(CappedJobLimits, support.OwnedJob):
     def __init__(self, budget):
-        resource_safety.require_released_hold()
+        resource_safety.load_work_envelope(resource_safety.require_released_hold()).validate_job(budget)
         super().__init__()
         self._configure_limits(budget, AFFINITY)
 
@@ -146,17 +147,32 @@ class PilotSupervisor:
         self.probe, self.windows, self.job_factory, self.spawn = probe, windows, job_factory, spawn
         self.clock, self.sleep, self.pin = clock, sleep, pin
         self.bank_capability=bank_capability
+        self.validate_work_envelope()
         if bank_capability is not None:
             from action_pilot import FiniteBankCapability
             if type(bank_capability) is not FiniteBankCapability:
                 raise ValueError('Only the reviewed finite bank capability is permitted')
             bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
 
+    def validate_work_envelope(self):
+        """Fresh authority and bounded current worker bytes before native work."""
+        hold = resource_safety.require_released_hold()
+        authority = resource_safety.load_work_envelope(hold)
+        with self.worker.open('rb') as stream:
+            raw = stream.read(MAX_WORKER_SOURCE_BYTES+1)
+        if not 0 < len(raw) <= MAX_WORKER_SOURCE_BYTES:
+            raise ValueError('Bounded nonempty worker source required for work envelope')
+        authority.validate_pilot(self.worker.relative_to(ROOT).as_posix(), hashlib.sha256(raw).hexdigest(),
+            budget=self.budget, resident=self.resident, timeout=self.timeout, blender_threads=self.blender_threads,
+            bank_capability=self.bank_capability, cycles_allocation_log=self.cycles_allocation_log,
+            physical_prestart_credit=self.physical_prestart_credit)
+        return hold['workEnvelope']
+
     def reason(self, sample, owned=None, admission=False, physical_credit=0):
         if (type(physical_credit) is not int or not 0 <= physical_credit <= self.resident
                 or physical_credit and (owned is None or not admission or not self.physical_prestart_credit)):
             raise ValueError('Only bounded owned preSTART physical credit is permitted')
-        resource_safety.require_released_hold()
+        self.validate_work_envelope()
         if self.watchdog is not None and self.watchdog.check(): return self.watchdog.reason
         if (self.run / 'STOP').exists(): return 'owned-stop'
         if self.clock() >= self.deadline: return 'pilot-timeout'
@@ -230,7 +246,7 @@ class PilotSupervisor:
                         commitRequirementBytes=self.budget+reserves['commitReserveBytes'])
 
     def run_pilot(self):
-        resource_safety.require_released_hold()
+        authority = self.validate_work_envelope()
         self.run.mkdir(parents=True, exist_ok=False)
         record = dict(schema='cat-fast-pilot-supervision/1', state='STARTING', reason=None, error=None,
                       hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
@@ -244,6 +260,7 @@ class PilotSupervisor:
                       maximumProgressGapSeconds=resource_safety.MAX_PROGRESS_GAP,
                       counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
                       installed=False, bankWriter=self.bank_capability is not None)
+        record['workEnvelope'] = authority
         child, job, samples, outputs = None, None, None, []
         cancellation, last_job, fatal = None, None, None
         began = self.clock(); self.deadline = began+self.timeout
@@ -251,6 +268,7 @@ class PilotSupervisor:
             if self.bank_capability is not None:
                 record['bankCapability']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             record['sources'] = [self.pin(path) for path in (Path(__file__).resolve(), self.worker, Path(resource_safety.__file__).resolve(),
+                                  Path(resource_safety.__file__).resolve().with_name('work_envelope.py'),
                                   SPEED/'profile_run.py', SPEED/'system_probe.py', support.LEGACY)]
             if self.physical_prestart_credit:
                 record['sources'].append(self.pin(ACCOUNTING_PATH))

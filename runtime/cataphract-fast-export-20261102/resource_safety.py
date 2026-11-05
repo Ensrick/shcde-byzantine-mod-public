@@ -10,6 +10,10 @@ from pathlib import Path
 import threading
 import time
 
+import work_envelope
+assert Path(work_envelope.__file__).resolve() == Path(__file__).resolve().with_name('work_envelope.py')
+WorkEnvelope = work_envelope.WorkEnvelope
+
 
 GIB = 2**30
 HOLD_PATH = Path(__file__).with_name('RESOURCE_SAFETY_HOLD.json')
@@ -36,6 +40,11 @@ def _invalid_constant(value):
     raise ValueError('nonfinite hold constant: '+value)
 
 
+def load_work_envelope(hold):
+    """Pure authority seam; production has no legacy or missing-caps fallback."""
+    return WorkEnvelope.from_hold(hold)
+
+
 def require_released_hold():
     """Missing, malformed, oversized or active records always prohibit work."""
     try:
@@ -49,6 +58,7 @@ def require_released_hold():
             raise ValueError('invalid hold schema/state')
         if value['active']:
             raise ResourceSafetyError('Heavy work is on desktop resource-safety HOLD; see '+str(HOLD_PATH))
+        load_work_envelope(value)
     except ResourceSafetyError:
         raise
     except Exception as error:

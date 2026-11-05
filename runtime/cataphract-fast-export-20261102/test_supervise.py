@@ -18,6 +18,38 @@ subject = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(subject)
 
 
+class SourceTestEnvelope:
+    """Explicit fake authority only; production parser never accepts its schema.
+
+    Legacy source controls exercise larger counters/defaults and optional roles.
+    All real tiny parser/caps/path/SHA gates are covered in separate controls.
+    """
+    def __init__(self, hold):
+        row = hold.get('workEnvelope', {})
+        if (hold.get('active') is not False or row.get('schema') != 'cat-source-test-work-envelope/1'
+                or set(row) != {'schema','maxJobBytes','maxResidentBytes','maxTimeoutSeconds','allowedWorkers'}
+                or row['maxJobBytes'] != 16*subject.GIB or row['maxResidentBytes'] != 16*subject.GIB
+                or row['maxTimeoutSeconds'] != 600 or type(row['allowedWorkers']) is not dict or not row['allowedWorkers']):
+            raise ValueError('Complete explicit source-test authority required')
+        self.row = row
+
+    def validate_job(self, budget):
+        if type(budget) is not int or not 0 < budget <= self.row['maxJobBytes']:
+            raise ValueError('Outside explicit source-test Job authority')
+        return True
+
+    def validate_pilot(self, worker, sha256, *, budget, resident, timeout, blender_threads, **roles):
+        self.validate_job(budget)
+        if (type(resident) is not int or not 0 < resident <= self.row['maxResidentBytes']
+                or type(timeout) not in (int,float) or not 0 < timeout <= self.row['maxTimeoutSeconds']
+                or type(blender_threads) is not int or blender_threads not in (1,2)
+                or self.row['allowedWorkers'].get(worker) != sha256
+                or set(roles) != {'bank_capability','cycles_allocation_log','physical_prestart_credit'}
+                or type(roles['cycles_allocation_log']) is not bool or type(roles['physical_prestart_credit']) is not bool):
+            raise ValueError('Outside explicit source-test pilot authority')
+        return True
+
+
 class Child:
     pid, _handle = 1234, 5678
     def __init__(self): self.code = None; self.terminated = False
@@ -98,6 +130,12 @@ class Boundary:
 
     def supervisor(self, **changes):
         worker = self.root/'worker.py'; worker.write_text('# mock worker boundary\n')
+        # Renew only this named fake authority for nested legacy test roots.
+        hold_path = subject.resource_safety.HOLD_PATH
+        hold = json.loads(hold_path.read_text())
+        if hold.get('active') is False and hold.get('workEnvelope',{}).get('schema') == 'cat-source-test-work-envelope/1':
+            hold['workEnvelope']['allowedWorkers'] = {worker.relative_to(subject.ROOT).as_posix(): subject.hashlib.sha256(worker.read_bytes()).hexdigest()}
+            hold_path.write_text(json.dumps(hold))
         args = dict(probe=self, windows=self, job_factory=self.job, spawn=self.spawn,
                     clock=lambda: self.now, sleep=self.sleep, pin=lambda path: {'path': str(path)})
         args.update(changes)
@@ -106,8 +144,16 @@ class Boundary:
 
 def install_released_hold(case, root):
     hold=root/'released_hold.json'
-    hold.write_text(json.dumps(dict(schema='cat-export-resource-safety-hold/1',active=False)))
+    # The second exact source file lets the existing bank-capability negative
+    # exercise its own canonical-worker refusal after this fake authority.
+    workers={(HERE/name).relative_to(subject.ROOT).as_posix():subject.hashlib.sha256((HERE/name).read_bytes()).hexdigest()
+        for name in ('action_export.py','view_probe.py')}
+    hold.write_text(json.dumps(dict(schema='cat-export-resource-safety-hold/1',active=False,
+        workEnvelope=dict(schema='cat-source-test-work-envelope/1',maxJobBytes=16*subject.GIB,
+            maxResidentBytes=16*subject.GIB,maxTimeoutSeconds=600,allowedWorkers=workers))))
     gate=patch.object(subject.resource_safety,'HOLD_PATH',hold);gate.start();case.addCleanup(gate.stop)
+    authority=patch.object(subject.resource_safety,'load_work_envelope',SourceTestEnvelope)
+    authority.start();case.addCleanup(authority.stop)
 
 
 class SupervisorTests(unittest.TestCase):

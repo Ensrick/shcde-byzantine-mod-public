@@ -202,7 +202,8 @@ def main():
     from assembly_probe import await_budget
     names = ("bounded_mesh_cleanup_probe.py", "bounded_mesh_cleanup.py", "mesh_ownership_probe.py",
         "pose_fanout.py", "pose_mesh_fields.py", "pose_update_channel.py", "full_catalogue_probe.py",
-        "hybrid_batch.py", "hybrid_batch_probe.py", "assembly_probe.py", "material_probe.py", "resource_safety.py")
+        "hybrid_batch.py", "hybrid_batch_probe.py", "assembly_probe.py", "material_probe.py", "resource_safety.py",
+        "work_envelope.py")
     paths = [HERE/name for name in names]
     paths += [HERE.parent/"cataphract-export-speed-20261029/system_probe.py",
         HERE.parent/"cataphract-low-memory-pilot-20261029/supervise.py"]
