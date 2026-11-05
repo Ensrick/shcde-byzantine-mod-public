@@ -164,3 +164,30 @@ current actor-only authority refuses it before dirs/query/native. A separate
 are removed; actual1280-link production proof remains the worker's job.
 No normal app closes, game installation, broad bank/GPU release or quality
 claim follows from this finite CPU authority.
+## Production compositor subset passed and independently closed
+
+Actual sourcef370b8a711850120da16a07d523e475032ffd23a CPU quality035720
+completes: C#36.357s, worker43.989s, supervisor45.868s. WholeJob peak290209792B
+under536870912B cap; minimum freephysical16487456768B, no resource/deadline/
+watchdog/errors. Python fixed-I-B/START and actual currentJob512MiB/0x2230,
+C#childexit0, ownedJobclose and Root source/input/tool/HOLD bookends pass.
+Direct C# IsProcessInJob was not sampled: inheritance is source/API-backed
+from the actual parent Job, no-breakaway flags and pinned child spawn.
+Python executable path was recorded, not its pre/post binary hash.
+
+All1280 same-volume hardlinks have actual shared-file-ID/link-count proof,
+zero copied packet bytes or changed source attributes. All651 unique packet
+files,5provider receipts and6tool/runtime identities independently rehashed.
+Pinned unchanged C# processes640packet pairs and13248 compositions:12972
+bit-exact, remaining finalRGB at most1byte; finalalpha/team masks/shadows/
+extents unchanged, rawteam/alpha/origin exact. All653 rawdepth changes and
+max0.001001358m remain visible; no universal native-depth tolerance inferred.
+Freshcoverage stays11core packets/two facings,2346fresh-influenced compositions;
+629companions/10902compositions reused. This is not a fresh592-color phase.
+
+Independent CLOSED_RUNTIME_AUDIT.json42a45102085d7ef9b93f52a54c028985091d96d00babd76b7443ff3df00dff45
+passes1567 runtime/source checks and binds the independent packet/tool/link
+audit5eead6efa776d56490a9756f2f9033f9bfe52ff98f327f2ab4b28147858860df.
+Next step is a separately bounded single original24-film/592-color phase,
+with first/subsequent timing labels only. Full1504-phase/cosmetic export,
+under45minutes, full-pool installation and desktop-freeze cause stay open.
