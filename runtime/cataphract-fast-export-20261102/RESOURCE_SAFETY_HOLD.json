@@ -1,34 +1,35 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
+  "active": false,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "STOP:090029 ordinary-versus-exact compositor FAIL includes alpha/depth/final-color regressions beyond prior baseline variation. Determine packet-mapping defect versus exact-material/cohort reuse defect before performance promotion. Source-only analysis/tiny nonpressure tests only; no native/render/export/install until separately reviewed exact diagnostic stage.",
+  "reason": "Authorize ONLY corrected ordinary originalfilm8 stagedonce/twonativejobs diagnostic. Record bounded passive metadata differences without identical-input claim. Interner and historical quality failures remainOPEN; no performance candidate/fullphase/bank/install/gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-composition-qa/1",
-    "stage": "actor-composition-qa",
-    "maxJobBytes": 536870912,
-    "maxResidentBytes": 536870912,
-    "maxTimeoutSeconds": 75,
-    "blenderThreads": 1,
+    "schema": "cat-actor-repeat-control-work-envelope/1",
+    "stage": "actor-repeat-control",
+    "maxJobBytes": 5637144576,
+    "maxResidentBytes": 3221225472,
+    "maxTimeoutSeconds": 300,
+    "blenderThreads": 2,
+    "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
-        "sha256": "675ad4501beb4caa3230b922e63417ae6ddf8267e6303299e9127335fe4f5c00"
+        "path": "runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py",
+        "sha256": "068056bb34a6111233166a133b1fa7903edaff7648c385abee3a2232e85b7cf7"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "13cabad7d2fc79c9a6a253a6e122ff137158d266",
+  "authoritySource": "6be29d1ade479d9e723fa006365964328dd06a21",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "88993117c09ad331b221671e9eca90ea9e4d9def16a94ea7612b7271b101b464",
+  "launcherPeerSha256": "193b33d7cf95c5e6931d91531f99ed88cd0d922f99f4a15af616bd805f140e88",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -64,7 +65,9 @@
   "ordinaryFailedQualityAuditSha256": "e3bb2347e9554e3067d5b005470497681237b7aad8bc1980116008545fe38e86",
   "priorPhaseAuthoritySha256": "ba4301fc5aa1a90489f250ab4b515d24859a75bd34f68259720b97eac73bf3c3",
   "phaseClosedAuditSha256": "772b45eaf8bdc9d8fe3e0a1b90fac5ac2744e7052446d8549ca7e7303698105d",
-  "ordinaryBaselineDiagnostic": true,
   "internerQualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T090029Z",
-  "internerQualityPreservationSha256": "98ebc2e2fe394dcdde7c898d7a496f60fc9e90d11a923ff56d91e96f8f73e93d"
+  "internerQualityPreservationSha256": "98ebc2e2fe394dcdde7c898d7a496f60fc9e90d11a923ff56d91e96f8f73e93d",
+  "priorInternerQualityStopSha256": "adc9a856f85ff1824ef470d0a69962365295afe126fe3aad911ac67273c0a719",
+  "failedOnOffClosedAuditSha256": "da2646a200fc479bc89f3fa6243eff65de01db6be5c85e577da6a9bd13e994f7",
+  "repeatWitnessSource": "7864fc40a05b81e039ab198616a72df92047f9f4"
 }
