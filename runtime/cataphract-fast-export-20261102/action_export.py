@@ -113,7 +113,7 @@ class ExecutedHelperWitness:
             construction_verified=self.constructed,newly_authenticated_helpers=added,source_files=dict(self.pins))
 
 
-def authorize_cooperative_memory():
+def authorize_cooperative_memory(action_readback=False):
     """Candidate role is intentionally unavailable until separately approved.
 
     A late pause can race with verified natural completion. The parent must
@@ -126,6 +126,9 @@ def authorize_cooperative_memory():
     need(type(record) is dict and record.get('stage')=='adaptive-export-phase'
          and record.get('schema')=='cat-adaptive-export-phase-work-envelope/1',
          'Explicit adaptive single-phase export role required')
+    declared=hold.get('actionReadback',False)
+    need(type(action_readback) is bool and type(declared) is bool and action_readback==declared,
+         'Adaptive action readback selection must match exact HOLD boolean')
     factor=hold.get('cyclesConcurrentStatesFactor')
     need(type(factor) is str and factor=='0.25' and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')==factor,
          'Exact adaptive Cycles state factor 0.25 HOLD and child environment required')
@@ -464,12 +467,12 @@ def main(argv=None):
          'Opt-in action readback is restricted to the existing finite lance_walk gate')
     need(not args.cooperative_memory or args.max_phases==1,'Adaptive export requires exactly one phase per worker')
     sys.path.insert(0,str(HERE))
-    if args.cooperative_memory:authorize_cooperative_memory()
+    if args.cooperative_memory:authorize_cooperative_memory(action_readback=args.action_readback)
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
     pressure_gate=None
     if args.cooperative_memory:
-        authorize_cooperative_memory()  # Renew before importing bpy/preparing actors.
+        authorize_cooperative_memory(action_readback=args.action_readback)  # Renew before importing bpy/preparing actors.
         from pressure_gate import PressureGate,_read
         pressure_gate=PressureGate.from_start(args.start_token)
         need(_read(pressure_gate.token)[0].get('jobCommitLimitBytes')==ADAPTIVE_JOB_BYTES,

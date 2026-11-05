@@ -225,7 +225,8 @@ class AdaptiveTests(unittest.TestCase):
 
     def test_cooperative_authority_renews_after_start_before_heavy_import(self):
         events=[]
-        def authority():
+        def authority(**selection):
+            self.assertEqual(selection,dict(action_readback=False))
             events.append('authority')
             if len(events)>1:raise RuntimeError('renewal refused')
         with patch.object(subject,'authorize_cooperative_memory',side_effect=authority):
@@ -297,6 +298,45 @@ class AdaptiveTests(unittest.TestCase):
                     with patch.dict(sys.modules,resource_safety=safety,material_probe=NS(await_start=start)):
                         with self.assertRaisesRegex(RuntimeError,'Exact adaptive Cycles state factor'):
                             subject.main(self.cli())
+                self.assertEqual(len(calls),1);self.assertEqual(self.captures,[])
+
+    def test_action_readback_missing_field_preserves_false_default_and_refuses_true_HOLD(self):
+        hold,calls,safety=self.factor_authority()
+        with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
+            with patch.dict(sys.modules,resource_safety=safety):
+                subject.authorize_cooperative_memory()
+                self.assertEqual(len(calls),1)
+                hold['actionReadback']=True
+                with self.assertRaisesRegex(RuntimeError,'Adaptive action readback selection'):
+                    subject.authorize_cooperative_memory()
+        self.assertEqual(len(calls),1)
+
+    def test_action_readback_requires_exact_bool_match_and_accepts_true(self):
+        hold,calls,safety=self.factor_authority()
+        with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
+            with patch.dict(sys.modules,resource_safety=safety):
+                for declared,requested in ((False,True),(True,False),(1,True),(0,False),(None,False),(True,1)):
+                    with self.subTest(declared=declared,requested=requested):
+                        hold['actionReadback']=declared
+                        with self.assertRaisesRegex(RuntimeError,'Adaptive action readback selection'):
+                            subject.authorize_cooperative_memory(action_readback=requested)
+                self.assertEqual(calls,[])
+                hold['actionReadback']=True
+                subject.authorize_cooperative_memory(action_readback=True)
+                self.assertEqual(len(calls),1)
+
+    def test_action_readback_selection_is_forwarded_and_renewed_after_START(self):
+        for requested in (False,True):
+            with self.subTest(requested=requested):
+                hold,calls,safety=self.factor_authority();hold['actionReadback']=requested
+                args=self.cli()
+                if requested:
+                    args[args.index('--action')+1]='lance_walk';args.append('--action-readback')
+                def start(path):hold['actionReadback']=not requested
+                with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
+                    with patch.dict(sys.modules,resource_safety=safety,material_probe=NS(await_start=start)):
+                        with self.assertRaisesRegex(RuntimeError,'Adaptive action readback selection'):
+                            subject.main(args)
                 self.assertEqual(len(calls),1);self.assertEqual(self.captures,[])
 
 

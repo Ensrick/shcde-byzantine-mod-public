@@ -44,7 +44,7 @@ class ShadowPreflightTests(unittest.TestCase):
             hybrid_batch_probe=NS(pin_sources=pin_sources,source_paths=lambda:[]),
             execution_inputs=NS(ExecutionInputs=execution),shadow_client=NS(ShadowClient=Client))
         with patch.dict(sys.modules,modules),patch.object(builtins,'__import__',imported):
-            with patch.object(subject,'authorize_cooperative_memory',side_effect=lambda:self.events.append('authority')):
+            with patch.object(subject,'authorize_cooperative_memory',side_effect=lambda **selection:self.events.append('authority')):
                 subject.main(self.cli())
 
     def test_wrong_runtime_refuses_after_START_before_asset_import(self):
