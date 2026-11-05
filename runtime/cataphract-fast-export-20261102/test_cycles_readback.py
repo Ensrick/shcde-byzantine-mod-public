@@ -43,6 +43,11 @@ class FakeJobs:
         self.instance = None
         self.marker = 0
         self.operator_calls = 0
+        self.inside_operator = False
+        self.callback_phase = None
+        self.native_postprocess = True
+        self.native_flags = {}
+        self.rna_identifier = subject.ENGINE_ID
         self.update_error = self.finish_error = None
         self.compositor_error = self.compositor_hook = None
         self.free_error = None
@@ -53,6 +58,14 @@ class FakeJobs:
         owner = self
 
         class Base:
+            def __getattribute__(engine, name):
+                # Named fake RNA boundary: instance values bypass class declarations.
+                if name == "bl_use_postprocess":
+                    return owner.native_flags.get(owner.callback_phase, owner.native_postprocess)
+                if name == "bl_rna":
+                    return NS(identifier=owner.rna_identifier)
+                return object.__getattribute__(engine, name)
+
             def __init__(engine):
                 owner.next_pointer += 1
                 engine._fake_pointer = owner.next_pointer
@@ -166,18 +179,26 @@ class FakeJobs:
             if self.instance is None:
                 self.instance = self.registry[subject.ENGINE_ID]()
             dg = NS(mode="RENDER", scene=self.scene)
-            self.instance.update(self.bpy.data, dg)
-            self.instance.render(dg)
-            self.instance.render_frame_finish()
-            if self.duplicate_finish:
+            self.inside_operator = True
+            try:
+                self.callback_phase = "update"
+                self.instance.update(self.bpy.data, dg)
+                self.callback_phase = "render"
+                self.instance.render(dg)
+                self.callback_phase = "finish"
                 self.instance.render_frame_finish()
-            if self.scene.render.use_compositing:
-                self.events.append("compositor")
-                if self.compositor_error:
-                    raise self.compositor_error
-                if self.compositor_hook:
-                    self.compositor_hook(self.instance._result)
-            return self.operator_result
+                if self.duplicate_finish:
+                    self.instance.render_frame_finish()
+                if self.scene.render.use_compositing:
+                    self.events.append("compositor")
+                    if self.compositor_error:
+                        raise self.compositor_error
+                    if self.compositor_hook:
+                        self.compositor_hook(self.instance._result)
+                return self.operator_result
+            finally:
+                self.inside_operator = False
+                self.callback_phase = None
 
         self.bpy = NS(context=self.context, data=NS(scenes=[self.factory, self.scene]),
                       types=NS(RenderEngine=Base),
@@ -639,6 +660,97 @@ class ManagerTests(unittest.TestCase):
         with patch.object(subject.Path, "read_bytes", side_effect=AssertionError("must not read")):
             with self.assertRaisesRegex(RuntimeError, "Pinned background"):
                 subject.official_signature(wrong, NS())
+
+
+class QualifiedManagerTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        import postprocess_capability as capability
+        from test_postprocess_capability import Fixture,SIGNATURE
+        self.capability=capability;self.signature=SIGNATURE
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.fixture=Fixture(subject.Path(self.temp.name))
+        self.root_patch=patch.object(capability,"WORK",self.fixture.root);self.root_patch.start();self.addCleanup(self.root_patch.stop)
+        self.signature_patch=patch.object(subject,"official_signature",return_value=SIGNATURE)
+        self.signature_patch.start();self.addCleanup(self.signature_patch.stop)
+        self.cap=capability.load_postprocess_capability(self.fixture.hold,SIGNATURE)
+        self.fake=FakeJobs();del self.fake.stock.bl_use_postprocess
+
+    def manager(self,**kwargs):
+        return subject.CyclesReadback(self.fake.bpy,np,self.fake.cycles,self.fake.scene,self.fake.layer,
+            diagnostic_compositor=True,postprocess_capability=self.cap,**kwargs)
+
+    def test_closed_capability_qualifies_only_missing_stock_class_attribute(self):
+        proof=subject.diagnostic_postprocess_proof(self.fake.cycles,postprocess_capability=self.cap)
+        self.assertTrue(proof["qualified"])
+        self.assertTrue(proof["stock_attribute_absent"])
+        self.assertIsNone(proof["actual_value"])
+        self.assertFalse(proof["postprocess_capability"]["actual_stock_instance_observed"])
+        self.assertFalse(subject.diagnostic_postprocess_proof(self.fake.cycles)["qualified"])
+        for value in (False,1,None,"true"):
+            self.fake.stock.bl_use_postprocess=value
+            self.assertFalse(subject.diagnostic_postprocess_proof(self.fake.cycles,postprocess_capability=self.cap)["qualified"])
+        class Refused:
+            @property
+            def bl_use_postprocess(self):raise AttributeError("declared accessor failed")
+        self.fake.cycles.CyclesRender=Refused()
+        self.assertFalse(subject.diagnostic_postprocess_proof(self.fake.cycles,postprocess_capability=self.cap)["qualified"])
+
+    def test_qualified_instances_record_actual_rna_and_read_no_files_inside_callbacks(self):
+        original=self.capability._raw
+        calls=[]
+        def read(path,expected):
+            self.assertFalse(self.fake.inside_operator)
+            calls.append(path)
+            return original(path,expected)
+        with patch.object(self.capability,"_raw",side_effect=read):
+            with self.manager() as manager:
+                for _ in range(2):
+                    fields,receipt=manager.render()
+                    self.assertEqual([row["phase"] for row in receipt["postprocess_observations"]],
+                        ["update","render","finish"])
+                    self.assertTrue(all(row["actual_value"] is True for row in receipt["postprocess_observations"]))
+                    self.assertTrue(np.isfinite(fields.rgba).all())
+                self.assertEqual(manager.stats()["postprocess_capability"],self.cap.record())
+        self.assertEqual(set(calls),set(self.cap.paths))
+        self.assertGreaterEqual(len(calls),12)
+        self.assertEqual(self.fake.events.count("official.free"),1)
+
+    def test_bad_live_instance_flag_stops_before_each_official_callback(self):
+        for phase in ("update","render","finish"):
+            for value in (False,1,None):
+                self.fake=FakeJobs();del self.fake.stock.bl_use_postprocess
+                self.fake.native_flags[phase]=value
+                with self.subTest(phase=phase,value=value),self.assertRaisesRegex(RuntimeError,"instance"):
+                    with self.manager() as manager:manager.render()
+                self.assertNotIn("official."+("finish" if phase=="finish" else phase),self.fake.events)
+                self.assertEqual(self.fake.events.count("official.free"),0 if phase=="update" else 1)
+                self.assertNotIn(subject.ENGINE_ID,self.fake.registry)
+
+    def test_instance_rna_identity_and_forged_capabilities_refuse(self):
+        self.fake.rna_identifier="FOREIGN"
+        with self.assertRaisesRegex(RuntimeError,"instance"):
+            with self.manager() as manager:manager.render()
+        for value in (True,{},object(),object.__new__(self.capability.PostprocessCapability)):
+            with self.subTest(value_type=type(value)),self.assertRaises(RuntimeError):
+                subject.CyclesReadback(self.fake.bpy,np,self.fake.cycles,self.fake.scene,self.fake.layer,
+                    diagnostic_compositor=True,postprocess_capability=value)
+        with self.assertRaises(RuntimeError):
+            subject.CyclesReadback(self.fake.bpy,np,self.fake.cycles,self.fake.scene,self.fake.layer,
+                postprocess_capability=self.cap)
+
+    def test_changed_evidence_blocks_render_and_close_before_mutation(self):
+        manager=self.manager().__enter__()
+        path=self.cap.paths[0];raw=path.read_bytes();path.write_bytes(raw+b" ")
+        try:
+            with self.assertRaises(RuntimeError):manager.render()
+            self.assertEqual(self.fake.operator_calls,0)
+            before=list(self.fake.events)
+            with self.assertRaises(RuntimeError):manager.close()
+            self.assertEqual(self.fake.events,before)
+        finally:
+            path.write_bytes(raw);manager.close()
+        self.assertNotIn(subject.ENGINE_ID,self.fake.registry)
 
 
 if __name__ == "__main__":

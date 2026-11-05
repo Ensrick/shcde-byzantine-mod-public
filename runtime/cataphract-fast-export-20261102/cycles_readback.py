@@ -43,25 +43,36 @@ def official_signature(bpy,cycles):
     return dict(build_hash="05377985c527",addon_sha256=dict(ADDON_SHA))
 
 
-def diagnostic_postprocess_proof(cycles):
+def diagnostic_postprocess_proof(cycles,*,postprocess_capability=None):
     """Describe the actual public flag without registering/creating an engine.
 
     This pure evidence helper does not infer a value from the RNA default. The
     caller must separately qualify the installed build before relying on it.
     """
     import inspect
+    capability_record=None
+    if postprocess_capability is not None:
+        from postprocess_capability import require_capability
+        capability_record=require_capability(postprocess_capability).record()
     missing=object();stock=getattr(cycles,"CyclesRender",None)
     def type_name(value):
         return (type(value).__module__+"."+type(value).__qualname__)[:192]
     proof=dict(schema="cycles-public-postprocess-proof/1",attribute="bl_use_postprocess",
         qualified=False,actual_type=None,actual_value=None,actual_value_repr=None,
         declared_descriptor_type=None,read_error_type=None,
+        stock_attribute_absent=False,postprocess_capability=capability_record,
         registration_source_ref="05377985c527e36f04c241610e7332b7828e0cdf",
         registration_source="source/blender/makesrna/intern/rna_render.cc:938-941",
         registration_mapping="Public true clears RE_USE_POSTPROCESS; no default fallback is used")
     declared=inspect.getattr_static(stock,"bl_use_postprocess",missing)
     if declared is not missing:proof["declared_descriptor_type"]=type_name(declared)
-    try:value=getattr(stock,"bl_use_postprocess",missing)
+    try:value=getattr(stock,"bl_use_postprocess")
+    except AttributeError as error:
+        if declared is missing and stock is not None:
+            proof["stock_attribute_absent"]=True
+            proof["qualified"]=capability_record is not None
+        else:proof["read_error_type"]=type_name(error)
+        return proof
     except Exception as error:
         proof["read_error_type"]=type_name(error);return proof
     if value is missing:return proof
@@ -107,8 +118,12 @@ class CyclesReadback:
     engine_id=ENGINE_ID
 
     def __init__(self,bpy,np,cycles,scene,view_layer,*,max_pixels=MAX_PIXELS,stage=None,pre_close=None,
-                 diagnostic_compositor=False):
+                 diagnostic_compositor=False,postprocess_capability=None):
         require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
+        require(diagnostic_compositor or postprocess_capability is None,"Capability is diagnostic-only")
+        if postprocess_capability is not None:
+            from postprocess_capability import require_capability
+            require_capability(postprocess_capability)
         require(type(max_pixels) is int and 0<max_pixels<=MAX_PIXELS,"Readback film bound must be1..1Mi pixels")
         require(pre_close is None or callable(pre_close),"Caller pre-close guard must be callable")
         self.bpy,self.np,self.cycles,self.scene,self.layer=bpy,np,cycles,scene,view_layer
@@ -116,6 +131,8 @@ class CyclesReadback:
         self.pre_close=pre_close;self._preclose_checked=False
         self.signature=official_signature(bpy,cycles);self.stock=cycles.CyclesRender
         self._diagnostic_compositor=diagnostic_compositor
+        self._postprocess_capability=postprocess_capability
+        if postprocess_capability is not None:postprocess_capability.recheck(self.signature)
         if diagnostic_compositor:self._postprocess_flag()
         self._thread=threading.get_ident();self._entered=self._closed=self._busy=False
         self._type=None;self._job=None;self._fields=None;self._sequence=0
@@ -127,10 +144,10 @@ class CyclesReadback:
 
     def _postprocess_flag(self):
         require(self.cycles.CyclesRender is self.stock,"Diagnostic stock Cycles class changed")
-        proof=diagnostic_postprocess_proof(self.cycles)
+        proof=diagnostic_postprocess_proof(self.cycles,postprocess_capability=self._postprocess_capability)
         require(proof["qualified"],"Diagnostic requires public stock bl_use_postprocess bool True: "+
                 str({key:proof[key] for key in ("actual_type","actual_value_repr","read_error_type")}))
-        return proof["actual_value"]
+        return True  # Explicit owned-class declaration; absent stock is never labelled an observed bool.
 
     def _check(self):
         require(threading.get_ident()==self._thread,"Readback manager belongs to its constructing thread")
@@ -139,6 +156,8 @@ class CyclesReadback:
         require(any(pointer(v)==self._layer_pointer for v in self.scene.view_layers),"Owned readback layer was replaced")
         require(registered_engine(self.bpy,"CYCLES") is self.stock,"Stock Cycles registry identity changed")
         if self._diagnostic_compositor:
+            if self._postprocess_capability is not None:
+                self._postprocess_capability.recheck(official_signature(self.bpy,self.cycles))
             self._postprocess_flag()
             if self._type is not None:
                 require(getattr(self._type,"bl_use_postprocess",None) is True,
@@ -146,6 +165,20 @@ class CyclesReadback:
         require(pointer(self.bpy.context.scene)==self._context_pointer,"Original active context scene changed")
         require(pointer(self.bpy.context.view_layer)==self._context_layer_pointer,"Original active context layer changed")
         require(self.bpy.app.background and not self.bpy.app.is_job_running("RENDER"),"Background separate render jobs required")
+
+    def _instance_postprocess(self,engine,phase):
+        if not self._diagnostic_compositor:return
+        require(self._job is not None and type(engine) is self._type
+                and registered_engine(self.bpy,ENGINE_ID) is self._type
+                and registered_engine(self.bpy,"CYCLES") is self.stock,
+                "Diagnostic actual instance/registry identity changed")
+        value=engine.bl_use_postprocess
+        require(type(value) is bool and value and engine.bl_rna.identifier==ENGINE_ID,
+                "Diagnostic actual instance postprocess bool True required")
+        rows=self._job.setdefault("postprocess_observations",[])
+        require(len(rows)<16,"Bounded instance postprocess observations exceeded")
+        rows.append(dict(phase=phase,actual_type="bool",actual_value=value,
+            class_id=id(type(engine)),registered_class_id=id(self._type),rna_identifier=engine.bl_rna.identifier))
 
     def _release(self,engine):
         handle=getattr(engine,"session",None)
@@ -172,17 +205,20 @@ class CyclesReadback:
             def update(self,data,dg):
                 before=getattr(self,"session",None)
                 try:
+                    owner._instance_postprocess(self,"update")
                     official.update(self,data,dg);owner._updates+=1
                     if not before and self.session:owner._creates+=1;owner._live.add(int(self.session))
                 except BaseException as error:owner._record_error("official.update",error);raise
             def render(self,dg):
                 try:
+                    owner._instance_postprocess(self,"render")
                     require(owner._job is not None and dg.mode=="RENDER" and pointer(dg.scene)==owner._scene_pointer,
                             "Expected owned separate render job/depsgraph")
                     official.render(self,dg);owner._renders+=1;owner._job["render_calls"]+=1
                 except BaseException as error:owner._record_error("official.render",error);raise
             def render_frame_finish(self):
                 try:
+                    owner._instance_postprocess(self,"finish")
                     require(owner._job is not None,"Unexpected render frame-finish callback")
                     official.render_frame_finish(self);owner._finishes+=1;owner._job["finish_calls"]+=1
                     require(owner._fields is None,"Duplicate native pass delivery")
@@ -249,11 +285,13 @@ class CyclesReadback:
         finally:self._job=None;self._fields=None;self._busy=False
 
     def stats(self):
-        return dict(diagnostic_compositor=self._diagnostic_compositor,
+        result=dict(diagnostic_compositor=self._diagnostic_compositor,
             constructors=self._constructors,official_updates=self._updates,native_renders=self._renders,
             official_finishes=self._finishes,created_outer_sessions=self._creates,freed_outer_sessions=self._frees,
             live_outer_session_handles=sorted(self._live),recent_jobs=list(self._recent),cleanup_errors=list(self._cleanup_errors),
             inner_session_reuse_directly_observed=False,closed=self._closed)
+        if self._postprocess_capability is not None:result["postprocess_capability"]=self._postprocess_capability.record()
+        return result
 
     def close(self):
         if self._closed:return dict(self._closed_receipt)
