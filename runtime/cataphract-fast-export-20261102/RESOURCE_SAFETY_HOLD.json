@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "Authorize ONLY CPU ordinary-OFF045009 versus material-only-ON094154 production-compositor diagnostic. Preserve identical48reference shadows and strictgates. Original237cohort trial passed Rootverified native/resource/sourceclosure; independentclosed audit pending. No historical-quality/bank/install promotion.",
+  "reason": "STOP after closed237-cohort isolation. Large core regression is removed, but strict final depth-boundary quality stillFAILS. Only source work and small nonpressure tests may continue until separately reviewed native context-control authority. No bank/full export/install/gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -76,6 +76,8 @@
     "rootOutcomeSha256": "6dcaed76340f91a2db1f484b47a4b50aef2da45e18e1c79c72536599047bf0b1",
     "receiptSha256": "be586a4c0b705f10ec58156b4e8022a89c1a21b7ee78f0a60a42489c8f9d34c5",
     "supervisionSha256": "f5838516068a685627d37271484697076000ae5b1b501b11f3b1129600437bcb",
-    "independentAuditPending": true
-  }
+    "independentAuditPending": false
+  },
+  "geometryIsolationClosedAuditSha256": "bcafd085a76bc0af1e8cafa0bf61938f75ab95d7061a4e9c0c7178d28d19cbc4",
+  "geometryIsolationQualityAuditSha256": "0def21494cfcdc19de93b9de54930e7930963b525a2399c4b4b568af1393778f"
 }

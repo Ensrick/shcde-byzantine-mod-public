@@ -180,3 +180,12 @@ that native mesh sharing is pixel-equivalent. The next default-off control keeps
 all237 original geometry cohorts while sharing145 materials, isolating the two
 changes that the rejected candidate combined. Missing socket/link flags remain
 a bounded observation proposal; no record or source-material change was made.
+
+The094154/094825 factor isolation retained237 original geometry cohorts while
+sharing145 materials. Independent raw decoding e5832e4d26cc2e05a74e7a987279608da39760bda8b43b6cd67ce79b12a29bfe
+confirmed alpha/coverage exact across all592 colors and removal of the large
+core discrepancy. Maximum core depth difference is now1mm, not73mm. This
+supports retaining original native geometry identities; it does not prove the
+underlying native-sharing defect or qualify the whole exporter. Strict final
+quality still fails RGB2338/max12 and mask276/max61; alpha/shadows/extents exact.
+All failed outputs and both source variants remain preserved.

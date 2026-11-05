@@ -317,3 +317,10 @@ core regression is real before composition; diagnostic mapping was independently
 verified. Next isolate material sharing from geometry-cohort sharing: retain
 the original237 geometry cohorts while sharing145 derived materials. This is
 an explicit default-off diagnostic, not a promoted optimization or appearance fix.
+
+The237-cohort isolation is closed and independently decoded: all alpha/coverage
+is exact again, with only the smaller depth-boundary quality failure remaining.
+Retain original geometry cohorts; do not promote the rejected188-cohort path.
+Next verify the final transform-update context with an asset-free CPU control
+before changing it. Continue to require strict final sprite gates, safe resource
+admission and full1504-phase/all-cosmetic timing; no45-minute result exists yet.

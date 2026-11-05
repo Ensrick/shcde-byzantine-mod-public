@@ -1473,3 +1473,26 @@ depth2.28881836e-5m still crossed one known millimeter boundary. Weight/team
 were exact. This covers16 horse and16 shield views, zero core; it proves neither
 intrinsic renderer nondeterminism nor the core failure's cause. Independent
 closed audit28ef4f58b35555799553fa2650bda82f48083e7a7d8428be77f4d94fe4a34f8b.
+
+## Preserved-geometry isolation, 2026-11-05
+
+Trial094154 retained237 original geometry cohorts with145 shared materials.
+All24 films/592 packets and source/ownership checks closed successfully:
+worker212.166s, supervisor225.282s, sampling8.906655s,
+peak working set2638942208B/Job4932628480B, minimum free physical14595563520B.
+Actual shader registry114→455. Independent closed audit
+bcafd085a76bc0af1e8cafa0bf61938f75ab95d7061a4e9c0c7178d28d19cbc4.
+
+Direct comparison094825 still FAILED strict quality, but independent decoding
+confirmed all592 color alpha/coverage arrays are exact again. Core RGB changes
+fell from752769 half components/max0.4140625 to560/max0.0009765625; core depth
+maximum fell from73mm to1mm. Keeping the original geometry cohorts removed the
+large observed regression; the underlying native-sharing cause is not proven.
+Final RGB2338 changed bytes/max12 and mask276/max61 remain, with exact final
+alpha/shadows/extents. These remain a blocking depth-boundary failure, not a
+quality pass. Audit0def21494cfcdc19de93b9de54930e7930963b525a2399c4b4b568af1393778f.
+
+The next tiny CPU-only control observes a context-scope concern: final pooled
+transforms use a bare current-view-layer update, whereas facing and actual
+rendering explicitly select the owned Scene. Actual context identity and its
+causal effect have not been measured. No normalization fix is applied yet.
