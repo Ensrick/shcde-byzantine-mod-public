@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-05T18:48:44.705825+00:00",
-  "reason": "Latest metadata/direct readback qualification closed without phase credit; guard used historical Job peak while host had 9.53 GiB available. Hold native export pending current accounting qualification; tiny safe counter tests permitted.",
+  "active": false,
+  "recordedUtc": "2026-11-05T19:19:09.459581+00:00",
+  "reason": "Only the reviewed bounded two-phase real action-export qualification is released. One controlled logical pause; no artificial RAM pressure, full-bank export or installation.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "ea14a282d5f4971b154da7c52ccd22637b20e4c2",
+  "authoritySource": "cd5a7a776ab31418f6952d6603d3ad451dc375b1",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "metadataOracle": {
@@ -28,13 +28,13 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "43ec4639b2611216d38c9ac1566aa10dbc667b8a4f087da954213593eae27502"
+        "sha256": "9693e6a028710c1bd6b4cc49cb57e5127dba3e6522347b91d20773c3ddb87b4d"
       }
     ]
   },
   "adaptiveMemory": {
     "enabled": true,
-    "policySha256": "ecf753ffc39943c2ca370ab8cdcef4e47878c6ef6e16fc52040918643be07d96",
+    "policySha256": "5b3d702e03479be70950764157848a6edfdf7cc6a1d526103fc6a9d6c916f2b1",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   },
   "qualificationControllerSha256": "12121c7bc8ec469c831b32ee9e7e00e1469df41f92a2fa6313b2ce017a4202f4",
@@ -94,11 +94,25 @@
     "preStartLeasePeer": "prestart_lease_peer_source/SOURCE_REVIEW.json",
     "preStartLeasePeerSha256": "0226bc41a9fe47e0e8c7d5783693b4eda6960c8acf4f9870b3d035640507b206",
     "failedPreStartRunClosedAudit": "adaptive_export_20261105T182704Z/CLOSED_AUDIT.json",
-    "failedPreStartRunClosedAuditSha256": "886da59eefe6985aa975f4aaf2e089f6ee62d4e9678f88ce2341520b685dfa37"
+    "failedPreStartRunClosedAuditSha256": "886da59eefe6985aa975f4aaf2e089f6ee62d4e9678f88ce2341520b685dfa37",
+    "currentTinyClosedAudit": "tiny_current_job_counter_20261105T190145Z/CLOSED_AUDIT.json",
+    "currentTinyClosedAuditSha256": "21b9c7489c52c556f80b91ffea035af853c58ee8ba3415647f4ddf94bead13b0",
+    "currentSupervisorPeer": "current_private_supervisor_peer/SOURCE_REVIEW.json",
+    "currentSupervisorPeerSha256": "2c6a8687f608f82ae771afb76fb13d913edcd623d46067d8818740731b516928",
+    "currentPolicyPeer": "current_private_policy_source/ROOT_SOURCE_REVIEW.json",
+    "currentPolicyPeerSha256": "4e14204cbba28112e28b414eac0c8b8c357a4d187e2efce34f27dee57298a30e",
+    "queueReloadPeer": "catalogue_frontend_source/QUEUE_RELOAD_ACCOUNTING_SOURCE_REVIEW.json",
+    "queueReloadPeerSha256": "78df0d0b777f28f6f14ddb9496be9cd19ba5098f8eb85c8c89a96f1931cd053d",
+    "residentWorkerPeer": "catalogue_frontend_source/RESIDENT_WORKER_REBASE_SOURCE_REVIEW.json",
+    "residentWorkerPeerSha256": "3ab22e961724ac2fbda891ec37dd3903125722a4443e50758b62670fd961d01b",
+    "residentCapabilityPeer": "resident_action_source/CAPABILITY_INDEPENDENT_SOURCE_REVIEW.json",
+    "residentCapabilityPeerSha256": "0a6f1d6e040f2d4d0401c65a254ccf1ace5f2d4651238781bb72028f29dce2f3",
+    "latestHistoricalPeakFailure": "adaptive_export_20261105T183754Z/CLOSED_AUDIT.json",
+    "latestHistoricalPeakFailureSha256": "5351e3e1655e7ac358c2c4fca7b53197f434a86541d07e275de9f700c9953775"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields fail closed and require later source correction.",
-    "One-phase process lifetime is qualification only; resident full-action worker remains a separate candidate.",
+    "Resident worker/capability source is default OFF; current native supervisor and queue remain one-phase qualification only.",
     "Full17-action1504-phase quality and45-minute throughput are unverified."
   ],
   "installed": false
