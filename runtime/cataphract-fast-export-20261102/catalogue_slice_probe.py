@@ -1,0 +1,417 @@
+"""One original phase96 catalogue film; Root-only future actor-stage probe.
+
+No actor reconstruction, repacking, complete phase/bank or quality certificate.
+Reuse the sealed CPU1/GPU2 snapshot, ordinary pool, direct reader and CLY codec.
+Current tiny-only authority intentionally refuses this worker before START.
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import subprocess
+import time
+import traceback
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+WORK = ROOT/"_work/cataphract-fast-export-20261102"
+sys.path.insert(0, str(HERE))
+from catalogue_gpu_probe import digest, plan_receipt, publish
+from hybrid_batch_probe import PacketSink
+
+INPUT = WORK/"full_catalogue_20261104T201802Z/numeric"
+CATALOGUE_SHA = "219fb7dea2f3bbb311dde5e179d633518f4202ce772b634504e38285d0728453"
+FRAME_SHA = "559a0fd8e9ffe8140b5e9e1e7dc4ac9ea8fec1625eb969a2bd28e56d55914108"
+MAX_JOB_BYTES, RESIDENT_BYTES, MAX_SECONDS = 21*2**28, 3*2**30, 300.
+MAX_OUTPUT_BYTES, MAX_LOG_BYTES, REPORT_RESERVE = 64*2**20, 8*2**20, 2*2**20
+GPU_NAME = "NVIDIA GeForce RTX 3080 Ti"
+SMI_PATH = Path("C:/Windows/System32/nvidia-smi.exe")
+
+
+def clock_info(name):
+    clock = time.get_clock_info(name)
+    return dict(implementation=clock.implementation, resolution=clock.resolution,
+        monotonic=clock.monotonic, adjustable=clock.adjustable)
+
+
+def need(value, message):
+    if not value: raise RuntimeError(message)
+
+
+def file_sha(path):
+    result = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(2**20), b""): result.update(block)
+    return result.hexdigest()
+
+
+def gpu_entry_check():
+    """One fresh bounded query after canonical QA/staging, before rendering."""
+    need(SMI_PATH.is_file() and not SMI_PATH.is_symlink(), "Fixed System32 GPU query executable absent")
+    binary = dict(path=str(SMI_PATH), bytes=SMI_PATH.stat().st_size, sha256=file_sha(SMI_PATH))
+    began = time.perf_counter()
+    query = subprocess.run([str(SMI_PATH), "--query-gpu=name,memory.total,memory.free,utilization.gpu",
+        "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=3,
+        creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+    need(query.returncode == 0 and len(query.stdout.encode()) <= 4096 and len(query.stderr.encode()) <= 4096,
+        "GPU entry deferred: bounded headroom query failed")
+    rows = [line.split(",") for line in query.stdout.splitlines() if line.strip()]
+    need(len(rows) == 1 and len(rows[0]) == 4, "GPU entry deferred: one exact GPU required")
+    name, total, free, util = [value.strip() for value in rows[0]]
+    total, free, util = int(total), int(free), int(util)
+    need(name == GPU_NAME and 0 < total and 8192 <= free <= total and 0 <= util <= 15,
+        "GPU entry deferred: busy GPU or insufficient coherent VRAM headroom")
+    need(file_sha(SMI_PATH) == binary["sha256"], "GPU query executable changed during entry check")
+    return dict(name=name, totalMiB=total, freeMiB=free, utilizationPercent=util,
+        seconds=time.perf_counter()-began, executable=binary, queries=1,
+        scope="One GPU-entry refresh after canonical QA; no continuous polling or reservation guarantee")
+
+
+def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE):
+    need(type(unit) is int and 0 < unit <= 2**20, "Actual bounded allocation unit required")
+    total, count = 0, 0
+    for root in (Path(out), Path(scratch)):
+        for path in root.rglob("*"):
+            need(not path.is_symlink(), "Owned output cannot contain links")
+            count += 1; need(count <= 128, "Single-film output file count exceeded")
+            if path.is_file(): total += ((path.stat().st_size+unit-1)//unit)*unit
+    for name in ("stdout.log", "stderr.log"):
+        path = Path(out).parent/name
+        if path.exists():
+            need(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_LOG_BYTES,
+                "Owned single-film native log exceeds8MiB")
+            total += ((path.stat().st_size+unit-1)//unit)*unit
+    need(total+reserve <= MAX_OUTPUT_BYTES, "Single-film allocated output exceeds64MiB")
+    return total
+
+
+def parse_native_log(raw, device_id, nonce):
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_LOG_BYTES, "Bounded current native log required")
+    need(type(nonce) is str and re.fullmatch(r"[0-9]+-[0-9]+", nonce), "Exact film log nonce required")
+    lines = raw.decode("utf8", errors="replace").splitlines()
+    begin, end = "CAT_CATALOGUE_FILM_BEGIN "+nonce, "CAT_CATALOGUE_FILM_END "+nonce
+    need(lines.count(begin) == lines.count(end) == 1 and lines.index(begin) < lines.index(end),
+        "Current single-film native log scope missing/repeated")
+    scoped = "\n".join(lines[lines.index(begin)+1:lines.index(end)])
+    events = re.findall(r"^Path tracing on: ([^\r\n]+)\r?$|^Rendered (\d+) samples in ([0-9.eE+-]+) seconds\s*$",
+        scoped, re.MULTILINE)
+    expected = GPU_NAME+" (OptiX) ["+device_id+"]"
+    need(len(events) == 2 and events[0] == (expected, "", "") and events[1][0] == ""
+        and events[1][1] == "64", "Exactly one actual OptiX64-sample render required")
+    elapsed = float(events[1][2])
+    need(math.isfinite(elapsed) and 0 < elapsed <= MAX_SECONDS
+        and "All OptiX knobs on default." in scoped and "Buffer allocate: __sbt," in scoped,
+        "Actual finite OptiX sampling/pipeline evidence absent")
+    return dict(verified=True, device=expected, samples=64, sampling_seconds=elapsed,
+        log_sha256=hashlib.sha256(raw).hexdigest(), log_bytes=len(raw), nonce=nonce,
+        scope="Native sampling only; other reported wall spans are nested and include QA/readback")
+
+
+class SlicePacketSink(PacketSink):
+    """Keep maintained CLY validation/writes; require only exact original pairs."""
+    def __init__(self, out, pairs, np, quantize):
+        need(type(pairs) is tuple and 0 < len(pairs) <= 32 and len(set(pairs)) == len(pairs),
+            "Explicit unique first-film case/facing pairs required")
+        super().__init__(out, tuple(dict.fromkeys(case for case, _ in pairs)), 96, "film0_phase96",
+            np, quantize, controls=False, mode="pbr2x")
+        self.expected = set(pairs)
+
+
+class CanonicalMeter:
+    """Per-owned-loader forwarding only; every original full guard still runs."""
+    def __init__(self, loader, stage):
+        self.loader, self.stage, self.rows = loader, stage, []
+        self.had_attribute, self.previous = "verify" in vars(loader), vars(loader).get("verify")
+        self.original, self.forward = loader.verify, self.verify
+        loader.verify = self.forward
+
+    def verify(self, *args, **kwargs):
+        ordinal, began, complete = len(self.rows)+1, time.perf_counter(), False
+        self.stage("before_full_canonical_verify", ordinal=ordinal)
+        try:
+            proof = self.original(*args, **kwargs); complete = True
+            return proof
+        finally:
+            row = dict(ordinal=ordinal, seconds=time.perf_counter()-began, complete=complete)
+            self.rows.append(row); self.stage("after_full_canonical_verify", **row)
+
+    def close(self):
+        need(self.loader.verify is self.forward, "Canonical guard forwarding was replaced")
+        if self.had_attribute: self.loader.verify = self.previous
+        else: del self.loader.verify
+        return dict(calls=len(self.rows), seconds=sum(row["seconds"] for row in self.rows), rows=self.rows,
+            guards_skipped=0, expected_successful_calls=6, forecasting_seconds_per_call=26,
+            forecast_guard_seconds=156, scope="Full immutable canonical field QA; not per-phase export cost")
+
+
+class SingleFilm:
+    def __init__(self, snapshot, out, np, stage, *, pool_factory, sink_type, encoder, quantize,
+            backend_factory, planner, check=lambda: None, gpu_entry=None):
+        self.snapshot, self.out, self.np, self.stage = snapshot, Path(out), np, stage
+        self.pool_factory, self.sink_type, self.encoder, self.quantize = pool_factory, sink_type, encoder, quantize
+        self.backend_factory, self.planner, self.check = backend_factory, planner, check
+        self.gpu_entry = gpu_entry_check if gpu_entry is None else gpu_entry
+        self.cap = self.backend = None
+        self.closed = False
+        self.nonce = str(os.getpid())+"-"+str(time.perf_counter_ns())
+        self.result = dict(schema="cat-catalogue-single-film/1", complete=False, errors=[], cleanup_errors=[],
+            phase=96, selected_plan_indices=[0], complete_phase=False, complete_bank=False,
+            quality_equivalence_verified=False, production_csharp_manifest=False, installed=False,
+            original_actor_reconstructed=False, exact_tile_materials_enabled=False, timings={}, log_nonce=self.nonce,
+            render_calls=0)
+
+    def policy(self):
+        s = self.cap.s
+        need(s.render.threads_mode == "FIXED" and s.render.threads == 2 and s.cycles.device == "GPU"
+            and s.cycles.samples == 64 and s.cycles.seed == 0 and not s.cycles.use_animated_seed
+            and not s.cycles.use_adaptive_sampling and not s.cycles.use_denoising and not s.cycles.shading_system
+            and s.cycles.filter_width == .75 and s.cycles.pixel_filter_type == "BLACKMAN_HARRIS"
+            and s.render.resolution_percentage == 100 and not s.render.use_motion_blur,
+            "Original64-sample/filter/two-thread owned render policy changed")
+        return dict(samples=64, seed=0, filter_width=.75, pixel_filter_type="BLACKMAN_HARRIS",
+            supersampling=2, threads=2, denoising=False, adaptive_sampling=False)
+
+    def plan(self):
+        cap = self.cap
+        need(cap.phase == 96 and len(cap.entry_views) == 592 and cap.max_contexts == 32
+            and cap.max_pixels == 2**20 and cap.tile_width == 1024, "Exact complete original planner limits required")
+        self.boxes = cap._boxes(list(cap.entry_views))
+        plans = self.planner(self.boxes, width=1024, max_pixels=2**20, max_entries=32)
+        need(len(plans) == 24 and sum(len(p.placements) for p in plans) == 592
+            and {e for p in plans for e, _, _ in p.placements} == set(cap.entry_views),
+            "All24 original films/592 placements required before first-film selection")
+        first = plans[0]
+        need(0 < len(first.placements) <= 32 and 0 < first.pixels <= 2**20, "Bounded first original film required")
+        self.first = plan_receipt(first)
+        self.pairs = tuple(cap.entry_views[e] for e, _, _ in first.placements)
+        need(len(set(self.pairs)) == len(self.pairs), "First-film logical views must be unique")
+        pixels = sum(self.boxes[e][2]*self.boxes[e][3] for e, _, _ in first.placements)
+        need(pixels <= first.pixels, "Original disjoint crop area exceeds first film")
+        estimate = first.pixels*28+pixels*12+20*2**20+65536
+        need(estimate < MAX_OUTPUT_BYTES, "First-film HDR/packets/log reservation exceeds64MiB")
+        self.result.update(original_plan_count=24, original_views=592, original_plan_sha256=digest([plan_receipt(p) for p in plans]),
+            first_plan=self.first, expected_views=len(self.pairs), estimated_peak_output_bytes=estimate)
+
+    def guard_plan(self, index, plan, boxes):
+        need(index == 0 and plan_receipt(plan) == self.first and dict(boxes) == self.boxes,
+            "Selected native film must equal first original packing without repacking")
+
+    def observe(self, index, plan, boxes, fields):
+        self.guard_plan(index, plan, boxes)
+        need("raw_hdr" not in self.result, "Exactly one raw full-film observation required")
+        began, np = time.perf_counter(), self.np
+        values = dict(zip(("rgba", "aid", "weight", "team"), fields))
+        rows = {}
+        for key, array in values.items():
+            shape = (plan.height, plan.width, 4) if key == "rgba" else (plan.height, plan.width)
+            need(type(array) is np.ndarray and array.dtype == np.float32 and array.shape == shape
+                and array.flags.c_contiguous and not array.flags.writeable and np.isfinite(array).all(),
+                "Actual immutable finite float32 HDR/AOV film required")
+            rows[key] = dict(shape=list(shape), dtype=array.dtype.str, bytes=array.nbytes,
+                sha256=hashlib.sha256(array).hexdigest(), minimum=float(array.min()), maximum=float(array.max()))
+        need(sum(a.nbytes for a in values.values()) <= 28*2**20, "Raw film exceeds seven float32 channels")
+        path = self.out/"FILM0_HDR.npz"
+        with path.open("xb") as stream: np.savez(stream, **values)
+        self.result["raw_hdr"] = dict(file=path.name, bytes=path.stat().st_size, sha256=file_sha(path), fields=rows,
+            hdr_rgb_maximum=float(values["rgba"][:, :, :3].max()), top_down=True, unquantized=True)
+        self.result["timings"]["raw_observer_seconds"] = time.perf_counter()-began
+        self.check()
+
+    def run(self):
+        result, began, marked = self.result, time.perf_counter(), False
+        try:
+            def stage(name, **metadata):
+                self.check()
+                if name == "pre_render": result["render_policy"] = self.policy()
+                observed = self.stage(name, **metadata)
+                if name == "pre_render":
+                    need("gpu_entry" not in result, "Single-film GPU refresh cannot repeat")
+                    try:
+                        result["gpu_entry"] = self.gpu_entry()
+                        need(result["gpu_entry"].get("queries") == 1, "One fresh GPU-entry proof required")
+                    except Exception as error:
+                        result["gpu_entry"] = dict(status="DEFERRED", error=repr(error))
+                        result["deferred_before_gpu"] = True
+                        raise
+                    self.check()
+                return observed
+            self.cap = self.pool_factory(resident=False)(self.snapshot, encoder=self.encoder, stage=stage,
+                max_contexts=32, max_pixels=2**20, tile_width=1024)
+            result["input_before"] = self.snapshot.input_proof()
+            result["source_before"] = self.cap.verify()
+            self.plan(); self.policy()
+            self.check()
+            sink = self.sink_type(self.out, self.pairs, self.np, self.quantize)
+            packet_bytes = 0
+            def consume(*arguments):
+                nonlocal packet_bytes
+                packet_bytes += len(arguments[2])
+                need(packet_bytes <= 13*2**20, "First-film CLY packet budget exceeded")
+                sink(*arguments); self.check()
+            print("CAT_CATALOGUE_FILM_BEGIN "+self.nonce, file=sys.stderr, flush=True); marked = True
+            self.backend = self.backend_factory(self.cap, "pbr2x", self.cap.verify)
+            self.backend.__enter__()
+            started = time.perf_counter()
+            stats = self.cap.stream_views(consume, mode="pbr2x", plan_indices=(0,),
+                plan_validator=self.guard_plan, field_observer=self.observe)
+            result["timings"]["stream_seconds"] = time.perf_counter()-started
+            rows = sink.finish()
+            need(len(rows) == stats["views"] == len(self.pairs) and len(stats["batches"]) == 1
+                and self.cap._render_calls == self.backend.calls == 1 and "raw_hdr" in result,
+                "Exactly one original film and all its partial case/facing packets required")
+            result.update(packets=rows, packet_bytes=packet_bytes, stats=stats, render_calls=1, experiment_complete=True)
+        except BaseException as error:
+            result["errors"].append(repr(error)); result["traceback"] = traceback.format_exc()[-16384:]
+        finally:
+            backend_closed = self.backend is None
+            if self.backend is not None:
+                try:
+                    result["backend"] = self.backend.close()
+                    backend_closed = self.backend.closed and result["backend"].get("complete") is True
+                    need(backend_closed, "Readback backend did not acknowledge cleanup")
+                except BaseException as error: result["cleanup_errors"].append("backend: "+repr(error))
+            if marked: print("CAT_CATALOGUE_FILM_END "+self.nonce, file=sys.stderr, flush=True)
+            if self.cap is not None and backend_closed and getattr(self.cap, "render_backend", None) is None:
+                try:
+                    result["source_after"] = self.cap.verify()
+                    result["input_after"] = self.snapshot.input_proof()
+                    result["pool_cleanup"] = self.cap.close()
+                    self.closed = result["pool_cleanup"].get("complete") is True and result["pool_cleanup"].get("remaining_owned_ids") == 0
+                    need(self.closed, "Pool did not acknowledge complete owned-ID cleanup")
+                except BaseException as error: result["cleanup_errors"].append("pool/source: "+repr(error))
+            if not self.closed: result["cleanup_errors"].append("Unresolved pool/backend; source close deferred")
+            result["timings"]["experiment_seconds"] = time.perf_counter()-began
+            result["complete"] = bool(result.get("experiment_complete") and self.closed and not result["errors"] and not result["cleanup_errors"])
+            result["experiment_complete"] = result["complete"]
+        return result
+
+
+def run_slice(bpy, np, out, scratch, stage, role, *, check=lambda: None):
+    from catalogue_snapshot import CatalogueSnapshot
+    from catalogue_pool import capture_class
+    from native_packet import encode, quantize_depth_mm
+    from pool_readback import DirectPoolReadback
+    from view_batch import plan_batches
+    snapshot = experiment = meter = None
+    result = dict(complete=False, errors=[], cleanup_errors=[], complete_bank=False, quality_equivalence_verified=False)
+    began = time.perf_counter()
+    try:
+        constructed = time.perf_counter()
+        snapshot = CatalogueSnapshot(bpy, np, INPUT, scratch, working_threads=2, thread_role=role)
+        result["snapshot_constructor_seconds"] = time.perf_counter()-constructed
+        need(snapshot.bundle.manifest["catalogue_sha256"] == CATALOGUE_SHA and snapshot.bundle.frame["frame_sha256"] == FRAME_SHA,
+            "Only fixed201802 canonical catalogue/frame may enter this probe")
+        result["input_files_before"] = snapshot.bundle.verify_files()
+        meter = CanonicalMeter(snapshot.loader, stage)
+        stage("before_slice_snapshot_load"); loading = time.perf_counter(); snapshot.load()
+        result["snapshot_load_seconds"] = time.perf_counter()-loading; stage("after_slice_snapshot_load")
+        experiment = SingleFilm(snapshot, out, np, stage, pool_factory=capture_class, sink_type=SlicePacketSink,
+            encoder=encode, quantize=quantize_depth_mm, backend_factory=DirectPoolReadback, planner=plan_batches, check=check)
+        result.update(experiment.run())
+    except BaseException as error:
+        result["errors"].append(repr(error)); result["traceback"] = traceback.format_exc()[-16384:]
+    finally:
+        if snapshot is not None:
+            if experiment is not None and not experiment.closed:
+                result["cleanup_errors"].append("Source owner retained while pool/backend remains unresolved")
+            else:
+                try:
+                    closing = time.perf_counter(); result["source_cleanup"] = snapshot.close()
+                    result["snapshot_close_seconds"] = time.perf_counter()-closing
+                    need(result["source_cleanup"].get("complete") is True, "Snapshot owner cleanup incomplete")
+                except BaseException as error: result["cleanup_errors"].append("snapshot: "+repr(error))
+            try: result["input_files_after"] = snapshot.bundle.verify_files()
+            except BaseException as error: result["errors"].append("input file bookend: "+repr(error))
+        if meter is not None:
+            try: result["canonical_verification"] = meter.close()
+            except BaseException as error: result["cleanup_errors"].append("guard meter restoration: "+repr(error))
+        result["seconds"] = time.perf_counter()-began
+        result["complete"] = bool(result["complete"] and not result["errors"] and not result["cleanup_errors"])
+        result["experiment_complete"] = result["complete"]
+    return result
+
+
+def authorize():
+    import resource_safety as safety
+    hold = safety.require_released_hold()
+    safety.load_work_envelope(hold).validate_pilot(Path(__file__).relative_to(ROOT).as_posix(), file_sha(__file__),
+        budget=MAX_JOB_BYTES, resident=RESIDENT_BYTES, timeout=MAX_SECONDS, blender_threads=2, cycles_allocation_log=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    for name in ("start-token", "out", "scratch"): parser.add_argument("--"+name, type=Path, required=True)
+    parser.add_argument("--source-ref", required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
+    authorize()  # Current tiny-only authority must refuse before input/START/native work.
+    split = sys.argv.index("--")
+    need(sys.argv[1:split] == ["--background", "--factory-startup", "-t", "2", "--python-exit-code", "1",
+        "--debug-cycles", "--verbose", "3", "--python", str(Path(__file__).resolve())],
+        "Exact factory-startup/CLI2/allocation-log3 native command required")
+    from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
+    from assembly_probe import await_budget
+    helpers = [HERE/name for name in ("catalogue_slice_probe.py", "catalogue_gpu_probe.py", "catalogue_snapshot.py",
+        "catalogue_pool.py", "catalogue_thread_role.py", "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py",
+        "pool_readback.py", "cycles_readback.py", "cycles_callback_probe.py", "shield_frozen_render.py",
+        "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py")]
+    pins = pin_sources(args.source_ref, paths=source_paths()+helpers)
+    budget = await_budget(args.start_token)
+    need(type(budget) is int and 0 < budget <= MAX_JOB_BYTES, "Single-film hard Job exceeds5.25GiB")
+    from catalogue_thread_role import Cpu1ToGpu2Role
+    role = Cpu1ToGpu2Role.from_start_token(args.start_token)
+    from shield_frozen_render import validate_output, DeviceScope
+    from gpu_safety_probe import allocation_unit
+    out, scratch = validate_output(args.out, args.scratch)
+    need(all(not p.is_relative_to(INPUT) and not INPUT.is_relative_to(p) for p in (out, scratch)),
+        "Protected input cannot overlap output")
+    unit = allocation_unit(out)
+    for path in (out, scratch): path.mkdir(parents=True, exist_ok=True)
+    import bpy
+    import numpy as np
+    need(bpy.app.background and bpy.app.version == (4, 4, 0) and bpy.app.build_hash == b"05377985c527",
+        "Pinned background Blender4.4.0 required")
+    sample, startup = current_memory_sampler()
+    need(sample()["job_limit_bytes"] == budget, "Actual single-film Job differs from START")
+    stage, devices = StageLog(out/"stages.jsonl", sample, max_rows=256), DeviceScope(bpy, tiny=False)
+    began = time.perf_counter()
+    def check():
+        need(time.perf_counter()-began <= MAX_SECONDS, "Single-film worker deadline reached")
+        check_output(out, scratch, unit)
+    result = dict(complete=False, errors=[], cleanup_errors=[], complete_bank=False, quality_equivalence_verified=False)
+    try:
+        selection = devices.apply()
+        active = [d for d in selection["devices"] if d["use"]]
+        need(len(active) == 1 and active[0]["type"] == "OPTIX" and active[0]["name"] == GPU_NAME,
+            "Exactly one qualified RTX3080Ti OptiX device required")
+        result = run_slice(bpy, np, out, scratch, stage, role, check=check)
+        result["gpu_selection"] = selection
+        with (out.parent/"stderr.log").open("rb") as stream:
+            raw = stream.read(MAX_LOG_BYTES+1)
+        result["native_sampling"] = parse_native_log(raw, active[0]["id"], result["log_nonce"])
+    except BaseException as error: result["errors"].append(repr(error)); result["complete"] = False
+    finally:
+        try: result["device_cleanup"] = devices.close()
+        except BaseException as error: result["cleanup_errors"].append("device: "+repr(error))
+        try:
+            loaded = [Path(m.__file__).resolve() for m in tuple(sys.modules.values())
+                if isinstance(getattr(m, "__file__", None), str) and Path(m.__file__).resolve().is_relative_to(ROOT)
+                and Path(m.__file__).suffix == ".py"]
+            pins.update(pin_sources(args.source_ref, paths=loaded))
+            need(pin_sources(args.source_ref, paths=[ROOT/name for name in pins]) == pins, "Executed slice source bookend changed")
+            result["output_allocated_bytes"] = check_output(out, scratch, unit)
+        except BaseException as error: result["errors"].append("final source/output bookend: "+repr(error))
+        result.update(source_ref=args.source_ref, source_files=pins, hard_job_bytes=budget, resident_estimate_bytes=RESIDENT_BYTES,
+            memory_startup=startup, stage_memory=stage.summary(), timing_scope="Nested QA-inclusive wall spans; native_sampling alone is sampling",
+            clock=dict(perf_counter=clock_info("perf_counter"), inherited_monotonic=clock_info("monotonic")))
+        result["complete"] = bool(result["complete"] and not result["errors"] and not result["cleanup_errors"])
+        result["experiment_complete"] = result["complete"]
+        need(len(json.dumps(result, allow_nan=False).encode()) <= REPORT_RESERVE, "Slice report exceeds2MiB reservation")
+        stage.close(); publish(out/"CATALOGUE_SLICE.json", result)
+    need(result["complete"], "Single-film diagnostic incomplete; preserve bounded evidence")
+
+
+if __name__ == "__main__": main()
