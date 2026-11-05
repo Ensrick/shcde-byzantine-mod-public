@@ -1,30 +1,30 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T02:28:52.654994+00:00",
-  "reason": "CPU fixtures closed. Only the pinned tiny synthetic GPU safety/API control is authorized; no actor, full export, legacy runner or game test.",
+  "recordedUtc": "2026-11-05T02:55:12.568527+00:00",
+  "reason": "GPU safety/API control closed. Authorize only the fixed four-Mesh CPU receipt/readback fixture; no full actor/render/GPU/export work.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-tiny-gpu-work-envelope/1",
-    "stage": "tiny-gpu-api",
-    "maxJobBytes": 4294967296,
-    "maxResidentBytes": 1342177280,
-    "maxTimeoutSeconds": 45,
-    "blenderThreads": 2,
-    "cyclesAllocationLog": true,
+    "schema": "cat-tiny-cpu-work-envelope/1",
+    "stage": "tiny-cpu-api",
+    "maxJobBytes": 536870912,
+    "maxResidentBytes": 268435456,
+    "maxTimeoutSeconds": 30,
+    "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",
-        "sha256": "91e304b4df8b0d0ea6e134693e0afa37230a55b537740a393c94f6c37e16f46a"
+        "path": "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py",
+        "sha256": "15e692d87e3faa816f485f6ada88dceae85bebb5e37b69b4b8a5568a40997018"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "e9b1296de9f20813ca5075c8756f0ce96967bfb9",
+  "authoritySource": "5e0b81604bd75f5040f07f9f29b05c03fb92f5e0",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
-  ]
+  ],
+  "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z"
 }
