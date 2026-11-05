@@ -15,20 +15,24 @@ q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
 
 
 class Fixture:
-    def __init__(self, base):
+    def __init__(self, base, *, phase=False, with_recipe=False):
         self.base, self.records, self.providers = base, {}, {}
+        self.phase, self.with_recipe, self.folders = phase, with_recipe, {}
         yellow = {1, 3, 4, 5, 6, 9, 12, 13, 14, 17, 19, 20, 21, 22}
         parts = list(q.CORES)+["horse_"+c for c in ("Bay", "Black", "IronGrey", "Chestnut", "Palomino", "White")]
         parts += [f"shield_{i:02d}"+s for i in range(23) for s in (("", "_black", "_yellow") if i in yellow else ("", "_black"))]
         parts += ["shadow_"+s+"_"+h for s in ("lamellar", "scale") for h in ("almond_kite", "sentinel_round", "long_kite")]
         assert len(parts) == 80
         for name in ("fresh", "baseline", "bank"):
-            folder = base/name; folder.mkdir()
+            folder = base/name
+            if name == "fresh" and with_recipe:
+                folder = base/("actor_phase_20261105T060000Z" if phase else "actor_slice_20261105T032401Z")/"numeric"
+            folder.mkdir(parents=True); self.folders[name] = folder
             rows = []
             for face in range(8):
                 for part in parts:
                     if name == "baseline" and part.startswith("shadow_"): continue
-                    if name == "fresh" and (face, part) not in q.FRESH: continue
+                    if name == "fresh" and (part.startswith("shadow_") or not phase and (face, part) not in q.FRESH): continue
                     # Synthetic opaque bytes for controller/links; no production decoder claim.
                     path = folder/f"f{face}_{part}.cly"
                     path.write_bytes((name+str(face)+part).encode())
@@ -36,7 +40,7 @@ class Fixture:
                         file=path.name, bytes=path.stat().st_size, sha256=q.file_sha(path))
                     rows.append(row)
             self.records[name] = rows
-        self.records["fresh"].sort(key=lambda r: q.FRESH.index((r["face"], r["part"])))
+        if not phase: self.records["fresh"].sort(key=lambda r: q.FRESH.index((r["face"], r["part"])))
         self.docs = dict(
             fresh=dict(schema="cat-catalogue-single-film/1", complete=True, experiment_complete=True,
                 quality_equivalence_verified=False, complete_phase=False, phase=96, selected_plan_indices=[0],
@@ -50,17 +54,52 @@ class Fixture:
             bank_receipt=dict(complete=True, inputs_exact=True, packet_count=640),
             supervision=dict(schema="cat-fast-pilot-supervision/1", exitCode=0, ownedJobCloseCompleted=True,
                 cleanupErrors=[], reason=None, error=None))
+        if with_recipe:
+            worker = "runtime/cataphract-fast-export-20261102/"+("catalogue_phase_probe.py" if phase else "catalogue_slice_probe.py")
+            fresh = self.docs["fresh"]
+            fresh.update(schema="cat-catalogue-original-phase/1" if phase else "cat-catalogue-single-film/1",
+                errors=[], cleanup_errors=[], complete_bank=False, complete_color_phase=phase,
+                selected_plan_indices=list(range(24)) if phase else [0], render_calls=24 if phase else 1,
+                expected_views=592 if phase else 11, original_plan_sha256=q.quality_case_recipe.PLAN_SHA,
+                source_ref="a"*40, source_files={worker: dict(sha256="b"*64)},
+                canonical_verification=dict(calls=6, guards_skipped=0, rows=[dict(complete=True) for _ in range(6)]),
+                backend=dict(complete=True, calls=24 if phase else 1, manager_cleanup=dict(complete=True)),
+                device_cleanup=dict(complete=True), input_files_before=dict(complete=True), input_files_after=dict(complete=True),
+                native_sampling=dict(verified=True, samples=64, render_calls=24 if phase else 1, samples_per_film=64),
+                fresh_color_packets=592 if phase else 11, fresh_shadow_packets=0,
+                films=[dict(index=i, state="COMPLETE", packets=25 if i < 16 else 24,
+                    native_job=dict(sequence=i+1, render_calls=1, finish_calls=1, errors=[])) for i in range(24)] if phase else [])
+            fresh["source_cleanup"]["remaining_owned_ids"] = 0
+            fresh["source_cleanup"]["native_owner"]["remaining_owned_ids"] = 0
+            self.docs["supervision"].update(argv=["Blender", "--python", str(q.ROOT/worker), "--source-ref", "a"*40,
+                "--out", str(self.folders["fresh"]), "--start-token", str(self.folders["fresh"].parent/"START")],
+                sources=[dict(path=str(q.ROOT/worker), sha256="b"*64)])
         self.refresh()
 
     def refresh(self):
         for name in ("fresh", "baseline", "bank", "bank_receipt", "supervision"):
-            path = self.base/name/"manifest.json" if name in self.records else self.base/(name+".json")
+            path = self.folders[name]/"manifest.json" if name in self.records else self.base/(name+".json")
+            if self.with_recipe and name == "fresh": path = self.folders[name]/("CATALOGUE_PHASE.json" if self.phase else "CATALOGUE_SLICE.json")
+            if self.with_recipe and name == "supervision": path = self.folders["fresh"].parent/"SUPERVISION.json"
             if name == "bank_receipt": self.docs[name]["manifest_sha256"] = self.providers["bank"][1]
             path.write_text(json.dumps(self.docs[name]), encoding="utf-8")
             self.providers[name] = path, q.file_sha(path)
 
-    def overlay(self, *, actual_links=False):
-        return q.PacketOverlay(self.providers, links=None if actual_links else SourceTestLinks())
+    def overlay(self, *, actual_links=False, recipe=None):
+        return q.PacketOverlay(self.providers, links=None if actual_links else SourceTestLinks(), recipe=recipe)
+
+    def make_recipe(self):
+        assert self.with_recipe
+        case = "phase592-phase96" if self.phase else "slice11-phase96"
+        record = dict(schema="cat-quality-case-recipe/1", recipeId=case,
+            freshReceipt=self.providers["fresh"][0].relative_to(self.base).as_posix(),
+            freshReceiptSha256=self.providers["fresh"][1], supervisionSha256=self.providers["supervision"][1],
+            sourceRef="a"*40, workerSha256="b"*64)
+        raw = json.dumps(record).encode(); sha = q.hashlib.sha256(raw).hexdigest()
+        folder = self.base/"quality_recipes"; folder.mkdir(exist_ok=True)
+        (folder/(case+"-"+sha+".json")).write_bytes(raw)
+        self.hold = dict(schema="cat-export-resource-safety-hold/1", active=False, qualityCase=dict(recipeId=case, sha256=sha))
+        return q.QualityCaseRecipe.from_hold(self.hold, work=self.base)
 
 
 class SourceTestLinks:
@@ -168,7 +207,7 @@ class Controls(unittest.TestCase):
         report["manifests"]["left"]["sha256"] = "0"*64
         with self.assertRaisesRegex(RuntimeError, "binding"): q.validate_comparison(report, paths)
 
-    def run_fake(self, *, alter=None, running=False, checkpoint=lambda: None, permit=lambda: None):
+    def run_fake(self, *, alter=None, running=False, checkpoint=lambda: None, permit=lambda: None, recipe=None):
         child, seen = FakeChild(running=running), []
         def spawn(argv, **kwargs):
             seen.append((argv, kwargs)); paths = [Path(argv[3]), Path(argv[5])]
@@ -176,7 +215,7 @@ class Controls(unittest.TestCase):
             if alter: alter(report)
             q.publish(Path(argv[7]), report)
             return child
-        result = q.QualityRun(self.fixture.overlay(), self.output, checkpoint, spawn=spawn,
+        result = q.QualityRun(self.fixture.overlay(recipe=recipe), self.output, checkpoint, spawn=spawn,
             tools=lambda _: {"fake_source_tools": "source-only"}, permit=permit).run()
         return result, child, seen
 
@@ -235,6 +274,60 @@ class Controls(unittest.TestCase):
         with patch.object(q, "parse_args", return_value=args), patch.object(q, "authorize", side_effect=RuntimeError("HOLD blocks")):
             with self.assertRaisesRegex(RuntimeError, "HOLD blocks"): q.main()
         self.assertFalse(args.out.exists()); self.assertFalse(args.start_token.exists())
+
+
+class RecipeIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="quality_case_integration_", dir=q.WORK)
+        self.base = Path(self.temp.name)
+    def tearDown(self): self.temp.cleanup()
+    def setup_case(self, phase):
+        self.fixture = Fixture(self.base, phase=phase, with_recipe=True)
+        self.output = self.base/"output"; self.output.mkdir()
+        return self.fixture.make_recipe()
+
+    def test_both_fixed_recipes_share_controller_and_unchanged_full_csharp_domain(self):
+        case = self.setup_case(False)
+        result, _, seen = Controls.run_fake(self, recipe=case, permit=lambda: case.renew(self.fixture.hold))
+        self.assertTrue(result["complete"], result)
+        self.assertEqual(result["coverage"]["fresh_color_packets"], 11)
+        self.assertEqual(result["quality_case"]["sha256"], case.recipe_sha256)
+        self.assertEqual(len(seen), 1)
+
+    def test_phase592_overlay_and_provenance_leave_only48_shadow_companions(self):
+        case = self.setup_case(True)
+        result, _, seen = Controls.run_fake(self, recipe=case, permit=lambda: case.renew(self.fixture.hold))
+        self.assertTrue(result["complete"], result)
+        self.assertEqual(result["coverage"]["fresh_color_packets"], 592)
+        self.assertEqual(result["coverage"]["reused_companions"], 48)
+        self.assertEqual(result["coverage"]["fresh_influenced_compositions"], 13248)
+        self.assertEqual(result["coverage"]["fresh_shadow_packets"], 0)
+        manifest = q.read_json(self.output/"right/manifest.json")
+        self.assertEqual((len(manifest["packets"]), manifest["provenance"]["fresh_packets"], manifest["provenance"]["reused_companions"]), (640, 592, 48))
+        self.assertFalse(result["complete_bank"] or result["quality_equivalence_verified"])
+        self.assertEqual(len(seen), 1)
+
+    def test_failed_phase_refuses_before_links_or_csharp_without_slice_fallback(self):
+        self.setup_case(True); self.fixture.docs["fresh"]["complete_color_phase"] = False; self.fixture.refresh()
+        case = self.fixture.make_recipe()
+        result, _, seen = Controls.run_fake(self, recipe=case)
+        self.assertFalse(result["complete"]); self.assertEqual(seen, [])
+        self.assertFalse((self.output/"left").exists())
+        self.assertFalse(result["coverage_verified"])
+        self.assertEqual(result["coverage"]["fresh_color_packets"], 592)
+
+    def test_switched_authority_after_materialization_blocks_child(self):
+        case = self.setup_case(True)
+        hold = dict(self.fixture.hold, qualityCase=dict(recipeId="slice11-phase96", sha256="c"*64))
+        result, _, seen = Controls.run_fake(self, recipe=case, permit=lambda: case.renew(hold))
+        self.assertFalse(result["complete"]); self.assertEqual(seen, [])
+        self.assertTrue((self.output/"right/manifest.json").is_file())
+
+    def test_changed_recipe_bookend_blocks_completion(self):
+        case = self.setup_case(True)
+        def mutate(report): case.recipe_path.write_bytes(b"{}")
+        result, _, _ = Controls.run_fake(self, recipe=case, alter=mutate)
+        self.assertFalse(result["complete"]); self.assertTrue(result["cleanup_errors"])
 
 
 if __name__ == "__main__": unittest.main()

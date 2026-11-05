@@ -1,7 +1,7 @@
-"""Finite CPU production-C# comparison of eleven fresh phase96 core packets.
+"""Finite CPU production-C# comparison of two fixed phase96 color cases.
 
 No Blender/game/GPU/assets are loaded. The unchanged comparator receives two
-complete640-packet manifests;629 right-arm packets are explicitly companions.
+complete640-packet manifests; companions and fresh coverage are explicit.
 Only the reviewed fixed Python supervisor role may release this worker.
 """
 import argparse
@@ -20,6 +20,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = ROOT / "_work/cataphract-fast-export-20261102"
 sys.path.insert(0, str(HERE))
+import quality_case_recipe
+assert Path(quality_case_recipe.__file__).resolve() == HERE/"quality_case_recipe.py"
+QualityCaseRecipe = quality_case_recipe.QualityCaseRecipe
 MAX_JOB_BYTES = RESIDENT_BYTES = 2**29
 MAX_SECONDS, MAX_REPORT_BYTES, MAX_OUTPUT_BYTES = 75., 2**20, 64*2**20
 ACTION, PHASE = "lance_walk", 96
@@ -71,6 +74,10 @@ def unique(pairs):
 def read_json(path, limit=MAX_REPORT_BYTES):
     with Path(path).open("rb") as stream: raw = stream.read(limit+1)
     need(len(raw) <= limit, "Bounded JSON extent exceeded")
+    return parse_json(raw)
+
+
+def parse_json(raw):
     return json.loads(raw, object_pairs_hook=unique,
         parse_constant=lambda value: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
 
@@ -111,23 +118,37 @@ class SharedPacketLinks:
 
 class PacketOverlay:
     """Detached complete domain; data providers are fixed by production main."""
-    def __init__(self, providers=PROVIDERS, *, links=None):
-        self.providers = dict(providers)
+    def __init__(self, providers=PROVIDERS, *, links=None, recipe=None):
+        self.recipe = recipe
+        self.providers = dict(providers) if recipe is None else recipe.providers(providers)
         self.proofs, self.files, self.left, self.right = {}, {}, {}, {}
+        self.receipt_sizes = {}
         self.links = SharedPacketLinks() if links is None else links
+
+    @property
+    def coverage(self):
+        if self.recipe is not None: return self.recipe.coverage
+        return dict(fresh_color_packets=11, reused_color_packets=581, reused_shadow_packets=48,
+            reused_companions=629, fresh_faces=[0, 7], fresh_shadow_packets=0, total_packet_pairs=640,
+            total_compositions=13248, fresh_influenced_compositions=2346, companion_only_compositions=10902)
 
     def load(self, checkpoint=lambda: None):
         data = {}
+        if self.recipe is not None:
+            self.recipe.bookend(); self.proofs[str(self.recipe.recipe_path)] = self.recipe.recipe_sha256
         for name, (path, digest) in self.providers.items():
-            checkpoint(); need(file_sha(path) == digest, "Pinned input receipt changed: "+name)
-            data[name] = read_json(path)
+            checkpoint(); reject_reparse(path)
+            limit = 2*MAX_REPORT_BYTES if name == "fresh" and self.recipe is not None and self.recipe.full_color else MAX_REPORT_BYTES
+            with path.open("rb") as stream: raw = stream.read(limit+1)
+            need(0 < len(raw) <= limit and hashlib.sha256(raw).hexdigest() == digest, "Pinned input receipt changed: "+name)
+            data[name] = parse_json(raw); self.receipt_sizes[str(path)] = len(raw)
             self.proofs[str(path)] = digest
         fresh, baseline, bank, receipt, supervision = (data[k] for k in
             ("fresh", "baseline", "bank", "bank_receipt", "supervision"))
-        need(fresh["schema"] == "cat-catalogue-single-film/1" and fresh["complete"] is True
+        need(self.recipe is not None or (fresh["schema"] == "cat-catalogue-single-film/1" and fresh["complete"] is True
             and fresh["experiment_complete"] is True and fresh["quality_equivalence_verified"] is False
             and fresh["complete_phase"] is False and fresh["phase"] == PHASE
-            and fresh["selected_plan_indices"] == [0] and fresh["render_calls"] == 1,
+            and fresh["selected_plan_indices"] == [0] and fresh["render_calls"] == 1),
             "Closed first-film diagnostic required")
         need(all(fresh[k]["complete"] is True for k in ("backend", "pool_cleanup", "source_cleanup"))
             and fresh["pool_cleanup"]["remaining_owned_ids"] == 0
@@ -145,8 +166,8 @@ class PacketOverlay:
             and receipt["inputs_exact"] is True and receipt["packet_count"] == 640
             and receipt["manifest_sha256"] == self.providers["bank"][1], "Closed full reference shadow provenance required")
         fresh_rows, old_rows, bank_rows = fresh["packets"], baseline["passes"][0]["packets"], bank["packets"]
-        need(len(fresh_rows) == fresh["expected_views"] == 11
-            and tuple((r["face"], r["case"]) for r in fresh_rows) == FRESH, "Exact original eleven first-film views required")
+        need(self.recipe is not None or (len(fresh_rows) == fresh["expected_views"] == 11
+            and tuple((r["face"], r["case"]) for r in fresh_rows) == FRESH), "Exact original eleven first-film views required")
         need(len(old_rows) == 592 and len(bank_rows) == 640, "Complete592 color /640 bank domains required")
         bank_index = {(r["face"], r["part"]): r for r in bank_rows}
         old_index = {(r["face"], r["case"]): r for r in old_rows}
@@ -154,6 +175,7 @@ class PacketOverlay:
         need(len(bank_index) == 640 and len(old_index) == 592 and len(shadows) == 48
             and set(old_index) == set(bank_index)-shadows
             and all(len({p for f, p in bank_index if f == face}) == 80 for face in range(8)), "Exact80-part/all8 domain required")
+        if self.recipe is not None: self.recipe.validate(fresh, supervision, set(old_index), FRESH)
         for key, record in bank_index.items():
             checkpoint()
             need(record["action"] == ACTION and record["phase"] == PHASE and type(key[0]) is int
@@ -176,8 +198,11 @@ class PacketOverlay:
         return self
 
     def bookend(self, checkpoint=lambda: None):
+        if self.recipe is not None: self.recipe.bookend()
         for path, digest in self.proofs.items():
-            checkpoint(); need(file_sha(path) == digest, "Provider receipt bookend changed")
+            if self.recipe is not None and path == str(self.recipe.recipe_path): continue
+            checkpoint(); need(Path(path).stat().st_size == self.receipt_sizes[path] and file_sha(path) == digest,
+                "Provider receipt bookend changed")
         for path, (size, digest) in self.files.items():
             checkpoint(); need(Path(path).stat().st_size == size and file_sha(path) == digest,
                 "Immutable linked provider packet bookend changed")
@@ -194,8 +219,10 @@ class PacketOverlay:
                 links += 1
             manifest = dict(schema="cat-low-memory-packets/1", synthetic=False, directory=str(arm.resolve()),
                 scenarios=SCENARIOS, packets=[row for _, row in records.values()],
-                provenance=dict(scope="first-film11-overlay", fresh_packets=11 if label == "right" else 0,
-                    reused_companions=629 if label == "right" else 640, complete_fresh_phase=False))
+                provenance=dict(scope=self.recipe.recipe_id if self.recipe is not None else "first-film11-overlay",
+                    recipe=self.recipe.identity if self.recipe is not None else None,
+                    fresh_packets=self.coverage["fresh_color_packets"] if label == "right" else 0,
+                    reused_companions=self.coverage["reused_companions"] if label == "right" else 640, complete_fresh_phase=False))
             path = arm/"manifest.json"; publish(path, manifest); manifests.append(path)
         self.link_receipt = dict(owned_link_names=links, shared_file_ids_verified=True, same_actual_volume=True,
             packet_payload_bytes_copied=0, source_attributes_changed=False,
@@ -260,14 +287,13 @@ class QualityRun:
         result = dict(schema="cat-actor-composition-quality/1", complete=False, errors=[], cleanup_errors=[],
             finite_overlay_quality_passed=False, complete_fresh_phase=False, complete_bank=False,
             quality_equivalence_verified=False, installed=False, gpu=False,
-            coverage=dict(fresh_color_packets=11, reused_color_packets=581, reused_shadow_packets=48,
-                reused_companions=629, fresh_faces=[0, 7], fresh_shadow_packets=0,
-                total_packet_pairs=640, total_compositions=13248, fresh_influenced_compositions=2346,
-                companion_only_compositions=10902))
+            quality_case=self.overlay.recipe.identity if self.overlay.recipe is not None else None,
+            coverage=self.overlay.coverage, coverage_verified=False)
         child, started = None, time.perf_counter()
         try:
             self.checkpoint(); result["tools_before"] = self.tools(self.checkpoint)
             self.overlay.load(self.checkpoint)
+            result["coverage_verified"] = True
             result["provider_receipts"] = self.overlay.proofs
             manifests = self.overlay.materialize(self.output, self.checkpoint)
             result["link_materialization"] = self.overlay.link_receipt
@@ -323,6 +349,7 @@ def authorize():
     resource_safety.load_work_envelope(hold).validate_pilot(Path(__file__).relative_to(ROOT).as_posix(), file_sha(__file__),
         budget=MAX_JOB_BYTES, resident=RESIDENT_BYTES, timeout=MAX_SECONDS, blender_threads=1,
         cycles_allocation_log=False, worker_runtime="python")
+    return hold
 
 
 def parse_args(argv=None):
@@ -335,12 +362,13 @@ def parse_args(argv=None):
 
 def main():
     args = parse_args()
-    authorize()  # No START/input/native/output activity under another stage or an active HOLD.
+    hold = authorize()  # No START/input/native/output activity under another stage or an active HOLD.
+    recipe = QualityCaseRecipe.from_hold(hold)
     need(sys.flags.isolated == 1 and sys.dont_write_bytecode, "Fixed Python -I -B supervisor runtime required")
     from hybrid_batch_probe import pin_sources, current_memory_sampler
     from material_probe import await_start
     paths = [HERE/name for name in ("composition_quality_probe.py", "resource_safety.py", "work_envelope.py",
-        "hybrid_batch_probe.py", "material_probe.py")]
+        "hybrid_batch_probe.py", "material_probe.py", "quality_case_recipe.py")]
     paths += [HERE.parent/"cataphract-export-speed-20261029/system_probe.py",
         HERE.parent/"cataphract-low-memory-pilot-20261029/supervise.py"]
     await_start(args.start_token)
@@ -351,7 +379,7 @@ def main():
     sample, startup = current_memory_sampler()
     need(sample()["job_limit_bytes"] == MAX_JOB_BYTES, "Actual inherited512MiB wholeJob required")
     pins = pin_sources(args.source_ref, paths=paths)  # Every git child is after assigned-Job START.
-    authorize()
+    recipe.renew(authorize())
     output = args.out.resolve()
     need(output.name == "numeric" and output.parent.parent == WORK.resolve()
         and re.fullmatch(r"composition_quality_\d{8}T\d{6}Z", output.parent.name)
@@ -372,7 +400,7 @@ def main():
         sizes = [p.stat().st_size for p in output.rglob("*") if p.is_file()]
         need(len(sizes) <= 1290 and sum((n+4095)//4096*4096 for n in sizes) <= MAX_OUTPUT_BYTES,
             "Bounded quality output exceeds64MiB/1290 files")
-    result = QualityRun(PacketOverlay(), output, checkpoint, permit=authorize).run()
+    result = QualityRun(PacketOverlay(recipe=recipe), output, checkpoint, permit=lambda: recipe.renew(authorize())).run()
     try:
         loaded = [Path(m.__file__).resolve() for m in tuple(sys.modules.values())
             if isinstance(getattr(m, "__file__", None), str) and Path(m.__file__).resolve().is_relative_to(ROOT)
@@ -382,7 +410,7 @@ def main():
     except BaseException as error: result["errors"].append("source bookend: "+repr(error)); result["complete"] = False
     result.update(source_ref=args.source_ref, source_files=pins, hard_job_bytes=MAX_JOB_BYTES,
         memory_startup=startup, maximum_observed_job_peak_commit_bytes=peak_job,
-        limits="Finite11fresh-core overlay only;629companions reused. No full freshphase/bank, rawHDR, game, full-action or author acceptance.")
+        limits="Finite supplied color-case comparison only;48shadows reused. No full fresh640frame/bank, rawHDR, game, full-action or author acceptance.")
     publish(output/"COMPOSITION_QUALITY.json", result)
     need(result["complete"], "Finite composition quality experiment incomplete; retain evidence")
 
