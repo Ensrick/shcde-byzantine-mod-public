@@ -100,6 +100,7 @@ class Fixture:
             capability_factory=capability,checkpoint_api=Proof,observe_host=self.observe,authority=lambda:{'test':True},
             verify_source=lambda *unused:None,clock=lambda:self.now,sleep=self.sleep,progress=self.progress)
         defaults.update(options)
+        self.options=defaults
         self.queue=subject.AdaptiveExportQueue(self.root/'queue',**defaults)
 
     def pin(self,path):
@@ -120,6 +121,70 @@ class Fixture:
 
 
 class QueueTests(unittest.TestCase):
+    def test_metadata_oracle_default_omits_capability_arg_and_never_qualifies(self):
+        import metadata_option
+        f=Fixture(self,[completed(1)],target_phases=1)
+        with patch.object(metadata_option,'MetadataOption',side_effect=AssertionError('Default OFF must not qualify')):
+            result=f.queue.run()
+        self.assertNotIn('metadata_oracle',f.capabilities[0])
+        self.assertNotIn('metadata_oracle',result)
+        self.assertTrue(all(subject.HERE/name not in f.queue._sources for name in subject.METADATA_SOURCES))
+
+    def test_metadata_oracle_explicit_cli_path_pins_and_change_refusal_across_attempts(self):
+        import metadata_option
+        def configured():
+            f=Fixture(self,[completed(1),completed(2)])
+            directory=f.root/'oracle';directory.mkdir();oracle=directory/'ORACLE.json'
+            oracle.write_text(json.dumps(dict(source_ref='a'*40)))
+            oracle.with_name('RESULT.json').write_text(json.dumps(dict(execution_inputs=dict(source_ref='a'*40),
+                close_errors=[],error=None,render_calls=0,installed=False,
+                inventory=dict(roles=dict(core=12,horse=6,shield=60)))))
+            files={str(path):dict(bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                   for path in (oracle,oracle.with_name('RESULT.json'))}
+            authority={key:dict(path=str(path),**files[str(path)]) for key,path in (
+                ('metadataOracle',oracle),('metadataResult',oracle.with_name('RESULT.json')))}
+            options=dict(f.options,metadata_oracle=directory/'..'/'oracle'/'ORACLE.json',authority=lambda:authority)
+            f.queue=subject.AdaptiveExportQueue(f.root/'queue_metadata',**options)
+            return f,oracle,files
+        # Only payload qualification is a fixture boundary; actual maintained
+        # MetadataOption reading, raw-byte pinning and verification execute.
+        catalog=NS(keys={'fixture':None},dimensions={'fixture':(1,1)})
+        with patch.object(metadata_option.QualifiedMetadata,'from_oracle',return_value=catalog), \
+             patch.object(metadata_option.MetadataOption,'activate',side_effect=AssertionError('Queue never activates')):
+            f,oracle,files=configured();result=f.queue.run()
+            self.assertEqual([row['metadata_oracle'] for row in f.capabilities],[oracle,oracle])
+            self.assertEqual(result['metadata_reference_files'],files)
+            self.assertTrue(all(subject.HERE/name in f.queue._sources for name in subject.METADATA_SOURCES))
+            self.assertIsNone(f.queue._metadata.scope)
+            for name in ('ORACLE.json','RESULT.json'):
+                with self.subTest(changed=name):
+                    f,oracle,files=configured()
+                    def changed(event):
+                        if event['state']=='CHECKPOINTED':
+                            path=oracle.with_name(name);path.write_text(path.read_text()+' ')
+                    f.on_progress=changed
+                    with self.assertRaisesRegex(RuntimeError,'Qualified metadata oracle bytes changed'):f.queue.run()
+                    self.assertEqual((len(f.capabilities),f.queue.done),(1,1))
+                    self.assertEqual(f.queue.proof,f.proofs[0])
+                    self.assertEqual(f.queue._metadata_files,files)
+            f,oracle,files=configured();authority=f.queue.authority()
+            f.queue.authority=lambda:dict(authority,metadataResult=dict(authority['metadataResult'],sha256='0'*64))
+            with self.assertRaisesRegex(subject.AdaptiveExportQueueError,'exact HOLD authority'):f.queue.run()
+            self.assertFalse(f.capabilities or f.queue.run_root.exists())
+            f,oracle,files=configured();f.reports=[actual_critical_supervision_shape()]
+            f.during=lambda path:oracle.write_text(oracle.read_text()+' ')
+            with self.assertRaisesRegex(subject.AdaptiveExportQueueError,'adaptive-critical: critical-pressure-or-job-cap'):
+                f.queue.run()
+            self.assertEqual((len(f.capabilities),f.queue.done),(1,0))
+        with patch.object(subject,'AdaptiveExportQueue') as queue:
+            queue.return_value.run.return_value={'complete':True}
+            args=[value for key in ('run-root','bank','scratch-root','cache','dll','build-manifest','python')
+                  for value in ('--'+key,'owned-'+key)]
+            args+=['--source-ref','a'*40,'--action','lance_walk','--target-phases','2',
+                   '--metadata-oracle','owned-reference/ORACLE.json']
+            self.assertEqual(subject.main(args),0)
+            self.assertEqual(queue.call_args.kwargs['metadata_oracle'],Path('owned-reference/ORACLE.json'))
+
     def test_actual_critical_supervision_preserves_cause_before_overforecast_learning(self):
         report=actual_critical_supervision_shape()
         f=Fixture(self,[report,completed(1)],target_phases=1)

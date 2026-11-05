@@ -31,6 +31,7 @@ ATTEMPT_PHASES=1
 WORKER_SECONDS=300.
 SOURCES=('adaptive_export_queue.py','action_pilot.py','action_export.py','phase_export.py',
     'supervise.py','resource_safety.py','work_envelope.py','adaptive_memory.py','pressure_gate.py')
+METADATA_SOURCES=('metadata_option.py','native_image_metadata.py','image_headers.py')
 
 
 class AdaptiveExportQueueError(RuntimeError): pass
@@ -76,7 +77,10 @@ def production_authority():
     adaptive=hold.get('adaptiveMemory')
     need(type(adaptive) is dict and set(adaptive)=={'enabled',*expected} and adaptive['enabled'] is True
          and all(adaptive[key]==value for key,value in expected.items()),'Exact adaptive policy/protocol authority required')
-    return dict(workEnvelope=hold['workEnvelope'],adaptiveMemory=adaptive)
+    result=dict(workEnvelope=hold['workEnvelope'],adaptiveMemory=adaptive)
+    for key in ('metadataOracle','metadataResult'):
+        if key in hold:result[key]=hold[key]
+    return result
 
 
 class _StopRelay:
@@ -118,7 +122,7 @@ class AdaptiveExportQueue:
     """
     def __init__(self,run_root,*,bank,scratch_root,cache,dll,build_manifest,python,source_ref,action,target_phases,
                  closed_checkpoint_proof=None,max_attempts=8,max_wait_seconds=60.,deadline_seconds=700.,
-                 poll_seconds=.25,action_readback=False,supervisor_factory=None,checkpoint_api=None,
+                 poll_seconds=.25,action_readback=False,metadata_oracle=None,supervisor_factory=None,checkpoint_api=None,
                  capability_factory=None,observe_host=None,authority=None,verify_source=None,
                  attempt_context=None,clock=time.perf_counter,sleep=time.sleep,progress=None):
         from action_pilot import FiniteBankCapability,committed
@@ -140,6 +144,8 @@ class AdaptiveExportQueue:
         self.source_ref,self.action,self.target=source_ref,action,target_phases
         self.max_attempts,self.max_wait_seconds,self.deadline_seconds=max_attempts,max_wait_seconds,deadline_seconds
         self.poll_seconds,self.action_readback=poll_seconds,action_readback
+        self.metadata_oracle=Path(metadata_oracle).resolve() if metadata_oracle is not None else None
+        self._metadata=None
         self.capability_factory=capability_factory or FiniteBankCapability
         self.supervisor_factory,self.checkpoint_api=supervisor_factory,checkpoint_api
         self.observe_host,self.authority,self.verify_source=observe_host,authority or production_authority,verify_source or committed
@@ -177,6 +183,12 @@ class AdaptiveExportQueue:
              and not self.lock.is_symlink() and not getattr(value,'st_file_attributes',0)&0x400
              and _sha(self.lock)==self._lock_sha,'Queue ownership lock changed')
 
+    def _check_metadata(self,stage):
+        need(self.metadata_oracle==self._metadata_path and
+             (self.metadata_oracle is None or self.metadata_oracle.resolve()==self._metadata_path),
+             'Queued metadata reference path changed')
+        if self._metadata is not None:self._metadata.verify_references(stage)
+
     def _emit(self,state,**details):
         self.state=state
         need(len(self.events)<2048,'Bounded queue event capacity exceeded')
@@ -185,13 +197,16 @@ class AdaptiveExportQueue:
         if self.progress is not None:self.progress(deepcopy(self.events[-1]))
 
     def summary(self):
-        return dict(schema='cat-adaptive-export-queue/1',state=self.state,source_ref=self.source_ref,
+        result=dict(schema='cat-adaptive-export-queue/1',state=self.state,source_ref=self.source_ref,
             action=self.action,target_phases=self.target,completed_phases=self.done,attempt_phase_window=ATTEMPT_PHASES,
             closed_checkpoint_proof=deepcopy(self.proof),attempts=deepcopy(self.attempts),wait_seconds=self.wait_seconds,
             reload_resident_target_bytes=self.reload_resident_bytes,reload_commit_growth_bytes=self.reload_commit_bytes,
             closure_pending=self._closure_pending,
             events=deepcopy(self.events),complete=self.state=='COMPLETE',installed=False,full45minute_qualified=False,
             qualification_only=True,resident_multiphase_worker_pending=True,full17action_routing_pending=True)
+        if self._metadata is not None:
+            result.update(metadata_oracle=str(self._metadata_path),metadata_reference_files=deepcopy(self._metadata_files))
+        return result
 
     def _load(self):
         if self.proof is None:return None
@@ -236,13 +251,15 @@ class AdaptiveExportQueue:
         from action_pilot import WORKER
         from supervise import PilotSupervisor
         self._load();self._check()
+        self._check_metadata('before_queue_attempt')
         serial=len(self.attempts)+1
         path=self.run_root/('attempt_'+str(serial).zfill(4))
+        metadata={} if self.metadata_oracle is None else dict(metadata_oracle=self.metadata_oracle)
         cap=self.capability_factory(path,bank=self.paths['bank'],out=path/'worker',
             scratch=self.paths['scratch_root']/('attempt_'+str(serial).zfill(4)),cache=self.paths['cache'],
             dll=self.paths['dll'],build_manifest=self.paths['build_manifest'],python=self.paths['python'],
             source_ref=self.source_ref,action=self.action,max_phases=ATTEMPT_PHASES,
-            action_readback=self.action_readback,cooperative_memory=True,closed_checkpoint_proof=deepcopy(self.proof))
+            action_readback=self.action_readback,cooperative_memory=True,closed_checkpoint_proof=deepcopy(self.proof),**metadata)
         factory=self.supervisor_factory or PilotSupervisor
         supervisor=factory(path,WORKER,cap.args,job_gib=JOB_BYTES/GIB,resident_gib=RESIDENT_BYTES/GIB,
             timeout=WORKER_SECONDS,blender_threads=2,cycles_allocation_log=True,adaptive_memory=True,bank_capability=cap)
@@ -292,6 +309,7 @@ class AdaptiveExportQueue:
         # A stopped/critical attempt supplies a cause, not a reload candidate.
         # Classify it before any source/forecast work can mask that cause.
         self._check()
+        self._check_metadata('before_queue_credit')
         self._reload_forecast(report)
         if yielded:
             if self.proof is None:
@@ -325,8 +343,18 @@ class AdaptiveExportQueue:
     def run(self):
         need(self.state=='READY','Queue can run only once')
         self._authority=self.authority()  # Before directory, telemetry or worker construction.
-        self._sources={HERE/name:_sha(HERE/name) for name in SOURCES}
+        self._metadata_path=self.metadata_oracle
+        names=SOURCES+(METADATA_SOURCES if self.metadata_oracle is not None else ())
+        self._sources={HERE/name:_sha(HERE/name) for name in names}
         for path in self._sources:self.verify_source(path,self.source_ref)
+        if self.metadata_oracle is not None:
+            from metadata_option import MetadataOption
+            self._metadata=MetadataOption(self.metadata_oracle,work_root=ROOT/'_work')
+            self._metadata_files=self._metadata.report()['reference_files']
+            for key,path in (('metadataOracle',self.metadata_oracle),
+                             ('metadataResult',self.metadata_oracle.with_name('RESULT.json'))):
+                expected=dict(path=str(path),**self._metadata_files[str(path)])
+                need(self._authority.get(key)==expected,'Queue metadata reference differs from exact HOLD authority: '+key)
         if self.checkpoint_api is None:
             from action_pilot import ClosedFastCheckpoint
             self.checkpoint_api=ClosedFastCheckpoint
@@ -369,6 +397,7 @@ def main(argv=None):
     parser.add_argument('--max-wait-seconds',type=float,default=60.)
     parser.add_argument('--deadline-seconds',type=float,default=700.)
     parser.add_argument('--action-readback',action='store_true')
+    parser.add_argument('--metadata-oracle',type=Path)
     args=vars(parser.parse_args(argv));run=args.pop('run_root')
     result=AdaptiveExportQueue(run,progress=lambda event:print(json.dumps(event),flush=True),**args).run()
     print(json.dumps(result),flush=True)
