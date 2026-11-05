@@ -95,6 +95,18 @@ def transport_pilot(**changes):
     return value
 
 
+def repeat_authority():
+    return dict(actor_authority(), schema="cat-actor-repeat-control-work-envelope/1",
+        stage="actor-repeat-control", allowedWorkers=[dict(
+            path="runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py", sha256="9"*64)])
+
+
+def repeat_pilot(**changes):
+    value = dict(actor_pilot(), worker=repeat_authority()["allowedWorkers"][0]["path"], worker_sha256="9"*64)
+    value.update(changes)
+    return value
+
+
 class WorkEnvelopeTests(unittest.TestCase):
     def test_only_complete_released_authority_and_exact_boundaries_admit(self):
         envelope = subject.WorkEnvelope.from_hold(hold())
@@ -386,10 +398,10 @@ class CompositionWorkEnvelopeTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
                 own.validate_pilot(**composition_pilot(**changes))
 
-    def test_all_six_stages_refuse_other_worker_memberships(self):
+    def test_all_seven_stages_refuse_other_worker_memberships(self):
         cases = ((authority(), pilot()), (gpu_authority(), gpu_pilot()), (actor_authority(), actor_pilot()),
             (composition_authority(), composition_pilot()), (phase_authority(), phase_pilot()),
-            (transport_authority(), transport_pilot()))
+            (transport_authority(), transport_pilot()), (repeat_authority(), repeat_pilot()))
         for i, (record, args) in enumerate(cases):
             own = subject.WorkEnvelope(record)
             for j, (other, other_args) in enumerate(cases):
@@ -536,6 +548,67 @@ class TransportWorkEnvelopeTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(subject.WorkEnvelopeError):
                 subject.WorkEnvelope(dict(transport_authority(),
                     allowedWorkers=[dict(path=path, sha256="7"*64)]))
+
+
+class RepeatWorkEnvelopeTests(unittest.TestCase):
+    def test_repeat_is_distinct_sole_worker_with_unchanged_actor_caps_and_scope(self):
+        own = subject.WorkEnvelope(repeat_authority())
+        self.assertTrue(own.validate_pilot(**repeat_pilot()))
+        self.assertEqual((own.max_job, own.max_resident, own.max_timeout, own.profile.threads),
+            (21*subject.GIB//4, 3*subject.GIB, 300, 2))
+        self.assertEqual(own.worker_runtime, "blender")
+        self.assertTrue(own.profile.allocation_log)
+        self.assertTrue(own.profile.gpu_scope)
+        self.assertTrue(own.profile.requires_scoped_job)
+        self.assertEqual(own.profile.workers,
+            {"runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py"})
+        for budget in (1, subject.GIB//2, 4*subject.GIB, 21*subject.GIB//4):
+            with self.subTest(budget=budget), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_native_job(budget)
+        self.assertTrue(own.validate_native_job(21*subject.GIB//4, pilot_verified=True))
+        for value in (None, 0, 1, "true"):
+            with self.subTest(value=value), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_native_job(1, pilot_verified=value)
+
+    def test_repeat_schema_keys_and_required_logging_cannot_be_inferred(self):
+        records = [dict(repeat_authority(), schema=transport_authority()["schema"]),
+            dict(repeat_authority(), stage="actor-transport-control"),
+            dict(transport_authority(), stage="actor-repeat-control"),
+            dict(repeat_authority(), stage="actor-full-bank"),
+            dict(repeat_authority(), workerRuntime="blender"), dict(repeat_authority(), nativeJobs=2)]
+        for key in repeat_authority():
+            row = repeat_authority(); row.pop(key); records.append(row)
+        for value in (False, 0, 1, None, "true"):
+            records.append(dict(repeat_authority(), cyclesAllocationLog=value))
+        for row in records:
+            with self.subTest(row=row), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(row)
+        with self.assertRaises(subject.WorkEnvelopeError):
+            subject.WorkEnvelope.from_hold(hold(active=True, workEnvelope=repeat_authority()))
+
+    def test_repeat_caps_and_roles_reject_before_any_native_boundary(self):
+        own = subject.WorkEnvelope(repeat_authority())
+        for changes in (dict(budget=True), dict(budget=21*subject.GIB//4+1), dict(resident=3*subject.GIB+1),
+                dict(timeout=300.01), dict(timeout=math.inf), dict(blender_threads=True), dict(blender_threads=1),
+                dict(cycles_allocation_log=False), dict(cycles_allocation_log=1), dict(physical_prestart_credit=True),
+                dict(bank_capability=object()), dict(worker_runtime="python"), dict(worker_sha256="0"*64)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**repeat_pilot(**changes))
+        for field, value in (("maxJobBytes",21*subject.GIB//4+1), ("maxResidentBytes",3*subject.GIB+1),
+                ("maxTimeoutSeconds",300.01), ("maxTimeoutSeconds",math.inf), ("blenderThreads",1)):
+            with self.subTest(field=field, value=value), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(repeat_authority(), **{field:value}))
+
+    def test_repeat_detaches_sha_and_refuses_other_worker_path_spellings(self):
+        row = repeat_authority(); own = subject.WorkEnvelope(row)
+        row["allowedWorkers"][0]["sha256"] = "0"*64
+        self.assertTrue(own.validate_pilot(**repeat_pilot()))
+        with self.assertRaises(TypeError): own.workers["foreign.py"] = "9"*64
+        for path in ("catalogue_phase_probe.py", "catalogue_transport_control.py", "action_export.py",
+                "../catalogue_repeat_probe.py", "CATALOGUE_REPEAT_PROBE.PY"):
+            path = "runtime/cataphract-fast-export-20261102/" + path
+            with self.subTest(path=path), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(repeat_authority(), allowedWorkers=[dict(path=path, sha256="9"*64)]))
 
 
 if __name__ == "__main__": unittest.main()
