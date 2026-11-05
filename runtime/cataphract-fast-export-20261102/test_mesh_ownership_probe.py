@@ -42,6 +42,28 @@ class Object:
 
 
 class OwnershipProbeTests(unittest.TestCase):
+    def test_object_inventory_stops_at_first_over_limit_without_materializing_tail(self):
+        consumed = []
+        def objects():
+            for ordinal in range(50002):
+                consumed.append(ordinal)
+                yield None
+            raise AssertionError("Unbounded object tail consumed")
+        with self.assertRaisesRegex(RuntimeError, "bounds"):
+            probe.ownership([], objects(), {})
+        self.assertEqual(len(consumed), 50001)
+
+    def test_mesh_inventory_stops_at_first_over_limit_without_materializing_tail(self):
+        consumed = []
+        def meshes():
+            for ordinal in range(4098):
+                consumed.append(ordinal)
+                yield None
+            raise AssertionError("Unbounded mesh tail consumed")
+        with self.assertRaisesRegex(RuntimeError, "bounds"):
+            probe.ownership(meshes(), [], {})
+        self.assertEqual(len(consumed), 4097)
+
     def test_ignored_none_retains_exact_pool_owners_without_inventing_external_actor(self):
         mesh = Mesh()
         objects = [Object(1, mesh), Object(2, mesh)]

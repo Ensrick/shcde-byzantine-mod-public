@@ -6,6 +6,7 @@ all object owners, explicit slot membership, parking and fresh-copy cleanup.
 """
 import argparse
 import json
+from itertools import islice
 from pathlib import Path
 import sys
 
@@ -16,7 +17,7 @@ API_SOURCE = "https://github.com/blender/blender/blob/v4.4.0/source/blender/make
 
 def ownership(meshes, objects, slots, *, protected_objects=(), protected_meshes=()):
     """Read-only, primitive actual owners; never infer foreign ownership by users."""
-    meshes, objects = tuple(meshes), tuple(objects)
+    meshes, objects = tuple(islice(meshes, 4097)), tuple(islice(objects, 50001))
     if len(meshes) > 4096 or len(objects) > 50000 or len(slots) > 8192:
         raise RuntimeError("Finite ownership inventory bounds exceeded")
     pointers = {int(mesh.as_pointer()) for mesh in meshes}

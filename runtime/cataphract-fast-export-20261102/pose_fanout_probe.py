@@ -178,9 +178,18 @@ class RealPoseExperiment:
                 result["reference_guard_profile"] = dict(arena.reference_endpoint.profile) if arena.reference_endpoint else None
                 try:
                     self.stage("before_real_fanout_close")
+                    def cleanup_progress(receipt):
+                        result["fanout_cleanup"] = receipt
+                        self.stage("real_fanout_cleanup", removed_meshes=receipt["removed_meshes"],
+                            remaining_owned_ids=receipt["remaining_owned_ids"], cleanup_stage=receipt["stage"])
+                        publish(self.out/"REAL_POSE_FANOUT.json", dict(result, complete=False))
+                    arena.cleanup_checkpoint = cleanup_progress
+                    arena.cleanup_deadline = time.monotonic()+30.
                     result["fanout_cleanup"] = lease.release()
                     result["timings_after_cleanup"] = dict(arena.timings)
                 except BaseException as error:
+                    if arena.cleanup_receipt is not None:
+                        result["fanout_cleanup"] = arena.cleanup_receipt
                     result["cleanup_errors"].append(repr(error))
                     result["source_cleanup_deferred"] = "Owned fan-out borrower did not close; source-close gate retained"
             else:
@@ -232,6 +241,7 @@ def main():
         return RealPoseExperiment(*positional, expected_job_bytes=start_budget(args.start_token), **options)
     return shared_main(capture_factory=capture_factory, experiment_factory=factory,
         extra_sources=tuple(HERE/name for name in ("pose_fanout_probe.py", "pose_fanout.py",
+            "bounded_mesh_cleanup.py", "mesh_ownership_probe.py",
             "pose_mesh_fields.py", "pose_update_channel.py", "full_catalogue_probe.py",
             "frozen_pose.py", "frozen_shader_fields.py", "variant_field_probe.py")))
 

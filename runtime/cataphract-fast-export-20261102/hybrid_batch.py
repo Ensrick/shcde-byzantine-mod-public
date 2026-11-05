@@ -158,14 +158,14 @@ class _Pool:
         return ({ob.data.as_pointer() for ob in (*self.sources.values(), *self.clones.values()) if ob.data}
                 | self.render_catalog.borrowed_ids()["meshes"])
 
-    def _mesh_owners(self, meshes):
+    def _mesh_owners(self, meshes, *, protected_geometry=None):
         if not meshes:
             return []
         slots = {ob.as_pointer(): dict(slot=index, ordinal=ordinal)
                  for index, slot in enumerate(self._slots) for ordinal, ob in enumerate(slot["objects"])}
         return ownership(meshes, bpy.data.objects, slots,
             protected_objects={ob.as_pointer() for ob in (*self.sources.values(), *self.clones.values())},
-            protected_meshes=self._protected_geometry())
+            protected_meshes=self._protected_geometry() if protected_geometry is None else protected_geometry)
 
     def _preflight_parking(self):
         if self._parking is not None:
@@ -179,12 +179,13 @@ class _Pool:
 
     def _preflight_meshes(self, meshes, *, allow_slots):
         pointers = [mesh.as_pointer() for mesh in meshes]
+        protected = self._protected_geometry()
         if (len(set(pointers)) != len(pointers) or any(pointer not in self._owned["meshes"]
-                or pointer in self._protected_geometry() or pointer in self._protected["meshes"]
+                or pointer in protected or pointer in self._protected["meshes"]
                 or (self._parking is not None and pointer == self._parking.as_pointer())
                 for pointer in pointers)):
             raise RuntimeError("Refuse removal of unowned/protected pooled geometry")
-        report = self._mesh_owners(meshes)
+        report = self._mesh_owners(meshes, protected_geometry=protected)
         if any(row["users_minus_object_owners"] != 0 or row["use_fake_user"]
                 or any(owner["classification"] != "pool_slot" for owner in row["owners"])
                 or (not allow_slots and row["users"] != 0) for row in report):

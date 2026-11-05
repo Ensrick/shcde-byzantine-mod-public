@@ -11,6 +11,7 @@ from types import MappingProxyType
 
 from pose_update_channel import PoseDelta, PoseSender, RebuildRequired, digest
 from pose_mesh_fields import MeshFieldEndpoint
+from bounded_mesh_cleanup import MeshIdentity, local_guard, retire_owned
 
 MAX_AUX_BYTES = 96*2**20
 MAX_COHORTS = 256
@@ -159,15 +160,17 @@ class FanoutArena:
     def __init__(self, capture, bpy, np, plan, source_roots):
         self.cap, self.bpy, self.np, self.plan, self.roots = capture, bpy, np, plan, source_roots
         self.owned, self.references, self.cohorts, self.clients = {}, {}, {}, {}
-        self.unregistered = {}
+        self.unregistered, self.identities = {}, {}
         self.reference_endpoint = self.reference_sender = self.reference_receiver = None
-        self.closed = False
+        self.closed = self.closing = False
+        self.cleanup_receipt = None
+        self.cleanup_checkpoint = self.cleanup_deadline = None
         self.owner = self  # Named close-lease protocol; no unrelated native owner.
         self.timings = dict(native_copy_seconds=0., reference_update_seconds=0.,
             cohort_update_seconds=0., qa_copy_seconds=0., qa_witness_seconds=0., cleanup_seconds=0.)
 
     def own_copy(self, mesh):
-        need(not self.closed, "Closed fan-out arena")
+        need(not self.closed and not self.closing, "Closed/closing fan-out arena")
         before = {pointer(value) for value in self.bpy.data.meshes}
         began = time.perf_counter(); copied = mesh.copy()
         self.timings["native_copy_seconds"] += time.perf_counter()-began
@@ -175,6 +178,7 @@ class FanoutArena:
         need(p > 0 and p not in before and p not in self.owned,
             "Native copy must return a new independent Mesh")
         self.owned[p] = copied  # Own the verified allocation before pool registration can fail.
+        self.identities[p] = MeshIdentity.capture(copied)
         self.unregistered[p] = (copied, copied.session_uid)
         need(copied.users == 0 and copied.library is None and not copied.use_fake_user and not copied.use_extra_user,
             "New native copy must be unused/local with no fake/extra user")
@@ -183,8 +187,12 @@ class FanoutArena:
         return copied
 
     def guard(self, meshes):
-        need(not self.closed and type(meshes) is dict and meshes,
+        need(not self.closed and not self.closing and type(meshes) is dict and meshes,
             "Explicit current owned fan-out Mesh subset required")
+        for mesh in meshes.values():
+            p = pointer(mesh)
+            need(p in self.identities, "Missing allocation-time fan-out Mesh identity")
+            local_guard(mesh, self.identities[p], self.bpy, self.cap, self.owned, self.unregistered)
         need(len({pointer(m) for m in meshes.values()}) == len(meshes)
             and all(self.owned.get(pointer(m)) is m
                 and (self.cap._owned["meshes"].get(pointer(m)) is m or (
@@ -243,11 +251,19 @@ class FanoutArena:
 
     def retire(self, mesh):
         p = pointer(mesh)
-        self.guard({"retire": mesh})
-        self.bpy.data.meshes.remove(mesh, do_unlink=False)
-        need(not any(pointer(value) == p for value in self.bpy.data.meshes), "Owned fan-out Mesh deletion did not complete")
-        self.owned.pop(p); self.unregistered.pop(p, None)
-        if p in self.cap._owned["meshes"]: self.cap._owned["meshes"].pop(p)
+        need(not self.closed and not self.closing, "Closed/closing fan-out arena")
+        return retire_owned(self.bpy, self.cap, self.owned, self.unregistered, self.identities,
+            selected=(p,), after_retire=self._retired)
+
+    def _retired(self, pointer, mesh):
+        # Never inspect removed native wrappers. Endpoints can hold copied RNA
+        # maps, so discard those Python roots once closing has actually begun.
+        if self.closing:
+            self.reference_endpoint = self.reference_sender = self.reference_receiver = None
+            self.clients.clear()
+        for mapping in (self.references, self.cohorts):
+            for key in tuple(key for key, value in mapping.items() if value is mesh):
+                mapping.pop(key)
 
     def refresh_cohorts(self, phase):
         from frozen_pose import _mesh
@@ -298,14 +314,26 @@ class FanoutArena:
         need(delta is not None and ack["sequence"] == delta.sequence, "Exact pending source phase ACK required")
         self.reference_sender.acknowledge(ack["sequence"], ack["observed_digest"])
 
-    def close(self):
+    def close(self, *, checkpoint=None, deadline=None):
         if self.closed: return dict(complete=True, already_closed=True, remaining_owned_ids=0)
+        checkpoint = self.cleanup_checkpoint if checkpoint is None else checkpoint
+        deadline = self.cleanup_deadline if deadline is None else deadline
         began = time.perf_counter()
-        self.guard({str(p): mesh for p, mesh in self.owned.items()}) if self.owned else None
-        count = len(self.owned)
-        for mesh in tuple(self.owned.values()): self.retire(mesh)
-        need(not self.owned, "Fan-out arena retained native Mesh IDs")
-        self.closed = True
-        self.timings["cleanup_seconds"] += time.perf_counter()-began
-        return dict(complete=True, removed_meshes=count, remaining_owned_ids=0,
-            reference_meshes=len(self.references), cohort_meshes=len(self.cohorts))
+        self.closing = True
+        counts = dict(reference_meshes=len(self.references), cohort_meshes=len(self.cohorts))
+        try:
+            receipt = retire_owned(self.bpy, self.cap, self.owned, self.unregistered, self.identities,
+                after_retire=self._retired, checkpoint=checkpoint, deadline=deadline)
+            need(not self.owned and not self.unregistered and not self.identities,
+                "Fan-out arena retained native Mesh IDs")
+            self.references.clear(); self.cohorts.clear(); self.clients.clear()
+            self.reference_endpoint = self.reference_sender = self.reference_receiver = None
+            receipt.update(counts, python_roots_released=True)
+            self.cleanup_receipt = receipt
+            self.closed = True
+            return receipt
+        except BaseException as error:
+            self.cleanup_receipt = getattr(error, "receipt", getattr(error, "cleanup_receipt", None))
+            raise
+        finally:
+            self.timings["cleanup_seconds"] += time.perf_counter()-began

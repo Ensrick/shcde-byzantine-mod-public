@@ -68,6 +68,7 @@ class Capture:
         self.sources = dict.fromkeys(self.names, object())
         self.clones = {}
         self._owned = {"meshes": {}}
+        self._protected, self._parking = {"meshes": set()}, None
         self.base_cases = {"case_"+str(i).zfill(2): dict(role="core", objects=set(), groups={}, slots={}) for i in range(74)}
         self.mat_a = ID("Mat_A", node_tree=NS(nodes=[]))
         self.mat_b = ID("Mat_B", node_tree=NS(nodes=[]))
@@ -134,6 +135,9 @@ class Capture:
         for mesh in meshes:
             assert self._owned["meshes"].get(mesh.as_pointer()) is mesh
             assert self.native.data.meshes.get(mesh.name) is mesh and mesh.users == 0
+
+    def _protected_geometry(self):
+        return {ob.data.as_pointer() for ob in self.clones.values()}
 
     def _coordinate_attributes(self, name, mesh, case):
         # Coordinate numeric math is the maintained caller's API, not emulated.
@@ -233,11 +237,20 @@ class LifecycleTests(unittest.TestCase):
     def test_actual_three_phase_controller_all170_237_and_source_ack_after_full_closure(self):
         import frozen_pose
         cap, native = make_capture()
+        cleanup_publications = []
+        original_publish = worker.publish
+        def observe(path, value):
+            if "fanout_cleanup" in value and value["fanout_cleanup"].get("complete") is False:
+                cleanup_publications.append(value["complete"])
+            return original_publish(path, value)
         with tempfile.TemporaryDirectory() as folder, patch.dict("sys.modules", {"bpy": native}), \
                 patch.object(frozen_pose, "_mesh", side_effect=fake_witness), \
-                patch.object(subject, "cohort_material_roots", side_effect=fake_material_roots):
+                patch.object(subject, "cohort_material_roots", side_effect=fake_material_roots), \
+                patch.object(worker, "publish", side_effect=observe):
             result = self.experiment(cap, folder).run()
         self.assertTrue(result["complete"], result.get("traceback"))
+        self.assertTrue(cleanup_publications)
+        self.assertFalse(any(cleanup_publications), "Partial cleanup was durably published as overall complete")
         self.assertEqual([r["phase"] for r in result["poses"]], [96, 97, 96])
         self.assertTrue(all(r["cohorts"]["cohorts"] == 237 and r["complete"] for r in result["poses"]))
         self.assertTrue(all(r.get("reference_delta", {"sender_acknowledged": True})["sender_acknowledged"] for r in result["poses"]))
