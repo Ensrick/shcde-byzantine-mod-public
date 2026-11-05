@@ -332,3 +332,12 @@ relax occlusion gates or treat adjacent quantized codes as ties. A source/math
 audit supports a conditional exact-sum split AOV experiment; qualify its real
 GPU arithmetic, writer/range guards and normalization in a tiny asset-free
 fixture first. It is not an old-reference identity or actor-quality claim.
+
+The five-job tiny split-depth control115746 is now closed and independently
+verified. Its dynamic constant and gradient checks passed, including explicit
+writer-range/count refusal and zero coverage. Repeated gradient split fields
+and reconstructed means were exact while the original Aid field differed.
+Next inspect a separately scoped actor diagnostic; do not change the production
+codec or quality gates from this synthetic result. A matched current-source
+quarter/half GPU state-factor cost experiment is also prepared, under unchanged
+caps. Existing timing does not support a45-minute full-bank claim.

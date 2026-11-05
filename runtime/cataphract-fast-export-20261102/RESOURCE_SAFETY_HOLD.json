@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-05T11:57:32.109356+00:00",
-  "reason": "Authorize ONLY five fixed32x32 stock OptiX64 arithmetic controls, constant pair, synthetic position gradient pair and explicit out-of-range refusal. No actor, bank, installation, production codec or quality gate changes.",
+  "active": true,
+  "recordedUtc": "2026-11-05T11:59:09.515035+00:00",
+  "reason": "STOP after independently closed tiny arithmetic qualification. Actor depth and final quality remain unverified; performance scheduling needs separate exact authority. No full export, bank, installation, production codec or quality gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -93,5 +93,9 @@
   "scopedActorClosedAuditSha256": "3d94307f299c9b770342bbf5f7a29f54eee63dd537ec732b9839d0ee97ab7d5e",
   "closedLogCompressionAuditSha256": "85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302",
   "priorTinySplitStopSha256": "644cde7635f4f96100c8ebece4c148947050cfd35077debb4685b832455d23a6",
-  "splitSourceQualificationSha256": "f0bc9dcf178f155aad5f379d7477cf57bf1b856b9c4ffc32d0109597c2f6c3b2"
+  "splitSourceQualificationSha256": "f0bc9dcf178f155aad5f379d7477cf57bf1b856b9c4ffc32d0109597c2f6c3b2",
+  "tinySplitEvidence": "_work/cataphract-fast-export-20261102/aov_split_20261105T115746Z",
+  "tinySplitReceiptSha256": "f7b519c9905c071253fa707012cf7fda2bf729ce0c4281cdda76acb7fd27ee0d",
+  "tinySplitSupervisionSha256": "fd80e4c1a6b88f1ce02e7bebaec5f34f517f39b1551825695fdf80500bb84868",
+  "tinySplitClosedAuditSha256": "89a08f661e77ac3bd89bf10c45479ea5ef02d749248cb144c3afa0f4608e5d63"
 }

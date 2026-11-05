@@ -1524,3 +1524,30 @@ file-maintenance jobs used CPU1/BelowNormal and at most35127296B Job memory;
 independent4820-check audit85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302.
 The C:200GiB reserve stayed unchanged. Full-bank storage and45-minute timing are
 still unqualified; cleanup headroom permits only the small staged controls.
+
+## Tiny split-depth GPU qualification, 2026-11-05
+
+Source6f5977c1 adds a diagnostic-only five-job32x32 stock OptiX64 fixture.
+Nine focused controls and nine independent controls passed after correcting
+initial evaluation ordering and inherited device metadata. The Root launcher
+passed26 source/mock checks and an actual active-HOLD refusal in0.168s.
+
+Actual run115746 completed in5.793448s, peak working set486903808B /
+whole Job2398248960B, minimum free physical16289300480B. All five jobs executed
+64samples; allocated numeric output245760B. Ownership, factory/Main/context,
+stock registry, device restoration, source pins and Job/PID closure passed.
+Independent retained-array checks verified all five NPZ archives and34payloads.
+Constant repeats were bit identical. Gradient Aid changed at395values by at
+most9.536743e-6; split high/low, weight/count/range fields and reconstructed
+float64 means were bit identical. The bad-range job rejected all484covered
+pixels and retained540zero-coverage pixels. The recorded native log prefix
+matched exactly;209bytes of later OptiX close messages explain its longer
+post-exit file. One allocator-block warning remains recorded.
+
+This qualifies conditional arithmetic on the synthetic fixture, not actor
+depth, old CLY identity, final sprite quality or a production codec change.
+Independent audit89a08f661e77ac3bd89bf10c45479ea5ef02d749248cb144c3afa0f4608e5d63.
+The full export remains held. Current representative native sampling8.906655s
+alone exceeds the1.795213s total phase allowance for1504phases in45minutes.
+Prepared quarter/half state scheduling is a bounded cost experiment; its
+potential full-actor gain is unmeasured and no5x improvement is established.
