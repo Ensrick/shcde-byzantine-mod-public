@@ -133,6 +133,7 @@ class PilotSupervisor:
         self._adaptive_request = self._adaptive_requested_at = self._adaptive_decision = None
         self._adaptive_request_cause = self._adaptive_last_host = self._adaptive_start_hash = None
         self._adaptive_last_sample = None
+        self._adaptive_last_observation = self._adaptive_last_job_usage = None
         self._adaptive_source_identity = None
         if adaptive_memory:
             self._adaptive_session = uuid.uuid4().hex
@@ -308,7 +309,7 @@ class PilotSupervisor:
         if admission and self._adaptive_last_sample is not None and sample == self._adaptive_last_sample:
             sample = self.probe.snapshot()
             self.policy.validate(sample, self.clock())
-        own_ws, peak = 0, 0
+        own_ws, peak, usage = 0, 0, None
         if self._adaptive_job is not None:
             usage = self._adaptive_job.usage()
             if usage['limitBytes'] != self.budget:
@@ -328,6 +329,8 @@ class PilotSupervisor:
             owned_monotonic_seconds=measured, job_limit_bytes=self.budget)
         request = module.BoundedMemoryRequest(self._adaptive_bootstrap_bytes,
                                              self._adaptive_bootstrap_bytes if admission else 0)
+        self._adaptive_last_observation = asdict(observation)
+        self._adaptive_last_job_usage = dict(usage) if usage is not None else None
         decision = self._adaptive_policy.decide(observation, request, self.clock())
         self._adaptive_last_host = sample['monotonicSeconds']
         self._adaptive_last_sample = dict(sample)
@@ -351,6 +354,7 @@ class PilotSupervisor:
         record['adaptiveMemory'] = dict(schema='cat-adaptive-supervision/1', session=self._adaptive_session,
             request=self._adaptive_request, requestCause=self._adaptive_request_cause,
             lastDecision=self._adaptive_decision, cleanupGraceSeconds=self._adaptive_cleanup_grace,
+            lastObservation=self._adaptive_last_observation, lastJobUsage=self._adaptive_last_job_usage,
             commitAccounting='whole-job-peak-conservative', physicalCreditBeforeSTARTBytes=0)
         ack_path = self.run/'MEMORY_QUIESCED.json'
         def terminal_guard():

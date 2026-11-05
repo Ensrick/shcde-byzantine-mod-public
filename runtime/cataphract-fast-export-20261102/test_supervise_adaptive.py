@@ -427,6 +427,36 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         self.assertFalse((self.root/"run/MEMORY_QUIESCED.json").exists())
         self.assert_retired(record)
 
+    def test_policy_second_job_read_retains_trigger_even_when_final_job_is_older(self):
+        job = self.boundary.job
+        runtime_reads = []
+        def different_policy_read(budget):
+            result = job(budget); usage = result.usage
+            def measured():
+                value = usage()
+                if (self.root/"run/START").exists():
+                    runtime_reads.append(True)
+                    if len(runtime_reads) == 2:
+                        value["peakJobCommitBytes"] = budget+4096
+                return value
+            result.usage = measured
+            return result
+        record = self.run_case(job_factory=different_policy_read)
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertEqual(record["reason"], "adaptive-critical: critical-pressure-or-job-cap")
+        self.assertEqual(len(runtime_reads), 2)  # Main telemetry then existing policy read; no extra query.
+        self.assertLess(record["finalJob"]["peakJobCommitBytes"], record["hardJobCommitLimitBytes"])
+        adaptive = record["adaptiveMemory"]
+        self.assertEqual(adaptive["lastJobUsage"]["peakJobCommitBytes"], record["hardJobCommitLimitBytes"]+4096)
+        observation = adaptive["lastObservation"]
+        self.assertEqual(observation["observed_job_commit_bytes"], adaptive["lastJobUsage"]["peakJobCommitBytes"])
+        self.assertEqual(observation["commit_accounting"], "whole-job-peak-conservative")
+        self.assertEqual(observation["own_working_set_bytes"], self.boundary.current_ws)
+        self.assertEqual(observation["available_physical_bytes"], self.boundary.available)
+        self.assertEqual(adaptive["lastDecision"]["mode"], "CRITICAL")
+        self.assertEqual(adaptive["lastDecision"]["projected_job_commit_bytes"], 0)
+        self.assert_retired(record)
+
     def test_stale_runtime_telemetry_is_fatal_and_never_becomes_soft_yield(self):
         self.boundary.runtime_stale = True
         record = self.run_case()
