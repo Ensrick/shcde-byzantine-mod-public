@@ -324,3 +324,11 @@ Retain original geometry cohorts; do not promote the rejected188-cohort path.
 Next verify the final transform-update context with an asset-free CPU control
 before changing it. Continue to require strict final sprite gates, safe resource
 admission and full1504-phase/all-cosmetic timing; no45-minute result exists yet.
+
+The tiny context control and scoped update are now independently verified, and
+actual actor111300 has zero recorded matrix drift with restored caller context
+under the existing resource cap. Small raw depth differences remain. Do not
+relax occlusion gates or treat adjacent quantized codes as ties. A source/math
+audit supports a conditional exact-sum split AOV experiment; qualify its real
+GPU arithmetic, writer/range guards and normalization in a tiny asset-free
+fixture first. It is not an old-reference identity or actor-quality claim.

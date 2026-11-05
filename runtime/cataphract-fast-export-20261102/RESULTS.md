@@ -1496,3 +1496,31 @@ The next tiny CPU-only control observes a context-scope concern: final pooled
 transforms use a bare current-view-layer update, whereas facing and actual
 rendering explicitly select the owned Scene. Actual context identity and its
 causal effect have not been measured. No normalization fix is applied yet.
+
+## Scoped evaluation verified, 2026-11-05
+
+The asset-free100249 CPU control closed in3.063s at149069824B working set /
+155459584B Job peak, with17023037440B free physical minimum. A bare update of
+the factory layer did not evaluate the three owned objects; selecting their
+Scene/layer evaluated all three, and repeating it was stable. Source/factory/
+context/ownership cleanup passed; audit29022b2a81419fdd2ea5b034a5dcc0f09798a64f647349b0e177c76636ebc750.
+
+Correctionaa2b62 scopes the final pooled update to its owned Scene/layer and
+restores the caller context.47 focused controls and independent47 controls pass,
+including old-path RED/current-path GREEN. Actual actor repeat111300 then
+closed successfully within the same caps:179.515s supervisor,
+2351357952B working set/4439154688B Job peak, minimum free physical14523162624B.
+Recorded effective IDs match the owned Scene/layer and before/after caller IDs
+match. All passive matrix metadata is stable across both renders, eliminating
+the previously observed first-render transition. Small raw Aid differences
+(max2.0980835e-5m) remain; this still does not prove an intrinsic renderer cause.
+Audit3d94307f299c9b770342bbf5f7a29f54eee63dd537ec732b9839d0ee97ab7d5e.
+
+Its first launch101526 had refused before Blender on storage. Transparent NTFS
+compression subsequently reclaimed236294144 allocated bytes from150 completed
+generated text logs, preserving every SHA, length, path, fileID, link count and
+mtime. No models, sprites, recipes or current inputs were deleted. Four bounded
+file-maintenance jobs used CPU1/BelowNormal and at most35127296B Job memory;
+independent4820-check audit85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302.
+The C:200GiB reserve stayed unchanged. Full-bank storage and45-minute timing are
+still unqualified; cleanup headroom permits only the small staged controls.
