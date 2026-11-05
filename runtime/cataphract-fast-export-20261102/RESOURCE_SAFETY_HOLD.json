@@ -1,11 +1,12 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T17:46:32.832403+00:00",
+  "recordedUtc": "2026-11-05T18:09:43.603254+00:00",
   "reason": "Only the reviewed bounded two-phase real action-export qualification is released. One controlled logical pause; no artificial RAM pressure, full-bank export or installation.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "560aa019495f95c4e54234d06acff57a5afd6ec0",
+  "authoritySource": "7dff657808666fb855e9cbdc1cebc8dfc8c249a8",
   "cyclesConcurrentStatesFactor": "0.25",
+  "actionReadback": true,
   "workEnvelope": {
     "schema": "cat-adaptive-export-phase-work-envelope/1",
     "stage": "adaptive-export-phase",
@@ -17,7 +18,7 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "0bd55970648916193029e8057419e52837fb3fb73d4fb1ebdc1bdf80e1cd1270"
+        "sha256": "ef1fccd0dda69f019568b6ce66a3e9fdd221ad6f3297deb956859679facc6ad1"
       }
     ]
   },
@@ -26,7 +27,7 @@
     "policySha256": "ecf753ffc39943c2ca370ab8cdcef4e47878c6ef6e16fc52040918643be07d96",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   },
-  "qualificationControllerSha256": "38f48cc96c69b7d415f33ee884e6f1f027cf38a727c515b038dd25d04e17cd9c",
+  "qualificationControllerSha256": "aafd6b3ca0724d45d3272d7523de62ba52e75821a5386e9b28b50c3cc5bd77cf",
   "qualificationScope": {
     "action": "lance_walk",
     "targetPhases": 2,
@@ -47,7 +48,7 @@
     "tinyControlClosedAudit": "adaptive_safety_20261105T161129Z/CLOSED_AUDIT.json",
     "tinyControlClosedAuditSha256": "005b702f00eb7cdb7fe9d400dd4a7dd6172e2037ef31498a268105e5dca660fa",
     "controllerSourceReview": "adaptive_export_controller_peer/SOURCE_REVIEW.json",
-    "controllerSourceReviewSha256": "bcba1d03028f59eaa37806e9f570dd8edbafca0f1d9dfec0c8c2880075d8fb85",
+    "controllerSourceReviewSha256": "9c2d01d3933ef512c5a96abf9a11a2b4c7cffd5a3af5123892efab6aad6159bf",
     "productionSupervisorReview": "adaptive_export_supervisor_peer/SOURCE_REVIEW.json",
     "productionSupervisorReviewSha256": "337c2a9758879183546418bb6810777e39eb23a844c06da132039f17419e2ee8",
     "closedCapabilityReview": "catalogue_frontend_source/CLOSED_FAST_CAPABILITY_SOURCE_REVIEW.json",
@@ -67,7 +68,11 @@
     "factorSourcePeer": "adaptive_state_factor_source/PEER_CLEANUP_CONTRACT_REVIEW.json",
     "factorSourcePeerSha256": "ecbe85c4d62f6da1627645ce745dc481bc48198f15fe906b0fac10161f0d001e",
     "criticalReasonPeer": "catalogue_frontend_source/QUEUE_CRITICAL_REASON_SOURCE_REVIEW.json",
-    "criticalReasonPeerSha256": "2bf181278feed257965c4b82dc7b461309c750abd707b4c95bae65868f7a95d6"
+    "criticalReasonPeerSha256": "2bf181278feed257965c4b82dc7b461309c750abd707b4c95bae65868f7a95d6",
+    "failedCompositingRunClosedAudit": "adaptive_export_20261105T174712Z/CLOSED_AUDIT.json",
+    "failedCompositingRunClosedAuditSha256": "2e10c062cb3944ec1a5af25eff510dec04d3eb6f14542755c49d80548cf80cb0",
+    "readbackBindingPeer": "action_readback_binding_source/PEER_CLEANUP_CONTRACT_REVIEW.json",
+    "readbackBindingPeerSha256": "4647881cb4e43d4df07de1885b4b78ec9b479f34abf89b9ef13e43305e6fff4c"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields fail closed and require later source correction.",
