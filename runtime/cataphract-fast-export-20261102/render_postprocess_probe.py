@@ -8,6 +8,7 @@ observations; RNA metadata defaults are never substituted for live state.
 import argparse
 from array import array
 import hashlib
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -136,6 +137,57 @@ def scalar_file(directory, expected):
     return path, dict(name=path.name, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), header=exr_header(raw))
 
 
+def layer_diagnostic(owner, bpy, phase):
+    """Detached bounded observations only; never substitute for the old guard."""
+    layer, scene = owner.layer, owner.scene
+    errors = {}
+    def read(name, operation):
+        try: return operation()
+        except Exception as error:
+            errors[name] = type(error).__name__[:96]; return None
+    def ptr(value): return int(value.as_pointer()) if value is not None else 0
+    actual = {name:read(name, operation) for name,operation in (
+        ("node_pointer", lambda:ptr(layer)), ("node_wrapper_id", lambda:id(layer)),
+        ("node_name", lambda:layer.name[:192]), ("node_bl_idname", lambda:layer.bl_idname[:192]),
+        ("node_rna_type", lambda:layer.bl_rna.identifier[:192]),
+        ("node_id_data_pointer", lambda:ptr(layer.id_data)),
+        ("node_id_data_name", lambda:layer.id_data.name[:192]),
+        ("node_id_data_rna_type", lambda:layer.id_data.bl_rna.identifier[:192]),
+        ("tree_pointer", lambda:ptr(scene.node_tree)), ("tree_name", lambda:scene.node_tree.name[:192]),
+        ("tree_rna_type", lambda:scene.node_tree.bl_rna.identifier[:192]),
+        ("scene_pointer", lambda:ptr(scene)), ("scene_name", lambda:scene.name[:192]),
+        ("scene_rna_type", lambda:scene.bl_rna.identifier[:192]),
+        ("owned_scene_pointers", lambda:[ptr(x) for x in islice(owner.owned["scenes"], 64)]),
+        ("owned_scene_count", lambda:len(owner.owned["scenes"])),
+        ("enumerated_node_pointers", lambda:[ptr(x) for x in islice(scene.node_tree.nodes, 64)]),
+        ("enumerated_node_count", lambda:len(scene.node_tree.nodes)),
+        ("named_node_pointer", lambda:ptr(scene.node_tree.nodes.get(owner.layer_name))),
+        ("named_node_wrapper_id", lambda:id(scene.node_tree.nodes.get(owner.layer_name))),
+        ("node_scene_pointer", lambda:ptr(layer.scene)), ("node_scene_name", lambda:layer.scene.name[:192]),
+        ("layer_value", lambda:layer.layer if type(layer.layer) in (int,bool) else layer.layer[:192]),
+        ("layer_value_type", lambda:type(layer.layer).__name__[:96]),
+        ("expected_view_layer", lambda:scene.view_layers[0].name[:192]),
+        ("layer_enum_metadata", lambda:[dict(identifier=x.identifier[:192], name=x.name[:192], value=int(x.value))
+            for x in islice(layer.bl_rna.properties["layer"].enum_items, 64)]),
+        ("context_scene_pointer", lambda:ptr(bpy.context.scene)),
+        ("context_scene_name", lambda:bpy.context.scene.name[:192]))}
+    predicates = {name:read(name, operation) for name,operation in (
+        ("owned_scene_count_one", lambda:len(owner.owned["scenes"]) == 1),
+        ("owned_scene_wrapper_same", lambda:owner.owned["scenes"][0] is scene),
+        ("scene_pointer_new", lambda:ptr(scene) not in owner.before["scenes"]),
+        ("scene_library_none", lambda:scene.library is None),
+        ("node_bl_idname_exact", lambda:layer.bl_idname == "CompositorNodeRLayers"),
+        ("tree_wrapper_same", lambda:layer.id_data is scene.node_tree),
+        ("named_node_wrapper_same", lambda:scene.node_tree.nodes.get(owner.layer_name) is layer),
+        ("scene_wrapper_same", lambda:layer.scene is scene),
+        ("view_layer_name_same", lambda:layer.layer == scene.view_layers[0].name))}
+    return dict(phase=phase, actual=actual, expected=dict(node_name=owner.layer_name[:192],
+        node_bl_idname="CompositorNodeRLayers", node_pointer=getattr(owner,"layer_pointer",None),
+        tree_pointer=getattr(owner,"tree_pointer",None), scene_pointer=getattr(owner,"scene_pointer",None),
+        view_layer=actual["expected_view_layer"]), predicates=predicates, read_errors=errors,
+        limit_per_inventory=64, guard_policy="Original Python is predicates retained; no pointer-based acceptance")
+
+
 def make_fixture(bpy, out, label, declaration, expected, checkpoint):
     # Reuse the qualified ownership/extra-user/RenderResult-sink close protocol;
     # its Cycles renderer build/run/delegates are never called or imported.
@@ -152,8 +204,12 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
         def at(self, stage):
             self.result["stage"] = stage
             checkpoint(self.result, cleanup=stage.startswith("cleanup."))
-        def owned_layer(self):
+        def owned_layer(self, phase="build"):
             layer, scene = self.layer, self.scene
+            rows = self.result.setdefault("owned_layer_diagnostics", [])
+            need(len(rows) < 4, "Bounded owned-layer diagnostic count exceeded")
+            rows.append(layer_diagnostic(self, bpy, phase))
+            self.at(("cleanup." if phase == "cleanup" else "build.")+"owned_layer_guard")
             need(len(self.owned["scenes"]) == 1 and self.owned["scenes"][0] is scene
                  and pointer(scene) not in self.before["scenes"] and scene.library is None
                  and layer.bl_idname == "CompositorNodeRLayers" and layer.id_data is scene.node_tree
@@ -163,7 +219,7 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
             return layer
         def close(self):
             if getattr(self, "layer", None) is not None:
-                layer = self.owned_layer()
+                layer = self.owned_layer("cleanup")
                 need(self.registered("CYCLES") is self.stock_class and all(
                     self.registered(cls.bl_idname) is cls for cls in self.classes),
                     "Owned/stock registry changed before node reference release")
@@ -186,6 +242,7 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
                 if self.registered(cls.bl_idname) is cls: self.classes.append(cls)
             need(self.registered(cls.bl_idname) is cls, "Owned registration not acknowledged")
             self.scene = scene = self.own("scenes", bpy.data.scenes.new("CAT_Postprocess_"+label))
+            self.scene_pointer = pointer(scene)
             scene.render.engine = cls.bl_idname
             scene.render.resolution_x = scene.render.resolution_y = 4
             scene.render.resolution_percentage = 100
@@ -197,7 +254,9 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
             obj = self.own("objects", bpy.data.objects.new("CAT_Postprocess_Camera", camera))
             scene.collection.objects.link(obj); scene.camera = obj; scene.frame_set(1)
             scene.use_nodes = True; tree = scene.node_tree; tree.nodes.clear()
+            self.tree_pointer = pointer(tree)
             self.layer = layer = tree.nodes.new("CompositorNodeRLayers")
+            self.layer_pointer = pointer(layer)
             self.layer_name = layer.name
             # Pinned init uses CTX_data_scene, not this tree's owner. Bind the
             # owned scene/view explicitly, then requery this EXISTING node.

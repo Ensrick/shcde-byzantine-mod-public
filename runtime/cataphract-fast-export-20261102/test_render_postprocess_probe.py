@@ -1,5 +1,6 @@
 """Pure/fake API controls; only Root qualifies actual native RNA/compositor."""
 import ast
+from copy import copy
 import json
 from pathlib import Path
 import struct
@@ -55,13 +56,15 @@ def node_build_fixture(directory, *, fault=None):
                 slots=NS(clear=lambda:None,new=lambda name:None)
                 value=NS(format=NS(),file_slots=slots,inputs=[NS()])
             self.values.append(value);return value
-        def get(self,name):return next((x for x in self.values if getattr(x,"name",None)==name),None)
+        def get(self,name):
+            value=next((x for x in self.values if getattr(x,"name",None)==name),None)
+            return copy(value) if value is not None and fault=="wrapper_alias" else value
         def remove(self,node):events.append("remove:owned_layer");self.values.remove(node)
         def __iter__(self):return iter(self.values)
     def new_scene(name):
         scene=native_id(name=name,render=NS(engine=None),collection=NS(objects=NS(link=lambda obj:None)),
             frame_set=lambda value:None)
-        tree=NS(links=NS(new=lambda source,target:events.append("link")))
+        tree=native_id(links=NS(new=lambda source,target:events.append("link")))
         tree.nodes=Nodes(tree);scene.node_tree=tree
         def update():
             events.append("requery")
@@ -111,6 +114,21 @@ def exr(*, pixel_type=2, width=4, compression=3, second_channel=False):
 
 
 class RenderPostprocessProbeTests(unittest.TestCase):
+    def test_diagnostic_records_each_predicate_and_equal_pointers_without_relaxing_wrapper_guard(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fixture,events,lifecycle=node_build_fixture(Path(temp),fault="wrapper_alias")
+            with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.build()
+            with patch.object(lifecycle.Fixture,"close",side_effect=AssertionError("must refuse first")):
+                with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.close()
+        rows=fixture.result["owned_layer_diagnostics"]
+        self.assertEqual([row["phase"] for row in rows],["build","cleanup"])
+        for row in rows:
+            self.assertEqual(row["actual"]["node_pointer"],row["actual"]["named_node_pointer"])
+            self.assertIn(row["actual"]["node_pointer"],row["actual"]["enumerated_node_pointers"])
+            self.assertFalse(row["predicates"]["named_node_wrapper_same"])
+            self.assertTrue(all(value for key,value in row["predicates"].items() if key!="named_node_wrapper_same"))
+        self.assertNotIn("remove:owned_layer",events)
+
     def test_render_layer_binds_owned_scene_then_requeries_existing_node_before_socket_link(self):
         with tempfile.TemporaryDirectory() as temp:
             fixture,events,lifecycle=node_build_fixture(Path(temp));fixture.build()
