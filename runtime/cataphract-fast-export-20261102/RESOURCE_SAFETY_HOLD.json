@@ -1,34 +1,35 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T06:54:22.260388+00:00",
-  "reason": "Authorize ONLY three 4x4 owned public RenderEngine registration/FileOutput API controls, omitted/True/False. CPU-only, no Cycles/GPU/actor. Quality incident OPEN; no renderer transport, performance candidate, bank, install or gate changes.",
+  "recordedUtc": "2026-11-05T07:20:49.771074+00:00",
+  "reason": "Authorize ONLY four original actor-film8/20 same-render raw/stock-EXR controls, repeated twice, using the closed generic postprocess API qualification. Quality incident OPEN; no performance candidate, full phase/bank, install or quality-gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-tiny-cpu-work-envelope/1",
-    "stage": "tiny-cpu-api",
-    "maxJobBytes": 536870912,
-    "maxResidentBytes": 268435456,
-    "maxTimeoutSeconds": 30,
-    "blenderThreads": 1,
+    "schema": "cat-actor-transport-control-work-envelope/1",
+    "stage": "actor-transport-control",
+    "maxJobBytes": 5637144576,
+    "maxResidentBytes": 3221225472,
+    "maxTimeoutSeconds": 300,
+    "blenderThreads": 2,
+    "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/render_postprocess_probe.py",
-        "sha256": "01d63e8e8e15c0578b922fe4cf9c0f6ea0083084c7fcc40360d25878a17cc99d"
+        "path": "runtime/cataphract-fast-export-20261102/catalogue_transport_control.py",
+        "sha256": "2695e1b95d5b392252eeff1874ce9be01ef450a514fa227c03473a1f15ff52b4"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "6af6bc5dabc7bc1e2386f5b881d1604ae14756ac",
+  "authoritySource": "745ddf868a2402c4c25b8adbf8508dea30c4e91d",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "2b1bba85062611c298c0fa3ea83f5613997780072539ffb99dfe796afe101fe1",
+  "launcherPeerSha256": "4962470d82c2146227a20db5a762d112cb32f8f6f8300f4ce09979454161389f",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -48,5 +49,12 @@
   "transportFeasibilitySha256": "3b34802b9562bf548509350b71e9957230ccedc4a14a7573c3d54b816e35ccd6",
   "transportEarlyRefusalEvidence": "_work/cataphract-fast-export-20261102/transport_control_20261105T061137Z",
   "registrationSourceAuditSha256": "63f9ad459f1f91b23f7ed579a85e3ddba314868a70c957372aed0ae5adb3218b",
-  "postprocessApiFailureEvidence": "_work/cataphract-fast-export-20261102/postprocess_api_20261105T064751Z"
+  "postprocessApiFailureEvidence": "_work/cataphract-fast-export-20261102/postprocess_api_20261105T064751Z",
+  "priorTinyAuthoritySha256": "3016d77b4ebd2f313fa6e52890c8ce066c862d0d4cdea0184deddb3178bb9f21",
+  "postprocessCapability": {
+    "fixedrunId": "postprocess_api_20261105T065434Z",
+    "receiptSha256": "a0046f524d4e5b36957520afb6327b9fbdc1672f2b2a7e01cdd42485dc9f1687",
+    "supervisionSha256": "b6e6d7b5c57fb863ba57206304acfde383b376bbd25f6e8686b9cd46e5256488",
+    "closedAuditSha256": "228ee1b9d6b3442fd5b5c955a32aa4a046448e122926af0b1efe014a06879e7a"
+  }
 }
