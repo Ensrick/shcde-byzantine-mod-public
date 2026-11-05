@@ -31,28 +31,40 @@ need = shared.need
 
 class ExactTilePoolFactory:
     """Fixed opt-in adapter; retain the existing ordinary pool and shader rewrite."""
-    def __init__(self, factory): self.factory = factory
+    def __init__(self, factory, *, preserve_geometry_cohorts=False):
+        need(type(preserve_geometry_cohorts) is bool, "Explicit geometry-cohort boolean required")
+        self.factory, self.preserve_geometry_cohorts = factory, preserve_geometry_cohorts
 
     def __call__(self, *, resident):
         need(resident is False, "Exact-material phase uses only the original ordinary pool")
         capture = self.factory(resident=False)
         def construct(*args, **kwargs):
-            need("exact_tile_materials" not in kwargs, "Fixed exact-material adapter cannot be overridden")
-            return capture(*args, **kwargs, exact_tile_materials=True)
+            need(not {"exact_tile_materials", "preserve_geometry_cohorts"} & kwargs.keys(),
+                "Fixed exact-material adapter cannot be overridden")
+            options = dict(exact_tile_materials=True)
+            if self.preserve_geometry_cohorts: options["preserve_geometry_cohorts"] = True
+            return capture(*args, **kwargs, **options)
         return construct
 
 
 class PhaseFilms(shared.SingleFilm):
-    def __init__(self, *args, sample, exact_tile_materials=False, **kwargs):
-        need(type(exact_tile_materials) is bool, "Explicit exact-material boolean required")
+    def __init__(self, *args, sample, exact_tile_materials=False, preserve_geometry_cohorts=False, **kwargs):
+        need(type(exact_tile_materials) is bool and type(preserve_geometry_cohorts) is bool,
+            "Explicit exact-material/geometry-cohort booleans required")
+        need(not preserve_geometry_cohorts or exact_tile_materials, "Geometry-cohort control requires exact materials")
         self.exact_tile_materials = exact_tile_materials
-        if exact_tile_materials: kwargs["pool_factory"] = ExactTilePoolFactory(kwargs["pool_factory"])
+        self.preserve_geometry_cohorts = preserve_geometry_cohorts
+        if exact_tile_materials:
+            kwargs["pool_factory"] = ExactTilePoolFactory(kwargs["pool_factory"],
+                preserve_geometry_cohorts=preserve_geometry_cohorts)
         self.sample, self.ledger, self.active = sample, [], None
         self.original_encoder = kwargs["encoder"]
         kwargs.update(scope=SCOPE, encoder=self.encode_timed, sink_type=self.make_sink)
         super().__init__(*args, **kwargs)
         self.result.update(schema="cat-catalogue-original-phase/1", films=self.ledger,
             exact_tile_materials_requested=exact_tile_materials,
+            preserve_geometry_cohorts_requested=preserve_geometry_cohorts,
+            preserve_geometry_cohorts_enabled=False,
             expected_fresh_color_packets=592, fresh_color_packets=0, fresh_shadow_packets=0,
             complete_color_phase=False, complete_phase=False,
             companion_shadow_reference=dict(file=str(SHADOW_REFERENCE), sha256=SHADOW_REFERENCE_SHA,
@@ -66,6 +78,10 @@ class PhaseFilms(shared.SingleFilm):
         if self.exact_tile_materials:
             self.result["exact_tile_materials_initial"] = self.material_report()
             self.result["exact_tile_materials_enabled"] = True
+        actual = getattr(self.cap, "preserve_geometry_cohorts", False)
+        need(type(actual) is bool and actual is self.preserve_geometry_cohorts,
+            "Actual geometry-cohort policy differs from the requested control")
+        self.result["preserve_geometry_cohorts_enabled"] = actual
 
     def material_report(self):
         report = self.cap.exact_tile_material_report()
@@ -185,6 +201,19 @@ class PhaseFilms(shared.SingleFilm):
             except BaseException as error:
                 result["errors"].append("exact materials: "+repr(error))
                 result["complete"] = result["experiment_complete"] = False
+        if self.preserve_geometry_cohorts:
+            result["geometry_cohorts_expected_complete"] = 237
+            result["geometry_cohorts_observed_peak"] = max(
+                (row.get("mesh_palette_cohorts", 0) for row in self.ledger), default=0)
+            result["geometry_cohorts_observed_final"] = self.ledger[-1].get("mesh_palette_cohorts", 0) if self.ledger else 0
+            if result["complete"]:
+                try:
+                    need(result["preserve_geometry_cohorts_enabled"] is True
+                        and result["geometry_cohorts_observed_peak"] == result["geometry_cohorts_observed_final"] == 237,
+                        "Complete material-only control must retain all237 original geometry cohorts")
+                except BaseException as error:
+                    result["errors"].append("geometry cohorts: "+repr(error))
+                    result["complete"] = result["experiment_complete"] = False
         result["render_calls"] = getattr(self.backend, "calls", 0)
         result["render_call_scope"] = "Actual completed direct backend render/readback calls, including partial failures"
         result["started_render_boundaries"] = self.started_renders
@@ -200,12 +229,17 @@ class PhaseFilms(shared.SingleFilm):
         return result
 
 
-def run_phase(bpy, np, out, scratch, stage, role, sample, *, check=lambda: None, exact_tile_materials=False):
-    need(type(exact_tile_materials) is bool, "Explicit exact-material boolean required")
+def run_phase(bpy, np, out, scratch, stage, role, sample, *, check=lambda: None,
+              exact_tile_materials=False, preserve_geometry_cohorts=False):
+    need(type(exact_tile_materials) is bool and type(preserve_geometry_cohorts) is bool,
+        "Explicit exact-material/geometry-cohort booleans required")
+    need(not preserve_geometry_cohorts or exact_tile_materials, "Geometry-cohort control requires exact materials")
     def experiment(*args, **kwargs):
-        return PhaseFilms(*args, sample=sample, exact_tile_materials=exact_tile_materials, **kwargs)
+        return PhaseFilms(*args, sample=sample, exact_tile_materials=exact_tile_materials,
+            preserve_geometry_cohorts=preserve_geometry_cohorts, **kwargs)
     result = shared.run_slice(bpy, np, out, scratch, stage, role, check=check, experiment_factory=experiment)
     result["exact_tile_materials_requested"] = exact_tile_materials
+    result["preserve_geometry_cohorts_requested"] = preserve_geometry_cohorts
     result["complete_color_phase"] = bool(result["complete"] and result.get("render_calls") == 24
         and len(result.get("packets", ())) == 592 and len(result.get("films", ())) == 24)
     result["complete_phase"] = result["complete_bank"] = result["quality_equivalence_verified"] = False
@@ -248,6 +282,17 @@ def authorize():
     hold = safety.require_released_hold()
     safety.load_work_envelope(hold).validate_pilot(Path(__file__).relative_to(ROOT).as_posix(), shared.file_sha(__file__),
         budget=MAX_JOB_BYTES, resident=RESIDENT_BYTES, timeout=MAX_SECONDS, blender_threads=2, cycles_allocation_log=True)
+    return hold
+
+
+def validate_geometry_mode(hold, preserve, exact):
+    mode = hold.get("preserveGeometryCohorts", False)
+    need(type(mode) is bool and type(preserve) is bool and type(exact) is bool
+        and mode is preserve and (not preserve or exact),
+        "Geometry-cohort CLI must match exact HOLD boolean and requires exact materials")
+    if "exactTileMaterialsRequired" in hold:
+        need(type(hold["exactTileMaterialsRequired"]) is bool and hold["exactTileMaterialsRequired"] is exact,
+            "Exact-material CLI must match explicit HOLD authority")
 
 
 def parse_args(argv=None):
@@ -255,12 +300,13 @@ def parse_args(argv=None):
     for name in ("start-token", "out", "scratch"): parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--exact-tile-materials", action="store_true")
+    parser.add_argument("--preserve-geometry-cohorts", action="store_true")
     return parser.parse_args(argv)
 
 
 def main():
     args = parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
-    authorize()
+    validate_geometry_mode(authorize(), args.preserve_geometry_cohorts, args.exact_tile_materials)
     split = sys.argv.index("--")
     need(sys.argv[1:split] == ["--background", "--factory-startup", "-t", "2", "--python-exit-code", "1",
         "--debug-cycles", "--verbose", "3", "--python", str(Path(__file__).resolve())], "Exact original native command required")
@@ -291,15 +337,17 @@ def main():
     stage, devices = StageLog(out/"stages.jsonl", sample, max_rows=256), DeviceScope(bpy, tiny=False)
     began = time.perf_counter()
     def check():
+        validate_geometry_mode(authorize(), args.preserve_geometry_cohorts, args.exact_tile_materials)
         need(time.perf_counter()-began <= MAX_SECONDS, "Finite phase deadline reached")
         shared.check_output(out, scratch, unit, scope=SCOPE)
     result = dict(complete=False, errors=[], cleanup_errors=[], complete_phase=False, complete_bank=False, quality_equivalence_verified=False,
-        exact_tile_materials_requested=args.exact_tile_materials, exact_tile_materials_enabled=False)
+        exact_tile_materials_requested=args.exact_tile_materials, exact_tile_materials_enabled=False,
+        preserve_geometry_cohorts_requested=args.preserve_geometry_cohorts, preserve_geometry_cohorts_enabled=False)
     try:
         selection = devices.apply(); active = [d for d in selection["devices"] if d["use"]]
         need(len(active) == 1 and active[0]["type"] == "OPTIX" and active[0]["name"] == shared.GPU_NAME, "Exact qualified OptiX device required")
         result = run_phase(bpy, np, out, scratch, stage, role, sample, check=check,
-            exact_tile_materials=args.exact_tile_materials)
+            exact_tile_materials=args.exact_tile_materials, preserve_geometry_cohorts=args.preserve_geometry_cohorts)
         result["gpu_selection"] = selection
         with (out.parent/"stderr.log").open("rb") as stream: raw = stream.read(shared.MAX_LOG_BYTES+1)
         result["native_sampling"] = parse_phase_log(raw, active[0]["id"], result["films"])

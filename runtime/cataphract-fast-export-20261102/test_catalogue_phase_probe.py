@@ -20,7 +20,7 @@ from test_catalogue_slice_probe import fixture as single_fixture
 
 
 def fixture(*, bad_last_plan=False, omit_last_packet=False, fail_film=None,
-        exact_record_drift_at=None, wrong_exact_report=False, **options):
+        exact_record_drift_at=None, wrong_exact_report=False, wrong_geometry_count=False, **options):
     value = single_fixture(**options)
     Pool = value.modules["catalogue_pool"].capture_class(resident=False)
     value.borrowed, value.stream_calls = [], []
@@ -29,6 +29,7 @@ def fixture(*, bad_last_plan=False, omit_last_packet=False, fail_film=None,
     def initialize(self, snapshot, **settings):
         value.pool_options.append(dict(settings))
         original_init(self, snapshot, **settings)
+        self.preserve_geometry_cohorts = settings.get("preserve_geometry_cohorts", False)
         self._exact_tile_materials, self.tile_mats = None, {}
         if settings.get("exact_tile_materials") is True:
             records = {str(i):dict(original_recipe={},settings={"value":i if i else 1},
@@ -52,7 +53,8 @@ def fixture(*, bad_last_plan=False, omit_last_packet=False, fail_film=None,
         return report
     Pool.__init__,Pool.verify = initialize,verify
     Pool.exact_tile_material_report = material_report
-    Pool.stats = lambda self:dict(owned_meshes=len(self.tile_mats)+1)
+    Pool.stats = lambda self:dict(owned_meshes=(188 if wrong_geometry_count else 237)
+        if self.preserve_geometry_cohorts else len(self.tile_mats)+1)
     def stream(self, consume, **settings):
         value.stream_calls.append(settings["plan_indices"])
         assert settings["plan_indices"] == tuple(range(24)) and "requested" not in settings
@@ -99,7 +101,8 @@ def fixture(*, bad_last_plan=False, omit_last_packet=False, fail_film=None,
 
 
 class PhaseTests(unittest.TestCase):
-    def run_case(self, value, *, wrong_plan_authority=False, exact_tile_materials=False):
+    def run_case(self, value, *, wrong_plan_authority=False, exact_tile_materials=False,
+                 preserve_geometry_cohorts=False):
         with tempfile.TemporaryDirectory() as directory:
             out, scratch = Path(directory)/"out", Path(directory)/"scratch"; out.mkdir(); scratch.mkdir()
             fake_plan_sha = shared.digest([shared.plan_receipt(plan) for plan in value.plans])
@@ -107,7 +110,7 @@ class PhaseTests(unittest.TestCase):
                     patch.object(subject, "ORIGINAL_PLAN_SHA", "0"*64 if wrong_plan_authority else fake_plan_sha), \
                     contextlib.redirect_stderr(io.StringIO()):
                 result = subject.run_phase(None, np, out, scratch, lambda *a, **k: None, object(), value.sample,
-                    exact_tile_materials=exact_tile_materials)
+                    exact_tile_materials=exact_tile_materials, preserve_geometry_cohorts=preserve_geometry_cohorts)
             files = [p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()]
             return result, files
 
@@ -232,6 +235,22 @@ class PhaseTests(unittest.TestCase):
         self.assertLess(value.events.index('backend_close'),value.events.index('pool_close'))
         self.assertLess(value.events.index('pool_close'),value.events.index('snapshot_close'))
 
+    def test_material_only_control_forwards_flag_and_requires_actual_complete237_receipt(self):
+        value=fixture();result,_=self.run_case(value,exact_tile_materials=True,preserve_geometry_cohorts=True)
+        self.assertTrue(result['complete'],result)
+        self.assertTrue(result['preserve_geometry_cohorts_requested'] and result['preserve_geometry_cohorts_enabled'])
+        self.assertTrue(value.pool_options[0]['exact_tile_materials'] and value.pool_options[0]['preserve_geometry_cohorts'])
+        self.assertEqual((result['geometry_cohorts_expected_complete'],result['geometry_cohorts_observed_peak'],
+            result['geometry_cohorts_observed_final']),(237,237,237))
+        self.assertEqual(result['exact_material_film_proofs'],24)
+        self.assertEqual(result['canonical_verification']['calls'],6)
+        self.assertTrue(all(row['mesh_palette_cohorts']==237 for row in result['films']))
+        self.assertFalse(result['quality_equivalence_verified'] or result['complete_phase'] or result['complete_bank'])
+        wrong,_=self.run_case(fixture(wrong_geometry_count=True),exact_tile_materials=True,preserve_geometry_cohorts=True)
+        self.assertFalse(wrong['complete'] or wrong['complete_color_phase'])
+        self.assertEqual(wrong['geometry_cohorts_observed_final'],188)
+        self.assertIn('all237',str(wrong['errors']))
+
     def test_opt_in_keeps_all_fake_field_digests_and_cly_payloads_identical(self):
         baseline,_=self.run_case(fixture())
         candidate,_=self.run_case(fixture(),exact_tile_materials=True)
@@ -255,6 +274,8 @@ class ContractTests(unittest.TestCase):
         args=['--source-ref','a'*40,'--start-token','START','--out','out','--scratch','scratch']
         self.assertIs(subject.parse_args(args).exact_tile_materials,False)
         self.assertIs(subject.parse_args(args+['--exact-tile-materials']).exact_tile_materials,True)
+        self.assertIs(subject.parse_args(args).preserve_geometry_cohorts,False)
+        self.assertIs(subject.parse_args(args+['--preserve-geometry-cohorts']).preserve_geometry_cohorts,True)
         for extra in (['--exact-tile-materials=false'],['--exact-tile'],['--exact-tile-materials','true'],
                 ['--actor'],['--resident'],['--samples','1'],['--input','foreign']):
             with self.subTest(extra=extra),contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
@@ -270,11 +291,35 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(calls,[(('snapshot',),dict(max_contexts=32,exact_tile_materials=True))])
         with self.assertRaises(RuntimeError):adapted(resident=True)
         with self.assertRaises(RuntimeError):adapted(resident=False)('snapshot',exact_tile_materials=False)
+        with self.assertRaises(RuntimeError):adapted(resident=False)('snapshot',preserve_geometry_cohorts=False)
+        controlled=subject.ExactTilePoolFactory(factory,preserve_geometry_cohorts=True)
+        controlled(resident=False)('snapshot')
+        self.assertEqual(calls[-1],(('snapshot',),dict(exact_tile_materials=True,preserve_geometry_cohorts=True)))
 
     def test_non_boolean_mode_refuses_before_snapshot_or_pool_factory(self):
         for flag in (None,0,1,'true',object()):
             with self.subTest(flag=flag),self.assertRaisesRegex(RuntimeError,'boolean'):
                 subject.run_phase(None,np,None,None,None,None,None,exact_tile_materials=flag)
+            with self.subTest(preserve=flag),self.assertRaisesRegex(RuntimeError,'boolean'):
+                subject.run_phase(None,np,None,None,None,None,None,exact_tile_materials=True,preserve_geometry_cohorts=flag)
+        with self.assertRaisesRegex(RuntimeError,'requires exact'):
+            subject.run_phase(None,np,None,None,None,None,None,preserve_geometry_cohorts=True)
+
+    def test_geometry_authority_is_exact_and_rechecked_without_weakening_explicit_material_authority(self):
+        subject.validate_geometry_mode({},False,False)
+        subject.validate_geometry_mode({'preserveGeometryCohorts':True,'exactTileMaterialsRequired':True},True,True)
+        for hold,preserve,exact in (({},True,True),({'preserveGeometryCohorts':True},False,True),
+                ({'preserveGeometryCohorts':1},True,True),({'preserveGeometryCohorts':True},True,False),
+                ({'exactTileMaterialsRequired':True},False,False),({'exactTileMaterialsRequired':1},False,True)):
+            with self.subTest(hold=hold),self.assertRaises(RuntimeError):
+                subject.validate_geometry_mode(hold,preserve,exact)
+
+    def test_geometry_authority_mismatch_stops_actual_main_before_start_or_output(self):
+        def forbidden(*args,**kwargs):raise AssertionError('Work reached after authority mismatch')
+        args=NS(preserve_geometry_cohorts=True,exact_tile_materials=True)
+        with patch.object(subject,'parse_args',return_value=args),patch.object(subject,'authorize',return_value={}), \
+                patch.object(Path,'mkdir',side_effect=forbidden),self.assertRaisesRegex(RuntimeError,'HOLD'):
+            subject.main()
 
     def test_two_fixed_scopes_and_default_bounds(self):
         self.assertEqual((FilmScope.first().indices, FilmScope.first().packet_budget, FilmScope.first().file_budget), ((0,), 13*2**20, 128))

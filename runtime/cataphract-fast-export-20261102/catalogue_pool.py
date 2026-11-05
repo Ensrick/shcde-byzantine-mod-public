@@ -101,17 +101,20 @@ class _CompactPool:
 
     def __init__(self, snapshot, *, encoder, stage, max_contexts=32,
                  max_pixels=1024*1024, tile_width=1024, verify_reuse=False,
-                 exact_tile_materials=False):
+                 exact_tile_materials=False, preserve_geometry_cohorts=False):
         need(callable(encoder) and callable(stage) and type(max_contexts) is int
             and 1 <= max_contexts <= 32 and type(max_pixels) is int
             and 1 <= max_pixels <= 1024*1024 and type(tile_width) is int
             and 64 <= tile_width <= 2048 and type(verify_reuse) is bool
-            and type(exact_tile_materials) is bool,
+            and type(exact_tile_materials) is bool and type(preserve_geometry_cohorts) is bool,
             "Original finite pool encoder/context/film contract required")
+        need(not preserve_geometry_cohorts or exact_tile_materials,
+            "Original geometry cohorts require the exact-material interner")
         need(snapshot.phase == 96 and len(snapshot.color_case_order) == 74
             and len(snapshot.sources) == len(snapshot.clones) == 170,
             "Exact full phase96 compact snapshot required")
         self.input = snapshot
+        self.preserve_geometry_cohorts = preserve_geometry_cohorts
         self._exact_tile_materials = None
         if exact_tile_materials:
             from exact_tile_materials import ExactTileMaterials
@@ -165,6 +168,18 @@ class _CompactPool:
     def exact_tile_material_report(self):
         interner = self._exact_tile_materials
         return dict(enabled=False) if interner is None else interner.report()
+
+    def _geometry_key(self, piece, colors):
+        key = super()._geometry_key(piece, colors)
+        if not self.preserve_geometry_cohorts:
+            return key
+        assignments = piece.logical_assignments
+        need(type(assignments) is tuple and len(assignments) == 1
+            and type(assignments[0]) is tuple and len(assignments[0]) == 2
+            and assignments[0][0] == piece.key and type(assignments[0][1]) is tuple
+            and all(type(p) is int and p >= 0 for p in assignments[0][1]),
+            "Exact original logical material assignment required for geometry cohorts")
+        return key+(assignments,)
 
     def _own(self, kind, item):
         result = super()._own(kind, item)

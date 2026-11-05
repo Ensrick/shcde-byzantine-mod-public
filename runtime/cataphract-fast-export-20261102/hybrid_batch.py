@@ -529,6 +529,9 @@ class _Pool:
                 bpy.data.objects.remove(fresh, do_unlink=True)
                 self._reuse_seconds += time.monotonic()-began
 
+    def _geometry_key(self, piece, colors):
+        return (piece.prototype.data.as_pointer(), tuple(m.as_pointer() if m else 0 for m in colors))
+
     def _stage_pool(self, entries):
         self.stage("before_pool", requested_contexts=len(entries), **self.stats())
         self._ensure_slots(len(entries))
@@ -541,7 +544,7 @@ class _Pool:
             values = []
             for piece in pieces:
                 colors = list(piece.materials)
-                key = (piece.prototype.data.as_pointer(), tuple(m.as_pointer() if m else 0 for m in colors))
+                key = self._geometry_key(piece, colors)
                 values.append((piece, key, colors))
                 needed.add(key)
             assignments.append(values)
