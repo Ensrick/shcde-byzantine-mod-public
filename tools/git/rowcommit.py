@@ -64,49 +64,50 @@ def edit(data: bytes, row: dict) -> bytes:
 
 
 head = git('rev-parse', 'HEAD').decode().strip()
-tmp_index = os.path.join(tempfile.mkdtemp(prefix='rowcommit-'), 'index')
-env = dict(os.environ, GIT_INDEX_FILE=tmp_index)
-git('read-tree', head, env=env)
-staged_updates, worktree_updates = [], []
+with tempfile.TemporaryDirectory(prefix='rowcommit-') as tmp_dir:
+    tmp_index = os.path.join(tmp_dir, 'index')
+    env = dict(os.environ, GIT_INDEX_FILE=tmp_index)
+    git('read-tree', head, env=env)
+    staged_updates, worktree_updates = [], []
 
-for path in spec.get('whole', []):
-    data = open(os.path.join(repo, path), 'rb').read()
-    # Match Git's binary heuristic and honor an explicit -text attribute. PCM
-    # samples can contain CRLF bytes; converting them corrupts the recording.
-    attr = git('check-attr', 'text', '--', path).decode('utf-8').rsplit(': ', 1)[-1].strip()
-    binary = attr == 'unset' or (attr != 'set' and b'\0' in data[:8000])
-    if not binary:
-        data = data.replace(CRLF, LF)
-    blob = git('hash-object', '-w', '--stdin', '--path=' + path, inp=data).decode().strip()
-    git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path}', env=env)
-    staged_updates.append((path, blob))
-
-def edit_all(data, rows):
-    for r in rows:
-        data = edit(data, r)
-    return data
-
-
-by_path = {}
-for row in spec.get('rows', []):
-    by_path.setdefault(row['path'], []).append(row)
-for path, rows in by_path.items():
-    head_data = git('show', f'{head}:{path}')
-    blob = git('hash-object', '-w', '--stdin', '--path=' + path, inp=edit_all(head_data, rows)).decode().strip()
-    git('update-index', '--cacheinfo', f'100644,{blob},{path}', env=env)
-    staged = git('show', f':{path}')
-    if staged == head_data:
+    for path in spec.get('whole', []):
+        data = open(os.path.join(repo, path), 'rb').read()
+        # Match Git's binary heuristic and honor an explicit -text attribute. PCM
+        # samples can contain CRLF bytes; converting them corrupts the recording.
+        attr = git('check-attr', 'text', '--', path).decode('utf-8').rsplit(': ', 1)[-1].strip()
+        binary = attr == 'unset' or (attr != 'set' and b'\0' in data[:8000])
+        if not binary:
+            data = data.replace(CRLF, LF)
+        blob = git('hash-object', '-w', '--stdin', '--path=' + path, inp=data).decode().strip()
+        git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path}', env=env)
         staged_updates.append((path, blob))
-    else:
-        staged_updates.append((path, git('hash-object', '-w', '--stdin', '--path=' + path, inp=edit_all(staged, rows)).decode().strip()))
-    full = os.path.join(repo, path)
-    worktree_updates.append((full, edit_all(open(full, 'rb').read(), rows)))
 
-tree = git('write-tree', env=env).decode().strip()
-commit = git('commit-tree', tree, '-p', head, '-F', msg_path).decode().strip()
-git('update-ref', '-m', 'rowcommit', 'HEAD', commit, head)  # fails if HEAD moved meanwhile
-for path, blob in staged_updates:
-    git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path}')
-for full, data in worktree_updates:
-    open(full, 'wb').write(data)
-print('committed', commit[:10], 'touching', len(staged_updates), 'paths')
+    def edit_all(data, rows):
+        for r in rows:
+            data = edit(data, r)
+        return data
+
+
+    by_path = {}
+    for row in spec.get('rows', []):
+        by_path.setdefault(row['path'], []).append(row)
+    for path, rows in by_path.items():
+        head_data = git('show', f'{head}:{path}')
+        blob = git('hash-object', '-w', '--stdin', '--path=' + path, inp=edit_all(head_data, rows)).decode().strip()
+        git('update-index', '--cacheinfo', f'100644,{blob},{path}', env=env)
+        staged = git('show', f':{path}')
+        if staged == head_data:
+            staged_updates.append((path, blob))
+        else:
+            staged_updates.append((path, git('hash-object', '-w', '--stdin', '--path=' + path, inp=edit_all(staged, rows)).decode().strip()))
+        full = os.path.join(repo, path)
+        worktree_updates.append((full, edit_all(open(full, 'rb').read(), rows)))
+
+    tree = git('write-tree', env=env).decode().strip()
+    commit = git('commit-tree', tree, '-p', head, '-F', msg_path).decode().strip()
+    git('update-ref', '-m', 'rowcommit', 'HEAD', commit, head)  # fails if HEAD moved meanwhile
+    for path, blob in staged_updates:
+        git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path}')
+    for full, data in worktree_updates:
+        open(full, 'wb').write(data)
+    print('committed', commit[:10], 'touching', len(staged_updates), 'paths')
