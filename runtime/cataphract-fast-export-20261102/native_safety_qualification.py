@@ -10,6 +10,7 @@ Root must additionally guard this entire invocation with a finite outer Job.
 import argparse
 import ctypes as C
 from ctypes import wintypes as W
+import gc
 import hashlib
 import json
 import os
@@ -35,7 +36,7 @@ CASE_SECONDS = 10.
 CASES = ('natural', 'stale', 'deadline')
 EXPECTED = dict(natural=None, stale='supervision-progress-stalled', deadline='pilot-timeout')
 SOURCE_PATHS = (Path(__file__).resolve(), Path(worker.__file__).resolve(), HERE/'supervise.py',
-    HERE/'resource_safety.py', production.SPEED/'profile_run.py', production.SPEED/'system_probe.py',
+    HERE/'resource_safety.py', HERE/'work_envelope.py', production.SPEED/'profile_run.py', production.SPEED/'system_probe.py',
     production.support.LEGACY)
 
 
@@ -163,6 +164,16 @@ class TinyQualificationCase:
         self.spawn, self.clock, self.sleep = spawn, clock, sleep
         self.policy = safety.DesktopReservePolicy()
 
+    def handle_checkpoint(self, record, stage, errors=None):
+        try:
+            value = self.proof.handles()
+            record['handleStages'].append(dict(stage=stage, handles=value))
+            return value
+        except BaseException as error:
+            if errors is None:
+                raise
+            errors.append('Handle checkpoint '+stage+': '+repr(error))
+
     def sample(self, admission=False):
         value = self.probe.snapshot()
         now = self.clock()  # Same QPC domain as MemoryProbe; read AFTER snapshot.
@@ -185,6 +196,7 @@ class TinyQualificationCase:
             heavyHoldReleased=False, samplerThreadsCreated=0, processFallbackTerminationUsed=False)
         record['clockInfo'] = dict(python=sys.version, decisionClock=getattr(self.clock, '__name__', repr(self.clock)),
             monotonic=vars(time.get_clock_info('monotonic')), perf_counter=vars(time.get_clock_info('perf_counter')))
+        record['handleStages'] = []
         child, descendant, job, cancel, watchdog = None, None, None, None, None
         outputs, cleanup = [], []
         handles_before = None
@@ -196,13 +208,15 @@ class TinyQualificationCase:
             record['controller'] = self.proof.prepare_controller()
             if record['controller']['priorityClass'] != subprocess.BELOW_NORMAL_PRIORITY_CLASS:
                 raise RuntimeError('Qualification controller priority differs')
-            handles_before = self.proof.handles()
+            handles_before = self.handle_checkpoint(record, 'baseline')
             self.probe = self.probe or production.MemoryProbe()
+            self.handle_checkpoint(record, 'probe-constructed')
             record['startup'] = self.probe.startup
             topology = production.support.system_probe.affinity_description(AFFINITY, self.probe.startup['cpuTopology']['cores'])
             if topology['physicalCoreCount'] != 1 or not topology['allLogicalProcessorsPresent']:
                 raise RuntimeError('Fixed qualification mask does not select one host core')
             record['initial'] = self.sample(admission=True)
+            self.handle_checkpoint(record, 'first-snapshot-complete')
             parent_job = self.probe.startup['currentJob']
             flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
             if parent_job['inAnyJob']:
@@ -211,20 +225,26 @@ class TinyQualificationCase:
                 if not parent_job.get('memoryLimitsKnown'):
                     raise RuntimeError('Unknown parent Job limits')
             job = self.job_factory()
+            self.handle_checkpoint(record, 'job-constructed')
             cancel = safety.OwnedJobCancellation(job.close)
+            self.handle_checkpoint(record, 'cancellation-constructed')
             deadline = self.clock()+(1.5 if self.case == 'deadline' else 7.)
             watchdog = safety.ProgressWatchdog(cancel, deadline, clock=self.clock)
+            self.handle_checkpoint(record, 'watchdog-constructed')
             watchdog.start()
+            self.handle_checkpoint(record, 'watchdog-started')
             record['jobConfigured'] = job.usage()
             if self.proof.member(self.proof.api.GetCurrentProcess(), job.handle):
                 raise RuntimeError('Controller unexpectedly belongs to test Job')
             nonce = uuid.uuid4().hex
+            self.handle_checkpoint(record, 'nonce-created')
             worker_pin = next(pin for pin in self.pins if pin['path'] == str(HERE/'native_safety_worker.py'))
             command = [sys.executable, '-I', '-S', '-B', str(HERE/'native_safety_worker.py'),
                 '--root', str(self.root), '--mode', 'parent', '--parent-pid', str(os.getpid()),
                 '--nonce', nonce, '--source-sha256', worker_pin['sha256']]
             for name in ('stdout.log', 'stderr.log'):
                 outputs.append((self.root/name).open('xb'))
+            self.handle_checkpoint(record, 'output-files-opened')
             record['beforeSpawn'] = self.sample(admission=True)
             if watchdog.heartbeat():
                 raise RuntimeError('Watchdog fired before tiny spawn')
@@ -232,7 +252,9 @@ class TinyQualificationCase:
                 cwd=ROOT, env=dict(os.environ, DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',
                     DOTNET_GENERATE_ASPNET_CERTIFICATE='false'), creationflags=flags)
             record['childPid'] = child.pid
+            self.handle_checkpoint(record, 'child-spawned')
             job.assign(child)
+            self.handle_checkpoint(record, 'child-assigned')
             if not self.proof.member(child._handle, job.handle):
                 raise RuntimeError('Tiny child did not enter exact owned Job')
             record['childMemberBeforeStart'] = True
@@ -253,6 +275,7 @@ class TinyQualificationCase:
                                 sourceSha256=worker_pin['sha256'], touchedBytes=worker.TOUCH_BYTES)):
                         raise RuntimeError('Tiny readiness identity/source/bounds differs')
                     descendant = self.proof.opened_descendant(ready['leafPid'], job.handle)
+                    self.handle_checkpoint(record, 'descendant-handle-opened')
                     record.update(ready=ready, descendantMemberBeforeClose=True, touchedBytes=ready['touchedBytes'])
                     if self.case == 'natural':
                         worker.publish(self.root/'EXIT.json', dict(nonce=nonce))
@@ -301,6 +324,8 @@ class TinyQualificationCase:
                     job.close()
                 except BaseException as error:
                     cleanup.append('Early Job close: '+repr(error))
+            if self.proof is not None:
+                self.handle_checkpoint(record, 'job-close-attempt-complete', cleanup)
             if watchdog is not None:
                 try:
                     record['watchdogStopped'] = watchdog.stop()
@@ -309,6 +334,7 @@ class TinyQualificationCase:
                         cleanup.append('Watchdog thread remains alive')
                 except BaseException as error:
                     cleanup.append('Watchdog stop: '+repr(error))
+                self.handle_checkpoint(record, 'watchdog-stop-complete', cleanup)
             if child is not None:
                 try:
                     # No terminate fallback: only actual Job close may prove
@@ -321,6 +347,7 @@ class TinyQualificationCase:
                     record['childProcessHandleClosed'] = True
                 except BaseException as error:
                     cleanup.append('Child handle: '+repr(error))
+                self.handle_checkpoint(record, 'child-process-handle-close-complete', cleanup)
             if descendant is not None:
                 try:
                     record['descendantExitAfterClose'] = self.proof.exited(descendant, 750)
@@ -335,12 +362,15 @@ class TinyQualificationCase:
                     record['descendantProcessHandleClosed'] = True
                 except BaseException as error:
                     cleanup.append('Descendant handle: '+repr(error))
+                self.handle_checkpoint(record, 'descendant-process-handle-close-complete', cleanup)
             for output in outputs:
                 try:
                     output.close()
                 except BaseException as error:
                     cleanup.append('Output close: '+repr(error))
             record['outputHandlesClosed'] = all(output.closed for output in outputs)
+            if self.proof is not None:
+                self.handle_checkpoint(record, 'output-file-close-complete', cleanup)
             if self.case != 'natural' and record.get('childExitAfterClose') == 0:
                 cleanup.append('Forced child unexpectedly exited naturally')
             try:
@@ -349,7 +379,26 @@ class TinyQualificationCase:
                 if record['holdAfter'] != self.hold:
                     raise RuntimeError('Active HOLD changed during case')
                 if handles_before is not None:
-                    record.update(handlesBefore=handles_before, handlesAfter=self.proof.handles())
+                    record['handlesAfterExplicitClose'] = self.handle_checkpoint(record, 'source-bookends-complete')
+                    final_count = record['handlesAfterExplicitClose']
+                    # Python3.12 Windows Lock/Event/Thread/Popen/file wrappers
+                    # can retain synchronization handles after native close.
+                    # Release only stopped/closed owned observers, then require
+                    # the SAME strict no-growth proof; no allowance is credited.
+                    if (record.get('watchdogStopped') and record.get('ownedJobCloseCompleted')
+                            and cancel is not None and cancel.error is None
+                            and record.get('childExitAfterClose') is not None
+                            and record.get('descendantExitAfterClose') is not None
+                            and record.get('childProcessHandleClosed') and record.get('descendantProcessHandleClosed')
+                            and record['outputHandlesClosed']):
+                        watchdog = cancel = child = job = None
+                        outputs.clear()
+                        output = None
+                        gc.collect()
+                        record['closedObserverRootsReleased'] = True
+                        record['retainedObserverRoots'] = ['MemoryProbe', 'ProcessProof']
+                        final_count = self.handle_checkpoint(record, 'closed-observer-roots-released')
+                    record.update(handlesBefore=handles_before, handlesAfter=final_count)
                     if record['handlesAfter'] > handles_before:
                         raise RuntimeError('Qualification controller leaked handles')
                 record['unrelatedControllerSurvived'] = os.getpid() == record.get('controller', {}).get('controllerPid')

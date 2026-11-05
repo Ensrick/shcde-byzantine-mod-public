@@ -161,6 +161,30 @@ class ControllerTests(unittest.TestCase):
                 self.assertTrue(result['unrelatedControllerSurvived'])
                 self.assertFalse(result['processFallbackTerminationUsed'])
                 self.assertEqual(result['touchedBytes'], 1024*1024)
+                stages = [value['stage'] for value in result['handleStages']]
+                self.assertEqual(stages[0], 'baseline')
+                self.assertLess(stages.index('probe-constructed'), stages.index('first-snapshot-complete'))
+                self.assertLess(stages.index('watchdog-constructed'), stages.index('watchdog-started'))
+                self.assertIn('nonce-created', stages)
+                self.assertLess(stages.index('job-close-attempt-complete'), stages.index('watchdog-stop-complete'))
+                self.assertEqual(stages[-1], 'closed-observer-roots-released')
+                self.assertTrue(result['closedObserverRootsReleased'])
+
+    def test_persistent_handle_growth_still_fails_after_closed_observers_release(self):
+        def persistent_growth(boundary):
+            calls = []
+            def count():
+                calls.append(True)
+                return 10 if len(calls) == 1 else 26
+            boundary.handles = count
+        result, boundary = self.run_case(change=persistent_growth)
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertEqual(result['handlesBefore'], 10)
+        self.assertEqual(result['handlesAfterExplicitClose'], 26)
+        self.assertEqual(result['handlesAfter'], 26)
+        self.assertTrue(result['closedObserverRootsReleased'])
+        self.assertIn('leaked handles', str(result['cleanupErrors']))
+        self.assertEqual(boundary.close_count, 1)
 
     def test_stale_admission_refuses_before_spawn(self):
         result, boundary = self.run_case(change=lambda b: setattr(b, 'bad_sample_at', 1))
