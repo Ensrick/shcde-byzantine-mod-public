@@ -29,13 +29,30 @@ SHADOW_REFERENCE_SHA = "6924e2031bf9aa6e647e901f976f71937cda800c96331faed45127d9
 need = shared.need
 
 
+class ExactTilePoolFactory:
+    """Fixed opt-in adapter; retain the existing ordinary pool and shader rewrite."""
+    def __init__(self, factory): self.factory = factory
+
+    def __call__(self, *, resident):
+        need(resident is False, "Exact-material phase uses only the original ordinary pool")
+        capture = self.factory(resident=False)
+        def construct(*args, **kwargs):
+            need("exact_tile_materials" not in kwargs, "Fixed exact-material adapter cannot be overridden")
+            return capture(*args, **kwargs, exact_tile_materials=True)
+        return construct
+
+
 class PhaseFilms(shared.SingleFilm):
-    def __init__(self, *args, sample, **kwargs):
+    def __init__(self, *args, sample, exact_tile_materials=False, **kwargs):
+        need(type(exact_tile_materials) is bool, "Explicit exact-material boolean required")
+        self.exact_tile_materials = exact_tile_materials
+        if exact_tile_materials: kwargs["pool_factory"] = ExactTilePoolFactory(kwargs["pool_factory"])
         self.sample, self.ledger, self.active = sample, [], None
         self.original_encoder = kwargs["encoder"]
         kwargs.update(scope=SCOPE, encoder=self.encode_timed, sink_type=self.make_sink)
         super().__init__(*args, **kwargs)
         self.result.update(schema="cat-catalogue-original-phase/1", films=self.ledger,
+            exact_tile_materials_requested=exact_tile_materials,
             expected_fresh_color_packets=592, fresh_color_packets=0, fresh_shadow_packets=0,
             complete_color_phase=False, complete_phase=False,
             companion_shadow_reference=dict(file=str(SHADOW_REFERENCE), sha256=SHADOW_REFERENCE_SHA,
@@ -46,6 +63,29 @@ class PhaseFilms(shared.SingleFilm):
         super().plan()
         need(self.result["original_plan_sha256"] == ORIGINAL_PLAN_SHA,
             "Exact closed API original24-film layout SHA required before GPU")
+        if self.exact_tile_materials:
+            self.result["exact_tile_materials_initial"] = self.material_report()
+            self.result["exact_tile_materials_enabled"] = True
+
+    def material_report(self):
+        report = self.cap.exact_tile_material_report()
+        need(report.get("enabled") is True and report.get("complete_field_equality") is True
+            and report.get("original_ids_reassigned") == 0
+            and report.get("source_materials") == len(self.snapshot.bundle.manifest["fields"]["materials"]),
+            "Actual complete exact-material registry required")
+        self.result["exact_tile_materials_enabled"] = True
+        return report
+
+    def verify_material_records(self):
+        """Supplement unchanged native source guards; never replace their checks."""
+        began = time.perf_counter()
+        proof = self.cap._exact_tile_materials.verify_records(
+            self.snapshot.bundle.manifest["fields"]["materials"], self.snapshot.loader.materials)
+        need(proof.get("complete") is True and proof.get("original_ids_reassigned") == 0
+            and proof.get("checked_materials") == len(self.snapshot.loader.materials),
+            "Complete sealed-record/current canonical-ID proof required before each film")
+        return dict(proof=proof, seconds=time.perf_counter()-began,
+            scope="Exact interner records and live original IDs; all native canonical/source guards remain unchanged")
 
     def encode_timed(self, *args, **kwargs):
         need(self.active is not None, "Encode outside actual film")
@@ -88,9 +128,19 @@ class PhaseFilms(shared.SingleFilm):
             self.ledger.append(self.active)
         if self.active is None: return
         row = self.active
-        if name == "after_pool": row["staging_seconds"] = now-row["began"]
+        if name == "after_pool":
+            row["staging_seconds"] = now-row["began"]
+            if self.exact_tile_materials:
+                row["exact_material_records"] = self.verify_material_records()
+                row["exact_tile_materials"] = self.material_report()
+                row["derived_material_ids"] = len(self.cap.tile_mats)
+                row["mesh_palette_cohorts"] = self.cap.stats()["owned_meshes"]
+                need(row["derived_material_ids"] == row["exact_tile_materials"]["requested_derived_materials"],
+                    "Actual derived material cache differs from the registry")
         if name == "pre_render":
             need(row["state"] == "STAGING", "Exactly one render boundary per original film")
+            need(not self.exact_tile_materials or "exact_material_records" in row,
+                "Exact-material staging proof must precede fresh GPU entry")
             row.update(state="RENDERING", render_began=now, memory_before_render=self.memory(),
                 log_nonce=str(os.getpid())+"-"+str(time.perf_counter_ns()))
             print("CAT_CATALOGUE_FILM_BEGIN "+row["log_nonce"], file=sys.stderr, flush=True)
@@ -125,6 +175,16 @@ class PhaseFilms(shared.SingleFilm):
 
     def run(self):
         result = super().run()
+        if self.exact_tile_materials and self.cap is not None:
+            try:
+                result["exact_tile_materials_report"] = self.material_report()
+                result["exact_material_film_proofs"] = sum("exact_material_records" in row for row in self.ledger)
+                if result["complete"]:
+                    need(result["exact_material_film_proofs"] == 24,
+                        "Every original film requires its exact-material record proof")
+            except BaseException as error:
+                result["errors"].append("exact materials: "+repr(error))
+                result["complete"] = result["experiment_complete"] = False
         result["render_calls"] = getattr(self.backend, "calls", 0)
         result["render_call_scope"] = "Actual completed direct backend render/readback calls, including partial failures"
         result["started_render_boundaries"] = self.started_renders
@@ -140,9 +200,12 @@ class PhaseFilms(shared.SingleFilm):
         return result
 
 
-def run_phase(bpy, np, out, scratch, stage, role, sample, *, check=lambda: None):
-    def experiment(*args, **kwargs): return PhaseFilms(*args, sample=sample, **kwargs)
+def run_phase(bpy, np, out, scratch, stage, role, sample, *, check=lambda: None, exact_tile_materials=False):
+    need(type(exact_tile_materials) is bool, "Explicit exact-material boolean required")
+    def experiment(*args, **kwargs):
+        return PhaseFilms(*args, sample=sample, exact_tile_materials=exact_tile_materials, **kwargs)
     result = shared.run_slice(bpy, np, out, scratch, stage, role, check=check, experiment_factory=experiment)
+    result["exact_tile_materials_requested"] = exact_tile_materials
     result["complete_color_phase"] = bool(result["complete"] and result.get("render_calls") == 24
         and len(result.get("packets", ())) == 592 and len(result.get("films", ())) == 24)
     result["complete_phase"] = result["complete_bank"] = result["quality_equivalence_verified"] = False
@@ -187,11 +250,16 @@ def authorize():
         budget=MAX_JOB_BYTES, resident=RESIDENT_BYTES, timeout=MAX_SECONDS, blender_threads=2, cycles_allocation_log=True)
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ("start-token", "out", "scratch"): parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
-    args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
+    parser.add_argument("--exact-tile-materials", action="store_true")
+    return parser.parse_args(argv)
+
+
+def main():
+    args = parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
     authorize()
     split = sys.argv.index("--")
     need(sys.argv[1:split] == ["--background", "--factory-startup", "-t", "2", "--python-exit-code", "1",
@@ -201,7 +269,8 @@ def main():
     helpers = [HERE/name for name in ("catalogue_phase_probe.py", "catalogue_film_scope.py", "catalogue_slice_probe.py",
         "catalogue_gpu_probe.py", "catalogue_snapshot.py", "catalogue_pool.py", "catalogue_thread_role.py",
         "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py", "pool_readback.py", "cycles_readback.py",
-        "cycles_callback_probe.py", "shield_frozen_render.py", "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py")]
+        "cycles_callback_probe.py", "shield_frozen_render.py", "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py",
+        "exact_tile_materials.py")]
     pins = pin_sources(args.source_ref, paths=source_paths()+helpers)
     budget = await_budget(args.start_token)
     need(budget == MAX_JOB_BYTES, "Exact original5.25GiB wholeJob required")
@@ -224,11 +293,13 @@ def main():
     def check():
         need(time.perf_counter()-began <= MAX_SECONDS, "Finite phase deadline reached")
         shared.check_output(out, scratch, unit, scope=SCOPE)
-    result = dict(complete=False, errors=[], cleanup_errors=[], complete_phase=False, complete_bank=False, quality_equivalence_verified=False)
+    result = dict(complete=False, errors=[], cleanup_errors=[], complete_phase=False, complete_bank=False, quality_equivalence_verified=False,
+        exact_tile_materials_requested=args.exact_tile_materials, exact_tile_materials_enabled=False)
     try:
         selection = devices.apply(); active = [d for d in selection["devices"] if d["use"]]
         need(len(active) == 1 and active[0]["type"] == "OPTIX" and active[0]["name"] == shared.GPU_NAME, "Exact qualified OptiX device required")
-        result = run_phase(bpy, np, out, scratch, stage, role, sample, check=check)
+        result = run_phase(bpy, np, out, scratch, stage, role, sample, check=check,
+            exact_tile_materials=args.exact_tile_materials)
         result["gpu_selection"] = selection
         with (out.parent/"stderr.log").open("rb") as stream: raw = stream.read(shared.MAX_LOG_BYTES+1)
         result["native_sampling"] = parse_phase_log(raw, active[0]["id"], result["films"])
