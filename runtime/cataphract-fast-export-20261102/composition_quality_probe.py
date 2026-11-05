@@ -357,18 +357,27 @@ def parse_args(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--start-token", type=Path, required=True)
+    parser.add_argument("--ordinary-baseline", action="store_true")
     return parser.parse_args(argv)
+
+
+def validate_comparison_mode(hold, ordinary):
+    mode = hold.get("ordinaryBaselineDiagnostic", False)
+    need(type(mode) is bool and type(ordinary) is bool and mode is ordinary,
+        "CLI comparison mode must match explicit HOLD ordinaryBaselineDiagnostic authority")
 
 
 def main():
     args = parse_args()
     hold = authorize()  # No START/input/native/output activity under another stage or an active HOLD.
+    validate_comparison_mode(hold, args.ordinary_baseline)
     recipe = QualityCaseRecipe.from_hold(hold)
     need(sys.flags.isolated == 1 and sys.dont_write_bytecode, "Fixed Python -I -B supervisor runtime required")
     from hybrid_batch_probe import pin_sources, current_memory_sampler
     from material_probe import await_start
     paths = [HERE/name for name in ("composition_quality_probe.py", "resource_safety.py", "work_envelope.py",
         "hybrid_batch_probe.py", "material_probe.py", "quality_case_recipe.py")]
+    if args.ordinary_baseline: paths.append(HERE/"comparison_ordinary.py")
     paths += [HERE.parent/"cataphract-export-speed-20261029/system_probe.py",
         HERE.parent/"cataphract-low-memory-pilot-20261029/supervise.py"]
     await_start(args.start_token)
@@ -379,7 +388,11 @@ def main():
     sample, startup = current_memory_sampler()
     need(sample()["job_limit_bytes"] == MAX_JOB_BYTES, "Actual inherited512MiB wholeJob required")
     pins = pin_sources(args.source_ref, paths=paths)  # Every git child is after assigned-Job START.
-    recipe.renew(authorize())
+    def renew():
+        current = authorize()
+        validate_comparison_mode(current, args.ordinary_baseline)
+        recipe.renew(current)
+    renew()
     output = args.out.resolve()
     need(output.name == "numeric" and output.parent.parent == WORK.resolve()
         and re.fullmatch(r"composition_quality_\d{8}T\d{6}Z", output.parent.name)
@@ -400,7 +413,14 @@ def main():
         sizes = [p.stat().st_size for p in output.rglob("*") if p.is_file()]
         need(len(sizes) <= 1290 and sum((n+4095)//4096*4096 for n in sizes) <= MAX_OUTPUT_BYTES,
             "Bounded quality output exceeds64MiB/1290 files")
-    result = QualityRun(PacketOverlay(recipe=recipe), output, checkpoint, permit=lambda: recipe.renew(authorize())).run()
+    if args.ordinary_baseline:
+        import comparison_ordinary
+        need(Path(comparison_ordinary.__file__).resolve() == HERE/"comparison_ordinary.py", "Expected diagnostic overlay")
+        run = comparison_ordinary.DiagnosticRun(comparison_ordinary.OrdinaryAgainstExact(recipe),
+            output, checkpoint, permit=renew)
+    else:
+        run = QualityRun(PacketOverlay(recipe=recipe), output, checkpoint, permit=renew)
+    result = run.run()
     try:
         loaded = [Path(m.__file__).resolve() for m in tuple(sys.modules.values())
             if isinstance(getattr(m, "__file__", None), str) and Path(m.__file__).resolve().is_relative_to(ROOT)
