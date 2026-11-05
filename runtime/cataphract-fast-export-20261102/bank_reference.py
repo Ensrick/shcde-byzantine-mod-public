@@ -32,7 +32,7 @@ PROGRESS_SHA = "86725d04f8a3c7e908c831d9c96139f815c6ebe97e2cfb2e4b1414258a766bd1
 ENCODED_LIMIT = 32 * 2**20
 ALLOCATED_LIMIT = 64 * 2**20
 JSON_LIMIT = 2 * 2**20
-RESERVE = 200 * 2**30
+RESERVE = 100 * 2**30
 NAME = re.compile(r"[A-Za-z0-9_]{1,99}\Z")
 
 
@@ -235,7 +235,7 @@ class FrozenBankReference:
         rounded = lambda n: ((n + unit - 1) // unit) * unit
         allocated = sum(rounded(row["bytes"]) for row in plan["rows"]) + 2 * rounded(JSON_LIMIT) + 4 * unit
         need(allocated <= ALLOCATED_LIMIT, "Predicted allocated reference exceeds64MiB")
-        need(shutil.disk_usage(out.parent).free >= RESERVE + ALLOCATED_LIMIT, "C:200GiB working reserve required")
+        need(shutil.disk_usage(out.parent).free >= RESERVE + ALLOCATED_LIMIT, "C:100GiB working reserve required")
         out.mkdir()
         for row in plan["rows"]:
             key = row["part"]

@@ -259,7 +259,7 @@ def main():
                         busy = legacy.conflicts(api.processes(), child.pid)
                         if busy and not record['reason']:
                             record.update(reason='game-or-other-renderer', conflicts=busy)
-                        if shutil.disk_usage('C:/').free < 200.25*GIB and not record['reason']:
+                        if shutil.disk_usage('C:/').free < 100.25*GIB and not record['reason']:
                             record['reason'] = 'working-disk-reserve'
                         next_census = tick+1
                     if record['reason']:

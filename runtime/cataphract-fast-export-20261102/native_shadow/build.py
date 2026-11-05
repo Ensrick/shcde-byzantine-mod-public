@@ -83,7 +83,7 @@ def build(out: Path) -> dict:
     parent_environment = dict(os.environ)
     before = _registry_paths()
     out.mkdir(parents=True, exist_ok=True)
-    reserve = 200 if out.drive.casefold() == "c:" else 20
+    reserve = 100 if out.drive.casefold() == "c:" else 20
     if shutil.disk_usage(out).free < reserve * 1024**3 + 32 * 1024**2:
         raise RuntimeError("Insufficient working reserve for this small DLL build")
     settings = {

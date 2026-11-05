@@ -445,7 +445,7 @@ def main():
                             elif conflicts(api.processes(), child.pid): record['reason']='game-or-renderer'
                             elif time.monotonic()-start > 4*3600: record['reason']='action-timeout'
                             elif (run/'STOP').exists(): record['reason']='stop-requested'
-                            elif shutil.disk_usage('C:/').free < 200.25*2**30: record['reason']='disk-reserve'
+                            elif shutil.disk_usage('C:/').free < 100.25*2**30: record['reason']='disk-reserve'
                             elif bank.drive.upper() != 'C:' and shutil.disk_usage(bank).free < 20.25*2**30: record['reason']='disk-reserve'
                             elif pin(bank/'STOP') != legacy_stop: record['reason']='legacy-stop-changed'
                             if record['reason']: child.terminate(); break

@@ -608,7 +608,7 @@ class SpeedController:
                                 record['reason']='game-or-renderer'
                                 record['conflicts']=conflicts
                             self._protected()
-                            for target,reserve in ((Path('C:/'),200.25*GIB),(self.bank,20.25*GIB)):
+                            for target,reserve in ((Path('C:/'),100.25*GIB),(self.bank,20.25*GIB)):
                                 if shutil.disk_usage(target).free<reserve and not record['reason']: record['reason']='disk-reserve'
                             next_census=tick+1
                         if record['reason']: break

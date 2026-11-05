@@ -310,8 +310,8 @@ def build(tiny_root, hybrid_root, manifest_path):
     allocation = _allocation_unit(tiny)
     estimate = estimate_layout(rows,allocation)
     need(estimate['estimated_peak_new_allocation_bytes'] <= LIMIT,'Fixture estimate exceeds128MiB; reduce output')
-    need(shutil.disk_usage(tiny.parent).free >= 200*2**30+estimate['estimated_peak_new_allocation_bytes'],
-         'C:200GiB reserve plus conservative fixture allocation unavailable')
+    need(shutil.disk_usage(tiny.parent).free >= 100*2**30+estimate['estimated_peak_new_allocation_bytes'],
+         'C:100GiB reserve plus conservative fixture allocation unavailable')
     before = _verified_source_pins(manifest,rows)
     need(before[0] == parsed_pin,'Manifest changed since bounded parse; preserve source before creating fixtures')
     tiny.mkdir();hybrid.mkdir()

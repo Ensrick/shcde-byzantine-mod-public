@@ -156,7 +156,7 @@ def main():
                         raise RuntimeError('Other renderer/game started; yield owned pilot')
                     if (EVIDENCE / 'STOP').exists() or (scope / 'STOP').exists() or time.monotonic() - start > 900:
                         raise RuntimeError('Owned pilot stop/deadline reached')
-                    if __import__('shutil').disk_usage('C:/').free < 200.25 * 2**30:
+                    if __import__('shutil').disk_usage('C:/').free < 100.25 * 2**30:
                         raise RuntimeError('C working reserve reached')
                     if job['samples'] % 10 == 0:
                         allocated = sum(((path.stat().st_size + 4095) // 4096) * 4096 for path in REVIEW.rglob('*') if path.is_file())
