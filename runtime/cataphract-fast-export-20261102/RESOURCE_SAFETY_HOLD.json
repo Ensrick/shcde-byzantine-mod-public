@@ -1,40 +1,43 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-05T04:38:22.515667+00:00",
-  "reason": "One bounded original592-color phase only: ordinary default or explicitly requested exact material-reuse trial. Full native phase/candidate quality/performance remain unqualified; preserve desktop reserves and defer during user game/resource occupancy.",
+  "recordedUtc": "2026-11-05T04:43:21.473673+00:00",
+  "reason": "Authorize only finite CPU production-compositor QA for the exact bound slice11-phase96 recipe. Fresh coverage derives from that validated recipe; no Blender/GPU/full bank.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-single-phase-work-envelope/1",
-    "stage": "actor-single-phase",
-    "maxJobBytes": 5637144576,
-    "maxResidentBytes": 3221225472,
-    "maxTimeoutSeconds": 300,
-    "blenderThreads": 2,
-    "cyclesAllocationLog": true,
+    "schema": "cat-actor-composition-qa/1",
+    "stage": "actor-composition-qa",
+    "maxJobBytes": 536870912,
+    "maxResidentBytes": 536870912,
+    "maxTimeoutSeconds": 75,
+    "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",
-        "sha256": "4de66b9be04d6273dd105da9901b4bc5ead546aedbdc42adb2f6da50842dff2e"
+        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
+        "sha256": "ba3014e0a8e4851a92e7f810d4d4dd47207aa6a4dce5ad8165a4789c589cd03f"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "bc98670ba7b53c0bfd990758fa6c9260327fd195",
+  "authoritySource": "ae38a3e6813863f46b26301506f3fe19781f4493",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "574623ad0754823e11758f5d9611bc6de4f072ed98706a7731ff19924f25f55a",
+  "launcherPeerSha256": "666c3cd557e627b04a74e8c91f7882212f0e79750a5a80b215c6ccfdfc81cdae",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
   "compositionClosedAuditSha256": "42a45102085d7ef9b93f52a54c028985091d96d00babd76b7443ff3df00dff45",
   "physicalAdmissionAuditSha256": "e6eaffca240685b275c4352b15eeb913fe88fc4803deeedb4acdb97ada2e9bc6",
   "renderVariantLimits": "Ordinary default; --exact-tile-materials is a reviewed opt-in experiment. Same geometry/shader fields/64samples/2x/guards/caps. Baseline-before-candidate required for timing attribution.",
-  "materialReuseCostAudit": "_work/cataphract-fast-export-20261102/material_interner_all24_audit/ALL24_COST_AUDIT.json"
+  "materialReuseCostAudit": "_work/cataphract-fast-export-20261102/material_interner_all24_audit/ALL24_COST_AUDIT.json",
+  "qualityCase": {
+    "recipeId": "slice11-phase96",
+    "sha256": "e0ff2d12765fb18c5993e448e4066e3517fb96d27c49a0e05ff43d77cfc2d97e"
+  }
 }
