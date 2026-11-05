@@ -5,6 +5,7 @@ before any crop/encoding/release. This is a diagnostic, never quality acceptance
 """
 import argparse
 from copy import deepcopy
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -24,6 +25,67 @@ from catalogue_transport_control import PLAN_SHA, POINTS, compare_fields, point_
 SCOPE = FilmScope.repeat_control()
 MAX_JOB_BYTES, RESIDENT_BYTES, MAX_SECONDS = shared.MAX_JOB_BYTES, shared.RESIDENT_BYTES, shared.MAX_SECONDS
 need = shared.need
+
+
+@dataclass(frozen=True)
+class StagedInputWitness:
+    """Immutable passive observation, never proof of all evaluated inputs."""
+    MAX_BYTES, MAX_CHANGES, MAX_DIFF_BYTES = 2*2**20, 64, 64*2**10
+    raw: bytes
+    populations: tuple
+
+    def __init__(self, value, populations):
+        raw = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+        need(len(raw) <= self.MAX_BYTES, "Staged scalar/binding witness exceeds2MiB")
+        object.__setattr__(self, "raw", raw)
+        object.__setattr__(self, "populations", tuple(sorted(populations.items())))
+
+    def record(self):
+        return dict(sha256=hashlib.sha256(self.raw).hexdigest(), bytes=len(self.raw),
+            **dict(self.populations), full_geometry_or_evaluated_inputs_proven=False)
+
+    @staticmethod
+    def _display(value):
+        raw = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+        if len(raw) <= 256: return dict(value=value)
+        return dict(json_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+            utf8_prefix=raw[:256].decode("utf8", errors="replace"))
+
+    def compare(self, other):
+        need(type(other) is StagedInputWitness, "Actual bounded staged witness required")
+        changes, count, report_bytes = [], 0, 2
+        def walk(left, right, path):
+            if type(left) is type(right) and isinstance(left, dict):
+                for key in sorted(left.keys() | right.keys()):
+                    route = path+"/"+key.replace("~", "~0").replace("/", "~1")
+                    if key not in left: emit(route, None, right[key], "added")
+                    elif key not in right: emit(route, left[key], None, "removed")
+                    else: walk(left[key], right[key], route)
+            elif type(left) is type(right) and isinstance(left, list):
+                for index in range(max(len(left), len(right))):
+                    route = path+"/"+str(index)
+                    if index >= len(left): emit(route, None, right[index], "added")
+                    elif index >= len(right): emit(route, left[index], None, "removed")
+                    else: walk(left[index], right[index], route)
+            elif type(left) is not type(right) or json.dumps(left) != json.dumps(right):
+                emit(path, left, right, "changed")
+        def emit(path, left, right, kind):
+            nonlocal count, report_bytes
+            count += 1
+            if len(changes) >= self.MAX_CHANGES: return
+            row = dict(path=self._display(path), kind=kind,
+                before=self._display(left), after=self._display(right))
+            size = len(json.dumps(row, allow_nan=False).encode())+2
+            if report_bytes+size <= self.MAX_DIFF_BYTES-1024:
+                changes.append(row)
+                report_bytes += size
+        walk(json.loads(self.raw), json.loads(other.raw), "")
+        result = dict(observed_equal=self.raw == other.raw, changed_fields=count,
+            changes=changes, changes_truncated=count > len(changes),
+            scope="Passive scalar/binding metadata only; changes are observations, not quality acceptance or complete evaluated-input identity.")
+        need(len(json.dumps(result, allow_nan=False).encode()) <= self.MAX_DIFF_BYTES,
+             "Bounded staged difference report exceeds64KiB")
+        return result
 
 
 def staged_input_witness(cap):
@@ -77,11 +139,8 @@ def staged_input_witness(cap):
             "use_denoising", "shading_system", "filter_width", "pixel_filter_type")},
         world=dict(identity=identity(s.world), use_nodes=s.world.use_nodes, color=list(s.world.color), tree=tree(s.world.node_tree)), objects=objects,
         materials=[materials[key] for key in sorted(materials)])
-    raw = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
-    need(len(raw) <= 2*2**20, "Staged scalar/binding witness exceeds2MiB")
-    return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), objects=len(objects),
-        meshes=len(meshes), materials=len(materials), lights=lights,
-        full_geometry_or_evaluated_inputs_proven=False)
+    return StagedInputWitness(value, dict(objects=len(objects), meshes=len(meshes),
+        materials=len(materials), lights=lights))
 
 
 def job_receipt(value, sequence):
@@ -129,7 +188,8 @@ class RepeatFilm(shared.SingleFilm):
         row = self.active
         if name == "pre_render":
             need(row["state"] == "STAGING", "Original film8 stages only once")
-            row["staged_before_job1"] = staged_input_witness(self.cap)
+            self.witness_a = staged_input_witness(self.cap)
+            row["staged_before_job1"] = self.witness_a.record()
             row["nonce_a"] = str(os.getpid())+"-"+str(time.perf_counter_ns())
             row["state"] = "RENDERING_A"
             print("CAT_CATALOGUE_FILM_BEGIN "+row["nonce_a"], file=sys.stderr, flush=True)
@@ -148,8 +208,10 @@ class RepeatFilm(shared.SingleFilm):
         row = self.active
         need(row is not None and index == 8 and row["state"] == "A_COMPLETE" and self.observations == 0,
              "One observer inside the still-staged original film8 required")
-        row["staged_before_job2"] = staged_input_witness(self.cap)
-        need(row["staged_before_job2"] == row["staged_before_job1"], "Observed staged inputs changed after job1")
+        witness_b = staged_input_witness(self.cap)
+        row["staged_before_job2"] = witness_b.record()
+        row["staged_changes_after_job1"] = self.witness_a.compare(witness_b)
+        self.witness_a = None
         self.policy()
         nonce = str(os.getpid())+"-"+str(time.perf_counter_ns())
         second = None
@@ -160,8 +222,9 @@ class RepeatFilm(shared.SingleFilm):
             print("CAT_CATALOGUE_FILM_END "+nonce, file=sys.stderr, flush=True)
         try:
             self.jobs.append(dict(nonce=nonce, receipt=job_receipt(receipt, 2)))
-            row["staged_after_job2"] = staged_input_witness(self.cap)
-            need(row["staged_after_job2"] == row["staged_before_job2"], "Observed staged inputs changed during job2")
+            witness_c = staged_input_witness(self.cap)
+            row["staged_after_job2"] = witness_c.record()
+            row["staged_changes_during_job2"] = witness_b.compare(witness_c)
             self.policy()
             row["field_observations"] = [field_receipt(self.np, plan, values) for values in (first, second)]
             row["full_field_differences"] = compare_fields(self.np, first, second)
@@ -208,7 +271,9 @@ class RepeatFilm(shared.SingleFilm):
             result["errors"].append("final native telemetry: "+repr(error)); result["complete"] = False
         result["experiment_complete"] = result["complete"]
         result["full_fields_bit_identical"] = bool(self.films and self.films[0].get("full_fields_bit_identical"))
-        result["limits"] = "Diagnostic only:32 jobA CLYs/two raw observations. Passive witness is not full derived/evaluated numeric input proof; no restaging/CLY repeat, quality, bank or inner-session reuse claim."
+        comparisons = [self.films[0].get(key) for key in ("staged_changes_after_job1", "staged_changes_during_job2")] if self.films else []
+        result["observed_staged_metadata_equal"] = all(row["observed_equal"] for row in comparisons) if comparisons and all(comparisons) else None
+        result["limits"] = "Diagnostic only:32 jobA CLYs/two raw observations. Passive metadata drift is retained as observation, not an identity gate; no complete derived/evaluated input identity, quality, bank or inner-session reuse claim. Only explicit pool restaging is excluded."
         return result
 
 

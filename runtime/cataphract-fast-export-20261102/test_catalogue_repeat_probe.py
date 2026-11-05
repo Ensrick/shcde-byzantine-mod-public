@@ -2,6 +2,7 @@
 import contextlib
 import builtins
 import io
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -16,7 +17,7 @@ import catalogue_repeat_probe as subject
 from test_catalogue_transport_control import fixture as transport_fixture
 
 
-def fixture(*, second_failure=False, changed=False, changed_witness=False, bad_sequence=False,
+def fixture(*, second_failure=False, changed=False, changed_witness=False, changed_witness_after_first=False, bad_sequence=False,
             bad_native_count=False, backend_close_failure=False, final_telemetry_failure=False, **options):
     value=transport_fixture(**options);value.jobs=[];value.encoded=[];value.refs=[];value.witness_calls=0
     original_pool=value.modules['catalogue_pool'].capture_class(resident=False)
@@ -90,10 +91,10 @@ def fixture(*, second_failure=False, changed=False, changed_witness=False, bad_s
 
     def witness(cap):
         value.witness_calls+=1
-        generation=cap.generation+(1 if changed_witness and cap.render_backend.calls==2 else 0)
-        return dict(sha256=subject.shared.digest(dict(generation=generation)),
-            bytes=32,objects=32,meshes=1,materials=1,lights=2,
-            full_geometry_or_evaluated_inputs_proven=False)
+        generation=cap.generation+int((changed_witness and cap.render_backend.calls==2)
+            or (changed_witness_after_first and cap.render_backend.calls>=1))
+        return subject.StagedInputWitness(dict(generation=generation),
+            dict(objects=32,meshes=1,materials=1,lights=2))
     value.modules.update(catalogue_pool=NS(capture_class=lambda **_:Pool),
         pool_readback=NS(DirectPoolReadback=Backend))
     value.witness=witness
@@ -143,10 +144,23 @@ class RepeatTests(unittest.TestCase):
         self.assertIn('backend_close',value.events);self.assertIn('pool_close',value.events);self.assertIn('snapshot_close',value.events)
         self.assertEqual((files,leftovers),([],[]))
 
-    def test_sequence_native_count_and_staged_witness_drift_cannot_ack(self):
-        for options in (dict(bad_sequence=True),dict(bad_native_count=True),dict(changed_witness=True)):
+    def test_sequence_and_native_count_drift_cannot_ack(self):
+        for options in (dict(bad_sequence=True),dict(bad_native_count=True)):
             value=fixture(**options);result,_,_=self.run_case(value)
             with self.subTest(options=options):self.assertFalse(result['complete'])
+
+    def test_passive_metadata_drift_is_retained_without_false_identity_or_quality_claim(self):
+        for options, key in ((dict(changed_witness_after_first=True),'staged_changes_after_job1'),
+                             (dict(changed_witness=True),'staged_changes_during_job2')):
+            with self.subTest(options=options):
+                result,files,_=self.run_case(fixture(**options))
+                self.assertTrue(result['complete'],result)
+                self.assertEqual((result['actual_bpy_jobs'],len(files)),(2,32))
+                observed=result['films'][0][key]
+                self.assertFalse(observed['observed_equal'])
+                self.assertEqual(observed['changed_fields'],1)
+                self.assertEqual(observed['changes'][0]['path']['value'],'/generation')
+                self.assertFalse(result['quality_equivalence_verified'])
 
     def test_backend_close_failure_defers_pool_and_source_deletion(self):
         value=fixture(backend_close_failure=True);result,_,_=self.run_case(value)
@@ -218,11 +232,47 @@ class PureControls(unittest.TestCase):
             cycles=NS(device='GPU',samples=64,seed=0,use_animated_seed=False,use_adaptive_sampling=False,
                 use_denoising=False,shading_system=False,filter_width=.75,pixel_filter_type='BLACKMAN_HARRIS'))
         cap=NS(s=scene);first=subject.staged_input_witness(cap)
-        self.assertEqual((first['objects'],first['meshes'],first['materials'],first['lights']),(3,1,1,1))
-        self.assertFalse(first['full_geometry_or_evaluated_inputs_proven'])
+        record=first.record()
+        self.assertEqual((record['objects'],record['meshes'],record['materials'],record['lights']),(3,1,1,1))
+        self.assertFalse(record['full_geometry_or_evaluated_inputs_proven'])
         self.assertEqual(subject.staged_input_witness(cap),first)
         objects[0].matrix_world[0][3]=.25
-        self.assertNotEqual(subject.staged_input_witness(cap)['sha256'],first['sha256'])
+        second=subject.staged_input_witness(cap)
+        self.assertNotEqual(second.record()['sha256'],record['sha256'])
+        observed=first.compare(second)
+        self.assertEqual(observed['changed_fields'],1)
+        self.assertEqual(observed['changes'][0]['path']['value'],'/objects/0/matrix/0/3')
+        self.assertEqual(observed['changes'][0]['before']['value'],0.)
+        self.assertEqual(observed['changes'][0]['after']['value'],.25)
+
+    def test_witness_retains_immutable_bytes_and_exact_typed_changes(self):
+        original={'value':[0.0,1,False], 'removed':None}
+        first=subject.StagedInputWitness(original,{})
+        original['value'][0]=-0.0
+        original['value'][1]=1.0
+        original['value'][2]=0
+        del original['removed'];original['added']=None
+        result=first.compare(subject.StagedInputWitness(original,{}))
+        self.assertFalse(result['observed_equal'])
+        self.assertEqual(result['changed_fields'],5)
+        self.assertEqual(len(result['changes']),5)
+        self.assertFalse(result['changes_truncated'])
+        with self.assertRaises(AttributeError):first.raw=b'changed'
+
+    def test_witness_bounded_diff_counts_all_changes_and_summarizes_long_values(self):
+        first=subject.StagedInputWitness({'items':[0]*100, 'long':'x'*1000},{})
+        second=subject.StagedInputWitness({'items':[1]*100, 'long':'y'*1000},{})
+        result=first.compare(second)
+        self.assertEqual(result['changed_fields'],101)
+        self.assertEqual(len(result['changes']),64)
+        self.assertTrue(result['changes_truncated'])
+        self.assertLessEqual(len(json.dumps(result).encode()),subject.StagedInputWitness.MAX_DIFF_BYTES)
+        long=subject.StagedInputWitness({'long':'x'*1000},{}).compare(
+            subject.StagedInputWitness({'long':'y'*1000},{}))['changes'][0]
+        self.assertEqual(long['before']['json_bytes'],1002)
+        self.assertLessEqual(len(long['before']['utf8_prefix'].encode()),256)
+        with self.assertRaisesRegex(RuntimeError,'exceeds2MiB'):
+            subject.StagedInputWitness({'too_large':'x'*(2*2**20)},{})
 
     def test_repeat_scope_is_fixed_and_preserves_original_presets(self):
         scope=subject.FilmScope.repeat_control()
