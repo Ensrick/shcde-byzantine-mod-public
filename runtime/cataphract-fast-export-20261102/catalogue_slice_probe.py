@@ -22,6 +22,7 @@ WORK = ROOT/"_work/cataphract-fast-export-20261102"
 sys.path.insert(0, str(HERE))
 from catalogue_gpu_probe import digest, plan_receipt, publish
 from hybrid_batch_probe import PacketSink
+from catalogue_film_scope import FilmScope, field_receipt
 
 INPUT = WORK/"full_catalogue_20261104T201802Z/numeric"
 CATALOGUE_SHA = "219fb7dea2f3bbb311dde5e179d633518f4202ce772b634504e38285d0728453"
@@ -71,13 +72,17 @@ def gpu_entry_check():
         scope="One GPU-entry refresh after canonical QA; no continuous polling or reservation guarantee")
 
 
-def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE):
+def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE, scope=None):
+    output_budget = MAX_OUTPUT_BYTES if scope is None else scope.output_budget
+    scope = FilmScope.first() if scope is None else scope
+    need(type(scope) is FilmScope, "Fixed film output scope required")
     need(type(unit) is int and 0 < unit <= 2**20, "Actual bounded allocation unit required")
     total, count = 0, 0
     for root in (Path(out), Path(scratch)):
         for path in root.rglob("*"):
             need(not path.is_symlink(), "Owned output cannot contain links")
-            count += 1; need(count <= 128, "Single-film output file count exceeded")
+            count += 1; need(count <= scope.file_budget, "Fixed-film output file count exceeded" if scope.full_phase
+                else "Single-film output file count exceeded")
             if path.is_file(): total += ((path.stat().st_size+unit-1)//unit)*unit
     for name in ("stdout.log", "stderr.log"):
         path = Path(out).parent/name
@@ -85,7 +90,8 @@ def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE):
             need(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_LOG_BYTES,
                 "Owned single-film native log exceeds8MiB")
             total += ((path.stat().st_size+unit-1)//unit)*unit
-    need(total+reserve <= MAX_OUTPUT_BYTES, "Single-film allocated output exceeds64MiB")
+    need(total+reserve <= output_budget, "Fixed-film allocated output exceeds reviewed bound" if scope.full_phase
+        else "Single-film allocated output exceeds64MiB")
     return total
 
 
@@ -150,16 +156,19 @@ class CanonicalMeter:
 
 class SingleFilm:
     def __init__(self, snapshot, out, np, stage, *, pool_factory, sink_type, encoder, quantize,
-            backend_factory, planner, check=lambda: None, gpu_entry=None):
+            backend_factory, planner, check=lambda: None, gpu_entry=None, scope=None):
         self.snapshot, self.out, self.np, self.stage = snapshot, Path(out), np, stage
         self.pool_factory, self.sink_type, self.encoder, self.quantize = pool_factory, sink_type, encoder, quantize
         self.backend_factory, self.planner, self.check = backend_factory, planner, check
         self.gpu_entry = gpu_entry_check if gpu_entry is None else gpu_entry
+        self.scope = FilmScope.first() if scope is None else scope
+        need(type(self.scope) is FilmScope, "Fixed reviewed film scope required")
+        self.started_renders = 0
         self.cap = self.backend = None
         self.closed = False
         self.nonce = str(os.getpid())+"-"+str(time.perf_counter_ns())
         self.result = dict(schema="cat-catalogue-single-film/1", complete=False, errors=[], cleanup_errors=[],
-            phase=96, selected_plan_indices=[0], complete_phase=False, complete_bank=False,
+            phase=96, selected_plan_indices=list(self.scope.indices), complete_phase=False, complete_bank=False,
             quality_equivalence_verified=False, production_csharp_manifest=False, installed=False,
             original_actor_reconstructed=False, exact_tile_materials_enabled=False, timings={}, log_nonce=self.nonce,
             render_calls=0)
@@ -185,35 +194,41 @@ class SingleFilm:
             and {e for p in plans for e, _, _ in p.placements} == set(cap.entry_views),
             "All24 original films/592 placements required before first-film selection")
         first = plans[0]
+        self.plans, self.plan_rows = plans, [plan_receipt(plan) for plan in plans]
         need(0 < len(first.placements) <= 32 and 0 < first.pixels <= 2**20, "Bounded first original film required")
         self.first = plan_receipt(first)
-        self.pairs = tuple(cap.entry_views[e] for e, _, _ in first.placements)
+        self.pairs = tuple(cap.entry_views[e] for i in self.scope.indices for e, _, _ in plans[i].placements)
         need(len(set(self.pairs)) == len(self.pairs), "First-film logical views must be unique")
         pixels = sum(self.boxes[e][2]*self.boxes[e][3] for e, _, _ in first.placements)
         need(pixels <= first.pixels, "Original disjoint crop area exceeds first film")
         estimate = first.pixels*28+pixels*12+20*2**20+65536
-        need(estimate < MAX_OUTPUT_BYTES, "First-film HDR/packets/log reservation exceeds64MiB")
+        if self.scope.full_phase:
+            raw_sizes = [self.boxes[e][2]*self.boxes[e][3]*12 for i in self.scope.indices for e, _, _ in plans[i].placements]
+            raw_upper = sum(size+(size >> 12)+(size >> 14)+(size >> 25)+29 for size in raw_sizes)
+            estimate = first.pixels*28+self.scope.packet_budget+24*2**20+65536
+            self.result["packet_budget_forecast"] = dict(actual_hard_budget_bytes=self.scope.packet_budget,
+                historical592_compressed_bytes=27587759, planned_uncompressed_transport_upper_bytes=raw_upper,
+                scope="32MiB compressed forecast is not a worst-case lossless guarantee; stop before any oversized packet write, never reduce quality")
+        need(estimate < (self.scope.output_budget if self.scope.full_phase else MAX_OUTPUT_BYTES),
+            "Fixed-film HDR/packets/log reservation exceeds reviewed output bound" if self.scope.full_phase
+            else "First-film HDR/packets/log reservation exceeds64MiB")
         self.result.update(original_plan_count=24, original_views=592, original_plan_sha256=digest([plan_receipt(p) for p in plans]),
             first_plan=self.first, expected_views=len(self.pairs), estimated_peak_output_bytes=estimate)
 
     def guard_plan(self, index, plan, boxes):
-        need(index == 0 and plan_receipt(plan) == self.first and dict(boxes) == self.boxes,
-            "Selected native film must equal first original packing without repacking")
+        need(type(index) is int and index in self.scope.indices and plan_receipt(plan) == self.plan_rows[index]
+            and dict(boxes) == self.boxes, "Selected native film must equal original packing without repacking"
+            if self.scope.full_phase else "Selected native film must equal first original packing without repacking")
+
+    def on_stage(self, name, metadata):
+        pass  # Fixed first-film behavior; phase adapter records its own compact ledger.
 
     def observe(self, index, plan, boxes, fields):
         self.guard_plan(index, plan, boxes)
         need("raw_hdr" not in self.result, "Exactly one raw full-film observation required")
         began, np = time.perf_counter(), self.np
         values = dict(zip(("rgba", "aid", "weight", "team"), fields))
-        rows = {}
-        for key, array in values.items():
-            shape = (plan.height, plan.width, 4) if key == "rgba" else (plan.height, plan.width)
-            need(type(array) is np.ndarray and array.dtype == np.float32 and array.shape == shape
-                and array.flags.c_contiguous and not array.flags.writeable and np.isfinite(array).all(),
-                "Actual immutable finite float32 HDR/AOV film required")
-            rows[key] = dict(shape=list(shape), dtype=array.dtype.str, bytes=array.nbytes,
-                sha256=hashlib.sha256(array).hexdigest(), minimum=float(array.min()), maximum=float(array.max()))
-        need(sum(a.nbytes for a in values.values()) <= 28*2**20, "Raw film exceeds seven float32 channels")
+        rows = field_receipt(np, plan, fields)
         path = self.out/"FILM0_HDR.npz"
         with path.open("xb") as stream: np.savez(stream, **values)
         self.result["raw_hdr"] = dict(file=path.name, bytes=path.stat().st_size, sha256=file_sha(path), fields=rows,
@@ -229,15 +244,19 @@ class SingleFilm:
                 if name == "pre_render": result["render_policy"] = self.policy()
                 observed = self.stage(name, **metadata)
                 if name == "pre_render":
-                    need("gpu_entry" not in result, "Single-film GPU refresh cannot repeat")
-                    try:
-                        result["gpu_entry"] = self.gpu_entry()
-                        need(result["gpu_entry"].get("queries") == 1, "One fresh GPU-entry proof required")
-                    except Exception as error:
-                        result["gpu_entry"] = dict(status="DEFERRED", error=repr(error))
-                        result["deferred_before_gpu"] = True
-                        raise
+                    need(self.started_renders < len(self.scope.indices), "Fixed-film render boundary cannot repeat")
+                    if self.started_renders == 0:
+                        need("gpu_entry" not in result, "Single-film GPU refresh cannot repeat")
+                        try:
+                            result["gpu_entry"] = self.gpu_entry()
+                            need(result["gpu_entry"].get("queries") == 1, "One fresh GPU-entry proof required")
+                        except Exception as error:
+                            result["gpu_entry"] = dict(status="DEFERRED", error=repr(error))
+                            result["deferred_before_gpu"] = True
+                            raise
+                    self.started_renders += 1
                     self.check()
+                self.on_stage(name, metadata)
                 return observed
             self.cap = self.pool_factory(resident=False)(self.snapshot, encoder=self.encoder, stage=stage,
                 max_contexts=32, max_pixels=2**20, tile_width=1024)
@@ -250,20 +269,21 @@ class SingleFilm:
             def consume(*arguments):
                 nonlocal packet_bytes
                 packet_bytes += len(arguments[2])
-                need(packet_bytes <= 13*2**20, "First-film CLY packet budget exceeded")
+                need(packet_bytes <= self.scope.packet_budget, "Fixed-film CLY packet budget exceeded"
+                    if self.scope.full_phase else "First-film CLY packet budget exceeded")
                 sink(*arguments); self.check()
             print("CAT_CATALOGUE_FILM_BEGIN "+self.nonce, file=sys.stderr, flush=True); marked = True
             self.backend = self.backend_factory(self.cap, "pbr2x", self.cap.verify)
             self.backend.__enter__()
             started = time.perf_counter()
-            stats = self.cap.stream_views(consume, mode="pbr2x", plan_indices=(0,),
+            stats = self.cap.stream_views(consume, mode="pbr2x", plan_indices=self.scope.indices,
                 plan_validator=self.guard_plan, field_observer=self.observe)
             result["timings"]["stream_seconds"] = time.perf_counter()-started
             rows = sink.finish()
-            need(len(rows) == stats["views"] == len(self.pairs) and len(stats["batches"]) == 1
-                and self.cap._render_calls == self.backend.calls == 1 and "raw_hdr" in result,
-                "Exactly one original film and all its partial case/facing packets required")
-            result.update(packets=rows, packet_bytes=packet_bytes, stats=stats, render_calls=1, experiment_complete=True)
+            need(len(rows) == stats["views"] == len(self.pairs) and len(stats["batches"]) == len(self.scope.indices)
+                and self.cap._render_calls == self.backend.calls == len(self.scope.indices) and "raw_hdr" in result,
+                "Exactly selected original films and all their case/facing packets required")
+            result.update(packets=rows, packet_bytes=packet_bytes, stats=stats, render_calls=len(self.scope.indices), experiment_complete=True)
         except BaseException as error:
             result["errors"].append(repr(error)); result["traceback"] = traceback.format_exc()[-16384:]
         finally:
@@ -290,7 +310,7 @@ class SingleFilm:
         return result
 
 
-def run_slice(bpy, np, out, scratch, stage, role, *, check=lambda: None):
+def run_slice(bpy, np, out, scratch, stage, role, *, check=lambda: None, experiment_factory=SingleFilm):
     from catalogue_snapshot import CatalogueSnapshot
     from catalogue_pool import capture_class
     from native_packet import encode, quantize_depth_mm
@@ -309,7 +329,7 @@ def run_slice(bpy, np, out, scratch, stage, role, *, check=lambda: None):
         meter = CanonicalMeter(snapshot.loader, stage)
         stage("before_slice_snapshot_load"); loading = time.perf_counter(); snapshot.load()
         result["snapshot_load_seconds"] = time.perf_counter()-loading; stage("after_slice_snapshot_load")
-        experiment = SingleFilm(snapshot, out, np, stage, pool_factory=capture_class, sink_type=SlicePacketSink,
+        experiment = experiment_factory(snapshot, out, np, stage, pool_factory=capture_class, sink_type=SlicePacketSink,
             encoder=encode, quantize=quantize_depth_mm, backend_factory=DirectPoolReadback, planner=plan_batches, check=check)
         result.update(experiment.run())
     except BaseException as error:
@@ -357,7 +377,7 @@ def main():
     helpers = [HERE/name for name in ("catalogue_slice_probe.py", "catalogue_gpu_probe.py", "catalogue_snapshot.py",
         "catalogue_pool.py", "catalogue_thread_role.py", "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py",
         "pool_readback.py", "cycles_readback.py", "cycles_callback_probe.py", "shield_frozen_render.py",
-        "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py")]
+        "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py", "catalogue_film_scope.py")]
     pins = pin_sources(args.source_ref, paths=source_paths()+helpers)
     budget = await_budget(args.start_token)
     need(type(budget) is int and 0 < budget <= MAX_JOB_BYTES, "Single-film hard Job exceeds5.25GiB")
