@@ -22,6 +22,7 @@ GPU_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/gpu_sa
 ACTOR_MAX_JOB_BYTES, ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS = 21*GIB//4, 3*GIB, 300.
 ACTOR_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py",))
 PHASE_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",))
+TRANSPORT_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_transport_control.py",))
 COMPOSITION_MAX_JOB_BYTES, COMPOSITION_MAX_RESIDENT_BYTES, COMPOSITION_MAX_TIMEOUT_SECONDS = GIB//2, GIB//2, 75.
 COMPOSITION_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/composition_quality_probe.py",))
 
@@ -57,6 +58,10 @@ STAGES = MappingProxyType({
         (("cyclesAllocationLog", True),), True),
     "actor-single-phase": StagePolicy("cat-actor-single-phase-work-envelope/1", ACTOR_MAX_JOB_BYTES,
         ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS, 2, PHASE_ALLOWED_WORKERS,
+        KEYS | {"cyclesAllocationLog"}, True,
+        (("cyclesAllocationLog", True),), True),
+    "actor-transport-control": StagePolicy("cat-actor-transport-control-work-envelope/1", ACTOR_MAX_JOB_BYTES,
+        ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS, 2, TRANSPORT_ALLOWED_WORKERS,
         KEYS | {"cyclesAllocationLog"}, True,
         (("cyclesAllocationLog", True),), True),
     "actor-composition-qa": StagePolicy("cat-actor-composition-qa/1", COMPOSITION_MAX_JOB_BYTES,
