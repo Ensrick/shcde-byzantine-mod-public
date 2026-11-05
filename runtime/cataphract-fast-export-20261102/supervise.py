@@ -132,7 +132,7 @@ class PilotSupervisor:
                 self.worker == Path(__file__).resolve() or self.worker.suffix != '.py'):
             raise ValueError('Unique owned pilot run and fast-export worker script required')
         if any(str(arg).startswith(('--start-token', '--producer', '--cycles-allocation-log', '--resident-gib', '--blender-threads',
-                                    '--prestart-physical-credit')) or
+                                    '--prestart-physical-credit', '--worker-runtime', '--runtime', '--executable')) or
                (bank_capability is None and str(arg).startswith('--bank')) for arg in worker_args):
             raise ValueError('Supervisor owns START, admission and logging; production bank arguments are forbidden')
         if self.worker==(HERE/'action_export.py').resolve() and bank_capability is None:
@@ -168,6 +168,11 @@ class PilotSupervisor:
         """Fresh authority and bounded current worker bytes before native work."""
         hold = resource_safety.require_released_hold()
         authority = resource_safety.load_work_envelope(hold)
+        runtime = authority.worker_runtime
+        if type(runtime) is not str or runtime not in ('blender', 'python'):
+            raise ValueError('Fixed reviewed worker runtime required')
+        if hasattr(self, 'worker_runtime') and self.worker_runtime != runtime:
+            raise ValueError('Reviewed worker runtime changed during pilot')
         with self.worker.open('rb') as stream:
             raw = stream.read(MAX_WORKER_SOURCE_BYTES+1)
         if not 0 < len(raw) <= MAX_WORKER_SOURCE_BYTES:
@@ -175,7 +180,8 @@ class PilotSupervisor:
         authority.validate_pilot(self.worker.relative_to(ROOT).as_posix(), hashlib.sha256(raw).hexdigest(),
             budget=self.budget, resident=self.resident, timeout=self.timeout, blender_threads=self.blender_threads,
             bank_capability=self.bank_capability, cycles_allocation_log=self.cycles_allocation_log,
-            physical_prestart_credit=self.physical_prestart_credit)
+            physical_prestart_credit=self.physical_prestart_credit, worker_runtime=runtime)
+        self.worker_runtime = runtime
         return hold['workEnvelope']
 
     def create_job(self):
@@ -267,6 +273,7 @@ class PilotSupervisor:
         record = dict(schema='cat-fast-pilot-supervision/1', state='STARTING', reason=None, error=None,
                       hardJobCommitLimitBytes=self.budget, affinity=AFFINITY, timeoutSeconds=self.timeout,
                       blenderThreads=self.blender_threads,
+                      workerRuntime=self.worker_runtime,
                       admissionResidentEstimateBytes=self.resident, residentEstimateExplicit=self.resident_explicit,
                       physicalPrestartCreditEnabled=self.physical_prestart_credit,
                       reserveBytes=8*GIB, sampleIntervalSeconds=.1, startedTokenIssued=False,
@@ -274,7 +281,7 @@ class PilotSupervisor:
                       maximumTelemetryAgeSeconds=resource_safety.MAX_SAMPLE_AGE,
                       maximumTelemetryQuerySeconds=resource_safety.MAX_QUERY_SECONDS,
                       maximumProgressGapSeconds=resource_safety.MAX_PROGRESS_GAP,
-                      counterScope='Blender parent WS/private; whole owned Job peak commit separately; GPU not capped',
+                      counterScope='Worker parent WS/private; whole owned Job peak commit separately; GPU not capped',
                       installed=False, bankWriter=self.bank_capability is not None)
         record['workEnvelope'] = authority
         child, job, samples, outputs = None, None, None, []
@@ -311,9 +318,12 @@ class PilotSupervisor:
             record['reason'] = self.reason(initial, admission=True)
             if record['reason']: return record
             token = self.run/'START'
-            command = [str(support.BLENDER), '--background', '--factory-startup', '-t', str(self.blender_threads),
-                       '--python-exit-code', '1', *log_args, '--python', str(self.worker), '--',
-                       *self.args, '--start-token', str(token)]
+            if self.worker_runtime == 'python':
+                command = [sys.executable, '-I', '-B', str(self.worker), *self.args, '--start-token', str(token)]
+            else:
+                command = [str(support.BLENDER), '--background', '--factory-startup', '-t', str(self.blender_threads),
+                           '--python-exit-code', '1', *log_args, '--python', str(self.worker), '--',
+                           *self.args, '--start-token', str(token)]
             record['argv'] = command
             environment = dict(os.environ, PYTHONHASHSEED='0', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS=str(self.blender_threads),
                                DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
@@ -354,6 +364,8 @@ class PilotSupervisor:
             payload = dict(schema='cat-fast-pilot-start/1', pid=child.pid, supervisorPid=os.getpid(),
                            jobCommitLimitBytes=self.budget, affinity=AFFINITY, blenderThreads=self.blender_threads,
                            issuedUtc=datetime.now(timezone.utc).isoformat())
+            if self.worker_runtime == 'python':
+                payload['workerRuntime'] = 'python'
             if self.bank_capability is not None:
                 payload['bankCapabilitySha256']=record['bankCapabilityBeforeStart']['sha256']
             pending = self.run/'START.pending'

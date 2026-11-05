@@ -58,6 +58,20 @@ def actor_pilot(**changes):
     return value
 
 
+def composition_authority():
+    return dict(schema="cat-actor-composition-qa/1", stage="actor-composition-qa",
+        maxJobBytes=subject.COMPOSITION_MAX_JOB_BYTES, maxResidentBytes=subject.COMPOSITION_MAX_RESIDENT_BYTES,
+        maxTimeoutSeconds=75, blenderThreads=1,
+        allowedWorkers=[dict(path=next(iter(subject.COMPOSITION_ALLOWED_WORKERS)), sha256="5"*64)])
+
+
+def composition_pilot(**changes):
+    value = dict(worker=next(iter(subject.COMPOSITION_ALLOWED_WORKERS)), worker_sha256="5"*64,
+        budget=subject.GIB//2, resident=subject.GIB//2, timeout=75, blender_threads=1, worker_runtime="python")
+    value.update(changes)
+    return value
+
+
 class WorkEnvelopeTests(unittest.TestCase):
     def test_only_complete_released_authority_and_exact_boundaries_admit(self):
         envelope = subject.WorkEnvelope.from_hold(hold())
@@ -284,6 +298,67 @@ class ActorWorkEnvelopeTests(unittest.TestCase):
             for budget in (1, subject.GIB//2, 4*subject.GIB):
                 with self.subTest(stage=record["stage"], budget=budget), self.assertRaises(subject.WorkEnvelopeError):
                     envelope.validate_native_job(budget)
+
+
+class CompositionWorkEnvelopeTests(unittest.TestCase):
+    def test_python_runtime_is_fixed_only_for_the_single_composition_stage(self):
+        own = subject.WorkEnvelope(composition_authority())
+        self.assertEqual(own.worker_runtime, "python")
+        self.assertTrue(own.validate_pilot(**composition_pilot()))
+        self.assertFalse(own.profile.gpu_scope)
+        self.assertTrue(own.profile.requires_scoped_job)
+        self.assertEqual(subject.COMPOSITION_ALLOWED_WORKERS,
+            {"runtime/cataphract-fast-export-20261102/composition_quality_probe.py"})
+        for record, args in ((authority(), pilot()), (gpu_authority(), gpu_pilot()), (actor_authority(), actor_pilot())):
+            other = subject.WorkEnvelope(record)
+            self.assertEqual(other.worker_runtime, "blender")
+            self.assertTrue(other.validate_pilot(**args))
+            with self.assertRaises(subject.WorkEnvelopeError): other.validate_pilot(**dict(args, worker_runtime="python"))
+
+    def test_exact_schema_keys_caps_and_no_runtime_or_logging_selector(self):
+        records = [dict(composition_authority(), schema=authority()["schema"]),
+            dict(composition_authority(), stage="tiny-cpu-api"),
+            dict(authority(), stage="actor-composition-qa"),
+            dict(composition_authority(), workerRuntime="python"),
+            dict(composition_authority(), cyclesAllocationLog=False)]
+        for key in composition_authority():
+            row = composition_authority(); row.pop(key); records.append(row)
+        for field, values in {"maxJobBytes": (True, 0, subject.GIB//2+1),
+                "maxResidentBytes": (True, 0, subject.GIB//2+1), "maxTimeoutSeconds": (True, math.inf, 75.01),
+                "blenderThreads": (True, 2, 1.)}.items():
+            records.extend(dict(composition_authority(), **{field: value}) for value in values)
+        for row in records:
+            with self.subTest(row=row), self.assertRaises(subject.WorkEnvelopeError): subject.WorkEnvelope(row)
+
+    def test_runtime_caps_roles_and_default_blender_do_not_authorize_python(self):
+        own = subject.WorkEnvelope(composition_authority())
+        args = composition_pilot(); args.pop("worker_runtime")
+        with self.assertRaises(subject.WorkEnvelopeError): own.validate_pilot(**args)
+        for changes in (dict(worker_runtime="blender"), dict(worker_runtime=None), dict(worker_runtime=True),
+                dict(worker_runtime="Python"), dict(budget=subject.GIB//2+1), dict(resident=subject.GIB//2+1),
+                dict(timeout=75.01), dict(blender_threads=2), dict(cycles_allocation_log=True),
+                dict(bank_capability=object()), dict(physical_prestart_credit=True), dict(worker_sha256="0"*64)):
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**composition_pilot(**changes))
+
+    def test_all_four_stages_refuse_other_worker_memberships(self):
+        cases = ((authority(), pilot()), (gpu_authority(), gpu_pilot()), (actor_authority(), actor_pilot()),
+            (composition_authority(), composition_pilot()))
+        for i, (record, args) in enumerate(cases):
+            own = subject.WorkEnvelope(record)
+            for j, (other, other_args) in enumerate(cases):
+                if i == j: continue
+                with self.subTest(stage=record["stage"], other=other["stage"]), self.assertRaises(subject.WorkEnvelopeError):
+                    own.validate_pilot(**dict(args, worker=other_args["worker"], worker_sha256=other_args["worker_sha256"]))
+                with self.assertRaises(subject.WorkEnvelopeError):
+                    subject.WorkEnvelope(dict(record, allowedWorkers=other["allowedWorkers"]))
+
+    def test_python_cpu_scope_refuses_unscoped_jobs_even_with_fitting_legacy_cap(self):
+        own = subject.WorkEnvelope(composition_authority())
+        for budget in (1, subject.GIB//4, subject.GIB//2):
+            with self.subTest(budget=budget), self.assertRaises(subject.WorkEnvelopeError): own.validate_native_job(budget)
+        self.assertTrue(own.validate_native_job(subject.GIB//2, pilot_verified=True))
+        self.assertTrue(subject.WorkEnvelope(authority()).validate_native_job(subject.GIB//2))
 
 
 if __name__ == "__main__": unittest.main()

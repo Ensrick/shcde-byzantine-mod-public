@@ -21,6 +21,8 @@ GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES, GPU_MAX_TIMEOUT_SECONDS = 4*GIB, 5*GI
 GPU_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",))
 ACTOR_MAX_JOB_BYTES, ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS = 21*GIB//4, 3*GIB, 300.
 ACTOR_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py",))
+COMPOSITION_MAX_JOB_BYTES, COMPOSITION_MAX_RESIDENT_BYTES, COMPOSITION_MAX_TIMEOUT_SECONDS = GIB//2, GIB//2, 75.
+COMPOSITION_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/composition_quality_probe.py",))
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,11 @@ class StagePolicy:
     allocation_log: bool
     required_record_fields: tuple = ()
     gpu_scope: bool = False
+    worker_runtime: str = "blender"
+
+    @property
+    def requires_scoped_job(self):
+        return self.gpu_scope or self.worker_runtime == "python"
 
 
 STAGES = MappingProxyType({
@@ -46,7 +53,10 @@ STAGES = MappingProxyType({
     "actor-single-film": StagePolicy("cat-actor-single-film-work-envelope/1", ACTOR_MAX_JOB_BYTES,
         ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS, 2, ACTOR_ALLOWED_WORKERS,
         KEYS | {"cyclesAllocationLog"}, True,
-        (("cyclesAllocationLog", True),), True)})
+        (("cyclesAllocationLog", True),), True),
+    "actor-composition-qa": StagePolicy("cat-actor-composition-qa/1", COMPOSITION_MAX_JOB_BYTES,
+        COMPOSITION_MAX_RESIDENT_BYTES, COMPOSITION_MAX_TIMEOUT_SECONDS, 1, COMPOSITION_ALLOWED_WORKERS,
+        KEYS, False, worker_runtime="python")})
 
 
 class WorkEnvelopeError(ValueError):
@@ -105,21 +115,28 @@ class WorkEnvelope:
         need(integer(budget, self.max_job), "Job exceeds released work envelope")
         return True
 
+    @property
+    def worker_runtime(self):
+        return self.profile.worker_runtime
+
     def validate_native_job(self, budget, *, pilot_verified=False):
-        """Every GPU scope forbids unscoped legacy Job callers, regardless of size."""
+        """GPU and Python scopes forbid unscoped legacy Job callers at every size."""
         self.validate_job(budget)
-        need(type(pilot_verified) is bool and (pilot_verified or not self.profile.gpu_scope),
+        need(type(pilot_verified) is bool and (pilot_verified or not self.profile.requires_scoped_job),
             "This stage requires a freshly verified exact supervisor pilot before native Job construction")
         return True
 
     def validate_pilot(self, worker, worker_sha256, *, budget, resident, timeout, blender_threads,
-            bank_capability=None, cycles_allocation_log=False, physical_prestart_credit=False):
+            bank_capability=None, cycles_allocation_log=False, physical_prestart_credit=False,
+            worker_runtime="blender"):
         self.validate_job(budget)
         need(integer(resident, self.max_resident) and seconds(timeout, self.max_timeout)
             and type(blender_threads) is int and blender_threads == self.profile.threads,
             "Pilot exceeds released work envelope")
         need(type(worker) is str and worker in self.workers and sha256(worker_sha256)
             and worker_sha256 == self.workers[worker], "Pilot worker path/SHA differs from released authority")
+        need(type(worker_runtime) is str and worker_runtime == self.worker_runtime,
+            "Pilot runtime differs from the fixed reviewed stage runtime")
         need(bank_capability is None and cycles_allocation_log is self.profile.allocation_log
             and physical_prestart_credit is False,
             "Stage requires its exact logging role and forbids bank/preSTART credit modes")

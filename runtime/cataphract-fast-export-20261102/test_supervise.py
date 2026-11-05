@@ -32,6 +32,7 @@ class SourceTestEnvelope:
                 or row['maxTimeoutSeconds'] != 600 or type(row['allowedWorkers']) is not dict or not row['allowedWorkers']):
             raise ValueError('Complete explicit source-test authority required')
         self.row = row
+        self.worker_runtime = 'blender'
 
     def validate_job(self, budget):
         if type(budget) is not int or not 0 < budget <= self.row['maxJobBytes']:
@@ -50,7 +51,8 @@ class SourceTestEnvelope:
                 or type(timeout) not in (int,float) or not 0 < timeout <= self.row['maxTimeoutSeconds']
                 or type(blender_threads) is not int or blender_threads not in (1,2)
                 or self.row['allowedWorkers'].get(worker) != sha256
-                or set(roles) != {'bank_capability','cycles_allocation_log','physical_prestart_credit'}
+                or set(roles) != {'bank_capability','cycles_allocation_log','physical_prestart_credit','worker_runtime'}
+                or roles['worker_runtime'] != 'blender'
                 or type(roles['cycles_allocation_log']) is not bool or type(roles['physical_prestart_credit']) is not bool):
             raise ValueError('Outside explicit source-test pilot authority')
         return True

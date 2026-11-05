@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 import resource_safety as safety
 import test_supervise as flow
 import work_envelope as envelope
-from test_work_envelope import authority, gpu_authority, actor_authority
+from test_work_envelope import authority, gpu_authority, actor_authority, composition_authority
 
 
 class ProductionEnvelopeTests(unittest.TestCase):
@@ -112,6 +112,11 @@ class ProductionEnvelopeTests(unittest.TestCase):
         self.assertEqual(result["hardJobCommitLimitBytes"], envelope.MAX_JOB_BYTES)
         self.assertEqual(captured["OMP_NUM_THREADS"], "1")
         self.assertEqual(captured["OPENBLAS_NUM_THREADS"], "1")
+        self.assertEqual(result["argv"], [str(self.subject.support.BLENDER), '--background', '--factory-startup',
+            '-t', '1', '--python-exit-code', '1', '--python', str(self.worker), '--',
+            '--start-token', str(self.root/'run/START')])
+        self.assertEqual(set(result["startToken"]), {'schema','pid','supervisorPid','jobCommitLimitBytes',
+            'affinity','blenderThreads','issuedUtc'})
         self.assertEqual(dict(os.environ), parent)
 
     def gpu_role(self):
@@ -300,6 +305,110 @@ class ProductionEnvelopeTests(unittest.TestCase):
         self.assertFalse(result["startedTokenIssued"])
         self.assertTrue(self.boundary.closed)
         self.assertFalse((self.root/"run/START").exists())
+
+
+    def composition_role(self):
+        self.record["workEnvelope"] = composition_authority()
+        self.worker = self.subject.HERE/"composition_quality_probe.py"
+        self.record["workEnvelope"]["allowedWorkers"][0]["sha256"] = hashlib.sha256(self.worker.read_bytes()).hexdigest()
+        self.write_hold()
+
+    def composition_pilot(self, **changes):
+        args = dict(job_gib=.5, resident_gib=.5, timeout=75, blender_threads=1, cycles_allocation_log=False)
+        args.update(changes)
+        return self.pilot(**args)
+
+    def test_composition_python_bridge_has_fixed_isolated_command_and_explicit_start_runtime(self):
+        self.composition_role()
+        parent, captured = dict(os.environ), {}
+        def spawn(command, **options):
+            captured.update(options['env'])
+            return self.boundary.spawn(command, **options)
+        result = self.composition_pilot(worker_args=['--out', 'fixed-output', '--source-ref', 'a'*40], spawn=spawn).run_pilot()
+        self.assertTrue(result['startedTokenIssued'], result)
+        self.assertEqual(result['argv'], [self.subject.sys.executable, '-I', '-B', str(self.worker),
+            '--out', 'fixed-output', '--source-ref', 'a'*40, '--start-token', str(self.root/'run/START')])
+        self.assertEqual(result['workerRuntime'], 'python')
+        self.assertEqual(result['startToken']['workerRuntime'], 'python')
+        self.assertEqual(set(result['startToken']), {'schema','pid','supervisorPid','jobCommitLimitBytes',
+            'affinity','blenderThreads','issuedUtc','workerRuntime'})
+        self.assertEqual((result['hardJobCommitLimitBytes'], result['admissionResidentEstimateBytes'],
+            result['timeoutSeconds']), (envelope.GIB//2, envelope.GIB//2, 75))
+        self.assertEqual(result['cyclesAllocationLog']['blenderArguments'], [])
+        self.assertEqual(captured['OMP_NUM_THREADS'], '1')
+        self.assertTrue(self.boundary.closed)
+        self.assertEqual(dict(os.environ), parent)
+
+    def test_composition_runtime_is_not_a_caller_or_cli_choice(self):
+        self.composition_role()
+        with self.assertRaises(TypeError): self.composition_pilot(worker_runtime='blender')
+        for option in ('--worker-runtime', '--runtime=blender', '--executable=foreign.exe'):
+            with self.subTest(option=option), self.assertRaises(ValueError): self.composition_pilot(worker_args=[option])
+        pilot = self.composition_pilot()
+        pilot.worker_runtime = 'blender'
+        with self.assertRaisesRegex(ValueError, 'runtime changed'): pilot.run_pilot()
+        self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))
+        self.assertFalse((self.root/'run').exists())
+
+    def test_composition_wrong_caps_and_roles_refuse_before_probe_or_output(self):
+        self.composition_role()
+        for changes in (dict(job_gib=.500001), dict(resident_gib=.500001), dict(timeout=75.01),
+                dict(blender_threads=2), dict(cycles_allocation_log=True), dict(physical_prestart_credit=True),
+                dict(worker=self.subject.HERE/'pose_mesh_probe.py'), dict(worker=self.subject.HERE/'gpu_safety_probe.py')):
+            with self.subTest(changes=changes), self.assertRaises((safety.ResourceSafetyError, envelope.WorkEnvelopeError)):
+                self.composition_pilot(**changes)
+        self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))
+        self.assertFalse((self.root/'run').exists())
+
+    def test_old_stages_do_not_authorize_python_worker_even_at_fitting_caps(self):
+        for role in (None, self.gpu_role, self.actor_role):
+            if role: role()
+            with self.assertRaises((safety.ResourceSafetyError, envelope.WorkEnvelopeError)):
+                self.composition_pilot(worker=self.subject.HERE/'composition_quality_probe.py')
+        self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))
+
+    def test_python_quality_stage_rejects_unscoped_native_jobs_before_native_base(self):
+        self.composition_role()
+        with patch.object(self.subject.support.OwnedJob, '__init__', return_value=None) as native:
+            for budget in (1, envelope.GIB//4, envelope.GIB//2):
+                with self.subTest(budget=budget), self.assertRaises(envelope.WorkEnvelopeError): self.subject.CappedJob(budget)
+            native.assert_not_called()
+
+    def test_python_default_native_factory_requires_exact_one_use_scope_and_fresh_authority(self):
+        self.composition_role()
+        pilot = self.composition_pilot(job_factory=self.subject.CappedJob)
+        def configure(instance, budget, affinity):
+            fake = self.boundary.job(budget)
+            instance.handle, instance.usage, instance.assign, instance.close = fake.handle, fake.usage, fake.assign, fake.close
+        with patch.object(self.subject.support.OwnedJob, '__init__', return_value=None) as native, \
+                patch.object(self.subject.CappedJob, '_configure_limits', autospec=True, side_effect=configure):
+            with self.assertRaisesRegex(ValueError, 'exact current supervisor'): pilot.create_job()
+            result = pilot.run_pilot()
+            self.assertTrue(result['startedTokenIssued'], result)
+            native.assert_called_once()
+            self.assertIsNone(pilot._job_creation_scope)
+            with self.assertRaisesRegex(ValueError, 'exact current supervisor'): pilot.create_job()
+        self.record['workEnvelope']['allowedWorkers'][0]['sha256'] = '0'*64; self.write_hold()
+        with patch.object(self.subject.support.OwnedJob, '__init__', return_value=None) as native:
+            pilot._job_creation_scope = object()
+            with self.assertRaises(envelope.WorkEnvelopeError): pilot.create_job()
+            self.assertIsNone(pilot._job_creation_scope)
+            native.assert_not_called()
+
+    def test_python_authority_switch_after_assignment_closes_without_start(self):
+        self.composition_role()
+        original = self.boundary.job
+        def factory(budget):
+            job = original(budget); assigned = job.assign
+            def change(child):
+                assigned(child)
+                self.record['workEnvelope'] = authority(); self.write_hold()
+            job.assign = change
+            return job
+        result = self.composition_pilot(job_factory=factory).run_pilot()
+        self.assertFalse(result['startedTokenIssued'])
+        self.assertTrue(self.boundary.closed)
+        self.assertFalse((self.root/'run/START').exists())
 
 
 if __name__ == "__main__": unittest.main()
