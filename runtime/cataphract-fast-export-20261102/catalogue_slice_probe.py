@@ -227,6 +227,13 @@ class SingleFilm:
         self.result["timings"]["raw_observer_seconds"] = time.perf_counter()-began
         self.check()
 
+    def validate_stream_ack(self, rows, stats):
+        result = self.result
+        need(len(rows) == stats["views"] == len(self.pairs)*self.scope.repeats and len(stats["batches"]) == self.scope.render_count
+            and self.cap._render_calls == self.backend.calls == self.scope.render_count
+            and (not self.scope.retains_first_hdr or "raw_hdr" in result),
+            "Exactly selected original films and all their case/facing packets required")
+
     def run(self):
         result, began, marked = self.result, time.perf_counter(), False
         try:
@@ -270,10 +277,7 @@ class SingleFilm:
             stats = self.stream(consume)
             result["timings"]["stream_seconds"] = time.perf_counter()-started
             rows = sink.finish()
-            need(len(rows) == stats["views"] == len(self.pairs)*self.scope.repeats and len(stats["batches"]) == self.scope.render_count
-                and self.cap._render_calls == self.backend.calls == self.scope.render_count
-                and (not self.scope.retains_first_hdr or "raw_hdr" in result),
-                "Exactly selected original films and all their case/facing packets required")
+            self.validate_stream_ack(rows, stats)
             result.update(packets=rows, packet_bytes=packet_bytes, stats=stats, render_calls=self.scope.render_count, experiment_complete=True)
         except BaseException as error:
             result["errors"].append(repr(error)); result["traceback"] = traceback.format_exc()[-16384:]

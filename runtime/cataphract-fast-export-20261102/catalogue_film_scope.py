@@ -12,7 +12,7 @@ class FilmScope:
     name: str = "first-original-film"
 
     def __post_init__(self):
-        need(self.name in ("first-original-film", "all-original-phase96", "paired-transport-8-20"), "Reviewed fixed film scope required")
+        need(self.name in ("first-original-film", "all-original-phase96", "paired-transport-8-20", "same-staged-film8"), "Reviewed fixed film scope required")
 
     @classmethod
     def first(cls): return cls()
@@ -23,6 +23,9 @@ class FilmScope:
     @classmethod
     def transport(cls): return cls("paired-transport-8-20")
 
+    @classmethod
+    def repeat_control(cls): return cls("same-staged-film8")
+
     @property
     def full_phase(self): return self.name == "all-original-phase96"
 
@@ -30,10 +33,13 @@ class FilmScope:
     def paired_transport(self): return self.name == "paired-transport-8-20"
 
     @property
+    def same_staged(self): return self.name == "same-staged-film8"
+
+    @property
     def extended(self): return self.name != "first-original-film"
 
     @property
-    def indices(self): return (8,20) if self.paired_transport else tuple(range(24)) if self.full_phase else (0,)
+    def indices(self): return (8,) if self.same_staged else (8,20) if self.paired_transport else tuple(range(24)) if self.full_phase else (0,)
 
     @property
     def repeats(self): return 2 if self.paired_transport else 1
@@ -42,7 +48,7 @@ class FilmScope:
     def render_count(self): return len(self.indices)*self.repeats
 
     @property
-    def retains_first_hdr(self): return not self.paired_transport
+    def retains_first_hdr(self): return not (self.paired_transport or self.same_staged)
 
     @property
     def packet_budget(self): return (32 if self.extended else 13)*2**20
