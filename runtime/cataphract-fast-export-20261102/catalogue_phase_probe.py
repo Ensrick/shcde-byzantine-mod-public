@@ -266,7 +266,7 @@ def main():
         "--debug-cycles", "--verbose", "3", "--python", str(Path(__file__).resolve())], "Exact original native command required")
     from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
     from assembly_probe import await_budget
-    helpers = [HERE/name for name in ("catalogue_phase_probe.py", "catalogue_film_scope.py", "catalogue_slice_probe.py",
+    helpers = [HERE/name for name in ("catalogue_phase_probe.py", "catalogue_film_scope.py", "catalogue_slice_probe.py", "output_census.py",
         "catalogue_gpu_probe.py", "catalogue_snapshot.py", "catalogue_pool.py", "catalogue_thread_role.py",
         "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py", "pool_readback.py", "cycles_readback.py",
         "cycles_callback_probe.py", "shield_frozen_render.py", "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py",

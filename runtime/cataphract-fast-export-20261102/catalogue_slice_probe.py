@@ -23,6 +23,7 @@ sys.path.insert(0, str(HERE))
 from catalogue_gpu_probe import digest, plan_receipt, publish
 from hybrid_batch_probe import PacketSink
 from catalogue_film_scope import FilmScope, field_receipt
+from output_census import FreshOutputCensus, OutputLimits
 
 INPUT = WORK/"full_catalogue_20261104T201802Z/numeric"
 CATALOGUE_SHA = "219fb7dea2f3bbb311dde5e179d633518f4202ce772b634504e38285d0728453"
@@ -77,22 +78,8 @@ def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE, scope=None):
     scope = FilmScope.first() if scope is None else scope
     need(type(scope) is FilmScope, "Fixed film output scope required")
     need(type(unit) is int and 0 < unit <= 2**20, "Actual bounded allocation unit required")
-    total, count = 0, 0
-    for root in (Path(out), Path(scratch)):
-        for path in root.rglob("*"):
-            need(not path.is_symlink(), "Owned output cannot contain links")
-            count += 1; need(count <= scope.file_budget, "Fixed-film output file count exceeded" if scope.extended
-                else "Single-film output file count exceeded")
-            if path.is_file(): total += ((path.stat().st_size+unit-1)//unit)*unit
-    for name in ("stdout.log", "stderr.log"):
-        path = Path(out).parent/name
-        if path.exists():
-            need(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_LOG_BYTES,
-                "Owned single-film native log exceeds8MiB")
-            total += ((path.stat().st_size+unit-1)//unit)*unit
-    need(total+reserve <= output_budget, "Fixed-film allocated output exceeds reviewed bound" if scope.extended
-        else "Single-film allocated output exceeds64MiB")
-    return total
+    limits = OutputLimits(scope.file_budget, output_budget, MAX_LOG_BYTES, scope.extended)
+    return FreshOutputCensus(out, scratch, unit, limits).check(reserve=reserve).allocated_bytes
 
 
 def parse_native_log(raw, device_id, nonce):
@@ -378,7 +365,7 @@ def main():
         "Exact factory-startup/CLI2/allocation-log3 native command required")
     from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
     from assembly_probe import await_budget
-    helpers = [HERE/name for name in ("catalogue_slice_probe.py", "catalogue_gpu_probe.py", "catalogue_snapshot.py",
+    helpers = [HERE/name for name in ("catalogue_slice_probe.py", "output_census.py", "catalogue_gpu_probe.py", "catalogue_snapshot.py",
         "catalogue_pool.py", "catalogue_thread_role.py", "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py",
         "pool_readback.py", "cycles_readback.py", "cycles_callback_probe.py", "shield_frozen_render.py",
         "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py", "catalogue_film_scope.py")]
