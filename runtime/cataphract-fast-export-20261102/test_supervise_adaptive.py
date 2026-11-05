@@ -299,6 +299,7 @@ class AdaptiveSupervisorTests(unittest.TestCase):
 
     def test_default_off_normal_exit_omits_adaptive_session_and_pressure_files(self):
         record = self.run_case(adaptive_memory=False)
+        self.assertNotIn("preStartAfterCapabilityHostSample", record)
         self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
         self.assertNotIn("adaptiveMemory", record["startToken"])
         self.assertEqual(self.boundary.counter_reads, [dict(started=True,
@@ -543,6 +544,55 @@ class ProductionAdaptiveSupervisorTests(unittest.TestCase):
             cycles_allocation_log=True, bank_capability=self.cap, worker_args=self.cap.args)
         options.update(changes)
         return AdaptiveSupervisorTests.supervisor(self, **options)
+
+    def delayed_final_capability(self, operation=lambda: None):
+        from action_pilot import FiniteBankCapability
+        validate = FiniteBankCapability.validate
+        def delayed(cap, *args, **kwargs):
+            result = validate(cap, *args, **kwargs)
+            if len(self.bank_admission_calls) == 4:
+                self.boundary.now += 1.2  # Expensive metadata proof, within2s progress lease.
+                operation()
+            return result
+        return patch.object(FiniteBankCapability, "validate", delayed)
+
+    def test_fresh_adaptive_sample_after_slow_capability_allows_start(self):
+        with self.delayed_final_capability(): record = self.run_case()
+        self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertIs(record["startedTokenIssued"], True)
+        old = record["preStartAdmission"]["hostSample"]
+        fresh = record["preStartAfterCapabilityHostSample"]
+        self.assertGreater(fresh["monotonicSeconds"]-old["monotonicSeconds"], 1.)
+        self.assertEqual((record["maximumTelemetryAgeSeconds"], record["maximumTelemetryQuerySeconds"],
+            record["maximumProgressGapSeconds"]), (1., .5, 2.))
+        self.assertEqual(record["preStartAdmission"]["physicalCreditBytes"], 0)
+        self.assert_retired(record)
+
+    def test_fresh_low_memory_after_capability_refuses_start(self):
+        with self.delayed_final_capability(lambda: setattr(self.boundary, "available", 3*GIB)):
+            record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertTrue(record["reason"].startswith("adaptive-admission-deferred:"))
+        self.assertIs(record["startedTokenIssued"], False)
+        self.assertEqual(record["preStartAfterCapabilityHostSample"]["availablePhysical"], 3*GIB)
+        self.assertFalse((self.root/"run/START").exists())
+        self.assert_retired(record)
+
+    def test_newly_queried_stale_sample_after_capability_still_refuses_start(self):
+        snapshot = self.boundary.snapshot
+        def stale():
+            value = snapshot()
+            if len(self.bank_admission_calls) == 4:
+                value["monotonicSeconds"] = self.boundary.now-2.
+            return value
+        with self.delayed_final_capability(), patch.object(self.boundary, "snapshot", stale):
+            record = self.run_case()
+        self.assertEqual(record["state"], "FAILED")
+        self.assertIn("stale-or-slow-memory-telemetry", record["error"])
+        self.assertIn("preStartAfterCapabilityHostSample", record)
+        self.assertIs(record["startedTokenIssued"], False)
+        self.assertFalse((self.root/"run/START").exists())
+        self.assert_retired(record)
 
     def assert_pending(self, record):
         self.assertEqual(record["state"], "UNACKNOWLEDGED_PAUSE_REQUIRES_COMPLETION_PROOF")

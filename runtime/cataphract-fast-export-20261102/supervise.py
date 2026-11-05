@@ -620,8 +620,10 @@ class PilotSupervisor:
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             # Capability/file checks may themselves consume the telemetry lease.
-            record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
-                physical_credit=record['preStartAdmission']['physicalCreditBytes'])
+            final_host = self.probe.snapshot() if self.adaptive_memory else record['preStartAdmission']['hostSample']
+            if self.adaptive_memory: record['preStartAfterCapabilityHostSample'] = final_host
+            record['reason'] = self.reason(final_host, child.pid, admission=True,
+                physical_credit=0 if self.adaptive_memory else record['preStartAdmission']['physicalCreditBytes'])
             if record['reason']: return record
             if self.watchdog.heartbeat():
                 record['reason'] = self.watchdog.reason; return record
