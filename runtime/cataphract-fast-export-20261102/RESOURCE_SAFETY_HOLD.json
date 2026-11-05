@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-05T16:52:54.014052+00:00",
-  "reason": "Root source census included an unused untracked diagnostic; preflight refused before output creation, GPU query or child launch. Correct versioned-source census only; preserve strict executed-helper bookends.",
+  "active": false,
+  "recordedUtc": "2026-11-05T16:56:42.224218+00:00",
+  "reason": "Only the reviewed bounded two-phase real action-export qualification is released. One controlled logical pause; no artificial RAM pressure, full-bank export or installation.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "authoritySource": "360ff35f63e61b04ad36603de18c802b965ce4a0",
   "workEnvelope": {
@@ -25,7 +25,7 @@
     "policySha256": "ecf753ffc39943c2ca370ab8cdcef4e47878c6ef6e16fc52040918643be07d96",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   },
-  "qualificationControllerSha256": "9d5535611c89df6d00f0e6bf224f6c3b68570563d564245f9f8b89e977fc9660",
+  "qualificationControllerSha256": "d9d3baa4ebd33c122f6de256976b206a2c526fb3859634bc44c19377fe751325",
   "qualificationScope": {
     "action": "lance_walk",
     "targetPhases": 2,
@@ -46,7 +46,7 @@
     "tinyControlClosedAudit": "adaptive_safety_20261105T161129Z/CLOSED_AUDIT.json",
     "tinyControlClosedAuditSha256": "005b702f00eb7cdb7fe9d400dd4a7dd6172e2037ef31498a268105e5dca660fa",
     "controllerSourceReview": "adaptive_export_controller_peer/SOURCE_REVIEW.json",
-    "controllerSourceReviewSha256": "200fbcffa537913cc8ad7ae979c58533b88adb100e96bf6f65fbc78c48355c5c",
+    "controllerSourceReviewSha256": "42079c5711fb595c2a466d91349539430a73a37333fa619c7be167b7089f6094",
     "productionSupervisorReview": "adaptive_export_supervisor_peer/SOURCE_REVIEW.json",
     "productionSupervisorReviewSha256": "337c2a9758879183546418bb6810777e39eb23a844c06da132039f17419e2ee8",
     "closedCapabilityReview": "catalogue_frontend_source/CLOSED_FAST_CAPABILITY_SOURCE_REVIEW.json",
