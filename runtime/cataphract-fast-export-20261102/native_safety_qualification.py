@@ -188,6 +188,54 @@ class TinyQualificationCase:
         self.last_memory_decision['reserves'] = reserves
         return self.last_memory_decision
 
+    def runtime_warmup(self, record):
+        """Initialize proven stdlib process caches before the strict baseline."""
+        warmup = record['runtimeWarmup'] = dict(cycles=[], handlesBefore=self.proof.handles(),
+            scope='two serial empty Python children under Root outer Job; before worker128MiB Job; no assets',
+            maximumSecondsPerChild=2., stable=False)
+        for index in range(2):
+            row = dict(index=index, errors=[], admission=self.sample(admission=True))
+            warmup['cycles'].append(row)
+            child = None
+            began = self.clock()
+            try:
+                uuid.uuid4()  # The same one-time CNG initialization used by START.
+                child = self.spawn([sys.executable, '-I', '-S', '-B', '-c', 'pass'], cwd=ROOT,
+                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    env=dict(os.environ),
+                    creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+                row['pid'] = child.pid
+                row['exitCode'] = child.wait(timeout=1.5)
+                if row['exitCode'] != 0:
+                    raise RuntimeError('Empty stdlib warmup did not naturally exit zero')
+            except BaseException as error:
+                row['errors'].append(repr(error))
+            finally:
+                if child is not None:
+                    try:
+                        if child.poll() is None:
+                            child.kill()  # Only the exact created empty warmup.
+                            child.wait(timeout=.25)
+                            row['forcedCleanup'] = True
+                    except BaseException as error:
+                        row['errors'].append('Warmup wait: '+repr(error))
+                    try:
+                        child._handle.Close()
+                        row['processHandleClosed'] = True
+                    except BaseException as error:
+                        row['errors'].append('Warmup handle: '+repr(error))
+                child = None
+                gc.collect()
+                row['seconds'] = self.clock()-began
+                row['handlesAfterRelease'] = self.proof.handles()
+            if row['errors'] or row['seconds'] >= 2.:
+                raise RuntimeError('Bounded stdlib runtime warmup failed: '+repr(row))
+        counts = [row['handlesAfterRelease'] for row in warmup['cycles']]
+        warmup.update(stable=counts[0] == counts[1], handlesAfter=counts[1],
+                      setupHandleDelta=counts[1]-warmup['handlesBefore'])
+        if not warmup['stable']:
+            raise RuntimeError('Stdlib runtime warmup handle counts did not stabilize')
+
     def run(self):
         began = self.clock()
         record = dict(schema='cat-tiny-native-safety-case/1', case=self.case, state='FAILED', errors=[],
@@ -208,7 +256,7 @@ class TinyQualificationCase:
             record['controller'] = self.proof.prepare_controller()
             if record['controller']['priorityClass'] != subprocess.BELOW_NORMAL_PRIORITY_CLASS:
                 raise RuntimeError('Qualification controller priority differs')
-            handles_before = self.handle_checkpoint(record, 'baseline')
+            self.handle_checkpoint(record, 'setup-initial')
             self.probe = self.probe or production.MemoryProbe()
             self.handle_checkpoint(record, 'probe-constructed')
             record['startup'] = self.probe.startup
@@ -218,6 +266,11 @@ class TinyQualificationCase:
             record['initial'] = self.sample(admission=True)
             self.handle_checkpoint(record, 'first-snapshot-complete')
             parent_job = self.probe.startup['currentJob']
+            if (not parent_job.get('inAnyJob') or not parent_job.get('memoryLimitsKnown')
+                    or not parent_job.get('limitFlags', 0) & 0x2000):
+                raise RuntimeError('Tiny runtime warmups require Root outer kill-on-close Job')
+            self.runtime_warmup(record)
+            handles_before = self.handle_checkpoint(record, 'baseline')
             flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
             if parent_job['inAnyJob']:
                 # Nested Jobs are supported on the required64-bit Windows host;

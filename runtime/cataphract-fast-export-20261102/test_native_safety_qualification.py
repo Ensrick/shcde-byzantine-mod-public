@@ -32,10 +32,11 @@ class Boundary:
         self.child.poll, self.child.wait = self.poll, self.wait
         self.closed = self.assigned = self.native_fault = self.bad_member = False
         self.close_count, self.spawn_count, self.sample_count = 0, 0, 0
+        self.warmup_count = 0
         self.leaf_code, self.bad_sample_at, self.bad_close = None, None, False
         self.low_memory_at = None
         self.handle_count = 10
-        self.startup = dict(currentJob=dict(inAnyJob=False), cpuTopology=dict(cores=[dict(coreIndex=0,
+        self.startup = dict(currentJob=dict(inAnyJob=True, memoryLimitsKnown=True, limitFlags=0x2000), cpuTopology=dict(cores=[dict(coreIndex=0,
             groups=[dict(group=0, mask=subject.AFFINITY)])]))
         self.api = types.SimpleNamespace(GetCurrentProcess=lambda: 777, CloseHandle=lambda handle: True)
 
@@ -91,6 +92,10 @@ class Boundary:
         return Job()
 
     def spawn(self, command, **kwargs):
+        if command == [subject.sys.executable, '-I', '-S', '-B', '-c', 'pass']:
+            self.warmup_count += 1
+            return types.SimpleNamespace(pid=9876, _handle=Handle(9877),
+                wait=lambda timeout: 0, poll=lambda: 0)
         self.spawn_count += 1
         assert command[1:4] == ['-I', '-S', '-B']
         assert command[4] == str(subject.HERE/'native_safety_worker.py')
@@ -162,7 +167,10 @@ class ControllerTests(unittest.TestCase):
                 self.assertFalse(result['processFallbackTerminationUsed'])
                 self.assertEqual(result['touchedBytes'], 1024*1024)
                 stages = [value['stage'] for value in result['handleStages']]
-                self.assertEqual(stages[0], 'baseline')
+                self.assertEqual(stages[0], 'setup-initial')
+                self.assertGreater(stages.index('baseline'), stages.index('first-snapshot-complete'))
+                self.assertEqual(len(result['runtimeWarmup']['cycles']), 2)
+                self.assertTrue(result['runtimeWarmup']['stable'])
                 self.assertLess(stages.index('probe-constructed'), stages.index('first-snapshot-complete'))
                 self.assertLess(stages.index('watchdog-constructed'), stages.index('watchdog-started'))
                 self.assertIn('nonce-created', stages)
@@ -170,12 +178,42 @@ class ControllerTests(unittest.TestCase):
                 self.assertEqual(stages[-1], 'closed-observer-roots-released')
                 self.assertTrue(result['closedObserverRootsReleased'])
 
+    def test_one_time_runtime_setup_precedes_strict_case_baseline(self):
+        def lazy_runtime(boundary):
+            boundary.handles = lambda: 20 if boundary.warmup_count else 10
+        result, boundary = self.run_case(change=lazy_runtime)
+        self.assertEqual(result['state'], 'QUALIFIED_TINY_CASE', result)
+        self.assertEqual(boundary.warmup_count, 2)
+        self.assertEqual(result['runtimeWarmup']['setupHandleDelta'], 10)
+        self.assertEqual(result['handlesBefore'], 20)
+        self.assertEqual(result['handlesAfter'], 20)
+
+    def test_warmup_growth_refuses_before_test_job_or_worker(self):
+        def growing_runtime(boundary):
+            boundary.handles = lambda: 10+boundary.warmup_count
+        result, boundary = self.run_case(change=growing_runtime)
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertEqual(boundary.warmup_count, 2)
+        self.assertIn('did not stabilize', str(result['errors']))
+        self.assertEqual(boundary.spawn_count, 0)
+        self.assertEqual(boundary.close_count, 0)
+        self.assertNotIn('startIssued', result)
+
+    def test_missing_outer_job_refuses_before_any_warmup(self):
+        def no_outer(boundary):
+            boundary.startup['currentJob'] = dict(inAnyJob=False)
+        result, boundary = self.run_case(change=no_outer)
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertIn('outer kill-on-close Job', str(result['errors']))
+        self.assertEqual(boundary.warmup_count, 0)
+        self.assertEqual(boundary.spawn_count, 0)
+
     def test_persistent_handle_growth_still_fails_after_closed_observers_release(self):
         def persistent_growth(boundary):
             calls = []
             def count():
                 calls.append(True)
-                return 10 if len(calls) == 1 else 26
+                return 26 if boundary.assigned else 10
             boundary.handles = count
         result, boundary = self.run_case(change=persistent_growth)
         self.assertEqual(result['state'], 'FAILED')
@@ -197,13 +235,13 @@ class ControllerTests(unittest.TestCase):
         self.assertIn('implementation', result['clockInfo']['perf_counter'])
 
     def test_stale_running_telemetry_closes_owned_job(self):
-        result, boundary = self.run_case('stale', lambda b: setattr(b, 'bad_sample_at', 4))
+        result, boundary = self.run_case('stale', lambda b: setattr(b, 'bad_sample_at', 6))
         self.assertEqual(result['state'], 'FAILED')
         self.assertEqual(boundary.close_count, 1)
         self.assertTrue(result['ownedJobCloseCompleted'])
 
     def test_low_reserve_running_sample_cancels_without_pressure(self):
-        result, boundary = self.run_case('stale', lambda b: setattr(b, 'low_memory_at', 4))
+        result, boundary = self.run_case('stale', lambda b: setattr(b, 'low_memory_at', 6))
         self.assertEqual(result['state'], 'FAILED')
         self.assertIn('memory-reserve', str(result['errors']))
         self.assertEqual(boundary.close_count, 1)
@@ -254,7 +292,14 @@ class SourceContractTests(unittest.TestCase):
 
     def test_actual_production_default_clock_uses_probe_qpc_domain(self):
         module = self.clock_module('supervise.py')
-        with patch.object(module.resource_safety, 'require_released_hold', lambda: None):
+        from test_supervise import SourceTestEnvelope
+        worker = module.HERE/'native_safety_worker.py'
+        hold = dict(schema='cat-export-resource-safety-hold/1', active=False,
+            workEnvelope=dict(schema='cat-source-test-work-envelope/1', maxJobBytes=16*subject.production.GIB,
+                maxResidentBytes=16*subject.production.GIB, maxTimeoutSeconds=600,
+                allowedWorkers={worker.relative_to(module.ROOT).as_posix(): subject.file_pin(worker)['sha256']}))
+        with patch.object(module.resource_safety, 'require_released_hold', lambda: hold), \
+                patch.object(module.resource_safety, 'load_work_envelope', SourceTestEnvelope):
             pilot = module.PilotSupervisor(module.WORK/'clock_source_control', module.HERE/'native_safety_worker.py',
                 windows=types.SimpleNamespace(processes=lambda: []))
             pilot.deadline = 200.
