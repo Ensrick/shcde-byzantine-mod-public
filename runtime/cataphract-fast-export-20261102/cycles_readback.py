@@ -1,7 +1,9 @@
 """Scoped official-Cycles pass transport across separate background render jobs.
 
-No renderer loop, source shader edits, compositor graphs, files, or retained
-RenderResult/RenderPass RNA. Returned top-down float32 arrays are caller-owned.
+No renderer loop, source shader edits, graph edits, or retained RenderResult/
+RenderPass RNA. The diagnostic-only opt-in lets the caller's existing compositor
+write its existing outputs after the owned pass copy. Default transport has no
+compositor output. Returned top-down float32 arrays are caller-owned.
 One film is bounded to1Mi pixels (28 retained NumPy bytes/pixel,44 peak while
 copying the final scalar). Blender/GPU buffers are additional, not measured here.
 """
@@ -41,6 +43,39 @@ def official_signature(bpy,cycles):
     return dict(build_hash="05377985c527",addon_sha256=dict(ADDON_SHA))
 
 
+def diagnostic_postprocess_proof(cycles):
+    """Describe the actual public flag without registering/creating an engine.
+
+    This pure evidence helper does not infer a value from the RNA default. The
+    caller must separately qualify the installed build before relying on it.
+    """
+    import inspect
+    missing=object();stock=getattr(cycles,"CyclesRender",None)
+    def type_name(value):
+        return (type(value).__module__+"."+type(value).__qualname__)[:192]
+    proof=dict(schema="cycles-public-postprocess-proof/1",attribute="bl_use_postprocess",
+        qualified=False,actual_type=None,actual_value=None,actual_value_repr=None,
+        declared_descriptor_type=None,read_error_type=None,
+        registration_source_ref="05377985c527e36f04c241610e7332b7828e0cdf",
+        registration_source="source/blender/makesrna/intern/rna_render.cc:938-941",
+        registration_mapping="Public true clears RE_USE_POSTPROCESS; no default fallback is used")
+    declared=inspect.getattr_static(stock,"bl_use_postprocess",missing)
+    if declared is not missing:proof["declared_descriptor_type"]=type_name(declared)
+    try:value=getattr(stock,"bl_use_postprocess",missing)
+    except Exception as error:
+        proof["read_error_type"]=type_name(error);return proof
+    if value is missing:return proof
+    proof["actual_type"]=type_name(value)
+    proof["actual_value"]=value if type(value) is bool else None
+    if type(value) is str:description=repr(value[:96])
+    elif type(value) is int and value.bit_length()>128:description="<builtins.int outside128bitbound>"
+    elif type(value) in (bool,int,float,type(None)):description=repr(value)
+    else:description="<"+type_name(value)+">"
+    proof["actual_value_repr"]=description[:192]
+    proof["qualified"]=type(value) is bool and value
+    return proof
+
+
 def read_native_passes(result,extent,layer_name,np):
     """Copy exact native values and flip every field from bottom-up to top-down."""
     from buffers import NativeFields
@@ -71,13 +106,17 @@ class CyclesReadback:
     """
     engine_id=ENGINE_ID
 
-    def __init__(self,bpy,np,cycles,scene,view_layer,*,max_pixels=MAX_PIXELS,stage=None,pre_close=None):
+    def __init__(self,bpy,np,cycles,scene,view_layer,*,max_pixels=MAX_PIXELS,stage=None,pre_close=None,
+                 diagnostic_compositor=False):
+        require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
         require(type(max_pixels) is int and 0<max_pixels<=MAX_PIXELS,"Readback film bound must be1..1Mi pixels")
         require(pre_close is None or callable(pre_close),"Caller pre-close guard must be callable")
         self.bpy,self.np,self.cycles,self.scene,self.layer=bpy,np,cycles,scene,view_layer
         self.max_pixels,self.stage=max_pixels,stage or (lambda name,**details:None)
         self.pre_close=pre_close;self._preclose_checked=False
         self.signature=official_signature(bpy,cycles);self.stock=cycles.CyclesRender
+        self._diagnostic_compositor=diagnostic_compositor
+        if diagnostic_compositor:self._postprocess_flag()
         self._thread=threading.get_ident();self._entered=self._closed=self._busy=False
         self._type=None;self._job=None;self._fields=None;self._sequence=0
         self._constructors=self._updates=self._renders=self._finishes=self._creates=self._frees=0
@@ -86,12 +125,24 @@ class CyclesReadback:
         self._context_pointer=pointer(bpy.context.scene)
         self._context_layer_pointer=pointer(bpy.context.view_layer)
 
+    def _postprocess_flag(self):
+        require(self.cycles.CyclesRender is self.stock,"Diagnostic stock Cycles class changed")
+        proof=diagnostic_postprocess_proof(self.cycles)
+        require(proof["qualified"],"Diagnostic requires public stock bl_use_postprocess bool True: "+
+                str({key:proof[key] for key in ("actual_type","actual_value_repr","read_error_type")}))
+        return proof["actual_value"]
+
     def _check(self):
         require(threading.get_ident()==self._thread,"Readback manager belongs to its constructing thread")
         require(not self._closed,"Closed readback manager")
         require(any(pointer(s)==self._scene_pointer for s in self.bpy.data.scenes),"Owned readback scene was replaced")
         require(any(pointer(v)==self._layer_pointer for v in self.scene.view_layers),"Owned readback layer was replaced")
         require(registered_engine(self.bpy,"CYCLES") is self.stock,"Stock Cycles registry identity changed")
+        if self._diagnostic_compositor:
+            self._postprocess_flag()
+            if self._type is not None:
+                require(getattr(self._type,"bl_use_postprocess",None) is True,
+                        "Diagnostic custom postprocess flag changed")
         require(pointer(self.bpy.context.scene)==self._context_pointer,"Original active context scene changed")
         require(pointer(self.bpy.context.view_layer)==self._context_layer_pointer,"Original active context layer changed")
         require(self.bpy.app.background and not self.bpy.app.is_job_running("RENDER"),"Background separate render jobs required")
@@ -143,6 +194,7 @@ class CyclesReadback:
             def update_render_passes(self,scene,layer):official.update_render_passes(self,scene,layer)
         Engine.__name__="CAT_CyclesReadback"
         for name in FLAGS:setattr(Engine,name,getattr(official,name))
+        if self._diagnostic_compositor:Engine.bl_use_postprocess=self._postprocess_flag()
         return Engine
 
     def __enter__(self):
@@ -155,10 +207,11 @@ class CyclesReadback:
         self._type=self._make_type()
         try:
             self.bpy.utils.register_class(self._type)
-            render.use_compositing=False;render.use_sequencer=False;render.use_persistent_data=True
+            render.use_compositing=self._diagnostic_compositor;render.use_sequencer=False;render.use_persistent_data=True
             render.engine=ENGINE_ID  # Never repeat this setter between render jobs.
             self._entered=True
-            self.stage("readback.open",engine=ENGINE_ID,max_pixels=self.max_pixels)
+            self.stage("readback.open",engine=ENGINE_ID,max_pixels=self.max_pixels,
+                       diagnostic_compositor=self._diagnostic_compositor)
             return self
         except BaseException as primary:
             try:self.close()
@@ -169,7 +222,8 @@ class CyclesReadback:
         self._check();require(self._entered and not self._busy,"One nonreentrant separate readback job required")
         require(registered_engine(self.bpy,ENGINE_ID) is self._type,"Owned readback registry identity changed")
         r=self.scene.render
-        require(r.engine==ENGINE_ID and r.use_persistent_data and not r.use_compositing and not r.use_sequencer,
+        require(r.engine==ENGINE_ID and r.use_persistent_data
+                and r.use_compositing is self._diagnostic_compositor and not r.use_sequencer,
                 "Owned readback scene flags changed")
         require(r.threads_mode=="FIXED" and r.threads==2 and r.resolution_percentage==100
                 and not r.use_border and not r.use_crop_to_border,"Exact uncropped two-thread film required")
@@ -187,14 +241,16 @@ class CyclesReadback:
                     "Exactly one native render/finish/pass delivery required")
             fields=self._fields;self._fields=None
             receipt=dict(self._job,seconds=time.monotonic()-began,orientation="top-down",dtype="float32",
-                array_bytes=sum(value.nbytes for value in fields),stock_engine_untouched=True)
+                array_bytes=sum(value.nbytes for value in fields),stock_engine_untouched=True,
+                diagnostic_compositor=self._diagnostic_compositor)
             self._recent=(self._recent+[receipt])[-8:]
             self.stage("readback.after_job",sequence=self._sequence,width=extent[0],height=extent[1],seconds=receipt["seconds"])
             return fields,receipt
         finally:self._job=None;self._fields=None;self._busy=False
 
     def stats(self):
-        return dict(constructors=self._constructors,official_updates=self._updates,native_renders=self._renders,
+        return dict(diagnostic_compositor=self._diagnostic_compositor,
+            constructors=self._constructors,official_updates=self._updates,native_renders=self._renders,
             official_finishes=self._finishes,created_outer_sessions=self._creates,freed_outer_sessions=self._frees,
             live_outer_session_handles=sorted(self._live),recent_jobs=list(self._recent),cleanup_errors=list(self._cleanup_errors),
             inner_session_reuse_directly_observed=False,closed=self._closed)

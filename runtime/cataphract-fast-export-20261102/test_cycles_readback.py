@@ -44,6 +44,7 @@ class FakeJobs:
         self.marker = 0
         self.operator_calls = 0
         self.update_error = self.finish_error = None
+        self.compositor_error = self.compositor_hook = None
         self.free_error = None
         self.retain_freed_session = False
         self.duplicate_finish = False
@@ -142,7 +143,7 @@ class FakeJobs:
                 return
             del engine.session
 
-        self.stock = NS(bl_idname="CYCLES", update=update, render=render,
+        self.stock = NS(bl_idname="CYCLES", bl_use_postprocess=True, update=update, render=render,
                         render_frame_finish=finish, update_render_passes=lambda *args: None)
         for name in subject.FLAGS:
             setattr(self.stock, name, False)
@@ -170,6 +171,12 @@ class FakeJobs:
             self.instance.render_frame_finish()
             if self.duplicate_finish:
                 self.instance.render_frame_finish()
+            if self.scene.render.use_compositing:
+                self.events.append("compositor")
+                if self.compositor_error:
+                    raise self.compositor_error
+                if self.compositor_hook:
+                    self.compositor_hook(self.instance._result)
             return self.operator_result
 
         self.bpy = NS(context=self.context, data=NS(scenes=[self.factory, self.scene]),
@@ -253,7 +260,189 @@ class PassReaderTests(unittest.TestCase):
                     subject.read_native_passes(result, (3, 2), "OwnedLayer", np)
 
 
+class PostprocessProofTests(unittest.TestCase):
+    def test_public_flag_is_observed_without_inferred_default_or_engine_creation(self):
+        for value in (True, False, 1, np.bool_(True), "descriptor", None):
+            proof = subject.diagnostic_postprocess_proof(NS(CyclesRender=NS(bl_use_postprocess=value)))
+            self.assertIs(proof["qualified"], type(value) is bool and value)
+            self.assertEqual(proof["actual_type"], type(value).__module__ + "." + type(value).__qualname__)
+            self.assertEqual(proof["declared_descriptor_type"], proof["actual_type"])
+            self.assertIs(proof["actual_value"], value if type(value) is bool else None)
+            self.assertEqual(proof["registration_source_ref"], "05377985c527e36f04c241610e7332b7828e0cdf")
+        proof = subject.diagnostic_postprocess_proof(NS(CyclesRender=NS()))
+        self.assertFalse(proof["qualified"])
+        self.assertIsNone(proof["actual_type"])
+        self.assertIsNone(proof["declared_descriptor_type"])
+
+    def test_descriptor_is_reported_without_repr_or_unwrapping_into_a_flag(self):
+        class Descriptor:
+            def __repr__(self):
+                raise AssertionError("must not call arbitrary descriptor repr")
+        value = Descriptor()
+        proof = subject.diagnostic_postprocess_proof(NS(CyclesRender=NS(bl_use_postprocess=value)))
+        self.assertFalse(proof["qualified"])
+        self.assertTrue(proof["actual_type"].endswith(".Descriptor"))
+        self.assertTrue(proof["declared_descriptor_type"].endswith(".Descriptor"))
+        self.assertLessEqual(len(proof["actual_value_repr"]), 194)
+        for value in ("x" * 10000, 1 << 20000):
+            proof = subject.diagnostic_postprocess_proof(NS(CyclesRender=NS(bl_use_postprocess=value)))
+            self.assertFalse(proof["qualified"])
+            self.assertLessEqual(len(proof["actual_value_repr"]), 192)
+
+    def test_public_access_error_is_reported_and_cancellation_propagates(self):
+        class Stock:
+            @property
+            def bl_use_postprocess(self):
+                raise RuntimeError("public RNA access refusal")
+        proof = subject.diagnostic_postprocess_proof(NS(CyclesRender=Stock()))
+        self.assertFalse(proof["qualified"])
+        self.assertEqual(proof["declared_descriptor_type"], "builtins.property")
+        self.assertEqual(proof["read_error_type"], "builtins.RuntimeError")
+        class Cancelled:
+            @property
+            def bl_use_postprocess(self):
+                raise KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):
+            subject.diagnostic_postprocess_proof(NS(CyclesRender=Cancelled()))
+
+
 class ManagerTests(unittest.TestCase):
+    def test_diagnostic_bool_refuses_before_signature_probe_or_mutation(self):
+        fake = FakeJobs()
+        for value in (0, 1, None, "true", [], object(), np.bool_(True)):
+            with self.subTest(value=value), patch.object(subject, "official_signature",
+                    side_effect=AssertionError("must not probe")):
+                with self.assertRaisesRegex(RuntimeError, "diagnostic_compositor.*bool"):
+                    subject.CyclesReadback(fake.bpy, np, fake.cycles, fake.scene, fake.layer,
+                                          diagnostic_compositor=value)
+            self.assertEqual(fake.events, [])
+
+    def test_diagnostic_requires_exact_public_stock_postprocess_before_mutation(self):
+        for value in (False, 0, 1, None, "true", np.bool_(True), "missing"):
+            fake = FakeJobs()
+            if type(value) is str and value == "missing":
+                del fake.stock.bl_use_postprocess
+            else:
+                fake.stock.bl_use_postprocess = value
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "stock.*postprocess"):
+                fake.manager(diagnostic_compositor=True)
+            self.assertEqual(fake.events, [])
+            self.assertEqual(fake.scene.render.engine, "CYCLES")
+
+    def test_default_never_requires_or_copies_optional_stock_postprocess(self):
+        fake = FakeJobs()
+        del fake.stock.bl_use_postprocess
+        manager = fake.manager()
+        with manager:
+            self.assertNotIn("bl_use_postprocess", manager._type.__dict__)
+            fields, receipt = manager.render()
+            self.assertFalse(receipt["diagnostic_compositor"])
+            self.assertFalse(manager.stats()["diagnostic_compositor"])
+            self.assertNotIn("compositor", fake.events)
+            self.assertTrue(np.isfinite(fields.aid).all())
+
+    def test_diagnostic_copies_before_fake_compositor_and_reuses_one_engine(self):
+        fake = FakeJobs()
+        def composite(result):
+            # Explicit fake compositor boundary: overwrite RNA after direct copy.
+            for value in result.layers[0].passes.values():
+                value.rect.values.fill(-999)
+        fake.compositor_hook = composite
+        manager = fake.manager(diagnostic_compositor=True)
+        with manager:
+            self.assertIs(manager._type.bl_use_postprocess, True)
+            for _ in range(4):
+                fields, receipt = manager.render()
+                self.assertTrue(receipt["diagnostic_compositor"])
+                self.assertTrue(all(np.all(value >= 0) for value in fields))
+                self.assertTrue(all(not value.flags.writeable for value in fields))
+            self.assertTrue(manager.stats()["diagnostic_compositor"])
+            self.assertEqual(fake.events.count("compositor"), 4)
+            self.assertEqual(fake.events.count("official.create"), 1)
+            self.assertEqual(fake.events.count(("engine", subject.ENGINE_ID)), 1)
+            self.assertEqual([event for event in fake.events if event in
+                ("official.render", "official.finish", "read_result", "compositor")],
+                ["official.render", "official.finish", "read_result", "compositor"] * 4)
+        self.assertEqual(fake.events.count("official.free"), 1)
+        self.assertEqual(fake.events[-1], ("unregister", "CYCLES", (True, True, False)))
+
+    def test_diagnostic_flag_drift_refuses_before_operator_or_registration(self):
+        fake = FakeJobs()
+        manager = fake.manager(diagnostic_compositor=True)
+        fake.stock.bl_use_postprocess = False
+        with self.assertRaisesRegex(RuntimeError, "stock.*postprocess"):
+            manager.__enter__()
+        self.assertEqual(fake.events, [])
+        fake.stock.bl_use_postprocess = True
+        with manager:
+            for fault in ("scene", "stock", "custom", "module"):
+                if fault == "scene":
+                    fake.scene.render.use_compositing = False
+                elif fault == "stock":
+                    fake.stock.bl_use_postprocess = False
+                elif fault == "custom":
+                    manager._type.bl_use_postprocess = False
+                else:
+                    fake.cycles.CyclesRender = NS(bl_use_postprocess=True)
+                try:
+                    with self.subTest(fault=fault), self.assertRaises(RuntimeError):
+                        manager.render()
+                    self.assertEqual(fake.operator_calls, 0)
+                finally:
+                    fake.scene.render.use_compositing = True
+                    fake.stock.bl_use_postprocess = manager._type.bl_use_postprocess = True
+                    fake.cycles.CyclesRender = fake.stock
+
+    def test_diagnostic_success_and_exceptions_restore_both_original_flag_values(self):
+        for saved in (True, False):
+            for fault in (None, "update", "finish", "compositor", "cancelled", "duplicate"):
+                fake = FakeJobs()
+                fake.scene.render.use_compositing = saved
+                manager = fake.manager(diagnostic_compositor=True)
+                if fault in ("update", "finish", "compositor"):
+                    setattr(fake, fault + "_error", RuntimeError("injected " + fault))
+                elif fault == "cancelled":
+                    fake.operator_result = {"CANCELLED"}
+                elif fault == "duplicate":
+                    fake.duplicate_finish = True
+                def run():
+                    with manager:
+                        manager.render()
+                with self.subTest(saved=saved, fault=fault):
+                    if fault is None:
+                        run()
+                    else:
+                        with self.assertRaises(RuntimeError):
+                            run()
+                    self.assertIs(fake.scene.render.use_compositing, saved)
+                    self.assertTrue(fake.scene.render.use_sequencer)
+                    self.assertFalse(fake.scene.render.use_persistent_data)
+                    self.assertEqual(fake.scene.render.engine, "CYCLES")
+                    self.assertIs(fake.registry["CYCLES"], fake.stock)
+                    self.assertNotIn(subject.ENGINE_ID, fake.registry)
+                    self.assertEqual(fake.events.count("official.free"), 1)
+                    self.assertFalse(manager._busy)
+                    self.assertIsNone(manager._fields)
+
+    def test_diagnostic_preclose_and_foreign_registry_keep_existing_ownership_gates(self):
+        fake = FakeJobs()
+        seen = []
+        def guard():
+            seen.append(tuple(getattr(fake.scene.render, key) for key in subject.SAVED_FLAGS))
+            self.assertIs(fake.registry[subject.ENGINE_ID], manager._type)
+            self.assertEqual(manager.stats()["live_outer_session_handles"], [7001])
+        manager = fake.manager(diagnostic_compositor=True, pre_close=guard).__enter__()
+        manager.render()
+        fake.registry[subject.ENGINE_ID] = object()
+        before = list(fake.events)
+        with self.assertRaisesRegex(RuntimeError, "foreign readback engine"):
+            manager.close()
+        self.assertEqual(fake.events, before)
+        self.assertFalse(seen)
+        fake.registry[subject.ENGINE_ID] = manager._type
+        manager.close()
+        self.assertEqual(seen, [(True, False, True)])
+
     def test_three_separate_jobs_retain_one_fake_engine_until_flags_restore(self):
         fake = FakeJobs()
         manager = fake.manager()
