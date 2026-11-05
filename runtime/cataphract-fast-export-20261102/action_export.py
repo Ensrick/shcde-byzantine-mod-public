@@ -8,6 +8,7 @@ is verified, then source/cleanup guards pass before progress advances. A failed
 later phase leaves earlier window output uncheckpointed for native Writer resume.
 """
 import argparse
+from contextlib import nullcontext
 import hashlib
 import importlib.util
 import json
@@ -33,6 +34,7 @@ COUNTS=dict(mace_walk=128,lance_walk=128,mace_canter=128,lance_canter=128,
     mace_rest=72,lance_rest=72,mace_rare_rest=72,lance_rare_rest=72,
     medium_lance=50,downward_lance=50,mace_melee=36,mace_cheer=90,lance_cheer=90,
     mace_death=97,mace_arrow_death=97,lance_death=97,lance_arrow_death=97)
+ADAPTIVE_JOB_BYTES,ADAPTIVE_RESIDENT_BYTES,ADAPTIVE_SECONDS=21*2**28,3*2**30,300
 
 
 def need(ok,message):
@@ -85,6 +87,39 @@ def catalog_action(catalog,action):
              len(row['frames'])==row['phases'] and all(type(f) is int and f>=0 for f in row['frames']),
              'Complete ordered frozen source frames required')
     return next(row for row in rows if row['action']==action)
+
+
+def adaptive_capture_stage(gate):
+    def stage(name,**metadata):
+        if name in ('pre_render','after_pool_release'):gate.poll(name)
+    return stage
+
+
+def authorize_cooperative_memory():
+    """Candidate role is intentionally unavailable until separately approved.
+
+    A late pause can race with verified natural completion. The parent must
+    prove exit/Job closure and the full phase transaction before crediting it;
+    absence of a cleanup ACK is never, by itself, completion proof.
+    """
+    import resource_safety as safety
+    hold=safety.require_released_hold()
+    record=hold.get('workEnvelope',{})
+    need(type(record) is dict and record.get('stage')=='adaptive-export-phase'
+         and record.get('schema')=='cat-adaptive-export-phase-work-envelope/1',
+         'Explicit adaptive single-phase export role required')
+    worker=Path(__file__).resolve()
+    safety.load_work_envelope(hold).validate_pilot(worker.relative_to(ROOT).as_posix(),sha(worker),
+        budget=ADAPTIVE_JOB_BYTES,resident=ADAPTIVE_RESIDENT_BYTES,timeout=ADAPTIVE_SECONDS,
+        blender_threads=2,cycles_allocation_log=True,worker_runtime='blender')
+    authority=hold.get('adaptiveMemory');expected={}
+    for key,name in (('policySha256','adaptive_memory.py'),('pressureGateSha256','pressure_gate.py')):
+        path=HERE/name
+        need(path.is_file() and 0<path.stat().st_size<=65536,'Bounded adaptive source required')
+        expected[key]=sha(path)
+    need(type(authority) is dict and set(authority)=={'enabled',*expected}
+         and authority.get('enabled') is True and all(authority.get(key)==value for key,value in expected.items()),
+         'Exact cooperative memory HOLD source authority required')
 
 
 def validate_scratch(value,bank):
@@ -142,7 +177,8 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
 class ActionExporter:
     """One locked, finite contiguous window; caller supplies actual resources."""
     def __init__(self,catalog,action,bank,attempt,recipe,provenance,keys,*,capture_factory,
-                 writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None,readback_factory=None):
+                 writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None,readback_factory=None,
+                 pressure_gate=None):
         self.item=json.loads(json.dumps(catalog_action(catalog,action)))
         need(readback_factory is None or (callable(readback_factory) and action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
@@ -162,16 +198,18 @@ class ActionExporter:
         self.capture_factory,self.writer_factory=capture_factory,writer_factory
         self.shadow_factory,self.phase_factory=shadow_factory,phase_factory
         self.verify_inputs=verify_inputs
+        self.pressure_gate=pressure_gate
         self.stop_path=Path(stop_path) if stop_path is not None else self.attempt/'STOP'
         self.folder=(self.bank/action).resolve()
         need(self.folder.parent==self.bank,'Action folder must resolve inside the selected bank')
 
-    def _check(self):
+    def _check(self,boundary='action_check'):
         need(pin(self.lock)==self.lock_pin,'Exclusive FAST writer ownership changed')
         need(not self.stop_path.exists(),'Owned finite export STOP requested')
         for name,before in self.protected.items():
             path=self.bank/name
             need((pin(path) if path.exists() else None)==before,'Preserve stopped original producer metadata')
+        if self.pressure_gate is not None:self.pressure_gate.poll(boundary)
 
     def _guard(self,capture):
         guard=capture.verify();error=guard.get('maximum_snapshot_error_m')
@@ -251,6 +289,12 @@ class ActionExporter:
 
     def run(self,max_phases):
         need(type(max_phases) is int and 1<=max_phases<=4,'A finite1..4-phase window is required; production qualification is pending')
+        need(self.pressure_gate is None or max_phases==1,'Adaptive export requires exactly one phase per worker')
+        memory_yield=()
+        if self.pressure_gate is not None:
+            from pressure_gate import CooperativeMemoryYield,PressureGate
+            need(isinstance(self.pressure_gate,PressureGate),'Explicit supervised worker pressure gate required')
+            memory_yield=CooperativeMemoryYield
         self.bank.mkdir(parents=True,exist_ok=True)
         self.attempt.mkdir(parents=True,exist_ok=False)
         self.lock=self.bank/'LOW_MEMORY_WRITER_LOCK.json'
@@ -262,6 +306,8 @@ class ActionExporter:
         capture=shadow=readback=None;writers={};errors=[];result=dict(complete=False,phase_begin=None,phase_end=None,
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
         failure=None;new_progress=closure=None
+        if self.pressure_gate is not None:
+            result['parent_completion_proof_required']=True
         try:
             self._check();self.folder.mkdir(exist_ok=True)
             need(not (self.folder/'receipt.json').exists(),'Retain closed actions; this finite driver does not reopen them')
@@ -295,6 +341,7 @@ class ActionExporter:
                     result['action_readback']=readback.record
                     readback.__enter__()
             options={} if self.readback_factory is None else dict(after_snapshot=after_snapshot)
+            if self.pressure_gate is not None:options['check']=self._check
             exporter=self.phase_factory(capture,writers,shadow,self.attempt/'spool',**options)
             rows=[]
             for phase in range(done,stop):
@@ -324,37 +371,52 @@ class ActionExporter:
                     full45minute_qualified=False,installed=False)
             result.update(complete=True,policy=policy_pin,phase_seconds=rows,source_guard_after=guard)
         except BaseException as error:
-            failure=error;result['error']=repr(error)
+            result['error']=repr(error)
+            if isinstance(error,memory_yield):
+                result.update(complete=False,yielded_for_memory=True,phase_end=result['phase_begin'])
+            else:failure=error
         finally:
-            readback_closed=readback is None
-            if readback is not None:
-                try:
-                    readback.close();readback_closed=readback.closed is True
-                    need(readback_closed,'Action readback did not establish close')
-                except BaseException as error: errors.append('readback: '+repr(error))
-            for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
-                if resource is not None:
+            # Native/resource cleanup is not interrupted. If a complete phase
+            # finishes here after a late parent request, only the parent can
+            # credit its transaction after proving normal process/Job closure.
+            with self.pressure_gate.cleanup() if self.pressure_gate is not None else nullcontext():
+                readback_closed=readback is None
+                if readback is not None:
                     try:
-                        if name=='capture' and not readback_closed:
-                            errors.append('capture: preserved while action readback close is unresolved');continue
-                        if name in writers and resource.data.closed: continue
-                        resource.close()
-                    except BaseException as error: errors.append(name+': '+repr(error))
-            try:self._check();self.verify_inputs('final-close')
-            except BaseException as error: errors.append('final_inputs: '+repr(error))
-            if errors: result['complete']=False
-            result.update(cleanup_errors=errors,source_ref=self.provenance['source_ref'],action=self.item['action'])
-            try:
-                save(self.attempt/'END.json',result,exclusive=True)
-                if result['complete']:
-                    new_progress['fast_completion']=pin(self.attempt/'END.json')
-                    if closure is not None:
-                        closure['fast_completion']=new_progress['fast_completion']
-                        save(self.folder/'receipt.json',closure,exclusive=True);new_progress['complete']=True
-                    self._check();save(self.folder/'progress.json',new_progress)
-            finally:
-                need(pin(self.lock)==self.lock_pin,'Do not release another writer lock')
-                self.lock.unlink()
+                        readback.close();readback_closed=readback.closed is True
+                        need(readback_closed,'Action readback did not establish close')
+                    except BaseException as error: errors.append('readback: '+repr(error))
+                for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
+                    if resource is not None:
+                        try:
+                            if name=='capture' and not readback_closed:
+                                errors.append('capture: preserved while action readback close is unresolved');continue
+                            if name in writers and resource.data.closed and (self.pressure_gate is None or resource.table.closed): continue
+                            receipt=resource.close()
+                            if self.pressure_gate is not None:
+                                if name in writers:
+                                    need(resource.data.closed and resource.table.closed,'Adaptive writer handles did not close')
+                                elif name=='capture':
+                                    need(type(receipt) is dict and receipt.get('complete') is True
+                                         and receipt.get('remaining_owned_resources')==0,'Adaptive capture cleanup not verified')
+                        except BaseException as error: errors.append(name+': '+repr(error))
+                try:self._check();self.verify_inputs('final-close')
+                except BaseException as error: errors.append('final_inputs: '+repr(error))
+                if errors: result['complete']=False
+                result.update(cleanup_errors=errors,source_ref=self.provenance['source_ref'],action=self.item['action'])
+                try:
+                    save(self.attempt/'END.json',result,exclusive=True)
+                    if result['complete']:
+                        new_progress['fast_completion']=pin(self.attempt/'END.json')
+                        if closure is not None:
+                            closure['fast_completion']=new_progress['fast_completion']
+                            save(self.folder/'receipt.json',closure,exclusive=True);new_progress['complete']=True
+                        self._check();save(self.folder/'progress.json',new_progress)
+                finally:
+                    need(pin(self.lock)==self.lock_pin,'Do not release another writer lock')
+                    self.lock.unlink()
+            if result.get('yielded_for_memory') and not errors:
+                self.pressure_gate.acknowledge_cleanup(dict(complete=True,remaining_owned_resources=0,errors=[]),checkpoint=None)
         if failure is not None: raise failure
         if errors: raise RuntimeError('Owned action cleanup/input verification failed: '+repr(errors))
         return result
@@ -368,18 +430,30 @@ def main(argv=None):
     parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
     parser.add_argument('--prefix-copy-manifest',type=Path)
     parser.add_argument('--action-readback',action='store_true')
+    parser.add_argument('--cooperative-memory',action='store_true')
     args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
     need(not args.action_readback or args.action=='lance_walk',
          'Opt-in action readback is restricted to the existing finite lance_walk gate')
+    need(not args.cooperative_memory or args.max_phases==1,'Adaptive export requires exactly one phase per worker')
     sys.path.insert(0,str(HERE))
+    if args.cooperative_memory:authorize_cooperative_memory()
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
+    pressure_gate=None
+    if args.cooperative_memory:
+        authorize_cooperative_memory()  # Renew before importing bpy/preparing actors.
+        from pressure_gate import PressureGate,_read
+        pressure_gate=PressureGate.from_start(args.start_token)
+        need(_read(pressure_gate.token)[0].get('jobCommitLimitBytes')==ADAPTIVE_JOB_BYTES,
+             'Exact adaptive5.25GiB Job required')
     from hybrid_batch_probe import pin_sources,source_paths
     from execution_inputs import ExecutionInputs
     own=[HERE/name for name in ('action_export.py','phase_export.py','phase_spool.py','packet_pipeline.py',
         'shadow_client.py','shadow_service.py','shadow_raster.py','native_packet.py','native_shadow/bridge.py',
         'native_shadow/build.py','native_shadow/batch.c','native_shadow/pillow_polygon.inc','native_shadow/LICENSE.Pillow')]
     own.append(FROZEN.parent/'first_test_20261022/fast_shadow.py')
+    if pressure_gate is not None:
+        own.extend(HERE/name for name in ('pressure_gate.py','adaptive_memory.py','resource_safety.py','work_envelope.py'))
     if args.action_readback:
         own.extend(HERE/name for name in ('action_export_readback.py','action_readback.py','pool_readback.py',
             'cycles_readback.py','image_residency.py','view_probe.py'))
@@ -422,15 +496,24 @@ def main(argv=None):
     if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
     identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes))
     class Capture:
+        _adaptive_gate=None
         def __init__(self,action):
-            self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode)
+            self._adaptive_gate=pressure_gate
+            options={} if pressure_gate is None else dict(stage=adaptive_capture_stage(pressure_gate))
+            self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
             self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         def __getattr__(self,name):return getattr(self.capture,name)
         @property
         def readback_capture(self):return self.capture
         def close(self):
-            self.capture.close()
-            return clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+            pool=self.capture.close()
+            snapshot=clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+            if self._adaptive_gate is not None:
+                need(pool.get('complete') is True and pool.get('remaining_owned_ids')==0
+                     and not any(getattr(self.capture,key) for key in ('clones','matrices','points','triangles')),
+                     'Adaptive pool and numeric snapshot cleanup must be complete')
+                return dict(complete=True,remaining_owned_resources=0,pool=pool,snapshot=snapshot)
+            return snapshot
     def verify(stage):
         execution.verify(stage);reference.frozen_sources(recipe);verify_build(args.dll,args.build_manifest)
         loaded=[Path(m.__file__) for m in list(sys.modules.values()) if isinstance(getattr(m,'__file__',None),str)
@@ -444,7 +527,8 @@ def main(argv=None):
     result=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow'),
-        phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',**options).run(args.max_phases)
+        phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
+        pressure_gate=pressure_gate,**options).run(args.max_phases)
     print('## FAST finite action window',args.action,result['phase_begin'],result['phase_end'],flush=True)
 
 

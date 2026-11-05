@@ -22,13 +22,15 @@ PROJECTION = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
 
 class PhaseExporter:
     def __init__(self, capture, writers, shadow_client, spool_directory, *, compression_level=1,
-                 after_snapshot=None):
+                 after_snapshot=None, check=None):
         from hybrid_batch import inventory_cases
         from assembly_probe import shadow_catalog
         if type(compression_level) is not int or compression_level not in (1, 3, 6):
             raise ValueError("Explicit lossless compression level1,3 or6 required")
         if after_snapshot is not None and not callable(after_snapshot):
             raise TypeError("Optional owned after-snapshot callback must be callable")
+        if check is not None and not callable(check):
+            raise TypeError("Optional cooperative safe-boundary check must be callable")
         render_keys = tuple(inventory_cases())
         extra, shadows = shadow_catalog()
         if (len(render_keys) != 74 or len(set(render_keys)) != 74 or len(shadows) != 6
@@ -60,6 +62,7 @@ class PhaseExporter:
         self.projection_sha256 = hashlib.sha256(source).hexdigest()
         self._owner, self._busy, self.last_spool_path = threading.get_ident(), False, None
         self.after_snapshot = after_snapshot
+        self.check = check
 
     def export_phase(self, export_phase, source_frame):
         if threading.get_ident() != self._owner or self._busy:
@@ -99,11 +102,13 @@ class PhaseExporter:
                     if seen != {(key,face) for key in self.render_keys for face in range(8)} or fields["views"] != 592:
                         raise RuntimeError("Complete native592-view field coverage required")
                     for face in range(8):
+                        if self.check is not None: self.check("before_shadow")
                         width, height, groups, stats = self._project(self.capture, face)
                         canvas = self.capture.native_cfg["canvas"]
                         if (width,height) != (canvas["width"],canvas["height"]):
                             raise RuntimeError("Native shadow projection canvas changed")
                         packets = self.shadow_client.render(groups, width, height)
+                        if self.check is not None: self.check("after_shadow")
                         if (type(packets) is not tuple or len(packets) != 6 or any(type(packet) is not bytes
                                 or packet[:8] != struct.pack("<4s2H", b"CSH1", width, height) for packet in packets)):
                             raise RuntimeError("Shadow client must return exact six native CSH1 packets")
@@ -116,7 +121,8 @@ class PhaseExporter:
                         or stats["pending"] or stats["owned_input_bytes"]
                         or stats["peak_pending"] > 8 or stats["peak_owned_input_bytes"] > 32*1024**2):
                     raise RuntimeError("Native field queue did not drain within its fixed bounds")
-                receipt = spool.finish()
+                if self.check is not None: self.check("before_spool_finish")
+                receipt = spool.finish()  # No cooperative polling during canonical writer replay.
                 receipt.update(source_frame=source_frame, compression_level=self.level,
                     render_packets=592, shadow_packets=48, queue=stats, shadow_geometry=shadow_stats,
                     projection_sha256=self.projection_sha256, caller_resources_closed=False)
