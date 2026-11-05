@@ -155,7 +155,7 @@ class ProcessProof:
 class TinyQualificationCase:
     """Native boundaries are injectable for source tests; CLI fixes all limits."""
     def __init__(self, root, case, pins, hold, *, probe=None, proof=None, job_factory=QualificationJob,
-                 spawn=subprocess.Popen, clock=time.monotonic, sleep=time.sleep):
+                 spawn=subprocess.Popen, clock=time.perf_counter, sleep=time.sleep):
         if case not in CASES or root.name != case:
             raise ValueError('Fixed tiny qualification case required')
         self.root, self.case, self.pins, self.hold = root, case, pins, hold
@@ -165,12 +165,17 @@ class TinyQualificationCase:
 
     def sample(self, admission=False):
         value = self.probe.snapshot()
-        reason, reserves = self.policy.reason(value, self.clock(), resident=CAP, budget=CAP, admission=admission)
+        now = self.clock()  # Same QPC domain as MemoryProbe; read AFTER snapshot.
+        measured = value.get('monotonicSeconds')
+        self.last_memory_decision = dict(memory=value, decisionNow=now, admission=admission,
+            decisionAgeSeconds=now-measured if type(measured) in (int, float) else None)
+        reason, reserves = self.policy.reason(value, now, resident=CAP, budget=CAP, admission=admission)
         if value['scopeProcessCount'] < 100:
             raise safety.ResourceSafetyError('host-scope-lost')
         if reason:
             raise safety.ResourceSafetyError(reason)
-        return dict(memory=value, reserves=reserves)
+        self.last_memory_decision['reserves'] = reserves
+        return self.last_memory_decision
 
     def run(self):
         began = self.clock()
@@ -178,6 +183,8 @@ class TinyQualificationCase:
             capBytes=CAP, touchedBytes=0, affinity=AFFINITY, expectedWatchdogReason=EXPECTED[self.case],
             scope='shared CappedJobLimits+OwnedJob native APIs and production policy/watchdog/cancellation; not PilotSupervisor',
             heavyHoldReleased=False, samplerThreadsCreated=0, processFallbackTerminationUsed=False)
+        record['clockInfo'] = dict(python=sys.version, decisionClock=getattr(self.clock, '__name__', repr(self.clock)),
+            monotonic=vars(time.get_clock_info('monotonic')), perf_counter=vars(time.get_clock_info('perf_counter')))
         child, descendant, job, cancel, watchdog = None, None, None, None, None
         outputs, cleanup = [], []
         handles_before = None
@@ -282,6 +289,7 @@ class TinyQualificationCase:
         except BaseException as error:
             record['errors'].append(repr(error))
         finally:
+            record['lastMemoryDecision'] = getattr(self, 'last_memory_decision', None)
             if cancel is not None:
                 cancel.close()  # Actual native close precedes waits/log teardown.
                 record['ownedJobCloseAttempted'] = cancel.attempted

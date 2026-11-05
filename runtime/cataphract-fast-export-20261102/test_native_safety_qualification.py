@@ -5,6 +5,7 @@ Production policy/check/cancel and native Job-limit ctypes marshalling are real.
 """
 import ctypes as C
 import json
+import os
 from pathlib import Path
 import tempfile
 import types
@@ -166,6 +167,10 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(result['state'], 'FAILED')
         self.assertEqual(boundary.spawn_count, 0)
         self.assertIn('stale-or-slow', str(result['errors']))
+        self.assertEqual(result['lastMemoryDecision']['decisionAgeSeconds'], 2.)
+        self.assertEqual(result['lastMemoryDecision']['decisionNow'], 100.)
+        self.assertEqual(result['lastMemoryDecision']['memory']['monotonicSeconds'], 98.)
+        self.assertIn('implementation', result['clockInfo']['perf_counter'])
 
     def test_stale_running_telemetry_closes_owned_job(self):
         result, boundary = self.run_case('stale', lambda b: setattr(b, 'bad_sample_at', 4))
@@ -201,6 +206,36 @@ class ControllerTests(unittest.TestCase):
 
 
 class SourceContractTests(unittest.TestCase):
+    def clock_module(self, name):
+        """Compile actual source against explicit coarse-monotonic/QPC clocks."""
+        original = subject.HERE/name
+        source = Path(os.environ['CAT_TINY_CLOCK_BASELINE'])/name if os.environ.get('CAT_TINY_CLOCK_BASELINE') else original
+        clock = types.SimpleNamespace(monotonic=lambda: 100., perf_counter=lambda: 100.05,
+            sleep=lambda seconds: None, get_clock_info=subject.time.get_clock_info)
+        namespace = dict(__file__=str(original), __name__='cat_clock_source_control')
+        with patch.dict('sys.modules', {'time': clock}):
+            exec(compile(source.read_bytes(), str(original), 'exec'), namespace)
+        return types.SimpleNamespace(**namespace)
+
+    def clock_sample(self):
+        value = Boundary(Path('natural'), 'natural').snapshot()
+        value.update(monotonicSeconds=100.02, querySeconds=.001)
+        return value
+
+    def test_actual_qualification_default_clock_uses_probe_qpc_domain(self):
+        module = self.clock_module('native_safety_qualification.py')
+        probe = types.SimpleNamespace(snapshot=self.clock_sample)
+        case = module.TinyQualificationCase(Path('natural'), 'natural', [], {}, probe=probe)
+        self.assertEqual(case.sample()['memory']['monotonicSeconds'], 100.02)
+
+    def test_actual_production_default_clock_uses_probe_qpc_domain(self):
+        module = self.clock_module('supervise.py')
+        with patch.object(module.resource_safety, 'require_released_hold', lambda: None):
+            pilot = module.PilotSupervisor(module.WORK/'clock_source_control', module.HERE/'native_safety_worker.py',
+                windows=types.SimpleNamespace(processes=lambda: []))
+            pilot.deadline = 200.
+            self.assertIsNone(pilot.reason(self.clock_sample()))
+
     def test_fixed_qualification_ctor_has_no_budget_or_hold_override(self):
         with patch.object(subject.production.support.OwnedJob, '__init__') as native:
             with self.assertRaises(TypeError): subject.QualificationJob(subject.CAP+1)

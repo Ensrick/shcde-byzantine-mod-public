@@ -100,7 +100,7 @@ class CappedJob(CappedJobLimits, support.OwnedJob):
 class PilotSupervisor:
     def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., resident_gib=None, timeout=600.,
                  blender_threads=2, cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
-                 clock=time.monotonic, sleep=time.sleep, pin=source_pin, bank_capability=None,
+                 clock=time.perf_counter, sleep=time.sleep, pin=source_pin, bank_capability=None,
                  physical_prestart_credit=False, prestart_reader=None):
         resource_safety.require_released_hold()
         self.policy = resource_safety.DesktopReservePolicy()
