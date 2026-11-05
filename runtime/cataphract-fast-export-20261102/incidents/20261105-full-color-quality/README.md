@@ -102,3 +102,18 @@ the native registration preset, without creating Python class attributes.
 An actual public RNA observation and tiny native registration/FileOutput control
 are required before correcting that query. Class absence is not evidence that
 postprocessing is disabled. Current HOLD is active again; no render occurred.
+
+The asset-free CPU fixture063101 observed an actual owned engine instance's
+RNA flag as booleanTrue for the omitted declaration. It then stopped before
+rendering because its RLayers node lacked the custom scalar socket. All owned
+IDs/classes, source/context and stock registry were restored; Job closed with
+exit1 in2.28427s, peak working set149237760B/Job155213824B. Its manifest, logs,
+receipt and prior authority are preserved under `render_postprocess_source`.
+This partial observation does not qualify all three cases or transport.
+
+Pinned node_composite_image.cc explains the fixture defect: a new RLayers node
+initially references the context Scene; its pass query must target the owned
+Scene/view layer after node creation. A narrow explicit binding and reordered
+pass query, plus guarded release of that owned reference at cleanup, is being
+tested against the failed fixture. No actor, shader, quality threshold or
+production renderer behavior is changed by this fixture correction.
