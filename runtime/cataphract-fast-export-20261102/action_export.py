@@ -95,6 +95,24 @@ def adaptive_capture_stage(gate):
     return stage
 
 
+class ExecutedHelperWitness:
+    """Authenticate construction-time imports without replacing existing pins."""
+    def __init__(self,pins):
+        self.pins=pins;self.constructed=False
+
+    def verify(self,stage,actual):
+        need(type(actual) is dict and all(actual.get(key)==value for key,value in self.pins.items()),
+             'Executed FAST helper bytes changed or disappeared')
+        added=sorted(actual.keys()-self.pins.keys())
+        permit_growth=stage in ('before-construction','after-construction') or (
+            stage=='final-close' and not self.constructed)
+        need(not added or permit_growth,'Executed FAST helper set changed after construction')
+        self.pins.update(actual)
+        if stage=='after-construction':self.constructed=True
+        return dict(schema='cat-fast-action-source-witness/1',complete=True,stage=stage,
+            construction_verified=self.constructed,newly_authenticated_helpers=added,source_files=dict(self.pins))
+
+
 def authorize_cooperative_memory():
     """Candidate role is intentionally unavailable until separately approved.
 
@@ -400,8 +418,14 @@ class ActionExporter:
                                     need(type(receipt) is dict and receipt.get('complete') is True
                                          and receipt.get('remaining_owned_resources')==0,'Adaptive capture cleanup not verified')
                         except BaseException as error: errors.append(name+': '+repr(error))
-                try:self._check();self.verify_inputs('final-close')
+                try:self._check()
                 except BaseException as error: errors.append('final_inputs: '+repr(error))
+                try:
+                    witness=self.verify_inputs('final-close')
+                    if witness is not None:result['final_source_witness']=witness
+                except BaseException as error:
+                    result['final_source_witness']=dict(complete=False,error=repr(error))
+                    errors.append('final_inputs: '+repr(error))
                 if errors: result['complete']=False
                 result.update(cleanup_errors=errors,source_ref=self.provenance['source_ref'],action=self.item['action'])
                 try:
@@ -506,6 +530,11 @@ def main(argv=None):
         @property
         def readback_capture(self):return self.capture
         def close(self):
+            missing=[key for key in ('matrices','points','triangles') if not hasattr(self.capture,key)]
+            if missing:
+                need(self.capture.phase is None and not self.capture.clones,
+                     'Missing numeric snapshot state on an active pose')
+                for key in missing:setattr(self.capture,key,{})
             pool=self.capture.close()
             snapshot=clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
             if self._adaptive_gate is not None:
@@ -514,13 +543,15 @@ def main(argv=None):
                      'Adaptive pool and numeric snapshot cleanup must be complete')
                 return dict(complete=True,remaining_owned_resources=0,pool=pool,snapshot=snapshot)
             return snapshot
+    executed_sources=ExecutedHelperWitness(pins)
     def verify(stage):
         execution.verify(stage);reference.frozen_sources(recipe);verify_build(args.dll,args.build_manifest)
         loaded=[Path(m.__file__) for m in list(sys.modules.values()) if isinstance(getattr(m,'__file__',None),str)
                 and Path(m.__file__).is_relative_to(ROOT) and Path(m.__file__).suffix=='.py']
         actual=pin_sources(args.source_ref,paths=[ROOT/p for p in pins]+loaded)
-        if stage in ('before-construction','after-construction'):pins.update(actual)
-        else:need(actual==pins,'Executed FAST helper set or bytes changed')
+        witness=executed_sources.verify(stage,actual)
+        witness['source_ref']=args.source_ref
+        return witness
     _,shadows=shadow_catalog()
     options={} if not args.action_readback else dict(readback_factory=lambda capture,guard:action_scope(
         capture,guard,bpy=bpy,execution=execution,source_ref=args.source_ref,identity=identity,verify_inputs=verify))
