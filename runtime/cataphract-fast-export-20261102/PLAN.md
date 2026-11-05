@@ -301,3 +301,19 @@ the full24-film color phase. This is a cost/quality experiment only. Distinguish
 historical-reference quality from direct ordinary-versus-optimized comparison,
 and do not attribute total-time changes solely to material sharing when the
 new metadata census also differs from the earlier baseline.
+
+The084640 material-sharing phase closed safely, but090029 direct ON/OFF quality
+comparison failed materially, including alpha and depth changes. Stop that
+candidate. First independently verify the comparison's packet mapping, then
+trace complete-record equality through material rewriting and geometry-cohort
+keys. Correct a reproduced defect with a failing regression before rerendering.
+Initial owned-slot parking is a source-only later optimization; do not stack it
+onto this failed candidate. The corrected two-job metadata diagnostic is separately recorded below. No original assets, reference packets or quality gates change.
+
+The corrected repeat091131 is now closed. It identified passive matrix changes
+after the first render and stable recorded metadata during the second, with
+small raw depth differences in horses/shields. It covers no core. The direct
+core regression is real before composition; diagnostic mapping was independently
+verified. Next isolate material sharing from geometry-cohort sharing: retain
+the original237 geometry cohorts while sharing145 derived materials. This is
+an explicit default-off diagnostic, not a promoted optimization or appearance fix.

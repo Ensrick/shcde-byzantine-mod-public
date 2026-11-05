@@ -1435,3 +1435,41 @@ minimum free physical15202553856B; all six guards, source pins and owned Job
 closure passed. Native shutdown reported14 allocator blocks/0.018692MB.
 Independent closed audit82e1b00662ee0f5db7642e605be3f3a08ae58b81369e200fcc7dfbc64399514f
 records the exact limitations. No full-phase quality or45-minute claim follows.
+
+## Exact-material phase and rejection, 2026-11-05
+
+The opt-in084640 phase completed24 original films/592 color packets with all
+six canonical checks and24 complete material-record proofs. Supervisor218.715s,
+worker205.666s, peak working set2467864576B/whole Job4615553024B,
+minimum free physical14936104960B; all owned processes closed cleanly.
+Actual shader-registry counts were114 initially and424 finally, versus154/905
+in the ordinary phase. Sampling was8.415518s versus8.938862s. The newer census
+and other source changes confound attribution of whole-phase elapsed savings.
+Independent closed audit772b45eaf8bdc9d8fe3e0a1b90fac5ac2744e7052446d8549ca7e7303698105d
+records exact source, packet, resource and count coverage.
+
+Direct ordinary-versus-optimized production comparison090029 REJECTED the
+candidate across640 packet pairs/13248 compositions: raw alpha820 changes,
+covered depth12032 changes/max0.073m, final RGB7464707 changed bytes/max91,
+final alpha91527 and mask145458/max71. Shadows and extents stayed exact.
+These exceed the earlier ordinary-reference variation. Material/cohort reuse
+versus comparison packet mapping remains under investigation; do not attribute
+the failure to renderer noise. Native/Job cleanup passed and all evidence is
+preserved. The current HOLD is active. Nothing was installed or promoted.
+
+Independent090029 raw decoding reproduced every count and verified actual
+file identities: LEFT is the ordinary run, RIGHT the candidate, and shadows
+are identical. The larger error is already in core packets, before composition.
+Metadata audits refuted cross-object mesh aliasing and the proposed coordinate
+attribute mix-up for these49 merged cohorts. Render-side cause remains open.
+
+Corrected ordinary repeat091131 completed two jobs on one staged original
+film8. All32 first-render packets, six guards and owned cleanup passed;
+supervisor177.603s, peak working set2354507776B/Job4454014976B,
+minimum free physical14909661184B. Passive metadata changed2988 scalar fields
+after job1;64 retained examples are tiny matrix changes. Metadata then matched
+exactly before/after job2. Raw RGBA maximum difference5.96046448e-7 and AOV
+depth2.28881836e-5m still crossed one known millimeter boundary. Weight/team
+were exact. This covers16 horse and16 shield views, zero core; it proves neither
+intrinsic renderer nondeterminism nor the core failure's cause. Independent
+closed audit28ef4f58b35555799553fa2650bda82f48083e7a7d8428be77f4d94fe4a34f8b.

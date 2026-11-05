@@ -155,3 +155,13 @@ All six canonical checks and owned cleanup completed; supervisor175.830s,
 peak working set2345594880B/Job4430696448B, minimum free physical14927634432B.
 The narrow diagnostic correction records bounded actual metadata differences
 and treats them as observations; it leaves the production quality guards intact.
+
+The exact-material candidate084640 passed resource/source closure and produced
+592 packets, but its direct ordinary-versus-optimized comparison090029 failed
+640 pairs/13248 compositions: raw alpha820, depth12032/max0.073m, final RGB
+7464707 bytes/max91, alpha91527, mask145458/max71; shadows/extents exact.
+This is a separate, larger regression than the ordinary historical-reference
+failure. The comparison mapping and material/cohort aliasing paths are being
+audited independently. Cause remains unknown; the candidate is rejected and
+the HOLD is active. Original receipts, tool/input hashes, logs and packet
+payloads are preserved. No installation, reference rewrite or tolerance change.
