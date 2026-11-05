@@ -224,6 +224,7 @@ class ActionExporter:
     def _check(self,boundary='action_check'):
         need(pin(self.lock)==self.lock_pin,'Exclusive FAST writer ownership changed')
         need(not self.stop_path.exists(),'Owned finite export STOP requested')
+        if 'shadow_runtime_preflight' in self.provenance:pinned(self.provenance['shadow_runtime_preflight'])
         for name,before in self.protected.items():
             path=self.bank/name
             need((pin(path) if path.exists() else None)==before,'Preserve stopped original producer metadata')
@@ -475,6 +476,7 @@ def main(argv=None):
     own=[HERE/name for name in ('action_export.py','phase_export.py','phase_spool.py','packet_pipeline.py',
         'shadow_client.py','shadow_service.py','shadow_raster.py','native_packet.py','native_shadow/bridge.py',
         'native_shadow/build.py','native_shadow/batch.c','native_shadow/pillow_polygon.inc','native_shadow/LICENSE.Pillow')]
+    own.append(HERE/'SHADOW_RUNTIME_LOCK.json')
     own.append(FROZEN.parent/'first_test_20261022/fast_shadow.py')
     if pressure_gate is not None:
         own.extend(HERE/name for name in ('pressure_gate.py','adaptive_memory.py','resource_safety.py','work_envelope.py'))
@@ -483,13 +485,20 @@ def main(argv=None):
             'cycles_readback.py','image_residency.py','view_probe.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
+    from shadow_client import ShadowClient
+    runtime_proof=ShadowClient.preflight_runtime(args.python,args.dll,args.build_manifest,
+        Path(args.start_token).parent/'shadow_preflight')
+    need(type(runtime_proof) is dict and all(runtime_proof.get(key) is True
+        for key in ('complete','closed','child_exited_zero')),'Closed shadow runtime preflight required before actor imports')
+    runtime_proof_path=Path(args.start_token).parent/'SHADOW_RUNTIME_PREFLIGHT.json'
+    save(runtime_proof_path,runtime_proof,exclusive=True)
+    runtime_proof_pin=pin(runtime_proof_path)
     import bpy
     from hybrid_batch import create_capture,inventory_cases
     from assembly_probe import shadow_catalog,freeze_snapshot_boundary,clear_owned_snapshot
     from source_refs import load_prepared
     from native_packet import encode
     from phase_export import PhaseExporter
-    from shadow_client import ShadowClient
     from shadow_service import verify_build
     low=HERE.parent/'cataphract-low-memory-pilot-20261029'
     spec=importlib.util.spec_from_file_location('cat_fast_action_reference',low/'reference.py')
@@ -515,7 +524,7 @@ def main(argv=None):
             lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes)))
         need(preparation['first']['hit'] is True,'Existing verified prepared cache hit required')
     else: prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
-    provenance=dict(source_ref=args.source_ref,source_files=pins)
+    provenance=dict(source_ref=args.source_ref,source_files=pins,shadow_runtime_preflight=runtime_proof_pin)
     if args.action_readback:provenance['prepared_cache']=preparation
     if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
     identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes))
