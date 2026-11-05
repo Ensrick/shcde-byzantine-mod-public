@@ -89,3 +89,29 @@ GPU/freeVRAMpreflight (>=6GiB free,<=15%util), conservative4GiBphysicaladmission
 plus desktopreserve. No continuousGPUmonitoring. Eleven old raw temporary
 launchers are retired; GPUJobs also require one-use validated supervisor scope.
 Full actors, banks, game tests and legacy rawJobs remain forbidden.
+## Synthetic GPU and native read-receipt stages closed
+
+Source5480 syntheticGPU run024121 completes six actual OptiX64-sample jobs,
+stock/direct API agreement, exact native Z/team/weight, source/factory/owner and
+preference closure. Supervisor5.587s, peakWS483442688B, peakJob2408009728B,
+minimum freeRAM15254646784B. Independent closed-receipt audit passed. Two
+initial busy-GPU admissions deferred before Blender; eventual7%util qualified
+the unchanged threshold. This proves the small API fixture only; full actor,
+production graphics and continuous VRAM/desktop responsiveness are not covered.
+
+Sourcea354 nativeCPU pose_mesh025524 completes four Mesh/62-field fixture
+with536 fresh native reads and536 same-observation one-use receipts. Typed
+round trips, B/A inverse updates, foreign-owner refusal and source/factory
+closure pass. Supervisor9.292s, peakWS174309376B, peakJob187281408B, minimum
+freeRAM15503753216B; independent receipt audit passed. Injected exception
+rollback is source/fake coverage, not this native fixture. Fresh reads, complete
+pre/post checks, schemas, writes and guards remain unchanged.
+
+The next proposed step is one original phase96 actor film, at most32 views,
+with original64 samples/2x recipe and existing sealed input. It requires its
+own exact worker SHA authority,5.25GiB hardJob/3GiB resident/CPU2/300s inner
+and330s outer deadlines, at least8GiB desktop physical reserve plus commit
+reserve, and a fresh one-shot GPU headroom check after CPU setup. No full
+phase/bank, source-quality acceptance, desktop-freeze cause or under45-minute
+export claim follows from the small successes. C: currently permits only
+small outputs above its200GiB reserve; no original assets are cleanup targets.
