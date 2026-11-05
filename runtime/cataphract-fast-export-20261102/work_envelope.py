@@ -32,6 +32,7 @@ COMPOSITION_MAX_JOB_BYTES, COMPOSITION_MAX_RESIDENT_BYTES, COMPOSITION_MAX_TIMEO
 COMPOSITION_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/composition_quality_probe.py",))
 ADAPTIVE_MAX_JOB_BYTES, ADAPTIVE_MAX_RESIDENT_BYTES, ADAPTIVE_MAX_TIMEOUT_SECONDS = GIB//8, GIB//16, 30.
 ADAPTIVE_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/adaptive_control_probe.py",))
+ADAPTIVE_EXPORT_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/action_export.py",))
 
 
 @dataclass(frozen=True)
@@ -80,7 +81,10 @@ STAGES = MappingProxyType({
         KEYS, False, worker_runtime="python"),
     "adaptive-cpu-control": StagePolicy("cat-adaptive-cpu-work-envelope/1", ADAPTIVE_MAX_JOB_BYTES,
         ADAPTIVE_MAX_RESIDENT_BYTES, ADAPTIVE_MAX_TIMEOUT_SECONDS, 1, ADAPTIVE_ALLOWED_WORKERS,
-        KEYS, False, worker_runtime="python")})
+        KEYS, False, worker_runtime="python"),
+    "adaptive-export-phase": StagePolicy("cat-adaptive-export-phase-work-envelope/1", ACTOR_MAX_JOB_BYTES,
+        ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS, 2, ADAPTIVE_EXPORT_ALLOWED_WORKERS,
+        KEYS | {"cyclesAllocationLog"}, True, (("cyclesAllocationLog", True),), True)})
 
 
 class WorkEnvelopeError(ValueError):
@@ -161,7 +165,8 @@ class WorkEnvelope:
             and worker_sha256 == self.workers[worker], "Pilot worker path/SHA differs from released authority")
         need(type(worker_runtime) is str and worker_runtime == self.worker_runtime,
             "Pilot runtime differs from the fixed reviewed stage runtime")
-        need(bank_capability is None and cycles_allocation_log is self.profile.allocation_log
+        need((bank_capability is None or self.profile is STAGES["adaptive-export-phase"])
+            and cycles_allocation_log is self.profile.allocation_log
             and physical_prestart_credit is False,
-            "Stage requires its exact logging role and forbids bank/preSTART credit modes")
+            "Stage requires its exact bank/logging role and forbids preSTART credit")
         return True
