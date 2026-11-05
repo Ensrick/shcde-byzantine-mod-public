@@ -1,35 +1,35 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "STOP after scoped actor evaluation verification. Recorded matrix drift removed within unchanged caps; residual depth-boundary quality remainsOPEN. Source/math work and small nonpressure controls only; a new tiny GPU precision experiment requires separate exact authority. No full export/bank/install/gate change.",
+  "active": false,
+  "recordedUtc": "2026-11-05T11:57:32.109356+00:00",
+  "reason": "Authorize ONLY five fixed32x32 stock OptiX64 arithmetic controls, constant pair, synthetic position gradient pair and explicit out-of-range refusal. No actor, bank, installation, production codec or quality gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-repeat-control-work-envelope/1",
-    "stage": "actor-repeat-control",
-    "maxJobBytes": 5637144576,
-    "maxResidentBytes": 3221225472,
-    "maxTimeoutSeconds": 300,
+    "schema": "cat-tiny-gpu-work-envelope/1",
+    "stage": "tiny-gpu-api",
+    "maxJobBytes": 4294967296,
+    "maxResidentBytes": 1342177280,
+    "maxTimeoutSeconds": 45,
     "blenderThreads": 2,
     "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py",
-        "sha256": "068056bb34a6111233166a133b1fa7903edaff7648c385abee3a2232e85b7cf7"
+        "path": "runtime/cataphract-fast-export-20261102/aov_split_probe.py",
+        "sha256": "3a9d1781a382e26d853c21d5c2fe98e5cd14f3e679750461487d02d209522aed"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "aa2b62f4e9a4f1d216dfe871dae817641eebc14e",
+  "authoritySource": "6f5977c1d8af300977b2acf546b6dfcae61bb31f",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "275b3cfb7ec5916e92e7f9e34ed9aade0ee3abcea70b1d2ea9fc99b8ccc14f60",
+  "launcherPeerSha256": "dc068f28f2a48daf964d90656348f0bacc494d28b63f6481558542ee7d74f7c7",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -86,10 +86,12 @@
   "requiredRootArgv": [
     "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
     "-B",
-    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_repeat.py",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_aov_split.py",
     "--source-ref",
-    "aa2b62f4e9a4f1d216dfe871dae817641eebc14e"
+    "6f5977c1d8af300977b2acf546b6dfcae61bb31f"
   ],
   "scopedActorClosedAuditSha256": "3d94307f299c9b770342bbf5f7a29f54eee63dd537ec732b9839d0ee97ab7d5e",
-  "closedLogCompressionAuditSha256": "85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302"
+  "closedLogCompressionAuditSha256": "85c0a1976e84fba0ad0a8d96295c4776549acb0538341afaa5477da58412c302",
+  "priorTinySplitStopSha256": "644cde7635f4f96100c8ebece4c148947050cfd35077debb4685b832455d23a6",
+  "splitSourceQualificationSha256": "f0bc9dcf178f155aad5f379d7477cf57bf1b856b9c4ffc32d0109597c2f6c3b2"
 }
