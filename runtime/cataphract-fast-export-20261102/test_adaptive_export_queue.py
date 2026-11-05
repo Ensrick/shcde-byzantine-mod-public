@@ -30,6 +30,20 @@ def yielded():
     return value
 
 
+def actual_critical_supervision_shape():
+    """Closed20261105T173308Z failure, SUP SHA cede53a8a8a73389... .
+
+    Preserve exact guard/lifecycle/peak values, without making the maintained
+    regression depend on disposable runtime output or launching that worker.
+    """
+    value=completed(0)
+    value.update(schema='cat-fast-pilot-supervision/1',pid=38764,state='STOPPED_BY_GUARD',
+        reason='adaptive-critical: critical-pressure-or-job-cap',maximumObservedParent_peak_ws=3373850624,
+        finalJob=dict(limitBytes=5637144576,flags=8752,affinity=20480,
+                      peakJobCommitBytes=5661810688,priorityClass=16384))
+    return value
+
+
 class Fixture:
     def __init__(self,test,reports=(),**options):
         parent=subject.WORK/'adaptive_export_queue_tests';parent.mkdir(parents=True,exist_ok=True)
@@ -106,6 +120,37 @@ class Fixture:
 
 
 class QueueTests(unittest.TestCase):
+    def test_actual_critical_supervision_preserves_cause_before_overforecast_learning(self):
+        report=actual_critical_supervision_shape()
+        f=Fixture(self,[report,completed(1)],target_phases=1)
+        with self.assertRaisesRegex(subject.AdaptiveExportQueueError,report['reason']) as caught:f.queue.run()
+        self.assertNotIn('reload',str(caught.exception))
+        self.assertEqual((f.queue.done,len(f.queue.attempts)),(0,1))
+        self.assertEqual((f.queue.reload_resident_bytes,f.queue.reload_commit_bytes),
+                         (subject.BOOTSTRAP_BYTES,subject.BOOTSTRAP_BYTES))
+        self.assertFalse(f.proofs or f.queue.summary()['closure_pending'])
+        result=json.loads((f.queue.run_root/'RESULT.json').read_text())
+        self.assertIn(report['reason'],result['events'][-1]['error'])
+        self.assertEqual(result['attempts'][0]['reason'],report['reason'])
+
+    def test_actual_critical_stop_preserves_previous_closed_prefix_and_never_retries(self):
+        report=actual_critical_supervision_shape()
+        f=Fixture(self,[completed(1),report,completed(2)])
+        with self.assertRaisesRegex(subject.AdaptiveExportQueueError,report['reason']):f.queue.run()
+        self.assertEqual((f.queue.done,len(f.queue.attempts)),(1,2))
+        self.assertEqual(f.queue.proof,f.proofs[0]);self.assertEqual(len(f.proofs),1)
+        self.assertEqual((f.queue.reload_resident_bytes,f.queue.reload_commit_bytes),
+                         (subject.BOOTSTRAP_BYTES,subject.BOOTSTRAP_BYTES))
+
+    def test_fatal_report_stop_deadline_or_nonzero_precedes_overforecast(self):
+        for reason,code in (('owned-stop',0),('pilot-timeout',0),('native-worker-failed',23)):
+            with self.subTest(reason=reason):
+                report=actual_critical_supervision_shape();report.update(reason=reason,exitCode=code)
+                f=Fixture(self,[report,completed(1)],target_phases=1)
+                with self.assertRaisesRegex(subject.AdaptiveExportQueueError,reason):f.queue.run()
+                self.assertEqual((f.queue.done,len(f.queue.attempts)),(0,1))
+                self.assertFalse(f.proofs)
+
     def test_real_orchestration_one_phase_typed_cap_proof_then_next_attempt(self):
         f=Fixture(self,[completed(1),completed(2)])
         result=f.queue.run()

@@ -277,23 +277,29 @@ class AdaptiveExportQueue:
                  and ('jobBeforeLaunch' not in report or report.get('ownedJobCloseCompleted') is True),
                  'Only a positively retired memory admission deferral may wait')
             self._load();self._emit('ADMISSION_DEFERRED');return True
-        need(report['exitCode']==0,'Nonzero worker exit is fatal; no automatic retry')
-        self._reload_forecast(report)
-        self._check()
-        if state=='YIELDED_FOR_MEMORY':
+        need(report['exitCode']==0,'Nonzero worker exit is fatal; no automatic retry: '
+             +repr(dict(state=state,reason=reason,exitCode=report['exitCode'])))
+        yielded=state=='YIELDED_FOR_MEMORY'
+        if yielded:
             need(report.get('adaptiveYielded') is True and reason=='adaptive-memory-yield',
                  'Verified cooperative cleanup acknowledgment required')
+        else:
+            need((state=='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' and not reason)
+                 or (state=='UNACKNOWLEDGED_PAUSE_REQUIRES_COMPLETION_PROOF'
+                     and reason=='parent-natural-completion-proof-required'
+                     and report.get('parentCompletionProofRequired') is True and report.get('adaptiveYielded') is False),
+                 'Fatal supervision; no retry or checkpoint credit: '+repr(dict(state=state,reason=reason)))
+        # A stopped/critical attempt supplies a cause, not a reload candidate.
+        # Classify it before any source/forecast work can mask that cause.
+        self._check()
+        self._reload_forecast(report)
+        if yielded:
             if self.proof is None:
                 # Shared authority owns zero-prefix provenance too; never clear
                 # a nonempty first bank or reinterpret its early END here.
                 self.proof=self.checkpoint_api.mint_yield(path/'CLOSED_ZERO_PREFIX.json',bank=self.paths['bank'],
                     action=self.action,source_ref=self.source_ref,supervision=path/'SUPERVISION.json')
             self._load();self._emit('YIELDED_NO_CREDIT');return True
-        need((state=='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' and not reason)
-             or (state=='UNACKNOWLEDGED_PAUSE_REQUIRES_COMPLETION_PROOF'
-                 and reason=='parent-natural-completion-proof-required'
-                 and report.get('parentCompletionProofRequired') is True and report.get('adaptiveYielded') is False),
-             'Unknown, critical, STOP or deadline supervision is fatal')
         proof=self.checkpoint_api.mint(path/'CLOSED_FAST_CHECKPOINT.json',bank=self.paths['bank'],action=self.action,
             source_ref=self.source_ref,supervision=path/'SUPERVISION.json')
         verified=self.checkpoint_api.load(proof,bank=self.paths['bank'],action=self.action,source_ref=self.source_ref)
