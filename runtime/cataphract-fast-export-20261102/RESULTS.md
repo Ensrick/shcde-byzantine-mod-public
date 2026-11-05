@@ -1672,3 +1672,29 @@ installation remain OPEN. Next connect one durable complete phase to the same
 policy with immutable parent-closed progress and authenticated native streams.
 No original asset, animation, quality gate, installed game or ordinary app changed.
 
+## First real action launch, 2026-11-05: dependency and partial-start failure
+
+Run adaptive_export_20261105T165930Z used committed source360ff35f and the real
+lance_walk actor. The worker exited1 after102.011s before any phase or GPU film
+was credited. The owned Job closed, outer input hashes were unchanged and the
+queue refused automatic retry/credit. Its maximum parent working set was
+2,580,111,360B; whole-Job peak commit2,710,147,072B; minimum available physical
+RAM12,047,159,296B. Desktop applications were not closed or controlled.
+
+Primary failure is reproduced dependency drift: the frozen path now runs
+Python3.12.14/Pillow13.0.0/NumPy2.3.5, while the native shadow quality contract
+requires Pillow12.3.0. Native DLL/source verification itself passed. Restore a
+project-owned compatible dependency route and check it before constructing the
+actor; do not weaken the version gate or mutate the shared managed runtime.
+
+The same real partial-start path exposed two source defects: cleanup reads
+numeric snapshot attributes that do not exist before the first snapshot, and
+final executed-helper equality misclassifies legitimate committed imports when
+shadow construction fails before the after-construction witness. Both require
+causal regression fixes preserving real source-byte checks and cleanup proof.
+
+The active HOLD is restored. Preserved source/controller/launch/END/stderr and
+SUPERVISION evidence remains under the run directory. This is a failed launch,
+not a pause/resume, quality, throughput or installation qualification. The full
+17-action1504-phase/all-cosmetic45-minute objective remains OPEN.
+

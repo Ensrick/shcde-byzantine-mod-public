@@ -380,3 +380,15 @@ active HOLD remains until exact reviewed production authority is ready.
 The full1504-phase/all-cosmetic45-minute target and strict quality remain OPEN;
 the tiny control is not production throughput evidence.
 
+## Reproduced production-start corrections, 2026-11-05
+
+The actual actor launch closed safely but failed before rendering: shared
+Pillow changed to13.0.0 while the original shadow contract requires12.3.0.
+Correct the owned dependency route with a pre-actor runtime gate, then fix the
+observed no-snapshot cleanup and partial-construction source-witness failures.
+Keep the HOLD active until their regressions and source review pass. Retry the
+same bounded real qualification; then verify all640 phase0 packets against the
+retained source before claiming output quality. A separate peer-approved
+resident phase-prefix candidate remains unpublished and must be rebased onto
+these fixes after actual lifecycle qualification. No full export is qualified.
+
