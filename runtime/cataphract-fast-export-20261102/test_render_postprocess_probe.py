@@ -12,6 +12,74 @@ from unittest.mock import patch
 import render_postprocess_probe as subject
 
 
+def node_build_fixture(directory, *, fault=None):
+    """Named native boundary: context-init node scene and callback-only sockets.
+
+    Model exact05377985 node_composite_image224-301/545-552 and rna_layer146-158;
+    no native engine, ID deletion, EXR decoder or compositor is emulated here.
+    """
+    import cycles_callback_probe as lifecycle
+    registry={"CYCLES":type("Stock",(),dict(bl_idname="CYCLES"))};events=[];serial=[100]
+    def native_id(**fields):
+        serial[0]+=1;return NS(as_pointer=lambda p=serial[0]:p,library=None,**fields)
+    class Sockets(dict):
+        def __iter__(self):return iter(self.values())
+    class Engine:
+        bl_rna_get_subclass_py=staticmethod(lambda name,default=None:registry.get(name,default))
+        def __getattribute__(self,name):
+            if name=="bl_use_postprocess":return type(self).__dict__.get(name,True)
+            return object.__getattribute__(self,name)
+        def register_pass(self,scene,view,name,channels,channel_id,kind):
+            if fault=="missing_socket":return
+            for node in scene.node_tree.nodes.values:
+                if node.bl_idname=="CompositorNodeRLayers" and node.scene is scene and node.layer==view.name:
+                    node.outputs[name]=NS(name=name,type="RGBA" if fault=="wrong_socket" else kind)
+    factory_scene=native_id(name="Factory",render=NS(engine="CYCLES"))
+    class Nodes:
+        def __init__(self,tree):self.tree=tree;self.values=[]
+        def clear(self):self.values.clear()
+        def new(self,kind):
+            events.append("new:"+kind)
+            if kind=="CompositorNodeRLayers":
+                class Layer:
+                    bl_idname=kind;name="Render Layers";id_data=self.tree
+                    layer="Factory"
+                    _scene=factory_scene
+                    @property
+                    def scene(self):return self._scene
+                    @scene.setter
+                    def scene(self,value):self._scene=factory_scene if fault=="foreign_scene" else value
+                    def as_pointer(self):return 999
+                value=Layer();value.outputs=Sockets()
+            else:
+                slots=NS(clear=lambda:None,new=lambda name:None)
+                value=NS(format=NS(),file_slots=slots,inputs=[NS()])
+            self.values.append(value);return value
+        def get(self,name):return next((x for x in self.values if getattr(x,"name",None)==name),None)
+        def remove(self,node):events.append("remove:owned_layer");self.values.remove(node)
+        def __iter__(self):return iter(self.values)
+    def new_scene(name):
+        scene=native_id(name=name,render=NS(engine=None),collection=NS(objects=NS(link=lambda obj:None)),
+            frame_set=lambda value:None)
+        tree=NS(links=NS(new=lambda source,target:events.append("link")))
+        tree.nodes=Nodes(tree);scene.node_tree=tree
+        def update():
+            events.append("requery")
+            cls=registry[scene.render.engine];engine=cls();engine.bl_rna=NS(identifier=cls.bl_idname)
+            engine.update_render_passes(scene,scene.view_layers[0])
+        scene.view_layers=[NS(name="Owned View",update_render_passes=update)]
+        return scene
+    bpy=NS(types=NS(RenderEngine=Engine),utils=NS(register_class=lambda cls:registry.__setitem__(cls.bl_idname,cls)),
+        data=NS(filepath="",images=[],scenes=NS(new=new_scene),cameras=NS(new=lambda name:native_id(name=name)),
+            objects=NS(new=lambda name,data:native_id(name=name,data=data))))
+    def setup(self,bpy,np,cycles,out):
+        self.bpy,self.cycles,self.out=bpy,cycles,out;self.stock_class=cycles.CyclesRender
+        self.before={kind:{} for kind in lifecycle.KINDS};self.owned={kind:[] for kind in lifecycle.KINDS};self.classes=[]
+    with patch.object(lifecycle.Fixture,"__init__",setup):
+        fixture=subject.make_fixture(bpy,directory,"omitted",None,True,lambda *a,**k:None)
+    return fixture,events,lifecycle
+
+
 def callback_fixture(declaration=None, expected=True, *, actual=True, channels=1):
     calls, registry = [], {}
     class Base:
@@ -43,6 +111,38 @@ def exr(*, pixel_type=2, width=4, compression=3, second_channel=False):
 
 
 class RenderPostprocessProbeTests(unittest.TestCase):
+    def test_render_layer_binds_owned_scene_then_requeries_existing_node_before_socket_link(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fixture,events,lifecycle=node_build_fixture(Path(temp));fixture.build()
+        layer=next(n for n in fixture.scene.node_tree.nodes if n.bl_idname=="CompositorNodeRLayers")
+        self.assertIs(layer.scene,fixture.scene);self.assertEqual(layer.layer,"Owned View")
+        self.assertLess(events.index("new:CompositorNodeRLayers"),events.index("requery"))
+        self.assertLess(events.index("requery"),events.index("link"))
+
+    def test_wrong_scene_or_value_socket_refuses_before_link_and_does_not_delete_foreign_reference(self):
+        for fault in ("foreign_scene","wrong_socket","missing_socket"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temp:
+                fixture,events,lifecycle=node_build_fixture(Path(temp),fault=fault)
+                with self.assertRaisesRegex(RuntimeError,"owned Render Layers|scalar VALUE"):fixture.build()
+                self.assertNotIn("link",events)
+                if fault=="foreign_scene":
+                    with patch.object(lifecycle.Fixture,"close",side_effect=AssertionError("must refuse first")):
+                        with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.close()
+                    self.assertNotIn("remove:owned_layer",events)
+
+    def test_owned_node_reference_is_released_before_unchanged_cleanup_and_missing_identity_refuses(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fixture,events,lifecycle=node_build_fixture(Path(temp));fixture.build()
+            with patch.object(lifecycle.Fixture,"close",lambda self:events.append("parent_close")):
+                fixture.close()
+            self.assertLess(events.index("remove:owned_layer"),events.index("parent_close"))
+        with tempfile.TemporaryDirectory() as temp:
+            fixture,events,lifecycle=node_build_fixture(Path(temp));fixture.build()
+            fixture.scene.node_tree.nodes.values.clear()
+            with patch.object(lifecycle.Fixture,"close",side_effect=AssertionError("must refuse first")):
+                with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.close()
+            self.assertNotIn("remove:owned_layer",events)
+
     def test_three_fixed_declarations_preserve_omission_and_observe_native_value(self):
         self.assertEqual(subject.CONTROLS,(("omitted",None,True),("true",True,True),("false",False,False)))
         for declaration,expected in ((None,True),(True,True),(False,False)):

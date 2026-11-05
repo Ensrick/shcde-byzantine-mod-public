@@ -139,7 +139,7 @@ def scalar_file(directory, expected):
 def make_fixture(bpy, out, label, declaration, expected, checkpoint):
     # Reuse the qualified ownership/extra-user/RenderResult-sink close protocol;
     # its Cycles renderer build/run/delegates are never called or imported.
-    from cycles_callback_probe import Fixture, registered_engine, factory_render_results
+    from cycles_callback_probe import Fixture, registered_engine, factory_render_results, pointer
     class PostprocessFixture(Fixture):
         def __init__(self):
             stock = registered_engine(bpy, "CYCLES")
@@ -152,6 +152,29 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
         def at(self, stage):
             self.result["stage"] = stage
             checkpoint(self.result, cleanup=stage.startswith("cleanup."))
+        def owned_layer(self):
+            layer, scene = self.layer, self.scene
+            need(len(self.owned["scenes"]) == 1 and self.owned["scenes"][0] is scene
+                 and pointer(scene) not in self.before["scenes"] and scene.library is None
+                 and layer.bl_idname == "CompositorNodeRLayers" and layer.id_data is scene.node_tree
+                 and scene.node_tree.nodes.get(self.layer_name) is layer and layer.scene is scene
+                 and layer.layer == scene.view_layers[0].name,
+                 "Exact owned Render Layers node/scene/view identity required")
+            return layer
+        def close(self):
+            if getattr(self, "layer", None) is not None:
+                layer = self.owned_layer()
+                need(self.registered("CYCLES") is self.stock_class and all(
+                    self.registered(cls.bl_idname) is cls for cls in self.classes),
+                    "Owned/stock registry changed before node reference release")
+                row = dict(node_pointer=pointer(layer), scene_pointer=pointer(self.scene),
+                    node_name=self.layer_name, view_layer=layer.layer, complete=False)
+                self.result["owned_render_layer_reference_release"] = row
+                self.at("cleanup.owned_layer_reference")
+                self.scene.node_tree.nodes.remove(layer)
+                need(self.scene.node_tree.nodes.get(self.layer_name) is None, "Owned Render Layers removal not acknowledged")
+                self.layer = None; row["complete"] = True
+            super().close()
         def build(self):
             self.result["factory_render_result_before"] = factory_render_results(bpy.data)
             cls = engine_class(bpy, self, label, declaration, expected)
@@ -173,17 +196,26 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
             camera = self.own("cameras", bpy.data.cameras.new("CAT_Postprocess_Camera"))
             obj = self.own("objects", bpy.data.objects.new("CAT_Postprocess_Camera", camera))
             scene.collection.objects.link(obj); scene.camera = obj; scene.frame_set(1)
-            scene.view_layers[0].update_render_passes()
             scene.use_nodes = True; tree = scene.node_tree; tree.nodes.clear()
-            layer = tree.nodes.new("CompositorNodeRLayers")
+            self.layer = layer = tree.nodes.new("CompositorNodeRLayers")
+            self.layer_name = layer.name
+            # Pinned init uses CTX_data_scene, not this tree's owner. Bind the
+            # owned scene/view explicitly, then requery this EXISTING node.
+            layer.scene = scene; layer.layer = scene.view_layers[0].name
+            self.owned_layer()
+            scene.view_layers[0].update_render_passes()
+            need(len(layer.outputs) <= 64, "Bounded Render Layers socket inventory required")
+            self.result["render_layer_binding"] = dict(scene_pointer=pointer(layer.scene), view_layer=layer.layer,
+                sockets=[dict(name=socket.name, type=socket.type) for socket in layer.outputs])
+            scalar = layer.outputs.get(SCALAR)
+            need(scalar is not None and scalar.type == "VALUE", "Exact owned scalar VALUE output required")
             output = tree.nodes.new("CompositorNodeOutputFile"); output.base_path = str(out)
             output.format.file_format = "OPEN_EXR"; output.format.color_mode = "BW"
             output.format.color_depth = "32"; output.format.exr_codec = "ZIP"
             output.file_slots.clear(); output.file_slots.new("scalar_")
-            need(layer.outputs[SCALAR].type == "VALUE", "Actual scalar VALUE output required")
-            tree.links.new(layer.outputs[SCALAR], output.inputs[0])
+            tree.links.new(scalar, output.inputs[0])
             self.result["file_output"] = dict(format="OPEN_EXR", color_mode="BW", color_depth="32",
-                codec="ZIP", source_socket=SCALAR, source_type=layer.outputs[SCALAR].type, film=[4,4])
+                codec="ZIP", source_socket=SCALAR, source_type=scalar.type, film=[4,4])
         def run(self):
             self.build(); need(not any(out.iterdir()), "Preserve prior scalar outputs")
             self.at("before_render")
