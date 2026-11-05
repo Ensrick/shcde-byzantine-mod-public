@@ -129,3 +129,38 @@ Before releasing the hold:
 Root cause, final cleanup, safe runtime qualification, full-pool export and the
 45-minute target all remain open. No change to the VPN, drivers, pagefile,
 Windows configuration or other applications is authorized by this record.
+## Adaptive correction and real production-start evidence, 2026-11-05
+
+The author rejects fixed11GiB admission and repeated requests to close normal
+apps. The reviewed adaptive policy starts with a bounded incremental bootstrap,
+requests cooperative release at4GiB physical/commit headroom, and cancels the
+owned Job at2GiB critical headroom or on stale telemetry/STOP/watchdog failure.
+It waits only after actual process and Job closure. Recovery requires global
+headroom5.5GiB plus projected post-reload headroom4.25GiB, stable2seconds.
+Reload forecasts retain measured prior working-set and whole-Job commit peaks
+as NEW allocation requirements; no fake current-resident credit or repeated
+256MiB restart is allowed. Production cleanup grace is60seconds inside the
+existing300second worker deadline, with100ms critical telemetry. CPU/Job caps
+remain2 threads, BelowNormal and5.25GiB. C: is100GiB plus peak output.
+
+Real tiny CPU qualification adaptive_safety_20261105T161129Z independently
+passed86 closed checks: chunk1 saved, clean exit/Job close, fresh-session
+automatic resume through chunks2-3 without repeating1. This used a controlled
+logical signal, not deliberate RAM pressure, and does not qualify the renderer.
+
+The first real actor run adaptive_export_20261105T165930Z is FAILED but CLOSED:
+worker exit1, source inputs unchanged, no phase/packet/proof credit and no film
+or controlled pause. Independent47-check closed audit0e7139eae4a4d82ffc132efbad63cb4c77b0868f7325416542004a209d78585b.
+PeakWS2,580,111,360B/Job2,710,147,072B/minfree12,047,159,296B. It reproduced
+Pillow13 shared-runtime drift against the original12.3 shadow requirement and
+two partial-construction cleanup/source-witness defects. Supervisor teardown
+passed; worker cleanup did not. Preserve that distinction. Canonical partial-
+start correction8d11ae46 has2 causalRED then26GREEN source controls; dependency
+isolation/pre-actor verification and actual renderer retry remain pending.
+
+The hold remains active. A one-phase process lifetime is qualification only;
+full production must keep the actor resident across durable phase prefixes and
+release on pressure. Full17-action1504-phase/all-cosmetic quality, the45-minute
+target, game installation and the desktop-freeze cause remain OPEN. No normal
+apps, VPN, drivers, Windows settings or pagefile were changed.
+
