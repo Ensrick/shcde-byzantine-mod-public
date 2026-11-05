@@ -258,3 +258,29 @@ Root actualhold entrypoints and pure historical-counter replay also pass; this
 does not release the heavy hold. Next safety work is bounded staged native
 cancellation qualification and migration/retirement of legacy direct reserve
 loops. OS/driver/GIL stalls and final interrupted native cleanup stay open.
+
+## Current bounded work, 2026-11-05
+
+The safety controls and ordinary24-film/592-color phase closed within their
+limits. Full production-compositor quality failed; the quality incident takes
+precedence over performance promotion. The source of the depth-code differences
+is still unknown. Do not relax the color/mask gates or replace the reference.
+
+The tiny generic postprocess API qualification now passes all three4x4 CPU
+controls. Only its exact closed receipt/build/source evidence may qualify the
+diagnostic reader's missing stock class attribute. The normal exporter remains
+unchanged. Next is separately admitted films8/20 twice, comparing direct passes
+with stock EXRs from the same render and recording repeated observations.
+Current HOLD/envelope bytes, committed sources, resource admission and closure
+remain mandatory before any actual run.
+
+The fresh census helper is committed and measured about3x faster on the closed
+phase's metadata tree; actual export savings remain unmeasured. Persistent
+content-keyed geometry cohorts with typed pose updates remain a source proposal:
+144/170 local meshes stayed exact across96/97, while every world transform
+changed. No finished-sprite reuse follows from local mesh equality.
+
+Production CIX1 containers and a bounded phase spool already exist. Reuse them;
+do not expand a complete bank into individual diagnostic CLY files or invent a
+new archive format. Full1504 phases/all approved cosmetics, unchanged quality,
+under45 minutes, installation and native/author acceptance remain open.

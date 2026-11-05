@@ -1388,3 +1388,34 @@ non-promotable neutralized-branch profiling arm. Any production optimization
 still needs unchanged source ownership, final-pixel quality and full-path timing.
 Neither control is an approved appearance change or proof of45-minute export.
 Original233-pose bank and current installed DDS candidate remain preserved.
+
+## Safe recovery and current quality block, 2026-11-05
+
+Small owned-process cancellation, stale-telemetry, timeout, CPU API and GPU API
+controls passed under the new desktop reserves. One ordinary complete color
+phase then produced592 packets in24 original films:238.429s worker,
+252.538s supervision,76.879s stream and8.938862s native sampling. Six canonical
+checks consumed147.240s of fixed diagnostic verification. Peak working set
+2666708992B/whole Job5015838720B and minimum free physical12430794752B stayed
+within the admitted limits. These are single-phase observations, not a fresh
+complete bank or proof of desktop responsiveness/freeze cause.
+
+The complete13248 production compositions failed quality:276 changed mask
+bytes/max61 and2745 changed RGB bytes/max12; alpha/origin/extents/shadows exact.
+A depth-only counterfactual reproduces the largest overlap error. Upstream
+depth differences remain unexplained; no rendering candidate is promoted.
+See [the current incident](incidents/20261105-full-color-quality/README.md).
+
+The OOP output-census replacement retains every full scan and fresh per-entry
+stat.66 source controls and independent review passed. A read-only comparison
+on the closed600-entry phase tree counted exactly61968384 bytes in both arms;
+median193.746ms old versus65.355ms new over eight balanced pairs. This measures
+warm metadata enumeration, not actual renderer callback cost or bank savings.
+
+The corrected tiny public postprocess fixture completed three4x4 CPU renders
+with exact scalar output for omitted/True and no file forFalse; all source,
+registry, context, owned-ID and Job closure checks passed. Peak working set
+151203840B/Job155975680B; native shutdown's3 allocator blocks/0.004005MB are
+retained as an unresolved warning. This generic API qualification enables the
+next separately admitted four-render raw/EXR diagnostic; it establishes no
+actor transport, whole-phase quality, installation or under45-minute result.

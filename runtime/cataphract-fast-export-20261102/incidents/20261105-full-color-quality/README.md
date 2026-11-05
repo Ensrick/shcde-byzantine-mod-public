@@ -117,3 +117,24 @@ Scene/view layer after node creation. A narrow explicit binding and reordered
 pass query, plus guarded release of that owned reference at cleanup, is being
 tested against the failed fixture. No actor, shader, quality threshold or
 production renderer behavior is changed by this fixture correction.
+
+The identity diagnostic064751 then isolated a separate fixture assumption:
+looking up the same node returns a distinct Python wrapper. The native node
+pointer and all other eight ownership/tree/Scene/view checks matched. Only
+that named-node comparison was corrected to require the current nonzero native
+pointer to match both the held node and its allocation pin.
+
+Corrected source5f5b28cc7b5acbbcd6256bb813da5d7fd8b3083c completed065434:
+all three4x4 CPU controls passed. Omitted andTrue declarations gave live RNA
+True and exact FLOAT32/V/ZIP EXR pixels; False gave live RNAFalse and no output.
+All owned IDs/classes, source/context and stock registration restored. Worker
+0.187s, supervisor2.51169s, peak working set151203840B/Job155975680B,
+minimum free physical17605939200B. Root pins unchanged, exit0, Job closed.
+Native shutdown reported3 allocator blocks/0.004005MB; this remains disclosed,
+with no claim of zero native allocator leakage. Both processes were absent.
+
+Independent closed audit228ee1b9d6b3442fd5b5c955a32aa4a046448e122926af0b1efe014a06879e7a
+binds the exact receipt/supervision/START/source and both decoded EXR payloads.
+It qualifies generic registration and live instance RNA only; the stock Cycles
+instance was not observed. Diagnostic-only consumption of this closed evidence
+is being added. The full592-color quality failure and under45-minute goal stay open.
