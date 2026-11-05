@@ -2,21 +2,20 @@
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "Authorize ONLY one phase96 original24films/592colors factor-isolation trial: exact material sharingON while preserving original237 geometry cohorts. Both CLI flags required. Previous188-cohort candidate qualityFAIL remainsOPEN; no bank/shadows/install/gate changes.",
+  "reason": "Authorize ONLY CPU ordinary-OFF045009 versus material-only-ON094154 production-compositor diagnostic. Preserve identical48reference shadows and strictgates. Original237cohort trial passed Rootverified native/resource/sourceclosure; independentclosed audit pending. No historical-quality/bank/install promotion.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-actor-single-phase-work-envelope/1",
-    "stage": "actor-single-phase",
-    "maxJobBytes": 5637144576,
-    "maxResidentBytes": 3221225472,
-    "maxTimeoutSeconds": 300,
-    "blenderThreads": 2,
-    "cyclesAllocationLog": true,
+    "schema": "cat-actor-composition-qa/1",
+    "stage": "actor-composition-qa",
+    "maxJobBytes": 536870912,
+    "maxResidentBytes": 536870912,
+    "maxTimeoutSeconds": 75,
+    "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",
-        "sha256": "cea7b8b83572371e17ba64c4626f9735583cdb0881ecd4d701de73aa53dbbc25"
+        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
+        "sha256": "675ad4501beb4caa3230b922e63417ae6ddf8267e6303299e9127335fe4f5c00"
       }
     ]
   },
@@ -29,7 +28,7 @@
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "12f1acda540726e6040ed3dfe9f1b852102c45d6820f53000b891a2ce9dd211b",
+  "launcherPeerSha256": "88993117c09ad331b221671e9eca90ea9e4d9def16a94ea7612b7271b101b464",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -39,7 +38,7 @@
   "materialReuseCostAudit": "_work/cataphract-fast-export-20261102/material_interner_all24_audit/ALL24_COST_AUDIT.json",
   "qualityCase": {
     "recipeId": "phase592-phase96",
-    "sha256": "7de26886c31cda7a782b730bd8f2fee1b34d483e26346f6904c947dddc7e8722"
+    "sha256": "5465ed424d97455b19462d89dc6f9fb9003c876b50dd32b24cce48687fe84a5e"
   },
   "recipeReplayStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T044334Z",
   "recipeReplayClosedAuditSha256": "fa547d220779bdcbd5154a9fc2f6ef3530349ff15261bb8f477c366d44dd20a6",
@@ -72,22 +71,11 @@
   "repeatWitnessSource": "7864fc40a05b81e039ab198616a72df92047f9f4",
   "correctedRepeatClosedAuditSha256": "28ef4f58b35555799553fa2650bda82f48083e7a7d8428be77f4d94fe4a34f8b",
   "geometryCohortPeerSha256": "6a2830437b0f65aa38ab7af3775cdde209fc7f7b90013d1a672db33f5c6529fd",
-  "exactTileMaterialsRequired": true,
-  "preserveGeometryCohorts": true,
-  "requiredRootArgv": [
-    "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
-    "-B",
-    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_phase.py",
-    "--source-ref",
-    "12004cb017449ad720641531e1aa883bf96327cf",
-    "--exact-tile-materials",
-    "--preserve-geometry-cohorts"
-  ],
-  "diskForecastEvidence": {
-    "requiredGiB": 0.375,
-    "reserveGiB": 200,
-    "componentForecastMiB": 288,
-    "extraAllowanceMiB": 96,
-    "scope": "Single fixed24film592packet phase,96MiB controlled output ceiling; warm planning estimate, not external cache/temp/log quota."
+  "ordinaryBaselineDiagnostic": true,
+  "phaseClosureEvidence": {
+    "rootOutcomeSha256": "6dcaed76340f91a2db1f484b47a4b50aef2da45e18e1c79c72536599047bf0b1",
+    "receiptSha256": "be586a4c0b705f10ec58156b4e8022a89c1a21b7ee78f0a60a42489c8f9d34c5",
+    "supervisionSha256": "f5838516068a685627d37271484697076000ae5b1b501b11f3b1129600437bcb",
+    "independentAuditPending": true
   }
 }
