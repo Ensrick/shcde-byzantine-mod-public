@@ -32,6 +32,7 @@ class Protocol:
     DESCRIPTOR, LENGTHS = struct.Struct("<IIII"), struct.Struct("<6I")
     MAX_GROUPS, MAX_VERTICES, MAX_TRIANGLES, MAX_REQUEST_BYTES = 1024, 2_000_000, 4_000_000, 128*1024*1024
     def __init__(self): self.limit = 4*1024**3
+    def runtime_spec(self): return dict(manifest_sha256='f'*64,package_root='fake-owned-prefix')
     def job_limit_bytes(self): return self.limit
     def validate_shape(self, w, h, maximum=512):
         if any(type(v) is not int or not 1 <= v <= maximum for v in (w,h)):
@@ -140,9 +141,19 @@ class ClientTests(unittest.TestCase):
             subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         self.assertFalse(kwargs["creationflags"] & subprocess.CREATE_BREAKAWAY_FROM_JOB)
         self.assertIsNot(kwargs["env"],os.environ)
-        self.assertEqual(kwargs["env"],dict(env,TEMP=str(self.root/"logs"),TMP=str(self.root/"logs"),PYTHONDONTWRITEBYTECODE="1"))
+        expected=dict(env,TEMP=str(self.root/"logs"),TMP=str(self.root/"logs"),PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1")
+        expected.pop("PYTHONPATH",None);expected.pop("PYTHONHOME",None)
+        self.assertEqual(kwargs["env"],expected);self.assertIn('-I',args)
         self.assertEqual(dict(os.environ),env)
         self.assertEqual(self.process.kills,0);self.assertTrue(self.process.stdin.closed)
+
+    def test_preflight_reuses_real_ready_path_and_reaps_child_before_return(self):
+        process=FakeProcess(self.ready())
+        with patch.object(client,"_protocol",return_value=self.protocol),patch.object(client.subprocess,"Popen",return_value=process):
+            proof=client.ShadowClient.preflight_runtime(sys.executable,self.dll,self.manifest,self.root/'preflight')
+        self.assertTrue(proof['complete']);self.assertTrue(proof['child_exited_zero']);self.assertTrue(proof['closed'])
+        self.assertEqual(proof['ready']['runtime'],self.protocol.runtime_spec())
+        self.assertEqual(process.returncode,0);self.assertTrue(process.stdin.closed)
     def test_job_guard_and_manifest_refuse_before_spawn(self):
         for limit in (0,client.MAX_JOB_BYTES+1):
             self.protocol.limit=limit

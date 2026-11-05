@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import stat
 import struct
 import sys
 import zlib
@@ -31,6 +32,79 @@ MAX_TRIANGLES=4_000_000
 MAX_REQUEST_BYTES=128*1024*1024
 MAX_MASK_BYTES=128*1024*1024
 DEFAULT_MAX_JOB_BYTES=11*1024**3//2
+RUNTIME_LOCK_SHA256='ba28a5c7973682d9cc8744773b2fd4b6869c8036a1e4a74fb7b636cf8b1a17bc'
+
+
+def runtime_spec():
+    """Stdlib-only closed package check; never imports Pillow into the caller."""
+    lock=HERE/'SHADOW_RUNTIME_LOCK.json'
+    with lock.open('rb') as stream:raw=stream.read(65537)
+    if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=RUNTIME_LOCK_SHA256:
+        raise ValueError('Shadow runtime lock SHA mismatch')
+    value=json.loads(raw)
+    if (value.get('schema')!='cat-shadow-runtime-lock/1' or value.get('python')!=[3,12]
+            or value.get('pillow')!='12.3.0' or value.get('numpy')!='2.3.5'):
+        raise ValueError('Pinned shadow runtime versions differ')
+    root=ROOT/value['package_root'];work=ROOT/'_work'
+    if root.resolve()!=root or not root.is_relative_to(work) or root==work:
+        raise ValueError('Shadow package must stay in its owned work prefix')
+    files=value['files']
+    if type(files) is not list or not 1<=len(files)<=256:
+        raise ValueError('Bounded shadow package census required')
+    expected=set();expected_dirs=set();total=0
+    for entry in files:
+        relative=entry['path'];parts=relative.split('/')
+        if (type(relative) is not str or any(part in ('','.','..') or '\\' in part or ':' in part for part in parts)
+                or relative in expected or relative.endswith('.pyc') or '__pycache__' in parts):
+            raise ValueError('Unsafe or duplicate shadow package member')
+        expected.add(relative);path=root.joinpath(*parts);before=path.lstat()
+        expected_dirs.update('/'.join(parts[:index]) for index in range(1,len(parts)))
+        if (not stat.S_ISREG(before.st_mode) or getattr(before,'st_file_attributes',0)&0x400
+                or path.resolve()!=path or before.st_size!=entry['bytes']):
+            raise ValueError('Shadow package file identity/size differs: '+relative)
+        total+=before.st_size
+        with path.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+        after=path.stat()
+        if (digest!=entry['sha256'] or (before.st_ino,before.st_size,before.st_mtime_ns)!=
+                (after.st_ino,after.st_size,after.st_mtime_ns) or total>32*1024**2):
+            raise ValueError('Shadow package payload changed: '+relative)
+    actual=set();walked=0
+    for path in root.rglob('*'):
+        walked+=1
+        if walked>len(expected)+len(expected_dirs):raise ValueError('Closed shadow package census bound exceeded')
+        info=path.lstat()
+        if path.is_symlink() or getattr(info,'st_file_attributes',0)&0x400:
+            raise ValueError('Redirected shadow package member')
+        relative=path.relative_to(root).as_posix()
+        if stat.S_ISDIR(info.st_mode):
+            if relative not in expected_dirs:raise ValueError('Unexpected shadow package census directory')
+        elif stat.S_ISREG(info.st_mode):
+            if relative not in expected:raise ValueError('Unexpected shadow package census file')
+            actual.add(relative)
+        else:raise ValueError('Nonregular shadow package census member')
+    if actual!=expected:raise ValueError('Closed shadow package census changed')
+    return dict(manifest_sha256=RUNTIME_LOCK_SHA256,package_root=str(root),pillow=value['pillow'],
+        numpy=value['numpy'],python=value['python'],interpreter=value['interpreter'],files=len(files),bytes=total)
+
+
+def activate_shadow_runtime():
+    """Fresh service child only; parent imports/environment remain untouched."""
+    info=runtime_spec();root=Path(info['package_root'])
+    if (list(sys.version_info[:2])!=info['python'] or sys.platform!='win32' or struct.calcsize('P')!=8
+            or Path(sys.executable).resolve()!=Path(info['interpreter']).resolve()):
+        raise ValueError('Exact frozen CPython3.12 x64 shadow interpreter required')
+    if 'PIL' in sys.modules:
+        raise ValueError('Pillow was imported before the owned shadow runtime gate')
+    sys.path.insert(0,str(root))
+    import PIL
+    from PIL import Image
+    import numpy as np
+    if (PIL.__version__!=info['pillow'] or getattr(Image.core,'PILLOW_VERSION',None)!=info['pillow']
+            or np.__version__!=info['numpy'] or any(not Path(module.__file__).resolve().is_relative_to(root)
+                for module in (PIL,Image,Image.core))):
+        raise ValueError('Resolved shadow Pillow/core/NumPy identity mismatch')
+    info.update(pil_path=PIL.__file__,image_path=Image.__file__,imaging_path=Image.core.__file__,numpy_path=np.__file__)
+    return info
 
 
 def validate_shape(width,height,max_dimension=MAX_DIMENSION):
@@ -226,6 +300,7 @@ def verify_build(dll,manifest):
 
 class NativeShadowBackend:
     def __init__(self,dll,manifest):
+        self.runtime=activate_shadow_runtime()
         self.dll_sha,self.receipt_sha=verify_build(dll,manifest)
         spec=importlib.util.spec_from_file_location("owned_native_shadow_bridge",HERE/"native_shadow/bridge.py")
         bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)

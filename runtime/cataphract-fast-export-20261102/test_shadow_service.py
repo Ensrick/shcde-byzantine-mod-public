@@ -156,6 +156,7 @@ class SourceReceiptTests(unittest.TestCase):
             fake=NS(Rasterizer=lambda dll:NS(library=NS(shadow_abi=lambda:abi)),BinaryUnion=object)
             spec=NS(loader=NS(exec_module=lambda module:None))
             with patch.object(service,"verify_build",return_value=(b"a"*32,b"b"*32)),\
+                    patch.object(service,"activate_shadow_runtime",return_value=dict(fake_runtime=True)),\
                     patch.object(service.importlib.util,"spec_from_file_location",return_value=spec),\
                     patch.object(service.importlib.util,"module_from_spec",return_value=fake):
                 if abi==service.ABI:

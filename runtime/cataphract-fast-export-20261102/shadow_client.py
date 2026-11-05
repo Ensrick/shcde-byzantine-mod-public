@@ -59,6 +59,7 @@ class ShadowClient:
     def __init__(self, python, dll, build_manifest, workdir, *, max_dimension=512,
                  max_job_bytes=MAX_JOB_BYTES, timeout=30):
         self.protocol = _protocol()
+        self.runtime = self.protocol.runtime_spec()
         self.max_dimension = _positive_integer(max_dimension, "max_dimension", 512)
         self.max_job_bytes = _positive_integer(max_job_bytes, "max_job_bytes", (1 << 63)-1)
         if (isinstance(timeout, bool) or not isinstance(timeout, (int, float))
@@ -97,16 +98,19 @@ class ShadowClient:
         try:
             flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
             child_env = dict(os.environ, TEMP=str(self.workdir), TMP=str(self.workdir),
-                             PYTHONDONTWRITEBYTECODE="1")
+                             PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1")
+            child_env.pop("PYTHONPATH",None);child_env.pop("PYTHONHOME",None)
             # In particular, never request CREATE_BREAKAWAY_FROM_JOB.
             self._process = subprocess.Popen([
-                str(self.python), "-B", "-u", str(HERE / "shadow_service.py"), "--serve",
+                str(self.python), "-I", "-B", "-u", str(HERE / "shadow_service.py"), "--serve",
                 "--dll", str(self.dll), "--build-manifest", str(self.build_manifest),
                 "--max-dimension", str(self.max_dimension), "--max-job-bytes", str(self.max_job_bytes)],
                 cwd=str(self.workdir), env=child_env, stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE, stderr=self._stderr, bufsize=0, close_fds=True,
                 creationflags=flags)
             self.ready = self._io(self._read_ready)
+            if self.protocol.runtime_spec()!=self.runtime:
+                raise RuntimeError("Shadow runtime package changed across READY")
         except BaseException as error:
             self._abort_preserving(error)
             raise
@@ -121,7 +125,16 @@ class ShadowClient:
                 or receipt_sha != self.receipt_sha256 or p.job_limit_bytes() != self.job_limit):
             raise RuntimeError("Shadow service READY identity, build or inherited Job cap mismatch")
         return dict(pid=pid, job_limit_bytes=job, abi=abi,
-                    dll_sha256=dll_sha.hex(), receipt_sha256=receipt_sha.hex())
+                    dll_sha256=dll_sha.hex(), receipt_sha256=receipt_sha.hex(),runtime=self.runtime)
+
+    @classmethod
+    def preflight_runtime(cls,python,dll,build_manifest,workdir):
+        """Use the actual service READY/ABI path, then prove its clean exit."""
+        with cls(python,dll,build_manifest,workdir) as client:
+            ready=dict(client.ready)
+        if not client._closed or client._process.poll()!=0:
+            raise RuntimeError("Shadow runtime preflight did not close cleanly")
+        return dict(complete=True,ready=ready,child_exited_zero=True,closed=True)
 
     def _io(self, operation):
         """Bound both pipe writes and reads; only our process is ever stopped."""
