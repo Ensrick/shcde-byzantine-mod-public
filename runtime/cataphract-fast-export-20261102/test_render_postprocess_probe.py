@@ -54,7 +54,7 @@ def node_build_fixture(directory, *, fault=None):
                 value=Layer();value.outputs=Sockets()
             else:
                 slots=NS(clear=lambda:None,new=lambda name:None)
-                value=NS(format=NS(),file_slots=slots,inputs=[NS()])
+                value=native_id(format=NS(),file_slots=slots,inputs=[NS()])
             self.values.append(value);return value
         def get(self,name):
             value=next((x for x in self.values if getattr(x,"name",None)==name),None)
@@ -114,20 +114,38 @@ def exr(*, pixel_type=2, width=4, compression=3, second_channel=False):
 
 
 class RenderPostprocessProbeTests(unittest.TestCase):
-    def test_diagnostic_records_each_predicate_and_equal_pointers_without_relaxing_wrapper_guard(self):
+    def test_equal_native_node_distinct_wrapper_passes_with_wrapper_mismatch_still_recorded(self):
         with tempfile.TemporaryDirectory() as temp:
             fixture,events,lifecycle=node_build_fixture(Path(temp),fault="wrapper_alias")
-            with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.build()
-            with patch.object(lifecycle.Fixture,"close",side_effect=AssertionError("must refuse first")):
-                with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.close()
+            fixture.build()
+            with patch.object(lifecycle.Fixture,"close",lambda self:events.append("parent_close")):
+                fixture.close()
         rows=fixture.result["owned_layer_diagnostics"]
         self.assertEqual([row["phase"] for row in rows],["build","cleanup"])
         for row in rows:
             self.assertEqual(row["actual"]["node_pointer"],row["actual"]["named_node_pointer"])
             self.assertIn(row["actual"]["node_pointer"],row["actual"]["enumerated_node_pointers"])
             self.assertFalse(row["predicates"]["named_node_wrapper_same"])
+            self.assertTrue(row["predicates"]["named_node_pointer_same"])
             self.assertTrue(all(value for key,value in row["predicates"].items() if key!="named_node_wrapper_same"))
-        self.assertNotIn("remove:owned_layer",events)
+        self.assertLess(events.index("remove:owned_layer"),events.index("parent_close"))
+
+    def test_foreign_native_pointer_tree_scene_missing_or_invalid_node_still_refuses_before_removal(self):
+        for fault in ("foreign_pointer","zero_pointer","allocation_mismatch","tree","scene","missing","rna"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temp:
+                fixture,events,lifecycle=node_build_fixture(Path(temp),fault="wrapper_alias");fixture.build()
+                node=fixture.layer;nodes=fixture.scene.node_tree.nodes
+                if fault in ("foreign_pointer","zero_pointer"):
+                    other=copy(node);other.as_pointer=lambda:1001 if fault=="foreign_pointer" else 0
+                    nodes.values[0]=other
+                if fault=="allocation_mismatch":fixture.layer_pointer=1001
+                if fault=="tree":node.id_data=object()
+                if fault=="scene":node._scene=NS(as_pointer=lambda:2001,name="Foreign")
+                if fault=="missing":nodes.values.remove(node)
+                if fault=="rna":node.bl_idname="FOREIGN"
+                with patch.object(lifecycle.Fixture,"close",side_effect=AssertionError("must refuse first")):
+                    with self.assertRaisesRegex(RuntimeError,"owned Render Layers"):fixture.close()
+                self.assertNotIn("remove:owned_layer",events)
 
     def test_render_layer_binds_owned_scene_then_requeries_existing_node_before_socket_link(self):
         with tempfile.TemporaryDirectory() as temp:

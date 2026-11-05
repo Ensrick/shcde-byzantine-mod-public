@@ -146,6 +146,7 @@ def layer_diagnostic(owner, bpy, phase):
         except Exception as error:
             errors[name] = type(error).__name__[:96]; return None
     def ptr(value): return int(value.as_pointer()) if value is not None else 0
+    named = read("named_node_lookup", lambda:scene.node_tree.nodes.get(owner.layer_name))
     actual = {name:read(name, operation) for name,operation in (
         ("node_pointer", lambda:ptr(layer)), ("node_wrapper_id", lambda:id(layer)),
         ("node_name", lambda:layer.name[:192]), ("node_bl_idname", lambda:layer.bl_idname[:192]),
@@ -179,13 +180,14 @@ def layer_diagnostic(owner, bpy, phase):
         ("node_bl_idname_exact", lambda:layer.bl_idname == "CompositorNodeRLayers"),
         ("tree_wrapper_same", lambda:layer.id_data is scene.node_tree),
         ("named_node_wrapper_same", lambda:scene.node_tree.nodes.get(owner.layer_name) is layer),
+        ("named_node_pointer_same", lambda:named is not None and 0 < ptr(named) == ptr(layer) == owner.layer_pointer),
         ("scene_wrapper_same", lambda:layer.scene is scene),
         ("view_layer_name_same", lambda:layer.layer == scene.view_layers[0].name))}
     return dict(phase=phase, actual=actual, expected=dict(node_name=owner.layer_name[:192],
         node_bl_idname="CompositorNodeRLayers", node_pointer=getattr(owner,"layer_pointer",None),
         tree_pointer=getattr(owner,"tree_pointer",None), scene_pointer=getattr(owner,"scene_pointer",None),
         view_layer=actual["expected_view_layer"]), predicates=predicates, read_errors=errors,
-        limit_per_inventory=64, guard_policy="Original Python is predicates retained; no pointer-based acceptance")
+        limit_per_inventory=64, guard_policy="Eight original ownership/scene/tree/view guards; named node requires matching nonzero held/allocation pointer")
 
 
 def make_fixture(bpy, out, label, declaration, expected, checkpoint):
@@ -210,10 +212,12 @@ def make_fixture(bpy, out, label, declaration, expected, checkpoint):
             need(len(rows) < 4, "Bounded owned-layer diagnostic count exceeded")
             rows.append(layer_diagnostic(self, bpy, phase))
             self.at(("cleanup." if phase == "cleanup" else "build.")+"owned_layer_guard")
+            named = scene.node_tree.nodes.get(self.layer_name)
+            named_native_same = named is not None and 0 < pointer(named) == pointer(layer) == self.layer_pointer
             need(len(self.owned["scenes"]) == 1 and self.owned["scenes"][0] is scene
                  and pointer(scene) not in self.before["scenes"] and scene.library is None
                  and layer.bl_idname == "CompositorNodeRLayers" and layer.id_data is scene.node_tree
-                 and scene.node_tree.nodes.get(self.layer_name) is layer and layer.scene is scene
+                 and named_native_same and layer.scene is scene
                  and layer.layer == scene.view_layers[0].name,
                  "Exact owned Render Layers node/scene/view identity required")
             return layer
