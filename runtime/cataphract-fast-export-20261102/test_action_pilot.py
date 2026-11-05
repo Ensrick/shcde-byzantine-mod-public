@@ -239,4 +239,140 @@ class Tests(unittest.TestCase):
         self.assertIsInstance(calls[0][1]['bank_capability'],subject.FiniteBankCapability)
 
 
+class ClosedCheckpointTests(unittest.TestCase):
+    setUp=Tests.setUp
+    verified_source=Tests.verified_source
+
+    def closed_fixture(self,*,zero=False,terminal=False):
+        import test_action_export as fixture
+        entry=fixture.Tests('test_original_checkpoint_without_verified_copy_manifest_refuses');entry.setUp()
+        self.addCleanup(entry.doCleanups);entry.bank=self.bank
+        entry.provenance=dict(source_ref='a'*40,source_files={'test-only-authority':dict(bytes=1,sha256='0'*64)})
+        exporter=entry.exporter();exporter.run(1);attempt=exporter.attempt
+        if terminal:
+            for _ in range(1,entry.item['phases']):
+                exporter=entry.exporter();exporter.run(1)
+            attempt=exporter.attempt
+        def verify_source(path,ref):
+            if Path(path)==ROOT/'test-only-authority':return dict(bytes=1,sha256='0'*64)
+            return dict(path=str(path),source_ref=ref,bytes=Path(path).stat().st_size,sha256=driver.sha(path))
+        report=dict(schema='cat-fast-pilot-supervision/1',pid=123,exitCode=0,ownedJobCloseCompleted=True,
+            error=None,cleanupErrors=[],state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED',reason=None,
+            bankWriter=True,workerRuntime='blender',blenderThreads=2,hardJobCommitLimitBytes=subject.MAX_JOB_BYTES,
+            workEnvelope=dict(stage='adaptive-export-phase'),
+            argv=['blender','--python',str(subject.WORKER),'--','--source-ref','a'*40,'--bank',str(self.bank),
+                '--action','mace_rest','--max-phases','1','--out',str(attempt),'--cooperative-memory'],
+            sources=[driver.pin(p) for p in (subject.WORKER,HERE/'supervise.py')])
+        if zero:
+            (self.bank/'mace_rest/progress.json').unlink()
+            end=driver.read(attempt/'END.json');end.update(complete=False,yielded_for_memory=True,phase_begin=0,phase_end=0)
+            driver.save(attempt/'END.json',end)
+            ack=dict(session='b'*32,pid=123,checkpoint=None,
+                cleanup_report=dict(complete=True,remaining_owned_resources=0,errors=[]))
+            driver.save(entry.outputs/'MEMORY_QUIESCED.json',ack)
+            report.update(state='YIELDED_FOR_MEMORY',reason='adaptive-memory-yield',adaptiveYielded=True,
+                adaptiveMemory=dict(session='b'*32,acknowledgment=ack,
+                    acknowledgmentSha256=driver.sha(entry.outputs/'MEMORY_QUIESCED.json')))
+        supervision=entry.outputs/'SUPERVISION.json';driver.save(supervision,report)
+        return entry,supervision,verify_source
+
+    def mint(self,supervision,verify_source,*,zero=False,name='CLOSED.json'):
+        factory=subject.ClosedFastCheckpoint.mint_yield if zero else subject.ClosedFastCheckpoint.mint
+        return factory(self.root/name,bank=self.bank,action='mace_rest',source_ref='a'*40,
+            supervision=supervision,verify_source=verify_source)
+
+    def load(self,proof,verify_source):
+        return subject.ClosedFastCheckpoint.load(proof,bank=self.bank,action='mace_rest',source_ref='a'*40,
+            verify_source=verify_source)
+
+    def test_closed_snapshot_load_is_read_only_and_real_writer_owns_tail_trimming(self):
+        entry,sup,verify=self.closed_fixture();proof=self.mint(sup,verify)
+        sealed=self.load(proof,verify);self.assertEqual((sealed.done,sealed.terminal),(1,False))
+        data=next((self.bank/'mace_rest').glob('*.bin.partial'))
+        with data.open('ab') as f:f.write(b'uncheckpointed append tail')
+        before=data.read_bytes();self.assertEqual(self.load(proof,verify).done,1);self.assertEqual(data.read_bytes(),before)
+        import test_action_export as fixture
+        writer=fixture.Writer(data.parent,data.name[:-len('.bin.partial')],8)
+        writer.close();self.assertEqual(data.read_bytes(),before[:-len(b'uncheckpointed append tail')])
+
+    def test_mutable_progress_drift_refuses_but_prior_snapshot_is_preserved(self):
+        entry,sup,verify=self.closed_fixture();proof=self.mint(sup,verify)
+        body=driver.read(proof['path']);snapshot=Path(body['progress_snapshot']['path']);before=snapshot.read_bytes()
+        live=self.bank/'mace_rest/progress.json';progress=driver.read(live);progress['source_frame']=999;driver.save(live,progress)
+        with self.assertRaisesRegex(ValueError,'Live progress differs'):self.load(proof,verify)
+        self.assertEqual(snapshot.read_bytes(),before)
+
+    def test_live_progress_cannot_serve_as_its_own_immutable_snapshot(self):
+        entry,sup,verify=self.closed_fixture();proof=self.mint(sup,verify)
+        body=driver.read(proof['path']);body['progress_snapshot']=driver.pin(self.bank/'mace_rest/progress.json')
+        forged=self.root/'ALIASED.json';driver.save(forged,body)
+        with self.assertRaisesRegex(ValueError,'immutable progress snapshot'):self.load(driver.pin(forged),verify)
+
+    def test_critical_missing_job_exit_ack_and_bare_boolean_claims_cannot_mint(self):
+        entry,sup,verify=self.closed_fixture();original=driver.read(sup)
+        for index,changes in enumerate((dict(ownedJobCloseCompleted=False),dict(exitCode=None),dict(exitCode=True),
+                dict(state='STOPPED_BY_GUARD',reason='adaptive-critical: pressure'),dict(cleanupErrors=['failed']))):
+            driver.save(sup,dict(original,**changes))
+            with self.subTest(changes=changes),self.assertRaises(ValueError):self.mint(sup,verify,name=str(index)+'.json')
+        driver.save(sup,dict(process_exited=True,job_closed=True))
+        with self.assertRaises(ValueError):self.mint(sup,verify)
+
+    def test_changed_prefix_source_or_unknown_lock_is_never_recovered(self):
+        entry,sup,verify=self.closed_fixture();proof=self.mint(sup,verify)
+        lock=self.bank/'LOW_MEMORY_WRITER_LOCK.json';lock.write_bytes(b'foreign owner')
+        with self.assertRaisesRegex(ValueError,'lock'):self.load(proof,verify)
+        self.assertEqual(lock.read_bytes(),b'foreign owner');lock.unlink()  # Only this test's own fixture.
+        data=next((self.bank/'mace_rest').glob('*.bin.partial'));raw=data.read_bytes();data.write_bytes(b'X'+raw[1:])
+        with self.assertRaisesRegex(ValueError,'digest or magic'):self.load(proof,verify)
+        data.write_bytes(raw)
+        with self.assertRaisesRegex(ValueError,'source bytes changed'):
+            self.load(proof,lambda path,ref:dict(bytes=0,sha256='f'*64))
+
+    def test_zero_credit_yield_requires_ack_no_live_progress_and_preserves_known_tails(self):
+        entry,sup,verify=self.closed_fixture(zero=True);proof=self.mint(sup,verify,zero=True)
+        sealed=self.load(proof,verify);self.assertEqual((sealed.done,sealed.terminal,sealed.mode),(0,False,'zero-credit-yield'))
+        self.assertTrue(all(row['slots']==0 and row['data_bytes']==0 for row in sealed.prefixes.values()))
+        data=next((self.bank/'mace_rest').glob('*.bin.partial'));before=data.read_bytes()
+        self.load(proof,verify);self.assertEqual(data.read_bytes(),before)
+        (self.bank/'mace_rest/progress.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError,'no progress'):self.load(proof,verify)
+
+    def test_zero_credit_ack_or_natural_completion_cannot_be_interchanged(self):
+        entry,sup,verify=self.closed_fixture(zero=True)
+        with self.assertRaises(ValueError):self.mint(sup,verify)
+        ack=entry.outputs/'MEMORY_QUIESCED.json';ack.write_text('{}')
+        with self.assertRaisesRegex(ValueError,'acknowledgment'):self.mint(sup,verify,zero=True)
+
+    def test_cooperative_arguments_are_explicit_and_only_one_phase(self):
+        cap=Tests.capability(self,cooperative_memory=True)
+        self.assertTrue(cap.cooperative_memory);self.assertEqual(cap.maximum,1)
+        self.assertEqual(cap.args[-1],'--cooperative-memory')
+        self.assertIsNone(cap.closed_checkpoint_proof)
+        for changes in (dict(cooperative_memory=1),dict(cooperative_memory=True,max_phases=2),
+                dict(closed_checkpoint_proof=self.root/'bare.json')):
+            with self.subTest(changes=changes),self.assertRaises(ValueError):Tests.capability(self,**changes)
+
+    def test_terminal_real_cix_is_loadable_but_never_resumable(self):
+        import test_action_export as fixture
+        entry,sup,verify=self.closed_fixture();folder=self.bank/'mace_rest';done=entry.item['phases']
+        progress=driver.read(folder/'progress.json');keys=tuple(progress['prefixes'])
+        # Real canonical Writer finalization; synthetic packet bytes remain the
+        # explicit renderer substitute, not a rendering or source-pose proof.
+        for key in keys:
+            writer=fixture.Writer(folder,key,8)
+            for slot in range(8,done*8):writer.add(slot,(b'CSH1' if key.startswith('shadow_') else b'CLY1')+bytes(12))
+            writer.flush();writer.close()
+        prefixes=driver.prefix_state(folder,keys,done*8,strict=True)
+        for key in keys:fixture.Writer(folder,key,done*8).finish(done*8)
+        completion_path=Path(progress['fast_completion']['path']);completion=driver.read(completion_path)
+        completion.update(phase_begin=done-1,phase_end=done);driver.save(completion_path,completion)
+        progress.update(complete=True,phases_done=done,source_frame=entry.item['frames'][-1],
+            prefixes=prefixes,fast_completion=driver.pin(completion_path));driver.save(folder/'progress.json',progress)
+        driver.save(folder/'receipt.json',dict(partial=False,fast_policy=progress['fast_policy'],fast_completion=progress['fast_completion']))
+        proof=self.mint(sup,verify);sealed=self.load(proof,verify)
+        self.assertTrue(sealed.terminal);self.assertEqual(sealed.done,done)
+        cap=Tests.capability(self,cooperative_memory=True,closed_checkpoint_proof=proof,verify_source=verify)
+        with self.assertRaisesRegex(ValueError,'Terminal action'):cap._bank(driver,entry.item)
+
+
 if __name__=='__main__':unittest.main()

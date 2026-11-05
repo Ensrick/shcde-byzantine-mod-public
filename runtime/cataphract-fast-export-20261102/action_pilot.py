@@ -6,9 +6,11 @@ No command here installs art, opens the desktop or qualifies rendering quality.
 """
 import argparse
 import ast
+from copy import deepcopy
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import struct
@@ -45,15 +47,277 @@ def state(path):
     return dict(bytes=value.st_size,mtime_ns=value.st_mtime_ns,inode=value.st_ino,device=value.st_dev,links=value.st_nlink)
 
 
+class ClosedFastCheckpoint:
+    """Parent-only closed credit; snapshots never point at mutable progress.
+
+    SUPERVISION is existing supervisor evidence, not caller-supplied booleans.
+    Loading is read-only; only the frozen Writer may truncate generated tails.
+    """
+    SCHEMA='cat-fast-parent-closed-checkpoint/1'
+
+    @property
+    def supervision(self):
+        return deepcopy(self._supervision)
+
+    @staticmethod
+    def _sources(rows,source_ref,verify_source):
+        need(type(rows) is dict and rows,'Complete FAST execution sources required')
+        for relative,row in rows.items():
+            path=(ROOT/relative).resolve()
+            need(path.is_relative_to(ROOT) and type(row) is dict,'Owned source identity required')
+            actual=verify_source(path,source_ref)
+            need(all(actual.get(k)==row.get(k) for k in ('bytes','sha256')),'Closed FAST source bytes changed')
+
+    @staticmethod
+    def _retired(report,source_ref,bank,action,verify_source,*,yielded=False):
+        need(report.get('schema')=='cat-fast-pilot-supervision/1'
+             and type(report.get('pid')) is int and report['pid']>0
+             and type(report.get('exitCode')) is int and report['exitCode']==0
+             and report.get('ownedJobCloseCompleted') is True
+             and report.get('error') is None and report.get('cleanupErrors')==[],
+             'Actual clean process exit and owned Job closure evidence required')
+        normal=report.get('state')=='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' and report.get('reason') is None
+        pending=(report.get('state')=='UNACKNOWLEDGED_PAUSE_REQUIRES_COMPLETION_PROOF'
+                 and report.get('reason')=='parent-natural-completion-proof-required'
+                 and report.get('parentCompletionProofRequired') is True and report.get('adaptiveYielded') is False)
+        cooperative=(report.get('state')=='YIELDED_FOR_MEMORY' and report.get('reason')=='adaptive-memory-yield'
+                     and report.get('adaptiveYielded') is True)
+        need(cooperative if yielded else normal or pending,'Exact natural completion or explicit zero-credit yield required')
+        need(report.get('bankWriter') is True and report.get('workerRuntime')=='blender'
+             and report.get('blenderThreads')==2 and report.get('hardJobCommitLimitBytes')==MAX_JOB_BYTES
+             and report.get('workEnvelope',{}).get('stage')=='adaptive-export-phase',
+             'Exact adaptive export supervisor role required')
+        argv=report.get('argv');need(type(argv) is list and str(WORKER) in argv,'Exact supervised FAST worker required')
+        for flag,value in (('--source-ref',source_ref),('--bank',str(bank)),('--action',action),('--max-phases','1')):
+            need(argv.count(flag)==1 and argv[argv.index(flag)+1]==value,'Supervised FAST arguments changed')
+        need(argv.count('--cooperative-memory')==1 and argv.count('--out')==1,'Cooperative one-phase worker required')
+        sources=report.get('sources');need(type(sources) is list,'Supervisor source pins required')
+        by_path={row['path']:row for row in sources}
+        need(len(by_path)==len(sources) and {str(WORKER),str(HERE/'supervise.py')}<=set(by_path),
+             'Supervisor and worker source witnesses required')
+        for path,row in by_path.items():
+            actual=verify_source(Path(path),source_ref)
+            need(all(actual.get(k)==row.get(k) for k in ('bytes','sha256')),'Supervisor execution bytes changed')
+        return Path(argv[argv.index('--out')+1]).resolve()
+
+    @classmethod
+    def _zero(cls,bank,action,source_ref,supervision,verify_source):
+        import action_export as driver
+        bank=Path(bank).resolve();folder=bank/action
+        need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS
+             and set(p.name for p in bank.iterdir())=={action} and not (folder/'progress.json').exists(),
+             'Zero-credit yield requires no progress or unknown bank files/lock')
+        report=driver.pinned(supervision)
+        attempt=cls._retired(report,source_ref,bank,action,verify_source,yielded=True)
+        supervisor_root=Path(supervision['path']).parent
+        need(attempt.is_relative_to(supervisor_root) and attempt!=supervisor_root,
+             'Worker output must belong below its actual supervisor root')
+        adaptive=report.get('adaptiveMemory',{});ack_pin=driver.pin(supervisor_root/'MEMORY_QUIESCED.json')
+        ack=driver.pinned(ack_pin)
+        need(ack==adaptive.get('acknowledgment') and ack_pin['sha256']==adaptive.get('acknowledgmentSha256')
+             and ack.get('session')==adaptive.get('session') and ack.get('pid')==report['pid']
+             and ack.get('checkpoint') is None and ack.get('cleanup_report')==
+             dict(complete=True,remaining_owned_resources=0,errors=[]),'Actual zero-owner zero-credit acknowledgment required')
+        recipe_pin=driver.pin(folder/'recipe.json');recipe=driver.pinned(recipe_pin)
+        policy_pin=driver.pin(attempt/'POLICY.json');policy=driver.pinned(policy_pin)
+        completion_pin=driver.pin(attempt/'END.json');completion=driver.pinned(completion_pin)
+        item=driver.catalog_action(driver.read(driver.FROZEN/'inputs.json'),action)
+        frozen=driver.pinned(recipe['frozen_recipe']);keys=tuple(recipe.get('keys',()))
+        need(recipe.get('schema')=='cat-fast-destination-recipe/1' and len(keys)==len(set(keys))==80
+             and all(re.fullmatch('[A-Za-z0-9_]+',k) for k in keys) and frozen.get('producer_commit')==driver.CORE
+             and frozen.get('action')==item,'Canonical owned zero-prefix recipe required')
+        need(policy.get('schema')=='cat-fast-action-policy/1' and policy.get('source_ref')==source_ref
+             and policy.get('recipe')==recipe_pin and policy.get('frozen_recipe')==recipe['frozen_recipe']
+             and policy.get('keys')==list(keys) and policy.get('representation')==recipe.get('representation')=='pbr2x'
+             and policy.get('compression_level')==recipe.get('compression_level')==1
+             and policy.get('source_guard_before',{}).get(driver.GUARD) is True,'Zero-credit policy differs')
+        cls._sources(policy.get('source_files'),source_ref,verify_source)
+        need(completion.get('complete') is False and completion.get('yielded_for_memory') is True
+             and completion.get('cleanup_errors')==[] and completion.get('source_ref')==source_ref
+             and completion.get('action')==action and completion.get('phase_begin')==completion.get('phase_end')==0,
+             'Closed zero-credit worker unwind required')
+        allowed={'recipe.json'}|{key+suffix for key in keys for suffix in ('.bin.partial','.idx.partial')}
+        domain={p.name for p in folder.iterdir()}
+        need(domain<=allowed,'Unknown zero-prefix action files')
+        files=[Path(supervision['path']),supervisor_root/'MEMORY_QUIESCED.json',folder/'recipe.json',
+               Path(recipe['frozen_recipe']['path']),attempt/'POLICY.json',attempt/'END.json']
+        prefixes={key:dict(slots=0,data_bytes=0,index_sha256=hashlib.sha256(b'').hexdigest()) for key in keys}
+        for key in keys:
+            pair=[folder/(key+s) for s in ('.bin.partial','.idx.partial')]
+            need(pair[0].exists()==pair[1].exists(),'Incomplete zero-prefix stream pair')
+            if pair[0].exists():
+                need(all(p.is_file() and p.resolve()==p and p.stat().st_nlink==1 for p in pair),
+                     'Private canonical zero-prefix tails required')
+                files.extend(pair)
+        progress=dict(phases_done=0,prefixes=prefixes,fast_policy=policy_pin,fast_completion=completion_pin)
+        return dict(progress=progress,done=0,terminal=False,files=files,file_domain=sorted(domain),recipe=recipe_pin)
+
+    @staticmethod
+    def _streams(folder,keys,done,prefixes,terminal):
+        files=[]
+        for key in keys:
+            data=folder/(key+('.bin' if terminal else '.bin.partial'))
+            index=folder/(key+('.bin.idx' if terminal else '.idx.partial'))
+            need(data.is_file() and index.is_file() and data.resolve()==data and index.resolve()==index
+                 and data.stat().st_nlink==index.stat().st_nlink==1,
+                 'Private complete native streams required')
+            with index.open('rb') as table,data.open('rb') as payload:
+                if terminal:need(table.read(8)==struct.pack('<4sI',b'CIX1',done*8),'Final CIX header differs')
+                raw=table.read(done*8*44);need(len(raw)==done*8*44,'Closed native index prefix truncated')
+                end=0
+                for offset in range(0,len(raw),44):
+                    row=raw[offset:offset+44];start,length=struct.unpack('<qI',row[:12])
+                    need(start==end and 8<=length<=64*1024**2,'Closed native index range differs')
+                    packet=payload.read(length)
+                    need(len(packet)==length and hashlib.sha256(packet).digest()==row[12:]
+                         and packet[:4]==(b'CSH1' if key.startswith('shadow_') else b'CLY1'),
+                         'Closed native packet digest or magic differs')
+                    end+=length
+                expected=dict(slots=done*8,data_bytes=end,index_sha256=hashlib.sha256(raw).hexdigest())
+                need(prefixes[key]==expected,'Closed native prefix fingerprint differs')
+                need(data.stat().st_size>=end and (not terminal or
+                     data.stat().st_size==end and not table.read(1)),'Native stream extent differs')
+            files.extend((data,index))
+        return files
+
+    @classmethod
+    def _inspect(cls,bank,action,source_ref,supervision,verify_source):
+        import action_export as driver
+        bank=Path(bank).resolve();folder=bank/action
+        need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS
+             and set(p.name for p in bank.iterdir())=={action},'Unknown bank files or writer lock; refuse closed credit')
+        item=driver.catalog_action(driver.read(driver.FROZEN/'inputs.json'),action)
+        need((folder/'progress.json').is_file(),'Natural closed credit requires completed FAST progress')
+        progress=driver.pinned(driver.pin(folder/'progress.json'))
+        need(progress.get('schema')=='cat-fast-action-progress/1' and progress.get('action')==action
+             and progress.get('producer_commit')==source_ref and progress.get('frozen_recipe_producer')==driver.CORE,
+             'Explicit FAST progress provenance required')
+        done=progress.get('phases_done')
+        need(type(done) is int and 0<done<=item['phases'] and progress.get('phases_total')==item['phases']
+             and progress.get('source_frame')==item['frames'][done-1],'Closed phase/frame domain differs')
+        terminal=done==item['phases'];keys=tuple(progress['prefixes'])
+        need(len(keys)==len(set(keys))==80 and all(re.fullmatch('[A-Za-z0-9_]+',k) for k in keys),
+             'All80 closed native streams required')
+        recipe_pin=driver.pin(folder/'recipe.json');recipe=driver.pinned(recipe_pin)
+        need(recipe.get('schema')=='cat-fast-destination-recipe/1' and recipe.get('keys')==list(keys),
+             'Wrapped immutable FAST recipe required')
+        frozen=driver.pinned(recipe['frozen_recipe'])
+        need(frozen.get('producer_commit')==driver.CORE and frozen.get('action')==item,'Frozen action recipe differs')
+        policy=driver.pinned(progress['fast_policy']);completion=driver.pinned(progress['fast_completion'])
+        need(policy.get('schema')=='cat-fast-action-policy/1' and policy.get('source_ref')==source_ref
+             and policy.get('recipe')==recipe_pin and policy.get('frozen_recipe')==recipe['frozen_recipe']
+             and policy.get('keys')==list(keys) and policy.get('representation')==recipe.get('representation')=='pbr2x'
+             and policy.get('compression_level')==recipe.get('compression_level')==1,'Closed FAST policy differs')
+        cls._sources(policy.get('source_files'),source_ref,verify_source)
+        need(completion.get('complete') is True and completion.get('cleanup_errors')==[]
+             and completion.get('source_ref')==source_ref and completion.get('action')==action
+             and completion.get('phase_end')==done and completion.get('phase_begin')==done-1
+             and completion.get('policy')==progress['fast_policy'],'Complete guarded one-phase END required')
+        guard=completion.get('source_guard_after',{})
+        need(guard.get(driver.GUARD) is True and guard.get('source')==item,'Closed native source guard required')
+        report=driver.pinned(supervision)
+        attempt=cls._retired(report,source_ref,bank,action,verify_source)
+        supervisor_root=Path(supervision['path']).parent
+        need(attempt.is_relative_to(supervisor_root) and attempt!=supervisor_root,
+             'Worker output must belong below its actual supervisor root')
+        need(Path(progress['fast_completion']['path']).parent==attempt
+             and Path(progress['fast_policy']['path']).parent==attempt,'Progress belongs to another supervised attempt')
+        allowed={'recipe.json','progress.json'}|{key+suffix for key in keys for suffix in
+            (('.bin','.bin.idx') if terminal else ('.bin.partial','.idx.partial'))}
+        if terminal:
+            allowed.add('receipt.json');receipt=driver.pinned(driver.pin(folder/'receipt.json'))
+            need(progress.get('complete') is True and receipt.get('fast_completion')==progress['fast_completion']
+                 and receipt.get('fast_policy')==progress['fast_policy'] and receipt.get('partial') is False,
+                 'Final action receipt differs')
+        else:need(progress.get('complete') is False,'Incomplete phase progress must remain partial')
+        need({p.name for p in folder.iterdir()}==allowed,'Unknown or half-finalized native action domain')
+        files=cls._streams(folder,keys,done,progress['prefixes'],terminal)
+        files.extend(Path(row['path']) for row in (supervision,recipe_pin,recipe['frozen_recipe'],
+            progress['fast_policy'],progress['fast_completion']))
+        if terminal:files.append(folder/'receipt.json')
+        return dict(progress=progress,done=done,terminal=terminal,files=files,file_domain=sorted(allowed),recipe=recipe_pin)
+
+    @classmethod
+    def mint(cls,path,*,bank,action,source_ref,supervision,verify_source=committed):
+        return cls._mint(path,bank=bank,action=action,source_ref=source_ref,supervision=supervision,
+                         verify_source=verify_source,zero=False)
+
+    @classmethod
+    def mint_yield(cls,path,*,bank,action,source_ref,supervision,verify_source=committed):
+        return cls._mint(path,bank=bank,action=action,source_ref=source_ref,supervision=supervision,
+                         verify_source=verify_source,zero=True)
+
+    @classmethod
+    def _mint(cls,path,*,bank,action,source_ref,supervision,verify_source,zero):
+        import action_export as driver
+        path=Path(path).resolve();bank=Path(bank).resolve();supervision=driver.pin(supervision)
+        need(path.is_relative_to(WORK) and path!=WORK and not path.is_relative_to(bank),
+             'Fresh parent proof must live outside its mutable bank')
+        inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,supervision,verify_source)
+        snapshot=path.with_name(path.name+'.progress.json')
+        with snapshot.open('xb') as stream:
+            stream.write(json.dumps(inspected['progress'],indent=2,allow_nan=False).encode() if zero
+                         else (bank/action/'progress.json').read_bytes());stream.flush();os.fsync(stream.fileno())
+        need(driver.read(snapshot)==inspected['progress'],'Progress changed while snapshotting')
+        progress=inspected['progress']
+        body=dict(schema=cls.SCHEMA,mode='zero-credit-yield' if zero else 'closed-window',bank=str(bank),action=action,source_ref=source_ref,
+            worker_sha256=driver.sha(WORKER),supervision=supervision,progress_snapshot=driver.pin(snapshot),
+            policy=progress['fast_policy'],completion=progress['fast_completion'],recipe=inspected['recipe'],
+            prefixes=progress['prefixes'])
+        driver.save(path,body,exclusive=True)
+        return driver.pin(path)
+
+    @classmethod
+    def load(cls,proof,*,bank,action,source_ref,verify_source=committed):
+        import action_export as driver
+        proof=driver.pin(proof) if not isinstance(proof,dict) else proof
+        body=driver.pinned(proof);bank=Path(bank).resolve()
+        need(set(body)=={'schema','mode','bank','action','source_ref','worker_sha256','supervision','progress_snapshot',
+             'policy','completion','recipe','prefixes'} and body['schema']==cls.SCHEMA and body['bank']==str(bank)
+             and body['action']==action and body['source_ref']==source_ref and body['worker_sha256']==driver.sha(WORKER),
+             'Parent closed FAST checkpoint identity differs')
+        snapshot=Path(body['progress_snapshot']['path'])
+        need(Path(proof['path']).is_relative_to(WORK) and not Path(proof['path']).is_relative_to(bank)
+             and snapshot.is_relative_to(WORK) and not snapshot.is_relative_to(bank)
+             and snapshot!=Path(proof['path']) and snapshot.resolve()==snapshot and snapshot.stat().st_nlink==1,
+             'Separate private immutable progress snapshot outside mutable bank required')
+        progress=driver.pinned(body['progress_snapshot'])
+        need(body['mode'] in ('closed-window','zero-credit-yield'),'Explicit closed-checkpoint mode required')
+        zero=body['mode']=='zero-credit-yield'
+        if not zero:
+            need(Path(body['progress_snapshot']['path']).read_bytes()==(bank/action/'progress.json').read_bytes(),
+                 'Live progress differs from immutable last-closed snapshot')
+        inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,body['supervision'],verify_source)
+        need(progress==inspected['progress'] and body['prefixes']==progress['prefixes']
+             and body['policy']==progress['fast_policy'] and body['completion']==progress['fast_completion']
+             and body['recipe']==inspected['recipe'],'Parent proof checkpoint bindings differ')
+        self=cls();self.pin=dict(proof);self.progress=progress;self.prefixes=progress['prefixes'];self.mode=body['mode']
+        self._supervision=driver.pinned(body['supervision'])
+        self.done,self.terminal=inspected['done'],inspected['terminal']
+        self.files=[Path(proof['path']),Path(body['progress_snapshot']['path']),*inspected['files']]
+        if not zero:self.files.append(bank/action/'progress.json')
+        self.bank_proof=dict(mode='parent-closed-fast-checkpoint',parent_closed_proof=self.pin,
+            phase_begin=self.done,phase_end=self.done+1,file_domain=inspected['file_domain'])
+        return self
+
+
 class FiniteBankCapability:
     """Canonical worker args and read-only admission proof, rechecked pre-START."""
     def __init__(self,run_root,*,bank,out,scratch,cache,dll,build_manifest,python,source_ref,action,max_phases,
-                 prefix_copy_manifest=None,verify_source=committed,action_readback=False):
+                 prefix_copy_manifest=None,verify_source=committed,action_readback=False,
+                 cooperative_memory=False,closed_checkpoint_proof=None):
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(type(max_phases) is int and 1<=max_phases<=4,'Only an explicit1..4-phase pilot is permitted')
         need(type(action_readback) is bool and (not action_readback or action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
         self.action_readback=action_readback
+        need(type(cooperative_memory) is bool and (not cooperative_memory or max_phases==1),
+             'Cooperative export requires exactly one phase')
+        need(closed_checkpoint_proof is None or cooperative_memory and prefix_copy_manifest is None,
+             'Closed FAST proof requires explicit cooperative mode, separate from original copy')
+        self.cooperative_memory=cooperative_memory
+        self.closed_checkpoint_proof=(dict(closed_checkpoint_proof) if isinstance(closed_checkpoint_proof,dict)
+            else Path(closed_checkpoint_proof).resolve() if closed_checkpoint_proof is not None else None)
         self.run=Path(run_root).resolve();self.source_ref=source_ref
         self.paths={name:Path(value).resolve() for name,value in dict(bank=bank,out=out,scratch=scratch,
             cache=cache,dll=dll,build_manifest=build_manifest,python=python).items()}
@@ -65,10 +329,16 @@ class FiniteBankCapability:
         self.args+=('--source-ref',source_ref,'--action',action,'--max-phases',str(max_phases))
         if self.copy_manifest is not None:self.args+=('--prefix-copy-manifest',str(self.copy_manifest))
         if self.action_readback:self.args+=('--action-readback',)
+        if self.cooperative_memory:self.args+=('--cooperative-memory',)
 
     def _bank(self,driver,item):
         bank=self.paths['bank']
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS,'Explicit isolated fast_pilot_banks destination required')
+        if self.closed_checkpoint_proof is not None:
+            closed=ClosedFastCheckpoint.load(self.closed_checkpoint_proof,bank=bank,action=self.action,
+                source_ref=self.source_ref,verify_source=self.verify_source)
+            need(not closed.terminal,'Terminal action proof cannot authorize another worker')
+            return closed.bank_proof,closed.files
         if not bank.exists() or (bank.is_dir() and not any(bank.iterdir())):
             need(self.copy_manifest is None,'A copy manifest requires its existing verified destination')
             return dict(mode='fresh',phase_begin=0,phase_end=min(self.maximum,item['phases'])),[]
@@ -105,7 +375,13 @@ class FiniteBankCapability:
                     phase_end=min(done+self.maximum,item['phases']),file_domain=sorted(allowed)),files
 
     def validate(self,run_root,worker,args,budget,timeout):
-        resource_safety.require_released_hold()
+        hold=resource_safety.require_released_hold()
+        if self.cooperative_memory:
+            authority=resource_safety.load_work_envelope(hold)
+            need(authority.profile.schema=='cat-adaptive-export-phase-work-envelope/1',
+                 'Exact adaptive export role required')
+            authority.validate_pilot(WORKER.relative_to(ROOT).as_posix(),hashlib.sha256(WORKER.read_bytes()).hexdigest(),
+                budget=budget,resident=3*2**30,timeout=timeout,blender_threads=2,bank_capability=self,cycles_allocation_log=True)
         need(Path(run_root).resolve()==self.run and Path(worker).resolve()==WORKER and tuple(args)==self.args,
              'Finite capability authorizes only its exact action_export worker and canonical arguments')
         need(type(budget) is int and 0<budget<=MAX_JOB_BYTES and type(timeout) in (int,float)
@@ -118,6 +394,9 @@ class FiniteBankCapability:
             sources.extend(self.verify_source(HERE/name,self.source_ref) for name in (
                 'action_export_readback.py','action_readback.py','pool_readback.py','cycles_readback.py',
                 'image_residency.py','view_probe.py','phase_export.py'))
+        if self.cooperative_memory:
+            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
+                ('work_envelope.py','adaptive_memory.py','pressure_gate.py'))
         import action_export as driver  #stdlib-only; no actor, NumPy or Blender import.
         catalog_path=driver.FROZEN/'inputs.json';sources.append(self.verify_source(catalog_path,self.source_ref))
         need(self.action in driver.COUNTS,'Exact frozen action name required')
@@ -168,15 +447,21 @@ def main(argv=None):
     parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
     parser.add_argument('--prefix-copy-manifest',type=Path)
     parser.add_argument('--action-readback',action='store_true')
-    parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float,default=600.)
+    parser.add_argument('--cooperative-memory',action='store_true')
+    parser.add_argument('--closed-checkpoint-proof',type=Path)
+    parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float)
     args=parser.parse_args(argv)
     resource_safety.require_released_hold()
     from supervise import PilotSupervisor
     options={name:getattr(args,name) for name in ('bank','out','scratch','cache','dll','build_manifest','python',
-                'source_ref','action','max_phases','prefix_copy_manifest','action_readback')}
+                'source_ref','action','max_phases','prefix_copy_manifest','action_readback',
+                'cooperative_memory','closed_checkpoint_proof')}
     capability=FiniteBankCapability(args.run_root,**options)
-    result=PilotSupervisor(args.run_root,WORKER,capability.args,job_gib=args.job_gib,timeout=args.timeout,
-                           bank_capability=capability).run_pilot()
+    timeout=args.timeout if args.timeout is not None else 300. if args.cooperative_memory else 600.
+    modes={} if not args.cooperative_memory else dict(adaptive_memory=True,resident_gib=3,
+        blender_threads=2,cycles_allocation_log=True)
+    result=PilotSupervisor(args.run_root,WORKER,capability.args,job_gib=args.job_gib,timeout=timeout,
+                           bank_capability=capability,**modes).run_pilot()
     print(json.dumps(dict(state=result['state'],reason=result['reason'],bankWriter=result['bankWriter'])))
     return 0 if result['state']=='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1
 
