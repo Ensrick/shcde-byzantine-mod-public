@@ -143,16 +143,28 @@ def staged_input_witness(cap):
         materials=len(materials), lights=lights))
 
 
-def job_receipt(value, sequence):
+def job_receipt(value, sequence, *, diagnostic_compositor=False):
     need(type(value) is dict and value.get("sequence") == sequence
         and value.get("render_calls") == value.get("finish_calls") == 1 and value.get("errors") == []
-        and value.get("diagnostic_compositor") is False, "Actual separate default-direct native job receipt required")
+        and value.get("diagnostic_compositor") is diagnostic_compositor, "Actual separate native job compositor receipt required")
     need(len(json.dumps(value, allow_nan=False).encode()) <= 16384, "Bounded actual native job receipt required")
     return deepcopy(value)
 
 
 class RepeatFilm(shared.SingleFilm):
-    def __init__(self, *args, sample, **kwargs):
+    def __init__(self, *args, sample, split_aov_stock=False, postprocess_capability=None, **kwargs):
+        need(type(split_aov_stock) is bool, "Exact split-AOV diagnostic bool required")
+        self.split_aov_stock = split_aov_stock
+        if split_aov_stock:
+            need(postprocess_capability is not None, "Qualified postprocess evidence required for split stock mode")
+            from actor_split_aov import SplitPoolFactory
+            kwargs["pool_factory"] = SplitPoolFactory(kwargs["pool_factory"], args[2], args[1], kwargs["check"])
+            original_backend = kwargs["backend_factory"]
+            def backend(*values):
+                return original_backend(*values, diagnostic_compositor=True, postprocess_capability=postprocess_capability)
+            kwargs["backend_factory"] = backend
+        else:
+            need(postprocess_capability is None, "Ordinary mode must not receive split capability")
         self.sample, self.films, self.active, self.jobs = sample, [], None, []
         self.observations = 0
         kwargs["scope"] = SCOPE
@@ -160,7 +172,8 @@ class RepeatFilm(shared.SingleFilm):
         self.result.update(schema="cat-same-staged-repeat-control/1", films=self.films,
             first_render_CLYs_only=True, second_render_CLYs_encoded=False, raw_full_films_saved=False,
             complete_color_phase=False, scheduled_pool_batches=1,
-            counter_scope="Inherited render_calls/cap actual_render_calls count one scheduled arm; actual BPy jobs are separately acknowledged as two backend/manager jobs.")
+            counter_scope="Inherited render_calls/cap actual_render_calls count one scheduled arm; actual BPy jobs are separately acknowledged as two backend/manager jobs.",
+            split_aov_stock=split_aov_stock, stock_IO_between_jobs=split_aov_stock)
 
     def plan(self):
         super().plan()
@@ -173,6 +186,12 @@ class RepeatFilm(shared.SingleFilm):
             pair_retained_field_bytes=selected.pixels*56,
             pair_conservative_readback_array_bytes=selected.pixels*72,
             memory_forecast_scope="Two28B/px fields plus existing conservative44B/px readback peak; GPU/driver/crops/allocator additional, actual fit unqualified.")
+        if self.split_aov_stock:
+            peak=max(selected.pixels*64+26*2**20,selected.pixels*40+50*2**20)+2*2**20
+            need(peak < self.scope.output_budget,"Split stock/archive forecast exceeds existing96MiB census")
+            self.result.update(estimated_peak_output_bytes=peak,
+                split_numpy_peak_forecast=selected.pixels*104+2*2**20,
+                split_forecast_scope="Includes first scalar archive/current stock files or both scalar archives/CLYs plus logs/report; native compositor/driver memory remains unqualified.")
 
     def memory(self):
         value = self.sample()
@@ -196,7 +215,7 @@ class RepeatFilm(shared.SingleFilm):
         if name == "post_render":
             need(row["state"] == "RENDERING_A", "First ordinary backend job order differs")
             print("CAT_CATALOGUE_FILM_END "+row["nonce_a"], file=sys.stderr, flush=True)
-            first = job_receipt(self.backend.record["last_job"], 1)
+            first = job_receipt(self.backend.record["last_job"], 1, diagnostic_compositor=self.split_aov_stock)
             self.jobs.append(dict(nonce=row["nonce_a"], receipt=first))
             row["state"] = "A_COMPLETE"
         if name == "after_pool_release":
@@ -208,6 +227,8 @@ class RepeatFilm(shared.SingleFilm):
         row = self.active
         need(row is not None and index == 8 and row["state"] == "A_COMPLETE" and self.observations == 0,
              "One observer inside the still-staged original film8 required")
+        if self.split_aov_stock:
+            row["split_stock_job1"] = self.cap.split_aov_scope.read_job(1, plan, first)
         witness_b = staged_input_witness(self.cap)
         row["staged_before_job2"] = witness_b.record()
         row["staged_changes_after_job1"] = self.witness_a.compare(witness_b)
@@ -221,7 +242,9 @@ class RepeatFilm(shared.SingleFilm):
         finally:
             print("CAT_CATALOGUE_FILM_END "+nonce, file=sys.stderr, flush=True)
         try:
-            self.jobs.append(dict(nonce=nonce, receipt=job_receipt(receipt, 2)))
+            self.jobs.append(dict(nonce=nonce, receipt=job_receipt(receipt, 2, diagnostic_compositor=self.split_aov_stock)))
+            if self.split_aov_stock:
+                row["split_stock_job2"] = self.cap.split_aov_scope.read_job(2, plan, second)
             witness_c = staged_input_witness(self.cap)
             row["staged_after_job2"] = witness_c.record()
             row["staged_changes_during_job2"] = witness_b.compare(witness_c)
@@ -257,7 +280,7 @@ class RepeatFilm(shared.SingleFilm):
             and native["cleanup_errors"] == [] and len(native["recent_jobs"]) == 2,
             "Two actual official native render/finish callbacks required")
         for sequence, (row, actual) in enumerate(zip(self.jobs, native["recent_jobs"]), 1):
-            need(row["receipt"] == job_receipt(actual, sequence), "Actual manager job receipt changed")
+            need(row["receipt"] == job_receipt(actual, sequence, diagnostic_compositor=self.split_aov_stock), "Actual manager job receipt changed")
 
     def run(self):
         result = super().run()
@@ -271,14 +294,26 @@ class RepeatFilm(shared.SingleFilm):
             result["errors"].append("final native telemetry: "+repr(error)); result["complete"] = False
         result["experiment_complete"] = result["complete"]
         result["full_fields_bit_identical"] = bool(self.films and self.films[0].get("full_fields_bit_identical"))
+        if self.split_aov_stock and self.cap is not None:
+            result["split_aov_cleanup"] = getattr(self.cap,"split_aov_cleanup",None)
+            result["split_aov_rows"] = self.cap.split_aov_scope.rows
+            if not result["split_aov_cleanup"] or result["split_aov_cleanup"].get("complete") is not True:
+                result["errors"].append("Split owned cleanup not acknowledged");result["complete"]=False
+            result["experiment_complete"]=result["complete"]
         comparisons = [self.films[0].get(key) for key in ("staged_changes_after_job1", "staged_changes_during_job2")] if self.films else []
         result["observed_staged_metadata_equal"] = all(row["observed_equal"] for row in comparisons) if comparisons and all(comparisons) else None
         result["limits"] = "Diagnostic only:32 jobA CLYs/two raw observations. Passive metadata drift is retained as observation, not an identity gate; no complete derived/evaluated input identity, quality, bank or inner-session reuse claim. Only explicit pool restaging is excluded."
         return result
 
 
-def run_control(bpy, np, out, scratch, stage, role, sample, *, check=lambda: None):
-    def experiment(*args, **kwargs): return RepeatFilm(*args, sample=sample, **kwargs)
+def run_control(bpy, np, out, scratch, stage, role, sample, *, check=lambda: None,
+                split_aov_stock=False, postprocess_capability=None):
+    need(type(split_aov_stock) is bool, "Exact split-AOV diagnostic bool required")
+    need(split_aov_stock is (postprocess_capability is not None), "Split mode/capability disagreement")
+    def experiment(*args, **kwargs):
+        if split_aov_stock:
+            kwargs.update(split_aov_stock=True, postprocess_capability=postprocess_capability)
+        return RepeatFilm(*args, sample=sample, **kwargs)
     result = shared.run_slice(bpy, np, out, scratch, stage, role, check=check, experiment_factory=experiment)
     if result["complete"]:
         try:
@@ -312,9 +347,20 @@ def parse_logs(raw, device_id, jobs):
     return dict(verified=True, render_calls=2, samples_per_job=64, jobs=rows, log_bytes=len(raw), log_sha256=hashlib.sha256(raw).hexdigest())
 
 
-def authorize():
+def validate_split_mode(hold, requested, helper_path):
+    need(type(requested) is bool and type(hold.get("splitAOVStock", False)) is bool
+         and hold.get("splitAOVStock", False) is requested, "Split CLI/HOLD bool disagreement")
+    if requested:
+        expected = hold.get("splitAOVHelperSha256")
+        need(type(expected) is str and re.fullmatch(r"[0-9a-f]{64}", expected) is not None
+             and helper_path.is_file() and 0 < helper_path.stat().st_size <= 65536
+             and shared.file_sha(helper_path) == expected, "Exact split helper SHA authority required")
+
+
+def authorize(split_aov_stock=False):
     import resource_safety as safety
     hold = safety.require_released_hold()
+    validate_split_mode(hold, split_aov_stock, HERE/"actor_split_aov.py")
     safety.load_work_envelope(hold).validate_pilot(Path(__file__).relative_to(ROOT).as_posix(), shared.file_sha(__file__),
         budget=MAX_JOB_BYTES, resident=RESIDENT_BYTES, timeout=MAX_SECONDS, blender_threads=2, cycles_allocation_log=True)
     return hold
@@ -324,19 +370,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ("start-token", "out", "scratch"): parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--split-aov-stock", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
-    authorize(); split = sys.argv.index("--")
+    hold = authorize(args.split_aov_stock); split = sys.argv.index("--")
     need(sys.argv[1:split] == ["--background", "--factory-startup", "-t", "2", "--python-exit-code", "1",
         "--debug-cycles", "--verbose", "3", "--python", str(Path(__file__).resolve())], "Exact factory CPU2/allocation-log3 command required")
     from assembly_probe import await_budget
     budget = await_budget(args.start_token)
     need(budget == MAX_JOB_BYTES, "Exact repeat5.25GiB Job required")
+    hold = authorize(args.split_aov_stock)  # Renew exact mode/helper/worker authority after START.
     from hybrid_batch_probe import pin_sources, source_paths, current_memory_sampler, StageLog
     from catalogue_thread_role import Cpu1ToGpu2Role
     helpers = [HERE/name for name in ("catalogue_repeat_probe.py", "catalogue_transport_control.py", "catalogue_film_scope.py",
         "catalogue_slice_probe.py", "output_census.py", "catalogue_gpu_probe.py", "catalogue_snapshot.py", "catalogue_pool.py",
         "catalogue_thread_role.py", "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py", "pool_readback.py",
         "cycles_readback.py", "cycles_callback_probe.py", "shield_frozen_render.py", "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py")]
+    if args.split_aov_stock:
+        helpers += [HERE/name for name in ("actor_split_aov.py", "aov_split_probe.py", "postprocess_capability.py")]
     pins = pin_sources(args.source_ref, paths=source_paths()+helpers)
     role = Cpu1ToGpu2Role.from_start_token(args.start_token)
     from shield_frozen_render import validate_output, DeviceScope
@@ -348,6 +398,16 @@ def main():
     import bpy
     import numpy as np
     need(bpy.app.background and bpy.app.version == (4,4,0) and bpy.app.build_hash == b"05377985c527", "Pinned background Blender required")
+    capability = None
+    if args.split_aov_stock:
+        import cycles
+        from catalogue_transport_control import early_postprocess
+        from postprocess_capability import load_postprocess_capability
+        from cycles_readback import diagnostic_postprocess_proof
+        proof = early_postprocess(bpy, cycles)
+        capability = load_postprocess_capability(hold, proof["stock_signature"])
+        need(diagnostic_postprocess_proof(cycles, postprocess_capability=capability).get("qualified"),
+             "Qualified public postprocess flag required before heavy input/GPU")
     sample,startup = current_memory_sampler(); need(sample()["job_limit_bytes"] == budget, "Actual repeat Job differs")
     stage = StageLog(out/"stages.jsonl", sample, max_rows=256); devices = DeviceScope(bpy,tiny=False); began = time.perf_counter()
     result = dict(complete=False, errors=[], cleanup_errors=[], quality_equivalence_verified=False, complete_phase=False, complete_bank=False)
@@ -357,7 +417,7 @@ def main():
     try:
         selection = devices.apply(); active = [d for d in selection["devices"] if d["use"]]
         need(len(active) == 1 and active[0]["type"] == "OPTIX" and active[0]["name"] == shared.GPU_NAME, "Exactly one qualified OptiX device required")
-        result = run_control(bpy,np,out,scratch,stage,role,sample,check=check); result["gpu_selection"] = selection
+        result = run_control(bpy,np,out,scratch,stage,role,sample,check=check, split_aov_stock=args.split_aov_stock, postprocess_capability=capability); result["gpu_selection"] = selection
         if result["complete"]:
             with (out.parent/"stderr.log").open("rb") as stream: raw = stream.read(shared.MAX_LOG_BYTES+1)
             result["native_sampling"] = parse_logs(raw,active[0]["id"],result["native_jobs"])

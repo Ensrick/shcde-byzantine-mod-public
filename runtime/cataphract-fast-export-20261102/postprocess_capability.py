@@ -19,6 +19,7 @@ PRIMARY_SHA = {"rna_render.cc":"c70e8e1b7cd8efcbd257bfe2d9c3535334473afe45a6f53c
 KEYS = frozenset(("fixedrunId","receiptSha256","supervisionSha256","closedAuditSha256"))
 WORKER = "runtime/cataphract-fast-export-20261102/render_postprocess_probe.py"
 CONSUMER = "runtime/cataphract-fast-export-20261102/catalogue_transport_control.py"
+REPEAT_CONSUMER = "runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py"
 MAX_DOCUMENT = 2**20
 _SEAL = object()
 
@@ -213,8 +214,11 @@ def load_postprocess_capability(hold,signature):
     """Load only the reviewed role's four-key binding; no path/runtime selectors."""
     from work_envelope import WorkEnvelope
     envelope=WorkEnvelope.from_hold(hold)
-    need(envelope.profile.schema=="cat-actor-transport-control-work-envelope/1"
-        and set(envelope.workers)=={CONSUMER},"Only the finite transport diagnostic may consume this qualification")
+    need((envelope.profile.schema=="cat-actor-transport-control-work-envelope/1"
+        and set(envelope.workers)=={CONSUMER})
+        or (envelope.profile.schema=="cat-actor-repeat-control-work-envelope/1"
+            and set(envelope.workers)=={REPEAT_CONSUMER} and hold.get("splitAOVStock") is True),
+        "Only finite transport or explicit split-AOV repeat diagnostics may consume this qualification")
     _signature(signature)
     binding=hold.get("postprocessCapability")
     need(type(binding) is dict and set(binding)==KEYS,"Exact postprocessCapability binding required")
