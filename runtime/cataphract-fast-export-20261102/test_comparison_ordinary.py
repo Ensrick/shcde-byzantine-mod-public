@@ -1,12 +1,15 @@
 """Small pure mode/domain controls; no native process or packet corpus."""
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
+import tempfile
 import unittest
 from unittest.mock import patch
 
 import composition_quality_probe as q
 import comparison_ordinary as o
+from test_quality_case_recipe import RecipeFixture
 
 
 class OrdinaryTests(unittest.TestCase):
@@ -23,6 +26,49 @@ class OrdinaryTests(unittest.TestCase):
                 ({"ordinaryBaselineDiagnostic": "true"}, True)):
             with self.subTest(hold=hold), self.assertRaises(RuntimeError):
                 q.validate_comparison_mode(hold, mode)
+
+    def variant(self, preserve=False):
+        return dict(exact_tile_materials_requested=True, exact_tile_materials_enabled=True,
+            exact_material_film_proofs=24, exact_tile_materials_report=dict(requested_derived_materials=145),
+            films=[dict(derived_material_ids=145, mesh_palette_cohorts=237 if preserve else 188) for _ in range(24)])
+
+    def test_only_legacy188_and_explicit_preserved237_variants(self):
+        legacy = self.variant()
+        self.assertEqual(o.validate_finite_variant(legacy, [] )["mesh_palette_cohorts"], 188)
+        legacy.update(preserve_geometry_cohorts_requested=False, preserve_geometry_cohorts_enabled=False)
+        self.assertEqual(o.validate_finite_variant(legacy, [])["derived_materials"], 145)
+        preserved = self.variant(True)
+        preserved.update(preserve_geometry_cohorts_requested=True, preserve_geometry_cohorts_enabled=True)
+        self.assertEqual(o.validate_finite_variant(preserved, ["--preserve-geometry-cohorts"])["mesh_palette_cohorts"], 237)
+
+    def test_bad_mode_flag_count_or_incomplete_variant_refused(self):
+        bad = []
+        for mode in (0, 1, "true", None):
+            value = self.variant(); value["preserve_geometry_cohorts_requested"] = mode; bad.append((value, []))
+        bad += [(self.variant(), ["--preserve-geometry-cohorts"]), (self.variant(True), [])]
+        for key, value in (("exact_tile_materials_requested", False), ("exact_tile_materials_enabled", False),
+                           ("exact_material_film_proofs", 23)):
+            case = self.variant(); case[key] = value; bad.append((case, []))
+        for derived, geometry in ((144, 188), (145, 237), (145, True), (146, 188)):
+            case = self.variant(); case["films"][-1] = dict(derived_material_ids=derived, mesh_palette_cohorts=geometry)
+            bad.append((case, []))
+        case = self.variant(); case["exact_tile_materials_report"]["requested_derived_materials"] = 144; bad.append((case, []))
+        for value, argv in bad:
+            with self.subTest(value=value, argv=argv), self.assertRaises(RuntimeError): o.validate_finite_variant(value, argv)
+
+    def test_recipe_selects_candidate_identity_but_receipt_and_supervisor_mismatches_refuse(self):
+        with tempfile.TemporaryDirectory(prefix="ordinary_recipe_", dir=q.WORK) as temp:
+            fixture = RecipeFixture(Path(temp), phase=True); case = fixture.load()
+            fresh, supervision, domain, selected = fixture.receipts()
+            overlay = o.OrdinaryAgainstExact(case)
+            self.assertIs(overlay.recipe, case)
+            self.assertEqual(overlay.providers["fresh"], (case.fresh_path, case.fresh_sha256))
+            case.validate(fresh, supervision, domain, selected)
+            for changed in (replace(case, source_ref="d"*40), replace(case, worker_sha256="e"*64)):
+                with self.assertRaises(ValueError): changed.validate(fresh, supervision, domain, selected)
+            for changed in (replace(case, recipe_id="slice11-phase96"), replace(case, source_ref="bad"),
+                            replace(case, worker_sha256=True)):
+                with self.assertRaises(RuntimeError): o.OrdinaryAgainstExact(changed)
 
     def fixture(self):
         keys = [(f, "part_"+str(p)) for f in range(8) for p in range(74)]

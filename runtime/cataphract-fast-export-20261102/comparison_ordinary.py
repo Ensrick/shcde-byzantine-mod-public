@@ -20,8 +20,25 @@ OFF_SHA = "9310be888a175de97a71c57770fea35d79162bfdc073aea4a61b1852df6f6837"
 OFF_SUPERVISION_SHA = "df65025f78579b9e482aaef38e5e57786b546eae6878d1cf6e71c746ca2ce998"
 OFF_SOURCE = "401b5f35e05ed7805d43d3fd801ec1d82dd58891"
 OFF_WORKER = "4de66b9be04d6273dd105da9901b4bc5ead546aedbdc42adb2f6da50842dff2e"
-ON_SOURCE = "7864fc40a05b81e039ab198616a72df92047f9f4"
-ON_WORKER = "9d29fe49cf7112f3cb93c262d317d4bdafd15eff1870316d884de6b39286cef4"
+
+
+def validate_finite_variant(on, argv):
+    preserve = on.get("preserve_geometry_cohorts_requested", False)
+    enabled = on.get("preserve_geometry_cohorts_enabled", False)
+    q.need(type(preserve) is bool and type(enabled) is bool and enabled is preserve
+        and argv.count("--preserve-geometry-cohorts") == int(preserve), "Explicit geometry mode/argv agreement required")
+    expected = 237 if preserve else 188
+    films = on.get("films", [])
+    report = on.get("exact_tile_materials_report", {})
+    q.need(on.get("exact_tile_materials_requested") is True and on.get("exact_tile_materials_enabled") is True
+        and type(on.get("exact_material_film_proofs")) is int and on["exact_material_film_proofs"] == 24
+        and len(films) == 24 and type(report.get("requested_derived_materials")) is int
+        and report["requested_derived_materials"] == 145, "Only complete145-material interner variants permitted")
+    for field, limit in (("derived_material_ids", 145), ("mesh_palette_cohorts", expected)):
+        counts = [f.get(field) for f in films]
+        q.need(all(type(n) is int and 0 < n <= limit for n in counts)
+            and counts == sorted(counts) and counts[-1] == limit, "Finite material/geometry cohort counts differ")
+    return dict(preserve_geometry_cohorts_requested=preserve, derived_materials=145, mesh_palette_cohorts=expected)
 
 
 def replace_left_colors(overlay, rows, root, checkpoint):
@@ -41,8 +58,10 @@ class OrdinaryAgainstExact(q.PacketOverlay):
     def __init__(self, candidate_recipe):
         q.need(type(candidate_recipe) is q.QualityCaseRecipe and candidate_recipe.full_color,
                "Existing immutable full-color recipe metadata required")
-        q.need(candidate_recipe.source_ref == ON_SOURCE and candidate_recipe.worker_sha256 == ON_WORKER,
-               "Only reviewed candidate source/worker permitted")
+        # The immutable HOLD-approved recipe pins each candidate independently;
+        # unchanged Recipe.validate binds its receipt, worker and supervision.
+        q.need(q.quality_case_recipe.hexadecimal(candidate_recipe.source_ref, 40)
+            and q.quality_case_recipe.hexadecimal(candidate_recipe.worker_sha256, 64), "Exact recipe source/worker identities required")
         q.need(candidate_recipe.fresh_path != OFF, "Separate candidate required")
         super().__init__(providers=dict(q.PROVIDERS), recipe=candidate_recipe)
         self.providers.update(ordinary=(OFF, OFF_SHA), ordinary_supervision=(OFF_SUPERVISION, OFF_SUPERVISION_SHA))
@@ -98,6 +117,7 @@ class OrdinaryAgainstExact(q.PacketOverlay):
         argv = q.read_json(self.recipe.supervision_path)["argv"]
         q.need(argv.count("--exact-tile-materials") == 1
                and "--exact-tile-materials" not in off_supervision["argv"], "Actual supervised ON/OFF flags required")
+        self.diagnostic["finite_variant"] = validate_finite_variant(on, argv)
         replace_left_colors(self, off["packets"], OFF.parent, checkpoint)
         self.bookend(checkpoint)
         return self
