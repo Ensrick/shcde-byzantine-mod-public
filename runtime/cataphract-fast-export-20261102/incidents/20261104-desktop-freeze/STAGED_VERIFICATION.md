@@ -115,3 +115,30 @@ reserve, and a fresh one-shot GPU headroom check after CPU setup. No full
 phase/bank, source-quality acceptance, desktop-freeze cause or under45-minute
 export claim follows from the small successes. C: currently permits only
 small outputs above its200GiB reserve; no original assets are cleanup targets.
+## First real actor film closed, 2026-11-04
+
+Authority65bb/source50cba+b914, actual actor_slice_20261105T032401Z closes
+one original1024x836 film/11 color views from24films/592views. The32 limit
+was a context cap, not fresh coverage. Worker183.084s, supervisor196.456s;
+six complete canonical checks163.269s, none skipped. Stream4.0425s, native
+OptiX64-sample tracing0.428981s; the native total-render log reports1.96806s.
+These nested wall spans are not additive or a full-export throughput result.
+
+PeakWS2368802816B, wholeJob4488527872B under5637144576B cap; minimum freeRAM
+14471753728B, well above8589934592B desktop reserve. Entry refresh sees8721MiB
+freeVRAM/7%util. Job close completed, exit0, no guard/watchdog/error/cleanup
+failures; root source/HOLD/input bookends unchanged and freeze CLOSED. All
+pool IDs, source Main/users/context, readback engine and device preferences
+report exact cleanup. Independent closed-evidence audit pending at this row.
+Output26083328 allocated bytes. No normal app was stopped or game installed.
+
+Read-only packet diagnostics compare11fresh pairs against the preserved
+reference: headers/alpha/team exact;84 RGB pixels differ, max linear0.00048828125;
+653 covered depth codes differ by at most1mm. No compressed/raw payload pair
+is byte-identical. Production C# compositor comparison remains pending and
+quality_equivalence_verified remains false. A complete640-entry manifest
+comparison must label11fresh/629reused and2346fresh-influenced of13248 total
+compositions; it cannot claim640fresh render coverage. Full phase/bank, target
+under45minutes, desktop responsiveness and original freeze attribution remain
+open. The27-second guard timings are fixed diagnostic QA here, not proven
+per-phase production export costs.
