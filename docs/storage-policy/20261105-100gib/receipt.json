@@ -1,0 +1,70 @@
+{
+  "schema": "shared-C100-storage-policy-change/1",
+  "authorization": "Latest user rule relayed by Root: keep100GiB free onC after conservative peak allocation; otherdrives20GiB unchanged.",
+  "maintenance_has_own_git": false,
+  "files": {
+    "C:\\Users\\danjo\\source\\repos\\.storage-maintenance\\ai_storage_maintenance.py": {
+      "before_sha256": "7573b3e7772079e6e3514568c93527494a7fc383fabe279a2d2d326dd4b083f9",
+      "after_sha256": "4b41b1054a4620cd7ae9287e342026de8d5a74bc5240e7a77ef4d19bb2ac3593",
+      "bytes": 18815
+    },
+    "C:\\Users\\danjo\\source\\repos\\.storage-maintenance\\test_ai_storage_maintenance.py": {
+      "before_sha256": "7cde902a6e32a3cbf71ad28bdaa1a5ef3a3edd16d734746c4c5dd050329b140b",
+      "after_sha256": "0fffcd675b3e7dd36c8654ce3a2403f284d351517ac8dab39b04164843e50d89",
+      "bytes": 12991
+    }
+  },
+  "production_change": "Only MIN_FREE_GIB_BY_DRIVE C200 to100; required_free=ceil((reserve+estimated_peak)*GiB) unchanged. All retention, native/source preservation, output/review limits and otherdrives20 unchanged.",
+  "tests": {
+    "focused_tests": 4,
+    "seconds": 0.019,
+    "result": "PASS",
+    "CPU1_BelowNormal": true,
+    "source_bookends_exact": true,
+    "old_policy_RED_preserved": true,
+    "cleanup_function_forbidden": true,
+    "real_free_space_query_forbidden": true,
+    "cluster_size_native_query_stubbed": true,
+    "cases": "99/100/101GiB with1GiB estimate; exactbyte zero/fractional output boundaries;D/E20/21;Check andFreeSpace reject underC100.",
+    "evidence": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\storage_reserve_100_source\\GREEN.json",
+    "evidence_sha256": "35f2ff8e4d6db9e545d2d77d5bc0a6b352931d3483c9624a479510348c688802"
+  },
+  "unified_diff": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\storage_reserve_100_source\\EXACT_POLICY_TEST_DIFF.patch",
+  "unified_diff_sha256": "0c53f41b89dcb53d584ab264e2602833ba5dd7cf4590444436475959770ca5f2",
+  "commit_route": "No Git repo at shared maintenance/root. Root owns receipt/patch capture in projectdocs; no external Git repo created.",
+  "other_changes": "Root ownsAGENTS/README/docs; Fresh ownsprojecthardcodes. None edited here. Oldreceipts/frozenrecipes preserved; no actual cleanup/render/native/.NET/hostresourcequery.",
+  "authorInstruction": "Remove the C reserve rule, as long as we have 100 gigs free it is ok now. That is the new rule.",
+  "effectiveDate": "2026-11-05",
+  "rootInstructionsSha256": "242427f7b262eefe9d6f6c5d3928438f3c515b792f109e4054a316f630d477c7",
+  "sharedReadmeSha256": "cc13ad8913c659fd58662459e04c2dfe09e2cc4de2ce08c6484b67af6e7f4e89",
+  "actualPreflight": {
+    "schema": "storage-reserve-100-actual-preflight/1",
+    "command": "Invoke-AIStorageMaintenance.ps1 -Mode FreeSpace -ProtectPath <owned future actor_split_resume> -RequiredGiB 0.5",
+    "exitCode": 0,
+    "result": {
+      "utc": "2026-11-05T15:08:38.315394+00:00",
+      "mode": "FreeSpace",
+      "removed": [],
+      "would_remove": [],
+      "skipped": [],
+      "errors": [],
+      "roots": [],
+      "destination_volumes": [
+        {
+          "path": "C:\\",
+          "free_bytes": 212064628736,
+          "reserve_gib": 100,
+          "required_free_bytes": 107911053312
+        }
+      ],
+      "free_bytes": 212064628736
+    },
+    "cleanupPerformed": false
+  },
+  "memoryCheck": {
+    "freeGiB": 7.26,
+    "scopeProcesses": 558,
+    "reason": "memory-reserve",
+    "guardChanged": false
+  }
+}

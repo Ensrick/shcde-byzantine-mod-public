@@ -1,0 +1,68 @@
+--- C:\Users\danjo\source\repos\.storage-maintenance\ai_storage_maintenance.py before
++++ C:\Users\danjo\source\repos\.storage-maintenance\ai_storage_maintenance.py after
+@@ -23,7 +23,7 @@
+ DAY = 24 * 3600
+ GIB = 1024 ** 3
+ # Working reserves for guarded future output; these are not operating-system quotas.
+-MIN_FREE_GIB_BY_DRIVE = {'C:': 200}
++MIN_FREE_GIB_BY_DRIVE = {'C:': 100}
+ DEFAULT_MIN_FREE_GIB = 20
+ 
+ def initial_cleanup_active() -> bool:
+--- C:\Users\danjo\source\repos\.storage-maintenance\test_ai_storage_maintenance.py before
++++ C:\Users\danjo\source\repos\.storage-maintenance\test_ai_storage_maintenance.py after
+@@ -196,30 +196,40 @@
+         result=m.run('Check',[outside],.01,False)
+         self.assertTrue(any('outside managed review roots' in e['error'] for e in result['errors']))
+         self.assertFalse(outside.exists())
+-    def test_c_working_reserve_is_200_gib_plus_estimated_output(self):
+-        for free,expected_errors in ((199*m.GIB,True),(200*m.GIB,True),(201*m.GIB,False)):
++    def test_c_working_reserve_is_100_gib_plus_estimated_output(self):
++        for free,expected_errors in ((99*m.GIB,True),(100*m.GIB,True),(101*m.GIB,False)):
+             with self.subTest(free=free),patch.object(m.shutil,'disk_usage',return_value=type('Usage',(),{'free':free})()):
+                 report={'errors':[]}
+                 m.check_free_space(report,[Path('C:/')],1)
+             self.assertEqual(bool(report['errors']),expected_errors)
+-            self.assertEqual(report['destination_volumes'][0]['reserve_gib'],200)
+-            self.assertEqual(report['destination_volumes'][0]['required_free_bytes'],201*m.GIB)
+-    def test_d_working_reserve_remains_20_gib_plus_output(self):
+-        for free,expected_errors in ((20*m.GIB,True),(21*m.GIB,False)):
+-            with self.subTest(free=free),patch.object(m.shutil,'disk_usage',return_value=type('Usage',(),{'free':free})()):
+-                report={'errors':[]}
+-                m.check_free_space(report,[Path('D:/')],1)
+-            self.assertEqual(bool(report['errors']),expected_errors)
+-            self.assertEqual(report['destination_volumes'][0]['reserve_gib'],20)
+-            self.assertEqual(report['destination_volumes'][0]['required_free_bytes'],21*m.GIB)
++            self.assertEqual(report['destination_volumes'][0]['reserve_gib'],100)
++            self.assertEqual(report['destination_volumes'][0]['required_free_bytes'],101*m.GIB)
++    def test_c_zero_and_fractional_output_keep_exact_100_gib_reserve(self):
++        for estimate in (0, .25):
++            required = int((100+estimate)*m.GIB)
++            for free,expected_errors in ((required-1,True),(required,False),(required+1,False)):
++                with self.subTest(estimate=estimate,free=free),patch.object(m.shutil,'disk_usage',return_value=type('Usage',(),{'free':free})()):
++                    report={'errors':[]}
++                    m.check_free_space(report,[Path('C:/')],estimate)
++                self.assertEqual(bool(report['errors']),expected_errors)
++                self.assertEqual(report['destination_volumes'][0]['required_free_bytes'],required)
++    def test_other_working_reserves_remain_20_gib_plus_output(self):
++        for drive in ('D:/', 'E:/'):
++            for free,expected_errors in ((20*m.GIB,True),(21*m.GIB,False)):
++                with self.subTest(drive=drive,free=free),patch.object(m.shutil,'disk_usage',return_value=type('Usage',(),{'free':free})()):
++                    report={'errors':[]}
++                    m.check_free_space(report,[Path(drive)],1)
++                self.assertEqual(bool(report['errors']),expected_errors)
++                self.assertEqual(report['destination_volumes'][0]['reserve_gib'],20)
++                self.assertEqual(report['destination_volumes'][0]['required_free_bytes'],21*m.GIB)
+     def test_c_reserve_is_enforced_for_review_and_actual_asset_jobs(self):
+         review=self.root/'new-review'
+         asset=Path(self.temp.name)/'new-assets'
+-        with patch.object(m.shutil,'disk_usage',return_value=type('Usage',(),{'free':199*m.GIB})()):
++        with patch.object(m.shutil,'disk_usage',return_value=type('Usage',(),{'free':99*m.GIB})()):
+             for mode,path in (('Check',review),('FreeSpace',asset)):
+                 with self.subTest(mode=mode):
+                     result=m.run(mode,[path],.1,False)
+-                    self.assertTrue(any('200 GiB working reserve' in e['error'] for e in result['errors']))
++                    self.assertTrue(any('100 GiB working reserve' in e['error'] for e in result['errors']))
+ 
+ if __name__ == '__main__':
+     unittest.main()

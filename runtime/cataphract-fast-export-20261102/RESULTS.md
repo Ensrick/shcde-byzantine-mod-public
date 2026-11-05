@@ -1628,3 +1628,18 @@ The exact recent sandbox TEMP no longer exists on the host. Persisted user TEMP
 contains12 old indexes totaling51212288 allocated bytes, insufficient for the
 benchmark shortfall; no historical index was deleted or classified as completed
 without proof. The storage delta remains unattributed and native work held.
+
+## Author storage-policy change, 2026-11-05
+
+The author replaced the C:200GiB reserve with100GiB. Root instructions, shared
+maintenance policy/readme and maintained export checks now use100GiB plus
+conservative peak allocation; other drives retain20GiB. Four focused policy
+controls passed, including99/100/101GiB/fractional boundaries and other drives.
+The actual shared FreeSpace check passed with212064628736B free, a100GiB
+reserve and0.5GiB estimated output. No cleanup occurred.
+
+The independent desktop-memory policy remains unchanged. A fresh full-host
+sample reported7.26GiB available physical memory and returned memory-reserve;
+no heavy process was launched. Historical receipts/frozen recipes retain their
+original policy evidence. Auditable shared-code diff and policy receipt:
+docs/storage-policy/20261105-100gib/receipt.json.

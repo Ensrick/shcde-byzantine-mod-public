@@ -357,3 +357,9 @@ RAM before any production depth change. Re-run both scheduling arms from one
 current committed source after the capability-helper change; do not combine
 the old persisted quarter arm with a changed diagnostic. Keep strict complete
 quality checks and all1504 phases/cosmetics. No under45-minute result exists.
+
+The author changed C: reserve to100GiB on2026-11-05. Current shared storage
+preflight passes at197.5GiB free with a0.5GiB output allowance. Prior C200
+refusals remain historical evidence. Resume native work only after fresh RAM,
+commit and GPU admission; the latest desktop-memory check refused at7.26GiB
+free. Physical-memory/per-job safeguards and all quality requirements remain.

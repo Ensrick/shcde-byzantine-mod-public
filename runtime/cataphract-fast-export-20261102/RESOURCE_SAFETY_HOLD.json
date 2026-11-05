@@ -2,7 +2,7 @@
   "schema": "cat-export-resource-safety-hold/1",
   "active": true,
   "recordedUtc": "2026-11-05T12:19:36.611593+00:00",
-  "reason": "STOP: half scheduling attempt121842 refused by C200GiB+.25GiB storage admission before Blender/temp/Job creation. No B observation. Continue source work and bounded owned-data maintenance only; no reserve waiver.",
+  "reason": "Author changed C working reserve to100GiB plus peak on2026-11-05. Actual storage preflight passes. Heavy work remains held on existing desktop RAM reserves and pending exact native actor authority; source-only/small nonpressure work may continue.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -107,5 +107,12 @@
   "matchedQuarterEvidence": "_work/cataphract-fast-export-20261102/actor_phase_quarter_20261105T121134Z",
   "matchedQuarterReceiptSha256": "8f4552dac7ad10361d37df392a92322b065f5725478a5b96f2d04681de7fbbb1",
   "matchedQuarterSupervisionSha256": "9b6f568bdbb7a4e9a88b2d592985bae778963da7f15887729f68b8b5cb5a3a03",
-  "matchedQuarterClosedAuditSha256": "0c6c6300a6f01efe926eddfe550f738814d6d47dfa1aeeff420444dd430896af"
+  "matchedQuarterClosedAuditSha256": "0c6c6300a6f01efe926eddfe550f738814d6d47dfa1aeeff420444dd430896af",
+  "storagePolicy": {
+    "cReserveGiB": 100,
+    "otherDriveReserveGiB": 20,
+    "conservativePeakRequired": true,
+    "authorDate": "2026-11-05",
+    "receipt": "docs/storage-policy/20261105-100gib/receipt.json"
+  }
 }
