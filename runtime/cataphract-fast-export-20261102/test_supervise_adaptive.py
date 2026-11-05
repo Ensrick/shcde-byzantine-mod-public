@@ -472,5 +472,243 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         self.assert_retired(record)
 
 
+class ProductionAdaptiveSupervisorTests(unittest.TestCase):
+    """Real role parser and supervisor, explicit fake bank-admission boundary."""
+    save_hold = AdaptiveSupervisorTests.save_hold
+    assert_before_probe = AdaptiveSupervisorTests.assert_before_probe
+    assert_retired = AdaptiveSupervisorTests.assert_retired
+    run_case = AdaptiveSupervisorTests.run_case
+
+    def setUp(self):
+        AdaptiveSupervisorTests.setUp(self)
+        from action_pilot import FiniteBankCapability
+        self.worker = self.fast/"action_export.py"
+        self.worker.write_text("# Explicit finite-bank worker boundary; never executed.\n", encoding="utf8")
+        self.cap = object.__new__(FiniteBankCapability)
+        self.cap.cooperative_memory, self.cap.maximum, self.cap.closed_checkpoint_proof = True, 1, None
+        self.cap.args = ("--cooperative-memory", "--max-phases", "1")
+        self.cap.run = self.root/"run"
+        self.bank_admission_calls = []
+        owner = self
+        def validate(cap, run, worker, args, budget, timeout):
+            # This named boundary stands for expensive bank/source proof only.
+            # Exact capability type, canonical args and real stage parsing remain.
+            owner.assertIs(cap, owner.cap)
+            owner.assertEqual((run, worker, tuple(args), budget, timeout),
+                (owner.cap.run, owner.worker, owner.cap.args, 21*2**28, 300.))
+            owner.assertFalse((owner.root/"run/START").exists(), "Pristine bank proof cannot run after worker writes")
+            owner.bank_admission_calls.append(True)
+            return dict(sha256="a"*64)
+        replacement = patch.object(FiniteBankCapability, "validate", validate)
+        replacement.start(); self.addCleanup(replacement.stop)
+        self.hold["workEnvelope"] = dict(schema="cat-adaptive-export-phase-work-envelope/1",
+            stage="adaptive-export-phase", maxJobBytes=21*2**28, maxResidentBytes=3*GIB,
+            maxTimeoutSeconds=300., blenderThreads=2, cyclesAllocationLog=True,
+            allowedWorkers=[dict(path="runtime/cataphract-fast-export-20261102/action_export.py",
+                sha256=hashlib.sha256(self.worker.read_bytes()).hexdigest())])
+        self.save_hold()
+
+    def supervisor(self, **changes):
+        options = dict(job_gib=5.25, resident_gib=3., timeout=300., blender_threads=2,
+            cycles_allocation_log=True, bank_capability=self.cap, worker_args=self.cap.args)
+        options.update(changes)
+        return AdaptiveSupervisorTests.supervisor(self, **options)
+
+    def assert_pending(self, record):
+        self.assertEqual(record["state"], "UNACKNOWLEDGED_PAUSE_REQUIRES_COMPLETION_PROOF")
+        self.assertEqual(record["reason"], "parent-natural-completion-proof-required")
+        self.assertIs(record["adaptiveYielded"], False)
+        self.assertIs(record["parentCompletionProofRequired"], True)
+        self.assertIs(record["adaptiveMemory"]["acknowledgmentPresent"], False)
+        self.assertNotIn("checkpoint", record["adaptiveMemory"])
+        self.assert_retired(record)
+
+    def test_exact_production_role_uses_small_bootstrap_below_old_static_admission(self):
+        self.boundary.available = 5*GIB
+        record = self.run_case()
+        self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
+        self.assertEqual(record["admissionResidentEstimateBytes"], 3*GIB)
+        self.assertEqual(record["admissionPhysicalRequirementBytes"], 4*GIB+GIB//2)
+        self.assertEqual(record["admissionCommitRequirementBytes"], 4*GIB+GIB//2)
+        self.assertEqual(record["preStartAdmission"]["physicalCreditBytes"], 0)
+        self.assertEqual(record["adaptiveMemory"]["cleanupGraceSeconds"], 60.)
+        self.assertEqual(record["hardJobCommitLimitBytes"], 21*2**28)
+        self.assertEqual(record["timeoutSeconds"], 300.)
+        self.assertEqual(record["workerRuntime"], "blender")
+        self.assertEqual(len(self.bank_admission_calls), 4)
+        self.assert_retired(record)
+
+    def test_production_rejects_wrong_caps_runtime_flags_and_default_off_before_probe(self):
+        for changes in (dict(job_gib=5.25+1/GIB), dict(resident_gib=3.+1/GIB), dict(timeout=300.1),
+                dict(blender_threads=1), dict(cycles_allocation_log=False), dict(physical_prestart_credit=True),
+                dict(bank_capability=None), dict(bank_capability=object()), dict(adaptive_memory=False)):
+            with self.subTest(changes=changes), self.assertRaises(ValueError): self.supervisor(**changes)
+            self.assert_before_probe()
+
+    def test_production_requires_exact_capability_type_true_cooperation_and_one_phase(self):
+        for attribute, value in (("cooperative_memory", False), ("cooperative_memory", 1),
+                ("maximum", 2), ("maximum", True), ("maximum", 1.0)):
+            original = getattr(self.cap, attribute)
+            setattr(self.cap, attribute, value)
+            with self.subTest(attribute=attribute, value=value), self.assertRaises(ValueError): self.supervisor()
+            setattr(self.cap, attribute, original)
+            self.assert_before_probe()
+        from action_pilot import FiniteBankCapability
+        class ForeignCapability(FiniteBankCapability): pass
+        foreign = object.__new__(ForeignCapability); foreign.__dict__.update(self.cap.__dict__)
+        with self.assertRaises(ValueError): self.supervisor(bank_capability=foreign)
+        self.assert_before_probe()
+        self.cap.args = ("--max-phases", "1")
+        with self.assertRaises(ValueError): self.supervisor()
+        self.assert_before_probe()
+
+    def test_production_contract_cannot_rebind_after_admission(self):
+        pilot = self.supervisor()
+        self.cap.args += ("--changed",)
+        pilot.args = list(self.cap.args)
+        with self.assertRaisesRegex(ValueError, "identities cannot change"): pilot.validate_work_envelope()
+        self.assert_before_probe()
+
+    def test_clean_requested_exit_without_ack_requires_parent_natural_proof(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        record = self.run_case()
+        self.assert_pending(record)
+        self.assertFalse((self.root/"run/MEMORY_QUIESCED.json").exists())
+
+    def test_production_valid_ack_keeps_the_existing_yield_contract(self):
+        self.boundary.runtime_available = 3*GIB
+        record = self.run_case()
+        self.assertEqual(record["state"], "YIELDED_FOR_MEMORY")
+        self.assertIs(record["adaptiveYielded"], True)
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_malformed_ack_does_not_become_pending_natural_completion(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_edit = lambda ack: ack.update(session="f"*32)
+        record = self.run_case()
+        self.assertEqual(record["state"], "FAILED")
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_partial_ack_evidence_refuses_pending_proof(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        sleep = self.boundary.sleep
+        def partial(seconds):
+            sleep(seconds)
+            if self.boundary.request_seen:
+                (self.root/"run/.MEMORY_QUIESCED.tmp").write_text("partial", encoding="utf8")
+        with patch.object(self.boundary, "sleep", partial): record = self.run_case()
+        self.assertEqual(record["state"], "FAILED")
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_pending_requires_clean_job_closure(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        self.boundary.close_error = True
+        record = self.run_case()
+        self.assertEqual(record["state"], "FAILED")
+        self.assertNotIn("parentCompletionProofRequired", record)
+
+    def test_late_stop_during_pending_start_validation_remains_fatal(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        pilot = self.supervisor(); read = pilot._pressure_protocol._read
+        def stop(path):
+            value = read(path)
+            if self.boundary.closed and Path(path).name == "START":
+                (self.root/"run/STOP").write_text("stop during pending proof", encoding="utf8")
+            return value
+        with patch.object(pilot._pressure_protocol, "_read", stop): record = pilot.run_pilot()
+        self.assertEqual((record["state"], record["reason"]), ("STOPPED_BY_GUARD", "owned-stop"))
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_production_grace_preserves_guards_but_has_finite_overall_deadline(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "stall"
+        record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertEqual(record["reason"], "adaptive-cleanup-grace-expired")
+        self.assertGreaterEqual(record["seconds"], 60.)
+        self.assertLess(record["seconds"], 61.)
+        self.assert_retired(record)
+
+    def test_pending_proof_refuses_start_identity_change(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        sleep = self.boundary.sleep
+        def changed(seconds):
+            sleep(seconds)
+            if self.boundary.request_seen:
+                path = self.root/"run/START"
+                path.write_text(path.read_text()+" ", encoding="utf8")
+        with patch.object(self.boundary, "sleep", changed): record = self.run_case()
+        self.assertEqual(record["state"], "FAILED")
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_deadline_during_pending_retirement_validation_remains_fatal(self):
+        self.boundary.runtime_available = 3*GIB
+        self.boundary.ack_mode = "exit_without_ack"
+        pilot = self.supervisor(); read = pilot._pressure_protocol._read
+        def expired(path):
+            value = read(path)
+            if self.boundary.closed and Path(path).name == "START":
+                self.boundary.now = pilot.deadline
+            return value
+        with patch.object(pilot._pressure_protocol, "_read", expired): record = pilot.run_pilot()
+        self.assertEqual((record["state"], record["reason"]), ("STOPPED_BY_GUARD", "pilot-timeout"))
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_unrequested_natural_exit_still_honors_terminal_stop(self):
+        job = self.boundary.job
+        def close_stop(budget):
+            result = job(budget); close = result.close
+            def stopped():
+                close()
+                (self.root/"run/STOP").write_text("stop after natural exit", encoding="utf8")
+            result.close = stopped
+            return result
+        record = self.run_case(job_factory=close_stop)
+        self.assertEqual((record["state"], record["reason"]), ("STOPPED_BY_GUARD", "owned-stop"))
+        self.assertIs(record["adaptiveYielded"], False)
+        self.assert_retired(record)
+
+    def test_natural_completion_refuses_start_changed_during_job_close(self):
+        job = self.boundary.job
+        def changed_job(budget):
+            result = job(budget); close = result.close
+            def changed():
+                close()
+                path = self.root/"run/START"
+                path.write_text(path.read_text()+" ", encoding="utf8")
+            result.close = changed
+            return result
+        record = self.run_case(job_factory=changed_job)
+        self.assertEqual(record["state"], "FAILED")
+        self.assertIn("Adaptive START changed", record["error"])
+        self.assertIs(record["adaptiveYielded"], False)
+        self.assert_retired(record)
+
+    def test_production_critical_pressure_never_offers_natural_credit(self):
+        self.boundary.runtime_available = GIB
+        record = self.run_case()
+        self.assertEqual(record["state"], "STOPPED_BY_GUARD")
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+    def test_production_stale_telemetry_never_offers_natural_credit(self):
+        self.boundary.runtime_stale = True
+        record = self.run_case()
+        self.assertEqual(record["state"], "FAILED")
+        self.assertNotIn("parentCompletionProofRequired", record)
+        self.assert_retired(record)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -51,6 +51,9 @@ PRESSURE_GATE_PATH = HERE / 'pressure_gate.py'
 ADAPTIVE_WORKER = 'runtime/cataphract-fast-export-20261102/adaptive_control_probe.py'
 ADAPTIVE_BOOTSTRAP_BYTES = 64*2**20
 ADAPTIVE_CLEANUP_GRACE_SECONDS = 3.
+ADAPTIVE_EXPORT_WORKER = 'runtime/cataphract-fast-export-20261102/action_export.py'
+ADAPTIVE_EXPORT_BOOTSTRAP_BYTES = 256*2**20
+ADAPTIVE_EXPORT_CLEANUP_GRACE_SECONDS = 60.
 
 
 def source_pin(path):
@@ -190,6 +193,8 @@ class PilotSupervisor:
         """Fresh authority and bounded current worker bytes before native work."""
         hold = resource_safety.require_released_hold()
         authority = resource_safety.load_work_envelope(hold)
+        if hold['workEnvelope'].get('schema') == 'cat-adaptive-export-phase-work-envelope/1' and not self.adaptive_memory:
+            raise ValueError('The cooperative export role requires explicit adaptive memory supervision')
         runtime = authority.worker_runtime
         if type(runtime) is not str or runtime not in ('blender', 'python'):
             raise ValueError('Fixed reviewed worker runtime required')
@@ -209,14 +214,34 @@ class PilotSupervisor:
         return hold['workEnvelope']
 
     def _validate_adaptive_authority(self, hold, authority, worker_sha256):
-        """The initial adaptive role cannot authorize an actor, bank or runtime selector."""
-        if (authority.profile.schema != 'cat-adaptive-cpu-work-envelope/1'
-                or set(authority.workers) != {ADAPTIVE_WORKER}
-                or self.worker.relative_to(ROOT).as_posix() != ADAPTIVE_WORKER
-                or self.budget != 128*2**20 or self.resident != ADAPTIVE_BOOTSTRAP_BYTES
-                or self.timeout != 30 or self.blender_threads != 1 or authority.worker_runtime != 'python'
-                or self.cycles_allocation_log or self.physical_prestart_credit or self.bank_capability is not None):
-            raise ValueError('Adaptive memory is restricted to the exact finite CPU control role')
+        """Only the exact tiny control or typed cooperative one-phase export role."""
+        worker = self.worker.relative_to(ROOT).as_posix()
+        tiny = (authority.profile.schema == 'cat-adaptive-cpu-work-envelope/1'
+            and set(authority.workers) == {ADAPTIVE_WORKER} and worker == ADAPTIVE_WORKER
+            and self.budget == 128*2**20 and self.resident == ADAPTIVE_BOOTSTRAP_BYTES
+            and self.timeout == 30 and self.blender_threads == 1 and authority.worker_runtime == 'python'
+            and not self.cycles_allocation_log and self.bank_capability is None)
+        export = (authority.profile.schema == 'cat-adaptive-export-phase-work-envelope/1'
+            and set(authority.workers) == {ADAPTIVE_EXPORT_WORKER} and worker == ADAPTIVE_EXPORT_WORKER
+            and self.budget == 21*2**28 and self.resident == 3*GIB and self.timeout == 300
+            and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
+        contract = None
+        if export:
+            from action_pilot import FiniteBankCapability
+            cap = self.bank_capability
+            if (type(cap) is not FiniteBankCapability or getattr(cap, 'cooperative_memory', None) is not True
+                    or type(getattr(cap, 'maximum', None)) is not int or cap.maximum != 1
+                    or tuple(self.args) != cap.args or '--cooperative-memory' not in self.args):
+                raise ValueError('Exact typed cooperative single-phase capability required')
+            # Full validate() remains at the pristine pre-START boundaries. Its
+            # output/bank immutability rules cannot be applied after valid writes.
+            contract = (id(cap), cap.args, cap.maximum, cap.cooperative_memory,
+                        str(cap.closed_checkpoint_proof))
+        if not (tiny or export) or self.physical_prestart_credit:
+            raise ValueError('Adaptive memory requires an exact reviewed finite role')
+        self._adaptive_export = export
+        self._adaptive_bootstrap_bytes = ADAPTIVE_EXPORT_BOOTSTRAP_BYTES if export else ADAPTIVE_BOOTSTRAP_BYTES
+        self._adaptive_cleanup_grace = ADAPTIVE_EXPORT_CLEANUP_GRACE_SECONDS if export else ADAPTIVE_CLEANUP_GRACE_SECONDS
         value = hold.get('adaptiveMemory')
         if (type(value) is not dict or set(value) != {'enabled', 'policySha256', 'pressureGateSha256'}
                 or value.get('enabled') is not True):
@@ -231,7 +256,7 @@ class PilotSupervisor:
             if not 0 < len(raw) <= MAX_WORKER_SOURCE_BYTES or hashlib.sha256(raw).hexdigest() != expected:
                 raise ValueError('Adaptive helper bytes changed: '+path.name)
             sources.append((path, raw))
-        identity = (worker_sha256, value['policySha256'], value['pressureGateSha256'])
+        identity = (worker_sha256, value['policySha256'], value['pressureGateSha256'], export, contract)
         if self._adaptive_source_identity is not None and identity != self._adaptive_source_identity:
             raise ValueError('Adaptive worker and helper identities cannot change during a session')
         if self._adaptive_policy is None:
@@ -301,8 +326,8 @@ class PilotSupervisor:
         observation = module.MemoryObservation.from_probe(sample, own_working_set_bytes=own_ws,
             observed_job_commit_bytes=peak, commit_accounting='whole-job-peak-conservative',
             owned_monotonic_seconds=measured, job_limit_bytes=self.budget)
-        request = module.BoundedMemoryRequest(ADAPTIVE_BOOTSTRAP_BYTES,
-                                             ADAPTIVE_BOOTSTRAP_BYTES if admission else 0)
+        request = module.BoundedMemoryRequest(self._adaptive_bootstrap_bytes,
+                                             self._adaptive_bootstrap_bytes if admission else 0)
         decision = self._adaptive_policy.decide(observation, request, self.clock())
         self._adaptive_last_host = sample['monotonicSeconds']
         self._adaptive_last_sample = dict(sample)
@@ -317,7 +342,7 @@ class PilotSupervisor:
             self._request_memory_release(decision.reason, 'memory-policy')
         elif self._pause_event.is_set():
             self._request_memory_release(self._pause_reason, 'controlled-test')
-        if self._adaptive_requested_at is not None and self.clock()-self._adaptive_requested_at >= ADAPTIVE_CLEANUP_GRACE_SECONDS:
+        if self._adaptive_requested_at is not None and self.clock()-self._adaptive_requested_at >= self._adaptive_cleanup_grace:
             return 'adaptive-cleanup-grace-expired'
         return None
 
@@ -325,15 +350,9 @@ class PilotSupervisor:
         """A worker cleanup ACK is not resource retirement; Job/exit gates follow it."""
         record['adaptiveMemory'] = dict(schema='cat-adaptive-supervision/1', session=self._adaptive_session,
             request=self._adaptive_request, requestCause=self._adaptive_request_cause,
-            lastDecision=self._adaptive_decision, cleanupGraceSeconds=ADAPTIVE_CLEANUP_GRACE_SECONDS,
+            lastDecision=self._adaptive_decision, cleanupGraceSeconds=self._adaptive_cleanup_grace,
             commitAccounting='whole-job-peak-conservative', physicalCreditBeforeSTARTBytes=0)
         ack_path = self.run/'MEMORY_QUIESCED.json'
-        if self._adaptive_request is None:
-            if ack_path.exists():
-                raise RuntimeError('Unrequested adaptive cleanup acknowledgment')
-            return
-        if record['error'] or record['reason'] or record['cleanupErrors'] or record.get('exitCode') != 0:
-            return
         def terminal_guard():
             now = self.clock()
             if type(now) not in (int, float) or not math.isfinite(now):
@@ -343,8 +362,46 @@ class PilotSupervisor:
             if reason:
                 record.update(state='STOPPED_BY_GUARD', reason=reason)
             return reason
+        def retirement_guard():
+            if self._pressure_protocol._read(self.run/'START')[1] != self._adaptive_start_hash:
+                raise RuntimeError('Adaptive START changed')
+            job = record.get('finalJob', {})
+            if (record.get('ownedJobCloseCompleted') is not True or self._adaptive_child.poll() is None
+                    or job.get('limitBytes') != self.budget or job.get('flags') != JOB_FLAGS
+                    or job.get('affinity') != AFFINITY or job.get('priorityClass') != subprocess.BELOW_NORMAL_PRIORITY_CLASS):
+                raise RuntimeError('Adaptive physical retirement is not verified')
+        if self._adaptive_request is None:
+            if ack_path.exists():
+                raise RuntimeError('Unrequested adaptive cleanup acknowledgment')
+            if self._adaptive_export and not (record['error'] or record['reason'] or record['cleanupErrors']):
+                if terminal_guard(): return
+                self.validate_work_envelope()
+                retirement_guard()
+                terminal_guard()
+            return
+        if record['error'] or record['reason'] or record['cleanupErrors'] or record.get('exitCode') != 0:
+            return
         if terminal_guard(): return
         self.validate_work_envelope()
+        if self._adaptive_export:
+            try:
+                (self.run/'.MEMORY_QUIESCED.tmp').lstat()
+            except FileNotFoundError:
+                pass
+            else:
+                raise RuntimeError('Retain incomplete adaptive acknowledgment evidence')
+            try:
+                ack_path.lstat()
+            except FileNotFoundError:
+                # A request can arrive while normal cleanup is already running.
+                # Exit/Job retirement alone cannot credit a phase or fake an ACK.
+                retirement_guard()
+                if terminal_guard(): return
+                record['adaptiveMemory'].update(processExited=True, ownedJobClosed=True,
+                    acknowledgmentPresent=False, parentCompletionProofRequired=True)
+                record.update(state='UNACKNOWLEDGED_PAUSE_REQUIRES_COMPLETION_PROOF',
+                    reason='parent-natural-completion-proof-required', parentCompletionProofRequired=True)
+                return
         ack, digest = self._pressure_protocol._read(ack_path)
         keys = {'schema','status','session','sequence','pid','boundary','cleanup_report','checkpoint',
                 'proof_sha256','parent_must_verify_exit'}
@@ -363,13 +420,7 @@ class PilotSupervisor:
                          separators=(',', ':')).encode()
         if len(raw) > 4096 or hashlib.sha256(raw).hexdigest() != ack.get('proof_sha256'):
             raise RuntimeError('Adaptive cleanup proof changed')
-        if self._pressure_protocol._read(self.run/'START')[1] != self._adaptive_start_hash:
-            raise RuntimeError('Adaptive START changed')
-        job = record.get('finalJob', {})
-        if (record.get('ownedJobCloseCompleted') is not True or self._adaptive_child.poll() is None
-                or job.get('limitBytes') != self.budget or job.get('flags') != JOB_FLAGS
-                or job.get('affinity') != AFFINITY or job.get('priorityClass') != subprocess.BELOW_NORMAL_PRIORITY_CLASS):
-            raise RuntimeError('Adaptive physical retirement is not verified')
+        retirement_guard()
         record['adaptiveMemory'].update(acknowledgment=ack, acknowledgmentSha256=digest,
                                        processExited=True, ownedJobClosed=True)
         if terminal_guard(): return
@@ -459,8 +510,8 @@ class PilotSupervisor:
         reserves = self.policy.validate(decision['hostSample'], self.clock())
         if self.adaptive_memory:
             decision.update(adaptiveMemory=True, physicalCreditBytes=0,
-                            physicalRequirementBytes=ADAPTIVE_BOOTSTRAP_BYTES+4*GIB+GIB//4,
-                            commitRequirementBytes=ADAPTIVE_BOOTSTRAP_BYTES+4*GIB+GIB//4)
+                            physicalRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4,
+                            commitRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4)
             return
         decision.update(reserves, physicalRequirementBytes=self.resident+reserves['physicalReserveBytes'],
                         commitRequirementBytes=self.budget+reserves['commitReserveBytes'])
@@ -483,7 +534,7 @@ class PilotSupervisor:
                       installed=False, bankWriter=self.bank_capability is not None)
         if self.adaptive_memory:
             record.update(adaptiveYielded=False, reserveBytes=4*GIB,
-                          reservePolicy='Exact adaptive CPU control only: pinned incremental policy; no static8GiB floor')
+                          reservePolicy='Exact finite adaptive role: pinned incremental policy; no static8GiB floor')
         record['workEnvelope'] = authority
         child, job, samples, outputs = None, None, None, []
         cancellation, last_job, fatal = None, None, None
@@ -517,8 +568,8 @@ class PilotSupervisor:
             initial = self.probe.snapshot(); record['initialMemory'] = initial
             reserves = self.policy.validate(initial, self.clock())
             if self.adaptive_memory:
-                record.update(admissionPhysicalRequirementBytes=ADAPTIVE_BOOTSTRAP_BYTES+4*GIB+GIB//4,
-                              admissionCommitRequirementBytes=ADAPTIVE_BOOTSTRAP_BYTES+4*GIB+GIB//4)
+                record.update(admissionPhysicalRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4,
+                              admissionCommitRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4)
             else:
                 record.update(reserves, admissionPhysicalRequirementBytes=self.resident+reserves['physicalReserveBytes'],
                               admissionCommitRequirementBytes=self.budget+reserves['commitReserveBytes'])
@@ -672,7 +723,7 @@ def main():
     parser.add_argument('--prestart-physical-credit', action='store_true',
                         help='Opt in to qualified current owned private-resident credit after spawn; commit guards stay full.')
     parser.add_argument('--adaptive-memory', action='store_true',
-                        help='Exact pinned adaptive CPU control only; cooperative cleanup precedes process retirement.')
+                        help='Exact pinned finite adaptive role; cooperative cleanup precedes process retirement.')
     parser.add_argument('worker_args', nargs=argparse.REMAINDER)
     args = parser.parse_args(); rest = args.worker_args
     resource_safety.require_released_hold()
