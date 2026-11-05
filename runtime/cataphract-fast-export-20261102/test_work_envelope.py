@@ -250,6 +250,29 @@ class ContextWorkEnvelopeTests(unittest.TestCase):
 
 
 class GpuWorkEnvelopeTests(unittest.TestCase):
+    def test_split_aov_requires_only_existing_gpu_caps_roles_and_scoped_jobs(self):
+        path = "runtime/cataphract-fast-export-20261102/aov_split_probe.py"
+        record = gpu_authority(); record["allowedWorkers"] = [dict(path=path, sha256="8"*64)]
+        own = subject.WorkEnvelope(record)
+        args = gpu_pilot(worker=path, worker_sha256="8"*64)
+        self.assertTrue(own.validate_pilot(**args))
+        self.assertEqual((own.max_job, own.max_resident, own.max_timeout, own.profile.threads),
+            (4*subject.GIB, 5*subject.GIB//4, 45, 2))
+        self.assertEqual(own.worker_runtime, "blender")
+        self.assertTrue(own.profile.allocation_log and own.profile.gpu_scope and own.profile.requires_scoped_job)
+        with self.assertRaises(subject.WorkEnvelopeError): own.validate_native_job(1)
+        self.assertTrue(own.validate_native_job(4*subject.GIB, pilot_verified=True))
+        for changes in (dict(budget=4*subject.GIB+1), dict(resident=5*subject.GIB//4+1), dict(timeout=45.01),
+                dict(blender_threads=1), dict(cycles_allocation_log=False), dict(worker_runtime="python"),
+                dict(bank_capability=object()), dict(physical_prestart_credit=True), dict(worker_sha256="0"*64)):
+            request = dict(args, **changes)
+            with self.subTest(changes=changes), self.assertRaises(subject.WorkEnvelopeError):
+                own.validate_pilot(**request)
+        for other in (authority(), actor_authority(), phase_authority(), transport_authority(),
+                repeat_authority(), composition_authority()):
+            with self.subTest(stage=other["stage"]), self.assertRaises(subject.WorkEnvelopeError):
+                subject.WorkEnvelope(dict(other, allowedWorkers=record["allowedWorkers"]))
+
     def test_separately_explicit_gpu_record_admits_only_fixed_gpu_role(self):
         record = dict(hold(), workEnvelope=gpu_authority())
         envelope = subject.WorkEnvelope.from_hold(record)
@@ -327,7 +350,8 @@ class ActorWorkEnvelopeTests(unittest.TestCase):
         self.assertEqual(subject.ACTOR_ALLOWED_WORKERS,
             {"runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py"})
         self.assertEqual(subject.GPU_ALLOWED_WORKERS,
-            {"runtime/cataphract-fast-export-20261102/gpu_safety_probe.py"})
+            {"runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",
+             "runtime/cataphract-fast-export-20261102/aov_split_probe.py"})
         self.assertEqual(subject.ALLOWED_WORKERS, {
             "runtime/cataphract-fast-export-20261102/bounded_mesh_cleanup_probe.py",
             "runtime/cataphract-fast-export-20261102/context_update_probe.py",

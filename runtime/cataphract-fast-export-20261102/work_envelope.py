@@ -20,7 +20,9 @@ ALLOWED_WORKERS = frozenset((
 KEYS = frozenset(("schema", "stage", "maxJobBytes", "maxResidentBytes", "maxTimeoutSeconds",
     "blenderThreads", "allowedWorkers"))
 GPU_MAX_JOB_BYTES, GPU_MAX_RESIDENT_BYTES, GPU_MAX_TIMEOUT_SECONDS = 4*GIB, 5*GIB//4, 45.
-GPU_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",))
+GPU_ALLOWED_WORKERS = frozenset((
+    "runtime/cataphract-fast-export-20261102/gpu_safety_probe.py",
+    "runtime/cataphract-fast-export-20261102/aov_split_probe.py"))
 ACTOR_MAX_JOB_BYTES, ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS = 21*GIB//4, 3*GIB, 300.
 ACTOR_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py",))
 PHASE_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/catalogue_phase_probe.py",))
