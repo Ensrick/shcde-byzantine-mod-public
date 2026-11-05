@@ -66,5 +66,17 @@
     "scopeProcesses": 558,
     "reason": "memory-reserve",
     "guardChanged": false
+  },
+  "projectGuardCommit": "60dcb254b62626f61b0264bcf20166f56a11aa11",
+  "projectMaintainedGuards": 7,
+  "projectFocusedTestsPassed": 44,
+  "projectGuardReviewSha256": "2f2a8e9d56f78d6e1a24f10e0534a502d760ee21c916f42216efe0294401844a",
+  "finalRAMCheck": {
+    "observedUtc": "2026-11-05T15:13:53.903919+00:00",
+    "freeRAMGiB": 7.1,
+    "freeCommitGiB": 29.43,
+    "scopeProcesses": 549,
+    "resourceRefusal": "memory-reserve",
+    "nativeLaunched": false
   }
 }
