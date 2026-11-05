@@ -56,3 +56,17 @@ Do not restart the old multi-hour bank unchanged. Release a broad hold only
 after direct legacy reserve loops have been migrated or retired and aggregate
 ownership and outer-guardian coverage are reviewed. Installed-game verification
 remains a later separate stage, before author testing.
+
+## Stage 1 closed; CPU-only authority activated
+
+Native source2d20064 run020442 qualifies all three sleeping-helper cases.
+Outer time6.026s, peak whole-owned-tree commit62005248B; each128MiB Job
+readback, natural/forced exit provenance, stopped watcher and strict152-to-152
+handle proof pass. Closed receipt independently audited. This does not prove
+desktop responsiveness or the original freeze cause.
+
+The canonical authority now permits only the two exact CPU fixture SHA values,
+512MiB hardJob/256MiB measured-resident ceiling, CPU1 and at most30seconds.
+Full/actor/GPU/legacy roles still refuse. Root trials use25s supervisor/30s
+outer limits and child-only numeric-library thread limits1. No other stage is
+authorized by this transition.
