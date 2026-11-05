@@ -2,33 +2,34 @@
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "Authorize ONLY asset-free CPU context/matrix observation:3ownedEmpty objects/8observations, no rendering/Cycles/GPU/actor/desktop input or productionfix. Existing quality failures and45min/fullbank/install remainOPEN.",
+  "reason": "Authorize ONLY ordinary film8 one-staging/two-native-job control of the scoped owned-view-layer correction. No interner/geometry-sharing optimization. Measure actual context IDs/matrix drift and RAM; do not raise caps if viewport evaluation grows. No fullphase/bank/install/quality-gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
-    "schema": "cat-tiny-cpu-work-envelope/1",
-    "stage": "tiny-cpu-api",
-    "maxJobBytes": 536870912,
-    "maxResidentBytes": 268435456,
-    "maxTimeoutSeconds": 30,
-    "blenderThreads": 1,
+    "schema": "cat-actor-repeat-control-work-envelope/1",
+    "stage": "actor-repeat-control",
+    "maxJobBytes": 5637144576,
+    "maxResidentBytes": 3221225472,
+    "maxTimeoutSeconds": 300,
+    "blenderThreads": 2,
+    "cyclesAllocationLog": true,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/context_update_probe.py",
-        "sha256": "63cec4d69347d86603d8e440e413592b8afd7470479e9f10b5f78fa4855b3698"
+        "path": "runtime/cataphract-fast-export-20261102/catalogue_repeat_probe.py",
+        "sha256": "068056bb34a6111233166a133b1fa7903edaff7648c385abee3a2232e85b7cf7"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "fe42aa14f2609445bbb5b6fb054723a9dfd5dc7c",
+  "authoritySource": "aa2b62f4e9a4f1d216dfe871dae817641eebc14e",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
   ],
   "gpuStageEvidence": "_work/cataphract-fast-export-20261102/gpu_safety_20261105T024121Z",
   "cpuReceiptEvidence": "_work/cataphract-fast-export-20261102/pose_mesh_20261105T025524Z",
-  "launcherPeerSha256": "1c37d419f7e09e63ce0d8173d255320ca34dfc710ddee870017542be9ebd343a",
+  "launcherPeerSha256": "275b3cfb7ec5916e92e7f9e34ed9aade0ee3abcea70b1d2ea9fc99b8ccc14f60",
   "actorStageEvidence": "_work/cataphract-fast-export-20261102/actor_slice_20261105T032401Z",
   "actorClosedAuditSha256": "7643e581100bdb24d8df60acb858ce65e100c215df09078af83134e51ee24ec7",
   "compositionStageEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T035720Z",
@@ -79,5 +80,14 @@
   },
   "geometryIsolationClosedAuditSha256": "bcafd085a76bc0af1e8cafa0bf61938f75ab95d7061a4e9c0c7178d28d19cbc4",
   "geometryIsolationQualityAuditSha256": "0def21494cfcdc19de93b9de54930e7930963b525a2399c4b4b568af1393778f",
-  "contextSourceQualificationSha256": "2614268d4342bdc36266ecfae99e6b5defa1c671bc733209fcf58b81088cf25a"
+  "contextSourceQualificationSha256": "2614268d4342bdc36266ecfae99e6b5defa1c671bc733209fcf58b81088cf25a",
+  "contextClosedAuditSha256": "29022b2a81419fdd2ea5b034a5dcc0f09798a64f647349b0e177c76636ebc750",
+  "scopedUpdateSourceQualificationSha256": "96307ceb8dd35f20575765ce804e5e0fbc2e2baa25c3304f82a88fde52c54318",
+  "requiredRootArgv": [
+    "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\run_actor_repeat.py",
+    "--source-ref",
+    "aa2b62f4e9a4f1d216dfe871dae817641eebc14e"
+  ]
 }
