@@ -238,10 +238,10 @@ class AdaptiveTests(unittest.TestCase):
         authority=dict(enabled=True,policySha256=subject.sha(FAST/'adaptive_memory.py'),
                        pressureGateSha256=subject.sha(FAST/'pressure_gate.py'))
         record=dict(stage='adaptive-export-phase',schema='cat-adaptive-export-phase-work-envelope/1')
-        hold=dict(workEnvelope=record,adaptiveMemory=authority)
+        hold=dict(workEnvelope=record,adaptiveMemory=authority,cyclesConcurrentStatesFactor='0.25')
         safety=NS(require_released_hold=lambda:hold,
                   load_work_envelope=lambda value:NS(validate_pilot=lambda *a,**k:calls.append((a,k))))
-        with patch.dict(sys.modules,resource_safety=safety):
+        with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}),patch.dict(sys.modules,resource_safety=safety):
             subject.authorize_cooperative_memory()
             self.assertEqual(calls[-1][1],dict(budget=21*2**28,resident=3*2**30,timeout=300,
                                              blender_threads=2,cycles_allocation_log=True,worker_runtime='blender'))
@@ -250,6 +250,54 @@ class AdaptiveTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,'HOLD source authority'):subject.authorize_cooperative_memory()
             hold['adaptiveMemory']=authority;hold['workEnvelope']={**record,'stage':'adaptive-cpu-control'}
             with self.assertRaisesRegex(RuntimeError,'single-phase export role'):subject.authorize_cooperative_memory()
+
+    def factor_authority(self):
+        hold=dict(workEnvelope=dict(stage='adaptive-export-phase',schema='cat-adaptive-export-phase-work-envelope/1'),
+            cyclesConcurrentStatesFactor='0.25',adaptiveMemory=dict(enabled=True,
+                policySha256=subject.sha(FAST/'adaptive_memory.py'),
+                pressureGateSha256=subject.sha(FAST/'pressure_gate.py')))
+        calls=[]
+        safety=NS(require_released_hold=lambda:hold,
+            load_work_envelope=lambda value:NS(validate_pilot=lambda *a,**k:calls.append((a,k))))
+        return hold,calls,safety
+
+    def test_state_factor_missing_or_nonexact_refuses_before_START(self):
+        hold,calls,safety=self.factor_authority()
+        cases=((None,None),(None,'0.25'),('0.25',None),('0.5','0.25'),('0.25','0.5'),
+               (.25,'0.25'),(True,'0.25'),('0.250','0.25'),('0.25','.25'))
+        for declared,environment in cases:
+            with self.subTest(hold=declared,environment=environment):
+                hold.pop('cyclesConcurrentStatesFactor',None)
+                if declared is not None:hold['cyclesConcurrentStatesFactor']=declared
+                with patch.dict(os.environ,{}):
+                    os.environ.pop('CYCLES_CONCURRENT_STATES_FACTOR',None)
+                    if environment is not None:os.environ['CYCLES_CONCURRENT_STATES_FACTOR']=environment
+                    with patch.dict(sys.modules,resource_safety=safety,
+                        material_probe=NS(await_start=lambda path:self.fail('START must not run'))):
+                        with self.assertRaisesRegex(RuntimeError,'Exact adaptive Cycles state factor'):
+                            subject.main(self.cli())
+        self.assertEqual(calls,[]);self.assertFalse(self.bank.exists());self.assertEqual(self.captures,[])
+
+    def test_exact_state_factor_authorizes_without_environment_or_hold_mutation(self):
+        hold,calls,safety=self.factor_authority();before=json.loads(json.dumps(hold))
+        with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
+            environment=dict(os.environ)
+            with patch.dict(sys.modules,resource_safety=safety):subject.authorize_cooperative_memory()
+            self.assertEqual(dict(os.environ),environment)
+        self.assertEqual(hold,before);self.assertEqual(len(calls),1)
+
+    def test_state_factor_is_renewed_after_START_before_pressure_gate_or_assets(self):
+        for changed in ('hold','environment'):
+            with self.subTest(changed=changed):
+                hold,calls,safety=self.factor_authority()
+                def start(path):
+                    if changed=='hold':hold['cyclesConcurrentStatesFactor']='0.5'
+                    else:os.environ['CYCLES_CONCURRENT_STATES_FACTOR']='0.5'
+                with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
+                    with patch.dict(sys.modules,resource_safety=safety,material_probe=NS(await_start=start)):
+                        with self.assertRaisesRegex(RuntimeError,'Exact adaptive Cycles state factor'):
+                            subject.main(self.cli())
+                self.assertEqual(len(calls),1);self.assertEqual(self.captures,[])
 
 
 if __name__=='__main__':unittest.main()

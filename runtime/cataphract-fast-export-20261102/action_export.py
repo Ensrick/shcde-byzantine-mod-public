@@ -126,6 +126,9 @@ def authorize_cooperative_memory():
     need(type(record) is dict and record.get('stage')=='adaptive-export-phase'
          and record.get('schema')=='cat-adaptive-export-phase-work-envelope/1',
          'Explicit adaptive single-phase export role required')
+    factor=hold.get('cyclesConcurrentStatesFactor')
+    need(type(factor) is str and factor=='0.25' and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')==factor,
+         'Exact adaptive Cycles state factor 0.25 HOLD and child environment required')
     worker=Path(__file__).resolve()
     safety.load_work_envelope(hold).validate_pilot(worker.relative_to(ROOT).as_posix(),sha(worker),
         budget=ADAPTIVE_JOB_BYTES,resident=ADAPTIVE_RESIDENT_BYTES,timeout=ADAPTIVE_SECONDS,
