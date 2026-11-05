@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "recordedUtc": "2026-11-05T08:46:23.842881+00:00",
-  "reason": "Authorize ONLY finite CPU ordinary-OFF versus exact-material-ON diagnostic using unchanged production compositor/gates and identical48reference shadows. This cannot qualify historical quality, a fullbank or installation.",
+  "reason": "STOP:090029 ordinary-versus-exact compositor FAIL includes alpha/depth/final-color regressions beyond prior baseline variation. Determine packet-mapping defect versus exact-material/cohort reuse defect before performance promotion. Source-only analysis/tiny nonpressure tests only; no native/render/export/install until separately reviewed exact diagnostic stage.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -64,5 +64,7 @@
   "ordinaryFailedQualityAuditSha256": "e3bb2347e9554e3067d5b005470497681237b7aad8bc1980116008545fe38e86",
   "priorPhaseAuthoritySha256": "ba4301fc5aa1a90489f250ab4b515d24859a75bd34f68259720b97eac73bf3c3",
   "phaseClosedAuditSha256": "772b45eaf8bdc9d8fe3e0a1b90fac5ac2744e7052446d8549ca7e7303698105d",
-  "ordinaryBaselineDiagnostic": true
+  "ordinaryBaselineDiagnostic": true,
+  "internerQualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T090029Z",
+  "internerQualityPreservationSha256": "98ebc2e2fe394dcdde7c898d7a496f60fc9e90d11a923ff56d91e96f8f73e93d"
 }
