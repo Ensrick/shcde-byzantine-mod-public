@@ -48,6 +48,7 @@ MAX_ACCOUNTING_SOURCE_BYTES = 256*1024
 MAX_WORKER_SOURCE_BYTES = 256*1024
 ADAPTIVE_POLICY_PATH = HERE / 'adaptive_memory.py'
 PRESSURE_GATE_PATH = HERE / 'pressure_gate.py'
+JOB_PRIVATE_PATH = HERE / 'job_private_commit.py'
 ADAPTIVE_WORKER = 'runtime/cataphract-fast-export-20261102/adaptive_control_probe.py'
 ADAPTIVE_BOOTSTRAP_BYTES = 64*2**20
 ADAPTIVE_CLEANUP_GRACE_SECONDS = 3.
@@ -133,6 +134,9 @@ class PilotSupervisor:
         self._adaptive_request = self._adaptive_requested_at = self._adaptive_decision = None
         self._adaptive_request_cause = self._adaptive_last_host = self._adaptive_start_hash = None
         self._adaptive_last_sample = None
+        self._adaptive_private_sampler = self._adaptive_last_current_private = None
+        self._adaptive_max_current_private = 0
+        self._adaptive_postexit_counter_error = None
         self._adaptive_last_observation = self._adaptive_last_job_usage = None
         self._adaptive_source_identity = None
         if adaptive_memory:
@@ -257,7 +261,13 @@ class PilotSupervisor:
             if not 0 < len(raw) <= MAX_WORKER_SOURCE_BYTES or hashlib.sha256(raw).hexdigest() != expected:
                 raise ValueError('Adaptive helper bytes changed: '+path.name)
             sources.append((path, raw))
-        identity = (worker_sha256, value['policySha256'], value['pressureGateSha256'], export, contract)
+        with JOB_PRIVATE_PATH.open('rb') as stream:
+            private_source = stream.read(MAX_WORKER_SOURCE_BYTES+1)
+        if not 0 < len(private_source) <= MAX_WORKER_SOURCE_BYTES:
+            raise ValueError('Bounded current-private helper source required')
+        sources.append((JOB_PRIVATE_PATH, private_source))
+        identity = (worker_sha256, value['policySha256'], value['pressureGateSha256'], export, contract,
+                    hashlib.sha256(private_source).hexdigest())
         if self._adaptive_source_identity is not None and identity != self._adaptive_source_identity:
             raise ValueError('Adaptive worker and helper identities cannot change during a session')
         if self._adaptive_policy is None:
@@ -274,7 +284,7 @@ class PilotSupervisor:
                         sys.modules.pop(name, None)
                         raise
                 modules.append(module)
-            self._adaptive_module, self._pressure_protocol = modules
+            self._adaptive_module, self._pressure_protocol, self._job_private_module = modules
             self._adaptive_policy = self._adaptive_module.AdaptiveMemoryPolicy()
             self._adaptive_source_identity = identity
 
@@ -309,12 +319,29 @@ class PilotSupervisor:
         if admission and self._adaptive_last_sample is not None and sample == self._adaptive_last_sample:
             sample = self.probe.snapshot()
             self.policy.validate(sample, self.clock())
-        own_ws, peak, usage = 0, 0, None
+        own_ws, current_private, usage = 0, 0, None
         if self._adaptive_job is not None:
             usage = self._adaptive_job.usage()
             if usage['limitBytes'] != self.budget:
                 raise RuntimeError('Adaptive owned Job limit changed')
-            peak = usage['peakJobCommitBytes']
+        if self._adaptive_child is not None:
+            if self._adaptive_child.poll() is not None: return None
+            if self._adaptive_private_sampler is None:
+                self._adaptive_private_sampler = self._job_private_module.JobPrivateCommitSampler(
+                    int(self._adaptive_job.handle), self._adaptive_child.pid, clock=self.clock)
+            try:
+                private_sample = self._adaptive_private_sampler.sample()
+            except Exception as error:
+                if self._adaptive_child.poll() is not None:
+                    self._adaptive_postexit_counter_error = repr(error)
+                    return None  # No sample credit; ordinary exit and parent proof remain mandatory.
+                raise
+            if (private_sample.get('schema') != 'cat-job-private-commit-sum/1'
+                    or private_sample.get('accounting') != 'job-member-current-private-sum'):
+                raise RuntimeError('Unsupported current-private counter contract')
+            current_private = private_sample['private_commit_bytes']
+            self._adaptive_last_current_private = private_sample
+            self._adaptive_max_current_private = max(self._adaptive_max_current_private, current_private)
         if self._adaptive_started:
             counters = self.windows.counters(self._adaptive_child)
             if counters is None and self._adaptive_child.poll() is not None:
@@ -325,7 +352,7 @@ class PilotSupervisor:
         measured = self.clock()
         module = self._adaptive_module
         observation = module.MemoryObservation.from_probe(sample, own_working_set_bytes=own_ws,
-            observed_job_commit_bytes=peak, commit_accounting='whole-job-peak-conservative',
+            observed_job_commit_bytes=current_private, commit_accounting='job-member-current-private-sum',
             owned_monotonic_seconds=measured, job_limit_bytes=self.budget)
         request = module.BoundedMemoryRequest(self._adaptive_bootstrap_bytes,
                                              self._adaptive_bootstrap_bytes if admission else 0)
@@ -355,7 +382,10 @@ class PilotSupervisor:
             request=self._adaptive_request, requestCause=self._adaptive_request_cause,
             lastDecision=self._adaptive_decision, cleanupGraceSeconds=self._adaptive_cleanup_grace,
             lastObservation=self._adaptive_last_observation, lastJobUsage=self._adaptive_last_job_usage,
-            commitAccounting='whole-job-peak-conservative', physicalCreditBeforeSTARTBytes=0)
+            commitAccounting='job-member-current-private-sum', physicalCreditBeforeSTARTBytes=0,
+            lastCurrentPrivateSample=self._adaptive_last_current_private,
+            maximumObservedCurrentPrivateBytes=self._adaptive_max_current_private,
+            postExitCounterError=self._adaptive_postexit_counter_error)
         ack_path = self.run/'MEMORY_QUIESCED.json'
         def terminal_guard():
             now = self.clock()
@@ -553,7 +583,7 @@ class PilotSupervisor:
                 record['sources'].append(self.pin(ACCOUNTING_PATH))
                 self._accounting_source_pin = record['sources'][-1]
             if self.adaptive_memory:
-                record['sources'].extend(self.pin(path) for path in (ADAPTIVE_POLICY_PATH, PRESSURE_GATE_PATH))
+                record['sources'].extend(self.pin(path) for path in (ADAPTIVE_POLICY_PATH, PRESSURE_GATE_PATH, JOB_PRIVATE_PATH))
             log_args = list(CYCLES_ALLOCATION_LOG_ARGS) if self.cycles_allocation_log else []
             record['cyclesAllocationLog'] = dict(enabled=self.cycles_allocation_log, blenderArguments=log_args,
                                                 supervisorSource=record['sources'][0])

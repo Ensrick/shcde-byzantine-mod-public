@@ -56,6 +56,26 @@ def pin(path):
     return dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path))
 
 
+def retain_progress(path,destination):
+    """Keep exact prior checkpoint bytes if later publication outlives the Job."""
+    def bounded(source):
+        source=Path(source);before=source.stat()
+        need(0<before.st_size<=16*1024**2,'Bounded prior action progress required')
+        identity=lambda value:(value.st_dev,value.st_ino,value.st_size,value.st_mtime_ns)
+        with source.open('rb') as stream:
+            need(identity(os.fstat(stream.fileno()))==identity(before),'Progress identity changed')
+            raw=stream.read(16*1024**2+1)
+            need(identity(os.fstat(stream.fileno()))==identity(before),'Progress identity changed')
+        need(len(raw)==before.st_size and identity(source.stat())==identity(before),
+             'Prior action progress changed while retaining')
+        return raw
+    raw=bounded(path)
+    with Path(destination).open('xb') as stream:
+        stream.write(raw);stream.flush();os.fsync(stream.fileno())
+    need(bounded(path)==raw and bounded(destination)==raw,'Retained progress copy differs')
+    return dict(path=str(Path(destination).resolve()),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+
+
 def pinned(row):
     need(type(row) is dict and set(row)=={'path','bytes','sha256'},'Explicit owned provenance pin required')
     path=Path(row['path']).resolve()
@@ -140,7 +160,14 @@ def authorize_metadata_reference(hold,oracle):
              'Metadata HOLD input bytes or identity changed')
 
 
-def authorize_cooperative_memory(action_readback=False,metadata_oracle=None):
+def resident_window(action,max_phases):
+    need(type(action) is str and action in COUNTS and type(max_phases) is int and 1<=max_phases<=COUNTS[action],
+         'Exact action-bounded resident window required')
+    return dict(action=action,maxPhases=max_phases)
+
+
+def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
+                                 resident_phase_commits=False,action=None,max_phases=1):
     """Candidate role is intentionally unavailable until separately approved.
 
     A late pause can race with verified natural completion. The parent must
@@ -153,6 +180,13 @@ def authorize_cooperative_memory(action_readback=False,metadata_oracle=None):
     need(type(record) is dict and record.get('stage')=='adaptive-export-phase'
          and record.get('schema')=='cat-adaptive-export-phase-work-envelope/1',
          'Explicit adaptive single-phase export role required')
+    need(type(resident_phase_commits) is bool,'Resident phase commits require an exact bool')
+    if resident_phase_commits:
+        expected_window=resident_window(action,max_phases);declared_window=hold.get('residentWindow')
+        need(type(declared_window) is dict and set(declared_window)==set(expected_window)
+             and type(declared_window.get('maxPhases')) is int and declared_window==expected_window,
+             'Exact resident window CLI/HOLD authority required')
+    else:need('residentWindow' not in hold,'Resident window requires explicit worker selection')
     declared=hold.get('actionReadback',False)
     need(type(action_readback) is bool and type(declared) is bool and action_readback==declared,
          'Adaptive action readback selection must match exact HOLD boolean')
@@ -264,7 +298,7 @@ class ActionExporter:
     """One locked, finite contiguous window; caller supplies actual resources."""
     def __init__(self,catalog,action,bank,attempt,recipe,provenance,keys,*,capture_factory,
                  writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None,readback_factory=None,
-                 pressure_gate=None,metadata_finish=None):
+                 pressure_gate=None,metadata_finish=None,resident_phase_commits=False):
         self.item=json.loads(json.dumps(catalog_action(catalog,action)))
         need(readback_factory is None or (callable(readback_factory) and action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
@@ -284,6 +318,8 @@ class ActionExporter:
         self.capture_factory,self.writer_factory=capture_factory,writer_factory
         self.shadow_factory,self.phase_factory=shadow_factory,phase_factory
         self.verify_inputs=verify_inputs
+        need(type(resident_phase_commits) is bool,'Resident phase commits require an exact bool')
+        self.resident_phase_commits=resident_phase_commits
         self.pressure_gate=pressure_gate
         need(metadata_finish is None or isinstance(metadata_finish,MetadataFinalizer),'Explicit qualified metadata finalizer required')
         self.metadata_finish=metadata_finish
@@ -377,8 +413,12 @@ class ActionExporter:
         return done,value,before
 
     def run(self,max_phases):
-        need(type(max_phases) is int and 1<=max_phases<=4,'A finite1..4-phase window is required; production qualification is pending')
-        need(self.pressure_gate is None or max_phases==1,'Adaptive export requires exactly one phase per worker')
+        need(type(max_phases) is int and 1<=max_phases<=(self.item['phases'] if self.resident_phase_commits else 4),
+             'Finite action-bounded resident or original1..4-phase window required')
+        need(not self.resident_phase_commits or self.pressure_gate is not None,
+             'Resident phase commits require explicit cooperative supervision')
+        need(self.pressure_gate is None or max_phases==1 or self.resident_phase_commits,
+             'Adaptive export requires exactly one phase per worker')
         memory_yield=()
         if self.pressure_gate is not None:
             from pressure_gate import CooperativeMemoryYield,PressureGate
@@ -394,14 +434,21 @@ class ActionExporter:
                         for name in ('STOP','execution_policy_ledger.json')}
         capture=shadow=readback=None;writers={};errors=[];result=dict(complete=False,phase_begin=None,phase_end=None,
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
-        failure=None;new_progress=closure=None
+        failure=None;new_progress=closure=None;verified_stop=None;rows=[]
         if self.pressure_gate is not None:
             result['parent_completion_proof_required']=True
+        if self.resident_phase_commits:
+            result.update(resident_phase_commits=True,provisional_phases=[],
+                resident_window=resident_window(self.item['action'],max_phases),requested_window_complete=False)
         try:
             self._check();self.folder.mkdir(exist_ok=True)
             need(not (self.folder/'receipt.json').exists(),'Retain closed actions; this finite driver does not reopen them')
             self.verify_inputs('before-construction')
             done,old,before=self._resume();stop=min(done+max_phases,self.item['phases'])
+            verified_stop=done
+            if self.resident_phase_commits:
+                result.update(parent_closed_progress_before=retain_progress(self.folder/'progress.json',
+                        self.attempt/'PREVIOUS_PROGRESS.json') if old else None)
             result.update(phase_begin=done,phase_end=done)
             save(self.attempt/'RESUME.json',dict(progress=pin(self.folder/'progress.json') if old else None,
                  recipe=pin(self.folder/'recipe.json'),prefixes=before),exclusive=True)
@@ -421,6 +468,7 @@ class ActionExporter:
                 resume=pin(self.attempt/'RESUME.json'),source_guard_before=guard,
                 quality_equivalence_verified=False,full45minute_qualified=False)
             if self.readback_factory is not None: policy['readback_scope']='action-direct-v1'
+            if self.resident_phase_commits:policy['resident_window']=result['resident_window']
             save(self.attempt/'POLICY.json',policy,exclusive=True);policy_pin=pin(self.attempt/'POLICY.json')
             for key in self.keys: writers[key]=self.writer_factory(self.folder,key,done*8)
             prefix_state(self.folder,self.keys,done*8,expected=before,strict=True)
@@ -448,12 +496,22 @@ class ActionExporter:
                 rows.append(dict(phase=phase,source_frame=self.item['frames'][phase],seconds=time.monotonic()-started,
                                  spool_sha256=receipt['spool_sha256']))
                 result['phase_end']=phase+1
+                if self.resident_phase_commits:
+                    # These are durable observations, not public checkpoints.
+                    # Full source/cleanup verification and parent Job retirement
+                    # must still precede any credit for this prefix.
+                    provisional=self.attempt/('PHASE_'+str(phase).zfill(6)+'.json')
+                    save(provisional,dict(schema='cat-fast-resident-phase-provisional/1',
+                        phase_complete=True,phase_end=phase+1,source_frame=self.item['frames'][phase],
+                        policy=policy_pin,prefixes=prefixes,spool_sha256=receipt['spool_sha256'],
+                        caller_resources_closed=False,parent_completion_proof_required=True,
+                        quality_equivalence_verified=False,full45minute_qualified=False),exclusive=True)
+                    result['provisional_phases'].append(pin(provisional))
+                    verified_stop=phase+1
+                    new_progress=self._progress(verified_stop,prefixes,policy_pin)
             if readback is not None: readback.close()
             self._check();guard=self._guard(capture);self.verify_inputs('before-close')
-            new_progress=dict(schema='cat-fast-action-progress/1',complete=False,action=self.item['action'],
-                phases_done=stop,phases_total=self.item['phases'],producer_commit=self.provenance['source_ref'],
-                frozen_recipe_producer=CORE,source_frame=self.item['frames'][stop-1],fast_policy=policy_pin,
-                prefixes=prefixes,quality_equivalence_verified=False,full45minute_qualified=False)
+            new_progress=self._progress(stop,prefixes,policy_pin)
             if stop==self.item['phases']:
                 banks=[writer.finish(stop*8) for writer in writers.values()]
                 closure=dict(guard,status='CLOSED_FAST_ACTION_QUALITY_AND_RELEASE_PENDING',partial=False,
@@ -461,16 +519,34 @@ class ActionExporter:
                     phase_seconds=rows,release_gate_integration_pending=True,quality_equivalence_verified=False,
                     full45minute_qualified=False,installed=False)
             result.update(complete=True,policy=policy_pin,phase_seconds=rows,source_guard_after=guard)
+            if self.resident_phase_commits:result['requested_window_complete']=True
         except BaseException as error:
             result['error']=repr(error)
             if isinstance(error,memory_yield):
-                result.update(complete=False,yielded_for_memory=True,phase_end=result['phase_begin'])
+                result.update(complete=False,yielded_for_memory=True,
+                    phase_end=verified_stop if self.resident_phase_commits else result['phase_begin'])
             else:failure=error
         finally:
             # Native/resource cleanup is not interrupted. If a complete phase
             # finishes here after a late parent request, only the parent can
             # credit its transaction after proving normal process/Job closure.
             with self.pressure_gate.cleanup() if self.pressure_gate is not None else nullcontext():
+                if (self.resident_phase_commits and result.get('yielded_for_memory')
+                        and verified_stop is not None and verified_stop>result['phase_begin']):
+                    try:
+                        if readback is not None:readback.close()
+                        self._check();guard=self._guard(capture);self.verify_inputs('before-resident-yield-close')
+                        # Completion means the verified prefix transaction; the
+                        # originally requested window can remain incomplete.
+                        result.update(complete=True,requested_window_complete=verified_stop==stop,
+                            policy=policy_pin,phase_seconds=rows,source_guard_after=guard)
+                        if verified_stop==self.item['phases']:
+                            banks=[writer.finish(verified_stop*8) for writer in writers.values()]
+                            closure=dict(guard,status='CLOSED_FAST_ACTION_QUALITY_AND_RELEASE_PENDING',partial=False,
+                                producer=self.recipe,fast_policy=policy_pin,banks=banks,slots=verified_stop*8,
+                                phases=verified_stop,phase_seconds=rows,release_gate_integration_pending=True,
+                                quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
+                    except BaseException as error:errors.append('resident_prefix: '+repr(error))
                 readback_closed=readback is None
                 if readback is not None:
                     try:
@@ -519,10 +595,17 @@ class ActionExporter:
                     need(pin(self.lock)==self.lock_pin,'Do not release another writer lock')
                     self.lock.unlink()
             if result.get('yielded_for_memory') and not errors:
-                self.pressure_gate.acknowledge_cleanup(dict(complete=True,remaining_owned_resources=0,errors=[]),checkpoint=None)
+                checkpoint=pin(self.folder/'progress.json') if self.resident_phase_commits and result['complete'] else None
+                self.pressure_gate.acknowledge_cleanup(dict(complete=True,remaining_owned_resources=0,errors=[]),checkpoint=checkpoint)
         if failure is not None: raise failure
         if errors: raise RuntimeError('Owned action cleanup/input verification failed: '+repr(errors))
         return result
+
+    def _progress(self,stop,prefixes,policy_pin):
+        return dict(schema='cat-fast-action-progress/1',complete=False,action=self.item['action'],
+            phases_done=stop,phases_total=self.item['phases'],producer_commit=self.provenance['source_ref'],
+            frozen_recipe_producer=CORE,source_frame=self.item['frames'][stop-1],fast_policy=policy_pin,
+            prefixes=prefixes,quality_equivalence_verified=False,full45minute_qualified=False)
 
 
 def main(argv=None):
@@ -530,17 +613,25 @@ def main(argv=None):
     for name in ('start-token','bank','out','scratch','cache','dll','build-manifest','python'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--source-ref',required=True);parser.add_argument('--action',choices=COUNTS,required=True)
-    parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
+    parser.add_argument('--max-phases',type=int,choices=range(1,max(COUNTS.values())+1),required=True)
     parser.add_argument('--prefix-copy-manifest',type=Path)
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--cooperative-memory',action='store_true')
+    parser.add_argument('--resident-phase-commits',action='store_true')
     parser.add_argument('--metadata-oracle',type=Path)
     args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
     need(not args.action_readback or args.action=='lance_walk',
          'Opt-in action readback is restricted to the existing finite lance_walk gate')
-    need(not args.cooperative_memory or args.max_phases==1,'Adaptive export requires exactly one phase per worker')
+    need(not args.resident_phase_commits or args.cooperative_memory,
+         'Resident phase commits require explicit cooperative supervision')
+    if args.resident_phase_commits:resident_window(args.action,args.max_phases)
+    else:need(args.max_phases<=4,'Original finite1..4-phase window required')
+    need(not args.cooperative_memory or args.resident_phase_commits or args.max_phases==1,
+         'Adaptive export requires exactly one phase per worker')
     sys.path.insert(0,str(HERE))
     authority_options=dict(action_readback=args.action_readback)
+    if args.resident_phase_commits:
+        authority_options.update(resident_phase_commits=True,action=args.action,max_phases=args.max_phases)
     if args.metadata_oracle is not None:authority_options['metadata_oracle']=args.metadata_oracle
     if args.cooperative_memory:authorize_cooperative_memory(**authority_options)
     from material_probe import await_start
@@ -665,7 +756,7 @@ def main(argv=None):
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow'),
         phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
-        pressure_gate=pressure_gate,metadata_finish=metadata_finish,**options)
+        pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,**options)
     failure=None
     try:
         if metadata_option is not None:

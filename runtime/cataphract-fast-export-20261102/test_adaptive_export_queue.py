@@ -4,6 +4,7 @@ No actor, native process, Job, GPU query or pressure is launched. Shared proof
 internals belong to their actual authority's separate file/codec regressions.
 """
 from copy import deepcopy
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -121,6 +122,81 @@ class Fixture:
 
 
 class QueueTests(unittest.TestCase):
+    def test_measured_resident_above_three_gib_is_forecast_with_explicit_full_cap_commit(self):
+        report=completed(1);report.update(maximumObservedParent_peak_ws=3422179328,
+            finalJob=dict(peakJobCommitBytes=subject.JOB_BYTES+348160))
+        f=Fixture(self,[report,completed(2)]);f.free=10233712640
+        result=f.queue.run()
+        self.assertEqual((result['state'],result['completed_phases']),('COMPLETE',2))
+        self.assertEqual(result['reload_resident_target_bytes'],3422179328)
+        self.assertEqual(result['maximum_reported_job_peak_commit_bytes'],subject.JOB_BYTES+348160)
+        self.assertEqual(result['reload_commit_growth_bytes'],subject.JOB_BYTES)
+        self.assertEqual(result['reload_commit_forecast_kind'],'configured-hard-job-cap-new-allocation')
+        self.assertEqual([row['resident_gib'] for row in f.supervisors],[3.,3.])
+
+    def test_reload_uses_full_physical_and_commit_projection_boundaries_before_retry(self):
+        for kind in ('physical','commit'):
+            with self.subTest(kind=kind):
+                report=yielded();report.update(maximumObservedParent_peak_ws=3422179328,
+                    finalJob=dict(peakJobCommitBytes=subject.JOB_BYTES+348160))
+                f=Fixture(self,[report,completed(1)],target_phases=1)
+                f.free=10233712640  # Keep the unrelated physical dimension ample in commit case.
+                observe=f.observe;low=[];high=[]
+                def constrained():
+                    value=observe()
+                    if f.queue.attempts:
+                        deficient=len(low)<12
+                        (low if deficient else high).append(f.now)
+                        if kind=='physical':
+                            value=replace(value,available_physical_bytes=3422179328+17*GIB//4-(1 if deficient else 0))
+                        else:
+                            commit=subject.JOB_BYTES+17*GIB//4-(1 if deficient else 0)
+                            value=replace(value,process_available_commit_bytes=commit,
+                                system_available_commit_bytes=commit,system_commit_total_bytes=64*GIB-commit)
+                    return value
+                f.queue.observe_host=constrained
+                result=f.queue.run()
+                self.assertEqual(result['state'],'COMPLETE')
+                self.assertGreaterEqual(len(low),12);self.assertGreaterEqual(len(high),9)
+                launches=[value for name,value in f.log if name=='launch']
+                self.assertGreaterEqual(launches[1],high[0]+2.)
+                self.assertEqual(result['reload_commit_growth_bytes'],subject.JOB_BYTES)
+
+    def test_invalid_or_outside_bounded_resident_forecast_is_refused_without_clipping(self):
+        for resident in (True,0,-1,subject.JOB_BYTES+1):
+            with self.subTest(resident=resident):
+                report=completed(1);report['maximumObservedParent_peak_ws']=resident
+                f=Fixture(self,[report,completed(1)],target_phases=1)
+                with self.assertRaisesRegex(subject.AdaptiveExportQueueError,'bounded request envelope'):f.queue.run()
+                self.assertEqual(len(f.queue.attempts),1);self.assertFalse(f.proofs)
+        for peak in (True,0,-1,2**64):
+            with self.subTest(peak=peak):
+                report=completed(1);report['finalJob']['peakJobCommitBytes']=peak
+                f=Fixture(self,[report,completed(1)],target_phases=1)
+                with self.assertRaisesRegex(subject.AdaptiveExportQueueError,'reported historical'):f.queue.run()
+                self.assertEqual(len(f.queue.attempts),1);self.assertFalse(f.proofs)
+
+    def test_empty_parent_observation_uses_current_private_sum_tag_only_after_retirement(self):
+        f=Fixture(self,target_phases=1)
+        self.assertEqual((f.queue.reload_resident_bytes,f.queue.reload_commit_bytes),
+                         (subject.BOOTSTRAP_BYTES,subject.BOOTSTRAP_BYTES))
+        f.queue.observe_host=None
+        calls=[]
+        def snapshot():
+            calls.append(True)
+            return dict(schema='cat-native-memory-probe/1',totalPhysical=32*GIB,availablePhysical=9*GIB,
+                processCommitLimit=64*GIB,processAvailableCommit=29*GIB,systemCommitLimit=64*GIB,
+                systemAvailableCommit=29*GIB,systemCommitTotal=35*GIB,monotonicSeconds=f.now-.02,
+                querySeconds=.01,scopeProcessCount=100)
+        f.queue._probe=NS(snapshot=snapshot)
+        value=f.queue._observe()
+        self.assertEqual(value.commit_accounting,'job-member-current-private-sum')
+        self.assertEqual(f.queue.reload_commit_forecast_kind,'bounded-bootstrap-increment')
+        self.assertEqual((value.own_working_set_bytes,value.observed_job_commit_bytes),(0,0))
+        f.queue._closure_pending=True
+        with self.assertRaisesRegex(subject.AdaptiveExportQueueError,'positively retired'):f.queue._observe()
+        self.assertEqual(len(calls),1)
+
     def test_metadata_oracle_default_omits_capability_arg_and_never_qualifies(self):
         import metadata_option
         f=Fixture(self,[completed(1)],target_phases=1)
@@ -205,7 +281,7 @@ class QueueTests(unittest.TestCase):
         self.assertEqual((f.queue.done,len(f.queue.attempts)),(1,2))
         self.assertEqual(f.queue.proof,f.proofs[0]);self.assertEqual(len(f.proofs),1)
         self.assertEqual((f.queue.reload_resident_bytes,f.queue.reload_commit_bytes),
-                         (subject.BOOTSTRAP_BYTES,subject.BOOTSTRAP_BYTES))
+                         (subject.BOOTSTRAP_BYTES,subject.JOB_BYTES))
 
     def test_fatal_report_stop_deadline_or_nonzero_precedes_overforecast(self):
         for reason,code in (('owned-stop',0),('pilot-timeout',0),('native-worker-failed',23)):
@@ -250,14 +326,14 @@ class QueueTests(unittest.TestCase):
         launches=[v for k,v in f.log if k=='launch']
         self.assertGreaterEqual(launches[1],high_samples[0]+2.)
         self.assertEqual(result['reload_resident_target_bytes'],int(2.6*GIB))
-        self.assertEqual(result['reload_commit_growth_bytes'],int(2.6*GIB))
+        self.assertEqual(result['reload_commit_growth_bytes'],subject.JOB_BYTES)
 
     def test_measured_forecasts_never_lower_and_overforecast_does_not_silently_clip(self):
-        for change in (dict(maximumObservedParent_peak_ws=subject.RESIDENT_BYTES+1),
-                       dict(finalJob=dict(peakJobCommitBytes=subject.JOB_BYTES+1))):
+        for change in (dict(maximumObservedParent_peak_ws=subject.JOB_BYTES+1),
+                       dict(finalJob=dict(peakJobCommitBytes=-1))):
             report=completed(1);report.update(change)
             f=Fixture(self,[report,completed(1)],target_phases=1)
-            with self.assertRaisesRegex(subject.AdaptiveExportQueueError,'qualified'):f.queue.run()
+            with self.assertRaises(subject.AdaptiveExportQueueError):f.queue.run()
             self.assertEqual(len(f.queue.attempts),1)
 
     def test_initial_early_yield_mints_zero_credit_authority_then_resumes_same_phase(self):
@@ -414,7 +490,7 @@ class QueueTests(unittest.TestCase):
         result=f.queue.run()
         self.assertEqual((result['state'],result['completed_phases']),('COMPLETE',1))
         self.assertEqual(result['reload_resident_target_bytes'],int(2.6*GIB))
-        self.assertEqual(result['reload_commit_growth_bytes'],int(2.7*GIB))
+        self.assertEqual(result['reload_commit_growth_bytes'],subject.JOB_BYTES)
         self.assertFalse(f.supervisors or f.log)
 
     def test_global_stop_relay_reaches_only_active_owned_attempt(self):

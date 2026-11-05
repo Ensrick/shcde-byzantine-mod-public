@@ -3,7 +3,7 @@ from dataclasses import replace
 import unittest
 
 from adaptive_memory import (AdaptiveMemoryPolicy, AdaptiveMemorySettings, BoundedMemoryRequest,
-    GIB, MAX_JOB_BYTES, MemoryMode, MemoryObservation)
+    CURRENT_PRIVATE_ACCOUNTING, GIB, MAX_JOB_BYTES, MemoryMode, MemoryObservation)
 
 
 class FakeClock:
@@ -108,13 +108,36 @@ class AdaptiveMemoryTests(unittest.TestCase):
         self.assertEqual(decision.projected_job_commit_bytes, 160*2**20)
         self.assertTrue(decision.restart_required)
 
-    def test_peak_charge_cannot_be_credited_after_resident_release_or_regress(self):
+    def test_falling_current_private_is_valid_with_unchanged_high_historical_peak_audit(self):
         request = BoundedMemoryRequest(64*2**20, 64*2**20)
-        self.decide(request=request, owned=64*2**20, job=MAX_JOB_BYTES-32*2**20)
-        decision = self.decide(request=request, owned=0, job=MAX_JOB_BYTES-32*2**20)
-        self.assertFalse(decision.allowed)
-        self.assertEqual(decision.projected_job_commit_bytes, MAX_JOB_BYTES+32*2**20)
-        self.assertTrue(self.decide(request=request, owned=0, job=0).fatal)
+        historical_peak = MAX_JOB_BYTES+348160
+        # The supervisor retains the historical peak outside the policy input.
+        # Current PrivateUsage is allowed to fall after allocations are freed.
+        for current in (3*GIB, 2*GIB, 0):
+            audit = dict(current_private_bytes=current, historical_job_peak_bytes=historical_peak)
+            decision = self.decide(request=request, owned=0, job=audit['current_private_bytes'])
+            self.assertTrue(decision.allowed)
+            self.assertEqual(decision.projected_job_commit_bytes,current+request.commit_growth_bytes)
+            self.assertEqual(audit['historical_job_peak_bytes'],MAX_JOB_BYTES+348160)
+
+    def test_current_private_and_full_growth_job_boundary_are_still_enforced(self):
+        growth = 64*2**20
+        request = BoundedMemoryRequest(0,growth)
+        for delta,mode in ((0,MemoryMode.RUN),(1,MemoryMode.WAIT)):
+            decision = self.decide(policy=AdaptiveMemoryPolicy(),request=request,
+                job=MAX_JOB_BYTES-growth+delta)
+            self.assertEqual(decision.mode,mode)
+            self.assertEqual(decision.projected_job_commit_bytes,MAX_JOB_BYTES+delta)
+        self.assertEqual(self.decide(policy=AdaptiveMemoryPolicy(),request=BoundedMemoryRequest(0,0),
+            job=MAX_JOB_BYTES+1).reason,'critical-pressure-or-job-cap')
+
+    def test_current_private_and_WS_never_reduce_required_commit_growth(self):
+        request = BoundedMemoryRequest(11*GIB//4,GIB//2)
+        for current in (3*GIB,2*GIB):
+            decision=self.decide(request=request,owned=5*GIB//2,job=current)
+            self.assertTrue(decision.allowed)
+            self.assertEqual(decision.projected_job_commit_bytes,current+GIB//2)
+            self.assertEqual(decision.projected_available_commit_bytes,12*GIB-GIB//2)
 
     def test_job_limit_cannot_change_within_policy_lifetime(self):
         request = BoundedMemoryRequest(64*2**20, 64*2**20)
@@ -167,20 +190,24 @@ class AdaptiveMemoryTests(unittest.TestCase):
         for changed in (dict(job_limit_bytes=MAX_JOB_BYTES+1), dict(job_limit_bytes=0),
                 dict(scope_process_count=1), dict(system_available_commit_bytes=1),
                 dict(available_physical_bytes=33*GIB), dict(own_working_set_bytes=True),
-                dict(commit_accounting="current-unqualified")):
+                dict(commit_accounting="current-unqualified"),dict(commit_accounting="whole-job-peak-conservative"),
+                dict(commit_accounting=None),dict(commit_accounting=True)):
             with self.assertRaises(ValueError): replace(sample, **changed)
 
     def test_native_sample_adapter_detaches_and_preserves_counter_meaning(self):
         raw = dict(schema="cat-native-memory-probe/1", totalPhysical=32*GIB, availablePhysical=7*GIB,
             processCommitLimit=64*GIB, processAvailableCommit=12*GIB, systemCommitLimit=64*GIB,
             systemAvailableCommit=12*GIB, systemCommitTotal=52*GIB, monotonicSeconds=9.95,
-            querySeconds=.01, scopeProcessCount=400)
-        sample = MemoryObservation.from_probe(raw, own_working_set_bytes=0, observed_job_commit_bytes=0,
+            querySeconds=.01, scopeProcessCount=400,historicalJobPeakBytes=MAX_JOB_BYTES+348160)
+        sample = MemoryObservation.from_probe(raw, own_working_set_bytes=0, observed_job_commit_bytes=2*GIB,
             owned_monotonic_seconds=9.98, job_limit_bytes=128*2**20,
-            commit_accounting="whole-job-peak-conservative")
+            commit_accounting=CURRENT_PRIVATE_ACCOUNTING)
         raw["availablePhysical"] = 0
         self.assertEqual(sample.available_physical_bytes, 7*GIB)
         self.assertEqual(sample.job_limit_bytes, 128*2**20)
+        self.assertEqual(sample.observed_job_commit_bytes,2*GIB)
+        self.assertEqual(sample.commit_accounting,'job-member-current-private-sum')
+        self.assertNotIn('historicalJobPeakBytes',sample.__dict__)
 
 
 if __name__ == "__main__": unittest.main()

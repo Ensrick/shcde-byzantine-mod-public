@@ -154,6 +154,8 @@ class AdaptiveExportQueue:
         self.proof=deepcopy(closed_checkpoint_proof)
         self.done,self.attempts,self.wait_seconds=0,[],0.
         self.reload_resident_bytes=self.reload_commit_bytes=BOOTSTRAP_BYTES
+        self.reload_commit_forecast_kind='bounded-bootstrap-increment'
+        self.maximum_reported_job_peak_bytes=0
         self.state,self.events,self._probe='READY',[],None
         self._closure_pending=False
         self.policy=AdaptiveMemoryPolicy()
@@ -201,6 +203,8 @@ class AdaptiveExportQueue:
             action=self.action,target_phases=self.target,completed_phases=self.done,attempt_phase_window=ATTEMPT_PHASES,
             closed_checkpoint_proof=deepcopy(self.proof),attempts=deepcopy(self.attempts),wait_seconds=self.wait_seconds,
             reload_resident_target_bytes=self.reload_resident_bytes,reload_commit_growth_bytes=self.reload_commit_bytes,
+            reload_commit_forecast_kind=self.reload_commit_forecast_kind,
+            maximum_reported_job_peak_commit_bytes=self.maximum_reported_job_peak_bytes,
             closure_pending=self._closure_pending,
             events=deepcopy(self.events),complete=self.state=='COMPLETE',installed=False,full45minute_qualified=False,
             qualification_only=True,resident_multiphase_worker_pending=True,full17action_routing_pending=True)
@@ -215,12 +219,13 @@ class AdaptiveExportQueue:
         return value
 
     def _observe(self):
+        need(not self._closure_pending,'Idle memory observation requires positively retired owned attempts')
         if self.observe_host is not None:return self.observe_host()
         from supervise import MemoryProbe
         if self._probe is None:self._probe=MemoryProbe()
         sample=self._probe.snapshot()
         return MemoryObservation.from_probe(sample,own_working_set_bytes=0,observed_job_commit_bytes=0,
-            owned_monotonic_seconds=self.clock(),job_limit_bytes=JOB_BYTES,commit_accounting='whole-job-peak-conservative')
+            owned_monotonic_seconds=self.clock(),job_limit_bytes=JOB_BYTES,commit_accounting='job-member-current-private-sum')
 
     def _wait(self):
         # Called only before any launch or after _accept proved actual closure.
@@ -328,17 +333,20 @@ class AdaptiveExportQueue:
         self._emit('CHECKPOINTED');return True
 
     def _reload_forecast(self,report):
-        # Retired-process peaks describe the NEXT cold reload's growth from
-        # absent child/Job zero. They are never current WS or memory credits.
+        # Physical reload uses the full measured WS forecast. The configured
+        #3GiB admission estimate is not a hard WS limit. Commit reload charges
+        # a NEW full configured Job cap from absent ownership, not a measured
+        # or clipped historical peak and never a current-memory credit.
         resident=report.get('maximumObservedParent_peak_ws')
         final=report.get('finalJob')
         commit=final.get('peakJobCommitBytes') if type(final) is dict else None
-        need(type(resident) is int and 0<resident<=RESIDENT_BYTES,
-             'Observed reload peak WS exceeds or lacks the qualified3GiB forecast; review required')
-        need(type(commit) is int and 0<commit<=JOB_BYTES,
-             'Observed reload whole-Job peak exceeds or lacks the qualified hard cap')
+        need(type(resident) is int and 0<resident<=JOB_BYTES,
+             'Observed reload peak WS exceeds or lacks the bounded request envelope; review required')
+        need(type(commit) is int and 0<commit<=2**64-1,'Invalid reported historical whole-Job peak')
         self.reload_resident_bytes=max(self.reload_resident_bytes,resident)
-        self.reload_commit_bytes=max(self.reload_commit_bytes,commit)
+        self.maximum_reported_job_peak_bytes=max(self.maximum_reported_job_peak_bytes,commit)
+        self.reload_commit_bytes=JOB_BYTES
+        self.reload_commit_forecast_kind='configured-hard-job-cap-new-allocation'
 
     def run(self):
         need(self.state=='READY','Queue can run only once')

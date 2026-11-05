@@ -12,6 +12,7 @@ import math
 
 GIB = 2**30
 MAX_JOB_BYTES = 21*2**28
+CURRENT_PRIVATE_ACCOUNTING = "job-member-current-private-sum"
 
 
 def _integer(value, name, *, positive=False):
@@ -65,6 +66,14 @@ class AdaptiveMemorySettings:
 
 @dataclass(frozen=True)
 class MemoryObservation:
+    """Fresh host counters and current private usage of exact owned Job members.
+
+    The legacy observed_job_commit_bytes name holds the sequential sum of
+    PROCESS_MEMORY_COUNTERS_EX.PrivateUsage, not exact atomic kernel Job charge.
+    Stable membership and freshness are caller proofs. Historical Job peak is
+    audit-only and is never supplied as current usage. The OS hard cap remains
+    separately enforced; this planning estimate does not replace it.
+    """
     total_physical_bytes: int
     available_physical_bytes: int
     process_commit_limit_bytes: int
@@ -79,7 +88,7 @@ class MemoryObservation:
     owned_monotonic_seconds: float
     job_limit_bytes: int = MAX_JOB_BYTES
     scope_process_count: int = 100
-    commit_accounting: str = "whole-job-peak-conservative"
+    commit_accounting: str = CURRENT_PRIVATE_ACCOUNTING
 
     def __post_init__(self):
         for name in ("total_physical_bytes", "process_commit_limit_bytes", "system_commit_limit_bytes", "job_limit_bytes"):
@@ -96,17 +105,19 @@ class MemoryObservation:
                 or self.system_available_commit_bytes != self.system_commit_limit_bytes-self.system_commit_total_bytes
                 or self.job_limit_bytes > MAX_JOB_BYTES or self.scope_process_count < 100):
             raise ValueError("Incoherent whole-host/owned-job counters")
-        if type(self.commit_accounting) is not str or self.commit_accounting != "whole-job-peak-conservative":
-            raise ValueError("Qualified whole-Job peak accounting required")
+        if type(self.commit_accounting) is not str or self.commit_accounting != CURRENT_PRIVATE_ACCOUNTING:
+            raise ValueError("Qualified current Job-member private-sum accounting required")
 
     @classmethod
     def from_probe(cls, sample, *, own_working_set_bytes, observed_job_commit_bytes,
                    owned_monotonic_seconds, commit_accounting, job_limit_bytes=MAX_JOB_BYTES):
         """Adapter for existing MemoryProbe data; invalid input raises, never admits.
 
-        The caller supplies a qualified whole-Job peak, conservatively charged
-        in full, and fresh owned WS separately. Before Job creation, charge zero.
-        Neither peak nor WS is subtracted from the requested commit growth.
+        The caller supplies fresh current private bytes for the exact Job
+        members and owned WS separately. A verified empty Job is zero. The
+        private sum is not exact kernel Job charge; the hard OS cap is external.
+        Neither prior peak, current private usage nor WS is subtracted from
+        the requested commit growth.
         """
         if type(sample) is not dict or sample.get("schema") != "cat-native-memory-probe/1":
             raise ValueError("Invalid native memory sample")
@@ -134,6 +145,10 @@ class BoundedMemoryRequest:
 
 @dataclass(frozen=True)
 class PressureDecision:
+    """Legacy projected_job_commit_bytes is private-sum plus full growth.
+
+    This planning forecast is not an atomic kernel Job accounting measurement.
+    """
     mode: MemoryMode
     reason: str
     physical_growth_bytes: int = 0
@@ -162,7 +177,7 @@ class AdaptiveMemoryPolicy:
         self._pressured = False
         self._recovery_since = None
         self._last_now = self._last_host = self._last_owned = None
-        self._last_job_peak = self._job_limit = None
+        self._job_limit = None
         self._fatal_reason = None
 
     def _critical(self, reason):
@@ -207,14 +222,12 @@ class AdaptiveMemoryPolicy:
         if (self._last_host is not None and o.observed_monotonic_seconds <= self._last_host
                 or self._last_owned is not None and o.owned_monotonic_seconds <= self._last_owned):
             return self._critical("reused-or-regressed-telemetry")
-        if self._last_job_peak is not None and o.observed_job_commit_bytes < self._last_job_peak:
-            return self._critical("job-peak-regressed")
         if self._job_limit is not None and o.job_limit_bytes != self._job_limit:
             return self._critical("job-limit-changed")
         if self._last_now is not None and now-self._last_now > s.max_sample_age_seconds:
             self._recovery_since = None  # Unobserved time cannot establish recovery dwell.
         self._last_now, self._last_host, self._last_owned = now, o.observed_monotonic_seconds, o.owned_monotonic_seconds
-        self._last_job_peak, self._job_limit = o.observed_job_commit_bytes, o.job_limit_bytes
+        self._job_limit = o.job_limit_bytes
         commit_free = min(o.process_available_commit_bytes, o.system_available_commit_bytes)
         if (o.available_physical_bytes < s.physical_critical_bytes or commit_free < s.commit_critical_bytes
                 or o.observed_job_commit_bytes > o.job_limit_bytes):

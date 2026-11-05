@@ -7,6 +7,7 @@ No command here installs art, opens the desktop or qualifies rendering quality.
 import argparse
 import ast
 from copy import deepcopy
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -47,6 +48,29 @@ def state(path):
     return dict(bytes=value.st_size,mtime_ns=value.st_mtime_ns,inode=value.st_ino,device=value.st_dev,links=value.st_nlink)
 
 
+@dataclass(frozen=True)
+class ResidentWindow:
+    """Explicit finite window within one canonical action; never live credit."""
+    action:str
+    max_phases:int
+
+    def __post_init__(self):
+        from action_export import COUNTS
+        need(type(self.action)is str and self.action in COUNTS and type(self.max_phases)is int
+             and 1<=self.max_phases<=COUNTS[self.action],'Resident window must fit one frozen action')
+
+    @property
+    def record(self):return dict(action=self.action,maxPhases=self.max_phases)
+
+    @classmethod
+    def read(cls,record):
+        need(type(record)is dict and set(record)=={'action','maxPhases'},'Exact resident window descriptor required')
+        return cls(record['action'],record['maxPhases'])
+
+    def authorize(self,hold):
+        need(ResidentWindow.read(hold.get('residentWindow'))==self,'Exact released resident window authority required')
+
+
 class ClosedFastCheckpoint:
     """Parent-only closed credit; snapshots never point at mutable progress.
 
@@ -69,7 +93,7 @@ class ClosedFastCheckpoint:
             need(all(actual.get(k)==row.get(k) for k in ('bytes','sha256')),'Closed FAST source bytes changed')
 
     @staticmethod
-    def _retired(report,source_ref,bank,action,verify_source,*,yielded=False):
+    def _retired(report,source_ref,bank,action,verify_source,*,yielded=False,resident_window=None):
         need(report.get('schema')=='cat-fast-pilot-supervision/1'
              and type(report.get('pid')) is int and report['pid']>0
              and type(report.get('exitCode')) is int and report['exitCode']==0
@@ -82,14 +106,18 @@ class ClosedFastCheckpoint:
                  and report.get('parentCompletionProofRequired') is True and report.get('adaptiveYielded') is False)
         cooperative=(report.get('state')=='YIELDED_FOR_MEMORY' and report.get('reason')=='adaptive-memory-yield'
                      and report.get('adaptiveYielded') is True)
-        need(cooperative if yielded else normal or pending,'Exact natural completion or explicit zero-credit yield required')
+        need(cooperative if yielded else normal or pending or resident_window is not None and cooperative,
+             'Exact natural completion or explicit verified cooperative yield required')
         need(report.get('bankWriter') is True and report.get('workerRuntime')=='blender'
              and report.get('blenderThreads')==2 and report.get('hardJobCommitLimitBytes')==MAX_JOB_BYTES
              and report.get('workEnvelope',{}).get('stage')=='adaptive-export-phase',
              'Exact adaptive export supervisor role required')
         argv=report.get('argv');need(type(argv) is list and str(WORKER) in argv,'Exact supervised FAST worker required')
-        for flag,value in (('--source-ref',source_ref),('--bank',str(bank)),('--action',action),('--max-phases','1')):
+        maximum=1 if resident_window is None else resident_window.max_phases
+        for flag,value in (('--source-ref',source_ref),('--bank',str(bank)),('--action',action),('--max-phases',str(maximum))):
             need(argv.count(flag)==1 and argv[argv.index(flag)+1]==value,'Supervised FAST arguments changed')
+        need(argv.count('--resident-phase-commits')==(0 if resident_window is None else 1),
+             'Explicit resident supervision flag differs')
         need(argv.count('--cooperative-memory')==1 and argv.count('--out')==1,'Cooperative one-phase worker required')
         sources=report.get('sources');need(type(sources) is list,'Supervisor source pins required')
         by_path={row['path']:row for row in sources}
@@ -101,14 +129,14 @@ class ClosedFastCheckpoint:
         return Path(argv[argv.index('--out')+1]).resolve()
 
     @classmethod
-    def _zero(cls,bank,action,source_ref,supervision,verify_source):
+    def _zero(cls,bank,action,source_ref,supervision,verify_source,*,resident_window=None):
         import action_export as driver
         bank=Path(bank).resolve();folder=bank/action
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS
              and set(p.name for p in bank.iterdir())=={action} and not (folder/'progress.json').exists(),
              'Zero-credit yield requires no progress or unknown bank files/lock')
         report=driver.pinned(supervision)
-        attempt=cls._retired(report,source_ref,bank,action,verify_source,yielded=True)
+        attempt=cls._retired(report,source_ref,bank,action,verify_source,yielded=True,resident_window=resident_window)
         supervisor_root=Path(supervision['path']).parent
         need(attempt.is_relative_to(supervisor_root) and attempt!=supervisor_root,
              'Worker output must belong below its actual supervisor root')
@@ -121,6 +149,9 @@ class ClosedFastCheckpoint:
         recipe_pin=driver.pin(folder/'recipe.json');recipe=driver.pinned(recipe_pin)
         policy_pin=driver.pin(attempt/'POLICY.json');policy=driver.pinned(policy_pin)
         completion_pin=driver.pin(attempt/'END.json');completion=driver.pinned(completion_pin)
+        if resident_window is not None:
+            need(policy.get('resident_window')==completion.get('resident_window')==resident_window.record,
+                 'Zero-credit resident window differs')
         item=driver.catalog_action(driver.read(driver.FROZEN/'inputs.json'),action)
         frozen=driver.pinned(recipe['frozen_recipe']);keys=tuple(recipe.get('keys',()))
         need(recipe.get('schema')=='cat-fast-destination-recipe/1' and len(keys)==len(set(keys))==80
@@ -180,8 +211,85 @@ class ClosedFastCheckpoint:
             files.extend((data,index))
         return files
 
+    @staticmethod
+    def _prefixes(folder,keys,cuts,done,terminal):
+        """Read index rows once for all provisional cuts; payloads verify later."""
+        cuts=set(cuts);result={cut:{}for cut in cuts}
+        for key in keys:
+            path=folder/(key+('.bin.idx'if terminal else'.idx.partial'))
+            with path.open('rb')as stream:
+                if terminal:need(stream.read(8)==struct.pack('<4sI',b'CIX1',done*8),'Resident final CIX count differs')
+                digest=hashlib.sha256();end=0
+                if 0 in cuts:result[0][key]=dict(slots=0,data_bytes=0,index_sha256=digest.hexdigest())
+                for slot in range(done*8):
+                    row=stream.read(44);need(len(row)==44,'Resident index prefix truncated')
+                    offset,length=struct.unpack('<qI',row[:12])
+                    need(offset==end and 8<=length<=64*1024**2,'Resident index range differs')
+                    end+=length;digest.update(row)
+                    cut=(slot+1)//8
+                    if (slot+1)%8==0 and cut in cuts:
+                        result[cut][key]=dict(slots=slot+1,data_bytes=end,index_sha256=digest.hexdigest())
+        return result
+
     @classmethod
-    def _inspect(cls,bank,action,source_ref,supervision,verify_source):
+    def _resident(cls,folder,keys,item,progress,policy,completion,report,supervision,attempt,window):
+        import action_export as driver
+        done=progress['phases_done'];begin=completion.get('phase_begin')
+        need(type(begin)is int and 0<=begin<done and done-begin<=window.max_phases
+             and window.action==item['action'] and policy.get('resident_window')==completion.get('resident_window')==window.record,
+             'Exact resident requested/closed window required')
+        stop=min(begin+window.max_phases,item['phases'])
+        need(completion.get('requested_window_complete')is(done==stop),'Resident requested-window completion differs')
+        cap=report.get('bankCapabilityBeforeStart')
+        need(type(cap)is dict and cap.get('resident_window')==window.record
+             and cap.get('source_ref')==policy['source_ref'] and cap.get('action')==item['action']
+             and cap.get('bank')==str(folder.parent) and cap.get('max_phases')==window.max_phases
+             and cap.get('bank_proof',{}).get('phase_begin')==begin
+             and cap.get('bank_proof',{}).get('phase_end')==stop,
+             'Resident begin/end must match actual preSTART capability')
+        content={k:v for k,v in cap.items()if k!='sha256'}
+        need(cap.get('sha256')==hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+             and report.get('startToken',{}).get('bankCapabilitySha256')==cap['sha256'],
+             'Resident preSTART capability hash binding differs')
+        resume_pin=policy.get('resume');resume=driver.pinned(resume_pin)
+        need(Path(resume_pin['path'])==attempt/'RESUME.json' and set(resume)=={'progress','recipe','prefixes'}
+             and resume['recipe']==policy['recipe'],'Exact resident starting-prefix receipt required')
+        need((begin==0 and resume['progress']is None) or
+             (begin>0 and type(resume['progress'])is dict and resume['progress'].get('path')==str(folder/'progress.json')),
+             'Resident starting progress identity differs')
+        receipts=cls._prefixes(folder,keys,range(begin,done+1),done,done==item['phases'])
+        need(resume['prefixes']==receipts[begin] and progress['prefixes']==receipts[done],
+             'Resident closed/start prefix differs from native indices')
+        rows=completion.get('provisional_phases')
+        need(type(rows)is list and len(rows)==done-begin,'All resident provisional phase receipts required')
+        files=[Path(resume_pin['path'])]
+        for phase,record in zip(range(begin,done),rows):
+            path=attempt/('PHASE_'+str(phase).zfill(6)+'.json')
+            need(record.get('path')==str(path),'Resident provisional receipt belongs to another attempt')
+            row=driver.pinned(record)
+            need(row.get('schema')=='cat-fast-resident-phase-provisional/1' and row.get('phase_complete')is True
+                 and row.get('phase_end')==phase+1 and row.get('source_frame')==item['frames'][phase]
+                 and row.get('policy')==progress['fast_policy'] and row.get('prefixes')==receipts[phase+1]
+                 and row.get('caller_resources_closed')is False and row.get('parent_completion_proof_required')is True,
+                 'Resident provisional observation differs; no live credit')
+            files.append(path)
+        cooperative=report.get('state')=='YIELDED_FOR_MEMORY'
+        need(cooperative is(completion.get('yielded_for_memory')is True),'Resident cooperative completion status differs')
+        need(cooperative or done==stop,'Natural resident completion must close the whole requested window')
+        if cooperative:
+            supervisor_root=Path(supervision['path']).parent
+            ack_path=supervisor_root/'MEMORY_QUIESCED.json';ack_pin=driver.pin(ack_path);ack=driver.pinned(ack_pin)
+            adaptive=report.get('adaptiveMemory',{})
+            need(ack==adaptive.get('acknowledgment') and ack_pin['sha256']==adaptive.get('acknowledgmentSha256')
+                 and ack.get('session')==adaptive.get('session') and ack.get('pid')==report['pid']
+                 and ack.get('checkpoint')==driver.pin(folder/'progress.json') and ack.get('cleanup_report')==
+                 dict(complete=True,remaining_owned_resources=0,errors=[]),
+                 'Actual resident closed-prefix cleanup acknowledgment required')
+            files.append(ack_path)
+        return files
+
+    @classmethod
+    def _inspect(cls,bank,action,source_ref,supervision,verify_source,*,resident_window=None):
         import action_export as driver
         bank=Path(bank).resolve();folder=bank/action
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS
@@ -211,17 +319,21 @@ class ClosedFastCheckpoint:
         cls._sources(policy.get('source_files'),source_ref,verify_source)
         need(completion.get('complete') is True and completion.get('cleanup_errors')==[]
              and completion.get('source_ref')==source_ref and completion.get('action')==action
-             and completion.get('phase_end')==done and completion.get('phase_begin')==done-1
+             and completion.get('phase_end')==done
+             and (resident_window is not None or completion.get('phase_begin')==done-1)
              and completion.get('policy')==progress['fast_policy'],'Complete guarded one-phase END required')
         guard=completion.get('source_guard_after',{})
         need(guard.get(driver.GUARD) is True and guard.get('source')==item,'Closed native source guard required')
         report=driver.pinned(supervision)
-        attempt=cls._retired(report,source_ref,bank,action,verify_source)
+        attempt=cls._retired(report,source_ref,bank,action,verify_source,resident_window=resident_window)
         supervisor_root=Path(supervision['path']).parent
         need(attempt.is_relative_to(supervisor_root) and attempt!=supervisor_root,
              'Worker output must belong below its actual supervisor root')
         need(Path(progress['fast_completion']['path']).parent==attempt
              and Path(progress['fast_policy']['path']).parent==attempt,'Progress belongs to another supervised attempt')
+        resident_files=[]
+        if resident_window is not None:
+            resident_files=cls._resident(folder,keys,item,progress,policy,completion,report,supervision,attempt,resident_window)
         allowed={'recipe.json','progress.json'}|{key+suffix for key in keys for suffix in
             (('.bin','.bin.idx') if terminal else ('.bin.partial','.idx.partial'))}
         if terminal:
@@ -232,28 +344,32 @@ class ClosedFastCheckpoint:
         else:need(progress.get('complete') is False,'Incomplete phase progress must remain partial')
         need({p.name for p in folder.iterdir()}==allowed,'Unknown or half-finalized native action domain')
         files=cls._streams(folder,keys,done,progress['prefixes'],terminal)
+        files.extend(resident_files)
         files.extend(Path(row['path']) for row in (supervision,recipe_pin,recipe['frozen_recipe'],
             progress['fast_policy'],progress['fast_completion']))
         if terminal:files.append(folder/'receipt.json')
         return dict(progress=progress,done=done,terminal=terminal,files=files,file_domain=sorted(allowed),recipe=recipe_pin)
 
     @classmethod
-    def mint(cls,path,*,bank,action,source_ref,supervision,verify_source=committed):
+    def mint(cls,path,*,bank,action,source_ref,supervision,verify_source=committed,resident_window=None):
         return cls._mint(path,bank=bank,action=action,source_ref=source_ref,supervision=supervision,
-                         verify_source=verify_source,zero=False)
+                         verify_source=verify_source,zero=False,resident_window=resident_window)
 
     @classmethod
-    def mint_yield(cls,path,*,bank,action,source_ref,supervision,verify_source=committed):
+    def mint_yield(cls,path,*,bank,action,source_ref,supervision,verify_source=committed,resident_window=None):
         return cls._mint(path,bank=bank,action=action,source_ref=source_ref,supervision=supervision,
-                         verify_source=verify_source,zero=True)
+                         verify_source=verify_source,zero=True,resident_window=resident_window)
 
     @classmethod
-    def _mint(cls,path,*,bank,action,source_ref,supervision,verify_source,zero):
+    def _mint(cls,path,*,bank,action,source_ref,supervision,verify_source,zero,resident_window):
         import action_export as driver
         path=Path(path).resolve();bank=Path(bank).resolve();supervision=driver.pin(supervision)
         need(path.is_relative_to(WORK) and path!=WORK and not path.is_relative_to(bank),
              'Fresh parent proof must live outside its mutable bank')
-        inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,supervision,verify_source)
+        need(resident_window is None or type(resident_window)is ResidentWindow and resident_window.action==action,
+             'Typed resident proof window/action required')
+        options={} if resident_window is None else dict(resident_window=resident_window)
+        inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,supervision,verify_source,**options)
         snapshot=path.with_name(path.name+'.progress.json')
         with snapshot.open('xb') as stream:
             stream.write(json.dumps(inspected['progress'],indent=2,allow_nan=False).encode() if zero
@@ -264,16 +380,27 @@ class ClosedFastCheckpoint:
             worker_sha256=driver.sha(WORKER),supervision=supervision,progress_snapshot=driver.pin(snapshot),
             policy=progress['fast_policy'],completion=progress['fast_completion'],recipe=inspected['recipe'],
             prefixes=progress['prefixes'])
+        if resident_window is not None:
+            body.update(mode='resident-zero-credit-yield' if zero else'resident-closed-window',
+                        resident_window=resident_window.record)
         driver.save(path,body,exclusive=True)
         return driver.pin(path)
 
     @classmethod
-    def load(cls,proof,*,bank,action,source_ref,verify_source=committed):
+    def load(cls,proof,*,bank,action,source_ref,verify_source=committed,resident_window=None):
         import action_export as driver
+        need(resident_window is None or type(resident_window)is ResidentWindow,'Typed resident proof acceptance required')
         proof=driver.pin(proof) if not isinstance(proof,dict) else proof
         body=driver.pinned(proof);bank=Path(bank).resolve()
+        resident=body.get('mode')in ('resident-closed-window','resident-zero-credit-yield')
+        recorded=None
+        if resident:
+            recorded=ResidentWindow.read(body.get('resident_window'))
+            need(type(resident_window)is ResidentWindow and recorded.action==resident_window.action==action
+                 and recorded.max_phases<=resident_window.max_phases,'Explicit bounded resident proof acceptance required')
         need(set(body)=={'schema','mode','bank','action','source_ref','worker_sha256','supervision','progress_snapshot',
-             'policy','completion','recipe','prefixes'} and body['schema']==cls.SCHEMA and body['bank']==str(bank)
+             'policy','completion','recipe','prefixes'}|({'resident_window'}if resident else set())
+             and body['schema']==cls.SCHEMA and body['bank']==str(bank)
              and body['action']==action and body['source_ref']==source_ref and body['worker_sha256']==driver.sha(WORKER),
              'Parent closed FAST checkpoint identity differs')
         snapshot=Path(body['progress_snapshot']['path'])
@@ -282,12 +409,14 @@ class ClosedFastCheckpoint:
              and snapshot!=Path(proof['path']) and snapshot.resolve()==snapshot and snapshot.stat().st_nlink==1,
              'Separate private immutable progress snapshot outside mutable bank required')
         progress=driver.pinned(body['progress_snapshot'])
-        need(body['mode'] in ('closed-window','zero-credit-yield'),'Explicit closed-checkpoint mode required')
-        zero=body['mode']=='zero-credit-yield'
+        need(body['mode'] in ('closed-window','zero-credit-yield','resident-closed-window','resident-zero-credit-yield'),
+             'Explicit closed-checkpoint mode required')
+        zero=body['mode']in ('zero-credit-yield','resident-zero-credit-yield')
         if not zero:
             need(Path(body['progress_snapshot']['path']).read_bytes()==(bank/action/'progress.json').read_bytes(),
                  'Live progress differs from immutable last-closed snapshot')
-        inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,body['supervision'],verify_source)
+        options={} if recorded is None else dict(resident_window=recorded)
+        inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,body['supervision'],verify_source,**options)
         need(progress==inspected['progress'] and body['prefixes']==progress['prefixes']
              and body['policy']==progress['fast_policy'] and body['completion']==progress['fast_completion']
              and body['recipe']==inspected['recipe'],'Parent proof checkpoint bindings differ')
@@ -305,15 +434,21 @@ class FiniteBankCapability:
     """Canonical worker args and read-only admission proof, rechecked pre-START."""
     def __init__(self,run_root,*,bank,out,scratch,cache,dll,build_manifest,python,source_ref,action,max_phases,
                  prefix_copy_manifest=None,verify_source=committed,action_readback=False,
-                 cooperative_memory=False,closed_checkpoint_proof=None,metadata_oracle=None):
+                 cooperative_memory=False,closed_checkpoint_proof=None,metadata_oracle=None,resident_window=None):
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
-        need(type(max_phases) is int and 1<=max_phases<=4,'Only an explicit1..4-phase pilot is permitted')
+        need(resident_window is None or type(resident_window)is ResidentWindow,'Typed resident window required')
+        self.resident_window=resident_window
+        if resident_window is None:
+            need(type(max_phases) is int and 1<=max_phases<=4,'Only an explicit1..4-phase pilot is permitted')
+        else:need(type(max_phases)is int and action==resident_window.action and max_phases==resident_window.max_phases,
+                  'Resident capability must match its exact action/window')
         need(type(action_readback) is bool and (not action_readback or action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
         self.action_readback=action_readback
         self.metadata_oracle=Path(metadata_oracle).resolve() if metadata_oracle is not None else None
         self._metadata_proof=None
-        need(type(cooperative_memory) is bool and (not cooperative_memory or max_phases==1),
+        need(type(cooperative_memory) is bool and (not cooperative_memory or max_phases==1 or resident_window is not None)
+             and (resident_window is None or cooperative_memory),
              'Cooperative export requires exactly one phase')
         need(closed_checkpoint_proof is None or cooperative_memory and prefix_copy_manifest is None,
              'Closed FAST proof requires explicit cooperative mode, separate from original copy')
@@ -332,6 +467,7 @@ class FiniteBankCapability:
         if self.copy_manifest is not None:self.args+=('--prefix-copy-manifest',str(self.copy_manifest))
         if self.action_readback:self.args+=('--action-readback',)
         if self.cooperative_memory:self.args+=('--cooperative-memory',)
+        if self.resident_window is not None:self.args+=('--resident-phase-commits',)
         if self.metadata_oracle is not None:self.args+=('--metadata-oracle',str(self.metadata_oracle))
 
     def _bank(self,driver,item):
@@ -339,9 +475,11 @@ class FiniteBankCapability:
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS,'Explicit isolated fast_pilot_banks destination required')
         if self.closed_checkpoint_proof is not None:
             closed=ClosedFastCheckpoint.load(self.closed_checkpoint_proof,bank=bank,action=self.action,
-                source_ref=self.source_ref,verify_source=self.verify_source)
+                source_ref=self.source_ref,verify_source=self.verify_source,resident_window=self.resident_window)
             need(not closed.terminal,'Terminal action proof cannot authorize another worker')
-            return closed.bank_proof,closed.files
+            proof=deepcopy(closed.bank_proof)
+            if self.resident_window is not None:proof['phase_end']=min(closed.done+self.maximum,item['phases'])
+            return proof,closed.files
         if not bank.exists() or (bank.is_dir() and not any(bank.iterdir())):
             need(self.copy_manifest is None,'A copy manifest requires its existing verified destination')
             return dict(mode='fresh',phase_begin=0,phase_end=min(self.maximum,item['phases'])),[]
@@ -385,6 +523,7 @@ class FiniteBankCapability:
                  'Exact adaptive export role required')
             authority.validate_pilot(WORKER.relative_to(ROOT).as_posix(),hashlib.sha256(WORKER.read_bytes()).hexdigest(),
                 budget=budget,resident=3*2**30,timeout=timeout,blender_threads=2,bank_capability=self,cycles_allocation_log=True)
+            if self.resident_window is not None:self.resident_window.authorize(hold)
         need(Path(run_root).resolve()==self.run and Path(worker).resolve()==WORKER and tuple(args)==self.args,
              'Finite capability authorizes only its exact action_export worker and canonical arguments')
         metadata_flag='--metadata-oracle'
@@ -393,6 +532,11 @@ class FiniteBankCapability:
               and self.args.count(metadata_flag)==1
               and self.args[self.args.index(metadata_flag)+1]==str(self.metadata_oracle)),
              'Qualified metadata path differs from its canonical worker argument')
+        need((self.resident_window is None and '--resident-phase-commits'not in self.args) or
+             (type(self.resident_window)is ResidentWindow and self.resident_window.action==self.action
+              and self.resident_window.max_phases==self.maximum and self.args.count('--resident-phase-commits')==1
+              and self.args[self.args.index('--max-phases')+1]==str(self.resident_window.max_phases)),
+             'Resident window differs from canonical worker arguments')
         need(type(budget) is int and 0<budget<=MAX_JOB_BYTES and type(timeout) in (int,float)
              and math.isfinite(timeout) and 0<timeout<=600,'Finite bank pilot requires<=5.25GiB and<=600seconds')
         need(all(path.resolve()==path for path in self.paths.values()),'Finite-pilot input/output paths changed resolution')
@@ -454,6 +598,7 @@ class FiniteBankCapability:
             timeoutSeconds=timeout,native_build=[value.hex() for value in build],
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
         if metadata_proof is not None:body['qualified_metadata']=metadata_proof
+        if self.resident_window is not None:body['resident_window']=self.resident_window.record
         body['sha256']=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         return body
 
@@ -463,12 +608,13 @@ def main(argv=None):
     for name in ('run-root','bank','out','scratch','cache','dll','build-manifest','python'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--source-ref',required=True);parser.add_argument('--action',required=True)
-    parser.add_argument('--max-phases',type=int,choices=range(1,5),required=True)
+    parser.add_argument('--max-phases',type=int,required=True)
     parser.add_argument('--prefix-copy-manifest',type=Path)
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--cooperative-memory',action='store_true')
     parser.add_argument('--closed-checkpoint-proof',type=Path)
     parser.add_argument('--metadata-oracle',type=Path)
+    parser.add_argument('--resident-phase-commits',action='store_true')
     parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float)
     args=parser.parse_args(argv)
     resource_safety.require_released_hold()
@@ -476,6 +622,7 @@ def main(argv=None):
     options={name:getattr(args,name) for name in ('bank','out','scratch','cache','dll','build_manifest','python',
                 'source_ref','action','max_phases','prefix_copy_manifest','action_readback',
                 'cooperative_memory','closed_checkpoint_proof','metadata_oracle')}
+    if args.resident_phase_commits:options['resident_window']=ResidentWindow(args.action,args.max_phases)
     capability=FiniteBankCapability(args.run_root,**options)
     timeout=args.timeout if args.timeout is not None else 300. if args.cooperative_memory else 600.
     modes={} if not args.cooperative_memory else dict(adaptive_memory=True,resident_gib=3,

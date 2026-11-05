@@ -31,6 +31,9 @@ class AdaptiveBoundary(Boundary):
         self.runtime_available = self.runtime_commit = None
         self.runtime_stale = False
         self.current_ws, self.job_peak = 16*MIB, 16*MIB
+        self.current_private = 16*MIB
+        self.private_sample_hook = None
+        self.private_reads = 0
         self.counter_reads = []
         self.runtime_hook = None
         self.ack_mode, self.ack_edit = "valid", None
@@ -62,7 +65,7 @@ class AdaptiveBoundary(Boundary):
             operation, self.runtime_hook = self.runtime_hook, None
             operation()
         # Deliberately distinct values: parent private/peak WS must not replace
-        # fresh own WS or the separate conservative whole-Job peak charge.
+        # fresh own WS or the separate current Job-member private estimate.
         return dict(ws=self.current_ws, peak_ws=48*MIB, private=32*MIB, peak_commit=40*MIB)
 
     def job(self, budget):
@@ -135,7 +138,8 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         for owner, name, value in ((subject, "ROOT", self.root), (subject, "HERE", self.fast),
                 (subject, "WORK", self.work), (subject.resource_safety, "HOLD_PATH", self.hold_path),
                 (subject, "ADAPTIVE_POLICY_PATH", HERE/"adaptive_memory.py"),
-                (subject, "PRESSURE_GATE_PATH", HERE/"pressure_gate.py")):
+                (subject, "PRESSURE_GATE_PATH", HERE/"pressure_gate.py"),
+                (subject, "JOB_PRIVATE_PATH", HERE/"job_private_commit.py")):
             stack.enter_context(patch.object(owner, name, value))
         # The fake run is below the real parser's synthetic owned WORK root.
         self.boundary = AdaptiveBoundary(self.root)
@@ -154,6 +158,24 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         args.update(changes)
         result = subject.PilotSupervisor(self.root/"run", self.worker, **args)
         self.boundary.supervised = result
+        if result.adaptive_memory:
+            boundary = self.boundary
+            class CurrentReader:
+                """Explicit fake OS census; the real sampler has separate controls."""
+                def __init__(self, job, pid, **unused): self.job, self.pid = job, pid
+                def sample(self):
+                    boundary.private_reads += 1
+                    if boundary.private_sample_hook is not None:
+                        boundary.private_sample_hook()
+                    value = boundary.current_private
+                    return dict(schema="cat-job-private-commit-sum/1", accounting="job-member-current-private-sum",
+                        job_handle=self.job, private_commit_bytes=value,
+                        members=[dict(pid=self.pid, creation_filetime=1, private_commit_bytes=value)],
+                        before_pids=[self.pid], after_pids=[self.pid],
+                        observed_monotonic_seconds=boundary.now, query_seconds=.001,
+                        atomic_kernel_job_charge=False)
+            reader = patch.object(result._job_private_module, "JobPrivateCommitSampler", CurrentReader)
+            reader.start(); self.addCleanup(reader.stop)
         return result
 
     def run_case(self, **changes):
@@ -265,20 +287,24 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
         self.assert_retired(record)
 
-    def test_bootstrap_charges_whole_job_peak_plus_full_declared_growth_before_spawn(self):
-        self.boundary.job_peak = 80*MIB
+    def test_bootstrap_charges_current_private_plus_full_declared_growth_before_start(self):
+        self.boundary.job_peak = self.boundary.current_private = 80*MIB
         record = self.run_case()
         self.assertEqual(record["state"], "STOPPED_BY_GUARD")
         self.assertIn("adaptive-admission-deferred", record["reason"])
-        self.assertEqual(self.boundary.spawned, 0)
+        self.assertEqual(self.boundary.spawned, 1)
         self.assertFalse(record["startedTokenIssued"])
+        self.assertEqual(record["adaptiveMemory"]["lastObservation"]["observed_job_commit_bytes"], 80*MIB)
         self.assertEqual(record["finalJob"]["peakJobCommitBytes"], 80*MIB)
         self.assert_retired(record)
 
     def test_runtime_uses_current_ws_target_and_zero_additional_commit_growth(self):
         self.boundary.current_ws = 64*MIB
+        self.boundary.private_sample_hook = lambda: setattr(self.boundary, "current_private",
+            96*MIB if (self.root/"run/START").exists() else 16*MIB)
         self.boundary.runtime_available = 4*GIB
-        self.boundary.runtime_hook = lambda: setattr(self.boundary, "job_peak", 96*MIB)
+        self.boundary.runtime_hook = lambda: (setattr(self.boundary, "job_peak", 96*MIB),
+            setattr(self.boundary, "current_private", 96*MIB))
         record = self.run_case()
         self.assertEqual(record["state"], "EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED")
         self.assertFalse((self.root/"run/MEMORY_PRESSURE.json").exists())
@@ -428,7 +454,7 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         self.assertFalse((self.root/"run/MEMORY_QUIESCED.json").exists())
         self.assert_retired(record)
 
-    def test_policy_second_job_read_retains_trigger_even_when_final_job_is_older(self):
+    def test_policy_current_read_retains_trigger_even_when_final_job_peak_is_older(self):
         job = self.boundary.job
         runtime_reads = []
         def different_policy_read(budget):
@@ -439,6 +465,7 @@ class AdaptiveSupervisorTests(unittest.TestCase):
                     runtime_reads.append(True)
                     if len(runtime_reads) == 2:
                         value["peakJobCommitBytes"] = budget+4096
+                        self.boundary.current_private = budget+4096
                 return value
             result.usage = measured
             return result
@@ -451,7 +478,7 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         self.assertEqual(adaptive["lastJobUsage"]["peakJobCommitBytes"], record["hardJobCommitLimitBytes"]+4096)
         observation = adaptive["lastObservation"]
         self.assertEqual(observation["observed_job_commit_bytes"], adaptive["lastJobUsage"]["peakJobCommitBytes"])
-        self.assertEqual(observation["commit_accounting"], "whole-job-peak-conservative")
+        self.assertEqual(observation["commit_accounting"], "job-member-current-private-sum")
         self.assertEqual(observation["own_working_set_bytes"], self.boundary.current_ws)
         self.assertEqual(observation["available_physical_bytes"], self.boundary.available)
         self.assertEqual(adaptive["lastDecision"]["mode"], "CRITICAL")
