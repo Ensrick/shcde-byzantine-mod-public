@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-05T06:47:36.143021+00:00",
-  "reason": "Diagnostic tiny fixture captured exact guard components and refused before rendering. Retain evidence; only causal identity correction may be prepared before another finite test. Actor/GPU/export remain held.",
+  "active": false,
+  "recordedUtc": "2026-11-05T06:54:22.260388+00:00",
+  "reason": "Authorize ONLY three 4x4 owned public RenderEngine registration/FileOutput API controls, omitted/True/False. CPU-only, no Cycles/GPU/actor. Quality incident OPEN; no renderer transport, performance candidate, bank, install or gate changes.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -15,13 +15,13 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/render_postprocess_probe.py",
-        "sha256": "c6b81d1ccd9205065ab68ce331b17970bfa72da188589ea9c24b81263db64e0f"
+        "sha256": "01d63e8e8e15c0578b922fe4cf9c0f6ea0083084c7fcc40360d25878a17cc99d"
       }
     ]
   },
   "qualificationEvidence": "_work/cataphract-fast-export-20261102/tiny_native_safety_20261105T020442Z/QUALIFICATION.json",
   "qualificationSha256": "ee08fe2774e6cd66ef4cc78c0ae6d256c0174403a81453de42a1e64494050378",
-  "authoritySource": "56f49d3ea6b729dc27a19170ee5c813c07865e40",
+  "authoritySource": "6af6bc5dabc7bc1e2386f5b881d1604ae14756ac",
   "cpuStageEvidence": [
     "_work/cataphract-fast-export-20261102/bounded_mesh_cleanup_20261105T020718Z",
     "_work/cataphract-fast-export-20261102/exact_tile_materials_20261105T020740Z"
@@ -44,7 +44,7 @@
   "recipeReplayClosedAuditSha256": "fa547d220779bdcbd5154a9fc2f6ef3530349ff15261bb8f477c366d44dd20a6",
   "qualityIncident": "incidents/20261105-full-color-quality/README.md",
   "qualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T050628Z",
-  "priorQualityStopSha256": "63c0a966bfd041cd0363e96cc82c7027c0f6d4e9c8edaa75660a030402fecb87",
+  "priorQualityStopSha256": "06735e9be940e0508e65a379ad8c19923fd91530ef0ee820ce0f0fb2eacc9f01",
   "transportFeasibilitySha256": "3b34802b9562bf548509350b71e9957230ccedc4a14a7573c3d54b816e35ccd6",
   "transportEarlyRefusalEvidence": "_work/cataphract-fast-export-20261102/transport_control_20261105T061137Z",
   "registrationSourceAuditSha256": "63f9ad459f1f91b23f7ed579a85e3ddba314868a70c957372aed0ae5adb3218b",
