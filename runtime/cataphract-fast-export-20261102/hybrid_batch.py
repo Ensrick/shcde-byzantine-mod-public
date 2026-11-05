@@ -683,8 +683,23 @@ class _Pool:
             slot.path = "current_"+name+"_"
         set_changed_scalar(self.fields, "mute", arm == "color1x")
         self.assert_render_isolation()
-        bpy.context.view_layer.update()
-        self.stage("pre_render", arm=arm, width=width, height=height, entries=len(plan.placements), **self.stats())
+        def context_ids():
+            return dict(scene=int(bpy.context.scene.as_pointer()),
+                        view_layer=int(bpy.context.view_layer.as_pointer()))
+        before_context = context_ids()
+        layer = self.s.view_layers[0]
+        owned_context = dict(scene=int(self.s.as_pointer()), view_layer=int(layer.as_pointer()))
+        with bpy.context.temp_override(scene=self.s, view_layer=layer):
+            effective_context = context_ids()
+            if effective_context != owned_context:
+                raise RuntimeError("Render update did not select the owned Scene/view layer")
+            bpy.context.view_layer.update()
+        after_context = context_ids()
+        if after_context != before_context:
+            raise RuntimeError("Render update did not restore the caller context")
+        self.stage("pre_render", arm=arm, width=width, height=height, entries=len(plan.placements),
+            context_update=dict(before=before_context, effective=effective_context,
+                after=after_context, owned=owned_context), **self.stats())
         began = time.monotonic()
         if backend is None:
             bpy.ops.render.render()

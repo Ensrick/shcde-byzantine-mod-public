@@ -958,7 +958,18 @@ class PoolTests(unittest.TestCase):
             cap.reader = NS(read_native=read_native)
             events = []
             cap.stage = lambda name, **metadata: events.append(name)
-            runtime = NS(context=NS(view_layer=NS(update=lambda: None)), ops=NS(render=NS(render=render)))
+            cap.s.as_pointer = lambda: 101
+            cap.s.view_layers = [NS(as_pointer=lambda: 102, update=lambda: None)]
+            context = NS(scene=NS(as_pointer=lambda: 201),
+                view_layer=NS(as_pointer=lambda: 202, update=lambda: None))
+            @contextmanager
+            def override(**values):
+                original = context.scene, context.view_layer
+                context.scene, context.view_layer = values["scene"], values["view_layer"]
+                try: yield
+                finally: context.scene, context.view_layer = original
+            context.temp_override = override
+            runtime = NS(context=context, ops=NS(render=NS(render=render)))
             with patch.object(pool, "bpy", runtime):
                 result, report = cap._render_arm(plan, boxes, "pbr2x", {entry: 0})
             expected = FakeMatrix.Translation(view.tile_translation(cap.cam, boxes[entry], (px, py),
