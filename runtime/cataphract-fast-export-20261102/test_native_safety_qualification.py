@@ -36,6 +36,7 @@ class Boundary:
         self.leaf_code, self.bad_sample_at, self.bad_close = None, None, False
         self.low_memory_at = None
         self.handle_count = 10
+        self.forced_exit_code = 137
         self.startup = dict(currentJob=dict(inAnyJob=True, memoryLimitsKnown=True, limitFlags=0x2000), cpuTopology=dict(cores=[dict(coreIndex=0,
             groups=[dict(group=0, mask=subject.AFFINITY)])]))
         self.api = types.SimpleNamespace(GetCurrentProcess=lambda: 777, CloseHandle=lambda handle: True)
@@ -68,8 +69,8 @@ class Boundary:
         return 6789
 
     def exited(self, handle, milliseconds=0):
-        assert handle == 6789
-        return self.leaf_code
+        assert handle in (4567, 6789)
+        return self.child.returncode if handle == 4567 else self.leaf_code
 
     def job(self):
         boundary = self
@@ -88,7 +89,7 @@ class Boundary:
                 boundary.closed = True
                 if boundary.bad_close: raise OSError('injected close failure')
                 if boundary.child.returncode is None:
-                    boundary.child.returncode = boundary.leaf_code = 137
+                    boundary.child.returncode = boundary.leaf_code = boundary.forced_exit_code
         return Job()
 
     def spawn(self, command, **kwargs):
@@ -112,9 +113,14 @@ class Boundary:
                 parentPid=1234, sourceSha256=source, touchedBytes=subject.worker.TOUCH_BYTES))
             subject.worker_publish_original(self.root/'READY.json', dict(nonce=nonce, pid=1234,
                 supervisorPid=subject.os.getpid(), leafPid=2345, sourceSha256=source, touchedBytes=1024*1024))
+        elif path.name == 'EXIT_REQUEST.json':
+            subject.worker_publish_original(self.root/'NATURAL_EXIT_PARENT.json',
+                dict(nonce=value['nonce'], pid=1234, kind='parent'))
+            subject.worker_publish_original(self.root/'NATURAL_EXIT_LEAF.json',
+                dict(nonce=value['nonce'], pid=2345, kind='leaf'))
 
     def poll(self):
-        if self.case == 'natural' and (self.root/'EXIT.json').exists():
+        if self.case == 'natural' and (self.root/'EXIT_REQUEST.json').exists():
             self.child.returncode = self.leaf_code = 0
         return self.child.returncode
 
@@ -224,6 +230,38 @@ class ControllerTests(unittest.TestCase):
         self.assertIn('leaked handles', str(result['cleanupErrors']))
         self.assertEqual(boundary.close_count, 1)
 
+    def test_job_cancel_zero_exit_codes_need_live_before_close_and_no_natural_ack(self):
+        for case in ('stale', 'deadline'):
+            result, _ = self.run_case(case, lambda b: setattr(b, 'forced_exit_code', 0))
+            self.assertEqual(result['state'], 'QUALIFIED_TINY_CASE', result)
+            self.assertIsNone(result['beforeOwnedJobClose']['childExitCode'])
+            self.assertIsNone(result['beforeOwnedJobClose']['descendantExitCode'])
+            self.assertEqual(result['beforeOwnedJobClose']['naturalProtocolFiles'], [])
+            self.assertEqual(result['childExitAfterClose'], 0)
+            self.assertEqual(result['descendantExitAfterClose'], 0)
+
+    def test_preclose_observation_failure_still_closes_job_and_fails(self):
+        def failed_observation(boundary):
+            original = boundary.exited
+            def exited(handle, milliseconds=0):
+                if handle == 4567: raise RuntimeError('injected preclose query failure')
+                return original(handle, milliseconds)
+            boundary.exited = exited
+        result, boundary = self.run_case('stale', failed_observation)
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertEqual(boundary.close_count, 1)
+        self.assertTrue(result['ownedJobCloseCompleted'])
+        self.assertIn('injected preclose', str(result['errors']))
+
+    def test_already_exited_child_cannot_prove_job_cancellation(self):
+        def already_exited(boundary):
+            original = boundary.exited
+            boundary.exited = lambda handle, milliseconds=0: 0 if handle == 4567 else original(handle, milliseconds)
+        result, boundary = self.run_case('stale', already_exited)
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertIn('live-before-close', str(result['cleanupErrors']))
+        self.assertEqual(boundary.close_count, 1)
+
     def test_stale_admission_refuses_before_spawn(self):
         result, boundary = self.run_case(change=lambda b: setattr(b, 'bad_sample_at', 1))
         self.assertEqual(result['state'], 'FAILED')
@@ -268,6 +306,30 @@ class ControllerTests(unittest.TestCase):
 
 
 class SourceContractTests(unittest.TestCase):
+    def test_actual_leaf_ack_requires_matching_natural_exit_request(self):
+        for case, valid in (('natural', True), ('natural', False), ('stale', True)):
+            with self.subTest(case=case, valid=valid), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)/case
+                root.mkdir()
+                helper = object.__new__(subject.worker.TinyWorker)
+                helper.root, helper.source, helper.deadline = root, 'fake-pinned-source', 0.
+                helper.args = types.SimpleNamespace(mode='leaf', parent_pid=1234, nonce='a'*32)
+                helper.touch = lambda: None  # No payload allocation or native process in this control.
+                if case == 'natural':
+                    subject.worker_publish_original(root/'EXIT_REQUEST.json', dict(nonce='a'*32,
+                        kind='natural-exit', childPid=1234, leafPid=2345 if valid else 9999))
+                with patch.object(subject.worker.os, 'getpid', lambda: 2345), \
+                        patch.object(subject.worker.os, 'getppid', lambda: 1234):
+                    if valid:
+                        self.assertEqual(helper.run(), 0)
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, 'exit request identity'):
+                            helper.run()
+                ack = root/'NATURAL_EXIT_LEAF.json'
+                self.assertEqual(ack.exists(), case == 'natural' and valid)
+                if ack.exists():
+                    self.assertEqual(subject.read_small(ack), dict(nonce='a'*32, pid=2345, kind='leaf'))
+
     def clock_module(self, name):
         """Compile actual source against explicit coarse-monotonic/QPC clocks."""
         original = subject.HERE/name

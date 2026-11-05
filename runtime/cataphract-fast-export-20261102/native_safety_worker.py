@@ -43,12 +43,12 @@ class TinyWorker:
         self.source = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         if self.source != args.source_sha256:
             raise RuntimeError('Tiny worker source pin changed')
-        self.deadline = time.monotonic()+MAX_LIFETIME
+        self.deadline = time.perf_counter()+MAX_LIFETIME
 
     def wait_file(self, name):
         path = self.root/name
         while not path.exists():
-            if time.monotonic() >= self.deadline:
+            if time.perf_counter() >= self.deadline:
                 raise TimeoutError('Tiny worker finite handshake deadline')
             time.sleep(.025)
         value = read_small(path)
@@ -68,7 +68,8 @@ class TinyWorker:
             self.touch()
             publish(self.root/'LEAF_READY.json', dict(nonce=self.args.nonce, pid=os.getpid(),
                 parentPid=os.getppid(), sourceSha256=self.source, touchedBytes=TOUCH_BYTES))
-            self.sleep_or_exit()
+            if self.sleep_or_exit():
+                self.natural_ack()
             return 0
         token = self.wait_file('START.json')
         if token != dict(nonce=self.args.nonce, pid=os.getpid(), supervisorPid=os.getppid()):
@@ -80,6 +81,7 @@ class TinyWorker:
         with subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS) as leaf:
+            self.leaf_pid = leaf.pid
             ready = self.wait_file('LEAF_READY.json')
             if (ready.get('pid') != leaf.pid or ready.get('parentPid') != os.getpid()
                     or ready.get('sourceSha256') != self.source or ready.get('touchedBytes') != TOUCH_BYTES):
@@ -87,20 +89,31 @@ class TinyWorker:
             publish(self.root/'READY.json', dict(nonce=self.args.nonce, pid=os.getpid(),
                 supervisorPid=os.getppid(), leafPid=leaf.pid, sourceSha256=self.source,
                 touchedBytes=2*TOUCH_BYTES))
-            self.sleep_or_exit()
+            natural = self.sleep_or_exit()
             # Natural case waits for the leaf; forced cases die on Job close.
             if self.root.name == 'natural':
                 if leaf.wait(timeout=.75) != 0:
                     raise RuntimeError('Tiny leaf did not exit naturally')
+                if natural:
+                    self.natural_ack()
         return 0
 
     def sleep_or_exit(self):
         if self.root.name == 'natural':
-            self.wait_file('EXIT.json')
-            return
+            request = self.wait_file('EXIT_REQUEST.json')
+            if request != dict(nonce=self.args.nonce, kind='natural-exit',
+                    childPid=os.getpid() if self.args.mode == 'parent' else os.getppid(),
+                    leafPid=self.leaf_pid if self.args.mode == 'parent' else os.getpid()):
+                raise RuntimeError('Tiny natural exit request identity differs')
+            return True
         finish = self.deadline
-        while time.monotonic() < finish:
+        while time.perf_counter() < finish:
             time.sleep(.025)
+        return False
+
+    def natural_ack(self):
+        publish(self.root/('NATURAL_EXIT_'+self.args.mode.upper()+'.json'),
+            dict(nonce=self.args.nonce, pid=os.getpid(), kind=self.args.mode))
 
 
 def main():

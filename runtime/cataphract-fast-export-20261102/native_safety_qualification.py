@@ -248,6 +248,20 @@ class TinyQualificationCase:
         child, descendant, job, cancel, watchdog = None, None, None, None, None
         outputs, cleanup = [], []
         handles_before = None
+        exit_files = ('EXIT_REQUEST.json', 'NATURAL_EXIT_PARENT.json', 'NATURAL_EXIT_LEAF.json')
+        def close_owned_job():
+            try:
+                record['beforeOwnedJobClose'] = dict(
+                    childHandle=int(child._handle) if child is not None else None,
+                    descendantHandle=int(descendant) if descendant is not None else None,
+                    childExitCode=self.proof.exited(child._handle) if child is not None else 'not-created',
+                    descendantExitCode=self.proof.exited(descendant) if descendant is not None else 'not-created',
+                    watchdogReason=watchdog.reason if watchdog is not None else None,
+                    naturalProtocolFiles=[name for name in exit_files if (self.root/name).exists()])
+            except BaseException as error:
+                record['errors'].append('Before owned Job close observation: '+repr(error))
+            finally:
+                job.close()  # Observation failure must never prevent actual close.
         try:
             source_bookend(self.pins)
             if active_hold_pin() != self.hold:
@@ -279,7 +293,7 @@ class TinyQualificationCase:
                     raise RuntimeError('Unknown parent Job limits')
             job = self.job_factory()
             self.handle_checkpoint(record, 'job-constructed')
-            cancel = safety.OwnedJobCancellation(job.close)
+            cancel = safety.OwnedJobCancellation(close_owned_job)
             self.handle_checkpoint(record, 'cancellation-constructed')
             deadline = self.clock()+(1.5 if self.case == 'deadline' else 7.)
             watchdog = safety.ProgressWatchdog(cancel, deadline, clock=self.clock)
@@ -301,6 +315,7 @@ class TinyQualificationCase:
             record['beforeSpawn'] = self.sample(admission=True)
             if watchdog.heartbeat():
                 raise RuntimeError('Watchdog fired before tiny spawn')
+            record['workerSpawnSeconds'] = self.clock()
             child = self.spawn(command, stdin=subprocess.DEVNULL, stdout=outputs[0], stderr=outputs[1],
                 cwd=ROOT, env=dict(os.environ, DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',
                     DOTNET_GENERATE_ASPNET_CERTIFICATE='false'), creationflags=flags)
@@ -331,7 +346,8 @@ class TinyQualificationCase:
                     self.handle_checkpoint(record, 'descendant-handle-opened')
                     record.update(ready=ready, descendantMemberBeforeClose=True, touchedBytes=ready['touchedBytes'])
                     if self.case == 'natural':
-                        worker.publish(self.root/'EXIT.json', dict(nonce=nonce))
+                        worker.publish(self.root/'EXIT_REQUEST.json', dict(nonce=nonce, kind='natural-exit',
+                            childPid=child.pid, leafPid=ready['leafPid']))
                 if child.poll() is not None or watchdog.reason:
                     break
                 record['lastSample'] = self.sample()
@@ -356,6 +372,11 @@ class TinyQualificationCase:
             if self.case == 'natural':
                 if watchdog.reason is not None or child.poll() != 0 or record['descendantExitBeforeClose'] != 0:
                     raise RuntimeError('Natural case did not naturally exit zero')
+                acknowledgements = [read_small(self.root/name) for name in exit_files[1:]]
+                if acknowledgements != [dict(nonce=nonce, pid=child.pid, kind='parent'),
+                        dict(nonce=nonce, pid=ready['leafPid'], kind='leaf')]:
+                    raise RuntimeError('Natural exit acknowledgement identity differs')
+                record['naturalExitAcknowledgements'] = acknowledgements
             elif (watchdog.reason != EXPECTED[self.case] or not cancel.completed
                     or record['childExitBeforeClose'] is None):
                 # OS process teardown can trail successful Job close briefly.
@@ -406,8 +427,6 @@ class TinyQualificationCase:
                     record['descendantExitAfterClose'] = self.proof.exited(descendant, 750)
                     if record['descendantExitAfterClose'] is None:
                         cleanup.append('Descendant survived owned Job close')
-                    elif self.case != 'natural' and record['descendantExitAfterClose'] == 0:
-                        cleanup.append('Forced descendant unexpectedly exited naturally')
                 except BaseException as error:
                     cleanup.append('Descendant wait: '+repr(error))
                 try:
@@ -424,8 +443,17 @@ class TinyQualificationCase:
             record['outputHandlesClosed'] = all(output.closed for output in outputs)
             if self.proof is not None:
                 self.handle_checkpoint(record, 'output-file-close-complete', cleanup)
-            if self.case != 'natural' and record.get('childExitAfterClose') == 0:
-                cleanup.append('Forced child unexpectedly exited naturally')
+            if self.case != 'natural' and record.get('scenarioObserved'):
+                before = record.get('beforeOwnedJobClose', {})
+                record['forcedExitObservedSeconds'] = self.clock()-record['workerSpawnSeconds']
+                if (before.get('childHandle') is None or before.get('descendantHandle') is None
+                        or before.get('childExitCode', 'missing') is not None
+                        or before.get('descendantExitCode', 'missing') is not None
+                        or before.get('watchdogReason') != EXPECTED[self.case]
+                        or before.get('naturalProtocolFiles') != []
+                        or any((self.root/name).exists() for name in exit_files)
+                        or not 0 <= record['forcedExitObservedSeconds'] < worker.MAX_LIFETIME):
+                    cleanup.append('Forced exit lacks live-before-close/no-natural-protocol/before-expiry proof')
             try:
                 record['sourcesAfter'] = source_bookend(self.pins)
                 record['holdAfter'] = active_hold_pin()
