@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "recordedUtc": "2026-11-05T06:11:00.605608+00:00",
-  "reason": "Authorize ONLY four same-render raw/stock-EXR transport controls, original plans 8/20 twice. Quality incident remains OPEN; no performance candidate, full phase/bank, install or gate changes.",
+  "reason": "Actual paired control safely refused absent stock Python class postprocess attribute before actor/GPU work. Qualify the correct supported public RNA observation before another renderer diagnostic; quality failure and all export/performance work remain blocked.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "releaseRequires": "Preserved interruption evidence, independently reviewed desktop resource policy, bounded non-pressure guard qualification, and a documented staged verification plan. Do not delete or bypass this hold to make an export run.",
   "workEnvelope": {
@@ -46,5 +46,6 @@
   "qualityIncident": "incidents/20261105-full-color-quality/README.md",
   "qualityFailureEvidence": "_work/cataphract-fast-export-20261102/composition_quality_20261105T050628Z",
   "priorQualityStopSha256": "2d38fa4b68fcb0ca77ebc25ed37962c5c82e949e4785a5a7d73c492c1285364c",
-  "transportFeasibilitySha256": "3b34802b9562bf548509350b71e9957230ccedc4a14a7573c3d54b816e35ccd6"
+  "transportFeasibilitySha256": "3b34802b9562bf548509350b71e9957230ccedc4a14a7573c3d54b816e35ccd6",
+  "transportEarlyRefusalEvidence": "_work/cataphract-fast-export-20261102/transport_control_20261105T061137Z"
 }

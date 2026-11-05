@@ -86,3 +86,19 @@ Its default-OFF compositor mode must first qualify the actual public stock flag;
 missing or non-boolean behavior refuses before heavy inputs or GPU setup.
 Source and peer review precede exact worker authority. Diagnostic completion
 does not qualify color quality, a performance candidate, a bank or an install.
+
+The actual capability-first attempt at061137UTC safely refused the missing
+stock Python class attribute before actor loading, device selection or rendering.
+Source1a78641d6f61882b0663ad3130e8772be26cd000; supervisor5.18877s,
+peak worker working set176177152B/whole Job193609728B, minimum free physical
+17672024064B. No watchdog stop, cleanup errors or changed Root pins; owned Job
+closed, exit1 and native freeze CLOSED. Evidence:
+`_work/cataphract-fast-export-20261102/transport_control_20261105T061137Z`;
+preservation manifest and prior authority are under `paired_transport_source`.
+
+This is a capability-query defect in the diagnostic, not another pixel result.
+Pinned bpy_rna.cc shows that absent optional registration properties preserve
+the native registration preset, without creating Python class attributes.
+An actual public RNA observation and tiny native registration/FileOutput control
+are required before correcting that query. Class absence is not evidence that
+postprocessing is disabled. Current HOLD is active again; no render occurred.
