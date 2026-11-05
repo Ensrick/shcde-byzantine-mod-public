@@ -50,8 +50,9 @@ def compositor_signature(cap):
 class DirectPoolReadback:
     engine_id=ENGINE_ID
 
-    def __init__(self,cap,mode,pre_close):
+    def __init__(self,cap,mode,pre_close,*,diagnostic_compositor=False):
         began=time.monotonic()
+        require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
         require(mode=="pbr2x" and callable(pre_close),"PBR2x with existing source/image pre-close guard required")
         require(getattr(cap,"render_backend",None) is None,"Pool already has an active backend")
         self.cap,self.guard=cap,pre_close;self.phase=cap.phase
@@ -63,12 +64,14 @@ class DirectPoolReadback:
         self.main=(bpy.data.filepath,tuple((s.name,pointer(s)) for s in bpy.data.scenes))
         self.signature=compositor_signature(cap)
         manager_started=time.monotonic()
+        options={} if not diagnostic_compositor else {"diagnostic_compositor":True}
         self.manager=CyclesReadback(bpy,np,cycles,cap.s,cap.s.view_layers[0],max_pixels=cap.max_pixels,
-            pre_close=self._pre_close)
+            pre_close=self._pre_close,**options)
         manager_constructor_seconds=time.monotonic()-manager_started
         self.entered=self.closed=False;self.calls=0;self.seconds=0.;self.open_seconds=0.;self.close_seconds=0.
         self.record=dict(mode="direct",phase=self.phase,complete=False,quality_equivalence_verified=False,
             constructor_seconds=time.monotonic()-began,manager_constructor_seconds=manager_constructor_seconds)
+        if diagnostic_compositor:self.record["diagnostic_compositor"]=True
 
     def _current(self):
         require(self.cap.phase==self.phase,"Readback scope cannot cross a snapshot boundary")

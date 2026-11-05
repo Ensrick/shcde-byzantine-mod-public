@@ -81,7 +81,7 @@ def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE, scope=None):
     for root in (Path(out), Path(scratch)):
         for path in root.rglob("*"):
             need(not path.is_symlink(), "Owned output cannot contain links")
-            count += 1; need(count <= scope.file_budget, "Fixed-film output file count exceeded" if scope.full_phase
+            count += 1; need(count <= scope.file_budget, "Fixed-film output file count exceeded" if scope.extended
                 else "Single-film output file count exceeded")
             if path.is_file(): total += ((path.stat().st_size+unit-1)//unit)*unit
     for name in ("stdout.log", "stderr.log"):
@@ -90,7 +90,7 @@ def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE, scope=None):
             need(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_LOG_BYTES,
                 "Owned single-film native log exceeds8MiB")
             total += ((path.stat().st_size+unit-1)//unit)*unit
-    need(total+reserve <= output_budget, "Fixed-film allocated output exceeds reviewed bound" if scope.full_phase
+    need(total+reserve <= output_budget, "Fixed-film allocated output exceeds reviewed bound" if scope.extended
         else "Single-film allocated output exceeds64MiB")
     return total
 
@@ -202,15 +202,15 @@ class SingleFilm:
         pixels = sum(self.boxes[e][2]*self.boxes[e][3] for e, _, _ in first.placements)
         need(pixels <= first.pixels, "Original disjoint crop area exceeds first film")
         estimate = first.pixels*28+pixels*12+20*2**20+65536
-        if self.scope.full_phase:
+        if self.scope.extended:
             raw_sizes = [self.boxes[e][2]*self.boxes[e][3]*12 for i in self.scope.indices for e, _, _ in plans[i].placements]
-            raw_upper = sum(size+(size >> 12)+(size >> 14)+(size >> 25)+29 for size in raw_sizes)
-            estimate = first.pixels*28+self.scope.packet_budget+24*2**20+65536
+            raw_upper = self.scope.repeats*sum(size+(size >> 12)+(size >> 14)+(size >> 25)+29 for size in raw_sizes)
+            estimate = (first.pixels*28 if self.scope.retains_first_hdr else 0)+self.scope.packet_budget+24*2**20+65536
             self.result["packet_budget_forecast"] = dict(actual_hard_budget_bytes=self.scope.packet_budget,
                 historical592_compressed_bytes=27587759, planned_uncompressed_transport_upper_bytes=raw_upper,
                 scope="32MiB compressed forecast is not a worst-case lossless guarantee; stop before any oversized packet write, never reduce quality")
-        need(estimate < (self.scope.output_budget if self.scope.full_phase else MAX_OUTPUT_BYTES),
-            "Fixed-film HDR/packets/log reservation exceeds reviewed output bound" if self.scope.full_phase
+        need(estimate < (self.scope.output_budget if self.scope.extended else MAX_OUTPUT_BYTES),
+            "Fixed-film HDR/packets/log reservation exceeds reviewed output bound" if self.scope.extended
             else "First-film HDR/packets/log reservation exceeds64MiB")
         self.result.update(original_plan_count=24, original_views=592, original_plan_sha256=digest([plan_receipt(p) for p in plans]),
             first_plan=self.first, expected_views=len(self.pairs), estimated_peak_output_bytes=estimate)
@@ -218,10 +218,14 @@ class SingleFilm:
     def guard_plan(self, index, plan, boxes):
         need(type(index) is int and index in self.scope.indices and plan_receipt(plan) == self.plan_rows[index]
             and dict(boxes) == self.boxes, "Selected native film must equal original packing without repacking"
-            if self.scope.full_phase else "Selected native film must equal first original packing without repacking")
+            if self.scope.extended else "Selected native film must equal first original packing without repacking")
 
     def on_stage(self, name, metadata):
         pass  # Fixed first-film behavior; phase adapter records its own compact ledger.
+
+    def stream(self, consume):
+        return self.cap.stream_views(consume, mode="pbr2x", plan_indices=self.scope.indices,
+            plan_validator=self.guard_plan, field_observer=self.observe)
 
     def observe(self, index, plan, boxes, fields):
         self.guard_plan(index, plan, boxes)
@@ -244,7 +248,7 @@ class SingleFilm:
                 if name == "pre_render": result["render_policy"] = self.policy()
                 observed = self.stage(name, **metadata)
                 if name == "pre_render":
-                    need(self.started_renders < len(self.scope.indices), "Fixed-film render boundary cannot repeat")
+                    need(self.started_renders < self.scope.render_count, "Fixed-film render boundary cannot repeat")
                     if self.started_renders == 0:
                         need("gpu_entry" not in result, "Single-film GPU refresh cannot repeat")
                         try:
@@ -270,20 +274,20 @@ class SingleFilm:
                 nonlocal packet_bytes
                 packet_bytes += len(arguments[2])
                 need(packet_bytes <= self.scope.packet_budget, "Fixed-film CLY packet budget exceeded"
-                    if self.scope.full_phase else "First-film CLY packet budget exceeded")
+                    if self.scope.extended else "First-film CLY packet budget exceeded")
                 sink(*arguments); self.check()
             print("CAT_CATALOGUE_FILM_BEGIN "+self.nonce, file=sys.stderr, flush=True); marked = True
             self.backend = self.backend_factory(self.cap, "pbr2x", self.cap.verify)
             self.backend.__enter__()
             started = time.perf_counter()
-            stats = self.cap.stream_views(consume, mode="pbr2x", plan_indices=self.scope.indices,
-                plan_validator=self.guard_plan, field_observer=self.observe)
+            stats = self.stream(consume)
             result["timings"]["stream_seconds"] = time.perf_counter()-started
             rows = sink.finish()
-            need(len(rows) == stats["views"] == len(self.pairs) and len(stats["batches"]) == len(self.scope.indices)
-                and self.cap._render_calls == self.backend.calls == len(self.scope.indices) and "raw_hdr" in result,
+            need(len(rows) == stats["views"] == len(self.pairs)*self.scope.repeats and len(stats["batches"]) == self.scope.render_count
+                and self.cap._render_calls == self.backend.calls == self.scope.render_count
+                and (not self.scope.retains_first_hdr or "raw_hdr" in result),
                 "Exactly selected original films and all their case/facing packets required")
-            result.update(packets=rows, packet_bytes=packet_bytes, stats=stats, render_calls=len(self.scope.indices), experiment_complete=True)
+            result.update(packets=rows, packet_bytes=packet_bytes, stats=stats, render_calls=self.scope.render_count, experiment_complete=True)
         except BaseException as error:
             result["errors"].append(repr(error)); result["traceback"] = traceback.format_exc()[-16384:]
         finally:

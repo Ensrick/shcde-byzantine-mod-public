@@ -69,8 +69,9 @@ class FakeManager:
     """Explicit fake scope; no claim about native engine ownership/destruction."""
     instances = None
 
-    def __init__(self, bpy, np_module, cycles, scene, layer, *, max_pixels, pre_close):
+    def __init__(self, bpy, np_module, cycles, scene, layer, *, max_pixels, pre_close, diagnostic_compositor=False):
         self.scene, self.pre_close, self.np = scene, pre_close, np_module
+        self.diagnostic_compositor = diagnostic_compositor
         self.events = bpy.events
         self.saved = {name: getattr(scene.render, name) for name in
                       ("engine", "use_compositing", "use_sequencer", "use_persistent_data")}
@@ -85,7 +86,7 @@ class FakeManager:
         self.events.append("manager.enter")
         r = self.scene.render
         r.engine = subject.ENGINE_ID
-        r.use_compositing = r.use_sequencer = False
+        r.use_compositing = self.diagnostic_compositor; r.use_sequencer = False
         r.use_persistent_data = True
         self.entered = True
         return self
@@ -127,14 +128,39 @@ class PoolReadbackTests(unittest.TestCase):
         self.instances = []
         FakeManager.instances = self.instances
 
-    def backend(self, cap, *, guard=None, mode="pbr2x"):
+    def backend(self, cap, *, guard=None, mode="pbr2x", diagnostic_compositor=False):
         bpy = NS(data=NS(filepath="owned-fixture.blend", scenes=[cap.s]), events=cap._events)
         if guard is None:
             guard = lambda: cap._events.append("source_guard")
         with patch.object(subject, "CyclesReadback", FakeManager), \
              patch.dict("sys.modules", {"bpy": bpy, "cycles": NS()}):
-            backend = subject.DirectPoolReadback(cap, mode, guard)
+            backend = subject.DirectPoolReadback(cap, mode, guard, diagnostic_compositor=diagnostic_compositor)
         return backend, bpy
+
+    def test_diagnostic_compositor_requires_exact_bool_before_manager_creation(self):
+        for value in (None, 0, 1, "true", np.bool_(True)):
+            cap, _ = compositor_fixture()
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "exact bool"):
+                self.backend(cap, diagnostic_compositor=value)
+            self.assertEqual(self.instances, [])
+
+    def test_diagnostic_forwarding_restores_same_owner_flags_and_source_guard(self):
+        cap, _ = compositor_fixture(); backend, _ = self.backend(cap, diagnostic_compositor=True)
+        backend.__enter__()
+        self.assertIs(backend.manager.diagnostic_compositor, True)
+        self.assertIs(cap.s.render.use_compositing, True)
+        backend.render("pbr2x", (4, 3)); record = backend.close()
+        self.assertTrue(record["diagnostic_compositor"] and record["complete"])
+        self.assertEqual(cap.s.render.engine, "CYCLES")
+        self.assertIs(cap.s.render.use_compositing, True)
+        self.assertIs(cap.s.render.use_sequencer, True)
+        self.assertIn("source_guard", cap._events)
+
+    def test_diagnostic_does_not_allow_changed_compositor_routes(self):
+        cap, _ = compositor_fixture(); backend, _ = self.backend(cap, diagnostic_compositor=True)
+        backend.__enter__(); links=list(cap.fields.inputs[-1].links); cap.fields.inputs[-1].links.clear()
+        with self.assertRaises(RuntimeError): backend.render("pbr2x", (4, 3))
+        cap.fields.inputs[-1].links=links;backend.close()
 
     def test_raw_value_routes_allow_optional_depth_and_preserve_semantic_identity(self):
         for with_z in (False, True):

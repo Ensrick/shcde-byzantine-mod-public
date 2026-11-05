@@ -1,4 +1,4 @@
-"""Two fixed experiment scopes; no CLI ranges, repacking or quality changes."""
+"""Fixed experiment scopes; no CLI ranges, repacking or quality changes."""
 from dataclasses import dataclass
 import hashlib
 
@@ -12,7 +12,7 @@ class FilmScope:
     name: str = "first-original-film"
 
     def __post_init__(self):
-        need(self.name in ("first-original-film", "all-original-phase96"), "Reviewed fixed film scope required")
+        need(self.name in ("first-original-film", "all-original-phase96", "paired-transport-8-20"), "Reviewed fixed film scope required")
 
     @classmethod
     def first(cls): return cls()
@@ -20,20 +20,38 @@ class FilmScope:
     @classmethod
     def phase(cls): return cls("all-original-phase96")
 
+    @classmethod
+    def transport(cls): return cls("paired-transport-8-20")
+
     @property
     def full_phase(self): return self.name == "all-original-phase96"
 
     @property
-    def indices(self): return tuple(range(24)) if self.full_phase else (0,)
+    def paired_transport(self): return self.name == "paired-transport-8-20"
 
     @property
-    def packet_budget(self): return (32 if self.full_phase else 13)*2**20
+    def extended(self): return self.name != "first-original-film"
 
     @property
-    def output_budget(self): return (96 if self.full_phase else 64)*2**20
+    def indices(self): return (8,20) if self.paired_transport else tuple(range(24)) if self.full_phase else (0,)
 
     @property
-    def file_budget(self): return 768 if self.full_phase else 128
+    def repeats(self): return 2 if self.paired_transport else 1
+
+    @property
+    def render_count(self): return len(self.indices)*self.repeats
+
+    @property
+    def retains_first_hdr(self): return not self.paired_transport
+
+    @property
+    def packet_budget(self): return (32 if self.extended else 13)*2**20
+
+    @property
+    def output_budget(self): return (96 if self.extended else 64)*2**20
+
+    @property
+    def file_budget(self): return 768 if self.extended else 128
 
 
 def field_receipt(np, plan, fields):
