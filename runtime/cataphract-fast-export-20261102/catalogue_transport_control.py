@@ -176,9 +176,11 @@ class PairedTransport(shared.SingleFilm):
         return result
 
 
-def run_control(bpy,np,out,scratch,stage,role,sample,*,check=lambda:None):
+def run_control(bpy,np,out,scratch,stage,role,sample,*,check=lambda:None,postprocess_capability=None):
     from pool_readback import DirectPoolReadback
-    def backend(*args):return DirectPoolReadback(*args,diagnostic_compositor=True)
+    options=dict(diagnostic_compositor=True)
+    if postprocess_capability is not None:options["postprocess_capability"]=postprocess_capability
+    def backend(*args):return DirectPoolReadback(*args,**options)
     def experiment(*args,**kwargs):
         kwargs["backend_factory"]=backend
         return PairedTransport(*args,sample=sample,**kwargs)
@@ -209,6 +211,7 @@ def authorize():
     hold=safety.require_released_hold()
     safety.load_work_envelope(hold).validate_pilot(Path(__file__).relative_to(ROOT).as_posix(),shared.file_sha(__file__),
         budget=MAX_JOB_BYTES,resident=RESIDENT_BYTES,timeout=MAX_SECONDS,blender_threads=2,cycles_allocation_log=True)
+    return hold
 
 
 def early_postprocess(bpy,cycles):
@@ -231,7 +234,7 @@ def main():
     helpers=[HERE/name for name in ("catalogue_transport_control.py","catalogue_film_scope.py","catalogue_slice_probe.py","output_census.py",
         "catalogue_gpu_probe.py","catalogue_snapshot.py","catalogue_pool.py","catalogue_thread_role.py","frozen_catalogue.py",
         "frozen_pose.py","frozen_shader_fields.py","pool_readback.py","cycles_readback.py","cycles_callback_probe.py",
-        "shield_frozen_render.py","gpu_safety_probe.py","resource_safety.py","work_envelope.py")]
+        "shield_frozen_render.py","gpu_safety_probe.py","resource_safety.py","work_envelope.py","postprocess_capability.py")]
     budget=await_budget(args.start_token)
     need(budget==MAX_JOB_BYTES,"Exact paired5.25GiB Job required")
     pins=pin_sources(args.source_ref,paths=source_paths()+helpers)
@@ -250,6 +253,11 @@ def main():
         complete_phase=False,complete_color_phase=False,complete_bank=False,quality_equivalence_verified=False,source_ref=args.source_ref,source_files=pins)
     try:
         proof=early_postprocess(bpy,cycles);result["early_postprocess_proof"]=proof
+        from postprocess_capability import load_postprocess_capability
+        from cycles_readback import diagnostic_postprocess_proof
+        capability=load_postprocess_capability(authorize(),proof["stock_signature"])
+        proof["postprocess_capability"]=capability.record()
+        proof["public_flag"]=diagnostic_postprocess_proof(cycles,postprocess_capability=capability)
         need(proof["public_flag"].get("qualified"),"Exact public stock postprocess bool True unavailable")
     except BaseException as error:
         result["errors"].append("EARLY REFUSED before heavy input/GPU: "+repr(error))
@@ -263,7 +271,7 @@ def main():
     try:
         selection=devices.apply();active=[d for d in selection["devices"] if d["use"]]
         need(len(active)==1 and active[0]["type"]=="OPTIX" and active[0]["name"]==shared.GPU_NAME,"Exactly one qualified OptiX device required")
-        result=run_control(bpy,np,out,scratch,stage,role,sample,check=check)
+        result=run_control(bpy,np,out,scratch,stage,role,sample,check=check,postprocess_capability=capability)
         result["early_postprocess_proof"]=proof;result["gpu_selection"]=selection
         if result["complete"]:
             with (out.parent/"stderr.log").open("rb") as stream:raw=stream.read(shared.MAX_LOG_BYTES+1)

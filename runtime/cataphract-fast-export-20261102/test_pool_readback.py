@@ -65,13 +65,18 @@ def compositor_fixture(*, with_z=True):
     return cap, source
 
 
+UNSET_CAPABILITY = object()
+
+
 class FakeManager:
     """Explicit fake scope; no claim about native engine ownership/destruction."""
     instances = None
 
-    def __init__(self, bpy, np_module, cycles, scene, layer, *, max_pixels, pre_close, diagnostic_compositor=False):
+    def __init__(self, bpy, np_module, cycles, scene, layer, *, max_pixels, pre_close, diagnostic_compositor=False,
+                 postprocess_capability=UNSET_CAPABILITY):
         self.scene, self.pre_close, self.np = scene, pre_close, np_module
         self.diagnostic_compositor = diagnostic_compositor
+        self.postprocess_capability = postprocess_capability
         self.events = bpy.events
         self.saved = {name: getattr(scene.render, name) for name in
                       ("engine", "use_compositing", "use_sequencer", "use_persistent_data")}
@@ -128,14 +133,28 @@ class PoolReadbackTests(unittest.TestCase):
         self.instances = []
         FakeManager.instances = self.instances
 
-    def backend(self, cap, *, guard=None, mode="pbr2x", diagnostic_compositor=False):
+    def backend(self, cap, *, guard=None, mode="pbr2x", diagnostic_compositor=False,postprocess_capability=None):
         bpy = NS(data=NS(filepath="owned-fixture.blend", scenes=[cap.s]), events=cap._events)
         if guard is None:
             guard = lambda: cap._events.append("source_guard")
         with patch.object(subject, "CyclesReadback", FakeManager), \
              patch.dict("sys.modules", {"bpy": bpy, "cycles": NS()}):
-            backend = subject.DirectPoolReadback(cap, mode, guard, diagnostic_compositor=diagnostic_compositor)
+            backend = subject.DirectPoolReadback(cap, mode, guard, diagnostic_compositor=diagnostic_compositor,
+                postprocess_capability=postprocess_capability)
         return backend, bpy
+
+    def test_optional_capability_forwards_same_object_only_in_diagnostic_mode_and_default_omits_keyword(self):
+        # Opaque forwarding boundary only; actual exact sealed type is validated
+        # by the maintained CyclesReadback/validator controls, not FakeManager.
+        cap,_=compositor_fixture();backend,_=self.backend(cap)
+        self.assertIs(backend.manager.postprocess_capability,UNSET_CAPABILITY)
+        qualification=object();cap,_=compositor_fixture()
+        backend,_=self.backend(cap,diagnostic_compositor=True,postprocess_capability=qualification)
+        self.assertIs(backend.manager.postprocess_capability,qualification)
+        cap,_=compositor_fixture();count=len(self.instances)
+        with self.assertRaisesRegex(RuntimeError,"explicit diagnostic"):
+            self.backend(cap,postprocess_capability=qualification)
+        self.assertEqual(len(self.instances),count)
 
     def test_diagnostic_compositor_requires_exact_bool_before_manager_creation(self):
         for value in (None, 0, 1, "true", np.bool_(True)):

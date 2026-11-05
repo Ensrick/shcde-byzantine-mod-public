@@ -174,6 +174,18 @@ class PureControls(unittest.TestCase):
             proof=subject.early_postprocess(None,None)
         self.assertEqual(events,["signature","public"]);self.assertFalse(proof["public_flag"]["qualified"])
 
+    def test_run_adapter_forwards_same_capability_and_default_omits_keyword(self):
+        seen=[];qualification=object()
+        def run_slice(*args,experiment_factory,**kwargs):
+            return experiment_factory()
+        def experiment(*args,**kwargs):return kwargs["backend_factory"]("cap","pbr2x","guard")
+        with patch.dict(sys.modules,{"pool_readback":NS(DirectPoolReadback=lambda *a,**k:seen.append(k))}), \
+                patch.object(subject.shared,"run_slice",run_slice),patch.object(subject,"PairedTransport",experiment):
+            subject.run_control(None,None,None,None,None,None,None)
+            subject.run_control(None,None,None,None,None,None,None,postprocess_capability=qualification)
+        self.assertEqual(seen[0],dict(diagnostic_compositor=True))
+        self.assertIs(seen[1]["postprocess_capability"],qualification)
+
     def test_current_stop_hold_refuses_before_start_or_native_input(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);argv=["worker","--","--source-ref","a"*40,"--out",str(p/"out"),"--scratch",str(p/"scratch"),"--start-token",str(p/"START")]
@@ -181,24 +193,58 @@ class PureControls(unittest.TestCase):
             self.assertEqual(list(p.iterdir()),[])
 
     def test_missing_public_flag_publishes_refusal_before_sampler_device_or_snapshot(self):
+        import cycles_readback
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);out,scratch=root/"out",root/"scratch"
             argv=["worker","--background","--factory-startup","-t","2","--python-exit-code","1",
                 "--debug-cycles","--verbose","3","--python",str(Path(subject.__file__).resolve()),"--",
                 "--source-ref","a"*40,"--out",str(out),"--scratch",str(scratch),"--start-token",str(root/"START")]
             def forbidden(*a,**k):raise AssertionError("Heavy/native stage reached after cheap refusal")
+            qualification=NS(record=lambda:dict(source_test_capability=True));forwarded=[]
             modules={"hybrid_batch_probe":NS(pin_sources=lambda *a,**k:{},source_paths=lambda:[],current_memory_sampler=forbidden,StageLog=forbidden),
                 "assembly_probe":NS(await_budget=lambda *_:subject.MAX_JOB_BYTES),
                 "catalogue_thread_role":NS(Cpu1ToGpu2Role=NS(from_start_token=lambda *_:object())),
                 "shield_frozen_render":NS(validate_output=lambda a,b:(a,b),DeviceScope=forbidden),
                 "gpu_safety_probe":NS(allocation_unit=lambda *_:4096),
+                "postprocess_capability":NS(load_postprocess_capability=lambda *a:qualification),
                 "bpy":NS(app=NS(background=True,version=(4,4,0),build_hash=b"05377985c527")),"cycles":NS()}
             proof=dict(stock_signature={},public_flag=dict(qualified=False,actual_type="builtins.property"))
             with patch.dict(sys.modules,modules),patch.object(subject.sys,"argv",argv),patch.object(subject,"authorize"), \
-                    patch.object(subject,"early_postprocess",return_value=proof),self.assertRaisesRegex(RuntimeError,"EARLY REFUSED"):
+                    patch.object(subject,"early_postprocess",return_value=proof), \
+                    patch.object(cycles_readback,"diagnostic_postprocess_proof",side_effect=lambda *a,postprocess_capability:
+                        forwarded.append(postprocess_capability) or proof["public_flag"]), \
+                    self.assertRaisesRegex(RuntimeError,"EARLY REFUSED"):
                 subject.main()
             receipt=json.loads((out/"PAIRED_TRANSPORT_CONTROL.json").read_bytes())
             self.assertFalse(receipt["complete"]);self.assertEqual(receipt["early_postprocess_proof"],proof)
+            self.assertEqual(forwarded,[qualification])
+
+    def test_changed_closed_capability_refuses_before_heavy_stage_and_preserves_reason(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);out,scratch=root/"out",root/"scratch"
+            argv=["worker","--background","--factory-startup","-t","2","--python-exit-code","1",
+                "--debug-cycles","--verbose","3","--python",str(Path(subject.__file__).resolve()),"--",
+                "--source-ref","a"*40,"--out",str(out),"--scratch",str(scratch),"--start-token",str(root/"START")]
+            events=[];signature=dict(build_hash="qualified-stock-signature")
+            def forbidden(*a,**k):raise AssertionError("Heavy/native stage reached after capability refusal")
+            def reject(hold,actual_signature):
+                self.assertEqual(hold,{"source_test_authority":"validated"});self.assertIs(actual_signature,signature)
+                events.append("loader");raise RuntimeError("Closed audit SHA changed")
+            modules={"hybrid_batch_probe":NS(pin_sources=lambda *a,**k:{},source_paths=lambda:[],current_memory_sampler=forbidden,StageLog=forbidden),
+                "assembly_probe":NS(await_budget=lambda *_:subject.MAX_JOB_BYTES),
+                "catalogue_thread_role":NS(Cpu1ToGpu2Role=NS(from_start_token=lambda *_:object())),
+                "shield_frozen_render":NS(validate_output=lambda a,b:(a,b),DeviceScope=forbidden),
+                "gpu_safety_probe":NS(allocation_unit=lambda *_:4096),"postprocess_capability":NS(load_postprocess_capability=reject),
+                "bpy":NS(app=NS(background=True,version=(4,4,0),build_hash=b"05377985c527")),"cycles":NS()}
+            proof=dict(stock_signature=signature,public_flag=dict(qualified=False))
+            with patch.dict(sys.modules,modules),patch.object(subject.sys,"argv",argv), \
+                    patch.object(subject,"authorize",return_value={"source_test_authority":"validated"}), \
+                    patch.object(subject,"early_postprocess",side_effect=lambda *a:events.append("signature") or proof), \
+                    self.assertRaisesRegex(RuntimeError,"EARLY REFUSED"):
+                subject.main()
+            self.assertEqual(events,["signature","loader"])
+            receipt=json.loads((out/"PAIRED_TRANSPORT_CONTROL.json").read_bytes())
+            self.assertFalse(receipt["complete"]);self.assertIn("Closed audit SHA changed",receipt["errors"][0])
 
 
 class LogControls(unittest.TestCase):

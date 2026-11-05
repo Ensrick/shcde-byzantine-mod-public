@@ -50,9 +50,11 @@ def compositor_signature(cap):
 class DirectPoolReadback:
     engine_id=ENGINE_ID
 
-    def __init__(self,cap,mode,pre_close,*,diagnostic_compositor=False):
+    def __init__(self,cap,mode,pre_close,*,diagnostic_compositor=False,postprocess_capability=None):
         began=time.monotonic()
         require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
+        require(postprocess_capability is None or diagnostic_compositor,
+                "Postprocess capability requires explicit diagnostic compositor mode")
         require(mode=="pbr2x" and callable(pre_close),"PBR2x with existing source/image pre-close guard required")
         require(getattr(cap,"render_backend",None) is None,"Pool already has an active backend")
         self.cap,self.guard=cap,pre_close;self.phase=cap.phase
@@ -65,6 +67,7 @@ class DirectPoolReadback:
         self.signature=compositor_signature(cap)
         manager_started=time.monotonic()
         options={} if not diagnostic_compositor else {"diagnostic_compositor":True}
+        if postprocess_capability is not None:options["postprocess_capability"]=postprocess_capability
         self.manager=CyclesReadback(bpy,np,cycles,cap.s,cap.s.view_layers[0],max_pixels=cap.max_pixels,
             pre_close=self._pre_close,**options)
         manager_constructor_seconds=time.monotonic()-manager_started
