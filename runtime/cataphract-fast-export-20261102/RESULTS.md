@@ -1611,3 +1611,20 @@ SHA1c70b1496ab38e8e2516149938a3efaea58eec1d26d31813ee5c5e2e489b5bf1.
 This is source/pure-test qualification only. Native actor EXRs, writer bounds,
 RAM fit, repeated precision and final sprite quality remain unverified. Nothing
 was installed. The full1504-phase/all-cosmetic45-minute target remains OPEN.
+
+## Commit-helper resource hygiene
+
+Source audit found that tools/git/rowcommit.py used mkdtemp without cleanup.
+Commitfef98df94b30dc21759594d757f2e7c88483e8ec replaces that lifetime with a
+TemporaryDirectory scope, preserving the Git transaction statements. Three
+real-Git regressions fail on the preserved baseline and pass independently on
+the correction: success, missing-anchor SystemExit and commit-tree failure.
+Foreign staged/working bytes and failure-state HEAD/index are preserved. Its
+own source commit also verified the private temporary directory was empty after
+exit. Parent environment settings were unchanged.
+
+This real helper defect is separate from the current free-space attribution.
+The exact recent sandbox TEMP no longer exists on the host. Persisted user TEMP
+contains12 old indexes totaling51212288 allocated bytes, insufficient for the
+benchmark shortfall; no historical index was deleted or classified as completed
+without proof. The storage delta remains unattributed and native work held.
