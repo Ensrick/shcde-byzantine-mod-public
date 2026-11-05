@@ -1419,3 +1419,19 @@ registry, context, owned-ID and Job closure checks passed. Peak working set
 retained as an unresolved warning. This generic API qualification enables the
 next separately admitted four-render raw/EXR diagnostic; it establishes no
 actor transport, whole-phase quality, installation or under45-minute result.
+
+## Same-render transport control, 2026-11-05
+
+The bounded four-render control072104 completed. Direct readback and stock EXR
+values were bit-identical within every render across18249728 float comparisons.
+This is an observed source/API comparison; full raw arrays and EXRs were retired.
+Repeating the films after restaging changed613 depth codes by at most1mm and
+117 RGB half channels, with exact alpha, team and coverage in the64 packet pairs.
+Two known horse pixels crossed millimeter rounding boundaries. Readback did not
+cause those differences; repeated rendering or staging remains under investigation.
+
+Supervisor182.035s, peak working set2380296192B/whole Job4508028928B,
+minimum free physical15202553856B; all six guards, source pins and owned Job
+closure passed. Native shutdown reported14 allocator blocks/0.018692MB.
+Independent closed audit82e1b00662ee0f5db7642e605be3f3a08ae58b81369e200fcc7dfbc64399514f
+records the exact limitations. No full-phase quality or45-minute claim follows.

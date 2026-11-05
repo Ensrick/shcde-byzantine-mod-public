@@ -284,3 +284,11 @@ Production CIX1 containers and a bounded phase spool already exist. Reuse them;
 do not expand a complete bank into individual diagnostic CLY files or invent a
 new archive format. Full1504 phases/all approved cosmetics, unchanged quality,
 under45 minutes, installation and native/author acceptance remain open.
+
+The four-render same-job transport diagnostic072104 passed: direct and stock
+EXR values matched within each render, while repeated restaged films differed.
+The next isolated control stages original film8 once and executes two separate
+native jobs before crop, encoding or restaging. It observes partial staged
+metadata and actual full-field differences without claiming complete evaluated
+input identity. The first launch attempt083154 refused before native startup on
+the storage forecast; preserve that result. No resource reserve is waived.

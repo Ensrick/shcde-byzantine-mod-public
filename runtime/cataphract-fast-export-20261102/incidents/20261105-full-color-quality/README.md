@@ -138,3 +138,10 @@ binds the exact receipt/supervision/START/source and both decoded EXR payloads.
 It qualifies generic registration and live instance RNA only; the stock Cycles
 instance was not observed. Diagnostic-only consumption of this closed evidence
 is being added. The full592-color quality failure and under45-minute goal stay open.
+
+The corrected diagnostic072104 closed successfully. All direct/stock fields
+matched bit-for-bit within each of four actual renders; restaged repeats still
+changed depth codes. Its independent closed audit82e1b00662ee0f5db7642e605be3f3a08ae58b81369e200fcc7dfbc64399514f
+exonerates the tested readback conversion, without proving an intrinsic renderer
+cause. A two-job, one-staging control is the next bounded diagnostic. Quality
+gates, original references, completed assets and the installation remain intact.
