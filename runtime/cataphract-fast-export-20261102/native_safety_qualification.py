@@ -1,0 +1,443 @@
+"""Dedicated tiny non-pressure Job qualification while the heavy HOLD stays active.
+
+Fixed natural/stale/deadline cases run serially under ten-second outer process
+guardians. Only sleeping Python helpers enter each128MiB Job; together they
+touch1MiB. This qualifies the shared native Job methods, reserve policy and
+watchdog/cancellation, NOT the complete PilotSupervisor or desktop responsiveness.
+No Blender, GPU queries, asset, installer or pressure-test entrypoint exists.
+Root must additionally guard this entire invocation with a finite outer Job.
+"""
+import argparse
+import ctypes as C
+from ctypes import wintypes as W
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import uuid
+
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import supervise as production
+import native_safety_worker as worker
+assert Path(production.__file__).resolve() == HERE/'supervise.py'
+assert Path(worker.__file__).resolve() == HERE/'native_safety_worker.py'
+
+safety = production.resource_safety
+ROOT, WORK = production.ROOT, production.WORK
+CAP = 128*1024*1024
+AFFINITY = 4096  # one logical processor of the already recorded host mask20480
+CASE_SECONDS = 10.
+CASES = ('natural', 'stale', 'deadline')
+EXPECTED = dict(natural=None, stale='supervision-progress-stalled', deadline='pilot-timeout')
+SOURCE_PATHS = (Path(__file__).resolve(), Path(worker.__file__).resolve(), HERE/'supervise.py',
+    HERE/'resource_safety.py', production.SPEED/'profile_run.py', production.SPEED/'system_probe.py',
+    production.support.LEGACY)
+
+
+def file_pin(path):
+    raw = path.read_bytes()
+    return dict(path=str(path), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+def active_hold_pin():
+    """Qualification requires the active incident; this never releases that hold."""
+    path = safety.HOLD_PATH
+    with path.open('rb') as stream:
+        raw = stream.read(32769)
+    if len(raw) > 32768:
+        raise safety.ResourceSafetyError('Oversized qualification HOLD')
+    value = json.loads(raw, object_pairs_hook=safety._unique_object, parse_constant=safety._invalid_constant)
+    if (type(value) is not dict or value.get('schema') != 'cat-export-resource-safety-hold/1'
+            or value.get('active') is not True):
+        raise safety.ResourceSafetyError('Qualification requires unchanged active heavy HOLD')
+    return file_pin(path)
+
+
+def source_bookend(expected):
+    current = [file_pin(path) for path in SOURCE_PATHS]
+    if current != expected:
+        raise RuntimeError('Qualification source bookend differs')
+    return current
+
+
+def read_small(path):
+    return worker.read_small(path)
+
+
+def validate_output(path):
+    path = Path(path).resolve()
+    if (not path.is_relative_to(WORK.resolve()) or path.parent != WORK.resolve()
+            or not path.name.startswith('tiny_native_safety_') or path.exists()):
+        raise ValueError('New direct owned tiny_native_safety_ WORK directory required')
+    return path
+
+
+class QualificationJob(production.CappedJobLimits, production.support.OwnedJob):
+    """Fixed qualification-only construction; no caller-supplied budget or mode."""
+    def __init__(self):
+        active_hold_pin()
+        super().__init__()
+        self._configure_limits(CAP, AFFINITY)
+
+
+class ProcessProof:
+    """Read-only identity/membership and owned handles; no PID-based termination."""
+    def __init__(self):
+        self.api = C.WinDLL('kernel32', use_last_error=True)
+        definitions = {
+            'OpenProcess': ([W.DWORD, W.BOOL, W.DWORD], W.HANDLE),
+            'IsProcessInJob': ([W.HANDLE, W.HANDLE, C.POINTER(W.BOOL)], W.BOOL),
+            'WaitForSingleObject': ([W.HANDLE, W.DWORD], W.DWORD),
+            'GetExitCodeProcess': ([W.HANDLE, C.POINTER(W.DWORD)], W.BOOL),
+            'GetCurrentProcess': ([], W.HANDLE),
+            'GetProcessAffinityMask': ([W.HANDLE, C.POINTER(C.c_size_t), C.POINTER(C.c_size_t)], W.BOOL),
+            'SetProcessAffinityMask': ([W.HANDLE, C.c_size_t], W.BOOL),
+            'GetPriorityClass': ([W.HANDLE], W.DWORD),
+            'GetProcessHandleCount': ([W.HANDLE, C.POINTER(W.DWORD)], W.BOOL),
+            'CloseHandle': ([W.HANDLE], W.BOOL)}
+        for name, (args, result) in definitions.items():
+            method = getattr(self.api, name)
+            method.argtypes, method.restype = args, result
+
+    def require(self, value, message):
+        if not value:
+            raise OSError(C.get_last_error(), message)
+        return value
+
+    def handles(self):
+        value = W.DWORD()
+        self.require(self.api.GetProcessHandleCount(self.api.GetCurrentProcess(), C.byref(value)), 'Read own handle count')
+        return int(value.value)
+
+    def member(self, handle, job):
+        result = W.BOOL()
+        self.require(self.api.IsProcessInJob(W.HANDLE(int(handle)), job, C.byref(result)), 'Read exact owned Job membership')
+        return bool(result.value)
+
+    def prepare_controller(self):
+        current = self.api.GetCurrentProcess()
+        process, system = C.c_size_t(), C.c_size_t()
+        self.require(self.api.GetProcessAffinityMask(current, C.byref(process), C.byref(system)), 'Read own allowed CPUs')
+        if AFFINITY & ~process.value:
+            raise RuntimeError('Fixed qualification CPU is unavailable')
+        self.require(self.api.SetProcessAffinityMask(current, AFFINITY), 'Set only qualification controller affinity')
+        return dict(affinityBefore=int(process.value), affinity=AFFINITY,
+            priorityClass=int(self.api.GetPriorityClass(current)), controllerPid=os.getpid())
+
+    def opened_descendant(self, pid, job):
+        # Receipt identities are checked before this read-only OpenProcess. The
+        # exact Job membership is checked before retaining/using its handle.
+        handle = self.require(self.api.OpenProcess(0x100000 | 0x1000, False, pid), 'Open reported tiny descendant read-only')
+        try:
+            if not self.member(handle, job):
+                raise RuntimeError('Reported tiny descendant is outside exact owned Job')
+            return handle
+        except BaseException:
+            self.require(self.api.CloseHandle(handle), 'Close rejected read-only process handle')
+            raise
+
+    def exited(self, handle, milliseconds=0):
+        value = self.api.WaitForSingleObject(W.HANDLE(int(handle)), milliseconds)
+        if value == 0x102:
+            return None
+        if value != 0:
+            raise OSError(C.get_last_error(), 'Wait only owned tiny process handle')
+        code = W.DWORD()
+        self.require(self.api.GetExitCodeProcess(W.HANDLE(int(handle)), C.byref(code)), 'Read owned process exit')
+        return int(code.value)
+
+
+class TinyQualificationCase:
+    """Native boundaries are injectable for source tests; CLI fixes all limits."""
+    def __init__(self, root, case, pins, hold, *, probe=None, proof=None, job_factory=QualificationJob,
+                 spawn=subprocess.Popen, clock=time.monotonic, sleep=time.sleep):
+        if case not in CASES or root.name != case:
+            raise ValueError('Fixed tiny qualification case required')
+        self.root, self.case, self.pins, self.hold = root, case, pins, hold
+        self.probe, self.proof, self.job_factory = probe, proof, job_factory
+        self.spawn, self.clock, self.sleep = spawn, clock, sleep
+        self.policy = safety.DesktopReservePolicy()
+
+    def sample(self, admission=False):
+        value = self.probe.snapshot()
+        reason, reserves = self.policy.reason(value, self.clock(), resident=CAP, budget=CAP, admission=admission)
+        if value['scopeProcessCount'] < 100:
+            raise safety.ResourceSafetyError('host-scope-lost')
+        if reason:
+            raise safety.ResourceSafetyError(reason)
+        return dict(memory=value, reserves=reserves)
+
+    def run(self):
+        began = self.clock()
+        record = dict(schema='cat-tiny-native-safety-case/1', case=self.case, state='FAILED', errors=[],
+            capBytes=CAP, touchedBytes=0, affinity=AFFINITY, expectedWatchdogReason=EXPECTED[self.case],
+            scope='shared CappedJobLimits+OwnedJob native APIs and production policy/watchdog/cancellation; not PilotSupervisor',
+            heavyHoldReleased=False, samplerThreadsCreated=0, processFallbackTerminationUsed=False)
+        child, descendant, job, cancel, watchdog = None, None, None, None, None
+        outputs, cleanup = [], []
+        handles_before = None
+        try:
+            source_bookend(self.pins)
+            if active_hold_pin() != self.hold:
+                raise RuntimeError('Qualification HOLD changed before case')
+            self.proof = self.proof or ProcessProof()
+            record['controller'] = self.proof.prepare_controller()
+            if record['controller']['priorityClass'] != subprocess.BELOW_NORMAL_PRIORITY_CLASS:
+                raise RuntimeError('Qualification controller priority differs')
+            handles_before = self.proof.handles()
+            self.probe = self.probe or production.MemoryProbe()
+            record['startup'] = self.probe.startup
+            topology = production.support.system_probe.affinity_description(AFFINITY, self.probe.startup['cpuTopology']['cores'])
+            if topology['physicalCoreCount'] != 1 or not topology['allLogicalProcessorsPresent']:
+                raise RuntimeError('Fixed qualification mask does not select one host core')
+            record['initial'] = self.sample(admission=True)
+            parent_job = self.probe.startup['currentJob']
+            flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
+            if parent_job['inAnyJob']:
+                # Nested Jobs are supported on the required64-bit Windows host;
+                # no breakaway is requested and the outer guardian still owns us.
+                if not parent_job.get('memoryLimitsKnown'):
+                    raise RuntimeError('Unknown parent Job limits')
+            job = self.job_factory()
+            cancel = safety.OwnedJobCancellation(job.close)
+            deadline = self.clock()+(1.5 if self.case == 'deadline' else 7.)
+            watchdog = safety.ProgressWatchdog(cancel, deadline, clock=self.clock)
+            watchdog.start()
+            record['jobConfigured'] = job.usage()
+            if self.proof.member(self.proof.api.GetCurrentProcess(), job.handle):
+                raise RuntimeError('Controller unexpectedly belongs to test Job')
+            nonce = uuid.uuid4().hex
+            worker_pin = next(pin for pin in self.pins if pin['path'] == str(HERE/'native_safety_worker.py'))
+            command = [sys.executable, '-I', '-S', '-B', str(HERE/'native_safety_worker.py'),
+                '--root', str(self.root), '--mode', 'parent', '--parent-pid', str(os.getpid()),
+                '--nonce', nonce, '--source-sha256', worker_pin['sha256']]
+            for name in ('stdout.log', 'stderr.log'):
+                outputs.append((self.root/name).open('xb'))
+            record['beforeSpawn'] = self.sample(admission=True)
+            if watchdog.heartbeat():
+                raise RuntimeError('Watchdog fired before tiny spawn')
+            child = self.spawn(command, stdin=subprocess.DEVNULL, stdout=outputs[0], stderr=outputs[1],
+                cwd=ROOT, env=dict(os.environ, DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',
+                    DOTNET_GENERATE_ASPNET_CERTIFICATE='false'), creationflags=flags)
+            record['childPid'] = child.pid
+            job.assign(child)
+            if not self.proof.member(child._handle, job.handle):
+                raise RuntimeError('Tiny child did not enter exact owned Job')
+            record['childMemberBeforeStart'] = True
+            record['beforeStart'] = self.sample(admission=True)
+            if watchdog.heartbeat():
+                raise RuntimeError('Watchdog fired before tiny START')
+            worker.publish(self.root/'START.json', dict(nonce=nonce, pid=child.pid, supervisorPid=os.getpid()))
+            record['startIssued'] = True
+            ready = None
+            while self.clock()-began < 7.5:
+                if ready is None and (self.root/'READY.json').exists():
+                    ready = read_small(self.root/'READY.json')
+                    leaf = read_small(self.root/'LEAF_READY.json')
+                    if (ready.get('nonce') != nonce or ready.get('pid') != child.pid
+                            or ready.get('supervisorPid') != os.getpid() or type(ready.get('leafPid')) is not int
+                            or ready.get('sourceSha256') != worker_pin['sha256'] or ready.get('touchedBytes') != 1024*1024
+                            or leaf != dict(nonce=nonce, pid=ready['leafPid'], parentPid=child.pid,
+                                sourceSha256=worker_pin['sha256'], touchedBytes=worker.TOUCH_BYTES)):
+                        raise RuntimeError('Tiny readiness identity/source/bounds differs')
+                    descendant = self.proof.opened_descendant(ready['leafPid'], job.handle)
+                    record.update(ready=ready, descendantMemberBeforeClose=True, touchedBytes=ready['touchedBytes'])
+                    if self.case == 'natural':
+                        worker.publish(self.root/'EXIT.json', dict(nonce=nonce))
+                if child.poll() is not None or watchdog.reason:
+                    break
+                record['lastSample'] = self.sample()
+                if watchdog.reason:
+                    break
+                try:
+                    record['lastJobBeforeClose'] = job.usage()
+                except (RuntimeError, OSError):
+                    if not watchdog.reason or not cancel.completed:
+                        raise
+                    break
+                # Deliberately stop only heartbeat progress after both tiny
+                # helpers are ready; continue fresh reserve reads, never pressure.
+                if self.case != 'stale' or ready is None:
+                    watchdog.heartbeat()
+                self.sleep(.05)
+            if ready is None:
+                raise RuntimeError('Tiny helpers never reached verified READY')
+            record['watchdogReasonBeforeClose'] = watchdog.reason
+            record['childExitBeforeClose'] = child.poll()
+            record['descendantExitBeforeClose'] = self.proof.exited(descendant)
+            if self.case == 'natural':
+                if watchdog.reason is not None or child.poll() != 0 or record['descendantExitBeforeClose'] != 0:
+                    raise RuntimeError('Natural case did not naturally exit zero')
+            elif (watchdog.reason != EXPECTED[self.case] or not cancel.completed
+                    or record['childExitBeforeClose'] is None):
+                # OS process teardown can trail successful Job close briefly.
+                if watchdog.reason != EXPECTED[self.case] or not cancel.completed:
+                    raise RuntimeError('Expected independent watchdog cancellation absent')
+            record['scenarioObserved'] = True
+        except BaseException as error:
+            record['errors'].append(repr(error))
+        finally:
+            if cancel is not None:
+                cancel.close()  # Actual native close precedes waits/log teardown.
+                record['ownedJobCloseAttempted'] = cancel.attempted
+                record['ownedJobCloseCompleted'] = cancel.completed
+                if cancel.error or not cancel.completed:
+                    cleanup.append('Job close: '+str(cancel.error or 'pending'))
+            elif job is not None:
+                try:
+                    job.close()
+                except BaseException as error:
+                    cleanup.append('Early Job close: '+repr(error))
+            if watchdog is not None:
+                try:
+                    record['watchdogStopped'] = watchdog.stop()
+                    record['watchdogReason'] = watchdog.reason
+                    if not record['watchdogStopped']:
+                        cleanup.append('Watchdog thread remains alive')
+                except BaseException as error:
+                    cleanup.append('Watchdog stop: '+repr(error))
+            if child is not None:
+                try:
+                    # No terminate fallback: only actual Job close may prove
+                    # cancellation. The finite outer process guardian owns fault cleanup.
+                    record['childExitAfterClose'] = child.wait(timeout=.75)
+                except BaseException as error:
+                    cleanup.append('Child wait: '+repr(error))
+                try:
+                    child._handle.Close()
+                    record['childProcessHandleClosed'] = True
+                except BaseException as error:
+                    cleanup.append('Child handle: '+repr(error))
+            if descendant is not None:
+                try:
+                    record['descendantExitAfterClose'] = self.proof.exited(descendant, 750)
+                    if record['descendantExitAfterClose'] is None:
+                        cleanup.append('Descendant survived owned Job close')
+                    elif self.case != 'natural' and record['descendantExitAfterClose'] == 0:
+                        cleanup.append('Forced descendant unexpectedly exited naturally')
+                except BaseException as error:
+                    cleanup.append('Descendant wait: '+repr(error))
+                try:
+                    self.proof.require(self.proof.api.CloseHandle(descendant), 'Close owned descendant proof handle')
+                    record['descendantProcessHandleClosed'] = True
+                except BaseException as error:
+                    cleanup.append('Descendant handle: '+repr(error))
+            for output in outputs:
+                try:
+                    output.close()
+                except BaseException as error:
+                    cleanup.append('Output close: '+repr(error))
+            record['outputHandlesClosed'] = all(output.closed for output in outputs)
+            if self.case != 'natural' and record.get('childExitAfterClose') == 0:
+                cleanup.append('Forced child unexpectedly exited naturally')
+            try:
+                record['sourcesAfter'] = source_bookend(self.pins)
+                record['holdAfter'] = active_hold_pin()
+                if record['holdAfter'] != self.hold:
+                    raise RuntimeError('Active HOLD changed during case')
+                if handles_before is not None:
+                    record.update(handlesBefore=handles_before, handlesAfter=self.proof.handles())
+                    if record['handlesAfter'] > handles_before:
+                        raise RuntimeError('Qualification controller leaked handles')
+                record['unrelatedControllerSurvived'] = os.getpid() == record.get('controller', {}).get('controllerPid')
+            except BaseException as error:
+                cleanup.append('Bookend/handle proof: '+repr(error))
+            record.update(cleanupErrors=cleanup, seconds=self.clock()-began)
+            if record.get('scenarioObserved') and not record['errors'] and not cleanup and record['seconds'] < CASE_SECONDS:
+                record['state'] = 'QUALIFIED_TINY_CASE'
+            production.support.save(self.root/'CASE.json', record)
+        return record
+
+
+def run_suite(root):
+    root = validate_output(root)
+    root.mkdir()
+    result = dict(schema='cat-tiny-native-safety-qualification/1', state='FAILED', cases=[], errors=[],
+        heavyHoldReleased=False, installed=False, guardianSecondsPerCase=CASE_SECONDS,
+        maximumJobCommitBytes=CAP, maximumTouchedBytes=1024*1024, serial=True)
+    lock = WORK/'TINY_NATIVE_SAFETY_ACTIVE.lock'
+    lock_file = None
+    pins = hold = None
+    try:
+        lock_file = lock.open('x', encoding='utf-8')
+        lock_file.write(str(os.getpid())); lock_file.flush()
+        # Git source pins are outside the per-case native lifetime; each native
+        # controller additionally hashes these exact bytes before/after its case.
+        committed = [production.source_pin(path) for path in SOURCE_PATHS]
+        pins = [{key: pin[key] for key in ('path', 'bytes', 'sha256')} for pin in committed]
+        source_bookend(pins)
+        hold = active_hold_pin()
+        manifest = dict(sources=pins, committed=committed, hold=hold, python=file_pin(Path(sys.executable)))
+        production.support.save(root/'INPUTS.json', manifest)
+        result['inputs'] = manifest
+        for case in CASES:
+            source_bookend(pins)
+            if active_hold_pin() != hold:
+                raise RuntimeError('Active HOLD changed before controller launch')
+            case_root = root/case
+            case_root.mkdir()
+            command = [sys.executable, '-I', '-S', '-B', '-X', 'pycache_prefix='+str(root/'disabled_pycache'),
+                str(Path(__file__).resolve()), '--internal-case', case, '--run-root', str(root)]
+            with (case_root/'controller.stdout.log').open('xb') as stdout, (case_root/'controller.stderr.log').open('xb') as stderr:
+                child = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
+                    env=dict(os.environ), creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+                timed_out = False
+                try:
+                    child.wait(timeout=CASE_SECONDS-1.)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    child.kill()  # Exact created controller handle; OS then closes its owned Job.
+                    child.wait(timeout=.75)
+                finally:
+                    child._handle.Close()
+            if timed_out:
+                raise TimeoutError('Finite outer controller guardian expired: '+case)
+            path = case_root/'CASE.json'
+            if child.returncode != 0 or not path.is_file():
+                raise RuntimeError('Tiny controller failed without qualification: '+case)
+            report = json.loads(path.read_text(encoding='utf-8'))
+            result['cases'].append(report)
+            if report['state'] != 'QUALIFIED_TINY_CASE':
+                raise RuntimeError('Tiny case did not qualify: '+case)
+        result['sourcesAfter'] = source_bookend(pins)
+        result['holdAfter'] = active_hold_pin()
+        if result['holdAfter'] != hold:
+            raise RuntimeError('Qualification active HOLD changed')
+        result['state'] = 'QUALIFIED_TINY_JOB_ONLY'
+    except BaseException as error:
+        result['errors'].append(repr(error))
+    finally:
+        if lock_file is not None:
+            lock_file.close()
+            lock.unlink()
+        production.support.save(root/'QUALIFICATION.json', result)
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-root', required=True, type=Path)
+    parser.add_argument('--internal-case', choices=CASES, default=None, help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    if args.internal_case:
+        root = args.run_root.resolve()
+        # Internal controller accepts only an already sealed, fixed suite dir.
+        if (root.parent != WORK.resolve() or not root.name.startswith('tiny_native_safety_')
+                or not (WORK/'TINY_NATIVE_SAFETY_ACTIVE.lock').is_file()):
+            raise ValueError('Owned locked tiny qualification suite required')
+        manifest = json.loads((root/'INPUTS.json').read_text(encoding='utf-8'))
+        result = TinyQualificationCase(root/args.internal_case, args.internal_case,
+            manifest['sources'], manifest['hold']).run()
+        return 0 if result['state'] == 'QUALIFIED_TINY_CASE' else 1
+    result = run_suite(args.run_root)
+    print(json.dumps(dict(state=result['state'], errors=result['errors'], run=str(args.run_root))))
+    return 0 if result['state'] == 'QUALIFIED_TINY_JOB_ONLY' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

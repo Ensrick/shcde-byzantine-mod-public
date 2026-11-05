@@ -55,14 +55,13 @@ def source_pin(path):
     return dict(path=str(path), source_ref=ref, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
 
 
-class CappedJob(support.OwnedJob):
-    def __init__(self, budget):
-        resource_safety.require_released_hold()
-        super().__init__()
+class CappedJobLimits:
+    """Exact shared native limit application; callers own admission/hold gates."""
+    def _configure_limits(self, budget, affinity):
         try:
             limits = ExtendedLimit()
             limits.BasicLimitInformation.LimitFlags = JOB_FLAGS
-            limits.BasicLimitInformation.Affinity = AFFINITY
+            limits.BasicLimitInformation.Affinity = affinity
             limits.BasicLimitInformation.PriorityClass = subprocess.BELOW_NORMAL_PRIORITY_CLASS
             limits.JobMemoryLimit = budget
             if not self.api.SetInformationJobObject(self.handle, 9, C.byref(limits), C.sizeof(limits)):
@@ -70,7 +69,8 @@ class CappedJob(support.OwnedJob):
             self.api.QueryInformationJobObject.argtypes = [W.HANDLE, C.c_int, C.c_void_p, W.DWORD, C.POINTER(W.DWORD)]
             self.api.QueryInformationJobObject.restype = W.BOOL
             value = self.usage()
-            if value['limitBytes'] != budget or value['flags'] != JOB_FLAGS or value['affinity'] != AFFINITY:
+            if (value['limitBytes'] != budget or value['flags'] != JOB_FLAGS or value['affinity'] != affinity
+                    or value['priorityClass'] != subprocess.BELOW_NORMAL_PRIORITY_CLASS):
                 raise RuntimeError('Owned Job limit readback differs')
         except BaseException:
             self.close()
@@ -86,7 +86,15 @@ class CappedJob(support.OwnedJob):
         if returned.value != C.sizeof(value):
             raise RuntimeError('Unexpected owned Job accounting layout')
         return dict(limitBytes=int(value.JobMemoryLimit), flags=int(value.BasicLimitInformation.LimitFlags),
-                    affinity=int(value.BasicLimitInformation.Affinity), peakJobCommitBytes=int(value.PeakJobMemoryUsed))
+                    affinity=int(value.BasicLimitInformation.Affinity), peakJobCommitBytes=int(value.PeakJobMemoryUsed),
+                    priorityClass=int(value.BasicLimitInformation.PriorityClass))
+
+
+class CappedJob(CappedJobLimits, support.OwnedJob):
+    def __init__(self, budget):
+        resource_safety.require_released_hold()
+        super().__init__()
+        self._configure_limits(budget, AFFINITY)
 
 
 class PilotSupervisor:

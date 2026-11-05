@@ -1,0 +1,276 @@
+"""Actual tiny-controller flow with explicit fake process/Job/native boundaries.
+
+No Windows API, worker process, sleeping thread, GPU or asset is launched.
+Production policy/check/cancel and native Job-limit ctypes marshalling are real.
+"""
+import ctypes as C
+import json
+from pathlib import Path
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+import native_safety_qualification as subject
+
+
+class Handle(int):
+    def Close(self):
+        self.closed = True
+
+
+class Function:
+    def __init__(self, method): self.method = method
+    def __call__(self, *args): return self.method(*args)
+
+
+class Boundary:
+    def __init__(self, root, case):
+        self.root, self.case, self.now = root, case, 100.
+        self.child = types.SimpleNamespace(pid=1234, _handle=Handle(4567), returncode=None)
+        self.child.poll, self.child.wait = self.poll, self.wait
+        self.closed = self.assigned = self.native_fault = self.bad_member = False
+        self.close_count, self.spawn_count, self.sample_count = 0, 0, 0
+        self.leaf_code, self.bad_sample_at, self.bad_close = None, None, False
+        self.low_memory_at = None
+        self.handle_count = 10
+        self.startup = dict(currentJob=dict(inAnyJob=False), cpuTopology=dict(cores=[dict(coreIndex=0,
+            groups=[dict(group=0, mask=subject.AFFINITY)])]))
+        self.api = types.SimpleNamespace(GetCurrentProcess=lambda: 777, CloseHandle=lambda handle: True)
+
+    def snapshot(self):
+        self.sample_count += 1
+        value = dict(schema='cat-native-memory-probe/1', monotonicSeconds=self.now, querySeconds=0.,
+            totalPhysical=32*subject.safety.GIB, availablePhysical=24*subject.safety.GIB,
+            processCommitLimit=100*subject.safety.GIB, processAvailableCommit=40*subject.safety.GIB,
+            systemCommitLimit=40*subject.safety.GIB, systemAvailableCommit=30*subject.safety.GIB,
+            systemCommitTotal=10*subject.safety.GIB, scopeProcessCount=400)
+        if self.bad_sample_at and self.sample_count >= self.bad_sample_at:
+            value['monotonicSeconds'] -= 2.
+        if self.low_memory_at and self.sample_count >= self.low_memory_at:
+            value['availablePhysical'] = 8*subject.safety.GIB-1
+        return value
+
+    def prepare_controller(self):
+        return dict(priorityClass=subject.subprocess.BELOW_NORMAL_PRIORITY_CLASS, controllerPid=subject.os.getpid())
+
+    def handles(self): return self.handle_count
+    def member(self, handle, job): return handle != 777
+    def require(self, value, message):
+        if not value: raise RuntimeError(message)
+        return value
+
+    def opened_descendant(self, pid, job):
+        assert self.assigned and pid == 2345 and job == 8888
+        if self.bad_member: raise RuntimeError('descendant outside exact Job')
+        return 6789
+
+    def exited(self, handle, milliseconds=0):
+        assert handle == 6789
+        return self.leaf_code
+
+    def job(self):
+        boundary = self
+        class Job:
+            handle = 8888
+            def usage(self):
+                if boundary.closed: raise RuntimeError('Job already closed')
+                return dict(limitBytes=subject.CAP, affinity=subject.AFFINITY,
+                    flags=subject.production.JOB_FLAGS, priorityClass=subject.subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+            def assign(self, child):
+                assert not (boundary.root/'START.json').exists()
+                if boundary.native_fault: raise RuntimeError('assignment failed')
+                boundary.assigned = True
+            def close(self):
+                boundary.close_count += 1
+                boundary.closed = True
+                if boundary.bad_close: raise OSError('injected close failure')
+                if boundary.child.returncode is None:
+                    boundary.child.returncode = boundary.leaf_code = 137
+        return Job()
+
+    def spawn(self, command, **kwargs):
+        self.spawn_count += 1
+        assert command[1:4] == ['-I', '-S', '-B']
+        assert command[4] == str(subject.HERE/'native_safety_worker.py')
+        assert not (self.root/'START.json').exists()
+        return self.child
+
+    def publish(self, path, value):
+        subject.worker_publish_original(path, value)
+        if path.name == 'START.json':
+            assert self.assigned
+            source = subject.file_pin(subject.HERE/'native_safety_worker.py')['sha256']
+            nonce = value['nonce']
+            subject.worker_publish_original(self.root/'LEAF_READY.json', dict(nonce=nonce, pid=2345,
+                parentPid=1234, sourceSha256=source, touchedBytes=subject.worker.TOUCH_BYTES))
+            subject.worker_publish_original(self.root/'READY.json', dict(nonce=nonce, pid=1234,
+                supervisorPid=subject.os.getpid(), leafPid=2345, sourceSha256=source, touchedBytes=1024*1024))
+
+    def poll(self):
+        if self.case == 'natural' and (self.root/'EXIT.json').exists():
+            self.child.returncode = self.leaf_code = 0
+        return self.child.returncode
+
+    def wait(self, timeout):
+        assert timeout <= .75
+        if self.child.returncode is None: raise TimeoutError('still alive')
+        return self.child.returncode
+
+    def sleep(self, seconds):
+        self.now += seconds
+        self.watchdog.check()
+
+
+subject.worker_publish_original = subject.worker.publish
+
+
+class ControllerTests(unittest.TestCase):
+    def run_case(self, case='natural', change=None):
+        temporary = tempfile.TemporaryDirectory(prefix='tiny-safety-source-')
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)/case
+        root.mkdir()
+        boundary = Boundary(root, case)
+        if change: change(boundary)
+        pins = [subject.file_pin(path) for path in subject.SOURCE_PATHS]
+        hold = subject.active_hold_pin()
+        case_runner = subject.TinyQualificationCase(root, case, pins, hold, probe=boundary, proof=boundary,
+            job_factory=boundary.job, spawn=boundary.spawn, clock=lambda: boundary.now, sleep=boundary.sleep)
+        original = subject.safety.ProgressWatchdog.__init__
+        def initialize(watchdog, *args, **kwargs):
+            original(watchdog, *args, **kwargs)
+            boundary.watchdog = watchdog
+        with patch.object(subject.safety.ProgressWatchdog, '__init__', initialize), \
+                patch.object(subject.safety.ProgressWatchdog, 'start', lambda self: None), \
+                patch.object(subject.worker, 'publish', boundary.publish):
+            result = case_runner.run()
+        return result, boundary
+
+    def test_all_three_actual_controller_cases_and_single_close(self):
+        for case in subject.CASES:
+            with self.subTest(case=case):
+                result, boundary = self.run_case(case)
+                self.assertEqual(result['state'], 'QUALIFIED_TINY_CASE', result)
+                self.assertEqual(result['watchdogReason'], subject.EXPECTED[case])
+                self.assertEqual(boundary.close_count, 1)
+                self.assertTrue(result['childProcessHandleClosed'])
+                self.assertTrue(result['descendantProcessHandleClosed'])
+                self.assertTrue(result['watchdogStopped'])
+                self.assertTrue(result['unrelatedControllerSurvived'])
+                self.assertFalse(result['processFallbackTerminationUsed'])
+                self.assertEqual(result['touchedBytes'], 1024*1024)
+
+    def test_stale_admission_refuses_before_spawn(self):
+        result, boundary = self.run_case(change=lambda b: setattr(b, 'bad_sample_at', 1))
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertEqual(boundary.spawn_count, 0)
+        self.assertIn('stale-or-slow', str(result['errors']))
+
+    def test_stale_running_telemetry_closes_owned_job(self):
+        result, boundary = self.run_case('stale', lambda b: setattr(b, 'bad_sample_at', 4))
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertEqual(boundary.close_count, 1)
+        self.assertTrue(result['ownedJobCloseCompleted'])
+
+    def test_low_reserve_running_sample_cancels_without_pressure(self):
+        result, boundary = self.run_case('stale', lambda b: setattr(b, 'low_memory_at', 4))
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertIn('memory-reserve', str(result['errors']))
+        self.assertEqual(boundary.close_count, 1)
+        self.assertTrue(result['ownedJobCloseCompleted'])
+
+    def test_assignment_failure_has_no_start(self):
+        result, boundary = self.run_case(change=lambda b: setattr(b, 'native_fault', True))
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertNotIn('startIssued', result)
+        self.assertEqual(boundary.close_count, 1)
+
+    def test_native_close_failure_cannot_be_masked_by_terminate(self):
+        result, boundary = self.run_case('stale', lambda b: setattr(b, 'bad_close', True))
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertIn('injected close failure', str(result['cleanupErrors']))
+        self.assertNotIn('terminate', vars(boundary.child))
+        self.assertEqual(boundary.close_count, 1)
+
+    def test_foreign_descendant_readiness_cannot_pass(self):
+        result, boundary = self.run_case('stale', lambda b: setattr(b, 'bad_member', True))
+        self.assertEqual(result['state'], 'FAILED')
+        self.assertNotIn('descendantMemberBeforeClose', result)
+        self.assertEqual(boundary.close_count, 1)
+
+
+class SourceContractTests(unittest.TestCase):
+    def test_fixed_qualification_ctor_has_no_budget_or_hold_override(self):
+        with patch.object(subject.production.support.OwnedJob, '__init__') as native:
+            with self.assertRaises(TypeError): subject.QualificationJob(subject.CAP+1)
+            with self.assertRaises(TypeError): subject.QualificationJob(release_hold=True)
+        native.assert_not_called()
+        self.assertEqual(subject.CAP, 128*1024*1024)
+        self.assertEqual(subject.worker.TOUCH_BYTES*2, 1024*1024)
+        self.assertEqual(subject.AFFINITY.bit_count(), 1)
+
+    def test_heavy_capped_job_still_refuses_active_hold_before_native(self):
+        with patch.object(subject.production.support.OwnedJob, '__init__') as native:
+            with self.assertRaises(subject.safety.ResourceSafetyError):
+                subject.production.CappedJob(subject.CAP)
+        native.assert_not_called()
+
+    def test_malformed_released_or_changed_hold_is_not_qualification_authority(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'hold.json'
+            with patch.object(subject.safety, 'HOLD_PATH', path):
+                for raw in ('{}', '[]', '{"schema":"cat-export-resource-safety-hold/1","active":false}',
+                    '{"schema":"cat-export-resource-safety-hold/1","active":true,"active":true}'):
+                    path.write_text(raw)
+                    with self.assertRaises((ValueError, subject.safety.ResourceSafetyError)):
+                        subject.active_hold_pin()
+
+    def test_shared_native_limit_configuration_and_readback(self):
+        state = types.SimpleNamespace(limits=None, closed=False)
+        def configure(handle, kind, pointer, length):
+            self.assertEqual((handle, kind, length), (12, 9, C.sizeof(subject.production.ExtendedLimit)))
+            state.limits = subject.production.ExtendedLimit.from_buffer_copy(C.string_at(pointer, length))
+            return True
+        def query(handle, kind, pointer, length, returned):
+            C.memmove(pointer, C.byref(state.limits), length)
+            returned._obj.value = length
+            return True
+        api = types.SimpleNamespace(SetInformationJobObject=Function(configure), QueryInformationJobObject=Function(query))
+        def initialize(job): job.api, job.handle = api, 12
+        with patch.object(subject.production.support.OwnedJob, '__init__', initialize):
+            job = subject.QualificationJob()
+            result = job.usage()
+        self.assertEqual(result['limitBytes'], subject.CAP)
+        self.assertEqual(result['affinity'], subject.AFFINITY)
+        self.assertEqual(result['flags'], 0x2230)
+        self.assertEqual(result['priorityClass'], subject.subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+
+    def test_source_drift_is_refused_and_extra_cli_flags_rejected(self):
+        pins = [subject.file_pin(path) for path in subject.SOURCE_PATHS]
+        pins[0]['sha256'] = '0'*64
+        with self.assertRaisesRegex(RuntimeError, 'bookend'):
+            subject.source_bookend(pins)
+        with patch.object(subject, 'run_suite') as native:
+            with self.assertRaises(SystemExit): subject.main(['--run-root', 'unused', '--budget', '999'])
+        native.assert_not_called()
+
+    def test_suite_cannot_accept_drift_after_committed_source_pin(self):
+        with tempfile.TemporaryDirectory(prefix='tiny-safety-pin-source-') as directory:
+            root = Path(directory)/'tiny_native_safety_source_drift'
+            def old_committed_pin(path):
+                pin = subject.file_pin(path)
+                pin.update(source_ref='a'*40, sha256='0'*64)
+                return pin
+            with patch.object(subject, 'WORK', Path(directory)), \
+                    patch.object(subject.production, 'source_pin', old_committed_pin), \
+                    patch.object(subject.subprocess, 'Popen') as native:
+                result = subject.run_suite(root)
+            self.assertEqual(result['state'], 'FAILED')
+            self.assertIn('bookend differs', str(result['errors']))
+            native.assert_not_called()
+            self.assertFalse((Path(directory)/'TINY_NATIVE_SAFETY_ACTIVE.lock').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()
