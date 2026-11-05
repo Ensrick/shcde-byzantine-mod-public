@@ -55,3 +55,34 @@ authority and resource admission. Keep all quality gates and original source
 approvals. Only a corrected full-domain C# pass can qualify the color phase;
 fresh shadows, full animation bank, native install/launch and author live
 acceptance remain later separate gates.
+
+## Bounded causal findings, 2026-11-05
+
+Independent packet and historical-production-code audits reproduce the largest
+RGB12/mask61 change using only a horse depth-code change from29276 to29277mm,
+with the old color, alpha, team and all other depths held fixed. Ten covered
+core/horse order flips at three final pixels in facing5 account for all276
+changed mask bytes. This establishes the composition mechanism; the upstream
+source of those depth differences is still unknown. The sole raw-team change,
+shield12/facing3, contributes zero final-mask changes in its24 actual uses.
+
+Both old and new render paths used the same byte-identical native packet encoder,
+including float64 millimeter rounding. An alternative float32 rounding diagnostic
+does not recover the reference and introduces additional changes. The exact pinned
+Blender FileOutput path preserves scalar float data rather than applying RGB
+luminance weights. Neither finding identifies the upstream cause. Original packing,
+all640 provider bindings, comparator binary and recipe were independently verified.
+
+Evidence remains under `_work/cataphract-fast-export-20261102`: failed closed audit
+e3bb2347e9554e3067d5b005470497681237b7aad8bc1980116008545fe38e86;
+packet-diff6877c363248124f81c3bab7f28fca1998c7b829d5ea5948e0c97dba088be32d7;
+depth-order e2b9badbe502f4b5149d154a938a6903186e4c13dea897ec80a482e52f998517.
+
+The next separately admitted experiment compares direct native passes against
+actual stock EXRs from the SAME render, then repeats original films8 and20.
+Four renders only, with the existing64samples/2x,5.25GiB whole-Job cap,
+3GiB resident forecast, two CPU threads,300s deadline and desktop reserves.
+Its default-OFF compositor mode must first qualify the actual public stock flag;
+missing or non-boolean behavior refuses before heavy inputs or GPU setup.
+Source and peer review precede exact worker authority. Diagnostic completion
+does not qualify color quality, a performance candidate, a bank or an install.
