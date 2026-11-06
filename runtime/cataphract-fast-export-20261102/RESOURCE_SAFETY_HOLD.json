@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T07:00:56.501650+00:00",
+  "recordedUtc": "2026-11-06T07:34:38.131121+00:00",
   "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "8c4030c7aa472072ec342f9305a7f8524a9ca507",
+  "authoritySource": "7214172c18b23c223d485aae103e5274a5d38079",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -32,7 +32,7 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "c0c6f0dff31e3f17943509393bf4565a228ba441749d9d8eb3170ca6719b8318"
+        "sha256": "09d2d4dcb2b2611c36ba337f5ce0f1c80b523bae3e32b24f8aa564880cfdb6ac"
       }
     ]
   },
@@ -41,7 +41,7 @@
     "policySha256": "4d073aa9b8381c25f557f57fb925fbd251b1ffa95773c1f2b4d1fde571dd7f78",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   },
-  "qualificationControllerSha256": "6fc1e5bcd5bc24fb4e09bd0fa92aa35e8a0e58f25410a26d5303756b3ee166a4",
+  "qualificationControllerSha256": "f674cfe03c055ef0061ff1957a559865b71ef0820dac110d708f26f0cee98db6",
   "qualificationScope": {
     "action": "lance_walk",
     "targetPhases": 3,
@@ -158,18 +158,28 @@
     "leadingZeroControllerPeerSha256": "6e963a6a846dfa8747b050f3fb731a1550ccad3c1883864600d0fe85041e3cfd",
     "failedImageBookendRun": "adaptive_export_20261106T063426Z/CLOSED_AUDIT.json",
     "failedImageBookendRunSha256": "ea2553d607ea1f06057d85acc1716cf6c8c963b9ffca6320e6c4a7bc5f7e0927",
+    "measuredImageCensusFailure": "adaptive_export_20261106T071156Z/CLOSED_AUDIT.json",
+    "measuredImageCensusFailureSha256": "f8214980bc652b2bac2671fafe7c57b65d51cc3fbb115beb5d2f72011cbbbbd4",
+    "noExporterLaunchAudit": "adaptive_export_20261106T070200Z/NO_LAUNCH_AUDIT.json",
+    "noExporterLaunchAuditSha256": "b57a993949bbe08e1d484b33d5db412f066bed1c933247c4d7888ecad2ee0f99",
+    "noLaunchControllerPeer": "resident_no_launch_controller_source/peer_review/SOURCE_REVIEW.json",
+    "noLaunchControllerPeerSha256": "128f4ea227426eb347d3e9eb1e1d548e2eeaf1a22450f50bf9adffd631628287",
+    "completeActorTreeCensusPeer": "image_tree_census_source/peer_review/SOURCE_REVIEW.json",
+    "completeActorTreeCensusPeerSha256": "fdfb8e72f5f789db2faa2312e87d3420375fed9b84314bdf5e43d245c1d3a5b6",
+    "actorTreeBoundCheckpoint": "image_tree_census_source/CAPACITY_SOURCE_CHECKPOINT.json",
+    "actorTreeBoundCheckpointSha256": "572b470d9c968611f11d2f95c879ae50c73fd5022f50b7545efeb1acb5efee65",
+    "waitObservationCheckpoint": "queue_wait_observability_source/SOURCE_CHECKPOINT.json",
+    "waitObservationCheckpointSha256": "c146b06da6b1612928da341c378759229a2eeec162aef5a2718273605911690d",
+    "canonicalActorCensusTests": "root/CENSUS_CANONICAL_TESTS.json",
+    "canonicalActorCensusTestsSha256": "861a937f1e21c843931896fe06511eff25c95b01ab50539cd3dd1f6d8e2b54ed",
+    "canonicalQueueWaitTests": "root/WAIT_OBSERVABILITY_ISOLATED_CANONICAL_TESTS.json",
+    "canonicalQueueWaitTestsSha256": "e80f94f528da9d8482dc22bf198da0a14ff2da755ba0a3cb6c5adf4d07fc2c74",
     "failedBookendCallerPeer": "image_bookend_diagnostics_source/peer_review/SOURCE_REVIEW.json",
     "failedBookendCallerPeerSha256": "7a2c1ca5d053e4dd6ac70da89c92d2dbd8c3bc57f57b2106235a0560aefabcc0",
     "imageBookendDiagnosticPeer": "image_bookend_diagnostics_source/IMAGE_RESIDENCY_PEER_SOURCE_REVIEW.json",
     "imageBookendDiagnosticPeerSha256": "3b060d804a4197be0a6b0221c670db9e3b1724c7c0413b5e53d2c719e84c254b",
     "existingTimingPassthrough": "phase_timing_rebase_source/SOURCE_CHECKPOINT.json",
-    "existingTimingPassthroughSha256": "97335ea1dfe8b82ee79a73e48c6af57ddfb3c2d81557ca2d431b4494564b3669",
-    "canonicalCombinedDiagnostics": "root/IMAGE_DIAGNOSTICS_CANONICAL_TESTS.json",
-    "canonicalCombinedDiagnosticsSha256": "293b5f5d06e69a027d7cb96274ad72b8ca9c091178266c885ee74f7d60f45030",
-    "canonicalTimingFixtureCorrection": "phase_timing_rebase_source/GREEN_AFTER_FIX.json",
-    "canonicalTimingFixtureCorrectionSha256": "8cfeb8d6e3e2e67184a7b707faf4981b5e5f73d393fb8581eb90a754334ef840",
-    "canonicalTimingFixturePeer": "phase_timing_rebase_source/PEER_GREEN.json",
-    "canonicalTimingFixturePeerSha256": "de56deca4997808ce0d76b93703627ef2a7d98809e1483bb2a3db2febe22a507"
+    "existingTimingPassthroughSha256": "97335ea1dfe8b82ee79a73e48c6af57ddfb3c2d81557ca2d431b4494564b3669"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
