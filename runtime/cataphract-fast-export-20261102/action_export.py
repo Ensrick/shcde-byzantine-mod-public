@@ -860,7 +860,7 @@ def main(argv=None):
         from image_residency import ImageResidency
         cap=capture.readback_capture
         return ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
-            materials_getter=lambda:bpy.data.materials,main_identity=identity)
+            materials_getter=lambda:bpy.data.materials,main_identity=identity,max_trees=4096)
     metadata_finish=None if metadata_option is None else MetadataFinalizer(metadata_option,
         Path(args.start_token).parent/'QUALIFIED_METADATA.json',images_factory=metadata_images)
     driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,

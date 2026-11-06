@@ -14,7 +14,7 @@ def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity,
         raise RuntimeError("Explicit unbound inner production capture required")
     images = ImageResidency(lambda: bpy.data.images, lambda: cap.images.keys,
         lambda: bpy.context.scene, materials_getter=lambda: bpy.data.materials,
-        main_identity=identity)
+        main_identity=identity,max_trees=4096)
     entry = dict(source_guard=source_guard, image_bookend=images.begin_bookend(),
         execution_inputs=execution.receipt(), source_ref=source_ref,
         action=execution.action, main_identity=identity())
