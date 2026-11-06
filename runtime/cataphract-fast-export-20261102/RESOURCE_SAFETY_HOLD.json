@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "5c5173bdbb3792e8472772b3e797d7f11efc4654",
-  "runtimeSourceRef": "5c5173bdbb3792e8472772b3e797d7f11efc4654",
+  "active": false,
+  "authoritySource": "a325c790fae80fa66e372e50464fdbcf5ce97118",
+  "runtimeSourceRef": "a325c790fae80fa66e372e50464fdbcf5ce97118",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
@@ -44,14 +44,14 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "f75028f3c37f75072db08cea683373a4f56adab117dbf12b02859d914e8f13ce"
+        "sha256": "90503266fd0c6cb3d94cb9832e80f846bd204071ccb3679da7417e419c9529d1"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T10:53:38.841921+00:00",
+  "recordedUtc": "2026-11-06T11:06:38.303883+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "104536retention trial cooperatively YIELDED after stockA at4GiBphysicalthreshold. Actual20suppressed releases/8retainedIDs/9getterIDs/6keys; factories restored, source/image/model cleanup complete0owners, requestedACKcheckpointNone verified, process0/Jobclosed/sourceexact. FirstA TEAM/Weightstats+hash match100002ONexact; mean .4059934256 unchanged. Full3renderexperiment incomplete/noqualityphaseinstallcredit. Nextisolatedoffset-only sourcecandidate afterclosure, same caps/headroom; no repeat solelyforbookkeeping.",
+  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -59,6 +59,26 @@
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "offsetHelperPeer": {
+      "path": "diagnostic_offsets_source\\peer_review\\SOURCE_REVIEW.json",
+      "bytes": 3308,
+      "sha256": "b3f2394b2b816247e2f1785d2794a602288f4732f45b8751e96314cb3b6c28ca"
+    },
+    "offsetWorkerPeer": {
+      "path": "diagnostic_offsets_source\\peer_review\\WORKER_SOURCE_REVIEW.json",
+      "bytes": 2827,
+      "sha256": "b8ba73239236668edf00c61febbe0fae1f2162b0e7058952dec148489308f6f8"
+    },
+    "offsetPortabilityPeer": {
+      "path": "diagnostic_offsets_source\\peer_review\\PORTABILITY_REVIEW.json",
+      "bytes": 2662,
+      "sha256": "c6b042e2c2a26159cc45b17c3803fc3a6e9d8cc9e42d9901bf4ac488f2499222"
+    },
+    "retentionFixturePeer": {
+      "path": "retention_pinned_fixture_source\\INDEPENDENT_PINNED_FIXTURE_PEER.json",
+      "bytes": 3456,
+      "sha256": "c4a24461574602bfb63954e87d2dd98080dbbc2896b844493edda0388e010b99"
+    },
     "retentionPeer": {
       "path": "actor_same_film_family_retention_source\\INDEPENDENT_RETENTION_PEER.json",
       "bytes": 4254,
@@ -96,8 +116,8 @@
     },
     "canonicalTests": {
       "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
-      "bytes": 2509,
-      "sha256": "943ecd2761948a057f11b958811450c11540e587d09acd8424a8f031a90fb0cb"
+      "bytes": 3097,
+      "sha256": "67a097abe59b76463bd201ae64cabfb4ddc861bfe621098c9c7a62f28a617282"
     },
     "priorPixelFailure": {
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
@@ -120,17 +140,70 @@
     "priorOnJobPeakBytes": 5370155008,
     "estimatedCombinedBytes": 6090155008,
     "unchangedJobCapBytes": 6442450944,
-    "retainDecodedFamilyBuffers": true,
-    "limitations": "Conditional forecast, not actual RAM-fit proof. Owned child factory skips release for only this validated family. Other names retain original ScopedImageBuffers and metadata path; not full constructor restoration."
+    "retainDecodedFamilyBuffers": false,
+    "limitations": "Conditional forecast, not actual RAM-fit proof. Original ScopedImageBuffers applies to all images; fixed-family original getter fallback stays active. Not full constructor restoration."
   },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T104536Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "8c4f1798de5119cf4511da901df8aa3eedc4e99399f46122675e85cdea6cc894"
+  "depthOffsetDiagnostic": {
+    "mode": "old-depth-offsets-current-pixel-layout",
+    "offsets": {
+      "shield_19_black__face_5": 1900,
+      "shield_19_yellow__face_5": 2000,
+      "shield_20__face_5": 2100,
+      "shield_20_black__face_5": 2200,
+      "shield_20_yellow__face_5": 2300,
+      "shield_21__face_5": 2400,
+      "shield_21_black__face_5": 2500,
+      "shield_21_yellow__face_5": 2600
     },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T104536Z\\OUTCOME.json",
-      "sha256": "be09bf389d22d2442a602c6797861d60045b4249b09ccefd8a32e57280493063"
-    }
+    "clipEnd": 3400,
+    "film": [
+      1024,
+      163
+    ],
+    "placements": [
+      [
+        "shield_19_black__face_5",
+        4,
+        4
+      ],
+      [
+        "shield_19_yellow__face_5",
+        97,
+        4
+      ],
+      [
+        "shield_20__face_5",
+        190,
+        4
+      ],
+      [
+        "shield_20_black__face_5",
+        283,
+        4
+      ],
+      [
+        "shield_20_yellow__face_5",
+        376,
+        4
+      ],
+      [
+        "shield_21__face_5",
+        469,
+        4
+      ],
+      [
+        "shield_21_black__face_5",
+        562,
+        4
+      ],
+      [
+        "shield_21_yellow__face_5",
+        655,
+        4
+      ]
+    ],
+    "originalRasterReproduced": false,
+    "currentXYUnchanged": true,
+    "addedContexts": 0
   }
 }
