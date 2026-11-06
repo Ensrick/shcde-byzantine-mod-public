@@ -34,8 +34,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(api.closed,[10,20,10,20])
     def test_churn_refuses(self):
         api=Fake();api.after=[10]
-        with self.assertRaises(ValueError):self.reader(api).sample()
-        self.assertEqual(api.closed,[10,20])
+        with self.assertRaises(ValueError):self.reader(api,ticks=(1.,1.01,1.02,1.03)).sample()
+        self.assertEqual(api.closed,[10,20,10]*3)
     def test_inaccessible_refuses_instead_of_zero(self):
         api=Fake();api.inaccessible=True
         with self.assertRaises(PermissionError):self.reader(api).sample()

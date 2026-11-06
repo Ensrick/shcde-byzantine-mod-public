@@ -11,7 +11,7 @@ import os
 import time
 
 ACCOUNTING = 'job-member-current-private-sum'
-MAX_MEMBERS, MAX_SECONDS = 16, .5
+MAX_MEMBERS, MAX_SECONDS, MAX_ATTEMPTS = 16, .5, 3
 
 
 def need(value, reason):
@@ -83,11 +83,19 @@ class NativeApi:
     def close_process(self, handle): self.ok(self.k.CloseHandle(handle), 'Close owned read-only process handle')
 
 
+class _MembershipChurn(ValueError):
+    def __init__(self, before, after, reason):
+        self.before, self.after, self.reason = before, after, reason
+        super().__init__('Job membership changed during current-private census: '+repr(
+            dict(before_pids=list(before), after_pids=list(after), reason=reason)))
+
+
 class JobPrivateCommitSampler:
     def __init__(self, job_handle, root_pid, *, api=None, clock=time.perf_counter):
         need(type(job_handle) is int and job_handle > 0 and type(root_pid) is int and root_pid > 0,
              'Positive explicit owned Job handle and root PID required')
         self.job, self.root_pid, self.api, self.clock = job_handle, root_pid, api or NativeApi(), clock
+        self._root_identity = None
 
     def _pids(self):
         values = self.api.job_pids(self.job)
@@ -96,16 +104,47 @@ class JobPrivateCommitSampler:
              and self.root_pid in values, 'Complete unique live Job membership required')
         return tuple(sorted(values))
 
-    def sample(self):
-        began = self.clock(); before = self._pids(); members = []
+    def _root_live(self):
+        handle = self.api.open_process(self.root_pid)
+        primary = None
+        try:
+            first = self.api.identity(handle)
+            need(first.get('pid') == self.root_pid and first.get('live') is True
+                 and type(first.get('creation_filetime')) is int and first['creation_filetime'] > 0
+                 and (self._root_identity is None or first == self._root_identity)
+                 and self.api.membership(handle, self.job), 'Live unchanged Job root required for census retry')
+            need(self.api.identity(handle) == first and self.api.membership(handle, self.job),
+                 'Job root changed during census retry')
+            self._root_identity = first
+        except BaseException as error:
+            primary = error; raise
+        finally:
+            try: self.api.close_process(handle)
+            except BaseException as error:
+                if primary is None: raise
+                primary.add_note('Root read-only handle close failed: '+repr(error))
+
+    def _members(self, before):
+        members = []
         for pid in before:
-            handle = self.api.open_process(pid)
+            try:
+                handle = self.api.open_process(pid)
+            except OSError as error:
+                code = getattr(error, 'winerror', None) or error.errno
+                if pid != self.root_pid and code == 87:
+                    after = self._pids()
+                    if before != after and pid not in after:
+                        raise _MembershipChurn(before, after, 'member-disappeared-before-open') from error
+                raise
             primary = None
             try:
                 first = self.api.identity(handle)
                 need(first.get('pid') == pid and first.get('live') is True and
                      type(first.get('creation_filetime')) is int and first['creation_filetime'] > 0
                      and self.api.membership(handle, self.job), 'Job member identity or membership differs')
+                if pid == self.root_pid:
+                    need(self._root_identity is None or first == self._root_identity, 'Job root identity changed')
+                    self._root_identity = first
                 private = self.api.private(handle)
                 need(type(private) is int and 0 <= private <= 2**63-1, 'Current private commit counter invalid')
                 need(self.api.identity(handle) == first and self.api.membership(handle, self.job),
@@ -118,11 +157,33 @@ class JobPrivateCommitSampler:
                 except BaseException as error:
                     if primary is None: raise
                     primary.add_note('Read-only member handle close failed: '+repr(error))
-        after = self._pids(); ended = self.clock()
-        need(before == after, 'Job membership changed during current-private census')
-        need(type(began) in (int, float) and type(ended) in (int, float) and math.isfinite(began)
-             and math.isfinite(ended) and 0 <= ended-began <= MAX_SECONDS, 'Current-private query stale or clock invalid')
-        return dict(schema='cat-job-private-commit-sum/1', accounting=ACCOUNTING, job_handle=self.job,
-                    private_commit_bytes=sum(m['private_commit_bytes'] for m in members), members=members,
-                    before_pids=list(before), after_pids=list(after), observed_monotonic_seconds=ended,
-                    query_seconds=ended-began, atomic_kernel_job_charge=False)
+        return members
+
+    def _elapsed(self, began, discarded):
+        ended = self.clock()
+        need(type(ended) in (int, float) and math.isfinite(ended) and 0 <= ended-began <= MAX_SECONDS,
+             'Current-private query stale or clock invalid; discarded_censuses='+repr(discarded))
+        return ended
+
+    def sample(self):
+        began = self.clock(); discarded = []
+        need(type(began) in (int, float) and math.isfinite(began), 'Current-private clock invalid')
+        for attempt in range(1, MAX_ATTEMPTS+1):
+            try:
+                before = self._pids(); members = self._members(before); after = self._pids()
+                if before != after: raise _MembershipChurn(before, after, 'membership-bookends-differ')
+            except _MembershipChurn as error:
+                discarded.append(dict(attempt=attempt, before_pids=list(error.before),
+                    after_pids=list(error.after), reason=error.reason))
+                self._root_live()
+                ended = self._elapsed(began, discarded)
+                if attempt == MAX_ATTEMPTS:
+                    raise ValueError('Job membership changed during current-private census after 3 attempts: '+repr(discarded)) from error
+                need(ended-began < MAX_SECONDS, 'Current-private query stale or clock invalid; discarded_censuses='+repr(discarded))
+                continue  # Discard all prior values; the next pass starts with a fresh full census.
+            ended = self._elapsed(began, discarded)
+            return dict(schema='cat-job-private-commit-sum/1', accounting=ACCOUNTING, job_handle=self.job,
+                private_commit_bytes=sum(m['private_commit_bytes'] for m in members), members=members,
+                before_pids=list(before), after_pids=list(after), observed_monotonic_seconds=ended,
+                query_seconds=ended-began, atomic_kernel_job_charge=False,
+                census_attempts=attempt, discarded_censuses=discarded)
