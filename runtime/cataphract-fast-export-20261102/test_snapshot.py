@@ -14,9 +14,10 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = next(path for path in HERE.parents if (path/'.git').exists())
+FAST = ROOT/'runtime/cataphract-fast-export-20261102'
 FROZEN = ROOT / 'art/cataphract/production/full_variants_20261028'
-spec = importlib.util.spec_from_file_location('snapshot_native_float_test', HERE/'native_geometry.py')
+spec = importlib.util.spec_from_file_location('snapshot_native_float_test', FAST/'native_geometry.py')
 native_float = importlib.util.module_from_spec(spec); spec.loader.exec_module(native_float)
 
 
@@ -142,6 +143,7 @@ class Api:
         self.return_protected = False
         self.link_fail_at = None
         self.matrix_mutation = None
+        self.on_update = None
         self.data = types.SimpleNamespace(meshes=Meshes(self), objects=Objects(self))
         self.context = types.SimpleNamespace(view_layer=types.SimpleNamespace(update=self.update),
                                              evaluated_depsgraph_get=self.depsgraph)
@@ -149,6 +151,7 @@ class Api:
     def update(self):
         if self.dirty:
             self.flushes += 1
+        if self.on_update is not None:self.on_update(self)
         self.dirty = False
 
     def depsgraph(self):
@@ -223,11 +226,57 @@ def actor(api, cls, count=4):
     actor.session = types.SimpleNamespace(update=lambda frame: setattr(api, 'dirty', True))
     actor.cases = {'test': {'advance': lambda frame: api.events.append(('advance', frame))}}
     actor.coordinates = {123: (types.SimpleNamespace(matrix_world=np.eye(4) * 2), object())}
-    actor.s = types.SimpleNamespace(collection=types.SimpleNamespace(objects=types.SimpleNamespace(link=api.link)))
+    actor.s = types.SimpleNamespace(collection=types.SimpleNamespace(objects=types.SimpleNamespace(link=api.link)),
+                                    view_layers=[api.context.view_layer])
     return actor
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_post_link_refresh_matches_frozen_post_dg_publication(self):
+        old_api,new_api=Api(),Api()
+        old_cls,_,_=classes(old_api);_,new_cls,_=classes(new_api)
+        old,new=actor(old_api,old_cls),actor(new_api,new_cls)
+        observations=[]
+        for label,api in (('old',old_api),('new',new_api)):
+            refreshed=set()
+            def refresh(current,*,label=label,refreshed=refreshed):
+                clones=[ob for ob in current.data.objects.values if ob.name=='CAT_Posed_Snapshot']
+                pending=[ob for ob in clones if id(ob)not in refreshed]
+                if pending:observations.append((label,len(clones)))
+                for ob in pending:
+                    # Explicit fake DG boundary: setter/getter initially keeps
+                    # the supplied matrix; refresh publishes a tiny recomposition.
+                    ob._matrix[0,3]+=2e-7;refreshed.add(id(ob))
+            api.on_update=refresh
+        old.snapshot(0);new.snapshot(0)
+        self.assertEqual([n for label,n in observations if label=='old'],[1,2,3,4])
+        self.assertEqual([n for label,n in observations if label=='new'],[4])
+        for name in old.sources:
+            for field in ('points','triangles','matrices'):
+                np.testing.assert_array_equal(getattr(old,field)[name],getattr(new,field)[name])
+            np.testing.assert_array_equal(new.matrices[name],new.clones[name].matrix_world)
+        self.assertEqual(new_api.queries,1)
+        self.assertEqual(new_api.flushes,2)
+        last_source_read=max(i for i,event in enumerate(new_api.events)if event[0]=='read')
+        first_link=min(i for i,event in enumerate(new_api.events)if event[0]=='link')
+        self.assertLess(last_source_read,first_link)
+
+    def test_owned_post_link_update_failure_rolls_back_before_publication(self):
+        api=Api();_,cls,_=classes(api);ob=actor(api,cls)
+        before_meshes,before_objects=tuple(api.data.meshes.values),tuple(api.data.objects.values)
+        owned=ob.s.view_layers[0];original_link=ob.s.collection.objects.link
+        def link(clone):
+            original_link(clone)
+            # The common prefix update has already finished. Only the owned
+            # post-link update fails, after all allocations must be owned.
+            owned.update=lambda:(_ for _ in ()).throw(RuntimeError('owned post-link update failed'))
+        ob.s.collection.objects.link=link
+        with self.assertRaisesRegex(RuntimeError,'owned post-link update failed'):ob.snapshot(0)
+        self.assertEqual(tuple(api.data.meshes.values),before_meshes)
+        self.assertEqual(tuple(api.data.objects.values),before_objects)
+        self.assertEqual((ob.clones,ob.points,ob.matrices,ob.triangles),({},{},{},{}))
+        self.assertEqual((ob.phase,ob.face,ob.maximum),(None,None,0.))
+
     def test_default_instance_hook_calls_original_helper_at_all_three_sites(self):
         api=Api();_,cls,_=classes(api);ob=actor(api,cls)
         namespace=cls.world_geometry.__globals__;original=namespace['_world_geometry'];calls=[]
@@ -253,7 +302,7 @@ class SnapshotTests(unittest.TestCase):
                                  np.array(getattr(candidate,field)[name]).tobytes())
             np.testing.assert_array_equal(default.clones[name].data.uv,candidate.clones[name].data.uv)
             np.testing.assert_array_equal(default.clones[name].data.material_indices,candidate.clones[name].data.material_indices)
-        self.assertEqual((candidate_api.queries,candidate_api.flushes),(1,1))
+        self.assertEqual((candidate_api.queries,candidate_api.flushes),(1,2))
 
     def test_native_float_optin_keeps_total_error_refusal_and_owned_rollback(self):
         for mutation in ('copy','RNA'):
@@ -286,7 +335,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertGreater(new.maximum, 0.)
         self.assertLess(new.maximum, 4e-6)
         self.assertEqual(new_api.queries, 1)
-        self.assertEqual(new_api.flushes, 1)
+        self.assertEqual(new_api.flushes, 2)
 
     def test_excessive_clone_rna_error_refuses_and_releases_owned_ids(self):
         api = Api(); _, cls, _ = classes(api); ob = actor(api, cls)
@@ -320,7 +369,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(old_api.queries, 9)
         self.assertEqual(new_api.queries, 1)
         self.assertEqual(old_api.flushes, 5)
-        self.assertEqual(new_api.flushes, 1)
+        self.assertEqual(new_api.flushes, 2)
         self.assertLess(new_cls.__mro__.index(new_cls.__bases__[0]), new_cls.__mro__.index(inserted))
         last_read = max(i for i, event in enumerate(new_api.events) if event[0] == 'read')
         first_link = min(i for i, event in enumerate(new_api.events) if event[0] == 'link')

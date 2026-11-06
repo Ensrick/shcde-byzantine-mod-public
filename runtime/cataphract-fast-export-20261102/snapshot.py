@@ -95,6 +95,10 @@ class StagedNativeCapture(native):
                 objects.append(clone)
                 self.s.collection.objects.link(clone)
                 clone.matrix_world = matrix.copy()
+            # Match the frozen producer's post-DG publication boundary while
+            # retaining all source reads before links and one owned refresh.
+            self.s.view_layers[0].update()
+            for (name, mesh, _), clone in zip(staged, objects):
                 # Blender decomposes assigned object matrices. The frozen
                 # producer publishes the actual RNA readback and guards the
                 # resulting world geometry, not the pre-assignment matrix.
