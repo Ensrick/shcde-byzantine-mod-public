@@ -4,6 +4,7 @@ The default is original PBR2x fields. Approximate PBR1x colour is an explicit
 experiment. Pixel arrays live in the adapter's current pool or a few named
 controls, never a retained dictionary of every case/facing.
 """
+from git_batch_reader import GitBatchReader
 import argparse
 from contextlib import ExitStack,nullcontext
 import hashlib
@@ -26,7 +27,7 @@ MAX_JOB_BYTES, MAX_PIXELS, MAX_CONTEXTS = 11 * 2**29, 2**20, 8
 PRESSURE_JOB_BYTES = 21 * 2**28  # New finite policy never inherits the historical5.5GiB allowance.
 CORE, HORSES = "core_scale_steel", ("horse_Bay", "horse_White")
 CONTROL_CASES = (CORE, *HORSES)
-RUNTIME_HELPERS = ("hybrid_batch_probe.py", "hybrid_batch.py", "hybrid_probe.py",
+RUNTIME_HELPERS = ("hybrid_batch_probe.py", "git_batch_reader.py", "hybrid_batch.py", "hybrid_probe.py",
     "render_catalog.py",
     "native_packet.py", "native_scale_probe.py", "adaptive_probe.py", "view_batch.py",
     "selective.py", "snapshot.py", "buffers.py", "guard_cache.py", "source_refs.py",
@@ -49,6 +50,9 @@ def pin_sources(source_ref, paths=None, *, root=ROOT, read_git=None):
     """Refuse dirty executed helpers before assets; normalize checkout newlines."""
     if not re.fullmatch("[0-9a-f]{40}", source_ref):
         raise ValueError("A complete committed source reference is required")
+    if read_git is None:
+        paths=list(source_paths() if paths is None else paths)
+        with GitBatchReader(root,source_ref,paths) as reader:return pin_sources(source_ref,paths,root=root,read_git=reader)
     def canonical(relative):
         return subprocess.check_output(["git", "-C", str(root), "show", source_ref + ":" + relative],
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=20)

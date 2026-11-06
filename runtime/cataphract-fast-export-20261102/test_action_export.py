@@ -283,7 +283,7 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'ordered frozen source frames'):
             subject.catalog_action(broken,self.item['action'])
         for count in [0,5,True,None]:
-            with self.subTest(count=count),self.assertRaisesRegex(RuntimeError,'finite1..4-phase'):
+            with self.subTest(count=count),self.assertRaisesRegex(RuntimeError,'Finite action-bounded resident or original1..4-phase'):
                 self.exporter().run(count)
         self.assertFalse(self.bank.exists())
 

@@ -55,6 +55,7 @@ class Tests(unittest.TestCase):
         inner, _, _ = scope_tests.fixture()
         native = actions.native.Capture()
         inner.__dict__.update(native.__dict__)
+        inner.matrices = {}
         inner.images = NS(keys={})
         inner._events = self.events
         inner.render_backend = None
@@ -86,7 +87,7 @@ class Tests(unittest.TestCase):
         main = next(n for n in ast.parse(Path(subject.__file__).read_bytes()).body
                     if isinstance(n, ast.FunctionDef) and n.name == 'main')
         node = next(n for n in main.body if isinstance(n, ast.ClassDef) and n.name == 'Capture')
-        namespace = dict(clear_owned_snapshot=lambda *a, **k: dict(complete=True),
+        namespace = dict(need=subject.need,cleanup_progress=None,clear_owned_snapshot=lambda *a, **k: dict(complete=True),
             bpy=NS(data=NS(objects=[], meshes=[])), identity=lambda: self.main)
         exec(compile(ast.Module(body=[node], type_ignores=[]), subject.__file__, 'exec'), namespace)
         wrapper = namespace['Capture'].__new__(namespace['Capture'])

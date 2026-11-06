@@ -6,7 +6,7 @@ adapter does not evict images or change source/prepared-cache inputs.
 """
 
 
-def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity, verify_inputs):
+def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity, verify_inputs,cleanup_progress=None):
     from action_readback import ActionPoolReadback, validate_entry
     from image_residency import ImageResidency
     cap = capture.readback_capture
@@ -20,16 +20,24 @@ def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity,
         action=execution.action, main_identity=identity())
 
     def pre_close():
+        if cleanup_progress is not None:cleanup_progress('readback_source','before')
         source = capture.verify()
+        if cleanup_progress is not None:cleanup_progress('readback_source','after')
+        if cleanup_progress is not None:cleanup_progress('readback_execution','before')
         execution_bookend = execution.verify("before_direct_backend_release")
         verified = execution.receipt()
         if source.get("source") != source_guard.get("source"):
             raise RuntimeError("Protected production source identity changed")
         validate_entry(dict(entry, source_guard=source, execution_inputs=verified), cap, identity())
+        if cleanup_progress is not None:cleanup_progress('readback_execution','after')
+        if cleanup_progress is not None:cleanup_progress('readback_images','before')
         image = images.finish_bookend()
         if image.get("preserved") is not True:
             raise RuntimeError("Protected production image/node/payload bookend failed")
+        if cleanup_progress is not None:cleanup_progress('readback_images','after')
+        if cleanup_progress is not None:cleanup_progress('readback_verify_inputs','before')
         verify_inputs("before-readback-close")
+        if cleanup_progress is not None:cleanup_progress('readback_verify_inputs','after')
         return dict(source_guard=source, execution_inputs=verified, execution_bookend=execution_bookend,
                     image_bookend=image)
 

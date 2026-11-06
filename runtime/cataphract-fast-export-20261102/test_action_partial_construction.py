@@ -47,7 +47,7 @@ class PartialConstructionTests(unittest.TestCase):
         full.close=closed
         identity=lambda:('fixture.blend',(('fixture',301),))
         namespace=dict(subject.__dict__,bpy=NS(data=NS(objects=[source],meshes=[mesh])),
-            pressure_gate=object(),create_capture=lambda *a,**k:full,identity=identity,
+            pressure_gate=object(),cleanup_progress=None,create_capture=lambda *a,**k:full,identity=identity,
             freeze_snapshot_boundary=assembly['freeze_snapshot_boundary'],
             clear_owned_snapshot=assembly['clear_owned_snapshot'],scratch=self.outputs/'scratch',prepared={},encode=lambda:None)
         main=next(n for n in ast.parse((HERE/'action_export.py').read_text()).body
@@ -66,7 +66,7 @@ class PartialConstructionTests(unittest.TestCase):
         authenticate=lambda paths:pin_sources('1'*40,paths=paths,root=root,read_git=lambda p:committed[p])
         pins=authenticate([first])
         namespace=dict(subject.__dict__,ROOT=root,pins=pins,recipe={},
-            args=NS(source_ref='1'*40,dll=None,build_manifest=None),
+            args=NS(source_ref='1'*40,dll=None,build_manifest=None,resident_phase_commits=False),
             execution=NS(verify=lambda stage:None),reference=NS(frozen_sources=lambda recipe:None),
             verify_build=lambda *a:None,pin_sources=lambda ref,paths:authenticate(paths))
         if hasattr(subject,'ExecutedHelperWitness'):

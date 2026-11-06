@@ -297,11 +297,41 @@ class MetadataFinalizer:
         return self.report
 
 
+class CleanupProgress:
+    """One bounded, best-effort cleanup journal; no resource or phase credit."""
+    def __init__(self,path):
+        self.path,self.stream=Path(path),None
+        self.rows=self.bytes=0;self.errors=[];self.closed=False
+
+    def __call__(self,stage,event):
+        if self.closed or self.errors:return
+        try:
+            need(type(stage) is str and 0<len(stage)<=64 and event in ('before','after'),
+                 'Bounded cleanup stage required')
+            raw=(json.dumps(dict(sequence=self.rows,stage=stage,event=event,
+                monotonic_seconds=time.monotonic()),separators=(',',':'))+'\n').encode()
+            need(self.rows<32 and self.bytes+len(raw)<=16384,'Cleanup journal bound reached')
+            if self.stream is None:self.stream=self.path.open('xb')
+            self.stream.write(raw);self.stream.flush();os.fsync(self.stream.fileno())
+            self.rows+=1;self.bytes+=len(raw)
+        except Exception as error:self.errors.append(repr(error)[:512])
+
+    def close(self):
+        if self.closed:return
+        self.closed=True
+        if self.stream is not None:
+            try:self.stream.close()
+            except Exception as error:self.errors.append(repr(error)[:512])
+
+    def report(self):
+        return dict(rows=self.rows,bytes=self.bytes,errors=list(self.errors),closed=self.closed)
+
+
 class ActionExporter:
     """One locked, finite contiguous window; caller supplies actual resources."""
     def __init__(self,catalog,action,bank,attempt,recipe,provenance,keys,*,capture_factory,
                  writer_factory,shadow_factory,phase_factory,verify_inputs,stop_path=None,readback_factory=None,
-                 pressure_gate=None,metadata_finish=None,resident_phase_commits=False):
+                 pressure_gate=None,metadata_finish=None,resident_phase_commits=False,cleanup_progress=None):
         self.item=json.loads(json.dumps(catalog_action(catalog,action)))
         need(readback_factory is None or (callable(readback_factory) and action=='lance_walk'),
              'Opt-in action readback is restricted to the existing finite lance_walk gate')
@@ -321,6 +351,8 @@ class ActionExporter:
         self.capture_factory,self.writer_factory=capture_factory,writer_factory
         self.shadow_factory,self.phase_factory=shadow_factory,phase_factory
         self.verify_inputs=verify_inputs
+        need(cleanup_progress is None or isinstance(cleanup_progress,CleanupProgress),'Explicit cleanup journal required')
+        self.cleanup_progress=cleanup_progress
         need(type(resident_phase_commits) is bool,'Resident phase commits require an exact bool')
         self.resident_phase_commits=resident_phase_commits
         self.pressure_gate=pressure_gate
@@ -329,6 +361,9 @@ class ActionExporter:
         self.stop_path=Path(stop_path) if stop_path is not None else self.attempt/'STOP'
         self.folder=(self.bank/action).resolve()
         need(self.folder.parent==self.bank,'Action folder must resolve inside the selected bank')
+
+    def _mark_cleanup(self,stage,event):
+        if self.cleanup_progress is not None:self.cleanup_progress(stage,event)
 
     def _check(self,boundary='action_check'):
         need(pin(self.lock)==self.lock_pin,'Exclusive FAST writer ownership changed')
@@ -506,14 +541,21 @@ class ActionExporter:
                     provisional=self.attempt/('PHASE_'+str(phase).zfill(6)+'.json')
                     save(provisional,dict(schema='cat-fast-resident-phase-provisional/1',
                         phase_complete=True,phase_end=phase+1,source_frame=self.item['frames'][phase],
+                        phase_seconds=rows[-1]['seconds'],
                         policy=policy_pin,prefixes=prefixes,spool_sha256=receipt['spool_sha256'],
                         caller_resources_closed=False,parent_completion_proof_required=True,
                         quality_equivalence_verified=False,full45minute_qualified=False),exclusive=True)
                     result['provisional_phases'].append(pin(provisional))
                     verified_stop=phase+1
                     new_progress=self._progress(verified_stop,prefixes,policy_pin)
-            if readback is not None: readback.close()
-            self._check();guard=self._guard(capture);self.verify_inputs('before-close')
+            if readback is not None:
+                trace_readback=not getattr(readback,'closed',False)
+                if trace_readback:self._mark_cleanup('readback','before')
+                readback.close()
+                if trace_readback:self._mark_cleanup('readback','after')
+            self._check()
+            self._mark_cleanup('source_guard','before');guard=self._guard(capture);self._mark_cleanup('source_guard','after')
+            self._mark_cleanup('verify_before_close','before');self.verify_inputs('before-close');self._mark_cleanup('verify_before_close','after')
             new_progress=self._progress(stop,prefixes,policy_pin)
             if stop==self.item['phases']:
                 banks=[writer.finish(stop*8) for writer in writers.values()]
@@ -537,8 +579,14 @@ class ActionExporter:
                 if (self.resident_phase_commits and result.get('yielded_for_memory')
                         and verified_stop is not None and verified_stop>result['phase_begin']):
                     try:
-                        if readback is not None:readback.close()
-                        self._check();guard=self._guard(capture);self.verify_inputs('before-resident-yield-close')
+                        if readback is not None:
+                            trace_readback=not getattr(readback,'closed',False)
+                            if trace_readback:self._mark_cleanup('readback','before')
+                            readback.close()
+                            if trace_readback:self._mark_cleanup('readback','after')
+                        self._check()
+                        self._mark_cleanup('source_guard','before');guard=self._guard(capture);self._mark_cleanup('source_guard','after')
+                        self._mark_cleanup('verify_resident_yield','before');self.verify_inputs('before-resident-yield-close');self._mark_cleanup('verify_resident_yield','after')
                         # Completion means the verified prefix transaction; the
                         # originally requested window can remain incomplete.
                         result.update(complete=True,requested_window_complete=verified_stop==stop,
@@ -553,19 +601,29 @@ class ActionExporter:
                 readback_closed=readback is None
                 if readback is not None:
                     try:
+                        trace_readback=not getattr(readback,'closed',False)
+                        if trace_readback:self._mark_cleanup('readback_retry','before')
                         readback.close();readback_closed=readback.closed is True
+                        if trace_readback:self._mark_cleanup('readback_retry','after')
                         need(readback_closed,'Action readback did not establish close')
                     except BaseException as error: errors.append('readback: '+repr(error))
                 if self.metadata_finish is not None:
-                    try:result['qualified_metadata_images']=self.metadata_finish.finish_images()
+                    try:
+                        self._mark_cleanup('metadata_images','before')
+                        result['qualified_metadata_images']=self.metadata_finish.finish_images()
+                        self._mark_cleanup('metadata_images','after')
                     except BaseException as error:errors.append('qualified_metadata_images: '+repr(error))
+                self._mark_cleanup('writers','before')
                 for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
+                    if name=='shadow':self._mark_cleanup('writers','after')
                     if resource is not None:
                         try:
                             if name=='capture' and not readback_closed:
                                 errors.append('capture: preserved while action readback close is unresolved');continue
                             if name in writers and resource.data.closed and (self.pressure_gate is None or resource.table.closed): continue
+                            if name not in writers:self._mark_cleanup(name,'before')
                             receipt=resource.close()
+                            if name not in writers:self._mark_cleanup(name,'after')
                             if self.pressure_gate is not None:
                                 if name in writers:
                                     need(resource.data.closed and resource.table.closed,'Adaptive writer handles did not close')
@@ -573,17 +631,22 @@ class ActionExporter:
                                     need(type(receipt) is dict and receipt.get('complete') is True
                                          and receipt.get('remaining_owned_resources')==0,'Adaptive capture cleanup not verified')
                         except BaseException as error: errors.append(name+': '+repr(error))
-                try:self._check()
+                try:
+                    self._mark_cleanup('final_check','before');self._check();self._mark_cleanup('final_check','after')
                 except BaseException as error: errors.append('final_inputs: '+repr(error))
                 try:
-                    witness=self.verify_inputs('final-close')
+                    self._mark_cleanup('verify_final','before');witness=self.verify_inputs('final-close');self._mark_cleanup('verify_final','after')
                     if witness is not None:result['final_source_witness']=witness
                 except BaseException as error:
                     result['final_source_witness']=dict(complete=False,error=repr(error))
                     errors.append('final_inputs: '+repr(error))
                 if self.metadata_finish is not None:
-                    try:result['qualified_metadata']=self.metadata_finish()
+                    try:
+                        self._mark_cleanup('metadata_final','before');result['qualified_metadata']=self.metadata_finish();self._mark_cleanup('metadata_final','after')
                     except BaseException as error:errors.append('qualified_metadata: '+repr(error))
+                if self.cleanup_progress is not None:
+                    self.cleanup_progress.close();result['cleanup_progress']=self.cleanup_progress.report()
+                    errors.extend('cleanup_progress: '+error for error in self.cleanup_progress.errors)
                 if errors: result['complete']=False
                 result.update(cleanup_errors=errors,source_ref=self.provenance['source_ref'],action=self.item['action'])
                 try:
@@ -670,6 +733,7 @@ def main(argv=None):
         need(not metadata_receipt.exists(),'Fresh qualified metadata receipt required; preserve prior proof')
         metadata_option.publish(metadata_receipt)
     from shadow_client import ShadowClient
+    cleanup_progress=CleanupProgress(args.out/'CLEANUP_PROGRESS.jsonl') if args.cooperative_memory else None
     shadow_options={'max_job_bytes':ADAPTIVE_JOB_BYTES} if args.cooperative_memory else {}
     runtime_proof=ShadowClient.preflight_runtime(args.python,args.dll,args.build_manifest,
         Path(args.start_token).parent/'shadow_preflight',**shadow_options)
@@ -731,8 +795,12 @@ def main(argv=None):
                 need(self.capture.phase is None and not self.capture.clones,
                      'Missing numeric snapshot state on an active pose')
                 for key in missing:setattr(self.capture,key,{})
+            if cleanup_progress is not None:cleanup_progress('capture_pool','before')
             pool=self.capture.close()
+            if cleanup_progress is not None:cleanup_progress('capture_pool','after')
+            if cleanup_progress is not None:cleanup_progress('snapshot_clear','before')
             snapshot=clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+            if cleanup_progress is not None:cleanup_progress('snapshot_clear','after')
             if self._adaptive_gate is not None:
                 need(pool.get('complete') is True and pool.get('remaining_owned_ids')==0
                      and not any(getattr(self.capture,key) for key in ('clones','matrices','points','triangles')),
@@ -752,8 +820,9 @@ def main(argv=None):
         witness['source_ref']=args.source_ref
         return witness
     _,shadows=shadow_catalog()
+    readback_options={} if cleanup_progress is None else dict(cleanup_progress=cleanup_progress)
     options={} if not args.action_readback else dict(readback_factory=lambda capture,guard:action_scope(
-        capture,guard,bpy=bpy,execution=execution,source_ref=args.source_ref,identity=identity,verify_inputs=verify))
+        capture,guard,bpy=bpy,execution=execution,source_ref=args.source_ref,identity=identity,verify_inputs=verify,**readback_options))
     def metadata_images(capture):
         from image_residency import ImageResidency
         cap=capture.readback_capture
@@ -765,7 +834,8 @@ def main(argv=None):
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow',**shadow_options),
         phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
-        pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,**options)
+        pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,
+        cleanup_progress=cleanup_progress,**options)
     failure=None
     try:
         if metadata_option is not None:
