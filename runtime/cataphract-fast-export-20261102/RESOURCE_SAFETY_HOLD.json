@@ -1,6 +1,6 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "682ce1a7ec7f4cb3a9ad98461f6f1301fcf964c0",
   "runtimeSourceRef": "682ce1a7ec7f4cb3a9ad98461f6f1301fcf964c0",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
@@ -49,9 +49,9 @@
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T09:35:38.290796+00:00",
+  "recordedUtc": "2026-11-06T09:37:35.113166+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
+  "reason": "093603same-film diagnostic failed before capture scene construction/render: original NativeCapture requires owned scratch beneath historical full-variants root. Process/Job closed, sourceexact, no guard trip. Fix caller path using maintained production compatibility route; original containment guard unchanged. No phase/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -83,6 +83,16 @@
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
       "bytes": 19475,
       "sha256": "947ad2b7efcbebfff6f3eca8110c0a364a2e17a925355b76ab45fd30103ea690"
+    }
+  },
+  "failureEvidence": {
+    "worker": {
+      "path": "actor_same_film_20261106T093603Z\\numeric\\ACTOR_SAME_FILM.json",
+      "sha256": "ec806d820db169ae8614cba5dcbb7b583c9f486a2328cc41a5c0dcc17d87a3eb"
+    },
+    "outcome": {
+      "path": "root\\actor_same_film_20261106T093603Z\\OUTCOME.json",
+      "sha256": "a784e0f2c86ca81fc235f530994b3f22568a4f0aded4b732fdafaa92bba3536b"
     }
   }
 }
