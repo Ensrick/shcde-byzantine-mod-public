@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-06T04:35:24.228924+00:00",
-  "reason": "Current-private census raced an owned Job membership transition; actual042517 failedclosed/no phases. Publishing reviewed bounded fresh retry within unchanged.5s, no partial credit/capchange.",
+  "active": false,
+  "recordedUtc": "2026-11-06T04:36:14.241498+00:00",
+  "reason": "Only reviewed target3 resident qualification with ceiling2. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "0080814f7f2d2d7ee5e27f1b554115ebc14e7ea8",
+  "authoritySource": "f00fc1afc16c4da4c5acae6270dbae943af3e0d6",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -124,7 +124,11 @@
     "residentPhase0QualityPeer": "phase0_quality_source/resident_peer_review/SOURCE_REVIEW.json",
     "residentPhase0QualityPeerSha256": "9bdf5feba0c3d21dbf5ac6ea3f3526f63b59b1d35895ae69e89d73e424869fc6",
     "residentControllerPeer": "resident_controller_peer/SOURCE_REVIEW.json",
-    "residentControllerPeerSha256": "3b166dd60f6d05bb4e1fa3060d7fb9a29688573011d813fd10221a5431ebef9e"
+    "residentControllerPeerSha256": "3b166dd60f6d05bb4e1fa3060d7fb9a29688573011d813fd10221a5431ebef9e",
+    "currentPrivateChurnPeer": "current_private_churn_source/peer_review/SOURCE_REVIEW.json",
+    "currentPrivateChurnPeerSha256": "9fe7f49680a336f6590773ed57b661276f61fde5671d786ef46b0748e25b40dd",
+    "failedMembershipRun": "adaptive_export_20261106T042517Z/CLOSED_AUDIT.json",
+    "failedMembershipRunSha256": "a5c28ecd47503752d129bea6d1318929e76206e3997ee49f4c84e53cec3408ef"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
