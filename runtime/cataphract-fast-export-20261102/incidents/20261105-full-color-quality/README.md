@@ -298,7 +298,8 @@ middle reading reproduces transient rejection by the existing15percent limit.
 
 Source0e13114e67d2f5bfb01484d7bcb0d0a44ff53f2d preserves the default15percent,
 8192MiB and3second query contract. The fixed full30 worker can wait at most20s,
-with1Hz queries,1s query timeout, RAM/STOP checks at most0.25s apart, and two
+with1Hz queries,1s query timeout, RAM/STOP checks before and after queries and
+during waiting sleeps of at most0.25s, and two
 passing readings after a recoverable defer. Invalid data, failed queries and
 executable changes remain fatal. New and affected canonical controls total148
 PASS; the independent focused10-control gate passed. The earlier failed run
