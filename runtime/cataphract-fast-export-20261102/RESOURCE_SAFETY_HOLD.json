@@ -1,11 +1,11 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-06T15:02:01.121148+00:00",
+  "active": true,
+  "recordedUtc": "2026-11-06T15:08:49.753262+00:00",
   "authoritySource": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "runtimeSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "actorSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
-  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
+  "reason": "Corrected-depth fullQA150350 FAILED/CLOSED. FrozenF32 reducesdepthdifferences12625to10772 but rawalpha1301/header1/finalRGBmax216/mask62 persist. NewscopedCPUguard ranactual50s/Job323604480B/cleanup/sourceexact; no pressuretriggerclaim. Preserveallreceipts. Need current-vs-current repeatfields and largestfinalpixel attribution; no quality/full45/install credit.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "actualPhase0BankDiagnostic": true,
   "cpuQaMemory": {
@@ -101,5 +101,27 @@
   },
   "limitations": [
     "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
-  ]
+  ],
+  "failedQualityEvidence": {
+    "supervision": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T150350Z\\SUPERVISION.json",
+      "bytes": 14255,
+      "sha256": "23452bc84dad33d676cd577af80e0b3689e2903961fdf6bc035ced62be4c68fc"
+    },
+    "quality": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T150350Z\\numeric\\COMPOSITION_QUALITY.json",
+      "bytes": 19461,
+      "sha256": "7c0e21d55bd6901898c0b36bdc28b7eabefa63d78ede0fc937493ae0ec639c90"
+    },
+    "comparison": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T150350Z\\numeric\\COMPARISON.json",
+      "bytes": 5741,
+      "sha256": "cda055075cec1dc8a497062c02d385173f047a0c5b390b85f635062bafe784a4"
+    },
+    "appliedCpuPolicy": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T150350Z\\CPU_QA_MEMORY.json",
+      "bytes": 1701,
+      "sha256": "6096e859b49e719b4f29c57efaf8f589e731dee3c21662d871d8fdb7db10d826"
+    }
+  }
 }
