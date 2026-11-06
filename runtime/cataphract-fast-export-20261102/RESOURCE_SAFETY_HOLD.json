@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "8995e2ca8b00cebbc9a73bfbf445cbbb2bac55a6",
-  "runtimeSourceRef": "8995e2ca8b00cebbc9a73bfbf445cbbb2bac55a6",
+  "active": false,
+  "authoritySource": "5c5173bdbb3792e8472772b3e797d7f11efc4654",
+  "runtimeSourceRef": "5c5173bdbb3792e8472772b3e797d7f11efc4654",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
@@ -44,14 +44,14 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "ec659acab2c99899f855c272901824c6a3c1f6d5b1361f4a69de247e4ef85ac7"
+        "sha256": "f75028f3c37f75072db08cea683373a4f56adab117dbf12b02859d914e8f13ce"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T10:36:17.611724+00:00",
+  "recordedUtc": "2026-11-06T10:45:00.052989+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "102444familygetter trial produced3renders, verified24hits/9IDs/6keys/restoration and completezeroowner cleanup. TEAMmean .4059934256 unchanged vsON. Process1 onlymisusedPressureGate ACK onnatural/no-request completion. ExistingSupervisor acceptsnaturalcompletionwithoutACK; correctworkerpredicate preservingrequestedACKprotocol. Sourceexact/Jobclosed/noresourceguardtrip; no protocol/wholequality/phase/install credit. Source-only targetedbuffer-retention and originalraster-plan investigations next.",
+  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -59,6 +59,11 @@
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "retentionPeer": {
+      "path": "actor_same_film_family_retention_source\\INDEPENDENT_RETENTION_PEER.json",
+      "bytes": 4254,
+      "sha256": "7b7204a7dc7f00d010a966ce3afa340c70bdcd7a7d511f2d972bb47751cde110"
+    },
     "familyPeer": {
       "path": "actor_same_film_family_source\\INDEPENDENT_RGB_RGBA_PEER.json",
       "bytes": 4187,
@@ -91,8 +96,8 @@
     },
     "canonicalTests": {
       "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
-      "bytes": 2305,
-      "sha256": "ede0141a9dc54da5be24d22029e5d58d8be2c60ab3ced75fe1350e40dc4089d1"
+      "bytes": 2509,
+      "sha256": "943ecd2761948a057f11b958811450c11540e587d09acd8424a8f031a90fb0cb"
     },
     "priorPixelFailure": {
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
@@ -115,16 +120,7 @@
     "priorOnJobPeakBytes": 5370155008,
     "estimatedCombinedBytes": 6090155008,
     "unchangedJobCapBytes": 6442450944,
-    "limitations": "Conditional forecast, not actual RAM-fit proof. Existing ScopedImageBuffers stays active; this is not full original-constructor restoration. Other names and metadata fast path unchanged."
-  },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T102444Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "1b2eac1b643f36f0cf6eca9b86a2e37f9395d19c88cb9d504b87eab87a11d10e"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T102444Z\\OUTCOME.json",
-      "sha256": "c37549d4299c59aaebea44f8d4f6cb06d6b06e70c46426173ce2c603f870ff58"
-    }
+    "retainDecodedFamilyBuffers": true,
+    "limitations": "Conditional forecast, not actual RAM-fit proof. Owned child factory skips release for only this validated family. Other names retain original ScopedImageBuffers and metadata path; not full constructor restoration."
   }
 }
