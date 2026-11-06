@@ -1,0 +1,251 @@
+"""Actual control/lifecycle with explicit fake native job/scene boundaries."""
+import ast
+import hashlib
+from contextlib import redirect_stderr
+import importlib.util
+import io
+import json
+import os
+import subprocess
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace as NS
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+HERE=Path(__file__).resolve().parent
+ROOT=next(p for p in HERE.parents if (p/'.git').exists())
+sys.path.insert(0,str(ROOT/'runtime/cataphract-fast-export-20261102'))
+spec=importlib.util.spec_from_file_location('samefilm_candidate',HERE/'actor_same_film_probe.py')
+probe=importlib.util.module_from_spec(spec);spec.loader.exec_module(probe)
+from buffers import NativeFields
+from catalogue_repeat_probe import StagedInputWitness
+from native_packet import encode,quantize_depth_mm
+
+
+class Control(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory(prefix='samefilm-pure-',dir=HERE);self.addCleanup(self.temp.cleanup)
+        self.out=Path(self.temp.name);self.events=[];self.cache=False;self.matrix=1.;self.bad_b=False;self.bad_guard=False
+        self.render=NS(engine='CYCLES',use_compositing=True,use_sequencer=False,use_persistent_data=True)
+        self.cap=NS(s=NS(render=self.render))
+        self.plan=NS(width=16,height=16,placements=((probe.ENTRY,4,4),))
+        self.boxes={probe.ENTRY:(10,20,6,6)}
+        self.a=self.fields(.25);self.b=self.fields(.375);self.a2=self.fields(.25)
+
+    def fields(self,team):
+        rgba=np.zeros((16,16,4),np.float32);rgba[5:9,5:9,:3]=.5;rgba[5:9,5:9,3]=1
+        return NativeFields(rgba,np.full((16,16),30,np.float32),np.ones((16,16),np.float32),np.full((16,16),team,np.float32))
+
+    def witness(self):
+        return StagedInputWitness(dict(camera=dict(matrix=self.matrix),cycles=dict(samples=64),
+            film_target_images=[dict(name='ChiRho',has_data=self.cache,colorspace='sRGB')]),{})
+
+    def manager(self):
+        owner=self
+        class Manager:
+            def __enter__(self):
+                owner.events.append('direct-enter');owner.render.engine='CAT_CYCLES_READBACK';owner.render.use_compositing=False
+                self.record=dict(complete=False)
+                return self
+            def render(self,arm,extent):
+                assert arm=='pbr2x' and extent==(owner.plan.width,owner.plan.height)
+                owner.events.append('B')
+                if owner.bad_b:raise RuntimeError('NativeBfailed')
+                return owner.b,dict(sequence=1,render_calls=1,finish_calls=1,errors=[],diagnostic_compositor=False)
+            def __exit__(self,*args):
+                owner.events.append('guard');owner.render.engine='CYCLES';owner.render.use_compositing=True
+                self.record['complete']=True
+                if owner.bad_guard:owner.matrix=2.
+        return Manager()
+
+    def stock(self):self.events.append('A2');return self.a2
+
+    def make(self,**changes):
+        options=dict(witness=self.witness,stock=self.stock,manager=self.manager,
+            guard=lambda:self.events.append('guard'),check=lambda name:self.events.append(name),encode=encode,quantize=quantize_depth_mm)
+        options.update(changes)
+        return probe.SameFilm(self.cap,np,self.out,self.plan,self.boxes,**options)
+
+    def dispatch(self,value):
+        with redirect_stderr(io.StringIO()):
+            value.stage('pre_render');self.events.append('A');value.stage('after_field_read');self.cache=True;value(self.a)
+
+    def test_three_jobs_one_stage_raw_pass_and_encoded_comparisons(self):
+        value=self.make();self.dispatch(value);r=value.result
+        self.assertTrue(r['complete']);self.assertEqual(r['actual_bpy_jobs'],3)
+        self.assertEqual([row['label']for row in r['jobs']],['A','B','A2'])
+        self.assertEqual(self.events.count('A'),1);self.assertEqual(self.events.count('B'),1);self.assertEqual(self.events.count('A2'),1)
+        self.assertEqual(r['comparisons']['A_B_raw']['team']['maximum_absolute_difference'],.125)
+        self.assertEqual(r['comparisons']['A_A2_raw']['team']['bit_changes'],0)
+        self.assertEqual(r['comparisons']['B_A2_raw']['team']['maximum_absolute_difference'],.125)
+        self.assertEqual(r['target']['A']['raw']['weight']['opaque_mean'],1.)
+        self.assertEqual(r['target']['B']['raw']['team']['opaque_mean'],.375)
+        self.assertTrue(r['direct_scope']['complete'])
+        self.assertFalse(r['input_comparisons'][0]['cache_state_equal'])
+        self.assertTrue(r['input_comparisons'][-1]['cache_state_equal'])
+        self.assertEqual(len(list(self.out.glob('INPUT_*.json'))),6)
+        self.assertEqual(len(list(self.out.glob('TARGET_*.cly'))),3)
+        self.assertEqual(len(list(self.out.glob('*.npz'))),1)
+        with np.load(self.out/'FILM_A_B.npz',allow_pickle=False)as archive:
+            self.assertEqual(set(archive.files),{side+'_'+name for side in('A','B')for name in value.NAMES})
+            self.assertTrue(np.array_equal(archive['B_team'],self.b.team))
+
+    def test_camera_mutation_aborts_before_next_native_job(self):
+        value=self.make()
+        with redirect_stderr(io.StringIO()):
+            value.stage('pre_render');value.stage('after_field_read');self.matrix=2.
+            with self.assertRaisesRegex(RuntimeError,'inputs changed'):value(self.a)
+        self.assertNotIn('B',self.events);self.assertFalse(value.completed)
+
+    def test_guard_input_mutation_after_B_prevents_stock_A2(self):
+        self.bad_guard=True;value=self.make()
+        with self.assertRaisesRegex(RuntimeError,'inputs changed'):self.dispatch(value)
+        self.assertIn('B',self.events);self.assertNotIn('A2',self.events)
+        self.assertEqual(self.render.engine,'CYCLES')
+        self.assertFalse(value.completed)
+
+    def test_failed_B_still_retires_manager_and_keeps_partial_receipt(self):
+        self.bad_b=True;value=self.make()
+        with self.assertRaisesRegex(RuntimeError,'NativeBfailed'):self.dispatch(value)
+        self.assertIn('guard',self.events);self.assertEqual(self.render.engine,'CYCLES')
+        self.assertEqual(value.result['actual_bpy_jobs'],1)
+        self.assertEqual(len(value.result['jobs']),2)
+        self.assertFalse(value.result['complete'])
+
+    def test_duplicate_pre_render_and_oversized_output_refuse(self):
+        value=self.make()
+        with redirect_stderr(io.StringIO()):
+            value.stage('pre_render')
+            with self.assertRaisesRegex(RuntimeError,'Only one'):value.stage('pre_render')
+        self.plan.width=self.plan.height=1024
+        with self.assertRaisesRegex(RuntimeError,'output forecast'):self.make()
+
+    def test_cache_transition_does_not_hide_colorspace_or_sampler_changes(self):
+        a=self.witness();self.cache=True;b=self.witness()
+        self.assertTrue(probe.witness_comparison(a,b)['required_inputs_equal'])
+        value=json.loads(b.raw);value['film_target_images'][0]['colorspace']='Non-Color'
+        with self.assertRaisesRegex(RuntimeError,'inputs changed'):probe.witness_comparison(a,StagedInputWitness(value,{}))
+        value=json.loads(b.raw);value['cycles']['samples']=32
+        with self.assertRaisesRegex(RuntimeError,'inputs changed'):probe.witness_comparison(a,StagedInputWitness(value,{}))
+
+    def test_no_restaging_calls_between_jobs_in_actual_observer(self):
+        tree=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+        cls=next(n for n in tree.body if isinstance(n,ast.ClassDef)and n.name=='SameFilm')
+        callback=next(n for n in cls.body if isinstance(n,ast.FunctionDef)and n.name=='__call__')
+        names=[n.func.attr for n in ast.walk(callback)if isinstance(n,ast.Call)and isinstance(n.func,ast.Attribute)]
+        self.assertFalse(set(names)&{'snapshot','_stage_pool','_render_arm','facing','_assign'})
+        function=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='run_film')
+        names=[n.func.attr for n in ast.walk(function)if isinstance(n,ast.Call)and isinstance(n.func,ast.Attribute)]
+        self.assertEqual(names.count('_stage_pool'),1);self.assertEqual(names.count('_render_arm'),1)
+
+    def test_maintained_backend_keeps_compositor_parking_and_all_owned_mesh_guards(self):
+        """Use the real maintained wrapper; only Cycles/RNA objects are fake."""
+        import pool_readback as maintained
+        from test_pool_readback import PoolReadbackTests,compositor_fixture,ID
+        fixture=PoolReadbackTests();fixture.setUp()
+        for mode in ('valid','compositor','parking','inactive_mesh','phase'):
+            cap,source=compositor_fixture();cap.tile_geometry['inactive']=(ID(17),None,None)
+            checked=[]
+            def meshes(values,*,allow_slots):
+                self.assertTrue(allow_slots)
+                self.assertEqual([v.as_pointer()for v in values],[16,17])
+                checked.append('all_meshes')
+                if mode=='inactive_mesh':raise RuntimeError('foreign inactive mesh')
+            cap._preflight_meshes=meshes
+            def parking():
+                checked.append('parking')
+                if mode=='parking':raise RuntimeError('foreign parking')
+            cap._preflight_parking=parking
+            backend,_=fixture.backend(cap,guard=lambda:checked.append('source_image_guard'))
+            self.assertIsInstance(backend,maintained.DirectPoolReadback)
+            if mode=='compositor':cap.fields.inputs[-1].links.clear()
+            if mode=='phase':cap.phase+=1
+            if mode=='valid':
+                backend._pre_close()
+                self.assertEqual(checked,['parking','all_meshes','source_image_guard'])
+            else:
+                with self.assertRaises(RuntimeError):backend._pre_close()
+                self.assertNotIn('source_image_guard',checked)
+
+    def test_cli_has_only_four_fixed_arguments_and_hold_precedes_imports(self):
+        base=['--source-ref','1'*40,'--out',str(self.out/'numeric'),'--scratch',str(self.out/'scratch'),'--start-token',str(self.out/'START')]
+        args=probe.parse(base);self.assertEqual(args.source_ref,'1'*40)
+        for extra in('--samples','--action','--cache','--max-contexts','--engine','--outp'):
+            with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):probe.parse(base+[extra,'32'])
+        events=[]
+        with patch.object(probe,'authorize',side_effect=RuntimeError('HOLD')):
+            with self.assertRaisesRegex(RuntimeError,'HOLD'):probe.main(base)
+        self.assertFalse((self.out/'numeric').exists())
+
+    def test_cold_isolated_entry_bootstraps_maintained_modules_before_authorization(self):
+        script="import runpy,sys,importlib.util;runpy.run_path(sys.argv[1],run_name='cold_source');print(importlib.util.find_spec('resource_safety').origin)"
+        child=subprocess.run([sys.executable,'-I','-B','-c',script,str(HERE/'actor_same_film_probe.py')],
+            cwd=self.out,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=10)
+        self.assertEqual(child.returncode,0,child.stderr)
+        self.assertEqual(Path(child.stdout.strip()).resolve(),ROOT/'runtime/cataphract-fast-export-20261102/resource_safety.py')
+
+    def test_natural_and_clean_yield_acknowledge_only_after_verified_cleanup(self):
+        for complete,yielded,clean in ((True,False,True),(False,True,True),(False,False,True),(True,False,False),(False,True,False)):
+            calls=[];cleanup=dict(complete=clean,remaining_owned_resources=0 if clean else None,errors=[]if clean else ['owner'])
+            gate=NS(acknowledge_cleanup=lambda receipt,**kw:calls.append((receipt,kw)))
+            result=dict(complete=complete,yielded_for_memory=yielded,cleanup=cleanup,cleanup_errors=cleanup['errors'])
+            accepted=probe.acknowledge_result(gate,result)
+            self.assertEqual(accepted,clean and (complete or yielded))
+            self.assertEqual(calls,[(cleanup,dict(checkpoint=None))]if accepted else [])
+
+    def test_actual_new_work_envelope_authorization_api_with_named_external_boundaries(self):
+        """Real pure parser; HOLD/worker publication/metadata IO explicitly fake."""
+        path=ROOT/'_work/cataphract-fast-export-20261102/same_film_safety_source/work_envelope.py'
+        spec=importlib.util.spec_from_file_location('samefilm_reviewed_policy',path)
+        policy=importlib.util.module_from_spec(spec);sys.modules[spec.name]=policy;spec.loader.exec_module(policy)
+        raw=(HERE/'actor_same_film_probe.py').read_bytes();digest=hashlib.sha256(raw).hexdigest()
+        record=dict(stage=probe.STAGE,schema=probe.SCHEMA,maxJobBytes=probe.JOB,maxResidentBytes=probe.RESIDENT,
+            maxTimeoutSeconds=probe.SECONDS,blenderThreads=2,cyclesAllocationLog=True,
+            allowedWorkers=[dict(path=probe.WORKER,sha256=digest)])
+        hold=dict(schema='cat-export-resource-safety-hold/1',active=False,workEnvelope=record,cyclesConcurrentStatesFactor='0.25')
+        safety=NS(require_released_hold=lambda:hold,load_work_envelope=policy.WorkEnvelope.from_hold)
+        import action_export
+        original=Path.read_bytes;published=ROOT/probe.WORKER
+        def worker_bytes(path):return raw if path==published else original(path)
+        with patch.dict(sys.modules,{'resource_safety':safety}),patch.object(probe,'__file__',str(published)), \
+                patch.object(Path,'read_bytes',worker_bytes),patch.object(action_export,'authorize_metadata_reference')as metadata, \
+                patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
+            self.assertIs(probe.authorize(),hold)
+            metadata.assert_called_once_with(hold,probe.ORACLE)
+            hold['residentWindow']={'action':'lance_walk','maxPhases':2}
+            with self.assertRaisesRegex(RuntimeError,'export window'):probe.authorize()
+            hold.pop('residentWindow');hold['cyclesConcurrentStatesFactor']='0.5'
+            with self.assertRaisesRegex(RuntimeError,'quarter-state'):probe.authorize()
+            hold['cyclesConcurrentStatesFactor']='0.25'
+            with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'1.0'}),self.assertRaisesRegex(RuntimeError,'quarter-state'):
+                probe.authorize()
+
+    def test_actual_failure_persistence_api_retains_false_and_fingerprint_exception(self):
+        from action_export import CleanupProgress
+        tree=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+        main=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='main')
+        function=next(n for n in ast.walk(main)if isinstance(n,ast.FunctionDef)and n.name=='image_guard')
+        for index,throws in enumerate((False,True)):
+            report=dict(preserved=False,fingerprint_complete=not throws,diagnostics=dict(complete=True,changes=[]))
+            failure=RuntimeError('actual fingerprint failed')
+            def finish():
+                if throws:raise failure
+                return report
+            folder=self.out/('failure_'+str(index));folder.mkdir()
+            progress=CleanupProgress(folder/'cleanup.jsonl')
+            scope=dict(images=NS(finish_bookend=finish,last_report=report),result={},progress=progress,need=probe.need)
+            exec(compile(ast.Module([function],type_ignores=[]),str(HERE/'actor_same_film_probe.py'),'exec'),scope)
+            with self.assertRaises(RuntimeError)as caught:scope['image_guard']()
+            if throws:self.assertIs(caught.exception,failure)
+            self.assertEqual(scope['result']['image_after'],report)
+            self.assertEqual(progress.errors,[])
+            self.assertEqual(len(progress.image_bookends),1)
+            self.assertEqual(json.loads(Path(progress.image_bookends[0]['path']).read_bytes())['report'],report)
+            progress.close()
+
+
+if __name__=='__main__':unittest.main()

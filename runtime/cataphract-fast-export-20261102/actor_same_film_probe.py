@@ -1,0 +1,453 @@
+"""Source-only candidate: one maintained phase0 film, stock/direct/stock.
+
+No bank, shadow service, phase credit, packing correction or quality verdict.
+The strict new stage is separately reviewed/activated by Root; current HOLD
+cannot authorize this candidate merely because source/fake controls pass.
+"""
+import argparse
+from contextlib import nullcontext
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import time
+import traceback
+
+ROOT = next(p for p in Path(__file__).resolve().parents if (p/'.git').exists())
+FAST = ROOT/'runtime/cataphract-fast-export-20261102'
+sys.path.insert(0,str(FAST))  # Blender --python does not guarantee the script directory on sys.path.
+WORK = ROOT/'_work/cataphract-fast-export-20261102'
+FROZEN = ROOT/'art/cataphract/production/full_variants_20261028'
+WORKER = 'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py'
+STAGE, SCHEMA = 'adaptive-same-film-control', 'cat-adaptive-same-film-control-work-envelope/1'
+JOB, RESIDENT, SECONDS = 6*2**30, 3*2**30, 300.
+ENTRY, ACTION = 'shield_20__face_5', 'lance_walk'
+CACHE = WORK/'prepared/references.cpr'
+CACHE_SHA = '9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb'
+ORACLE = WORK/'image_key_oracle_20261103T064321Z/numeric/ORACLE.json'
+OUTPUT_BUDGET, LOG_BUDGET, REPORT_RESERVE = 96*2**20, 8*2**20, 2*2**20
+
+
+def need(value, message):
+    if not value: raise RuntimeError(message)
+
+
+def save(path, value):
+    raw=(json.dumps(value, allow_nan=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
+    need(len(raw)<=REPORT_RESERVE, 'Bounded diagnostic JSON required')
+    with Path(path).open('xb') as stream:
+        stream.write(raw);stream.flush();os.fsync(stream.fileno())
+    return dict(path=str(path), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+def file_sha(path):
+    digest=hashlib.sha256()
+    with Path(path).open('rb')as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
+
+
+def acknowledge_result(gate,result):
+    """This diagnostic role has no parent bank-completion-proof exception."""
+    clean=result['cleanup']['complete']is True and not result['cleanup_errors']
+    if clean and (result['complete']is True or result['yielded_for_memory']is True):
+        gate.acknowledge_cleanup(result['cleanup'],checkpoint=None)
+        return True
+    return False
+
+
+def authorize():
+    import resource_safety as safety
+    from action_export import authorize_metadata_reference
+    hold=safety.require_released_hold();env=safety.load_work_envelope(hold)
+    record=hold['workEnvelope']
+    need(record['stage']==STAGE and record['schema']==SCHEMA and env.workers.keys()=={WORKER}, 'Sole reviewed same-film stage required')
+    need('residentWindow'not in hold,'Same-film diagnostic cannot inherit an export window')
+    need(type(hold.get('cyclesConcurrentStatesFactor'))is str and hold['cyclesConcurrentStatesFactor']=='0.25'
+        and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')=='0.25', 'Exact child-only quarter-state factor required')
+    need(Path(__file__).resolve()==ROOT/WORKER, 'Published exact same-film worker required')
+    env.validate_pilot(budget=JOB,resident=RESIDENT,timeout=SECONDS,worker=WORKER,
+        worker_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),blender_threads=2,
+        cycles_allocation_log=True,bank_capability=None)
+    authorize_metadata_reference(hold,ORACLE)
+    return hold
+
+
+def parse(argv):
+    parser=argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument('--source-ref',required=True)
+    for name in ('out','scratch','start-token'):parser.add_argument('--'+name,type=Path,required=True)
+    args=parser.parse_args(argv)
+    need(re.fullmatch('[0-9a-f]{40}',args.source_ref) is not None,'Immutable source commit required')
+    return args
+
+
+def array_stats(np, array):
+    need(array.dtype==np.float32 and array.flags.c_contiguous and np.isfinite(array).all(),'Exact finite F32 field required')
+    return dict(shape=list(array.shape),bytes=array.nbytes,sha256=hashlib.sha256(memoryview(array).cast('B')).hexdigest(),
+        minimum=float(array.min()),maximum=float(array.max()),mean=float(array.mean(dtype=np.float64)))
+
+
+def compare_array(np, left, right):
+    need(left.dtype==right.dtype and left.shape==right.shape,'Same-field layout required')
+    bits=values=0;maximum=0.
+    a,b=left.reshape(-1),right.reshape(-1)
+    for offset in range(0,a.size,65536):
+        x,y=a[offset:offset+65536],b[offset:offset+65536]
+        bits+=int(np.count_nonzero(x.view('u'+str(x.dtype.itemsize))!=y.view('u'+str(y.dtype.itemsize))))
+        values+=int(np.count_nonzero(x!=y))
+        maximum=max(maximum,float(np.max(np.abs(x.astype(np.float64)-y.astype(np.float64)))))
+    return dict(elements=a.size,bit_changes=bits,numeric_changes=values,maximum_absolute_difference=maximum)
+
+
+def witness_comparison(first, last):
+    """Cache residency is observed, never mislabelled full input identity."""
+    from catalogue_repeat_probe import StagedInputWitness
+    left,right=json.loads(first.raw),json.loads(last.raw)
+    changes=first.compare(last)
+    cache=[]
+    for value in (left,right):
+        cache.append([row.pop('has_data') for row in value.get('film_target_images',[])])
+    stable=StagedInputWitness(left,dict(first.populations)).compare(StagedInputWitness(right,dict(last.populations)))
+    need(stable['observed_equal'],'Camera/object/material/UV/coordinate/ray/sampler inputs changed')
+    return dict(passive=changes,required_inputs_equal=True,cache_has_data_before=cache[0],cache_has_data_after=cache[1],
+        cache_state_equal=cache[0]==cache[1],full_evaluated_identity_proven=False)
+
+
+class SameFilm:
+    """Observer of one existing arm; never calls staging between its3jobs."""
+    NAMES=('rgba','aid','weight','team')
+
+    def __init__(self,cap,np,out,plan,boxes,*,witness,stock,manager,guard,check,encode,quantize):
+        self.cap,self.np,self.out,self.plan,self.boxes=cap,np,Path(out),plan,boxes
+        self.witness,self.stock,self.manager,self.guard,self.check=witness,stock,manager,guard,check
+        self.encode,self.quantize=encode,quantize
+        self.before_a=None;self.active=None;self.completed=False
+        self.result=dict(complete=False,jobs=[],witnesses=[],input_comparisons=[],target={},comparisons={},
+            fixed_entry=ENTRY,actual_bpy_jobs=0,stage_calls=1,full_evaluated_identity_proven=False)
+        need(any(row[0]==ENTRY for row in plan.placements) and 1<=len(plan.placements)<=8
+            and plan.width*plan.height<=2**20,'Exactly one existing bounded target film required')
+        # One compressedA/Bpair + one stockEXR transient, logs, witnesses and report.
+        need(84*plan.width*plan.height+32*2**20<=OUTPUT_BUDGET,'Same-film worst-case output forecast exceeds96MiB')
+
+    def observe(self,label):
+        value=self.witness();pin=save(self.out/('INPUT_'+label+'.json'),json.loads(value.raw))
+        self.result['witnesses'].append(dict(label=label,pin=pin,receipt=value.record(),
+            intentional_engine_flags={key:getattr(self.cap.s.render,key) for key in
+                ('engine','use_compositing','use_sequencer','use_persistent_data')}))
+        return value
+
+    def begin(self,label):
+        self.check('before_'+label)
+        nonce=str(os.getpid())+'-'+str(time.time_ns())
+        self.result['jobs'].append(dict(label=label,nonce=nonce))
+        print('CAT_CATALOGUE_FILM_BEGIN '+nonce,file=sys.stderr,flush=True)
+
+    def end(self):
+        print('CAT_CATALOGUE_FILM_END '+self.result['jobs'][-1]['nonce'],file=sys.stderr,flush=True)
+        self.result['actual_bpy_jobs']+=1
+
+    def stage(self,name,**metadata):
+        if name=='pre_render':
+            need(self.before_a is None,'Only one staging/render-arm dispatch allowed')
+            self.before_a=self.observe('A_before');self.begin('A')
+        if name=='after_field_read':self.end()
+
+    def target(self,label,fields):
+        np=self.np;entry,px,py=next(row for row in self.plan.placements if row[0]==ENTRY)
+        left,top,w,h=self.boxes[entry]
+        rgba=fields.rgba[py:py+h,px:px+w];alpha=rgba[:,:,3]
+        aid,weight,raw_team=(value[py:py+h,px:px+w]for value in fields[1:])
+        covered=alpha>0;need(covered.any()and np.all(weight[covered]>0),'Target native coverage required')
+        depth=np.divide(aid,weight,out=np.full_like(alpha,np.inf),where=weight>0)
+        eligible=np.divide(raw_team,weight,out=np.zeros_like(alpha),where=weight>0)
+        team=np.clip(eligible,0,1)*alpha
+        packet,info=self.encode(rgba,depth,team,(left,top));path=self.out/('TARGET_'+label+'.cly')
+        with path.open('xb') as stream:stream.write(packet)
+        opaque=alpha==1
+        raw={}
+        for name,value in (('aid',aid),('weight',weight),('team',raw_team)):
+            raw[name]=dict(minimum=float(value[covered].min()),maximum=float(value[covered].max()),
+                covered_mean=float(value[covered].mean(dtype=np.float64)),
+                opaque_mean=float(value[opaque].mean(dtype=np.float64))if opaque.any()else None)
+        self.result['target'][label]=dict(packet=dict(path=str(path),bytes=len(packet),sha256=hashlib.sha256(packet).hexdigest()),
+            info=info,covered=int(covered.sum()),opaque=int(opaque.sum()),raw=raw,
+            normalized_opaque_team_mean=float(team[opaque].mean(dtype=np.float64))if opaque.any()else None)
+        channels=np.concatenate((rgba,team[:,:,None]),axis=2).astype(np.float16)
+        codes=np.full(alpha.shape,65535,np.uint16);codes[covered]=self.quantize(depth[covered])
+        return channels,codes
+
+    def __call__(self,first):
+        need(self.before_a is not None and not self.completed,'One stock observer required')
+        np=self.np;after_a=self.observe('A_after')
+        self.result['input_comparisons'].append(witness_comparison(self.before_a,after_a))
+        self.result['fields_A']={name:array_stats(np,value)for name,value in zip(self.NAMES,first)}
+        a_target=self.target('A',first)
+        self.check('before_direct_entry')
+        with self.manager() as direct:
+            self.active=direct;before_b=self.observe('B_before')
+            self.result['input_comparisons'].append(witness_comparison(after_a,before_b));self.begin('B')
+            second,job=direct.render('pbr2x',(self.plan.width,self.plan.height));self.end()
+            need(type(job)is dict and job.get('sequence')==1 and job.get('render_calls')==job.get('finish_calls')==1
+                and job.get('errors')==[] and job.get('diagnostic_compositor')is False,'One actual default direct render/finish required')
+            self.result['jobs'][-1]['direct_receipt']=job
+            after_b=self.observe('B_after');self.result['input_comparisons'].append(witness_comparison(before_b,after_b))
+            self.result['fields_B']={name:array_stats(np,value)for name,value in zip(self.NAMES,second)}
+            self.result['comparisons']['A_B_raw']={name:compare_array(np,a,b)for name,a,b in zip(self.NAMES,first,second)}
+            b_target=self.target('B',second)
+            self.result['comparisons']['A_B_encoded_target']=[compare_array(np,a,b)for a,b in zip(a_target,b_target)]
+            archive=self.out/'FILM_A_B.npz'
+            with archive.open('xb')as stream:
+                np.savez_compressed(stream,**{label+'_'+name:value for label,fields in(('A',first),('B',second))
+                    for name,value in zip(self.NAMES,fields)})
+            self.result['archive']=dict(path=str(archive),bytes=archive.stat().st_size,
+                sha256=file_sha(archive))
+            del second
+        self.result['direct_scope']=direct.record
+        self.active=None
+        before_a2=self.observe('A2_before');self.result['input_comparisons'].append(witness_comparison(after_b,before_a2))
+        self.begin('A2');third=self.stock();self.end()
+        after_a2=self.observe('A2_after');self.result['input_comparisons'].append(witness_comparison(before_a2,after_a2))
+        self.result['fields_A2']={name:array_stats(np,value)for name,value in zip(self.NAMES,third)}
+        self.result['comparisons']['A_A2_raw']={name:compare_array(np,a,b)for name,a,b in zip(self.NAMES,first,third)}
+        c_target=self.target('A2',third)
+        self.result['comparisons']['A_A2_encoded_target']=[compare_array(np,a,b)for a,b in zip(a_target,c_target)]
+        self.result['comparisons']['B_A2_encoded_target']=[compare_array(np,a,b)for a,b in zip(b_target,c_target)]
+        with np.load(self.out/'FILM_A_B.npz',allow_pickle=False)as archive:
+            self.result['comparisons']['B_A2_raw']={}
+            for name,value in zip(self.NAMES,third):
+                retained=archive['B_'+name]
+                need(array_stats(np,retained)==self.result['fields_B'][name],'RetainedBfield changed')
+                self.result['comparisons']['B_A2_raw'][name]=compare_array(np,retained,value)
+                del retained
+        del third,a_target,b_target,c_target
+        need(self.result['actual_bpy_jobs']==3,'Exactly three actual render jobs required')
+        self.completed=True;self.result['complete']=True
+
+
+def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
+    from actor_film_witness import film_witness
+    from hybrid_probe import shader_signature
+    from persistent_join import fields as mesh_fields
+    from view_batch import plan_batches
+    from native_scale_probe import PixelScale
+    from pool_readback import DirectPoolReadback
+    from native_packet import encode,quantize_depth_mm
+    cap.restore_single();camera=PixelScale(cap);camera.set(2)
+    boxes=cap._boxes(list(cap.entry_views));plans=plan_batches(boxes,width=cap.tile_width,
+        max_pixels=cap.max_pixels,max_entries=cap.max_contexts)
+    selected=[(i,plan)for i,plan in enumerate(plans)if any(row[0]==ENTRY for row in plan.placements)]
+    need(len(selected)==1 and cap.max_contexts==8,'One exact existing8-context target plan required')
+    index,plan=selected[0];group=[entry for entry,_,_ in plan.placements]
+    report['film_topology']=dict(selection='One existing plan from a fresh capture; preceding phase plans are not replayed',
+        whole_phase_cache_history_reproduced=False,plan_index=index,original_plan_count=len(plans),
+        placements=[list(row) for row in plan.placements],before_staging=cap.stats(),
+        material_cache_before=len(cap.tile_mats),geometry_cache_before=len(cap.tile_geometry))
+    control=None;saved=None;original_stage=cap.stage
+    try:
+        cap._stage_pool(group);saved=cap._field_layout()
+        report['film_topology'].update(after_staging=cap.stats(),material_cache_staged=len(cap.tile_mats),
+            geometry_cache_staged=len(cap.tile_geometry))
+        def stock():
+            check('before_stock_repeat')
+            need(cap.s.render.engine=='CYCLES','Stock engine must restore before A2')
+            with bpy.context.temp_override(scene=cap.s,view_layer=cap.s.view_layers[0]):
+                bpy.context.view_layer.update();bpy.ops.render.render(scene=cap.s.name,layer=cap.s.view_layers[0].name,write_still=False)
+            return cap.reader.read_native({name:cap._owned_field(name)for name in('rgba','zaid','weight','team')},(plan.width,plan.height))
+        control=SameFilm(cap,np,out,plan,boxes,
+            witness=lambda:film_witness(cap,plan,boxes,np=np,fields_fn=mesh_fields,shader_fn=shader_signature),
+            stock=stock,manager=lambda:DirectPoolReadback(cap,'pbr2x',guard),guard=guard,check=check,
+            encode=encode,quantize=quantize_depth_mm)
+        report['control']=control.result  # Retain diagnostics even if any arm/guard raises.
+        def observed(name,**metadata):
+            stage(name,**metadata)
+            if name=='pre_render':control.result['fresh_gpu_entry']=gpu_check()
+            control.stage(name,**metadata)
+        cap.stage=observed
+        with bpy.context.temp_override(scene=cap.s,view_layer=cap.s.view_layers[0]):
+            records,arm=cap._render_arm(plan,boxes,'pbr2x',{entry:i for i,entry in enumerate(group)},field_observer=control)
+        del records
+        # Reuse the existing public engine-switch/free scope to release stockA2
+        # persistent data. This creates no fourth render job or manual session.
+        control.result.update(plan_index=index,arm=arm,original_plan_count=len(plans),
+            scheduled_arms=1,actual_render_calls=3)
+        return control.result
+    finally:
+        cap.stage=original_stage
+        try:
+            if control is not None and control.active is not None:control.active.close()
+            if cap.s.render.engine=='CYCLES':
+                with DirectPoolReadback(cap,'pbr2x',guard) as release:pass
+                if control is not None:control.result['stock_release_scope']=release.record
+            from cycles_readback import registered_engine,ENGINE_ID
+            need(registered_engine(bpy,ENGINE_ID)is None,'Readback class remains; preserve capture')
+            if control is not None:control.result['stock_final_release']=True
+        finally:
+            if saved is not None:cap._field_layout(saved)
+            cap.restore_single();camera.restore()
+
+
+def main(argv=None):
+    args=parse(argv if argv is not None else sys.argv[sys.argv.index('--')+1:]);authorize()
+    from material_probe import await_start
+    await_start(args.start_token);authority=authorize()
+    began=time.monotonic()
+    if argv is None:
+        split=sys.argv.index('--')
+        need(sys.argv[1:split]==['--background','--factory-startup','-t','2','--python-exit-code','1',
+            '--debug-cycles','--verbose','3','--python',str(Path(__file__).resolve())],
+            'Exact factory-startup/CLI2/native device log3 command required')
+    from pressure_gate import PressureGate
+    gate=PressureGate.from_start(args.start_token)
+    from catalogue_thread_role import Cpu1ToGpu2Role
+    role=Cpu1ToGpu2Role.from_start_token(args.start_token)
+    need(role.check_runtime()['job_limit_bytes']==JOB,'Exact6GiB assigned Job required')
+    from shield_frozen_render import validate_output,DeviceScope
+    from output_census import FreshOutputCensus,OutputLimits
+    from hybrid_batch_probe import pin_sources,source_paths,current_memory_sampler,StageLog
+    from action_export import ExecutedHelperWitness,catalog_action,sha,CleanupProgress
+    from execution_inputs import ExecutionInputs
+    from metadata_option import MetadataOption
+    out,scratch=validate_output(args.out,args.scratch)
+    need(out==args.start_token.resolve().parent/'numeric'and scratch==args.start_token.resolve().parent/'scratch',
+        'Fixed supervised numeric/scratch siblings required')
+    out.mkdir(parents=True,exist_ok=True);scratch.mkdir(parents=True,exist_ok=True)
+    own=[FAST/name for name in('actor_same_film_probe.py','actor_film_witness.py','action_export.py','action_export_readback.py',
+        'catalogue_repeat_probe.py','catalogue_transport_control.py','persistent_join.py','occluder_join.py',
+        'image_residency.py','cycles_readback.py','pressure_gate.py','adaptive_memory.py','work_envelope.py','resource_safety.py')]
+    pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
+    execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
+    need(CACHE.is_file()and CACHE.stat().st_size==3157905 and sha(CACHE)==CACHE_SHA,'Fixed current prepared cache required')
+    result=dict(complete=False,errors=[],cleanup_errors=[],quality_equivalence_verified=False,phase_credit=False,
+        complete_bank=False,installed=False,full_evaluated_identity_proven=False)
+    cap=images=boundary=devices=stage=None;constructing=False;yielded=False
+    progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
+    def check(where):
+        need(time.monotonic()-began<SECONDS,'Same-film deadline reached')
+        need(not(args.start_token.parent/'STOP').exists(),'STOP requested')
+        need(authorize()==authority,'Same-film authority changed')
+        role.check_runtime()
+        gate.poll(where)
+        return True
+    def verify_sources(where):
+        execution.verify(where)
+        loaded=[Path(m.__file__).resolve()for m in tuple(sys.modules.values())if isinstance(getattr(m,'__file__',None),str)
+            and Path(m.__file__).resolve().is_relative_to(ROOT)and Path(m.__file__).suffix=='.py']
+        actual=pin_sources(args.source_ref,paths=[ROOT/p for p in pins]+loaded)
+        return executed.verify(where,actual)
+    try:
+        check('before_assets')
+        import bpy,numpy as np,cycles
+        from cycles_readback import official_signature
+        result['official_signature']=official_signature(bpy,cycles)
+        from hybrid_batch import create_capture,staged
+        from assembly_probe import freeze_snapshot_boundary,clear_owned_snapshot
+        from source_refs import load_prepared
+        from view_probe import verified_preparation
+        from native_packet import encode
+        from image_residency import ImageResidency
+        from actor_film_witness import film_witness,coordinate_receipt
+        from persistent_join import fields
+        from hybrid_probe import shader_signature
+        sample,startup=current_memory_sampler();need(startup['currentJob']['jobMemoryLimit']==JOB,'Actual Job differs')
+        from gpu_safety_probe import allocation_unit
+        unit=allocation_unit(out);limits=OutputLimits(768,OUTPUT_BUDGET,LOG_BUDGET,True)
+        census=FreshOutputCensus(out,scratch,unit,limits)
+        base_check=check
+        def bounded(where):base_check(where);census.check(reserve=REPORT_RESERVE)
+        check=bounded
+        stage=StageLog(out/'STAGES.jsonl',sample,max_rows=512)
+        identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer())for s in bpy.data.scenes))
+        def cached_only(path,root,loadout,**kwargs):
+            def refuse():raise RuntimeError('Same-film requires existing verified prepared HIT')
+            return load_prepared(path,root,loadout,discovery_context_factory=kwargs.get('discovery_context_factory',refuse))
+        prepared,preparation=verified_preparation(cached_only,CACHE,ROOT,sys.modules['loadout'],identity)
+        need(preparation['first']['hit']is True,'Prepared cache HIT required')
+        result['prepared_cache']=preparation
+        spec=importlib.util.spec_from_file_location('samefilm_frozen_reference',FAST.parent/'cataphract-low-memory-pilot-20261029/reference.py')
+        reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
+        item=catalog_action(json.loads((FROZEN/'inputs.json').read_bytes()),ACTION)
+        need(item['frames'][0]==0,'Exact sourceframe0 required')
+        recipe=dict(producer_commit='826179ba507e59334417179da7214797dd2d8a75',
+            recipe_sha256={p.name:sha(p)for p in FROZEN.glob('*.py')},input_catalog_sha256=sha(FROZEN/'inputs.json'),action=item)
+        reference.frozen_sources(recipe)
+        metadata.activate(sys.modules['loadout'].n,staged.efficient.speed_capture.cache.Images,
+            decoder=(bpy.app.version_string,bpy.app.build_hash.hex()),identity=identity,
+            native_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py',image_path=FROZEN/'image_reuse.py')
+        devices=DeviceScope(bpy,tiny=False);selection=devices.apply();active=[d for d in selection['devices']if d['use']]
+        need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
+        result['gpu_selection']=selection
+        verify_sources('before-construction');check('before_constructor');constructing=True
+        cap=create_capture(item,scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=8,
+            stage=lambda name,**kw:(check(name),stage(name,**kw)))
+        constructing=False;boundary=freeze_snapshot_boundary(cap,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+        images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
+            materials_getter=lambda:bpy.data.materials,main_identity=identity,max_trees=4096)
+        result['image_before']=images.begin_bookend()
+        need(not result['image_before']['unknown_graphs']and result['image_before']['graph_inventory']['inventory_complete'],
+            'Complete initial4096 image graph required before native jobs')
+        verify_sources('after-construction')
+        def image_guard():
+            try:image=images.finish_bookend()
+            finally:
+                if images.last_report is not None:
+                    result['image_after']=images.last_report
+                    if images.last_report.get('preserved')is not True:progress.persist_bookend('readback',images.last_report)
+            need(image['preserved']is True,'Original4096 image/node/payload guard failed')
+            return image
+        def guard():
+            with gate.cleanup():
+                check('source_guard');source=cap.verify();reference.frozen_sources(recipe)
+                execution.verify('samefilm_source_guard');witness=verify_sources('before-close')
+                image=image_guard()
+                return dict(source=source,image=image,executed_source=witness)
+        check('before_snapshot');cap.snapshot(0)
+        result['snapshot_coordinate_observation']=coordinate_receipt(cap)
+        guard()
+        from catalogue_slice_probe import gpu_entry_check,parse_native_log
+        result.update(run_film(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result))
+        with(out.parent/'stderr.log').open('rb')as stream:raw=stream.read(LOG_BUDGET+1)
+        need(len(raw)<=LOG_BUDGET,'Bounded native log required')
+        result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'])for row in result['jobs']]
+        result['complete']=True
+    except BaseException as error:
+        from pressure_gate import CooperativeMemoryYield
+        yielded=isinstance(error,CooperativeMemoryYield)
+        result['errors'].append(repr(error));result['traceback']=traceback.format_exc()[-12000:]
+    finally:
+        with gate.cleanup():
+            if cap is not None:
+                try:
+                    # Same pre-delete source/image checks even on partial controls.
+                    cap.verify();execution.verify('before_probe_close');reference.frozen_sources(recipe)
+                    if images is not None:image_guard()
+                    from cycles_readback import registered_engine,ENGINE_ID
+                    need(registered_engine(bpy,ENGINE_ID)is None and cap.render_backend is None,'Capture preserved while readback remains unresolved')
+                    result['pool_cleanup']=cap.close()
+                    result['snapshot_cleanup']=clear_owned_snapshot(cap,boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+                except BaseException as error:result['cleanup_errors'].append('capture: '+repr(error))
+            elif constructing:result['cleanup_errors'].append('partial constructor owner unavailable; no cleanup proof')
+            try:metadata.finish();result['metadata']=metadata.report()
+            except BaseException as error:result['cleanup_errors'].append('metadata: '+repr(error))
+            if devices is not None:
+                try:result['devices_closed']=devices.close()
+                except BaseException as error:result['cleanup_errors'].append('device: '+repr(error))
+            try:result['final_source']=verify_sources('final-close');result['source_files']=pins
+            except BaseException as error:result['cleanup_errors'].append('source: '+repr(error))
+            if stage is not None:stage.close()
+            progress.close();result['cleanup_progress']=progress.report()
+            if progress.errors:result['cleanup_errors'].append('cleanup evidence: '+repr(progress.errors))
+        result.update(source_ref=args.source_ref,yielded_for_memory=yielded,phase_credit=False,
+            cleanup=dict(complete=not result['cleanup_errors'],remaining_owned_resources=0 if not result['cleanup_errors']else None,errors=list(result['cleanup_errors'])))
+        result['complete']=bool(result['complete']and not result['errors']and not result['cleanup_errors'])
+        result['experiment_complete']=result['complete']
+        save(out/'ACTOR_SAME_FILM.json',result)
+        acknowledge_result(gate,result)
+    need(result['complete']or yielded and not result['cleanup_errors'],'Same-film diagnostic incomplete')
+
+
+if __name__=='__main__':main()
