@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "7c5f4e92f7847ec91bdf547dbaaa989c4f141809",
   "runtimeSourceRef": "7c5f4e92f7847ec91bdf547dbaaa989c4f141809",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T16:38:08.863011+00:00",
+  "recordedUtc": "2026-11-06T16:43:17.939716+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Retry same one-phase constructor-profile qualification after prior adaptive memory yield and verified closure. No renderer/source/limits changes. Fresh whole-host adaptive admission/runtime reserve remain mandatory. No quality/full45/install credit.",
+  "reason": "PostDGoriginal2Mi phase163824 COMPLETE/CLOSED: process exit and Job closure verified, cleanup errors empty, source bytes unchanged. One original24-film phase finished; full640-packet/13248-composition numeric quality verification is next. HOLD active; no full-export speed, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
     "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
@@ -230,29 +230,29 @@
   "constructionProfile": true,
   "closedRunEvidence": {
     "outcome": {
-      "path": "adaptive_export_original_20261106T162636Z\\OUTCOME.json",
+      "path": "adaptive_export_original_20261106T163824Z\\OUTCOME.json",
       "bytes": 75,
-      "sha256": "9cc5e6651c98b8a5993269868a7e8b47791373e947607db26c4b8f59a156e5bb"
+      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
     },
     "supervision": {
-      "path": "adaptive_export_original_20261106T162636Z\\queue\\attempt_0001\\SUPERVISION.json",
-      "bytes": 59401,
-      "sha256": "0bababee1a4b4efbeb936e53c73db058a75b6f3ab1c8027c8cd6ba703a0046c1"
+      "path": "adaptive_export_original_20261106T163824Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "bytes": 58510,
+      "sha256": "13f0ace06a7a844742125f1591779c17a28e9a70a8a6c143368468ded4f52af4"
     },
     "workerEnd": {
-      "path": "adaptive_export_original_20261106T162636Z\\queue\\attempt_0001\\worker\\END.json",
-      "bytes": 81207,
-      "sha256": "722571e28b0d5eee5bc9cb780750bc067b555b571b936949b8e76b8ea7a1bc85"
+      "path": "adaptive_export_original_20261106T163824Z\\queue\\attempt_0001\\worker\\END.json",
+      "bytes": 102844,
+      "sha256": "c8a190929a47b3085520cc02ec5a8cbc77056a5e8016f0e5f9168d021f4ddf56"
     },
     "queueResult": {
-      "path": "adaptive_export_original_20261106T162636Z\\queue\\RESULT.json",
-      "bytes": 4200,
-      "sha256": "020bbb4caf16e02c13d581d76755f5603d7445b7872bda3de52d2e861fe0c57b"
+      "path": "adaptive_export_original_20261106T163824Z\\queue\\RESULT.json",
+      "bytes": 4457,
+      "sha256": "2a20248240748d9f7c5803eb9203f3058b7db58a67c5f123792dcacafcd911c8"
     },
     "freeze": {
       "path": "root\\NATIVE_FREEZE.json",
-      "bytes": 27984,
-      "sha256": "a5051208bf830d1e0dbf6f7cac392671dd4c9d9469419944d01763aa5a4402ec"
+      "bytes": 27774,
+      "sha256": "082400e71c1f2766cfb0f051ccccb233a8fa5d8393e84892e5ffcfe9129a5e66"
     }
   }
 }
