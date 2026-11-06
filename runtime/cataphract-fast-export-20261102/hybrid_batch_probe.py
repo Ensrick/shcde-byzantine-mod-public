@@ -40,7 +40,7 @@ def source_paths():
     paths += [HERE.parent / "cataphract-export-speed-20261029" / name for name in
               ("system_probe.py", "efficient_capture.py", "redundant_writes.py", "speed_capture.py", "shadow_union.py")]
     paths += [HERE.parent / "cataphract-low-memory-pilot-20261029" / name for name in
-              ("cache_capture.py", "policy.py", "supervise.py")]
+              ("cache_capture.py", "policy.py", "supervise.py", "reference.py")]
     return paths + sorted(FROZEN.glob("*.py")) + [FROZEN / "inputs.json",
         FROZEN.parents[1] / "review/variant_fit_finish_r114/shield_exception_receipt_C.json"]
 

@@ -68,8 +68,10 @@ class NativeApi:
         pid = self.ok(self.k.GetProcessId(handle), 'GetProcessId')
         self.ok(self.k.GetProcessTimes(handle, C.byref(creation), C.byref(ended), C.byref(kernel), C.byref(user)),
                 'GetProcessTimes')
+        waited = self.k.WaitForSingleObject(handle, 0)
+        need(waited in (0, 258), 'Process live/exit wait failed: '+str(waited))
         return dict(pid=int(pid), creation_filetime=(creation.dwHighDateTime<<32)|creation.dwLowDateTime,
-                    live=self.k.WaitForSingleObject(handle, 0) == 258)
+                    live=waited == 258)
 
     def membership(self, handle, job):
         value = W.BOOL(); self.ok(self.k.IsProcessInJob(handle, job, C.byref(value)), 'IsProcessInJob exact handle')
@@ -136,28 +138,66 @@ class JobPrivateCommitSampler:
                     if before != after and pid not in after:
                         raise _MembershipChurn(before, after, 'member-disappeared-before-open') from error
                 raise
-            primary = None
+            primary, first, latest, member, phase = None, None, None, None, 'initial-identity'
+            def context():
+                return repr(dict(pid=pid, phase=phase, initial_identity=first,
+                                 latest_identity=latest, membership=member))
             try:
-                first = self.api.identity(handle)
-                need(first.get('pid') == pid and first.get('live') is True and
-                     type(first.get('creation_filetime')) is int and first['creation_filetime'] > 0
-                     and self.api.membership(handle, self.job), 'Job member identity or membership differs')
+                first = latest = self._member_identity(handle, pid, phase)
+                if first['live'] is False: self._exited_member(handle, pid, before, first, phase)
+                need(first['live'] is True, 'Job member identity or membership differs: '+context())
+                phase = 'initial-membership'; member = self.api.membership(handle, self.job)
+                if member is False: self._exited_member(handle, pid, before, first, phase)
+                need(member is True, 'Job member identity or membership differs: '+context())
                 if pid == self.root_pid:
-                    need(self._root_identity is None or first == self._root_identity, 'Job root identity changed')
+                    need(self._root_identity is None or first == self._root_identity, 'Job root identity changed: '+context())
                     self._root_identity = first
+                phase = 'private'
                 private = self.api.private(handle)
-                need(type(private) is int and 0 <= private <= 2**63-1, 'Current private commit counter invalid')
-                need(self.api.identity(handle) == first and self.api.membership(handle, self.job),
-                     'Job member exited or identity/membership changed')
+                need(type(private) is int and 0 <= private <= 2**63-1, 'Current private commit counter invalid: '+context())
+                phase = 'final-identity'; latest = self._member_identity(handle, pid, phase)
+                need(latest['creation_filetime'] == first['creation_filetime'], 'Job member creation identity changed: '+context())
+                if latest['live'] is False: self._exited_member(handle, pid, before, first, phase)
+                need(latest == first, 'Job member exited or identity/membership changed: '+context())
+                phase = 'final-membership'; member = self.api.membership(handle, self.job)
+                if member is False: self._exited_member(handle, pid, before, first, phase)
+                need(member is True, 'Job member exited or identity/membership changed: '+context())
                 members.append(dict(pid=pid, creation_filetime=first['creation_filetime'], private_commit_bytes=private))
             except BaseException as error:
-                primary = error; raise
+                primary = error
+                # Only documented disappearance-style errors may be classified
+                # using a fresh, positive held-handle exit and census proof.
+                if isinstance(error, OSError) and (getattr(error, 'winerror', None) or error.errno) in (87, 299):
+                    try: self._exited_member(handle, pid, before, first, phase)
+                    except BaseException as classified:
+                        primary = classified; raise
+                error.add_note('Current-private member context: '+context())
+                raise
             finally:
                 try: self.api.close_process(handle)
                 except BaseException as error:
-                    if primary is None: raise
+                    if primary is None or isinstance(primary, _MembershipChurn): raise
                     primary.add_note('Read-only member handle close failed: '+repr(error))
         return members
+
+    def _member_identity(self, handle, pid, phase):
+        value = self.api.identity(handle)
+        need(type(value) is dict and type(value.get('pid')) is int and value['pid'] == pid and
+             type(value.get('creation_filetime')) is int and 0 < value['creation_filetime'] <= 2**64-1 and
+             type(value.get('live')) is bool,
+             'Invalid Job member identity: '+repr(dict(pid=pid, phase=phase, identity=value))[:512])
+        return value
+
+    def _exited_member(self, handle, pid, before, first, phase):
+        if pid == self.root_pid: return
+        latest = self._member_identity(handle, pid, 'exit-proof-'+phase)
+        need(first is None or latest['creation_filetime'] == first['creation_filetime'],
+             'Job member creation identity changed during exit proof: '+repr(dict(pid=pid, phase=phase,
+                  initial_identity=first, latest_identity=latest)))
+        if latest['live'] is not False: return
+        after = self._pids()
+        if before != after and pid not in after:
+            raise _MembershipChurn(before, after, 'held-member-exited-'+phase)
 
     def _elapsed(self, began, discarded):
         ended = self.clock()
