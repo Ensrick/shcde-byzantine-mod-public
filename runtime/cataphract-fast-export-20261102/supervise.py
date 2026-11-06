@@ -56,6 +56,7 @@ ADAPTIVE_CLEANUP_GRACE_SECONDS = 3.
 ADAPTIVE_EXPORT_WORKER = 'runtime/cataphract-fast-export-20261102/action_export.py'
 ADAPTIVE_EXPORT_BOOTSTRAP_BYTES = 256*2**20
 ADAPTIVE_EXPORT_CLEANUP_GRACE_SECONDS = 60.
+ADAPTIVE_SAME_FILM_WORKER = 'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py'
 
 
 def source_pin(path):
@@ -204,6 +205,8 @@ class PilotSupervisor:
         authority = resource_safety.load_work_envelope(hold)
         if hold['workEnvelope'].get('schema') == 'cat-adaptive-export-phase-work-envelope/1' and not self.adaptive_memory:
             raise ValueError('The cooperative export role requires explicit adaptive memory supervision')
+        if hold['workEnvelope'].get('schema') == 'cat-adaptive-same-film-control-work-envelope/1' and not self.adaptive_memory:
+            raise ValueError('The same-film control role requires explicit adaptive memory supervision')
         runtime = authority.worker_runtime
         if type(runtime) is not str or runtime not in ('blender', 'python'):
             raise ValueError('Fixed reviewed worker runtime required')
@@ -282,7 +285,7 @@ class PilotSupervisor:
         self._gpu_record['verifiedReadbacks'] += 1
 
     def _validate_adaptive_authority(self, hold, authority, worker_sha256):
-        """Only the exact tiny control or typed cooperative one-phase export role."""
+        """Only fixed reviewed adaptive controls or typed cooperative export."""
         worker = self.worker.relative_to(ROOT).as_posix()
         tiny = (authority.profile.schema == 'cat-adaptive-cpu-work-envelope/1'
             and set(authority.workers) == {ADAPTIVE_WORKER} and worker == ADAPTIVE_WORKER
@@ -293,7 +296,22 @@ class PilotSupervisor:
             and set(authority.workers) == {ADAPTIVE_EXPORT_WORKER} and worker == ADAPTIVE_EXPORT_WORKER
             and self.budget == 6*GIB and self.resident == 3*GIB and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
+        same_film = (authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1'
+            and set(authority.workers) == {ADAPTIVE_SAME_FILM_WORKER} and worker == ADAPTIVE_SAME_FILM_WORKER
+            and self.budget == 6*GIB and self.resident == 3*GIB and self.timeout == 300
+            and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log
+            and self.bank_capability is None and 'residentWindow' not in hold
+            and hold.get('cyclesConcurrentStatesFactor') == '0.25')
         contract = None
+        if same_film:
+            if (len(self.args) != 6 or any(type(arg) is not str or not arg for arg in self.args)
+                    or set(self.args[::2]) != {'--source-ref', '--out', '--scratch'}):
+                raise ValueError('Exact same-film source/out/scratch arguments required')
+            arguments = dict(zip(self.args[::2], self.args[1::2]))
+            reference = arguments['--source-ref']
+            if len(reference) != 40 or any(character not in '0123456789abcdef' for character in reference):
+                raise ValueError('Exact same-film committed source reference required')
+            contract = ('same-film-control', tuple(self.args), '0.25')
         if export:
             from action_pilot import FiniteBankCapability,ResidentWindow
             cap = self.bank_capability
@@ -317,11 +335,12 @@ class PilotSupervisor:
             contract = (id(cap), cap.args, cap.maximum, cap.cooperative_memory,
                         str(cap.closed_checkpoint_proof))
             if window is not None:contract+=(window.action,window.max_phases,ceiling.max_phases)
-        if not (tiny or export) or self.physical_prestart_credit:
+        if not (tiny or export or same_film) or self.physical_prestart_credit:
             raise ValueError('Adaptive memory requires an exact reviewed finite role')
         self._adaptive_export = export
-        self._adaptive_bootstrap_bytes = ADAPTIVE_EXPORT_BOOTSTRAP_BYTES if export else ADAPTIVE_BOOTSTRAP_BYTES
-        self._adaptive_cleanup_grace = ADAPTIVE_EXPORT_CLEANUP_GRACE_SECONDS if export else ADAPTIVE_CLEANUP_GRACE_SECONDS
+        self._adaptive_same_film = same_film
+        self._adaptive_bootstrap_bytes = ADAPTIVE_EXPORT_BOOTSTRAP_BYTES if export or same_film else ADAPTIVE_BOOTSTRAP_BYTES
+        self._adaptive_cleanup_grace = ADAPTIVE_EXPORT_CLEANUP_GRACE_SECONDS if export or same_film else ADAPTIVE_CLEANUP_GRACE_SECONDS
         value = hold.get('adaptiveMemory')
         if (type(value) is not dict or set(value) != {'enabled', 'policySha256', 'pressureGateSha256'}
                 or value.get('enabled') is not True):
@@ -485,9 +504,16 @@ class PilotSupervisor:
                     or job.get('affinity') != AFFINITY or job.get('priorityClass') != subprocess.BELOW_NORMAL_PRIORITY_CLASS):
                 raise RuntimeError('Adaptive physical retirement is not verified')
         if self._adaptive_request is None:
+            if self._adaptive_same_film:
+                try:
+                    (self.run/'.MEMORY_QUIESCED.tmp').lstat()
+                except FileNotFoundError:
+                    pass
+                else:
+                    raise RuntimeError('Retain incomplete adaptive acknowledgment evidence')
             if ack_path.exists():
                 raise RuntimeError('Unrequested adaptive cleanup acknowledgment')
-            if self._adaptive_export and not (record['error'] or record['reason'] or record['cleanupErrors']):
+            if (self._adaptive_export or self._adaptive_same_film) and not (record['error'] or record['reason'] or record['cleanupErrors']):
                 if terminal_guard(): return
                 self.validate_work_envelope()
                 retirement_guard()
@@ -497,7 +523,7 @@ class PilotSupervisor:
             return
         if terminal_guard(): return
         self.validate_work_envelope()
-        if self._adaptive_export:
+        if self._adaptive_export or self._adaptive_same_film:
             try:
                 (self.run/'.MEMORY_QUIESCED.tmp').lstat()
             except FileNotFoundError:
@@ -507,6 +533,8 @@ class PilotSupervisor:
             try:
                 ack_path.lstat()
             except FileNotFoundError:
+                if self._adaptive_same_film:
+                    raise RuntimeError('Same-film cleanup acknowledgment missing')
                 # A request can arrive while normal cleanup is already running.
                 # Exit/Job retirement alone cannot credit a phase or fake an ACK.
                 retirement_guard()
@@ -528,6 +556,7 @@ class PilotSupervisor:
                 or not ack['boundary'].isprintable() or type(cleanup) is not dict
                 or cleanup.get('complete') is not True or type(cleanup.get('remaining_owned_resources')) is not int
                 or cleanup['remaining_owned_resources'] != 0 or cleanup.get('errors') != []
+                or self._adaptive_same_film and checkpoint is not None
                 or checkpoint is not None and type(checkpoint) is not dict):
             raise RuntimeError('Invalid or foreign adaptive cleanup acknowledgment')
         raw = json.dumps(dict(cleanup_report=cleanup, checkpoint=checkpoint), allow_nan=False,
