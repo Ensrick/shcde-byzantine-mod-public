@@ -1,15 +1,16 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "7d0fa4d2ca2b7f8aa41c4e7f2903f1f11b283a50",
-  "runtimeSourceRef": "7d0fa4d2ca2b7f8aa41c4e7f2903f1f11b283a50",
+  "active": false,
+  "authoritySource": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
+  "runtimeSourceRef": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T13:51:59.808530+00:00",
+  "recordedUtc": "2026-11-06T14:15:07.649662+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Original24 phase134034 stopped before staging/render because a full original film exceeds the pilot1Mi pixel bound. Actual dimensions were not included by the old diagnostic. Phase0 credit remains0; source pins, cleanup, process exit and Job closure verified. Review a narrowly opt-in2Mi full-film footprint through actual reader/callback bounds, preserving ordinary1Mi defaults, per-view1Mi packet bounds,6GiB Job/4GiB forecast/CPU2/300s/adaptive reserves/64SPP2x. No quality, speed, installation or game-launch credit.",
+  "reason": "Only one fresh lance_walk phase using reviewed original24 facing-group films with the original-mode2Mi native-film/reader correction and unchanged592 colour/48 shadow packets; no quality, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
+    "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
     "Full17-action/1504-phase export, under45-minute delivery, installation and launch remain unqualified."
   ],
   "cyclesConcurrentStatesFactor": "0.25",
@@ -54,12 +55,47 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "6ceb7e2c9a23e81968ae7693483554b49f6bc89fc7da307b833ff12dcabf4761"
+        "sha256": "5933a0cf2b9fe5bd9c66d4bdc025fd7b8c5e91ace0be1570a8abd90764b5c926"
       }
     ],
     "cyclesAllocationLog": true
   },
   "evidence": {
+    "film2miPublication": {
+      "path": "root/ORIGINAL_2MI_SOURCE_PUBLICATION.json",
+      "bytes": 2608,
+      "sha256": "6741e9dd0570e063efe205de76ab2dc512c1ac2abd830a372f4ac9e7f5d619ad"
+    },
+    "film2miSourcePeer": {
+      "path": "original_film_2mi_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 7083,
+      "sha256": "b6cc0d94da4a548571951ee7fd47af271d5f9c3b021d3319fc7d9dea158973a7"
+    },
+    "film2miSourceCheckpoint": {
+      "path": "original_film_2mi_source/SOURCE_CHECKPOINT.json",
+      "bytes": 3472,
+      "sha256": "851f9d476f8488f27d36ba0fdb0ec2498ccffb9cd63099308c82d4f429ca61c5"
+    },
+    "film2miSourceAudit": {
+      "path": "original_film_2mi_source/SOURCE_AUDIT.json",
+      "bytes": 4981,
+      "sha256": "0bf3f6c8e59bd8d9713300754e72272784bf552b49ac639589d2a08be0ed79c5"
+    },
+    "film2miBundleTests": {
+      "path": "original_film_2mi_source/peer_review/MAIN_BUNDLE.json",
+      "bytes": 2581,
+      "sha256": "d799eb7846f25be96936b6ea5ca98be4b2b5a089a777867c1c3797e1a9d58ade"
+    },
+    "film2miReadbackTests": {
+      "path": "original_film_2mi_source/peer_review/READBACK.json",
+      "bytes": 2087,
+      "sha256": "35ba163f8f2975c5037b796702399b46a3fda7a7c42454a1dbf0aec0990d138f"
+    },
+    "film2miCanonicalTests": {
+      "path": "root/ORIGINAL_2MI_CANONICAL_TESTS.json",
+      "bytes": 80551,
+      "sha256": "9ae7f19bcb901116430a881ab3150ed2e3afba167e43bb10d5792e100e40885a"
+    },
     "actionExportSourcePeer": {
       "path": "action_original_groups_source/peer_review/SOURCE_REVIEW.json",
       "bytes": 6284,
@@ -159,20 +195,6 @@
       "path": "prepared/references.cpr",
       "bytes": 3157905,
       "sha256": "9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb"
-    }
-  },
-  "failureEvidence": {
-    "outcome": {
-      "path": "adaptive_export_original_20261106T134034Z\\OUTCOME.json",
-      "sha256": "9cc5e6651c98b8a5993269868a7e8b47791373e947607db26c4b8f59a156e5bb"
-    },
-    "supervision": {
-      "path": "adaptive_export_original_20261106T134034Z\\queue\\attempt_0001\\SUPERVISION.json",
-      "sha256": "4f78b0d8bcc4590ad6ee979d9cf1f05ed3c0a7b782fe02ebb7c74e770068587a"
-    },
-    "workerEnd": {
-      "path": "adaptive_export_original_20261106T134034Z\\queue\\attempt_0001\\worker\\END.json",
-      "sha256": "adc0d5160888dec419c0fb19cc131595b4d6bc928f236a04fe09515ba0ec252c"
     }
   }
 }
