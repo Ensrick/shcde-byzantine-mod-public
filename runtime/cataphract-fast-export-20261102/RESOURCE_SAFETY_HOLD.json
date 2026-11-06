@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T05:21:07.684172+00:00",
+  "recordedUtc": "2026-11-06T05:33:39.621280+00:00",
   "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "d6837a9eaccda32af1f3550d7853ce5f87089d28",
+  "authoritySource": "40b1851e5d3bf1f29dc1525e5d3b014e96d9fc9c",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -32,7 +32,7 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "4e16902b80f3bf1b096bfde763e7ac10a071b0b562cdcf7eac02768bca9147ee"
+        "sha256": "854aafefb22ee9fec3f0466ca0fab9febcf92ffe3ebbce6546ef124dd4b2ecf9"
       }
     ]
   },
@@ -138,7 +138,11 @@
     "failedRuntimeHostLease": "adaptive_export_20261106T051057Z/CLOSED_AUDIT.json",
     "failedRuntimeHostLeaseSha256": "4d56a6beeae12cb09ebf1eeee98a6e5b7170afa13423fa9d1b96a70c5ad8b903",
     "runtimeHostLeasePeer": "adaptive_host_sample_source/peer_review/SOURCE_REVIEW.json",
-    "runtimeHostLeasePeerSha256": "e829a2ad71f4f63049b0830473a87c80045792c695a0700f76165abe5f8b1af5"
+    "runtimeHostLeasePeerSha256": "e829a2ad71f4f63049b0830473a87c80045792c695a0700f76165abe5f8b1af5",
+    "failedShadowBudgetRun": "adaptive_export_20261106T052204Z/CLOSED_AUDIT.json",
+    "failedShadowBudgetRunSha256": "374f9ea74a283bc7960083cccfc6bc94b91eae7c0ad631e1c06063039924d7ca",
+    "shadowBudgetPropagationPeer": "shadow_runtime_6gib_source/peer_review/SOURCE_REVIEW.json",
+    "shadowBudgetPropagationPeerSha256": "21bb9f72db03f07ae6c702f9e63b32eace57909152b1963eb4c75eecb21d3404"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
