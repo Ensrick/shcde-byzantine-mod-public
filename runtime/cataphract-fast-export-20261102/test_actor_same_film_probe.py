@@ -3,6 +3,7 @@ import ast
 from datetime import datetime,timezone
 import hashlib
 from contextlib import redirect_stderr
+from contextlib import nullcontext
 import importlib.util
 import io
 import json
@@ -364,6 +365,40 @@ else:raise AssertionError('Source seal was weakened')
             self.assertEqual(len(progress.image_bookends),1)
             self.assertEqual(json.loads(Path(progress.image_bookends[0]['path']).read_bytes())['report'],report)
             progress.close()
+
+    def test_real_execution_input_lifecycle_keeps_fresh_checks_within_original_eight(self):
+        import execution_inputs as inputs
+        from action_export import ExecutedHelperWitness
+        marker=self.out/'execution.json';marker.write_bytes(b'{}')
+        helper=self.out/'tiny.py';helper.write_bytes(b'pass\n')
+        pin=dict(bytes=helper.stat().st_size,sha256=hashlib.sha256(helper.read_bytes()).hexdigest())
+        pins={'tiny.py':pin};checks=[]
+        def fresh_source_pins(source_ref,*,paths):
+            self.assertEqual(source_ref,'1'*40)
+            return {str(p.relative_to(self.out)).replace('\\','/'):dict(bytes=p.stat().st_size,
+                sha256=hashlib.sha256(p.read_bytes()).hexdigest())for p in paths}
+        with patch.object(inputs,'INPUTS',(inputs.Input('execution.json'),)):
+            execution=inputs.ExecutionInputs(self.out,'1'*40,'lance_walk',blob_reader=lambda root,ref,path:marker.read_bytes())
+            tree=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+            main=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='main')
+            functions=[next(n for n in ast.walk(main)if isinstance(n,ast.FunctionDef)and n.name==name)
+                for name in ('verify_sources','guard')]
+            scope=dict(execution=execution,Path=Path,ROOT=self.out,sys=sys,pins=pins,args=NS(source_ref='1'*40),
+                pin_sources=fresh_source_pins,executed=ExecutedHelperWitness(pins),gate=NS(cleanup=nullcontext),
+                check=lambda where:checks.append(where),cap=NS(verify=lambda:dict(unchanged=True)),
+                reference=NS(frozen_sources=lambda recipe:checks.append('frozen_source')),recipe={},
+                image_guard=lambda:dict(preserved=True))
+            exec(compile(ast.Module(functions,type_ignores=[]),'actual worker source guards','exec'),scope)
+            scope['verify_sources']('before-construction');scope['verify_sources']('after-construction')
+            for unused in range(3):scope['guard']() # Snapshot, B close, stock-session release.
+            execution.verify('before_probe_close');scope['verify_sources']('final-close')
+            bookends=execution.receipt()['bookends']
+            self.assertEqual([r['stage']for r in bookends],['before-construction','after-construction',
+                'before-close','before-close','before-close','before_probe_close','final-close'])
+            self.assertEqual(len(bookends),7);self.assertEqual(checks.count('frozen_source'),3)
+            marker.write_bytes(b'{"changed":true}')
+            with self.assertRaisesRegex(inputs.ExecutionInputError,'changed since'):scope['guard']()
+            self.assertEqual(execution.receipt()['last_failure']['path'],'execution.json')
 
 
 if __name__=='__main__':unittest.main()

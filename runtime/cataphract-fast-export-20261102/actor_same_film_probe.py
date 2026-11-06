@@ -426,7 +426,7 @@ def main(argv=None):
         def guard():
             with gate.cleanup():
                 check('source_guard');source=cap.verify();reference.frozen_sources(recipe)
-                execution.verify('samefilm_source_guard');witness=verify_sources('before-close')
+                witness=verify_sources('before-close')
                 image=image_guard()
                 return dict(source=source,image=image,executed_source=witness)
         check('before_snapshot');cap.snapshot(0)
