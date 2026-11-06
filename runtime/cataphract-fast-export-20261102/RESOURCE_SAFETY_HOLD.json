@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T04:36:14.241498+00:00",
-  "reason": "Only reviewed target3 resident qualification with ceiling2. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
+  "recordedUtc": "2026-11-06T05:09:57.141256+00:00",
+  "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "f00fc1afc16c4da4c5acae6270dbae943af3e0d6",
+  "authoritySource": "9dee70174b498329630eab1ba7ca139948616f5b",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -24,7 +24,7 @@
   "workEnvelope": {
     "schema": "cat-adaptive-export-phase-work-envelope/1",
     "stage": "adaptive-export-phase",
-    "maxJobBytes": 5637144576,
+    "maxJobBytes": 6442450944,
     "maxResidentBytes": 3221225472,
     "maxTimeoutSeconds": 300,
     "blenderThreads": 2,
@@ -32,16 +32,16 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "cbbb53611d8d3fcbaeb53c912da2b6caec640d421e2b14548d0ec46bef4c1c4f"
+        "sha256": "4e16902b80f3bf1b096bfde763e7ac10a071b0b562cdcf7eac02768bca9147ee"
       }
     ]
   },
   "adaptiveMemory": {
     "enabled": true,
-    "policySha256": "5b3d702e03479be70950764157848a6edfdf7cc6a1d526103fc6a9d6c916f2b1",
+    "policySha256": "4d073aa9b8381c25f557f57fb925fbd251b1ffa95773c1f2b4d1fde571dd7f78",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   },
-  "qualificationControllerSha256": "b25dd3bcf9c56e9e780b36e5874ababbc9ac61162e698aa07f83b550fe46915e",
+  "qualificationControllerSha256": "a652b9e1e9ba30479d1aae8f6ad3d094addb32714928496676ac84f0e23f5889",
   "qualificationScope": {
     "action": "lance_walk",
     "targetPhases": 3,
@@ -125,10 +125,16 @@
     "residentPhase0QualityPeerSha256": "9bdf5feba0c3d21dbf5ac6ea3f3526f63b59b1d35895ae69e89d73e424869fc6",
     "residentControllerPeer": "resident_controller_peer/SOURCE_REVIEW.json",
     "residentControllerPeerSha256": "3b166dd60f6d05bb4e1fa3060d7fb9a29688573011d813fd10221a5431ebef9e",
-    "currentPrivateChurnPeer": "current_private_churn_source/peer_review/SOURCE_REVIEW.json",
-    "currentPrivateChurnPeerSha256": "9fe7f49680a336f6590773ed57b661276f61fde5671d786ef46b0748e25b40dd",
-    "failedMembershipRun": "adaptive_export_20261106T042517Z/CLOSED_AUDIT.json",
-    "failedMembershipRunSha256": "a5c28ecd47503752d129bea6d1318929e76206e3997ee49f4c84e53cec3408ef"
+    "failedImageAllocationRun": "adaptive_export_20261106T043636Z/CLOSED_AUDIT.json",
+    "failedImageAllocationRunSha256": "cdba812110c3729cfdf95c822a449c720b2eb3022465c698f045e58601f8c927",
+    "failedImageAllocationType": "adaptive_export_20261106T043636Z/CRASH_EXCEPTION_TYPE.json",
+    "failedImageAllocationTypeSha256": "e002181b996c090d3b0b9053d98f69341f226a2192e779aa70ea8b84ec3956db",
+    "failedImageAllocationTypePeer": "adaptive_export_20261106T043636Z/CRASH_EXCEPTION_TYPE_PEER.json",
+    "failedImageAllocationTypePeerSha256": "95768182ebe3f5c2b7a67e38d61fe5b5806246a3de2df04742a07bae2a611306",
+    "adaptiveExport6GiBPeer": "adaptive_export_6gib_source/peer_review/SOURCE_REVIEW.json",
+    "adaptiveExport6GiBPeerSha256": "fd28eb407597f6567d92e343ddd9bddf952133d00a63ea983687b353c16168c9",
+    "adaptiveExport6GiBControllerPeer": "resident_6g_controller_peer/SOURCE_REVIEW.json",
+    "adaptiveExport6GiBControllerPeerSha256": "da34ee8fc33aec9c0ac275f5f44a9f9fec64588f3437ab2168d25c5a0dd0f3ee"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
