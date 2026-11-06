@@ -286,3 +286,54 @@ phase0_failure_source/SAMEFILM_ORIGINAL_LAYOUT_RETAINED_COMPARISON.json
 SHAfcf61a5c0b719ac480daccaf7f99846aa045bb34e664ac45dc8303b8f2c75f89.
 HOLD is active before the next scoped source review. Full17-action quality,
 under45minutes, installation and silent launch remain OPEN; no installed assets changed.
+## Full original shield group and GPU entry recovery, 2026-11-06
+
+Run122028 staged all30 original third-group contexts but stopped before its
+first render at the inherited one-query GPU predicate. Cleanup, source pins,
+process exit and Job closure passed. The child did not preserve the failing
+sample; its exact trigger remains unknown. Parent free VRAM never fell below
+10004MiB. A separate native observation with no Blender worker measured6,16,6
+percent utilization over three seconds with10063,10069,10069MiB free. The
+middle reading reproduces transient rejection by the existing15percent limit.
+
+Source0e13114e67d2f5bfb01484d7bcb0d0a44ff53f2d preserves the default15percent,
+8192MiB and3second query contract. The fixed full30 worker can wait at most20s,
+with1Hz queries,1s query timeout, RAM/STOP checks at most0.25s apart, and two
+passing readings after a recoverable defer. Invalid data, failed queries and
+executable changes remain fatal. New and affected canonical controls total148
+PASS; the independent focused10-control gate passed. The earlier failed run
+and all historical receipts remain unchanged.
+
+Run125029 then completed stock/direct/stock on the complete original30-case,
+facing5 group, original unsorted depth offsets and1536x326 raster. Supervisor
+exit0, unchanged source pins, empty cleanup errors and zero remaining owned
+resources establish actual closure. It took209.236s, peaked at5752877056bytes
+whole-Job commit (5.358GiB of6GiB) and3638321152bytes working set (3.388GiB
+within the4GiB forecast). Minimum available physical RAM was5748133888bytes
+(5.353GiB). GPU entry passed its first query at8percent and10025MiB free;
+recovery waiting therefore remains tested through fake boundaries, rather
+than claimed as exercised by this native run.
+
+The256MiB retained-packet comparison completed in0.329s. Against the frozen
+shield20/facing5 target, all three outputs have exact header302,313,74,143,
+exact coverage and exact alpha. Only three team values differ, versus49 with
+eight participants. StockA opaque RGB mean absolute difference is1.73465e-6,
+maximum0.005615234; team maximum0.008056641. Six depth codes differ by1mm and
+none by more. The other two arms have the same three team differences.
+Stock/direct raw drift is no larger than stock/stock drift. These are target
+observations, not a full640-packet or final-composition quality pass. Whether
+the remaining raw pixels are visible after composition is unverified.
+
+The pure original24-film planner and optional stream policy are independently
+source-approved but remain inactive. A fresh complete phase and the unchanged
+640-pair/13248-composition comparison are next, followed by warm timing. No
+full17-action export, under45-minute result, installation or game launch is
+credited. The held bank and current installed art remain unchanged.
+
+Evidence: actor_same_film_20261106T125029Z/RESOURCE_CLOSED_AUDIT.json SHA
+595cb02b62d8a606958bbe697f9a33c84b147ad0f4d80521275edf00b7d0c781;
+phase0_failure_source/SAMEFILM_FULL30_RETAINED_COMPARISON.json SHA
+387c66e8e0e8bcc3b0c3c1b43ac843d57b117de3e4bd247228f92f5222e48ef3.
+Frozen geometry source audit2f56a2b6 confirms both exporters use local copied
+meshes with full facing/translation matrices. No vertex-bake correction is
+justified by the remaining target differences.
