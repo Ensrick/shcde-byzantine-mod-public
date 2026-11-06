@@ -255,6 +255,7 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
     from native_scale_probe import PixelScale
     from pool_readback import DirectPoolReadback
     from native_packet import encode,quantize_depth_mm
+    from original_group_layout import OriginalGroupLayout
     cap.restore_single();camera=PixelScale(cap);camera.set(2)
     boxes=cap._boxes(list(cap.entry_views));plans=plan_batches(boxes,width=cap.tile_width,
         max_pixels=cap.max_pixels,max_entries=cap.max_contexts)
@@ -277,6 +278,14 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
         material_cache_before=len(cap.tile_mats),geometry_cache_before=len(cap.tile_geometry))
     control=None;saved=None;original_stage=cap.stage
     try:
+        plan,boxes,replayed_offsets,layout=OriginalGroupLayout(cap).replay()
+        need(replayed_offsets==diagnostic_offsets,'Original case-order offsets changed during layout replay')
+        report['original_layout_replay']=layout
+        report['offset_diagnostic'].update(mode='original-layout-and-depth-offset-replay-current-inputs',
+            current_xy_and_film_unchanged=False,original_raster_reproduced=False)
+        report['film_topology'].update(selection='Eight original-group placements replayed from current pose inputs',
+            current_mixed_plan_index=index,current_mixed_plan_count=len(plans),
+            placements=[list(row)for row in plan.placements])
         cap._stage_pool(group);saved=cap._field_layout()
         report['film_topology'].update(after_staging=cap.stats(),material_cache_staged=len(cap.tile_mats),
             geometry_cache_staged=len(cap.tile_geometry))
@@ -347,7 +356,7 @@ def main(argv=None):
     native_scratch=owned_capture_scratch(out)
     out.mkdir(parents=True,exist_ok=True);scratch.mkdir(parents=True,exist_ok=True)
     native_scratch.mkdir(parents=True,exist_ok=False)
-    own=[FAST/name for name in('actor_same_film_probe.py','actor_film_witness.py','action_export.py','action_export_readback.py',
+    own=[FAST/name for name in('actor_same_film_probe.py','original_group_layout.py','actor_film_witness.py','action_export.py','action_export_readback.py',
         'catalogue_repeat_probe.py','catalogue_transport_control.py','persistent_join.py','occluder_join.py',
         'image_residency.py','metadata_family_fallback.py','cycles_readback.py','pressure_gate.py','adaptive_memory.py','work_envelope.py','resource_safety.py')]
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)

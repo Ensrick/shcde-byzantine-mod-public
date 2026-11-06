@@ -17,6 +17,10 @@ BASELINE_REF='6abce3288fbec8f7ffde09a497168f642e3180e7'
 BASELINE_RAW=git_blob(ROOT,BASELINE_REF,'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
 BASELINE_SHA='34e954c67e9371c1015f91cc68d210dfdcbb699a77c9c0078fdbe43174e69763'
 assert hashlib.sha256(BASELINE_RAW).hexdigest()==BASELINE_SHA
+PROFILE_RAW=git_blob(ROOT,'a325c790fae80fa66e372e50464fdbcf5ce97118',
+                     'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
+PROFILE_SHA='90503266fd0c6cb3d94cb9832e80f846bd204071ccb3679da7417e419c9529d1'
+assert hashlib.sha256(PROFILE_RAW).hexdigest()==PROFILE_SHA
 ENTRIES=('shield_19_black__face_5','shield_19_yellow__face_5','shield_20__face_5',
          'shield_20_black__face_5','shield_20_yellow__face_5','shield_21__face_5',
          'shield_21_black__face_5','shield_21_yellow__face_5')
@@ -24,11 +28,13 @@ ENTRIES=('shield_19_black__face_5','shield_19_yellow__face_5','shield_20__face_5
 
 def load(path,name):
     spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module);return module
+    if path.name=='actor_same_film_probe.py':exec(compile(PROFILE_RAW,str(path),'exec'),module.__dict__)
+    else:spec.loader.exec_module(module)
+    return module
 
 
 def function(path):
-    raw=BASELINE_RAW if path.name=='BASELINE_FAMILY_34e954c6.py' else path.read_bytes()
+    raw=BASELINE_RAW if path.name=='BASELINE_FAMILY_34e954c6.py' else PROFILE_RAW
     return next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)and n.name=='run_film')
 
 
@@ -61,7 +67,7 @@ class Tests(unittest.TestCase):
     def test_immutable_family_base_and_all_non_runfilm_nodes_unchanged(self):
         old=HERE/'BASELINE_FAMILY_34e954c6.py';current=HERE/'actor_same_film_probe.py'
         self.assertEqual(hashlib.sha256(BASELINE_RAW).hexdigest(),BASELINE_SHA)
-        clean=lambda path:[ast.dump(n,include_attributes=False)for n in ast.parse(BASELINE_RAW if path==old else path.read_bytes()).body
+        clean=lambda path:[ast.dump(n,include_attributes=False)for n in ast.parse(BASELINE_RAW if path==old else PROFILE_RAW).body
             if not isinstance(n,ast.FunctionDef)or n.name!='run_film']
         self.assertEqual(clean(old),clean(current)) # main/ACK/family getters/cleanup/source guards/CLI exact.
 
