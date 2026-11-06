@@ -1,15 +1,15 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "058b22c8e55dcf2c0c516ab8a29f942f5ff307eb",
-  "runtimeSourceRef": "058b22c8e55dcf2c0c516ab8a29f942f5ff307eb",
-  "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
+  "active": false,
+  "authoritySource": "5dd0686199646580e4f1d7f73f124844d9f4fc7a",
+  "runtimeSourceRef": "5dd0686199646580e4f1d7f73f124844d9f4fc7a",
+  "qualificationControllerSha256": "73c9b083f7cf55d54add2ed16c06f511e90efdc13711efab9f687ea7eeca2756",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
     "action": "lance_walk",
     "phase": 0,
     "target": "shield_20__face_5",
-    "maximumContexts": 8,
+    "maximumContexts": 30,
     "renderJobs": 3,
     "labels": [
       "A",
@@ -38,27 +38,122 @@
     "schema": "cat-adaptive-same-film-control-work-envelope/1",
     "stage": "adaptive-same-film-control",
     "maxJobBytes": 6442450944,
-    "maxResidentBytes": 3221225472,
+    "maxResidentBytes": 4294967296,
     "maxTimeoutSeconds": 300,
     "blenderThreads": 2,
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "b3739788e021967bb0794baa73b114f8509c89f388c5640bbb292f39ac397e28"
+        "sha256": "fdde202c074b9efba5bef848944f479b49b4c7c34fcbc8aff56769fc07697250"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T11:56:07.417785+00:00",
+  "qualificationScope": {
+    "schema": "cat-original-full-group-control/1",
+    "action": "lance_walk",
+    "sourceFrame": 0,
+    "facing": 5,
+    "groupIndex": 2,
+    "contexts": 30,
+    "width": 1536,
+    "height": 326,
+    "target": "shield_20__face_5",
+    "renderJobs": 3,
+    "fullPhase": false,
+    "qualityCredit": false
+  },
+  "recordedUtc": "2026-11-06T12:20:14.457933+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "114630 original-layout diagnostic COMPLETE: three renders, zero cleanup errors, verified closed Job and unchanged inputs. Raster 1536x326, eight staged contexts with original group offsets. Retained packet comparison is next; full-bank quality, full export speed, installation and silent launch remain open. No heavy work until the next scoped release.",
+  "reason": "Only the reviewed full original30-context group stockA/directB/stockA2 diagnostic, using original case order/default0..2900 offsets and1536x326 film. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
-    "Actualphase0 quality failed; original gates unchanged.",
-    "One fresh8context plan does not reproduce whole75film cache history.",
+    "Actual phase0 quality failed; original gates unchanged.",
+    "One original30-context group does not reproduce the entire phase or preceding-film cache history.",
+    "Historical XY was not independently recorded; this replays the frozen algorithm on current verified pose inputs.",
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "original30WorkerPeer": {
+      "path": "original_full_group_source\\peer_review\\SOURCE_REVIEW.json",
+      "bytes": 5591,
+      "sha256": "7d842d3a2d0aafc0dc94f3184eae713b60da5ab2a76a2dd51df6cf78bafc5d5b"
+    },
+    "original30WorkerSourceCheckpoint": {
+      "path": "original_full_group_source\\SOURCE_CHECKPOINT.json",
+      "bytes": 3587,
+      "sha256": "598ee8bdde8aaa59dd355d4eafa70ec4e9ad0c0eb9e6c7cdfdc329c20d3ebc88"
+    },
+    "original30ControllerPeer": {
+      "path": "same_film_30_controller_source\\peer_review\\SOURCE_REVIEW.json",
+      "bytes": 4918,
+      "sha256": "06ca3146ff016721a555473999151d27a8a30729052248d36166ac278ab12967"
+    },
+    "original30ControllerTests": {
+      "path": "same_film_30_controller_source\\FOCUSED_GREEN.json",
+      "bytes": 3912,
+      "sha256": "c6de73c88e9101c50f31493e175274cad2321ce72f2e8529a4d7f7d89625cfca"
+    },
+    "original30ControllerIndependentTests": {
+      "path": "same_film_30_controller_source\\peer_review\\INDEPENDENT_TESTS.json",
+      "bytes": 6097,
+      "sha256": "11817f2353105471a13cf7bbad6e5003606a766a76c88743eeb1789d07da61b0"
+    },
+    "original30ControllerTestSource": {
+      "path": "same_film_30_controller_source\\test_full30_controller.py",
+      "bytes": 16319,
+      "sha256": "b4de93e0abab8a02e31b3832af51e3c60f7c3ad71d28b1d8d9d1918aeab075a4"
+    },
+    "original30CanonicalTests": {
+      "path": "root\\ORIGINAL30_CANONICAL_TESTS.json",
+      "bytes": 6494,
+      "sha256": "bee78b76ad75ed44a380d1105f67d24e7654096a31918b4f6ac98d974304b52c"
+    },
+    "original30ReadbackScope": {
+      "path": "original_full_group_source\\READBACK_AND_SCOPE.json",
+      "bytes": 5076,
+      "sha256": "8c0e4ee8a7eb870887821b842bb4cec3d1a82105243c07b1f91b26e720a43a5a"
+    },
+    "original30HelperTests": {
+      "path": "original_full_group_source\\FIRST_TESTS.json",
+      "bytes": 4409,
+      "sha256": "5f0be3b8cf160c9f482a379f9ee8f172ad14bd86f438f6a919ab639dd266dfb1"
+    },
+    "original30WorkerTests": {
+      "path": "original_full_group_source\\WORKER_FIRST_TESTS.json",
+      "bytes": 682,
+      "sha256": "947aab906fae95a6a6b99750b996181638cba5edbfa8ec53d90ccc76e7a3600a"
+    },
+    "original30WitnessTests": {
+      "path": "original_full_group_source\\FULL_GROUP_WITNESS_QUALIFICATION_1.json",
+      "bytes": 7093,
+      "sha256": "19ce6bf244b16a6e790d56690900bb0cf1a663849a7f0cde8711ccb0db49b8be"
+    },
+    "original30FixtureTests": {
+      "path": "original_full_group_source\\FIXTURE_FIRST_TESTS.json",
+      "bytes": 1518,
+      "sha256": "27ea7f67a4177c58dab4d0e5717d920917630e288cc53159fec3a849aa5c0a5a"
+    },
+    "original30Portability": {
+      "path": "original_full_group_source\\FULL_GROUP_WITNESS_PORTABILITY_DELTA.json",
+      "bytes": 3005,
+      "sha256": "4993482fd37860360e3d5aacc9e9d8e29b8f1c39304361676c48a6ce1289e790"
+    },
+    "original30LayoutTestSource": {
+      "path": "original_full_group_source\\test_original_full_group_layout.py",
+      "bytes": 7674,
+      "sha256": "fd5e2709d6426a705457d98cb5e0e93c2cc4bd79575ee4049ee08b622bd3c584"
+    },
+    "original30WorkerTestSource": {
+      "path": "original_full_group_source\\test_original_full_group_worker.py",
+      "bytes": 9504,
+      "sha256": "e5ebe4d3b954dc5cce171246e17983bd429de7562accf3d23af45e0feb9d6c9f"
+    },
+    "original30WitnessTestSource": {
+      "path": "original_full_group_source\\test_full_group_witness.py",
+      "bytes": 13508,
+      "sha256": "27b1756e162ca0e2454b2adb403531ff90959c30f13e8b8eeab825303a468e4e"
+    },
     "originalLayoutPeer": {
       "path": "original_layout_source\\peer_review\\SOURCE_REVIEW.json",
       "bytes": 4125,
@@ -156,39 +251,26 @@
     "estimatedCombinedBytes": 6090155008,
     "unchangedJobCapBytes": 6442450944,
     "retainDecodedFamilyBuffers": false,
+    "forecastScope": "Historical fixed-family getter-only forecast, not a30-context native memory estimate",
     "limitations": "Conditional forecast, not actual RAM-fit proof. Original ScopedImageBuffers applies to all images; fixed-family original getter fallback stays active. Not full constructor restoration."
   },
   "depthOffsetDiagnostic": {
-    "mode": "original-layout-and-depth-offset-replay-current-inputs",
-    "offsets": {
-      "shield_19_black__face_5": 1900,
-      "shield_19_yellow__face_5": 2000,
-      "shield_20__face_5": 2100,
-      "shield_20_black__face_5": 2200,
-      "shield_20_yellow__face_5": 2300,
-      "shield_21__face_5": 2400,
-      "shield_21_black__face_5": 2500,
-      "shield_21_yellow__face_5": 2600
-    },
+    "mode": "original-full-group-default-dense-offsets",
+    "offsetPolicy": "Default render-arm100m steps in original unsorted third-group case order",
+    "minimumOffset": 0,
+    "maximumOffset": 2900,
+    "targetOffset": 2100,
     "clipEnd": 3400,
     "width": 1536,
     "maximumFilmPixels": 1048576,
     "maximumDiagnosticBytes": 100663296,
+    "height": 326,
     "heightComputedAfterSnapshot": true,
     "originalGroupCases": 30,
-    "stagedContexts": 8,
+    "stagedContexts": 30,
     "originalRasterIndependentlyRecorded": false,
     "currentXYUnchanged": false,
-    "addedContexts": 0
-  },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T114630Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "f5f2fa870ac11380abf49dcb37fb038a20de174e9fe7fa7dddea983da8085a01"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T114630Z\\OUTCOME.json",
-      "sha256": "1d5bc5670e18be3077c222bbbc5c0458e18c9074f7e18636002d522928c140fa"
-    }
+    "fullGroupParticipation": true,
+    "additionalContextCountVersusEightContextDiagnostic": 22
   }
 }
