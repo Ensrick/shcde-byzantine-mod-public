@@ -1,6 +1,6 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "5c5173bdbb3792e8472772b3e797d7f11efc4654",
   "runtimeSourceRef": "5c5173bdbb3792e8472772b3e797d7f11efc4654",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
@@ -49,9 +49,9 @@
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T10:45:00.052989+00:00",
+  "recordedUtc": "2026-11-06T10:53:38.841921+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
+  "reason": "104536retention trial cooperatively YIELDED after stockA at4GiBphysicalthreshold. Actual20suppressed releases/8retainedIDs/9getterIDs/6keys; factories restored, source/image/model cleanup complete0owners, requestedACKcheckpointNone verified, process0/Jobclosed/sourceexact. FirstA TEAM/Weightstats+hash match100002ONexact; mean .4059934256 unchanged. Full3renderexperiment incomplete/noqualityphaseinstallcredit. Nextisolatedoffset-only sourcecandidate afterclosure, same caps/headroom; no repeat solelyforbookkeeping.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -122,5 +122,15 @@
     "unchangedJobCapBytes": 6442450944,
     "retainDecodedFamilyBuffers": true,
     "limitations": "Conditional forecast, not actual RAM-fit proof. Owned child factory skips release for only this validated family. Other names retain original ScopedImageBuffers and metadata path; not full constructor restoration."
+  },
+  "failureEvidence": {
+    "worker": {
+      "path": "actor_same_film_20261106T104536Z\\numeric\\ACTOR_SAME_FILM.json",
+      "sha256": "8c4f1798de5119cf4511da901df8aa3eedc4e99399f46122675e85cdea6cc894"
+    },
+    "outcome": {
+      "path": "root\\actor_same_film_20261106T104536Z\\OUTCOME.json",
+      "sha256": "be09bf389d22d2442a602c6797861d60045b4249b09ccefd8a32e57280493063"
+    }
   }
 }
