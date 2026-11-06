@@ -1,6 +1,6 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "60443c8ad40064675c73114b56fc77c9b464666a",
   "runtimeSourceRef": "60443c8ad40064675c73114b56fc77c9b464666a",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
@@ -49,9 +49,9 @@
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T09:59:46.799446+00:00",
+  "recordedUtc": "2026-11-06T10:07:30.545821+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
+  "reason": "100002same-film actually completed3renders, TEAM/Weight bitexactA/B/A2, RGBdifferences8.34e-7 comparable stockrepeat. FAILEDfinalcleanup because redundantExecutionInputsverify exhausted8bookend limit. Process/Job closed, sourceexact/no resourceguardtrip; no completeexperiment/phase/quality/install credit. Remove duplicate actualcheck, retain freshverify_sources and limit8. Nextcausalstudy metadataOFF only afterboundedsourcefootprint review.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -93,6 +93,16 @@
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
       "bytes": 19475,
       "sha256": "947ad2b7efcbebfff6f3eca8110c0a364a2e17a925355b76ab45fd30103ea690"
+    }
+  },
+  "failureEvidence": {
+    "worker": {
+      "path": "actor_same_film_20261106T100002Z\\numeric\\ACTOR_SAME_FILM.json",
+      "sha256": "186c38c65a3c81e098af6a22f7aacc60a59c49a25bcb7e30bbd8081d8ef79483"
+    },
+    "outcome": {
+      "path": "root\\actor_same_film_20261106T100002Z\\OUTCOME.json",
+      "sha256": "87e9d471993dceb41f93a4c3b026ff1ad36cdab9798b8247074223382ed34192"
     }
   }
 }
