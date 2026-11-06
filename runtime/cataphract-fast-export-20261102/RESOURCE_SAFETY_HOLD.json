@@ -1,6 +1,6 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "a325c790fae80fa66e372e50464fdbcf5ce97118",
   "runtimeSourceRef": "a325c790fae80fa66e372e50464fdbcf5ce97118",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
@@ -49,9 +49,9 @@
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T11:06:38.303883+00:00",
+  "recordedUtc": "2026-11-06T11:18:14.499432+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
+  "reason": "111025offset-only qualification COMPLETE:3renders/cleanup0owners/exit0/Jobclosed/sourceexact. TargetTEAMmean .2755125178all3 vsdense .4059934256; largegaincausallychangeswithcontext-offset treatment atsameXY/samples/materials. Worldprecisionvsinstance/AOV/transparentmechanism unisolated. Fullphasepixelcomparison/export/speed/install stillOPEN. Activehold beforetinyCPUretainedcomparison andreviewedexitedmemberWindowsprobe; noheavyworkuntilnextscopedrelease.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -205,5 +205,15 @@
     "originalRasterReproduced": false,
     "currentXYUnchanged": true,
     "addedContexts": 0
+  },
+  "failureEvidence": {
+    "worker": {
+      "path": "actor_same_film_20261106T111025Z\\numeric\\ACTOR_SAME_FILM.json",
+      "sha256": "07da1a7192a9e544eddc41338a9a1e8f6e4679c0e753ece82d75d99acf03780f"
+    },
+    "outcome": {
+      "path": "root\\actor_same_film_20261106T111025Z\\OUTCOME.json",
+      "sha256": "863f96fb751e9bd8e2ad98f26a2160198aa8c9ac740a38b1aa94abd796184488"
+    }
   }
 }
