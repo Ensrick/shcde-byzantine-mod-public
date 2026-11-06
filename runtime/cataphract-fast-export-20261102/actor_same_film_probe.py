@@ -31,6 +31,9 @@ QUALIFICATION_SCOPE = dict(schema='cat-original-full-group-control/1',action=ACT
     renderJobs=3,fullPhase=False,qualityCredit=False)
 SAME_FILM_SCOPE = dict(action=ACTION,phase=0,target=ENTRY,maximumContexts=30,
     renderJobs=3,labels=['A','B','A2'],samples=64,scale=2)
+GPU_ENTRY_WAIT_POLICY = dict(mode='bounded-wait',maximumWaitSeconds=20,intervalSeconds=1,
+    maximumQuerySeconds=1,cooperativeCheckSeconds=.25,maximumUtilizationPercent=15,
+    minimumFreeMiB=8192,consecutivePassesAfterDefer=2)
 CACHE = WORK/'prepared/references.cpr'
 CACHE_SHA = '9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb'
 ORACLE = WORK/'image_key_oracle_20261103T064321Z/numeric/ORACLE.json'
@@ -66,6 +69,72 @@ def acknowledge_result(gate,result):
     return False
 
 
+def validate_gpu_entry_wait_policy(hold):
+    value=hold.get('gpuEntryWait')
+    need(type(value)is dict and value.keys()==GPU_ENTRY_WAIT_POLICY.keys()
+        and all(type(value[key])is type(expected)and value[key]==expected
+                for key,expected in GPU_ENTRY_WAIT_POLICY.items()),'Exact bounded GPU entry wait permit required')
+
+
+def wait_gpu_entry(check,query,report,*,clock=time.monotonic,sleep=time.sleep):
+    """One initial query or finite recovery; no render, allocation or poll writes."""
+    from catalogue_slice_probe import GpuEntryDeferred
+    began=clock();deadline=began+20.;next_query=began;streak=0;waiting=False;executable=None;last_sample={}
+    report.update(state='checking',maximum_wait_seconds=20.,interval_seconds=1.,samples=[])
+    def pause_until(target):
+        while True:
+            check('gpu_entry_wait')
+            remaining=min(target,deadline)-clock()
+            if remaining<=0:return
+            sleep(min(.25,remaining))
+    for unused in range(20):
+        pause_until(next_query)
+        check('before_gpu_entry_query');now=clock()
+        if now>=deadline:break
+        failure=None
+        try:sample=query(timeout=min(1.,deadline-now))
+        except GpuEntryDeferred as error:
+            failure=error;sample=error.sample
+        last_sample=json.loads(json.dumps(sample,allow_nan=False))
+        row=dict(query_started_seconds=now-began,sample=last_sample,
+            reason='entry-predicate-passed'if failure is None else failure.reason,
+            recoverable=False if failure is None else failure.recoverable)
+        report['samples'].append(row)
+        if failure is not None and failure.recoverable is not True:
+            report.update(state='fatal',seconds=clock()-began);raise failure
+        identity=json.dumps(sample.get('executable'),sort_keys=True,allow_nan=False)
+        need(type(sample.get('executable'))is dict,'GPU entry query executable proof required')
+        if executable is None:executable=identity
+        elif executable!=identity:
+            report.update(state='fatal',seconds=clock()-began)
+            raise GpuEntryDeferred('GPU-query-identity-changed-between-observations',sample)
+        check('after_gpu_entry_query')
+        if clock()>=deadline:break
+        if failure is None:
+            streak+=1
+            if not waiting or streak>=2:
+                report.update(state='admitted',seconds=clock()-began,consecutive_passes=streak)
+                return sample
+        else:waiting=True;streak=0
+        next_query=now+1.
+    pause_until(deadline)
+    check('gpu_entry_wait_exhausted')
+    report.update(state='deferred',seconds=clock()-began,consecutive_passes=streak)
+    raise GpuEntryDeferred('bounded-GPU-entry-recovery-wait-exhausted',last_sample,
+        recoverable=True,wait_exhausted=True)
+
+
+def record_gpu_entry_deferral(error,result):
+    deferred_type=getattr(sys.modules.get('catalogue_slice_probe'),'GpuEntryDeferred',None)
+    if not isinstance(deferred_type,type)or not isinstance(error,deferred_type):return False
+    result['gpu_entry_deferral']=json.loads(json.dumps(error.diagnostic,allow_nan=False))
+    control=result.get('control')
+    clean_defer=(error.recoverable is True and error.wait_exhausted is True and type(control)is dict
+        and type(control.get('actual_bpy_jobs'))is int and control['actual_bpy_jobs']==0)
+    if clean_defer:result.update(actual_render_calls=0,actual_bpy_jobs=0)
+    return clean_defer
+
+
 def authorize():
     import resource_safety as safety
     from action_export import authorize_metadata_reference
@@ -81,6 +150,7 @@ def authorize():
         and all(type(scope[key])is type(value) and scope[key]==value for key,value in SAME_FILM_SCOPE.items()),
         'Exact full-original30 same-film authority required')
     need('residentWindow'not in hold,'Same-film diagnostic cannot inherit an export window')
+    validate_gpu_entry_wait_policy(hold)
     need(type(hold.get('cyclesConcurrentStatesFactor'))is str and hold['cyclesConcurrentStatesFactor']=='0.25'
         and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')=='0.25', 'Exact child-only quarter-state factor required')
     need(Path(__file__).resolve()==ROOT/WORKER, 'Published exact same-film worker required')
@@ -311,7 +381,9 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
         report['control']=control.result  # Retain diagnostics even if any arm/guard raises.
         def observed(name,**metadata):
             stage(name,**metadata)
-            if name=='pre_render':control.result['fresh_gpu_entry']=gpu_check()
+            if name=='pre_render':
+                entry_wait={};control.result['gpu_entry_wait']=entry_wait
+                control.result['fresh_gpu_entry']=wait_gpu_entry(check,gpu_check,entry_wait)
             control.stage(name,**metadata)
         cap.stage=observed
         with bpy.context.temp_override(scene=cap.s,view_layer=cap.s.view_layers[0]):
@@ -374,7 +446,7 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
-    cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False
+    cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False;gpu_deferred=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
         need(time.monotonic()-began<SECONDS,'Same-film deadline reached')
@@ -472,7 +544,9 @@ def main(argv=None):
     except BaseException as error:
         from pressure_gate import CooperativeMemoryYield
         yielded=isinstance(error,CooperativeMemoryYield)
-        result['errors'].append(repr(error));result['traceback']=traceback.format_exc()[-12000:]
+        gpu_deferred=record_gpu_entry_deferral(error,result)
+        if not gpu_deferred:
+            result['errors'].append(repr(error));result['traceback']=traceback.format_exc()[-12000:]
     finally:
         with gate.cleanup():
             if cap is not None:
@@ -499,13 +573,15 @@ def main(argv=None):
             if stage is not None:stage.close()
             progress.close();result['cleanup_progress']=progress.report()
             if progress.errors:result['cleanup_errors'].append('cleanup evidence: '+repr(progress.errors))
-        result.update(source_ref=args.source_ref,yielded_for_memory=yielded,phase_credit=False,
+        result.update(source_ref=args.source_ref,yielded_for_memory=yielded,gpu_deferred=gpu_deferred,phase_credit=False,
             cleanup=dict(complete=not result['cleanup_errors'],remaining_owned_resources=0 if not result['cleanup_errors']else None,errors=list(result['cleanup_errors'])))
         result['complete']=bool(result['complete']and not result['errors']and not result['cleanup_errors'])
         result['experiment_complete']=result['complete']
         save(out/'ACTOR_SAME_FILM.json',result)
         acknowledge_result(gate,result)
-    need(result['complete']or yielded and not result['cleanup_errors'],'Same-film diagnostic incomplete')
+    need(result['complete']or yielded and not result['cleanup_errors']
+        or gpu_deferred and not result['errors']and not result['cleanup_errors'],
+        'Same-film diagnostic incomplete')
 
 
 if __name__=='__main__':main()

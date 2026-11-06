@@ -353,7 +353,7 @@ else:raise AssertionError('Source seal was weakened')
 
     def test_actual_new_work_envelope_authorization_api_with_named_external_boundaries(self):
         """Real pure parser; HOLD/worker publication/metadata IO explicitly fake."""
-        path=HERE/'work_envelope.py'
+        path=ROOT/'runtime/cataphract-fast-export-20261102/work_envelope.py'
         spec=importlib.util.spec_from_file_location('samefilm_reviewed_policy',path)
         policy=importlib.util.module_from_spec(spec);sys.modules[spec.name]=policy;spec.loader.exec_module(policy)
         raw=(HERE/'actor_same_film_probe.py').read_bytes();digest=hashlib.sha256(raw).hexdigest()
@@ -362,6 +362,7 @@ else:raise AssertionError('Source seal was weakened')
             allowedWorkers=[dict(path=probe.WORKER,sha256=digest)])
         hold=dict(schema='cat-export-resource-safety-hold/1',active=False,workEnvelope=record,cyclesConcurrentStatesFactor='0.25')
         hold.update(qualificationScope=dict(probe.QUALIFICATION_SCOPE),sameFilmScope=dict(probe.SAME_FILM_SCOPE))
+        hold['gpuEntryWait']=dict(probe.GPU_ENTRY_WAIT_POLICY)
         safety=NS(require_released_hold=lambda:hold,load_work_envelope=policy.WorkEnvelope.from_hold)
         import action_export
         original=Path.read_bytes;published=ROOT/probe.WORKER

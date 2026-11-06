@@ -51,23 +51,55 @@ def file_sha(path):
     return result.hexdigest()
 
 
-def gpu_entry_check():
+class GpuEntryDeferred(RuntimeError):
+    """Bounded rejected observation; only coherent busy/headroom is recoverable."""
+    def __init__(self, reason, sample, *, recoverable=False, wait_exhausted=False):
+        need(type(recoverable)is bool and type(wait_exhausted)is bool,'Exact GPU entry control flags required')
+        value=dict(reason=reason,sample=sample,recoverable=recoverable,wait_exhausted=wait_exhausted)
+        raw=json.dumps(value,allow_nan=False,separators=(',',':')).encode()
+        need(len(raw)<=16384,'Bounded GPU entry rejection required')
+        self.diagnostic=json.loads(raw)
+        self.reason,self.sample=reason,self.diagnostic['sample']
+        self.recoverable,self.wait_exhausted=recoverable,wait_exhausted
+        super().__init__('GPU entry deferred: '+reason)
+
+
+def gpu_entry_check(*, timeout=3):
     """One fresh bounded query after canonical QA/staging, before rendering."""
+    need(type(timeout)in(int,float)and math.isfinite(timeout)and 0<timeout<=3,'Bounded GPU entry query timeout required')
     need(SMI_PATH.is_file() and not SMI_PATH.is_symlink(), "Fixed System32 GPU query executable absent")
     binary = dict(path=str(SMI_PATH), bytes=SMI_PATH.stat().st_size, sha256=file_sha(SMI_PATH))
     began = time.perf_counter()
-    query = subprocess.run([str(SMI_PATH), "--query-gpu=name,memory.total,memory.free,utilization.gpu",
-        "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=3,
-        creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-    need(query.returncode == 0 and len(query.stdout.encode()) <= 4096 and len(query.stderr.encode()) <= 4096,
-        "GPU entry deferred: bounded headroom query failed")
+    try:
+        query = subprocess.run([str(SMI_PATH), "--query-gpu=name,memory.total,memory.free,utilization.gpu",
+            "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=timeout,
+            creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+    except subprocess.TimeoutExpired as error:
+        def tail(value):
+            if isinstance(value,bytes):return value[:1024].decode('utf8',errors='replace')
+            return str(value or '')[:1024]
+        raise GpuEntryDeferred('headroom-query-timeout',dict(executable=binary,timeout=timeout,
+            stdout=tail(error.stdout),stderr=tail(error.stderr),seconds=time.perf_counter()-began)) from error
+    valid_text=type(query.stdout)is str and type(query.stderr)is str
+    stdout=query.stdout.encode() if type(query.stdout)is str else b''
+    stderr=query.stderr.encode() if type(query.stderr)is str else b''
+    observation=dict(executable=binary,observed_monotonic_seconds=began,
+        query=dict(returncode=query.returncode,stdout=stdout[:1024].decode('utf8',errors='replace'),
+            stderr=stderr[:1024].decode('utf8',errors='replace'),stdout_bytes=len(stdout),stderr_bytes=len(stderr)))
+    if not valid_text or type(query.returncode)is not int or query.returncode!=0 or len(stdout)>4096 or len(stderr)>4096:
+        raise GpuEntryDeferred('bounded-headroom-query-failed',observation)
     rows = [line.split(",") for line in query.stdout.splitlines() if line.strip()]
-    need(len(rows) == 1 and len(rows[0]) == 4, "GPU entry deferred: one exact GPU required")
+    if len(rows)!=1 or len(rows[0])!=4:raise GpuEntryDeferred('one-exact-GPU-required',observation)
     name, total, free, util = [value.strip() for value in rows[0]]
-    total, free, util = int(total), int(free), int(util)
-    need(name == GPU_NAME and 0 < total and 8192 <= free <= total and 0 <= util <= 15,
-        "GPU entry deferred: busy GPU or insufficient coherent VRAM headroom")
-    need(file_sha(SMI_PATH) == binary["sha256"], "GPU query executable changed during entry check")
+    try:total, free, util = int(total), int(free), int(util)
+    except ValueError as error:raise GpuEntryDeferred('malformed-GPU-counters',observation) from error
+    observation.update(name=name,totalMiB=total,freeMiB=free,utilizationPercent=util,seconds=time.perf_counter()-began)
+    if file_sha(SMI_PATH)!=binary['sha256']:raise GpuEntryDeferred('GPU-query-executable-changed',observation)
+    if name!=GPU_NAME:raise GpuEntryDeferred('unexpected-GPU-name',observation)
+    if not(0<total and 0<=free<=total and 0<=util<=100):raise GpuEntryDeferred('incoherent-GPU-counters',observation)
+    if free<8192 or util>15:
+        reason='busy-and-low-headroom'if free<8192 and util>15 else'GPU-busy'if util>15 else'insufficient-VRAM-headroom'
+        raise GpuEntryDeferred(reason,observation,recoverable=True)
     return dict(name=name, totalMiB=total, freeMiB=free, utilizationPercent=util,
         seconds=time.perf_counter()-began, executable=binary, queries=1,
         scope="One GPU-entry refresh after canonical QA; no continuous polling or reservation guarantee")

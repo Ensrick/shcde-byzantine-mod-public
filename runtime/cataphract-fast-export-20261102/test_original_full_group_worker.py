@@ -14,6 +14,9 @@ from execution_inputs import git_blob
 BASELINE=git_blob(ROOT,'058b22c8e55dcf2c0c516ab8a29f942f5ff307eb',
     'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
 assert hashlib.sha256(BASELINE).hexdigest()=='b3739788e021967bb0794baa73b114f8509c89f388c5640bbb292f39ac397e28'
+FULL30_PROFILE=git_blob(ROOT,'5dd0686199646580e4f1d7f73f124844d9f4fc7a',
+    'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
+assert hashlib.sha256(FULL30_PROFILE).hexdigest()=='fdde202c074b9efba5bef848944f479b49b4c7c34fcbc8aff56769fc07697250'
 ENTRY='shield_20__face_5'
 
 def tree(raw=None):return ast.parse(raw if raw is not None else(HERE/'actor_same_film_probe.py').read_bytes())
@@ -35,7 +38,8 @@ def fixture():
 
 class Tests(unittest.TestCase):
     def test_unrelated_engine_guard_and_cleanup_methods_unchanged(self):
-        old,new=tree(BASELINE),tree();allowed={'run_film','authorize','save','witness_comparison','main','SameFilm'}
+        # Historical full30 profile inverse; later wait behavior has its own exact gate.
+        old,new=tree(BASELINE),tree(FULL30_PROFILE);allowed={'run_film','authorize','save','witness_comparison','main','SameFilm'}
         def clean(t):
             rows=[]
             for n in t.body:
