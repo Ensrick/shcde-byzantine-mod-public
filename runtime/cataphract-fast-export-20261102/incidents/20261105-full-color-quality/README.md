@@ -476,3 +476,25 @@ Evidence under `_work/cataphract-fast-export-20261102`:
 `root/ORIGINAL_SETUP_SOURCE_PUBLICATION.json` records all committed source/test hashes.
 Fresh17-action/1504-phase export under45minutes, installation and installed-game
 launch remain unverified. No completed art or user application was removed.
+
+### Setup qualification170012 and later resource refusal
+
+Source9503 completed and closed: phase33.812s versus matched16382453.719s
+(37.1% reduction); worker198.520s versus225.547s. Pool setup falls9.452→1.683s,
+render/direct fields23.640→17.719s. Native64-sample timing changes only
+9.491→9.075s, so the improvement does not establish the required full-unit speed.
+Peak working set3982249984bytes; minimum available RAM6413361152bytes.
+
+Full unchanged QA170803 checks640pairs/13248compositions: raw origins/alpha,
+final alpha and shadows stay exact;24 mask bytes still differ(maximum62),
+972RGBbytes differ(maximum16),7279depth codes differ by at most1mm. The previous
+strict quality issue remains OPEN. Comparison SHA
+4996d3b4f8c4b801b2514cd9c99d1e51519411c9e0c6707cdba9eb2111a26394.
+
+After every render/QA process and Job had closed, whole-host headroom fell to
+approximately1.7GiB physical/1.4GiB commit. The subsequent128MiB test guardians
+refused before Job/child creation. No thresholds were lowered, applications
+closed, or further native tests started. Detailed local process evidence remains
+under ignored `root/MEMORY_CRITICAL_20261106.json`. Source-only streaming-file
+hash and exact-snapshot controls are prepared but their corrected tests remain
+pending admitted capacity. HOLD remains active; nothing new is installed.
