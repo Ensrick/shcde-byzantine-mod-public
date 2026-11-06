@@ -189,3 +189,52 @@ supports retaining original native geometry identities; it does not prove the
 underlying native-sharing defect or qualify the whole exporter. Strict final
 quality still fails RGB2338/max12 and mask276/max61; alpha/shadows/extents exact.
 All failed outputs and both source variants remain preserved.
+## First closed phase0 and complete pixel comparison, 2026-11-06
+
+Actor source7214172c18b23c223d485aae103e5274a5d38079, run
+`_work/cataphract-fast-export-20261102/adaptive_export_20261106T073555Z`,
+now has a genuine closed0-to1 checkpoint. The complete2,151-tree inventory,
+packed image bytes, original node bindings, source, readback, pool cleanup,
+ACK, process exit and Job retirement pass. All640 compressed records authenticate;
+parent proof SHA256f3980ecdac0eb8e76ba735a7bf7ed25041025bb4678912893c4a6cfb77e3cfb9.
+Independent CLOSED audit7b04170137b1454ba73b87a7c42e4e495e45174bb3d75b233da856aea16f8c2c.
+The prior2,000-tree refusal was an incomplete census, not evidence of151deleted trees.
+The second attempt stopped on an exited-child memory-sampler identity race;
+no additional phase was credited. Its source-qualified ordering correction
+remains separate from rendering quality.
+
+Actual CPU comparison `_work/cataphract-fast-export-20261102/composition_quality_20261106T074612Z`
+ran all640 packet pairs and13,248 production compositions under a512MiB Job.
+QA source dfe70b162df0f78f82e40175a31a8bc89c76760c is separate from the actor producer;
+all source/tool/provider bookends and teardown pass. Quality FAIL remains:
+175 raw origin/extent pairs,138,809 raw alpha values and173,560 raw team values
+change; zero final compositions are exact,1,932 have changed extents, and the
+maximum final RGB/mask differences are255. All48 projected-shadow packets and
+final shadows are exact. Nothing was installed and no quality gate was relaxed.
+
+Independent metadata checks confirm both banks use the identical frozen recipe,
+action/frame0 and correct80-by8 source slots; all1,280 staged packet pins match.
+A separate256MiB/CPU1 read-only inspector completed in1.823seconds, peak32,178,176bytes,
+with unchanged sources/HOLD and actual Job closure. Its aligned one-pair-at-a-time
+analysis finds no integer shift or flip explanation. Coverage changes are about0.52%;
+opaque color/team differences remain. Shield20 (Chi Rho transparent paint over a
+team-colored board) has a systematic face5 opaque team increase of0.13048 and
+roughly0.0907 scene-linear RGB increase. This is not explained by silhouette alone.
+Raw pass Weight/Team and transparency/material evaluation require a controlled test.
+Evidence is `_work/cataphract-fast-export-20261102/phase0_failure_source/`.
+
+Concrete input differences remain to isolate: original24 fixed-group1536-wide films
+versus75 globally packed1024-wide films, current owned engine/readback, coordinate
+matrix RNA roundtrips and active metadata getter deferral. Pinned Blender source
+05377985c527e36f04c241610e7332b7828e0cdf proves all sampler families use pixel x/y;
+fixed seed and64samples alone do not establish equal samples after repacking.
+This does not establish the observed cause or equivalent visual quality.
+A same-film stock/direct/stock control with unchanged geometry and raw AOV witnesses
+is being prepared; it requires its own exact source/resource authority.
+
+Installed ActionClock/source/IL audit finds all1,504 planned phases statically
+reachable. The retained103-phase reference has103 distinct complete/color/shadow
+encoded fingerprints; neither finding permits dropping frames or poses.
+The full17-action export,45-minute goal, installation, launch and author acceptance
+remain OPEN. Original assets, approvals and installed first-test art are preserved.
+
