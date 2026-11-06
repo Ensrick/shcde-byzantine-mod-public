@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "a325c790fae80fa66e372e50464fdbcf5ce97118",
-  "runtimeSourceRef": "a325c790fae80fa66e372e50464fdbcf5ce97118",
+  "active": false,
+  "authoritySource": "058b22c8e55dcf2c0c516ab8a29f942f5ff307eb",
+  "runtimeSourceRef": "058b22c8e55dcf2c0c516ab8a29f942f5ff307eb",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
@@ -44,14 +44,14 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "90503266fd0c6cb3d94cb9832e80f846bd204071ccb3679da7417e419c9529d1"
+        "sha256": "b3739788e021967bb0794baa73b114f8509c89f388c5640bbb292f39ac397e28"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T11:18:14.499432+00:00",
+  "recordedUtc": "2026-11-06T11:46:15.313553+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "111025offset-only qualification COMPLETE:3renders/cleanup0owners/exit0/Jobclosed/sourceexact. TargetTEAMmean .2755125178all3 vsdense .4059934256; largegaincausallychangeswithcontext-offset treatment atsameXY/samples/materials. Worldprecisionvsinstance/AOV/transparentmechanism unisolated. Fullphasepixelcomparison/export/speed/install stillOPEN. Activehold beforetinyCPUretainedcomparison andreviewedexitedmemberWindowsprobe; noheavyworkuntilnextscopedrelease.",
+  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -59,6 +59,21 @@
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "originalLayoutPeer": {
+      "path": "original_layout_source\\peer_review\\SOURCE_REVIEW.json",
+      "bytes": 4125,
+      "sha256": "930eb2c2726c8212b26f2d2f2e9baa0fdb004e46e0b8c921b0c2eed9acc899ab"
+    },
+    "pinnedOffsetFixturePeer": {
+      "path": "original_layout_source\\peer_review\\PINNED_OFFSET_TEST_REVIEW.json",
+      "bytes": 5664,
+      "sha256": "05bdf7f5f429c94214e3954fe1c0eca0f464cacece5298f74cabdfccaf6ac49c"
+    },
+    "retainedCounterNative": {
+      "path": "job_exit_lifetime_source\\native_result_v2\\CLOSED_AUDIT.json",
+      "bytes": 7914,
+      "sha256": "17c36ede0538a92cede187b73f2a68560d7d74241bd592489ffdd6a6dde393dc"
+    },
     "offsetHelperPeer": {
       "path": "diagnostic_offsets_source\\peer_review\\SOURCE_REVIEW.json",
       "bytes": 3308,
@@ -116,8 +131,8 @@
     },
     "canonicalTests": {
       "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
-      "bytes": 3097,
-      "sha256": "67a097abe59b76463bd201ae64cabfb4ddc861bfe621098c9c7a62f28a617282"
+      "bytes": 5217,
+      "sha256": "0d93d76e037af83a04db5b702c771b35c5998476e6fb711a3909152ad4a5f14d"
     },
     "priorPixelFailure": {
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
@@ -144,7 +159,7 @@
     "limitations": "Conditional forecast, not actual RAM-fit proof. Original ScopedImageBuffers applies to all images; fixed-family original getter fallback stays active. Not full constructor restoration."
   },
   "depthOffsetDiagnostic": {
-    "mode": "old-depth-offsets-current-pixel-layout",
+    "mode": "original-layout-and-depth-offset-replay-current-inputs",
     "offsets": {
       "shield_19_black__face_5": 1900,
       "shield_19_yellow__face_5": 2000,
@@ -156,64 +171,14 @@
       "shield_21_yellow__face_5": 2600
     },
     "clipEnd": 3400,
-    "film": [
-      1024,
-      163
-    ],
-    "placements": [
-      [
-        "shield_19_black__face_5",
-        4,
-        4
-      ],
-      [
-        "shield_19_yellow__face_5",
-        97,
-        4
-      ],
-      [
-        "shield_20__face_5",
-        190,
-        4
-      ],
-      [
-        "shield_20_black__face_5",
-        283,
-        4
-      ],
-      [
-        "shield_20_yellow__face_5",
-        376,
-        4
-      ],
-      [
-        "shield_21__face_5",
-        469,
-        4
-      ],
-      [
-        "shield_21_black__face_5",
-        562,
-        4
-      ],
-      [
-        "shield_21_yellow__face_5",
-        655,
-        4
-      ]
-    ],
-    "originalRasterReproduced": false,
-    "currentXYUnchanged": true,
+    "width": 1536,
+    "maximumFilmPixels": 1048576,
+    "maximumDiagnosticBytes": 100663296,
+    "heightComputedAfterSnapshot": true,
+    "originalGroupCases": 30,
+    "stagedContexts": 8,
+    "originalRasterIndependentlyRecorded": false,
+    "currentXYUnchanged": false,
     "addedContexts": 0
-  },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T111025Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "07da1a7192a9e544eddc41338a9a1e8f6e4679c0e753ece82d75d99acf03780f"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T111025Z\\OUTCOME.json",
-      "sha256": "863f96fb751e9bd8e2ad98f26a2160198aa8c9ac740a38b1aa94abd796184488"
-    }
   }
 }
