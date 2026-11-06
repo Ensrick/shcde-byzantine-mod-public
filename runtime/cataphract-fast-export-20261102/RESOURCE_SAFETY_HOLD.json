@@ -1,11 +1,11 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-06T14:52:18.170258+00:00",
+  "active": true,
+  "recordedUtc": "2026-11-06T14:56:19.997590+00:00",
   "authoritySource": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "runtimeSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "actorSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
-  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
+  "reason": "Scoped CPU QA145420 refused before Job/worker: seven Git source pins took1.234s after2s stablewait, correctlyinvalidatingfreshness. No pixelverdict; actor144728 remainscompleteclosed. Move exactGitprepinsbeforewait and freshlyverifycachedsourcebytesatcallbacks; preserve policy3ef/defaults/actorproofs/512MiB/6.25admit4cancel.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "actualPhase0BankDiagnostic": true,
   "cpuQaMemory": {
@@ -101,5 +101,9 @@
   },
   "limitations": [
     "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
-  ]
+  ],
+  "noJobFailureEvidence": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T145420Z\\SUPERVISION.json",
+    "sha256": "372f9789613b9b98d97c861c0175f71c4485e1325881273ef0ef6b3297f061f3"
+  }
 }
