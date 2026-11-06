@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "runtimeSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T14:47:12.920851+00:00",
+  "recordedUtc": "2026-11-06T14:51:45.755067+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "One fresh original24 phase only, now preserving frozenfloat32 depth codes through actual queued encoder. Known1mm rounding mismatch corrected; remaining alpha/geometry/>1mm differences unresolved. Strict640/13248 QA remains mandatory; no speed/install/game credit.",
+  "reason": "Original2Mi phase144728 COMPLETE/CLOSED: process exit and Job closure verified, cleanup errors empty, source bytes unchanged. One original24-film phase finished; full640-packet/13248-composition numeric quality verification is next. HOLD active; no full-export speed, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
     "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
@@ -205,6 +205,33 @@
       "path": "root\\ORIGINAL_DEPTH_CANONICAL_TESTS.json",
       "bytes": 79529,
       "sha256": "632dd6fc780bbc54787c3a51f1e91a7fae919c9dc507334929f1268edadefa16"
+    }
+  },
+  "closedRunEvidence": {
+    "outcome": {
+      "path": "adaptive_export_original_20261106T144728Z\\OUTCOME.json",
+      "bytes": 75,
+      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
+    },
+    "supervision": {
+      "path": "adaptive_export_original_20261106T144728Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "bytes": 58511,
+      "sha256": "da607d47d6fcc8a08283ea38bc0e8cc844df3cdd4b798572214ba918d728cf67"
+    },
+    "workerEnd": {
+      "path": "adaptive_export_original_20261106T144728Z\\queue\\attempt_0001\\worker\\END.json",
+      "bytes": 102939,
+      "sha256": "dfe287bba518dd53f4226bb5c62a74a882c62cb229f399d4b63399b2b568f14d"
+    },
+    "queueResult": {
+      "path": "adaptive_export_original_20261106T144728Z\\queue\\RESULT.json",
+      "bytes": 4460,
+      "sha256": "446f52b949ed17b7c5a3badbc884f79b0a2b3c5b34b835ead24f79a6f9a4077a"
+    },
+    "freeze": {
+      "path": "root\\NATIVE_FREEZE.json",
+      "bytes": 27774,
+      "sha256": "ec9bd7676757bc46b9ddf4261e795e2061754c58bb1a26fcce5235e28915ac36"
     }
   }
 }
