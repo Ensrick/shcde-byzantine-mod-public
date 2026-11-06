@@ -1,5 +1,6 @@
 """Actual existing policy/scoped dispatch; fake decoded Image buffer boundary."""
 import ast
+import hashlib
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace as NS
@@ -9,12 +10,17 @@ HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('retention_metadata_fixture',HERE/'test_metadata_family_fallback.py')
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 target=base.target
+from execution_inputs import git_blob
 
 
 class Retention(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         base.Family.setUpClass();cls.catalog=base.Family.catalog
+        cls.retention_worker_source=git_blob(base.ROOT,'5c5173bdbb3792e8472772b3e797d7f11efc4654',
+            'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
+        if hashlib.sha256(cls.retention_worker_source).hexdigest()!='f75028f3c37f75072db08cea683373a4f56adab117dbf12b02859d914e8f13ce':
+            raise AssertionError('Exact committed retention worker fixture required')
 
     def setUp(self):
         base.Family.setUp(self)
@@ -75,7 +81,7 @@ class Retention(unittest.TestCase):
         self.policy.ScopedImageBuffers=lambda *args:None
         with self.assertRaisesRegex(RuntimeError,'Exact original'):target.FamilyImageBuffers(self.policy,self.fallback)
         self.policy.ScopedImageBuffers=self.original_factory
-        tree=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+        tree=ast.parse(self.retention_worker_source)
         calls=[n for n in ast.walk(tree)if isinstance(n,ast.Call)]
         close=lambda name:next(n for n in calls if isinstance(n.func,ast.Attribute)and isinstance(n.func.value,ast.Name)
             and n.func.value.id==name and n.func.attr=='close')

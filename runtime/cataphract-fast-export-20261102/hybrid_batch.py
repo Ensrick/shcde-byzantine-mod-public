@@ -622,7 +622,21 @@ class _Pool:
             raise RuntimeError("Exactly one owned scratch field required: "+name)
         return paths[0]
 
-    def _render_arm(self, plan, boxes, arm, active, *, field_observer=None):
+    def _render_arm(self, plan, boxes, arm, active, *, field_observer=None,
+                    diagnostic_offsets=None, diagnostic_clip_end=None):
+        if diagnostic_offsets is not None or diagnostic_clip_end is not None:
+            entries = tuple(entry for entry, _, _ in plan.placements)
+            if (arm != "pbr2x" or self.max_contexts != 8 or len(entries) != 8 or len(set(entries)) != 8
+                    or type(diagnostic_offsets) is not dict or set(diagnostic_offsets) != set(entries)
+                    or any(type(v) not in (int, float) or not 0 <= v <= 3100
+                           or not math.isfinite(v) or v % 100 != 0 for v in diagnostic_offsets.values())
+                    or type(diagnostic_clip_end) not in (int, float) or not 0 < diagnostic_clip_end <= 3400
+                    or not math.isfinite(diagnostic_clip_end)
+                    or type(self.original_clip_end) not in (int, float) or not 0 < self.original_clip_end <= 3400
+                    or not math.isfinite(self.original_clip_end)
+                    or diagnostic_clip_end < max(diagnostic_offsets.values()) + self.original_clip_end):
+                raise ValueError("Exact eight-entry bounded diagnostic offsets/far clip required")
+            diagnostic_offsets = {entry: float(diagnostic_offsets[entry]) for entry in entries}
         if field_observer is not None and (not callable(field_observer) or arm != "pbr2x"):
             raise ValueError("Raw observer requires explicit PBR2x callback")
         scale = 1 if arm == "color1x" else 2
@@ -657,14 +671,16 @@ class _Pool:
                             ("resolution_x", width), ("resolution_y", height)):
             set_changed_scalar(r, name, value)
         self.cam.cam.data.ortho_scale = max(width, height)/self.cam.ppm
-        clip = context_clip_end(len(plan.placements), self.original_clip_end)
+        clip = (context_clip_end(len(plan.placements), self.original_clip_end)
+                if diagnostic_offsets is None else diagnostic_clip_end)
         self.cam.cam.data.clip_end = clip
-        if float(self.cam.cam.data.clip_end) < 100.*(len(plan.placements)-1)+self.original_clip_end:
+        farthest = 100.*(len(plan.placements)-1) if diagnostic_offsets is None else max(diagnostic_offsets.values())
+        if float(self.cam.cam.data.clip_end) < farthest+self.original_clip_end:
             raise RuntimeError("Actual far clip excludes a pooled context")
         for offset_index, (entry, px, py) in enumerate(plan.placements):
             slot_index = active[entry]
             key, face = self.entry_views[entry]
-            offset = 100.*offset_index
+            offset = 100.*offset_index if diagnostic_offsets is None else diagnostic_offsets[entry]
             transform = Matrix.Translation(tile_translation(self.cam, boxes[entry], (px, py), (width, height), offset))
             matrices = self._facing_matrices(face)
             for name, obj in self.tiles[slot_index].items():

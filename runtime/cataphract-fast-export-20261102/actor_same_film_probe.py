@@ -261,6 +261,16 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
     selected=[(i,plan)for i,plan in enumerate(plans)if any(row[0]==ENTRY for row in plan.placements)]
     need(len(selected)==1 and cap.max_contexts==8,'One exact existing8-context target plan required')
     index,plan=selected[0];group=[entry for entry,_,_ in plan.placements]
+    expected_entries=('shield_19_black__face_5','shield_19_yellow__face_5','shield_20__face_5',
+        'shield_20_black__face_5','shield_20_yellow__face_5','shield_21__face_5',
+        'shield_21_black__face_5','shield_21_yellow__face_5')
+    need(type(cap.phase)is int and cap.phase==0 and index==20 and (plan.width,plan.height)==(1024,163)
+        and tuple(plan.placements)==tuple((entry,4+93*i,4)for i,entry in enumerate(expected_entries)),
+        'Offset-only control requires unchanged phase0/plan20/eight current placements')
+    diagnostic_offsets={entry:1900+100*i for i,entry in enumerate(expected_entries)}
+    report['offset_diagnostic']=dict(mode='old-depth-offsets-current-pixel-layout',offsets=diagnostic_offsets,
+        clip_end=3400,current_xy_and_film_unchanged=True,original_raster_reproduced=False,
+        baseline_target_offset=200,diagnostic_target_offset=2100)
     report['film_topology']=dict(selection='One existing plan from a fresh capture; preceding phase plans are not replayed',
         whole_phase_cache_history_reproduced=False,plan_index=index,original_plan_count=len(plans),
         placements=[list(row) for row in plan.placements],before_staging=cap.stats(),
@@ -287,7 +297,8 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
             control.stage(name,**metadata)
         cap.stage=observed
         with bpy.context.temp_override(scene=cap.s,view_layer=cap.s.view_layers[0]):
-            records,arm=cap._render_arm(plan,boxes,'pbr2x',{entry:i for i,entry in enumerate(group)},field_observer=control)
+            records,arm=cap._render_arm(plan,boxes,'pbr2x',{entry:i for i,entry in enumerate(group)},field_observer=control,
+                diagnostic_offsets=diagnostic_offsets,diagnostic_clip_end=3400)
         del records
         # Reuse the existing public engine-switch/free scope to release stockA2
         # persistent data. This creates no fourth render job or manual session.
@@ -346,10 +357,9 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
-    cap=images=boundary=devices=stage=target_getters=image_retention=None;constructing=False;yielded=False
+    cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
-        if image_retention is not None:image_retention.check()
         need(time.monotonic()-began<SECONDS,'Same-film deadline reached')
         need(not(args.start_token.parent/'STOP').exists(),'STOP requested')
         need(authorize()==authority,'Same-film authority changed')
@@ -403,9 +413,8 @@ def main(argv=None):
         metadata.activate(sys.modules['loadout'].n,staged.efficient.speed_capture.cache.Images,
             decoder=(bpy.app.version_string,bpy.app.build_hash.hex()),identity=identity,
             native_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py',image_path=FROZEN/'image_reuse.py')
-        from metadata_family_fallback import TargetOriginalGetters,FamilyImageBuffers
+        from metadata_family_fallback import TargetOriginalGetters
         target_getters=TargetOriginalGetters(metadata.scope)
-        image_retention=FamilyImageBuffers(staged.efficient.speed_capture.cache.policy,target_getters)
         result['fixed_metadata_family']='Red_Chi_Rho_sign.png*'
         devices=DeviceScope(bpy,tiny=False);selection=devices.apply();active=[d for d in selection['devices']if d['use']]
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
@@ -452,7 +461,6 @@ def main(argv=None):
             if cap is not None:
                 try:
                     # Same pre-delete source/image checks even on partial controls.
-                    if image_retention is not None:image_retention.check()
                     cap.verify();execution.verify('before_probe_close');reference.frozen_sources(recipe)
                     if images is not None:image_guard()
                     from cycles_readback import registered_engine,ENGINE_ID
@@ -461,9 +469,6 @@ def main(argv=None):
                     result['snapshot_cleanup']=clear_owned_snapshot(cap,boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
                 except BaseException as error:result['cleanup_errors'].append('capture: '+repr(error))
             elif constructing:result['cleanup_errors'].append('partial constructor owner unavailable; no cleanup proof')
-            if image_retention is not None:
-                try:result['target_buffer_retention']=image_retention.close()
-                except BaseException as error:result['cleanup_errors'].append('target image factory: '+repr(error))
             if target_getters is not None:
                 try:result['target_original_getters']=target_getters.close(cache_keys=cap.images.keys if cap is not None else {})
                 except BaseException as error:result['cleanup_errors'].append('target metadata: '+repr(error))
