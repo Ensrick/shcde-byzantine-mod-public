@@ -1,11 +1,11 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-06T14:56:19.997590+00:00",
+  "active": false,
+  "recordedUtc": "2026-11-06T15:02:01.121148+00:00",
   "authoritySource": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "runtimeSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
   "actorSourceRef": "5aa01db5046ccd7e94d402f45592ba02055aecf0",
-  "reason": "Scoped CPU QA145420 refused before Job/worker: seven Git source pins took1.234s after2s stablewait, correctlyinvalidatingfreshness. No pixelverdict; actor144728 remainscompleteclosed. Move exactGitprepinsbeforewait and freshlyverifycachedsourcebytesatcallbacks; preserve policy3ef/defaults/actorproofs/512MiB/6.25admit4cancel.",
+  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "actualPhase0BankDiagnostic": true,
   "cpuQaMemory": {
@@ -70,8 +70,8 @@
     },
     "qualityController": {
       "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\cpu_qa_memory_source\\run_composition_quality_cpu.py",
-      "bytes": 16153,
-      "sha256": "37d59008576ae5aeda26242cd0812a7add847bc3ec562d0e7b6a9a2d8a0d6335"
+      "bytes": 18426,
+      "sha256": "5d8f7ae72410ff22bdc861b963eccea8157902525193a3c9f3371ed89849d4a0"
     },
     "qualityAdapter": {
       "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\cataphract-fast-export-20261102\\actual_phase_quality.py",
@@ -94,16 +94,12 @@
       "sha256": "e398b56866166a3fc5a7454ee7bb8ccc56eccefe3bd0a70bdee7b40af79f0de3"
     },
     "qualityPreflight": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\original_depth_quality_source\\PREFLIGHT.json",
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\original_depth_quality_retry\\PREFLIGHT.json",
       "bytes": 42329,
-      "sha256": "a6d0b247894be3fce3c04e398aded3c101163093a39d131f788539f45a2821db"
+      "sha256": "4a37d77f82994edcb12ab022d35b093aecb87630d5042d747d2d377f7dad003e"
     }
   },
   "limitations": [
     "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
-  ],
-  "noJobFailureEvidence": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T145420Z\\SUPERVISION.json",
-    "sha256": "372f9789613b9b98d97c861c0175f71c4485e1325881273ef0ef6b3297f061f3"
-  }
+  ]
 }
