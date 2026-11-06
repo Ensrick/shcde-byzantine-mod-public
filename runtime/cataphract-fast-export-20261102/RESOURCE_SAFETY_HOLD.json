@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "runtimeSourceRef": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T14:15:07.649662+00:00",
+  "recordedUtc": "2026-11-06T14:21:57.513611+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only one fresh lance_walk phase using reviewed original24 facing-group films with the original-mode2Mi native-film/reader correction and unchanged592 colour/48 shadow packets; no quality, installation or game-launch credit.",
+  "reason": "Original2Mi phase141522 COMPLETE/CLOSED: process exit and Job closure verified, cleanup errors empty, source bytes unchanged. One original24-film phase finished; full640-packet/13248-composition numeric quality verification is next. HOLD active; no full-export speed, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
     "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
@@ -195,6 +195,33 @@
       "path": "prepared/references.cpr",
       "bytes": 3157905,
       "sha256": "9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb"
+    }
+  },
+  "closedRunEvidence": {
+    "outcome": {
+      "path": "adaptive_export_original_20261106T141522Z\\OUTCOME.json",
+      "bytes": 75,
+      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
+    },
+    "supervision": {
+      "path": "adaptive_export_original_20261106T141522Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "bytes": 58507,
+      "sha256": "91b00d4309870e546c1867999b9ce49b322e43c55bf7d68c0af77727fee5a74b"
+    },
+    "workerEnd": {
+      "path": "adaptive_export_original_20261106T141522Z\\queue\\attempt_0001\\worker\\END.json",
+      "bytes": 102812,
+      "sha256": "3370c116ffebba8a4de376d6765ed870c882ef00c797b66390a572dfe502d340"
+    },
+    "queueResult": {
+      "path": "adaptive_export_original_20261106T141522Z\\queue\\RESULT.json",
+      "bytes": 4461,
+      "sha256": "b2d4390cad23c48cd83dab952d51f548f0c57ce47385c0e4b981a23985258bbf"
+    },
+    "freeze": {
+      "path": "root\\NATIVE_FREEZE.json",
+      "bytes": 27653,
+      "sha256": "fa081c7678e3e8e509988deccd860a9e5ba2ad54085f8de064b61d70f6b4d50e"
     }
   }
 }
