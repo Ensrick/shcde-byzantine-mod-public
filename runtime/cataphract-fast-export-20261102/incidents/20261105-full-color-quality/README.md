@@ -238,3 +238,15 @@ encoded fingerprints; neither finding permits dropping frames or poses.
 The full17-action export,45-minute goal, installation, launch and author acceptance
 remain OPEN. Original assets, approvals and installed first-test art are preserved.
 
+## Same-film causal controls, 2026-11-06
+
+The quality issue remains OPEN. No new bank or game installation is accepted.
+The first closed phase0 and its failed640-pair/13,248-composition comparison remain unchanged.
+
+The actual100002 control dispatched stock A, direct B and stock A2 on the same current8-context film. Across166,912 pixels, raw TEAM and WEIGHT are bit-identical in all three; maximum RGB drift8.34465e-7 also occurs between stock repeats. The retained-target CPU comparison completed in0.319s under256MiB/CPU1/BelowNormal: stock A versus the073555 candidate has exact header, coverage, alpha and team, while all three retain the large discrepancy against the frozen reference. Direct mode and preceding20-plan history are unnecessary to produce this case. This does not prove whole-bank equivalence or complete evaluated-input identity.
+
+The102444 fixedRed-family control actually exercised24 fallback calls on9ImageIDs and6cache keys, restored the method, completed3renders and reported verified zero-owner source/model cleanup. Its team mean0.4059934256 is unchanged. The original getter bypass for this selected family is unnecessary for the gain; ScopedImageBuffers remains active, so full original-constructor restoration is not established. PeakJob5356634112B, minimum free physical6500552704B, duration196.749s; no resource guard tripped. Process exit1 came AFTER the complete numeric report from an invalid natural-completion pressure ACK. The committed6abce3288f correction preserves the existing protocol: natural/no-request sends noACK; requested cleanup retains checkpointNoneACK. ActualPressureGate/Supervisor tests and independent peer passed; native confirmation remains pending.
+
+Evidence: `_work/cataphract-fast-export-20261102/phase0_failure_source/SAMEFILM_RETAINED_INTERPRETATION.json` SHA937e9b1be79aa770025635cef461d7c738fa8e148d88ecd4818c77698c9d3645; closed100002/102444 directories; current canonical51-test receipt under root. The image-cache witness selector incorrectly matched a node name against image.name, leaving its target arrays empty; no full cache-state claim is made.
+
+Next isolated candidates remain inactive: retain decoded buffers for only the same bounded image family; or reproduce original per-context depth offsets without changing current XY packing. The original target offset is2100 versus current200. Exact old atlas placement is not recoverable from tight CLY headers; no guessed original-raster reconstruction is authorized. Full17-action1504-phase quality, under45minutes, installation and silent game launch remain pending.
