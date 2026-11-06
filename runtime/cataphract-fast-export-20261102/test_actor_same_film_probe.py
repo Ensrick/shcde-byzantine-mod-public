@@ -1,5 +1,6 @@
 """Actual control/lifecycle with explicit fake native job/scene boundaries."""
 import ast
+from datetime import datetime,timezone
 import hashlib
 from contextlib import redirect_stderr
 import importlib.util
@@ -196,6 +197,50 @@ class Control(unittest.TestCase):
             accepted=probe.acknowledge_result(gate,result)
             self.assertEqual(accepted,clean and (complete or yielded))
             self.assertEqual(calls,[(cleanup,dict(checkpoint=None))]if accepted else [])
+
+    def test_both_actual_main_calls_forward_six_gib_through_real_readonly_factory(self):
+        """Actual candidate factory/START validator; fake only Windows counters."""
+        folder=HERE if HERE==ROOT/'runtime/cataphract-fast-export-20261102' else HERE.parent/'same_film_sampler_source'
+        def load(name):
+            spec=importlib.util.spec_from_file_location('samefilm_scoped_'+name,folder/(name+'.py'))
+            value=importlib.util.module_from_spec(spec);sys.modules[spec.name]=value;spec.loader.exec_module(value)
+            return value
+        sampler,role=load('hybrid_batch_probe'),load('catalogue_thread_role')
+        tree=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+        main=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='main')
+        role_call=next(n for n in ast.walk(main)if isinstance(n,ast.Call)and isinstance(n.func,ast.Attribute)and n.func.attr=='from_start_token')
+        direct_call=next(n for n in ast.walk(main)if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='current_memory_sampler')
+        constructed=[];job=dict(jobMemoryLimitEnabled=True,jobMemoryLimit=probe.JOB,peakJobMemory=64*2**20)
+        class ReadonlyProbe:
+            def __init__(self):
+                constructed.append('probe');self.startup=dict(currentJob=job)
+                self._api=NS(kernel=NS(GetCurrentProcess=lambda:1),current_job=lambda:job)
+            def snapshot(self):return dict(availablePhysical=8*2**30,processAvailableCommit=16*2**30,systemAvailableCommit=16*2**30)
+        class ReadonlyWindows:
+            def counters(self,own):return dict(private=123,ws=100,peak_ws=100,peak_commit=123)
+        def fake_spec(name,path):
+            def populate(module):
+                if str(path).endswith('system_probe.py'):module.MemoryProbe=ReadonlyProbe
+                else:module.Windows=ReadonlyWindows
+            return NS(loader=NS(exec_module=populate))
+        token=dict(schema='cat-fast-pilot-start/1',pid=10,supervisorPid=9,jobCommitLimitBytes=probe.JOB,
+            blenderThreads=2,issuedUtc=datetime.now(timezone.utc).isoformat())
+        path=self.out/'START';path.write_text(json.dumps(token))
+        identity=dict(pid=10,parent_pid=9,native_arguments=['blender','-t','2'])
+        scope=dict(args=NS(start_token=path),JOB=probe.JOB,Cpu1ToGpu2Role=role.Cpu1ToGpu2Role,
+            current_memory_sampler=sampler.current_memory_sampler)
+        with patch.object(sampler.importlib.util,'spec_from_file_location',side_effect=fake_spec), \
+                patch.object(sampler.importlib.util,'module_from_spec',side_effect=lambda spec:NS()), \
+                patch.dict(sys.modules,{'hybrid_batch_probe':sampler}),patch.object(role,'runtime_identity',return_value=identity):
+            admitted=eval(compile(ast.Expression(role_call),'actual role call','eval'),scope)
+            self.assertEqual(admitted.check_runtime()['job_limit_bytes'],probe.JOB)
+            sample,startup=eval(compile(ast.Expression(direct_call),'actual sampler call','eval'),scope)
+            self.assertEqual(sample()['job_limit_bytes'],probe.JOB)
+            self.assertEqual(startup['currentJob']['jobMemoryLimit'],probe.JOB)
+            with self.assertRaises(RuntimeError):sampler.current_memory_sampler() # Legacy5.5 rejects actual6.
+            before=len(constructed)
+            with self.assertRaises((ValueError,RuntimeError)):sampler.current_memory_sampler(max_job_bytes=probe.JOB+1)
+            self.assertEqual(len(constructed),before) # Invalid extension cannot query even fake counters.
 
     def test_actual_new_work_envelope_authorization_api_with_named_external_boundaries(self):
         """Real pure parser; HOLD/worker publication/metadata IO explicitly fake."""

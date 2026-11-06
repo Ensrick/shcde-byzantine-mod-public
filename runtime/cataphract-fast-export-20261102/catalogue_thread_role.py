@@ -29,7 +29,9 @@ def runtime_identity():
     return dict(pid=os.getpid(),parent_pid=os.getppid(),native_arguments=head)
 
 
-def observe_start(path):
+def observe_start(path,*,max_job_bytes=None):
+    if max_job_bytes is not None and (type(max_job_bytes) is not int or not 0 < max_job_bytes <= 6*2**30):
+        raise ValueError('Explicit read-only sampler scope must be integer bytes within6GiB')
     # Only the explicit factory calls native read-only counters, after START.
     from hybrid_batch_probe import current_memory_sampler
     from material_probe import validate_start
@@ -37,7 +39,8 @@ def observe_start(path):
     need(path.is_file() and 0<path.stat().st_size<=4096,'Bounded existing supervisor START required')
     raw=path.read_bytes();token=json.loads(raw)
     identity=runtime_identity()
-    sample,startup=current_memory_sampler()
+    sample,startup=(current_memory_sampler() if max_job_bytes is None
+                    else current_memory_sampler(max_job_bytes=max_job_bytes))
     budget=validate_start(token,identity['pid'],identity['parent_pid'],startup['currentJob'],time.time())
     need(token.get('blenderThreads')==2 and type(token.get('blenderThreads')) is int,
         'START must explicitly declare two Blender threads')
@@ -55,8 +58,11 @@ class Cpu1ToGpu2Role:
         raise TypeError('Use the supervised from_start_token factory')
 
     @classmethod
-    def from_start_token(cls,path):
-        proof,sample=observe_start(path)
+    def from_start_token(cls,path,*,max_job_bytes=None):
+        if max_job_bytes is not None and (type(max_job_bytes) is not int or not 0 < max_job_bytes <= 6*2**30):
+            raise ValueError('Explicit read-only sampler scope must be integer bytes within6GiB')
+        proof,sample=(observe_start(path) if max_job_bytes is None
+                      else observe_start(path,max_job_bytes=max_job_bytes))
         role=object.__new__(cls)
         object.__setattr__(role,'_proof_json',json.dumps(proof,sort_keys=True,separators=(',',':')))
         object.__setattr__(role,'_sample',sample)

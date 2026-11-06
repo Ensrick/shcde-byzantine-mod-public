@@ -349,8 +349,10 @@ class AllocatorPressureEvidence:
             raise ExceptionGroup("Allocator pressure boundary failed", failures)
 
 
-def current_memory_sampler():
-    """Reuse existing MemoryProbe and Windows.counters, querying this process only."""
+def current_memory_sampler(*, max_job_bytes=None):
+    """Read-only own-process counters; an explicit scope never grants a Job cap."""
+    if max_job_bytes is not None and (type(max_job_bytes) is not int or not 0 < max_job_bytes <= 6*2**30):
+        raise ValueError("Explicit read-only sampler scope must be integer bytes within6GiB")
     speed = HERE.parent / "cataphract-export-speed-20261029/system_probe.py"
     spec = importlib.util.spec_from_file_location("cat_stream_worker_memory", speed)
     module = importlib.util.module_from_spec(spec)
@@ -361,12 +363,18 @@ def current_memory_sampler():
     spec.loader.exec_module(counters)
     probe, windows = module.MemoryProbe(), counters.Windows()
     job = probe.startup["currentJob"]
-    if not job.get("jobMemoryLimitEnabled") or not 0 < job["jobMemoryLimit"] <= MAX_JOB_BYTES:
-        raise RuntimeError("Actual whole-Job memory cap must be at most5.5GiB")
+    if max_job_bytes is None:
+        if not job.get("jobMemoryLimitEnabled") or not 0 < job["jobMemoryLimit"] <= MAX_JOB_BYTES:
+            raise RuntimeError("Actual whole-Job memory cap must be at most5.5GiB")
+    elif (not job.get("jobMemoryLimitEnabled") or type(job.get("jobMemoryLimit")) is not int
+            or not 0 < job["jobMemoryLimit"] <= max_job_bytes):
+        raise RuntimeError("Actual whole-Job memory cap exceeds explicit read-only sampler scope")
     own = SimpleNamespace(_handle=probe._api.kernel.GetCurrentProcess(), poll=lambda: None)
     def sample():
         process, host, current = windows.counters(own), probe.snapshot(), probe._api.current_job()
         if not current.get("jobMemoryLimitEnabled") or current["jobMemoryLimit"] != job["jobMemoryLimit"]:
+            raise RuntimeError("Worker whole-Job cap changed")
+        if max_job_bytes is not None and type(current.get("jobMemoryLimit")) is not int:
             raise RuntimeError("Worker whole-Job cap changed")
         return dict(private_bytes=process["private"], working_set_bytes=process["ws"],
             process_peak_working_set_bytes=process["peak_ws"], process_peak_commit_bytes=process["peak_commit"],

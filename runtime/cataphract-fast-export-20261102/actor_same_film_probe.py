@@ -304,7 +304,7 @@ def main(argv=None):
     from pressure_gate import PressureGate
     gate=PressureGate.from_start(args.start_token)
     from catalogue_thread_role import Cpu1ToGpu2Role
-    role=Cpu1ToGpu2Role.from_start_token(args.start_token)
+    role=Cpu1ToGpu2Role.from_start_token(args.start_token,max_job_bytes=JOB)
     need(role.check_runtime()['job_limit_bytes']==JOB,'Exact6GiB assigned Job required')
     from shield_frozen_render import validate_output,DeviceScope
     from output_census import FreshOutputCensus,OutputLimits
@@ -353,7 +353,7 @@ def main(argv=None):
         from actor_film_witness import film_witness,coordinate_receipt
         from persistent_join import fields
         from hybrid_probe import shader_signature
-        sample,startup=current_memory_sampler();need(startup['currentJob']['jobMemoryLimit']==JOB,'Actual Job differs')
+        sample,startup=current_memory_sampler(max_job_bytes=JOB);need(startup['currentJob']['jobMemoryLimit']==JOB,'Actual Job differs')
         from gpu_safety_probe import allocation_unit
         unit=allocation_unit(out);limits=OutputLimits(768,OUTPUT_BUDGET,LOG_BUDGET,True)
         census=FreshOutputCensus(out,scratch,unit,limits)
