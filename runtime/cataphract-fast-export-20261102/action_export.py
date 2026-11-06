@@ -9,6 +9,7 @@ later phase leaves earlier window output uncheckpointed for native Writer resume
 """
 import argparse
 from contextlib import nullcontext
+from functools import partial
 import hashlib
 import importlib.util
 import json
@@ -797,6 +798,7 @@ def main(argv=None):
     from assembly_probe import shadow_catalog,freeze_snapshot_boundary,clear_owned_snapshot
     from source_refs import load_prepared
     from native_packet import encode
+    encode=partial(encode,original_facing_groups=True) if args.original_facing_groups else encode
     from phase_export import PhaseExporter
     from shadow_service import verify_build
     low=HERE.parent/'cataphract-low-memory-pilot-20261029'
@@ -890,7 +892,8 @@ def main(argv=None):
     driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow',**shadow_options),
-        phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
+        phase_factory=partial(PhaseExporter,encoder=encode) if args.original_facing_groups else PhaseExporter,
+        verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
         pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,
         cleanup_progress=cleanup_progress,**options)
     failure=None
