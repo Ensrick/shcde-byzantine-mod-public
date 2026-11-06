@@ -1,6 +1,7 @@
 """Fixed diagnostic fallback on one owned metadata-scope instance only."""
 import hashlib
 import struct
+from pathlib import Path
 
 from image_headers import parse_header
 from native_image_metadata import NativeImageMetadataScope
@@ -24,9 +25,9 @@ class TargetOriginalGetters:
         self.hits,self.seen,self.closed=0,{},False
         scope.metadata=self
 
-    def __call__(self,image):
-        need(not self.closed and self.scope.active,'Closed target metadata fallback')
-        if image is None or not image.name.startswith(FAMILY):return self.original(image)
+    def validate(self,image):
+        """Fresh packed proof only; no seen/hit changes or decoded getters."""
+        if image is None or not image.name.startswith(FAMILY):return None
         key=(int(image.as_pointer()),int(getattr(image,'session_uid',0)))
         need(key in self.seen or len(self.seen)<MAX_IDS,'Fixed image family exceeds nine unique IDs')
         need(image.source=='FILE'and image.type=='IMAGE'and not image.is_dirty
@@ -42,7 +43,17 @@ class TargetOriginalGetters:
         need(header.format=='PNG'and header.size==[2000,2000]
             and struct.unpack_from('>IIBBBBB',data,16)[:3]==(2000,2000,8),
             'Fixed 2000-square eight-bit PNG with qualified four-channel native decode required')
-        self.seen[key]=image.name;self.hits+=1
+        return key,image.name
+
+    def observe(self,image):
+        need(not self.closed and self.scope.active,'Closed target metadata fallback')
+        observation=self.validate(image)
+        if observation is not None:self.seen[observation[0]]=observation[1]
+        return observation
+
+    def __call__(self,image):
+        if self.observe(image)is None:return self.original(image)
+        self.hits+=1
         self.scope.fallback('diagnostic_target_original_getters')
         return None # Existing source/image wrappers invoke their exact originals.
 
@@ -59,3 +70,46 @@ class TargetOriginalGetters:
             payload_sha256=PAYLOAD_SHA,packed_bytes=PAYLOAD_BYTES,dimensions=[2000,2000],
             qualified_native_channels=4,bits=8,closed=self.closed,method_restored=self.scope.metadata==self.original,
             retained_payload_bytes=0,full_metadata_off=False,scope='Only fixed Red-prefixed images; other names use unchanged metadata method')
+
+
+class FamilyImageBuffers:
+    """Own one child-local factory substitution; original release for all others."""
+    def __init__(self,policy,target):
+        need(type(target)is TargetOriginalGetters and not target.closed,'Owned active target validator required')
+        original=policy.ScopedImageBuffers
+        expected=next(p for p in Path(__file__).resolve().parents if (p/'.git').exists())/'runtime/cataphract-low-memory-pilot-20261029/policy.py'
+        need(isinstance(original,type)and original.__name__=='ScopedImageBuffers'
+            and Path(original.release.__code__.co_filename).resolve()==expected,
+            'Exact original child image-buffer factory required')
+        self.policy,self.target,self.original=policy,target,original
+        self.closed=False;self.retained_calls=self.family_calls=self.other_freed=0;self.retained_ids=set()
+        owner=self
+        class RetainedFamily(original):
+            def release(self,image):
+                owner.check()
+                observation=owner.target.observe(image)
+                if observation is not None:
+                    owner.family_calls+=1
+                    if image.has_data:
+                        owner.retained_calls+=1;owner.retained_ids.add(observation[0])
+                    return
+                before=self.released
+                super().release(image)
+                owner.other_freed+=self.released-before
+        self.factory=RetainedFamily
+        policy.ScopedImageBuffers=self.factory
+
+    def check(self):
+        need(not self.closed and self.policy.ScopedImageBuffers is self.factory,
+            'Owned child image-buffer factory changed')
+
+    def close(self):
+        if not self.closed:
+            changed=self.policy.ScopedImageBuffers is not self.factory
+            self.policy.ScopedImageBuffers=self.original;self.closed=True
+            need(not changed,'Foreign image-buffer factory changed; original restored')
+        return dict(family=FAMILY+'*',closed=self.closed,factory_restored=self.policy.ScopedImageBuffers is self.original,
+            validated_family_release_calls=self.family_calls,retained_release_calls=self.retained_calls,
+            unique_retained_image_ids=len(self.retained_ids),other_buffers_freed=self.other_freed,
+            retained_image_references=0,retained_payload_bytes=0,maximum_family_ids=MAX_IDS,
+            scope='Decoded buffers retained by existing Image IDs, not by this helper; no pixels or source properties changed')

@@ -346,9 +346,10 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
-    cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False
+    cap=images=boundary=devices=stage=target_getters=image_retention=None;constructing=False;yielded=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
+        if image_retention is not None:image_retention.check()
         need(time.monotonic()-began<SECONDS,'Same-film deadline reached')
         need(not(args.start_token.parent/'STOP').exists(),'STOP requested')
         need(authorize()==authority,'Same-film authority changed')
@@ -402,8 +403,9 @@ def main(argv=None):
         metadata.activate(sys.modules['loadout'].n,staged.efficient.speed_capture.cache.Images,
             decoder=(bpy.app.version_string,bpy.app.build_hash.hex()),identity=identity,
             native_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py',image_path=FROZEN/'image_reuse.py')
-        from metadata_family_fallback import TargetOriginalGetters
+        from metadata_family_fallback import TargetOriginalGetters,FamilyImageBuffers
         target_getters=TargetOriginalGetters(metadata.scope)
+        image_retention=FamilyImageBuffers(staged.efficient.speed_capture.cache.policy,target_getters)
         result['fixed_metadata_family']='Red_Chi_Rho_sign.png*'
         devices=DeviceScope(bpy,tiny=False);selection=devices.apply();active=[d for d in selection['devices']if d['use']]
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
@@ -450,6 +452,7 @@ def main(argv=None):
             if cap is not None:
                 try:
                     # Same pre-delete source/image checks even on partial controls.
+                    if image_retention is not None:image_retention.check()
                     cap.verify();execution.verify('before_probe_close');reference.frozen_sources(recipe)
                     if images is not None:image_guard()
                     from cycles_readback import registered_engine,ENGINE_ID
@@ -458,6 +461,9 @@ def main(argv=None):
                     result['snapshot_cleanup']=clear_owned_snapshot(cap,boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
                 except BaseException as error:result['cleanup_errors'].append('capture: '+repr(error))
             elif constructing:result['cleanup_errors'].append('partial constructor owner unavailable; no cleanup proof')
+            if image_retention is not None:
+                try:result['target_buffer_retention']=image_retention.close()
+                except BaseException as error:result['cleanup_errors'].append('target image factory: '+repr(error))
             if target_getters is not None:
                 try:result['target_original_getters']=target_getters.close(cache_keys=cap.images.keys if cap is not None else {})
                 except BaseException as error:result['cleanup_errors'].append('target metadata: '+repr(error))
