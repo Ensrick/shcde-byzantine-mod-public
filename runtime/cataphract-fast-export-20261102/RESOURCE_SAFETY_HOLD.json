@@ -1,11 +1,11 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-06T14:23:32.689962+00:00",
+  "active": true,
+  "recordedUtc": "2026-11-06T14:32:43.945598+00:00",
   "authoritySource": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "runtimeSourceRef": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "actorSourceRef": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
-  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
+  "reason": "Full640pair/13248composition QA143005 FAILED/CLOSED:1raworigin/1301alpha/1221TEAM/12625depthdifferences,maxdepth0.10000038m,finalRGBmax216/mask62. Original24films greatlyreduceearliererrorbutqualityNOTpreservedyet. No installation/full-export/under45 credit; inspect perpacket data before further correction.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "actualPhase0BankDiagnostic": true,
   "qualityCase": {
@@ -96,5 +96,22 @@
   },
   "limitations": [
     "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
-  ]
+  ],
+  "failedQualityEvidence": {
+    "supervision": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T143005Z\\SUPERVISION.json",
+      "bytes": 14264,
+      "sha256": "62e3495e2da59a6d8c42311a2f92fcb022e4299a16e6e02af1aedecf7572bdce"
+    },
+    "quality": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T143005Z\\numeric\\COMPOSITION_QUALITY.json",
+      "bytes": 19464,
+      "sha256": "beb84316cd75d8fdd2d995c3b9be194c06f786260c16f3fa60788221bd799d07"
+    },
+    "comparison": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T143005Z\\numeric\\COMPARISON.json",
+      "bytes": 5743,
+      "sha256": "6e48f644395adda3e4162e00d630378d8de36ee0b0c8ead919d3d1a96cb2333e"
+    }
+  }
 }
