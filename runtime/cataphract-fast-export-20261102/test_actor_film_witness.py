@@ -1,18 +1,22 @@
 """Pure injected boundaries; no bpy, actor inputs, native arrays or renders."""
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
 from types import SimpleNamespace as NS
 import unittest
+import weakref
 from unittest.mock import patch
 
 ROOT = next(path for path in Path(__file__).resolve().parents if (path / ".git").exists())
 sys.path.insert(0, str(ROOT / "runtime/cataphract-fast-export-20261102"))
 import numpy as np
 import catalogue_repeat_probe as repeat
-from actor_film_witness import coordinate_receipt, film_witness
+_spec=importlib.util.spec_from_file_location("_actor_film_witness_under_test",Path(__file__).with_name("actor_film_witness.py"))
+_subject=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_subject)
+coordinate_receipt,film_witness=_subject.coordinate_receipt,_subject.film_witness
 
 
 class Layers(list):
@@ -47,7 +51,7 @@ def fixture():
     tree = item(4, nodes=[node])
     material = item(3, node_tree=tree)
     ob = item(2, data=mesh, hide_render=False, material_slots=[NS(link="DATA", material=material)])
-    source, clone = item(6, matrix_world=matrix()), item(7, matrix_world=matrix())
+    source, clone = item(6, matrix_world=matrix()), item(7, matrix_world=matrix(),data=mesh)
     for obj in (ob,source,clone):
         obj.users_collection=()
         obj.light_linking=NS(receiver_collection=None,blocker_collection=None)
@@ -105,6 +109,49 @@ class Tests(unittest.TestCase):
         ob=copy.copy(v.ob);ob.as_pointer=lambda:9;ob.data=huge;v.cap._slots[0]["objects"].append(ob)
         with self.assertRaisesRegex(RuntimeError,"budget"):self.witness(v)
         self.assertEqual(v.reads,[])
+
+    def test_cumulative_work_is_not_simultaneous_stream_memory(self):
+        import persistent_join
+        v=fixture();v.mesh.vertices=range(50000);v.mesh.loops=range(50000)
+        v.mesh.uv_layers[0].data=range(50000);v.mesh.attributes[0].data=range(50000)
+        v.cap._slots[0]["objects"]=[];v.cap.tile_geometry={}
+        v.plan.placements=tuple(("body",4+i,4) for i in range(8))
+        for i in range(40):
+            mesh=copy.copy(v.mesh);mesh.as_pointer=lambda i=i:1000+i
+            ob=copy.copy(v.ob);ob.as_pointer=lambda i=i:2000+i;ob.data=mesh
+            v.cap._slots[0]["objects"].append(ob);v.cap.tile_geometry[str(i)]=(mesh,None,None)
+        # Five source recipes * eight contexts justify40 copies; no arrays are retained by the reader.
+        v.cap.clones={str(i):copy.copy(v.clone) for i in range(5)}
+        v.cap.sources={str(i):v.source for i in range(5)};v.cap.matrices={str(i):np.eye(4) for i in range(5)}
+        refs=[];reads=[]
+        def allocate(count,width):
+            self.assertTrue(all(ref() is None for ref in refs),"Previous streamed field still resident")
+            array=np.zeros((count,width),dtype="f4");refs.append(weakref.ref(array));reads.append(array.nbytes);return array
+        with patch.object(persistent_join,"fetch",lambda data,field,dtype,width:allocate(len(data),width)), \
+             patch.object(persistent_join,"attribute",lambda attr:allocate(len(attr.data),3)):
+            result=self.witness(v,reader=persistent_join.fields)
+        report=result.record()
+        self.assertTrue(report["field_streaming"])
+        self.assertGreater(report["field_read_estimate_bytes"],32*2**20)
+        self.assertLessEqual(report["field_peak_estimate_bytes"],8*2**20)
+        self.assertEqual(len(reads),80)
+        self.assertTrue(all(ref() is None for ref in refs))
+
+    def test_finite_source_derived_work_ceiling_has_refusal_details(self):
+        v=fixture();v.cap.coordinate_matrices={};v.cap.coordinates={}
+        mesh=copy.copy(v.mesh);mesh.as_pointer=lambda:8;ob=copy.copy(v.ob);ob.data=mesh;ob.as_pointer=lambda:9
+        v.cap.tile_geometry["extra"]=(mesh,None,None);v.cap._slots[0]["objects"].append(ob)
+        with self.assertRaisesRegex(RuntimeError,"cumulative_work_estimate_bytes.*domain_counts|domain_counts.*cumulative_work_estimate_bytes"):
+            self.witness(v)
+        self.assertEqual(v.reads,[])
+
+    def test_streamed_existing_field_semantics_equal_whole_reader(self):
+        import persistent_join
+        v=fixture();whole=self.witness(v)
+        with patch.object(persistent_join,"fetch",lambda *args:v.arrays["uv:UVMap"][2].copy()), \
+             patch.object(persistent_join,"attribute",lambda attr:v.arrays["attr:CAT_Native_Coord_Test"][2].copy()):
+            streamed=self.witness(v,reader=persistent_join.fields)
+        self.assertEqual(whole.raw,streamed.raw)
 
     def test_unowned_and_unknown_schema_refuse_before_read(self):
         for change in (lambda v:v.cap.tile_geometry.clear(),lambda v:setattr(v.mesh.attributes[0],"data_type","UNKNOWN")):

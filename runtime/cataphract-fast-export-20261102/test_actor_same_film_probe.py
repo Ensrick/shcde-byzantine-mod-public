@@ -189,6 +189,39 @@ class Control(unittest.TestCase):
         self.assertEqual(child.returncode,0,child.stderr)
         self.assertEqual(Path(child.stdout.strip()).resolve(),ROOT/'runtime/cataphract-fast-export-20261102/resource_safety.py')
 
+    def test_cold_exact_lazy_graph_preloads_before_unchanged_constructor_seal(self):
+        script="""import ast,hashlib,json,runpy,sys
+from pathlib import Path
+path=Path(sys.argv[1]);ns=runpy.run_path(str(path),run_name='cold_lifecycle')
+from action_export import ExecutedHelperWitness
+tree=ast.parse(path.read_bytes());main=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='main')
+calls=[n for n in ast.walk(main)if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='preload_film_helpers']
+if calls:
+ assert len(calls)==1
+ after=next(n for n in ast.walk(main)if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='verify_sources'and n.args and isinstance(n.args[0],ast.Constant)and n.args[0].value=='after-construction')
+ assert calls[0].lineno<after.lineno
+ eval(compile(ast.Expression(calls[0]),'actual preload call','eval'),ns)
+def pins():
+ result={}
+ for module in tuple(sys.modules.values()):
+  name=getattr(module,'__file__',None)
+  if isinstance(name,str):
+   source=Path(name).resolve()
+   if source.is_relative_to(ns['ROOT'])and source.suffix=='.py':
+    raw=source.read_bytes();result[str(source)]=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+ return result
+seal=ExecutedHelperWitness(pins());seal.verify('after-construction',pins())
+import catalogue_repeat_probe,pool_readback
+seal.verify('before-close',pins())
+try:seal.verify('before-close',{**pins(),'unexpected-late-helper.py':dict(bytes=1,sha256='a'*64)})
+except RuntimeError:print('preloaded-and-unknown-growth-refused')
+else:raise AssertionError('Source seal was weakened')
+"""
+        child=subprocess.run([sys.executable,'-I','-B','-c',script,str(HERE/'actor_same_film_probe.py')],
+            cwd=self.out,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=10)
+        self.assertEqual(child.returncode,0,child.stderr)
+        self.assertEqual(child.stdout.strip(),'preloaded-and-unknown-growth-refused')
+
     def test_natural_and_clean_yield_acknowledge_only_after_verified_cleanup(self):
         for complete,yielded,clean in ((True,False,True),(False,True,True),(False,False,True),(True,False,False),(False,True,False)):
             calls=[];cleanup=dict(complete=clean,remaining_owned_resources=0 if clean else None,errors=[]if clean else ['owner'])

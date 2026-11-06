@@ -98,6 +98,12 @@ def owned_capture_scratch(out):
     return native
 
 
+def preload_film_helpers():
+    """Authenticate these exact lazy dependencies before the constructor seal."""
+    import catalogue_repeat_probe,pool_readback
+    return (catalogue_repeat_probe.__name__,pool_readback.__name__)
+
+
 def array_stats(np, array):
     need(array.dtype==np.float32 and array.flags.c_contiguous and np.isfinite(array).all(),'Exact finite F32 field required')
     return dict(shape=list(array.shape),bytes=array.nbytes,sha256=hashlib.sha256(memoryview(array).cast('B')).hexdigest(),
@@ -369,6 +375,7 @@ def main(argv=None):
         from actor_film_witness import film_witness,coordinate_receipt
         from persistent_join import fields
         from hybrid_probe import shader_signature
+        result['preloaded_film_helpers']=preload_film_helpers()
         sample,startup=current_memory_sampler(max_job_bytes=JOB);need(startup['currentJob']['jobMemoryLimit']==JOB,'Actual Job differs')
         from gpu_safety_probe import allocation_unit
         unit=allocation_unit(out);limits=OutputLimits(768,OUTPUT_BUDGET,LOG_BUDGET,True)
