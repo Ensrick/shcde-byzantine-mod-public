@@ -9,6 +9,7 @@ import copy
 import hashlib
 import importlib.util
 import inspect
+import json
 from pathlib import Path
 import sys
 from types import MethodType
@@ -30,10 +31,9 @@ def load(name, path):
     return module
 
 
-PLANNER_PATH = (HERE / "original_facing_group.py" if HERE.name == "cataphract-fast-export-20261102"
-                else HERE.parent / "original_facing_group_source/original_facing_group.py")
+PLANNER_PATH = HERE / 'original_facing_group.py'
 assert hashlib.sha256(PLANNER_PATH.read_bytes()).hexdigest() == (
-    "f960d485bb6cad3e6bf1cc650d321ff54e0d32320a2829c32bdebeb02c5bd032")
+    '488017174af9a127561aed25fef03c6e988c819559112305244c6f9ec859d5c7')
 planner = load("original_facing_group", PLANNER_PATH)
 FAKES = {"bpy": base.fake_bpy, "mathutils": base.NS(Matrix=base.FakeMatrix),
     "view_batch": base.view,
@@ -51,7 +51,7 @@ subject.FROZEN = base.pool.FROZEN
 def capture(*, original=True, **kwargs):
     options = dict(encoder=base.encode)
     if original:
-        options.update(full_inventory=True, prepared=object(), max_contexts=30,
+        options.update(full_inventory=True, prepared=object(), max_contexts=30, max_pixels=2**21,
                        plan_policy=planner.OriginalFacingGroupPlanner)
     options.update(kwargs)
     with patch.dict(sys.modules, FAKES):
@@ -146,24 +146,37 @@ class Tests(unittest.TestCase):
         self.assertFalse(report["plan_policy"]["native_quality_verified"])
         self.assertFalse(report["plan_policy"]["staging_performed"])
 
-    def test_last_film_overcap_refuses_before_staging_and_restores_camera(self):
-        cap = base.prepare_stream(capture())
-        before, calls = controls(cap), []
-        real_pack = subject.plan_batches
-        def packing(boxes, **kwargs):
-            calls.append(tuple(boxes))
-            plans = real_pack(boxes, **kwargs)
-            if len(calls) == 24:
-                source = plans[0]
-                return [type(source)(source.width, 683, source.placements)]
-            return plans
-        cap._stage_pool = lambda *args: self.fail("Late overcap staged geometry")
-        cap._render_arm = lambda *args, **kwargs: self.fail("Late overcap rendered")
-        with patch.object(subject, "plan_batches", packing):
-            with self.assertRaisesRegex(ValueError, "complete film exceeds1Mi"):
-                cap.stream_fields(lambda *args: self.fail("Late overcap delivered fields"))
-        self.assertEqual(len(calls), 24)
-        self.assertEqual(controls(cap), before)
+    def test_early_and_last_overcap_census_all24_before_staging_and_restore_camera(self):
+        for oversized_film in (1, 24):
+            with self.subTest(oversized_film=oversized_film):
+                cap = base.prepare_stream(capture())
+                before, calls = controls(cap), []
+                real_pack = subject.plan_batches
+                def packing(boxes, **kwargs):
+                    calls.append(tuple(boxes))
+                    self.assertEqual(kwargs['max_pixels'],8*2**20)
+                    plans = real_pack(boxes, **kwargs)
+                    if len(calls) == oversized_film:
+                        source = plans[0]
+                        return [type(source)(source.width, 1366, source.placements)]
+                    return plans
+                cap._stage_pool = lambda *args: self.fail("Overcap staged geometry")
+                cap._render_arm = lambda *args, **kwargs: self.fail("Overcap rendered")
+                with patch.object(subject, "plan_batches", packing):
+                    with self.assertRaisesRegex(ValueError, "complete film exceeds2Mi") as error:
+                        cap.stream_fields(lambda *args: self.fail("Overcap delivered fields"))
+                self.assertEqual(len(calls), 24)
+                detail=json.loads(str(error.exception).split('; ',1)[1])
+                self.assertLessEqual(len(str(error.exception).split('; ',1)[1].encode()),16384)
+                self.assertEqual(detail['schema'],'cat-original-film-preflight/1')
+                self.assertEqual((detail['film_limit_pixels'],detail['frozen_packing_limit_pixels']),(2**21,8*2**20))
+                self.assertEqual(len(detail['films']),24)
+                self.assertFalse(detail['staging_performed'])
+                self.assertEqual(detail['over_limit'],[detail['films'][oversized_film-1]])
+                row=detail['over_limit'][0]
+                self.assertEqual((row['facing'],row['group'],row['width'],row['height'],row['pixels']),
+                                 ((oversized_film-1)//3,(oversized_film-1)%3,1536,1366,1536*1366))
+                self.assertEqual(controls(cap), before)
 
     def test_constructor_refuses_policy_role_before_source_constructor(self):
         class DerivedCatalog(subject.SourceRenderCatalog):
@@ -178,6 +191,8 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Original plan policy"):
                 capture(original=False, plan_policy=planner.OriginalFacingGroupPlanner,
                         max_contexts=30, prepared=object())
+            with self.assertRaisesRegex(ValueError, "default1Mi/original2Mi"):
+                capture(original=False, max_pixels=2**21)
 
     def test_stream_rejects_partial_or_wrong_role_before_any_camera_work(self):
         cap = base.prepare_stream(capture())

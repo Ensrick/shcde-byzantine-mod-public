@@ -25,7 +25,7 @@ import test_action_export as fixture
 
 if HERE==FAST:
     subject=canonical
-elif HERE==ROOT/'_work/cataphract-fast-export-20261102/action_original_groups_source':
+elif HERE==ROOT/'_work/cataphract-fast-export-20261102/original_film_2mi_source':
     spec=importlib.util.spec_from_file_location('original_groups_action_under_test',HERE/'action_export.py')
     subject=importlib.util.module_from_spec(spec);spec.loader.exec_module(subject)
     for name in ('HERE','ROOT','WORK','NATIVE','FAST','PROTECTED_BANK','FROZEN'):
@@ -169,7 +169,7 @@ class Tests(unittest.TestCase):
             with patch('builtins.__import__',imports):execute(conditionals,namespace)
             item=object();created=namespace['Capture'](item)
             expected=dict(full_inventory=True,prepared=sentinels['prepared'],encoder=sentinels['encode'],stage=sentinels['stage'])
-            if on:expected.update(max_contexts=30,max_pixels=2**20,plan_policy=sentinels['plan'])
+            if on:expected.update(max_contexts=30,max_pixels=2**21,plan_policy=sentinels['plan'])
             self.assertEqual(calls,[((item,sentinels['scratch']),expected)])
             self.assertEqual(created.boundary,'owned-boundary')
             self.assertEqual(namespace['own'],[FAST/'original_facing_group.py']if on else [])

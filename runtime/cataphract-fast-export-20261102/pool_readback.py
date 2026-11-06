@@ -57,6 +57,18 @@ class DirectPoolReadback:
                 "Postprocess capability requires explicit diagnostic compositor mode")
         require(mode=="pbr2x" and callable(pre_close),"PBR2x with existing source/image pre-close guard required")
         require(getattr(cap,"render_backend",None) is None,"Pool already has an active backend")
+        original_facing_groups=getattr(cap,"plan_policy",None) is not None
+        if original_facing_groups:
+            from original_facing_group import OriginalFacingGroupPlanner
+            from render_catalog import SourceRenderCatalog
+            require(cap.plan_policy is OriginalFacingGroupPlanner and getattr(cap,"full_source",None) is True
+                    and type(getattr(cap,"max_contexts",None)) is int and cap.max_contexts==30
+                    and type(cap.max_pixels) is int and cap.max_pixels==2**21
+                    and type(getattr(cap,"render_catalog",None)) is SourceRenderCatalog,
+                    "Exact original-facing full-source30-context2Mi-pixel catalogue required")
+        else:
+            require(type(cap.max_pixels) is int and 0<cap.max_pixels<=2**20,
+                    "Default direct readback film bound must be1..1Mi pixels")
         self.cap,self.guard=cap,pre_close;self.phase=cap.phase
         require(self.phase is not None,"Snapshot must precede direct backend entry")
         import bpy
@@ -68,6 +80,7 @@ class DirectPoolReadback:
         manager_started=time.monotonic()
         options={} if not diagnostic_compositor else {"diagnostic_compositor":True}
         if postprocess_capability is not None:options["postprocess_capability"]=postprocess_capability
+        if original_facing_groups:options["original_facing_groups"]=True
         self.manager=CyclesReadback(bpy,np,cycles,cap.s,cap.s.view_layers[0],max_pixels=cap.max_pixels,
             pre_close=self._pre_close,**options)
         manager_constructor_seconds=time.monotonic()-manager_started

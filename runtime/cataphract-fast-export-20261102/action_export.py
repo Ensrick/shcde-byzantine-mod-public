@@ -837,7 +837,7 @@ def main(argv=None):
             self._adaptive_gate=pressure_gate
             options={} if pressure_gate is None else dict(stage=adaptive_capture_stage(pressure_gate))
             if self._original_plan_policy is not None:
-                options.update(max_contexts=30,max_pixels=2**20,plan_policy=self._original_plan_policy)
+                options.update(max_contexts=30,max_pixels=2*2**20,plan_policy=self._original_plan_policy)
             self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
             self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         def __getattr__(self,name):return getattr(self.capture,name)

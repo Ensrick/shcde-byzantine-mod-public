@@ -2,6 +2,7 @@
 import ast
 from dataclasses import dataclass
 import importlib.util
+import json
 from operator import index
 from pathlib import Path
 import sys
@@ -34,7 +35,7 @@ class Planner(unittest.TestCase):
         self.pack=frozen_packer()
 
     def planner(self,**kw):
-        args=dict(full_source=True,mode='pbr2x',max_contexts=30,max_pixels=2**20);args.update(kw)
+        args=dict(full_source=True,mode='pbr2x',max_contexts=30,max_pixels=2**21);args.update(kw)
         return subject.OriginalFacingGroupPlanner(self.keys,self.views,self.boxes,self.pack,**args)
 
     def test_all24_exact_original_xy_case_order_and_dense_offsets(self):
@@ -62,7 +63,34 @@ class Planner(unittest.TestCase):
 
     def test_complete_group_overcap_refuses_instead_of_repacking(self):
         self.boxes={key:(100,200,500,500)for key in self.views}
-        with self.assertRaisesRegex(ValueError,'exceeds1Mi'):self.planner()
+        old=self.pack;calls=[]
+        def pack(*args,**kw):calls.append(kw);return old(*args,**kw)
+        self.pack=pack
+        with self.assertRaisesRegex(ValueError,'exceeds2Mi')as error:self.planner()
+        self.assertEqual(len(calls),24)
+        self.assertTrue(all(row['max_pixels']==8*2**20 for row in calls))
+        raw=str(error.exception).split('; ',1)[1];detail=json.loads(raw)
+        self.assertLessEqual(len(raw.encode()),16384)
+        self.assertEqual(len(detail['films']),24)
+        self.assertEqual(detail['over_limit'],detail['films'])
+        self.assertFalse(detail['staging_performed'])
+        self.assertEqual((detail['film_limit_pixels'],detail['frozen_packing_limit_pixels']),(2**21,8*2**20))
+
+    def test_real_frozen_films_above1Mi_through2Mi_accept_without_repacking(self):
+        self.boxes={key:(100,200,140,350)for key in self.views}
+        old=self.pack;calls=[]
+        def pack(*args,**kw):calls.append((dict(args[0]),dict(kw)));return old(*args,**kw)
+        self.pack=pack;result=self.planner()
+        self.assertEqual(len(calls),24)
+        for film,(bare,kwargs)in zip(result.films,calls):
+            self.assertEqual(kwargs,dict(width=1536,max_pixels=8*2**20,max_entries=30))
+            original=old(bare,**kwargs)[0]
+            self.assertGreater(film.plan.pixels,2**20)
+            self.assertLessEqual(film.plan.pixels,2**21)
+            self.assertEqual((film.plan.width,film.plan.height),(original.width,original.height))
+            expected={key:(x,y)for key,x,y in original.placements}
+            self.assertEqual(film.plan.placements,tuple((case+'__face_'+str(film.facing),*expected[case])for case in film.cases))
+        self.assertEqual(result.record()['maximum_film_pixels'],2**21)
 
     def test_split_original_group_is_never_accepted(self):
         old=self.pack
@@ -72,13 +100,13 @@ class Planner(unittest.TestCase):
     def test_roles_are_exact_before_any_planning(self):
         self.pack=lambda *a,**kw:self.fail('Planner called for refused role')
         for kw in (dict(full_source=False),dict(full_source=1),dict(mode='hybrid1x'),dict(max_contexts=32),
-                   dict(max_contexts=True),dict(max_pixels=2**21)):
+                   dict(max_contexts=True),dict(max_pixels=2**20)):
             with self.subTest(kw=kw),self.assertRaisesRegex(ValueError,'role required'):self.planner(**kw)
 
     def test_missing_duplicate_or_noninteger_view_metadata_refuses(self):
         bad=dict(self.views);bad.pop(next(iter(bad)))
         with self.assertRaisesRegex(ValueError,'592 matching'):subject.OriginalFacingGroupPlanner(self.keys,bad,self.boxes,self.pack,
-            full_source=True,mode='pbr2x',max_contexts=30,max_pixels=2**20)
+            full_source=True,mode='pbr2x',max_contexts=30,max_pixels=2**21)
         first=next(iter(self.views));self.views[first]=(self.views[first][0],True)
         with self.assertRaisesRegex(ValueError,'case/facing'):self.planner()
 

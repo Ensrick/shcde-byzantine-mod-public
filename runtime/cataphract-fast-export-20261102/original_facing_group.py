@@ -1,9 +1,11 @@
 """Pure preflight of frozen 14/30/30-by-facing films; no scene or staging API."""
 from dataclasses import dataclass
 from types import MappingProxyType
+import json
 
 WIDTH=1536
-MAX_PIXELS=2**20
+MAX_PIXELS=2*2**20
+FROZEN_PACK_PIXELS=8*2**20
 GROUPS=((0,14),(14,44),(44,74))
 
 
@@ -34,7 +36,7 @@ class OriginalFacingGroupPlanner:
                  full_source,mode,max_contexts,max_pixels):
         need(full_source is True and mode=='pbr2x'and type(max_contexts)is int and max_contexts==30
             and type(max_pixels)is int and max_pixels==MAX_PIXELS,
-            'Full source PBR2x,30 contexts and1Mi-pixel role required')
+            'Full source PBR2x,30 contexts and2Mi-pixel role required')
         need(callable(plan_batches),'Existing frozen planner required')
         keys=tuple(render_keys)
         need(len(keys)==74 and len(set(keys))==74 and all(type(k)is str and 0<len(k)<=128 for k in keys),
@@ -51,19 +53,20 @@ class OriginalFacingGroupPlanner:
                 and 0<box[2]<=2048 and 0<box[3]<=2048,'Exact positive original crop boxes required')
             by_pair[pair]=entry
         need(set(by_pair)=={(key,face)for key in keys for face in range(8)},'Complete eight facings required')
-        compiled=[]
+        compiled=[];dimensions=[]
         for face in range(8):
             for group,(begin,end)in enumerate(GROUPS):
                 cases=keys[begin:end]
                 bare={case:boxes[by_pair[case,face]]for case in cases}
                 # Pack at frozen capacity, then reject the whole original film
                 # if it exceeds the reviewed limit. Never accept a repacked split.
-                packed=tuple(plan_batches(bare,width=WIDTH,max_pixels=8*MAX_PIXELS,max_entries=30))
+                packed=tuple(plan_batches(bare,width=WIDTH,max_pixels=FROZEN_PACK_PIXELS,max_entries=30))
                 need(len(packed)==1,'Original full group split; no staging or repacking allowed')
                 source=packed[0]
                 need(type(source.width)is int and source.width==WIDTH and type(source.height)is int
-                    and source.height>0 and source.width*source.height<=MAX_PIXELS,
-                    'Original complete film exceeds1Mi pixels; no staging allowed')
+                    and source.height>0,'Invalid original complete-film dimensions')
+                dimensions.append(dict(facing=face,group=group,cases=len(cases),width=source.width,
+                    height=source.height,pixels=source.width*source.height))
                 positions={}
                 for case,x,y in source.placements:
                     need(case in bare and case not in positions and type(x)is int and type(y)is int
@@ -78,6 +81,14 @@ class OriginalFacingGroupPlanner:
                 compiled.append(OriginalFilm(face,group,cases,plan))
         need(len(compiled)==24 and len({entry for film in compiled for entry,x,y in film.plan.placements})==592,
             'Exact24-film592-view coverage required')
+        oversized=[row for row in dimensions if row['pixels']>MAX_PIXELS]
+        if oversized:
+            detail=dict(schema='cat-original-film-preflight/1',film_limit_pixels=MAX_PIXELS,
+                frozen_packing_limit_pixels=FROZEN_PACK_PIXELS,films=dimensions,
+                over_limit=oversized,staging_performed=False)
+            raw=json.dumps(detail,allow_nan=False,sort_keys=True,separators=(',',':'))
+            need(len(raw.encode())<=16384,'Original film preflight diagnostic exceeds16KiB')
+            raise ValueError('Original complete film exceeds2Mi pixels; '+raw)
         self.films=tuple(compiled)
         self.plans=tuple(film.plan for film in compiled)
         self.boxes=MappingProxyType(boxes)

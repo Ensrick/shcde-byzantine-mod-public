@@ -81,17 +81,17 @@ class _Pool:
                  max_contexts=8, max_pixels=1024*1024, tile_width=1024,
                  stage=None, verify_reuse=False, catalog_factory=None, plan_policy=None):
         if (type(max_contexts) is not int or not 1 <= max_contexts <= 32
-                or type(max_pixels) is not int or not 1 <= max_pixels <= 1024*1024
+                or type(max_pixels) is not int or not 1 <= max_pixels <= (1024*1024 if plan_policy is None else 2*1024*1024)
                 or type(tile_width) is not int or not 64 <= tile_width <= 2048
                 or not callable(encoder) or type(verify_reuse) is not bool
                 or (catalog_factory is not None and not callable(catalog_factory))):
-            raise ValueError("Explicit encoder,1..32 contexts and at most1Mi film pixels required")
+            raise ValueError("Explicit encoder,1..32 contexts and bounded default1Mi/original2Mi film pixels required")
         if plan_policy is not None:
             from original_facing_group import OriginalFacingGroupPlanner
             if (plan_policy is not OriginalFacingGroupPlanner or self.full_source is not True
-                    or max_contexts != 30 or max_pixels != 1024*1024
+                    or max_contexts != 30 or max_pixels != 2*1024*1024
                     or catalog_factory is not None and catalog_factory is not SourceRenderCatalog):
-                raise ValueError("Original plan policy requires full source,30 contexts and1Mi pixels")
+                raise ValueError("Original plan policy requires full source,30 contexts and2Mi pixels")
         self.plan_policy = plan_policy
         self.max_contexts, self.max_pixels, self.tile_width = max_contexts, max_pixels, tile_width
         self.encode, self.stage, self.verify_reuse = encoder, stage or (lambda *a, **k: None), verify_reuse
@@ -815,7 +815,7 @@ class _Pool:
         if plan_policy is not None:
             from original_facing_group import OriginalFacingGroupPlanner
             if (plan_policy is not OriginalFacingGroupPlanner or self.full_source is not True
-                    or self.max_contexts != 30 or self.max_pixels != 1024*1024
+                    or self.max_contexts != 30 or self.max_pixels != 2*1024*1024
                     or type(self.render_catalog) is not SourceRenderCatalog
                     or mode != "pbr2x" or requested is not None or plan_indices is not None):
                 raise ValueError("Original plan policy requires the complete source PBR2x stream")

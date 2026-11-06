@@ -4,7 +4,8 @@ No renderer loop, source shader edits, graph edits, or retained RenderResult/
 RenderPass RNA. The diagnostic-only opt-in lets the caller's existing compositor
 write its existing outputs after the owned pass copy. Default transport has no
 compositor output. Returned top-down float32 arrays are caller-owned.
-One film is bounded to1Mi pixels (28 retained NumPy bytes/pixel,44 peak while
+Default films are bounded to1Mi pixels; the exact original-facing role permits
+2Mi pixels (28 retained NumPy bytes/pixel,44 peak while
 copying the final scalar). Blender/GPU buffers are additional, not measured here.
 """
 import hashlib
@@ -87,12 +88,13 @@ def diagnostic_postprocess_proof(cycles,*,postprocess_capability=None):
     return proof
 
 
-def read_native_passes(result,extent,layer_name,np):
+def read_native_passes(result,extent,layer_name,np,*,max_pixels=MAX_PIXELS):
     """Copy exact native values and flip every field from bottom-up to top-down."""
     from buffers import NativeFields
+    require(type(max_pixels) is int and 0<max_pixels<=2*MAX_PIXELS,"Native pass bound must be1..2Mi pixels")
     width,height=extent
-    require(type(width) is int and type(height) is int and min(width,height)>0 and width*height<=MAX_PIXELS,
-            "Finite native film <=1Mi pixels required")
+    require(type(width) is int and type(height) is int and min(width,height)>0 and width*height<=max_pixels,
+            "Finite native film within its explicit pixel bound required")
     require(result is not None and (result.resolution_x,result.resolution_y)==extent,"Native RenderResult extent changed")
     require(len(result.layers)==1 and result.layers[0].name==layer_name,"Exactly the selected result layer required")
     arrays={}
@@ -118,16 +120,21 @@ class CyclesReadback:
     engine_id=ENGINE_ID
 
     def __init__(self,bpy,np,cycles,scene,view_layer,*,max_pixels=MAX_PIXELS,stage=None,pre_close=None,
-                 diagnostic_compositor=False,postprocess_capability=None):
+                 diagnostic_compositor=False,postprocess_capability=None,original_facing_groups=False):
         require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
         require(diagnostic_compositor or postprocess_capability is None,"Capability is diagnostic-only")
         if postprocess_capability is not None:
             from postprocess_capability import require_capability
             require_capability(postprocess_capability)
-        require(type(max_pixels) is int and 0<max_pixels<=MAX_PIXELS,"Readback film bound must be1..1Mi pixels")
+        require(type(original_facing_groups) is bool,"original_facing_groups must be an exact bool")
+        if original_facing_groups:
+            require(type(max_pixels) is int and max_pixels==2*MAX_PIXELS,"Original-facing readback requires exactly2Mi pixels")
+        else:
+            require(type(max_pixels) is int and 0<max_pixels<=MAX_PIXELS,"Readback film bound must be1..1Mi pixels")
         require(pre_close is None or callable(pre_close),"Caller pre-close guard must be callable")
         self.bpy,self.np,self.cycles,self.scene,self.layer=bpy,np,cycles,scene,view_layer
         self.max_pixels,self.stage=max_pixels,stage or (lambda name,**details:None)
+        self._original_facing_groups=original_facing_groups
         self.pre_close=pre_close;self._preclose_checked=False
         self.signature=official_signature(bpy,cycles);self.stock=cycles.CyclesRender
         self._diagnostic_compositor=diagnostic_compositor
@@ -222,7 +229,8 @@ class CyclesReadback:
                     require(owner._job is not None,"Unexpected render frame-finish callback")
                     official.render_frame_finish(self);owner._finishes+=1;owner._job["finish_calls"]+=1
                     require(owner._fields is None,"Duplicate native pass delivery")
-                    owner._fields=read_native_passes(self.get_result(),owner._job["extent"],owner.layer.name,owner.np)
+                    options={} if not owner._original_facing_groups else dict(max_pixels=owner.max_pixels)
+                    owner._fields=read_native_passes(self.get_result(),owner._job["extent"],owner.layer.name,owner.np,**options)
                     owner._job.update(engine_pointer=pointer(self),outer_session_handle=int(self.session),
                         constructor_generation=self._cat_generation,constructors=owner._constructors,
                         inner_session_reuse_directly_observed=False)
