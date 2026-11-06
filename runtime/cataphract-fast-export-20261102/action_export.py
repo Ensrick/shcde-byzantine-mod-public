@@ -167,7 +167,7 @@ def resident_window(action,max_phases):
 
 
 def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
-                                 resident_phase_commits=False,action=None,max_phases=1):
+                                 resident_phase_commits=False,action=None,max_phases=1,original_facing_groups=False):
     """Candidate role is intentionally unavailable until separately approved.
 
     A late pause can race with verified natural completion. The parent must
@@ -192,13 +192,19 @@ def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
     declared=hold.get('actionReadback',False)
     need(type(action_readback) is bool and type(declared) is bool and action_readback==declared,
          'Adaptive action readback selection must match exact HOLD boolean')
+    declared_groups=hold.get('originalFacingGroups',False)
+    need(type(original_facing_groups) is bool and type(declared_groups) is bool
+         and original_facing_groups==declared_groups,
+         'Original facing groups selection must match exact HOLD boolean')
+    need(not original_facing_groups or (resident_phase_commits and action_readback and action=='lance_walk'),
+         'Original facing groups require the resident lance_walk action-readback gate')
     authorize_metadata_reference(hold,metadata_oracle)
     factor=hold.get('cyclesConcurrentStatesFactor')
     need(type(factor) is str and factor=='0.25' and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')==factor,
          'Exact adaptive Cycles state factor 0.25 HOLD and child environment required')
     worker=Path(__file__).resolve()
     safety.load_work_envelope(hold).validate_pilot(worker.relative_to(ROOT).as_posix(),sha(worker),
-        budget=ADAPTIVE_JOB_BYTES,resident=ADAPTIVE_RESIDENT_BYTES,timeout=ADAPTIVE_SECONDS,
+        budget=ADAPTIVE_JOB_BYTES,resident=4*2**30 if original_facing_groups else ADAPTIVE_RESIDENT_BYTES,timeout=ADAPTIVE_SECONDS,
         blender_threads=2,cycles_allocation_log=True,worker_runtime='blender')
     authority=hold.get('adaptiveMemory');expected={}
     for key,name in (('policySha256','adaptive_memory.py'),('pressureGateSha256','pressure_gate.py')):
@@ -369,6 +375,8 @@ class ActionExporter:
         need(recipe['producer_commit']==CORE and recipe['action']==self.item,'Frozen native recipe identity required')
         need(re.fullmatch('[0-9a-f]{40}',provenance['source_ref']) and provenance['source_ref']!=CORE
              and provenance.get('source_files'),'Committed FAST execution identity required')
+        need(type(provenance.get('original_facing_groups',False)) is bool,
+             'Original facing groups provenance must be an exact bool')
         self.keys=tuple(keys)
         need(len(self.keys)==len(set(self.keys))==80 and
              all(re.fullmatch('[A-Za-z0-9_]+',key) for key in self.keys),'Exactly80 native stream identities required')
@@ -525,6 +533,9 @@ class ActionExporter:
                 need(self.previous_policy.get('readback_scope','stock')==
                      ('action-direct-v1' if self.readback_factory is not None else 'stock'),
                      'Retained FAST readback transport changed')
+                previous_groups=self.previous_policy.get('original_facing_groups',False)
+                need(type(previous_groups) is bool and previous_groups==self.provenance.get('original_facing_groups',False),
+                     'Retained FAST original-facing-group selection changed')
             policy=dict(schema='cat-fast-action-policy/1',**self.provenance,recipe=pin(self.folder/'recipe.json'),
                 frozen_recipe=self.frozen_recipe_pin,
                 keys=list(self.keys),compression_level=1,representation='pbr2x',
@@ -717,10 +728,14 @@ def main(argv=None):
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--cooperative-memory',action='store_true')
     parser.add_argument('--resident-phase-commits',action='store_true')
+    parser.add_argument('--original-facing-groups',action='store_true')
     parser.add_argument('--metadata-oracle',type=Path)
     args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
     need(not args.action_readback or args.action=='lance_walk',
          'Opt-in action readback is restricted to the existing finite lance_walk gate')
+    need(not args.original_facing_groups or (args.cooperative_memory and args.resident_phase_commits
+         and args.action_readback and args.action=='lance_walk'),
+         'Original facing groups require the cooperative resident lance_walk action-readback gate')
     need(not args.resident_phase_commits or args.cooperative_memory,
          'Resident phase commits require explicit cooperative supervision')
     if args.resident_phase_commits:resident_window(args.action,args.max_phases)
@@ -732,6 +747,7 @@ def main(argv=None):
     if args.resident_phase_commits:
         authority_options.update(resident_phase_commits=True,action=args.action,max_phases=args.max_phases)
     if args.metadata_oracle is not None:authority_options['metadata_oracle']=args.metadata_oracle
+    if args.original_facing_groups:authority_options['original_facing_groups']=True
     resident_authority=authorize_cooperative_memory(**authority_options)if args.cooperative_memory else None
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
@@ -756,6 +772,7 @@ def main(argv=None):
     if args.action_readback:
         own.extend(HERE/name for name in ('action_export_readback.py','action_readback.py','pool_readback.py',
             'cycles_readback.py','image_residency.py','view_probe.py'))
+    if args.original_facing_groups:own.append(HERE/'original_facing_group.py')
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
     metadata_option=None
@@ -808,15 +825,19 @@ def main(argv=None):
         from action_readback import ActionPoolReadback
         from image_residency import ImageResidency
     provenance=dict(source_ref=args.source_ref,source_files=pins,shadow_runtime_preflight=runtime_proof_pin)
+    if args.original_facing_groups:provenance['original_facing_groups']=True
     if args.action_readback or metadata_option is not None:provenance['prepared_cache']=preparation
     if metadata_option is not None:provenance['qualified_metadata_reference']=metadata_option.report()
     if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
     identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes))
     class Capture:
         _adaptive_gate=None
+        _original_plan_policy=None
         def __init__(self,action):
             self._adaptive_gate=pressure_gate
             options={} if pressure_gate is None else dict(stage=adaptive_capture_stage(pressure_gate))
+            if self._original_plan_policy is not None:
+                options.update(max_contexts=30,max_pixels=2**20,plan_policy=self._original_plan_policy)
             self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
             self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         def __getattr__(self,name):return getattr(self.capture,name)
@@ -840,6 +861,9 @@ def main(argv=None):
                      'Adaptive pool and numeric snapshot cleanup must be complete')
                 return dict(complete=True,remaining_owned_resources=0,pool=pool,snapshot=snapshot)
             return snapshot
+    if args.original_facing_groups:
+        from original_facing_group import OriginalFacingGroupPlanner
+        Capture._original_plan_policy=OriginalFacingGroupPlanner
     executed_sources=ExecutedHelperWitness(pins)
     def verify(stage):
         if args.resident_phase_commits:

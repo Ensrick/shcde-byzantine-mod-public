@@ -292,9 +292,12 @@ class PilotSupervisor:
             and self.budget == 128*2**20 and self.resident == ADAPTIVE_BOOTSTRAP_BYTES
             and self.timeout == 30 and self.blender_threads == 1 and authority.worker_runtime == 'python'
             and not self.cycles_allocation_log and self.bank_capability is None)
+        original_groups=hold.get('originalFacingGroups',False) if authority.profile.schema=='cat-adaptive-export-phase-work-envelope/1' else False
+        if type(original_groups)is not bool:
+            raise ValueError('Exact original-facing-groups authority boolean required')
         export = (authority.profile.schema == 'cat-adaptive-export-phase-work-envelope/1'
             and set(authority.workers) == {ADAPTIVE_EXPORT_WORKER} and worker == ADAPTIVE_EXPORT_WORKER
-            and self.budget == 6*GIB and self.resident == 3*GIB and self.timeout == 300
+            and self.budget == 6*GIB and self.resident == (4 if original_groups else 3)*GIB and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
         film_resident, film_scope = 3*GIB, 'legacy-absent'
         if authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1' and 'sameFilmScope' in hold:
@@ -327,6 +330,13 @@ class PilotSupervisor:
             from action_pilot import FiniteBankCapability,ResidentWindow
             cap = self.bank_capability
             window=getattr(cap,'resident_window',None)
+            selected_groups=getattr(cap,'original_facing_groups',False)
+            if (type(selected_groups)is not bool or selected_groups!=original_groups
+                    or self.args.count('--original-facing-groups')!=(1 if original_groups else 0)):
+                raise ValueError('Exact original-facing-groups capability and worker flag required')
+            if original_groups and (type(window)is not ResidentWindow or getattr(cap,'action',None)!='lance_walk'
+                    or getattr(cap,'action_readback',None)is not True or self.args.count('--action-readback')!=1):
+                raise ValueError('Original groups require resident lance_walk action readback')
             if (type(cap) is not FiniteBankCapability or getattr(cap, 'cooperative_memory', None) is not True
                     or type(getattr(cap, 'maximum', None)) is not int
                     or tuple(self.args) != cap.args or '--cooperative-memory' not in self.args):
@@ -344,7 +354,7 @@ class PilotSupervisor:
             # Full validate() remains at the pristine pre-START boundaries. Its
             # output/bank immutability rules cannot be applied after valid writes.
             contract = (id(cap), cap.args, cap.maximum, cap.cooperative_memory,
-                        str(cap.closed_checkpoint_proof))
+                        str(cap.closed_checkpoint_proof), original_groups)
             if window is not None:contract+=(window.action,window.max_phases,ceiling.max_phases)
         if not (tiny or export or same_film) or self.physical_prestart_credit:
             raise ValueError('Adaptive memory requires an exact reviewed finite role')

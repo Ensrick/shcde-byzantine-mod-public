@@ -92,6 +92,7 @@ class ActualPhaseCase:
     latest_pin: dict
     phase_pin: dict
     resident_window: object = None
+    original_facing_groups: bool = False
 
     @classmethod
     def from_hold(cls,hold):
@@ -111,7 +112,8 @@ class ActualPhaseCase:
         need(path.is_relative_to(WORK) and path.stat().st_size<=32768,'Owned phase0 recipe required')
         raw=quality.quality_case_recipe.bounded_bytes(path);value=quality.parse_json(raw)
         fields={'schema','recipeId','action','phase','sourceRef','candidateBank','latestClosedProof','phase0ClosedProof'}
-        need(type(value) is dict and set(value) in (fields,fields|{'residentWindow'}) and value['schema']=='cat-actual-phase-quality-case/1'
+        need(type(value) is dict and set(value) in (fields,fields|{'residentWindow'},fields|{'originalFacingGroups'},
+             fields|{'residentWindow','originalFacingGroups'}) and value['schema']=='cat-actual-phase-quality-case/1'
              and value['recipeId']==CASE_ID and value['action']==ACTION and type(value['phase']) is int
              and value['phase']==PHASE and type(value['sourceRef']) is str
              and re.fullmatch('[0-9a-f]{40}',value['sourceRef']),'Exact actual phase0 case required')
@@ -120,14 +122,18 @@ class ActualPhaseCase:
             from action_pilot import ResidentWindow
             window=ResidentWindow.read(value['residentWindow'])
             need(window.action==ACTION and window.max_phases<=2,'Explicit resident phase0 QA ceiling at most2 required')
+        groups=value.get('originalFacingGroups',False)
+        need(type(groups) is bool and (not groups or window is not None),
+             'Original facing groups require an exact bool and resident phase0 QA window')
         return cls(path,hashlib.sha256(raw).hexdigest(),Path(value['candidateBank']).resolve(),
-                   value['sourceRef'],dict(value['latestClosedProof']),dict(value['phase0ClosedProof']),window)
+                   value['sourceRef'],dict(value['latestClosedProof']),dict(value['phase0ClosedProof']),window,groups)
 
     @property
     def identity(self):
         result=dict(recipeId=CASE_ID,sha256=self.recipe_sha256,file=str(self.recipe_path),
                     action=ACTION,phase=PHASE,sourceRef=self.source_ref)
         if self.resident_window is not None:result['residentWindow']=self.resident_window.record
+        if self.original_facing_groups:result['originalFacingGroups']=True
         return result
 
     @property
@@ -145,6 +151,10 @@ class ActualPhaseCase:
              'Validated actual-phase case values changed')
         need(value.get('residentWindow')==(None if self.resident_window is None else self.resident_window.record),
              'Validated resident QA ceiling changed')
+        groups=value.get('originalFacingGroups',False)
+        need(type(groups) is bool and type(self.original_facing_groups) is bool
+             and groups is self.original_facing_groups and (not groups or self.resident_window is not None),
+             'Validated original-facing-group QA mode changed')
 
     def renew(self,hold):
         need(hold.get('active') is False and hold.get('qualityCase')==
@@ -157,6 +167,7 @@ class ActualPhaseCase:
         api=ClosedFastCheckpoint if api is None else api
         self.bookend();checkpoint()
         options={} if self.resident_window is None else dict(resident_window=self.resident_window)
+        if self.original_facing_groups:options['original_facing_groups']=True
         latest=api.load(self.latest_pin,bank=self.bank_root,action=ACTION,source_ref=self.source_ref,**options)
         need(type(latest.done) is int and latest.done>=1,'At least one actual closed fresh phase required')
         body=pinned(self.phase_pin)
@@ -186,12 +197,18 @@ class ActualPhaseCase:
             need(recorded.action==ACTION and recorded.max_phases<=self.resident_window.max_phases,
                  'Selected resident proof exceeds approved QA ceiling')
             retired_options['resident_window']=recorded
+        if self.original_facing_groups:retired_options['original_facing_groups']=True
         attempt=ClosedFastCheckpoint._retired(report,self.source_ref,self.bank_root,ACTION,committed,**retired_options)
         need(attempt.is_relative_to(Path(body['supervision']['path']).parent)
              and attempt!=Path(body['supervision']['path']).parent
              and Path(body['policy']['path']).parent==attempt and Path(body['completion']['path']).parent==attempt,
              'Selected policy/END belongs to another attempt')
         latest_policy=pinned(latest.progress['fast_policy'])
+        need(type(policy.get('original_facing_groups',False)) is bool
+             and policy.get('original_facing_groups',False) is self.original_facing_groups
+             and type(latest_policy.get('original_facing_groups',False)) is bool
+             and latest_policy.get('original_facing_groups',False) is self.original_facing_groups,
+             'Selected/latest original-facing-group policy mode differs')
         need(policy.get('source_files')==latest_policy.get('source_files')
              and policy.get('recipe')==body['recipe']==latest_policy.get('recipe')
              and policy.get('schema')=='cat-fast-action-policy/1' and policy.get('frozen_recipe')==latest_policy.get('frozen_recipe')
@@ -203,7 +220,8 @@ class ActualPhaseCase:
              and progress.get('frozen_recipe_producer')==driver.CORE,'Exact first-phase FAST progress required')
         phase0_exit(end,item,self.source_ref,body['policy'],driver.GUARD)
         if resident:
-            extra=resident_phase0_inputs(self,latest,body,progress,policy,end,report,attempt,recorded)
+            mode_options={} if not self.original_facing_groups else dict(original_facing_groups=True)
+            extra=resident_phase0_inputs(self,latest,body,progress,policy,end,report,attempt,recorded,**mode_options)
             latest.files=[*latest.files,*(Path(row['path']) for row in extra)]
         keys=tuple(bank.parts(bank.read_json(bank.FROZEN/'inputs.json'),bank.read_json(bank.EXCEPTIONS)))
         need(set(body['prefixes'])==set(keys) and all(v.get('slots')==8 for v in body['prefixes'].values()),
@@ -220,10 +238,13 @@ class ActualPhaseCase:
         return latest,keys,ref
 
 
-def zero_prefix_predecessor(case,record,policy,resume,ceiling):
+def zero_prefix_predecessor(case,record,policy,resume,ceiling,*,original_facing_groups=False):
     """Authenticate one historical empty closed prefix; never read its tails."""
     from action_pilot import ClosedFastCheckpoint,ResidentWindow,committed
     import action_export as driver
+    need(type(original_facing_groups) is bool
+         and original_facing_groups is getattr(case,'original_facing_groups',False),
+         'Zero predecessor original-facing-group selection differs')
     body=pinned(record)
     need(set(body)=={'schema','mode','bank','action','source_ref','worker_sha256','supervision',
          'progress_snapshot','policy','completion','recipe','prefixes','resident_window'}
@@ -237,8 +258,9 @@ def zero_prefix_predecessor(case,record,policy,resume,ceiling):
     report=pinned(body['supervision']);snapshot=Path(body['progress_snapshot']['path'])
     need(snapshot!=Path(record['path']) and not snapshot.is_relative_to(case.bank_root)
          and snapshot.stat().st_nlink==1,'Private immutable zero snapshot required')
+    mode_options={} if not original_facing_groups else dict(original_facing_groups=True)
     attempt=ClosedFastCheckpoint._retired(report,case.source_ref,case.bank_root,ACTION,committed,
-        yielded=True,resident_window=window)
+        yielded=True,resident_window=window,**mode_options)
     need(attempt.is_relative_to(Path(body['supervision']['path']).parent)
          and attempt!=Path(body['supervision']['path']).parent
          and Path(body['policy']['path']).parent==Path(body['completion']['path']).parent==attempt,
@@ -251,6 +273,10 @@ def zero_prefix_predecessor(case,record,policy,resume,ceiling):
          fast_policy=body['policy'],fast_completion=body['completion']) and resume.get('prefixes')==empty,
          'Zero predecessor must contain exactly eighty empty prefixes')
     need(before.get('schema')==policy.get('schema')=='cat-fast-action-policy/1'
+         and type(before.get('original_facing_groups',False)) is bool
+         and before.get('original_facing_groups',False) is original_facing_groups
+         and type(policy.get('original_facing_groups',False)) is bool
+         and policy.get('original_facing_groups',False) is original_facing_groups
          and before.get('source_ref')==case.source_ref and before.get('source_files')==policy.get('source_files')
          and before.get('recipe')==policy['recipe'] and before.get('frozen_recipe')==policy.get('frozen_recipe')
          and before.get('keys')==policy.get('keys') and type(before.get('keys')) is list
@@ -276,7 +302,9 @@ def zero_prefix_predecessor(case,record,policy,resume,ceiling):
         need(end.get('qualified_metadata_images',{}).get('preserved') is True,
              'Zero predecessor protected image bookend failed')
     cap=report.get('bankCapabilityBeforeStart',{});content={k:v for k,v in cap.items() if k!='sha256'}
-    need(cap.get('source_ref')==case.source_ref and cap.get('bank')==str(case.bank_root) and cap.get('action')==ACTION
+    need(type(cap.get('original_facing_groups',False)) is bool
+         and cap.get('original_facing_groups',False) is original_facing_groups
+         and cap.get('source_ref')==case.source_ref and cap.get('bank')==str(case.bank_root) and cap.get('action')==ACTION
          and cap.get('resident_window')==window.record and cap.get('max_phases')==window.max_phases
          and cap.get('bank_proof')==dict(mode='fresh',phase_begin=0,phase_end=window.max_phases)
          and cap.get('sha256')==hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -293,17 +321,24 @@ def zero_prefix_predecessor(case,record,policy,resume,ceiling):
     return [record,body['progress_snapshot'],body['policy'],body['completion'],body['supervision'],before['resume'],ack_pin]
 
 
-def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,window):
+def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,window,*,original_facing_groups=False):
     """Historical first-prefix closure, followed by at most one closed resume.
 
     The shared loader has already authenticated the latest live bank. Its
     historical first proof is separately immutable and still binds slots0..7;
     it must not be checked against the newer mutable progress file.
     """
+    need(type(original_facing_groups) is bool
+         and original_facing_groups is getattr(case,'original_facing_groups',False)
+         and type(policy.get('original_facing_groups',False)) is bool
+         and policy.get('original_facing_groups',False) is original_facing_groups,
+         'Selected resident original-facing-group policy differs')
     need(policy.get('resident_window')==end.get('resident_window')==window.record,
          'Selected resident phase0 window differs')
     cap=report.get('bankCapabilityBeforeStart',{});content={k:v for k,v in cap.items() if k!='sha256'}
-    need(cap.get('resident_window')==window.record and cap.get('max_phases')==window.max_phases
+    need(type(cap.get('original_facing_groups',False)) is bool
+         and cap.get('original_facing_groups',False) is original_facing_groups
+         and cap.get('resident_window')==window.record and cap.get('max_phases')==window.max_phases
          and cap.get('action')==ACTION and cap.get('bank')==str(case.bank_root) and cap.get('source_ref')==case.source_ref
          and cap.get('bank_proof',{}).get('mode') in ('fresh','parent-closed-fast-checkpoint')
          and cap['bank_proof'].get('phase_begin')==0 and cap['bank_proof'].get('phase_end')==window.max_phases
@@ -324,7 +359,8 @@ def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,w
     live_pin=dict(body['progress_snapshot'],path=str(case.bank_root/ACTION/'progress.json'))
     files=[policy['resume'],row]
     if cap['bank_proof']['mode']=='parent-closed-fast-checkpoint':
-        files.extend(zero_prefix_predecessor(case,cap['bank_proof'].get('parent_closed_proof'),policy,resume,window))
+        mode_options={} if not original_facing_groups else dict(original_facing_groups=True)
+        files.extend(zero_prefix_predecessor(case,cap['bank_proof'].get('parent_closed_proof'),policy,resume,window,**mode_options))
     cooperative=report.get('state')=='YIELDED_FOR_MEMORY'
     need(cooperative is (end.get('yielded_for_memory') is True) and (cooperative or window.max_phases==1),
          'Selected resident closed completion differs')

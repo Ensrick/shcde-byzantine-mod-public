@@ -170,7 +170,7 @@ class AdaptiveExportWorkEnvelopeTests(unittest.TestCase):
         for key in adaptive_export_authority():
             row=adaptive_export_authority();row.pop(key);rows.append(row)
         for field,values in {"maxJobBytes":(True,0,6*subject.GIB+1),
-                "maxResidentBytes":(True,0,3*subject.GIB+1),"maxTimeoutSeconds":(True,math.inf,300.01),
+                "maxResidentBytes":(True,0,4*subject.GIB+1),"maxTimeoutSeconds":(True,math.inf,300.01),
                 "blenderThreads":(True,1,2.),"cyclesAllocationLog":(False,0,1,None)}.items():
             rows.extend(dict(adaptive_export_authority(),**{field:value}) for value in values)
         for row in rows:

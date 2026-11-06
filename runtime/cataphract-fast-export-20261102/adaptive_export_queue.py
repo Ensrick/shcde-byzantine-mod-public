@@ -32,6 +32,7 @@ WORKER_SECONDS=300.
 SOURCES=('adaptive_export_queue.py','action_pilot.py','action_export.py','phase_export.py',
     'supervise.py','resource_safety.py','work_envelope.py','adaptive_memory.py','pressure_gate.py')
 METADATA_SOURCES=('metadata_option.py','native_image_metadata.py','image_headers.py')
+ORIGINAL_GROUP_SOURCES=('original_facing_group.py','hybrid_batch.py')
 
 
 class AdaptiveExportQueueError(RuntimeError): pass
@@ -69,8 +70,10 @@ def production_authority():
     envelope=resource_safety.load_work_envelope(hold)
     need(envelope.profile.schema=='cat-adaptive-export-phase-work-envelope/1',
          'Exact separately authorized adaptive export role required')
+    original_groups=hold.get('originalFacingGroups',False)
+    need(type(original_groups)is bool,'Exact original-facing-groups authority boolean required')
     envelope.validate_pilot('runtime/cataphract-fast-export-20261102/action_export.py',_sha(HERE/'action_export.py'),
-        budget=JOB_BYTES,resident=RESIDENT_BYTES,timeout=WORKER_SECONDS,blender_threads=2,
+        budget=JOB_BYTES,resident=(4*GIB if original_groups else RESIDENT_BYTES),timeout=WORKER_SECONDS,blender_threads=2,
         cycles_allocation_log=True,worker_runtime='blender')
     expected={key:_sha(HERE/name) for key,name in (
         ('policySha256','adaptive_memory.py'),('pressureGateSha256','pressure_gate.py'))}
@@ -78,7 +81,7 @@ def production_authority():
     need(type(adaptive) is dict and set(adaptive)=={'enabled',*expected} and adaptive['enabled'] is True
          and all(adaptive[key]==value for key,value in expected.items()),'Exact adaptive policy/protocol authority required')
     result=dict(workEnvelope=hold['workEnvelope'],adaptiveMemory=adaptive)
-    for key in ('metadataOracle','metadataResult','residentWindow','gpuScheduling'):
+    for key in ('metadataOracle','metadataResult','residentWindow','gpuScheduling','originalFacingGroups'):
         if key in hold:result[key]=hold[key]
     return result
 
@@ -122,7 +125,7 @@ class AdaptiveExportQueue:
     """
     def __init__(self,run_root,*,bank,scratch_root,cache,dll,build_manifest,python,source_ref,action,target_phases,
                  closed_checkpoint_proof=None,max_attempts=8,max_wait_seconds=60.,deadline_seconds=700.,
-                 poll_seconds=.25,action_readback=False,metadata_oracle=None,resident_window=None,
+                 poll_seconds=.25,action_readback=False,metadata_oracle=None,resident_window=None,original_facing_groups=False,
                  supervisor_factory=None,checkpoint_api=None,
                  capability_factory=None,observe_host=None,authority=None,verify_source=None,
                  attempt_context=None,clock=time.perf_counter,sleep=time.sleep,progress=None):
@@ -139,6 +142,9 @@ class AdaptiveExportQueue:
         need(type(action_readback) is bool and (not action_readback or action=='lance_walk'),'Qualified readback action only')
         need(resident_window is None or type(resident_window)is ResidentWindow and resident_window.action==action,
              'Explicit typed resident ceiling for the same action required')
+        need(type(original_facing_groups)is bool and (not original_facing_groups or
+             (action=='lance_walk' and action_readback and resident_window is not None)),
+             'Original groups require explicit resident lance_walk action readback')
         self.run_root=Path(run_root).resolve()
         need(self.run_root.is_relative_to(WORK) and self.run_root!=WORK and not self.run_root.exists(),
              'Fresh owned queue directory below FAST work root required')
@@ -150,6 +156,7 @@ class AdaptiveExportQueue:
         self.metadata_oracle=Path(metadata_oracle).resolve() if metadata_oracle is not None else None
         self._metadata=None
         self.resident_window=self._resident_selection=resident_window
+        self.original_facing_groups=self._original_selection=original_facing_groups
         self._active_resident_window=None
         self._active_requested_phases=ATTEMPT_PHASES
         self.capability_factory=capability_factory or FiniteBankCapability
@@ -184,6 +191,11 @@ class AdaptiveExportQueue:
         authority=self.authority()
         need(authority==self._authority,'Queue role/authority changed')
         need(self.resident_window==self._resident_selection,'Queue resident ceiling selection changed')
+        need(type(self.original_facing_groups)is bool and self.original_facing_groups==self._original_selection,
+             'Queue original-facing-groups selection changed')
+        declared_groups=authority.get('originalFacingGroups',False)
+        need(type(declared_groups)is bool and declared_groups==self.original_facing_groups,
+             'Queue original-facing-groups authority changed')
         need(all(_sha(path)==digest for path,digest in self._sources.items()),'Queue execution source changed')
         self._check_lock()
 
@@ -223,10 +235,13 @@ class AdaptiveExportQueue:
                           attempt_phase_window=None if self._active_resident_window is None else self._active_requested_phases)
         if self._last_admission is not None:
             result['last_admission']=deepcopy(self._last_admission)
+        if self.original_facing_groups:result['original_facing_groups']=True
         return result
 
     def _proof_acceptance(self):
-        return {} if self.resident_window is None else dict(resident_window=self.resident_window)
+        options={} if self.resident_window is None else dict(resident_window=self.resident_window)
+        if self.original_facing_groups:options['original_facing_groups']=True
+        return options
 
     def _load(self):
         if self.proof is None:return None
@@ -299,14 +314,15 @@ class AdaptiveExportQueue:
         self._active_resident_window=(None if self.resident_window is None else
             ResidentWindow(self.action,self._active_requested_phases))
         resident={} if self._active_resident_window is None else dict(resident_window=self._active_resident_window)
+        original={} if not self.original_facing_groups else dict(original_facing_groups=True)
         cap=self.capability_factory(path,bank=self.paths['bank'],out=path/'worker',
             scratch=self.paths['scratch_root']/('attempt_'+str(serial).zfill(4)),cache=self.paths['cache'],
             dll=self.paths['dll'],build_manifest=self.paths['build_manifest'],python=self.paths['python'],
             source_ref=self.source_ref,action=self.action,max_phases=self._active_requested_phases,
             action_readback=self.action_readback,cooperative_memory=True,closed_checkpoint_proof=deepcopy(self.proof),
-            **metadata,**resident)
+            **metadata,**resident,**original)
         factory=self.supervisor_factory or PilotSupervisor
-        supervisor=factory(path,WORKER,cap.args,job_gib=JOB_BYTES/GIB,resident_gib=RESIDENT_BYTES/GIB,
+        supervisor=factory(path,WORKER,cap.args,job_gib=JOB_BYTES/GIB,resident_gib=4 if self.original_facing_groups else RESIDENT_BYTES/GIB,
             timeout=WORKER_SECONDS,blender_threads=2,cycles_allocation_log=True,adaptive_memory=True,bank_capability=cap)
         row=dict(run=str(path),phase_begin=self.done,state='RUNNING',input_proof=deepcopy(self.proof))
         if self._active_resident_window is not None:
@@ -377,6 +393,7 @@ class AdaptiveExportQueue:
 
     def _accept_resident(self,path,report,row,yielded):
         actual=self._active_resident_window
+        original={} if not self.original_facing_groups else dict(original_facing_groups=True)
         need(actual is not None and actual.record==row.get('resident_window')
              and actual.max_phases==self._active_requested_phases==row.get('requested_phases')
              and row.get('phase_begin')==self.done,'Actual resident attempt descriptor changed')
@@ -387,12 +404,12 @@ class AdaptiveExportQueue:
             if ack['checkpoint'] is None:
                 if self.proof is None:
                     self.proof=self.checkpoint_api.mint_yield(path/'CLOSED_ZERO_PREFIX.json',bank=self.paths['bank'],
-                        action=self.action,source_ref=self.source_ref,supervision=path/'SUPERVISION.json',resident_window=actual)
+                        action=self.action,source_ref=self.source_ref,supervision=path/'SUPERVISION.json',resident_window=actual,**original)
                 self._load();self._emit('YIELDED_NO_CREDIT');return True
         # The ACK pin is only a branch hint. Shared mint owns actual END, CIX,
         # source, capability, provisional rows and ACK equality validation.
         proof=self.checkpoint_api.mint(path/'CLOSED_FAST_CHECKPOINT.json',bank=self.paths['bank'],action=self.action,
-            source_ref=self.source_ref,supervision=path/'SUPERVISION.json',resident_window=actual)
+            source_ref=self.source_ref,supervision=path/'SUPERVISION.json',resident_window=actual,**original)
         verified=self.checkpoint_api.load(proof,bank=self.paths['bank'],action=self.action,source_ref=self.source_ref,
             **self._proof_acceptance())
         need(type(verified.done)is int and self.done<verified.done<=self.done+actual.max_phases
@@ -404,7 +421,7 @@ class AdaptiveExportQueue:
 
     def _reload_forecast(self,report):
         # Physical reload uses the full measured WS forecast. The configured
-        #3GiB admission estimate is not a hard WS limit. Commit reload charges
+        # admission estimate is not a hard WS limit. Commit reload charges
         # a NEW full configured Job cap from absent ownership, not a measured
         # or clipped historical peak and never a current-memory credit.
         resident=report.get('maximumObservedParent_peak_ws')
@@ -421,6 +438,9 @@ class AdaptiveExportQueue:
     def run(self):
         need(self.state=='READY','Queue can run only once')
         self._authority=self.authority()  # Before directory, telemetry or worker construction.
+        declared_groups=self._authority.get('originalFacingGroups',False)
+        need(type(declared_groups)is bool and declared_groups==self.original_facing_groups,
+             'Queue original-facing-groups selection differs from exact authority')
         if self.resident_window is None:
             need('residentWindow'not in self._authority,'Resident HOLD requires explicit queue selection')
         else:
@@ -430,7 +450,7 @@ class AdaptiveExportQueue:
             need(declared==self.resident_window,
                  'Queue resident ceiling differs from exact HOLD authority')
         self._metadata_path=self.metadata_oracle
-        names=SOURCES+(METADATA_SOURCES if self.metadata_oracle is not None else ())
+        names=SOURCES+(METADATA_SOURCES if self.metadata_oracle is not None else ())+(ORIGINAL_GROUP_SOURCES if self.original_facing_groups else ())
         self._sources={HERE/name:_sha(HERE/name) for name in names}
         for path in self._sources:self.verify_source(path,self.source_ref)
         if self.metadata_oracle is not None:
@@ -486,6 +506,7 @@ def main(argv=None):
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--metadata-oracle',type=Path)
     parser.add_argument('--resident-max-phases',type=int)
+    parser.add_argument('--original-facing-groups',action='store_true')
     args=vars(parser.parse_args(argv));run=args.pop('run_root')
     maximum=args.pop('resident_max_phases')
     if maximum is not None:

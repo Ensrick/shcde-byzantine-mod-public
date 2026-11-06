@@ -88,6 +88,12 @@ class ClosedFastCheckpoint:
         return deepcopy(self._supervision)
 
     @staticmethod
+    def _layout(policy,original_facing_groups):
+        declared=policy.get('original_facing_groups',False)
+        need(type(original_facing_groups)is bool and type(declared)is bool
+             and declared is original_facing_groups,'Closed FAST original-facing layout differs')
+
+    @staticmethod
     def _sources(rows,source_ref,verify_source):
         need(type(rows) is dict and rows,'Complete FAST execution sources required')
         for relative,row in rows.items():
@@ -97,7 +103,8 @@ class ClosedFastCheckpoint:
             need(all(actual.get(k)==row.get(k) for k in ('bytes','sha256')),'Closed FAST source bytes changed')
 
     @staticmethod
-    def _retired(report,source_ref,bank,action,verify_source,*,yielded=False,resident_window=None):
+    def _retired(report,source_ref,bank,action,verify_source,*,yielded=False,resident_window=None,
+                 original_facing_groups=False):
         need(report.get('schema')=='cat-fast-pilot-supervision/1'
              and type(report.get('pid')) is int and report['pid']>0
              and type(report.get('exitCode')) is int and report['exitCode']==0
@@ -122,6 +129,14 @@ class ClosedFastCheckpoint:
             need(argv.count(flag)==1 and argv[argv.index(flag)+1]==value,'Supervised FAST arguments changed')
         need(argv.count('--resident-phase-commits')==(0 if resident_window is None else 1),
              'Explicit resident supervision flag differs')
+        need(type(original_facing_groups)is bool
+             and argv.count('--original-facing-groups')==(1 if original_facing_groups else 0),
+             'Explicit original-facing supervision flag differs')
+        if original_facing_groups:
+            need(action=='lance_walk' and resident_window is not None and argv.count('--action-readback')==1
+                 and type(report.get('admissionResidentEstimateBytes'))is int
+                 and report['admissionResidentEstimateBytes']==4*2**30,
+                 'Original-facing supervision requires resident readback and4GiB estimate')
         need(argv.count('--cooperative-memory')==1 and argv.count('--out')==1,'Cooperative one-phase worker required')
         sources=report.get('sources');need(type(sources) is list,'Supervisor source pins required')
         by_path={row['path']:row for row in sources}
@@ -133,14 +148,16 @@ class ClosedFastCheckpoint:
         return Path(argv[argv.index('--out')+1]).resolve()
 
     @classmethod
-    def _zero(cls,bank,action,source_ref,supervision,verify_source,*,resident_window=None):
+    def _zero(cls,bank,action,source_ref,supervision,verify_source,*,resident_window=None,
+              original_facing_groups=False):
         import action_export as driver
         bank=Path(bank).resolve();folder=bank/action
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS
              and set(p.name for p in bank.iterdir())=={action} and not (folder/'progress.json').exists(),
              'Zero-credit yield requires no progress or unknown bank files/lock')
         report=driver.pinned(supervision)
-        attempt=cls._retired(report,source_ref,bank,action,verify_source,yielded=True,resident_window=resident_window)
+        layout={} if not original_facing_groups else dict(original_facing_groups=True)
+        attempt=cls._retired(report,source_ref,bank,action,verify_source,yielded=True,resident_window=resident_window,**layout)
         supervisor_root=Path(supervision['path']).parent
         need(attempt.is_relative_to(supervisor_root) and attempt!=supervisor_root,
              'Worker output must belong below its actual supervisor root')
@@ -152,6 +169,7 @@ class ClosedFastCheckpoint:
              dict(complete=True,remaining_owned_resources=0,errors=[]),'Actual zero-owner zero-credit acknowledgment required')
         recipe_pin=driver.pin(folder/'recipe.json');recipe=driver.pinned(recipe_pin)
         policy_pin=driver.pin(attempt/'POLICY.json');policy=driver.pinned(policy_pin)
+        cls._layout(policy,original_facing_groups)
         completion_pin=driver.pin(attempt/'END.json');completion=driver.pinned(completion_pin)
         if resident_window is not None:
             need(policy.get('resident_window')==completion.get('resident_window')==resident_window.record,
@@ -236,7 +254,8 @@ class ClosedFastCheckpoint:
         return result
 
     @classmethod
-    def _resident(cls,folder,keys,item,progress,policy,completion,report,supervision,attempt,window):
+    def _resident(cls,folder,keys,item,progress,policy,completion,report,supervision,attempt,window,
+                  original_facing_groups=False):
         import action_export as driver
         done=progress['phases_done'];begin=completion.get('phase_begin')
         need(type(begin)is int and 0<=begin<done and done-begin<=window.max_phases
@@ -245,6 +264,9 @@ class ClosedFastCheckpoint:
         stop=min(begin+window.max_phases,item['phases'])
         need(completion.get('requested_window_complete')is(done==stop),'Resident requested-window completion differs')
         cap=report.get('bankCapabilityBeforeStart')
+        need(type(cap)is dict and type(cap.get('original_facing_groups',False))is bool
+             and cap.get('original_facing_groups',False)is original_facing_groups,
+             'Resident preSTART original-facing layout differs')
         need(type(cap)is dict and cap.get('resident_window')==window.record
              and cap.get('source_ref')==policy['source_ref'] and cap.get('action')==item['action']
              and cap.get('bank')==str(folder.parent) and cap.get('max_phases')==window.max_phases
@@ -293,7 +315,8 @@ class ClosedFastCheckpoint:
         return files
 
     @classmethod
-    def _inspect(cls,bank,action,source_ref,supervision,verify_source,*,resident_window=None):
+    def _inspect(cls,bank,action,source_ref,supervision,verify_source,*,resident_window=None,
+                 original_facing_groups=False):
         import action_export as driver
         bank=Path(bank).resolve();folder=bank/action
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS
@@ -316,6 +339,7 @@ class ClosedFastCheckpoint:
         frozen=driver.pinned(recipe['frozen_recipe'])
         need(frozen.get('producer_commit')==driver.CORE and frozen.get('action')==item,'Frozen action recipe differs')
         policy=driver.pinned(progress['fast_policy']);completion=driver.pinned(progress['fast_completion'])
+        cls._layout(policy,original_facing_groups)
         need(policy.get('schema')=='cat-fast-action-policy/1' and policy.get('source_ref')==source_ref
              and policy.get('recipe')==recipe_pin and policy.get('frozen_recipe')==recipe['frozen_recipe']
              and policy.get('keys')==list(keys) and policy.get('representation')==recipe.get('representation')=='pbr2x'
@@ -329,7 +353,8 @@ class ClosedFastCheckpoint:
         guard=completion.get('source_guard_after',{})
         need(guard.get(driver.GUARD) is True and guard.get('source')==item,'Closed native source guard required')
         report=driver.pinned(supervision)
-        attempt=cls._retired(report,source_ref,bank,action,verify_source,resident_window=resident_window)
+        layout={} if not original_facing_groups else dict(original_facing_groups=True)
+        attempt=cls._retired(report,source_ref,bank,action,verify_source,resident_window=resident_window,**layout)
         supervisor_root=Path(supervision['path']).parent
         need(attempt.is_relative_to(supervisor_root) and attempt!=supervisor_root,
              'Worker output must belong below its actual supervisor root')
@@ -337,7 +362,7 @@ class ClosedFastCheckpoint:
              and Path(progress['fast_policy']['path']).parent==attempt,'Progress belongs to another supervised attempt')
         resident_files=[]
         if resident_window is not None:
-            resident_files=cls._resident(folder,keys,item,progress,policy,completion,report,supervision,attempt,resident_window)
+            resident_files=cls._resident(folder,keys,item,progress,policy,completion,report,supervision,attempt,resident_window,**layout)
         allowed={'recipe.json','progress.json'}|{key+suffix for key in keys for suffix in
             (('.bin','.bin.idx') if terminal else ('.bin.partial','.idx.partial'))}
         if terminal:
@@ -355,17 +380,24 @@ class ClosedFastCheckpoint:
         return dict(progress=progress,done=done,terminal=terminal,files=files,file_domain=sorted(allowed),recipe=recipe_pin)
 
     @classmethod
-    def mint(cls,path,*,bank,action,source_ref,supervision,verify_source=committed,resident_window=None):
+    def mint(cls,path,*,bank,action,source_ref,supervision,verify_source=committed,resident_window=None,
+             original_facing_groups=False):
+        need(type(original_facing_groups)is bool,'Original-facing proof selection must be an exact bool')
+        layout={} if not original_facing_groups else dict(original_facing_groups=True)
         return cls._mint(path,bank=bank,action=action,source_ref=source_ref,supervision=supervision,
-                         verify_source=verify_source,zero=False,resident_window=resident_window)
+                         verify_source=verify_source,zero=False,resident_window=resident_window,**layout)
 
     @classmethod
-    def mint_yield(cls,path,*,bank,action,source_ref,supervision,verify_source=committed,resident_window=None):
+    def mint_yield(cls,path,*,bank,action,source_ref,supervision,verify_source=committed,resident_window=None,
+                   original_facing_groups=False):
+        need(type(original_facing_groups)is bool,'Original-facing proof selection must be an exact bool')
+        layout={} if not original_facing_groups else dict(original_facing_groups=True)
         return cls._mint(path,bank=bank,action=action,source_ref=source_ref,supervision=supervision,
-                         verify_source=verify_source,zero=True,resident_window=resident_window)
+                         verify_source=verify_source,zero=True,resident_window=resident_window,**layout)
 
     @classmethod
-    def _mint(cls,path,*,bank,action,source_ref,supervision,verify_source,zero,resident_window):
+    def _mint(cls,path,*,bank,action,source_ref,supervision,verify_source,zero,resident_window,
+              original_facing_groups=False):
         import action_export as driver
         path=Path(path).resolve();bank=Path(bank).resolve();supervision=driver.pin(supervision)
         need(path.is_relative_to(WORK) and path!=WORK and not path.is_relative_to(bank),
@@ -373,6 +405,7 @@ class ClosedFastCheckpoint:
         need(resident_window is None or type(resident_window)is ResidentWindow and resident_window.action==action,
              'Typed resident proof window/action required')
         options={} if resident_window is None else dict(resident_window=resident_window)
+        if original_facing_groups:options['original_facing_groups']=True
         inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,supervision,verify_source,**options)
         snapshot=path.with_name(path.name+'.progress.json')
         with snapshot.open('xb') as stream:
@@ -391,7 +424,9 @@ class ClosedFastCheckpoint:
         return driver.pin(path)
 
     @classmethod
-    def load(cls,proof,*,bank,action,source_ref,verify_source=committed,resident_window=None):
+    def load(cls,proof,*,bank,action,source_ref,verify_source=committed,resident_window=None,
+             original_facing_groups=False):
+        need(type(original_facing_groups)is bool,'Original-facing proof selection must be an exact bool')
         import action_export as driver
         need(resident_window is None or type(resident_window)is ResidentWindow,'Typed resident proof acceptance required')
         proof=driver.pin(proof) if not isinstance(proof,dict) else proof
@@ -420,6 +455,7 @@ class ClosedFastCheckpoint:
             need(Path(body['progress_snapshot']['path']).read_bytes()==(bank/action/'progress.json').read_bytes(),
                  'Live progress differs from immutable last-closed snapshot')
         options={} if recorded is None else dict(resident_window=recorded)
+        if original_facing_groups:options['original_facing_groups']=True
         inspected=(cls._zero if zero else cls._inspect)(bank,action,source_ref,body['supervision'],verify_source,**options)
         need(progress==inspected['progress'] and body['prefixes']==progress['prefixes']
              and body['policy']==progress['fast_policy'] and body['completion']==progress['fast_completion']
@@ -438,9 +474,14 @@ class FiniteBankCapability:
     """Canonical worker args and read-only admission proof, rechecked pre-START."""
     def __init__(self,run_root,*,bank,out,scratch,cache,dll,build_manifest,python,source_ref,action,max_phases,
                  prefix_copy_manifest=None,verify_source=committed,action_readback=False,
-                 cooperative_memory=False,closed_checkpoint_proof=None,metadata_oracle=None,resident_window=None):
+                 cooperative_memory=False,closed_checkpoint_proof=None,metadata_oracle=None,resident_window=None,
+                 original_facing_groups=False):
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(resident_window is None or type(resident_window)is ResidentWindow,'Typed resident window required')
+        need(type(original_facing_groups)is bool and (not original_facing_groups or
+             cooperative_memory is True and resident_window is not None and action_readback is True and action=='lance_walk'),
+             'Original-facing groups require cooperative lance_walk resident readback')
+        self.original_facing_groups=self._original_selection=original_facing_groups
         self.resident_window=resident_window
         self._resident_ceiling=None
         if resident_window is None:
@@ -474,14 +515,16 @@ class FiniteBankCapability:
         if self.cooperative_memory:self.args+=('--cooperative-memory',)
         if self.resident_window is not None:self.args+=('--resident-phase-commits',)
         if self.metadata_oracle is not None:self.args+=('--metadata-oracle',str(self.metadata_oracle))
+        if self.original_facing_groups:self.args+=('--original-facing-groups',)
 
     def _bank(self,driver,item):
         bank=self.paths['bank']
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS,'Explicit isolated fast_pilot_banks destination required')
         if self.closed_checkpoint_proof is not None:
+            layout={} if not self.original_facing_groups else dict(original_facing_groups=True)
             closed=ClosedFastCheckpoint.load(self.closed_checkpoint_proof,bank=bank,action=self.action,
                 source_ref=self.source_ref,verify_source=self.verify_source,
-                resident_window=self._resident_ceiling if self.resident_window is not None else None)
+                resident_window=self._resident_ceiling if self.resident_window is not None else None,**layout)
             need(not closed.terminal,'Terminal action proof cannot authorize another worker')
             proof=deepcopy(closed.bank_proof)
             if self.resident_window is not None:proof['phase_end']=min(closed.done+self.maximum,item['phases'])
@@ -523,6 +566,10 @@ class FiniteBankCapability:
 
     def validate(self,run_root,worker,args,budget,timeout):
         hold=resource_safety.require_released_hold()
+        declared=hold.get('originalFacingGroups',False)
+        need(type(self.original_facing_groups)is bool and self.original_facing_groups is self._original_selection
+             and type(declared)is bool and declared is self.original_facing_groups,
+             'Original-facing CLI/HOLD selection differs or changed')
         if self.cooperative_memory:
             need(type(budget)is int and budget==ADAPTIVE_EXPORT_JOB_BYTES,
                  'Exact adaptive-export6GiB Job budget required')
@@ -530,7 +577,8 @@ class FiniteBankCapability:
             need(authority.profile.schema=='cat-adaptive-export-phase-work-envelope/1',
                  'Exact adaptive export role required')
             authority.validate_pilot(WORKER.relative_to(ROOT).as_posix(),hashlib.sha256(WORKER.read_bytes()).hexdigest(),
-                budget=budget,resident=3*2**30,timeout=timeout,blender_threads=2,bank_capability=self,cycles_allocation_log=True)
+                budget=budget,resident=(4 if self.original_facing_groups else 3)*2**30,
+                timeout=timeout,blender_threads=2,bank_capability=self,cycles_allocation_log=True)
             if self.resident_window is not None:
                 ceiling=self.resident_window.authorize(hold)
                 need(self._resident_ceiling is None or self._resident_ceiling==ceiling,
@@ -538,6 +586,8 @@ class FiniteBankCapability:
                 self._resident_ceiling=ceiling
         need(Path(run_root).resolve()==self.run and Path(worker).resolve()==WORKER and tuple(args)==self.args,
              'Finite capability authorizes only its exact action_export worker and canonical arguments')
+        need(self.args.count('--original-facing-groups')==(1 if self.original_facing_groups else 0),
+             'Original-facing selection differs from canonical worker arguments')
         metadata_flag='--metadata-oracle'
         need((self.metadata_oracle is None and metadata_flag not in self.args) or
              (isinstance(self.metadata_oracle,Path) and self.metadata_oracle.resolve()==self.metadata_oracle
@@ -563,6 +613,9 @@ class FiniteBankCapability:
         if self.cooperative_memory:
             sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
                 ('work_envelope.py','adaptive_memory.py','pressure_gate.py'))
+        if self.original_facing_groups:
+            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
+                ('original_facing_group.py','hybrid_batch.py'))
         metadata_proof=None
         if self.metadata_oracle is not None:
             from metadata_option import MetadataOption
@@ -613,6 +666,7 @@ class FiniteBankCapability:
         if metadata_proof is not None:body['qualified_metadata']=metadata_proof
         if self.resident_window is not None:
             body.update(resident_window=self.resident_window.record,resident_window_ceiling=self._resident_ceiling.record)
+        if self.original_facing_groups:body['original_facing_groups']=True
         body['sha256']=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         return body
 
@@ -629,6 +683,7 @@ def main(argv=None):
     parser.add_argument('--closed-checkpoint-proof',type=Path)
     parser.add_argument('--metadata-oracle',type=Path)
     parser.add_argument('--resident-phase-commits',action='store_true')
+    parser.add_argument('--original-facing-groups',action='store_true')
     parser.add_argument('--job-gib',type=float);parser.add_argument('--timeout',type=float)
     args=parser.parse_args(argv)
     resource_safety.require_released_hold()
@@ -637,9 +692,10 @@ def main(argv=None):
                 'source_ref','action','max_phases','prefix_copy_manifest','action_readback',
                 'cooperative_memory','closed_checkpoint_proof','metadata_oracle')}
     if args.resident_phase_commits:options['resident_window']=ResidentWindow(args.action,args.max_phases)
+    if args.original_facing_groups:options['original_facing_groups']=True
     capability=FiniteBankCapability(args.run_root,**options)
     timeout=args.timeout if args.timeout is not None else 300. if args.cooperative_memory else 600.
-    modes={} if not args.cooperative_memory else dict(adaptive_memory=True,resident_gib=3,
+    modes={} if not args.cooperative_memory else dict(adaptive_memory=True,resident_gib=4 if args.original_facing_groups else 3,
         blender_threads=2,cycles_allocation_log=True)
     job_gib=args.job_gib if args.job_gib is not None else (6. if args.cooperative_memory else 5.25)
     result=PilotSupervisor(args.run_root,WORKER,capability.args,job_gib=job_gib,timeout=timeout,

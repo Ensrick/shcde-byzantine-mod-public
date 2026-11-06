@@ -79,13 +79,20 @@ class _Pool:
 
     def __init__(self, item, scratch, *, selected=None, prepared=None, encoder=None,
                  max_contexts=8, max_pixels=1024*1024, tile_width=1024,
-                 stage=None, verify_reuse=False, catalog_factory=None):
+                 stage=None, verify_reuse=False, catalog_factory=None, plan_policy=None):
         if (type(max_contexts) is not int or not 1 <= max_contexts <= 32
                 or type(max_pixels) is not int or not 1 <= max_pixels <= 1024*1024
                 or type(tile_width) is not int or not 64 <= tile_width <= 2048
                 or not callable(encoder) or type(verify_reuse) is not bool
                 or (catalog_factory is not None and not callable(catalog_factory))):
             raise ValueError("Explicit encoder,1..32 contexts and at most1Mi film pixels required")
+        if plan_policy is not None:
+            from original_facing_group import OriginalFacingGroupPlanner
+            if (plan_policy is not OriginalFacingGroupPlanner or self.full_source is not True
+                    or max_contexts != 30 or max_pixels != 1024*1024
+                    or catalog_factory is not None and catalog_factory is not SourceRenderCatalog):
+                raise ValueError("Original plan policy requires full source,30 contexts and1Mi pixels")
+        self.plan_policy = plan_policy
         self.max_contexts, self.max_pixels, self.tile_width = max_contexts, max_pixels, tile_width
         self.encode, self.stage, self.verify_reuse = encoder, stage or (lambda *a, **k: None), verify_reuse
         if self.full_source:
@@ -804,6 +811,14 @@ class _Pool:
         return self._stream(consume, mode=mode, requested=requested, encoded=False)
 
     def _stream(self, consume, *, mode, requested, encoded, plan_indices=None, field_observer=None, plan_validator=None):
+        plan_policy = getattr(self, "plan_policy", None)
+        if plan_policy is not None:
+            from original_facing_group import OriginalFacingGroupPlanner
+            if (plan_policy is not OriginalFacingGroupPlanner or self.full_source is not True
+                    or self.max_contexts != 30 or self.max_pixels != 1024*1024
+                    or type(self.render_catalog) is not SourceRenderCatalog
+                    or mode != "pbr2x" or requested is not None or plan_indices is not None):
+                raise ValueError("Original plan policy requires the complete source PBR2x stream")
         if (plan_indices is not None and (requested is not None or type(plan_indices) is not tuple
                 or not plan_indices or any(type(value) is not int or value < 0 for value in plan_indices)
                 or len(set(plan_indices)) != len(plan_indices))):
@@ -824,11 +839,18 @@ class _Pool:
         camera, saved_layout = PixelScale(self), None
         saved_mute, reports, count = self.fields.mute, [], 0
         pool_seconds = encode_seconds = consume_seconds = 0.
+        schedule = None
         try:
             camera.set(2)
             high_boxes = self._boxes(entries)
-            plans = plan_batches(high_boxes, width=self.tile_width, max_pixels=self.max_pixels,
-                                 max_entries=self.max_contexts)
+            if plan_policy is None:
+                plans = plan_batches(high_boxes, width=self.tile_width, max_pixels=self.max_pixels,
+                                     max_entries=self.max_contexts)
+            else:
+                schedule = plan_policy(self.render_keys, self.entry_views, high_boxes, plan_batches,
+                    full_source=self.full_source, mode=mode, max_contexts=self.max_contexts,
+                    max_pixels=self.max_pixels)
+                plans = schedule.plans
             # No pool clones/material copies precede the actual film/layout proof.
             if any(plan.pixels > self.max_pixels or len(plan.placements) > self.max_contexts for plan in plans):
                 raise RuntimeError("Native pool preflight bounds failed")
@@ -911,8 +933,11 @@ class _Pool:
                     for light in slot["lights"]:
                         light.hide_render = True
                 self.stage("after_pool_release", released_rasters=True, persistent_slots=True, **self.stats())
-            return dict(views=count, mode=mode, batches=reports, pool_stage_seconds=pool_seconds,
-                        synchronous_encode_seconds=encode_seconds, sink_callback_seconds=consume_seconds, **self.stats())
+            result = dict(views=count, mode=mode, batches=reports, pool_stage_seconds=pool_seconds,
+                          synchronous_encode_seconds=encode_seconds, sink_callback_seconds=consume_seconds, **self.stats())
+            if schedule is not None:
+                result["plan_policy"] = schedule.record()
+            return result
         finally:
             for mesh, colors, _ in self.tile_geometry.values():
                 for index, material in enumerate(colors):
