@@ -68,7 +68,10 @@ class ResidentWindow:
         return cls(record['action'],record['maxPhases'])
 
     def authorize(self,hold):
-        need(ResidentWindow.read(hold.get('residentWindow'))==self,'Exact released resident window authority required')
+        ceiling=ResidentWindow.read(hold.get('residentWindow'))
+        need(ceiling.action==self.action and self.max_phases<=ceiling.max_phases,
+             'Resident request exceeds its exact released action/window ceiling')
+        return ceiling
 
 
 class ClosedFastCheckpoint:
@@ -438,6 +441,7 @@ class FiniteBankCapability:
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(resident_window is None or type(resident_window)is ResidentWindow,'Typed resident window required')
         self.resident_window=resident_window
+        self._resident_ceiling=None
         if resident_window is None:
             need(type(max_phases) is int and 1<=max_phases<=4,'Only an explicit1..4-phase pilot is permitted')
         else:need(type(max_phases)is int and action==resident_window.action and max_phases==resident_window.max_phases,
@@ -475,7 +479,8 @@ class FiniteBankCapability:
         need(bank.is_relative_to(PILOT_BANKS) and bank!=PILOT_BANKS,'Explicit isolated fast_pilot_banks destination required')
         if self.closed_checkpoint_proof is not None:
             closed=ClosedFastCheckpoint.load(self.closed_checkpoint_proof,bank=bank,action=self.action,
-                source_ref=self.source_ref,verify_source=self.verify_source,resident_window=self.resident_window)
+                source_ref=self.source_ref,verify_source=self.verify_source,
+                resident_window=self._resident_ceiling if self.resident_window is not None else None)
             need(not closed.terminal,'Terminal action proof cannot authorize another worker')
             proof=deepcopy(closed.bank_proof)
             if self.resident_window is not None:proof['phase_end']=min(closed.done+self.maximum,item['phases'])
@@ -523,7 +528,11 @@ class FiniteBankCapability:
                  'Exact adaptive export role required')
             authority.validate_pilot(WORKER.relative_to(ROOT).as_posix(),hashlib.sha256(WORKER.read_bytes()).hexdigest(),
                 budget=budget,resident=3*2**30,timeout=timeout,blender_threads=2,bank_capability=self,cycles_allocation_log=True)
-            if self.resident_window is not None:self.resident_window.authorize(hold)
+            if self.resident_window is not None:
+                ceiling=self.resident_window.authorize(hold)
+                need(self._resident_ceiling is None or self._resident_ceiling==ceiling,
+                     'Resident action/window ceiling changed during admission')
+                self._resident_ceiling=ceiling
         need(Path(run_root).resolve()==self.run and Path(worker).resolve()==WORKER and tuple(args)==self.args,
              'Finite capability authorizes only its exact action_export worker and canonical arguments')
         metadata_flag='--metadata-oracle'
@@ -598,7 +607,8 @@ class FiniteBankCapability:
             timeoutSeconds=timeout,native_build=[value.hex() for value in build],
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
         if metadata_proof is not None:body['qualified_metadata']=metadata_proof
-        if self.resident_window is not None:body['resident_window']=self.resident_window.record
+        if self.resident_window is not None:
+            body.update(resident_window=self.resident_window.record,resident_window_ceiling=self._resident_ceiling.record)
         body['sha256']=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         return body
 

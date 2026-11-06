@@ -295,16 +295,28 @@ class PilotSupervisor:
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
         contract = None
         if export:
-            from action_pilot import FiniteBankCapability
+            from action_pilot import FiniteBankCapability,ResidentWindow
             cap = self.bank_capability
+            window=getattr(cap,'resident_window',None)
             if (type(cap) is not FiniteBankCapability or getattr(cap, 'cooperative_memory', None) is not True
-                    or type(getattr(cap, 'maximum', None)) is not int or cap.maximum != 1
+                    or type(getattr(cap, 'maximum', None)) is not int
                     or tuple(self.args) != cap.args or '--cooperative-memory' not in self.args):
                 raise ValueError('Exact typed cooperative single-phase capability required')
+            ceiling=None
+            if window is None:
+                if cap.maximum!=1 or '--resident-phase-commits'in self.args or 'residentWindow'in hold:
+                    raise ValueError('Ordinary cooperative export requires one phase and no resident authority')
+            else:
+                if (type(window)is not ResidentWindow or window.action!=cap.action or window.max_phases!=cap.maximum
+                        or self.args.count('--resident-phase-commits')!=1
+                        or self.args[self.args.index('--max-phases')+1]!=str(cap.maximum)):
+                    raise ValueError('Exact typed resident capability/worker window required')
+                ceiling=window.authorize(hold)
             # Full validate() remains at the pristine pre-START boundaries. Its
             # output/bank immutability rules cannot be applied after valid writes.
             contract = (id(cap), cap.args, cap.maximum, cap.cooperative_memory,
                         str(cap.closed_checkpoint_proof))
+            if window is not None:contract+=(window.action,window.max_phases,ceiling.max_phases)
         if not (tiny or export) or self.physical_prestart_credit:
             raise ValueError('Adaptive memory requires an exact reviewed finite role')
         self._adaptive_export = export

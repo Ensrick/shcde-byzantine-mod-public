@@ -302,13 +302,18 @@ class ResidentTests(unittest.TestCase):
                 with self.subTest(declared=declared):
                     hold.pop('residentWindow',None)
                     if declared is not None:hold['residentWindow']=declared
-                    with self.assertRaisesRegex(RuntimeError,'window CLI/HOLD'):
+                    with self.assertRaisesRegex(RuntimeError,'window ceiling'):
                         subject.authorize_cooperative_memory(resident_phase_commits=True,
                             action=self.item['action'],max_phases=2)
             self.assertEqual(calls,[])
             hold['residentWindow']=descriptor;before=json.loads(json.dumps(hold));environment=dict(os.environ)
             subject.authorize_cooperative_memory(resident_phase_commits=True,action=self.item['action'],max_phases=2)
             self.assertEqual(hold,before);self.assertEqual(dict(os.environ),environment);self.assertEqual(len(calls),1)
+            hold['residentWindow']=dict(descriptor,maxPhases=3)
+            self.assertEqual(subject.authorize_cooperative_memory(resident_phase_commits=True,
+                action=self.item['action'],max_phases=2),hold['residentWindow'])
+            with self.assertRaisesRegex(RuntimeError,'window ceiling'):
+                subject.authorize_cooperative_memory(resident_phase_commits=True,action=self.item['action'],max_phases=4)
             with self.assertRaisesRegex(RuntimeError,'explicit worker selection'):subject.authorize_cooperative_memory()
 
     def test_resident_window_is_forwarded_and_renewed_before_assets(self):
@@ -318,8 +323,8 @@ class ResidentTests(unittest.TestCase):
         def start(path):hold['residentWindow']['maxPhases']=3
         with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}):
             with patch.dict(sys.modules,resource_safety=safety,material_probe=SimpleNamespace(await_start=start)):
-                with self.assertRaisesRegex(RuntimeError,'window CLI/HOLD'):subject.main(args)
-        self.assertEqual(len(calls),1);self.assertFalse(self.bank.exists());self.assertEqual(self.captures,[])
+                with self.assertRaisesRegex(RuntimeError,'ceiling changed after initial'):subject.main(args)
+        self.assertEqual(len(calls),2);self.assertFalse(self.bank.exists());self.assertEqual(self.captures,[])
 
     def finalizer(self,value,events,*,fail=False):
         owner=self

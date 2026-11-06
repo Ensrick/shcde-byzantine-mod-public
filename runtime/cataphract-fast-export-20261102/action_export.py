@@ -184,8 +184,10 @@ def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
     if resident_phase_commits:
         expected_window=resident_window(action,max_phases);declared_window=hold.get('residentWindow')
         need(type(declared_window) is dict and set(declared_window)==set(expected_window)
-             and type(declared_window.get('maxPhases')) is int and declared_window==expected_window,
-             'Exact resident window CLI/HOLD authority required')
+             and declared_window.get('action')==expected_window['action']
+             and type(declared_window.get('maxPhases')) is int
+             and expected_window['maxPhases']<=declared_window['maxPhases']<=COUNTS[action],
+             'Resident request must fit exact action-bounded HOLD window ceiling')
     else:need('residentWindow' not in hold,'Resident window requires explicit worker selection')
     declared=hold.get('actionReadback',False)
     need(type(action_readback) is bool and type(declared) is bool and action_readback==declared,
@@ -206,6 +208,7 @@ def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
     need(type(authority) is dict and set(authority)=={'enabled',*expected}
          and authority.get('enabled') is True and all(authority.get(key)==value for key,value in expected.items()),
          'Exact cooperative memory HOLD source authority required')
+    return dict(declared_window)if resident_phase_commits else None
 
 
 def validate_scratch(value,bank):
@@ -633,12 +636,14 @@ def main(argv=None):
     if args.resident_phase_commits:
         authority_options.update(resident_phase_commits=True,action=args.action,max_phases=args.max_phases)
     if args.metadata_oracle is not None:authority_options['metadata_oracle']=args.metadata_oracle
-    if args.cooperative_memory:authorize_cooperative_memory(**authority_options)
+    resident_authority=authorize_cooperative_memory(**authority_options)if args.cooperative_memory else None
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
     pressure_gate=None
     if args.cooperative_memory:
-        authorize_cooperative_memory(**authority_options)  # Renew before importing bpy/preparing actors.
+        current_authority=authorize_cooperative_memory(**authority_options)  # Renew before assets.
+        if args.resident_phase_commits:
+            need(current_authority==resident_authority,'Resident window ceiling changed after initial authority')
         from pressure_gate import PressureGate,_read
         pressure_gate=PressureGate.from_start(args.start_token)
         need(_read(pressure_gate.token)[0].get('jobCommitLimitBytes')==ADAPTIVE_JOB_BYTES,
@@ -735,6 +740,9 @@ def main(argv=None):
             return snapshot
     executed_sources=ExecutedHelperWitness(pins)
     def verify(stage):
+        if args.resident_phase_commits:
+            need(authorize_cooperative_memory(**authority_options)==resident_authority,
+                 'Resident window ceiling changed during the worker session')
         execution.verify(stage);reference.frozen_sources(recipe);verify_build(args.dll,args.build_manifest)
         loaded=[Path(m.__file__) for m in list(sys.modules.values()) if isinstance(getattr(m,'__file__',None),str)
                 and Path(m.__file__).is_relative_to(ROOT) and Path(m.__file__).suffix=='.py']

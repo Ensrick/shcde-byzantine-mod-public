@@ -103,7 +103,8 @@ class ResidentCapabilityTests(unittest.TestCase):
 
     def test_resident_hold_window_and_canonical_arguments_are_rechecked(self):
         window=self.window();window.authorize(dict(residentWindow=window.record))
-        for value in (None,dict(action='mace_rest',maxPhases=3),dict(action='lance_walk',maxPhases=2)):
+        self.assertEqual(window.authorize(dict(residentWindow=self.window(3).record)),self.window(3))
+        for value in (None,dict(action='mace_rest',maxPhases=1),dict(action='lance_walk',maxPhases=2)):
             with self.subTest(value=value),self.assertRaises(ValueError):window.authorize(dict(residentWindow=value))
         with self.assertRaises(ValueError):self.window(1).authorize(dict(residentWindow=dict(action='mace_rest',maxPhases=True)))
         with self.assertRaises(ValueError):window.authorize(dict(residentWindow=dict(window.record,extra=True)))

@@ -1,8 +1,8 @@
 """Actual finite single-action export qualification with cooperative retirement.
 
-Each attempt runs the real action worker for ONE complete phase. This bounds
-qualification only: a future resident worker/window adapter must avoid1504 cold
-Blender starts before this can represent a full-unit production design. The
+By default each attempt requests one complete phase. An explicit typed resident
+ceiling permits a bounded same-action window in one worker, with a smaller
+actual request after a closed-prefix yield. Full-unit routing is pending. The
 shared checkpoint owner authenticates bank bytes; this controller never repairs
 locks, changes art settings, or releases the desktop-safety HOLD.
 """
@@ -78,7 +78,7 @@ def production_authority():
     need(type(adaptive) is dict and set(adaptive)=={'enabled',*expected} and adaptive['enabled'] is True
          and all(adaptive[key]==value for key,value in expected.items()),'Exact adaptive policy/protocol authority required')
     result=dict(workEnvelope=hold['workEnvelope'],adaptiveMemory=adaptive)
-    for key in ('metadataOracle','metadataResult'):
+    for key in ('metadataOracle','metadataResult','residentWindow','gpuScheduling'):
         if key in hold:result[key]=hold[key]
     return result
 
@@ -122,10 +122,11 @@ class AdaptiveExportQueue:
     """
     def __init__(self,run_root,*,bank,scratch_root,cache,dll,build_manifest,python,source_ref,action,target_phases,
                  closed_checkpoint_proof=None,max_attempts=8,max_wait_seconds=60.,deadline_seconds=700.,
-                 poll_seconds=.25,action_readback=False,metadata_oracle=None,supervisor_factory=None,checkpoint_api=None,
+                 poll_seconds=.25,action_readback=False,metadata_oracle=None,resident_window=None,
+                 supervisor_factory=None,checkpoint_api=None,
                  capability_factory=None,observe_host=None,authority=None,verify_source=None,
                  attempt_context=None,clock=time.perf_counter,sleep=time.sleep,progress=None):
-        from action_pilot import FiniteBankCapability,committed
+        from action_pilot import FiniteBankCapability,ResidentWindow,committed
         from action_export import COUNTS
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(action in COUNTS and type(target_phases) is int and 1<=target_phases<=COUNTS[action],
@@ -136,6 +137,8 @@ class AdaptiveExportQueue:
             need(type(value) in (int,float) and math.isfinite(value) and 0<value<=limit,'Invalid '+name)
         need(poll_seconds>=.1,'Polling interval must be at least100ms')
         need(type(action_readback) is bool and (not action_readback or action=='lance_walk'),'Qualified readback action only')
+        need(resident_window is None or type(resident_window)is ResidentWindow and resident_window.action==action,
+             'Explicit typed resident ceiling for the same action required')
         self.run_root=Path(run_root).resolve()
         need(self.run_root.is_relative_to(WORK) and self.run_root!=WORK and not self.run_root.exists(),
              'Fresh owned queue directory below FAST work root required')
@@ -146,6 +149,9 @@ class AdaptiveExportQueue:
         self.poll_seconds,self.action_readback=poll_seconds,action_readback
         self.metadata_oracle=Path(metadata_oracle).resolve() if metadata_oracle is not None else None
         self._metadata=None
+        self.resident_window=self._resident_selection=resident_window
+        self._active_resident_window=None
+        self._active_requested_phases=ATTEMPT_PHASES
         self.capability_factory=capability_factory or FiniteBankCapability
         self.supervisor_factory,self.checkpoint_api=supervisor_factory,checkpoint_api
         self.observe_host,self.authority,self.verify_source=observe_host,authority or production_authority,verify_source or committed
@@ -176,6 +182,7 @@ class AdaptiveExportQueue:
     def _check(self):
         authority=self.authority()
         need(authority==self._authority,'Queue role/authority changed')
+        need(self.resident_window==self._resident_selection,'Queue resident ceiling selection changed')
         need(all(_sha(path)==digest for path,digest in self._sources.items()),'Queue execution source changed')
         self._check_lock()
 
@@ -210,11 +217,18 @@ class AdaptiveExportQueue:
             qualification_only=True,resident_multiphase_worker_pending=True,full17action_routing_pending=True)
         if self._metadata is not None:
             result.update(metadata_oracle=str(self._metadata_path),metadata_reference_files=deepcopy(self._metadata_files))
+        if self.resident_window is not None:
+            result.update(resident_window_ceiling=self.resident_window.record,resident_phase_commits=True,
+                          attempt_phase_window=None if self._active_resident_window is None else self._active_requested_phases)
         return result
+
+    def _proof_acceptance(self):
+        return {} if self.resident_window is None else dict(resident_window=self.resident_window)
 
     def _load(self):
         if self.proof is None:return None
-        value=self.checkpoint_api.load(deepcopy(self.proof),bank=self.paths['bank'],action=self.action,source_ref=self.source_ref)
+        value=self.checkpoint_api.load(deepcopy(self.proof),bank=self.paths['bank'],action=self.action,
+            source_ref=self.source_ref,**self._proof_acceptance())
         need(type(value.done) is int and value.done==self.done,'Last closed phase prefix changed')
         return value
 
@@ -253,22 +267,30 @@ class AdaptiveExportQueue:
         finally:self.wait_seconds+=self._now()-began
 
     def _attempt(self):
-        from action_pilot import WORKER
+        from action_pilot import ResidentWindow,WORKER
         from supervise import PilotSupervisor
         self._load();self._check()
         self._check_metadata('before_queue_attempt')
         serial=len(self.attempts)+1
         path=self.run_root/('attempt_'+str(serial).zfill(4))
         metadata={} if self.metadata_oracle is None else dict(metadata_oracle=self.metadata_oracle)
+        self._active_requested_phases=(ATTEMPT_PHASES if self.resident_window is None else
+            min(self.resident_window.max_phases,self.target-self.done))
+        self._active_resident_window=(None if self.resident_window is None else
+            ResidentWindow(self.action,self._active_requested_phases))
+        resident={} if self._active_resident_window is None else dict(resident_window=self._active_resident_window)
         cap=self.capability_factory(path,bank=self.paths['bank'],out=path/'worker',
             scratch=self.paths['scratch_root']/('attempt_'+str(serial).zfill(4)),cache=self.paths['cache'],
             dll=self.paths['dll'],build_manifest=self.paths['build_manifest'],python=self.paths['python'],
-            source_ref=self.source_ref,action=self.action,max_phases=ATTEMPT_PHASES,
-            action_readback=self.action_readback,cooperative_memory=True,closed_checkpoint_proof=deepcopy(self.proof),**metadata)
+            source_ref=self.source_ref,action=self.action,max_phases=self._active_requested_phases,
+            action_readback=self.action_readback,cooperative_memory=True,closed_checkpoint_proof=deepcopy(self.proof),
+            **metadata,**resident)
         factory=self.supervisor_factory or PilotSupervisor
         supervisor=factory(path,WORKER,cap.args,job_gib=JOB_BYTES/GIB,resident_gib=RESIDENT_BYTES/GIB,
             timeout=WORKER_SECONDS,blender_threads=2,cycles_allocation_log=True,adaptive_memory=True,bank_capability=cap)
         row=dict(run=str(path),phase_begin=self.done,state='RUNNING',input_proof=deepcopy(self.proof))
+        if self._active_resident_window is not None:
+            row.update(requested_phases=self._active_requested_phases,resident_window=self._active_resident_window.record)
         self.attempts.append(row);self._emit('RUNNING',run=str(path))
         self._closure_pending=True
         with _StopRelay(self,path),self.attempt_context(supervisor,path):report=supervisor.run_pilot()
@@ -316,6 +338,7 @@ class AdaptiveExportQueue:
         self._check()
         self._check_metadata('before_queue_credit')
         self._reload_forecast(report)
+        if self.resident_window is not None:return self._accept_resident(path,report,row,yielded)
         if yielded:
             if self.proof is None:
                 # Shared authority owns zero-prefix provenance too; never clear
@@ -328,6 +351,33 @@ class AdaptiveExportQueue:
         verified=self.checkpoint_api.load(proof,bank=self.paths['bank'],action=self.action,source_ref=self.source_ref)
         need(type(verified.done) is int and verified.done==self.done+ATTEMPT_PHASES and verified.done<=self.target,
              'One verified complete phase per attempt required')
+        self.proof,self.done=deepcopy(verified.pin),verified.done
+        row['closed_checkpoint_proof']=deepcopy(self.proof)
+        self._emit('CHECKPOINTED');return True
+
+    def _accept_resident(self,path,report,row,yielded):
+        actual=self._active_resident_window
+        need(actual is not None and actual.record==row.get('resident_window')
+             and actual.max_phases==self._active_requested_phases==row.get('requested_phases')
+             and row.get('phase_begin')==self.done,'Actual resident attempt descriptor changed')
+        if yielded:
+            adaptive=report.get('adaptiveMemory')
+            ack=adaptive.get('acknowledgment') if type(adaptive)is dict else None
+            need(type(ack)is dict and 'checkpoint'in ack,'Authenticated resident cleanup checkpoint hint required')
+            if ack['checkpoint'] is None:
+                if self.proof is None:
+                    self.proof=self.checkpoint_api.mint_yield(path/'CLOSED_ZERO_PREFIX.json',bank=self.paths['bank'],
+                        action=self.action,source_ref=self.source_ref,supervision=path/'SUPERVISION.json',resident_window=actual)
+                self._load();self._emit('YIELDED_NO_CREDIT');return True
+        # The ACK pin is only a branch hint. Shared mint owns actual END, CIX,
+        # source, capability, provisional rows and ACK equality validation.
+        proof=self.checkpoint_api.mint(path/'CLOSED_FAST_CHECKPOINT.json',bank=self.paths['bank'],action=self.action,
+            source_ref=self.source_ref,supervision=path/'SUPERVISION.json',resident_window=actual)
+        verified=self.checkpoint_api.load(proof,bank=self.paths['bank'],action=self.action,source_ref=self.source_ref,
+            **self._proof_acceptance())
+        need(type(verified.done)is int and self.done<verified.done<=self.done+actual.max_phases
+             and verified.done<=self.target and (yielded or verified.done==self.done+actual.max_phases),
+             'Verified resident prefix must match the actual requested window')
         self.proof,self.done=deepcopy(verified.pin),verified.done
         row['closed_checkpoint_proof']=deepcopy(self.proof)
         self._emit('CHECKPOINTED');return True
@@ -351,6 +401,14 @@ class AdaptiveExportQueue:
     def run(self):
         need(self.state=='READY','Queue can run only once')
         self._authority=self.authority()  # Before directory, telemetry or worker construction.
+        if self.resident_window is None:
+            need('residentWindow'not in self._authority,'Resident HOLD requires explicit queue selection')
+        else:
+            try:declared=type(self.resident_window).read(self._authority.get('residentWindow'))
+            except ValueError as error:
+                raise AdaptiveExportQueueError('Invalid typed resident ceiling in HOLD authority') from error
+            need(declared==self.resident_window,
+                 'Queue resident ceiling differs from exact HOLD authority')
         self._metadata_path=self.metadata_oracle
         names=SOURCES+(METADATA_SOURCES if self.metadata_oracle is not None else ())
         self._sources={HERE/name:_sha(HERE/name) for name in names}
@@ -367,7 +425,8 @@ class AdaptiveExportQueue:
             from action_pilot import ClosedFastCheckpoint
             self.checkpoint_api=ClosedFastCheckpoint
         if self.proof is not None:
-            initial=self.checkpoint_api.load(self.proof,bank=self.paths['bank'],action=self.action,source_ref=self.source_ref)
+            initial=self.checkpoint_api.load(self.proof,bank=self.paths['bank'],action=self.action,source_ref=self.source_ref,
+                **self._proof_acceptance())
             need(type(initial.done) is int and 0<=initial.done<=self.target,'Initial closed prefix exceeds target')
             self.proof,self.done=deepcopy(initial.pin),initial.done
             self._reload_forecast(initial.supervision)
@@ -406,7 +465,12 @@ def main(argv=None):
     parser.add_argument('--deadline-seconds',type=float,default=700.)
     parser.add_argument('--action-readback',action='store_true')
     parser.add_argument('--metadata-oracle',type=Path)
+    parser.add_argument('--resident-max-phases',type=int)
     args=vars(parser.parse_args(argv));run=args.pop('run_root')
+    maximum=args.pop('resident_max_phases')
+    if maximum is not None:
+        from action_pilot import ResidentWindow
+        args['resident_window']=ResidentWindow(args['action'],maximum)
     result=AdaptiveExportQueue(run,progress=lambda event:print(json.dumps(event),flush=True),**args).run()
     print(json.dumps(result),flush=True)
     return 0 if result['complete'] else 1

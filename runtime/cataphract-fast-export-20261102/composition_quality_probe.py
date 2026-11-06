@@ -279,9 +279,11 @@ def validate_comparison(report, manifests):
 
 
 class QualityRun:
-    def __init__(self, overlay, output, checkpoint, *, spawn=subprocess.Popen, tools=verify_tools, permit=lambda: None):
+    def __init__(self, overlay, output, checkpoint, *, spawn=subprocess.Popen, tools=verify_tools, permit=lambda: None, comparison_validator=None):
         self.overlay, self.output, self.checkpoint = overlay, output, checkpoint
         self.spawn, self.tools, self.permit = spawn, tools, permit
+        self.comparison_validator = validate_comparison if comparison_validator is None else comparison_validator
+        need(callable(self.comparison_validator), "Explicit comparison validator required")
 
     def run(self):
         result = dict(schema="cat-actor-composition-quality/1", complete=False, errors=[], cleanup_errors=[],
@@ -317,7 +319,7 @@ class QualityRun:
             report = read_json(self.output/"COMPARISON.json")
             result["comparison"] = report  # Preserve failed metrics; never substitute a Python composition verdict.
             need(child.returncode == 0, "C# comparator failed/refused")
-            validate_comparison(report, manifests)
+            self.comparison_validator(report, manifests)
             result["finite_overlay_quality_passed"] = True
         except BaseException as error:
             result["errors"].append(repr(error))
@@ -358,6 +360,7 @@ def parse_args(argv=None):
     parser.add_argument("--source-ref", required=True)
     parser.add_argument("--start-token", type=Path, required=True)
     parser.add_argument("--ordinary-baseline", action="store_true")
+    parser.add_argument("--actual-phase0-bank", action="store_true")
     return parser.parse_args(argv)
 
 
@@ -367,17 +370,28 @@ def validate_comparison_mode(hold, ordinary):
         "CLI comparison mode must match explicit HOLD ordinaryBaselineDiagnostic authority")
 
 
+def validate_actual_phase_mode(hold, actual, ordinary):
+    mode = hold.get("actualPhase0BankDiagnostic", False)
+    need(type(mode) is bool and type(actual) is bool and mode is actual and not (actual and ordinary),
+        "CLI phase0 mode must match exact HOLD and excludes ordinary-baseline mode")
+
+
 def main():
     args = parse_args()
     hold = authorize()  # No START/input/native/output activity under another stage or an active HOLD.
     validate_comparison_mode(hold, args.ordinary_baseline)
-    recipe = QualityCaseRecipe.from_hold(hold)
+    validate_actual_phase_mode(hold, args.actual_phase0_bank, args.ordinary_baseline)
+    recipe = None if args.actual_phase0_bank else QualityCaseRecipe.from_hold(hold)
     need(sys.flags.isolated == 1 and sys.dont_write_bytecode, "Fixed Python -I -B supervisor runtime required")
     from hybrid_batch_probe import pin_sources, current_memory_sampler
     from material_probe import await_start
     paths = [HERE/name for name in ("composition_quality_probe.py", "resource_safety.py", "work_envelope.py",
         "hybrid_batch_probe.py", "material_probe.py", "quality_case_recipe.py")]
     if args.ordinary_baseline: paths.append(HERE/"comparison_ordinary.py")
+    if args.actual_phase0_bank:
+        paths += [HERE/name for name in ("actual_phase_quality.py", "bank_reference.py", "native_packet_read.py",
+            "action_pilot.py", "action_export.py")]
+        paths.append(HERE.parent/"cataphract-low-memory-pilot-20261029/reference.py")
     paths += [HERE.parent/"cataphract-export-speed-20261029/system_probe.py",
         HERE.parent/"cataphract-low-memory-pilot-20261029/supervise.py"]
     await_start(args.start_token)
@@ -388,9 +402,14 @@ def main():
     sample, startup = current_memory_sampler()
     need(sample()["job_limit_bytes"] == MAX_JOB_BYTES, "Actual inherited512MiB wholeJob required")
     pins = pin_sources(args.source_ref, paths=paths)  # Every git child is after assigned-Job START.
+    if args.actual_phase0_bank:
+        import actual_phase_quality
+        need(Path(actual_phase_quality.__file__).resolve() == HERE/"actual_phase_quality.py", "Expected actual phase0 adapter")
+        recipe = actual_phase_quality.ActualPhaseCase.from_hold(hold)
     def renew():
         current = authorize()
         validate_comparison_mode(current, args.ordinary_baseline)
+        validate_actual_phase_mode(current, args.actual_phase0_bank, args.ordinary_baseline)
         recipe.renew(current)
     renew()
     output = args.out.resolve()
@@ -413,7 +432,10 @@ def main():
         sizes = [p.stat().st_size for p in output.rglob("*") if p.is_file()]
         need(len(sizes) <= 1290 and sum((n+4095)//4096*4096 for n in sizes) <= MAX_OUTPUT_BYTES,
             "Bounded quality output exceeds64MiB/1290 files")
-    if args.ordinary_baseline:
+    if args.actual_phase0_bank:
+        import numpy as np
+        run = actual_phase_quality.make_run(recipe, output, checkpoint, np=np, permit=renew, runner=QualityRun)
+    elif args.ordinary_baseline:
         import comparison_ordinary
         need(Path(comparison_ordinary.__file__).resolve() == HERE/"comparison_ordinary.py", "Expected diagnostic overlay")
         run = comparison_ordinary.DiagnosticRun(comparison_ordinary.OrdinaryAgainstExact(recipe),
@@ -431,6 +453,9 @@ def main():
     result.update(source_ref=args.source_ref, source_files=pins, hard_job_bytes=MAX_JOB_BYTES,
         memory_startup=startup, maximum_observed_job_peak_commit_bytes=peak_job,
         limits="Finite supplied color-case comparison only;48shadows reused. No full fresh640frame/bank, rawHDR, game, full-action or author acceptance.")
+    if args.actual_phase0_bank:
+        result.update(actual_phase0_bank=True, actual_phase=0,
+            limits="Actual fresh lance_walk phase0 only: all592colour+48freshshadow packets. Finite production comparison; no full-action/bank/game/author acceptance.")
     publish(output/"COMPOSITION_QUALITY.json", result)
     need(result["complete"], "Finite composition quality experiment incomplete; retain evidence")
 
