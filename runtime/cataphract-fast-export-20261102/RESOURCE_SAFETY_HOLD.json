@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T03:44:38.792634+00:00",
-  "reason": "Only the fixed asset-free six-job OptiX after-context process-priority readback control. No actors, full export, installation or desktop input.",
+  "recordedUtc": "2026-11-06T03:52:33.271188+00:00",
+  "reason": "Only fixed original asset-free six-job OptiX API control; optional GPU-priority feature OFF after failed startup query. Low-priority CPU, hard memory/source/closure guards retained. No actors/fullbank/install/UI.",
   "authoritySource": "8413543cdc993c9d145d8e2ce185922886a839ca",
   "workEnvelope": {
     "schema": "cat-tiny-gpu-work-envelope/1",
@@ -19,19 +19,15 @@
       }
     ]
   },
-  "gpuScheduling": {
-    "schema": "cat-owned-gpu-scheduling/1",
-    "priorityClass": 1,
-    "helperSha256": "d0812816540eda3e61b31dfec06ae4ffaff8685faa4cbfcd3632f38a9ad7ffd5"
-  },
-  "qualificationControllerSha256": "25c459325d6d8a1ebc91e2c540ed49dc2680264f833715436c71430d502d6f89",
+  "qualificationControllerSha256": "1a82a31c4968cc30bbfb4221d44ff686b10017823632e0d6415fd8341e8bfc48",
   "qualificationScope": {
     "nativeJobs": 6,
     "workerTimeoutSeconds": 45,
     "outerTimeoutSeconds": 90,
     "freeVramMiBRequired": 8192,
-    "gpuUtilization": "Recorded only for this tiny controlled diagnostic; actor admission unchanged",
-    "cyclesConcurrentStatesFactor": null
+    "gpuUtilization": "Recorded only for tiny control; freeVRAM>=8192 required",
+    "cyclesConcurrentStatesFactor": null,
+    "gpuPriorityFeature": "OFF"
   },
   "evidence": {
     "ownedChildApiClosedAudit": {
@@ -47,8 +43,8 @@
       "sha256": "4e0de4839e085e0206094560f7f379323f24f9ea464d4e3f2d5d77dbc0b7502f"
     },
     "controllerPeer": {
-      "path": "gpu_priority_optix_controller_peer/SOURCE_REVIEW.json",
-      "sha256": "5cc54fec9a0ad0a484914bad0054f070f20f2b0524346bb70454b647cfdf6958"
+      "path": "optix_control_controller_peer/SOURCE_REVIEW.json",
+      "sha256": "c01d144fc97057ec37b7742dcc74de49e663e2b1e81211358b02e163c6e55712"
     }
   },
   "installed": false
