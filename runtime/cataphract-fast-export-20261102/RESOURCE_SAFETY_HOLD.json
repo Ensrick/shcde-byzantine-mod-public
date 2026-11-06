@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "9503da12024435e8665f4d08086d9527d7fa5ab8",
   "runtimeSourceRef": "9503da12024435e8665f4d08086d9527d7fa5ab8",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T16:59:57.247252+00:00",
+  "recordedUtc": "2026-11-06T17:04:46.752083+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "One original24-film phase measuring reviewed group-major traversal and stable owned visibility only; all films/XY/depth offsets/case/seed/shaders/64SPP2x/F32 codec unchanged.82canonical controls passed in128MiBJob. Same6GiBJob/4GiBforecast/300s/CPU2/.25 scheduling/adaptive desktop reserves. No quality/full45/install credit.",
+  "reason": "PostDGoriginal2Mi phase170012 COMPLETE/CLOSED: process exit and Job closure verified, cleanup errors empty, source bytes unchanged. One original24-film phase finished; full640-packet/13248-composition numeric quality verification is next. HOLD active; no full-export speed, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
     "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
@@ -230,29 +230,29 @@
   "constructionProfile": true,
   "closedRunEvidence": {
     "outcome": {
-      "path": "adaptive_export_original_20261106T162636Z\\OUTCOME.json",
+      "path": "adaptive_export_original_20261106T170012Z\\OUTCOME.json",
       "bytes": 75,
-      "sha256": "9cc5e6651c98b8a5993269868a7e8b47791373e947607db26c4b8f59a156e5bb"
+      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
     },
     "supervision": {
-      "path": "adaptive_export_original_20261106T162636Z\\queue\\attempt_0001\\SUPERVISION.json",
-      "bytes": 59401,
-      "sha256": "0bababee1a4b4efbeb936e53c73db058a75b6f3ab1c8027c8cd6ba703a0046c1"
+      "path": "adaptive_export_original_20261106T170012Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "bytes": 58509,
+      "sha256": "21b9cd88e6a1da87319fcdf6f5382df78bdfb03ba7b10b1d78699362b93fe41b"
     },
     "workerEnd": {
-      "path": "adaptive_export_original_20261106T162636Z\\queue\\attempt_0001\\worker\\END.json",
-      "bytes": 81207,
-      "sha256": "722571e28b0d5eee5bc9cb780750bc067b555b571b936949b8e76b8ea7a1bc85"
+      "path": "adaptive_export_original_20261106T170012Z\\queue\\attempt_0001\\worker\\END.json",
+      "bytes": 102877,
+      "sha256": "1cff57cd6bc2a6767522ea7661c1adb6c6b4b29eaa4c3b666e948eacb4741ecc"
     },
     "queueResult": {
-      "path": "adaptive_export_original_20261106T162636Z\\queue\\RESULT.json",
-      "bytes": 4200,
-      "sha256": "020bbb4caf16e02c13d581d76755f5603d7445b7872bda3de52d2e861fe0c57b"
+      "path": "adaptive_export_original_20261106T170012Z\\queue\\RESULT.json",
+      "bytes": 4463,
+      "sha256": "cb797c66c38728bb543d34a4951f51a5c5db7360229d1d0ffb3bb3d3fb1f43d8"
     },
     "freeze": {
       "path": "root\\NATIVE_FREEZE.json",
-      "bytes": 27984,
-      "sha256": "a5051208bf830d1e0dbf6f7cac392671dd4c9d9469419944d01763aa5a4402ec"
+      "bytes": 27774,
+      "sha256": "df3414320ef6cfdf5374313b8cbe731f9f91dd02b71382ca64d25f363839e838"
     }
   }
 }
