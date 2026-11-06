@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "5dd0686199646580e4f1d7f73f124844d9f4fc7a",
-  "runtimeSourceRef": "5dd0686199646580e4f1d7f73f124844d9f4fc7a",
+  "active": false,
+  "authoritySource": "0e13114e67d2f5bfb01484d7bcb0d0a44ff53f2d",
+  "runtimeSourceRef": "0e13114e67d2f5bfb01484d7bcb0d0a44ff53f2d",
   "qualificationControllerSha256": "73c9b083f7cf55d54add2ed16c06f511e90efdc13711efab9f687ea7eeca2756",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
@@ -44,10 +44,20 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "fdde202c074b9efba5bef848944f479b49b4c7c34fcbc8aff56769fc07697250"
+        "sha256": "898aae258e91e1f3765e9ec35c7fc5e3646a6a0a2e3683d7cf5c480c49d65682"
       }
     ],
     "cyclesAllocationLog": true
+  },
+  "gpuEntryWait": {
+    "mode": "bounded-wait",
+    "maximumWaitSeconds": 20,
+    "intervalSeconds": 1,
+    "maximumQuerySeconds": 1,
+    "cooperativeCheckSeconds": 0.25,
+    "maximumUtilizationPercent": 15,
+    "minimumFreeMiB": 8192,
+    "consecutivePassesAfterDefer": 2
   },
   "qualificationScope": {
     "schema": "cat-original-full-group-control/1",
@@ -63,9 +73,9 @@
     "fullPhase": false,
     "qualityCredit": false
   },
-  "recordedUtc": "2026-11-06T12:25:35.868858+00:00",
+  "recordedUtc": "2026-11-06T12:50:13.246917+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "122028 full30 group stopped before first render on inherited GPU-entry predicate. Actual failing sample was not retained, so busy utilization versus transient VRAM/name/bounds trigger is unproven. Parent minimum free VRAM10004MiB and no GPU guard events. All30 contexts staged; source pins, zero-owner cleanup, exit and Job closure verified. HOLD active while adding structured observation and bounded cooperative GPU-entry waiting at unchanged thresholds. No render, quality, phase, speed or install credit.",
+  "reason": "Only the reviewed full original30-context group stockA/directB/stockA2 diagnostic with a bounded20-second GPU entry wait, using original case order/default0..2900 offsets and1536x326 film. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actual phase0 quality failed; original gates unchanged.",
@@ -74,6 +84,41 @@
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "gpuEntryWaitPublication": {
+      "path": "root\\GPU_WAIT_SOURCE_PUBLICATION.json",
+      "bytes": 652,
+      "sha256": "4747c2d2a3cc47aba467890fba4b1adbf52d53f01109da98e5e11c94af7111d3"
+    },
+    "gpuEntryWaitCanonicalTests": {
+      "path": "root\\GPU_WAIT_CANONICAL_TESTS.json",
+      "bytes": 7111,
+      "sha256": "9284e576d527da3677ea5f4042347b519e878b9810d62ec550c80475d8bb6805"
+    },
+    "gpuEntryWaitPeer": {
+      "path": "gpu_entry_wait_source\\peer_review\\SOURCE_REVIEW.json",
+      "bytes": 3576,
+      "sha256": "d2a216bf57db98a47451dcf3bd0a7d9ad4cd1b794b512898e1ebf13f49a65556"
+    },
+    "gpuEntryWaitIndependentTests": {
+      "path": "gpu_entry_wait_source\\peer_review\\INDEPENDENT_TESTS.json",
+      "bytes": 2843,
+      "sha256": "967b3c9a71d2d3ca7f08a7e0c55cb0f02897cd775b255ae78d40cd0fc3728779"
+    },
+    "gpuEntryWaitAuthorTests": {
+      "path": "gpu_entry_wait_source\\FOCUSED_GREEN.json",
+      "bytes": 3415,
+      "sha256": "fcab57c675e8613ca6c9beb2b728be767605845ffe4500a684d99cbdc58328db"
+    },
+    "gpuEntryWaitTestSource": {
+      "path": "gpu_entry_wait_source\\test_gpu_entry_wait.py",
+      "bytes": 14268,
+      "sha256": "e59e43c7015180b53e031d82864db707913d973a04adbbc752acb41bc1c622e6"
+    },
+    "gpuEntryWaitFixtureTests": {
+      "path": "gpu_entry_wait_source\\AFFECTED_FIXTURES_GREEN.json",
+      "bytes": 2911,
+      "sha256": "1f2baef24d3064505121efe2330647633738c70d22403b0c4fec64d208ebe340"
+    },
     "original30WorkerPeer": {
       "path": "original_full_group_source\\peer_review\\SOURCE_REVIEW.json",
       "bytes": 5591,
@@ -272,15 +317,5 @@
     "currentXYUnchanged": false,
     "fullGroupParticipation": true,
     "additionalContextCountVersusEightContextDiagnostic": 22
-  },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T122028Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "12df3bf60e3f065d51ffcfd5df59e5664f3eeacda3762c00e5d30c0bf3b53dde"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T122028Z\\OUTCOME.json",
-      "sha256": "d5903b332a0e34ec9b4d7272b9670b4fd114d91443963d42c06e4efdd8c20332"
-    }
   }
 }
