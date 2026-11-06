@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "682ce1a7ec7f4cb3a9ad98461f6f1301fcf964c0",
-  "runtimeSourceRef": "682ce1a7ec7f4cb3a9ad98461f6f1301fcf964c0",
+  "active": false,
+  "authoritySource": "49629a574a4e811589bb9b2e76c685c779634520",
+  "runtimeSourceRef": "49629a574a4e811589bb9b2e76c685c779634520",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
@@ -44,14 +44,14 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "9df2afba8d6102bd684232b161e6597eb6374dbba55ec2953b64338f947623ca"
+        "sha256": "3ea696d8bebc9334dfbebbcb8dde4f6440907fad9f85af4866391806d7d86639"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T09:37:35.113166+00:00",
+  "recordedUtc": "2026-11-06T09:43:28.242349+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "093603same-film diagnostic failed before capture scene construction/render: original NativeCapture requires owned scratch beneath historical full-variants root. Process/Job closed, sourceexact, no guard trip. Fix caller path using maintained production compatibility route; original containment guard unchanged. No phase/quality/install credit.",
+  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -59,6 +59,11 @@
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "scratchPeer": {
+      "path": "actor_same_film_source\\NATIVE_SCRATCH_INDEPENDENT_PEER.json",
+      "bytes": 2966,
+      "sha256": "4e946396266b67a0fdb8a9a02f0b3640238da61d49e533a450a1400a56949744"
+    },
     "helperPeer": {
       "path": "same_film_sampler_source\\SOURCE_CHECKPOINT.json",
       "bytes": 4310,
@@ -76,23 +81,13 @@
     },
     "canonicalTests": {
       "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
-      "bytes": 1669,
-      "sha256": "ca0f8bcffe9ec12470aec29e168219f5ada167856a1d711e40d1699a6d514d15"
+      "bytes": 1670,
+      "sha256": "21387b63e83a4bdf33a5d9478bef2b0c6a96a258c3cb4b8a0e415d277504161c"
     },
     "priorPixelFailure": {
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
       "bytes": 19475,
       "sha256": "947ad2b7efcbebfff6f3eca8110c0a364a2e17a925355b76ab45fd30103ea690"
-    }
-  },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T093603Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "ec806d820db169ae8614cba5dcbb7b583c9f486a2328cc41a5c0dcc17d87a3eb"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T093603Z\\OUTCOME.json",
-      "sha256": "a784e0f2c86ca81fc235f530994b3f22568a4f0aded4b732fdafaa92bba3536b"
     }
   }
 }
