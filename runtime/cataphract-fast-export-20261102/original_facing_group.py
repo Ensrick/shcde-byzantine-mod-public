@@ -89,6 +89,8 @@ class OriginalFacingGroupPlanner:
             raw=json.dumps(detail,allow_nan=False,sort_keys=True,separators=(',',':'))
             need(len(raw.encode())<=16384,'Original film preflight diagnostic exceeds16KiB')
             raise ValueError('Original complete film exceeds2Mi pixels; '+raw)
+        # Preserve each original film; change only traversal to retain group bindings.
+        compiled.sort(key=lambda film:(film.group,film.facing))
         self.films=tuple(compiled)
         self.plans=tuple(film.plan for film in compiled)
         self.boxes=MappingProxyType(boxes)

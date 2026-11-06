@@ -82,9 +82,11 @@ class Planner(unittest.TestCase):
         def pack(*args,**kw):calls.append((dict(args[0]),dict(kw)));return old(*args,**kw)
         self.pack=pack;result=self.planner()
         self.assertEqual(len(calls),24)
-        for film,(bare,kwargs)in zip(result.films,calls):
-            self.assertEqual(kwargs,dict(width=1536,max_pixels=8*2**20,max_entries=30))
-            original=old(bare,**kwargs)[0]
+        self.assertTrue(all(kwargs==dict(width=1536,max_pixels=8*2**20,max_entries=30)
+                            for bare,kwargs in calls))
+        for film in result.films:
+            bare={case:self.boxes[case+'__face_'+str(film.facing)]for case in film.cases}
+            original=old(bare,width=1536,max_pixels=8*2**20,max_entries=30)[0]
             self.assertGreater(film.plan.pixels,2**20)
             self.assertLessEqual(film.plan.pixels,2**21)
             self.assertEqual((film.plan.width,film.plan.height),(original.width,original.height))

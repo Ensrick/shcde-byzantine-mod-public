@@ -386,7 +386,9 @@ def prepare_stream(cap, *, fail_render=False):
         assert not any(ref() is not None for ref in cap.previous), "Prior plan raster survived into next pool"
         cap.stage_calls.append(tuple(entries))
         while len(cap._slots) < len(entries):
-            cap._slots.append(dict(objects=[NS(hide_render=True)], lights=[]))
+            ob=NS(hide_render=True)
+            ob.as_pointer=lambda ob=ob:id(ob)
+            cap._slots.append(dict(objects=[ob], lights=[]))
     cap._stage_pool = stage
     def render(plan, boxes, arm, active):
         if fail_render:

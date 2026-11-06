@@ -539,6 +539,19 @@ class _Pool:
     def _geometry_key(self, piece, colors):
         return (piece.prototype.data.as_pointer(), tuple(m.as_pointer() if m else 0 for m in colors))
 
+    def _set_pool_visibility(self, visible_objects=(), visible_slots=()):
+        """Set the complete owned draw set; still hide every other owner on failure."""
+        errors = []
+        for index, slot in enumerate(self._slots):
+            for obj in slot["objects"]:
+                try: set_changed_scalar(obj, "hide_render", obj.as_pointer() not in visible_objects)
+                except BaseException as error: errors.append(error)
+            for light in slot["lights"]:
+                try: set_changed_scalar(light, "hide_render", index not in visible_slots)
+                except BaseException as error: errors.append(error)
+        if errors:
+            raise BaseExceptionGroup("Owned pool visibility assignment failed", errors)
+
     def _stage_pool(self, entries):
         self.stage("before_pool", requested_contexts=len(entries), **self.stats())
         self._ensure_slots(len(entries))
@@ -567,8 +580,9 @@ class _Pool:
         for index, slot in enumerate(self._slots):
             values = assignments[index] if index < len(assignments) else []
             for ordinal, ob in enumerate(slot["objects"]):
-                ob.hide_render = True
                 key = values[ordinal][1] if ordinal < len(values) else None
+                if getattr(self, "plan_policy", None) is None:
+                    ob.hide_render = True
                 if slot["keys"].get(ordinal) != key:
                     self._park(ob)
                     slot["keys"].pop(ordinal, None)
@@ -667,11 +681,17 @@ class _Pool:
                 value = self._white(color) if arm == "geometry2x" and color else color
                 if mesh.materials[index] != value:
                     mesh.materials[index] = value
-        for slot in self._slots:
-            for obj in slot["objects"]:
-                set_changed_scalar(obj, "hide_render", True)
-            for light in slot["lights"]:
-                set_changed_scalar(light, "hide_render", True)
+        stable_visibility = getattr(self, "plan_policy", None) is not None
+        if stable_visibility:
+            visible_slots = {active[entry] for entry, _, _ in plan.placements}
+            visible_objects = {obj.as_pointer() for index in visible_slots for obj in self.tiles[index].values()}
+            self._set_pool_visibility(visible_objects, visible_slots)
+        else:
+            for slot in self._slots:
+                for obj in slot["objects"]:
+                    set_changed_scalar(obj, "hide_render", True)
+                for light in slot["lights"]:
+                    set_changed_scalar(light, "hide_render", True)
         width, height = plan.width, plan.height
         r = self.s.render
         for name, value in (("use_border", False), ("use_crop_to_border", False),
@@ -693,13 +713,15 @@ class _Pool:
             for name, obj in self.tiles[slot_index].items():
                 piece = self._slots[slot_index]["pieces"][name]
                 self._assign(obj, piece, transform@matrices[piece.facing_anchor])
-                set_changed_scalar(obj, "hide_render", False)
+                if not stable_visibility:
+                    set_changed_scalar(obj, "hide_render", False)
                 set_changed_scalar(obj, "visible_camera", piece.camera_visible)
                 set_changed_scalar(obj, "pass_index", int(offset))
                 if any(slot.link != "DATA" for slot in obj.material_slots):
                     raise RuntimeError("Pooled objects must retain shared DATA material bindings")
             for light, matrix in zip(self._slots[slot_index]["lights"], self.source_light_matrices):
-                set_changed_scalar(light, "hide_render", False)
+                if not stable_visibility:
+                    set_changed_scalar(light, "hide_render", False)
                 light.matrix_world = transform@matrix
         self.out.file_slots[0].path = "current_rgba_"
         for name, slot in zip(("zaid", "team", "weight"), self.fields.file_slots):
@@ -926,12 +948,14 @@ class _Pool:
                 if color is not None:
                     color.clear()
                 del source
-                # Keep bounded reusable slots/meshes, release every raster before next group.
-                for slot in self._slots:
-                    for obj in slot["objects"]:
-                        obj.hide_render = True
-                    for light in slot["lights"]:
-                        light.hide_render = True
+                # Original films may retain their exact draw set while idle;
+                # all rasters are released and final/exception unwind still hides all.
+                if plan_policy is None:
+                    for slot in self._slots:
+                        for obj in slot["objects"]:
+                            obj.hide_render = True
+                        for light in slot["lights"]:
+                            light.hide_render = True
                 self.stage("after_pool_release", released_rasters=True, persistent_slots=True, **self.stats())
             result = dict(views=count, mode=mode, batches=reports, pool_stage_seconds=pool_seconds,
                           synchronous_encode_seconds=encode_seconds, sink_callback_seconds=consume_seconds, **self.stats())
@@ -939,14 +963,18 @@ class _Pool:
                 result["plan_policy"] = schedule.record()
             return result
         finally:
-            for mesh, colors, _ in self.tile_geometry.values():
-                for index, material in enumerate(colors):
-                    mesh.materials[index] = material
-            if saved_layout is not None:
-                self._field_layout(saved_layout)
-            self.fields.mute = saved_mute
-            self.restore_single()
-            camera.restore()
+            try:
+                if plan_policy is not None:
+                    self._set_pool_visibility()  # Includes owners omitted by a partial tiles rebuild.
+            finally:
+                for mesh, colors, _ in self.tile_geometry.values():
+                    for index, material in enumerate(colors):
+                        mesh.materials[index] = material
+                if saved_layout is not None:
+                    self._field_layout(saved_layout)
+                self.fields.mute = saved_mute
+                self.restore_single()
+                camera.restore()
 
     def direct_reference(self, case, face, scale, *, whole=False, role=None, geometry=False):
         if case not in self.base_cases or not 0 <= face < 8 or scale not in (1, 2):

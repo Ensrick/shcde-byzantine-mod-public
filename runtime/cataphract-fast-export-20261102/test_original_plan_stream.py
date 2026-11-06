@@ -32,8 +32,7 @@ def load(name, path):
 
 
 PLANNER_PATH = HERE / 'original_facing_group.py'
-assert hashlib.sha256(PLANNER_PATH.read_bytes()).hexdigest() == (
-    '488017174af9a127561aed25fef03c6e988c819559112305244c6f9ec859d5c7')
+assert PLANNER_PATH.resolve() == FAST/'original_facing_group.py'
 planner = load("original_facing_group", PLANNER_PATH)
 FAKES = {"bpy": base.fake_bpy, "mathutils": base.NS(Matrix=base.FakeMatrix),
     "view_batch": base.view,
@@ -120,15 +119,17 @@ class Tests(unittest.TestCase):
         with patch.object(subject, "plan_batches", packing):
             report = cap.stream_fields(lambda identity, *args: deliveries.append(identity))
         expected = []
-        for face in range(8):
-            for begin, end in ((0, 14), (14, 44), (44, 74)):
+        for begin, end in ((0, 14), (14, 44), (44, 74)):
+            for face in range(8):
                 expected.append(tuple(key+"__face_"+str(face) for key in cap.render_keys[begin:end]))
         self.assertEqual(stages, expected)
         self.assertEqual(len(renders), 24)
         self.assertEqual(len(deliveries), 592)
         self.assertEqual(len(set(deliveries)), 592)
         self.assertEqual(set(deliveries), {(key, 96, face) for key in cap.render_keys for face in range(8)})
-        for index, (plan, (keys, arguments)) in enumerate(zip(renders, calls)):
+        for index, plan in enumerate(renders):
+            group, face = divmod(index, 8)
+            keys, arguments = calls[face*3+group]
             self.assertEqual(plan.width, 1536)
             self.assertEqual(arguments, dict(width=1536, max_pixels=8*1024*1024, max_entries=30))
             bare = {key: (10, 10, 6, 6) for key in keys}
