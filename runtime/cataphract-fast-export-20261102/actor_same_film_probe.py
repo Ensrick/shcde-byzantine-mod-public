@@ -338,7 +338,7 @@ def main(argv=None):
     native_scratch.mkdir(parents=True,exist_ok=False)
     own=[FAST/name for name in('actor_same_film_probe.py','actor_film_witness.py','action_export.py','action_export_readback.py',
         'catalogue_repeat_probe.py','catalogue_transport_control.py','persistent_join.py','occluder_join.py',
-        'image_residency.py','cycles_readback.py','pressure_gate.py','adaptive_memory.py','work_envelope.py','resource_safety.py')]
+        'image_residency.py','metadata_family_fallback.py','cycles_readback.py','pressure_gate.py','adaptive_memory.py','work_envelope.py','resource_safety.py')]
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
     execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
     need(CACHE.is_file()and CACHE.stat().st_size==3157905 and sha(CACHE)==CACHE_SHA,'Fixed current prepared cache required')
@@ -346,7 +346,7 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
-    cap=images=boundary=devices=stage=None;constructing=False;yielded=False
+    cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
         need(time.monotonic()-began<SECONDS,'Same-film deadline reached')
@@ -402,6 +402,9 @@ def main(argv=None):
         metadata.activate(sys.modules['loadout'].n,staged.efficient.speed_capture.cache.Images,
             decoder=(bpy.app.version_string,bpy.app.build_hash.hex()),identity=identity,
             native_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py',image_path=FROZEN/'image_reuse.py')
+        from metadata_family_fallback import TargetOriginalGetters
+        target_getters=TargetOriginalGetters(metadata.scope)
+        result['fixed_metadata_family']='Red_Chi_Rho_sign.png*'
         devices=DeviceScope(bpy,tiny=False);selection=devices.apply();active=[d for d in selection['devices']if d['use']]
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
         result['gpu_selection']=selection
@@ -455,6 +458,9 @@ def main(argv=None):
                     result['snapshot_cleanup']=clear_owned_snapshot(cap,boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
                 except BaseException as error:result['cleanup_errors'].append('capture: '+repr(error))
             elif constructing:result['cleanup_errors'].append('partial constructor owner unavailable; no cleanup proof')
+            if target_getters is not None:
+                try:result['target_original_getters']=target_getters.close(cache_keys=cap.images.keys if cap is not None else {})
+                except BaseException as error:result['cleanup_errors'].append('target metadata: '+repr(error))
             try:metadata.finish();result['metadata']=metadata.report()
             except BaseException as error:result['cleanup_errors'].append('metadata: '+repr(error))
             if devices is not None:
