@@ -424,3 +424,55 @@ post_dg_quality_failure_source/SOLE_TEAM_POINT.json SHA
 HOLD remains active. The group-major scheduling and constructor-timing candidates
 are separate, inactive source work. Full-unit speed, installation and launch
 remain unqualified.
+
+## 2026-11-06 matched repeat and measured setup costs — OPEN
+
+Native163824 repeated the post-DG/F32 producer with the rendering calculations
+unchanged. It completed and closed in225.547s; phase53.719s, constructor62.593s,
+peak working set4119498752bytes and minimum available RAM6127153152bytes.
+The earlier162636 attempt yielded for memory, released its resources and earned
+zero phase credit. Neither attempt installed assets or launched the game.
+
+The optional constructor profile attributes64.188s of preparation: SHA256
+23.155s, JSON serialization7.602s, evaluated mesh reads7.149s and library loading
+6.589s exclusive time. These are measured cold preparation costs. They are not
+per-warm-phase costs or proof of model-polygon cost. Saved-counter analysis does
+not establish an owned0.5GiB release; final source guards contribute only94.3MiB
+above the successful run's earlier working-set peak. Current-private Job usage
+comes within5025792bytes of the6GiB limit, so raising GPU concurrency is not
+qualified.
+
+QA164442 retains zero origin/extent, alpha and shadow changes, but fails the
+unchanged gates:7115 depth codes differ by at most1mm,1178 final RGB bytes differ
+(maximum16) and24 mask bytes differ(maximum62). The previous152802 full C# cause
+scan shows that its30 mask changes disappear when only the decoded candidate
+depths are diagnostically replaced by reference depths. Replacing its sole TEAM
+half-ULP changes no output byte. These substitutions are causal diagnostics,
+not valid exports or quality passes. A proposed1mm stable depth-order rule was
+rejected because it changed4098 historical reference mask bytes.
+
+The independent stored-field repeat compares152802/RIGHT with164442/RIGHT,
+both post-DG/F32 exports:7091 depth codes change by1mm, five TEAM half values
+change, all coverage/alpha/extents and48 shadows stay exact. Unchanged production
+C# composition of those two runs changes567/13248 compositions,687 RGB bytes
+(maximum3) and six mask bytes(maximum52), with zero alpha changes. Thus the
+current producer itself is not byte-repeatable at every depth tie. This does
+not establish that all differences from the historical reference are noise;
+strict quality remains open and no gate has been relaxed.
+
+Source9503da1202 publishes only original-mode setup changes: traverse the same
+24 complete films by group to reduce binding transitions23→2, and retain the
+exact owned draw set between films. All failures still hide every owned object
+and light before cleanup acknowledgement.82 focused canonical tests pass in a
+128MiB Job(maximum90157056bytes). The canonical fixtures now use owned `_work`
+spools and stable fake RNA identities. The actual speed/quality qualification is
+pending; these changes do not skip films or alter shaders/samples/codec.
+
+Evidence under `_work/cataphract-fast-export-20261102`:
+`constructor_profile_analysis_162636/ANALYSIS.json` SHA0452807e4dda25f2a82fb49cac9d44c10a75439b595d82e2906347913ed559e9;
+`memory_profile_162636_source/MEMORY_FINDINGS.json` SHAa699c6b069551cd7b83f7890b1e60baf1f689b919ad62258eb6a04399ea6d8c2;
+`post_dg_rhs_repeat_164442_source/PER_PAIR.json` SHAaf47fa798635b7f51ca43bde88a2cb1139ff0945af12d2ff6ab5780abb74967b;
+`post_dg_rhs_composition_repeat_164442_source/SUMMARY.json` SHAea1dc0ef157ebbd4d913f68aafe2feb452cf9c9101f356f084d523005b61dcbc;
+`root/ORIGINAL_SETUP_SOURCE_PUBLICATION.json` records all committed source/test hashes.
+Fresh17-action/1504-phase export under45minutes, installation and installed-game
+launch remain unverified. No completed art or user application was removed.
