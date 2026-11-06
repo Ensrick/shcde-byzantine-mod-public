@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T05:52:46.247404+00:00",
+  "recordedUtc": "2026-11-06T06:33:32.955793+00:00",
   "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "479f39bce08b6ce6b68fb72daeadff3c9d627531",
+  "authoritySource": "41b7026369093ab21d8a4e3b642a811d74323f1d",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -32,7 +32,7 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "854aafefb22ee9fec3f0466ca0fab9febcf92ffe3ebbce6546ef124dd4b2ecf9"
+        "sha256": "b1d38412af7877c0191fc84fbe5f45129976a1736b565794a5a1ee78eec82c18"
       }
     ]
   },
@@ -41,13 +41,14 @@
     "policySha256": "4d073aa9b8381c25f557f57fb925fbd251b1ffa95773c1f2b4d1fde571dd7f78",
     "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
   },
-  "qualificationControllerSha256": "a652b9e1e9ba30479d1aae8f6ad3d094addb32714928496676ac84f0e23f5889",
+  "qualificationControllerSha256": "6fc1e5bcd5bc24fb4e09bd0fa92aa35e8a0e58f25410a26d5303756b3ee166a4",
   "qualificationScope": {
     "action": "lance_walk",
     "targetPhases": 3,
     "maxAttempts": 4,
     "phaseWindow": 2,
     "controlledLogicalPauseOnly": true,
+    "permittedLeadingZeroCreditYields": true,
     "queueDeadlineSeconds": 1000,
     "outerDeadlineSeconds": 1040,
     "workerCpuThreads": 2,
@@ -146,7 +147,15 @@
     "failedHeldMemberRun": "adaptive_export_20261106T053427Z/CLOSED_AUDIT.json",
     "failedHeldMemberRunSha256": "8afdf36c51e310d307f0de6fdfb9cee62d3d96dea3162eca15b6e09717433c1d",
     "heldMemberExitPeer": "current_private_exit_source/peer_review/SOURCE_REVIEW.json",
-    "heldMemberExitPeerSha256": "d877eacaf63ddb18581ea017624e4e6a910a2edd0fff508624a001cb464b7214"
+    "heldMemberExitPeerSha256": "d877eacaf63ddb18581ea017624e4e6a910a2edd0fff508624a001cb464b7214",
+    "failedPositiveCleanupRun": "adaptive_export_20261106T055333Z/CLOSED_AUDIT.json",
+    "failedPositiveCleanupRunSha256": "5fc351bb4ce8d9a06bc42ef64d72709676438eecb7ccbd13895011e6dd83e167",
+    "batchedSourceChecksPeer": "git_batch_source/INTEGRATION_PEER_SOURCE_REVIEW.json",
+    "batchedSourceChecksPeerSha256": "b06f652f0037dc2cca45a637c4ceb06308c792ba04c7f098b395514a594d8c11",
+    "cleanupProgressPeer": "cleanup_progress_source/peer_review/SOURCE_REVIEW.json",
+    "cleanupProgressPeerSha256": "518dd9454ccc62af3561f23bde802209d5931859abf74c3083ced57076771acd",
+    "leadingZeroControllerPeer": "resident_zero_pause_controller_peer/SOURCE_REVIEW.json",
+    "leadingZeroControllerPeerSha256": "6e963a6a846dfa8747b050f3fb731a1550ccad3c1883864600d0fe85041e3cfd"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
