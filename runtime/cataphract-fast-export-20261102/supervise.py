@@ -291,7 +291,7 @@ class PilotSupervisor:
             and not self.cycles_allocation_log and self.bank_capability is None)
         export = (authority.profile.schema == 'cat-adaptive-export-phase-work-envelope/1'
             and set(authority.workers) == {ADAPTIVE_EXPORT_WORKER} and worker == ADAPTIVE_EXPORT_WORKER
-            and self.budget == 21*2**28 and self.resident == 3*GIB and self.timeout == 300
+            and self.budget == 6*GIB and self.resident == 3*GIB and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
         contract = None
         if export:

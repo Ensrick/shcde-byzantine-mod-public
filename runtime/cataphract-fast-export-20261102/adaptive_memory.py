@@ -11,7 +11,8 @@ from enum import Enum
 import math
 
 GIB = 2**30
-MAX_JOB_BYTES = 21*2**28
+DEFAULT_JOB_BYTES = 21*2**28  # Legacy observation default; never stage authority.
+MAX_JOB_BYTES = 6*GIB  # Planning arithmetic only; WorkEnvelope grants each role.
 CURRENT_PRIVATE_ACCOUNTING = "job-member-current-private-sum"
 
 
@@ -86,7 +87,7 @@ class MemoryObservation:
     own_working_set_bytes: int
     observed_job_commit_bytes: int
     owned_monotonic_seconds: float
-    job_limit_bytes: int = MAX_JOB_BYTES
+    job_limit_bytes: int = DEFAULT_JOB_BYTES
     scope_process_count: int = 100
     commit_accounting: str = CURRENT_PRIVATE_ACCOUNTING
 
@@ -110,7 +111,7 @@ class MemoryObservation:
 
     @classmethod
     def from_probe(cls, sample, *, own_working_set_bytes, observed_job_commit_bytes,
-                   owned_monotonic_seconds, commit_accounting, job_limit_bytes=MAX_JOB_BYTES):
+                   owned_monotonic_seconds, commit_accounting, job_limit_bytes=DEFAULT_JOB_BYTES):
         """Adapter for existing MemoryProbe data; invalid input raises, never admits.
 
         The caller supplies fresh current private bytes for the exact Job

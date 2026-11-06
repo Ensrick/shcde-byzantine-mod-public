@@ -33,6 +33,7 @@ COMPOSITION_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-2026110
 ADAPTIVE_MAX_JOB_BYTES, ADAPTIVE_MAX_RESIDENT_BYTES, ADAPTIVE_MAX_TIMEOUT_SECONDS = GIB//8, GIB//16, 30.
 ADAPTIVE_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/adaptive_control_probe.py",))
 ADAPTIVE_EXPORT_ALLOWED_WORKERS = frozenset(("runtime/cataphract-fast-export-20261102/action_export.py",))
+ADAPTIVE_EXPORT_MAX_JOB_BYTES = 6*GIB
 
 
 @dataclass(frozen=True)
@@ -82,7 +83,7 @@ STAGES = MappingProxyType({
     "adaptive-cpu-control": StagePolicy("cat-adaptive-cpu-work-envelope/1", ADAPTIVE_MAX_JOB_BYTES,
         ADAPTIVE_MAX_RESIDENT_BYTES, ADAPTIVE_MAX_TIMEOUT_SECONDS, 1, ADAPTIVE_ALLOWED_WORKERS,
         KEYS, False, worker_runtime="python"),
-    "adaptive-export-phase": StagePolicy("cat-adaptive-export-phase-work-envelope/1", ACTOR_MAX_JOB_BYTES,
+    "adaptive-export-phase": StagePolicy("cat-adaptive-export-phase-work-envelope/1", ADAPTIVE_EXPORT_MAX_JOB_BYTES,
         ACTOR_MAX_RESIDENT_BYTES, ACTOR_MAX_TIMEOUT_SECONDS, 2, ADAPTIVE_EXPORT_ALLOWED_WORKERS,
         KEYS | {"cyclesAllocationLog"}, True, (("cyclesAllocationLog", True),), True)})
 

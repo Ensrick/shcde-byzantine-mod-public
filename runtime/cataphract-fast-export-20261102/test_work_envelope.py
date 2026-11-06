@@ -121,12 +121,12 @@ def adaptive_pilot(**changes):
 
 
 def adaptive_export_authority():
-    return dict(actor_authority(), schema="cat-adaptive-export-phase-work-envelope/1", stage="adaptive-export-phase",
+    return dict(actor_authority(), schema="cat-adaptive-export-phase-work-envelope/1", stage="adaptive-export-phase", maxJobBytes=6*subject.GIB,
         allowedWorkers=[dict(path="runtime/cataphract-fast-export-20261102/action_export.py", sha256="b"*64)])
 
 
 def adaptive_export_pilot(**changes):
-    value = dict(actor_pilot(), worker=adaptive_export_authority()["allowedWorkers"][0]["path"], worker_sha256="b"*64)
+    value = dict(actor_pilot(), budget=6*subject.GIB, worker=adaptive_export_authority()["allowedWorkers"][0]["path"], worker_sha256="b"*64)
     value.update(changes)
     return value
 
@@ -136,7 +136,7 @@ class AdaptiveExportWorkEnvelopeTests(unittest.TestCase):
         own=subject.WorkEnvelope.from_hold(hold(workEnvelope=adaptive_export_authority()))
         self.assertTrue(own.validate_pilot(**adaptive_export_pilot()))
         self.assertEqual((own.max_job,own.max_resident,own.max_timeout,own.profile.threads),
-            (21*subject.GIB//4,3*subject.GIB,300,2))
+            (6*subject.GIB,3*subject.GIB,300,2))
         self.assertEqual(own.worker_runtime,"blender")
         self.assertTrue(own.profile.gpu_scope);self.assertTrue(own.profile.allocation_log)
         self.assertTrue(own.profile.requires_scoped_job)
@@ -169,7 +169,7 @@ class AdaptiveExportWorkEnvelopeTests(unittest.TestCase):
             dict(adaptive_export_authority(),workerRuntime="blender")]
         for key in adaptive_export_authority():
             row=adaptive_export_authority();row.pop(key);rows.append(row)
-        for field,values in {"maxJobBytes":(True,0,21*subject.GIB//4+1),
+        for field,values in {"maxJobBytes":(True,0,6*subject.GIB+1),
                 "maxResidentBytes":(True,0,3*subject.GIB+1),"maxTimeoutSeconds":(True,math.inf,300.01),
                 "blenderThreads":(True,1,2.),"cyclesAllocationLog":(False,0,1,None)}.items():
             rows.extend(dict(adaptive_export_authority(),**{field:value}) for value in values)
@@ -180,7 +180,7 @@ class AdaptiveExportWorkEnvelopeTests(unittest.TestCase):
 
     def test_parent_capability_does_not_bypass_any_caps_runtime_sha_or_prestart_gate(self):
         own=subject.WorkEnvelope(adaptive_export_authority())
-        for changes in (dict(budget=21*subject.GIB//4+1),dict(resident=3*subject.GIB+1),dict(timeout=300.01),
+        for changes in (dict(budget=6*subject.GIB+1),dict(resident=3*subject.GIB+1),dict(timeout=300.01),
                 dict(blender_threads=1),dict(blender_threads=True),dict(worker_runtime="python"),
                 dict(cycles_allocation_log=False),dict(cycles_allocation_log=1),dict(worker_sha256="0"*64),
                 dict(physical_prestart_credit=True),dict(physical_prestart_credit=0)):
@@ -189,9 +189,9 @@ class AdaptiveExportWorkEnvelopeTests(unittest.TestCase):
 
     def test_every_fitting_job_requires_fresh_exact_supervised_scope(self):
         own=subject.WorkEnvelope(adaptive_export_authority())
-        for budget in (1,subject.GIB//2,4*subject.GIB,21*subject.GIB//4):
+        for budget in (1,subject.GIB//2,4*subject.GIB,6*subject.GIB):
             with self.subTest(budget=budget),self.assertRaises(subject.WorkEnvelopeError):own.validate_native_job(budget)
-        self.assertTrue(own.validate_native_job(21*subject.GIB//4,pilot_verified=True))
+        self.assertTrue(own.validate_native_job(6*subject.GIB,pilot_verified=True))
         for value in (None,0,1,"true"):
             with self.subTest(value=value),self.assertRaises(subject.WorkEnvelopeError):
                 own.validate_native_job(1,pilot_verified=value)

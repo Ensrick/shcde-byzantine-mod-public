@@ -29,6 +29,7 @@ PILOT_BANKS=NATIVE/'fast_pilot_banks'
 PILOT_SCRATCH=NATIVE/'fast_pilot_scratch'
 WORKER=HERE/'action_export.py'
 MAX_JOB_BYTES=21*2**28  #5.25GiB, including owned shadow descendants.
+ADAPTIVE_EXPORT_JOB_BYTES=6*2**30  # Explicit cooperative export role only.
 
 
 def need(ok,message):
@@ -112,7 +113,7 @@ class ClosedFastCheckpoint:
         need(cooperative if yielded else normal or pending or resident_window is not None and cooperative,
              'Exact natural completion or explicit verified cooperative yield required')
         need(report.get('bankWriter') is True and report.get('workerRuntime')=='blender'
-             and report.get('blenderThreads')==2 and report.get('hardJobCommitLimitBytes')==MAX_JOB_BYTES
+             and report.get('blenderThreads')==2 and report.get('hardJobCommitLimitBytes')==ADAPTIVE_EXPORT_JOB_BYTES
              and report.get('workEnvelope',{}).get('stage')=='adaptive-export-phase',
              'Exact adaptive export supervisor role required')
         argv=report.get('argv');need(type(argv) is list and str(WORKER) in argv,'Exact supervised FAST worker required')
@@ -523,6 +524,8 @@ class FiniteBankCapability:
     def validate(self,run_root,worker,args,budget,timeout):
         hold=resource_safety.require_released_hold()
         if self.cooperative_memory:
+            need(type(budget)is int and budget==ADAPTIVE_EXPORT_JOB_BYTES,
+                 'Exact adaptive-export6GiB Job budget required')
             authority=resource_safety.load_work_envelope(hold)
             need(authority.profile.schema=='cat-adaptive-export-phase-work-envelope/1',
                  'Exact adaptive export role required')
@@ -546,8 +549,9 @@ class FiniteBankCapability:
               and self.resident_window.max_phases==self.maximum and self.args.count('--resident-phase-commits')==1
               and self.args[self.args.index('--max-phases')+1]==str(self.resident_window.max_phases)),
              'Resident window differs from canonical worker arguments')
-        need(type(budget) is int and 0<budget<=MAX_JOB_BYTES and type(timeout) in (int,float)
-             and math.isfinite(timeout) and 0<timeout<=600,'Finite bank pilot requires<=5.25GiB and<=600seconds')
+        maximum=ADAPTIVE_EXPORT_JOB_BYTES if self.cooperative_memory else MAX_JOB_BYTES
+        need(type(budget) is int and 0<budget<=maximum and type(timeout) in (int,float)
+             and math.isfinite(timeout) and 0<timeout<=600,'Finite bank pilot exceeds its role Job/time bound')
         need(all(path.resolve()==path for path in self.paths.values()),'Finite-pilot input/output paths changed resolution')
         sources=[self.verify_source(path,self.source_ref) for path in
                  (HERE/'action_pilot.py',WORKER,HERE/'supervise.py',HERE/'resource_safety.py',HERE/'shadow_service.py',
@@ -625,7 +629,7 @@ def main(argv=None):
     parser.add_argument('--closed-checkpoint-proof',type=Path)
     parser.add_argument('--metadata-oracle',type=Path)
     parser.add_argument('--resident-phase-commits',action='store_true')
-    parser.add_argument('--job-gib',type=float,default=5.25);parser.add_argument('--timeout',type=float)
+    parser.add_argument('--job-gib',type=float);parser.add_argument('--timeout',type=float)
     args=parser.parse_args(argv)
     resource_safety.require_released_hold()
     from supervise import PilotSupervisor
@@ -637,7 +641,8 @@ def main(argv=None):
     timeout=args.timeout if args.timeout is not None else 300. if args.cooperative_memory else 600.
     modes={} if not args.cooperative_memory else dict(adaptive_memory=True,resident_gib=3,
         blender_threads=2,cycles_allocation_log=True)
-    result=PilotSupervisor(args.run_root,WORKER,capability.args,job_gib=args.job_gib,timeout=timeout,
+    job_gib=args.job_gib if args.job_gib is not None else (6. if args.cooperative_memory else 5.25)
+    result=PilotSupervisor(args.run_root,WORKER,capability.args,job_gib=job_gib,timeout=timeout,
                            bank_capability=capability,**modes).run_pilot()
     print(json.dumps(dict(state=result['state'],reason=result['reason'],bankWriter=result['bankWriter'])))
     return 0 if result['state']=='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED' else 1

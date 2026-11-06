@@ -53,7 +53,7 @@ class SupervisionTests(unittest.TestCase):
         result=self.base.run_case()
         self.assertEqual(result['state'],'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
         self.assertTrue(result['startedTokenIssued']);self.base.assert_retired(result)
-        self.assertEqual(result['hardJobCommitLimitBytes'],21*2**28)
+        self.assertEqual(result['hardJobCommitLimitBytes'],6*2**30)
         self.assertEqual(result['adaptiveMemory']['commitAccounting'],'job-member-current-private-sum')
 
     def test_ceiling_expansion_runtime_selection_drift_and_untyped_window_refuse(self):
@@ -129,7 +129,7 @@ class CeilingTests(unittest.TestCase):
         envelope=NS(profile=NS(schema='cat-adaptive-export-phase-work-envelope/1'),validate_pilot=lambda *a,**k:None)
         with patch.object(cap.resource_safety,'require_released_hold',return_value=dict(residentWindow=bound.record)),\
              patch.object(cap.resource_safety,'load_work_envelope',return_value=envelope):
-            body=value.validate(entry.base.run,cap.WORKER,value.args,cap.MAX_JOB_BYTES,30.)
+            body=value.validate(entry.base.run,cap.WORKER,value.args,cap.ADAPTIVE_EXPORT_JOB_BYTES,30.)
         self.assertEqual(body['resident_window'],narrow.record)
         self.assertEqual(body['resident_window_ceiling'],bound.record)
         self.assertEqual((body['bank_proof']['phase_begin'],body['bank_proof']['phase_end']),(1,2))

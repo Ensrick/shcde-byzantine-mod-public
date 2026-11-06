@@ -258,7 +258,7 @@ class ClosedCheckpointTests(unittest.TestCase):
             return dict(path=str(path),source_ref=ref,bytes=Path(path).stat().st_size,sha256=driver.sha(path))
         report=dict(schema='cat-fast-pilot-supervision/1',pid=123,exitCode=0,ownedJobCloseCompleted=True,
             error=None,cleanupErrors=[],state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED',reason=None,
-            bankWriter=True,workerRuntime='blender',blenderThreads=2,hardJobCommitLimitBytes=subject.MAX_JOB_BYTES,
+            bankWriter=True,workerRuntime='blender',blenderThreads=2,hardJobCommitLimitBytes=subject.ADAPTIVE_EXPORT_JOB_BYTES,
             workEnvelope=dict(stage='adaptive-export-phase'),
             argv=['blender','--python',str(subject.WORKER),'--','--source-ref','a'*40,'--bank',str(self.bank),
                 '--action','mace_rest','--max-phases','1','--out',str(attempt),'--cooperative-memory'],

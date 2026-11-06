@@ -61,7 +61,7 @@ class ResidentCapabilityTests(unittest.TestCase):
         cap['sha256']=hashlib.sha256(json.dumps(cap,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         report=dict(schema='cat-fast-pilot-supervision/1',pid=123,exitCode=0,ownedJobCloseCompleted=True,
             error=None,cleanupErrors=[],state='EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED',reason=None,
-            bankWriter=True,workerRuntime='blender',blenderThreads=2,hardJobCommitLimitBytes=subject.MAX_JOB_BYTES,
+            bankWriter=True,workerRuntime='blender',blenderThreads=2,hardJobCommitLimitBytes=subject.ADAPTIVE_EXPORT_JOB_BYTES,
             workEnvelope=dict(stage='adaptive-export-phase'),bankCapabilityBeforeStart=cap,
             startToken=dict(bankCapabilitySha256=cap['sha256']),
             argv=['blender','--python',str(subject.WORKER),'--','--source-ref','a'*40,'--bank',str(self.base.bank),
@@ -112,10 +112,10 @@ class ResidentCapabilityTests(unittest.TestCase):
         envelope=NS(profile=NS(schema='cat-adaptive-export-phase-work-envelope/1'),validate_pilot=lambda *a,**k:None)
         with patch.object(subject.resource_safety,'require_released_hold',return_value=dict(residentWindow=window.record)),\
              patch.object(subject.resource_safety,'load_work_envelope',return_value=envelope):
-            body=cap.validate(self.base.run,subject.WORKER,cap.args,subject.MAX_JOB_BYTES,30.)
+            body=cap.validate(self.base.run,subject.WORKER,cap.args,subject.ADAPTIVE_EXPORT_JOB_BYTES,30.)
             self.assertEqual(body['resident_window'],window.record)
             cap.resident_window=self.window(3)
-            with self.assertRaises(ValueError):cap.validate(self.base.run,subject.WORKER,cap.args,subject.MAX_JOB_BYTES,30.)
+            with self.assertRaises(ValueError):cap.validate(self.base.run,subject.WORKER,cap.args,subject.ADAPTIVE_EXPORT_JOB_BYTES,30.)
         self.assertEqual(self.base.boundary.spawned,0)
 
     def test_true_two_phase_end_mints_only_after_process_and_job_closure(self):

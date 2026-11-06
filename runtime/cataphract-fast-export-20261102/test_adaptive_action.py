@@ -244,7 +244,7 @@ class AdaptiveTests(unittest.TestCase):
                   load_work_envelope=lambda value:NS(validate_pilot=lambda *a,**k:calls.append((a,k))))
         with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}),patch.dict(sys.modules,resource_safety=safety):
             subject.authorize_cooperative_memory()
-            self.assertEqual(calls[-1][1],dict(budget=21*2**28,resident=3*2**30,timeout=300,
+            self.assertEqual(calls[-1][1],dict(budget=6*2**30,resident=3*2**30,timeout=300,
                                              blender_threads=2,cycles_allocation_log=True,worker_runtime='blender'))
             for changed in (dict(enabled=1),dict(pressureGateSha256='0'*64),dict(policySha256='0'*64),dict(extra=True)):
                 hold['adaptiveMemory']={**authority,**changed}

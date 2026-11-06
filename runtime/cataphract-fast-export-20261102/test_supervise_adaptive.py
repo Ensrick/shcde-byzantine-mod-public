@@ -553,21 +553,21 @@ class ProductionAdaptiveSupervisorTests(unittest.TestCase):
             # Exact capability type, canonical args and real stage parsing remain.
             owner.assertIs(cap, owner.cap)
             owner.assertEqual((run, worker, tuple(args), budget, timeout),
-                (owner.cap.run, owner.worker, owner.cap.args, 21*2**28, 300.))
+                (owner.cap.run, owner.worker, owner.cap.args, 6*GIB, 300.))
             owner.assertFalse((owner.root/"run/START").exists(), "Pristine bank proof cannot run after worker writes")
             owner.bank_admission_calls.append(True)
             return dict(sha256="a"*64)
         replacement = patch.object(FiniteBankCapability, "validate", validate)
         replacement.start(); self.addCleanup(replacement.stop)
         self.hold["workEnvelope"] = dict(schema="cat-adaptive-export-phase-work-envelope/1",
-            stage="adaptive-export-phase", maxJobBytes=21*2**28, maxResidentBytes=3*GIB,
+            stage="adaptive-export-phase", maxJobBytes=6*GIB, maxResidentBytes=3*GIB,
             maxTimeoutSeconds=300., blenderThreads=2, cyclesAllocationLog=True,
             allowedWorkers=[dict(path="runtime/cataphract-fast-export-20261102/action_export.py",
                 sha256=hashlib.sha256(self.worker.read_bytes()).hexdigest())])
         self.save_hold()
 
     def supervisor(self, **changes):
-        options = dict(job_gib=5.25, resident_gib=3., timeout=300., blender_threads=2,
+        options = dict(job_gib=6., resident_gib=3., timeout=300., blender_threads=2,
             cycles_allocation_log=True, bank_capability=self.cap, worker_args=self.cap.args)
         options.update(changes)
         return AdaptiveSupervisorTests.supervisor(self, **options)
@@ -639,14 +639,14 @@ class ProductionAdaptiveSupervisorTests(unittest.TestCase):
         self.assertEqual(record["admissionCommitRequirementBytes"], 4*GIB+GIB//2)
         self.assertEqual(record["preStartAdmission"]["physicalCreditBytes"], 0)
         self.assertEqual(record["adaptiveMemory"]["cleanupGraceSeconds"], 60.)
-        self.assertEqual(record["hardJobCommitLimitBytes"], 21*2**28)
+        self.assertEqual(record["hardJobCommitLimitBytes"], 6*GIB)
         self.assertEqual(record["timeoutSeconds"], 300.)
         self.assertEqual(record["workerRuntime"], "blender")
         self.assertEqual(len(self.bank_admission_calls), 4)
         self.assert_retired(record)
 
     def test_production_rejects_wrong_caps_runtime_flags_and_default_off_before_probe(self):
-        for changes in (dict(job_gib=5.25+1/GIB), dict(resident_gib=3.+1/GIB), dict(timeout=300.1),
+        for changes in (dict(job_gib=6.+1/GIB), dict(resident_gib=3.+1/GIB), dict(timeout=300.1),
                 dict(blender_threads=1), dict(cycles_allocation_log=False), dict(physical_prestart_credit=True),
                 dict(bank_capability=None), dict(bank_capability=object()), dict(adaptive_memory=False)):
             with self.subTest(changes=changes), self.assertRaises(ValueError): self.supervisor(**changes)

@@ -34,7 +34,7 @@ COUNTS=dict(mace_walk=128,lance_walk=128,mace_canter=128,lance_canter=128,
     mace_rest=72,lance_rest=72,mace_rare_rest=72,lance_rare_rest=72,
     medium_lance=50,downward_lance=50,mace_melee=36,mace_cheer=90,lance_cheer=90,
     mace_death=97,mace_arrow_death=97,lance_death=97,lance_arrow_death=97)
-ADAPTIVE_JOB_BYTES,ADAPTIVE_RESIDENT_BYTES,ADAPTIVE_SECONDS=21*2**28,3*2**30,300
+ADAPTIVE_JOB_BYTES,ADAPTIVE_RESIDENT_BYTES,ADAPTIVE_SECONDS=6*2**30,3*2**30,300
 
 
 def need(ok,message):
@@ -647,7 +647,7 @@ def main(argv=None):
         from pressure_gate import PressureGate,_read
         pressure_gate=PressureGate.from_start(args.start_token)
         need(_read(pressure_gate.token)[0].get('jobCommitLimitBytes')==ADAPTIVE_JOB_BYTES,
-             'Exact adaptive5.25GiB Job required')
+             'Exact adaptive6GiB Job required')
     from hybrid_batch_probe import pin_sources,source_paths
     from execution_inputs import ExecutionInputs
     own=[HERE/name for name in ('action_export.py','phase_export.py','phase_spool.py','packet_pipeline.py',
