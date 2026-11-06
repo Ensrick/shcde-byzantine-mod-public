@@ -172,7 +172,7 @@ class MainTests(preflight.ShadowPreflightTests):
         owner=self;original_import=builtins.__import__
         class Client:
             @staticmethod
-            def preflight_runtime(*args):
+            def preflight_runtime(*args,**kwargs):
                 owner.events.append('runtime');owner.preflight_args=args
                 if owner.runtime_error is not None:raise owner.runtime_error
                 return owner.proof
@@ -184,7 +184,7 @@ class MainTests(preflight.ShadowPreflightTests):
         token=self.outputs/'start-token'
         modules=dict(material_probe=NS(await_start=lambda path:self.events.append('START')),
             pressure_gate=NS(PressureGate=NS(from_start=lambda path:NS(token=token)),
-                _read=lambda path:({'jobCommitLimitBytes':21*2**28},'fake-start')),
+                _read=lambda path:({'jobCommitLimitBytes':subject.ADAPTIVE_JOB_BYTES},'fake-start')),
             hybrid_batch_probe=NS(pin_sources=pin_sources,source_paths=lambda:[]),
             execution_inputs=NS(ExecutionInputs=execution),shadow_client=NS(ShadowClient=Client))
         with patch.dict(sys.modules,modules),patch.object(builtins,'__import__',imported), \

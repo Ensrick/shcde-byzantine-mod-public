@@ -128,9 +128,9 @@ class ShadowClient:
                     dll_sha256=dll_sha.hex(), receipt_sha256=receipt_sha.hex(),runtime=self.runtime)
 
     @classmethod
-    def preflight_runtime(cls,python,dll,build_manifest,workdir):
+    def preflight_runtime(cls,python,dll,build_manifest,workdir,*,max_job_bytes=MAX_JOB_BYTES):
         """Use the actual service READY/ABI path, then prove its clean exit."""
-        with cls(python,dll,build_manifest,workdir) as client:
+        with cls(python,dll,build_manifest,workdir,max_job_bytes=max_job_bytes) as client:
             ready=dict(client.ready)
         if not client._closed or client._process.poll()!=0:
             raise RuntimeError("Shadow runtime preflight did not close cleanly")

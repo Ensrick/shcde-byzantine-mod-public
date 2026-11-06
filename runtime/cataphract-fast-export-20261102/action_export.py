@@ -670,8 +670,9 @@ def main(argv=None):
         need(not metadata_receipt.exists(),'Fresh qualified metadata receipt required; preserve prior proof')
         metadata_option.publish(metadata_receipt)
     from shadow_client import ShadowClient
+    shadow_options={'max_job_bytes':ADAPTIVE_JOB_BYTES} if args.cooperative_memory else {}
     runtime_proof=ShadowClient.preflight_runtime(args.python,args.dll,args.build_manifest,
-        Path(args.start_token).parent/'shadow_preflight')
+        Path(args.start_token).parent/'shadow_preflight',**shadow_options)
     need(type(runtime_proof) is dict and all(runtime_proof.get(key) is True
         for key in ('complete','closed','child_exited_zero')),'Closed shadow runtime preflight required before actor imports')
     runtime_proof_path=Path(args.start_token).parent/'SHADOW_RUNTIME_PREFLIGHT.json'
@@ -762,7 +763,7 @@ def main(argv=None):
         Path(args.start_token).parent/'QUALIFIED_METADATA.json',images_factory=metadata_images)
     driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
-        shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow'),
+        shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow',**shadow_options),
         phase_factory=PhaseExporter,verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
         pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,**options)
     failure=None
