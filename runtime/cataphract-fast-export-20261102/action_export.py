@@ -302,6 +302,7 @@ class CleanupProgress:
     def __init__(self,path):
         self.path,self.stream=Path(path),None
         self.rows=self.bytes=0;self.errors=[];self.closed=False
+        self.image_bookends=[];self._bookend_attempts=self._bookend_bytes=0
 
     def __call__(self,stage,event):
         if self.closed or self.errors:return
@@ -323,8 +324,32 @@ class CleanupProgress:
             try:self.stream.close()
             except Exception as error:self.errors.append(repr(error)[:512])
 
+    def persist_bookend(self,scope,report):
+        """Preserve failed primitive evidence; never re-read or modify images."""
+        try:
+            need(not self.closed and scope in ('readback','metadata') and type(report) is dict,
+                 'Open owned image bookend evidence required')
+            if report.get('preserved') is True:return None
+            sequence=self._bookend_attempts;self._bookend_attempts+=1
+            need(sequence<4,'At most four image bookend evidence attempts')
+            raw=(json.dumps(dict(schema='cat-failed-image-bookend/1',scope=scope,
+                sequence=sequence,report=report),sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+            need(len(raw)<=256*1024 and self._bookend_bytes+len(raw)<=1024*1024,
+                 'Bounded image bookend evidence required')
+            target=self.path.parent/('IMAGE_BOOKEND_'+str(sequence).zfill(2)+'_'+scope+'.json')
+            with target.open('xb') as stream:
+                stream.write(raw);stream.flush();os.fsync(stream.fileno())
+            self._bookend_bytes+=len(raw)
+            proof=dict(scope=scope,**pin(target));self.image_bookends.append(proof)
+            return proof
+        except Exception as error:
+            if len(self.errors)<8:self.errors.append('image_bookend: '+repr(error)[:512])
+            return None
+
     def report(self):
-        return dict(rows=self.rows,bytes=self.bytes,errors=list(self.errors),closed=self.closed)
+        value=dict(rows=self.rows,bytes=self.bytes,errors=list(self.errors),closed=self.closed)
+        if self.image_bookends:value['image_bookends']=list(self.image_bookends)
+        return value
 
 
 class ActionExporter:
@@ -533,6 +558,7 @@ class ActionExporter:
                 prefixes=prefix_state(self.folder,self.keys,(phase+1)*8,records=receipt['records'],strict=True)
                 rows.append(dict(phase=phase,source_frame=self.item['frames'][phase],seconds=time.monotonic()-started,
                                  spool_sha256=receipt['spool_sha256']))
+                if 'stream_timings' in receipt:rows[-1]['stream_timings']=receipt['stream_timings']
                 result['phase_end']=phase+1
                 if self.resident_phase_commits:
                     # These are durable observations, not public checkpoints.
@@ -542,6 +568,7 @@ class ActionExporter:
                     save(provisional,dict(schema='cat-fast-resident-phase-provisional/1',
                         phase_complete=True,phase_end=phase+1,source_frame=self.item['frames'][phase],
                         phase_seconds=rows[-1]['seconds'],
+                        **({'stream_timings':rows[-1]['stream_timings']} if 'stream_timings' in rows[-1] else {}),
                         policy=policy_pin,prefixes=prefixes,spool_sha256=receipt['spool_sha256'],
                         caller_resources_closed=False,parent_completion_proof_required=True,
                         quality_equivalence_verified=False,full45minute_qualified=False),exclusive=True)
@@ -612,7 +639,13 @@ class ActionExporter:
                         self._mark_cleanup('metadata_images','before')
                         result['qualified_metadata_images']=self.metadata_finish.finish_images()
                         self._mark_cleanup('metadata_images','after')
-                    except BaseException as error:errors.append('qualified_metadata_images: '+repr(error))
+                    except BaseException as error:
+                        report=self.metadata_finish.image_report
+                        if report is None:report=getattr(self.metadata_finish.images,'last_report',None)
+                        if report is not None:
+                            result['qualified_metadata_images']=report
+                            if self.cleanup_progress is not None:self.cleanup_progress.persist_bookend('metadata',report)
+                        errors.append('qualified_metadata_images: '+repr(error))
                 self._mark_cleanup('writers','before')
                 for name,resource in [*writers.items(),('shadow',shadow),('capture',capture)]:
                     if name=='shadow':self._mark_cleanup('writers','after')

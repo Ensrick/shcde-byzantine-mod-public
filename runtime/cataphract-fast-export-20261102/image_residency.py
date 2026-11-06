@@ -11,6 +11,84 @@ import time
 
 MAX_IMAGES, MAX_NODES, MAX_TREES = 8192, 100000, 2000
 HARD_MAX_TREES = 4096
+MAX_BOOKEND_CHANGES, MAX_BOOKEND_DETAIL_BYTES = 32, 65536
+
+
+def _small(value):
+    """Bound copied fingerprint strings; never access an RNA object."""
+    if isinstance(value, str) and len(value) > 192:
+        return dict(prefix=value[:192], characters=len(value),
+            sha256=hashlib.sha256(value.encode('utf-8')).hexdigest(), truncated=True)
+    return value
+
+
+def _bookend_changes(before, after, *, missing, unexpected, binding_missing, binding_changed):
+    """Differences in already-observed fingerprints only; no extra getters."""
+    changes, counts, used = [], {}, 0
+    def emit(kind, **fields):
+        nonlocal used
+        counts[kind] = counts.get(kind, 0) + 1
+        if len(changes) >= MAX_BOOKEND_CHANGES: return
+        row = dict(kind=kind, **fields)
+        size = len(json.dumps(row, separators=(',', ':'), allow_nan=False).encode('utf-8'))
+        if used + size > MAX_BOOKEND_DETAIL_BYTES - 4096: return
+        changes.append(row); used += size
+    def metadata(row):
+        if row is None: return None
+        return {key: _small(value) for key, value in row.items() if key != 'packed_payloads'}
+    def fields(left, right):
+        left, right = left or {}, right or {}
+        return [key for key in sorted(set(left) | set(right))
+            if key not in left or key not in right or left[key] != right[key]]
+    for key in sorted(missing):
+        emit('initial_image_missing', image_id=key,
+            expected=list(before['image_kinds'][key]), observed=None)
+    for key in sorted(unexpected):
+        emit('unexpected_image_added', image_id=key,
+            expected=None, observed=list(after['image_kinds'][key]))
+    for key in sorted(set(before['packed']) | set(after['packed'])):
+        first, last = before['packed'].get(key), after['packed'].get(key)
+        old, new = metadata(first), metadata(last)
+        changed = fields(old, new)
+        if changed or (first is None) != (last is None):
+            emit('packed_metadata_changed', image_id=key, changed_fields=changed,
+                expected=old, observed=new)
+        old_payloads, new_payloads = (first or {}).get('packed_payloads', []), (last or {}).get('packed_payloads', [])
+        for index in range(max(len(old_payloads), len(new_payloads))):
+            old = old_payloads[index] if index < len(old_payloads) else None
+            new = new_payloads[index] if index < len(new_payloads) else None
+            if old != new:
+                emit('packed_payload_changed', image_id=key, payload_index=index,
+                    changed_fields=fields(old, new), expected=metadata(old), observed=metadata(new))
+    for key in sorted(binding_missing):
+        emit('initial_node_tree_missing', tree_id=key,
+            expected_binding_count=len(before['bindings'][key]), observed=None)
+    for key in sorted(binding_changed):
+        first, last = before['bindings'][key], after['bindings'][key]
+        old, new = {row[0]: row[1:] for row in first}, {row[0]: row[1:] for row in last}
+        if len(old) != len(first) or len(new) != len(last):
+            # Native node names are unique, but diagnostics must not merge an
+            # unexpected duplicate-name observation or affect the old Boolean.
+            emit('ambiguous_node_names', tree_id=key, expected_binding_count=len(first),
+                observed_binding_count=len(last))
+            continue
+        for name in sorted(set(old) | set(new)):
+            if old.get(name) == new.get(name): continue
+            names = ('node_type', 'image_id', 'child_tree_id')
+            old_row = dict(zip(names, old[name])) if name in old else None
+            new_row = dict(zip(names, new[name])) if name in new else None
+            emit('node_binding_changed', tree_id=key, node_name=_small(name),
+                changed_fields=fields(old_row, new_row), expected=old_row, observed=new_row)
+    for phase, fingerprint in (('before', before), ('after', after)):
+        for error in fingerprint['unknown']:
+            emit('unknown_graph', phase=phase, tree_id=None, reason=_small(error))
+    total = sum(counts.values())
+    return dict(complete=True, max_changes=MAX_BOOKEND_CHANGES,
+        max_detail_bytes=MAX_BOOKEND_DETAIL_BYTES, total_change_count=total,
+        reported_change_count=len(changes), truncated=total != len(changes),
+        change_counts=counts, changes=changes,
+        unknown_graph_ids_available=False,
+        scope='Existing fingerprint values only; unknown graph messages do not identify every root')
 
 
 def _tree_budget(value):
@@ -83,6 +161,7 @@ class ImageResidency:
         self.main_identity = main_identity or (lambda: None)
         self.main = self.main_identity()
         self._bookend = None
+        self.last_report = None
 
     @property
     def max_trees(self):
@@ -284,7 +363,15 @@ class ImageResidency:
         if self._bookend is None:
             raise RuntimeError("Image QA bookend was not started")
         began = time.monotonic()
-        after, before = self._fingerprint(), self._bookend
+        self.last_report = None
+        try:
+            after, before = self._fingerprint(), self._bookend
+        except BaseException as error:
+            self.last_report = dict(preserved=False, fingerprint_complete=False,
+                diagnostics=dict(complete=False, exception_type=type(error).__name__,
+                    error=_small(repr(error))),
+                scope='Fingerprint incomplete; original exception re-raised, preservation not established')
+            raise
         missing = before["image_ids"]-after["image_ids"]
         packed_equal = before["packed"] == after["packed"]
         binding_missing = [key for key in before["bindings"] if key not in after["bindings"]]
@@ -296,7 +383,7 @@ class ImageResidency:
         renderer = {key for key in added if after["image_kinds"][key] in
                     (("VIEWER", "RENDER_RESULT", False), ("VIEWER", "COMPOSITING", False))}
         unexpected = added-renderer
-        return dict(preserved=not missing and not unexpected and packed_equal and bindings_equal and complete,
+        report = dict(preserved=not missing and not unexpected and packed_equal and bindings_equal and complete,
                     missing_initial_image_ids=sorted(missing), packed_images_and_bytes_equal=packed_equal,
                     initial_node_image_bindings_equal=bindings_equal, node_binding_inventory_complete=complete,
                     node_binding_trees_before=len(before["bindings"]), node_binding_trees_after=len(after["bindings"]),
@@ -307,5 +394,14 @@ class ImageResidency:
                     initial_node_binding_missing_tree_ids=sorted(binding_missing)[:16],
                     initial_node_binding_changed_tree_ids=sorted(binding_changed)[:16],
                     added_renderer_image_ids=sorted(renderer), unexpected_new_image_ids=sorted(unexpected),
-                    packed_payload_bytes_hashed=after["hashed_bytes"], seconds=time.monotonic()-began,
+                    packed_payload_bytes_hashed=after["hashed_bytes"], seconds=None,
                     scope="Once-per-experiment QA; new nonpacked renderer IDs allowed, initial image IDs preserved")
+        try:
+            report['diagnostics'] = _bookend_changes(before, after, missing=missing, unexpected=unexpected,
+                binding_missing=binding_missing, binding_changed=binding_changed)
+        except Exception as error:
+            report['diagnostics'] = dict(complete=False, exception_type=type(error).__name__, error=_small(repr(error)))
+        report['seconds'] = time.monotonic()-began
+        report['fingerprint_complete'] = True
+        self.last_report = report
+        return report

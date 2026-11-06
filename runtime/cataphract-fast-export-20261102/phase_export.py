@@ -101,6 +101,15 @@ class PhaseExporter:
                     fields = self.capture.stream_fields(consume, mode="pbr2x")
                     if seen != {(key,face) for key in self.render_keys for face in range(8)} or fields["views"] != 592:
                         raise RuntimeError("Complete native592-view field coverage required")
+                    # Existing pool reports are primitive and bounded by the
+                    # already-validated full592-view stream. No new clocks or IO.
+                    names = ("views", "mode", "pool_stage_seconds", "synchronous_encode_seconds", "sink_callback_seconds")
+                    timing = None
+                    if all(name in fields for name in (*names, "batches")):
+                        timing = {name:fields[name] for name in names}
+                        timing["batches"] = [{name:batch[name] for name in ("arm", "width", "height", "entries",
+                            "render_seconds", "read_and_crop_seconds", "transport", "render_includes_field_readback")}
+                            for batch in fields["batches"]]
                     for face in range(8):
                         if self.check is not None: self.check("before_shadow")
                         width, height, groups, stats = self._project(self.capture, face)
@@ -126,6 +135,7 @@ class PhaseExporter:
                 receipt.update(source_frame=source_frame, compression_level=self.level,
                     render_packets=592, shadow_packets=48, queue=stats, shadow_geometry=shadow_stats,
                     projection_sha256=self.projection_sha256, caller_resources_closed=False)
+                if timing is not None: receipt["stream_timings"] = timing
                 return receipt
         except BaseException as error:
             if spool is not None and not spool.finished and hasattr(error, "add_note"):

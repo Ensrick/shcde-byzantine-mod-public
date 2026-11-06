@@ -31,8 +31,13 @@ def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity,
         validate_entry(dict(entry, source_guard=source, execution_inputs=verified), cap, identity())
         if cleanup_progress is not None:cleanup_progress('readback_execution','after')
         if cleanup_progress is not None:cleanup_progress('readback_images','before')
-        image = images.finish_bookend()
+        try:image = images.finish_bookend()
+        except BaseException:
+            report=getattr(images,'last_report',None)
+            if cleanup_progress is not None and report is not None:cleanup_progress.persist_bookend('readback',report)
+            raise
         if image.get("preserved") is not True:
+            if cleanup_progress is not None:cleanup_progress.persist_bookend('readback',image)
             raise RuntimeError("Protected production image/node/payload bookend failed")
         if cleanup_progress is not None:cleanup_progress('readback_images','after')
         if cleanup_progress is not None:cleanup_progress('readback_verify_inputs','before')
