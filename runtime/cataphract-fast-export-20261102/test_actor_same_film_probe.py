@@ -242,6 +242,46 @@ class Control(unittest.TestCase):
             with self.assertRaises((ValueError,RuntimeError)):sampler.current_memory_sampler(max_job_bytes=probe.JOB+1)
             self.assertEqual(len(constructed),before) # Invalid extension cannot query even fake counters.
 
+    def test_actual_frozen_constructor_boundary_and_compatibility_census(self):
+        import action_export as driver
+        from output_census import FreshOutputCensus,OutputLimits
+        source=ROOT/'art/cataphract/production/full_variants_20261028/capture.py'
+        frozen=ast.parse(source.read_bytes())
+        cls=next(n for n in frozen.body if isinstance(n,ast.ClassDef)and n.name=='Capture')
+        prefix=next(n for n in cls.body if isinstance(n,ast.FunctionDef)and n.name=='__init__')
+        boundary=next(i for i,n in enumerate(prefix.body)if isinstance(n,ast.Assert)
+            and any(isinstance(c,ast.Call)and isinstance(c.func,ast.Attribute)and c.func.attr=='is_relative_to'for c in ast.walk(n)))
+        prefix.name='native_prefix';prefix.body=prefix.body[:boundary+1]
+        fake_root=self.out/'source';native_root=fake_root/'_work/cataphract-full-variants-20261028'
+        out=fake_root/'_work/cataphract-fast-export-20261102/actor_same_film_20261106T093603Z/numeric'
+        requested=out.parent/'scratch';out.mkdir(parents=True);requested.mkdir()
+        scope=dict(Path=Path,R=fake_root)
+        exec(compile(ast.Module([prefix],type_ignores=[]),str(source),'exec'),scope)
+        with patch.object(driver,'NATIVE',native_root),patch.object(driver,'PROTECTED_BANK',native_root/'bank_measured_pilot_1'):
+            native=probe.owned_capture_scratch(out)
+            self.assertFalse(native.exists())
+            def constructor(item,path,**options):
+                self.assertEqual(options['max_contexts'],8);self.assertIs(options['full_inventory'],True)
+                obj=NS();scope['native_prefix'](obj,item,path);return obj
+            current=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+            main=next(n for n in current.body if isinstance(n,ast.FunctionDef)and n.name=='main')
+            call=next(n for n in ast.walk(main)if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='create_capture')
+            values=dict(create_capture=constructor,item={},scratch=requested,native_scratch=native,prepared={},
+                encode=lambda:None,check=lambda *a:None,stage=lambda *a,**kw:None)
+            # The old9df call supplied requested; the unchanged frozen prefix refuses it.
+            with self.assertRaises(AssertionError):constructor({},requested,max_contexts=8,full_inventory=True)
+            actual=eval(compile(ast.Expression(call),'actual capture constructor','eval'),values)
+            self.assertEqual(actual.scratch,native)
+            with self.assertRaisesRegex(RuntimeError,'fresh run'):probe.owned_capture_scratch(out)
+            for path in (out/'result.json',requested/'control.log',native/'current_field.exr',native.parent/'FAILED_NATIVE_FIELDS.npz'):
+                path.write_bytes(b'x')
+            census=FreshOutputCensus(out,requested,4096,OutputLimits(768,probe.OUTPUT_BUDGET,probe.LOG_BUDGET,True))
+            extension=next(n for n in ast.walk(main)if isinstance(n,ast.AugAssign)and isinstance(n.target,ast.Attribute)
+                and isinstance(n.target.value,ast.Name)and n.target.value.id=='census'and n.target.attr=='roots')
+            exec(compile(ast.Module([extension],type_ignores=[]),'actual census extension','exec'),dict(census=census,native_scratch=native))
+            receipt=census.check(reserve=0)
+            self.assertEqual(receipt.files,4);self.assertEqual(receipt.allocated_bytes,4*4096)
+
     def test_actual_new_work_envelope_authorization_api_with_named_external_boundaries(self):
         """Real pure parser; HOLD/worker publication/metadata IO explicitly fake."""
         path=ROOT/'_work/cataphract-fast-export-20261102/same_film_safety_source/work_envelope.py'

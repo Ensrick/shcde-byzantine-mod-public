@@ -86,6 +86,18 @@ def parse(argv):
     return args
 
 
+def owned_capture_scratch(out):
+    """Keep the frozen constructor's native scratch boundary unchanged."""
+    from action_export import NATIVE,validate_scratch
+    need(re.fullmatch(r'actor_same_film_[0-9]{8}T[0-9]{6}Z',out.parent.name)is not None,
+        'Exact supervised same-film run identity required for native scratch')
+    parent=NATIVE/'fast_pilot_scratch'/out.parent.name
+    need(not parent.exists(),'Preserve prior native scratch; fresh run identity required')
+    native=validate_scratch(parent/'scratch',out)
+    need(native.drive.casefold()==out.drive.casefold(),'Native scratch must share the admitted output volume')
+    return native
+
+
 def array_stats(np, array):
     need(array.dtype==np.float32 and array.flags.c_contiguous and np.isfinite(array).all(),'Exact finite F32 field required')
     return dict(shape=list(array.shape),bytes=array.nbytes,sha256=hashlib.sha256(memoryview(array).cast('B')).hexdigest(),
@@ -315,7 +327,9 @@ def main(argv=None):
     out,scratch=validate_output(args.out,args.scratch)
     need(out==args.start_token.resolve().parent/'numeric'and scratch==args.start_token.resolve().parent/'scratch',
         'Fixed supervised numeric/scratch siblings required')
+    native_scratch=owned_capture_scratch(out)
     out.mkdir(parents=True,exist_ok=True);scratch.mkdir(parents=True,exist_ok=True)
+    native_scratch.mkdir(parents=True,exist_ok=False)
     own=[FAST/name for name in('actor_same_film_probe.py','actor_film_witness.py','action_export.py','action_export_readback.py',
         'catalogue_repeat_probe.py','catalogue_transport_control.py','persistent_join.py','occluder_join.py',
         'image_residency.py','cycles_readback.py','pressure_gate.py','adaptive_memory.py','work_envelope.py','resource_safety.py')]
@@ -323,7 +337,9 @@ def main(argv=None):
     execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
     need(CACHE.is_file()and CACHE.stat().st_size==3157905 and sha(CACHE)==CACHE_SHA,'Fixed current prepared cache required')
     result=dict(complete=False,errors=[],cleanup_errors=[],quality_equivalence_verified=False,phase_credit=False,
-        complete_bank=False,installed=False,full_evaluated_identity_proven=False)
+        complete_bank=False,installed=False,full_evaluated_identity_proven=False,
+        capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
+            cli_scratch=str(scratch),same_output_census=True))
     cap=images=boundary=devices=stage=None;constructing=False;yielded=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
@@ -357,6 +373,7 @@ def main(argv=None):
         from gpu_safety_probe import allocation_unit
         unit=allocation_unit(out);limits=OutputLimits(768,OUTPUT_BUDGET,LOG_BUDGET,True)
         census=FreshOutputCensus(out,scratch,unit,limits)
+        census.roots+=(str(native_scratch.parent),)  # Include native fields AND sibling frozen failure evidence.
         base_check=check
         def bounded(where):base_check(where);census.check(reserve=REPORT_RESERVE)
         check=bounded
@@ -382,7 +399,7 @@ def main(argv=None):
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
         result['gpu_selection']=selection
         verify_sources('before-construction');check('before_constructor');constructing=True
-        cap=create_capture(item,scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=8,
+        cap=create_capture(item,native_scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=8,
             stage=lambda name,**kw:(check(name),stage(name,**kw)))
         constructing=False;boundary=freeze_snapshot_boundary(cap,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
