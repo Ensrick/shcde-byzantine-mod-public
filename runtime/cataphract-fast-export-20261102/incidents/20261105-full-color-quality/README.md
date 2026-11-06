@@ -375,3 +375,52 @@ COMPARISON.json SHA6e48f644395adda3e4162e00d630378d8de36ee0b0c8ead919d3d1a96cb23
 COMPOSITION_QUALITY.json SHAbeb84316cd75d8fdd2d995c3b9be194c06f786260c16f3fa60788221bd799d07.
 HOLD is active. Per-packet attribution precedes another correction. Full action
 coverage,45-minute delivery, installation and silent game verification remain open.
+
+## Post-update snapshot correction, 2026-11-06
+
+Source5aa01 restores the frozen float32 depth multiplication only for original
+facing-group mode, including the actual queued encoder; ordinary float64 rounding
+remains unchanged.53 affected checks pass. Native144728 and fullQA150350 closed,
+but the original1301 alpha differences persisted. This was a real codec mismatch,
+not the principal edge defect. A repeated pooled render has exact bounds,
+coverage and alpha, with RGB mean difference1.79947e-8; the earlier edge defect
+is systematic rather than ordinary repeat variation.
+
+The frozen snapshot publishes clone transforms after dependency-graph evaluation.
+The maintained staged snapshot published them immediately after assignment.
+Source3cc1f071d1b90dfde361e46e34c2f1b15ee6a1a7 assigns all clones, refreshes the
+owned view layer once, then applies the existing total geometry/ownership guards
+and publishes the evaluated matrices/points.85 affected canonical checks and15
+independent controls pass. This retains batched source evaluation and changes
+neither samples, shaders, packing nor animation source.
+
+Native152108 completed in208.777s, phase50.156s. Peak working set4111577088bytes;
+minimum free RAM4913029120bytes. Process, owned Job, sources and cleanup close.
+Full unchanged QA152802 tests640 pairs and13248 compositions: all592 color
+origins/extents and alpha are now EXACT.12395 compositions are byte-identical;
+only913 color bytes and30 mask bytes differ, with zero final alpha changes.
+RGB mean difference2.08086e-8 is near the measured repeated-render range.
+However, maximum final RGB16 and mask62 still fail the strict gates.7158 depths
+differ by at most1mm. No tolerance is changed and quality is not promoted.
+
+The sole raw team difference is shield12/facing6 at native pixel297,301:
+half0x2e02 becomes0x2e03, with identical RGB, alpha1 and29361mm depth. Its
+contribution to the final30 mask differences is not yet established. Selected
+earlier actual C# tap experiments demonstrate that depth substitution did not
+explain those selected cases; they are not evidence about every current pixel.
+
+The fixed512MiB CPU QA policy now actually runs with6.25GiB fresh admission
+headroom stable2s and4GiB cancellation reserve. Expensive Git source checks run
+before that wait; each cached use still authenticates current bytes. Existing
+supervisor, producer-proof and default8GiB policy files remain unchanged. No
+native pressure/cancellation or user desktop responsiveness guarantee is inferred.
+
+Evidence: current_pooled_repeat_source/POOLED_REPEAT_SUMMARY.json SHA
+c7d710b26dd160498c72e12190cc93242f2021a502bda43b55d17ad126bb5718;
+composition_quality_20261106T152802Z/numeric/COMPARISON.json SHA
+d63d7d6c53b18c6f276e8f38030afd795b32aa0612bd27e5b5e81b7785a2b844;
+post_dg_quality_failure_source/SOLE_TEAM_POINT.json SHA
+2a03e666bbdca1fca1425565a741f3de556b55144ae1026afce045ab9202a491.
+HOLD remains active. The group-major scheduling and constructor-timing candidates
+are separate, inactive source work. Full-unit speed, installation and launch
+remain unqualified.
