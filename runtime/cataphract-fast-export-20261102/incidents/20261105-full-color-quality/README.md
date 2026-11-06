@@ -338,3 +338,40 @@ phase0_failure_source/SAMEFILM_FULL30_RETAINED_COMPARISON.json SHA
 Frozen geometry source audit2f56a2b6 confirms both exporters use local copied
 meshes with full facing/translation matrices. No vertex-bake correction is
 justified by the remaining target differences.
+
+## Complete original-film phase and full comparison, 2026-11-06
+
+The original-mode film bound initially stopped run134034 before staging or
+rendering. Sourcec48d5bfb9bd798c1de399234cdd68d1b83a09394 raises only complete
+original films and their direct reader to2Mi pixels, retaining the default
+and individual-view1Mi limits, original8Mi packing,64SPP/2x and resource caps.
+All275 affected canonical checks pass. No image quality is inferred from them.
+
+Run141522 completed one phase0 with24 original films and592 color/48 shadow
+packets. Worker supervision took222.515s; phase work took54.937s. Peak working
+set was4102877184bytes and minimum free RAM4690042880bytes. Sampled current
+Job-member private usage reached6404685824bytes,37.8MB below the6GiB cap.
+The separate historical Job peak6448652288bytes exceeds its configured limit
+by6201344bytes; it is recorded separately rather than treated as an atomic
+current charge or proof of a limit violation. Sources, cleanup and owned Job
+closure pass. CLOSED_AUDIT.json SHA
+ff367de0b9068e9b2b74737572f3712a056be4b9cb1585a10ebf54de1eeae00e.
+
+The unchanged production comparator actually tested all640 pairs and13248
+compositions in run143005. It FAILED:1 raw origin/extent change,1301 alpha
+and1221 team values differ;12625 covered depths differ with maximum0.10000038m.
+Final output has177813 changed alpha bytes,272715 mask bytes, maximum RGB
+difference216 and maximum mask difference62. All48 shadows remain exact.
+This substantially improves the earlier75-film packing but does not pass the
+quality contract. No revised tolerance, quality claim or installation follows.
+
+The CPU run closed in52.427s with309673984bytes peak Job charge, exact source
+bookends and empty cleanup errors. Its first admission was deferred by the
+legacy8GiB-plus512MiB floor; it ran after physical headroom naturally recovered.
+The scoped CPU guard still needs correction for ordinary available memory.
+
+Evidence under composition_quality_20261106T143005Z/numeric:
+COMPARISON.json SHA6e48f644395adda3e4162e00d630378d8de36ee0b0c8ead919d3d1a96cb2333e;
+COMPOSITION_QUALITY.json SHAbeb84316cd75d8fdd2d995c3b9be194c06f786260c16f3fa60788221bd799d07.
+HOLD is active. Per-packet attribution precedes another correction. Full action
+coverage,45-minute delivery, installation and silent game verification remain open.
