@@ -39,13 +39,32 @@ def coordinate_receipt(cap):
     return result
 
 
-def film_witness(cap, plan, boxes, *, np, fields_fn, shader_fn):
+def film_witness(cap, plan, boxes, *, np, fields_fn, shader_fn, max_bytes=2*2**20):
     """Read existing owned staging only; callers record intentional mode flags."""
     from catalogue_repeat_probe import StagedInputWitness, staged_input_witness
+    StagedInputWitness.validate_max_bytes(max_bytes)
+    if max_bytes == 4*2**20:
+        # The larger scalar receipt is admitted only for the exact full third group.
+        _need(getattr(cap, "full_source", None) is True
+              and type(getattr(cap, "phase", None)) is int and cap.phase == 0
+              and type(getattr(cap, "max_contexts", None)) is int and cap.max_contexts == 30
+              and type(plan.width) is int and plan.width == 1536
+              and type(plan.height) is int and plan.height == 326,
+              "4MiB witness requires the exact full-source phase0/30-context film")
+        keys = getattr(cap, "render_keys", None)
+        _need(type(keys) in (tuple, list) and len(keys) == 74
+              and all(type(key) is str and key for key in keys) and len(set(keys)) == 74,
+              "4MiB witness requires all74 unique original render keys")
+        placements = plan.placements
+        _need(type(placements) in (tuple, list) and len(placements) == 30
+              and all(type(row) in (tuple, list) and len(row) == 3 for row in placements)
+              and tuple(row[0] for row in placements) == tuple(key+"__face_5" for key in keys[44:]),
+              "4MiB witness requires the exact third30 render keys at facing5")
     from persistent_join import BUILTINS, LAYOUT, field_schema, fields as complete_fields, fetch, attribute
 
     need, identity, matrix = _need, _identity, _matrix
-    base = staged_input_witness(cap)
+    options = {} if max_bytes == 2*2**20 else {"max_bytes": max_bytes}
+    base = staged_input_witness(cap, **options)
     value, populations = json.loads(base.raw), dict(base.populations)
     for name in ("engine", "use_compositing", "use_sequencer", "use_persistent_data"):
         del value["render"][name]
@@ -204,4 +223,4 @@ def film_witness(cap, plan, boxes, *, np, fields_fn, shader_fn):
         field_read_estimate_bytes=estimate,field_peak_estimate_bytes=peak_estimate,
         field_work_limit_bytes=work_limit,field_source_work_estimate_bytes=source_work,
         field_coordinate_work_bound_bytes=coordinate_work_bound,field_streaming=streaming)
-    return StagedInputWitness(value, populations)
+    return StagedInputWitness(value, populations, **options)

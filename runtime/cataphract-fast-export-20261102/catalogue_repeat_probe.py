@@ -33,12 +33,20 @@ class StagedInputWitness:
     MAX_BYTES, MAX_CHANGES, MAX_DIFF_BYTES = 2*2**20, 64, 64*2**10
     raw: bytes
     populations: tuple
+    max_bytes: int
 
-    def __init__(self, value, populations):
+    @staticmethod
+    def validate_max_bytes(max_bytes):
+        need(type(max_bytes) is int and max_bytes in (2*2**20, 4*2**20),
+             "Exact witness max_bytes must be 2MiB or 4MiB")
+
+    def __init__(self, value, populations, *, max_bytes=2*2**20):
+        self.validate_max_bytes(max_bytes)
         raw = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
-        need(len(raw) <= self.MAX_BYTES, "Staged scalar/binding witness exceeds2MiB")
+        need(len(raw) <= max_bytes, "Staged scalar/binding witness exceeds"+str(max_bytes//2**20)+"MiB")
         object.__setattr__(self, "raw", raw)
         object.__setattr__(self, "populations", tuple(sorted(populations.items())))
+        object.__setattr__(self, "max_bytes", max_bytes)
 
     def record(self):
         return dict(sha256=hashlib.sha256(self.raw).hexdigest(), bytes=len(self.raw),
@@ -88,8 +96,9 @@ class StagedInputWitness:
         return result
 
 
-def staged_input_witness(cap):
+def staged_input_witness(cap, *, max_bytes=2*2**20):
     """Passive binding/scalar receipt, NOT full derived/evaluated geometry proof."""
+    StagedInputWitness.validate_max_bytes(max_bytes)
     def identity(value):
         if value is None: return None
         return [int(value.as_pointer()), int(getattr(value, "session_uid", 0))]
@@ -140,7 +149,7 @@ def staged_input_witness(cap):
         world=dict(identity=identity(s.world), use_nodes=s.world.use_nodes, color=list(s.world.color), tree=tree(s.world.node_tree)), objects=objects,
         materials=[materials[key] for key in sorted(materials)])
     return StagedInputWitness(value, dict(objects=len(objects), meshes=len(meshes),
-        materials=len(materials), lights=lights))
+        materials=len(materials), lights=lights), max_bytes=max_bytes)
 
 
 def job_receipt(value, sequence, *, diagnostic_compositor=False):

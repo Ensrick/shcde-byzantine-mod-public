@@ -330,7 +330,7 @@ else:raise AssertionError('Source seal was weakened')
             native=probe.owned_capture_scratch(out)
             self.assertFalse(native.exists())
             def constructor(item,path,**options):
-                self.assertEqual(options['max_contexts'],8);self.assertIs(options['full_inventory'],True)
+                self.assertEqual(options['max_contexts'],30);self.assertIs(options['full_inventory'],True)
                 obj=NS();scope['native_prefix'](obj,item,path);return obj
             current=ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
             main=next(n for n in current.body if isinstance(n,ast.FunctionDef)and n.name=='main')
@@ -338,7 +338,7 @@ else:raise AssertionError('Source seal was weakened')
             values=dict(create_capture=constructor,item={},scratch=requested,native_scratch=native,prepared={},
                 encode=lambda:None,check=lambda *a:None,stage=lambda *a,**kw:None)
             # The old9df call supplied requested; the unchanged frozen prefix refuses it.
-            with self.assertRaises(AssertionError):constructor({},requested,max_contexts=8,full_inventory=True)
+            with self.assertRaises(AssertionError):constructor({},requested,max_contexts=30,full_inventory=True)
             actual=eval(compile(ast.Expression(call),'actual capture constructor','eval'),values)
             self.assertEqual(actual.scratch,native)
             with self.assertRaisesRegex(RuntimeError,'fresh run'):probe.owned_capture_scratch(out)
@@ -353,7 +353,7 @@ else:raise AssertionError('Source seal was weakened')
 
     def test_actual_new_work_envelope_authorization_api_with_named_external_boundaries(self):
         """Real pure parser; HOLD/worker publication/metadata IO explicitly fake."""
-        path=ROOT/'_work/cataphract-fast-export-20261102/same_film_safety_source/work_envelope.py'
+        path=HERE/'work_envelope.py'
         spec=importlib.util.spec_from_file_location('samefilm_reviewed_policy',path)
         policy=importlib.util.module_from_spec(spec);sys.modules[spec.name]=policy;spec.loader.exec_module(policy)
         raw=(HERE/'actor_same_film_probe.py').read_bytes();digest=hashlib.sha256(raw).hexdigest()
@@ -361,6 +361,7 @@ else:raise AssertionError('Source seal was weakened')
             maxTimeoutSeconds=probe.SECONDS,blenderThreads=2,cyclesAllocationLog=True,
             allowedWorkers=[dict(path=probe.WORKER,sha256=digest)])
         hold=dict(schema='cat-export-resource-safety-hold/1',active=False,workEnvelope=record,cyclesConcurrentStatesFactor='0.25')
+        hold.update(qualificationScope=dict(probe.QUALIFICATION_SCOPE),sameFilmScope=dict(probe.SAME_FILM_SCOPE))
         safety=NS(require_released_hold=lambda:hold,load_work_envelope=policy.WorkEnvelope.from_hold)
         import action_export
         original=Path.read_bytes;published=ROOT/probe.WORKER

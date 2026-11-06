@@ -14,9 +14,12 @@ from execution_inputs import git_blob
 BASELINE=git_blob(ROOT,'a325c790fae80fa66e372e50464fdbcf5ce97118',
                   'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
 assert hashlib.sha256(BASELINE).hexdigest()=='90503266fd0c6cb3d94cb9832e80f846bd204071ccb3679da7417e419c9529d1'
+PROFILE=git_blob(ROOT,'058b22c8e55dcf2c0c516ab8a29f942f5ff307eb',
+                'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py')
+assert hashlib.sha256(PROFILE).hexdigest()=='b3739788e021967bb0794baa73b114f8509c89f388c5640bbb292f39ac397e28'
 
 
-def tree():return ast.parse((HERE/'actor_same_film_probe.py').read_bytes())
+def tree():return ast.parse(PROFILE)
 def named(module,name):return next(n for n in module.body if isinstance(n,ast.FunctionDef)and n.name==name)
 
 

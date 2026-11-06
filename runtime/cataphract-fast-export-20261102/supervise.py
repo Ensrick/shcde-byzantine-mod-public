@@ -296,9 +296,20 @@ class PilotSupervisor:
             and set(authority.workers) == {ADAPTIVE_EXPORT_WORKER} and worker == ADAPTIVE_EXPORT_WORKER
             and self.budget == 6*GIB and self.resident == 3*GIB and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
+        film_resident, film_scope = 3*GIB, 'legacy-absent'
+        if authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1' and 'sameFilmScope' in hold:
+            scope = hold['sameFilmScope']
+            film_resident = None
+            if (type(scope) is dict and all(type(scope.get(key)) is int for key in
+                    ('phase', 'maximumContexts', 'renderJobs', 'samples', 'scale'))
+                    and scope.get('maximumContexts') in (8, 30)
+                    and scope == dict(action='lance_walk', phase=0, target='shield_20__face_5',
+                        maximumContexts=scope['maximumContexts'], renderJobs=3, labels=['A', 'B', 'A2'], samples=64, scale=2)):
+                film_scope = scope['maximumContexts']
+                film_resident = (3 if film_scope == 8 else 4)*GIB
         same_film = (authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1'
             and set(authority.workers) == {ADAPTIVE_SAME_FILM_WORKER} and worker == ADAPTIVE_SAME_FILM_WORKER
-            and self.budget == 6*GIB and self.resident == 3*GIB and self.timeout == 300
+            and self.budget == 6*GIB and self.resident == film_resident and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log
             and self.bank_capability is None and 'residentWindow' not in hold
             and hold.get('cyclesConcurrentStatesFactor') == '0.25')
@@ -311,7 +322,7 @@ class PilotSupervisor:
             reference = arguments['--source-ref']
             if len(reference) != 40 or any(character not in '0123456789abcdef' for character in reference):
                 raise ValueError('Exact same-film committed source reference required')
-            contract = ('same-film-control', tuple(self.args), '0.25')
+            contract = ('same-film-control', tuple(self.args), '0.25', film_scope, film_resident)
         if export:
             from action_pilot import FiniteBankCapability,ResidentWindow
             cap = self.bank_capability

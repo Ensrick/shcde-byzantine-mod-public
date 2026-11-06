@@ -24,8 +24,13 @@ WORK = ROOT/'_work/cataphract-fast-export-20261102'
 FROZEN = ROOT/'art/cataphract/production/full_variants_20261028'
 WORKER = 'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py'
 STAGE, SCHEMA = 'adaptive-same-film-control', 'cat-adaptive-same-film-control-work-envelope/1'
-JOB, RESIDENT, SECONDS = 6*2**30, 3*2**30, 300.
+JOB, RESIDENT, SECONDS = 6*2**30, 4*2**30, 300.
 ENTRY, ACTION = 'shield_20__face_5', 'lance_walk'
+QUALIFICATION_SCOPE = dict(schema='cat-original-full-group-control/1',action=ACTION,
+    sourceFrame=0,facing=5,groupIndex=2,contexts=30,width=1536,height=326,target=ENTRY,
+    renderJobs=3,fullPhase=False,qualityCredit=False)
+SAME_FILM_SCOPE = dict(action=ACTION,phase=0,target=ENTRY,maximumContexts=30,
+    renderJobs=3,labels=['A','B','A2'],samples=64,scale=2)
 CACHE = WORK/'prepared/references.cpr'
 CACHE_SHA = '9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb'
 ORACLE = WORK/'image_key_oracle_20261103T064321Z/numeric/ORACLE.json'
@@ -36,9 +41,10 @@ def need(value, message):
     if not value: raise RuntimeError(message)
 
 
-def save(path, value):
+def save(path, value, *, max_bytes=REPORT_RESERVE):
     raw=(json.dumps(value, allow_nan=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
-    need(len(raw)<=REPORT_RESERVE, 'Bounded diagnostic JSON required')
+    need(type(max_bytes)is int and max_bytes in(REPORT_RESERVE,4*2**20) and len(raw)<=max_bytes,
+        'Bounded diagnostic JSON required')
     with Path(path).open('xb') as stream:
         stream.write(raw);stream.flush();os.fsync(stream.fileno())
     return dict(path=str(path), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
@@ -66,6 +72,14 @@ def authorize():
     hold=safety.require_released_hold();env=safety.load_work_envelope(hold)
     record=hold['workEnvelope']
     need(record['stage']==STAGE and record['schema']==SCHEMA and env.workers.keys()=={WORKER}, 'Sole reviewed same-film stage required')
+    scope=hold.get('qualificationScope')
+    need(type(scope)is dict and scope.keys()==QUALIFICATION_SCOPE.keys()
+        and all(type(scope[key])is type(value) and scope[key]==value for key,value in QUALIFICATION_SCOPE.items()),
+        'Exact full-original30 qualification scope required')
+    scope=hold.get('sameFilmScope')
+    need(type(scope)is dict and scope.keys()==SAME_FILM_SCOPE.keys()
+        and all(type(scope[key])is type(value) and scope[key]==value for key,value in SAME_FILM_SCOPE.items()),
+        'Exact full-original30 same-film authority required')
     need('residentWindow'not in hold,'Same-film diagnostic cannot inherit an export window')
     need(type(hold.get('cyclesConcurrentStatesFactor'))is str and hold['cyclesConcurrentStatesFactor']=='0.25'
         and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')=='0.25', 'Exact child-only quarter-state factor required')
@@ -130,7 +144,8 @@ def witness_comparison(first, last):
     cache=[]
     for value in (left,right):
         cache.append([row.pop('has_data') for row in value.get('film_target_images',[])])
-    stable=StagedInputWitness(left,dict(first.populations)).compare(StagedInputWitness(right,dict(last.populations)))
+    stable=StagedInputWitness(left,dict(first.populations),max_bytes=first.max_bytes).compare(
+        StagedInputWitness(right,dict(last.populations),max_bytes=last.max_bytes))
     need(stable['observed_equal'],'Camera/object/material/UV/coordinate/ray/sampler inputs changed')
     return dict(passive=changes,required_inputs_equal=True,cache_has_data_before=cache[0],cache_has_data_after=cache[1],
         cache_state_equal=cache[0]==cache[1],full_evaluated_identity_proven=False)
@@ -147,13 +162,18 @@ class SameFilm:
         self.before_a=None;self.active=None;self.completed=False
         self.result=dict(complete=False,jobs=[],witnesses=[],input_comparisons=[],target={},comparisons={},
             fixed_entry=ENTRY,actual_bpy_jobs=0,stage_calls=1,full_evaluated_identity_proven=False)
-        need(any(row[0]==ENTRY for row in plan.placements) and 1<=len(plan.placements)<=8
+        full_group=(getattr(cap,'max_contexts',None)==30 and cap.full_source is True and type(cap.phase)is int and cap.phase==0
+            and tuple(row[0]for row in plan.placements)==tuple(key+'__face_5'for key in cap.render_keys[44:])
+            and len(plan.placements)==30 and (plan.width,plan.height)==(1536,326))
+        need(any(row[0]==ENTRY for row in plan.placements) and (1<=len(plan.placements)<=8 or full_group)
             and plan.width*plan.height<=2**20,'Exactly one existing bounded target film required')
+        self.full_group=full_group
         # One compressedA/Bpair + one stockEXR transient, logs, witnesses and report.
         need(84*plan.width*plan.height+32*2**20<=OUTPUT_BUDGET,'Same-film worst-case output forecast exceeds96MiB')
 
     def observe(self,label):
-        value=self.witness();pin=save(self.out/('INPUT_'+label+'.json'),json.loads(value.raw))
+        value=self.witness();pin=save(self.out/('INPUT_'+label+'.json'),json.loads(value.raw),
+            max_bytes=4*2**20 if self.full_group else REPORT_RESERVE)
         self.result['witnesses'].append(dict(label=label,pin=pin,receipt=value.record(),
             intentional_engine_flags={key:getattr(self.cap.s.render,key) for key in
                 ('engine','use_compositing','use_sequencer','use_persistent_data')}))
@@ -251,41 +271,30 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
     from actor_film_witness import film_witness
     from hybrid_probe import shader_signature
     from persistent_join import fields as mesh_fields
-    from view_batch import plan_batches
     from native_scale_probe import PixelScale
     from pool_readback import DirectPoolReadback
     from native_packet import encode,quantize_depth_mm
     from original_group_layout import OriginalGroupLayout
     cap.restore_single();camera=PixelScale(cap);camera.set(2)
-    boxes=cap._boxes(list(cap.entry_views));plans=plan_batches(boxes,width=cap.tile_width,
-        max_pixels=cap.max_pixels,max_entries=cap.max_contexts)
-    selected=[(i,plan)for i,plan in enumerate(plans)if any(row[0]==ENTRY for row in plan.placements)]
-    need(len(selected)==1 and cap.max_contexts==8,'One exact existing8-context target plan required')
-    index,plan=selected[0];group=[entry for entry,_,_ in plan.placements]
-    expected_entries=('shield_19_black__face_5','shield_19_yellow__face_5','shield_20__face_5',
-        'shield_20_black__face_5','shield_20_yellow__face_5','shield_21__face_5',
-        'shield_21_black__face_5','shield_21_yellow__face_5')
-    need(type(cap.phase)is int and cap.phase==0 and index==20 and (plan.width,plan.height)==(1024,163)
-        and tuple(plan.placements)==tuple((entry,4+93*i,4)for i,entry in enumerate(expected_entries)),
-        'Offset-only control requires unchanged phase0/plan20/eight current placements')
-    diagnostic_offsets={entry:1900+100*i for i,entry in enumerate(expected_entries)}
-    report['offset_diagnostic']=dict(mode='old-depth-offsets-current-pixel-layout',offsets=diagnostic_offsets,
-        clip_end=3400,current_xy_and_film_unchanged=True,original_raster_reproduced=False,
-        baseline_target_offset=200,diagnostic_target_offset=2100)
-    report['film_topology']=dict(selection='One existing plan from a fresh capture; preceding phase plans are not replayed',
-        whole_phase_cache_history_reproduced=False,plan_index=index,original_plan_count=len(plans),
-        placements=[list(row) for row in plan.placements],before_staging=cap.stats(),
-        material_cache_before=len(cap.tile_mats),geometry_cache_before=len(cap.tile_geometry))
     control=None;saved=None;original_stage=cap.stage
     try:
-        plan,boxes,replayed_offsets,layout=OriginalGroupLayout(cap).replay()
-        need(replayed_offsets==diagnostic_offsets,'Original case-order offsets changed during layout replay')
+        plan,boxes,offsets,layout=OriginalGroupLayout(cap).replay(full_group=True)
+        group=[entry for entry,_,_ in plan.placements]
+        need(cap.max_contexts==30 and len(group)==30 and len(set(group))==30
+            and tuple(group)==tuple(key+'__face_5' for key in cap.render_keys[44:])
+            and tuple(offsets.values())==tuple(range(0,3000,100))
+            and offsets[ENTRY]==2100 and (plan.width,plan.height)==(1536,326),
+            'Exact original third30-case phase0/facing5/1536x326 film required')
         report['original_layout_replay']=layout
-        report['offset_diagnostic'].update(mode='original-layout-and-depth-offset-replay-current-inputs',
-            current_xy_and_film_unchanged=False,original_raster_reproduced=False)
-        report['film_topology'].update(selection='Eight original-group placements replayed from current pose inputs',
-            current_mixed_plan_index=index,current_mixed_plan_count=len(plans),
-            placements=[list(row)for row in plan.placements])
+        report['offset_diagnostic']=dict(mode='original-full-group-default-dense-offsets',offsets=offsets,
+            clip_end=3400,default_render_arm_offsets=True,current_xy_and_film_unchanged=False,
+            original_raster_reproduced=False,diagnostic_target_offset=2100)
+        report['qualification_scope']=dict(QUALIFICATION_SCOPE)
+        report['film_topology']=dict(selection='All original third-group participants at replayed original placements',
+            whole_phase_cache_history_reproduced=False,original_group_index=2,original_group_cases=30,
+            full_group_participation=True,placements=[list(row)for row in plan.placements],
+            before_staging=cap.stats(),material_cache_before=len(cap.tile_mats),
+            geometry_cache_before=len(cap.tile_geometry))
         cap._stage_pool(group);saved=cap._field_layout()
         report['film_topology'].update(after_staging=cap.stats(),material_cache_staged=len(cap.tile_mats),
             geometry_cache_staged=len(cap.tile_geometry))
@@ -296,7 +305,7 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
                 bpy.context.view_layer.update();bpy.ops.render.render(scene=cap.s.name,layer=cap.s.view_layers[0].name,write_still=False)
             return cap.reader.read_native({name:cap._owned_field(name)for name in('rgba','zaid','weight','team')},(plan.width,plan.height))
         control=SameFilm(cap,np,out,plan,boxes,
-            witness=lambda:film_witness(cap,plan,boxes,np=np,fields_fn=mesh_fields,shader_fn=shader_signature),
+            witness=lambda:film_witness(cap,plan,boxes,np=np,fields_fn=mesh_fields,shader_fn=shader_signature,max_bytes=4*2**20),
             stock=stock,manager=lambda:DirectPoolReadback(cap,'pbr2x',guard),guard=guard,check=check,
             encode=encode,quantize=quantize_depth_mm)
         report['control']=control.result  # Retain diagnostics even if any arm/guard raises.
@@ -306,12 +315,11 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
             control.stage(name,**metadata)
         cap.stage=observed
         with bpy.context.temp_override(scene=cap.s,view_layer=cap.s.view_layers[0]):
-            records,arm=cap._render_arm(plan,boxes,'pbr2x',{entry:i for i,entry in enumerate(group)},field_observer=control,
-                diagnostic_offsets=diagnostic_offsets,diagnostic_clip_end=3400)
+            records,arm=cap._render_arm(plan,boxes,'pbr2x',{entry:i for i,entry in enumerate(group)},field_observer=control)
         del records
         # Reuse the existing public engine-switch/free scope to release stockA2
         # persistent data. This creates no fourth render job or manual session.
-        control.result.update(plan_index=index,arm=arm,original_plan_count=len(plans),
+        control.result.update(original_group_index=2,full_group_participation=True,arm=arm,
             scheduled_arms=1,actual_render_calls=3)
         return control.result
     finally:
@@ -429,7 +437,7 @@ def main(argv=None):
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
         result['gpu_selection']=selection
         verify_sources('before-construction');check('before_constructor');constructing=True
-        cap=create_capture(item,native_scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=8,
+        cap=create_capture(item,native_scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=30,
             stage=lambda name,**kw:(check(name),stage(name,**kw)))
         constructing=False;boundary=freeze_snapshot_boundary(cap,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
