@@ -250,3 +250,39 @@ The102444 fixedRed-family control actually exercised24 fallback calls on9ImageID
 Evidence: `_work/cataphract-fast-export-20261102/phase0_failure_source/SAMEFILM_RETAINED_INTERPRETATION.json` SHA937e9b1be79aa770025635cef461d7c738fa8e148d88ecd4818c77698c9d3645; closed100002/102444 directories; current canonical51-test receipt under root. The image-cache witness selector incorrectly matched a node name against image.name, leaving its target arrays empty; no full cache-state claim is made.
 
 Next isolated candidates remain inactive: retain decoded buffers for only the same bounded image family; or reproduce original per-context depth offsets without changing current XY packing. The original target offset is2100 versus current200. Exact old atlas placement is not recoverable from tight CLY headers; no guessed original-raster reconstruction is authorized. Full17-action1504-phase quality, under45minutes, installation and silent game launch remain pending.
+## Original depth offsets and film layout, 2026-11-06
+
+The111025 offset-only control retained current XY placement but restored the original
+case depth offsets. All three renders completed with verified cleanup, exit and Job
+closure. The target normalized opaque team mean changed from0.4059934256 to0.2755125178.
+This establishes the offset treatment as a cause of the large discrepancy, without
+isolating world-coordinate precision, instance/AOV or transparent-path mechanisms.
+Against the frozen target, opaque RGB mean absolute error fell from about0.0917
+to0.0181. The remaining outline and alpha errors still failed equivalence.
+
+The114630 control additionally replayed the original shelf algorithm at1536x326,
+using current authoritative pose inputs and the same eight staged contexts. Three
+actual stock/direct/stock renders completed; source pins, packed images and cleanup
+passed, supervisor exit0, Job closed. A256MiB/CPU1 read-only comparison finished
+in0.319s and retained the original comparison arithmetic. Against the frozen target,
+header302,313,74,143, coverage and every alpha value are exact. Opaque RGB absolute
+sum0.832092285 across3x7131values gives mean0.0000389; maximum0.018798828.
+Only49 team values differ (sum0.534240723, maximum0.031494141). Thirteen depth
+codes differ by1mm; none differs by more than1mm. These are target observations,
+not a full-bank quality pass. Original XY was reconstructed, not independently
+recorded; the22 omitted contexts can still affect secondary rays.
+
+The114630 resource audit records195.993s, whole-Job peak5405196288bytes within
+6GiB, parent working-set peak3394150400bytes, and minimum free physical
+6102417408bytes. The3GiB resident forecast was exceeded; the next larger-group
+candidate needs an explicit forecast and separate source/resource review.
+The natural-completion ACK correction and retained-exited-member sampler both
+worked on this run. A separate tiny Windows probe also qualified the sampler's
+stable retained-exited-member path without dropping its nonzero private bytes.
+
+Evidence: actor_same_film_20261106T114630Z/RESOURCE_CLOSED_AUDIT.json
+SHA5da411c53c7367fca46f5ec1a8c5a577b84cd1a9ba1e90c3eb2671e8032a4f6c;
+phase0_failure_source/SAMEFILM_ORIGINAL_LAYOUT_RETAINED_COMPARISON.json
+SHAfcf61a5c0b719ac480daccaf7f99846aa045bb34e664ac45dc8303b8f2c75f89.
+HOLD is active before the next scoped source review. Full17-action quality,
+under45minutes, installation and silent launch remain OPEN; no installed assets changed.
