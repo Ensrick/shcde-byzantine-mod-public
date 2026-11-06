@@ -618,9 +618,14 @@ class WorkerTests(unittest.TestCase):
         self.assertIn(extra.resolve(), seen[0])
         tree = ast.parse((HERE/"hybrid_batch_probe.py").read_text())
         main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+        constructors = {"create_shield_capture", "hybrid_batch.create_capture"}
         calls = [node for node in ast.walk(main) if isinstance(node, ast.Call)
-                 and ast.unparse(node.func) in ("create_shield_capture", "hybrid_batch.create_capture")]
+                 and isinstance(node.func, ast.BoolOp) and isinstance(node.func.op, ast.Or)
+                 and len(node.func.values) == 2 and isinstance(node.func.values[0], ast.Name)
+                 and node.func.values[0].id == "capture_factory"
+                 and ast.unparse(node.func.values[1]) in constructors]
         self.assertEqual(len(calls), 2)
+        self.assertEqual({ast.unparse(call.func.values[1]) for call in calls}, constructors)
         self.assertTrue(all(any(key.arg is None and ast.unparse(key.value) == "catalog_options"
                                 for key in call.keywords) for call in calls))
 
