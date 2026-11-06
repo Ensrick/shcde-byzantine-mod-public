@@ -1,23 +1,33 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "0e13114e67d2f5bfb01484d7bcb0d0a44ff53f2d",
-  "runtimeSourceRef": "0e13114e67d2f5bfb01484d7bcb0d0a44ff53f2d",
-  "qualificationControllerSha256": "73c9b083f7cf55d54add2ed16c06f511e90efdc13711efab9f687ea7eeca2756",
+  "active": false,
+  "authoritySource": "7d0fa4d2ca2b7f8aa41c4e7f2903f1f11b283a50",
+  "runtimeSourceRef": "7d0fa4d2ca2b7f8aa41c4e7f2903f1f11b283a50",
+  "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
+  "recordedUtc": "2026-11-06T13:40:20.676321+00:00",
+  "installed": false,
+  "incident": "incidents/20261104-desktop-freeze/README.md",
+  "reason": "Only one fresh lance_walk phase using the reviewed original24 facing-group films and unchanged592 colour/48 shadow packets; no quality, installation or game-launch credit.",
+  "limitations": [
+    "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
+    "Full17-action/1504-phase export, under45-minute delivery, installation and launch remain unqualified."
+  ],
   "cyclesConcurrentStatesFactor": "0.25",
-  "sameFilmScope": {
+  "actionReadback": true,
+  "originalFacingGroups": true,
+  "residentWindow": {
     "action": "lance_walk",
-    "phase": 0,
-    "target": "shield_20__face_5",
-    "maximumContexts": 30,
-    "renderJobs": 3,
-    "labels": [
-      "A",
-      "B",
-      "A2"
-    ],
-    "samples": 64,
-    "scale": 2
+    "maxPhases": 1
+  },
+  "qualificationScope": {
+    "schema": "cat-original24-phase-control/1",
+    "action": "lance_walk",
+    "targetPhases": 1,
+    "phaseWindow": 1,
+    "originalFacingGroups": true,
+    "expectedColour": 592,
+    "expectedShadow": 48,
+    "qualityCredit": false
   },
   "adaptiveMemory": {
     "enabled": true,
@@ -35,297 +45,120 @@
     "sha256": "90fefa7f3c5a77a8eb8baa65571a80b9c13d178ca6affcbfd45a660a05559f83"
   },
   "workEnvelope": {
-    "schema": "cat-adaptive-same-film-control-work-envelope/1",
-    "stage": "adaptive-same-film-control",
+    "schema": "cat-adaptive-export-phase-work-envelope/1",
+    "stage": "adaptive-export-phase",
     "maxJobBytes": 6442450944,
     "maxResidentBytes": 4294967296,
     "maxTimeoutSeconds": 300,
     "blenderThreads": 2,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "898aae258e91e1f3765e9ec35c7fc5e3646a6a0a2e3683d7cf5c480c49d65682"
+        "path": "runtime/cataphract-fast-export-20261102/action_export.py",
+        "sha256": "6ceb7e2c9a23e81968ae7693483554b49f6bc89fc7da307b833ff12dcabf4761"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "gpuEntryWait": {
-    "mode": "bounded-wait",
-    "maximumWaitSeconds": 20,
-    "intervalSeconds": 1,
-    "maximumQuerySeconds": 1,
-    "cooperativeCheckSeconds": 0.25,
-    "maximumUtilizationPercent": 15,
-    "minimumFreeMiB": 8192,
-    "consecutivePassesAfterDefer": 2
-  },
-  "qualificationScope": {
-    "schema": "cat-original-full-group-control/1",
-    "action": "lance_walk",
-    "sourceFrame": 0,
-    "facing": 5,
-    "groupIndex": 2,
-    "contexts": 30,
-    "width": 1536,
-    "height": 326,
-    "target": "shield_20__face_5",
-    "renderJobs": 3,
-    "fullPhase": false,
-    "qualityCredit": false
-  },
-  "recordedUtc": "2026-11-06T12:54:37.636566+00:00",
-  "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "125029 full original30 group COMPLETE: three renders, source pins unchanged, cleanup errors empty, verified process exit0 and Job closure. First GPU entry admitted from recorded8percent utilization/10025MiBfree in0.156s; no memory or GPU defer. Peak Job5.358GiB within6GiB. Target packet comparison and independent resource audit are next; full-bank quality, full export speed, installation and silent launch remain open. HOLD active before bounded CPU comparison.",
-  "installed": false,
-  "limitations": [
-    "Actual phase0 quality failed; original gates unchanged.",
-    "One original30-context group does not reproduce the entire phase or preceding-film cache history.",
-    "Historical XY was not independently recorded; this replays the frozen algorithm on current verified pose inputs.",
-    "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
-  ],
   "evidence": {
-    "gpuEntryWaitPublication": {
-      "path": "root\\GPU_WAIT_SOURCE_PUBLICATION.json",
-      "bytes": 652,
-      "sha256": "4747c2d2a3cc47aba467890fba4b1adbf52d53f01109da98e5e11c94af7111d3"
+    "actionExportSourcePeer": {
+      "path": "action_original_groups_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 6284,
+      "sha256": "21c8a1ea3db7ddbff9b17e663d50ef984f27db368693fa5b18f14cd3fc579d6d"
     },
-    "gpuEntryWaitCanonicalTests": {
-      "path": "root\\GPU_WAIT_CANONICAL_TESTS.json",
-      "bytes": 7111,
-      "sha256": "9284e576d527da3677ea5f4042347b519e878b9810d62ec550c80475d8bb6805"
+    "hybridBatchSourcePeer": {
+      "path": "original_facing_stream_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 7117,
+      "sha256": "675a393ce03ffc2c6cbed46940ac6c387e3c935c387e63b5298cf6be9155c51f"
     },
-    "gpuEntryWaitPeer": {
-      "path": "gpu_entry_wait_source\\peer_review\\SOURCE_REVIEW.json",
-      "bytes": 3576,
-      "sha256": "d2a216bf57db98a47451dcf3bd0a7d9ad4cd1b794b512898e1ebf13f49a65556"
+    "originalFacingGroupSourcePeer": {
+      "path": "original_facing_group_source/INDEPENDENT_PLANNER_PEER.json",
+      "bytes": 3156,
+      "sha256": "e91356063fdad8b856a998908d6a54bb5280d6895b017577957787ce203e6138"
     },
-    "gpuEntryWaitIndependentTests": {
-      "path": "gpu_entry_wait_source\\peer_review\\INDEPENDENT_TESTS.json",
-      "bytes": 2843,
-      "sha256": "967b3c9a71d2d3ca7f08a7e0c55cb0f02897cd775b255ae78d40cd0fc3728779"
+    "workEnvelopeSourcePeer": {
+      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 5676,
+      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
     },
-    "gpuEntryWaitAuthorTests": {
-      "path": "gpu_entry_wait_source\\FOCUSED_GREEN.json",
-      "bytes": 3415,
-      "sha256": "fcab57c675e8613ca6c9beb2b728be767605845ffe4500a684d99cbdc58328db"
+    "superviseSourcePeer": {
+      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 5676,
+      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
     },
-    "gpuEntryWaitTestSource": {
-      "path": "gpu_entry_wait_source\\test_gpu_entry_wait.py",
-      "bytes": 14268,
-      "sha256": "e59e43c7015180b53e031d82864db707913d973a04adbbc752acb41bc1c622e6"
+    "actionPilotSourcePeer": {
+      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 5676,
+      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
     },
-    "gpuEntryWaitFixtureTests": {
-      "path": "gpu_entry_wait_source\\AFFECTED_FIXTURES_GREEN.json",
-      "bytes": 2911,
-      "sha256": "1f2baef24d3064505121efe2330647633738c70d22403b0c4fec64d208ebe340"
+    "adaptiveQueueSourcePeer": {
+      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 5676,
+      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
     },
-    "original30WorkerPeer": {
-      "path": "original_full_group_source\\peer_review\\SOURCE_REVIEW.json",
-      "bytes": 5591,
-      "sha256": "7d842d3a2d0aafc0dc94f3184eae713b60da5ab2a76a2dd51df6cf78bafc5d5b"
+    "actualQualitySourcePeer": {
+      "path": "actual_original_groups_quality_source/peer_review/SOURCE_REVIEW.json",
+      "bytes": 7350,
+      "sha256": "e398b56866166a3fc5a7454ee7bb8ccc56eccefe3bd0a70bdee7b40af79f0de3"
     },
-    "original30WorkerSourceCheckpoint": {
-      "path": "original_full_group_source\\SOURCE_CHECKPOINT.json",
-      "bytes": 3587,
-      "sha256": "598ee8bdde8aaa59dd355d4eafa70ec4e9ad0c0eb9e6c7cdfdc329c20d3ebc88"
+    "plumbingIntegrationAddendum": {
+      "path": "original_phase_plumbing_source/peer_review/INTEGRATION_ADDENDUM.json",
+      "bytes": 2692,
+      "sha256": "a27731d97f1b66df527e3cd10b51f54c644157f26f88bc9350215d1dc882dccd"
     },
-    "original30ControllerPeer": {
-      "path": "same_film_30_controller_source\\peer_review\\SOURCE_REVIEW.json",
-      "bytes": 4918,
-      "sha256": "06ca3146ff016721a555473999151d27a8a30729052248d36166ac278ab12967"
+    "bundleIntegrationTests": {
+      "path": "original_phase_bundle_integration_source/peer_review/INDEPENDENT_TESTS.json",
+      "bytes": 2562,
+      "sha256": "2183fa5b4a1f32b05e183102c3e8feb4f1dccf90b66a0e250e2f5f8d04b9b14c"
     },
-    "original30ControllerTests": {
-      "path": "same_film_30_controller_source\\FOCUSED_GREEN.json",
-      "bytes": 3912,
-      "sha256": "c6de73c88e9101c50f31493e175274cad2321ce72f2e8529a4d7f7d89625cfca"
+    "controllerSourcePeer": {
+      "path": "original_phase_controller_source/INDEPENDENT_CONTROLLER_PEER.json",
+      "bytes": 3450,
+      "sha256": "555d4f314df310513972cc0177579c987c5e95e29e15dc37d8390b7627dc60c7"
     },
-    "original30ControllerIndependentTests": {
-      "path": "same_film_30_controller_source\\peer_review\\INDEPENDENT_TESTS.json",
-      "bytes": 6097,
-      "sha256": "11817f2353105471a13cf7bbad6e5003606a766a76c88743eeb1789d07da61b0"
+    "sourcePublication": {
+      "path": "root/ORIGINAL_PHASE_SOURCE_PUBLICATION.json",
+      "bytes": 3928,
+      "sha256": "29658a3c9ef4a35a06ac50d78260a7070e4b1b3f81cc805efeb972803f7f90f4"
     },
-    "original30ControllerTestSource": {
-      "path": "same_film_30_controller_source\\test_full30_controller.py",
-      "bytes": 16319,
-      "sha256": "b4de93e0abab8a02e31b3832af51e3c60f7c3ad71d28b1d8d9d1918aeab075a4"
+    "canonicalTestSummary": {
+      "path": "root/ORIGINAL_PHASE_CANONICAL_SUMMARY.json",
+      "bytes": 1272,
+      "sha256": "c412371e82d40bc7d32171d88f3f78c7298db54764e98e882c90f355a5a65cd0"
     },
-    "original30CanonicalTests": {
-      "path": "root\\ORIGINAL30_CANONICAL_TESTS.json",
-      "bytes": 6494,
-      "sha256": "bee78b76ad75ed44a380d1105f67d24e7654096a31918b4f6ac98d974304b52c"
+    "canonicalRestrictedReceipt": {
+      "path": "root/ORIGINAL_PHASE_CANONICAL_TESTS.json",
+      "bytes": 80629,
+      "sha256": "69a8fd528809fec85384b4a558dafefa8d3bd18bbaf9f822ecbb29e132f55dcb"
     },
-    "original30ReadbackScope": {
-      "path": "original_full_group_source\\READBACK_AND_SCOPE.json",
-      "bytes": 5076,
-      "sha256": "8c0e4ee8a7eb870887821b842bb4cec3d1a82105243c07b1f91b26e720a43a5a"
+    "canonicalRemainingReceipt": {
+      "path": "root/ORIGINAL_PHASE_CANONICAL_REMAINING.json",
+      "bytes": 79709,
+      "sha256": "26d8ec54fc30795f7afc7f4f3e9cba99cf49aa63f6b56be10966e4e47aecaeaa"
     },
-    "original30HelperTests": {
-      "path": "original_full_group_source\\FIRST_TESTS.json",
-      "bytes": 4409,
-      "sha256": "5f0be3b8cf160c9f482a379f9ee8f172ad14bd86f438f6a919ab639dd266dfb1"
+    "full30ResourceClosure": {
+      "path": "actor_same_film_20261106T125029Z/RESOURCE_CLOSED_AUDIT.json",
+      "bytes": 8134,
+      "sha256": "595cb02b62d8a606958bbe697f9a33c84b147ad0f4d80521275edf00b7d0c781"
     },
-    "original30WorkerTests": {
-      "path": "original_full_group_source\\WORKER_FIRST_TESTS.json",
-      "bytes": 682,
-      "sha256": "947aab906fae95a6a6b99750b996181638cba5edbfa8ec53d90ccc76e7a3600a"
+    "full30RetainedTargetComparison": {
+      "path": "phase0_failure_source/SAMEFILM_FULL30_RETAINED_COMPARISON.json",
+      "bytes": 9801,
+      "sha256": "387c66e8e0e8bcc3b0c3c1b43ac843d57b117de3e4bd247228f92f5222e48ef3"
     },
-    "original30WitnessTests": {
-      "path": "original_full_group_source\\FULL_GROUP_WITNESS_QUALIFICATION_1.json",
-      "bytes": 7093,
-      "sha256": "19ce6bf244b16a6e790d56690900bb0cf1a663849a7f0cde8711ccb0db49b8be"
+    "nativeShadowBuild": {
+      "path": "root/native_shadow_adaptive_20261105/BUILD.json",
+      "bytes": 14749,
+      "sha256": "0205e26127ff96097c4af7596ed87a23a010ed34245427d7ce507940c9687776"
     },
-    "original30FixtureTests": {
-      "path": "original_full_group_source\\FIXTURE_FIRST_TESTS.json",
-      "bytes": 1518,
-      "sha256": "27ea7f67a4177c58dab4d0e5717d920917630e288cc53159fec3a849aa5c0a5a"
+    "nativeShadowDll": {
+      "path": "root/native_shadow_adaptive_20261105/shadow_batch.dll",
+      "bytes": 16384,
+      "sha256": "8b9e9d9782870b326555d7a91f66c63ccd5cdc932e89a9961906f79cef2ee062"
     },
-    "original30Portability": {
-      "path": "original_full_group_source\\FULL_GROUP_WITNESS_PORTABILITY_DELTA.json",
-      "bytes": 3005,
-      "sha256": "4993482fd37860360e3d5aacc9e9d8e29b8f1c39304361676c48a6ce1289e790"
-    },
-    "original30LayoutTestSource": {
-      "path": "original_full_group_source\\test_original_full_group_layout.py",
-      "bytes": 7674,
-      "sha256": "fd5e2709d6426a705457d98cb5e0e93c2cc4bd79575ee4049ee08b622bd3c584"
-    },
-    "original30WorkerTestSource": {
-      "path": "original_full_group_source\\test_original_full_group_worker.py",
-      "bytes": 9504,
-      "sha256": "e5ebe4d3b954dc5cce171246e17983bd429de7562accf3d23af45e0feb9d6c9f"
-    },
-    "original30WitnessTestSource": {
-      "path": "original_full_group_source\\test_full_group_witness.py",
-      "bytes": 13508,
-      "sha256": "27b1756e162ca0e2454b2adb403531ff90959c30f13e8b8eeab825303a468e4e"
-    },
-    "originalLayoutPeer": {
-      "path": "original_layout_source\\peer_review\\SOURCE_REVIEW.json",
-      "bytes": 4125,
-      "sha256": "930eb2c2726c8212b26f2d2f2e9baa0fdb004e46e0b8c921b0c2eed9acc899ab"
-    },
-    "pinnedOffsetFixturePeer": {
-      "path": "original_layout_source\\peer_review\\PINNED_OFFSET_TEST_REVIEW.json",
-      "bytes": 5664,
-      "sha256": "05bdf7f5f429c94214e3954fe1c0eca0f464cacece5298f74cabdfccaf6ac49c"
-    },
-    "retainedCounterNative": {
-      "path": "job_exit_lifetime_source\\native_result_v2\\CLOSED_AUDIT.json",
-      "bytes": 7914,
-      "sha256": "17c36ede0538a92cede187b73f2a68560d7d74241bd592489ffdd6a6dde393dc"
-    },
-    "offsetHelperPeer": {
-      "path": "diagnostic_offsets_source\\peer_review\\SOURCE_REVIEW.json",
-      "bytes": 3308,
-      "sha256": "b3f2394b2b816247e2f1785d2794a602288f4732f45b8751e96314cb3b6c28ca"
-    },
-    "offsetWorkerPeer": {
-      "path": "diagnostic_offsets_source\\peer_review\\WORKER_SOURCE_REVIEW.json",
-      "bytes": 2827,
-      "sha256": "b8ba73239236668edf00c61febbe0fae1f2162b0e7058952dec148489308f6f8"
-    },
-    "offsetPortabilityPeer": {
-      "path": "diagnostic_offsets_source\\peer_review\\PORTABILITY_REVIEW.json",
-      "bytes": 2662,
-      "sha256": "c6b042e2c2a26159cc45b17c3803fc3a6e9d8cc9e42d9901bf4ac488f2499222"
-    },
-    "retentionFixturePeer": {
-      "path": "retention_pinned_fixture_source\\INDEPENDENT_PINNED_FIXTURE_PEER.json",
-      "bytes": 3456,
-      "sha256": "c4a24461574602bfb63954e87d2dd98080dbbc2896b844493edda0388e010b99"
-    },
-    "retentionPeer": {
-      "path": "actor_same_film_family_retention_source\\INDEPENDENT_RETENTION_PEER.json",
-      "bytes": 4254,
-      "sha256": "7b7204a7dc7f00d010a966ce3afa340c70bdcd7a7d511f2d972bb47751cde110"
-    },
-    "familyPeer": {
-      "path": "actor_same_film_family_source\\INDEPENDENT_RGB_RGBA_PEER.json",
-      "bytes": 4187,
-      "sha256": "f5989bf00e7ad7dec87f7d8f4a93398ebdbf1a1d92d137348fbbcc0028a0dcd7"
-    },
-    "streamPreloadPeer": {
-      "path": "actor_same_film_source\\LAZY_STREAM_INDEPENDENT_PEER.json",
-      "bytes": 2873,
-      "sha256": "5140078920b95a207b838eeb96c4fb85378ba6cc2c1c4ec9a705cc5213a92fab"
-    },
-    "scratchPeer": {
-      "path": "actor_same_film_source\\NATIVE_SCRATCH_INDEPENDENT_PEER.json",
-      "bytes": 2966,
-      "sha256": "4e946396266b67a0fdb8a9a02f0b3640238da61d49e533a450a1400a56949744"
-    },
-    "helperPeer": {
-      "path": "same_film_sampler_source\\SOURCE_CHECKPOINT.json",
-      "bytes": 4310,
-      "sha256": "b0b951ef1a6a0b2c7c26e4c4e73f526a1b778a2cc3bc8acb4124f3ddff083767"
-    },
-    "callerPeer": {
-      "path": "actor_same_film_source\\JOB_BOUND_INDEPENDENT_PEER.json",
-      "bytes": 3973,
-      "sha256": "add19ac7fade6fa73e0e7d30b93d575d4567f7d323e2ce091e901f13d926210d"
-    },
-    "controllerPeer": {
-      "path": "actor_same_film_controller_peer\\SOURCE_REVIEW.json",
-      "bytes": 3176,
-      "sha256": "762f3c31abdfce0c6fc26816bc871ad6018e3b6ad6c74e40ad5b19968a4056f5"
-    },
-    "canonicalTests": {
-      "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
-      "bytes": 5217,
-      "sha256": "0d93d76e037af83a04db5b702c771b35c5998476e6fb711a3909152ad4a5f14d"
-    },
-    "priorPixelFailure": {
-      "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
-      "bytes": 19475,
-      "sha256": "947ad2b7efcbebfff6f3eca8110c0a364a2e17a925355b76ab45fd30103ea690"
-    }
-  },
-  "targetOriginalGetters": {
-    "family": "Red_Chi_Rho_sign.png*",
-    "maximumImageIds": 9,
-    "payloadSha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
-    "payloadBytes": 111634,
-    "dimensions": [
-      2000,
-      2000
-    ],
-    "bits": 8,
-    "qualifiedNativeChannels": 4,
-    "conservativeAdditionalDecodedBytes": 720000000,
-    "priorOnJobPeakBytes": 5370155008,
-    "estimatedCombinedBytes": 6090155008,
-    "unchangedJobCapBytes": 6442450944,
-    "retainDecodedFamilyBuffers": false,
-    "forecastScope": "Historical fixed-family getter-only forecast, not a30-context native memory estimate",
-    "limitations": "Conditional forecast, not actual RAM-fit proof. Original ScopedImageBuffers applies to all images; fixed-family original getter fallback stays active. Not full constructor restoration."
-  },
-  "depthOffsetDiagnostic": {
-    "mode": "original-full-group-default-dense-offsets",
-    "offsetPolicy": "Default render-arm100m steps in original unsorted third-group case order",
-    "minimumOffset": 0,
-    "maximumOffset": 2900,
-    "targetOffset": 2100,
-    "clipEnd": 3400,
-    "width": 1536,
-    "maximumFilmPixels": 1048576,
-    "maximumDiagnosticBytes": 100663296,
-    "height": 326,
-    "heightComputedAfterSnapshot": true,
-    "originalGroupCases": 30,
-    "stagedContexts": 30,
-    "originalRasterIndependentlyRecorded": false,
-    "currentXYUnchanged": false,
-    "fullGroupParticipation": true,
-    "additionalContextCountVersusEightContextDiagnostic": 22
-  },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T125029Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "ac209804756d0002b0f55a038d1cd2bd6eff28f16eee04ae33a89fb415ae75da"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T125029Z\\OUTCOME.json",
-      "sha256": "6480c19454e271ca2d5d831c604cc188dc723c1b55fb415edd514c95d02ff424"
+    "preparedReferences": {
+      "path": "prepared/references.cpr",
+      "bytes": 3157905,
+      "sha256": "9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb"
     }
   }
 }
