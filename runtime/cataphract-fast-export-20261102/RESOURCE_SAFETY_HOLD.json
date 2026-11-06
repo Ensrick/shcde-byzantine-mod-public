@@ -1,11 +1,11 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-06T14:23:32.689962+00:00",
+  "active": true,
+  "recordedUtc": "2026-11-06T14:26:24.977659+00:00",
   "authoritySource": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "runtimeSourceRef": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
   "actorSourceRef": "c48d5bfb9bd798c1de399234cdd68d1b83a09394",
-  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
+  "reason": "CPU QA deferred before output creation/child launch by legacy8GiB+512MiB admission; actual physical8.184GiB/commit25.157GiB. Native original24 phase141522 remains COMPLETE/CLOSED; quality unverified. Scope a restartable512MiB CPU guard using current desktop watermarks without changing global defaults or pixel gates.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "actualPhase0BankDiagnostic": true,
   "qualityCase": {
