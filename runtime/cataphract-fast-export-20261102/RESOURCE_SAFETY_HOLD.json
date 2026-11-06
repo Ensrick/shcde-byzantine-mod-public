@@ -1,247 +1,115 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
+  "active": false,
+  "recordedUtc": "2026-11-06T15:26:15.721457+00:00",
   "authoritySource": "3cc1f071d1b90dfde361e46e34c2f1b15ee6a1a7",
   "runtimeSourceRef": "3cc1f071d1b90dfde361e46e34c2f1b15ee6a1a7",
-  "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T15:25:56.967200+00:00",
-  "installed": false,
+  "actorSourceRef": "3cc1f071d1b90dfde361e46e34c2f1b15ee6a1a7",
+  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "PostDGoriginal2Mi phase152108 COMPLETE/CLOSED: process exit and Job closure verified, cleanup errors empty, source bytes unchanged. One original24-film phase finished; full640-packet/13248-composition numeric quality verification is next. HOLD active; no full-export speed, installation or game-launch credit.",
-  "limitations": [
-    "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
-    "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
-    "Full17-action/1504-phase export, under45-minute delivery, installation and launch remain unqualified."
-  ],
-  "cyclesConcurrentStatesFactor": "0.25",
-  "actionReadback": true,
-  "originalFacingGroups": true,
-  "residentWindow": {
-    "action": "lance_walk",
-    "maxPhases": 1
-  },
-  "qualificationScope": {
-    "schema": "cat-original24-phase-control/1",
-    "action": "lance_walk",
-    "targetPhases": 1,
-    "phaseWindow": 1,
-    "originalFacingGroups": true,
-    "expectedColour": 592,
-    "expectedShadow": 48,
-    "qualityCredit": false
-  },
-  "adaptiveMemory": {
+  "actualPhase0BankDiagnostic": true,
+  "cpuQaMemory": {
+    "schema": "cat-bounded-cpu-qa-memory/1",
     "enabled": true,
-    "policySha256": "4d073aa9b8381c25f557f57fb925fbd251b1ffa95773c1f2b4d1fde571dd7f78",
-    "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
+    "policySha256": "3ef467ead2a95ed6561014148def6a1f8a9e76ee2ec29edc81245f1b0ce71eea"
   },
-  "metadataOracle": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\image_key_oracle_20261103T064321Z\\numeric\\ORACLE.json",
-    "bytes": 565593,
-    "sha256": "a6838af1848da7fb3e876878f5627d4581289bd169c4549e763857883608f53a"
+  "qualityCase": {
+    "recipeId": "lance-walk-phase0-bank",
+    "sha256": "4a5c05ee9060e381c0c9b722def4e6175312032d07877334af2d6908405b7059"
   },
-  "metadataResult": {
-    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\image_key_oracle_20261103T064321Z\\numeric\\RESULT.json",
-    "bytes": 71657,
-    "sha256": "90fefa7f3c5a77a8eb8baa65571a80b9c13d178ca6affcbfd45a660a05559f83"
-  },
+  "installed": false,
   "workEnvelope": {
-    "schema": "cat-adaptive-export-phase-work-envelope/1",
-    "stage": "adaptive-export-phase",
-    "maxJobBytes": 6442450944,
-    "maxResidentBytes": 4294967296,
-    "maxTimeoutSeconds": 300,
-    "blenderThreads": 2,
+    "schema": "cat-actor-composition-qa/1",
+    "stage": "actor-composition-qa",
+    "maxJobBytes": 536870912,
+    "maxResidentBytes": 536870912,
+    "maxTimeoutSeconds": 75,
+    "blenderThreads": 1,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "0a6882625091d63c81e10b90cb992ff5e65c89328f0fdbf0d0b174ccad614501"
+        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
+        "sha256": "61f1e87c847a881bd51db886238a656c88e635005f00382044a909e4d31c551f"
       }
-    ],
-    "cyclesAllocationLog": true
+    ]
   },
   "evidence": {
-    "film2miPublication": {
-      "path": "root/ORIGINAL_2MI_SOURCE_PUBLICATION.json",
-      "bytes": 2608,
-      "sha256": "6741e9dd0570e063efe205de76ab2dc512c1ac2abd830a372f4ac9e7f5d619ad"
+    "actorLaunch": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\LAUNCH.json",
+      "bytes": 44571,
+      "sha256": "19e90cdd779eac42404090699c7d44c87bdf9a09f725f6f0f4d73a99e676becd"
     },
-    "film2miSourcePeer": {
-      "path": "original_film_2mi_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 7083,
-      "sha256": "b6cc0d94da4a548571951ee7fd47af271d5f9c3b021d3319fc7d9dea158973a7"
+    "actorOutcome": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\OUTCOME.json",
+      "bytes": 75,
+      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
     },
-    "film2miSourceCheckpoint": {
-      "path": "original_film_2mi_source/SOURCE_CHECKPOINT.json",
-      "bytes": 3472,
-      "sha256": "851f9d476f8488f27d36ba0fdb0ec2498ccffb9cd63099308c82d4f429ca61c5"
+    "actorQueue": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\queue\\RESULT.json",
+      "bytes": 4460,
+      "sha256": "f5567eb98a43b85eccde5c5662f7e3c8befb10ddb7094956ef8330c1dbdbd418"
     },
-    "film2miSourceAudit": {
-      "path": "original_film_2mi_source/SOURCE_AUDIT.json",
-      "bytes": 4981,
-      "sha256": "0bf3f6c8e59bd8d9713300754e72272784bf552b49ac639589d2a08be0ed79c5"
+    "actorProof": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\CLOSED_FAST_CHECKPOINT.json",
+      "bytes": 15924,
+      "sha256": "ba61c481e43e9d31400144d39128fd68cf4b45df1010ccdf9dd381e400aadc65"
     },
-    "film2miBundleTests": {
-      "path": "original_film_2mi_source/peer_review/MAIN_BUNDLE.json",
-      "bytes": 2581,
-      "sha256": "d799eb7846f25be96936b6ea5ca98be4b2b5a089a777867c1c3797e1a9d58ade"
+    "actorSupervision": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "bytes": 58509,
+      "sha256": "239fc4c9bd8f244c1001a8a762e1cb85021c1287b99d0d81f0b9b3f724ee8dd7"
     },
-    "film2miReadbackTests": {
-      "path": "original_film_2mi_source/peer_review/READBACK.json",
-      "bytes": 2087,
-      "sha256": "35ba163f8f2975c5037b796702399b46a3fda7a7c42454a1dbf0aec0990d138f"
+    "actorPolicy": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\worker\\POLICY.json",
+      "bytes": 54737,
+      "sha256": "921a04532ada85bd3abc1fabf349f69c7e1d952a0f3a0d18bb316c346ea22a29"
     },
-    "film2miCanonicalTests": {
-      "path": "root/ORIGINAL_2MI_CANONICAL_TESTS.json",
-      "bytes": 80551,
-      "sha256": "9ae7f19bcb901116430a881ab3150ed2e3afba167e43bb10d5792e100e40885a"
+    "actorEnd": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\worker\\END.json",
+      "bytes": 102916,
+      "sha256": "e29413811d3b81c965aaf5f8970fc7af250c94a3ff6b73c8f779a4d32b9c6607"
     },
-    "actionExportSourcePeer": {
-      "path": "action_original_groups_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 6284,
-      "sha256": "21c8a1ea3db7ddbff9b17e663d50ef984f27db368693fa5b18f14cd3fc579d6d"
+    "qualityController": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\cpu_qa_memory_source\\run_composition_quality_cpu.py",
+      "bytes": 18426,
+      "sha256": "5d8f7ae72410ff22bdc861b963eccea8157902525193a3c9f3371ed89849d4a0"
     },
-    "hybridBatchSourcePeer": {
-      "path": "original_facing_stream_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 7117,
-      "sha256": "675a393ce03ffc2c6cbed46940ac6c387e3c935c387e63b5298cf6be9155c51f"
-    },
-    "originalFacingGroupSourcePeer": {
-      "path": "original_facing_group_source/INDEPENDENT_PLANNER_PEER.json",
-      "bytes": 3156,
-      "sha256": "e91356063fdad8b856a998908d6a54bb5280d6895b017577957787ce203e6138"
-    },
-    "workEnvelopeSourcePeer": {
-      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 5676,
-      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
-    },
-    "superviseSourcePeer": {
-      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 5676,
-      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
-    },
-    "actionPilotSourcePeer": {
-      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 5676,
-      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
-    },
-    "adaptiveQueueSourcePeer": {
-      "path": "original_phase_plumbing_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 5676,
-      "sha256": "5a3672cbd56c98d642fdeed16a783eefb83d879c7f81416aa0faae601f326c5e"
-    },
-    "actualQualitySourcePeer": {
-      "path": "actual_original_groups_quality_source/peer_review/SOURCE_REVIEW.json",
-      "bytes": 7350,
-      "sha256": "e398b56866166a3fc5a7454ee7bb8ccc56eccefe3bd0a70bdee7b40af79f0de3"
-    },
-    "plumbingIntegrationAddendum": {
-      "path": "original_phase_plumbing_source/peer_review/INTEGRATION_ADDENDUM.json",
-      "bytes": 2692,
-      "sha256": "a27731d97f1b66df527e3cd10b51f54c644157f26f88bc9350215d1dc882dccd"
-    },
-    "bundleIntegrationTests": {
-      "path": "original_phase_bundle_integration_source/peer_review/INDEPENDENT_TESTS.json",
-      "bytes": 2562,
-      "sha256": "2183fa5b4a1f32b05e183102c3e8feb4f1dccf90b66a0e250e2f5f8d04b9b14c"
-    },
-    "controllerSourcePeer": {
-      "path": "original_phase_controller_source/INDEPENDENT_CONTROLLER_PEER.json",
-      "bytes": 3450,
-      "sha256": "555d4f314df310513972cc0177579c987c5e95e29e15dc37d8390b7627dc60c7"
-    },
-    "sourcePublication": {
-      "path": "root/ORIGINAL_PHASE_SOURCE_PUBLICATION.json",
-      "bytes": 3928,
-      "sha256": "29658a3c9ef4a35a06ac50d78260a7070e4b1b3f81cc805efeb972803f7f90f4"
-    },
-    "canonicalTestSummary": {
-      "path": "root/ORIGINAL_PHASE_CANONICAL_SUMMARY.json",
-      "bytes": 1272,
-      "sha256": "c412371e82d40bc7d32171d88f3f78c7298db54764e98e882c90f355a5a65cd0"
-    },
-    "canonicalRestrictedReceipt": {
-      "path": "root/ORIGINAL_PHASE_CANONICAL_TESTS.json",
-      "bytes": 80629,
-      "sha256": "69a8fd528809fec85384b4a558dafefa8d3bd18bbaf9f822ecbb29e132f55dcb"
-    },
-    "canonicalRemainingReceipt": {
-      "path": "root/ORIGINAL_PHASE_CANONICAL_REMAINING.json",
-      "bytes": 79709,
-      "sha256": "26d8ec54fc30795f7afc7f4f3e9cba99cf49aa63f6b56be10966e4e47aecaeaa"
-    },
-    "full30ResourceClosure": {
-      "path": "actor_same_film_20261106T125029Z/RESOURCE_CLOSED_AUDIT.json",
-      "bytes": 8134,
-      "sha256": "595cb02b62d8a606958bbe697f9a33c84b147ad0f4d80521275edf00b7d0c781"
-    },
-    "full30RetainedTargetComparison": {
-      "path": "phase0_failure_source/SAMEFILM_FULL30_RETAINED_COMPARISON.json",
-      "bytes": 9801,
-      "sha256": "387c66e8e0e8bcc3b0c3c1b43ac843d57b117de3e4bd247228f92f5222e48ef3"
-    },
-    "nativeShadowBuild": {
-      "path": "root/native_shadow_adaptive_20261105/BUILD.json",
-      "bytes": 14749,
-      "sha256": "0205e26127ff96097c4af7596ed87a23a010ed34245427d7ce507940c9687776"
-    },
-    "nativeShadowDll": {
-      "path": "root/native_shadow_adaptive_20261105/shadow_batch.dll",
-      "bytes": 16384,
-      "sha256": "8b9e9d9782870b326555d7a91f66c63ccd5cdc932e89a9961906f79cef2ee062"
-    },
-    "preparedReferences": {
-      "path": "prepared/references.cpr",
-      "bytes": 3157905,
-      "sha256": "9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb"
-    },
-    "originalDepthPublication": {
-      "path": "root\\ORIGINAL_DEPTH_SOURCE_PUBLICATION.json",
-      "bytes": 843,
-      "sha256": "ee3d974bcb810d43b38024ed7f2afcd47d460751701cf71129e652ea2a29bc35"
-    },
-    "originalDepthCanonicalTests": {
-      "path": "root\\ORIGINAL_DEPTH_CANONICAL_TESTS.json",
-      "bytes": 79529,
-      "sha256": "632dd6fc780bbc54787c3a51f1e91a7fae919c9dc507334929f1268edadefa16"
+    "qualityAdapter": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\cataphract-fast-export-20261102\\actual_phase_quality.py",
+      "bytes": 34513,
+      "sha256": "f69374e62c8dd54fd436761661c068e322389d275868b3eaec687c3d07579a2d"
     },
     "postDgPublication": {
-      "path": "root\\POST_DG_SOURCE_PUBLICATION.json",
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\POST_DG_SOURCE_PUBLICATION.json",
       "bytes": 589,
       "sha256": "10505d9d2c1ef17c14d9811c56cf92f4bf0890671c75a7f445a07b02edadef39"
     },
     "postDgCanonicalTests": {
-      "path": "root\\POST_DG_CANONICAL_TESTS.json",
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\POST_DG_CANONICAL_TESTS.json",
       "bytes": 79258,
       "sha256": "543bf3b3f79b5eadbae4acfe2b33091b660acc2c699f98b74731d0674271d341"
+    },
+    "original2miPublication": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\ORIGINAL_2MI_SOURCE_PUBLICATION.json",
+      "bytes": 2608,
+      "sha256": "6741e9dd0570e063efe205de76ab2dc512c1ac2abd830a372f4ac9e7f5d619ad"
+    },
+    "original2miCanonicalTests": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\ORIGINAL_2MI_CANONICAL_TESTS.json",
+      "bytes": 80551,
+      "sha256": "9ae7f19bcb901116430a881ab3150ed2e3afba167e43bb10d5792e100e40885a"
+    },
+    "originalModeQualityPeer": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\actual_original_groups_quality_source\\peer_review\\SOURCE_REVIEW.json",
+      "bytes": 7350,
+      "sha256": "e398b56866166a3fc5a7454ee7bb8ccc56eccefe3bd0a70bdee7b40af79f0de3"
+    },
+    "qualityPreflight": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\post_dg_quality_source\\PREFLIGHT.json",
+      "bytes": 42903,
+      "sha256": "3a3fa981de6f99e401591c7b2375b9e64e77bf6f2e01f678ed17dc05a1d1acad"
     }
   },
-  "closedRunEvidence": {
-    "outcome": {
-      "path": "adaptive_export_original_20261106T152108Z\\OUTCOME.json",
-      "bytes": 75,
-      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
-    },
-    "supervision": {
-      "path": "adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\SUPERVISION.json",
-      "bytes": 58509,
-      "sha256": "239fc4c9bd8f244c1001a8a762e1cb85021c1287b99d0d81f0b9b3f724ee8dd7"
-    },
-    "workerEnd": {
-      "path": "adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\worker\\END.json",
-      "bytes": 102916,
-      "sha256": "e29413811d3b81c965aaf5f8970fc7af250c94a3ff6b73c8f779a4d32b9c6607"
-    },
-    "queueResult": {
-      "path": "adaptive_export_original_20261106T152108Z\\queue\\RESULT.json",
-      "bytes": 4460,
-      "sha256": "f5567eb98a43b85eccde5c5662f7e3c8befb10ddb7094956ef8330c1dbdbd418"
-    },
-    "freeze": {
-      "path": "root\\NATIVE_FREEZE.json",
-      "bytes": 27774,
-      "sha256": "6e97c8e72789a3c89147cb6b1c51424c429eb99cf9cfaebac182fb4c83045774"
-    }
-  }
+  "limitations": [
+    "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
+  ]
 }
