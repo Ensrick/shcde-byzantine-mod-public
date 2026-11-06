@@ -497,9 +497,15 @@ class AdaptiveSupervisorTests(unittest.TestCase):
         self.boundary.normal = False
         snapshot, sleep = self.boundary.snapshot, self.boundary.sleep
         runtime_samples = []
+        in_decision = [False]
+        original_reason = subject.PilotSupervisor._adaptive_reason
+        def decision(owner, *args, **kwargs):
+            in_decision[0] = True
+            try: return original_reason(owner, *args, **kwargs)
+            finally: in_decision[0] = False
         def replay_once():
             value = snapshot()
-            if (self.root/"run/START").exists():
+            if (self.root/"run/START").exists() and in_decision[0]:
                 if len(runtime_samples) == 1:
                     value["monotonicSeconds"] = runtime_samples[0]["monotonicSeconds"]
                 runtime_samples.append(dict(value))
@@ -509,6 +515,7 @@ class AdaptiveSupervisorTests(unittest.TestCase):
             if len(runtime_samples) >= 2:
                 self.boundary.child.code = 0
         with patch.object(self.boundary, "snapshot", replay_once), \
+                patch.object(subject.PilotSupervisor, "_adaptive_reason", decision), \
                 patch.object(self.boundary, "sleep", finish_if_replay_was_hidden):
             record = self.run_case()
         self.assertEqual(record["state"], "STOPPED_BY_GUARD")

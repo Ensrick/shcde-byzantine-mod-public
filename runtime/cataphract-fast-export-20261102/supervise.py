@@ -425,6 +425,11 @@ class PilotSupervisor:
                 raise RuntimeError('Current owned working set unavailable')
             own_ws = counters['ws']
         measured = self.clock()
+        # Decide from host telemetry sampled after control/conflict and owned reads.
+        # Keep the owned timestamp above: this query cannot refresh its age.
+        sample = self.probe.snapshot()
+        self.policy.validate(sample, self.clock())
+        if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         module = self._adaptive_module
         observation = module.MemoryObservation.from_probe(sample, own_working_set_bytes=own_ws,
             observed_job_commit_bytes=current_private, commit_accounting='job-member-current-private-sum',
