@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T05:09:57.141256+00:00",
+  "recordedUtc": "2026-11-06T05:21:07.684172+00:00",
   "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "9dee70174b498329630eab1ba7ca139948616f5b",
+  "authoritySource": "d6837a9eaccda32af1f3550d7853ce5f87089d28",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -134,7 +134,11 @@
     "adaptiveExport6GiBPeer": "adaptive_export_6gib_source/peer_review/SOURCE_REVIEW.json",
     "adaptiveExport6GiBPeerSha256": "fd28eb407597f6567d92e343ddd9bddf952133d00a63ea983687b353c16168c9",
     "adaptiveExport6GiBControllerPeer": "resident_6g_controller_peer/SOURCE_REVIEW.json",
-    "adaptiveExport6GiBControllerPeerSha256": "da34ee8fc33aec9c0ac275f5f44a9f9fec64588f3437ab2168d25c5a0dd0f3ee"
+    "adaptiveExport6GiBControllerPeerSha256": "da34ee8fc33aec9c0ac275f5f44a9f9fec64588f3437ab2168d25c5a0dd0f3ee",
+    "failedRuntimeHostLease": "adaptive_export_20261106T051057Z/CLOSED_AUDIT.json",
+    "failedRuntimeHostLeaseSha256": "4d56a6beeae12cb09ebf1eeee98a6e5b7170afa13423fa9d1b96a70c5ad8b903",
+    "runtimeHostLeasePeer": "adaptive_host_sample_source/peer_review/SOURCE_REVIEW.json",
+    "runtimeHostLeasePeerSha256": "e829a2ad71f4f63049b0830473a87c80045792c695a0700f76165abe5f8b1af5"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
