@@ -164,6 +164,7 @@ class AdaptiveExportQueue:
         self.maximum_reported_job_peak_bytes=0
         self.state,self.events,self._probe='READY',[],None
         self._closure_pending=False
+        self._last_admission=None
         self.policy=AdaptiveMemoryPolicy()
         self.stop=self.run_root/'STOP'
         self._last_now=None
@@ -220,6 +221,8 @@ class AdaptiveExportQueue:
         if self.resident_window is not None:
             result.update(resident_window_ceiling=self.resident_window.record,resident_phase_commits=True,
                           attempt_phase_window=None if self._active_resident_window is None else self._active_requested_phases)
+        if self._last_admission is not None:
+            result['last_admission']=deepcopy(self._last_admission)
         return result
 
     def _proof_acceptance(self):
@@ -251,7 +254,8 @@ class AdaptiveExportQueue:
                 control=self._control()
                 if control:self._emit(control);return False
                 self._check()
-                if self._now()>=end:self._emit('WAIT_TIMEOUT');return False
+                checked_at=self._now()
+                if checked_at>=end:self._emit('WAIT_TIMEOUT');return False
                 observation=self._observe()
                 need(type(observation) is MemoryObservation and observation.own_working_set_bytes==0
                      and observation.observed_job_commit_bytes==0 and observation.job_limit_bytes==JOB_BYTES,
@@ -259,6 +263,22 @@ class AdaptiveExportQueue:
                 now=self._now()
                 decision=self.policy.decide(observation,BoundedMemoryRequest(self.reload_resident_bytes,self.reload_commit_bytes),
                                             now,quiesced=True)
+                self._last_admission=dict(check_verified_monotonic_seconds=checked_at,
+                    observed_monotonic_seconds=observation.observed_monotonic_seconds,
+                    owned_monotonic_seconds=observation.owned_monotonic_seconds,
+                    decision_monotonic_seconds=now,query_seconds=observation.query_seconds,
+                    scope_process_count=observation.scope_process_count,
+                    available_physical_bytes=observation.available_physical_bytes,
+                    process_available_commit_bytes=observation.process_available_commit_bytes,
+                    system_available_commit_bytes=observation.system_available_commit_bytes,
+                    available_commit_bytes=min(observation.process_available_commit_bytes,observation.system_available_commit_bytes),
+                    resident_target_bytes=self.reload_resident_bytes,commit_growth_bytes=self.reload_commit_bytes,
+                    job_limit_bytes=observation.job_limit_bytes,mode=decision.mode.value,reason=decision.reason,
+                    allowed=decision.allowed,fatal=decision.fatal,physical_growth_bytes=decision.physical_growth_bytes,
+                    projected_available_physical_bytes=decision.projected_available_physical_bytes,
+                    projected_available_commit_bytes=decision.projected_available_commit_bytes,
+                    projected_job_commit_bytes=decision.projected_job_commit_bytes,
+                    recovery_remaining_seconds=decision.recovery_remaining_seconds)
                 need(not decision.fatal,'Fatal adaptive queue admission: '+decision.reason)
                 if self._control():continue
                 if now>=end:self._emit('WAIT_TIMEOUT');return False

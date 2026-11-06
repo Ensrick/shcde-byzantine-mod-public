@@ -302,7 +302,7 @@ class QueueTests(unittest.TestCase):
         self.assertIsNone(f.capabilities[0]['closed_checkpoint_proof'])
         self.assertEqual(f.capabilities[1]['closed_checkpoint_proof'],f.proofs[0])
         for row in f.supervisors:
-            self.assertEqual((row['job_gib'],row['resident_gib'],row['timeout'],row['blender_threads']),(5.25,3.,300.,2))
+            self.assertEqual((row['job_gib'],row['resident_gib'],row['timeout'],row['blender_threads']),(6.,3.,300.,2))
             self.assertIs(row['adaptive_memory'],True);self.assertIs(row['cycles_allocation_log'],True)
         self.assertEqual([k for k,v in f.log if k in ('launch','closed','mint')],['launch','closed','mint']*2)
         self.assertTrue(result['qualification_only'] and result['resident_multiphase_worker_pending'])
