@@ -93,9 +93,9 @@ class _MembershipChurn(ValueError):
 
 
 class _ExitedHeldMember(ValueError):
-    def __init__(self, pid, identity, phase):
-        self.pid, self.identity, self.phase = pid, identity, phase
-        super().__init__('Exited held Job member: '+repr(dict(pid=pid, identity=identity, phase=phase)))
+    def __init__(self, pid, identity, member, phase):
+        self.pid, self.identity, self.member, self.phase = pid, identity, member, phase
+        super().__init__('Exited held Job member: '+repr(dict(pid=pid, identity=identity, membership=member, phase=phase)))
 
 
 class JobPrivateCommitSampler:
@@ -150,8 +150,11 @@ class JobPrivateCommitSampler:
                                  latest_identity=latest, membership=member))
             try:
                 first = latest = self._member_identity(handle, pid, phase)
-                if first['live'] is False: self._exited_member(handle, pid, before, first, phase)
-                need(first['live'] is True, 'Job member identity or membership differs: '+context())
+                # A signaled non-root process object can stay in the Job list
+                # and retain nonzero PrivateUsage. Read/count that charge;
+                # exact membership and identity must still bookend the read.
+                need(first['live'] is True or pid != self.root_pid,
+                     'Job member identity or membership differs: '+context())
                 phase = 'initial-membership'; member = self.api.membership(handle, self.job)
                 if member is False: self._exited_member(handle, pid, before, first, phase)
                 need(member is True, 'Job member identity or membership differs: '+context())
@@ -163,12 +166,13 @@ class JobPrivateCommitSampler:
                 need(type(private) is int and 0 <= private <= 2**63-1, 'Current private commit counter invalid: '+context())
                 phase = 'final-identity'; latest = self._member_identity(handle, pid, phase)
                 need(latest['creation_filetime'] == first['creation_filetime'], 'Job member creation identity changed: '+context())
-                if latest['live'] is False: self._exited_member(handle, pid, before, first, phase)
+                if first['live'] is True and latest['live'] is False: self._exited_member(handle, pid, before, first, phase)
                 need(latest == first, 'Job member exited or identity/membership changed: '+context())
                 phase = 'final-membership'; member = self.api.membership(handle, self.job)
                 if member is False: self._exited_member(handle, pid, before, first, phase)
                 need(member is True, 'Job member exited or identity/membership changed: '+context())
-                members.append(dict(pid=pid, creation_filetime=first['creation_filetime'], private_commit_bytes=private))
+                members.append(dict(pid=pid, creation_filetime=first['creation_filetime'],
+                                    private_commit_bytes=private, live=first['live']))
             except BaseException as error:
                 primary = error
                 # Only documented disappearance-style errors may be classified
@@ -201,9 +205,11 @@ class JobPrivateCommitSampler:
              'Job member creation identity changed during exit proof: '+repr(dict(pid=pid, phase=phase,
                   initial_identity=first, latest_identity=latest)))
         if latest['live'] is not False: return
+        member = self.api.membership(handle, self.job)
+        need(type(member) is bool, 'Invalid exact Job membership during exit proof')
         # The member handle is still owned here. Its finally must close it
-        # successfully before taking the fresh exclusion census in sample().
-        raise _ExitedHeldMember(pid, latest, phase)
+        # successfully before the fresh full-pass census in sample().
+        raise _ExitedHeldMember(pid, latest, member, phase)
 
     def _elapsed(self, began, discarded):
         ended = self.clock()
@@ -222,11 +228,16 @@ class JobPrivateCommitSampler:
                     # _members has now closed the validated exited handle;
                     # no partial counter values can reach a successful sum.
                     after = self._pids()
-                    need(before != after and exited.pid not in after,
-                         'Exited member remains in Job census after handle close: '+repr(dict(
-                             before_pids=list(before), after_pids=list(after), pid=exited.pid,
-                             identity=exited.identity, phase=exited.phase)))
-                    raise _MembershipChurn(before, after, 'held-member-exited-'+exited.phase+'-after-handle-close') from exited
+                    if exited.pid in after:
+                        need(exited.member is True,
+                             'Exited member remains listed without exact Job membership: '+repr(dict(
+                                 before_pids=list(before), after_pids=list(after), pid=exited.pid,
+                                 identity=exited.identity, phase=exited.phase)))
+                        reason = 'held-member-signaled-retained-'+exited.phase
+                    else:
+                        need(before != after, 'Exited member exclusion census did not change')
+                        reason = 'held-member-exited-'+exited.phase+'-after-handle-close'
+                    raise _MembershipChurn(before, after, reason) from exited
                 after = self._pids()
                 if before != after: raise _MembershipChurn(before, after, 'membership-bookends-differ')
             except _MembershipChurn as error:

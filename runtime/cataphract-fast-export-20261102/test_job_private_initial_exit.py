@@ -45,10 +45,12 @@ class Tests(unittest.TestCase):
                 self.assertEqual(api.closed,[10,20,10,10])
                 second=next(i for i,e in enumerate(api.events)if e==('census',True))
                 self.assertLess(api.events.index(('close',20)),second)
-    def test_exited_pid_still_listed_after_close_is_fatal_not_partial_credit(self):
+    def test_exited_pid_still_listed_is_counted_after_stable_owned_counter_read(self):
         api=HeldExit();api.keep_listed=True
-        with self.assertRaisesRegex(ValueError,'after handle close')as error:self.reader(api).sample()
-        self.assertIn('before_pids',str(error.exception));self.assertIn('after_pids',str(error.exception))
+        row=self.reader(api).sample()
+        self.assertEqual(row['private_commit_bytes'],1010)
+        self.assertEqual(row['before_pids'],[10,20]);self.assertEqual(row['after_pids'],[10,20])
+        self.assertFalse(row['members'][1]['live'])
         self.assertEqual(api.closed,[10,20]);self.assertEqual(len([e for e in api.events if e[0]=='census']),2)
     def test_failed_handle_close_is_fatal_before_exclusion_query(self):
         api=HeldExit();api.close_failure=True

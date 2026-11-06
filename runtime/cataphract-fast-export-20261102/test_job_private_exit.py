@@ -77,13 +77,18 @@ class Tests(unittest.TestCase):
                 self.assertEqual(row['discarded_censuses'][0]['after_pids'], [10])
                 self.assertEqual(api.closed, [10, 20, 10, 10])
 
-    def test_live_foreign_and_dead_still_in_census_are_fatal(self):
-        for field in ('live_failure', 'keep_member'):
-            with self.subTest(field=field):
-                api = Fake('initial-membership'); setattr(api, field, True)
-                with self.assertRaisesRegex(ValueError, 'after handle close' if field == 'keep_member' else 'membership differs'): self.reader(api).sample()
-                self.assertEqual(api.censuses, 1 if field == 'live_failure' else 2)
-                self.assertEqual(api.closed, [10, 20])
+    def test_live_foreign_membership_is_fatal(self):
+        api = Fake('initial-membership'); api.live_failure = True
+        with self.assertRaisesRegex(ValueError, 'membership differs'): self.reader(api).sample()
+        self.assertEqual(api.censuses, 1); self.assertEqual(api.closed, [10, 20])
+
+    def test_signaled_retained_member_requires_fresh_full_pass_and_counts_charge(self):
+        api = Fake('initial-membership'); api.keep_member = True
+        row = self.reader(api).sample()
+        self.assertEqual(row['private_commit_bytes'], 20)
+        self.assertEqual(row['census_attempts'], 2)
+        self.assertEqual(row['before_pids'], [10,20]); self.assertEqual(row['after_pids'], [10,20])
+        self.assertFalse(row['members'][1]['live'])
 
     def test_invalid_or_changed_creation_identity_never_retries(self):
         for field in ('bad_identity', 'bad_creation', 'reused'):
