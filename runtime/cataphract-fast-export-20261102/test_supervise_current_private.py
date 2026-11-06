@@ -63,7 +63,7 @@ class Tests(unittest.TestCase):
 
     def test_declining_current_is_valid_and_high_historical_peak_is_audit_only(self):
         self.current=[48*MIB,32*MIB,16*MIB]
-        self.boundary.job_peak=21*2**28+4096
+        self.boundary.job_peak=6*GIB+4096
         record=self.run_case()
         self.assertEqual(record['state'],'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
         adaptive=record['adaptiveMemory']
@@ -74,7 +74,7 @@ class Tests(unittest.TestCase):
         self.assert_retired(record)
 
     def test_current_estimate_above_cap_is_still_critical(self):
-        self.current=[21*2**28+4096]
+        self.current=[6*GIB+4096]
         record=self.run_case()
         self.assertEqual(record['state'],'STOPPED_BY_GUARD')
         self.assertEqual(record['reason'],'adaptive-critical: critical-pressure-or-job-cap')

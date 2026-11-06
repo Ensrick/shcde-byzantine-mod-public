@@ -81,7 +81,7 @@ class Tests(unittest.TestCase):
         for field in ('live_failure', 'keep_member'):
             with self.subTest(field=field):
                 api = Fake('initial-membership'); setattr(api, field, True)
-                with self.assertRaisesRegex(ValueError, 'membership differs'): self.reader(api).sample()
+                with self.assertRaisesRegex(ValueError, 'after handle close' if field == 'keep_member' else 'membership differs'): self.reader(api).sample()
                 self.assertEqual(api.censuses, 1 if field == 'live_failure' else 2)
                 self.assertEqual(api.closed, [10, 20])
 
@@ -127,7 +127,7 @@ class Tests(unittest.TestCase):
         api = Fake(); api.close_failure = True
         with self.assertRaises(OSError) as raised: self.reader(api).sample()
         self.assertEqual(raised.exception.errno, 5)
-        self.assertEqual(api.censuses, 2); self.assertEqual(api.closed, [10, 20])
+        self.assertEqual(api.censuses, 1); self.assertEqual(api.closed, [10, 20])
 
     def test_exit_retry_shares_original_half_second_budget(self):
         api = Fake()

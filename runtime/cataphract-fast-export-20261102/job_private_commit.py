@@ -92,6 +92,12 @@ class _MembershipChurn(ValueError):
             dict(before_pids=list(before), after_pids=list(after), reason=reason)))
 
 
+class _ExitedHeldMember(ValueError):
+    def __init__(self, pid, identity, phase):
+        self.pid, self.identity, self.phase = pid, identity, phase
+        super().__init__('Exited held Job member: '+repr(dict(pid=pid, identity=identity, phase=phase)))
+
+
 class JobPrivateCommitSampler:
     def __init__(self, job_handle, root_pid, *, api=None, clock=time.perf_counter):
         need(type(job_handle) is int and job_handle > 0 and type(root_pid) is int and root_pid > 0,
@@ -176,7 +182,7 @@ class JobPrivateCommitSampler:
             finally:
                 try: self.api.close_process(handle)
                 except BaseException as error:
-                    if primary is None or isinstance(primary, _MembershipChurn): raise
+                    if primary is None or isinstance(primary, (_MembershipChurn, _ExitedHeldMember)): raise
                     primary.add_note('Read-only member handle close failed: '+repr(error))
         return members
 
@@ -195,9 +201,9 @@ class JobPrivateCommitSampler:
              'Job member creation identity changed during exit proof: '+repr(dict(pid=pid, phase=phase,
                   initial_identity=first, latest_identity=latest)))
         if latest['live'] is not False: return
-        after = self._pids()
-        if before != after and pid not in after:
-            raise _MembershipChurn(before, after, 'held-member-exited-'+phase)
+        # The member handle is still owned here. Its finally must close it
+        # successfully before taking the fresh exclusion census in sample().
+        raise _ExitedHeldMember(pid, latest, phase)
 
     def _elapsed(self, began, discarded):
         ended = self.clock()
@@ -210,7 +216,18 @@ class JobPrivateCommitSampler:
         need(type(began) in (int, float) and math.isfinite(began), 'Current-private clock invalid')
         for attempt in range(1, MAX_ATTEMPTS+1):
             try:
-                before = self._pids(); members = self._members(before); after = self._pids()
+                before = self._pids()
+                try: members = self._members(before)
+                except _ExitedHeldMember as exited:
+                    # _members has now closed the validated exited handle;
+                    # no partial counter values can reach a successful sum.
+                    after = self._pids()
+                    need(before != after and exited.pid not in after,
+                         'Exited member remains in Job census after handle close: '+repr(dict(
+                             before_pids=list(before), after_pids=list(after), pid=exited.pid,
+                             identity=exited.identity, phase=exited.phase)))
+                    raise _MembershipChurn(before, after, 'held-member-exited-'+exited.phase+'-after-handle-close') from exited
+                after = self._pids()
                 if before != after: raise _MembershipChurn(before, after, 'membership-bookends-differ')
             except _MembershipChurn as error:
                 discarded.append(dict(attempt=attempt, before_pids=list(error.before),
