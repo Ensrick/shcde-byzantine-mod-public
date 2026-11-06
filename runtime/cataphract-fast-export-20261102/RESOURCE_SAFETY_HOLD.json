@@ -1,6 +1,6 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "058b22c8e55dcf2c0c516ab8a29f942f5ff307eb",
   "runtimeSourceRef": "058b22c8e55dcf2c0c516ab8a29f942f5ff307eb",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
@@ -49,9 +49,9 @@
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T11:46:15.313553+00:00",
+  "recordedUtc": "2026-11-06T11:56:07.417785+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
+  "reason": "114630 original-layout diagnostic COMPLETE: three renders, zero cleanup errors, verified closed Job and unchanged inputs. Raster 1536x326, eight staged contexts with original group offsets. Retained packet comparison is next; full-bank quality, full export speed, installation and silent launch remain open. No heavy work until the next scoped release.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -180,5 +180,15 @@
     "originalRasterIndependentlyRecorded": false,
     "currentXYUnchanged": false,
     "addedContexts": 0
+  },
+  "failureEvidence": {
+    "worker": {
+      "path": "actor_same_film_20261106T114630Z\\numeric\\ACTOR_SAME_FILM.json",
+      "sha256": "f5f2fa870ac11380abf49dcb37fb038a20de174e9fe7fa7dddea983da8085a01"
+    },
+    "outcome": {
+      "path": "root\\actor_same_film_20261106T114630Z\\OUTCOME.json",
+      "sha256": "1d5bc5670e18be3077c222bbbc5c0458e18c9074f7e18636002d522928c140fa"
+    }
   }
 }
