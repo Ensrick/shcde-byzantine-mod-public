@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "3cc1f071d1b90dfde361e46e34c2f1b15ee6a1a7",
   "runtimeSourceRef": "3cc1f071d1b90dfde361e46e34c2f1b15ee6a1a7",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T15:20:52.871422+00:00",
+  "recordedUtc": "2026-11-06T15:25:56.967200+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "One fresh original24 phase withpostDGsnapshotreadback:allclonesassignedthenoneownedgraphrefreshbeforeexistingmatrix/point4e-6guard. FrozenF32encoder retained; group-majorinactive.85affectedcanonicalchecks; currentphase0pixelcorrectionunproven. Noquality/full45/installcredit.",
+  "reason": "PostDGoriginal2Mi phase152108 COMPLETE/CLOSED: process exit and Job closure verified, cleanup errors empty, source bytes unchanged. One original24-film phase finished; full640-packet/13248-composition numeric quality verification is next. HOLD active; no full-export speed, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
     "Default and individual-view1Mi bounds and frozen8Mi packing stay unchanged;2Mi is explicit original-mode native-film/readback scope only.",
@@ -215,6 +215,33 @@
       "path": "root\\POST_DG_CANONICAL_TESTS.json",
       "bytes": 79258,
       "sha256": "543bf3b3f79b5eadbae4acfe2b33091b660acc2c699f98b74731d0674271d341"
+    }
+  },
+  "closedRunEvidence": {
+    "outcome": {
+      "path": "adaptive_export_original_20261106T152108Z\\OUTCOME.json",
+      "bytes": 75,
+      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
+    },
+    "supervision": {
+      "path": "adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "bytes": 58509,
+      "sha256": "239fc4c9bd8f244c1001a8a762e1cb85021c1287b99d0d81f0b9b3f724ee8dd7"
+    },
+    "workerEnd": {
+      "path": "adaptive_export_original_20261106T152108Z\\queue\\attempt_0001\\worker\\END.json",
+      "bytes": 102916,
+      "sha256": "e29413811d3b81c965aaf5f8970fc7af250c94a3ff6b73c8f779a4d32b9c6607"
+    },
+    "queueResult": {
+      "path": "adaptive_export_original_20261106T152108Z\\queue\\RESULT.json",
+      "bytes": 4460,
+      "sha256": "f5567eb98a43b85eccde5c5662f7e3c8befb10ddb7094956ef8330c1dbdbd418"
+    },
+    "freeze": {
+      "path": "root\\NATIVE_FREEZE.json",
+      "bytes": 27774,
+      "sha256": "6e97c8e72789a3c89147cb6b1c51424c429eb99cf9cfaebac182fb4c83045774"
     }
   }
 }
