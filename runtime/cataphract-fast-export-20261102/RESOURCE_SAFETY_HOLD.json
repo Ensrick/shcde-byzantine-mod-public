@@ -1,11 +1,11 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
-  "recordedUtc": "2026-11-06T16:43:51.244896+00:00",
+  "active": true,
+  "recordedUtc": "2026-11-06T16:46:40.456574+00:00",
   "authoritySource": "7c5f4e92f7847ec91bdf547dbaaa989c4f141809",
   "runtimeSourceRef": "7c5f4e92f7847ec91bdf547dbaaa989c4f141809",
   "actorSourceRef": "7c5f4e92f7847ec91bdf547dbaaa989c4f141809",
-  "reason": "Only CPU QA of closed original-facing-group2Mi lance_walk phase0:640packetpairs/13248productioncompositions; unchanged pixel gates.",
+  "reason": "MatchedpostDG repeat native163824 closed; fullQA164442 FAILED/CLOSED at existing numeric gates: origins/alpha/shadows exact, TEAM4halfULPs/depth7115codes<=1mm,1178RGBbytesmax16/24maskbytesmax62. No renderer/compositor/gate correction promoted; only bounded CPU source/file diagnostics may continue. No installation/full45 credit.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
   "actualPhase0BankDiagnostic": true,
   "cpuQaMemory": {
@@ -116,5 +116,22 @@
   },
   "limitations": [
     "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
-  ]
+  ],
+  "closedRunEvidence": {
+    "supervision": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T164442Z\\SUPERVISION.json",
+      "bytes": 14261,
+      "sha256": "fcaaccd5a7f23ba0450eb05062e173f4c6d8c4e04be585dd316c009b5a85bfc8"
+    },
+    "comparison": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T164442Z\\numeric\\COMPARISON.json",
+      "bytes": 5750,
+      "sha256": "0ab44a5fbd4372b657c7c5ae589729661998e89d867ebd632df0196339d2836c"
+    },
+    "right": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T164442Z\\numeric\\right\\manifest.json",
+      "bytes": 166053,
+      "sha256": "6c34b2a0099e58dc06beff412bb073a4a8aa8adb76a23ff6eddb9160e829bfaf"
+    }
+  }
 }
