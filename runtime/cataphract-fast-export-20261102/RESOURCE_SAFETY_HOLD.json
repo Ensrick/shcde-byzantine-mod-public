@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T05:33:39.621280+00:00",
+  "recordedUtc": "2026-11-06T05:52:46.247404+00:00",
   "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "40b1851e5d3bf1f29dc1525e5d3b014e96d9fc9c",
+  "authoritySource": "479f39bce08b6ce6b68fb72daeadff3c9d627531",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -142,7 +142,11 @@
     "failedShadowBudgetRun": "adaptive_export_20261106T052204Z/CLOSED_AUDIT.json",
     "failedShadowBudgetRunSha256": "374f9ea74a283bc7960083cccfc6bc94b91eae7c0ad631e1c06063039924d7ca",
     "shadowBudgetPropagationPeer": "shadow_runtime_6gib_source/peer_review/SOURCE_REVIEW.json",
-    "shadowBudgetPropagationPeerSha256": "21bb9f72db03f07ae6c702f9e63b32eace57909152b1963eb4c75eecb21d3404"
+    "shadowBudgetPropagationPeerSha256": "21bb9f72db03f07ae6c702f9e63b32eace57909152b1963eb4c75eecb21d3404",
+    "failedHeldMemberRun": "adaptive_export_20261106T053427Z/CLOSED_AUDIT.json",
+    "failedHeldMemberRunSha256": "8afdf36c51e310d307f0de6fdfb9cee62d3d96dea3162eca15b6e09717433c1d",
+    "heldMemberExitPeer": "current_private_exit_source/peer_review/SOURCE_REVIEW.json",
+    "heldMemberExitPeerSha256": "d877eacaf63ddb18581ea017624e4e6a910a2edd0fff508624a001cb464b7214"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
