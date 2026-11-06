@@ -1,6 +1,6 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "5dd0686199646580e4f1d7f73f124844d9f4fc7a",
   "runtimeSourceRef": "5dd0686199646580e4f1d7f73f124844d9f4fc7a",
   "qualificationControllerSha256": "73c9b083f7cf55d54add2ed16c06f511e90efdc13711efab9f687ea7eeca2756",
@@ -63,9 +63,9 @@
     "fullPhase": false,
     "qualityCredit": false
   },
-  "recordedUtc": "2026-11-06T12:20:14.457933+00:00",
+  "recordedUtc": "2026-11-06T12:25:35.868858+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only the reviewed full original30-context group stockA/directB/stockA2 diagnostic, using original case order/default0..2900 offsets and1536x326 film. No export/bank/quality/install credit.",
+  "reason": "122028 full30 group stopped before first render on inherited GPU-entry predicate. Actual failing sample was not retained, so busy utilization versus transient VRAM/name/bounds trigger is unproven. Parent minimum free VRAM10004MiB and no GPU guard events. All30 contexts staged; source pins, zero-owner cleanup, exit and Job closure verified. HOLD active while adding structured observation and bounded cooperative GPU-entry waiting at unchanged thresholds. No render, quality, phase, speed or install credit.",
   "installed": false,
   "limitations": [
     "Actual phase0 quality failed; original gates unchanged.",
@@ -272,5 +272,15 @@
     "currentXYUnchanged": false,
     "fullGroupParticipation": true,
     "additionalContextCountVersusEightContextDiagnostic": 22
+  },
+  "failureEvidence": {
+    "worker": {
+      "path": "actor_same_film_20261106T122028Z\\numeric\\ACTOR_SAME_FILM.json",
+      "sha256": "12df3bf60e3f065d51ffcfd5df59e5664f3eeacda3762c00e5d30c0bf3b53dde"
+    },
+    "outcome": {
+      "path": "root\\actor_same_film_20261106T122028Z\\OUTCOME.json",
+      "sha256": "d5903b332a0e34ec9b4d7272b9670b4fd114d91443963d42c06e4efdd8c20332"
+    }
   }
 }
