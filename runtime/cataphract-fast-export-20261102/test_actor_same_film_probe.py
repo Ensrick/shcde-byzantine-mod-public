@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 import sys
 import tempfile
+import time
 from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
@@ -223,14 +224,48 @@ else:raise AssertionError('Source seal was weakened')
         self.assertEqual(child.returncode,0,child.stderr)
         self.assertEqual(child.stdout.strip(),'preloaded-and-unknown-growth-refused')
 
-    def test_natural_and_clean_yield_acknowledge_only_after_verified_cleanup(self):
-        for complete,yielded,clean in ((True,False,True),(False,True,True),(False,False,True),(True,False,False),(False,True,False)):
-            calls=[];cleanup=dict(complete=clean,remaining_owned_resources=0 if clean else None,errors=[]if clean else ['owner'])
-            gate=NS(acknowledge_cleanup=lambda receipt,**kw:calls.append((receipt,kw)))
-            result=dict(complete=complete,yielded_for_memory=yielded,cleanup=cleanup,cleanup_errors=cleanup['errors'])
-            accepted=probe.acknowledge_result(gate,result)
-            self.assertEqual(accepted,clean and (complete or yielded))
-            self.assertEqual(calls,[(cleanup,dict(checkpoint=None))]if accepted else [])
+    def test_real_gate_and_supervisor_natural_requested_and_yielded_retirement(self):
+        import pressure_gate
+        import supervise
+        for label,requested,yielded in (('natural',False,False),('requested',True,False),('yielded',True,True)):
+            run=self.out/label;run.mkdir();token=run/'START'
+            token.write_text(json.dumps(dict(schema='cat-fast-pilot-start/1',pid=os.getpid(),supervisorPid=os.getppid(),
+                issuedUtc=datetime.now(timezone.utc).isoformat(),adaptiveMemory=dict(schema='cat-adaptive-start/1',session='1'*32))))
+            gate=pressure_gate.PressureGate.from_start(token,allowed_root=self.out)
+            if requested:
+                (run/'MEMORY_PRESSURE.json').write_text(json.dumps(dict(schema='cat-memory-pressure-request/1',session='1'*32,sequence=1,reason='fixture request')))
+                with self.assertRaises(pressure_gate.CooperativeMemoryYield):gate.poll('after_native_return')
+            proof=dict(complete=True,remaining_owned_resources=0,errors=[])
+            result=dict(complete=not yielded,yielded_for_memory=yielded,cleanup=proof,cleanup_errors=[])
+            failed=dict(result,cleanup=dict(complete=False,remaining_owned_resources=1,errors=['owner']),cleanup_errors=['owner'])
+            self.assertFalse(probe.acknowledge_result(gate,failed));self.assertFalse((run/'MEMORY_QUIESCED.json').exists())
+            self.assertEqual(probe.acknowledge_result(gate,result),requested)
+            self.assertEqual((run/'MEMORY_QUIESCED.json').exists(),requested)
+            # Actual finalize logic; only OS retirement and authority boundaries are fake.
+            pilot=supervise.PilotSupervisor.__new__(supervise.PilotSupervisor)
+            pilot.run=run;pilot.budget=probe.JOB;pilot._adaptive_session=gate.session;pilot._adaptive_request=gate.request
+            pilot._adaptive_request_cause='fixture';pilot._adaptive_cleanup_grace=60.;pilot._adaptive_decision=None
+            for name in ('_adaptive_last_observation','_adaptive_last_job_usage','_adaptive_last_current_private','_adaptive_postexit_counter_error'):
+                setattr(pilot,name,None)
+            pilot._adaptive_max_current_private=0;pilot._adaptive_export=False;pilot._adaptive_same_film=True
+            pilot._pressure_protocol=pressure_gate;pilot._adaptive_start_hash=gate.signature;pilot._adaptive_child=NS(poll=lambda:0)
+            pilot.clock=lambda:10.;pilot.deadline=100.;pilot.watchdog=NS(reason=None);validated=[]
+            pilot.validate_work_envelope=lambda:validated.append('authority')
+            record=dict(error=None,reason=None,cleanupErrors=[],exitCode=0,pid=os.getpid(),state='COMPLETE',adaptiveYielded=False,
+                ownedJobCloseCompleted=True,finalJob=dict(limitBytes=probe.JOB,flags=supervise.JOB_FLAGS,affinity=supervise.AFFINITY,
+                    priorityClass=supervise.subprocess.BELOW_NORMAL_PRIORITY_CLASS))
+            pilot._adaptive_finish(record)
+            self.assertEqual(validated,['authority']);self.assertEqual(record['adaptiveYielded'],requested)
+            self.assertEqual(record['state'],'YIELDED_FOR_MEMORY'if requested else 'COMPLETE')
+            if requested:self.assertIsNone(record['adaptiveMemory']['acknowledgment']['checkpoint'])
+            else:self.assertNotIn('acknowledgment',record['adaptiveMemory'])
+            # A purported yield without a real latched request still fails the original gate.
+            if not requested:
+                result.update(complete=False,yielded_for_memory=True)
+                with self.assertRaises(pressure_gate.PressureGateError):probe.acknowledge_result(gate,result)
+                self.assertFalse((run/'MEMORY_QUIESCED.json').exists())
+                (run/'MEMORY_QUIESCED.json').write_text('{}')
+                with self.assertRaisesRegex(RuntimeError,'Unrequested'):pilot._adaptive_finish(record)
 
     def test_both_actual_main_calls_forward_six_gib_through_real_readonly_factory(self):
         """Actual candidate factory/START validator; fake only Windows counters."""

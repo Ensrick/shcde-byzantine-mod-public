@@ -52,9 +52,9 @@ def file_sha(path):
 
 
 def acknowledge_result(gate,result):
-    """This diagnostic role has no parent bank-completion-proof exception."""
+    """ACK requested cleanup; the parent independently retires natural completion."""
     clean=result['cleanup']['complete']is True and not result['cleanup_errors']
-    if clean and (result['complete']is True or result['yielded_for_memory']is True):
+    if clean and (result['yielded_for_memory']is True or result['complete']is True and gate.request is not None):
         gate.acknowledge_cleanup(result['cleanup'],checkpoint=None)
         return True
     return False
