@@ -116,6 +116,56 @@ def adaptive_capture_stage(gate):
     return stage
 
 
+def construction_profile_option(hold):
+    selected=hold.get('constructionProfile',False)
+    need(type(selected) is bool,'Construction profile selection must be an exact bool')
+    return selected
+
+
+def profile_capture_constructor(constructor,*args,output,**kwargs):
+    """Diagnostic only: preserve the constructor result or original exception."""
+    import cProfile
+    import heapq
+    profile=cProfile.Profile();failure=None;started=time.monotonic()
+    try:
+        return profile.runcall(constructor,*args,**kwargs)
+    except BaseException as error:
+        failure=error
+        raise
+    finally:
+        elapsed=time.monotonic()-started
+        try:
+            entries=profile.getstats()
+            need(len(entries)<=50000,'Constructor profile exceeds50000 functions')
+            def row(entry):
+                code=entry.code
+                return dict(filename=str(getattr(code,'co_filename','<builtin>'))[:384],
+                    line=getattr(code,'co_firstlineno',0),
+                    function=str(getattr(code,'co_name',code))[:192],
+                    calls=entry.callcount,recursive_calls=entry.reccallcount,
+                    self_seconds=entry.inlinetime,cumulative_seconds=entry.totaltime)
+            report=dict(schema='cat-capture-constructor-profile/1',
+                scope='Only create_capture; main-thread Python/C-call elapsed, not native worker internals or memory attribution.',
+                constructor_returned=failure is None,wall_seconds=elapsed,
+                profiling_overhead_isolated=False,function_count=len(entries),
+                total_self_seconds=sum(entry.inlinetime for entry in entries),
+                error=None if failure is None else repr(failure)[:2048],
+                top30_self=[row(entry) for entry in heapq.nlargest(30,entries,key=lambda e:e.inlinetime)],
+                top30_cumulative=[row(entry) for entry in heapq.nlargest(30,entries,key=lambda e:e.totaltime)])
+            encoded=(json.dumps(report,ensure_ascii=True,allow_nan=False,separators=(',',':'))+'\n').encode()
+            need(len(encoded)<=65536,'Constructor profile JSON exceeds64KiB')
+            with Path(output).open('xb') as stream:
+                need(stream.write(encoded)==len(encoded),'Short constructor profile write')
+                stream.flush();os.fsync(stream.fileno())
+        except BaseException as diagnostic:
+            message='Constructor profile diagnostic failed: '+repr(diagnostic)[:2048]
+            try:
+                if failure is not None:failure.add_note(message)
+                else:print(message,file=sys.stderr,flush=True)
+            except BaseException:
+                pass  # A diagnostic cannot change constructor ownership or its primary error.
+
+
 class ExecutedHelperWitness:
     """Authenticate construction-time imports without replacing existing pins."""
     def __init__(self,pins):
@@ -835,12 +885,17 @@ def main(argv=None):
     class Capture:
         _adaptive_gate=None
         _original_plan_policy=None
+        _construction_profile_path=None
         def __init__(self,action):
             self._adaptive_gate=pressure_gate
             options={} if pressure_gate is None else dict(stage=adaptive_capture_stage(pressure_gate))
             if self._original_plan_policy is not None:
                 options.update(max_contexts=30,max_pixels=2*2**20,plan_policy=self._original_plan_policy)
-            self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
+            if self._construction_profile_path is None:
+                self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
+            else:
+                self.capture=profile_capture_constructor(create_capture,action,scratch,
+                    full_inventory=True,prepared=prepared,encoder=encode,output=self._construction_profile_path,**options)
             self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
         def __getattr__(self,name):return getattr(self.capture,name)
         @property
@@ -866,6 +921,10 @@ def main(argv=None):
     if args.original_facing_groups:
         from original_facing_group import OriginalFacingGroupPlanner
         Capture._original_plan_policy=OriginalFacingGroupPlanner
+    if args.cooperative_memory:
+        from resource_safety import require_released_hold
+        if construction_profile_option(require_released_hold()):
+            Capture._construction_profile_path=args.out/'CONSTRUCTION_PROFILE.json'
     executed_sources=ExecutedHelperWitness(pins)
     def verify(stage):
         if args.resident_phase_commits:
