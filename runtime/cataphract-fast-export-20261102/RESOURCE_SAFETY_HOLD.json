@@ -1,8 +1,8 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "authoritySource": "60443c8ad40064675c73114b56fc77c9b464666a",
-  "runtimeSourceRef": "60443c8ad40064675c73114b56fc77c9b464666a",
+  "active": false,
+  "authoritySource": "8995e2ca8b00cebbc9a73bfbf445cbbb2bac55a6",
+  "runtimeSourceRef": "8995e2ca8b00cebbc9a73bfbf445cbbb2bac55a6",
   "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
   "cyclesConcurrentStatesFactor": "0.25",
   "sameFilmScope": {
@@ -44,14 +44,14 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
-        "sha256": "1f5a78cc3170b639bf8133926b8003a4747d6762f874eca54eed775ddbffc090"
+        "sha256": "ec659acab2c99899f855c272901824c6a3c1f6d5b1361f4a69de247e4ef85ac7"
       }
     ],
     "cyclesAllocationLog": true
   },
-  "recordedUtc": "2026-11-06T10:07:30.545821+00:00",
+  "recordedUtc": "2026-11-06T10:24:27.470585+00:00",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "100002same-film actually completed3renders, TEAM/Weight bitexactA/B/A2, RGBdifferences8.34e-7 comparable stockrepeat. FAILEDfinalcleanup because redundantExecutionInputsverify exhausted8bookend limit. Process/Job closed, sourceexact/no resourceguardtrip; no completeexperiment/phase/quality/install credit. Remove duplicate actualcheck, retain freshverify_sources and limit8. Nextcausalstudy metadataOFF only afterboundedsourcefootprint review.",
+  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
     "Actualphase0 quality failed; original gates unchanged.",
@@ -59,6 +59,11 @@
     "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
   ],
   "evidence": {
+    "familyPeer": {
+      "path": "actor_same_film_family_source\\INDEPENDENT_RGB_RGBA_PEER.json",
+      "bytes": 4187,
+      "sha256": "f5989bf00e7ad7dec87f7d8f4a93398ebdbf1a1d92d137348fbbcc0028a0dcd7"
+    },
     "streamPreloadPeer": {
       "path": "actor_same_film_source\\LAZY_STREAM_INDEPENDENT_PEER.json",
       "bytes": 2873,
@@ -86,8 +91,8 @@
     },
     "canonicalTests": {
       "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
-      "bytes": 1878,
-      "sha256": "311c359a13af0a83adc0eaeef7212f109b970426381a16129463be06497ca8b6"
+      "bytes": 2305,
+      "sha256": "ede0141a9dc54da5be24d22029e5d58d8be2c60ab3ced75fe1350e40dc4089d1"
     },
     "priorPixelFailure": {
       "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
@@ -95,14 +100,21 @@
       "sha256": "947ad2b7efcbebfff6f3eca8110c0a364a2e17a925355b76ab45fd30103ea690"
     }
   },
-  "failureEvidence": {
-    "worker": {
-      "path": "actor_same_film_20261106T100002Z\\numeric\\ACTOR_SAME_FILM.json",
-      "sha256": "186c38c65a3c81e098af6a22f7aacc60a59c49a25bcb7e30bbd8081d8ef79483"
-    },
-    "outcome": {
-      "path": "root\\actor_same_film_20261106T100002Z\\OUTCOME.json",
-      "sha256": "87e9d471993dceb41f93a4c3b026ff1ad36cdab9798b8247074223382ed34192"
-    }
+  "targetOriginalGetters": {
+    "family": "Red_Chi_Rho_sign.png*",
+    "maximumImageIds": 9,
+    "payloadSha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
+    "payloadBytes": 111634,
+    "dimensions": [
+      2000,
+      2000
+    ],
+    "bits": 8,
+    "qualifiedNativeChannels": 4,
+    "conservativeAdditionalDecodedBytes": 720000000,
+    "priorOnJobPeakBytes": 5370155008,
+    "estimatedCombinedBytes": 6090155008,
+    "unchangedJobCapBytes": 6442450944,
+    "limitations": "Conditional forecast, not actual RAM-fit proof. Existing ScopedImageBuffers stays active; this is not full original-constructor restoration. Other names and metadata fast path unchanged."
   }
 }
