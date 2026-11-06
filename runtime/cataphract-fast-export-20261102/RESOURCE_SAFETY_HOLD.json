@@ -1,13 +1,13 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": false,
+  "active": true,
   "authoritySource": "7d0fa4d2ca2b7f8aa41c4e7f2903f1f11b283a50",
   "runtimeSourceRef": "7d0fa4d2ca2b7f8aa41c4e7f2903f1f11b283a50",
   "qualificationControllerSha256": "b1d20fcdf108f84a816a0121799cc86cc47b38cb8089225189857d1acb065336",
-  "recordedUtc": "2026-11-06T13:40:20.676321+00:00",
+  "recordedUtc": "2026-11-06T13:51:59.808530+00:00",
   "installed": false,
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "reason": "Only one fresh lance_walk phase using the reviewed original24 facing-group films and unchanged592 colour/48 shadow packets; no quality, installation or game-launch credit.",
+  "reason": "Original24 phase134034 stopped before staging/render because a full original film exceeds the pilot1Mi pixel bound. Actual dimensions were not included by the old diagnostic. Phase0 credit remains0; source pins, cleanup, process exit and Job closure verified. Review a narrowly opt-in2Mi full-film footprint through actual reader/callback bounds, preserving ordinary1Mi defaults, per-view1Mi packet bounds,6GiB Job/4GiB forecast/CPU2/300s/adaptive reserves/64SPP2x. No quality, speed, installation or game-launch credit.",
   "limitations": [
     "Native resource closure and a complete640-packet/13248-composition numeric gate remain separate requirements.",
     "Full17-action/1504-phase export, under45-minute delivery, installation and launch remain unqualified."
@@ -159,6 +159,20 @@
       "path": "prepared/references.cpr",
       "bytes": 3157905,
       "sha256": "9b4fa9d283106073ecbe381ffc21c36e2f3eccd84ed0d55395b35be4512f92fb"
+    }
+  },
+  "failureEvidence": {
+    "outcome": {
+      "path": "adaptive_export_original_20261106T134034Z\\OUTCOME.json",
+      "sha256": "9cc5e6651c98b8a5993269868a7e8b47791373e947607db26c4b8f59a156e5bb"
+    },
+    "supervision": {
+      "path": "adaptive_export_original_20261106T134034Z\\queue\\attempt_0001\\SUPERVISION.json",
+      "sha256": "4f78b0d8bcc4590ad6ee979d9cf1f05ed3c0a7b782fe02ebb7c74e770068587a"
+    },
+    "workerEnd": {
+      "path": "adaptive_export_original_20261106T134034Z\\queue\\attempt_0001\\worker\\END.json",
+      "sha256": "adc0d5160888dec419c0fb19cc131595b4d6bc928f236a04fe09515ba0ec252c"
     }
   }
 }
