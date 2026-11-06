@@ -1,47 +1,88 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-06T07:50:23.659434+00:00",
-  "reason": "074612 CPU actual640pairs/13248compositions CLOSED/sourceexact FAILED pixelgates. Shadows48exact, color592different,175origin/extentpairs, alpha/team/depth/finalmasks differ. Preserveactualphasecredit1 butNOquality/install/fullspeedcredit; auditpairing/renderingbeforefurthernativeexport.",
-  "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "dfe70b162df0f78f82e40175a31a8bc89c76760c",
-  "runtimeSourceRef": "dfe70b162df0f78f82e40175a31a8bc89c76760c",
-  "actorSourceRef": "7214172c18b23c223d485aae103e5274a5d38079",
-  "actualPhase0BankDiagnostic": true,
-  "qualityCase": {
-    "recipeId": "lance-walk-phase0-bank",
-    "sha256": "0020c18573b5b30ab754fe44d74db1aa379e75af15d3f0f738ca987fabf8badf"
+  "active": false,
+  "authoritySource": "682ce1a7ec7f4cb3a9ad98461f6f1301fcf964c0",
+  "runtimeSourceRef": "682ce1a7ec7f4cb3a9ad98461f6f1301fcf964c0",
+  "qualificationControllerSha256": "1535340361b2b61e601ab338c45f2fa5139b535b5f48d5e0928944be6c6e8152",
+  "cyclesConcurrentStatesFactor": "0.25",
+  "sameFilmScope": {
+    "action": "lance_walk",
+    "phase": 0,
+    "target": "shield_20__face_5",
+    "maximumContexts": 8,
+    "renderJobs": 3,
+    "labels": [
+      "A",
+      "B",
+      "A2"
+    ],
+    "samples": 64,
+    "scale": 2
+  },
+  "adaptiveMemory": {
+    "enabled": true,
+    "policySha256": "4d073aa9b8381c25f557f57fb925fbd251b1ffa95773c1f2b4d1fde571dd7f78",
+    "pressureGateSha256": "1dba918d91ce8def1723d229380eeda56fec3bf7741928267ebacc09a79350e8"
+  },
+  "metadataOracle": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\image_key_oracle_20261103T064321Z\\numeric\\ORACLE.json",
+    "bytes": 565593,
+    "sha256": "a6838af1848da7fb3e876878f5627d4581289bd169c4549e763857883608f53a"
+  },
+  "metadataResult": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\image_key_oracle_20261103T064321Z\\numeric\\RESULT.json",
+    "bytes": 71657,
+    "sha256": "90fefa7f3c5a77a8eb8baa65571a80b9c13d178ca6affcbfd45a660a05559f83"
   },
   "workEnvelope": {
-    "schema": "cat-actor-composition-qa/1",
-    "stage": "actor-composition-qa",
-    "maxJobBytes": 536870912,
-    "maxResidentBytes": 536870912,
-    "maxTimeoutSeconds": 75,
-    "blenderThreads": 1,
+    "schema": "cat-adaptive-same-film-control-work-envelope/1",
+    "stage": "adaptive-same-film-control",
+    "maxJobBytes": 6442450944,
+    "maxResidentBytes": 3221225472,
+    "maxTimeoutSeconds": 300,
+    "blenderThreads": 2,
     "allowedWorkers": [
       {
-        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
-        "sha256": "61f1e87c847a881bd51db886238a656c88e635005f00382044a909e4d31c551f"
+        "path": "runtime/cataphract-fast-export-20261102/actor_same_film_probe.py",
+        "sha256": "9df2afba8d6102bd684232b161e6597eb6374dbba55ec2953b64338f947623ca"
       }
-    ]
+    ],
+    "cyclesAllocationLog": true
   },
-  "evidence": {
-    "casePreflight": "phase0_quality_source/ACTUAL_073555_RECIPE_PREFLIGHT.json",
-    "casePreflightSha256": "0b07b2f1af516036576714c1e2d798cc3e8fcc8b96b48dca936758d65e5d7c1f",
-    "qaSourceCheckpoint": "phase0_quality_source/ZERO_SOURCE_CHECKPOINT.json",
-    "qaSourceCheckpointSha256": "a36bb329549d55c4228e3d8a67dfc32bec48e1180b8b7b4a52a4224bbd7aa17f",
-    "currentCompatibility": "phase0_quality_source/CURRENT_4096_COMPATIBILITY.json",
-    "currentCompatibilitySha256": "0e52c35e672815a90d98f1cf1f8d5aaadd626f27caf7c27036f2f9b9b2bba9cc",
-    "wrapperPeer": "composition_phase0_controller_source/peer_review/ACTOR_SOURCE_REF_REVIEW.json",
-    "wrapperPeerSha256": "9f89c664d9902f2edc257e3b5a42a64452eebd0b24cdb93778a59c6260baad05",
-    "canonicalTests": "root/ACTUAL_PHASE_QA_CANONICAL_TESTS.json",
-    "canonicalTestsSha256": "93e62cb09fce5fd2f65fdac89de9b82357a631a0f117e7431185cb38df002631"
-  },
+  "recordedUtc": "2026-11-06T09:35:38.290796+00:00",
+  "incident": "incidents/20261104-desktop-freeze/README.md",
+  "reason": "Only bounded stockA/directB/stockA2 same-film diagnostic to isolate phase0 shield20face5 mismatch. No export/bank/quality/install credit.",
   "installed": false,
   "limitations": [
-    "Only firstphase0 is credited, automaticresume/warmtarget3 remainsfailed.",
-    "Originalpixelgates remainunchanged; actualqualitynotyetverified.",
-    "Full17action1504phase45minute/export/install/launch goals remainOPEN."
-  ]
+    "Actualphase0 quality failed; original gates unchanged.",
+    "One fresh8context plan does not reproduce whole75film cache history.",
+    "17actions1504phases/<45min/fullquality/installation/launch remain OPEN."
+  ],
+  "evidence": {
+    "helperPeer": {
+      "path": "same_film_sampler_source\\SOURCE_CHECKPOINT.json",
+      "bytes": 4310,
+      "sha256": "b0b951ef1a6a0b2c7c26e4c4e73f526a1b778a2cc3bc8acb4124f3ddff083767"
+    },
+    "callerPeer": {
+      "path": "actor_same_film_source\\JOB_BOUND_INDEPENDENT_PEER.json",
+      "bytes": 3973,
+      "sha256": "add19ac7fade6fa73e0e7d30b93d575d4567f7d323e2ce091e901f13d926210d"
+    },
+    "controllerPeer": {
+      "path": "actor_same_film_controller_peer\\SOURCE_REVIEW.json",
+      "bytes": 3176,
+      "sha256": "762f3c31abdfce0c6fc26816bc871ad6018e3b6ad6c74e40ad5b19968a4056f5"
+    },
+    "canonicalTests": {
+      "path": "root\\SAMPLER_SCOPE_CANONICAL_TESTS.json",
+      "bytes": 1669,
+      "sha256": "ca0f8bcffe9ec12470aec29e168219f5ada167856a1d711e40d1699a6d514d15"
+    },
+    "priorPixelFailure": {
+      "path": "composition_quality_20261106T074612Z\\numeric\\COMPOSITION_QUALITY.json",
+      "bytes": 19475,
+      "sha256": "947ad2b7efcbebfff6f3eca8110c0a364a2e17a925355b76ab45fd30103ea690"
+    }
+  }
 }
