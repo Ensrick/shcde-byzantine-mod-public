@@ -152,7 +152,7 @@ class ActualPhaseCase:
         self.bookend()
 
     def closed_inputs(self,checkpoint,*,api=None):
-        from action_pilot import ClosedFastCheckpoint
+        from action_pilot import ClosedFastCheckpoint,committed
         import action_export as driver
         api=ClosedFastCheckpoint if api is None else api
         self.bookend();checkpoint()
@@ -186,7 +186,7 @@ class ActualPhaseCase:
             need(recorded.action==ACTION and recorded.max_phases<=self.resident_window.max_phases,
                  'Selected resident proof exceeds approved QA ceiling')
             retired_options['resident_window']=recorded
-        attempt=ClosedFastCheckpoint._retired(report,self.source_ref,self.bank_root,ACTION,driver.committed,**retired_options)
+        attempt=ClosedFastCheckpoint._retired(report,self.source_ref,self.bank_root,ACTION,committed,**retired_options)
         need(attempt.is_relative_to(Path(body['supervision']['path']).parent)
              and attempt!=Path(body['supervision']['path']).parent
              and Path(body['policy']['path']).parent==attempt and Path(body['completion']['path']).parent==attempt,
@@ -220,6 +220,79 @@ class ActualPhaseCase:
         return latest,keys,ref
 
 
+def zero_prefix_predecessor(case,record,policy,resume,ceiling):
+    """Authenticate one historical empty closed prefix; never read its tails."""
+    from action_pilot import ClosedFastCheckpoint,ResidentWindow,committed
+    import action_export as driver
+    body=pinned(record)
+    need(set(body)=={'schema','mode','bank','action','source_ref','worker_sha256','supervision',
+         'progress_snapshot','policy','completion','recipe','prefixes','resident_window'}
+         and body['schema']==ClosedFastCheckpoint.SCHEMA and body['mode']=='resident-zero-credit-yield'
+         and body['bank']==str(case.bank_root) and body['action']==ACTION and body['source_ref']==case.source_ref
+         and body['worker_sha256']==driver.sha(driver.HERE/'action_export.py') and body['recipe']==policy['recipe'],
+         'Exact same-source resident zero predecessor required')
+    window=ResidentWindow.read(body['resident_window'])
+    need(window.action==ACTION and window.max_phases<=ceiling.max_phases,'Zero predecessor exceeds resident ceiling')
+    progress=pinned(body['progress_snapshot']);before=pinned(body['policy']);end=pinned(body['completion'])
+    report=pinned(body['supervision']);snapshot=Path(body['progress_snapshot']['path'])
+    need(snapshot!=Path(record['path']) and not snapshot.is_relative_to(case.bank_root)
+         and snapshot.stat().st_nlink==1,'Private immutable zero snapshot required')
+    attempt=ClosedFastCheckpoint._retired(report,case.source_ref,case.bank_root,ACTION,committed,
+        yielded=True,resident_window=window)
+    need(attempt.is_relative_to(Path(body['supervision']['path']).parent)
+         and attempt!=Path(body['supervision']['path']).parent
+         and Path(body['policy']['path']).parent==Path(body['completion']['path']).parent==attempt,
+         'Zero predecessor metadata belongs to another attempt')
+    keys=tuple(bank.parts(bank.read_json(bank.FROZEN/'inputs.json'),bank.read_json(bank.EXCEPTIONS)))
+    empty={key:dict(slots=0,data_bytes=0,index_sha256=hashlib.sha256(b'').hexdigest()) for key in keys}
+    need(body['prefixes']==empty and all(type(row.get('slots')) is int and type(row.get('data_bytes')) is int
+         for row in body['prefixes'].values()) and type(progress.get('phases_done')) is int
+         and progress==dict(phases_done=0,prefixes=empty,
+         fast_policy=body['policy'],fast_completion=body['completion']) and resume.get('prefixes')==empty,
+         'Zero predecessor must contain exactly eighty empty prefixes')
+    need(before.get('schema')==policy.get('schema')=='cat-fast-action-policy/1'
+         and before.get('source_ref')==case.source_ref and before.get('source_files')==policy.get('source_files')
+         and before.get('recipe')==policy['recipe'] and before.get('frozen_recipe')==policy.get('frozen_recipe')
+         and before.get('keys')==policy.get('keys') and type(before.get('keys')) is list
+         and len(before['keys'])==len(set(before['keys']))==80 and set(before['keys'])==set(keys)
+         and before.get('representation')==policy.get('representation')=='pbr2x'
+         and before.get('compression_level')==policy.get('compression_level')==1
+         and before.get('resident_window')==end.get('resident_window')==window.record
+         and before.get('source_guard_before',{}).get(driver.GUARD) is True
+         and before.get('source_guard_before',{}).get('source')==policy.get('source_guard_before',{}).get('source'),
+         'Zero predecessor guarded source policy differs')
+    witness=end.get('final_source_witness',{})
+    need(end.get('complete') is False and end.get('yielded_for_memory') is True and end.get('cleanup_errors')==[]
+         and type(end.get('phase_begin')) is int and end['phase_begin']==0
+         and type(end.get('phase_end')) is int and end['phase_end']==0 and end.get('provisional_phases')==[]
+         and end.get('source_ref')==case.source_ref and end.get('action')==ACTION
+         and witness.get('schema')=='cat-fast-action-source-witness/1' and witness.get('complete') is True
+         and witness.get('construction_verified') is True
+         and witness.get('source_files')==before.get('source_files')
+         and witness.get('source_ref')==case.source_ref and witness.get('stage')=='final-close',
+         'Zero predecessor requires clean zero-credit END and final source bookend')
+    ClosedFastCheckpoint._sources(witness.get('source_files'),case.source_ref,committed)
+    if before.get('qualified_metadata_reference',{}).get('enabled') is True:
+        need(end.get('qualified_metadata_images',{}).get('preserved') is True,
+             'Zero predecessor protected image bookend failed')
+    cap=report.get('bankCapabilityBeforeStart',{});content={k:v for k,v in cap.items() if k!='sha256'}
+    need(cap.get('source_ref')==case.source_ref and cap.get('bank')==str(case.bank_root) and cap.get('action')==ACTION
+         and cap.get('resident_window')==window.record and cap.get('max_phases')==window.max_phases
+         and cap.get('bank_proof')==dict(mode='fresh',phase_begin=0,phase_end=window.max_phases)
+         and cap.get('sha256')==hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+         and report.get('startToken',{}).get('bankCapabilitySha256')==cap['sha256'],
+         'Exactly one zero predecessor must originate from a fresh bank')
+    initial=pinned(before['resume'])
+    need(initial==dict(progress=None,recipe=policy['recipe'],prefixes=empty),'Zero predecessor initial prefix differs')
+    ack_pin=pin(Path(body['supervision']['path']).parent/'MEMORY_QUIESCED.json');ack=pinned(ack_pin)
+    adaptive=report.get('adaptiveMemory',{})
+    need(ack==adaptive.get('acknowledgment') and ack_pin['sha256']==adaptive.get('acknowledgmentSha256')
+         and ack.get('session')==adaptive.get('session') and ack.get('pid')==report['pid']
+         and ack.get('checkpoint') is None and ack.get('cleanup_report')==
+         dict(complete=True,remaining_owned_resources=0,errors=[]),'Zero predecessor cleanup acknowledgment differs')
+    return [record,body['progress_snapshot'],body['policy'],body['completion'],body['supervision'],before['resume'],ack_pin]
+
+
 def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,window):
     """Historical first-prefix closure, followed by at most one closed resume.
 
@@ -232,7 +305,7 @@ def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,w
     cap=report.get('bankCapabilityBeforeStart',{});content={k:v for k,v in cap.items() if k!='sha256'}
     need(cap.get('resident_window')==window.record and cap.get('max_phases')==window.max_phases
          and cap.get('action')==ACTION and cap.get('bank')==str(case.bank_root) and cap.get('source_ref')==case.source_ref
-         and cap.get('bank_proof',{}).get('mode')=='fresh'
+         and cap.get('bank_proof',{}).get('mode') in ('fresh','parent-closed-fast-checkpoint')
          and cap['bank_proof'].get('phase_begin')==0 and cap['bank_proof'].get('phase_end')==window.max_phases
          and cap.get('sha256')==hashlib.sha256(json.dumps(content,sort_keys=True,separators=(',',':')).encode()).hexdigest()
          and report.get('startToken',{}).get('bankCapabilitySha256')==cap['sha256'],
@@ -250,6 +323,8 @@ def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,w
          and phase.get('parent_completion_proof_required') is True,'Selected resident provisional differs')
     live_pin=dict(body['progress_snapshot'],path=str(case.bank_root/ACTION/'progress.json'))
     files=[policy['resume'],row]
+    if cap['bank_proof']['mode']=='parent-closed-fast-checkpoint':
+        files.extend(zero_prefix_predecessor(case,cap['bank_proof'].get('parent_closed_proof'),policy,resume,window))
     cooperative=report.get('state')=='YIELDED_FOR_MEMORY'
     need(cooperative is (end.get('yielded_for_memory') is True) and (cooperative or window.max_phases==1),
          'Selected resident closed completion differs')

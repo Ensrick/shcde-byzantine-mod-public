@@ -1,5 +1,6 @@
 """Authored synthetic packet/file controls; no actual bank decode or C# launch."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import struct
@@ -12,7 +13,9 @@ import zlib
 
 import numpy as np
 from action_pilot import ResidentWindow
-import actual_phase_quality as subject
+_candidate=Path(__file__).resolve().with_name('actual_phase_quality.py')
+_spec=importlib.util.spec_from_file_location('actual_phase_quality',_candidate)
+subject=importlib.util.module_from_spec(_spec);sys.modules[_spec.name]=subject;_spec.loader.exec_module(subject)
 
 
 def cly(*,alpha=.5,team=.25,depth=1000,origin=0):
@@ -162,6 +165,110 @@ class Tests(unittest.TestCase):
             case=subject.ActualPhaseCase.read(path);self.assertEqual(case.resident_window,ResidentWindow('lance_walk',2));case.bookend()
             value['residentWindow']['maxPhases']=3;path.write_text(json.dumps(value))
             with self.assertRaisesRegex(ValueError,'ceiling'):subject.ActualPhaseCase.read(path)
+
+    def zero_predecessor_fixture(self):
+        import action_export as driver
+        value=self.resident_fixture();zero=value.root/'zero';zero.mkdir();attempt=zero/'worker';attempt.mkdir()
+        keys=subject.bank.parts(subject.bank.read_json(subject.bank.FROZEN/'inputs.json'),subject.bank.read_json(subject.bank.EXCEPTIONS))
+        empty={key:dict(slots=0,data_bytes=0,index_sha256=hashlib.sha256(b'').hexdigest())for key in keys}
+        source_paths=[driver.HERE/name for name in ('action_export.py','supervise.py')]
+        sources={path.relative_to(subject.ROOT).as_posix():dict(bytes=path.stat().st_size,sha256=subject.quality.file_sha(path))
+            for path in source_paths}
+        # Actor inventory and comparator enumeration have different real order;
+        # retain exact policy-to-policy order, while checking the same80 names.
+        value.policy.update(schema='cat-fast-action-policy/1',source_ref=value.case.source_ref,source_files=sources,keys=list(reversed(keys)),
+            frozen_recipe={'same':'frozen'},representation='pbr2x',compression_level=1,
+            source_guard_before={driver.GUARD:True,'source':{'action':'lance_walk'}},qualified_metadata_reference=dict(enabled=True))
+        before=dict(value.policy);before['resume']=value.save(attempt/'RESUME.json',
+            dict(progress=None,recipe=value.policy['recipe'],prefixes=empty))
+        before_pin=value.save(attempt/'POLICY.json',before)
+        end=dict(complete=False,yielded_for_memory=True,cleanup_errors=[],phase_begin=0,phase_end=0,
+            provisional_phases=[],source_ref=value.case.source_ref,action='lance_walk',resident_window=value.window.record,
+            qualified_metadata_images=dict(preserved=True),final_source_witness=dict(schema='cat-fast-action-source-witness/1',
+                complete=True,construction_verified=True,source_ref=value.case.source_ref,stage='final-close',source_files=sources))
+        end_pin=value.save(attempt/'END.json',end)
+        progress=value.save(zero/'ZERO.progress.json',dict(phases_done=0,prefixes=empty,
+            fast_policy=before_pin,fast_completion=end_pin))
+        ack=dict(session='d'*32,pid=124,checkpoint=None,cleanup_report=dict(complete=True,remaining_owned_resources=0,errors=[]))
+        ack_pin=value.save(zero/'MEMORY_QUIESCED.json',ack)
+        cap=dict(source_ref=value.case.source_ref,bank=str(value.case.bank_root),action='lance_walk',resident_window=value.window.record,
+            max_phases=2,bank_proof=dict(mode='fresh',phase_begin=0,phase_end=2))
+        cap['sha256']=hashlib.sha256(json.dumps(cap,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        report=dict(schema='cat-fast-pilot-supervision/1',state='YIELDED_FOR_MEMORY',reason='adaptive-memory-yield',
+            adaptiveYielded=True,pid=124,exitCode=0,ownedJobCloseCompleted=True,error=None,cleanupErrors=[],bankWriter=True,
+            workerRuntime='blender',blenderThreads=2,hardJobCommitLimitBytes=6*2**30,
+            workEnvelope=dict(stage='adaptive-export-phase'),bankCapabilityBeforeStart=cap,
+            startToken=dict(bankCapabilitySha256=cap['sha256']),
+            argv=['blender',str(driver.HERE/'action_export.py'),'--source-ref',value.case.source_ref,'--bank',str(value.case.bank_root),
+                '--action','lance_walk','--max-phases','2','--out',str(attempt),'--cooperative-memory','--resident-phase-commits'],
+            sources=[dict(path=str(path),**sources[path.relative_to(subject.ROOT).as_posix()])for path in source_paths],
+            adaptiveMemory=dict(session='d'*32,acknowledgment=ack,acknowledgmentSha256=ack_pin['sha256']))
+        sup=value.save(zero/'SUPERVISION.json',report)
+        body=dict(schema='cat-fast-parent-closed-checkpoint/1',mode='resident-zero-credit-yield',bank=str(value.case.bank_root),
+            action='lance_walk',source_ref=value.case.source_ref,worker_sha256=driver.sha(driver.HERE/'action_export.py'),
+            supervision=sup,progress_snapshot=progress,policy=before_pin,completion=end_pin,recipe=value.policy['recipe'],
+            prefixes=empty,resident_window=value.window.record)
+        proof=value.save(zero/'CLOSED_ZERO_PREFIX.json',body)
+        value.report['bankCapabilityBeforeStart']['bank_proof']=dict(mode='parent-closed-fast-checkpoint',
+            parent_closed_proof=proof,phase_begin=0,phase_end=2)
+        selected_cap=value.report['bankCapabilityBeforeStart'];selected_cap.pop('sha256')
+        selected_cap['sha256']=hashlib.sha256(json.dumps(selected_cap,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        value.report['startToken']['bankCapabilitySha256']=selected_cap['sha256']
+        value.policy['resume']=value.save(value.attempt/'RESUME.json',dict(progress=None,recipe=value.policy['recipe'],prefixes=empty))
+        value.zero=NS(root=zero,body=body,report=report,end=end,before=before,empty=empty,ack=ack,proof=proof)
+        return value
+
+    def validate_zero(self,value):
+        import action_pilot as authority
+        def git_blob(argv,**kwargs):
+            self.assertEqual(argv[:4],['git','-C',str(subject.ROOT),'show'])
+            ref,relative=argv[4].split(':',1);self.assertEqual(ref,value.case.source_ref)
+            return (subject.ROOT/relative).read_bytes().replace(b'\r\n',b'\n')
+        # Only Git storage is substituted. Resolve and execute the real
+        # action_pilot.committed API, _retired and _sources implementations.
+        with patch.object(authority.subprocess,'check_output',side_effect=git_blob), \
+             patch.object(authority,'committed',wraps=authority.committed) as verified, \
+             patch.object(subject,'decode',side_effect=AssertionError('No payload decode before phase0 proof')):
+            result=self.validate_resident(value)
+            self.assertGreaterEqual(verified.call_count,2)
+            return result
+
+    def test_one_closed_zero_credit_predecessor_still_allows_fresh_phase0(self):
+        value=self.zero_predecessor_fixture();records=self.validate_zero(value)
+        self.assertIn(value.zero.proof,records);self.assertEqual(len(value.zero.empty),80)
+        self.assertTrue(all(row['slots']==row['data_bytes']==0 for row in value.zero.empty.values()))
+
+    def test_zero_predecessor_refuses_false_credit_unclosed_source_or_repeated_ancestry(self):
+        for change in ('exit','ack','prefix','source','ancestry','bookend','final-source-subset'):
+            with self.subTest(change=change):
+                value=self.zero_predecessor_fixture();zero=value.zero
+                if change=='exit':
+                    zero.report['exitCode']=1;zero.body['supervision']=value.save(zero.root/'SUPERVISION.json',zero.report)
+                elif change=='ack':
+                    zero.ack['checkpoint']=value.body['progress_snapshot'];pin=value.save(zero.root/'MEMORY_QUIESCED.json',zero.ack)
+                    zero.report['adaptiveMemory'].update(acknowledgment=zero.ack,acknowledgmentSha256=pin['sha256'])
+                    zero.body['supervision']=value.save(zero.root/'SUPERVISION.json',zero.report)
+                elif change=='prefix':next(iter(zero.body['prefixes'].values()))['slots']=1
+                elif change=='source':zero.body['source_ref']='e'*40
+                elif change in ('bookend','final-source-subset'):
+                    if change=='bookend':zero.end['qualified_metadata_images']['preserved']=False
+                    else:
+                        zero.end['final_source_witness']['source_files']=dict(zero.end['final_source_witness']['source_files'])
+                        zero.end['final_source_witness']['source_files'].pop(next(iter(zero.end['final_source_witness']['source_files'])))
+                    zero.body['completion']=value.save(zero.root/'worker/END.json',zero.end)
+                    snapshot=subject.pinned(zero.body['progress_snapshot']);snapshot['fast_completion']=zero.body['completion']
+                    zero.body['progress_snapshot']=value.save(zero.root/'ZERO.progress.json',snapshot)
+                else:
+                    parent=zero.report['bankCapabilityBeforeStart'];parent['bank_proof']['mode']='parent-closed-fast-checkpoint'
+                    parent.pop('sha256');parent['sha256']=hashlib.sha256(json.dumps(parent,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+                    zero.report['startToken']['bankCapabilitySha256']=parent['sha256']
+                    zero.body['supervision']=value.save(zero.root/'SUPERVISION.json',zero.report)
+                proof=value.save(zero.root/'CLOSED_ZERO_PREFIX.json',zero.body)
+                value.report['bankCapabilityBeforeStart']['bank_proof']['parent_closed_proof']=proof
+                cap=value.report['bankCapabilityBeforeStart'];cap.pop('sha256')
+                cap['sha256']=hashlib.sha256(json.dumps(cap,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+                value.report['startToken']['bankCapabilitySha256']=cap['sha256']
+                with self.assertRaises(ValueError):self.validate_zero(value)
 
     def test_actual_first8_index_prefix_is_identical_for_partial_and_final_cix(self):
         raw=b''.join(struct.pack('<qI',i*20,20)+hashlib.sha256(bytes([i])).digest()for i in range(16))
