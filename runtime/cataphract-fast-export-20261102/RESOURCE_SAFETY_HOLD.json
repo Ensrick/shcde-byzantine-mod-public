@@ -1,10 +1,10 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
   "active": false,
-  "recordedUtc": "2026-11-06T06:33:32.955793+00:00",
+  "recordedUtc": "2026-11-06T07:00:56.501650+00:00",
   "reason": "Only reviewed target3 resident qualification with ceiling2 and6GiB adaptive-export commit ceiling. Controlled pause afteruncreditedphase0, authenticateclosedprefix1, resume2warmphases; no artificialpressure/fullbank/install.",
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "authoritySource": "41b7026369093ab21d8a4e3b642a811d74323f1d",
+  "authoritySource": "8c4030c7aa472072ec342f9305a7f8524a9ca507",
   "cyclesConcurrentStatesFactor": "0.25",
   "actionReadback": true,
   "residentWindow": {
@@ -32,7 +32,7 @@
     "allowedWorkers": [
       {
         "path": "runtime/cataphract-fast-export-20261102/action_export.py",
-        "sha256": "b1d38412af7877c0191fc84fbe5f45129976a1736b565794a5a1ee78eec82c18"
+        "sha256": "c0c6f0dff31e3f17943509393bf4565a228ba441749d9d8eb3170ca6719b8318"
       }
     ]
   },
@@ -155,7 +155,21 @@
     "cleanupProgressPeer": "cleanup_progress_source/peer_review/SOURCE_REVIEW.json",
     "cleanupProgressPeerSha256": "518dd9454ccc62af3561f23bde802209d5931859abf74c3083ced57076771acd",
     "leadingZeroControllerPeer": "resident_zero_pause_controller_peer/SOURCE_REVIEW.json",
-    "leadingZeroControllerPeerSha256": "6e963a6a846dfa8747b050f3fb731a1550ccad3c1883864600d0fe85041e3cfd"
+    "leadingZeroControllerPeerSha256": "6e963a6a846dfa8747b050f3fb731a1550ccad3c1883864600d0fe85041e3cfd",
+    "failedImageBookendRun": "adaptive_export_20261106T063426Z/CLOSED_AUDIT.json",
+    "failedImageBookendRunSha256": "ea2553d607ea1f06057d85acc1716cf6c8c963b9ffca6320e6c4a7bc5f7e0927",
+    "failedBookendCallerPeer": "image_bookend_diagnostics_source/peer_review/SOURCE_REVIEW.json",
+    "failedBookendCallerPeerSha256": "7a2c1ca5d053e4dd6ac70da89c92d2dbd8c3bc57f57b2106235a0560aefabcc0",
+    "imageBookendDiagnosticPeer": "image_bookend_diagnostics_source/IMAGE_RESIDENCY_PEER_SOURCE_REVIEW.json",
+    "imageBookendDiagnosticPeerSha256": "3b060d804a4197be0a6b0221c670db9e3b1724c7c0413b5e53d2c719e84c254b",
+    "existingTimingPassthrough": "phase_timing_rebase_source/SOURCE_CHECKPOINT.json",
+    "existingTimingPassthroughSha256": "97335ea1dfe8b82ee79a73e48c6af57ddfb3c2d81557ca2d431b4494564b3669",
+    "canonicalCombinedDiagnostics": "root/IMAGE_DIAGNOSTICS_CANONICAL_TESTS.json",
+    "canonicalCombinedDiagnosticsSha256": "293b5f5d06e69a027d7cb96274ad72b8ca9c091178266c885ee74f7d60f45030",
+    "canonicalTimingFixtureCorrection": "phase_timing_rebase_source/GREEN_AFTER_FIX.json",
+    "canonicalTimingFixtureCorrectionSha256": "8cfeb8d6e3e2e67184a7b707faf4981b5e5f73d393fb8581eb90a754334ef840",
+    "canonicalTimingFixturePeer": "phase_timing_rebase_source/PEER_GREEN.json",
+    "canonicalTimingFixturePeerSha256": "de56deca4997808ce0d76b93703627ef2a7d98809e1483bb2a3db2febe22a507"
   },
   "sourceOnlyLimitations": [
     "Pre-POLICY zero-credit yields failclosed; preserve unknown states.",
