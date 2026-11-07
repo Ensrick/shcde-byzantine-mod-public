@@ -4,6 +4,112 @@
 fast-export candidate has been installed. The stopped export and its233/1504 poses,
 source scenes, approved actions and appearances are preserved.
 
+## Current process and measured improvement — documented 2026-11-07
+
+The 2026-11-06 matched qualification reduced the export phase from **53.719s to
+33.812s: 37.1% less time**. This measures one `lance_walk` animation frame across
+all eight directions and the complete cosmetic layer inventory. It is not a
+measurement of the complete unit or the game's loading time.
+
+The implementation is committed as
+`9503da12024435e8665f4d08086d9527d7fa5ab8`. Its two changes are:
+
+- **Keep each group together across directions.** The
+  [original-film planner](original_facing_group.py) still prepares the same 24
+  films: eight directions for each group of 14, 30 and 30 contexts. It traverses
+  all directions of one group before changing groups, reducing cross-group
+  binding transitions from 23 to 2. Each film retains its original dimensions,
+  pixel positions, case order and depth offsets; no film is skipped or repacked.
+- **Retain the exact owned draw set between films.** The
+  [pool renderer](hybrid_batch.py) avoids hiding and revealing unchanged objects
+  and lights. It hides unused owners and releases raster arrays between films.
+  The final/error unwind hides every owned slot, including objects omitted by
+  a partially failed rebuild, before the existing cleanup/restore path proceeds.
+  The optimized visibility path is limited to the original-film mode.
+
+The source models, approved animation data, shaders, 64 samples, 2x rendering,
+float32-compatible depth encoding, compositor and quality thresholds remain
+unchanged. This improvement removes setup work; it does not reduce animation
+quality settings or omit cosmetic variants.
+
+### Repeatable verification procedure
+
+1. **Freeze the candidate and authority.** Use committed source and authenticate
+   its executed files, frozen recipe, inputs and current resource-safety record.
+   Read `RESOURCE_SAFETY_HOLD.json` and its linked incident first. An active hold
+   blocks heavy work; an old released record or historical command is not fresh
+   authorization. Use the existing reviewed controller/supervisor and owned Job.
+2. **Preflight every film before staging pooled geometry.** Check all 24 complete films
+   against the original-mode 2 Mi-pixel film limit. Preserve all eight facings,
+   592 color layers and 48 shadow layers. Keep stream ordering canonical through
+   the existing phase spool/writers even though film traversal changes.
+3. **Check the focused regressions.** The qualified source passed 82 checks in
+   eight fresh interpreters inside a 128 MiB Job. They cover original film
+   identity, canonical writer output, unchanged default behavior, visibility,
+   partial rebuilds, exceptions and cooperative cleanup. Test scaffolding models
+   native boundaries; these checks alone do not establish native rendering.
+4. **Measure an actual bounded export.** The matched runs used the same one-frame
+   original-film qualification, optional constructor timing probe, 6 GiB Job
+   commit limit, 4 GiB resident forecast, two Blender threads, BelowNormal CPU
+   priority and quarter-state Cycles scheduling. Keep the fresh whole-host
+   physical/commit checks, desktop reserves, GPU guard, timeout, STOP and
+   watchdog. A resident forecast is an estimate, not measured RAM or a hard
+   resident-memory cap. Refuse or yield when resources no longer fit; preserve
+   user applications and record the precise reason.
+5. **Close before granting progress.** Verify the worker's exit, owned Job
+   closure, empty cleanup errors and unchanged source/input bookends. Restore
+   the hold and preserve the closed checkpoint. A provisional phase file or
+   process launch is not completed export credit.
+6. **Run the complete numeric comparison.** Check all 640 layer pairs and 13,248
+   production compositions using the unchanged decoder/compositor and quality
+   gates. Preserve failures separately from successful process closure. Run
+   subsequent installation and silent installed-game launch checks before any
+   runtime handoff; this qualification did neither.
+
+### Matched results and evidence
+
+These are one matched pair of closed runs, not a statistical throughput claim.
+Durations below are elapsed seconds; working set is the Blender parent process,
+and available RAM is the whole-host minimum, not a Job or GPU measurement.
+
+| Measurement | Baseline `163824` | Optimized `170012` |
+| --- | ---: | ---: |
+| One-frame export phase | 53.719 s | 33.812 s |
+| Pool staging | 9.452 s | 1.683 s |
+| Render and direct field readback | 23.640 s | 17.719 s |
+| Supervised run, including preparation/verification/cleanup | 225.547 s | 198.520 s |
+| Peak parent working set | 3.84 GiB | 3.71 GiB |
+| Minimum available host RAM | 5.71 GiB | 5.97 GiB |
+
+Exact source hashes and regression results are in the preserved local evidence
+under `_work/cataphract-fast-export-20261102`:
+
+- `root/ORIGINAL_SETUP_SOURCE_PUBLICATION.json` identifies the committed source,
+  all seven source/test file hashes and the 82 passing checks.
+- `original_setup_canonical_verified_source/GUARDED_RUN.json` records the bounded
+  regression Job, source/authority/environment bookends and closure.
+- `adaptive_export_original_20261106T163824Z` and
+  `adaptive_export_original_20261106T170012Z` contain the matching `SUPERVISION.json`
+  and `worker/PHASE_000000.json` beneath `queue/attempt_0001`, plus controller
+  outcomes, source records and closed proofs.
+- `composition_quality_20261106T170803Z/numeric/COMPARISON.json` records the full
+  optimized comparison; SHA256
+  `4996d3b4f8c4b801b2514cd9c99d1e51519411c9e0c6707cdba9eb2111a26394`.
+
+The numeric comparison preserves exact origins/extents, opacity and shadows.
+It still fails the existing depth/mask precision gate: 24 mask bytes differ
+(maximum 62) and 972 RGB bytes differ (maximum 16). Independent identical-run
+comparisons also show some depth-tie variation; they do not explain away every
+historical-reference difference. The
+[quality incident and investigation](incidents/20261105-full-color-quality/README.md)
+remain open. The complete
+17-action/1504-phase export under 45 minutes, installation and installed-game
+verification remain outstanding. Pending streaming-hash, snapshot-control and
+full-catalogue planning work is not part of this measured speedup.
+
+The sections below are dated historical records; use the current authority and
+closed evidence rather than treating an old status or resource limit as current.
+
 ## Desktop-safety interruption, 2026-11-04
 
 The author reports a second desktop freeze and forced restart. Heavy launches
