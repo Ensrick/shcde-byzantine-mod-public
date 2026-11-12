@@ -26,6 +26,17 @@ FixtureHashField("checkedProvider",true);FixtureHashField("available",false);
 FixtureHashField("reason","RuntimeChecks-existing-BCL-fallback");FixtureHashField("notices",1);
 string root=AppContext.BaseDirectory;
 byte[] normal=Dds(1), white=Dds(2), bad=Dds(3);
+// Bounded StandingPreview registry for actual Apply hit/miss regressions below.
+// The source hash/context is real; files use the existing tiny valid DDS helper.
+byte[] standingColour=Dds(10),standingMask=Dds(11);
+File.WriteAllBytes(Path.Combine(root,"standing-colour.dds"),standingColour);
+File.WriteAllBytes(Path.Combine(root,"standing-mask.dds"),standingMask);
+File.WriteAllText(Path.Combine(root,"standing-pages.tsv"),"fixture\tstanding-colour.dds\t"+Hash(standingColour)+"\tstanding-mask.dds\t"+Hash(standingMask)+"\n");
+File.WriteAllText(Path.Combine(root,"standing-frames.tsv"),string.Concat(Enumerable.Range(0,8).Select(face=>
+    "fixture\t"+face+"\t"+(face*4)+"\t0\t4\t4\t0.5\t0.5\n")));
+File.WriteAllText(Path.Combine(root,"standing-rules.tsv"),Hash(normal)+"\thot-frame-\t0\t7\tfixture\tunits/RuntimeFixture/body\n"+
+    Hash(normal)+"\thot-frame-\t16\t23\tfixture\tunits/RuntimeFixture/body\n");
+StandingPreview.SetContext("X:/fixture/units/RuntimeFixture/body");
 File.WriteAllBytes(Path.Combine(root,"white.dds"),white);
 File.WriteAllText(Path.Combine(root,"pairs.tsv"),Hash(normal)+"\t../escape.dds\t"+Hash(white)+"\t64\t64\n");
 var texture=new Texture2D(64,64,TextureFormat.RGBA32,false) {name="duplicate_name",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
@@ -251,6 +262,102 @@ finally
     System.Globalization.CultureInfo.CurrentCulture = priorDeathCulture;
     ResetDeathSamples();
 }
+
+// Actual StandingPreview.Apply, with its registered source/context and real DDS
+// loader/header/hash source. Only the existing Unity/diagnostic boundary is simulated.
+var standingSource = new Texture2D(64,64,TextureFormat.RGBA32,false) {
+    name="standing_source",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp };
+StandingPreview.SetContext("X:/fixture/units/RuntimeFixture/body");
+SpriteArtwork.CaptureBytes(standingSource,normal);
+var standingBaseMaterial = new Material { name="standing_base",cutoff=.25f };
+var standingRenderer = new SpriteRenderer { sharedMaterial=standingBaseMaterial,color=colors[0] };
+Sprite StandingInput(string name)
+{
+    var frame=Sprite.Create(standingSource,new Rect(5,8,14,23),new Vector2(.43f,.78f),64,
+        0,SpriteMeshType.FullRect,new Vector4(1,2,3,4));
+    frame.name=name;return frame;
+}
+bool LegacyStandingSlot(string name,out int slot)
+{
+    const string prefix="hot-frame-",scaleSuffix="-icon-95pct";
+    slot=0;if(!name.StartsWith(prefix,StringComparison.Ordinal))return false;
+    string tail=name.Substring(prefix.Length);
+    if(tail.EndsWith(scaleSuffix,StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-scaleSuffix.Length);
+    if(tail.EndsWith("x",StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-1);
+    return int.TryParse(tail,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out slot) &&
+        (slot>=0 && slot<=7 || slot>=16 && slot<=23);
+}
+var standingBefore=ByzantineTroopDds.DdsTexture.GetStatistics();
+int standingUploadsBefore=Texture2D.Uploads;
+foreach(string name in new[] { "hot-frame-0","hot-frame-7","hot-frame-16","hot-frame-23","hot-frame-8","hot-frame-1000",
+    "hot-frame-0001","hot-frame-1x","hot-frame-1-icon-95pct","hot-frame-1x-icon-95pct","hot-frame-1-icon-95pctx",
+    "hot-frame-1xx","hot-frame-1-icon-95pct-icon-95pct","hot-frame-x-icon-95pct","hot-frame-","hot-frame-x",
+    "hot-frame-+1","hot-frame- 1","hot-frame-1 ","hot-frame-1\0","hot-frame-1\0x-icon-95pct",
+    "hot-frame-2147483647","hot-frame-2147483648","hot-frame-4294967296","hot-frame-\u0661","other-frame-1" })
+{
+    Sprite input=StandingInput(name);standingRenderer.sprite=input;standingRenderer.sharedMaterial=standingBaseMaterial;
+    bool expected=LegacyStandingSlot(name,out int slot);
+    StandingPreview.Apply(standingRenderer);
+    Check(!ReferenceEquals(standingRenderer.sprite,input)==expected,"Standing Apply matches legacy suffix/numeric selection: "+name);
+    if(expected)
+    {
+        Check(standingRenderer.sprite.rect.x==(slot&7)*4 && standingRenderer.sprite.rect.width==4 && standingRenderer.sprite.rect.height==4 &&
+            standingRenderer.sprite.pixelsPerUnit==input.pixelsPerUnit && standingRenderer.sprite.border.Equals(input.border),
+            "Standing hit preserves facing/geometry/PPU and border");
+        Sprite hit=standingRenderer.sprite;Material material=standingRenderer.sharedMaterial;
+        StandingPreview.Apply(standingRenderer);
+        Check(ReferenceEquals(hit,standingRenderer.sprite) && ReferenceEquals(material,standingRenderer.sharedMaterial),
+            "Standing successful Sprite/material cache is unchanged");
+    }
+    else Check(ReferenceEquals(standingRenderer.sharedMaterial,standingBaseMaterial),"Standing miss preserves original material");
+}
+var standingAfter=ByzantineTroopDds.DdsTexture.GetStatistics();
+Check(standingAfter.FileReads==standingBefore.FileReads+2 && standingAfter.UploadAttempts==standingBefore.UploadAttempts+2 &&
+    Texture2D.Uploads==standingUploadsBefore+2,"All standing hits share exactly one colour/mask page");
+
+// No negative cache: a source Sprite rejected earlier can become a valid hit on
+// its next call after a name change. Read the current name each invocation.
+Sprite renamedStanding=StandingInput("hot-frame-1000");standingRenderer.sprite=renamedStanding;
+standingRenderer.sharedMaterial=standingBaseMaterial;StandingPreview.Apply(standingRenderer);
+Check(ReferenceEquals(standingRenderer.sprite,renamedStanding),"Standing control reaches a genuine interval miss");
+renamedStanding.name="hot-frame-0";StandingPreview.Apply(standingRenderer);
+Check(!ReferenceEquals(standingRenderer.sprite,renamedStanding),"Standing miss is not retained across caller name changes");
+
+// Allocation checks and timing are separate warmed loops; do not infer a Mono or
+// game FPS gain from managed-field doubles. Run both before either allocation assertion.
+Sprite normalStandingMiss=StandingInput("hot-frame-1000");
+Sprite suffixedStandingMiss=StandingInput("hot-frame-1000x-icon-95pct");
+standingRenderer.sprite=normalStandingMiss;standingRenderer.sharedMaterial=standingBaseMaterial;
+for(int i=0;i<2000;i++)StandingPreview.Apply(standingRenderer);
+long standingAllocatedBefore=GC.GetAllocatedBytesForCurrentThread();
+for(int i=0;i<20000;i++)StandingPreview.Apply(standingRenderer);
+long standingNormalAllocated=GC.GetAllocatedBytesForCurrentThread()-standingAllocatedBefore;
+var standingClock=System.Diagnostics.Stopwatch.StartNew();
+for(int i=0;i<20000;i++)StandingPreview.Apply(standingRenderer);
+standingClock.Stop();double standingNormalMs=standingClock.Elapsed.TotalMilliseconds;
+Check(ReferenceEquals(standingRenderer.sprite,normalStandingMiss) && ReferenceEquals(standingRenderer.sharedMaterial,standingBaseMaterial),
+    "Warmed normal miss keeps original assignment");
+standingRenderer.sprite=suffixedStandingMiss;
+for(int i=0;i<2000;i++)StandingPreview.Apply(standingRenderer);
+standingAllocatedBefore=GC.GetAllocatedBytesForCurrentThread();
+for(int i=0;i<20000;i++)StandingPreview.Apply(standingRenderer);
+long standingSuffixedAllocated=GC.GetAllocatedBytesForCurrentThread()-standingAllocatedBefore;
+standingClock.Restart();
+for(int i=0;i<20000;i++)StandingPreview.Apply(standingRenderer);
+standingClock.Stop();
+Console.WriteLine("Standing Apply interval-miss managed-field fixture; calls=20000/path; normalAllocatedBytes="+standingNormalAllocated+
+    "; suffixedAllocatedBytes="+standingSuffixedAllocated+
+    "; separateNormalMs="+standingNormalMs.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+
+    "; separateSuffixedMs="+standingClock.Elapsed.TotalMilliseconds.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+
+    "; Unity/Mono/game performance unverified");
+Check(standingNormalAllocated==0,"Warmed canonical standing interval miss allocates zero");
+Check(standingSuffixedAllocated==0,"Warmed alternate/scaled standing interval miss allocates zero");
+Check(ReferenceEquals(standingRenderer.sprite,suffixedStandingMiss) && ReferenceEquals(standingRenderer.sharedMaterial,standingBaseMaterial),
+    "Warmed suffixed miss keeps original assignment");
+var standingFinal=ByzantineTroopDds.DdsTexture.GetStatistics();
+Check(standingFinal.FileReads==standingAfter.FileReads && standingFinal.HashAttempts==standingAfter.HashAttempts &&
+    standingFinal.UploadAttempts==standingAfter.UploadAttempts && Texture2D.Uploads==standingUploadsBefore+2,
+    "Warmed standing hits and misses perform no further DDS reads/hashes/uploads");
 
 Console.WriteLine("PASS "+checks+" production-source checks; Unity image upload/lifetime boundary simulated; no live verdict");
 

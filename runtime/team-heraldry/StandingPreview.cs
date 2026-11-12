@@ -154,6 +154,30 @@ namespace ByzantineTeamHeraldry
         {
             Frame f;return sprite!=null && frames.TryGetValue(sprite,out f)?f.Original:sprite;
         }
+        // Generated slot names need no tail strings. Preserve the original order:
+        // strip the optional scale suffix once, then the optional alternate x once.
+        // Legacy invariant parsing still handles unusual accepted suffix text (for
+        // example trailing NULs); this is not a retained per-Sprite miss cache.
+        private static bool TryRuleSlot(string name,int prefixLength,out int slot)
+        {
+            int end=name.Length;
+            const string scaleSuffix="-icon-95pct";
+            if(end-prefixLength>=scaleSuffix.Length && name.EndsWith(scaleSuffix,StringComparison.Ordinal))end-=scaleSuffix.Length;
+            if(end>prefixLength && name[end-1]=='x')end--;
+            if(end>prefixLength)
+            {
+                int value=0;
+                for(int index=prefixLength;index<end;index++)
+                {
+                    int digit=name[index]-'0';
+                    if(digit<0 || digit>9 || value>(int.MaxValue-digit)/10)goto Legacy;
+                    value=value*10+digit;
+                }
+                slot=value;return true;
+            }
+        Legacy:
+            return int.TryParse(name.Substring(prefixLength,end-prefixLength),NumberStyles.None,CultureInfo.InvariantCulture,out slot);
+        }
         public static void Apply(SpriteRenderer renderer)
         {
             if(renderer==null || renderer.sprite==null || renderer.sharedMaterial==null || failure!=null)return;
@@ -166,14 +190,11 @@ namespace ByzantineTeamHeraldry
                 {
                     Source source;if(!sources.TryGetValue(original.texture,out source))return;
                     Rule selected=null;int slot=0;
+                    string name=original.name;
                     foreach(var r in rules)
                     {
-                        if(r.Hash!=source.Hash || r.Context!=source.Context || !original.name.StartsWith(r.Prefix,StringComparison.Ordinal))continue;
-                        string tail=original.name.Substring(r.Prefix.Length);
-                        const string scaleSuffix="-icon-95pct";
-                        if(tail.EndsWith(scaleSuffix,StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-scaleSuffix.Length);
-                        if(tail.EndsWith("x",StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-1);
-                        if(int.TryParse(tail,NumberStyles.None,CultureInfo.InvariantCulture,out slot) && slot>=r.First && slot<=r.Last){selected=r;break;}
+                        if(r.Hash!=source.Hash || r.Context!=source.Context || !name.StartsWith(r.Prefix,StringComparison.Ordinal))continue;
+                        if(TryRuleSlot(name,r.Prefix.Length,out slot) && slot>=r.First && slot<=r.Last){selected=r;break;}
                     }
                     if(selected==null)return;
                     realization=ArtScopeGuard.BeginOriginalContext("standing-realization","StandingPreview.Apply");
