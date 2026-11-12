@@ -107,7 +107,8 @@ class CappedJobLimits:
 
 class CappedJob(CappedJobLimits, support.OwnedJob):
     def __init__(self, budget, *, pilot=None):
-        authority = resource_safety.load_work_envelope(resource_safety.require_released_hold())
+        raw_a0 = getattr(pilot,'raw_a0_authority',None) if type(pilot) is PilotSupervisor else None
+        authority = resource_safety.load_work_envelope(resource_safety.require_released_hold(raw_a0))
         verified = False
         if pilot is not None:
             if (type(pilot) is not PilotSupervisor or pilot.budget != budget or pilot.job_factory is not CappedJob
@@ -117,6 +118,7 @@ class CappedJob(CappedJobLimits, support.OwnedJob):
             pilot.validate_work_envelope()  # Fresh actual worker bytes, caps and role checks before native construction.
             verified = True
         authority.validate_native_job(budget, pilot_verified=verified)
+        if raw_a0 is not None:raw_a0.consume('inner-job')
         super().__init__()
         self._configure_limits(budget, AFFINITY)
 
@@ -125,8 +127,10 @@ class PilotSupervisor:
     def __init__(self, run_root, worker, worker_args=(), *, job_gib=6., resident_gib=None, timeout=600.,
                  blender_threads=2, cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
                  clock=time.perf_counter, sleep=time.sleep, pin=source_pin, bank_capability=None,
-                 physical_prestart_credit=False, prestart_reader=None, adaptive_memory=False):
-        resource_safety.require_released_hold()
+                 physical_prestart_credit=False, prestart_reader=None, adaptive_memory=False, raw_guardian=None,
+                 raw_a0_authority=None):
+        resource_safety.require_released_hold(raw_a0_authority)
+        self.raw_a0_authority=self._raw_a0_selection=raw_a0_authority
         if type(adaptive_memory) is not bool:
             raise ValueError('adaptive_memory must be an exact boolean')
         self.adaptive_memory = adaptive_memory
@@ -144,6 +148,7 @@ class PilotSupervisor:
         self._adaptive_postexit_counter_error = None
         self._adaptive_last_observation = self._adaptive_last_job_usage = None
         self._adaptive_source_identity = None
+        self._raw_initial_request = None
         if adaptive_memory:
             self._adaptive_session = uuid.uuid4().hex
             self._pause_event, self._pause_lock = threading.Event(), threading.Lock()
@@ -192,16 +197,34 @@ class PilotSupervisor:
         self.probe, self.windows, self.job_factory, self.spawn = probe, windows, job_factory, spawn
         self.clock, self.sleep, self.pin = clock, sleep, pin
         self.bank_capability=bank_capability
+        self.raw_guardian=raw_guardian
+        if raw_a0_authority is not None:
+            if (raw_a0_authority.role!='controller' or bank_capability is None
+                    or getattr(bank_capability,'raw_a0_authority',None) is not raw_a0_authority
+                    or raw_guardian is None or getattr(raw_guardian.safety,'authority',None) is not raw_a0_authority):
+                raise ValueError('One exact controller authority must flow through capability, pilot and guardian')
         self.validate_work_envelope()
         if bank_capability is not None:
             from action_pilot import FiniteBankCapability
             if type(bank_capability) is not FiniteBankCapability:
                 raise ValueError('Only the reviewed finite bank capability is permitted')
             bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
+        if raw_guardian is not None:
+            from raw_float_owner_lease import RawGuardianLease
+            if type(raw_guardian) is not RawGuardianLease or self._raw_initial_request != (4*GIB,6*GIB):
+                raise ValueError('Only the exact default-off raw role may bind a retained outer guardian')
+            raw_guardian.bind_pilot(self)
+        elif self._raw_initial_request is not None:
+            raise ValueError('Reviewed raw owned scope requires its synchronous guardian lease')
 
     def validate_work_envelope(self):
         """Fresh authority and bounded current worker bytes before native work."""
-        hold = resource_safety.require_released_hold()
+        if self.raw_a0_authority is not self._raw_a0_selection:
+            raise ValueError('A0 pilot authority cannot change')
+        if self.raw_a0_authority is not None and (self.bank_capability is None
+                or self.bank_capability.raw_a0_authority is not self.raw_a0_authority):
+            raise ValueError('A0 capability and pilot authority must remain identical')
+        hold = resource_safety.require_released_hold(self.raw_a0_authority)
         authority = resource_safety.load_work_envelope(hold)
         if hold['workEnvelope'].get('schema') == 'cat-adaptive-export-phase-work-envelope/1' and not self.adaptive_memory:
             raise ValueError('The cooperative export role requires explicit adaptive memory supervision')
@@ -358,6 +381,25 @@ class PilotSupervisor:
             if window is not None:contract+=(window.action,window.max_phases,ceiling.max_phases)
         if not (tiny or export or same_film) or self.physical_prestart_credit:
             raise ValueError('Adaptive memory requires an exact reviewed finite role')
+        raw_spec=getattr(self.bank_capability,'raw_float_witness_spec',None) if export else None
+        raw_flag='--raw-float-witness-spec'
+        raw_contract=None;raw_request=None
+        if hold.get('rawFloatWitness') is not None or raw_flag in self.args or raw_spec is not None:
+            if (not export or not original_groups or raw_spec is None or cap.maximum!=1
+                    or self.args.count(raw_flag)!=1
+                    or self.args[self.args.index(raw_flag)+1]!=str(raw_spec)):
+                raise ValueError('Exact default-off raw witness capability/CLI/authority required')
+            from raw_float_mode import authorize_spec
+            safety=resource_safety
+            if self.raw_a0_authority is not None:
+                from raw_a0_authority import BoundA0Safety
+                safety=BoundA0Safety(resource_safety,self.raw_a0_authority)
+            _,_,raw_hold_sha,raw_pin=authorize_spec(raw_spec,safety,cap.source_ref)
+            raw_contract=(raw_pin['path'],raw_pin['sha256'],raw_hold_sha)
+            if self.raw_a0_authority is not None:raw_contract+=(self.raw_a0_authority.authority_pin['sha256'],)
+            raw_request=(4*GIB,6*GIB)
+        contract=(contract,raw_contract)
+        self._raw_initial_request=raw_request
         self._adaptive_export = export
         self._adaptive_same_film = same_film
         self._adaptive_bootstrap_bytes = ADAPTIVE_EXPORT_BOOTSTRAP_BYTES if export or same_film else ADAPTIVE_BOOTSTRAP_BYTES
@@ -474,8 +516,9 @@ class PilotSupervisor:
         observation = module.MemoryObservation.from_probe(sample, own_working_set_bytes=own_ws,
             observed_job_commit_bytes=current_private, commit_accounting='job-member-current-private-sum',
             owned_monotonic_seconds=measured, job_limit_bytes=self.budget)
-        request = module.BoundedMemoryRequest(self._adaptive_bootstrap_bytes,
-                                             self._adaptive_bootstrap_bytes if admission else 0)
+        forecast=self.admission_forecast()
+        request = module.BoundedMemoryRequest(forecast[0] if admission else self._adaptive_bootstrap_bytes,
+                                             forecast[1] if admission else 0)
         self._adaptive_last_observation = asdict(observation)
         self._adaptive_last_job_usage = dict(usage) if usage is not None else None
         decision = self._adaptive_policy.decide(observation, request, self.clock())
@@ -672,12 +715,16 @@ class PilotSupervisor:
             decision['fallbackReason'] = repr(error)
         return decision
 
+    def admission_forecast(self):
+        # This selects the already-authorized typed request; no resident/peak credit.
+        return self._raw_initial_request or (self._adaptive_bootstrap_bytes,self._adaptive_bootstrap_bytes)
+
     def prestart_requirements(self, decision):
         reserves = self.policy.validate(decision['hostSample'], self.clock())
         if self.adaptive_memory:
             decision.update(adaptiveMemory=True, physicalCreditBytes=0,
-                            physicalRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4,
-                            commitRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4)
+                            physicalRequirementBytes=self.admission_forecast()[0]+4*GIB+GIB//4,
+                            commitRequirementBytes=self.admission_forecast()[1]+4*GIB+GIB//4)
             return
         decision.update(reserves, physicalRequirementBytes=self.resident+reserves['physicalReserveBytes'],
                         commitRequirementBytes=self.budget+reserves['commitReserveBytes'])
@@ -731,14 +778,23 @@ class PilotSupervisor:
             flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
             parent_job = self.probe.startup['currentJob']
             if parent_job['inAnyJob']:
-                if not parent_job.get('memoryLimitsKnown') or not parent_job.get('limitFlags', 0) & 0x800:
-                    raise RuntimeError('Parent Job cannot explicitly release this new worker into its capped Job')
-                flags |= subprocess.CREATE_BREAKAWAY_FROM_JOB
+                if self.raw_guardian is not None:
+                    # Raw-only exact owner keeps the renderer in its independent
+                    # guardian's Job as well as this existing nested inner Job.
+                    # No breakaway and no duplicated/inherited Job handle.
+                    if self.raw_guardian.permit_nested_parent() is not True:
+                        raise RuntimeError('Retained raw guardian refused nested ownership')
+                else:
+                    if not parent_job.get('memoryLimitsKnown') or not parent_job.get('limitFlags', 0) & 0x800:
+                        raise RuntimeError('Parent Job cannot explicitly release this new worker into its capped Job')
+                    flags |= subprocess.CREATE_BREAKAWAY_FROM_JOB
+            elif self.raw_guardian is not None:
+                raise RuntimeError('Raw owned renderer requires an existing independent parent Job')
             initial = self.probe.snapshot(); record['initialMemory'] = initial
             reserves = self.policy.validate(initial, self.clock())
             if self.adaptive_memory:
-                record.update(admissionPhysicalRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4,
-                              admissionCommitRequirementBytes=self._adaptive_bootstrap_bytes+4*GIB+GIB//4)
+                record.update(admissionPhysicalRequirementBytes=self.admission_forecast()[0]+4*GIB+GIB//4,
+                              admissionCommitRequirementBytes=self.admission_forecast()[1]+4*GIB+GIB//4)
             else:
                 record.update(reserves, admissionPhysicalRequirementBytes=self.resident+reserves['physicalReserveBytes'],
                               admissionCommitRequirementBytes=self.budget+reserves['commitReserveBytes'])
@@ -779,6 +835,7 @@ class PilotSupervisor:
                 raise RuntimeError('Owned pilot affinity failed')
             self._gpu_child = child
             self._start_gpu_scheduling(child, job)
+            if self.raw_guardian is not None:self.raw_guardian.before_start(child,job)
             record['jobBeforeStart'] = last_job = job.usage()
             record['preStartAdmission'] = self.prestart_admission(child, job, token)
             record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
@@ -804,6 +861,7 @@ class PilotSupervisor:
             if self.bank_capability is not None:
                 payload['bankCapabilitySha256']=record['bankCapabilityBeforeStart']['sha256']
             pending = self.run/'START.pending'
+            if self.raw_a0_authority is not None:self.raw_a0_authority.consume('START')
             with pending.open('x', encoding='utf-8') as start:
                 json.dump(payload, start); start.flush(); os.fsync(start.fileno())
             # Windows rename publishes complete contents and refuses an existing destination.
@@ -816,6 +874,7 @@ class PilotSupervisor:
             support.save(self.run/'SUPERVISION.json', record)
             samples = (self.run/'samples.jsonl').open('x', encoding='utf-8')
             while child.poll() is None:
+                if self.raw_guardian is not None:self.raw_guardian.pulse('supervision')
                 tick = self.clock(); memory = self.probe.snapshot(); counters = self.windows.counters(child)
                 usage = last_job = job.usage()
                 if self.adaptive_memory and counters is None and child.poll() is not None:

@@ -218,7 +218,8 @@ def resident_window(action,max_phases):
 
 
 def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
-                                 resident_phase_commits=False,action=None,max_phases=1,original_facing_groups=False):
+                                 resident_phase_commits=False,action=None,max_phases=1,original_facing_groups=False,
+                                 raw_a0_authority=None):
     """Candidate role is intentionally unavailable until separately approved.
 
     A late pause can race with verified natural completion. The parent must
@@ -226,7 +227,7 @@ def authorize_cooperative_memory(action_readback=False,metadata_oracle=None,*,
     absence of a cleanup ACK is never, by itself, completion proof.
     """
     import resource_safety as safety
-    hold=safety.require_released_hold()
+    hold=safety.require_released_hold(raw_a0_authority)
     record=hold.get('workEnvelope',{})
     need(type(record) is dict and record.get('stage')=='adaptive-export-phase'
          and record.get('schema')=='cat-adaptive-export-phase-work-envelope/1',
@@ -780,8 +781,33 @@ def main(argv=None):
     parser.add_argument('--cooperative-memory',action='store_true')
     parser.add_argument('--resident-phase-commits',action='store_true')
     parser.add_argument('--original-facing-groups',action='store_true')
+    parser.add_argument('--raw-float-witness-spec',type=Path)
+    parser.add_argument('--raw-a0-authority',type=Path)
+    parser.add_argument('--raw-a0-sha')
+    parser.add_argument('--raw-a0-nonce')
+    parser.add_argument('--raw-a0-run-root',type=Path)
     parser.add_argument('--metadata-oracle',type=Path)
     args=parser.parse_args(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
+    raw_a0=None;raw_safety=None
+    if args.raw_a0_authority is not None:
+        need(args.raw_float_witness_spec is not None and args.cooperative_memory and args.original_facing_groups
+             and args.action_readback and args.resident_phase_commits and args.action=='lance_walk'
+             and args.max_phases==1 and args.raw_a0_run_root is not None and args.raw_a0_sha is not None
+             and args.raw_a0_nonce is not None,'Exact explicit single-A0 worker mode')
+        cache=args.raw_a0_run_root.resolve()/'empty-blender-pycache'
+        need(not cache.exists(),'Fresh absent owned raw-worker source-cache prefix')
+        sys.pycache_prefix=str(cache)
+        sys.dont_write_bytecode=True
+        sys.path.insert(0,str(HERE))
+        import resource_safety
+        from raw_a0_authority import bind_current_authority,BoundA0Safety
+        raw_a0=bind_current_authority(args.raw_a0_authority,args.raw_a0_sha,role='worker',source_ref=args.source_ref,
+            run_root=args.raw_a0_run_root,nonce=args.raw_a0_nonce,spec_path=args.raw_float_witness_spec,
+            entry_path=__file__,owner=resource_safety)
+        raw_safety=BoundA0Safety(resource_safety,raw_a0)
+    else:
+        need(args.raw_a0_sha is None and args.raw_a0_nonce is None and args.raw_a0_run_root is None,
+             'No ambient/partial A0 authority')
     need(not args.action_readback or args.action=='lance_walk',
          'Opt-in action readback is restricted to the existing finite lance_walk gate')
     need(not args.original_facing_groups or (args.cooperative_memory and args.resident_phase_commits
@@ -793,13 +819,23 @@ def main(argv=None):
     else:need(args.max_phases<=4,'Original finite1..4-phase window required')
     need(not args.cooperative_memory or args.resident_phase_commits or args.max_phases==1,
          'Adaptive export requires exactly one phase per worker')
+    need(args.raw_float_witness_spec is None or (args.cooperative_memory and args.resident_phase_commits
+         and args.original_facing_groups and args.action_readback and args.metadata_oracle is not None
+         and args.action=='lance_walk' and args.max_phases==1 and args.prefix_copy_manifest is None),
+         'Raw witness requires the exact fresh original one-phase diagnostic role')
     sys.path.insert(0,str(HERE))
     authority_options=dict(action_readback=args.action_readback)
+    if raw_a0 is not None:authority_options['raw_a0_authority']=raw_a0
     if args.resident_phase_commits:
         authority_options.update(resident_phase_commits=True,action=args.action,max_phases=args.max_phases)
     if args.metadata_oracle is not None:authority_options['metadata_oracle']=args.metadata_oracle
     if args.original_facing_groups:authority_options['original_facing_groups']=True
     resident_authority=authorize_cooperative_memory(**authority_options)if args.cooperative_memory else None
+    raw_mode=None
+    if args.raw_float_witness_spec is not None:
+        import resource_safety
+        from raw_float_mode import WorkerMode
+        raw_mode=WorkerMode(args.raw_float_witness_spec,raw_safety or resource_safety,args.source_ref)
     from material_probe import await_start
     await_start(args.start_token)  # No Blender/NumPy/source imports before the hard-Job START.
     pressure_gate=None
@@ -811,6 +847,7 @@ def main(argv=None):
         pressure_gate=PressureGate.from_start(args.start_token)
         need(_read(pressure_gate.token)[0].get('jobCommitLimitBytes')==ADAPTIVE_JOB_BYTES,
              'Exact adaptive6GiB Job required')
+    if raw_mode is not None:raw_mode.bookend()  # Renew exact spec/authority before assets.
     from hybrid_batch_probe import pin_sources,source_paths
     from execution_inputs import ExecutionInputs
     own=[HERE/name for name in ('action_export.py','phase_export.py','phase_spool.py','packet_pipeline.py',
@@ -824,6 +861,8 @@ def main(argv=None):
         own.extend(HERE/name for name in ('action_export_readback.py','action_readback.py','pool_readback.py',
             'cycles_readback.py','image_residency.py','view_probe.py'))
     if args.original_facing_groups:own.append(HERE/'original_facing_group.py')
+    if raw_mode is not None:own.extend(HERE/name for name in ('raw_float_mode.py','raw_depth_probe.py'))
+    if raw_a0 is not None:own.append(HERE/'raw_a0_authority.py')
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
     metadata_option=None
@@ -878,6 +917,7 @@ def main(argv=None):
         from image_residency import ImageResidency
     provenance=dict(source_ref=args.source_ref,source_files=pins,shadow_runtime_preflight=runtime_proof_pin)
     if args.original_facing_groups:provenance['original_facing_groups']=True
+    if raw_mode is not None:provenance['raw_float_witness_spec']=raw_mode.spec_pin
     if args.action_readback or metadata_option is not None:provenance['prepared_cache']=preparation
     if metadata_option is not None:provenance['qualified_metadata_reference']=metadata_option.report()
     if args.prefix_copy_manifest is not None:provenance['original_prefix_copy']=pin(args.prefix_copy_manifest)
@@ -923,7 +963,7 @@ def main(argv=None):
         Capture._original_plan_policy=OriginalFacingGroupPlanner
     if args.cooperative_memory:
         from resource_safety import require_released_hold
-        if construction_profile_option(require_released_hold()):
+        if construction_profile_option(require_released_hold(raw_a0)):
             Capture._construction_profile_path=args.out/'CONSTRUCTION_PROFILE.json'
     executed_sources=ExecutedHelperWitness(pins)
     def verify(stage):
@@ -948,14 +988,16 @@ def main(argv=None):
             materials_getter=lambda:bpy.data.materials,main_identity=identity,max_trees=4096)
     metadata_finish=None if metadata_option is None else MetadataFinalizer(metadata_option,
         Path(args.start_token).parent/'QUALIFIED_METADATA.json',images_factory=metadata_images)
+    selected_phase_factory=partial(PhaseExporter,encoder=encode) if args.original_facing_groups else PhaseExporter
+    if raw_mode is not None:selected_phase_factory=raw_mode.phase_factory(encode)
     driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow',**shadow_options),
-        phase_factory=partial(PhaseExporter,encoder=encode) if args.original_facing_groups else PhaseExporter,
+        phase_factory=selected_phase_factory,
         verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
         pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,
         cleanup_progress=cleanup_progress,**options)
-    failure=None
+    failure=None;raw_recorded=None
     try:
         if metadata_option is not None:
             loadout=sys.modules['loadout']
@@ -966,13 +1008,19 @@ def main(argv=None):
                 native_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py',image_path=FROZEN/'image_reuse.py')
         result=driver.run(args.max_phases)
     except BaseException as error:
-        failure=error;raise
+        failure=error
+        if raw_mode is not None and raw_mode.recorded(error):raw_recorded=error
+        else:raise
     finally:
         if metadata_finish is not None:
             try:metadata_finish()
             except BaseException as cleanup:
                 if failure is not None:raise BaseExceptionGroup('Action and metadata cleanup failed',[failure,cleanup])
                 raise
+    if raw_recorded is not None:
+        certificate=raw_mode.finish_worker(raw_recorded,driver,args.start_token,prefix_state)
+        print('## RAW diagnostic worker cleaned; parent process/Job closure pending',certificate,flush=True)
+        return certificate
     print('## FAST finite action window',args.action,result['phase_begin'],result['phase_end'],flush=True)
 
 

@@ -1,0 +1,658 @@
+"""Finite real raw-owner entry; inert without exact --execute + future HOLD.
+
+Derived ownership from original_phase_controller and qualified retained sleeper
+primitives. The parent owns ONE outer Job; normal inner Supervisor owns its ONE
+inner Job and keeps close-first finally. No duplicate/inherited Job handle exists.
+Only A0 then optionally closed A1, no retry, 24/48 films, no phase/quality credit.
+"""
+import argparse
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import math
+import os
+from pathlib import Path
+import subprocess
+import shutil
+import sys
+import time
+import uuid
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from raw_float_mode import PairController, load_pinned_module, need, parsed, pin, pinned, publish, read_regular
+
+GIB = 2**30
+LIMITS = dict(producerJobBytes=6*GIB, producerResidentBytes=4*GIB, outerJobBytes=7*GIB,
+    outerProcessBytes=6*GIB, controlPrivateBytes=GIB//4, outerResidentForecastBytes=17*GIB//4,
+    outerCommitForecastBytes=7*GIB, liveFloorBytes=4*GIB, burstBytes=GIB//4,
+    cpuMask=20480, cpuCount=2, maximumCaptures=2, maximumRetries=0,
+    workerSeconds=300, cleanupInsideWorkerSeconds=60, outerSeconds=840,
+    preSTARTAckSeconds=2, pulseAgeSeconds=2, gpuIntervalSeconds=1,
+    gpuQuerySeconds=1, gpuNoAckSeconds=2, gpuStartupFreeMiB=8192, gpuLiveFreeMiB=2048,
+    maximumMembers=8, maximumRetainedIdentities=64, maximumOutputBytes=256*1024**2)
+LIMITS.update(maximumOutputEntries=512, maximumAllocatedOutputUpperBoundBytes=GIB)
+OUTER_ENVELOPE = dict(schema="cat-raw-float-outer-owner-envelope/1", limits=LIMITS,
+    scope="One finite independent parent Job around the unchanged six-GiB producer role")
+
+
+# GPU reader extracted verbatim from the preserved original phase controller.
+# Provenance and exact function hashes are in the materialization manifest.
+def gpu_sample(timeout=3):
+    result=subprocess.run([str(Path(os.environ['SystemRoot'])/'System32/nvidia-smi.exe'),
+        '--query-gpu=name,memory.total,memory.free,utilization.gpu','--format=csv,noheader,nounits'],
+        capture_output=True,text=True,timeout=timeout,
+        creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+    need(result.returncode==0 and len(result.stdout)<4096 and len(result.stderr)<4096,'Bounded GPU preflight failed')
+    rows=[row.split(',') for row in result.stdout.splitlines() if row.strip()]
+    need(len(rows)==1 and len(rows[0])==4,'One expected GPU required')
+    name,total,free,util=[v.strip() for v in rows[0]]
+    need(name=='NVIDIA GeForce RTX 3080 Ti' and 0<=int(free)<=int(total) and 0<=int(util)<=100,
+        'Unsupported or incoherent GPU sample: '+repr(rows))
+    return dict(name=name,totalMiB=int(total),freeMiB=int(free),utilizationPercent=int(util))
+
+def sources(scope, safety):
+    hold = safety.require_released_hold()
+    need(scope["schema"] == "cat-raw-float-owned-entry-scope/1" and scope["limits"] == LIMITS
+         and hold.get("rawFloatOuterEnvelope") == OUTER_ENVELOPE
+         and scope["owner"] == hold.get("rawFloatOwner") and hold.get("rawFloatWitness") == scope["rawAuthority"]
+         and scope["sourceRef"] == hold.get("authoritySource") == hold.get("runtimeSourceRef") == hold.get("actorSourceRef")
+         and scope["owner"]["entry"] == pin(__file__), "Exact separately released raw owner scope")
+    need(set(scope["owner"]) == {"entry","lease","supervisor","ownedNative"},
+         "Exact pinned retained owner source domain")
+    need(hold.get("originalFacingGroups") is True and hold.get("actionReadback") is True
+         and hold.get("residentWindow")==dict(action="lance_walk",maxPhases=1)
+         and hold.get("cyclesConcurrentStatesFactor")=="0.25"
+         and os.environ.get("CYCLES_CONCURRENT_STATES_FACTOR")=="0.25",
+         "Exact original one-phase/readback and bounded native Cycles scheduling")
+    need(type(scope["captures"]) is int and 1 <= scope["captures"] <= 2
+         and type(scope["sourcePins"]) is list and 1 <= len(scope["sourcePins"]) <= 256,
+         "Finite source/capture domain")
+    total = 0
+    for row in scope["sourcePins"]:
+        total += row["bytes"]
+        need(total <= 64*1024**2, "Bounded source bookend domain; no full asset-tree hashing")
+        pinned(row, 16*1024**2)
+    for row in scope["owner"].values():
+        pinned(row, 256*1024)
+    return hold
+
+
+class RetainedOuterMembers:
+    """Actual complete bounded Job census, with process-only retained proofs.
+
+    No image-name filter or guessed process tree is used. Every reported member
+    must have exact creation identity and exact membership in the anonymously
+    created Job whose sole handle stays here. New identities are bounded; churn
+    during a census refuses success. Transient members need not be invented from
+    a later process list: retirement also requires a fresh empty native Job list.
+    """
+    def __init__(self, native, api, job, watchdog):
+        self.native, self.api, self.job = native, api, job
+        self.proofs = {}
+        self.last = ()
+        self.closed = False
+        self.watchdog = watchdog
+        self.terminal_after_close = None
+
+    def capture(self):
+        need(self.watchdog.heartbeat() is None, "Independent outer progress watchdog")
+        for attempt in range(3):
+            value = self._capture_once()
+            if value is not None:
+                return value
+        raise RuntimeError("Complete outer membership did not stabilize within three bounded observations")
+
+    def _capture_once(self):
+        before = self.job.members_snapshot()
+        need(before["querySeconds"] <= .5, "Slow outer Job census")
+        pids = tuple(self.job.members_from_snapshot(before))
+        need(len(pids) <= LIMITS["maximumMembers"] and len(pids) == len(set(pids)), "Complete unique outer Job set")
+        current = []
+        for pid in pids:
+            need(self.watchdog.heartbeat() is None, "Outer census progress watchdog")
+            matches = [p for key, p in self.proofs.items() if key[0] == pid and p.handle is not None]
+            need(len(matches) <= 1, "Ambiguous retained PID identity")
+            if matches:
+                proof = matches[0]
+                need(self.api.identity(proof.handle) == proof.identity, "Retained Job member identity changed")
+            else:
+                need(len(self.proofs) < LIMITS["maximumRetainedIdentities"], "Retained identity limit")
+                handle = self.api.api.OpenProcess(0x100000 | 0x1000, False, pid)
+                need(handle, "Open only a reported outer Job member")
+                proof = self.native.RetainedProcess(self.api, handle, None, {})
+                try:
+                    proof.identity = self.api.identity(handle)
+                    proof.record["identity"] = dict(proof.identity)
+                    need(proof.identity["pid"] == pid, "Opened member PID differs")
+                    key = pid, proof.identity["creationFileTime"]
+                    need(key not in self.proofs, "Duplicate retained identity")
+                    self.proofs[key] = proof
+                except BaseException:
+                    proof.close()
+                    raise
+            member = self.api.member(proof.handle, self.job.handle)
+            need(member or (proof.record.get("exactOuterMember") is True and proof.poll() is not None),
+                 "Member escaped exact outer Job without positive retained exit proof")
+            if member: proof.record["exactOuterMember"] = True
+            current.append(proof)
+        after = self.job.members_snapshot()
+        need(after["querySeconds"] <= .5, "Slow final outer Job census")
+        final = tuple(self.job.members_from_snapshot(after))
+        if final != pids:
+            for pid in set(pids)-set(final):
+                need(any(p.identity["pid"] == pid and p.record.get("exactOuterMember") is True
+                         and p.poll() is not None for p in self.proofs.values()),
+                     "Disappeared member lacks exact retained exit proof")
+            return None  # New complete set is rebound, never a guessed subset.
+        self.last = pids
+        return tuple(current)
+
+    def contains(self, identity):
+        return any(p.identity == identity and p.identity["pid"] in self.last
+                   and p.poll() is None for p in self.proofs.values())
+
+    def finish(self, controller):
+        """Retain through signaled identity proof, close proofs, then query empty.
+
+        Process proof handles are never a second Job handle. Failed close/exit/
+        empty census refuses the pair, even if ordinary worker output exists.
+        """
+        self.capture()
+        deadline = time.perf_counter()+2.
+        exits = []
+        errors = []
+        for proof in self.proofs.values():
+            try:
+                while proof.poll() is None:
+                    need(self.watchdog.heartbeat() is None and time.perf_counter() < deadline,
+                         "Finite independent retained-member wait")
+                    time.sleep(.025)
+                code = proof.poll()
+                exits.append(dict(identity=dict(proof.identity), exitCode=code, signaled=True, identityExact=True))
+            except BaseException as error: errors.append(repr(error))
+        # The created controller handle is independent from census proof handles.
+        try:
+            need(controller.poll() is not None, "Created controller must signal")
+            controller.close()
+        except BaseException as error: errors.append(repr(error))
+        for proof in self.proofs.values():
+            try: proof.close()
+            except BaseException as error: errors.append(repr(error))
+        self.closed = not errors
+        need(not errors, "Retained member retirement refused: " + repr(errors))
+        snapshot = self.job.members_snapshot()
+        need(snapshot["querySeconds"] <= .5 and self.job.members_from_snapshot(snapshot) == [],
+             "Actual outer Job is not empty after retained identities retired")
+        return dict(processHandleSignalled=True, jobMembersAbsent=True,
+                    exactMemberExits=exits, emptyJobSnapshot=snapshot, proofHandlesClosed=True)
+
+    def close(self):
+        errors = []
+        deadline = time.perf_counter()+1.5
+        for proof in self.proofs.values():
+            if proof.handle is not None:
+                if self.terminal_after_close is None and proof.record.get("exactOuterMember") is True:
+                    try: proof.wait(max(0,int((deadline-time.perf_counter())*1000)))
+                    except BaseException as error: errors.append("Retained member exit: "+repr(error))
+                try: proof.close()
+                except BaseException as error: errors.append(repr(error))
+        self.closed = not errors
+        need(not errors, "Member proof close errors: " + repr(errors))
+
+    def wait_after_original_close(self, milliseconds=1500):
+        """Positive terminal proof for EVERY previously retained exact member.
+
+        Cancellation must close the sole original Job first. No Job query is
+        legal here: its handle is gone. A single shared deadline bounds the
+        complete roster; later members receive only the remaining time. The
+        result proves the held roster signaled, not a new post-close census.
+        Proof handles remain owned until independent close attempts in finally.
+        """
+        need(type(milliseconds) is int and 0 < milliseconds <= 1500,
+             "One bounded retained-roster retirement deadline")
+        need(self.job.handle is None and self.job.record.get("closeSucceeded") is True,
+             "Close sole original Job before retained terminal waits")
+        need(self.terminal_after_close is None and self.proofs,
+             "One terminal proof for a nonempty retained roster")
+        frozen = tuple(sorted(self.proofs.items()))
+        deadline = time.perf_counter()+milliseconds/1000.
+        rows = []
+        for key, proof in frozen:
+            expected = dict(pid=key[0], creationFileTime=key[1])
+            row = dict(expectedIdentity=expected, complete=False)
+            try:
+                need(proof.record.get("exactOuterMember") is True and proof.handle is not None
+                     and proof.identity == expected, "Exact retained membership/identity proof required")
+                row["identityBeforeWait"] = self.api.identity(proof.handle)
+                need(row["identityBeforeWait"] == expected, "Retained identity changed before terminal wait")
+                remaining = max(0, int((deadline-time.perf_counter())*1000))
+                row["waitBudgetMilliseconds"] = remaining
+                row["exitCode"] = proof.wait(remaining)
+                row["identityAfterWait"] = self.api.identity(proof.handle)
+                need(row["identityAfterWait"] == expected and type(row["exitCode"]) is int
+                     and proof.record.get("signaled") is True and proof.record.get("identityExact") is True,
+                     "Positive retained PID/creation/exit proof required")
+                row.update(waitReturned=True, signaled=True, identityExact=True, complete=True)
+            except BaseException as error:
+                row["error"] = repr(error)
+            rows.append(row)
+        within_deadline = time.perf_counter() <= deadline
+        result = dict(schema="cat-raw-retained-terminal-after-close/1",
+            originalJobClosed=True, closedJobQueried=False, sharedDeadlineMilliseconds=milliseconds,
+            frozenRoster=[dict(pid=key[0], creationFileTime=key[1]) for key, _ in frozen],
+            retainedCount=len(frozen), terminalMembers=rows,
+            withinSharedDeadline=within_deadline,
+            complete=within_deadline and len(rows)==len(frozen) and all(row["complete"] for row in rows))
+        self.terminal_after_close = result
+        return result
+
+
+def fresh_host(api, *, admission=False, owned=()):
+    sample = api.sample(owned)
+    need(sample["osProcessCount"] >= 100, "Full-host native counter scope required")
+    floor = LIMITS["liveFloorBytes"]
+    need(min(sample["availablePhysical"], sample["processAvailableCommit"], sample["systemAvailableCommit"]) >= floor,
+         "Independent outer host live floor")
+    if admission:
+        need(sample["availablePhysical"] >= floor+LIMITS["outerResidentForecastBytes"]+LIMITS["burstBytes"]
+             and min(sample["processAvailableCommit"], sample["systemAvailableCommit"])
+             >= floor+LIMITS["outerCommitForecastBytes"]+LIMITS["burstBytes"],
+             "Full outer7GiB/4.25GiB admission, no resident credit")
+    return sample
+
+
+def root_host_preflight(record):
+    """Same explicit full-host proof contract used by the qualified tiny owner.
+
+    Proves the parent's initial launch namespace/absence; current same-parent
+    native memory/conflict samples remain mandatory throughout both captures.
+    """
+    proof=parsed(pinned(record,16384))
+    observed=datetime.fromisoformat(proof["observedUtc"].replace("Z","+00:00"))
+    need(proof.get("schema")=="live-stress-full-host-preflight/1" and proof.get("scope")=="full-host"
+         and proof.get("collection")=="require_escalated-read-only" and proof.get("gameProcesses")==[]
+         and proof.get("conflictingActors")==[] and type(proof.get("processCount")) is int
+         and proof["processCount"]>=100 and observed.tzinfo is not None
+         and 0 <= (datetime.now(timezone.utc)-observed).total_seconds() <= 60,
+         "Fresh independent Root full-host launch proof required")
+
+
+def output_budget(scope, run_root):
+    """Only three fresh owned output trees, never original assets or art inputs.
+
+    The 1MiB-per-entry rounding is deliberately conservative on both C: and D:;
+    it is an upper bound, not a report of measured NTFS allocation or ownership.
+    No full-tree hash/copy occurs. Fail before unbounded enumeration is possible.
+    """
+    roots = [Path(run_root),Path(scope["paths"]["bank"]),Path(scope["paths"]["scratch"])]
+    entries=logical=allocated_upper=0
+    for root in roots:
+        root=root.resolve()
+        existing=root
+        while not existing.exists():existing=existing.parent
+        reserve=(200 if existing.drive.upper()=="C:" else 20)*GIB
+        need(shutil.disk_usage(existing).free >= reserve+GIB, "Owned output volume working reserve")
+        pending=[root] if root.exists() else []
+        while pending:
+            parent=pending.pop()
+            with os.scandir(parent) as scan:
+                for row in scan:
+                    entries+=1
+                    need(entries<=512,"Bounded owned-output entry count")
+                    info=row.stat(follow_symlinks=False)
+                    need(not row.is_symlink() and not getattr(info,"st_file_attributes",0)&0x400,
+                         "Owned output acquired a reparse entry")
+                    if row.is_dir(follow_symlinks=False):
+                        pending.append(Path(row.path));allocated_upper+=2**20
+                    else:
+                        logical+=info.st_size
+                        allocated_upper+=max(1,(info.st_size+2**20-1)//2**20)*2**20
+                    need(logical<=256*1024**2 and allocated_upper<=GIB,"Owned raw output bound")
+    return dict(entries=entries,logicalBytes=logical,allocated1MiBUpperBound=allocated_upper)
+
+
+def inner_acknowledgement(root, nonce, controller, renderer,authority_pin=None):
+    value = parsed(read_regular(root / "INNER_OWNER_FINISHED.json", 16384))
+    need(value["schema"] == "cat-raw-float-inner-owner-finished/1" and value["nonce"] == nonce
+         and value["controller"] == controller and value["renderer"] == renderer
+         and value["existingInnerCleanupFinished"] is True,
+         "Exact current inner cleanup acknowledgement required")
+    report = parsed(pinned(value["supervision"]))
+    need(Path(value["supervision"]["path"]) == root/"supervisor/SUPERVISION.json"
+         and report["pid"] == renderer["pid"] and report["ownedJobCloseCompleted"] is True
+         and report["cleanupErrors"] == [], "Actual current inner owner cleanup proof required")
+    if authority_pin is not None:
+        receipt=value["rawA0Authority"]
+        need(receipt["complete"] is True and receipt["proofHandleClosed"] is True
+             and receipt["authority"]==authority_pin and receipt["role"]=="controller"
+             and receipt["process"]==controller and receipt["consumed"]==["inner-job","START"],
+             "Current typed controller authority acknowledgement required")
+        pinned(receipt["claim"],16384)
+    return value
+
+
+class GuardianPulse:
+    """The actual parent's bounded current-participant progress check."""
+    def __init__(self, root, nonce, controller, renderer, now):
+        self.root, self.nonce, self.controller, self.renderer = Path(root), nonce, controller, renderer
+        self.sequence, self.last_progress, self.last_now = 0, now, now
+
+    def observe(self, now):
+        need(type(now) in (int, float) and math.isfinite(now) and now >= self.last_now, "Independent owner clock regressed")
+        self.last_now = now
+        path = self.root / "INNER_PULSE.json"
+        if path.exists():
+            pulse = parsed(read_regular(path, 4096))
+            need(pulse["nonce"] == self.nonce and pulse["controller"] == self.controller
+                 and pulse["renderer"] == self.renderer and type(pulse["sequence"]) is int
+                 and pulse["sequence"] >= self.sequence and type(pulse["measuredAt"]) in (int,float)
+                 and math.isfinite(pulse["measuredAt"]) and 0 <= now-pulse["measuredAt"] <= 2.,
+                 "Fresh exact independent Supervisor pulse")
+            if pulse["sequence"] > self.sequence:
+                self.sequence, self.last_progress = pulse["sequence"], now
+        need(now-self.last_progress <= 2., "Inner native/control path stopped making progress")
+
+
+def inner(args, scope, safety, check):
+    from action_pilot import FiniteBankCapability, ResidentWindow
+    from raw_float_owner_lease import RawGuardianLease
+    from supervise import PilotSupervisor
+    need(Path(PilotSupervisor.__init__.__code__.co_filename).resolve()
+         == Path(scope["owner"]["supervisor"]["path"]).resolve(), "Actual pinned Supervisor owner extension")
+    check()
+    descriptor = Path(args.descriptor).resolve()
+    deadline = time.perf_counter()+2.
+    while not descriptor.exists():
+        need(time.perf_counter() < deadline, "Actual guardian descriptor expired")
+        time.sleep(.025)
+    value = parsed(read_regular(descriptor, 16384))
+    lease = RawGuardianLease(descriptor, safety=safety, scope=scope, source_check=check)
+    authority=getattr(safety,"authority",None)
+    try:
+        attempt = descriptor.parent
+        paths = dict(scope["paths"])
+        paths["bank"] = str(Path(paths["bank"]) / value["captureLabel"])
+        paths["scratch"] = str(Path(paths["scratch"]) / value["captureLabel"])
+        paths["out"] = str(attempt / "supervisor/worker")
+        cap = FiniteBankCapability(attempt / "supervisor", **paths, source_ref=scope["sourceRef"],
+            action="lance_walk", max_phases=1, action_readback=True, cooperative_memory=True,
+            resident_window=ResidentWindow("lance_walk", 1), original_facing_groups=True,
+            raw_float_witness_spec=Path(value["spec"]["path"]),raw_a0_authority=authority)
+        pilot = PilotSupervisor(attempt / "supervisor", Path(scope["rawAuthority"]["worker"]["path"]), cap.args,
+            job_gib=6, resident_gib=4, timeout=300, blender_threads=2, cycles_allocation_log=True,
+            bank_capability=cap, adaptive_memory=True, raw_guardian=lease,raw_a0_authority=authority)
+        report = pilot.run_pilot()
+        lease.finish(report)
+        need(report["exitCode"] == 0 and report["cleanupErrors"] == [] and not report["reason"]
+             and not report["error"], "Existing renderer Supervisor refused diagnostic completion")
+    finally:
+        try:lease.close()
+        finally:
+            if authority is not None:authority.close()
+
+
+def capture(index, *, args, scope, safety, native, api, check, pair, previous):
+    label = ("A0", "A1")[index]
+    authority=getattr(safety,"authority",None)
+    if authority is not None:need(index==0 and scope["captures"]==1,"Explicit authority permits only one fresh A0")
+    root = Path(args.run_root).resolve() / label
+    need(not root.exists(), "Fresh unique raw capture; no retries")
+    check()
+    fresh_host(api, admission=True)
+    gpu = gpu_sample(timeout=1.)
+    need(gpu["freeMiB"] >= LIMITS["gpuStartupFreeMiB"], "Existing GPU startup reserve")
+    root.mkdir()
+    (root / "temp").mkdir()
+    spec = deepcopy(scope["specTemplate"])
+    spec.update(captureLabel=label, priorClosedProof=previous, expectedPlanSha256=None, expectedTargetStates=None)
+    if index:
+        prior = parsed(pinned(previous))
+        spec.update(expectedPlanSha256=prior["planSha256"], expectedTargetStates=prior["targetStates"])
+    if authority is None:
+        publish(root / "SPEC.json", spec)
+        spec_pin=pin(root/"SPEC.json",32768)
+    else:
+        spec_pin=authority.spec_pin
+        need(parsed(pinned(spec_pin))==spec,"Pre-materialized approved A0 spec must match exactly")
+    pair.begin(label, spec_pin)
+    job = process = members = cancellation = watchdog = None
+    reason = None
+    gpu_pending = None
+    gpu_acknowledged_at = None
+    progress = None
+    ready = None
+    gpu_samples = []
+    began = time.perf_counter()
+    cleanup_errors = []
+    try:
+        # Reuse qualified retained create/assign-before-resume/terminate/close.
+        # Root launches this parent with mask20480; no new affinity algorithm.
+        if authority is not None:authority.consume("outer-job")
+        job = native.OwnedRunJob(api, native.RunLimits(7*GIB, 6*GIB, 2))
+        need(job.usage()["affinity"] == 20480 and not job.usage()["flags"] & 0x1800,
+             "Outer Job must preserve two physical cores and forbid all breakaway")
+        cancellation = safety.OwnedJobCancellation(job.close)
+        watchdog = safety.ProgressWatchdog(cancellation, began+300., clock=time.perf_counter)
+        watchdog.start()  # Independent from both inner controller and parent native calls.
+        argv = [str(Path(sys.executable).resolve()), "-I", "-B", "-X",
+            "pycache_prefix="+str(Path(args.run_root).resolve()/"empty-pycache"), str(Path(__file__).resolve()),
+            "--execute", "--scope", str(args.scope), "--scope-sha", args.scope_sha,
+            "--hold-sha", args.hold_sha, "--run-root", str(args.run_root), "--descriptor", str(root/"OWNER.json")]
+        if authority is not None:
+            argv.extend(("--raw-a0-authority",authority.authority_pin["path"],"--raw-a0-sha",authority.authority_pin["sha256"]))
+            authority.consume("controller-spawn")
+        process = api.spawn_suspended(argv, root, job)
+        parent = api.identity(api.api.GetCurrentProcess())
+        nonce = authority.nonce if authority is not None else uuid.uuid4().hex
+        publish(root / "OWNER.json", dict(schema="cat-raw-float-outer-descriptor/1", sourceRef=scope["sourceRef"],
+            captureLabel=label, nonce=nonce, parent=parent, controller=process.identity, spec=spec_pin))
+        members = RetainedOuterMembers(native, api, job, watchdog)
+        import supervise
+        need(pin(supervise.__file__) == scope["owner"]["supervisor"], "Actual pinned parent Supervisor helper")
+        legacy = supervise.legacy
+        windows = legacy.Windows()
+        next_gpu = next_sources = 0.
+        while process.poll() is None:
+            tick = time.perf_counter()
+            need(watchdog.heartbeat() is None, "Independent outer owner stopped")
+            need(tick-began < LIMITS["workerSeconds"], "Independent raw capture deadline")
+            current = members.capture()
+            fresh_host(api, owned=current)
+            controller_memory = api.sample((process,))
+            need(controller_memory["ownedPrivate"] <= LIMITS["controlPrivateBytes"], "Controller private cap")
+            if tick >= next_sources:
+                check();output_budget(scope,args.run_root);next_sources = tick+1.
+            # Existing full-host conflict reader, excluding ONLY exact Job members.
+            processes = [(pid, name) for pid, name in windows.processes() if pid not in members.last]
+            need(not legacy.conflicts(processes, None), "Game or unrelated renderer appeared")
+            ready_path = root / "INNER_READY.json"
+            if ready is None and ready_path.exists():
+                ready = parsed(read_regular(ready_path, 16384))
+                need(ready["nonce"] == nonce and ready["controller"] == process.identity
+                     and ready["descriptor"] == pin(root / "OWNER.json",16384)
+                     and ready["sourceRef"] == scope["sourceRef"] and ready["captureLabel"] == label
+                     and ready["preSTART"] is True and ready["innerJobLimitBytes"] == 6*GIB
+                     and members.contains(ready["renderer"]), "Exact live renderer must belong to retained outer set")
+                fresh_host(api, admission=True)
+                publish(root / "OUTER_ADMITTED.json", dict(schema="cat-raw-float-outer-admitted/1", nonce=nonce,
+                    ready=pin(ready_path), renderer=ready["renderer"], controller=process.identity,
+                    parent=parent, fullMembershipRetained=True))
+                progress = GuardianPulse(root, nonce, process.identity, ready["renderer"], tick)
+            if ready is not None:
+                progress.observe(tick)
+            else:
+                need(tick-began < 15., "Controller preSTART setup deadline")
+            if tick >= next_gpu:
+                try:
+                    sample = gpu_sample(timeout=1.)
+                    gpu_samples.append(dict(measuredAt=tick, **sample)); gpu_samples[:] = gpu_samples[-4:]
+                    bad_gpu = sample["freeMiB"] < 2048
+                except Exception:
+                    bad_gpu = True
+                next_gpu = time.perf_counter()+1.
+                if bad_gpu and gpu_pending is None:
+                    gpu_pending = time.perf_counter()
+                    need(ready is not None, "GPU reserve refused before renderer readiness")
+                    publish(root / "GPU_RELEASE_REQUEST.json", dict(schema="cat-raw-float-gpu-release/1", nonce=nonce,
+                        controller=process.identity, renderer=ready["renderer"], reason="owned-raw-gpu-reserve"))
+            if gpu_pending is not None:
+                # Existing worker+Supervisor cleanup must ACK; a file alone does
+                # not retire resources. If blocked, cancel the exact outer Job.
+                if (root / "INNER_OWNER_FINISHED.json").exists():
+                    need(ready is not None, "No cleanup acknowledgement before current renderer binding")
+                    inner_acknowledgement(root, nonce, process.identity, ready["renderer"],
+                        authority.authority_pin if authority is not None else None)
+                    if gpu_acknowledged_at is None: gpu_acknowledged_at = time.perf_counter()
+                    need(time.perf_counter()-gpu_acknowledged_at < 2., "Acknowledged controller still failed to retire")
+                else:
+                    need(time.perf_counter()-gpu_pending < 2., "GPU STOP cleanup acknowledgement expired")
+            time.sleep(max(0., .1-(time.perf_counter()-tick)))
+        need(process.wait(0) == 0 and ready is not None and gpu_pending is None,
+             "Only natural clean worker completion qualifies A0/A1")
+        finished = inner_acknowledgement(root, nonce, process.identity, ready["renderer"],
+            authority.authority_pin if authority is not None else None)
+        if authority is not None:
+            inner_proof=finished["rawA0Authority"]
+            need(inner_proof["complete"] is True and inner_proof["proofHandleClosed"] is True
+                 and inner_proof["authority"]==authority.authority_pin and inner_proof["role"]=="controller"
+                 and inner_proof["process"]==process.identity and inner_proof["consumed"]==["inner-job","START"],
+                 "Actual controller authority retirement proof")
+            pinned(inner_proof["claim"],16384)
+        check()
+        output_budget(scope,args.run_root)
+        closure = members.finish(process)
+        closure.update(gpuMonitorJoined=True, sourcePinsUnchanged=True, pid=ready["renderer"]["pid"],
+                       gpuObservationMode="synchronous timeout-bounded queries; no monitor thread")
+        cancellation.close()
+        need(cancellation.completed and cancellation.error is None and watchdog.reason is None,
+             "Existing idempotent outer Job cancellation/closure must complete")
+        need(job.record["closeSucceeded"] is True, "Original outer Job handle closure required")
+        need(watchdog.stop(), "Independent outer watchdog must join before parent certificate")
+        worker_pin = pin(root / "supervisor/worker/RAW_WORKER_CLEANED.json")
+        if authority is not None:
+            worker=parsed(pinned(worker_pin))
+            receipt=worker["rawA0Authority"]
+            need(receipt["complete"] is True and receipt["proofHandleClosed"] is True
+                 and receipt["role"]=="worker" and receipt["authority"]==authority.authority_pin
+                 and receipt["process"]==ready["renderer"] and receipt["parent"]==process.identity
+                 and receipt["consumed"]==["capture"],"Actual worker authority retirement proof")
+            pinned(receipt["claim"],16384)
+        proof = pair.close(worker_pin, finished["supervision"], closure, root/"RAW_CLOSED.json")
+        publish(root/"OWNER_RESULT.json", dict(complete=True, label=label, proof=proof,
+            job=job.record, closure=closure, gpuLastSamples=gpu_samples, qualityCredit=False,
+            exportPhaseCommitted=False, full45minuteQualified=False))
+        return proof
+    except BaseException as error:
+        reason = repr(error)
+        pair.reject()
+        if cancellation is not None:
+            cancellation.close()  # Exact existing one-shot owner; no PID/name termination.
+        raise
+    finally:
+        # Kill-on-close precedes logs/proof closes even if census/native wait
+        # itself failed. Parent is independent from the child controller.
+        if cancellation is not None:
+            cancellation.close()
+            if not cancellation.completed or cancellation.error is not None:
+                cleanup_errors.append("outer close: "+str(cancellation.error))
+        elif job is not None and job.handle is not None:
+            try: job.close()
+            except BaseException as cleanup: cleanup_errors.append("outer close: "+repr(cleanup))
+        if watchdog is not None:
+            try:
+                need(watchdog.stop(), "Independent outer watchdog join failed")
+            except BaseException as cleanup: cleanup_errors.append("outer watchdog: "+repr(cleanup))
+        if members is not None:
+            if reason is not None and cancellation is not None and cancellation.completed and cancellation.error is None:
+                try:
+                    terminal = members.wait_after_original_close()
+                    need(terminal["complete"], "Not every retained member supplied positive terminal proof")
+                except BaseException as cleanup: cleanup_errors.append("member terminal proof: "+repr(cleanup))
+        if process is not None and process.handle is not None:
+            wait_ms=0 if members is not None and members.terminal_after_close is not None else 1500
+            try: process.wait(wait_ms)
+            except BaseException as cleanup: cleanup_errors.append("controller exit: "+repr(cleanup))
+            try: process.close()
+            except BaseException as cleanup: cleanup_errors.append("controller proof: "+repr(cleanup))
+        if members is not None:
+            try: members.close()
+            except BaseException as cleanup: cleanup_errors.append("member proofs: "+repr(cleanup))
+        if reason is not None:
+            publish(root/"OWNER_FAILURE.json", dict(complete=False, reason=reason, cleanupErrors=cleanup_errors,
+                job=job.record if job else None,
+                retainedTerminalProof=members.terminal_after_close if members else None,
+                qualityCredit=False, full45minuteQualified=False))
+        need(not cleanup_errors, "Actual raw owner cleanup refused: "+repr(cleanup_errors))
+
+
+def main():
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--scope", type=Path, required=True)
+    parser.add_argument("--scope-sha", required=True)
+    parser.add_argument("--hold-sha", required=True)
+    parser.add_argument("--run-root", type=Path, required=True)
+    parser.add_argument("--descriptor", type=Path)
+    parser.add_argument("--raw-a0-authority",type=Path)
+    parser.add_argument("--raw-a0-sha")
+    args = parser.parse_args()
+    need(args.execute and sys.flags.isolated and sys.flags.dont_write_bytecode and not sys.flags.optimize,
+         "Exact explicit -I -B raw owner entry; no default execution")
+    need(sys._xoptions.get("pycache_prefix") == str(args.run_root.resolve()/"empty-pycache")
+         and not (args.run_root.resolve()/"empty-pycache").exists(), "Fresh absent owned source-cache prefix required")
+    import resource_safety as safety
+    if args.raw_a0_authority is None:
+        need(args.raw_a0_sha is None,"No partial or ambient A0 authority")
+        safety.require_released_hold()  # Old default path: canonical active HOLD still refuses.
+    else:
+        need(args.raw_a0_sha is not None and parsed(read_regular(safety.HOLD_PATH,32768)).get("active") is True,
+             "Explicit scoped A0 must preserve the canonical active HOLD")
+    need(pin(safety.HOLD_PATH)["sha256"] == args.hold_sha and pin(args.scope)["sha256"] == args.scope_sha,
+         "Exact external authority/scope pins")
+    scope = parsed(read_regular(args.scope, 128*1024))
+    authority=None
+    if args.raw_a0_authority is not None:
+        from raw_a0_authority import bind_current_authority,BoundA0Safety
+        authority=bind_current_authority(args.raw_a0_authority,args.raw_a0_sha,
+            role="controller" if args.descriptor is not None else "parent",source_ref=scope["sourceRef"],
+            run_root=args.run_root,nonce=scope["nonce"],spec_path=scope["a0Spec"]["path"],entry_path=__file__,owner=safety)
+        safety=BoundA0Safety(safety,authority)
+    original_hold = pin(safety.HOLD_PATH)
+    def check():
+        need(pin(safety.HOLD_PATH) == original_hold and pin(args.scope)["sha256"] == args.scope_sha,
+             "Raw authority changed")
+        sources(scope, safety)
+    check()
+    if args.descriptor is not None:
+        return inner(args, scope, safety, check)
+    root_host_preflight(scope["hostPreflight"])
+    root = args.run_root.resolve()
+    need(root.is_relative_to(Path(safety.HOLD_PATH).resolve().parents[2]/"_work")
+         and root != root.parent and not root.exists(), "Fresh actual owned raw run root")
+    output_roots=[root,Path(scope["paths"]["bank"]).resolve(),Path(scope["paths"]["scratch"]).resolve()]
+    need(all(not p.exists() for p in output_roots)
+         and all(a!=b and not a.is_relative_to(b) and not b.is_relative_to(a)
+                 for i,a in enumerate(output_roots) for b in output_roots[i+1:]),
+         "Fresh disjoint owned run/bank/scratch roots")
+    output_budget(scope,root)
+    native = load_pinned_module(scope["owner"]["ownedNative"], "cat_raw_owner_native_parent")
+    api = native.Native()
+    need(api.member(api.api.GetCurrentProcess(), None), "Independent Root guardian Job is required")
+    fresh_host(api, admission=True)
+    root.mkdir()
+    pair = PairController(scope["sourceRef"], scope["rawAuthority"])
+    accepted = []
+    began = time.perf_counter()
+    for index in range(scope["captures"]):
+        need(time.perf_counter()-began < 840., "Finite outer pair deadline")
+        accepted.append(capture(index, args=args, scope=scope, safety=safety, native=native, api=api,
+            check=check, pair=pair, previous=accepted[-1] if accepted else None))
+    check()
+    result=dict(complete=True, accepted=accepted, nativeCaptures=len(accepted),
+        maximumCaptures=2, maximumFilms=48, qualityCredit=False, exportPhaseCommitted=False,
+        full45minuteQualified=False)
+    if authority is not None:result["rawA0Authority"]=authority.retire_receipt()
+    publish(root/"PAIR_RESULT.json",result)
+
+
+if __name__ == "__main__": main()

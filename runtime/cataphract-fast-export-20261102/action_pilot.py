@@ -475,13 +475,22 @@ class FiniteBankCapability:
     def __init__(self,run_root,*,bank,out,scratch,cache,dll,build_manifest,python,source_ref,action,max_phases,
                  prefix_copy_manifest=None,verify_source=committed,action_readback=False,
                  cooperative_memory=False,closed_checkpoint_proof=None,metadata_oracle=None,resident_window=None,
-                 original_facing_groups=False):
+                 original_facing_groups=False,raw_float_witness_spec=None,raw_a0_authority=None):
+        self.raw_a0_authority=self._raw_a0_selection=raw_a0_authority
+        if raw_a0_authority is not None:resource_safety.require_released_hold(raw_a0_authority)
         need(type(source_ref) is str and re.fullmatch('[0-9a-f]{40}',source_ref),'Full committed source reference required')
         need(resident_window is None or type(resident_window)is ResidentWindow,'Typed resident window required')
         need(type(original_facing_groups)is bool and (not original_facing_groups or
              cooperative_memory is True and resident_window is not None and action_readback is True and action=='lance_walk'),
              'Original-facing groups require cooperative lance_walk resident readback')
         self.original_facing_groups=self._original_selection=original_facing_groups
+        self.raw_float_witness_spec=(Path(raw_float_witness_spec).resolve() if raw_float_witness_spec is not None else None)
+        self._raw_spec_selection=self.raw_float_witness_spec;self._raw_spec_pin=None
+        need(self.raw_float_witness_spec is None or (action=='lance_walk' and max_phases==1
+             and cooperative_memory is True and action_readback is True and original_facing_groups is True
+             and resident_window is not None and metadata_oracle is not None
+             and prefix_copy_manifest is None and closed_checkpoint_proof is None),
+             'Raw witness capability requires fresh original one-phase readback')
         self.resident_window=resident_window
         self._resident_ceiling=None
         if resident_window is None:
@@ -516,6 +525,12 @@ class FiniteBankCapability:
         if self.resident_window is not None:self.args+=('--resident-phase-commits',)
         if self.metadata_oracle is not None:self.args+=('--metadata-oracle',str(self.metadata_oracle))
         if self.original_facing_groups:self.args+=('--original-facing-groups',)
+        if self.raw_float_witness_spec is not None:self.args+=('--raw-float-witness-spec',str(self.raw_float_witness_spec))
+        if raw_a0_authority is not None:
+            approval=raw_a0_authority.authority_pin
+            self.args+=('--raw-a0-authority',approval['path'],'--raw-a0-sha',approval['sha256'],
+                '--raw-a0-nonce',raw_a0_authority.nonce,'--raw-a0-run-root',raw_a0_authority.run_root)
+        self._raw_a0_args=self.args
 
     def _bank(self,driver,item):
         bank=self.paths['bank']
@@ -565,7 +580,28 @@ class FiniteBankCapability:
                     phase_end=min(done+self.maximum,item['phases']),file_domain=sorted(allowed)),files
 
     def validate(self,run_root,worker,args,budget,timeout):
-        hold=resource_safety.require_released_hold()
+        need(self.raw_a0_authority is self._raw_a0_selection,'A0 capability authority cannot change')
+        if self.raw_a0_authority is not None:need(self.args==self._raw_a0_args,'A0 worker argument snapshot cannot change')
+        hold=resource_safety.require_released_hold(self.raw_a0_authority)
+        if self.raw_a0_authority is not None:
+            need(self.raw_a0_authority.role=='controller' and self.action=='lance_walk' and self.maximum==1
+                 and self.raw_float_witness_spec==Path(self.raw_a0_authority.spec_pin['path']),
+                 'Exact one-A0 controller capability/spec required')
+        need(self.raw_float_witness_spec==self._raw_spec_selection,'Raw witness selection changed')
+        raw_flag='--raw-float-witness-spec'
+        need((self.raw_float_witness_spec is None and raw_flag not in self.args) or
+             (self.raw_float_witness_spec is not None and self.raw_float_witness_spec.is_relative_to(WORK)
+              and self.args.count(raw_flag)==1 and self.args[self.args.index(raw_flag)+1]==str(self.raw_float_witness_spec)),
+             'Raw witness spec differs from canonical capability arguments')
+        if self.raw_float_witness_spec is not None:
+            from raw_float_mode import authorize_spec
+            safety=resource_safety
+            if self.raw_a0_authority is not None:
+                from raw_a0_authority import BoundA0Safety
+                safety=BoundA0Safety(resource_safety,self.raw_a0_authority)
+            _,_,_,raw_pin=authorize_spec(self.raw_float_witness_spec,safety,self.source_ref)
+            need(self._raw_spec_pin is None or self._raw_spec_pin==raw_pin,'Raw witness spec changed during admission')
+            self._raw_spec_pin=raw_pin
         declared=hold.get('originalFacingGroups',False)
         need(type(self.original_facing_groups)is bool and self.original_facing_groups is self._original_selection
              and type(declared)is bool and declared is self.original_facing_groups,
@@ -616,6 +652,8 @@ class FiniteBankCapability:
         if self.original_facing_groups:
             sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
                 ('original_facing_group.py','hybrid_batch.py'))
+        if self.raw_a0_authority is not None:
+            sources.append(self.verify_source(HERE/'raw_a0_authority.py',self.source_ref))
         metadata_proof=None
         if self.metadata_oracle is not None:
             from metadata_option import MetadataOption

@@ -45,8 +45,15 @@ def load_work_envelope(hold):
     return WorkEnvelope.from_hold(hold)
 
 
-def require_released_hold():
-    """Missing, malformed, oversized or active records always prohibit work."""
+def require_released_hold(authority=None):
+    """Default active-HOLD refusal; explicit typed one-A0 admission is isolated."""
+    if authority is not None:
+        # Optional A0 is explicit object flow. No import, selector, environment
+        # lookup or different canonical-HOLD semantics on the default path.
+        from raw_a0_authority import RawA0Authority
+        if type(authority) is not RawA0Authority:
+            raise ResourceSafetyError('Exact typed one-A0 authority required')
+        return authority.checked_hold(HOLD_PATH, WorkEnvelope)
     try:
         with HOLD_PATH.open('rb') as stream:
             raw = stream.read(32769)

@@ -1,0 +1,344 @@
+"""Retained Win32 owned-run primitives; initially qualified only with sleepers.
+
+Layouts/ownership follow maintained native_safety_qualification.py and the
+compiler-capture resource envelope. Calls occur only on explicit construction.
+No PID-based termination, breakaway, inherited Job handles or unchecked close.
+"""
+import ctypes as C
+from ctypes import wintypes as W
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from dataclasses import dataclass
+
+CAP = 128 * 2**20
+GIB = 2**30
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message + ' (Win32=' + str(C.get_last_error()) + ')')
+    return value
+
+
+class BasicLimit(C.Structure):
+    _fields_ = [('processTime', C.c_longlong), ('jobTime', C.c_longlong), ('flags', W.DWORD),
+        ('minWS', C.c_size_t), ('maxWS', C.c_size_t), ('activeProcesses', W.DWORD),
+        ('affinity', C.c_size_t), ('priority', W.DWORD), ('scheduling', W.DWORD)]
+
+
+class IoCounters(C.Structure):
+    _fields_ = [(name, C.c_ulonglong) for name in ('readOps', 'writeOps', 'otherOps', 'readBytes', 'writeBytes', 'otherBytes')]
+
+
+class ExtendedLimit(C.Structure):
+    _fields_ = [('basic', BasicLimit), ('io', IoCounters)] + [(name, C.c_size_t) for name in
+        ('processMemory', 'jobMemory', 'peakProcessMemory', 'peakJobMemory')]
+
+
+class MemoryStatus(C.Structure):
+    _fields_ = [('length', W.DWORD), ('load', W.DWORD)] + [(name, C.c_ulonglong) for name in
+        ('totalPhys', 'availPhys', 'totalPage', 'availPage', 'totalVirtual', 'availVirtual', 'extended')]
+
+
+class ProcessMemory(C.Structure):
+    _fields_ = [('cb', W.DWORD), ('faults', W.DWORD)] + [(name, C.c_size_t) for name in
+        ('peakWS', 'ws', 'peakPaged', 'paged', 'peakNonpaged', 'nonpaged', 'pagefile', 'peakPagefile', 'private')]
+
+
+class Performance(C.Structure):
+    _fields_ = [('cb', W.DWORD)] + [(name, C.c_size_t) for name in
+        ('commitTotal', 'commitLimit', 'commitPeak', 'physicalTotal', 'physicalAvailable',
+         'systemCache', 'kernelTotal', 'kernelPaged', 'kernelNonpaged', 'pageSize')] + [
+        ('handles', W.DWORD), ('processes', W.DWORD), ('threads', W.DWORD)]
+
+
+class Native:
+    def __init__(self):
+        if os.name != 'nt':
+            raise RuntimeError('Windows qualification only')
+        self.api = C.WinDLL('kernel32', use_last_error=True)
+        signatures = {
+            'CreateJobObjectW': ([C.c_void_p, W.LPCWSTR], W.HANDLE),
+            'SetInformationJobObject': ([W.HANDLE, C.c_int, C.c_void_p, W.DWORD], W.BOOL),
+            'QueryInformationJobObject': ([W.HANDLE, C.c_int, C.c_void_p, W.DWORD, C.c_void_p], W.BOOL),
+            'AssignProcessToJobObject': ([W.HANDLE, W.HANDLE], W.BOOL),
+            'TerminateJobObject': ([W.HANDLE, W.UINT], W.BOOL),
+            'CloseHandle': ([W.HANDLE], W.BOOL),
+            'WaitForSingleObject': ([W.HANDLE, W.DWORD], W.DWORD),
+            'GetExitCodeProcess': ([W.HANDLE, C.POINTER(W.DWORD)], W.BOOL),
+            'GetProcessTimes': ([W.HANDLE] + [C.POINTER(W.FILETIME)] * 4, W.BOOL),
+            'GetProcessId': ([W.HANDLE], W.DWORD),
+            'GetCurrentProcess': ([], W.HANDLE),
+            'GetProcessAffinityMask': ([W.HANDLE, C.POINTER(C.c_size_t), C.POINTER(C.c_size_t)], W.BOOL),
+            'IsProcessInJob': ([W.HANDLE, W.HANDLE, C.POINTER(W.BOOL)], W.BOOL),
+            'OpenProcess': ([W.DWORD, W.BOOL, W.DWORD], W.HANDLE),
+            'ResumeThread': ([W.HANDLE], W.DWORD),
+            'TerminateProcess': ([W.HANDLE, W.UINT], W.BOOL),
+            'GlobalMemoryStatusEx': ([C.POINTER(MemoryStatus)], W.BOOL),
+            'K32GetProcessMemoryInfo': ([W.HANDLE, C.c_void_p, W.DWORD], W.BOOL),
+            'K32GetPerformanceInfo': ([C.c_void_p, W.DWORD], W.BOOL),
+        }
+        for name, (arguments, result) in signatures.items():
+            method = getattr(self.api, name)
+            method.argtypes, method.restype = arguments, result
+
+    def identity(self, handle):
+        values = [W.FILETIME() for _ in range(4)]
+        require(self.api.GetProcessTimes(handle, *[C.byref(v) for v in values]), 'Process creation identity unavailable')
+        pid = require(self.api.GetProcessId(handle), 'Retained process PID unavailable')
+        created = (values[0].dwHighDateTime << 32) | values[0].dwLowDateTime
+        require(created > 0, 'Zero process creation identity')
+        return {'pid': int(pid), 'creationFileTime': created}
+
+    def member(self, handle, job):
+        snapshot = self.member_snapshot(handle, job)
+        require(snapshot['querySucceeded'], 'Exact Job membership unavailable')
+        return snapshot['inJob']
+
+    def member_snapshot(self, handle, job):
+        value = W.BOOL()
+        C.set_last_error(0)
+        ok = bool(self.api.IsProcessInJob(handle, job, C.byref(value)))
+        error = C.get_last_error()
+        return dict(querySucceeded=ok, win32Error=error, inJob=bool(value.value) if ok else None)
+
+    def sample(self, processes=()):
+        began = time.perf_counter()
+        status, perf = MemoryStatus(), Performance()
+        status.length, perf.cb = C.sizeof(status), C.sizeof(perf)
+        require(self.api.GlobalMemoryStatusEx(C.byref(status)), 'Host memory query failed')
+        require(self.api.K32GetPerformanceInfo(C.byref(perf), C.sizeof(perf)), 'System commit query failed')
+        owned_ws = owned_private = 0
+        for process in processes:
+            row = ProcessMemory()
+            row.cb = C.sizeof(row)
+            require(self.api.K32GetProcessMemoryInfo(process.handle, C.byref(row), C.sizeof(row)), 'Current owned private/WS query failed')
+            owned_ws += int(row.ws)
+            owned_private += int(row.private)
+        finished = time.perf_counter()
+        if (finished-began > .5 or status.totalPhys == 0 or status.totalPage == 0 or perf.pageSize == 0
+                or status.availPhys > status.totalPhys or perf.commitTotal > perf.commitLimit):
+            raise RuntimeError('Slow/incoherent host memory query')
+        return dict(measuredAt=began, querySeconds=finished-began, ownedAt=finished,
+            totalPhysical=int(status.totalPhys), availablePhysical=int(status.availPhys),
+            processCommitLimit=int(status.totalPage), processAvailableCommit=int(status.availPage),
+            systemCommitLimit=int(perf.commitLimit*perf.pageSize), systemCommitTotal=int(perf.commitTotal*perf.pageSize),
+            systemAvailableCommit=int((perf.commitLimit-perf.commitTotal)*perf.pageSize),
+            ownedWS=owned_ws, ownedPrivate=owned_private, osProcessCount=int(perf.processes))
+
+    def open_proof(self, identity):
+        handle = require(self.api.OpenProcess(0x100000 | 0x1000, False, identity['pid']), 'Open reported helper read-only')
+        process = RetainedProcess(self, handle, None, identity)
+        try:
+            require(self.identity(handle) == identity, 'Reported helper creation identity differs')
+            return process
+        except BaseException as original:
+            try:
+                process.close()
+            except BaseException as cleanup:
+                original.add_note('Read-only proof cleanup: ' + str(cleanup))
+            raise
+
+    def spawn_suspended(self, argv, root, job):
+        # _winapi returns BOTH retained handles; no Popen primary-thread loss.
+        # No handle inheritance: a helper cannot retain its own kill-on-close Job.
+        import _winapi
+        env = os.environ.copy()
+        env.update(DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_GENERATE_ASPNET_CERTIFICATE='false',
+                   PYTHONDONTWRITEBYTECODE='1', TEMP=str(root / 'temp'), TMP=str(root / 'temp'))
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags = subprocess.STARTF_USESHOWWINDOW
+        startup.wShowWindow = 0
+        ph, th, pid, _ = _winapi.CreateProcess(str(Path(sys.executable).resolve()),
+            subprocess.list2cmdline(argv), None, None, False,
+            0x4 | subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS,
+            env, str(root), startup)
+        process = RetainedProcess(self, ph, th, {'pid': int(pid), 'creationFileTime': None})
+        try:
+            process.identity = self.identity(ph)
+            process.record['identity'] = process.identity
+            require(process.identity['pid'] == pid, 'Created helper identity differs')
+            require(self.api.AssignProcessToJobObject(job.handle, ph), 'Assign suspended helper before resume')
+            process.assigned = True
+            require(self.member(ph, job.handle), 'New helper not in exact Job')
+            require(self.api.ResumeThread(th) == 1, 'Unexpected suspended helper resume result')
+            process.close_thread()
+            return process
+        except BaseException as original:
+            # This handle came directly from our CreateProcess; never target a PID.
+            for label, action in (
+                ('stop created process', lambda: require(self.api.TerminateProcess(ph, 125),
+                    'Stop only own never-assigned suspended process') if not process.assigned else job.stop()),
+                ('finite created-process wait', lambda: process.wait(750)),
+                ('created process/thread handles', process.close),
+            ):
+                try:
+                    action()
+                except BaseException as cleanup:
+                    original.add_note(label + ': ' + str(cleanup))
+            raise
+
+
+class RetainedProcess:
+    def __init__(self, native, handle, thread, identity):
+        self.native, self.handle, self.thread, self.identity = native, handle, thread, identity
+        self.assigned = False
+        self.record = dict(identity=identity, processHandleClosed=False, threadHandleClosed=thread is None,
+                           processCloseAttempted=False, threadCloseAttempted=thread is None)
+
+    def poll(self):
+        result = self.native.api.WaitForSingleObject(self.handle, 0)
+        if result == 0x102:
+            return None
+        require(result == 0, 'Retained process wait failed')
+        code = W.DWORD()
+        require(self.native.api.GetExitCodeProcess(self.handle, C.byref(code)), 'Retained process exit unavailable')
+        require(self.native.identity(self.handle) == self.identity, 'Retained process identity changed')
+        self.record.update(signaled=True, exitCode=int(code.value), identityExact=True)
+        return int(code.value)
+
+    def wait(self, milliseconds):
+        result = self.native.api.WaitForSingleObject(self.handle, milliseconds)
+        require(result == 0, 'Owned process failed finite exit wait')
+        return self.poll()
+
+    def close_thread(self):
+        if self.thread is not None:
+            if self.record['threadCloseAttempted']:
+                raise RuntimeError('Previous thread close failed; no hidden retry')
+            self.record['threadCloseAttempted'] = True
+            require(self.native.api.CloseHandle(self.thread), 'Close retained primary-thread handle')
+            self.thread = None
+            self.record['threadHandleClosed'] = True
+
+    def close(self):
+        errors = []
+        try:
+            self.close_thread()
+        except BaseException as error:
+            errors.append(str(error))
+        if self.handle is not None:
+            try:
+                if self.record['processCloseAttempted']:
+                    raise RuntimeError('Previous process close failed; no hidden retry')
+                self.record['processCloseAttempted'] = True
+                require(self.native.api.CloseHandle(self.handle), 'Close retained process handle')
+                self.handle = None
+                self.record['processHandleClosed'] = True
+            except BaseException as error:
+                errors.append(str(error))
+        if errors:
+            raise RuntimeError('; '.join(errors))
+
+
+@dataclass(frozen=True)
+class RunLimits:
+    job_bytes: int
+    process_bytes: int
+    cpu_count: int = 1
+
+    def __post_init__(self):
+        if (type(self.job_bytes) is not int or type(self.process_bytes) is not int
+                or not 0 < self.process_bytes <= self.job_bytes
+                or type(self.cpu_count) is not int or not 1 <= self.cpu_count <= 2):
+            raise ValueError('Invalid fixed owned-run limits')
+
+
+class OwnedRunJob:
+    FLAGS = 0x2000 | 0x100 | 0x200 | 0x10 | 0x20
+
+    def __init__(self, native, limits):
+        if type(limits) is not RunLimits:
+            raise ValueError('Exact immutable RunLimits required')
+        limits.__post_init__()
+        self.native = native
+        self.limits = limits
+        self.handle = require(native.api.CreateJobObjectW(None, None), 'Create own retained Job')
+        self.record = dict(capBytes=limits.job_bytes, processCapBytes=limits.process_bytes,
+                           closeAttempted=False, closeSucceeded=False,
+                           terminateAttempted=False, terminateSucceeded=False)
+        self._stop_attempted = self._close_attempted = False
+        try:
+            process, system = C.c_size_t(), C.c_size_t()
+            require(native.api.GetProcessAffinityMask(native.api.GetCurrentProcess(), C.byref(process), C.byref(system)), 'Read allowed CPU affinity')
+            allowed = int(process.value)
+            affinity = 0
+            for _ in range(limits.cpu_count):
+                bit = allowed & -allowed
+                require(bit, 'Insufficient allowed CPUs')
+                affinity |= bit
+                allowed &= ~bit
+            require(affinity, 'No allowed CPU')
+            row = ExtendedLimit()
+            row.basic.flags, row.basic.affinity, row.basic.priority = self.FLAGS, affinity, subprocess.BELOW_NORMAL_PRIORITY_CLASS
+            row.processMemory, row.jobMemory = limits.process_bytes, limits.job_bytes
+            require(native.api.SetInformationJobObject(self.handle, 9, C.byref(row), C.sizeof(row)), 'Set fixed tiny Job caps')
+            actual = self.usage()
+            require(actual['flags'] == self.FLAGS and actual['processCapBytes'] == limits.process_bytes and actual['capBytes'] == limits.job_bytes
+                    and actual['affinity'] == affinity and actual['priority'] == subprocess.BELOW_NORMAL_PRIORITY_CLASS,
+                    'Actual tiny Job limits differ')
+            self.record['effectiveLimits'] = actual
+        except BaseException as original:
+            try:
+                self.close()
+            except BaseException as cleanup:
+                original.add_note('Job-construction cleanup: ' + str(cleanup))
+            raise
+
+    def usage(self):
+        row = ExtendedLimit()
+        require(self.native.api.QueryInformationJobObject(self.handle, 9, C.byref(row), C.sizeof(row), None), 'Read tiny Job limits/peaks')
+        return dict(flags=int(row.basic.flags), processCapBytes=int(row.processMemory), capBytes=int(row.jobMemory),
+            affinity=int(row.basic.affinity), priority=int(row.basic.priority), peakProcessCommit=int(row.peakProcessMemory),
+            peakJobCommit=int(row.peakJobMemory))
+
+    def members_snapshot(self):
+        require(self.handle is not None, 'A retained owned Job handle is required for the PID-list query')
+        data = C.create_string_buffer(8 + 8*C.sizeof(C.c_size_t))
+        returned = W.DWORD()
+        C.set_last_error(0)
+        began = time.perf_counter()
+        ok = bool(self.native.api.QueryInformationJobObject(self.handle, 3, data, C.sizeof(data), C.byref(returned)))
+        error = C.get_last_error()
+        elapsed = time.perf_counter()-began
+        assigned, count = C.cast(data, C.POINTER(W.DWORD))[0:2]
+        values = (C.c_size_t * min(count, 8)).from_buffer(data, 8)
+        return dict(querySucceeded=ok, win32Error=error, returnedLength=int(returned.value),
+            infoClass=3, queriedJobHandle=int(self.handle), bufferBytes=C.sizeof(data),
+            sizeofDWORD=C.sizeof(W.DWORD), sizeofULONG_PTR=C.sizeof(C.c_size_t),
+            rawBufferHex=data.raw.hex(), assigned=int(assigned), count=int(count),
+            decodedPids=[int(v) for v in values], decodedTruncated=count > 8, querySeconds=elapsed)
+
+    @staticmethod
+    def members_from_snapshot(snapshot):
+        require(snapshot['querySucceeded'] and snapshot['assigned'] == snapshot['count']
+                and snapshot['count'] <= 8 and not snapshot['decodedTruncated'],
+                'Incomplete/oversize tiny Job membership')
+        return sorted(snapshot['decodedPids'])
+
+    def members(self):
+        return self.members_from_snapshot(self.members_snapshot())
+
+    def stop(self):
+        if self._stop_attempted:
+            raise RuntimeError('Repeated native cancellation is not allowed')
+        self._stop_attempted = True
+        self.record['terminateAttempted'] = True
+        ok = bool(self.native.api.TerminateJobObject(self.handle, 123))
+        self.record.update(terminateSucceeded=ok, terminateError=0 if ok else C.get_last_error())
+        require(ok, 'Terminate exact owned tiny Job')
+
+    def close(self):
+        if self._close_attempted:
+            if not self.record['closeSucceeded']:
+                raise RuntimeError('Previous Job close failed; no hidden retry')
+            return
+        self._close_attempted = True
+        self.record['closeAttempted'] = True
+        ok = bool(self.native.api.CloseHandle(self.handle))
+        self.record.update(closeSucceeded=ok, closeError=0 if ok else C.get_last_error())
+        require(ok, 'Close exact owned kill-on-close Job')
+        self.handle = None
