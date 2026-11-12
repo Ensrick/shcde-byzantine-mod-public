@@ -198,6 +198,55 @@ def load(work):
     return work, work / 'mirror.git', document
 
 
+def preflight_publish_refs(mirror, document):
+    """Refuse every intended ref conflict before uploading any LFS bytes.
+
+    Preparation captured complete target histories. A remote branch tip absent
+    from this object database cannot be their ancestor; do not fetch or mutate
+    shallow/promisor configuration to turn an unknown object into permission.
+    This is one remote snapshot, not a lock: ordinary non-force pushes still
+    protect against a later concurrent change. Unrelated remote refs are untouched.
+    """
+    expected = dict(document['converted_refs'])
+    provenance = 'refs/heads/mirror-provenance'
+    if provenance in expected and expected[provenance] != document['provenance_commit']:
+        raise RuntimeError('Captured source ref conflicts with mirror provenance.')
+    expected[provenance] = document['provenance_commit']
+    if 'refs/heads/main' not in expected:
+        raise RuntimeError('Mirror publication requires a captured main branch.')
+    for ref, oid in expected.items():
+        if not ref.startswith(('refs/heads/', 'refs/tags/')):
+            raise RuntimeError(f'Unexpected mirror ref: {ref}')
+        git(mirror, 'check-ref-format', ref)
+        kind = git(mirror, 'cat-file', '-t', oid).strip()
+        if ref.startswith('refs/heads/') and kind != b'commit':
+            raise RuntimeError(f'Branch target is not a commit: {ref}')
+
+    rows = git(mirror, 'ls-remote', '--refs', 'gitlab', *sorted(expected)).decode().splitlines()
+    remote = {}
+    for row in rows:
+        oid, ref = row.split()
+        if ref not in expected or ref in remote:
+            raise RuntimeError('Unexpected or duplicate ref in publication preflight.')
+        remote[ref] = oid
+    for ref, target in expected.items():
+        previous = remote.get(ref)
+        if previous is None or previous == target:
+            continue
+        if ref.startswith('refs/tags/'):
+            # --refs returns the annotated tag object itself, not its peeled commit.
+            raise RuntimeError(f'Remote tag would be rewritten: {ref}')
+        try:
+            git(mirror, 'cat-file', '-e', previous + '^{commit}', stderr=subprocess.DEVNULL)
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError(f'Remote branch tip is absent from complete prepared history: {ref}') from error
+        try:
+            git(mirror, 'merge-base', '--is-ancestor', previous, target)
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError(f'Remote branch would not fast-forward: {ref}') from error
+    return expected, remote
+
+
 def publish(work):
     work, mirror, document = load(work)
     data = json.loads(subprocess.check_output(['glab', 'api', 'projects/ensrick7%2Fshcde-byzantine-mod',
@@ -205,13 +254,11 @@ def publish(work):
     if data['visibility'] != 'private' or data['path_with_namespace'] != PROJECT or not data['lfs_enabled']:
         raise RuntimeError('Expected private LFS-enabled project was not found.')
     configure_credentials(mirror)
+    expected, remote = preflight_publish_refs(mirror, document)
     subprocess.run(['git', '-C', str(mirror), 'lfs', 'push', '--all', 'gitlab'], env=ENV, check=True)
     log('LFS uploaded')
-    head = document['converted_refs']['refs/heads/main']
-    current = git(mirror, 'ls-remote', 'gitlab', 'refs/heads/main').decode().split()
-    previous = current[0] if current else None
-    if previous:
-        git(mirror, 'merge-base', '--is-ancestor', previous, head)
+    head = expected['refs/heads/main']
+    previous = remote.get('refs/heads/main')
     chain = git(mirror, 'rev-list', '--first-parent', '--reverse', head).decode().splitlines()
     ids = objects(mirror, [head])
     sizes = object_metadata(mirror, ids)
@@ -238,8 +285,7 @@ def publish(work):
         subprocess.run(['git', '-C', str(mirror), 'push', '--progress', 'gitlab', destination + ':refs/heads/main'], env=ENV, check=True)
         previous, index = destination, best + 1
         log('push milestone verified', head=previous)
-    other = [f'{oid}:{ref}' for ref, oid in document['converted_refs'].items() if ref != 'refs/heads/main']
-    other.append(document['provenance_commit'] + ':refs/heads/mirror-provenance')
+    other = [f'{oid}:{ref}' for ref, oid in expected.items() if ref != 'refs/heads/main']
     subprocess.run(['git', '-C', str(mirror), 'push', '--progress', 'gitlab', *other], env=ENV, check=True)
     verify(work)
 

@@ -56,11 +56,21 @@ to GitLab. The isolated mirror carries the required LFS conversion. Do not set
 the native main branch's upstream to the converted main branch.
 
 The publisher verifies the target is the expected private LFS-enabled project,
-uses its own local `glab auth git-credential` helper, uploads LFS, and sends Git
-history in bounded fast-forward steps below GitLab's
+uses its own local `glab auth git-credential` helper, and preflights every intended
+head, tag and provenance ref against one exact remote-ref snapshot before uploading
+LFS. Existing heads must fast-forward; existing tags must retain their exact tag
+object IDs, including annotations. Missing remote branch objects refuse without
+fetching because preparation captured complete target histories. It then uploads
+LFS and sends Git history in bounded fast-forward steps below GitLab's
 [5 GiB push-request limit](https://docs.gitlab.com/user/gitlab_com/).
 Other source branches/tags and the provenance branch follow. It reads back every
 published ref and refuses divergence; it never force-pushes or deletes refs.
+Ref preflight is a snapshot, not a lock: a concurrent intended-ref change can
+still make an ordinary push refuse after LFS or earlier valid milestones. The
+existing milestone algorithm requires the remote main tip on the target
+first-parent chain; verify that condition before upload. Ref checks do not prove
+conversion-prefix continuity or available storage. See the
+[dated regression report](GITLAB_MIRROR_PREFLIGHT_2026-11-12.md).
 `--verify-content` reads source/recovery files through GitLab's API and downloads
 all mirrored LFS objects into a fresh independent cache, checking their size and
 SHA-256. It writes a portable `remote-verification.json` inside the preparation
