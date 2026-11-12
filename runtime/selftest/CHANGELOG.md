@@ -1,4 +1,11 @@
 # Selftest changelog
+
+## 0.1.10 known-log occurrence accounting (2026-11-12, source candidate)
+
+- Preserve real repeated Error/Fatal budget overruns. Matching disk/listener text without shared occurrence identity now yields required INCOMPLETE; definite errors still FAIL. Capture, hooks, scheduling and known-issue rules are unchanged.
+- Original GuardTests actual RED970PASS/12expectedFAIL; candidate982PASS/0FAIL, including30 new production-seam evaluations. Failed capture/console-decoding wrappers and raw RED remain preserved; no baseline replay. See [the incident report](KNOWN_OCCURRENCE_20261112.md).
+- Committed original-project net481 build, maintained binding/ABI gates and installed Mono/log integration remain pending. Desktop fixtures do not establish cross-transport identity or game acceptance.
+
 ## 0.1.9 clock/frame interval diagnostics (2026-10-22, source candidate)
 
 - Record the preceding driver Update interval and its raw Stopwatch endpoints/thread IDs, plus the available prior LateUpdate endpoint, in existing S1 and outside-window records. The driver counter is distinct from Unity frameCount; simulation-tick timing is unchanged.

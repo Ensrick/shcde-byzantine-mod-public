@@ -23,6 +23,7 @@ namespace ByzantineSelfTest.GuardTests
             Matching();
             Malformed();
             Occurrence();
+            OccurrenceMerge();
             Console.WriteLine($"KnownIssuesTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }
@@ -113,13 +114,141 @@ namespace ByzantineSelfTest.GuardTests
             string stack = "  at ByzantineBorderRiderActions.PreviewBridge..ctor (System.String expectedHash) [0x0007d] in <b7bf99340bbf4b74aef2312a2374f9b1>:0 ";
             string disk = BrText + "\n" + stack;
             string listener = BrText + "\r\n" + stack;
-            T("listener copy (CRLF) and LogOutput.log copy (LF) are one occurrence",
+            T("CRLF and LF produce the same comparison key, not an occurrence identity",
                 KnownIssues.OccurrenceKey(BrSource, "Error", listener) == KnownIssues.OccurrenceKey(BrSource, "Error", disk));
             T("a lone CR is a line break too", KnownIssues.OccurrenceKey(BrSource, "Error", BrText + "\r" + stack) == KnownIssues.OccurrenceKey(BrSource, "Error", disk));
-            T("a different stack is a different occurrence", KnownIssues.OccurrenceKey(BrSource, "Error", BrText + "\n  at Other.Method ()") != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
-            T("a different level is a different occurrence", KnownIssues.OccurrenceKey(BrSource, "Fatal", disk) != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
-            T("a different source is a different occurrence", KnownIssues.OccurrenceKey("Border Rider", "Error", disk) != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a different stack produces a different comparison key", KnownIssues.OccurrenceKey(BrSource, "Error", BrText + "\n  at Other.Method ()") != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a different level produces a different comparison key", KnownIssues.OccurrenceKey(BrSource, "Fatal", disk) != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a different source produces a different comparison key", KnownIssues.OccurrenceKey("Border Rider", "Error", disk) != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
             T("null text does not throw", KnownIssues.OccurrenceKey(BrSource, "Error", null) == BrSource + "|Error|");
+        }
+
+        // The same literal observations exercise both the old caller extraction
+        // and the candidate seam. Equal content does not prove shared emission
+        // identity, and a definite error must survive any uncertain overlap.
+        private static void OccurrenceMerge()
+        {
+            foreach (var phase in new[] { KnownLogPhase.CompanionCensus, KnownLogPhase.CrossCensus })
+            {
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                var disk = merge.Disk(980, BrSource, "Error", BrText);
+                var retained = merge.Listener(10, BrSource, "Error", BrText, phase);
+                T("merge " + phase + ": disk entry is the approved Border Rider occurrence",
+                    disk.Kind == KnownLogKind.Known && disk.Row == "FWP-D2-05");
+                T("merge " + phase + ": matching pre-census listener content is ambiguous, never another known line",
+                    retained.Kind == KnownLogKind.Ambiguous);
+            }
+
+            // The read-end sequence cannot establish when the underlying write
+            // happened: both an in-read callback and a delayed callback may
+            // overlap the census entry without sharing an occurrence identity.
+            foreach (long seq in new[] { 100L, 101L })
+            {
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                T("merge late " + seq + ": disk approval exists",
+                    merge.Disk(980, BrSource, "Error", BrText).Kind == KnownLogKind.Known);
+                T("merge late " + seq + ": overlap is ambiguous on either side of read-end",
+                    merge.Listener(seq, BrSource, "Error", BrText, KnownLogPhase.Late).Kind == KnownLogKind.Ambiguous);
+            }
+
+            {
+                var merge = new KnownLogMerge(List(Entry()), 0);
+                var first = merge.Disk(7, BrSource, "Error", BrText);
+                var second = merge.Disk(8, BrSource, "Error", BrText);
+                T("merge pre-listener disk-only entries enforce max_lines despite identical text",
+                    first.Kind == KnownLogKind.Known && second.Kind == KnownLogKind.Error);
+            }
+
+            {
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                var first = merge.Disk(980, BrSource, "Error", BrText);
+                var repeated = merge.Disk(980, BrSource, "Error", BrText);
+                var distinct = merge.Disk(981, BrSource, "Error", BrText);
+                T("merge reprocessing one positive disk entry ID does not spend another occurrence",
+                    first.Kind == KnownLogKind.Known && repeated.Kind == KnownLogKind.Known);
+                T("merge a distinct disk entry ID still exceeds the one-line budget",
+                    distinct.Kind == KnownLogKind.Error);
+            }
+
+            foreach (var phase in new[] { KnownLogPhase.CompanionCensus, KnownLogPhase.CrossCensus })
+            {
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                var disk = merge.Disk(980, BrSource, "Error", BrText);
+                var first = merge.Listener(10, BrSource, "Error", BrText, phase);
+                var repeated = merge.Listener(10, BrSource, "Error", BrText, phase);
+                var second = merge.Listener(11, BrSource, "Error", BrText, phase);
+                T("merge " + phase + ": repeated positive listener Seq keeps its original ambiguity",
+                    disk.Kind == KnownLogKind.Known && first.Kind == KnownLogKind.Ambiguous && repeated.Kind == KnownLogKind.Ambiguous);
+                T("merge " + phase + ": second distinct listener Seq is Error despite matching approved disk content",
+                    second.Kind == KnownLogKind.Error);
+            }
+
+            {
+                var merge = new KnownLogMerge(List(Entry()), 0);
+                var first = merge.Listener(20, BrSource, "Error", BrText, KnownLogPhase.Late);
+                var repeated = merge.Listener(20, BrSource, "Error", BrText, KnownLogPhase.Late);
+                var second = merge.Listener(21, BrSource, "Error", BrText, KnownLogPhase.Late);
+                T("merge unflushed listener-only content can spend the known budget once",
+                    first.Kind == KnownLogKind.Known && first.Row == "FWP-D2-05");
+                T("merge repeated unflushed listener Seq does not spend budget twice",
+                    repeated.Kind == KnownLogKind.Known);
+                T("merge second unflushed listener Seq exceeds the known budget",
+                    second.Kind == KnownLogKind.Error);
+            }
+
+            foreach (var phase in new[] { KnownLogPhase.CompanionCensus, KnownLogPhase.CrossCensus })
+            {
+                string unknownText = BrText.Replace("Installed Preview changed", "Installed Preview missing");
+                var merge = new KnownLogMerge(List(Entry(contains: BrText)), 100);
+                var disk = merge.Disk(990, BrSource, "Error", unknownText);
+                var listener = merge.Listener(30, BrSource, "Error", unknownText, phase);
+                T("merge " + phase + ": definitely unknown disk error remains Error",
+                    disk.Kind == KnownLogKind.Error);
+                T("merge " + phase + ": equal listener text cannot suppress that unknown error",
+                    listener.Kind == KnownLogKind.Error);
+            }
+
+            {
+                var merge = new KnownLogMerge(List(Entry(contains: BrText)), 100);
+                T("merge approved disk entry exists before an unrelated error",
+                    merge.Disk(980, BrSource, "Error", BrText).Kind == KnownLogKind.Known);
+                T("merge an unknown error remains Error beside approved overlapping content",
+                    merge.Listener(40, BrSource, "Error", "Unapproved native initialization failure", KnownLogPhase.CompanionCensus).Kind == KnownLogKind.Error);
+            }
+
+            // Different stack content still matches this known row, but is not
+            // a possible disk/listener duplicate and must share the run budget.
+            {
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                var disk = merge.Disk(980, BrSource, "Error", BrText + "\n  at First.Site ()");
+                var listener = merge.Listener(50, BrSource, "Error", BrText + "\n  at Second.Site ()", KnownLogPhase.CrossCensus);
+                T("merge disjoint known content across disk then listener cannot get two budgets",
+                    disk.Kind == KnownLogKind.Known && listener.Kind == KnownLogKind.Error);
+            }
+
+            {
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                var listener = merge.Listener(50, BrSource, "Error", BrText + "\n  at First.Site ()", KnownLogPhase.CompanionCensus);
+                var disk = merge.Disk(980, BrSource, "Error", BrText + "\n  at Second.Site ()");
+                T("merge disjoint known content across listener then disk shares the run budget",
+                    listener.Kind == KnownLogKind.Known && disk.Kind == KnownLogKind.Error);
+            }
+
+            {
+                const string stack = "  at ByzantineBorderRiderActions.PreviewBridge..ctor ()";
+                var merge = new KnownLogMerge(List(Entry()), 100);
+                var disk = merge.Disk(980, BrSource, "Error", BrText + "\n" + stack);
+                var listener = merge.Listener(60, BrSource, "Error", BrText + "\r\n" + stack, KnownLogPhase.CompanionCensus);
+                T("merge CRLF listener and LF disk content have the same possible-overlap key, not occurrence proof",
+                    disk.Kind == KnownLogKind.Known && listener.Kind == KnownLogKind.Ambiguous);
+            }
+
+            T("merge verdict: definite Error beats overlap ambiguity",
+                KnownLogMerge.Verdict(1, 1) == KnownLogCheckVerdict.Fail);
+            T("merge verdict: ambiguity alone is Incomplete",
+                KnownLogMerge.Verdict(0, 1) == KnownLogCheckVerdict.Incomplete);
+            T("merge verdict: no error or ambiguous evidence is Pass",
+                KnownLogMerge.Verdict(0, 0) == KnownLogCheckVerdict.Pass);
         }
     }
 }

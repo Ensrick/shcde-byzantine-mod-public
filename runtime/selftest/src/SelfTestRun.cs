@@ -60,8 +60,7 @@ namespace ByzantineSelfTest
         private long _censusSeq = -1;   // listener sequence at the census: later companion errors are checked at the end
         private KnownIssues _known = new KnownIssues();   // <run>/known-issues.json (KnownIssues.cs), loaded at the census
         private readonly HashSet<string> _knownSeen = new HashSet<string>(StringComparer.Ordinal);   // rows that matched a line in any check
-        private readonly Dictionary<KnownIssue, int> _knownUsed = new Dictionary<KnownIssue, int>();   // run-wide: max_lines counts lines per run
-        private readonly Dictionary<string, string> _diskVerdict = new Dictionary<string, string>(StringComparer.Ordinal);   // disk line (source|level|text) -> known row, or null
+        private KnownLogMerge _knownMerge;   // one disk snapshot and capture lifetime; shared known budget accounting
         private long _readEndSeq = -1;   // listener sequence right after the census read LogOutput.log
         private ScenarioS1 _s1;
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
@@ -452,13 +451,14 @@ namespace ByzantineSelfTest
 
             // The census cut: listener lines up to censusSeq belong to the census checks, later ones to CheckLateErrors
             // (Finish). Taken BEFORE the disk read, so a line logged while LogOutput.log is read or the DLLs are hashed
-            // falls after the cut instead of between the two (review 2026-10-13). _readEndSeq: lines up to it may be on
-            // disk too; a listener copy of a disk line is the same occurrence (_diskVerdict), not a second one.
+            // falls after the cut instead of between the two (review 2026-10-13). The read-end cut is retained as
+            // timing context; it does not prove disk/listener occurrence identity or a completed writer flush.
             long censusSeq = Capture.LastSeq;
 
-            // LogOutput.log on disk: complete since the launch.
+            // Observed LogOutput.log entries since launch; a concurrent writer/flush is not a completeness fence.
             List<LogCapture.DiskEntry> disk = LogCapture.ReadDiskLog(out string diskError);
             _readEndSeq = Capture.LastSeq;
+            _knownMerge = new KnownLogMerge(_known, _readEndSeq);
 
             // Plugins BepInEx refused. Chainloader.DependencyErrors holds missing/incompatible dependencies only; a
             // plugin whose assembly load or AddComponent throws is removed from PluginInfos and logged as
@@ -490,6 +490,7 @@ namespace ByzantineSelfTest
                 var bySource = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
                 var errors = new List<string>();
                 var known = new List<string>();
+                var ambiguous = new List<string>();
                 var seErrors = new List<string>();
                 string abiLine = null;
                 foreach (var e in disk)
@@ -500,31 +501,31 @@ namespace ByzantineSelfTest
                     if (bad && Capture.IsCompanion(e.Source))
                     {
                         string verbatim = $"line {e.LineNumber} [{e.Level}:{e.Source}] {e.Text}";
-                        if (IsKnown(e.Source, e.Level, e.Text, verbatim, CheckCompanionErrors, fromDisk: true) is string row) known.Add(row + ": " + verbatim);
-                        else errors.Add(verbatim);
+                        if (IsLogError(_knownMerge.Disk(e.LineNumber, e.Source, e.Level, e.Text), verbatim,
+                            CheckCompanionErrors, "disk", e.LineNumber, known, ambiguous)) errors.Add(verbatim);
                     }
                     else if (bad && e.Source.IndexOf("SHCDE-SE", StringComparison.Ordinal) >= 0) seErrors.Add($"line {e.LineNumber} {e.Text}");
                     if (e.Text.StartsWith("ABI guard:", StringComparison.Ordinal)) abiLine = e.Text;
                 }
-                // Companion Error/Fatal lines the listener has before the cut but LogOutput.log does not yet (BepInEx's
-                // disk writer flushes every 2 s): a text that matches no disk line means not flushed, so it is checked
-                // here; the same text is taken as the flushed copy.
+                // The listener may include unflushed events or copies of disk entries. Equal text alone cannot
+                // distinguish those cases, including a disk event from before our listener was attached.
                 foreach (var l in Capture.Lines(0).Where(l => l.Seq <= censusSeq && !l.Cross && Capture.IsCompanion(l.Source) && (l.Level == "Error" || l.Level == "Fatal")))
                 {
-                    if (_diskVerdict.ContainsKey(OccurrenceKey(l.Source, l.Level, l.Text))) continue;
-                    string verbatim = $"listener {l.Utc} (not yet in LogOutput.log) [{l.Level}:{l.Source}] {l.Text}";
-                    if (IsKnown(l.Source, l.Level, l.Text, verbatim, CheckCompanionErrors) is string row) known.Add(row + ": " + verbatim);
-                    else errors.Add(verbatim);
+                    string verbatim = $"listener {l.Utc} [{l.Level}:{l.Source}] {l.Text}";
+                    if (IsLogError(_knownMerge.Listener(l.Seq, l.Source, l.Level, l.Text, KnownLogPhase.CompanionCensus),
+                        verbatim, CheckCompanionErrors, "listener", l.Seq, known, ambiguous)) errors.Add(verbatim);
                 }
                 foreach (var kv in bySource)
                     Ev.Bz("counter", false, "topic", "log-source", "from", "LogOutput.log", "source", kv.Key, "companion", Capture.IsCompanion(kv.Key),
                         "fatal", kv.Value[0], "error", kv.Value[1], "warning", kv.Value[2], "message", kv.Value[3], "info", kv.Value[4]);
                 Ev.Note($"LogOutput.log at census: {disk.Count} entries from {bySource.Count} sources");
-                if (errors.Count == 0) Ev.Pass(CheckCompanionErrors, $"{bySource.Count(kv => Capture.IsCompanion(kv.Key))} companion sources checked in LogOutput.log (and unflushed listener lines) up to the main menu" + KnownSuffix(known));
+                if (KnownLogMerge.Verdict(errors.Count, ambiguous.Count) == KnownLogCheckVerdict.Incomplete)
+                    Ev.Skip(CheckCompanionErrors, "Occurrence accounting incomplete" + AmbiguitySuffix(ambiguous));
+                else if (errors.Count == 0) Ev.Pass(CheckCompanionErrors, $"{bySource.Count(kv => Capture.IsCompanion(kv.Key))} companion sources checked in LogOutput.log and retained listener records up to the main menu" + KnownSuffix(known));
                 else
                 {
                     foreach (string e in errors) Ev.Bz("fault", true, "topic", "log-error", "line", e);
-                    Ev.Fail(CheckCompanionErrors, $"{errors.Count} line(s), verbatim: " + string.Join(" || ", errors) + KnownSuffix(known));
+                    Ev.Fail(CheckCompanionErrors, $"{errors.Count} line(s), verbatim: " + string.Join(" || ", errors) + KnownSuffix(known) + AmbiguitySuffix(ambiguous));
                 }
                 foreach (string e in seErrors.Take(20)) Ev.Note("Script Extender error line (not a Byzantine source): " + e);
                 if (abiLine == null) Ev.Skip(CheckAbiGuard, "no 'ABI guard:' line in LogOutput.log (ByzantineAbiGuard not installed or not run yet)");
@@ -538,6 +539,7 @@ namespace ByzantineSelfTest
             // line is a packaging NOTE (LogCapture.IsSeAssetModNote).
             var cross = new List<string>();
             var crossKnown = new List<string>();
+            var crossAmbiguous = new List<string>();
             var packaging = new List<string>();
             if (diskError == null)
                 foreach (var e in disk)
@@ -545,22 +547,24 @@ namespace ByzantineSelfTest
                     if (e.Source != "SHCDE-SE" || (e.Level != "Error" && e.Level != "Fatal") || !LogCapture.ByzantineText.IsMatch(e.Text)) continue;
                     if (LogCapture.IsSeAssetModNote(e.Source, e.Text)) { packaging.Add(e.Text); continue; }
                     string verbatim = $"LogOutput.log line {e.LineNumber} [{e.Level}:SHCDE-SE] {e.Text}";
-                    if (IsKnown(e.Source, e.Level, e.Text, verbatim, CheckCrossErrors, fromDisk: true) is string row) crossKnown.Add(row + ": " + verbatim);
-                    else cross.Add(verbatim);
+                    if (IsLogError(_knownMerge.Disk(e.LineNumber, e.Source, e.Level, e.Text), verbatim,
+                        CheckCrossErrors, "disk", e.LineNumber, crossKnown, crossAmbiguous)) cross.Add(verbatim);
                 }
             foreach (var l in Capture.Lines(0).Where(l => l.Seq <= censusSeq && l.Cross && l.Source != "BepInEx" && (l.Level == "Error" || l.Level == "Fatal")))
             {
                 string verbatim = $"listener {l.Utc} [{l.Level}:{l.Source}] {l.Text}";
-                if (IsKnown(l.Source, l.Level, l.Text, verbatim, CheckCrossErrors, sameAsDisk: true) is string row) crossKnown.Add(row + ": " + verbatim);
-                else cross.Add(verbatim);
+                if (IsLogError(_knownMerge.Listener(l.Seq, l.Source, l.Level, l.Text, KnownLogPhase.CrossCensus),
+                    verbatim, CheckCrossErrors, "listener", l.Seq, crossKnown, crossAmbiguous)) cross.Add(verbatim);
             }
             cross = cross.Distinct().ToList();
             foreach (string p in packaging) Ev.Note("Packaging (Script Extender asset-mod scan, not a plugin error): " + p);
-            if (cross.Count == 0) Ev.Pass(CheckCrossErrors, "no Error/Fatal naming a Byzantine plugin from Unity Log (listener since this plugin's Awake; earlier ones are checked in unity.log by the runner) or SHCDE-SE (LogOutput.log and listener)" + KnownSuffix(crossKnown));
+            if (KnownLogMerge.Verdict(cross.Count, crossAmbiguous.Count) == KnownLogCheckVerdict.Incomplete)
+                Ev.Skip(CheckCrossErrors, "Occurrence accounting incomplete" + AmbiguitySuffix(crossAmbiguous));
+            else if (cross.Count == 0) Ev.Pass(CheckCrossErrors, "no Error/Fatal naming a Byzantine plugin from Unity Log (listener since this plugin's Awake; earlier ones are checked in unity.log by the runner) or SHCDE-SE (LogOutput.log and listener)" + KnownSuffix(crossKnown));
             else
             {
                 foreach (string e in cross.Take(50)) Ev.Bz("fault", true, "topic", "log-error", "line", e);
-                Ev.Fail(CheckCrossErrors, $"{cross.Count} line(s), verbatim: " + string.Join(" || ", cross.Take(20)) + KnownSuffix(crossKnown));
+                Ev.Fail(CheckCrossErrors, $"{cross.Count} line(s), verbatim: " + string.Join(" || ", cross.Take(20)) + KnownSuffix(crossKnown) + AmbiguitySuffix(crossAmbiguous));
             }
 
             if (!Decision.GraphicsStartup) BatchScope(disk);
@@ -670,32 +674,31 @@ namespace ByzantineSelfTest
             catch (Exception ex) { _known = new KnownIssues(); Ev.Note("Known-issue list unreadable, every Error/Fatal line counts: " + ex.Message); }
         }
 
-        private static string OccurrenceKey(string source, string level, string text) => KnownIssues.OccurrenceKey(source, level, text);
-
-        /// <summary>
-        /// The row id when a known-issue entry covers this line (reported as a NOTE and a BZSTAT fault with known=row), else
-        /// null. One budget per run (_knownUsed): max_lines counts lines per run, not per check. fromDisk: a LogOutput.log
-        /// line, whose verdict is remembered. sameAsDisk: a listener line that may be the listener's copy of a disk line
-        /// already judged; when a disk line with the same text exists it takes that verdict and uses no budget, otherwise
-        /// it is a new occurrence.
-        /// </summary>
-        private string IsKnown(string source, string level, string text, string verbatim, string check, bool fromDisk = false, bool sameAsDisk = false)
+        /// <summary>Report a merge decision without quoting exception text in ambiguity diagnostics. Raw disk and
+        /// capture artifacts remain authoritative. Definite errors stay in their original check's FAIL evidence.</summary>
+        private bool IsLogError(KnownLogDecision decision, string verbatim, string check, string origin, long id,
+            List<string> known, List<string> ambiguous)
         {
-            string key = OccurrenceKey(source, level, text);
-            KnownIssue k;
-            if (sameAsDisk && _diskVerdict.TryGetValue(key, out string diskRow))
-                k = diskRow == null ? null : _known.Issues.FirstOrDefault(i => i.Row == diskRow);
-            else
+            if (decision.Kind == KnownLogKind.Known)
             {
-                k = _known.Match(source, level, text, _knownUsed);
-                if (fromDisk && (k != null || !_diskVerdict.ContainsKey(key))) _diskVerdict[key] = k?.Row;
+                _knownSeen.Add(decision.Row);
+                Ev.Bz("fault", true, "topic", "log-error", "known", decision.Row, "check", check, "line", verbatim);
+                Ev.Note($"KNOWN {decision.Row} ({check}): {verbatim}");
+                known.Add(decision.Row + ": " + verbatim);
             }
-            if (k == null) return null;
-            _knownSeen.Add(k.Row);
-            Ev.Bz("fault", true, "topic", "log-error", "known", k.Row, "check", check, "line", verbatim);
-            Ev.Note($"KNOWN {k.Row} ({check}): {verbatim}");
-            return k.Row;
+            else if (decision.Kind == KnownLogKind.Ambiguous)
+            {
+                string locator = origin + " " + id + ": " + decision.Reason;
+                ambiguous.Add(locator);
+                Ev.Bz("counter", false, "topic", "log-occurrence-ambiguity", "check", check, "origin", origin,
+                    "record_id", id, "reason", decision.Reason);
+            }
+            return decision.Kind == KnownLogKind.Error;
         }
+
+        private static string AmbiguitySuffix(List<string> ambiguous) => ambiguous.Count == 0 ? "" :
+            $"; {ambiguous.Count} unresolved disk/listener observation(s): " + string.Join(" || ", ambiguous.Take(10)) +
+            "; raw LogOutput.log and captured-log.txt retained; text equality is not occurrence identity";
 
         private static string KnownSuffix(List<string> known) =>
             known.Count == 0 ? "" : $"; {known.Count} KNOWN line(s), not counted: " + string.Join(" || ", known.Take(10));
@@ -775,19 +778,22 @@ namespace ByzantineSelfTest
                 else
                 {
                     var lateKnown = new List<string>();
+                    var lateAmbiguous = new List<string>();
                     var late = new List<CapturedLine>();
                     foreach (var l in Capture.Lines(_censusSeq).Where(l => l.Level == "Error" || l.Level == "Fatal"))
                     {
                         string verbatim = $"[{l.Level}:{l.Source}{(l.Cross ? " cross" : "")}] w={l.Window} {l.Text}";
-                        // logged between the cut and the end of the disk read: may be the same occurrence as a disk line
-                        if (IsKnown(l.Source, l.Level, l.Text, verbatim, CheckLateErrors, sameAsDisk: l.Seq <= _readEndSeq) is string row) lateKnown.Add(row + ": " + verbatim);
-                        else late.Add(l);
+                        // A delayed callback can overlap census disk content even after _readEndSeq.
+                        if (IsLogError(_knownMerge.Listener(l.Seq, l.Source, l.Level, l.Text, KnownLogPhase.Late),
+                            verbatim, CheckLateErrors, "listener", l.Seq, lateKnown, lateAmbiguous)) late.Add(l);
                     }
-                    if (late.Count == 0) Ev.Pass(CheckLateErrors, $"{Capture.LastSeq - _censusSeq} companion lines captured after the census (editor map{(Decision.Scenario != "S0" ? " and " + Decision.Scenario : "")}), including BepInEx/Unity Log/SHCDE-SE lines naming a Byzantine plugin" + KnownSuffix(lateKnown));
+                    if (KnownLogMerge.Verdict(late.Count, lateAmbiguous.Count) == KnownLogCheckVerdict.Incomplete)
+                        Ev.Skip(CheckLateErrors, "Occurrence accounting incomplete" + AmbiguitySuffix(lateAmbiguous));
+                    else if (late.Count == 0) Ev.Pass(CheckLateErrors, $"{Capture.LastSeq - _censusSeq} companion lines captured after the census (editor map{(Decision.Scenario != "S0" ? " and " + Decision.Scenario : "")}), including BepInEx/Unity Log/SHCDE-SE lines naming a Byzantine plugin" + KnownSuffix(lateKnown));
                     else
                     {
                         foreach (var l in late.Take(50)) Ev.Bz("fault", true, "topic", "log-error", "source", l.Source, "level", l.Level, "line_utc", l.Utc, "window", l.Window, "cross", l.Cross, "text", l.Text);
-                        Ev.Fail(CheckLateErrors, $"{late.Count} line(s), verbatim: " + string.Join(" || ", late.Take(20).Select(l => $"[{l.Level}:{l.Source}{(l.Cross ? " cross" : "")}] w={l.Window} {l.Text}")) + KnownSuffix(lateKnown));
+                        Ev.Fail(CheckLateErrors, $"{late.Count} line(s), verbatim: " + string.Join(" || ", late.Take(20).Select(l => $"[{l.Level}:{l.Source}{(l.Cross ? " cross" : "")}] w={l.Window} {l.Text}")) + KnownSuffix(lateKnown) + AmbiguitySuffix(lateAmbiguous));
                     }
                 }
                 foreach (var k in _known.Issues.Where(k => !_knownSeen.Contains(k.Row)))

@@ -11,8 +11,8 @@
 // MATCHING: same source and level (ordinal), and the line text contains the entry's text (ordinal); the entry's text
 //           is the whole line of the tracked cause, not a prefix that another failure would share (review 2026-10-13:
 //           '[BR_R138] startup refused' alone also covered a TypeLoadException from the same catch). An entry covers
-//           at most max_lines lines per run (default 1; the caller keeps one budget for the run, and a listener copy
-//           of a LogOutput.log line is the same occurrence): more lines than that are a change, so the rest FAIL.
+//           at most max_lines observed records per origin/run (default 1). KnownLogMerge preserves definite
+//           budget overruns and marks uncorrelated cross-transport overlap INCOMPLETE instead of guessing identity.
 //           A malformed entry is dropped with an error (NOTE); a missing or unreadable file means no line is known.
 //
 // No Unity or game reference: tools/selftest/GuardTests compiles this file.
@@ -95,11 +95,98 @@ namespace ByzantineSelfTest
         private static string Str(Dictionary<string, object> d, string k) => d.TryGetValue(k, out object v) && v is string s ? s : null;
 
         /// <summary>
-        /// Identity of one log occurrence across its two copies: the listener keeps a multi-line message as logged
-        /// (CRLF inside), the LogOutput.log reader joins its lines with LF. S0 run-20261014-025309 counted the one
-        /// BR_R138 line twice, KNOWN from disk and FAIL from the listener, because the keys differed only there.
+        /// Normalized content comparison key, NOT occurrence identity. The listener keeps CRLF inside messages
+        /// and the disk reader joins continuations with LF. Equal keys may describe one emission or multiple
+        /// identical emissions, including events before listener registration or awaiting the disk flush.
         /// </summary>
         public static string OccurrenceKey(string source, string level, string text) =>
             source + "|" + level + "|" + (text ?? "").Replace("\r\n", "\n").Replace('\r', '\n');
+    }
+
+    internal enum KnownLogKind { Known, Error, Ambiguous, LegacySuppressed }
+    internal enum KnownLogPhase { CompanionCensus, CrossCensus, Late }
+    internal enum KnownLogCheckVerdict { Pass, Fail, Incomplete }
+
+    internal sealed class KnownLogDecision
+    {
+        internal readonly KnownLogKind Kind;
+        internal readonly string Row;
+        internal readonly string Reason;
+        internal KnownLogDecision(KnownLogKind kind, string row = null, string reason = null)
+        { Kind = kind; Row = row; Reason = reason; }
+    }
+
+    /// <summary>
+    /// Run-local, driver-thread-only accounting of the census disk snapshot and retained listener records.
+    /// A disk line number identifies one parsed entry in that ONE snapshot; a listener sequence identifies one
+    /// retained record in this capture lifetime. Neither proves disk/listener identity. Text/newline equality is
+    /// only a possible overlap: a covered overlap is INCOMPLETE, never another accepted known occurrence.
+    /// Disk entries and listener sequences each enforce the real known budget, so two identical emissions seen
+    /// by either origin still overrun max_lines. Non-overlapping listener content also spends the disk/run budget.
+    /// No IO, logging, listener scheduling, timestamp ordering or flush assumptions are introduced here.
+    /// </summary>
+    internal sealed class KnownLogMerge
+    {
+        private sealed class Observation
+        {
+            internal string Key;
+            internal KnownLogDecision Decision;
+        }
+
+        private readonly KnownIssues _known;
+        private readonly Dictionary<KnownIssue, int> _used = new Dictionary<KnownIssue, int>();
+        private readonly Dictionary<KnownIssue, int> _listenerUsed = new Dictionary<KnownIssue, int>();
+        private readonly Dictionary<int, Observation> _disk = new Dictionary<int, Observation>();
+        private readonly Dictionary<long, Observation> _listener = new Dictionary<long, Observation>();
+        private readonly HashSet<string> _coveredDiskKeys = new HashSet<string>(StringComparer.Ordinal);
+
+        // readEndSeq and phase preserve the actual old caller boundary for the RED extraction. They are NOT
+        // occurrence proof: a listener callback can follow a disk write after an arbitrary scheduling delay.
+        internal KnownLogMerge(KnownIssues known, long readEndSeq) { _known = known ?? throw new ArgumentNullException(nameof(known)); }
+
+        internal KnownLogDecision Disk(int lineNumber, string source, string level, string text)
+        {
+            if (lineNumber <= 0) return Ambiguous("invalid disk entry identity");
+            string key = KnownIssues.OccurrenceKey(source, level, text);
+            if (_disk.TryGetValue(lineNumber, out Observation prior))
+                return prior.Key == key ? prior.Decision : Ambiguous("disk entry identity reused with different content");
+            KnownIssue k = _known.Match(source, level, text, _used);
+            var decision = k == null ? new KnownLogDecision(KnownLogKind.Error) : new KnownLogDecision(KnownLogKind.Known, k.Row);
+            _disk.Add(lineNumber, new Observation { Key = key, Decision = decision });
+            if (k != null) _coveredDiskKeys.Add(key);
+            return decision;
+        }
+
+        internal KnownLogDecision Listener(long seq, string source, string level, string text, KnownLogPhase phase)
+        {
+            if (seq <= 0) return Ambiguous("invalid listener record identity");
+            string key = KnownIssues.OccurrenceKey(source, level, text);
+            if (_listener.TryGetValue(seq, out Observation prior))
+                return prior.Key == key ? prior.Decision : Ambiguous("listener record identity reused with different content");
+
+            // Count unique listener records independently even when their text overlaps disk. In particular the
+            // second listener record cannot hide behind the first disk entry's max_lines=1 verdict.
+            KnownIssue local = _known.Match(source, level, text, _listenerUsed);
+            KnownLogDecision decision;
+            if (local == null) decision = new KnownLogDecision(KnownLogKind.Error);
+            else if (_coveredDiskKeys.Contains(key))
+                decision = Ambiguous("covered disk content overlaps listener; no shared occurrence identity");
+            else
+            {
+                KnownIssue k = _known.Match(source, level, text, _used);
+                decision = k == null ? new KnownLogDecision(KnownLogKind.Error) : new KnownLogDecision(KnownLogKind.Known, k.Row);
+            }
+            _listener.Add(seq, new Observation { Key = key, Decision = decision });
+            return decision;
+        }
+
+        private static KnownLogDecision Ambiguous(string reason) => new KnownLogDecision(KnownLogKind.Ambiguous, reason: reason);
+
+        // A definite unapproved or over-budget record is never downgraded by another record's ambiguity.
+        internal static KnownLogCheckVerdict Verdict(int errors, int ambiguities)
+        {
+            if (errors < 0 || ambiguities < 0) throw new ArgumentOutOfRangeException();
+            return errors > 0 ? KnownLogCheckVerdict.Fail : ambiguities > 0 ? KnownLogCheckVerdict.Incomplete : KnownLogCheckVerdict.Pass;
+        }
     }
 }
