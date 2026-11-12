@@ -5,6 +5,8 @@ packaging and deployment work. See [CONVENTIONS.md](CONVENTIONS.md) for shared
 checkout ownership and [TRACKING.md](TRACKING.md) for issue records.
 These detailed runtime/lifecycle gates supplement the shared
 [failed-change review protocol](FAILED_CHANGE_REVIEW.md); both apply.
+The design, measurement and bounded-execution gates below also apply to new
+implementation work. The incident protocol remains failure-triggered.
 
 ## Trigger and immediate response
 
@@ -70,6 +72,44 @@ stats, artwork or mechanics. A reasonable hypothesis is not live confirmation.
   fingerprints. Preserve concurrent work and never rebuild a shared dirty
   plugin merely to deploy an unrelated correction.
 
+## Design, measurement and bounded execution
+
+- Give mutable state, native writes, callback publication and cleanup explicit
+  owners. Separate policy/codec logic from game adapters where that creates a
+  useful test boundary; use classes or interfaces to express those contracts,
+  not as an extra layer by default. Reuse existing shared hook owners and
+  declared composition. Document lock order and publish immutable registration
+  snapshots; do not invoke consumers under registry locks.
+- For frequent paths, check demand/activation/recursion before optional work.
+  Keep dormant branches free of allocation, reflection and I/O; inspect emitted
+  IL when closures can precede the guard. Extend relevant production-path tests
+  rather than copying the implementation into a model. Keep pure decisions,
+  native cancellation/closure, Unity behavior and peer execution as separately
+  evidenced boundaries under the existing engineering gates above.
+- For performance changes, measure compiled production paths after warm-up in
+  equivalent scenarios. Record hashes, settings, cold/warm state, population and
+  actions; measure allocation and timing separately, frame distributions and
+  memory peaks where relevant. Do not add nested timings or infer game/FPS gains
+  from host fixtures. State instrumentation cost, sample size and coverage gaps;
+  retain the required [stat and timing evidence](CONVENTIONS.md#9-evidence-of-applied-stats-and-comprehensive-diagnostics-author-2026-10-12).
+- Use maintained finite owned Jobs and copied child environments. Admission and
+  runtime supervision require fresh, coherent whole-host physical/commit
+  headroom and process visibility; a sandbox-filtered empty process list does
+  not establish that the user's game is absent. Obtain permitted full-host
+  read-only visibility when needed. If required visibility is unavailable,
+  refuse that workload and record the unverified precondition.
+  Sample GPU headroom only when relevant. A Job commit cap is not a physical
+  reserve or proof of desktop responsiveness.
+- Bound time, retries, progress gaps and diagnostics. Failed, stale or slow
+  telemetry must refuse admission or request owned cancellation. Record the
+  attempted cancellation, its result and actual retained-handle/process/Job
+  closure; use an independent guardian where the supervised call can block.
+  Resume checkpointable work only after fresh admission. Preserve unrelated
+  applications: whole-host observation never authorizes foreign termination.
+  Apply current [resource policies and workload holds](AGENTS.md), and preserve
+  [shared checkout ownership](CONVENTIONS.md#1-one-shared-checkout-several-sessions)
+  and [deployment gates](CONVENTIONS.md#4-installs-versions-and-changelogs).
+
 ## Observability is part of implementation
 
 Every startup gate must produce a bounded, actionable reason. Distinguish
@@ -93,7 +133,10 @@ the author read engineering guides or operate debugging tools; collect existing
 logs yourself after their test. If it fails again, preserve that session and
 return to this incident process before proposing another correction.
 
-Close only after the author confirms the behavior and protected cases are
-verified. Record their words and retain the regression and incident evidence.
+Complete [silent installed verification](CONVENTIONS.md#10-silent-background-game-runs-author-2026-10-12)
+before author testing. Close only after the author confirms the behavior and
+protected cases are verified. Appearance, motion/feel and audible output
+require the author's verdict; automated evidence does not replace it. Record
+their words and retain the regression and incident evidence.
 For an example, see
 [Icon Bearer startup incident](runtime/icon-bearer/INCIDENT_2026-10-07.md).
