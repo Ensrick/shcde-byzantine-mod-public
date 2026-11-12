@@ -1,6 +1,6 @@
 # Issue 66: known-log occurrence accounting
 
-**Source candidate 0.1.10 verified offline; committed net481 build and installed Mono verification pending.**
+**Source candidate 0.1.10: managed regression, committed net481 build, binding and managed ABI qualified. Installed Mono verification remains pending.**
 
 The old `SelfTestRun` reused/suppressed a disk verdict when listener source/level/text matched. Equal text does not establish a shared emission: an old pre-listener disk event plus a new unflushed event is indistinguishable from one event delivered to both transports. A second identical listener error could therefore escape the real `max_lines` budget. This investigation does not attribute the BR refusal, Animals SE refusal or native AV to that accounting defect.
 
@@ -31,4 +31,38 @@ Repository-local raw records remain under `_work/issue66-redgreen-20261112-v2/ba
 
 The first observer extension produced conflicting path/hash metadata after a successful compile; its audit remains failed. Corrected pairing and the actual SDK analyzer-selector ordering passed a separate capture-only check and the next actual build. The RED fixture then ran correctly, but its wrapper attempted to decode non-control console bytes as UTF8. That failed receipt remains false (`b7cc8745...`). Q3 accepted the preserved raw RED through exact ASCII control records in a separate file-only receipt; it did not replay the baseline or rewrite its failure. Complete raw stdout remains unchanged (`8236c8c2...`).
 
-Full committed original-project net481 compilation, maintained BindingCheck/AbiCheck and a separately admitted installed Mono run remain pending. The desktop fixture does not establish original BepInEx listener ordering, a disk flush watermark, complete pre-listener coverage, uncapped capture, atomic transport correlation or a complete physical emission count. It cannot turn unknown overlap into identity. No game, installation, performance improvement, visual/audio acceptance or issue-completion claim follows from this offline result.
+A separately admitted installed Mono run remains pending; completed static checks are recorded below. The desktop fixture does not establish original BepInEx listener ordering, a disk flush watermark, complete pre-listener coverage, uncapped capture, atomic transport correlation or a complete physical emission count. It cannot turn unknown overlap into identity. No game, installation, performance improvement, visual/audio acceptance or issue-completion claim follows from this offline result.
+
+## Committed production-harness qualification
+
+The original net481 project built from exact commit
+`b556ee0ceaeb5d9b58e2ef44ce60e172e199bc1e`: all 51 regular export files matched
+raw Git blobs. Actual Csc consumed 47 manual and 2 generated sources, 132
+references and no embedded resources; 186 compiler inputs had exact pre/post
+hashes and intermediate/final DLL bytes matched. Build: **0 warnings, 0 errors**.
+The artifact is 613,376 bytes, SHA256
+`b92cc6956d5d33deaf0edbbfb262c737009d35b1bbed803157467d5442a41b8f`.
+Its version is 0.1.10.0 with the exact commit in InformationalVersion.
+
+Maintained BindingCheck found **172 targets**. Maintained AbiCheck returned raw
+exit 0: **1 candidate, 0 broken, 0 errors, 0 warnings**, resolving installed
+SE2.14.3. This is an explicitly OUTDATED control while the staged newer version
+awaits its separate decision. It does not establish dependency currency, native
+coexistence, feature activation, deployment or installed Mono behavior.
+
+Two observer failures remain preserved. The first export inherited Git's
+core.autocrlf and produced CRLF instead of raw blob bytes; the size/hash gate
+stopped before Csc. The successful export used command-scoped
+`git -c core.autocrlf=false -c core.eol=lf archive`, without a persistent config
+change or post-export normalization. The passing ABI tool then hit a wrapper
+comparison of uppercase versus lowercase SHA text. A separate file-only audit
+validated only well-formed hexadecimal hashes case-insensitively, rechecked
+full input/export/compiler bookends and accepted the raw tool result. The
+original failed observer receipt remains false; no build or tool was replayed.
+
+Private guarded evidence: `issue66-net481-build-v2-20261112`,
+`issue66-net481-bindings-20261112`, `issue66-net481-abi-20261112` (original failed
+observer/raw successful tool), and `issue66-net481-abi-readback-20261112`.
+File-only readback artifact SHA256:
+`0e06d888a68c04a22b7e0fb3c360d7d298c67727eb3098bc026136d48f27ea80`.
+No file was installed and no game or native rendering process was launched.
