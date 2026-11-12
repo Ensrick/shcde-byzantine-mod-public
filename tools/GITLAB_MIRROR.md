@@ -110,3 +110,11 @@ Verification must use a standalone clone with no source-object alternates. First
 show that the converted baseline lacks the original objects, then recover them
 and verify all original objects and preserved converted branches/tags. A shared
 clone borrowing this checkout's objects cannot prove recovery works.
+
+## Historical-prefix compatibility
+
+A fresh conversion can change generated attributes and therefore historical
+commit/tag IDs. Refuse publication when the old mapping changes; preserve the
+old verified graph. The [dated local repair](GITLAB_MIRROR_PREFIX_2026-11-12.md)
+records the exact qualified snapshot, dependency stores and remaining remote
+verification. Its alternate-backed prepared store is not a standalone backup.
