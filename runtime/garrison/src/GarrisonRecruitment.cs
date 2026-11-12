@@ -7,6 +7,11 @@ using System.Collections.Generic;
 
 namespace StrongholdStaticPreview
 {
+    /// <summary>
+    /// Paid reservation evidence owned by one notification observer. The mutable
+    /// receipt and GoodsPaid dictionary may be retained or edited independently.
+    /// Native peasant-to-carrier conversion can still be pending.
+    /// </summary>
     public sealed class GarrisonRecruitmentReceipt
     {
         public string UnitKey { get; internal set; }
@@ -24,6 +29,13 @@ namespace StrongholdStaticPreview
 
     public static class GarrisonRecruitmentEvents
     {
+        /// <summary>
+        /// Notifies observers synchronously, in subscription order, after verified
+        /// payment/reservation. Production publication runs under the SDK engine's
+        /// GameSimulationAPI.SyncRoot monitor. Each observer receives its own copy;
+        /// changing it cannot veto/refund payment or change another observer's bill.
+        /// This is not a settled-unit, rendering or native UI notification.
+        /// </summary>
         public static event Action<GarrisonRecruitmentReceipt> NativePurchaseReserved;
 
         internal static void Publish(GarrisonRecruitmentReceipt receipt)
@@ -32,9 +44,24 @@ namespace StrongholdStaticPreview
             if (observers == null) return;
             foreach (Action<GarrisonRecruitmentReceipt> observer in observers.GetInvocationList())
             {
-                try { observer(receipt); }
+                try { observer(CopyForObserver(receipt)); }
                 catch (Exception ex) { SHCDESE.Logging.LogHelper.Error(ex, "Garrison reservation observer failed: " + receipt.UnitKey); }
             }
+        }
+
+        // Notification observers own their payload; retaining or editing one
+        // cannot change the producer's paid evidence or a later observer's bill.
+        private static GarrisonRecruitmentReceipt CopyForObserver(GarrisonRecruitmentReceipt receipt)
+        {
+            var copy = new GarrisonRecruitmentReceipt {
+                UnitKey = receipt.UnitKey, NativeCarrier = receipt.NativeCarrier,
+                UnitId = receipt.UnitId, UnitGlobalId = receipt.UnitGlobalId,
+                OwnerPlayerId = receipt.OwnerPlayerId, GarrisonId = receipt.GarrisonId,
+                GarrisonGlobalId = receipt.GarrisonGlobalId, GoldPaid = receipt.GoldPaid,
+                StableLinked = receipt.StableLinked, MediumArmorPaid = receipt.MediumArmorPaid
+            };
+            foreach (var item in receipt.GoodsPaid) copy.GoodsPaid.Add(item.Key, item.Value);
+            return copy;
         }
     }
 

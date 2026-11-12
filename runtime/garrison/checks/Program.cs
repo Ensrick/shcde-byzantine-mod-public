@@ -46,7 +46,8 @@ internal static class Program
             ("Carrier.WarmedOverwriteAllocatesZero", CarrierAllocation)
         };
 #if GARRISON_PITCH_CHECKS
-        cases = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(cases, PitchContractChecks.Cases()));
+        cases = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(
+            System.Linq.Enumerable.Concat(cases, PitchContractChecks.Cases()), ReceiptIsolationChecks.Cases()));
 #endif
         var failed = new List<string>();
         foreach (var test in cases)

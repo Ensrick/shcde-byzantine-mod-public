@@ -10,18 +10,34 @@ The project requires a .NET 9 SDK and defaults ByzantineSdkSourceRoot to runtime
 
 A passing run prints all 19 named cases and returns zero. The cases cover fresh placement admission, callback and click ownership, capture completion and expiry, carrier keys and sprite/flatten values, and two warmed allocation loops. Each allocation loop measures 10,000 actual calls after warmup with fixed dictionary capacity; these counters measure the managed host and are not an in-game benchmark.
 
+HostBindings suppresses only the five diagnostic-output leaves referenced by the physical GameMapperAPI and supplies the external MainControls.CurrentSubAction field. MapperTrace.Gate returns its input unchanged; these leaves do not set SDK availability, callback results, cursor state or mapper acceptance. The actual mapper remains compiled and exercised. Active diagnostic budgets, module identities, registry observations, log delivery and logging failure isolation are outside this host's coverage.
+
 The fixture uses synchronous event delivery, controlled editor callbacks and queries, and pinned local records. Those records do not assert native ABI layout. Rendering and detour calls throw. Native callbacks, R3 delivery, rendering, game startup, frame timing and gameplay require separate verification. The production net481 build and complete emitted metadata/body review are separate from this suite.
 
-## Optional stockpile-pitch contract checks
+## Optional stockpile-pitch and receipt contract checks
 
-The default `PitchContractChecks=false` keeps the original 19-case placement/capture/carrier suite. To include twelve recruitment/payment checks, run from the repository root:
+The default `PitchContractChecks=false` keeps the original 19-case placement/capture/carrier suite. To include twelve recruitment/payment checks and four receipt-observer checks, run from the repository root:
 
 ```powershell
 dotnet run --project runtime/garrison/checks/GarrisonChecks.csproj --configuration Release -p:PitchContractChecks=true
 ```
 
-This mode runs all 31 cases with the same assertions and returns zero only when every case passes. `PitchProductionRoot` defaults to the repository's `runtime` directory; the existing `ByzantineSdkSourceRoot` default remains `runtime/sdk/src`. These properties can select a separately reviewed source tree. The project fails if a required source is absent; it does not replace production implementations.
+This mode runs all 35 cases with the same assertions and returns zero only when every case passes. `PitchProductionRoot` defaults to the repository's `runtime` directory; the existing `ByzantineSdkSourceRoot` default remains `runtime/sdk/src`. These properties can select a separately reviewed source tree. The project fails if a required source is absent; it does not replace production implementations.
 
 The additional links compile the actual Garrison recruitment offer, Units equipment matcher, SDK recruitment Bill/CanRecruit/Query and SDK scratch-cost adapter. The cases distinguish raw stockpile pitch 7 from refined pitch 8, preserve 350 gold and the other seven offers, reject insufficient/wrong/extra payment, and check scratch restoration on success and exception. Controlled external stock and native query/purchase boundaries supply observations and scalar callback results; billing and matcher logic are not duplicated. The panel label change requires its production build and visual verification separately.
 
 Both allocation loops remain managed 10,000-call checks at fixed capacity. This suite does not accept native stockpile debit, R3 delivery, real purchase recovery, native layout, plugin startup, UI, installation or fee policy. A preserved private baseline/candidate run established the five old resource-identity failures and all 31 candidate passes. After source admission in `d8f486776f4989c86edfbfa33e4e3038509f161c`, the portable maintained project was built and run on 2026-10-19 with `PitchContractChecks=true` and its default source roots: both commands returned zero and all 31 named cases passed. This is the maintained project's own execution evidence. SourceLink remains first-postbuild evidence without a before-Csc consumed-byte claim; in-game/frame performance remains unmeasured.
+
+## Receipt ownership and current verification scope
+
+The four receipt cases call the actual GarrisonRecruitmentEvents.Publish method. They check scalar values and subscription order, mutation by an earlier observer, retained payload/dictionary aliases across observers after publication, and a mutating observer that throws. The optional fixture error sink records that deliberate exception and is restored in finally; unexpected logging still throws by default.
+
+Production receipt fields, properties and event signatures are unchanged. Notification now supplies an independent mutable receipt and GoodsPaid dictionary to each observer, so editing or retaining one no longer changes another observer's evidence. This deliberately changes the old shared-mutation behavior; unknown external consumers may have depended on it. Intended purchase decisions need a separately qualified prepayment decision API. Production notification remains synchronous under GameSimulationAPI.SyncRoot after verified payment/reservation, while native conversion can remain pending; it is neither a veto/refund nor a settled-unit or UI notification.
+
+On 2026-11-12 the focused physical-source qualification ran the twelve Pitch cases and these four receipt cases: the original publisher produced thirteen passes and the three expected receipt failures; the isolated-payload candidate produced sixteen passes and no failures, with unchanged public shape. That focused qualification did not include the maintained nineteen-case placement suite. The dated 2026-10-19 thirty-one-case evidence above remains historical.
+
+The maintained physical GarrisonChecks project was then built and run in both modes on 2026-11-12: default passed all 19 cases, and Pitch passed all 35 cases. Both builds and runs returned zero; both builds reported zero warnings and errors. The original nineteen assertions remained unchanged. In each mode, the two warmed 10,000-call allocation observations were still zero bytes.
+
+Actual Csc captures joined the emitted and executed managed-test DLLs to 8 default /15 Pitch physical manual sources, two generated sources per mode, 164 references and no resources. Before/after hashes matched for 188 default /195 Pitch unique compiler-input files; intermediate and final DLL bytes matched, and each run revalidated its exact prior build, captures and artifacts. The default test DLL is 49,152 bytes, SHA-256 `066135e2816efa0f2b2ea8a3fa39ec957f317df69681b604b093a1687f8dcbaf`; the Pitch test DLL is 85,504 bytes, SHA-256 `fd2d4a6f596160533cf1665eb2c1caf35fec02db9aea2a4ebf66d628102ad813`. Retained qualification receipts are named `garrison-maintained-{default-build,default-run,pitch-build,pitch-run}-20261112`; the reviewed guard was `0180166a37a23f7c2352695751f4d0c0550762ff80bac7459a2a7371127e2e19`.
+
+These are source-level managed-boundary results from the captured working-tree inputs. They are not a production plugin or a committed-export/net481 build. Native purchase, identity/admission/save behavior, GUI, active diagnostics, installation, visual and audio acceptance remain separate open gates.

@@ -33,6 +33,7 @@
     <Compile Include="$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs" Link="Production\GameRecruitmentAPI.cs" />
     <Compile Include="$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs" Link="Production\NativeRecruitmentCosts.cs" />
     <Compile Include="PitchContractChecks.cs" />
+    <Compile Include="ReceiptIsolationChecks.cs" />
     <Compile Include="PitchHostBindings.cs" />
   </ItemGroup>
   <Target Name="RequirePitchSource" BeforeTargets="PrepareForBuild" Condition="'$(PitchContractChecks)' == 'true'">

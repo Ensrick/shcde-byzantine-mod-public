@@ -175,6 +175,7 @@ namespace CrusaderDE
     {
         public static MainControls instance = new();
         public int CurrentAction;
+        public int CurrentSubAction;
     }
     public sealed class EditorDirector
     {
@@ -222,5 +223,24 @@ namespace MonoMod.RuntimeDetour
         public Hook(System.Reflection.MethodInfo method, Delegate handler) =>
             throw new NotSupportedException("Hook installation is forbidden in this source host.");
         public T GenerateTrampoline<T>() => throw new NotSupportedException("No detour boundary is implemented.");
+    }
+}
+
+// Suppressed diagnostic-output boundary only. The physical GameMapperAPI still
+// owns availability, dispatch, callbacks and placement decisions. These leaves
+// neither alter those decisions nor cover production diagnostic budgets, module
+// identity/registry observations, log delivery or logging failure isolation.
+namespace ByzantineSdkDiagnostics
+{
+    internal static class LifetimeTrace
+    {
+        internal static void Written(bool value) { }
+        internal static void Click(int mapper) { }
+    }
+    internal static class MapperTrace
+    {
+        internal static void Identity(int mapper) { }
+        internal static void Emit(int value, string stage, int mapper) { }
+        internal static int Gate(int value, string stage, int mapper) => value;
     }
 }

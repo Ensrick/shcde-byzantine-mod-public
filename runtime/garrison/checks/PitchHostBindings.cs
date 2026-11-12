@@ -119,7 +119,18 @@ namespace ByzantineSdk
     }
 }
 namespace SHCDESE.Logging
-{ public static class LogHelper { public static void Error(Exception error,string message) => throw new NotSupportedException(message,error); } }
+{
+    public static class LogHelper
+    {
+        internal static Action<Exception, string> FixtureErrorSink;
+        public static void Error(Exception error, string message)
+        {
+            var sink = FixtureErrorSink;
+            if (sink != null) { sink(error, message); return; }
+            throw new NotSupportedException(message, error);
+        }
+    }
+}
 namespace StrongholdStaticPreview
 {
     internal sealed class GarrisonIdentityStore
