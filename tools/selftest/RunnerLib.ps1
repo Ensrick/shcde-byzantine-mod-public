@@ -312,27 +312,58 @@ function Compare-LoadOrder([string[]]$Author, [string[]]$Run, [string[]]$Ignore 
     return [pscustomobject]@{ Same = $same; Common = $ca.Count; Detail = $detail }
 }
 
+# Only the self-test's exact log-replay envelopes are quotations, not new
+# exception events. Keep unknown/malformed shapes and actual self-test faults.
+# The BZSTAT branch validates its complete fixed field sequence and Quote escapes;
+# a topic/known marker inside a quoted value cannot masquerade as a top-level field.
+function Test-UnityDiagnosticReplay([string]$Line) {
+    if ($Line -cnotmatch '^\[(?<level>Info|Warning)\s*:\s*Byzantine self-test \(never shipped\)\]\s+(?<body>.*)$') { return $false }
+    $level = $Matches['level']; $body = $Matches['body']
+    $character = '(?:\\[\\nrt"]|[^"\\\r\n\t])'
+    $quoted = '"' + $character + '*"'
+    $token = '(?:' + $quoted + '|[^\s="\\]+)'
+    $nonemptyToken = '(?:"' + $character + '+"|[^\s="\\]+)'
+    $checks = '(?:Byzantine/companion sources logged no Error/Fatal line(?: after the main menu)?|No Unity or Script Extender error naming a Byzantine plugin)'
+    if ($level -ceq 'Info') {
+        return ($body -cmatch '^\[ByzSelfTest\] known issues known-issues\.json sha256 [0-9a-fA-F]{64}: [0-9]+ entries: .+$') -or
+            ($body -cmatch ('^\[ByzSelfTest\] KNOWN \S+ \(' + $checks + '\): line [0-9]+ \[(?:Error|Fatal):[^\]\r\n]+\] .+$'))
+    }
+    $knownLog = '^BZSTAT schema=1 kind=fault plugin=byzantine\.selftest ver=' + $token +
+        ' sha256=[0-9a-fA-F]{64} tick=-?[0-9]+ utc=\S+ topic=log-error known=' + $nonemptyToken +
+        ' check="' + $checks + '" line="(?:line [0-9]+|LogOutput\.log line [0-9]+) \[(?:Error|Fatal):[^"\\\]\r\n\t]+\] ' + $character + '*"$'
+    $summary = '^\[ByzSelfTest\] FAIL ' + $checks + ': [0-9]+ line\(s\), verbatim: ' +
+        '(?:line [0-9]+|LogOutput\.log line [0-9]+) \[(?:Error|Fatal):[^\]\r\n]+\] .+$'
+    return ($body -cmatch $knownLog) -or ($body -cmatch $summary)
+}
+
 <#
   Exception blocks of a Unity player log (-logFile) with a stack frame or message naming a Byzantine/companion
-  assembly: a line naming an exception type, followed by its stack lines, up to a blank line. One record per
+  assembly, excluding exact self-test quotation envelopes: a line naming an exception type, followed by its
+  stack lines, up to a blank line. Repeated actual events remain separate. One record per
   block: { Line; Text } (Text capped at 1500 characters).
 #>
 function Find-UnityExceptions([string[]]$Lines, [string]$Pattern = 'Byzantin|StrongholdStaticPreview|HospitallerTest|Landscape') {
     $out = New-Object System.Collections.Generic.List[object]
     $i = 0
     $n = @($Lines).Count
+    $exceptionStart = '(^|\s)([A-Za-z_][\w.]*Exception)(:|\s|$)'
     while ($i -lt $n) {
         $l = $Lines[$i]
-        if ($l -match '(^|\s)([A-Za-z_][\w.]*Exception)(:|\s|$)') {
+        if ($l -match $exceptionStart) {
             $start = $i
+            $replay = Test-UnityDiagnosticReplay $l
             $sb = New-Object System.Text.StringBuilder
             [void]$sb.AppendLine($l)
             $i++
             while ($i -lt $n -and $Lines[$i].Trim().Length -gt 0 -and ($Lines[$i] -match '^\s' -or $Lines[$i] -match '^[\w.<>`+\[\],]+[:.][\w<>`.]+\s*\(' -or $Lines[$i] -match '^\s*at ' -or $Lines[$i] -match '^Rethrow as ')) {
+                # Never let an excluded quotation swallow a later exception
+                # head, even if Unity indents that new event. An unfamiliar
+                # quoted inner head is conservatively retained as evidence.
+                if ($replay -and $Lines[$i] -match $exceptionStart) { break }
                 [void]$sb.AppendLine($Lines[$i]); $i++
             }
             $text = $sb.ToString()
-            if ($text -match $Pattern) { $out.Add([pscustomobject]@{ Line = $start + 1; Text = $(if ($text.Length -gt 1500) { $text.Substring(0, 1500) + ' ...' } else { $text }) }) }
+            if (-not $replay -and $text -match $Pattern) { $out.Add([pscustomobject]@{ Line = $start + 1; Text = $(if ($text.Length -gt 1500) { $text.Substring(0, 1500) + ' ...' } else { $text }) }) }
             continue
         }
         $i++

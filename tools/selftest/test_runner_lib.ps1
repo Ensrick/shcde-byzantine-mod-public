@@ -251,6 +251,71 @@ $ulog = @('Initialize engine version', 'NullReferenceException: Object reference
 $ux = Find-UnityExceptions $ulog
 T 'unity.log: two Byzantine exception blocks, the stock one ignored' ($ux.Count -eq 2 -and $ux[0].Line -eq 2 -and $ux[1].Line -eq 9) (($ux | ForEach-Object Line) -join ',')
 
+# Current G0 capture (2026-11-12): one original event + four emitted quotations.
+$brOriginal = @'
+[Error  :Border Rider approved action bank] [BR_R138] startup refused; existing Border Rider kept: System.IO.InvalidDataException: Installed Preview changed; Border Rider bridge requires a new contract check.
+  at ByzantineBorderRiderActions.PreviewBridge..ctor (System.String expectedHash) [0x0007d] in <0a476c005c884f049fb215150e4c7ae7>:0
+  at ByzantineBorderRiderActions.Runtime.Begin (BepInEx.Logging.ManualLogSource logger, System.String directory) [0x0002f] in <0a476c005c884f049fb215150e4c7ae7>:0
+'@
+$brIssueDefinition = @'
+[Info   :Byzantine self-test (never shipped)] [ByzSelfTest] known issues known-issues.json sha256 5d4ffb462202f9393c28658828fdf40401270638e8bc7cd62fbd45d9e3d6107b: 1 entries: FWP-D2-05 [Error:Border Rider approved action bank] contains '[BR_R138] startup refused; existing Border Rider kept: System.IO.InvalidDataException: Installed Preview changed; Border Rider bridge requires a new contract check.' (max 1)
+'@
+$brKnownBz = @'
+[Warning:Byzantine self-test (never shipped)] BZSTAT schema=1 kind=fault plugin=byzantine.selftest ver=0.1.9+159501574fb7a81ff6cd33510ce802ffae179ee9 sha256=7eb7fc508e0c21f76ad23d49e096554402a132680172d10cbbd336ee9a7fcd57 tick=0 utc=2026-11-12T12:10:07.929Z topic=log-error known=FWP-D2-05 check="Byzantine/companion sources logged no Error/Fatal line" line="line 2138 [Error:Border Rider approved action bank] [BR_R138] startup refused; existing Border Rider kept: System.IO.InvalidDataException: Installed Preview changed; Border Rider bridge requires a new contract check.\n  at ByzantineBorderRiderActions.PreviewBridge..ctor (System.String expectedHash) [0x0007d] in <0a476c005c884f049fb215150e4c7ae7>:0 \n  at ByzantineBorderRiderActions.Runtime.Begin (BepInEx.Logging.ManualLogSource logger, System.String directory) [0x0002f] in <0a476c005c884f049fb215150e4c7ae7>:0 "
+'@
+$brKnownNote = @'
+[Info   :Byzantine self-test (never shipped)] [ByzSelfTest] KNOWN FWP-D2-05 (Byzantine/companion sources logged no Error/Fatal line): line 2138 [Error:Border Rider approved action bank] [BR_R138] startup refused; existing Border Rider kept: System.IO.InvalidDataException: Installed Preview changed; Border Rider bridge requires a new contract check.
+  at ByzantineBorderRiderActions.PreviewBridge..ctor (System.String expectedHash) [0x0007d] in <0a476c005c884f049fb215150e4c7ae7>:0
+  at ByzantineBorderRiderActions.Runtime.Begin (BepInEx.Logging.ManualLogSource logger, System.String directory) [0x0002f] in <0a476c005c884f049fb215150e4c7ae7>:0
+'@
+$brSummary = @'
+[Warning:Byzantine self-test (never shipped)] [ByzSelfTest] FAIL Byzantine/companion sources logged no Error/Fatal line: 1 line(s), verbatim: line 2249 [Error:Landscape animal palettes] ANIMALS_REFUSED unreviewed SE binary; native animal behavior retained; 1 KNOWN line(s), not counted: FWP-D2-05: line 2138 [Error:Border Rider approved action bank] [BR_R138] startup refused; existing Border Rider kept: System.IO.InvalidDataException: Installed Preview changed; Border Rider bridge requires a new contract check.
+  at ByzantineBorderRiderActions.PreviewBridge..ctor (System.String expectedHash) [0x0007d] in <0a476c005c884f049fb215150e4c7ae7>:0
+  at ByzantineBorderRiderActions.Runtime.Begin (BepInEx.Logging.ManualLogSource logger, System.String directory) [0x0002f] in <0a476c005c884f049fb215150e4c7ae7>:0
+'@
+
+$capturedUnity = (($brOriginal, $brIssueDefinition, $brKnownBz, $brKnownNote, $brSummary) -join "`n`n") -split '\r?\n'
+$capturedExceptions = Find-UnityExceptions $capturedUnity
+T 'unity.log captured G0: only the original BR event is counted' ($capturedExceptions.Count -eq 1 -and $capturedExceptions[0].Line -eq 1 -and $capturedExceptions[0].Text.StartsWith('[Error  :Border Rider approved action bank]') -and $capturedExceptions[0].Text.Contains('at ByzantineBorderRiderActions.PreviewBridge..ctor'))
+T 'unity.log captured G0: all-source scan still retains the actual known exception' ((Find-UnityExceptions $capturedUnity '.').Count -eq 1)
+$repeatedBr = (($brOriginal, $brOriginal) -join "`n`n") -split '\r?\n'
+T 'unity.log: identical real events are not content-deduplicated' ((Find-UnityExceptions $repeatedBr).Count -eq 2)
+$stageFault = @('[Warning:Byzantine self-test (never shipped)] [ByzSelfTest] FAIL Stage Census: exception: System.TypeLoadException: actual self-test failure', '  at ByzantineSelfTest.SelfTestRun.Tick ()', '')
+T 'unity.log: actual self-test Stage failure remains an exception' ((Find-UnityExceptions $stageFault).Count -eq 1)
+$topicFault = $brKnownBz.Replace('topic=log-error', 'topic=exception')
+T 'unity.log: BZSTAT actual exception topic is not a log replay' ((Find-UnityExceptions @($topicFault, '')).Count -eq 1)
+$misleadingTopic = $brKnownBz.Replace('topic=log-error', 'topic=exception').Replace('kept:', 'kept: topic=log-error known=decoy')
+T 'unity.log: markers inside quoted data cannot change the top-level topic' ((Find-UnityExceptions @($misleadingTopic, '')).Count -eq 1)
+$duplicateKnown = $brKnownBz.Replace(' known=FWP-D2-05 ', ' known=FWP-D2-05 known=duplicate ')
+T 'unity.log: duplicate BZSTAT fields are not accepted as a replay' ((Find-UnityExceptions @($duplicateKnown, '')).Count -eq 1)
+$brokenQuote = $brKnownBz.TrimEnd().TrimEnd('"')
+T 'unity.log: unterminated quoted BZSTAT is not hidden' ((Find-UnityExceptions @($brokenQuote, '')).Count -eq 1)
+$nonHarnessQuote = $brKnownNote.Replace(':Byzantine self-test (never shipped)]', ':Other Byzantine plugin]')
+T 'unity.log: another source with identical KNOWN text stays visible' ((Find-UnityExceptions ($nonHarnessQuote -split '\r?\n')).Count -eq 1)
+$errorHarnessQuote = $brKnownNote.Replace('[Info   :', '[Error  :')
+T 'unity.log: a self-test Error is never discarded as an Info quotation' ((Find-UnityExceptions ($errorHarnessQuote -split '\r?\n')).Count -eq 1)
+$unknownHarness = @('[Info   :Byzantine self-test (never shipped)] genuine System.InvalidOperationException: KNOWN is merely text', '  at ByzantineSelfTest.Fixture.Step ()', '')
+T 'unity.log: unfamiliar self-test Info failure stays visible' ((Find-UnityExceptions $unknownHarness).Count -eq 1)
+$quotedContinuation = $brKnownNote.TrimEnd([char[]]"`r`n") -split '\r?\n'
+$afterEcho = $quotedContinuation + @('NullReferenceException: separate actual failure', '  at ByzantineUnits.Driver.Update ()', '')
+$afterEchoResult = Find-UnityExceptions $afterEcho
+T 'unity.log: a new bare exception immediately after a quotation survives' ($afterEchoResult.Count -eq 1 -and $afterEchoResult[0].Text.StartsWith('NullReferenceException: separate actual failure'))
+$indentedAfterEcho = $quotedContinuation + @('  NullReferenceException: separate indented failure', '  at ByzantineUnits.Driver.Update ()', '')
+$indentedAfterEchoResult = Find-UnityExceptions $indentedAfterEcho
+T 'unity.log: an indented new exception after a quotation is not swallowed' ($indentedAfterEchoResult.Count -eq 1 -and $indentedAfterEchoResult[0].Line -eq $quotedContinuation.Count + 1 -and $indentedAfterEchoResult[0].Text.TrimStart().StartsWith('NullReferenceException: separate indented failure'))
+$rethrowAfterEcho = $quotedContinuation + @('Rethrow as InvalidOperationException: separate actual failure', '  at ByzantineUnits.Driver.Update ()', '')
+$rethrowAfterEchoResult = Find-UnityExceptions $rethrowAfterEcho
+T 'unity.log: a new Rethrow-as exception after a quotation stays visible' ($rethrowAfterEchoResult.Count -eq 1 -and $rethrowAfterEchoResult[0].Line -eq $quotedContinuation.Count + 1 -and $rethrowAfterEchoResult[0].Text.StartsWith('Rethrow as InvalidOperationException: separate actual failure'))
+foreach ($unknownEnvelope in @(
+    @('unknown issue filename', $brIssueDefinition.Replace('known-issues.json', 'another-file.json')),
+    @('unknown log-error check', $brKnownBz.Replace('check="Byzantine/companion sources logged no Error/Fatal line"', 'check="Stage Census"')),
+    @('empty known row', $brKnownBz.Replace('known=FWP-D2-05', 'known=""')),
+    @('missing embedded occurrence', $brKnownBz.Replace('line="line 2138 [Error:Border Rider approved action bank] ', 'line="')),
+    @('literal tab not produced by Quote', $brKnownBz.Replace('startup refused', ('startup' + "`t" + 'refused')))
+)) {
+    T ("unity.log: malformed/unfamiliar quotation stays visible ({0})" -f $unknownEnvelope[0]) ((Find-UnityExceptions @($unknownEnvelope[1], '')).Count -eq 1)
+}
+
 # ---- state file round trip
 $sig = [ordered]@{ 'Stronghold Crusader Definitive Edition_Data/a b.txt' = '12|638000000000000000'; 'BepInEx/x.cfg' = '1|2' }
 Save-JsonAtomic (Join-Path $run 'sig.json') $sig
