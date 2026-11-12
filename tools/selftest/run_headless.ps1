@@ -192,6 +192,12 @@ function Get-SavesListing([string]$dir) {
 }
 function Get-ForeignGames { @(Get-Process -Name $processName -ErrorAction SilentlyContinue) }
 
+# The public native helpers return zero on a failed OS read. Zero headroom also
+# requires abort; neither case is permission to continue the owned run.
+function Test-RunningMemorySample([UInt64]$AvailablePhysicalBytes, [UInt64]$AvailableCommitBytes) {
+    return $AvailablePhysicalBytes -gt 0 -and $AvailableCommitBytes -gt 0
+}
+
 function ConvertTo-UtcDate($value) {
     if ($null -eq $value -or "$value" -eq '') { return $null }
     if ($value -is [datetime]) { return $value.ToUniversalTime() }
@@ -869,6 +875,11 @@ try {
     $deadline = $launchAt.AddSeconds($TimeoutSeconds)
     $lastNote = Get-Date; $lastBeat = Get-Date; $finalAt = $null; $privateWindows = @{}
     while (-not $game.WaitForExit(250)) {
+        $nativeMemoryAbort = $game.WatchdogReason
+        if ($nativeMemoryAbort) {
+            $ctx.MemoryFloor = $nativeMemoryAbort; $ctx.EndReason = "aborted: native memory watchdog requested owned Job cancellation ($nativeMemoryAbort)"
+            $game.Kill(); break
+        }
         $visible = $game.WindowsOnUserDesktop()
         if ($visible.Count -gt 0) {
             $ctx.WindowHits++
@@ -889,11 +900,14 @@ try {
         }
         # The memory kill floors (second layer behind the native watchdog): an environment abort, never a FAIL by itself.
         $avail = [HiddenDesktopProcess]::AvailablePhysicalBytes()
-        if ($avail -gt 0 -and $avail / $gib -lt $RamKillFloorGB) {
+        $commit = [HiddenDesktopProcess]::AvailableCommitBytes()
+        if (-not (Test-RunningMemorySample $avail $commit)) {
+            $game.Kill(); $ctx.MemoryFloor = 'memory telemetry unavailable or zero headroom'; $ctx.EndReason = "aborted: $($ctx.MemoryFloor); owned Job cancellation requested"; break
+        }
+        if ($avail / $gib -lt $RamKillFloorGB) {
             $game.Kill(); $ctx.MemoryFloor = ("available RAM {0:N1} GB under {1} GB" -f ($avail / $gib), $RamKillFloorGB); $ctx.EndReason = "killed: $($ctx.MemoryFloor)"; break
         }
-        $commit = [HiddenDesktopProcess]::AvailableCommitBytes()
-        if ($commit -gt 0 -and $commit / $gib -lt $CommitKillFloorGB) {
+        if ($commit / $gib -lt $CommitKillFloorGB) {
             $game.Kill(); $ctx.MemoryFloor = ("commit headroom {0:N1} GB under {1} GB" -f ($commit / $gib), $CommitKillFloorGB); $ctx.EndReason = "killed: $($ctx.MemoryFloor)"; break
         }
         $p = $game.PeakJobMemoryBytes(); if ($p -gt $ctx.Peak) { $ctx.Peak = $p }
@@ -915,10 +929,14 @@ try {
             Say ("running {0:N0} s; peak job memory {1:N1} GB, game peak working set {2:N1} GB, job-wide peak working set {3:N1} GB (now {4:N1}); last result line: {5}" -f ((Get-Date) - $launchAt).TotalSeconds, ($ctx.Peak / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), ([double]$jw / $gib), $tail)
         }
     }
-    # The native watchdog ended the job (the loop saw the exit first): its reason is the memory floor of the run. The exit
-    # code tells it from a game that had exited by itself before the watchdog ended a leftover child.
+    # Preserve every watchdog cancellation attempt/result, including FAILED and a
+    # concurrent natural/non123 root exit. Root exit alone does not prove Job or
+    # descendant closure; retained-handle checks remain mandatory.
     $wd = $game.WatchdogReason
-    if ($wd -and $ctx.EndReason -eq 'not launched' -and $game.ExitCode -eq [HiddenDesktopProcess]::WatchdogExitCode) { $ctx.MemoryFloor = $wd; $ctx.EndReason = "killed: $wd" }
+    if ($wd) {
+        $ctx.MemoryFloor = $wd
+        if ($ctx.EndReason -eq 'not launched') { $ctx.EndReason = "aborted: native memory watchdog requested owned Job cancellation ($wd); observed root exit $($game.ExitCode)" }
+    }
     if ($ctx.MemoryFloor) { Say "Memory floor: $($ctx.MemoryFloor) (environment abort)"; Save-State 'launched' -Beat }
     $ctx.PrivateWindows = @($privateWindows.Keys)
     # The exit is awaited on the process handle (never a PID poll: a reused PID could hide the author's new game).

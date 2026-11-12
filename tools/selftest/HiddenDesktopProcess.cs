@@ -39,6 +39,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -226,6 +227,11 @@ public sealed class HiddenDesktopProcess : IDisposable
             TerminateProcess(_process.process, 125);
             throw new Win32Exception(Marshal.GetLastWin32Error(), "AssignProcessToJobObject");
         }
+        // A failed read may have cancelled the still-empty Job before creation.
+        // Never resume a subsequently assigned game under a latched watchdog.
+        // Start()'s existing failure cleanup closes the owned kill-on-close Job.
+        if (WatchdogReason != null)
+            throw new InvalidOperationException("Memory watchdog refused before resume: " + WatchdogReason);
         if (ResumeThread(_process.thread) == uint.MaxValue)
         {
             int error = Marshal.GetLastWin32Error();
@@ -245,29 +251,60 @@ public sealed class HiddenDesktopProcess : IDisposable
         }
     }
 
-    /// <summary>One watchdog pass (every 100 ms on a pool thread): ends the job when available physical RAM or the commit
-    /// headroom is under its floor while the job holds a process. Never throws (an exception on a timer thread would end
-    /// the runner).</summary>
-    void Watch(object state)
+    // Pure production boundary shared by the timer and its regression fixture.
+    // Available zero is valid exhaustion and is handled by the configured floor.
+    internal static string MemoryTelemetryFault(bool success, ulong totalPhysical, ulong availablePhysical,
+        ulong totalCommit, ulong availableCommit, double querySeconds)
     {
+        if (!success) return "GlobalMemoryStatusEx failed";
+        if (totalPhysical == 0 || totalCommit == 0 || availablePhysical > totalPhysical || availableCommit > totalCommit)
+            return "incoherent memory telemetry";
+        if (double.IsNaN(querySeconds) || double.IsInfinity(querySeconds) || querySeconds < 0 || querySeconds > 0.5)
+            return "slow or invalid memory telemetry clock";
+        return null;
+    }
+
+    // Called only under _watchLock, preserving ownership across termination and
+    // Dispose. Record an attempted cancellation and its result, never success by
+    // inference. An independently guarded caller must still prove process exit.
+    void AbortWatchdogJob(string reason)
+    {
+        if (_watchStopped || _job == IntPtr.Zero || _watchdogReason != null) return;
+        bool terminated = false;
+        string outcome;
         try
         {
-            lock (_watchLock)
-            {
-                if (_watchStopped || _job == IntPtr.Zero || _watchdogReason != null) return;
-                var s = new MemoryStatusEx { length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
-                if (!GlobalMemoryStatusEx(ref s)) return;
-                string what = null;
-                ulong value = 0, floor = 0;
-                if (_physicalFloor > 0 && s.availPhys < _physicalFloor) { what = "available RAM"; value = s.availPhys; floor = _physicalFloor; }
-                else if (_commitFloor > 0 && s.availPageFile < _commitFloor) { what = "commit headroom"; value = s.availPageFile; floor = _commitFloor; }
-                if (what == null || JobPids().Length == 0) return;
-                TerminateJobObject(_job, WatchdogExitCode);
-                _watchdogReason = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.0} GB under {2:0.##} GB, native watchdog at {3:yyyy-MM-ddTHH:mm:ss.fff}Z",
-                    what, value / GiB, floor / GiB, DateTime.UtcNow);
-            }
+            terminated = TerminateJobObject(_job, WatchdogExitCode);
+            outcome = terminated ? "TerminateJobObject succeeded" :
+                "TerminateJobObject FAILED Win32=" + Marshal.GetLastWin32Error().ToString(CultureInfo.InvariantCulture);
         }
-        catch (Exception) { }
+        catch (Exception ex) { outcome = "TerminateJobObject threw " + ex.GetType().Name; }
+        _watchdogReason = reason + "; " + outcome + ", native watchdog at " + DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>One 100 ms watchdog pass. Invalid/failed/slow telemetry requests
+    /// termination of this retained owned Job; no process is terminated by PID.
+    /// A blocked timer/native call still requires an independent outer guardian.</summary>
+    void Watch(object state)
+    {
+        lock (_watchLock)
+        {
+            if (_watchStopped || _job == IntPtr.Zero || _watchdogReason != null) return;
+            try
+            {
+                var s = new MemoryStatusEx { length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
+                long began = Stopwatch.GetTimestamp();
+                bool success = GlobalMemoryStatusEx(ref s);
+                double querySeconds = (Stopwatch.GetTimestamp() - began) / (double)Stopwatch.Frequency;
+                string fault = MemoryTelemetryFault(success, s.totalPhys, s.availPhys, s.totalPageFile, s.availPageFile, querySeconds);
+                if (fault != null) { AbortWatchdogJob(fault); return; }
+                if (_physicalFloor > 0 && s.availPhys < _physicalFloor)
+                    AbortWatchdogJob(string.Format(CultureInfo.InvariantCulture, "available RAM {0:0.0} GB under {1:0.##} GB", s.availPhys / GiB, _physicalFloor / GiB));
+                else if (_commitFloor > 0 && s.availPageFile < _commitFloor)
+                    AbortWatchdogJob(string.Format(CultureInfo.InvariantCulture, "commit headroom {0:0.0} GB under {1:0.##} GB", s.availPageFile / GiB, _commitFloor / GiB));
+            }
+            catch (Exception ex) { AbortWatchdogJob("memory watchdog fault " + ex.GetType().Name); }
+        }
     }
 
     /// <summary>The runner's environment with <paramref name="overrides"/> applied, as a sorted Unicode block.</summary>
