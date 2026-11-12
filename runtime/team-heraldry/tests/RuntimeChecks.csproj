@@ -1,4 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
   <ItemGroup><Compile Include="../SpriteArtwork.cs"/><Compile Include="../TeamArtworkPolicy.cs"/><Compile Include="../SentinelDeathDiagnostics.cs"/><Compile Include="../StandingPreview.cs"/><Compile Include="../../icon-bearer/src/SpriteScale.cs"/><Compile Include="RuntimeChecks.cs"/><Compile Include="UnityBoundary.cs"/></ItemGroup>
+  <!-- Compile the current DDS owner/validation/capture path; Unity and diagnostics remain explicit fixture doubles. -->
+  <ItemGroup>
+    <Compile Include="../../troop-dds-20261012/loader/DdsTexture.cs"/>
+    <Compile Include="../../troop-dds-20261012/loader/DdsHeader.cs"/>
+    <Compile Include="../../startup-hash-20261012/FastHash.cs"/>
+    <Compile Include="../../startup-art-20261012/DdsArtScopeGuard.cs"/>
+  </ItemGroup>
 </Project>
