@@ -46,7 +46,7 @@ def load_work_envelope(hold):
 
 
 def require_released_hold(authority=None):
-    """Default active-HOLD refusal; explicit typed one-A0 admission is isolated."""
+    """Default active-HOLD refusal; explicit typed one-capture admission is isolated."""
     if authority is not None:
         # Optional A0 is explicit object flow. No import, selector, environment
         # lookup or different canonical-HOLD semantics on the default path.

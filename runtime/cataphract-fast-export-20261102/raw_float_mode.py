@@ -199,6 +199,63 @@ def publish(path, value):
         os.fsync(stream.fileno())
 
 
+def closed_a0_for_repeat(prior_pin, root_pin, source_ref):
+    """Authenticate one completed A0 through its independent Root closure.
+
+    This reads bounded immutable certificates only; it never reopens a process
+    or Job. A1 has a fresh one-use authority and may not turn an incomplete,
+    different-source or diagnostic-only worker record into an accepted A0.
+    """
+    need(type(source_ref) is str and len(source_ref) == 40
+         and all(c in "0123456789abcdef" for c in source_ref), "Exact paired source reference required")
+    prior = parsed(pinned(prior_pin))
+    need(prior["schema"] == "cat-raw-float-parent-closed/1" and prior["captureLabel"] == "A0"
+         and prior["sourceRef"] == source_ref and prior["processAndJobClosed"] is True
+         and prior["exportPhaseCommitted"] is False and prior["qualityCredit"] is False
+         and prior["full45minuteQualified"] is False, "Exact same-source closed A0 required")
+    need(type(prior["planSha256"]) is str and len(prior["planSha256"]) == 64
+         and all(c in "0123456789abcdef" for c in prior["planSha256"])
+         and type(prior["targetStates"]) is list and len(prior["targetStates"]) == 2
+         and [row.get("planIndex") for row in prior["targetStates"]] == [2, 10],
+         "Exact complete A0 full-plan digest and two target film states required")
+    need(len(json.dumps(prior["targetStates"], allow_nan=False, separators=(",", ":")).encode()) <= 64 * 1024,
+         "Bounded finite A0 target state required")
+    closure = prior["closure"]
+    need(all(closure.get(key) is True for key in ("processHandleSignalled", "jobMembersAbsent",
+         "gpuMonitorJoined", "sourcePinsUnchanged")), "Positive previous A0 owned closure required")
+    root = parsed(pinned(root_pin))
+    need(root["schema"] == "apishared_guarded_test/1" and root["passed"] is True
+         and type(root["exitCode"]) is int and root["exitCode"] == 0
+         and all(root.get(key) is True for key in ("nativeRootClosureComplete", "pathUnchanged", "ownedTempRemoved"))
+         and root["failure"] is None, "Positive previous Root completion required")
+    books = root["nativeSourceAndHoldBookends"]
+    empty, job, terminal = (root[key] for key in
+        ("nativeRootJobEmptyBeforeClose", "nativeRootJobClose", "nativeRootWorkerTerminal"))
+    need(books["unchanged"] is True and books["errors"] == []
+         and empty["complete"] is True and empty["empty"] is True and empty["pids"] == []
+         and all(job.get(key) is True for key in ("closeAttempted", "closeSucceeded", "originalHandleInvalidated"))
+         and job["duplicateJobHandleCreated"] is False
+         and all(terminal.get(key) is True for key in ("identityExact", "signaled", "handleClosed", "handleCloseAttempted"))
+         and type(terminal["exitCode"]) is int and terminal["exitCode"] == 0,
+         "Previous Root source/Job/process proofs must all be positive")
+    def same_pin(left, right):
+        return (Path(left["path"]).resolve() == Path(right["path"]).resolve()
+                and all(left[key] == right[key] for key in ("bytes", "sha256")))
+    capture = root["realA0Capture"]
+    need(capture["rootClosureProven"] is True and capture["rootClosureStillRequired"] is False
+         and same_pin(capture["rawClosed"], prior_pin), "Root must certify this exact closed A0")
+    result_pin = pin(capture["path"], 128 * 1024)
+    need(result_pin["sha256"] == capture["sha256"], "Previous Root A0 result changed")
+    result = parsed(pinned(result_pin, 128 * 1024))
+    need(result["schema"] == "cat-real-a0-root-result/1" and result["complete"] is True
+         and result["sourceRef"] == source_ref and same_pin(result["rawClosed"], prior_pin)
+         and result["oneNativeCapture"] is True and result["parentHandlesClosed"] is True
+         and result["sourceAndHoldAndPrerequisiteBookends"] is True
+         and result["canonicalHoldChanged"] is False and result["qualityCredit"] is False
+         and result["full45minuteQualified"] is False, "Exact positive previous A0 parent result required")
+    return prior
+
+
 class PairController:
     """Finite selection/postcondition state, not another process supervisor.
 
@@ -210,6 +267,27 @@ class PairController:
         self.source_ref, self.authority = source_ref, authority
         self.started, self.closed = [], []
         self.failed = False
+
+    def adopt_closed_a0(self, prior_pin, root_pin):
+        """Seed exactly one prior A0 for a separately admitted one-capture A1.
+
+        The old in-process A0->A1 sequence is unchanged. Adoption is allowed only
+        on a fresh controller, authenticates Root closure, and retains pins and
+        scalar certificate values; it grants no process or capture permission.
+        """
+        need(not self.failed and not self.started and not self.closed,
+             "A prior A0 may seed a fresh pair controller only once")
+        prior = closed_a0_for_repeat(prior_pin, root_pin, self.source_ref)
+        worker = parsed(pinned(prior["worker"]))
+        spec_pin = worker["spec"]
+        spec = parsed(pinned(spec_pin, 32 * 1024))
+        need(worker["schema"] == "cat-raw-float-worker-cleaned/1" and worker["captureLabel"] == "A0"
+             and worker["sourceRef"] == self.source_ref and worker["workerResourcesClosed"] is True
+             and spec["captureLabel"] == "A0" and spec["sourceRef"] == self.source_ref
+             and spec["authority"] == self.authority and spec["priorClosedProof"] is None,
+             "Previous A0 must use the same exact raw source authority")
+        self.started.append(("A0", dict(spec_pin)))
+        self.closed.append(dict(prior_pin))
 
     def begin(self, label, spec_pin):
         need(not self.failed and len(self.started) == len(self.closed) and len(self.started) < 2

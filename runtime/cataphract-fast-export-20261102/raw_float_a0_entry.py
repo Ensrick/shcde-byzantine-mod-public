@@ -615,7 +615,9 @@ def observe_host_conflicts(windows, legacy, members, observation=None):
 def capture(index, *, args, scope, safety, native, api, check, pair, previous):
     label = ("A0", "A1")[index]
     authority=getattr(safety,"authority",None)
-    if authority is not None:need(index==0 and scope["captures"]==1,"Explicit authority permits only one fresh A0")
+    if authority is not None:
+        need(scope["captures"]==1 and label==authority.capture_label,
+             "Explicit authority permits one matching fresh A0 or closed-A0-bound A1")
     root = Path(args.run_root).resolve() / label
     need(not root.exists(), "Fresh unique raw capture; no retries")
     check()
@@ -819,6 +821,22 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
         need(not cleanup_errors, "Actual raw owner cleanup refused: "+repr(cleanup_errors))
 
 
+def capture_sequence(scope, authority, pair):
+    """Select the existing ordinals; one explicit A1 adopts only a closed A0.
+
+    No process, Job, START or native API is touched here. The default generic
+    A0->A1 sequence and the typed legacy one-A0 case retain their old ordering.
+    """
+    if authority is None:
+        return range(scope["captures"]),None
+    need(scope["captures"]==1,"Explicit authority permits one capture only")
+    if authority.capture_label=="A0":return (0,),None
+    need(authority.capture_label=="A1","Known one-capture authority label required")
+    prior=authority.prior_closed_pin
+    pair.adopt_closed_a0(prior,authority.prior_root_pin)
+    return (1,),prior
+
+
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument("--execute", action="store_true")
@@ -877,14 +895,17 @@ def main():
     pair = PairController(scope["sourceRef"], scope["rawAuthority"])
     accepted = []
     began = time.perf_counter()
-    for index in range(scope["captures"]):
+    indices,prior=capture_sequence(scope,authority,pair)
+    for index in indices:
         need(time.perf_counter()-began < 840., "Finite outer pair deadline")
         accepted.append(capture(index, args=args, scope=scope, safety=safety, native=native, api=api,
-            check=check, pair=pair, previous=accepted[-1] if accepted else None))
+            check=check, pair=pair, previous=accepted[-1] if accepted else prior))
     check()
     result=dict(complete=True, accepted=accepted, nativeCaptures=len(accepted),
         maximumCaptures=2, maximumFilms=48, qualityCredit=False, exportPhaseCommitted=False,
         full45minuteQualified=False)
+    if prior is not None:
+        result.update(priorAcceptedA0=prior,cumulativeNativeCaptures=len(pair.closed))
     if authority is not None:result["rawA0Authority"]=authority.retire_receipt()
     publish(root/"PAIR_RESULT.json",result)
 

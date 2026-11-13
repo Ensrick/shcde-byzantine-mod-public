@@ -1,4 +1,4 @@
-"""Explicit, typed, one-A0 permission. No ambient activation or HOLD override.
+"""Explicit typed one-capture permission. No ambient activation or HOLD override.
 
 Only resource_safety.require_released_hold(authority=exact_object) may expose
 the detached effective record. Ordinary callers still obey canonical HOLD.
@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 import sys
 
-from raw_float_mode import need, parsed, pin, read_regular, load_pinned_module
+from raw_float_mode import need, parsed, pin, pinned, read_regular, load_pinned_module, closed_a0_for_repeat
 
 GIB = 2**30
 ROLES = ("parent", "controller", "worker")
@@ -185,6 +185,15 @@ class RawA0Authority:
     def spec_pin(self):return dict(self._record["spec"])
     @property
     def run_root(self):return self._record["runRoot"]
+    @property
+    def capture_label(self):return self._record["captureLabel"]
+    @property
+    def prior_closed_pin(self):
+        if self.capture_label == "A0":return None
+        return dict(parsed(pinned(self._record["spec"], 32768))["priorClosedProof"])
+    @property
+    def prior_root_pin(self):
+        return None if self.capture_label == "A0" else dict(self._record["priorRootResult"])
 
     def _claim_path(self,role):
         return Path(self._record["controlRoot"])/("raw-a0-"+role+".claim.json")
@@ -208,11 +217,15 @@ class RawA0Authority:
     def _validate(self):
         need(not self._retired and pin(self._path,128*1024)==self._pin,"A0 authority retired or replaced")
         r=self._record;i=self._invocation
-        need(type(r) is dict and set(r)=={"schema","nonce","sourceRef","runRoot","controlRoot","createdUtc",
+        fields={"schema","nonce","sourceRef","runRoot","controlRoot","createdUtc",
             "expiresUtc","canonicalHold","rootGuardian","roles","spec","nativePrimitives","sourcePins","effectiveHold",
-            "captureLabel","maximumCaptures","scope"} and r["schema"]=="cat-raw-a0-authority/1"
-            and r["captureLabel"]=="A0" and type(r["maximumCaptures"]) is int and r["maximumCaptures"]==1,
-            "Exact one-A0 authority schema")
+            "captureLabel","maximumCaptures","scope"}
+        need(type(r) is dict, "Exact one-A0 authority schema")
+        a0=(r.get("schema")=="cat-raw-a0-authority/1" and set(r)==fields and r.get("captureLabel")=="A0")
+        a1=(r.get("schema")=="cat-raw-a1-authority/1" and set(r)==fields|{"priorRootResult"}
+            and r.get("captureLabel")=="A1")
+        need((a0 or a1) and type(r["maximumCaptures"]) is int and r["maximumCaptures"]==1,
+             "Exact one-A1 authority schema" if r.get("schema")=="cat-raw-a1-authority/1" else "Exact one-A0 authority schema")
         need(i.role in ROLES and type(i.arguments) is tuple and all(type(a) is str for a in i.arguments)
              and type(r["nonce"]) is str and len(r["nonce"])==32 and all(c in "0123456789abcdef" for c in r["nonce"])
              and r["nonce"]==i.nonce and type(r["sourceRef"]) is str and len(r["sourceRef"])==40
@@ -268,16 +281,25 @@ class RawA0Authority:
         verify_pin(r["spec"],32768)
         need(Path(r["spec"]["path"])==Path(i.spec_path),"Exact A0 spec identity")
         spec=parsed(read_regular(i.spec_path,32768))
-        need(spec["schema"]=="cat-raw-float-native-caller-spec/1" and spec["captureLabel"]=="A0"
-             and spec["sourceRef"]==r["sourceRef"] and spec["priorClosedProof"] is None
-             and spec["expectedPlanSha256"] is None and spec["expectedTargetStates"] is None,
-             "Only fresh A0, never A1/resume/replay")
+        if a0:
+            need(spec["schema"]=="cat-raw-float-native-caller-spec/1" and spec["captureLabel"]=="A0"
+                 and spec["sourceRef"]==r["sourceRef"] and spec["priorClosedProof"] is None
+                 and spec["expectedPlanSha256"] is None and spec["expectedTargetStates"] is None,
+                 "Only fresh A0, never A1/resume/replay")
+        else:
+            need(spec["schema"]=="cat-raw-float-native-caller-spec/1" and spec["captureLabel"]=="A1"
+                 and spec["sourceRef"]==r["sourceRef"], "Exact one-A1 spec label and source required")
+            prior=closed_a0_for_repeat(spec["priorClosedProof"],r["priorRootResult"],r["sourceRef"])
+            need(spec["expectedPlanSha256"]==prior["planSha256"]
+                 and spec["expectedTargetStates"]==prior["targetStates"],
+                 "A1 must repeat the exact closed A0 full plan and target state")
         verify_pin(r["scope"],128*1024)
         scope=parsed(read_regular(r["scope"]["path"],128*1024))
         need(scope["schema"]=="cat-raw-float-owned-entry-scope/1"
              and scope["sourceRef"]==r["sourceRef"] and scope["nonce"]==r["nonce"]
              and type(scope["captures"]) is int and scope["captures"]==1 and scope["a0Spec"]==r["spec"],
-             "Exact pre-materialized one-A0 scope/spec, no self-referential approval pin")
+             "Exact pre-materialized one-A0 scope/spec, no self-referential approval pin" if a0 else
+             "Exact pre-materialized one-A1 scope/spec, no self-referential approval pin")
         start=Path(scope["startToken"])
         need(start.is_absolute() and start.resolve()==start and start.is_relative_to(run) and start!=run,
              "Exact owned future START token path")
@@ -310,7 +332,8 @@ class RawA0Authority:
              and hold.get("originalFacingGroups") is True and hold.get("actionReadback") is True
              and hold.get("residentWindow")==dict(action="lance_walk",maxPhases=1)
              and hold.get("cyclesConcurrentStatesFactor")=="0.25" and spec["authority"]==hold.get("rawFloatWitness"),
-             "One original A0 mode and matching existing raw protocol")
+             "One original A0 mode and matching existing raw protocol" if a0 else
+             "One original A1 repeat and matching existing raw protocol")
         if self._claim_pin is not None:
             need(pin(self._claim_path(i.role),16384)==self._claim_pin,"Owned role admission claim replaced")
         helper_path=Path(__file__).resolve().with_name("raw_a0_executable_lease.py")
