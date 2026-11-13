@@ -29,7 +29,7 @@ LIMITS = dict(producerJobBytes=6*GIB, producerResidentBytes=4*GIB, outerJobBytes
     workerSeconds=300, cleanupInsideWorkerSeconds=60, outerSeconds=840,
     preSTARTAckSeconds=2, pulseAgeSeconds=2, gpuIntervalSeconds=1,
     gpuQuerySeconds=1, gpuNoAckSeconds=2, gpuStartupFreeMiB=8192, gpuLiveFreeMiB=2048,
-    maximumMembers=8, maximumRetainedIdentities=64, maximumOutputBytes=256*1024**2)
+    maximumMembers=32, maximumRetainedIdentities=64, maximumOutputBytes=256*1024**2)
 LIMITS.update(maximumOutputEntries=512, maximumAllocatedOutputUpperBoundBytes=GIB)
 OUTER_ENVELOPE = dict(schema="cat-raw-float-outer-owner-envelope/1", limits=LIMITS,
     scope="One finite independent parent Job around the unchanged six-GiB producer role")
@@ -82,7 +82,7 @@ class RetainedOuterMembers:
 
     No image-name filter or guessed process tree is used. Every reported member
     must have exact creation identity and exact membership in the anonymously
-    created Job whose sole handle stays here. At most eight current members and
+    created Job whose sole handle stays here. At most 32 current members and
     64 retained process handles remain supported. Only when that handle budget
     is needed, positively terminal exact members absent from the fresh census
     may be closed and archived as immutable values. The archive is separately
@@ -105,6 +105,9 @@ class RetainedOuterMembers:
         self.closed = False
         self.watchdog = watchdog
         self.terminal_after_close = None
+        self.first_failed_census = None
+        self.first_failed_census_attempted = False
+        self.first_failed_census_capture_failed = False
 
     def capture(self):
         need(self.watchdog.heartbeat() is None, "Independent outer progress watchdog")
@@ -114,11 +117,33 @@ class RetainedOuterMembers:
                 return value
         raise RuntimeError("Complete outer membership did not stabilize within three bounded observations")
 
+    def _census(self, stage, require_empty=False):
+        # One fixed 32-slot query; no resizing, retry, partial-list admission or
+        # resource-limit change. First failure is bounded diagnostic evidence,
+        # retained before cleanup; later observations cannot overwrite it.
+        snapshot = None
+        try:
+            snapshot = self.job.members_snapshot(capacity=LIMITS["maximumMembers"])
+            need(snapshot["querySeconds"] <= .5, "Slow outer Job census")
+            pids = tuple(self.job.members_from_snapshot(snapshot, maximum=LIMITS["maximumMembers"]))
+            need(len(pids) <= LIMITS["maximumMembers"] and len(pids) == len(set(pids)),
+                 "Complete unique outer Job set")
+            need(not require_empty or not pids, "Actual outer Job is not empty after retained identities retired")
+            return snapshot, pids
+        except BaseException as error:
+            if not self.first_failed_census_attempted:
+                self.first_failed_census_attempted = True
+                try:
+                    self.first_failed_census = dict(stage=stage, maximumMembers=LIMITS["maximumMembers"],
+                        snapshot=deepcopy(snapshot), reason=repr(error)[:1024], admissionCredit=False)
+                except BaseException:
+                    # Evidence allocation cannot replace the original refusal.
+                    # Never relabel a later snapshot as the first failed query.
+                    self.first_failed_census_capture_failed = True
+            raise
+
     def _capture_once(self):
-        before = self.job.members_snapshot()
-        need(before["querySeconds"] <= .5, "Slow outer Job census")
-        pids = tuple(self.job.members_from_snapshot(before))
-        need(len(pids) <= LIMITS["maximumMembers"] and len(pids) == len(set(pids)), "Complete unique outer Job set")
+        before, pids = self._census("before-members")
         current = []
         for pid in pids:
             need(self.watchdog.heartbeat() is None, "Outer census progress watchdog")
@@ -149,9 +174,7 @@ class RetainedOuterMembers:
                  "Member escaped exact outer Job without positive retained exit proof")
             if member: proof.record["exactOuterMember"] = True
             current.append(proof)
-        after = self.job.members_snapshot()
-        need(after["querySeconds"] <= .5, "Slow final outer Job census")
-        final = tuple(self.job.members_from_snapshot(after))
+        after, final = self._census("after-members")
         if final != pids:
             for pid in set(pids)-set(final):
                 need(any(p.identity["pid"] == pid and p.record.get("exactOuterMember") is True
@@ -257,9 +280,7 @@ class RetainedOuterMembers:
             except BaseException as error: errors.append(repr(error))
         self.closed = not errors
         need(not errors, "Retained member retirement refused: " + repr(errors))
-        snapshot = self.job.members_snapshot()
-        need(snapshot["querySeconds"] <= .5 and self.job.members_from_snapshot(snapshot) == [],
-             "Actual outer Job is not empty after retained identities retired")
+        snapshot, _ = self._census("final-empty", require_empty=True)
         return dict(schema="cat-raw-retained-normal-close/2",
                     processHandleSignalled=True, jobMembersAbsent=True,
                     exactMemberExits=exits, exactMemberExitsScope="remaining-held-roster",
@@ -786,6 +807,8 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
             publish(root/"OWNER_FAILURE.json", dict(complete=False, reason=reason, cleanupErrors=cleanup_errors,
                 job=job.record if job else None,
                 retainedTerminalProof=members.terminal_after_close if members else None,
+                firstFailedMembershipCensus=members.first_failed_census if members else None,
+                firstFailedMembershipCensusCaptureFailed=members.first_failed_census_capture_failed if members else False,
                 hostConflictObservation=conflict_observation,
                 guardianPulseObservation=progress.last_observation if progress is not None else None,
                 qualityCredit=False, full45minuteQualified=False))

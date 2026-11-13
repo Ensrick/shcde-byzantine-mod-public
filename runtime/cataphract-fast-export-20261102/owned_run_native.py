@@ -198,7 +198,13 @@ class Native:
             require(self.api.AssignProcessToJobObject(job.handle, ph), 'Assign suspended helper before resume')
             process.assigned = True
             require(self.member(ph, job.handle), 'New helper not in exact Job')
-            require(self.api.ResumeThread(th) == 1, 'Unexpected suspended helper resume result')
+            C.set_last_error(0)
+            resume = int(self.api.ResumeThread(th))
+            resume_error = C.get_last_error()
+            process.record['resumeThread'] = dict(previousSuspendCount=resume,
+                win32Error=resume_error, expectedPreviousSuspendCount=1)
+            require(resume == 1, 'Unexpected suspended helper resume result: previousSuspendCount='
+                + str(resume) + ', expected=1, recordedWin32=' + str(resume_error))
             process.close_thread()
             return process
         except BaseException as original:
@@ -329,9 +335,13 @@ class OwnedRunJob:
             affinity=int(row.basic.affinity), priority=int(row.basic.priority), peakProcessCommit=int(row.peakProcessMemory),
             peakJobCommit=int(row.peakJobMemory))
 
-    def members_snapshot(self):
+    def members_snapshot(self, capacity=8):
+        # Capacity bounds this metadata buffer, never a Job resource allowance.
+        # Defaults and fields preserve existing tiny/borrowed-Root callers. Do
+        # not depend on self.limits: Root readbacks borrow only the live handle.
+        require(type(capacity) is int and 1 <= capacity <= 32, 'Bounded Job PID-list capacity')
         require(self.handle is not None, 'A retained owned Job handle is required for the PID-list query')
-        data = C.create_string_buffer(8 + 8*C.sizeof(C.c_size_t))
+        data = C.create_string_buffer(8 + capacity*C.sizeof(C.c_size_t))
         returned = W.DWORD()
         C.set_last_error(0)
         began = time.perf_counter()
@@ -339,17 +349,18 @@ class OwnedRunJob:
         error = C.get_last_error()
         elapsed = time.perf_counter()-began
         assigned, count = C.cast(data, C.POINTER(W.DWORD))[0:2]
-        values = (C.c_size_t * min(count, 8)).from_buffer(data, 8)
+        values = (C.c_size_t * min(count, capacity)).from_buffer(data, 8)
         return dict(querySucceeded=ok, win32Error=error, returnedLength=int(returned.value),
             infoClass=3, queriedJobHandle=int(self.handle), bufferBytes=C.sizeof(data),
             sizeofDWORD=C.sizeof(W.DWORD), sizeofULONG_PTR=C.sizeof(C.c_size_t),
             rawBufferHex=data.raw.hex(), assigned=int(assigned), count=int(count),
-            decodedPids=[int(v) for v in values], decodedTruncated=count > 8, querySeconds=elapsed)
+            decodedPids=[int(v) for v in values], decodedTruncated=count > capacity, querySeconds=elapsed)
 
     @staticmethod
-    def members_from_snapshot(snapshot):
+    def members_from_snapshot(snapshot, maximum=8):
+        require(type(maximum) is int and 1 <= maximum <= 32, 'Bounded Job PID-list maximum')
         require(snapshot['querySucceeded'] and snapshot['assigned'] == snapshot['count']
-                and snapshot['count'] <= 8 and not snapshot['decodedTruncated'],
+                and snapshot['count'] <= maximum and not snapshot['decodedTruncated'],
                 'Incomplete/oversize tiny Job membership')
         return sorted(snapshot['decodedPids'])
 
