@@ -145,8 +145,30 @@ class BoundedMemoryRequest:
 
 
 @dataclass(frozen=True)
+class TotalJobBudgetRequest(BoundedMemoryRequest):
+    """Explicit whole-Job ceiling with a conservative full host reservation.
+
+    This opt-in request reserves commit_growth_bytes against FREE HOST commit,
+    just like an ordinary request. Its separate total_job_commit_bytes is the
+    whole-role Job target, not new private growth. No observed private bytes,
+    working set or historical peak are credited against the host reservation.
+    The policy requires this target to equal the unchanged actual Job cap.
+    """
+    total_job_commit_bytes: int
+
+    def __post_init__(self):
+        super().__post_init__()
+        _integer(self.total_job_commit_bytes, "total Job budget", positive=True)
+        if (self.total_job_commit_bytes > MAX_JOB_BYTES
+                or self.commit_growth_bytes != self.total_job_commit_bytes):
+            raise ValueError("Total Job budget requires its full host commit reservation")
+
+
+@dataclass(frozen=True)
 class PressureDecision:
-    """Legacy projected_job_commit_bytes is private-sum plus full growth.
+    """Legacy projected_job_commit_bytes is private-sum plus full growth
+    for BoundedMemoryRequest, or max(current private, explicit total target)
+    for TotalJobBudgetRequest. Host commit always reserves the full growth.
 
     This planning forecast is not an atomic kernel Job accounting measurement.
     """
@@ -205,7 +227,8 @@ class AdaptiveMemoryPolicy:
             return self._critical("invalid-control-state")
         if stop_requested or not watchdog_ok:
             return self._critical("STOP" if stop_requested else "watchdog")
-        if type(observation) is not MemoryObservation or type(request) is not BoundedMemoryRequest:
+        if (type(observation) is not MemoryObservation
+                or type(request) not in (BoundedMemoryRequest, TotalJobBudgetRequest)):
             return self._critical("invalid-telemetry-or-request")
         try:
             _number(now, "decision clock")
@@ -236,7 +259,14 @@ class AdaptiveMemoryPolicy:
         growth = max(request.resident_target_bytes-o.own_working_set_bytes, 0)
         physical = o.available_physical_bytes-growth
         commit = commit_free-request.commit_growth_bytes
-        projected_job = o.observed_job_commit_bytes+request.commit_growth_bytes
+        if type(request) is TotalJobBudgetRequest:
+            if request.total_job_commit_bytes != o.job_limit_bytes:
+                return self._critical("total-job-budget-cap-mismatch")
+            # A total ceiling is not a claim of fresh incremental allocation.
+            # Keep host growth above fully charged; do not subtract private/WS.
+            projected_job = max(o.observed_job_commit_bytes, request.total_job_commit_bytes)
+        else:
+            projected_job = o.observed_job_commit_bytes+request.commit_growth_bytes
         fits_job = projected_job <= o.job_limit_bytes
         current_safe = o.available_physical_bytes >= s.physical_pause_bytes and commit_free >= s.commit_pause_bytes
         physical_floor = s.physical_pause_bytes+(s.burst_margin_bytes if growth else 0)

@@ -149,6 +149,7 @@ class PilotSupervisor:
         self._adaptive_last_observation = self._adaptive_last_job_usage = None
         self._adaptive_source_identity = None
         self._raw_initial_request = None
+        self._raw_admission_request = None
         if adaptive_memory:
             self._adaptive_session = uuid.uuid4().hex
             self._pause_event, self._pause_lock = threading.Event(), threading.Lock()
@@ -517,8 +518,14 @@ class PilotSupervisor:
             observed_job_commit_bytes=current_private, commit_accounting='job-member-current-private-sum',
             owned_monotonic_seconds=measured, job_limit_bytes=self.budget)
         forecast=self.admission_forecast()
-        request = module.BoundedMemoryRequest(forecast[0] if admission else self._adaptive_bootstrap_bytes,
-                                             forecast[1] if admission else 0)
+        if admission and self._raw_initial_request is not None:
+            if forecast != (4*GIB,6*GIB) or self.budget != 6*GIB:
+                raise RuntimeError('Exact raw total Job budget and unchanged host reservation required')
+            request = module.TotalJobBudgetRequest(forecast[0],forecast[1],self.budget)
+            self._raw_admission_request = dict(accounting='total-job-budget',**asdict(request))
+        else:
+            request = module.BoundedMemoryRequest(forecast[0] if admission else self._adaptive_bootstrap_bytes,
+                                                 forecast[1] if admission else 0)
         self._adaptive_last_observation = asdict(observation)
         self._adaptive_last_job_usage = dict(usage) if usage is not None else None
         decision = self._adaptive_policy.decide(observation, request, self.clock())
@@ -549,6 +556,8 @@ class PilotSupervisor:
             lastCurrentPrivateSample=self._adaptive_last_current_private,
             maximumObservedCurrentPrivateBytes=self._adaptive_max_current_private,
             postExitCounterError=self._adaptive_postexit_counter_error)
+        if self._raw_admission_request is not None:
+            record['adaptiveMemory']['rawAdmissionRequest'] = self._raw_admission_request
         ack_path = self.run/'MEMORY_QUIESCED.json'
         def terminal_guard():
             now = self.clock()
@@ -716,7 +725,9 @@ class PilotSupervisor:
         return decision
 
     def admission_forecast(self):
-        # This selects the already-authorized typed request; no resident/peak credit.
+        # Raw tuple: resident target and full HOST commit reservation. Its Job
+        # charge is an explicit total ceiling at admission, not new growth.
+        # Ordinary bootstrap stays incremental; no resident/private/peak credit.
         return self._raw_initial_request or (self._adaptive_bootstrap_bytes,self._adaptive_bootstrap_bytes)
 
     def prestart_requirements(self, decision):
