@@ -80,6 +80,8 @@ class A0ProcessBinding:
         verify_pin(native_pin)
         need(Path(type(api).__init__.__code__.co_filename).resolve()==Path(native_pin["path"]),
              "Exact reviewed native identity implementation")
+        need(Path(type(api).process_image.__code__.co_filename).resolve()==Path(native_pin["path"]),
+             "Exact reviewed native image implementation")
         self.api,self.current_handle,self.parent_proof=api,current_handle,parent_proof
         self.native_pin=dict(native_pin)
         self.closed=False
@@ -89,6 +91,24 @@ class A0ProcessBinding:
         parent=ProcessIdentity.read(self.api.identity(self.parent_proof.handle))
         need(parent==ProcessIdentity.read(self.parent_proof.identity), "Retained authority parent identity changed")
         return current,parent
+    def observe_executable(self,current):
+        # The embedded interpreter's sys.executable need not name the host image.
+        # Query the borrowed current-process handle; the pinned helper checks
+        # creation identity before/after without acquiring another native handle.
+        need(not self.closed and type(current) is ProcessIdentity,
+             "Exact current OS executable creation identity")
+        image=self.api.process_image(self.current_handle)
+        need(type(image) is dict and set(image)=={"identity","path","queryFlags","reportedCharacters"}
+             and type(image["queryFlags"]) is int and image["queryFlags"]==0
+             and type(image["reportedCharacters"]) is int and 0<image["reportedCharacters"]<32768,
+             "Exact current OS executable image record")
+        need(ProcessIdentity.read(image["identity"])==current,
+             "Exact current OS executable creation identity")
+        raw=image["path"]
+        need(type(raw) is str and "\0" not in raw and Path(raw).is_absolute()
+             and len(raw.encode("utf-16-le",errors="surrogatepass"))==2*image["reportedCharacters"],
+             "Exact absolute OS executable path")
+        return str(Path(raw).resolve())
     def close(self):
         need(not self.closed,"Authority parent proof already retired")
         self.closed=True
@@ -207,6 +227,8 @@ class RawA0Authority:
         current,parent=self._binding.observe()
         need(type(i.current) is ProcessIdentity and type(i.parent) is ProcessIdentity
              and current==i.current and parent==i.parent,"Actual current/parent PID and creation identity differ")
+        need(Path(self._binding.observe_executable(current))==Path(i.executable_path),
+             "Actual OS executable differs from finite A0 role")
         if i.role=="parent":expected_parent=ProcessIdentity.read(r["rootGuardian"])
         else:
             prior_role=ROLES[ROLES.index(i.role)-1]
@@ -327,9 +349,7 @@ def bind_current_authority(path,expected_sha256,*,role,source_ref,run_root,nonce
     need(not (Path(r["controlRoot"])/("raw-a0-"+role+".claim.json")).exists(),
          "A consumed CLI role cannot bootstrap another A0")
     role_row=r["roles"][role]
-    need(Path(role_row["entry"]["path"])==Path(entry_path).resolve()
-         and Path(role_row["executable"]["path"])==Path(sys.executable).resolve(),
-         "Exact actual A0 executable/source paths")
+    need(Path(role_row["entry"]["path"])==Path(entry_path).resolve(),"Exact actual A0 source path")
     for row in (role_row["entry"],role_row["executable"],r["nativePrimitives"]):verify_pin(row)
     if role=="parent":parent=ProcessIdentity.read(r["rootGuardian"])
     else:
@@ -345,8 +365,11 @@ def bind_current_authority(path,expected_sha256,*,role,source_ref,run_root,nonce
         current_handle=api.api.GetCurrentProcess()
         binding=A0ProcessBinding(api,current_handle,proof,r["nativePrimitives"])
         current,observed_parent=binding.observe()
+        executable=binding.observe_executable(current)
+        need(Path(executable)==Path(role_row["executable"]["path"]),
+             "Actual OS executable differs from finite A0 role")
         invocation=A0Invocation(role,nonce,source_ref,str(Path(run_root).resolve()),current,observed_parent,
-            str(Path(sys.executable).resolve()),str(Path(entry_path).resolve()),str(Path(spec_path).resolve()),tuple(sys.argv))
+            executable,str(Path(entry_path).resolve()),str(Path(spec_path).resolve()),tuple(sys.argv))
         authority=RawA0Authority.prepare(path,expected_sha256,invocation=invocation,binding=binding,
             work_envelope_type=owner.WorkEnvelope,canonical_hold_path=owner.HOLD_PATH)
         # CLI-only bootstrap fallback. Normal checked completion closes before

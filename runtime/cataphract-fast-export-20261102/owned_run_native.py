@@ -93,6 +93,40 @@ class Native:
         require(created > 0, 'Zero process creation identity')
         return {'pid': int(pid), 'creationFileTime': created}
 
+    def process_image(self, handle):
+        """Read an image name through a caller-retained or current-process handle.
+
+        The caller retains handle ownership and supplies process query rights.
+        Success binds the raw OS Win32 path to the same PID/creation identity
+        before and after the query. No handle is opened or closed, and the path
+        is neither normalized nor replaced with an interpreter/module fallback.
+        The reported count is UTF-16 code units, excluding the terminating NUL.
+        The optional signature is configured only when this method is called.
+        Contract: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-queryfullprocessimagenamew
+        """
+        before = self.identity(handle)
+        query = self.api.QueryFullProcessImageNameW
+        query.argtypes = [W.HANDLE, W.DWORD, W.LPWSTR, C.POINTER(W.DWORD)]
+        query.restype = W.BOOL
+        capacity = 32768
+        require(C.sizeof(W.WCHAR) == 2, 'Process image requires UTF-16 WCHAR units')
+        buffer = C.create_unicode_buffer(capacity)
+        C.memset(buffer, 0xff, C.sizeof(buffer))  # A missing terminator cannot borrow a zero-filled tail.
+        count = W.DWORD(capacity)
+        C.set_last_error(0)
+        ok = bool(query(handle, 0, buffer, C.byref(count)))
+        error = C.get_last_error()
+        if not ok:
+            raise RuntimeError('Retained process image query failed (Win32=' + str(error) + ')')
+        reported = int(count.value)
+        require(0 < reported < capacity and buffer[reported] == '\0', 'Process image count or terminator invalid')
+        raw = C.string_at(C.addressof(buffer), reported * 2)
+        path = raw.decode('utf-16-le', errors='surrogatepass')
+        require('\0' not in path and len(path.encode('utf-16-le', errors='surrogatepass')) == reported * 2,
+                'Process image UTF-16 count differs')
+        require(self.identity(handle) == before, 'Retained process image identity changed')
+        return {'identity': before, 'path': path, 'queryFlags': 0, 'reportedCharacters': reported}
+
     def member(self, handle, job):
         snapshot = self.member_snapshot(handle, job)
         require(snapshot['querySucceeded'], 'Exact Job membership unavailable')
