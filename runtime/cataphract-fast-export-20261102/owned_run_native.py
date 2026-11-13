@@ -115,9 +115,14 @@ class Native:
         This is not the static path-identity contract of read_regular.
         READ and DELETE sharing permit a later replacement; WRITE sharing is
         deliberately absent. Identity/size/mtime belong to the one held version,
-        not whichever version occupies its pathname after the read. No retries,
-        freshness/progress credit or JSON interpretation occur in this method.
-        Every error fails closed, including a failed, never-retried handle close.
+        not whichever version occupies its pathname after the read. Only an
+        open-time ERROR_SHARING_VIOLATION (32), before a handle is acquired, may
+        retry: at most three opens, with 1 ms pauses and a 20 ms retry-admission
+        window from the first sharing failure. An OS call/scheduler is not
+        preempted by that window. The caller must still charge actual completion
+        time against its original pulse freshness, progress and live deadlines.
+        No freshness/progress credit or JSON interpretation occurs here. Every
+        other error fails closed; reads, bookends and handle close never retry.
         """
         path = Path(path)
         require(type(maximum) is int and 0 < maximum <= 4096, 'Bounded owned snapshot extent')
@@ -127,15 +132,27 @@ class Native:
         require(stat.S_ISDIR(parent.st_mode) and not getattr(parent, 'st_file_attributes', 0) & 0x400,
                 'Owned snapshot parent must be an ordinary directory')
         parent_identity = parent.st_dev, parent.st_ino
-        C.set_last_error(0)
-        # GENERIC_READ; FILE_SHARE_READ|FILE_SHARE_DELETE; OPEN_EXISTING;
-        # FILE_FLAG_OPEN_REPARSE_POINT rejects rather than follows a leaf link.
-        handle = self.api.CreateFileW(str(path), 0x80000000, 0x1 | 0x4, None, 3, 0x00200000, None)
-        error = C.get_last_error()
-        if handle is None or int(handle) == C.c_void_p(-1).value:
+        sharing_started = None
+        for attempt in range(3):
+            if sharing_started is not None:
+                elapsed = time.perf_counter() - sharing_started
+                if not 0 <= elapsed < .020:
+                    failure.add_note('Owned atomic snapshot sharing retry window expired; no progress credit')
+                    raise failure
+            C.set_last_error(0)
+            # GENERIC_READ; FILE_SHARE_READ|FILE_SHARE_DELETE; OPEN_EXISTING;
+            # FILE_FLAG_OPEN_REPARSE_POINT rejects rather than follows a leaf link.
+            handle = self.api.CreateFileW(str(path), 0x80000000, 0x1 | 0x4, None, 3, 0x00200000, None)
+            error = C.get_last_error()
+            if handle is not None and int(handle) != C.c_void_p(-1).value:
+                break
             failure = C.WinError(error)
             failure.add_note('Owned atomic snapshot open: '+str(path)+' (Win32='+str(error)+')')
-            raise failure
+            if error != 32 or attempt == 2:
+                raise failure
+            if sharing_started is None:
+                sharing_started = time.perf_counter()
+            time.sleep(.001)
         primary = None
         try:
             require(self.api.GetFileType(handle) == 1, 'Owned snapshot must be a disk file')
