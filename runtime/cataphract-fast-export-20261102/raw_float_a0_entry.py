@@ -82,13 +82,25 @@ class RetainedOuterMembers:
 
     No image-name filter or guessed process tree is used. Every reported member
     must have exact creation identity and exact membership in the anonymously
-    created Job whose sole handle stays here. New identities are bounded; churn
-    during a census refuses success. Transient members need not be invented from
-    a later process list: retirement also requires a fresh empty native Job list.
+    created Job whose sole handle stays here. At most eight current members and
+    64 retained process handles remain supported. Only when that handle budget
+    is needed, positively terminal exact members absent from the fresh census
+    may be closed and archived as immutable values. The archive is separately
+    bounded; no missing PID, guessed tree or archived identity grants ownership.
+    Churn still refuses success; normal closure requires a fresh empty Job list.
     """
+    HISTORY_RECORD_LIMIT = 1024
+    HISTORY_RECORD_BYTES = 64 * 1024
+
     def __init__(self, native, api, job, watchdog):
         self.native, self.api, self.job = native, api, job
         self.proofs = {}
+        # Append-only immutable (PID, creation FILETIME, exit code) values. Each
+        # entry is admitted only after exact ownership, terminal poll and checked
+        # handle closure. It never retains a process object or handle.
+        self._retired = []
+        self._retired_keys = set()
+        self._retired_bytes = 2  # Compact JSON array's opening/closing brackets.
         self.last = ()
         self.closed = False
         self.watchdog = watchdog
@@ -116,6 +128,8 @@ class RetainedOuterMembers:
                 proof = matches[0]
                 need(self.api.identity(proof.handle) == proof.identity, "Retained Job member identity changed")
             else:
+                if len(self.proofs) >= LIMITS["maximumRetainedIdentities"]:
+                    self._retire_absent(pids)
                 need(len(self.proofs) < LIMITS["maximumRetainedIdentities"], "Retained identity limit")
                 handle = self.api.api.OpenProcess(0x100000 | 0x1000, False, pid)
                 need(handle, "Open only a reported outer Job member")
@@ -125,7 +139,7 @@ class RetainedOuterMembers:
                     proof.record["identity"] = dict(proof.identity)
                     need(proof.identity["pid"] == pid, "Opened member PID differs")
                     key = pid, proof.identity["creationFileTime"]
-                    need(key not in self.proofs, "Duplicate retained identity")
+                    need(key not in self.proofs and key not in self._retired_keys, "Duplicate or resurrected retained identity")
                     self.proofs[key] = proof
                 except BaseException:
                     proof.close()
@@ -146,6 +160,69 @@ class RetainedOuterMembers:
             return None  # New complete set is rebound, never a guessed subset.
         self.last = pids
         return tuple(current)
+
+    def _retire_absent(self, current_pids):
+        """Free quota only for checked terminal handles outside this census.
+
+        Existing returned/current proof handles stay valid for caller sampling.
+        Overflow is checked before close. A close/history failure is fatal and
+        never removes the proof from the held map or silently retries a close.
+        """
+        need(self.job.handle is not None and self.job.record.get("closeAttempted") is False,
+             "Do not retire against a closed or closing Job")
+        current = set(current_pids)
+        for key, proof in tuple(self.proofs.items()):
+            if key[0] in current:
+                continue
+            expected = dict(pid=key[0], creationFileTime=key[1])
+            need(proof.handle is not None and proof.identity == expected
+                 and proof.record.get("exactOuterMember") is True,
+                 "Only previously exact held members may retire")
+            need(self.api.identity(proof.handle) == expected,
+                 "Retained identity changed before early retirement")
+            code = proof.poll()  # Actual signaled wait + exit + identity checks.
+            if code is None:
+                continue
+            need(type(code) is int and 0 <= code <= 0xffffffff
+                 and type(key[0]) is int and 0 < key[0] <= 0xffffffff
+                 and type(key[1]) is int and 0 < key[1] <= 0xffffffffffffffff
+                 and proof.record.get("signaled") is True
+                 and proof.record.get("identityExact") is True
+                 and proof.record.get("exitCode") == code,
+                 "Exact positive terminal proof required before early close")
+            record = key[0], key[1], code
+            # Exact byte extent for [[pid,creationFileTime,exitCode],...]. All
+            # values are bounded nonnegative integers; no escaping is possible.
+            extent = 4 + sum(len(str(value)) for value in record)
+            new_size = self._retired_bytes + extent + int(bool(self._retired))
+            need(key not in self._retired_keys
+                 and len(self._retired) < self.HISTORY_RECORD_LIMIT
+                 and new_size <= self.HISTORY_RECORD_BYTES,
+                 "Bounded terminal history exhausted before handle close")
+            proof.close()
+            need(proof.handle is None and proof.record.get("processCloseAttempted") is True
+                 and proof.record.get("processHandleClosed") is True,
+                 "Checked terminal proof handle close required")
+            # The watchdog can close the Job concurrently. Its actual close
+            # flag is set before native CloseHandle; success here establishes
+            # terminal proof AND process-handle close before any Job-close attempt.
+            need(self.job.handle is not None and self.job.record.get("closeAttempted") is False,
+                 "Terminal retirement raced original Job close; no before-close credit")
+            self._retired.append(record)
+            self._retired_keys.add(key)
+            self._retired_bytes = new_size
+            del self.proofs[key]  # Only after close AND immutable evidence retained.
+
+    def _retired_record(self):
+        """Value-only proof collected before Job close; never a post-close wait."""
+        return dict(schema="cat-raw-retired-terminal-history/1",
+            recordFields=["pid", "creationFileTime", "exitCode"],
+            records=list(self._retired), count=len(self._retired),
+            compactRecordBytes=self._retired_bytes,
+            maximumRecords=self.HISTORY_RECORD_LIMIT,
+            maximumCompactRecordBytes=self.HISTORY_RECORD_BYTES,
+            exactPriorMembership=True, positiveTerminalIdentityAndExit=True,
+            checkedProofHandlesClosed=True, observedBeforeOriginalJobClose=True)
 
     def contains(self, identity):
         return any(p.identity == identity and p.identity["pid"] in self.last
@@ -183,8 +260,12 @@ class RetainedOuterMembers:
         snapshot = self.job.members_snapshot()
         need(snapshot["querySeconds"] <= .5 and self.job.members_from_snapshot(snapshot) == [],
              "Actual outer Job is not empty after retained identities retired")
-        return dict(processHandleSignalled=True, jobMembersAbsent=True,
-                    exactMemberExits=exits, emptyJobSnapshot=snapshot, proofHandlesClosed=True)
+        return dict(schema="cat-raw-retained-normal-close/2",
+                    processHandleSignalled=True, jobMembersAbsent=True,
+                    exactMemberExits=exits, exactMemberExitsScope="remaining-held-roster",
+                    retiredBeforeJobClose=self._retired_record(),
+                    observedIdentityCount=len(self._retired)+len(exits),
+                    emptyJobSnapshot=snapshot, proofHandlesClosed=True)
 
     def close(self):
         errors = []
@@ -200,7 +281,11 @@ class RetainedOuterMembers:
         need(not errors, "Member proof close errors: " + repr(errors))
 
     def wait_after_original_close(self, milliseconds=1500):
-        """Positive terminal proof for EVERY previously retained exact member.
+        """Complete terminal evidence with explicitly separate observation phases.
+
+        Retired history proves terminal identity/exit and checked handle closure
+        BEFORE original Job close. Only the remaining held roster is waited AFTER
+        it. /2 does not reinterpret archived facts as post-close native queries.
 
         Cancellation must close the sole original Job first. No Job query is
         legal here: its handle is gone. A single shared deadline bounds the
@@ -212,8 +297,8 @@ class RetainedOuterMembers:
              "One bounded retained-roster retirement deadline")
         need(self.job.handle is None and self.job.record.get("closeSucceeded") is True,
              "Close sole original Job before retained terminal waits")
-        need(self.terminal_after_close is None and self.proofs,
-             "One terminal proof for a nonempty retained roster")
+        need(self.terminal_after_close is None and (self.proofs or self._retired),
+             "One terminal proof for a nonempty held or retired roster")
         frozen = tuple(sorted(self.proofs.items()))
         deadline = time.perf_counter()+milliseconds/1000.
         rows = []
@@ -237,10 +322,13 @@ class RetainedOuterMembers:
                 row["error"] = repr(error)
             rows.append(row)
         within_deadline = time.perf_counter() <= deadline
-        result = dict(schema="cat-raw-retained-terminal-after-close/1",
+        result = dict(schema="cat-raw-retained-terminal-after-close/2",
             originalJobClosed=True, closedJobQueried=False, sharedDeadlineMilliseconds=milliseconds,
             frozenRoster=[dict(pid=key[0], creationFileTime=key[1]) for key, _ in frozen],
             retainedCount=len(frozen), terminalMembers=rows,
+            retainedCountScope="remaining-held-roster",
+            retiredBeforeJobClose=self._retired_record(),
+            observedIdentityCount=len(self._retired)+len(frozen),
             withinSharedDeadline=within_deadline,
             complete=within_deadline and len(rows)==len(frozen) and all(row["complete"] for row in rows))
         self.terminal_after_close = result
