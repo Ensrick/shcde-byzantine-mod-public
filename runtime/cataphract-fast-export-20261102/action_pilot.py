@@ -44,6 +44,207 @@ def committed(path,source_ref):
     return dict(path=str(path),source_ref=source_ref,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
 
 
+class CommittedBlobBatch:
+    MAX_REQUESTS = 32
+    MAX_BLOB = 256 * 1024
+    MAX_TOTAL = 8 * 1024 * 1024
+    MAX_STDERR = 64 * 1024
+
+    def __init__(self, root, paths, source_ref, *, git='git', environment=None):
+        import re
+        self.root = Path(root).resolve()
+        if type(source_ref) is not str or re.fullmatch('[0-9a-f]{40}', source_ref) is None:
+            raise ValueError('Full immutable source reference required')
+        self.source_ref = source_ref
+        paths = tuple(Path(value) for value in paths)
+        if not 1 <= len(paths) <= self.MAX_REQUESTS:
+            raise ValueError('Finite explicit committed-source domain required')
+        relatives = tuple(self._relative(path) for path in paths)
+        query = b''.join((source_ref + ':' + name + '\n').encode('utf-8') for name in relatives)
+        if len(query) > 16384:
+            raise ValueError('Bounded Git request bytes required')
+        self.proof = dict(gitInvocations=0, requestedObjects=len(paths), payloadBytes=0,
+                          terminal=False, pipesClosed=False, processHandleClosed=False,
+                          readerThreadsJoined=False, cleanupErrors=[],
+                          outerGuardianRequired=True, fullProcessTreeClosureClaim=False)
+        self._blobs = self._read(git, environment, query, relatives)
+
+    def _relative(self, path):
+        if not path.is_absolute():
+            raise ValueError('Absolute current-source path required')
+        relative = path.relative_to(self.root).as_posix()
+        if '..' in Path(relative).parts or any(character in relative for character in ('\n', '\r', '\0')):
+            raise ValueError('One unambiguous Git request per source path required')
+        return relative
+
+    def verify_source(self, path, source_ref):
+        path = Path(path)
+        relative = self._relative(path)
+        if type(source_ref) is not str or source_ref != self.source_ref or relative not in self._blobs:
+            raise ValueError('Exact immutable batch reference/domain required')
+        # Actual current bytes are read NOW at each former committed() call,
+        # including repeated paths. No remembered hash/stat can admit them.
+        with path.open('rb') as stream:
+            raw = stream.read(self.MAX_BLOB + 1)
+        if len(raw) > self.MAX_BLOB or raw.replace(b'\r\n', b'\n') != self._blobs[relative]:
+            raise ValueError('Uncommitted finite pilot source: ' + relative)
+        return dict(path=str(path), source_ref=source_ref, bytes=len(raw),
+                    sha256=hashlib.sha256(raw).hexdigest())
+
+    def _read(self, git, environment, query, relatives):
+        import re
+        import threading
+        import time
+        blobs, errors, stderr = {}, [], bytearray()
+        failed = threading.Event()
+        process, threads = None, []
+        pending = None
+        started = time.perf_counter()
+
+        def problem(error):
+            if len(errors) < 4:
+                errors.append(error)
+            failed.set()
+
+        def exact(stream, count):
+            chunks, remaining = [], count
+            while remaining:
+                block = stream.read(min(65536, remaining))
+                if not block:
+                    raise ValueError('Truncated immutable Git object')
+                chunks.append(block)
+                remaining -= len(block)
+            return b''.join(chunks)
+
+        def output():
+            try:
+                total = 0
+                for relative in relatives:
+                    header = process.stdout.readline(4097)
+                    if len(header) > 4096 or not header.endswith(b'\n'):
+                        raise ValueError('Bounded complete Git batch header required')
+                    fields = header[:-1].split(b' ')
+                    if (len(fields) != 3 or re.fullmatch(b'[0-9a-f]{40}', fields[0]) is None
+                            or fields[1] != b'blob' or re.fullmatch(b'0|[1-9][0-9]{0,8}', fields[2]) is None):
+                        raise ValueError('Exact existing blob type/size required; missing/tree/ref refused')
+                    size = int(fields[2])
+                    total += size
+                    if size > self.MAX_BLOB or total > self.MAX_TOTAL:
+                        raise ValueError('Immutable source blob byte cap exceeded')
+                    value = exact(process.stdout, size)
+                    if exact(process.stdout, 1) != b'\n':
+                        raise ValueError('Exact Git object framing required')
+                    if relative in blobs and blobs[relative] != value:
+                        raise ValueError('Immutable duplicate object changed within batch')
+                    blobs[relative] = value
+                if process.stdout.read(1):
+                    raise ValueError('Unexpected extra Git batch output')
+                self.proof['payloadBytes'] = total
+            except BaseException as error:
+                problem(error)
+
+        def diagnostic():
+            try:
+                while block := process.stderr.read(4096):
+                    if len(stderr) + len(block) > self.MAX_STDERR:
+                        raise ValueError('Bounded Git diagnostic output required')
+                    stderr.extend(block)
+            except BaseException as error:
+                problem(error)
+
+        def input_data():
+            try:
+                remaining = memoryview(query)
+                while remaining:
+                    written = process.stdin.write(remaining)
+                    if type(written) is not int or not 0 < written <= len(remaining):
+                        raise OSError('Git batch stdin did not accept finite request')
+                    remaining = remaining[written:]
+                process.stdin.close()
+            except BaseException as error:
+                problem(error)
+
+        try:
+            # Same native Git and repository; no shell, filters, history walker,
+            # replacement environment or new Job. Only immutable object reads.
+            process = subprocess.Popen([str(git), '-C', str(self.root), 'cat-file', '--batch'],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                bufsize=0, env=environment,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            self.proof['gitInvocations'] = 1
+            threads = [threading.Thread(target=output), threading.Thread(target=diagnostic),
+                       threading.Thread(target=input_data)]
+            for thread in threads:
+                thread.start()
+            while process.poll() is None:
+                if failed.wait(.01):
+                    raise errors[0]
+                if time.perf_counter() - started >= 20.:
+                    raise subprocess.TimeoutExpired(process.args, 20.)
+            if process.wait(0) != 0:
+                raise subprocess.CalledProcessError(process.returncode, process.args, stderr=bytes(stderr))
+        except BaseException as error:
+            pending = error
+        finally:
+            if process is not None:
+                # Close only this created Git process. Failure cannot skip any
+                # independent terminal/pipe/handle cleanup attempt.
+                try:
+                    if process.poll() is None:
+                        process.kill()
+                    process.wait(timeout=1.5)
+                    self.proof['terminal'] = True
+                except BaseException as error:
+                    self.proof['cleanupErrors'].append(repr(error))
+                join_deadline = time.perf_counter() + 2.
+                for thread in threads:
+                    try:
+                        if thread.ident is not None:
+                            thread.join(max(0., join_deadline - time.perf_counter()))
+                    except BaseException as error:
+                        self.proof['cleanupErrors'].append(repr(error))
+                joined = all(not thread.is_alive() for thread in threads) and time.perf_counter() <= join_deadline
+                self.proof['readerThreadsJoined'] = joined
+                if joined:
+                    pipe_errors = []
+                    for stream in (process.stdin, process.stdout, process.stderr):
+                        try:
+                            stream.close()
+                        except BaseException as error:
+                            pipe_errors.append(repr(error))
+                    self.proof['cleanupErrors'].extend(pipe_errors)
+                    self.proof['pipesClosed'] = not pipe_errors
+                else:
+                    self.proof['cleanupErrors'].append('Unjoined Git I/O; no close beneath live pipe reader')
+                if self.proof['terminal']:
+                    try:
+                        if hasattr(process, '_handle'):
+                            process._handle.Close()
+                        self.proof['processHandleClosed'] = True
+                    except BaseException as error:
+                        self.proof['cleanupErrors'].append(repr(error))
+        if pending is None and errors:
+            pending = errors[0]
+        if pending is None and self.proof['cleanupErrors']:
+            pending = RuntimeError('Git batch cleanup failed')
+        self.proof['elapsedSeconds'] = time.perf_counter() - started
+        self.proof['stderrBytes'] = len(stderr)
+        self.proof['stderrTailUtf8'] = bytes(stderr[-4096:]).decode('utf-8', 'replace')
+        self.proof['ioErrors'] = [repr(error)[:512] for error in errors]
+        if pending is None and self.proof['elapsedSeconds'] > 20.:
+            pending = subprocess.TimeoutExpired(process.args, 20.)
+        if pending is not None:
+            pending.stderr = bytes(stderr)
+            pending.batch_proof = dict(self.proof)
+            for error in errors[:4]:
+                if error is not pending:
+                    pending.add_note('Git batch I/O: ' + repr(error)[:512])
+            for error in self.proof['cleanupErrors'][:4]:
+                pending.add_note(error)
+            raise pending
+        return blobs
+
+
 def state(path):
     value=path.stat()
     return dict(bytes=value.st_size,mtime_ns=value.st_mtime_ns,inode=value.st_ino,device=value.st_dev,links=value.st_nlink)
@@ -639,21 +840,43 @@ class FiniteBankCapability:
         need(type(budget) is int and 0<budget<=maximum and type(timeout) in (int,float)
              and math.isfinite(timeout) and 0<timeout<=600,'Finite bank pilot exceeds its role Job/time bound')
         need(all(path.resolve()==path for path in self.paths.values()),'Finite-pilot input/output paths changed resolution')
-        sources=[self.verify_source(path,self.source_ref) for path in
+        def verify_source(path,source_ref):
+            # Existing injected verifiers can replace the attribute between calls.
+            return self.verify_source(path,source_ref)
+        if self.raw_a0_authority is not None and self.verify_source is committed:
+            # Raw's resident window already imports this stdlib-only module.
+            # One immutable Git read; live reads stay at every old call below.
+            import action_export as source_driver
+            source_paths = [HERE/'action_pilot.py',WORKER,HERE/'supervise.py',HERE/'resource_safety.py',
+                HERE/'shadow_service.py',HERE/'material_probe.py',HERE/'hybrid_batch_probe.py']
+            if self.action_readback:
+                source_paths.extend(HERE/name for name in ('action_export_readback.py','action_readback.py',
+                    'pool_readback.py','cycles_readback.py','image_residency.py','view_probe.py','phase_export.py'))
+            if self.cooperative_memory:
+                source_paths.extend(HERE/name for name in ('work_envelope.py','adaptive_memory.py','pressure_gate.py'))
+            if self.original_facing_groups:
+                source_paths.extend(HERE/name for name in ('original_facing_group.py','hybrid_batch.py'))
+            source_paths.append(HERE/'raw_a0_authority.py')
+            if self.metadata_oracle is not None:
+                source_paths.extend(HERE/name for name in ('metadata_option.py','native_image_metadata.py',
+                    'image_headers.py','view_probe.py','image_residency.py'))
+            source_paths.extend((source_driver.FROZEN/'inputs.json',source_driver.FROZEN/'export_action.py'))
+            verify_source = CommittedBlobBatch(ROOT,source_paths,self.source_ref).verify_source
+        sources=[verify_source(path,self.source_ref) for path in
                  (HERE/'action_pilot.py',WORKER,HERE/'supervise.py',HERE/'resource_safety.py',HERE/'shadow_service.py',
                   HERE/'material_probe.py',HERE/'hybrid_batch_probe.py')]
         if self.action_readback:
-            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in (
+            sources.extend(verify_source(HERE/name,self.source_ref) for name in (
                 'action_export_readback.py','action_readback.py','pool_readback.py','cycles_readback.py',
                 'image_residency.py','view_probe.py','phase_export.py'))
         if self.cooperative_memory:
-            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
+            sources.extend(verify_source(HERE/name,self.source_ref) for name in
                 ('work_envelope.py','adaptive_memory.py','pressure_gate.py'))
         if self.original_facing_groups:
-            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
+            sources.extend(verify_source(HERE/name,self.source_ref) for name in
                 ('original_facing_group.py','hybrid_batch.py'))
         if self.raw_a0_authority is not None:
-            sources.append(self.verify_source(HERE/'raw_a0_authority.py',self.source_ref))
+            sources.append(verify_source(HERE/'raw_a0_authority.py',self.source_ref))
         metadata_proof=None
         if self.metadata_oracle is not None:
             from metadata_option import MetadataOption
@@ -661,10 +884,10 @@ class FiniteBankCapability:
             metadata_proof=option.report()
             if self._metadata_proof is None:self._metadata_proof=deepcopy(metadata_proof)
             else:need(metadata_proof==self._metadata_proof,'Admitted qualified metadata oracle bytes changed before START')
-            sources.extend(self.verify_source(HERE/name,self.source_ref) for name in
+            sources.extend(verify_source(HERE/name,self.source_ref) for name in
                 ('metadata_option.py','native_image_metadata.py','image_headers.py','view_probe.py','image_residency.py'))
         import action_export as driver  #stdlib-only; no actor, NumPy or Blender import.
-        catalog_path=driver.FROZEN/'inputs.json';sources.append(self.verify_source(catalog_path,self.source_ref))
+        catalog_path=driver.FROZEN/'inputs.json';sources.append(verify_source(catalog_path,self.source_ref))
         need(self.action in driver.COUNTS,'Exact frozen action name required')
         item=driver.catalog_action(driver.read(catalog_path),self.action)
         out,scratch,cache,dll,manifest,python=(self.paths[k] for k in ('out','scratch','cache','dll','build_manifest','python'))
@@ -676,7 +899,7 @@ class FiniteBankCapability:
              'Existing bounded verified-preparation cache path required')
         from shadow_service import verify_build
         build=verify_build(dll,manifest)
-        export=driver.FROZEN/'export_action.py';sources.append(self.verify_source(export,self.source_ref))
+        export=driver.FROZEN/'export_action.py';sources.append(verify_source(export,self.source_ref))
         assignment=next(n for n in ast.parse(export.read_bytes()).body if isinstance(n,ast.Assign)
                         and any(isinstance(t,ast.Name) and t.id=='PYTHON' for t in n.targets))
         need(python.is_file() and python==Path(ast.literal_eval(assignment.value)).resolve(),
