@@ -862,7 +862,7 @@ def main(argv=None):
             'cycles_readback.py','image_residency.py','view_probe.py'))
     if args.original_facing_groups:own.append(HERE/'original_facing_group.py')
     if raw_mode is not None:own.extend(HERE/name for name in ('raw_float_mode.py','raw_depth_probe.py'))
-    if raw_a0 is not None:own.append(HERE/'raw_a0_authority.py')
+    if raw_a0 is not None:own.extend(HERE/name for name in ('raw_a0_authority.py','raw_a0_executable_lease.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
     metadata_option=None

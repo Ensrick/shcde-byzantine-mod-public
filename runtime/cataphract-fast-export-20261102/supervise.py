@@ -838,8 +838,12 @@ class PilotSupervisor:
             if self.raw_guardian is not None:self.raw_guardian.before_start(child,job)
             record['jobBeforeStart'] = last_job = job.usage()
             record['preStartAdmission'] = self.prestart_admission(child, job, token)
+            if self.raw_guardian is not None:
+                record['rawGuardianPreStartReason'] = dict(entered=True, returned=False)
             record['reason'] = self.reason(record['preStartAdmission']['hostSample'], child.pid, admission=True,
                 physical_credit=record['preStartAdmission']['physicalCreditBytes'])
+            if self.raw_guardian is not None:
+                record['rawGuardianPreStartReason'].update(returned=True, reason=record['reason'])
             if record['reason']: return record
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)

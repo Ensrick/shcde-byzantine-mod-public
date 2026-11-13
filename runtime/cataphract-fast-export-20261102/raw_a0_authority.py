@@ -85,6 +85,9 @@ class A0ProcessBinding:
         self.api,self.current_handle,self.parent_proof=api,current_handle,parent_proof
         self.native_pin=dict(native_pin)
         self.closed=False
+        self._executable_lease=None
+        self._executable_pin=None
+        self._executable_helper_pin=None
     def observe(self):
         need(not self.closed and self.parent_proof.poll() is None, "Retained authority parent must remain live")
         current=ProcessIdentity.read(self.api.identity(self.current_handle))
@@ -109,10 +112,40 @@ class A0ProcessBinding:
              and len(raw.encode("utf-16-le",errors="surrogatepass"))==2*image["reportedCharacters"],
              "Exact absolute OS executable path")
         return str(Path(raw).resolve())
+    def prepare_executable_lease(self,pin,helper_pin):
+        need(not self.closed and self._executable_lease is None,"One executable lease per live A0 binding")
+        verify_pin(helper_pin,256*1024)
+        helper=load_pinned_module(helper_pin,"cat_raw_a0_executable_lease")
+        need(Path(helper.FileApi.__init__.__code__.co_filename).resolve()==Path(helper_pin["path"])
+             and Path(helper.ExecutableLease.__init__.__code__.co_filename).resolve()==Path(helper_pin["path"]),
+             "Exact reviewed executable lease implementation")
+        api=helper.FileApi()
+        self._executable_pin=dict(pin)
+        self._executable_helper_pin=dict(helper_pin)
+        # Arm ownership BEFORE __init__: its own failure cleanup can fail too.
+        self._executable_lease=object.__new__(helper.ExecutableLease)
+        helper.ExecutableLease.__init__(self._executable_lease,api,pin)
+    def check_executable(self,pin):
+        need(not self.closed and pin==self._executable_pin and self._executable_lease is not None,
+             "Exact live A0 executable lease")
+        self._executable_lease.check(pin)
     def close(self):
         need(not self.closed,"Authority parent proof already retired")
         self.closed=True
-        self.parent_proof.close()
+        pending=None
+        if self._executable_lease is not None:
+            try:
+                lease=self._executable_lease
+                if getattr(lease,"close_attempted",False):
+                    need(getattr(lease,"closed",False),"Previous executable lease close failed; no hidden retry")
+                else:lease.close()
+            except BaseException as error:pending=error
+        # File failure must never skip the independently retained parent proof.
+        try:self.parent_proof.close()
+        except BaseException as error:
+            if pending is None:pending=error
+            else:pending.add_note("Independent A0 parent proof close: "+repr(error))
+        if pending is not None:raise pending
 
 
 class RawA0Authority:
@@ -121,20 +154,26 @@ class RawA0Authority:
         need(cls is RawA0Authority and type(invocation) is A0Invocation and type(binding) is A0ProcessBinding,
              "Exact typed A0 authority inputs")
         result=object.__new__(cls)
-        result._path=Path(path).resolve()
-        result._pin=pin(result._path,128*1024)
-        need(result._pin["sha256"]==expected_sha256,"Exact external A0 authority hash")
-        result._record=parsed(read_regular(result._path,128*1024))
-        result._invocation=invocation
         result._binding=binding
-        result._parser=work_envelope_type
-        result._canonical=Path(canonical_hold_path).resolve()
-        result._claim_pin=None
-        result._consumed=()
         result._retired=False
         result._close_error=None
-        result._validate()
-        return result
+        # Exact typed inputs transfer proof ownership, including failed prepare.
+        try:
+            result._path=Path(path).resolve()
+            result._pin=pin(result._path,128*1024)
+            need(result._pin["sha256"]==expected_sha256,"Exact external A0 authority hash")
+            result._record=parsed(read_regular(result._path,128*1024))
+            result._invocation=invocation
+            result._parser=work_envelope_type
+            result._canonical=Path(canonical_hold_path).resolve()
+            result._claim_pin=None
+            result._consumed=()
+            result._validate()
+            return result
+        except BaseException as error:
+            try:result.close()
+            except BaseException as cleanup:error.add_note("Failed A0 preparation cleanup: "+repr(cleanup))
+            raise
 
     @property
     def role(self):return self._invocation.role
@@ -149,6 +188,22 @@ class RawA0Authority:
 
     def _claim_path(self,role):
         return Path(self._record["controlRoot"])/("raw-a0-"+role+".claim.json")
+
+    def _verify_executable(self,row):
+        worker=self._record["roles"]["worker"]["executable"]
+        if row!=worker:
+            verify_pin(row)  # Python/other approved executables remain fully fresh.
+        elif self._binding._executable_lease is not None:
+            self._binding.check_executable(row)
+        else:
+            # First prepare validates every non-executable guard before locking.
+            # Exact bytes are then hashed through the acquired handle at the end.
+            need(type(row) is dict and set(row)=={"path","bytes","sha256"}
+                 and type(row["bytes"]) is int and 0<row["bytes"]<=256*1024**2
+                 and type(row["sha256"]) is str and len(row["sha256"])==64,"Exact bounded authority pin")
+            path=Path(row["path"])
+            need(path.is_absolute() and path.resolve()==path and not path.is_symlink(),"Exact authority file path")
+            need(path.stat().st_size==row["bytes"],"Authority input extent changed")
 
     def _validate(self):
         need(not self._retired and pin(self._path,128*1024)==self._pin,"A0 authority retired or replaced")
@@ -188,10 +243,12 @@ class RawA0Authority:
                  and all(type(a) is str and len(a)<=4096 for a in approved_role["arguments"]),
                  "Exact bounded approved source/argv for every role")
             verify_pin(approved_role["entry"])
-            verify_pin(approved_role["executable"])
+            self._verify_executable(approved_role["executable"])
         role=r["roles"][i.role]
         need(type(role) is dict and set(role)=={"entry","executable","arguments"},"Exact approved role source/argv")
-        for row in (role["entry"],role["executable"],r["nativePrimitives"]):verify_pin(row)
+        verify_pin(role["entry"])
+        self._verify_executable(role["executable"])
+        verify_pin(r["nativePrimitives"])
         need(Path(i.entry_path)==Path(role["entry"]["path"]) and Path(i.executable_path)==Path(role["executable"]["path"])
              and self._binding.native_pin==r["nativePrimitives"],"Exact actual executable/source/native pins")
         need(type(role["arguments"]) is list and all(type(a) is str for a in role["arguments"]),"Exact approved argv")
@@ -256,6 +313,13 @@ class RawA0Authority:
              "One original A0 mode and matching existing raw protocol")
         if self._claim_pin is not None:
             need(pin(self._claim_path(i.role),16384)==self._claim_pin,"Owned role admission claim replaced")
+        helper_path=Path(__file__).resolve().with_name("raw_a0_executable_lease.py")
+        helpers=[row for row in r["sourcePins"] if Path(row["path"])==helper_path]
+        need(len(helpers)==1,"Exact pinned executable lease helper source")
+        if self._binding._executable_lease is None:
+            self._binding.prepare_executable_lease(r["roles"]["worker"]["executable"],helpers[0])
+        else:
+            need(self._binding._executable_helper_pin==helpers[0],"Executable lease source pin changed")
         return hold,envelope
 
     def checked_hold(self,canonical_hold_path,work_envelope_type):
@@ -380,6 +444,6 @@ def bind_current_authority(path,expected_sha256,*,role,source_ref,run_root,nonce
     except BaseException as error:
         try:
             if binding is None:proof.close()
-            else:binding.close()
+            elif not binding.closed:binding.close()  # Failed prepare already owns its one close attempt.
         except BaseException as cleanup:error.add_note("A0 bootstrap parent proof cleanup: "+repr(cleanup))
         raise

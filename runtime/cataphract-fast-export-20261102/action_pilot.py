@@ -856,7 +856,7 @@ class FiniteBankCapability:
                 source_paths.extend(HERE/name for name in ('work_envelope.py','adaptive_memory.py','pressure_gate.py'))
             if self.original_facing_groups:
                 source_paths.extend(HERE/name for name in ('original_facing_group.py','hybrid_batch.py'))
-            source_paths.append(HERE/'raw_a0_authority.py')
+            source_paths.extend(HERE/name for name in ('raw_a0_authority.py','raw_a0_executable_lease.py'))
             if self.metadata_oracle is not None:
                 source_paths.extend(HERE/name for name in ('metadata_option.py','native_image_metadata.py',
                     'image_headers.py','view_probe.py','image_residency.py'))
@@ -876,7 +876,8 @@ class FiniteBankCapability:
             sources.extend(verify_source(HERE/name,self.source_ref) for name in
                 ('original_facing_group.py','hybrid_batch.py'))
         if self.raw_a0_authority is not None:
-            sources.append(verify_source(HERE/'raw_a0_authority.py',self.source_ref))
+            sources.extend(verify_source(HERE/name,self.source_ref) for name in
+                ('raw_a0_authority.py','raw_a0_executable_lease.py'))
         metadata_proof=None
         if self.metadata_oracle is not None:
             from metadata_option import MetadataOption
