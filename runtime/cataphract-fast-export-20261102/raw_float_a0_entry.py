@@ -332,25 +332,72 @@ def inner_acknowledgement(root, nonce, controller, renderer,authority_pin=None):
 
 
 class GuardianPulse:
-    """The actual parent's bounded current-participant progress check."""
+    """Bounded same-host perf_counter pulse lease; failures stop the owner.
+
+    observe receives the caller's earlier loop tick as a monotonic lower bound.
+    Pulse bytes are read/parsed once before sampling the comparison clock. The
+    writer uses the same host perf_counter domain. New sequence alone refreshes
+    progress; a new clock sample grants no sequence/progress credit by itself.
+    last_observation retains only bounded scalars for the existing failure file.
+    """
+    @staticmethod
+    def _finite_clock(value):
+        try:
+            return type(value) in (int, float) and math.isfinite(value)
+        except OverflowError:
+            return False
+
     def __init__(self, root, nonce, controller, renderer, now):
+        need(self._finite_clock(now), "Finite independent owner clock required")
         self.root, self.nonce, self.controller, self.renderer = Path(root), nonce, controller, renderer
         self.sequence, self.last_progress, self.last_now = 0, now, now
+        self.last_observation = None
 
     def observe(self, now):
-        need(type(now) in (int, float) and math.isfinite(now) and now >= self.last_now, "Independent owner clock regressed")
-        self.last_now = now
+        observation = dict(schema="cat-raw-guardian-pulse-observation/1", check="loop-clock",
+            loopAt=None, observedAt=None, previousObservedAt=self.last_now,
+            previousProgressAt=self.last_progress, expectedSequence=self.sequence,
+            pulsePresent=None, pulseSequence=None, pulseMeasuredAt=None, pulseAge=None,
+            progressAge=None, nonceMatches=None, controllerMatches=None, rendererMatches=None)
+        self.last_observation = observation
+        need(self._finite_clock(now), "Independent owner clock regressed")
+        observation["loopAt"] = now
+        need(now >= self.last_now, "Independent owner clock regressed")
         path = self.root / "INNER_PULSE.json"
-        if path.exists():
-            pulse = parsed(read_regular(path, 4096))
-            need(pulse["nonce"] == self.nonce and pulse["controller"] == self.controller
-                 and pulse["renderer"] == self.renderer and type(pulse["sequence"]) is int
-                 and pulse["sequence"] >= self.sequence and type(pulse["measuredAt"]) in (int,float)
-                 and math.isfinite(pulse["measuredAt"]) and 0 <= now-pulse["measuredAt"] <= 2.,
+        observation["check"] = "read-pulse"
+        observation["pulsePresent"] = path.exists()
+        pulse = parsed(read_regular(path, 4096)) if observation["pulsePresent"] else None
+        # No finally clock query: a read/parse error remains the original error.
+        observation["check"] = "post-read-clock"
+        observed = time.perf_counter()
+        need(self._finite_clock(observed), "Independent owner clock regressed")
+        observation["observedAt"] = observed
+        need(observed >= now and observed >= self.last_now, "Independent owner clock regressed")
+        self.last_now = observed
+        if observation["pulsePresent"]:
+            observation["check"] = "pulse-fields"
+            need(type(pulse) is dict, "Fresh exact independent Supervisor pulse")
+            measured, sequence = pulse.get("measuredAt"), pulse.get("sequence")
+            observation.update(nonceMatches=pulse.get("nonce") == self.nonce,
+                controllerMatches=pulse.get("controller") == self.controller,
+                rendererMatches=pulse.get("renderer") == self.renderer,
+                pulseSequence=sequence if type(sequence) is int else None,
+                pulseMeasuredAt=measured if self._finite_clock(measured) else None)
+            need(observation["nonceMatches"] and observation["controllerMatches"]
+                 and observation["rendererMatches"] and type(sequence) is int
+                 and sequence >= self.sequence and self._finite_clock(measured),
                  "Fresh exact independent Supervisor pulse")
-            if pulse["sequence"] > self.sequence:
-                self.sequence, self.last_progress = pulse["sequence"], now
-        need(now-self.last_progress <= 2., "Inner native/control path stopped making progress")
+            observation["check"] = "pulse-age"
+            age = observed-measured
+            observation["pulseAge"] = age if self._finite_clock(age) else None
+            need(self._finite_clock(age) and 0 <= age <= 2., "Fresh exact independent Supervisor pulse")
+            if sequence > self.sequence:
+                self.sequence, self.last_progress = sequence, observed
+        observation["check"] = "progress-age"
+        age = observed-self.last_progress
+        observation["progressAge"] = age if self._finite_clock(age) else None
+        need(self._finite_clock(age) and age <= 2., "Inner native/control path stopped making progress")
+        observation["check"] = "accepted"
 
 
 def inner(args, scope, safety, check):
@@ -652,6 +699,7 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
                 job=job.record if job else None,
                 retainedTerminalProof=members.terminal_after_close if members else None,
                 hostConflictObservation=conflict_observation,
+                guardianPulseObservation=progress.last_observation if progress is not None else None,
                 qualityCredit=False, full45minuteQualified=False))
         need(not cleanup_errors, "Actual raw owner cleanup refused: "+repr(cleanup_errors))
 
