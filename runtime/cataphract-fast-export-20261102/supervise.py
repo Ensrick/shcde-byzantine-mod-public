@@ -856,6 +856,10 @@ class PilotSupervisor:
             if self.raw_guardian is not None:
                 record['rawGuardianPreStartReason'].update(returned=True, reason=record['reason'])
             if record['reason']: return record
+            if self.raw_guardian is not None:
+                record['rawGuardianValidationMilestone'] = dict(entered=True, returned=False)
+                milestone = self.raw_guardian.completed_prestart_validation()
+                record['rawGuardianValidationMilestone'].update(returned=True, **milestone)
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             # Capability/file checks may themselves consume the telemetry lease.

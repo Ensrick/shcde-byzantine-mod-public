@@ -7,6 +7,7 @@ Imports are inert; construction requires the exact separately released scope.
 """
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import time
@@ -52,6 +53,7 @@ class RawGuardianLease:
             self._sequence, self._last_pulse = 0, None
             self._ready = False
             self._gpu_request_seen = False
+            self._validation_milestone_attempted = False
             self._check()
         except BaseException as error:
             try: self.parent.close()
@@ -117,8 +119,56 @@ class RawGuardianLease:
         self._ready = True
         self.pulse("preSTART", force=True)
 
-    def pulse(self, stage, *, force=False):
+    def completed_prestart_validation(self):
+        """One genuine milestone, called only after the first reason() succeeds.
+
+        The caller has just completed its unchanged source/role/host checks.
+        Never call this from a timer, wait loop or failed validation. Check the
+        old watchdog without resetting it, then authenticate/publish an unexpired
+        previous raw pulse, then recheck the OLD watchdog expiry before resetting.
+        A partial milestone is fatal to this attempt; it is never retried.
+        """
+        need(self._pilot is not None and self._pilot.raw_guardian is self and self._ready
+             and self._child is not None and not self._pilot._adaptive_started
+             and not self._validation_milestone_attempted, "One raw completed-validation milestone before START")
+        self._validation_milestone_attempted = True
+        root = self._pilot.run
+        need(not any((root / name).exists() for name in ('STOP', 'START', 'START.pending')),
+             "Stopped or already-started raw validation cannot publish progress")
+        watchdog = self._pilot.watchdog
+        need(watchdog is not None and watchdog.check() is None,
+             "Existing supervisor watchdog refused completed validation")
+        previous = self._sequence
+        previous_pulse = self._last_pulse
+        self.pulse("preSTART", force=True, require_previous_fresh=True)
+        completed = time.perf_counter()
+        need(type(completed) in (int, float) and math.isfinite(completed)
+             and 0 <= completed-previous_pulse <= 2.,
+             "Previous raw pulse expired during completed-validation publication")
+        need(not any((root / name).exists() for name in ('STOP', 'START', 'START.pending')),
+             "Stopped or already-started raw validation cannot complete progress")
+        need(watchdog.heartbeat() is None,
+             "Existing supervisor watchdog expired during completed-validation publication")
+        return dict(schema="cat-raw-prestart-validation-milestone/1", previousSequence=previous,
+                    sequence=self._sequence, pulseAt=self._last_pulse, watchdogProgressAt=watchdog.last_progress)
+
+    def _fresh_prestart_pulse(self):
+        previous = parsed(read_regular(self.descriptor_path.parent / "INNER_PULSE.json", 4096))
+        now = time.perf_counter()
+        need(type(now) in (int, float) and math.isfinite(now)
+             and type(self._last_pulse) in (int, float) and math.isfinite(self._last_pulse)
+             and type(previous.get("sequence")) is int and type(previous.get("measuredAt")) in (int, float)
+             and math.isfinite(previous["measuredAt"]) and 0 <= now-self._last_pulse <= 2.,
+             "Fresh existing raw preSTART pulse required for completed validation")
+        need(previous == dict(schema="cat-raw-float-inner-pulse/1", nonce=self.descriptor["nonce"],
+            controller=self.identity, renderer=self._child, sequence=self._sequence,
+            measuredAt=self._last_pulse, stage="preSTART"), "Exact owned previous raw preSTART pulse required")
+        return now
+
+    def pulse(self, stage, *, force=False, require_previous_fresh=False):
         need(self._ready and self._child is not None and stage in ("preSTART", "supervision"), "Active raw lease pulse")
+        need(type(require_previous_fresh) is bool and (not require_previous_fresh
+             or (stage == "preSTART" and force is True)), "Exact completed-validation pulse selection")
         now = time.perf_counter()
         if not force and self._last_pulse is not None and now-self._last_pulse < .25:
             return
@@ -134,6 +184,10 @@ class RawGuardianLease:
             # ACK. A direct Supervisor STOP would kill before that ACK.
             self._pilot.request_cooperative_pause("owned-raw-gpu-reserve")
             self._gpu_request_seen = True
+        if require_previous_fresh:
+            # Read/validate immediately before the existing writer; use this
+            # measured time even if publication itself is delayed or fails.
+            now = self._fresh_prestart_pulse()
         self._sequence += 1
         replace_owned(self.descriptor_path.parent / "INNER_PULSE.json", dict(schema="cat-raw-float-inner-pulse/1",
             nonce=self.descriptor["nonce"], controller=self.identity, renderer=self._child,
