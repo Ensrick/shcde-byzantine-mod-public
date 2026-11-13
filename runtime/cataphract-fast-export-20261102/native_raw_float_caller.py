@@ -6,6 +6,7 @@ the existing owner's resources, fabricates an export receipt or grants credit.
 """
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import stat
@@ -96,7 +97,7 @@ class RawFloatPhase:
     def __init__(self, capture, writers, shadow_client, spool_directory, *,
                  after_snapshot, check, encoder, spec, resource_safety,
                  witness_module, np, encode_function, quantize_function,
-                 decode_function, pipeline_type, render_state):
+                 decode_function, pipeline_type, render_state, source_guard_validator):
         self._owner, self._used = threading.get_ident(), False
         self.capture, self.writers = capture, writers
         self.after_snapshot, self.check = after_snapshot, check
@@ -105,13 +106,17 @@ class RawFloatPhase:
         self.encode_function, self.quantize_function = encode_function, quantize_function
         self.decode_function, self.pipeline_type = decode_function, pipeline_type
         self.render_state = render_state
+        self.source_guard_validator = source_guard_validator
+        need(getattr(source_guard_validator, "__self__", None) is not None
+             and getattr(source_guard_validator, "__name__", None) == "_validate_source_guard",
+             "Explicit bound ActionExporter source validator required")
         self.attempt = Path(spool_directory).resolve().parent
         self._hold_sha = authorize(resource_safety, spec)
         authority = spec["authority"]
         need(Path(witness_module.__file__).resolve() == Path(authority["witness"]["path"]).resolve(),
              "Actual frozen qualified witness module required")
         worker = Path(authority["worker"]["path"]).resolve()
-        for callback in (after_snapshot, check):
+        for callback in (after_snapshot, check, source_guard_validator):
             code = getattr(callback, "__code__", getattr(getattr(callback, "__func__", None), "__code__", None))
             need(code is not None and Path(code.co_filename).resolve() == worker,
                  "Existing ActionExporter source-owned callbacks required")
@@ -130,12 +135,77 @@ class RawFloatPhase:
         need(authorize(self.safety, self.spec) == self._hold_sha, "Authority changed during witness")
         self.check()  # Original STOP/source/cooperative pressure gate; never suppress a yield.
 
+    def _record_source_observation(self, stage, before, after, state_rows, report):
+        """Separate unqualified evidence, never a successful raw capture receipt."""
+        current = before if stage == "before" else after
+        metric = current.get("maximum_snapshot_error_m") if type(current) is dict else None
+        facts = dict(metric_type=type(metric).__name__,
+            legacy_exact_zero=(metric == 0 if type(metric) in (int, float, bool, str, type(None)) else None),
+            unchanged_flag=(current.get("original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged") is True
+                            if type(current) is dict else False),
+            same_source=(after.get("source") == before.get("source")
+                         if stage == "after" and type(before) is dict and type(after) is dict else None),
+            state_count=len(state_rows), two_states=len(state_rows) == 2,
+            owner_validator="not-yet-invoked")
+        value = dict(schema="cat-raw-float-source-observation/1", state="UNQUALIFIED",
+            stage=stage, capture_label=self.spec["captureLabel"], source_ref=self.spec["sourceRef"],
+            before=before, after=after, target_film_state=state_rows, numeric_report=report,
+            facts=facts, authorizes_completion=False, quality_credit=False)
+        # Keep ordinary JSON values exact. Tag malformed/nonfinite values without
+        # invoking their repr; depth/node and encoded-byte bounds also reject cycles.
+        def safe(item, depth=0, budget=None):
+            if budget is None: budget = [65536]
+            budget[0] -= 1
+            need(budget[0] >= 0 and depth <= 32, "Bounded raw source observation required")
+            kind = type(item)
+            if item is None or kind in (bool, int, str): return item
+            if kind is float:
+                return item if math.isfinite(item) else {"nonfinite_float": "nan" if math.isnan(item) else "-inf" if item < 0 else "inf"}
+            if kind in (list, tuple): return [safe(v, depth + 1, budget) for v in item]
+            if kind is dict:
+                if all(type(k) is str for k in item):
+                    return {k: safe(v, depth + 1, budget) for k, v in item.items()}
+                return {"non_string_key_entries": [[safe(k, depth + 1, budget), safe(v, depth + 1, budget)] for k, v in item.items()]}
+            return {"unsupported_type": kind.__name__}
+        encoded = self.witness_module.bounded_json(safe(value), 1024 * 1024 - 2).encode("utf-8") + b"\r\n"
+        output = self.attempt / ("UNQUALIFIED_RAW_FLOAT_" + self.spec["captureLabel"] + "_" + stage + ".json")
+        need(stage in ("before", "after") and not output.exists()
+             and output.resolve().parent == self.attempt, "Fresh separate unqualified source observation required")
+        with output.open("xb") as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def _validate_source_boundary(self, stage, before, after, state_rows, report):
+        # Write first, even for invalid records. Preserve the original validation
+        # exception when diagnostic IO also fails; otherwise IO failure is fatal.
+        observation_error = None
+        try:
+            self._record_source_observation(stage, before, after, state_rows, report)
+        except Exception as error:
+            observation_error = error
+        try:
+            self.source_guard_validator(before if stage == "before" else after)
+            if stage == "after":
+                need(after.get("source") == before.get("source") and len(state_rows) == 2,
+                     "Original post-capture guard/state proofs required")
+        except BaseException as error:
+            if observation_error is not None:
+                try:
+                    error.add_note("Unqualified source observation failed: " + type(observation_error).__name__)
+                except Exception:
+                    pass  # Even diagnostic annotation failure must preserve this exception.
+            raise
+        if observation_error is not None:
+            raise observation_error
+
     def export_phase(self, phase, source_frame):
         need(not self._used and type(phase) is int and phase == 0
              and type(source_frame) is int and source_frame == 0, "One phase0 capture per worker")
         self._used = True
         self._check()
         before = self.capture.verify()
+        self._validate_source_boundary("before", before, None, [], None)
         authority=getattr(self.safety,"authority",None)
         if authority is not None:authority.consume("capture")
         self.capture.snapshot(source_frame)  # Same original PhaseExporter ordering.
@@ -172,10 +242,7 @@ class RawFloatPhase:
             report = probe.run(StateBoundary(), self.pipeline_type)
             self._check()
             after = self.capture.verify()
-            need(after.get("source") == before.get("source")
-                 and after.get("original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged") is True
-                 and after.get("maximum_snapshot_error_m") == 0 and len(state_rows) == 2,
-                 "Original post-capture guard/state proofs required")
+            self._validate_source_boundary("after", before, after, state_rows, report)
             report.update(target_film_state=state_rows, source_guard_before=before, source_guard_after=after,
                 caller_resources_closed=False, parent_completion_proof_required=True,
                 export_phase_committed=False, capture_label=self.spec["captureLabel"], hold_sha256=self._hold_sha)

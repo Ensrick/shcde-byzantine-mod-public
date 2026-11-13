@@ -114,7 +114,7 @@ class WorkerMode:
         need(current == self.spec_pin and spec == self.spec and hold_sha == self.hold_sha,
              "Raw-mode source/spec/authority changed")
 
-    def phase_factory(self, encoder):
+    def phase_factory(self, encoder, *, source_guard_validator):
         self.bookend()
         # Called only after normal START and actor imports. Keep this lazy.
         import functools
@@ -127,7 +127,8 @@ class WorkerMode:
         return functools.partial(self.caller.RawFloatPhase, encoder=encoder, spec=self.spec,
             resource_safety=self.safety, witness_module=self.witness, np=np,
             encode_function=encode, quantize_function=quantize_depth_mm, decode_function=decode,
-            pipeline_type=PacketEncodePipeline, render_state=render_state)
+            pipeline_type=PacketEncodePipeline, render_state=render_state,
+            source_guard_validator=source_guard_validator)
 
     def recorded(self, error):
         return type(error) is self.caller.RawCaptureRecorded

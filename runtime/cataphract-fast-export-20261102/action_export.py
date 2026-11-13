@@ -459,11 +459,15 @@ class ActionExporter:
             need((pin(path) if path.exists() else None)==before,'Preserve stopped original producer metadata')
         if self.pressure_gate is not None:self.pressure_gate.poll(boundary)
 
-    def _guard(self,capture):
-        guard=capture.verify();error=guard.get('maximum_snapshot_error_m')
+    def _validate_source_guard(self,guard):
+        # The private raw diagnostic reuses this same owner contract on its single read.
+        error=guard.get('maximum_snapshot_error_m')
         need(guard.get(GUARD) is True and type(error) in (int,float) and math.isfinite(error)
              and 0<=error<4e-6 and guard.get('source')==self.item,'Native source/pose preservation failed')
         return guard
+
+    def _guard(self,capture):
+        return self._validate_source_guard(capture.verify())
 
     def _resume(self):
         recipe=self.folder/'recipe.json'
@@ -989,7 +993,6 @@ def main(argv=None):
     metadata_finish=None if metadata_option is None else MetadataFinalizer(metadata_option,
         Path(args.start_token).parent/'QUALIFIED_METADATA.json',images_factory=metadata_images)
     selected_phase_factory=partial(PhaseExporter,encoder=encode) if args.original_facing_groups else PhaseExporter
-    if raw_mode is not None:selected_phase_factory=raw_mode.phase_factory(encode)
     driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow',**shadow_options),
@@ -997,6 +1000,9 @@ def main(argv=None):
         verify_inputs=verify,stop_path=args.start_token.parent/'STOP',
         pressure_gate=pressure_gate,metadata_finish=metadata_finish,resident_phase_commits=args.resident_phase_commits,
         cleanup_progress=cleanup_progress,**options)
+    if raw_mode is not None:
+        # Normal phase factories keep their original constructor/call protocol.
+        driver.phase_factory=raw_mode.phase_factory(encode,source_guard_validator=driver._validate_source_guard)
     failure=None;raw_recorded=None
     try:
         if metadata_option is not None:
