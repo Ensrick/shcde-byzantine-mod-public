@@ -391,6 +391,68 @@ def inner(args, scope, safety, check):
             if authority is not None:authority.close()
 
 
+def observe_host_conflicts(windows, legacy, members, observation=None):
+    """Classify the existing conflict names against fresh, exact live ownership.
+
+    The full-host snapshot precedes the refreshed Job census. An owned renderer
+    created after an earlier memory census therefore cannot be rejected merely
+    because its PID was absent from that earlier set. Exemption still requires
+    a retained creation identity, a live process, and successful membership in
+    this exact outer Job. Unknown/retired/unreadable identities refuse admission.
+    Only bounded diagnostic data is returned; this path writes no files.
+    """
+    began = time.perf_counter()
+    candidates = legacy.conflicts(windows.processes(), None)
+    snapshot_finished = time.perf_counter()
+    if not candidates:
+        return None
+    rows = [dict(pid=pid, name=name[:260], identity=None, identityExact=False,
+        live=None, exactOuterMember=None, exempted=False, classification="census-unavailable")
+        for pid, name in candidates[:16]]
+    report = observation if observation is not None else {}
+    report.update(schema="cat-raw-host-conflict-observation/1",
+        processSnapshotStartedAt=began, processSnapshotFinishedAt=snapshot_finished,
+        membershipFinishedAt=None, candidateCount=len(candidates), reportedCount=len(rows),
+        truncatedCount=len(candidates)-len(rows), refusedCount=len(candidates),
+        candidates=rows, retainedIdentities=[])
+    try:
+        current = members.capture()
+    except Exception as error:
+        report["censusError"] = repr(error)[:500]
+        raise  # Preserve the actual census failure, with its snapshot evidence.
+    report["membershipFinishedAt"] = time.perf_counter()
+    report["retainedIdentities"] = [dict(proof.identity) for proof in current]
+    by_pid = {proof.identity["pid"]: proof for proof in current}
+    exempted = 0
+    # A complete retained set has at most eight members. More than sixteen
+    # conflicting names necessarily includes an unexempted candidate; bound the
+    # diagnostics without dropping the refusal for any unreported remainder.
+    for row in rows:
+        pid = row["pid"]
+        row["classification"] = "outside-retained-set"
+        proof = by_pid.get(pid)
+        if proof is not None:
+            row["identity"] = dict(proof.identity)
+            try:
+                before = members.api.identity(proof.handle)
+                membership = members.api.member_snapshot(proof.handle, members.job.handle)
+                row["membership"] = membership
+                row["live"] = proof.poll() is None
+                after = members.api.identity(proof.handle)
+                row["identityExact"] = before == after == proof.identity
+                row["exactOuterMember"] = (membership["querySucceeded"] is True
+                    and membership["inJob"] is True)
+                row["exempted"] = (row["identityExact"] and row["live"]
+                    and row["exactOuterMember"])
+                row["classification"] = "exact-live-owned" if row["exempted"] else "unverified-retained"
+            except Exception as error:
+                row["classification"] = "ownership-query-failed"
+                row["error"] = repr(error)[:500]
+        exempted += int(row["exempted"])
+    report["refusedCount"] = len(candidates)-exempted
+    return report
+
+
 def capture(index, *, args, scope, safety, native, api, check, pair, previous):
     label = ("A0", "A1")[index]
     authority=getattr(safety,"authority",None)
@@ -422,6 +484,7 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
     progress = None
     ready = None
     gpu_samples = []
+    conflict_observation = None
     began = time.perf_counter()
     cleanup_errors = []
     try:
@@ -462,9 +525,16 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
             need(controller_memory["ownedPrivate"] <= LIMITS["controlPrivateBytes"], "Controller private cap")
             if tick >= next_sources:
                 check();output_budget(scope,args.run_root);next_sources = tick+1.
-            # Existing full-host conflict reader, excluding ONLY exact Job members.
-            processes = [(pid, name) for pid, name in windows.processes() if pid not in members.last]
-            need(not legacy.conflicts(processes, None), "Game or unrelated renderer appeared")
+            # The existing full-host name policy is unchanged. A candidate is
+            # exempt only after a newer census and exact live Job proof.
+            observation = {}
+            try:
+                observe_host_conflicts(windows, legacy, members, observation)
+            finally:
+                if observation:
+                    conflict_observation = observation
+            if observation:
+                need(observation["refusedCount"] == 0, "Game or unrelated renderer appeared")
             ready_path = root / "INNER_READY.json"
             if ready is None and ready_path.exists():
                 ready = parsed(read_regular(ready_path, 16384))
@@ -581,6 +651,7 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
             publish(root/"OWNER_FAILURE.json", dict(complete=False, reason=reason, cleanupErrors=cleanup_errors,
                 job=job.record if job else None,
                 retainedTerminalProof=members.terminal_after_close if members else None,
+                hostConflictObservation=conflict_observation,
                 qualityCredit=False, full45minuteQualified=False))
         need(not cleanup_errors, "Actual raw owner cleanup refused: "+repr(cleanup_errors))
 
