@@ -8,6 +8,7 @@ import ctypes as C
 from ctypes import wintypes as W
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import time
@@ -55,12 +56,24 @@ class Performance(C.Structure):
         ('handles', W.DWORD), ('processes', W.DWORD), ('threads', W.DWORD)]
 
 
+class AtomicFileInformation(C.Structure):
+    _fields_ = [('attributes', W.DWORD), ('created', W.FILETIME),
+        ('accessed', W.FILETIME), ('written', W.FILETIME), ('volume', W.DWORD),
+        ('sizeHigh', W.DWORD), ('sizeLow', W.DWORD), ('links', W.DWORD),
+        ('indexHigh', W.DWORD), ('indexLow', W.DWORD)]
+
+
 class Native:
     def __init__(self):
         if os.name != 'nt':
             raise RuntimeError('Windows qualification only')
         self.api = C.WinDLL('kernel32', use_last_error=True)
         signatures = {
+            'CreateFileW': ([W.LPCWSTR, W.DWORD, W.DWORD, C.c_void_p, W.DWORD, W.DWORD, W.HANDLE], W.HANDLE),
+            'GetFileType': ([W.HANDLE], W.DWORD),
+            'GetFileInformationByHandle': ([W.HANDLE, C.POINTER(AtomicFileInformation)], W.BOOL),
+            'ReadFile': ([W.HANDLE, C.c_void_p, W.DWORD, C.POINTER(W.DWORD), C.c_void_p], W.BOOL),
+            'ReplaceFileW': ([W.LPCWSTR, W.LPCWSTR, W.LPCWSTR, W.DWORD, C.c_void_p, C.c_void_p], W.BOOL),
             'CreateJobObjectW': ([C.c_void_p, W.LPCWSTR], W.HANDLE),
             'SetInformationJobObject': ([W.HANDLE, C.c_int, C.c_void_p, W.DWORD], W.BOOL),
             'QueryInformationJobObject': ([W.HANDLE, C.c_int, C.c_void_p, W.DWORD, C.c_void_p], W.BOOL),
@@ -92,6 +105,128 @@ class Native:
         created = (values[0].dwHighDateTime << 32) | values[0].dwLowDateTime
         require(created > 0, 'Zero process creation identity')
         return {'pid': int(pid), 'creationFileTime': created}
+
+    def read_owned_atomic_snapshot(self, path, maximum):
+        """Read one immutable version of an owned, atomically replaced file.
+
+        The caller owns the canonical parent directory and its sole publisher.
+        That publisher writes/closes a sibling and atomically replaces the name;
+        it must never mutate a published version in place or through a mapping.
+        This is not the static path-identity contract of read_regular.
+        READ and DELETE sharing permit a later replacement; WRITE sharing is
+        deliberately absent. Identity/size/mtime belong to the one held version,
+        not whichever version occupies its pathname after the read. No retries,
+        freshness/progress credit or JSON interpretation occur in this method.
+        Every error fails closed, including a failed, never-retried handle close.
+        """
+        path = Path(path)
+        require(type(maximum) is int and 0 < maximum <= 4096, 'Bounded owned snapshot extent')
+        require(path.is_absolute() and path.parent.resolve() == path.parent
+                and not path.parent.is_symlink(), 'Exact owned snapshot parent')
+        parent = path.parent.lstat()
+        require(stat.S_ISDIR(parent.st_mode) and not getattr(parent, 'st_file_attributes', 0) & 0x400,
+                'Owned snapshot parent must be an ordinary directory')
+        parent_identity = parent.st_dev, parent.st_ino
+        C.set_last_error(0)
+        # GENERIC_READ; FILE_SHARE_READ|FILE_SHARE_DELETE; OPEN_EXISTING;
+        # FILE_FLAG_OPEN_REPARSE_POINT rejects rather than follows a leaf link.
+        handle = self.api.CreateFileW(str(path), 0x80000000, 0x1 | 0x4, None, 3, 0x00200000, None)
+        error = C.get_last_error()
+        if handle is None or int(handle) == C.c_void_p(-1).value:
+            failure = C.WinError(error)
+            failure.add_note('Owned atomic snapshot open: '+str(path)+' (Win32='+str(error)+')')
+            raise failure
+        primary = None
+        try:
+            require(self.api.GetFileType(handle) == 1, 'Owned snapshot must be a disk file')
+            before = AtomicFileInformation()
+            require(self.api.GetFileInformationByHandle(handle, C.byref(before)), 'Read owned snapshot handle identity')
+            extent = (int(before.sizeHigh) << 32) | int(before.sizeLow)
+            index = (int(before.indexHigh) << 32) | int(before.indexLow)
+            require(not int(before.attributes) & (0x10 | 0x400) and index != 0
+                    and 0 < extent <= maximum and int(before.links) <= 1,
+                    'Bounded regular non-reparse owned snapshot version required')
+            mark = (int(before.volume), index, extent,
+                    int(before.created.dwHighDateTime), int(before.created.dwLowDateTime),
+                    int(before.written.dwHighDateTime), int(before.written.dwLowDateTime))
+            data, count = C.create_string_buffer(maximum+1), W.DWORD()
+            C.set_last_error(0)
+            ok = bool(self.api.ReadFile(handle, data, maximum+1, C.byref(count), None))
+            error = C.get_last_error()
+            if not ok:
+                failure = C.WinError(error)
+                failure.add_note('Owned atomic snapshot read (Win32='+str(error)+')')
+                raise failure
+            after = AtomicFileInformation()
+            require(self.api.GetFileInformationByHandle(handle, C.byref(after)), 'Read owned snapshot handle bookend')
+            current = (int(after.volume), (int(after.indexHigh) << 32) | int(after.indexLow),
+                       (int(after.sizeHigh) << 32) | int(after.sizeLow),
+                       int(after.created.dwHighDateTime), int(after.created.dwLowDateTime),
+                       int(after.written.dwHighDateTime), int(after.written.dwLowDateTime))
+            require(current == mark and not int(after.attributes) & (0x10 | 0x400)
+                    and int(after.links) <= 1 and int(count.value) == extent,
+                    'Owned snapshot handle changed or read extent differs')
+            # Deletion/replacement may reduce this version's link count to zero.
+            # Its identity/data remain readable through the retained DELETE-share
+            # handle; requiring the pathname to retain this inode would be wrong.
+            final_parent = path.parent.lstat()
+            require(stat.S_ISDIR(final_parent.st_mode)
+                    and not getattr(final_parent, 'st_file_attributes', 0) & 0x400
+                    and (final_parent.st_dev, final_parent.st_ino) == parent_identity,
+                    'Owned snapshot directory changed')
+            return data.raw[:extent]
+        except BaseException as failure:
+            primary = failure
+            raise
+        finally:
+            C.set_last_error(0)
+            closed = bool(self.api.CloseHandle(handle))
+            error = C.get_last_error()
+            if not closed:
+                failure = C.WinError(error)
+                failure.add_note('Owned atomic snapshot handle close (Win32='+str(error)+'); no retry')
+                if primary is not None:
+                    primary.add_note(str(failure))
+                else:
+                    raise failure
+
+    def replace_owned_snapshot(self, pending, target):
+        """Publish one closed sibling over an existing owned pulse, without retry.
+
+        Only the sole publisher of this canonical private directory may call.
+        Both leaves must already be regular, non-reparse, bounded pulse files;
+        pending must be target's exact .pending sibling. Initial publication is
+        deliberately handled by the caller's existing Path.replace operation.
+        ReplaceFileW flags0 permits the qualified READ/DELETE-share snapshot
+        handle to retain the old version; it does not weaken its no-WRITE rule.
+        An OS failure can leave partial target/pending state. Propagate it once
+        and preserve those observations: never retry, clean up or invent rollback.
+        This primitive supplies no pulse freshness/sequence/progress credit.
+        """
+        pending, target = Path(pending), Path(target)
+        require(target.is_absolute() and pending == target.with_name(target.name+'.pending')
+                and pending.parent == target.parent and target.parent.resolve() == target.parent
+                and not target.parent.is_symlink(), 'Exact same-parent owned pulse replacement')
+        parent = target.parent.lstat()
+        require(stat.S_ISDIR(parent.st_mode) and not getattr(parent, 'st_file_attributes', 0) & 0x400,
+                'Ordinary owned pulse directory required')
+        parent_identity = parent.st_dev, parent.st_ino
+        for path in (pending, target):
+            info = path.lstat()
+            require(stat.S_ISREG(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400
+                    and 0 < info.st_size <= 4096, 'Regular non-reparse bounded pulse pair required')
+        C.set_last_error(0)
+        ok = bool(self.api.ReplaceFileW(str(target), str(pending), None, 0, None, None))
+        error = C.get_last_error()
+        if not ok:
+            failure = C.WinError(error)
+            failure.add_note('Owned existing-pulse ReplaceFileW failed (Win32='+str(error)+'); no retry/cleanup')
+            raise failure
+        final_parent = target.parent.lstat()
+        require(stat.S_ISDIR(final_parent.st_mode)
+                and not getattr(final_parent, 'st_file_attributes', 0) & 0x400
+                and (final_parent.st_dev, final_parent.st_ino) == parent_identity,
+                'Owned pulse directory changed during publication')
 
     def process_image(self, handle):
         """Read an image name through a caller-retained or current-process handle.

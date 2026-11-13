@@ -15,7 +15,14 @@ import time
 from raw_float_mode import load_pinned_module, need, parsed, pin, pinned, publish, read_regular
 
 
-def replace_owned(path, value):
+def replace_owned(path, value, *, replace_existing=None):
+    """Keep legacy publication by default; the real lease opts into its Native publisher.
+
+    The optional existing-target delegate is trusted, synchronous and called once.
+    Initial creation retains Path.replace. Failure preserves pending/target state;
+    there is no retry, rollback, cleanup or progress/freshness credit.
+    """
+    need(replace_existing is None or callable(replace_existing), "Explicit trusted existing-pulse publisher")
     path = Path(path)
     raw = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode() + b"\r\n"
     need(len(raw) <= 4096 and path.parent.resolve() == path.parent and not path.parent.is_symlink(),
@@ -24,7 +31,15 @@ def replace_owned(path, value):
     need(not pending.exists(), "Preserve unexpected pulse temporary")
     with pending.open("xb") as stream:
         stream.write(raw); stream.flush(); os.fsync(stream.fileno())
-    pending.replace(path)
+    if replace_existing is None:
+        pending.replace(path)  # Existing default callers retain their exact operation.
+    else:
+        try:
+            path.lstat()  # Do not mistake a dangling reparse leaf for initial absence.
+        except FileNotFoundError:
+            pending.replace(path)
+        else:
+            replace_existing(pending, path)
 
 
 class RawGuardianLease:
@@ -191,7 +206,8 @@ class RawGuardianLease:
         self._sequence += 1
         replace_owned(self.descriptor_path.parent / "INNER_PULSE.json", dict(schema="cat-raw-float-inner-pulse/1",
             nonce=self.descriptor["nonce"], controller=self.identity, renderer=self._child,
-            sequence=self._sequence, measuredAt=now, stage=stage))
+            sequence=self._sequence, measuredAt=now, stage=stage),
+            replace_existing=self.api.replace_owned_snapshot)
         self._last_pulse = now
 
     def finish(self, report):

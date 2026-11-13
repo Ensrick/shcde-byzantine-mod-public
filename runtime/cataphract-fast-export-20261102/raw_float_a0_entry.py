@@ -456,11 +456,13 @@ class GuardianPulse:
         except OverflowError:
             return False
 
-    def __init__(self, root, nonce, controller, renderer, now):
+    def __init__(self, root, nonce, controller, renderer, now, *, snapshot_reader=None):
         need(self._finite_clock(now), "Finite independent owner clock required")
         self.root, self.nonce, self.controller, self.renderer = Path(root), nonce, controller, renderer
         self.sequence, self.last_progress, self.last_now = 0, now, now
         self.last_observation = None
+        need(snapshot_reader is None or callable(snapshot_reader), "Explicit trusted pulse snapshot reader")
+        self._read_snapshot = snapshot_reader
 
     def observe(self, now):
         observation = dict(schema="cat-raw-guardian-pulse-observation/1", check="loop-clock",
@@ -475,7 +477,8 @@ class GuardianPulse:
         path = self.root / "INNER_PULSE.json"
         observation["check"] = "read-pulse"
         observation["pulsePresent"] = path.exists()
-        pulse = parsed(read_regular(path, 4096)) if observation["pulsePresent"] else None
+        reader = read_regular if self._read_snapshot is None else self._read_snapshot
+        pulse = parsed(reader(path, 4096)) if observation["pulsePresent"] else None
         # No finally clock query: a read/parse error remains the original error.
         observation["check"] = "post-read-clock"
         observed = time.perf_counter()
@@ -703,7 +706,8 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
                 publish(root / "OUTER_ADMITTED.json", dict(schema="cat-raw-float-outer-admitted/1", nonce=nonce,
                     ready=pin(ready_path), renderer=ready["renderer"], controller=process.identity,
                     parent=parent, fullMembershipRetained=True))
-                progress = GuardianPulse(root, nonce, process.identity, ready["renderer"], tick)
+                progress = GuardianPulse(root, nonce, process.identity, ready["renderer"], tick,
+                    snapshot_reader=api.read_owned_atomic_snapshot)
             if ready is not None:
                 progress.observe(tick)
             else:
