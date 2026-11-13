@@ -155,6 +155,7 @@ class PilotSupervisor:
             self._pause_event, self._pause_lock = threading.Event(), threading.Lock()
             self._pause_reason = None
         self.policy = resource_safety.DesktopReservePolicy()
+        self._first_memory_telemetry_failure = None
         self.watchdog = None
         self._job_creation_scope = None
         if type(blender_threads) is not int or blender_threads not in (1, 2):
@@ -217,6 +218,57 @@ class PilotSupervisor:
             raw_guardian.bind_pilot(self)
         elif self._raw_initial_request is not None:
             raise ValueError('Reviewed raw owned scope requires its synchronous guardian lease')
+
+    def _validate_memory(self, sample, now, callsite):
+        """Keep the first failed policy inputs without changing its decision.
+
+        Callers evaluate their existing clock exactly once at the original
+        validation boundary. This helper never queries time/OS telemetry,
+        retries a sample, adds progress credit, or changes freshness limits.
+        Only fields consumed by DesktopReservePolicy.validate are copied;
+        invalid/nonfinite/oversized values are represented as omitted scalars
+        so this bounded observation remains strict-JSON serializable. Failure
+        capture is best effort and can never replace the original exception.
+        """
+        try:
+            return self.policy.validate(sample, now)
+        except BaseException as original:
+            try:
+                if self._first_memory_telemetry_failure is None:
+                    result = dict(schema='cat-first-memory-telemetry-failure/1',
+                        callsite=callsite[:64] if type(callsite) is str else '<invalid-callsite>',
+                        captureFailed=True,
+                        maximumSampleAgeSeconds=resource_safety.MAX_SAMPLE_AGE,
+                        maximumQuerySeconds=resource_safety.MAX_QUERY_SECONDS,
+                        noNewTelemetryOrClockQuery=True)
+                    self._first_memory_telemetry_failure = result
+                    def scalar(value):
+                        if value is None or type(value) is bool:
+                            return value
+                        if type(value) is int and abs(value) <= 2**128:
+                            return value
+                        if type(value) is float and math.isfinite(value):
+                            return value
+                        if type(value) is str:
+                            return value[:128]
+                        return None
+                    keys = ('schema', 'processId', 'monotonicSeconds', 'querySeconds',
+                        'totalPhysical', 'availablePhysical', 'processAvailableCommit',
+                        'processCommitLimit', 'systemAvailableCommit', 'systemCommitTotal',
+                        'systemCommitLimit', 'scopeProcessCount')
+                    fields = {key: scalar(sample.get(key)) for key in keys} if type(sample) is dict else {}
+                    measured = fields.get('monotonicSeconds')
+                    checked_now = scalar(now)
+                    age = (checked_now-measured if type(checked_now) in (int, float)
+                           and type(measured) in (int, float) else None)
+                    result.update(sampleFields=fields, validationNow=checked_now,
+                        sampleAgeSeconds=scalar(age), querySeconds=fields.get('querySeconds'),
+                        sampleFieldsScope='DesktopReservePolicy.validate consumed fields',
+                        exceptionType=type(original).__name__[:64],
+                        exceptionMessage=str(original)[:256], captureFailed=False)
+            except BaseException:
+                pass  # The policy's original exception and traceback remain primary.
+            raise
 
     def validate_work_envelope(self):
         """Fresh authority and bounded current worker bytes before native work."""
@@ -476,7 +528,7 @@ class PilotSupervisor:
         # a genuinely new sample for the adaptive policy; never relax its reuse gate.
         if admission and self._adaptive_last_sample is not None and sample == self._adaptive_last_sample:
             sample = self.probe.snapshot()
-            self.policy.validate(sample, self.clock())
+            self._validate_memory(sample, self.clock(), 'adaptive-repeated-prestart-host')
         own_ws, current_private, usage = 0, 0, None
         if self._adaptive_job is not None:
             usage = self._adaptive_job.usage()
@@ -511,7 +563,7 @@ class PilotSupervisor:
         # Decide from host telemetry sampled after control/conflict and owned reads.
         # Keep the owned timestamp above: this query cannot refresh its age.
         sample = self.probe.snapshot()
-        self.policy.validate(sample, self.clock())
+        self._validate_memory(sample, self.clock(), 'adaptive-fresh-host-after-owned')
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         module = self._adaptive_module
         observation = module.MemoryObservation.from_probe(sample, own_working_set_bytes=own_ws,
@@ -656,7 +708,7 @@ class PilotSupervisor:
         if self.watchdog is not None and self.watchdog.check(): return self.watchdog.reason
         if (self.run / 'STOP').exists(): return 'owned-stop'
         if self.clock() >= self.deadline: return 'pilot-timeout'
-        self.policy.validate(sample, self.clock())
+        self._validate_memory(sample, self.clock(), 'reason-host-after-envelope')
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
         if self._gpu_process is not None:
@@ -731,7 +783,7 @@ class PilotSupervisor:
         return self._raw_initial_request or (self._adaptive_bootstrap_bytes,self._adaptive_bootstrap_bytes)
 
     def prestart_requirements(self, decision):
-        reserves = self.policy.validate(decision['hostSample'], self.clock())
+        reserves = self._validate_memory(decision['hostSample'], self.clock(), 'prestart-host-after-accounting')
         if self.adaptive_memory:
             decision.update(adaptiveMemory=True, physicalCreditBytes=0,
                             physicalRequirementBytes=self.admission_forecast()[0]+4*GIB+GIB//4,
@@ -802,7 +854,7 @@ class PilotSupervisor:
             elif self.raw_guardian is not None:
                 raise RuntimeError('Raw owned renderer requires an existing independent parent Job')
             initial = self.probe.snapshot(); record['initialMemory'] = initial
-            reserves = self.policy.validate(initial, self.clock())
+            reserves = self._validate_memory(initial, self.clock(), 'initial-host')
             if self.adaptive_memory:
                 record.update(admissionPhysicalRequirementBytes=self.admission_forecast()[0]+4*GIB+GIB//4,
                               admissionCommitRequirementBytes=self.admission_forecast()[1]+4*GIB+GIB//4)
@@ -899,7 +951,7 @@ class PilotSupervisor:
                 if self.adaptive_memory and counters is None and child.poll() is not None:
                     break
                 if counters is None: raise RuntimeError('Owned process telemetry unavailable')
-                self.policy.validate(memory, self.clock())
+                self._validate_memory(memory, self.clock(), 'runtime-loop-host-after-counters')
                 for key in ('availablePhysical', 'processAvailableCommit', 'systemAvailableCommit'):
                     record['minimum_'+key] = min(record.get('minimum_'+key, memory[key]), memory[key])
                 for key in ('peak_ws', 'private', 'peak_commit'):
@@ -912,6 +964,11 @@ class PilotSupervisor:
                 self.sleep(max(0., .1-(self.clock()-tick)))
         except BaseException as error:
             record['error'] = repr(error)
+            try:
+                if self._first_memory_telemetry_failure is not None:
+                    record['firstMemoryTelemetryFailure'] = self._first_memory_telemetry_failure
+            except BaseException:
+                pass  # Diagnostic transfer must not replace the current failure.
             if not isinstance(error, Exception): fatal = error
         finally:
             cleanup = []

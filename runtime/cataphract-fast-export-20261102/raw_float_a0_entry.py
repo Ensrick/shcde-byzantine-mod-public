@@ -247,6 +247,65 @@ class RetainedOuterMembers:
             exactPriorMembership=True, positiveTerminalIdentityAndExit=True,
             checkedProofHandlesClosed=True, observedBeforeOriginalJobClose=True)
 
+    def held_conflict_snapshot(self):
+        """Freeze already-held proof references before a host PID/name snapshot.
+
+        This is not PID history: no process handle is opened or duplicated. Only
+        exact, previously owned handles still held by this owner are eligible.
+        A later census may retire them normally; that makes the saved reference
+        ineligible rather than granting archive-based ownership or quota credit.
+        """
+        need(not self.closed and len(self.proofs) <= LIMITS["maximumRetainedIdentities"],
+             "Bounded open retained conflict roster")
+        held = {}
+        for key, proof in self.proofs.items():
+            if (proof.handle is None or proof.record.get("processCloseAttempted") is not False
+                    or proof.record.get("exactOuterMember") is not True):
+                continue
+            expected = dict(pid=key[0], creationFileTime=key[1])
+            need(proof.identity == expected and key[0] not in held,
+                 "Unique exact already-held conflict identity")
+            held[key[0]] = (proof, proof.handle, expected)
+        return held
+
+    def held_terminal_conflict(self, held, pid):
+        """Prove a stale snapshot row belongs to an exact still-held exit.
+
+        The snapshot must precede host enumeration, and this same proof object
+        and original process handle must remain held through the refreshed Job
+        census and checks below. Windows keeps its PID unique while that handle
+        remains open. Retired/closed handles and value-only history never qualify.
+        No PID is reopened, no Job membership is guessed after exit, and no wait
+        or retry is added. This proves ownership, not successful capture output.
+        """
+        saved = held.get(pid)
+        if saved is None:
+            return None
+        proof, handle, expected = saved
+        key = expected["pid"], expected["creationFileTime"]
+        def still_held():
+            return (self.proofs.get(key) is proof and proof.handle == handle
+                and handle is not None and proof.identity == expected
+                and proof.record.get("processCloseAttempted") is False
+                and proof.record.get("exactOuterMember") is True)
+        if not still_held():
+            return None
+        before = self.api.identity(handle)
+        code = proof.poll()  # Actual signaled wait, exit code and handle identity.
+        after = self.api.identity(handle)
+        need(still_held() and before == after == expected,
+             "Original terminal conflict handle identity must remain exact")
+        if code is None:
+            return None
+        need(type(code) is int and 0 <= code <= 0xffffffff
+             and proof.record.get("signaled") is True
+             and proof.record.get("identityExact") is True
+             and proof.record.get("exitCode") == code,
+             "Positive exact held-terminal conflict proof")
+        return dict(identity=dict(expected), identityBefore=before, identityAfter=after,
+            priorExactOuterMember=True, originalHandleStillHeld=True,
+            heldBeforeHostSnapshot=True, signaled=True, exitCode=code)
+
     def contains(self, identity):
         return any(p.identity == identity and p.identity["pid"] in self.last
                    and p.poll() is None for p in self.proofs.values())
@@ -551,15 +610,18 @@ def inner(args, scope, safety, check):
 
 
 def observe_host_conflicts(windows, legacy, members, observation=None):
-    """Classify the existing conflict names against fresh, exact live ownership.
+    """Classify conflict names using exact live or continuously held exit proof.
 
-    The full-host snapshot precedes the refreshed Job census. An owned renderer
-    created after an earlier memory census therefore cannot be rejected merely
-    because its PID was absent from that earlier set. Exemption still requires
-    a retained creation identity, a live process, and successful membership in
-    this exact outer Job. Unknown/retired/unreadable identities refuse admission.
-    Only bounded diagnostic data is returned; this path writes no files.
+    Already-held proof references are frozen before the full-host PID snapshot,
+    then the Job census is refreshed as before. The ordinary live exemption is
+    unchanged. An absent candidate can additionally qualify only through its
+    same, still-held, previously exact-owned handle and positive terminal proof.
+    Its PID cannot have been recycled while that handle stayed open. Closed or
+    retired history, foreign/unknown candidates and unreadable proofs still
+    refuse. No process is reopened, no extra host query, wait or retry is added.
+    This is bounded diagnostic data only; no files are written here.
     """
+    held_before_snapshot = members.held_conflict_snapshot()
     began = time.perf_counter()
     candidates = legacy.conflicts(windows.processes(), None)
     snapshot_finished = time.perf_counter()
@@ -604,6 +666,16 @@ def observe_host_conflicts(windows, legacy, members, observation=None):
                 row["exempted"] = (row["identityExact"] and row["live"]
                     and row["exactOuterMember"])
                 row["classification"] = "exact-live-owned" if row["exempted"] else "unverified-retained"
+            except Exception as error:
+                row["classification"] = "ownership-query-failed"
+                row["error"] = repr(error)[:500]
+        else:
+            try:
+                terminal = members.held_terminal_conflict(held_before_snapshot, pid)
+                if terminal is not None:
+                    row.update(identity=dict(terminal["identity"]), identityExact=True,
+                        live=False, exempted=True, classification="exact-held-terminal-owned",
+                        terminalProof=terminal)
             except Exception as error:
                 row["classification"] = "ownership-query-failed"
                 row["error"] = repr(error)[:500]
