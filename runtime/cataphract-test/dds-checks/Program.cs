@@ -279,6 +279,18 @@ internal static class Program
             Check(retained["mace_walk"].Bytes == active && active > 0, "active track remains resident");
             Check(retained.Values.Sum(track => track.Bytes) <= 384L * 1024 * 1024 && retained.Values.Any(track => track.Bytes == 0), "inactive whole tracks evicted to established target");
             Check(bank.DdsCounters().Contains("trimmedTracks=") && !bank.DdsCounters().Contains("trimmedTracks=0 "), "evictions expose bounded compressed-byte counters");
+            var evicted = retained.First(entry => entry.Value.Bytes == 0);
+            int lastSlot = evicted.Value.Rows.Length - 1, loads = io.Loads;
+            Check(Error(() => bank.Get(evicted.Key, -1)) is InvalidDataException &&
+                Error(() => bank.Get(evicted.Key, lastSlot + 1)) is InvalidDataException && io.Loads == loads,
+                "invalid slots on an evicted track refuse before reloading a page");
+            var reloaded = bank.Get(evicted.Key, lastSlot); var row = reloaded.Rows[lastSlot]; var sprite = reloaded.Sprites[lastSlot];
+            Check(io.Loads == loads + 2 && sprite.rectangle.x == row.X && sprite.rectangle.y == row.Y &&
+                sprite.rectangle.width == row.W && sprite.rectangle.height == row.H &&
+                sprite.pivot.x == row.PX && sprite.pivot.y == row.PY && sprite.pixelsPerUnit == 64,
+                "trimmed track reloads its last valid slot with the original geometry");
+            Check(ReferenceEquals(sprite, bank.Get(evicted.Key, lastSlot).Sprites[lastSlot]) && io.Loads == loads + 2,
+                "reloaded track reuses its resident page and sprite on a warm last-slot hit");
         }
         completed.Add("actual-compressed-payload-whole-track-LRU");
     }
@@ -300,8 +312,66 @@ internal static class Program
         Write(Path.Combine(root, "catalog.tsv"), string.Join("\n", catalog) + "\n"); Seal(root);
         int before = Texture2D.PngLoads; var io = new PageIo();
         using (var bank = new ArtBank(root, io))
-        { Check(bank.Get("mace_walk", 0).Sprites[0] != null && Texture2D.PngLoads == before + 2 && io.Loads == 0 && io.Inspections == 0 && bank.DdsCounters() == "format=PNG", "marker-absent shipping build preserves PNG path"); }
+        {
+            var track = bank.Get("mace_walk", 0); var first = track.Sprites[0];
+            Check(first != null && Texture2D.PngLoads == before + 2 && io.Loads == 0 && io.Inspections == 0 && bank.DdsCounters() == "format=PNG", "marker-absent shipping build preserves PNG path");
+            int lastSlot = track.Rows.Length - 1; var last = bank.Get("mace_walk", lastSlot).Sprites[lastSlot];
+            Check(last != null && ReferenceEquals(first, bank.Get("mace_walk", 0).Sprites[0]) &&
+                ReferenceEquals(last, bank.Get("mace_walk", lastSlot).Sprites[lastSlot]) && Texture2D.PngLoads == before + 2,
+                "PNG warm first and last slots reuse the resident pair and sprites");
+            Check(Error(() => bank.Get("mace_walk", -1)) is InvalidDataException &&
+                Error(() => bank.Get("mace_walk", lastSlot + 1)) is InvalidDataException &&
+                Texture2D.PngLoads == before + 2 && io.Loads == 0 && io.Inspections == 0,
+                "PNG out-of-range refusal preserves format selection without page I/O");
+        }
+        PngFailureCleanup(root);
         completed.Add("CAT_DDS-shipping-build-marker-absent-PNG");
+    }
+
+    private static void PngFailureCleanup(string source)
+    {
+        // Mutate files only after the actual ArtBank inventory check. Payload acquisition,
+        // refusal and retry use production code; Unity decoding/destruction are controlled.
+        foreach (string fault in new[] { "colour-read", "mask-read", "colour-empty", "mask-empty", "colour-throw", "mask-throw", "mask-throw-destroy" })
+        {
+            string root = Copy(source, "png-failure-" + fault); var io = new PageIo();
+            using (var bank = new ArtBank(root, io))
+            {
+                bool mask = fault.StartsWith("mask-", StringComparison.Ordinal), throwing = fault.Contains("throw");
+                string page = Path.Combine(root, "mace_walk", mask ? "page0_m.png" : "page0.png");
+                if (fault.EndsWith("read", StringComparison.Ordinal)) File.Delete(page);
+                else if (fault.EndsWith("empty", StringComparison.Ordinal)) File.WriteAllBytes(page, Array.Empty<byte>());
+                int made = Texture2D.Created.Count, destroyed = UnityEngine.Object.DestroyedObjects.Count;
+                var decodeError = new InvalidOperationException("Controlled PNG decoder failure");
+                var cleanupError = new InvalidOperationException("Controlled PNG cleanup failure");
+                Texture2D.ThrowPngAt = throwing ? Texture2D.PngLoads + (mask ? 2 : 1) : 0;
+                Texture2D.PngFailure = decodeError;
+                UnityEngine.Object.FailDestroyAt = fault.EndsWith("destroy", StringComparison.Ordinal) ? destroyed + 1 : 0;
+                UnityEngine.Object.DestroyFailure = cleanupError;
+                Exception observed;
+                try { observed = Error(() => bank.Get("mace_walk", 0)); }
+                finally
+                {
+                    Texture2D.ThrowPngAt = 0; Texture2D.PngFailure = null;
+                    UnityEngine.Object.FailDestroyAt = 0; UnityEngine.Object.DestroyFailure = null;
+                }
+                Check(throwing ? ReferenceEquals(observed, decodeError) :
+                    fault.EndsWith("read", StringComparison.Ordinal) ? observed is FileNotFoundException :
+                    observed is InvalidDataException && observed.Message == page,
+                    "PNG acquisition retains its original read/decode refusal: " + fault);
+                var allocated = Texture2D.Created.Skip(made).ToArray();
+                Check(allocated.Length == (mask ? 2 : 1) &&
+                    allocated.All(texture => texture.Destroyed && UnityEngine.Object.DestroyedObjects.Count(value => ReferenceEquals(value, texture)) == 1) &&
+                    UnityEngine.Object.DestroyedObjects.Count == destroyed + allocated.Length,
+                    "every locally acquired PNG texture is released exactly once: " + fault);
+                File.WriteAllBytes(page, new byte[] { 1 });
+                int pngBeforeRetry = Texture2D.PngLoads; var retried = bank.Get("mace_walk", 0);
+                Check(retried.Sprites[0] != null && Texture2D.PngLoads == pngBeforeRetry + 2 &&
+                    io.Inspections == 0 && io.Loads == 0 && bank.DdsCounters() == "format=PNG",
+                    "PNG refusal leaves a clean owner retry without DDS fallback: " + fault);
+            }
+        }
+        completed.Add("PNG-read-decode-cleanup-and-owner-retry");
     }
 
     private static void QualifiedSmallReader()

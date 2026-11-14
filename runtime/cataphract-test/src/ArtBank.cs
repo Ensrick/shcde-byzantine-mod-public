@@ -89,7 +89,8 @@ namespace ByzantineCataphractTest
 #endif
    Track t=tracks[name];t.Used=Time.realtimeSinceStartup;if(slot<0||slot>=t.Rows.Length)throw new InvalidDataException("Frame outside action.");
    Shader shader=Shader.Find("Unlit/TeamColour");if(shader==null)throw new InvalidOperationException("Native team shader missing.");
-   int pages=t.Rows.Max(r=>r.Page)+1;if(t.Sprites==null){t.Sprites=new Sprite[t.Rows.Length];t.Colors=new Texture2D[pages];t.Materials=new Material[pages][];}
+   // Constructor-owned metadata stays fixed; Drop resets the resident arrays.
+   if(t.Sprites==null){int pages=t.Rows.Max(r=>r.Page)+1;t.Sprites=new Sprite[t.Rows.Length];t.Colors=new Texture2D[pages];t.Materials=new Material[pages][];}
    try
    {
     int page=t.Rows[slot].Page;
@@ -101,7 +102,10 @@ namespace ByzantineCataphractTest
      else
      {
 #endif
-      c=Texture(Path.Combine(root,name,$"page{page}.png"));m=Texture(Path.Combine(root,name,$"page{page}_m.png"));pageBytes=(long)c.width*c.height*8;
+      t.Objects.Capacity=Math.Max(t.Objects.Capacity,t.Objects.Count+9);
+      c=Texture(Path.Combine(root,name,$"page{page}.png"));
+      try{m=Texture(Path.Combine(root,name,$"page{page}_m.png"));}catch{ReleaseFailedTexture(c);throw;}
+      pageBytes=(long)c.width*c.height*8;
 #if CAT_DDS
      }
 #endif
@@ -120,8 +124,18 @@ namespace ByzantineCataphractTest
   }
   private static Texture2D Texture(string path)
   {
-   var t=new Texture2D(2,2,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
-   if(!t.LoadImage(File.ReadAllBytes(path),true)){UnityEngine.Object.Destroy(t);throw new InvalidDataException(path);}return t;
+   Texture2D t=null;
+   try
+   {
+    t=new Texture2D(2,2,TextureFormat.RGBA32,false);t.filterMode=FilterMode.Point;t.wrapMode=TextureWrapMode.Clamp;t.hideFlags=HideFlags.HideAndDontSave;
+    if(!t.LoadImage(File.ReadAllBytes(path),true))throw new InvalidDataException(path);return t;
+   }
+   catch{ReleaseFailedTexture(t);throw;}
+  }
+  private static void ReleaseFailedTexture(Texture2D texture)
+  {
+   // Cleanup must not replace the read/decode exception that refused this page.
+   try{if(!ReferenceEquals(texture,null))UnityEngine.Object.Destroy(texture);}catch{}
   }
   internal void Trim(HashSet<string> active)
   {

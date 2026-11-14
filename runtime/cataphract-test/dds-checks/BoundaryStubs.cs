@@ -89,7 +89,13 @@ namespace UnityEngine
         public HideFlags hideFlags;
         public bool Destroyed;
         public static readonly List<Object> DestroyedObjects = new List<Object>();
-        public static void Destroy(Object value) { if (value == null) return; value.Destroyed = true; DestroyedObjects.Add(value); }
+        public static int FailDestroyAt;
+        public static Exception DestroyFailure;
+        public static void Destroy(Object value)
+        {
+            if (value == null) return; value.Destroyed = true; DestroyedObjects.Add(value);
+            if (FailDestroyAt != 0 && DestroyedObjects.Count == FailDestroyAt) throw DestroyFailure ?? new InvalidOperationException("Controlled Unity Destroy failure");
+        }
         public static void DontDestroyOnLoad(Object value) { }
     }
     public struct Vector2 { public float x, y; public Vector2(float a, float b) { x = a; y = b; } }
@@ -112,10 +118,12 @@ namespace UnityEngine
         public bool isReadable = true;
         public FilterMode filterMode;
         public TextureWrapMode wrapMode;
-        public static int RawUploads, PngLoads, FailApplyAt;
+        public static int RawUploads, PngLoads, FailApplyAt, ThrowPngAt;
+        public static Exception PngFailure;
+        public static readonly List<Texture2D> Created = new List<Texture2D>();
         public byte[] Uploaded;
         public Texture2D(int w, int h, TextureFormat f, bool mips) : this(w, h, f, mips, false) { }
-        public Texture2D(int w, int h, TextureFormat f, bool mips, bool linear) { width = w; height = h; format = f; mipmapCount = mips ? 2 : 1; }
+        public Texture2D(int w, int h, TextureFormat f, bool mips, bool linear) { width = w; height = h; format = f; mipmapCount = mips ? 2 : 1; Created.Add(this); }
         public void LoadRawTextureData(IntPtr pointer, int length)
         {
             RawUploads++; Uploaded = new byte[length]; Marshal.Copy(pointer, Uploaded, 0, length);
@@ -125,7 +133,12 @@ namespace UnityEngine
             if (FailApplyAt != 0 && RawUploads == FailApplyAt) throw new InvalidOperationException("Controlled Unity Apply failure");
             isReadable = !makeNoLongerReadable;
         }
-        public bool LoadImage(byte[] bytes, bool makeNoLongerReadable) { PngLoads++; isReadable = !makeNoLongerReadable; return bytes.Length > 0; }
+        public bool LoadImage(byte[] bytes, bool makeNoLongerReadable)
+        {
+            PngLoads++;
+            if (ThrowPngAt != 0 && PngLoads == ThrowPngAt) throw PngFailure ?? new InvalidOperationException("Controlled PNG decode failure");
+            isReadable = !makeNoLongerReadable; return bytes.Length > 0;
+        }
     }
     public sealed class Material : Object
     {
