@@ -21,6 +21,7 @@ internal static class Program
     private static int checks;
     private static readonly List<string> completed = new List<string>();
     private static string output;
+    private static object trimEntry;
 
     private static void Check(bool condition, string message)
     { checks++; if (!condition) throw new InvalidOperationException("CHECK FAILED: " + message); }
@@ -275,10 +276,26 @@ internal static class Program
             }
             long before = retained.Values.Sum(track => track.Bytes); long active = retained["mace_walk"].Bytes;
             Check(before > 384L * 1024 * 1024, "controlled complete payload accounting exceeds trim target without allocating texture pixels");
+            long expectedBytes = before;
+            var expectedEvictions = new List<ArtBank.Track>();
+            foreach (var track in retained.Values.Where(track => track.Bytes > 0 && track.Name != "mace_walk").OrderBy(track => track.Used))
+            {
+                if (expectedBytes <= 384L * 1024 * 1024) break;
+                expectedBytes -= track.Bytes; expectedEvictions.Add(track);
+            }
+            var expectedDestroyed = expectedEvictions.SelectMany(track => track.Objects).ToArray();
+            int destroyed = UnityEngine.Object.DestroyedObjects.Count;
             bank.Trim(new HashSet<string> { "mace_walk" });
             Check(retained["mace_walk"].Bytes == active && active > 0, "active track remains resident");
             Check(retained.Values.Sum(track => track.Bytes) <= 384L * 1024 * 1024 && retained.Values.Any(track => track.Bytes == 0), "inactive whole tracks evicted to established target");
+            Check(retained.Values.Sum(track => track.Bytes) == expectedBytes &&
+                retained.Values.All(track => (track.Bytes == 0) == expectedEvictions.Contains(track)) &&
+                UnityEngine.Object.DestroyedObjects.Skip(destroyed).SequenceEqual(expectedDestroyed),
+                "cold trim retains the established LRU prefix and exact owned-resource destruction order");
             Check(bank.DdsCounters().Contains("trimmedTracks=") && !bank.DdsCounters().Contains("trimmedTracks=0 "), "evictions expose bounded compressed-byte counters");
+            Check(bank.DdsCounters().Contains("trimmedTracks=" + expectedEvictions.Count + " ") &&
+                bank.DdsCounters().Contains("trimmedPayloadBytes=" + (before - expectedBytes) + " "),
+                "cold trim records each original compressed track size before dropping it");
             var evicted = retained.First(entry => entry.Value.Bytes == 0);
             int lastSlot = evicted.Value.Rows.Length - 1, loads = io.Loads;
             Check(Error(() => bank.Get(evicted.Key, -1)) is InvalidDataException &&
@@ -291,8 +308,65 @@ internal static class Program
                 "trimmed track reloads its last valid slot with the original geometry");
             Check(ReferenceEquals(sprite, bank.Get(evicted.Key, lastSlot).Sprites[lastSlot]) && io.Loads == loads + 2,
                 "reloaded track reuses its resident page and sprite on a warm last-slot hit");
+            trimEntry = TrimEntry(bank, retained.Values.ToArray(), io);
         }
         completed.Add("actual-compressed-payload-whole-track-LRU");
+    }
+
+    private static void TrimCalls(ArtBank bank, HashSet<string> active, HashSet<string> inactive, int rounds)
+    { for (int i = 0; i < rounds; i++) { bank.Trim(active); bank.Trim(inactive); } }
+
+    private static object TrimEntry(ArtBank bank, ArtBank.Track[] tracks, PageIo io)
+    {
+        const long target = 384L * 1024 * 1024;
+        const int warmupRounds = 512, measuredRounds = 4096;
+        var original = tracks.Select(track => track.Bytes).ToArray();
+        var active = new HashSet<string> { tracks[0].Name }; var inactive = new HashSet<string>();
+        int destroyed = UnityEngine.Object.DestroyedObjects.Count, loads = io.Loads;
+        try
+        {
+            // Only accounting is controlled here. Real fixture-owned resources,
+            // owner-thread validation and the actual compiled trim stay in use.
+            foreach (var track in tracks) track.Bytes = 0;
+            bank.Trim(null);
+            Check(UnityEngine.Object.DestroyedObjects.Count == destroyed, "null active set with no resident bytes keeps the original no-op");
+            tracks[0].Bytes = target;
+            Check(Error(() => bank.Trim(null)) is NullReferenceException,
+                "null active set still reaches the resident-track predicate at the exact budget");
+            bank.Trim(inactive);
+            Check(tracks[0].Bytes == target && UnityEngine.Object.DestroyedObjects.Count == destroyed,
+                "exact-budget inactive residency is retained without a drop");
+            tracks[0].Bytes = target + 1; bank.Trim(active);
+            Check(tracks[0].Bytes == target + 1 && UnityEngine.Object.DestroyedObjects.Count == destroyed,
+                "an over-budget active track remains resident");
+            long resident = target - 1; tracks[0].Bytes = resident;
+            TrimCalls(bank, active, inactive, warmupRounds);
+            GC.GetAllocatedBytesForCurrentThread();
+            long allocationStart = GC.GetAllocatedBytesForCurrentThread();
+            TrimCalls(bank, active, inactive, measuredRounds);
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - allocationStart;
+            // Timing is a separate equal workload; no assertion, counter string,
+            // clock object, or fixture construction occurs inside either interval.
+            long timingStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            TrimCalls(bank, active, inactive, measuredRounds);
+            long elapsedTicks = System.Diagnostics.Stopwatch.GetTimestamp() - timingStart;
+            Check(tracks[0].Bytes == resident && UnityEngine.Object.DestroyedObjects.Count == destroyed && io.Loads == loads,
+                "warm trim intervals do not load or destroy owned resources");
+            tracks[0].Bytes = long.MaxValue; tracks[1].Bytes = 1;
+            Check(Error(() => bank.Trim(null)) is OverflowException && UnityEngine.Object.DestroyedObjects.Count == destroyed,
+                "checked resident total overflows before null filtering or destruction, as Sum did");
+            var evidence = new { warmupRounds, measuredRounds, invocationsPerInterval = measuredRounds * 2,
+                trackCount = tracks.Length, residentBytes = resident, allocatedBytes = allocated,
+                allocationPassed = allocated == 0, timingElapsedTicks = elapsedTicks,
+                timingFrequency = System.Diagnostics.Stopwatch.Frequency, intervalsAreSeparate = true,
+                currentThreadAllocationsOnly = true,
+                scope = "Actual compiled ArtBank.Trim with precreated active/inactive sets below the budget; controlled byte accounting and existing tiny-header/Unity boundary. No game, GPU, or FPS claim." };
+            trimEntry = evidence;
+            Check(allocated == 0, "ArtBank.Trim allocates no managed memory on warm valid budget returns");
+            completed.Add("trim-entry-budget-null-overflow-and-warm-allocation");
+            return evidence;
+        }
+        finally { for (int i = 0; i < tracks.Length; i++) tracks[i].Bytes = original[i]; }
     }
 
     private static void LegacyPng()
@@ -472,6 +546,7 @@ internal static class Program
                 actual_game_or_Unity_executed = false, converted_art_pixels_verified = false,
                 complete_bank_page_Io = "controlled tiny headers; not real DDS payload qualification",
                 qualified_helpers = "unchanged source; real small byte reader/hash/upload with controlled Unity",
+                trimEntry,
                 bytes_written = Directory.GetFiles(output, "*", SearchOption.AllDirectories).Sum(path => new FileInfo(path).Length), failure
             }, new JsonSerializerOptions { WriteIndented = true }) + "\n", Utf8);
         }

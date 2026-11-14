@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Mono.Cecil;
@@ -123,6 +124,126 @@ static class Program
   Check(allocated==0,"ActionClock.Select allocated managed memory after warm-up");
  }
 
+ readonly struct RetentionBinding
+ {
+  internal readonly int Global;internal readonly bool Ghost;
+  internal RetentionBinding(int global,bool ghost=false){Global=global;Ghost=ghost;}
+ }
+ static Dictionary<int,RetentionBinding> RetentionBindings(params RetentionBinding[] rows)
+ {
+  var bindings=new Dictionary<int,RetentionBinding>();
+  for(int i=0;i<rows.Length;i++)bindings.Add(i,rows[i]);
+  return bindings;
+ }
+ static Dictionary<int,ActionClock> RetentionClocks(params int[] globals)
+ {
+  var clocks=new Dictionary<int,ActionClock>();
+  foreach(int global in globals)clocks.Add(global,new ActionClock());
+  return clocks;
+ }
+ // Test-only baseline: the former production cleanup expression. The candidate
+ // calls the linked production helper, without a second pruning implementation.
+ static void OriginalRetention(Dictionary<int,RetentionBinding> bound,Dictionary<int,ActionClock> clocks)
+ {
+  var globals=new HashSet<int>(bound.Values.Where(b=>!b.Ghost).Select(b=>b.Global));foreach(int g in clocks.Keys.Where(g=>!globals.Contains(g)).ToArray())clocks.Remove(g);
+ }
+ static void CurrentRetention(ClockRetention retention,Dictionary<int,RetentionBinding> bound,Dictionary<int,ActionClock> clocks)
+ {
+  retention.Begin();foreach(var b in bound.Values)if(!b.Ghost)retention.Keep(b.Global);retention.Prune(clocks);
+ }
+ static void RetentionCase(ClockRetention retention,Dictionary<int,RetentionBinding> bindings,Dictionary<int,ActionClock> original,string name)
+ {
+  var expected=new Dictionary<int,ActionClock>(original);var actual=new Dictionary<int,ActionClock>(original);
+  OriginalRetention(bindings,expected);CurrentRetention(retention,bindings,actual);
+  Check(actual.Count==expected.Count,"clock retention count: "+name);
+  foreach(var pair in expected)
+   Check(actual.TryGetValue(pair.Key,out var clock)&&ReferenceEquals(clock,pair.Value),"clock retention identity: "+name+"/"+pair.Key);
+ }
+ static int RetentionWorkload(bool baseline,ClockRetention retention,Dictionary<int,RetentionBinding> bindings,
+  KeyValuePair<int,ActionClock>[] seed,Dictionary<int,ActionClock> clocks,int rounds)
+ {
+  int checksum=0;
+  for(int round=0;round<rounds;round++)
+  {
+   // Reinsert preallocated clocks so every pass includes real stale removals.
+   // This common fixture setup is measured in both paths; capacity is warmed.
+   clocks.Clear();foreach(var pair in seed)clocks.Add(pair.Key,pair.Value);
+   if(baseline)OriginalRetention(bindings,clocks);else CurrentRetention(retention,bindings,clocks);
+   int keySum=0;foreach(int global in clocks.Keys)keySum=unchecked(keySum+global);
+   checksum=unchecked(checksum*31+clocks.Count*17+keySum);
+  }
+  return checksum;
+ }
+ static void RetentionMeasurement(string name,Dictionary<int,RetentionBinding> bindings,Dictionary<int,ActionClock> clocks,int rounds)
+ {
+  const int warmupRounds=32;
+  var seed=clocks.ToArray();var oldAllocation=new Dictionary<int,ActionClock>();var newAllocation=new Dictionary<int,ActionClock>();
+  var oldTiming=new Dictionary<int,ActionClock>();var newTiming=new Dictionary<int,ActionClock>();
+  var allocationRetention=new ClockRetention();var timingRetention=new ClockRetention();
+  RetentionWorkload(true,null,bindings,seed,oldAllocation,warmupRounds);
+  RetentionWorkload(false,allocationRetention,bindings,seed,newAllocation,warmupRounds);
+  RetentionWorkload(true,null,bindings,seed,oldTiming,warmupRounds);
+  RetentionWorkload(false,timingRetention,bindings,seed,newTiming,warmupRounds);
+  GC.GetAllocatedBytesForCurrentThread();
+  long before=GC.GetAllocatedBytesForCurrentThread();
+  int oldAllocationChecksum=RetentionWorkload(true,null,bindings,seed,oldAllocation,rounds);
+  long oldBytes=GC.GetAllocatedBytesForCurrentThread()-before;
+  before=GC.GetAllocatedBytesForCurrentThread();
+  int newAllocationChecksum=RetentionWorkload(false,allocationRetention,bindings,seed,newAllocation,rounds);
+  long newBytes=GC.GetAllocatedBytesForCurrentThread()-before;
+  // Timing repetitions are separate from allocation repetitions. There is no
+  // console, metadata inspection or setup allocation inside a measured interval.
+  long started=System.Diagnostics.Stopwatch.GetTimestamp();
+  int oldTimingChecksum=RetentionWorkload(true,null,bindings,seed,oldTiming,rounds);
+  long oldTicks=System.Diagnostics.Stopwatch.GetTimestamp()-started;
+  started=System.Diagnostics.Stopwatch.GetTimestamp();
+  int newTimingChecksum=RetentionWorkload(false,timingRetention,bindings,seed,newTiming,rounds);
+  long newTicks=System.Diagnostics.Stopwatch.GetTimestamp()-started;
+  Console.WriteLine("CLOCK_RETENTION "+System.Text.Json.JsonSerializer.Serialize(new{
+   schema="cataphract-clock-retention/1",name,runtimeVersion=Environment.Version.ToString(),
+   bindings=bindings.Count,seedClocks=seed.Length,warmupRounds,measuredRounds=rounds,
+   baselineAllocatedBytes=oldBytes,candidateAllocatedBytes=newBytes,oldAllocationChecksum,newAllocationChecksum,
+   oldTimingChecksum,newTimingChecksum,baselineTimingTicks=oldTicks,candidateTimingTicks=newTicks,
+   timingFrequency=System.Diagnostics.Stopwatch.Frequency,intervalsAreSeparate=true,currentThreadAllocationsOnly=true,
+   scope="Former LINQ expression versus actual linked ClockRetention with caller-shaped ghost/global projection; common preallocated dictionary reseeding included. No Unity/native/render/cache/FPS claim."}));
+  Check(oldAllocationChecksum==newAllocationChecksum&&oldTimingChecksum==newTimingChecksum&&oldAllocationChecksum==oldTimingChecksum,
+   "clock retention measured results agree: "+name);
+  Check(oldBytes>0,"former clock retention allocation remains observable: "+name);
+  Check(newBytes==0,"clock retention allocates no managed memory after capacity warm-up: "+name);
+ }
+ static void ClockRetentionRegression()
+ {
+  int existingChecks=checks;var retention=new ClockRetention();
+  var empty=RetentionBindings();var ghost=RetentionBindings(new RetentionBinding(7,true));
+  var duplicates=RetentionBindings(new RetentionBinding(7),new RetentionBinding(7),new RetentionBinding(8,true));
+  RetentionCase(retention,empty,RetentionClocks(),"empty");
+  RetentionCase(retention,empty,RetentionClocks(7,8),"no bindings removes all stale clocks");
+  RetentionCase(retention,ghost,RetentionClocks(7,8),"ghosts do not retain clocks");
+  RetentionCase(retention,duplicates,RetentionClocks(7,8,9),"duplicate live globals retain one original clock");
+  RetentionCase(retention,RetentionBindings(new RetentionBinding(0),new RetentionBinding(-7),new RetentionBinding(7,true)),
+   RetentionClocks(0,-7,7,8),"integer IDs retain former set semantics");
+  RetentionCase(retention,RetentionBindings(new RetentionBinding(8)),RetentionClocks(7,8),"second pass clears previous keep set");
+  RetentionCase(retention,empty,RetentionClocks(8),"empty pass after live pass removes previous global");
+  var large=new Dictionary<int,RetentionBinding>();var largeClocks=new Dictionary<int,ActionClock>();
+  for(int i=1;i<=10000;i++){large.Add(i,new RetentionBinding(i));largeClocks.Add(i,new ActionClock());}
+  large.Add(10001,new RetentionBinding(10000));large.Add(10002,new RetentionBinding(10002,true));
+  largeClocks.Add(10001,new ActionClock());largeClocks.Add(10002,new ActionClock());
+  RetentionCase(retention,large,largeClocks,"growth to 10000 distinct live IDs with boundary duplicate/ghost/stale");
+  RetentionCase(retention,RetentionBindings(new RetentionBinding(10000)),largeClocks,"small second pass after growth");
+  RetentionCase(retention,empty,largeClocks,"empty second pass after growth");
+  var mixed=new Dictionary<int,RetentionBinding>();var mixedClocks=new Dictionary<int,ActionClock>();
+  for(int i=1;i<=256;i++){mixed.Add(i,new RetentionBinding(i,i%4==0));mixedClocks.Add(i,new ActionClock());}
+  mixed.Add(257,new RetentionBinding(1));mixedClocks.Add(257,new ActionClock());
+  Console.WriteLine("CLOCK_RETENTION_SEMANTICS "+System.Text.Json.JsonSerializer.Serialize(new{
+   existingClockAndMetadataChecks=existingChecks,retentionChecks=checks-existingChecks,
+   scope="Original LINQ results and exact retained ActionClock instances; no Unity lifecycle execution."}));
+  RetentionMeasurement("empty",empty,RetentionClocks(),4096);
+  RetentionMeasurement("ghost-only",ghost,RetentionClocks(7,8),4096);
+  RetentionMeasurement("duplicate-live-and-stale",duplicates,RetentionClocks(7,8,9),4096);
+  RetentionMeasurement("mixed256",mixed,mixedClocks,1024);
+  RetentionMeasurement("growth10000",large,largeClocks,32);
+ }
+
  // The expected allocation regression is a managed test failure, not an
  // unhandled CLR fault that can activate desktop error reporting. Both images
  // execute this identical entry and preserve the real exception on stderr.
@@ -166,6 +287,7 @@ static class Program
   Check(!new ActionClock().Select(384,false,0,0,0,false,false).HasValue,"untagged global rejected");
   Check(!new ActionClock().Select(256,false,0,0,1,false,false).HasValue,"unknown native slots retained");
   ExactClockNames();ClockAllocationRegression();
-  Console.WriteLine("PASS "+checks+" production clock/private actual-metadata checks; Unity/MonoMod/native lifecycle and actual rendering not exercised by this offline suite.");
+  ClockRetentionRegression();
+  Console.WriteLine("PASS "+checks+" production clock/retention/private actual-metadata checks; Unity/MonoMod/native lifecycle and actual rendering not exercised by this offline suite.");
  }
 }

@@ -129,6 +129,11 @@ namespace ByzantineCataphractTest
         private void Trim(HashSet<string> pinned,long target)
         {
             if(gpuBytes<=target)return;
+            // The captured predicate belongs only to an over-budget trim.
+            TrimInactive(pinned,target);
+        }
+        private void TrimInactive(HashSet<string> pinned,long target)
+        {
             foreach(string key in frames.OrderBy(p=>p.Value.Used).Where(p=>!pinned.Contains(p.Key)).Select(p=>p.Key).ToArray())
             {if(gpuBytes<=target)break;var frame=frames[key];gpuBytes-=frame.Bytes;frame.Drop();frames.Remove(key);}
         }

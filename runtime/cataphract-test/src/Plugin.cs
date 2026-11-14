@@ -42,6 +42,7 @@ namespace ByzantineCataphractTest
   private static Paint original;private static Hook hook;private static UnitsBridge bridge;private static ArtBank bank;private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready,painting;private static double scanned=-1;
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
+  private static readonly ClockRetention clockRetention=new ClockRetention();
   private static readonly HashSet<string> messages=new HashSet<string>(),observed=new HashSet<string>();private static long paints,matches,lost;
 #if CAT_DDS
   private static float ddsCounterAt=-1;
@@ -98,7 +99,7 @@ namespace ByzantineCataphractTest
      bool first=ReferenceEquals(r,c.sprRenderer);if((first?c.file1:c.file2)!=44){bound.Remove(r);continue;}
      DrawFrame(r,44,first?c.image1:c.image2,first?c.colour1:c.colour2,first&&c.altFrame1Set,c.chopFeet,c.transparency);
     }
-    var globals=new HashSet<int>(bound.Values.Where(b=>!b.Ghost).Select(b=>b.Global));foreach(int g in clocks.Keys.Where(g=>!globals.Contains(g)).ToArray())clocks.Remove(g);
+    clockRetention.Begin();foreach(var b in bound.Values)if(!b.Ghost)clockRetention.Keep(b.Global);clockRetention.Prune(clocks);
     bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.Action)));
    }
    catch(Exception e){Fail(e);}

@@ -142,7 +142,14 @@ namespace ByzantineCataphractTest
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
-   long bytes=tracks.Values.Sum(t=>t.Bytes);
+   long bytes=0;checked{foreach(Track t in tracks.Values)bytes+=t.Bytes;}
+   // Keep the captured filter and sorting work out of the warm budget check.
+   // A null set still reaches the original filter, including its lazy refusal.
+   if(bytes<=384L*1024*1024&&active!=null)return;
+   TrimInactive(active,bytes);
+  }
+  private void TrimInactive(HashSet<string> active,long bytes)
+  {
    foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
 #if CAT_DDS
     dds?.RecordTrim(t.Bytes);
