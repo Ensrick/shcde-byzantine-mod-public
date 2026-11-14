@@ -43,7 +43,7 @@ namespace ByzantineCataphractTest
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly ClockRetention clockRetention=new ClockRetention();
-  private static readonly HashSet<string> messages=new HashSet<string>(),observed=new HashSet<string>();private static long paints,matches,lost;
+  private static readonly DiagnosticHistory messages=new DiagnosticHistory(false);private static readonly HashSet<string> observed=new HashSet<string>();private static long paints,matches,lost;
 #if CAT_DDS
   private static float ddsCounterAt=-1;
   private static ArtBank.RootSelection selectedArt;
@@ -71,7 +71,7 @@ namespace ByzantineCataphractTest
    {
     if(!ready)
     {
-     if(!bridge.Ready||spriteLoader.instance==null||!spriteLoader.instance.spritesLoaded||Shader.Find("Unlit/TeamColour")==null){if(messages.Add("wait"))log.LogInfo("[CAT_TEST] driver alive; waiting for native sprite/shader/identity readiness");return;}
+     if(!bridge.Ready||spriteLoader.instance==null||!spriteLoader.instance.spritesLoaded||Shader.Find("Unlit/TeamColour")==null){if(messages.Wait())log.LogInfo("[CAT_TEST] driver alive; waiting for native sprite/shader/identity readiness");return;}
 #if CAT_DDS
      bank=new ArtBank(root,null,selectedArt.IsDds);
 #else
@@ -116,7 +116,7 @@ namespace ByzantineCataphractTest
     log.LogInfo("[BZSTAT] readback writer=CataphractTest unit="+b.Id+" global="+b.Global+" bank="+b.Action+" phase="+b.Phase+" facing="+b.Facing+" nativeImage="+b.Image);
     log.LogInfo("[BZSTAT] observed-outcome writer=CataphractTest global="+b.Global+" observation=post-camera-assignment match="+match+" pixelAppearance=author-QA");
    }
-   bool emitCounters=messages.Add("counters");
+   bool emitCounters=messages.Counters();
 #if CAT_DDS
    if(bank.IsDds&&(ddsCounterAt<0||Time.realtimeSinceStartup-ddsCounterAt>=10)){ddsCounterAt=Time.realtimeSinceStartup;emitCounters=true;}
 #endif
@@ -148,8 +148,8 @@ namespace ByzantineCataphractTest
    int remapped=owner>=0&&owner<=8?SpriteMapping.remapColours[owner]:owner;spriteLoader.instance.GetGMMaterial((Enums.GM)44,remapped,chop,out Color tint,transparency);
    var row=track.Rows[slot];r.sprite=track.Sprites[slot];r.sharedMaterial=track.Materials[row.Page][chop>0?Math.Min(6,chop/4):0];r.color=tint;
    bound[r]=new Bound{Id=id,Global=global,Chimp=c,Image=image,Colour=colour,Alternate=alternate,Chop=chop,Transparency=transparency,Ghost=ghost,Sprite=r.sprite,Action=draw.Action,Phase=draw.Phase,Facing=draw.Facing};paints++;
-   if(!ghost&&messages.Add("sight:"+global)&&messages.Count<128)log.LogInfo("[BZSTAT] first-sight writer=CataphractTest unit="+id+" global="+global+" owner="+owner+" bank="+draw.Action+" nativeImage="+image);
-   if(messages.Add("action:"+draw.Action))log.LogInfo("[CAT_TEST] first-action="+draw.Action+" global="+global);
+   if(!ghost&&messages.Sight(global)&&messages.Count<128)log.LogInfo("[BZSTAT] first-sight writer=CataphractTest unit="+id+" global="+global+" owner="+owner+" bank="+draw.Action+" nativeImage="+image);
+   if(messages.Action(draw.Action))log.LogInfo("[CAT_TEST] first-action="+draw.Action+" global="+global);
   }
   private static unsafe bool Read(int id,int global,out int owner,out bool selected,out int tick)
   {

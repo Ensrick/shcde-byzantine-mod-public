@@ -288,6 +288,7 @@ static class Program
   Check(!new ActionClock().Select(256,false,0,0,1,false,false).HasValue,"unknown native slots retained");
   ExactClockNames();ClockAllocationRegression();
   ClockRetentionRegression();
-  Console.WriteLine("PASS "+checks+" production clock/retention/private actual-metadata checks; Unity/MonoMod/native lifecycle and actual rendering not exercised by this offline suite.");
+  DiagnosticHistoryChecks.Run(Check);
+  Console.WriteLine("PASS "+checks+" production clock/retention/diagnostic/private actual-metadata checks; Unity/MonoMod/native lifecycle and actual rendering not exercised by this offline suite.");
  }
 }

@@ -30,7 +30,12 @@ static class Lifecycle
   IntPtr ptr=Marshal.AllocHGlobal(sizeof(SHCDESE.API.GameUnit));*(SHCDESE.API.GameUnit*)ptr=new SHCDESE.API.GameUnit{r_GlobalId=(uint)global,r_UnitChimp=28,r_ControllableForPlayerId=1};SHCDESE.API.GameUnitManagerAPI.Instance.Units[id]=ptr;return(c,r);
  }
  static void Paint(Chimp c)=>SpriteMapping.SetBodySprite(c.sprRenderer,c.file1,c.image1,c.colour1,c.altFrame1Set,c.chopFeet,c.transparency);
- static unsafe void Main(string[] args)
+ static unsafe int Main(string[] args)
+ {
+  try{Run(args);return 0;}
+  catch(Exception error){Console.Error.WriteLine(error);return 1;}
+ }
+ static unsafe void Run(string[] args)
  {
   string mode=args[0],folder=args[1];Directory.CreateDirectory(folder);Assets(Path.Combine(folder,"art"),mode=="hash");var log=new BepInEx.Logging.ManualLogSource();
   if(mode=="missing")File.Delete(Path.Combine(folder,"art","mace_rest","page0.png"));

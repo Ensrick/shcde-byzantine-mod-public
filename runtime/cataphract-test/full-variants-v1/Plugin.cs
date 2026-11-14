@@ -36,7 +36,7 @@ namespace ByzantineCataphractTest
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly ClockRetention clockRetention=new ClockRetention();
-  private static readonly HashSet<string> messages=new HashSet<string>(),observed=new HashSet<string>();private static long paints,matches,lost;
+  private static readonly DiagnosticHistory messages=new DiagnosticHistory(true);private static readonly HashSet<string> observed=new HashSet<string>();private static long paints,matches,lost;
   private static FrameCache cache;private static Enrollment enrollment;private static long fullFrames,heldFrames,fallbackFrames;private static int pumpFrame=-1;private static double counterAt=-1;
   private static ArtBank.RootSelection selectedArt;
   internal static void Begin(ManualLogSource logger,string folder,ArtBank.RootSelection selectedRoot=null)
@@ -53,7 +53,7 @@ namespace ByzantineCataphractTest
    {
     if(!ready)
     {
-     if(!bridge.Ready||spriteLoader.instance==null||!spriteLoader.instance.spritesLoaded||Shader.Find("Unlit/TeamColour")==null){if(messages.Add("wait"))log.LogInfo("[CAT_TEST] driver alive; waiting for native sprite/shader/identity readiness");return;}
+     if(!bridge.Ready||spriteLoader.instance==null||!spriteLoader.instance.spritesLoaded||Shader.Find("Unlit/TeamColour")==null){if(messages.Wait())log.LogInfo("[CAT_TEST] driver alive; waiting for native sprite/shader/identity readiness");return;}
      bank=new ArtBank(root,null,selectedArt.IsDds);var method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      foreach(string action in new[]{"mace_rest","lance_rest"})for(int face=0;face<8;face++)bank.Get(action,face);
      if(method==null)throw new MissingMethodException("SpriteMapping.SetBodySprite");hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;Camera.onPreCull+=BeforeCamera;Camera.onPostRender+=AfterCamera;
@@ -96,7 +96,7 @@ namespace ByzantineCataphractTest
     log.LogInfo("[BZSTAT] readback writer=CataphractTest unit="+b.Id+" global="+b.Global+" bank="+b.Action+" phase="+b.Phase+" facing="+b.Facing+" nativeImage="+b.Image);
     log.LogInfo("[BZSTAT] observed-outcome writer=CataphractTest global="+b.Global+" observation=post-camera-assignment match="+match+" composed="+(b.CacheKey!=null)+" appearance="+b.AppearanceKey+" pixelAppearance=author-QA");
    }
-   if(messages.Add("counters"))log.LogInfo("[BZSTAT] counters writer=CataphractTest paints="+paints+" assignedMatches="+matches+" assignedLost="+lost+" sampleCap=64; unsampled/offscreen=unknown");
+   if(messages.Counters())log.LogInfo("[BZSTAT] counters writer=CataphractTest paints="+paints+" assignedMatches="+matches+" assignedLost="+lost+" sampleCap=64; unsampled/offscreen=unknown");
   }
   private static void AfterPaint(SpriteRenderer r,int file,int image,int colour,bool alternate,int chop,int transparency)
   {
@@ -129,9 +129,9 @@ namespace ByzantineCataphractTest
    {var track=bank.Get(draw.Action,slot);var row=track.Rows[slot];r.sprite=track.Sprites[slot];r.sharedMaterial=track.Materials[row.Page][chop>0?Math.Min(6,chop/4):0];fallbackFrames++;}
    r.color=tint;
    bound[r]=new Bound{Id=id,Global=global,Chimp=c,Image=image,Colour=colour,Alternate=alternate,Chop=chop,Transparency=transparency,Ghost=ghost,Sprite=r.sprite,Action=draw.Action,Phase=draw.Phase,Facing=draw.Facing,CacheKey=cacheKey,AppearanceKey=appearanceKey};paints++;
-   if(!ghost&&messages.Add("sight:"+global)&&messages.Count<128)log.LogInfo("[BZSTAT] first-sight writer=CataphractTest unit="+id+" global="+global+" owner="+owner+" bank="+draw.Action+" nativeImage="+image);
-   if(messages.Add("action:"+draw.Action))log.LogInfo("[CAT_TEST] first-action="+draw.Action+" global="+global);
-   if(cacheKey!=null&&messages.Add("full:"+global)&&messages.Count<256)log.LogInfo("[BZSTAT] effective-profile writer=CataphractVariants global="+global+" palette="+remapped+" appearance="+appearanceKey+" bank="+draw.Action+" slot="+(draw.Phase*8+draw.Facing)+" composed=true source-motion=unchanged");
+   if(!ghost&&messages.Sight(global)&&messages.Count<128)log.LogInfo("[BZSTAT] first-sight writer=CataphractTest unit="+id+" global="+global+" owner="+owner+" bank="+draw.Action+" nativeImage="+image);
+   if(messages.Action(draw.Action))log.LogInfo("[CAT_TEST] first-action="+draw.Action+" global="+global);
+   if(cacheKey!=null&&messages.Full(global)&&messages.Count<256)log.LogInfo("[BZSTAT] effective-profile writer=CataphractVariants global="+global+" palette="+remapped+" appearance="+appearanceKey+" bank="+draw.Action+" slot="+(draw.Phase*8+draw.Facing)+" composed=true source-motion=unchanged");
   }
   private static unsafe bool Read(int id,int global,out int owner,out bool selected,out int tick)
   {
