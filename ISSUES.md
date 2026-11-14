@@ -232,7 +232,7 @@ Authority: [DESIGN.md](DESIGN.md), [ISSUES.md](ISSUES.md). Owner: See OWNERS.md;
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
-| S-DEPOT-01 - Depot building/placement | open | DESIGN: castle-area only, unlimited javelin refill supply. | Accepted art/cost/placement/selection/editor/save inside castle building area. |
+| S-DEPOT-01 - Depot building/placement | open | DESIGN: castle-area only, unlimited javelin refill supply. 2026-11-14 cleanup SOURCE VERIFIED: Runtime/UI independently release owners, retain failures for explicit retry, preserve initialization errors and retain passive archive synchronization while gameplay is stopped. Exact old Dispose regression reproduced; existing checks174PASS, normal net481 compile and genuine Csc/DLL/PDB joins passed, indexed member check0broken/errors/warnings. Source only; disabled/uninstalled; actual Noesis, full initialization, archive/unload delivery and live acceptance remain open. See runtime/ordnance-depot/README.md. | Accepted art/cost/placement/selection/editor/save inside castle building area. |
 | S-DEPOT-02 - Refill and return to wall/tower post | open | V-02/P-10 specify refill three and return to saved post. | Empty troops acquire all three only at Depot, return to station and handle blocked/deleted depots safely. |
 | S-DEPOT-03 - Hold fire and AI arming | open | Command/UI and AI supply unfinished. | Working hold fire; AI builds/uses Depot and arms troops before attacks. |
 

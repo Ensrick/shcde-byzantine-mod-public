@@ -8,7 +8,7 @@ using Noesis;
 namespace ByzantineOrdnance
 {
     /// <summary>Plain candidate controls. No replacement image assets or native button mutations.</summary>
-    internal sealed unsafe class ArsenalUi : IDisposable
+    internal sealed unsafe partial class ArsenalUi : IDisposable
     {
         private readonly OrdnanceRuntime runtime;
         private static readonly FieldInfo instance = typeof(MainViewModel).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic);
@@ -17,7 +17,7 @@ namespace ByzantineOrdnance
         private Button build;
         private StackPanel supplies;
         private TextBlock counts;
-        private readonly IDisposable buildingPanel;
+        private IDisposable buildingPanel;
         internal ArsenalUi(OrdnanceRuntime runtime)
         {
             this.runtime = runtime;
@@ -40,6 +40,7 @@ namespace ByzantineOrdnance
         }
         internal void Update()
         {
+            if (disposed) return;
             var vm = instance?.GetValue(null) as MainViewModel;
             if (vm?.HUDmain == null) return;
             if (!ReferenceEquals(hud, vm.HUDmain))
@@ -76,12 +77,5 @@ namespace ByzantineOrdnance
                     ? s.Kind + ": " + v.Count + "/" + v.Capacity + (v.Hold ? " held" : "") : "unavailable"));
             }
         }
-        private void Detach()
-        {
-            if (build != null) buildHost?.Children.Remove(build);
-            if (supplies != null) commandHost?.Children.Remove(supplies);
-            hud = null; buildHost = commandHost = null; build = null; supplies = null; counts = null;
-        }
-        public void Dispose() { Detach(); buildingPanel.Dispose(); }
     }
 }

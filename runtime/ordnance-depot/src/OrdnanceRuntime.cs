@@ -17,15 +17,14 @@ using SHCDESE.Interop.Enums;
 
 namespace ByzantineOrdnance
 {
-    internal sealed unsafe class OrdnanceRuntime : IDisposable
+    internal sealed unsafe partial class OrdnanceRuntime : IDisposable
     {
         internal const string SaveKey = "ByzantineOrdnance.ImperialArsenal.v1";
         internal const eStructs Carrier = eStructs.STRUCT_OIL_SMELTER;
         internal const eMappers Mapper = eMappers.MAPPER_OIL_SMELTER;
         private readonly ManualLogSource log;
         internal readonly SupplyLedger Ledger = new SupplyLedger();
-        private readonly SupplyIdentityBridge identity;
-        private readonly List<IDisposable> subscriptions = new List<IDisposable>();
+        private SupplyIdentityBridge identity;
         private readonly Stack<Click> clicks = new Stack<Click>();
         private readonly Dictionary<int, Soldier> beforeShot = new Dictionary<int, Soldier>();
         private readonly Dictionary<uint, PendingRefill> refill = new Dictionary<uint, PendingRefill>();
@@ -33,49 +32,59 @@ namespace ByzantineOrdnance
         private readonly Dictionary<int, uint> beforeDelete = new Dictionary<int, uint>();
         private readonly HashSet<int> uncertainPayments = new HashSet<int>();
         private readonly Action<int> tickHandler;
-        private ArsenalUi ui;
-        private bool disposed, saveRegistered, arming, armed, planning;
+        private bool initialized, arming, armed, planning;
         private long tick, releaseSequence;
         private int notes;
         private sealed class Click { internal HashSet<uint> Before; internal int Owner, X, Y, Size; internal bool Eligible; }
         private sealed class PendingRefill { internal uint Depot; internal int Slot, Owner; internal long Since; }
-        internal OrdnanceRuntime(ManualLogSource log, IntPtr imageBase, ReadOnlySpan<byte> image)
+        // Publish this owner before Initialize so failed rollback remains retryable.
+        internal OrdnanceRuntime(ManualLogSource log)
         {
             this.log = log;
-            if (!GameMapperAPI.IsAvailable || !GameBuildingUIAPI.IsAvailable) throw new InvalidOperationException("SDK mapper/building UI unavailable.");
-            identity = new SupplyIdentityBridge();
-            // The sole unnamed field is guarded by its actual interop offset/type AND the native Skirmisher body.
-            CooldownContract.Require(imageBase, image);
-            Type api = Type.GetType("ByzantineUnits.ByzantineSupplyApi, ByzantineUnits", true);
-            if (api.GetField("CapabilityVersion")?.GetRawConstantValue() is not int cap || cap != 1) throw new InvalidOperationException("Supply bridge v1 missing.");
-            if (api.GetProperty("FireBackendAvailable")?.PropertyType != typeof(bool) || !(bool)api.GetProperty("FireBackendAvailable").GetValue(null))
-                throw new InvalidOperationException("Fire Siphoner stream backend has not initialized; fuel logistics cannot activate over native grenades.");
-            MethodInfo register = api.GetMethod("Register", BindingFlags.Public | BindingFlags.Static, null,
-                new[] { typeof(Func<int, uint, bool>), typeof(Func<int, uint, bool>), typeof(Action<int, uint>) }, null);
-            if (register?.ReturnType != typeof(IDisposable)) throw new InvalidOperationException("Supply registration ABI mismatch.");
             tickHandler = OnTick;
+        }
+        internal void Initialize(IntPtr imageBase, ReadOnlySpan<byte> image)
+        {
+            if (initialized || disposed) throw new InvalidOperationException("Arsenal owner cannot be initialized again.");
+            initialized = true;
             try
             {
+                if (!GameMapperAPI.IsAvailable || !GameBuildingUIAPI.IsAvailable) throw new InvalidOperationException("SDK mapper/building UI unavailable.");
+                identity = new SupplyIdentityBridge();
+                // The sole unnamed field is guarded by its actual interop offset/type AND the native Skirmisher body.
+                CooldownContract.Require(imageBase, image);
+                Type api = Type.GetType("ByzantineUnits.ByzantineSupplyApi, ByzantineUnits", true);
+                if (api.GetField("CapabilityVersion")?.GetRawConstantValue() is not int cap || cap != 1) throw new InvalidOperationException("Supply bridge v1 missing.");
+                if (api.GetProperty("FireBackendAvailable")?.PropertyType != typeof(bool) || !(bool)api.GetProperty("FireBackendAvailable").GetValue(null))
+                    throw new InvalidOperationException("Fire Siphoner stream backend has not initialized; fuel logistics cannot activate over native grenades.");
+                MethodInfo register = api.GetMethod("Register", BindingFlags.Public | BindingFlags.Static, null,
+                    new[] { typeof(Func<int, uint, bool>), typeof(Func<int, uint, bool>), typeof(Action<int, uint>) }, null);
+                if (register?.ReturnType != typeof(IDisposable)) throw new InvalidOperationException("Supply registration ABI mismatch.");
                 subscriptions.Add((IDisposable)register.Invoke(null, new object[] { (Func<int, uint, bool>)MayFire,
                     (Func<int, uint, bool>)SpendFire, (Action<int, uint>)RefundFire }));
-                if (!ModSaveDataAPI.Instance.RegisterModDataHandler(SaveKey, _ => { lock (GameSimulationAPI.SyncRoot) return Ledger.Save(); },
-                    (data, _) => { lock (GameSimulationAPI.SyncRoot) { ResetTransient(); Ledger.Load(data); } },
-                    () => { lock (GameSimulationAPI.SyncRoot) { ResetTransient(); Ledger.Clear(); } }))
+                var save = ModSaveDataAPI.Instance;
+                if (!save.RegisterModDataHandler(SaveKey, _ => { lock (GameSimulationAPI.SyncRoot) return Ledger.Save(); },
+                    (data, _) => { lock (GameSimulationAPI.SyncRoot) LoadSavedData(data); },
+                    () => { lock (GameSimulationAPI.SyncRoot) ClearSavedData(); }))
                     throw new InvalidOperationException("Arsenal save key already registered.");
-                saveRegistered = true;
+                unregisterSave = () => save.UnregisterModDataHandler(SaveKey);
                 subscriptions.Add(GameMapperAPI.OnStarted.Observable.Subscribe(OnStarted));
                 subscriptions.Add(GameMapperAPI.OnPlacement.Observable.Subscribe(OnPlacement));
                 subscriptions.Add(ProjectileR3EventHooks.OnProjectileSpawn.Observable.Subscribe(OnProjectile));
                 subscriptions.Add(ProjectileR3EventHooks.OnProjectileDelete.Observable.Subscribe(OnDelete));
                 subscriptions.Add(UnitR3EventHooks.OnUnitAIStateChange.Observable.Subscribe(OnState));
                 subscriptions.Add(UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(OnMove));
-                GameTimeManagerAPI.Instance.OnTick += tickHandler;
+                var time = GameTimeManagerAPI.Instance;
+                if (time == null) throw new InvalidOperationException("Arsenal tick publisher unavailable.");
+                // Retain the exact publisher before subscribing, including a partial add failure.
+                detachTick = () => time.OnTick -= tickHandler;
+                time.OnTick += tickHandler;
                 ui = new ArsenalUi(this);
                 Note("initialized: saved exact Arsenal/Vanguard/Siphoner identities, native mapper, 3 javelins / 6 fuel bursts, arrival-only refill. Candidate live QA remains pending.");
             }
-            catch { Dispose(); throw; }
+            catch { CleanupAfterInitializationFailure(); throw; }
         }
-        internal bool Enabled => !disposed && identity.Ready && !GameNetworkAPI.IsMultiplayerGame();
+        internal bool Enabled => !disposed && identity != null && identity.Ready && !GameNetworkAPI.IsMultiplayerGame();
         internal bool BeginPlacement()
         {
             if (!Enabled) return false;
@@ -83,7 +92,7 @@ namespace ByzantineOrdnance
             try { return GameMapperAPI.BeginPlacement(Mapper); }
             finally { arming = false; }
         }
-        private void OnStarted(MapperStartedEventArgs a) { armed = arming && a.Mapper == (int)Mapper && a.Result >= 0; }
+        private void OnStarted(MapperStartedEventArgs a) { if (!disposed) armed = arming && a.Mapper == (int)Mapper && a.Result >= 0; }
         private void OnPlacement(MapperPlacementEventArgs a)
         {
             if (disposed) return;
@@ -195,6 +204,7 @@ namespace ByzantineOrdnance
         }
         private void RefundFire(int slot, uint global)
         {
+            if (disposed) return;
             lock (GameSimulationAPI.SyncRoot)
                 if (identity.Read(slot, out Soldier s, out _) && s.Global == global && fuelReservations.TryGetValue(global, out long seq))
                 { Ledger.RefundRejectedFuel(s, seq); fuelReservations.Remove(global); }
@@ -233,6 +243,7 @@ namespace ByzantineOrdnance
         }
         private void OnDelete(ProjectileDeleteEventArgs a)
         {
+            if (disposed) return;
             lock (GameSimulationAPI.SyncRoot)
             {
                 if (a.Phase == EventHookPhase.Pre)
@@ -291,16 +302,8 @@ namespace ByzantineOrdnance
             uncertainPayments.Remove(owner);
             return true;
         }
-        internal void UpdateUi() { ui?.Update(); }
+        internal void UpdateUi() { if (!disposed) ui?.Update(); }
         private void ResetTransient() { beforeShot.Clear(); refill.Clear(); fuelReservations.Clear(); clicks.Clear(); beforeDelete.Clear(); armed = arming = false; releaseSequence = tick = 0; }
         private void Note(string value) { if (notes++ < 80) log.LogInfo("arsenal " + value); }
-        public void Dispose()
-        {
-            if (disposed) return; disposed = true;
-            if (tickHandler != null && GameTimeManagerAPI.Instance != null) GameTimeManagerAPI.Instance.OnTick -= tickHandler;
-            ui?.Dispose(); for (int i = subscriptions.Count - 1; i >= 0; i--) subscriptions[i].Dispose(); subscriptions.Clear();
-            if (saveRegistered) ModSaveDataAPI.Instance.UnregisterModDataHandler(SaveKey);
-            ResetTransient();
-        }
     }
 }

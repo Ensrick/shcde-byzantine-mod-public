@@ -62,6 +62,51 @@ installed. The installed .60 stream backend already fails its approach hook;
 the Arsenal refuses activation unless a successful stream backend advertises its
 capability. Fuel cannot activate safely over that old grenade fallback.
 
+## Proposed cleanup correction (private source only)
+
+The owner is retained before `Initialize` acquires callbacks, save registration
+or UI. Initialization failure attempts rollback and rethrows the original error;
+cleanup failures remain on the stopped owner as `CleanupFailure`. A normal
+`Dispose` attempts tick, UI, reverse-order subscriptions, save registration and
+transient reset independently, then throws an aggregate if anything failed.
+Only failed resources remain for a later explicit retry. Logical stopping is
+immediate and separate from `CleanupComplete`; stopped owners do not process
+gameplay events or update UI while a native release is pending. If save
+unregistration fails, the original passive archive load/unload callbacks remain
+active under the simulation lock. They load the current world's ledger or clear
+it on unload, so the retained writer does not serialize a previous world merely
+because gameplay stopped. These callbacks never restart gameplay.
+
+UI child removal and building-panel registration release are independent. A
+successful removal/release clears only its own reference, so a retry cannot
+repeat completed work. Failed child/host references survive until removal
+succeeds. The plugin retains incomplete owners and can retry at a later library
+lifecycle notification or driver application-quit callback. It does not retry
+cleanup every frame, and cannot promise eventual release if native calls keep
+failing or no later lifecycle trigger occurs.
+
+The existing core check project now links the exact runtime/UI lifetime partials
+and substitutes small field fixtures for their publishers, Noesis child removal
+and transient reset. Those fixtures target cleanup ordering, independent
+failures, retained ownership and successful-release idempotency. They do not run
+`Initialize`, the plugin callback, native Noesis or engine/Unity lifecycle. The
+stopped-owner archive fixture uses the actual `SupplyLedger` and the exact
+production load/clear helpers, testing world A to B to empty plus cleanup retry.
+The inspected SE source skips missing archives/entries without a load callback,
+so missing-data clearing still depends on actual unload notification delivery;
+neither that delivery nor equivalence with the installed SE binary is proved.
+Root offline qualification on 2026-11-14 is complete: the exact old Dispose
+excerpt reproduced the skipped-resource/early-return regression; the corrected
+existing checks passed 174 assertions (23 added lifetime/archive assertions).
+The normal net481 product build passed. Genuine Csc captures join 6/9/10 sources
+and 164/164/123 references for baseline/checks/product, with stable input maps
+and matching DLL/PDB pairs. The eight-stage run took 16.172s and peaked at
+164,773,888 committed Job bytes. The indexed member check reports one exact
+target and zero broken members/errors/warnings; its 245-DLL resolver inventory
+stayed exact. This verifies source and controlled boundaries, not full Initialize,
+real Noesis or SE archive/lifecycle execution. The feature remains disabled and
+uninstalled, with acceptance pending.
+
 ## Remaining acceptance gates
 
 | Area | Remaining work |

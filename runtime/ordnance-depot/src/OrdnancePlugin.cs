@@ -23,15 +23,45 @@ namespace ByzantineOrdnance
             CrusaderLibrary.Instance.LibraryLoaded += context => {
                 try
                 {
-                    if (runtime != null) return;
-                    runtime = new OrdnanceRuntime(log, context.ModuleHandle, context.Memory);
+                    if (runtime != null)
+                    {
+                        // A later library lifecycle notification may retry failed
+                        // cleanup; never replace or restart an incompletely released owner.
+                        if (runtime.IsStopped) ReleaseRuntime();
+                        return;
+                    }
+                    runtime = new OrdnanceRuntime(log);
+                    runtime.Initialize(context.ModuleHandle, context.Memory);
                     var host = new GameObject("ByzantineOrdnanceDriver"); host.hideFlags = HideFlags.HideAndDontSave;
                     UnityEngine.Object.DontDestroyOnLoad(host); host.AddComponent<OrdnanceDriver>();
                 }
-                catch (Exception e) { runtime?.Dispose(); runtime = null; log.LogError("Imperial Arsenal unavailable; initialization rolled back. " + e); }
+                catch (Exception e)
+                {
+                    // Initialize already attempted rollback while preserving this
+                    // primary error. A later host-creation error still needs cleanup.
+                    if (runtime != null && !runtime.IsStopped) ReleaseRuntime();
+                    log.LogError("Imperial Arsenal unavailable. " + e);
+                    if (runtime?.CleanupComplete == true) runtime = null;
+                    else if (runtime?.CleanupFailure != null)
+                        log.LogError("Imperial Arsenal rollback incomplete; stopped owner retained. " + runtime.CleanupFailure);
+                }
             };
         }
-        internal static void UpdateUi() { try { runtime?.UpdateUi(); } catch (Exception e) { log.LogError("Arsenal UI failure. " + e); runtime?.Dispose(); runtime = null; } }
+        internal static void UpdateUi()
+        {
+            try { runtime?.UpdateUi(); }
+            catch (Exception e) { log.LogError("Arsenal UI failure. " + e); ReleaseRuntime(); }
+        }
+        internal static void ReleaseRuntime()
+        {
+            if (runtime == null) return;
+            try { runtime.Dispose(); if (runtime.CleanupComplete) runtime = null; }
+            catch (Exception e) { log.LogError("Arsenal cleanup incomplete; stopped owner retained. " + e); }
+        }
     }
-    public sealed class OrdnanceDriver : MonoBehaviour { private void Update() { OrdnancePlugin.UpdateUi(); } }
+    public sealed class OrdnanceDriver : MonoBehaviour
+    {
+        private void Update() { OrdnancePlugin.UpdateUi(); }
+        private void OnApplicationQuit() { OrdnancePlugin.ReleaseRuntime(); }
+    }
 }
