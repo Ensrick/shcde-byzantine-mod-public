@@ -821,7 +821,181 @@ class ProductionAdaptiveSupervisorTests(unittest.TestCase):
         record = self.run_case()
         self.assertEqual(record["state"], "FAILED")
         self.assertNotIn("parentCompletionProofRequired", record)
+        failure = record["firstMemoryTelemetryFailure"]
+        self.assertFalse(failure["captureFailed"])
+        self.assertEqual(failure["callsite"], "runtime-loop-host-after-counters")
+        self.assertGreater(failure["sampleAgeSeconds"], 1.)
+        self.assertEqual((failure["maximumSampleAgeSeconds"], failure["maximumQuerySeconds"]), (1., .5))
+        self.assertIn("stale-or-slow-memory-telemetry", record["error"])
+        self.assertLess(len(json.dumps(failure, allow_nan=False).encode()), 8192)
         self.assert_retired(record)
+
+
+    def test_raw_runtime_post_envelope_fresh_rows_and_refusals(self):
+        # The complete run_pilot path owns START, incoming validation, logging,
+        # policy and cleanup. Only guardian-presence/pulse routing is doubled
+        # after START, using the existing fake child/Job/OS fixture. This is not
+        # raw authority, native telemetry or scheduling/renderer qualification.
+        from types import SimpleNamespace
+        for fault in (None, 'incoming-stale', 'fresh-stale'):
+            with self.subTest(fault=fault):
+                owner = ProductionAdaptiveSupervisorTests()
+                try:
+                    owner.setUp()
+                    pilot = owner.supervisor()
+                    rows, delayed, pulses = [], [], []
+                    snapshot = owner.boundary.snapshot
+                    def observed():
+                        value = snapshot()
+                        if delayed and fault == 'fresh-stale':
+                            value['monotonicSeconds'] -= 1.001
+                        rows.append(deepcopy(value))
+                        return value
+                    def after_start():
+                        pilot.raw_guardian = SimpleNamespace(pulse=lambda stage: pulses.append(stage))
+                        validate = pilot.validate_work_envelope
+                        def actual_envelope_then_delay_once():
+                            value = validate()
+                            if not delayed:
+                                owner.boundary.now += 1.1805498999892734
+                                delayed.append(owner.boundary.now)
+                            return value
+                        pilot.validate_work_envelope = actual_envelope_then_delay_once
+                    owner.boundary.runtime_hook = after_start
+                    owner.boundary.runtime_stale = fault == 'incoming-stale'
+                    with patch.object(owner.boundary, 'snapshot', observed):
+                        record = pilot.run_pilot()
+                    self.assertTrue(record['startedTokenIssued'])
+                    owner.assert_retired(record)
+                    self.assertEqual(pulses, [])  # No fake progress credit.
+                    logged = [json.loads(line) for line in (pilot.run/'samples.jsonl').read_text(encoding='utf-8').splitlines()]
+                    if fault is None:
+                        self.assertIsNone(record['error'])
+                        self.assertNotIn('firstMemoryTelemetryFailure', record)
+                        self.assertEqual(len(logged), 1)
+                        incoming = logged[0]['memory']
+                        self.assertIn(incoming, rows)
+                        fresh = [row for row in rows if row['monotonicSeconds'] >= delayed[0]]
+                        self.assertEqual(len(fresh), 2)
+                        self.assertLess(incoming['monotonicSeconds'], fresh[0]['monotonicSeconds'])
+                        self.assertGreater(fresh[1]['monotonicSeconds'], fresh[0]['monotonicSeconds'])
+                    else:
+                        self.assertEqual(record['state'], 'FAILED')
+                        self.assertIn('stale-or-slow-memory-telemetry', record['error'])
+                        diagnostic = record['firstMemoryTelemetryFailure']
+                        self.assertFalse(diagnostic['captureFailed'])
+                        self.assertEqual((diagnostic['maximumSampleAgeSeconds'], diagnostic['maximumQuerySeconds']), (1., .5))
+                        expected = 'runtime-loop-host-after-counters' if fault == 'incoming-stale' else 'reason-host-after-envelope'
+                        self.assertEqual(diagnostic['callsite'], expected)
+                        self.assertGreater(diagnostic['sampleAgeSeconds'], 1.)
+                        self.assertEqual(len(logged), 0 if fault == 'incoming-stale' else 1)
+                        if fault == 'incoming-stale':
+                            self.assertEqual(delayed, [])  # Incoming refusal is never resampled.
+                finally:
+                    self.assertTrue(owner.doCleanups())
+
+    def test_nonraw_runtime_retains_legacy_two_argument_override(self):
+        pilot = self.supervisor()
+        original = pilot.reason
+        calls = []
+        def old_two_arguments(sample, owned=None):
+            before = self.boundary.samples
+            value = original(sample, owned)
+            calls.append((sample, owned, self.boundary.samples-before))
+            return value
+        # Admission keeps the real original method. Install the old two-argument
+        # override only after actual START, before the ordinary runtime call.
+        self.boundary.runtime_hook = lambda: setattr(pilot, 'reason', old_two_arguments)
+        record = pilot.run_pilot()
+        self.assertTrue(record['startedTokenIssued'])
+        self.assertIsNone(record['error'])
+        self.assertIsNone(pilot.raw_guardian)
+        self.assertNotIn('firstMemoryTelemetryFailure', record)
+        self.assert_retired(record)
+        self.assertEqual(len(calls), 1)  # Existing normal fake exits after one loop.
+        self.assertEqual(calls[0][1], self.boundary.child.pid)
+        # Only the existing adaptive post-owned fresh query, with no additional
+        # post-envelope query and no new keyword sent to an old override.
+        self.assertEqual(calls[0][2], 1)
+        logged = [json.loads(line) for line in (pilot.run/'samples.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(logged[0]['memory'], calls[0][0])
+
+
+
+class FirstMemoryTelemetryFailureTests(unittest.TestCase):
+    """Actual validator/wrapper; controlled primitive samples and no OS calls."""
+    def owner(self):
+        owner = object.__new__(subject.PilotSupervisor)
+        owner.policy = subject.resource_safety.DesktopReservePolicy()
+        owner._first_memory_telemetry_failure = None
+        def forbidden_clock():
+            raise AssertionError("Observation wrapper must use the original caller now")
+        owner.clock = forbidden_clock
+        return owner
+
+    def sample(self, *, measured=100., query=.0002):
+        return dict(schema='cat-native-memory-probe/1', processId=123,
+            monotonicSeconds=measured, querySeconds=query, totalPhysical=32*GIB,
+            availablePhysical=16*GIB, processCommitLimit=40*GIB, processAvailableCommit=30*GIB,
+            systemCommitLimit=40*GIB, systemCommitTotal=10*GIB,
+            systemAvailableCommit=30*GIB, scopeProcessCount=400)
+
+    def test_aged_row_is_copied_once_and_original_refusal_survives(self):
+        owner, sample = self.owner(), self.sample()
+        original = deepcopy(sample)
+        with self.assertRaises(subject.resource_safety.ResourceSafetyError) as caught:
+            owner._validate_memory(sample, 101.001, 'reason-host-after-envelope')
+        self.assertEqual(str(caught.exception), 'stale-or-slow-memory-telemetry')
+        failure = owner._first_memory_telemetry_failure
+        self.assertEqual(failure['sampleFields'], original)
+        self.assertEqual(failure['validationNow'], 101.001)
+        self.assertAlmostEqual(failure['sampleAgeSeconds'], 1.001)
+        self.assertEqual(failure['querySeconds'], .0002)
+        self.assertFalse(failure['captureFailed'])
+        sample['monotonicSeconds'] = 999.
+        with self.assertRaises(subject.resource_safety.ResourceSafetyError):
+            owner._validate_memory(self.sample(query=.5001), 100.6, 'adaptive-fresh-host-after-owned')
+        self.assertIs(owner._first_memory_telemetry_failure, failure)
+        self.assertEqual(failure['sampleFields'], original)
+        self.assertEqual(failure['callsite'], 'reason-host-after-envelope')
+        self.assertLess(len(json.dumps(failure, allow_nan=False).encode()), 8192)
+
+    def test_slow_query_keeps_distinct_inputs_and_original_limits(self):
+        owner = self.owner()
+        with self.assertRaises(subject.resource_safety.ResourceSafetyError) as caught:
+            owner._validate_memory(self.sample(query=.5001), 100.5002, 'adaptive-fresh-host-after-owned')
+        self.assertEqual(str(caught.exception), 'stale-or-slow-memory-telemetry')
+        failure = owner._first_memory_telemetry_failure
+        self.assertAlmostEqual(failure['sampleAgeSeconds'], .5002)
+        self.assertEqual(failure['querySeconds'], .5001)
+        self.assertEqual((failure['maximumQuerySeconds'], failure['maximumSampleAgeSeconds']), (.5, 1.))
+        self.assertTrue(failure['noNewTelemetryOrClockQuery'])
+
+    def test_valid_current_row_returns_same_reserves_without_failure_or_clock_query(self):
+        owner, sample = self.owner(), self.sample()
+        expected = owner.policy.validate(sample, 100.1)
+        actual = owner._validate_memory(sample, 100.1, 'runtime-loop-host-after-counters')
+        self.assertEqual(actual, expected)
+        self.assertIsNone(owner._first_memory_telemetry_failure)
+
+    def test_diagnostic_fault_cannot_replace_original_exception(self):
+        owner = self.owner()
+        class BrokenDiagnosticText(subject.resource_safety.ResourceSafetyError):
+            def __str__(self):
+                raise RuntimeError('Controlled diagnostic formatting fault')
+        original = BrokenDiagnosticText('original policy refusal')
+        class ExplicitFailedPolicy:
+            def validate(self, sample, now):
+                raise original
+        owner.policy = ExplicitFailedPolicy()  # Only this diagnostic-fault leaf is doubled.
+        try:
+            owner._validate_memory(self.sample(), 100.1, 'runtime-loop-host-after-counters')
+        except BaseException as caught:
+            self.assertIs(caught, original)
+        else:
+            self.fail('Original policy refusal was swallowed')
+        self.assertTrue(owner._first_memory_telemetry_failure['captureFailed'])
+        self.assertLess(len(json.dumps(owner._first_memory_telemetry_failure, allow_nan=False).encode()), 8192)
 
 
 if __name__ == "__main__":

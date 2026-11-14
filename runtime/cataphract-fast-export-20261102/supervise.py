@@ -700,14 +700,24 @@ class PilotSupervisor:
             return self.job_factory(self.budget, pilot=self)
         return self.job_factory(self.budget)  # Explicit injected fake/native boundary retains its existing API.
 
-    def reason(self, sample, owned=None, admission=False, physical_credit=0):
+    def reason(self, sample, owned=None, admission=False, physical_credit=0, *, fresh_runtime_decision=False):
         if (type(physical_credit) is not int or not 0 <= physical_credit <= self.resident
                 or physical_credit and (owned is None or not admission or not self.physical_prestart_credit)):
             raise ValueError('Only bounded owned preSTART physical credit is permitted')
+        # Only the actual runtime loop opts in, after validating/logging its
+        # original row. Default/direct callers keep the original observation.
+        if (type(fresh_runtime_decision) is not bool or fresh_runtime_decision and
+                (admission or self.raw_guardian is None or not self._adaptive_started)):
+            raise ValueError('Fresh decision telemetry requires a validated active raw runtime loop')
         self.validate_work_envelope()
         if self.watchdog is not None and self.watchdog.check(): return self.watchdog.reason
         if (self.run / 'STOP').exists(): return 'owned-stop'
         if self.clock() >= self.deadline: return 'pilot-timeout'
+        if fresh_runtime_decision:
+            # Source/authority housekeeping may age the already-valid logged
+            # row. Read new counters, never alter its timestamp or retry an
+            # exception; the same age/query/reserve policy validates this row.
+            sample = self.probe.snapshot()
         self._validate_memory(sample, self.clock(), 'reason-host-after-envelope')
         if sample['scopeProcessCount'] < 100: return 'host-scope-lost'
         if legacy.conflicts(self.windows.processes(), owned): return 'game-or-other-renderer'
@@ -957,7 +967,10 @@ class PilotSupervisor:
                 for key in ('peak_ws', 'private', 'peak_commit'):
                     record['maximumObservedParent_'+key] = max(record.get('maximumObservedParent_'+key, 0), counters[key])
                 samples.write(json.dumps(dict(seconds=tick-began, memory=memory, parent=counters, job=usage))+'\n'); samples.flush()
-                record['reason'] = self.reason(memory, child.pid)
+                if self.raw_guardian is not None and self._adaptive_started:
+                    record['reason'] = self.reason(memory, child.pid, fresh_runtime_decision=True)
+                else:
+                    record['reason'] = self.reason(memory, child.pid)
                 if record['reason']: break
                 if self.watchdog.heartbeat():
                     record['reason'] = self.watchdog.reason; break
