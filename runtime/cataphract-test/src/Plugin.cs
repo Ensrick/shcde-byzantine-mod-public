@@ -110,7 +110,8 @@ namespace ByzantineCataphractTest
    foreach(var pair in bound)
    {
     var r=pair.Key;var b=pair.Value;if(r==null||b.Ghost)continue;bool match=ReferenceEquals(r.sprite,b.Sprite);if(match)matches++;else lost++;
-    string key=b.Global+":"+b.Action+":"+match;if(!r.isVisible||observed.Count>=64||!observed.Add(key))continue;
+    if(!r.isVisible||observed.Count>=64)continue;
+    string key=b.Global+":"+b.Action+":"+match;if(!observed.Add(key))continue;
     log.LogInfo("[BZSTAT] readback writer=CataphractTest unit="+b.Id+" global="+b.Global+" bank="+b.Action+" phase="+b.Phase+" facing="+b.Facing+" nativeImage="+b.Image);
     log.LogInfo("[BZSTAT] observed-outcome writer=CataphractTest global="+b.Global+" observation=post-camera-assignment match="+match+" pixelAppearance=author-QA");
    }
