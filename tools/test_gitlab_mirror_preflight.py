@@ -5,7 +5,9 @@ objects. The adjacent gitlab_mirror.py is the exact private maintained-source
 candidate. After integration, this test can remain beside that maintained helper.
 """
 import importlib.util
+import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -13,7 +15,8 @@ from types import SimpleNamespace
 import unittest
 from unittest import mock
 
-HELPER = Path(__file__).with_name('gitlab_mirror.py')
+HELPER = Path(os.environ.get('GITLAB_MIRROR_TEST_SUBJECT', Path(__file__).with_name('gitlab_mirror.py')))
+RESTORE = Path(os.environ.get('GITLAB_MIRROR_RESTORE_SOURCE', HELPER.with_name('restore_gitlab_history.py')))
 spec = importlib.util.spec_from_file_location('mirror_preflight_subject', HELPER)
 mirror = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mirror)
@@ -197,6 +200,417 @@ class MirrorPreflightTests(unittest.TestCase):
         self.assertFalse(any(refspec.endswith(':refs/heads/unrelated') for refspec in pushed))
         self.assertFalse(any(event[0] == 'push' and any(arg in ('--force', '--mirror', '--delete')
                              or arg.startswith('+') for arg in event[1]) for event in self.events))
+
+
+class MirrorAppendTests(unittest.TestCase):
+    """Real tiny Git graphs and recovery; no LFS executable or remote operation.
+
+    The old payload is synthetic and small. Its already-converted pointer and
+    recovery mapping stand in for the qualified prefix, not a new conversion.
+    The production size threshold is lowered only for the new-blob refusal.
+    """
+    def setUp(self):
+        self.owned = tempfile.TemporaryDirectory(prefix='byzantine-mirror-append-')
+        self.addCleanup(self.owned.cleanup)
+        self.folder = Path(self.owned.name)
+        self.source = self.folder / 'source'
+        self.source.mkdir()
+        self.git(self.source, 'init', '--quiet')
+        self.git(self.source, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+        self.native_attrs = b'*.txt text\n'
+        self.converted_attrs = self.native_attrs + b'*.bin filter=lfs diff=lfs merge=lfs -text\n'
+        self.payload = b'Original synthetic held payload.\n' * 16
+        self.payload_sha = hashlib.sha256(self.payload).hexdigest()
+        self.pointer = (f'version https://git-lfs.github.com/spec/v1\n'
+                        f'oid sha256:{self.payload_sha}\nsize {len(self.payload)}\n').encode()
+        self.assertTrue(RESTORE.is_file(), 'Supply the actual maintained restoration source through GITLAB_MIRROR_RESTORE_SOURCE')
+        self.initial_files = {'.gitignore': b'/_work/\n', '.gitattributes': self.native_attrs,
+                              'base.txt': b'Original synthetic base.\n',
+                              'replace-dir/leaf.txt': b'Original directory child.\n',
+                              'tools/restore_gitlab_history.py': RESTORE.read_bytes()}
+        self.identity = self.commit(self.source, self.initial_files, message=b'Identity prefix\n')
+        self.native_files = self.initial_files | {'large.bin': self.payload}
+        self.native = self.commit(self.source, self.native_files, self.identity, message=b'Old native payload\n')
+        self.tag = self.tag_object(self.source, self.native, 'release', b'Exact original annotation.\n')
+        self.git(self.source, 'update-ref', 'refs/heads/main', self.native)
+        self.git(self.source, 'update-ref', 'refs/heads/feature', self.identity)
+        self.git(self.source, 'update-ref', 'refs/tags/release', self.tag)
+        self.checkout()
+        self.baseline = self.source / '_work' / 'baseline'
+        self.baseline.mkdir(parents=True)
+        self.repo = self.baseline / 'mirror.git'
+        self.git(self.source, 'init', '--bare', '--quiet', str(self.repo))
+        # Alternates paths require LF bytes; Windows text translation adds a CR to the path.
+        (self.repo / 'objects/info/alternates').write_bytes(
+            (str((self.source / '.git/objects').resolve()).replace('\\', '/') + '\n').encode('utf-8'))
+        converted_files = self.native_files | {'.gitattributes': self.converted_attrs, 'large.bin': self.pointer}
+        self.converted = self.commit(self.repo, converted_files, self.identity, message=b'Old native payload\n')
+        self.converted_tag = self.tag_object(self.repo, self.converted, 'release', b'Exact original annotation.\n')
+        self.source_refs = mirror.refs(self.source)
+        self.converted_refs = {'refs/heads/main': self.converted, 'refs/heads/feature': self.identity,
+                               'refs/tags/release': self.converted_tag}
+        for ref, oid in self.converted_refs.items():
+            self.git(self.repo, 'update-ref', ref, oid)
+        self.git(self.repo, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+        self.lfs_root = self.baseline / 'held-lfs'
+        self.media = self.lfs_root / 'objects'
+        self.payload_file = self.media / self.payload_sha[:2] / self.payload_sha[2:4] / self.payload_sha
+        self.payload_file.parent.mkdir(parents=True)
+        self.payload_file.write_bytes(self.payload)
+        self.git(self.repo, 'config', 'lfs.storage', str(self.lfs_root.resolve()))
+        original_ids = mirror.objects(self.repo, list(self.source_refs.values()))
+        converted_ids = mirror.objects(self.repo, list(self.converted_refs.values()))
+        original_blob = self.blob(self.source, self.payload)
+        recovery_ids = original_ids - converted_ids - {original_blob}
+        provenance = self.baseline / 'provenance'
+        provenance.mkdir()
+        pack = provenance / 'original-objects.pack'
+        pack.write_bytes(self.git(self.repo, 'pack-objects', '--stdout',
+                                  input=('\n'.join(sorted(recovery_ids)) + '\n').encode()))
+        (provenance / 'original-object-ids.txt').write_text('\n'.join(sorted(original_ids)) + '\n', encoding='utf-8')
+        # Deliberately omit the unchanged identity prefix from the migration CSV.
+        mapping = f'{self.native},{self.converted}\n'
+        (self.baseline / 'commit-map.csv').write_text(mapping, encoding='utf-8')
+        (self.baseline / 'source-refs.json').write_text(json.dumps(self.source_refs), encoding='utf-8')
+        (provenance / 'commit-map.csv').write_text(mapping, encoding='utf-8')
+        (provenance / 'restore_gitlab_history.py').write_bytes(RESTORE.read_bytes())
+        meta = mirror.object_metadata(self.repo, converted_ids)
+        document = {'schema': 'byzantine_gitlab_mirror/1', 'prepared_at_utc': '2000-01-01T00:00:00+00:00',
+                    'project': mirror.PROJECT, 'source_refs': self.source_refs, 'converted_refs': self.converted_refs,
+                    'source_commit_count': 2, 'original_object_count': len(original_ids),
+                    'original_objects_pack_sha256': hashlib.sha256(pack.read_bytes()).hexdigest(),
+                    'restored_lfs_blobs': [{'original_git_oid': original_blob, 'lfs_oid': self.payload_sha, 'size': len(self.payload)}],
+                    'lfs_objects': [{'oid': self.payload_sha, 'size': len(self.payload)}],
+                    'regular_blob_bytes': sum(size for kind, size in meta.values() if kind == 'blob')}
+        (provenance / 'manifest.json').write_text(json.dumps(document, indent=2) + '\n', encoding='utf-8')
+        provenance_files = {'.gitlab-mirror/' + path.name: path.read_bytes() for path in provenance.iterdir()}
+        self.provenance = self.commit(self.repo, provenance_files, message=b'Existing recovery metadata\n')
+        self.git(self.repo, 'update-ref', 'refs/heads/mirror-provenance', self.provenance)
+        document['provenance_commit'] = self.provenance
+        (self.baseline / 'plan.json').write_text(json.dumps(document, indent=2) + '\n', encoding='utf-8')
+        self.base_snapshot = self.baseline_snapshot()
+        root_patch = mock.patch.object(mirror, 'ROOT', self.source)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+
+    @staticmethod
+    def git(repository, *args, input=None):
+        return subprocess.check_output(['git', '-C', str(repository), *args], env=mirror.ENV,
+                                       input=input, stderr=subprocess.DEVNULL,
+                                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+
+    def blob(self, repository, raw):
+        return self.git(repository, 'hash-object', '-w', '--stdin', input=raw).decode().strip()
+
+    def tree(self, repository, files):
+        groups = {}
+        for name, raw in files.items():
+            part, slash, rest = name.partition('/')
+            if slash:
+                groups.setdefault(part, {})[rest] = raw
+            else:
+                groups[part] = raw
+        rows = []
+        for name, value in groups.items():
+            if isinstance(value, dict):
+                mode, kind, oid = '040000', 'tree', self.tree(repository, value)
+            else:
+                mode, kind, oid = '100644', 'blob', self.blob(repository, value)
+            rows.append(f'{mode} {kind} {oid}\t{name}'.encode() + b'\0')
+        return self.git(repository, 'mktree', '-z', input=b''.join(rows)).decode().strip()
+
+    def commit(self, repository, files, *parents, message=b'New fixture commit\n', extra=b''):
+        tree = self.tree(repository, files)
+        raw = (f'tree {tree}\n'.encode() + b''.join(f'parent {parent}\n'.encode() for parent in parents)
+               + b'author Mirror regression <fixture@localhost> 946684800 +0000\n'
+               + b'committer Mirror regression <fixture@localhost> 946684800 +0000\n' + extra + b'\n' + message)
+        return self.git(repository, 'hash-object', '-t', 'commit', '-w', '--stdin', input=raw).decode().strip()
+
+    def tag_object(self, repository, target, name, annotation):
+        raw = (f'object {target}\ntype commit\ntag {name}\n'.encode()
+               + b'tagger Mirror regression <fixture@localhost> 946684800 +0000\n\n' + annotation)
+        return self.git(repository, 'mktag', input=raw).decode().strip()
+
+    def checkout(self):
+        self.git(self.source, 'read-tree', '--reset', '-u', 'refs/heads/main')
+
+    def advance(self, files, *parents, extra=b''):
+        oid = self.commit(self.source, files, *(parents or (self.native,)), extra=extra)
+        self.git(self.source, 'update-ref', 'refs/heads/main', oid)
+        self.checkout()
+        return oid
+
+    def source_snapshot(self):
+        return {'refs': self.git(self.source, 'for-each-ref', '--format=%(refname) %(objectname)'),
+                'index': (self.source / '.git/index').read_bytes(),
+                'config': (self.source / '.git/config').read_bytes()}
+
+    def baseline_snapshot(self):
+        # This is a fixed tiny synthetic fixture, not a scan of the real stores.
+        return {path.relative_to(self.baseline).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in self.baseline.rglob('*') if path.is_file()}
+
+    def append(self, name='append', *, transaction_error=False):
+        work = self.source / '_work' / name
+        before = self.source_snapshot()
+        real_check, real_run = subprocess.check_output, subprocess.run
+        self.failed_transactions = 0
+        forbidden = {'lfs', 'migrate', 'push', 'fetch', 'clone', 'ls-remote', 'remote'}
+        def checked_call(function, arguments, **kwargs):
+            words = [str(word) for word in arguments]
+            self.assertEqual(words[0], 'git', 'Only local Git object operations belong to append')
+            self.assertFalse(forbidden.intersection(words), words)
+            if transaction_error and 'update-ref' in words and '--stdin' in words:
+                self.failed_transactions += 1
+                raise subprocess.CalledProcessError(1, words)
+            return function(arguments, **kwargs)
+        shim = SimpleNamespace(check_output=lambda args, **kw: checked_call(real_check, args, **kw),
+                               run=lambda args, **kw: checked_call(real_run, args, **kw),
+                               CalledProcessError=subprocess.CalledProcessError, DEVNULL=subprocess.DEVNULL,
+                               PIPE=subprocess.PIPE, TimeoutExpired=subprocess.TimeoutExpired,
+                               CREATE_NO_WINDOW=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        try:
+            with mock.patch.object(mirror, 'subprocess', shim):
+                document = mirror.append(work, self.baseline)
+            return work, document
+        finally:
+            self.assertEqual(self.source_snapshot(), before, 'Append mutated source refs/index/config')
+            self.assertEqual(self.baseline_snapshot(), self.base_snapshot, 'Append mutated its frozen baseline or held LFS payload')
+
+    def assert_refused(self, name='refused'):
+        with self.assertRaises((RuntimeError, subprocess.CalledProcessError, ValueError)):
+            self.append(name)
+        repository = self.source / '_work' / name / 'mirror.git'
+        if repository.is_dir():
+            self.assertEqual(mirror.refs(repository), {}, 'A refused preparation published private refs')
+
+    @staticmethod
+    def mapping(work):
+        return dict(line.split(',') for line in (work / 'commit-map.csv').read_text().splitlines())
+
+    def tree_entries(self, repository, commit):
+        result = {}
+        for row in self.git(repository, 'ls-tree', '-r', '-z', commit).split(b'\0'):
+            if row:
+                metadata, name = row.split(b'\t', 1)
+                result[name] = tuple(metadata.split())
+        return result
+
+    def test_append_preserves_identity_prefix_ordered_merge_and_annotated_tags(self):
+        side_files = self.initial_files | {'feature.txt': b'Original synthetic side branch.\n'}
+        side = self.commit(self.source, side_files, self.identity, message=b'Side branch\n')
+        self.git(self.source, 'update-ref', 'refs/heads/feature', side)
+        first_files = dict(self.native_files)
+        del first_files['replace-dir/leaf.txt']
+        first_files.update({'base.txt': b'Changed ordinary text.\n',
+                            'new ordinary/name with spaces.txt': b'Original new nested file.\n',
+                            'replace-dir': b'Ordinary file replacing the prior directory.\n'})
+        first = self.commit(self.source, first_files, self.native, message=b'First appended commit\n')
+        merge_files = first_files | {'feature.txt': side_files['feature.txt']}
+        merge = self.advance(merge_files, first, side, extra=b'encoding ISO-8859-1\nextra-header original \xe9\n continuation\n')
+        new_tag = self.tag_object(self.source, merge, 'next-release', b'Original new annotation.\n')
+        self.git(self.source, 'update-ref', 'refs/tags/next-release', new_tag)
+        work, document = self.append()
+        mapping = self.mapping(work)
+        converted = document['converted_refs']['refs/heads/main']
+        self.assertEqual(mapping.get(self.native, self.native), self.converted)
+        self.assertEqual(document['converted_refs']['refs/tags/release'], self.converted_tag)
+        self.assertEqual(document['converted_refs']['refs/heads/feature'], mapping.get(side, side))
+        self.assertEqual(document['source_refs'], mirror.refs(self.source))
+        self.assertIn('incremental_append', document)
+        actual = self.git(work / 'mirror.git', 'cat-file', 'commit', converted)
+        source = self.git(self.source, 'cat-file', 'commit', merge)
+        tree = actual.split(b'\n', 1)[0].split()[1]
+        expected = source.replace(source.split(b'\n', 1)[0], b'tree ' + tree, 1)
+        for parent in (first, side):
+            expected = expected.replace(f'parent {parent}\n'.encode(),
+                                        f'parent {mapping.get(parent, parent)}\n'.encode(), 1)
+        self.assertEqual(actual, expected, 'Only tree and ordered parent OIDs may change')
+        self.assertEqual(self.git(work / 'mirror.git', 'show', converted + ':.gitattributes'), self.converted_attrs)
+        self.assertEqual(self.git(work / 'mirror.git', 'show', converted + ':large.bin'), self.pointer)
+        self.assertEqual(self.git(work / 'mirror.git', 'show', converted + ':base.txt'), first_files['base.txt'])
+        expected_entries = self.tree_entries(self.source, merge)
+        old_entries = self.tree_entries(self.repo, self.converted)
+        expected_entries[b'.gitattributes'] = old_entries[b'.gitattributes']
+        expected_entries[b'large.bin'] = old_entries[b'large.bin']
+        self.assertEqual(self.tree_entries(work / 'mirror.git', converted), expected_entries,
+                         'Every ordinary path/mode/blob must survive the projected merge tree')
+        actual_tag = self.git(work / 'mirror.git', 'cat-file', 'tag', document['converted_refs']['refs/tags/next-release'])
+        expected_tag = self.git(self.source, 'cat-file', 'tag', new_tag).replace(
+            f'object {merge}\n'.encode(), f'object {converted}\n'.encode(), 1)
+        self.assertEqual(actual_tag, expected_tag)
+        self.assertEqual(mirror.refs(work / 'mirror.git'), document['converted_refs'] | {
+            'refs/heads/mirror-provenance': document['provenance_commit']})
+
+    def test_append_standalone_recovery_preserves_old_and_new_original_ids(self):
+        new = self.advance(self.native_files | {'base.txt': b'New recoverable source.\n'})
+        work, document = self.append()
+        repository = work / 'mirror.git'
+        standalone = self.folder / 'standalone.git'
+        self.git(self.source, 'init', '--bare', '--quiet', str(standalone))
+        expected_refs = document['converted_refs'] | {'refs/heads/mirror-provenance': document['provenance_commit']}
+        pack = self.git(repository, 'pack-objects', '--stdout', '--revs',
+                        input=('\n'.join(expected_refs.values()) + '\n').encode())
+        self.git(standalone, 'index-pack', '--stdin', input=pack)
+        for ref, oid in expected_refs.items():
+            self.git(standalone, 'update-ref', ref, oid)
+        self.assertFalse((standalone / 'objects/info/alternates').exists())
+        missing = subprocess.run(['git', '-C', str(standalone), 'cat-file', '-e', new],
+                                 env=mirror.ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        self.assertNotEqual(missing.returncode, 0, 'The recovery control must lack the rewritten native commit')
+        metadata = self.folder / 'exported-metadata'
+        metadata.mkdir()
+        for path in (work / 'provenance').iterdir():
+            (metadata / path.name).write_bytes(self.git(repository, 'show',
+                document['provenance_commit'] + ':.gitlab-mirror/' + path.name))
+        spec = importlib.util.spec_from_file_location('append_actual_restoration', metadata / 'restore_gitlab_history.py')
+        restore = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(restore)
+        run = restore.run
+        def fixed_storage(repository, *args, **kwargs):
+            if args == ('lfs', 'env'):
+                return ('LocalMediaDir=' + str(self.media.resolve()) + '\n').encode()
+            return run(repository, *args, **kwargs)
+        def hidden(function, arguments, **kwargs):
+            kwargs.setdefault('creationflags', getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            return function(arguments, **kwargs)
+        hidden_process = SimpleNamespace(
+            check_output=lambda args, **kw: hidden(subprocess.check_output, args, **kw),
+            run=lambda args, **kw: hidden(subprocess.run, args, **kw), DEVNULL=subprocess.DEVNULL)
+        with (mock.patch.object(restore, 'run', fixed_storage),
+              mock.patch.object(restore, 'subprocess', hidden_process), mock.patch('builtins.print')):
+            restore.recover(standalone, metadata, fetch_lfs=False)
+        self.assertEqual(mirror.refs(standalone), expected_refs)
+        for ref, oid in document['source_refs'].items():
+            recovered = 'refs/recovered-source/' + ref.removeprefix('refs/')
+            self.assertEqual(self.git(standalone, 'rev-parse', recovered).decode().strip(), oid)
+        old_ids = set((self.baseline / 'provenance/original-object-ids.txt').read_text().splitlines())
+        new_ids = set((metadata / 'original-object-ids.txt').read_text().splitlines())
+        self.assertLessEqual(old_ids, new_ids)
+        checked = self.git(standalone, 'cat-file', '--batch-check=%(objectname) %(objecttype)',
+                           input=('\n'.join(sorted(new_ids)) + '\n').encode())
+        self.assertNotIn(b' missing', checked)
+
+    def test_append_refs_only_new_annotated_tag_retains_normal_plan_and_old_mapping(self):
+        tag = self.tag_object(self.source, self.native, 'source-snapshot', b'New annotation on the held source tip.\n')
+        self.git(self.source, 'update-ref', 'refs/tags/source-snapshot', tag)
+        work, document = self.append('tag-only')
+        self.assertEqual(document['schema'], 'byzantine_gitlab_mirror/1')
+        self.assertEqual(document['source_refs'], mirror.refs(self.source))
+        self.assertEqual(document['incremental_append']['appended_commits'], 0)
+        self.assertEqual(self.mapping(work), self.mapping(self.baseline))
+        for ref, oid in self.converted_refs.items():
+            self.assertEqual(document['converted_refs'][ref], oid)
+        self.assertEqual(json.loads((work / 'plan.json').read_text()), document)
+        expected_manifest = dict(document)
+        expected_manifest.pop('provenance_commit')
+        self.assertEqual(json.loads((work / 'provenance/manifest.json').read_text()), expected_manifest)
+        converted_tag = document['converted_refs']['refs/tags/source-snapshot']
+        expected_tag = self.git(self.source, 'cat-file', 'tag', tag).replace(
+            f'object {self.native}\n'.encode(), f'object {self.converted}\n'.encode(), 1)
+        self.assertEqual(self.git(work / 'mirror.git', 'cat-file', 'tag', converted_tag), expected_tag)
+
+    def test_append_reuses_covered_pointer_without_new_payload_copy(self):
+        files = dict(self.native_files)
+        del files['large.bin']
+        files['renamed.bin'] = self.payload
+        self.advance(files)
+        work, document = self.append()
+        head = document['converted_refs']['refs/heads/main']
+        self.assertEqual(self.git(work / 'mirror.git', 'show', head + ':renamed.bin'), self.pointer)
+        self.assertEqual(document['lfs_objects'], [{'oid': self.payload_sha, 'size': len(self.payload)}])
+        self.assertEqual(document['restored_lfs_blobs'], json.loads((self.baseline / 'plan.json').read_text())['restored_lfs_blobs'])
+        self.assertFalse((work / 'mirror.git/lfs/objects').exists(), 'Append must reuse the held store, not copy payloads')
+
+    def test_append_rejects_pointer_rename_without_effective_lfs_attributes(self):
+        files = dict(self.native_files)
+        del files['large.bin']
+        files['renamed.dat'] = self.payload
+        self.advance(files)
+        self.assert_refused()
+
+    def test_append_rejects_new_large_blob_and_new_unheld_pointer(self):
+        self.advance(self.native_files | {'new.dat': b'New unsupported large fixture.\n' * 32})
+        with mock.patch.object(mirror, 'APPEND_BLOB_LIMIT', 256):
+            self.assert_refused('new-large')
+        self.advance(self.native_files | {'new.dat': (
+            'version https://git-lfs.github.com/spec/v1\noid sha256:' + 'f' * 64 + '\nsize 1\n').encode()})
+        self.assert_refused('new-pointer')
+
+    def test_append_rejects_new_raw_content_at_lfs_path_and_attribute_changes(self):
+        self.advance(self.native_files | {'large.bin': b'Unconverted replacement.\n'})
+        self.assert_refused('raw-lfs')
+        self.advance(self.native_files | {'.gitattributes': b'*.txt text\n*.dat filter=lfs\n'})
+        self.assert_refused('changed-attributes')
+        self.advance(self.native_files | {'nested/.gitattributes': b'*.bin -filter\n'})
+        self.assert_refused('new-nested-attributes')
+        self.advance(self.native_files | {'.lfsconfig': b'[lfs]\nurl = https://invalid.example/\n'})
+        self.assert_refused('new-lfsconfig')
+
+    def test_append_rejects_changed_old_tag_removed_ref_and_rewound_branch(self):
+        other = self.tag_object(self.source, self.native, 'release', b'Changed annotation on the same commit.\n')
+        self.git(self.source, 'update-ref', 'refs/tags/release', other)
+        self.assert_refused('changed-tag')
+        self.git(self.source, 'update-ref', 'refs/tags/release', self.tag)
+        self.git(self.source, 'update-ref', '-d', 'refs/heads/feature')
+        self.assert_refused('removed-ref')
+        self.git(self.source, 'update-ref', 'refs/heads/feature', self.identity)
+        self.git(self.source, 'update-ref', 'refs/heads/main', self.identity)
+        self.checkout()
+        self.assert_refused('rewound-main')
+
+    def test_append_rejects_unrelated_root_and_signed_rewrite(self):
+        unrelated = self.commit(self.source, self.initial_files, message=b'New unrelated root\n')
+        self.git(self.source, 'update-ref', 'refs/heads/unrelated', unrelated)
+        self.assert_refused('unrelated-root')
+        self.git(self.source, 'update-ref', '-d', 'refs/heads/unrelated')
+        self.advance(self.native_files | {'base.txt': b'Signed source.\n'},
+                     extra=b'gpgsig -----BEGIN PGP SIGNATURE-----\n fixture\n -----END PGP SIGNATURE-----\n')
+        self.assert_refused('signed-commit')
+        self.advance(self.native_files | {'base.txt': b'Merge-tag source.\n'},
+                     extra=b'mergetag object ' + self.native.encode() + b'\n type commit\n tag fixture\n\n')
+        self.assert_refused('mergetag-commit')
+        new = self.advance(self.native_files | {'base.txt': b'Unsigned new source.\n'})
+        signed_tag = self.tag_object(self.source, new, 'signed-release',
+            b'Original annotation.\n-----BEGIN PGP SIGNATURE-----\nfixture\n-----END PGP SIGNATURE-----\n')
+        self.git(self.source, 'update-ref', 'refs/tags/signed-release', signed_tag)
+        self.assert_refused('signed-tag')
+
+    def test_append_refuses_missing_parent_and_ambiguous_source_graph_modes(self):
+        self.advance(self.native_files | {'base.txt': b'Missing parent.\n'}, 'f' * 40)
+        self.assert_refused('missing-parent')
+        self.git(self.source, 'update-ref', 'refs/heads/main', self.native)
+        self.checkout()
+        self.git(self.source, 'update-ref', 'refs/replace/' + self.native, self.identity)
+        self.assert_refused('replace-ref')
+        self.git(self.source, 'update-ref', '-d', 'refs/replace/' + self.native)
+        shallow = self.source / '.git/shallow'
+        shallow.write_text(self.native + '\n', encoding='ascii')
+        try:
+            self.assert_refused('shallow-source')
+        finally:
+            shallow.unlink()
+        self.git(self.source, 'config', 'remote.fixture.promisor', 'true')
+        try:
+            self.assert_refused('promisor-source')
+        finally:
+            self.git(self.source, 'config', '--unset', 'remote.fixture.promisor')
+        grafts = self.source / '.git/info/grafts'
+        grafts.write_text(self.native + '\n', encoding='ascii')
+        try:
+            self.assert_refused('grafted-source')
+        finally:
+            grafts.unlink()
+
+    def test_append_late_transaction_failure_publishes_no_partial_refs(self):
+        self.advance(self.native_files | {'base.txt': b'Late transaction refusal.\n'})
+        with self.assertRaises((RuntimeError, subprocess.CalledProcessError)):
+            self.append('transaction-failed', transaction_error=True)
+        self.assertEqual(self.failed_transactions, 1, 'The injected fault must be the final real ref transaction')
+        repository = self.source / '_work/transaction-failed/mirror.git'
+        self.assertTrue(repository.is_dir(), 'The injected refusal must reach the real final ref transaction')
+        self.assertEqual(mirror.refs(repository), {})
 
 
 if __name__ == '__main__':

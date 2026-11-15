@@ -55,6 +55,36 @@ migration in the shared source checkout or push its native main branch directly
 to GitLab. The isolated mirror carries the required LFS conversion. Do not set
 the native main branch's upstream to the converted main branch.
 
+For later committed changes, append to an already verified prepared prefix
+without repeating conversion or copying its LFS cache:
+
+```powershell
+python tools/gitlab_mirror.py --append _work/gitlab-mirror/next-backup --baseline _work/gitlab-mirror/verified-backup
+```
+
+The append destination must be fresh. It borrows the baseline and native object
+stores and references the baseline LFS storage; preserve those dependencies.
+The old map, converted commits and annotated tags remain exact. New commit trees
+replay their first-parent changes over the corresponding converted tree, retaining
+parent order and raw author/message headers. The helper checks effective attributes
+for every resulting known pointer and refuses unheld raw content at an LFS path.
+This bounded mode refuses branch rewinds, removed old refs, unrelated roots,
+changed attribute/LFS policy, new unheld LFS payloads, and new raw blobs at or above
+100 MiB. Rewriting signed commits/tags or embedded merge tags also refuses rather
+than silently invalidating their authentication. New commit-target tags and refs
+are supported within the captured graph.
+
+Append writes a fresh original-object inventory and recovery pack, validates the
+source index and both input ref sets, then creates its private refs in one
+transaction. It does not touch the source index, refs or working files and performs
+no network operation. An error leaves the new owned directory for inspection;
+the baseline is not a rollback target and must never be reset. Reused payloads
+receive size/existence checks, not a fresh content hash. Append is not a standalone
+backup or publication result: storage allowance, publication preflight, fresh
+remote content/LFS verification and original-ID recovery remain separate gates.
+Use a separately qualified conversion when new payload or attribute policy falls
+outside this append scope.
+
 The publisher verifies the target is the expected private LFS-enabled project,
 uses its own local `glab auth git-credential` helper, and preflights every intended
 head, tag and provenance ref against one exact remote-ref snapshot before uploading

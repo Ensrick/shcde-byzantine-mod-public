@@ -190,6 +190,441 @@ def prepare(work, adopt=False):
         original_objects=len(source_ids), lfs_objects=len(all_lfs), lfs_bytes=sum(x['size'] for x in all_lfs))
 
 
+APPEND_BLOB_LIMIT = 100 * 1024 * 1024
+
+
+class IncrementalMirror:
+    """Append committed metadata to a verified prefix; never convert or copy LFS.
+
+    The destination is a fresh bare store with explicit alternates. Existing
+    converted objects, tags, payloads and source/index/working state are inputs.
+    New trees replay native first-parent changes over the converted parent;
+    changing attribute policy or requiring an unheld payload refuses this mode.
+    Only a complete, checked result receives refs and a publishable plan.
+    """
+    def __init__(self, work, baseline):
+        self.source, self.work, self.baseline = ROOT.resolve(), work.resolve(), baseline.resolve()
+        self.mirror, self.base = self.work / 'mirror.git', self.baseline / 'mirror.git'
+        self.env = ENV | {'GIT_OPTIONAL_LOCKS': '0', 'GIT_ATTR_NOSYSTEM': '1'}
+        for key in ('GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+                    'GIT_NAMESPACE', 'GIT_SHALLOW_FILE', 'GIT_REPLACE_REF_BASE'):
+            self.env.pop(key, None)
+        self.index_env = {'GIT_INDEX_FILE': str(self.work / 'append.index')}
+        self.blobs, self.tags = {}, {}
+
+    @staticmethod
+    def need(ok, message):
+        if not ok:
+            raise RuntimeError(message)
+
+    def run(self, repo, *args, data=None, extra_env=None, accept=(0,)):
+        result = subprocess.run(
+            ['git', '--no-optional-locks', '--no-replace-objects', '--no-lazy-fetch', '-C', str(repo), *args],
+            input=data, stdin=None if data is not None else subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=self.env | (extra_env or {}),
+            timeout=30, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        self.need(len(result.stdout) + len(result.stderr) <= 16 * 1024**2, 'Append metadata output exceeds16MiB')
+        self.need(result.returncode in accept, 'Append Git refused: ' + args[0])
+        return result.stdout
+
+    def get_refs(self, repo):
+        rows = self.run(repo, 'for-each-ref', '--format=%(refname) %(objectname)',
+                        'refs/heads', 'refs/tags').decode().splitlines()
+        return dict(row.split() for row in rows)
+
+    def commits(self, values):
+        rows = self.run(self.source, 'rev-list', '--topo-order', '--reverse', *values).decode().splitlines()
+        self.need(len(rows) <= 100000 and len(rows) == len(set(rows)), 'Append commit closure cap/duplicates')
+        return rows
+
+    def object_ids(self, repo, values):
+        rows = self.run(repo, 'rev-list', '--objects', *values).splitlines()
+        result = {row.split(b' ', 1)[0].decode() for row in rows}
+        self.need(len(result) <= 100000, 'Append object inventory exceeds100000')
+        return result
+
+    def metadata(self, repo, ids):
+        if not ids:
+            return {}
+        raw = self.run(repo, 'cat-file', '--batch-check=%(objectname) %(objecttype) %(objectsize)',
+                       data=('\n'.join(sorted(ids)) + '\n').encode())
+        rows = [line.split() for line in raw.decode().splitlines()]
+        self.need(len(rows) == len(ids) and all(len(row) == 3 for row in rows), 'Missing append object')
+        return {oid: (kind, int(size)) for oid, kind, size in rows}
+
+    def batch(self, repo, ids, kind):
+        result = {}
+        ids = list(dict.fromkeys(ids))
+        for offset in range(0, len(ids), 256):
+            raw = self.run(repo, 'cat-file', '--batch', data=('\n'.join(ids[offset:offset+256]) + '\n').encode())
+            at = 0
+            while at < len(raw):
+                end = raw.index(b'\n', at)
+                oid, actual, size = raw[at:end].split()
+                size = int(size)
+                self.need(actual.decode() == kind and size <= 2 * 1024**2, 'Wrong/oversize append metadata')
+                value = raw[end+1:end+1+size]
+                self.need(len(value) == size and raw[end+1+size:end+2+size] == b'\n', 'Truncated append object')
+                self.need(hashlib.sha1(kind.encode() + b' ' + str(size).encode() + b'\0' + value).hexdigest() == oid.decode(),
+                          'Append metadata object hash differs')
+                result[oid.decode()] = value
+                at = end + 2 + size
+        self.need(set(result) == set(ids), 'Incomplete append metadata')
+        return result
+
+    @staticmethod
+    def parts(raw):
+        header, sep, message = raw.partition(b'\n\n')
+        lines = header.split(b'\n')
+        if not sep or not lines[0].startswith(b'tree '):
+            raise RuntimeError('Malformed append commit')
+        return lines[0][5:].decode(), [row[7:].decode() for row in lines if row.startswith(b'parent ')]
+
+    @staticmethod
+    def file_digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+    def changes(self, parent, commit):
+        raw = self.run(self.source, 'diff-tree', '--no-commit-id', '--raw', '-r', '-z', '--no-renames', parent, commit)
+        fields = raw.split(b'\0')
+        self.need(fields[-1] == b'' and (len(fields)-1) % 2 == 0, 'Malformed append tree diff')
+        result = []
+        for at in range(0, len(fields)-1, 2):
+            modes = fields[at].split()
+            path = fields[at+1]
+            self.need(len(modes) == 5 and modes[0].startswith(b':') and modes[4] in (b'A', b'D', b'M', b'T'),
+                      'Unsupported append diff')
+            self.need(path.rsplit(b'/', 1)[-1] not in (b'.gitattributes', b'.lfsconfig'),
+                      'Append refuses changed attribute/LFS policy')
+            result.append((modes[1], modes[3].decode(), path))
+        return result
+
+    def preflight(self):
+        self.need(self.work.is_relative_to(self.source / '_work') and not self.work.exists(),
+                  'Fresh ignored append destination required')
+        self.need(self.baseline.is_relative_to(self.source / '_work') and not self.work.is_relative_to(self.baseline),
+                  'Append must preserve the separate baseline store')
+        self.old = json.loads((self.baseline / 'plan.json').read_bytes())
+        self.need(self.old['project'] == PROJECT and set(self.old['source_refs']) == set(self.old['converted_refs']),
+                  'Wrong/incomplete append baseline')
+        for repo in (self.source, self.base):
+            self.need(self.run(repo, 'rev-parse', '--is-shallow-repository').strip() == b'false', 'Shallow append input')
+            self.need(not self.run(repo, 'for-each-ref', 'refs/replace').strip(), 'Replacement refs refuse append')
+            self.need(not self.run(repo, 'config', '--get-regexp', r'^(extensions\.partialclone|remote\..*\.promisor)$',
+                                   accept=(0, 1)).strip(), 'Promisor/partial append input')
+            graft = Path(self.run(repo, 'rev-parse', '--git-path', 'info/grafts').decode().strip())
+            graft = graft if graft.is_absolute() else repo / graft
+            self.need(not graft.exists(), 'Grafts refuse append')
+        self.source_before, self.base_before = self.get_refs(self.source), self.get_refs(self.base)
+        expected = self.old['converted_refs'] | {'refs/heads/mirror-provenance': self.old['provenance_commit']}
+        self.need(self.base_before == expected, 'Baseline refs no longer match its plan')
+        self.need('refs/heads/main' in self.source_before and set(self.old['source_refs']) <= set(self.source_before),
+                  'Append lost captured refs/main')
+        self.need('refs/heads/mirror-provenance' not in self.source_before, 'Reserved provenance ref in native source')
+        for ref, oid in self.old['source_refs'].items():
+            if ref.startswith('refs/tags/'):
+                self.need(self.source_before[ref] == oid, 'Existing native tag changed')
+            else:
+                self.run(self.source, 'merge-base', '--is-ancestor', oid, self.source_before[ref])
+        first_parent = self.run(self.source, 'rev-list', '--first-parent',
+                                self.source_before['refs/heads/main']).decode().splitlines()
+        self.need(self.old['source_refs']['refs/heads/main'] in first_parent, 'Append main lost first-parent prefix')
+        names = ('manifest.json', 'commit-map.csv', 'original-object-ids.txt',
+                 'original-objects.pack', 'restore_gitlab_history.py')
+        tree = self.run(self.base, 'ls-tree', '-r', '-z', self.old['provenance_commit'], '.gitlab-mirror')
+        entries = {}
+        for row in tree.split(b'\0'):
+            if row:
+                header, path = row.split(b'\t', 1)
+                mode, kind, oid = header.split()
+                self.need(mode == b'100644' and kind == b'blob', 'Unexpected baseline provenance entry')
+                entries[path.decode()] = oid.decode()
+        self.need(set(entries) == {'.gitlab-mirror/' + name for name in names}, 'Baseline recovery files differ')
+        self.base_files = {}
+        for name in names:
+            path = self.baseline / 'provenance' / name
+            self.need(path.is_file() and not path.is_symlink() and path.stat().st_size < 100 * 1024**2,
+                      'Bounded regular baseline recovery file required')
+            raw = path.read_bytes()
+            self.need(hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+                      == entries['.gitlab-mirror/' + name], 'Baseline provenance bytes changed')
+            self.base_files[path] = self.file_digest(path)
+        native_manifest = dict(self.old)
+        native_manifest.pop('provenance_commit')
+        self.need(json.loads((self.baseline / 'provenance/manifest.json').read_bytes()) == native_manifest,
+                  'Baseline manifest and plan differ')
+        self.need(self.file_digest(self.baseline / 'provenance/original-objects.pack')
+                  == self.old['original_objects_pack_sha256'], 'Baseline recovery pack hash differs')
+        self.need((self.baseline / 'commit-map.csv').read_bytes()
+                  == (self.baseline / 'provenance/commit-map.csv').read_bytes(), 'Baseline maps differ')
+        for path in (self.baseline / 'plan.json', self.baseline / 'commit-map.csv',
+                     self.base / 'config', self.base / 'objects/info/alternates'):
+            self.base_files[path] = self.file_digest(path)
+        old_order = self.commits(self.old['source_refs'].values())
+        self.old_map_bytes = (self.baseline / 'commit-map.csv').read_bytes()
+        csv = [line.split(',') for line in self.old_map_bytes.decode().splitlines()]
+        self.need(all(len(row) == 2 and all(len(oid) == 40 and set(oid) <= set('0123456789abcdef') for oid in row)
+                      for row in csv) and len(csv) == len(dict(csv)), 'Malformed baseline commit map')
+        mapping = dict(csv)
+        self.need(set(mapping) <= set(old_order), 'Baseline map exceeds captured history')
+        self.mapping = {oid: mapping.get(oid, oid) for oid in old_order}
+        original = self.batch(self.source, old_order, 'commit')
+        converted = self.batch(self.base, self.mapping.values(), 'commit')
+        for oid in old_order:
+            self.need(self.parts(converted[self.mapping[oid]])[1] ==
+                      [self.mapping[parent] for parent in self.parts(original[oid])[1]], 'Baseline parent map differs')
+        for ref, oid in self.old['source_refs'].items():
+            if ref.startswith('refs/heads/'):
+                self.need(self.mapping[oid] == self.old['converted_refs'][ref], 'Baseline head mapping differs')
+            elif oid in self.mapping:
+                self.need(self.mapping[oid] == self.old['converted_refs'][ref], 'Baseline lightweight tag mapping differs')
+            else:
+                previous = self.tags.setdefault(oid, self.old['converted_refs'][ref])
+                self.need(previous == self.old['converted_refs'][ref], 'Baseline annotated tag mapping conflicts')
+        order = self.commits(self.source_before.values())
+        self.new_order = [oid for oid in order if oid not in self.mapping]
+        self.need(len(self.new_order) <= 1000 and self.source_before != self.old['source_refs']
+                  and set(old_order) <= set(order), 'Finite nonempty append required')
+        self.new_raw = self.batch(self.source, self.new_order, 'commit')
+        self.diffs = {}
+        for oid in self.new_order:
+            parents = self.parts(self.new_raw[oid])[1]
+            self.need(parents and all(parent in set(order) for parent in parents), 'Unrelated root/missing append parent')
+            self.diffs[oid] = self.changes(parents[0], oid)
+        old_inventory = set((self.baseline / 'provenance/original-object-ids.txt').read_text().splitlines())
+        self.need(len(old_inventory) == self.old['original_object_count']
+                  and old_inventory == self.object_ids(self.source, self.old['source_refs'].values()),
+                  'Baseline original inventory differs')
+        index = Path(self.run(self.source, 'rev-parse', '--git-path', 'index').decode().strip())
+        self.source_index = index if index.is_absolute() else self.source / index
+        self.index_before = self.file_digest(self.source_index)
+        self.old_inventory = old_inventory
+        self.pointers, self.large = {}, {}
+        for item in self.old['lfs_objects']:
+            raw = ('version https://git-lfs.github.com/spec/v1\noid sha256:' + item['oid'] +
+                   '\nsize ' + str(item['size']) + '\n').encode()
+            self.pointers[hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()] = item
+        for item in self.old['restored_lfs_blobs']:
+            match = [oid for oid, value in self.pointers.items()
+                     if value['oid'] == item['lfs_oid'] and value['size'] == item['size']]
+            self.need(len(match) == 1, 'Baseline large-blob mapping lacks held payload')
+            self.large[item['original_git_oid']] = match[0]
+        self.need(set(self.large) <= old_inventory, 'Baseline large-blob mapping exceeds original inventory')
+        restored = self.metadata(self.source, self.large)
+        self.need(all(restored[item['original_git_oid']] == ('blob', item['size'])
+                      for item in self.old['restored_lfs_blobs']), 'Baseline original large-blob metadata differs')
+        self.need(all(kind == 'blob' for kind, size in self.metadata(self.base, set(self.large.values())).values()),
+                  'Baseline pointer object missing')
+        configured = self.run(self.base, 'config', '--path', '--get', 'lfs.storage', accept=(0, 1)).decode().strip()
+        self.storage = Path(configured) if configured else self.base / 'lfs'
+        if not self.storage.is_absolute():
+            self.storage = self.base / self.storage
+        self.storage = self.storage.resolve()
+        self.payloads = {}
+        for item in self.old['lfs_objects']:
+            path = self.storage / 'objects' / item['oid'][:2] / item['oid'][2:4] / item['oid']
+            self.need(path.is_file() and path.stat().st_size == item['size'], 'Held LFS payload missing/wrong size')
+            self.payloads[path] = item['size']
+
+    def admit_blob(self, oid):
+        if oid in self.large:
+            return self.large[oid]
+        if oid in self.pointers:
+            return oid
+        if oid not in self.blobs:
+            kind, size = self.metadata(self.source, [oid])[oid]
+            self.need(kind == 'blob' and size < APPEND_BLOB_LIMIT, 'New large blob requires separate LFS preparation')
+            if size <= 1024:
+                raw = self.batch(self.source, [oid], 'blob')[oid]
+                self.need(not raw.startswith(b'version https://git-lfs.github.com/spec/v1'),
+                          'New/unheld LFS pointer requires separate payload preparation')
+            self.blobs[oid] = oid
+        return self.blobs[oid]
+
+    def audit_attributes(self, commit, changed):
+        raw = self.run(self.mirror, 'ls-tree', '-r', '-z', commit)
+        pointer_paths = set()
+        for row in raw.split(b'\0'):
+            if row:
+                header, path = row.split(b'\t', 1)
+                mode, kind, oid = header.split()
+                if kind == b'blob' and oid.decode() in self.pointers:
+                    pointer_paths.add(path)
+        raw_paths = {path for mode, oid, path in changed if mode in (b'100644', b'100755')
+                     and self.large.get(oid, oid) not in self.pointers}
+        paths = sorted(pointer_paths | raw_paths)
+        if not paths:
+            return
+        values = self.run(self.mirror, '-c', 'core.attributesFile=' + str(self.work / 'empty-attributes'),
+                          'check-attr', '--source=' + commit, '-z', '--stdin', 'filter', 'diff', 'merge', 'text',
+                          data=b'\0'.join(paths) + b'\0').split(b'\0')
+        self.need(values[-1] == b'' and len(values)-1 == len(paths)*12, 'Attribute readback incomplete')
+        results = {}
+        for at in range(0, len(values)-1, 3):
+            results.setdefault(values[at], {})[values[at+1]] = values[at+2]
+        for path in pointer_paths:
+            self.need(results[path] == {b'filter': b'lfs', b'diff': b'lfs', b'merge': b'lfs', b'text': b'unset'},
+                      'Append strands a held LFS pointer')
+        self.need(all(results[path][b'filter'] != b'lfs' for path in raw_paths),
+                  'Append changes an LFS-filtered path to unheld raw bytes')
+
+    def project(self, oid):
+        raw = self.new_raw[oid]
+        tree, parents = self.parts(raw)
+        self.need(all(parent in self.mapping for parent in parents), 'Append parent is not mapped')
+        self.run(self.mirror, 'read-tree', self.mapping[parents[0]], extra_env=self.index_env)
+        removals, additions = [], []
+        for mode, blob, path in self.diffs[oid]:
+            if mode == b'000000':
+                removals.append(b'0 ' + b'0'*40 + b'\t' + path + b'\0')
+            else:
+                self.need(mode in (b'100644', b'100755', b'120000', b'160000'), 'Unsupported append file mode')
+                self.need(mode != b'120000' or blob not in self.large and blob not in self.pointers,
+                          'LFS translation of a symbolic link is unsupported')
+                translated = blob if mode == b'160000' else self.admit_blob(blob)
+                additions.append(mode + b' ' + translated.encode() + b'\t' + path + b'\0')
+        # A directory/file replacement must remove old children before adding
+        # their parent path (and vice versa); raw diff ordering is not that API.
+        updates = removals + additions
+        if updates:
+            self.run(self.mirror, 'update-index', '-z', '--index-info', data=b''.join(updates), extra_env=self.index_env)
+        target_tree = self.run(self.mirror, 'write-tree', extra_env=self.index_env).decode().strip()
+        header, sep, message = raw.partition(b'\n\n')
+        remaining = iter(self.mapping[parent] for parent in parents)
+        lines = [b'tree ' + target_tree.encode() if line.startswith(b'tree ') else
+                 b'parent ' + next(remaining).encode() if line.startswith(b'parent ') else line
+                 for line in header.split(b'\n')]
+        rewritten = b'\n'.join(lines) + sep + message
+        self.need(rewritten == raw or not any(line.startswith((b'gpgsig ', b'gpgsig-sha256 ', b'mergetag '))
+                                             for line in header.split(b'\n')),
+                  'Append cannot rewrite authenticated commit/mergetag metadata')
+        target = self.run(self.mirror, 'hash-object', '-w', '-t', 'commit', '--stdin', data=rewritten).decode().strip()
+        self.mapping[oid] = target
+        self.audit_attributes(target, self.diffs[oid])
+
+    def tag(self, oid, depth=0):
+        if oid in self.mapping:
+            return self.mapping[oid]
+        if oid in self.tags:
+            return self.tags[oid]
+        self.need(depth < 16, 'Annotated tag depth exceeds16')
+        raw = self.batch(self.source, [oid], 'tag')[oid]
+        header, sep, body = raw.partition(b'\n\n')
+        lines = header.split(b'\n')
+        self.need(sep and lines[0].startswith(b'object ') and len(lines) > 1
+                  and lines[1] in (b'type commit', b'type tag'), 'Only commit-target annotated tags can be appended')
+        target = self.tag(lines[0][7:].decode(), depth+1)
+        changed = b'object ' + target.encode() + b'\n' + b'\n'.join(lines[1:]) + sep + body
+        self.need(changed == raw or not any(marker in body for marker in
+                  (b'-----BEGIN PGP SIGNATURE-----', b'-----BEGIN SSH SIGNATURE-----',
+                   b'-----BEGIN SIGNED MESSAGE-----', b'-----BEGIN CMS-----')),
+                  'Append cannot rewrite a signed tag')
+        self.tags[oid] = self.run(self.mirror, 'hash-object', '-w', '-t', 'tag', '--stdin', data=changed).decode().strip()
+        return self.tags[oid]
+
+    def bookend(self):
+        self.need(self.get_refs(self.source) == self.source_before and self.get_refs(self.base) == self.base_before,
+                  'Source/baseline refs changed during append')
+        self.need(self.file_digest(self.source_index) == self.index_before, 'Source index changed during append')
+        self.need(all(self.file_digest(path) == before for path, before in self.base_files.items()),
+                  'Baseline recovery/configuration changed during append')
+        self.need(all(path.is_file() and path.stat().st_size == size for path, size in self.payloads.items()),
+                  'Held LFS payload metadata changed during append')
+
+    def execute(self):
+        self.preflight()
+        self.work.mkdir()
+        (self.work / 'empty-template').mkdir()
+        (self.work / 'empty-hooks').mkdir()
+        (self.work / 'empty-attributes').write_bytes(b'')
+        self.run(self.source, 'init', '--bare', '--template=' + str(self.work / 'empty-template'), str(self.mirror))
+        common = Path(self.run(self.source, 'rev-parse', '--git-common-dir').decode().strip())
+        common = common if common.is_absolute() else self.source / common
+        stores = [(self.base / 'objects').resolve(), (common / 'objects').resolve()]
+        self.need(all(path.is_dir() for path in stores), 'Append dependency store missing')
+        (self.mirror / 'objects/info/alternates').write_bytes(
+            ('\n'.join(str(path).replace('\\', '/') for path in stores) + '\n').encode())
+        self.run(self.mirror, 'config', '--local', 'core.hooksPath', str(self.work / 'empty-hooks'))
+        self.run(self.mirror, 'config', '--local', 'remote.gitlab.url', URL)
+        self.run(self.mirror, 'config', '--local', 'lfs.storage', str(self.storage))
+        for oid in self.new_order:
+            self.project(oid)
+        converted = {}
+        for ref, oid in self.source_before.items():
+            converted[ref] = (self.old['converted_refs'][ref] if ref in self.old['source_refs'] and ref.startswith('refs/tags/')
+                              else self.tag(oid) if ref.startswith('refs/tags/') else self.mapping[oid])
+        for ref, previous in self.old['converted_refs'].items():
+            if ref.startswith('refs/heads/'):
+                self.run(self.mirror, 'merge-base', '--is-ancestor', previous, converted[ref])
+            else:
+                self.need(converted[ref] == previous, 'Existing converted tag changed')
+        original_ids = self.object_ids(self.source, self.source_before.values())
+        self.need(self.old_inventory <= original_ids, 'Append lost original history')
+        converted_ids = self.object_ids(self.mirror, converted.values())
+        metadata = self.metadata(self.mirror, converted_ids)
+        self.need(not any(kind == 'blob' and size >= 100 * 1024**2 and oid not in self.pointers
+                          for oid, (kind, size) in metadata.items()), 'Converted append contains an oversized raw blob')
+        recovery_ids = original_ids - converted_ids - set(self.large)
+        provenance = self.work / 'provenance'
+        provenance.mkdir()
+        pack = provenance / 'original-objects.pack'
+        with pack.open('xb') as stream:
+            subprocess.run(['git', '--no-replace-objects', '--no-lazy-fetch', '-C', str(self.mirror),
+                            'pack-objects', '--stdout', '--delta-base-offset', '--threads=1', '--window-memory=32m'],
+                           input=b''.join(oid.encode() + b'\n' for oid in sorted(recovery_ids)), stdout=stream,
+                           stderr=subprocess.PIPE, env=self.env, check=True, timeout=60,
+                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        self.need(pack.stat().st_size < 100 * 1024**2, 'Append recovery pack exceeds GitLab file limit')
+        (provenance / 'original-object-ids.txt').write_bytes(('\n'.join(sorted(original_ids)) + '\n').encode())
+        mapping = self.old_map_bytes
+        if mapping and not mapping.endswith(b'\n'):
+            mapping += b'\n'
+        mapping += ''.join(oid + ',' + self.mapping[oid] + '\n'
+                           for oid in self.new_order if oid != self.mapping[oid]).encode()
+        (self.work / 'commit-map.csv').write_bytes(mapping)
+        (provenance / 'commit-map.csv').write_bytes(mapping)
+        (provenance / 'restore_gitlab_history.py').write_bytes((self.baseline / 'provenance/restore_gitlab_history.py').read_bytes())
+        save(self.work / 'source-refs.json', self.source_before)
+        document = dict(self.old)
+        document.pop('provenance_commit')
+        document.update(prepared_at_utc=stamp(), source_refs=self.source_before, converted_refs=converted,
+                        source_commit_count=int(self.run(self.source, 'rev-list', '--count', self.source_before['refs/heads/main'])),
+                        original_object_count=len(original_ids), original_objects_pack_sha256=self.file_digest(pack),
+                        regular_blob_bytes=sum(size for kind, size in metadata.values() if kind == 'blob'))
+        document['incremental_append'] = dict(baseline_provenance=self.old['provenance_commit'],
+            baseline_source_refs=self.old['source_refs'], retained_commits=len(self.mapping)-len(self.new_order),
+            appended_commits=len(self.new_order), lfs_conversion=False, lfs_payload_copies=0,
+            lfs_payload_rehashed=False, source_index_unchanged=True, attribute_policy_unchanged=True)
+        save(provenance / 'manifest.json', document)
+        index_env = {'GIT_INDEX_FILE': str(self.work / 'provenance.index')}
+        self.run(self.mirror, 'read-tree', '--empty', extra_env=index_env)
+        for file in sorted(provenance.iterdir()):
+            oid = self.run(self.mirror, 'hash-object', '-w', '--no-filters', str(file)).decode().strip()
+            self.run(self.mirror, 'update-index', '--add', '--cacheinfo',
+                     '100644,' + oid + ',.gitlab-mirror/' + file.name, extra_env=index_env)
+        tree = self.run(self.mirror, 'write-tree', extra_env=index_env).decode().strip()
+        identity = {'GIT_AUTHOR_NAME': 'Byzantine source mirror', 'GIT_COMMITTER_NAME': 'Byzantine source mirror',
+                    'GIT_AUTHOR_EMAIL': 'mirror@localhost', 'GIT_COMMITTER_EMAIL': 'mirror@localhost'}
+        document['provenance_commit'] = self.run(self.mirror, 'commit-tree', tree, '-p', self.old['provenance_commit'],
+            data=b'Append committed source metadata without changing the converted prefix\n\nAgent: Sol (ChatGPT Codex)\n',
+            extra_env=identity).decode().strip()
+        all_refs = converted | {'refs/heads/mirror-provenance': document['provenance_commit']}
+        self.bookend()
+        transaction = 'start\n' + ''.join('create ' + ref + ' ' + oid + '\n' for ref, oid in sorted(all_refs.items())) + 'prepare\ncommit\n'
+        self.run(self.mirror, 'update-ref', '--stdin', data=transaction.encode())
+        self.run(self.mirror, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+        self.need(self.get_refs(self.mirror) == all_refs, 'Append ref transaction readback differs')
+        self.bookend()
+        save(self.work / 'plan.json', document)
+        log('appended committed metadata', native_head=self.source_before['refs/heads/main'],
+            converted_head=converted['refs/heads/main'], new_commits=len(self.new_order), lfs_payload_copies=0)
+        return document
+
+
+def append(work, baseline):
+    return IncrementalMirror(work, baseline).execute()
+
+
 def load(work):
     work = work.resolve()
     document = json.loads((work / 'plan.json').read_text())
@@ -359,12 +794,20 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--prepare', type=Path)
+    modes.add_argument('--append', type=Path)
     modes.add_argument('--adopt-prepared', type=Path)
     modes.add_argument('--publish', type=Path)
     modes.add_argument('--verify', type=Path)
     modes.add_argument('--verify-content', type=Path)
+    parser.add_argument('--baseline', type=Path)
     args = parser.parse_args()
-    if args.prepare or args.adopt_prepared:
+    if args.append:
+        if args.baseline is None:
+            parser.error('--append requires --baseline pointing to the verified prepared prefix')
+        append(args.append, args.baseline)
+    elif args.baseline is not None:
+        parser.error('--baseline is only valid with --append')
+    elif args.prepare or args.adopt_prepared:
         prepare(args.prepare or args.adopt_prepared, adopt=bool(args.adopt_prepared))
     elif args.publish:
         publish(args.publish)
