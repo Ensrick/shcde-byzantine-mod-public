@@ -172,6 +172,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.writer_calls,0);self.assertFalse((self.folder/'progress.json').exists())
         self.assert_closed()
 
+    def test_protected_metadata_pin_failure_releases_owned_lock_and_allows_retry(self):
+        self.bank.mkdir();protected=self.bank/'execution_policy_ledger.json'
+        protected.write_bytes(b'protected original ledger\n');before=protected.read_bytes()
+        original_pin=subject.pin;failure=OSError('Synthetic protected metadata read failure')
+        def unreadable(path):
+            if Path(path)==protected:raise failure
+            return original_pin(path)
+        exporter=self.exporter()
+        with patch.object(subject,'pin',side_effect=unreadable),self.assertRaises(OSError) as caught:
+            exporter.run(1)
+        self.assertIs(caught.exception,failure)
+        self.assertEqual(protected.read_bytes(),before)
+        self.assertEqual(self.writer_calls,0);self.assertEqual(self.captures,[]);self.assertEqual(self.clients,[])
+        self.assertFalse((self.folder/'progress.json').exists());self.assert_closed()
+        end=subject.read(exporter.attempt/'END.json')
+        self.assertFalse(end['complete']);self.assertEqual(end['error'],repr(failure))
+        self.assertIsInstance(end['cleanup_errors'],list)
+        self.assertTrue(self.exporter().run(1)['complete'])
+        self.assertEqual(protected.read_bytes(),before);self.assert_closed()
+
     def test_foreign_lock_is_never_released_or_overwritten(self):
         self.bank.mkdir();lock=self.bank/'LOW_MEMORY_WRITER_LOCK.json';lock.write_bytes(b'foreign-live-owner\n')
         with self.assertRaises(FileExistsError):self.exporter().run(1)

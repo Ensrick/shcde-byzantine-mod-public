@@ -557,8 +557,7 @@ class ActionExporter:
         save(self.lock,dict(schema='cat-fast-action-lock/1',pid=os.getpid(),attempt=str(self.attempt),
              source_ref=self.provenance['source_ref'],nonce=uuid.uuid4().hex),exclusive=True)
         self.lock_pin=pin(self.lock)
-        self.protected={name:pin(self.bank/name) if (self.bank/name).exists() else None
-                        for name in ('STOP','execution_policy_ledger.json')}
+        self.protected={}
         capture=shadow=readback=None;writers={};errors=[];result=dict(complete=False,phase_begin=None,phase_end=None,
             quality_equivalence_verified=False,full45minute_qualified=False,installed=False)
         failure=None;new_progress=closure=None;verified_stop=None;rows=[]
@@ -568,6 +567,10 @@ class ActionExporter:
             result.update(resident_phase_commits=True,provisional_phases=[],
                 resident_window=resident_window(self.item['action'],max_phases),requested_window_complete=False)
         try:
+            # Protected metadata reads can fail after exclusive ownership is proved.
+            for name in ('STOP','execution_policy_ledger.json'):
+                path=self.bank/name
+                self.protected[name]=pin(path) if path.exists() else None
             self._check();self.folder.mkdir(exist_ok=True)
             need(not (self.folder/'receipt.json').exists(),'Retain closed actions; this finite driver does not reopen them')
             self.verify_inputs('before-construction')
