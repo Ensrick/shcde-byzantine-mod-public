@@ -5,7 +5,8 @@ param(
  [Parameter(Mandatory=$true)][string]$FailedTransactionHelper,
  [Parameter(Mandatory=$true)][string]$BaselineDll,
  [Parameter(Mandatory=$true)][string]$CandidateDll,
- [Parameter(Mandatory=$true)][string]$FixtureRoot
+ [Parameter(Mandatory=$true)][string]$FixtureRoot,
+ [string]$PostGateBaselineUpdater
 )
 # Actual old/new updater entry points and real isolated filesystem/ZIP/PE reads.
 # API, process, Python gate/child/lock, and dotnet ABI are explicit external stubs.
@@ -69,7 +70,51 @@ function global:Invoke-RestMethod {
  return [pscustomobject]@{name='shcdese';version=$candidateVersion;id=1}
 }
 function global:dotnet {
- $global:LASTEXITCODE=0;$global:TxnFixture.ABI++
+ $global:LASTEXITCODE=0
+ $current=Fixture-Hash (Join-Path $global:TxnFixture.Game 'BepInEx/plugins/000shcdese/SHCDESE.dll')
+ if($current -cne $baselineHash){
+  Assert-Fixture ($current -ceq $candidateHash) 'Postcheck saw neither reviewed SE image'
+  $a=@($args);$fault=$global:TxnFixture.PostFault
+  if($a -contains 'build'){
+   Assert-Fixture (($a -join ' ') -like '*AbiTests.csproj*') 'Unexpected postcheck tool build'
+   $global:TxnFixture.PostToolBuild++
+   if($fault -eq 'post-graph-build-nonzero'){$global:LASTEXITCODE=7}
+   'fixture normal AbiTests build boundary';return
+  }
+  if($a -contains '--json'){
+   $global:TxnFixture.PostABI++
+   $paths=@();for($i=0;$i -lt $a.Count;$i++){if($a[$i] -ceq '--plugin'){$paths+=([string]$a[$i+1])}}
+   Assert-Fixture ($paths.Count -gt 0) 'Installed ABI postcheck did not select its actual cohort'
+   Assert-Fixture (-not(@($paths|Where-Object {$_ -like '*000shcdese*' -or $_ -like '*ARM64*'}).Count)) 'Excluded postcheck provider entered the target cohort'
+   $nativeRelative='Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll'
+   $nativeHash=Fixture-Hash (Join-Path $global:TxnFixture.Game $nativeRelative)
+   $report=@{SeVersion=($candidateVersion+'.0');SeSha256=$candidateHash;SeHookPatterns=2;SeHookMatches=2;NativeDll=$nativeRelative;NativeSha256=$nativeHash;
+    Summary=@{Targets=$paths.Count;Broken=0;Errors=0};Plugins=@($paths|ForEach-Object {@{Path=$_.Substring($global:TxnFixture.Game.Length+1).Replace('\','/');Sha256=(Fixture-Hash $_);Status='OK';NativeSites=0}})}
+   if($fault -eq 'post-abi-wrong-path'){$report.Plugins[0].Path='BepInEx/plugins/not-selected.dll'}
+   if($fault -eq 'post-abi-duplicate-path'){$report.Plugins[1].Path=$report.Plugins[0].Path}
+   if($fault -eq 'post-abi-bad-hash'){$report.Plugins[0].Sha256='0'*64}
+   if($fault -eq 'post-abi-bad-summary'){$report.Summary.Targets++}
+   Fixture-Write ([string]$a[[Array]::IndexOf($a,'--json')+1]) ($report|ConvertTo-Json -Depth 6)
+   if($fault -eq 'post-abi-nonzero'){$global:LASTEXITCODE=7}
+   if($fault -ne 'post-abi-missing-marker'){'Native: 2 SE byte patterns, 2 located in CrusaderDE.dll ('+$nativeHash.Substring(0,12)+'); 0 plugin native sites checked.'}
+   'PASS: '+$paths.Count+' assemblies link against SE '+$candidateVersion+'.0; 0 warnings.'
+   return
+  }
+  if($a -contains 'sdk-contracts'){
+   $global:TxnFixture.PostSDK++
+   if($fault -eq 'post-sdk-nonzero'){$global:LASTEXITCODE=7}
+   if($fault -ne 'post-sdk-missing-marker'){'ALL 11 CHECKS PASSED (sdk-contracts)'}
+   return
+  }
+  if($a -contains 'plugin-graph'){
+   $global:TxnFixture.PostGraph++
+   if($fault -eq 'post-graph-nonzero'){$global:LASTEXITCODE=7}
+   if($fault -ne 'post-graph-missing-marker'){'ALL 2 CHECKS PASSED (plugin-graph)'}
+   return
+  }
+  throw 'Unexpected candidate dotnet boundary'
+ }
+ $global:TxnFixture.ABI++
  # Restoration must finish BOTH sides before the existing ABI boundary is called.
  Assert-Fixture ((Fixture-Hash (Join-Path $global:TxnFixture.Game 'BepInEx/plugins/000shcdese/SHCDESE.dll')) -ceq $baselineHash) 'ABI ran before old SE restoration'
  foreach($row in $global:TxnFixture.Before.GetEnumerator()){
@@ -86,7 +131,7 @@ function global:py {
   switch([string]$a[2]){
    'acquire' {$raw=if($env:BYZANTINE_INSTALL_LOCK_TOKEN){$env:BYZANTINE_INSTALL_LOCK_TOKEN}else{'0011223344556677'};Fixture-Write (Join-Path $global:TxnFixture.Game 'BepInEx/byzantine-install.lock') (@{token=$raw} | ConvertTo-Json);if($env:BYZANTINE_INSTALL_LOCK_TOKEN){'nested:'+$raw}else{$raw}}
    'release' {if($global:TxnFixture.Mode -eq 'release-failure'){$global:LASTEXITCODE=4}}
-   'record' {if($global:TxnFixture.Mode -eq 'journal-failure'){$global:LASTEXITCODE=1}}
+    'record' {$global:TxnFixture.JournalRecords++;if($global:TxnFixture.Mode -eq 'journal-failure'){$global:LASTEXITCODE=1}}
   };return
  }
  if($script -like '*check_candidate_se.py'){'GATE PASS fixture external candidate gate';return}
@@ -121,17 +166,26 @@ function global:py {
  'Receipt: '+$receiptPath
 }
 $results=New-Object 'System.Collections.Generic.List[object]'
+$postFailures=@('post-abi-nonzero','post-abi-missing-marker','post-abi-wrong-path','post-abi-duplicate-path','post-abi-bad-hash','post-abi-bad-summary','post-sdk-nonzero','post-sdk-missing-marker','post-graph-build-nonzero','post-graph-nonzero','post-graph-missing-marker','post-abi-nonzero-no-dependent','post-graph-missing-marker-no-dependent')
 $modes=@('receipt-failure','child-nonzero','child-no-receipt','child-missing-receipt','journal-failure','rename-then-throw','success','nested-success','foreign-dependent','foreign-lock','game-started','release-failure','duplicate-target','traversal-target','se-overlap')
-foreach($variant in @('baseline','candidate')){
+$modes+=@('success-sdk','success-no-dependent')+$postFailures
+$variants=@('baseline','candidate');if($PostGateBaselineUpdater){$variants+='postgate-baseline'}
+foreach($variant in $variants){
  foreach($mode in $modes){
   if($variant -eq 'baseline' -and $mode -ne 'receipt-failure'){continue}
+  if($variant -eq 'postgate-baseline' -and $mode -notin $postFailures){continue}
+  $noDependent=$mode.EndsWith('-no-dependent')
   $case=Join-Path $fixture ($variant+'-'+$mode);$game=Join-Path $case 'game';$bundle=Join-Path $case 'bundle';$backup=Join-Path $case 'backup';$output=Join-Path $case 'result.json'
   New-Item -ItemType Directory -Force -Path (Join-Path $game 'BepInEx/plugins/000shcdese'),(Join-Path $game 'BepInEx/patchers/SHCDESE.KillSwitch'),(Join-Path $game 'BepInEx/config'),$bundle | Out-Null
   Copy-Item -LiteralPath $baseline -Destination (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll')
   Fixture-Write (Join-Path $game 'BepInEx/plugins/000shcdese/info.json') (@{Version=$baselineVersion;SupportedGameVersions=@('fixture')} | ConvertTo-Json)
   Fixture-Write (Join-Path $game 'BepInEx/patchers/SHCDESE.KillSwitch/old.txt') 'OLD-PRELOADER'
   Fixture-Write (Join-Path $game 'BepInEx/config/000shcdese.cfg') 'KEEP-CONFIG'
+  Fixture-Write (Join-Path $game 'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll') 'CONTROLLED-NATIVE-FILE-HASH-BOUNDARY'
+  Fixture-Write (Join-Path $game 'BepInEx/plugins/Architecture/ARM64/ignored.dll') 'CONTROLLED-EXCLUDED-COHORT'
   Fixture-Write (Join-Path $game 'shcde-vanilla.bat') 'OLD-ROOT-MEMBER'
+  $sdkPresent=$mode.StartsWith('post-sdk-') -or $mode -eq 'success-sdk'
+  if($sdkPresent){Fixture-Write (Join-Path $game 'BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll') 'CONTROLLED-SDK-PRESENCE'}
   $rootBefore=Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')
   $before=@{};$nf=New-Object 'System.Collections.Generic.List[object]'
   foreach($r in @(@('ByzantineUnits/ByzantineUnits.dll','OLD-UNITS','NEW-UNITS'),@('A/info.json','OLD-INFO','NEW-INFO'),@('NewPlugin/new.txt',$null,'NEW-ADDITION'))){
@@ -159,13 +213,15 @@ foreach($variant in @('baseline','candidate')){
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $zip=Join-Path $case 'SHCDESE.zip';[IO.Compression.ZipFile]::CreateFromDirectory($packageTree,$zip)
   if($mode -eq 'receipt-failure'){New-Item -ItemType Directory -Path $output | Out-Null}
-  $global:TxnFixture=@{Game=$game;Mode=$mode;Running=$false;PackageHash=(Fixture-Hash $zip);Before=$before;RootBefore=$rootBefore;ABI=0;Child=0;ChildToken=$null;Injected=$false}
+  $global:TxnFixture=@{Game=$game;Mode=$mode;PostFault=($mode -replace '-no-dependent$','');Running=$false;PackageHash=(Fixture-Hash $zip);Before=$before;RootBefore=$rootBefore;ABI=0;PostABI=0;PostSDK=0;PostToolBuild=0;PostGraph=0;JournalRecords=0;Child=0;ChildToken=$null;Injected=$false}
   $previousToken=$env:BYZANTINE_INSTALL_LOCK_TOKEN;$hadToken=Test-Path Env:BYZANTINE_INSTALL_LOCK_TOKEN
   if($mode -eq 'nested-success'){$env:BYZANTINE_INSTALL_LOCK_TOKEN='ffeeddccbbaa9988'}else{Remove-Item Env:BYZANTINE_INSTALL_LOCK_TOKEN -ErrorAction SilentlyContinue}
   $expectedToken=$env:BYZANTINE_INSTALL_LOCK_TOKEN;$errorText=$null
   try{
-   $updater=if($variant -eq 'baseline'){$BaselineUpdater}else{$CandidateUpdater}
-   & $updater -GamePath $game -PackagePath $zip -ExpectedVersion $candidateVersion -ExpectedPackageSha256 $global:TxnFixture.PackageHash -ExpectedBaselineSha256 $baselineHash -BackupPath $backup -OutputPath $output -DependentBundle $bundle
+   $updater=if($variant -eq 'baseline'){$BaselineUpdater}elseif($variant -eq 'postgate-baseline'){$PostGateBaselineUpdater}else{$CandidateUpdater}
+   $call=@{GamePath=$game;PackagePath=$zip;ExpectedVersion=$candidateVersion;ExpectedPackageSha256=$global:TxnFixture.PackageHash;ExpectedBaselineSha256=$baselineHash;BackupPath=$backup;OutputPath=$output}
+   if(-not $noDependent){$call.DependentBundle=$bundle}
+   & $updater @call
   }catch{$errorText=$_.Exception.Message}
   $tokenRestored=([string]$env:BYZANTINE_INSTALL_LOCK_TOKEN -ceq [string]$expectedToken)
   if($hadToken){$env:BYZANTINE_INSTALL_LOCK_TOKEN=$previousToken}else{Remove-Item Env:BYZANTINE_INSTALL_LOCK_TOKEN -ErrorAction SilentlyContinue}
@@ -179,6 +235,15 @@ foreach($variant in @('baseline','candidate')){
   Assert-Fixture ([IO.File]::ReadAllText((Join-Path $game 'BepInEx/config/000shcdese.cfg')) -ceq 'KEEP-CONFIG') 'Config changed'
   if($variant -eq 'baseline'){
    Assert-Fixture ($errorText -and $oldCore -and -not $oldDeps) 'Expected real old-updater mismatched-cohort RED was not reproduced'
+  }elseif($variant -eq 'postgate-baseline'){
+   Assert-Fixture (-not $errorText -and -not $oldCore -and ($oldDeps -eq $noDependent) -and $global:TxnFixture.PostABI -eq 0 -and (Test-Path -LiteralPath $output -PathType Leaf)) 'Expected old-source postgate RED was not reproduced'
+  }elseif($mode -in $postFailures){
+   Assert-Fixture ($errorText -and $oldCore -and $oldDeps -and $global:TxnFixture.ABI -eq 1 -and $global:TxnFixture.PostABI -eq 1) ('Postcheck failure did not restore the whole old cohort: '+$mode+' '+$errorText)
+   Assert-Fixture ($global:TxnFixture.JournalRecords -eq 0 -and -not(Test-Path -LiteralPath $output -PathType Leaf) -and -not(Test-Path -LiteralPath (Join-Path $backup 'receipt.json'))) 'Postcheck rejection published a success receipt/journal'
+   Assert-Fixture ($global:TxnFixture.Child -eq $(if($noDependent){0}else{1})) 'Unexpected dependent mutation in postcheck case'
+   Assert-Fixture ((Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')) -ceq $rootBefore) 'Postcheck failure did not restore root preimage'
+   Assert-Fixture (-not(Test-Path -LiteralPath (Join-Path $game 'msvcp140.dll'))) 'Postcheck failure left a new root member'
+   Assert-Fixture (-not(Test-Path -LiteralPath (Join-Path $game 'BepInEx/plugins/NewPlugin'))) 'Postcheck failure left an absent plugin directory'
   }elseif($mode -in @('receipt-failure','child-nonzero','child-no-receipt','child-missing-receipt','journal-failure','rename-then-throw')){
    Assert-Fixture ($errorText -and $oldCore -and $oldDeps -and $global:TxnFixture.ABI -eq 1) ('Old cohort was not restored: '+$mode+' '+$errorText)
    Assert-Fixture ((Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')) -ceq $rootBefore) 'Existing root member was not restored'
@@ -199,9 +264,12 @@ foreach($variant in @('baseline','candidate')){
   }elseif($mode -eq 'game-started'){
    Assert-Fixture ($errorText -like '*RECOVERY INCOMPLETE*' -and -not $oldCore -and -not $oldDeps -and $global:TxnFixture.ABI -eq 0) 'Started-game boundary wrote recovery'
   }else{
-   Assert-Fixture (-not $oldCore -and -not $oldDeps) 'Successful candidate cohort missing'
+   Assert-Fixture (-not $oldCore -and ($oldDeps -eq $noDependent)) 'Successful candidate cohort missing'
    if($mode -eq 'release-failure'){Assert-Fixture ($errorText -like '*lock release failed*') 'Release failure was silent'}else{Assert-Fixture (-not $errorText) ('Unexpected updater error: '+$errorText)}
    $receipt=Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
+   Assert-Fixture ($receipt.postInstallChecks.nativeAbi.passed -and $receipt.postInstallChecks.pluginGraph.passed -and $receipt.postInstallChecks.sdkContracts.required -eq $sdkPresent -and $receipt.postInstallChecks.sdkContracts.passed -eq $sdkPresent) 'Installed postcheck receipt differs'
+   Assert-Fixture ($global:TxnFixture.PostABI -eq 1 -and $global:TxnFixture.PostGraph -eq 1 -and $global:TxnFixture.PostSDK -eq $(if($sdkPresent){1}else{0})) 'Installed postchecks missing or replayed'
+   Assert-Fixture ($global:TxnFixture.PostToolBuild -eq $(if($sdkPresent){0}else{1})) 'Graph tool build missing or duplicated an SDK gate build'
    Assert-Fixture ($receipt.byzantineUnitsSha256 -ceq (Fixture-Hash (Join-Path $game 'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'))) 'Success receipt reports old Units hash'
    Assert-Fixture ((Fixture-Hash (Join-Path $game 'shcde-vanilla.bat')) -ceq $rootCandidate) 'Successful existing root replacement differs'
    Assert-Fixture ((Fixture-Hash (Join-Path $backup 'shcde-vanilla.bat')) -ceq $rootBefore) 'Successful existing root backup differs'
@@ -209,8 +277,8 @@ foreach($variant in @('baseline','candidate')){
   }
   Assert-Fixture (@(Get-ChildItem -LiteralPath $game -Filter '*.se-update-*' -File).Count -eq 0) 'Updater left a sibling temporary root file'
   if($variant -eq 'candidate'){Assert-Fixture $tokenRestored 'Caller token was not restored';if($mode -eq 'nested-success'){Assert-Fixture ($global:TxnFixture.ChildToken -ceq 'ffeeddccbbaa9988') 'Nested raw token was not forwarded'}}
-  $results.Add([pscustomobject]@{variant=$variant;mode=$mode;expectedOldRED=($variant -eq 'baseline');error=$errorText;oldCore=$oldCore;oldDependents=$oldDeps;childCalls=$global:TxnFixture.Child;restoredABIBoundaryCalls=$global:TxnFixture.ABI;passed=$true})
+  $results.Add([pscustomobject]@{variant=$variant;mode=$mode;expectedOldRED=($variant -in @('baseline','postgate-baseline'));error=$errorText;oldCore=$oldCore;oldDependents=$oldDeps;childCalls=$global:TxnFixture.Child;restoredABIBoundaryCalls=$global:TxnFixture.ABI;installedABICalls=$global:TxnFixture.PostABI;installedSDKCalls=$global:TxnFixture.PostSDK;graphToolBuildCalls=$global:TxnFixture.PostToolBuild;installedGraphCalls=$global:TxnFixture.PostGraph;passed=$true})
  }
 }
-[IO.File]::WriteAllText((Join-Path $fixture 'RESULT.json'),(@{schema='se_dependent_transaction_controlflow_fixture/2';passed=$true;powerShellVersion=$PSVersionTable.PSVersion.ToString();atomicHelperCases=$atomicCases;cases=@($results | ForEach-Object {$_});boundary='Actual updater/helper/filesystem/ZIP/PE only; API/process/Python child+lock/gate/dotnet ABI stubbed. No real installation, native ABI, SDK or game proof.'} | ConvertTo-Json -Depth 8)+"`n",[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $fixture 'RESULT.json'),(@{schema='se_dependent_transaction_controlflow_fixture/2';passed=$true;powerShellVersion=$PSVersionTable.PSVersion.ToString();atomicHelperCases=$atomicCases;cases=@($results | ForEach-Object {$_});boundary='Actual updater/helper/filesystem/ZIP/PE only; API/process/Python child+lock/gate and dotnet tool-build/postcheck/restoration boundaries stubbed. No real installation, native ABI, SDK or game proof.'} | ConvertTo-Json -Depth 8)+"`n",[Text.UTF8Encoding]::new($false))
 Write-Output ('PASS 2 actual atomic-helper cases and '+$results.Count+' actual-updater cases; frozen plain-null and mismatched-cohort RED plus existing/absent root restoration/guard controls')

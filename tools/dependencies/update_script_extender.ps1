@@ -163,12 +163,85 @@ try{
  Assert-SEGameClosed
  if((Protected-SEFingerprint $dependentTargets) -cne $protectedAfterDependent){throw 'Unrelated plugins/config changed during dependent installation.'}
  foreach($cfg in $configs){if((SEHash (Join-Path $game ('BepInEx/config/'+$cfg.path))) -cne $cfg.sha256){throw 'User config changed.'}}
+ # Validate the actual installed cohort before publishing success. Keep these fixed
+ # passive checks inside this transaction so any rejection uses the same complete
+ # owned/dependent/root recovery below, while the install lock is still held.
+ Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
+ $installedPlugins=Join-Path $game 'BepInEx/plugins'
+ $postPluginPaths=@(Get-ChildItem -LiteralPath $installedPlugins -Recurse -File -Filter '*.dll' | Where-Object {
+  $parts=$_.FullName.Substring($installedPlugins.TrimEnd('\').Length+1).Split([char]'\')
+  $parts[0] -ine '000shcdese' -and -not($parts -ccontains 'ARM64')
+ } | ForEach-Object {$_.FullName})
+ if(-not $postPluginPaths.Count){throw 'Installed postcheck cohort is empty.'}
+ [Array]::Sort($postPluginPaths,[StringComparer]::OrdinalIgnoreCase)
+ $postExpected=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
+ foreach($path in $postPluginPaths){$postExpected.Add([IO.Path]::GetFullPath($path),(SEHash $path))}
+ $installedAbiReport=$output+'.installed-abi.json'
+ if(Test-Path -LiteralPath $installedAbiReport){throw 'Use a fresh installed ABI report path.'}
+ [IO.Directory]::CreateDirectory((Split-Path $installedAbiReport)) | Out-Null
+ $postAbiArgs=@((Join-Path $PSScriptRoot '../abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll'),'--game',$game,'--native','--quiet','--json',$installedAbiReport)
+ foreach($path in $postPluginPaths){$postAbiArgs+=@('--plugin',$path)}
+ $postAbiOutput=@(& dotnet @postAbiArgs 2>&1);$postAbiExit=$LASTEXITCODE
+ $postAbiOutput | ForEach-Object {Write-Host $_}
+ if($postAbiExit -ne 0 -or -not(Test-Path -LiteralPath $installedAbiReport -PathType Leaf)){throw 'Installed native ABI postcheck failed or produced no report.'}
+ $postAbi=Get-Content -LiteralPath $installedAbiReport -Raw | ConvertFrom-Json
+ $postAbiText=$postAbiOutput -join "`n"
+ $postSeen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+ $postManagedCount=0;$postNativeSiteCount=0L
+ foreach($row in @($postAbi.Plugins)){
+  $relative=[string]$row.Path
+  if(-not $relative){throw 'Installed ABI report has no target path.'}
+  $actualPath=[IO.Path]::GetFullPath((Join-Path $game $relative))
+  if(-not $postExpected.ContainsKey($actualPath) -or -not $postSeen.Add($actualPath) -or
+     $row.Sha256 -ine $postExpected[$actualPath] -or (SEHash $actualPath) -cne $postExpected[$actualPath]){throw 'Installed ABI report target/hash set differs.'}
+  if($row.Status -notin @('OK','OK-WITH-WARNINGS','SKIPPED-NATIVE')){throw 'Installed ABI report contains a failed target.'}
+  if($row.Status -cne 'SKIPPED-NATIVE'){$postManagedCount++}
+  $postNativeSiteCount+=[long]$row.NativeSites
+ }
+ if($postSeen.Count -ne $postExpected.Count -or $postAbi.Summary.Targets -ne $postManagedCount){throw 'Installed ABI report cohort/summary differs.'}
+ if($postAbi.NativeSha256 -notmatch '^[0-9a-fA-F]{64}$' -or -not $postAbi.NativeDll -or
+    $postAbi.NativeSha256 -ine (SEHash (Join-Path $game $postAbi.NativeDll))){throw 'Installed native ABI report image differs.'}
+ $postNativeMarker='(?m)^Native: '+$postAbi.SeHookPatterns+' SE byte patterns, '+$postAbi.SeHookMatches+' located in CrusaderDE\.dll \('+[regex]::Escape($postAbi.NativeSha256.Substring(0,12))+'\); '+$postNativeSiteCount+' plugin native sites checked\.\s*$'
+ if($postAbi.SeVersion -cne ($ExpectedVersion+'.0') -or $postAbi.SeSha256 -ine (SEHash (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll')) -or
+    $postAbi.Summary.Targets -le 0 -or $postAbi.Summary.Broken -ne 0 -or $postAbi.Summary.Errors -ne 0 -or
+    @($postAbi.Plugins).Count -ne $postPluginPaths.Count -or
+    $postAbi.SeHookPatterns -le 0 -or $postAbi.SeHookMatches -ne $postAbi.SeHookPatterns -or
+    $postAbiText -match 'NATIVE CHECK SKIPPED' -or
+    $postAbiText -notmatch $postNativeMarker -or
+    $postAbiText -notmatch ('(?m)^PASS: '+$postAbi.Summary.Targets+' assemblies link against SE '+[regex]::Escape($postAbi.SeVersion)+';')){
+  throw 'Installed native ABI postcheck lacks complete positive coverage.'
+ }
+ $sdkRequired=Test-Path -LiteralPath (Join-Path $installedPlugins 'ByzantineSdk/ByzantineSdk.dll') -PathType Leaf
+ $sdkPassed=$false
+ if($sdkRequired){
+  Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
+  $sdkOutput=@(& dotnet (Join-Path $PSScriptRoot '../abi/AbiTests/bin/Release/net9.0/AbiTests.dll') sdk-contracts --se-dir (Join-Path $game 'BepInEx/plugins/000shcdese') --game $game 2>&1);$sdkExit=$LASTEXITCODE
+  $sdkOutput | ForEach-Object {Write-Host $_}
+  if($sdkExit -ne 0 -or ($sdkOutput -join "`n") -notmatch '(?m)^ALL [1-9][0-9]* CHECKS PASSED \(sdk-contracts\)\s*$'){throw 'Installed SDK postcheck failed or completion marker is absent.'}
+  $sdkPassed=$true
+ }else{
+  # The candidate gate builds AbiTests only when SDK contracts are needed.
+  # Plugin-graph is mandatory even without that SDK; build its committed tool
+  # through the same normal command instead of borrowing an ambient binary.
+  $graphBuildOutput=@(& dotnet build (Join-Path $PSScriptRoot '../abi/AbiTests/AbiTests.csproj') -c Release -nologo -v q 2>&1);$graphBuildExit=$LASTEXITCODE
+  $graphBuildOutput | ForEach-Object {Write-Host $_}
+  if($graphBuildExit -ne 0){throw 'Installed plugin graph tool build failed.'}
+ }
+ Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
+ $graphOutput=@(& dotnet (Join-Path $PSScriptRoot '../abi/AbiTests/bin/Release/net9.0/AbiTests.dll') plugin-graph --game $game 2>&1);$graphExit=$LASTEXITCODE
+ $graphOutput | ForEach-Object {Write-Host $_}
+ if($graphExit -ne 0 -or ($graphOutput -join "`n") -notmatch '(?m)^ALL [1-9][0-9]* CHECKS PASSED \(plugin-graph\)\s*$'){throw 'Installed plugin graph postcheck failed or completion marker is absent.'}
+ Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
+ if((Protected-SEFingerprint $dependentTargets) -cne $protectedAfterDependent){throw 'Protected cohort changed during installed postchecks.'}
+ Assert-SEDependentState $dependentSnapshot 'after'
+ foreach($cfg in $configs){if((SEHash (Join-Path $game ('BepInEx/config/'+$cfg.path))) -cne $cfg.sha256){throw 'User config changed during installed postchecks.'}}
+ $postInstallChecks=[ordered]@{nativeAbi=[ordered]@{passed=$true;report=$installedAbiReport};sdkContracts=[ordered]@{required=[bool]$sdkRequired;passed=$sdkPassed};pluginGraph=[ordered]@{passed=$true}}
  $result=[ordered]@{schema='official_se_dependency_update/1';installedAtUtc=[DateTimeOffset]::UtcNow.ToString('o');version=$ExpectedVersion;
   releaseUrl=$prior.officialReleaseUrl;officialCommit=$prior.officialCommit;packageSha256=$ExpectedPackageSha256.ToUpperInvariant();officialPackageId=$officialPackage[0].id;officialPackageFileId=$officialArchive[0].id;
   oldVersion=$prior.installedVersion;oldSha256=$prior.installedSha256;installedSha256=SEHash (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll');
   completeBundle=$true;bundleFiles=$entries.ToArray();existingConfigPreserved=$true;otherPluginsPreserved=$true;byzantineUnitsSha256=SEHash $troopDll;
   rollback=([IO.Path]::GetRelativePath((Get-Location).Path,$backup));gameStarted=$false;runtimeActivation='pending agent-verified silent graphics/batch launch, then author visual/feel review';fireSiphonerCorrection='not included';
-  compatibilityGate=[ordered]@{passed=$true;report=$gateReport};dependentBundleReceipt=$dependentReceipt}
+  compatibilityGate=[ordered]@{passed=$true;report=$gateReport};dependentBundleReceipt=$dependentReceipt;postInstallChecks=$postInstallChecks}
  [IO.Directory]::CreateDirectory((Split-Path $output)) | Out-Null
  [IO.File]::WriteAllText($output,($result | ConvertTo-Json -Depth 6)+"`n",[Text.UTF8Encoding]::new($false))
  Copy-Item -LiteralPath $output -Destination (Join-Path $backup 'receipt.json')
