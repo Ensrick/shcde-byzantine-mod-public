@@ -114,6 +114,14 @@ namespace ByzantineArmorerUI
                 return stream.ToArray();
             }
         }
+        // Archive replacement clears the preceding world's stock even if the new
+        // record is invalid. Callers hold the engine lock across both operations.
+        // Load itself remains the failure-atomic parser for independent candidates.
+        internal void LoadReplacingWorld(byte[] data)
+        {
+            Clear();
+            Load(data);
+        }
         internal void Load(byte[] data)
         {
             var next = new MediumState();

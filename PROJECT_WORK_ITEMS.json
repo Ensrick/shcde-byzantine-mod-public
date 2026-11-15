@@ -1144,7 +1144,7 @@
           "title": "Storage/trade/economy UI/save",
           "status": "QA",
           "required": true,
-          "evidence": "Stock/trade/UI implementations or candidates exist.",
+          "evidence": "Stock/trade/UI implementations or candidates exist. 2026-11-14 SOURCE APPLIED / OFFLINE VERIFIED: actual replacement callback preserves fail-clear while direct parser stays atomic; distinct-world racks/all batch phases, malformed/empty and Pre/unload/Post checks pass (2761 to 2768 Medium assertions). Project now uses all 17 declared HintPaths and the framework instead of nested test outputs; the old binding selected SE 2.14.1 instead of installed 2.14.3. Canonical net481 16-source/131-reference build, ABI and callback/Gate IL pass. No schema/import/cutover/install or native-load acceptance change. See runtime/economy/armorer-ui/LOAD_BOUNDARY_VERIFICATION_2026-11-14.md.",
           "acceptance": "Correct native stock/icon/hover, buy/sell and saved stock behavior."
         },
         {

@@ -106,7 +106,7 @@ namespace ByzantineArmorerUI
                     lock (Gate) State.RemoveWorker((int)a.UnitId);
                 }));
                 if (!ModSaveDataAPI.Instance.RegisterModDataHandler("ByzantineMediumEconomy", _ => { lock (Gate) { PruneRacks(); return State.Save(); } },
-                    (bytes, _) => { lock (Gate) { State.Clear(); State.Load(bytes); } }, () => { lock (Gate) State.Clear(); }))
+                    (bytes, _) => { lock (Gate) { State.LoadReplacingWorld(bytes); } }, () => { lock (Gate) State.Clear(); }))
                     throw new InvalidOperationException("Medium economy save handler already registered.");
                 saveRegistered = true;
                 Ready = true;

@@ -12,6 +12,7 @@ internal static class MediumChecks
     internal static void Run()
     {
         ReadyAdoptionFailureChecks();
+        WorldLoadReplacementChecks();
         var fresh = new MediumState();
         var emptyArmory = new RackSpace(1, new ArmorerIdentity(1, 1), 0);
         int startingGold = 30;
@@ -89,6 +90,62 @@ internal static class MediumChecks
         }
         Console.WriteLine($"Medium economy checks passed: {checks}. Native hooks and rendered UI still require in-game validation.");
     }
+    private static MediumState WorldState(int firstSlot, uint firstGlobal, byte owner)
+    {
+        var state = new MediumState();
+        state.Set(new RackSpace(firstSlot, new ArmorerIdentity(firstGlobal, owner), 0), 4);
+        state.Set(new RackSpace(firstSlot + 1, new ArmorerIdentity(firstGlobal + 1, owner), 0), 9);
+        var phases = new[] { BatchPhase.Forging, BatchPhase.Ready, BatchPhase.Carrying };
+        for (int i = 0; i < phases.Length; i++)
+        {
+            uint worker = firstGlobal + 200 + (uint)i;
+            state.Batches.Add(worker, new MediumBatch
+            {
+                WorkerSlot = firstSlot + 20 + i, WorkerGlobal = worker,
+                WorkshopSlot = firstSlot + 10 + i,
+                Workshop = new ArmorerIdentity(firstGlobal + 100 + (uint)i, owner),
+                Phase = phases[i], Yield = i + 1, Carried = phases[i] == BatchPhase.Carrying ? 7 : 0
+            });
+        }
+        return state;
+    }
+    private static void WorldLoadReplacementChecks()
+    {
+        // These call the same boundary used by the registered archive callback,
+        // rather than reproducing its clear/load policy in the fixture.
+        var state = WorldState(1, 1000, 1);
+        byte[] worldA = state.Save();
+        byte[] worldB = WorldState(101, 2000, 2).Save();
+        state.LoadReplacingWorld(worldB);
+        Check(worldB.SequenceEqual(state.Save()) && state.Racks.Count == 2 && state.Batches.Count == 3 &&
+            !state.Racks.ContainsKey(1) && !state.Racks.ContainsKey(2) &&
+            !state.Batches.ContainsKey(1200) && !state.Batches.ContainsKey(1201) && !state.Batches.ContainsKey(1202),
+            "Valid replacement preserves every world-B rack and batch phase without world-A identities.");
+
+        state.Load(worldA);
+        bool rejected = false;
+        try { state.LoadReplacingWorld(worldB.Take(worldB.Length - 1).ToArray()); }
+        catch (Exception ex) when (ex is IOException || ex is InvalidDataException) { rejected = true; }
+        Check(rejected && state.Racks.Count == 0 && state.Batches.Count == 0,
+            "Invalid world-B replacement clears prior-world racks and all batch phases before reporting failure.");
+
+        state.Load(worldA);
+        state.LoadReplacingWorld(worldB); // Incoming archive delivery at load Pre.
+        Check(worldB.SequenceEqual(state.Save()), "Load Pre installs the complete incoming Medium record.");
+        state.Clear(); // The existing registered unload callback.
+        Check(state.Racks.Count == 0 && state.Batches.Count == 0, "Unload clears incoming and prior-world state.");
+        state.LoadReplacingWorld(worldB); // Repeated incoming delivery at load Post.
+        Check(worldB.SequenceEqual(state.Save()) && state.Racks.Count == 2 && state.Batches.Count == 3,
+            "Load Post restores the complete world-B record exactly once after intervening unload.");
+
+        foreach (byte[] absent in new[] { null, Array.Empty<byte>() })
+        {
+            state.Load(worldA); state.LoadReplacingWorld(absent);
+            Check(state.Racks.Count == 0 && state.Batches.Count == 0,
+                "Null or empty replacement retains the existing empty-world behavior.");
+        }
+    }
+
     // Controlled Dictionary comparer failure; no real OOM or native code.
     private sealed class FailingReadyComparer : IEqualityComparer<uint>
     {

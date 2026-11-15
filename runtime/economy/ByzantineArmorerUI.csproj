@@ -7,6 +7,8 @@
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
     <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
     <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+    <!-- Use declared game HintPaths and the selected framework to prevent ambient output selection. -->
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory}</AssemblySearchPaths>
   </PropertyGroup>
   <ItemGroup><Compile Include="armorer-ui\*.cs" /></ItemGroup>
   <ItemGroup>
