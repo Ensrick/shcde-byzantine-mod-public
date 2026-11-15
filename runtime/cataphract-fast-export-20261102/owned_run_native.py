@@ -116,9 +116,13 @@ class Native:
         READ and DELETE sharing permit a later replacement; WRITE sharing is
         deliberately absent. Identity/size/mtime belong to the one held version,
         not whichever version occupies its pathname after the read. Only an
-        open-time ERROR_SHARING_VIOLATION (32), before a handle is acquired, may
-        retry: at most three opens, with 1 ms pauses and a 20 ms retry-admission
-        window from the first sharing failure. An OS call/scheduler is not
+        open-time ERROR_FILE_NOT_FOUND (2) or ERROR_SHARING_VIOLATION (32),
+        before a handle is acquired, may retry: at most three opens total,
+        including mixed errors, with 1 ms pauses and a 20 ms retry-admission
+        window from the first acquisition failure. Missing bytes are never a
+        snapshot: success still requires one real held version. A retry may see
+        a later publication; the caller validates its exact identity, sequence
+        and original freshness/progress budgets. An OS call/scheduler is not
         preempted by that window. The caller must still charge actual completion
         time against its original pulse freshness, progress and live deadlines.
         No freshness/progress credit or JSON interpretation occurs here. Every
@@ -132,12 +136,12 @@ class Native:
         require(stat.S_ISDIR(parent.st_mode) and not getattr(parent, 'st_file_attributes', 0) & 0x400,
                 'Owned snapshot parent must be an ordinary directory')
         parent_identity = parent.st_dev, parent.st_ino
-        sharing_started = None
+        acquisition_started = None
         for attempt in range(3):
-            if sharing_started is not None:
-                elapsed = time.perf_counter() - sharing_started
+            if acquisition_started is not None:
+                elapsed = time.perf_counter() - acquisition_started
                 if not 0 <= elapsed < .020:
-                    failure.add_note('Owned atomic snapshot sharing retry window expired; no progress credit')
+                    failure.add_note('Owned atomic snapshot acquisition retry window expired; no progress credit')
                     raise failure
             C.set_last_error(0)
             # GENERIC_READ; FILE_SHARE_READ|FILE_SHARE_DELETE; OPEN_EXISTING;
@@ -148,10 +152,10 @@ class Native:
                 break
             failure = C.WinError(error)
             failure.add_note('Owned atomic snapshot open: '+str(path)+' (Win32='+str(error)+')')
-            if error != 32 or attempt == 2:
+            if error not in (2, 32) or attempt == 2:
                 raise failure
-            if sharing_started is None:
-                sharing_started = time.perf_counter()
+            if acquisition_started is None:
+                acquisition_started = time.perf_counter()
             time.sleep(.001)
         primary = None
         try:
