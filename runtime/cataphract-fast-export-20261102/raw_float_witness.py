@@ -113,7 +113,7 @@ class RawFloatWitness:
     packet, or one of 16 fixed samples, never a Python per-pixel loop.
     """
     def __init__(self, np, contract, *, label, encoder, encode_function,
-                 quantize_function, decode_function, expected_plan_hash=None):
+                 quantize_function, decode_function, expected_plan_hash=None, film_observer=None):
         need(type(label) is str and 0 < len(label) <= 32, "Bounded capture label")
         need(type(encoder) is functools.partial and encoder.func is encode_function
              and encoder.args == () and encoder.keywords == {"original_facing_groups": True},
@@ -132,6 +132,9 @@ class RawFloatWitness:
         source_of(decode_function, "native_packet_read.py")
         need(encode_function.__globals__["quantize_depth_mm"] is quantize_function
              and encode_function.__globals__["np"] is np, "Actual helper/NumPy identity")
+        need(film_observer is None or callable(film_observer), "Optional scalar film observer")
+        self._film_observer = film_observer
+        self._film_ends = []
         self.np, self.contract, self.label = np, contract, label
         self._encode, self._quantize, self._decode = encode_function, quantize_function, decode_function
         self._binding_encoder = encoder
@@ -174,11 +177,47 @@ class RawFloatWitness:
             placements.append((entry, px, py, box, 100.0 * slot))
             self._fifo.append((part, 0, face))
         self._plans.append((plan.width, plan.height, tuple(placements)))
+        self._film_ends.append(len(self._fifo))
         if len(self._plans) == 24:
             need(len(self._fifo) == 592 and len(set(self._fifo)) == 592, "Exactly592 jobs")
             self._plan_hash = hashlib.sha256(bounded_json(self._plans).encode()).hexdigest()
             need(self._expected_plan_hash is None or self._plan_hash == self._expected_plan_hash,
                  "Repeat full-plan/box/offset identity changed before staging")
+
+    def scalar_observation(self, through_film=None):
+        """Detached diagnostics only; neither queue closure nor capture completion.
+
+        A checkpoint filters out any later raw rows exposed by pipelining. The
+        terminal caller may retain all available rows, including incomplete ones.
+        No array, packet, queue or exception/traceback object is returned.
+        """
+        need(threading.get_ident() == self._owner, "Scalar observation owner required")
+        need(through_film is None or through_film in (2, 10), "Tapped film boundary only")
+        rows, packets = [], {}
+        for part in PARTS:
+            film = 2 if self._keys.index(part) < GROUPS[0][1] else 10
+            if through_film is not None and film > through_film:
+                continue
+            rows.extend(self._rows[part, tap] for tap in range(4) if (part, tap) in self._rows)
+            key = (part, 0, 2)
+            if key in self._packets:
+                packets["/".join(map(str, key))] = self._packets[key]
+        value = dict(schema="cat-raw-float-scalar-witness/1", complete=False,
+            synthetic=self._synthetic, label=self.label, through_film=through_film,
+            raw_observer_calls=self._raw_index, normalized_submit_calls=self._sent,
+            packet_sink_calls=self._written, plan_sha256=self._plan_hash,
+            rows=rows, target_packet_sha256=packets, retained_full_fields=False,
+            authorizes_completion=False, quality_credit=False, export_phase_committed=False)
+        # Reuse the witness's bounded scalar serializer and detach mutable rows.
+        return json.loads(bounded_json(value, TARGET_STATE_CAP))
+
+    def _observe_completed_film(self):
+        # FIFO sink callbacks run on the owner. Call only AFTER this packet's
+        # validation; do not drain the queue or alter asynchronous overlap.
+        if self._film_observer is not None:
+            for index in (2, 10):
+                if self._written == self._film_ends[index]:
+                    self._film_observer(index, self.scalar_observation(index))
 
     def raw(self, index, plan, boxes, fields):
         self._check()
@@ -258,6 +297,7 @@ class RawFloatWitness:
         need(self._written < self._sent and identity == self._fifo[self._written], "Real FIFO sink order")
         self._written += 1
         if identity[2] != 2 or identity[0] not in PARTS:
+            self._observe_completed_film()
             return
         need(identity not in self._packets and type(packet) is bytes and 16 <= len(packet) <= PACKET_CAP,
              "Four unique bounded immutable target packets")
@@ -278,6 +318,7 @@ class RawFloatWitness:
             need(actual == expected, "Actual queued packet words differ from original float32 witness")
             row["encoded_five_half_words_and_mm"] = list(struct.unpack("<6H", actual))
         self._packets[identity] = hashlib.sha256(packet).hexdigest()
+        self._observe_completed_film()
 
     def run(self, boundary, pipeline_type):
         need(threading.get_ident() == self._owner and not self._started and not self._closed,

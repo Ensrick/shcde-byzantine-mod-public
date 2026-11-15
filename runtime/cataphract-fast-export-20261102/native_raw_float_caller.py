@@ -176,6 +176,41 @@ class RawFloatPhase:
             stream.flush()
             os.fsync(stream.fileno())
 
+    def _record_scalar_observation(self, stage, observation, state_rows, error=None):
+        """Fresh diagnostic journal; never a heartbeat, receipt or retry authority.
+
+        Film files contain only successfully consumed scalar prefixes. A Python
+        exception can produce a terminal file after the pipeline unwinds; abrupt
+        process termination can leave only the already flushed film files.
+        """
+        need(stage in ("film_02", "film_10", "exception"), "Fixed scalar observation stage")
+        self.witness_module.bounded_json(state_rows, 64 * 1024)
+        value = dict(schema="cat-raw-float-scalar-observation/1", state="UNQUALIFIED",
+            stage=stage, capture_label=self.spec["captureLabel"], source_ref=self.spec["sourceRef"],
+            hold_sha256=self._hold_sha, scalar_witness=observation, target_film_state=state_rows,
+            primary_exception_type=type(error).__name__[:128] if error is not None else None,
+            authorizes_completion=False, quality_credit=False, export_phase_committed=False,
+            caller_resources_closed=False, parent_completion_proof_required=True)
+        encoded = self.witness_module.bounded_json(value, 128 * 1024 - 2).encode("utf-8") + b"\r\n"
+        output = self.attempt / ("UNQUALIFIED_RAW_FLOAT_" + self.spec["captureLabel"] + "_" + stage + ".json")
+        need(not output.exists() and output.resolve().parent == self.attempt,
+             "Fresh owned scalar observation required")
+        with output.open("xb") as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def _record_scalar_failure(self, probe, state_rows, error):
+        # The probe's context has already joined/aborted. Diagnostic IO must not
+        # replace the primary error or interfere with the owner's cleanup.
+        try:
+            self._record_scalar_observation("exception", probe.scalar_observation(), state_rows, error)
+        except BaseException as diagnostic:
+            try:
+                error.add_note("Unqualified scalar observation failed: " + type(diagnostic).__name__)
+            except BaseException:
+                pass
+
     def _validate_source_boundary(self, stage, before, after, state_rows, report):
         # Write first, even for invalid records. Preserve the original validation
         # exception when diagnostic IO also fails; otherwise IO failure is fatal.
@@ -234,10 +269,12 @@ class RawFloatPhase:
                                  'A1 target film settings/matrices differ from closed A0')
                     raw(index, plan, boxes, fields)
                 return base.stream(consume, observe, preflight)
+        def observe_film(index, observation):
+            caller._record_scalar_observation("film_" + str(index).zfill(2), observation, state_rows)
         probe = module.RawFloatWitness(self.np, self.contract, label=self.spec["captureLabel"],
             encoder=self.encoder, encode_function=self.encode_function,
             quantize_function=self.quantize_function, decode_function=self.decode_function,
-            expected_plan_hash=self.spec["expectedPlanSha256"])
+            expected_plan_hash=self.spec["expectedPlanSha256"], film_observer=observe_film)
         try:
             report = probe.run(StateBoundary(), self.pipeline_type)
             self._check()
@@ -258,6 +295,7 @@ class RawFloatPhase:
         except RawCaptureRecorded:
             raise
         except BaseException as error:
+            self._record_scalar_failure(probe, state_rows, error)
             # Existing utility releases finished callback traceback buffers; it
             # does not replace the original exception or original owner cleanup.
             self.pipeline_type._clear_worker_frames(error)
