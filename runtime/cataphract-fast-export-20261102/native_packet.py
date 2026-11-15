@@ -38,10 +38,13 @@ def encode(rgba, depth, team, origin=(0, 0), *, compression_level=6, original_fa
     assert rgba[:, :, 3].max() <= 1.001 and team.min() >= 0 and np.max(team-rgba[:, :, 3]) <= .002
 
     active = rgba[:, :, 3] > 0
-    yy, xx = np.nonzero(active)
-    assert len(xx), "Empty source component"
-    x, y = int(xx.min()), int(yy.min())
-    right, bottom = int(xx.max()+1), int(yy.max()+1)
+    # Only bounds are needed; retain row/column indices rather than one pair
+    # of int64 coordinates for every covered pixel.
+    rows = np.flatnonzero(active.any(axis=1))
+    columns = np.flatnonzero(active.any(axis=0))
+    assert len(columns), "Empty source component"
+    x, y = int(columns[0]), int(rows[0])
+    right, bottom = int(columns[-1]+1), int(rows[-1]+1)
     colours = rgba[y:bottom, x:right]
     cropped_depth = depth[y:bottom, x:right]
     cropped_team = team[y:bottom, x:right]
@@ -61,7 +64,8 @@ def encode(rgba, depth, team, origin=(0, 0), *, compression_level=6, original_fa
     pixels["depth"][covered] = quantize_depth_mm(cropped_depth[covered], original_facing_groups=original_facing_groups)
 
     compressor = zlib.compressobj(compression_level, zlib.DEFLATED, -15)
-    raw = pixels.tobytes()
+    # pixels is an owned C-contiguous array; zlib consumes this view synchronously.
+    raw = memoryview(pixels).cast("B")
     packet = (struct.pack("<4s6H", b"CLY1", width, height, x, y, 2, 0)
               + compressor.compress(raw)+compressor.flush())
     return packet, dict(x=x, y=y, width=width, height=height, bytes=len(packet),
