@@ -3,14 +3,28 @@ import ast
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 import threading
 from types import ModuleType, SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
+# Explicit source selection lets the same existing suite compare old production
+# and a private assembly postimage; it grants no native or constructor authority.
+for option in ("--production-source", "--assembly-source", "--pool-source"):
+    if option in sys.argv:
+        at = sys.argv.index(option)
+        value = Path(sys.argv[at + 1]).resolve()
+        if option == "--production-source": HERE = value
+        elif option == "--assembly-source": assembly_source = value
+        else: pool_source = value
+        del sys.argv[at:at + 2]
 ROOT = HERE.parents[1]
+ASSEMBLY = globals().get("assembly_source", HERE / "assembly_probe.py")
+POOL = globals().get("pool_source", HERE / "hybrid_batch.py")
 spec = importlib.util.spec_from_file_location("guard_cache_subject", HERE / "guard_cache.py")
 subject = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(subject)
@@ -208,6 +222,125 @@ class GuardCacheTests(unittest.TestCase):
             with bad: self.fail("invalid identity entered")
         self.assertIs(self.native.sha_image, self.original)
         with self.scope(): self.native.sha_image(Image())
+
+
+def actual_guard_capture(native, image):
+    """Actual full/native/Session verify bodies, existing fake Image RNA only.
+
+    Constructor, Blender Main, object lookup and source-file SHA are explicit fake
+    boundaries. Graph serialization, image SHA, eviction and memo are actual code.
+    """
+    def method(path, owner, name, namespace):
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
+        node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == owner)
+        body = next(n for n in node.body if isinstance(n, ast.FunctionDef) and n.name == name)
+        module = ModuleType("actual_guard_" + owner)
+        module.__dict__.update(namespace)
+        exec(compile(ast.Module(body=[body], type_ignores=[]), str(path), "exec"), module.__dict__)
+        return module.__dict__[name]
+    scene = NS(name="Source", as_pointer=lambda: 123)
+    mats = {name: material(image) for name in ("First", "Second")}
+    native.bpy = NS(data=NS(filepath="source.blend", scenes=[scene], materials=mats,
+        objects={"Cataphract_Varangian_Gloved_Hands_R2": NS()}))
+    expected = {name: native.graph(mat) for name, mat in mats.items()}
+    source_calls = []
+    native.sha = lambda path: source_calls.append(path) or "e" * 64
+    session_verify = method(ROOT / "art/cataphract/production/full_variants_20261028/loadout.py",
+        "Session", "verify", dict(n=native, bpy=native.bpy, R=ROOT,
+            sf=NS(coord=lambda hand: NS(tolist=lambda: []))))
+    Session = type("ActualSessionGuard", (), {"verify": session_verify})
+    session = Session()
+    session.geometry, session.actions = {}, {}
+    session.source_graphs, session.finger = expected, native.c.digest([])
+    session.item = dict(scene="unused.blend", sha256="e" * 64)
+    native_verify = method(ROOT / "art/cataphract/production/full_variants_20261028/capture.py",
+        "Capture", "verify", {})
+    Original = type("ActualNativeGuard", (), {"verify": native_verify})
+    cache = NS(frozen=NS(n=native), policy=policy, Images=Images)
+    staged = NS(native=Original, efficient=NS(speed_capture=NS(cache=cache)), StagedNativeCapture=object)
+    tree = ast.parse(ASSEMBLY.read_text(encoding="utf-8-sig"), filename=str(ASSEMBLY))
+    factory = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "full_capture_class")
+    module = ModuleType("actual_full_guard_factory")
+    with patch.dict(sys.modules, {"guard_cache": subject}):
+        exec(compile(ast.Module(body=[factory], type_ignores=[]), str(ASSEMBLY), "exec"), module.__dict__)
+        # Evaluate only the existing production class's factory base expression,
+        # not the Blender module or pooled renderer implementation.
+        pool = ast.parse(POOL.read_text(encoding="utf-8-sig"), filename=str(POOL))
+        owner = next(n for n in pool.body if isinstance(n, ast.ClassDef) and n.name == "FullHybridFaceBatchCapture")
+        factory_call = owner.bases[1]
+        Full = eval(compile(ast.Expression(body=factory_call), str(POOL), "eval"),
+            dict(full_capture_class=module.full_capture_class, staged=staged))
+    module.fixture_staged = staged
+    capture = object.__new__(Full)
+    capture._image_reports, capture.session = [], session
+    capture.maximum, capture.item = 0., session.item
+    capture.native_cfg, capture.coordinates, capture.rows = {"canvas": {"width": 384}}, {}, []
+    image.has_data = False
+    image.decodes = image.evictions = 0
+    return capture, Full, source_calls, module, scene
+
+
+class FullProductionGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.native, self.image = actual_native_helpers(), Image()
+        self.original = self.native.sha_image
+        self.capture, self.Full, self.source_calls, self.factory_module, self.scene = actual_guard_capture(self.native, self.image)
+
+    def test_actual_full_guard_reuses_shared_image_and_keeps_logical_eviction_calls(self):
+        result = self.capture.verify()
+        self.assertTrue(result["original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged"])
+        self.assertEqual(self.image.decodes, 1, "Full production guard must hash each shared Image once")
+        row = self.capture._image_reports[-1]
+        self.assertEqual(row["original_hash_calls"], 6)
+        self.assertEqual((row["image_hash_memo"]["logical_hash_calls"], row["image_hash_memo"]["original_hash_calls"]), (6, 1))
+        self.assertEqual(row["image_hash_memo"]["retained_image_references"], 0)
+        self.assertEqual(self.image.evictions, 1)
+        self.assertIs(self.native.sha_image, self.original)
+        self.assertEqual(len(self.source_calls), 1)
+
+    def test_next_full_guard_rehashes_changed_payload_and_preserves_original_refusal(self):
+        self.capture.verify()
+        self.image.packed_file.data = b"changed between guards"
+        with self.assertRaisesRegex(AssertionError, "shader graph changed"):
+            self.capture.verify()
+        self.assertEqual(self.image.decodes, 2)
+        self.assertIs(self.native.sha_image, self.original)
+        # A failed guard never appends a successful image-scope report.
+        self.assertEqual(len(self.capture._image_reports), 1)
+        self.assertIsNone(subject._active.get(id(self.native)))
+
+    def test_exception_unwinds_both_scopes_without_replacing_primary(self):
+        primary = ValueError("actual hash failure")
+        def fail(image): raise primary
+        self.native.sha_image = fail
+        try:
+            self.capture.verify()
+        except BaseException as error:
+            self.assertIs(error, primary)
+        else:
+            self.fail("Original source hash failure was swallowed")
+        self.assertIs(self.native.sha_image, fail)
+        self.assertIsNone(subject._active.get(id(self.native)))
+        self.assertEqual(self.capture._image_reports, [])
+
+    def test_existing_memo_guard_diagnostic_does_not_nest_full_scope(self):
+        tree = ast.parse(ASSEMBLY.read_text(encoding="utf-8-sig"), filename=str(ASSEMBLY))
+        main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main")
+        verify = next(n for n in main.body if isinstance(n, ast.FunctionDef) and n.name == "verify")
+        with patch.dict(sys.modules, {"guard_cache": subject}):
+            Full = self.factory_module.full_capture_class(self.factory_module.fixture_staged)
+        standalone = object.__new__(Full)
+        standalone.__dict__.update(self.capture.__dict__)
+        namespace = dict(args=NS(memo_guards=True), Full=Full,
+            ReadOnlyImageHashScope=subject.ReadOnlyImageHashScope, loadout=NS(n=self.native),
+            identity=lambda: ("source.blend", ((self.scene.name, self.scene.as_pointer()),)))
+        exec(compile(ast.Module(body=[verify], type_ignores=[]), str(ASSEMBLY), "exec"), namespace)
+        result = namespace["verify"](standalone)
+        self.assertNotIn("image_hash_memo", standalone._image_reports[-1])
+        self.assertTrue(result["memo_enabled"])
+        self.assertEqual(result["memo"]["original_hash_calls"], 1)
+        self.assertEqual(self.image.decodes, 1)
+        self.assertIs(self.native.sha_image, self.original)
 
 
 if __name__ == "__main__": unittest.main()

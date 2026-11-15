@@ -1028,7 +1028,7 @@ class HybridFaceBatchCapture(_Pool, SelectiveCapture):
     """Initial explicitly selected ten-context source, no eager tile staging."""
 
 
-class FullHybridFaceBatchCapture(_Pool, full_capture_class(staged)):
+class FullHybridFaceBatchCapture(_Pool, full_capture_class(staged, memo_guard_images=True)):
     """Original full constructor,74 render contexts plus shadow metadata."""
     full_source = True
 

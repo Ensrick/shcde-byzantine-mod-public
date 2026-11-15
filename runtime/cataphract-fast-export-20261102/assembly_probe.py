@@ -88,8 +88,11 @@ def shadow_catalog():
     return extra, shadows
 
 
-def full_capture_class(staged):
+def full_capture_class(staged, *, memo_guard_images=False):
     """Call the original constructor AND original snapshot, never tiled staging."""
+    if type(memo_guard_images) is not bool:
+        raise TypeError("Explicit boolean image-guard reuse policy required")
+    from guard_cache import ReadOnlyImageHashScope
     native = staged.native
     cache = staged.efficient.speed_capture.cache
     n = cache.frozen.n
@@ -108,9 +111,20 @@ def full_capture_class(staged):
             return native.snapshot(self, frame)
 
         def verify(self):
-            with cache.policy.ScopedImageBuffers(n, cache.Images) as scope:
-                result = native.verify(self)
-            self._image_reports.append(dict(stage="source-close", **scope.report()))
+            if not memo_guard_images:
+                with cache.policy.ScopedImageBuffers(n, cache.Images) as scope:
+                    result = native.verify(self)
+                self._image_reports.append(dict(stage="source-close", **scope.report()))
+                return result
+            # Only the production pool opts in. Standalone probes retain their
+            # existing external memo scopes and the factory's original default.
+            identity = lambda: (n.bpy.data.filepath,
+                tuple((scene.name, scene.as_pointer()) for scene in n.bpy.data.scenes))
+            with ReadOnlyImageHashScope(n, scene_identity=identity) as memo:
+                with cache.policy.ScopedImageBuffers(n, cache.Images) as scope:
+                    result = native.verify(self)
+            self._image_reports.append(dict(stage="source-close", **scope.report(),
+                image_hash_memo=memo.report()))
             return result
 
     return FullInventoryCapture

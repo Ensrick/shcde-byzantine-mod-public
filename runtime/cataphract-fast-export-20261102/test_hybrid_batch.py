@@ -259,11 +259,17 @@ collections.new = Collection
 tiled = NS(tile_material=lambda cap, key, material: (material, None), restore_single=restore_single)
 staged = NS(StagedNativeCapture=Stage,
             efficient=NS(speed_capture=NS(cache=NS(frozen=NS(TiledCapture=tiled)))))
+def full_guard_boundary(_, *, memo_guard_images=False):
+    if memo_guard_images is not True:
+        raise AssertionError("Full production pool must opt into scoped image guard reuse")
+    return FullSource
+
+
 spec = importlib.util.spec_from_file_location("bounded_pool_under_test", HERE/"hybrid_batch.py")
 pool = importlib.util.module_from_spec(spec)
 with patch.dict(sys.modules, {"bpy": fake_bpy, "mathutils": NS(Matrix=FakeMatrix),
     "view_batch": view, "selective": NS(SelectiveCapture=Source, staged=staged),
-    "assembly_probe": NS(full_capture_class=lambda _: FullSource), "native_mask": NS(copy_mask=lambda m: None)}):
+    "assembly_probe": NS(full_capture_class=full_guard_boundary), "native_mask": NS(copy_mask=lambda m: None)}):
     spec.loader.exec_module(pool)
 
 

@@ -34,10 +34,16 @@ def load(name, path):
 PLANNER_PATH = HERE / 'original_facing_group.py'
 assert PLANNER_PATH.resolve() == FAST/'original_facing_group.py'
 planner = load("original_facing_group", PLANNER_PATH)
+def full_guard_boundary(_, *, memo_guard_images=False):
+    if memo_guard_images is not True:
+        raise AssertionError("Full production pool must opt into scoped image guard reuse")
+    return base.FullSource
+
+
 FAKES = {"bpy": base.fake_bpy, "mathutils": base.NS(Matrix=base.FakeMatrix),
     "view_batch": base.view,
     "selective": base.NS(SelectiveCapture=base.Source, staged=base.staged),
-    "assembly_probe": base.NS(full_capture_class=lambda _: base.FullSource),
+    "assembly_probe": base.NS(full_capture_class=full_guard_boundary),
     "native_mask": base.NS(copy_mask=lambda material: None),
     "original_facing_group": planner}
 with patch.dict(sys.modules, FAKES):
