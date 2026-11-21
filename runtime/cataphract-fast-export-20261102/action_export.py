@@ -326,12 +326,15 @@ class MetadataFinalizer:
     def __init__(self,option,path,*,images_factory=None):
         self.option,self.path,self.finished,self.report=option,path,False,None
         self.images_factory,self.images,self.image_report=images_factory,None,None
+        self.image_begin_report=None
 
     def begin_images(self,capture):
         if self.images_factory is not None:
             need(self.images is None,'Qualified metadata image bookend is single-use')
             self.images=self.images_factory(capture)
-            self.images.begin_bookend()
+            # Keep the existing once-only fingerprint report for attribution;
+            # collecting diagnostics must not trigger another image inventory.
+            self.image_begin_report=self.images.begin_bookend()
 
     def finish_images(self):
         if self.images is not None and self.image_report is None:
@@ -583,7 +586,10 @@ class ActionExporter:
             save(self.attempt/'RESUME.json',dict(progress=pin(self.folder/'progress.json') if old else None,
                  recipe=pin(self.folder/'recipe.json'),prefixes=before),exclusive=True)
             capture=self.capture_factory(json.loads(json.dumps(self.item)))
-            if self.metadata_finish is not None:self.metadata_finish.begin_images(capture)
+            if self.metadata_finish is not None:
+                self.metadata_finish.begin_images(capture)
+                if self.metadata_finish.image_begin_report is not None:
+                    result['qualified_metadata_images_begin']=self.metadata_finish.image_begin_report
             shadow=self.shadow_factory()
             self.verify_inputs('after-construction');guard=self._guard(capture)
             if self.previous_policy is not None:

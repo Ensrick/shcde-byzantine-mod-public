@@ -61,13 +61,17 @@ class Tests(unittest.TestCase):
     def test_finish_after_original_closed_resources_and_final_inputs_before_credit(self):
         option=self.option();native,Images,prior=self.active(option)
         value=self.exporter();events=[];owner=self
+        begin_report=dict(initial_image_count=3,packed_image_count=2,node_binding_trees=4,
+            unknown_graphs=[],graph_inventory=dict(nodes=17),packed_payload_bytes_hashed=987654,
+            seconds=12.375,scope='fixture once-only constructor inventory')
         class Finalizer(subject.MetadataFinalizer):
             def __call__(self):
                 owner.assertEqual(owner.stages[-1],'final-close');owner.assert_closed_resources()
                 owner.assertFalse((owner.folder/'progress.json').exists());events.append('metadata.finish')
                 return super().__call__()
         class Bookend:
-            def begin_bookend(self):events.append('images.begin')
+            def begin_bookend(self):
+                events.append('images.begin');return begin_report
             def finish_bookend(self):
                 owner.assertFalse(owner.captures[0].closed);events.append('images.finish')
                 return dict(preserved=True)
@@ -80,6 +84,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(subject.read(self.folder/'progress.json')['phases_done'],1)
         self.assertEqual(subject.MetadataFinalizer.__call__(finalizer),result['qualified_metadata'])
         self.assertEqual(len(option.bookends),2)
+        self.assertIs(finalizer.image_begin_report,begin_report)
+        self.assertIs(result['qualified_metadata_images_begin'],begin_report)
+        self.assertEqual(subject.read(value.attempt/'END.json')['qualified_metadata_images_begin'],begin_report)
+        baseline_bank=self.root/'baseline-bank'
+        self.assertTrue(self.exporter(bank=baseline_bank).run(1)['complete'])
+        baseline_folder=baseline_bank/self.item['action']
+        self.assertEqual({p.name:p.read_bytes() for p in self.folder.glob('*.partial')},
+                         {p.name:p.read_bytes() for p in baseline_folder.glob('*.partial')})
 
     def assert_closed_resources(self):
         self.assertTrue(all(c.closed for c in self.captures));self.assertTrue(all(c.closed for c in self.clients))
@@ -105,15 +117,27 @@ class Tests(unittest.TestCase):
         with patch.object(metadata_option,'MetadataOption',side_effect=AssertionError('default must stay off')):
             result=self.exporter().run(1)
         self.assertTrue(result['complete']);self.assertNotIn('qualified_metadata',result)
+        self.assertNotIn('qualified_metadata_images_begin',result)
+
+    def test_legacy_metadata_without_image_factory_keeps_completion_and_result_shape(self):
+        option=self.option();native,Images,prior=self.active(option)
+        value=self.exporter();value.metadata_finish=subject.MetadataFinalizer(option,self.outputs/'metadata.json')
+        result=value.run(1)
+        self.assertTrue(result['complete']);self.assertNotIn('qualified_metadata_images_begin',result)
+        self.assertIsNone(result['qualified_metadata_images'])
+        self.assertEqual((native.sha_image,Images.image),prior);self.assert_closed()
 
     def test_image_bookend_failure_restores_helpers_but_withholds_credit(self):
         option=self.option();native,Images,prior=self.active(option)
-        manager=NS(begin_bookend=lambda:None,finish_bookend=lambda:dict(preserved=False))
+        begin_report=dict(seconds=4.125,packed_payload_bytes_hashed=1234,graph_inventory=dict(nodes=6))
+        manager=NS(begin_bookend=lambda:begin_report,finish_bookend=lambda:dict(preserved=False))
         value=self.exporter();value.metadata_finish=subject.MetadataFinalizer(option,self.outputs/'metadata.json',
             images_factory=lambda cap:manager)
         with self.assertRaisesRegex(RuntimeError,'qualified_metadata_images'):value.run(1)
         self.assertEqual((native.sha_image,Images.image),prior);self.assert_closed()
         self.assertFalse((self.folder/'progress.json').exists())
+        end=subject.read(value.attempt/'END.json')
+        self.assertFalse(end['complete']);self.assertEqual(end['qualified_metadata_images_begin'],begin_report)
 
     def test_actual_main_activation_argument_binding_and_primary_cleanup_failure(self):
         main=next(n for n in ast.parse((DIRECTORY/'action_export.py').read_bytes()).body
