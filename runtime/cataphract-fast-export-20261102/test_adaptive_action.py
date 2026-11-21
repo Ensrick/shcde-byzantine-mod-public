@@ -240,7 +240,11 @@ class AdaptiveTests(unittest.TestCase):
                        pressureGateSha256=subject.sha(FAST/'pressure_gate.py'))
         record=dict(stage='adaptive-export-phase',schema='cat-adaptive-export-phase-work-envelope/1')
         hold=dict(workEnvelope=record,adaptiveMemory=authority,cyclesConcurrentStatesFactor='0.25')
-        safety=NS(require_released_hold=lambda:hold,
+        # This fake covers the default HOLD path, never one-A0 capture authority.
+        def released_hold(authority=None):
+            self.assertIsNone(authority,'Fake default HOLD authority must be None')
+            return hold
+        safety=NS(require_released_hold=released_hold,
                   load_work_envelope=lambda value:NS(validate_pilot=lambda *a,**k:calls.append((a,k))))
         with patch.dict(os.environ,{'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}),patch.dict(sys.modules,resource_safety=safety):
             subject.authorize_cooperative_memory()
@@ -258,7 +262,11 @@ class AdaptiveTests(unittest.TestCase):
                 policySha256=subject.sha(FAST/'adaptive_memory.py'),
                 pressureGateSha256=subject.sha(FAST/'pressure_gate.py')))
         calls=[]
-        safety=NS(require_released_hold=lambda:hold,
+        # This fake covers the default HOLD path, never one-A0 capture authority.
+        def released_hold(authority=None):
+            self.assertIsNone(authority,'Fake default HOLD authority must be None')
+            return hold
+        safety=NS(require_released_hold=released_hold,
             load_work_envelope=lambda value:NS(validate_pilot=lambda *a,**k:calls.append((a,k))))
         return hold,calls,safety
 
