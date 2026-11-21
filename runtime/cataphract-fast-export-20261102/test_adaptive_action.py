@@ -54,7 +54,8 @@ class AdaptiveTests(unittest.TestCase):
         token=self.gate_root/'START.json';token.write_text(json.dumps(dict(schema='cat-fast-pilot-start/1',pid=os.getpid(),
             supervisorPid=os.getppid(),issuedUtc=datetime.now(timezone.utc).isoformat(),
             adaptiveMemory=dict(schema='cat-adaptive-start/1',session='a'*32))),encoding='utf8')
-        self.gate=PressureGate.from_start(token)
+        gate_options={} if self.fixture_output is None else dict(allowed_root=self.fixture_output.work_root)
+        self.gate=PressureGate.from_start(token,**gate_options)
         self.writers=[]
 
     def request(self):
