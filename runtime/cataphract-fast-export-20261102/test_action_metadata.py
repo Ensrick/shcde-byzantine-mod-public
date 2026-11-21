@@ -5,6 +5,7 @@ tests establish orchestration only, not native pixels, current RAM fit or speed.
 """
 import ast
 import builtins
+from contextlib import nullcontext
 import importlib.util
 import json
 import os
@@ -42,7 +43,7 @@ class Tests(unittest.TestCase):
     assert_closed=actions.Tests.assert_closed
 
     def setUp(self):
-        actions.Tests.setUp(self)
+        actions.Tests.setUp(self,action_subject=subject)
         value=patch.object(actions,'subject',subject);value.start();self.addCleanup(value.stop)
 
     def option(self):
@@ -187,7 +188,7 @@ class Tests(unittest.TestCase):
 class MainTests(preflight.ShadowPreflightTests):
     # Run the maintained actual-main fake START/pre-actor boundary against W.
     def setUp(self):
-        super().setUp()
+        super().setUp(action_subject=subject)
         value=patch.object(preflight,'subject',subject);value.start();self.addCleanup(value.stop)
 
     def main(self):
@@ -206,12 +207,20 @@ class MainTests(preflight.ShadowPreflightTests):
         def pin_sources(ref,paths):self.events.append('source-pins');self.paths.extend(paths);return {}
         def execution(*args):self.events.append('execution');return NS()
         token=self.outputs/'start-token'
+        constructor=metadata_option.MetadataOption
+        def metadata_constructor(reference,*,work_root):
+            # Preserve/observe the real main caller's canonical contract, then
+            # inject only this test's already-admitted output authority.
+            self.assertEqual(Path(work_root),subject.ROOT/'_work')
+            return constructor(reference,work_root=self.fixture_output.work_root)
+        metadata_boundary=(patch.object(metadata_option,'MetadataOption',new=metadata_constructor)
+                           if self.fixture_output is not None else nullcontext())
         modules=dict(material_probe=NS(await_start=lambda path:self.events.append('START')),
             pressure_gate=NS(PressureGate=NS(from_start=lambda path:NS(token=token)),
                 _read=lambda path:({'jobCommitLimitBytes':subject.ADAPTIVE_JOB_BYTES},'fake-start')),
             hybrid_batch_probe=NS(pin_sources=pin_sources,source_paths=lambda:[]),
             execution_inputs=NS(ExecutionInputs=execution),shadow_client=NS(ShadowClient=Client))
-        with patch.dict(sys.modules,modules),patch.object(builtins,'__import__',imported), \
+        with patch.dict(sys.modules,modules),patch.object(builtins,'__import__',imported),metadata_boundary, \
              patch.object(subject,'authorize_cooperative_memory',side_effect=lambda **kwargs:self.events.append('authority')):
             subject.main(self.cli())
 
@@ -239,7 +248,7 @@ class AuthorityTests(unittest.TestCase):
     cli=adaptive.AdaptiveTests.cli
 
     def setUp(self):
-        actions.Tests.setUp(self)
+        actions.Tests.setUp(self,action_subject=subject)
         self.oracle=metadata_tests.OptionTests.references(self,self.outputs)
         self.hold,self.calls,self.safety=adaptive.AdaptiveTests.factor_authority(self)
         self.pins=dict(metadataOracle=subject.pin(self.oracle),metadataResult=subject.pin(self.oracle.with_name('RESULT.json')))

@@ -19,8 +19,8 @@ class AssetBoundary(Exception):pass
 class ShadowPreflightTests(unittest.TestCase):
     cli=adaptive.AdaptiveTests.cli
 
-    def setUp(self):
-        actions.Tests.setUp(self)
+    def setUp(self,*,action_subject=None):
+        actions.Tests.setUp(self,action_subject=subject if action_subject is None else action_subject)
         self.events=[];self.runtime_error=None;self.paths=[];self.preflight_args=None
         self.proof=dict(complete=True,closed=True,child_exited_zero=True,ready={'runtime':{'pillow':'12.3.0'}})
 
@@ -78,7 +78,11 @@ class ShadowPreflightTests(unittest.TestCase):
         self.assertNotIn('asset-import',self.events)
 
     def test_runtime_proof_changed_after_admission_refuses_before_capture(self):
-        fixture=actions.Tests('test_guard_or_cleanup_failure_never_publishes_window');fixture.setUp()
+        fixture=actions.Tests('test_guard_or_cleanup_failure_never_publishes_window')
+        if self.fixture_output is not None:
+            # Manual setUp can fail after registering owned patches/resources.
+            self.addCleanup(lambda:self.assertTrue(fixture.doCleanups(),'Owned nested fixture cleanup failed'))
+        fixture.setUp()
         try:
             value=fixture.exporter();path=fixture.outputs/'preflight.json'
             subject.save(path,self.proof);value.provenance['shadow_runtime_preflight']=subject.pin(path)
@@ -86,7 +90,10 @@ class ShadowPreflightTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'provenance pin changed'):value.run(1)
             self.assertEqual(fixture.captures,[])
             self.assertFalse((fixture.folder/'progress.json').exists());fixture.assert_closed()
-        finally:fixture.doCleanups()
+        finally:
+            cleaned=fixture.doCleanups()
+            if self.fixture_output is not None:
+                self.assertTrue(cleaned,'Owned nested fixture cleanup failed')
 
 
 if __name__=='__main__':unittest.main()

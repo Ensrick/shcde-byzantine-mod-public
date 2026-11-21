@@ -6,12 +6,14 @@ the actual PhaseExporter/codec/spool and canonical frozen Writer unchanged.
 """
 import ast
 import copy
+from contextlib import ExitStack
 import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import struct
 import sys
 import tempfile
@@ -33,6 +35,60 @@ CATALOG=subject.read(subject.FROZEN/'inputs.json')
 KEYS=(*native.KEYS,*native.SHADOWS)
 
 
+class FixtureOutput:
+    """Test-process-only output authority; production ROOT/FROZEN stay intact.
+
+    An optional existing ordinary absolute root is supplied by the enclosing
+    owned controller, which remains responsible for resource/volume admission.
+    This fixture owns and removes only its new TemporaryDirectory child. The
+    scoped constants express that child's authority to the real constructors;
+    no production safety predicate is replaced. Tests run serially, with LIFO
+    restoration supporting nested maintained fixtures.
+    """
+    ENV='BYZ_ACTION_FIXTURE_ROOT'
+
+    @classmethod
+    def configured_root(cls):
+        raw=os.environ.get(cls.ENV)
+        if raw is None:return None  # Preserve the legacy setup without I/O.
+        root=Path(raw)
+        if not raw or not root.is_absolute() or '..' in root.parts:
+            raise ValueError(cls.ENV+' requires an absolute existing owned directory')
+        try:
+            for path in (root,*root.parents):
+                info=path.lstat()
+                if not stat.S_ISDIR(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400 or path.is_symlink():
+                    raise ValueError(cls.ENV+' requires ordinary non-reparse directory ancestors')
+            if root.resolve(strict=True)!=root:
+                raise ValueError(cls.ENV+' requires a canonical owned directory')
+        except FileNotFoundError as error:
+            raise ValueError(cls.ENV+' requires an existing owned directory') from error
+        return root
+
+    def __init__(self,owner,root,*action_subjects):
+        temporary=tempfile.TemporaryDirectory(prefix='action-lifecycle-',dir=root)
+        owner.addCleanup(temporary.cleanup)  # Last cleanup, after patches/handles.
+        self.work_root=Path(temporary.name).resolve()
+        if not self.work_root.is_relative_to(root) or self.work_root==root:
+            raise ValueError('Fixture child escaped the declared owned root')
+        self.stack=ExitStack();owner.addCleanup(self.stack.close)
+        self.native=self.work_root/'native';self.fast=self.work_root/'fast'
+        self.native.mkdir();self.fast.mkdir();self.bound=set()
+        for module in action_subjects:self.bind_action(module)
+        # These modules captured WORK separately at import. Bind their existing
+        # constructor authority too, keeping projector/source paths unchanged.
+        for name in ('phase_export','phase_spool'):
+            module=sys.modules.get(name)
+            if module is not None:self.stack.enter_context(patch.object(module,'WORK',self.work_root))
+
+    def bind_action(self,module):
+        if id(module) in self.bound:return
+        for name,value in dict(WORK=self.work_root,NATIVE=self.native,FAST=self.fast,
+                               PROTECTED_BANK=self.native/'bank_measured_pilot_1').items():
+            self.stack.enter_context(patch.object(module,name,value))
+        self.bound.add(id(module))
+
+
 class FinitePhase:
     """Small substitute for native rendering; real canonical Writer remains."""
     def __init__(self,capture,writers,shadow,directory):
@@ -50,14 +106,17 @@ class FinitePhase:
 
 
 class Tests(unittest.TestCase):
-    def setUp(self):
-        parent=subject.NATIVE/'action_driver_tests';parent.mkdir(exist_ok=True)
+    def setUp(self,*,action_subject=None):
+        selected=subject if action_subject is None else action_subject
+        root=FixtureOutput.configured_root();self.fixture_output=None
+        if root is not None:self.fixture_output=FixtureOutput(self,root,subject,selected)
+        parent=selected.NATIVE/'action_driver_tests';parent.mkdir(exist_ok=True)
         temporary=tempfile.TemporaryDirectory(dir=parent);self.addCleanup(temporary.cleanup)
         self.root=Path(temporary.name).resolve();self.bank=self.root/'bank';self.source=self.root/'protected-source'
-        parent=subject.FAST/'action_driver_source/tests';parent.mkdir(parents=True,exist_ok=True)
+        parent=selected.FAST/'action_driver_source/tests';parent.mkdir(parents=True,exist_ok=True)
         temporary=tempfile.TemporaryDirectory(dir=parent);self.addCleanup(temporary.cleanup)
         self.outputs=Path(temporary.name).resolve();self.serial=0
-        self.catalog=copy.deepcopy(CATALOG);self.item=subject.catalog_action(self.catalog,'mace_rest')
+        self.catalog=copy.deepcopy(CATALOG);self.item=selected.catalog_action(self.catalog,'mace_rest')
         self.provenance=dict(source_ref='1'*40,source_files={'test-only-authority':dict(bytes=1,sha256='0'*64)})
         self.captures,self.clients,self.stages=[],[],[]
         self.writer_calls=0
@@ -318,6 +377,43 @@ class Tests(unittest.TestCase):
             subject.main(args)
         action.assert_not_called()
         self.assertFalse(self.bank.exists())
+
+
+class FixtureOutputTests(unittest.TestCase):
+    """Opt-in boundary regressions, independent of any render/target authority."""
+    def test_unset_root_preserves_legacy_without_filesystem_queries(self):
+        with patch.dict(os.environ):
+            os.environ.pop(FixtureOutput.ENV,None)
+            with patch.object(Path,'lstat',side_effect=AssertionError('Legacy root must not be queried')):
+                self.assertIsNone(FixtureOutput.configured_root())
+
+    def test_missing_relative_empty_and_file_roots_refuse_without_creation(self):
+        base=FixtureOutput.configured_root()
+        with tempfile.TemporaryDirectory(dir=base) as directory:
+            sandbox=Path(directory);missing=sandbox/'missing';file=sandbox/'existing-file'
+            file.write_bytes(b'preserved')
+            for raw in ('','relative-fixture-root',str(missing),str(file)):
+                with self.subTest(root=raw),patch.dict(os.environ,{FixtureOutput.ENV:raw}):
+                    with self.assertRaises(ValueError):FixtureOutput.configured_root()
+            self.assertFalse(missing.exists());self.assertEqual(file.read_bytes(),b'preserved')
+
+    def test_owned_child_restores_authority_and_preserves_existing_root_data(self):
+        base=FixtureOutput.configured_root()
+        with tempfile.TemporaryDirectory(dir=base) as directory:
+            root=Path(directory).resolve();sentinel=root/'sentinel';sentinel.write_bytes(b'outside-child')
+            prior=dict(WORK=Path('old-work'),NATIVE=Path('old-native'),FAST=Path('old-fast'),
+                       PROTECTED_BANK=Path('old-protected'),ROOT=Path('source-root'),FROZEN=Path('source-frozen'))
+            module=NS(**prior);owner=unittest.TestCase();self.addCleanup(owner.doCleanups)
+            with patch.dict(os.environ,{FixtureOutput.ENV:str(root)}):
+                selected=FixtureOutput.configured_root();scope=FixtureOutput(owner,selected,module,module)
+            child=scope.work_root
+            self.assertTrue(child.is_relative_to(root));self.assertNotEqual(child,root)
+            self.assertEqual(module.NATIVE,child/'native');self.assertEqual(module.FAST,child/'fast')
+            self.assertEqual((module.ROOT,module.FROZEN),(prior['ROOT'],prior['FROZEN']))
+            (child/'owned').write_bytes(b'owned')
+            self.assertTrue(owner.doCleanups())
+            self.assertFalse(child.exists());self.assertTrue(root.exists())
+            self.assertEqual(vars(module),prior);self.assertEqual(sentinel.read_bytes(),b'outside-child')
 
 
 if __name__=='__main__':unittest.main()
