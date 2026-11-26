@@ -8,7 +8,7 @@ is verified, then source/cleanup guards pass before progress advances. A failed
 later phase leaves earlier window output uncheckpointed for native Writer resume.
 """
 import argparse
-from contextlib import nullcontext
+from contextlib import contextmanager,nullcontext
 from functools import partial
 import hashlib
 import importlib.util
@@ -876,6 +876,8 @@ def main(argv=None):
     if args.original_facing_groups:own.append(HERE/'original_facing_group.py')
     if raw_mode is not None:own.extend(HERE/name for name in ('raw_float_mode.py','raw_depth_probe.py'))
     if raw_a0 is not None:own.extend(HERE/name for name in ('raw_a0_authority.py','raw_a0_executable_lease.py'))
+    if args.cooperative_memory:
+        own.extend((HERE/'source_file_hashes.py',ROOT/'art/cataphract/review/relaxed_idle_r109/native.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
     execution=ExecutionInputs(ROOT,args.source_ref,args.action)
     metadata_option=None
@@ -939,32 +941,71 @@ def main(argv=None):
         _adaptive_gate=None
         _original_plan_policy=None
         _construction_profile_path=None
+        _source_hash_scope=staticmethod(nullcontext)
         def __init__(self,action):
             self._adaptive_gate=pressure_gate
+            self.capture=self.boundary=None
             options={} if pressure_gate is None else dict(stage=adaptive_capture_stage(pressure_gate))
             if self._original_plan_policy is not None:
                 options.update(max_contexts=30,max_pixels=2*2**20,plan_policy=self._original_plan_policy)
-            if self._construction_profile_path is None:
-                self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
-            else:
-                self.capture=profile_capture_constructor(create_capture,action,scratch,
-                    full_inventory=True,prepared=prepared,encoder=encode,output=self._construction_profile_path,**options)
-            self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+            try:
+                with self._source_hash_scope():
+                    if self._construction_profile_path is None:
+                        self.capture=create_capture(action,scratch,full_inventory=True,prepared=prepared,encoder=encode,**options)
+                    else:
+                        self.capture=profile_capture_constructor(create_capture,action,scratch,
+                            full_inventory=True,prepared=prepared,encoder=encode,output=self._construction_profile_path,**options)
+                    # Freeze the empty pool before scope exit can refuse. The
+                    # returned pool is already ours even if __init__ cannot return.
+                    self.boundary=freeze_snapshot_boundary(self.capture,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+            except BaseException as primary:
+                if self.capture is not None:
+                    try:self._close_owned()
+                    except BaseException as cleanup:
+                        primary.add_note('Owned construction cleanup: '+repr(cleanup)[:2048])
+                raise
         def __getattr__(self,name):return getattr(self.capture,name)
         @property
         def readback_capture(self):return self.capture
+        def verify(self):
+            with self._source_hash_scope():return self.capture.verify()
         def close(self):
+            entered=False
+            try:
+                with self._source_hash_scope():
+                    entered=True
+                    return self._close_owned()
+            except BaseException as primary:
+                if not entered:
+                    # Hash/module refusal must not prevent audited owned-ID
+                    # retirement. Neither cleanup function calls native.sha.
+                    # The guard failure is still rethrown and never earns success.
+                    try:self._close_owned()
+                    except BaseException as cleanup:
+                        primary.add_note('Owned cleanup after hash refusal: '+repr(cleanup)[:2048])
+                raise
+        def _close_owned(self):
             missing=[key for key in ('matrices','points','triangles') if not hasattr(self.capture,key)]
             if missing:
                 need(self.capture.phase is None and not self.capture.clones,
                      'Missing numeric snapshot state on an active pose')
                 for key in missing:setattr(self.capture,key,{})
-            if cleanup_progress is not None:cleanup_progress('capture_pool','before')
-            pool=self.capture.close()
-            if cleanup_progress is not None:cleanup_progress('capture_pool','after')
-            if cleanup_progress is not None:cleanup_progress('snapshot_clear','before')
-            snapshot=clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
-            if cleanup_progress is not None:cleanup_progress('snapshot_clear','after')
+            pool_failure=None
+            try:
+                if cleanup_progress is not None:cleanup_progress('capture_pool','before')
+                pool=self.capture.close()
+                if cleanup_progress is not None:cleanup_progress('capture_pool','after')
+            except BaseException as error:
+                pool_failure=error
+                raise
+            finally:
+                try:
+                    if cleanup_progress is not None:cleanup_progress('snapshot_clear','before')
+                    snapshot=clear_owned_snapshot(self.capture,self.boundary,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+                    if cleanup_progress is not None:cleanup_progress('snapshot_clear','after')
+                except BaseException as cleanup:
+                    if pool_failure is not None:pool_failure.add_note('Owned snapshot cleanup: '+repr(cleanup)[:2048])
+                    else:raise
             if self._adaptive_gate is not None:
                 need(pool.get('complete') is True and pool.get('remaining_owned_ids')==0
                      and not any(getattr(self.capture,key) for key in ('clones','matrices','points','triangles')),
@@ -975,6 +1016,15 @@ def main(argv=None):
         from original_facing_group import OriginalFacingGroupPlanner
         Capture._original_plan_policy=OriginalFacingGroupPlanner
     if args.cooperative_memory:
+        from source_file_hashes import SourceFileHashScope
+        source_hash_path=ROOT/'art/cataphract/review/relaxed_idle_r109/native.py'
+        source_hash_pin=pins[source_hash_path.relative_to(ROOT).as_posix()]['sha256']
+        @contextmanager
+        def source_hash_context():
+            with SourceFileHashScope(source_hash_path) as scope:
+                scope.bind(sys.modules['loadout'].n,expected_sha256=source_hash_pin)
+                yield
+        Capture._source_hash_scope=staticmethod(source_hash_context)
         from resource_safety import require_released_hold
         if construction_profile_option(require_released_hold(raw_a0)):
             Capture._construction_profile_path=args.out/'CONSTRUCTION_PROFILE.json'
