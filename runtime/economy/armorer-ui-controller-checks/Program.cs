@@ -32,7 +32,9 @@ namespace ConsumerControllerFixture
                 UnknownActorReadsNeverBecomeLoss();
                 activeCase = "PausedCarrierCheckpointsExactCustody";
                 PausedCarrierCheckpointsExactCustody();
-                Console.WriteLine("Medium controller checks passed: " + checks + ". Actual consumer TryActivate/PrepareSave/Capture and the production Economy custody partial, actual shared State.TryImport/CargoEngine; native/service leaves doubled.");
+                activeCase = "CurrentCriticalCallbacksPairWithConsumer";
+                CurrentCriticalCallbacksPairWithConsumer();
+                Console.WriteLine("Medium controller checks passed: " + checks + ". Actual consumer TryActivate/PrepareSave/Capture and the production Economy custody partial, actual shared State.TryImport/CargoEngine and current registry/critical/atomic callbacks; native/service/transport leaves doubled.");
                 return 0;
             }
             catch (Exception error) { Console.Error.WriteLine(error); Console.WriteLine("FAIL " + activeCase + ": " + error.Message); return 1; }
@@ -237,6 +239,26 @@ namespace ConsumerControllerFixture
                 Action<MissionLifecycleNotification> end, Action<MissionLifecycleNotification> initialization,
                 out NativeCapabilityDiagnostic diagnostic) => throw new NotSupportedException("Startup observer registration is outside this fixture.");
         }
+        private static void CurrentCriticalCallbacksPairWithConsumer()
+        {
+            // The existing native/cohort leaves remain modeled. This additional
+            // composition runs CURRENT compiled registry/participant/atomic code,
+            // never the public client's Unity/native availability admission.
+            foreach (bool matchingCarry in new[] { true, false })
+            using (var fixture = new Binding(nativeCustody: true))
+            lock (fixture.Backend.Gate)
+            {
+                Check(!fixture.Store.TryActivate(), "This setup must first publish while the modeled second owner waits.");
+                fixture.Storage.CompleteOtherOwner();
+                Check(fixture.Store.TryActivate(), "The modeled world must be current before checkpoint callback composition.");
+                fixture.Arena.Unit(fixture.Carrier.WorkerSlot)->r_AliveState = AliveState.Paused;
+                fixture.Arena.Unit(fixture.Carrier.WorkerSlot)->Carry = (ushort)(matchingCarry ? fixture.Carrier.Carried : fixture.Carrier.Carried - 1);
+                Check(!fixture.ActiveCarrier(), "Critical preparation must not turn the paused carrier into an active worker.");
+                fixture.CheckCriticalCallbacks(matchingCarry);
+            }
+            Console.WriteLine("CASE CurrentCriticalCallbacksPairWithConsumer passed");
+        }
+
         private sealed class Binding : IDisposable
         {
             private const BindingFlags Fields = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
@@ -374,6 +396,138 @@ namespace ConsumerControllerFixture
                     if (accepted) release(context, state);
                 }
             }
+            internal void CheckCriticalCallbacks(bool expectedPreparation)
+            {
+                // Actual framework metadata/callback composition. The transport and
+                // source-origin load are explicit leaves; this does not admit a real
+                // world, public CriticalSaveClient, native factory or filesystem save.
+                const string actorId = "ByzantineMediumEconomy", actorMarker = "shared-storage-v3";
+                const string storageOwner = "fixture.storage-source", atomicId = "Fixture.RequiredAtomic";
+                var context = new VersionedSaveContext(true, false, "critical-consumer.sav");
+                var callbacks = new Dictionary<string, Func<VersionedSaveContext, byte[]>>(StringComparer.OrdinalIgnoreCase);
+                var diagnostics = new List<string>();
+                var registry = new VersionedSaveDataRegistry((id, save, load) =>
+                {
+                    if (callbacks.ContainsKey(id)) return false;
+                    callbacks.Add(id, save); return true;
+                }, diagnostics.Add, diagnostics.Add);
+                // This real immutable snapshot captures the actual current State before
+                // invoking a participant, preserving the production freeze ordering.
+                var frozen = new NativeStorageProductionSave(Storage.State, Backend.CurrentWorld, true);
+                Check(frozen.Matches(Storage.State, Backend.CurrentWorld), "The actual storage checkpoint must match its original state/world.");
+                int prepares = 0, captures = 0, storageCaptures = 0, atomicCaptures = 0, releases = 0;
+                object preparedState = null, releasedState = null;
+                CriticalSaveParticipant participant = null;
+                VersionedSavePreparedOrigin actorOrigin = null, storageOrigin = null;
+                VersionedSavePreparedSource storagePrepared = null;
+                var actorRegistration = new VersionedSaveDataRegistration(Plugin.Guid, actorId, 3, 3,
+                    new[] { "actors", "legacy-med2", actorMarker }, writer => { captures++; return capture(writer); }, ignored => { })
+                {
+                    Scope = VersionedSaveScope.SaveGamesAndMaps, SimulationRelevant = true,
+                    // Metadata origin only; actual consumer Prepared/native import is
+                    // outside this test, as in the original controller construction.
+                    Prepared = load => Check(participant.PreparedSource.TryGetCurrent(load, out actorOrigin, out _),
+                        "The enrolled participant must receive its genuine prepared-source origin.")
+                };
+                Check(registry.TryRegister(actorRegistration, out var actorHandle, out string reason), reason);
+                var options = new CriticalSaveOptions(actorMarker, 3,
+                    (VersionedSaveContext value, ref object state) =>
+                    { prepares++; bool accepted = prepare(value, ref state); preparedState = state; return accepted; },
+                    (value, state) => { releases++; releasedState = state; release(value, state); })
+                { RequiresNativeStorage = true };
+                Check(registry.TryEnrollCriticalParticipant(Plugin.Guid, actorHandle, options, out participant, out reason), reason);
+                Set("handle", actorHandle); Set("participant", participant);
+                var storageRegistration = new VersionedSaveDataRegistration(storageOwner, NativeStorageProductionSave.RecordIdentifier,
+                    3, 1, new[] { "ledger", "stores", NativeStorageProductionSave.CriticalMarkerEntry },
+                    writer => { storageCaptures++; frozen.Write(writer); return true; }, ignored => { })
+                {
+                    Scope = VersionedSaveScope.SaveGamesAndMaps, SimulationRelevant = true,
+                    Prepared = load => Check(storagePrepared.TryGetCurrent(load, out storageOrigin, out _),
+                        "The storage boundary must receive its genuine prepared-source origin.")
+                };
+                Check(registry.TryRegister(storageRegistration, out var storageHandle, out reason), reason);
+                Check(registry.TryTrackPreparedSource(storageOwner, storageHandle, out storagePrepared, out reason), reason);
+                Check(registry.TryEnrollCriticalSource(storagePrepared, NativeStorageProductionSave.CriticalMarkerEntry, 3,
+                    out var storageEnrollment, out reason), reason);
+                Check(registry.TryJoinNativeStorageCriticalSource(storageEnrollment, out reason), reason);
+                // An independent ordinary mod supplies atomic demand. Do not change
+                // the production Medium/storage descriptor's RequireAtomicWrite default.
+                var atomicRegistration = new VersionedSaveDataRegistration("fixture.atomic-owner", atomicId, 1, 1,
+                    new[] { "value" }, writer => { atomicCaptures++; writer.Write("value", new byte[] { 23 }); return true; }, ignored => { })
+                { Scope = VersionedSaveScope.SaveGamesAndMaps, SimulationRelevant = true, RequireAtomicWrite = true };
+                Check(registry.TryRegister(atomicRegistration, out var atomicHandle, out reason), reason);
+                registry.BeginLoad(VersionedSaveLoadSource.SaveGame, context.FilePath, Store.Session);
+                registry.PrepareLoad(); registry.EndLoad();
+                Check(actorOrigin != null && storageOrigin != null, "Both enrolled sources must have actual registry origins.");
+                Check(participant.PreparedSource.TryValidateCompleted(actorOrigin, out reason), reason);
+                Check(storagePrepared.TryValidateCompleted(storageOrigin, out reason), reason);
+                registry.RequireCriticalWriterReady();
+                var preparation = registry.BeginParticipantPreparation(context);
+                Check(preparation != null, "The actual registry must publish participant preparation.");
+                byte[][] before = CaptureShared();
+                try
+                {
+                    bool accepted = preparation.Prepare();
+                    Check(accepted == expectedPreparation, "Actual participant preparation must follow the real consumer custody predicate.");
+                    Check(prepares == 1 && releases == 0, "Exactly one actual consumer Prepare precedes paired release.");
+                    if (accepted)
+                    {
+                        preparation.RequireCurrent();
+                        using (var frame = registry.BeginCriticalWriterFrame(context))
+                        {
+                            frame.CompleteOwnedPreparation();
+                            frame.PrepareOwnedCapture(context);
+                            Check(captures == 1 && storageCaptures == 1 && atomicCaptures == 0,
+                                "Critical pre-capture must call each actual consumer/storage capture once before ordinary atomic capture.");
+                            Check(actorHandle.LastWriteStatus == VersionedSaveWriteStatus.NotWritten &&
+                                storageHandle.LastWriteStatus == VersionedSaveWriteStatus.NotWritten,
+                                "Pre-capture is not actual transport delivery.");
+                            var atomic = registry.BeginAtomicSave(context);
+                            try
+                            {
+                                Check(atomicCaptures == 1 && captures == 1 && storageCaptures == 1,
+                                    "Ordinary required capture must not repeat frozen critical callbacks.");
+                                // Explicit factory-observation leaf, not a real SaveContext
+                                // hook/native Original/temporary-file/replacement transaction.
+                                frame.Capture(context);
+                                byte[] actorBytes = callbacks[actorId](context);
+                                byte[] storageBytes = callbacks[NativeStorageProductionSave.RecordIdentifier](context);
+                                byte[] atomicBytes = callbacks[atomicId](context);
+                                Check(actorBytes != null && storageBytes != null && atomicBytes != null,
+                                    "All actual registered transports must deliver their prepared records.");
+                                VersionedSaveDataRegistry.RequireAtomicDelivered(atomic);
+                                Check(frame.TryGetWrittenCapture(out _, out reason), reason);
+                                Check(actorHandle.LastWriteStatus == VersionedSaveWriteStatus.Written &&
+                                    frozen.IsWritten(storageHandle.LastWriteStatus, storageHandle.KeepsLoadedRecord),
+                                    "Only actual matching transport may establish Written for actor and storage.");
+                                Check(frozen.MatchesRecord(storageBytes) && frozen.Matches(Storage.State, Backend.CurrentWorld),
+                                    "The written storage record must match the real frozen state and remain current.");
+                                var decoded = VersionedSaveRecordCodec.Decode(actorBytes, 3);
+                                Check(decoded.Status == VersionedSaveRecordCodec.DecodeStatus.Valid && decoded.RecordVersion == 3 &&
+                                    decoded.MinimumReaderVersion == 3 && decoded.Entries.TryGet("actors", out byte[] actorPayload) &&
+                                    actorPayload.SequenceEqual((byte[])preparedState),
+                                    "Actual registry transport must preserve the exact prepared consumer actors in a protected3/3 record.");
+                                Check(captures == 1 && storageCaptures == 1 && atomicCaptures == 1,
+                                    "Matching transport must reuse, never repeat, actual capture callbacks.");
+                            }
+                            finally { registry.EndAtomicSave(atomic); }
+                        }
+                    }
+                    else Check(captures == 0 && storageCaptures == 0 && atomicCaptures == 0 && !frozen.Captured,
+                        "Refused participant preparation must never capture actor, storage or ordinary records.");
+                }
+                finally { preparation.Dispose(); }
+                Check(releases == 1 && ReferenceEquals(preparedState, releasedState),
+                    "Actual registry disposal must pair the entered callback with the identical private State even on refusal.");
+                Check(VersionedSaveFactoryFrame.Current == null, "The actual critical frame must be closed after both paths.");
+                Check(VersionedSaveKnownEntries.TryCreate(new[] { "actors" }, out var known, out reason), reason);
+                var probe = new VersionedSaveWriter(known, true, false, context.FilePath, 3, 3);
+                try { Check(!capture(probe) && probe.Count == 0, "Actual Release must clear the consumer checkpoint after callback composition."); }
+                finally { probe.Close(); }
+                Check(diagnostics.Count == 0, "The declared metadata path must not hide registry callback diagnostics.");
+                AssertSharedEqual(before); AssertLot(7); AssertNoStock();
+            }
+
             internal void AssertLot(int remaining)
             {
                 Check(Storage.State.TryGetCargo(Plugin.Guid, 1, out var lot) && lot.Issued == 7 && lot.Remaining == remaining,

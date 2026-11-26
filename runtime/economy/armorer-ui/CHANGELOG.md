@@ -5,6 +5,16 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## Unreleased: published-framework and registry callback checks (2026-11-26)
+
+The unchanged production migration compiled against the source-qualified runtime
+shared by the published framework PRs. Extend the existing controller fixture
+with real registry/critical/atomic callback composition; retain its explicit
+native and transport boundaries. The tested Program and current/older provider
+scopes are documented in [offline qualification](SHARED_STORAGE_MIGRATION.md#offline-qualification-2026-11-26).
+No production behavior, persisted format or version change; migration remains
+NOT INSTALLABLE and native/save/payment/launch acceptance remains pending.
+
 ## Unreleased: paused-carrier checkpoints and tracked migration checks (2026-11-26)
 
 Offline production compilation and direct-source regression checks passed; not
