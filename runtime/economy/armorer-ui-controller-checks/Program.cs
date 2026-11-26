@@ -10,26 +10,32 @@ using APIShared.Savegames;
 using ByzantineArmorerUI;
 
 // Only the constant from the real plugin is needed by the linked consumer class.
-// Startup, hooks, native actor probes and producer/custody acceptance are not tested.
+// Startup/hooks/native providers remain outside this fixture. The added case binds
+// the production Economy custody partial to explicit native-record leaves.
 namespace ByzantineArmorerUI { internal static class Plugin { public const string Guid = "ByzantineArmorerUI"; } }
 
 namespace ConsumerControllerFixture
 {
-    internal static class Program
+    internal static unsafe class Program
     {
         private static int checks;
+        private static string activeCase = "startup";
         private static void Check(bool condition, string message)
         { if (!condition) throw new InvalidOperationException(message); checks++; }
         private static int Main()
         {
             try
             {
+                activeCase = "LostCarrierDuringOtherOwnerWait";
                 LostCarrierDuringOtherOwnerWait();
+                activeCase = "UnknownActorReadsNeverBecomeLoss";
                 UnknownActorReadsNeverBecomeLoss();
-                Console.WriteLine("Medium controller checks passed: " + checks + ". Actual consumer TryActivate/PrepareSave, actual shared State.TryImport/CargoEngine; native/service admission boundaries doubled.");
+                activeCase = "PausedCarrierCheckpointsExactCustody";
+                PausedCarrierCheckpointsExactCustody();
+                Console.WriteLine("Medium controller checks passed: " + checks + ". Actual consumer TryActivate/PrepareSave/Capture and the production Economy custody partial, actual shared State.TryImport/CargoEngine; native/service leaves doubled.");
                 return 0;
             }
-            catch (Exception error) { Console.Error.WriteLine(error); return 1; }
+            catch (Exception error) { Console.Error.WriteLine(error); Console.WriteLine("FAIL " + activeCase + ": " + error.Message); return 1; }
         }
         private static void LostCarrierDuringOtherOwnerWait()
         {
@@ -113,6 +119,108 @@ namespace ConsumerControllerFixture
             }
             Console.WriteLine("CASE UnknownActorReadsNeverBecomeLoss passed");
         }
+        // Execute real selected consumer bodies, actual Store checkpoint/capture and
+        // shared cargo state. Only native manager/record reads are fixture leaves.
+        private static void PausedCarrierCheckpointsExactCustody()
+        {
+            using var fixture = new Binding(nativeCustody: true);
+            var arena = fixture.Arena;
+            GameUnit* carrier = arena.Unit(fixture.Carrier.WorkerSlot);
+            int slot = fixture.Carrier.WorkerSlot;
+            lock (fixture.Backend.Gate)
+            {
+                Check(!fixture.Store.TryActivate() && fixture.Storage.Published,
+                    "Native custody case must wait for the complete import cohort.");
+                int calls = arena.UnitManager.ReadCalls;
+                Check(!fixture.Save() && arena.UnitManager.ReadCalls == calls,
+                    "Pending shared ownership refuses before calling the actual native checkpoint delegate.");
+                fixture.Storage.CompleteOtherOwner();
+                Check(fixture.Store.TryActivate() && fixture.Store.IsReady,
+                    "Exact mapped native actors can activate their original final cargo.");
+                Check(fixture.ActiveCarrier() && fixture.NativeCheckpoint() && fixture.Save(),
+                    "An alive exact carrier checkpoints through actual Economy and Store methods.");
+                fixture.AssertLot(7); fixture.AssertNoStock();
+                byte[][] sharedBefore = fixture.CaptureShared();
+
+                carrier->Carry = 6;
+                Check(!fixture.NativeCheckpoint() && !fixture.Save(), "Native FINAL carry mismatch refuses capture.");
+                carrier->Carry = 7;
+                long sequence = fixture.Carrier.CargoSequence; fixture.Carrier.CargoSequence = 0;
+                Check(!fixture.Save(), "Missing actor cargo association refuses capture.");
+                fixture.Carrier.CargoSequence = sequence;
+                uint global = carrier->r_GlobalId; carrier->r_GlobalId = global + 1;
+                Check(!fixture.Save(), "Replaced native generation refuses checkpoint."); carrier->r_GlobalId = global;
+                carrier->r_GlobalId = 0; Check(!fixture.Save(), "Zero native generation refuses checkpoint."); carrier->r_GlobalId = global;
+                ushort owner = carrier->r_ControllableForPlayerId; carrier->r_ControllableForPlayerId = 2;
+                Check(!fixture.Save(), "Captured native player refuses checkpoint."); carrier->r_ControllableForPlayerId = owner;
+                carrier->r_UnitChimp = eChimps.CHIMP_TYPE_PEASANT;
+                Check(!fixture.Save(), "A different native role cannot retain armourer custody."); carrier->r_UnitChimp = eChimps.CHIMP_TYPE_ARMOURER;
+                foreach (AliveState status in new[] { AliveState.None, AliveState.NeedsInit, AliveState.MarkedForDeletion, AliveState.Unknown, AliveState.Unknown5 })
+                { carrier->r_AliveState = status; Check(!fixture.Save(), "Unknown/deleted native life state refuses capture."); }
+                carrier->r_AliveState = AliveState.IsAlive;
+                foreach (ushort death in new ushort[] { 1, 2 })
+                { carrier->r_IsKilledByProjectile = death; Check(!fixture.Save(), "Death or unknown projectile flag refuses capture."); }
+                carrier->r_IsKilledByProjectile = 0;
+                carrier->r_AliveState = AliveState.Paused; carrier->r_IsKilledByProjectile = 1;
+                Check(!fixture.Save(), "Paused projectile-dead carrier is not valid custody.");
+                carrier->r_IsKilledByProjectile = 0; carrier->r_AliveState = AliveState.IsAlive;
+
+                IntPtr address = arena.UnitManager.Units[slot];
+                arena.UnitManager.Units[slot] = (IntPtr)arena.Unit(1);
+                Check(!fixture.Save(), "A manager's wrong physical slot pointer refuses checkpoint."); arena.UnitManager.Units[slot] = address;
+                arena.UnitManager.Units.Remove(slot); Check(!fixture.Save(), "Unavailable native lookup is unknown and refuses capture."); arena.UnitManager.Units[slot] = address;
+                arena.UnitManager.FailReads = true; Check(!fixture.Save(), "Native reader failure refuses capture."); arena.UnitManager.FailReads = false;
+                try { NativeUnitManager.Instance = null; Check(!fixture.Save(), "Missing native manager refuses capture."); }
+                finally { NativeUnitManager.Instance = arena.UnitManager; }
+                ulong manager = arena.Globals.GameBuildingManagerVA; arena.Globals.GameBuildingManagerVA = 0;
+                Check(!fixture.Save(), "Unknown required workshop manager origin refuses capture."); arena.Globals.GameBuildingManagerVA = manager;
+                arena.BuildingManager.FailReads = true; Check(!fixture.Save(), "Unavailable required workshop read refuses capture."); arena.BuildingManager.FailReads = false;
+                try { NativeBuildingManager.Instance = null; Check(!fixture.Save(), "Missing required workshop manager refuses capture."); }
+                finally { NativeBuildingManager.Instance = arena.BuildingManager; }
+
+                GameBuilding* home = arena.Building(fixture.Carrier.WorkshopSlot); home->r_AliveState = AliveState.MarkedForDeletion;
+                Check(fixture.Save(), "FINAL carried custody outlives its source workshop."); home->r_AliveState = AliveState.IsAlive;
+                GameUnit* readyWorker = arena.Unit(fixture.Actors.Batches[1201].WorkerSlot); readyWorker->r_AliveState = AliveState.MarkedForDeletion;
+                Check(fixture.Save(), "Completed Ready BASE belongs to the workshop, not its old worker."); readyWorker->r_AliveState = AliveState.IsAlive;
+                GameBuilding* readyHome = arena.Building(fixture.Actors.Batches[1201].WorkshopSlot); readyHome->r_AliveState = AliveState.MarkedForDeletion;
+                Check(!fixture.Save(), "Ready BASE still requires its exact workshop."); readyHome->r_AliveState = AliveState.IsAlive;
+                GameBuilding* forge = arena.Building(fixture.Actors.Batches[1200].WorkshopSlot); forge->r_AliveState = AliveState.MarkedForDeletion;
+                Check(!fixture.Save(), "Unfinished paid work still requires its exact workshop."); forge->r_AliveState = AliveState.IsAlive;
+
+                object prior = fixture.SetNativeFrame(true);
+                try
+                {
+                    calls = arena.UnitManager.ReadCalls;
+                    Check(!fixture.NativeCheckpoint() && !fixture.Save() && arena.UnitManager.ReadCalls == calls,
+                        "An active native worker frame refuses capture before further native reads.");
+                }
+                finally { fixture.RestoreNativeFrame(prior); }
+                fixture.Storage.OtherOwnerPublished = false;
+                Check(!fixture.Save(), "A closed shared cohort still refuses a valid actor checkpoint."); fixture.Storage.OtherOwnerPublished = true;
+                fixture.AssertSharedEqual(sharedBefore); fixture.AssertLot(7); fixture.AssertNoStock();
+                Check(fixture.Storage.DiscardCalls == 0 && fixture.Backend.GoldLookups == 0,
+                    "Checkpoint refusals never discard cargo, mint rack stock, advance production or resolve gold.");
+                carrier->r_AliveState = AliveState.Paused;
+                Check(!fixture.ActiveCarrier(), "The unchanged active-worker reader still rejects Paused; this fix cannot advance it.");
+            }
+            Check(!fixture.NativeCheckpoint(), "Native custody checkpoint reads still require the engine gate.");
+            lock (fixture.Backend.Gate)
+            {
+                bool eligible = fixture.NativeCheckpoint(); bool saved = fixture.Save();
+                Check(eligible == saved, "Actual Store checkpoint must honor its bound real Economy predicate.");
+                Check(eligible && saved,
+                    "PAUSED_CHECKPOINT_REGRESSION: exact paused carrier custody must permit the real consumer checkpoint.");
+                var restored = new MediumState(); restored.LoadActors(fixture.LastCheckpoint);
+                Check(restored.Batches[1202].Phase == BatchPhase.Carrying && restored.Batches[1202].Carried == 7 &&
+                    restored.Batches[1201].Phase == BatchPhase.Ready && restored.Batches[1201].Yield == 2 &&
+                    restored.Batches[1200].Phase == BatchPhase.Forging && restored.LastCargoSequence == 1,
+                    "Actual Capture round-trips FINAL cargo, Ready BASE and unfinished work without stock conversion.");
+                fixture.AssertLot(7); fixture.AssertNoStock();
+                Check(fixture.Storage.DiscardCalls == 0 && fixture.Backend.GoldLookups == 0,
+                    "Paused checkpoint is read-only and retains once-only cargo authority.");
+            }
+            Console.WriteLine("CASE PausedCarrierCheckpointsExactCustody passed");
+        }
         private sealed class Missions : IMissionLifecycleCapability
         {
             internal readonly MissionLifecycleState State = new MissionLifecycleState(error => { throw error; });
@@ -129,7 +237,7 @@ namespace ConsumerControllerFixture
                 Action<MissionLifecycleNotification> end, Action<MissionLifecycleNotification> initialization,
                 out NativeCapabilityDiagnostic diagnostic) => throw new NotSupportedException("Startup observer registration is outside this fixture.");
         }
-        private sealed class Binding
+        private sealed class Binding : IDisposable
         {
             private const BindingFlags Fields = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
             private delegate bool Prepare(VersionedSaveContext context, ref object state);
@@ -138,22 +246,29 @@ namespace ConsumerControllerFixture
             internal readonly StorageBoundary Storage;
             internal readonly MediumState Actors;
             internal readonly MediumBatch Carrier;
+            internal readonly NativeArena Arena;
+            private readonly MediumEconomy Economy;
+            internal readonly Func<bool> NativeCheckpoint;
+            private delegate bool ActiveReader(int slot, uint global, int owner, out GameUnit* unit);
+            private readonly ActiveReader activeReader;
             internal MediumActorPresence Presence = MediumActorPresence.Present;
             internal bool CanCheckpoint = true;
             internal byte[] LastCheckpoint;
             private readonly Prepare prepare;
             private readonly Func<VersionedSaveWriter, bool> capture;
             private readonly Action<VersionedSaveContext, object> release;
-            internal Binding()
+            internal Binding(bool nativeCustody = false)
             {
                 var missions = new Missions();
                 Backend = new EngineBoundary(missions.State.NativeClock.World);
-                var legacy = new MediumState();
+                Arena = nativeCustody ? new NativeArena() : null;
+                var legacy = new MediumState(); int nativeSlot = 0;
                 foreach (BatchPhase phase in new[] { BatchPhase.Forging, BatchPhase.Ready, BatchPhase.Carrying })
                 {
                     uint global = phase == BatchPhase.Forging ? 1200u : phase == BatchPhase.Ready ? 1201u : 1202u;
-                    legacy.Batches.Add(global, new MediumBatch { WorkerSlot = (int)global, WorkerGlobal = global,
-                        WorkshopSlot = (int)global + 10, Workshop = new ArmorerIdentity(global + 501u, 1), Phase = phase, Yield = 2,
+                    int slot = nativeCustody ? ++nativeSlot : (int)global;
+                    legacy.Batches.Add(global, new MediumBatch { WorkerSlot = slot, WorkerGlobal = global,
+                        WorkshopSlot = nativeCustody ? slot : (int)global + 10, Workshop = new ArmorerIdentity(global + 501u, 1), Phase = phase, Yield = 2,
                         Carried = phase == BatchPhase.Carrying ? 7 : 0 });
                 }
                 byte[] original = legacy.Save(); Actors = legacy.PrepareLegacyActors();
@@ -170,10 +285,34 @@ namespace ConsumerControllerFixture
                 Set("gate", Backend.Gate); Set("storage", Storage); Set("good", good); Set("missions", missions);
                 Set("handle", new VersionedSaveDataHandle(Plugin.Guid, "ByzantineMediumEconomy"));
                 Set("enabled", true); Set("actors", new MediumState());
-                Set("validateActors", new Func<MediumState, bool>(state => state.Batches.Values.All(batch => Observe(batch) == MediumActorPresence.Present)));
-                SetOptional("observeActors", new Func<MediumState, bool>(state => state.Batches.Values.All(batch => Observe(batch) != MediumActorPresence.Unknown)));
-                SetOptional("reconcileActors", new Func<MediumState, bool>(state => state.ReconcileActors(Observe, DiscardPending)));
-                Set("canCheckpoint", new Func<bool>(() => CanCheckpoint));
+                if (nativeCustody)
+                {
+                    // Fixture construction only. The linked bodies below are the exact
+                    // selected real Economy methods, not a checkpoint boolean model.
+                    Economy = new MediumEconomy(Backend.Gate, Store, Arena.ImageBase);
+                    foreach (MediumBatch batch in Actors.Batches.Values)
+                    {
+                        *Arena.Unit(batch.WorkerSlot) = new GameUnit { r_GlobalId = batch.WorkerGlobal,
+                            r_AliveState = AliveState.IsAlive, r_UnitChimp = eChimps.CHIMP_TYPE_ARMOURER,
+                            r_ControllableForPlayerId = batch.Workshop.Owner, Carry = (ushort)batch.Carried };
+                        *Arena.Building(batch.WorkshopSlot) = new GameBuilding { r_GlobalId = batch.Workshop.Global,
+                            r_AliveState = AliveState.IsAlive, r_BuildingType = eStructs.STRUCT_ARMOURERS_WORKSHOP,
+                            r_PlayerIdOwner = batch.Workshop.Owner };
+                    }
+                    Set("validateActors", EconomyDelegate<Func<MediumState, bool>>("ValidateActors"));
+                    Set("observeActors", EconomyDelegate<Func<MediumState, bool>>("ObserveActors"));
+                    Set("reconcileActors", EconomyDelegate<Func<MediumState, bool>>("ReconcilePendingActors"));
+                    NativeCheckpoint = EconomyDelegate<Func<bool>>("CanCheckpoint");
+                    activeReader = EconomyDelegate<ActiveReader>("Unit");
+                    Set("canCheckpoint", NativeCheckpoint);
+                }
+                else
+                {
+                    Set("validateActors", new Func<MediumState, bool>(state => state.Batches.Values.All(batch => Observe(batch) == MediumActorPresence.Present)));
+                    SetOptional("observeActors", new Func<MediumState, bool>(state => state.Batches.Values.All(batch => Observe(batch) != MediumActorPresence.Unknown)));
+                    SetOptional("reconcileActors", new Func<MediumState, bool>(state => state.ReconcileActors(Observe, DiscardPending)));
+                    Set("canCheckpoint", new Func<bool>(() => CanCheckpoint));
+                }
                 Type pendingType = typeof(MediumSharedStore).GetNestedType("Pending", BindingFlags.NonPublic);
                 object pending = Activator.CreateInstance(pendingType, true);
                 pendingType.GetField("Session", Fields).SetValue(pending, missions.Current.SessionId);
@@ -187,6 +326,19 @@ namespace ConsumerControllerFixture
                 release = (Action<VersionedSaveContext, object>)Delegate.CreateDelegate(typeof(Action<VersionedSaveContext, object>), Store,
                     typeof(MediumSharedStore).GetMethod("ReleaseSave", Fields));
             }
+            private T EconomyDelegate<T>(string method) where T : Delegate =>
+                (T)Delegate.CreateDelegate(typeof(T), Economy, typeof(MediumEconomy).GetMethod(method, Fields));
+            internal bool ActiveCarrier() => activeReader(Carrier.WorkerSlot, Carrier.WorkerGlobal, Carrier.Workshop.Owner, out _);
+            internal object SetNativeFrame(bool active)
+            {
+                FieldInfo field = typeof(MediumEconomy).GetField("current", BindingFlags.Static | BindingFlags.NonPublic);
+                object previous = field.GetValue(null);
+                field.SetValue(null, active ? Activator.CreateInstance(field.FieldType, true) : null);
+                return previous;
+            }
+            internal void RestoreNativeFrame(object frame) => typeof(MediumEconomy)
+                .GetField("current", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, frame);
+            public void Dispose() => Arena?.Dispose();
             private MediumActorPresence Observe(MediumBatch batch) => ReferenceEquals(batch, Carrier) ? Presence : MediumActorPresence.Present;
             private bool DiscardPending(MediumBatch batch)
             {

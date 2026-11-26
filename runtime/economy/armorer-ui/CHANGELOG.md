@@ -5,6 +5,16 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## Unreleased: paused-carrier checkpoints and tracked migration checks (2026-11-26)
+
+PROPOSED durable source branch; no production build, installation or live result.
+Keep exact paused armourer cargo saveable under the same custody and sequence
+checks as active carriers. The worker's active-only advancement rule is unchanged.
+Unknown identity/status reads and confirmed death remain distinct. Move custody
+reads into a production partial compiled directly by the maintained controller
+fixture; no extracted-method generator is needed by tracked tests. Earlier
+selected-method red/green evidence does not qualify this new tracked tree.
+
 ## Unreleased: shared storage consumer migration (2026-11-20)
 
 PROPOSED private source candidate; version remains 0.2.5. NOT INSTALLABLE. Not built,

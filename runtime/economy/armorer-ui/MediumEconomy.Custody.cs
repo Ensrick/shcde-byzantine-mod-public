@@ -31,19 +31,26 @@ namespace ByzantineArmorerUI
                 unit != null && (IntPtr)unit == IntPtr.Add(imageBase, 0x67E8400 + 0x65C + slot * 0x490) &&
                 unit->r_GlobalId == global && global != 0 && unit->r_AliveState == AliveState.IsAlive && unit->r_ControllableForPlayerId == owner;
         }
-        private MediumActorPresence WorkerPresence(MediumBatch batch)
+        private MediumActorPresence WorkerPresence(MediumBatch batch) => ReadWorker(batch, out _);
+        // Read custody under the engine gate without advancing the worker. A paused
+        // exact armourer can still own FINAL carried output and take a checkpoint.
+        // Publish the pointer only for positively observed custody; unknown reads
+        // and confirmed identity/death loss must never supply a checkpoint buffer.
+        private MediumActorPresence ReadWorker(MediumBatch batch, out GameUnit* unit)
         {
-            if (!Monitor.IsEntered(Gate) || GameUnitManagerAPI.Instance == null ||
-                !GameUnitManagerAPI.Instance.TryGetUnitById(batch.WorkerSlot, out var unit) || unit == null ||
-                (IntPtr)unit != IntPtr.Add(imageBase, 0x67E8400 + 0x65C + batch.WorkerSlot * 0x490))
+            unit = null;
+            if (!Monitor.IsEntered(Gate) || batch == null || batch.WorkerSlot <= 0 || batch.WorkerSlot > 100000 ||
+                batch.WorkerGlobal == 0 || !batch.Workshop.Valid || GameUnitManagerAPI.Instance == null ||
+                !GameUnitManagerAPI.Instance.TryGetUnitById(batch.WorkerSlot, out var found) || found == null ||
+                (IntPtr)found != IntPtr.Add(imageBase, 0x67E8400 + 0x65C + batch.WorkerSlot * 0x490))
                 return MediumActorPresence.Unknown;
-            if (unit->r_GlobalId != batch.WorkerGlobal || unit->r_ControllableForPlayerId != batch.Workshop.Owner ||
-                unit->r_UnitChimp != eChimps.CHIMP_TYPE_ARMOURER)
+            if (found->r_GlobalId != batch.WorkerGlobal || found->r_ControllableForPlayerId != batch.Workshop.Owner ||
+                found->r_UnitChimp != eChimps.CHIMP_TYPE_ARMOURER)
                 return MediumActorPresence.Lost;
-            if ((unit->r_AliveState == AliveState.IsAlive || unit->r_AliveState == AliveState.Paused) &&
-                unit->r_IsKilledByProjectile == 0)
-                return MediumActorPresence.Present;
-            if (unit->r_AliveState == AliveState.MarkedForDeletion || unit->r_IsKilledByProjectile == 1)
+            if ((found->r_AliveState == AliveState.IsAlive || found->r_AliveState == AliveState.Paused) &&
+                found->r_IsKilledByProjectile == 0)
+            { unit = found; return MediumActorPresence.Present; }
+            if (found->r_AliveState == AliveState.MarkedForDeletion || found->r_IsKilledByProjectile == 1)
                 return MediumActorPresence.Lost;
             return MediumActorPresence.Unknown;
         }
@@ -99,7 +106,7 @@ namespace ByzantineArmorerUI
             if (current != null || !ValidateActors(State)) return false;
             foreach (var batch in State.Batches.Values)
                 if (batch.Phase == BatchPhase.Carrying && (batch.CargoSequence == 0 ||
-                    !Unit(batch.WorkerSlot, batch.WorkerGlobal, batch.Workshop.Owner, out var unit) || Carry(unit) != batch.Carried)) return false;
+                    ReadWorker(batch, out var unit) != MediumActorPresence.Present || Carry(unit) != batch.Carried)) return false;
             return true;
         }
     }

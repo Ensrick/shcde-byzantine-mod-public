@@ -80,6 +80,24 @@ An older plugin cannot consume this new protected shared record safely. Revertin
 the coordinated complete bundle and a compatible saved world; disabling the consumer
 neither converts shared data back to legacy nor authorizes an unprotected downgrade.
 
+## Checkpoint custody and maintained checks
+
+MediumEconomy.Custody.cs is a production partial, not a second controller. Exact
+paused armourers retain final carried output and may checkpoint without becoming
+active workers. The active Unit/UpdateWorker guard is unchanged. Reads require
+the engine monitor, bounded slot, exact slot pointer, nonzero global identity,
+matching player and armourer role, a known alive/paused life state and no death
+flag. Unknown readers refuse custody evidence. Cargo sequence and native carried
+amount must match before save capture. This changes save availability for an
+already-owned paused actor; it changes no persisted schema or delivery authority.
+
+[Controller checks](../armorer-ui-controller-checks/README.md) compile that partial
+and actual store/state directly with explicit native/service leaves. The existing
+[armorer checks](../armorer-ui-checks/ArmorerUIChecks.csproj) retain codec, projection,
+Ready adoption and pending-loss coverage. The durable source tree requires fresh
+compiled red/green and provider qualification; no full-plugin or native result is
+implied by the earlier selected-method checkpoint experiment.
+
 ## Remaining qualification
 
 The retained maintained checks cover actual actor codec, legacy projection/adoption and
