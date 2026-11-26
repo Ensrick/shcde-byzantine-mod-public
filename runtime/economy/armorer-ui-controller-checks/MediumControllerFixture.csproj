@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <!-- The framework's maintained friend-test identity is required by the real
+         shared State/CargoEngine checks; this is not a shipped mod assembly. -->
+    <AssemblyName>APISharedTests</AssemblyName><PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation>
+    <ApiSharedDir Condition="'$(ApiSharedDir)' == ''">UNSET_CURRENT_QUALIFIED_FRAMEWORK</ApiSharedDir>
+    <ConsumerCustodySource Condition="'$(ConsumerCustodySource)' == ''">../armorer-ui/MediumEconomy.Custody.cs</ConsumerCustodySource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="APIShared"><HintPath>$(ApiSharedDir)/APIShared.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="APIShared.Content"><HintPath>$(ApiSharedDir)/APIShared.Content.dll</HintPath><Private>true</Private></Reference>
+    <Compile Include="FacadeAliases.cs"/><Compile Include="StorageBoundary.cs"/>
+    <Compile Include="Program.cs"/><Compile Include="NativeActorBoundary.cs"/>
+    <Compile Include="MediumEconomy.TestSetup.cs"/>
+    <Compile Include="$(ConsumerCustodySource)" Link="MediumEconomy.Custody.cs"/>
+    <Compile Include="../armorer-ui/MediumSharedStore.cs" Link="MediumSharedStore.cs"/>
+    <Compile Include="../armorer-ui/MediumState.cs" Link="MediumState.cs"/>
+    <Compile Include="../armorer-ui/ArmorerSelection.cs" Link="ArmorerSelection.cs"/>
+  </ItemGroup>
+</Project>

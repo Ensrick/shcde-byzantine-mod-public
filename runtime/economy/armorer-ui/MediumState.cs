@@ -6,6 +6,9 @@ using System.Linq;
 namespace ByzantineArmorerUI
 {
     internal enum BatchPhase : byte { Forging = 1, Ready = 2, Carrying = 3 }
+    // Unknown is not loss: unavailable managers, pointers and unclassified native
+    // states must preserve custody until a later protected observation succeeds.
+    internal enum MediumActorPresence : byte { Unknown, Present, Lost }
     internal sealed class MediumBatch
     {
         internal int WorkerSlot, WorkshopSlot, Yield;
@@ -13,6 +16,8 @@ namespace ByzantineArmorerUI
         internal ArmorerIdentity Workshop;
         internal BatchPhase Phase;
         internal int Carried;
+        // Stable shared-cargo identity after pickup; zero for unproduced/finished local work.
+        internal long CargoSequence;
     }
     internal sealed class MediumRack
     {
@@ -33,7 +38,17 @@ namespace ByzantineArmorerUI
     {
         internal readonly Dictionary<uint, MediumBatch> Batches = new Dictionary<uint, MediumBatch>();
         internal readonly Dictionary<int, MediumRack> Racks = new Dictionary<int, MediumRack>();
-        internal void Clear() { Batches.Clear(); Racks.Clear(); }
+        internal long LastCargoSequence;
+        // Selects managed actor provenance only. A matching positive session does not
+        // establish native-world readiness, identity, mutation authority or load success.
+        internal static MediumState SelectForSession(long currentSession, long activeSession, MediumState active,
+            long preparedSession, MediumState prepared)
+        {
+            if (currentSession <= 0) return null;
+            if (active != null && activeSession == currentSession) return active;
+            return preparedSession == currentSession ? prepared : null;
+        }
+        internal void Clear() { Batches.Clear(); Racks.Clear(); LastCargoSequence = 0; }
         internal void RemoveWorker(int slot)
         {
             foreach (uint id in Batches.Where(p => p.Value.WorkerSlot == slot && p.Value.Phase != BatchPhase.Ready).Select(p => p.Key).ToArray()) Batches.Remove(id);
@@ -151,6 +166,127 @@ namespace ByzantineArmorerUI
             }
             Clear(); foreach (var p in next.Racks) Racks.Add(p.Key, p.Value); foreach (var p in next.Batches) Batches.Add(p.Key, p.Value);
         }
+        // Legacy MED2 is decoded into an independent object first. Racks remain in that
+        // cold legacy object for the shared import plan; this new object owns actors only.
+        // Ready.Yield is native bonus INPUT and must not become final cargo here.
+        internal MediumState PrepareLegacyActors()
+        {
+            if (LastCargoSequence != 0 || Batches.Values.Any(b => b.CargoSequence != 0))
+                throw new InvalidDataException("Only an untouched legacy actor state may be projected.");
+            var result = new MediumState();
+            foreach (MediumBatch batch in Batches.Values.OrderBy(b => b.WorkerGlobal))
+            {
+                if (batch.Phase == BatchPhase.Carrying && batch.Carried == 0) continue;
+                var copy = CopyActor(batch);
+                if (copy.Phase == BatchPhase.Carrying) copy.CargoSequence = ++result.LastCargoSequence;
+                result.Batches.Add(copy.WorkerGlobal, copy);
+            }
+            return result;
+        }
+
+        // Called by the real economy under the engine monitor after the entire shared
+        // storage cohort is ready. The owned probe supplies phase-specific custody;
+        // the owned discard uses the exact shared cargo snapshot, never private stock.
+        // A confirmed loss can make progress while another row remains unknown. Saves
+        // and consumer activation remain blocked until every remaining row is present.
+        internal bool ReconcileActors(Func<MediumBatch, MediumActorPresence> observe,
+            Func<MediumBatch, bool> discard)
+        {
+            bool complete = true;
+            foreach (MediumBatch batch in Batches.Values.ToArray())
+            {
+                MediumActorPresence presence = observe(batch);
+                if (presence == MediumActorPresence.Present) continue;
+                if (presence != MediumActorPresence.Lost) { complete = false; continue; }
+                // A dead carrier's FINAL cargo is still framework-owned. Retain the
+                // association on refusal; a later tick retries the same cargo identity.
+                if (batch.Phase == BatchPhase.Carrying && (!discard(batch) || batch.Carried != 0))
+                { complete = false; continue; }
+                Batches.Remove(batch.WorkerGlobal);
+            }
+            return complete;
+        }
+
+        internal MediumState CloneActors()
+        {
+            var result = new MediumState { LastCargoSequence = LastCargoSequence };
+            foreach (MediumBatch batch in Batches.Values)
+                result.Batches.Add(batch.WorkerGlobal, CopyActor(batch));
+            return result;
+        }
+
+        private static MediumBatch CopyActor(MediumBatch batch) => new MediumBatch {
+            WorkerSlot = batch.WorkerSlot, WorkerGlobal = batch.WorkerGlobal,
+            WorkshopSlot = batch.WorkshopSlot, Workshop = batch.Workshop,
+            Phase = batch.Phase, Yield = batch.Yield, Carried = batch.Carried,
+            CargoSequence = batch.CargoSequence
+        };
+
+        // Schema 2 is solely the consumer actor checkpoint. Shared physical allocations,
+        // final cargo quantities and replay streams are saved by APIShared in its paired
+        // protected record. MED2/schema1 Save/Load above remain the legacy decoder only.
+        internal byte[] SaveActors()
+        {
+            if (Racks.Count != 0 || LastCargoSequence < 0 || Batches.Count > 10000)
+                throw new InvalidDataException("Actor checkpoints must not contain a private stock ledger.");
+            MediumBatch[] actors = Batches.Values
+                .Where(b => b.Phase != BatchPhase.Carrying || b.Carried != 0)
+                .OrderBy(b => b.WorkerGlobal).ToArray();
+            var sequences = new HashSet<long>();
+            foreach (MediumBatch batch in actors) ValidateActor(batch, LastCargoSequence, sequences);
+            using (var stream = new MemoryStream()) using (var writer = new BinaryWriter(stream))
+            {
+                writer.Write(0x3244454D); writer.Write(2); writer.Write(LastCargoSequence); writer.Write(actors.Length);
+                foreach (MediumBatch batch in actors)
+                {
+                    writer.Write(batch.WorkerSlot); writer.Write(batch.WorkerGlobal); writer.Write(batch.WorkshopSlot);
+                    WriteId(writer, batch.Workshop); writer.Write((byte)batch.Phase);
+                    writer.Write(batch.Yield); writer.Write(batch.Carried); writer.Write(batch.CargoSequence);
+                }
+                return stream.ToArray();
+            }
+        }
+
+        // Failure-atomic cold decoder. No native world is inspected and no preceding
+        // actor state is cleared on malformed/future/truncated input.
+        internal void LoadActors(byte[] data)
+        {
+            if (data == null) throw new InvalidDataException("The actor checkpoint is missing.");
+            var next = new MediumState();
+            using (var stream = new MemoryStream(data, false)) using (var reader = new BinaryReader(stream))
+            {
+                if (reader.ReadInt32() != 0x3244454D || reader.ReadInt32() != 2)
+                    throw new InvalidDataException("Unknown Medium actor checkpoint.");
+                next.LastCargoSequence = reader.ReadInt64();
+                if (next.LastCargoSequence < 0) throw new InvalidDataException("Invalid cargo creation high-watermark.");
+                int count = ReadCount(reader);
+                var sequences = new HashSet<long>();
+                for (int i = 0; i < count; i++)
+                {
+                    var batch = new MediumBatch { WorkerSlot = reader.ReadInt32(), WorkerGlobal = reader.ReadUInt32(),
+                        WorkshopSlot = reader.ReadInt32(), Workshop = ReadId(reader), Phase = (BatchPhase)reader.ReadByte(),
+                        Yield = reader.ReadInt32(), Carried = reader.ReadInt32(), CargoSequence = reader.ReadInt64() };
+                    ValidateActor(batch, next.LastCargoSequence, sequences);
+                    if (next.Batches.ContainsKey(batch.WorkerGlobal)) throw new InvalidDataException("Duplicate Medium worker.");
+                    next.Batches.Add(batch.WorkerGlobal, batch);
+                }
+                if (stream.Position != stream.Length) throw new InvalidDataException("Trailing Medium actor bytes.");
+            }
+            Clear(); LastCargoSequence = next.LastCargoSequence;
+            foreach (var row in next.Batches) Batches.Add(row.Key, row.Value);
+        }
+
+        private static void ValidateActor(MediumBatch batch, long last, HashSet<long> sequences)
+        {
+            if (batch == null || batch.WorkerSlot < 1 || batch.WorkerSlot > 100000 || batch.WorkerGlobal == 0 ||
+                batch.WorkshopSlot < 1 || batch.WorkshopSlot > 100000 || !batch.Workshop.Valid ||
+                batch.Phase < BatchPhase.Forging || batch.Phase > BatchPhase.Carrying || batch.Yield < 1 || batch.Yield > 10 ||
+                (batch.Phase == BatchPhase.Carrying
+                    ? batch.Carried < 1 || batch.Carried > 100 || batch.CargoSequence <= 0 || batch.CargoSequence > last || !sequences.Add(batch.CargoSequence)
+                    : batch.Carried != 0 || batch.CargoSequence != 0))
+                throw new InvalidDataException("Invalid Medium actor/cargo association.");
+        }
+
         private static int ReadCount(BinaryReader r) { int n = r.ReadInt32(); if (n < 0 || n > 10000) throw new InvalidDataException("Medium save count out of bounds."); return n; }
         private static void WriteId(BinaryWriter w, ArmorerIdentity id) { w.Write(id.Global); w.Write(id.Owner); }
         private static ArmorerIdentity ReadId(BinaryReader r) => new ArmorerIdentity(r.ReadUInt32(), r.ReadByte());

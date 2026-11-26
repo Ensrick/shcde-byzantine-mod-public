@@ -86,7 +86,7 @@ namespace ByzantineArmorerUI
             armoryContext = false;
             try
             {
-                if (MediumVisualPlan.MediumRackIndex(file, image, true) >= 0 && economy.Ready && MediumEconomy.SinglePlayer)
+                if (MediumVisualPlan.MediumRackIndex(file, image, true) >= 0 && economy.Ready && economy.SharedReady && MediumEconomy.SinglePlayer)
                 {
                     try
                     {
@@ -103,12 +103,11 @@ namespace ByzantineArmorerUI
         }
         private bool IsCarrying(int slot)
         {
-            if (!economy.Ready || !MediumEconomy.SinglePlayer) return false;
+            if (!economy.Ready || !economy.SharedReady || !MediumEconomy.SinglePlayer) return false;
             lock (economy.Gate)
             {
                 return GameUnitManagerAPI.Instance.TryGetUnitById(slot, out GameUnit* u) && u != null && u->r_GlobalId != 0 &&
-                    economy.State.Batches.TryGetValue(u->r_GlobalId, out var b) && b.WorkerSlot == slot &&
-                    b.Workshop.Owner == (byte)u->r_ControllableForPlayerId && b.Phase == BatchPhase.Carrying && b.Carried > 0;
+                    economy.IsCarrying(slot, u->r_GlobalId, (byte)u->r_ControllableForPlayerId);
             }
         }
         private void Render(SpriteRenderer renderer, int file, int image, int colour, bool alternate, int chopFeet, int transparency)

@@ -56,11 +56,11 @@ namespace ByzantineArmorerUI
             update.Original();
             try
             {
-                if (!economy.Ready || !economy.WorldArtReady || !MediumEconomy.SinglePlayer) return;
+                if (!economy.Ready || !economy.SharedReady || !economy.WorldArtReady || !MediumEconomy.SinglePlayer) return;
                 lock (economy.Gate)
                 {
                     if (!economy.Rack(slot, out var rack)) return;
-                    int medium = economy.State.Count(rack);
+                    int medium = economy.RackCount(rack);
                     if (medium == 0 || !GameBuildingManagerAPI.Instance.TryGetBuildingById(slot, out GameBuilding* b)) return;
                     // Native stocks disappear when the native Armory visibility state is zero.
                     if (*(ushort*)((byte*)b + 0x9E) == 0) return;

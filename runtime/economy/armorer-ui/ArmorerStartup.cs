@@ -10,7 +10,7 @@ namespace ByzantineArmorerUI
     {
         void RegisterSelectionSave();
         void UnregisterSelectionSave();
-        IDisposable StartEconomy(ReadOnlySpan<byte> image);   // native worker/capacity detours, Medium save handler
+        IDisposable StartEconomy(ReadOnlySpan<byte> image);   // source diagnostic worker hold; process-lived shared storage/save enrollment
         void BindRecruitment();
         void UnbindRecruitment();
         IDisposable StartRackRoute(ReadOnlySpan<byte> image);   // native Armory display detour
@@ -20,10 +20,12 @@ namespace ByzantineArmorerUI
         void StopDriver();
     }
 
-    // Startup is one transaction (FWP-D1-02): each part registers its undo before
-    // the next part starts. If any part throws, every undo runs, newest first,
-    // and the failure is rethrown, so no Medium detour stays installed without
-    // its panel and market.
+    // Consumer startup is one transaction (FWP-D1-02): each part registers its undo
+    // before the next starts. Failure runs every undo newest first and is rethrown.
+    // This releases consumer resources and the raw selection handler. APIShared's
+    // hooks and protected-save enrollment remain process-lived: Economy.Dispose
+    // must disable its retained callbacks and refuse checkpoints, not unregister.
+    // Partial startup therefore requires a process restart before another attempt.
     internal static class ArmorerStartup
     {
         internal static void Run(IArmorerStartupParts parts, ReadOnlySpan<byte> image, Action<string> rollbackFailure)

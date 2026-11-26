@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Threading;
+using APIShared;
 using BepInEx;
 using BepInEx.Logging;
 using SHCDESE.API;
@@ -10,12 +12,17 @@ namespace ByzantineArmorerUI
 {
     [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.5")]
     [BepInDependency("000shcdese")]
+    [BepInDependency("APIShared_Serp")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Guid = "ByzantineArmorerUI";
         private static ManualLogSource log;
         private static string directory;
         private static bool started;
+        private static SynchronizationContext unityContext;
+        private static int unityThreadId, startupDispatchFailed;
+        private static CrusaderLibraryLoadContext libraryContext;
+        private static ModApiClient sharedClient;
         private static int yield, buy, sell;
         private static bool tradingEnabled;
         private static MediumWorldArt worldArt;
@@ -29,32 +36,87 @@ namespace ByzantineArmorerUI
             buy = Math.Max(1, Math.Min(10000, Config.Bind("MediumArmor", "BuyPrice", 30, "Gold per Medium suit.").Value));
             sell = Math.Max(1, Math.Min(buy, Config.Bind("MediumArmor", "SellPrice", 15, "Gold received per Medium suit.").Value));
             tradingEnabled = Config.Bind("MediumArmor", "TradingEnabled", true, "Allow Medium armor trading at an owned market, independently of Heavy armor's map availability. Requires Armory space and gold to buy.").Value;
-            CrusaderLibrary.Instance.LibraryLoaded += context => StartPanel(context.ModuleHandle, context.Memory);
-        }
-        private static void StartPanel(IntPtr module, ReadOnlySpan<byte> image)
-        {
-            if (started) return; started = true;
-            var parts = new LiveParts(module);
+            // Both readiness callbacks may run on a publisher thread. Capture Unity once,
+            // before subscribing, and retain the SE-owned context rather than its span.
+            unityContext = SynchronizationContext.Current;
+            unityThreadId = Thread.CurrentThread.ManagedThreadId;
+            if (unityContext == null || !string.Equals(unityContext.GetType().FullName,
+                "UnityEngine.UnitySynchronizationContext", StringComparison.Ordinal))
+            {
+                RefuseStartup("Unity startup context is unavailable.");
+                return;
+            }
             try
             {
-                // One transaction (FWP-D1-02): a failure in any part rolls back
-                // every hook, save handler and API binding installed before it.
-                ArmorerStartup.Run(parts, image, failure => log.LogError("Armorer UI rollback step failed: " + failure));
-                rackRoute = parts.RackRoute;
-                log.LogInfo("Armorer native GUI ready: Heavy/Medium production, native market controls, saved batches and Armory stock.");
+                ApiShared.ForMod(Guid).WhenReady(client => PostStartup(() => {
+                    if (client.State != NativeApiState.Ready)
+                    {
+                        RefuseStartup("APIShared native publication is unavailable.");
+                        return;
+                    }
+                    sharedClient = client;
+                    StartPanel();
+                }));
+                CrusaderLibrary.Instance.LibraryLoaded += context => PostStartup(() => {
+                    libraryContext = context;
+                    StartPanel();
+                });
             }
-            catch (Exception ex) { rackRoute = null; log.LogError("Armorer UI startup failed; Medium hooks rolled back: " + ex); }
+            catch (Exception ex) { RefuseStartup("Readiness registration failed: " + ex); }
+        }
+        private static void PostStartup(Action action)
+        {
+            SynchronizationContext context = unityContext;
+            if (context == null || Volatile.Read(ref startupDispatchFailed) != 0) return;
+            try
+            {
+                context.Post(_ => {
+                    if (started || Volatile.Read(ref startupDispatchFailed) != 0) return;
+                    if (Thread.CurrentThread.ManagedThreadId != unityThreadId)
+                    {
+                        RefuseStartup("Captured Unity context dispatched on a different thread.");
+                        return;
+                    }
+                    try { action(); }
+                    catch (Exception ex) { RefuseStartup("Readiness callback failed: " + ex); }
+                }, null);
+            }
+            catch (Exception ex) { RefuseStartup("Unity startup dispatch failed: " + ex); }
+        }
+        private static void RefuseStartup(string reason)
+        {
+            if (Interlocked.Exchange(ref startupDispatchFailed, 1) == 0)
+                log.LogError("Armorer UI startup refused; restart required before retry: " + reason);
+        }
+        private static void StartPanel()
+        {
+            if (started || Volatile.Read(ref startupDispatchFailed) != 0 || libraryContext == null || sharedClient == null) return;
+            started = true;
+            CrusaderLibraryLoadContext context = libraryContext;
+            var parts = new LiveParts(context.ModuleHandle, sharedClient);
+            try
+            {
+                // Roll back consumer resources on failure. APIShared hook ownership and
+                // protected-save enrollment are process-lived; rollback disables callbacks
+                // and refuses checkpoints, and partial startup cannot retry until restart.
+                // Memory is read only here; no span crosses the readiness/Unity dispatch.
+                ArmorerStartup.Run(parts, context.Memory, failure => log.LogError("Armorer UI rollback step failed: " + failure));
+                rackRoute = parts.RackRoute;
+                log.LogInfo("Armorer UI initialized; Medium production/delivery and recruitment remain unavailable pending qualified shared commit services.");
+            }
+            catch (Exception ex) { rackRoute = null; log.LogError("Armorer UI startup failed; consumer rollback requested. Shared save enrollment remains process-lived; restart required before retry: " + ex); }
         }
 
         private sealed class LiveParts : IArmorerStartupParts
         {
             private readonly ArmorerSelection store = new ArmorerSelection();
             private readonly IntPtr module;
+            private readonly ModApiClient api;
             private MediumEconomy economy;
             private ArmorerPanel panel;
             private MediumMarketPanel market;
             internal MediumRackRoute RackRoute { get; private set; }
-            internal LiveParts(IntPtr module) { this.module = module; }
+            internal LiveParts(IntPtr module, ModApiClient api) { this.module = module; this.api = api; }
             public void RegisterSelectionSave()
             {
                 if (!ModSaveDataAPI.Instance.RegisterModDataHandler(Guid, _ => store.Save(),
@@ -62,7 +124,7 @@ namespace ByzantineArmorerUI
                     throw new InvalidOperationException("Armorer UI save handler already registered.");
             }
             public void UnregisterSelectionSave() => ModSaveDataAPI.Instance.UnregisterModDataHandler(Guid);
-            public IDisposable StartEconomy(ReadOnlySpan<byte> image) => economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image);
+            public IDisposable StartEconomy(ReadOnlySpan<byte> image) => economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image, api);
             public void BindRecruitment() => MediumRecruitmentApi.Bind(economy.RecruitmentStock, economy.ConsumeReserved);
             public void UnbindRecruitment() => MediumRecruitmentApi.Unbind();
             public IDisposable StartRackRoute(ReadOnlySpan<byte> image) => RackRoute = new MediumRackRoute(economy, module, image, log);

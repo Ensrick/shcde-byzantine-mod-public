@@ -5,6 +5,34 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## Unreleased: shared storage consumer migration (2026-11-20)
+
+PROPOSED private source candidate; version remains 0.2.5. NOT INSTALLABLE. Not built,
+installed, launch-qualified or accepted in game. See [shared storage migration](SHARED_STORAGE_MIGRATION.md)
+for ownership, compatibility and the missing framework contracts.
+
+- Shared Armory storage, market exchanges, stock/art observations, protected-save
+  enrollment and cold legacy import are implemented as source. The private rack ledger
+  is not a fallback, and competing consumer capacity detours are removed.
+- Preserve Forging/Ready as actor progress and Ready.Yield as base input. Import legacy
+  rack amounts as physical stock and positive final Carrying amounts as cargo. The
+  actor-only codec and managed session-origin selector preserve the distinction.
+- Production and delivery are unavailable until a shared owner can safely adopt actors
+  and own production admission, native writes, bonus/custody handoff and commit/abort.
+  The retained worker hold is a source diagnostic, not a qualified production path.
+- Migrated recruitment is unavailable. MediumRecruitmentApi version 1 stays unchanged;
+  stock returns -1 (unavailable), not zero. Safe recruitment requires shared pre-payment
+  physical reservation plus owned commit/abort across native payment and unit transition.
+- Preserve the rejected consumer delivery prototype only in REJECTED-HANDOFF.patch.
+  Its active helper and fixtures are removed. Final-field observations could not prove
+  the original Pre tuple, protect masked iron, or make post-payment debit transactional.
+- Require both SE library and APIShared readiness on captured Unity context. Shared
+  ownership/enrollment is process-lived; failed partial startup requires restart.
+
+Managed codec/projection/origin checks remain proposed source checks; this update did
+not execute them. No claim is made for native production, recruitment, installability
+or launch. Visual and sound acceptance remain the author's responsibility.
+
 ## Unreleased: finished-stock worker adoption (2026-10-20)
 
 Source and managed regression qualified; not built as a production plugin or installed.
