@@ -85,6 +85,14 @@ remote content/LFS verification and original-ID recovery remain separate gates.
 Use a separately qualified conversion when new payload or attribute policy falls
 outside this append scope.
 
+Append keeps a 30-second timeout for ordinary Git commands and native object
+inventories; only the converted-object inventory may run for up to 60 seconds.
+The inventory format, 100,000-object limit and 16 MiB postcapture output check
+are unchanged. Under the maintained resource owner, the 180-second operation
+deadline, 1 GiB Job cap, two CPU cores, 4 GiB headroom and 512 MiB owned-output
+limit remain separate bounds. A timeout preserves failure evidence; it does not
+automatically retry or authorize a longer operation.
+
 The publisher verifies the target is the expected private LFS-enabled project,
 uses its own local `glab auth git-credential` helper, and preflights every intended
 head, tag and provenance ref against one exact remote-ref snapshot before uploading

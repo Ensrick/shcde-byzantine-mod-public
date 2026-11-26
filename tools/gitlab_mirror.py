@@ -217,12 +217,12 @@ class IncrementalMirror:
         if not ok:
             raise RuntimeError(message)
 
-    def run(self, repo, *args, data=None, extra_env=None, accept=(0,)):
+    def run(self, repo, *args, data=None, extra_env=None, accept=(0,), timeout=30):
         result = subprocess.run(
             ['git', '--no-optional-locks', '--no-replace-objects', '--no-lazy-fetch', '-C', str(repo), *args],
             input=data, stdin=None if data is not None else subprocess.DEVNULL,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=self.env | (extra_env or {}),
-            timeout=30, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            timeout=timeout, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         self.need(len(result.stdout) + len(result.stderr) <= 16 * 1024**2, 'Append metadata output exceeds16MiB')
         self.need(result.returncode in accept, 'Append Git refused: ' + args[0])
         return result.stdout
@@ -237,8 +237,8 @@ class IncrementalMirror:
         self.need(len(rows) <= 100000 and len(rows) == len(set(rows)), 'Append commit closure cap/duplicates')
         return rows
 
-    def object_ids(self, repo, values):
-        rows = self.run(repo, 'rev-list', '--objects', *values).splitlines()
+    def object_ids(self, repo, values, *, timeout=30):
+        rows = self.run(repo, 'rev-list', '--objects', *values, timeout=timeout).splitlines()
         result = {row.split(b' ', 1)[0].decode() for row in rows}
         self.need(len(result) <= 100000, 'Append object inventory exceeds100000')
         return result
@@ -560,7 +560,7 @@ class IncrementalMirror:
                 self.need(converted[ref] == previous, 'Existing converted tag changed')
         original_ids = self.object_ids(self.source, self.source_before.values())
         self.need(self.old_inventory <= original_ids, 'Append lost original history')
-        converted_ids = self.object_ids(self.mirror, converted.values())
+        converted_ids = self.object_ids(self.mirror, converted.values(), timeout=60)
         metadata = self.metadata(self.mirror, converted_ids)
         self.need(not any(kind == 'blob' and size >= 100 * 1024**2 and oid not in self.pointers
                           for oid, (kind, size) in metadata.items()), 'Converted append contains an oversized raw blob')
