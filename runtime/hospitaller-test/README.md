@@ -174,3 +174,13 @@ rights; plan-tier/date clearance is still outstanding for a public voice build.
 
 The author's subsequent timing/team-colour corrections are separate review work;
 see FOLLOW_UP.md. R1.3 changes neither approved art nor attack pacing.
+
+## 0.1.3.3: Deferred Art Loading (staged 2026-11-26)
+
+Startup no longer decodes the art. `Atlas` validates the manifest at LibraryLoaded;
+a background thread reads, SHA-256 verifies and decodes the page files; `TestDriver`
+uploads one per frame; any draw first completes whatever is outstanding. A failed
+check stops the test exactly as a failed startup check did. Log lines:
+`Hospitaller art deferred: ...` at startup and `Hospitaller art ready ... ms after
+startup: ...` when the last page is uploaded (decoder route, verify time, Unity-thread
+upload time and first-use waits). Offline checks and their limits: `tests/StartupArt/README.md`.
