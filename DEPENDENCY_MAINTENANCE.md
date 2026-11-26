@@ -131,6 +131,93 @@ If the author starts the game during replacement, it stops further writes and
 retains the backup for recovery once the game closes. It cannot lock out the
 author's launch; never report runtime activation from this installation check.
 
+## Recovering an interrupted official SE update
+
+The maintained updater records its complete prestate before the first live
+rename. Its write-through prestate and intent journal include the two owned
+trees, root-file preimages or absence, candidate hashes, protected files, exact
+request and writer identity. Temporary copies remain outside game scanning
+paths. This supports recovery after process termination; it does not make the
+multi-directory update atomic or qualify power-loss/filesystem recovery.
+
+These commands are payloads for the existing bounded PowerShell 7 child. Keep
+its original process/Job limits, live desktop reserve, deadline and log cap.
+Supply `OwnerResultPath` as the fresh result path that the outer owner writes
+only after its Job is empty and closed. Existing required update arguments and
+the exact-version approval in [CONVENTIONS.md](CONVENTIONS.md#4a-the-shared-game-install-added-2026-10-08-incident)
+still apply. Keep the fresh backup outside the game directory and on the
+game's volume. Keep `OutputPath` outside both the game and backup directories.
+An existing receipt file is protected and causes refusal before replacement.
+
+```powershell
+$seUpdateArgs = @{
+    GamePath = $gameDir
+    PackagePath = $officialZip
+    ExpectedVersion = $expectedSeVersion
+    ExpectedPackageSha256 = $officialZipSha256
+    ExpectedBaselineSha256 = $installedSeSha256
+    BackupPath = $freshSeBackup
+    OutputPath = $freshSeReceipt
+    OwnerResultPath = $freshSeOwnerResult
+}
+& ./tools/dependencies/update_script_extender.ps1 @seUpdateArgs
+```
+
+A terminated Job is a failed attempt. Preserve its actual result/logs, staging,
+backup and install lock. Do not rerun the normal update into those paths or
+launch the game during a mixed/unknown state. The PID stored by the short-lived
+`install_lock.py acquire` command is not proof that the writer has stopped.
+Require the original owner's actual empty/closed Job receipt and the updater's
+PID plus creation-time identity to be gone, then obtain fresh resource admission
+for a separate bounded repair using the same original arguments:
+
+```powershell
+$stoppedSeOwnerHash = (Get-FileHash -LiteralPath $freshSeOwnerResult -Algorithm SHA256).Hash
+& ./tools/dependencies/update_script_extender.ps1 @seUpdateArgs -Recover `
+    -StoppedOwnerReceipt $freshSeOwnerResult `
+    -ExpectedStoppedOwnerReceiptSha256 $stoppedSeOwnerHash
+```
+
+`-Recover` requires that exact receipt path to match the durable `OwnerResultPath`,
+its pinned hash to match, and `jobEmpty` and `jobClosedAndInvalidated` to be true.
+The original writer identity must no longer be alive. The game must be closed
+and the original transaction's lock token must still own the install. A missing
+owner result or an update started without `OwnerResultPath` cannot use this
+recovery entry. Never replace those prerequisites with a fabricated receipt or
+break a foreign/stale lock on the strength of its acquisition PID.
+
+Before restoring any live member, recovery checks protected files and every
+owned/root/dependent preimage against known old, candidate or absent states.
+Unknown bytes, changed backups, lost ownership or game activity refuse repair
+without overwriting them. Recognized candidate success receipts are retained
+under `revoked-receipts`; their former presence cannot establish installation
+success. Recovery restores the complete old cohort, verifies its fingerprints,
+runs the native ABI check, writes `recovery-result.json`, records the outcome in
+the install journal and then releases the lock. An incomplete repair retains
+the lock and rollback evidence. Keep the game unavailable until an independently
+verified complete cohort is present.
+
+The restartable hard-kill entry currently supports **updates without
+`-DependentBundle`**. Normal coordinated dependent-bundle installation and
+catchable-error rollback retain their existing route. A transaction involving
+a dependent child's interrupted writes needs a separately qualified recovery
+strategy; the new entry refuses such a snapshot. These limits also exclude
+unknown foreign file changes and filesystem/power loss. Actual process-death
+qualification used same-volume local fixture paths; other output-volume
+publication and interrupted-recovery layouts remain unqualified. Successful
+restoration is evidence for the old cohort, not installation of the new version.
+
+The existing transaction fixture offers `-Phase OrdinaryA`, `OrdinaryB`, `Crash`
+and `RecoveryDispatch` for separate fresh roots under the same bounded owner.
+Both ordinary groups are required; atomic helper controls run in A. Default
+`All` retains the complete suite. Its process-death cases kill actual owned
+PowerShell children between real moves. The Job-closure payload, release API,
+install lock/journal and native ABI boundaries are explicitly controlled in the
+fixture. Fixture success does not establish those real integration boundaries,
+version approval or an installed-candidate launch. After a complete real update,
+verify the actual installed cohort and journal, then perform the required silent
+startup check before author visual/feel testing.
+
 ## Coverage and remaining adoption
 
 SE has an executable currency gate and scoped release integration. Maintenance

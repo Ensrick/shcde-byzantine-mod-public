@@ -9,7 +9,11 @@ param(
  [Parameter(Mandatory=$true)][string]$OutputPath,
  # Plugins rebuilt or migrated for the new SE (tools/abi/install_abi_migration.py bundle). Checked by the
  # compatibility gate in place of the files they replace and installed in the same transaction.
- [string]$DependentBundle
+ [string]$DependentBundle,
+ [string]$OwnerResultPath,
+ [switch]$Recover,
+ [string]$StoppedOwnerReceipt,
+ [string]$ExpectedStoppedOwnerReceiptSha256
 )
 # Official complete bundle only. No launches, process input or recursive deletes.
 $ErrorActionPreference='Stop'
@@ -31,7 +35,36 @@ function Assert-SEChild([string]$path,[string]$parent){
  $full=[IO.Path]::GetFullPath($path); $prefix=[IO.Path]::GetFullPath($parent).TrimEnd('\')+'\'
  if(-not $full.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Resolved dependency path escapes its intended root.'}
 }
+if($Recover){
+ Assert-SEGameClosed
+ if(-not $StoppedOwnerReceipt -or $ExpectedStoppedOwnerReceiptSha256 -notmatch '^[0-9a-fA-F]{64}$' -or (SEHash $StoppedOwnerReceipt) -ine $ExpectedStoppedOwnerReceiptSha256){throw 'Exact closed-owner receipt required for crash recovery.'}
+ $proof=(Read-SEBundleJSON $StoppedOwnerReceipt).Value
+ if($proof.jobEmpty -ne $true -or $proof.jobClosedAndInvalidated -ne $true){throw 'Original owned Job closure is unproved.'}
+ $state=Read-SEUpdatePrestate $game $backup $output $ExpectedVersion $ExpectedPackageSha256 $ExpectedBaselineSha256
+ if($state.Dependent){throw 'Hard-kill recovery of dependent child writes is not qualified; preserve the cohort and lock.'}
+ if(-not $state.OwnerResultPath -or -not([IO.Path]::GetFullPath($StoppedOwnerReceipt)).Equals($state.OwnerResultPath,[StringComparison]::OrdinalIgnoreCase)){throw 'Closed-owner receipt is not bound to this transaction.'}
+ $writer=$null
+ try{$writer=[Diagnostics.Process]::GetProcessById([int]$state.WriterPid)}catch [ArgumentException]{}
+ if($writer){try{if($writer.StartTime.ToFileTimeUtc() -eq [long]$state.WriterStartFileTime){throw 'Original transaction writer is still alive; recovery refused.'}}finally{$writer.Dispose()}}
+ Assert-SELockOwner $game $state.Token
+ try{
+  Restore-SEUpdatePrestate $state $game $backup $state.Token
+  Assert-SEGameClosed
+  & dotnet (Join-Path $PSScriptRoot '../abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll') --game $game --native --quiet
+  if($LASTEXITCODE -ne 0){throw 'Restored cohort native ABI check failed.'}
+  Write-SERecoveryJSON (Join-Path $backup 'recovery-result.json') @{schema='official_se_crash_recovery/1';transactionId=$state.id;restoredOld=$true;nativeAbiPassed=$true;ownerReceipt=$StoppedOwnerReceipt;ownerReceiptSha256=$ExpectedStoppedOwnerReceiptSha256;gameStarted=$false}
+  $lockScript=Join-Path $PSScriptRoot '../game_install/install_lock.py'
+  & py -3 $lockScript record --game $game --session ('update_script_extender recovery '+$ExpectedVersion) --summary 'Interrupted SE transaction: complete old cohort restored and native ABI passed' --receipt (Join-Path $backup 'recovery-result.json') --abicheck 'PASS restored complete old cohort' | Out-Null
+  if($LASTEXITCODE -ne 0){throw 'Recovery journal failed; retain lock and evidence.'}
+  & py -3 $lockScript release --game $game --token $state.Token | Out-Null
+  if($LASTEXITCODE -ne 0){throw 'Recovery lock release failed.'}
+ }catch{Write-Warning -WarningAction Continue 'Recovery incomplete: preserve the exact lock, backup and original closed-Job evidence; do not launch.';throw}
+ Write-Host 'RECOVERED: complete old cohort restored; no game launch.'
+ return
+}
 Assert-SEGameClosed
+if(Test-Path -LiteralPath $output -PathType Leaf){throw 'Use a fresh receipt file; existing output is protected.'}
+if($OwnerResultPath){$OwnerResultPath=[IO.Path]::GetFullPath($OwnerResultPath)}
 if(Test-Path -LiteralPath $backup){throw 'Use a fresh dependency backup directory.'}
 if([IO.Path]::GetPathRoot($game) -ne [IO.Path]::GetPathRoot($backup)){throw 'Atomic bundle moves require backup on the game drive.'}
 if($backup.StartsWith($game+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Keep dependency backup outside the game, especially plugin/patcher scanning paths.'}
@@ -83,12 +116,7 @@ $gateOutput=& py @gateArgs 2>&1
 $gateOutput | ForEach-Object {Write-Host $_}
 if($LASTEXITCODE -ne 0){throw "Compatibility gate FAILED for SE ${ExpectedVersion}: installed plugins would break (report $gateReport). No game files changed. Migrate or rebuild the listed plugins and pass them with -DependentBundle."}
 $owned=@('BepInEx/plugins/000shcdese','BepInEx/patchers/SHCDESE.KillSwitch')
-function Protected-SEFingerprint([string[]]$Exclude=@()) {
- $lines=@(Get-ChildItem -LiteralPath (Join-Path $game 'BepInEx/plugins'),(Join-Path $game 'BepInEx/config'),(Join-Path $game 'BepInEx/patchers') -Recurse -File | Where-Object {
-  $full=$_.FullName; -not(@($owned | Where-Object {$full.StartsWith((Join-Path $game $_)+'\',[StringComparison]::OrdinalIgnoreCase)}).Count) -and -not(@($Exclude | Where-Object {$full.Equals($_,[StringComparison]::OrdinalIgnoreCase)}).Count)
- } | ForEach-Object {$_.FullName.Substring($game.Length+1)+'|'+(SEHash $_.FullName)} | Sort-Object)
- return $lines -join "`n"
-}
+function Protected-SEFingerprint([string[]]$Exclude=@()) {return Get-SEProtectedState $game $Exclude}
 $protected=Protected-SEFingerprint
 $configs=@(Get-ChildItem -LiteralPath (Join-Path $game 'BepInEx/config') -File | ForEach-Object {[pscustomobject]@{path=$_.Name;sha256=SEHash $_.FullName}})
 $troopDll=Join-Path $game 'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'
@@ -97,7 +125,7 @@ $troopHash=SEHash $troopDll
 $lockScript=Join-Path $PSScriptRoot '..\game_install\install_lock.py'
 $callerTokenExists=Test-Path Env:BYZANTINE_INSTALL_LOCK_TOKEN
 $callerToken=$env:BYZANTINE_INSTALL_LOCK_TOKEN
-$transactionFailure=$null
+$transactionFailure=$null;$transactionState=$null;$keepLock=$false
 $lockToken=& py -3 $lockScript acquire --game $game --session ('update_script_extender '+$ExpectedVersion) --purpose ('Script Extender '+$prior.installedVersion+' -> '+$ExpectedVersion)
 if($LASTEXITCODE -ne 0){throw 'Another session holds the game install lock; no game files changed.'}
 $activeLockToken=([string]$lockToken -replace '^nested:','')
@@ -117,14 +145,17 @@ try{
  if((SEHash (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll')) -ine $ExpectedBaselineSha256 -or (Protected-SEFingerprint) -cne $protected){throw 'Baseline changed during preparation; no bundle replacement.'}
  Assert-SEDependentState $dependentSnapshot 'before'
  Assert-SELockOwner $game $activeLockToken
+ $transactionState=Save-SEUpdatePrestate $game $backup $output $activeLockToken $ExpectedVersion $ExpectedPackageSha256 $ExpectedBaselineSha256 $ownedBefore $ownedCandidate $entries.ToArray() $dependentSnapshot $protected $protectedAfterDependent $OwnerResultPath
  $replacementStarted=$true
  foreach($relative in $owned){
   Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
   $target=Join-Path $game $relative; Assert-SEChild $target $game
   $saved=Join-Path $backup $relative; Assert-SEChild $saved $backup
   New-Item -ItemType Directory -Force -Path (Split-Path $saved) | Out-Null
+  Add-SERecoveryIntent $backup 'owned-old-move' $relative
   if(Test-Path -LiteralPath $target){Move-Item -LiteralPath $target -Destination $saved}
   $moved.Add($relative)
+  Add-SERecoveryIntent $backup 'owned-candidate-move' $relative
   Move-Item -LiteralPath (Join-Path $stage $relative) -Destination $target
  }
  foreach($entry in $entries){
@@ -135,8 +166,9 @@ try{
   Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
   $target=Join-Path $game $relative; Assert-SEChild $target $game
   $saved=Join-Path $backup $relative; Assert-SEChild $saved $backup
-  if(Test-Path -LiteralPath $target){New-Item -ItemType Directory -Force -Path (Split-Path $saved) | Out-Null;Copy-Item -LiteralPath $target -Destination $saved}
-  $rootBefore[$relative]=[pscustomobject]@{Before=(Get-SEFileHashOrAbsent $target);Candidate=$entry.sha256}
+  $prepared=@($transactionState.Roots | Where-Object {$_.Relative -ceq $relative});if($prepared.Count -ne 1){throw 'Root replacement was not prepared.'}
+  $rootBefore[$relative]=$prepared[0]
+  Add-SERecoveryIntent $backup 'root-replace' $relative
   $copied.Add($relative)
   if($rootBefore[$relative].Before -and (SEHash $saved) -cne $rootBefore[$relative].Before){throw 'Root member backup differs before replacement.'}
   Copy-SEAtomicFile (Join-Path $stage $relative) $target $entry.sha256 $rootBefore[$relative].Before $backup
@@ -150,6 +182,7 @@ try{
  $dependentReceipt=$null
  if($DependentBundle){
   Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
+  Add-SERecoveryIntent $backup 'dependent-install'
   $dep=& py -3 (Join-Path $PSScriptRoot '..\abi\install_abi_migration.py') --game $game --bundle $dependentSnapshot.Frozen --expected-targets (Join-Path $backup 'dependent-before.json') --receipt-dir (Join-Path $backup 'dependent-receipts') 2>&1
   $depExit=$LASTEXITCODE
   $dep | ForEach-Object {Write-Host $_}
@@ -236,68 +269,36 @@ try{
  Assert-SEDependentState $dependentSnapshot 'after'
  foreach($cfg in $configs){if((SEHash (Join-Path $game ('BepInEx/config/'+$cfg.path))) -cne $cfg.sha256){throw 'User config changed during installed postchecks.'}}
  $postInstallChecks=[ordered]@{nativeAbi=[ordered]@{passed=$true;report=$installedAbiReport};sdkContracts=[ordered]@{required=[bool]$sdkRequired;passed=$sdkPassed};pluginGraph=[ordered]@{passed=$true}}
- $result=[ordered]@{schema='official_se_dependency_update/1';installedAtUtc=[DateTimeOffset]::UtcNow.ToString('o');version=$ExpectedVersion;
+ $result=[ordered]@{schema='official_se_dependency_update/1';transactionId=$transactionState.id;installedAtUtc=[DateTimeOffset]::UtcNow.ToString('o');version=$ExpectedVersion;
   releaseUrl=$prior.officialReleaseUrl;officialCommit=$prior.officialCommit;packageSha256=$ExpectedPackageSha256.ToUpperInvariant();officialPackageId=$officialPackage[0].id;officialPackageFileId=$officialArchive[0].id;
   oldVersion=$prior.installedVersion;oldSha256=$prior.installedSha256;installedSha256=SEHash (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll');
   completeBundle=$true;bundleFiles=$entries.ToArray();existingConfigPreserved=$true;otherPluginsPreserved=$true;byzantineUnitsSha256=SEHash $troopDll;
   rollback=([IO.Path]::GetRelativePath((Get-Location).Path,$backup));gameStarted=$false;runtimeActivation='pending agent-verified silent graphics/batch launch, then author visual/feel review';fireSiphonerCorrection='not included';
   compatibilityGate=[ordered]@{passed=$true;report=$gateReport};dependentBundleReceipt=$dependentReceipt;postInstallChecks=$postInstallChecks}
  [IO.Directory]::CreateDirectory((Split-Path $output)) | Out-Null
- [IO.File]::WriteAllText($output,($result | ConvertTo-Json -Depth 6)+"`n",[Text.UTF8Encoding]::new($false))
- Copy-Item -LiteralPath $output -Destination (Join-Path $backup 'receipt.json')
+ $pendingReceipt=Join-Path $backup 'proposed-receipt.json'
+ Write-SERecoveryJSON $pendingReceipt $result
+ Add-SERecoveryIntent $backup 'publish-receipts'
+ Write-SERecoveryJSON $output $result -CreateOnly
+ Copy-SEAtomicFile $pendingReceipt (Join-Path $backup 'receipt.json') (SEHash $pendingReceipt) $null $backup
  $gateLine=@($gateOutput | Where-Object {"$_" -like 'GATE *'} | Select-Object -Last 1)
  & py -3 $lockScript record --game $game --session ('update_script_extender '+$ExpectedVersion) --summary ('Script Extender '+$prior.installedVersion+' -> '+$ExpectedVersion+' installed'+$(if($dependentReceipt){' with dependent bundle '+$dependentReceipt}else{''})) --receipt $output --abicheck ("$gateLine") | Out-Null
  if($LASTEXITCODE -ne 0){throw 'Install journal failed.'}
+ Add-SERecoveryIntent $backup 'committed'
  Write-Host "INSTALLED official SE $ExpectedVersion bundle; configs/other plugins preserved; no game launch."
 }catch{
  $reason=$_;$transactionFailure=$reason
  $recoveryErrors=New-Object 'System.Collections.Generic.List[string]'
- $restoreOwned=@();if($replacementStarted){$restoreOwned=@($owned)}
  try{
-  Assert-SEGameClosed
-  Assert-SELockOwner $game $activeLockToken
-  # Refuse unexpected bytes/types before changing either side of the pair.
-  Assert-SEDependentState $dependentSnapshot 'recoverable'
-  foreach($relative in $restoreOwned){
-   $target=Join-Path $game $relative;$saved=Join-Path $backup $relative
-   Assert-SEChild $target $game;Assert-SEChild $saved $backup
-   $current=Get-SETreeState $target
-   if($current.Exists -and -not(Test-SETreeEqual $current $ownedCandidate[$relative]) -and -not(Test-SETreeEqual $current $ownedBefore[$relative])){throw ('Foreign SE tree preserved; recovery refused: '+$relative)}
-   if(-not(Test-SETreeEqual $current $ownedBefore[$relative]) -and -not(Test-SETreeEqual (Get-SETreeState $saved) $ownedBefore[$relative])){throw 'Old SE backup changed.'}
-  }
-  foreach($relative in $copied){
-   $target=Join-Path $game $relative;$saved=Join-Path $backup $relative;$r=$rootBefore[$relative]
-   $actual=Get-SEFileHashOrAbsent $target
-   if($actual -and $actual -cne $r.Before -and $actual -cne $r.Candidate){throw ('Foreign root/config bytes preserved; recovery refused: '+$relative)}
-   if($r.Before -and (Get-SEFileHashOrAbsent $saved) -cne $r.Before){throw 'Root member backup changed.'}
-  }
-  Restore-SEDependentBefore $dependentSnapshot $game $backup $activeLockToken
-  foreach($relative in $copied){
-   Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
-   $target=Join-Path $game $relative;$saved=Join-Path $backup $relative;$r=$rootBefore[$relative]
-   $actual=Get-SEFileHashOrAbsent $target
-   if($actual -and $actual -ceq $r.Before){continue}
-   if($actual){Save-SEFailedFile $target (Join-Path $backup ('failed-new/'+$relative)) $r.Candidate}
-   if($r.Before){Copy-Item -LiteralPath $saved -Destination $target}
-  }
-  foreach($relative in $restoreOwned){
-   Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
-   $target=Join-Path $game $relative;$saved=Join-Path $backup $relative
-   if(Test-SETreeEqual (Get-SETreeState $target) $ownedBefore[$relative]){continue}
-   if(Test-Path -LiteralPath $target){$failed=Join-Path $backup ('failed-new/'+$relative);Assert-SEChild $failed $backup;Assert-SEOrdinary $failed;if(Test-Path -LiteralPath $failed){throw 'SE candidate archive already exists.'};New-Item -ItemType Directory -Force -Path (Split-Path $failed) | Out-Null;Move-Item -LiteralPath $target -Destination $failed}
-   if($ownedBefore[$relative].Exists){Move-Item -LiteralPath $saved -Destination $target}
-  }
-  Assert-SEDependentState $dependentSnapshot 'before'
-  foreach($relative in $restoreOwned){if(-not(Test-SETreeEqual (Get-SETreeState (Join-Path $game $relative)) $ownedBefore[$relative])){throw 'Restored SE tree differs.'}}
-  foreach($relative in $copied){$r=$rootBefore[$relative];$actual=Get-SEFileHashOrAbsent (Join-Path $game $relative);if($actual -cne $r.Before -and -not(-not $actual -and -not $r.Before)){throw 'Restored root member differs.'}}
+  if($transactionState){Restore-SEUpdatePrestate $transactionState $game $backup $activeLockToken}
+  Assert-SEGameClosed;Assert-SELockOwner $game $activeLockToken
   if((Protected-SEFingerprint) -cne $protected){throw 'Unrelated plugins/config differ; foreign changes were not overwritten.'}
-  Assert-SEGameClosed
   if($replacementStarted){
-  $restoredABI=& dotnet (Join-Path $PSScriptRoot '../abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll') --game $game --native --quiet 2>&1
-  $restoredABIExit=$LASTEXITCODE;$restoredABI | ForEach-Object {Write-Host $_}
-  if($restoredABIExit -ne 0){throw 'Restored cohort native ABI check failed.'}
+   $restoredABI=& dotnet (Join-Path $PSScriptRoot '../abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll') --game $game --native --quiet 2>&1
+   $restoredABIExit=$LASTEXITCODE;$restoredABI | ForEach-Object {Write-Host $_}
+   if($restoredABIExit -ne 0){throw 'Restored cohort native ABI check failed.'}
   }
- }catch{$recoveryErrors.Add($_.Exception.Message)}
+ }catch{$keepLock=$true;$recoveryErrors.Add($_.Exception.Message)}
  if($recoveryErrors.Count){throw ('Dependency update failed: '+$reason.Exception.Message+'; RECOVERY INCOMPLETE: '+($recoveryErrors -join '; ')+'. Preserve backup '+$backup)}
  throw ('Dependency update stopped/complete old cohort restored: '+$reason.Exception.Message)
 }
@@ -306,8 +307,9 @@ try{
  throw
 }finally{
  if($callerTokenExists){$env:BYZANTINE_INSTALL_LOCK_TOKEN=$callerToken}else{Remove-Item Env:BYZANTINE_INSTALL_LOCK_TOKEN -ErrorAction SilentlyContinue}
- & py -3 $lockScript release --game $game --token $lockToken | Out-Null
- if($LASTEXITCODE -ne 0){
+ if($keepLock){Write-Warning -WarningAction Continue 'Recovery incomplete; install lock intentionally retained. No launch until exact recovery.'}
+ else{& py -3 $lockScript release --game $game --token $lockToken | Out-Null}
+ if(-not $keepLock -and $LASTEXITCODE -ne 0){
   if($transactionFailure){Write-Warning -WarningAction Continue 'Install-lock release also failed; preserve the primary failure and inspect lock ownership.'}
   else{throw 'Update committed, but install-lock release failed; inspect lock ownership before any further writes.'}
  }
