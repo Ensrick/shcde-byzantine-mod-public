@@ -1,5 +1,27 @@
 # Byzantine mod: current in-game status
 
+## Script Extender 2.14.6 and clean startup — 2026-11-26
+
+**Installed 16:10-16:12 America/Chicago (Claude), author's exact-version go given the same day.**
+
+| Change | Evidence |
+| --- | --- |
+| Official Script Extender 2.14.4 -> **2.14.6** (`904f735a`), through `tools/dependencies/update_script_extender.ps1` | `../shcde-framework-plan/evidence/contributions/byz-se2146-update-20261126-claude/UPDATE.json`; rollback `../shcde-framework-plan/.local/se2146-rollback-20261126-claude-1` |
+| **LandscapeAnimals 0.2.3.1** in the same transaction: admits the reviewed SE 2.14.4/2.14.6 builds (0.2.3 refused 2.14.4 and kept the stock animals) and carries Sol's committed polling change. Art unchanged | `../shcde-landscape-themes/runtime/releases/animals_r5_se2144/` (SE_REVIEW.md, INSTALLATION.json) |
+| **BorderRiderActions retired**: the installed 0.1.4 refused at every startup (stale Preview pin, FWP-D2-05) and drew nothing; moved byte-verified to `BepInEx/plugins_archive` | `runtime/game_install/retirements/20261126-161234-retire.json` (restore command inside) |
+| AbiCheck after all three | PASS, 33 assemblies on SE 2.14.6, 14 pre-existing shared-native-site warnings |
+| Silent G0 launch, `_work/selftest/run-20261126-161827` | **OVERALL PASS**: main menu 19.1 s after the harness armed, no Byzantine/companion Error or Fatal, no Unity exception block, all 31 restore actions and 5,331 plugin/config hashes verified; peak job commit 8.38 GB, game working set 4.00 GB |
+
+Still open: one SE native diagnostic report per launch, a null-read access violation at the same
+JIT code offset (`...5DDA`) during the Extender's own "Applying Managed Detours" step, right after
+it creates the `GetRadarFromFile` detour; the game continues normally (a first-chance exception
+Mono handles, not a crash; not yet attributed to a method). The SE "Mod has no info.json" lines for
+CombatAudio, HopliteBalance, TeamHeraldry and MamelukVoiceTest remain (FWP-U-36). The only
+visible difference expected: the animal plugin is active again on SE 2.14.x (it had been refusing
+since the 2.14.4 install), so new Byzantine-palette animal placements get the Greek animals. The
+retired Border Rider bank drew nothing before, so its removal changes nothing on screen. Animal
+look and behavior still need your in-game verdict.
+
 ## Fire Siphoner attack audio removal — 2026-10-07
 
 **Installed: ByzantineUnits 0.1.49, 2026-10-07 at 17:18 America/Chicago.**
