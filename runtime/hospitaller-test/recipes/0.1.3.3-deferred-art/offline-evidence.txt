@@ -1,0 +1,16 @@
+SHA256.Create() = System.Security.Cryptography.SHA256Managed, runtime 4.0.30319.42000
+Reference decoder: Pillow 12.2.0
+Decoder vs Pillow: 44/44 page files byte-identical in both layouts (5460 ms)
+Candidate: constructor 23.5 ms; background completion 1922 ms over 125 pumps
+  log: Hospitaller art deferred: 22 pages, 14 clips and 7760 cells validated at startup; 44 page files are SHA-256 verified and decoded on a background thread, then uploaded one per frame. Decoder: test managed RGBA32.
+  log: Hospitaller art ready 1917 ms after startup: 44 page files (66228234 bytes) SHA-256 verified on the background thread in 1902 ms; 44 decoded off the Unity thread, 0 by Unity LoadImage; Unity-thread uploads 429 ms over 44 frames (max 13.1 ms); first-use waits 0 (0 ms).
+Uploaded textures equal to Pillow: 44/44
+Baseline 0.1.3 Atlas (GDI+ standing in for LoadImage): constructor 2082 ms
+Draw equivalence: 8982 draws over 7760 cells, 14 clips, chop -1..7, frames -1..count
+ESTIMATE (CLR 4.0.30319.42000, not the game's Mono; GDI+ stands in for Unity's LoadImage; GPU upload and Sprite.Create not measured)
+  44 page files, 66228234 bytes
+  0.1.3 Unity-thread startup stand-in: stream SHA-256 90 ms + second read 16 ms + decode 1275 ms = 1381 ms (+ manifest, 7,760 Sprite.Create and 44 uploads, not measured)
+  0.1.3.3 Unity-thread startup: Atlas constructor (manifest parse + validation) 24 ms
+  0.1.3.3 background thread: read 21 ms + SHA-256 39 ms + managed decode 1704 ms = 1764 ms (of which inflate alone about 910 ms)
+  0.1.3.3 Unity thread after startup: raw copy stand-in 63 ms total, 1.4 ms per file, one file per frame (GPU upload not measured)
+PASS 144 checks passed, 0 failed

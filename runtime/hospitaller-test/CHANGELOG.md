@@ -11,6 +11,15 @@
 - New Templar material review is ready; full animation exports and live UI QA
   remain pending. The installed add-on is still 0.1.3.
 
+## 0.1.3.3 (2026-11-26, STAGED from a side branch, not installed)
+
+- Startup-only change to the installed 0.1.3 line, built from
+  `claude/hospitaller-0133-deferred-art-20261126` (94bfe6b3 on 6f87e43b plus the
+  0.1.3.2 recipe patch), not from this canonical 0.1.4 source. Page files are
+  SHA-256 verified and decoded off the Unity thread and uploaded one per frame;
+  art, integrity refusals and behavior unchanged. Record and offline evidence:
+  `recipes/0.1.3.3-deferred-art/README.md`. 0.1.4 must carry the loader forward.
+
 ## 0.1.3 (2026-10-05)
 
 - Add seventeen author-prepared Knight foot/shared recordings to exact local
