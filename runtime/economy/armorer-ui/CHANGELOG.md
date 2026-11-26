@@ -7,19 +7,20 @@ its own.
 
 ## Unreleased: paused-carrier checkpoints and tracked migration checks (2026-11-26)
 
-PROPOSED durable source branch; no production build, installation or live result.
+Offline production compilation and direct-source regression checks passed; not
+installed or accepted in game. See the [qualification and remaining gates](SHARED_STORAGE_MIGRATION.md#offline-qualification-2026-11-26).
 Keep exact paused armourer cargo saveable under the same custody and sequence
 checks as active carriers. The worker's active-only advancement rule is unchanged.
-Unknown identity/status reads and confirmed death remain distinct. Move custody
-reads into a production partial compiled directly by the maintained controller
-fixture; no extracted-method generator is needed by tracked tests. Earlier
-selected-method red/green evidence does not qualify this new tracked tree.
+Unknown identity/status reads and confirmed death remain distinct. Custody reads
+are a production partial compiled directly by the maintained controller fixture;
+no extracted-method generator is needed by tracked tests. Version remains 0.2.5;
+this is source qualification, not a release or installation authorization.
 
 ## Unreleased: shared storage consumer migration (2026-11-20)
 
-PROPOSED private source candidate; version remains 0.2.5. NOT INSTALLABLE. Not built,
-installed, launch-qualified or accepted in game. See [shared storage migration](SHARED_STORAGE_MIGRATION.md)
-for ownership, compatibility and the missing framework contracts.
+This entry records the initial private source proposal; version remains 0.2.5.
+The migration remains NOT INSTALLABLE. See [shared storage migration](SHARED_STORAGE_MIGRATION.md)
+for current qualification, ownership, compatibility and missing native contracts.
 
 - Shared Armory storage, market exchanges, stock/art observations, protected-save
   enrollment and cold legacy import are implemented as source. The private rack ledger
@@ -39,13 +40,15 @@ for ownership, compatibility and the missing framework contracts.
 - Require both SE library and APIShared readiness on captured Unity context. Shared
   ownership/enrollment is process-lived; failed partial startup requires restart.
 
-Managed codec/projection/origin checks remain proposed source checks; this update did
-not execute them. No claim is made for native production, recruitment, installability
-or launch. Visual and sound acceptance remain the author's responsibility.
+The initial source proposal did not execute the managed checks. Later offline
+qualification is recorded in the linked migration guide. Native production,
+recruitment, installability and launch remain pending; visual and sound acceptance
+remain the author's responsibility.
 
 ## Unreleased: finished-stock worker adoption (2026-10-20)
 
-Source and managed regression qualified; not built as a production plugin or installed.
+At this step, source and managed regression were qualified; no production plugin build
+or installation was claimed.
 Register a replacement worker's batch key before removing the original key or changing
 the batch identity. If registration fails, already-made Medium stock remains available
 to the original identity and a later replacement can retry. Three new checks execute
