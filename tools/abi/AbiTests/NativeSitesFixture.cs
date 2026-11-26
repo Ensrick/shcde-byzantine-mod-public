@@ -240,6 +240,190 @@ static class NativeSitesFixture
         if (shapes.Where(s => s.Overlaps.Length == 0).All(s => Plugin(rep2, s.Name)?.GetProperty("Status").GetString() == "OK"))
             pass("every non-site shape stays OK against the baseline SE (no false conflict)");
         else fail("a non-site shape was flagged against the baseline SE");
+
+        CheckNativeImageMapping(abicheck, work, pass, fail);
+    }
+
+    // Exercise the compiled production NativeImage in the existing native-sites
+    // suite. Reflection crosses this executable's internal boundary only; the
+    // observable contract is exact ordered RVA hits and executable membership.
+    // A small dense oracle is the predecessor's Array.Copy algorithm, independent
+    // of the sparse implementation. Large virtual images use explicit expectations
+    // and an allocation bound, avoiding a second SizeOfImage-sized test buffer.
+    static void CheckNativeImageMapping(string abicheck, string work, Action<string> pass, Action<string> fail)
+    {
+        var assembly = System.Reflection.Assembly.LoadFrom(Path.GetFullPath(abicheck));
+        var type = assembly.GetType("NativeImage", throwOnError: true);
+        var load = type.GetMethod("Load");
+        var find = type.GetMethod("Find");
+        var isCode = type.GetMethod("IsCode");
+        const uint exec = 0x60000020, data = 0xC0000040;
+        var cases = new[]
+        {
+            new ImageCase("RawPadding", 0x3000,
+                new[] { new ImageSection(0x1000, 0x20, 0x30, 0x400, exec) },
+                new[] { (0x400, new byte[] { 0x10, 0x20, 0x30, 0x40 }), (0x41F, new byte[] { 0xFE, 0xDE, 0xAD, 0xBE, 0xEF }) },
+                new[] { "10 20 30 40", "FE 00 00 00", "DE AD BE EF", "?? ?? 30 40", "00 00 00 00", "?? ?? ?? ??" },
+                new long[] { 0xFFF, 0x1000, 0x102F, 0x1030 }),
+            new ImageCase("ZeroFill", 0x3000,
+                new[] { new ImageSection(0x1000, 0x30, 0x20, 0x400, exec) },
+                new[] { (0x41C, new byte[] { 0xDE, 0xAD, 0xBE, 0xEF }) },
+                new[] { "DE AD BE EF", "BE EF 00 00", "?? EF ? 00", "00 00 00 00" },
+                new long[] { 0x101F, 0x1020, 0x102F, 0x1030 }),
+            new ImageCase("ZeroVirtualSize", 0x3000,
+                new[] { new ImageSection(0x1000, 0, 0x10, 0x400, exec) },
+                new[] { (0x40C, new byte[] { 0x12, 0x34, 0x56, 0x78 }) },
+                new[] { "12 34 56 78", "34 56 78 00", "?? ?? 56 78" },
+                new long[] { 0x1000, 0x100F, 0x1010 }),
+            new ImageCase("AdjacentCode", 0x3000,
+                new[] { new ImageSection(0x1000, 0x10, 0x10, 0x400, exec), new ImageSection(0x1010, 0x10, 0x10, 0x420, exec) },
+                new[] { (0x40C, new byte[] { 0x11, 0x22, 0xAA, 0xBB }), (0x420, new byte[] { 0xCC, 0xDD, 0x33, 0x44 }) },
+                new[] { "11 22 AA BB", "AA BB CC DD", "CC DD 33 44", "?? ?? 33 44" },
+                new long[] { 0xFFF, 0x1000, 0x1010, 0x101F, 0x1020 }),
+            new ImageCase("LaterDataOverwrite", 0x3000,
+                new[] { new ImageSection(0x1000, 0x20, 0x20, 0x400, exec), new ImageSection(0x1004, 4, 4, 0x440, data) },
+                new[] { (0x404, new byte[] { 0x11, 0x22, 0x33, 0x44 }), (0x440, new byte[] { 0x99, 0x88, 0x77, 0x66 }) },
+                new[] { "11 22 33 44", "99 88 77 66", "CC CC 99 88", "77 66 CC CC" },
+                new long[] { 0x1003, 0x1004, 0x1008, 0x1020 }),
+            new ImageCase("LaterVirtualTailRetainsEarlierBytes", 0x3000,
+                new[] { new ImageSection(0x1000, 0x30, 0x30, 0x400, exec), new ImageSection(0x1010, 0x20, 4, 0x460, data) },
+                new[] { (0x418, new byte[] { 0x12, 0x34, 0x56, 0x78 }), (0x460, new byte[] { 0x99, 0x88, 0x77, 0x66 }) },
+                new[] { "12 34 56 78", "99 88 77 66", "66 CC CC CC", "00 00 00 00", "?? 34 ? 78" },
+                new long[] { 0x1000, 0x1010, 0x1018, 0x102F, 0x1030 }),
+            new ImageCase("ReversedRvaSectionOrder", 0x3000,
+                new[] { new ImageSection(0x2000, 0x10, 0x10, 0x400, exec), new ImageSection(0x1000, 0x10, 0x10, 0x440, exec) },
+                new[] { (0x408, new byte[] { 0x12, 0x34, 0x56, 0x78 }), (0x448, new byte[] { 0x12, 0x34, 0x56, 0x78 }) },
+                new[] { "12 34 56 78", "?? 34 ? 78", "CC CC CC CC" },
+                new long[] { 0xFFF, 0x1000, 0x1010, 0x1FFF, 0x2000, 0x2010 }),
+            new ImageCase("CodeOverlapDuplicates", 0x3000,
+                new[] { new ImageSection(0x1000, 0x20, 0x20, 0x400, exec), new ImageSection(0x1004, 0x10, 0x10, 0x440, exec) },
+                new[] { (0x444, new byte[] { 0x12, 0x34, 0x56, 0x78 }) },
+                new[] { "12 34 56 78", "?? 34 ? 78", "CC CC CC CC" },
+                new long[] { 0x1000, 0x1013, 0x1014, 0x101F, 0x1020 }),
+            new ImageCase("ImageEndClipsPadding", 0x1010,
+                new[] { new ImageSection(0x1000, 0x10, 0x20, 0x400, exec) },
+                new[] { (0x40C, new byte[] { 0x12, 0x34, 0x56, 0x78 }) },
+                new[] { "12 34 56 78", "34 56 78 00", "00 00 00 00" },
+                new long[] { 0x100F, 0x1010, 0x101F, 0x1020 }),
+            new ImageCase("CodeGap", 0x4000,
+                new[] { new ImageSection(0x1000, 0x10, 0x10, 0x400, exec), new ImageSection(0x2000, 0x10, 0x10, 0x440, exec) },
+                Array.Empty<(int, byte[])>(), new[] { "00 00 00 00", "CC CC CC CC", "? CC CC ?" },
+                new long[] { 0x100F, 0x1010, 0x1FFF, 0x2000, 0x2010 }),
+        };
+
+        foreach (var c in cases)
+        {
+            try
+            {
+                var bytes = ImagePe(c.Size, c.Sections, c.Writes);
+                var path = Path.Combine(work, "image-" + c.Name + ".dll");
+                File.WriteAllBytes(path, bytes);
+                var image = load.Invoke(null, new object[] { path });
+                var dense = DenseImage(bytes, c.Size, c.Sections);
+                bool matches = true;
+                foreach (var pattern in c.Patterns)
+                {
+                    var expected = DenseFind(dense, c.Sections, pattern);
+                    var actual = (List<int>)find.Invoke(image, new object[] { pattern });
+                    if (!actual.SequenceEqual(expected))
+                    {
+                        fail($"NativeImage {c.Name}: {pattern} hits [{string.Join(",", actual.Select(x => x.ToString("X")))}] != dense [{string.Join(",", expected.Select(x => x.ToString("X")))}]");
+                        matches = false;
+                    }
+                }
+                foreach (long rva in c.Membership)
+                {
+                    bool expected = c.Sections.Any(s => (s.Flags & 0x20000000) != 0 && rva >= s.Va && rva < s.Va + Math.Max(s.VirtualSize, s.RawSize));
+                    if ((bool)isCode.Invoke(image, new object[] { rva }) != expected)
+                    { fail($"NativeImage {c.Name}: IsCode(0x{rva:X}) != {expected}"); matches = false; }
+                }
+                if (matches) pass($"NativeImage {c.Name}: exact ordered pattern RVAs and IsCode match the predecessor's dense mapping");
+            }
+            catch (Exception e) { fail($"NativeImage {c.Name}: {e.GetBaseException().GetType().Name}: {e.GetBaseException().Message}"); }
+        }
+
+        // 32 MiB virtual-only BSS is deliberately much larger than this tiny file.
+        // This catches SizeOfImage allocation without consuming the real image's
+        // 137 MiB in the fixture. The executable-zero variant also has to skip
+        // a sparse zero region without treating its nonzero anchor as a match.
+        foreach (bool executableBss in new[] { false, true })
+        {
+            string name = executableBss ? "SparseExecutableZero" : "SparseBss";
+            try
+            {
+                var sections = new[] { new ImageSection(0x1000, 0x20, 0x20, 0x400, exec),
+                    new ImageSection(0x2000, 0x2000000 - 0x2000, 0, 0, executableBss ? exec : data) };
+                var bytes = ImagePe(0x2000000, sections, new[] { (0x408, new byte[] { 0x12, 0x34, 0x56, 0x78 }) });
+                string path = Path.Combine(work, "image-" + name + ".dll");
+                File.WriteAllBytes(path, bytes);
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                var image = load.Invoke(null, new object[] { path });
+                long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+                var hits = (List<int>)find.Invoke(image, new object[] { "12 34 ?? 78" });
+                bool membership = (bool)isCode.Invoke(image, new object[] { 0x1FFFFFFL });
+                if (allocated < 1024 * 1024 && hits.SequenceEqual(new[] { 0x1008 }) && membership == executableBss)
+                    pass($"NativeImage {name}: exact RVA 0x1008, virtual membership {membership}, Load allocated {allocated} bytes (<1 MiB), 32 MiB virtual image");
+                else fail($"NativeImage {name}: Load allocated {allocated} bytes, hits [{string.Join(",", hits)}], IsCode {membership}");
+            }
+            catch (Exception e) { fail($"NativeImage {name}: {e.GetBaseException().GetType().Name}: {e.GetBaseException().Message}"); }
+        }
+    }
+
+    sealed record ImageSection(int Va, int VirtualSize, int RawSize, int Raw, uint Flags);
+    sealed record ImageCase(string Name, int Size, ImageSection[] Sections, (int Offset, byte[] Bytes)[] Writes, string[] Patterns, long[] Membership);
+
+    static byte[] ImagePe(int size, ImageSection[] sections, (int Offset, byte[] Bytes)[] writes)
+    {
+        var b = new byte[Math.Max(0x400, sections.Max(s => s.Raw + s.RawSize))];
+        b[0] = (byte)'M'; b[1] = (byte)'Z';
+        const int pe = 0x80, opt = pe + 24, optSize = 0xF0;
+        BitConverter.GetBytes(pe).CopyTo(b, 0x3C);
+        b[pe] = (byte)'P'; b[pe + 1] = (byte)'E';
+        BitConverter.GetBytes((ushort)0x8664).CopyTo(b, pe + 4);
+        BitConverter.GetBytes((ushort)sections.Length).CopyTo(b, pe + 6);
+        BitConverter.GetBytes((ushort)optSize).CopyTo(b, pe + 20);
+        BitConverter.GetBytes((ushort)0x20B).CopyTo(b, opt);
+        BitConverter.GetBytes(size).CopyTo(b, opt + 56);
+        for (int i = 0; i < sections.Length; i++)
+        {
+            var s = sections[i]; int at = opt + optSize + i * 40;
+            BitConverter.GetBytes(s.VirtualSize).CopyTo(b, at + 8);
+            BitConverter.GetBytes(s.Va).CopyTo(b, at + 12);
+            BitConverter.GetBytes(s.RawSize).CopyTo(b, at + 16);
+            BitConverter.GetBytes(s.Raw).CopyTo(b, at + 20);
+            BitConverter.GetBytes(s.Flags).CopyTo(b, at + 36);
+            if (s.RawSize > 0) Array.Fill(b, (byte)0xCC, s.Raw, s.RawSize);
+        }
+        foreach (var (offset, value) in writes) value.CopyTo(b, offset);
+        return b;
+    }
+
+    static byte[] DenseImage(byte[] file, int size, ImageSection[] sections)
+    {
+        var bytes = new byte[size];
+        foreach (var s in sections)
+            Array.Copy(file, s.Raw, bytes, s.Va, Math.Min(s.RawSize, s.VirtualSize == 0 ? s.RawSize : s.VirtualSize));
+        return bytes;
+    }
+
+    static List<int> DenseFind(byte[] image, ImageSection[] sections, string pattern)
+    {
+        var bytes = pattern.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(s => s.Contains('?') ? -1 : Convert.ToInt32(s, 16)).ToArray();
+        var hits = new List<int>();
+        int first = Array.FindIndex(bytes, x => x >= 0);
+        if (first < 0) return hits;
+        foreach (var s in sections.Where(s => (s.Flags & 0x20000000) != 0))
+        {
+            int end = Math.Min(image.Length, s.Va + Math.Max(s.VirtualSize, s.RawSize)) - bytes.Length;
+            for (int at = s.Va; at <= end; at++)
+            {
+                if (image[at + first] != bytes[first]) continue;
+                bool ok = true;
+                for (int k = 0; k < bytes.Length && ok; k++) ok = bytes[k] < 0 || image[at + k] == bytes[k];
+                if (ok) hits.Add(at);
+            }
+        }
+        return hits;
     }
 
     static JsonElement? Plugin(JsonDocument report, string shape)

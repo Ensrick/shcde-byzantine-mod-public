@@ -572,30 +572,81 @@ sealed class Problem
     public List<string> UsedBy { get; set; }
 }
 
-// PE image of CrusaderDE.dll mapped by RVA (sections copied to their virtual addresses).
+// Sparse PE view of CrusaderDE.dll. Only raw file bytes are retained: SizeOfImage
+// includes virtual/BSS ranges and must never determine our allocation size.
 sealed class NativeImage
 {
-    public byte[] Bytes;
+    byte[] file;
+    int imageSize;
+    readonly List<Slice> mapped = new();
+    readonly record struct Slice(int Va, int Length, int Raw);
     public List<(int Va, int Size)> Code = new();
+
     public static NativeImage Load(string path)
     {
         var b = File.ReadAllBytes(path);
         int pe = BitConverter.ToInt32(b, 0x3C), sections = BitConverter.ToUInt16(b, pe + 6), optSize = BitConverter.ToUInt16(b, pe + 20), opt = pe + 24;
-        var img = new NativeImage { Bytes = new byte[BitConverter.ToInt32(b, opt + 56)] };
+        int size = BitConverter.ToInt32(b, opt + 56);
+        if (size < 0) throw new BadImageFormatException("Negative PE image size.");
+        var img = new NativeImage { file = b, imageSize = size };
         for (int i = 0; i < sections; i++)
         {
             int o = opt + optSize + i * 40;
             int vsz = BitConverter.ToInt32(b, o + 8), va = BitConverter.ToInt32(b, o + 12), rsz = BitConverter.ToInt32(b, o + 16), raw = BitConverter.ToInt32(b, o + 20);
             uint flags = BitConverter.ToUInt32(b, o + 36);
             int n = Math.Min(rsz, vsz == 0 ? rsz : vsz);
-            Array.Copy(b, raw, img.Bytes, va, n);
+            // The previous Array.Copy rejected these inputs; retain fail-closed
+            // bounds without allocating the sparse destination just to check them.
+            if (vsz < 0 || rsz < 0 || raw < 0 || va < 0 ||
+                (long)raw + n > b.Length || (long)va + n > size)
+                throw new BadImageFormatException("PE section raw/virtual copy is out of bounds.");
+            if (n > 0) img.Map(new Slice(va, n, raw));
             if ((flags & 0x20000000) != 0) img.Code.Add((va, Math.Max(vsz, rsz)));
         }
         return img;
     }
+
+    // Reproduce section-table Array.Copy ordering, including a later non-code
+    // section overwriting bytes in a code range. Slices are disjoint and sorted;
+    // uncovered RVAs still read as zero, just as in the old zeroed image array.
+    void Map(Slice incoming)
+    {
+        int end = incoming.Va + incoming.Length;
+        var next = new List<Slice>(mapped.Count + 2);
+        foreach (var old in mapped)
+        {
+            int oldEnd = old.Va + old.Length;
+            if (oldEnd <= incoming.Va || old.Va >= end) { next.Add(old); continue; }
+            if (old.Va < incoming.Va) next.Add(new Slice(old.Va, incoming.Va - old.Va, old.Raw));
+            if (oldEnd > end) next.Add(new Slice(end, oldEnd - end, old.Raw + end - old.Va));
+        }
+        next.Add(incoming);
+        next.Sort(static (a, b) => a.Va.CompareTo(b.Va));
+        mapped.Clear();
+        mapped.AddRange(next);
+    }
+
+    byte ReadByte(int rva)
+    {
+        int lo = 0, hi = mapped.Count - 1;
+        while (lo <= hi)
+        {
+            int mid = lo + (hi - lo) / 2;
+            var span = mapped[mid];
+            if (rva < span.Va) hi = mid - 1;
+            else if (rva - span.Va >= span.Length) lo = mid + 1;
+            else return file[span.Raw + rva - span.Va];
+        }
+        return 0;
+    }
+
     public bool IsCode(long rva) => Code.Any(c => rva >= c.Va && rva < c.Va + c.Size);
 
-    // Byte pattern "48 8B ?? 05" (? or ?? = any byte) -> every match in executable sections.
+    // Byte pattern "48 8B ?? 05" (? or ?? = any byte) -> every match in each
+    // executable section. Search the first fixed byte in backed slices, skipping
+    // sparse zero ranges only when that byte is nonzero. Verification can cross
+    // raw/zero/section-copy boundaries, but never the current code range's end.
+    // Dense zero matches still produce every hit; result size is not sampled/capped.
     public List<int> Find(string pattern)
     {
         var tokens = pattern.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -604,16 +655,47 @@ sealed class NativeImage
         var hits = new List<int>();
         int first = Array.FindIndex(bytes, x => x >= 0);
         if (first < 0) return hits;
+
+        void Check(int anchor)
+        {
+            int start = anchor - first;
+            for (int k = 0; k < bytes.Length; k++)
+                if (bytes[k] >= 0 && ReadByte(start + k) != bytes[k]) return;
+            hits.Add(start);
+        }
+        void Zeros(int from, int to)
+        {
+            if (bytes[first] != 0) return;
+            for (int anchor = from; anchor < to; anchor++) Check(anchor);
+        }
+
         foreach (var (va, size) in Code)
         {
-            int end = Math.Min(Bytes.Length, va + size) - bytes.Length;
-            for (int i = va; i <= end; i++)
+            int end = Math.Min(imageSize, va + size) - bytes.Length;
+            if (end < va) continue;
+            int cursor = va + first, limit = end + first + 1;
+            foreach (var span in mapped)
             {
-                if (Bytes[i + first] != bytes[first]) continue;
-                bool ok = true;
-                for (int k = 0; k < bytes.Length && ok; k++) ok = bytes[k] < 0 || Bytes[i + k] == bytes[k];
-                if (ok) hits.Add(i);
+                int spanEnd = span.Va + span.Length;
+                if (spanEnd <= cursor) continue;
+                if (span.Va > cursor)
+                {
+                    int gapEnd = Math.Min(limit, span.Va);
+                    Zeros(cursor, gapEnd);
+                    cursor = gapEnd;
+                }
+                if (cursor >= limit) break;
+                int to = Math.Min(limit, spanEnd);
+                while (cursor < to)
+                {
+                    int hit = file.AsSpan(span.Raw + cursor - span.Va, to - cursor).IndexOf((byte)bytes[first]);
+                    if (hit < 0) { cursor = to; break; }
+                    cursor += hit;
+                    Check(cursor);
+                    cursor++;
+                }
             }
+            Zeros(cursor, limit);
         }
         return hits;
     }
