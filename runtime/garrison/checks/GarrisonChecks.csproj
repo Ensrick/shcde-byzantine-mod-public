@@ -25,6 +25,7 @@
     <Compile Include="..\src\RuinsIdentityStore.cs" Link="Production\RuinsIdentityStore.cs" />
     <Compile Include="$(ByzantineSdkSourceRoot)\Api\GameMapperAPI.cs" Link="Production\GameMapperAPI.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="RuinsCodecChecks.cs" />
     <Compile Include="HostBindings.cs" />
   </ItemGroup>
   <ItemGroup Condition="'$(PitchContractChecks)' == 'true'">

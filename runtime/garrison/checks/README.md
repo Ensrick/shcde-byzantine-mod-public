@@ -41,3 +41,27 @@ The maintained physical GarrisonChecks project was then built and run in both mo
 Actual Csc captures joined the emitted and executed managed-test DLLs to 8 default /15 Pitch physical manual sources, two generated sources per mode, 164 references and no resources. Before/after hashes matched for 188 default /195 Pitch unique compiler-input files; intermediate and final DLL bytes matched, and each run revalidated its exact prior build, captures and artifacts. The default test DLL is 49,152 bytes, SHA-256 `066135e2816efa0f2b2ea8a3fa39ec957f317df69681b604b093a1687f8dcbaf`; the Pitch test DLL is 85,504 bytes, SHA-256 `fd2d4a6f596160533cf1665eb2c1caf35fec02db9aea2a4ebf66d628102ad813`. Retained qualification receipts are named `garrison-maintained-{default-build,default-run,pitch-build,pitch-run}-20261112`; the reviewed guard was `0180166a37a23f7c2352695751f4d0c0550762ff80bac7459a2a7371127e2e19`.
 
 These are source-level managed-boundary results from the captured working-tree inputs. They are not a production plugin or a committed-export/net481 build. Native purchase, identity/admission/save behavior, GUI, active diagnostics, installation, visual and audio acceptance remain separate open gates.
+
+## Ruins V1 history codec regressions
+
+Five codec cases extend the default suite to 24 expected cases, or 40 with the
+existing optional Pitch cases. They exercise the linked production store through
+legacy V1 records, 4,001 accumulated identities, invalid-load state preservation,
+invalid/idempotent additions and the declared 8 MiB record boundary. The boundary
+input is one constructed wire blob passed to Load; it does not perform a million
+production Add calls. No dictionary fields or copied production codec are used.
+
+The six-step managed run completed in 13.14 seconds: baseline 22/24, candidate 24/24.
+Only baseline RuinsCodec.HistoryBeyondLiveBuildingLimit and RuinsCodec.ByteBudgetBoundary failed.
+Both builds had zero warnings/errors and matched 11 PDB documents plus CodeView identity.
+Both original 10,000-call allocation observations stayed zero; optional Pitch 40 remains unrun.
+Original assertions and historical evidence remain; native/plugin/protected-archive acceptance is separate.
+
+The candidate retains the V1 magic, version and ID/variant meanings. It admits
+1,048,574 fixed rows (8,388,604 bytes) within 8 MiB. Older readers still reject
+histories above 4,000; unsupported larger records are refused without trimming.
+Malformed loads preserve previous in-memory state. This does not prove previous
+archive preservation, safe native pre-effect capacity, installed behavior or a
+complete issue68 fix. Direct SE handler exceptions do not supply a save veto;
+protected versioned enrollment and native save ownership need separate migration
+and qualification before any production cutover.
