@@ -23,12 +23,12 @@ namespace UnityEngine
  public struct Rect{public float x,y,width,height;public Rect(float a,float b,float c,float d){x=a;y=b;width=c;height=d;}}
  public struct Color{public float r,g,b,a;}
  public static class Time{public static float realtimeSinceStartup;}
- public class Camera:Object{public static event Action<Camera> onPreCull,onPostRender;public static void Before()=>onPreCull?.Invoke(new Camera());public static void After()=>onPostRender?.Invoke(new Camera());}
+ public class Camera:Object{public static event Action<Camera> onPreCull,onPostRender;public static void Before()=>onPreCull?.Invoke(new Camera());public static void Before(Camera camera)=>onPreCull?.Invoke(camera);public static void After()=>onPostRender?.Invoke(new Camera());public static void After(Camera camera)=>onPostRender?.Invoke(camera);}
  public class Shader:Object{public static bool Available=true;public static Shader Find(string n)=>Available?new Shader():null;}
  public class Texture2D:Object{public int width,height;public FilterMode filterMode;public TextureWrapMode wrapMode;public Texture2D(int w,int h,TextureFormat f,bool m){width=w;height=h;}public bool LoadImage(byte[] p,bool b){width=height=1;return p.Length>0;}}
  public class Material:Object{public Material(Shader s){}public void SetTexture(string n,Texture2D t){}public void SetFloat(string n,float v){}}
  public class Sprite:Object{public Texture2D texture;public static Sprite Create(Texture2D t,Rect r,Vector2 p,float u,uint e,SpriteMeshType m)=>new Sprite{texture=t};}
- public class SpriteRenderer:Object{public Sprite sprite;public Material sharedMaterial;public Color color;public bool isVisible=true;}
+ public class SpriteRenderer:Object{private Sprite value;internal int SpriteWrites;internal Action<SpriteRenderer> BeforeSpriteGet;internal Action<SpriteRenderer,Sprite> AfterSpriteSet;public Sprite sprite{get{BeforeSpriteGet?.Invoke(this);return value;}set{this.value=value;SpriteWrites++;AfterSpriteSet?.Invoke(this,value);}}public Material sharedMaterial;public Color color;public bool isVisible=true;}
 }
 namespace MonoMod.RuntimeDetour
 {

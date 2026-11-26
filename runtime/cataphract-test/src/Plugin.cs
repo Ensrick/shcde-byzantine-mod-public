@@ -38,12 +38,22 @@ namespace ByzantineCataphractTest
  internal static class Runtime
  {
   private delegate void Paint(SpriteRenderer r,int file,int image,int colour,bool alternate,int chop,int transparency);
+  // Independent process-lifetime camera sample identity; like the prior text
+  // key, action uses ordinal value equality and null is the empty action.
+  private readonly struct ObservationKey:IEquatable<ObservationKey>
+  {
+   private readonly int global;private readonly string action;private readonly bool match;
+   internal ObservationKey(int global,string action,bool match){this.global=global;this.action=action??string.Empty;this.match=match;}
+   public bool Equals(ObservationKey other)=>global==other.global&&match==other.match&&string.Equals(action??string.Empty,other.action??string.Empty,StringComparison.Ordinal);
+   public override bool Equals(object value)=>value is ObservationKey other&&Equals(other);
+   public override int GetHashCode(){unchecked{return (((global*397)^StringComparer.Ordinal.GetHashCode(action??string.Empty))*397)^(match?1:0);}}
+  }
   private sealed class Bound{internal int Id,Global,Image,Colour,Chop,Transparency;internal bool Alternate,Ghost;internal Chimp Chimp;internal Sprite Sprite;internal string Action;internal int Phase,Facing;}
   private static Paint original;private static Hook hook;private static UnitsBridge bridge;private static ArtBank bank;private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready,painting;private static double scanned=-1;
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly ClockRetention clockRetention=new ClockRetention();
-  private static readonly DiagnosticHistory messages=new DiagnosticHistory(false);private static readonly HashSet<string> observed=new HashSet<string>();private static long paints,matches,lost;
+  private static readonly DiagnosticHistory messages=new DiagnosticHistory(false);private static readonly HashSet<ObservationKey> observed=new HashSet<ObservationKey>();private static long paints,matches,lost;
 #if CAT_DDS
   private static float ddsCounterAt=-1;
   private static ArtBank.RootSelection selectedArt;
@@ -112,7 +122,7 @@ namespace ByzantineCataphractTest
    {
     var r=pair.Key;var b=pair.Value;if(r==null||b.Ghost)continue;bool match=ReferenceEquals(r.sprite,b.Sprite);if(match)matches++;else lost++;
     if(!r.isVisible||observed.Count>=64)continue;
-    string key=b.Global+":"+b.Action+":"+match;if(!observed.Add(key))continue;
+    var key=new ObservationKey(b.Global,b.Action,match);if(!observed.Add(key))continue;
     log.LogInfo("[BZSTAT] readback writer=CataphractTest unit="+b.Id+" global="+b.Global+" bank="+b.Action+" phase="+b.Phase+" facing="+b.Facing+" nativeImage="+b.Image);
     log.LogInfo("[BZSTAT] observed-outcome writer=CataphractTest global="+b.Global+" observation=post-camera-assignment match="+match+" pixelAppearance=author-QA");
    }

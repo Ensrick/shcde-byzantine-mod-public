@@ -31,6 +31,22 @@ memory cap. BZSTAT diagnostics distinguish readiness, matching identities,
 assigned source phases and post-camera assignment; author pixel/feel review is
 separate. Unknown native slots retain existing art.
 
+## Diagnostic allocation check
+
+The existing `build_check.py --phase lifecycle` runner exercises `normal`,
+`delay`, `hash`, `missing`, `bound` and `observe` through the same
+[lifecycle fixture](checks/Lifecycle.cs). Observation identity is the same
+(global ID, action, match) tuple with ordinal action equality and the existing
+64-sample cap. In a controlled .NET 9.0.13 fixture using Unity/native/MonoMod
+doubles, 4,096 warm duplicate AfterCamera observations allocated 524,288 bytes
+before and zero after the typed-key change; both positive controls allocated
+11,264 bytes. This covers the duplicate diagnostic branch without painting or
+new-sample logging. Separate timing was 5,117 to 8,833 ticks at 10 MHz, showing no
+speed or FPS improvement. Bound allocation remains 4,128,768 bytes in both
+cohorts: fresh immutable records and snapshot behavior are retained. No real
+Unity destruction/fake-null, Full-variant, shipping-net481 performance, startup,
+installation or live-game acceptance is established by this fixture.
+
 ## Reproduce and install
 
 1. Commit the runtime sources. Run `release.py qualify --ref <commit> --out

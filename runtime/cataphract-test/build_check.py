@@ -15,7 +15,7 @@ def registry():
 before=registry()
 commands=[] if args.phase=='lifecycle' else [['dotnet','build',str(H/'CataphractTest.csproj'),'-c','Release','--nologo','/m:1','/nodeReuse:false'],['dotnet','build',str(H/'checks/Checks.csproj'),'-c','Release','--nologo','/m:1','/nodeReuse:false'],['dotnet',str(H/'checks/bin/Release/net9.0/Checks.dll')]]
 commands+=[['dotnet','build',str(H/'checks/Lifecycle.csproj'),'-c','Release','--nologo','/m:1','/nodeReuse:false']]
-commands+=[['dotnet',str(H/'checks/bin/Release/net9.0/Lifecycle.dll'),mode,str(W/('fixture_'+mode))] for mode in ['normal','delay','hash','missing']]
+commands+=[['dotnet',str(H/'checks/bin/Release/net9.0/Lifecycle.dll'),mode,str(W/('fixture_'+mode))] for mode in ['normal','delay','hash','missing','bound','observe']]
 if args.source_ref:
     assert len(args.source_ref)==40 and all(c in '0123456789abcdef' for c in args.source_ref)
     for command in commands:
