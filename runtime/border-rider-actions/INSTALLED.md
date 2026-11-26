@@ -1,5 +1,16 @@
 # Border Rider R138 installed test version
 
+**RETIRED 2026-11-26 (Claude): no longer installed.** The last installed build, 0.1.4 from Sol's
+DDS loader work (journal 2026-10-21 16:26), still pinned Preview `3655b786` and refused at every
+startup once Preview moved on (FWP-D2-05), so it drew nothing and only logged an error. Repinning
+would re-activate the R138 bank the author rejected, so the folder was moved, byte-verified, to
+`BepInEx/plugins_archive/ByzantineBorderRiderActions.retired.20261126-161234` (180 files). Its
+config file stays in `BepInEx/config`. Receipt and restore command:
+[runtime/game_install/retirements/20261126-161234-retire.json](../game_install/retirements/20261126-161234-retire.json).
+AbiCheck after the move: PASS, 33 assemblies on SE 2.14.6. The silent G0 launch of 16:14 shows no
+Border Rider error. The R164 correction stays source-only until its full corrected export.
+The history below is unchanged.
+
 **FAILED author game review on 2026-10-09; still installed as the captured failed build.**
 The author observed doubled/flickering shooting riders, missing horse/shield
 variants, spear penetration through the horse, and shooting instead of ordered

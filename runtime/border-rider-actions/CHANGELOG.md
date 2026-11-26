@@ -1,5 +1,12 @@
 # Changes
 
+## Retired from the game (2026-11-26)
+
+Installed 0.1.4 moved to `BepInEx/plugins_archive` with `tools/game_install/retire_plugin.py`
+(receipt `runtime/game_install/retirements/20261126-161234-retire.json`). It refused at every
+startup because of its stale Preview pin (FWP-D2-05) and drew nothing. No source or version change;
+restore with the receipt's command. See INSTALLED.md.
+
 ## 0.1.2 source candidate (R164, 2026-10-14; NOT INSTALLED)
 
 Correct independent horse/rider simulation clocks, standing and moving seat
