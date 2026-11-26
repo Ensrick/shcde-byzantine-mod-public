@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace HospitallerTest
 {
-    [BepInPlugin("HospitallerTest", "Hospitaller editor test", "0.1.3")]
+    [BepInPlugin("HospitallerTest", "Hospitaller editor test", "0.1.3.2")]
     [BepInDependency("000shcdese", "2.12.0")]
     [BepInDependency("ByzantineUnits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]

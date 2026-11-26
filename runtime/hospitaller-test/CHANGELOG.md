@@ -1,5 +1,12 @@
 # Hospitaller Test Changelog
 
+## 0.1.3.2 (2026-10-22, PRIVATE SOURCE PROPOSAL, Not Built or Installed)
+
+- Rebuild the installed 0.1.3 behavior from its committed source against the current SE owner field, preserving the documented R1/R2 low/high-byte reads.
+- Verify and decode the same local PNG byte buffer, removing one duplicate logical read per image or mask.
+- Preserve baseline eager startup, native build guard, object lifetime, art, stats, identities, save ordering, hooks and voices.
+- No 0.1.4 appearance or disposal changes. Production qualification, installation and measured performance remain pending.
+
 ## 0.1.3 (2026-10-05)
 
 - Add seventeen author-prepared Knight foot/shared recordings to exact local
