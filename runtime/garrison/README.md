@@ -90,3 +90,12 @@ resource/payment, elevation/flatten, recruitment GUI, rally, crash/save/load and
 other [S-GARRISON work items](../../PROJECT_WORK_ITEMS.json) retain their existing
 acceptance states. The author reviews the game GUI; use scripts and diagnostics
 for verification without desktop automation.
+
+## Identity codec source correction
+
+The [managed codec checks](checks/README.md#garrison-v1v2-history-codec-regressions)
+now cover a coherent 8 MiB Garrison history bound and failed-load preservation,
+while retaining the Ruins checks. This changes over-budget Add admission and
+widens the old count-limited reader; older binaries retain their count limits.
+It does not supply native pre-effect capacity, protected save enrollment or archive
+preservation, and no plugin build, installation or issue #68 closure is claimed.

@@ -15,12 +15,17 @@ namespace ByzantineUnits
     {
         // Version 1: "BZUN", version, count, then sorted entries of (global ID, key length, ASCII
         // key, loadout length, ASCII loadout). Keys are stored as text so the catalog order can change.
+        // The 8 MiB history budget is independent of simultaneous native unit capacity. Old readers
+        // still reject more than 100,000 rows. This codec is not a pre-native reservation or save veto.
         private const int Magic = 0x4E555A42; // BZUN
         private const int Version = 1;
-        private const int MaxUnits = 100000;
+        private const int MaximumBytes = 8 * 1024 * 1024;
+        private const int HeaderBytes = 12;
+        private const int MinimumRowBytes = 7; // Int32 ID, two byte lengths, at least one key byte.
         private const int MaxTextBytes = 64;
         private readonly object gate = new object();
         private Dictionary<int, UnitVariant> units = new Dictionary<int, UnitVariant>();
+        private long serializedBytes = HeaderBytes;
 
         public int Count { get { lock (gate) return units.Count; } }
 
@@ -32,7 +37,12 @@ namespace ByzantineUnits
             lock (gate) return units.TryGetValue(global, out variant);
         }
 
+        private static int RowLength(UnitVariant variant) => checked(6 +
+            Encoding.ASCII.GetByteCount(variant.Key) + Encoding.ASCII.GetByteCount(variant.Loadout ?? ""));
+
         /// <summary>Tag a global ID. A global ID never changes variant; false when already tagged.</summary>
+        /// <remarks>A new row that exceeds the serialized history budget is refused before mutation.
+        /// The caller must separately reserve capacity before irreversible native creation or payment.</remarks>
         public bool Add(int global, UnitVariant variant)
         {
             if (global <= 0) throw new ArgumentOutOfRangeException(nameof(global));
@@ -46,13 +56,26 @@ namespace ByzantineUnits
                         throw new InvalidOperationException($"Global unit {global} is already a {existing.DisplayName}.");
                     return false;
                 }
+                long next = checked(serializedBytes + RowLength(variant));
+                if (next > MaximumBytes) throw new InvalidOperationException("Byzantine unit identity byte budget is exhausted.");
                 units.Add(global, variant);
+                serializedBytes = next;
                 return true;
             }
         }
 
-        public bool Remove(int global) { lock (gate) return units.Remove(global); }
-        public void Clear() { lock (gate) units.Clear(); }
+        public bool Remove(int global)
+        {
+            lock (gate)
+            {
+                if (!units.TryGetValue(global, out UnitVariant variant)) return false;
+                long next = serializedBytes - RowLength(variant);
+                units.Remove(global);
+                serializedBytes = next;
+                return true;
+            }
+        }
+        public void Clear() { lock (gate) { units.Clear(); serializedBytes = HeaderBytes; } }
 
         /// <summary>Counts per variant, for log lines.</summary>
         public string Summary()
@@ -69,32 +92,41 @@ namespace ByzantineUnits
         public byte[] Save()
         {
             lock (gate)
-            using (var stream = new MemoryStream())
-            using (var writer = new BinaryWriter(stream))
             {
-                writer.Write(Magic);
-                writer.Write(Version);
-                writer.Write(units.Count);
-                foreach (KeyValuePair<int, UnitVariant> pair in units.OrderBy(p => p.Key))
+                if (serializedBytes < HeaderBytes || serializedBytes > MaximumBytes)
+                    throw new InvalidOperationException("Byzantine unit identity byte budget is exhausted.");
+                byte[] data = new byte[checked((int)serializedBytes)];
+                using (var stream = new MemoryStream(data, true))
+                using (var writer = new BinaryWriter(stream))
                 {
-                    writer.Write(pair.Key);
-                    WriteText(writer, pair.Value.Key);
-                    WriteText(writer, pair.Value.Loadout ?? "");
+                    writer.Write(Magic);
+                    writer.Write(Version);
+                    writer.Write(units.Count);
+                    foreach (KeyValuePair<int, UnitVariant> pair in units.OrderBy(p => p.Key))
+                    {
+                        writer.Write(pair.Key);
+                        WriteText(writer, pair.Value.Key);
+                        WriteText(writer, pair.Value.Loadout ?? "");
+                    }
+                    writer.Flush();
+                    if (stream.Position != data.Length)
+                        throw new InvalidOperationException("Byzantine unit identity byte accounting disagrees.");
                 }
-                writer.Flush();
-                return stream.ToArray();
+                return data;
             }
         }
 
         /// <summary>
         /// Validate the whole payload before replacing the live tags. Throws InvalidDataException for
-        /// any unknown version, key, loadout, duplicate, truncation or trailing byte; the live tags are
-        /// then unchanged and the caller decides how to fail closed.
+        /// any unknown version, key, loadout, duplicate, truncation, over-budget record or trailing byte;
+        /// the live tags are then unchanged and the caller decides how to fail closed.
         /// </summary>
         public void Load(byte[] bytes)
         {
             if (bytes == null) throw new ArgumentNullException(nameof(bytes));
-            var loaded = new Dictionary<int, UnitVariant>();
+            if (bytes.Length > MaximumBytes) throw new InvalidDataException("Byzantine unit identity record exceeds its byte budget.");
+            Dictionary<int, UnitVariant> loaded;
+            long loadedBytes = HeaderBytes;
             using (var stream = new MemoryStream(bytes, false))
             using (var reader = new BinaryReader(stream))
             {
@@ -104,7 +136,9 @@ namespace ByzantineUnits
                     int version = reader.ReadInt32();
                     if (version != Version) throw new InvalidDataException($"Unsupported identity data version {version}.");
                     int count = reader.ReadInt32();
-                    if (count < 0 || count > MaxUnits) throw new InvalidDataException($"Invalid identity count {count}.");
+                    if (count < 0 || count > (stream.Length - stream.Position) / MinimumRowBytes)
+                        throw new InvalidDataException($"Invalid identity count {count}.");
+                    loaded = new Dictionary<int, UnitVariant>(count);
                     for (int i = 0; i < count; i++)
                     {
                         int global = reader.ReadInt32();
@@ -115,15 +149,18 @@ namespace ByzantineUnits
                             throw new InvalidDataException($"Unknown unit '{key}' with loadout '{loadout}'.");
                         if (loaded.ContainsKey(global)) throw new InvalidDataException($"Global unit ID {global} appears twice.");
                         loaded.Add(global, variant);
+                        loadedBytes = checked(loadedBytes + RowLength(variant));
                     }
                     if (stream.Position != stream.Length) throw new InvalidDataException("Trailing identity data.");
+                    if (loadedBytes != stream.Length) throw new InvalidDataException("Identity byte accounting disagrees with its record.");
                 }
                 catch (EndOfStreamException ex)
                 {
                     throw new InvalidDataException("Truncated identity data.", ex);
                 }
             }
-            lock (gate) units = loaded;
+            // The codec publishes only validated state. Native/world replacement remains the caller's responsibility.
+            lock (gate) { units = loaded; serializedBytes = loadedBytes; }
         }
 
         private static void WriteText(BinaryWriter writer, string text)

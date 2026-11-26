@@ -47,6 +47,10 @@ internal static class Program
         };
         cases = System.Linq.Enumerable.ToArray(
             System.Linq.Enumerable.Concat(cases, RuinsCodecChecks.Cases()));
+#if !GARRISON_PITCH_CHECKS
+        cases = System.Linq.Enumerable.ToArray(
+            System.Linq.Enumerable.Concat(cases, GarrisonIdentityCodecChecks.Cases()));
+#endif
 #if GARRISON_PITCH_CHECKS
         cases = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(
             System.Linq.Enumerable.Concat(cases, PitchContractChecks.Cases()), ReceiptIsolationChecks.Cases()));

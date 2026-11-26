@@ -31,6 +31,18 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--identities-only")
+        {
+            CheckIdentities();
+            UnitIdentityCodecChecks.Result result = UnitIdentityCodecChecks.Check(Report);
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                schema = "units-identity-codec-checks/1", rawExit = failures == 0 ? 0 : 1,
+                originalIdentityChecksInvoked = true, additionalCases = result.TotalCases,
+                failedAdditionalNames = result.FailedNames,
+                scope = "Actual UnitIdentities and UnitCatalog BCL codec only; no game/media/native, pre-effect reservation, archive atomicity, production build or installation acceptance"
+            }));
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 1 && args[0] == "--selection-bar-runtime-only")
         {
             SelectionBarRuntimeChecks.Result result = SelectionBarRuntimeChecks.Check(Report);

@@ -320,6 +320,13 @@ Log lines:
    same slot. A slot missing from our atlas keeps the native frame. While a button is armed, the
    editor's placement cursor shows our unit too.
 
+The identity store now uses one 8 MiB inner-record budget across Add, Save and
+Load, retaining V1 ASCII fields and exact catalog variant references. A new row
+that exceeds the budget is refused before identity mutation; no IDs are pruned.
+Older readers still reject histories above 100,000 units. This does not reserve
+native creation/payment or protect the outer save archive; those gates remain open.
+The [focused codec checks](#focused-identity-codec-checks) record the verified scope.
+
 ## Art
 
 Each atlas folder holds `pageN.png`, `pageN_m.png`, `frames.tsv` and `manifest.json` (schema
@@ -511,3 +518,22 @@ dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --vanguard-route-
 ```
 
 This early mode runs 18 managed checks against the actual BCL `VanguardRouteLogState` helper. It covers native-slot/action and art-slot/gait categories, full signed owner identity, independent flags, equal-hash distinct keys, the unchanged 64-record cap and labels for the 64th record. Warmed duplicate and capped loops each reject 100,000 observations with zero allocated bytes. A separate allocation control must report a bounded positive value; its byte size is not fixed by the oracle. The machine-readable summary is `units-vanguard-route-log-checks/1`. This mode does not call `VanguardGait.Observe`, the real logger, Unity or native/render code, and does not establish game performance or installation.
+
+## Focused identity codec checks
+
+After building the maintained UnitsChecks project with its actual Unity Core
+reference, run this early mode without game, voice or source-art inputs:
+
+```powershell
+dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --identities-only
+```
+
+It runs the sixteen existing identity checks and five new cases for 100,001-row
+history, the largest old-readable catalog rows, exact ASCII/catalog references,
+malformed-load preservation and exact 8 MiB Add/Remove/Clear accounting. The
+2026-11-26 combined Garrison/Units run passed candidate 21/21; baseline failed only
+Historical100001RoundTrip and FullBudgetAccountingAndRefusal. All original sixteen
+passed and both Units builds had zero warnings/errors. Independent compiler/PDB
+joins are not claimed for this run. The mode executes no native/game/media path;
+whole-plugin compilation, safe save registration, native pre-effect capacity,
+outer archive refusal/roundtrip, installation and issue #68 closure remain pending.

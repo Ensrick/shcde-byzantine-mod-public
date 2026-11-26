@@ -12,6 +12,7 @@
     <PitchContractChecks Condition="'$(PitchContractChecks)' == ''">false</PitchContractChecks>
     <PitchProductionRoot Condition="'$(PitchProductionRoot)' == ''">$(MSBuildThisFileDirectory)..\..</PitchProductionRoot>
     <ByzantineSdkSourceRoot Condition="'$(ByzantineSdkSourceRoot)' == ''">$(MSBuildThisFileDirectory)..\..\sdk\src</ByzantineSdkSourceRoot>
+    <GarrisonIdentitySource Condition="'$(GarrisonIdentitySource)' == ''">$(MSBuildThisFileDirectory)..\src\GarrisonIdentityStore.cs</GarrisonIdentitySource>
   </PropertyGroup>
   <PropertyGroup Condition="'$(PitchContractChecks)' == 'true'">
     <DefineConstants>$(DefineConstants);GARRISON_PITCH_CHECKS</DefineConstants>
@@ -27,6 +28,10 @@
     <Compile Include="Program.cs" />
     <Compile Include="RuinsCodecChecks.cs" />
     <Compile Include="HostBindings.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PitchContractChecks)' != 'true'">
+    <Compile Include="$(GarrisonIdentitySource)" Link="Production\GarrisonIdentityStore.cs" />
+    <Compile Include="GarrisonIdentityCodecChecks.cs" />
   </ItemGroup>
   <ItemGroup Condition="'$(PitchContractChecks)' == 'true'">
     <Compile Include="$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs" Link="Production\GarrisonRecruitment.cs" />
