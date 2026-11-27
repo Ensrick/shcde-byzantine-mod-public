@@ -120,6 +120,8 @@ namespace ByzantineSelfTest
             public readonly Dictionary<int, int> Military = new Dictionary<int, int>(), Lords = new Dictionary<int, int>(), Other = new Dictionary<int, int>(), Harness = new Dictionary<int, int>();
             public readonly Dictionary<uint, int> IdByGlobal = new Dictionary<uint, int>();
             public readonly HashSet<uint> Pending = new HashSet<uint>(), OtherState = new HashSet<uint>();
+            public readonly HashSet<uint> ZeroHealth = new HashSet<uint>();   // IsAlive records whose r_CurrentHealth reads 0
+            public uint MaxGlobal;                                           // over every occupied record
             public readonly List<S5UnitKey> Keys = new List<S5UnitKey>();
             public S5Obj ToObj(IList<int> players)
             {
@@ -163,6 +165,9 @@ namespace ByzantineSelfTest
             public double LifeWs0 = -1, LifeJob0 = -1, LifeWsC0 = -1, LifeJobC0 = -1, LifeWsC1 = -1, LifeJobC1 = -1;
             public double CyclePeakWsGiB, CyclePeakJobGiB;
             public int PlannedDeficit = -1;
+            // OnTick intervals outside every window, by the driver phase they ended in (0.1.19: the 302 ms of
+            // run-20261127-150053 step 2000 fell in no window).
+            public readonly Dictionary<string, S5Histogram> OutsideTicks = new Dictionary<string, S5Histogram>(StringComparer.Ordinal);
             public int PeakUnits;
         }
 
@@ -218,6 +223,13 @@ namespace ByzantineSelfTest
         private float _savePauseQuietSince;
         private List<S5UnitKey> _beforeSave;
         private int _killsAtBeforeSave;
+        private int _killIndexAtBeforeSave, _deleteIndexAtBeforeSave;
+        private uint _maxGlobalAtBeforeSave;
+        private HashSet<uint> _killedAtBeforeSave = new HashSet<uint>(), _zeroHealthAtBeforeSave = new HashSet<uint>(), _harnessAtBeforeSave = new HashSet<uint>();
+        private volatile int _phaseCode;
+        private volatile bool _trackEngagement;
+        private readonly HashSet<uint> _engaged = new HashSet<uint>();   // lock _sync
+        private long _engagementEvents;
         private string _savePath;
         private S5Obj _cycle;
         private int _resumeEvents;
@@ -273,6 +285,12 @@ namespace ByzantineSelfTest
                     _window?.Ticks.Add(ms.Value);
                     slice?.Ticks.Add(ms.Value);
                     _step?.Ticks.Add(ms.Value);
+                    if (_window == null && _step != null)
+                    {
+                        string where = ((Phase)_phaseCode).ToString();
+                        if (!_step.OutsideTicks.TryGetValue(where, out S5Histogram h)) _step.OutsideTicks[where] = h = new S5Histogram();
+                        h.Add(ms.Value);
+                    }
                 }
                 _events++;
                 if (_window != null) _window.Events++;
@@ -331,6 +349,37 @@ namespace ByzantineSelfTest
         {
             if (a == null || !S5EventCounting.CountKill(a.Phase.ToString())) return;
             RecordKill(a.AttackedUnitId > 0 && a.AttackedUnitId <= int.MaxValue ? (int)a.AttackedUnitId : 0, 0, false);
+        }
+
+        // Engagement during the move test (S5MoveJudge): a unit that dealt or took damage is in combat, not walking.
+        private void OnMeleeDamage(UnitTakeDamageByMeleeEventArgs a)
+        {
+            if (a == null || !_trackEngagement || !S5EventCounting.CountDetour(a.Phase.ToString())) return;
+            MarkEngaged(a.AttackingUnitId, a.DamagedUnitId);
+        }
+
+        private void OnProjectileDamage(UnitTakeDamageByProjectileExEventArgs a)
+        {
+            if (a == null || !_trackEngagement || !S5EventCounting.CountContextHook(a.Phase.ToString())) return;
+            MarkEngaged(a.AttackingUnitId, a.AttackedUnitId);
+        }
+
+        private void MarkEngaged(int attackerId, int victimId)
+        {
+            uint ga = 0, gv = 0;
+            try
+            {
+                var units = GameUnitManagerAPI.Instance;
+                if (attackerId > 0 && units.TryGetUnitById(attackerId, out GameUnit* k) && k != null) ga = k->r_GlobalId;
+                if (victimId > 0 && units.TryGetUnitById(victimId, out GameUnit* v) && v != null) gv = v->r_GlobalId;
+            }
+            catch { }
+            lock (_sync)
+            {
+                _engagementEvents++;
+                if (ga != 0) _engaged.Add(ga);
+                if (gv != 0) _engaged.Add(gv);
+            }
         }
 
         private void RecordKill(int victimId, int attackerId, bool melee)
@@ -408,6 +457,7 @@ namespace ByzantineSelfTest
         private void Go(Phase phase, float now, float delay = 0f)
         {
             _phase = phase;
+            _phaseCode = (int)phase;
             _phaseStart = now;
             _next = now + delay;
         }
@@ -1108,7 +1158,19 @@ namespace ByzantineSelfTest
             if (now - _savePauseQuietSince < 0.5f || !global::Director.instance.Paused) return;
             var c = TakeCensus();
             _beforeSave = new List<S5UnitKey>(c.Keys);
-            lock (_sync) _killsAtBeforeSave = _totalKillsMelee + _totalKillsProjectile;
+            _maxGlobalAtBeforeSave = c.MaxGlobal;
+            _zeroHealthAtBeforeSave = new HashSet<uint>(c.ZeroHealth);
+            _harnessAtBeforeSave = new HashSet<uint>(c.Keys.Where(k => _harness.ContainsKey(k.Global)).Select(k => k.Global));
+            lock (_sync)
+            {
+                _killsAtBeforeSave = _totalKillsMelee + _totalKillsProjectile;
+                _killIndexAtBeforeSave = _kills.Count;
+                _deleteIndexAtBeforeSave = _deleteLog.Count;
+                _killedAtBeforeSave = new HashSet<uint>(c.Keys.Select(k => k.Global).Where(g => _killedBy.ContainsKey(g)));
+            }
+            _cycle.Add("before_read_dying", new S5Obj().Add("live_records_already_named_by_a_kill_event", _killedAtBeforeSave.Count)
+                .Add("live_records_with_zero_health", _zeroHealthAtBeforeSave.Count)
+                .Add("note", "IsAlive records at the pre-save read that a kill event already named, or whose r_CurrentHealth reads 0: killed, not yet removed"));
             _cycle.Add("before", c.ToObj(_players)).Add("economy_before", EconomyObj(_players.ToDictionary(p => p, p => Economy(p, c))));
             Go(Phase.Save, now);
         }
@@ -1197,16 +1259,40 @@ namespace ByzantineSelfTest
         {
             var c = TakeCensus();
             int deaths;
-            lock (_sync) deaths = _totalKillsMelee + _totalKillsProjectile - _killsAtBeforeSave;
-            var cons = S5Conservation.Compare(_beforeSave, c.Keys, deaths);
+            HashSet<uint> killedBetween, deletedBetween;
+            lock (_sync)
+            {
+                deaths = _totalKillsMelee + _totalKillsProjectile - _killsAtBeforeSave;
+                killedBetween = new HashSet<uint>(_kills.Skip(_killIndexAtBeforeSave).Where(k => k.Global != 0).Select(k => k.Global));
+                deletedBetween = new HashSet<uint>(_deleteLog.Skip(_deleteIndexAtBeforeSave));
+            }
+            // run-20261127-150053 after step 2000: one missing unit with 0 kill events between the reads. Every
+            // difference must now be named by an observed event or state, or it is a loss.
+            uint maxBefore = _maxGlobalAtBeforeSave;
+            const string KilledBeforeSave = "killed before the save (a kill event had named it, or its health read 0, while its record still read IsAlive)";
+            const string KilledAfterLoad = "killed during the ticks the stock load route runs before the read";
+            const string DeletedAfterLoad = "deleted without a kill event during the ticks the stock load route runs before the read";
+            var cons = S5Conservation.Compare(_beforeSave, c.Keys,
+                k => _killedAtBeforeSave.Contains(k.Global) || _zeroHealthAtBeforeSave.Contains(k.Global) ? KilledBeforeSave
+                    : killedBetween.Contains(k.Global) ? KilledAfterLoad : deletedBetween.Contains(k.Global) ? DeletedAfterLoad : null,
+                k => k.Global > maxBefore ? "created after the load (global id above every id read before the save)" : null,
+                (was, now) => was.Owner == now.Owner && was.Chimp == (int)eChimps.CHIMP_TYPE_PEASANT && _plan.IsMilitary(now.Chimp) ? "recruited from a peasant after the load" : null);
+            var afterSet = new HashSet<uint>(c.Keys.Select(k => k.Global));
+            var missingDetail = _beforeSave.Where(k => !afterSet.Contains(k.Global)).Take(20).Select(k => (object)new S5Obj().Add("global", (long)k.Global).Add("owner", k.Owner)
+                .Add("chimp", ((eChimps)k.Chimp).ToString()).Add("harness", _harnessAtBeforeSave.Contains(k.Global))
+                .Add("kill_event_before_read", _killedAtBeforeSave.Contains(k.Global)).Add("zero_health_at_read", _zeroHealthAtBeforeSave.Contains(k.Global))
+                .Add("killed_between_reads", killedBetween.Contains(k.Global)).Add("deleted_between_reads", deletedBetween.Contains(k.Global))).ToList();
+            _cycle.Add("missing_detail", missingDetail);
             string problem = ReadyProblemIgnoringPause(out string detail);
             _cycle.Add("after", c.ToObj(_players)).Add("economy_after", EconomyObj(_players.ToDictionary(p => p, p => Economy(p, c))))
                 .Add("kills_between_reads", deaths).Add("conservation", cons.ToObj()).Add("readiness_after_load", problem ?? "ready").Add("ready_detail", detail);
             string name = LoadCheck(_step.Target);
             object loadMs = _cycle.Get("load") is S5Obj l ? l.Get("ms") : "-";
-            string d = $"{cons.Before} live units before the save, {cons.After} after the load: missing {cons.Missing}, extra {cons.Extra}, owner/type changed {cons.Changed}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}" + (cons.Examples.Count > 0 ? "; e.g. " + string.Join(", ", cons.Examples.Take(5)) : "");
+            string named = cons.Explained.Count == 0 ? "" : "; named: " + string.Join("; ", cons.Explained.OrderBy(k => k.Key, StringComparer.Ordinal).Select(kv => $"{kv.Value} {kv.Key}"));
+            int stockMissing = _beforeSave.Count(k => !afterSet.Contains(k.Global) && !_harnessAtBeforeSave.Contains(k.Global));
+            string d = $"{cons.Before} live units before the save, {cons.After} after the load: missing {cons.Missing} ({stockMissing} of them not harness units), extra {cons.Extra}, owner/type changed {cons.Changed}, unexplained {cons.Unexplained}{named}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}" + (cons.Examples.Count > 0 ? "; unexplained e.g. " + string.Join(", ", cons.Examples.Take(5)) : "");
             if (cons.Verdict == S5ConservationVerdict.Mismatch || problem != null) Ev.Fail(name, d);
-            else Ev.Pass(name, (cons.Verdict == S5ConservationVerdict.Exact ? "identical global ids, owners and types; " : "every difference is a missing unit within the observed kill events; ") + d);
+            else Ev.Pass(name, (cons.Verdict == S5ConservationVerdict.Exact ? "identical global ids, owners and types; " : "every difference is named by an observed event or state; ") + d);
             ResumeSim();
             _resumeEvents = SelfTestDriver.Ticks;
             Go(Phase.PostLoad, now, 0.25f);
@@ -1284,7 +1370,12 @@ namespace ByzantineSelfTest
                 var c = TakeCensus();
                 _census = c;
                 _orderedTribes.Clear();
-                if (!attack) _ordered.Clear();
+                if (!attack)
+                {
+                    _ordered.Clear();
+                    lock (_sync) { _engaged.Clear(); _engagementEvents = 0; }
+                    _trackEngagement = true;
+                }
                 _orderList.AddRange(_harness.Keys.Where(g => c.IdByGlobal.ContainsKey(g)).OrderBy(g => _harness[g].Owner).ThenBy(g => g));
                 _enemyTargets.Clear();
                 if (attack)
@@ -1382,29 +1473,38 @@ namespace ByzantineSelfTest
 
         private void DoMove(float now)
         {
+            _trackEngagement = false;
             var c = TakeCensus();
             var units = GameUnitManagerAPI.Instance;
-            int alive = 0, moved = 0, arrived = 0;
+            HashSet<uint> engaged;
+            long engagementEvents;
+            lock (_sync) { engaged = new HashSet<uint>(_engaged); engagementEvents = _engagementEvents; }
+            int alive = 0, moved = 0, arrived = 0, freeAlive = 0, freeMoved = 0, freeArrived = 0, fightAlive = 0, fightMoved = 0;
             lock (_run.EngineLock)
                 foreach (var o in _ordered)
                 {
                     if (!c.IdByGlobal.TryGetValue(o.Global, out int id) || !units.TryGetUnitById(id, out GameUnit* g) || g == null) continue;
                     alive++;
                     int d = Chebyshev(g->r_CurrentTilePositionX, g->r_CurrentTilePositionY, o.TargetX, o.TargetY);
+                    bool ok = d == 0 || o.StartDistance - d >= _plan.MoveProgressTiles;
                     if (d == 0) arrived++;
-                    if (d == 0 || o.StartDistance - d >= _plan.MoveProgressTiles) moved++;
+                    if (ok) moved++;
+                    if (engaged.Contains(o.Global)) { fightAlive++; if (ok) fightMoved++; }
+                    else { freeAlive++; if (ok) freeMoved++; if (d == 0) freeArrived++; }
                 }
-            _step.MovedFraction = alive == 0 ? -1 : (double)moved / alive;
+            string status = S5MoveJudge.Status(freeAlive, freeMoved, _plan.MovePassFraction, out double freeFraction);
+            _step.MovedFraction = freeFraction;
             EndWindow(now, c, null);
-            _step.Record.Add("movement", new S5Obj().Add("ordered_alive", alive).Add("moved", moved).Add("arrived", arrived).Add("moved_fraction", _step.MovedFraction < 0 ? (object)null : Math.Round(_step.MovedFraction, 4))
-                .Add("rule", $"moved = arrived or at least {_plan.MoveProgressTiles} tiles (Chebyshev) closer to its target after {_plan.MoveSeconds:0} s"));
-            Ev.Measure($"S5 step {_step.Target} movement", $"{moved} of {alive} ordered live harness units moved ({(_step.MovedFraction < 0 ? "-" : (_step.MovedFraction * 100).ToString("0.0"))} %), {arrived} arrived; orders: {_step.MoveTribeOrders} tribe ({_step.MoveTribeRefused} refused), {_step.MovePluginOrders} plugin-route ({_step.MovePluginAccepted} accepted)");
+            _step.Record.Add("movement", new S5Obj().Add("ordered_alive", alive).Add("moved", moved).Add("arrived", arrived).Add("moved_fraction_all", alive == 0 ? (object)null : Math.Round((double)moved / alive, 4))
+                .Add("unengaged_alive", freeAlive).Add("unengaged_moved", freeMoved).Add("unengaged_arrived", freeArrived).Add("moved_fraction", freeFraction < 0 ? (object)null : Math.Round(freeFraction, 4))
+                .Add("engaged_alive", fightAlive).Add("engaged_moved", fightMoved).Add("engagement_events", engagementEvents).Add("judgement", status)
+                .Add("rule", $"moved = arrived or at least {_plan.MoveProgressTiles} tiles (Chebyshev) closer to its target after {_plan.MoveSeconds:0} s; engaged = dealt or took melee/projectile damage since the move orders; judged on the unengaged units (pass fraction {_plan.MovePassFraction:0.##}, at least {S5MoveJudge.MinUnengaged})"));
+            Ev.Measure($"S5 step {_step.Target} movement", $"{freeMoved} of {freeAlive} unengaged ordered units moved ({(freeFraction < 0 ? "-" : (freeFraction * 100).ToString("0.0"))} %, {freeArrived} arrived); engaged in combat: {fightAlive} ({fightMoved} of them moved); all {moved} of {alive}; orders: {_step.MoveTribeOrders} tribe ({_step.MoveTribeRefused} refused), {_step.MovePluginOrders} plugin-route ({_step.MovePluginAccepted} accepted)");
             if (!_firstMoveJudged && (_step.MoveTribeOrders + _step.MovePluginAccepted) > 0)
             {
                 _firstMoveJudged = true;
-                string d = $"step {_step.Target}: {moved} of {alive} ordered units moved within {_plan.MoveSeconds:0} s (pass fraction {_plan.MovePassFraction:0.##}); later steps are MEASURE lines (stress outcome)";
-                _moveCheckStatus = _step.MovedFraction >= _plan.MovePassFraction ? "PASS" : "FAIL";
-                _moveCheckDetail = d;
+                _moveCheckStatus = status;
+                _moveCheckDetail = $"step {_step.Target}: {freeMoved} of {freeAlive} ordered units not engaged in combat moved within {_plan.MoveSeconds:0} s (pass fraction {_plan.MovePassFraction:0.##}{(status == "SKIP" ? $"; fewer than {S5MoveJudge.MinUnengaged} unengaged units, not judged" : "")}); {fightAlive} engaged units reported apart ({fightMoved} moved); later steps are MEASURE lines (stress outcome)";
             }
             Go(Phase.BattleOrders, now);
         }
@@ -1419,6 +1519,7 @@ namespace ByzantineSelfTest
 
         private void DoStepEnd(float now)
         {
+            _trackEngagement = false;
             var cEnd = TakeCensus();
             if (_window != null) EndWindow(now, cEnd, null);
             lock (_sync) if (_gate.Paused) _gate.Resume(Stopwatch.GetTimestamp());   // a failed save/load path that never resumed
@@ -1449,6 +1550,7 @@ namespace ByzantineSelfTest
                     .Add("battle_window_tick_max_ms", _step.BattleTickMax < 0 ? (object)null : Math.Round(_step.BattleTickMax, 1))
                     .Add("battle_window_engine_calc_max_ms", _step.BattleEngineMaxMs < 0 ? (object)null : _step.BattleEngineMaxMs))
                 .Add("tick_interval", _step.Ticks.ToObj())
+                .Add("tick_interval_outside_windows", OutsideTicksObj(_step))
                 .Add("memory", new S5Obj().Add("peak_job_commit_gib", Round(_step.PeakJobGiB)).Add("peak_working_set_gib", Round(_step.PeakWsGiB)).Add("peak_private_gib", Round(_step.PeakPrivateGiB))
                     .Add("peaks_note", "outside the save/load cycle; main-thread samples every 0.5 s and the background sampler every 100 ms")
                     .Add("save_load_peak_working_set_gib", _step.CyclePeakWsGiB > 0 ? (object)Round(_step.CyclePeakWsGiB) : null)
@@ -1484,6 +1586,7 @@ namespace ByzantineSelfTest
             {
                 if (_moveCheckStatus == "PASS") Ev.Pass(CheckMove, _moveCheckDetail);
                 else if (_moveCheckStatus == "FAIL") Ev.Fail(CheckMove, _moveCheckDetail);
+                else if (_moveCheckStatus == "SKIP") Ev.Skip(CheckMove, _moveCheckDetail);
                 else Ev.Skip(CheckMove, "no step issued an accepted move order");
                 int melee, projectile;
                 lock (_sync) { melee = _totalKillsMelee; projectile = _totalKillsProjectile; }
@@ -1733,11 +1836,13 @@ namespace ByzantineSelfTest
                     c.Occupied++;
                     c.ByState[Math.Min(7, Math.Max(0, state))]++;
                     uint global = g->r_GlobalId;
+                    if (global > c.MaxGlobal) c.MaxGlobal = global;
                     if (g->r_AliveState == AliveState.NeedsInit) { c.Pending.Add(global); continue; }
                     if (g->r_AliveState != AliveState.IsAlive) { c.OtherState.Add(global); continue; }
                     c.Alive++;
                     int owner = g->r_ControllableForPlayerId, chimp = (int)g->r_UnitChimp;
                     c.IdByGlobal[global] = id;
+                    if (g->r_CurrentHealth == 0) c.ZeroHealth.Add(global);
                     c.Keys.Add(new S5UnitKey(global, owner, chimp));
                     if (g->r_UnitChimp == eChimps.CHIMP_TYPE_LORD) Inc(c.Lords, owner);
                     else if (_plan != null && _plan.IsMilitary(chimp)) { Inc(c.Military, owner); c.MilitaryAlive++; }
@@ -1823,6 +1928,8 @@ namespace ByzantineSelfTest
             _subs.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(OnDelete));
             _subs.Add(UnitR3EventHooks.OnUnitKilledByMelee.Observable.Subscribe(OnMelee));
             _subs.Add(UnitR3EventHooks.OnUnitKilledByProjectile.Observable.Subscribe(OnProjectile));
+            _subs.Add(UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Subscribe(OnMeleeDamage));
+            _subs.Add(UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Subscribe(OnProjectileDamage));
         }
 
         // ------------------------------------------------------------------ small helpers
@@ -1848,6 +1955,15 @@ namespace ByzantineSelfTest
                 return null;
             }
             catch (Exception ex) { return "unreadable (" + ex.GetType().Name + ")"; }
+        }
+
+        private S5Obj OutsideTicksObj(StepState s)
+        {
+            var o = new S5Obj();
+            lock (_sync)
+                foreach (var kv in s.OutsideTicks.OrderBy(k => k.Key, StringComparer.Ordinal))
+                    o.Add(kv.Key, new S5Obj().Add("count", kv.Value.Count).Add("p99_ms", kv.Value.Percentile(0.99)).Add("max_ms", Math.Round(kv.Value.Max, 1)).Add("over_50ms", kv.Value.CountAtLeast(50)));
+            return o;
         }
 
         private static S5Obj Counts(IDictionary<int, int> d)

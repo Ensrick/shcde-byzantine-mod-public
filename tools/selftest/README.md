@@ -382,7 +382,10 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   order per tribe), or, for a unit without a live owned tribe (the human slot's spawned units), `MoveToTile` plus
   `r_AIState = 101` when the route was accepted (S2's plugin route). Moved = arrived or 3 tiles closer after 60 s. `S5
   mass move orders moved units`: judged on the first step with accepted orders (at least half moved); later steps are
-  MEASURE lines (the stress outcome). Battle: each tribe holding harness units gets `SetStance(Aggressive)` and
+  MEASURE lines (the stress outcome). Since 0.1.19 the judgement counts only units not engaged in combat (dealt or took
+  melee/projectile damage since the move orders: SE `OnUnitTakeMeleeDamage` Post, `OnUnitTakeProjectileDamageEx` Pre;
+  `S5MoveJudge`, at least 20 unengaged units or SKIP); engaged units are reported apart (run-20261127-150053 moved 100
+  of 366 at step 500 because the armies start in contact range and units already fighting do not walk). Battle: each tribe holding harness units gets `SetStance(Aggressive)` and
   `AttackUnit` on an index-paired harness unit of the next player; a unit without a tribe is routed (`MoveToTile` +
   `r_AIState = 101`) to its target's current tile. The `move` and `battle` windows are also recorded in
   `battle_slice_seconds` (10 s) slices: melee/projectile kills, kills per second, deletions, OnTick count and p50/p99/max.
@@ -403,7 +406,15 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   live record), `EditorDirector.SaveSaveGameOrMap(<run>/s5-saves/s5-after-step-<T>.sav, "")` (the in-game save's own
   call; the SE embeds its mod archive in that file), then the stock single-player load (`SetPausedState(false)`,
   `stopGameSim`, `gameMembers = null`, `loadSaveGame(header)` with the real header parser, folder 0), pause, the same
-  read, resume. The OnTick gap across this pause is the cycle's `ontick_gap_ms` (last OnTick before the pause to the
+  read, resume. Since 0.1.19 every difference between the two reads must be named (`S5Conservation` classified
+  comparison, `missing_detail` per unit): a unit a kill event had already named, or whose health read 0, while its
+  record still read IsAlive at the pre-save read ("killed before the save"; run-20261127-150053 global 96023, a
+  harness CHIMP_TYPE_ARCHER of player 2, was such a unit: 0 kill events between the reads, yet the run accounts it as
+  deleted after a kill event, so that event came before the read); a unit killed, or deleted without a kill event,
+  during the ticks the stock load route runs before the read (4 to 7 per load in that run); a unit created then (its
+  global id above every pre-save id) or a peasant recruited then. Anything else (missing, extra or changed) is a loss
+  and FAILs. The cycle also records how many live records at the pre-save read were already killed
+  (`before_read_dying`). The OnTick gap across this pause is the cycle's `ontick_gap_ms` (last OnTick before the pause to the
   first after the resume, with `ontick_events_while_paused` and `deleted_while_paused`) and is excluded from the step and
   window OnTick histograms (`S5TickGate`): the run-20261127-133339 step maxima 1815 and 2839 ms were this pause (quiet
   wait 0.5 s + save 1.2-1.3 s + load 0.9-1.1 s + resume; one OnTick fell inside the first load and split its gap), while
@@ -420,7 +431,10 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   mode: no rendering, so not frame cost); kills; units created outside harness calls (all, military); deletions;
   per-source Error/Fatal deltas of the listener. Memory every 0.5 s: available physical RAM, system commit headroom,
   job commit (`QueryInformationJobObject` on the process's own job: limit, current, peak), private bytes, working set.
-  Unit deletions per window are counted at `OnUnitDelete` Post.
+  Unit deletions per window are counted at `OnUnitDelete` Post. OnTick intervals that fall in no window (between
+  windows: census, spawn-tile scan, the ticks right after a load's resume) go to the step's
+  `tick_interval_outside_windows`, by the driver phase they ended in (0.1.19; run-20261127-150053 step 2000 had a 302
+  ms interval in no window, while its windows peaked at 170 ms and its spawn window at 26 ms).
   The process working set and private bytes come from `K32GetProcessMemoryInfo` (source recorded as
   `working_set_source`): in the game's Mono `System.Diagnostics.Process.WorkingSet64` reads 0 (run-20261127-131804,
   which made the projection refuse step 500); the managed value is used only when the Windows call fails.

@@ -1,5 +1,29 @@
 # Selftest changelog
 
+## 0.1.19 S5 save/load differences named, movement judged on unengaged units (2026-11-27)
+
+- Run 5 (`_work/selftest/run-20261127-150053`, 0.1.18, 23 PASS / 2 FAIL):
+  - "S5 load after step 2000: unit identities conserved" FAILed on one missing unit: global 96023, owner 2, chimp 22
+    (`CHIMP_TYPE_ARCHER`, SE 2.14.6 `Interop/Enums.cs` `eChimps`), a harness unit (player 2's harness count 630 -> 629,
+    its non-harness military 25 -> 25), IsAlive at the pre-save read, 0 kill events between the reads. The run's
+    step-2000 account lists all 9 of that step's deletions without a kill event and 96023 is not among them, and none
+    of its units is missing, so a kill event named 96023 and its record was deleted; with 0 kill events between the
+    reads, the kill came before the pre-save read. The settle window right before the pause ran 10.6 kills/s. So the
+    unit was already killed in game terms while its record still read IsAlive; the save did not carry it. Not a save
+    loss and not mod-specific: every missing unit of both cycles (1 and 4) was a front-line harness unit, no computer
+    lord's own unit went missing. New classified comparison (`S5Conservation.Compare` with explanations): killed before
+    the save (kill event already raised, or 0 health, with the record IsAlive), killed or deleted without a kill event
+    during the ticks the stock load route runs before the read, created then (id above every pre-save id), recruited
+    from a peasant then; anything else FAILs. `missing_detail` and `before_read_dying` record the evidence per cycle.
+  - "S5 mass move orders moved units" FAILed at step 500 (100 of 366, 27 %): the armies start in contact range and
+    fighting units do not walk. Movement is now judged on the units not engaged in combat (no melee/projectile damage
+    dealt or taken since the move orders, `S5MoveJudge`, pass fraction 0.5, at least 20 units or SKIP); engaged units
+    are reported apart.
+  - The step-2000 OnTick maximum of 302 ms lay outside every window (windows at most 170 ms, the spawn window 26 ms
+    for 1,642 spawn calls in 0.06 s, so not the spawn burst) and outside the excluded save/load pause. Out-of-window
+    intervals are now kept per driver phase (`tick_interval_outside_windows`) so the next run names it.
+- GuardTests S5 231 -> 248 (all 1229 PASS), including the run-5 regression.
+
 ## Runner: one runner per PC, foreign check right before the launch (2026-11-27; harness DLL still 0.1.18)
 
 - The 14:16 rig and live runs killed each other (`shcde-framework-plan/evidence/RIG_COINSTALL_2026-11-27.md` finding

@@ -445,6 +445,34 @@ namespace ByzantineSelfTest.GuardTests
             var changed = new List<S5UnitKey> { new S5UnitKey(10, 2, 24), new S5UnitKey(11, 2, 22), new S5UnitKey(12, 3, 27) };
             var cc = S5Conservation.Compare(before, changed, 3);
             T("conservation: an owner change is a mismatch", cc.Verdict == S5ConservationVerdict.Mismatch && cc.Changed == 1 && cc.Examples.Count == 1, string.Join("; ", cc.Examples));
+
+            // 0.1.19 classified comparison. run-20261127-150053 after step 2000: global 96023 (owner 2, CHIMP_TYPE_ARCHER = 22
+            // in SE 2.14.6 Interop/Enums.cs eChimps), IsAlive at the pre-save read, absent after the load, 0 kill events
+            // between the reads; the run later accounts it as deleted after a kill event, so that kill event came before
+            // the read: killed, its record not yet out of IsAlive.
+            const string killedBefore = "killed before the save";
+            var b2 = new List<S5UnitKey> { new S5UnitKey(96022, 2, 22), new S5UnitKey(96023, 2, 22), new S5UnitKey(96024, 3, 24) };
+            var a2 = new List<S5UnitKey> { new S5UnitKey(96022, 2, 22), new S5UnitKey(96024, 3, 24) };
+            var named = S5Conservation.Compare(b2, a2, k => k.Global == 96023 ? killedBefore : null, null, null);
+            T("classified conservation: the run-20261127-150053 unit killed before the save is named, not a loss",
+                named.Verdict == S5ConservationVerdict.Explained && named.Missing == 1 && named.Unexplained == 0 && named.Explained[killedBefore] == 1 && named.ExplainedExamples[0].Contains("96023"), string.Join("; ", named.ExplainedExamples));
+            var unnamed = S5Conservation.Compare(b2, a2, k => null, null, null);
+            T("classified conservation: a missing unit no event explains is a loss (Mismatch), named in the examples",
+                unnamed.Verdict == S5ConservationVerdict.Mismatch && unnamed.Unexplained == 1 && unnamed.Examples[0] == "missing global 96023 owner 2 chimp 22", string.Join("; ", unnamed.Examples));
+            var a3 = new List<S5UnitKey> { new S5UnitKey(96022, 2, 22), new S5UnitKey(96023, 2, 22), new S5UnitKey(96024, 3, 24), new S5UnitKey(96030, 3, 22) };
+            var created = S5Conservation.Compare(b2, a3, k => null, k => k.Global > 96024 ? "created after the load" : null, null);
+            T("classified conservation: a unit created during the post-load ticks (id above every pre-save id) is named", created.Verdict == S5ConservationVerdict.Explained && created.Extra == 1 && created.Explained["created after the load"] == 1);
+            var recruitedAfter = new List<S5UnitKey> { new S5UnitKey(96022, 2, 22), new S5UnitKey(96023, 2, 22), new S5UnitKey(96024, 3, 22) };
+            var peasantBefore = new List<S5UnitKey> { new S5UnitKey(96022, 2, 22), new S5UnitKey(96023, 2, 22), new S5UnitKey(96024, 3, 1) };
+            var recruited = S5Conservation.Compare(peasantBefore, recruitedAfter, null, null, (was, now) => was.Owner == now.Owner && was.Chimp == 1 && now.Chimp == 22 ? "recruited" : null);
+            T("classified conservation: a peasant recruited during the post-load ticks is named", recruited.Verdict == S5ConservationVerdict.Explained && recruited.Changed == 1);
+            var stolen = new List<S5UnitKey> { new S5UnitKey(96022, 3, 22), new S5UnitKey(96023, 2, 22), new S5UnitKey(96024, 3, 24) };
+            T("classified conservation: an owner change stays a loss", S5Conservation.Compare(b2, stolen, k => killedBefore, k => "x", (w, n) => null).Verdict == S5ConservationVerdict.Mismatch);
+            var identical = S5Conservation.Compare(b2, b2.ToList(), k => null, k => null, (w, n) => null);
+            T("classified conservation: identical identities are Exact with 0 unexplained", identical.Verdict == S5ConservationVerdict.Exact && identical.Unexplained == 0);
+            string json = S5JsonOut.Write(named.ToObj());
+            T("classified conservation: the record names every reason and the unexplained count", json.Contains("\"unexplained\": 0") && json.Contains("\"killed before the save\": 1") && json.Contains("\"verdict\": \"Explained\""), json);
+            T("count conservation (pre-0.1.19 results) has no classified fields", !S5JsonOut.Write(cc.ToObj()).Contains("unexplained"));
         }
 
         // ------------------------------------------------------------------ result file
@@ -499,6 +527,12 @@ namespace ByzantineSelfTest.GuardTests
             T("kills are counted at Pre, the only phase SE raises them with", S5EventCounting.CountKill("Pre") && !S5EventCounting.CountKill("Post"));
             T("detour events (OnUnitDelete, OnUnitCreate) are counted once, at Post", S5EventCounting.CountDetour("Post") && !S5EventCounting.CountDetour("Pre"));
             T("OnUnitDelete reads the global id at Pre (the record is still filled)", S5EventCounting.ReadBeforeDetour("Pre") && !S5EventCounting.ReadBeforeDetour("Post"));
+            T("context-hook events (kills, projectile damage Ex) are counted at Pre", S5EventCounting.CountContextHook("Pre") && !S5EventCounting.CountContextHook("Post"));
+            // Movement judged on units not in combat (run-20261127-150053 step 500: 100 of 366 moved while the armies fought).
+            T("move judge: unengaged units at the pass fraction pass", S5MoveJudge.Status(40, 20, 0.5, out double f1) == "PASS" && f1 == 0.5);
+            T("move judge: unengaged units below the pass fraction fail", S5MoveJudge.Status(40, 19, 0.5, out _) == "FAIL");
+            T("move judge: fewer than the minimum unengaged units are not judged (SKIP)", S5MoveJudge.Status(S5MoveJudge.MinUnengaged - 1, S5MoveJudge.MinUnengaged - 1, 0.5, out _) == "SKIP");
+            T("move judge: no unengaged unit reads fraction -1", S5MoveJudge.Status(0, 0, 0.5, out double f0) == "SKIP" && f0 == -1);
             int counted = new[] { "Pre" }.Count(S5EventCounting.CountKill);
             T("run-20261127-133339 regression: a Pre-only kill stream is not dropped", counted == 1);
         }
@@ -624,6 +658,11 @@ namespace ByzantineSelfTest.GuardTests
             T("driver: both kill handlers use CountKill", System.Text.RegularExpressions.Regex.Matches(src, @"S5EventCounting\.CountKill\(").Count == 2);
             T("driver: the step is judged after the init wait", src.Contains("case Phase.SpawnInit: DoSpawnInit(now)") && src.Contains("JudgeStep(c, waited)"));
             T("driver: the save/load pause goes through the tick gate", src.Contains("_gate.Pause()") && src.Contains("_gate.Resume("));
+            T("driver: projectile damage is a context hook (Pre), melee damage a detour (Post)", src.Contains("CountContextHook(a.Phase.ToString())) return;\r\n            MarkEngaged(a.AttackingUnitId, a.AttackedUnitId)")
+                || src.Contains("CountContextHook(a.Phase.ToString())) return;\n            MarkEngaged(a.AttackingUnitId, a.AttackedUnitId)"));
+            T("driver: the load check uses the classified comparison", System.Text.RegularExpressions.Regex.IsMatch(src, @"S5Conservation\.Compare\(_beforeSave, c\.Keys,\s*\r?\n\s*k =>"));
+            T("driver: OnTick intervals outside every window are attributed to the phase", src.Contains("_step.OutsideTicks[where]") && src.Contains("tick_interval_outside_windows"));
+            T("driver: the move judgement uses the unengaged set", src.Contains("S5MoveJudge.Status(freeAlive, freeMoved"));
         }
 
         private static void Readiness()

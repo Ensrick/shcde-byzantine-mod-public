@@ -393,9 +393,14 @@ def s5_lines(out, run):
             save = c.get('save') or {}
             load = c.get('load') or {}
             gap = '' if c.get('ontick_gap_ms') is None else '; OnTick gap across the pause %s ms' % c['ontick_gap_ms']
-            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms%s; identities %s (missing %s, extra %s, changed %s)%s' % (
+            # 0.1.19+: every difference named by an observed event or state, or unexplained (a loss).
+            named = ''
+            if cons.get('unexplained') is not None:
+                reasons = cons.get('explained') or {}
+                named = '; unexplained %s%s' % (cons['unexplained'], ''.join('; %s %s' % (n, r) for r, n in sorted(reasons.items())))
+            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms%s; identities %s (missing %s, extra %s, changed %s%s)%s' % (
                 c.get('after_step'), c.get('status', 'run'), save.get('ms', '-'), save.get('bytes', '-'), load.get('ms', '-'), gap, cons.get('verdict', '-'),
-                cons.get('missing', '-'), cons.get('extra', '-'), cons.get('changed', '-'), '; ' + c['reason'] if c.get('reason') else ''))
+                cons.get('missing', '-'), cons.get('extra', '-'), cons.get('changed', '-'), named, '; ' + c['reason'] if c.get('reason') else ''))
     acct = data.get('harness_account')
     if acct:
         w('')

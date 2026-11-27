@@ -352,7 +352,9 @@ namespace ByzantineSelfTest
     internal static class S5EventCounting
     {
         public const string Pre = "Pre", Post = "Post";
-        public static bool CountKill(string phase) => phase == Pre;
+        /// <summary>Context-hook events (kills, OnUnitTakeProjectileDamageEx) are raised once, at Pre.</summary>
+        public static bool CountContextHook(string phase) => phase == Pre;
+        public static bool CountKill(string phase) => CountContextHook(phase);
         public static bool CountDetour(string phase) => phase == Post;
         public static bool ReadBeforeDetour(string phase) => phase == Pre;
     }
@@ -793,13 +795,51 @@ namespace ByzantineSelfTest
         public S5UnitKey(uint global, int owner, int chimp) { Global = global; Owner = owner; Chimp = chimp; }
     }
 
-    internal enum S5ConservationVerdict { Exact, WithinObservedDeaths, Mismatch }
+    internal enum S5ConservationVerdict { Exact, WithinObservedDeaths, Explained, Mismatch }
 
     internal sealed class S5Conservation
     {
-        public int Before, After, Missing, Extra, Changed;
+        public int Before, After, Missing, Extra, Changed, Unexplained = -1;
         public S5ConservationVerdict Verdict;
         public List<string> Examples = new List<string>();
+        /// <summary>Per named reason, the differences an observed event explains (classified comparison only).</summary>
+        public readonly Dictionary<string, int> Explained = new Dictionary<string, int>(StringComparer.Ordinal);
+        public readonly List<string> ExplainedExamples = new List<string>();
+
+        /// <summary>
+        /// Classified comparison (S5 0.1.19; run-20261127-150053 counted one missing unit as a loss with 0 kill events
+        /// between the reads). Every difference is explained by name or it is a mismatch: a missing unit by
+        /// <paramref name="explainMissing"/> (for example killed before the save while its record still read IsAlive,
+        /// killed or deleted during the ticks the stock load route runs before the read), an extra one by
+        /// <paramref name="explainExtra"/> (created after the load), a changed one by <paramref name="explainChanged"/>
+        /// (recruited after the load). Null explains nothing. Verdict Exact, Explained (every difference named) or Mismatch.
+        /// </summary>
+        public static S5Conservation Compare(IList<S5UnitKey> before, IList<S5UnitKey> after, Func<S5UnitKey, string> explainMissing,
+            Func<S5UnitKey, string> explainExtra, Func<S5UnitKey, S5UnitKey, string> explainChanged)
+        {
+            var c = new S5Conservation { Before = before.Count, After = after.Count, Unexplained = 0 };
+            var b = new Dictionary<uint, S5UnitKey>();
+            foreach (var k in before) b[k.Global] = k;
+            var a = new Dictionary<uint, S5UnitKey>();
+            foreach (var k in after) a[k.Global] = k;
+            void Note(string reason, string text)
+            {
+                if (reason == null) { c.Unexplained++; if (c.Examples.Count < 10) c.Examples.Add(text); return; }
+                c.Explained[reason] = c.Explained.TryGetValue(reason, out int n) ? n + 1 : 1;
+                if (c.ExplainedExamples.Count < 10) c.ExplainedExamples.Add(text + ": " + reason);
+            }
+            foreach (var kv in b)
+            {
+                if (!a.TryGetValue(kv.Key, out S5UnitKey now)) { c.Missing++; Note(explainMissing?.Invoke(kv.Value), $"missing global {kv.Key} owner {kv.Value.Owner} chimp {kv.Value.Chimp}"); }
+                else if (now.Owner != kv.Value.Owner || now.Chimp != kv.Value.Chimp)
+                { c.Changed++; Note(explainChanged?.Invoke(kv.Value, now), $"global {kv.Key}: owner {kv.Value.Owner}->{now.Owner} chimp {kv.Value.Chimp}->{now.Chimp}"); }
+            }
+            foreach (var kv in a)
+                if (!b.ContainsKey(kv.Key)) { c.Extra++; Note(explainExtra?.Invoke(kv.Value), $"extra global {kv.Key} owner {kv.Value.Owner} chimp {kv.Value.Chimp}"); }
+            c.Verdict = c.Missing == 0 && c.Extra == 0 && c.Changed == 0 ? S5ConservationVerdict.Exact
+                : c.Unexplained == 0 ? S5ConservationVerdict.Explained : S5ConservationVerdict.Mismatch;
+            return c;
+        }
 
         /// <summary>Compares the unit identities read right before the save with those read right after the load. Missing
         /// units are tolerated only up to <paramref name="deathsBetween"/> (kill events observed between the two reads);
@@ -825,8 +865,37 @@ namespace ByzantineSelfTest
             return c;
         }
 
-        public S5Obj ToObj() => new S5Obj().Add("before", Before).Add("after", After).Add("missing", Missing).Add("extra", Extra)
-            .Add("changed", Changed).Add("verdict", Verdict.ToString()).Add("examples", Examples.Cast<object>().ToList());
+        public S5Obj ToObj()
+        {
+            var o = new S5Obj().Add("before", Before).Add("after", After).Add("missing", Missing).Add("extra", Extra)
+                .Add("changed", Changed).Add("verdict", Verdict.ToString()).Add("examples", Examples.Cast<object>().ToList());
+            if (Unexplained >= 0)
+            {
+                var e = new S5Obj();
+                foreach (var kv in Explained.OrderBy(k => k.Key, StringComparer.Ordinal)) e.Add(kv.Key, kv.Value);
+                o.Add("unexplained", Unexplained).Add("explained", e).Add("explained_examples", ExplainedExamples.Cast<object>().ToList());
+            }
+            return o;
+        }
+    }
+
+    /// <summary>
+    /// The mass-move judgement on units not in combat (lead, 2026-11-27: run-20261127-150053 moved 100 of 366 at step
+    /// 500 because the armies start in contact range and units already fighting do not walk). A unit is engaged when it
+    /// dealt or took melee or projectile damage between the move orders and the judgement (SE OnUnitTakeMeleeDamage
+    /// Post, OnUnitTakeProjectileDamageEx Pre); the pass fraction applies to the unengaged set only, and fewer than
+    /// MinUnengaged unengaged units cannot be judged (SKIP).
+    /// </summary>
+    internal static class S5MoveJudge
+    {
+        public const int MinUnengaged = 20;
+
+        public static string Status(int unengagedAlive, int unengagedMoved, double passFraction, out double fraction)
+        {
+            fraction = unengagedAlive > 0 ? (double)unengagedMoved / unengagedAlive : -1;
+            if (unengagedAlive < MinUnengaged) return "SKIP";
+            return fraction >= passFraction ? "PASS" : "FAIL";
+        }
     }
 
     internal enum S5AdmitKind { Wait, Admit, Fail }
