@@ -88,7 +88,50 @@ internal static class MediumChecks
             bool result=state.Trade(1,true,1,30,ref gold,new[]{r,r,enemy},out _);
             Check(result==(expected>0) && state.Count(r)==medium+(result?1:0) && gold==(result?969:999),"Buy capacity matrix and duplicate rack identity handling.");
         }
+        LegacyCodecRoundTrip();
         Console.WriteLine($"Medium economy checks passed: {checks}. Native hooks and rendered UI still require in-game validation.");
+    }
+
+    // Stage B1 (SHARED_STORAGE_DUAL_PATH.md): the MED2 schema 1 record is the legacy export and the
+    // shadow layout, so it must re-save byte-equal through the rack-store seam for every shape.
+    private static void LegacyCodecRoundTrip()
+    {
+        var empty = new MediumState().Save();
+        var reloaded = new MediumState(); reloaded.Load(empty);
+        Check(reloaded.Save().SequenceEqual(empty) && reloaded.Racks.Count == 0 && reloaded.Batches.Count == 0, "Empty MED2 round trip.");
+        var random = new Random(20261127);
+        for (int round = 0; round < 200; round++)
+        {
+            var state = new MediumState();
+            int racks = round == 0 ? 10000 : random.Next(0, 40);
+            for (int i = 0; i < racks; i++)
+            {
+                int slot = round == 0 ? i + 1 : random.Next(1, 100001);
+                var rack = new RackSpace(slot, new ArmorerIdentity((uint)random.Next(1, int.MaxValue), (byte)random.Next(1, 9)), 0);
+                state.Set(rack, round == 0 ? 50 : random.Next(1, 51));
+            }
+            int batches = random.Next(0, 30);
+            for (int i = 0; i < batches; i++)
+            {
+                var phase = (BatchPhase)random.Next(1, 4);
+                uint worker = (uint)random.Next(1, int.MaxValue);
+                if (state.Batches.ContainsKey(worker)) continue;
+                state.Batches.Add(worker, new MediumBatch { WorkerSlot = random.Next(1, 100001), WorkerGlobal = worker,
+                    WorkshopSlot = random.Next(1, 100001), Workshop = new ArmorerIdentity((uint)random.Next(1, int.MaxValue), (byte)random.Next(1, 9)),
+                    Phase = phase, Yield = random.Next(1, 11), Carried = phase == BatchPhase.Carrying ? random.Next(0, 101) : 0 });
+            }
+            byte[] legacy = state.Save();
+            var copy = new MediumState(); copy.Load(legacy);
+            Check(copy.Save().SequenceEqual(legacy), "MED2 schema 1 re-saves byte-equal (round " + round + ").");
+            for (byte owner = 1; owner <= 8; owner++) Check(copy.Total(owner) == state.Total(owner), "Stock per owner survives the round trip.");
+            Check(copy.Store.Total(1) == copy.Total(1) && ReferenceEquals(copy.Store, copy.PrivateStore), "Private path reads through the seam.");
+            if (legacy.Length > 16)
+            {
+                var before = copy.Save(); var truncated = legacy.Take(legacy.Length - 1).ToArray();
+                bool refused = false; try { copy.Load(truncated); } catch (Exception) { refused = true; }
+                Check(refused && copy.Save().SequenceEqual(before), "A truncated record refuses without changing the loaded state.");
+            }
+        }
     }
     private static MediumState WorldState(int firstSlot, uint firstGlobal, byte owner)
     {

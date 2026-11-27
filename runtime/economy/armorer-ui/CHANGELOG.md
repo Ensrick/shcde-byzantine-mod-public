@@ -5,6 +5,16 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## Unreleased: rack-store seam, stage B1 of the shared-storage dual path (2026-11-27)
+
+Source only; not built as a release or installed. `MediumState` now reads and writes rack stock through
+`IMediumRackStore`; `PrivateRackStore` is the unchanged 0.2.5 rack dictionary that MED2 schema 1 saves
+(design: SHARED_STORAGE_DUAL_PATH.md). No behaviour, save byte or hook changes. New checks: MED2 schema 1
+re-saves byte-equal for an empty record, a 10,000-rack record and 199 randomized rack/batch records,
+per-owner stock survives, and a truncated record refuses without changing the loaded state. Medium
+economy checks 2768 -> 4968; selection 37, visual 4989, market 17474 and startup 60 unchanged; plugin
+build 0 warnings.
+
 ## Unreleased: finished-stock worker adoption (2026-10-20)
 
 Source and managed regression qualified; not built as a production plugin or installed.

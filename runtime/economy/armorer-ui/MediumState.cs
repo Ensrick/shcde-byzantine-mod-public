@@ -27,12 +27,37 @@ namespace ByzantineArmorerUI
         { Slot = slot; Identity = id; NativeCount = nativeCount; }
     }
 
+    // Where finished Medium suits are counted (SHARED_STORAGE_DUAL_PATH.md, stage B1). The private
+    // store is the 0.2.5 rack dictionary saved in MED2; a shared store (stage B2) will map the same
+    // calls to APIShared NativeStorage. Batches (actor progress) never move into a store.
+    internal interface IMediumRackStore
+    {
+        int Count(RackSpace rack);
+        void Set(RackSpace rack, int amount);
+        int Total(byte owner);
+    }
+    internal sealed class PrivateRackStore : IMediumRackStore
+    {
+        internal readonly Dictionary<int, MediumRack> Racks = new Dictionary<int, MediumRack>();
+        public int Count(RackSpace rack) => Racks.TryGetValue(rack.Slot, out var row) && row.Identity.Equals(rack.Identity) ? row.Count : 0;
+        public int Total(byte owner) => Racks.Values.Where(r => r.Identity.Owner == owner).Sum(r => r.Count);
+        public void Set(RackSpace rack, int amount)
+        {
+            if (!rack.Identity.Valid || rack.Slot <= 0 || amount < 0 || amount > 50) throw new InvalidDataException("Invalid Medium rack.");
+            if (amount == 0) Racks.Remove(rack.Slot);
+            else Racks[rack.Slot] = new MediumRack { Slot = rack.Slot, Identity = rack.Identity, Count = amount };
+        }
+    }
+
     // All access, including save callbacks and UI trades, is serialized by EngineInterface.threadLock.
     // Slots are only lookup hints; global ID AND owner must still match before native access.
     internal sealed class MediumState
     {
         internal readonly Dictionary<uint, MediumBatch> Batches = new Dictionary<uint, MediumBatch>();
-        internal readonly Dictionary<int, MediumRack> Racks = new Dictionary<int, MediumRack>();
+        internal readonly PrivateRackStore PrivateStore = new PrivateRackStore();
+        // The private rack rows (MED2 schema 1 payload); every stock read and write goes through Store.
+        internal Dictionary<int, MediumRack> Racks => PrivateStore.Racks;
+        internal IMediumRackStore Store => PrivateStore;
         internal void Clear() { Batches.Clear(); Racks.Clear(); }
         internal void RemoveWorker(int slot)
         {
@@ -50,15 +75,10 @@ namespace ByzantineArmorerUI
             Batches.Remove(priorGlobal); batch.WorkerGlobal = global; batch.WorkerSlot = slot;
             return batch;
         }
-        internal int Count(RackSpace rack) => Racks.TryGetValue(rack.Slot, out var row) && row.Identity.Equals(rack.Identity) ? row.Count : 0;
+        internal int Count(RackSpace rack) => Store.Count(rack);
         internal int Free(RackSpace rack) => Math.Max(0, 50 - rack.NativeCount - Count(rack));
-        internal int Total(byte owner) => Racks.Values.Where(r => r.Identity.Owner == owner).Sum(r => r.Count);
-        internal void Set(RackSpace rack, int amount)
-        {
-            if (!rack.Identity.Valid || rack.Slot <= 0 || amount < 0 || amount > 50) throw new InvalidDataException("Invalid Medium rack.");
-            if (amount == 0) Racks.Remove(rack.Slot);
-            else Racks[rack.Slot] = new MediumRack { Slot = rack.Slot, Identity = rack.Identity, Count = amount };
-        }
+        internal int Total(byte owner) => Store.Total(owner);
+        internal void Set(RackSpace rack, int amount) => Store.Set(rack, amount);
         internal bool Deposit(MediumBatch batch, RackSpace rack)
         {
             if (batch.Phase != BatchPhase.Carrying || batch.Carried <= 0 || batch.Workshop.Owner != rack.Identity.Owner || Free(rack) < 1) return false;
