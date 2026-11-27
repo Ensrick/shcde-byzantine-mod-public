@@ -6,7 +6,8 @@ run-20261127-162719 PASS 10/10): the Vanguard preview FAIL is gone and PERF-02 i
 filled the heap), count GCs in placement windows against PERF-02c, stage a fix if one is clear, otherwise propose an
 acceptance.
 
-Status: **staged, not installed**. Bundle `_work/perf02e-20261127/bundle` ([`new-files.json`](new-files.json)), six
+Status: **installed** 2026-11-27 17:25 (receipt `runtime/abi/receipts/20261127-172508.json`; G0 run-20261127-172552
+PASS; S1 run-20261127-172740: PERF-02 not yet met, see "PERF-02e result" at the end). Bundle `_work/perf02e-20261127/bundle` ([`new-files.json`](new-files.json)), six
 rows, `replaces` = the installed PERF-02d set (Heraldry 0.1.7.2 stays):
 
 | Plugin | Version | Branch / commit | Built on | DLL | Replaces |
@@ -151,3 +152,35 @@ time Heraldry is rebuilt (lead, 2026-11-27).
   ([`dependency-pins.txt`](dependency-pins.txt)).
 
 Not established: installation, G0/S1 with this bundle, the live collector mode, the live GC frequency and reuse rate.
+
+## PERF-02e result (S1 run-20261127-172740)
+
+[`gc-acceptance-172740.txt`](gc-acceptance-172740.txt), [`attribution-172740.txt`](attribution-172740.txt). The new
+row reads `mode=Enabled incremental=true slice_ns=3000000`: the incremental collector is on with 3 ms slices.
+
+| Rule | Result | Detail |
+|---|---|---|
+| (1) | FAIL | #49 Cataphract 108.7 ms, no collection in that frame |
+| (2a) | - | no window frame over 100 ms holds a collection; run GC cost 52.5 ms (one GC-only frame) |
+| (2b) | FAIL | Byzantine windows 12 collections in 23.5 s = 0.511/s, stock 3 in 18.1 s = 0.166/s: 3.07x (02d 5.13x) |
+| (3) | FAIL | frame 5627, 243.1 ms between windows 29 and 30, with Preview rows (8.9 ms) |
+
+**#49, frame 8420:** Units first-use step for Cataphract page0_m 26.2 ms (upload 23.1 ms); CataphractTest's own
+synchronous first-use loads of four textures 59.1 ms (lance_rest_0 and mace_cheer_0 colour and mask: read 27.7, hash
+20.5, upload 10.4 ms; the first pair inside Units' driver-refresh, which reaches CataphractTest through its
+SetBodySprite hook [inferred from the timing], the second pair after it, outside our phases); about 22 ms engine. Without either upload set the frame stays under 100 ms (about 50 or 82
+ms). Units cannot see CataphractTest's loads coming (they follow the pump step in the same frame). The fix is in
+CataphractTest (Codex-owned): honour the shared one-first-use-upload-per-frame slot
+(`ByzantineArt.FirstUseUploadFrame.v1`) and read and hash off the Unity thread.
+
+**Collections:** 17 in the placement phase (26 in 02d); only 3 fall in frames over 50 ms (243.1 between windows,
+55.9 in window 48 with 49.6 ms of Units driver-refresh, 52.5 GC-only in window 60). Heap spikes of 8 MiB or more in the
+placement phase: 14 rows, 233 MiB (02d: 34, 610 MiB): the first Preview, Vanguard and Cataphract pages while the pools
+are still empty or all buffers are in flight (5 rows, about 150 MiB), and nine 8 MiB spikes on CataphractTest's
+unpooled 4 MiB pair reads (30 reads, 104 MiB).
+
+**Frame 5627:** the S1 harness clicks the Byzantine editor tab (Units `EditorPanel.OnByzantineClick`, which calls the
+native `hud.SetupNewBuildScreen(20)` and the page transition; not covered by a frame-phase row), the Mameluk voice test
+plugin's probe runs in the same frame (two native unit creates and an exception), and a collection runs (heap 940
+MiB). Our logged rows: Preview driver-menu 4.5 ms and hook-covered 4.4 ms. 02d's frame 5641 (178.8 ms) is the same
+transition.

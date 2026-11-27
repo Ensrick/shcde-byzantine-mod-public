@@ -1,0 +1,129 @@
+12551 art-phase rows; 1333 frame-phase rows; 28 frame counters; frames over 100.0 ms: 23
+
+== frame 5 window -1 None: dt 15969.4 ms (script 5049.1); logged self time 0.0 ms; unlogged 15969.4 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+18 gen1=+18 gen2=+18 heap_bytes=859549696
+   frame-phase    Units driver-panel        17.0 ms  alloc_bytes=765952
+
+== frame 95 window -1 None: dt 7120.1 ms (script 7119.4); logged self time 0.0 ms; unlogged 7120.1 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1071722496
+   frame-phase    Units gc                   0.0 ms  gen0=+5 gen1=+5 gen2=+5 heap_bytes=1085964288
+
+== frame 2 window -1 None: dt 1265.9 ms (script 343.7); logged self time 0.0 ms; unlogged 1265.9 ms
+   frame-phase  Preview driver-menu          6.2 ms  alloc_bytes=28672
+   frame-phase  Preview driver-refresh       5.2 ms  alloc_bytes=0
+   frame-phase    Units driver-refresh       4.6 ms  alloc_bytes=0
+   frame-phase    Units driver-late          3.7 ms  alloc_bytes=0
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=631091200
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=676720640
+
+== frame 7 window -1 None: dt 866.9 ms (script 765.3); logged self time 0.0 ms; unlogged 866.9 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=907403264
+
+== frame 8 window -1 None: dt 692.4 ms (script 690.5); logged self time 0.0 ms; unlogged 692.4 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=8847360
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=13037568
+
+== frame 6 window -1 None: dt 628.7 ms (script 507.7); logged self time 0.0 ms; unlogged 628.7 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+26 gen1=+26 gen2=+26 heap_bytes=972247040
+
+== frame 31 window -1 None: dt 527.3 ms (script 525.4); logged self time 415.8 ms; unlogged 111.5 ms
+   IconBearerController upload_call              101.4 ms  x4
+   IconBearerController read                      75.4 ms  x6
+   IconBearerController bank-realization          63.5 ms  x2
+   IconBearerController hash                      36.5 ms  x6
+      Units capture                   34.1 ms  x2
+   TeamHeraldry hash                      33.2 ms  x4
+      Units upload_call               24.5 ms  x2
+   TeamHeraldry capture                   21.5 ms  x6
+      Units hash                       9.2 ms  x1
+   IconBearerController sprite-create              9.1 ms  x2112
+      Units read                       5.5 ms  x1
+      Units context                    0.6 ms  x2
+   IconBearerController keep                       0.5 ms  x2130
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=1031249920
+   pages: page0.dds, page0_m.dds, ByzantineUnits_IconBearer_body_bedouin_healer_page0, ByzantineUnits_IconBearer_body_bedouin_healer_page0_m, SpriteArtwork.CaptureBytes, SpriteArtwork.CaptureVerified, page0.dds, page0_m.dds
+
+== frame 94 window -1 None: dt 484.6 ms (script 244.1); logged self time 142.7 ms; unlogged 341.9 ms
+   CataphractTest cat-dds-header           142.7 ms  x212
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1071722496
+
+== frame 11 window -1 None: dt 381.4 ms (script 374.1); logged self time 0.0 ms; unlogged 381.4 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=13217792
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=928845824
+
+== frame 18 window -1 None: dt 281.4 ms (script 280.6); logged self time 0.0 ms; unlogged 281.4 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=14131200
+
+== frame 58 window -1 None: dt 267.2 ms (script 266.8); logged self time 0.0 ms; unlogged 267.2 ms
+
+== frame 5628 window -1 None: dt 243.0 ms (script 242.1); logged self time 0.0 ms; unlogged 243.0 ms
+   frame-phase  Preview driver-menu          4.5 ms  alloc_bytes=8192
+   frame-phase  Preview hook-covered         4.4 ms  paints=11 paint_frame=5627
+   frame-phase  Preview driver-refresh       6.5 ms  alloc_bytes=49152
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=986083328
+   frame-phase    Units hook-covered         9.4 ms  paints=10 paint_frame=5629
+   frame-phase    Units hook-covered         2.9 ms  paints=2 paint_frame=5632
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1060745216
+   frame-phase    Units hook-covered        15.9 ms  paints=11 paint_frame=5639
+
+== frame 28 window -1 None: dt 240.0 ms (script 239.4); logged self time 0.0 ms; unlogged 240.0 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=939536384
+
+== frame 47 window -1 None: dt 238.0 ms (script 237.4); logged self time 0.0 ms; unlogged 238.0 ms
+
+== frame 32 window -1 None: dt 229.3 ms (script 228.7); logged self time 0.0 ms; unlogged 229.3 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=1031249920
+
+== frame 69 window -1 None: dt 221.3 ms (script 220.9); logged self time 0.0 ms; unlogged 221.3 ms
+
+== frame 4 window -1 None: dt 220.1 ms (script 219.9); logged self time 0.0 ms; unlogged 220.1 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+18 gen1=+18 gen2=+18 heap_bytes=859549696
+
+== frame 3 window -1 None: dt 193.0 ms (script 184.3); logged self time 0.0 ms; unlogged 193.0 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=631091200
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=676720640
+
+== frame 22 window -1 None: dt 192.2 ms (script 191.6); logged self time 0.0 ms; unlogged 192.2 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=10203136
+
+== frame 77 window -1 None: dt 186.7 ms (script 186.2); logged self time 0.0 ms; unlogged 186.7 ms
+
+== frame 14 window -1 None: dt 164.7 ms (script 163.0); logged self time 0.0 ms; unlogged 164.7 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=928845824
+
+== frame 36 window -1 None: dt 151.4 ms (script 150.7); logged self time 0.0 ms; unlogged 151.4 ms
+
+== frame 8421 window 49 Cataphract: dt 108.7 ms (script 101.6); logged self time 88.2 ms; unlogged 20.4 ms
+   CataphractTest read                      27.7 ms  x4
+      Units upload_call               23.1 ms  x1
+   CataphractTest hash                      20.5 ms  x4
+   CataphractTest upload_call               10.4 ms  x4
+      Units first-use-step             4.4 ms  x2
+      Units capture                    0.7 ms  x1
+   TeamHeraldry capture                    0.6 ms  x1
+   frame-phase    Units driver-refresh      56.9 ms  alloc_bytes=9306112
+   frame-phase    Units hook-covered         7.2 ms  paints=45 paint_frame=8420
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=18063360
+   frame-phase    Units driver-refresh      17.4 ms  alloc_bytes=466944
+   pages: page0.dds, page0_m.dds, page0.dds, page0_m.dds, page0_m.dds, ByzantineUnits_Cataphract_body_knight_page0_m, CAT_DDS_lance_rest_0_colour, CAT_DDS_lance_rest_0_mask, CAT_DDS_mace_cheer_0_colour, CAT_DDS_mace_cheer_0_mask, SpriteArtwork.CaptureVerified
+
+== all frames over the limit, self time by plugin/stage
+   CataphractTest cat-dds-header           142.7 ms
+   IconBearerController upload_call              101.4 ms
+   IconBearerController read                      75.4 ms
+   IconBearerController bank-realization          63.5 ms
+      Units upload_call               47.5 ms
+   IconBearerController hash                      36.5 ms
+      Units capture                   34.8 ms
+   TeamHeraldry hash                      33.2 ms
+   CataphractTest read                      27.7 ms
+   TeamHeraldry capture                   22.0 ms
+   CataphractTest hash                      20.5 ms
+   CataphractTest upload_call               10.4 ms
+      Units hash                       9.2 ms
+   IconBearerController sprite-create              9.1 ms
+      Units read                       5.5 ms
+
+== uncovered time in placement-window frames over the limit (needs PERF-02c frame-phase rows)
+window                 frame ms no art row  pre-row by phases unexplained  phase rows (ms) / gc
+#49 Cataphract            108.7       23.6      1.3       7.1        16.5  Units:driver-refresh 56.9, Units:alloc-frame 0.0, Units:driver-refresh 17.4 | hook-covered 7.2 (paints=45 paint_frame=8420)
