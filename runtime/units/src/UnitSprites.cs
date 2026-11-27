@@ -39,6 +39,75 @@ namespace ByzantineUnits
         private static VariantArt[] cataphractCoats;
         private static VariantArt[] cataphractGoldCoats;
         private static VariantArt[] vanguardShields;
+        // PERF-02 (0.1.77.1): page numbers each variant draws first once armed or placed, read and verified in the
+        // background ahead of that first draw (first-use pages in S1 run-20261127-130606). A page not listed is still
+        // realized on first use exactly as before; listing one only moves its read and SHA-256 earlier and off this thread.
+        private static readonly Dictionary<string, int[]> firstUsePages = new Dictionary<string, int[]>(StringComparer.Ordinal)
+        {
+            ["byzantine:vanguard"] = new[] { 0 },
+            ["byzantine:sentinel"] = new[] { 2, 21, 20 },
+            ["byzantine:fire_siphoner"] = new[] { 1, 0 },
+            ["byzantine:cataphract"] = new[] { 0, 2, 1 },
+            ["byzantine:icon_bearer"] = new[] { 0 },
+            ["byzantine:varangian"] = new[] { 0 },
+        };
+        // Loader directory of each bank, filled once in Install (Unity thread) and only read afterwards.
+        private static readonly Dictionary<VariantArt, string> artContexts = new Dictionary<VariantArt, string>();
+        private static int prefetchFaults;
+
+        private static void IndexContexts(IEnumerable<VariantArt> banks)
+        {
+            if (banks == null) return;
+            foreach (VariantArt bank in banks)
+            {
+                if (bank == null || artContexts.ContainsKey(bank)) continue;
+                FrameArt first = Array.Find(bank.Normal, f => f != null) ?? Array.Find(bank.Alternate, f => f != null);
+                string context = first == null ? null : DeferredArt.ContextOf(first);
+                if (context != null) artContexts.Add(bank, context);
+            }
+        }
+
+        private static void Prefetch(VariantArt bank)
+        {
+            if (bank != null && firstUsePages.TryGetValue(bank.Variant.Key, out int[] numbers) &&
+                artContexts.TryGetValue(bank, out string context))
+                DeferredArt.Prefetch(context, numbers);
+        }
+
+        private static void PrefetchFault(Exception error)
+        {
+            if (Interlocked.Increment(ref prefetchFaults) <= 3)
+                log?.LogWarning("Art prefetch skipped; pages still load on first use: " + error.Message);
+        }
+
+        /// <summary>Unity thread, after an editor button armed a variant: the base bank its ghost and a default
+        /// appearance draw.</summary>
+        internal static void PrefetchArmed(UnitVariant variant)
+        {
+            try { if (variant != null) Prefetch(artByVariant[variant.Index]); }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>Any thread, right after a unit is tagged: the bank it will draw, and for a Vanguard also the bank its
+        /// owner's bags deal next (-1 when not yet shuffled). Only queues background reads.</summary>
+        internal static void PrefetchTagged(UnitVariant variant, int global, int nextVanguardBank)
+        {
+            try
+            {
+                if (variant == null || placement == null) return;
+                CataphractAppearance appearance = variant.Key == "byzantine:cataphract"
+                    ? placement.CataphractAppearanceFor(global)
+                    : new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
+                VariantArt bank = ArtFor(variant, appearance);
+                if (variant.Key == "byzantine:vanguard") bank = VanguardArt(bank, global);
+                Prefetch(bank);
+                if (variant.Key == "byzantine:vanguard" && vanguardShields != null &&
+                    nextVanguardBank >= 0 && nextVanguardBank < vanguardShields.Length)
+                    Prefetch(vanguardShields[nextVanguardBank]);
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         private static VariantArt VanguardArt(VariantArt fallback, int global) => vanguardShields == null || global <= 0 ? fallback : vanguardShields[placement.VanguardShieldFor(global)];
         private static readonly bool[] coveredFile = new bool[1024];
         private static readonly SpriteLogState spriteLogs =
@@ -151,6 +220,10 @@ namespace ByzantineUnits
                         log.LogInfo(RelaxedIdle.Describe(entry.Variant.DisplayName, entry.Variant.IdleClips,
                             entry.IdleClipLengths, entry.HasFrameAt));
                 }
+                IndexContexts(artByVariant);
+                IndexContexts(cataphractCoats);
+                IndexContexts(cataphractGoldCoats);
+                IndexContexts(vanguardShields);
                 MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
                     BindingFlags.Public | BindingFlags.Static, null,
                     new[] { typeof(SpriteRenderer), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(int), typeof(int) }, null)

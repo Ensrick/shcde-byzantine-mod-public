@@ -48,6 +48,11 @@ namespace ByzantineUnits
         private readonly VanguardShapeState vanguardShapes = new VanguardShapeState();
         private const string ShapeSaveKey = "ByzantineUnits.VanguardShieldShapes.v1";
         internal int VanguardShieldFor(int global) => (int)vanguardShields.GetOrDefault(global) + 9 * (int)vanguardShapes.GetOrDefault(global);
+
+        /// <summary>PERF-02: the shield bank (paint + 9 x shape) a player's next Vanguard will get, or -1 when either
+        /// bag would first have to be shuffled. Reads only; never deals.</summary>
+        internal int PeekVanguardBank(int player) =>
+            vanguardShields.TryPeekNext(player, out int paint) && vanguardShapes.TryPeekNext(player, out int shape) ? paint + 9 * shape : -1;
         private UnitVariant arming, armed, placing;
         private int placementDepth, revision;
 
@@ -371,6 +376,8 @@ namespace ByzantineUnits
                     if (variant.Key == "byzantine:vanguard")
                     { vanguardShields.Assign(globalId, ownerPlayerId); vanguardShapes.Assign(globalId, ownerPlayerId); }
                     Interlocked.Increment(ref revision);
+                    UnitSprites.PrefetchTagged(variant, globalId,
+                        variant.Key == "byzantine:vanguard" ? PeekVanguardBank(ownerPlayerId) : -1);
                 }
             }
             if (added)
@@ -497,6 +504,8 @@ namespace ByzantineUnits
                                 cataphractVariants.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             }
                             Interlocked.Increment(ref revision);
+                            UnitSprites.PrefetchTagged(variant, global, variant.Key == "byzantine:vanguard"
+                                ? PeekVanguardBank(Math.Max(1, Math.Min(8, (int)unit->r_ControllableForPlayerId))) : -1);
                         }
                     }
                     catch (InvalidOperationException ex)
@@ -599,6 +608,8 @@ namespace ByzantineUnits
             arming = variant ?? throw new ArgumentNullException(nameof(variant));
             try { nativeArm(); }
             finally { arming = null; }
+            // PERF-02: the armed tool's first-use pages are read and verified while the player aims.
+            if (ReferenceEquals(armed, variant)) UnitSprites.PrefetchArmed(variant);
         }
 
         /// <summary>Cancel our session when the editor leaves the troop tabs or switches tools.</summary>

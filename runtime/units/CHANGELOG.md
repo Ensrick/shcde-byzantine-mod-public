@@ -1,4 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
+
+## 0.1.77.1 PERF-02 first-use page prefetch (2026-11-27, staged from a side branch, not installed)
+
+- Built from the installed 0.1.77 source (b9413082) plus this change only; the 0.1.78/0.1.79 candidates are not included and must carry it.
+- S1 run-20261127-130606 failed PERF-02 with seven placements over 100 ms: each first use of a page read 16 MiB, checked its SHA-256 and uploaded it, colour and mask, on the Unity thread.
+- A bounded background store (two below-normal threads, at most six files, untaken results expire after 30 s) now reads and verifies a page's files ahead of use with the same DdsTexture code; ReadVerified takes those bytes, so the upload still receives exactly the bytes that were hashed. A miss reads as before; on a miss the mask is verified in the background while the colour loads.
+- Prefetch triggers: an editor button arming a variant (its base bank) and a unit being tagged (its own bank; a Vanguard also queues the shield bank its owner's bags deal next, peeked without dealing). First-use pages from S1: Sentinel 2/21/20, Fire Siphoner 1/0, Cataphract 0/2/1, Vanguard, Icon Bearer and Varangian 0.
+- Art, pixels, identities, bags, saves, stats and every integrity refusal unchanged. New evidence: `prefetch-take` art-phase rows for pages whose bytes came from the store.
 ## 0.1.77 configured Vanguard gait intent (2026-10-22, source candidate)
 
 - Select Vanguard WALK/RUN from the active public Roster configured movement intent,

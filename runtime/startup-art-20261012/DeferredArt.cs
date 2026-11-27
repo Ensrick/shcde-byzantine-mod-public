@@ -76,6 +76,50 @@ namespace ByzantineStartupArt
         private static readonly Dictionary<PageSpec, Page> pages = new Dictionary<PageSpec, Page>();
         private static readonly Dictionary<FrameArt, Frame> frames = new Dictionary<FrameArt, Frame>();
         private static readonly ArtStatistics totals = new ArtStatistics();
+        // PERF-02 (Units 0.1.77.1 / Preview 0.1.18.2): pages by loader directory and page number, for prefetching the
+        // pages a unit is about to draw. Its own lock, never held during Unity work, so any thread may prefetch.
+        private static readonly object indexGate = new object();
+        private static readonly Dictionary<string, Dictionary<int, Page>> byContext =
+            new Dictionary<string, Dictionary<int, Page>>(StringComparer.OrdinalIgnoreCase);
+
+        private static int PageNumber(string label)
+        {
+            int at = label == null ? -1 : label.LastIndexOf("_page", StringComparison.Ordinal);
+            return at >= 0 && int.TryParse(label.Substring(at + 5), out int n) && n >= 0 ? n : -1;
+        }
+
+        /// <summary>The loader directory of a frame's page (Unity thread, after load); null for a foreign frame.</summary>
+        public static string ContextOf(FrameArt frame)
+        {
+            lock (gate)
+                return !ReferenceEquals(frame, null) && frames.TryGetValue(frame, out Frame descriptor) ? descriptor.Page.Context : null;
+        }
+
+        /// <summary>
+        /// Queue background read-and-verify of these page numbers of one loader directory, colour and mask, unless the
+        /// page is already realized, released or failed. Any thread: takes only the index lock and the store's lock.
+        /// Returns how many files were requested. Realization, upload and every check stay where they were.
+        /// </summary>
+        public static int Prefetch(string context, int[] pageNumbers)
+        {
+            if (string.IsNullOrEmpty(context) || pageNumbers == null) return 0;
+            var wanted = new List<Page>(pageNumbers.Length);
+            lock (indexGate)
+            {
+                if (!byContext.TryGetValue(context, out Dictionary<int, Page> numbered)) return 0;
+                foreach (int number in pageNumbers)
+                    if (numbered.TryGetValue(number, out Page page)) wanted.Add(page);
+            }
+            int requested = 0;
+            foreach (Page page in wanted)
+            {
+                if (Volatile.Read(ref page.Ready) || Volatile.Read(ref page.Released) || Volatile.Read(ref page.Failure) != null) continue;
+                DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height);
+                DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height);
+                requested += 2;
+            }
+            return requested;
+        }
 
         public static FrameArt Create(PageSpec page, FrameSpec frame)
         {
@@ -95,6 +139,14 @@ namespace ByzantineStartupArt
                         OwnerThread = Thread.CurrentThread.ManagedThreadId
                     };
                     pages.Add(page, owner);
+                    int number = PageNumber(owner.Label);
+                    if (number >= 0 && !string.IsNullOrEmpty(owner.Context))
+                        lock (indexGate)
+                        {
+                            if (!byContext.TryGetValue(owner.Context, out Dictionary<int, Page> numbered))
+                                byContext.Add(owner.Context, numbered = new Dictionary<int, Page>());
+                            numbered[number] = owner;
+                        }
                     totals.MetadataPages++;
                     totals.TheoreticalAllPageRgbaBytes += (long)owner.Width * owner.Height * 8;
                 }
@@ -210,6 +262,8 @@ namespace ByzantineStartupArt
                 if (page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
                     throw new InvalidDataException("Art page exceeds this graphics card's maximum texture size.");
                 stage = "colour";
+                // PERF-02: verify the mask on a background thread while this thread reads the colour.
+                DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height, urgent: true);
                 colour = LoadTexture(page, page.ColourPath, page.ColourHash, page.Label);
                 stage = "mask";
                 mask = LoadTexture(page, page.MaskPath, page.MaskHash, page.Label + "_m");
