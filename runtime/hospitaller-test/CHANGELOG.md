@@ -11,7 +11,13 @@
 - New Templar material review is ready; full animation exports and live UI QA
   remain pending. The installed add-on is still 0.1.3.
 
-## 0.1.3.3 (2026-11-26, STAGED from a side branch, not installed)
+## 0.1.3.4 (2026-11-27, STAGED from a side branch, not installed)
+
+- Same branch, commit d101d78d on 0.1.3.3: two background threads, every waiting file uploaded per frame,
+  first use realizes only its own page; progress and ready lines with timings. Record and evidence:
+  `recipes/0.1.3.4-deferred-art-throughput/README.md`.
+
+## 0.1.3.3 (2026-11-26, side branch; installed 2026-11-27)
 
 - Startup-only change to the installed 0.1.3 line, built from
   `claude/hospitaller-0133-deferred-art-20261126` (94bfe6b3 on 6f87e43b plus the

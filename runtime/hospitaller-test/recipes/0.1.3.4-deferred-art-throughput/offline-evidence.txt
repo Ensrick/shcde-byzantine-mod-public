@@ -1,0 +1,30 @@
+MonoBench in the game's embedded Mono (run_game_mono_bench.py, BelowNormal, no game launch), 2026-11-27:
+﻿runtime 6.13.0 (Visual Studio built mono); SHA256.Create() = System.Security.Cryptography.SHA256Managed; 44 files; 16 logical CPUs
+44/44 decoded pages equal Pillow ARGB32 (correctness pass)
+1 thread: wall 4202 ms; read 42 ms, SHA-256 868 ms, decode 3291 ms; per file mean 95 ms, slowest 146 ms
+  slow: page_13.png read 1.0 sha 39.2 decode 105.7 ms
+  slow: page_09.png read 1.9 sha 35.8 decode 100.1 ms
+  slow: page_10.png read 1.4 sha 36.7 decode 98.4 ms
+2 threads (BelowNormal): wall 2488 ms
+3 threads (BelowNormal): wall 2613 ms
+
+StartupArtChecks (net481, BelowNormal), 2026-11-27:
+SHA256.Create() = System.Security.Cryptography.SHA256Managed, runtime 4.0.30319.42000
+Reference decoder: Pillow 12.2.0
+Decoder vs Pillow: 44/44 page files byte-identical in both layouts (5276 ms)
+Candidate: constructor 26.1 ms; background completion 1135 ms over 56 pumps
+  log: Hospitaller art deferred: 22 pages, 14 clips and 7760 cells validated at startup; 44 page files are SHA-256 verified and decoded on 2 background thread(s) and uploaded as they finish (at most 6 per frame); a first use realizes only its own page. Decoder: test managed RGBA32.
+  log: Hospitaller art progress: 11/44 files uploaded 302 ms after startup over 8 frames (11 decoded off the Unity thread, 0 by Unity LoadImage, 0 realized for a first use); background 12/44 verified and decoded by 2 thread(s): read 7 ms, SHA-256 12 ms, decode 559 ms summed, slowest file 63 ms, 18412477 bytes; Unity-thread uploads 119 ms (max 12.7 ms).
+  log: Hospitaller art progress: 22/44 files uploaded 573 ms after startup over 13 frames (22 decoded off the Unity thread, 0 by Unity LoadImage, 0 realized for a first use); background 22/44 verified and decoded by 2 thread(s): read 14 ms, SHA-256 22 ms, decode 1042 ms summed, slowest file 63 ms, 33453160 bytes; Unity-thread uploads 237 ms (max 12.7 ms).
+  log: Hospitaller art progress: 33/44 files uploaded 871 ms after startup over 20 frames (33 decoded off the Unity thread, 0 by Unity LoadImage, 0 realized for a first use); background 34/44 verified and decoded by 2 thread(s): read 21 ms, SHA-256 35 ms, decode 1668 ms summed, slowest file 69 ms, 52437018 bytes; Unity-thread uploads 360 ms (max 12.7 ms).
+  log: Hospitaller art ready 1127 ms after startup: 44 page files; 44 decoded off the Unity thread, 0 by Unity LoadImage, 0 realized for a first use; background 44/44 verified and decoded by 2 thread(s): read 27 ms, SHA-256 45 ms, decode 2106 ms summed, slowest file 69 ms, 66228234 bytes, threads done at 1091 ms; Unity-thread uploads 489 ms over 27 frames (max 15.8 ms); first-use page waits 0 (0 ms, max 0 ms).
+Uploaded textures equal to Pillow: 44/44
+Baseline 0.1.3 Atlas (GDI+ standing in for LoadImage): constructor 2063 ms
+Draw equivalence: 8982 draws over 7760 cells, 14 clips, chop -1..7, frames -1..count
+ESTIMATE (CLR 4.0.30319.42000, not the game's Mono; GDI+ stands in for Unity's LoadImage; GPU upload and Sprite.Create not measured)
+  44 page files, 66228234 bytes
+  0.1.3 Unity-thread startup stand-in: stream SHA-256 110 ms + second read 22 ms + decode 1599 ms = 1732 ms (+ manifest, 7,760 Sprite.Create and 44 uploads, not measured)
+  0.1.3.3 Unity-thread startup: Atlas constructor (manifest parse + validation) 36 ms
+  0.1.3.3 background thread: read 53 ms + SHA-256 46 ms + managed decode 2031 ms = 2130 ms (of which inflate alone about 1072 ms)
+  0.1.3.3 Unity thread after startup: raw copy stand-in 106 ms total, 2.4 ms per file, one file per frame (GPU upload not measured)
+PASS 160 checks passed, 0 failed
