@@ -1,0 +1,27 @@
+== 1. binding against the real APIShared DLLs
+  [bind-old] APIShared 0.73.4.0
+  [bind-old] TryBind: null, APIShared 0.73.4.0 has no ModApiClient.UnitIdentities (exact troop identities need APIShared develop d2c9e9f / 0.76.0 or newer)
+  [bind-new] APIShared 0.76.0.0
+  [bind-new] TryBind Units: bound; Preview: bound
+  [register-offline] APIShared 0.76.0.0
+  [register-offline] ready callback off the captured thread: 1 registration post(s), registered so far False
+  [register-offline] route log: APIShared 0.76.0.0 exact unit identities registered for 0 of 8 ByzantineUnits variants; refused byzantine:vanguard: Register troop variants on the initialized Unity startup thread.; byzantine:sentinel: Register troop variants on the initialized Unity startup thread.; byzantine:fire_siphoner: Register troop variants on the initialized Unity startup thread.; byzantine:cataphract: Register troop variants on the initialized Unity startup thread.; byzantine:icon_bearer: Register troop variants on the initialized Unity startup thread.; byzantine:varangian/danish_axe: Register troop variants on the initialized Unity startup thread.; byzantine:varangian/sword_shield: Register troop variants on the initialized Unity startup thread.; byzantine:varangian/one_hand_axe: Register troop variants on the initialized Unity startup thread..
+  [register-offline] registered False, variants 0, faults 0, diagnostic byzantine:vanguard: Register troop variants on the initialized Unity startup thread.; byzantine:sentinel: Register troop variants on the initialized Unity startup thread.; byzantine:fire_siphoner: Register troop variants on the initialized Unity startup thread.; byzantine:cataphract: Register troop variants on the initialized Unity startup thread.; byzantine:icon_bearer: Register troop variants on the initialized Unity startup thread.; byzantine:varangian/danish_axe: Register troop variants on the initialized Unity startup thread.; byzantine:varangian/sword_shield: Register troop variants on the initialized Unity startup thread.; byzantine:varangian/one_hand_axe: Register troop variants on the initialized Unity startup thread.
+  [register-offline] TryMark outside a native world: False, variant byzantine:vanguard is not registered
+  [register-offline] TryMark unknown variant: False, variant byzantine:not_registered is not registered
+== 2. variant IDs in APIShared's own registry
+  [ids] APIShared 0.76.0.0
+  [ids] 10 of 10 IDs valid and registered once each
+  [ids] duplicate registration refused: True (This owner already registered the variant ID.)
+  [ids] built Units catalog IDs: byzantine:vanguard, byzantine:sentinel, byzantine:fire_siphoner, byzantine:cataphract, byzantine:icon_bearer, byzantine:varangian/danish_axe, byzantine:varangian/sword_shield, byzantine:varangian/one_hand_axe (match)
+== 3. SharedIdentityPublisher
+== 4. measured cost
+  [cost] APIShared 0.76.0.0
+  [cost] 16 marks: last batch 1384.9 us per mark; one tick of 16 at this size 1.12 ms
+  [cost] 256 marks: last batch 56.8 us per mark; one tick of 16 at this size 1.49 ms
+  [cost] 1024 marks: last batch 222.8 us per mark; one tick of 16 at this size 5.77 ms
+  [cost] 2048 marks: last batch 440.7 us per mark; one tick of 16 at this size 9.12 ms
+  [cost] 4096 marks: last batch 1009.3 us per mark; one tick of 16 at this size 23.79 ms
+  idle publisher tick: 10.84 ns (no request, no queue)
+  reflection call shape of one TryMark (MethodInfo.Invoke, 3 arguments, out string): 356 ns
+PASS 21 checks passed, 0 failed

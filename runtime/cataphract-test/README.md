@@ -58,6 +58,12 @@ against both DLLs and an unqualified control. A future Units change needs the sa
 the same bundle; the next CataphractTest built from main must carry this acceptance or re-pin. Find dependents with
 `py -3 tools/abi/find_dependency_pins.py --game <game> --dll <each replaced DLL>`.
 
+0.1.1.2 (side branch `claude/cataphract-01112-units-binding-20261127`, on 0.1.1.1) adds Units 0.1.77.2 (`c1eca5d8`,
+APIShared exact identities) to the accepted set, keeping 0.1.77.1, after the same checks
+(`units-binding-0.1.77.1/checks-output-0.1.1.2.txt`, 24/24, now with `--also` for further accepted DLLs). The
+pin finder also reports a CataphractTest DLL itself once it contains an accepted hash, so the next Units bundle
+sees this dependent automatically.
+
 ## Reproduce and install
 
 1. Commit the runtime sources. Run `release.py qualify --ref <commit> --out

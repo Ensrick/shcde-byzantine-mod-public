@@ -10,6 +10,15 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
+## 0.1.1.2 (2026-11-27, Units 0.1.77.2 dependency binding, staged, not installed)
+
+Requalify 0.1.1.1 for ByzantineUnits 0.1.77.2 (APIShared exact identities, `c1eca5d8`), built on side branch
+`claude/cataphract-01112-units-binding-20261127` (4069f815 on 0.1.1.1 f5c59e5f); main's source is unchanged.
+`UnitsBridge` now accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 (`9b16af35`) and 0.1.77.2
+(`c1eca5d8`), so either Units rollback step keeps the Cataphracts. Every Units member this plugin references or binds
+by name is unchanged between 0.1.77 and 0.1.77.2. No art or metadata change. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.2.txt` (24/24) and `lifecycle-regression-0.1.1.2.txt`.
+
 ## 0.1.1.1 (2026-11-27, Units 0.1.77.1 dependency binding, staged, not installed)
 
 Requalify the installed 0.1.1 (source 23010213) for ByzantineUnits 0.1.77.1 (PERF-02 page prefetch), built on side
