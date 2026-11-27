@@ -5,6 +5,19 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## Unreleased: owner policy and shadow record, stage B2a (2026-11-27)
+
+Source only; not wired into startup or saves yet, so no behaviour or save byte changes. New
+`MediumOwnerPolicy` maps ([SharedStorage] flag, APIShared capability, saved record kind) to private,
+shared or passive with a logged reason and load action (lead decisions 2026-11-27: per-process owner,
+passive with a WARN for a shared world in a private process while APIShared is capable, shadow restore
+without it, export-then-import for a legacy world in a shared process). `MediumState` gains MED2 schema
+2 (schema 1 layout plus a storage-owner marker; the racks it carries are the shadow of the shared
+store), `Peek`, `LoadAny` and `LegacyFromShared`; the private `Load` refuses schema 2 atomically. New
+DualPathChecks: the full decision table and 300 randomized legacy -> shared -> legacy round trips
+(byte-equal record, per-owner stock, market trades through the shadow), unknown kinds and markers
+refused (4520 checks). Existing suites unchanged; plugin build 0 warnings.
+
 ## Unreleased: rack-store seam, stage B1 of the shared-storage dual path (2026-11-27)
 
 Source only; not built as a release or installed. `MediumState` now reads and writes rack stock through

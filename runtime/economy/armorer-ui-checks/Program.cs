@@ -48,6 +48,7 @@ internal static class Program
         loaded.Load(saved);loaded.Load(null);Check(loaded.Get(a)==ArmorChoice.Heavy,"Save with no UI data defaults to Heavy.");
         Console.WriteLine($"Armorer selection checks passed: {checks}. No native game process launched.");
         MediumChecks.Run();
+        DualPathChecks.Run();
         VisualChecks.Run();
         MarketChecks.Run();
         StartupChecks.Run();

@@ -118,12 +118,22 @@ namespace ByzantineArmorerUI
                 { Set(rack, Count(rack) - 1); return true; }
             return false;
         }
-        internal byte[] Save()
+        internal const int Magic = 0x3244454D, LegacySchema = 1, SharedSchema = 2;
+        internal const byte SharedOwnerMarker = 1;
+        internal byte[] Save() => Write(LegacySchema, Racks.Values);
+        // Schema 2 (SHARED_STORAGE_DUAL_PATH.md): the world's rack stock lives in APIShared NativeStorage;
+        // this record keeps the batches plus a shadow of those racks in the schema 1 layout, so a process
+        // without the shared store can restore them exactly (LegacyFromShared).
+        internal byte[] SaveShared(IEnumerable<MediumRack> shadowRacks) => Write(SharedSchema, shadowRacks);
+        private byte[] Write(int schema, IEnumerable<MediumRack> racks)
         {
+            var rows = racks.OrderBy(r => r.Slot).ToArray();
             using (var stream = new MemoryStream()) using (var writer = new BinaryWriter(stream))
             {
-                writer.Write(0x3244454D); writer.Write(1); writer.Write(Racks.Count);
-                foreach (var r in Racks.Values.OrderBy(r => r.Slot))
+                writer.Write(Magic); writer.Write(schema);
+                if (schema == SharedSchema) writer.Write(SharedOwnerMarker);
+                writer.Write(rows.Length);
+                foreach (var r in rows)
                 { writer.Write(r.Slot); WriteId(writer, r.Identity); writer.Write(r.Count); }
                 writer.Write(Batches.Count);
                 foreach (var b in Batches.Values.OrderBy(b => b.WorkerGlobal))
@@ -133,6 +143,23 @@ namespace ByzantineArmorerUI
                 }
                 return stream.ToArray();
             }
+        }
+        internal enum RecordKind { None, Legacy, Shared, Unknown }
+        internal static RecordKind Peek(byte[] data)
+        {
+            if (data == null || data.Length == 0) return RecordKind.None;
+            if (data.Length < 8 || BitConverter.ToInt32(data, 0) != Magic) return RecordKind.Unknown;
+            int schema = BitConverter.ToInt32(data, 4);
+            return schema == LegacySchema ? RecordKind.Legacy : schema == SharedSchema ? RecordKind.Shared : RecordKind.Unknown;
+        }
+        // The exact schema 1 record a private process restores from a schema 2 record: same racks, same
+        // batches, same byte layout. Throws (no partial result) on any malformed input.
+        internal static byte[] LegacyFromShared(byte[] shared)
+        {
+            var state = new MediumState();
+            state.LoadAny(shared, out var shadow, out var kind);
+            if (kind != RecordKind.Shared) throw new InvalidDataException("Not a shared Medium record.");
+            return state.Write(LegacySchema, shadow);
         }
         // Archive replacement clears the preceding world's stock even if the new
         // record is invalid. Callers hold the engine lock across both operations.
@@ -144,11 +171,22 @@ namespace ByzantineArmorerUI
         }
         internal void Load(byte[] data)
         {
+            if (Peek(data) == RecordKind.Shared) throw new InvalidDataException("Shared Medium record needs the shared store or LegacyFromShared.");
+            LoadAny(data, out _, out _);
+        }
+        // Parses schema 1 or 2. Schema 1 racks go into the private store; schema 2 racks are returned as
+        // the shadow and the private store is left empty. Failure-atomic: nothing changes on a throw.
+        internal void LoadAny(byte[] data, out List<MediumRack> shadow, out RecordKind kind)
+        {
             var next = new MediumState();
+            shadow = new List<MediumRack>();
+            kind = Peek(data);
+            if (kind == RecordKind.Unknown) throw new InvalidDataException("Unknown Medium economy save.");
             if (data != null && data.Length != 0)
             using (var stream = new MemoryStream(data, false)) using (var reader = new BinaryReader(stream))
             {
-                if (reader.ReadInt32() != 0x3244454D || reader.ReadInt32() != 1) throw new InvalidDataException("Unknown Medium economy save.");
+                reader.ReadInt32(); reader.ReadInt32();
+                if (kind == RecordKind.Shared && reader.ReadByte() != SharedOwnerMarker) throw new InvalidDataException("Unknown Medium storage owner.");
                 int count = ReadCount(reader);
                 for (int i = 0; i < count; i++)
                 {
@@ -169,6 +207,7 @@ namespace ByzantineArmorerUI
                 }
                 if (stream.Position != stream.Length) throw new InvalidDataException("Trailing Medium save data.");
             }
+            if (kind == RecordKind.Shared) { shadow.AddRange(next.Racks.Values.OrderBy(r => r.Slot)); next.Racks.Clear(); }
             Clear(); foreach (var p in next.Racks) Racks.Add(p.Key, p.Value); foreach (var p in next.Batches) Batches.Add(p.Key, p.Value);
         }
         private static int ReadCount(BinaryReader r) { int n = r.ReadInt32(); if (n < 0 || n > 10000) throw new InvalidDataException("Medium save count out of bounds."); return n; }
