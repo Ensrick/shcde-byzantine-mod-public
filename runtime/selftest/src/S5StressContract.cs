@@ -499,8 +499,33 @@ namespace ByzantineSelfTest
             .Add("changed", Changed).Add("verdict", Verdict.ToString()).Add("examples", Examples.Cast<object>().ToList());
     }
 
+    internal enum S5AdmitKind { Wait, Admit, Fail }
+
     internal static class S5Readiness
     {
+        /// <summary>
+        /// Player admission after the simulation readiness ticks (first live S5 run, run-20261127-130958: at OnTick 19 the
+        /// slots were right, players 2-3 computer lords and keeps 1/10/19 present, but every r_LordUnitId was 0, so SE
+        /// 2.14.6 GetAlivePlayerIds, whose IsAlive predicate requires a lord, returned nobody). Wait while any expected
+        /// player (1..N+1) has no lord unit yet; then the full Players rule. Either state is Fail only once
+        /// <paramref name="secondsWaited"/> reaches <paramref name="timeoutSeconds"/>.
+        /// </summary>
+        public static S5AdmitKind Admission(int opponents, Func<int, bool> isAi, Func<int, bool> isAlive, Func<int, int> lordId,
+            double secondsWaited, double timeoutSeconds, out string detail)
+        {
+            var pending = new List<int>();
+            for (int id = 1; id <= opponents + 1; id++) if (lordId(id) == 0) pending.Add(id);
+            if (pending.Count > 0)
+                detail = "waiting for the lords: player(s) " + string.Join(", ", pending) + " have no lord unit yet (r_LordUnitId 0; SE IsAlive requires one)";
+            else
+            {
+                string mismatch = Players(opponents, isAi, isAlive);
+                if (mismatch == null) { detail = "every expected player has a lord and is alive"; return S5AdmitKind.Admit; }
+                detail = mismatch;
+            }
+            return secondsWaited >= timeoutSeconds ? S5AdmitKind.Fail : S5AdmitKind.Wait;
+        }
+
         /// <summary>The ordinary skirmish state S5 needs before any spawn: simulation running and unpaused, not the editor,
         /// managed game type 3 with Director.SkirmishModeGame, no network game, local player 1.</summary>
         public static string Problem(bool simRunning, bool paused, bool editor, int gameType, bool skirmishMode, bool networked, int localPlayer)

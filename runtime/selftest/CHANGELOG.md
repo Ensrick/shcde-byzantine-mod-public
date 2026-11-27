@@ -1,5 +1,17 @@
 # Selftest changelog
 
+## 0.1.14 S5 waits for the lords before admission (2026-11-27)
+
+- First live S5 run (`_work/selftest/run-20261127-130958`, `-S5Opponents 2 -S5MaxUnits 2000`, The Killing Plains)
+  started the skirmish and resumed the briefing, then failed at OnTick 19: "player 1 is not alive; player 2 is not
+  alive; player 3 is not alive". Its `s5-result.json` readback shows the slots were right (players 2 and 3 computer
+  lords, player 1 human, keeps 1/10/19) but every `r_LordUnitId` was 0; SE 2.14.6 `GetAlivePlayerIds` counts a player
+  only when `r_IsPaused == 0`, no win/loss state and `r_LordUnitId != 0` (`PlayerResourcePredicates.IsAlive`).
+  The check ran about half a game second after the start, before any lord existed.
+- Fix: `S5Readiness.Admission` waits while any expected player has no lord unit and fails only after
+  `start_seconds` (90), naming the missing lords or the slot mismatch; `s5-result.json` records `admission` (first
+  poll tick and text, admitted tick). GuardTests replay that run's readback (wait, not fail) and the timeout cases.
+
 ## 0.1.13 S3 prepare-only cohort pin refreshed (2026-11-27)
 
 - `tools/selftest/s3_prepare_cohort.txt` regenerated read-only from the installed game with its original method

@@ -160,6 +160,8 @@ namespace ByzantineSelfTest
         private string _mapPath;
         private S5ReadyTicks _ready;
         private bool _briefingResumed;
+        private string _firstAdmission, _lastAdmission;
+        private int _firstAdmissionTick = -1;
         private int _briefingResumes;
         private int _recordSpan;
         private int _rallyX = 400, _rallyY = 400;
@@ -459,7 +461,11 @@ namespace ByzantineSelfTest
         private void DoWaitReady(float now)
         {
             _next = now + 0.25f;
-            if (now - _phaseStart > _plan.StartSeconds) throw new InvalidOperationException($"skirmish admission not reached within {_plan.StartSeconds:0} s: {ReadyDetail()}");
+            if (now - _phaseStart > _plan.StartSeconds)
+            {
+                _result.Add("players", PlayersReadback(out _));
+                throw new InvalidOperationException($"skirmish admission not reached within {_plan.StartSeconds:0} s: {ReadyDetail()}; players: {_lastAdmission ?? "not read yet"}");
+            }
             var shown = ViewModelReadiness.ReadLoaded();
             if (shown != null && shown.Show_HUD_Briefing && _briefingResumes < 3)
             {
@@ -472,9 +478,34 @@ namespace ByzantineSelfTest
             }
             string problem = ReadyProblem();
             if (!_ready.Observe(SelfTestDriver.Ticks, problem == null)) return;
-            var players = new List<object>();
+            // run-20261127-130958: at the first two ready ticks (tick 19) every r_LordUnitId was still 0, and SE 2.14.6
+            // GetAlivePlayerIds counts a player only with a lord (PlayerResourcePredicates.IsAlive). Poll until the lords
+            // exist; only start_seconds without them is a failure.
             var api = GamePlayerManagerAPI.Instance;
             int[] alive;
+            lock (_run.EngineLock) alive = api.GetAlivePlayerIds();
+            var kind = S5Readiness.Admission(_opponents, p => { lock (_run.EngineLock) return api.IsAIPlayer(p); }, p => alive.Contains(p),
+                p => { lock (_run.EngineLock) return api.GetLordUnitId(p); }, now - _phaseStart, _plan.StartSeconds, out string admission);
+            if (_firstAdmission == null) { _firstAdmission = admission; _firstAdmissionTick = SelfTestDriver.Ticks; }
+            _lastAdmission = admission;
+            if (kind == S5AdmitKind.Wait) return;
+            _result.Add("players", PlayersReadback(out _));
+            _result.Add("admission", new S5Obj().Add("first_poll_tick", _firstAdmissionTick).Add("first_poll", _firstAdmission)
+                .Add("admitted_tick", SelfTestDriver.Ticks).Add("seconds_after_briefing_step", Math.Round(now - _phaseStart, 2)).Add("result", admission));
+            if (kind == S5AdmitKind.Fail) throw new InvalidOperationException("player readback: " + admission);
+            _players.Clear();
+            for (int p = 1; p <= _opponents + 1; p++) _players.Add(p);
+            Ev.Pass(CheckStart, $"skirmish running {now - _phaseStart:0.0} s after the briefing step ({ReadyDetail()}); human player 1 and computer lords in slots 2..{_opponents + 1} alive with their lords (first poll at OnTick {_firstAdmissionTick}: {_firstAdmission}; admitted at OnTick {SelfTestDriver.Ticks}); briefing resumed {_briefingResumed}; map {Path.GetFileName(_mapPath)}");
+            PlaceRally();
+            StartWindow("baseline", now);
+            Go(Phase.Baseline, now, (float)_plan.BaselineSeconds);
+        }
+
+        /// <summary>Players 1..8: AI flag, alive (SE GetAlivePlayerIds), lord unit id, keep id, team.</summary>
+        private List<object> PlayersReadback(out int[] alive)
+        {
+            var players = new List<object>();
+            var api = GamePlayerManagerAPI.Instance;
             lock (_run.EngineLock) alive = api.GetAlivePlayerIds();
             for (int p = 1; p <= 8; p++)
             {
@@ -482,15 +513,7 @@ namespace ByzantineSelfTest
                 lock (_run.EngineLock) { ai = api.IsAIPlayer(p); lord = api.GetLordUnitId(p); keep = api.GetPlayerKeepId(p); team = api.GetPlayerTeam(p); }
                 players.Add(new S5Obj().Add("player", p).Add("ai", ai).Add("alive", alive.Contains(p)).Add("lord_unit", lord).Add("keep", keep).Add("team", team));
             }
-            string mismatch = S5Readiness.Players(_opponents, p => { lock (_run.EngineLock) return api.IsAIPlayer(p); }, p => alive.Contains(p));
-            _result.Add("players", players);
-            if (mismatch != null) throw new InvalidOperationException("player readback: " + mismatch);
-            _players.Clear();
-            for (int p = 1; p <= _opponents + 1; p++) _players.Add(p);
-            Ev.Pass(CheckStart, $"skirmish running {now - _phaseStart:0.0} s after the briefing step ({ReadyDetail()}); human player 1 and computer lords in slots 2..{_opponents + 1} alive; briefing resumed {_briefingResumed}; map {Path.GetFileName(_mapPath)}");
-            PlaceRally();
-            StartWindow("baseline", now);
-            Go(Phase.Baseline, now, (float)_plan.BaselineSeconds);
+            return players;
         }
 
         private string ReadyProblem()

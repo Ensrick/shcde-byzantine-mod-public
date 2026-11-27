@@ -394,6 +394,21 @@ namespace ByzantineSelfTest.GuardTests
             T("readiness: a missing computer lord is named", (S5Readiness.Players(2, p => p == 2, p => p <= 3) ?? "").Contains("player 3 is not a computer lord"));
             T("readiness: an extra live computer lord is named", (S5Readiness.Players(1, p => p >= 2 && p <= 3, p => p <= 3) ?? "").Contains("unexpected computer lord in slot 3"));
             T("readiness: a computer player 1 is refused", (S5Readiness.Players(2, p => p <= 3, p => p <= 3) ?? "").Contains("player 1 is a computer lord"));
+
+            // run-20261127-130958 readback at OnTick 19: AI flags right (2, 3), keeps present, every lord id 0, nobody alive.
+            Func<int, bool> ai23 = p => p == 2 || p == 3;
+            var early = S5Readiness.Admission(2, ai23, p => false, p => 0, 0.5, 90, out string earlyWhy);
+            T("admission: the first live run's readback waits instead of failing", early == S5AdmitKind.Wait && earlyWhy.Contains("player(s) 1, 2, 3 have no lord unit yet"), earlyWhy);
+            var late = S5Readiness.Admission(2, ai23, p => false, p => 0, 90, 90, out string lateWhy);
+            T("admission: no lord within start_seconds fails, naming the missing lords", late == S5AdmitKind.Fail && lateWhy.Contains("no lord unit yet"), lateWhy);
+            var partial = S5Readiness.Admission(2, ai23, p => p == 1, p => p == 1 ? 77 : 0, 3, 90, out string partialWhy);
+            T("admission: waits while some lords are still missing", partial == S5AdmitKind.Wait && partialWhy.Contains("player(s) 2, 3"), partialWhy);
+            var ready = S5Readiness.Admission(2, ai23, p => p <= 3, p => p <= 3 ? 100 + p : 0, 4, 90, out string readyWhy);
+            T("admission: admits once every expected lord exists and its player is alive", ready == S5AdmitKind.Admit, readyWhy);
+            T("admission: empty slots need no lord", S5Readiness.Admission(1, p => p == 2, p => p <= 2, p => p <= 2 ? 5 : 0, 1, 90, out _) == S5AdmitKind.Admit);
+            var wrongSlots = S5Readiness.Admission(2, p => p == 2, p => p <= 3, p => p <= 3 ? 9 : 0, 5, 90, out string wrongWhy);
+            T("admission: a slot mismatch with lords present waits, then fails at the timeout", wrongSlots == S5AdmitKind.Wait && wrongWhy.Contains("player 3 is not a computer lord")
+                && S5Readiness.Admission(2, p => p == 2, p => p <= 3, p => p <= 3 ? 9 : 0, 90, 90, out _) == S5AdmitKind.Fail, wrongWhy);
         }
     }
 }

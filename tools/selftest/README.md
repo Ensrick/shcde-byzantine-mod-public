@@ -331,7 +331,9 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   S5 invokes the briefing's own Resume handler (`MainViewModel.ButtonBriefingResume`). Admission (required check `S5
   skirmish started ...`): simulation running and ticking on two distinct OnTick counts, unpaused, not editor, managed
   `game_type` 3 with `Director.SkirmishModeGame`, no network game, local player 1, and exactly N live computer lords in
-  slots 2..N+1 (`GamePlayerManagerAPI.IsAIPlayer`, `GetAlivePlayerIds`).
+  slots 2..N+1 (`GamePlayerManagerAPI.IsAIPlayer`, `GetAlivePlayerIds`). SE counts a player alive only once it has a
+  lord unit (`r_LordUnitId != 0`), which the first live run (run-20261127-130958) showed is not yet true at the first
+  ticks: admission polls until every expected lord exists and fails only after `start_seconds`.
 - **Limits.** `S5 native unit pool limits recorded`: the engine's own `PlayState` counts and limits
   (`GameData.lastGameState.chimps_count/chimps_limit`, tribes, structures) and the SE unit record span
   (`GameUnitManagerAPI` array, records 1..9999; SE `GameUnitManager.NativeUnitSlotCount` 10,000 with record 0 reserved).
