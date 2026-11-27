@@ -12,7 +12,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineUnits</AssemblyName>
     <RootNamespace>ByzantineUnits</RootNamespace>
-    <Version>0.1.77.1</Version>
+    <Version>0.1.77.2</Version>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningLevel>4</WarningLevel>
@@ -45,6 +45,7 @@
     <Compile Include="$(DdsArtTimeCapabilitySource)" Link="ArtTimeCapability.cs" />
     <Compile Include="$(DdsArtScopeGuardSource)" Link="DdsArtScopeGuard.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)\shared\ApiSharedUnitIdentities.cs" Link="shared\ApiSharedUnitIdentities.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>
   <ItemGroup>

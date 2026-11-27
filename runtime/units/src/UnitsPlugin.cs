@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.77.1";
+        public const string Version = "0.1.77.2";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -58,6 +58,7 @@ namespace ByzantineUnits
         private void Awake()
         {
             log = Logger;
+            ByzantineSharedIdentity.ApiSharedUnitIdentities.CaptureUnityThread(); // 0.1.77.2: Unity thread for APIShared registration
             ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
@@ -208,6 +209,9 @@ namespace ByzantineUnits
                     logSource.LogError("Byzantine editor identity route unavailable; every unit keeps stock art. " + ex);
                     return;
                 }
+                // 0.1.77.2 U-06: additive APIShared identities; any failure leaves the private tags as the only route.
+                try { placement.AttachSharedIdentities(); }
+                catch (Exception ex) { logSource.LogWarning("Byzantine units: APIShared identity route unavailable; private exact tags only. " + ex.Message); }
                 VariantArt[] vanguardPatterns = null;
                 VariantArt vanguardBase = loaded.Find(a => a.Variant.Key == "byzantine:vanguard");
                 if (vanguardBase != null)

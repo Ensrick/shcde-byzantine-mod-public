@@ -1,5 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.2 APIShared exact troop identities (U-06, APIShared #86) (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.1 (PERF-02 prefetch, bcd53564) plus this change only; the 0.1.78/0.1.79 candidates must carry both.
+- When the loaded APIShared has `ModApiClient.UnitIdentities` (develop d2c9e9f, 0.76.0), the eight catalog variants are
+  registered as `ByzantineUnits` identities (variant ID = key, plus `/loadout` for the three Varangians; carrier = the
+  catalog chimp). Each new exact tag (paid Garrison reservation, editor placement) is marked under the engine lock it
+  already holds; after each successful load the restored tags are marked at the next native ticks once APIShared
+  reports the world ready, up to 16 marks or 0.5 ms per tick. Real multiplayer never marks. A refused or conflicting mark changes nothing.
+- The private tags, their save record and every art, voice and stat path are unchanged and stay authoritative.
+- APIShared 0.73.4 (installed): the binding refuses, one log line says so, no tick handler is added and nothing else
+  runs. Registration is posted to the Unity thread captured in Awake (APIShared requires it). No new hook; SetBodySprite stays on the private hook (the APIShared broker measured slower, FW-26).
+
 ## 0.1.77.1 PERF-02 first-use page prefetch (2026-11-27, staged from a side branch, not installed)
 
 - Built from the installed 0.1.77 source (b9413082) plus this change only; the 0.1.78/0.1.79 candidates are not included and must carry it.

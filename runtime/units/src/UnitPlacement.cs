@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
 using ByzantineHorse;
+using ByzantineSharedIdentity;
 
 namespace ByzantineUnits
 {
@@ -54,6 +55,10 @@ namespace ByzantineUnits
         internal int PeekVanguardBank(int player) =>
             vanguardShields.TryPeekNext(player, out int paint) && vanguardShapes.TryPeekNext(player, out int shape) ? paint + 9 * shape : -1;
         private UnitVariant arming, armed, placing;
+        // U-06 (APIShared #86, 0.1.77.2): this plugin's exact tags, published as APIShared unit identities when the
+        // installed APIShared has them. Null on APIShared 0.73.4, where none of the code below runs.
+        private SharedIdentityPublisher sharedIdentities;
+        private Action<int> sharedTick;
         private int placementDepth, revision;
 
         internal UnitPlacement(ManualLogSource log)
@@ -372,6 +377,7 @@ namespace ByzantineUnits
                 }
                 if (added)
                 {
+                    sharedIdentities?.MarkNew(SharedVariantId(variant), unitId, (uint)globalId);
                     if (variant.Key == "byzantine:cataphract") cataphractVariants.Assign(globalId, ownerPlayerId);
                     if (variant.Key == "byzantine:vanguard")
                     { vanguardShields.Assign(globalId, ownerPlayerId); vanguardShapes.Assign(globalId, ownerPlayerId); }
@@ -408,11 +414,13 @@ namespace ByzantineUnits
                     {
                         identities.Load(bytes);
                         log.LogInfo($"Loaded {identities.Count} Byzantine unit identities: {identities.Summary()}.");
+                        sharedIdentities?.RequestMigration();
                     }
                     catch (Exception ex)
                     {
                         // Fail closed: unreadable data must not leave the previous map's tags live.
                         lock (engineLock) identities.Clear();
+                        sharedIdentities?.CancelMigration();
                         log.LogError("Byzantine unit identities in this file were rejected; every unit keeps stock art. " + ex.Message);
                     }
                     Interlocked.Increment(ref revision);
@@ -421,6 +429,7 @@ namespace ByzantineUnits
                 () =>
                 {
                     lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
+                    sharedIdentities?.CancelMigration();
                     SentinelVoices.ClearPendingRecruitment();
                     VanguardVoices.ClearPendingRecruitment();
                     IconBearerVoices.ClearPendingRecruitment();
@@ -492,6 +501,7 @@ namespace ByzantineUnits
                     {
                         if (identities.Add(global, variant))
                         {
+                            sharedIdentities?.MarkNew(SharedVariantId(variant), id, (uint)global);
                             if (variant.Key == "byzantine:vanguard")
                             {
                                 int shieldOwner = Math.Max(1, Math.Min(8, (int)unit->r_ControllableForPlayerId));
@@ -556,8 +566,60 @@ namespace ByzantineUnits
             log.LogInfo("Editor identity route ready; units placed with the stock tiles stay stock.");
         }
 
+        /// <summary>APIShared variant ID of a catalog variant: its key, plus "/loadout" for the Varangian loadouts.</summary>
+        internal static string SharedVariantId(UnitVariant variant) =>
+            variant.Loadout == null ? variant.Key : variant.Key + "/" + variant.Loadout;
+
+        /// <summary>
+        /// 0.1.77.2, U-06: publish exact tags as APIShared identities when the loaded APIShared has them
+        /// (ModApiClient.UnitIdentities, develop d2c9e9f / 0.76.0). On 0.73.4 the binding refuses, one log line says
+        /// so, and nothing else changes: no tick handler, no marks. Private tags and saves stay authoritative.
+        /// </summary>
+        internal void AttachSharedIdentities()
+        {
+            if (sharedIdentities != null) return;
+            var variants = new List<KeyValuePair<string, int>>();
+            foreach (UnitVariant v in UnitCatalog.Variants) variants.Add(new KeyValuePair<string, int>(SharedVariantId(v), v.Chimp));
+            ApiSharedUnitIdentities route = ApiSharedUnitIdentities.TryBind(ApiSharedUnitIdentities.FindLoaded(), UnitsPlugin.Guid,
+                variants, message => log.LogInfo("Byzantine units: " + message), out string reason);
+            if (route == null)
+            {
+                log.LogInfo("Byzantine units: APIShared exact unit identities unavailable (" + reason + "); private exact tags only.");
+                return;
+            }
+            SharedIdentityPublisher publisher = SharedIdentityPublisher.For(route, "Byzantine units", engineLock, SharedCandidate,
+                () => GameUnitManagerAPI.Instance.GetUnitsAsSpan().Length, () => GameNetworkAPI.IsMultiplayerGame(),
+                message => log.LogInfo(message));
+            sharedTick = ignored =>
+            {
+                try { publisher.Tick(); }
+                catch (Exception ex)
+                {
+                    publisher.CancelMigration();
+                    log.LogWarning("Byzantine units: APIShared identity migration stopped; private tags unchanged. " + ex.Message);
+                }
+            };
+            GameTimeManagerAPI.Instance.OnTick += sharedTick;
+            sharedIdentities = publisher;
+            route.Start();
+        }
+
+        // Engine monitor held (SharedIdentityPublisher): one of our exact tags on a live carrier or pending recruit.
+        private unsafe bool SharedCandidate(int unitId, out string variantId, out uint globalId)
+        {
+            variantId = null; globalId = 0;
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                !identities.TryGet((int)unit->r_GlobalId, out UnitVariant variant) ||
+                ((int)unit->r_UnitChimp != variant.Chimp && (int)unit->r_TransformIntoUnitOfType != variant.Chimp)) return false;
+            variantId = SharedVariantId(variant);
+            globalId = unit->r_GlobalId;
+            return true;
+        }
+
         public void Dispose()
         {
+            if (sharedTick != null) { try { GameTimeManagerAPI.Instance.OnTick -= sharedTick; } catch { } sharedTick = null; }
             movementIntent.Dispose();
             Disarm();
             SentinelRangedAnimation.ResetSession();
