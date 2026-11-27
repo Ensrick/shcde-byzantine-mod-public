@@ -339,7 +339,9 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   (`GameUnitManagerAPI` array, records 1..9999; SE `GameUnitManager.NativeUnitSlotCount` 10,000 with record 0 reserved).
   Records are shared by military, civilians and animals; the military count uses the plan's explicit allowlist (lords
   counted apart).
-- **Steps** 500, 2,000, 5,000, 10,000 military units in total over all players. Each step is capped at what the engine
+- **Steps** 500, 2,000 and the 10,000 engine-ceiling step, military units in total over all players. The engine limit
+  of The Killing Plains is `PlayState.chimps_limit` 2999 (run-20261127-131804), so the 10,000 request becomes the
+  ceiling step and is reported as capped by the engine (5,000 was dropped: it could never be reached either). Each step is capped at what the engine
   can represent: `min(target, military alive + headroom)`, headroom = min(chimps_limit, record span) - max(engine count,
   occupied records) - `pool_reserve_units` (400, left for the lords' civilians and recruits). A cap is a NOTE with both
   numbers, never claimed as reached. The deficit is split over the players (fewest military first), spawned with the SE
@@ -374,6 +376,9 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   mode: no rendering, so not frame cost); kills; units created outside harness calls (all, military); deletions;
   per-source Error/Fatal deltas of the listener. Memory every 0.5 s: available physical RAM, system commit headroom,
   job commit (`QueryInformationJobObject` on the process's own job: limit, current, peak), private bytes, working set.
+  The process working set and private bytes come from `K32GetProcessMemoryInfo` (source recorded as
+  `working_set_source`): in the game's Mono `System.Diagnostics.Process.WorkingSet64` reads 0 (run-20261127-131804,
+  which made the projection refuse step 500); the managed value is used only when the Windows call fails.
 - **Step admission by projection** (`S5Projection`, lead 2026-11-27). Before every step, including the first, the driver
   projects the step's memory: per-unit growth = the largest (step peak - baseline) / (step peak occupied records -
   baseline records) over the executed steps that added at least `projection_min_units_for_rate` (50) units, separately
@@ -415,7 +420,7 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   commit cap of at least 12 GiB sized from the current commit headroom (G0 measured 3.95 GB game working set and 8.33 GB
   peak job commit). Explicit overrides cannot go lower. S5 itself is unmeasured: everything beyond the entry is guarded
   in the run by the projection, the soft floors and the unchanged watchdog. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
-  the plan's worst case (boot, start, baseline, four steps of at most 300 + 45 s, two save/load cycles) stays under the 2310 s driver deadline (a GuardTests case checks it).
+  the plan's worst case (boot, start, baseline, three steps of at most 300 + 45 s, two save/load cycles) stays under the 2310 s driver deadline (a GuardTests case checks it).
   Disk: two saves into the run folder (size measured per save).
 
 Offline proofs: `GuardTests` (S5 suite: guard activation and refusal, the shipped plan and plan refusals, slots, pool cap,

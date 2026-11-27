@@ -157,7 +157,8 @@ namespace ByzantineSelfTest.GuardTests
                 T("shipped plan parses", p != null, string.Join("; ", e));
                 if (p != null)
                 {
-                    T("shipped plan stages 500/2000/5000/10000", p.Steps.SequenceEqual(new[] { 500, 2000, 5000, 10000 }), string.Join(",", p.Steps));
+                    T("shipped plan stages 500/2000 and the 10,000 engine-ceiling step", p.Steps.SequenceEqual(new[] { 500, 2000, 10000 }), string.Join(",", p.Steps));
+                    T("shipped plan saves and loads after 2,000 and after the largest step", p.SaveLoadAfterSteps.SequenceEqual(new[] { 2000, 10000 }), string.Join(",", p.SaveLoadAfterSteps));
                     T("shipped plan has a repeated save/load", p.SaveLoadAfterSteps.Length >= 2, string.Join(",", p.SaveLoadAfterSteps));
                     T("shipped plan serves 7 opponents with distinct lords", p.AiLordTypes.Length >= 7 && p.AiLordTypes.Distinct().Count() == p.AiLordTypes.Length);
                     T("shipped plan mixes melee and projectile troops", p.SpawnMixNames.Contains("CHIMP_TYPE_ARCHER") && p.SpawnMixNames.Contains("CHIMP_TYPE_SWORDSMAN"));
@@ -173,7 +174,7 @@ namespace ByzantineSelfTest.GuardTests
             string good = shipped ?? "{}";
             Bad("wrong schema", good.Replace("byz-s5-stress-plan/1", "byz-s5-stress-plan/2"), "schema");
             Bad("not JSON", "{ steps: [", "not JSON");
-            Bad("steps not increasing", good.Replace("[500, 2000, 5000, 10000]", "[500, 500, 5000]"), "increase");
+            Bad("steps not increasing", good.Replace("[500, 2000, 10000]", "[500, 500, 10000]"), "increase");
             Bad("save step that is not a step", good.Replace("\"save_load_after_steps\": [2000, 10000]", "\"save_load_after_steps\": [3000]"), "is not a step");
             Bad("unknown unit type", good.Replace("\"CHIMP_TYPE_PIKEMAN\", \"CHIMP_TYPE_SWORDSMAN\", \"CHIMP_TYPE_ARCHER\"", "\"CHIMP_TYPE_PIKEMAN\", \"CHIMP_TYPE_HOPLITE\", \"CHIMP_TYPE_ARCHER\""), "not a unit type");
             Bad("spawn type outside the allowlist", good.Replace("\"spawn_mix\": [\"CHIMP_TYPE_SPEARMAN\"", "\"spawn_mix\": [\"CHIMP_TYPE_PEASANT\""), "not in military_allowlist");
@@ -236,10 +237,10 @@ namespace ByzantineSelfTest.GuardTests
         {
             if (shipped == null) { T("max units need the shipped plan", false); return; }
             var p = S5Plan.Parse(shipped, Chimp, out _);
-            T("max units 0 keeps every step", p.ApplyMaxUnits(0, out int[] none) == null && none.Length == 0 && p.Steps.Length == 4);
+            T("max units 0 keeps every step", p.ApplyMaxUnits(0, out int[] none) == null && none.Length == 0 && p.Steps.Length == 3);
             p = S5Plan.Parse(shipped, Chimp, out _);
             string err = p.ApplyMaxUnits(2000, out int[] ex);
-            T("max units 2000 keeps 500/2000 and their save/load", err == null && p.Steps.SequenceEqual(new[] { 500, 2000 }) && ex.SequenceEqual(new[] { 5000, 10000 }) && p.SaveLoadAfterSteps.SequenceEqual(new[] { 2000 }),
+            T("max units 2000 keeps 500/2000 and their save/load", err == null && p.Steps.SequenceEqual(new[] { 500, 2000 }) && ex.SequenceEqual(new[] { 10000 }) && p.SaveLoadAfterSteps.SequenceEqual(new[] { 2000 }),
                 $"{string.Join(",", p.Steps)} / {string.Join(",", ex)} / {string.Join(",", p.SaveLoadAfterSteps)}");
             p = S5Plan.Parse(shipped, Chimp, out _);
             T("max units 500 keeps one step and no save/load", p.ApplyMaxUnits(500, out _) == null && p.Steps.SequenceEqual(new[] { 500 }) && p.SaveLoadAfterSteps.Length == 0);
@@ -290,6 +291,20 @@ namespace ByzantineSelfTest.GuardTests
             T("projection: an unreadable memory value refuses the step", !unread.Fits && unread.Reason.Contains("unavailable"));
             var zero = S5Projection.Evaluate(p, baseline, hist, Now(6.2, 30, 8.8, 23, 4.5), 0, false);
             T("projection: no new units still needs room for the step overhead", zero.Fits && Math.Abs(zero.AddedWsGiB - (4.6 - 4.5 + 0.5)) < 1e-9, zero.Describe());
+            // run-20261127-131804 readings at step 500: Mono's working set 0 (refused), the Windows API value admits it.
+            T("memory reading: the Windows API working set is used first", S5MemoryReading.Pick(true, 4UL << 30, 0, out string src1) == 4UL << 30 && src1 == S5MemoryReading.Native);
+            T("memory reading: the managed value only when the Windows API call failed or read 0",
+                S5MemoryReading.Pick(false, 4UL << 30, 3UL << 30, out string src2) == 3UL << 30 && src2 == S5MemoryReading.Managed
+                && S5MemoryReading.Pick(true, 0, 3UL << 30, out _) == 3UL << 30);
+            T("memory reading: both 0 is unreadable", S5MemoryReading.Pick(true, 0, 0, out string src3) == 0 && src3 == S5MemoryReading.Unreadable);
+            var run2Base = new S5MemoryPoint(0, 8.984, 83);
+            var run2 = S5Projection.Evaluate(p, run2Base, empty, Now(9.347, 17.824, 8.984, 18.448, 0), 464, false);
+            T("projection: run-20261127-131804's zero working set refused step 500 (the observed failure)", !run2.Fits && run2.Reason.Contains("unavailable"), run2.Reason ?? "");
+            var run2Fixed = S5Projection.Evaluate(p, new S5MemoryPoint(4.2, 8.984, 83), empty, Now(9.347, 17.824, 8.984, 18.448, 4.2), 464, false);
+            T("projection: the same readings with a readable working set admit step 500", run2Fixed.Fits && run2Fixed.JobRoomGiB > 0, run2Fixed.Describe());
+            int head = S5Pool.Headroom(2999, 83, 9999, 83, p.PoolReserveUnits);
+            int top = S5Pool.CappedTarget(10000, 36, head, out string topWhy);
+            T("plan: the 10,000 request is capped at the engine ceiling of run-20261127-131804 (chimps_limit 2999)", top == 36 + 2999 - 83 - 400 && topWhy != null && topWhy.Contains("requested 10000"), topWhy ?? "");
             var obj = S5JsonOut.Write(tight.ToObj());
             T("projection record carries the numbers", obj.Contains("\"fits\": false") && obj.Contains("\"working_set_room_gib\": 2") && obj.Contains("\"basis\":"), obj);
         }

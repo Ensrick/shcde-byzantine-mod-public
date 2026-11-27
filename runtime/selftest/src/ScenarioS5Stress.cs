@@ -582,7 +582,7 @@ namespace ByzantineSelfTest
             var mem = S5Mem.Take();
             Track(mem);
             _memBaseline = new S5MemoryPoint(mem.WorkingSet / S5Mem.GiB, mem.JobCommitted / S5Mem.GiB, c.Occupied);
-            _result.Add("memory_baseline", new S5Obj().Add("working_set_gib", Round(_memBaseline.WorkingSetGiB)).Add("job_commit_gib", Round(_memBaseline.CommitGiB))
+            _result.Add("memory_baseline", new S5Obj().Add("working_set_gib", Round(_memBaseline.WorkingSetGiB)).Add("working_set_source", mem.WorkingSetSource).Add("job_commit_gib", Round(_memBaseline.CommitGiB))
                 .Add("occupied_records", c.Occupied).Add("available_physical_gib", Round(mem.AvailablePhysical / S5Mem.GiB)).Add("commit_headroom_gib", Round(mem.CommitHeadroom / S5Mem.GiB))
                 .Add("job_limit_gib", mem.JobLimit > 0 ? (object)Round(mem.JobLimit / S5Mem.GiB) : null));
             foreach (int p in _players)
@@ -631,7 +631,7 @@ namespace ByzantineSelfTest
                 JobCommitGiB = m.JobCommitted / S5Mem.GiB, JobLimitGiB = m.JobLimit / S5Mem.GiB, WorkingSetGiB = m.WorkingSet / S5Mem.GiB,
             };
             var proj = S5Projection.Evaluate(_plan, _memBaseline, _memHistory, nowMem, _step.Deficit, _step.SaveLoad);
-            _step.Record.Add("projection", proj.ToObj());
+            _step.Record.Add("projection", proj.ToObj().Add("working_set_source", m.WorkingSetSource));
             Ev.Bz("counter", !proj.Fits, "topic", "s5-projection", "target", target, "fits", proj.Fits, "new_units", proj.NewUnits,
                 "ws_mib_per_unit", Math.Round(proj.WsMiBPerUnit, 4), "commit_mib_per_unit", Math.Round(proj.CommitMiBPerUnit, 4),
                 "added_ws_gib", Math.Round(proj.AddedWsGiB, 3), "ws_room_gib", Math.Round(proj.WsRoomGiB, 3),
@@ -1407,7 +1407,7 @@ namespace ByzantineSelfTest
                 var o = new S5Obj();
                 foreach (var kv in _result.Items) o.Add(kv.Key, kv.Value);
                 o.Add("steps", _stepsOut.Concat(_skippedOut).ToList()).Add("save_load", _cyclesOut.ToList())
-                    .Add("run_peak", new S5Obj().Add("job_commit_gib", Round(_runPeakJobGiB)).Add("working_set_gib", Round(_runPeakWsGiB))
+                    .Add("run_peak", new S5Obj().Add("job_commit_gib", Round(_runPeakJobGiB)).Add("working_set_gib", Round(_runPeakWsGiB)).Add("working_set_source", _runPeak.WorkingSetSource)
                         .Add("job_peak_reported_gib", _runPeak.JobPeak > 0 ? (object)Round(_runPeak.JobPeak / S5Mem.GiB) : null)
                         .Add("job_limit_gib", _runPeak.JobLimit > 0 ? (object)Round(_runPeak.JobLimit / S5Mem.GiB) : null)
                         .Add("process_peak_working_set_gib", _runPeak.PeakWorkingSet > 0 ? (object)Round(_runPeak.PeakWorkingSet / S5Mem.GiB) : null))
@@ -1521,7 +1521,23 @@ namespace ByzantineSelfTest
         internal struct Sample
         {
             public ulong AvailablePhysical, CommitHeadroom, JobCommitted, JobPeak, JobLimit, Private, WorkingSet, PeakWorkingSet;
+            public string WorkingSetSource;
         }
+
+        // run-20261127-131804: System.Diagnostics.Process.WorkingSet64/PeakWorkingSet64 read 0 in the game's Mono, so the
+        // projection refused step 500 ("a memory reading is unavailable"). The process counters come from the Windows API.
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ProcessMemoryCountersEx
+        {
+            public uint cb, pageFaultCount;
+            public UIntPtr peakWorkingSetSize, workingSetSize, quotaPeakPagedPoolUsage, quotaPagedPoolUsage,
+                quotaPeakNonPagedPoolUsage, quotaNonPagedPoolUsage, pagefileUsage, peakPagefileUsage, privateUsage;
+        }
+        [DllImport("kernel32.dll")] private static extern IntPtr GetCurrentProcess();
+        [DllImport("kernel32.dll", EntryPoint = "K32GetProcessMemoryInfo", SetLastError = true)]
+        private static extern bool K32GetProcessMemoryInfo(IntPtr process, out ProcessMemoryCountersEx counters, uint cb);
+        [DllImport("psapi.dll", EntryPoint = "GetProcessMemoryInfo", SetLastError = true)]
+        private static extern bool PsapiGetProcessMemoryInfo(IntPtr process, out ProcessMemoryCountersEx counters, uint cb);
 
         [StructLayout(LayoutKind.Sequential)]
         private struct MemoryStatusEx
@@ -1572,16 +1588,25 @@ namespace ByzantineSelfTest
                 { s.JobCommitted = u.jobMemory; if (u.peakJobMemory > s.JobPeak) s.JobPeak = u.peakJobMemory; }
             }
             catch { }
+            bool nativeOk = false;
+            var c = new ProcessMemoryCountersEx { cb = (uint)Marshal.SizeOf(typeof(ProcessMemoryCountersEx)) };
+            try { nativeOk = K32GetProcessMemoryInfo(GetCurrentProcess(), out c, c.cb); }
+            catch (EntryPointNotFoundException) { try { nativeOk = PsapiGetProcessMemoryInfo(GetCurrentProcess(), out c, (uint)Marshal.SizeOf(typeof(ProcessMemoryCountersEx))); } catch { } }
+            catch { }
+            ulong managedWs = 0, managedPeak = 0, managedPrivate = 0;
             try
             {
                 using (var p = Process.GetCurrentProcess())
                 {
-                    s.Private = (ulong)p.PrivateMemorySize64;
-                    s.WorkingSet = (ulong)p.WorkingSet64;
-                    s.PeakWorkingSet = (ulong)p.PeakWorkingSet64;
+                    managedPrivate = (ulong)p.PrivateMemorySize64;
+                    managedWs = (ulong)p.WorkingSet64;
+                    managedPeak = (ulong)p.PeakWorkingSet64;
                 }
             }
             catch { }
+            s.WorkingSet = S5MemoryReading.Pick(nativeOk, (ulong)c.workingSetSize, managedWs, out s.WorkingSetSource);
+            s.PeakWorkingSet = S5MemoryReading.Pick(nativeOk, (ulong)c.peakWorkingSetSize, managedPeak, out _);
+            s.Private = S5MemoryReading.Pick(nativeOk, (ulong)c.privateUsage, managedPrivate, out _);
             if (s.JobCommitted == 0) s.JobCommitted = s.Private;   // no job information: the process's own commit
             return s;
         }

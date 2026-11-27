@@ -303,6 +303,25 @@ namespace ByzantineSelfTest
         }
     }
 
+    /// <summary>
+    /// Which process memory reading to use (run-20261127-131804: System.Diagnostics.Process.WorkingSet64 and
+    /// PeakWorkingSet64 read 0 in the game's Mono, which made the projection refuse step 500). The Windows API
+    /// (K32GetProcessMemoryInfo) comes first; the managed value only when that call failed or returned 0; 0 when
+    /// neither is readable, which the projection refuses.
+    /// </summary>
+    internal static class S5MemoryReading
+    {
+        public const string Native = "K32GetProcessMemoryInfo", Managed = "System.Diagnostics.Process", Unreadable = "unreadable";
+
+        public static ulong Pick(bool nativeOk, ulong native, ulong managed, out string source)
+        {
+            if (nativeOk && native > 0) { source = Native; return native; }
+            if (managed > 0) { source = Managed; return managed; }
+            source = Unreadable;
+            return 0;
+        }
+    }
+
     /// <summary>Memory at the S5 baseline (no harness unit yet): process working set, job commit and occupied unit records.</summary>
     internal sealed class S5MemoryPoint
     {

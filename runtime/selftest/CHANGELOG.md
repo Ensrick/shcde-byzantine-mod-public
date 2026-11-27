@@ -1,5 +1,19 @@
 # Selftest changelog
 
+## 0.1.15 S5 process memory from the Windows API; ceiling step (2026-11-27)
+
+- S5 run 2 (`_work/selftest/run-20261127-131804`, 0.1.14): skirmish admitted (2 computer lords at OnTick 97), limits
+  recorded (`PlayState.chimps_limit` 2999, SE span 9999), AI economy observed, but step 500 was `stopped-by-headroom:
+  a memory reading is unavailable (0)`. Its `s5-result.json` shows `working_set_gib` 0 in the baseline, the
+  projection and the run peak (process peak empty), while job commit 8.98 GiB, available RAM 9.35 GiB, commit
+  headroom 17.82 GiB and the job cap 18.45 GiB were read: `System.Diagnostics.Process.WorkingSet64`/`PeakWorkingSet64`
+  return 0 in the game's Mono.
+- Fix: the working set, its peak and private bytes come from `K32GetProcessMemoryInfo` (psapi fallback), the managed
+  value only when that fails (`S5MemoryReading.Pick`); the source is recorded as `working_set_source`. GuardTests
+  replay run 2's readings (refused with 0, admitted with a readable working set).
+- Plan: steps 500 / 2,000 / 10,000, where 10,000 is the engine-ceiling step (capped at chimps_limit minus occupied
+  records and the 400 reserve, reported as capped); 5,000 removed. Save/load stays after 2,000 and after the largest step.
+
 ## 0.1.14 S5 waits for the lords before admission (2026-11-27)
 
 - First live S5 run (`_work/selftest/run-20261127-130958`, `-S5Opponents 2 -S5MaxUnits 2000`, The Killing Plains)
