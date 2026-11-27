@@ -170,3 +170,18 @@ process logs `owner=private reason=apishared-incapable` and runs the private eco
   payment can still fail), #136 (retire one owner's goods so a shared world can return to a private
   process while APIShared stays installed), an APIShared release with NativeStorage, and every in-game
   check (no shared-mode launch is possible on 0.73.4).
+
+## Stage state (2026-11-27, after B2b)
+
+| Stage | State | Evidence |
+|---|---|---|
+| B0 design | done | 981586c6 |
+| B1 rack-store seam | done | 67bd0ad9 |
+| B2a owner policy, schema 2 shadow | done | 02ae55f1 (DualPathChecks 4520) |
+| B2b dual path built | PROPOSED, staged | b1b12467, 15a1e8d9 (satellite split); Goods pin b38670a2 |
+| C switch, export and downgrade tests | done offline | controller checks 565: LegacySharedLegacyRoundTrip (export written, read back and logged, import committed once, deposits/recruitment/trades equal to a private twin, protected save, downgrade restore byte-equal, flag-off passive, protected reload without re-import), FailedExportStaysPassive, StoreLossAndCapture, UnprotectedSharedRecordStaysPassive; archive checks 2420; probe 3; assembly isolation 7 |
+| Install | queued by the lead for the next live window | bundle `_work/medium-b2b-20261127/bundle-armorer-0.2.6-goods-0.1.3` (Goods 0.1.3 05E184C8, Armorer 0.2.6 1248EA94), dry run PASS; the SharedStorage satellite (CDACC23B) is NOT installed until an APIShared release with NativeStorage |
+| Live acceptance | pending | G0 and S5 lines listed in the B2b report: private startup line unchanged, `phase=startup owner=private reason=flag-off`, per load `owner=private reason=flag-off action=None record=legacy` (or `record=none`), no ABI guard INCOMPATIBLE for the Armorer |
+
+Shared mode itself cannot run in game before such an APIShared release; its live checks (switch of a real
+legacy save, shared saves, downgrade) and APIShared issues #135 and #136 remain open.
