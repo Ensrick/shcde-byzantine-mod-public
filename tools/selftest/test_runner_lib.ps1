@@ -498,6 +498,25 @@ $s4 = Get-ScenarioMemoryNeed 'S4'
 T 'S4 default12GiB job and4GiB working-set allowance' ($s4.JobGB -eq 12 -and $s4.WorkingSetGB -eq 4)
 T 'S4 default480second timeout' ((Get-ScenarioTimeout 'S4' 0) -eq 480)
 
+# ---- game-generated web view logs are before-copied (S5 run-20261127-130958: debug.log had no before-copy)
+$vu = 'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/VuplexWebViewChromium'
+$listing = [ordered]@{
+    "$vu/debug.log" = '40986|638685000000000000'; "$vu/renderer.log" = '12|1'; "$vu/sub/gpu.log" = '5|1'
+    "$($vu.ToLowerInvariant())/DEBUG2.LOG" = '7|1'; "$vu/huge.log" = "$(64MB + 1)|1"; "$vu/libcef.dll" = '100|1'; "$vu/bad.log" = 'x|1'
+    'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/Other/debug.log' = '9|1'; 'BepInEx/LogOutput.log' = '10|1'
+}
+$wv = @(Get-GameLogBeforeCopies $listing)
+T 'web view logs: debug.log and every sibling *.log under the Vuplex folder are before-copied' ($wv -contains "$vu/debug.log" -and $wv -contains "$vu/renderer.log" -and $wv -contains "$vu/sub/gpu.log" -and $wv -contains "$($vu.ToLowerInvariant())/DEBUG2.LOG") ($wv -join ', ')
+T 'web view logs: nothing else (no DLL, other folder, BepInEx file, over-64-MB or unreadable entry)' ($wv.Count -eq 4) ($wv -join ', ')
+T 'web view logs: an empty or missing listing gives nothing' (@(Get-GameLogBeforeCopies ([ordered]@{})).Count -eq 0 -and @(Get-GameLogBeforeCopies $null).Count -eq 0)
+T 'web view logs: a custom data folder name is honoured' (@(Get-GameLogBeforeCopies ([ordered]@{ 'X_Data/Plugins/x86_64/VuplexWebViewChromium/debug.log' = '1|1' }) 'X_Data').Count -eq 1)
+$rtok = $null; $rerr = $null
+$rast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'run_headless.ps1'), [ref]$rtok, [ref]$rerr)
+$wvCalls = @($rast.FindAll({ param($n) $n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Get-GameLogBeforeCopies' }, $true))
+$wvAssign = if ($wvCalls.Count) { $wvCalls[0] } else { $null }
+while ($wvAssign -and $wvAssign -isnot [Management.Automation.Language.AssignmentStatementAst]) { $wvAssign = $wvAssign.Parent }
+T 'the maintained runner adds the web view logs to its before-copies' ($rerr.Count -eq 0 -and $wvCalls.Count -eq 1 -and $null -ne $wvAssign -and $wvAssign.Left.Extent.Text -eq '$copies' -and "$($wvAssign.Operator)" -eq 'PlusEquals') "$(if ($wvAssign) { $wvAssign.Extent.Text })" 
+
 # ---- S5 skirmish AI/unit stress: profile, timeout, guard arguments, plan input and its preflight
 $s5 = Get-ScenarioMemoryNeed 'S5'
 T 'S5 entry profile is the measured G0 profile plus margin: 12 GiB commitment, 5.5 GiB resident, 4 GiB reserve' ($s5.JobGB -eq 12 -and $s5.WorkingSetGB -eq 5.5 -and $s5.ReserveGB -eq 4 -and $s5.Basis -like 'measured G0 entry profile*') $s5.Basis

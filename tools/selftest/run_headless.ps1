@@ -24,7 +24,8 @@
       3. Before-state: SHA-256 of BepInEx\plugins\** and BepInEx\config\**, a listing (length+time) of the whole
          game folder. Then the test plugin folder BepInEx\plugins\ByzantineSelfTest is installed, and right before
          the launch: before-copies (config\**, cache\**, diagnostics\**, small text files of plugins\**, game-root
-         and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt), hard links of every crash dump (the
+         and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt, the embedded web view's
+         <data>\Plugins\x86_64\VuplexWebViewChromium\**\*.log <= 64 MB), hard links of every crash dump (the
          Script Extender deletes the oldest at start-up), copies of the game's user-folder top-level files
          (Player.log, Player-prev.log, *.cfg), the Saves listing, and the launch listing of all of it.
       4. Starts the game on a private desktop in a kill-on-close job with a commit cap (HiddenDesktopProcess.cs; the
@@ -707,7 +708,7 @@ $plan = @(
     "Install: create $testPlugin with ByzantineSelfTest.dll (sha256 $(if ($pluginSha) { $pluginSha } else { 'n/a' })) and info.json",
     $(if ($Scenario -eq 'S5') { "Run folder input: tools\selftest\s5_stress_plan.json -> <run>\s5-stress-plan.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there); S5 writes its saves into <run>\s5-saves\ (never the game's Saves folder, which the runner still compares) and <run>\s5-result.json; their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" }
       elseif ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
-    "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
+    "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt, the web view's <data>/Plugins/x86_64/VuplexWebViewChromium/**/*.log <= 64 MB); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
     "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "S2 cadence observer: $([bool]$S2CadenceObserver); child BYZ_SELFTEST_S2_CADENCE_RUN $(if ($S2CadenceObserver) { '= exact generated run id (batch S2 only)' } else { 'explicitly removed, including any inherited value' }); the parent environment is unchanged",
@@ -856,6 +857,7 @@ try {
     $copies += @(Get-ChildItem -LiteralPath $GamePath -File -Force | Where-Object { $_.Length -le 8MB } | ForEach-Object { ConvertTo-RelPath $GamePath $_.FullName })
     $copies += @(Get-ChildItem -LiteralPath $bepinex -File -Force | Where-Object { $_.Length -le 8MB -and $_.Name -notlike 'byzantine-install*' } | ForEach-Object { ConvertTo-RelPath $GamePath $_.FullName })
     $copies += @('BepInEx/LogOutput.log', 'BepInEx/abi-guard.txt')   # always, whatever their size (CONVENTIONS 9.11)
+    $copies += @(Get-GameLogBeforeCopies $l0 "$processName`_Data")   # the embedded web view's own logs (VuplexWebViewChromium/*.log, S5 run-20261127-130958)
     $copies = @($copies | Where-Object { $_ } | Sort-Object -Unique)
     $copied = Backup-Files $GamePath $copies $filesDir
     $kept = Save-CrashDumps $crashDir (Join-Path $beforeDir 'crashdumps')

@@ -225,6 +225,29 @@ function Invoke-RestorePlan {
     return $actions.ToArray()
 }
 
+<#
+  Game-generated logs outside BepInEx that a run rewrites, before-copied and put back like BepInEx\LogOutput.log
+  (lead, 2026-11-27: the S5 skirmish's embedded web view rewrote
+  "<data>/Plugins/x86_64/VuplexWebViewChromium/debug.log", 40 KB, run-20261127-130958, which had no before-copy, so
+  its restore action and "Other game files equal to the before-state" FAILed). From a listing ("<length>|<ticks>"
+  values, keys relative with '/'): every *.log under that Vuplex folder, recursively, of at most $MaxBytes (a larger
+  one keeps its honest "no before-copy" FAIL). Not an allowlist: the change is still detected; the run's version is
+  kept in game-after/ and the author's is put back.
+#>
+function Get-GameLogBeforeCopies($Listing, [string]$DataDir = 'Stronghold Crusader Definitive Edition_Data', [long]$MaxBytes = 64MB) {
+    $prefix = "$DataDir/Plugins/x86_64/VuplexWebViewChromium/"
+    $out = New-Object System.Collections.Generic.List[string]
+    if ($null -eq $Listing) { return $out.ToArray() }
+    foreach ($k in @($Listing.Keys)) {
+        $rel = "$k".Replace('\', '/')
+        if (-not $rel.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) -or -not $rel.EndsWith('.log', [StringComparison]::OrdinalIgnoreCase)) { continue }
+        $len = [long]-1
+        if (-not [long]::TryParse("$($Listing[$k])".Split('|')[0], [ref]$len) -or $len -lt 0 -or $len -gt $MaxBytes) { continue }
+        $out.Add($rel)
+    }
+    return $out.ToArray()
+}
+
 <# Re-copies every before-copy whose source changed since it was copied (length|time of the copy differs). #>
 function Sync-BeforeCopies([string]$Root, [string[]]$Rels, [string]$BackupDir, $AtLaunch) {
     $n = 0

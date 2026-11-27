@@ -35,6 +35,9 @@ W 'BepInEx/config/A.cfg' 'a = 1' $tOld
 W 'BepInEx/config/Author.toml' 'author v1' $tOld
 W 'BepInEx/plugins/P/P.json' '{"p":1}' $tOld
 W 'BepInEx/LogOutput.log' "[Info   :   BepInEx] Loading [Byzantine SDK 1.0]`n[Info   :   BepInEx] Loading [Byzantine units 0.1.71]`n" $tOld
+$webLog = 'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/VuplexWebViewChromium/debug.log'
+W $webLog 'author web view log' $tOld
+W 'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/VuplexWebViewChromium/libcef.dll' 'not a real dll' $tOld
 New-Item -ItemType Directory -Path (Join-Path $game 'BepInEx/crashdumps') -Force | Out-Null
 foreach ($i in 1..3) { W "BepInEx/crashdumps/SHCDESE-crash-old$i-pid100-tid1.log" "old $i" $tOld.AddMinutes($i) }
 New-Item -ItemType Directory -Path $before -Force | Out-Null
@@ -43,7 +46,9 @@ $listingExclude = @('BepInEx/plugins_archive/*', 'BepInEx/crashdumps/*', 'BepInE
 Save-JsonAtomic (Join-Path $before 'listing-before.json') (Get-ZoneSignatures -Root $game -Sub @('') -Mode Listing -Exclude $listingExclude)
 # installed test plugin, before-copies, crash-dump links, launch listing
 W 'BepInEx/plugins/ByzantineSelfTest/ByzantineSelfTest.dll' 'not a real dll' $tLaunch.AddMinutes(-1)
-Backup-Files $game @('BepInEx/config/A.cfg', 'BepInEx/config/Author.toml', 'BepInEx/plugins/P/P.json', 'BepInEx/LogOutput.log') (Join-Path $before 'files') | Out-Null
+$webCopies = @(Get-GameLogBeforeCopies (Get-ZoneSignatures -Root $game -Sub @('') -Mode Listing -Exclude $listingExclude))   # the runner's own selection
+T 'fixture: the runner selects the web view debug.log for a before-copy' ($webCopies.Count -eq 1 -and $webCopies[0] -eq $webLog) ($webCopies -join ', ')
+Backup-Files $game (@('BepInEx/config/A.cfg', 'BepInEx/config/Author.toml', 'BepInEx/plugins/P/P.json', 'BepInEx/LogOutput.log') + $webCopies) (Join-Path $before 'files') | Out-Null
 $kept = Save-CrashDumps (Join-Path $game 'BepInEx/crashdumps') (Join-Path $before 'crashdumps')
 Save-JsonAtomic (Join-Path $before 'crashdumps.json') $kept
 Save-JsonAtomic (Join-Path $before 'listing-launch.json') (Get-ZoneSignatures -Root $game -Sub @('') -Mode Listing -Exclude $listingExclude)
@@ -54,6 +59,7 @@ Set-Content -LiteralPath (Join-Path $before 'saves.txt') -Value '' -Encoding utf
 W 'BepInEx/LogOutput.log' "[Info   :   BepInEx] Loading [Byzantine SDK 1.0]`n[Info   :   BepInEx] Loading [Byzantine self-test (never shipped) 0.1.0]`n[Info   :   BepInEx] Loading [Byzantine units 0.1.71]`n" $tRun
 W 'BepInEx/plugins/P/diagnostics/session-1.log' 'session' $tRun
 W 'BepInEx/plugins/P/P.json' '{"p":2}' $tRun
+W $webLog 'run web view log (the skirmish embedded web view rewrote it)' $tRun
 New-Item -ItemType Directory -Path (Join-Path $WorkDir 'trimmed') -Force | Out-Null
 foreach ($i in 1..2) { Move-Item -LiteralPath (Join-Path $game "BepInEx/crashdumps/SHCDESE-crash-old$i-pid100-tid1.log") -Destination (Join-Path $WorkDir "trimmed/old$i.log") }   # the SE trim (moved: nothing is deleted)
 W 'BepInEx/crashdumps/SHCDESE-crash-new-pid4242-tid9.log' 'run dump' $tRun
@@ -90,6 +96,11 @@ T 'test plugin archived' (-not (Test-Path -LiteralPath (Join-Path $game 'BepInEx
 T 'the run''s plugin change put back' ((Get-Content -LiteralPath (Join-Path $game 'BepInEx/plugins/P/P.json') -Raw) -eq '{"p":1}')
 T 'the run''s session log moved into the run folder' (-not (Test-Path -LiteralPath (Join-Path $game 'BepInEx/plugins/P/diagnostics/session-1.log')) -and (Test-Path -LiteralPath (Join-Path $run 'game-created/BepInEx/plugins/P/diagnostics/session-1.log')))
 T 'the author''s LogOutput.log put back, the run''s kept' ((Get-Content -LiteralPath (Join-Path $game 'BepInEx/LogOutput.log') -Raw) -like '*Loading `[Byzantine SDK 1.0`]*' -and (Get-Content -LiteralPath (Join-Path $game 'BepInEx/LogOutput.log') -Raw) -notlike '*self-test*' -and (Test-Path -LiteralPath (Join-Path $run 'LogOutput.log')))
+T 'the web view debug.log put back from its before-copy, the run''s version kept' ((Get-Content -LiteralPath (Join-Path $game $webLog) -Raw) -eq 'author web view log' -and
+    (Get-Content -LiteralPath (Join-Path $run "game-after/$webLog") -Raw) -like 'run web view log*')
+T 'no restore action lacks its before-copy' ($ov -notmatch 'no before-copy') (@($overall | Where-Object { $_ -match 'restore action' }) -join ' | ')
+$otherLine = @($overall | Where-Object { $_ -like '*Other game files equal to the before-state*' })
+T 'the restored web view log is not reported as a game-file difference' ($otherLine.Count -eq 1 -and $otherLine[0] -notmatch 'VuplexWebViewChromium') ($otherLine -join ' | ')
 T 'the author''s edit after the runner died is left in place' ((Get-Content -LiteralPath (Join-Path $game 'BepInEx/config/Author.toml') -Raw) -like 'author v2*')
 T 'outside change reported as FAIL' ($ov -match 'FAIL \[runner\] No file changed outside the run: 1 change\(s\)' -and $ov -match 'Author\.toml')
 T 'trimmed crash dumps restored' ((Test-Path -LiteralPath (Join-Path $game 'BepInEx/crashdumps/SHCDESE-crash-old1-pid100-tid1.log')) -and (Test-Path -LiteralPath (Join-Path $game 'BepInEx/crashdumps/SHCDESE-crash-old2-pid100-tid1.log')) -and $ov -match 'PASS \[runner\] Crash dumps the Script Extender trimmed at start-up are restored: 2 ')

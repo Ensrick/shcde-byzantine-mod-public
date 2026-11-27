@@ -615,6 +615,10 @@ ByzantineUnits 0.1.71 (sha256 178aedb3...), ByzantinePreview 0.1.12 (4f4908f8...
   own and is put back; both versions are kept in the run folder (`game-after/`, `before/files/`).
 - Binary plugin files the run changes have no before-copy (only text-like files of 4 MB or less are copied); such
   a change is reported as a failed restore action.
+- The embedded web view writes its own logs outside BepInEx: every `<data>/Plugins/x86_64/VuplexWebViewChromium/**/*.log`
+  of at most 64 MB is before-copied and, when the run changed it, put back like `LogOutput.log`, the run's version kept
+  in `game-after/` (`Get-GameLogBeforeCopies`; S5 run-20261127-130958 rewrote `debug.log` without a before-copy). The
+  change is still detected and listed as a restore action; it is not an allowlist.
 - Subfolders of the game's user folder (Vuplex.WebView and others) are not compared or restored, only its
   top-level files and the Saves listing.
 - Execution status is per run: use its exact installed hashes, mode, receipts, FAIL/SKIP results and remaining
