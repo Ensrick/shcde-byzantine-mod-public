@@ -1,0 +1,21 @@
+{
+  "schema": "plugin_retirement/1",
+  "action": "retire",
+  "at": "2026-11-27T12:08:38.151984-06:00",
+  "pluginDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\CrusaderDETweaker",
+  "archivedTo": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins_archive\\CrusaderDETweaker.retired.20261127-120814",
+  "files": {
+    "CrusaderDETweaker.dll": "5A236E315D5A91E27B5C748D20714DDFAABB1B9C853249D33C5A644E02CFBDA9",
+    "info.json": "13399FA84E3239A1EB3281E4F95C79F0704475464156CA72608A292BD5D9F171",
+    "Override/Assets/GUI/Sprites/CrusaderDETweaker.png": "421216CDA2E3438D05D08C993603C3AAA87DA49B483BFD6EE5079468E85D50F1",
+    "Override/ScriptExtenderUI/CDTLobbySettings.xaml": "3E3ACB0842F670D377E2A486BE8747D5FB2ED7517D009AD0C6D91561B69AD84A",
+    "README.txt": "83EAC7242981F27518A42F2B89BD332AA5253C521B16326D57E6980266A648C3",
+    "Tomlyn.dll": "A7D2EA40533A5A912BC6A64AB8F1347E60FE92EA0AB456D423B64DB2214C904B"
+  },
+  "otherPluginAndConfigFilesUnchanged": 5242,
+  "reason": "temporary install for the 2.11.3 Engineer Speed headless self-test; the author's game did not run the Tweaker before",
+  "abicheck": "PASS: 33 assemblies link against SE 2.14.6.0; 14 warnings.",
+  "abicheckExit": 0,
+  "gameStarted": false,
+  "restore": "py -3 tools/game_install/retire_plugin.py restore --game <game> --receipt runtime/game_install/retirements/20261127-120814-retire.json"
+}

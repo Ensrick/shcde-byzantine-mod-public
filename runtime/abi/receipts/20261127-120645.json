@@ -1,0 +1,65 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-11-27T12:07:14.271732-06:00",
+  "toolsCommit": "a65bfdf6bff2ffd51316feeb0cb7e64dad2604c4",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "904F735ABAE1843D2FAA2C0229F060C129F0C4C455DB0EB5E9503019DAA3F61D",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261127-120645",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/CrusaderDETweaker/CrusaderDETweaker.dll",
+      "sha256": "5A236E315D5A91E27B5C748D20714DDFAABB1B9C853249D33C5A644E02CFBDA9",
+      "inputSha256": null,
+      "sourceCommit": "3b0406b",
+      "version": "2.11.3",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/CrusaderDETweaker/info.json",
+      "sha256": "13399FA84E3239A1EB3281E4F95C79F0704475464156CA72608A292BD5D9F171",
+      "inputSha256": null,
+      "sourceCommit": "3b0406b",
+      "version": "2.11.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/CrusaderDETweaker/README.txt",
+      "sha256": "83EAC7242981F27518A42F2B89BD332AA5253C521B16326D57E6980266A648C3",
+      "inputSha256": null,
+      "sourceCommit": "3b0406b",
+      "version": "2.11.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/CrusaderDETweaker/Tomlyn.dll",
+      "sha256": "A7D2EA40533A5A912BC6A64AB8F1347E60FE92EA0AB456D423B64DB2214C904B",
+      "inputSha256": null,
+      "sourceCommit": "3b0406b",
+      "version": "2.11.3",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/CrusaderDETweaker/Override/Assets/GUI/Sprites/CrusaderDETweaker.png",
+      "sha256": "421216CDA2E3438D05D08C993603C3AAA87DA49B483BFD6EE5079468E85D50F1",
+      "inputSha256": null,
+      "sourceCommit": "3b0406b",
+      "version": "2.11.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/CrusaderDETweaker/Override/ScriptExtenderUI/CDTLobbySettings.xaml",
+      "sha256": "3E3ACB0842F670D377E2A486BE8747D5FB2ED7517D009AD0C6D91561B69AD84A",
+      "inputSha256": null,
+      "sourceCommit": "3b0406b",
+      "version": "2.11.3",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 5335,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 35 assemblies link against SE 2.14.6.0; 15 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: agent must verify actual silent graphics/batch launch before author visual/feel review; no launch by this installer"
+}

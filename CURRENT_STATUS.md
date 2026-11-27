@@ -1,5 +1,26 @@
 # Byzantine mod: current in-game status
 
+## Faster startup, info.json releases, Handicap 1.3.9 — 2026-11-27
+
+**Installed 11:59-12:02 America/Chicago (Claude).** Silent G0 `_work/selftest/run-20261127-120354`:
+**OVERALL PASS**, main menu 18.0 s after harness arm, no Byzantine/companion Error/Fatal, peak job
+commit 8.33 GB.
+
+| Change | Effect / evidence |
+| --- | --- |
+| HospitallerTest **0.1.3.3** (startup-perf agent; built from installed 0.1.3 source plus the deferred loader only) | Art pages are verified and decoded on a background thread and uploaded one per frame. Hospitaller load **3,163 ms -> 262 ms**; all 22 plugins **7.2 s -> 5.0 s**. Decoder self-check PASS. Its "art ready" line was not yet logged before the G0 run ended, so the time until the art is ready is still being measured. |
+| ByzantineCombatAudio 0.2.0.1, ByzantineHopliteBalance 0.3.1.1, ByzantineTeamHeraldry 0.1.7.1, MamelukVoiceTest 0.1.0.1 (author go 2026-11-26) | Each adds info.json with NetworkMode 0; IL otherwise identical to the installed build. The four SE "Mod has no info.json" startup errors are gone (FWP-U-36b). |
+| CrusaderDEHandicap **1.3.9** replaces 1.2.2 in this game (author go) | 1.2.2 still changed gold and costs in multiplayer; 1.3.9 is the release with Codex's save fix. G0 log: `Loading [Crusader DE Handicap 1.3.9]`. |
+
+Receipts: `runtime/abi/receipts/20261127-115912.json` .. `-120237.json`. Also tested and removed
+again: CrusaderDETweaker 2.11.3 (Engineer Speed hotfix) passed its own windowless Speed self-test
+(receipts `runtime/abi/receipts/20261127-120645.json`, `runtime/game_install/retirements/20261127-120814-retire.json`);
+the Tweaker is not part of this game's set.
+
+APIShared stays 0.9.2: 0.73.4 was installed and rolled back on 2026-11-26 because its permanent
+speech hooks displace ByzantinePreview's voices; it returns with the voice routing moved onto
+APIShared's UnitVoice API (APIShared issue #129).
+
 ## Script Extender 2.14.6 and clean startup — 2026-11-26
 
 **Installed 16:10-16:12 America/Chicago (Claude), author's exact-version go given the same day.**
