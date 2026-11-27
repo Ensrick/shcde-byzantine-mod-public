@@ -7,7 +7,7 @@ using System.IO;
 
 namespace ByzantineCombatAudio
 {
-    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.2.0")]
+    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.2.0.1")]
     [BepInDependency("000shcdese")]
     public sealed class CombatAudioPlugin : BaseUnityPlugin
     {
@@ -38,7 +38,7 @@ namespace ByzantineCombatAudio
             if (subscribed) return;
             subscribed = true;
             CrusaderLibrary.Instance.LibraryLoaded += context => Install(context.ModuleHandle, context.Memory);
-            log.LogInfo("Combat audio 0.2.0 waiting for Script Extender.");
+            log.LogInfo("Combat audio 0.2.0.1 waiting for Script Extender.");
         }
 
         private static void Install(IntPtr module, ReadOnlySpan<byte> image)

@@ -1,5 +1,19 @@
 # Combat audio changelog
 
+## 0.2.0.1 (2026-11-26)
+
+- Add info.json: GUID ByzantineCombatAudio (the BepInEx GUID), NetworkMode 0
+  (Clientside), approved by the author on 2026-11-26 ("Yes, add NetworkMode 0"). The
+  Script Extender stops logging "Mod has no info.json" for this folder, and multiplayer
+  lobbies list the plugin as client-side instead of a bare gameplay mod. Fits the code:
+  every route only swaps or drops native sound requests (the melee route hooks the
+  hurt-audio function 0x196D30, not damage); NativeSfxSwapRoute and RangedHurtRoute
+  also test multiplayer per call.
+- Otherwise version strings only (project, BepInPlugin, startup line). Source is the
+  installed 0.2.0 (d50bbca6; src unchanged since). Config, BowShots.dat, the 10% hurt
+  filters and the sound quarantine are unchanged; no sound family is reopened.
+- State: PROPOSED (staged bundle); install and silent launch check by the lead.
+
 ## Hurt configuration installed (2026-10-08 17:06 CDT; no DLL release)
 
 - Author authorized installation. Current official SE2.14.1, game closed and
