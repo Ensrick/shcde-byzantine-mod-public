@@ -6,7 +6,8 @@ FAIL, "S1 editor placement preview (#2)": the Vanguard placement-preview pixie s
 of 9 samples. Fix the preview (never stock), cover the two windows from the frame-phase rows, stage one bundle with
 the CataphractTest re-binding.
 
-Status: **staged, not installed**. Bundle `_work/perf02d-20261127/bundle` ([`new-files.json`](new-files.json)), six
+Status: **installed** 2026-11-27 16:11 (receipt `runtime/abi/receipts/20261127-161116.json`; G0 run-20261127-162719
+PASS 10/10, S1 run-20261127-163333 one window over 100 ms, see `../0.1.77.6-perf02e/README.md`). Bundle `_work/perf02d-20261127/bundle` ([`new-files.json`](new-files.json)), six
 rows, `replaces` = the installed PERF-02c set (Heraldry 0.1.7.2 stays):
 
 | Plugin | Version | Branch / commit | Built on | DLL | Replaces |

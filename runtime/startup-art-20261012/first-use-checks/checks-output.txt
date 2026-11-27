@@ -5,5 +5,5 @@ startup-hash|provider=windows-bcrypt|algorithm=sha256|selftest=true|live_startup
 == 4. frame replay through Decide and the slot
   ready after frames: units page2 2, units page21 4, preview page0 6
 == 5. page buffer pool (PERF-02d)
-  pool: rented 10, reused 4, returned 7, dropped 5, free 3
-PASS 33 checks passed, 0 failed
+  pool: rented 9, reused 8, returned 16, dropped 2, free 6
+PASS 38 checks passed, 0 failed

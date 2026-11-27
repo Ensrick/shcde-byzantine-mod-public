@@ -12,7 +12,12 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.6 PERF-02d editor cursor never stock; page buffers reused (2026-11-27, STAGED from a side branch, not installed)
+## 0.1.18.7 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01187-perf02e-20261127` (49c65051 on 0.1.18.6). Record: `recipes/0.1.18.7-perf02e/README.md`.
+  0.1.19 must carry 0.1.18.1 to 0.1.18.7.
+
+## 0.1.18.6 PERF-02d editor cursor never stock; page buffers reused (2026-11-27, installed 16:11, receipt 20261127-161116)
 
 - Built from `claude/preview-01186-perf02d-20261127` (d70b11d6 on 0.1.18.5). Record: `recipes/0.1.18.6-perf02d/README.md`.
   0.1.19 must carry 0.1.18.1 to 0.1.18.6.

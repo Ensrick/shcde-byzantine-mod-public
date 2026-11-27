@@ -1,0 +1,5 @@
+GC collections: 45; heap after collection 633-1149 MiB (median 1016)
+during the 45 s of placements: 26 collections, median interval 1.34 s
+after the placements: 9 collections, median interval 2.61 s
+our 1 MiB+ page files read during placements: 106, 1301 MiB = 29.2 MiB/s
+if a collection follows ~heap/3 = 339 MiB of allocation: 253 MiB/s allocated during placements, 130 MiB/s after them [unverified divisor]

@@ -143,13 +143,35 @@ internal static class Program
             Check(!ReferenceEquals(DdsBufferPool.Rent(1024), small), "buffers under 1 MiB are not pooled");
             var many = Enumerable.Range(0, 6).Select(_ => DdsBufferPool.Rent(big + 16)).ToArray();
             foreach (byte[] b in many) DdsBufferPool.Return(b);
-            Check(DdsBufferPool.Free <= DdsBufferPool.MaxPooled, $"at most {DdsBufferPool.MaxPooled} buffers kept ({DdsBufferPool.Free})");
+            Check(DdsBufferPool.Free <= DdsBufferPool.MaxPooled, $"at most {DdsBufferPool.MaxPooled} buffers kept ({DdsBufferPool.Free}), the largest");
             // A real page read through the loader: a refused hash returns its buffer, and the next read reuses it.
             long reusedBefore = DdsBufferPool.Reused;
             try { DdsTexture.ReadVerified(colour.Path, new string('0', 64), colour.W, colour.H); } catch (InvalidDataException) { }
             byte[] read = DdsTexture.ReadVerified(colour.Path, colour.Hash, colour.W, colour.H);
-            Check(DdsBufferPool.Reused > reusedBefore && read.Length == new FileInfo(colour.Path).Length &&
-                  read.SequenceEqual(File.ReadAllBytes(colour.Path)), "a refused read returns its buffer; the next verified read reuses it with the file's exact bytes");
+            Check(DdsBufferPool.Reused > reusedBefore && DdsBufferPool.LogicalLength(read) == new FileInfo(colour.Path).Length &&
+                  read.Take(DdsBufferPool.LogicalLength(read)).SequenceEqual(File.ReadAllBytes(colour.Path)), "a refused read returns its buffer; the next verified read reuses it with the file's exact bytes");
+            for (int i = 0; i < read.Length; i++) read[i] = 0xFF;          // stale bytes of "an earlier page"
+            DdsBufferPool.Return(read);
+            // PERF-02e: a smaller page file takes a larger free buffer; only its own length is hashed, checked and handed on.
+            string unitsRoot = Path.Combine(game, "BepInEx", "plugins", "ByzantineUnits", "units");
+            var pageFiles = Directory.GetFiles(unitsRoot, "page*.dds", SearchOption.AllDirectories)
+                .Select(f => new FileInfo(f)).Where(f => f.Length >= DdsBufferPool.MinimumBytes).GroupBy(f => f.Length)
+                .Select(g => g.First()).OrderByDescending(f => f.Length).ToList();
+            var large = describe(pageFiles.First().FullName); var smaller = describe(pageFiles.First(f => f.Length < pageFiles.First().Length).FullName);
+            byte[] big2 = DdsTexture.ReadVerified(large.Path, large.Hash, large.W, large.H);
+            for (int i = 0; i < big2.Length; i++) big2[i] = 0xFF;          // stale bytes of "an earlier page"
+            DdsBufferPool.Return(big2);
+            byte[] reusedBigger = DdsTexture.ReadVerified(smaller.Path, smaller.Hash, smaller.W, smaller.H);
+            int logical = DdsBufferPool.LogicalLength(reusedBigger);
+            byte[] file = File.ReadAllBytes(smaller.Path);
+            Check((ReferenceEquals(reusedBigger, big2) || ReferenceEquals(reusedBigger, read)) && reusedBigger.Length > file.Length && logical == file.Length,
+                $"a {file.Length}-byte page reuses the free {big2.Length}-byte buffer and reports its own length");
+            Check(reusedBigger.Take(logical).SequenceEqual(file), "the file's bytes fill [0, length); its hash passed over exactly that range");
+            Check(reusedBigger.Skip(logical).All(b => b == 0xFF), "the trailing bytes are left untouched (never part of this file)");
+            DdsBufferPool.Return(reusedBigger);
+            Check(DdsBufferPool.LogicalLength(new byte[DdsBufferPool.MinimumBytes * 2]) == DdsBufferPool.MinimumBytes * 2, "a foreign array reports its own length");
+            try { DdsTexture.ReadVerified(smaller.Path, new string('1', 64), smaller.W, smaller.H); Check(false, "wrong hash refused"); }
+            catch (InvalidDataException) { Check(true, "a wrong hash is still refused when the buffer is reused"); }
             Console.WriteLine($"  pool: rented {DdsBufferPool.Rented}, reused {DdsBufferPool.Reused}, returned {DdsBufferPool.Returned}, dropped {DdsBufferPool.Dropped}, free {DdsBufferPool.Free}");
         }
 
