@@ -1,0 +1,9 @@
+== 1. decisions
+== 2. per-frame upload slot
+== 3. PrefetchState on the real loader
+startup-hash|provider=windows-bcrypt|algorithm=sha256|selftest=true|live_startup_verdict=pending
+== 4. frame replay through Decide and the slot
+  ready after frames: units page2 2, units page21 4, preview page0 6
+== 5. page buffer pool (PERF-02d)
+  pool: rented 9, reused 8, returned 16, dropped 2, free 6
+PASS 38 checks passed, 0 failed

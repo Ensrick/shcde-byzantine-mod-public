@@ -4,12 +4,16 @@ Reference for the in-process S1 check (stress-harness); reads result.jsonl and B
 Lead amendment (2026-11-27): the 150 ms backstop (3) covers every frame of the placement phase, in or out of a window,
 that holds any of our rows (driver/placement phases, hook-covered, art, alloc-frame); frames over 150 ms outside the
 Byzantine windows with none of our rows are reported, not counted.
+Lead amendment (2026-11-27, after the collector-mode row showed mode=Enabled incremental=true slice_ns=3000000): (2b)
+counts only collections in frames over 50 ms (the blocking ones the player feels), each in the window of its frame
+record. Units 0.1.77.7 adds the tab-click and tab-native stages to our work rows.
 Usage: py -3 gc_acceptance_dryrun.py <run folder>
 """
 import datetime, json, re, statistics, sys
 
 LIMIT, BACKSTOP, WORK_MS = 100.0, 150.0, 2.0
-TIMED = {'driver-panel', 'driver-refresh', 'driver-late', 'driver-menu', 'hook-covered', 'place-call', 'place-native'}
+TIMED = {'driver-panel', 'driver-refresh', 'driver-late', 'driver-menu', 'hook-covered', 'place-call', 'place-native',
+         'tab-click', 'tab-native'}
 
 
 def ts(t):
@@ -70,13 +74,14 @@ def main(run):
           'not measurable in this run' if cost is None else f'{cost:.1f} ms from {len(only)} frame(s)')
     byz = [i for i, w in wins.items() if w['group'] != 'stock' and w.get('error', '-') == '-']
     stock = [i for i, w in wins.items() if w['group'] == 'stock' and w.get('error', '-') == '-']
-    def rate(ids):
-        n = sum(g['n'] for g in phase_gc if g['win'] in ids); s = sum(float(wins[i]['window_s']) for i in ids)
-        held = len({g['win'] for g in phase_gc if g['win'] in ids}); return n, s, held
+    def rate(ids):  # blocking collections only: the GC row's frame is a harness long frame, window = that record's
+        hit = [g for g in long_gc if g['rec'].get('window', -1) in ids]
+        n = sum(g['n'] for g in hit); s = sum(float(wins[i]['window_s']) for i in ids)
+        held = len({g['rec']['window'] for g in hit}); return n, s, held
     bn, bs, bh = rate(byz); sn, ss, sh = rate(stock)
     br, sr = bn / bs, max(sn, 1) / ss                                             # stock count floored at one collection
     ok2b = br <= 2 * sr
-    print(f'(2b) Byzantine windows {bn} collections in {bs:.1f} s = {br:.3f}/s ({bh}/{len(byz)} windows); stock {sn} in {ss:.1f} s '
+    print(f'(2b) Byzantine windows {bn} blocking collections in {bs:.1f} s = {br:.3f}/s ({bh}/{len(byz)} windows); stock {sn} in {ss:.1f} s '
           f'= {sn / ss:.3f}/s, floored {sr:.3f}/s ({sh}/{len(stock)} windows): ratio {br / sr:.2f}, limit 2 -> {"PASS" if ok2b else "FAIL"}')
     verdicts = []
     for i in byz:

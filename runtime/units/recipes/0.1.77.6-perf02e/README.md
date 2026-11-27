@@ -76,6 +76,10 @@ no check or identity uses it.
 1. Every Byzantine placement-window frame that holds no collection: at most 100 ms.
 2. A window frame that holds a collection passes when (a) it is at most 100 ms after subtracting that run's own GC
    cost, and (b) collections land in Byzantine windows at most twice as often as in stock windows of the same run.
+   **Amended by the lead 2026-11-27** after the collector-mode row of S1 run-20261127-172740 read `mode=Enabled
+   incremental=true slice_ns=3000000`: (b) counts only collections in frames over 50 ms, the blocking ones the player
+   feels; with incremental GC confirmed, a collection inside a frame under 50 ms costs the player nothing visible
+   (14 of the 17 placement-phase collections of that run).
 3. Backstop: no frame over 150 ms, collection or not: every Byzantine placement-window frame, and (lead amendment,
    2026-11-27) every other frame of the placement phase (stock windows and between windows) that holds any of our
    rows. A frame over 150 ms outside the Byzantine windows with none of our rows is reported, not counted.
@@ -104,15 +108,18 @@ Inputs are the BepInEx log events of source `Byzantine units`, read uncapped (no
   row. Neither present (Units absent, older, or not loaded): the GC parts are INCOMPLETE with that reason, and every
   frame over 100 ms is judged by (1) alone; never PASS on missing evidence.
 - **Our work in a frame:** frame-phase rows of ByzantineUnits/ByzantinePreview with stage `driver-panel`,
-  `driver-refresh`, `driver-late`, `driver-menu`, `hook-covered`, `place-call` or `place-native` and `elapsed_ms` >= 2,
+  `driver-refresh`, `driver-late`, `driver-menu`, `hook-covered`, `place-call`, `place-native`, and from Units 0.1.77.7
+  `tab-click` (detail `tab=byzantine` or `tab=stock`) and `tab-native` (inside the Byzantine one), with `elapsed_ms` >= 2,
   assigned to their `frame` field, except `hook-covered`, which belongs to its `paint_frame`.
 - **Run GC cost:** median of max(dt_ms, sw_ms) over harness long frames (over 50 ms, any window incl. -1) between the
   first window open and the last window close that hold a GC row and none of our work rows. None: (2a) is
   INCOMPLETE for each frame that needs it ("GC cost not measurable in this run").
-- **(2b):** Byzantine rate = collections (sum of gen2 deltas) in Byzantine windows / sum of their `window_s`; stock
-  rate the same over stock windows, with the stock count floored at one collection (twice a zero rate is zero; the
-  floor keeps one collection from failing a run on its own). Pass when Byzantine rate <= 2 x stock rate. Report both
-  rates and the windows holding a collection.
+- **(2b), as amended:** count only GC rows matched to a harness long-frame record (max(dt_ms, sw_ms) over 50 ms, the
+  harness's own long-frame threshold), each in the window of that record (`window`). Byzantine rate = those
+  collections (sum of gen2 deltas) in Byzantine windows / sum of their `window_s`; stock rate the same over stock
+  windows, with the stock count floored at one collection (twice a zero rate is zero; the floor keeps one collection
+  from failing a run on its own). Pass when Byzantine rate <= 2 x stock rate. Report both rates, the windows holding
+  such a collection, and the all-collection rates for reference.
 - **Placement phase:** from the first window open to the last window close (`start_utc` + `window_s`).
 - **Our rows for (3) outside the Byzantine windows:** the work rows above; `alloc-frame` rows of ByzantineUnits
   (written at FrameBegin of frame F for heap growth during F-1, like the GC row, so assigned to F-1); and any
@@ -125,10 +132,11 @@ Inputs are the BepInEx log events of source `Byzantine units`, read uncapped (no
 - **Verdict per other placement-phase frame over 150 ms:** any of our rows in it -> FAIL (3), naming the rows; none ->
   reported only.
 
-Reference implementation and test vectors: [`gc_acceptance_dryrun.py`](gc_acceptance_dryrun.py) on run-153351
-([`gc-acceptance-153351.txt`](gc-acceptance-153351.txt): #50 INCOMPLETE (2a), no GC-only frame; #67 FAIL (1); (2b)
-1.108/s vs 0.166/s, 6.67x) and run-163333 ([`gc-acceptance-163333.txt`](gc-acceptance-163333.txt): GC cost 89.2 ms
-from one frame; #42 146.1 - 89.2 = 56.9 ms passes (2a) and (3) but fails (2b), 0.852/s vs 0.166/s, 5.13x; frame
+Reference implementation and test vectors (amended rule): [`gc_acceptance_dryrun.py`](gc_acceptance_dryrun.py) on
+run-153351 ([`gc-acceptance-153351.txt`](gc-acceptance-153351.txt): #50 INCOMPLETE (2a), no GC-only frame; #67 FAIL
+(1); (2b) 3 blocking collections in 23.5 s = 0.128/s vs floored 0.055/s, 2.31x, FAIL), run-163333
+([`gc-acceptance-163333.txt`](gc-acceptance-163333.txt): GC cost 89.2 ms from one frame; #42 146.1 - 89.2 = 56.9 ms
+passes (2a) and (3) but fails (2b), 0.213/s vs 0.055/s, 3.85x; frame
 5641 between windows 29 and 30, 178.8 ms with a GC, 30.4 ms Units driver-refresh, 4.5 ms Preview driver-menu and
 Units/Heraldry capture rows, FAIL (3)). PERF-02d therefore still FAILs under the accepted rule; PERF-02e targets (2b),
 and frame 5641's page work is the same first-use upload path.
@@ -162,7 +170,7 @@ row reads `mode=Enabled incremental=true slice_ns=3000000`: the incremental coll
 |---|---|---|
 | (1) | FAIL | #49 Cataphract 108.7 ms, no collection in that frame |
 | (2a) | - | no window frame over 100 ms holds a collection; run GC cost 52.5 ms (one GC-only frame) |
-| (2b) | FAIL | Byzantine windows 12 collections in 23.5 s = 0.511/s, stock 3 in 18.1 s = 0.166/s: 3.07x (02d 5.13x) |
+| (2b) | PASS (amended) | blocking collections: Byzantine windows 2 in 23.5 s = 0.085/s, stock 0 in 18.1 s, floored 0.055/s: 1.54x. Before the amendment (all collections): 12 = 0.511/s vs 3 = 0.166/s, 3.07x (02d 5.13x) |
 | (3) | FAIL | frame 5627, 243.1 ms between windows 29 and 30, with Preview rows (8.9 ms) |
 
 **#49, frame 8420:** Units first-use step for Cataphract page0_m 26.2 ms (upload 23.1 ms); CataphractTest's own
@@ -184,3 +192,9 @@ native `hud.SetupNewBuildScreen(20)` and the page transition; not covered by a f
 plugin's probe runs in the same frame (two native unit creates and an exception), and a collection runs (heap 940
 MiB). Our logged rows: Preview driver-menu 4.5 ms and hook-covered 4.4 ms. 02d's frame 5641 (178.8 ms) is the same
 transition.
+
+After the lead's decisions (2026-11-27): (2b) amended as above, now PASS on run-172740 ([`gc-acceptance-172740.txt`](
+gc-acceptance-172740.txt)); #49 is CataphractTest's work and recorded as ISSUES CAT-PERF-01 for its owner (no change
+to its loading code by Claude); frame 5627 gets tab-click rows in Units 0.1.77.7
+([`../0.1.77.7-tabclick/README.md`](../0.1.77.7-tabclick/README.md)) and a stock-tab click baseline in S1. Left for
+PERF-02: (1) #49 (CAT-PERF-01) and (3) frame 5627.

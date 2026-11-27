@@ -4,7 +4,7 @@ collections in the placement phase: 17 (17 gc rows); 3 of the rows fall in a fra
    frame   8357 window  48 units      55.9 ms  heap 1030 MiB  our rows: Units:driver-refresh 49.6, Units:hook-covered 26.9
    frame  10032 window  60 units      52.5 ms  heap 1039 MiB  our rows: none (GC-only)
 run GC cost (median GC-only frame over 50 ms in the placement phase): 52.5 ms from 1 frame(s)
-(2b) Byzantine windows 12 collections in 23.5 s = 0.511/s (12/39 windows); stock 3 in 18.1 s = 0.166/s, floored 0.166/s (3/30 windows): ratio 3.07, limit 2 -> FAIL
+(2b) Byzantine windows 2 blocking collections in 23.5 s = 0.085/s (2/39 windows); stock 0 in 18.1 s = 0.000/s, floored 0.055/s (0/30 windows): ratio 1.54, limit 2 -> PASS
    #49 Cataphract frame 108.7 ms: FAIL (1) no collection in this frame
    frame 5627 between windows 243.1 ms: FAIL (3) over 150 ms with our rows; our rows: Preview:driver-menu 4.5, Preview:hook-covered 4.4
 PERF-02 frames: FAIL

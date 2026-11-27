@@ -1,0 +1,46 @@
+[
+  {
+    "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+    "source": "units/ByzantineUnits.dll",
+    "sha256": "85BDCCDA733D20DC21C2F64C2382A7EE0E8DA4240AE788CAEC86C94B4B4BC24A",
+    "sourceCommit": "b423a36ec0889756764d6b1fff5fd97db3df0bec",
+    "version": "0.1.77.7",
+    "buildProperties": {
+      "HeraldryReferencePath": {
+        "value": "C:/Users/danjo/source/repos/shcde-byzantine-mod/_work/voice-apishared-20261126/inputs/ByzantineTeamHeraldry.dll",
+        "sha256": "15F73A3D7FF677D1F002E0B8DECD5F60B992807677A4C9E0C88FEB3C9D8309FE"
+      }
+    },
+    "replaces": "3597DEEE169E8C03A6431E7DBF984C5E51A3DCEC7A2CA343078EC1890D5197A5"
+  },
+  {
+    "target": "BepInEx/plugins/ByzantineUnits/info.json",
+    "source": "units/info.json",
+    "sha256": "FB932C1D29B740D0B668E2802D64D81F9F2B374FEAF9CCF98957EDFDB9CF9905",
+    "sourceCommit": "b423a36ec0889756764d6b1fff5fd97db3df0bec",
+    "version": "0.1.77.7",
+    "buildProperties": {
+      "HeraldryReferencePath": {
+        "value": "C:/Users/danjo/source/repos/shcde-byzantine-mod/_work/voice-apishared-20261126/inputs/ByzantineTeamHeraldry.dll",
+        "sha256": "15F73A3D7FF677D1F002E0B8DECD5F60B992807677A4C9E0C88FEB3C9D8309FE"
+      }
+    },
+    "replaces": "77696A14890218B5A78C1E54237CD330BA65A4A2CECD8A2FFD06C38E57BFC839"
+  },
+  {
+    "target": "BepInEx/plugins/ByzantineCataphractTest/ByzantineCataphractTest.dll",
+    "source": "cataphract/ByzantineCataphractTest.dll",
+    "sha256": "0DAE5BBD088E21E50A66D718E3C0BFD97DCB4F3D19D6D78CCC02C2ED722613AC",
+    "sourceCommit": "635ab2ac7405701a96057c76ee3a100eb43dd1a0",
+    "version": "0.1.1.7",
+    "replaces": "B69EB308CE66DD65E002E56020C85A076E79DEC045CABF143C98F2E00FD748B8"
+  },
+  {
+    "target": "BepInEx/plugins/ByzantineCataphractTest/info.json",
+    "source": "cataphract/info.json",
+    "sha256": "B7730326CFD184629483F7976C233172EB552EE83E6FE64C40692AC8C56D71C7",
+    "sourceCommit": "635ab2ac7405701a96057c76ee3a100eb43dd1a0",
+    "version": "0.1.1.7",
+    "replaces": "A3DE6C93CDD841328133A5447564B2F55BF0235FBF6F4BFEED1BE04D743325E0"
+  }
+]
