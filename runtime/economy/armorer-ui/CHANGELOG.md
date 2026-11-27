@@ -12,9 +12,14 @@ Needs Byzantine Medium goods 0.1.3, which adds this DLL's hash to its exact Armo
 
 - New `[SharedStorage] Enabled` (default `false`), read once at game start. Off, or on with an APIShared
   that lacks NativeStorage (installed 0.73.4), the private 0.2.5 economy runs as before: same three
-  native detours, same raw `ByzantineMediumEconomy` handler and MED2 schema 1 bytes. Shared mode is
-  reached only through `SharedStorageProbe` (reflection by name) and `MediumSharedBoot` (NoInlining entry
-  points); the built IL is scanned so that no other type names an APIShared type.
+  native detours, same raw `ByzantineMediumEconomy` handler and MED2 schema 1 bytes.
+  `ByzantineArmorerUI.dll` references no APIShared assembly (AbiCheck PASS on the installed 0.73.4).
+  Shared mode lives in a new satellite, `ByzantineArmorerUI.SharedStorage.dll`
+  (runtime/economy/armorer-ui-shared), loaded by file name only after `SharedStorageProbe` (reflection by
+  name) finds a capable APIShared; it is installed only together with an APIShared release that has
+  NativeStorage. Without it, flag on logs `reason=shared-assembly-absent` and runs privately. A first
+  build with the shared types inside the main DLL was BROKEN for AbiCheck on 0.73.4 (42 unresolved
+  references, all inside those types), which the installer and the in-game ABI guard both refuse.
 - On with a capable, Ready APIShared: rack stock lives in APIShared NativeStorage (good `medium-armor`,
   Armory pool); 0xC6EA0 and 0xC6FC0 are not detoured (APIShared owns them) and the OnAdd capacity
   branch is skipped; the worker detour 0x13CF30 and the Armory display 0xAF210 stay. Deposits and
@@ -34,7 +39,7 @@ Needs Byzantine Medium goods 0.1.3, which adds this DLL's hash to its exact Armo
   private startup line is otherwise unchanged ("Medium economy ready: pinned native worker/capacity
   hooks; ...").
 - Checks: armorer-ui-checks unchanged suites (37, 4968, 4520, 4989, 17474, 60) plus archive and private
-  load 2420, capability probe 3 (develop d2c9e9f capable, official 0.73.4 not), JIT isolation 4. New
+  load 2420, capability probe 3 (develop d2c9e9f capable, official 0.73.4 not), assembly isolation 7. New
   armorer-ui-controller-checks: 565 checks over APIShared develop's real NativeStorage state, exchange,
   batch, import and loss reconciliation and its real save registry, critical participant and record
   codec, including legacy -> shared -> legacy byte-equal after deposits, recruitment and trades, a

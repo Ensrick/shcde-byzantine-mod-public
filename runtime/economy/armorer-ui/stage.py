@@ -4,10 +4,13 @@
         --apishared-dir <APIShared.dll + APIShared.Content.dll with NativeStorage>
         [--apishared-incapable <APIShared 0.73.4 pair>]
 
-Since 0.2.6 the shared-storage path (JIT-isolated) compiles against an APIShared pair with NativeStorage;
---apishared-dir names it (until such a release is installed the game's own folder lacks the types). Its
-SHA-256s are recorded. armorer-ui-checks also runs the capability probe against both pairs and the IL
-isolation scan on the built DLL; armorer-ui-controller-checks runs the shared store over that pair.
+Since 0.2.6 ByzantineArmorerUI.dll references no APIShared assembly; the shared-storage path is the satellite
+ByzantineArmorerUI.SharedStorage.dll (runtime/economy/armorer-ui-shared), compiled against an APIShared pair
+with NativeStorage named by --apishared-dir (SHA-256s recorded). bundle/ holds the plugin as usual;
+shared-bundle/ holds the satellite, to be installed only together with an APIShared release that has
+NativeStorage (its AbiCheck here binds against --apishared-dir, recorded, not a gate on today's install).
+armorer-ui-checks runs the capability probe against both pairs and the assembly isolation scan on both
+DLLs; armorer-ui-controller-checks runs the shared store over the pair.
 
 Exports the commit into <out>/export (git archive), builds it with the flags of
 tools/abi/build_plugin_from_commit.py (same bytes; nothing is deleted afterwards), runs
@@ -28,6 +31,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 PROJECT = "runtime/economy/ByzantineArmorerUI.csproj"
+SATELLITE = "runtime/economy/armorer-ui-shared/ByzantineArmorerUI.SharedStorage.csproj"
 CHECKS = "runtime/economy/armorer-ui-checks/ArmorerUIChecks.csproj"
 CONTROLLER = "runtime/economy/armorer-ui-controller-checks/MediumControllerChecks.csproj"
 TARGET = "BepInEx/plugins/ByzantineArmorerUI/"
@@ -77,15 +81,26 @@ def main():
     built = run(["dotnet", "build", export / PROJECT, "-c", "Release", "-nologo", "-v", "q", "--no-incremental",
                  "-p:SourceRevisionId=" + commit, "-p:ContinuousIntegrationBuild=true",
                  "-p:EnableSourceLink=false", "-p:EnableSourceControlManagerQueries=false",
-                 "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + game.as_posix(), "-p:ApiSharedDir=" + str(apishared)])
+                 "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + game.as_posix()])
+    main_dll = export / "runtime/economy/bin/Release/net481/ByzantineArmorerUI.dll"
+    run(["dotnet", "build", export / SATELLITE, "-c", "Release", "-nologo", "-v", "q", "--no-incremental",
+         "-p:SourceRevisionId=" + commit, "-p:ContinuousIntegrationBuild=true",
+         "-p:EnableSourceLink=false", "-p:EnableSourceControlManagerQueries=false",
+         "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + game.as_posix(),
+         "-p:ApiSharedDir=" + str(apishared), "-p:ArmorerDll=" + str(main_dll)])
     bundle.mkdir()
-    shutil.copy2(export / "runtime/economy/bin/Release/net481/ByzantineArmorerUI.dll", bundle / "ByzantineArmorerUI.dll")
+    shutil.copy2(main_dll, bundle / "ByzantineArmorerUI.dll")
+    shared_bundle = out / "shared-bundle"
+    shared_bundle.mkdir()
+    satellite = shared_bundle / "ByzantineArmorerUI.SharedStorage.dll"
+    shutil.copy2(export / "runtime/economy/armorer-ui-shared/bin/Release/net481/ByzantineArmorerUI.SharedStorage.dll", satellite)
     info = subprocess.run(["git", "show", commit + ":runtime/economy/armorer-ui/info.json"], cwd=REPO,
                           capture_output=True, check=True).stdout
     (bundle / "info.json").write_bytes(info)
     version = json.loads(info.decode("utf-8"))["Version"]
     checks = run(["dotnet", "run", "-c", "Release", "--project", export / CHECKS, "--",
-                  "--plugin", bundle / "ByzantineArmorerUI.dll", "--apishared-capable", apishared, "--apishared-incapable", incapable])
+                  "--plugin", bundle / "ByzantineArmorerUI.dll", "--satellite", satellite,
+                  "--apishared-capable", apishared, "--apishared-incapable", incapable])
     run(["dotnet", "build", export / CONTROLLER, "-c", "Release", "-nologo", "-v", "q", "-p:ApiSharedDir=" + str(apishared)])
     controller = run(["dotnet", export / "runtime/economy/armorer-ui-controller-checks/bin/Release/net9.0/APISharedTests.dll"])
     checks = checks + "\n" + controller
@@ -97,15 +112,24 @@ def main():
             row["replaces"] = before[target]
         rows.append(row)
     (bundle / "new-files.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    shared_target = TARGET + satellite.name
+    shared_rows = [{"target": shared_target, "source": satellite.name, "sha256": sha(satellite), "sourceCommit": commit, "version": version}]
+    if (game / shared_target).exists():
+        shared_rows[0]["replaces"] = sha(game / shared_target)
+    (shared_bundle / "new-files.json").write_text(json.dumps(shared_rows, indent=2) + "\n", encoding="utf-8")
     abicheck = REPO / "tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll"
     dll = bundle / "ByzantineArmorerUI.dll"
     candidate_abi = run(["dotnet", abicheck, "--game", game, "--env", dll, "--plugin", dll, "--native", "--quiet"])
     whole_abi = run(["dotnet", abicheck, "--game", game, "--env", dll, "--native", "--quiet"])
+    satellite_abi = run(["dotnet", abicheck, "--game", game, "--env", dll, "--env", satellite, "--env", apishared / "APIShared.dll",
+                         "--env", apishared / "APIShared.Content.dll", "--plugin", satellite, "--quiet"])
     if before != {t: sha(game / t) for t in targets if (game / t).exists()}:
         raise SystemExit("The installed Armorer changed during staging; keep this stage and restage.")
     (out / "plan.json").write_text(json.dumps({
         "schema": "armorer_ui_stage/1", "state": "PROPOSED", "plugin": "ByzantineArmorerUI", "version": version,
         "sourceCommit": commit, "replaces": before, "files": rows, "apisharedReferences": reference,
+        "sharedBundle": {"files": shared_rows, "abiWithReferencePair": satellite_abi.splitlines()[-1],
+                         "install": "only together with an APIShared release that provides NativeStorage"},
         "currency": json.loads((out / "currency.json").read_text(encoding="utf-8-sig")),
         "checks": checks.splitlines(), "candidateAbi": candidate_abi.splitlines()[-1],
         "wholeInstallAbi": whole_abi.splitlines()[-1], "gameWritten": False,

@@ -10,8 +10,9 @@ using UnityEngine;
 namespace ByzantineArmorerUI
 {
     // No dependency on APIShared_Serp is declared: a soft dependency would reorder the author's plugins
-    // (runtime/selftest SelfTestPlugin.cs ORDER note). APIShared_Serp already sorts before this GUID, and
-    // the shared path is reached only through SharedStorageProbe (strings) and MediumSharedBoot.
+    // (runtime/selftest SelfTestPlugin.cs ORDER note). APIShared_Serp already sorts before this GUID. This
+    // assembly names no APIShared type; the shared path is the satellite ByzantineArmorerUI.SharedStorage.dll,
+    // loaded by SharedStorageAssembly only after SharedStorageProbe (by name) finds a capable APIShared.
     [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.6")]
     [BepInDependency("000shcdese")]
     public sealed class Plugin : BaseUnityPlugin
@@ -30,6 +31,7 @@ namespace ByzantineArmorerUI
         private static SharedStorageCapability capability;
         private static MediumEvidence evidence;
         private static object sharedClient;
+        private static SharedStorageAssembly sharedAssembly;
         private static string ownerReason = "flag-off";
         private static SynchronizationContext unityContext;
         private static int unityThread;
@@ -49,10 +51,12 @@ namespace ByzantineArmorerUI
                 capability = SharedStorageProbe.Probe();
                 unityContext = SynchronizationContext.Current;
                 unityThread = Thread.CurrentThread.ManagedThreadId;
-                if (capability.Capable && unityContext != null)
+                string satellite = "apishared-incapable";
+                if (capability.Capable && unityContext != null) sharedAssembly = SharedStorageAssembly.TryLoad(directory, out satellite);
+                if (sharedAssembly != null)
                 {
                     // Both readiness callbacks may run on a publisher thread; start on the Unity thread.
-                    MediumSharedBoot.WhenReady(Guid, (client, ready) => Post(() => {
+                    sharedAssembly.WhenReady(Guid, (client, ready) => Post(() => {
                         sharedResolved = true;
                         sharedClient = ready ? client : null;
                         if (!ready) ownerReason = "apishared-not-ready";
@@ -61,7 +65,7 @@ namespace ByzantineArmorerUI
                     CrusaderLibrary.Instance.LibraryLoaded += context => Post(() => { libraryContext = context; StartWhenReady(); });
                     return;
                 }
-                ownerReason = capability.Capable ? "unity-context-unavailable" : "apishared-incapable";
+                ownerReason = !capability.Capable ? "apishared-incapable" : unityContext == null ? "unity-context-unavailable" : satellite;
             }
             CrusaderLibrary.Instance.LibraryLoaded += context => StartPanel(context.ModuleHandle, context.Memory);
         }
@@ -95,7 +99,8 @@ namespace ByzantineArmorerUI
                 ArmorerStartup.Run(parts, image, failure => log.LogError("Armorer UI rollback step failed: " + failure));
                 rackRoute = parts.RackRoute;
                 evidence.Line("profile", "subject=medium-storage phase=startup owner=" + (shared ? "shared" : "private") + " reason=" + ownerReason +
-                    " flag=" + sharedFlag + " apishared=" + (sharedFlag ? capability.Version : "unprobed") + " probe=" + (sharedFlag ? capability.Detail : "none"), false);
+                    " flag=" + sharedFlag + " apishared=" + (sharedFlag ? capability.Version : "unprobed") + " probe=" + (sharedFlag ? capability.Detail : "none") +
+                    (sharedAssembly != null ? " satellite_sha256=" + sharedAssembly.Sha256 : ""), false);
                 log.LogInfo("Armorer native GUI ready: Heavy/Medium production, native market controls, saved batches and Armory stock.");
             }
             catch (Exception ex)
@@ -126,8 +131,8 @@ namespace ByzantineArmorerUI
             {
                 var options = new MediumStorageOptions { Flag = sharedFlag, Reason = ownerReason, Evidence = evidence,
                     ExportDirectory = Path.Combine(directory, "legacy-exports") };
-                object shared = client;
-                if (shared != null) options.Shared = host => MediumSharedBoot.Start(shared, host);
+                object shared = client; SharedStorageAssembly assembly = sharedAssembly;
+                if (shared != null) options.Shared = host => assembly.Start(shared, host);
                 return economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image, options);
             }
             public void BindRecruitment() => MediumRecruitmentApi.Bind(economy.RecruitmentStock, economy.ConsumeReserved);

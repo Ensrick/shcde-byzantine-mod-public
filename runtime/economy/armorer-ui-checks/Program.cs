@@ -9,7 +9,8 @@ internal static class Program
     private static void Check(bool result, string message)
     { if (!result) throw new Exception(message); checks++; }
     // Optional arguments (stage.py passes all three): --plugin <built ByzantineArmorerUI.dll>,
-    // --apishared-capable <dir with an APIShared NativeStorage pair>, --apishared-incapable <dir with APIShared 0.73.4>.
+    // --satellite <built ByzantineArmorerUI.SharedStorage.dll>, --apishared-capable <dir with an APIShared NativeStorage pair>,
+    // --apishared-incapable <dir with APIShared 0.73.4>.
     private static void Main(string[] args)
     {
         var store = new ArmorerSelection();
@@ -58,8 +59,8 @@ internal static class Program
         string plugin = Arg(args, "--plugin"), capable = Arg(args, "--apishared-capable"), incapable = Arg(args, "--apishared-incapable");
         if (capable != null && incapable != null) ProbeChecks.Run(capable, incapable);
         else Console.WriteLine("Medium capability probe checks skipped: pass --apishared-capable and --apishared-incapable.");
-        if (plugin != null) IlIsolationChecks.Run(plugin);
-        else Console.WriteLine("Medium JIT isolation checks skipped: pass --plugin <built ByzantineArmorerUI.dll>.");
+        if (plugin != null) IlIsolationChecks.Run(plugin, Arg(args, "--satellite"));
+        else Console.WriteLine("Medium assembly isolation checks skipped: pass --plugin <built ByzantineArmorerUI.dll> [--satellite <dll>].");
     }
     private static string Arg(string[] args, string name)
     { int i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }

@@ -124,13 +124,23 @@ Built and staged, not installed. Nothing changes for a player until `[SharedStor
 APIShared release with NativeStorage are both installed; on the installed APIShared 0.73.4 the flag-on
 process logs `owner=private reason=apishared-incapable` and runs the private economy.
 
-- **Files.** `SharedStorageProbe.cs` (capability by name), `SharedStoreContracts.cs` (APIShared-free
-  `ISharedMediumStore`, `IMediumSharedHost`), `MediumSharedStore.cs` (store, record callbacks, activation,
-  shadow), `MediumSharedBoot.cs` (NoInlining production entry points and the APIShared adapter),
-  `MediumArchive.cs` (APIShared envelope v1 reader with no APIShared type; private-process load),
-  `MediumEvidence.cs` (BZSTAT lines). `MediumState`'s seam gained `Free`, `TryChange` and `TryExchange`;
+- **Two assemblies.** `ByzantineArmorerUI.dll` references no APIShared assembly. The shared path is the
+  satellite `ByzantineArmorerUI.SharedStorage.dll` (`armorer-ui-shared/`, compiling `MediumSharedStore.cs`
+  and `MediumSharedBoot.cs`), loaded by `SharedStorageAssembly` with `Assembly.LoadFrom` and reached by
+  reflection. Reason: with the shared types inside the main DLL (first build of b1b12467) AbiCheck on the
+  installed APIShared 0.73.4 reported BROKEN, 42 unresolved references, all inside those types; the
+  installer refuses BROKEN candidates and the in-game ABI guard would log INCOMPATIBLE at every launch.
+  JIT isolation is not visible to either gate; assembly isolation is. The satellite is staged separately
+  and installed only together with an APIShared release that has NativeStorage (then it links: AbiCheck
+  PASS against the develop pair).
+- **Files.** `SharedStorageProbe.cs` (capability by name), `SharedStorageAssembly.cs` (satellite loader),
+  `SharedStoreContracts.cs` (APIShared-free `ISharedMediumStore`, `IMediumSharedHost`),
+  `MediumSharedStore.cs` (store, record callbacks, activation, shadow), `MediumSharedBoot.cs` (production
+  entry points and the APIShared adapter), `MediumArchive.cs` (APIShared envelope v1 reader with no
+  APIShared type; private-process load), `MediumEvidence.cs` (BZSTAT lines). `MediumState`'s seam gained `Free`, `TryChange` and `TryExchange`;
   the private store implements them with the 0.2.5 arithmetic (unchanged suites prove it).
-- **Process owner.** Flag off: no probe, private. Flag on: probe at Awake; capable -> wait on the Unity
+- **Process owner.** Flag off: no probe, private. Flag on: probe at Awake; capable and satellite present
+  (else `reason=shared-assembly-absent`, private) -> wait on the Unity
   thread for `ModApiClient.WhenReady` and `LibraryLoaded`; publication not Ready -> private with
   `reason=apishared-not-ready`, and a shared world loaded there stays passive (APIShared may hold it).
 - **Record.** Version 2, minimum reader 2, entries `med2` (MED2 schema 2), `legacy-med2` (LegacyReader

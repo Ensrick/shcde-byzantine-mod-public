@@ -9,10 +9,9 @@ using APIShared.Simulation;
 
 namespace ByzantineArmorerUI
 {
-    // Production entry points of the shared path. Reached only in a shared process ([SharedStorage]
-    // Enabled and SharedStorageProbe capable). Every entry is NoInlining and its signature names no
-    // APIShared type, so a private process never JITs a method that does (APIShared 0.73.4 has no
-    // NativeStorageClient). Registration order follows APIShared develop d2c9e9f: the versioned record,
+    // Production entry points of the shared path, in the satellite ByzantineArmorerUI.SharedStorage.dll.
+    // ByzantineArmorerUI.dll reaches them by reflection (SharedStorageAssembly) only in a shared process
+    // ([SharedStorage] Enabled and SharedStorageProbe capable); their signatures name no APIShared type. Registration order follows APIShared develop d2c9e9f: the versioned record,
     // then critical enrollment with RequiresNativeStorage, then the first TryRegisterGood
     // (src/Savegames/CriticalSaveClient.cs:20-38, src/Economy/Storage/NativeStorageContracts.cs:106-113).
     internal static class MediumSharedBoot
@@ -36,7 +35,7 @@ namespace ByzantineArmorerUI
             var store = new MediumSharedStore(host);
             if (!api.TryGetMissionLifecycle(out IMissionLifecycleCapability missions, out NativeCapabilityDiagnostic diagnostic))
                 throw new InvalidOperationException("Medium mission lifecycle unavailable: " + diagnostic);
-            var registration = new VersionedSaveDataRegistration(Plugin.Guid, MediumArchive.RecordId, MediumArchive.RecordVersion,
+            var registration = new VersionedSaveDataRegistration(MediumArchive.OwnerGuid, MediumArchive.RecordId, MediumArchive.RecordVersion,
                 MediumArchive.RecordVersion, new[] { MediumArchive.SharedEntry, MediumArchive.LegacyEntry, MediumArchive.Marker },
                 store.Capture, store.Loaded)
             {
@@ -58,7 +57,7 @@ namespace ByzantineArmorerUI
                 notice => { if (notice.IsBeforeInitialization) store.OnBeforeInitialization(notice.Context?.SessionId ?? 0); },
                 out diagnostic))
                 throw new InvalidOperationException("Medium lifecycle observer refused: " + diagnostic);
-            if (!SimulationTickEvents.TryRegister(Plugin.Guid, "medium-economy", tick => store.Tick(), out reason))
+            if (!SimulationTickEvents.TryRegister(MediumArchive.OwnerGuid, "medium-economy", tick => store.Tick(), out reason))
                 throw new InvalidOperationException("Medium simulation tick refused: " + reason);
             return store;
         }

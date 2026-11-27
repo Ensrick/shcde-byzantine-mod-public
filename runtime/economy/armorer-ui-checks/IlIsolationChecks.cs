@@ -9,17 +9,26 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 
-// Stage B2b JIT isolation, checked in the built plugin IL: only the shared-path types may name an
-// APIShared type (in a base type, interface, field, signature, local or IL operand). Every other type
-// may reach the shared path only through MediumSharedBoot methods whose signatures are APIShared-free,
-// so a private process on APIShared 0.73.4 (or none) never JITs or loads an APIShared type.
+// Stage B2b isolation, checked in the built IL. ByzantineArmorerUI.dll must not reference APIShared at all
+// (no assembly reference, no shared-path type; the scanner below also checks every base type, interface,
+// field, signature, local and IL operand), so AbiCheck and the in-game ABI guard pass on APIShared 0.73.4
+// or none. The satellite ByzantineArmorerUI.SharedStorage.dll holds exactly the shared-path types and its
+// two reflection entry points (MediumSharedBoot.WhenReady/Start) name no APIShared type.
 internal static class IlIsolationChecks
 {
     private static readonly string[] SharedTypes = { "MediumSharedStore", "ApiSharedMediumStorage", "IMediumStorageApi", "MediumSharedBoot" };
     private static int checks;
     private static void Check(bool value, string name) { if (!value) throw new Exception(name); checks++; }
 
-    internal static void Run(string dll)
+    internal static void Run(string dll, string satellite)
+    {
+        MainAssembly(dll);
+        if (satellite != null) Satellite(satellite);
+        Console.WriteLine($"Medium assembly isolation checks passed: {checks}. {Path.GetFileName(dll)} references no APIShared assembly" +
+            (satellite != null ? $"; {Path.GetFileName(satellite)} holds {string.Join("/", SharedTypes)} behind APIShared-free entry points." : "; satellite not checked."));
+    }
+
+    private static void MainAssembly(string dll)
     {
         using var stream = File.OpenRead(dll);
         using var pe = new PEReader(stream);
@@ -55,12 +64,27 @@ internal static class IlIsolationChecks
             }
             if (shared) sharedMentions += mentions; else privateTypes++;
         }
-        Check(violations.Count == 0, "APIShared reached outside the shared path: " + string.Join("; ", violations.Take(12)));
-        Check(sharedMentions > 20, "scanner sees the shared path's APIShared references (" + sharedMentions + ")");
-        Check(bootCalls >= 2, "private path reaches the shared path only through MediumSharedBoot (" + bootCalls + " calls)");
-        Check(scan.ApiSharedReferences >= 1, "plugin references APIShared");
-        Console.WriteLine($"Medium JIT isolation checks passed: {checks}. {privateTypes} types name no APIShared type; " +
-            $"{sharedMentions} APIShared references confined to {string.Join("/", SharedTypes)}; {bootCalls} boot calls ({Path.GetFileName(dll)}).");
+        Check(violations.Count == 0, "APIShared reached from the main assembly: " + string.Join("; ", violations.Take(12)));
+        Check(scan.ApiSharedReferences == 0, "the main assembly has no APIShared assembly reference");
+        Check(sharedMentions == 0 && bootCalls == 0, "no shared-path type or direct boot call is compiled into the main assembly");
+        Check(privateTypes > 40 && md.TypeDefinitions.Any(t => md.GetString(md.GetTypeDefinition(t).Name) == "SharedStorageAssembly"),
+            "the main assembly carries the reflection loader");
+    }
+
+    private static void Satellite(string dll)
+    {
+        using var stream = File.OpenRead(dll);
+        using var pe = new PEReader(stream);
+        MetadataReader md = pe.GetMetadataReader();
+        var scan = new Scanner(md);
+        var references = md.AssemblyReferences.Select(a => md.GetString(md.GetAssemblyReference(a).Name)).ToList();
+        Check(references.Contains("APIShared") && references.Contains("ByzantineArmorerUI"), "the satellite binds APIShared and the main assembly");
+        var top = md.TypeDefinitions.Select(md.GetTypeDefinition).Where(t => t.GetDeclaringType().IsNil && md.GetString(t.Namespace) == "ByzantineArmorerUI")
+            .Select(t => md.GetString(t.Name)).OrderBy(n => n).ToArray();
+        Check(top.SequenceEqual(SharedTypes.OrderBy(n => n)), "the satellite holds exactly the shared-path types: " + string.Join(",", top));
+        TypeDefinition boot = md.TypeDefinitions.Select(md.GetTypeDefinition).Single(t => md.GetString(t.Name) == "MediumSharedBoot");
+        var entries = boot.GetMethods().Select(md.GetMethodDefinition).Where(m => md.GetString(m.Name) == "WhenReady" || md.GetString(m.Name) == "Start").ToList();
+        Check(entries.Count == 2 && entries.All(m => !scan.SignatureMentions(m.Signature, false)), "the reflection entry points name no APIShared type");
     }
 
     private static readonly Dictionary<short, OperandType> Operands = typeof(OpCodes).GetFields(BindingFlags.Public | BindingFlags.Static)

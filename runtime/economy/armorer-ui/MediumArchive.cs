@@ -13,6 +13,7 @@ namespace ByzantineArmorerUI
     // Layout: APIShared d2c9e9f src/Savegames/VersionedSaveRecordCodec.cs:7-21 (envelope version 1).
     internal static class MediumArchive
     {
+        internal const string OwnerGuid = "ByzantineArmorerUI"; // Plugin.Guid
         internal const string RecordId = "ByzantineMediumEconomy", SharedEntry = "med2", LegacyEntry = "legacy-med2";
         internal const string Marker = "shared-storage-v2";
         internal const int RecordVersion = 2;
