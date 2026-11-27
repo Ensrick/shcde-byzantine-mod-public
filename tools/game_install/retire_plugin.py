@@ -1,4 +1,4 @@
-"""Retire an installed plugin folder without deleting it, or restore a retired one.
+"""Retire an installed plugin folder or loose plugin DLL without deleting it, or restore a retired one.
 
     py -3 tools/game_install/retire_plugin.py retire  --game <game> --plugin <folder> --reason "<why>" [--dry-run]
     py -3 tools/game_install/retire_plugin.py restore --game <game> --receipt <receipt.json>
@@ -38,6 +38,9 @@ def sha(path):
 
 
 def tree(root):
+    # A loose plugin DLL directly under BepInEx/plugins is a one-entry tree keyed '.'.
+    if root.is_file():
+        return {'.': sha(root)}
     return {p.relative_to(root).as_posix(): sha(p) for p in sorted(root.rglob('*')) if p.is_file()}
 
 
@@ -47,7 +50,7 @@ def others(game, skip):
     for top in ('BepInEx/plugins', 'BepInEx/config'):
         base = game / top
         for p in sorted(base.rglob('*')):
-            if p.is_file() and not (skip and skip in p.parents) and not p.name.endswith('.log'):
+            if p.is_file() and not (skip and (p == skip or skip in p.parents)) and not p.name.endswith('.log'):
                 rows[p.relative_to(game).as_posix()] = sha(p)
     return rows
 
@@ -80,7 +83,7 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('retire')
     r.add_argument('--game', type=Path, required=True)
-    r.add_argument('--plugin', required=True, help='folder name under BepInEx/plugins')
+    r.add_argument('--plugin', required=True, help='folder name, or loose DLL file name, directly under BepInEx/plugins')
     r.add_argument('--reason', required=True)
     r.add_argument('--dry-run', action='store_true')
     s = sub.add_parser('restore')
@@ -93,10 +96,10 @@ def main():
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
     if args.cmd == 'retire':
         if '/' in args.plugin or '\\' in args.plugin or args.plugin in ('', '.', '..'):
-            raise SystemExit('REFUSED: --plugin is a single folder name')
+            raise SystemExit('REFUSED: --plugin is a single folder or file name')
         src = game / 'BepInEx' / 'plugins' / args.plugin
         dst = game / 'BepInEx' / 'plugins_archive' / (args.plugin + '.retired.' + stamp)
-        if not src.is_dir():
+        if not src.exists():
             raise SystemExit('REFUSED: not installed: ' + str(src))
         files = tree(src)
         print('plan: move', src, '->', dst, '(' + str(len(files)) + ' files)')
@@ -109,7 +112,7 @@ def main():
         src = Path(receipt['archivedTo'])
         dst = Path(receipt['pluginDir'])
         files = receipt['files']
-        if not src.is_dir() or dst.exists():
+        if not src.exists() or dst.exists():
             raise SystemExit('REFUSED: archive missing or plugin folder already present')
         if tree(src) != files:
             raise SystemExit('REFUSED: archived files changed since retirement')
