@@ -74,3 +74,22 @@ compiles and passes both check suites against APIShared develop d2c9e9f (0.76.0)
 
 Open: the APIShared hold for Medium recruitment billing (APIShared issue #135) and an owner-retire contract
 for the flag-off case.
+
+## Progress and notes for stage B2 (2026-11-27)
+
+- B1 done in 67bd0ad9: `IMediumRackStore` / `PrivateRackStore`; MED2 schema 1 round-trip checks.
+- APIShared surface to use (develop d2c9e9f, `examples/ThirdPartyMod/NativeStorageExample.cs`):
+  `client.NativeStorage.TryRegisterGood("medium-armor", NativeStoragePool.Armory, out good, out reason)` once at
+  startup; `TryObserve(buildingId, out snapshot, out reason)` and `good.TryGetQuantity(snapshot, ...)` under the
+  engine monitor; `good.TryExchange(snapshot, sequence, quantity, goldDelta, out status, out reason)` (single
+  store; exact retry returns `AlreadyApplied`) and `TryExchangeBatch` for multi-Armory market lots;
+  `good.TryGetLastSequence` for the next positive Int64 sequence. A shared `Trade` must be one batch call with
+  the gold delta, not per-rack `Set` plus a separate gold write.
+- Reusable from Codex's 5bfa62b7 `MediumSharedStore.cs`: the `VersionedSaveData` registration with a
+  `LegacyReader` for the raw MED2 key, `CriticalSaves.TryEnroll(... RequiresNativeStorage = true)` before the
+  first `TryRegisterGood`, mission-lifecycle observers and `NativeStorageImportPlan` import. Its
+  `MediumState` actor schema 2 and the removal of the private economy are not taken.
+- Native sites: the private Armory detour 0xAF210 (MediumRackRoute.cs:33-44) is the documented conflict with
+  NativeStorage and is skipped in shared mode; the worker state-machine detour 0x13CF30 stays (production
+  remains private). Re-check every private detour against the APIShared develop install with AbiCheck and
+  the live-byte guards before any shared-mode build.
