@@ -78,3 +78,51 @@ for f in sorted(frames, key=lambda f: -f['dt_ms']):
 
 print('\n== all frames over the limit, self time by plugin/stage')
 for k, v in overall.most_common(15): print(f"   {k[0]:>8} {k[1]:<22} {v:7.1f} ms")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# PERF-02c gap report: for each Byzantine placement-window frame over the limit, the time no art-phase row covers
+# (rows of every plugin, by start time and duration), split into the part frame-phase rows cover (driver phases,
+# placement calls; GC collections are flagged, they have no duration) and the part nothing of ours explains.
+# hook-covered rows are per-frame totals without a position, so they are listed, not placed.
+def merge(intervals):
+    out = []
+    for a, b in sorted(intervals):
+        if out and a <= out[-1][1]: out[-1][1] = max(out[-1][1], b)
+        else: out.append([a, b])
+    return out
+
+
+def covered(gaps, intervals):
+    total = 0.0
+    for ga, gb in gaps:
+        for a, b in intervals:
+            total += max(0.0, min(gb, b) - max(ga, a))
+    return total
+
+
+print('\n== uncovered time in placement-window frames over the limit (needs PERF-02c frame-phase rows)')
+if not phases: print('   no frame-phase rows in this run (plugins before Units 0.1.77.4 / Preview 0.1.18.5)')
+print(f"{'window':<22} {'frame ms':>8} {'no art row':>10} {'pre-row':>8} {'by phases':>9} {'unexplained':>11}  phase rows (ms) / gc")
+for f in sorted(frames, key=lambda f: -f['dt_ms']):
+    if f['dt_ms'] <= limit or (f.get('window') if f.get('window') is not None else -1) < 0: continue
+    end = ts(f['frame_utc']); start = end - f['dt_ms'] / 1000.0
+    rows_in = [o for o in ops if start - 0.002 <= o['t'] <= end + 0.002]
+    art = merge([[max(0.0, (o['t'] - start) * 1000), min(f['dt_ms'], (o['t'] - start) * 1000 + o['ms'])] for o in rows_in])
+    gaps, cursor = [], 0.0
+    for a, b in art:
+        if a > cursor: gaps.append((cursor, a))
+        cursor = max(cursor, b)
+    if cursor < f['dt_ms']: gaps.append((cursor, f['dt_ms']))
+    free = sum(b - a for a, b in gaps)
+    mine = [o for o in rows_in if o['plugin'] in ('ByzantineUnits', 'ByzantinePreview')]
+    pre = ((min(o['t'] for o in mine) - start) * 1000) if mine else f['dt_ms']
+    ph_in = [p for p in phases if start - 0.002 <= p['t'] <= end + 0.002]
+    timed = [p for p in ph_in if p['stage'] not in ('gc', 'hook-covered')]
+    explained = covered(gaps, [((p['t'] - start) * 1000, (p['t'] - start) * 1000 + p['ms']) for p in timed])
+    gc = [p for p in phases if p['stage'] == 'gc' and start - 0.002 <= p['t'] <= end + 0.25]
+    hook = [p for p in phases if p['stage'] == 'hook-covered' and 0 <= p['t'] - start <= f['dt_ms'] / 1000 + 0.002]
+    names = ', '.join(f"{p['plugin'].replace('Byzantine', '')}:{p['stage']} {p['ms']:.1f}" for p in timed)
+    extra = (' | gc ' + '; '.join(p['detail'] for p in gc)) if gc else ''
+    extra += (' | hook-covered ' + ', '.join(f"{p['ms']:.1f} ({p['detail']})" for p in hook)) if hook else ''
+    label = f"#{f['window']} {f.get('label')}"
+    print(f"{label:<22} {f['dt_ms']:8.1f} {free:10.1f} {pre:8.1f} {explained:9.1f} {free - explained:11.1f}  {names or '-'}{extra}")

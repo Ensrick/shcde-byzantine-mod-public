@@ -37,8 +37,11 @@ BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=<phase start> event=frame
 | `gc` | Units | GC.CollectionCount(0/1/2) deltas and heap bytes, whenever a count moved since the last frame |
 
 `hook-covered` includes any realization already logged as art rows inside it. [`attribute.py`](attribute.py) now
-prints the frame-phase rows of each slow frame beside its art rows (not added to the art self time). What remains
-unlogged after these rows is outside the two plugins' Unity-thread code.
+prints the frame-phase rows of each slow frame beside its art rows (not added to the art self time), and ends with
+a gap report per failing placement-window frame: the time no art row covers, the pre-row time, the part the timed
+frame-phase rows cover, the unexplained rest, and any GC or hook-covered rows of that frame. What remains
+unexplained is outside the two plugins' Unity-thread code. [`test_attribute.py`](test_attribute.py) checks the
+parsing and the gap arithmetic on a synthetic run (`py -3 test_attribute.py`).
 
 ## (2) Heraldry standing files read once in the background (0.1.7.2)
 
