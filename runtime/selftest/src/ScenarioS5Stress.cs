@@ -13,17 +13,24 @@
 //      lords alive in slots 2..N+1.
 //   3. Records the engine's own limits (PlayState chimps/tribes/structs counts and limits, the SE unit record span)
 //      and a baseline window.
-//   4. Per plan step (500, 2000, 5000, 10000 military units in total over all players): caps the step at what the
-//      engine can represent (S5Pool), spawns the deficit with the SE dev API GameUnitManagerAPI.CreateUnitLocal around
-//      each player's lord (fewest military first; mix and tiles deterministic from the plan seed), reads every created
-//      unit back, settles, optionally runs a save + load cycle (stock pause, EditorDirector.SaveSaveGameOrMap into the
-//      run folder, the stock single-player load route, identity comparison), orders every harness unit toward a rally
-//      point near the map centre (tribe IssueMoveHereCommand; MoveToTile + r_AIState 101 only when the unit has no
-//      tribe, the installed plugins' pattern), then orders attacks on the next player's units (tribe AttackUnit) and
-//      lets the battle run. Every window records SE OnTick intervals (1 ms histogram), Director tick count, the game's
-//      own per-tick calculation time (Director.getAverageCalcTime/getHighestCalcTime after resetEngineTimer), Unity
-//      frame times, kills (SE OnUnitKilledByMelee/ByProjectile), unit creations outside harness calls, process/job
-//      memory and per-source Error/Fatal counts.
+//   4. Per plan step (500, 2000, 10000 military units in total over all players): caps the step at what the engine
+//      can represent (S5Pool), spawns the deficit with the SE dev API GameUnitManagerAPI.CreateUnitLocal (spawn_anchor
+//      "front": around one anchor per player on a ring of front_radius_tiles around the rally point, so the armies
+//      start near each other; "lord": around each lord; fewest military first; mix and tiles deterministic from the
+//      plan seed), reads every created unit back, waits until no spawned unit is AliveState NeedsInit (spawn_init_seconds)
+//      and only then judges the step, settles, optionally runs a save + load cycle (stock pause, EditorDirector.
+//      SaveSaveGameOrMap into the run folder, the stock single-player load route, identity comparison), orders every
+//      harness unit toward its meeting point beside the rally point (tribe IssueMoveHereCommand; MoveToTile + r_AIState
+//      101 only when the unit has no tribe, the installed plugins' pattern), then orders the attack (tribe SetStance
+//      Aggressive + AttackUnit on the next player's harness units; a unit without a tribe is routed to its target's tile)
+//      and lets the battle run. Every window records SE OnTick intervals (1 ms histogram; the save/load pause is
+//      excluded and reported as the cycle's ontick_gap_ms), Director tick count, the game's own per-tick calculation
+//      time (Director.getAverageCalcTime/getHighestCalcTime after resetEngineTimer), Unity frame times, kills (SE
+//      OnUnitKilledByMelee/ByProjectile, raised at the Pre phase only), deletes (OnUnitDelete, global id read at Pre),
+//      unit creations outside harness calls, process/job memory and per-source Error/Fatal counts; the move and battle
+//      windows also in battle_slice_seconds slices (kills per second, OnTick timing). Every harness unit is accounted
+//      for by global id (S5HarnessAccount: alive, NeedsInit, deleted after a melee/projectile kill or without one, or
+//      gone without a delete event).
 //   5. Before every step the memory it needs is projected from the growth measured since the baseline (S5Projection;
 //      the plan's prior per-unit figure until an executed step added enough units). A step that would not fit in the
 //      available RAM / commit headroom above the plan's soft floors, or within the job cap fraction, is not started and
@@ -70,17 +77,18 @@ namespace ByzantineSelfTest
         internal const string CheckAiEconomy = "S5 computer lords' economy observed";
         internal const string CheckAiRecruit = "S5 computer lords recruited military units";
         internal const string CheckResult = "S5 machine-readable result written";
-        internal static readonly string[] Expected = { CheckPlan, CheckStart, CheckLimits, CheckMove, CheckBattle, CheckAiEconomy, CheckResult };
+        internal const string CheckAccount = "S5 harness units accounted for (alive, or deleted with an observed delete event)";
+        internal static readonly string[] Expected = { CheckPlan, CheckStart, CheckLimits, CheckMove, CheckBattle, CheckAiEconomy, CheckAccount, CheckResult };
         internal static string StepCheck(int target) => $"S5 step {target}: military units spawned and alive";
         internal static string SaveCheck(int target) => $"S5 save after step {target} written";
         internal static string LoadCheck(int target) => $"S5 load after step {target}: unit identities conserved";
 
-        private const int MaxRefusalsPerPhase = 50, MaxConsecutiveSpawnFailures = 32;
+        private const int MaxRefusalsPerPhase = 50, MaxConsecutiveSpawnFailures = 32, FrontMarginTiles = 3, MaxEventLog = 500000;
         private const float FinishReserveSeconds = 45f;
 
         private enum Phase
         {
-            Plan, Start, WaitBriefing, WaitReady, Baseline, StepBegin, Spawn, Settle,
+            Plan, Start, WaitBriefing, WaitReady, Baseline, StepBegin, Spawn, SpawnInit, Settle,
             SavePause, Save, Load, PostLoadResume, PostLoad, MoveOrders, Move, BattleOrders, Battle, StepEnd, Final, Done
         }
 
@@ -97,7 +105,13 @@ namespace ByzantineSelfTest
             public double EngineAvgMs = -1, EngineMaxMs = -1;
             public int DirectorTicks = -1;
             public Dictionary<string, int[]> ErrorsStart;
+            public long StartTs;
+            public int KillStart, DeleteStart;
+            public S5SliceSeries Slices;
+            public S5SliceSeries.Slice SliceAt(long ts) => Slices?.At((ts - StartTs) / (double)Stopwatch.Frequency);
         }
+
+        private struct KillRecord { public uint Global; public bool Melee; public int VictimOwner, AttackerOwner; }
 
         private sealed class Census
         {
@@ -105,6 +119,7 @@ namespace ByzantineSelfTest
             public readonly int[] ByState = new int[8];
             public readonly Dictionary<int, int> Military = new Dictionary<int, int>(), Lords = new Dictionary<int, int>(), Other = new Dictionary<int, int>(), Harness = new Dictionary<int, int>();
             public readonly Dictionary<uint, int> IdByGlobal = new Dictionary<uint, int>();
+            public readonly HashSet<uint> Pending = new HashSet<uint>(), OtherState = new HashSet<uint>();
             public readonly List<S5UnitKey> Keys = new List<S5UnitKey>();
             public S5Obj ToObj(IList<int> players)
             {
@@ -118,7 +133,7 @@ namespace ByzantineSelfTest
 
         private sealed class SpawnQueue
         {
-            public int Player, Remaining, TileIndex, OnTile, ConsecutiveFailures;
+            public int Player, Remaining, TileIndex, OnTile, ConsecutiveFailures, AnchorX, AnchorY;
             public List<(int X, int Y, int H)> Tiles = new List<(int, int, int)>();
             public string StopReason;
         }
@@ -137,7 +152,9 @@ namespace ByzantineSelfTest
             public readonly Dictionary<int, int> SpawnedByPlayer = new Dictionary<int, int>();
             public readonly Dictionary<string, int> SpawnedByType = new Dictionary<string, int>(StringComparer.Ordinal);
             public int MoveTribeOrders, MoveTribeRefused, MovePluginOrders, MovePluginAccepted, MoveUnits;
-            public int AttackOrders, AttackRefused, AttackNoTribe;
+            public int AttackOrders, AttackRefused, AttackNoTribe, AttackStance, AttackStanceRefused, AttackRouteOrders, AttackRouteAccepted;
+            public readonly List<uint> Spawned = new List<uint>();
+            public double BattleKillsPerSecond = -1, BattlePeakSliceKillsPerSecond = -1, BattleTickP99 = -1, BattleTickMax = -1, BattleEngineMaxMs = -1;
             public double MovedFraction = -1;
             public int KillsMelee, KillsProjectile;
             public double PeakJobGiB, PeakWsGiB, PeakPrivateGiB, MinAvailGiB = double.MaxValue, MinCommitGiB = double.MaxValue;
@@ -166,7 +183,9 @@ namespace ByzantineSelfTest
         private int _recordSpan;
         private int _rallyX = 400, _rallyY = 400;
         private readonly Dictionary<int, (int X, int Y)> _targets = new Dictionary<int, (int, int)>();
-        private readonly Dictionary<uint, (int Owner, int Chimp)> _harness = new Dictionary<uint, (int, int)>();
+        private readonly Dictionary<uint, (int Owner, int Chimp, int Step)> _harness = new Dictionary<uint, (int, int, int)>();
+        private readonly List<(int X, int Y)> _anchors = new List<(int, int)>();
+        private readonly List<string> _battleNotes = new List<string>();
         private Census _census;
         private Window _window;
         private StepState _step;
@@ -203,7 +222,13 @@ namespace ByzantineSelfTest
         private bool _aborted;
 
         // Simulation thread state (lock _sync).
-        private long _lastTickTs;
+        private readonly S5TickGate _gate = new S5TickGate();
+        private readonly Dictionary<uint, string> _killedBy = new Dictionary<uint, string>();
+        private readonly HashSet<uint> _deletedGlobals = new HashSet<uint>();
+        private readonly Dictionary<uint, uint> _deletePre = new Dictionary<uint, uint>();
+        private readonly List<KillRecord> _kills = new List<KillRecord>();
+        private readonly List<uint> _deleteLog = new List<uint>();
+        private int _deletedWhilePaused;
         private long _events;
         private volatile bool _harnessSpawning;
         private int _mainThread;
@@ -224,21 +249,23 @@ namespace ByzantineSelfTest
             long ts = Stopwatch.GetTimestamp();
             lock (_sync)
             {
-                if (_lastTickTs != 0)
+                double? ms = _gate.Interval(ts, Stopwatch.Frequency);
+                var slice = _window?.SliceAt(ts);
+                if (ms.HasValue)
                 {
-                    double ms = (ts - _lastTickTs) * 1000.0 / Stopwatch.Frequency;
-                    _window?.Ticks.Add(ms);
-                    _step?.Ticks.Add(ms);
+                    _window?.Ticks.Add(ms.Value);
+                    slice?.Ticks.Add(ms.Value);
+                    _step?.Ticks.Add(ms.Value);
                 }
-                _lastTickTs = ts;
                 _events++;
                 if (_window != null) _window.Events++;
+                if (slice != null) slice.Events++;
             }
         }
 
         private void OnCreate(UnitCreateEventArgs a)
         {
-            if (a == null || a.Phase != EventHookPhase.Post) return;
+            if (a == null || !S5EventCounting.CountDetour(a.Phase.ToString())) return;
             bool harness = _harnessSpawning && Thread.CurrentThread.ManagedThreadId == _mainThread;
             if (harness) return;
             bool military = _plan != null && _plan.IsMilitary((int)a.UnitType);
@@ -250,22 +277,67 @@ namespace ByzantineSelfTest
             }
         }
 
+        /// <summary>Pre: the record still holds the unit, so its global id is read; Post (after the native delete): counted.</summary>
         private void OnDelete(UnitDeleteEventArgs a)
         {
-            if (a == null || a.Phase != EventHookPhase.Post) return;
-            lock (_sync) if (_window != null) _window.Deleted++;
+            if (a == null) return;
+            string phase = a.Phase.ToString();
+            if (S5EventCounting.ReadBeforeDetour(phase))
+            {
+                uint global = 0;
+                try { if (GameUnitManagerAPI.Instance.TryGetUnitById((int)a.UnitId, out GameUnit* g) && g != null) global = g->r_GlobalId; } catch { }
+                lock (_sync) _deletePre[a.UnitId] = global;
+                return;
+            }
+            if (!S5EventCounting.CountDetour(phase)) return;
+            long ts = Stopwatch.GetTimestamp();
+            lock (_sync)
+            {
+                if (_deletePre.TryGetValue(a.UnitId, out uint g0))
+                {
+                    _deletePre.Remove(a.UnitId);
+                    if (g0 != 0) { _deletedGlobals.Add(g0); if (_deleteLog.Count < MaxEventLog) _deleteLog.Add(g0); }
+                }
+                if (_gate.Paused) { _deletedWhilePaused++; return; }
+                if (_window != null) { _window.Deleted++; var s = _window.SliceAt(ts); if (s != null) s.Deleted++; }
+            }
         }
 
+        // SE 2.14.6 raises both kill events from context hooks at the Pre phase only (S5EventCounting).
         private void OnMelee(UnitKilledByMeleeEventArgs a)
         {
-            if (a == null || a.Phase != EventHookPhase.Post) return;
-            lock (_sync) { _totalKillsMelee++; if (_window != null) _window.KillsMelee++; }
+            if (a == null || !S5EventCounting.CountKill(a.Phase.ToString())) return;
+            RecordKill(a.AttackedUnitId, a.AttackingUnitId, true);
         }
 
         private void OnProjectile(UnitKilledByProjectileEventArgs a)
         {
-            if (a == null || a.Phase != EventHookPhase.Post) return;
-            lock (_sync) { _totalKillsProjectile++; if (_window != null) _window.KillsProjectile++; }
+            if (a == null || !S5EventCounting.CountKill(a.Phase.ToString())) return;
+            RecordKill(a.AttackedUnitId > 0 && a.AttackedUnitId <= int.MaxValue ? (int)a.AttackedUnitId : 0, 0, false);
+        }
+
+        private void RecordKill(int victimId, int attackerId, bool melee)
+        {
+            long ts = Stopwatch.GetTimestamp();
+            uint global = 0;
+            int victimOwner = -1, attackerOwner = -1;
+            try
+            {
+                var units = GameUnitManagerAPI.Instance;
+                if (victimId > 0 && units.TryGetUnitById(victimId, out GameUnit* v) && v != null) { global = v->r_GlobalId; victimOwner = v->r_ControllableForPlayerId; }
+                if (attackerId > 0 && units.TryGetUnitById(attackerId, out GameUnit* k) && k != null) attackerOwner = k->r_ControllableForPlayerId;
+            }
+            catch { }
+            lock (_sync)
+            {
+                if (melee) _totalKillsMelee++; else _totalKillsProjectile++;
+                if (global != 0 && !_killedBy.ContainsKey(global)) _killedBy[global] = melee ? "melee" : "projectile";
+                if (_kills.Count < MaxEventLog) _kills.Add(new KillRecord { Global = global, Melee = melee, VictimOwner = victimOwner, AttackerOwner = attackerOwner });
+                if (_window == null) return;
+                if (melee) _window.KillsMelee++; else _window.KillsProjectile++;
+                var s = _window.SliceAt(ts);
+                if (s != null) { if (melee) s.KillsMelee++; else s.KillsProjectile++; }
+            }
         }
 
         // ------------------------------------------------------------------ main thread
@@ -286,6 +358,7 @@ namespace ByzantineSelfTest
                     case Phase.Baseline: DoBaseline(now); break;
                     case Phase.StepBegin: DoStepBegin(now); break;
                     case Phase.Spawn: DoSpawn(now); break;
+                    case Phase.SpawnInit: DoSpawnInit(now); break;
                     case Phase.Settle: DoSettle(now); break;
                     case Phase.SavePause: DoSavePause(now); break;
                     case Phase.Save: DoSave(now); break;
@@ -380,8 +453,8 @@ namespace ByzantineSelfTest
                 .Add("max_players", _header.maxPlayers).Add("world_size", _header.world_size).Add("chimps_limit_header", _header.chimps_limit));
             Ev.Pass(CheckPlan, $"plan {PlanFile} sha256 {_planSha}: steps {string.Join("/", _plan.Steps)}{(_excludedSteps.Length > 0 ? $" (-S5MaxUnits {_run.Decision.S5MaxUnits} excludes {string.Join("/", _excludedSteps)})" : "")}, save+load after {(_plan.SaveLoadAfterSteps.Length == 0 ? "none" : string.Join("/", _plan.SaveLoadAfterSteps))}, seed {_plan.Seed}; {_opponents} computer opponents; map {Path.GetFileName(_mapPath)} sha256 {mapSha} (max players {_header.maxPlayers}, world {_header.world_size}, header chimps_limit {_header.chimps_limit}); installed Assembly-CSharp {Short(managed)}, CrusaderDE.dll {Short(native)}, SHCDESE.dll {Short(se)} (recorded, not pinned)");
             Ev.Bz("registry", false, "topic", "s5-writes", "writer", SelfTestPlugin.Guid,
-                "writes", "skirmish start (stock RestartSkirmishGame with a harness-built RestartSkirmishMapInfo; autosave 0, plan game speed); briefing Resume handler; GameUnitManagerAPI.CreateUnitLocal spawns; GameTribeManagerAPI.IssueMoveHereCommand/AttackUnit; GameUnitManagerAPI.MoveToTile + r_AIState=101 for a unit without a tribe; Director.SetPausedState around the save/load; Director.resetEngineTimer per window; save file in <run>/s5-saves; stock single-player load route",
-                "hook", "none (SE R3 events OnUnitCreate/OnUnitDelete/OnUnitKilledByMelee/OnUnitKilledByProjectile observed)");
+                "writes", "skirmish start (stock RestartSkirmishGame with a harness-built RestartSkirmishMapInfo; autosave 0, plan game speed); briefing Resume handler; GameUnitManagerAPI.CreateUnitLocal spawns (plan spawn_anchor); GameTribeManagerAPI.IssueMoveHereCommand/SetStance(Aggressive)/AttackUnit for tribes holding harness units; GameUnitManagerAPI.MoveToTile + r_AIState=101 for a unit without a tribe (move point, then its attack target's tile); Director.SetPausedState around the save/load; Director.resetEngineTimer per window; save file in <run>/s5-saves; stock single-player load route",
+                "hook", "none (SE R3 events observed: OnUnitCreate Post, OnUnitDelete Pre (global id) + Post (count), OnUnitKilledByMelee/ByProjectile Pre, the only phase SE 2.14.6 raises)");
             Subscribe();
             WriteResult();
             Go(Phase.Start, now);
@@ -553,9 +626,25 @@ namespace ByzantineSelfTest
                     if (TileProblem(tiles, tx, ty, out _) != null) { tx = _rallyX; ty = _rallyY; }
                     _targets[_players[k]] = (tx, ty);
                 }
+                _anchors.Clear();
+                if (_plan.FrontAnchor)
+                {
+                    var ring = S5Anchors.Front(_rallyX, _rallyY, _players.Count, _plan.FrontRadiusTiles);
+                    for (int k = 0; k < ring.Count; k++)
+                    {
+                        int ax = ring[k].X, ay = ring[k].Y;
+                        bool ok = false;
+                        for (int r = 0; r <= 8 && !ok; r++)
+                            foreach (var (x, y) in Ring(ring[k].X, ring[k].Y, r))
+                                if (TileProblem(tiles, x, y, out _) == null) { ax = x; ay = y; ok = true; break; }
+                        _anchors.Add((ax, ay));
+                    }
+                }
             }
             _result.Add("rally", new S5Obj().Add("found", found).Add("x", _rallyX).Add("y", _rallyY)
-                .Add("player_targets", _targets.OrderBy(kv => kv.Key).Select(kv => (object)new S5Obj().Add("player", kv.Key).Add("x", kv.Value.X).Add("y", kv.Value.Y)).ToList()));
+                .Add("player_targets", _targets.OrderBy(kv => kv.Key).Select(kv => (object)new S5Obj().Add("player", kv.Key).Add("x", kv.Value.X).Add("y", kv.Value.Y)).ToList())
+                .Add("spawn_anchor", _plan.SpawnAnchor).Add("front_radius_tiles", _plan.FrontRadiusTiles).Add("front_margin_tiles", FrontMarginTiles)
+                .Add("anchors", _anchors.Select((v, k) => (object)new S5Obj().Add("player", _players[k]).Add("x", v.X).Add("y", v.Y)).ToList()));
         }
 
         // ---- 3. baseline and limits
@@ -689,16 +778,24 @@ namespace ByzantineSelfTest
                 {
                     if (kv.Value <= 0) continue;
                     var q = new SpawnQueue { Player = kv.Key, Remaining = kv.Value };
-                    int cx = -1, cy = -1;
-                    int lord = players.GetLordUnitId(kv.Key);
-                    if (lord > 0 && units.IsValidId(lord) && units.TryGetUnitById(lord, out GameUnit* g) && g != null && g->r_AliveState != AliveState.None)
-                    { cx = g->r_CurrentTilePositionX; cy = g->r_CurrentTilePositionY; }
-                    else { var k = players.GetPlayerKeepPosition(kv.Key); cx = k.X; cy = k.Y; }
-                    if (cx <= 0 || cy <= 0) { q.StopReason = "no lord or keep position"; _queues.Add(q); continue; }
+                    int cx = -1, cy = -1, firstRing = 3;
+                    int idx = _players.IndexOf(kv.Key);
+                    bool front = _plan.FrontAnchor && idx >= 0 && idx < _anchors.Count;
+                    if (front) { cx = _anchors[idx].X; cy = _anchors[idx].Y; firstRing = 0; }
+                    else
+                    {
+                        int lord = players.GetLordUnitId(kv.Key);
+                        if (lord > 0 && units.IsValidId(lord) && units.TryGetUnitById(lord, out GameUnit* g) && g != null && g->r_AliveState != AliveState.None)
+                        { cx = g->r_CurrentTilePositionX; cy = g->r_CurrentTilePositionY; }
+                        else { var k = players.GetPlayerKeepPosition(kv.Key); cx = k.X; cy = k.Y; }
+                    }
+                    q.AnchorX = cx; q.AnchorY = cy;
+                    if (cx <= 0 || cy <= 0) { q.StopReason = front ? "no front anchor" : "no lord or keep position"; _queues.Add(q); continue; }
                     int need = (kv.Value + _plan.MaxUnitsPerSpawnTile - 1) / _plan.MaxUnitsPerSpawnTile;
-                    for (int r = 3; r <= _plan.SpawnRadiusTiles && q.Tiles.Count < need; r++)
+                    for (int r = firstRing; r <= _plan.SpawnRadiusTiles && q.Tiles.Count < need; r++)
                         foreach (var (x, y) in Ring(cx, cy, r))
                         {
+                            if (front && !S5Anchors.Owns(x, y, _anchors, idx, FrontMarginTiles)) continue;
                             if (TileProblem(tiles, x, y, out int h) == null) q.Tiles.Add((x, y, h));
                             if (q.Tiles.Count >= need) break;
                         }
@@ -741,7 +838,8 @@ namespace ByzantineSelfTest
                         else
                         {
                             _step.SpawnConfirmed++;
-                            _harness[g->r_GlobalId] = (q.Player, chimp);
+                            _harness[g->r_GlobalId] = (q.Player, chimp, _stepIndex);
+                            _step.Spawned.Add(g->r_GlobalId);
                             _step.SpawnedByPlayer[q.Player] = Get(_step.SpawnedByPlayer, q.Player) + 1;
                             string key = ((eChimps)chimp).ToString();
                             _step.SpawnedByType[key] = _step.SpawnedByType.TryGetValue(key, out int n) ? n + 1 : 1;
@@ -767,12 +865,27 @@ namespace ByzantineSelfTest
                 _step.Record.Add("spawn", new S5Obj().Add("calls", _step.SpawnCalls).Add("confirmed", _step.SpawnConfirmed).Add("failed", _step.SpawnFailed)
                     .Add("contradictions", _step.SpawnContradictions).Add("no_tile", _step.NoTile).Add("seconds", Math.Round(now - _phaseStart, 2))
                     .Add("by_player", Counts(_step.SpawnedByPlayer)).Add("by_type", Counts(_step.SpawnedByType))
-                    .Add("queues", _queues.Select(q => (object)new S5Obj().Add("player", q.Player).Add("left", q.Remaining).Add("tiles", q.Tiles.Count).Add("stop", q.StopReason)).ToList()));
+                    .Add("queues", _queues.Select(q => (object)new S5Obj().Add("player", q.Player).Add("anchor_x", q.AnchorX).Add("anchor_y", q.AnchorY).Add("left", q.Remaining).Add("tiles", q.Tiles.Count).Add("stop", q.StopReason)).ToList()));
                 _step.Record.Add("census_after_spawn", c.ToObj(_players));
-                JudgeStep(c);
-                StartWindow("settle", now);
-                Go(Phase.Settle, now, (float)_plan.SettleSeconds);
+                StartWindow("spawn-init", now);
+                Go(Phase.SpawnInit, now, 0.25f);
             }
+        }
+
+        /// <summary>The step is judged only when no unit it spawned is still AliveState NeedsInit (S5SpawnInit).</summary>
+        private void DoSpawnInit(float now)
+        {
+            var c = TakeCensus();
+            int pending = _step.Spawned.Count(c.Pending.Contains);
+            double waited = now - _phaseStart;
+            if (S5SpawnInit.State(pending, waited, _plan.SpawnInitSeconds) == S5AdmitKind.Wait) { _next = now + 0.25f; return; }
+            EndWindow(now, c, null);
+            _step.Record.Add("spawn_init", new S5Obj().Add("seconds", Math.Round(waited, 2)).Add("pending_at_end", pending).Add("timeout_seconds", _plan.SpawnInitSeconds)
+                .Add("rule", "judged once no unit of the step is AliveState NeedsInit; run-20261127-133339 judged right after the spawn calls and counted the NeedsInit records as not alive"));
+            _step.Record.Add("census_after_init", c.ToObj(_players));
+            JudgeStep(c, waited);
+            StartWindow("settle", now);
+            Go(Phase.Settle, now, (float)_plan.SettleSeconds);
         }
 
         private SpawnQueue NextQueue()
@@ -785,17 +898,35 @@ namespace ByzantineSelfTest
             return null;
         }
 
-        private void JudgeStep(Census c)
+        private void JudgeStep(Census c, double initSeconds)
         {
             string name = StepCheck(_step.Target);
-            string detail = $"military alive {c.MilitaryAlive} (plan allowlist, all players) after spawning; capped target {_step.Capped}{(_step.CapReason != null ? " (" + _step.CapReason + ")" : "")}; spawn calls {_step.SpawnCalls}, confirmed {_step.SpawnConfirmed}, refused {_step.SpawnFailed}, no tile {_step.NoTile}; harness units alive {c.HarnessAlive}; occupied records {c.Occupied}";
+            var a = Account(_step.Spawned, c);
+            _step.Record.Add("harness_account_after_init", a.ToObj());
+            string detail = $"this step's units, {initSeconds:0.0} s after the last spawn call: {a.Describe()}; military alive {c.MilitaryAlive} (plan allowlist, all players), capped target {_step.Capped}{(_step.CapReason != null ? " (" + _step.CapReason + ")" : "")}, deficit {_step.Deficit}; spawn calls {_step.SpawnCalls}, confirmed {_step.SpawnConfirmed}, refused {_step.SpawnFailed}, no tile {_step.NoTile}; occupied records {c.Occupied}";
             if (_step.SpawnContradictions > 0) Ev.Fail(name, $"{_step.SpawnContradictions} spawn call(s) returned a record with another owner or type; " + detail);
-            else if (c.MilitaryAlive >= _step.Capped) Ev.Pass(name, detail);
+            else if (a.Pending > 0) Ev.Fail(name, $"spawned units still AliveState NeedsInit after {_plan.SpawnInitSeconds:0} s; " + detail);
+            else if (a.Missing > 0) Ev.Fail(name, "spawned units left their records without an observed delete event (global ids " + string.Join(",", a.MissingExamples) + "); " + detail);
+            else if (_step.SpawnConfirmed >= _step.Deficit) Ev.Pass(name, detail);
             else
             {
                 var stops = _queues.Where(q => q.StopReason != null).Select(q => $"player {q.Player}: {q.StopReason}").ToList();
                 Ev.Skip(name, "target not reached: " + detail + (stops.Count > 0 ? "; " + string.Join("; ", stops) : ""));
             }
+        }
+
+        private S5HarnessAccount Account(IEnumerable<uint> globals, Census c)
+        {
+            Dictionary<uint, string> killed;
+            HashSet<uint> deleted;
+            lock (_sync) { killed = new Dictionary<uint, string>(_killedBy); deleted = new HashSet<uint>(_deletedGlobals); }
+            return S5HarnessAccount.Of(globals, g => c.IdByGlobal.ContainsKey(g), c.Pending.Contains, c.OtherState.Contains, deleted.Contains, g => killed.TryGetValue(g, out string k) ? k : null);
+        }
+
+        private void ResumeSim()
+        {
+            global::Director.instance.SetPausedState(false);
+            lock (_sync) _gate.Resume(Stopwatch.GetTimestamp());
         }
 
         private void DoSettle(float now)
@@ -814,6 +945,7 @@ namespace ByzantineSelfTest
                 else
                 {
                     _cycle = new S5Obj().Add("after_step", _step.Target);
+                    lock (_sync) { _gate.Pause(); _deletedWhilePaused = 0; }   // the pause gap is reported by the cycle, not in the OnTick histograms
                     global::Director.instance.SetPausedState(true);   // the stock pause; the in-game save request pauses the same way (KeyManager Save)
                     _savePauseEvents = SelfTestDriver.Ticks;
                     _savePauseQuietSince = now;
@@ -832,7 +964,7 @@ namespace ByzantineSelfTest
             if (SelfTestDriver.Ticks != _savePauseEvents) { _savePauseEvents = SelfTestDriver.Ticks; _savePauseQuietSince = now; }
             if (now - _phaseStart > 10f)
             {
-                global::Director.instance.SetPausedState(false);
+                ResumeSim();
                 SaveLoadSkipped("the simulation did not stop ticking within 10 s of the pause", true);
                 return;
             }
@@ -863,7 +995,7 @@ namespace ByzantineSelfTest
             if (!ok)
             {
                 Ev.Fail(SaveCheck(_step.Target), $"EditorDirector.SaveSaveGameOrMap({_savePath}) {(error != null ? "threw " + error : "wrote no new file")} in {sw.Elapsed.TotalMilliseconds:0} ms");
-                global::Director.instance.SetPausedState(false);
+                ResumeSim();
                 SaveLoadSkipped("the save was not written", false);
                 return;
             }
@@ -876,14 +1008,14 @@ namespace ByzantineSelfTest
             var director = global::Director.instance;
             if (director.MultiplayerGame)
             {
-                director.SetPausedState(false);
+                ResumeSim();
                 SaveLoadSkipped("Director.MultiplayerGame is true: the single-player load route (KeyManager/HUD_IngameMenu Load) is not available", false);
                 return;
             }
             var header = global::MapFileManager.Instance.GetFileInfoFromFileName(_savePath, _savePath, 0, false);
             if (header == null)
             {
-                director.SetPausedState(false);
+                ResumeSim();
                 Ev.Fail(LoadCheck(_step.Target), "the real header parser returned no header for the written save");
                 SaveLoadSkipped(null, false);
                 return;
@@ -938,7 +1070,7 @@ namespace ByzantineSelfTest
             string d = $"{cons.Before} live units before the save, {cons.After} after the load: missing {cons.Missing}, extra {cons.Extra}, owner/type changed {cons.Changed}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}" + (cons.Examples.Count > 0 ? "; e.g. " + string.Join(", ", cons.Examples.Take(5)) : "");
             if (cons.Verdict == S5ConservationVerdict.Mismatch || problem != null) Ev.Fail(name, d);
             else Ev.Pass(name, (cons.Verdict == S5ConservationVerdict.Exact ? "identical global ids, owners and types; " : "every difference is a missing unit within the observed kill events; ") + d);
-            global::Director.instance.SetPausedState(false);
+            ResumeSim();
             _resumeEvents = SelfTestDriver.Ticks;
             Go(Phase.PostLoad, now, 0.25f);
         }
@@ -967,6 +1099,12 @@ namespace ByzantineSelfTest
                 if (SelfTestDriver.Ticks >= _resumeEvents + 2)
                 {
                     _cycle.Add("resume_seconds", Math.Round(now - _phaseStart, 2));
+                    double? gap;
+                    int whilePaused, deletedPaused;
+                    lock (_sync) { gap = _gate.PauseGapMs; whilePaused = _gate.EventsWhilePaused; deletedPaused = _deletedWhilePaused; }
+                    _cycle.Add("ontick_gap_ms", gap.HasValue ? (object)Math.Round(gap.Value, 1) : null).Add("ontick_events_while_paused", whilePaused).Add("deleted_while_paused", deletedPaused)
+                        .Add("ontick_gap_note", "last OnTick before the stock pause to the first OnTick after the resume (quiet wait, census, save, load, resume); since 0.1.17 excluded from the step and window OnTick histograms");
+                    Ev.BzQuiet("counter", "topic", "s5-pause-gap", "after_step", _step.Target, "gap_ms", gap.HasValue ? (object)Math.Round(gap.Value, 1) : "-", "ontick_while_paused", whilePaused);
                     StartWindow("post-load", now);
                     _phaseStart = now;
                     _next = now + (float)_plan.PostLoadSeconds;
@@ -1053,9 +1191,21 @@ namespace ByzantineSelfTest
                     }
                     else
                     {
-                        if (!tribeOk) { _step.AttackNoTribe++; continue; }
-                        if (!_orderedTribes.Add(tribe) || _step.AttackRefused >= refusedLimit) continue;
                         int target = AttackTarget(owner, global);
+                        if (!tribeOk)
+                        {
+                            // No tribe (the human slot's spawned units): routed to the target's tile like the move order.
+                            _step.AttackNoTribe++;
+                            if (target <= 0 || !units.TryGetUnitById(target, out GameUnit* tu) || tu == null || tu->r_AliveState != AliveState.IsAlive) continue;
+                            int tx = tu->r_CurrentTilePositionX, ty = tu->r_CurrentTilePositionY;
+                            units.MoveToTile(id, tx, ty, 0);
+                            _step.AttackRouteOrders++;
+                            bool accepted = g->r_TargetTilePositionX2 == tx && g->r_TargetTilePositionY2 == ty && (g->r_PathPlanStateBitFlags & 2) != 0 && g->r_PathPlanLength > 0;
+                            if (accepted) { g->r_AIState = 101; _step.AttackRouteAccepted++; }
+                            continue;
+                        }
+                        if (!_orderedTribes.Add(tribe) || _step.AttackRefused >= refusedLimit) continue;
+                        if (tribes.SetStance(tribe, TribeStance.Aggressive)) _step.AttackStance++; else _step.AttackStanceRefused++;
                         if (target <= 0) continue;
                         if (tribes.AttackUnit(tribe, target)) _step.AttackOrders++;
                         else _step.AttackRefused++;
@@ -1070,13 +1220,15 @@ namespace ByzantineSelfTest
             {
                 _step.Record.Add("move_orders", new S5Obj().Add("units", _step.MoveUnits).Add("tribe_orders", _step.MoveTribeOrders).Add("tribe_refused", _step.MoveTribeRefused)
                     .Add("plugin_route_orders", _step.MovePluginOrders).Add("plugin_route_accepted", _step.MovePluginAccepted).Add("seconds", Math.Round(now - _phaseStart, 2)));
-                StartWindow("move", now);
+                StartWindow("move", now, true);
                 Go(Phase.Move, now, (float)_plan.MoveSeconds);
             }
             else
             {
-                _step.Record.Add("attack_orders", new S5Obj().Add("tribe_orders", _step.AttackOrders).Add("refused", _step.AttackRefused).Add("units_without_tribe", _step.AttackNoTribe));
-                StartWindow("battle", now);
+                _step.Record.Add("attack_orders", new S5Obj().Add("tribe_orders", _step.AttackOrders).Add("refused", _step.AttackRefused)
+                    .Add("tribe_stance_aggressive", _step.AttackStance).Add("tribe_stance_refused", _step.AttackStanceRefused)
+                    .Add("units_without_tribe", _step.AttackNoTribe).Add("plugin_route_orders", _step.AttackRouteOrders).Add("plugin_route_accepted", _step.AttackRouteAccepted));
+                StartWindow("battle", now, true);
                 Go(Phase.Battle, now, (float)_plan.BattleSeconds);
             }
         }
@@ -1130,12 +1282,22 @@ namespace ByzantineSelfTest
 
         private void DoStepEnd(float now)
         {
-            if (_window != null) EndWindow(now, TakeCensus(), null);
+            var cEnd = TakeCensus();
+            if (_window != null) EndWindow(now, cEnd, null);
+            lock (_sync) if (_gate.Paused) _gate.Resume(Stopwatch.GetTimestamp());   // a failed save/load path that never resumed
             if (_step.Status == "running") _step.Status = "completed";
             lock (_sync) { _step.KillsMelee = _step.Windows.Sum(w => (int)(w.Get("kills_melee") ?? 0)); _step.KillsProjectile = _step.Windows.Sum(w => (int)(w.Get("kills_projectile") ?? 0)); }
             _memHistory.Add(new S5StepMemory(_step.Target, _step.PeakWsGiB, _step.PeakJobGiB, _step.PeakUnits));
+            var stepAccount = Account(_step.Spawned, cEnd);
+            var allAccount = Account(_harness.Keys.ToList(), cEnd);
             _step.Record.Add("status", _step.Status).Add("stop_reason", _step.StopReason)
-                .Add("battle", new S5Obj().Add("kills_melee", _step.KillsMelee).Add("kills_projectile", _step.KillsProjectile))
+                .Add("harness_account_step_end", stepAccount.ToObj()).Add("harness_account_all_end", allAccount.ToObj())
+                .Add("battle", new S5Obj().Add("kills_melee", _step.KillsMelee).Add("kills_projectile", _step.KillsProjectile)
+                    .Add("battle_window_kills_per_second", _step.BattleKillsPerSecond < 0 ? (object)null : Math.Round(_step.BattleKillsPerSecond, 3))
+                    .Add("battle_window_peak_slice_kills_per_second", _step.BattlePeakSliceKillsPerSecond < 0 ? (object)null : Math.Round(_step.BattlePeakSliceKillsPerSecond, 3))
+                    .Add("battle_window_tick_p99_ms", _step.BattleTickP99 < 0 ? (object)null : _step.BattleTickP99)
+                    .Add("battle_window_tick_max_ms", _step.BattleTickMax < 0 ? (object)null : Math.Round(_step.BattleTickMax, 1))
+                    .Add("battle_window_engine_calc_max_ms", _step.BattleEngineMaxMs < 0 ? (object)null : _step.BattleEngineMaxMs))
                 .Add("tick_interval", _step.Ticks.ToObj())
                 .Add("memory", new S5Obj().Add("peak_job_commit_gib", Round(_step.PeakJobGiB)).Add("peak_working_set_gib", Round(_step.PeakWsGiB)).Add("peak_private_gib", Round(_step.PeakPrivateGiB))
                     .Add("peak_occupied_records", _step.PeakUnits)
@@ -1147,7 +1309,9 @@ namespace ByzantineSelfTest
                 "spawned", _step.SpawnConfirmed, "refused", _step.SpawnFailed, "kills_melee", _step.KillsMelee, "kills_projectile", _step.KillsProjectile,
                 "tick_p50_ms", _step.Ticks.Percentile(0.5), "tick_p99_ms", _step.Ticks.Percentile(0.99), "tick_max_ms", Math.Round(_step.Ticks.Max, 1),
                 "peak_job_gib", Round(_step.PeakJobGiB), "peak_ws_gib", Round(_step.PeakWsGiB));
-            Ev.Measure($"S5 step {_step.Target}", $"status {_step.Status}{(_step.StopReason != null ? " (" + _step.StopReason + ")" : "")}; capped {_step.Capped}; OnTick interval p50 {_step.Ticks.Percentile(0.5):0} / p90 {_step.Ticks.Percentile(0.9):0} / p99 {_step.Ticks.Percentile(0.99):0} / max {_step.Ticks.Max:0} ms over {_step.Ticks.Count} intervals; kills melee {_step.KillsMelee}, projectile {_step.KillsProjectile}; peak job commit {_step.PeakJobGiB:0.00} GiB, working set {_step.PeakWsGiB:0.00} GiB");
+            string battle = _step.BattleKillsPerSecond < 0 ? "no battle window" : $"battle window {_step.BattleKillsPerSecond:0.###} kills/s (peak {_plan.BattleSliceSeconds:0} s slice {_step.BattlePeakSliceKillsPerSecond:0.###}/s), OnTick p99 {_step.BattleTickP99:0} / max {_step.BattleTickMax:0} ms, engine calc max {_step.BattleEngineMaxMs:0.#} ms";
+            if (_step.BattleKillsPerSecond >= 0) _battleNotes.Add($"step {_step.Target}: {battle}");
+            Ev.Measure($"S5 step {_step.Target}", $"status {_step.Status}{(_step.StopReason != null ? " (" + _step.StopReason + ")" : "")}; capped {_step.Capped}; OnTick interval p50 {_step.Ticks.Percentile(0.5):0} / p90 {_step.Ticks.Percentile(0.9):0} / p99 {_step.Ticks.Percentile(0.99):0} / max {_step.Ticks.Max:0} ms over {_step.Ticks.Count} intervals (save/load pause excluded); kills melee {_step.KillsMelee}, projectile {_step.KillsProjectile}; {battle}; this step's units at its end: {stepAccount.Describe()}; peak job commit {_step.PeakJobGiB:0.00} GiB, working set {_step.PeakWsGiB:0.00} GiB");
             if (_step.Status != "completed" && !_stopEscalation) _stopEscalation = true;
             if (_step.Status != "completed" && _runStopReason == null) _runStopReason = _step.StopReason;
             if (_step.SaveLoad && _cycle != null) { _cyclesOut.Add(_cycle); _cycle = null; }
@@ -1167,8 +1331,15 @@ namespace ByzantineSelfTest
                 else Ev.Skip(CheckMove, "no step issued an accepted move order");
                 int melee, projectile;
                 lock (_sync) { melee = _totalKillsMelee; projectile = _totalKillsProjectile; }
-                if (melee + projectile > 0) Ev.Pass(CheckBattle, $"{melee} melee and {projectile} projectile kill events (SE OnUnitKilledByMelee/ByProjectile Post) over the run");
-                else Ev.Skip(CheckBattle, "no kill event was observed");
+                string notes = _battleNotes.Count > 0 ? "; " + string.Join("; ", _battleNotes) : "";
+                if (melee + projectile > 0) Ev.Pass(CheckBattle, $"{melee} melee and {projectile} projectile kill events (SE OnUnitKilledByMelee/ByProjectile, Pre phase) over the run{notes}");
+                else Ev.Skip(CheckBattle, "no kill event was observed" + notes);
+                var cf = TakeCensus();
+                var all = Account(_harness.Keys.ToList(), cf);
+                _result.Add("harness_account", all.ToObj());
+                if (all.Spawned == 0) Ev.Skip(CheckAccount, "no harness unit was spawned");
+                else if (all.Holds) Ev.Pass(CheckAccount, all.Describe() + " (by global id; kill events at SE's Pre phase, deletes read at OnUnitDelete Pre)");
+                else Ev.Fail(CheckAccount, all.Describe() + (all.MissingExamples.Count > 0 ? "; gone without a delete event e.g. global ids " + string.Join(",", all.MissingExamples) : ""));
                 if (projectile > 0) Ev.Pass(CheckProjectile, $"{projectile} projectile kill events");
                 else Ev.Skip(CheckProjectile, "no projectile kill event was observed", required: false);
                 JudgeAi();
@@ -1177,6 +1348,7 @@ namespace ByzantineSelfTest
             {
                 Ev.Skip(CheckMove, "the skirmish was not admitted");
                 Ev.Skip(CheckBattle, "the skirmish was not admitted");
+                Ev.Skip(CheckAccount, "the skirmish was not admitted");
                 Ev.Skip(CheckAiEconomy, "the skirmish was not admitted");
                 if (_plan == null) Ev.Skip(CheckLimits, "the plan was refused");
                 else if (!_result.Items.Any(kv => kv.Key == "limits")) Ev.Skip(CheckLimits, "the skirmish was not admitted");
@@ -1225,12 +1397,14 @@ namespace ByzantineSelfTest
 
         // ------------------------------------------------------------------ measurement helpers
 
-        private void StartWindow(string name, float now)
+        private void StartWindow(string name, float now, bool sliced = false)
         {
             var w = new Window { Name = name, Start = now, StartUtc = Evidence.Utc(), StartEvents = SelfTestDriver.Ticks };
             try { w.StartDirectorTick = global::Director.instance.getSimTickCount(); global::Director.instance.resetEngineTimer(); } catch { w.StartDirectorTick = -1; }
             w.ErrorsStart = _run.Capture.CountsSnapshot();
-            lock (_sync) _window = w;
+            if (sliced) w.Slices = new S5SliceSeries(_plan?.BattleSliceSeconds ?? 10);
+            w.StartTs = Stopwatch.GetTimestamp();
+            lock (_sync) { w.KillStart = _kills.Count; w.DeleteStart = _deleteLog.Count; _window = w; }
         }
 
         private void EndWindow(float now, Census c, string note)
@@ -1256,15 +1430,39 @@ namespace ByzantineSelfTest
             }
             double seconds = now - w.Start;
             long events;
-            lock (_sync) events = w.Events;
+            List<KillRecord> kills;
+            List<uint> deletes;
+            lock (_sync)
+            {
+                events = w.Events;
+                kills = _kills.GetRange(Math.Min(w.KillStart, _kills.Count), _kills.Count - Math.Min(w.KillStart, _kills.Count));
+                deletes = _deleteLog.GetRange(Math.Min(w.DeleteStart, _deleteLog.Count), _deleteLog.Count - Math.Min(w.DeleteStart, _deleteLog.Count));
+            }
+            int harnessKilled = kills.Count(k => k.Global != 0 && _harness.ContainsKey(k.Global));
+            int harnessDeleted = deletes.Count(g => _harness.ContainsKey(g));
+            var byVictim = kills.GroupBy(k => k.VictimOwner).ToDictionary(x => x.Key, x => x.Count());
+            var meleeByAttacker = kills.Where(k => k.Melee).GroupBy(k => k.AttackerOwner).ToDictionary(x => x.Key, x => x.Count());
+            double kps = seconds > 0 ? (w.KillsMelee + w.KillsProjectile) / seconds : 0;
             var o = new S5Obj().Add("name", w.Name).Add("started_utc", w.StartUtc).Add("seconds", Math.Round(seconds, 2)).Add("ontick_events", events)
                 .Add("ontick_per_second", seconds > 0 ? Math.Round(events / seconds, 2) : 0).Add("director_ticks", w.DirectorTicks)
                 .Add("director_ticks_without_ontick", w.DirectorTicks >= 0 ? Math.Max(0, w.DirectorTicks - (int)events) : (object)null)
                 .Add("engine_calc_avg_ms", w.EngineAvgMs).Add("engine_calc_max_ms", w.EngineMaxMs)
                 .Add("tick_interval", w.Ticks.ToObj()).Add("frame", w.Frames.ToObj())
                 .Add("kills_melee", w.KillsMelee).Add("kills_projectile", w.KillsProjectile).Add("created_outside_harness", w.CreatedOutside)
-                .Add("created_outside_harness_military", w.CreatedOutsideMilitary).Add("deleted", w.Deleted).Add("errors", errors);
-            if (c != null) o.Add("military_alive_end", c.MilitaryAlive).Add("occupied_records_end", c.Occupied);
+                .Add("created_outside_harness_military", w.CreatedOutsideMilitary).Add("deleted", w.Deleted).Add("errors", errors)
+                .Add("kills_per_second", Math.Round(kps, 3)).Add("harness_units_killed", harnessKilled).Add("harness_units_deleted", harnessDeleted)
+                .Add("kills_by_victim_owner", Counts(byVictim)).Add("melee_kills_by_attacker_owner", Counts(meleeByAttacker));
+            if (w.Slices != null)
+            {
+                double peak = w.Slices.PeakKillsPerSecond(seconds);
+                o.Add("slice_seconds", w.Slices.SliceSeconds).Add("peak_slice_kills_per_second", Math.Round(peak, 3)).Add("slices", w.Slices.ToObj(seconds));
+                if (w.Name == "battle" && _step != null)
+                {
+                    _step.BattleKillsPerSecond = kps; _step.BattlePeakSliceKillsPerSecond = peak;
+                    _step.BattleTickP99 = w.Ticks.Percentile(0.99); _step.BattleTickMax = w.Ticks.Max; _step.BattleEngineMaxMs = w.EngineMaxMs;
+                }
+            }
+            if (c != null) o.Add("military_alive_end", c.MilitaryAlive).Add("occupied_records_end", c.Occupied).Add("harness_alive_end", c.HarnessAlive);
             if (c != null && _step != null && c.Occupied > _step.PeakUnits) _step.PeakUnits = c.Occupied;
             if (note != null) o.Add("note", note);
             if (_step != null) _step.Windows.Add(o);
@@ -1272,7 +1470,8 @@ namespace ByzantineSelfTest
             Ev.BzQuiet("counter", "topic", "s5-window", "step", _step?.Target ?? 0, "window", w.Name, "seconds", Math.Round(seconds, 2), "ontick", events,
                 "tick_p50_ms", w.Ticks.Percentile(0.5), "tick_p99_ms", w.Ticks.Percentile(0.99), "tick_max_ms", Math.Round(w.Ticks.Max, 1),
                 "engine_avg_ms", w.EngineAvgMs, "engine_max_ms", w.EngineMaxMs, "frame_max_ms", Math.Round(w.Frames.Max, 1),
-                "kills_melee", w.KillsMelee, "kills_projectile", w.KillsProjectile, "military_alive", c?.MilitaryAlive ?? -1);
+                "kills_melee", w.KillsMelee, "kills_projectile", w.KillsProjectile, "kills_per_second", Math.Round(kps, 3), "harness_killed", harnessKilled,
+                "harness_deleted", harnessDeleted, "military_alive", c?.MilitaryAlive ?? -1);
             if (c != null)
                 foreach (int p in _players.Where(p => p > 1))
                 {
@@ -1300,7 +1499,7 @@ namespace ByzantineSelfTest
             if (_step != null && _step.Status == "running" && Running())
             {
                 double sinceTick;
-                lock (_sync) sinceTick = _lastTickTs == 0 ? 0 : (Stopwatch.GetTimestamp() - _lastTickTs) / (double)Stopwatch.Frequency;
+                lock (_sync) sinceTick = _gate.LastTimestamp == 0 ? 0 : (Stopwatch.GetTimestamp() - _gate.LastTimestamp) / (double)Stopwatch.Frequency;
                 var d = global::Director.instance;
                 bool shouldTick = d != null && d.SimRunning && !d.Paused;
                 double frameS = _skipNextFrameStall ? 0 : Time.unscaledDeltaTime;
@@ -1310,7 +1509,7 @@ namespace ByzantineSelfTest
             }
         }
 
-        private bool Running() => _phase == Phase.Spawn || _phase == Phase.Settle || _phase == Phase.MoveOrders || _phase == Phase.Move
+        private bool Running() => _phase == Phase.Spawn || _phase == Phase.SpawnInit || _phase == Phase.Settle || _phase == Phase.MoveOrders || _phase == Phase.Move
                                    || _phase == Phase.BattleOrders || _phase == Phase.Battle || (_phase == Phase.PostLoad && _window != null);
 
         private void StopStep(float now, string why)
@@ -1330,6 +1529,8 @@ namespace ByzantineSelfTest
                 _step.Record.Add("census_after_spawn", c.ToObj(_players));
                 Ev.Skip(StepCheck(_step.Target), $"stopped early while spawning ({why}); military alive {c.MilitaryAlive} of capped target {_step.Capped}");
             }
+            else if (_phase == Phase.SpawnInit)
+                Ev.Skip(StepCheck(_step.Target), $"stopped early while the spawned units initialized ({why}); {Account(_step.Spawned, TakeCensus()).Describe()}");
             if (_step.SaveLoad && !_cyclesOut.Any(o => o is S5Obj s && Equals(s.Get("after_step"), _step.Target)) && _cycle == null)
             { Ev.Skip(SaveCheck(_step.Target), "step stopped early: " + why); Ev.Skip(LoadCheck(_step.Target), "step stopped early: " + why); }
             Go(Phase.StepEnd, now);
@@ -1364,10 +1565,11 @@ namespace ByzantineSelfTest
                     if (state == 0) continue;
                     c.Occupied++;
                     c.ByState[Math.Min(7, Math.Max(0, state))]++;
-                    if (g->r_AliveState != AliveState.IsAlive) continue;
+                    uint global = g->r_GlobalId;
+                    if (g->r_AliveState == AliveState.NeedsInit) { c.Pending.Add(global); continue; }
+                    if (g->r_AliveState != AliveState.IsAlive) { c.OtherState.Add(global); continue; }
                     c.Alive++;
                     int owner = g->r_ControllableForPlayerId, chimp = (int)g->r_UnitChimp;
-                    uint global = g->r_GlobalId;
                     c.IdByGlobal[global] = id;
                     c.Keys.Add(new S5UnitKey(global, owner, chimp));
                     if (g->r_UnitChimp == eChimps.CHIMP_TYPE_LORD) Inc(c.Lords, owner);

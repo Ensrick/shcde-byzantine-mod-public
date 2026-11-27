@@ -1,5 +1,40 @@
 # Selftest changelog
 
+## 0.1.17 S5 spawn counts hold, front battle, kills counted, pause gap separated (2026-11-27)
+
+- Run 3 (`_work/selftest/run-20261127-133339`, 0.1.15, END INCOMPLETE 19 PASS / 0 FAIL) read 464 / 1481 / 562
+  confirmed spawns against 200 / 437 / 2276 harness units alive with 0 kills. Its `s5-result.json` explains both:
+  - Nothing removed the spawned units. The step census ran right after the spawn calls, when `by_alive_state` held
+    264 / 1481 / 162 records in `AliveState` 1 NeedsInit, which the census does not count as alive; the settle census
+    ten seconds later had 464 / 1918 / 2438 harness units alive, every confirmed spawn (the 2276 included the earlier
+    steps' survivors). New phase `SpawnInit`: the step is judged once no unit it spawned is NeedsInit
+    (`spawn_init_seconds` 30, `S5SpawnInit`), with `census_after_init` and `harness_account_after_init`.
+  - The later losses (464 -> 437, 1918 -> 1876, 2438 -> 2319 by the battle end, with 63 / 89 / 191 deletions of any unit in the
+    windows) could not be attributed: S5 counted kill events at Post, and SE 2.14.6 `BulkUnitDetours` raises
+    `OnUnitKilledByMelee`/`OnUnitKilledByProjectile` from context hooks at Pre only. Kills are now counted at Pre
+    (`S5EventCounting`), with the victim's global id and owner (attacker owner for melee).
+  - New required check `S5 harness units accounted for ...` (`S5HarnessAccount`): by global id, alive, NeedsInit,
+    deleted after a melee kill / after a projectile kill / without a kill event (`OnUnitDelete` read at Pre, counted at
+    Post), another record state, or gone without a delete event (FAIL). A step FAILs on units still NeedsInit at the
+    timeout or gone without a delete; it PASSes when every confirmed unit is alive or deleted with an observed event.
+- No battle in run 3: the armies spawned around their lords and only 20 of 438 ordered units reached the meeting
+  points in 60 s. Plan `spawn_anchor` `front` (shipped): each army around one anchor on a ring of `front_radius_tiles`
+  16 around the rally point at its meeting point's angle, on tiles at least 3 nearer its own anchor (`S5Anchors`).
+  Battle orders add `SetStance(Aggressive)` per tribe; a tribe-less unit (the human slot's) is routed to its target's
+  tile. `battle_seconds` 60 -> 120; the move and battle windows record `battle_slice_seconds` 10 slices (kills per
+  second, deletions, OnTick p50/p99/max) and kills by victim owner, melee kills by attacker owner, harness units killed
+  and deleted; the step's `battle` record and MEASURE line carry the battle window's kills per second, peak slice and
+  OnTick timing.
+- The step OnTick maxima of run 3 (1815 and 2839 ms) were the save/load pause, not spawning: they occur only in the
+  two steps with a save/load and in no window (every window maximum, spawn included, was at most 164 ms, the order
+  bursts); 0.5 s quiet wait + save 1319 ms + load 936 ms + resume fits 2839 ms with no OnTick during that load, and the
+  first load's one OnTick split its gap. `S5TickGate` now leaves the pause out of the step and window histograms and
+  reports it per cycle as `ontick_gap_ms` (with `ontick_events_while_paused`, `deleted_while_paused`, BZSTAT
+  `topic=s5-pause-gap`).
+- `S5ResultReader` and `summarize.py` read `census_after_init` when present, the step harness account, battle kills per
+  second and the pause gap. GuardTests S5 suite 152 -> 202 cases (all 1183 PASS), including a driver source contract
+  that every event phase goes through `S5EventCounting`.
+
 ## 0.1.16 S4 re-pinned to the installed cohort (2026-11-27)
 
 - `S4GarrisonBindings` pinned Garrison 6e40723b, SE 5cb1c33b and the KillSwitch preloader 7ad7e656, so S4 refused the

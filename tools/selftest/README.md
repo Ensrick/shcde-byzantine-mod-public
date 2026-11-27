@@ -317,7 +317,9 @@ Every unmeasurable check is SKIP with its reason, never PASS. A missing installe
 load. Plan: the committed `tools/selftest/s5_stress_plan.json` (schema `byz-s5-stress-plan/1`, copied to
 `<run>/s5-stress-plan.json`, its SHA-256 in every result). One run serves one opponent count; run it once each for 2, 4
 and 7 opponents. Source: `runtime/selftest/src/ScenarioS5Stress.cs` (driver), `S5StressContract.cs` (pure rules,
-GuardTests). Nothing below is observed in game yet: every stage is [unverified] until a live run's result says so.
+GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory fixes) and run-20261127-133339
+(harness 0.1.15, 2 opponents, all three steps, two exact save/load cycles, END INCOMPLETE 19 PASS / 0 FAIL). The
+0.1.17 changes below (front spawn, init wait, kill counting, accounting, pause gap) are [unverified] until a live run.
 
 - **Start.** After the S0 census, at the main menu: the first plan map whose real builtin header parser
   (`MapFileManager.GetFileInfoFromFileName`, folder 1) reports a multiplayer map with at least N + 1 players (plan order:
@@ -345,25 +347,52 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   can represent: `min(target, military alive + headroom)`, headroom = min(chimps_limit, record span) - max(engine count,
   occupied records) - `pool_reserve_units` (400, left for the lords' civilians and recruits). A cap is a NOTE with both
   numbers, never claimed as reached. The deficit is split over the players (fewest military first), spawned with the SE
-  dev API `GameUnitManagerAPI.CreateUnitLocal` on walkable free tiles 3..30 tiles around each player's lord (3 per
-  tile), the type drawn from the plan mix (spear, mace, pike, sword, archer, crossbow, Arab bow, Arab sword) by the plan
-  seed; every return is read back (live record, owner, type). `S5 step <T>: military units spawned and alive`: PASS when
-  military alive reaches the capped target, FAIL when a returned record contradicts the request, SKIP (required) when
-  the step stopped early or the engine refused spawns before the cap (the refusal count is the measured limit).
-- **Per step**, windows `spawn`, `settle` (10 s), optional save/load and `post-load` (20 s), `move-orders`, `move` (60 s),
-  `battle-orders`, `battle` (60 s). Move: every live harness unit is ordered to its player's meeting point around the
-  walkable tile nearest the grid centre (400,400): its tribe's `IssueMoveHereCommand` (one order per tribe), or, for a unit
-  without a live owned tribe, `MoveToTile` plus `r_AIState = 101` when the route was accepted (S2's plugin route).
-  Moved = arrived or 3 tiles closer after 60 s. `S5 mass move orders moved units`: judged on the first step with
-  accepted orders (at least half moved); later steps are MEASURE lines (the stress outcome). Battle: each tribe is
-  ordered `AttackUnit` on an index-paired harness unit of the next player. `S5 melee/projectile battle observed`: SE
-  `OnUnitKilledByMelee`/`OnUnitKilledByProjectile` Post events over the run (projectile kills alone: optional check).
+  dev API `GameUnitManagerAPI.CreateUnitLocal` on walkable free tiles (3 per tile), the type drawn from the plan mix
+  (spear, mace, pike, sword, archer, crossbow, Arab bow, Arab sword) by the plan seed; every return is read back (live
+  record, owner, type) and its global id recorded. `spawn_anchor` `front` (shipped): one anchor per player on a ring of
+  `front_radius_tiles` (16) around the rally point, at the angle of that player's meeting point, tiles 0..30 around it
+  that are at least 3 tiles nearer that anchor than any other (`S5Anchors`), so the armies start about 24-28 tiles apart
+  and meet inside the move window; `lord` is the run-20261127-133339 placement (3..30 tiles around each lord, which
+  left the armies so far apart that only 20 of 438 ordered units reached their meeting point in the 60 s move window). The step is judged only once no unit it spawned is still
+  `AliveState` 1 NeedsInit (window `spawn-init`, at most `spawn_init_seconds` 30): run-20261127-133339 judged right after
+  the spawn calls, when 264 / 1481 / 162 records were still NeedsInit and not counted as alive, which read as 200 / 437 /
+  2276 harness units alive; ten seconds later 464 / 1918 / 2438 were (every spawned unit). `S5 step <T>: military units
+  spawned and alive`: PASS when every confirmed unit of the step is alive or was deleted with an observed event and the
+  deficit was spawned; FAIL when a returned record contradicts the request, a unit is still NeedsInit at the timeout, or
+  a unit left its record without an observed delete; SKIP (required) when the step stopped early or the engine refused
+  spawns before the cap (the refusal count is the measured limit).
+- **Per step**, windows `spawn`, `spawn-init`, `settle` (10 s), optional save/load and `post-load` (20 s), `move-orders`,
+  `move` (60 s), `battle-orders`, `battle` (120 s). Move: every live harness unit is ordered to its player's meeting
+  point 6 tiles around the walkable tile nearest the grid centre (400,400): its tribe's `IssueMoveHereCommand` (one
+  order per tribe), or, for a unit without a live owned tribe (the human slot's spawned units), `MoveToTile` plus
+  `r_AIState = 101` when the route was accepted (S2's plugin route). Moved = arrived or 3 tiles closer after 60 s. `S5
+  mass move orders moved units`: judged on the first step with accepted orders (at least half moved); later steps are
+  MEASURE lines (the stress outcome). Battle: each tribe holding harness units gets `SetStance(Aggressive)` and
+  `AttackUnit` on an index-paired harness unit of the next player; a unit without a tribe is routed (`MoveToTile` +
+  `r_AIState = 101`) to its target's current tile. The `move` and `battle` windows are also recorded in
+  `battle_slice_seconds` (10 s) slices: melee/projectile kills, kills per second, deletions, OnTick count and p50/p99/max.
+  Each window names its kills by victim owner, melee kills by attacker owner, and harness units killed and deleted.
+  `S5 melee/projectile battle observed`: SE `OnUnitKilledByMelee`/`OnUnitKilledByProjectile` over the run, with each
+  step's battle-window kills per second, peak slice and OnTick timing (projectile kills alone: optional check). SE 2.14.6
+  raises both kill events from context hooks at `EventHookPhase.Pre` only (`BulkUnitDetours`); 0.1.15 counted Post and
+  so read 0 kills while harness units died. Since 0.1.17 kills are counted at Pre (`S5EventCounting`).
+- **Harness accounting** (`S5 harness units accounted for ...`, required; `S5HarnessAccount`). Every harness unit is
+  tracked by global id: alive (IsAlive record), NeedsInit, deleted (an `OnUnitDelete` was seen for it: the global id is
+  read from the record at the Pre phase, counted at Post) after a melee kill, after a projectile kill or without a kill
+  event, another record state (`MarkedForDeletion`, `Paused`, ...), or missing (left its record without an observed
+  delete). PASS when nothing is missing or still NeedsInit; a deletion without a kill event is reported with examples,
+  not judged. Per step `harness_account_after_init`, `harness_account_step_end` (that step's units) and
+  `harness_account_all_end`; at the end `harness_account`.
 - **Save + load** after the steps in `save_load_after_steps` (2,000 and 10,000), after the settle window, before the
   move: the stock pause (`Director.SetPausedState(true)`), quiet ticks, identity read (global id, owner, type of every
   live record), `EditorDirector.SaveSaveGameOrMap(<run>/s5-saves/s5-after-step-<T>.sav, "")` (the in-game save's own
   call; the SE embeds its mod archive in that file), then the stock single-player load (`SetPausedState(false)`,
   `stopGameSim`, `gameMembers = null`, `loadSaveGame(header)` with the real header parser, folder 0), pause, the same
-  read, resume. `S5 save after step <T> written`: a new non-empty file. `S5 load after step <T>: unit identities
+  read, resume. The OnTick gap across this pause is the cycle's `ontick_gap_ms` (last OnTick before the pause to the
+  first after the resume, with `ontick_events_while_paused` and `deleted_while_paused`) and is excluded from the step and
+  window OnTick histograms (`S5TickGate`): the run-20261127-133339 step maxima 1815 and 2839 ms were this pause (quiet
+  wait 0.5 s + save 1.2-1.3 s + load 0.9-1.1 s + resume; one OnTick fell inside the first load and split its gap), while
+  every window maximum, spawning included, was at most 164 ms (the order bursts). `S5 save after step <T> written`: a new non-empty file. `S5 load after step <T>: unit identities
   conserved`: PASS on identical identities, or when every difference is a missing unit within the kill events observed
   between the two reads; FAIL on an extra or changed unit, a load that leaves no running simulation, or a skirmish state
   not ready after the load. Skipped when `Director.MultiplayerGame` is true (the in-game Load is unavailable then).
@@ -376,6 +405,7 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   mode: no rendering, so not frame cost); kills; units created outside harness calls (all, military); deletions;
   per-source Error/Fatal deltas of the listener. Memory every 0.5 s: available physical RAM, system commit headroom,
   job commit (`QueryInformationJobObject` on the process's own job: limit, current, peak), private bytes, working set.
+  Unit deletions per window are counted at `OnUnitDelete` Post.
   The process working set and private bytes come from `K32GetProcessMemoryInfo` (source recorded as
   `working_set_source`): in the game's Mono `System.Diagnostics.Process.WorkingSet64` reads 0 (run-20261127-131804,
   which made the projection refuse step 500); the managed value is used only when the Windows call fails.
@@ -415,16 +445,22 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   random seed (set inside the stock route, recorded as not controlled), and whether the engine refuses, recycles or
   corrupts records at the pool ceiling (the cap keeps requests below the engine's own limit; refusals are counted).
   Which of a unit's states the engine treats as a free slot is not established (`AliveState` counts are reported).
+  Whether the human slot's tribe-less units engage on their own after the route order is measured (melee kills by
+  attacker owner), not assumed; the native meaning of `AttackUnit` beyond SE's wrapper is not read.
 - **Resources.** Entry admission (lead, 2026-11-27) is the measured G0 profile plus a margin: 5.5 GiB resident budget
   plus the 4 GiB reserve (= the runtime kill floor), so 9.5 GiB of available physical RAM at the start, and a job
   commit cap of at least 12 GiB sized from the current commit headroom (G0 measured 3.95 GB game working set and 8.33 GB
   peak job commit). Explicit overrides cannot go lower. S5 itself is unmeasured: everything beyond the entry is guarded
   in the run by the projection, the soft floors and the unchanged watchdog. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
   the plan's worst case (boot, start, baseline, three steps of at most 300 + 45 s, two save/load cycles) stays under the 2310 s driver deadline (a GuardTests case checks it).
+  A step now takes about 4 minutes (spawn under 1 s, init wait under 30 s, settle 10 s, move 60 s, battle 120 s, plus
+  about 45 s per save/load cycle); the three steps of run-20261127-133339 took 2.2 to 2.6 minutes each with the 60 s battle.
   Disk: two saves into the run folder (size measured per save).
 
 Offline proofs: `GuardTests` (S5 suite: guard activation and refusal, the shipped plan and plan refusals, slots, pool cap,
-split, stop rules, `-S5MaxUnits` filtering, the memory projection, histogram, identity comparison, result write/read),
+split, stop rules, `-S5MaxUnits` filtering, the memory projection, histogram, identity comparison, result write/read;
+0.1.17: kill/delete phase counting, the init wait, harness accounting, front anchors and tile ownership, the pause-gap
+tick gate, slices, and a driver source contract that every event phase goes through `S5EventCounting`),
 `test_runner_lib.ps1` (profile, timeout, guard arguments including `-S5MaxUnits`, plan copy and preflight), `test_memory_admission.ps1` (S5 admission boundary), `test_summarize.py` (S5 table).
 
 ```powershell

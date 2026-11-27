@@ -364,19 +364,26 @@ def s5_lines(out, run):
             lim.get('tribes_limit'), lim.get('structs_count_at_baseline'), lim.get('structs_limit')))
     w('- run peaks: job commit %s GiB (job cap %s GiB), working set %s GiB' % (peak.get('job_commit_gib'), peak.get('job_limit_gib'), peak.get('working_set_gib')))
     w('')
-    w('| target | capped | status | military alive after spawn | spawned / refused | moved fraction | kills melee / projectile | OnTick p50 / p99 / max ms | peak job GiB | stop or cap reason |')
-    w('|---:|---:|---|---:|---|---:|---|---|---:|---|')
+    w('| target | capped | status | military alive after init | spawned / refused | step units alive / deleted after kill / without kill / missing | moved fraction | kills melee / projectile | battle kills/s (peak slice) | OnTick p50 / p99 / max ms | peak job GiB | stop or cap reason |')
+    w('|---:|---:|---|---:|---|---|---:|---|---|---|---:|---|')
     for s in data['steps']:
         sp = s.get('spawn') or {}
-        ca = s.get('census_after_spawn') or {}
+        # 0.1.17+ judges after the spawned units initialized; older results only have the census right after spawning.
+        ca = s.get('census_after_init') or s.get('census_after_spawn') or {}
+        ha = s.get('harness_account_step_end') or {}
+        harness = '-' if not ha else '%s / %s / %s / %s' % (
+            ha.get('alive', '-'), (ha.get('deleted_after_melee_kill') or 0) + (ha.get('deleted_after_projectile_kill') or 0),
+            ha.get('deleted_without_kill_event', '-'), ha.get('missing', '-'))
         mv = s.get('movement') or {}
         bt = s.get('battle') or {}
         ti = s.get('tick_interval') or {}
         me = s.get('memory') or {}
         reason = s.get('stop_reason') or s.get('reason') or s.get('cap_reason') or ''
-        w('| %s | %s | %s | %s | %s / %s | %s | %s / %s | %s / %s / %s | %s | %s |' % (
+        kps = '-' if bt.get('battle_window_kills_per_second') is None else '%s (%s)' % (
+            bt.get('battle_window_kills_per_second'), bt.get('battle_window_peak_slice_kills_per_second', '-'))
+        w('| %s | %s | %s | %s | %s / %s | %s | %s | %s / %s | %s | %s / %s / %s | %s | %s |' % (
             s.get('target'), s.get('capped_target', '-'), s.get('status'), ca.get('military_alive', '-'), sp.get('confirmed', '-'), sp.get('failed', '-'),
-            mv.get('moved_fraction', '-'), bt.get('kills_melee', '-'), bt.get('kills_projectile', '-'), ti.get('p50_ms', '-'), ti.get('p99_ms', '-'),
+            harness, mv.get('moved_fraction', '-'), bt.get('kills_melee', '-'), bt.get('kills_projectile', '-'), kps, ti.get('p50_ms', '-'), ti.get('p99_ms', '-'),
             ti.get('max_ms', '-'), me.get('peak_job_commit_gib', '-'), md_cell(str(reason))))
     cycles = data.get('save_load') or []
     if cycles:
@@ -385,9 +392,16 @@ def s5_lines(out, run):
             cons = c.get('conservation') or {}
             save = c.get('save') or {}
             load = c.get('load') or {}
-            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms; identities %s (missing %s, extra %s, changed %s)%s' % (
-                c.get('after_step'), c.get('status', 'run'), save.get('ms', '-'), save.get('bytes', '-'), load.get('ms', '-'), cons.get('verdict', '-'),
+            gap = '' if c.get('ontick_gap_ms') is None else '; OnTick gap across the pause %s ms' % c['ontick_gap_ms']
+            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms%s; identities %s (missing %s, extra %s, changed %s)%s' % (
+                c.get('after_step'), c.get('status', 'run'), save.get('ms', '-'), save.get('bytes', '-'), load.get('ms', '-'), gap, cons.get('verdict', '-'),
                 cons.get('missing', '-'), cons.get('extra', '-'), cons.get('changed', '-'), '; ' + c['reason'] if c.get('reason') else ''))
+    acct = data.get('harness_account')
+    if acct:
+        w('')
+        w('- harness units at the end: %s spawned, %s alive, %s deleted after a melee kill, %s after a projectile kill, %s without a kill event, %s gone without a delete event' % (
+            acct.get('spawned'), acct.get('alive'), acct.get('deleted_after_melee_kill'), acct.get('deleted_after_projectile_kill'),
+            acct.get('deleted_without_kill_event'), acct.get('missing')))
 
 
 def s2_lines(out, run, rows, bz, result, max_lines):

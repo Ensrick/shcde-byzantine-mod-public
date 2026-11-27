@@ -13,6 +13,13 @@
 //                     watchdog stay in force behind them).
 //   - S5Histogram     bounded 1 ms histogram for OnTick intervals and frame times (percentiles, max, mean).
 //   - S5Conservation  unit identity comparison across one save + load (global id, owner, chimp).
+//   - S5EventCounting which SE event phase is counted (kills: Pre, the only phase SE 2.14.6 raises; detours: Post).
+//   - S5SpawnInit     the wait for spawned units to leave AliveState NeedsInit before a step is judged.
+//   - S5HarnessAccount where every harness unit is by global id (alive, NeedsInit, deleted after a kill or without,
+//                     another record state, or gone without a delete event).
+//   - S5Anchors       front spawn anchors around the rally point and the per-player tile ownership margin.
+//   - S5TickGate      OnTick intervals without the save/load pause (the pause gap is reported on its own).
+//   - S5SliceSeries   fixed-length slices of a window: kills per second and OnTick timing during a fight.
 //   - S5Obj/S5JsonOut ordered JSON writer for <run>/s5-result.json; S5ResultReader parses it back (GuardTests and
 //                     tools/selftest/summarize.py read the same schema byz-s5-stress/1).
 //
@@ -49,6 +56,10 @@ namespace ByzantineSelfTest
         public int MoveProgressTiles, RallySpreadTiles;
         public double ProjectionSafetyFactor, ProjectionStepOverheadGiB, ProjectionSaveLoadOverheadGiB, ProjectionPriorMiBPerUnit, ProjectionMinMiBPerUnit;
         public int ProjectionMinUnitsForRate;
+        public string SpawnAnchor = "lord";
+        public int FrontRadiusTiles;
+        public double SpawnInitSeconds, BattleSliceSeconds;
+        public bool FrontAnchor => SpawnAnchor == "front";
 
         public bool IsMilitary(int chimp) => Array.IndexOf(Military, chimp) >= 0;
 
@@ -126,8 +137,14 @@ namespace ByzantineSelfTest
             p.ProjectionPriorMiBPerUnit = Num(root, "projection_prior_mib_per_unit", 0.001, 64, e);
             p.ProjectionMinMiBPerUnit = Num(root, "projection_min_mib_per_unit", 0, 64, e);
             p.ProjectionMinUnitsForRate = Int(root, "projection_min_units_for_rate", 1, 10000, e);
-            double stepTime = p.SettleSeconds + p.MoveSeconds + p.BattleSeconds;
-            if (e.Count == 0 && p.MinStepSeconds < stepTime) e.Add($"min_step_seconds {p.MinStepSeconds} is below settle+move+battle {stepTime}");
+            p.SpawnAnchor = root.TryGetValue("spawn_anchor", out object anchorValue) ? anchorValue as string : null;
+            if (p.SpawnAnchor == null) e.Add("spawn_anchor missing");
+            else if (p.SpawnAnchor != "front" && p.SpawnAnchor != "lord") e.Add($"spawn_anchor '{p.SpawnAnchor}' must be \"front\" (armies around the rally point, in contact range) or \"lord\" (around each lord)");
+            p.FrontRadiusTiles = Int(root, "front_radius_tiles", 4, 120, e);
+            p.SpawnInitSeconds = Num(root, "spawn_init_seconds", 1, 120, e);
+            p.BattleSliceSeconds = Num(root, "battle_slice_seconds", 1, 60, e);
+            double stepTime = p.SettleSeconds + p.MoveSeconds + p.BattleSeconds + p.SpawnInitSeconds;
+            if (e.Count == 0 && p.MinStepSeconds < stepTime) e.Add($"min_step_seconds {p.MinStepSeconds} is below settle+move+battle+spawn_init {stepTime}");
             return e.Count == 0 ? p : null;
         }
 
@@ -319,6 +336,219 @@ namespace ByzantineSelfTest
             if (managed > 0) { source = Managed; return managed; }
             source = Unreadable;
             return 0;
+        }
+    }
+
+    /// <summary>
+    /// Which event phases S5 counts (run-20261127-133339: 0 kills while harness units died). SE 2.14.6 BulkUnitDetours
+    /// raises OnUnitKilledByMelee and OnUnitKilledByProjectile from context hooks with EventHookPhase.Pre only, so a
+    /// Post-only counter never counts a kill; OnUnitDelete is a detour raised Pre (record still filled) and Post (after
+    /// the native delete), counted once at Post.
+    /// </summary>
+    internal static class S5EventCounting
+    {
+        public const string Pre = "Pre", Post = "Post";
+        public static bool CountKill(string phase) => phase == Pre;
+        public static bool CountDetour(string phase) => phase == Post;
+        public static bool ReadBeforeDetour(string phase) => phase == Pre;
+    }
+
+    /// <summary>
+    /// Waiting for spawned units to initialize (run-20261127-133339: right after spawning, 264 / 1481 / 162 records were
+    /// still AliveState 1 NeedsInit, which the census does not count as alive, so the steps read 200 / 437 / 2276 harness
+    /// units alive where 464 / 1918 / 2438 were alive ten seconds later). The step is judged once no unit of the step
+    /// is pending, or after spawn_init_seconds with the pending count reported.
+    /// </summary>
+    internal static class S5SpawnInit
+    {
+        public static S5AdmitKind State(int pending, double secondsWaited, double timeoutSeconds)
+            => pending <= 0 ? S5AdmitKind.Admit : secondsWaited >= timeoutSeconds ? S5AdmitKind.Fail : S5AdmitKind.Wait;
+    }
+
+    /// <summary>
+    /// Where every harness unit is (lead, 2026-11-27: "find out what removes them"). Per global id, in this order: alive
+    /// (IsAlive record), pending (NeedsInit record), deleted (an OnUnitDelete was observed for it; split by the first kill
+    /// event naming it), other state (a record in another non-free state: MarkedForDeletion, Paused, ...), else missing: it left its
+    /// record without an observed delete. Missing and pending are the faults; a deletion without a kill event is reported
+    /// with its count, not judged.
+    /// </summary>
+    internal sealed class S5HarnessAccount
+    {
+        public int Spawned, Alive, Pending, OtherState, Deleted, DeletedAfterMelee, DeletedAfterProjectile, DeletedWithoutKill, Missing;
+        public readonly List<uint> MissingExamples = new List<uint>(), NoKillExamples = new List<uint>();
+        public bool Holds => Pending == 0 && Missing == 0;
+
+        public static S5HarnessAccount Of(IEnumerable<uint> spawned, Func<uint, bool> alive, Func<uint, bool> pending, Func<uint, bool> otherState,
+            Func<uint, bool> deleted, Func<uint, string> killedBy)
+        {
+            var a = new S5HarnessAccount();
+            foreach (uint g in spawned ?? Enumerable.Empty<uint>())
+            {
+                a.Spawned++;
+                if (alive(g)) a.Alive++;
+                else if (pending(g)) a.Pending++;
+                else if (deleted(g))
+                {
+                    a.Deleted++;
+                    string k = killedBy(g);
+                    if (k == "melee") a.DeletedAfterMelee++;
+                    else if (k == "projectile") a.DeletedAfterProjectile++;
+                    else { a.DeletedWithoutKill++; if (a.NoKillExamples.Count < 10) a.NoKillExamples.Add(g); }
+                }
+                else if (otherState(g)) a.OtherState++;
+                else { a.Missing++; if (a.MissingExamples.Count < 10) a.MissingExamples.Add(g); }
+            }
+            return a;
+        }
+
+        public string Describe() => $"{Spawned} spawned: {Alive} alive, {Pending} still NeedsInit, {OtherState} in another record state, {Deleted} deleted ({DeletedAfterMelee} after a melee kill, {DeletedAfterProjectile} after a projectile kill, {DeletedWithoutKill} without a kill event), {Missing} gone without a delete event";
+
+        public S5Obj ToObj() => new S5Obj().Add("spawned", Spawned).Add("alive", Alive).Add("pending_init", Pending).Add("other_state", OtherState).Add("deleted", Deleted)
+            .Add("deleted_after_melee_kill", DeletedAfterMelee).Add("deleted_after_projectile_kill", DeletedAfterProjectile).Add("deleted_without_kill_event", DeletedWithoutKill)
+            .Add("missing", Missing).Add("holds", Holds)
+            .Add("missing_examples", MissingExamples.Select(v => (object)(long)v).ToList()).Add("no_kill_examples", NoKillExamples.Select(v => (object)(long)v).ToList());
+    }
+
+    /// <summary>
+    /// Spawn anchors (lead, 2026-11-27: no battle in the 60 s windows of run-20261127-133339, the armies started at their
+    /// lords and few reached the rally point). "front": one anchor per player on a ring of front_radius_tiles around the
+    /// rally point, at the angle of that player's meeting point, so the armies start near each other and march into one
+    /// another. A spawn tile belongs to a player only when it is at least <c>margin</c> tiles nearer (Chebyshev) to that
+    /// player's anchor than to every other anchor, so two armies never share a block.
+    /// </summary>
+    internal static class S5Anchors
+    {
+        public static List<(int X, int Y)> Front(int cx, int cy, int count, int radius)
+        {
+            var r = new List<(int X, int Y)>();
+            for (int k = 0; k < count; k++)
+            {
+                double a = 2 * Math.PI * k / Math.Max(1, count);
+                r.Add((cx + (int)Math.Round(radius * Math.Cos(a)), cy + (int)Math.Round(radius * Math.Sin(a))));
+            }
+            return r;
+        }
+
+        public static bool Owns(int x, int y, IList<(int X, int Y)> anchors, int index, int margin)
+        {
+            int own = Math.Max(Math.Abs(x - anchors[index].X), Math.Abs(y - anchors[index].Y));
+            for (int k = 0; k < anchors.Count; k++)
+                if (k != index && own + margin > Math.Max(Math.Abs(x - anchors[k].X), Math.Abs(y - anchors[k].Y))) return false;
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// OnTick intervals without the deliberate save/load pause (run-20261127-133339: the step maxima 1815 and 2839 ms were
+    /// that pause: stock pause, 0.5 s quiet wait, save 1218 / 1319 ms, load 1075 / 936 ms, resume; one OnTick fell inside
+    /// the first load and split its gap; every window maximum was at most 164 ms). While paused no interval is recorded;
+    /// the first OnTick after Resume yields the whole gap (last OnTick before the pause to it) as PauseGapMs instead of
+    /// an interval.
+    /// </summary>
+    internal sealed class S5TickGate
+    {
+        private long _last, _beforePause, _resumeAt;
+        private bool _paused, _resumed;
+        public bool Paused => _paused;
+        public double? PauseGapMs { get; private set; }
+        public int EventsWhilePaused { get; private set; }
+        /// <summary>The newest OnTick, or the resume when no OnTick followed it yet (the stall rule's reference).</summary>
+        public long LastTimestamp => Math.Max(_last, _resumeAt);
+
+        public double? Interval(long timestamp, long frequency)
+        {
+            if (frequency <= 0) return null;
+            if (_paused) { EventsWhilePaused++; return null; }
+            if (_resumed)
+            {
+                _resumed = false;
+                if (_beforePause > 0 && timestamp >= _beforePause) PauseGapMs = (timestamp - _beforePause) * 1000.0 / frequency;
+                _last = timestamp;
+                return null;
+            }
+            if (_last == 0 || timestamp < _last) { _last = timestamp; return null; }
+            double ms = (timestamp - _last) * 1000.0 / frequency;
+            _last = timestamp;
+            return ms;
+        }
+
+        public void Pause()
+        {
+            if (_paused) return;
+            _paused = true;
+            _resumed = false;
+            _beforePause = _last;
+            PauseGapMs = null;
+            EventsWhilePaused = 0;
+        }
+
+        public void Resume(long timestamp)
+        {
+            if (!_paused) return;
+            _paused = false;
+            _resumed = true;
+            _resumeAt = timestamp;
+        }
+    }
+
+    /// <summary>
+    /// Fixed-length slices of a window (battle_slice_seconds) for kills per second and OnTick timing during a fight. The
+    /// slice of an event is floor(elapsed / slice length), at most MaxSlices; the last slice reports its real length.
+    /// </summary>
+    internal sealed class S5SliceSeries
+    {
+        public const int MaxSlices = 120;
+        public readonly double SliceSeconds;
+        private readonly List<Slice> _slices = new List<Slice>();
+
+        public sealed class Slice
+        {
+            public int Index;
+            public int KillsMelee, KillsProjectile, Deleted;
+            public long Events;
+            public readonly S5Histogram Ticks = new S5Histogram();
+            public int Kills => KillsMelee + KillsProjectile;
+        }
+
+        public S5SliceSeries(double sliceSeconds) { SliceSeconds = sliceSeconds > 0 ? sliceSeconds : 10; }
+        public IReadOnlyList<Slice> Slices => _slices;
+
+        public Slice At(double elapsedSeconds)
+        {
+            int i = double.IsNaN(elapsedSeconds) || elapsedSeconds < 0 ? 0 : (int)Math.Min(MaxSlices - 1, Math.Floor(elapsedSeconds / SliceSeconds));
+            while (_slices.Count <= i) _slices.Add(new Slice { Index = _slices.Count });
+            return _slices[i];
+        }
+
+        public double SliceLength(int index, double totalSeconds)
+        {
+            double t0 = index * SliceSeconds;
+            return index == MaxSlices - 1 ? Math.Max(0, totalSeconds - t0) : Math.Max(0, Math.Min(SliceSeconds, totalSeconds - t0));
+        }
+
+        public double PeakKillsPerSecond(double totalSeconds)
+        {
+            double best = 0;
+            foreach (var s in _slices)
+            {
+                double len = SliceLength(s.Index, totalSeconds);
+                if (len >= 1 && s.Kills / len > best) best = s.Kills / len;
+            }
+            return best;
+        }
+
+        public List<object> ToObj(double totalSeconds)
+        {
+            var r = new List<object>();
+            foreach (var s in _slices)
+            {
+                double len = SliceLength(s.Index, totalSeconds);
+                r.Add(new S5Obj().Add("t0_s", Math.Round(s.Index * SliceSeconds, 1)).Add("seconds", Math.Round(len, 2))
+                    .Add("kills_melee", s.KillsMelee).Add("kills_projectile", s.KillsProjectile).Add("kills_per_second", len > 0 ? Math.Round(s.Kills / len, 3) : 0)
+                    .Add("deleted", s.Deleted).Add("ontick_events", s.Events)
+                    .Add("tick_p50_ms", s.Ticks.Percentile(0.5)).Add("tick_p99_ms", s.Ticks.Percentile(0.99)).Add("tick_max_ms", Math.Round(s.Ticks.Max, 3)));
+            }
+            return r;
         }
     }
 
@@ -649,6 +879,9 @@ namespace ByzantineSelfTest
         public int Target, Capped, MilitaryAlive, Spawned, SpawnFailures, Kills;
         public string Status, StopReason, CapReason;
         public double TickP99Ms, TickMaxMs, PeakJobCommitGiB, PeakWorkingSetGiB;
+        /// <summary>harness_account_step_end (0.1.17+): -1 when absent.</summary>
+        public int HarnessAlive = -1, HarnessMissing = -1, HarnessDeletedWithoutKill = -1;
+        public double BattleKillsPerSecond = -1;
     }
 
     internal sealed class S5ResultSummary
@@ -696,8 +929,15 @@ namespace ByzantineSelfTest
                 };
                 if (s.TryGetValue("spawn", out object sp) && sp is Dictionary<string, object> spawn)
                 { x.Spawned = Int(spawn, "confirmed"); x.SpawnFailures = Int(spawn, "failed"); }
-                if (s.TryGetValue("census_after_spawn", out object ca) && ca is Dictionary<string, object> census) x.MilitaryAlive = Int(census, "military_alive");
-                if (s.TryGetValue("battle", out object bt) && bt is Dictionary<string, object> battle) x.Kills = Int(battle, "kills_melee") + Int(battle, "kills_projectile");
+                // 0.1.17+: the census after the spawned units initialized; older results only have the one taken right after spawning.
+                if ((s.TryGetValue("census_after_init", out object ca) || s.TryGetValue("census_after_spawn", out ca)) && ca is Dictionary<string, object> census) x.MilitaryAlive = Int(census, "military_alive");
+                if (s.TryGetValue("battle", out object bt) && bt is Dictionary<string, object> battle)
+                {
+                    x.Kills = Int(battle, "kills_melee") + Int(battle, "kills_projectile");
+                    if (battle.TryGetValue("battle_window_kills_per_second", out object kps) && kps is double k) x.BattleKillsPerSecond = k;
+                }
+                if (s.TryGetValue("harness_account_step_end", out object ha) && ha is Dictionary<string, object> acct)
+                { x.HarnessAlive = Int(acct, "alive"); x.HarnessMissing = Int(acct, "missing"); x.HarnessDeletedWithoutKill = Int(acct, "deleted_without_kill_event"); }
                 if (s.TryGetValue("tick_interval", out object ti) && ti is Dictionary<string, object> tick) { x.TickP99Ms = Num(tick, "p99_ms"); x.TickMaxMs = Num(tick, "max_ms"); }
                 if (s.TryGetValue("memory", out object me) && me is Dictionary<string, object> mem) { x.PeakJobCommitGiB = Num(mem, "peak_job_commit_gib"); x.PeakWorkingSetGiB = Num(mem, "peak_working_set_gib"); }
                 if (x.Status == null) r.Errors.Add($"step {x.Target}: status missing");

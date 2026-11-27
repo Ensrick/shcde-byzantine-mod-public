@@ -58,6 +58,13 @@ namespace ByzantineSelfTest.GuardTests
             Conservation();
             Result();
             Readiness();
+            Counting();
+            SpawnInit();
+            Account();
+            Anchors();
+            TickGate();
+            Slices();
+            DriverSource();
             Console.WriteLine($"S5StressTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }
@@ -167,6 +174,10 @@ namespace ByzantineSelfTest.GuardTests
                     T("shipped plan soft floors sit above the runner kill floors (4 GiB RAM, 8 GiB commit) by at least 1 GiB",
                         p.SoftFloorAvailablePhysicalGiB >= 5 && p.SoftFloorCommitHeadroomGiB >= 9, $"{p.SoftFloorAvailablePhysicalGiB}/{p.SoftFloorCommitHeadroomGiB}");
                     T("shipped plan resolves names to the installed enum values", p.SpawnMix.Contains(Chimp("CHIMP_TYPE_SPEARMAN")) && p.IsMilitary(Chimp("CHIMP_TYPE_KNIGHT")) && !p.IsMilitary(Chimp("CHIMP_TYPE_LORD")));
+                    T("shipped plan spawns the armies at the front (in contact range), not at the lords", p.FrontAnchor && p.FrontRadiusTiles >= 8 && p.FrontRadiusTiles <= 30, $"{p.SpawnAnchor} {p.FrontRadiusTiles}");
+                    T("shipped plan battle window is long enough to observe kills (>= 120 s, sliced)", p.BattleSeconds >= 120 && p.BattleSliceSeconds > 0 && p.BattleSliceSeconds <= p.BattleSeconds / 4,
+                        $"{p.BattleSeconds} s / {p.BattleSliceSeconds} s");
+                    T("shipped plan waits for spawned units to initialize before judging a step", p.SpawnInitSeconds >= 10, p.SpawnInitSeconds.ToString());
                     T("shipped plan time budget fits the default S5 timeout", 4 * (p.MinStepSeconds + 45) + 2 * (p.PostLoadSeconds + 180) + p.StartSeconds + p.BaselineSeconds + 300 < 2310,
                         "driver deadline 2310 s (runner 2400 - 90)");
                 }
@@ -186,6 +197,13 @@ namespace ByzantineSelfTest.GuardTests
             Bad("missing field", good.Replace("\"orders_per_frame\": 1000,", ""), "orders_per_frame missing");
             Bad("missing projection field", good.Replace("\"projection_safety_factor\": 1.5,", ""), "projection_safety_factor missing");
             Bad("safety factor below 1", good.Replace("\"projection_safety_factor\": 1.5", "\"projection_safety_factor\": 0.5"), "projection_safety_factor");
+            Bad("unknown spawn anchor", good.Replace("\"spawn_anchor\": \"front\"", "\"spawn_anchor\": \"centre\""), "spawn_anchor 'centre'");
+            Bad("missing spawn anchor", good.Replace("\"spawn_anchor\": \"front\",", ""), "spawn_anchor missing");
+            Bad("missing spawn init wait", good.Replace("\"spawn_init_seconds\": 30,", ""), "spawn_init_seconds missing");
+            Bad("front radius below 4 tiles", good.Replace("\"front_radius_tiles\": 16", "\"front_radius_tiles\": 2"), "front_radius_tiles");
+            Bad("slice length 0", good.Replace("\"battle_slice_seconds\": 10", "\"battle_slice_seconds\": 0"), "battle_slice_seconds");
+            var lordPlan = S5Plan.Parse(good.Replace("\"spawn_anchor\": \"front\"", "\"spawn_anchor\": \"lord\""), Chimp, out List<string> le);
+            T("plan accepts the lord anchor (run-20261127-133339 behaviour)", lordPlan != null && !lordPlan.FrontAnchor, string.Join("; ", le));
         }
 
         private static void Bad(string name, string json, string expect)
@@ -369,9 +387,11 @@ namespace ByzantineSelfTest.GuardTests
             tick.Add(25); tick.Add(26); tick.Add(180);
             var step = new S5Obj().Add("index", 0).Add("target", 500).Add("capped_target", 500).Add("cap_reason", null)
                 .Add("spawn", new S5Obj().Add("calls", 480).Add("confirmed", 470).Add("failed", 10))
-                .Add("census_after_spawn", new S5Obj().Add("military_alive", 512))
+                .Add("census_after_spawn", new S5Obj().Add("military_alive", 236))
+                .Add("census_after_init", new S5Obj().Add("military_alive", 512))
+                .Add("harness_account_step_end", new S5Obj().Add("alive", 450).Add("missing", 0).Add("deleted_without_kill_event", 2))
                 .Add("status", "completed").Add("stop_reason", null)
-                .Add("battle", new S5Obj().Add("kills_melee", 40).Add("kills_projectile", 12))
+                .Add("battle", new S5Obj().Add("kills_melee", 40).Add("kills_projectile", 12).Add("battle_window_kills_per_second", 0.433))
                 .Add("tick_interval", tick.ToObj())
                 .Add("memory", new S5Obj().Add("peak_job_commit_gib", 9.5).Add("peak_working_set_gib", 5.25));
             var capped = new S5Obj().Add("index", 3).Add("target", 10000).Add("capped_target", 8300).Add("cap_reason", "requested 10000 military units; \"quoted\" limit")
@@ -389,6 +409,9 @@ namespace ByzantineSelfTest.GuardTests
             T("result native limits", r.ChimpsLimit == 10000 && r.RecordSpan == 9999 && r.TribesLimit == 2000);
             T("result steps, cap and stop reason", r.Steps.Count == 3 && r.Steps[0].MilitaryAlive == 512 && r.Steps[0].Spawned == 470 && r.Steps[0].SpawnFailures == 10
                 && r.Steps[0].Kills == 52 && r.Steps[1].Capped == 8300 && r.Steps[1].CapReason.Contains("\"quoted\"") && r.Steps[1].StopReason.StartsWith("memory") && r.Steps[2].Status == "skipped");
+            T("result reads the census after init over the one right after spawning (run-20261127-133339)", r.Steps[0].MilitaryAlive == 512);
+            T("result harness account and battle kills per second; absent on older steps", r.Steps[0].HarnessAlive == 450 && r.Steps[0].HarnessMissing == 0
+                && r.Steps[0].HarnessDeletedWithoutKill == 2 && r.Steps[0].BattleKillsPerSecond == 0.433 && r.Steps[1].HarnessMissing == -1 && r.Steps[1].BattleKillsPerSecond == -1);
             T("result tick and memory", r.Steps[0].TickP99Ms == 180 && r.Steps[0].TickMaxMs == 180 && r.Steps[0].PeakJobCommitGiB == 9.5 && r.Steps[0].PeakWorkingSetGiB == 5.25,
                 $"{r.Steps[0].TickP99Ms}/{r.Steps[0].TickMaxMs}");
             T("result save/load cycles and exact count", r.SaveLoadCycles == 2 && r.SaveLoadExact == 1);
@@ -398,6 +421,123 @@ namespace ByzantineSelfTest.GuardTests
             T("result reader flags a step without status", S5ResultReader.Parse("{\"schema\": \"byz-s5-stress/1\", \"run\": \"x\", \"status\": \"running\", \"steps\": [{\"target\": 500}]}").Errors.Any(e => e.Contains("status missing")));
             T("result writer escapes control characters", S5JsonOut.Write(new S5Obj().Add("s", "a\nb\t\"c\\")).Contains("\"a\\nb\\t\\\"c\\\\\""));
             T("result writer turns NaN into null", S5JsonOut.Write(new S5Obj().Add("x", double.NaN)).Contains("\"x\": null"));
+        }
+
+        // ------------------------------------------------------------------ 0.1.17: kill counting, init wait, accounting, front, pause, slices
+
+        private static void Counting()
+        {
+            // SE 2.14.6 BulkUnitDetours: both kill events are raised once, from context hooks, with EventHookPhase.Pre.
+            T("kills are counted at Pre, the only phase SE raises them with", S5EventCounting.CountKill("Pre") && !S5EventCounting.CountKill("Post"));
+            T("detour events (OnUnitDelete, OnUnitCreate) are counted once, at Post", S5EventCounting.CountDetour("Post") && !S5EventCounting.CountDetour("Pre"));
+            T("OnUnitDelete reads the global id at Pre (the record is still filled)", S5EventCounting.ReadBeforeDetour("Pre") && !S5EventCounting.ReadBeforeDetour("Post"));
+            int counted = new[] { "Pre" }.Count(S5EventCounting.CountKill);
+            T("run-20261127-133339 regression: a Pre-only kill stream is not dropped", counted == 1);
+        }
+
+        private static void SpawnInit()
+        {
+            // run-20261127-133339 step 500: right after spawning 264 of 464 records were NeedsInit, all alive 10 s later.
+            T("init wait: pending units right after the spawn calls wait", S5SpawnInit.State(264, 0.02, 30) == S5AdmitKind.Wait);
+            T("init wait: none pending admits the judgement", S5SpawnInit.State(0, 0.5, 30) == S5AdmitKind.Admit);
+            T("init wait: still pending at the timeout fails", S5SpawnInit.State(3, 30, 30) == S5AdmitKind.Fail);
+        }
+
+        private static void Account()
+        {
+            var spawned = Enumerable.Range(1, 464).Select(i => (uint)i).ToList();
+            // The first live judgement: 200 IsAlive, 264 NeedsInit; nothing was deleted.
+            var early = S5HarnessAccount.Of(spawned, g => g <= 200, g => g > 200, g => false, g => false, g => null);
+            T("account: the run-20261127-133339 step-500 read is pending, not lost", early.Alive == 200 && early.Pending == 264 && early.Missing == 0 && !early.Holds, early.Describe());
+            var settled = S5HarnessAccount.Of(spawned, g => true, g => false, g => false, g => false, g => null);
+            T("account: ten seconds later all 464 alive", settled.Alive == 464 && settled.Holds);
+            var killed = new Dictionary<uint, string> { [1] = "melee", [2] = "projectile" };
+            var fight = S5HarnessAccount.Of(spawned, g => g > 4, g => false, g => g == 4, g => g <= 3, g => killed.TryGetValue(g, out string k) ? k : null);
+            T("account: deletions split by the kill event naming them", fight.Deleted == 3 && fight.DeletedAfterMelee == 1 && fight.DeletedAfterProjectile == 1 && fight.DeletedWithoutKill == 1
+                && fight.NoKillExamples.SequenceEqual(new uint[] { 3 }) && fight.OtherState == 1 && fight.Alive == 460 && fight.Holds, fight.Describe());
+            var lost = S5HarnessAccount.Of(spawned, g => g > 2, g => false, g => false, g => false, g => null);
+            T("account: a unit gone without a delete event is missing and fails", lost.Missing == 2 && !lost.Holds && lost.MissingExamples.SequenceEqual(new uint[] { 1, 2 }), lost.Describe());
+            var alivePrecedence = S5HarnessAccount.Of(new uint[] { 9 }, g => true, g => false, g => false, g => true, g => "melee");
+            T("account: a live record wins over an earlier delete (save/load restores identities)", alivePrecedence.Alive == 1 && alivePrecedence.Deleted == 0);
+            var o = S5JsonOut.Write(fight.ToObj());
+            T("account: result object names every bucket", o.Contains("\"deleted_after_melee_kill\": 1") && o.Contains("\"deleted_without_kill_event\": 1") && o.Contains("\"missing\": 0") && o.Contains("\"holds\": true"), o);
+        }
+
+        private static void Anchors()
+        {
+            var a3 = S5Anchors.Front(400, 400, 3, 16);
+            T("front: one anchor per player on the ring", a3.Count == 3 && a3[0] == (416, 400) && a3.All(p => Math.Abs(Math.Sqrt((p.X - 400) * (p.X - 400) + (p.Y - 400) * (p.Y - 400)) - 16) < 1));
+            var r = new System.Random(5);
+            bool disjoint = true;
+            for (int i = 0; i < 2000; i++)
+            {
+                int x = r.Next(370, 431), y = r.Next(370, 431);
+                if (Enumerable.Range(0, 3).Count(k => S5Anchors.Owns(x, y, a3, k, 3)) > 1) { disjoint = false; break; }
+            }
+            T("front: no tile belongs to two armies", disjoint);
+            T("front: a tile at the own anchor is owned", Enumerable.Range(0, 3).All(k => S5Anchors.Owns(a3[k].X, a3[k].Y, a3, k, 3)));
+            T("front: the rally point itself (equidistant) belongs to nobody", Enumerable.Range(0, 3).All(k => !S5Anchors.Owns(400, 400, a3, k, 3)));
+            var a8 = S5Anchors.Front(400, 400, 8, 16);
+            T("front: eight distinct anchors for seven opponents", a8.Distinct().Count() == 8);
+            // Armies at radius 16 start roughly 27 tiles apart (3 players); the meeting points (rally_spread 6) are about 10 apart.
+            int gap = Math.Max(Math.Abs(a3[0].X - a3[1].X), Math.Abs(a3[0].Y - a3[1].Y));
+            T("front: neighbouring anchors are within one move window of each other (10-40 tiles)", gap >= 10 && gap <= 40, gap.ToString());
+        }
+
+        private static void TickGate()
+        {
+            const long f = 1000;   // 1 tick = 1 ms
+            var g = new S5TickGate();
+            T("gate: the first OnTick has no interval", g.Interval(1000, f) == null);
+            T("gate: a running interval", g.Interval(1026, f) == 26);
+            g.Pause();
+            T("gate: no interval while paused", g.Interval(1500, f) == null && g.Interval(2000, f) == null && g.EventsWhilePaused == 2);
+            g.Resume(3500);
+            T("gate: the stall reference is the resume until the next OnTick", g.LastTimestamp == 3500);
+            // run-20261127-133339 step 10000: 0 OnTick during the load; one gap of about 2.84 s.
+            T("gate: the first OnTick after the resume yields no interval", g.Interval(3865, f) == null);
+            T("gate: it reports the whole pause gap instead", g.PauseGapMs == 2839, (g.PauseGapMs ?? -1).ToString());
+            T("gate: intervals resume normally", g.Interval(3891, f) == 26);
+            var h = new S5Histogram();
+            var g2 = new S5TickGate();
+            foreach (long t in new long[] { 0, 26, 52, 78 }) { var ms = g2.Interval(t + 1, f); if (ms.HasValue) h.Add(ms.Value); }
+            g2.Pause(); g2.Interval(900, f); g2.Resume(2600);
+            foreach (long t in new long[] { 2895, 2921, 2947 }) { var ms = g2.Interval(t, f); if (ms.HasValue) h.Add(ms.Value); }
+            T("gate: a save/load pause no longer sets the step maximum", h.Max == 26 && g2.PauseGapMs == 2816, $"max {h.Max}, gap {g2.PauseGapMs}");
+            var g3 = new S5TickGate();
+            g3.Resume(10);
+            T("gate: a resume without a pause changes nothing", g3.Interval(20, f) == null && g3.PauseGapMs == null && g3.Interval(46, f) == 26);
+        }
+
+        private static void Slices()
+        {
+            var s = new S5SliceSeries(10);
+            for (int i = 0; i < 30; i++) s.At(3).KillsMelee++;          // 0-10 s: 30 kills
+            for (int i = 0; i < 5; i++) s.At(12.5).KillsProjectile++;   // 10-20 s: 5 kills
+            s.At(24).Ticks.Add(44);                                     // 20-25 s (window ends at 25 s)
+            T("slices: events land in floor(elapsed / length)", s.Slices.Count == 3 && s.Slices[0].Kills == 30 && s.Slices[1].Kills == 5);
+            T("slices: the last slice reports its real length", s.SliceLength(2, 25) == 5 && s.SliceLength(0, 25) == 10);
+            T("slices: peak kills per second", Math.Abs(s.PeakKillsPerSecond(25) - 3.0) < 1e-9, s.PeakKillsPerSecond(25).ToString());
+            string json = S5JsonOut.Write(new S5Obj().Add("slices", s.ToObj(25)));
+            T("slices: written with kills per second and tick timing", json.Contains("\"kills_per_second\": 3") && json.Contains("\"tick_max_ms\": 44") && json.Contains("\"t0_s\": 20"), json);
+            T("slices: the count is bounded", new S5SliceSeries(1).At(1e6).Index == S5SliceSeries.MaxSlices - 1);
+            T("slices: negative or NaN elapsed goes to the first slice", new S5SliceSeries(10).At(-3).Index == 0 && new S5SliceSeries(10).At(double.NaN).Index == 0);
+        }
+
+        /// <summary>Source contract: the driver counts every SE event phase through S5EventCounting (run-20261127-133339
+        /// filtered both kill events on Post, which SE never raises for them).</summary>
+        private static void DriverSource()
+        {
+            string path = null;
+            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null && path == null; dir = dir.Parent)
+                if (File.Exists(Path.Combine(dir.FullName, "runtime", "selftest", "src", "ScenarioS5Stress.cs"))) path = Path.Combine(dir.FullName, "runtime", "selftest", "src", "ScenarioS5Stress.cs");
+            T("driver source found", path != null);
+            if (path == null) return;
+            string src = File.ReadAllText(path);
+            T("driver: no raw EventHookPhase comparison (all through S5EventCounting)", !src.Contains("EventHookPhase.Post") && !src.Contains("EventHookPhase.Pre"));
+            T("driver: both kill handlers use CountKill", System.Text.RegularExpressions.Regex.Matches(src, @"S5EventCounting\.CountKill\(").Count == 2);
+            T("driver: the step is judged after the init wait", src.Contains("case Phase.SpawnInit: DoSpawnInit(now)") && src.Contains("JudgeStep(c, waited)"));
+            T("driver: the save/load pause goes through the tick gate", src.Contains("_gate.Pause()") && src.Contains("_gate.Resume("));
         }
 
         private static void Readiness()

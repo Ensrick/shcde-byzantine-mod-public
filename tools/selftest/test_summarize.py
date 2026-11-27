@@ -154,16 +154,19 @@ def s5_section(run, check):
         'limits': {'chimps_limit': 10000, 'se_unit_record_span': 9999, 'usable_unit_ceiling': 9999, 'tribes_limit': 2000, 'tribes_count_at_baseline': 40,
                    'structs_limit': 4000, 'structs_count_at_baseline': 300},
         'steps': [
-            {'target': 500, 'capped_target': 500, 'status': 'completed', 'spawn': {'confirmed': 470, 'failed': 0}, 'census_after_spawn': {'military_alive': 512},
-             'movement': {'moved_fraction': 0.93}, 'battle': {'kills_melee': 40, 'kills_projectile': 12},
+            {'target': 500, 'capped_target': 500, 'status': 'completed', 'spawn': {'confirmed': 470, 'failed': 0}, 'census_after_spawn': {'military_alive': 236},
+             'census_after_init': {'military_alive': 512},
+             'harness_account_step_end': {'alive': 450, 'deleted_after_melee_kill': 8, 'deleted_after_projectile_kill': 4, 'deleted_without_kill_event': 1, 'missing': 0},
+             'movement': {'moved_fraction': 0.93}, 'battle': {'kills_melee': 40, 'kills_projectile': 12, 'battle_window_kills_per_second': 0.4, 'battle_window_peak_slice_kills_per_second': 1.2},
              'tick_interval': {'p50_ms': 26, 'p99_ms': 31, 'max_ms': 44.2}, 'memory': {'peak_job_commit_gib': 9.5}},
             {'target': 10000, 'capped_target': 9200, 'cap_reason': 'requested 10000 military units; the native unit limit leaves room for 9200',
              'status': 'stopped-early', 'stop_reason': 'memory: available physical RAM 5.10 GiB under the S5 soft floor 6 GiB',
              'spawn': {'confirmed': 3100, 'failed': 2}, 'census_after_spawn': {'military_alive': 5300}},
             {'target': 20000, 'status': 'skipped', 'reason': 'not started: an earlier step stopped early'},
         ],
-        'save_load': [{'after_step': 500, 'save': {'ms': 812.5, 'bytes': 4100000}, 'load': {'ms': 6400.0},
+        'save_load': [{'after_step': 500, 'save': {'ms': 812.5, 'bytes': 4100000}, 'load': {'ms': 6400.0}, 'ontick_gap_ms': 2839.3,
                        'conservation': {'verdict': 'Exact', 'missing': 0, 'extra': 0, 'changed': 0}}],
+        'harness_account': {'spawned': 3570, 'alive': 3400, 'deleted_after_melee_kill': 120, 'deleted_after_projectile_kill': 49, 'deleted_without_kill_event': 1, 'missing': 0},
         'run_peak': {'job_commit_gib': 14.2, 'job_limit_gib': 22.0, 'working_set_gib': 7.9},
     }
     (run / 's5-result.json').write_text(json.dumps(data, indent=2), encoding='utf-8')
@@ -172,10 +175,13 @@ def s5_section(run, check):
     check('S5 exit 0', rc == 0)
     check('S5 section and status', '## S5 skirmish AI/unit stress' in text and '- status **stopped-early** (memory: available physical RAM 5.10 GiB' in text)
     check('S5 native limits line', 'engine unit limit (PlayState.chimps_limit) 10000, SE unit record span 9999, usable ceiling 9999; tribes 40/2000' in text)
-    check('S5 completed step row', '| 500 | 500 | completed | 512 | 470 / 0 | 0.93 | 40 / 12 | 26 / 31 / 44.2 | 9.5 |  |' in text)
-    check('S5 stopped step row names the stop reason', '| 10000 | 9200 | stopped-early | 5300 | 3100 / 2 |' in text and 'under the S5 soft floor 6 GiB |' in text)
-    check('S5 skipped step row', '| 20000 | - | skipped | - | - / - | - | - / - | - / - / - | - | not started: an earlier step stopped early |' in text)
-    check('S5 save/load line', '- save/load after step 500: run save 812.5 ms 4100000 bytes, load 6400.0 ms; identities Exact (missing 0, extra 0, changed 0)' in text)
+    check('S5 completed step row: census after init, harness account, battle kills per second',
+          '| 500 | 500 | completed | 512 | 470 / 0 | 450 / 12 / 1 / 0 | 0.93 | 40 / 12 | 0.4 (1.2) | 26 / 31 / 44.2 | 9.5 |  |' in text)
+    check('S5 stopped step row (a pre-0.1.17 step: census after spawn, no account) names the stop reason',
+          '| 10000 | 9200 | stopped-early | 5300 | 3100 / 2 | - |' in text and 'under the S5 soft floor 6 GiB |' in text)
+    check('S5 skipped step row', '| 20000 | - | skipped | - | - / - | - | - | - / - | - | - / - / - | - | not started: an earlier step stopped early |' in text)
+    check('S5 save/load line with the pause gap', '- save/load after step 500: run save 812.5 ms 4100000 bytes, load 6400.0 ms; OnTick gap across the pause 2839.3 ms; identities Exact (missing 0, extra 0, changed 0)' in text)
+    check('S5 harness account line', '- harness units at the end: 3570 spawned, 3400 alive, 120 deleted after a melee kill, 49 after a projectile kill, 1 without a kill event, 0 gone without a delete event' in text)
     check('S5 run peaks', 'run peaks: job commit 14.2 GiB (job cap 22.0 GiB), working set 7.9 GiB' in text)
     (run / 's5-result.json').write_text(json.dumps(dict(data, schema='byz-s5-stress/0')), encoding='utf-8')
     summarize.main([str(run)])
