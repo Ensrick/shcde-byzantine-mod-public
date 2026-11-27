@@ -1,0 +1,16 @@
+{
+  "schema": "plugin_retirement/1",
+  "action": "retire",
+  "at": "2026-11-27T13:13:06.159155-06:00",
+  "pluginDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineVanguardLiveSliceProbe.dll",
+  "archivedTo": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins_archive\\ByzantineVanguardLiveSliceProbe.dll.retired.20261127-131243",
+  "files": {
+    ".": "A3CABE615A5009C3D96C45D8452C35BE7B7E127BCE0DFB6EFD73A2543ED9DBD0"
+  },
+  "otherPluginAndConfigFilesUnchanged": 5273,
+  "reason": "replaced by a folder install with info.json NetworkMode 0 (author decision path of 2026-11-26; byz-issues agent bundles)",
+  "abicheck": "PASS: 32 assemblies link against SE 2.14.6.0; 34 warnings.",
+  "abicheckExit": 0,
+  "gameStarted": false,
+  "restore": "py -3 tools/game_install/retire_plugin.py restore --game <game> --receipt runtime/game_install/retirements/20261127-131243-retire.json"
+}

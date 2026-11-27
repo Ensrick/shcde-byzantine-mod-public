@@ -1,0 +1,16 @@
+{
+  "schema": "plugin_retirement/1",
+  "action": "retire",
+  "at": "2026-11-27T13:12:41.940011-06:00",
+  "pluginDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineVanguardBalance.dll",
+  "archivedTo": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins_archive\\ByzantineVanguardBalance.dll.retired.20261127-131220",
+  "files": {
+    ".": "3FF8A29A1FE417062429F7C5D764CF8E4E661073597FC1E07E1A0D638DDD47C9"
+  },
+  "otherPluginAndConfigFilesUnchanged": 5274,
+  "reason": "replaced by a folder install with info.json NetworkMode 0 (author decision path of 2026-11-26; byz-issues agent bundles)",
+  "abicheck": "PASS: 33 assemblies link against SE 2.14.6.0; 34 warnings.",
+  "abicheckExit": 0,
+  "gameStarted": false,
+  "restore": "py -3 tools/game_install/retire_plugin.py restore --game <game> --receipt runtime/game_install/retirements/20261127-131220-retire.json"
+}
