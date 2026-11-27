@@ -1,0 +1,54 @@
+[
+  {
+    "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+    "source": "preview/ByzantinePreview.dll",
+    "sha256": "5B0434A52BC6CA388BF6992771C1FE4CAA4621EF8B50594386BC2180F7E43016",
+    "sourceCommit": "0cb3051df4d42cbf865f7e3c6a8b091c70f61a13",
+    "version": "0.1.18.1",
+    "buildProperties": {
+      "DdsPreviewPageIndexDataSource": {
+        "value": "_work/voice-apishared-20261126/inputs/TrustedPageIndexData.g.cs",
+        "sha256": "E9A8E7918BE3ED1C9A7C712107829EE38B2A317E78F2CF23F5FC2D2F741E823B"
+      },
+      "HeraldryReferencePath": {
+        "value": "_work/voice-apishared-20261126/inputs/ByzantineTeamHeraldry.dll",
+        "sha256": "15F73A3D7FF677D1F002E0B8DECD5F60B992807677A4C9E0C88FEB3C9D8309FE"
+      }
+    },
+    "replaces": "0D49C7CBD73474414F3D6C8ABD9E8AE6FAF7C28DA10FDB5BCBA49C7114B908E7"
+  },
+  {
+    "target": "BepInEx/plugins/ByzantinePreview/info.json",
+    "source": "preview/info.json",
+    "sha256": "B048B0D544F139C3C7000EAED6B0C2BD019C401A449083CEAF3061C4C0E9497C",
+    "sourceCommit": "0cb3051df4d42cbf865f7e3c6a8b091c70f61a13",
+    "version": "0.1.18.1",
+    "buildProperties": {
+      "DdsPreviewPageIndexDataSource": {
+        "value": "_work/voice-apishared-20261126/inputs/TrustedPageIndexData.g.cs",
+        "sha256": "E9A8E7918BE3ED1C9A7C712107829EE38B2A317E78F2CF23F5FC2D2F741E823B"
+      },
+      "HeraldryReferencePath": {
+        "value": "_work/voice-apishared-20261126/inputs/ByzantineTeamHeraldry.dll",
+        "sha256": "15F73A3D7FF677D1F002E0B8DECD5F60B992807677A4C9E0C88FEB3C9D8309FE"
+      }
+    },
+    "replaces": "D5824E7FE0CE45F1ADDD532DB168DFDBA320E9B1D39A48F492601DA6FDBB3BC2"
+  },
+  {
+    "target": "BepInEx/plugins/HospitallerTest/HospitallerTest.dll",
+    "source": "hospitaller/HospitallerTest.dll",
+    "sha256": "707C7E4798DB632F8955F7B400457A5D45FAB23666B98A9ED075D02497E8EB33",
+    "sourceCommit": "94bfe6b348b40afab4ae29ff14e5f90e4488a407",
+    "version": "0.1.3.3",
+    "replaces": "2505103B6A964D178B58BDB60383053F74F0A2152F511F2E11F07FD7B9745BA5"
+  },
+  {
+    "target": "BepInEx/plugins/HospitallerTest/info.json",
+    "source": "hospitaller/info.json",
+    "sha256": "B34BA3FD980D701C3EED5B6BF8AACBD7DAE7EE8FFC110D9C569EC81A4D584404",
+    "sourceCommit": "94bfe6b348b40afab4ae29ff14e5f90e4488a407",
+    "version": "0.1.3.3",
+    "replaces": "4FC9F07634C0F7D17E36FD3BAA7EADD8BFE4D9D1CDF7BCE59BBBB631ED67B95B"
+  }
+]

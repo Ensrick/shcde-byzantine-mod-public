@@ -1,0 +1,47 @@
+{
+ "tool": "ParityGate/1",
+ "control": {
+  "baseline": "installed ByzantinePreview.dll 0.1.18 (0d49c7cb)",
+  "candidate": "unchanged 40caa706 rebuilt with tools/abi/build_plugin_from_commit.py against SE 2.14.6 (1f8c6cec)",
+  "differences": [
+   "assembly-reference-changed R:SHCDESE"
+  ]
+ },
+ "candidate": {
+  "baseline": "control 1f8c6cec",
+  "candidate": "0.1.18.1 from 0cb3051d (5b0434a5)",
+  "countsByKind": {
+   "assembly-identity": 1,
+   "custom-attribute": 2,
+   "field-added": 4,
+   "field-metadata": 1,
+   "method-added": 5,
+   "method-body": 5,
+   "string-literal-added": 65,
+   "string-literal-removed": 1,
+   "type-added": 2
+  },
+  "nonStringDifferences": [
+   "assembly-identity A:assembly",
+   "custom-attribute A:assembly",
+   "custom-attribute T:ByzantinePreview.PreviewPlugin",
+   "field-added F:ByzantinePreview.ApiSharedVoiceRoute ByzantinePreview.HopliteAudioRuntime::apiSharedRoute",
+   "field-added F:System.Int32 ByzantinePreview.HopliteAudioRuntime::lastClickUnit",
+   "field-added F:System.Int64 ByzantinePreview.HopliteAudioRuntime::lastClickTicks",
+   "field-added F:System.Object ByzantinePreview.HopliteAudioRuntime::clickGate",
+   "field-metadata F:System.String ByzantinePreview.PreviewPlugin::Version",
+   "method-added M:System.Int32 ByzantinePreview.HopliteAudioRuntime::TakeClick(System.Int32,System.Boolean)",
+   "method-added M:System.String ByzantinePreview.HopliteAudioRuntime::RouteApiShared(ByzantinePreview.ApiSharedVoiceRoute/Request)",
+   "method-added M:System.Void ByzantinePreview.HopliteAudioRuntime::<Install>b#+0(System.String)",
+   "method-added M:System.Void ByzantinePreview.HopliteAudioRuntime::InstallApiShared(System.IntPtr,System.ReadOnlySpan`1<System.Byte>)",
+   "method-added M:System.Void ByzantinePreview.HopliteAudioRuntime::PlayRouted(ByzantinePreview.ApiSharedVoiceRoute/Request,System.String)",
+   "method-body M:System.Void ByzantinePreview.HopliteAudioRuntime::.ctor(BepInEx.Logging.ManualLogSource,ByzantinePreview.HoplitePlacement,System.String)",
+   "method-body M:System.Void ByzantinePreview.HopliteAudioRuntime::Dispose()",
+   "method-body M:System.Void ByzantinePreview.HopliteAudioRuntime::Install(System.IntPtr,System.ReadOnlySpan`1<System.Byte>)",
+   "method-body M:System.Void ByzantinePreview.HopliteAudioRuntime::SelectUnit(System.IntPtr,System.Int32,System.Int32,System.Int32)",
+   "method-body M:System.Void ByzantinePreview.PreviewPlugin::Awake()",
+   "type-added T:ByzantinePreview.ApiSharedVoiceRoute",
+   "type-added T:ByzantinePreview.ApiSharedVoiceRoute/Request"
+  ]
+ }
+}

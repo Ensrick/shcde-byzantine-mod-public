@@ -12,6 +12,13 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
+## 0.1.18.1 speech through APIShared UnitVoiceEvents (2026-11-26, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01181-apishared-voice-20261126` (0cb3051d on the installed 0.1.18 source 40caa706),
+  not from this 0.1.19 candidate source. With APIShared 0.47+ (0.73.4) Preview registers one Troop.Dispatcher
+  Pre rule instead of detouring the native speech dispatcher and output; same clips, families and triggers.
+  Record and evidence: `recipes/0.1.18.1-apishared-voice/README.md`. 0.1.19 must carry this change forward.
+
 ## 0.1.18 smaller paired Border Rider pages (2026-10-22, source candidate)
 
 - Bind a separately admitted one-bank layout/index: four paired2048 BC7 pages replace the original rider-body pair; all1296 frame identities, dimensions, literal pivots/PPU and complete compressed frame neighborhoods are preserved.
