@@ -8,7 +8,7 @@ dotnet run --project runtime/garrison/checks/GarrisonChecks.csproj --configurati
 
 The project requires a .NET 9 SDK and defaults ByzantineSdkSourceRoot to runtime/sdk/src. Set that MSBuild property explicitly when the maintained SDK sources are elsewhere. The project reports a missing Api/GameMapperAPI.cs instead of substituting an implementation.
 
-A passing run prints all 19 named cases and returns zero. The cases cover fresh placement admission, callback and click ownership, capture completion and expiry, carrier keys and sprite/flatten values, and two warmed allocation loops. Each allocation loop measures 10,000 actual calls after warmup with fixed dictionary capacity; these counters measure the managed host and are not an in-game benchmark.
+The current default run prints 42 named cases and returns zero. Its original 19 cases cover fresh placement admission, callback and click ownership, capture completion and expiry, carrier keys and sprite/flatten values, and two warmed allocation loops. Each allocation loop measures 10,000 actual calls after warmup with fixed dictionary capacity; these counters measure the managed host and are not an in-game benchmark.
 
 HostBindings suppresses only the five diagnostic-output leaves referenced by the physical GameMapperAPI and supplies the external MainControls.CurrentSubAction field. MapperTrace.Gate returns its input unchanged; these leaves do not set SDK availability, callback results, cursor state or mapper acceptance. The actual mapper remains compiled and exercised. Active diagnostic budgets, module identities, registry observations, log delivery and logging failure isolation are outside this host's coverage.
 
@@ -16,13 +16,13 @@ The fixture uses synchronous event delivery, controlled editor callbacks and que
 
 ## Optional stockpile-pitch and receipt contract checks
 
-The default `PitchContractChecks=false` keeps the original 19-case placement/capture/carrier suite. To include twelve recruitment/payment checks and four receipt-observer checks, run from the repository root:
+The default `PitchContractChecks=false` includes the original 19 placement/capture/carrier cases, five Ruins cases and eighteen Garrison identity cases. To include twelve recruitment/payment checks and four receipt-observer checks, run from the repository root:
 
 ```powershell
 dotnet run --project runtime/garrison/checks/GarrisonChecks.csproj --configuration Release -p:PitchContractChecks=true
 ```
 
-This mode runs all 35 cases with the same assertions and returns zero only when every case passes. `PitchProductionRoot` defaults to the repository's `runtime` directory; the existing `ByzantineSdkSourceRoot` default remains `runtime/sdk/src`. These properties can select a separately reviewed source tree. The project fails if a required source is absent; it does not replace production implementations.
+With the five Ruins cases, this mode expects 40 cases; the Garrison identity extension is default-only because Pitch retains its narrow recruitment identity double. This new optional composition has not been run. The historical 35-case results below remain unchanged. `PitchProductionRoot` defaults to the repository's `runtime` directory; the existing `ByzantineSdkSourceRoot` default remains `runtime/sdk/src`. These properties can select a separately reviewed source tree. The project fails if a required source is absent; it does not replace production implementations.
 
 The additional links compile the actual Garrison recruitment offer, Units equipment matcher, SDK recruitment Bill/CanRecruit/Query and SDK scratch-cost adapter. The cases distinguish raw stockpile pitch 7 from refined pitch 8, preserve 350 gold and the other seven offers, reject insufficient/wrong/extra payment, and check scratch restoration on success and exception. Controlled external stock and native query/purchase boundaries supply observations and scalar callback results; billing and matcher logic are not duplicated. The panel label change requires its production build and visual verification separately.
 
@@ -41,3 +41,54 @@ The maintained physical GarrisonChecks project was then built and run in both mo
 Actual Csc captures joined the emitted and executed managed-test DLLs to 8 default /15 Pitch physical manual sources, two generated sources per mode, 164 references and no resources. Before/after hashes matched for 188 default /195 Pitch unique compiler-input files; intermediate and final DLL bytes matched, and each run revalidated its exact prior build, captures and artifacts. The default test DLL is 49,152 bytes, SHA-256 `066135e2816efa0f2b2ea8a3fa39ec957f317df69681b604b093a1687f8dcbaf`; the Pitch test DLL is 85,504 bytes, SHA-256 `fd2d4a6f596160533cf1665eb2c1caf35fec02db9aea2a4ebf66d628102ad813`. Retained qualification receipts are named `garrison-maintained-{default-build,default-run,pitch-build,pitch-run}-20261112`; the reviewed guard was `0180166a37a23f7c2352695751f4d0c0550762ff80bac7459a2a7371127e2e19`.
 
 These are source-level managed-boundary results from the captured working-tree inputs. They are not a production plugin or a committed-export/net481 build. Native purchase, identity/admission/save behavior, GUI, active diagnostics, installation, visual and audio acceptance remain separate open gates.
+
+## Ruins V1 history codec regressions
+
+Five codec cases originally extended the default suite to 24 cases, or 40 with the
+existing optional Pitch cases. The Garrison extension below now brings the default to 42. They exercise the linked production store through
+legacy V1 records, 4,001 accumulated identities, invalid-load state preservation,
+invalid/idempotent additions and the declared 8 MiB record boundary. The boundary
+input is one constructed wire blob passed to Load; it does not perform a million
+production Add calls. No dictionary fields or copied production codec are used.
+
+The six-step managed run completed in 13.14 seconds: baseline 22/24, candidate 24/24.
+Only baseline RuinsCodec.HistoryBeyondLiveBuildingLimit and RuinsCodec.ByteBudgetBoundary failed.
+Both builds had zero warnings/errors and matched 11 PDB documents plus CodeView identity.
+Both original 10,000-call allocation observations stayed zero; optional Pitch 40 remains unrun.
+Original assertions and historical evidence remain; native/plugin/protected-archive acceptance is separate.
+
+The candidate retains the V1 magic, version and ID/variant meanings. It admits
+1,048,574 fixed rows (8,388,604 bytes) within 8 MiB. Older readers still reject
+histories above 4,000; unsupported larger records are refused without trimming.
+Malformed loads preserve previous in-memory state. This does not prove previous
+archive preservation, safe native pre-effect capacity, installed behavior or a
+complete issue68 fix. Direct SE handler exceptions do not supply a save veto;
+protected versioned enrollment and native save ownership need separate migration
+and qualification before any production cutover.
+## Garrison V1/V2 history codec regressions
+
+Eighteen default-only cases compile the actual GarrisonIdentityStore alongside the
+retained Ruins store. They cover 4,001 buildings, 100,001 recruited units, the old
+largest readable V2 record, exact UTF8 keys/origins and encoder fallback, malformed
+load preservation, and mixed-row 8 MiB capacity. Synthetic wire inputs exercise
+Load/Save directly; no private collection injection or multi-million Add loop is used.
+V1 loading reserves four extra bytes for its next V2 unit-count header.
+
+The combined twelve-step Garrison/Units qualification on 2026-11-26 took 36.719
+seconds at 243,941,376-byte peak Job commit. Garrison baseline passed 38/42, failing
+only Building4001RoundTrip, Unit100001RoundTrip, ExactV2ByteBudgetCountsBothRowKinds
+and LegacyV1PromotionRetainsHeaderDebt; candidate passed 42/42. Units baseline
+passed all sixteen original checks and three of five new checks; candidate passed
+21/21. All four builds had zero warnings/errors. Both original 10,000-call allocation
+observations remained zero. Independent compiler/PDB joins are not claimed for this
+run, optional Pitch remains unrun, and these results imply no game/FPS improvement.
+
+The unchanged V2 writer/V1+V2 reader fields use one 8 MiB inner-state budget. Add
+now refuses a new over-budget identity before store mutation; identical retries
+remain legal at capacity. Load validates privately before replacing live collections.
+Existing readable V1/V2 inputs remain supported, but older readers still reject
+more than 4,000 buildings or 100,000 units. No history is pruned. These are store
+semantics, not native pre-effect admission or an outer archive veto: the direct SE
+callback can continue after a consumer error. Protected registration, bounded
+legacy/chunk migration, full-plugin/native/archive acceptance and installation
+remain separate gates. Issue #68 remains open.

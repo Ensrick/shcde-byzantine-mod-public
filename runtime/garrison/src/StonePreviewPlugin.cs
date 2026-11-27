@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace StrongholdStaticPreview
 {
-    [BepInPlugin("StrongholdStaticPreview", "Static building preview", "0.5.5.3")]
+    [BepInPlugin("StrongholdStaticPreview", "Static building preview", "0.5.5.4")]
     [BepInDependency("000shcdese")]
     [BepInDependency("byzantine.sdk")]
     public sealed class StonePreviewPlugin : BaseUnityPlugin

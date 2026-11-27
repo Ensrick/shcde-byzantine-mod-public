@@ -90,3 +90,23 @@ resource/payment, elevation/flatten, recruitment GUI, rally, crash/save/load and
 other [S-GARRISON work items](../../PROJECT_WORK_ITEMS.json) retain their existing
 acceptance states. The author reviews the game GUI; use scripts and diagnostics
 for verification without desktop automation.
+
+## Identity codec source correction
+
+The [managed codec checks](checks/README.md#garrison-v1v2-history-codec-regressions)
+now cover a coherent 8 MiB Garrison history bound and failed-load preservation,
+while retaining the Ruins checks. This changes over-budget Add admission and
+widens the old count-limited reader; older binaries retain their count limits.
+It does not supply native pre-effect capacity, protected save enrollment or archive
+preservation, and no plugin build, installation or issue #68 closure is claimed.
+
+## Release 0.5.5.4 (2026-11-27, PROPOSED)
+
+The first release built from this committed project (BepInPlugin 0.5.5.4; other version channels
+unchanged). It is the recovered 0.5.5.3 behavior plus the three corrections above, including the
+Fire Siphoner stockpile-pitch bill that installed Units 0.1.77 already expects, and the identity
+codec correction. See
+[CHANGELOG.md](CHANGELOG.md). Build it only from a commit with
+`tools/abi/build_plugin_from_commit.py --project runtime/garrison/StrongholdStaticPreview.csproj
+--plugin-folder StrongholdStaticPreview --game <game> --sdk 9.0.311` and install through
+`tools/abi/install_abi_migration.py`.
