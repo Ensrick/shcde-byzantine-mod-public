@@ -1,0 +1,21 @@
+{
+  "schema": "plugin_retirement/1",
+  "action": "retire",
+  "at": "2026-11-27T13:23:44.257529-06:00",
+  "pluginDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\CrusaderDETweaker",
+  "archivedTo": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins_archive\\CrusaderDETweaker.retired.20261127-132318",
+  "files": {
+    "CrusaderDETweaker.dll": "A553C2F5485982232D808A01D4A709A4C8A0A383D1FEE6E61B04A00A8351314D",
+    "info.json": "A69CF87F3408FD020A4ECD30DEA6F212CE5ED54A4FBF2401138C37EBE5373986",
+    "Override/Assets/GUI/Sprites/CrusaderDETweaker.png": "421216CDA2E3438D05D08C993603C3AAA87DA49B483BFD6EE5079468E85D50F1",
+    "Override/ScriptExtenderUI/CDTLobbySettings.xaml": "3E3ACB0842F670D377E2A486BE8747D5FB2ED7517D009AD0C6D91561B69AD84A",
+    "README.txt": "911044E8D118BE2AB291A1BAD799ED4859764403EBED3D3CA6AB80AA22748228",
+    "Tomlyn.dll": "A7D2EA40533A5A912BC6A64AB8F1347E60FE92EA0AB456D423B64DB2214C904B"
+  },
+  "otherPluginAndConfigFilesUnchanged": 5277,
+  "reason": "temporary install for the 2.11.12 GameActionEvents recruit-gate headless self-test; the author's game does not run the Tweaker",
+  "abicheck": "PASS: 34 assemblies link against SE 2.14.6.0; 34 warnings.",
+  "abicheckExit": 0,
+  "gameStarted": false,
+  "restore": "py -3 tools/game_install/retire_plugin.py restore --game <game> --receipt runtime/game_install/retirements/20261127-132318-retire.json"
+}
