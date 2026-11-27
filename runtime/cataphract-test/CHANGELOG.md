@@ -10,7 +10,16 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
-## 0.1.1.2 (2026-11-27, Units 0.1.77.2 dependency binding, staged, not installed)
+## 0.1.1.3 (2026-11-27, Units 0.1.77.3 dependency binding, staged, not installed)
+
+Requalify 0.1.1.2 for ByzantineUnits 0.1.77.3 (PERF-02b, `28e13b34`), built on side branch
+`claude/cataphract-01113-units-binding-20261127` (d5d505bd on 0.1.1.2 4069f815); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1, 0.1.77.2 and 0.1.77.3. Units 0.1.77.3
+adds a field to `UnitSprites/Binding` for its own use; the check now compares that type by the two fields the bridge
+reads (UnitId, Chimp) and lists added members. Evidence: `units-binding-0.1.77.1/checks-output-0.1.1.3*.txt` (26/26
+each) and `lifecycle-regression-0.1.1.3.txt`.
+
+## 0.1.1.2 (2026-11-27, Units 0.1.77.2 dependency binding, installed 14:43)
 
 Requalify 0.1.1.1 for ByzantineUnits 0.1.77.2 (APIShared exact identities, `c1eca5d8`), built on side branch
 `claude/cataphract-01112-units-binding-20261127` (4069f815 on 0.1.1.1 f5c59e5f); main's source is unchanged.

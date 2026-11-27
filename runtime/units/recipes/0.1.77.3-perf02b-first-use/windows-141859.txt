@@ -1,0 +1,90 @@
+FAIL #30  Vanguard                   max frame  129.6 ms; page pairs realized 1
+        +    0.7 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  49.4 read+hash  39.7 (sync reads 1, prefetch takes 1)
+     #31  Vanguard                   max frame    0.0 ms; page pairs realized 1
+        +    3.5 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  18.2 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #32  Vanguard                   max frame   72.8 ms; page pairs realized 1
+        +   12.5 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  29.3 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #33  Vanguard                   max frame    0.0 ms; page pairs realized 1
+        +    0.8 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  17.6 read+hash   0.0 (sync reads 0, prefetch takes 2)
+FAIL #34  Vanguard                   max frame  118.9 ms; page pairs realized 1
+        +   28.0 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  43.5 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #35  Vanguard                   max frame    0.0 ms; page pairs realized 1
+        +    8.2 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  19.1 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #36  Vanguard                   max frame   98.2 ms; page pairs realized 1
+        +   21.9 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  25.2 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #37  Vanguard                   max frame    0.0 ms; page pairs realized 1
+        +    2.8 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  18.1 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #38  Vanguard                   max frame   84.0 ms; page pairs realized 1
+        +   29.4 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  18.3 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #39  Vanguard                   max frame   64.5 ms; page pairs realized 2
+        +   20.7 ms ByzantineUnits_Vanguard_body_skirmisher_page0              upload  18.3 read+hash   0.0 (sync reads 0, prefetch takes 2)
+        +  239.0 ms ByzantineUnits_Vanguard_body_skirmisher_page1              upload  12.3 read+hash  17.6 (sync reads 1, prefetch takes 1)
+     #40  Vanguard                   max frame    0.0 ms; page pairs realized 0
+     #41  Vanguard                   max frame    0.0 ms; page pairs realized 1
+        +  598.4 ms ByzantineUnits_Sentinel_body_archer_page2                  upload  67.1 read+hash   0.0 (sync reads 0, prefetch takes 2)
+FAIL #42  Sentinel                   max frame  182.3 ms; page pairs realized 2
+        +   -8.6 ms ByzantineUnits_Sentinel_body_archer_page2                  upload  67.1 read+hash   0.0 (sync reads 0, prefetch takes 2)
+        +   81.2 ms ByzantineUnits_Sentinel_body_archer_page21                 upload  58.0 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #43  Sentinel                   max frame   55.5 ms; page pairs realized 1
+        +   23.0 ms ByzantineUnits_Sentinel_body_archer_page20                 upload  19.8 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #44  Sentinel                   max frame    0.0 ms; page pairs realized 1
+        +  194.0 ms ByzantineUnits_Vanguard_body_skirmisher_page1              upload   3.3 read+hash  19.3 (sync reads 1, prefetch takes 1)
+     #45  FireSiphoner               max frame   87.3 ms; page pairs realized 1
+        +   21.5 ms ByzantineUnits_FireSiphoner_body_arab_grenadier_page1      upload  23.9 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #46  FireSiphoner               max frame    0.0 ms; page pairs realized 0
+     #47  FireSiphoner               max frame    0.0 ms; page pairs realized 1
+        +  587.6 ms ByzantineUnits_Cataphract_body_knight_page2                upload  13.1 read+hash  44.4 (sync reads 1, prefetch takes 1)
+FAIL #48  Cataphract                 max frame  138.0 ms; page pairs realized 4
+        +  -24.4 ms ByzantineUnits_Cataphract_body_knight_page2                upload  13.1 read+hash  44.4 (sync reads 1, prefetch takes 1)
+        +   67.6 ms ByzantineUnits_Cataphract_body_knight_page1                upload  15.5 read+hash  34.0 (sync reads 1, prefetch takes 1)
+        +  170.8 ms ByzantineUnits_FireSiphoner_body_arab_grenadier_page0      upload  21.1 read+hash   0.0 (sync reads 0, prefetch takes 2)
+        +  588.7 ms ByzantineUnits_Cataphract_body_knight_page0                upload  18.5 read+hash  39.7 (sync reads 1, prefetch takes 1)
+     #49  Cataphract                 max frame   69.8 ms; page pairs realized 3
+        +  -21.3 ms ByzantineUnits_Cataphract_body_knight_page0                upload  18.5 read+hash  39.7 (sync reads 1, prefetch takes 1)
+        +  600.2 ms ByzantineUnits_Cataphract_body_knight_page2                upload  13.3 read+hash  26.1 (sync reads 1, prefetch takes 1)
+        +  602.7 ms ByzantineUnits_Cataphract_body_knight_page1                upload  19.6 read+hash  72.4 (sync reads 1, prefetch takes 1)
+FAIL #50  Cataphract                 max frame  148.9 ms; page pairs realized 2
+        +   -9.8 ms ByzantineUnits_Cataphract_body_knight_page2                upload  13.3 read+hash  26.1 (sync reads 1, prefetch takes 1)
+        +   -7.3 ms ByzantineUnits_Cataphract_body_knight_page1                upload  19.6 read+hash  72.4 (sync reads 1, prefetch takes 1)
+     #51  IconBearer                 max frame    0.0 ms; page pairs realized 0
+     #52  IconBearer                 max frame    0.0 ms; page pairs realized 0
+     #53  IconBearer                 max frame    0.0 ms; page pairs realized 1
+        +  593.7 ms ByzantineUnits_Varangian_danish_axe_page0                  upload  23.7 read+hash  26.2 (sync reads 1, prefetch takes 1)
+     #54  Varangian (danish_axe)     max frame   63.5 ms; page pairs realized 1
+        +  -11.3 ms ByzantineUnits_Varangian_danish_axe_page0                  upload  23.7 read+hash  26.2 (sync reads 1, prefetch takes 1)
+     #55  Varangian (danish_axe)     max frame    0.0 ms; page pairs realized 0
+     #56  Varangian (danish_axe)     max frame    0.0 ms; page pairs realized 1
+        +  603.9 ms ByzantineUnits_Varangian_sword_shield_page0                upload  28.5 read+hash  25.1 (sync reads 1, prefetch takes 1)
+     #57  Varangian (sword_shield)   max frame   63.9 ms; page pairs realized 1
+        +   -3.1 ms ByzantineUnits_Varangian_sword_shield_page0                upload  28.5 read+hash  25.1 (sync reads 1, prefetch takes 1)
+     #58  Varangian (sword_shield)   max frame    0.0 ms; page pairs realized 0
+     #59  Varangian (sword_shield)   max frame    0.0 ms; page pairs realized 1
+        +  604.9 ms ByzantineUnits_Varangian_one_hand_axe_page0                upload  28.0 read+hash  22.9 (sync reads 1, prefetch takes 1)
+     #60  Varangian (one_hand_axe)   max frame   62.0 ms; page pairs realized 1
+        +   -3.1 ms ByzantineUnits_Varangian_one_hand_axe_page0                upload  28.0 read+hash  22.9 (sync reads 1, prefetch takes 1)
+     #61  Varangian (one_hand_axe)   max frame    0.0 ms; page pairs realized 0
+     #62  Varangian (one_hand_axe)   max frame    0.0 ms; page pairs realized 0
+FAIL #63  Border Rider               max frame  101.9 ms; page pairs realized 2
+        +    0.4 ms ByzantinePreview_BorderRider_body_horse_archer_page0       upload  19.5 read+hash  33.4 (sync reads 1, prefetch takes 1)
+        +   94.3 ms ByzantinePreview_BorderRider_body_horse_archer_top_page0   upload   2.8 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #64  Border Rider               max frame   50.9 ms; page pairs realized 2
+        +   19.0 ms ByzantinePreview_BorderRider_body_horse_archer_page0       upload  16.0 read+hash   0.0 (sync reads 0, prefetch takes 2)
+        +  605.6 ms ByzantinePreview_BorderRider_body_horse_archer_page0       upload  18.7 read+hash   0.0 (sync reads 0, prefetch takes 2)
+     #65  Border Rider               max frame    0.0 ms; page pairs realized 2
+        +   -3.4 ms ByzantinePreview_BorderRider_body_horse_archer_page0       upload  18.7 read+hash   0.0 (sync reads 0, prefetch takes 2)
+        +  591.8 ms ByzantinePreview_Hoplite_body_pikeman_page0                upload  23.5 read+hash  32.6 (sync reads 1, prefetch takes 1)
+FAIL #66  Hoplite                    max frame  125.4 ms; page pairs realized 3
+        +  -11.2 ms ByzantinePreview_Hoplite_body_pikeman_page0                upload  23.5 read+hash  32.6 (sync reads 1, prefetch takes 1)
+        +   93.0 ms ByzantinePreview_Hoplite_body_pikeman_alert_page0          upload   1.9 read+hash   8.9 (sync reads 1, prefetch takes 1)
+        +  592.6 ms ByzantinePreview_Hoplite_body_pikeman_page0                upload  17.1 read+hash  34.4 (sync reads 1, prefetch takes 1)
+     #67  Hoplite                    max frame   92.8 ms; page pairs realized 3
+        +  -16.4 ms ByzantinePreview_Hoplite_body_pikeman_page0                upload  17.1 read+hash  34.4 (sync reads 1, prefetch takes 1)
+        +   58.0 ms ByzantinePreview_Hoplite_body_pikeman_alert_page0          upload   1.3 read+hash   9.5 (sync reads 1, prefetch takes 1)
+        +  590.5 ms ByzantinePreview_Hoplite_body_pikeman_page0                upload  18.6 read+hash  32.7 (sync reads 1, prefetch takes 1)
+     #68  Hoplite                    max frame   95.2 ms; page pairs realized 6
+        +  -17.5 ms ByzantinePreview_Hoplite_body_pikeman_page0                upload  18.6 read+hash  32.7 (sync reads 1, prefetch takes 1)
+        +   54.2 ms ByzantinePreview_Hoplite_body_pikeman_alert_page0          upload   2.0 read+hash   8.8 (sync reads 1, prefetch takes 1)
+        +  233.8 ms ByzantinePreview_Hoplite_body_pikeman_rest_page0           upload   3.0 read+hash   8.7 (sync reads 1, prefetch takes 1)
+        +  781.6 ms ByzantinePreview_Hoplite_body_pikeman_rest_page0           upload   1.7 read+hash  12.6 (sync reads 1, prefetch takes 1)
+        + 1100.2 ms ByzantinePreview_Hoplite_body_pikeman_rest_page0           upload   1.7 read+hash  10.0 (sync reads 1, prefetch takes 1)
+        + 2853.3 ms ByzantineUnits_Vanguard_body_skirmisher_page4              upload  29.1 read+hash  49.0 (sync reads 1, prefetch takes 1)

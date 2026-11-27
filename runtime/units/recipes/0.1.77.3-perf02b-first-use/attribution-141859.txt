@@ -1,0 +1,149 @@
+12005 art-phase rows; 47 frame counters; frames over 100.0 ms: 30
+
+== frame 5 window -1 None: dt 16901.1 ms (script 5162.5); logged self time 0.0 ms; unlogged 16901.1 ms
+
+== frame 97 window -1 None: dt 7126.4 ms (script 7125.6); logged self time 0.0 ms; unlogged 7126.4 ms
+
+== frame 2 window -1 None: dt 1095.0 ms (script 409.2); logged self time 0.0 ms; unlogged 1095.0 ms
+
+== frame 7 window -1 None: dt 977.3 ms (script 838.4); logged self time 0.0 ms; unlogged 977.3 ms
+
+== frame 8 window -1 None: dt 765.5 ms (script 761.5); logged self time 0.0 ms; unlogged 765.5 ms
+
+== frame 6 window -1 None: dt 736.3 ms (script 597.8); logged self time 0.0 ms; unlogged 736.3 ms
+
+== frame 31 window -1 None: dt 552.7 ms (script 551.1); logged self time 433.1 ms; unlogged 119.6 ms
+   IconBearerController read                      86.3 ms  x6
+   IconBearerController bank-realization          85.3 ms  x2
+   IconBearerController upload_call               73.4 ms  x4
+   TeamHeraldry hash                      39.7 ms  x4
+   IconBearerController hash                      38.4 ms  x6
+      Units capture                   32.5 ms  x2
+   TeamHeraldry capture                   21.2 ms  x6
+      Units upload_call               20.1 ms  x2
+   IconBearerController sprite-create             13.5 ms  x2112
+      Units hash                      10.3 ms  x1
+      Units read                       5.9 ms  x1
+   IconBearerController upload                     4.3 ms  x4
+      Units context                    0.9 ms  x2
+   IconBearerController keep                       0.8 ms  x2130
+   pages: page0.dds, page0_m.dds, ByzantineUnits_IconBearer_body_bedouin_healer_page0, ByzantineUnits_IconBearer_body_bedouin_healer_page0_m, SpriteArtwork.CaptureBytes, SpriteArtwork.CaptureVerified, page0.dds, page0_m.dds
+
+== frame 96 window -1 None: dt 547.6 ms (script 256.8); logged self time 165.3 ms; unlogged 382.3 ms
+   CataphractTest cat-dds-header           165.3 ms  x212
+
+== frame 11 window -1 None: dt 381.3 ms (script 373.6); logged self time 0.0 ms; unlogged 381.3 ms
+
+== frame 18 window -1 None: dt 296.6 ms (script 296.1); logged self time 0.0 ms; unlogged 296.6 ms
+
+== frame 72 window -1 None: dt 284.7 ms (script 284.3); logged self time 0.0 ms; unlogged 284.7 ms
+
+== frame 32 window -1 None: dt 280.2 ms (script 279.7); logged self time 0.0 ms; unlogged 280.2 ms
+
+== frame 60 window -1 None: dt 275.3 ms (script 274.8); logged self time 0.0 ms; unlogged 275.3 ms
+
+== frame 48 window -1 None: dt 239.1 ms (script 238.7); logged self time 0.0 ms; unlogged 239.1 ms
+
+== frame 22 window -1 None: dt 222.5 ms (script 221.8); logged self time 0.0 ms; unlogged 222.5 ms
+
+== frame 4 window -1 None: dt 220.2 ms (script 220.0); logged self time 0.0 ms; unlogged 220.2 ms
+
+== frame 3 window -1 None: dt 214.1 ms (script 203.4); logged self time 0.0 ms; unlogged 214.1 ms
+
+== frame 76 window -1 None: dt 202.8 ms (script 202.3); logged self time 0.0 ms; unlogged 202.8 ms
+
+== frame 29 window -1 None: dt 197.4 ms (script 195.9); logged self time 0.0 ms; unlogged 197.4 ms
+
+== frame 7414 window 42 Sentinel: dt 182.3 ms (script 181.7); logged self time 140.3 ms; unlogged 41.9 ms
+      Units upload_call              111.3 ms  x4
+      Units upload                    13.8 ms  x4
+   TeamHeraldry header-read               10.3 ms  x2
+      Units capture                    1.7 ms  x4
+   TeamHeraldry capture                    1.6 ms  x6
+   TeamHeraldry read                       0.6 ms  x2
+      Units keep                       0.0 ms  x24
+   pages: ByzantineStanding_R4_Sentinel__pattern_4__alert.dds, ByzantineStanding_R4_Sentinel__pattern_4__alert_m.dds, Sentinel__pattern_4__alert.dds, Sentinel__pattern_4__alert_m.dds, page2.dds, page21.dds, page21_m.dds, page2_m.dds, ByzantineUnits_Sentinel_body_archer_page2, ByzantineUnits_Sentinel_body_archer_page21, ByzantineUnits_Sentinel_body_archer_page21_m, ByzantineUnits_Sentinel_body_archer_page2_m
+
+== frame 37 window -1 None: dt 164.1 ms (script 163.6); logged self time 0.0 ms; unlogged 164.1 ms
+
+== frame 9 window -1 None: dt 157.3 ms (script 156.0); logged self time 0.0 ms; unlogged 157.3 ms
+
+== frame 8510 window 50 Cataphract: dt 148.8 ms (script 147.1); logged self time 135.0 ms; unlogged 13.8 ms
+      Units read                      79.4 ms  x2
+      Units upload_call               32.8 ms  x4
+      Units hash                      19.1 ms  x2
+      Units capture                    1.9 ms  x4
+   TeamHeraldry capture                    1.5 ms  x4
+      Units keep                       0.0 ms  x25
+   pages: page1.dds, page1_m.dds, page2.dds, page2_m.dds, ByzantineUnits_Cataphract_body_knight_page1, ByzantineUnits_Cataphract_body_knight_page1_m, ByzantineUnits_Cataphract_body_knight_page2, ByzantineUnits_Cataphract_body_knight_page2_m, SpriteArtwork.CaptureVerified
+
+== frame 5631 window -1 None: dt 145.0 ms (script 143.9); logged self time 0.0 ms; unlogged 145.0 ms
+
+== frame 8281 window 48 Cataphract: dt 138.0 ms (script 137.4); logged self time 109.8 ms; unlogged 28.3 ms
+      Units read                      59.2 ms  x2
+      Units upload_call               28.5 ms  x4
+      Units hash                      19.2 ms  x2
+      Units capture                    1.4 ms  x4
+   TeamHeraldry capture                    1.2 ms  x4
+      Units keep                       0.0 ms  x23
+   pages: page1.dds, page1_m.dds, page2.dds, page2_m.dds, ByzantineUnits_Cataphract_body_knight_page1, ByzantineUnits_Cataphract_body_knight_page1_m, ByzantineUnits_Cataphract_body_knight_page2, ByzantineUnits_Cataphract_body_knight_page2_m, SpriteArtwork.CaptureVerified
+
+== frame 14 window -1 None: dt 130.3 ms (script 129.6); logged self time 0.0 ms; unlogged 130.3 ms
+
+== frame 5633 window 30 Vanguard: dt 129.6 ms (script 129.0); logged self time 98.0 ms; unlogged 31.6 ms
+      Units upload_call               49.3 ms  x2
+      Units hash                      21.9 ms  x1
+      Units read                      17.8 ms  x1
+   TeamHeraldry header-read                1.8 ms  x2
+   TeamHeraldry standing-realization       1.4 ms  x1
+   TeamHeraldry upload_call                1.2 ms  x2
+   TeamHeraldry read                       1.2 ms  x2
+   TeamHeraldry texture-load               1.0 ms  x2
+   TeamHeraldry texture-pair               0.8 ms  x1
+   pages: ByzantineStanding_R4_Vanguard__triangular__four_discs_gold__alert_javelin.dds, ByzantineStanding_R4_Vanguard__triangular__four_discs_gold__alert_javelin_m.dds, Vanguard__triangular__four_discs_gold__alert_javelin.dds, Vanguard__triangular__four_discs_gold__alert_javelin_m.dds, page0.dds, page0_m.dds, ByzantineUnits_Vanguard_body_skirmisher_page0, ByzantineUnits_Vanguard_body_skirmisher_page0_m, Sp
+
+== frame 10846 window 66 Hoplite: dt 125.4 ms (script 124.6); logged self time 83.8 ms; unlogged 41.6 ms
+    Preview read                      29.3 ms  x2
+    Preview upload_call               25.3 ms  x4
+    Preview hash                      12.2 ms  x2
+   TeamHeraldry header-read               10.5 ms  x2
+   TeamHeraldry capture                    2.4 ms  x6
+    Preview capture                    2.3 ms  x4
+   TeamHeraldry upload_call                0.6 ms  x2
+   TeamHeraldry read                       0.5 ms  x2
+    Preview keep                       0.0 ms  x22
+   pages: page0.dds, page0_m.dds, page0.dds, page0_m.dds, ByzantinePreview_Hoplite_body_pikeman_alert_page0, ByzantinePreview_Hoplite_body_pikeman_alert_page0_m, ByzantinePreview_Hoplite_body_pikeman_page0, ByzantinePreview_Hoplite_body_pikeman_page0_m, ByzantineStanding_R4_Hoplite__scalloped_star__black__alert_private.dds, ByzantineStanding_R4_Hoplite__scalloped_star__black__alert_private_m.dds, Hoplite__s
+
+== frame 6250 window 34 Vanguard: dt 118.9 ms (script 118.4); logged self time 57.1 ms; unlogged 61.7 ms
+      Units upload                    23.7 ms  x2
+      Units upload_call               19.8 ms  x2
+   TeamHeraldry header-read               11.2 ms  x2
+   TeamHeraldry read                       0.6 ms  x2
+   TeamHeraldry upload_call                0.5 ms  x2
+   pages: ByzantineStanding_R4_Vanguard__triangular__cross_bs_gold__alert_javelin.dds, ByzantineStanding_R4_Vanguard__triangular__cross_bs_gold__alert_javelin_m.dds, Vanguard__triangular__cross_bs_gold__alert_javelin.dds, Vanguard__triangular__cross_bs_gold__alert_javelin_m.dds, page0.dds, page0_m.dds, ByzantineUnits_Vanguard_body_skirmisher_page0, ByzantineUnits_Vanguard_body_skirmisher_page0_m, SpriteArtw
+
+== frame 10430 window 63 Border Rider: dt 101.9 ms (script 100.8); logged self time 61.7 ms; unlogged 40.2 ms
+    Preview read                      24.2 ms  x1
+    Preview upload_call               22.1 ms  x4
+    Preview hash                       9.2 ms  x1
+    Preview capture                    3.0 ms  x4
+   TeamHeraldry capture                    2.7 ms  x4
+    Preview keep                       0.1 ms  x21
+   pages: page0.dds, page0_m.dds, page0.dds, page0_m.dds, ByzantinePreview_BorderRider_body_horse_archer_page0, ByzantinePreview_BorderRider_body_horse_archer_page0_m, ByzantinePreview_BorderRider_body_horse_archer_top_page0, ByzantinePreview_BorderRider_body_horse_archer_top_page0_m, SpriteArtwork.CaptureVerified
+
+== all frames over the limit, self time by plugin/stage
+      Units upload_call              261.7 ms
+   CataphractTest cat-dds-header           165.3 ms
+      Units read                     162.2 ms
+   IconBearerController read                      86.3 ms
+   IconBearerController bank-realization          85.3 ms
+   IconBearerController upload_call               73.4 ms
+      Units hash                      70.5 ms
+    Preview read                      53.5 ms
+    Preview upload_call               47.4 ms
+   TeamHeraldry hash                      40.5 ms
+   IconBearerController hash                      38.4 ms
+      Units capture                   38.1 ms
+      Units upload                    38.1 ms
+   TeamHeraldry header-read               33.8 ms
+   TeamHeraldry capture                   31.1 ms

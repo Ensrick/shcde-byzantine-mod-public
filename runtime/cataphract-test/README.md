@@ -64,6 +64,10 @@ APIShared exact identities) to the accepted set, keeping 0.1.77.1, after the sam
 pin finder also reports a CataphractTest DLL itself once it contains an accepted hash, so the next Units bundle
 sees this dependent automatically.
 
+0.1.1.3 (side branch `claude/cataphract-01113-units-binding-20261127`) adds Units 0.1.77.3 (`28e13b34`, PERF-02b). That
+Units build adds an `ArtShown` field to `UnitSprites/Binding`; the bridge reads only `UnitId` and `Chimp` there, so the
+check now proves those two fields and the type's kind unchanged and lists the added member instead of refusing it.
+
 ## Reproduce and install
 
 1. Commit the runtime sources. Run `release.py qualify --ref <commit> --out

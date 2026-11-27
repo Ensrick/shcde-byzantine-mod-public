@@ -12,7 +12,12 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.3 APIShared exact troop identities (2026-11-27, STAGED from a side branch, not installed)
+## 0.1.18.4 PERF-02b first-use pages over frames (2026-11-27, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01184-perf02b-first-use-20261127` (897e3210 on 0.1.18.3). Record:
+  `recipes/0.1.18.4-perf02b-first-use/README.md`. 0.1.19 must carry this, 0.1.18.3, 0.1.18.2 and 0.1.18.1.
+
+## 0.1.18.3 APIShared exact troop identities (2026-11-27, installed 14:43)
 
 - Built from `claude/preview-01183-apishared-identities-20261127` (6c81fc5b on 0.1.18.2). Record:
   `recipes/0.1.18.3-apishared-identities/README.md`. 0.1.19 must carry this, 0.1.18.2 and 0.1.18.1.
