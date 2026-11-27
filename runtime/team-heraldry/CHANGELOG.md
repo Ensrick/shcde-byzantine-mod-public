@@ -1,5 +1,21 @@
 # Byzantine Team Heraldry
 
+## 0.1.7.1 info.json with NetworkMode 0 (2026-11-26, candidate)
+
+- Add info.json: GUID ByzantineTeamHeraldry, NetworkMode 0 (Clientside), approved by the
+  author on 2026-11-26 ("Yes, add NetworkMode 0"). This folder holds a library (no
+  BepInPlugin; Units, Preview and the Icon Bearer controller load it), so there is no
+  BepInEx GUID to match; the GUID is the assembly name and no installed plugin or
+  info.json uses it. The Script Extender stops logging "Mod has no info.json" for this
+  folder; lobbies list it as client-side (before, a library was not listed at all). Art
+  only; no gameplay change.
+- Otherwise version strings only: product/file versions become 0.1.7.1/0.1.7.1; assembly
+  identity stays 0.1.2.0, so dependents bind unchanged. Built from the installed 0.1.7
+  commit 9fdc8288 on branch claude/team-heraldry-0.1.7.1-info-json; the unreleased 0.1.8
+  source on main (159501574 and later; rolled back from the game on 2026-10-26) is not
+  included.
+- State: PROPOSED (staged bundle); install and silent launch check by the lead.
+
 ## 0.1.7 direct DDS payload upload (2026-10-22, candidate)
 
 - Upload validated single-mip BC1/BC3/BC7 payloads through the public Unity
