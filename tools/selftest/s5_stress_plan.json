@@ -1,6 +1,6 @@
 {
   "schema": "byz-s5-stress-plan/1",
-  "description": "S5 skirmish AI/unit stress plan (tools/selftest/README.md S5). Steps are military units in total over all players (plan allowlist); each step is capped at what the engine can represent and the cap is reported. One run serves one opponent count (run_headless.ps1 -S5Opponents 1-7). Changing any value changes the plan sha256 recorded in every result.",
+  "description": "S5 skirmish AI/unit stress plan (tools/selftest/README.md S5). Steps are military units in total over all players (plan allowlist); each step is capped at what the engine can represent and the cap is reported. One run serves one opponent count (run_headless.ps1 -S5Opponents 1-7); -S5MaxUnits keeps only the steps at or below it. Before each step the driver projects its memory from the growth measured since the baseline (the prior per-unit figure until a step with enough added units exists) and does not start a step that would not fit above the soft floors (stopped-by-headroom). Changing any value changes the plan sha256 recorded in every result.",
   "seed": 20261126,
   "steps": [500, 2000, 5000, 10000],
   "save_load_after_steps": [2000, 10000],
@@ -27,12 +27,18 @@
   "battle_seconds": 60,
   "post_load_seconds": 20,
   "min_step_seconds": 300,
-  "soft_floor_available_physical_gib": 6,
+  "soft_floor_available_physical_gib": 5,
   "soft_floor_commit_headroom_gib": 10,
   "soft_job_commit_fraction": 0.85,
   "stall_no_tick_seconds": 20,
   "stall_frame_seconds": 15,
   "move_pass_fraction": 0.5,
   "move_progress_tiles": 3,
-  "rally_spread_tiles": 6
+  "rally_spread_tiles": 6,
+  "projection_safety_factor": 1.5,
+  "projection_step_overhead_gib": 0.5,
+  "projection_save_load_overhead_gib": 1.0,
+  "projection_prior_mib_per_unit": 0.5,
+  "projection_min_mib_per_unit": 0.05,
+  "projection_min_units_for_rate": 50
 }

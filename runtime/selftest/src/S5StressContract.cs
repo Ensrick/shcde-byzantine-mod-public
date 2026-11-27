@@ -47,8 +47,24 @@ namespace ByzantineSelfTest
         public double StallNoTickSeconds, StallFrameSeconds;
         public double MovePassFraction;
         public int MoveProgressTiles, RallySpreadTiles;
+        public double ProjectionSafetyFactor, ProjectionStepOverheadGiB, ProjectionSaveLoadOverheadGiB, ProjectionPriorMiBPerUnit, ProjectionMinMiBPerUnit;
+        public int ProjectionMinUnitsForRate;
 
         public bool IsMilitary(int chimp) => Array.IndexOf(Military, chimp) >= 0;
+
+        /// <summary>-S5MaxUnits: keeps only the steps at or below <paramref name="maxUnits"/> (0: all), and their save/load
+        /// steps. Returns a problem when no step remains; <paramref name="excluded"/> lists the dropped steps.</summary>
+        public string ApplyMaxUnits(int maxUnits, out int[] excluded)
+        {
+            excluded = new int[0];
+            if (maxUnits <= 0) return null;
+            excluded = Steps.Where(s => s > maxUnits).ToArray();
+            var kept = Steps.Where(s => s <= maxUnits).ToArray();
+            if (kept.Length == 0) return $"-S5MaxUnits {maxUnits} is below the first plan step {Steps.FirstOrDefault()}: no step remains";
+            Steps = kept;
+            SaveLoadAfterSteps = SaveLoadAfterSteps.Where(s => s <= maxUnits).ToArray();
+            return null;
+        }
 
         /// <summary>Parses and validates the plan. <paramref name="chimpByName"/> returns the eChimps value of a name or -1.
         /// Null on any error (every problem is in <paramref name="errors"/>).</summary>
@@ -104,6 +120,12 @@ namespace ByzantineSelfTest
             p.MovePassFraction = Num(root, "move_pass_fraction", 0, 1, e);
             p.MoveProgressTiles = Int(root, "move_progress_tiles", 1, 64, e);
             p.RallySpreadTiles = Int(root, "rally_spread_tiles", 0, 32, e);
+            p.ProjectionSafetyFactor = Num(root, "projection_safety_factor", 1, 10, e);
+            p.ProjectionStepOverheadGiB = Num(root, "projection_step_overhead_gib", 0, 16, e);
+            p.ProjectionSaveLoadOverheadGiB = Num(root, "projection_save_load_overhead_gib", 0, 16, e);
+            p.ProjectionPriorMiBPerUnit = Num(root, "projection_prior_mib_per_unit", 0.001, 64, e);
+            p.ProjectionMinMiBPerUnit = Num(root, "projection_min_mib_per_unit", 0, 64, e);
+            p.ProjectionMinUnitsForRate = Int(root, "projection_min_units_for_rate", 1, 10000, e);
             double stepTime = p.SettleSeconds + p.MoveSeconds + p.BattleSeconds;
             if (e.Count == 0 && p.MinStepSeconds < stepTime) e.Add($"min_step_seconds {p.MinStepSeconds} is below settle+move+battle {stepTime}");
             return e.Count == 0 ? p : null;
@@ -279,6 +301,110 @@ namespace ByzantineSelfTest
                 return $"one Unity frame took {lastFrameSeconds:0.0} s (limit {plan.StallFrameSeconds:0.#} s)";
             return null;
         }
+    }
+
+    /// <summary>Memory at the S5 baseline (no harness unit yet): process working set, job commit and occupied unit records.</summary>
+    internal sealed class S5MemoryPoint
+    {
+        public double WorkingSetGiB, CommitGiB;
+        public int Units;
+        public S5MemoryPoint(double ws, double commit, int units) { WorkingSetGiB = ws; CommitGiB = commit; Units = units; }
+    }
+
+    /// <summary>One executed step's measured peaks: process working set, job commit and the most occupied unit records seen.</summary>
+    internal sealed class S5StepMemory
+    {
+        public int Target;
+        public double PeakWorkingSetGiB, PeakCommitGiB;
+        public int PeakUnits;
+        public S5StepMemory(int target, double ws, double commit, int units) { Target = target; PeakWorkingSetGiB = ws; PeakCommitGiB = commit; PeakUnits = units; }
+    }
+
+    /// <summary>Readings right before a step: available physical RAM, system commit headroom, job commit and its cap, the
+    /// process working set (GiB; 0 = unreadable, except the job cap where 0 = no cap reported).</summary>
+    internal sealed class S5MemoryNow
+    {
+        public double AvailablePhysicalGiB, CommitHeadroomGiB, JobCommitGiB, JobLimitGiB, WorkingSetGiB;
+    }
+
+    /// <summary>
+    /// Admission of the next (larger) step from measured growth (lead, 2026-11-27): per-unit growth is the largest of
+    /// (step peak - baseline) / (step peak units - baseline units) over the executed steps with at least
+    /// ProjectionMinUnitsForRate added units, separately for working set and job commit, never below
+    /// ProjectionMinMiBPerUnit; before such a step exists the plan's prior per-unit figure is used. The projected peak is
+    /// max(now, the last step's peak) + rate x new units x ProjectionSafetyFactor + ProjectionStepOverheadGiB (+ the
+    /// save/load overhead when the step saves and loads). The step is admitted only when the added working set fits in
+    /// available physical RAM minus the plan's soft floor, the added commit fits in the commit headroom minus its soft
+    /// floor, and the projected job commit stays within SoftJobCommitFraction of the job cap. An unreadable value refuses.
+    /// </summary>
+    internal sealed class S5Projection
+    {
+        public bool Fits;
+        public string Reason, Basis;
+        public int NewUnits;
+        public double WsMiBPerUnit, CommitMiBPerUnit, ProjectedWsGiB, ProjectedCommitGiB, AddedWsGiB, AddedCommitGiB;
+        public double WsRoomGiB, CommitRoomGiB, JobRoomGiB = -1;
+
+        public static S5Projection Evaluate(S5Plan plan, S5MemoryPoint baseline, IList<S5StepMemory> history, S5MemoryNow now, int newUnits, bool saveLoad)
+        {
+            var r = new S5Projection { NewUnits = Math.Max(0, newUnits) };
+            double wsRate = -1, commitRate = -1;
+            string from = null;
+            if (baseline != null && history != null)
+                foreach (var h in history)
+                {
+                    int added = h.PeakUnits - baseline.Units;
+                    if (added < plan.ProjectionMinUnitsForRate) continue;
+                    double ws = (h.PeakWorkingSetGiB - baseline.WorkingSetGiB) * 1024.0 / added, commit = (h.PeakCommitGiB - baseline.CommitGiB) * 1024.0 / added;
+                    if (ws > wsRate) wsRate = ws;
+                    if (commit > commitRate) commitRate = commit;
+                    from = (from == null ? "" : from + ", ") + $"step {h.Target} ({added} units over the baseline)";
+                }
+            if (from == null)
+            {
+                wsRate = commitRate = plan.ProjectionPriorMiBPerUnit;
+                r.Basis = $"plan prior {plan.ProjectionPriorMiBPerUnit:0.###} MiB per unit (no executed step with at least {plan.ProjectionMinUnitsForRate} added units yet)";
+            }
+            else r.Basis = "measured growth since the baseline, largest of " + from;
+            r.WsMiBPerUnit = Math.Max(plan.ProjectionMinMiBPerUnit, wsRate);
+            r.CommitMiBPerUnit = Math.Max(plan.ProjectionMinMiBPerUnit, commitRate);
+            if (now == null || now.AvailablePhysicalGiB <= 0 || now.CommitHeadroomGiB <= 0 || now.JobCommitGiB <= 0 || now.WorkingSetGiB <= 0)
+            {
+                r.Fits = false;
+                r.Reason = "a memory reading is unavailable (0): the step is not started";
+                return r;
+            }
+            var last = history != null && history.Count > 0 ? history[history.Count - 1] : null;
+            double overhead = plan.ProjectionStepOverheadGiB + (saveLoad ? plan.ProjectionSaveLoadOverheadGiB : 0);
+            double factor = plan.ProjectionSafetyFactor;
+            r.ProjectedWsGiB = Math.Max(now.WorkingSetGiB, last?.PeakWorkingSetGiB ?? 0) + r.WsMiBPerUnit * r.NewUnits * factor / 1024.0 + overhead;
+            r.ProjectedCommitGiB = Math.Max(now.JobCommitGiB, last?.PeakCommitGiB ?? 0) + r.CommitMiBPerUnit * r.NewUnits * factor / 1024.0 + overhead;
+            r.AddedWsGiB = r.ProjectedWsGiB - now.WorkingSetGiB;
+            r.AddedCommitGiB = r.ProjectedCommitGiB - now.JobCommitGiB;
+            r.WsRoomGiB = now.AvailablePhysicalGiB - plan.SoftFloorAvailablePhysicalGiB;
+            r.CommitRoomGiB = now.CommitHeadroomGiB - plan.SoftFloorCommitHeadroomGiB;
+            if (now.JobLimitGiB > 0) r.JobRoomGiB = now.JobLimitGiB * plan.SoftJobCommitFraction - now.JobCommitGiB;
+            var why = new List<string>();
+            if (r.AddedWsGiB > r.WsRoomGiB)
+                why.Add($"projected working set growth {r.AddedWsGiB:0.00} GiB exceeds available physical RAM {now.AvailablePhysicalGiB:0.00} GiB minus the {plan.SoftFloorAvailablePhysicalGiB:0.##} GiB floor ({r.WsRoomGiB:0.00} GiB)");
+            if (r.AddedCommitGiB > r.CommitRoomGiB)
+                why.Add($"projected commit growth {r.AddedCommitGiB:0.00} GiB exceeds the commit headroom {now.CommitHeadroomGiB:0.00} GiB minus the {plan.SoftFloorCommitHeadroomGiB:0.##} GiB floor ({r.CommitRoomGiB:0.00} GiB)");
+            if (now.JobLimitGiB > 0 && r.ProjectedCommitGiB > now.JobLimitGiB * plan.SoftJobCommitFraction)
+                why.Add($"projected job commit {r.ProjectedCommitGiB:0.00} GiB exceeds {plan.SoftJobCommitFraction:0.##} of the job cap {now.JobLimitGiB:0.00} GiB");
+            r.Fits = why.Count == 0;
+            r.Reason = r.Fits ? null : string.Join("; ", why);
+            return r;
+        }
+
+        public string Describe() =>
+            $"{NewUnits} new units at {WsMiBPerUnit:0.###} MiB (working set) / {CommitMiBPerUnit:0.###} MiB (commit) per unit ({Basis}): projected peak working set {ProjectedWsGiB:0.00} GiB (+{AddedWsGiB:0.00}, room {WsRoomGiB:0.00}), job commit {ProjectedCommitGiB:0.00} GiB (+{AddedCommitGiB:0.00}, room {CommitRoomGiB:0.00}{(JobRoomGiB >= 0 ? $", job cap room {JobRoomGiB:0.00}" : ", no job cap reported")})";
+
+        public S5Obj ToObj() => new S5Obj().Add("fits", Fits).Add("reason", Reason).Add("basis", Basis).Add("new_units", NewUnits)
+            .Add("ws_mib_per_unit", Math.Round(WsMiBPerUnit, 4)).Add("commit_mib_per_unit", Math.Round(CommitMiBPerUnit, 4))
+            .Add("projected_working_set_gib", Math.Round(ProjectedWsGiB, 3)).Add("projected_job_commit_gib", Math.Round(ProjectedCommitGiB, 3))
+            .Add("added_working_set_gib", Math.Round(AddedWsGiB, 3)).Add("added_commit_gib", Math.Round(AddedCommitGiB, 3))
+            .Add("working_set_room_gib", Math.Round(WsRoomGiB, 3)).Add("commit_room_gib", Math.Round(CommitRoomGiB, 3))
+            .Add("job_cap_room_gib", JobRoomGiB >= 0 ? (object)Math.Round(JobRoomGiB, 3) : null);
     }
 
     /// <summary>Bounded histogram in whole milliseconds (0..MaxMs, plus overflow); exact max and mean.</summary>

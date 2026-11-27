@@ -57,7 +57,8 @@
          legs, per-unit pace, ratios and speed-field change series; reads tools\selftest\s2_speed_targets.json, copied
          into the run folder before the launch); S5 skirmish AI/unit stress (-S5Opponents 1-7 computer lords; staged
          military spawns, mass move/attack, save + load into the run folder; reads tools\selftest\s5_stress_plan.json,
-         copied into the run folder). Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3, 2400 s for S5.
+         copied into the run folder; -S5MaxUnits <n> runs only the plan steps at or below n). Default -TimeoutSeconds:
+         480 s for S0/S1/S4, 900 s for S2/S3, 2400 s for S5.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -83,7 +84,7 @@
 .EXAMPLE
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S2 -WorkLogClaim "selftest S2 run 2026-10-13" -Detach
 .EXAMPLE
-    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 4 -DryRun
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 4 -S5MaxUnits 2000 -DryRun
 .EXAMPLE
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\run-20261013-101500
 #>
@@ -91,6 +92,7 @@
 param(
     [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5')][string]$Scenario = 'S0',
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
+    [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
@@ -103,9 +105,9 @@ param(
     [string]$WorkLogClaim = '',
     [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1/S4 480 s, S2/S3 900 s, S5 2400 s); else 150-3690
     [ValidateRange(20, 5000)][int]$StallMs = 100,
-    [double]$RamFloorGB = 0,          # 0: scenario reserve (measured G0/S1/S2 4 GiB; unmeasured S0/S3/S4/S5 7); positive: larger author reserve
-    [double]$MinJobMemoryGB = 0,      # 0: scenario commitment budget (G0/S0/S1/S4 12 GiB; S2/S3 16; S5 20)
-    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2 5.5; unmeasured S0/S4 4, S3 6, S5 8)
+    [double]$RamFloorGB = 0,          # 0: scenario reserve (measured G0/S1/S2 and G0-based S5 4 GiB; unmeasured S0/S3/S4 7); positive: larger author reserve
+    [double]$MinJobMemoryGB = 0,      # 0: scenario commitment budget (G0/S0/S1/S4/S5 12 GiB; S2/S3 16)
+    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2/S5 5.5; unmeasured S0/S4 4, S3 6)
     [double]$CommitMarginGB = 8,      # commit headroom left to the rest of the system when the cap is sized (at least 2)
     [double]$JobMemoryMaxGB = 32,     # the commit cap never exceeds this
     [double]$JobMemoryCapGB = 0,      # explicit commit cap (overrides the headroom sizing; at most -JobMemoryMaxGB)
@@ -152,8 +154,8 @@ if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStar
 }
 if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
-if ($GraphicsStartup -and $S5Opponents -ne 0) { throw '-S5Opponents is permitted only with batch -Scenario S5.' }
-$scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents }   # throws: S5 without 1-7, or -S5Opponents elsewhere
+if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
+$scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits }   # throws: S5 without 1-7, or an S5 option elsewhere
 $scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
 
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -675,8 +677,8 @@ if ($Scenario -eq 'S2') {
 if ($Scenario -eq 'S5') {
     $runInputs += [pscustomobject]@{ Name = 'S5 stress plan'; Rel = 'tools/selftest/s5_stress_plan.json'; As = 's5-stress-plan.json'
         Use = 'steps, map candidates, unit mix, windows and soft floors (the driver refuses an invalid plan: S5 FAIL)'; Missing = 'S5 refuses to start' }
-    $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB)
-    Pre 'S5 plan: lords and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents; the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit)" })
+    $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits)
+    Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
 foreach ($in in $runInputs) {
     $full = Join-Path $repo $in.Rel

@@ -399,11 +399,12 @@ function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [dou
   GiB allowance), plus a 4 GiB physical reserve matching the unchanged runtime kill floor. These are conservative
   admission estimates, not guarantees for a new candidate. The commitment budgets remain 12 / 12 / 16 GiB.
   Unmeasured S0 without graphics, S3 and S4 retain their prior 7 GiB reserve and 4 / 6 / 4 GiB physical budgets.
-  S5 (skirmish AI/unit stress, unmeasured): 20 GiB commitment, 8 GiB resident, 7 GiB reserve. G0's measured peak job
-  commit was 8.38 GB; a skirmish with up to eight players and thousands of units is expected above that [unverified until
-  the first S5 run], so its floors are raised like S3's.
+  S5 (skirmish AI/unit stress; lead, 2026-11-27): entry admission is the measured G0 profile plus a margin, 12 GiB
+  commitment, 5.5 GiB resident, 4 GiB reserve (9.5 GiB available physical RAM; G0 peaks 3.95 GB game working set and
+  8.33 GB job commit). S5 itself is unmeasured; its larger steps are admitted only by the driver's per-step memory
+  projection (S5Projection), its soft floors and the unchanged runtime kill floors.
   Explicit positive JobGB/WorkingSetGB overrides win; zero selects the profile. S3 still cannot go below 16 / 6, S5 not
-  below 20 / 8.
+  below 12 / 5.5.
 #>
 function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0, [bool]$GraphicsStartup = $false) {
     foreach ($value in @($JobGB, $WorkingSetGB)) {
@@ -415,17 +416,17 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
     if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
-    if ($Scenario -eq 'S5') { $job = 20; $ws = 8 }
+    if ($Scenario -eq 'S5') { $job = 12; $ws = 5.5; $reserve = 4; $measured = $true }
     if ($Scenario -in @('S1', 'S2')) { $ws = 5.5; $reserve = 4; $measured = $true }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
     if ($Scenario -eq 'S3') { $job = [Math]::Max(16, $job); $ws = [Math]::Max(6, $ws) }
-    if ($Scenario -eq 'S5') { $job = [Math]::Max(20, $job); $ws = [Math]::Max(8, $ws) }
+    if ($Scenario -eq 'S5') { $job = [Math]::Max(12, $job); $ws = [Math]::Max(5.5, $ws) }
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } else { $Scenario })
-        Basis = $(if ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 
@@ -613,14 +614,17 @@ function Read-SignatureFile([string]$Path) {
 }
 <#
   The scenario-specific guard arguments after -byz-scenario: S5 requires its opponent count (1-7, the computer lords of
-  the skirmish; GamePlayerManagerAPI.MAX_PLAYERS is 8), every other scenario refuses one. Mirrors SelfTestGuard.cs.
+  the skirmish; GamePlayerManagerAPI.MAX_PLAYERS is 8) and takes an optional -S5MaxUnits (1-20000: only the plan steps
+  at or below it run; 0 = every step); every other scenario refuses both. Mirrors SelfTestGuard.cs.
 #>
-function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0) {
+function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0) {
     if ($Scenario -eq 'S5') {
         if ($S5Opponents -lt 1 -or $S5Opponents -gt 7) { throw "-Scenario S5 requires -S5Opponents 1-7 (got $S5Opponents)." }
-        return "-byz-s5-opponents $S5Opponents"
+        if ($S5MaxUnits -lt 0 -or $S5MaxUnits -gt 20000) { throw "-S5MaxUnits must be 0 (every step) or 1-20000 (got $S5MaxUnits)." }
+        return "-byz-s5-opponents $S5Opponents" + $(if ($S5MaxUnits -gt 0) { " -byz-s5-max-units $S5MaxUnits" } else { '' })
     }
     if ($S5Opponents -ne 0) { throw "-S5Opponents is permitted only with -Scenario S5." }
+    if ($S5MaxUnits -ne 0) { throw "-S5MaxUnits is permitted only with -Scenario S5." }
     return ''
 }
 
@@ -630,13 +634,14 @@ function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0) {
   ends a step itself before the native watchdog kills the job). Returns one problem per line (none: acceptable). The
   driver re-validates the copied plan in full (S5StressContract.cs S5Plan.Parse) and refuses it when invalid.
 #>
-function Test-S5Plan([string]$Path, [int]$Opponents, [double]$RamKillFloorGB, [double]$CommitKillFloorGB) {
+function Test-S5Plan([string]$Path, [int]$Opponents, [double]$RamKillFloorGB, [double]$CommitKillFloorGB, [int]$MaxUnits = 0) {
     $p = New-Object System.Collections.Generic.List[string]
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { $p.Add("$Path missing"); return $p.ToArray() }
     try { $plan = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable } catch { $p.Add("not JSON: $($_.Exception.Message)"); return $p.ToArray() }
     if ($plan['schema'] -ne 'byz-s5-stress-plan/1') { $p.Add("schema '$($plan['schema'])' is not byz-s5-stress-plan/1"); return $p.ToArray() }
     $steps = @($plan['steps'])
     if ($steps.Count -lt 1) { $p.Add('no steps') }
+    elseif ($MaxUnits -gt 0 -and @($steps | Where-Object { [int]$_ -le $MaxUnits }).Count -eq 0) { $p.Add("-S5MaxUnits $MaxUnits is below the first plan step $($steps[0]): no step would run") }
     $lords = @($plan['ai_lord_types'] | Select-Object -Unique)
     if ($lords.Count -lt $Opponents) { $p.Add("$($lords.Count) distinct ai_lord_types for $Opponents opponents") }
     $ram = [double]$plan['soft_floor_available_physical_gib']; $commit = [double]$plan['soft_floor_commit_headroom_gib']

@@ -1,5 +1,19 @@
 # Selftest changelog
 
+## 0.1.12 S5 admission from measured G0, per-step memory projection, -S5MaxUnits (2026-11-27, source candidate)
+
+- Lead direction 2026-11-27: S5 entry admission is the measured G0 profile plus a margin (5.5 GiB resident + 4 GiB
+  reserve = 9.5 GiB available physical RAM; job commit cap at least 12 GiB from the current headroom), replacing the
+  unmeasured 15 GiB / 20 GiB estimate that this PC (usually 10-12 GiB free) could never meet.
+- Every step is admitted in the run only by its projected memory (S5Projection: growth since the baseline per added
+  unit record, largest over executed steps, x1.5, plus 0.5 GiB per step and 1.0 GiB for a save/load cycle; the plan's
+  0.5 MiB/unit prior before a measured step). A step that does not fit above the soft floors or within the job cap
+  fraction is not started (`stopped-by-headroom`, required SKIP with the numbers); no later step starts. The S5 soft
+  RAM floor is now 5 GiB (runtime kill floor 4 GiB + 1); commit 10 GiB; runtime kill floors and watchdog unchanged.
+- `-S5MaxUnits <n>` (guard `-byz-s5-max-units`, 1-20000) runs only the plan steps at or below n.
+- Offline only: harness build 0/0; GuardTests 1120 PASS / 0 FAIL (S5 139); test_runner_lib 177/0; test_memory_admission
+  40/0; test_summarize 0 FAIL; test_recover 17/0. No live run yet.
+
 ## 0.1.11 S5 skirmish AI/unit stress (2026-11-26, source candidate)
 
 - New batch scenario S5 (`-byz-scenario S5 -byz-s5-opponents <1-7>`, runner `-Scenario S5 -S5Opponents <n>`): an

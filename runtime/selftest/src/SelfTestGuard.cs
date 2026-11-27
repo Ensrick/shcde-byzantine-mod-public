@@ -17,6 +17,7 @@
 //       -byz-scenario <S>       at most once; S0, S1, S2, S3, S4 or S5 (any case); absent means S0;
 //       -byz-s5-opponents <n>   exactly once for S5 (whole number 1-7, the computer opponents of the skirmish);
 //                               refused with any other scenario;
+//       -byz-s5-max-units <n>   at most once, S5 only (whole number 1-20000): run only the plan steps at or below n;
 //       -byz-deadline <s>       at most once; whole seconds 60-3600 after the plugin arms; absent means 400
 //                               (the runner passes its timeout minus a margin, so the result is written first);
 //       -byz-stall-ms <ms>      at most once; whole milliseconds 20-5000, the S1 PERF-02 frame/call limit; absent
@@ -64,9 +65,10 @@ namespace ByzantineSelfTest
         public int DeadlineSeconds;
         public int StallMs;
         public int S5Opponents;
+        public int S5MaxUnits;   // 0: every plan step
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s5Opponents={S5Opponents}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -79,6 +81,8 @@ namespace ByzantineSelfTest
         public const string FlagStallMs = "-byz-stall-ms";
         public const string FlagS5Opponents = "-byz-s5-opponents";
         public const int MaxS5Opponents = 7;
+        public const string FlagS5MaxUnits = "-byz-s5-max-units";
+        public const int MaxS5MaxUnits = 20000;
         public const int DefaultDeadlineSeconds = 400;
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
@@ -166,6 +170,16 @@ namespace ByzantineSelfTest
             }
             else if (s5Flags > 0)
                 return Refuse(FlagS5Opponents + " is permitted only with scenario S5");
+            int s5MaxFlags = Count(args, FlagS5MaxUnits, out int s5MaxAt);
+            int s5MaxUnits = 0;
+            if (s5MaxFlags > 0)
+            {
+                if (scenario != "S5") return Refuse(FlagS5MaxUnits + " is permitted only with scenario S5");
+                if (s5MaxFlags > 1) return Refuse(FlagS5MaxUnits + " is given " + s5MaxFlags + " times");
+                string value = ValueAfter(args, s5MaxAt);
+                if (value == null || !int.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out s5MaxUnits) || s5MaxUnits < 1 || s5MaxUnits > MaxS5MaxUnits)
+                    return Refuse(FlagS5MaxUnits + " value '" + (value ?? "") + "' is not a whole number between 1 and " + MaxS5MaxUnits);
+            }
 
             int deadlines = Count(args, FlagDeadline, out int deadlineAt);
             int deadline = DefaultDeadlineSeconds;
@@ -294,6 +308,7 @@ namespace ByzantineSelfTest
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,
                 S5Opponents = s5Opponents,
+                S5MaxUnits = s5MaxUnits,
             };
         }
 

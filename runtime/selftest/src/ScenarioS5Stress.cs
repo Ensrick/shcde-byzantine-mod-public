@@ -24,8 +24,12 @@
 //      own per-tick calculation time (Director.getAverageCalcTime/getHighestCalcTime after resetEngineTimer), Unity
 //      frame times, kills (SE OnUnitKilledByMelee/ByProjectile), unit creations outside harness calls, process/job
 //      memory and per-source Error/Fatal counts.
-//   5. A step ends early on a soft memory floor, a stall or the time budget (S5StopRules); no later step starts.
-//      The runner's kill floors, watchdog, job cap and timeout stay in force behind these.
+//   5. Before every step the memory it needs is projected from the growth measured since the baseline (S5Projection;
+//      the plan's prior per-unit figure until an executed step added enough units). A step that would not fit in the
+//      available RAM / commit headroom above the plan's soft floors, or within the job cap fraction, is not started and
+//      is reported stopped-by-headroom with the numbers. A started step ends early on a soft memory floor, a stall or
+//      the time budget (S5StopRules). Either way no later step starts. -S5MaxUnits (guard -byz-s5-max-units) keeps
+//      only the plan steps at or below it. The runner's kill floors, watchdog, job cap and timeout stay in force.
 //   6. Writes <run>/s5-result.json (schema byz-s5-stress/1) after every step and at the end; BZSTAT kind=counter
 //      topic=s5-* lines; checks in result.txt.
 //
@@ -137,6 +141,7 @@ namespace ByzantineSelfTest
             public double MovedFraction = -1;
             public int KillsMelee, KillsProjectile;
             public double PeakJobGiB, PeakWsGiB, PeakPrivateGiB, MinAvailGiB = double.MaxValue, MinCommitGiB = double.MaxValue;
+            public int PeakUnits;
         }
 
         private readonly SelfTestRun _run;
@@ -190,6 +195,9 @@ namespace ByzantineSelfTest
         private string _savePath;
         private S5Obj _cycle;
         private int _resumeEvents;
+        private int[] _excludedSteps = new int[0];
+        private S5MemoryPoint _memBaseline;
+        private readonly List<S5StepMemory> _memHistory = new List<S5StepMemory>();
         private bool _aborted;
 
         // Simulation thread state (lock _sync).
@@ -323,6 +331,9 @@ namespace ByzantineSelfTest
             if (_plan == null) { FailPlan("plan invalid: " + string.Join("; ", errors)); return; }
             if (_opponents < 1 || _opponents > S5Plan.MaxOpponents || _plan.AiLordTypes.Length < _opponents) { FailPlan($"opponents {_opponents} cannot be served by the plan"); return; }
             if (_run.EngineLock == null) { FailPlan("EngineInterface.threadLock not found: S5 mutates nothing without the simulation lock"); return; }
+            string maxProblem = _plan.ApplyMaxUnits(_run.Decision.S5MaxUnits, out _excludedSteps);
+            if (maxProblem != null) { FailPlan(maxProblem); return; }
+            if (_excludedSteps.Length > 0) Ev.Note($"S5 -S5MaxUnits {_run.Decision.S5MaxUnits}: steps {string.Join("/", _excludedSteps)} are excluded from this run (not planned, not expected)");
             foreach (int t in _plan.Steps)
             {
                 Ev.Expect(StepCheck(t));
@@ -337,6 +348,7 @@ namespace ByzantineSelfTest
             string se = Evidence.Sha256File(Path.Combine(_run.GameRoot, "BepInEx", "plugins", "000shcdese", "SHCDESE.dll"));
             _result.Add("schema", S5ResultSummary.SchemaId).Add("run", Ev.RunId).Add("status", "running").Add("stop_reason", null)
                 .Add("harness_sha256", Ev.Sha256).Add("plan_sha256", _planSha).Add("seed", _plan.Seed).Add("opponents", _opponents)
+                .Add("max_units", _run.Decision.S5MaxUnits).Add("planned_steps", _plan.Steps.Select(v => (object)v).ToList()).Add("excluded_steps", _excludedSteps.Select(v => (object)v).ToList())
                 .Add("inputs", new S5Obj().Add("assembly_csharp_sha256", managed).Add("crusaderde_dll_sha256", native).Add("shcdese_dll_sha256", se).Add("se_version", SelfTestRun.SeVersion()));
 
             // Map: the first plan candidate whose real builtin header parser reports a multiplayer map with room.
@@ -364,7 +376,7 @@ namespace ByzantineSelfTest
             string mapSha = Evidence.Sha256File(_mapPath);
             _result.Add("map", new S5Obj().Add("file", Path.GetFileName(_mapPath)).Add("sha256", mapSha).Add("display", _header.display_filename)
                 .Add("max_players", _header.maxPlayers).Add("world_size", _header.world_size).Add("chimps_limit_header", _header.chimps_limit));
-            Ev.Pass(CheckPlan, $"plan {PlanFile} sha256 {_planSha}: steps {string.Join("/", _plan.Steps)}, save+load after {(_plan.SaveLoadAfterSteps.Length == 0 ? "none" : string.Join("/", _plan.SaveLoadAfterSteps))}, seed {_plan.Seed}; {_opponents} computer opponents; map {Path.GetFileName(_mapPath)} sha256 {mapSha} (max players {_header.maxPlayers}, world {_header.world_size}, header chimps_limit {_header.chimps_limit}); installed Assembly-CSharp {Short(managed)}, CrusaderDE.dll {Short(native)}, SHCDESE.dll {Short(se)} (recorded, not pinned)");
+            Ev.Pass(CheckPlan, $"plan {PlanFile} sha256 {_planSha}: steps {string.Join("/", _plan.Steps)}{(_excludedSteps.Length > 0 ? $" (-S5MaxUnits {_run.Decision.S5MaxUnits} excludes {string.Join("/", _excludedSteps)})" : "")}, save+load after {(_plan.SaveLoadAfterSteps.Length == 0 ? "none" : string.Join("/", _plan.SaveLoadAfterSteps))}, seed {_plan.Seed}; {_opponents} computer opponents; map {Path.GetFileName(_mapPath)} sha256 {mapSha} (max players {_header.maxPlayers}, world {_header.world_size}, header chimps_limit {_header.chimps_limit}); installed Assembly-CSharp {Short(managed)}, CrusaderDE.dll {Short(native)}, SHCDESE.dll {Short(se)} (recorded, not pinned)");
             Ev.Bz("registry", false, "topic", "s5-writes", "writer", SelfTestPlugin.Guid,
                 "writes", "skirmish start (stock RestartSkirmishGame with a harness-built RestartSkirmishMapInfo; autosave 0, plan game speed); briefing Resume handler; GameUnitManagerAPI.CreateUnitLocal spawns; GameTribeManagerAPI.IssueMoveHereCommand/AttackUnit; GameUnitManagerAPI.MoveToTile + r_AIState=101 for a unit without a tribe; Director.SetPausedState around the save/load; Director.resetEngineTimer per window; save file in <run>/s5-saves; stock single-player load route",
                 "hook", "none (SE R3 events OnUnitCreate/OnUnitDelete/OnUnitKilledByMelee/OnUnitKilledByProjectile observed)");
@@ -544,6 +556,12 @@ namespace ByzantineSelfTest
                 "occupied", c.Occupied, "tribes_limit", tribesLimit, "tribes_count", tribesCount, "structs_limit", structsLimit);
             if (chimpsLimit > 0 && _recordSpan > 0) Ev.Pass(CheckLimits, $"engine unit limit (PlayState.chimps_limit) {chimpsLimit}, SE unit record span {_recordSpan}, usable ceiling {ceiling}; at baseline {chimpsCount} engine-counted units, {c.Occupied} occupied records ({c.MilitaryAlive} military by the plan allowlist); tribes {tribesCount}/{tribesLimit}, structures {structsCount}/{structsLimit}");
             else Ev.Skip(CheckLimits, $"engine limit not readable (PlayState {(ps == null ? "null" : "present")}, chimps_limit {chimpsLimit}); SE record span {_recordSpan}");
+            var mem = S5Mem.Take();
+            Track(mem);
+            _memBaseline = new S5MemoryPoint(mem.WorkingSet / S5Mem.GiB, mem.JobCommitted / S5Mem.GiB, c.Occupied);
+            _result.Add("memory_baseline", new S5Obj().Add("working_set_gib", Round(_memBaseline.WorkingSetGiB)).Add("job_commit_gib", Round(_memBaseline.CommitGiB))
+                .Add("occupied_records", c.Occupied).Add("available_physical_gib", Round(mem.AvailablePhysical / S5Mem.GiB)).Add("commit_headroom_gib", Round(mem.CommitHeadroom / S5Mem.GiB))
+                .Add("job_limit_gib", mem.JobLimit > 0 ? (object)Round(mem.JobLimit / S5Mem.GiB) : null));
             foreach (int p in _players)
             {
                 _economyBaseline[p] = Economy(p, c);
@@ -582,10 +600,50 @@ namespace ByzantineSelfTest
             _step.Record.Add("military_alive_before", c.MilitaryAlive).Add("spawn_headroom", headroom).Add("capped_target", _step.Capped).Add("cap_reason", _step.CapReason)
                 .Add("deficit", _step.Deficit).Add("allocation", Counts(split));
             if (_step.CapReason != null) Ev.Note($"S5 step {target}: {_step.CapReason}; capped at {_step.Capped}");
+            var m = S5Mem.Take();
+            Track(m);
+            var nowMem = new S5MemoryNow
+            {
+                AvailablePhysicalGiB = m.AvailablePhysical / S5Mem.GiB, CommitHeadroomGiB = m.CommitHeadroom / S5Mem.GiB,
+                JobCommitGiB = m.JobCommitted / S5Mem.GiB, JobLimitGiB = m.JobLimit / S5Mem.GiB, WorkingSetGiB = m.WorkingSet / S5Mem.GiB,
+            };
+            var proj = S5Projection.Evaluate(_plan, _memBaseline, _memHistory, nowMem, _step.Deficit, _step.SaveLoad);
+            _step.Record.Add("projection", proj.ToObj());
+            Ev.Bz("counter", !proj.Fits, "topic", "s5-projection", "target", target, "fits", proj.Fits, "new_units", proj.NewUnits,
+                "ws_mib_per_unit", Math.Round(proj.WsMiBPerUnit, 4), "commit_mib_per_unit", Math.Round(proj.CommitMiBPerUnit, 4),
+                "added_ws_gib", Math.Round(proj.AddedWsGiB, 3), "ws_room_gib", Math.Round(proj.WsRoomGiB, 3),
+                "added_commit_gib", Math.Round(proj.AddedCommitGiB, 3), "commit_room_gib", Math.Round(proj.CommitRoomGiB, 3),
+                "projected_job_commit_gib", Math.Round(proj.ProjectedCommitGiB, 3), "job_limit_gib", Math.Round(nowMem.JobLimitGiB, 3));
+            if (!proj.Fits)
+            {
+                StopByHeadroom(target, proj);
+                _next = now;
+                return;
+            }
+            Ev.Note($"S5 step {target} admitted by the memory projection: {proj.Describe()}");
             BuildQueues(split);
             _rng = new System.Random(unchecked(_plan.Seed + 7919 * (_stepIndex + 1) + 31 * _opponents));
             StartWindow("spawn", now);
             Go(Phase.Spawn, now);
+        }
+
+        /// <summary>The projected memory of the step does not fit: the step is not started, reported stopped-by-headroom
+        /// with the numbers, and no later (larger) step starts.</summary>
+        private void StopByHeadroom(int target, S5Projection proj)
+        {
+            string why = "stopped-by-headroom: " + proj.Reason;
+            _step.Status = "stopped-by-headroom";
+            _step.StopReason = why;
+            _stopEscalation = true;
+            _runStopReason = why;
+            Ev.Skip(StepCheck(target), why + "; " + proj.Describe());
+            if (_step.SaveLoad) { Ev.Skip(SaveCheck(target), "step not started: " + why); Ev.Skip(LoadCheck(target), "step not started: " + why); }
+            _step.Record.Add("status", _step.Status).Add("stop_reason", why).Add("ended_utc", Evidence.Utc());
+            _stepsOut.Add(_step.Record);
+            Ev.Bz("counter", true, "topic", "s5-step", "target", target, "capped", _step.Capped, "status", _step.Status, "stop", why);
+            Ev.Measure($"S5 step {target}", $"status stopped-by-headroom (not started); {proj.Describe()}");
+            _step = null;
+            WriteResult();
         }
 
         private void SkipStep(int target, string why)
@@ -1052,10 +1110,12 @@ namespace ByzantineSelfTest
             if (_window != null) EndWindow(now, TakeCensus(), null);
             if (_step.Status == "running") _step.Status = "completed";
             lock (_sync) { _step.KillsMelee = _step.Windows.Sum(w => (int)(w.Get("kills_melee") ?? 0)); _step.KillsProjectile = _step.Windows.Sum(w => (int)(w.Get("kills_projectile") ?? 0)); }
+            _memHistory.Add(new S5StepMemory(_step.Target, _step.PeakWsGiB, _step.PeakJobGiB, _step.PeakUnits));
             _step.Record.Add("status", _step.Status).Add("stop_reason", _step.StopReason)
                 .Add("battle", new S5Obj().Add("kills_melee", _step.KillsMelee).Add("kills_projectile", _step.KillsProjectile))
                 .Add("tick_interval", _step.Ticks.ToObj())
                 .Add("memory", new S5Obj().Add("peak_job_commit_gib", Round(_step.PeakJobGiB)).Add("peak_working_set_gib", Round(_step.PeakWsGiB)).Add("peak_private_gib", Round(_step.PeakPrivateGiB))
+                    .Add("peak_occupied_records", _step.PeakUnits)
                     .Add("min_available_physical_gib", _step.MinAvailGiB == double.MaxValue ? (object)null : Round(_step.MinAvailGiB))
                     .Add("min_commit_headroom_gib", _step.MinCommitGiB == double.MaxValue ? (object)null : Round(_step.MinCommitGiB)))
                 .Add("windows", _step.Windows.Cast<object>().ToList()).Add("ended_utc", Evidence.Utc());
@@ -1102,7 +1162,8 @@ namespace ByzantineSelfTest
                 for (int i = Math.Max(0, _stepIndex + 1); i < _plan.Steps.Length; i++) SkipStep(_plan.Steps[i], "not started: " + (_runStopReason ?? "the run ended"));
             else if (_plan != null && _players.Count == 0)
                 foreach (int t in _plan.Steps) SkipStep(t, "not started: the skirmish was not admitted");
-            SetStatus(_stopEscalation || _players.Count == 0 ? "stopped-early" : "completed", _runStopReason);
+            SetStatus(_players.Count == 0 ? "stopped-early" : _runStopReason != null && _runStopReason.StartsWith("stopped-by-headroom", StringComparison.Ordinal) ? "stopped-by-headroom"
+                : _stopEscalation ? "stopped-early" : "completed", _runStopReason);
             bool written = WriteResult();
             if (written) Ev.Pass(CheckResult, $"{ResultFile}: {_stepsOut.Count} step(s), {_cyclesOut.Count} save/load cycle(s), schema {S5ResultSummary.SchemaId}");
             else Ev.Fail(CheckResult, ResultFile + " could not be written");
@@ -1181,6 +1242,7 @@ namespace ByzantineSelfTest
                 .Add("kills_melee", w.KillsMelee).Add("kills_projectile", w.KillsProjectile).Add("created_outside_harness", w.CreatedOutside)
                 .Add("created_outside_harness_military", w.CreatedOutsideMilitary).Add("deleted", w.Deleted).Add("errors", errors);
             if (c != null) o.Add("military_alive_end", c.MilitaryAlive).Add("occupied_records_end", c.Occupied);
+            if (c != null && _step != null && c.Occupied > _step.PeakUnits) _step.PeakUnits = c.Occupied;
             if (note != null) o.Add("note", note);
             if (_step != null) _step.Windows.Add(o);
             else _result.Add("window_" + w.Name, o);

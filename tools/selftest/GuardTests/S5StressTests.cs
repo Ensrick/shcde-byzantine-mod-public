@@ -52,6 +52,8 @@ namespace ByzantineSelfTest.GuardTests
             Pool();
             Allocation();
             StopRules(shipped);
+            MaxUnits(shipped);
+            Projection(shipped);
             Histogram();
             Conservation();
             Result();
@@ -119,6 +121,17 @@ namespace ByzantineSelfTest.GuardTests
             Refused("S5 with another run's token", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2"), true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id + "x" }));
             Refused("S5 with the S2 cadence token", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2"), true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS2CadenceRun] = Id }));
             Refused("S5 with the S3 prepare token", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2"), true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvS3PrepareRun] = Id, [SelfTestGuard.EnvS3PrepareCohortSha] = new string('a', 64) }));
+            var max = Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units", "2000"), true);
+            T("guard -byz-s5-max-units 2000 accepted with S5", max.Mode == GuardMode.Active && max.S5Opponents == 2 && max.S5MaxUnits == 2000, max.ToString());
+            T("guard S5 without -byz-s5-max-units runs every step (0)", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2"), true).S5MaxUnits == 0);
+            T("guard -byz-s5-max-units upper bound 20000 accepted", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units", "20000"), true).S5MaxUnits == 20000);
+            Refused("max units 0", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units", "0"), true));
+            Refused("max units over 20000", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units", "20001"), true));
+            Refused("max units not a number", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units", "2k"), true));
+            Refused("max units without value", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units"), true));
+            Refused("max units twice", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-max-units", "500", "-byz-s5-max-units", "500"), true));
+            Refused("max units with S1", Decide(Args("-byz-scenario", "S1", "-byz-s5-max-units", "500"), true));
+            Refused("max units without the opponent count", Decide(Args("-byz-scenario", "S5", "-byz-s5-max-units", "500"), true));
             var inactive = Decide(new[] { "game.exe", "-batchmode", "-byz-scenario", "S5", "-byz-s5-opponents", "2" }, true);
             T("guard opponents without -byz-selftest stay inactive", inactive.Mode == GuardMode.Inactive && inactive.S5Opponents == 0, inactive.ToString());
             var noRead = SelfTestGuard.Decide(new[] { "game.exe", "-byz-s5-opponents", "2" }, true, _ => throw new InvalidOperationException("must not be read"), _ => true);
@@ -167,9 +180,11 @@ namespace ByzantineSelfTest.GuardTests
             Bad("duplicate lords", good.Replace("[0, 1, 2, 3, 4, 5, 6]", "[0, 0, 2, 3, 4, 5, 6]"), "distinct");
             Bad("too few lords for 7 opponents", good.Replace("[0, 1, 2, 3, 4, 5, 6]", "[0, 1, 2]"), "ai_lord_types");
             Bad("map path instead of a file name", good.Replace("\"The Killing Plains.map\"", "\"..\\\\x.map\""), "plain .map");
-            Bad("soft floor below 2 GiB", good.Replace("\"soft_floor_available_physical_gib\": 6", "\"soft_floor_available_physical_gib\": 1"), "soft_floor_available_physical_gib");
+            Bad("soft floor below 2 GiB", good.Replace("\"soft_floor_available_physical_gib\": 5", "\"soft_floor_available_physical_gib\": 1"), "soft_floor_available_physical_gib");
             Bad("step budget below its windows", good.Replace("\"min_step_seconds\": 300", "\"min_step_seconds\": 100"), "below settle+move+battle");
             Bad("missing field", good.Replace("\"orders_per_frame\": 1000,", ""), "orders_per_frame missing");
+            Bad("missing projection field", good.Replace("\"projection_safety_factor\": 1.5,", ""), "projection_safety_factor missing");
+            Bad("safety factor below 1", good.Replace("\"projection_safety_factor\": 1.5", "\"projection_safety_factor\": 0.5"), "projection_safety_factor");
         }
 
         private static void Bad(string name, string json, string expect)
@@ -215,6 +230,70 @@ namespace ByzantineSelfTest.GuardTests
             T("split of zero allocates nothing", S5Allocation.Split(0, new[] { 1, 2 }, null).Values.All(v => v == 0));
         }
 
+        // ------------------------------------------------------------------ -S5MaxUnits and the per-step memory projection
+
+        private static void MaxUnits(string shipped)
+        {
+            if (shipped == null) { T("max units need the shipped plan", false); return; }
+            var p = S5Plan.Parse(shipped, Chimp, out _);
+            T("max units 0 keeps every step", p.ApplyMaxUnits(0, out int[] none) == null && none.Length == 0 && p.Steps.Length == 4);
+            p = S5Plan.Parse(shipped, Chimp, out _);
+            string err = p.ApplyMaxUnits(2000, out int[] ex);
+            T("max units 2000 keeps 500/2000 and their save/load", err == null && p.Steps.SequenceEqual(new[] { 500, 2000 }) && ex.SequenceEqual(new[] { 5000, 10000 }) && p.SaveLoadAfterSteps.SequenceEqual(new[] { 2000 }),
+                $"{string.Join(",", p.Steps)} / {string.Join(",", ex)} / {string.Join(",", p.SaveLoadAfterSteps)}");
+            p = S5Plan.Parse(shipped, Chimp, out _);
+            T("max units 500 keeps one step and no save/load", p.ApplyMaxUnits(500, out _) == null && p.Steps.SequenceEqual(new[] { 500 }) && p.SaveLoadAfterSteps.Length == 0);
+            p = S5Plan.Parse(shipped, Chimp, out _);
+            T("max units 3000 keeps the steps at or below it", p.ApplyMaxUnits(3000, out _) == null && p.Steps.SequenceEqual(new[] { 500, 2000 }));
+            p = S5Plan.Parse(shipped, Chimp, out _);
+            string below = p.ApplyMaxUnits(499, out _);
+            T("max units below the first step refuses", below != null && below.Contains("below the first plan step 500"), below ?? "");
+        }
+
+        private static S5MemoryNow Now(double avail, double commitHeadroom, double job, double jobLimit, double ws) =>
+            new S5MemoryNow { AvailablePhysicalGiB = avail, CommitHeadroomGiB = commitHeadroom, JobCommitGiB = job, JobLimitGiB = jobLimit, WorkingSetGiB = ws };
+
+        private static void Projection(string shipped)
+        {
+            var p = shipped != null ? S5Plan.Parse(shipped, Chimp, out _) : null;
+            if (p == null) { T("projection needs the shipped plan", false); return; }
+            T("shipped plan projection parameters", p.ProjectionSafetyFactor == 1.5 && p.ProjectionStepOverheadGiB == 0.5 && p.ProjectionSaveLoadOverheadGiB == 1.0
+                && p.ProjectionPriorMiBPerUnit == 0.5 && p.ProjectionMinMiBPerUnit == 0.05 && p.ProjectionMinUnitsForRate == 50 && p.SoftFloorAvailablePhysicalGiB == 5);
+            var baseline = new S5MemoryPoint(4.0, 8.3, 1500);
+            var empty = new List<S5StepMemory>();
+
+            var first = S5Projection.Evaluate(p, baseline, empty, Now(7.0, 30, 8.4, 23, 4.1), 470, false);
+            T("projection: the first step uses the plan prior and fits", first.Fits && first.Basis.StartsWith("plan prior") && Math.Abs(first.AddedWsGiB - (0.5 * 470 * 1.5 / 1024 + 0.5)) < 1e-9, first.Describe());
+
+            var hist = new List<S5StepMemory> { new S5StepMemory(500, 4.6, 8.9, 2000) };
+            var tight = S5Projection.Evaluate(p, baseline, hist, Now(7.0, 30, 8.8, 23, 4.5), 1500, true);
+            double rate = 0.6 * 1024 / 500;
+            T("projection: measured growth since the baseline replaces the prior", Math.Abs(tight.WsMiBPerUnit - rate) < 1e-9 && Math.Abs(tight.CommitMiBPerUnit - rate) < 1e-9 && tight.Basis.Contains("step 500 (500 units"), tight.Basis);
+            T("projection: the last peak, safety factor, step and save/load overheads are added",
+                Math.Abs(tight.ProjectedWsGiB - (4.6 + rate * 1500 * 1.5 / 1024 + 0.5 + 1.0)) < 1e-9, tight.ProjectedWsGiB.ToString("0.000"));
+            T("projection: too little RAM above the soft floor stops the step with the numbers", !tight.Fits && tight.Reason.Contains("working set growth") && tight.Reason.Contains("minus the 5 GiB floor")
+                && !tight.Reason.Contains("commit headroom") && !tight.Reason.Contains("job cap"), tight.Reason ?? "");
+            var roomy = S5Projection.Evaluate(p, baseline, hist, Now(12.0, 30, 8.8, 23, 4.5), 1500, true);
+            T("projection: the same step fits with more available RAM", roomy.Fits, roomy.Describe());
+            var capped = S5Projection.Evaluate(p, baseline, hist, Now(12.0, 30, 8.8, 12, 4.5), 1500, true);
+            T("projection: the job cap fraction stops the step", !capped.Fits && capped.Reason.Contains("job cap"), capped.Reason ?? "");
+            var commit = S5Projection.Evaluate(p, baseline, hist, Now(12.0, 12, 8.8, 0, 4.5), 1500, true);
+            T("projection: too little commit headroom above its floor stops the step", !commit.Fits && commit.Reason.Contains("commit headroom") && commit.JobRoomGiB < 0, commit.Reason ?? "");
+            var two = new List<S5StepMemory> { new S5StepMemory(500, 4.6, 8.9, 2000), new S5StepMemory(2000, 5.0, 9.3, 3500) };
+            var max = S5Projection.Evaluate(p, baseline, two, Now(12.0, 30, 9.0, 23, 4.9), 3000, false);
+            T("projection: the largest per-unit growth of the executed steps is used", Math.Abs(max.WsMiBPerUnit - rate) < 1e-9 && max.Basis.Contains("step 2000"), max.Basis);
+            var few = S5Projection.Evaluate(p, baseline, new List<S5StepMemory> { new S5StepMemory(500, 6.0, 9.0, 1520) }, Now(12.0, 30, 8.8, 23, 4.5), 480, false);
+            T("projection: a step with too few added units does not set the rate", few.Basis.StartsWith("plan prior") && few.WsMiBPerUnit == 0.5, few.Basis);
+            var shrink = S5Projection.Evaluate(p, baseline, new List<S5StepMemory> { new S5StepMemory(500, 3.5, 8.0, 2000) }, Now(12.0, 30, 8.8, 23, 4.5), 1500, false);
+            T("projection: negative growth is clamped to the minimum per-unit figure", shrink.WsMiBPerUnit == 0.05 && shrink.CommitMiBPerUnit == 0.05);
+            var unread = S5Projection.Evaluate(p, baseline, hist, Now(0, 30, 8.8, 23, 4.5), 1500, false);
+            T("projection: an unreadable memory value refuses the step", !unread.Fits && unread.Reason.Contains("unavailable"));
+            var zero = S5Projection.Evaluate(p, baseline, hist, Now(6.2, 30, 8.8, 23, 4.5), 0, false);
+            T("projection: no new units still needs room for the step overhead", zero.Fits && Math.Abs(zero.AddedWsGiB - (4.6 - 4.5 + 0.5)) < 1e-9, zero.Describe());
+            var obj = S5JsonOut.Write(tight.ToObj());
+            T("projection record carries the numbers", obj.Contains("\"fits\": false") && obj.Contains("\"working_set_room_gib\": 2") && obj.Contains("\"basis\":"), obj);
+        }
+
         // ------------------------------------------------------------------ stop rules, histogram
 
         private static void StopRules(string shipped)
@@ -223,7 +302,7 @@ namespace ByzantineSelfTest.GuardTests
             if (p == null) { T("stop rules need the shipped plan", false); return; }
             ulong g = 1UL << 30;
             T("memory: healthy readings continue", S5StopRules.Memory(p, 12 * g, 30 * g, 8 * g, 20 * g) == null);
-            T("memory: available RAM under the soft floor stops", (S5StopRules.Memory(p, 5 * g, 30 * g, 8 * g, 20 * g) ?? "").Contains("available physical"));
+            T("memory: available RAM under the soft floor stops", (S5StopRules.Memory(p, 4 * g + g / 2, 30 * g, 8 * g, 20 * g) ?? "").Contains("available physical"));
             T("memory: commit headroom under the soft floor stops", (S5StopRules.Memory(p, 12 * g, 9 * g, 8 * g, 20 * g) ?? "").Contains("commit headroom"));
             T("memory: job commit at the fraction of its cap stops", (S5StopRules.Memory(p, 12 * g, 30 * g, 17 * g, 20 * g) ?? "").Contains("job commit"));
             T("memory: no job cap reading is not a stop", S5StopRules.Memory(p, 12 * g, 30 * g, 8 * g, 0) == null);

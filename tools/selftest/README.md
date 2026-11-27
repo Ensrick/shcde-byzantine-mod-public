@@ -372,8 +372,23 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   mode: no rendering, so not frame cost); kills; units created outside harness calls (all, military); deletions;
   per-source Error/Fatal deltas of the listener. Memory every 0.5 s: available physical RAM, system commit headroom,
   job commit (`QueryInformationJobObject` on the process's own job: limit, current, peak), private bytes, working set.
+- **Step admission by projection** (`S5Projection`, lead 2026-11-27). Before every step, including the first, the driver
+  projects the step's memory: per-unit growth = the largest (step peak - baseline) / (step peak occupied records -
+  baseline records) over the executed steps that added at least `projection_min_units_for_rate` (50) units, separately
+  for working set and job commit, never below `projection_min_mib_per_unit` (0.05 MiB); until such a step exists the
+  plan's `projection_prior_mib_per_unit` (0.5 MiB) is used. Projected peak = max(now, the last step's peak) + rate x new
+  units x `projection_safety_factor` (1.5) + `projection_step_overhead_gib` (0.5) + `projection_save_load_overhead_gib`
+  (1.0) when the step saves and loads. The step starts only when the added working set fits in available physical RAM
+  minus the soft RAM floor, the added commit fits in the commit headroom minus its soft floor, and the projected job
+  commit stays within the job cap fraction; an unreadable value refuses. Otherwise the step is not started: status
+  `stopped-by-headroom`, its check a required SKIP with every number (also `projection` in `s5-result.json` and BZSTAT
+  `topic=s5-projection`), and no later step starts. The baseline (`memory_baseline`) is read after the skirmish
+  baseline window, before any harness unit.
+- **`-S5MaxUnits <n>`** (guard `-byz-s5-max-units`, 1-20000, S5 only): only the plan steps at or below n run, with
+  their save/load cycles; the others are recorded as `excluded_steps`, not expected and not SKIP. `-S5MaxUnits 2000`
+  runs 500 and 2,000 with one save/load cycle; a value below the first step is refused by the runner and the driver.
 - **Early stops** (`S5StopRules`; the step ends at once, no later step starts, remaining steps SKIP): available RAM under
-  `soft_floor_available_physical_gib` (6), commit headroom under `soft_floor_commit_headroom_gib` (10), job commit at
+  `soft_floor_available_physical_gib` (5), commit headroom under `soft_floor_commit_headroom_gib` (10), job commit at
   `soft_job_commit_fraction` (0.85) of its cap, no OnTick for 20 s while unpaused, one Unity frame over 15 s, or fewer
   than `min_step_seconds` (300) + 45 s left. The runner's preflight refuses a plan whose soft floors are not at least 1 GiB
   above its kill floors. Behind them the runner's native watchdog (4 GiB RAM / 8 GiB commit), job cap, timeout,
@@ -393,20 +408,23 @@ GuardTests). Nothing below is observed in game yet: every stage is [unverified] 
   random seed (set inside the stock route, recorded as not controlled), and whether the engine refuses, recycles or
   corrupts records at the pool ceiling (the cap keeps requests below the engine's own limit; refusals are counted).
   Which of a unit's states the engine treats as a free slot is not established (`AliveState` counts are reported).
-- **Resources.** Unmeasured profile: 20 GiB commitment budget, 8 GiB resident, 7 GiB reserve, so at least 15 GiB of
-  available physical RAM at the start (explicit overrides cannot go lower, as for S3). Reference: G0's peak job commit
-  was 8.38 GB; S1/S2 resident peaks 4.6 GiB on the editor map. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
+- **Resources.** Entry admission (lead, 2026-11-27) is the measured G0 profile plus a margin: 5.5 GiB resident budget
+  plus the 4 GiB reserve (= the runtime kill floor), so 9.5 GiB of available physical RAM at the start, and a job
+  commit cap of at least 12 GiB sized from the current commit headroom (G0 measured 3.95 GB game working set and 8.33 GB
+  peak job commit). Explicit overrides cannot go lower. S5 itself is unmeasured: everything beyond the entry is guarded
+  in the run by the projection, the soft floors and the unchanged watchdog. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
   the plan's worst case (boot, start, baseline, four steps of at most 300 + 45 s, two save/load cycles) stays under the 2310 s driver deadline (a GuardTests case checks it).
   Disk: two saves into the run folder (size measured per save).
 
 Offline proofs: `GuardTests` (S5 suite: guard activation and refusal, the shipped plan and plan refusals, slots, pool cap,
-split, stop rules, histogram, identity comparison, result write/read), `test_runner_lib.ps1` (profile, timeout, guard
-arguments, plan copy and preflight), `test_memory_admission.ps1` (S5 admission boundary), `test_summarize.py` (S5 table).
+split, stop rules, `-S5MaxUnits` filtering, the memory projection, histogram, identity comparison, result write/read),
+`test_runner_lib.ps1` (profile, timeout, guard arguments including `-S5MaxUnits`, plan copy and preflight), `test_memory_admission.ps1` (S5 admission boundary), `test_summarize.py` (S5 table).
 
 ```powershell
 # preflight and plan only (writes nothing, takes no lock, launches nothing)
-pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 4 -DryRun
-# a real run after a WORK_LOG.md claim, from a committed harness build
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -S5MaxUnits 2000 -DryRun
+# a real run after a WORK_LOG.md claim, from a committed harness build: first 500 and 2,000, then the full plan
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -S5MaxUnits 2000 -WorkLogClaim "<claim text>" -Detach
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -WorkLogClaim "<claim text>" -Detach
 py -3 -I tools\selftest\summarize.py _work\selftest\run-<stamp>
 ```
@@ -497,7 +515,7 @@ Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 | S0 without graphics | unmeasured | 4 | 7 | 11 | 12 |
 | S3 | unmeasured | 6 | 7 | 13 | 16 |
 | S4 | unmeasured | 4 | 7 | 11 | 12 |
-| S5 | unmeasured | 8 | 7 | 15 | 20 |
+| S5 (G0-based entry; larger steps by in-run projection) | G0's 3.907 | 5.5 | 4 | 9.5 | 12 |
 
 The observations are the actual installed I1 runs from 2026-10-22, retained under
 `_work/startup-resume-20261020-1/resume-20261021-2017-1/production-gait-layout-native-{g0,s1,s2}-1/CLOSED_NATIVE.json`

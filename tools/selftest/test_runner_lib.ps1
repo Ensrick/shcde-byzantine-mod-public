@@ -500,14 +500,23 @@ T 'S4 default480second timeout' ((Get-ScenarioTimeout 'S4' 0) -eq 480)
 
 # ---- S5 skirmish AI/unit stress: profile, timeout, guard arguments, plan input and its preflight
 $s5 = Get-ScenarioMemoryNeed 'S5'
-T 'S5 unmeasured profile: 20 GiB commitment, 8 GiB resident, 7 GiB reserve' ($s5.JobGB -eq 20 -and $s5.WorkingSetGB -eq 8 -and $s5.ReserveGB -eq 7 -and $s5.Basis -like 'unmeasured*')
+T 'S5 entry profile is the measured G0 profile plus margin: 12 GiB commitment, 5.5 GiB resident, 4 GiB reserve' ($s5.JobGB -eq 12 -and $s5.WorkingSetGB -eq 5.5 -and $s5.ReserveGB -eq 4 -and $s5.Basis -like 'measured G0 entry profile*') $s5.Basis
 $s5low = Get-ScenarioMemoryNeed 'S5' 4 2; $s5high = Get-ScenarioMemoryNeed 'S5' 24 10
-T 'S5 explicit overrides cannot lower its floors, larger ones win' ($s5low.JobGB -eq 20 -and $s5low.WorkingSetGB -eq 8 -and $s5high.JobGB -eq 24 -and $s5high.WorkingSetGB -eq 10)
+T 'S5 explicit overrides cannot lower its floors, larger ones win' ($s5low.JobGB -eq 12 -and $s5low.WorkingSetGB -eq 5.5 -and $s5high.JobGB -eq 24 -and $s5high.WorkingSetGB -eq 10)
+$s5adm = Get-PhysicalMemoryAdmission ([UInt64](10GB)) $s5
+T 'S5 admits 10 GiB available physical RAM (9.5 required), refuses 9 GiB' ($s5adm.Ok -and $s5adm.RequiredGB -eq 9.5 -and -not (Get-PhysicalMemoryAdmission ([UInt64](9GB)) $s5).Ok)
 T 'S5 default timeout 2400 s, explicit wins' ((Get-ScenarioTimeout 'S5' 0) -eq 2400 -and (Get-ScenarioTimeout 'S5' 3690) -eq 3690)
 $refused = $false; try { Get-SelfTestLaunchFlags $true 'S5' | Out-Null } catch { $refused = $true }
 T 'S5 graphics refused' $refused
 T 'S5 batch flags unchanged' ((Get-SelfTestLaunchFlags $false 'S5') -ceq '-batchmode -nosound -silent-crashes')
 T 'S5 guard arguments carry the opponent count' ((Get-ScenarioArguments 'S5' 4) -ceq '-byz-s5-opponents 4' -and (Get-ScenarioArguments 'S5' 7) -ceq '-byz-s5-opponents 7' -and (Get-ScenarioArguments 'S5' 1) -ceq '-byz-s5-opponents 1')
+T 'S5 guard arguments carry -S5MaxUnits when set' ((Get-ScenarioArguments 'S5' 2 2000) -ceq '-byz-s5-opponents 2 -byz-s5-max-units 2000' -and (Get-ScenarioArguments 'S5' 2 0) -ceq '-byz-s5-opponents 2')
+foreach ($bad in @(-1, 20001)) {
+    $threw = $false; try { Get-ScenarioArguments 'S5' 2 $bad | Out-Null } catch { $threw = $true }
+    T "S5 -S5MaxUnits $bad refused" $threw
+}
+$threw = $false; try { Get-ScenarioArguments 'S2' 0 2000 | Out-Null } catch { $threw = $true }
+T '-S5MaxUnits with another scenario refused' $threw
 foreach ($bad in @(0, 8, -1)) {
     $threw = $false; try { Get-ScenarioArguments 'S5' $bad | Out-Null } catch { $threw = $true }
     T "S5 without a valid opponent count ($bad) refused" $threw
@@ -531,6 +540,8 @@ T 'S5 plan preflight refuses too few distinct lords' (@(Test-S5Plan $badPlan 4 4
 [IO.File]::WriteAllText($badPlan, ((Get-Content -LiteralPath $shippedPlan -Raw) -replace 'byz-s5-stress-plan/1', 'byz-s5-stress-plan/9'))
 T 'S5 plan preflight refuses another schema' (@(Test-S5Plan $badPlan 2 4 8) -join ' ' -like '*schema*')
 T 'S5 plan preflight refuses a missing plan' (@(Test-S5Plan (Join-Path $WorkDir 'none.json') 2 4 8) -join ' ' -like '*missing*')
+T 'S5 plan preflight accepts -S5MaxUnits 500 and 2000' (@(Test-S5Plan $shippedPlan 4 4 8 500).Count -eq 0 -and @(Test-S5Plan $shippedPlan 4 4 8 2000).Count -eq 0)
+T 'S5 plan preflight refuses -S5MaxUnits below the first step' (@(Test-S5Plan $shippedPlan 4 4 8 499) -join ' ' -like '*below the first plan step 500*')
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

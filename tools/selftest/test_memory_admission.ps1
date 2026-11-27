@@ -25,8 +25,8 @@ T 'S2 resident allowance exceeds measured 4.562 GiB and totals 9.5 with reserve'
 T 'unmeasured S0 preserves prior 11 GiB admission' ($s0.WorkingSetGB -eq 4 -and $s0.ReserveGB -eq 7 -and $s0.JobGB -eq 12)
 T 'unmeasured S3 preserves prior 13 GiB admission' ($s3.WorkingSetGB -eq 6 -and $s3.ReserveGB -eq 7 -and $s3.JobGB -eq 16)
 T 'unmeasured S4 preserves prior 11 GiB admission' ($s4.WorkingSetGB -eq 4 -and $s4.ReserveGB -eq 7 -and $s4.JobGB -eq 12)
-T 'unmeasured S5 requires 15 GiB available and a 20 GiB commitment budget' ($s5.WorkingSetGB -eq 8 -and $s5.ReserveGB -eq 7 -and $s5.JobGB -eq 20)
-T 'explicit budgets cannot lower unmeasured S5 safety' ((Get-ScenarioMemoryNeed 'S5' 1 1).WorkingSetGB -eq 8 -and (Get-ScenarioMemoryNeed 'S5' 1 1).JobGB -eq 20)
+T 'S5 entry uses the measured G0 profile plus margin: 9.5 GiB available, 12 GiB commitment' ($s5.WorkingSetGB -eq 5.5 -and $s5.ReserveGB -eq 4 -and $s5.JobGB -eq 12)
+T 'explicit budgets cannot lower the S5 entry profile' ((Get-ScenarioMemoryNeed 'S5' 1 1).WorkingSetGB -eq 5.5 -and (Get-ScenarioMemoryNeed 'S5' 1 1).JobGB -eq 12)
 $override = Get-ScenarioMemoryNeed 'S2' 20 8
 T 'explicit positive scenario budgets remain supported' ($override.WorkingSetGB -eq 8 -and $override.JobGB -eq 20)
 $lower = Get-ScenarioMemoryNeed 'S3' 1 1
@@ -40,7 +40,7 @@ T 'graphics flag with non-S0 scenario refuses' (Rejects { Get-ScenarioMemoryNeed
 $helper = Get-Command Get-PhysicalMemoryAdmission -ErrorAction SilentlyContinue
 T 'production physical admission helper exists' ($null -ne $helper)
 if ($helper) {
-    foreach ($case in @(@('G0', $g0, 8.5), @('S1', $s1, 9.5), @('S2', $s2, 9.5), @('S3', $s3, 13), @('S5', $s5, 15))) {
+    foreach ($case in @(@('G0', $g0, 8.5), @('S1', $s1, 9.5), @('S2', $s2, 9.5), @('S3', $s3, 13), @('S5', $s5, 9.5))) {
         $bytes = [UInt64]($case[2] * 1GB)
         $at = Get-PhysicalMemoryAdmission $bytes $case[1]
         $below = Get-PhysicalMemoryAdmission ($bytes - 1) $case[1]
@@ -55,7 +55,7 @@ if ($helper) {
     T 'raised runtime kill floor raises automatic reserve' (-not $kill.Ok -and $kill.RequiredGB -eq 11.5 -and $kill.ReserveGB -eq 6)
     T 'explicit reserve below runtime kill floor refuses' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s2 5 6 })
     T 'explicit reserve cannot lower unmeasured S3 reserve' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s3 4 })
-    T 'explicit reserve cannot lower unmeasured S5 reserve' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s5 4 })
+    T 'explicit reserve cannot go below the S5 reserve and kill floor (4 GiB)' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s5 3 })
     T 'negative reserve refuses' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s2 -1 })
     T 'NaN reserve refuses' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s2 ([double]::NaN) })
     T 'infinite reserve refuses' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s2 ([double]::PositiveInfinity) })
