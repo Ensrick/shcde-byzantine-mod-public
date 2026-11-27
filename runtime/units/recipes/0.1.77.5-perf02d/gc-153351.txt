@@ -1,0 +1,4 @@
+GC collections (gen0/1/2 together = full collections, Mono Boehm): 49; heap at collection 629-1044 MiB
+during the 44 s of placements: 30 collections, interval median 1.09 s (min 0.12, max 5.11)
+after the placements: 9 collections, interval median 2.36 s
+16 MiB-class page buffers taken between consecutive collections during placements: [0, 0, 0, 0, 5, 3, 6, 3, 3, 6, 2, 1, 5, 2, 2, 3, 7, 2, 7, 5, 0, 2, 2, 2, 1, 5, 3, 11, 7, 5]

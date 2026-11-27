@@ -12,7 +12,12 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.5 PERF-02c frame-phase rows (2026-11-27, STAGED from a side branch, not installed)
+## 0.1.18.6 PERF-02d editor cursor never stock; page buffers reused (2026-11-27, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01186-perf02d-20261127` (d70b11d6 on 0.1.18.5). Record: `recipes/0.1.18.6-perf02d/README.md`.
+  0.1.19 must carry 0.1.18.1 to 0.1.18.6.
+
+## 0.1.18.5 PERF-02c frame-phase rows (2026-11-27, installed)
 
 - Built from `claude/preview-01185-perf02c-20261127` (9f9da025 on 0.1.18.4). Diagnostics only. Record:
   `recipes/0.1.18.5-perf02c/README.md`. 0.1.19 must carry this, 0.1.18.4, 0.1.18.3, 0.1.18.2 and 0.1.18.1.

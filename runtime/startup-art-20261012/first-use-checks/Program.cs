@@ -124,6 +124,35 @@ internal static class Program
         Check(pages.All(p => p.Realized) && frames == 7, $"three pages realized after {frames} frames (bytes after 1-2 frames, then 2 uploads each)");
         Console.WriteLine("  ready after frames: " + string.Join(", ", pages.Select(p => p.Name + " " + p.ReadyFrame)));
 
+        Console.WriteLine("== 5. page buffer pool (PERF-02d)");
+        {
+            int big = DdsBufferPool.MinimumBytes * 2;
+            byte[] first = DdsBufferPool.Rent(big);
+            DdsBufferPool.Return(first);
+            Check(ReferenceEquals(DdsBufferPool.Rent(big), first), "a returned page buffer is reused for the same length");
+            DdsBufferPool.Return(first); DdsBufferPool.Return(first);
+            byte[] again = DdsBufferPool.Rent(big), other = DdsBufferPool.Rent(big);
+            Check(ReferenceEquals(again, first) && !ReferenceEquals(other, first), "a double return hands the buffer out once");
+            DdsBufferPool.Return(again); DdsBufferPool.Return(other);
+            byte[] foreign = new byte[big];
+            long returnedBefore = DdsBufferPool.Returned;
+            DdsBufferPool.Return(foreign);
+            Check(DdsBufferPool.Returned == returnedBefore, "a buffer the pool did not issue is ignored");
+            byte[] small = DdsBufferPool.Rent(1024);
+            DdsBufferPool.Return(small);
+            Check(!ReferenceEquals(DdsBufferPool.Rent(1024), small), "buffers under 1 MiB are not pooled");
+            var many = Enumerable.Range(0, 6).Select(_ => DdsBufferPool.Rent(big + 16)).ToArray();
+            foreach (byte[] b in many) DdsBufferPool.Return(b);
+            Check(DdsBufferPool.Free <= DdsBufferPool.MaxPooled, $"at most {DdsBufferPool.MaxPooled} buffers kept ({DdsBufferPool.Free})");
+            // A real page read through the loader: a refused hash returns its buffer, and the next read reuses it.
+            long reusedBefore = DdsBufferPool.Reused;
+            try { DdsTexture.ReadVerified(colour.Path, new string('0', 64), colour.W, colour.H); } catch (InvalidDataException) { }
+            byte[] read = DdsTexture.ReadVerified(colour.Path, colour.Hash, colour.W, colour.H);
+            Check(DdsBufferPool.Reused > reusedBefore && read.Length == new FileInfo(colour.Path).Length &&
+                  read.SequenceEqual(File.ReadAllBytes(colour.Path)), "a refused read returns its buffer; the next verified read reuses it with the file's exact bytes");
+            Console.WriteLine($"  pool: rented {DdsBufferPool.Rented}, reused {DdsBufferPool.Reused}, returned {DdsBufferPool.Returned}, dropped {DdsBufferPool.Dropped}, free {DdsBufferPool.Free}");
+        }
+
         Console.WriteLine($"{(fail == 0 ? "PASS" : "FAIL")} {pass} checks passed, {fail} failed");
         return fail == 0 ? 0 : 1;
     }
