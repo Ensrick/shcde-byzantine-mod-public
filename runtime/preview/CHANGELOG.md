@@ -1,5 +1,11 @@
 # Byzantine animation preview
 
+## 0.1.18.7 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.18.6 (d70b11d6). Same shared loader change as ByzantineUnits 0.1.77.6: page files reuse the smallest free
+  buffer at least their length (the buffer remembers the file length), and pages prefetched for a unit just armed or
+  tagged are realized first. The shared FramePhases gains a Units-only collector-mode row (no Preview row). Record: `runtime/units/recipes/0.1.77.6-perf02e/README.md`.
+
 ## 0.1.18.6 PERF-02d editor cursor never stock; page buffers reused (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.18.5 (9f9da025). The editor cursor never defers (PERF-02b now applies to placed Hoplites, Border Riders and

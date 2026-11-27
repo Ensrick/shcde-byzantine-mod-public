@@ -28,6 +28,9 @@ internal static class Program
 
     private static DdsPrefetch.Statistics Stats() => DdsTexture.GetPrefetchStatistics();
 
+    // PERF-02e: a reused page buffer can be longer than its file; the file is [0, LogicalLength).
+    private static byte[] Bytes(byte[] data) => data.Take(DdsBufferPool.LogicalLength(data)).ToArray();
+
     private static void WaitIdle(int expectCompleted)
     {
         var c = Stopwatch.StartNew();
@@ -44,7 +47,7 @@ internal static class Program
         // 1. Direct path unchanged.
         Page[] sentinel2 = pair(units, @"Sentinel\body_archer", "page2");
         byte[] direct = DdsTexture.ReadVerified(sentinel2[0].Path, sentinel2[0].Hash, sentinel2[0].W, sentinel2[0].H);
-        Check(direct.SequenceEqual(File.ReadAllBytes(sentinel2[0].Path)), "direct ReadVerified returns the file's bytes");
+        Check(Bytes(direct).SequenceEqual(File.ReadAllBytes(sentinel2[0].Path)), "direct ReadVerified returns the file's bytes");
         Check(ArtEvidence.Rows.Count(r => r.Stage == "read") == 1 && ArtEvidence.Rows.Count(r => r.Stage == "hash") == 1, "direct path records read and hash as before");
 
         // 2. Prefetched bytes are identical and taken without a Unity-thread read or hash.
@@ -54,12 +57,12 @@ internal static class Program
         WaitIdle((int)completed + 1);
         Check(ArtEvidence.Rows.Count == 0, "background verification emits no evidence rows (and calls no Unity code)");
         byte[] taken = DdsTexture.ReadVerified(sentinel2[1].Path, sentinel2[1].Hash, sentinel2[1].W, sentinel2[1].H);
-        Check(taken.SequenceEqual(File.ReadAllBytes(sentinel2[1].Path)), "prefetched bytes equal the file");
+        Check(Bytes(taken).SequenceEqual(File.ReadAllBytes(sentinel2[1].Path)), "prefetched bytes equal the file");
         Check(ArtEvidence.Rows.Count == 1 && ArtEvidence.Rows[0].Stage == "prefetch-take" && ArtEvidence.Rows[0].Thread == main,
             "a take records one prefetch-take row on the calling thread, no read or hash");
         Check(Stats().Hits >= 1, "hit counted");
         byte[] again = DdsTexture.ReadVerified(sentinel2[1].Path, sentinel2[1].Hash, sentinel2[1].W, sentinel2[1].H);
-        Check(again.SequenceEqual(taken) && !ReferenceEquals(again, taken) && ArtEvidence.Rows.Count(r => r.Stage == "read") == 1,
+        Check(Bytes(again).SequenceEqual(Bytes(taken)) && !ReferenceEquals(again, taken) && ArtEvidence.Rows.Count(r => r.Stage == "read") == 1,
             "a result is taken once; the next request reads fresh as before");
 
         // 3. A wrong manifest hash still refuses with the same message.
@@ -104,10 +107,10 @@ internal static class Program
         long unstartedBefore = Stats().Unstarted;
         foreach (Page p in cata) DdsTexture.Prefetch(p.Path, p.Hash, p.W, p.H);
         byte[] last = DdsTexture.ReadVerified(cata[5].Path, cata[5].Hash, cata[5].W, cata[5].H); // queued behind four others
-        Check(last.SequenceEqual(File.ReadAllBytes(cata[5].Path)) && Stats().Unstarted == unstartedBefore + 1,
+        Check(Bytes(last).SequenceEqual(File.ReadAllBytes(cata[5].Path)) && Stats().Unstarted == unstartedBefore + 1,
             "an unstarted entry is withdrawn and read on the calling thread with identical bytes");
         byte[] first = DdsTexture.ReadVerified(cata[0].Path, cata[0].Hash, cata[0].W, cata[0].H);
-        Check(first.SequenceEqual(File.ReadAllBytes(cata[0].Path)), "a started or finished entry is taken with identical bytes");
+        Check(Bytes(first).SequenceEqual(File.ReadAllBytes(cata[0].Path)), "a started or finished entry is taken with identical bytes");
         for (int i = 1; i < 5; i++) DdsTexture.ReadVerified(cata[i].Path, cata[i].Hash, cata[i].W, cata[i].H);
         Check(Stats().Resident == 0, "every taken entry leaves the store");
 
@@ -120,7 +123,7 @@ internal static class Program
         DdsTexture.Prefetch(urgent.Path, urgent.Hash, urgent.W, urgent.H, urgent: true);
         Check(Stats().Resident == DdsPrefetch.MaxEntries + 1, "an urgent mask may exceed the bound by the workers' share");
         byte[] urgentBytes = DdsTexture.ReadVerified(urgent.Path, urgent.Hash, urgent.W, urgent.H);
-        Check(urgentBytes.SequenceEqual(File.ReadAllBytes(urgent.Path)), "urgent entry taken with identical bytes");
+        Check(Bytes(urgentBytes).SequenceEqual(File.ReadAllBytes(urgent.Path)), "urgent entry taken with identical bytes");
 
         // 6. Untaken results expire.
         WaitIdle((int)Stats().Requested);

@@ -16,6 +16,8 @@ namespace ByzantineStartupArt
     /// PERF-02d: timed phases also carry alloc_bytes (managed heap growth during the phase, "gc" when a collection ran
     /// inside it), and Units writes an alloc-frame row when the heap grew 8 MiB or more between two frames without a
     /// collection, so the next S1 shows who fills the heap between the full collections.
+    /// PERF-02e: Units also writes one collector-mode row at install (Unity's GarbageCollector mode, whether the incremental
+    /// collector is on and its per-frame time slice), so a GC row can be read as a blocking or a sliced collection.
     /// Unity thread only.
     /// </summary>
     internal static class FramePhases
@@ -38,6 +40,16 @@ namespace ByzantineStartupArt
         internal static void Install(ManualLogSource source, string pluginName, bool observeGc)
         {
             log = source; plugin = pluginName; watchGc = observeGc;
+            if (!observeGc) return;
+            try
+            {
+                Emit("collector-mode", Stopwatch.GetTimestamp(), 0,
+                    "mode=" + UnityEngine.Scripting.GarbageCollector.GCMode +
+                    " incremental=" + (UnityEngine.Scripting.GarbageCollector.isIncremental ? "true" : "false") +
+                    " slice_ns=" + UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds.ToString(CultureInfo.InvariantCulture) +
+                    " heap_bytes=" + GC.GetTotalMemory(false).ToString(CultureInfo.InvariantCulture));
+            }
+            catch (Exception error) { Emit("collector-mode", Stopwatch.GetTimestamp(), 0, "unavailable=" + error.GetType().Name); }
         }
 
         /// <summary>A timed phase (driver, placement): its start, heap and GC count; pair every Start with one End.</summary>
