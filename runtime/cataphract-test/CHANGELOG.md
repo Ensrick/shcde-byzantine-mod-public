@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.1.7 (2026-11-27, Units 0.1.77.7 dependency binding, staged, not installed)
+
+Requalify 0.1.1.6 for ByzantineUnits 0.1.77.7 (editor tab click rows, `85bdccda`). `UnitsBridge` accepts, under the
+unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.7. Every Units member this plugin references or binds by name is
+unchanged between 0.1.77 and 0.1.77.7. No art, metadata or other source change.
+
 ## 0.1.1.6 (2026-11-27, Units 0.1.77.6 dependency binding, staged, not installed)
 
 Requalify 0.1.1.5 for ByzantineUnits 0.1.77.6 (PERF-02e size-class page buffers, `3597deee`). `UnitsBridge` accepts,
