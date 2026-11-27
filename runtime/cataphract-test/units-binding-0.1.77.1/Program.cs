@@ -63,8 +63,23 @@ internal static class Program
             ("UnitPlacement.ArmedVariant", m => route(m).Properties.Single(x => x.Name == "ArmedVariant").GetMethod),
         };
         foreach (var b in bound) Check(Describe(b.Find(oldModule)) is string s && s == Describe(b.Find(newModule)), "bound member unchanged: " + b.Name);
-        foreach (string t in new[] { "ByzantineUnits.UnitSprites/Binding", "ByzantineUnits.UnitVariant" })
-            Check(Shape(oldModule.GetType(t)) is string s && s == Shape(newModule.GetType(t)), "bound type shape unchanged: " + t);
+        Check(Shape(oldModule.GetType("ByzantineUnits.UnitVariant")) is string sv && sv == Shape(newModule.GetType("ByzantineUnits.UnitVariant")),
+            "bound type shape unchanged: ByzantineUnits.UnitVariant");
+        // UnitSprites/Binding: UnitsBridge reads only its UnitId and Chimp fields from instances Units creates, so those two
+        // fields and the type's own attributes must be identical; members Units adds for its own use are listed, not refused.
+        {
+            TypeDefinition oldBinding = oldModule.GetType("ByzantineUnits.UnitSprites/Binding"), newBinding = newModule.GetType("ByzantineUnits.UnitSprites/Binding");
+            Check(oldBinding != null && newBinding != null && oldBinding.Attributes == newBinding.Attributes &&
+                  oldBinding.BaseType?.FullName == newBinding.BaseType?.FullName, "bound type unchanged: ByzantineUnits.UnitSprites/Binding (kind, attributes, base)");
+            foreach (string field in new[] { "UnitId", "Chimp" })
+                Check(Describe(oldBinding?.Fields.FirstOrDefault(x => x.Name == field)) is string bf && bf == Describe(newBinding?.Fields.FirstOrDefault(x => x.Name == field)),
+                    "bound field unchanged: UnitSprites/Binding." + field);
+            var oldMembers = new HashSet<string>(oldBinding.Fields.Select(x => Describe(x)).Concat(oldBinding.Methods.Select(x => N(x.FullName))));
+            var removed = oldBinding.Fields.Where(x => !newBinding.Fields.Any(y => Describe(y) == Describe(x))).Select(x => x.Name).ToList();
+            var addedFields = newBinding.Fields.Where(x => !oldMembers.Contains(Describe(x))).Select(x => x.Name).ToList();
+            Console.WriteLine("UnitSprites/Binding: fields added for Units' own use: " + (addedFields.Count == 0 ? "none" : string.Join(", ", addedFields)) +
+                "; removed or changed: " + (removed.Count == 0 ? "none" : string.Join(", ", removed)));
+        }
         TypeReference appearance = route(newModule).Methods.Single(x => x.Name == "CataphractAppearanceFor").ReturnType;
         Check(Shape(oldModule.GetType(appearance.FullName)) is string sa && sa == Shape(newModule.GetType(appearance.FullName)), "bound type shape unchanged: " + appearance.FullName);
         TypeReference weapon = newModule.GetType(appearance.FullName).Fields.Single(f => f.Name == "Weapon").FieldType;
