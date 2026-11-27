@@ -184,3 +184,11 @@ check stops the test exactly as a failed startup check did. Log lines:
 `Hospitaller art deferred: ...` at startup and `Hospitaller art ready ... ms after
 startup: ...` when the last page is uploaded (decoder route, verify time, Unity-thread
 upload time and first-use waits). Offline checks and their limits: `tests/StartupArt/README.md`.
+
+## 0.1.3.4: Throughput and First Use (staged 2026-11-27)
+
+0.1.3.3 tied uploads to one per frame, so a loading screen with a handful of frames left the
+bank unfinished (no ready line in the G0 run). Two background threads now claim files; every
+waiting file is uploaded each frame within a small budget; a draw needs only its own page and
+realizes it on the Unity thread when necessary. `tests/StartupArt/MonoBench` times the decoder in
+the game's own embedded Mono without launching the game.

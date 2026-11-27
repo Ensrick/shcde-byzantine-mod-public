@@ -338,7 +338,7 @@ internal static class Program
         var mixed = new Atlas(g.Json, ManagedRgba(), log.Add); mixed.Begin();
         Check(PumpToEnd(mixed), "mixed atlas completes");
         Check(ImageConversion.Calls.Count == 1 && Sha(ImageConversion.Calls[0].Bytes) == Sha(g.Files["page_01.png"]), "only the gAMA file used LoadImage, with its verified bytes");
-        Check(log.Any(l => l.Contains("3 decoded off the Unity thread, 1 by Unity LoadImage (first: page_01.png: chunk gAMA)")), "fallback is logged with its reason");
+        Check(log.Any(l => l.Contains("3 decoded off the Unity thread, 1 by Unity LoadImage (first fallback: page_01.png: chunk gAMA)")), "fallback is logged with its reason");
         Equivalent(DrawAll(mixed.Draw, mixed.Clips.Values), DrawAll(new HospitallerBaseline.Atlas(g.Json).Draw, mixed.Clips.Values), "synthetic mixed");
 
         // S4: hash mismatch refuses, as before, with the same message.
@@ -394,13 +394,51 @@ internal static class Program
         var big = MakeAtlas(pageCount: 6);
         var slow = new Atlas(big.Json, ManagedRgba(), log.Add); slow.Begin();
         Thread.Sleep(400);
-        Check(Field<System.Collections.ICollection>(slow, "ready").Count <= 2, "at most two decoded files wait for the Unity thread");
+        int bound = Field<int>(slow, "maxReady");
+        Check(bound == Field<int>(slow, "workerCount") + 1 && Field<System.Collections.ICollection>(slow, "ready").Count <= bound,
+            $"at most {bound} decoded files wait for the Unity thread");
         slow.Cancel();
         var stopClock = Stopwatch.StartNew();
-        while (!Field<bool>(slow, "workerDone") && stopClock.ElapsedMilliseconds < 5000) Thread.Sleep(5);
-        Check(Field<bool>(slow, "workerDone"), "worker exits after Cancel");
+        while (Field<int>(slow, "workersRunning") > 0 && stopClock.ElapsedMilliseconds < 5000) Thread.Sleep(5);
+        Check(Field<int>(slow, "workersRunning") == 0, "every worker exits after Cancel");
         slow.Pump();
         Check(!slow.Complete && Field<Texture2D[]>(slow, "pages").All(p => p == null), "nothing is uploaded after Cancel");
+
+        // 0.1.3.4: a first use realizes only its own page; the rest arrives in the background; all equal the baseline.
+        var paged = MakeAtlas(pageCount: 6);
+        var pagedBaseline = new HospitallerBaseline.Atlas(paged.Json);
+        var first = new Atlas(paged.Json, ManagedRgba(), log.Add, workerThreads: 1);
+        first.Begin();
+        first.EnsurePage(4);
+        var firstPages = Field<Texture2D[]>(first, "pages"); var firstMasks = Field<Texture2D[]>(first, "masks");
+        Check(firstPages[4] != null && firstMasks[4] != null && Field<Material[,]>(first, "materials")[4, 6] != null,
+            "EnsurePage(4) makes page 4 and its seven materials usable at once");
+        Check(PumpToEnd(first), "the rest of the bank completes in the background after a first use");
+        Equivalent(DrawAll(first.Draw, first.Clips.Values), DrawAll(pagedBaseline.Draw, pagedBaseline.Clips.Values), "synthetic first use, one thread");
+        foreach (int threads in new[] { 2, 3 })
+        {
+            var many = new Atlas(paged.Json, ManagedRgba(), log.Add, workerThreads: threads);
+            many.Begin();
+            Check(PumpToEnd(many), $"{threads} background threads complete the bank");
+            Equivalent(DrawAll(many.Draw, many.Clips.Values), DrawAll(pagedBaseline.Draw, pagedBaseline.Clips.Values), $"synthetic, {threads} threads");
+        }
+        var cold = new Atlas(paged.Json, ManagedRgba(), log.Add, workerThreads: 2);
+        cold.Begin();
+        var coldDraws = DrawAll(cold.Draw, cold.Clips.Values);
+        Check(cold.Complete, "drawing every cell before any pump completes the bank through first uses");
+        Equivalent(coldDraws, DrawAll(pagedBaseline.Draw, pagedBaseline.Clips.Values), "synthetic, every page by first use");
+
+        // A later page that fails its hash still switches the whole atlas off after an earlier page was used.
+        var late = MakeAtlas(pageCount: 6);
+        byte[] lateBad = (byte[])late.Files["page_05_m.png"].Clone(); lateBad[lateBad.Length - 20] ^= 1;
+        File.WriteAllBytes(Path.Combine(late.Dir, "page_05_m.png"), lateBad);
+        var lateAtlas = new Atlas(late.Json, ManagedRgba(), log.Add, workerThreads: 1);
+        lateAtlas.Begin();
+        lateAtlas.EnsurePage(0);
+        Check(!PumpToEnd(lateAtlas) && lateAtlas.Failure?.Message == "Atlas hash mismatch: page_05_m.png", "a later mismatch fails the atlas: " + lateAtlas.Failure?.Message);
+        threw = false;
+        try { lateAtlas.Draw(new SpriteRenderer(), "ready", 0, 0, 0); } catch (InvalidOperationException) { threw = true; }
+        Check(threw, "after a later mismatch even an already usable page refuses to draw");
 
         foreach (string dir in Directory.GetDirectories(Path.GetTempPath(), "hosp0133-*")) Directory.Delete(dir, true);
     }
@@ -478,6 +516,9 @@ internal static class Program
             if (ok) texOk += 2;
         }
         Console.WriteLine($"Uploaded textures equal to Pillow: {texOk}/{manifest.pages.Length * 2}");
+        Check(new[] { 11, 22, 33 }.All(n => log.Any(l => l.StartsWith($"Hospitaller art progress: {n}/44 files uploaded"))) &&
+              log.Count(l => l.StartsWith("Hospitaller art ready") && l.Contains(": 44 page files;")) == 1,
+            "progress lines at 11, 22 and 33 files and exactly one ready line");
 
         clock.Restart();
         var baseline = new HospitallerBaseline.Atlas(json);

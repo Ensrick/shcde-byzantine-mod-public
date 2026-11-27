@@ -31,3 +31,7 @@ fixture), GPU upload cost, Mono timing, or anything visible in game. `--estimate
 timings with GDI+ standing in for Unity's decoder; label them as estimates.
 
 `make_fixture.py` rebuilds `Atlas.Fixture` and the expected Unity-order bytes with Pillow.
+
+`MonoBench/` (0.1.3.4) runs the production `PngDecoder.cs` in the game's own embedded Mono through
+`run_game_mono_bench.py` (no Unity, no game): a correctness pass against Pillow's ARGB32 digests, then
+1, 2 and 3 thread timings. Run it at below-normal priority when the desktop is in use.

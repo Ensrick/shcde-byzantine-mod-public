@@ -18,42 +18,56 @@ namespace HospitallerTest
         internal static Upload Native(string why) => new Upload { Managed = false, Note = "Unity LoadImage (" + why + ")" };
     }
 
-    // 0.1.3.3 startup change. Before: the constructor read, SHA-256 checked and LoadImage-decoded all 44 page
-    // files and created 7,760 sprites on the Unity thread inside the plugin's startup (3.2 s measured on
-    // 2026-11-26). Now the constructor parses and validates only the manifest; Begin() starts one background
-    // thread that reads each file once, compares its SHA-256 with the manifest and decodes it; Pump() uploads
-    // one verified file per frame on the Unity thread; Draw() first completes anything still outstanding
-    // (EnsureReady) so no Hospitaller is ever drawn from unverified or partial art. Sprites are created on first
-    // use with the same arguments. Textures, materials, pivots, rectangles and the draw mapping are unchanged.
+    // Startup change (0.1.3.3, throughput and first use 0.1.3.4). Before: the constructor read, SHA-256 checked and
+    // LoadImage-decoded all 44 page files and created 7,760 sprites on the Unity thread inside the plugin's startup
+    // (3.2 s measured on 2026-11-26). Now the constructor parses and validates only the manifest; Begin() starts
+    // background threads that each claim a page file, read it once, compare its SHA-256 with the manifest and decode
+    // it; Pump() uploads every decoded file that is waiting, within a small per-frame budget (0.1.3.3 uploaded one per
+    // frame, which tied the whole bank to the frame rate: no ready line within 23 s of a 4 fps silent G0). Draw()
+    // first makes sure the page it needs exists (EnsurePage), realizing that page's two files on the Unity thread
+    // when no thread has them yet, so a first use waits for one page, not for the bank. No file is drawn before its
+    // own SHA-256 matched, and any mismatch still switches the whole test off. Sprites are created on first use with
+    // the same arguments. Textures, materials, pivots, rectangles and the draw mapping are unchanged.
     internal sealed class Atlas
     {
-        private const int MaxReady = 2; // decoded files waiting for the Unity thread (16 MiB each for 2048x2048)
+        private const int Pending = 0, WorkerClaimed = 1, UnityClaimed = 2, Realized = 3;
+        private const int MaxUploadsPerFrame = 6;
+        private const double FrameBudgetMs = 12;
+        private const int ProgressEvery = 11;
         internal readonly Dictionary<string, Clip> Clips = new Dictionary<string, Clip>(StringComparer.Ordinal);
         private readonly Dictionary<string, Sprite[]> sprites = new Dictionary<string, Sprite[]>();
         private readonly Material[,] materials;
         private readonly List<UnityEngine.Object> roots = new List<UnityEngine.Object>();
+        private readonly List<Cell>[] cellsByPage;
         private readonly string directory;
         private readonly Page[] manifestPages;
         private readonly Texture2D[] pages, masks;
+        private readonly int[] state;
         private readonly Shader shader;
         private readonly Upload upload;
         private readonly Action<string> info;
-        private readonly int cellCount;
+        private readonly int cellCount, fileCount, workerCount, maxReady;
         private readonly object gate = new object();
         private readonly Queue<Item> ready = new Queue<Item>();
         private readonly List<byte[]> pool = new List<byte[]>();
         private readonly Stopwatch since = new Stopwatch();
-        private Thread worker;
-        private bool workerDone, cancelled, complete;
+        private Thread[] workers;
+        private int workersRunning;
+        private bool cancelled, complete, finishLogged;
         private Exception failure;
-        private int realized, managedDecodes, nativeDecodes, frames, waits;
-        private long verifiedBytes;
-        private double workerMs, realizeMs, maxRealizeMs, waitMs;
+        // Unity-thread statistics
+        private int realized, managedDecodes, nativeDecodes, frames, pageWaits, unityRealized;
+        private double realizeMs, maxRealizeMs, waitMs, maxWaitMs;
         private string firstFallback;
+        // Worker statistics (under gate)
+        private int decoded;
+        private long verifiedBytes;
+        private double readMs, shaMs, decodeMs, maxFileMs, workersWallMs;
 
         private sealed class Item
         {
             internal int Index, Width, Height;
+            internal int EncodedLength;
             internal string Name, Fallback;
             internal byte[] Encoded, Pixels;
         }
@@ -64,7 +78,9 @@ namespace HospitallerTest
                 return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
         }
 
-        internal Atlas(string path, Upload upload, Action<string> info)
+        private static string Hex(byte[] hash) => BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+
+        internal Atlas(string path, Upload upload, Action<string> info, int workerThreads = 0)
         {
             this.upload = upload ?? Upload.Native("no self-check");
             this.info = info;
@@ -72,9 +88,13 @@ namespace HospitallerTest
             Manifest manifest = Manifest.Parse(File.ReadAllText(path));
             shader = Shader.Find("Unlit/TeamColour") ?? throw new InvalidOperationException("Native unit shader missing");
             manifestPages = manifest.pages;
+            fileCount = manifestPages.Length * 2;
             materials = new Material[manifestPages.Length, 7];
             pages = new Texture2D[manifestPages.Length];
             masks = new Texture2D[manifestPages.Length];
+            state = new int[fileCount];
+            cellsByPage = new List<Cell>[manifestPages.Length];
+            for (int p = 0; p < cellsByPage.Length; p++) cellsByPage[p] = new List<Cell>();
             foreach (Page page in manifestPages)
                 if (Path.GetFileName(page.image) != page.image || Path.GetFileName(page.mask) != page.mask)
                     throw new InvalidDataException("Unsafe atlas path");
@@ -83,13 +103,18 @@ namespace HospitallerTest
                 if (clip.count <= 0 || clip.cells.Length != clip.count * 8 || clip.seconds <= 0 || Clips.ContainsKey(clip.key))
                     throw new InvalidDataException("Incomplete clip " + clip.key);
                 foreach (Cell c in clip.cells)
+                {
                     if (c.page < 0 || c.page >= pages.Length || c.w <= 0 || c.h <= 0 || c.x < 0 || c.y < 0)
                         throw new InvalidDataException("Invalid atlas cell");
+                    cellsByPage[c.page].Add(c);
+                }
                 Clips.Add(clip.key, clip);
                 sprites.Add(clip.key, new Sprite[clip.cells.Length]);
                 cellCount += clip.cells.Length;
             }
             foreach (string key in Policy.Clips) if (!Clips.ContainsKey(key)) throw new InvalidDataException("Missing " + key);
+            workerCount = workerThreads > 0 ? workerThreads : Math.Max(1, Math.Min(2, Environment.ProcessorCount - 1));
+            maxReady = workerCount + 1;
         }
 
         internal bool Complete => complete;
@@ -98,13 +123,19 @@ namespace HospitallerTest
         // Starts the background verification and decoding. Unity thread, once, after the runtime is installed.
         internal void Begin()
         {
-            if (worker != null) return;
+            if (workers != null) return;
             since.Start();
-            worker = new Thread(Work) { IsBackground = true, Name = "Hospitaller art verify and decode" };
-            try { worker.Priority = System.Threading.ThreadPriority.BelowNormal; } catch (Exception) { }
-            worker.Start();
+            workers = new Thread[workerCount];
+            workersRunning = workerCount;
+            for (int i = 0; i < workers.Length; i++)
+            {
+                workers[i] = new Thread(Work) { IsBackground = true, Name = "Hospitaller art " + (i + 1) };
+                try { workers[i].Priority = System.Threading.ThreadPriority.BelowNormal; } catch (Exception) { }
+            }
+            foreach (Thread thread in workers) thread.Start();
             info?.Invoke($"Hospitaller art deferred: {manifestPages.Length} pages, {Clips.Count} clips and {cellCount} cells validated at startup; " +
-                $"{manifestPages.Length * 2} page files are SHA-256 verified and decoded on a background thread, then uploaded one per frame. Decoder: {upload.Note}.");
+                $"{fileCount} page files are SHA-256 verified and decoded on {workerCount} background thread(s) and uploaded as they finish " +
+                $"(at most {MaxUploadsPerFrame} per frame); a first use realizes only its own page. Decoder: {upload.Note}.");
         }
 
         internal void Cancel()
@@ -112,45 +143,68 @@ namespace HospitallerTest
             lock (gate) { cancelled = true; ready.Clear(); Monitor.PulseAll(gate); }
         }
 
+        private int Claim()
+        {
+            for (int i = 0; i < fileCount; i++)
+                if (Interlocked.CompareExchange(ref state[i], WorkerClaimed, Pending) == Pending) return i;
+            return -1;
+        }
+
         private void Work()
         {
-            var clock = Stopwatch.StartNew();
-            long bytes = 0;
             try
             {
-                for (int i = 0; i < manifestPages.Length * 2; i++)
+                for (;;)
                 {
-                    lock (gate) if (cancelled) return;
-                    Page page = manifestPages[i / 2];
-                    string name = (i & 1) == 0 ? page.image : page.mask;
-                    string expected = (i & 1) == 0 ? page.imageSha : page.maskSha;
-                    byte[] encoded = File.ReadAllBytes(Path.Combine(directory, name));
-                    string actual;
-                    using (var digest = SHA256.Create())
-                        actual = BitConverter.ToString(digest.ComputeHash(encoded)).Replace("-", "").ToLowerInvariant();
-                    if (actual != expected) throw new InvalidDataException("Atlas hash mismatch: " + name);
-                    bytes += encoded.Length;
-                    var item = new Item { Index = i, Name = name, Encoded = encoded };
-                    if (upload.Managed)
-                    {
-                        if (PngDecoder.TryDecode(encoded, upload.Argb, Rent, out byte[] pixels, out int w, out int h, out string why))
-                        { item.Pixels = pixels; item.Width = w; item.Height = h; item.Encoded = null; }
-                        else item.Fallback = why;
-                    }
+                    lock (gate) if (cancelled || failure != null) return;
+                    int i = Claim();
+                    if (i < 0) return;
+                    Item item = Load(i, upload.Managed, out double read, out double hash, out double decode);
                     lock (gate)
                     {
-                        while (ready.Count >= MaxReady && !cancelled) Monitor.Wait(gate);
-                        if (cancelled) return;
+                        decoded++; verifiedBytes += item.EncodedLength;
+                        readMs += read; shaMs += hash; decodeMs += decode;
+                        maxFileMs = Math.Max(maxFileMs, read + hash + decode);
+                        while (ready.Count >= maxReady && !cancelled && failure == null) Monitor.Wait(gate);
+                        if (cancelled || failure != null) return;
                         ready.Enqueue(item);
                         Monitor.PulseAll(gate);
                     }
                 }
             }
-            catch (Exception ex) { lock (gate) failure = failure ?? ex; }
+            catch (Exception ex) { lock (gate) { failure = failure ?? ex; Monitor.PulseAll(gate); } }
             finally
             {
-                lock (gate) { workerDone = true; workerMs = clock.Elapsed.TotalMilliseconds; verifiedBytes = bytes; Monitor.PulseAll(gate); }
+                lock (gate)
+                {
+                    if (--workersRunning == 0) workersWallMs = since.Elapsed.TotalMilliseconds;
+                    Monitor.PulseAll(gate);
+                }
             }
+        }
+
+        // Read once, verify, and (managed route) decode. Any thread; no Unity call. Throws on a hash mismatch.
+        private Item Load(int index, bool decodeManaged, out double read, out double hash, out double decode)
+        {
+            var clock = Stopwatch.StartNew();
+            Page page = manifestPages[index / 2];
+            string name = (index & 1) == 0 ? page.image : page.mask;
+            string expected = (index & 1) == 0 ? page.imageSha : page.maskSha;
+            byte[] encoded = File.ReadAllBytes(Path.Combine(directory, name));
+            read = clock.Elapsed.TotalMilliseconds; clock.Restart();
+            string actual;
+            using (var digest = SHA256.Create()) actual = Hex(digest.ComputeHash(encoded));
+            hash = clock.Elapsed.TotalMilliseconds; clock.Restart();
+            if (actual != expected) throw new InvalidDataException("Atlas hash mismatch: " + name);
+            var item = new Item { Index = index, Name = name, Encoded = encoded, EncodedLength = encoded.Length };
+            if (decodeManaged)
+            {
+                if (PngDecoder.TryDecode(encoded, upload.Argb, Rent, out byte[] pixels, out int w, out int h, out string why))
+                { item.Pixels = pixels; item.Width = w; item.Height = h; item.Encoded = null; }
+                else item.Fallback = why;
+            }
+            decode = clock.Elapsed.TotalMilliseconds;
+            return item;
         }
 
         private byte[] Rent(int length)
@@ -161,52 +215,104 @@ namespace HospitallerTest
             return new byte[length];
         }
 
-        private void Return(byte[] buffer) { lock (gate) if (!complete && pool.Count < MaxReady + 1) pool.Add(buffer); }
+        private void Return(byte[] buffer) { lock (gate) if (!complete && pool.Count < maxReady + workerCount) pool.Add(buffer); }
 
-        // Unity thread, once per frame: upload at most one verified page file.
+        // Unity thread, once per frame: upload what is waiting, at least one file, within a small budget.
         internal void Pump()
         {
-            if (complete || worker == null) return;
-            Item item;
-            lock (gate)
-            {
-                if (failure != null || cancelled) return;
-                if (ready.Count == 0)
-                {
-                    if (workerDone) failure = new InvalidDataException("Hospitaller art worker stopped before every page file");
-                    return;
-                }
-                item = ready.Dequeue();
-                Monitor.PulseAll(gate);
-            }
-            frames++;
-            try { Realize(item); }
-            catch (Exception ex) { Fail(ex); }
-        }
-
-        // Unity thread: finish everything still outstanding now. Throws when the art failed verification or decoding.
-        internal void EnsureReady()
-        {
-            if (complete) return;
-            if (worker == null) Begin();
+            if (complete || workers == null) return;
             var clock = Stopwatch.StartNew();
-            waits++;
-            while (!complete)
+            bool counted = false;
+            for (int n = 0; n < MaxUploadsPerFrame && clock.Elapsed.TotalMilliseconds < FrameBudgetMs; n++)
             {
                 Item item;
                 lock (gate)
                 {
-                    while (ready.Count == 0 && !workerDone && failure == null && !cancelled) Monitor.Wait(gate);
-                    if (failure == null && ready.Count == 0)
-                        failure = new InvalidDataException("Hospitaller art worker stopped before every page file");
-                    if (failure != null) throw new InvalidOperationException("Hospitaller art unavailable", failure);
+                    if (failure != null || cancelled) return;
+                    if (ready.Count == 0)
+                    {
+                        if (workersRunning == 0 && realized < fileCount && Unclaimed() < 0 && !UnityPending())
+                            failure = new InvalidDataException("Hospitaller art workers stopped before every page file");
+                        return;
+                    }
                     item = ready.Dequeue();
                     Monitor.PulseAll(gate);
                 }
+                if (!counted) { frames++; counted = true; }
                 try { Realize(item); }
-                catch (Exception ex) { Fail(ex); throw new InvalidOperationException("Hospitaller art unavailable", ex); }
+                catch (Exception ex) { Fail(ex); return; }
+                if (complete) return;
             }
-            waitMs += clock.Elapsed.TotalMilliseconds;
+        }
+
+        private int Unclaimed()
+        {
+            for (int i = 0; i < fileCount; i++) if (Volatile.Read(ref state[i]) == Pending) return i;
+            return -1;
+        }
+
+        private bool UnityPending()
+        {
+            for (int i = 0; i < fileCount; i++) if (Volatile.Read(ref state[i]) == UnityClaimed) return true;
+            return false;
+        }
+
+        // Unity thread: make one page (its image and mask) usable now. Throws when the art failed.
+        internal void EnsurePage(int page)
+        {
+            if (complete) return;
+            if (workers == null) Begin();
+            ThrowIfFailed();
+            if (!ReferenceEquals(materials[page, 0], null)) return;
+            var clock = Stopwatch.StartNew();
+            pageWaits++;
+            foreach (int index in new[] { page * 2, page * 2 + 1 })
+            {
+                if (Volatile.Read(ref state[index]) == Realized) continue;
+                if (Interlocked.CompareExchange(ref state[index], UnityClaimed, Pending) == Pending)
+                {
+                    // No thread has this file yet: verify it here and let Unity's own decoder build it.
+                    Item item;
+                    try { item = Load(index, false, out _, out _, out _); }
+                    catch (Exception ex) { Fail(ex); throw new InvalidOperationException("Hospitaller art unavailable", ex); }
+                    unityRealized++;
+                    try { Realize(item); }
+                    catch (Exception ex) { Fail(ex); throw new InvalidOperationException("Hospitaller art unavailable", ex); }
+                    continue;
+                }
+                // A background thread has it: upload what arrives until this file is realized.
+                while (Volatile.Read(ref state[index]) != Realized)
+                {
+                    Item item;
+                    lock (gate)
+                    {
+                        while (ready.Count == 0 && failure == null && !cancelled && workersRunning > 0) Monitor.Wait(gate);
+                        if (failure == null && ready.Count == 0)
+                            failure = new InvalidDataException("Hospitaller art workers stopped before every page file");
+                        if (failure != null) throw new InvalidOperationException("Hospitaller art unavailable", failure);
+                        item = ready.Dequeue();
+                        Monitor.PulseAll(gate);
+                    }
+                    try { Realize(item); }
+                    catch (Exception ex) { Fail(ex); throw new InvalidOperationException("Hospitaller art unavailable", ex); }
+                }
+            }
+            double ms = clock.Elapsed.TotalMilliseconds;
+            waitMs += ms; maxWaitMs = Math.Max(maxWaitMs, ms);
+            ThrowIfFailed(); // a page whose rectangles failed has no materials
+        }
+
+        // Unity thread: finish everything still outstanding now (used by checks; Draw needs only its page).
+        internal void EnsureReady()
+        {
+            for (int p = 0; p < manifestPages.Length && !complete; p++) EnsurePage(p);
+            ThrowIfFailed();
+        }
+
+        private void ThrowIfFailed()
+        {
+            Exception error = Failure;
+            if (error != null) throw new InvalidOperationException("Hospitaller art unavailable", error);
         }
 
         private void Fail(Exception ex)
@@ -239,7 +345,13 @@ namespace HospitallerTest
             Keep(tex);
             int p = item.Index / 2;
             if ((item.Index & 1) == 0) pages[p] = tex; else masks[p] = tex;
+            Volatile.Write(ref state[item.Index], Realized);
+            realized++;
             if (!ReferenceEquals(pages[p], null) && !ReferenceEquals(masks[p], null))
+            {
+                foreach (Cell c in cellsByPage[p])
+                    if (c.x + c.w > pages[p].width || c.y + c.h > pages[p].height)
+                        throw new InvalidDataException("Invalid atlas cell");
                 for (int cut = 0; cut < 7; cut++)
                 {
                     var mat = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
@@ -247,25 +359,44 @@ namespace HospitallerTest
                     mat.SetFloat("_SpriteCutoff", cut == 0 ? 0 : (cut + 4) / 20f);
                     materials[p, cut] = mat; Keep(mat);
                 }
-            realized++;
+            }
             double ms = clock.Elapsed.TotalMilliseconds;
             realizeMs += ms; maxRealizeMs = Math.Max(maxRealizeMs, ms);
-            if (realized == manifestPages.Length * 2) Finish();
+            if (realized == fileCount) Finish();
+            else if (realized % ProgressEvery == 0) Progress();
+        }
+
+        private string WorkerSummary(out double wall)
+        {
+            lock (gate)
+            {
+                wall = workersRunning == 0 ? workersWallMs : -1;
+                return $"background {decoded}/{fileCount} verified and decoded by {workerCount} thread(s): read {readMs:F0} ms, " +
+                    $"SHA-256 {shaMs:F0} ms, decode {decodeMs:F0} ms summed, slowest file {maxFileMs:F0} ms, {verifiedBytes} bytes";
+            }
+        }
+
+        private void Progress()
+        {
+            string background = WorkerSummary(out _);
+            info?.Invoke($"Hospitaller art progress: {realized}/{fileCount} files uploaded {since.Elapsed.TotalMilliseconds:F0} ms after startup " +
+                $"over {frames} frames ({managedDecodes} decoded off the Unity thread, {nativeDecodes} by Unity LoadImage, {unityRealized} realized " +
+                $"for a first use); {background}; Unity-thread uploads {realizeMs:F0} ms (max {maxRealizeMs:F1} ms).");
         }
 
         private void Finish()
         {
-            foreach (Clip clip in Clips.Values)
-                foreach (Cell c in clip.cells)
-                    if (c.x + c.w > pages[c.page].width || c.y + c.h > pages[c.page].height)
-                        throw new InvalidDataException("Invalid atlas cell");
             complete = true;
-            double worked; long bytes;
-            lock (gate) { pool.Clear(); worked = workerMs; bytes = verifiedBytes; }
-            info?.Invoke($"Hospitaller art ready {since.Elapsed.TotalMilliseconds:F0} ms after startup: {realized} page files ({bytes} bytes) " +
-                $"SHA-256 verified on the background thread in {worked:F0} ms; {managedDecodes} decoded off the Unity thread, {nativeDecodes} by Unity LoadImage" +
-                (firstFallback != null ? " (first: " + firstFallback + ")" : "") +
-                $"; Unity-thread uploads {realizeMs:F0} ms over {frames} frames (max {maxRealizeMs:F1} ms); first-use waits {waits} ({waitMs:F0} ms).");
+            lock (gate) pool.Clear();
+            if (finishLogged) return;
+            finishLogged = true;
+            string background = WorkerSummary(out double wall);
+            info?.Invoke($"Hospitaller art ready {since.Elapsed.TotalMilliseconds:F0} ms after startup: {realized} page files; " +
+                $"{managedDecodes} decoded off the Unity thread, {nativeDecodes} by Unity LoadImage" +
+                (firstFallback != null ? " (first fallback: " + firstFallback + ")" : "") +
+                $", {unityRealized} realized for a first use; {background}" + (wall >= 0 ? $", threads done at {wall:F0} ms" : "") +
+                $"; Unity-thread uploads {realizeMs:F0} ms over {frames} frames (max {maxRealizeMs:F1} ms); " +
+                $"first-use page waits {pageWaits} ({waitMs:F0} ms, max {maxWaitMs:F0} ms).");
         }
 
         private void Keep(UnityEngine.Object asset)
@@ -276,20 +407,20 @@ namespace HospitallerTest
 
         internal void Draw(SpriteRenderer renderer, string key, int frame, int facing, int chop)
         {
-            EnsureReady();
             Clip clip = Clips[key]; frame = Math.Max(0, Math.Min(clip.count - 1, frame));
             int index = frame * 8 + (facing & 7);
+            Cell c = clip.cells[index];
+            EnsurePage(c.page);
             Sprite[] bank = sprites[key];
             Sprite sprite = bank[index];
             if (ReferenceEquals(sprite, null))
             {
-                Cell c = clip.cells[index];
                 sprite = bank[index] = Sprite.Create(pages[c.page], new Rect(c.x, c.y, c.w, c.h),
                     new Vector2(c.pivotX / c.w, c.pivotY / c.h), 64, 0, SpriteMeshType.FullRect);
                 Keep(sprite);
             }
             renderer.sprite = sprite;
-            renderer.sharedMaterial = materials[clip.cells[index].page, Math.Max(0, Math.Min(6, chop))];
+            renderer.sharedMaterial = materials[c.page, Math.Max(0, Math.Min(6, chop))];
         }
 
         // 8x6 RGBA8 PNG, one scanline per filter type 0-4 (plus a second Paeth row), fixed-Huffman deflate,

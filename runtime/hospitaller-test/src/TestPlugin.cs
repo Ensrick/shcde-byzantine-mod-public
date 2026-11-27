@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace HospitallerTest
 {
-    [BepInPlugin("HospitallerTest", "Hospitaller editor test", "0.1.3.3")]
+    [BepInPlugin("HospitallerTest", "Hospitaller editor test", "0.1.3.4")]
     [BepInDependency("000shcdese", "2.12.0")]
     [BepInDependency("ByzantineUnits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
@@ -58,10 +58,11 @@ namespace HospitallerTest
                 Exception failure=art.Failure;
                 if (failure!=null)
                 {
-                    // Same outcome as a failed page check at startup before 0.1.3.3: the whole test switches off.
+                    // A failed page check switches the whole test off, as it did at startup before 0.1.3.3.
                     art.Cancel(); art=null;
+                    runtime.Fail(failure); // restores any native art a first-use page had replaced
                     runtime.Dispose(); runtime=null;
-                    log.LogError("Hospitaller test stopped before any Hospitaller art was drawn; native units unchanged: "+failure);
+                    log.LogError("Hospitaller test stopped after an art file failed its check; native art restored: "+failure);
                     return;
                 }
             }

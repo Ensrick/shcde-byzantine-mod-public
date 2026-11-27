@@ -85,18 +85,23 @@ namespace HospitallerTest
                     if (!Unfilter(type, current, previous)) { reason = "filter " + type; return false; }
                     int row = (height - 1 - y) * stride; // Unity textures start at the bottom row
                     if (!argb) Buffer.BlockCopy(current, 0, output, row, stride);
-                    else
-                        for (int i = 0; i < stride; i += 4)
-                        {
-                            output[row + i] = current[i + 3]; output[row + i + 1] = current[i];
-                            output[row + i + 2] = current[i + 1]; output[row + i + 3] = current[i + 2];
-                        }
+                    else ToArgb(current, output, row, width);
                     byte[] swap = previous; previous = current; current = swap;
                 }
                 if (inflate.ReadByte() >= 0) { reason = "extra image data"; return false; }
             }
             pixels = output; reason = null;
             return true;
+        }
+
+        // R,G,B,A bytes to A,R,G,B: on little-endian x86/x64 one 32-bit rotate per pixel (0.1.3.4; was a byte loop).
+        private static unsafe void ToArgb(byte[] rgba, byte[] output, int offset, int pixels)
+        {
+            fixed (byte* source = rgba, target = output)
+            {
+                uint* from = (uint*)source, to = (uint*)(target + offset);
+                for (int i = 0; i < pixels; i++) { uint v = from[i]; to[i] = (v << 8) | (v >> 24); }
+            }
         }
 
         private static bool ReadExactly(Stream stream, byte[] buffer, int count)

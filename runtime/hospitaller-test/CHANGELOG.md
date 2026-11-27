@@ -1,6 +1,23 @@
 # Hospitaller Test Changelog
 
-## 0.1.3.3 (2026-11-26, STAGED, not installed)
+## 0.1.3.4 (2026-11-27, STAGED, not installed)
+
+- 0.1.3.3 G0 run-20261127-120354: startup 262 ms (was 3,163 ms) and self-check PASS (ARGB32),
+  but no ready line in the 23 s before exit. The game's main thread ran about four frames in the
+  18 s of loading, and 0.1.3.3 uploaded one file per frame with two decoded files queued, so the
+  worker idled through loading and was still decoding when the game closed.
+- Uploads now take every waiting file, up to six per frame within 12 ms. Two background threads
+  claim files (three queued); measured in the game's own Mono 6.13: 95 ms per file, 4.2 s for all
+  44 on one thread, 2.5 s on two (three gave no gain), 44/44 equal to Pillow.
+- A first use waits for its own page only: that page's two files are verified and decoded on the
+  Unity thread when no background thread has them (estimated at most about 0.3 s, once per page,
+  only in the first seconds after loading). Each file is still drawn only after its own SHA-256
+  matched; any mismatch still switches the whole test off and now also restores native art.
+- Progress lines at 11, 22 and 33 uploaded files and the ready line carry read, SHA-256 and decode
+  time, threads, frames and first-use waits. The ARGB32 copy uses one rotate per pixel.
+- Art, textures, materials, pivots, timing, stats, identities, saves, hooks and voices unchanged.
+
+## 0.1.3.3 (2026-11-26; installed 2026-11-27 for G0 run-20261127-120354)
 
 - Startup: the LibraryLoaded handler now parses and validates only `art/atlas.json`.
   The 44 page files (66,228,234 bytes) are read once, SHA-256 checked against the

@@ -305,7 +305,7 @@ namespace HospitallerTest
                 Fail(ex);
             }
         }
-        private void Fail(Exception ex)
+        internal void Fail(Exception ex)
         {
             if(failed) return;
             failed=true; armed=false;
