@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Threading;
 using ByzantineTroopDds;
 using UnityEngine;
 
@@ -73,7 +74,48 @@ namespace ByzantineTeamHeraldry
             }
             if(rs.Count==0)throw new InvalidDataException("Empty standing test");
             pages=ps;rules=rs;
+            StartWarm();
             Console.WriteLine("standing-color-r4|registry="+ps.Count+"|rules="+rs.Count+"|scope=idle-only|author_verdict=pending");
+        }
+        // 0.1.7.2 (PERF-02c): S1 showed the Unity thread's first header read of each standing DDS file costing 5 to 10 ms
+        // (73.6 ms in one frame of run-20261127-144633), while the verified read of the same file right after took 0.3 ms:
+        // the cost is the file's first open. One below-normal background thread reads every DDS file of this package once,
+        // right after the registry loads, and keeps nothing: the Unity thread's later reads are unchanged (same header
+        // read, same verified read and hash), they just find the file already opened and cached by the system.
+        internal static int WarmedFiles, WarmFailures;
+        internal static long WarmedBytes;
+        internal static double WarmMilliseconds;
+        private static int warmStarted;
+        private static void StartWarm()
+        {
+            if(Interlocked.Exchange(ref warmStarted,1)!=0)return;
+            string[] files;
+            try{files=Directory.GetFiles(root,"*.dds",SearchOption.TopDirectoryOnly);Array.Sort(files,StringComparer.OrdinalIgnoreCase);}
+            catch(Exception){return;}
+            var thread=new Thread(()=>Warm(files)){IsBackground=true,Name="Byzantine heraldry warm"};
+            try{thread.Priority=System.Threading.ThreadPriority.BelowNormal;}catch(Exception){}
+            thread.Start();
+        }
+        internal static void Warm(string[] files)
+        {
+            var clock=System.Diagnostics.Stopwatch.StartNew();
+            byte[] buffer=new byte[65536];
+            foreach(string path in files)
+            {
+                try
+                {
+                    using(var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,4096,FileOptions.SequentialScan))
+                    {
+                        int read;
+                        while((read=stream.Read(buffer,0,buffer.Length))>0)Interlocked.Add(ref WarmedBytes,read);
+                    }
+                    Interlocked.Increment(ref WarmedFiles);
+                }
+                catch(Exception){Interlocked.Increment(ref WarmFailures);}
+            }
+            WarmMilliseconds=clock.Elapsed.TotalMilliseconds;
+            try{Console.WriteLine("standing-color-r4|warm|files="+WarmedFiles+"|bytes="+Interlocked.Read(ref WarmedBytes)+"|failures="+WarmFailures+"|ms="+WarmMilliseconds.ToString("0",CultureInfo.InvariantCulture)+"|thread=background");}
+            catch(Exception){}
         }
         private static void Failed(Exception error)
         {

@@ -1,5 +1,14 @@
 # Byzantine Team Heraldry
 
+## 0.1.7.2 standing files read once in the background (2026-11-27, staged from a side branch, not installed)
+
+- Built on the installed 0.1.7.1 (4dc56a85) plus this change only; the uninstalled 0.1.8 candidate on main must carry it.
+- PERF-02c: S1 showed the Unity thread's first header read of each standing DDS file costing 5 to 10 ms (73.6 ms in one
+  frame of run-20261127-144633) while the verified read right after took 0.3 ms. After the standing registry loads, one
+  below-normal background thread now reads every DDS file of this package once and keeps nothing, so the Unity thread's
+  unchanged reads find them already opened and cached. One `standing-color-r4|warm|...` console line reports it.
+  Assembly identity stays 0.1.2.0; consumers need no rebuild.
+
 ## 0.1.7.1 info.json with NetworkMode 0 (2026-11-26, candidate)
 
 - Add info.json: GUID ByzantineTeamHeraldry, NetworkMode 0 (Clientside), approved by the
