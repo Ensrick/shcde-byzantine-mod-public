@@ -1,0 +1,10 @@
+GC evidence: no collector-mode row (Units older than 0.1.77.6); 655 ByzantineUnits frame-phase rows
+collections in the placement phase: 29 (29 gc rows); 3 of the rows fall in a frame over 50 ms
+   frame   8410 window  48 units      67.3 ms  heap 898 MiB  our rows: Units:driver-refresh 49.5, Units:hook-covered 12.2
+   frame   8468 window  49 units      59.2 ms  heap 1043 MiB  our rows: Units:driver-refresh 2.1, Units:hook-covered 23.1
+   frame   8574 window  50 units     132.6 ms  heap 942 MiB  our rows: Units:driver-refresh 53.3, Units:hook-covered 37.3
+run GC cost (median GC-only frame over 50 ms in the placement phase): not measurable in this run
+(2b) Byzantine windows 26 collections in 23.5 s = 1.108/s (22/39 windows); stock 3 in 18.0 s = 0.166/s, floored 0.166/s (3/30 windows): ratio 6.67, limit 2 -> FAIL
+   #50 Cataphract frame 132.6 ms: INCOMPLETE (2a) run GC cost not measurable
+   #67 Hoplite frame 111.4 ms: FAIL (1) no collection in this frame
+PERF-02 frames: FAIL

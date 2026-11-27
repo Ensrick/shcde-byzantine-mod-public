@@ -1,0 +1,12 @@
+GC evidence: no collector-mode row (Units older than 0.1.77.6); 709 ByzantineUnits frame-phase rows
+collections in the placement phase: 26 (25 gc rows); 6 of the rows fall in a frame over 50 ms
+   frame   5641 window  -1 -         178.8 ms  heap 972 MiB  our rows: Preview:driver-menu 4.5, Units:driver-refresh 30.4
+   frame   5648 window  30 units      68.3 ms  heap 1041 MiB  our rows: Units:driver-refresh 65.4, Units:hook-covered 3.4
+   frame   7371 window  42 units     146.1 ms  heap 1018 MiB  our rows: Units:driver-refresh 10.5, Units:hook-covered 99.1
+   frame   8233 window  48 units      63.4 ms  heap 1148 MiB  our rows: Units:driver-refresh 50.1, Units:hook-covered 6.4
+   frame   8309 window  49 units      89.2 ms  heap 1048 MiB  our rows: none (GC-only)
+   frame  10609 window  64 preview    54.5 ms  heap 999 MiB  our rows: Units:driver-refresh 11.3, Preview:hook-covered 35.6
+run GC cost (median GC-only frame over 50 ms in the placement phase): 89.2 ms from 1 frame(s)
+(2b) Byzantine windows 20 collections in 23.5 s = 0.852/s (18/39 windows); stock 3 in 18.1 s = 0.166/s, floored 0.166/s (3/30 windows): ratio 5.13, limit 2 -> FAIL
+   #42 Sentinel frame 146.1 ms: FAIL (2b) 56.9 ms after the GC cost, but window GC rate 5.13x stock
+PERF-02 frames: FAIL

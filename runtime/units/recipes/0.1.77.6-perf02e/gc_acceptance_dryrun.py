@@ -1,0 +1,90 @@
+"""Offline dry run of the accepted PERF-02 GC acceptance (lead, 2026-11-27) on one S1 run folder.
+
+Reference for the in-process S1 check (stress-harness); reads result.jsonl and BepInEx LogOutput.log of the run.
+Usage: py -3 gc_acceptance_dryrun.py <run folder>
+"""
+import datetime, json, re, statistics, sys
+
+LIMIT, BACKSTOP, WORK_MS = 100.0, 150.0, 2.0
+TIMED = {'driver-panel', 'driver-refresh', 'driver-late', 'driver-menu', 'hook-covered', 'place-call', 'place-native'}
+
+
+def ts(t):
+    t = t.rstrip('Z'); h, f = (t.split('.') + ['0'])[:2]
+    return datetime.datetime.fromisoformat(h + '.' + (f + '000000')[:6]).replace(tzinfo=datetime.timezone.utc).timestamp()
+
+
+def main(run):
+    rows = [json.loads(l) for l in open(run + '/result.jsonl', encoding='utf-8') if l.strip()]
+    frames = [r for r in rows if r.get('type') == 'bzstat' and r.get('topic') == 'frame']   # every frame over 50 ms
+    wins = {r['i']: r for r in rows if r.get('type') == 'bzstat' and r.get('topic') == 'placement'}
+    phase = re.compile(r'BZSTAT schema=1 kind=counter plugin=(\S+) utc=(\S+) event=frame-phase stage=(\S+) frame=(\d+) elapsed_ms=(\S+)(.*)')
+    gc, work, proof, mode = [], {}, 0, None
+    for line in open(run + '/LogOutput.log', encoding='utf-8', errors='replace'):
+        m = phase.search(line)
+        if not m: continue
+        plugin, utc, stage, frame, ms, rest = m.groups(); frame, ms = int(frame), float(ms)
+        if plugin == 'ByzantineUnits': proof += 1
+        if stage == 'gc' and plugin == 'ByzantineUnits':                     # exact stage match, never a prefix
+            g = dict(re.findall(r'(gen\d)=\+(\d+)', rest))
+            gc.append(dict(frame=frame, t=ts(utc), n=int(g.get('gen2', 0)), heap=re.search(r'heap_bytes=(\d+)', rest).group(1)))
+        elif stage == 'collector-mode' and plugin == 'ByzantineUnits':
+            mode = rest.strip()
+        elif stage in TIMED and ms >= WORK_MS:
+            own = int(re.search(r'paint_frame=(\d+)', rest).group(1)) if stage == 'hook-covered' else frame
+            work.setdefault(own, []).append(f'{plugin[9:]}:{stage} {ms:.1f}')
+    print('GC evidence:', f'collector-mode {mode}' if mode else
+          (f'no collector-mode row (Units older than 0.1.77.6); {proof} ByzantineUnits frame-phase rows' if proof else
+           'ABSENT: ByzantineUnits frame-phase rows missing, GC acceptance cannot be evaluated (INCOMPLETE, never PASS)'))
+    if not proof: return
+    # A gc row at Unity frame F reports collections during frame F-1 = the harness interval whose driver_interval is F-1.
+    rec = {f['driver_interval']: f for f in frames}
+    def window_of(t):
+        for i, w in wins.items():
+            s = ts(w['start_utc'])
+            if s <= t <= s + float(w['window_s']): return i
+        return -1
+    first = min(ts(w['start_utc']) for w in wins.values()); last = max(ts(w['start_utc']) + float(w['window_s']) for w in wins.values())
+    phase_gc = [g for g in gc if first <= g['t'] <= last]
+    for g in phase_gc:
+        g['rec'] = rec.get(g['frame'] - 1); g['win'] = window_of(g['t'])
+    long_gc = [g for g in phase_gc if g['rec']]
+    only = [max(g['rec']['dt_ms'], g['rec']['sw_ms']) for g in long_gc if not work.get(g['frame'] - 1)]
+    cost = statistics.median(only) if only else None
+    print(f'collections in the placement phase: {sum(g["n"] for g in phase_gc)} ({len(phase_gc)} gc rows); '
+          f'{len(long_gc)} of the rows fall in a frame over 50 ms')
+    for g in long_gc:
+        r = g['rec']; w = work.get(g['frame'] - 1, [])
+        print(f"   frame {r['driver_interval']:>6} window {g['win']:>3} {wins.get(g['win'], {}).get('group', '-'):<8} "
+              f"{max(r['dt_ms'], r['sw_ms']):6.1f} ms  heap {int(g['heap']) >> 20} MiB  our rows: {', '.join(w) or 'none (GC-only)'}")
+    print('run GC cost (median GC-only frame over 50 ms in the placement phase):',
+          'not measurable in this run' if cost is None else f'{cost:.1f} ms from {len(only)} frame(s)')
+    byz = [i for i, w in wins.items() if w['group'] != 'stock' and w.get('error', '-') == '-']
+    stock = [i for i, w in wins.items() if w['group'] == 'stock' and w.get('error', '-') == '-']
+    def rate(ids):
+        n = sum(g['n'] for g in phase_gc if g['win'] in ids); s = sum(float(wins[i]['window_s']) for i in ids)
+        held = len({g['win'] for g in phase_gc if g['win'] in ids}); return n, s, held
+    bn, bs, bh = rate(byz); sn, ss, sh = rate(stock)
+    br, sr = bn / bs, max(sn, 1) / ss                                             # stock count floored at one collection
+    ok2b = br <= 2 * sr
+    print(f'(2b) Byzantine windows {bn} collections in {bs:.1f} s = {br:.3f}/s ({bh}/{len(byz)} windows); stock {sn} in {ss:.1f} s '
+          f'= {sn / ss:.3f}/s, floored {sr:.3f}/s ({sh}/{len(stock)} windows): ratio {br / sr:.2f}, limit 2 -> {"PASS" if ok2b else "FAIL"}')
+    verdicts = []
+    for i in byz:
+        for f in (f for f in frames if f.get('window') == i):
+            ms = max(f['dt_ms'], f['sw_ms']); g = next((g for g in long_gc if g['rec'] is f), None)
+            if ms <= LIMIT: continue
+            if ms > BACKSTOP: v = 'FAIL (3) over 150 ms'
+            elif g is None: v = 'FAIL (1) no collection in this frame'
+            elif cost is None: v = 'INCOMPLETE (2a) run GC cost not measurable'
+            elif ms - cost > LIMIT: v = f'FAIL (2a) {ms - cost:.1f} ms after the GC cost'
+            elif not ok2b: v = f'FAIL (2b) {ms - cost:.1f} ms after the GC cost, but window GC rate {br / sr:.2f}x stock'
+            else: v = f'PASS (2) {ms - cost:.1f} ms after the GC cost'
+            verdicts.append(v); print(f"   #{i} {wins[i]['label']} frame {ms:.1f} ms: {v}")
+    print('PERF-02 frames:', 'FAIL' if any(v.startswith('FAIL') for v in verdicts) else
+          'INCOMPLETE' if any(v.startswith('INCOMPLETE') for v in verdicts) else 'PASS (no over-limit frame left)', end='')
+    print('' if verdicts else ' (calls and stock baseline still as the current check)')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

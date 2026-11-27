@@ -70,20 +70,61 @@ Known cosmetic difference: ByzantineTeamHeraldry's `VerifiedDdsPage.ByteLength` 
 array length, so a `capture` evidence row can show the reused buffer's length instead of the file's. Evidence only;
 no check or identity uses it.
 
-## Acceptance proposal
+## PERF-02 acceptance (proposed here, accepted by the lead 2026-11-27)
 
-A full collection at a ~1 GB heap costs this machine 66-90 ms (#42 hook 66.6 ms; frames with a collection and no art
-100-139 ms in this run, 118-122 ms in PERF-02c). Any frame that hosts one is at or over 100 ms, stock or Byzantine. A
-hard "no frame over 100 ms" limit is therefore met only while no collection lands in a measured window. Proposal:
+1. Every Byzantine placement-window frame that holds no collection: at most 100 ms.
+2. A window frame that holds a collection passes when (a) it is at most 100 ms after subtracting that run's own GC
+   cost, and (b) collections land in Byzantine windows at most twice as often as in stock windows of the same run.
+3. Backstop: no Byzantine placement-window frame over 150 ms, collection or not.
 
-1. Keep the 100 ms limit for every frame that holds no collection.
-2. A frame with a collection passes when (a) the frame minus that run's own collection cost (the median frame with a
-   collection and no Byzantine rows) is under 100 ms, and (b) collections land in Byzantine windows no more often than
-   twice the stock rate in the same run, same window definition (PERF-02d: 54% against 13%, fails (b)).
-3. Backstop: no placement frame over 150 ms, collection or not.
+**Correction to the proposal's rationale** (it said every frame hosting a collection reaches about 100 ms; the dry
+run below shows otherwise): not every collection is expensive. In the 45 s of placements of
+run-163333, 6 of the 25 GC rows fall in a frame over 50 ms (54.5-178.8 ms); the other 19 collections fit in frames
+under 50 ms. The expensive ones sit on our 16-33 MB page-buffer bursts or our driver phases, except one GC-only frame
+(89.2 ms, window 49). This matches an incremental collector that blocks only when allocation outruns it [unverified
+until the collector-mode row is logged], and it is why (2b) measures collections per window-second.
 
-If PERF-02e brings (b) within twice the stock rate and the remaining over-limit frames pass (a), PERF-02 can close at
-that level: what remains is the runtime's collection pause, not our allocation timing.
+### Exact definitions for the S1 check (handed to stress-harness)
+
+Inputs are the BepInEx log events of source `Byzantine units`, read uncapped (not the capped window capture):
+
+- **GC row:** `BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=<emit> event=frame-phase stage=gc frame=<F>
+  elapsed_ms=0 gen0=+a gen1=+b gen2=+c heap_bytes=<n>`. Match `stage=gc` exactly (`collector-mode` is a different
+  stage). Written at Units' FrameBegin of Unity frame F whenever the collection counts moved since frame F-1, so the
+  collections (c of them; all three counts move together on this runtime) ran during frame F-1: the harness interval
+  whose `driver_interval` is F-1 (harness `frame` = F; harness frame numbers equal `Time.frameCount` in current runs,
+  e.g. #42: GC row frame 7372, harness frame 7372, driver_interval 7371). The check should assert that equality or
+  record `Time.frameCount` itself. Window of a GC row = the placement window open when it arrives (`LogCapture.Window`),
+  i.e. its utc inside `[start_utc, start_utc + window_s]` of the placement summary.
+- **Evidence present:** Units 0.1.77.6+ writes `stage=collector-mode` once at Awake (`mode=... incremental=...
+  slice_ns=... heap_bytes=...`, or `unavailable=<exception>`). Units 0.1.77.4-0.1.77.5: any ByzantineUnits frame-phase
+  row. Neither present (Units absent, older, or not loaded): the GC parts are INCOMPLETE with that reason, and every
+  frame over 100 ms is judged by (1) alone; never PASS on missing evidence.
+- **Our work in a frame:** frame-phase rows of ByzantineUnits/ByzantinePreview with stage `driver-panel`,
+  `driver-refresh`, `driver-late`, `driver-menu`, `hook-covered`, `place-call` or `place-native` and `elapsed_ms` >= 2,
+  assigned to their `frame` field, except `hook-covered`, which belongs to its `paint_frame`.
+- **Run GC cost:** median of max(dt_ms, sw_ms) over harness long frames (over 50 ms, any window incl. -1) between the
+  first window open and the last window close that hold a GC row and none of our work rows. None: (2a) is
+  INCOMPLETE for each frame that needs it ("GC cost not measurable in this run").
+- **(2b):** Byzantine rate = collections (sum of gen2 deltas) in Byzantine windows / sum of their `window_s`; stock
+  rate the same over stock windows, with the stock count floored at one collection (twice a zero rate is zero; the
+  floor keeps one collection from failing a run on its own). Pass when Byzantine rate <= 2 x stock rate. Report both
+  rates and the windows holding a collection.
+- **Verdict per Byzantine window frame over 100 ms:** over 150 ms -> FAIL (3); no matched GC -> FAIL (1); cost not
+  measurable -> INCOMPLETE; frame minus cost over 100 -> FAIL (2a); (2b) failing -> FAIL (2b); else PASS (2). The
+  placement call (`call_ms`) and the stock-baseline rules of the current check stay as they are.
+
+Reference implementation and test vectors: [`gc_acceptance_dryrun.py`](gc_acceptance_dryrun.py) on run-153351
+([`gc-acceptance-153351.txt`](gc-acceptance-153351.txt): #50 INCOMPLETE (2a), no GC-only frame; #67 FAIL (1); (2b)
+1.108/s vs 0.166/s, 6.67x) and run-163333 ([`gc-acceptance-163333.txt`](gc-acceptance-163333.txt): GC cost 89.2 ms
+from one frame; #42 146.1 - 89.2 = 56.9 ms passes (2a) and (3) but fails (2b), 0.852/s vs 0.166/s, 5.13x). PERF-02d
+therefore still FAILs under the accepted rule; PERF-02e targets (2b).
+
+Not judged by the S1 windows: frame 5641 (178.8 ms, between windows 29 and 30) held a GC and 30.4 ms of Units
+driver-refresh; it is real in play and is reported here, not counted.
+
+Pending: ByzantineTeamHeraldry `VerifiedDdsPage` logs the logical page length instead of the array length the next
+time Heraldry is rebuilt (lead, 2026-11-27).
 
 ## Checks
 
