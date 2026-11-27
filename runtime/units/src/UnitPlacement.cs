@@ -709,15 +709,20 @@ namespace ByzantineUnits
             }
             // EditorDirector calls PlaceMapperItem once per unit, including the Shift/Ctrl/Alt loops.
             // The native spawn is synchronous, so OnUnitCreate(Post) can tag only this call's unit.
+            // PERF-02c: rows for a placement call of 2 ms or more and for its native part (spawn and our tag callbacks).
+            long call = ByzantineStartupArt.FramePhases.Start();
             lock (engineLock) { placementDepth++; placing = variant; }
+            long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
             finally
             {
+                ByzantineStartupArt.FramePhases.End("place-native", native, "item=" + item);
                 lock (engineLock)
                 {
                     placementDepth--;
                     if (placementDepth <= 0) { placementDepth = 0; placing = null; }
                 }
+                ByzantineStartupArt.FramePhases.End("place-call", call, "item=" + item);
             }
         }
         /// <summary>Read the stock A/B/B melee counter only for a live exact-tagged Vanguard.</summary>

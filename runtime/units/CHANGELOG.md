@@ -1,5 +1,13 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.4 PERF-02c frame-phase rows (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.3 (PERF-02b, a42568ad); carries 0.1.77.1-0.1.77.3. The 0.1.78/0.1.79 candidates must carry all four.
+- Diagnostics only: up to 82 ms of the failing S1 frames fell before the first art-phase row. New `event=frame-phase`
+  rows (runtime/startup-art-20261012/FramePhases.cs) for each driver phase (panel, refresh, ticks, late), the frame's
+  covered SetBodySprite time, the editor placement call and its native part, each written only at 2 ms or more, and
+  GC collection counts whenever they move. No behaviour change.
+
 ## 0.1.77.3 PERF-02b first-use pages over frames (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.77.2 (APIShared identities, 01775edf) plus this change; carries 0.1.77.1 (prefetch) too. The 0.1.78/0.1.79

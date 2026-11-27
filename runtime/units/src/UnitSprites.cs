@@ -638,6 +638,7 @@ namespace ByzantineUnits
             if ((uint)file >= (uint)coveredFile.Length || renderer == null ||
                 (!coveredFile[file] && !(cheerActive && EditorCheerSequence.HasVictoryArt(file)))) return;
             UnitVariant variant = null;
+            long coveredStart = FramePhases.Start(); // PERF-02c: this paint's share of the frame's covered-hook time
             try
             {
                 UnitPlacement route = placement;
@@ -838,6 +839,7 @@ namespace ByzantineUnits
                 if (loggedOnce.Add($"error:{file}:{ex.GetType().Name}"))
                     log.LogError($"{variant?.DisplayName ?? "Byzantine unit"}: frame failed, stock frame kept: {ex}");
             }
+            finally { FramePhases.AddCovered(coveredStart); }
         }
 
         private static int CheerUpdate() => (int)((Time.realtimeSinceStartup - cheerStarted) *

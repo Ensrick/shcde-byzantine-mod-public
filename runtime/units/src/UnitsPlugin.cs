@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.77.3";
+        public const string Version = "0.1.77.4";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -346,10 +346,18 @@ namespace ByzantineUnits
             try
             {
                 panel = new EditorPanel(logSource, placement, unitsDirectory);
+                ByzantineStartupArt.FramePhases.Install(logSource, "ByzantineUnits", observeGc: true); // PERF-02c
                 UnitsDriver.Run(() =>
                 {
+                    // PERF-02c: a row for each driver phase that takes 2 ms or more, plus GC counts between frames.
+                    ByzantineStartupArt.FramePhases.FrameBegin();
+                    long phase = ByzantineStartupArt.FramePhases.Start();
                     panel?.Update();
+                    ByzantineStartupArt.FramePhases.End("driver-panel", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     UnitSprites.Refresh();
+                    ByzantineStartupArt.FramePhases.End("driver-refresh", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     armorOrders?.Tick();
                     SentinelVoices.Tick();
                     VanguardVoices.Tick();
@@ -364,7 +372,13 @@ namespace ByzantineUnits
                         garrisonRetryTicks = 0;
                         TryAttachGarrisonReceipts();
                     }
-                }, () => { auraRing?.LateTick(); siphonFlames?.LateTick(); });
+                    ByzantineStartupArt.FramePhases.End("driver-ticks", phase);
+                }, () =>
+                {
+                    long late = ByzantineStartupArt.FramePhases.Start();
+                    auraRing?.LateTick(); siphonFlames?.LateTick();
+                    ByzantineStartupArt.FramePhases.End("driver-late", late);
+                });
             }
             catch (Exception ex)
             {
