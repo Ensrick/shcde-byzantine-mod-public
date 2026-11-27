@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace MamelukVoiceTest
 {
-    [BepInPlugin("MamelukVoiceTest","Mameluk voice test","0.1.0")]
+    [BepInPlugin("MamelukVoiceTest","Mameluk voice test","0.1.0.1")]
     [BepInDependency("000shcdese","2.14.3")]
     public sealed class Plugin:BaseUnityPlugin
     {

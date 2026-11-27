@@ -4,8 +4,8 @@
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>MamelukVoiceTest</AssemblyName>
-    <Version>0.1.0</Version>
-    <Deterministic>true</Deterministic><AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths><InformationalVersion>0.1.0+$(SourceCommit)</InformationalVersion>
+    <Version>0.1.0.1</Version>
+    <Deterministic>true</Deterministic><AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths><InformationalVersion>0.1.0.1+$(SourceCommit)</InformationalVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
