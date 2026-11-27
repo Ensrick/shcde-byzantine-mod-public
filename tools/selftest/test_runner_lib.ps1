@@ -457,7 +457,7 @@ $ksha = Copy-KnownIssues $PSScriptRoot $knRun
 $kcopied = Join-Path $knRun 'known-issues.json'
 T 'known-issue list copied into the run folder as known-issues.json' ((Test-Path -LiteralPath $kcopied) -and $ksha -eq (Get-FileSha256 (Join-Path $PSScriptRoot 'known_issues.json')) -and $ksha -eq (Get-FileSha256 $kcopied)) "$ksha"
 $klist = Get-Content -LiteralPath $kcopied -Raw | ConvertFrom-Json
-T 'shipped known-issue list: schema byz-known-issues/1, every entry has row/source/level/contains' ($klist.schema -eq 'byz-known-issues/1' -and @($klist.issues).Count -gt 0 -and @($klist.issues | Where-Object { -not $_.row -or -not $_.source -or $_.level -notin @('Error', 'Fatal') -or -not $_.contains }).Count -eq 0) "$(@($klist.issues).Count) entries: $(@($klist.issues | ForEach-Object { $_.row }) -join ', ')"
+T 'shipped known-issue list: schema byz-known-issues/1, every entry (possibly none) has row/source/level/contains' ($klist.schema -eq 'byz-known-issues/1' -and @($klist.issues | Where-Object { -not $_.row -or -not $_.source -or $_.level -notin @('Error', 'Fatal') -or -not $_.contains }).Count -eq 0) "$(@($klist.issues).Count) entries: $(@($klist.issues | ForEach-Object { $_.row }) -join ', ')"
 T 'known-issue list missing: copies nothing' ($null -eq (Copy-KnownIssues (Join-Path $WorkDir 'no-such-dir') $knRun))
 
 # Graphics-mode flags are the actual selector used by both the dry-run plan and the launch.

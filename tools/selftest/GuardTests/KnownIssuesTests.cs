@@ -50,10 +50,11 @@ namespace ByzantineSelfTest.GuardTests
             if (path == null) return;
             var k = KnownIssues.Parse(File.ReadAllText(path));
             T("shipped list parses with no error", k.Errors.Count == 0 && k.Schema == KnownIssues.SchemaId, string.Join(" | ", k.Errors));
-            T("shipped list: every entry has a row id", k.Issues.Count > 0 && k.Issues.TrueForAll(i => !string.IsNullOrWhiteSpace(i.Row)), k.Describe());
+            // An empty list is valid: every tracked startup error has been fixed (2026-11-26: FWP-D2-05 retired with
+            // the Border Rider action bank, runtime/game_install/retirements/20261126-161234-retire.json).
+            T("shipped list: every entry has a row id", k.Issues.TrueForAll(i => !string.IsNullOrWhiteSpace(i.Row)), k.Describe());
             var used = new Dictionary<KnownIssue, int>();
-            T("shipped list covers the R0 BR_R138 line (LogOutput :980) as FWP-D2-05", k.Match(BrSource, "Error", BrText, used)?.Row == "FWP-D2-05");
-            T("shipped list: a second BR_R138 line in the same run is not known (max_lines 1)", k.Match(BrSource, "Error", BrText, used) == null);
+            T("shipped list: the retired R0 BR_R138 line is no longer known, so its return FAILs a run", k.Match(BrSource, "Error", BrText, used) == null);
             // review 2026-10-13: the same catch logs every Border Rider startup failure with the same prefix
             string prefix = "[BR_R138] startup refused; existing Border Rider kept: ";
             foreach (string other in new[] {
