@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks of Preview 0.1.18.1's APIShared unit-voice route: the production ApiSharedVoiceRoute.cs
+       bound by reflection to a real APIShared.dll (0.73.4) and driven through APIShared's own registry and
+       dispatcher. No compile-time APIShared reference, as in the plugin. Nothing here loads Unity or the game. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/ApiSharedVoiceRoute.cs" Link="Production/ApiSharedVoiceRoute.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

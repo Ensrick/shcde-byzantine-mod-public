@@ -21,11 +21,13 @@ namespace ByzantinePreview
     // initialize first; the Hoplite guard then leaves its voice hooks untouched.
     [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("StrongholdStaticPreview", BepInDependency.DependencyFlags.SoftDependency)]
+    // 0.1.18.1: APIShared's unit-voice broker owns the native speech entries when present; register after it.
+    [BepInDependency("APIShared_Serp", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class PreviewPlugin : BaseUnityPlugin
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18";
+        public const string Version = "0.1.18.1";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,

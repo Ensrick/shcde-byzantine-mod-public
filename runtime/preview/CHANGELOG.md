@@ -1,5 +1,13 @@
 # Byzantine animation preview
 
+## 0.1.18.1 speech through APIShared's unit-voice broker (2026-11-26, staged, not installed)
+
+- Built from the installed 0.1.18 source (40caa706) plus this change only. The 0.1.19 diagnostics candidate is not included and must carry this change forward.
+- With APIShared 0.47 or newer loaded and its Troop.Dispatcher source ready, register one `UnitVoiceEvents` Pre rule (owner ByzantinePreview, `byzantine.speech`) instead of detouring the native speech dispatcher (0x3BC0), output (0xEDF0) and `SFXManager.playSpeech`; APIShared 0.73.4 owns those permanently. The rule makes the native route's decisions: exact local Hoplite lines get the same pack clip, other lines go to the same `ByzantineVoiceBridge.Resolve` (ByzantineUnits families, Hospitaller, Border Rider and later postfixes). A replaced line suppresses only that presentation and plays the same marker path with the same channel and muting/pause flags.
+- The selection entry (0x1918A0) and `MyAudioManager.LoadClip` hooks stay Preview's in both routes. Recruitment barks, multiplayer and batch-mode silence, clip decoding and every other sound family are unchanged; dialogue stays enabled.
+- Difference to review: the speaker is resolved when APIShared plays the line rather than when the game generates it. A selection line uses the clicked unit of the latest native selection (at most 0.5 s old, same unit type), otherwise the first selected local unit, as before.
+- Without APIShared, or with an older APIShared (the installed 0.9.2), the native route runs exactly as in 0.1.18.
+
 ## 0.1.18 smaller paired Border Rider pages (2026-10-22, source candidate)
 
 - Bind a separately admitted one-bank layout/index: four paired2048 BC7 pages replace the original rider-body pair; all1296 frame identities, dimensions, literal pivots/PPU and complete compressed frame neighborhoods are preserved.
