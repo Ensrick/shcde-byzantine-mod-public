@@ -1,6 +1,9 @@
 """Offline dry run of the accepted PERF-02 GC acceptance (lead, 2026-11-27) on one S1 run folder.
 
 Reference for the in-process S1 check (stress-harness); reads result.jsonl and BepInEx LogOutput.log of the run.
+Lead amendment (2026-11-27): the 150 ms backstop (3) covers every frame of the placement phase, in or out of a window,
+that holds any of our rows (driver/placement phases, hook-covered, art, alloc-frame); frames over 150 ms outside the
+Byzantine windows with none of our rows are reported, not counted.
 Usage: py -3 gc_acceptance_dryrun.py <run folder>
 """
 import datetime, json, re, statistics, sys
@@ -19,15 +22,21 @@ def main(run):
     frames = [r for r in rows if r.get('type') == 'bzstat' and r.get('topic') == 'frame']   # every frame over 50 ms
     wins = {r['i']: r for r in rows if r.get('type') == 'bzstat' and r.get('topic') == 'placement'}
     phase = re.compile(r'BZSTAT schema=1 kind=counter plugin=(\S+) utc=(\S+) event=frame-phase stage=(\S+) frame=(\d+) elapsed_ms=(\S+)(.*)')
-    gc, work, proof, mode = [], {}, 0, None
+    art = re.compile(r'plugin=(Byzantine\S+) .*?utc=(\S+) .*?event=art-phase stage=(\S+)(?: .*?elapsed_ms=(\S+))?')
+    gc, work, alloc, arts, proof, mode = [], {}, {}, [], 0, None
     for line in open(run + '/LogOutput.log', encoding='utf-8', errors='replace'):
         m = phase.search(line)
-        if not m: continue
+        if not m:
+            a = art.search(line) if 'event=art-phase' in line else None
+            if a: arts.append((ts(a.group(2)), a.group(1)[9:] + ':' + a.group(3)))   # Unity-thread operations only
+            continue
         plugin, utc, stage, frame, ms, rest = m.groups(); frame, ms = int(frame), float(ms)
         if plugin == 'ByzantineUnits': proof += 1
         if stage == 'gc' and plugin == 'ByzantineUnits':                     # exact stage match, never a prefix
             g = dict(re.findall(r'(gen\d)=\+(\d+)', rest))
             gc.append(dict(frame=frame, t=ts(utc), n=int(g.get('gen2', 0)), heap=re.search(r'heap_bytes=(\d+)', rest).group(1)))
+        elif stage == 'alloc-frame':                                           # growth during frame F-1, like gc
+            alloc.setdefault(frame - 1, []).append(f'{plugin[9:]}:alloc-frame {int(re.search(r"alloc_bytes=(\d+)", rest).group(1)) >> 20} MiB')
         elif stage == 'collector-mode' and plugin == 'ByzantineUnits':
             mode = rest.strip()
         elif stage in TIMED and ms >= WORK_MS:
@@ -81,6 +90,18 @@ def main(run):
             elif not ok2b: v = f'FAIL (2b) {ms - cost:.1f} ms after the GC cost, but window GC rate {br / sr:.2f}x stock'
             else: v = f'PASS (2) {ms - cost:.1f} ms after the GC cost'
             verdicts.append(v); print(f"   #{i} {wins[i]['label']} frame {ms:.1f} ms: {v}")
+    # (3) outside the Byzantine windows: stock windows and between windows, within the placement phase
+    def ours(f):
+        end = ts(f['frame_utc']); start = end - max(f['dt_ms'], f['sw_ms']) / 1000
+        return (work.get(f['driver_interval'], []) + alloc.get(f['driver_interval'], [])
+                + sorted({n for t, n in arts if start <= t <= end}))
+    for f in frames:
+        ms = max(f['dt_ms'], f['sw_ms']); end = ts(f['frame_utc'])
+        if ms <= BACKSTOP or f.get('window', -1) in byz or not (first <= end <= last): continue
+        o = ours(f); where = f"window {f['window']} ({wins[f['window']]['label']}, stock)" if f.get('window', -1) in wins else 'between windows'
+        if o: v = 'FAIL (3) over 150 ms with our rows'; verdicts.append(v)
+        else: v = 'reported, not counted (none of our rows)'
+        print(f"   frame {f['driver_interval']} {where} {ms:.1f} ms: {v}; our rows: {', '.join(o[:6]) or 'none'}")
     print('PERF-02 frames:', 'FAIL' if any(v.startswith('FAIL') for v in verdicts) else
           'INCOMPLETE' if any(v.startswith('INCOMPLETE') for v in verdicts) else 'PASS (no over-limit frame left)', end='')
     print('' if verdicts else ' (calls and stock baseline still as the current check)')

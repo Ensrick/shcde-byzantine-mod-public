@@ -75,7 +75,9 @@ no check or identity uses it.
 1. Every Byzantine placement-window frame that holds no collection: at most 100 ms.
 2. A window frame that holds a collection passes when (a) it is at most 100 ms after subtracting that run's own GC
    cost, and (b) collections land in Byzantine windows at most twice as often as in stock windows of the same run.
-3. Backstop: no Byzantine placement-window frame over 150 ms, collection or not.
+3. Backstop: no frame over 150 ms, collection or not: every Byzantine placement-window frame, and (lead amendment,
+   2026-11-27) every other frame of the placement phase (stock windows and between windows) that holds any of our
+   rows. A frame over 150 ms outside the Byzantine windows with none of our rows is reported, not counted.
 
 **Correction to the proposal's rationale** (it said every frame hosting a collection reaches about 100 ms; the dry
 run below shows otherwise): not every collection is expensive. In the 45 s of placements of
@@ -110,18 +112,25 @@ Inputs are the BepInEx log events of source `Byzantine units`, read uncapped (no
   rate the same over stock windows, with the stock count floored at one collection (twice a zero rate is zero; the
   floor keeps one collection from failing a run on its own). Pass when Byzantine rate <= 2 x stock rate. Report both
   rates and the windows holding a collection.
+- **Placement phase:** from the first window open to the last window close (`start_utc` + `window_s`).
+- **Our rows for (3) outside the Byzantine windows:** the work rows above; `alloc-frame` rows of ByzantineUnits
+  (written at FrameBegin of frame F for heap growth during F-1, like the GC row, so assigned to F-1); and any
+  `event=art-phase` row of a `Byzantine*` plugin whose `utc` (operation start) lies in the frame interval
+  [frame_utc - max(dt_ms, sw_ms), frame_utc]. Art rows are Unity-thread operations: background prefetch reads write
+  none (`ReadCore(..., evidence: false)`).
 - **Verdict per Byzantine window frame over 100 ms:** over 150 ms -> FAIL (3); no matched GC -> FAIL (1); cost not
   measurable -> INCOMPLETE; frame minus cost over 100 -> FAIL (2a); (2b) failing -> FAIL (2b); else PASS (2). The
   placement call (`call_ms`) and the stock-baseline rules of the current check stay as they are.
+- **Verdict per other placement-phase frame over 150 ms:** any of our rows in it -> FAIL (3), naming the rows; none ->
+  reported only.
 
 Reference implementation and test vectors: [`gc_acceptance_dryrun.py`](gc_acceptance_dryrun.py) on run-153351
 ([`gc-acceptance-153351.txt`](gc-acceptance-153351.txt): #50 INCOMPLETE (2a), no GC-only frame; #67 FAIL (1); (2b)
 1.108/s vs 0.166/s, 6.67x) and run-163333 ([`gc-acceptance-163333.txt`](gc-acceptance-163333.txt): GC cost 89.2 ms
-from one frame; #42 146.1 - 89.2 = 56.9 ms passes (2a) and (3) but fails (2b), 0.852/s vs 0.166/s, 5.13x). PERF-02d
-therefore still FAILs under the accepted rule; PERF-02e targets (2b).
-
-Not judged by the S1 windows: frame 5641 (178.8 ms, between windows 29 and 30) held a GC and 30.4 ms of Units
-driver-refresh; it is real in play and is reported here, not counted.
+from one frame; #42 146.1 - 89.2 = 56.9 ms passes (2a) and (3) but fails (2b), 0.852/s vs 0.166/s, 5.13x; frame
+5641 between windows 29 and 30, 178.8 ms with a GC, 30.4 ms Units driver-refresh, 4.5 ms Preview driver-menu and
+Units/Heraldry capture rows, FAIL (3)). PERF-02d therefore still FAILs under the accepted rule; PERF-02e targets (2b),
+and frame 5641's page work is the same first-use upload path.
 
 Pending: ByzantineTeamHeraldry `VerifiedDdsPage` logs the logical page length instead of the array length the next
 time Heraldry is rebuilt (lead, 2026-11-27).

@@ -9,4 +9,5 @@ collections in the placement phase: 26 (25 gc rows); 6 of the rows fall in a fra
 run GC cost (median GC-only frame over 50 ms in the placement phase): 89.2 ms from 1 frame(s)
 (2b) Byzantine windows 20 collections in 23.5 s = 0.852/s (18/39 windows); stock 3 in 18.1 s = 0.166/s, floored 0.166/s (3/30 windows): ratio 5.13, limit 2 -> FAIL
    #42 Sentinel frame 146.1 ms: FAIL (2b) 56.9 ms after the GC cost, but window GC rate 5.13x stock
+   frame 5641 between windows 178.8 ms: FAIL (3) over 150 ms with our rows; our rows: Preview:driver-menu 4.5, Units:driver-refresh 30.4, TeamHeraldry:capture, Units:capture, Units:context, Units:first-use-step
 PERF-02 frames: FAIL
