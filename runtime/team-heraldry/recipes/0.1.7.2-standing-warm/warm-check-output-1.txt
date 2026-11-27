@@ -1,0 +1,6 @@
+standing-color-r4|warm|files=60|bytes=4136880|failures=1|ms=272|thread=background
+60 standing files, 4039 KiB
+header read, fresh copies never opened: median 5.085 ms, p90 6.335, max 7.227, sum 311.7 ms
+background Warm of the same number of fresh copies: 288.3 ms on its own thread
+header read after Warm:                 median 0.052 ms, p90 0.110, max 0.203, sum 3.9 ms
+PASS 4 checks passed, 0 failed

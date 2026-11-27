@@ -1,4 +1,9 @@
 # Byzantine Team Heraldry
+
+## 0.1.7.2 standing files read once in the background (2026-11-27, STAGED from a side branch, not installed)
+
+- Built on the installed 0.1.7.1 (4dc56a85) from `claude/heraldry-01072-standing-warm-20261127` (e329a695); this
+  0.1.8 line must carry it. Record: `recipes/0.1.7.2-standing-warm/README.md`.
 ## 0.1.8 clock/frame interval diagnostics (2026-10-22, source candidate)
 
 - Add the shared art-operation raw clock and thread endpoints while retaining the verified-page transaction, ordinary hashing and library lifetime. Retain assembly identity0.1.2.0; product/file versions become0.1.8/0.1.8.0.

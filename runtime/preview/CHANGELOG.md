@@ -12,7 +12,12 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.4 PERF-02b first-use pages over frames (2026-11-27, STAGED from a side branch, not installed)
+## 0.1.18.5 PERF-02c frame-phase rows (2026-11-27, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01185-perf02c-20261127` (9f9da025 on 0.1.18.4). Diagnostics only. Record:
+  `recipes/0.1.18.5-perf02c/README.md`. 0.1.19 must carry this, 0.1.18.4, 0.1.18.3, 0.1.18.2 and 0.1.18.1.
+
+## 0.1.18.4 PERF-02b first-use pages over frames (2026-11-27, installed)
 
 - Built from `claude/preview-01184-perf02b-first-use-20261127` (897e3210 on 0.1.18.3). Record:
   `recipes/0.1.18.4-perf02b-first-use/README.md`. 0.1.19 must carry this, 0.1.18.3, 0.1.18.2 and 0.1.18.1.

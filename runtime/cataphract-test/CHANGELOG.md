@@ -10,7 +10,14 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
-## 0.1.1.3 (2026-11-27, Units 0.1.77.3 dependency binding, staged, not installed)
+## 0.1.1.4 (2026-11-27, Units 0.1.77.4 dependency binding, staged, not installed)
+
+Requalify 0.1.1.3 for ByzantineUnits 0.1.77.4 (PERF-02c frame-phase rows, `42fe5134`), built on side branch
+`claude/cataphract-01114-units-binding-20261127` (ebb72a5d on 0.1.1.3 d5d505bd); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.4. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.4*.txt` (26/26 each) and `lifecycle-regression-0.1.1.4.txt`.
+
+## 0.1.1.3 (2026-11-27, Units 0.1.77.3 dependency binding, installed)
 
 Requalify 0.1.1.2 for ByzantineUnits 0.1.77.3 (PERF-02b, `28e13b34`), built on side branch
 `claude/cataphract-01113-units-binding-20261127` (d5d505bd on 0.1.1.2 4069f815); main's source is unchanged.
