@@ -1,0 +1,49 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-11-27T14:13:51.836445-06:00",
+  "toolsCommit": "b850ef5d3ce77f9995c256dccc4e38705a4066d3",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "904F735ABAE1843D2FAA2C0229F060C129F0C4C455DB0EB5E9503019DAA3F61D",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261127-141323",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll",
+      "sha256": "05E184C89B6F6D76619BC2685106B64B0362181F3EA7E1B2882CCE4A1DBD832E",
+      "inputSha256": "7bd83010e5e93b8fa09a7f84fba5a31c5e7193cc9590096453c753e89b3c8d7b",
+      "sourceCommit": "b38670a26a1a2481310c1a552f14fb6c8777b532",
+      "version": "0.1.3",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineGoodsIntegration/info.json",
+      "sha256": "7BAE22A895FBEB7071AE4640A6D02EF7FEBA5F5FB8E0ADA3CF6D32D77AA853F8",
+      "inputSha256": "75d8b0c71881908a6997ba3f09bf6c98635568b1b057d7bf45f183cfba00ed4c",
+      "sourceCommit": "b38670a26a1a2481310c1a552f14fb6c8777b532",
+      "version": "0.1.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll",
+      "sha256": "1248EA94953ADFCC3CE404BB63B6F6A90DDD838F1DA647D13D585E73B489E58E",
+      "inputSha256": "BE1DE02329243E16B4508ECCE2C065F1D29DB85193B1B49E9F43122B8774FD67",
+      "sourceCommit": "15a1e8d96bdf05462113d5d54132639c738e5956",
+      "version": "0.2.6",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineArmorerUI/info.json",
+      "sha256": "00CFC1FEAFA3E352A0E9179BFCE03CB645D5D6177009919429DDC2F0FF9C51E7",
+      "inputSha256": "9FE5A37EACE8C642EC3FF1C7893003D7632C9FB6DB883E08A111F1210BFAB3F3",
+      "sourceCommit": "15a1e8d96bdf05462113d5d54132639c738e5956",
+      "version": "0.2.6",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 5372,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 34 assemblies link against SE 2.14.6.0; 34 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: agent must verify actual silent graphics/batch launch before author visual/feel review; no launch by this installer"
+}
