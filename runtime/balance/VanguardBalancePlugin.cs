@@ -21,7 +21,7 @@ namespace ByzantineStats
     {
         public const string Guid = "ByzantineVanguardBalance";
         public const string Name = "Byzantine Vanguard balance";
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.0.1";
         private const string SaveKey = "ByzantineVanguardBalance.ExactStats";
         private static readonly BindingFlags AnyInstance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         private static readonly BindingFlags AnyStatic = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
