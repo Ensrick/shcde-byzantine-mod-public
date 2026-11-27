@@ -1,5 +1,23 @@
 # Byzantine mod: current in-game status
 
+## Afternoon installs — 2026-11-27 (all verified by silent G0)
+
+| Change | What it does | G0 |
+| --- | --- | --- |
+| ByzantineNaval **0.2.9.1** | Ships are no longer spawned for player 1 when the local player slot is unknown (FWP-U-37b); **ordinary arrows deal no damage to ships** (your request N-15, 2026-10-05; bolts, rocks, fire and melee unchanged) | run-20261127-130356 PASS |
+| LandscapeAnimals **0.2.3.2** | No animal stat or damage writes in multiplayer games or lobbies; single-player Hyena table changes are undone at every map load (FWP-U-36a) | same run |
+| Imperial Garrison **0.5.5.4** | Fire Siphoner recruitment from the Garrison bills the raw stockpile pitch Units expects (it could not be recruited before); saves with very long Garrison/Ruins or unit histories load (identity-history codec) | same run |
+| VanguardBalance **0.1.0.1**, VanguardLiveSliceProbe **0.1.0.2** | Moved from loose DLLs into plugin folders with info.json NetworkMode 0 (same reasoning as your 2026-11-26 go for four plugins); loose DLLs archived | run-20261127-131532 PASS |
+
+Plugin load is 4.9-5.3 s in the last three runs (the 7.65 s reading at 12:15 was a one-off).
+Also measured today: **S1** editor placements: all checks pass except PERF-02 (7 first placements of a
+Byzantine unit type have one frame of 127-151 ms while its art pages load; fix in progress).
+**S5 AI stress**: a skirmish with 2 computer lords now starts and runs; the engine's own unit ceiling
+is **2,999** (`PlayState.chimps_limit`), so the 10,000-unit target is capped by the game itself; the
+first spawn step is waiting on a harness memory-reading fix. Still for your eyes: animals' look, the
+ships' arrow immunity in a real fight, Fire Siphoner Garrison recruitment, and voice speakers after
+fast shift-click selections.
+
 ## Faster startup, info.json releases, Handicap 1.3.9 — 2026-11-27
 
 **Installed 11:59-12:02 America/Chicago (Claude).** Silent G0 `_work/selftest/run-20261127-120354`:
