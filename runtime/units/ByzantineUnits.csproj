@@ -12,7 +12,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineUnits</AssemblyName>
     <RootNamespace>ByzantineUnits</RootNamespace>
-    <Version>0.1.77.2</Version>
+    <Version>0.1.77.3</Version>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningLevel>4</WarningLevel>
@@ -34,6 +34,7 @@
     <Compile Include="$(DdsRuntimeSourceRoot)\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\FirstUseBudget.cs" Link="FirstUseBudget.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\UnitsLoader.cs" Link="UnitsLoader.cs" />
     <!-- Windows BCrypt SHA-256 for the atlas checks (a5a35016); falls back to the managed one. -->
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-hash-20261012\FastHash.cs" Link="FastHash.cs" />

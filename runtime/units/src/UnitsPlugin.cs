@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.77.2";
+        public const string Version = "0.1.77.3";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -46,6 +46,7 @@ namespace ByzantineUnits
         private static FireSiphonerFlames siphonFlames;
         private static FireSiphonerCombat siphonCombat;
         private static bool flamePreview;
+        private static bool firstUseArtBudget = true;
         private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
@@ -84,6 +85,10 @@ namespace ByzantineUnits
                 "Vanguards scoop up enemy pitch on the tile they stand on or walk onto, as the Demolisher does, then the next " +
                 "ditch tile ahead. Singleplayer only. false = they walk over it; a Vanguard a save left mid-scoop still goes " +
                 "back to idle. Takes effect at the next game start.").Value;
+            firstUseArtBudget = Config.Bind("Performance", "FirstUseArtBudget", true,
+                "PERF-02b: a unit or editor cursor that has not shown Byzantine art yet keeps its stock frame for the few frames " +
+                "its art page needs (read in the background, uploaded one texture per frame) instead of stalling the game. " +
+                "false = load the whole page inside the first draw, as before 0.1.77.3. Takes effect at the next game start.").Value;
             flamePreview = Config.Bind("FireSiphoner", "FlamePreview", true,
                 "Separate native 2D flame stream, line damage, ground ignition and fire resistance on exact-tagged Fire Siphoners. " +
                 "Singleplayer only; if native guards fail, the carrier's normal attack remains. " +
@@ -237,6 +242,7 @@ namespace ByzantineUnits
                     }
                     catch (Exception ex) { logSource.LogError("Vanguard shield bank rejected; base art retained. " + ex.Message); }
                 }
+                ByzantineStartupArt.DeferredArt.FirstUseEnabled = firstUseArtBudget; // PERF-02b
                 UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats, vanguardPatterns);
                 bool sentinelLoaded = false;
                 foreach (VariantArt art in loaded) if (art.Variant.Key == "byzantine:sentinel") sentinelLoaded = true;

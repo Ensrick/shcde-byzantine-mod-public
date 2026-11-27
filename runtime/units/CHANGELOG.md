@@ -1,5 +1,20 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.3 PERF-02b first-use pages over frames (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.2 (APIShared identities, 01775edf) plus this change; carries 0.1.77.1 (prefetch) too. The 0.1.78/0.1.79
+  candidates must carry all three.
+- S1 run-20261127-141859 still failed PERF-02 (worst 182 ms) with the prefetch working: the stalling frames realized one to
+  four 16 MiB pages on the Unity thread, each upload 6 to 45 ms, and when the first draw came within a frame of the arm or
+  placement, the colour file was still read and hashed there (26 to 72 ms).
+- A unit or editor cursor that has not shown Byzantine art yet now keeps its stock frame while its page realizes: the files
+  are read on the prefetch workers, and at most one texture is uploaded per Unity frame, shared with ByzantinePreview
+  (runtime/startup-art-20261012/FirstUseBudget.cs); the driver repaints it when the page is ready. Prefetched first-use pages
+  are realized the same way before their first draw. Units already showing Byzantine art keep the synchronous path, so
+  there are no held or stock frames mid-animation. After 45 frames a waiting page is realized synchronously as before.
+- `[Performance] FirstUseArtBudget = false` restores the 0.1.77.2 behaviour. Visible change to review: the first draw of a
+  page can show the carrier's stock frame for a few frames (offline estimate in the recipe).
+
 ## 0.1.77.2 APIShared exact troop identities (U-06, APIShared #86) (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.77.1 (PERF-02 prefetch, bcd53564) plus this change only; the 0.1.78/0.1.79 candidates must carry both.
