@@ -2,11 +2,15 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>ByzantineArmorerUI</AssemblyName><Version>0.2.5</Version>
+    <AssemblyName>ByzantineArmorerUI</AssemblyName><Version>0.2.6</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><Deterministic>true</Deterministic>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
     <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
     <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+    <!-- Compile-time pair for the JIT-isolated shared path (MediumSharedStore, MediumSharedBoot): an APIShared
+         with NativeStorage. Pass -p:ApiSharedDir explicitly until such a release is installed; the private
+         path never loads these types (armorer-ui-checks IlIsolationChecks). -->
+    <ApiSharedDir Condition="'$(ApiSharedDir)' == ''">$(GameDir)\BepInEx\plugins\APIShared_Serp</ApiSharedDir>
     <!-- Use declared game HintPaths and the selected framework to prevent ambient output selection. -->
     <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory}</AssemblySearchPaths>
   </PropertyGroup>
@@ -28,6 +32,8 @@
     <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="APIShared"><HintPath>$(ApiSharedDir)\APIShared.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="APIShared.Content"><HintPath>$(ApiSharedDir)\APIShared.Content.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Noesis.NoesisGUI"><HintPath>$(ManagedDir)\Noesis.NoesisGUI.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

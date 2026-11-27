@@ -5,6 +5,41 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## 0.2.6 (2026-11-27)
+
+PROPOSED: built from a commit and staged, not installed (stage B2b of SHARED_STORAGE_DUAL_PATH.md).
+Needs Byzantine Medium goods 0.1.3, which adds this DLL's hash to its exact Armorer pin.
+
+- New `[SharedStorage] Enabled` (default `false`), read once at game start. Off, or on with an APIShared
+  that lacks NativeStorage (installed 0.73.4), the private 0.2.5 economy runs as before: same three
+  native detours, same raw `ByzantineMediumEconomy` handler and MED2 schema 1 bytes. Shared mode is
+  reached only through `SharedStorageProbe` (reflection by name) and `MediumSharedBoot` (NoInlining entry
+  points); the built IL is scanned so that no other type names an APIShared type.
+- On with a capable, Ready APIShared: rack stock lives in APIShared NativeStorage (good `medium-armor`,
+  Armory pool); 0xC6EA0 and 0xC6FC0 are not detoured (APIShared owns them) and the OnAdd capacity
+  branch is skipped; the worker detour 0x13CF30 and the Armory display 0xAF210 stay. Deposits and
+  recruitment debits are single-store exchanges with gold 0; a market trade is one `TryExchangeBatch`
+  carrying its signed gold change. A delivery cancelled in the native add-goods chain commits after the
+  worker update returns (APIShared refuses exchanges inside that chain).
+- The shared record is an APIShared versioned record (version 2, entries `med2` and `legacy-med2`, marker
+  `shared-storage-v2`) enrolled as a critical participant with `RequiresNativeStorage` before the good is
+  registered. `med2` is MED2 schema 2: the batches plus a shadow of the racks. A legacy MED2 world is
+  written to `legacy-exports/<save>-<utc>.med2`, read back, its SHA-256 logged, then imported once; any
+  failure leaves that world passive and the record untouched.
+- Private process loading a shared world: with no capable APIShared the shadow becomes private stock
+  (byte-equal MED2 schema 1); with a capable APIShared (flag off, or not Ready) the world stays passive,
+  one WARN, and the record is saved back unchanged.
+- Log: one `BZSTAT schema=1 kind=profile subject=medium-storage phase=startup owner=... reason=...` line at
+  startup and one `subject=medium-storage owner=... reason=... action=... record=...` line per load. The
+  private startup line is otherwise unchanged ("Medium economy ready: pinned native worker/capacity
+  hooks; ...").
+- Checks: armorer-ui-checks unchanged suites (37, 4968, 4520, 4989, 17474, 60) plus archive and private
+  load 2420, capability probe 3 (develop d2c9e9f capable, official 0.73.4 not), JIT isolation 4. New
+  armorer-ui-controller-checks: 565 checks over APIShared develop's real NativeStorage state, exchange,
+  batch, import and loss reconciliation and its real save registry, critical participant and record
+  codec, including legacy -> shared -> legacy byte-equal after deposits, recruitment and trades, a
+  shared reload, store loss and capture. RED: dropping the batch gold delta fails them.
+
 ## Unreleased: owner policy and shadow record, stage B2a (2026-11-27)
 
 Source only; not wired into startup or saves yet, so no behaviour or save byte changes. New

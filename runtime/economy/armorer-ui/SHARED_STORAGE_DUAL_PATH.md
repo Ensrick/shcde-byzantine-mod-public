@@ -117,3 +117,46 @@ for the flag-off case.
 - Tests for B2b: Codex's controller fixture (armorer-ui-controller-checks on 5bfa62b7) already runs real
   develop State/CargoEngine and registry/critical/atomic callbacks behind native doubles; extend that
   harness for `SharedRackStore` deposit/consume/trade, the legacy export-then-import and schema 2 saves.
+
+## Stage B2b: the dual path built (2026-11-27, Armorer 0.2.6, PROPOSED)
+
+Built and staged, not installed. Nothing changes for a player until `[SharedStorage] Enabled = true` and an
+APIShared release with NativeStorage are both installed; on the installed APIShared 0.73.4 the flag-on
+process logs `owner=private reason=apishared-incapable` and runs the private economy.
+
+- **Files.** `SharedStorageProbe.cs` (capability by name), `SharedStoreContracts.cs` (APIShared-free
+  `ISharedMediumStore`, `IMediumSharedHost`), `MediumSharedStore.cs` (store, record callbacks, activation,
+  shadow), `MediumSharedBoot.cs` (NoInlining production entry points and the APIShared adapter),
+  `MediumArchive.cs` (APIShared envelope v1 reader with no APIShared type; private-process load),
+  `MediumEvidence.cs` (BZSTAT lines). `MediumState`'s seam gained `Free`, `TryChange` and `TryExchange`;
+  the private store implements them with the 0.2.5 arithmetic (unchanged suites prove it).
+- **Process owner.** Flag off: no probe, private. Flag on: probe at Awake; capable -> wait on the Unity
+  thread for `ModApiClient.WhenReady` and `LibraryLoaded`; publication not Ready -> private with
+  `reason=apishared-not-ready`, and a shared world loaded there stays passive (APIShared may hold it).
+- **Record.** Version 2, minimum reader 2, entries `med2` (MED2 schema 2), `legacy-med2` (LegacyReader
+  output, never written) and the reserved marker `shared-storage-v2`; scope SaveGamesAndMaps,
+  SimulationRelevant. Enrolled with `CriticalSaveOptions(marker, 2) { RequiresNativeStorage = true }`
+  before `TryRegisterGood("medium-armor", Armory)`. Codex's 5bfa62b7 constructor order is kept; its
+  actor schema, shared cargo and custody code are not.
+- **Load.** NoRecord -> new world. Protected record with `med2` -> shared world, shadow checked after
+  activation (`kind=readback ... shadow=match` or `kind=fault ... shadow=mismatch`, report only).
+  Unprotected `legacy-med2` -> export, verify, `TryPrepareImport` (racks only; carried loads stay private
+  batches, so the cargo list is empty), commit at activation. Anything else -> passive.
+- **Activation** runs lazily under the engine lock from every store call, the mission Start observer and
+  the simulation tick; until it succeeds stock reads are zero, deposits and trades refuse and protected
+  saves refuse (carriers keep their loads and retry).
+- **Facts found while testing** (APIShared develop d2c9e9f): (1) `TryExchange` refuses inside the
+  native add-goods chain (NativeStorageRuntime.cs:379-381), so the shared deposit is deferred out of the
+  OnAdd Pre callback to the end of the worker update; (2) a world whose enrolled record is kept (passive:
+  failed export, unprotected or unreadable record) makes the real critical writer refuse every protected
+  save ("A joined source retains unavailable loaded bytes", VersionedSaveCriticalCapture.cs:505-507); the
+  WARN names the way out (flag off, private economy); (3) an exact retry of a single-store exchange returns
+  `AlreadyApplied` and moves nothing; the store never retries, it allocates `last + 1` per change;
+  (4) our record sets no `RequireAtomicWrite`; the controller checks still compose an ordinary atomic owner
+  with the critical frame (the issue #134 case is the atomic-only save without that frame).
+- **Goods pin.** Byzantine Medium goods pins the exact Armorer DLL SHA-256 (ArmorerContract.cs), so 0.2.6
+  ships with Goods 0.1.3, which adds that hash; the private member contract it reads is unchanged.
+- **Still open:** APIShared issue #135 (hold across a native recruitment purchase: a shared debit after
+  payment can still fail), #136 (retire one owner's goods so a shared world can return to a private
+  process while APIShared stays installed), an APIShared release with NativeStorage, and every in-game
+  check (no shared-mode launch is possible on 0.73.4).

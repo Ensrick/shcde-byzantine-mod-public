@@ -1,6 +1,13 @@
 """Stage ByzantineArmorerUI from an exact commit for tools/abi/install_abi_migration.py.
 
     py -3 runtime/economy/armorer-ui/stage.py --commit <sha> --game <game> --out <fresh ignored folder>
+        --apishared-dir <APIShared.dll + APIShared.Content.dll with NativeStorage>
+        [--apishared-incapable <APIShared 0.73.4 pair>]
+
+Since 0.2.6 the shared-storage path (JIT-isolated) compiles against an APIShared pair with NativeStorage;
+--apishared-dir names it (until such a release is installed the game's own folder lacks the types). Its
+SHA-256s are recorded. armorer-ui-checks also runs the capability probe against both pairs and the IL
+isolation scan on the built DLL; armorer-ui-controller-checks runs the shared store over that pair.
 
 Exports the commit into <out>/export (git archive), builds it with the flags of
 tools/abi/build_plugin_from_commit.py (same bytes; nothing is deleted afterwards), runs
@@ -22,6 +29,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 PROJECT = "runtime/economy/ByzantineArmorerUI.csproj"
 CHECKS = "runtime/economy/armorer-ui-checks/ArmorerUIChecks.csproj"
+CONTROLLER = "runtime/economy/armorer-ui-controller-checks/MediumControllerChecks.csproj"
 TARGET = "BepInEx/plugins/ByzantineArmorerUI/"
 
 
@@ -43,8 +51,13 @@ def main():
     parser.add_argument("--commit", required=True)
     parser.add_argument("--game", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--apishared-dir", required=True)
+    parser.add_argument("--apishared-incapable")
     args = parser.parse_args()
     game, out = Path(args.game).resolve(), Path(args.out).resolve()
+    apishared = Path(args.apishared_dir).resolve()
+    incapable = Path(args.apishared_incapable).resolve() if args.apishared_incapable else game / "BepInEx/plugins/APIShared_Serp"
+    reference = {str(d / n): sha(d / n) for d in (apishared, incapable) for n in ("APIShared.dll", "APIShared.Content.dll")}
     if out.exists():
         raise SystemExit("Use a fresh staging directory; keep earlier stages.")
     commit = run(["git", "rev-parse", args.commit])
@@ -64,14 +77,18 @@ def main():
     built = run(["dotnet", "build", export / PROJECT, "-c", "Release", "-nologo", "-v", "q", "--no-incremental",
                  "-p:SourceRevisionId=" + commit, "-p:ContinuousIntegrationBuild=true",
                  "-p:EnableSourceLink=false", "-p:EnableSourceControlManagerQueries=false",
-                 "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + game.as_posix()])
+                 "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + game.as_posix(), "-p:ApiSharedDir=" + str(apishared)])
     bundle.mkdir()
     shutil.copy2(export / "runtime/economy/bin/Release/net481/ByzantineArmorerUI.dll", bundle / "ByzantineArmorerUI.dll")
     info = subprocess.run(["git", "show", commit + ":runtime/economy/armorer-ui/info.json"], cwd=REPO,
                           capture_output=True, check=True).stdout
     (bundle / "info.json").write_bytes(info)
     version = json.loads(info.decode("utf-8"))["Version"]
-    checks = run(["dotnet", "run", "-c", "Release", "--project", export / CHECKS])
+    checks = run(["dotnet", "run", "-c", "Release", "--project", export / CHECKS, "--",
+                  "--plugin", bundle / "ByzantineArmorerUI.dll", "--apishared-capable", apishared, "--apishared-incapable", incapable])
+    run(["dotnet", "build", export / CONTROLLER, "-c", "Release", "-nologo", "-v", "q", "-p:ApiSharedDir=" + str(apishared)])
+    controller = run(["dotnet", export / "runtime/economy/armorer-ui-controller-checks/bin/Release/net9.0/APISharedTests.dll"])
+    checks = checks + "\n" + controller
     rows = []
     for target in targets:
         name = target[len(TARGET):]
@@ -88,7 +105,7 @@ def main():
         raise SystemExit("The installed Armorer changed during staging; keep this stage and restage.")
     (out / "plan.json").write_text(json.dumps({
         "schema": "armorer_ui_stage/1", "state": "PROPOSED", "plugin": "ByzantineArmorerUI", "version": version,
-        "sourceCommit": commit, "replaces": before, "files": rows,
+        "sourceCommit": commit, "replaces": before, "files": rows, "apisharedReferences": reference,
         "currency": json.loads((out / "currency.json").read_text(encoding="utf-8-sig")),
         "checks": checks.splitlines(), "candidateAbi": candidate_abi.splitlines()[-1],
         "wholeInstallAbi": whole_abi.splitlines()[-1], "gameWritten": False,

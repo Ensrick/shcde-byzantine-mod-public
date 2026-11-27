@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 using BepInEx;
 using BepInEx.Logging;
 using SHCDESE.API;
@@ -8,7 +9,10 @@ using UnityEngine;
 
 namespace ByzantineArmorerUI
 {
-    [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.5")]
+    // No dependency on APIShared_Serp is declared: a soft dependency would reorder the author's plugins
+    // (runtime/selftest SelfTestPlugin.cs ORDER note). APIShared_Serp already sorts before this GUID, and
+    // the shared path is reached only through SharedStorageProbe (strings) and MediumSharedBoot.
+    [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.6")]
     [BepInDependency("000shcdese")]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -21,6 +25,15 @@ namespace ByzantineArmorerUI
         private static MediumWorldArt worldArt;
         private static MediumRackRoute rackRoute;
         private static bool worldArtFailed;
+        // Medium storage owner, fixed for this process (SHARED_STORAGE_DUAL_PATH.md).
+        private static bool sharedFlag, sharedResolved;
+        private static SharedStorageCapability capability;
+        private static MediumEvidence evidence;
+        private static object sharedClient;
+        private static string ownerReason = "flag-off";
+        private static SynchronizationContext unityContext;
+        private static int unityThread;
+        private static CrusaderLibraryLoadContext libraryContext;
         private void Awake()
         {
             log = Logger; directory = Path.GetDirectoryName(Info.Location);
@@ -29,32 +42,79 @@ namespace ByzantineArmorerUI
             buy = Math.Max(1, Math.Min(10000, Config.Bind("MediumArmor", "BuyPrice", 30, "Gold per Medium suit.").Value));
             sell = Math.Max(1, Math.Min(buy, Config.Bind("MediumArmor", "SellPrice", 15, "Gold received per Medium suit.").Value));
             tradingEnabled = Config.Bind("MediumArmor", "TradingEnabled", true, "Allow Medium armor trading at an owned market, independently of Heavy armor's map availability. Requires Armory space and gold to buy.").Value;
+            sharedFlag = Config.Bind("SharedStorage", "Enabled", false, "Keep finished Medium armor in APIShared NativeStorage instead of this mod's own Armory stock. Needs an APIShared release with NativeStorage; read once at game start. Off: the private Medium economy. A world saved with this on keeps its Medium economy off while it is off and APIShared is installed.").Value;
+            evidence = new MediumEvidence(log, Info.Location);
+            if (sharedFlag)
+            {
+                capability = SharedStorageProbe.Probe();
+                unityContext = SynchronizationContext.Current;
+                unityThread = Thread.CurrentThread.ManagedThreadId;
+                if (capability.Capable && unityContext != null)
+                {
+                    // Both readiness callbacks may run on a publisher thread; start on the Unity thread.
+                    MediumSharedBoot.WhenReady(Guid, (client, ready) => Post(() => {
+                        sharedResolved = true;
+                        sharedClient = ready ? client : null;
+                        if (!ready) ownerReason = "apishared-not-ready";
+                        StartWhenReady();
+                    }));
+                    CrusaderLibrary.Instance.LibraryLoaded += context => Post(() => { libraryContext = context; StartWhenReady(); });
+                    return;
+                }
+                ownerReason = capability.Capable ? "unity-context-unavailable" : "apishared-incapable";
+            }
             CrusaderLibrary.Instance.LibraryLoaded += context => StartPanel(context.ModuleHandle, context.Memory);
+        }
+        private static void Post(Action action)
+        {
+            try
+            {
+                unityContext.Post(_ => {
+                    if (Thread.CurrentThread.ManagedThreadId != unityThread) { log.LogError("Armorer UI startup refused: Unity context dispatched on another thread."); return; }
+                    try { action(); }
+                    catch (Exception ex) { log.LogError("Armorer UI shared startup callback failed: " + ex); }
+                }, null);
+            }
+            catch (Exception ex) { log.LogError("Armorer UI startup dispatch failed: " + ex); }
+        }
+        private static void StartWhenReady()
+        {
+            if (started || !sharedResolved || libraryContext == null) return;
+            StartPanel(libraryContext.ModuleHandle, libraryContext.Memory);
         }
         private static void StartPanel(IntPtr module, ReadOnlySpan<byte> image)
         {
             if (started) return; started = true;
-            var parts = new LiveParts(module);
+            bool shared = sharedClient != null;
+            if (shared) ownerReason = "flag-on-apishared-capable";
+            var parts = new LiveParts(module, sharedClient);
             try
             {
                 // One transaction (FWP-D1-02): a failure in any part rolls back
                 // every hook, save handler and API binding installed before it.
                 ArmorerStartup.Run(parts, image, failure => log.LogError("Armorer UI rollback step failed: " + failure));
                 rackRoute = parts.RackRoute;
+                evidence.Line("profile", "subject=medium-storage phase=startup owner=" + (shared ? "shared" : "private") + " reason=" + ownerReason +
+                    " flag=" + sharedFlag + " apishared=" + (sharedFlag ? capability.Version : "unprobed") + " probe=" + (sharedFlag ? capability.Detail : "none"), false);
                 log.LogInfo("Armorer native GUI ready: Heavy/Medium production, native market controls, saved batches and Armory stock.");
             }
-            catch (Exception ex) { rackRoute = null; log.LogError("Armorer UI startup failed; Medium hooks rolled back: " + ex); }
+            catch (Exception ex)
+            {
+                rackRoute = null;
+                log.LogError("Armorer UI startup failed; Medium hooks rolled back" + (shared ? " (APIShared registrations are process-lived; restart required)" : "") + ": " + ex);
+            }
         }
 
         private sealed class LiveParts : IArmorerStartupParts
         {
             private readonly ArmorerSelection store = new ArmorerSelection();
             private readonly IntPtr module;
+            private readonly object client;
             private MediumEconomy economy;
             private ArmorerPanel panel;
             private MediumMarketPanel market;
             internal MediumRackRoute RackRoute { get; private set; }
-            internal LiveParts(IntPtr module) { this.module = module; }
+            internal LiveParts(IntPtr module, object sharedClient) { this.module = module; client = sharedClient; }
             public void RegisterSelectionSave()
             {
                 if (!ModSaveDataAPI.Instance.RegisterModDataHandler(Guid, _ => store.Save(),
@@ -62,7 +122,14 @@ namespace ByzantineArmorerUI
                     throw new InvalidOperationException("Armorer UI save handler already registered.");
             }
             public void UnregisterSelectionSave() => ModSaveDataAPI.Instance.UnregisterModDataHandler(Guid);
-            public IDisposable StartEconomy(ReadOnlySpan<byte> image) => economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image);
+            public IDisposable StartEconomy(ReadOnlySpan<byte> image)
+            {
+                var options = new MediumStorageOptions { Flag = sharedFlag, Reason = ownerReason, Evidence = evidence,
+                    ExportDirectory = Path.Combine(directory, "legacy-exports") };
+                object shared = client;
+                if (shared != null) options.Shared = host => MediumSharedBoot.Start(shared, host);
+                return economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image, options);
+            }
             public void BindRecruitment() => MediumRecruitmentApi.Bind(economy.RecruitmentStock, economy.ConsumeReserved);
             public void UnbindRecruitment() => MediumRecruitmentApi.Unbind();
             public IDisposable StartRackRoute(ReadOnlySpan<byte> image) => RackRoute = new MediumRackRoute(economy, module, image, log);

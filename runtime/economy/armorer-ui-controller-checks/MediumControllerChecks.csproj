@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <!-- APIShared's friend-test identity (Properties/AssemblyInfo.cs InternalsVisibleTo) gives these checks its
+         real internal NativeStorage and save-registry engines. Not a shipped assembly. -->
+    <AssemblyName>APISharedTests</AssemblyName><PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><LangVersion>latest</LangVersion><Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation>
+    <ApiSharedDir Condition="'$(ApiSharedDir)' == ''">UNSET_APISHARED_NATIVESTORAGE_PAIR</ApiSharedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="APIShared"><HintPath>$(ApiSharedDir)/APIShared.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="APIShared.Content"><HintPath>$(ApiSharedDir)/APIShared.Content.dll</HintPath><Private>true</Private></Reference>
+    <Compile Include="Boundary.cs"/><Compile Include="Records.cs"/><Compile Include="Program.cs"/>
+    <Compile Include="../armorer-ui/MediumSharedStore.cs" Link="MediumSharedStore.cs"/>
+    <Compile Include="../armorer-ui/SharedStoreContracts.cs" Link="SharedStoreContracts.cs"/>
+    <Compile Include="../armorer-ui/MediumState.cs" Link="MediumState.cs"/>
+    <Compile Include="../armorer-ui/MediumArchive.cs" Link="MediumArchive.cs"/>
+    <Compile Include="../armorer-ui/MediumOwnerPolicy.cs" Link="MediumOwnerPolicy.cs"/>
+    <Compile Include="../armorer-ui/ArmorerSelection.cs" Link="ArmorerSelection.cs"/>
+  </ItemGroup>
+</Project>

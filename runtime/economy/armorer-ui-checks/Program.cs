@@ -8,7 +8,9 @@ internal static class Program
     private static int checks;
     private static void Check(bool result, string message)
     { if (!result) throw new Exception(message); checks++; }
-    private static void Main()
+    // Optional arguments (stage.py passes all three): --plugin <built ByzantineArmorerUI.dll>,
+    // --apishared-capable <dir with an APIShared NativeStorage pair>, --apishared-incapable <dir with APIShared 0.73.4>.
+    private static void Main(string[] args)
     {
         var store = new ArmorerSelection();
         var a = new ArmorerIdentity(100, 1); var b = new ArmorerIdentity(101, 1);
@@ -52,6 +54,14 @@ internal static class Program
         VisualChecks.Run();
         MarketChecks.Run();
         StartupChecks.Run();
+        ArchiveChecks.Run();
+        string plugin = Arg(args, "--plugin"), capable = Arg(args, "--apishared-capable"), incapable = Arg(args, "--apishared-incapable");
+        if (capable != null && incapable != null) ProbeChecks.Run(capable, incapable);
+        else Console.WriteLine("Medium capability probe checks skipped: pass --apishared-capable and --apishared-incapable.");
+        if (plugin != null) IlIsolationChecks.Run(plugin);
+        else Console.WriteLine("Medium JIT isolation checks skipped: pass --plugin <built ByzantineArmorerUI.dll>.");
     }
+    private static string Arg(string[] args, string name)
+    { int i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
     private static byte[] Corrupt(byte[] source,int offset,byte value) { var c=(byte[])source.Clone();c[offset]=value;return c; }
 }

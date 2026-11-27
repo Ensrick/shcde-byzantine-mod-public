@@ -22,7 +22,19 @@ using SHCDESE.Interop.Enums;
 
 namespace ByzantineArmorerUI
 {
-    internal sealed unsafe class MediumEconomy : IDisposable
+    // How this process keeps Medium rack stock (SHARED_STORAGE_DUAL_PATH.md). Shared == null: the private
+    // 0.2.5 economy (raw MED2 handler, capacity detours 0xC6EA0/0xC6FC0). Shared != null: APIShared
+    // NativeStorage owns capacity and stock; the factory runs MediumSharedBoot.Start.
+    internal sealed class MediumStorageOptions
+    {
+        internal bool Flag;
+        internal string Reason = "flag-off";
+        internal Func<IMediumSharedHost, ISharedMediumStore> Shared;
+        internal string ExportDirectory = "";
+        internal MediumEvidence Evidence;
+    }
+
+    internal sealed unsafe class MediumEconomy : IDisposable, IMediumSharedHost
     {
         internal readonly object Gate = typeof(EngineInterface).GetField("threadLock", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
         internal readonly MediumState State = new MediumState();
@@ -49,17 +61,30 @@ namespace ByzantineArmorerUI
             internal MediumBatch Batch;
             internal bool Completed, Picked;
             internal ushort BeforeState;
+            // Shared mode: NativeStorage refuses exchanges inside the native add-goods chain, so the
+            // cancelled native deposit is committed after the worker update returns.
+            internal int DepositSlot, DepositCount;
+            internal uint DepositGlobal;
         }
         [ThreadStatic] private static Frame current;
-        private bool warned, saveRegistered, disposed;
-        internal bool Ready { get; private set; }
+        private bool warned, saveRegistered, disposed, started;
+        private readonly MediumStorageOptions options;
+        private readonly ISharedMediumStore shared;
+        private byte[] keptRecord; // private process: a shared world held by APIShared stays passive
+        private bool warnedKept;
+        // False in a world whose Medium record this process cannot own (the economy is off there).
+        internal bool Ready => started && !(shared != null ? shared.Passive : keptRecord != null);
+        internal bool SharedMode => shared != null;
         internal bool WorldArtReady { get; set; }
         internal static bool SinglePlayer => Director.instance != null && !Director.instance.MultiplayerGame;
 
-        internal MediumEconomy(ManualLogSource logger, ArmorerSelection selection, int yield, int buy, int sell, bool tradingEnabled, IntPtr module, ReadOnlySpan<byte> image)
+        internal MediumEconomy(ManualLogSource logger, ArmorerSelection selection, int yield, int buy, int sell, bool tradingEnabled, IntPtr module, ReadOnlySpan<byte> image,
+            MediumStorageOptions storage = null)
         {
             log = logger; choices = selection; Yield = yield; BuyPrice = buy; SellPrice = sell;
             TradingEnabled = tradingEnabled;
+            options = storage ?? new MediumStorageOptions();
+            bool sharedMode = options.Shared != null;
             imageBase = module;
             EconomyNativeGuard.RequirePinnedDll(imageBase);
             // D7298 calls this wrapper with legacy sound 26 on buy/sell success.
@@ -75,8 +100,13 @@ namespace ByzantineArmorerUI
                 throw new InvalidOperationException("Installed native record layout changed.");
             // These entry points are not used by the extender's inline Armorer observations.
             CheckEntry(0x13CF30, "48895c24104889742418574154415541");
-            CheckEntry(0xC6EA0, "4c8bc14863ca4869c12c030000664283");
-            CheckEntry(0xC6FC0, "4c63c24969c02c0300006683bc082c01");
+            // Shared mode: APIShared NativeStorage owns Armory admission 0xC6EA0 and free space 0xC6FC0
+            // (develop d2c9e9f NativeStorageNativeDefinition.cs:32, :40); never detour them beside it.
+            if (!sharedMode)
+            {
+                CheckEntry(0xC6EA0, "4c8bc14863ca4869c12c030000664283");
+                CheckEntry(0xC6FC0, "4c63c24969c02c0300006683bc082c01");
+            }
             region = ScanRegion.FromModule(imageBase, "CrusaderDE.dll (Medium armor)");
             hooks = new HookTransaction(region, null, new HookTransactionOptions {
                 FailureMode = TransactionFailureMode.RollbackAndThrow,
@@ -84,9 +114,12 @@ namespace ByzantineArmorerUI
             try
             {
                 hooks.AddDetour(worker, HookTarget.FromRva(0x13CF30), (WorkerUpdate)UpdateWorker);
-                hooks.AddDetour(capacity, HookTarget.FromRva(0xC6EA0), (Capacity)CheckCapacity);
-                hooks.AddDetour(free, HookTarget.FromRva(0xC6FC0), (FreeSpace)GetFree);
-                if (!hooks.Commit().IsCompleteSuccess || !worker.IsInstalled || !capacity.IsInstalled || !free.IsInstalled)
+                if (!sharedMode)
+                {
+                    hooks.AddDetour(capacity, HookTarget.FromRva(0xC6EA0), (Capacity)CheckCapacity);
+                    hooks.AddDetour(free, HookTarget.FromRva(0xC6FC0), (FreeSpace)GetFree);
+                }
+                if (!hooks.Commit().IsCompleteSuccess || !worker.IsInstalled || (!sharedMode && (!capacity.IsInstalled || !free.IsInstalled)))
                     throw new InvalidOperationException("Medium hooks did not install together.");
                 subscriptions.Add(BuildingR3EventHooks.OnGoodsyardAddGood.Observable.Subscribe(OnAdd));
                 subscriptions.Add(UnitR3EventHooks.OnCalculateBonusYield.Observable.Subscribe(OnYield));
@@ -105,25 +138,86 @@ namespace ByzantineArmorerUI
                     // a dead carrier's load or interrupted forging follows native loss behavior.
                     lock (Gate) State.RemoveWorker((int)a.UnitId);
                 }));
-                if (!ModSaveDataAPI.Instance.RegisterModDataHandler("ByzantineMediumEconomy", _ => { lock (Gate) { PruneRacks(); return State.Save(); } },
-                    (bytes, _) => { lock (Gate) { State.LoadReplacingWorld(bytes); } }, () => { lock (Gate) State.Clear(); }))
-                    throw new InvalidOperationException("Medium economy save handler already registered.");
-                saveRegistered = true;
-                Ready = true;
-                log.LogInfo($"Medium economy ready: pinned native worker/capacity hooks; {Yield} suits/iron, native forging time, buy {BuyPrice}/sell {SellPrice}. Separate saved stock; singleplayer.");
+                if (!sharedMode)
+                {
+                    if (!ModSaveDataAPI.Instance.RegisterModDataHandler("ByzantineMediumEconomy", _ => { lock (Gate) { if (keptRecord != null) return keptRecord; PruneRacks(); return State.Save(); } },
+                        (bytes, _) => { lock (Gate) LoadPrivate(bytes); }, () => { lock (Gate) { keptRecord = null; State.Clear(); Profile("none"); } }))
+                        throw new InvalidOperationException("Medium economy save handler already registered.");
+                    saveRegistered = true;
+                }
+                else
+                {
+                    // Process-lived APIShared registrations (versioned record, critical participant, good).
+                    shared = options.Shared(this) ?? throw new InvalidOperationException("Medium shared storage was not created.");
+                    State.UseStore(shared);
+                    shared.Enable();
+                }
+                started = true;
+                if (!sharedMode)
+                    log.LogInfo($"Medium economy ready: pinned native worker/capacity hooks; {Yield} suits/iron, native forging time, buy {BuyPrice}/sell {SellPrice}. Separate saved stock; singleplayer.");
+                else
+                    log.LogInfo($"Medium economy ready: pinned native worker hook; {Yield} suits/iron, native forging time, buy {BuyPrice}/sell {SellPrice}. Rack stock and Armory capacity in APIShared NativeStorage; singleplayer.");
             }
-            catch { foreach (var s in subscriptions) s.Dispose(); hooks.Dispose(); region.Dispose(); throw; }
+            catch { shared?.Dispose(); foreach (var s in subscriptions) s.Dispose(); hooks.Dispose(); region.Dispose(); throw; }
         }
         // Startup rollback (FWP-D1-02): callbacks forward to native code first, then
         // the save handler, event subscriptions and the three native detours go.
+        // Shared mode: APIShared registrations are process-lived; the store is suspended.
         public void Dispose()
         {
-            if (disposed) return; disposed = true; Ready = false;
+            if (disposed) return; disposed = true; started = false;
             if (saveRegistered) ModSaveDataAPI.Instance.UnregisterModDataHandler("ByzantineMediumEconomy");
+            shared?.Dispose();
             foreach (var s in subscriptions) s.Dispose();
             subscriptions.Clear();
             hooks.Dispose(); region.Dispose();
         }
+        // Private process. MED2 schema 1 and empty records load exactly as in 0.2.5; a shared world follows
+        // MediumOwnerPolicy (passive while a capable APIShared may hold its stock, else its shadow).
+        private void LoadPrivate(byte[] bytes)
+        {
+            keptRecord = null;
+            if (MediumArchive.Peek(bytes) != MediumState.RecordKind.Shared)
+            {
+                State.LoadReplacingWorld(bytes);
+                Profile(bytes == null || bytes.Length == 0 ? "none" : "legacy");
+                return;
+            }
+            var capability = SharedStorageProbe.Probe();
+            var result = MediumPrivateLoad.Load(State, bytes, options.Flag, capability.Capable, false);
+            keptRecord = result.KeptRecord;
+            Profile("shared", result.Decision, "apishared=" + capability.Version + " probe=" + capability.Detail +
+                (result.Source.Length != 0 ? " shadow_sha256=" + result.Source + " " + MediumArchive.Describe(State) : ""));
+            if (keptRecord != null && !warnedKept)
+            {
+                warnedKept = true;
+                log.LogWarning("Medium economy passive in this world: its Medium armor is held by APIShared NativeStorage. Set [SharedStorage] Enabled = true to use it; this record is saved back unchanged.");
+            }
+            if (result.Decision.Action == MediumLoadAction.RestoreShadow)
+                log.LogWarning($"Medium shared world restored into private stock from its saved shadow (sha256 {result.Source}): {MediumArchive.Describe(State)}. The next save writes MED2 schema 1.");
+        }
+        // One BZSTAT profile line per load naming the stock owner and why (design requirement 4).
+        private void Profile(string record) =>
+            Profile(record, new MediumOwnerDecision(MediumStockOwner.Private, MediumLoadAction.None, options.Reason, false));
+        private void Profile(string record, MediumOwnerDecision d, string extra = "")
+        {
+            options.Evidence?.Line("profile", "subject=medium-storage owner=" + d.Owner.ToString().ToLowerInvariant() + " reason=" + d.Reason +
+                " action=" + d.Action + " record=" + record + " flag=" + options.Flag + (extra.Length != 0 ? " " + extra : ""), d.Warn);
+        }
+        // IMediumSharedHost (shared mode).
+        object IMediumSharedHost.Gate => Gate;
+        MediumState IMediumSharedHost.State => State;
+        string IMediumSharedHost.ExportDirectory => options.ExportDirectory;
+        IEnumerable<RackSpace> IMediumSharedHost.LiveArmories()
+        {
+            var racks = new List<RackSpace>();
+            foreach (int slot in GameBuildingManagerAPI.Instance.GetAllAliveBuildings()) if (Rack(slot, out var rack)) racks.Add(rack);
+            return racks;
+        }
+        bool IMediumSharedHost.CanCheckpoint() => current == null;
+        void IMediumSharedHost.Info(string line) => log.LogInfo(line);
+        void IMediumSharedHost.Warn(string line) => log.LogWarning(line);
+        void IMediumSharedHost.Evidence(string kind, string text, bool warn) => options.Evidence?.Line(kind, text + " flag=" + options.Flag, warn);
         private void CheckEntry(int rva, string expected)
         {
             var bytes = new byte[expected.Length / 2]; Marshal.Copy(IntPtr.Add(imageBase, rva), bytes, 0, bytes.Length);
@@ -208,6 +302,18 @@ namespace ByzantineArmorerUI
                 }
                 if (batch != null)
                 {
+                    // Shared mode: the native deposit cancelled in OnAdd commits now, outside the add-goods chain.
+                    if (current.DepositCount > 0 && batch.Phase == BatchPhase.Carrying && Rack(current.DepositSlot, out var target) &&
+                        target.Identity.Global == current.DepositGlobal)
+                    {
+                        int delivered = 0;
+                        while (delivered < current.DepositCount && State.Deposit(batch, target)) delivered++;
+                        if (delivered > 0)
+                        {
+                            RevealStockChange(current.DepositSlot);
+                            log.LogInfo($"Medium delivered: worker={slot} armory={target.Identity.Global} rack={State.Count(target)} carried={batch.Carried}.");
+                        }
+                    }
                     if (current.Completed) { batch.Phase = BatchPhase.Ready; log.LogInfo($"Medium batch forged: workshop={id.Global}; no Heavy credited."); }
                     if (current.Picked)
                     {
@@ -256,6 +362,14 @@ namespace ByzantineArmorerUI
                         // The native caller ignores the return value. Cancel its write; the wrapper
                         // reconciles the carried count with this committed ledger transaction.
                         e.Add = false;
+                        if (shared != null)
+                        {
+                            // APIShared refuses exchanges inside the native add-goods chain (develop d2c9e9f
+                            // NativeStorageRuntime.cs:379-381); UpdateWorker commits after the original returns.
+                            if (f.DepositSlot == 0) { f.DepositSlot = e.BuildingId; f.DepositGlobal = (uint)e.BuildingGlobalId; }
+                            if (f.DepositSlot == e.BuildingId && f.DepositGlobal == (uint)e.BuildingGlobalId) f.DepositCount++;
+                            return;
+                        }
                         if (Rack(e.BuildingId, out var rack) && rack.Identity.Global == (uint)e.BuildingGlobalId && State.Deposit(batch, rack))
                         {
                             RevealStockChange(e.BuildingId);
@@ -264,7 +378,8 @@ namespace ByzantineArmorerUI
                         return;
                     }
                 }
-                if (e.AddAmount > 0 && e.Capacity > 0 && Rack(e.BuildingId, out var live) && live.Identity.Global == (uint)e.BuildingGlobalId && State.Count(live) > 0)
+                // Private capacity owner only; in shared mode APIShared admits native goods against all stock.
+                if (shared == null && e.AddAmount > 0 && e.Capacity > 0 && Rack(e.BuildingId, out var live) && live.Identity.Global == (uint)e.BuildingGlobalId && State.Count(live) > 0)
                 {
                     if (!Building(e.BuildingId, out var building) || (int)e.Good < 0 || (int)e.Good >= 25) return;
                     int existing = (int)((uint*)((byte*)building + 0x120))[(int)e.Good];
@@ -278,7 +393,11 @@ namespace ByzantineArmorerUI
         internal bool IsTradeAvailable(out int owner, out string reason)
         {
             owner = 0;
-            if (!Ready) { reason = "Medium economy is not ready."; return false; }
+            if (!Ready)
+            {
+                reason = started ? "Medium armor in this world is held by another storage owner; see the log." : "Medium economy is not ready.";
+                return false;
+            }
             if (!SinglePlayer) { reason = "Medium trading requires singleplayer."; return false; }
             if (!TradingEnabled) { reason = "Medium trading is disabled in the mod settings."; return false; }
             if (GameData.Instance?.lastGameState == null) { reason = "No active game."; return false; }
@@ -300,6 +419,7 @@ namespace ByzantineArmorerUI
             lock (Gate)
             {
                 if (!Ready || !SinglePlayer || owner < 1 || owner > 8) return -1;
+                if (shared != null && !shared.TryActivate()) return -1;
                 PruneRacks(); return State.Total((byte)owner);
             }
         }
@@ -327,6 +447,7 @@ namespace ByzantineArmorerUI
             lock (Gate)
             {
                 if (!CanTrade(out int owner, out message)) { log.LogInfo("Medium market blocked: " + message); return false; }
+                if (shared != null) return TradeShared(buy, quantity, owner, out message);
                 PruneRacks(); var racks = new List<RackSpace>();
                 foreach (int slot in GameBuildingManagerAPI.Instance.GetAllAliveBuildings()) if (Rack(slot, out var r) && r.Identity.Owner == owner) racks.Add(r);
                 int gold = GamePlayerManagerAPI.Instance.GetPlayerGold(owner);
@@ -341,6 +462,22 @@ namespace ByzantineArmorerUI
                 log.LogInfo($"Medium market: {(buy ? "buy" : "sell")} {quantity}, player={owner}, gold={gold}, stock={State.Total((byte)owner)}.");
                 return true;
             }
+        }
+        // Shared mode: one NativeStorage batch carries the racks and the signed gold change together;
+        // this method never writes gold itself.
+        private bool TradeShared(bool buy, int quantity, int owner, out string message)
+        {
+            if (!shared.TryActivate()) { message = "Medium shared storage is not ready."; log.LogInfo("Medium market blocked: " + message); return false; }
+            var racks = new List<RackSpace>();
+            foreach (int slot in GameBuildingManagerAPI.Instance.GetAllAliveBuildings()) if (Rack(slot, out var r) && r.Identity.Owner == owner) racks.Add(r);
+            int gold = GamePlayerManagerAPI.Instance.GetPlayerGold(owner);
+            if (!State.Trade((byte)owner, buy, quantity, buy ? BuyPrice : SellPrice, ref gold, racks, out message))
+            { log.LogInfo($"Medium market rejected: {(buy ? "buy" : "sell")} {quantity}, player={owner}: {message}"); return false; }
+            foreach (var rack in racks) RevealStockChange(rack.Slot);
+            try { tradeSound(IntPtr.Zero, 26); }
+            catch (Exception ex) { log.LogError("Medium transaction committed but trade sound failed: " + ex); }
+            log.LogInfo($"Medium market: {(buy ? "buy" : "sell")} {quantity}, player={owner}, gold={GamePlayerManagerAPI.Instance.GetPlayerGold(owner)}, stock={State.Total((byte)owner)}; shared storage.");
+            return true;
         }
         private void Warn(Exception e) { if (warned) return; warned = true; try { log.LogError("Medium economy native callback: " + e); } catch { } }
         private static void RevealStockChange(int slot)

@@ -27,25 +27,39 @@ namespace ByzantineArmorerUI
         { Slot = slot; Identity = id; NativeCount = nativeCount; }
     }
 
-    // Where finished Medium suits are counted (SHARED_STORAGE_DUAL_PATH.md, stage B1). The private
-    // store is the 0.2.5 rack dictionary saved in MED2; a shared store (stage B2) will map the same
-    // calls to APIShared NativeStorage. Batches (actor progress) never move into a store.
+    // Where finished Medium suits are counted (SHARED_STORAGE_DUAL_PATH.md, stages B1/B2b). The private
+    // store is the 0.2.5 rack dictionary saved in MED2; the shared store (MediumSharedStore) maps the
+    // same calls to APIShared NativeStorage. Batches (actor progress) never move into a store.
     internal interface IMediumRackStore
     {
         int Count(RackSpace rack);
+        // Pooled Armory space left for one more Medium suit in this exact rack.
+        int Free(RackSpace rack);
         void Set(RackSpace rack, int amount);
         int Total(byte owner);
+        // One rack, no gold: a production deposit (+1) or a recruitment debit (-1).
+        bool TryChange(RackSpace rack, int delta);
+        // A planned market lot over several racks of one player. The shared store applies goldDelta in the
+        // same atomic call; the private store applies only the racks and the caller writes gold (0.2.5).
+        bool TryExchange(byte owner, IList<KeyValuePair<RackSpace, int>> plan, int goldDelta, out string reason);
     }
     internal sealed class PrivateRackStore : IMediumRackStore
     {
         internal readonly Dictionary<int, MediumRack> Racks = new Dictionary<int, MediumRack>();
         public int Count(RackSpace rack) => Racks.TryGetValue(rack.Slot, out var row) && row.Identity.Equals(rack.Identity) ? row.Count : 0;
+        public int Free(RackSpace rack) => Math.Max(0, 50 - rack.NativeCount - Count(rack));
         public int Total(byte owner) => Racks.Values.Where(r => r.Identity.Owner == owner).Sum(r => r.Count);
         public void Set(RackSpace rack, int amount)
         {
             if (!rack.Identity.Valid || rack.Slot <= 0 || amount < 0 || amount > 50) throw new InvalidDataException("Invalid Medium rack.");
             if (amount == 0) Racks.Remove(rack.Slot);
             else Racks[rack.Slot] = new MediumRack { Slot = rack.Slot, Identity = rack.Identity, Count = amount };
+        }
+        public bool TryChange(RackSpace rack, int delta) { Set(rack, Count(rack) + delta); return true; }
+        public bool TryExchange(byte owner, IList<KeyValuePair<RackSpace, int>> plan, int goldDelta, out string reason)
+        {
+            foreach (var item in plan) Set(item.Key, Count(item.Key) + item.Value);
+            reason = ""; return true;
         }
     }
 
@@ -57,7 +71,10 @@ namespace ByzantineArmorerUI
         internal readonly PrivateRackStore PrivateStore = new PrivateRackStore();
         // The private rack rows (MED2 schema 1 payload); every stock read and write goes through Store.
         internal Dictionary<int, MediumRack> Racks => PrivateStore.Racks;
-        internal IMediumRackStore Store => PrivateStore;
+        private IMediumRackStore store;
+        internal IMediumRackStore Store => store ?? PrivateStore;
+        // Shared mode only (fixed per process): stock reads and writes go to APIShared; Racks stays empty.
+        internal void UseStore(IMediumRackStore shared) { store = shared; }
         internal void Clear() { Batches.Clear(); Racks.Clear(); }
         internal void RemoveWorker(int slot)
         {
@@ -76,13 +93,14 @@ namespace ByzantineArmorerUI
             return batch;
         }
         internal int Count(RackSpace rack) => Store.Count(rack);
-        internal int Free(RackSpace rack) => Math.Max(0, 50 - rack.NativeCount - Count(rack));
+        internal int Free(RackSpace rack) => Store.Free(rack);
         internal int Total(byte owner) => Store.Total(owner);
         internal void Set(RackSpace rack, int amount) => Store.Set(rack, amount);
         internal bool Deposit(MediumBatch batch, RackSpace rack)
         {
             if (batch.Phase != BatchPhase.Carrying || batch.Carried <= 0 || batch.Workshop.Owner != rack.Identity.Owner || Free(rack) < 1) return false;
-            Set(rack, Count(rack) + 1); batch.Carried--;
+            if (!Store.TryChange(rack, 1)) return false;
+            batch.Carried--;
             return true;
         }
         internal bool Trade(byte owner, bool buy, int quantity, int price, ref int gold, IList<RackSpace> racks, out string message)
@@ -105,7 +123,8 @@ namespace ByzantineArmorerUI
                 remaining -= amount; if (remaining == 0) break;
             }
             if (remaining != 0) { message = buy ? "Not enough Armory space." : "Not enough Medium armor."; return false; }
-            foreach (var item in plan) Set(item.Key, Count(item.Key) + (buy ? item.Value : -item.Value));
+            if (!buy) for (int i = 0; i < plan.Count; i++) plan[i] = new KeyValuePair<RackSpace, int>(plan[i].Key, -plan[i].Value);
+            if (!Store.TryExchange(owner, plan, (int)(buy ? -cost : cost), out string refused)) { message = refused; return false; }
             gold = (int)(buy ? gold - cost : gold + cost);
             message = (buy ? "Bought " : "Sold ") + quantity + " Medium armor.";
             return true;
@@ -114,8 +133,8 @@ namespace ByzantineArmorerUI
         {
             if (owner < 1 || owner > 8) return false;
             foreach (var rack in racks.OrderBy(r => r.Slot))
-                if (rack.Identity.Valid && rack.Identity.Owner == owner && Count(rack) > 0)
-                { Set(rack, Count(rack) - 1); return true; }
+                if (rack.Identity.Valid && rack.Identity.Owner == owner && Count(rack) > 0 && Store.TryChange(rack, -1))
+                    return true;
             return false;
         }
         internal const int Magic = 0x3244454D, LegacySchema = 1, SharedSchema = 2;
