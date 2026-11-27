@@ -48,6 +48,8 @@ internal static class Program
         Console.WriteLine("== 3. SharedIdentityPublisher");
         PublisherChecks();
         Console.WriteLine("== 4. measured cost");
+        Check(Run(self, game, "time", a["--old"]) == 0, "capability probe startup cost measured (installed 0.73.4)");
+        Check(Run(self, game, "time", a["--new"]) == 0, "capability probe startup cost measured (develop)");
         Check(Run(self, game, "cost", a["--new"]) == 0, "APIShared registry mark cost measured");
         IdleTickCost();
         Console.WriteLine($"{(fail == 0 ? "PASS" : "FAIL")} {pass} checks passed, {fail} failed");
@@ -83,6 +85,19 @@ internal static class Program
         var logs = new List<string>();
         switch (mode)
         {
+            case "time":
+            {
+                // Startup cost of the capability probe as the plugins run it: FindLoaded + TryBind (cold, then warm).
+                var clock = Stopwatch.StartNew();
+                Assembly found = ApiSharedUnitIdentities.FindLoaded();
+                var cold = ApiSharedUnitIdentities.TryBind(found, "ByzantinePreview", PreviewVariants, logs.Add, out string coldReason);
+                double coldMs = clock.Elapsed.TotalMilliseconds;
+                clock.Restart();
+                for (int i = 0; i < 100; i++) ApiSharedUnitIdentities.TryBind(ApiSharedUnitIdentities.FindLoaded(), "ByzantinePreview", PreviewVariants, logs.Add, out _);
+                double warmMs = clock.Elapsed.TotalMilliseconds / 100;
+                Console.WriteLine($"probe against APIShared {api.GetName().Version}: cold {coldMs:0.00} ms (JIT and first reflection), warm {warmMs:0.000} ms; {(cold == null ? "refused: " + coldReason : "bound")}");
+                return 0;
+            }
             case "bind-old":
             {
                 var route = ApiSharedUnitIdentities.TryBind(api, "ByzantineUnits", UnitsVariants, logs.Add, out string reason);

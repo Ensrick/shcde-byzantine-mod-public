@@ -16,12 +16,16 @@
   [ids] built Units catalog IDs: byzantine:vanguard, byzantine:sentinel, byzantine:fire_siphoner, byzantine:cataphract, byzantine:icon_bearer, byzantine:varangian/danish_axe, byzantine:varangian/sword_shield, byzantine:varangian/one_hand_axe (match)
 == 3. SharedIdentityPublisher
 == 4. measured cost
+  [time] APIShared 0.73.4.0
+  [time] probe against APIShared 0.73.4.0: cold 5.81 ms (JIT and first reflection), warm 0.010 ms; refused: APIShared 0.73.4.0 has no ModApiClient.UnitIdentities (exact troop identities need APIShared develop d2c9e9f / 0.76.0 or newer)
+  [time] APIShared 0.76.0.0
+  [time] probe against APIShared 0.76.0.0: cold 5.21 ms (JIT and first reflection), warm 0.011 ms; bound
   [cost] APIShared 0.76.0.0
-  [cost] 16 marks: last batch 1384.9 us per mark; one tick of 16 at this size 1.12 ms
-  [cost] 256 marks: last batch 56.8 us per mark; one tick of 16 at this size 1.49 ms
-  [cost] 1024 marks: last batch 222.8 us per mark; one tick of 16 at this size 5.77 ms
-  [cost] 2048 marks: last batch 440.7 us per mark; one tick of 16 at this size 9.12 ms
-  [cost] 4096 marks: last batch 1009.3 us per mark; one tick of 16 at this size 23.79 ms
-  idle publisher tick: 10.84 ns (no request, no queue)
-  reflection call shape of one TryMark (MethodInfo.Invoke, 3 arguments, out string): 356 ns
-PASS 21 checks passed, 0 failed
+  [cost] 16 marks: last batch 1206.7 us per mark; one tick of 16 at this size 0.90 ms
+  [cost] 256 marks: last batch 59.3 us per mark; one tick of 16 at this size 1.53 ms
+  [cost] 1024 marks: last batch 194.0 us per mark; one tick of 16 at this size 5.44 ms
+  [cost] 2048 marks: last batch 511.8 us per mark; one tick of 16 at this size 9.42 ms
+  [cost] 4096 marks: last batch 1100.3 us per mark; one tick of 16 at this size 27.56 ms
+  idle publisher tick: 13.55 ns (no request, no queue)
+  reflection call shape of one TryMark (MethodInfo.Invoke, 3 arguments, out string): 428 ns
+PASS 23 checks passed, 0 failed

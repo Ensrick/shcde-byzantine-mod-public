@@ -65,6 +65,15 @@ The per-mark republish is APIShared's design (immutable published dictionaries).
 marks costs about 0.45 ms once; worth raising with the framework owners if worlds with thousands of marked units
 become normal.
 
+## Startup cost (lead question after G0 run-20261127-144413)
+
+Preview Awake rose from 1,551 ms (0.1.18.2, run-141408) to 2,075 / 1,817 ms (0.1.18.3, runs 144413 / 144633). The
+identity probe is not the cause: Awake only stores Unity's SynchronizationContext; FindLoaded + TryBind run in Start
+and cost 5.8 ms cold / 0.010 ms warm against the real 0.73.4 DLL (5.2 ms cold against develop; identity-checks
+`time` mode, .NET Framework). Preview's own startup art work was the same 744 operations in all four runs, only
+slower: metadata reads 545 -> 662 ms and DDS header reads 141 -> 251 ms (runs 141408 -> 144413). Unchanged plugins
+slowed alike (naval 688 -> 807 ms, Hospitaller 250 -> 282 ms): file I/O under tighter RAM, not code.
+
 ## Paint broker (#26, FW-26): not adopted, measured slower
 
 Both plugins must see every SetBodySprite call (each records every native paint of a renderer it tracks, so a
