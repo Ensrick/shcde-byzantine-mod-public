@@ -1,5 +1,13 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.7 PERF-02 editor tab click rows (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.6 (531e14a9); carries 0.1.77.1-0.1.77.6. The 0.1.78/0.1.79 candidates must carry all seven.
+- S1 run-20261127-172740 frame 5627 took 243.1 ms when the S1 harness clicked the Byzantine editor tab, with 8.9 ms
+  of logged Byzantine rows. The tab handler now writes `tab-click` (the whole handler, `tab=byzantine`) and
+  `tab-native` (the game's sub-mode, tab report and build-screen setup inside it) frame-phase rows; the stock tab
+  handler writes `tab-click` with `tab=stock`. Rows at 2 ms or more only. No behaviour change.
+
 ## 0.1.77.6 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.77.5 (cafbb68e); carries 0.1.77.1-0.1.77.5. The 0.1.78/0.1.79 candidates must carry all six.
