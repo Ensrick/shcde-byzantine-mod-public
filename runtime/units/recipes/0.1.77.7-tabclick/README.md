@@ -5,7 +5,7 @@ Byzantine editor tab, with only 8.9 ms of logged Byzantine rows (Preview driver-
 handler (`EditorPanel.OnByzantineClick`) is ours but had no frame-phase row; it calls the game's sub-mode change, tab
 report and `hud.SetupNewBuildScreen(20)`. Record: `../0.1.77.6-perf02e/README.md` ("PERF-02e result").
 
-Status: **staged, not installed**. Bundle `_work/perf02-tabclick-20261127/bundle` ([`new-files.json`](new-files.json)),
+Status: **installed** 2026-11-27 (receipt `runtime/abi/receipts/20261127-174318.json`); no S1 with it yet. Bundle `_work/perf02-tabclick-20261127/bundle` ([`new-files.json`](new-files.json)),
 four rows, `replaces` = the installed PERF-02e set; Preview 0.1.18.7 and Heraldry 0.1.7.2 stay:
 
 | Plugin | Version | Branch / commit | Built on | DLL | Replaces |
