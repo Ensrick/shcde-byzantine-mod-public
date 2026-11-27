@@ -1,0 +1,1504 @@
+// runtime/selftest/src/ScenarioS5Stress.cs
+//
+// PURPOSE: S5, skirmish AI/unit stress (tools/selftest/README.md "S5"). After the S0 census, at the main menu:
+//   1. Reads <run>/s5-stress-plan.json (the runner copies the committed tools/selftest/s5_stress_plan.json there),
+//      records the installed managed/native/SE file hashes (recorded, not pinned) and picks the first plan map whose
+//      real builtin header parser reports a multiplayer map with room for 1 + N players.
+//   2. Starts an ordinary skirmish through the stock in-game "Restart skirmish" entry,
+//      FRONT_Multiplayer.RestartSkirmishGame(RestartSkirmishMapInfo): human slot 1, N computer lords (distinct lord
+//      types from the plan), every other slot empty, native skirmish defaults (EngineInterface.initMultiplayerGame)
+//      with the plan's game speed and autosave 0. The stock start opens the briefing and pauses; S5 presses the
+//      briefing's own Resume handler (MainViewModel.ButtonBriefingResume). Admission: simulation running and ticking,
+//      not editor, game type 3 with SkirmishModeGame, no network game, local player 1, and exactly the N computer
+//      lords alive in slots 2..N+1.
+//   3. Records the engine's own limits (PlayState chimps/tribes/structs counts and limits, the SE unit record span)
+//      and a baseline window.
+//   4. Per plan step (500, 2000, 5000, 10000 military units in total over all players): caps the step at what the
+//      engine can represent (S5Pool), spawns the deficit with the SE dev API GameUnitManagerAPI.CreateUnitLocal around
+//      each player's lord (fewest military first; mix and tiles deterministic from the plan seed), reads every created
+//      unit back, settles, optionally runs a save + load cycle (stock pause, EditorDirector.SaveSaveGameOrMap into the
+//      run folder, the stock single-player load route, identity comparison), orders every harness unit toward a rally
+//      point near the map centre (tribe IssueMoveHereCommand; MoveToTile + r_AIState 101 only when the unit has no
+//      tribe, the installed plugins' pattern), then orders attacks on the next player's units (tribe AttackUnit) and
+//      lets the battle run. Every window records SE OnTick intervals (1 ms histogram), Director tick count, the game's
+//      own per-tick calculation time (Director.getAverageCalcTime/getHighestCalcTime after resetEngineTimer), Unity
+//      frame times, kills (SE OnUnitKilledByMelee/ByProjectile), unit creations outside harness calls, process/job
+//      memory and per-source Error/Fatal counts.
+//   5. A step ends early on a soft memory floor, a stall or the time budget (S5StopRules); no later step starts.
+//      The runner's kill floors, watchdog, job cap and timeout stay in force behind these.
+//   6. Writes <run>/s5-result.json (schema byz-s5-stress/1) after every step and at the end; BZSTAT kind=counter
+//      topic=s5-* lines; checks in result.txt.
+//
+// IMPORTANT FOR AI AGENTS:
+// - Nothing here is verified in game until a live run's result says so. Every unmeasured stage is SKIP with its reason.
+// - Spawns, orders and the save are dev/test setup authorized for S5 only; no Byzantine plugin member is touched.
+// - Native calls run under EngineInterface.threadLock; the save, the load and the skirmish start do NOT (they take the
+//   lock themselves or wait for the simulation thread).
+// - Saves go to <run>/s5-saves/, never to the game's Saves folder (the runner fails a run that changes Saves).
+//
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading;
+using R3;
+using SHCDESE.API;
+using SHCDESE.EventAPI;
+using SHCDESE.EventAPI.Units;
+using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
+using UnityEngine;
+
+namespace ByzantineSelfTest
+{
+    internal sealed unsafe class ScenarioS5Stress : IDisposable
+    {
+        internal const string PlanFile = "s5-stress-plan.json";
+        internal const string ResultFile = "s5-result.json";
+        internal const string CheckPlan = "S5 stress plan and inputs";
+        internal const string CheckStart = "S5 skirmish started with the requested computer opponents";
+        internal const string CheckLimits = "S5 native unit pool limits recorded";
+        internal const string CheckMove = "S5 mass move orders moved units";
+        internal const string CheckBattle = "S5 melee/projectile battle observed";
+        internal const string CheckProjectile = "S5 projectile kills observed";
+        internal const string CheckAiEconomy = "S5 computer lords' economy observed";
+        internal const string CheckAiRecruit = "S5 computer lords recruited military units";
+        internal const string CheckResult = "S5 machine-readable result written";
+        internal static readonly string[] Expected = { CheckPlan, CheckStart, CheckLimits, CheckMove, CheckBattle, CheckAiEconomy, CheckResult };
+        internal static string StepCheck(int target) => $"S5 step {target}: military units spawned and alive";
+        internal static string SaveCheck(int target) => $"S5 save after step {target} written";
+        internal static string LoadCheck(int target) => $"S5 load after step {target}: unit identities conserved";
+
+        private const int MaxRefusalsPerPhase = 50, MaxConsecutiveSpawnFailures = 32;
+        private const float FinishReserveSeconds = 45f;
+
+        private enum Phase
+        {
+            Plan, Start, WaitBriefing, WaitReady, Baseline, StepBegin, Spawn, Settle,
+            SavePause, Save, Load, PostLoadResume, PostLoad, MoveOrders, Move, BattleOrders, Battle, StepEnd, Final, Done
+        }
+
+        private sealed class Window
+        {
+            public string Name;
+            public float Start;
+            public string StartUtc;
+            public int StartEvents, StartDirectorTick;
+            public long Events;
+            public readonly S5Histogram Ticks = new S5Histogram();
+            public readonly S5Histogram Frames = new S5Histogram();
+            public int KillsMelee, KillsProjectile, CreatedOutside, CreatedOutsideMilitary, Deleted;
+            public double EngineAvgMs = -1, EngineMaxMs = -1;
+            public int DirectorTicks = -1;
+            public Dictionary<string, int[]> ErrorsStart;
+        }
+
+        private sealed class Census
+        {
+            public int Occupied, Alive, MilitaryAlive, HarnessAlive;
+            public readonly int[] ByState = new int[8];
+            public readonly Dictionary<int, int> Military = new Dictionary<int, int>(), Lords = new Dictionary<int, int>(), Other = new Dictionary<int, int>(), Harness = new Dictionary<int, int>();
+            public readonly Dictionary<uint, int> IdByGlobal = new Dictionary<uint, int>();
+            public readonly List<S5UnitKey> Keys = new List<S5UnitKey>();
+            public S5Obj ToObj(IList<int> players)
+            {
+                var per = new S5Obj();
+                foreach (int p in players.Concat(Military.Keys).Concat(Other.Keys).Distinct().OrderBy(x => x))
+                    per.Add(p.ToString(), new S5Obj().Add("military", Get(Military, p)).Add("lords", Get(Lords, p)).Add("other", Get(Other, p)).Add("harness", Get(Harness, p)));
+                return new S5Obj().Add("occupied_records", Occupied).Add("alive", Alive).Add("military_alive", MilitaryAlive).Add("harness_alive", HarnessAlive)
+                    .Add("by_alive_state", ByState.Select(v => (object)v).ToList()).Add("by_owner", per);
+            }
+        }
+
+        private sealed class SpawnQueue
+        {
+            public int Player, Remaining, TileIndex, OnTile, ConsecutiveFailures;
+            public List<(int X, int Y, int H)> Tiles = new List<(int, int, int)>();
+            public string StopReason;
+        }
+
+        private sealed class Ordered { public uint Global; public int Owner, TargetX, TargetY, StartDistance; }
+
+        private sealed class StepState
+        {
+            public int Index, Target, Capped, Deficit;
+            public string CapReason, StopReason, Status = "running";
+            public bool SaveLoad;
+            public S5Obj Record = new S5Obj();
+            public readonly List<S5Obj> Windows = new List<S5Obj>();
+            public readonly S5Histogram Ticks = new S5Histogram();
+            public int SpawnCalls, SpawnConfirmed, SpawnFailed, SpawnContradictions, NoTile;
+            public readonly Dictionary<int, int> SpawnedByPlayer = new Dictionary<int, int>();
+            public readonly Dictionary<string, int> SpawnedByType = new Dictionary<string, int>(StringComparer.Ordinal);
+            public int MoveTribeOrders, MoveTribeRefused, MovePluginOrders, MovePluginAccepted, MoveUnits;
+            public int AttackOrders, AttackRefused, AttackNoTribe;
+            public double MovedFraction = -1;
+            public int KillsMelee, KillsProjectile;
+            public double PeakJobGiB, PeakWsGiB, PeakPrivateGiB, MinAvailGiB = double.MaxValue, MinCommitGiB = double.MaxValue;
+        }
+
+        private readonly SelfTestRun _run;
+        private Evidence Ev => _run.Ev;
+        private readonly object _sync = new object();
+        private Phase _phase = Phase.Plan;
+        private float _phaseStart, _next;
+        private S5Plan _plan;
+        private string _planSha;
+        private int _opponents;
+        private readonly List<int> _players = new List<int>();
+        private readonly S5Obj _result = new S5Obj();
+        private readonly List<object> _stepsOut = new List<object>(), _cyclesOut = new List<object>(), _skippedOut = new List<object>();
+        private readonly List<IDisposable> _subs = new List<IDisposable>();
+        private global::FileHeader _header;
+        private string _mapPath;
+        private S5ReadyTicks _ready;
+        private bool _briefingResumed;
+        private int _briefingResumes;
+        private int _recordSpan;
+        private int _rallyX = 400, _rallyY = 400;
+        private readonly Dictionary<int, (int X, int Y)> _targets = new Dictionary<int, (int, int)>();
+        private readonly Dictionary<uint, (int Owner, int Chimp)> _harness = new Dictionary<uint, (int, int)>();
+        private Census _census;
+        private Window _window;
+        private StepState _step;
+        private int _stepIndex = -1;
+        private readonly List<SpawnQueue> _queues = new List<SpawnQueue>();
+        private int _queueCursor;
+        private readonly List<Ordered> _ordered = new List<Ordered>();
+        private readonly List<uint> _orderList = new List<uint>();
+        private int _orderCursor;
+        private readonly HashSet<int> _orderedTribes = new HashSet<int>();
+        private readonly Dictionary<int, List<int>> _enemyTargets = new Dictionary<int, List<int>>();
+        private System.Random _rng;
+        private bool _stopEscalation;
+        private string _runStopReason;
+        private readonly Dictionary<int, S5Obj> _economyBaseline = new Dictionary<int, S5Obj>();
+        private readonly Dictionary<int, int> _nonHarnessMilitaryBaseline = new Dictionary<int, int>(), _nonHarnessMilitaryMax = new Dictionary<int, int>();
+        private int _totalKillsMelee, _totalKillsProjectile;
+        private bool _firstMoveJudged;
+        private string _moveCheckStatus, _moveCheckDetail;
+        private float _nextMemory;
+        private S5Mem.Sample _runPeak;
+        private double _runPeakJobGiB, _runPeakWsGiB;
+        private bool _skipNextFrameStall;
+        private int _savePauseEvents;
+        private float _savePauseQuietSince;
+        private List<S5UnitKey> _beforeSave;
+        private int _killsAtBeforeSave;
+        private string _savePath;
+        private S5Obj _cycle;
+        private int _resumeEvents;
+        private bool _aborted;
+
+        // Simulation thread state (lock _sync).
+        private long _lastTickTs;
+        private long _events;
+        private volatile bool _harnessSpawning;
+        private int _mainThread;
+
+        internal string Progress => $"S5 {_phase}{(_step != null ? $", step {_step.Target} ({_stepIndex + 1}/{_plan?.Steps.Length})" : "")}";
+
+        internal ScenarioS5Stress(SelfTestRun run)
+        {
+            _run = run;
+            _opponents = run.Decision.S5Opponents;
+            _mainThread = Thread.CurrentThread.ManagedThreadId;
+        }
+
+        // ------------------------------------------------------------------ simulation thread
+
+        internal void OnSimTick(int tick)
+        {
+            long ts = Stopwatch.GetTimestamp();
+            lock (_sync)
+            {
+                if (_lastTickTs != 0)
+                {
+                    double ms = (ts - _lastTickTs) * 1000.0 / Stopwatch.Frequency;
+                    _window?.Ticks.Add(ms);
+                    _step?.Ticks.Add(ms);
+                }
+                _lastTickTs = ts;
+                _events++;
+                if (_window != null) _window.Events++;
+            }
+        }
+
+        private void OnCreate(UnitCreateEventArgs a)
+        {
+            if (a == null || a.Phase != EventHookPhase.Post) return;
+            bool harness = _harnessSpawning && Thread.CurrentThread.ManagedThreadId == _mainThread;
+            if (harness) return;
+            bool military = _plan != null && _plan.IsMilitary((int)a.UnitType);
+            lock (_sync)
+            {
+                if (_window == null) return;
+                _window.CreatedOutside++;
+                if (military) _window.CreatedOutsideMilitary++;
+            }
+        }
+
+        private void OnDelete(UnitDeleteEventArgs a)
+        {
+            if (a == null || a.Phase != EventHookPhase.Post) return;
+            lock (_sync) if (_window != null) _window.Deleted++;
+        }
+
+        private void OnMelee(UnitKilledByMeleeEventArgs a)
+        {
+            if (a == null || a.Phase != EventHookPhase.Post) return;
+            lock (_sync) { _totalKillsMelee++; if (_window != null) _window.KillsMelee++; }
+        }
+
+        private void OnProjectile(UnitKilledByProjectileEventArgs a)
+        {
+            if (a == null || a.Phase != EventHookPhase.Post) return;
+            lock (_sync) { _totalKillsProjectile++; if (_window != null) _window.KillsProjectile++; }
+        }
+
+        // ------------------------------------------------------------------ main thread
+
+        internal bool Tick(float now)
+        {
+            if (_phase == Phase.Done) return true;
+            try
+            {
+                if (_phase >= Phase.Baseline && _phase < Phase.Final) Watch(now);
+                if (now < _next) return false;
+                switch (_phase)
+                {
+                    case Phase.Plan: DoPlan(now); break;
+                    case Phase.Start: DoStart(now); break;
+                    case Phase.WaitBriefing: DoWaitBriefing(now); break;
+                    case Phase.WaitReady: DoWaitReady(now); break;
+                    case Phase.Baseline: DoBaseline(now); break;
+                    case Phase.StepBegin: DoStepBegin(now); break;
+                    case Phase.Spawn: DoSpawn(now); break;
+                    case Phase.Settle: DoSettle(now); break;
+                    case Phase.SavePause: DoSavePause(now); break;
+                    case Phase.Save: DoSave(now); break;
+                    case Phase.Load: DoLoad(now); break;
+                    case Phase.PostLoadResume: DoPostLoadResume(now); break;
+                    case Phase.PostLoad: DoPostLoad(now); break;
+                    case Phase.MoveOrders: DoOrders(now, attack: false); break;
+                    case Phase.Move: DoMove(now); break;
+                    case Phase.BattleOrders: DoOrders(now, attack: true); break;
+                    case Phase.Battle: DoBattle(now); break;
+                    case Phase.StepEnd: DoStepEnd(now); break;
+                    case Phase.Final: DoFinal(); break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Ev.Bz("fault", true, "topic", "s5-exception", "phase", _phase.ToString(), "error", ex.GetType().Name, "message", ex.Message);
+                Ev.Note($"S5 exception in phase {_phase}: {ex}");
+                if (_phase <= Phase.WaitReady) { Ev.Fail(CheckStart, $"exception in {_phase}: {ex.GetType().Name}: {ex.Message}"); _runStopReason = "start failed"; }
+                else _runStopReason = $"exception in {_phase}: {ex.GetType().Name}: {ex.Message}";
+                if (_step != null && _step.Status == "running") { _step.Status = "stopped-early"; _step.StopReason = _runStopReason; }
+                _stopEscalation = true;
+                if (_phase == Phase.Final) { Dispose(); WriteResult(); _phase = Phase.Done; }   // never loop on a failing finish
+                else if (_phase > Phase.WaitReady && _phase != Phase.StepEnd && _step != null) Go(Phase.StepEnd, now);
+                else { _step = null; Go(Phase.Final, now); }
+            }
+            return _phase == Phase.Done;
+        }
+
+        private void Go(Phase phase, float now, float delay = 0f)
+        {
+            _phase = phase;
+            _phaseStart = now;
+            _next = now + delay;
+        }
+
+        // ---- 1. plan, inputs, map
+
+        private void DoPlan(float now)
+        {
+            string path = Ev.PathOf(PlanFile);
+            if (!File.Exists(path)) { FailPlan($"{PlanFile} is not in the run folder (the runner copies tools/selftest/s5_stress_plan.json there)"); return; }
+            _planSha = Evidence.Sha256File(path);
+            _plan = S5Plan.Parse(File.ReadAllText(path), ChimpByName, out List<string> errors);
+            if (_plan == null) { FailPlan("plan invalid: " + string.Join("; ", errors)); return; }
+            if (_opponents < 1 || _opponents > S5Plan.MaxOpponents || _plan.AiLordTypes.Length < _opponents) { FailPlan($"opponents {_opponents} cannot be served by the plan"); return; }
+            if (_run.EngineLock == null) { FailPlan("EngineInterface.threadLock not found: S5 mutates nothing without the simulation lock"); return; }
+            foreach (int t in _plan.Steps)
+            {
+                Ev.Expect(StepCheck(t));
+                if (_plan.SaveLoadAfterSteps.Contains(t)) Ev.Expect(SaveCheck(t), LoadCheck(t));
+            }
+            _rng = new System.Random(_plan.Seed);
+            _recordSpan = GameUnitManagerAPI.Instance.GetUnitArray().Length;
+
+            string data = Path.Combine(_run.GameRoot, "Stronghold Crusader Definitive Edition_Data");
+            string managed = Evidence.Sha256File(Path.Combine(data, "Managed", "Assembly-CSharp.dll"));
+            string native = Evidence.Sha256File(Path.Combine(data, "Plugins", "x86_64", "CrusaderDE.dll"));
+            string se = Evidence.Sha256File(Path.Combine(_run.GameRoot, "BepInEx", "plugins", "000shcdese", "SHCDESE.dll"));
+            _result.Add("schema", S5ResultSummary.SchemaId).Add("run", Ev.RunId).Add("status", "running").Add("stop_reason", null)
+                .Add("harness_sha256", Ev.Sha256).Add("plan_sha256", _planSha).Add("seed", _plan.Seed).Add("opponents", _opponents)
+                .Add("inputs", new S5Obj().Add("assembly_csharp_sha256", managed).Add("crusaderde_dll_sha256", native).Add("shcdese_dll_sha256", se).Add("se_version", SelfTestRun.SeVersion()));
+
+            // Map: the first plan candidate whose real builtin header parser reports a multiplayer map with room.
+            var tried = new List<object>();
+            string maps = Path.Combine(data, "StreamingAssets", "Maps");
+            foreach (string name in _plan.MapCandidates)
+            {
+                string full = Path.GetFullPath(Path.Combine(maps, name));
+                var row = new S5Obj().Add("file", name);
+                tried.Add(row);
+                if (!File.Exists(full)) { row.Add("result", "missing"); continue; }
+                global::FileHeader h = null;
+                try { h = global::MapFileManager.Instance.GetFileInfoFromFileName(full.ToLower().Replace('/', '\\'), full, 1, false); }
+                catch (Exception ex) { row.Add("result", "parser threw " + ex.GetType().Name); continue; }
+                if (h == null) { row.Add("result", "parser returned null"); continue; }
+                row.Add("map_type", h.mapType).Add("max_players", h.maxPlayers).Add("world_size", h.world_size).Add("chimps_limit_header", h.chimps_limit)
+                    .Add("mission_map", h.missionMap).Add("skirmish_flag", h.skirmishMap);
+                string why = h.mapType != 1 ? "not a multiplayer map" : h.missionMap ? "mission map" : h.maxPlayers < _opponents + 1 ? $"max players {h.maxPlayers} < {_opponents + 1}"
+                    : h.world_size < 160 || h.world_size > 800 ? "world size " + h.world_size : null;
+                row.Add("result", why ?? "chosen");
+                if (why == null) { _header = h; _mapPath = full; break; }
+            }
+            _result.Add("map_candidates", tried);
+            if (_header == null) { FailPlan($"no plan map candidate is a builtin multiplayer map for {_opponents + 1} players"); return; }
+            string mapSha = Evidence.Sha256File(_mapPath);
+            _result.Add("map", new S5Obj().Add("file", Path.GetFileName(_mapPath)).Add("sha256", mapSha).Add("display", _header.display_filename)
+                .Add("max_players", _header.maxPlayers).Add("world_size", _header.world_size).Add("chimps_limit_header", _header.chimps_limit));
+            Ev.Pass(CheckPlan, $"plan {PlanFile} sha256 {_planSha}: steps {string.Join("/", _plan.Steps)}, save+load after {(_plan.SaveLoadAfterSteps.Length == 0 ? "none" : string.Join("/", _plan.SaveLoadAfterSteps))}, seed {_plan.Seed}; {_opponents} computer opponents; map {Path.GetFileName(_mapPath)} sha256 {mapSha} (max players {_header.maxPlayers}, world {_header.world_size}, header chimps_limit {_header.chimps_limit}); installed Assembly-CSharp {Short(managed)}, CrusaderDE.dll {Short(native)}, SHCDESE.dll {Short(se)} (recorded, not pinned)");
+            Ev.Bz("registry", false, "topic", "s5-writes", "writer", SelfTestPlugin.Guid,
+                "writes", "skirmish start (stock RestartSkirmishGame with a harness-built RestartSkirmishMapInfo; autosave 0, plan game speed); briefing Resume handler; GameUnitManagerAPI.CreateUnitLocal spawns; GameTribeManagerAPI.IssueMoveHereCommand/AttackUnit; GameUnitManagerAPI.MoveToTile + r_AIState=101 for a unit without a tribe; Director.SetPausedState around the save/load; Director.resetEngineTimer per window; save file in <run>/s5-saves; stock single-player load route",
+                "hook", "none (SE R3 events OnUnitCreate/OnUnitDelete/OnUnitKilledByMelee/OnUnitKilledByProjectile observed)");
+            Subscribe();
+            WriteResult();
+            Go(Phase.Start, now);
+        }
+
+        private void FailPlan(string why)
+        {
+            Ev.Fail(CheckPlan, why);
+            _runStopReason = "plan or inputs refused";
+            Go(Phase.Final, Time.realtimeSinceStartup);
+        }
+
+        private static int ChimpByName(string name)
+        {
+            try { return Enum.TryParse(name, false, out eChimps c) && Enum.IsDefined(typeof(eChimps), c) && c != eChimps.CHIMP_TYPE_NULL && c != eChimps.CHIMP_NUM_TYPES ? (int)c : -1; }
+            catch { return -1; }
+        }
+
+        // ---- 2. skirmish start
+
+        private void DoStart(float now)
+        {
+            var vm = ViewModelReadiness.ReadLoaded();
+            var director = global::Director.instance;
+            if (vm == null || vm.HUDIngameMenu == null || vm.FRONTMultiplayer == null || director == null || global::MapFileManager.Instance == null || global::GameData.Instance == null)
+                throw new InvalidOperationException("the frontend view model, HUD_IngameMenu, FRONT_Multiplayer, Director, MapFileManager or GameData is unavailable");
+            if (director.SimRunning || director.MultiplayerGame || GameNetworkAPI.IsMultiplayerGame())
+                throw new InvalidOperationException("S5 requires the single-player main menu with no running simulation or network game");
+            int humanColour = 1;
+            try { humanColour = global::ConfigSettings.Settings_PlayerColour + 1; } catch { }
+            var slots = S5Slots.Build(_opponents, _plan.AiLordTypes, humanColour, out string problem);
+            if (slots == null) throw new InvalidOperationException("slots: " + problem);
+            var setup = global::EngineInterface.initMultiplayerGame(true);   // native skirmish defaults (the skirmish menu's own first call)
+            if (setup == null) throw new InvalidOperationException("EngineInterface.initMultiplayerGame(true) returned no setup data");
+            string nativeDefaults = setup.ToString();
+            setup.starting_gamespeed = _plan.GameSpeed;
+            setup.autosave = 0;
+            var info = new global::CrusaderDE.HUD_IngameMenu.RestartSkirmishMapInfo { selectedHeader = _header, MPsetupData = setup };
+            for (int i = 0; i < S5Slots.Slots; i++) { info.lordTypes.Add(slots.LordTypes[i]); info.teams.Add(slots.Teams[i]); info.colours.Add(slots.Colours[i]); }
+            var lords = new List<object>();
+            for (int i = 1; i <= _opponents; i++)
+            {
+                string name = "-";
+                try { name = global::Platform_Multiplayer.MPLobbyMember.GetName(_plan.AiLordTypes[i - 1], 0, ""); } catch { }
+                lords.Add(new S5Obj().Add("slot", i + 1).Add("lord_type", _plan.AiLordTypes[i - 1]).Add("lord_full_type", slots.LordTypes[i]).Add("name", name).Add("team", slots.Teams[i]).Add("colour", slots.Colours[i]));
+            }
+            _result.Add("start", new S5Obj().Add("route", "MainViewModel.FRONTMultiplayer.RestartSkirmishGame(RestartSkirmishMapInfo) from the main menu (stock in-game Restart skirmish entry)")
+                .Add("native_defaults", nativeDefaults).Add("setup", setup.ToString()).Add("lord_types", slots.LordTypes.Select(v => (object)v).ToList())
+                .Add("teams", slots.Teams.Select(v => (object)v).ToList()).Add("colours", slots.Colours.Select(v => (object)v).ToList()).Add("computer_lords", lords)
+                .Add("native_random_seed", "not controlled (EngineInterface.StartMultiplayerGame inside the stock route)"));
+            Ev.Note($"S5 starting a skirmish on {Path.GetFileName(_mapPath)} with {_opponents} computer opponents (lord types {string.Join(",", _plan.AiLordTypes.Take(_opponents))}); setup {setup}");
+            _ready = new S5ReadyTicks(SelfTestDriver.Ticks);
+            Go(Phase.WaitBriefing, now);
+            // Main thread, no lock: the stock route takes EngineInterface.threadLock itself.
+            vm.FRONTMultiplayer.RestartSkirmishGame(info);
+        }
+
+        private void DoWaitBriefing(float now)
+        {
+            _next = now + 0.25f;
+            var vm = ViewModelReadiness.ReadLoaded();
+            var director = global::Director.instance;
+            if (now - _phaseStart > _plan.StartSeconds) throw new InvalidOperationException($"the skirmish did not reach its briefing or a running unpaused simulation within {_plan.StartSeconds:0} s ({ReadyDetail()})");
+            if (vm == null || director == null || !director.SimRunning) return;
+            if (vm.Show_HUD_Briefing)
+            {
+                vm.ButtonBriefingResume(null);   // the briefing panel's own Resume command handler
+                _briefingResumed = true;
+                _briefingResumes++;
+                Ev.Note($"S5 briefing shown {now - _phaseStart:0.0} s after the start; its Resume handler was invoked");
+                Go(Phase.WaitReady, now, 0.25f);
+                return;
+            }
+            if (!director.Paused && SelfTestDriver.Ticks > _ready.BeforeLoad + 2) { Ev.Note("S5 no briefing appeared; the simulation already runs unpaused"); Go(Phase.WaitReady, now); }
+        }
+
+        private void DoWaitReady(float now)
+        {
+            _next = now + 0.25f;
+            if (now - _phaseStart > _plan.StartSeconds) throw new InvalidOperationException($"skirmish admission not reached within {_plan.StartSeconds:0} s: {ReadyDetail()}");
+            var shown = ViewModelReadiness.ReadLoaded();
+            if (shown != null && shown.Show_HUD_Briefing && _briefingResumes < 3)
+            {
+                // The stock start opens the briefing from a post-update callback, possibly after the first ticks.
+                shown.ButtonBriefingResume(null);
+                _briefingResumes++;
+                _briefingResumed = true;
+                Ev.Note($"S5 briefing shown during admission ({now - _phaseStart:0.0} s); its Resume handler was invoked (time {_briefingResumes})");
+                return;
+            }
+            string problem = ReadyProblem();
+            if (!_ready.Observe(SelfTestDriver.Ticks, problem == null)) return;
+            var players = new List<object>();
+            var api = GamePlayerManagerAPI.Instance;
+            int[] alive;
+            lock (_run.EngineLock) alive = api.GetAlivePlayerIds();
+            for (int p = 1; p <= 8; p++)
+            {
+                int lord, keep; bool ai; int team;
+                lock (_run.EngineLock) { ai = api.IsAIPlayer(p); lord = api.GetLordUnitId(p); keep = api.GetPlayerKeepId(p); team = api.GetPlayerTeam(p); }
+                players.Add(new S5Obj().Add("player", p).Add("ai", ai).Add("alive", alive.Contains(p)).Add("lord_unit", lord).Add("keep", keep).Add("team", team));
+            }
+            string mismatch = S5Readiness.Players(_opponents, p => { lock (_run.EngineLock) return api.IsAIPlayer(p); }, p => alive.Contains(p));
+            _result.Add("players", players);
+            if (mismatch != null) throw new InvalidOperationException("player readback: " + mismatch);
+            _players.Clear();
+            for (int p = 1; p <= _opponents + 1; p++) _players.Add(p);
+            Ev.Pass(CheckStart, $"skirmish running {now - _phaseStart:0.0} s after the briefing step ({ReadyDetail()}); human player 1 and computer lords in slots 2..{_opponents + 1} alive; briefing resumed {_briefingResumed}; map {Path.GetFileName(_mapPath)}");
+            PlaceRally();
+            StartWindow("baseline", now);
+            Go(Phase.Baseline, now, (float)_plan.BaselineSeconds);
+        }
+
+        private string ReadyProblem()
+        {
+            var vm = ViewModelReadiness.ReadLoaded();
+            var director = global::Director.instance;
+            var data = global::GameData.Instance;
+            int local;
+            lock (_run.EngineLock) local = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
+            return S5Readiness.Problem(director != null && director.SimRunning, director == null || director.Paused, vm == null || vm.IsMapEditorMode,
+                data == null ? -1 : data.game_type, director != null && director.SkirmishModeGame, GameNetworkAPI.IsMultiplayerGame(), local);
+        }
+
+        private string ReadyDetail()
+        {
+            var director = global::Director.instance;
+            var data = global::GameData.Instance;
+            string p;
+            try { p = ReadyProblem() ?? "ready"; } catch (Exception ex) { p = "unreadable " + ex.GetType().Name; }
+            return $"{p}; sim={director?.SimRunning}, paused={director?.Paused}, multiplayerGame={director?.MultiplayerGame}, skirmishMode={director?.SkirmishModeGame}, game_type={(data == null ? -1 : data.game_type)}, ticks={SelfTestDriver.Ticks}";
+        }
+
+        /// <summary>The rally tile nearest the grid centre (400,400) that is walkable; one meeting point per player around it.</summary>
+        private void PlaceRally()
+        {
+            var tiles = GameTileManagerAPI.Instance;
+            bool found = false;
+            lock (_run.EngineLock)
+            {
+                for (int r = 0; r <= 60 && !found; r++)
+                    foreach (var (x, y) in Ring(400, 400, r))
+                        if (TileProblem(tiles, x, y, out _) == null) { _rallyX = x; _rallyY = y; found = true; break; }
+                for (int k = 0; k < _players.Count; k++)
+                {
+                    double a = 2 * Math.PI * k / _players.Count;
+                    int tx = _rallyX + (int)Math.Round(_plan.RallySpreadTiles * Math.Cos(a)), ty = _rallyY + (int)Math.Round(_plan.RallySpreadTiles * Math.Sin(a));
+                    if (TileProblem(tiles, tx, ty, out _) != null) { tx = _rallyX; ty = _rallyY; }
+                    _targets[_players[k]] = (tx, ty);
+                }
+            }
+            _result.Add("rally", new S5Obj().Add("found", found).Add("x", _rallyX).Add("y", _rallyY)
+                .Add("player_targets", _targets.OrderBy(kv => kv.Key).Select(kv => (object)new S5Obj().Add("player", kv.Key).Add("x", kv.Value.X).Add("y", kv.Value.Y)).ToList()));
+        }
+
+        // ---- 3. baseline and limits
+
+        private void DoBaseline(float now)
+        {
+            var c = TakeCensus();
+            EndWindow(now, c, null);
+            var ps = global::GameData.Instance?.lastGameState;
+            int chimpsLimit = ps?.chimps_limit ?? -1, chimpsCount = ps?.chimps_count ?? -1, tribesLimit = ps?.tribes_limit ?? -1, tribesCount = ps?.tribes_count ?? -1;
+            int structsLimit = ps?.structs_limit ?? -1, structsCount = ps?.structs_count ?? -1;
+            int tribeSpan = -1;
+            try { tribeSpan = GameTribeManagerAPI.Instance.GetTribeArray().Length; } catch { }
+            int ceiling = S5Pool.Ceiling(chimpsLimit, _recordSpan);
+            _result.Add("limits", new S5Obj().Add("chimps_limit", chimpsLimit).Add("chimps_count_at_baseline", chimpsCount).Add("se_unit_record_span", _recordSpan)
+                .Add("usable_unit_ceiling", ceiling).Add("occupied_records_at_baseline", c.Occupied).Add("pool_reserve_units", _plan.PoolReserveUnits)
+                .Add("tribes_limit", tribesLimit).Add("tribes_count_at_baseline", tribesCount).Add("se_tribe_record_span", tribeSpan)
+                .Add("structs_limit", structsLimit).Add("structs_count_at_baseline", structsCount)
+                .Add("note", "PlayState counts/limits are the engine's own (GameData.lastGameState); the SE span is the GameUnitManagerAPI unit array (records 1..9999). Unit records are shared by military, civilians and animals."));
+            Ev.Bz("summary", false, "topic", "s5-limits", "chimps_limit", chimpsLimit, "chimps_count", chimpsCount, "se_unit_records", _recordSpan, "usable_ceiling", ceiling,
+                "occupied", c.Occupied, "tribes_limit", tribesLimit, "tribes_count", tribesCount, "structs_limit", structsLimit);
+            if (chimpsLimit > 0 && _recordSpan > 0) Ev.Pass(CheckLimits, $"engine unit limit (PlayState.chimps_limit) {chimpsLimit}, SE unit record span {_recordSpan}, usable ceiling {ceiling}; at baseline {chimpsCount} engine-counted units, {c.Occupied} occupied records ({c.MilitaryAlive} military by the plan allowlist); tribes {tribesCount}/{tribesLimit}, structures {structsCount}/{structsLimit}");
+            else Ev.Skip(CheckLimits, $"engine limit not readable (PlayState {(ps == null ? "null" : "present")}, chimps_limit {chimpsLimit}); SE record span {_recordSpan}");
+            foreach (int p in _players)
+            {
+                _economyBaseline[p] = Economy(p, c);
+                _nonHarnessMilitaryBaseline[p] = Get(c.Military, p) - Get(c.Harness, p);
+                _nonHarnessMilitaryMax[p] = _nonHarnessMilitaryBaseline[p];
+            }
+            _result.Add("economy_baseline", EconomyObj(_economyBaseline));
+            WriteResult();
+            Go(Phase.StepBegin, now);
+        }
+
+        // ---- 4. steps
+
+        private void DoStepBegin(float now)
+        {
+            _stepIndex++;
+            if (_stepIndex >= _plan.Steps.Length) { Go(Phase.Final, now); return; }
+            int target = _plan.Steps[_stepIndex];
+            if (_stopEscalation || _run.SecondsLeft < _plan.MinStepSeconds + FinishReserveSeconds)
+            {
+                string why = _stopEscalation ? "not started: an earlier step stopped early (" + (_runStopReason ?? "see that step") + ")"
+                    : $"not started: {_run.SecondsLeft:0} s left, the step budget is {_plan.MinStepSeconds:0} s plus {FinishReserveSeconds:0} s to finish";
+                SkipStep(target, why);
+                _next = now;
+                return;
+            }
+            _step = new StepState { Index = _stepIndex, Target = target, SaveLoad = _plan.SaveLoadAfterSteps.Contains(target) };
+            _step.Record.Add("index", _stepIndex).Add("target", target).Add("started_utc", Evidence.Utc());
+            var c = TakeCensus();
+            var ps = global::GameData.Instance?.lastGameState;
+            int headroom = S5Pool.Headroom(ps?.chimps_limit ?? 0, ps?.chimps_count ?? 0, _recordSpan, c.Occupied, _plan.PoolReserveUnits);
+            _step.Capped = S5Pool.CappedTarget(target, c.MilitaryAlive, headroom, out _step.CapReason);
+            _step.Deficit = Math.Max(0, _step.Capped - c.MilitaryAlive);
+            var military = _players.ToDictionary(p => p, p => Get(c.Military, p));
+            var split = S5Allocation.Split(_step.Deficit, _players, military);
+            _step.Record.Add("military_alive_before", c.MilitaryAlive).Add("spawn_headroom", headroom).Add("capped_target", _step.Capped).Add("cap_reason", _step.CapReason)
+                .Add("deficit", _step.Deficit).Add("allocation", Counts(split));
+            if (_step.CapReason != null) Ev.Note($"S5 step {target}: {_step.CapReason}; capped at {_step.Capped}");
+            BuildQueues(split);
+            _rng = new System.Random(unchecked(_plan.Seed + 7919 * (_stepIndex + 1) + 31 * _opponents));
+            StartWindow("spawn", now);
+            Go(Phase.Spawn, now);
+        }
+
+        private void SkipStep(int target, string why)
+        {
+            Ev.Skip(StepCheck(target), why);
+            if (_plan.SaveLoadAfterSteps.Contains(target)) { Ev.Skip(SaveCheck(target), why); Ev.Skip(LoadCheck(target), why); }
+            _skippedOut.Add(new S5Obj().Add("target", target).Add("status", "skipped").Add("reason", why));
+            Ev.Bz("counter", false, "topic", "s5-step", "target", target, "status", "skipped", "reason", why);
+        }
+
+        private void BuildQueues(Dictionary<int, int> split)
+        {
+            _queues.Clear();
+            _queueCursor = 0;
+            var tiles = GameTileManagerAPI.Instance;
+            var units = GameUnitManagerAPI.Instance;
+            var players = GamePlayerManagerAPI.Instance;
+            lock (_run.EngineLock)
+                foreach (var kv in split.OrderBy(k => k.Key))
+                {
+                    if (kv.Value <= 0) continue;
+                    var q = new SpawnQueue { Player = kv.Key, Remaining = kv.Value };
+                    int cx = -1, cy = -1;
+                    int lord = players.GetLordUnitId(kv.Key);
+                    if (lord > 0 && units.IsValidId(lord) && units.TryGetUnitById(lord, out GameUnit* g) && g != null && g->r_AliveState != AliveState.None)
+                    { cx = g->r_CurrentTilePositionX; cy = g->r_CurrentTilePositionY; }
+                    else { var k = players.GetPlayerKeepPosition(kv.Key); cx = k.X; cy = k.Y; }
+                    if (cx <= 0 || cy <= 0) { q.StopReason = "no lord or keep position"; _queues.Add(q); continue; }
+                    int need = (kv.Value + _plan.MaxUnitsPerSpawnTile - 1) / _plan.MaxUnitsPerSpawnTile;
+                    for (int r = 3; r <= _plan.SpawnRadiusTiles && q.Tiles.Count < need; r++)
+                        foreach (var (x, y) in Ring(cx, cy, r))
+                        {
+                            if (TileProblem(tiles, x, y, out int h) == null) q.Tiles.Add((x, y, h));
+                            if (q.Tiles.Count >= need) break;
+                        }
+                    if (q.Tiles.Count == 0) q.StopReason = "no walkable free tile within the spawn radius";
+                    _queues.Add(q);
+                }
+        }
+
+        private void DoSpawn(float now)
+        {
+            double budget = _plan.MinStepSeconds - _plan.SettleSeconds - _plan.MoveSeconds - _plan.BattleSeconds;
+            bool timeUp = now - _phaseStart > budget;
+            int done = 0;
+            var units = GameUnitManagerAPI.Instance;
+            lock (_run.EngineLock)
+            {
+                while (!timeUp && done < _plan.SpawnPerFrame)
+                {
+                    var q = NextQueue();
+                    if (q == null) break;
+                    if (q.TileIndex >= q.Tiles.Count) { q.StopReason = q.StopReason ?? "spawn tiles used up"; _step.NoTile += q.Remaining; q.Remaining = 0; continue; }
+                    var tile = q.Tiles[q.TileIndex];
+                    int chimp = _plan.SpawnMix[_rng.Next(_plan.SpawnMix.Length)];
+                    long ret;
+                    _harnessSpawning = true;
+                    try { ret = units.CreateUnitLocal(q.Player, q.Player, tile.X, tile.Y, tile.H, (eChimps)chimp); }
+                    finally { _harnessSpawning = false; }
+                    _step.SpawnCalls++;
+                    done++;
+                    if (++q.OnTile >= _plan.MaxUnitsPerSpawnTile) { q.OnTile = 0; q.TileIndex++; }
+                    int id = ret > 0 && ret <= _recordSpan ? (int)ret : 0;
+                    if (id > 0 && units.TryGetUnitById(id, out GameUnit* g) && g != null && g->r_AliveState != AliveState.None)
+                    {
+                        if (g->r_ControllableForPlayerId != q.Player || (int)g->r_UnitChimp != chimp)
+                        {
+                            _step.SpawnContradictions++;
+                            if (_step.SpawnContradictions <= 5) Ev.Note($"S5 spawn contradiction: CreateUnitLocal returned {ret} but the record reads owner {g->r_ControllableForPlayerId} chimp {g->r_UnitChimp} (asked player {q.Player} {(eChimps)chimp})");
+                            q.ConsecutiveFailures++;
+                        }
+                        else
+                        {
+                            _step.SpawnConfirmed++;
+                            _harness[g->r_GlobalId] = (q.Player, chimp);
+                            _step.SpawnedByPlayer[q.Player] = Get(_step.SpawnedByPlayer, q.Player) + 1;
+                            string key = ((eChimps)chimp).ToString();
+                            _step.SpawnedByType[key] = _step.SpawnedByType.TryGetValue(key, out int n) ? n + 1 : 1;
+                            q.Remaining--;
+                            q.ConsecutiveFailures = 0;
+                        }
+                    }
+                    else
+                    {
+                        _step.SpawnFailed++;
+                        if (_step.SpawnFailed <= 5) Ev.Note($"S5 spawn refused: CreateUnitLocal({q.Player}, {tile.X},{tile.Y}, {(eChimps)chimp}) returned {ret} (no live unit record)");
+                        q.ConsecutiveFailures++;
+                    }
+                    if (q.ConsecutiveFailures >= MaxConsecutiveSpawnFailures) { q.StopReason = $"{MaxConsecutiveSpawnFailures} consecutive spawns refused or contradicted"; q.Remaining = 0; }
+                }
+            }
+            if (timeUp || NextQueue() == null)
+            {
+                if (timeUp && _queues.Any(q => q.Remaining > 0))
+                    foreach (var q in _queues.Where(q => q.Remaining > 0)) q.StopReason = q.StopReason ?? $"spawn time budget {budget:0} s used up";
+                var c = TakeCensus();
+                EndWindow(now, c, null);
+                _step.Record.Add("spawn", new S5Obj().Add("calls", _step.SpawnCalls).Add("confirmed", _step.SpawnConfirmed).Add("failed", _step.SpawnFailed)
+                    .Add("contradictions", _step.SpawnContradictions).Add("no_tile", _step.NoTile).Add("seconds", Math.Round(now - _phaseStart, 2))
+                    .Add("by_player", Counts(_step.SpawnedByPlayer)).Add("by_type", Counts(_step.SpawnedByType))
+                    .Add("queues", _queues.Select(q => (object)new S5Obj().Add("player", q.Player).Add("left", q.Remaining).Add("tiles", q.Tiles.Count).Add("stop", q.StopReason)).ToList()));
+                _step.Record.Add("census_after_spawn", c.ToObj(_players));
+                JudgeStep(c);
+                StartWindow("settle", now);
+                Go(Phase.Settle, now, (float)_plan.SettleSeconds);
+            }
+        }
+
+        private SpawnQueue NextQueue()
+        {
+            for (int i = 0; i < _queues.Count; i++)
+            {
+                var q = _queues[(_queueCursor + i) % _queues.Count];
+                if (q.Remaining > 0 && q.StopReason == null) { _queueCursor = (_queueCursor + i + 1) % _queues.Count; return q; }
+            }
+            return null;
+        }
+
+        private void JudgeStep(Census c)
+        {
+            string name = StepCheck(_step.Target);
+            string detail = $"military alive {c.MilitaryAlive} (plan allowlist, all players) after spawning; capped target {_step.Capped}{(_step.CapReason != null ? " (" + _step.CapReason + ")" : "")}; spawn calls {_step.SpawnCalls}, confirmed {_step.SpawnConfirmed}, refused {_step.SpawnFailed}, no tile {_step.NoTile}; harness units alive {c.HarnessAlive}; occupied records {c.Occupied}";
+            if (_step.SpawnContradictions > 0) Ev.Fail(name, $"{_step.SpawnContradictions} spawn call(s) returned a record with another owner or type; " + detail);
+            else if (c.MilitaryAlive >= _step.Capped) Ev.Pass(name, detail);
+            else
+            {
+                var stops = _queues.Where(q => q.StopReason != null).Select(q => $"player {q.Player}: {q.StopReason}").ToList();
+                Ev.Skip(name, "target not reached: " + detail + (stops.Count > 0 ? "; " + string.Join("; ", stops) : ""));
+            }
+        }
+
+        private void DoSettle(float now)
+        {
+            var c = TakeCensus();
+            EndWindow(now, c, null);
+            _step.Record.Add("census_after_settle", c.ToObj(_players));
+            if (_step.SaveLoad)
+            {
+                if (_run.SecondsLeft < _plan.PostLoadSeconds + 180 + FinishReserveSeconds)
+                {
+                    string why = $"not attempted: {_run.SecondsLeft:0} s left";
+                    Ev.Skip(SaveCheck(_step.Target), why); Ev.Skip(LoadCheck(_step.Target), why);
+                    _cyclesOut.Add(new S5Obj().Add("after_step", _step.Target).Add("status", "skipped").Add("reason", why));
+                }
+                else
+                {
+                    _cycle = new S5Obj().Add("after_step", _step.Target);
+                    global::Director.instance.SetPausedState(true);   // the stock pause; the in-game save request pauses the same way (KeyManager Save)
+                    _savePauseEvents = SelfTestDriver.Ticks;
+                    _savePauseQuietSince = now;
+                    Go(Phase.SavePause, now, 0.1f);
+                    return;
+                }
+            }
+            Go(Phase.MoveOrders, now);
+        }
+
+        // ---- save + load
+
+        private void DoSavePause(float now)
+        {
+            _next = now + 0.1f;
+            if (SelfTestDriver.Ticks != _savePauseEvents) { _savePauseEvents = SelfTestDriver.Ticks; _savePauseQuietSince = now; }
+            if (now - _phaseStart > 10f)
+            {
+                global::Director.instance.SetPausedState(false);
+                SaveLoadSkipped("the simulation did not stop ticking within 10 s of the pause", true);
+                return;
+            }
+            if (now - _savePauseQuietSince < 0.5f || !global::Director.instance.Paused) return;
+            var c = TakeCensus();
+            _beforeSave = new List<S5UnitKey>(c.Keys);
+            lock (_sync) _killsAtBeforeSave = _totalKillsMelee + _totalKillsProjectile;
+            _cycle.Add("before", c.ToObj(_players)).Add("economy_before", EconomyObj(_players.ToDictionary(p => p, p => Economy(p, c))));
+            Go(Phase.Save, now);
+        }
+
+        private void DoSave(float now)
+        {
+            string dir = Path.Combine(_run.Decision.RunDir, "s5-saves");
+            Directory.CreateDirectory(dir);
+            _savePath = Path.Combine(dir, $"s5-after-step-{_step.Target}.sav");
+            var sw = Stopwatch.StartNew();
+            string error = null;
+            DateTime started = DateTime.UtcNow;
+            try { global::EditorDirector.instance.SaveSaveGameOrMap(_savePath, ""); }   // the in-game save's own call (HUD_IngameMenu Save), path in the run folder
+            catch (Exception ex) { error = ex.GetType().Name + ": " + ex.Message; }
+            sw.Stop();
+            _skipNextFrameStall = true;
+            var fi = new FileInfo(_savePath);
+            bool ok = error == null && fi.Exists && fi.Length > 0 && fi.LastWriteTimeUtc >= started.AddSeconds(-2);
+            _cycle.Add("save", new S5Obj().Add("path", _savePath).Add("ok", ok).Add("ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1)).Add("bytes", fi.Exists ? fi.Length : 0).Add("error", error));
+            Ev.Bz("counter", !ok, "topic", "s5-save", "after_step", _step.Target, "ok", ok, "ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1), "bytes", fi.Exists ? fi.Length : 0);
+            if (!ok)
+            {
+                Ev.Fail(SaveCheck(_step.Target), $"EditorDirector.SaveSaveGameOrMap({_savePath}) {(error != null ? "threw " + error : "wrote no new file")} in {sw.Elapsed.TotalMilliseconds:0} ms");
+                global::Director.instance.SetPausedState(false);
+                SaveLoadSkipped("the save was not written", false);
+                return;
+            }
+            Ev.Pass(SaveCheck(_step.Target), $"{fi.Length} bytes in {sw.Elapsed.TotalMilliseconds:0} ms at {_savePath} (paused; {_beforeSave.Count} live units read right before)");
+            Go(Phase.Load, now);
+        }
+
+        private void DoLoad(float now)
+        {
+            var director = global::Director.instance;
+            if (director.MultiplayerGame)
+            {
+                director.SetPausedState(false);
+                SaveLoadSkipped("Director.MultiplayerGame is true: the single-player load route (KeyManager/HUD_IngameMenu Load) is not available", false);
+                return;
+            }
+            var header = global::MapFileManager.Instance.GetFileInfoFromFileName(_savePath, _savePath, 0, false);
+            if (header == null)
+            {
+                director.SetPausedState(false);
+                Ev.Fail(LoadCheck(_step.Target), "the real header parser returned no header for the written save");
+                SaveLoadSkipped(null, false);
+                return;
+            }
+            int eventsBefore = SelfTestDriver.Ticks;
+            var sw = Stopwatch.StartNew();
+            string error = null;
+            // The stock in-game Load (KeyManager / HUD_IngameMenu Normal): unpause, stop the simulation, clear the game
+            // members, load, then the delayed objective panel. Main thread, no lock held.
+            try
+            {
+                director.SetPausedState(false);
+                global::EditorDirector.instance.stopGameSim();
+                global::Platform_Multiplayer.Instance.gameMembers = null;
+                global::EditorDirector.instance.loadSaveGame(header.filePath, header.standAlone_filename, header);
+                global::CrusaderDE.MainViewModel.Instance.InitObjectiveGoodsPanelDelayed();
+            }
+            catch (Exception ex) { error = ex.GetType().Name + ": " + ex.Message; }
+            sw.Stop();
+            _skipNextFrameStall = true;
+            bool running = director.SimRunning;
+            if (running) director.SetPausedState(true);   // hold the loaded state still for the identity read
+            int ticksDuringLoad = SelfTestDriver.Ticks - eventsBefore;
+            _cycle.Add("load", new S5Obj().Add("ok", error == null && running).Add("ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1)).Add("error", error)
+                .Add("sim_running_after", running).Add("ontick_events_during_load", ticksDuringLoad).Add("route", "SetPausedState(false); stopGameSim; gameMembers=null; loadSaveGame; InitObjectiveGoodsPanelDelayed"));
+            Ev.Bz("counter", !running, "topic", "s5-load", "after_step", _step.Target, "ok", error == null && running, "ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1), "ticks_during_load", ticksDuringLoad);
+            if (error != null || !running)
+            {
+                Ev.Fail(LoadCheck(_step.Target), $"the stock load route {(error != null ? "threw " + error : "returned without a running simulation (loadSaveGame returns silently when the native load fails)")} after {sw.Elapsed.TotalMilliseconds:0} ms");
+                _cyclesOut.Add(_cycle);
+                _cycle = null;
+                _runStopReason = "load failed: no running game to continue";
+                _step.Status = "stopped-early"; _step.StopReason = _runStopReason;
+                _stopEscalation = true;
+                Go(Phase.StepEnd, now);
+                return;
+            }
+            Go(Phase.PostLoadResume, now, 0.25f);
+        }
+
+        private void DoPostLoadResume(float now)
+        {
+            var c = TakeCensus();
+            int deaths;
+            lock (_sync) deaths = _totalKillsMelee + _totalKillsProjectile - _killsAtBeforeSave;
+            var cons = S5Conservation.Compare(_beforeSave, c.Keys, deaths);
+            string problem = ReadyProblemIgnoringPause(out string detail);
+            _cycle.Add("after", c.ToObj(_players)).Add("economy_after", EconomyObj(_players.ToDictionary(p => p, p => Economy(p, c))))
+                .Add("kills_between_reads", deaths).Add("conservation", cons.ToObj()).Add("readiness_after_load", problem ?? "ready").Add("ready_detail", detail);
+            string name = LoadCheck(_step.Target);
+            object loadMs = _cycle.Get("load") is S5Obj l ? l.Get("ms") : "-";
+            string d = $"{cons.Before} live units before the save, {cons.After} after the load: missing {cons.Missing}, extra {cons.Extra}, owner/type changed {cons.Changed}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}" + (cons.Examples.Count > 0 ? "; e.g. " + string.Join(", ", cons.Examples.Take(5)) : "");
+            if (cons.Verdict == S5ConservationVerdict.Mismatch || problem != null) Ev.Fail(name, d);
+            else Ev.Pass(name, (cons.Verdict == S5ConservationVerdict.Exact ? "identical global ids, owners and types; " : "every difference is a missing unit within the observed kill events; ") + d);
+            global::Director.instance.SetPausedState(false);
+            _resumeEvents = SelfTestDriver.Ticks;
+            Go(Phase.PostLoad, now, 0.25f);
+        }
+
+        private string ReadyProblemIgnoringPause(out string detail)
+        {
+            var director = global::Director.instance;
+            var vm = ViewModelReadiness.ReadLoaded();
+            var data = global::GameData.Instance;
+            int local;
+            lock (_run.EngineLock) local = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
+            int[] alive;
+            lock (_run.EngineLock) alive = GamePlayerManagerAPI.Instance.GetAlivePlayerIds();
+            detail = $"sim={director?.SimRunning}, multiplayerGame={director?.MultiplayerGame}, skirmishMode={director?.SkirmishModeGame}, game_type={(data == null ? -1 : data.game_type)}, local={local}, alive players {string.Join(",", alive)}";
+            string p = S5Readiness.Problem(director != null && director.SimRunning, false, vm == null || vm.IsMapEditorMode, data == null ? -1 : data.game_type,
+                director != null && director.SkirmishModeGame, GameNetworkAPI.IsMultiplayerGame(), local);
+            string players = S5Readiness.Players(_opponents, x => { lock (_run.EngineLock) return GamePlayerManagerAPI.Instance.IsAIPlayer(x); }, x => alive.Contains(x));
+            return p == null && players == null ? null : string.Join("; ", new[] { p, players }.Where(s => s != null));
+        }
+
+        private void DoPostLoad(float now)
+        {
+            _next = now + 0.25f;
+            if (_window == null)
+            {
+                if (SelfTestDriver.Ticks >= _resumeEvents + 2)
+                {
+                    _cycle.Add("resume_seconds", Math.Round(now - _phaseStart, 2));
+                    StartWindow("post-load", now);
+                    _phaseStart = now;
+                    _next = now + (float)_plan.PostLoadSeconds;
+                }
+                else if (now - _phaseStart > 15f)
+                {
+                    _cycle.Add("resume_seconds", null);
+                    _runStopReason = "the loaded game did not tick within 15 s of resuming";
+                    _step.Status = "stopped-early"; _step.StopReason = _runStopReason;
+                    _stopEscalation = true;
+                    _cyclesOut.Add(_cycle); _cycle = null;
+                    Go(Phase.StepEnd, now);
+                }
+                return;
+            }
+            var c = TakeCensus();
+            EndWindow(now, c, null);
+            _cyclesOut.Add(_cycle);
+            _cycle = null;
+            WriteResult();
+            Go(Phase.MoveOrders, now);
+        }
+
+        private void SaveLoadSkipped(string why, bool skipBoth)
+        {
+            if (why != null && skipBoth) { Ev.Skip(SaveCheck(_step.Target), why); Ev.Skip(LoadCheck(_step.Target), why); }
+            else if (why != null) Ev.Skip(LoadCheck(_step.Target), why);
+            _cycle?.Add("status", "skipped").Add("reason", why);
+            if (_cycle != null) _cyclesOut.Add(_cycle);
+            _cycle = null;
+            Go(Phase.MoveOrders, Time.realtimeSinceStartup);
+        }
+
+        // ---- mass move and battle
+
+        private void DoOrders(float now, bool attack)
+        {
+            if (_orderCursor == 0 && _orderList.Count == 0)
+            {
+                var c = TakeCensus();
+                _census = c;
+                _orderedTribes.Clear();
+                if (!attack) _ordered.Clear();
+                _orderList.AddRange(_harness.Keys.Where(g => c.IdByGlobal.ContainsKey(g)).OrderBy(g => _harness[g].Owner).ThenBy(g => g));
+                _enemyTargets.Clear();
+                if (attack)
+                    foreach (int p in _players)
+                        _enemyTargets[p] = _harness.Where(kv => kv.Value.Owner == p && c.IdByGlobal.ContainsKey(kv.Key)).OrderBy(kv => kv.Key).Select(kv => c.IdByGlobal[kv.Key]).ToList();
+                StartWindow(attack ? "battle-orders" : "move-orders", now);
+            }
+            int refusedLimit = MaxRefusalsPerPhase;
+            var units = GameUnitManagerAPI.Instance;
+            var tribes = GameTribeManagerAPI.Instance;
+            lock (_run.EngineLock)
+            {
+                int n = 0;
+                while (_orderCursor < _orderList.Count && n < _plan.OrdersPerFrame)
+                {
+                    uint global = _orderList[_orderCursor++];
+                    n++;
+                    if (!_census.IdByGlobal.TryGetValue(global, out int id) || !units.TryGetUnitById(id, out GameUnit* g) || g == null || g->r_GlobalId != global || g->r_AliveState != AliveState.IsAlive) continue;
+                    int owner = g->r_ControllableForPlayerId;
+                    int tribe = g->r_TribeId;
+                    bool tribeOk = tribes.IsValidId(tribe) && tribes.IsValid(tribe) && tribes.GetOwner(tribe) == owner;
+                    if (!attack)
+                    {
+                        var t = _targets.TryGetValue(owner, out var tt) ? tt : (_rallyX, _rallyY);
+                        _ordered.Add(new Ordered { Global = global, Owner = owner, TargetX = t.Item1, TargetY = t.Item2, StartDistance = Chebyshev(g->r_CurrentTilePositionX, g->r_CurrentTilePositionY, t.Item1, t.Item2) });
+                        _step.MoveUnits++;
+                        if (tribeOk)
+                        {
+                            if (!_orderedTribes.Add(tribe)) continue;
+                            if (_step.MoveTribeRefused >= refusedLimit) continue;
+                            if (tribes.IssueMoveHereCommand(tribe, t.Item1, t.Item2)) _step.MoveTribeOrders++;
+                            else _step.MoveTribeRefused++;
+                        }
+                        else
+                        {
+                            units.MoveToTile(id, t.Item1, t.Item2, 0);
+                            _step.MovePluginOrders++;
+                            bool accepted = g->r_TargetTilePositionX2 == t.Item1 && g->r_TargetTilePositionY2 == t.Item2 && (g->r_PathPlanStateBitFlags & 2) != 0 && g->r_PathPlanLength > 0;
+                            if (accepted) { g->r_AIState = 101; _step.MovePluginAccepted++; }
+                        }
+                    }
+                    else
+                    {
+                        if (!tribeOk) { _step.AttackNoTribe++; continue; }
+                        if (!_orderedTribes.Add(tribe) || _step.AttackRefused >= refusedLimit) continue;
+                        int target = AttackTarget(owner, global);
+                        if (target <= 0) continue;
+                        if (tribes.AttackUnit(tribe, target)) _step.AttackOrders++;
+                        else _step.AttackRefused++;
+                    }
+                }
+            }
+            if (_orderCursor < _orderList.Count) return;
+            _orderList.Clear();
+            _orderCursor = 0;
+            EndWindow(now, null, null);
+            if (!attack)
+            {
+                _step.Record.Add("move_orders", new S5Obj().Add("units", _step.MoveUnits).Add("tribe_orders", _step.MoveTribeOrders).Add("tribe_refused", _step.MoveTribeRefused)
+                    .Add("plugin_route_orders", _step.MovePluginOrders).Add("plugin_route_accepted", _step.MovePluginAccepted).Add("seconds", Math.Round(now - _phaseStart, 2)));
+                StartWindow("move", now);
+                Go(Phase.Move, now, (float)_plan.MoveSeconds);
+            }
+            else
+            {
+                _step.Record.Add("attack_orders", new S5Obj().Add("tribe_orders", _step.AttackOrders).Add("refused", _step.AttackRefused).Add("units_without_tribe", _step.AttackNoTribe));
+                StartWindow("battle", now);
+                Go(Phase.Battle, now, (float)_plan.BattleSeconds);
+            }
+        }
+
+        /// <summary>A live harness unit of the next player in the cycle (index-paired), else any of that player's live military.</summary>
+        private int AttackTarget(int owner, uint global)
+        {
+            int k = _players.IndexOf(owner);
+            if (k < 0 || _players.Count < 2) return 0;
+            int enemy = _players[(k + 1) % _players.Count];
+            if (!_enemyTargets.TryGetValue(enemy, out List<int> candidates) || candidates.Count == 0) return 0;
+            return candidates[(int)(global % (uint)candidates.Count)];
+        }
+
+        private void DoMove(float now)
+        {
+            var c = TakeCensus();
+            var units = GameUnitManagerAPI.Instance;
+            int alive = 0, moved = 0, arrived = 0;
+            lock (_run.EngineLock)
+                foreach (var o in _ordered)
+                {
+                    if (!c.IdByGlobal.TryGetValue(o.Global, out int id) || !units.TryGetUnitById(id, out GameUnit* g) || g == null) continue;
+                    alive++;
+                    int d = Chebyshev(g->r_CurrentTilePositionX, g->r_CurrentTilePositionY, o.TargetX, o.TargetY);
+                    if (d == 0) arrived++;
+                    if (d == 0 || o.StartDistance - d >= _plan.MoveProgressTiles) moved++;
+                }
+            _step.MovedFraction = alive == 0 ? -1 : (double)moved / alive;
+            EndWindow(now, c, null);
+            _step.Record.Add("movement", new S5Obj().Add("ordered_alive", alive).Add("moved", moved).Add("arrived", arrived).Add("moved_fraction", _step.MovedFraction < 0 ? (object)null : Math.Round(_step.MovedFraction, 4))
+                .Add("rule", $"moved = arrived or at least {_plan.MoveProgressTiles} tiles (Chebyshev) closer to its target after {_plan.MoveSeconds:0} s"));
+            Ev.Measure($"S5 step {_step.Target} movement", $"{moved} of {alive} ordered live harness units moved ({(_step.MovedFraction < 0 ? "-" : (_step.MovedFraction * 100).ToString("0.0"))} %), {arrived} arrived; orders: {_step.MoveTribeOrders} tribe ({_step.MoveTribeRefused} refused), {_step.MovePluginOrders} plugin-route ({_step.MovePluginAccepted} accepted)");
+            if (!_firstMoveJudged && (_step.MoveTribeOrders + _step.MovePluginAccepted) > 0)
+            {
+                _firstMoveJudged = true;
+                string d = $"step {_step.Target}: {moved} of {alive} ordered units moved within {_plan.MoveSeconds:0} s (pass fraction {_plan.MovePassFraction:0.##}); later steps are MEASURE lines (stress outcome)";
+                _moveCheckStatus = _step.MovedFraction >= _plan.MovePassFraction ? "PASS" : "FAIL";
+                _moveCheckDetail = d;
+            }
+            Go(Phase.BattleOrders, now);
+        }
+
+        private void DoBattle(float now)
+        {
+            var c = TakeCensus();
+            EndWindow(now, c, null);
+            _step.Record.Add("census_after_battle", c.ToObj(_players));
+            Go(Phase.StepEnd, now);
+        }
+
+        private void DoStepEnd(float now)
+        {
+            if (_window != null) EndWindow(now, TakeCensus(), null);
+            if (_step.Status == "running") _step.Status = "completed";
+            lock (_sync) { _step.KillsMelee = _step.Windows.Sum(w => (int)(w.Get("kills_melee") ?? 0)); _step.KillsProjectile = _step.Windows.Sum(w => (int)(w.Get("kills_projectile") ?? 0)); }
+            _step.Record.Add("status", _step.Status).Add("stop_reason", _step.StopReason)
+                .Add("battle", new S5Obj().Add("kills_melee", _step.KillsMelee).Add("kills_projectile", _step.KillsProjectile))
+                .Add("tick_interval", _step.Ticks.ToObj())
+                .Add("memory", new S5Obj().Add("peak_job_commit_gib", Round(_step.PeakJobGiB)).Add("peak_working_set_gib", Round(_step.PeakWsGiB)).Add("peak_private_gib", Round(_step.PeakPrivateGiB))
+                    .Add("min_available_physical_gib", _step.MinAvailGiB == double.MaxValue ? (object)null : Round(_step.MinAvailGiB))
+                    .Add("min_commit_headroom_gib", _step.MinCommitGiB == double.MaxValue ? (object)null : Round(_step.MinCommitGiB)))
+                .Add("windows", _step.Windows.Cast<object>().ToList()).Add("ended_utc", Evidence.Utc());
+            _stepsOut.Add(_step.Record);
+            Ev.Bz("counter", _step.Status != "completed", "topic", "s5-step", "target", _step.Target, "capped", _step.Capped, "status", _step.Status, "stop", _step.StopReason ?? "-",
+                "spawned", _step.SpawnConfirmed, "refused", _step.SpawnFailed, "kills_melee", _step.KillsMelee, "kills_projectile", _step.KillsProjectile,
+                "tick_p50_ms", _step.Ticks.Percentile(0.5), "tick_p99_ms", _step.Ticks.Percentile(0.99), "tick_max_ms", Math.Round(_step.Ticks.Max, 1),
+                "peak_job_gib", Round(_step.PeakJobGiB), "peak_ws_gib", Round(_step.PeakWsGiB));
+            Ev.Measure($"S5 step {_step.Target}", $"status {_step.Status}{(_step.StopReason != null ? " (" + _step.StopReason + ")" : "")}; capped {_step.Capped}; OnTick interval p50 {_step.Ticks.Percentile(0.5):0} / p90 {_step.Ticks.Percentile(0.9):0} / p99 {_step.Ticks.Percentile(0.99):0} / max {_step.Ticks.Max:0} ms over {_step.Ticks.Count} intervals; kills melee {_step.KillsMelee}, projectile {_step.KillsProjectile}; peak job commit {_step.PeakJobGiB:0.00} GiB, working set {_step.PeakWsGiB:0.00} GiB");
+            if (_step.Status != "completed" && !_stopEscalation) _stopEscalation = true;
+            if (_step.Status != "completed" && _runStopReason == null) _runStopReason = _step.StopReason;
+            if (_step.SaveLoad && _cycle != null) { _cyclesOut.Add(_cycle); _cycle = null; }
+            _step = null;
+            WriteResult();
+            Go(Phase.StepBegin, now);
+        }
+
+        // ---- final checks
+
+        private void DoFinal()
+        {
+            if (_plan != null && _players.Count > 0)
+            {
+                if (_moveCheckStatus == "PASS") Ev.Pass(CheckMove, _moveCheckDetail);
+                else if (_moveCheckStatus == "FAIL") Ev.Fail(CheckMove, _moveCheckDetail);
+                else Ev.Skip(CheckMove, "no step issued an accepted move order");
+                int melee, projectile;
+                lock (_sync) { melee = _totalKillsMelee; projectile = _totalKillsProjectile; }
+                if (melee + projectile > 0) Ev.Pass(CheckBattle, $"{melee} melee and {projectile} projectile kill events (SE OnUnitKilledByMelee/ByProjectile Post) over the run");
+                else Ev.Skip(CheckBattle, "no kill event was observed");
+                if (projectile > 0) Ev.Pass(CheckProjectile, $"{projectile} projectile kill events");
+                else Ev.Skip(CheckProjectile, "no projectile kill event was observed", required: false);
+                JudgeAi();
+            }
+            else
+            {
+                Ev.Skip(CheckMove, "the skirmish was not admitted");
+                Ev.Skip(CheckBattle, "the skirmish was not admitted");
+                Ev.Skip(CheckAiEconomy, "the skirmish was not admitted");
+                if (_plan == null) Ev.Skip(CheckLimits, "the plan was refused");
+                else if (!_result.Items.Any(kv => kv.Key == "limits")) Ev.Skip(CheckLimits, "the skirmish was not admitted");
+            }
+            if (_plan != null && _stepIndex < _plan.Steps.Length - 1 && _players.Count > 0)
+                for (int i = Math.Max(0, _stepIndex + 1); i < _plan.Steps.Length; i++) SkipStep(_plan.Steps[i], "not started: " + (_runStopReason ?? "the run ended"));
+            else if (_plan != null && _players.Count == 0)
+                foreach (int t in _plan.Steps) SkipStep(t, "not started: the skirmish was not admitted");
+            SetStatus(_stopEscalation || _players.Count == 0 ? "stopped-early" : "completed", _runStopReason);
+            bool written = WriteResult();
+            if (written) Ev.Pass(CheckResult, $"{ResultFile}: {_stepsOut.Count} step(s), {_cyclesOut.Count} save/load cycle(s), schema {S5ResultSummary.SchemaId}");
+            else Ev.Fail(CheckResult, ResultFile + " could not be written");
+            Dispose();
+            _phase = Phase.Done;
+        }
+
+        private void JudgeAi()
+        {
+            if (_economyBaseline.Count == 0) { Ev.Skip(CheckAiEconomy, "no baseline"); Ev.Skip(CheckAiRecruit, "no baseline", required: false); return; }
+            var c = TakeCensus();
+            var changed = new List<string>();
+            var end = new Dictionary<int, S5Obj>();
+            foreach (int p in _players.Where(p => p > 1))
+            {
+                var now = Economy(p, c);
+                end[p] = now;
+                var diffs = new List<string>();
+                foreach (var kv in now.Items)
+                {
+                    object before = _economyBaseline[p].Get(kv.Key);
+                    if (!Equals(before, kv.Value)) diffs.Add($"{kv.Key} {before}->{kv.Value}");
+                }
+                if (diffs.Count > 0) changed.Add($"player {p}: " + string.Join(", ", diffs.Take(6)));
+                int nonHarness = Get(c.Military, p) - Get(c.Harness, p);
+                if (nonHarness > _nonHarnessMilitaryMax[p]) _nonHarnessMilitaryMax[p] = nonHarness;
+            }
+            _result.Add("economy_end", EconomyObj(end));
+            if (changed.Count > 0) Ev.Pass(CheckAiEconomy, $"{changed.Count} of {_opponents} computer lords changed gold, goods, popularity or civilian count since the baseline: " + string.Join("; ", changed) + " (observation only; no production chain or delivery is attributed)");
+            else Ev.Skip(CheckAiEconomy, "no computer lord's gold, goods, popularity or civilian count changed since the baseline");
+            var recruited = _players.Where(p => p > 1 && _nonHarnessMilitaryMax[p] > _nonHarnessMilitaryBaseline[p]).Select(p => $"player {p} {_nonHarnessMilitaryBaseline[p]}->{_nonHarnessMilitaryMax[p]}").ToList();
+            _result.Add("ai_military_non_harness", new S5Obj().Add("baseline", Counts(_nonHarnessMilitaryBaseline)).Add("max_observed", Counts(_nonHarnessMilitaryMax)));
+            if (recruited.Count > 0) Ev.Pass(CheckAiRecruit, "non-harness military alive rose above the baseline: " + string.Join("; ", recruited) + " (census snapshots; recruitment route not attributed)");
+            else Ev.Skip(CheckAiRecruit, "no computer lord's non-harness military count rose above its baseline in the census snapshots", required: false);
+        }
+
+        // ------------------------------------------------------------------ measurement helpers
+
+        private void StartWindow(string name, float now)
+        {
+            var w = new Window { Name = name, Start = now, StartUtc = Evidence.Utc(), StartEvents = SelfTestDriver.Ticks };
+            try { w.StartDirectorTick = global::Director.instance.getSimTickCount(); global::Director.instance.resetEngineTimer(); } catch { w.StartDirectorTick = -1; }
+            w.ErrorsStart = _run.Capture.CountsSnapshot();
+            lock (_sync) _window = w;
+        }
+
+        private void EndWindow(float now, Census c, string note)
+        {
+            Window w;
+            lock (_sync) { w = _window; _window = null; }
+            if (w == null) return;
+            try
+            {
+                var d = global::Director.instance;
+                w.EngineAvgMs = d.getAverageCalcTime();
+                w.EngineMaxMs = d.getHighestCalcTime();
+                int t = d.getSimTickCount();
+                w.DirectorTicks = w.StartDirectorTick >= 0 && t >= w.StartDirectorTick ? t - w.StartDirectorTick : -1;
+            }
+            catch { }
+            var errors = new S5Obj();
+            foreach (var kv in _run.Capture.CountsSnapshot())
+            {
+                int[] before = w.ErrorsStart != null && w.ErrorsStart.TryGetValue(kv.Key, out int[] b) ? b : new int[6];
+                int fatal = kv.Value[0] - before[0], error = kv.Value[1] - before[1];
+                if (fatal + error > 0) errors.Add(kv.Key, new S5Obj().Add("fatal", fatal).Add("error", error));
+            }
+            double seconds = now - w.Start;
+            long events;
+            lock (_sync) events = w.Events;
+            var o = new S5Obj().Add("name", w.Name).Add("started_utc", w.StartUtc).Add("seconds", Math.Round(seconds, 2)).Add("ontick_events", events)
+                .Add("ontick_per_second", seconds > 0 ? Math.Round(events / seconds, 2) : 0).Add("director_ticks", w.DirectorTicks)
+                .Add("director_ticks_without_ontick", w.DirectorTicks >= 0 ? Math.Max(0, w.DirectorTicks - (int)events) : (object)null)
+                .Add("engine_calc_avg_ms", w.EngineAvgMs).Add("engine_calc_max_ms", w.EngineMaxMs)
+                .Add("tick_interval", w.Ticks.ToObj()).Add("frame", w.Frames.ToObj())
+                .Add("kills_melee", w.KillsMelee).Add("kills_projectile", w.KillsProjectile).Add("created_outside_harness", w.CreatedOutside)
+                .Add("created_outside_harness_military", w.CreatedOutsideMilitary).Add("deleted", w.Deleted).Add("errors", errors);
+            if (c != null) o.Add("military_alive_end", c.MilitaryAlive).Add("occupied_records_end", c.Occupied);
+            if (note != null) o.Add("note", note);
+            if (_step != null) _step.Windows.Add(o);
+            else _result.Add("window_" + w.Name, o);
+            Ev.BzQuiet("counter", "topic", "s5-window", "step", _step?.Target ?? 0, "window", w.Name, "seconds", Math.Round(seconds, 2), "ontick", events,
+                "tick_p50_ms", w.Ticks.Percentile(0.5), "tick_p99_ms", w.Ticks.Percentile(0.99), "tick_max_ms", Math.Round(w.Ticks.Max, 1),
+                "engine_avg_ms", w.EngineAvgMs, "engine_max_ms", w.EngineMaxMs, "frame_max_ms", Math.Round(w.Frames.Max, 1),
+                "kills_melee", w.KillsMelee, "kills_projectile", w.KillsProjectile, "military_alive", c?.MilitaryAlive ?? -1);
+            if (c != null)
+                foreach (int p in _players.Where(p => p > 1))
+                {
+                    int nonHarness = Get(c.Military, p) - Get(c.Harness, p);
+                    if (_nonHarnessMilitaryMax.TryGetValue(p, out int m) && nonHarness > m) _nonHarnessMilitaryMax[p] = nonHarness;
+                }
+        }
+
+        /// <summary>Per frame: frame time into the window, memory every 0.5 s, the stop rules.</summary>
+        private void Watch(float now)
+        {
+            double frameMs = Time.unscaledDeltaTime * 1000.0;
+            lock (_sync) _window?.Frames.Add(frameMs);
+            if (now >= _nextMemory)
+            {
+                _nextMemory = now + 0.5f;
+                var s = S5Mem.Take();
+                Track(s);
+                if (_step != null && _step.Status == "running" && Running())
+                {
+                    string why = S5StopRules.Memory(_plan, s.AvailablePhysical, s.CommitHeadroom, s.JobCommitted, s.JobLimit);
+                    if (why != null) StopStep(now, "memory: " + why);
+                }
+            }
+            if (_step != null && _step.Status == "running" && Running())
+            {
+                double sinceTick;
+                lock (_sync) sinceTick = _lastTickTs == 0 ? 0 : (Stopwatch.GetTimestamp() - _lastTickTs) / (double)Stopwatch.Frequency;
+                var d = global::Director.instance;
+                bool shouldTick = d != null && d.SimRunning && !d.Paused;
+                double frameS = _skipNextFrameStall ? 0 : Time.unscaledDeltaTime;
+                _skipNextFrameStall = false;
+                string why = S5StopRules.Stall(_plan, sinceTick, shouldTick, frameS);
+                if (why != null) StopStep(now, "stall: " + why);
+            }
+        }
+
+        private bool Running() => _phase == Phase.Spawn || _phase == Phase.Settle || _phase == Phase.MoveOrders || _phase == Phase.Move
+                                   || _phase == Phase.BattleOrders || _phase == Phase.Battle || (_phase == Phase.PostLoad && _window != null);
+
+        private void StopStep(float now, string why)
+        {
+            _step.Status = "stopped-early";
+            _step.StopReason = why;
+            _stopEscalation = true;
+            _runStopReason = why;
+            Ev.Note($"S5 step {_step.Target} stopped early in {_phase}: {why}");
+            _orderList.Clear();
+            _orderCursor = 0;
+            Ev.Bz("counter", true, "topic", "s5-stop", "step", _step.Target, "phase", _phase.ToString(), "reason", why);
+            if (_phase == Phase.Spawn)
+            {
+                var c = TakeCensus();
+                _step.Record.Add("spawn", new S5Obj().Add("calls", _step.SpawnCalls).Add("confirmed", _step.SpawnConfirmed).Add("failed", _step.SpawnFailed).Add("stopped", why));
+                _step.Record.Add("census_after_spawn", c.ToObj(_players));
+                Ev.Skip(StepCheck(_step.Target), $"stopped early while spawning ({why}); military alive {c.MilitaryAlive} of capped target {_step.Capped}");
+            }
+            if (_step.SaveLoad && !_cyclesOut.Any(o => o is S5Obj s && Equals(s.Get("after_step"), _step.Target)) && _cycle == null)
+            { Ev.Skip(SaveCheck(_step.Target), "step stopped early: " + why); Ev.Skip(LoadCheck(_step.Target), "step stopped early: " + why); }
+            Go(Phase.StepEnd, now);
+        }
+
+        private void Track(S5Mem.Sample s)
+        {
+            double job = s.JobCommitted / S5Mem.GiB, ws = s.WorkingSet / S5Mem.GiB, priv = s.Private / S5Mem.GiB;
+            if (job > _runPeakJobGiB) _runPeakJobGiB = job;
+            if (ws > _runPeakWsGiB) _runPeakWsGiB = ws;
+            _runPeak = s;
+            if (_step == null) return;
+            if (job > _step.PeakJobGiB) _step.PeakJobGiB = job;
+            if (ws > _step.PeakWsGiB) _step.PeakWsGiB = ws;
+            if (priv > _step.PeakPrivateGiB) _step.PeakPrivateGiB = priv;
+            if (s.AvailablePhysical > 0) _step.MinAvailGiB = Math.Min(_step.MinAvailGiB, s.AvailablePhysical / S5Mem.GiB);
+            if (s.CommitHeadroom > 0) _step.MinCommitGiB = Math.Min(_step.MinCommitGiB, s.CommitHeadroom / S5Mem.GiB);
+        }
+
+        private Census TakeCensus()
+        {
+            var c = new Census();
+            var units = GameUnitManagerAPI.Instance;
+            lock (_run.EngineLock)
+            {
+                var arr = units.GetUnitArray();
+                int span = arr.Length;
+                for (int id = 1; id <= span; id++)
+                {
+                    if (!units.TryGetUnitById(id, out GameUnit* g) || g == null) continue;
+                    int state = (int)g->r_AliveState;
+                    if (state == 0) continue;
+                    c.Occupied++;
+                    c.ByState[Math.Min(7, Math.Max(0, state))]++;
+                    if (g->r_AliveState != AliveState.IsAlive) continue;
+                    c.Alive++;
+                    int owner = g->r_ControllableForPlayerId, chimp = (int)g->r_UnitChimp;
+                    uint global = g->r_GlobalId;
+                    c.IdByGlobal[global] = id;
+                    c.Keys.Add(new S5UnitKey(global, owner, chimp));
+                    if (g->r_UnitChimp == eChimps.CHIMP_TYPE_LORD) Inc(c.Lords, owner);
+                    else if (_plan != null && _plan.IsMilitary(chimp)) { Inc(c.Military, owner); c.MilitaryAlive++; }
+                    else Inc(c.Other, owner);
+                    if (_harness.ContainsKey(global)) { Inc(c.Harness, owner); c.HarnessAlive++; }
+                }
+            }
+            return c;
+        }
+
+        private S5Obj Economy(int p, Census c)
+        {
+            var api = GamePlayerManagerAPI.Instance;
+            var o = new S5Obj();
+            lock (_run.EngineLock)
+            {
+                o.Add("gold", api.GetPlayerGold(p)).Add("popularity", (long)api.GetPlayerPopularity(p));
+                foreach (eGoods g in new[] { eGoods.STORED_WOOD_PLANKS, eGoods.STORED_STONE_BLOCKS, eGoods.STORED_IRON_INGOTS, eGoods.STORED_FOOD_BREAD, eGoods.STORED_FOOD_MEAT, eGoods.STORED_FOOD_FRUIT, eGoods.STORED_FOOD_CHEESE })
+                    o.Add(g.ToString().Replace("STORED_", "").ToLowerInvariant(), api.GetGoodAmount(p, g));
+            }
+            o.Add("civilians", Get(c.Other, p));
+            return o;
+        }
+
+        private static S5Obj EconomyObj(Dictionary<int, S5Obj> d)
+        {
+            var o = new S5Obj();
+            foreach (var kv in d.OrderBy(k => k.Key)) o.Add(kv.Key.ToString(), kv.Value);
+            return o;
+        }
+
+        private bool WriteResult()
+        {
+            try
+            {
+                var o = new S5Obj();
+                foreach (var kv in _result.Items) o.Add(kv.Key, kv.Value);
+                o.Add("steps", _stepsOut.Concat(_skippedOut).ToList()).Add("save_load", _cyclesOut.ToList())
+                    .Add("run_peak", new S5Obj().Add("job_commit_gib", Round(_runPeakJobGiB)).Add("working_set_gib", Round(_runPeakWsGiB))
+                        .Add("job_peak_reported_gib", _runPeak.JobPeak > 0 ? (object)Round(_runPeak.JobPeak / S5Mem.GiB) : null)
+                        .Add("job_limit_gib", _runPeak.JobLimit > 0 ? (object)Round(_runPeak.JobLimit / S5Mem.GiB) : null)
+                        .Add("process_peak_working_set_gib", _runPeak.PeakWorkingSet > 0 ? (object)Round(_runPeak.PeakWorkingSet / S5Mem.GiB) : null))
+                    .Add("written_utc", Evidence.Utc());
+                string path = Ev.PathOf(ResultFile);
+                File.WriteAllText(path + ".tmp", S5JsonOut.Write(o), new System.Text.UTF8Encoding(false));
+                if (File.Exists(path)) File.Replace(path + ".tmp", path, null); else File.Move(path + ".tmp", path);
+                return true;
+            }
+            catch (Exception ex) { Ev.Note("S5 result not written: " + ex.Message); return false; }
+        }
+
+        private void SetStatus(string status, string reason)
+        {
+            int at = Math.Max(0, _result.Items.FindIndex(kv => kv.Key == "status"));
+            _result.Items.RemoveAll(kv => kv.Key == "status" || kv.Key == "stop_reason");
+            at = Math.Min(at, _result.Items.Count);
+            _result.Items.Insert(at, new KeyValuePair<string, object>("stop_reason", reason));
+            _result.Items.Insert(at, new KeyValuePair<string, object>("status", status));
+        }
+
+        /// <summary>Idempotent. Called by DoFinal, and by SelfTestRun.Finish when the run ends first (deadline or an
+        /// exception outside S5): then the result file is rewritten with status "aborted".</summary>
+        public void Dispose()
+        {
+            foreach (var s in _subs) { try { s.Dispose(); } catch { } }
+            _subs.Clear();
+            lock (_sync) _window = null;
+            if (_phase != Phase.Done && _phase != Phase.Final && _plan != null && !_aborted)
+            {
+                _aborted = true;
+                if (_step != null) { _step.Status = "aborted"; _stepsOut.Add(_step.Record.Add("status", "aborted").Add("stop_reason", "the run ended during this step")); _step = null; }
+                SetStatus("aborted", "the run ended before S5 finished (" + _phase + ")");
+                WriteResult();
+            }
+        }
+
+        internal void Subscribe()
+        {
+            _subs.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(OnCreate));
+            _subs.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(OnDelete));
+            _subs.Add(UnitR3EventHooks.OnUnitKilledByMelee.Observable.Subscribe(OnMelee));
+            _subs.Add(UnitR3EventHooks.OnUnitKilledByProjectile.Observable.Subscribe(OnProjectile));
+        }
+
+        // ------------------------------------------------------------------ small helpers
+
+        private static IEnumerable<(int, int)> Ring(int cx, int cy, int r)
+        {
+            if (r == 0) { yield return (cx, cy); yield break; }
+            for (int x = cx - r; x <= cx + r; x++) { yield return (x, cy - r); yield return (x, cy + r); }
+            for (int y = cy - r + 1; y <= cy + r - 1; y++) { yield return (cx - r, y); yield return (cx + r, y); }
+        }
+
+        /// <summary>Null when the tile is inside the map diamond, has a valid id and is walkable without a building (S2's rule).</summary>
+        private static string TileProblem(GameTileManagerAPI tiles, int x, int y, out int height)
+        {
+            height = 0;
+            try
+            {
+                if (!tiles.IsTileInsideMapBounds(x, y)) return "outside the map diamond";
+                int id = tiles.GetTileId(x, y);
+                if (!tiles.IsValidTileId(id)) return "invalid tile id " + id;
+                if (!tiles.IsTileWalkableAndUnoccupied(id)) return "not walkable or a building";
+                height = tiles.GetTileHeight(id);
+                return null;
+            }
+            catch (Exception ex) { return "unreadable (" + ex.GetType().Name + ")"; }
+        }
+
+        private static S5Obj Counts(IDictionary<int, int> d)
+        {
+            var o = new S5Obj();
+            foreach (var kv in d.OrderBy(k => k.Key)) o.Add(kv.Key.ToString(), kv.Value);
+            return o;
+        }
+
+        private static S5Obj Counts(IDictionary<string, int> d)
+        {
+            var o = new S5Obj();
+            foreach (var kv in d.OrderBy(k => k.Key, StringComparer.Ordinal)) o.Add(kv.Key, kv.Value);
+            return o;
+        }
+
+        private static int Chebyshev(int x, int y, int tx, int ty) => Math.Max(Math.Abs(x - tx), Math.Abs(y - ty));
+        private static int Get(Dictionary<int, int> d, int k) => d.TryGetValue(k, out int v) ? v : 0;
+        private static void Inc(Dictionary<int, int> d, int k) => d[k] = Get(d, k) + 1;
+        private static double Round(double v) => Math.Round(v, 3);
+        private static string Short(string sha) => sha != null && sha.Length > 12 ? sha.Substring(0, 12) : sha;
+
+        /// <summary>Readiness on two distinct OnTick counts after the start (S3EconomicReadyTicks' rule).</summary>
+        private sealed class S5ReadyTicks
+        {
+            public readonly int BeforeLoad;
+            private int _first = -1;
+            public S5ReadyTicks(int before) { BeforeLoad = before; }
+            public bool Observe(int tick, bool ready)
+            {
+                if (!ready || tick <= BeforeLoad) { _first = -1; return false; }
+                if (_first < 0) { _first = tick; return false; }
+                return tick > _first;
+            }
+        }
+    }
+
+    /// <summary>Process, job and system memory (Windows API), sampled on the main thread.</summary>
+    internal static class S5Mem
+    {
+        internal const double GiB = 1024.0 * 1024.0 * 1024.0;
+
+        internal struct Sample
+        {
+            public ulong AvailablePhysical, CommitHeadroom, JobCommitted, JobPeak, JobLimit, Private, WorkingSet, PeakWorkingSet;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MemoryStatusEx
+        {
+            public uint length, load;
+            public ulong totalPhys, availPhys, totalPageFile, availPageFile, totalVirtual, availVirtual, availExtendedVirtual;
+        }
+        [StructLayout(LayoutKind.Sequential)]
+        private struct BasicLimits
+        {
+            public long processTime, jobTime;
+            public uint flags;
+            public UIntPtr minWorkingSet, maxWorkingSet;
+            public uint activeProcesses;
+            public UIntPtr affinity;
+            public uint priority, scheduling;
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct IoCounters { public ulong readOps, writeOps, otherOps, readBytes, writeBytes, otherBytes; }
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ExtendedLimits
+        {
+            public BasicLimits basic;
+            public IoCounters io;
+            public UIntPtr processMemory, jobMemory, peakProcessMemory, peakJobMemory;
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct MemoryUsage { public ulong jobMemory, peakJobMemory; }
+
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool GlobalMemoryStatusEx(ref MemoryStatusEx status);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool QueryInformationJobObject(IntPtr job, int infoClass, out ExtendedLimits info, uint size, out uint returned);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool QueryInformationJobObject(IntPtr job, int infoClass, out MemoryUsage info, uint size, out uint returned);
+        private const int ExtendedLimitInformation = 9, MemoryUsageInformation = 28;
+
+        internal static Sample Take()
+        {
+            var s = new Sample();
+            try
+            {
+                var m = new MemoryStatusEx { length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
+                if (GlobalMemoryStatusEx(ref m)) { s.AvailablePhysical = m.availPhys; s.CommitHeadroom = m.availPageFile; }
+            }
+            catch { }
+            try
+            {
+                // NULL job handle: the job of the calling process (the runner's kill-on-close job).
+                if (QueryInformationJobObject(IntPtr.Zero, ExtendedLimitInformation, out ExtendedLimits e, (uint)Marshal.SizeOf(typeof(ExtendedLimits)), out _))
+                { s.JobLimit = (ulong)e.jobMemory; s.JobPeak = (ulong)e.peakJobMemory; }
+                if (QueryInformationJobObject(IntPtr.Zero, MemoryUsageInformation, out MemoryUsage u, (uint)Marshal.SizeOf(typeof(MemoryUsage)), out _))
+                { s.JobCommitted = u.jobMemory; if (u.peakJobMemory > s.JobPeak) s.JobPeak = u.peakJobMemory; }
+            }
+            catch { }
+            try
+            {
+                using (var p = Process.GetCurrentProcess())
+                {
+                    s.Private = (ulong)p.PrivateMemorySize64;
+                    s.WorkingSet = (ulong)p.WorkingSet64;
+                    s.PeakWorkingSet = (ulong)p.PeakWorkingSet64;
+                }
+            }
+            catch { }
+            if (s.JobCommitted == 0) s.JobCommitted = s.Private;   // no job information: the process's own commit
+            return s;
+        }
+    }
+}

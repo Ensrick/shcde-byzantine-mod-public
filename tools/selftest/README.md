@@ -56,9 +56,10 @@ Plugin GUID `byzantine.selftest`, folder `ByzantineSelfTest`, never shipped. Its
 |---|---|
 | no `-byz-selftest` (any letter case) | **Inactive**: returns at once, hooks and logs nothing |
 | `-byz-selftest` without either batch mode or explicit `-byz-graphics-startup` | **RefuseAndQuit**: one error line, `Application.Quit()` |
+| S5 without exactly one `-byz-s5-opponents <1-7>` (whole number, no sign), or that flag with any other scenario | **RefuseAndQuit** |
 | either mode with a missing/relative run folder, invalid or duplicate run/timing/scenario flags, or missing/mismatched `BYZ_SELFTEST_RUN` | **RefuseAndQuit** |
-| graphics combined with batch, a duplicate graphics flag, S1/S2/S3/S4, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
-| valid batch activation, existing run folder, matching run environment, S0/S1/S2/S3/S4 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
+| graphics combined with batch, a duplicate graphics flag, S1/S2/S3/S4/S5, or an unavailable/mismatched current private-desktop identity | **RefuseAndQuit** |
+| valid batch activation, existing run folder, matching run environment, S0/S1/S2/S3/S4/S5 (default S0), valid deadline and stall limit | **Active**; marker `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 | valid nonbatch graphics activation, S0 only (default S0), all common checks, and `BYZ_SELFTEST_DESKTOP` exactly matching the actual current thread desktop `ByzSelfTest-<exact run id>-<32 lowercase hex>` | **Active**; marker `[ByzSelfTest] PRIVATE-DESKTOP GRAPHICS STARTUP SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 
 Only dependency: hard on `000shcdese` (it sorts first, so nothing moves; the harness loads after `byzantine.sdk`
@@ -310,6 +311,106 @@ Every unmeasurable check is SKIP with its reason, never PASS. A missing installe
   - The exact fresh JustBuild route sets native gameType2/runtime BUILD3; header fileKind0 is a separate normal-file classification. Native automatic saves require network-manager mode nonzero/non99; JustBuild initialization clears it, and fresh normal-map postprocessing clears it again after deserialization. No autosave setting/path or raw field is changed. The native-mode/single-player guards remain active. This bounded pinned-route finding does not qualify arbitrary third-party writes or make a runtime Saves-untouched claim before the guarded run. The selected synchronous scene/load chain has no direct display/fullscreen/cursor-lock/desktop-focus calls; the existing private-desktop/window/resource guards remain mandatory.
   - Batch only; graphics mode remains S0-only. Default timeout 900 seconds and at least S2's 16 GiB job / 6 GiB physical preflight profile, even with lower explicit minimum overrides. Existing RAM reserve, memory watchdog, storage, install-lock, committed-build and restoration gates stay in force. A source-admitted probe is not an observed native employment result.
 
+### S5 skirmish AI/unit stress (2026-11-26, source and offline tests only)
+
+`run_headless.ps1 -Scenario S5 -S5Opponents <1-7>`: an ordinary skirmish against N computer lords with staged military
+load. Plan: the committed `tools/selftest/s5_stress_plan.json` (schema `byz-s5-stress-plan/1`, copied to
+`<run>/s5-stress-plan.json`, its SHA-256 in every result). One run serves one opponent count; run it once each for 2, 4
+and 7 opponents. Source: `runtime/selftest/src/ScenarioS5Stress.cs` (driver), `S5StressContract.cs` (pure rules,
+GuardTests). Nothing below is observed in game yet: every stage is [unverified] until a live run's result says so.
+
+- **Start.** After the S0 census, at the main menu: the first plan map whose real builtin header parser
+  (`MapFileManager.GetFileInfoFromFileName`, folder 1) reports a multiplayer map with at least N + 1 players (plan order:
+  The Killing Plains, MP-Valley of the lords, Happy Land, Conquest, The Valley; an offline header read lists all five as
+  8-player maps). Native skirmish defaults from `EngineInterface.initMultiplayerGame(true)` (the skirmish menu's own
+  first call), then game speed 40 and `autosave` 0. Slots: human 1 with the author's colour, computer lords in slots
+  2..N+1 with the plan's distinct lord types (full type `lordType*8+1`, `MPLobbyMember.SetSkirmishPlayer`), each its own
+  team (the stock start turns one-member teams into team 0, no alliance), other slots empty (`-9999`). Route: the stock
+  in-game Restart entry `MainViewModel.FRONTMultiplayer.RestartSkirmishGame(RestartSkirmishMapInfo)`, which builds the
+  lobby, registers the computer lords, loads the map and starts the simulation. The briefing it opens pauses the game;
+  S5 invokes the briefing's own Resume handler (`MainViewModel.ButtonBriefingResume`). Admission (required check `S5
+  skirmish started ...`): simulation running and ticking on two distinct OnTick counts, unpaused, not editor, managed
+  `game_type` 3 with `Director.SkirmishModeGame`, no network game, local player 1, and exactly N live computer lords in
+  slots 2..N+1 (`GamePlayerManagerAPI.IsAIPlayer`, `GetAlivePlayerIds`).
+- **Limits.** `S5 native unit pool limits recorded`: the engine's own `PlayState` counts and limits
+  (`GameData.lastGameState.chimps_count/chimps_limit`, tribes, structures) and the SE unit record span
+  (`GameUnitManagerAPI` array, records 1..9999; SE `GameUnitManager.NativeUnitSlotCount` 10,000 with record 0 reserved).
+  Records are shared by military, civilians and animals; the military count uses the plan's explicit allowlist (lords
+  counted apart).
+- **Steps** 500, 2,000, 5,000, 10,000 military units in total over all players. Each step is capped at what the engine
+  can represent: `min(target, military alive + headroom)`, headroom = min(chimps_limit, record span) - max(engine count,
+  occupied records) - `pool_reserve_units` (400, left for the lords' civilians and recruits). A cap is a NOTE with both
+  numbers, never claimed as reached. The deficit is split over the players (fewest military first), spawned with the SE
+  dev API `GameUnitManagerAPI.CreateUnitLocal` on walkable free tiles 3..30 tiles around each player's lord (3 per
+  tile), the type drawn from the plan mix (spear, mace, pike, sword, archer, crossbow, Arab bow, Arab sword) by the plan
+  seed; every return is read back (live record, owner, type). `S5 step <T>: military units spawned and alive`: PASS when
+  military alive reaches the capped target, FAIL when a returned record contradicts the request, SKIP (required) when
+  the step stopped early or the engine refused spawns before the cap (the refusal count is the measured limit).
+- **Per step**, windows `spawn`, `settle` (10 s), optional save/load and `post-load` (20 s), `move-orders`, `move` (60 s),
+  `battle-orders`, `battle` (60 s). Move: every live harness unit is ordered to its player's meeting point around the
+  walkable tile nearest the grid centre (400,400): its tribe's `IssueMoveHereCommand` (one order per tribe), or, for a unit
+  without a live owned tribe, `MoveToTile` plus `r_AIState = 101` when the route was accepted (S2's plugin route).
+  Moved = arrived or 3 tiles closer after 60 s. `S5 mass move orders moved units`: judged on the first step with
+  accepted orders (at least half moved); later steps are MEASURE lines (the stress outcome). Battle: each tribe is
+  ordered `AttackUnit` on an index-paired harness unit of the next player. `S5 melee/projectile battle observed`: SE
+  `OnUnitKilledByMelee`/`OnUnitKilledByProjectile` Post events over the run (projectile kills alone: optional check).
+- **Save + load** after the steps in `save_load_after_steps` (2,000 and 10,000), after the settle window, before the
+  move: the stock pause (`Director.SetPausedState(true)`), quiet ticks, identity read (global id, owner, type of every
+  live record), `EditorDirector.SaveSaveGameOrMap(<run>/s5-saves/s5-after-step-<T>.sav, "")` (the in-game save's own
+  call; the SE embeds its mod archive in that file), then the stock single-player load (`SetPausedState(false)`,
+  `stopGameSim`, `gameMembers = null`, `loadSaveGame(header)` with the real header parser, folder 0), pause, the same
+  read, resume. `S5 save after step <T> written`: a new non-empty file. `S5 load after step <T>: unit identities
+  conserved`: PASS on identical identities, or when every difference is a missing unit within the kill events observed
+  between the two reads; FAIL on an extra or changed unit, a load that leaves no running simulation, or a skirmish state
+  not ready after the load. Skipped when `Director.MultiplayerGame` is true (the in-game Load is unavailable then).
+  The game's Saves folder is never used; the runner's Saves comparison still FAILs a run that changes it (the plan
+  sets `autosave` 0).
+- **Measured per window** (`s5-result.json` and BZSTAT `kind=counter topic=s5-window`): SE OnTick intervals (1 ms
+  histogram: count, mean, p50/p90/p99, max, counts over 50/250/1000 ms); OnTick events per second; `Director` tick count
+  and ticks without an OnTick event; the game's own per-tick calculation time (`Director.getAverageCalcTime` /
+  `getHighestCalcTime`, ms granularity, after `resetEngineTimer` at the window start); Unity Update intervals (batch
+  mode: no rendering, so not frame cost); kills; units created outside harness calls (all, military); deletions;
+  per-source Error/Fatal deltas of the listener. Memory every 0.5 s: available physical RAM, system commit headroom,
+  job commit (`QueryInformationJobObject` on the process's own job: limit, current, peak), private bytes, working set.
+- **Early stops** (`S5StopRules`; the step ends at once, no later step starts, remaining steps SKIP): available RAM under
+  `soft_floor_available_physical_gib` (6), commit headroom under `soft_floor_commit_headroom_gib` (10), job commit at
+  `soft_job_commit_fraction` (0.85) of its cap, no OnTick for 20 s while unpaused, one Unity frame over 15 s, or fewer
+  than `min_step_seconds` (300) + 45 s left. The runner's preflight refuses a plan whose soft floors are not at least 1 GiB
+  above its kill floors. Behind them the runner's native watchdog (4 GiB RAM / 8 GiB commit), job cap, timeout,
+  private desktop, lock and restore stay exactly as for S0-S4.
+- **Computer lords.** `S5 computer lords' economy observed` (required): any computer lord's gold, popularity, planks,
+  stone, iron, bread, meat, fruit, cheese or civilian count changed between the baseline and the end (observation only;
+  no production chain or delivery is attributed). `S5 computer lords recruited military units` (optional): a lord's
+  non-harness military count rose above its baseline in a census snapshot (route not attributed).
+- **Result.** `<run>/s5-result.json` (schema `byz-s5-stress/1`, rewritten after every step, status `running`,
+  `completed`, `stopped-early` or `aborted`): inputs and their hashes (recorded, not pinned), map candidates and
+  choice, start setup string, slots and lord names, player readback, limits, economy baseline/end, per-step records
+  (allocation, spawn, censuses by owner, orders, movement, battle, windows, tick histogram, memory peaks), save/load
+  cycles with the identity comparison, run peaks. `summarize.py` adds an S5 table; `S5ResultReader` (GuardTests) and
+  `summarize.read_s5_result` read the same schema.
+- **Not covered.** Paid recruitment and production by the human slot (the harness spawns; it does not buy), Byzantine
+  tagged units (they are placed only through the editor routes), rendering/GPU cost (batch mode), audio, the native
+  random seed (set inside the stock route, recorded as not controlled), and whether the engine refuses, recycles or
+  corrupts records at the pool ceiling (the cap keeps requests below the engine's own limit; refusals are counted).
+  Which of a unit's states the engine treats as a free slot is not established (`AliveState` counts are reported).
+- **Resources.** Unmeasured profile: 20 GiB commitment budget, 8 GiB resident, 7 GiB reserve, so at least 15 GiB of
+  available physical RAM at the start (explicit overrides cannot go lower, as for S3). Reference: G0's peak job commit
+  was 8.38 GB; S1/S2 resident peaks 4.6 GiB on the editor map. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
+  the plan's worst case (boot, start, baseline, four steps of at most 300 + 45 s, two save/load cycles) stays under the 2310 s driver deadline (a GuardTests case checks it).
+  Disk: two saves into the run folder (size measured per save).
+
+Offline proofs: `GuardTests` (S5 suite: guard activation and refusal, the shipped plan and plan refusals, slots, pool cap,
+split, stop rules, histogram, identity comparison, result write/read), `test_runner_lib.ps1` (profile, timeout, guard
+arguments, plan copy and preflight), `test_memory_admission.ps1` (S5 admission boundary), `test_summarize.py` (S5 table).
+
+```powershell
+# preflight and plan only (writes nothing, takes no lock, launches nothing)
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 4 -DryRun
+# a real run after a WORK_LOG.md claim, from a committed harness build
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -WorkLogClaim "<claim text>" -Detach
+py -3 -I tools\selftest\summarize.py _work\selftest\run-<stamp>
+```
+
 ## Evidence (`_work/selftest/run-<stamp>/`, git-ignored)
 
 | File | Content |
@@ -324,6 +425,7 @@ Every unmeasurable check is SKIP with its reason, never PASS. A missing installe
 | `before/` | `hashes.json`/`hashes.txt`, `listing-before.json`, `listing-launch.json`, `user-launch.json`, `crashdumps.json` + `crashdumps/` (hard links), `files/` (before-copies), `userdata/`, `saves.txt` |
 | `game-exit.json`, `game-after/`, `game-created/`, `userdata-after/`, `crashdumps/`, `hashes-after.txt` | the exit listings, the run's versions of changed files, files the run created, the run's own crash dumps |
 | `speed-<unit>.csv`, `s2-speed-targets.json` | S2: every per-tick sample of one unit (header line, then one row per tick and leg); the target table the run read |
+| `s5-stress-plan.json`, `s5-result.json`, `s5-saves/` | S5: the plan the run read; the machine-readable result (schema `byz-s5-stress/1`); the saves of its save/load cycles |
 | `summary.md` | written by `summarize.py` |
 
 ## How to run
@@ -348,6 +450,7 @@ pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -DryRun
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -WorkLogClaim "<text of your claim line>" -Detach
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S2 -WorkLogClaim "<text of your claim line>" -Detach
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S3 -WorkLogClaim "<fresh native employment launch claim>" -Detach
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 4 -WorkLogClaim "<claim text>" -Detach
 #   watch <run>\runner.log; the run is over when <run>\overall.txt exists
 # if a runner died (preflight then refuses every new run and names the folder):
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\run-<stamp>
@@ -380,7 +483,7 @@ unless the runner or the driver had already recorded a real FAIL. R0 (run-202610
 available physical RAM (6.5 GB) and the game died at it creating the editor map (unity.log:12441).
 `PeakJobMemoryUsed` (committed), the game's peak working set and the job-wide peak working set (every process of the
 job, the Chromium child included) are reported. Default timeout 480 s for S0
-and S1, 900 s for S2/S3 (`-TimeoutSeconds`, 150-3690); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
+and S1, 900 s for S2/S3, 2400 s for S5 (`-TimeoutSeconds`, 150-3690); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
 driver's END line. The lock is taken for the timeout plus 10 minutes. The run-folder inputs are copied after the
 run state is saved; a failed copy writes `OVERALL REFUSED` and exits 3.
 
@@ -394,6 +497,7 @@ Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 | S0 without graphics | unmeasured | 4 | 7 | 11 | 12 |
 | S3 | unmeasured | 6 | 7 | 13 | 16 |
 | S4 | unmeasured | 4 | 7 | 11 | 12 |
+| S5 | unmeasured | 8 | 7 | 15 | 20 |
 
 The observations are the actual installed I1 runs from 2026-10-22, retained under
 `_work/startup-resume-20261020-1/resume-20261021-2017-1/production-gait-layout-native-{g0,s1,s2}-1/CLOSED_NATIVE.json`
@@ -417,7 +521,8 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 
 | File | Role |
 |---|---|
-| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the native employment probe `ScenarioS3.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
+| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the native employment probe `ScenarioS3.cs`, the skirmish stress driver `ScenarioS5Stress.cs` and its pure rules `S5StressContract.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
+| `s5_stress_plan.json` | S5's plan (steps, save/load steps, lords, map candidates, unit mix, military allowlist, windows, soft floors); a verdict input, committed before a real run |
 | `s2_speed_targets.json` | S2's target table; eight targets and 10 % tolerance confirmed by the author on 2026-10-16. Future targets remain unconfirmed until his ruling. |
 | `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |
 | `run_headless.ps1`, `RunnerLib.ps1` | the runner (preflight, detach, run, recover, verdict) and its file-level helpers |

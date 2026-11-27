@@ -498,5 +498,39 @@ $s4 = Get-ScenarioMemoryNeed 'S4'
 T 'S4 default12GiB job and4GiB working-set allowance' ($s4.JobGB -eq 12 -and $s4.WorkingSetGB -eq 4)
 T 'S4 default480second timeout' ((Get-ScenarioTimeout 'S4' 0) -eq 480)
 
+# ---- S5 skirmish AI/unit stress: profile, timeout, guard arguments, plan input and its preflight
+$s5 = Get-ScenarioMemoryNeed 'S5'
+T 'S5 unmeasured profile: 20 GiB commitment, 8 GiB resident, 7 GiB reserve' ($s5.JobGB -eq 20 -and $s5.WorkingSetGB -eq 8 -and $s5.ReserveGB -eq 7 -and $s5.Basis -like 'unmeasured*')
+$s5low = Get-ScenarioMemoryNeed 'S5' 4 2; $s5high = Get-ScenarioMemoryNeed 'S5' 24 10
+T 'S5 explicit overrides cannot lower its floors, larger ones win' ($s5low.JobGB -eq 20 -and $s5low.WorkingSetGB -eq 8 -and $s5high.JobGB -eq 24 -and $s5high.WorkingSetGB -eq 10)
+T 'S5 default timeout 2400 s, explicit wins' ((Get-ScenarioTimeout 'S5' 0) -eq 2400 -and (Get-ScenarioTimeout 'S5' 3690) -eq 3690)
+$refused = $false; try { Get-SelfTestLaunchFlags $true 'S5' | Out-Null } catch { $refused = $true }
+T 'S5 graphics refused' $refused
+T 'S5 batch flags unchanged' ((Get-SelfTestLaunchFlags $false 'S5') -ceq '-batchmode -nosound -silent-crashes')
+T 'S5 guard arguments carry the opponent count' ((Get-ScenarioArguments 'S5' 4) -ceq '-byz-s5-opponents 4' -and (Get-ScenarioArguments 'S5' 7) -ceq '-byz-s5-opponents 7' -and (Get-ScenarioArguments 'S5' 1) -ceq '-byz-s5-opponents 1')
+foreach ($bad in @(0, 8, -1)) {
+    $threw = $false; try { Get-ScenarioArguments 'S5' $bad | Out-Null } catch { $threw = $true }
+    T "S5 without a valid opponent count ($bad) refused" $threw
+}
+$threw = $false; try { Get-ScenarioArguments 'S1' 2 | Out-Null } catch { $threw = $true }
+T '-S5Opponents with another scenario refused' $threw
+T 'other scenarios add no guard arguments' ((Get-ScenarioArguments 'S2') -ceq '' -and (Get-ScenarioArguments 'S0' 0) -ceq '')
+$s5Run = Join-Path $WorkDir 's5-run'
+New-Item -ItemType Directory -Path $s5Run | Out-Null
+$s5sha = Copy-ScenarioInputs 'S5' $PSScriptRoot $s5Run
+$s5copied = Join-Path $s5Run 's5-stress-plan.json'
+T 'S5 copies the plan into the run folder as s5-stress-plan.json' ((Test-Path -LiteralPath $s5copied) -and $s5sha -eq (Get-FileSha256 (Join-Path $PSScriptRoot 's5_stress_plan.json')) -and $s5sha -eq (Get-FileSha256 $s5copied)) "$s5sha"
+T 'S5 copies nothing else' (@(Get-ChildItem -LiteralPath $s5Run).Count -eq 1)
+T 'S5 without a plan copies nothing' ($null -eq (Copy-ScenarioInputs 'S5' (Join-Path $WorkDir 'no-such-dir') $s5Run))
+$shippedPlan = Join-Path $PSScriptRoot 's5_stress_plan.json'
+T 'shipped S5 plan passes the preflight for 7 opponents at the default kill floors' (@(Test-S5Plan $shippedPlan 7 4 8).Count -eq 0) ((Test-S5Plan $shippedPlan 7 4 8) -join '; ')
+T 'S5 plan preflight refuses soft floors within 1 GiB of raised kill floors' (@(Test-S5Plan $shippedPlan 2 5.5 8).Count -eq 1 -and @(Test-S5Plan $shippedPlan 2 4 9.5).Count -eq 1)
+$badPlan = Join-Path $WorkDir 'bad-s5-plan.json'
+[IO.File]::WriteAllText($badPlan, ((Get-Content -LiteralPath $shippedPlan -Raw) -replace '\[0, 1, 2, 3, 4, 5, 6\]', '[0, 1]'))
+T 'S5 plan preflight refuses too few distinct lords' (@(Test-S5Plan $badPlan 4 4 8) -join ' ' -like '*distinct ai_lord_types for 4 opponents*')
+[IO.File]::WriteAllText($badPlan, ((Get-Content -LiteralPath $shippedPlan -Raw) -replace 'byz-s5-stress-plan/1', 'byz-s5-stress-plan/9'))
+T 'S5 plan preflight refuses another schema' (@(Test-S5Plan $badPlan 2 4 8) -join ' ' -like '*schema*')
+T 'S5 plan preflight refuses a missing plan' (@(Test-S5Plan (Join-Path $WorkDir 'none.json') 2 4 8) -join ' ' -like '*missing*')
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

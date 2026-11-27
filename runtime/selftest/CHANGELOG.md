@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.11 S5 skirmish AI/unit stress (2026-11-26, source candidate)
+
+- New batch scenario S5 (`-byz-scenario S5 -byz-s5-opponents <1-7>`, runner `-Scenario S5 -S5Opponents <n>`): an
+  ordinary skirmish against N computer lords through the stock in-game Restart skirmish entry, staged military spawns
+  (500 / 2,000 / 5,000 / 10,000 in total, each capped at the engine's own unit limit and the SE record span), mass move
+  and attack orders, save + load into the run folder with a unit identity comparison, OnTick interval histograms, the
+  game's own per-tick calculation time, memory peaks and early stops on soft memory floors, stalls and the time budget.
+  Plan `tools/selftest/s5_stress_plan.json`; result `<run>/s5-result.json` (schema `byz-s5-stress/1`). README "S5".
+- Guard: `-byz-s5-opponents` is required exactly once for S5 and refused with any other scenario; S5 is batch only.
+- Offline only: harness net481 build 0 warnings/0 errors against installed SE 2.14.6 and Assembly-CSharp bc8b6a39;
+  GuardTests S5 suite 108 PASS / 0 FAIL (whole run 1088 PASS / 2 FAIL, the 2 being the pre-existing shipped
+  known-issue-list cases after its 2026-11-26 emptying in 3d7a79197); test_runner_lib S5 cases PASS; test_memory_admission
+  40 PASS; test_summarize 0 FAIL. No live run yet: the skirmish start, briefing resume, spawn returns, tribe orders,
+  save/load route and every measured number are unverified until the first S5 run.
+
 ## 0.1.10 known-log occurrence accounting (2026-11-12, source candidate)
 
 - Preserve real repeated Error/Fatal budget overruns. Matching disk/listener text without shared occurrence identity now yields required INCOMPLETE; definite errors still FAIL. Capture, hooks, scheduling and known-issue rules are unchanged.

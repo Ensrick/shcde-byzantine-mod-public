@@ -1,0 +1,550 @@
+// runtime/selftest/src/S5StressContract.cs
+//
+// PURPOSE: The pure rules of S5 (skirmish AI/unit stress, tools/selftest/README.md "S5"), free of Unity, BepInEx and
+//          game references so tools/selftest/GuardTests compiles this same file:
+//   - S5Plan          the committed plan tools/selftest/s5_stress_plan.json (copied to <run>/s5-stress-plan.json),
+//                     parsed and validated; chimp names resolve through a caller-supplied function.
+//   - S5Slots         the eight skirmish slots handed to the stock restart route (human slot 1, N computer lords,
+//                     empty slots), with lord full types lordType*8+subType+1 (Platform_Multiplayer.SetSkirmishPlayer).
+//   - S5Pool          the spawn headroom below the engine's own unit limit and the SE record span; a requested step
+//                     is capped there and the cap is reported, never claimed as reached.
+//   - S5Allocation    deterministic per-player split of a spawn deficit (fewest military first, then player id).
+//   - S5StopRules     the soft memory floors and stall limits that end a step early (the runner's kill floors and
+//                     watchdog stay in force behind them).
+//   - S5Histogram     bounded 1 ms histogram for OnTick intervals and frame times (percentiles, max, mean).
+//   - S5Conservation  unit identity comparison across one save + load (global id, owner, chimp).
+//   - S5Obj/S5JsonOut ordered JSON writer for <run>/s5-result.json; S5ResultReader parses it back (GuardTests and
+//                     tools/selftest/summarize.py read the same schema byz-s5-stress/1).
+//
+// IMPORTANT FOR AI AGENTS: keep this file free of Unity, BepInEx, SE and game references.
+//
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+
+namespace ByzantineSelfTest
+{
+    internal sealed class S5Plan
+    {
+        public const string SchemaId = "byz-s5-stress-plan/1";
+        public const int MaxOpponents = 7;
+
+        public int Seed;
+        public int[] Steps = new int[0];
+        public int[] SaveLoadAfterSteps = new int[0];
+        public int[] AiLordTypes = new int[0];
+        public string[] MapCandidates = new string[0];
+        public int GameSpeed;
+        public string[] SpawnMixNames = new string[0];
+        public int[] SpawnMix = new int[0];
+        public string[] MilitaryNames = new string[0];
+        public int[] Military = new int[0];
+        public int SpawnPerFrame, SpawnRadiusTiles, MaxUnitsPerSpawnTile, PoolReserveUnits, OrdersPerFrame;
+        public double StartSeconds, BaselineSeconds, SettleSeconds, MoveSeconds, BattleSeconds, PostLoadSeconds, MinStepSeconds;
+        public double SoftFloorAvailablePhysicalGiB, SoftFloorCommitHeadroomGiB, SoftJobCommitFraction;
+        public double StallNoTickSeconds, StallFrameSeconds;
+        public double MovePassFraction;
+        public int MoveProgressTiles, RallySpreadTiles;
+
+        public bool IsMilitary(int chimp) => Array.IndexOf(Military, chimp) >= 0;
+
+        /// <summary>Parses and validates the plan. <paramref name="chimpByName"/> returns the eChimps value of a name or -1.
+        /// Null on any error (every problem is in <paramref name="errors"/>).</summary>
+        public static S5Plan Parse(string json, Func<string, int> chimpByName, out List<string> errors)
+        {
+            errors = new List<string>();
+            object rootObj;
+            try { rootObj = S2Json.Parse(json ?? ""); }
+            catch (Exception ex) { errors.Add("not JSON: " + ex.Message); return null; }
+            if (!(rootObj is Dictionary<string, object> root)) { errors.Add("the root is not a JSON object"); return null; }
+            var e = errors;
+            string schema = root.TryGetValue("schema", out object s) ? s as string : null;
+            if (schema != SchemaId) { e.Add($"schema is '{schema ?? "-"}', expected {SchemaId}"); return null; }
+            var p = new S5Plan();
+            p.Seed = Int(root, "seed", 0, int.MaxValue, e);
+            p.Steps = Ints(root, "steps", 1, 20000, 1, 8, e);
+            for (int i = 1; i < p.Steps.Length; i++)
+                if (p.Steps[i] <= p.Steps[i - 1]) { e.Add("steps must increase strictly"); break; }
+            p.SaveLoadAfterSteps = Ints(root, "save_load_after_steps", 1, 20000, 0, 4, e);
+            foreach (int v in p.SaveLoadAfterSteps)
+                if (Array.IndexOf(p.Steps, v) < 0) e.Add($"save_load_after_steps value {v} is not a step");
+            if (p.SaveLoadAfterSteps.Distinct().Count() != p.SaveLoadAfterSteps.Length) e.Add("save_load_after_steps has duplicates");
+            p.AiLordTypes = Ints(root, "ai_lord_types", 0, 28, MaxOpponents, 8, e);
+            if (p.AiLordTypes.Distinct().Count() != p.AiLordTypes.Length) e.Add("ai_lord_types must be distinct (the restart lobby keys members by lord full type)");
+            p.MapCandidates = Strings(root, "map_candidates", 1, 64, e);
+            foreach (string m in p.MapCandidates)
+                if (!m.EndsWith(".map", StringComparison.OrdinalIgnoreCase) || m.IndexOfAny(new[] { '/', '\\', ':' }) >= 0 || m.Contains(".."))
+                    e.Add($"map candidate '{m}' is not a plain .map file name");
+            p.GameSpeed = Int(root, "game_speed", 10, 90, e);
+            p.SpawnMixNames = Strings(root, "spawn_mix", 1, 32, e);
+            p.MilitaryNames = Strings(root, "military_allowlist", 1, 96, e);
+            p.SpawnMix = Resolve(p.SpawnMixNames, chimpByName, "spawn_mix", e);
+            p.Military = Resolve(p.MilitaryNames, chimpByName, "military_allowlist", e);
+            foreach (string n in p.SpawnMixNames)
+                if (Array.IndexOf(p.MilitaryNames, n) < 0) e.Add($"spawn_mix {n} is not in military_allowlist");
+            p.SpawnPerFrame = Int(root, "spawn_per_frame", 1, 2000, e);
+            p.SpawnRadiusTiles = Int(root, "spawn_radius_tiles", 4, 64, e);
+            p.MaxUnitsPerSpawnTile = Int(root, "max_units_per_spawn_tile", 1, 16, e);
+            p.PoolReserveUnits = Int(root, "pool_reserve_units", 0, 5000, e);
+            p.OrdersPerFrame = Int(root, "orders_per_frame", 1, 5000, e);
+            p.StartSeconds = Num(root, "start_seconds", 10, 300, e);
+            p.BaselineSeconds = Num(root, "baseline_seconds", 1, 600, e);
+            p.SettleSeconds = Num(root, "settle_seconds", 1, 600, e);
+            p.MoveSeconds = Num(root, "move_seconds", 1, 600, e);
+            p.BattleSeconds = Num(root, "battle_seconds", 1, 600, e);
+            p.PostLoadSeconds = Num(root, "post_load_seconds", 1, 600, e);
+            p.MinStepSeconds = Num(root, "min_step_seconds", 30, 1800, e);
+            p.SoftFloorAvailablePhysicalGiB = Num(root, "soft_floor_available_physical_gib", 2, 64, e);
+            p.SoftFloorCommitHeadroomGiB = Num(root, "soft_floor_commit_headroom_gib", 2, 64, e);
+            p.SoftJobCommitFraction = Num(root, "soft_job_commit_fraction", 0.5, 0.99, e);
+            p.StallNoTickSeconds = Num(root, "stall_no_tick_seconds", 2, 300, e);
+            p.StallFrameSeconds = Num(root, "stall_frame_seconds", 1, 300, e);
+            p.MovePassFraction = Num(root, "move_pass_fraction", 0, 1, e);
+            p.MoveProgressTiles = Int(root, "move_progress_tiles", 1, 64, e);
+            p.RallySpreadTiles = Int(root, "rally_spread_tiles", 0, 32, e);
+            double stepTime = p.SettleSeconds + p.MoveSeconds + p.BattleSeconds;
+            if (e.Count == 0 && p.MinStepSeconds < stepTime) e.Add($"min_step_seconds {p.MinStepSeconds} is below settle+move+battle {stepTime}");
+            return e.Count == 0 ? p : null;
+        }
+
+        private static object Get(Dictionary<string, object> root, string key, List<string> e)
+        {
+            if (!root.TryGetValue(key, out object v) || v == null) { e.Add(key + " missing"); return null; }
+            return v;
+        }
+
+        private static int Int(Dictionary<string, object> root, string key, int min, int max, List<string> e)
+        {
+            object v = Get(root, key, e);
+            if (v == null) return 0;
+            if (!(v is double d) || d != Math.Floor(d) || d < min || d > max) { e.Add($"{key} must be a whole number {min}-{max}"); return 0; }
+            return (int)d;
+        }
+
+        private static double Num(Dictionary<string, object> root, string key, double min, double max, List<string> e)
+        {
+            object v = Get(root, key, e);
+            if (v == null) return 0;
+            if (!(v is double d) || double.IsNaN(d) || d < min || d > max) { e.Add($"{key} must be a number {min.ToString(CultureInfo.InvariantCulture)}-{max.ToString(CultureInfo.InvariantCulture)}"); return 0; }
+            return d;
+        }
+
+        private static int[] Ints(Dictionary<string, object> root, string key, int min, int max, int minCount, int maxCount, List<string> e)
+        {
+            object v = Get(root, key, e);
+            if (v == null) return new int[0];
+            if (!(v is List<object> l) || l.Count < minCount || l.Count > maxCount) { e.Add($"{key} must be a list of {minCount}-{maxCount} whole numbers"); return new int[0]; }
+            var r = new int[l.Count];
+            for (int i = 0; i < l.Count; i++)
+            {
+                if (!(l[i] is double d) || d != Math.Floor(d) || d < min || d > max) { e.Add($"{key}[{i}] must be a whole number {min}-{max}"); return new int[0]; }
+                r[i] = (int)d;
+            }
+            return r;
+        }
+
+        private static string[] Strings(Dictionary<string, object> root, string key, int minCount, int maxCount, List<string> e)
+        {
+            object v = Get(root, key, e);
+            if (v == null) return new string[0];
+            if (!(v is List<object> l) || l.Count < minCount || l.Count > maxCount || l.Any(x => !(x is string str) || str.Length == 0))
+            { e.Add($"{key} must be a list of {minCount}-{maxCount} nonempty strings"); return new string[0]; }
+            var r = l.Cast<string>().ToArray();
+            if (r.Distinct(StringComparer.Ordinal).Count() != r.Length) e.Add(key + " has duplicates");
+            return r;
+        }
+
+        private static int[] Resolve(string[] names, Func<string, int> chimpByName, string key, List<string> e)
+        {
+            var r = new List<int>();
+            foreach (string n in names)
+            {
+                int c;
+                try { c = chimpByName == null ? -1 : chimpByName(n); } catch { c = -1; }
+                if (c <= 0) e.Add($"{key} name {n} is not a unit type of the installed Script Extender");
+                else r.Add(c);
+            }
+            return r.ToArray();
+        }
+    }
+
+    /// <summary>The eight slots handed to HUD_IngameMenu.RestartSkirmishMapInfo (lordTypes/teams/colours).</summary>
+    internal sealed class S5Slots
+    {
+        public const int Human = -1, Empty = -9999, Slots = 8;
+        public int[] LordTypes = new int[Slots], Teams = new int[Slots], Colours = new int[Slots];
+
+        /// <summary>lordType*8 + subType + 1 (Platform_Multiplayer.MPLobbyMember.SetSkirmishPlayer(int, int)); always below
+        /// 1000, the lobby's computer-player boundary (MPLobby.CountAIPlayers).</summary>
+        public static int LordFullType(int lordType, int subType = 0) => lordType * 8 + subType + 1;
+
+        /// <summary>Slot 0 human with the author's colour, slots 1..N computer lords, the rest empty. Every occupied slot gets
+        /// its own team (1..8), which the stock start turns into team 0 (no alliance) because each team has one member.
+        /// Null with <paramref name="problem"/> on invalid input.</summary>
+        public static S5Slots Build(int opponents, int[] aiLordTypes, int humanColour, out string problem)
+        {
+            problem = null;
+            if (opponents < 1 || opponents > S5Plan.MaxOpponents) { problem = $"opponents {opponents} outside 1-{S5Plan.MaxOpponents}"; return null; }
+            if (aiLordTypes == null || aiLordTypes.Length < opponents) { problem = "fewer ai_lord_types than opponents"; return null; }
+            if (aiLordTypes.Take(opponents).Distinct().Count() != opponents) { problem = "duplicate ai_lord_types among the opponents"; return null; }
+            if (humanColour < 1 || humanColour > 8) humanColour = 1;
+            var s = new S5Slots();
+            var colours = Enumerable.Range(1, 8).Where(c => c != humanColour).ToList();
+            for (int i = 0; i < Slots; i++)
+            {
+                if (i == 0) { s.LordTypes[i] = Human; s.Teams[i] = 1; s.Colours[i] = humanColour; }
+                else if (i <= opponents) { s.LordTypes[i] = LordFullType(aiLordTypes[i - 1]); s.Teams[i] = i + 1; s.Colours[i] = colours[i - 1]; }
+                else { s.LordTypes[i] = Empty; s.Teams[i] = 0; s.Colours[i] = 0; }
+            }
+            return s;
+        }
+    }
+
+    internal static class S5Pool
+    {
+        /// <summary>The usable unit-record ceiling: the engine's own limit (PlayState.chimps_limit) when it is positive and
+        /// not above the SE record span (GameUnitManagerAPI unit array, records 1..9999), else the span.</summary>
+        public static int Ceiling(int chimpsLimit, int recordSpan)
+        {
+            if (recordSpan <= 0) return Math.Max(0, chimpsLimit);
+            return chimpsLimit > 0 ? Math.Min(chimpsLimit, recordSpan) : recordSpan;
+        }
+
+        /// <summary>New units that may be requested: ceiling minus the larger of the engine count and the occupied records,
+        /// minus the reserve kept for the computer lords and civilians. Never negative.</summary>
+        public static int Headroom(int chimpsLimit, int chimpsCount, int recordSpan, int occupiedRecords, int reserve)
+        {
+            int used = Math.Max(Math.Max(0, chimpsCount), Math.Max(0, occupiedRecords));
+            return Math.Max(0, Ceiling(chimpsLimit, recordSpan) - used - Math.Max(0, reserve));
+        }
+
+        /// <summary>The step target the engine can represent: min(target, military alive now + headroom).</summary>
+        public static int CappedTarget(int target, int militaryAlive, int headroom, out string reason)
+        {
+            int reachable = Math.Max(0, militaryAlive) + Math.Max(0, headroom);
+            if (target <= reachable) { reason = null; return target; }
+            reason = $"requested {target} military units; the native unit limit leaves room for {reachable} (military alive {militaryAlive} + spawn headroom {headroom})";
+            return reachable;
+        }
+    }
+
+    internal static class S5Allocation
+    {
+        /// <summary>Splits <paramref name="deficit"/> new units over <paramref name="players"/>: each unit goes to the player
+        /// with the fewest military (current + already allocated), ties to the lower player id. Deterministic.</summary>
+        public static Dictionary<int, int> Split(int deficit, IList<int> players, IDictionary<int, int> currentMilitary)
+        {
+            var r = players.Distinct().ToDictionary(p => p, p => 0);
+            if (deficit <= 0 || r.Count == 0) return r;
+            var load = r.Keys.ToDictionary(p => p, p => currentMilitary != null && currentMilitary.TryGetValue(p, out int c) ? Math.Max(0, c) : 0);
+            var order = r.Keys.OrderBy(p => p).ToList();
+            for (int n = 0; n < deficit; n++)
+            {
+                int best = order[0];
+                foreach (int p in order) if (load[p] < load[best]) best = p;
+                load[best]++;
+                r[best]++;
+            }
+            return r;
+        }
+    }
+
+    internal static class S5StopRules
+    {
+        private const double GiB = 1024.0 * 1024.0 * 1024.0;
+
+        /// <summary>A reason to end the step early, or null. A zero OS reading is treated as unknown and also stops (the
+        /// runner treats a failed read the same way).</summary>
+        public static string Memory(S5Plan plan, ulong availablePhysical, ulong commitHeadroom, ulong jobCommitted, ulong jobLimit)
+        {
+            if (availablePhysical == 0 || commitHeadroom == 0) return "memory reading unavailable (0)";
+            if (availablePhysical / GiB < plan.SoftFloorAvailablePhysicalGiB)
+                return $"available physical RAM {availablePhysical / GiB:0.00} GiB under the S5 soft floor {plan.SoftFloorAvailablePhysicalGiB:0.##} GiB";
+            if (commitHeadroom / GiB < plan.SoftFloorCommitHeadroomGiB)
+                return $"system commit headroom {commitHeadroom / GiB:0.00} GiB under the S5 soft floor {plan.SoftFloorCommitHeadroomGiB:0.##} GiB";
+            if (jobLimit > 0 && jobCommitted > 0 && jobCommitted >= plan.SoftJobCommitFraction * jobLimit)
+                return $"job commit {jobCommitted / GiB:0.00} GiB at or over {plan.SoftJobCommitFraction:0.##} of the job cap {jobLimit / GiB:0.00} GiB";
+            return null;
+        }
+
+        /// <summary>A stall reason, or null: no OnTick for StallNoTickSeconds while the simulation should run, or one Unity
+        /// frame longer than StallFrameSeconds.</summary>
+        public static string Stall(S5Plan plan, double secondsSinceTick, bool simulationShouldTick, double lastFrameSeconds)
+        {
+            if (simulationShouldTick && secondsSinceTick > plan.StallNoTickSeconds)
+                return $"no SE OnTick for {secondsSinceTick:0.0} s while the simulation runs unpaused (limit {plan.StallNoTickSeconds:0.#} s)";
+            if (lastFrameSeconds > plan.StallFrameSeconds)
+                return $"one Unity frame took {lastFrameSeconds:0.0} s (limit {plan.StallFrameSeconds:0.#} s)";
+            return null;
+        }
+    }
+
+    /// <summary>Bounded histogram in whole milliseconds (0..MaxMs, plus overflow); exact max and mean.</summary>
+    internal sealed class S5Histogram
+    {
+        public const int MaxMs = 5000;
+        private readonly int[] _bins = new int[MaxMs + 2];
+        public long Count { get; private set; }
+        public double Max { get; private set; }
+        private double _sum;
+
+        public void Add(double ms)
+        {
+            if (double.IsNaN(ms) || ms < 0) return;
+            int b = ms >= MaxMs + 1 ? MaxMs + 1 : (int)Math.Floor(ms);
+            _bins[b]++;
+            Count++;
+            _sum += ms;
+            if (ms > Max) Max = ms;
+        }
+
+        public double Mean => Count == 0 ? 0 : _sum / Count;
+
+        /// <summary>The upper edge (ms) of the bin holding the p-quantile (0 &lt; p &lt;= 1); the exact max for the overflow
+        /// bin; 0 when empty.</summary>
+        public double Percentile(double p)
+        {
+            if (Count == 0) return 0;
+            long rank = (long)Math.Ceiling(Math.Min(1.0, Math.Max(1e-9, p)) * Count);
+            long seen = 0;
+            for (int b = 0; b < _bins.Length; b++)
+            {
+                seen += _bins[b];
+                if (seen >= rank) return b == MaxMs + 1 ? Max : Math.Min(Max, b + 1);
+            }
+            return Max;
+        }
+
+        public long CountAtLeast(double ms)
+        {
+            long n = 0;
+            int from = (int)Math.Ceiling(Math.Max(0, ms));
+            for (int b = Math.Min(from, MaxMs + 1); b < _bins.Length; b++) n += _bins[b];
+            return n;
+        }
+
+        public S5Obj ToObj() => new S5Obj().Add("count", Count).Add("mean_ms", Math.Round(Mean, 3)).Add("p50_ms", Percentile(0.5))
+            .Add("p90_ms", Percentile(0.9)).Add("p99_ms", Percentile(0.99)).Add("max_ms", Math.Round(Max, 3))
+            .Add("over_50ms", CountAtLeast(50)).Add("over_250ms", CountAtLeast(250)).Add("over_1000ms", CountAtLeast(1000));
+    }
+
+    internal struct S5UnitKey
+    {
+        public uint Global;
+        public int Owner, Chimp;
+        public S5UnitKey(uint global, int owner, int chimp) { Global = global; Owner = owner; Chimp = chimp; }
+    }
+
+    internal enum S5ConservationVerdict { Exact, WithinObservedDeaths, Mismatch }
+
+    internal sealed class S5Conservation
+    {
+        public int Before, After, Missing, Extra, Changed;
+        public S5ConservationVerdict Verdict;
+        public List<string> Examples = new List<string>();
+
+        /// <summary>Compares the unit identities read right before the save with those read right after the load. Missing
+        /// units are tolerated only up to <paramref name="deathsBetween"/> (kill events observed between the two reads);
+        /// any extra unit or a unit whose owner/type changed is a mismatch.</summary>
+        public static S5Conservation Compare(IList<S5UnitKey> before, IList<S5UnitKey> after, int deathsBetween)
+        {
+            var c = new S5Conservation { Before = before.Count, After = after.Count };
+            var b = new Dictionary<uint, S5UnitKey>();
+            foreach (var k in before) b[k.Global] = k;
+            var a = new Dictionary<uint, S5UnitKey>();
+            foreach (var k in after) a[k.Global] = k;
+            foreach (var kv in b)
+            {
+                if (!a.TryGetValue(kv.Key, out S5UnitKey now)) { c.Missing++; if (c.Examples.Count < 10) c.Examples.Add($"missing global {kv.Key} owner {kv.Value.Owner} chimp {kv.Value.Chimp}"); }
+                else if (now.Owner != kv.Value.Owner || now.Chimp != kv.Value.Chimp)
+                { c.Changed++; if (c.Examples.Count < 10) c.Examples.Add($"global {kv.Key}: owner {kv.Value.Owner}->{now.Owner} chimp {kv.Value.Chimp}->{now.Chimp}"); }
+            }
+            foreach (var kv in a)
+                if (!b.ContainsKey(kv.Key)) { c.Extra++; if (c.Examples.Count < 10) c.Examples.Add($"extra global {kv.Key} owner {kv.Value.Owner} chimp {kv.Value.Chimp}"); }
+            c.Verdict = c.Missing == 0 && c.Extra == 0 && c.Changed == 0 ? S5ConservationVerdict.Exact
+                : c.Extra == 0 && c.Changed == 0 && c.Missing <= Math.Max(0, deathsBetween) ? S5ConservationVerdict.WithinObservedDeaths
+                : S5ConservationVerdict.Mismatch;
+            return c;
+        }
+
+        public S5Obj ToObj() => new S5Obj().Add("before", Before).Add("after", After).Add("missing", Missing).Add("extra", Extra)
+            .Add("changed", Changed).Add("verdict", Verdict.ToString()).Add("examples", Examples.Cast<object>().ToList());
+    }
+
+    internal static class S5Readiness
+    {
+        /// <summary>The ordinary skirmish state S5 needs before any spawn: simulation running and unpaused, not the editor,
+        /// managed game type 3 with Director.SkirmishModeGame, no network game, local player 1.</summary>
+        public static string Problem(bool simRunning, bool paused, bool editor, int gameType, bool skirmishMode, bool networked, int localPlayer)
+        {
+            var p = new List<string>();
+            if (!simRunning) p.Add("simulation not running");
+            if (paused) p.Add("paused");
+            if (editor) p.Add("editor mode");
+            if (gameType != 3) p.Add("game_type " + gameType + " (skirmish is 3)");
+            if (!skirmishMode) p.Add("Director.SkirmishModeGame false");
+            if (networked) p.Add("network multiplayer game");
+            if (localPlayer != 1) p.Add("local player " + localPlayer);
+            return p.Count == 0 ? null : string.Join(", ", p);
+        }
+
+        /// <summary>Exactly the requested computer opponents in slots 2..N+1, alive, and a human local player 1.</summary>
+        public static string Players(int opponents, Func<int, bool> isAi, Func<int, bool> isAlive)
+        {
+            var p = new List<string>();
+            if (isAi(1)) p.Add("player 1 is a computer lord");
+            if (!isAlive(1)) p.Add("player 1 is not alive");
+            for (int id = 2; id <= 8; id++)
+            {
+                bool want = id <= opponents + 1;
+                if (want && !isAi(id)) p.Add($"player {id} is not a computer lord");
+                if (want && !isAlive(id)) p.Add($"player {id} is not alive");
+                if (!want && isAi(id) && isAlive(id)) p.Add($"unexpected computer lord in slot {id}");
+            }
+            return p.Count == 0 ? null : string.Join("; ", p);
+        }
+    }
+
+    /// <summary>An ordered JSON object (insertion order kept) for s5-result.json.</summary>
+    internal sealed class S5Obj
+    {
+        public readonly List<KeyValuePair<string, object>> Items = new List<KeyValuePair<string, object>>();
+        public S5Obj Add(string key, object value) { Items.Add(new KeyValuePair<string, object>(key, value)); return this; }
+        public object Get(string key) { foreach (var kv in Items) if (kv.Key == key) return kv.Value; return null; }
+    }
+
+    internal static class S5JsonOut
+    {
+        public static string Write(object value)
+        {
+            var sb = new StringBuilder(4096);
+            Append(sb, value, 0);
+            return sb.Append('\n').ToString();
+        }
+
+        private static void Append(StringBuilder sb, object v, int depth)
+        {
+            switch (v)
+            {
+                case null: sb.Append("null"); return;
+                case S5Obj o:
+                    sb.Append('{');
+                    for (int i = 0; i < o.Items.Count; i++)
+                    {
+                        if (i > 0) sb.Append(',');
+                        sb.Append('\n').Append(' ', 2 * (depth + 1)).Append(Str(o.Items[i].Key)).Append(": ");
+                        Append(sb, o.Items[i].Value, depth + 1);
+                    }
+                    if (o.Items.Count > 0) sb.Append('\n').Append(' ', 2 * depth);
+                    sb.Append('}');
+                    return;
+                case string s: sb.Append(Str(s)); return;
+                case bool b: sb.Append(b ? "true" : "false"); return;
+                case double d: sb.Append(double.IsNaN(d) || double.IsInfinity(d) ? "null" : d.ToString("R", CultureInfo.InvariantCulture)); return;
+                case float f: Append(sb, (double)f, depth); return;
+                case int _: case long _: case uint _: case ulong _: case short _: case ushort _: case byte _:
+                    sb.Append(Convert.ToString(v, CultureInfo.InvariantCulture)); return;
+                case System.Collections.IEnumerable list:
+                    sb.Append('[');
+                    bool first = true;
+                    foreach (object x in list) { if (!first) sb.Append(", "); first = false; Append(sb, x, depth + 1); }
+                    sb.Append(']');
+                    return;
+                default: sb.Append(Str(Convert.ToString(v, CultureInfo.InvariantCulture))); return;
+            }
+        }
+
+        private static string Str(string s)
+        {
+            var sb = new StringBuilder(s.Length + 2).Append('"');
+            foreach (char c in s)
+            {
+                if (c == '"') sb.Append("\\\"");
+                else if (c == '\\') sb.Append("\\\\");
+                else if (c == '\n') sb.Append("\\n");
+                else if (c == '\r') sb.Append("\\r");
+                else if (c == '\t') sb.Append("\\t");
+                else if (c < 0x20) sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                else sb.Append(c);
+            }
+            return sb.Append('"').ToString();
+        }
+    }
+
+    /// <summary>One executed step as read back from s5-result.json.</summary>
+    internal sealed class S5StepSummary
+    {
+        public int Target, Capped, MilitaryAlive, Spawned, SpawnFailures, Kills;
+        public string Status, StopReason, CapReason;
+        public double TickP99Ms, TickMaxMs, PeakJobCommitGiB, PeakWorkingSetGiB;
+    }
+
+    internal sealed class S5ResultSummary
+    {
+        public const string SchemaId = "byz-s5-stress/1";
+        public string Run, Status, Map, StopReason;
+        public int Opponents, ChimpsLimit, RecordSpan, TribesLimit;
+        public List<S5StepSummary> Steps = new List<S5StepSummary>();
+        public int SaveLoadCycles, SaveLoadExact;
+        public List<string> Errors = new List<string>();
+    }
+
+    /// <summary>Parses s5-result.json (schema byz-s5-stress/1) into a summary; problems go to Errors, never thrown.</summary>
+    internal static class S5ResultReader
+    {
+        public static S5ResultSummary Parse(string json)
+        {
+            var r = new S5ResultSummary();
+            object rootObj;
+            try { rootObj = S2Json.Parse(json ?? ""); }
+            catch (Exception ex) { r.Errors.Add("not JSON: " + ex.Message); return r; }
+            if (!(rootObj is Dictionary<string, object> root)) { r.Errors.Add("the root is not a JSON object"); return r; }
+            if (Str(root, "schema") != S5ResultSummary.SchemaId) { r.Errors.Add($"schema '{Str(root, "schema") ?? "-"}' is not {S5ResultSummary.SchemaId}"); return r; }
+            r.Run = Str(root, "run");
+            r.Status = Str(root, "status");
+            r.StopReason = Str(root, "stop_reason");
+            r.Opponents = Int(root, "opponents");
+            if (r.Run == null) r.Errors.Add("run missing");
+            if (r.Status == null) r.Errors.Add("status missing");
+            if (root.TryGetValue("map", out object m) && m is Dictionary<string, object> map) r.Map = Str(map, "file");
+            if (root.TryGetValue("limits", out object l) && l is Dictionary<string, object> lim)
+            {
+                r.ChimpsLimit = Int(lim, "chimps_limit");
+                r.RecordSpan = Int(lim, "se_unit_record_span");
+                r.TribesLimit = Int(lim, "tribes_limit");
+            }
+            if (!root.TryGetValue("steps", out object st) || !(st is List<object> steps)) { r.Errors.Add("steps missing"); return r; }
+            foreach (object o in steps)
+            {
+                if (!(o is Dictionary<string, object> s)) { r.Errors.Add("a step is not an object"); continue; }
+                var x = new S5StepSummary
+                {
+                    Target = Int(s, "target"), Capped = Int(s, "capped_target"), Status = Str(s, "status"),
+                    StopReason = Str(s, "stop_reason"), CapReason = Str(s, "cap_reason"),
+                };
+                if (s.TryGetValue("spawn", out object sp) && sp is Dictionary<string, object> spawn)
+                { x.Spawned = Int(spawn, "confirmed"); x.SpawnFailures = Int(spawn, "failed"); }
+                if (s.TryGetValue("census_after_spawn", out object ca) && ca is Dictionary<string, object> census) x.MilitaryAlive = Int(census, "military_alive");
+                if (s.TryGetValue("battle", out object bt) && bt is Dictionary<string, object> battle) x.Kills = Int(battle, "kills_melee") + Int(battle, "kills_projectile");
+                if (s.TryGetValue("tick_interval", out object ti) && ti is Dictionary<string, object> tick) { x.TickP99Ms = Num(tick, "p99_ms"); x.TickMaxMs = Num(tick, "max_ms"); }
+                if (s.TryGetValue("memory", out object me) && me is Dictionary<string, object> mem) { x.PeakJobCommitGiB = Num(mem, "peak_job_commit_gib"); x.PeakWorkingSetGiB = Num(mem, "peak_working_set_gib"); }
+                if (x.Status == null) r.Errors.Add($"step {x.Target}: status missing");
+                r.Steps.Add(x);
+            }
+            if (root.TryGetValue("save_load", out object sl) && sl is List<object> cycles)
+                foreach (object o in cycles)
+                    if (o is Dictionary<string, object> c)
+                    {
+                        r.SaveLoadCycles++;
+                        if (c.TryGetValue("conservation", out object co) && co is Dictionary<string, object> cons && Str(cons, "verdict") == nameof(S5ConservationVerdict.Exact)) r.SaveLoadExact++;
+                    }
+            return r;
+        }
+
+        private static string Str(Dictionary<string, object> d, string k) => d.TryGetValue(k, out object v) ? v as string : null;
+        private static int Int(Dictionary<string, object> d, string k) => d.TryGetValue(k, out object v) && v is double x ? (int)x : 0;
+        private static double Num(Dictionary<string, object> d, string k) => d.TryGetValue(k, out object v) && v is double x ? x : 0;
+    }
+}

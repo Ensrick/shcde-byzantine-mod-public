@@ -399,7 +399,11 @@ function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [dou
   GiB allowance), plus a 4 GiB physical reserve matching the unchanged runtime kill floor. These are conservative
   admission estimates, not guarantees for a new candidate. The commitment budgets remain 12 / 12 / 16 GiB.
   Unmeasured S0 without graphics, S3 and S4 retain their prior 7 GiB reserve and 4 / 6 / 4 GiB physical budgets.
-  Explicit positive JobGB/WorkingSetGB overrides win; zero selects the profile. S3 still cannot go below 16 / 6.
+  S5 (skirmish AI/unit stress, unmeasured): 20 GiB commitment, 8 GiB resident, 7 GiB reserve. G0's measured peak job
+  commit was 8.38 GB; a skirmish with up to eight players and thousands of units is expected above that [unverified until
+  the first S5 run], so its floors are raised like S3's.
+  Explicit positive JobGB/WorkingSetGB overrides win; zero selects the profile. S3 still cannot go below 16 / 6, S5 not
+  below 20 / 8.
 #>
 function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0, [bool]$GraphicsStartup = $false) {
     foreach ($value in @($JobGB, $WorkingSetGB)) {
@@ -407,15 +411,17 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
             throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
         }
     }
-    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4')) { throw "Unknown memory scenario '$Scenario'." }
+    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5')) { throw "Unknown memory scenario '$Scenario'." }
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
     if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
+    if ($Scenario -eq 'S5') { $job = 20; $ws = 8 }
     if ($Scenario -in @('S1', 'S2')) { $ws = 5.5; $reserve = 4; $measured = $true }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
     if ($Scenario -eq 'S3') { $job = [Math]::Max(16, $job); $ws = [Math]::Max(6, $ws) }
+    if ($Scenario -eq 'S5') { $job = [Math]::Max(20, $job); $ws = [Math]::Max(8, $ws) }
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } else { $Scenario })
@@ -541,7 +547,9 @@ function Get-VerdictExitCode([string]$Head) {
 }
 
 <#
-  The runner's timeout for a scenario: an explicit -TimeoutSeconds (150-3690) wins; otherwise S0 and S1 480 s, S2/S3 900 s
+  The runner's timeout for a scenario: an explicit -TimeoutSeconds (150-3690) wins; otherwise S0 and S1 480 s, S2/S3 900 s,
+  S5 2400 s (boot, skirmish start, baseline, four plan steps of at most min_step_seconds each and two save/load cycles;
+  the driver starts no step with less than min_step_seconds + 45 s left)
   (S2: the boot and the editor map, the probe, about 27 placements and eight move legs of up to 120 s each; the driver
   stops starting legs when less than 165 s remain, runtime/selftest/src/ScenarioS2.cs).
 #>
@@ -550,19 +558,21 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0) {
         if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
         return $Explicit
     }
-    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } default { return 480 } }
+    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
 
 <#
   Copies the scenario's input data into the run folder (the game reads it from there; nothing goes into the game folder):
-  S2 reads <run>\s2-speed-targets.json, copied from tools\selftest\s2_speed_targets.json. Returns the copied file's
-  SHA-256, or $null when the scenario has no input or the source is missing.
+  S2 reads <run>\s2-speed-targets.json, copied from tools\selftest\s2_speed_targets.json; S5 reads <run>\s5-stress-plan.json,
+  copied from tools\selftest\s5_stress_plan.json. Returns the copied file's SHA-256, or $null when the scenario has no
+  input or the source is missing.
 #>
 function Copy-ScenarioInputs([string]$Scenario, [string]$SelftestDir, [string]$RunDir) {
-    if ($Scenario -ne 'S2') { return $null }
-    $src = Join-Path $SelftestDir 's2_speed_targets.json'
+    $names = @{ S2 = @('s2_speed_targets.json', 's2-speed-targets.json'); S5 = @('s5_stress_plan.json', 's5-stress-plan.json') }
+    if (-not $names.ContainsKey($Scenario)) { return $null }
+    $src = Join-Path $SelftestDir $names[$Scenario][0]
     if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { return $null }
-    $dst = Join-Path $RunDir 's2-speed-targets.json'
+    $dst = Join-Path $RunDir $names[$Scenario][1]
     Copy-Item -LiteralPath $src -Destination $dst -Force
     return (Get-FileSha256 $dst)
 }
@@ -601,6 +611,40 @@ function Read-SignatureFile([string]$Path) {
     foreach ($k in ($h.Keys | Sort-Object)) { $m[$k] = [string]$h[$k] }
     return $m
 }
+<#
+  The scenario-specific guard arguments after -byz-scenario: S5 requires its opponent count (1-7, the computer lords of
+  the skirmish; GamePlayerManagerAPI.MAX_PLAYERS is 8), every other scenario refuses one. Mirrors SelfTestGuard.cs.
+#>
+function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0) {
+    if ($Scenario -eq 'S5') {
+        if ($S5Opponents -lt 1 -or $S5Opponents -gt 7) { throw "-Scenario S5 requires -S5Opponents 1-7 (got $S5Opponents)." }
+        return "-byz-s5-opponents $S5Opponents"
+    }
+    if ($S5Opponents -ne 0) { throw "-S5Opponents is permitted only with -Scenario S5." }
+    return ''
+}
+
+<#
+  Preflight of the S5 plan the runner will copy (tools/selftest/s5_stress_plan.json): its schema, steps, enough distinct
+  computer lords for -S5Opponents, and soft memory floors at least 1 GiB above the runner's kill floors (so the driver
+  ends a step itself before the native watchdog kills the job). Returns one problem per line (none: acceptable). The
+  driver re-validates the copied plan in full (S5StressContract.cs S5Plan.Parse) and refuses it when invalid.
+#>
+function Test-S5Plan([string]$Path, [int]$Opponents, [double]$RamKillFloorGB, [double]$CommitKillFloorGB) {
+    $p = New-Object System.Collections.Generic.List[string]
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { $p.Add("$Path missing"); return $p.ToArray() }
+    try { $plan = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable } catch { $p.Add("not JSON: $($_.Exception.Message)"); return $p.ToArray() }
+    if ($plan['schema'] -ne 'byz-s5-stress-plan/1') { $p.Add("schema '$($plan['schema'])' is not byz-s5-stress-plan/1"); return $p.ToArray() }
+    $steps = @($plan['steps'])
+    if ($steps.Count -lt 1) { $p.Add('no steps') }
+    $lords = @($plan['ai_lord_types'] | Select-Object -Unique)
+    if ($lords.Count -lt $Opponents) { $p.Add("$($lords.Count) distinct ai_lord_types for $Opponents opponents") }
+    $ram = [double]$plan['soft_floor_available_physical_gib']; $commit = [double]$plan['soft_floor_commit_headroom_gib']
+    if (-not ($ram -ge $RamKillFloorGB + 1)) { $p.Add("soft_floor_available_physical_gib $ram is not at least 1 GiB above -RamKillFloorGB $RamKillFloorGB") }
+    if (-not ($commit -ge $CommitKillFloorGB + 1)) { $p.Add("soft_floor_commit_headroom_gib $commit is not at least 1 GiB above -CommitKillFloorGB $CommitKillFloorGB") }
+    return $p.ToArray()
+}
+
 function Get-SelfTestLaunchFlags([bool]$GraphicsStartup, [string]$Scenario) {
     if ($GraphicsStartup) {
         if ($Scenario -ne 'S0') { throw 'Graphics startup is boot-only S0; editor scenarios are forbidden.' }

@@ -129,6 +129,8 @@ namespace ByzantineSelfTest.GuardTests
             _passed += driverPassed; _failed += driverFailed;
             var (s4Passed, s4Failed) = S4GarrisonEditorTests.Run();
             _passed += s4Passed; _failed += s4Failed;
+            var (s5Passed, s5Failed) = S5StressTests.Run();
+            _passed += s5Passed; _failed += s5Failed;
             Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed + preparedPassed + cadencePassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed + preparedFailed + cadenceFailed} FAIL");
             return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 && s3Failed == 0 && preparedFailed == 0 && cadenceFailed == 0 ? 0 : 1;
         }

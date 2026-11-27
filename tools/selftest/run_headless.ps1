@@ -55,7 +55,9 @@
            except those and -HashAllowlist. The lock is released in an inner finally. AbiCheck --native again.
       Scenarios: S4 finite ordinary/Garrison editor handler and native-identity probe; S3 native economic setup/employment only (no Medium delivery coverage); S0 boot census; S1 placement timing and stat readback; S2 measured travel speed (the probe, eight move
          legs, per-unit pace, ratios and speed-field change series; reads tools\selftest\s2_speed_targets.json, copied
-         into the run folder before the launch). Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3.
+         into the run folder before the launch); S5 skirmish AI/unit stress (-S5Opponents 1-7 computer lords; staged
+         military spawns, mass move/attack, save + load into the run folder; reads tools\selftest\s5_stress_plan.json,
+         copied into the run folder). Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3, 2400 s for S5.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -81,11 +83,14 @@
 .EXAMPLE
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S2 -WorkLogClaim "selftest S2 run 2026-10-13" -Detach
 .EXAMPLE
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 4 -DryRun
+.EXAMPLE
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\run-20261013-101500
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5')][string]$Scenario = 'S0',
+    [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
@@ -96,11 +101,11 @@ param(
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
     [string]$WorkLogClaim = '',
-    [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1/S4 480 s, S2/S3 900 s); else 150-3690
+    [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1/S4 480 s, S2/S3 900 s, S5 2400 s); else 150-3690
     [ValidateRange(20, 5000)][int]$StallMs = 100,
-    [double]$RamFloorGB = 0,          # 0: scenario reserve (measured G0/S1/S2 4 GiB; unmeasured S0/S3/S4 7); positive: larger author reserve
-    [double]$MinJobMemoryGB = 0,      # 0: scenario commitment budget (G0/S0/S1/S4 12 GiB; S2/S3 16)
-    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2 5.5; unmeasured S0/S4 4, S3 6)
+    [double]$RamFloorGB = 0,          # 0: scenario reserve (measured G0/S1/S2 4 GiB; unmeasured S0/S3/S4/S5 7); positive: larger author reserve
+    [double]$MinJobMemoryGB = 0,      # 0: scenario commitment budget (G0/S0/S1/S4 12 GiB; S2/S3 16; S5 20)
+    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2 5.5; unmeasured S0/S4 4, S3 6, S5 8)
     [double]$CommitMarginGB = 8,      # commit headroom left to the rest of the system when the cap is sized (at least 2)
     [double]$JobMemoryMaxGB = 32,     # the commit cap never exceeds this
     [double]$JobMemoryCapGB = 0,      # explicit commit cap (overrides the headroom sizing; at most -JobMemoryMaxGB)
@@ -147,6 +152,9 @@ if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStar
 }
 if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
+if ($GraphicsStartup -and $S5Opponents -ne 0) { throw '-S5Opponents is permitted only with batch -Scenario S5.' }
+$scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents }   # throws: S5 without 1-7, or -S5Opponents elsewhere
+$scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
 
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $PluginBuild) { $PluginBuild = Join-Path $repo 'runtime\selftest\bin\Release\net481' }
@@ -664,6 +672,12 @@ if ($Scenario -eq 'S2') {
     $runInputs += [pscustomobject]@{ Name = 'S2 target table'; Rel = 'tools/selftest/s2_speed_targets.json'; As = 's2-speed-targets.json'
         Use = 'unconfirmed targets are SKIP (INCOMPLETE)'; Missing = 'every S2 target would be SKIP' }
 }
+if ($Scenario -eq 'S5') {
+    $runInputs += [pscustomobject]@{ Name = 'S5 stress plan'; Rel = 'tools/selftest/s5_stress_plan.json'; As = 's5-stress-plan.json'
+        Use = 'steps, map candidates, unit mix, windows and soft floors (the driver refuses an invalid plan: S5 FAIL)'; Missing = 'S5 refuses to start' }
+    $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB)
+    Pre 'S5 plan: lords and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents; the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit)" })
+}
 foreach ($in in $runInputs) {
     $full = Join-Path $repo $in.Rel
     $st = Test-InputCommitted $repo $in.Rel
@@ -689,9 +703,10 @@ $plan = @(
     "Lock: py -3 -I $LockTool acquire --game <game> --session `"$Session (<run id>)`" --minutes $lockMinutes (purpose names the runner PID and run-state.json); every change below journaled with 'record'; run-state.json + $activeFile track the phase for -Recover",
     "Before-state: SHA-256 of $($hashZones -join ', ') ; listing of the whole game folder (excluding $($listingExclude -join ', '))",
     "Install: create $testPlugin with ByzantineSelfTest.dll (sha256 $(if ($pluginSha) { $pluginSha } else { 'n/a' })) and info.json",
-    $(if ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
+    $(if ($Scenario -eq 'S5') { "Run folder input: tools\selftest\s5_stress_plan.json -> <run>\s5-stress-plan.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there); S5 writes its saves into <run>\s5-saves\ (never the game's Saves folder, which the runner still compares) and <run>\s5-result.json; their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" }
+      elseif ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
-    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
+    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "S2 cadence observer: $([bool]$S2CadenceObserver); child BYZ_SELFTEST_S2_CADENCE_RUN $(if ($S2CadenceObserver) { '= exact generated run id (batch S2 only)' } else { 'explicitly removed, including any inherited value' }); the parent environment is unchanged",
     "S1 DDS body preflight: $([bool]$S1DdsBodyPreflight); child BYZ_SELFTEST_S1_DDS_BODY_RUN $(if ($S1DdsBodyPreflight) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); metadata only, no Hook construction/application or target invocation",
@@ -778,6 +793,10 @@ function Add-RunInput([string]$rel, [string]$copiedAs, [string]$ifMissing, [scri
 }
 try {
     if ($Scenario -eq 'S2') { Add-RunInput 'tools/selftest/s2_speed_targets.json' 's2-speed-targets.json' 'every S2 target is SKIP' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run } }
+    if ($Scenario -eq 'S5') {
+        Add-RunInput 'tools/selftest/s5_stress_plan.json' 's5-stress-plan.json' 'S5 refuses to start' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run }
+        if (-not (Test-Path -LiteralPath (Join-Path $run 's5-stress-plan.json'))) { throw 'The S5 stress plan was not copied.' }
+    }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
     if ($S3PrepareOnly -or $S3StorageSnapshot) {
         Add-RunInput 'tools/selftest/s3_prepare_cohort.txt' 's3-prepare-cohort.txt' 'prepare-only refuses without cohort authority' {
@@ -851,7 +870,7 @@ try {
     Say "Before-state: $($h0.Count) hashed files, $($l0.Count) listed files, $copied before-copies ($resynced re-copied), $($userTop.Count) user files, $($kept.Count) crash dumps kept ($(@($kept.Values | ForEach-Object { $_.How }) | Group-Object | ForEach-Object { "$($_.Count) $($_.Name)" }))"
 
     # ---- launch on a private desktop
-    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
+    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
     $envOverrides = @{ SteamAppId = '3024040'; SteamGameId = '3024040'; BYZ_SELFTEST_RUN = $runId }
     # A null override removes an inherited token from the copied child environment block.
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })

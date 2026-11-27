@@ -126,6 +126,7 @@ def main():
     check('fault listed', 'fault: kind=fault' in text and 'message=x y' in text)
     check('other plugins in LogOutput.log', "## BZSTAT lines of other plugins in the run's LogOutput.log: 1" in text and 'ByzantineRosterBalance sight 1' in text)
     check('S1 run has no S2 section', '## S2 travel speed' not in text)
+    check('S1 run has no S5 section', '## S5 skirmish' not in text)
     check('run without known-issue lines has no known-issue section', '## Known issues' not in text)
     print('fixture: %s' % run)
 
@@ -134,8 +135,58 @@ def main():
     s2_regressions(root, check)
     known_issue_section(root / 'run-20261013-040000', check)
     memory_floor_aborts(root, check)
+    s5_section(root / 'run-20261126-050000', check)
     print('test_summarize: %d FAIL' % len(failures))
     return 1 if failures else 0
+
+
+def s5_section(run, check):
+    '''An S5 run folder: the s5-result.json table, native limits, the cap and stop reasons, save/load identities; a
+    foreign schema is reported, never raised.'''
+    run.mkdir(parents=True, exist_ok=False)
+    (run / 'overall.txt').write_text('OVERALL INCOMPLETE\n', encoding='utf-8')
+    (run / 'result.txt').write_text('INCOMPLETE\nSKIP S5 step 10000: military units spawned and alive: stopped early\n', encoding='utf-8')
+    write_jsonl(run / 'result.jsonl', [{'type': 'run', 'scenario': 'S5', 'harness_version': '0.1.11+abc', 'harness_sha256': SHA}])
+    data = {
+        'schema': 'byz-s5-stress/1', 'run': 'byz-5', 'status': 'stopped-early', 'stop_reason': 'memory: available physical RAM 5.10 GiB under the S5 soft floor 6 GiB',
+        'plan_sha256': 'cd' * 32, 'seed': 20261126, 'opponents': 4,
+        'map': {'file': 'The Killing Plains.map', 'max_players': 8, 'world_size': 400},
+        'limits': {'chimps_limit': 10000, 'se_unit_record_span': 9999, 'usable_unit_ceiling': 9999, 'tribes_limit': 2000, 'tribes_count_at_baseline': 40,
+                   'structs_limit': 4000, 'structs_count_at_baseline': 300},
+        'steps': [
+            {'target': 500, 'capped_target': 500, 'status': 'completed', 'spawn': {'confirmed': 470, 'failed': 0}, 'census_after_spawn': {'military_alive': 512},
+             'movement': {'moved_fraction': 0.93}, 'battle': {'kills_melee': 40, 'kills_projectile': 12},
+             'tick_interval': {'p50_ms': 26, 'p99_ms': 31, 'max_ms': 44.2}, 'memory': {'peak_job_commit_gib': 9.5}},
+            {'target': 10000, 'capped_target': 9200, 'cap_reason': 'requested 10000 military units; the native unit limit leaves room for 9200',
+             'status': 'stopped-early', 'stop_reason': 'memory: available physical RAM 5.10 GiB under the S5 soft floor 6 GiB',
+             'spawn': {'confirmed': 3100, 'failed': 2}, 'census_after_spawn': {'military_alive': 5300}},
+            {'target': 20000, 'status': 'skipped', 'reason': 'not started: an earlier step stopped early'},
+        ],
+        'save_load': [{'after_step': 500, 'save': {'ms': 812.5, 'bytes': 4100000}, 'load': {'ms': 6400.0},
+                       'conservation': {'verdict': 'Exact', 'missing': 0, 'extra': 0, 'changed': 0}}],
+        'run_peak': {'job_commit_gib': 14.2, 'job_limit_gib': 22.0, 'working_set_gib': 7.9},
+    }
+    (run / 's5-result.json').write_text(json.dumps(data, indent=2), encoding='utf-8')
+    rc = summarize.main([str(run)])
+    text = (run / 'summary.md').read_text(encoding='utf-8')
+    check('S5 exit 0', rc == 0)
+    check('S5 section and status', '## S5 skirmish AI/unit stress' in text and '- status **stopped-early** (memory: available physical RAM 5.10 GiB' in text)
+    check('S5 native limits line', 'engine unit limit (PlayState.chimps_limit) 10000, SE unit record span 9999, usable ceiling 9999; tribes 40/2000' in text)
+    check('S5 completed step row', '| 500 | 500 | completed | 512 | 470 / 0 | 0.93 | 40 / 12 | 26 / 31 / 44.2 | 9.5 |  |' in text)
+    check('S5 stopped step row names the stop reason', '| 10000 | 9200 | stopped-early | 5300 | 3100 / 2 |' in text and 'under the S5 soft floor 6 GiB |' in text)
+    check('S5 skipped step row', '| 20000 | - | skipped | - | - / - | - | - / - | - / - / - | - | not started: an earlier step stopped early |' in text)
+    check('S5 save/load line', '- save/load after step 500: run save 812.5 ms 4100000 bytes, load 6400.0 ms; identities Exact (missing 0, extra 0, changed 0)' in text)
+    check('S5 run peaks', 'run peaks: job commit 14.2 GiB (job cap 22.0 GiB), working set 7.9 GiB' in text)
+    (run / 's5-result.json').write_text(json.dumps(dict(data, schema='byz-s5-stress/0')), encoding='utf-8')
+    summarize.main([str(run)])
+    text = (run / 'summary.md').read_text(encoding='utf-8')
+    check('S5 foreign schema reported, not raised', "- s5-result.json unreadable: schema 'byz-s5-stress/0' is not byz-s5-stress/1" in text)
+    (run / 's5-result.json').write_text('{"schema": ', encoding='utf-8')
+    summarize.main([str(run)])
+    text = (run / 'summary.md').read_text(encoding='utf-8')
+    check('S5 broken JSON reported, not raised', '- s5-result.json unreadable: not JSON' in text)
+    data2, problem = summarize.read_s5_result(run / 'missing.json')
+    check('S5 missing result is a problem, not an exception', data2 is None and problem == 'no s5-result.json')
 
 
 def write_jsonl(path, rows):

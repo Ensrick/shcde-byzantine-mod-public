@@ -15,6 +15,8 @@
 //   S1        S0, then ScenarioS1 (placement timing and stat readback on that editor map).
 //   S2        S0, then ScenarioS2 (measured travel speed on that editor map: probe, placements, eight move legs
 //             sampled every SE OnTick, per-unit pace, ratios and the speed-field change series).
+//   S5        S0 census, then ScenarioS5Stress at the main menu (no editor map): an ordinary skirmish with N computer
+//             opponents, staged military spawns, mass move/attack orders, save + load, tick/memory measurements.
 //   Finish    result.txt "END PASS|FAIL|INCOMPLETE", captured-log.txt, then Application.Quit().
 //
 // IMPORTANT FOR AI AGENTS:
@@ -66,6 +68,7 @@ namespace ByzantineSelfTest
         private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
         private S3EconomicFixture _s3;
         private ScenarioS4GarrisonEditor _s4;
+        private volatile ScenarioS5Stress _s5;   // read by the simulation thread (OnSimTick)
         private S1DdsFactoryProfile _ddsFactoryProfile;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
@@ -123,20 +126,21 @@ namespace ByzantineSelfTest
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
             Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckLateErrors);
             if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
-            else if (Decision.Scenario != "S3" && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
+            else if (Decision.Scenario != "S3" && Decision.Scenario != "S5" && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
             if (Decision.S3PreparedProbe) Ev.Expect(S3PreparedIdentityProbe.CheckName);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.S1DdsBodyPreflight) Ev.Expect(S1DdsLoadedBodyPreflight.CheckName);
             if (Decision.S1DdsFactoryProfile) Ev.Expect(S1DdsFactoryProfile.CheckName);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
+            if (Decision.Scenario == "S5") Ev.Expect(ScenarioS5Stress.Expected);
             if (Decision.Scenario == "S4") Ev.Expect(ScenarioS4GarrisonEditor.CheckInputs, ScenarioS4GarrisonEditor.CheckControl, ScenarioS4GarrisonEditor.CheckGarrison, ScenarioS4GarrisonEditor.CheckCleanup);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
                 "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : Decision.S3StorageSnapshot ? "S3-storage-raw-cells" : Decision.S3PrepareOnly ? "S3-helper-prepare-only" : "batch", "graphics_flag", Decision.GraphicsStartup,
                 "s3_prepare_only", Decision.S3PrepareOnly, "s3_storage_snapshot", Decision.S3StorageSnapshot, "s3_prepare_cohort_sha256", Decision.S3PrepareCohortSha,
                 "batch_mode", Application.isBatchMode, "private_desktop", Decision.DesktopName, "utc", Evidence.Utc());
             Ev.Bz("registry", false, "topic", "writer", "writer", SelfTestPlugin.Guid, "fields", "none", "keys", "none", "hook", "none",
-                "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); S3 places native economic prefabs and supplies popularity/food/iron through public APIs, then only observes employment links; no population or worker-link field is written");
+                "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); S3 places native economic prefabs and supplies popularity/food/iron through public APIs, then only observes employment links; no population or worker-link field is written; S5 starts a skirmish and spawns/orders/saves/loads per its own registry line (topic=s5-writes)");
             if (EngineLock == null && !Decision.GraphicsStartup && !Decision.S3PreparedProbe) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
             if (Decision.GraphicsStartup) Ev.Note("G0 boot only: no editor, input, intro bypass or simulation mutation. A UU initialization log is an entry witness; later Unity frames do not prove pixels or Present completion.");
             if (Decision.S3PrepareOnly) Ev.Note("Prepare-only: inactive typed detour identity only; no editor, capture, getter/receiver reads, Original/helper calls or Enable. Missing lock/cohort/preimage refuses.");
@@ -181,6 +185,7 @@ namespace ByzantineSelfTest
             SelfTestDriver.OnSimTick(tick);
             Ev.SimTick = SelfTestDriver.Ticks;
             _s2?.OnSimTick(tick, SelfTestDriver.Ticks);
+            _s5?.OnSimTick(tick);
         }
 
         internal static string SeVersion()
@@ -192,7 +197,7 @@ namespace ByzantineSelfTest
         /// <summary>Seconds until the run's hard deadline (-byz-deadline).</summary>
         internal float SecondsLeft => _hardDeadline - Time.realtimeSinceStartup;
 
-        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : null;
+        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : _s5 != null ? _s5.Progress : null;
 
         private void Advance(Stage stage, float seconds)
         {
@@ -216,7 +221,7 @@ namespace ByzantineSelfTest
                 }
                 if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
-                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s4.Tick(now)) Finish(); return; }
+                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s5 != null ? _s5.Tick(now) : _s4.Tick(now)) Finish(); return; }
                 bool graphicsStage = _stage == Stage.GraphicsStartup;
                 if (now < _next)
                 {
@@ -256,6 +261,12 @@ namespace ByzantineSelfTest
                         if (Decision.Scenario == "S3")
                         {
                             _s3 = new S3EconomicFixture(this);
+                            _stage = Stage.Scenario;
+                            return;
+                        }
+                        if (Decision.Scenario == "S5")
+                        {
+                            _s5 = new ScenarioS5Stress(this);
                             _stage = Stage.Scenario;
                             return;
                         }
@@ -734,6 +745,7 @@ namespace ByzantineSelfTest
             if (Decision.GraphicsStartup) PresentCallbackProbe.Stop();
             _stage = Stage.Done;
             try { _s4?.Dispose(); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S4 cleanup: " + ex.Message); }
+            try { _s5?.Dispose(); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S5 cleanup: " + ex.Message); }
             try { _s3?.Dispose(); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S3 cleanup: " + ex.Message); }
             try { _s2?.Abort("the run finished before S2 did"); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S2 early stop: " + ex.Message); }
             try

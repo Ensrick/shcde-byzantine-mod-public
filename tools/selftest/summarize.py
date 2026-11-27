@@ -271,6 +271,7 @@ def summarize(run, max_lines=40):
             w('- %s: %s (dll %s, list derived from %s...)' % (b.get('subject'), b.get('not_exercised'), str(b.get('dll_sha256'))[:8], b.get('derived_from')))
 
     s2_lines(out, run, rows, bz, result, max_lines)
+    s5_lines(out, run)
 
     unity = read_lines(run / 'unity-exceptions.txt')
     if unity:
@@ -320,6 +321,73 @@ def summarize(run, max_lines=40):
 def fmt3(v):
     v = num(v, None) if v is not None else None
     return '-' if v is None else '%.3f' % v
+
+
+def read_s5_result(path):
+    '''<run>/s5-result.json (schema byz-s5-stress/1) as a dict, or (None, problem). Mirrors S5ResultReader.Parse in
+    runtime/selftest/src/S5StressContract.cs: a missing or foreign file is a problem, never an exception.'''
+    path = Path(path)
+    if not path.exists():
+        return None, 'no s5-result.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as e:
+        return None, 'not JSON: %s' % e
+    if not isinstance(data, dict) or data.get('schema') != 'byz-s5-stress/1':
+        return None, 'schema %r is not byz-s5-stress/1' % (data.get('schema') if isinstance(data, dict) else None)
+    if not isinstance(data.get('steps'), list):
+        return None, 'steps missing'
+    return data, None
+
+
+def s5_lines(out, run):
+    '''The S5 stress section (nothing when the run folder has no s5-result.json).'''
+    data, problem = read_s5_result(Path(run) / 's5-result.json')
+    if data is None and problem == 'no s5-result.json':
+        return
+    w = out.append
+    w('')
+    w('## S5 skirmish AI/unit stress')
+    w('')
+    if data is None:
+        w('- s5-result.json unreadable: %s' % problem)
+        return
+    m = data.get('map') or {}
+    lim = data.get('limits') or {}
+    peak = data.get('run_peak') or {}
+    w('- status **%s**%s; %s computer opponents; map `%s` (max players %s, world %s); plan sha256 `%s`, seed %s' % (
+        data.get('status'), ' (%s)' % data['stop_reason'] if data.get('stop_reason') else '', data.get('opponents'), m.get('file'),
+        m.get('max_players'), m.get('world_size'), data.get('plan_sha256'), data.get('seed')))
+    if lim:
+        w('- native limits: engine unit limit (PlayState.chimps_limit) %s, SE unit record span %s, usable ceiling %s; tribes %s/%s; structures %s/%s' % (
+            lim.get('chimps_limit'), lim.get('se_unit_record_span'), lim.get('usable_unit_ceiling'), lim.get('tribes_count_at_baseline'),
+            lim.get('tribes_limit'), lim.get('structs_count_at_baseline'), lim.get('structs_limit')))
+    w('- run peaks: job commit %s GiB (job cap %s GiB), working set %s GiB' % (peak.get('job_commit_gib'), peak.get('job_limit_gib'), peak.get('working_set_gib')))
+    w('')
+    w('| target | capped | status | military alive after spawn | spawned / refused | moved fraction | kills melee / projectile | OnTick p50 / p99 / max ms | peak job GiB | stop or cap reason |')
+    w('|---:|---:|---|---:|---|---:|---|---|---:|---|')
+    for s in data['steps']:
+        sp = s.get('spawn') or {}
+        ca = s.get('census_after_spawn') or {}
+        mv = s.get('movement') or {}
+        bt = s.get('battle') or {}
+        ti = s.get('tick_interval') or {}
+        me = s.get('memory') or {}
+        reason = s.get('stop_reason') or s.get('reason') or s.get('cap_reason') or ''
+        w('| %s | %s | %s | %s | %s / %s | %s | %s / %s | %s / %s / %s | %s | %s |' % (
+            s.get('target'), s.get('capped_target', '-'), s.get('status'), ca.get('military_alive', '-'), sp.get('confirmed', '-'), sp.get('failed', '-'),
+            mv.get('moved_fraction', '-'), bt.get('kills_melee', '-'), bt.get('kills_projectile', '-'), ti.get('p50_ms', '-'), ti.get('p99_ms', '-'),
+            ti.get('max_ms', '-'), me.get('peak_job_commit_gib', '-'), md_cell(str(reason))))
+    cycles = data.get('save_load') or []
+    if cycles:
+        w('')
+        for c in cycles:
+            cons = c.get('conservation') or {}
+            save = c.get('save') or {}
+            load = c.get('load') or {}
+            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms; identities %s (missing %s, extra %s, changed %s)%s' % (
+                c.get('after_step'), c.get('status', 'run'), save.get('ms', '-'), save.get('bytes', '-'), load.get('ms', '-'), cons.get('verdict', '-'),
+                cons.get('missing', '-'), cons.get('extra', '-'), cons.get('changed', '-'), '; ' + c['reason'] if c.get('reason') else ''))
 
 
 def s2_lines(out, run, rows, bz, result, max_lines):
