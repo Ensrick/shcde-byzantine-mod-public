@@ -15,7 +15,7 @@ namespace ByzantineCataphractTest
  public sealed class Plugin:BaseUnityPlugin
  {
 #if CAT_DDS
-  internal const string Version="0.1.1.1";
+  internal const string Version="0.1.1.2";
 #else
   internal const string Version="0.1.0";
 #endif

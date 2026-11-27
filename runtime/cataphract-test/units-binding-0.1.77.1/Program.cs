@@ -1,5 +1,5 @@
 // BindingChecks --cat <ByzantineCataphractTest.dll> --old <ByzantineUnits 0.1.77> --new <ByzantineUnits 0.1.77.1>
-//               --unqualified <any other ByzantineUnits build> --game <game folder>
+//               --unqualified <any other ByzantineUnits build> --game <game folder> [--also <another accepted Units DLL>]
 //   Part 1: Mono.Cecil. Every ByzantineUnits type/member the CataphractTest DLL references, and every member its
 //           UnitsBridge binds by name, must have the identical definition in old and new (signature, attributes,
 //           normalized IL, locals, handlers; whole shape for the small types it reads).
@@ -28,6 +28,7 @@ internal static class Program
         for (int i = 0; i + 1 < args.Length; i += 2) a[args[i]] = args[i + 1];
         if (a.ContainsKey("--bridge-units")) return Bridge(a["--cat"], a["--bridge-units"], a["--bridge-pin"], a["--game"], a.ContainsKey("--expect-refusal"));
         string cat = a["--cat"], oldUnits = a["--old"], newUnits = a["--new"], other = a["--unqualified"], game = a["--game"];
+        string also = a.ContainsKey("--also") ? a["--also"] : null;
         Console.WriteLine($"CataphractTest {Sha(cat)}; Units old {Sha(oldUnits)}; new {Sha(newUnits)}");
 
         var resolver = new DefaultAssemblyResolver();
@@ -94,6 +95,11 @@ internal static class Program
         Check(Child(self, cat, other, pin, game, true) == 0, "installed pin (0.1.77): actual UnitsBridge refuses any other Units build");
         Check(Child(self, cat, newUnits, zero, game, true) == 0, "changed pin: 0.1.77.1 is not accepted without the 0.1.77 pin");
         Check(Child(self, cat, oldUnits, zero, game, true) == 0, "changed pin: 0.1.77 is refused");
+        if (also != null)
+        {
+            Check(Child(self, cat, also, pin, game, false) == 0, "installed pin (0.1.77): actual UnitsBridge also accepts " + Path.GetFileName(Path.GetDirectoryName(also)));
+            Check(Child(self, cat, also, zero, game, true) == 0, "changed pin: " + Path.GetFileName(Path.GetDirectoryName(also)) + " is not accepted without the 0.1.77 pin");
+        }
         Console.WriteLine($"{(fail == 0 ? "PASS" : "FAIL")} {pass} checks passed, {fail} failed");
         return fail == 0 ? 0 : 1;
     }

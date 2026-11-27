@@ -1,4 +1,11 @@
 # Changelog
+## 0.1.1.2 (2026-11-27, Units 0.1.77.2 dependency binding, staged, not installed)
+
+Requalify 0.1.1.1 (f5c59e5f) for ByzantineUnits 0.1.77.2 (APIShared exact identities, `c1eca5d8`). `UnitsBridge` now accepts,
+when the unchanged file pin is 0.1.77, exactly 0.1.77.1 (`9b16af35`) and 0.1.77.2 (`c1eca5d8`), so either Units rollback step
+keeps the Cataphracts. Every Units member this plugin references or binds by name is unchanged between 0.1.77 and 0.1.77.2
+(units-binding-0.1.77.1 checks, now taking further accepted DLLs). No art, metadata or other source change.
+
 ## 0.1.1.1 (2026-11-27, Units 0.1.77.1 dependency binding, staged, not installed)
 
 Requalify the installed 0.1.1 (source 23010213) for ByzantineUnits 0.1.77.1 (PERF-02 page prefetch). The art banks
