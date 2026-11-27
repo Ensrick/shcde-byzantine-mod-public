@@ -183,3 +183,11 @@ Current source changes remain pending independent review, the committed build,
 and the targeted historical-identity refusal/current-identity checks. No
 runtime, author, release or installation acceptance follows from this source
 qualification.
+
+## 2026-11-27 PERF-02 prefetch store (side branches only, not on main)
+
+Claude (startup-perf agent), at the lead's direction: `loader/DdsTexture.cs` gained a bounded background verify
+store (`DdsPrefetch`, two below-normal threads, six files, 30 s expiry; `ReadVerified` takes bytes its own
+`ReadCore` hashed for the identical path, hash and size) and `loader/prefetch-checks/`, only on branches
+`claude/units-01771-perf02-prefetch-20261127` and `claude/preview-01182-perf02-prefetch-20261127` (Units 0.1.77.1,
+Preview 0.1.18.2). This folder on main is unchanged. Record: `runtime/units/recipes/0.1.77.1-perf02-prefetch/README.md`.

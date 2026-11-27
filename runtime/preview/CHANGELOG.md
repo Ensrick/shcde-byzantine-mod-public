@@ -12,6 +12,11 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
+## 0.1.18.2 PERF-02 first-use page prefetch (2026-11-27, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01182-perf02-prefetch-20261127` (0f52e3e4 on the installed 0.1.18.1). Record:
+  `recipes/0.1.18.2-perf02-prefetch/README.md`. 0.1.19 must carry this and 0.1.18.1.
+
 ## 0.1.18.1 speech through APIShared UnitVoiceEvents (2026-11-26, STAGED from a side branch, not installed)
 
 - Built from `claude/preview-01181-apishared-voice-20261126` (0cb3051d on the installed 0.1.18 source 40caa706),

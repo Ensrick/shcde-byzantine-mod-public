@@ -1,0 +1,9 @@
+startup-hash|provider=windows-bcrypt|algorithm=sha256|selftest=true|live_startup_verdict=pending
+ESTIMATE (desktop CLR, warm file cache): Unity-thread read+hash per S1 case, today vs prefetched vs miss with the mask in parallel
+  #30 Vanguard (1 pair): 2 files 31 MiB; today 26.8 ms; prefetched take 0.02 ms; miss with parallel mask 16.4 ms
+  #42 Sentinel (pages 2+21): 4 files 63 MiB; today 57.6 ms; prefetched take 0.02 ms; miss with parallel mask 37.2 ms
+  #49 Cataphract (pages 0+2): 4 files 56 MiB; today 49.3 ms; prefetched take 0.02 ms; miss with parallel mask 31.0 ms
+  #63 Border Rider (coat+top): 4 files 39 MiB; today 36.6 ms; prefetched take 0.02 ms; miss with parallel mask 21.2 ms
+  #68 Hoplite (body+alert+rest): 6 files 40 MiB; today 38.9 ms; prefetched take 0.03 ms; miss with parallel mask 21.4 ms
+store: requested 171, completed 165, hits 158 (waited 18, max 3.7 ms), misses 174, unstarted 3, dropped 3, expired 6, errors 1, worker 2145 ms
+PASS 24 checks passed, 0 failed
