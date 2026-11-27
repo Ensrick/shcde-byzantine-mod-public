@@ -413,14 +413,34 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   projects the step's memory: per-unit growth = the largest (step peak - baseline) / (step peak occupied records -
   baseline records) over the executed steps that added at least `projection_min_units_for_rate` (50) units, separately
   for working set and job commit, never below `projection_min_mib_per_unit` (0.05 MiB); until such a step exists the
-  plan's `projection_prior_mib_per_unit` (0.5 MiB) is used. Projected peak = max(now, the last step's peak) + rate x new
-  units x `projection_safety_factor` (1.5) + `projection_step_overhead_gib` (0.5) + `projection_save_load_overhead_gib`
-  (1.0) when the step saves and loads. The step starts only when the added working set fits in available physical RAM
-  minus the soft RAM floor, the added commit fits in the commit headroom minus its soft floor, and the projected job
-  commit stays within the job cap fraction; an unreadable value refuses. Otherwise the step is not started: status
-  `stopped-by-headroom`, its check a required SKIP with every number (also `projection` in `s5-result.json` and BZSTAT
-  `topic=s5-projection`), and no later step starts. The baseline (`memory_baseline`) is read after the skirmish
-  baseline window, before any harness unit.
+  plan's `projection_prior_mib_per_unit` (0.25 MiB) is used. Projected peak = max(now, the last step's peak) + rate x
+  new units x `projection_safety_factor` (1.25) + the step allowance + the save/load allowance when the step saves and
+  loads. The step starts only when the added working set fits in available physical RAM minus the soft RAM floor, the
+  added commit fits in the commit headroom minus its soft floor, and the projected job commit stays within the job cap
+  fraction; an unreadable value refuses. The baseline (`memory_baseline`) is read after the skirmish baseline window,
+  before any harness unit.
+- **Calibration (0.1.18, lead 2026-11-27).** run-20261127-142829 refused step 2000 on +1.78 GiB projected against 0.67
+  GiB of room, 1.5 GiB of it plan guesses. Measured so far: per unit 0.05-0.156 MiB working set and 0.064-0.195 MiB job
+  commit (runs 3 and 4); the whole of run 3 (2,604 units, two save/load cycles) stayed within +0.79 GiB of its baseline
+  (process and job lifetime peaks); the lifetime peaks exceeded the highest 0.5 s sample by 0.125 GiB in run 3 and by
+  0.34 / 0.43 GiB in run 4 outside its steps. Priors now: 0.25 MiB per unit, factor 1.25, step and save/load allowances
+  0.25 GiB each. Once measured they are replaced: a background sampler reads the working set and job commit every 100
+  ms (it sees the synchronous save and load calls, which the 0.5 s main-thread samples cannot); the step allowance is the
+  largest unsampled excess of an executed step (how far the process or job lifetime peak rose above the sampled step
+  peak, outside its save/load cycle; 0 when it did not rise), the save/load allowance the largest cycle transient (the
+  highest reading during pause, save, load and resume, or a lifetime peak that rose then, minus the reading right before
+  the pause), each times the safety factor and at least `projection_min_overhead_gib` (0.1). Step peaks exclude the
+  save/load cycle, which is recorded apart (`save_load_peak_*`, the cycle's `memory`, BZSTAT `topic=s5-save-load-memory`),
+  so a cycle does not inflate the per-unit rate. The soft floors (5 GiB RAM, 10 GiB commit, 0.85 of the job cap) and the
+  runner's kill floors (4 / 8 GiB) are unchanged. With these rules the run-4 step 2000 readings project +0.58 GiB
+  against 0.67 GiB of room and fit (GuardTests).
+- **Step-size fallback.** When the planned step does not fit, the driver runs the largest step that does
+  (`S5Projection.MaxFitUnits`, each limit being linear in the unit count) if it adds at least `fallback_min_units` (100):
+  the step's `capped_target` and `deficit` become the fitted ones, `cap_reason` says "reduced by memory headroom" with the
+  planned size and the reason, and `projection_planned`, `projection` (fitted) and `reduced_by_headroom` hold both sets of
+  numbers; later steps are still projected. Below `fallback_min_units` the step is not started: status
+  `stopped-by-headroom`, its check a required SKIP with every number (also BZSTAT `topic=s5-projection`), and no later
+  step starts.
 - **`-S5MaxUnits <n>`** (guard `-byz-s5-max-units`, 1-20000, S5 only): only the plan steps at or below n run, with
   their save/load cycles; the others are recorded as `excluded_steps`, not expected and not SKIP. `-S5MaxUnits 2000`
   runs 500 and 2,000 with one save/load cycle; a value below the first step is refused by the runner and the driver.
@@ -451,7 +471,10 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   plus the 4 GiB reserve (= the runtime kill floor), so 9.5 GiB of available physical RAM at the start, and a job
   commit cap of at least 12 GiB sized from the current commit headroom (G0 measured 3.95 GB game working set and 8.33 GB
   peak job commit). Explicit overrides cannot go lower. S5 itself is unmeasured: everything beyond the entry is guarded
-  in the run by the projection, the soft floors and the unchanged watchdog. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
+  in the run by the projection, the soft floors and the unchanged watchdog. 4 and 7 opponents use the same plan: seven
+  distinct lord types, eight-player maps first, a front anchor per player (each army owns at least 548 open tiles within
+  30 of its anchor at 7 opponents, against the 109 its share of the ceiling needs; GuardTests), and the projection starts
+  from that run's own baseline. Default `-TimeoutSeconds` 2400 (driver deadline 2310 s);
   the plan's worst case (boot, start, baseline, three steps of at most 300 + 45 s, two save/load cycles) stays under the 2310 s driver deadline (a GuardTests case checks it).
   A step now takes about 4 minutes (spawn under 1 s, init wait under 30 s, settle 10 s, move 60 s, battle 120 s, plus
   about 45 s per save/load cycle); the three steps of run-20261127-133339 took 2.2 to 2.6 minutes each with the 60 s battle.

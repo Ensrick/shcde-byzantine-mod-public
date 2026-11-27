@@ -158,6 +158,11 @@ namespace ByzantineSelfTest
             public double MovedFraction = -1;
             public int KillsMelee, KillsProjectile;
             public double PeakJobGiB, PeakWsGiB, PeakPrivateGiB, MinAvailGiB = double.MaxValue, MinCommitGiB = double.MaxValue;
+            // Lifetime peaks (process PeakWorkingSetSize, job PeakJobMemoryUsed) at the step start, around its save/load
+            // cycle and at its end, for the unsampled excess outside the cycle (S5StepMemory.UnsampledExcess).
+            public double LifeWs0 = -1, LifeJob0 = -1, LifeWsC0 = -1, LifeJobC0 = -1, LifeWsC1 = -1, LifeJobC1 = -1;
+            public double CyclePeakWsGiB, CyclePeakJobGiB;
+            public int PlannedDeficit = -1;
             public int PeakUnits;
         }
 
@@ -220,6 +225,18 @@ namespace ByzantineSelfTest
         private S5MemoryPoint _memBaseline;
         private readonly List<S5StepMemory> _memHistory = new List<S5StepMemory>();
         private bool _aborted;
+        private readonly List<S5CycleMemory> _cycleMem = new List<S5CycleMemory>();
+
+        // Background memory sampler (lead, 2026-11-27: calibrate the projection from measured data): every SamplerMs it
+        // reads the working set and job commit, so the synchronous save and load calls (about 1 s each) and transients
+        // between the 0.5 s main-thread samples are seen. Segment maxima under _memLock.
+        private const int SamplerMs = 100;
+        private Thread _sampler;
+        private volatile bool _samplerStop;
+        private readonly object _memLock = new object();
+        private volatile bool _cycleActive;
+        private double _samplerStepWs, _samplerStepJob, _samplerCycleWs, _samplerCycleJob, _cycleWsBefore, _cycleJobBefore;
+        private long _samplerSamples, _samplerCycleSamples;
 
         // Simulation thread state (lock _sync).
         private readonly S5TickGate _gate = new S5TickGate();
@@ -671,6 +688,7 @@ namespace ByzantineSelfTest
             var mem = S5Mem.Take();
             Track(mem);
             _memBaseline = new S5MemoryPoint(mem.WorkingSet / S5Mem.GiB, mem.JobCommitted / S5Mem.GiB, c.Occupied);
+            StartSampler();
             _result.Add("memory_baseline", new S5Obj().Add("working_set_gib", Round(_memBaseline.WorkingSetGiB)).Add("working_set_source", mem.WorkingSetSource).Add("job_commit_gib", Round(_memBaseline.CommitGiB))
                 .Add("occupied_records", c.Occupied).Add("available_physical_gib", Round(mem.AvailablePhysical / S5Mem.GiB)).Add("commit_headroom_gib", Round(mem.CommitHeadroom / S5Mem.GiB))
                 .Add("job_limit_gib", mem.JobLimit > 0 ? (object)Round(mem.JobLimit / S5Mem.GiB) : null));
@@ -708,23 +726,52 @@ namespace ByzantineSelfTest
             _step.Capped = S5Pool.CappedTarget(target, c.MilitaryAlive, headroom, out _step.CapReason);
             _step.Deficit = Math.Max(0, _step.Capped - c.MilitaryAlive);
             var military = _players.ToDictionary(p => p, p => Get(c.Military, p));
-            var split = S5Allocation.Split(_step.Deficit, _players, military);
-            _step.Record.Add("military_alive_before", c.MilitaryAlive).Add("spawn_headroom", headroom).Add("capped_target", _step.Capped).Add("cap_reason", _step.CapReason)
-                .Add("deficit", _step.Deficit).Add("allocation", Counts(split));
-            if (_step.CapReason != null) Ev.Note($"S5 step {target}: {_step.CapReason}; capped at {_step.Capped}");
             var m = S5Mem.Take();
             Track(m);
+            _step.LifeWs0 = m.PeakWorkingSet / S5Mem.GiB; _step.LifeJob0 = m.JobPeak / S5Mem.GiB;
+            lock (_memLock) { _samplerStepWs = 0; _samplerStepJob = 0; }
             var nowMem = new S5MemoryNow
             {
                 AvailablePhysicalGiB = m.AvailablePhysical / S5Mem.GiB, CommitHeadroomGiB = m.CommitHeadroom / S5Mem.GiB,
                 JobCommitGiB = m.JobCommitted / S5Mem.GiB, JobLimitGiB = m.JobLimit / S5Mem.GiB, WorkingSetGiB = m.WorkingSet / S5Mem.GiB,
             };
-            var proj = S5Projection.Evaluate(_plan, _memBaseline, _memHistory, nowMem, _step.Deficit, _step.SaveLoad);
+            var proj = S5Projection.Evaluate(_plan, _memBaseline, _memHistory, nowMem, _step.Deficit, _step.SaveLoad, _cycleMem);
+            // Step-size fallback (lead, 2026-11-27): when the planned step does not fit, run the largest step that does
+            // (at least fallback_min_units new units) and report both; below that the step is stopped-by-headroom.
+            if (!proj.Fits && proj.MaxFitUnits >= _plan.FallbackMinUnits)
+            {
+                var planned = proj;
+                int n = proj.MaxFitUnits;
+                var fitted = S5Projection.Evaluate(_plan, _memBaseline, _memHistory, nowMem, n, _step.SaveLoad, _cycleMem);
+                while (!fitted.Fits && n > _plan.FallbackMinUnits)
+                {
+                    n = Math.Max(_plan.FallbackMinUnits, n - Math.Max(1, n / 20));
+                    fitted = S5Projection.Evaluate(_plan, _memBaseline, _memHistory, nowMem, n, _step.SaveLoad, _cycleMem);
+                }
+                if (fitted.Fits)
+                {
+                    string why = $"reduced by memory headroom: the planned {_step.Deficit} new units (capped target {_step.Capped}) do not fit ({planned.Reason}); the largest fitting step adds {n}";
+                    _step.Record.Add("projection_planned", planned.ToObj().Add("working_set_source", m.WorkingSetSource))
+                        .Add("reduced_by_headroom", new S5Obj().Add("planned_deficit", _step.Deficit).Add("planned_capped_target", _step.Capped)
+                            .Add("fitted_deficit", n).Add("fitted_capped_target", c.MilitaryAlive + n).Add("reason", planned.Reason).Add("fallback_min_units", _plan.FallbackMinUnits));
+                    _step.PlannedDeficit = _step.Deficit;
+                    _step.Deficit = n;
+                    _step.Capped = c.MilitaryAlive + n;
+                    _step.CapReason = _step.CapReason == null ? why : _step.CapReason + "; " + why;
+                    proj = fitted;
+                }
+            }
+            var split = S5Allocation.Split(_step.Deficit, _players, military);
+            _step.Record.Add("military_alive_before", c.MilitaryAlive).Add("spawn_headroom", headroom).Add("capped_target", _step.Capped).Add("cap_reason", _step.CapReason)
+                .Add("deficit", _step.Deficit).Add("allocation", Counts(split));
+            if (_step.CapReason != null) Ev.Note($"S5 step {target}: {_step.CapReason}; capped at {_step.Capped}");
             _step.Record.Add("projection", proj.ToObj().Add("working_set_source", m.WorkingSetSource));
             Ev.Bz("counter", !proj.Fits, "topic", "s5-projection", "target", target, "fits", proj.Fits, "new_units", proj.NewUnits,
+                "planned_new_units", _step.PlannedDeficit >= 0 ? _step.PlannedDeficit : proj.NewUnits, "max_fit_units", proj.MaxFitUnits,
                 "ws_mib_per_unit", Math.Round(proj.WsMiBPerUnit, 4), "commit_mib_per_unit", Math.Round(proj.CommitMiBPerUnit, 4),
                 "added_ws_gib", Math.Round(proj.AddedWsGiB, 3), "ws_room_gib", Math.Round(proj.WsRoomGiB, 3),
                 "added_commit_gib", Math.Round(proj.AddedCommitGiB, 3), "commit_room_gib", Math.Round(proj.CommitRoomGiB, 3),
+                "step_allowance_ws_gib", Math.Round(proj.StepOverheadWsGiB, 3), "save_load_allowance_ws_gib", Math.Round(proj.SaveLoadOverheadWsGiB, 3),
                 "projected_job_commit_gib", Math.Round(proj.ProjectedCommitGiB, 3), "job_limit_gib", Math.Round(nowMem.JobLimitGiB, 3));
             if (!proj.Fits)
             {
@@ -743,7 +790,7 @@ namespace ByzantineSelfTest
         /// with the numbers, and no later (larger) step starts.</summary>
         private void StopByHeadroom(int target, S5Projection proj)
         {
-            string why = "stopped-by-headroom: " + proj.Reason;
+            string why = "stopped-by-headroom: " + proj.Reason + (proj.MaxFitUnits >= 0 ? $"; the largest fitting step ({proj.MaxFitUnits} new units) is below fallback_min_units {_plan.FallbackMinUnits}" : "");
             _step.Status = "stopped-by-headroom";
             _step.StopReason = why;
             _stopEscalation = true;
@@ -927,6 +974,95 @@ namespace ByzantineSelfTest
         {
             global::Director.instance.SetPausedState(false);
             lock (_sync) _gate.Resume(Stopwatch.GetTimestamp());
+            EndCycleMemory();
+        }
+
+        // ---- memory sampler and the save/load transient
+
+        private void StartSampler()
+        {
+            if (_sampler != null) return;
+            _samplerStop = false;
+            _sampler = new Thread(SamplerLoop) { IsBackground = true, Name = "S5 memory sampler" };
+            _sampler.Start();
+        }
+
+        private void SamplerLoop()
+        {
+            while (!_samplerStop)
+            {
+                try
+                {
+                    var s = S5Mem.TakeFast();
+                    double ws = s.WorkingSet / S5Mem.GiB, job = s.JobCommitted / S5Mem.GiB;
+                    lock (_memLock)
+                    {
+                        _samplerSamples++;
+                        if (_cycleActive)
+                        {
+                            _samplerCycleSamples++;
+                            if (ws > _samplerCycleWs) _samplerCycleWs = ws;
+                            if (job > _samplerCycleJob) _samplerCycleJob = job;
+                        }
+                        else
+                        {
+                            if (ws > _samplerStepWs) _samplerStepWs = ws;
+                            if (job > _samplerStepJob) _samplerStepJob = job;
+                        }
+                        if (ws > _runPeakWsGiB) _runPeakWsGiB = ws;
+                        if (job > _runPeakJobGiB) _runPeakJobGiB = job;
+                    }
+                }
+                catch { }
+                Thread.Sleep(SamplerMs);
+            }
+        }
+
+        /// <summary>Right before the stock pause: the reading the cycle transient is measured from.</summary>
+        private void BeginCycleMemory()
+        {
+            var b = S5Mem.Take();
+            Track(b);
+            if (_step != null) { _step.LifeWsC0 = b.PeakWorkingSet / S5Mem.GiB; _step.LifeJobC0 = b.JobPeak / S5Mem.GiB; }
+            lock (_memLock)
+            {
+                _cycleWsBefore = b.WorkingSet / S5Mem.GiB;
+                _cycleJobBefore = b.JobCommitted / S5Mem.GiB;
+                _samplerCycleWs = 0; _samplerCycleJob = 0; _samplerCycleSamples = 0;
+                _cycleActive = true;
+            }
+        }
+
+        /// <summary>At the resume (or a failed cycle's end): the cycle's transient over the reading before the pause.</summary>
+        private void EndCycleMemory()
+        {
+            if (!_cycleActive) return;
+            var a = S5Mem.Take();
+            double wsMax, jobMax, wsBefore, jobBefore;
+            long samples;
+            lock (_memLock)
+            {
+                _cycleActive = false;
+                wsMax = Math.Max(_samplerCycleWs, a.WorkingSet / S5Mem.GiB); jobMax = Math.Max(_samplerCycleJob, a.JobCommitted / S5Mem.GiB);
+                wsBefore = _cycleWsBefore; jobBefore = _cycleJobBefore; samples = _samplerCycleSamples;
+            }
+            double lifeWs1 = a.PeakWorkingSet / S5Mem.GiB, lifeJob1 = a.JobPeak / S5Mem.GiB;
+            double lifeWs0 = _step?.LifeWsC0 ?? -1, lifeJob0 = _step?.LifeJobC0 ?? -1;
+            if (_step != null)
+            {
+                _step.LifeWsC1 = lifeWs1; _step.LifeJobC1 = lifeJob1;
+                _step.CyclePeakWsGiB = Math.Max(_step.CyclePeakWsGiB, wsMax); _step.CyclePeakJobGiB = Math.Max(_step.CyclePeakJobGiB, jobMax);
+            }
+            double tWs = S5CycleMemory.Transient(wsBefore, wsMax, lifeWs0, lifeWs1), tJob = S5CycleMemory.Transient(jobBefore, jobMax, lifeJob0, lifeJob1);
+            if (tWs >= 0 && tJob >= 0) _cycleMem.Add(new S5CycleMemory(_step?.Target ?? 0, tWs, tJob));
+            _cycle?.Add("memory", new S5Obj().Add("working_set_before_gib", Round(wsBefore)).Add("job_commit_before_gib", Round(jobBefore))
+                .Add("sampled_max_working_set_gib", Round(wsMax)).Add("sampled_max_job_commit_gib", Round(jobMax)).Add("sampler_samples", samples).Add("sampler_ms", SamplerMs)
+                .Add("process_peak_working_set_before_gib", Round(lifeWs0)).Add("process_peak_working_set_after_gib", Round(lifeWs1))
+                .Add("job_peak_before_gib", Round(lifeJob0)).Add("job_peak_after_gib", Round(lifeJob1))
+                .Add("transient_working_set_gib", tWs >= 0 ? (object)Round(tWs) : null).Add("transient_job_commit_gib", tJob >= 0 ? (object)Round(tJob) : null)
+                .Add("rule", "highest reading during the cycle (100 ms sampler; a lifetime peak that rose during it) minus the reading right before the stock pause"));
+            Ev.BzQuiet("counter", "topic", "s5-save-load-memory", "after_step", _step?.Target ?? 0, "transient_ws_gib", tWs >= 0 ? (object)Round(tWs) : "-",
+                "transient_commit_gib", tJob >= 0 ? (object)Round(tJob) : "-", "samples", samples);
         }
 
         private void DoSettle(float now)
@@ -945,6 +1081,7 @@ namespace ByzantineSelfTest
                 else
                 {
                     _cycle = new S5Obj().Add("after_step", _step.Target);
+                    BeginCycleMemory();
                     lock (_sync) { _gate.Pause(); _deletedWhilePaused = 0; }   // the pause gap is reported by the cycle, not in the OnTick histograms
                     global::Director.instance.SetPausedState(true);   // the stock pause; the in-game save request pauses the same way (KeyManager Save)
                     _savePauseEvents = SelfTestDriver.Ticks;
@@ -1285,9 +1422,22 @@ namespace ByzantineSelfTest
             var cEnd = TakeCensus();
             if (_window != null) EndWindow(now, cEnd, null);
             lock (_sync) if (_gate.Paused) _gate.Resume(Stopwatch.GetTimestamp());   // a failed save/load path that never resumed
+            EndCycleMemory();
+            var mEnd = S5Mem.Take();
+            Track(mEnd);
+            double samplerWs, samplerJob;
+            lock (_memLock) { samplerWs = _samplerStepWs; samplerJob = _samplerStepJob; }
+            if (samplerWs > _step.PeakWsGiB) _step.PeakWsGiB = samplerWs;
+            if (samplerJob > _step.PeakJobGiB) _step.PeakJobGiB = samplerJob;
+            double lifeWs1 = mEnd.PeakWorkingSet / S5Mem.GiB, lifeJob1 = mEnd.JobPeak / S5Mem.GiB;
+            bool cycled = _step.LifeWsC0 >= 0 && _step.LifeWsC1 >= 0;
+            double unsWs = cycled ? Math.Max(S5StepMemory.UnsampledExcess(_step.LifeWs0, _step.LifeWsC0, _step.PeakWsGiB), S5StepMemory.UnsampledExcess(_step.LifeWsC1, lifeWs1, _step.PeakWsGiB))
+                : S5StepMemory.UnsampledExcess(_step.LifeWs0, lifeWs1, _step.PeakWsGiB);
+            double unsJob = cycled ? Math.Max(S5StepMemory.UnsampledExcess(_step.LifeJob0, _step.LifeJobC0, _step.PeakJobGiB), S5StepMemory.UnsampledExcess(_step.LifeJobC1, lifeJob1, _step.PeakJobGiB))
+                : S5StepMemory.UnsampledExcess(_step.LifeJob0, lifeJob1, _step.PeakJobGiB);
             if (_step.Status == "running") _step.Status = "completed";
             lock (_sync) { _step.KillsMelee = _step.Windows.Sum(w => (int)(w.Get("kills_melee") ?? 0)); _step.KillsProjectile = _step.Windows.Sum(w => (int)(w.Get("kills_projectile") ?? 0)); }
-            _memHistory.Add(new S5StepMemory(_step.Target, _step.PeakWsGiB, _step.PeakJobGiB, _step.PeakUnits));
+            _memHistory.Add(new S5StepMemory(_step.Target, _step.PeakWsGiB, _step.PeakJobGiB, _step.PeakUnits, unsWs, unsJob));
             var stepAccount = Account(_step.Spawned, cEnd);
             var allAccount = Account(_harness.Keys.ToList(), cEnd);
             _step.Record.Add("status", _step.Status).Add("stop_reason", _step.StopReason)
@@ -1300,6 +1450,12 @@ namespace ByzantineSelfTest
                     .Add("battle_window_engine_calc_max_ms", _step.BattleEngineMaxMs < 0 ? (object)null : _step.BattleEngineMaxMs))
                 .Add("tick_interval", _step.Ticks.ToObj())
                 .Add("memory", new S5Obj().Add("peak_job_commit_gib", Round(_step.PeakJobGiB)).Add("peak_working_set_gib", Round(_step.PeakWsGiB)).Add("peak_private_gib", Round(_step.PeakPrivateGiB))
+                    .Add("peaks_note", "outside the save/load cycle; main-thread samples every 0.5 s and the background sampler every 100 ms")
+                    .Add("save_load_peak_working_set_gib", _step.CyclePeakWsGiB > 0 ? (object)Round(_step.CyclePeakWsGiB) : null)
+                    .Add("save_load_peak_job_commit_gib", _step.CyclePeakJobGiB > 0 ? (object)Round(_step.CyclePeakJobGiB) : null)
+                    .Add("unsampled_excess_working_set_gib", unsWs >= 0 ? (object)Round(unsWs) : null).Add("unsampled_excess_job_commit_gib", unsJob >= 0 ? (object)Round(unsJob) : null)
+                    .Add("process_peak_working_set_start_gib", Round(_step.LifeWs0)).Add("process_peak_working_set_end_gib", Round(lifeWs1))
+                    .Add("job_peak_start_gib", Round(_step.LifeJob0)).Add("job_peak_end_gib", Round(lifeJob1))
                     .Add("peak_occupied_records", _step.PeakUnits)
                     .Add("min_available_physical_gib", _step.MinAvailGiB == double.MaxValue ? (object)null : Round(_step.MinAvailGiB))
                     .Add("min_commit_headroom_gib", _step.MinCommitGiB == double.MaxValue ? (object)null : Round(_step.MinCommitGiB)))
@@ -1311,7 +1467,7 @@ namespace ByzantineSelfTest
                 "peak_job_gib", Round(_step.PeakJobGiB), "peak_ws_gib", Round(_step.PeakWsGiB));
             string battle = _step.BattleKillsPerSecond < 0 ? "no battle window" : $"battle window {_step.BattleKillsPerSecond:0.###} kills/s (peak {_plan.BattleSliceSeconds:0} s slice {_step.BattlePeakSliceKillsPerSecond:0.###}/s), OnTick p99 {_step.BattleTickP99:0} / max {_step.BattleTickMax:0} ms, engine calc max {_step.BattleEngineMaxMs:0.#} ms";
             if (_step.BattleKillsPerSecond >= 0) _battleNotes.Add($"step {_step.Target}: {battle}");
-            Ev.Measure($"S5 step {_step.Target}", $"status {_step.Status}{(_step.StopReason != null ? " (" + _step.StopReason + ")" : "")}; capped {_step.Capped}; OnTick interval p50 {_step.Ticks.Percentile(0.5):0} / p90 {_step.Ticks.Percentile(0.9):0} / p99 {_step.Ticks.Percentile(0.99):0} / max {_step.Ticks.Max:0} ms over {_step.Ticks.Count} intervals (save/load pause excluded); kills melee {_step.KillsMelee}, projectile {_step.KillsProjectile}; {battle}; this step's units at its end: {stepAccount.Describe()}; peak job commit {_step.PeakJobGiB:0.00} GiB, working set {_step.PeakWsGiB:0.00} GiB");
+            Ev.Measure($"S5 step {_step.Target}", $"status {_step.Status}{(_step.StopReason != null ? " (" + _step.StopReason + ")" : "")}; capped {_step.Capped}{(_step.PlannedDeficit >= 0 ? $" (reduced by memory headroom from {_step.PlannedDeficit} to {_step.Deficit} new units)" : "")}; OnTick interval p50 {_step.Ticks.Percentile(0.5):0} / p90 {_step.Ticks.Percentile(0.9):0} / p99 {_step.Ticks.Percentile(0.99):0} / max {_step.Ticks.Max:0} ms over {_step.Ticks.Count} intervals (save/load pause excluded); kills melee {_step.KillsMelee}, projectile {_step.KillsProjectile}; {battle}; this step's units at its end: {stepAccount.Describe()}; peak job commit {_step.PeakJobGiB:0.00} GiB, working set {_step.PeakWsGiB:0.00} GiB");
             if (_step.Status != "completed" && !_stopEscalation) _stopEscalation = true;
             if (_step.Status != "completed" && _runStopReason == null) _runStopReason = _step.StopReason;
             if (_step.SaveLoad && _cycle != null) { _cyclesOut.Add(_cycle); _cycle = null; }
@@ -1539,12 +1695,23 @@ namespace ByzantineSelfTest
         private void Track(S5Mem.Sample s)
         {
             double job = s.JobCommitted / S5Mem.GiB, ws = s.WorkingSet / S5Mem.GiB, priv = s.Private / S5Mem.GiB;
-            if (job > _runPeakJobGiB) _runPeakJobGiB = job;
-            if (ws > _runPeakWsGiB) _runPeakWsGiB = ws;
+            lock (_memLock)
+            {
+                if (job > _runPeakJobGiB) _runPeakJobGiB = job;
+                if (ws > _runPeakWsGiB) _runPeakWsGiB = ws;
+            }
             _runPeak = s;
             if (_step == null) return;
-            if (job > _step.PeakJobGiB) _step.PeakJobGiB = job;
-            if (ws > _step.PeakWsGiB) _step.PeakWsGiB = ws;
+            if (_cycleActive)
+            {
+                if (job > _step.CyclePeakJobGiB) _step.CyclePeakJobGiB = job;
+                if (ws > _step.CyclePeakWsGiB) _step.CyclePeakWsGiB = ws;
+            }
+            else
+            {
+                if (job > _step.PeakJobGiB) _step.PeakJobGiB = job;
+                if (ws > _step.PeakWsGiB) _step.PeakWsGiB = ws;
+            }
             if (priv > _step.PeakPrivateGiB) _step.PeakPrivateGiB = priv;
             if (s.AvailablePhysical > 0) _step.MinAvailGiB = Math.Min(_step.MinAvailGiB, s.AvailablePhysical / S5Mem.GiB);
             if (s.CommitHeadroom > 0) _step.MinCommitGiB = Math.Min(_step.MinCommitGiB, s.CommitHeadroom / S5Mem.GiB);
@@ -1612,7 +1779,8 @@ namespace ByzantineSelfTest
                     .Add("run_peak", new S5Obj().Add("job_commit_gib", Round(_runPeakJobGiB)).Add("working_set_gib", Round(_runPeakWsGiB)).Add("working_set_source", _runPeak.WorkingSetSource)
                         .Add("job_peak_reported_gib", _runPeak.JobPeak > 0 ? (object)Round(_runPeak.JobPeak / S5Mem.GiB) : null)
                         .Add("job_limit_gib", _runPeak.JobLimit > 0 ? (object)Round(_runPeak.JobLimit / S5Mem.GiB) : null)
-                        .Add("process_peak_working_set_gib", _runPeak.PeakWorkingSet > 0 ? (object)Round(_runPeak.PeakWorkingSet / S5Mem.GiB) : null))
+                        .Add("process_peak_working_set_gib", _runPeak.PeakWorkingSet > 0 ? (object)Round(_runPeak.PeakWorkingSet / S5Mem.GiB) : null)
+                        .Add("sampler_samples", Interlocked.Read(ref _samplerSamples)).Add("sampler_ms", SamplerMs))
                     .Add("written_utc", Evidence.Utc());
                 string path = Ev.PathOf(ResultFile);
                 File.WriteAllText(path + ".tmp", S5JsonOut.Write(o), new System.Text.UTF8Encoding(false));
@@ -1635,6 +1803,8 @@ namespace ByzantineSelfTest
         /// exception outside S5): then the result file is rewritten with status "aborted".</summary>
         public void Dispose()
         {
+            _samplerStop = true;
+            try { _sampler?.Join(1000); } catch { }
             foreach (var s in _subs) { try { s.Dispose(); } catch { } }
             _subs.Clear();
             lock (_sync) _window = null;
@@ -1771,6 +1941,24 @@ namespace ByzantineSelfTest
         [DllImport("kernel32.dll", SetLastError = true)] private static extern bool QueryInformationJobObject(IntPtr job, int infoClass, out ExtendedLimits info, uint size, out uint returned);
         [DllImport("kernel32.dll", SetLastError = true)] private static extern bool QueryInformationJobObject(IntPtr job, int infoClass, out MemoryUsage info, uint size, out uint returned);
         private const int ExtendedLimitInformation = 9, MemoryUsageInformation = 28;
+
+        /// <summary>The background sampler's reading: working set (Windows API) and job commit only, no managed fallback.</summary>
+        internal static Sample TakeFast()
+        {
+            var s = new Sample();
+            try
+            {
+                if (QueryInformationJobObject(IntPtr.Zero, MemoryUsageInformation, out MemoryUsage u, (uint)Marshal.SizeOf(typeof(MemoryUsage)), out _)) s.JobCommitted = u.jobMemory;
+            }
+            catch { }
+            try
+            {
+                var c = new ProcessMemoryCountersEx { cb = (uint)Marshal.SizeOf(typeof(ProcessMemoryCountersEx)) };
+                if (K32GetProcessMemoryInfo(GetCurrentProcess(), out c, c.cb)) { s.WorkingSet = (ulong)c.workingSetSize; s.Private = (ulong)c.privateUsage; if (s.JobCommitted == 0) s.JobCommitted = s.Private; }
+            }
+            catch { }
+            return s;
+        }
 
         internal static Sample Take()
         {

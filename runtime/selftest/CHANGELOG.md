@@ -1,5 +1,29 @@
 # Selftest changelog
 
+## 0.1.18 S5 projection calibrated from measured data; step-size fallback (2026-11-27)
+
+- Run 4 (`_work/selftest/run-20261127-142829`, 0.1.17, 19 PASS / 0 FAIL): step 500 fought (231 melee + 77 projectile
+  kills, every harness unit accounted for), but step 2000 was stopped-by-headroom: +1.78 GiB projected working set
+  against 0.67 GiB of room (5.67 GiB free, 5 GiB soft floor), of which 1.5 GiB were plan allowances (step 0.5, save/load
+  1.0) and the 1.5x factor; the measured growth was 0.108 MiB working set / 0.195 MiB commit per unit.
+- Plan priors recalibrated from runs 3 and 4: `projection_prior_mib_per_unit` 0.5 -> 0.25 (every measured rate is
+  0.05-0.195), `projection_safety_factor` 1.5 -> 1.25, `projection_step_overhead_gib` 0.5 -> 0.25 and
+  `projection_save_load_overhead_gib` 1.0 -> 0.25 (run 3 stayed within +0.79 GiB of its baseline over 2,604 units and
+  two cycles; its lifetime peaks exceeded the highest 0.5 s sample by 0.125 GiB). New `projection_min_overhead_gib` 0.1
+  and `fallback_min_units` 100. Soft floors and the runner kill floors unchanged.
+- Measured allowances replace the priors once data exists: a background sampler (100 ms, working set + job commit)
+  sees the synchronous save and load calls; the step allowance is the largest unsampled excess of an executed step
+  (`S5StepMemory.UnsampledExcess`: the process/job lifetime peak's rise above the sampled step peak outside the cycle),
+  the save/load allowance the largest cycle transient (`S5CycleMemory.Transient`), each x the factor, at least the
+  floor. Step peaks no longer include the save/load cycle (recorded as `save_load_peak_*` and the cycle's `memory`), so a
+  cycle cannot inflate the per-unit rate.
+- Step-size fallback: when the planned step does not fit, the largest fitting step (`S5Projection.MaxFitUnits`) runs if
+  it adds at least `fallback_min_units`; `cap_reason` "reduced by memory headroom", `projection_planned`,
+  `reduced_by_headroom` and the MEASURE line carry both sizes. Smaller: stopped-by-headroom as before.
+- With these rules the run-4 step 2000 readings project +0.58 GiB against 0.67 GiB of room and fit. GuardTests S5 202 ->
+  231 cases (all 1212 PASS), including the run-4 regression, the fallback boundaries (fits, one unit more does not; job
+  cap bound; below the minimum; unreadable), measured allowances, and army tile capacity at 2, 4 and 7 opponents.
+
 ## 0.1.17 S5 spawn counts hold, front battle, kills counted, pause gap separated (2026-11-27)
 
 - Run 3 (`_work/selftest/run-20261127-133339`, 0.1.15, END INCOMPLETE 19 PASS / 0 FAIL) read 464 / 1481 / 562

@@ -195,8 +195,11 @@ namespace ByzantineSelfTest.GuardTests
             Bad("soft floor below 2 GiB", good.Replace("\"soft_floor_available_physical_gib\": 5", "\"soft_floor_available_physical_gib\": 1"), "soft_floor_available_physical_gib");
             Bad("step budget below its windows", good.Replace("\"min_step_seconds\": 300", "\"min_step_seconds\": 100"), "below settle+move+battle");
             Bad("missing field", good.Replace("\"orders_per_frame\": 1000,", ""), "orders_per_frame missing");
-            Bad("missing projection field", good.Replace("\"projection_safety_factor\": 1.5,", ""), "projection_safety_factor missing");
-            Bad("safety factor below 1", good.Replace("\"projection_safety_factor\": 1.5", "\"projection_safety_factor\": 0.5"), "projection_safety_factor");
+            Bad("missing projection field", good.Replace("\"projection_safety_factor\": 1.25,", ""), "projection_safety_factor missing");
+            Bad("safety factor below 1", good.Replace("\"projection_safety_factor\": 1.25", "\"projection_safety_factor\": 0.5"), "projection_safety_factor");
+            Bad("missing fallback size", good.Replace(",\r\n  \"fallback_min_units\": 100", "").Replace(",\n  \"fallback_min_units\": 100", ""), "fallback_min_units missing");
+            Bad("missing allowance floor", good.Replace("\"projection_min_overhead_gib\": 0.1,", ""), "projection_min_overhead_gib missing");
+            Bad("fallback size 0", good.Replace("\"fallback_min_units\": 100", "\"fallback_min_units\": 0"), "fallback_min_units");
             Bad("unknown spawn anchor", good.Replace("\"spawn_anchor\": \"front\"", "\"spawn_anchor\": \"centre\""), "spawn_anchor 'centre'");
             Bad("missing spawn anchor", good.Replace("\"spawn_anchor\": \"front\",", ""), "spawn_anchor missing");
             Bad("missing spawn init wait", good.Replace("\"spawn_init_seconds\": 30,", ""), "spawn_init_seconds missing");
@@ -276,20 +279,26 @@ namespace ByzantineSelfTest.GuardTests
         {
             var p = shipped != null ? S5Plan.Parse(shipped, Chimp, out _) : null;
             if (p == null) { T("projection needs the shipped plan", false); return; }
-            T("shipped plan projection parameters", p.ProjectionSafetyFactor == 1.5 && p.ProjectionStepOverheadGiB == 0.5 && p.ProjectionSaveLoadOverheadGiB == 1.0
-                && p.ProjectionPriorMiBPerUnit == 0.5 && p.ProjectionMinMiBPerUnit == 0.05 && p.ProjectionMinUnitsForRate == 50 && p.SoftFloorAvailablePhysicalGiB == 5);
+            // Calibrated 2026-11-27 from run-20261127-133339 and -142829 (lead: the plan guesses dominated the projection).
+            T("shipped plan projection parameters (calibrated from runs 3 and 4)", p.ProjectionSafetyFactor == 1.25 && p.ProjectionStepOverheadGiB == 0.25 && p.ProjectionSaveLoadOverheadGiB == 0.25
+                && p.ProjectionPriorMiBPerUnit == 0.25 && p.ProjectionMinMiBPerUnit == 0.05 && p.ProjectionMinUnitsForRate == 50 && p.SoftFloorAvailablePhysicalGiB == 5
+                && p.ProjectionMinOverheadGiB == 0.1 && p.FallbackMinUnits == 100);
+            T("shipped plan prior per unit covers every measured rate (0.05-0.195 MiB)", p.ProjectionPriorMiBPerUnit >= 0.195);
+            T("shipped plan soft floors are unchanged (the runner kill floors 4 / 8 GiB stay the protection)", p.SoftFloorAvailablePhysicalGiB == 5 && p.SoftFloorCommitHeadroomGiB == 10 && p.SoftJobCommitFraction == 0.85);
+            double f = p.ProjectionSafetyFactor, so = p.ProjectionStepOverheadGiB, sl = p.ProjectionSaveLoadOverheadGiB;
             var baseline = new S5MemoryPoint(4.0, 8.3, 1500);
             var empty = new List<S5StepMemory>();
 
             var first = S5Projection.Evaluate(p, baseline, empty, Now(7.0, 30, 8.4, 23, 4.1), 470, false);
-            T("projection: the first step uses the plan prior and fits", first.Fits && first.Basis.StartsWith("plan prior") && Math.Abs(first.AddedWsGiB - (0.5 * 470 * 1.5 / 1024 + 0.5)) < 1e-9, first.Describe());
+            T("projection: the first step uses the plan prior and fits", first.Fits && first.Basis.StartsWith("plan prior") && Math.Abs(first.AddedWsGiB - (p.ProjectionPriorMiBPerUnit * 470 * f / 1024 + so)) < 1e-9
+                && first.MaxFitUnits == 470 && first.OverheadBasis.Contains("step allowance plan prior"), first.Describe());
 
             var hist = new List<S5StepMemory> { new S5StepMemory(500, 4.6, 8.9, 2000) };
             var tight = S5Projection.Evaluate(p, baseline, hist, Now(7.0, 30, 8.8, 23, 4.5), 1500, true);
             double rate = 0.6 * 1024 / 500;
             T("projection: measured growth since the baseline replaces the prior", Math.Abs(tight.WsMiBPerUnit - rate) < 1e-9 && Math.Abs(tight.CommitMiBPerUnit - rate) < 1e-9 && tight.Basis.Contains("step 500 (500 units"), tight.Basis);
-            T("projection: the last peak, safety factor, step and save/load overheads are added",
-                Math.Abs(tight.ProjectedWsGiB - (4.6 + rate * 1500 * 1.5 / 1024 + 0.5 + 1.0)) < 1e-9, tight.ProjectedWsGiB.ToString("0.000"));
+            T("projection: the last peak, safety factor, step and save/load allowances are added",
+                Math.Abs(tight.ProjectedWsGiB - (4.6 + rate * 1500 * f / 1024 + so + sl)) < 1e-9, tight.ProjectedWsGiB.ToString("0.000"));
             T("projection: too little RAM above the soft floor stops the step with the numbers", !tight.Fits && tight.Reason.Contains("working set growth") && tight.Reason.Contains("minus the 5 GiB floor")
                 && !tight.Reason.Contains("commit headroom") && !tight.Reason.Contains("job cap"), tight.Reason ?? "");
             var roomy = S5Projection.Evaluate(p, baseline, hist, Now(12.0, 30, 8.8, 23, 4.5), 1500, true);
@@ -302,13 +311,13 @@ namespace ByzantineSelfTest.GuardTests
             var max = S5Projection.Evaluate(p, baseline, two, Now(12.0, 30, 9.0, 23, 4.9), 3000, false);
             T("projection: the largest per-unit growth of the executed steps is used", Math.Abs(max.WsMiBPerUnit - rate) < 1e-9 && max.Basis.Contains("step 2000"), max.Basis);
             var few = S5Projection.Evaluate(p, baseline, new List<S5StepMemory> { new S5StepMemory(500, 6.0, 9.0, 1520) }, Now(12.0, 30, 8.8, 23, 4.5), 480, false);
-            T("projection: a step with too few added units does not set the rate", few.Basis.StartsWith("plan prior") && few.WsMiBPerUnit == 0.5, few.Basis);
+            T("projection: a step with too few added units does not set the rate", few.Basis.StartsWith("plan prior") && few.WsMiBPerUnit == p.ProjectionPriorMiBPerUnit, few.Basis);
             var shrink = S5Projection.Evaluate(p, baseline, new List<S5StepMemory> { new S5StepMemory(500, 3.5, 8.0, 2000) }, Now(12.0, 30, 8.8, 23, 4.5), 1500, false);
             T("projection: negative growth is clamped to the minimum per-unit figure", shrink.WsMiBPerUnit == 0.05 && shrink.CommitMiBPerUnit == 0.05);
             var unread = S5Projection.Evaluate(p, baseline, hist, Now(0, 30, 8.8, 23, 4.5), 1500, false);
             T("projection: an unreadable memory value refuses the step", !unread.Fits && unread.Reason.Contains("unavailable"));
             var zero = S5Projection.Evaluate(p, baseline, hist, Now(6.2, 30, 8.8, 23, 4.5), 0, false);
-            T("projection: no new units still needs room for the step overhead", zero.Fits && Math.Abs(zero.AddedWsGiB - (4.6 - 4.5 + 0.5)) < 1e-9, zero.Describe());
+            T("projection: no new units still needs room for the step allowance", zero.Fits && Math.Abs(zero.AddedWsGiB - (4.6 - 4.5 + so)) < 1e-9, zero.Describe());
             // run-20261127-131804 readings at step 500: Mono's working set 0 (refused), the Windows API value admits it.
             T("memory reading: the Windows API working set is used first", S5MemoryReading.Pick(true, 4UL << 30, 0, out string src1) == 4UL << 30 && src1 == S5MemoryReading.Native);
             T("memory reading: the managed value only when the Windows API call failed or read 0",
@@ -324,7 +333,66 @@ namespace ByzantineSelfTest.GuardTests
             int top = S5Pool.CappedTarget(10000, 36, head, out string topWhy);
             T("plan: the 10,000 request is capped at the engine ceiling of run-20261127-131804 (chimps_limit 2999)", top == 36 + 2999 - 83 - 400 && topWhy != null && topWhy.Contains("requested 10000"), topWhy ?? "");
             var obj = S5JsonOut.Write(tight.ToObj());
-            T("projection record carries the numbers", obj.Contains("\"fits\": false") && obj.Contains("\"working_set_room_gib\": 2") && obj.Contains("\"basis\":"), obj);
+            T("projection record carries the numbers", obj.Contains("\"fits\": false") && obj.Contains("\"working_set_room_gib\": 2") && obj.Contains("\"basis\":")
+                && obj.Contains("\"max_fit_units\":") && obj.Contains("\"step_allowance_ws_gib\": 0.25") && obj.Contains("\"allowance_basis\":"), obj);
+            Calibration(p);
+        }
+
+        /// <summary>run-20261127-142829 readings and the measured allowances, the step-size fallback.</summary>
+        private static void Calibration(S5Plan p)
+        {
+            // Run 4: baseline 3.801 / 9.012 GiB at 88 records; step 500 peaked at 3.851 / 9.103 GiB at 563 records, its lifetime
+            // peaks did not rise (they were set before the steps), so its unsampled excess is 0. Step 2000 (saves) read
+            // working set 3.846, job 9.086 of 15.837, available 5.67, commit headroom 13.669.
+            var run4Base = new S5MemoryPoint(3.801, 9.012, 88);
+            var run4Hist = new List<S5StepMemory> { new S5StepMemory(500, 3.851, 9.103, 563, 0, 0) };
+            var run4Now = Now(5.67, 13.669, 9.086, 15.837, 3.846);
+            var run4 = S5Projection.Evaluate(p, run4Base, run4Hist, run4Now, 1740, true);
+            T("run-20261127-142829 step 2000 fits with the calibrated allowances (was +1.78 GiB vs 0.67 room)", run4.Fits && run4.AddedWsGiB < 0.67, run4.Describe());
+            T("calibration: the run-4 step allowance is the measured floor, the save/load allowance the prior",
+                run4.StepOverheadWsGiB == p.ProjectionMinOverheadGiB && run4.SaveLoadOverheadWsGiB == p.ProjectionSaveLoadOverheadGiB && run4.OverheadBasis.Contains("measured over 1 step"), run4.OverheadBasis);
+            T("calibration: run-4 per-unit rates are the measured 0.108 / 0.196 MiB", Math.Abs(run4.WsMiBPerUnit - 0.1078) < 0.001 && Math.Abs(run4.CommitMiBPerUnit - 0.1962) < 0.001,
+                $"{run4.WsMiBPerUnit:0.0000}/{run4.CommitMiBPerUnit:0.0000}");
+
+            // Step-size fallback: with less free RAM the planned step does not fit; the largest fitting step does.
+            var tightNow = Now(5.4123, 13.669, 9.086, 15.837, 3.846);
+            var planned = S5Projection.Evaluate(p, run4Base, run4Hist, tightNow, 1740, true);
+            var fitted = S5Projection.Evaluate(p, run4Base, run4Hist, tightNow, planned.MaxFitUnits, true);
+            var oneMore = S5Projection.Evaluate(p, run4Base, run4Hist, tightNow, planned.MaxFitUnits + 1, true);
+            T("fallback: the planned step does not fit, the largest fitting one is at least fallback_min_units", !planned.Fits && planned.MaxFitUnits >= p.FallbackMinUnits && planned.MaxFitUnits < 1740,
+                planned.Describe());
+            T("fallback: the largest fitting step fits and one unit more does not", fitted.Fits && !oneMore.Fits, $"{planned.MaxFitUnits}: {fitted.Describe()}");
+            var tiny = S5Projection.Evaluate(p, run4Base, run4Hist, Now(5.36, 13.669, 9.086, 15.837, 3.846), 1740, true);
+            T("fallback: below fallback_min_units the step stays stopped-by-headroom", !tiny.Fits && tiny.MaxFitUnits < p.FallbackMinUnits, tiny.Describe());
+            var none = S5Projection.Evaluate(p, run4Base, run4Hist, Now(5.0, 13.669, 9.086, 15.837, 3.846), 1740, true);
+            T("fallback: no room at all fits nothing", !none.Fits && none.MaxFitUnits == 0);
+            var jobBound = S5Projection.Evaluate(p, run4Base, run4Hist, Now(12, 30, 9.086, 11.2, 3.846), 1740, true);
+            T("fallback: the job cap bounds the largest fitting step", !jobBound.Fits && jobBound.Reason.Contains("job cap")
+                && S5Projection.Evaluate(p, run4Base, run4Hist, Now(12, 30, 9.086, 11.2, 3.846), jobBound.MaxFitUnits, true).Fits, jobBound.Describe());
+            T("fallback: a fitting step reports itself as the largest", run4.MaxFitUnits == 1740);
+            T("fallback: unreadable memory gives no fallback", S5Projection.Evaluate(p, run4Base, run4Hist, Now(0, 13.669, 9.086, 15.837, 3.846), 1740, true).MaxFitUnits < 0);
+
+            // Measured allowances replace the priors (never below the floor, times the safety factor).
+            var measuredHist = new List<S5StepMemory> { new S5StepMemory(500, 3.851, 9.103, 563, 0.08, 0.2) };
+            var cycles = new List<S5CycleMemory> { new S5CycleMemory(2000, 0.3, 0.12), new S5CycleMemory(10000, 0.1, 0.4) };
+            var measured = S5Projection.Evaluate(p, run4Base, measuredHist, run4Now, 1000, true, cycles);
+            T("allowances: the step allowance is the largest unsampled excess times the factor, at least the floor",
+                Math.Abs(measured.StepOverheadWsGiB - Math.Max(p.ProjectionMinOverheadGiB, 0.08 * p.ProjectionSafetyFactor)) < 1e-9 && Math.Abs(measured.StepOverheadCommitGiB - 0.2 * p.ProjectionSafetyFactor) < 1e-9,
+                $"{measured.StepOverheadWsGiB}/{measured.StepOverheadCommitGiB}");
+            T("allowances: the save/load allowance is the largest measured cycle transient times the factor",
+                Math.Abs(measured.SaveLoadOverheadWsGiB - 0.3 * p.ProjectionSafetyFactor) < 1e-9 && Math.Abs(measured.SaveLoadOverheadCommitGiB - 0.4 * p.ProjectionSafetyFactor) < 1e-9
+                && measured.OverheadBasis.Contains("measured over 2 cycle"), measured.OverheadBasis);
+            var noCycleNeeded = S5Projection.Evaluate(p, run4Base, measuredHist, run4Now, 1000, false, cycles);
+            T("allowances: a step without save/load adds no save/load allowance", Math.Abs(noCycleNeeded.ProjectedWsGiB - measured.ProjectedWsGiB + measured.SaveLoadOverheadWsGiB) < 1e-9);
+            var unknown = S5Projection.Evaluate(p, run4Base, new List<S5StepMemory> { new S5StepMemory(500, 3.851, 9.103, 563) }, run4Now, 1000, true, new List<S5CycleMemory> { new S5CycleMemory(2000, -1, -1) });
+            T("allowances: unreadable measurements keep the plan priors", unknown.StepOverheadWsGiB == p.ProjectionStepOverheadGiB && unknown.SaveLoadOverheadWsGiB == p.ProjectionSaveLoadOverheadGiB, unknown.OverheadBasis);
+
+            T("unsampled excess: a lifetime peak that did not rise during the step is 0", S5StepMemory.UnsampledExcess(4.68, 4.68, 3.85) == 0);
+            T("unsampled excess: a lifetime peak that rose above the sampled peak", Math.Abs(S5StepMemory.UnsampledExcess(4.68, 4.90, 4.70) - 0.2) < 1e-9);
+            T("unsampled excess: never negative, unreadable is -1", S5StepMemory.UnsampledExcess(4.0, 4.5, 4.6) == 0 && S5StepMemory.UnsampledExcess(0, 4.5, 4.6) == -1);
+            T("cycle transient: the sampled maximum over the reading before the pause", Math.Abs(S5CycleMemory.Transient(4.0, 4.3, 4.6, 4.6) - 0.3) < 1e-9);
+            T("cycle transient: a lifetime peak that rose during the cycle counts", Math.Abs(S5CycleMemory.Transient(4.0, 4.3, 4.6, 4.9) - 0.9) < 1e-9);
+            T("cycle transient: unreadable is -1, a drop is 0", S5CycleMemory.Transient(0, 4.3, 4.6, 4.6) == -1 && S5CycleMemory.Transient(4.5, 4.3, 4.6, 4.6) == 0);
         }
 
         // ------------------------------------------------------------------ stop rules, histogram
@@ -479,6 +547,24 @@ namespace ByzantineSelfTest.GuardTests
             T("front: the rally point itself (equidistant) belongs to nobody", Enumerable.Range(0, 3).All(k => !S5Anchors.Owns(400, 400, a3, k, 3)));
             var a8 = S5Anchors.Front(400, 400, 8, 16);
             T("front: eight distinct anchors for seven opponents", a8.Distinct().Count() == 8);
+            // 4 and 7 opponents: every army owns enough tiles within spawn_radius_tiles 30 (open ground) for its share of the
+            // whole engine ceiling (2999 - 400 reserve) at 3 units per tile.
+            foreach (int players in new[] { 3, 5, 8 })
+            {
+                var an = S5Anchors.Front(400, 400, players, 16);
+                int need = (2999 - 400) / players / 3 + 1, least = int.MaxValue;
+                for (int k = 0; k < players; k++)
+                {
+                    int owned = 0;
+                    for (int x = an[k].X - 30; x <= an[k].X + 30; x++)
+                        for (int y = an[k].Y - 30; y <= an[k].Y + 30; y++)
+                            if (S5Anchors.Owns(x, y, an, k, 3)) owned++;
+                    least = Math.Min(least, owned);
+                }
+                T($"front: {players - 1} opponents, every army owns at least the {need} tiles of its ceiling share", least >= need, $"least {least}");
+            }
+            var split8 = S5Allocation.Split(2525, Enumerable.Range(1, 8).ToArray(), Enumerable.Range(1, 8).ToDictionary(x => x, x => 12));
+            T("split: 7 opponents share the ceiling step evenly", split8.Values.Sum() == 2525 && split8.Values.Max() - split8.Values.Min() <= 1, string.Join(",", split8.Values));
             // Armies at radius 16 start roughly 27 tiles apart (3 players); the meeting points (rally_spread 6) are about 10 apart.
             int gap = Math.Max(Math.Abs(a3[0].X - a3[1].X), Math.Abs(a3[0].Y - a3[1].Y));
             T("front: neighbouring anchors are within one move window of each other (10-40 tiles)", gap >= 10 && gap <= 40, gap.ToString());

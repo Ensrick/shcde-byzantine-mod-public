@@ -56,6 +56,8 @@ namespace ByzantineSelfTest
         public int MoveProgressTiles, RallySpreadTiles;
         public double ProjectionSafetyFactor, ProjectionStepOverheadGiB, ProjectionSaveLoadOverheadGiB, ProjectionPriorMiBPerUnit, ProjectionMinMiBPerUnit;
         public int ProjectionMinUnitsForRate;
+        public double ProjectionMinOverheadGiB;
+        public int FallbackMinUnits;
         public string SpawnAnchor = "lord";
         public int FrontRadiusTiles;
         public double SpawnInitSeconds, BattleSliceSeconds;
@@ -137,6 +139,8 @@ namespace ByzantineSelfTest
             p.ProjectionPriorMiBPerUnit = Num(root, "projection_prior_mib_per_unit", 0.001, 64, e);
             p.ProjectionMinMiBPerUnit = Num(root, "projection_min_mib_per_unit", 0, 64, e);
             p.ProjectionMinUnitsForRate = Int(root, "projection_min_units_for_rate", 1, 10000, e);
+            p.ProjectionMinOverheadGiB = Num(root, "projection_min_overhead_gib", 0, 4, e);
+            p.FallbackMinUnits = Int(root, "fallback_min_units", 1, 10000, e);
             p.SpawnAnchor = root.TryGetValue("spawn_anchor", out object anchorValue) ? anchorValue as string : null;
             if (p.SpawnAnchor == null) e.Add("spawn_anchor missing");
             else if (p.SpawnAnchor != "front" && p.SpawnAnchor != "lord") e.Add($"spawn_anchor '{p.SpawnAnchor}' must be \"front\" (armies around the rally point, in contact range) or \"lord\" (around each lord)");
@@ -560,13 +564,42 @@ namespace ByzantineSelfTest
         public S5MemoryPoint(double ws, double commit, int units) { WorkingSetGiB = ws; CommitGiB = commit; Units = units; }
     }
 
-    /// <summary>One executed step's measured peaks: process working set, job commit and the most occupied unit records seen.</summary>
+    /// <summary>
+    /// One executed step's measured peaks (process working set, job commit, the most occupied unit records), outside its
+    /// save/load cycle, from the main-thread samples and the 100 ms background sampler; and the unsampled excess: how far
+    /// the process (job) lifetime peak rose above that sampled peak during the step (0 when the lifetime peak did not
+    /// rise, -1 when unreadable), i.e. what the sampling missed.
+    /// </summary>
     internal sealed class S5StepMemory
     {
         public int Target;
         public double PeakWorkingSetGiB, PeakCommitGiB;
         public int PeakUnits;
-        public S5StepMemory(int target, double ws, double commit, int units) { Target = target; PeakWorkingSetGiB = ws; PeakCommitGiB = commit; PeakUnits = units; }
+        public double UnsampledWsGiB = -1, UnsampledCommitGiB = -1;
+        public S5StepMemory(int target, double ws, double commit, int units, double unsampledWs = -1, double unsampledCommit = -1)
+        { Target = target; PeakWorkingSetGiB = ws; PeakCommitGiB = commit; PeakUnits = units; UnsampledWsGiB = unsampledWs; UnsampledCommitGiB = unsampledCommit; }
+
+        public static double UnsampledExcess(double lifetimePeakStart, double lifetimePeakEnd, double sampledPeak)
+            => lifetimePeakStart <= 0 || lifetimePeakEnd <= 0 || sampledPeak <= 0 ? -1 : lifetimePeakEnd > lifetimePeakStart ? Math.Max(0, lifetimePeakEnd - sampledPeak) : 0;
+    }
+
+    /// <summary>
+    /// One save + load cycle's measured transient: the highest reading during the cycle (100 ms sampler; the process or
+    /// job lifetime peak when it rose during the cycle) minus the reading right before the stock pause; -1 unreadable.
+    /// </summary>
+    internal sealed class S5CycleMemory
+    {
+        public int AfterStep;
+        public double TransientWsGiB = -1, TransientCommitGiB = -1;
+        public S5CycleMemory(int afterStep, double ws, double commit) { AfterStep = afterStep; TransientWsGiB = ws; TransientCommitGiB = commit; }
+
+        public static double Transient(double before, double sampledMax, double lifetimePeakBefore, double lifetimePeakAfter)
+        {
+            if (before <= 0 || sampledMax <= 0) return -1;
+            double top = sampledMax;
+            if (lifetimePeakBefore > 0 && lifetimePeakAfter > lifetimePeakBefore) top = Math.Max(top, lifetimePeakAfter);
+            return Math.Max(0, top - before);
+        }
     }
 
     /// <summary>Readings right before a step: available physical RAM, system commit headroom, job commit and its cap, the
@@ -581,10 +614,15 @@ namespace ByzantineSelfTest
     /// (step peak - baseline) / (step peak units - baseline units) over the executed steps with at least
     /// ProjectionMinUnitsForRate added units, separately for working set and job commit, never below
     /// ProjectionMinMiBPerUnit; before such a step exists the plan's prior per-unit figure is used. The projected peak is
-    /// max(now, the last step's peak) + rate x new units x ProjectionSafetyFactor + ProjectionStepOverheadGiB (+ the
-    /// save/load overhead when the step saves and loads). The step is admitted only when the added working set fits in
-    /// available physical RAM minus the plan's soft floor, the added commit fits in the commit headroom minus its soft
-    /// floor, and the projected job commit stays within SoftJobCommitFraction of the job cap. An unreadable value refuses.
+    /// max(now, the last step's peak) + rate x new units x ProjectionSafetyFactor + the step allowance (+ the save/load
+    /// allowance when the step saves and loads). The allowances are measured once data exists (lead, 2026-11-27: the plan
+    /// guesses dominated, run-20261127-142829 refused step 2000 on +1.5 GiB of them): the step allowance is the largest
+    /// unsampled excess of an executed step, the save/load allowance the largest measured cycle transient, each times
+    /// the safety factor and never below ProjectionMinOverheadGiB; until then the plan priors apply. The step is admitted
+    /// only when the added working set fits in available physical RAM minus the plan's soft floor, the added commit fits
+    /// in the commit headroom minus its soft floor, and the projected job commit stays within SoftJobCommitFraction of
+    /// the job cap. An unreadable value refuses. MaxFitUnits is the largest new-unit count that would fit (the driver
+    /// runs a reduced step of that size when it is at least FallbackMinUnits).
     /// </summary>
     internal sealed class S5Projection
     {
@@ -593,8 +631,12 @@ namespace ByzantineSelfTest
         public int NewUnits;
         public double WsMiBPerUnit, CommitMiBPerUnit, ProjectedWsGiB, ProjectedCommitGiB, AddedWsGiB, AddedCommitGiB;
         public double WsRoomGiB, CommitRoomGiB, JobRoomGiB = -1;
+        public double StepOverheadWsGiB, StepOverheadCommitGiB, SaveLoadOverheadWsGiB, SaveLoadOverheadCommitGiB;
+        public string OverheadBasis;
+        public int MaxFitUnits = -1;
 
-        public static S5Projection Evaluate(S5Plan plan, S5MemoryPoint baseline, IList<S5StepMemory> history, S5MemoryNow now, int newUnits, bool saveLoad)
+        public static S5Projection Evaluate(S5Plan plan, S5MemoryPoint baseline, IList<S5StepMemory> history, S5MemoryNow now, int newUnits, bool saveLoad,
+            IList<S5CycleMemory> cycles = null)
         {
             var r = new S5Projection { NewUnits = Math.Max(0, newUnits) };
             double wsRate = -1, commitRate = -1;
@@ -624,10 +666,39 @@ namespace ByzantineSelfTest
                 return r;
             }
             var last = history != null && history.Count > 0 ? history[history.Count - 1] : null;
-            double overhead = plan.ProjectionStepOverheadGiB + (saveLoad ? plan.ProjectionSaveLoadOverheadGiB : 0);
             double factor = plan.ProjectionSafetyFactor;
-            r.ProjectedWsGiB = Math.Max(now.WorkingSetGiB, last?.PeakWorkingSetGiB ?? 0) + r.WsMiBPerUnit * r.NewUnits * factor / 1024.0 + overhead;
-            r.ProjectedCommitGiB = Math.Max(now.JobCommitGiB, last?.PeakCommitGiB ?? 0) + r.CommitMiBPerUnit * r.NewUnits * factor / 1024.0 + overhead;
+            var basis = new List<string>();
+            var stepMeasured = (history ?? new List<S5StepMemory>()).Where(h => h.UnsampledWsGiB >= 0 && h.UnsampledCommitGiB >= 0).ToList();
+            if (stepMeasured.Count > 0)
+            {
+                r.StepOverheadWsGiB = Math.Max(plan.ProjectionMinOverheadGiB, stepMeasured.Max(h => h.UnsampledWsGiB) * factor);
+                r.StepOverheadCommitGiB = Math.Max(plan.ProjectionMinOverheadGiB, stepMeasured.Max(h => h.UnsampledCommitGiB) * factor);
+                basis.Add($"step allowance measured over {stepMeasured.Count} step(s) (largest unsampled excess {stepMeasured.Max(h => h.UnsampledWsGiB):0.###} / {stepMeasured.Max(h => h.UnsampledCommitGiB):0.###} GiB)");
+            }
+            else
+            {
+                r.StepOverheadWsGiB = r.StepOverheadCommitGiB = plan.ProjectionStepOverheadGiB;
+                basis.Add($"step allowance plan prior {plan.ProjectionStepOverheadGiB:0.##} GiB");
+            }
+            var cycleMeasured = (cycles ?? new List<S5CycleMemory>()).Where(c => c.TransientWsGiB >= 0 && c.TransientCommitGiB >= 0).ToList();
+            if (cycleMeasured.Count > 0)
+            {
+                r.SaveLoadOverheadWsGiB = Math.Max(plan.ProjectionMinOverheadGiB, cycleMeasured.Max(c => c.TransientWsGiB) * factor);
+                r.SaveLoadOverheadCommitGiB = Math.Max(plan.ProjectionMinOverheadGiB, cycleMeasured.Max(c => c.TransientCommitGiB) * factor);
+                if (saveLoad) basis.Add($"save/load allowance measured over {cycleMeasured.Count} cycle(s) (largest transient {cycleMeasured.Max(c => c.TransientWsGiB):0.###} / {cycleMeasured.Max(c => c.TransientCommitGiB):0.###} GiB)");
+            }
+            else
+            {
+                r.SaveLoadOverheadWsGiB = r.SaveLoadOverheadCommitGiB = plan.ProjectionSaveLoadOverheadGiB;
+                if (saveLoad) basis.Add($"save/load allowance plan prior {plan.ProjectionSaveLoadOverheadGiB:0.##} GiB");
+            }
+            r.OverheadBasis = string.Join("; ", basis);
+            double overheadWs = r.StepOverheadWsGiB + (saveLoad ? r.SaveLoadOverheadWsGiB : 0);
+            double overheadCommit = r.StepOverheadCommitGiB + (saveLoad ? r.SaveLoadOverheadCommitGiB : 0);
+            double startWs = Math.Max(now.WorkingSetGiB, last?.PeakWorkingSetGiB ?? 0), startCommit = Math.Max(now.JobCommitGiB, last?.PeakCommitGiB ?? 0);
+            double perWs = r.WsMiBPerUnit * factor / 1024.0, perCommit = r.CommitMiBPerUnit * factor / 1024.0;
+            r.ProjectedWsGiB = startWs + perWs * r.NewUnits + overheadWs;
+            r.ProjectedCommitGiB = startCommit + perCommit * r.NewUnits + overheadCommit;
             r.AddedWsGiB = r.ProjectedWsGiB - now.WorkingSetGiB;
             r.AddedCommitGiB = r.ProjectedCommitGiB - now.JobCommitGiB;
             r.WsRoomGiB = now.AvailablePhysicalGiB - plan.SoftFloorAvailablePhysicalGiB;
@@ -642,18 +713,28 @@ namespace ByzantineSelfTest
                 why.Add($"projected job commit {r.ProjectedCommitGiB:0.00} GiB exceeds {plan.SoftJobCommitFraction:0.##} of the job cap {now.JobLimitGiB:0.00} GiB");
             r.Fits = why.Count == 0;
             r.Reason = r.Fits ? null : string.Join("; ", why);
+            // The largest new-unit count meeting all three limits (each is linear in the count).
+            double n = double.MaxValue;
+            if (perWs > 0) n = Math.Min(n, (r.WsRoomGiB - (startWs - now.WorkingSetGiB) - overheadWs) / perWs);
+            if (perCommit > 0) n = Math.Min(n, (r.CommitRoomGiB - (startCommit - now.JobCommitGiB) - overheadCommit) / perCommit);
+            if (now.JobLimitGiB > 0 && perCommit > 0) n = Math.Min(n, (now.JobLimitGiB * plan.SoftJobCommitFraction - startCommit - overheadCommit) / perCommit);
+            r.MaxFitUnits = n <= 0 || double.IsNaN(n) ? 0 : (int)Math.Min(r.NewUnits, Math.Floor(n));
+            if (r.Fits) r.MaxFitUnits = r.NewUnits;
             return r;
         }
 
         public string Describe() =>
-            $"{NewUnits} new units at {WsMiBPerUnit:0.###} MiB (working set) / {CommitMiBPerUnit:0.###} MiB (commit) per unit ({Basis}): projected peak working set {ProjectedWsGiB:0.00} GiB (+{AddedWsGiB:0.00}, room {WsRoomGiB:0.00}), job commit {ProjectedCommitGiB:0.00} GiB (+{AddedCommitGiB:0.00}, room {CommitRoomGiB:0.00}{(JobRoomGiB >= 0 ? $", job cap room {JobRoomGiB:0.00}" : ", no job cap reported")})";
+            $"{NewUnits} new units at {WsMiBPerUnit:0.###} MiB (working set) / {CommitMiBPerUnit:0.###} MiB (commit) per unit ({Basis}; {OverheadBasis}): projected peak working set {ProjectedWsGiB:0.00} GiB (+{AddedWsGiB:0.00}, room {WsRoomGiB:0.00}), job commit {ProjectedCommitGiB:0.00} GiB (+{AddedCommitGiB:0.00}, room {CommitRoomGiB:0.00}{(JobRoomGiB >= 0 ? $", job cap room {JobRoomGiB:0.00}" : ", no job cap reported")}); largest fitting step {MaxFitUnits} new units";
 
         public S5Obj ToObj() => new S5Obj().Add("fits", Fits).Add("reason", Reason).Add("basis", Basis).Add("new_units", NewUnits)
             .Add("ws_mib_per_unit", Math.Round(WsMiBPerUnit, 4)).Add("commit_mib_per_unit", Math.Round(CommitMiBPerUnit, 4))
             .Add("projected_working_set_gib", Math.Round(ProjectedWsGiB, 3)).Add("projected_job_commit_gib", Math.Round(ProjectedCommitGiB, 3))
             .Add("added_working_set_gib", Math.Round(AddedWsGiB, 3)).Add("added_commit_gib", Math.Round(AddedCommitGiB, 3))
             .Add("working_set_room_gib", Math.Round(WsRoomGiB, 3)).Add("commit_room_gib", Math.Round(CommitRoomGiB, 3))
-            .Add("job_cap_room_gib", JobRoomGiB >= 0 ? (object)Math.Round(JobRoomGiB, 3) : null);
+            .Add("job_cap_room_gib", JobRoomGiB >= 0 ? (object)Math.Round(JobRoomGiB, 3) : null)
+            .Add("step_allowance_ws_gib", Math.Round(StepOverheadWsGiB, 3)).Add("step_allowance_commit_gib", Math.Round(StepOverheadCommitGiB, 3))
+            .Add("save_load_allowance_ws_gib", Math.Round(SaveLoadOverheadWsGiB, 3)).Add("save_load_allowance_commit_gib", Math.Round(SaveLoadOverheadCommitGiB, 3))
+            .Add("allowance_basis", OverheadBasis).Add("max_fit_units", MaxFitUnits);
     }
 
     /// <summary>Bounded histogram in whole milliseconds (0..MaxMs, plus overflow); exact max and mean.</summary>
