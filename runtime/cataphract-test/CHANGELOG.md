@@ -1,4 +1,13 @@
 # Changelog
+## 0.1.1.1 (2026-11-27, Units 0.1.77.1 dependency binding, staged, not installed)
+
+Requalify the installed 0.1.1 (source 23010213) for ByzantineUnits 0.1.77.1 (PERF-02 page prefetch). The art banks
+bind `units.sha256` into their closed source inventory (the DDS bank rebuilds it against a compiled hash), so the
+pin file stays at 0.1.77 and no art or metadata file changes. `UnitsBridge` instead accepts exactly one more Units
+DLL when the file pin is 0.1.77: the requalified 0.1.77.1 (`9b16af35`). Every Units member this plugin references or
+binds by name is unchanged between the two (units-binding-0.1.77.1 checks); any other Units build is still refused.
+No art, action, clock, hook or motion change; the 0.2.0 candidate below is unaffected.
+
 ## 0.2.0 (2026-10-28, candidate)
 
 Expand the accepted Cataphract appearance to six horses, twenty-three shield

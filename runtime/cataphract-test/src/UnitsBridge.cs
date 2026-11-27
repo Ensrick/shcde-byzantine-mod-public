@@ -11,6 +11,9 @@ namespace ByzantineCataphractTest
  internal sealed class UnitsBridge
  {
   private const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
+  // 0.1.1.1 requalification: the installed art banks bind units.sha256 into their closed source inventory, so the pin
+  // stays 0.1.77 there and the one requalified successor (Units 0.1.77.1, contract proven unchanged) is accepted here.
+  internal const string QualifiedUnits="442ae56e0193f7a4135a7db54bdba8b708d5743e4c092edd47af9d4214e96554",RequalifiedUnits="9b16af35c0ed502c2a701498ec104ce2311a9723b32cec49743023580e359f56";
   private delegate bool Tag(int id,out int global,out UnitVariant variant,out int state,out int facing);
   private readonly FieldInfo placement,bindings,idField,chimpField,cheerField,weaponField;
   private readonly MethodInfo read,appearance;private readonly PropertyInfo armed;private readonly Func<SpriteRenderer,bool> ghost;
@@ -19,7 +22,7 @@ namespace ByzantineCataphractTest
   {
    Assembly asm=typeof(UnitVariant).Assembly;
    using(var sha=SHA256.Create())using(var stream=File.OpenRead(asm.Location))
-    if(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant()!=expected)throw new InvalidDataException("Cataphract bridge: installed Units hash changed; requalification required.");
+    {string actual=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();if(actual!=expected&&!(expected==QualifiedUnits&&actual==RequalifiedUnits))throw new InvalidDataException("Cataphract bridge: installed Units hash changed; requalification required.");}
    Type swap=asm.GetType("ByzantineUnits.UnitSprites",true),route=asm.GetType("ByzantineUnits.UnitPlacement",true),binding=swap.GetNestedType("Binding",Flags);
    placement=swap.GetField("placement",Flags);bindings=swap.GetField("bindings",Flags);idField=binding?.GetField("UnitId",Flags);chimpField=binding?.GetField("Chimp",Flags);cheerField=swap.GetField("cheerActive",Flags);
    read=route.GetMethod("TryReadTag",Flags);appearance=route.GetMethod("CataphractAppearanceFor",Flags);armed=route.GetProperty("ArmedVariant",Flags);
