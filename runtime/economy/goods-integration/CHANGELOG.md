@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 (2026-11-27)
+
+PROPOSED: staged, not installed. The installed 0.1.2 source (c0d69a1f) plus one more exact Armorer pin:
+ByzantineArmorerUI 0.2.6 (`1248ea94...`, built from 15a1e8d9; shared-storage dual path, private mode
+unchanged). The Armorer members this plugin reads (MediumEconomy.Frame Batch/Completed/Picked, MediumBatch
+Phase/Yield/Carried/Workshop, UpdateWorker, OnAdd, IsTradeAvailable, Trade, ConsumeReserved) are unchanged;
+0.2.4.1 and 0.2.5 stay accepted, so either install order works. No policy, save, UI or counter change.
+
 ## 0.1.2 (offline qualified, not installed)
 
 Medium goods UI polling observes the game-published MainViewModel instead of

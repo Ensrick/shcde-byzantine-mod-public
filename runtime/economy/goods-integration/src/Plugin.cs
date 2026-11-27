@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace ByzantineGoodsIntegration
 {
-    [BepInPlugin(Guid, "Byzantine Medium goods integration", "0.1.2")]
+    [BepInPlugin(Guid, "Byzantine Medium goods integration", "0.1.3")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineArmorerUI")]
     public sealed class Plugin : BaseUnityPlugin
