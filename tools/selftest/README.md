@@ -20,7 +20,22 @@ Batch/nosound coverage does not establish interactive graphics, Present hooks, i
 
 - Never starts while a Stronghold process runs, never touches a process it did not start, and stops its own run at
   once if a foreign Stronghold process appears. If one appears after the game, the remaining restore steps stop
-  (the author's session owns the logs and configs from then on) and the journal says what is left.
+  (the author's session owns the logs and configs from then on) and the journal says what is left. The foreign
+  check is repeated right before the launch (after the before-copies and launch listings; until 2026-11-27 the last
+  check was about 70 s earlier, RIG_COINSTALL_2026-11-27 finding 4); a process found then stops the run unlaunched.
+- Never runs two at once on this PC, whatever `-GamePath` and `-EvidenceRoot` are (2026-11-27: a rig runner on
+  `D:\SHCDE-rig\game` with its own evidence root and a live runner launched together and killed each other, because
+  the install lock is per game folder and `ACTIVE_RUN.json` per evidence root). A real run (also a detached child)
+  and a `-Recover` hold an exclusive handle on one fixed file, `%ProgramData%\ByzantineSelfTest\runner.lock`
+  (`Enter-RunnerLock` in RunnerLib), from the start of their preflight until after the restore and the verdict;
+  a second runner is REFUSED at its first preflight check (`No other self-test runner on this PC`, naming the
+  holder's PID, scenario, game, evidence root and run) before it touches anything. A dry run or a `-Detach` parent
+  only probes the lock and writes nothing. No parameter changes the path. The OS closes the handle when a runner
+  dies, so a crash never leaves the lock held; the holder record `runner.lock.json` names the dead runner's run,
+  and until that run's `run-state.json` says `done` every other runner is refused with the exact
+  `-Recover "<run>"` command (only the `-Recover` of that run may take the lock; an unreadable state blocks too).
+  `test_recover.ps1` alone uses `BYZ_SELFTEST_RUNNER_LOCK_FIXTURE`, which the runner accepts only when both that
+  lock path and `-GamePath` lie under the temp folder (a fixture game), and refuses otherwise.
 - Keeps game windows on the isolated private desktop, which is never activated or switched to. Batch uses
   `-batchmode` and `SW_HIDE`; G0 uses windowed graphics and `SW_SHOWNOACTIVATE` on that same private desktop. Every
   250 ms the runner checks the user's desktop for visible windows owned by the run or its descendants and ends
@@ -541,7 +556,8 @@ pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\ru
 py -3 -I tools\selftest\summarize.py _work\selftest\run-<stamp>
 ```
 
-Preflight refuses a real run when: the runner is not on `WinSta0\Default`; an earlier run is unfinished
+Preflight refuses a real run when: another runner holds the machine-wide runner lock, or a dead runner's run is
+unfinished (see above: `-Recover` it); the runner is not on `WinSta0\Default`; an earlier run is unfinished
 (`_work\selftest\ACTIVE_RUN.json`, a leftover `ByzantineSelfTest` folder or a `byz-selftest` lock: use
 `-Recover`); the game runs; Steam does not; the BepInEx console is on; the install lock is held; no WORK_LOG.md
 claim matches `-WorkLogClaim`; the memory safety parameters are out of range (`Test-SafetyParameters`:
@@ -595,8 +611,8 @@ aborts the job if other work pushes available physical RAM below 4 GiB or commit
 The same production calculator is exercised by `test_memory_admission.ps1` (including exact boundaries,
 one-byte deficits, larger author reserves, raised kill floors, invalid inputs and retained S3 safety).
 
-`-Recover <run folder>` refuses while that run's runner is still alive, while a Stronghold process runs, or while
-another session holds the lock. It continues under the dead runner's lock (or takes a new one), archives the test
+`-Recover <run folder>` refuses while that run's runner is still alive, while a Stronghold process runs, while
+another session holds the lock, or while another runner holds the machine-wide runner lock. It continues under the dead runner's lock (or takes a new one), archives the test
 plugin, puts back trimmed crash dumps, restores what the run changed (by the exit listing, or, when the runner died
 before taking it, by file time inside the game's lifetime, which ended with the runner because the job is
 kill-on-close), releases the lock and writes `overall.txt`. Each step is idempotent.

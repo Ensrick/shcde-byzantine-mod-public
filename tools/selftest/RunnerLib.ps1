@@ -627,6 +627,119 @@ function Read-JsonFile([string]$Path) {
     return (Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable)
 }
 
+<#
+  Machine-wide runner lock (lead, 2026-11-27; shcde-framework-plan/evidence/RIG_COINSTALL_2026-11-27.md finding 4: at
+  14:16 a rig runner (-GamePath D:\SHCDE-rig\game, its own -EvidenceRoot) and a live runner launched together and
+  killed each other, because the install lock is per game folder and ACTIVE_RUN.json per evidence root). One fixed
+  path per machine, independent of both: a real run, or a -Recover, holds an exclusive handle (FileShare.None) on it
+  from the start of its preflight until after its restore and verdict; a dry run or a -Detach parent only probes it.
+  The OS closes the handle when the process ends, so a killed runner never leaves the lock held. Its holder record
+  (<lock>.json) still names its run, and that run must be finished first (run-state.json phase 'done', which
+  -Recover writes) before another runner starts; only the -Recover of exactly that run may take the lock.
+#>
+function Get-RunnerLockPath { Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::CommonApplicationData)) 'ByzantineSelfTest\runner.lock' }
+
+function Format-RunnerHolder($Holder) {
+    if ($null -eq $Holder) { return ' (no holder record)' }
+    return " (runner PID $($Holder['pid']), $($Holder['role']) $($Holder['scenario']), game $($Holder['gamePath']), evidence root $($Holder['evidenceRoot']), run $(if ($Holder['run']) { $Holder['run'] } else { 'not created yet' }), since $($Holder['acquiredAt']))"
+}
+
+<# Why the previous holder's run keeps the lock from a new runner, or $null: a released record, a holder that never
+   created its run's state file (refused or stopped in preflight: nothing touched), a finished run (phase 'done') or
+   the run being recovered (-Recover of that exact folder) do not. #>
+function Get-RunnerLockBlocker($Previous, [string]$RecoverRun = '') {
+    if ($null -eq $Previous -or $Previous['released']) { return $null }
+    $prevRun = [string]$Previous['run']
+    if (-not $prevRun) { return $null }
+    if ($RecoverRun -and [IO.Path]::GetFullPath($prevRun).TrimEnd('\') -ieq [IO.Path]::GetFullPath($RecoverRun).TrimEnd('\')) { return $null }
+    $state = $null
+    try { $state = Read-JsonFile (Join-Path $prevRun 'run-state.json') }
+    catch { return "the previous runner's run-state.json in $prevRun is unreadable ($($_.Exception.Message)); check that run before starting another" }
+    if ($null -eq $state) { return $null }
+    $phase = if ($state.Contains('Phase')) { [string]$state['Phase'] } else { [string]$state['phase'] }   # run-state.json is the runner context: 'Phase'
+    if ($phase -eq 'done') { return $null }
+    return "the previous runner ended without finishing its run$(Format-RunnerHolder $Previous) at phase '$phase': finish it first with run_headless.ps1 -Recover `"$prevRun`""
+}
+
+<# The fixture override of the lock path (test_recover.ps1 runs -Recover on a fixture game in the temp folder and must
+   neither wait for nor disturb a live runner). Accepted only when both the lock path and -GamePath are under the
+   temp folder; a real game always uses the machine-wide lock. $null when accepted, else why not. #>
+function Test-RunnerLockOverride([string]$LockPath, [string]$GamePath) {
+    $tmp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'
+    $l = [IO.Path]::GetFullPath($LockPath)
+    $g = [IO.Path]::GetFullPath($GamePath).TrimEnd('\') + '\'
+    if (-not $l.StartsWith($tmp, [StringComparison]::OrdinalIgnoreCase)) { return "the lock path $l is not under the temp folder $tmp" }
+    if (-not $g.StartsWith($tmp, [StringComparison]::OrdinalIgnoreCase)) { return "-GamePath $GamePath is not a fixture under the temp folder $tmp (a real game always uses the machine-wide runner lock)" }
+    return $null
+}
+
+<# Takes the machine-wide runner lock: { Ok, Stream, Path, Detail, Previous }. On refusal nothing is written. #>
+function Enter-RunnerLock([string]$Path, [System.Collections.IDictionary]$Holder, [string]$RecoverRun = '') {
+    $stream = $null
+    try {
+        $dir = Split-Path -Parent $Path
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+        $stream = [IO.File]::Open($Path, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+    }
+    catch {
+        $e = $_.Exception; while ($e.InnerException) { $e = $e.InnerException }
+        $h = $null; try { $h = Read-JsonFile "$Path.json" } catch { }
+        $why = if (($e.HResult -band 0xFFFF) -eq 32) { "another self-test runner holds the machine-wide runner lock $Path$(Format-RunnerHolder $h)" } else { "the machine-wide runner lock $Path could not be opened ($($e.Message.Trim()))" }
+        return [pscustomobject]@{ Ok = $false; Stream = $null; Path = $Path; Detail = $why; Previous = $h }
+    }
+    $prev = $null
+    try { $prev = Read-JsonFile "$Path.json" } catch { }
+    $blocker = Get-RunnerLockBlocker $prev $RecoverRun
+    if ($blocker) { $stream.Dispose(); return [pscustomobject]@{ Ok = $false; Stream = $null; Path = $Path; Detail = $blocker; Previous = $prev } }
+    $rec = [ordered]@{}
+    foreach ($k in $Holder.Keys) { $rec[$k] = $Holder[$k] }
+    $rec['pid'] = $PID
+    $rec['acquiredAt'] = (Get-Date).ToString('o')
+    $rec['released'] = $false
+    Save-JsonAtomic "$Path.json" $rec
+    return [pscustomobject]@{ Ok = $true; Stream = $stream; Path = $Path; Detail = "held by this runner (PID $PID) until after its restore: $Path"; Previous = $prev }
+}
+
+<# Records a value (the run folder once it exists) in the holder record of a lock this process holds. #>
+function Update-RunnerLock($Lock, [string]$Key, $Value) {
+    if ($null -eq $Lock -or -not $Lock.Ok -or $null -eq $Lock.Stream) { return }
+    try { $rec = Read-JsonFile "$($Lock.Path).json"; if ($rec -and [int]$rec['pid'] -eq $PID) { $rec[$Key] = $Value; Save-JsonAtomic "$($Lock.Path).json" $rec } } catch { }
+}
+
+<# Marks the holder record released and closes the handle (idempotent). #>
+function Exit-RunnerLock($Lock) {
+    if ($null -eq $Lock -or -not $Lock.Ok -or $null -eq $Lock.Stream) { return }
+    try {
+        $rec = Read-JsonFile "$($Lock.Path).json"
+        if ($rec -and [int]$rec['pid'] -eq $PID) { $rec['released'] = $true; $rec['releasedAt'] = (Get-Date).ToString('o'); Save-JsonAtomic "$($Lock.Path).json" $rec }
+    } catch { }
+    try { $Lock.Stream.Dispose() } catch { }
+    $Lock.Stream = $null
+}
+
+<# Dry runs and -Detach parents: is the runner lock free (and not blocked by an unfinished run)? Writes nothing (a
+   missing lock file is not created). { Free, Detail } #>
+function Test-RunnerLock([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return [pscustomobject]@{ Free = $true; Detail = "free ($Path not created yet)" } }
+    try { $s = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::None); $s.Dispose() }
+    catch {
+        $h = $null; try { $h = Read-JsonFile "$Path.json" } catch { }
+        return [pscustomobject]@{ Free = $false; Detail = "another self-test runner holds the machine-wide runner lock $Path$(Format-RunnerHolder $h)" }
+    }
+    $prev = $null; try { $prev = Read-JsonFile "$Path.json" } catch { }
+    $blocker = Get-RunnerLockBlocker $prev
+    if ($blocker) { return [pscustomobject]@{ Free = $false; Detail = $blocker } }
+    return [pscustomobject]@{ Free = $true; Detail = "free ($Path)$(if ($prev) { '; last holder' + (Format-RunnerHolder $prev) })" }
+}
+
+<# The check right before the launch (RIG_COINSTALL finding 4: the last one was about 70 s earlier, before the
+   before-state): any Stronghold process now stops the run before the game starts. $null when there is none. #>
+function Get-PreLaunchForeignProblem($Processes) {
+    $p = @($Processes | Where-Object { $null -ne $_ })
+    if ($p.Count -eq 0) { return $null }
+    return "a Stronghold process (PID $((@($p | ForEach-Object { $_.Id })) -join ', ')) is running right before the launch: the game was not launched"
+}
+
 <# A signature map saved as JSON, read back as an ordered dictionary. #>
 function Read-SignatureFile([string]$Path) {
     $h = Read-JsonFile $Path

@@ -85,7 +85,10 @@ Set-Content -LiteralPath (Join-Path $run 'runner.log') -Value '[fixture] running
 (Get-Item -LiteralPath (Join-Path $run 'runner.log')).LastWriteTimeUtc = $tDeath
 Save-JsonAtomic (Join-Path $evidence 'ACTIVE_RUN.json') ([ordered]@{ run = $run; runId = 'byz-fixture-1'; phase = 'launched' })
 
-# ---- recover
+# ---- recover. The fixture's -Recover takes a fixture runner lock in the temp folder (BYZ_SELFTEST_RUNNER_LOCK_FIXTURE,
+# accepted only for a fixture game there; this process only): it neither waits for nor disturbs a live runner.
+$fixtureLock = Join-Path $WorkDir 'runner-lock\runner.lock'
+$env:BYZ_SELFTEST_RUNNER_LOCK_FIXTURE = $fixtureLock
 $out = @(& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'run_headless.ps1') -Recover $run -GamePath $game -EvidenceRoot $evidence 2>&1 | ForEach-Object { "$_" })
 $code = $LASTEXITCODE
 $overall = if (Test-Path -LiteralPath (Join-Path $run 'overall.txt')) { @(Get-Content -LiteralPath (Join-Path $run 'overall.txt')) } else { @() }
@@ -113,6 +116,14 @@ $st = Read-JsonFile (Join-Path $run 'run-state.json')
 T 'state phase done' ($st['Phase'] -eq 'done') $st['Phase']
 $again = @(& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'run_headless.ps1') -Recover $run -GamePath $game -EvidenceRoot $evidence 2>&1 | ForEach-Object { "$_" })
 T 'a second -Recover is refused (already done)' ($LASTEXITCODE -eq 3 -and ($again -join ' ') -match 'already done')
+$fixtureRecord = Read-JsonFile "$fixtureLock.json"
+T 'the -Recover held the runner lock for this run and released it' ($fixtureRecord -and $fixtureRecord['role'] -eq 'recover' -and $fixtureRecord['run'] -eq $run -and $fixtureRecord['released']) ($(if ($fixtureRecord) { $fixtureRecord | ConvertTo-Json -Compress } else { 'no record' }))
+$realRecord = Read-JsonFile ((Get-RunnerLockPath) + '.json')
+T 'the machine-wide runner lock record never names the fixture run' ($null -eq $realRecord -or $realRecord['run'] -ne $run)
+$env:BYZ_SELFTEST_RUNNER_LOCK_FIXTURE = (Join-Path $WorkDir 'runner-lock-real-game\runner.lock')
+$realGame = @(& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'run_headless.ps1') -Recover $run -GamePath 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition' -EvidenceRoot $evidence 2>&1 | ForEach-Object { "$_" })
+T 'the fixture lock override is refused for the real game folder (before anything is read or touched)' ($LASTEXITCODE -ne 0 -and ($realGame -join ' ') -match 'BYZ_SELFTEST_RUNNER_LOCK_FIXTURE refused' -and -not (Test-Path -LiteralPath (Join-Path $WorkDir 'runner-lock-real-game'))) (($realGame | Select-Object -First 2) -join ' | ')
+Remove-Item Env:BYZ_SELFTEST_RUNNER_LOCK_FIXTURE
 
 Write-Host "test_recover: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

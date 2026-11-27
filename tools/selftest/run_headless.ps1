@@ -6,6 +6,13 @@
 
 .DESCRIPTION
     Adapted from CrusaderDEHandicap hc/support 56c9488 scripts/test_headless.ps1. One whole cycle:
+      0. One runner per PC (RunnerLib Enter-RunnerLock; RIG_COINSTALL_2026-11-27 finding 4): a real run or a -Recover
+         holds an exclusive handle on a fixed per-machine file (%ProgramData%\ByzantineSelfTest\runner.lock), whatever
+         -GamePath and -EvidenceRoot are, from the start of its preflight until after its restore and verdict; a second
+         runner is REFUSED before it touches anything. A killed runner's handle closes with its process; its holder
+         record (runner.lock.json) names its run, which must be finished (-Recover) before another runner starts. A
+         dry run or a -Detach parent only probes the lock. The foreign Stronghold check is repeated right before the
+         launch.
       1. Preflight (all refusals are listed; nothing is touched when any fails): the runner sits on the user's
          desktop (WinSta0\Default, so the window watch sees the user's windows); no earlier run is unfinished
          (_work\selftest\ACTIVE_RUN.json, a leftover ByzantineSelfTest folder or a byz-selftest lock: use -Recover);
@@ -177,6 +184,16 @@ $pluginDll = Join-Path $PluginBuild 'ByzantineSelfTest.dll'
 $pluginInfo = Join-Path $repo 'runtime\selftest\info.json'
 $workLog = Join-Path $repo 'WORK_LOG.md'
 $activeFile = Join-Path $EvidenceRoot 'ACTIVE_RUN.json'
+# One lock per machine, whatever -GamePath and -EvidenceRoot say (RunnerLib Enter-RunnerLock; no parameter overrides it).
+$runnerLockPath = Get-RunnerLockPath
+$runnerLockFixture = [Environment]::GetEnvironmentVariable('BYZ_SELFTEST_RUNNER_LOCK_FIXTURE')
+if ($runnerLockFixture) {
+    # Offline tests only (test_recover.ps1): accepted only for a fixture game and lock under the temp folder.
+    $fixtureProblem = Test-RunnerLockOverride $runnerLockFixture $GamePath
+    if ($fixtureProblem) { throw "BYZ_SELFTEST_RUNNER_LOCK_FIXTURE refused: $fixtureProblem" }
+    $runnerLockPath = $runnerLockFixture
+}
+$runnerLock = $null
 $gib = 1GB
 
 # Zones of the game folder (relative to the game root, '/' separators).
@@ -543,6 +560,10 @@ if ($Recover) {
     if ($foreign.Count) { $refuse += "a Stronghold process is running (PID $(($foreign | ForEach-Object Id) -join ', ')): close it first; nothing is touched while it runs" }
     $lock = if (Test-Path -LiteralPath $lockFile) { Get-Content -LiteralPath $lockFile -Raw | ConvertFrom-Json } else { $null }
     if ($lock -and $lock.session -ne $ctx.LockSession) { $refuse += "the install lock is held by another session: $($lock.session) since $($lock.since)" }
+    if (-not $refuse.Count) {
+        $runnerLock = Enter-RunnerLock $runnerLockPath ([ordered]@{ role = 'recover'; scenario = $Scenario; gamePath = $GamePath; evidenceRoot = $EvidenceRoot; run = $runDir }) $runDir
+        if (-not $runnerLock.Ok) { $refuse += $runnerLock.Detail }
+    }
     if ($refuse.Count) { Write-Host "REFUSED -Recover: $($refuse -join '; '). Nothing was touched."; exit 3 }
     $ctx.Recovery = $true
     $ctx.RecoveredFromPhase = $ctx.Phase
@@ -566,7 +587,9 @@ if ($Recover) {
     if (-not (Test-Path -LiteralPath (Join-Path $runDir 'game-exit.json'))) { $script:windowEndUtc = $lastSign.AddSeconds(30) }
     if ($ctx.EndReason -eq 'not launched' -and $ctx.Launched) { $ctx.EndReason = 'the runner stopped while the game ran (recovered)' }
     Invoke-Afterwards
-    exit (@(Write-Verdict)[-1])
+    $recoverCode = @(Write-Verdict)[-1]
+    Exit-RunnerLock $runnerLock
+    exit $recoverCode
 }
 
 # ============================================================================ preflight
@@ -574,6 +597,17 @@ $pre = New-Object System.Collections.Generic.List[object]
 function Pre([string]$name, [bool]$ok, [string]$detail, [switch]$Info) {
     $status = if ($ok) { 'PASS' } elseif ($Info) { 'NOTE' } else { 'REFUSE' }
     $script:pre.Add([pscustomobject]@{ Status = $status; Name = $name; Detail = $detail })
+}
+
+# Machine-wide runner lock, before every other check: a real run (also a detached child) holds it from here until after
+# its restore and verdict; a dry run or a -Detach parent only probes it and writes nothing.
+if (-not $DryRun -and -not $Detach) {
+    $runnerLock = Enter-RunnerLock $runnerLockPath ([ordered]@{ role = 'run'; scenario = $Scenario; gamePath = $GamePath; evidenceRoot = $EvidenceRoot; run = $runFromParent })
+    Pre 'No other self-test runner on this PC' $runnerLock.Ok $runnerLock.Detail
+}
+else {
+    $runnerProbe = Test-RunnerLock $runnerLockPath
+    Pre 'No other self-test runner on this PC' $runnerProbe.Free $runnerProbe.Detail
 }
 
 if (-not ('HiddenDesktopProcess' -as [type])) {
@@ -732,6 +766,7 @@ if ($refusals.Count) {
     Say ''
     Say "REFUSED: $(($refusals | ForEach-Object Name) -join '; '). Nothing was touched."
     if ($runFromParent) { Set-Content -LiteralPath (Join-Path $runFromParent 'overall.txt') -Value (@('OVERALL REFUSED') + @($pre | ForEach-Object { "$($_.Status) [preflight] $($_.Name): $($_.Detail)" })) -Encoding utf8 }
+    Exit-RunnerLock $runnerLock
     exit 3
 }
 
@@ -771,6 +806,7 @@ $run = if ($runFromParent) { $runFromParent } else { Join-Path $EvidenceRoot "ru
 $runId = "byz-$stamp-" + [guid]::NewGuid().ToString('N').Substring(0, 6)
 New-Item -ItemType Directory -Path $run -Force | Out-Null
 $runLog = Join-Path $run 'runner.log'
+Update-RunnerLock $runnerLock 'run' $run
 if ($runFromParent) { try { Start-Transcript -LiteralPath (Join-Path $run 'transcript.txt') -Append | Out-Null } catch { } }
 $beforeDir = Join-Path $run 'before'
 $filesDir = Join-Path $beforeDir 'files'
@@ -884,6 +920,10 @@ try {
     $envOverrides['BYZ_SELFTEST_S3_STORAGE_SNAPSHOT_RUN'] = $(if ($S3StorageSnapshot) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_PREPARE_COHORT_SHA'] = $(if ($S3PrepareOnly -or $S3StorageSnapshot) { $s3PrepareCohortSha } else { $null })
     if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
+    # Right before the launch (RIG_COINSTALL finding 4: the previous last check, after the lock, was about 70 s earlier).
+    $foreignNow = @(Get-ForeignGames)
+    $foreignProblem = Get-PreLaunchForeignProblem $foreignNow
+    if ($foreignProblem) { $ctx.Foreign = ($foreignNow | ForEach-Object Id) -join ', '; throw $foreignProblem }
     $ctx.LaunchArguments = $arguments
     $launchAt = Get-Date
     $ctx.LaunchAtUtc = $launchAt.ToUniversalTime().ToString('o')
@@ -986,5 +1026,6 @@ finally {
     Invoke-Afterwards
 }
 $code = @(Write-Verdict)[-1]
+Exit-RunnerLock $runnerLock   # after the restore (Invoke-Afterwards) and the verdict
 if ($runFromParent) { try { Stop-Transcript | Out-Null } catch { } }
 exit $code

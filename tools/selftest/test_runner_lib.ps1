@@ -562,5 +562,126 @@ T 'S5 plan preflight refuses a missing plan' (@(Test-S5Plan (Join-Path $WorkDir 
 T 'S5 plan preflight accepts -S5MaxUnits 500 and 2000' (@(Test-S5Plan $shippedPlan 4 4 8 500).Count -eq 0 -and @(Test-S5Plan $shippedPlan 4 4 8 2000).Count -eq 0)
 T 'S5 plan preflight refuses -S5MaxUnits below the first step' (@(Test-S5Plan $shippedPlan 4 4 8 499) -join ' ' -like '*below the first plan step 500*')
 
+# ---- machine-wide runner lock (RIG_COINSTALL_2026-11-27 finding 4: two runners with different -GamePath and
+# -EvidenceRoot launched at once and killed each other). A temporary lock path; the real one is never touched here.
+$rl = Join-Path $WorkDir 'runner-lock\runner.lock'
+T 'runner lock: the real path is one fixed file per machine (ProgramData), not derived from -GamePath or -EvidenceRoot' ((Get-RunnerLockPath) -eq (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::CommonApplicationData)) 'ByzantineSelfTest\runner.lock'))
+$probe0 = Test-RunnerLock $rl
+T 'runner lock: a dry-run probe of a missing lock is free and creates nothing' ($probe0.Free -and -not (Test-Path -LiteralPath (Split-Path -Parent $rl))) $probe0.Detail
+$childScript = Join-Path $WorkDir 'runner-lock-child.ps1'
+Set-Content -LiteralPath $childScript -Encoding utf8 -Value @'
+param([string]$Lib, [string]$Lock, [string]$Run, [string]$Ready, [string]$Game, [string]$Evidence)
+. $Lib
+$l = Enter-RunnerLock $Lock ([ordered]@{ role = 'run'; scenario = 'S1'; gamePath = $Game; evidenceRoot = $Evidence; run = $(if ($Run) { $Run } else { $null }) })
+Set-Content -LiteralPath $Ready -Value $(if ($l.Ok) { 'held' } else { 'refused: ' + $l.Detail })
+Start-Sleep -Seconds 60
+'@
+$lockChildren = New-Object System.Collections.Generic.List[System.Diagnostics.Process]
+function Start-LockChild([string]$runDirArg, [string]$ready, [string]$gameArg, [string]$evidenceArg) {
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = (Get-Process -Id $PID).Path
+    foreach ($a in @('-NoProfile', '-NonInteractive', '-File', $childScript, '-Lib', (Join-Path $PSScriptRoot 'RunnerLib.ps1'), '-Lock', $rl, '-Run', $runDirArg, '-Ready', $ready, '-Game', $gameArg, '-Evidence', $evidenceArg)) { $psi.ArgumentList.Add($a) }
+    $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+    $p = [System.Diagnostics.Process]::Start($psi)
+    $lockChildren.Add($p)
+    for ($i = 0; $i -lt 200 -and -not (Test-Path -LiteralPath $ready); $i++) { Start-Sleep -Milliseconds 100 }
+    return [pscustomobject]@{ Process = $p; Said = $(if (Test-Path -LiteralPath $ready) { (Get-Content -LiteralPath $ready -Raw).Trim() } else { 'no answer within 20 s' }) }
+}
+function Stop-LockChild($c) { try { $c.Process.Kill(); [void]$c.Process.WaitForExit(10000) } catch { } }
+try {
+    $a = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S5'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\repo\_work\selftest'; run = $null })
+    $recA = Read-JsonFile "$rl.json"
+    T 'runner lock: the first runner takes it and records itself' ($a.Ok -and [int]$recA['pid'] -eq $PID -and $recA['gamePath'] -eq 'C:\live\game' -and -not $recA['released']) $a.Detail
+    $jsonHeld = Get-Content -LiteralPath "$rl.json" -Raw
+    $b = Start-LockChild '' (Join-Path $WorkDir 'lock-child-b.txt') 'D:\SHCDE-rig\game' 'D:\SHCDE-rig\runs\selftest'
+    T 'runner lock: a second runner in another process with another -GamePath and -EvidenceRoot is refused, naming the holder' ($b.Said -like 'refused: another self-test runner holds*' -and $b.Said -like '*C:\live\game*') $b.Said
+    Stop-LockChild $b
+    T 'runner lock: the refused runner touched nothing (holder record unchanged)' ((Get-Content -LiteralPath "$rl.json" -Raw) -ceq $jsonHeld)
+    $same = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S1'; gamePath = 'D:\other'; evidenceRoot = 'D:\ev'; run = $null })
+    T 'runner lock: a second take in the same process is refused too' (-not $same.Ok -and (Get-Content -LiteralPath "$rl.json" -Raw) -ceq $jsonHeld) $same.Detail
+    $probeHeld = Test-RunnerLock $rl
+    T 'runner lock: a dry-run probe while held reports the holder' (-not $probeHeld.Free -and $probeHeld.Detail -like '*C:\live\game*') $probeHeld.Detail
+    Update-RunnerLock $a 'run' 'C:\repo\_work\selftest\run-1'
+    T 'runner lock: the run folder is recorded once it exists' ((Read-JsonFile "$rl.json")['run'] -eq 'C:\repo\_work\selftest\run-1')
+    Exit-RunnerLock $a
+    T 'runner lock: released after the run (record marked released, handle closed)' ((Read-JsonFile "$rl.json")['released'] -and $null -eq $a.Stream)
+    Exit-RunnerLock $a
+    $c = Start-LockChild '' (Join-Path $WorkDir 'lock-child-c.txt') 'D:\SHCDE-rig\game' 'D:\SHCDE-rig\runs\selftest'
+    T 'runner lock: free again for the next runner (another process)' ($c.Said -eq 'held') $c.Said
+    Stop-LockChild $c   # killed while holding it, before any run folder existed (a preflight crash)
+    $afterPre = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S0'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\ev'; run = $null })
+    T 'runner lock: a killed holder leaves no held lock, and one without a run state does not block' ($afterPre.Ok) $afterPre.Detail
+    Exit-RunnerLock $afterPre
+
+    # A runner killed mid-run: the OS closes its handle, its run must be recovered first.
+    $deadRun = Join-Path $WorkDir 'lock-dead-run'
+    New-Item -ItemType Directory -Path $deadRun -Force | Out-Null
+    Save-JsonAtomic (Join-Path $deadRun 'run-state.json') ([ordered]@{ Schema = 'byz-selftest-runner/1'; RunId = 'byz-dead'; Phase = 'launched' })   # the runner context's own key
+    $d = Start-LockChild $deadRun (Join-Path $WorkDir 'lock-child-d.txt') 'D:\SHCDE-rig\game' 'D:\SHCDE-rig\runs\selftest'
+    $dPid = $d.Process.Id
+    Stop-LockChild $d
+    $jsonDead = Get-Content -LiteralPath "$rl.json" -Raw
+    $stale = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S5'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\ev'; run = $null })
+    T 'runner lock: after a crash the handle is free but the unfinished run blocks, with the -Recover command' (-not $stale.Ok -and $stale.Detail -like "*phase 'launched'*" -and $stale.Detail -like "*-Recover*$deadRun*" -and $stale.Detail -like "*PID $dPid*") $stale.Detail
+    T 'runner lock: that refusal touched nothing' ((Get-Content -LiteralPath "$rl.json" -Raw) -ceq $jsonDead)
+    $probeStale = Test-RunnerLock $rl
+    T 'runner lock: a dry-run probe names the unfinished run too' (-not $probeStale.Free -and $probeStale.Detail -like "*-Recover*$deadRun*") $probeStale.Detail
+    $otherRun = Join-Path $WorkDir 'lock-other-run'
+    $wrongRecover = Enter-RunnerLock $rl ([ordered]@{ role = 'recover'; scenario = 'S1'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\ev'; run = $otherRun }) $otherRun
+    T 'runner lock: the -Recover of another run is refused' (-not $wrongRecover.Ok) $wrongRecover.Detail
+    $recover = Enter-RunnerLock $rl ([ordered]@{ role = 'recover'; scenario = 'S1'; gamePath = 'D:\SHCDE-rig\game'; evidenceRoot = 'D:\SHCDE-rig\runs\selftest'; run = $deadRun }) $deadRun
+    T 'runner lock: the -Recover of exactly that run takes it' ($recover.Ok) $recover.Detail
+    Save-JsonAtomic (Join-Path $deadRun 'run-state.json') ([ordered]@{ Schema = 'byz-selftest-runner/1'; RunId = 'byz-dead'; Phase = 'done' })   # what -Recover writes
+    Exit-RunnerLock $recover
+    $next = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S5'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\ev'; run = $null })
+    T 'runner lock: after the recovery the next runner starts' ($next.Ok) $next.Detail
+    Exit-RunnerLock $next
+    # A crashed -Recover (its record names the run) is retried by the same -Recover; a run that is done never blocks.
+    $doneRun = Join-Path $WorkDir 'lock-done-run'
+    New-Item -ItemType Directory -Path $doneRun -Force | Out-Null
+    Save-JsonAtomic (Join-Path $doneRun 'run-state.json') ([ordered]@{ Schema = 'byz-selftest-runner/1'; RunId = 'byz-done'; Phase = 'done' })
+    $e = Start-LockChild $doneRun (Join-Path $WorkDir 'lock-child-e.txt') 'C:\live\game' 'C:\ev'
+    Stop-LockChild $e
+    $afterDone = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S1'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\ev'; run = $null })
+    T 'runner lock: a killed holder whose run is done does not block' ($afterDone.Ok) $afterDone.Detail
+    Exit-RunnerLock $afterDone
+    $badRun = Join-Path $WorkDir 'lock-bad-run'
+    New-Item -ItemType Directory -Path $badRun -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $badRun 'run-state.json') -Value '{ "phase": ' -Encoding utf8
+    $f = Start-LockChild $badRun (Join-Path $WorkDir 'lock-child-f.txt') 'C:\live\game' 'C:\ev'
+    Stop-LockChild $f
+    $afterBad = Enter-RunnerLock $rl ([ordered]@{ role = 'run'; scenario = 'S1'; gamePath = 'C:\live\game'; evidenceRoot = 'C:\ev'; run = $null })
+    T 'runner lock: an unreadable run state of a killed holder blocks (never assumed finished)' (-not $afterBad.Ok -and $afterBad.Detail -like '*unreadable*') $afterBad.Detail
+}
+finally { foreach ($p in $lockChildren) { try { if (-not $p.HasExited) { $p.Kill(); [void]$p.WaitForExit(10000) } } catch { } } }
+$tmpRoot = [IO.Path]::GetTempPath()
+T 'runner lock fixture override: a lock and game both under the temp folder are accepted' ($null -eq (Test-RunnerLockOverride (Join-Path $tmpRoot 'x\runner.lock') (Join-Path $tmpRoot 'x\game')))
+T 'runner lock fixture override: refused for a real game folder' ((Test-RunnerLockOverride (Join-Path $tmpRoot 'x\runner.lock') 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition') -like '*not a fixture*')
+T 'runner lock fixture override: refused for a lock outside the temp folder (the rig game included)' ((Test-RunnerLockOverride 'D:\SHCDE-rig\runner.lock' (Join-Path $tmpRoot 'x\game')) -like '*not under the temp folder*' -and (Test-RunnerLockOverride (Join-Path $tmpRoot 'x\runner.lock') 'D:\SHCDE-rig\game') -like '*not a fixture*')
+
+# ---- the foreign Stronghold check right before the launch
+T 'pre-launch recheck: no Stronghold process, no problem' ($null -eq (Get-PreLaunchForeignProblem @()))
+T 'pre-launch recheck: a Stronghold process stops the launch, naming it' ((Get-PreLaunchForeignProblem @([pscustomobject]@{ Id = 4242 })) -like '*PID 4242*not launched*')
+$rCmds = @($rast.FindAll({ param($n) $n -is [Management.Automation.Language.CommandAst] }, $true))
+$named = { param($name) @($rCmds | Where-Object { $_.GetCommandName() -eq $name }) }
+$enters = & $named 'Enter-RunnerLock'
+$runEnter = @($enters | Where-Object { $_.Extent.Text -like "*role = 'run'*" })
+$preCalls = & $named 'Pre'
+T 'runner: a real run takes the runner lock before any preflight check' ($runEnter.Count -eq 1 -and $preCalls.Count -gt 5 -and @($preCalls | Where-Object { $_.Extent.StartOffset -lt $runEnter[0].Extent.StartOffset }).Count -eq 0) "$($runEnter.Count) take(s), $($preCalls.Count) checks"
+T 'runner: -Recover takes the runner lock for its own run folder' (@($enters | Where-Object { $_.Extent.Text -like "*role = 'recover'*" -and $_.Extent.Text.TrimEnd().EndsWith('$runDir') }).Count -eq 1)
+$lockAssign = @($rast.FindAll({ param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -eq '$runnerLockPath' }, $true))
+$paramNames = @($rast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
+$fixtureAssign = @($lockAssign | Select-Object -Skip 1)
+$guarded = @($fixtureAssign | Where-Object { $ifAst = $_.Parent; while ($ifAst -and $ifAst -isnot [Management.Automation.Language.IfStatementAst]) { $ifAst = $ifAst.Parent }; $ifAst -and $ifAst.Extent.Text -match 'Test-RunnerLockOverride' -and $ifAst.Extent.Text -match 'throw' })
+T 'runner: the lock path is Get-RunnerLockPath, no parameter overrides it, the fixture override is guarded' ($lockAssign.Count -eq 2 -and $lockAssign[0].Right.Extent.Text -eq 'Get-RunnerLockPath' -and $guarded.Count -eq 1 -and -not ($paramNames | Where-Object { $_ -match 'RunnerLock|LockPath' })) ($paramNames -join ',')
+$recheck = & $named 'Get-PreLaunchForeignProblem'
+$start = @($rast.FindAll({ param($n) $n -is [Management.Automation.Language.InvokeMemberExpressionAst] -and $n.Expression.Extent.Text -eq '[HiddenDesktopProcess]' -and $n.Member.Extent.Text -eq 'Start' }, $true))
+$launchListing = @($rCmds | Where-Object { $_.GetCommandName() -eq 'Save-JsonAtomic' -and $_.Extent.Text -like "*user-launch.json*" })
+$between = if ($recheck.Count -eq 1 -and $start.Count -eq 1) { @($rCmds | Where-Object { $_.Extent.StartOffset -gt $recheck[0].Extent.EndOffset -and $_.Extent.StartOffset -lt $start[0].Extent.StartOffset } | ForEach-Object { $_.GetCommandName() }) } else { @('n/a') }
+T 'runner: the foreign check runs again after the launch listings and right before the launch (only Get-Date / Save-State between)' ($recheck.Count -eq 1 -and $start.Count -eq 1 -and $launchListing.Count -eq 1 -and $launchListing[0].Extent.StartOffset -lt $recheck[0].Extent.StartOffset -and @($between | Where-Object { $_ -notin @('ForEach-Object', 'Get-Date', 'Save-State') }).Count -eq 0) ($between -join ',')
+$exits = & $named 'Exit-RunnerLock'
+$afterwards = & $named 'Invoke-Afterwards'
+T 'runner: the runner lock is released only after the restore and the verdict (run and -Recover)' ($exits.Count -ge 3 -and $afterwards.Count -ge 2 -and @($exits | Where-Object { $_.Extent.StartOffset -gt ($afterwards | ForEach-Object { $_.Extent.StartOffset } | Measure-Object -Maximum).Maximum }).Count -ge 1) "$($exits.Count) release(s)"
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

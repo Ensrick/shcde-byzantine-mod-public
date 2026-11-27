@@ -1,5 +1,27 @@
 # Selftest changelog
 
+## Runner: one runner per PC, foreign check right before the launch (2026-11-27; harness DLL still 0.1.18)
+
+- The 14:16 rig and live runs killed each other (`shcde-framework-plan/evidence/RIG_COINSTALL_2026-11-27.md` finding
+  4): `run_headless.ps1` locked only the `-GamePath` game (the rig's `D:\SHCDE-rig\game`), `ACTIVE_RUN.json` lives
+  under `-EvidenceRoot`, and the last foreign-process check came about 70 s before the launch.
+- New machine-wide runner lock (RunnerLib `Enter-RunnerLock` / `Exit-RunnerLock` / `Test-RunnerLock`): an exclusive
+  handle on `%ProgramData%\ByzantineSelfTest\runner.lock`, taken by a real run (also a detached child) and by
+  `-Recover` before every other preflight check and released after the restore and the verdict; a second runner is
+  REFUSED before touching anything, whatever its `-GamePath` or `-EvidenceRoot`. The OS frees the handle of a dead
+  runner; its holder record `runner.lock.json` keeps every other runner out until that run is finished (`Phase`
+  `done` in its `run-state.json`; only its own `-Recover` may take the lock). Dry runs and `-Detach` parents probe only.
+  The install lock for the target game is unchanged.
+- The foreign Stronghold check is repeated right before `HiddenDesktopProcess.Start`, after the launch listings
+  (`Get-PreLaunchForeignProblem`); a process found then stops the run unlaunched and names its PID.
+- Tests: `test_runner_lib.ps1` 182 -> 211 (two runners in two processes with different game and evidence roots, the
+  refused one touching nothing; a runner killed in preflight, mid-run (blocks with the `-Recover` command), with a
+  finished run, with an unreadable state; the -Recover of that run versus another; the dry-run probe; the fixture
+  override guard; AST checks that the lock is taken before every preflight check, released after the restore and
+  verdict, that its path has no parameter override, and that the foreign recheck sits right before the launch);
+  `test_recover.ps1` 21 -> 24 (its -Recover holds and releases a fixture runner lock, never the machine-wide record;
+  the fixture override is refused for the real game folder).
+
 ## 0.1.18 S5 projection calibrated from measured data; step-size fallback (2026-11-27)
 
 - Run 4 (`_work/selftest/run-20261127-142829`, 0.1.17, 19 PASS / 0 FAIL): step 500 fought (231 melee + 77 projectile
