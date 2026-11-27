@@ -25,7 +25,7 @@ internal static class Program
                     try { string name = AssemblyName.GetAssemblyName(file).Name; if (!Assemblies.ContainsKey(name)) Assemblies.Add(name, file); } catch (BadImageFormatException) { }
             AppDomain.CurrentDomain.AssemblyResolve += (_, e) => Assemblies.TryGetValue(new AssemblyName(e.Name).Name, out string file) ? Assembly.LoadFrom(file) : null;
             string path = Path.Combine(game, "BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll");
-            Check(Hash(File.ReadAllBytes(path)) == "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839", "Pinned installed production assembly");
+            Check(Hash(File.ReadAllBytes(path)) == "93c861f6ee4b1e88416d3323422523a9e4b310f26f9d819713830ff0bb73d573", "Pinned installed production assembly (0.2.0.1, 2026-11-27: info.json release, IL identical to 0.2.0 apart from version strings)");
             Check(Hash(File.ReadAllBytes(bank)) == "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb", "Exact author bow pack");
             Assembly production = Assembly.LoadFrom(path), bep = Assembly.LoadFrom(Assemblies["BepInEx"]);
             object log = Activator.CreateInstance(bep.GetType("BepInEx.Logging.ManualLogSource", true), new object[] { "Offline bow probe" });
