@@ -281,8 +281,8 @@ internal static class Program
         Check(S3PreparedIdentityPolicy.CohortDigestMatches(actualManifestBytes, expectedManifestSha),
             "Actual manifest bytes must match the independently pinned digest argument.");
         Dictionary<string, string> parsed = S3PreparedIdentityPolicy.ParseCohort(actualManifest, S3PreparedIdentityPolicy.ExpectedCohortFiles);
-        Check(parsed.Count == 108 && parsed.Count == S3PreparedIdentityPolicy.ExpectedCohortFiles,
-            "Actual pinned manifest must contain the complete108-row cohort.");
+        Check(parsed.Count == 110 && parsed.Count == S3PreparedIdentityPolicy.ExpectedCohortFiles,
+            "Actual pinned manifest must contain the complete 110-row cohort (regenerated 2026-11-27).");
     }
 
     private static void CohortBounds()

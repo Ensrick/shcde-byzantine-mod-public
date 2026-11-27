@@ -9,7 +9,9 @@ namespace ByzantineSelfTest
     {
         internal const int TargetWindow = 64;
         internal const int MaximumCodeBytes = 4096;
-        internal const int ExpectedCohortFiles = 108;
+        // Rows of tools/selftest/s3_prepare_cohort.txt: 108 when pinned on 2026-10-22, 110 after the 2026-11-27 read-only
+        // regeneration from the installed game (every BepInEx/plugins/**/*.dll except the temporary harness).
+        internal const int ExpectedCohortFiles = 110;
         private const ulong MaximumUserAddress = 0x00007fffffffffff;
 
         // The recreated delegate must come from the declared native entry at the actual call

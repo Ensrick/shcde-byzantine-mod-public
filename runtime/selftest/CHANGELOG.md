@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.13 S3 prepare-only cohort pin refreshed (2026-11-27)
+
+- `tools/selftest/s3_prepare_cohort.txt` regenerated read-only from the installed game with its original method
+  (every `BepInEx/plugins/**/*.dll` except the temporary `ByzantineSelfTest` folder; `sha256  relative/path`, ordinal
+  sort), after the installed journal's last change (ByzantineNaval 0.2.9, 2026-11-27 12:18). 108 -> 110 rows:
+  added `APIShared_Serp/APIShared.Content.dll`, `ByzantineCataphractTest/ByzantineCataphractTest.dll`,
+  `MamelukVoiceTest/MamelukVoiceTest.dll`; removed the retired `ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll`;
+  changed 15 (SE 2.14.6 `SHCDESE.dll` and `SHCDESE.NativeCrashHandler.dll`, APIShared, ByzantineCombatAudio,
+  ByzantineHopliteBalance, ByzantineNaval, ByzantinePreview, ByzantineRosterBalance, ByzantineTeamHeraldry,
+  ByzantineUnits, CrusaderDEHandicap, HospitallerTest, LandscapeAnimals, LandscapeFramework Core and Game). 92 unchanged.
+- `S3PreparedIdentityPolicy.ExpectedCohortFiles` 108 -> 110 and the PlacementIdentityChecks actual-cohort count follow.
+  Unchanged and still stale for the S3 paths: the audited native/SE contract pins (`S3EconomicContract` SE
+  5cb1c33b..., installed SE is now 904f735a...) are qualification records, not a cohort list, and need their own review.
+  S5 has no pinned cohort (it records hashes only).
+
 ## 0.1.12 S5 admission from measured G0, per-step memory projection, -S5MaxUnits (2026-11-27, source candidate)
 
 - Lead direction 2026-11-27: S5 entry admission is the measured G0 profile plus a margin (5.5 GiB resident + 4 GiB
