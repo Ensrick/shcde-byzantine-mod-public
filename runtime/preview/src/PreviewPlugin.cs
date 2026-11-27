@@ -28,7 +28,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18.3";
+        public const string Version = "0.1.18.4";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -48,6 +48,7 @@ namespace ByzantinePreview
         private static LordAppearanceRoute lordRoute;
         private static LordOptionsSelector lordOptions;
         private static ConfigEntry<bool> lordPrivateEnabled;
+        private static ConfigEntry<bool> firstUseArtBudget;
         private static ConfigEntry<bool> playerLordChoice;
         private static ConfigEntry<bool> hopliteMovementTraceEnabled;
         private static ConfigEntry<string> hopliteLadderMode;
@@ -62,6 +63,10 @@ namespace ByzantinePreview
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
                 "Master switch. false = every unit keeps its stock sprites. Takes effect at the next game start.");
+            firstUseArtBudget = Config.Bind("Performance", "FirstUseArtBudget", true,
+                "PERF-02b: a Hoplite, Border Rider, Lord or editor cursor that has not shown preview art yet keeps its stock frame for the few " +
+                "frames its art page needs (read in the background, uploaded one texture per frame) instead of stalling the game. false = load " +
+                "the whole page inside the first draw, as before 0.1.18.4. Takes effect at the next game start.");
             lordPrivateEnabled = Config.Bind("Lord", "PrivateAppearance", true,
                 "Use a complete private Byzantine Lord atlas for exact tagged Lords only. Takes effect at the next game start.");
             playerLordChoice = Config.Bind("Lord", "PlayerByzantineAppearance", false,
@@ -369,6 +374,7 @@ namespace ByzantinePreview
                         logSource.LogError("Hoplite appearance package unavailable; default art retained. " + ex);
                     }
                 }
+                ByzantineStartupArt.DeferredArt.FirstUseEnabled = firstUseArtBudget?.Value ?? true; // PERF-02b
                 SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, ladder, ladderRoute, lordRoute, lordArt,
                     borderRiders, borderHorseCoats, hopliteAppearances);
                 if (hoplites != null && hopliteAppearances?.Default.Combat != null)

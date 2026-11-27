@@ -73,6 +73,11 @@ namespace ByzantineTroopDds
             finally { hash?.Dispose(); }
         }
 
+        /// <summary>PERF-02b: 0 not in the store, 1 queued or being read, 2 verified bytes waiting, 3 read failed (the
+        /// taker falls back to its own verified read). Does not take or reorder anything.</summary>
+        internal static int PrefetchState(string path, string expectedHash, int width, int height) =>
+            DdsPrefetch.State(path, expectedHash, width, height);
+
         /// <summary>PERF-02: ask a background thread to read and verify this page file ahead of its first use.
         /// Any thread; never blocks on Unity work. urgent puts it first (the Unity thread is about to need it).</summary>
         internal static void Prefetch(string path, string expectedHash, int width, int height, bool urgent = false) =>
@@ -286,6 +291,17 @@ namespace ByzantineTroopDds
                 stats.Hits++;
                 data = entry.Data; entry.Data = null;
                 return true;
+            }
+        }
+
+        internal static int State(string path, string hash, int width, int height)
+        {
+            string key = KeyOf(path, hash, width, height);
+            lock (gate)
+            {
+                if (!entries.TryGetValue(key, out Entry entry)) return 0;
+                if (!entry.Done) return 1;
+                return entry.Error == null && entry.Data != null ? 2 : 3;
             }
         }
 

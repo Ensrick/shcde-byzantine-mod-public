@@ -1,5 +1,14 @@
 # Byzantine animation preview
 
+## 0.1.18.4 PERF-02b first-use pages over frames (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.18.3 (APIShared identities, 6c81fc5b; carries 0.1.18.2 prefetch and the 0.1.18.1 voice route). The 0.1.19
+  candidate is not carried forward in this step.
+- A Hoplite, Border Rider, Lord or editor cursor that has not shown preview art yet keeps its stock frame while its page
+  realizes (background read, one texture upload per Unity frame shared with ByzantineUnits); renderers already showing
+  preview art stay synchronous. `[Performance] FirstUseArtBudget = false` restores 0.1.18.3. Record:
+  `runtime/units/recipes/0.1.77.3-perf02b-first-use/README.md`.
+
 ## 0.1.18.3 APIShared exact troop identities (U-06, APIShared #86) (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.18.2 (PERF-02 prefetch and the 0.1.18.1 voice route, 0f52e3e4) plus this change only. The 0.1.19

@@ -39,6 +39,8 @@ namespace ByzantineStartupArt
         public long MetadataPages, MetadataFrames, TheoreticalAllPageRgbaBytes;
         public long FileReads, DecodeAttempts, TextureAllocations, MaterialAllocations, SpriteAllocations;
         public long PagesRealized, SpritesRealized, ResidentPages, ResidentSprites, ResidentRgbaBytes, Failures;
+        /// <summary>PERF-02b: paints that kept the native frame while a first-use page realized; pump steps taken.</summary>
+        public long FirstUseDeferred, FirstUseSteps;
     }
 
     /// <summary>
@@ -59,6 +61,10 @@ namespace ByzantineStartupArt
             internal Exception Failure, ThreadFailure;
             internal bool Ready, Released;
             internal readonly List<Frame> Frames = new List<Frame>();
+            // PERF-02b: colour uploaded by a first-use step, waiting for its mask; queue membership; first deferred frame.
+            internal Texture2D PendingColour;
+            internal bool Queued;
+            internal int WaitSince = -1;
         }
 
         private sealed class Frame
@@ -76,6 +82,12 @@ namespace ByzantineStartupArt
         private static readonly Dictionary<PageSpec, Page> pages = new Dictionary<PageSpec, Page>();
         private static readonly Dictionary<FrameArt, Frame> frames = new Dictionary<FrameArt, Frame>();
         private static readonly ArtStatistics totals = new ArtStatistics();
+        // PERF-02b (Units 0.1.77.3 / Preview 0.1.18.4): pages realizing over frames. Producers (Prefetch, any thread) add
+        // under pumpGate only; every step runs on the Unity thread under gate. FirstUseEnabled false = 0.1.77.2 behaviour.
+        public static bool FirstUseEnabled = true;
+        private static readonly object pumpGate = new object();
+        private static readonly List<Page> pumpQueue = new List<Page>();
+        private static int pumpCount;
         // PERF-02 (Units 0.1.77.1 / Preview 0.1.18.2): pages by loader directory and page number, for prefetching the
         // pages a unit is about to draw. Its own lock, never held during Unity work, so any thread may prefetch.
         private static readonly object indexGate = new object();
@@ -117,8 +129,207 @@ namespace ByzantineStartupArt
                 DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height);
                 DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height);
                 requested += 2;
+                if (FirstUseEnabled) Enqueue(page, false); // PERF-02b: realize it over the next frames, before its first draw
             }
             return requested;
+        }
+
+        private static void Enqueue(Page page, bool urgent)
+        {
+            lock (pumpGate)
+            {
+                if (page.Queued)
+                {
+                    if (urgent && pumpQueue.Count > 1 && !ReferenceEquals(pumpQueue[0], page)) { pumpQueue.Remove(page); pumpQueue.Insert(0, page); }
+                    return;
+                }
+                page.Queued = true;
+                if (urgent) pumpQueue.Insert(0, page); else pumpQueue.Add(page);
+                Volatile.Write(ref pumpCount, pumpQueue.Count);
+            }
+        }
+
+        private static void Dequeue(Page page)
+        {
+            lock (pumpGate)
+            {
+                if (!page.Queued) return;
+                page.Queued = false;
+                pumpQueue.Remove(page);
+                Volatile.Write(ref pumpCount, pumpQueue.Count);
+            }
+        }
+
+        /// <summary>
+        /// PERF-02b, Unity thread: true when the frame's page is realized, or when the frame is foreign, failed or released
+        /// (the caller's normal path then handles it exactly as before). Otherwise the page is queued first, advanced within
+        /// this frame's one first-use upload, and false tells the caller to keep the native frame for this paint. A page
+        /// that waited FirstUseBudget.MaxWaitFrames is realized synchronously here, as before.
+        /// </summary>
+        public static bool TryReady(FrameArt frame)
+        {
+            if (!FirstUseEnabled || ReferenceEquals(frame, null)) return true;
+            lock (gate)
+            {
+                Frame descriptor;
+                if (!frames.TryGetValue(frame, out descriptor)) return true;
+                Page page = descriptor.Page;
+                if (page.Ready || page.Failure != null || page.Released || descriptor.Failure != null || descriptor.Released) return true;
+                if (Thread.CurrentThread.ManagedThreadId != page.OwnerThread) return true;
+                int now = Time.frameCount;
+                if (page.WaitSince < 0) page.WaitSince = now;
+                Enqueue(page, true);
+                try { Advance(page, now, descriptor.Name, true); }
+                catch (Exception) { return true; } // recorded on the page; the caller's normal path reports it once
+                if (page.Ready) return true;
+                totals.FirstUseDeferred++;
+                return false;
+            }
+        }
+
+        /// <summary>PERF-02b, Unity thread, once per frame from the plugin's driver: one step for the first queued page that can move.</summary>
+        public static void Pump()
+        {
+            if (!FirstUseEnabled || Volatile.Read(ref pumpCount) == 0) return;
+            Page[] queued;
+            lock (pumpGate) queued = pumpQueue.ToArray();
+            lock (gate)
+            {
+                int now = Time.frameCount;
+                foreach (Page page in queued)
+                {
+                    if (Thread.CurrentThread.ManagedThreadId != page.OwnerThread) continue;
+                    try { if (Advance(page, now, page.Label, false)) return; }
+                    catch (Exception) { } // FailPage recorded it; draws keep the native frame as for any failed page
+                }
+            }
+        }
+
+        // Caller holds gate on the page's owner thread. True when this frame's first-use upload was used or the page finished.
+        private static bool Advance(Page page, int now, string name, bool urgent)
+        {
+            if (page.Ready || page.Released || page.Failure != null) { Dequeue(page); return false; }
+            int colourState = page.PendingColour != null ? FirstUseBudget.Ready :
+                DdsTexture.PrefetchState(page.ColourPath, page.ColourHash, page.Width, page.Height);
+            int maskState = DdsTexture.PrefetchState(page.MaskPath, page.MaskHash, page.Width, page.Height);
+            if (colourState == FirstUseBudget.Absent)
+            {
+                DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height, urgent);
+                colourState = DdsTexture.PrefetchState(page.ColourPath, page.ColourHash, page.Width, page.Height);
+            }
+            if (maskState == FirstUseBudget.Absent)
+            {
+                DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height, urgent);
+                maskState = DdsTexture.PrefetchState(page.MaskPath, page.MaskHash, page.Width, page.Height);
+            }
+            int waited = page.WaitSince < 0 ? 0 : now - page.WaitSince;
+            FirstUseBudget.Step step = FirstUseBudget.Decide(false, page.PendingColour != null, colourState, maskState,
+                FirstUseBudget.IsAvailable(now), waited);
+            if (step == FirstUseBudget.Step.Wait) return false;
+            totals.FirstUseSteps++;
+            ArtOperation operation = ArtScopeGuard.BeginOriginalContext("first-use-step", name);
+            Texture2D mask = null;
+            try
+            {
+                switch (step)
+                {
+                    case FirstUseBudget.Step.UploadColour:
+                        FirstUseBudget.Consume(now);
+                        page.PendingColour = LoadTexture(page, page.ColourPath, page.ColourHash, page.Label);
+                        break;
+                    case FirstUseBudget.Step.UploadMask:
+                        FirstUseBudget.Consume(now);
+                        mask = LoadTexture(page, page.MaskPath, page.MaskHash, page.Label + "_m");
+                        Publish(page, page.PendingColour, mask, name);
+                        page.PendingColour = null; mask = null;
+                        ReadyNotice(page, 0);
+                        Dequeue(page);
+                        break;
+                    case FirstUseBudget.Step.Synchronous:
+                        Realize(page, name);
+                        Dequeue(page);
+                        break;
+                }
+                ArtScopeGuard.Complete(operation, 0, 0);
+                return true;
+            }
+            catch (Exception error)
+            {
+                Destroy(mask);
+                if (!page.Ready) { Destroy(page.PendingColour); page.PendingColour = null; }
+                Dequeue(page);
+                if (page.Failure == null) FailPage(page, error, step.ToString());
+                ArtScopeGuard.Fail(operation, error);
+                throw page.Failure;
+            }
+            finally { ArtScopeGuard.Dispose(operation); }
+        }
+
+        // Caller holds gate. Seven chop materials over the uploaded pair, then the page is published as ready (no sprite yet).
+        private static void Publish(Page page, Texture2D colour, Texture2D mask, string name)
+        {
+            Material[] materials = new Material[7];
+            try
+            {
+                for (int level = 0; level < materials.Length; level++)
+                {
+                    Material material = null;
+                    ArtOperation creation = ArtScopeGuard.BeginOriginalContext("material-create", name);
+                    try
+                    {
+                        material = new Material(page.Shader);
+                        materials[level] = material;
+                        totals.MaterialAllocations++;
+                        ArtScopeGuard.Complete(creation, 0, 0);
+                    }
+                    catch (Exception error) { ArtScopeGuard.Fail(creation, error); throw; }
+                    finally { ArtScopeGuard.Dispose(creation); }
+                    material.name = page.Label + "_chop" + level;
+                    material.SetTexture("_TeamMask", mask);
+                    material.SetFloat("_SpriteCutoff", level == 0 ? 0f : (level + 4f) / 20f);
+                    ArtOperation keep = ArtScopeGuard.Begin("keep", name);
+                    try { Keep(material); ArtScopeGuard.Complete(keep, 0, 0); }
+                    catch (Exception error) { ArtScopeGuard.Fail(keep, error); throw; }
+                    finally { ArtScopeGuard.Dispose(keep); }
+                }
+            }
+            catch
+            {
+                foreach (Material material in materials) Destroy(material);
+                throw;
+            }
+            page.Colour = colour; page.Mask = mask; page.Materials = materials; page.OwnedMaterials = (Material[])materials.Clone();
+            page.Ready = true; page.WaitSince = -1;
+            totals.PagesRealized++; totals.ResidentPages++;
+            totals.ResidentRgbaBytes += (long)page.Width * page.Height * 8;
+        }
+
+        // Caller holds gate: the synchronous realization (as before PERF-02b), reusing a colour a first-use step uploaded.
+        private static void Realize(Page page, string name)
+        {
+            var timer = Stopwatch.StartNew();
+            Texture2D colour = page.PendingColour, mask = null;
+            if (page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
+                throw new InvalidDataException("Art page exceeds this graphics card's maximum texture size.");
+            if (FirstUseEnabled) FirstUseBudget.Consume(Time.frameCount);
+            try
+            {
+                if (colour == null)
+                {
+                    DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height, urgent: true);
+                    colour = LoadTexture(page, page.ColourPath, page.ColourHash, page.Label);
+                }
+                mask = LoadTexture(page, page.MaskPath, page.MaskHash, page.Label + "_m");
+                Publish(page, colour, mask, name);
+                page.PendingColour = null;
+                ReadyNotice(page, timer.ElapsedMilliseconds);
+            }
+            catch
+            {
+                Destroy(mask);
+                if (!ReferenceEquals(colour, page.PendingColour)) Destroy(colour);
+                throw;
+            }
         }
 
         public static FrameArt Create(PageSpec page, FrameSpec frame)
@@ -251,70 +462,24 @@ namespace ByzantineStartupArt
                 finally { ArtScopeGuard.Dispose(realization); }
             }
 
-            var timer = Stopwatch.StartNew();
-            Texture2D colour = null, mask = null;
-            Material[] materials = new Material[7];
-            Sprite first = null;
-            string stage = "texture-limit";
+            // PERF-02b: the synchronous path (unchanged steps, now shared with the first-use pump), then the sprite below.
             ArtOperation realizationPage = ArtScopeGuard.BeginOriginalContext("realization", frame.Name);
             try
             {
-                if (page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
-                    throw new InvalidDataException("Art page exceeds this graphics card's maximum texture size.");
-                stage = "colour";
-                // PERF-02: verify the mask on a background thread while this thread reads the colour.
-                DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height, urgent: true);
-                colour = LoadTexture(page, page.ColourPath, page.ColourHash, page.Label);
-                stage = "mask";
-                mask = LoadTexture(page, page.MaskPath, page.MaskHash, page.Label + "_m");
-                stage = "materials";
-                for (int level = 0; level < materials.Length; level++)
-                {
-                    // Track each allocation before setters/Keep can fail.
-                    Material material = null;
-                    ArtOperation creation = ArtScopeGuard.BeginOriginalContext("material-create", frame.Name);
-                    try
-                    {
-                        material = new Material(page.Shader);
-                        materials[level] = material;
-                        totals.MaterialAllocations++;
-                        ArtScopeGuard.Complete(creation, 0, 0);
-                    }
-                    catch (Exception error) { ArtScopeGuard.Fail(creation, error); throw; }
-                    finally { ArtScopeGuard.Dispose(creation); }
-                    material.name = page.Label + "_chop" + level;
-                    material.SetTexture("_TeamMask", mask);
-                    material.SetFloat("_SpriteCutoff", level == 0 ? 0f : (level + 4f) / 20f);
-                    ArtOperation keep = ArtScopeGuard.Begin("keep", frame.Name);
-                    try { Keep(material); ArtScopeGuard.Complete(keep, 0, 0); }
-                    catch (Exception error) { ArtScopeGuard.Fail(keep, error); throw; }
-                    finally { ArtScopeGuard.Dispose(keep); }
-                }
-                stage = "sprite";
-                first = MakeSprite(frame, colour);
-                Material[] ownedMaterials = (Material[])materials.Clone();
-                // Publish only a fully usable page and the requested sprite. In particular,
-                // Sprite returns after the mask and all seven materials have succeeded.
-                page.Colour = colour; page.Mask = mask; page.Materials = materials; page.OwnedMaterials = ownedMaterials;
-                frame.Sprite = first; page.Ready = true;
-                totals.PagesRealized++; totals.SpritesRealized++;
-                totals.ResidentPages++; totals.ResidentSprites++;
-                totals.ResidentRgbaBytes += (long)page.Width * page.Height * 8;
+                Realize(page, frame.Name);
+                Dequeue(page);
                 ArtScopeGuard.Complete(realizationPage, 0, 0);
-                ArtScopeGuard.Dispose(realizationPage);
-                realizationPage = null;
-                ReadyNotice(page, timer.ElapsedMilliseconds);
             }
             catch (Exception error)
             {
-                Destroy(first);
-                foreach (Material material in materials) Destroy(material);
-                Destroy(mask); Destroy(colour);
-                FailPage(page, error, stage);
+                Destroy(page.PendingColour); page.PendingColour = null;
+                Dequeue(page);
+                FailPage(page, error, "realization");
                 ArtScopeGuard.Fail(realizationPage, error);
                 throw page.Failure;
             }
             finally { ArtScopeGuard.Dispose(realizationPage); }
+            EnsureFrame(frame); // page is ready: create this frame's sprite
         }
 
         private static Texture2D LoadTexture(Page page, string path, string hash, string name)
@@ -414,6 +579,8 @@ namespace ByzantineStartupArt
 
         private static void DisposePage(Page page)
         {
+            Dequeue(page);
+            if (!ReferenceEquals(page.PendingColour, null)) { Destroy(page.PendingColour); page.PendingColour = null; }
             if (!page.Ready) return;
             foreach (Frame frame in page.Frames)
                 if (!ReferenceEquals(frame.Sprite, null))

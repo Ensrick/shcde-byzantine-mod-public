@@ -356,6 +356,10 @@ namespace ByzantinePreview
 
         internal static void Refresh()
         {
+            // PERF-02b: one first-use texture upload per frame, then repaint renderers whose page is now realized.
+            try { DeferredArt.Pump(); }
+            catch (Exception ex) { if (loggedOnce.Add("error:first-use-art")) log?.LogError("Preview first-use art step failed: " + ex); }
+            RepaintFirstUse();
             RefreshDigTrack();
             RefreshLords();
             RefreshBorderRiders();
@@ -1046,6 +1050,15 @@ namespace ByzantinePreview
                 }
                 // Deferred art (0fcff847): an undecodable page keeps the native frame.
                 if (!DeferredArt.IsUsable(frame)) return;
+                // PERF-02b: a unit or cursor that has not shown preview art yet keeps its native frame for the few frames its
+                // page needs (background read, one upload per frame); units already drawn stay synchronous.
+                bindings.TryGetValue(renderer, out Binding shownBinding);
+                if ((ghost || shownBinding == null || !shownBinding.ArtShown) && !DeferredArt.TryReady(frame))
+                {
+                    firstUseWaiting[renderer] = new FirstUsePaint(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
+                    return;
+                }
+                if (shownBinding != null) shownBinding.ArtShown = true;
                 if (ghost)
                 {
                     if (art.Unit.Name == "BorderRider")
@@ -1096,8 +1109,54 @@ namespace ByzantinePreview
             }
         }
 
+        // PERF-02b (Preview 0.1.18.4): renderers that kept their native frame while a first-use page realized; repainted from
+        // the per-frame driver (their latest recorded native request) until they draw. Unity thread only.
+        private readonly struct FirstUsePaint
+        {
+            internal readonly SpriteRenderer Renderer;
+            internal readonly int File, Image, Colour, ChopFeet, Transparency;
+            internal readonly bool Alternate;
+            internal FirstUsePaint(SpriteRenderer renderer, int file, int image, int colour, bool alternate, int chopFeet, int transparency)
+            { Renderer = renderer; File = file; Image = image; Colour = colour; Alternate = alternate; ChopFeet = chopFeet; Transparency = transparency; }
+        }
+        private static readonly Dictionary<SpriteRenderer, FirstUsePaint> firstUseWaiting =
+            new Dictionary<SpriteRenderer, FirstUsePaint>(RendererReferenceComparer.Instance);
+        private static readonly List<FirstUsePaint> firstUseRepaint = new List<FirstUsePaint>();
+
+        private static void RepaintFirstUse()
+        {
+            if (firstUseWaiting.Count == 0) return;
+            firstUseRepaint.Clear();
+            foreach (KeyValuePair<SpriteRenderer, FirstUsePaint> pair in firstUseWaiting)
+            {
+                FirstUsePaint paint = pair.Value;
+                // A tracked unit replays its latest native request; the cursor its recorded one.
+                if (bindings.TryGetValue(pair.Key, out Binding binding) && binding.HasFrame)
+                    paint = new FirstUsePaint(pair.Key, binding.File, binding.Image, binding.Colour, binding.Alternate,
+                        binding.ChopFeet, binding.Transparency);
+                // An untracked renderer is replayed only while it is still an editor cursor (never a pooled renderer the
+                // game has since given to another unit).
+                else if (pair.Key == null || !IsEditorCursor(pair.Key)) continue;
+                firstUseRepaint.Add(paint);
+            }
+            firstUseWaiting.Clear();
+            foreach (FirstUsePaint paint in firstUseRepaint)
+            {
+                if (paint.Renderer == null) continue;
+                try
+                {
+                    SpriteMapping.SetBodySprite(paint.Renderer, paint.File, paint.Image, paint.Colour, paint.Alternate,
+                        paint.ChopFeet, paint.Transparency);
+                }
+                catch (Exception ex) { LogFailure("first-use repaint", ex); }
+            }
+            firstUseRepaint.Clear();
+        }
+
         private sealed class Binding
         {
+            // PERF-02b: this renderer has shown preview art at least once (later first-use pages realize synchronously).
+            internal bool ArtShown;
             internal readonly HopliteTravelSequence Travel = new HopliteTravelSequence();
             internal bool PlaybackActive;
             internal int PlaybackKind;
