@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
+using ByzantineSharedIdentity;
 
 namespace ByzantinePreview
 {
@@ -31,6 +32,11 @@ namespace ByzantinePreview
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
+        // U-06 (APIShared #86, 0.1.18.3): exact tags published as APIShared unit identities when the installed
+        // APIShared has them. Null on APIShared 0.73.4, where none of the code using it runs.
+        internal const string SharedVariantId = "byzantine:hoplite";
+        private SharedIdentityPublisher sharedIdentities;
+        private Action<int> sharedTick;
         private Hook startHook, placeHook;
         private StartMapper startOriginal;
         private PlaceMapper placeOriginal;
@@ -79,6 +85,7 @@ namespace ByzantinePreview
                     unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_PIKEMAN) return false;
                 added = identities.Add(globalId);
                 if (added) Interlocked.Increment(ref revision);
+                if (added) sharedIdentities?.MarkNew(SharedVariantId, unitId, (uint)globalId);
             }
             if (added)
             {
@@ -298,10 +305,12 @@ namespace ByzantinePreview
                     identities.Load(bytes);
                     Interlocked.Increment(ref revision);
                     log.LogInfo($"Loaded {identities.Count} Hoplite identities.");
+                    sharedIdentities?.RequestMigration();
                 },
                 () =>
                 {
                     lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    sharedIdentities?.CancelMigration();
                     Interlocked.Increment(ref revision);
                     Disarm();
                 })) throw new InvalidOperationException("Hoplite save handler identifier is already registered.");
@@ -328,6 +337,7 @@ namespace ByzantinePreview
                     global = (int)unit->r_GlobalId;
                     if (identities.Add(global))
                     {
+                        sharedIdentities?.MarkNew(SharedVariantId, id, (uint)global);
                         Interlocked.Increment(ref revision);
                         SpriteSwap.PrefetchHoplite(global); // PERF-02: queue its first-use pages before the first draw
                     }
@@ -370,8 +380,46 @@ namespace ByzantinePreview
             log.LogInfo("Hoplite editor identity route ready; ordinary Pikemen retain stock art.");
         }
 
+        /// <summary>
+        /// 0.1.18.3, U-06: publish exact Hoplite tags as APIShared identities when the loaded APIShared has them
+        /// (PreviewPlugin binds the route; null on APIShared 0.73.4, where none of this runs). Private tags and
+        /// saves stay authoritative.
+        /// </summary>
+        internal void AttachSharedIdentities(ApiSharedUnitIdentities route)
+        {
+            if (route == null || sharedIdentities != null) return;
+            SharedIdentityPublisher publisher = SharedIdentityPublisher.For(route, "Hoplite", engineLock, SharedCandidate,
+                () => GameUnitManagerAPI.Instance.GetUnitsAsSpan().Length, () => GameNetworkAPI.IsMultiplayerGame(),
+                message => log.LogInfo(message));
+            sharedTick = ignored =>
+            {
+                try { publisher.Tick(); }
+                catch (Exception ex)
+                {
+                    publisher.CancelMigration();
+                    log.LogWarning("Hoplite: APIShared identity migration stopped; private tags unchanged. " + ex.Message);
+                }
+            };
+            GameTimeManagerAPI.Instance.OnTick += sharedTick;
+            sharedIdentities = publisher;
+        }
+
+        // Engine monitor held (SharedIdentityPublisher): one of our exact tags on a live carrier or pending recruit.
+        private unsafe bool SharedCandidate(int unitId, out string variantId, out uint globalId)
+        {
+            variantId = null; globalId = 0;
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                !identities.Contains((int)unit->r_GlobalId) ||
+                (unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN && unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_PIKEMAN)) return false;
+            variantId = SharedVariantId;
+            globalId = unit->r_GlobalId;
+            return true;
+        }
+
         public void Dispose()
         {
+            if (sharedTick != null) { try { GameTimeManagerAPI.Instance.OnTick -= sharedTick; } catch { } sharedTick = null; }
             Disarm();
             try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
             catch (Exception ex) { log.LogWarning("Hoplite place hook could not unwind: " + ex.Message); }

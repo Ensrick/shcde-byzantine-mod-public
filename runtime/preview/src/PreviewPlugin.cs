@@ -5,6 +5,7 @@ using SHCDESE.API.LowLevel;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ByzantineSharedIdentity;
 using UnityEngine;
 using ExtenderGM = SHCDESE.Interop.GM;
 
@@ -27,7 +28,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18.2";
+        public const string Version = "0.1.18.3";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -56,6 +57,7 @@ namespace ByzantinePreview
         private void Awake()
         {
             log = Logger;
+            ApiSharedUnitIdentities.CaptureUnityThread(); // 0.1.18.3: Unity thread for APIShared registration
             ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
@@ -383,6 +385,28 @@ namespace ByzantinePreview
                         combatRoute?.Dispose(); combatRoute = null; SpriteSwap.CombatRoute = null;
                         logSource.LogError("Hoplite combat R6 unavailable; prior attack route retained. " + ex);
                     }
+                }
+                // 0.1.18.3 U-06: additive APIShared identities for the exact Hoplite and Border Rider tags; on APIShared
+                // 0.73.4 the binding refuses and both placements keep their private tags only.
+                if (hoplites != null || borderRiders != null)
+                {
+                    try
+                    {
+                        var shared = new List<KeyValuePair<string, int>>();
+                        if (hoplites != null) shared.Add(new KeyValuePair<string, int>(HoplitePlacement.SharedVariantId, (int)SHCDESE.Interop.eChimps.CHIMP_TYPE_PIKEMAN));
+                        if (borderRiders != null) shared.Add(new KeyValuePair<string, int>(BorderRiderPlacement.SharedVariantId, (int)SHCDESE.Interop.eChimps.CHIMP_TYPE_ARAB_HORSEMAN));
+                        ApiSharedUnitIdentities identityRoute = ApiSharedUnitIdentities.TryBind(ApiSharedUnitIdentities.FindLoaded(), Guid,
+                            shared, message => logSource.LogInfo("Preview: " + message), out string identityReason);
+                        if (identityRoute == null)
+                            logSource.LogInfo("Preview: APIShared exact unit identities unavailable (" + identityReason + "); private exact tags only.");
+                        else
+                        {
+                            hoplites?.AttachSharedIdentities(identityRoute);
+                            borderRiders?.AttachSharedIdentities(identityRoute);
+                            identityRoute.Start();
+                        }
+                    }
+                    catch (Exception ex) { logSource.LogWarning("Preview: APIShared identity route unavailable; private exact tags only. " + ex.Message); }
                 }
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
                 if (ladderRoute != null)

@@ -1,5 +1,16 @@
 # Byzantine animation preview
 
+## 0.1.18.3 APIShared exact troop identities (U-06, APIShared #86) (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.18.2 (PERF-02 prefetch and the 0.1.18.1 voice route, 0f52e3e4) plus this change only. The 0.1.19
+  candidate is not carried forward in this step and must later carry 0.1.18.1, 0.1.18.2 and this change.
+- When the loaded APIShared has `ModApiClient.UnitIdentities` (develop d2c9e9f, 0.76.0), `byzantine:hoplite` (Pikeman
+  carrier) and `byzantine:border_rider` (Arab Horseman carrier) are registered as `ByzantinePreview` identities. New
+  exact tags (paid Garrison reservations, editor placements) are marked under the engine lock already held; restored
+  tags are marked after each successful load at the next native ticks, up to 16 marks or 0.5 ms per tick. Real multiplayer never marks.
+- Private tags, saves, art, voices and stats are unchanged and stay authoritative. On APIShared 0.73.4 the binding
+  refuses with one log line and nothing else runs. SetBodySprite stays on the private hook (broker measured slower).
+
 ## 0.1.18.2 PERF-02 first-use page prefetch (2026-11-27, staged from a side branch, not installed)
 
 - Built from the installed 0.1.18.1 (0cb3051d, APIShared voice route) plus this change only; the 0.1.19 diagnostics candidate must carry both.

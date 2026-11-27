@@ -8,7 +8,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantinePreview</AssemblyName>
     <RootNamespace>ByzantinePreview</RootNamespace>
-    <Version>0.1.18.2</Version>
+    <Version>0.1.18.3</Version>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningLevel>4</WarningLevel>
@@ -26,6 +26,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src\*.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)\shared\ApiSharedUnitIdentities.cs" Link="shared\ApiSharedUnitIdentities.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
     <!-- Deferred art (0fcff847) and the Windows BCrypt hash (a5a35016), shared with Units. -->
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
