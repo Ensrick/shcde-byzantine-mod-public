@@ -8,6 +8,21 @@
 | CataphractTest **0.1.1.1** | Accepts Units 0.1.77 and exactly 0.1.77.1 (every Units member it binds proven identical); art files unchanged | `[CAT_TEST] loaded version=0.1.1.1 dependency-contract=accepted` |
 | ByzantineArmorerUI **0.2.6**, Medium goods **0.1.3** | Medium economy can later move to APIShared shared storage; with the flag off (default) it runs the same private path as 0.2.5 | `owner=private reason=flag-off`; all Medium/Goods ready lines present, no errors |
 
+**Later installs (15:13-15:28):** Units **0.1.77.4**, Preview **0.1.18.5**, CataphractTest **0.1.1.4**,
+TeamHeraldry **0.1.7.2** (receipts 20261127-151321.json, 20261127-152810.json; silent G0
+run-20261127-152852 PASS). First placements now spread their art uploads (one new page per frame)
+and Heraldry banner files are read once in the background: S1 run-20261127-153351 has 2 slow first
+placements (133 and 111 ms) instead of 7-9 (up to 186 ms). **For your eyes:** a unit type's first
+appearance shows the stock sprite for a few frames until its Byzantine page is ready, and in the
+editor the Vanguard hover preview showed the stock sprite in 4 of 9 samples (a fix is being built).
+`FirstUseArtBudget = false` in the `[Performance]` section of the Units and Preview configs restores
+the old behaviour. Also new: units carry APIShared exact identities once an APIShared release with
+that service is installed (inert on 0.73.4).
+
+**S5 with 4 computer lords** (run-20261127-153650): about 2,535 live units, two save/load cycles with
+every unit accounted for, all 4 lords building and recruiting. One Rawhide error under that load
+(ISSUES RAWHIDE-01).
+
 **S5 stress with real battles** (run-20261127-142829, harness 0.1.17, 2 computer lords): 19 PASS,
 0 FAIL. At the 500-unit step, 464 spawned units all came alive, fought (231 melee and 77 arrow
 kills, every one of the 300 deaths attributed), and the game tick stayed at p99 28 ms / max 39 ms
