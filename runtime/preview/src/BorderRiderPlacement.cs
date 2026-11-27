@@ -62,6 +62,7 @@ namespace ByzantinePreview
             arming = true;
             try { nativeArm(); }
             finally { arming = false; }
+            if (IsArmed) SpriteSwap.PrefetchBorderRider(0); // PERF-02: read and verify while the player aims
         }
 
         internal void Sync(bool troopTabVisible)
@@ -98,6 +99,7 @@ namespace ByzantinePreview
                 {
                     coats.Assign(globalId, ownerPlayerId);
                     Interlocked.Increment(ref revision);
+                    SpriteSwap.PrefetchBorderRider(globalId); // PERF-02
                 }
             }
             if (added)
@@ -194,6 +196,7 @@ namespace ByzantinePreview
                             int owner = (byte)unit->r_ControllableForPlayerId;
                             coats.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             Interlocked.Increment(ref revision);
+                            SpriteSwap.PrefetchBorderRider(global); // PERF-02
                         }
                     }
                     log.LogInfo($"Border Rider editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");

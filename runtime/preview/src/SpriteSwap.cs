@@ -67,6 +67,58 @@ namespace ByzantinePreview
         private static float celebratePreviewStarted;
 
         /// <summary>True when preview art for one of the unit's files is installed in the hook.</summary>
+        // PERF-02 (0.1.18.2): page 0 of the banks an exact Hoplite (body, alert, rest of its appearance) or Border Rider
+        // (its horse coat and the shared top layer) draws first once armed or placed (first-use pages in S1
+        // run-20261127-130606), read and verified in the background before that draw. Realization is unchanged.
+        private static readonly int[] firstUsePages = { 0 };
+        // Loader directory of each bank, filled once in Install (Unity thread) and only read afterwards.
+        private static readonly Dictionary<FileArt, string> artContexts = new Dictionary<FileArt, string>();
+        private static int prefetchFaults;
+
+        private static void IndexContext(FileArt art)
+        {
+            if (art == null || artContexts.ContainsKey(art)) return;
+            FrameArt first = Array.Find(art.Normal, f => f != null) ?? Array.Find(art.Alternate, f => f != null);
+            string context = first == null ? null : DeferredArt.ContextOf(first);
+            if (context != null) artContexts.Add(art, context);
+        }
+
+        private static void Prefetch(FileArt art)
+        {
+            if (art != null && artContexts.TryGetValue(art, out string context)) DeferredArt.Prefetch(context, firstUsePages);
+        }
+
+        private static void PrefetchFault(Exception error)
+        {
+            if (System.Threading.Interlocked.Increment(ref prefetchFaults) <= 3)
+                log?.LogWarning("Art prefetch skipped; pages still load on first use: " + error.Message);
+        }
+
+        /// <summary>Any thread: a Hoplite's first-use pages; 0 means the default appearance (arming, the ghost).</summary>
+        internal static void PrefetchHoplite(int global)
+        {
+            try
+            {
+                HopliteAppearanceTracks tracks = hopliteAppearances == null ? null
+                    : global > 0 ? hopliteAppearances.ForGlobal(global) : hopliteAppearances.Default;
+                if (tracks == null) return;
+                Prefetch(tracks.Main); Prefetch(tracks.Alert); Prefetch(tracks.Rest);
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>Any thread: a Border Rider's first-use pages; 0 means the Bay coat (arming, the ghost).</summary>
+        internal static void PrefetchBorderRider(int global)
+        {
+            try
+            {
+                HorseCoat coat = global > 0 && borderRiders != null ? borderRiders.CoatFor(global) : HorseCoat.Bay;
+                if (borderHorseCoats != null) Prefetch(borderHorseCoats[(int)coat]);
+                Prefetch(artByFile[194]);
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         internal static bool Covers(PreviewUnit unit)
         {
             foreach (CarrierFile file in unit.Files)
@@ -110,6 +162,11 @@ namespace ByzantinePreview
                     throw new InvalidOperationException("Lord art cannot be installed as a carrier-wide GM replacement.");
                 artByFile[art.File.Gm] = art;
             }
+            foreach (FileArt art in artByFile) IndexContext(art);
+            if (borderHorseCoats != null) foreach (FileArt art in borderHorseCoats) IndexContext(art);
+            if (hopliteAppearances != null)
+                foreach (HopliteAppearanceTracks tracks in hopliteAppearances.All)
+                    if (tracks != null) { IndexContext(tracks.Main); IndexContext(tracks.Alert); IndexContext(tracks.Rest); }
             MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
                 BindingFlags.Public | BindingFlags.Static, null,
                 new[] { typeof(SpriteRenderer), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(int), typeof(int) }, null)

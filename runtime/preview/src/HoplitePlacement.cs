@@ -326,7 +326,11 @@ namespace ByzantinePreview
                         unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
                         unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
                     global = (int)unit->r_GlobalId;
-                    if (identities.Add(global)) Interlocked.Increment(ref revision);
+                    if (identities.Add(global))
+                    {
+                        Interlocked.Increment(ref revision);
+                        SpriteSwap.PrefetchHoplite(global); // PERF-02: queue its first-use pages before the first draw
+                    }
                 }
                 log.LogInfo($"Hoplite editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
                 try { HoplitePlaced?.Invoke(id); }
@@ -398,6 +402,7 @@ namespace ByzantinePreview
             arming = true;
             try { nativeArm(); }
             finally { arming = false; }
+            if (IsArmed) SpriteSwap.PrefetchHoplite(0); // PERF-02: read and verify while the player aims
         }
 
         /// <summary>Cancel the typed session when the editor leaves its troop tab.</summary>

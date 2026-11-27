@@ -1,5 +1,10 @@
 # Byzantine animation preview
 
+## 0.1.18.2 PERF-02 first-use page prefetch (2026-11-27, staged from a side branch, not installed)
+
+- Built from the installed 0.1.18.1 (0cb3051d, APIShared voice route) plus this change only; the 0.1.19 diagnostics candidate must carry both.
+- Same shared loader change as Units 0.1.77.1: a bounded background verify store feeds DdsTexture.ReadVerified, the mask is verified in parallel on a miss, and pages are prefetched when a Hoplite or Border Rider button arms (default appearance, Bay coat and the shared top layer) and when one is tagged (its appearance's body, alert and rest page 0; its horse coat's page 0 and the top layer).
+- Art, pixels, identities, coat bags, saves, voices and every integrity refusal unchanged.
 ## 0.1.18.1 speech through APIShared's unit-voice broker (2026-11-26, staged, not installed)
 
 - Built from the installed 0.1.18 source (40caa706) plus this change only. The 0.1.19 diagnostics candidate is not included and must carry this change forward.
