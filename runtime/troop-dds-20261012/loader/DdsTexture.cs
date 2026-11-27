@@ -28,7 +28,7 @@ namespace ByzantineTroopDds
             if (DdsPrefetch.TryTake(path, expectedHash, width, height, out byte[] ready, out double waitedMs))
             {
                 using (ArtOperation taken = ArtEvidence.Begin("prefetch-take", path))
-                    taken.Complete(ready.Length);
+                    taken.Complete(DdsBufferPool.LogicalLength(ready));
                 return ready;
             }
             return ReadCore(path, expectedHash, width, height, true);
@@ -39,6 +39,7 @@ namespace ByzantineTroopDds
         internal static byte[] ReadCore(string path, string expectedHash, int width, int height, bool evidence)
         {
             byte[] data = null;
+            int length = 0;
             ArtOperation read = evidence ? ArtEvidence.Begin("read", path) : null;
             try
             {
@@ -50,12 +51,14 @@ namespace ByzantineTroopDds
                     DdsInfo info = DdsHeader.Validate(prefix, stream.Length, Path.GetFileName(path));
                     Dimensions(info, width, height);
                     if (stream.Length > int.MaxValue) throw new InvalidDataException("Troop DDS is too large.");
-                    data = DdsBufferPool.Rent((int)stream.Length); // PERF-02d: reused page buffer
+                    length = (int)stream.Length;
+                    // PERF-02d/e: a reused page buffer, possibly longer than this file; only [0, length) is this file.
+                    data = DdsBufferPool.Rent(length);
                     Array.Copy(prefix, data, prefix.Length);
-                    DdsHeader.ReadExact(stream, data, prefix.Length, data.Length - prefix.Length);
-                    Interlocked.Add(ref fileBytes, data.Length);
+                    DdsHeader.ReadExact(stream, data, prefix.Length, length - prefix.Length);
+                    Interlocked.Add(ref fileBytes, length);
                 }
-                read?.Complete(data.Length);
+                read?.Complete(length);
             }
             catch (Exception error) { read?.Fail(error); DdsBufferPool.Return(data); throw; }
             finally { read?.Dispose(); }
@@ -64,10 +67,10 @@ namespace ByzantineTroopDds
             {
                 Interlocked.Increment(ref hashAttempts);
                 using (SHA256 sha = FastHash.Create())
-                    if (!string.Equals(BitConverter.ToString(sha.ComputeHash(data)).Replace("-", ""),
+                    if (!string.Equals(BitConverter.ToString(sha.ComputeHash(data, 0, length)).Replace("-", ""),
                         expectedHash, StringComparison.OrdinalIgnoreCase))
                         throw new InvalidDataException("Troop DDS does not match its manifest hash: " + Path.GetFileName(path));
-                hash?.Complete(data.Length);
+                hash?.Complete(length);
                 return data;
             }
             catch (Exception error) { hash?.Fail(error); DdsBufferPool.Return(data); throw; }
@@ -103,7 +106,7 @@ namespace ByzantineTroopDds
                 try
                 {
                     verifiedBytes = ReadVerified(path, expectedHash, width, height);
-                    Texture2D texture = UploadCore(verifiedBytes, width, height, name); // the caller keeps these bytes
+                    Texture2D texture = UploadCore(verifiedBytes, width, height, name, DdsBufferPool.LogicalLength(verifiedBytes)); // the caller keeps these bytes
                     operation.Complete(); return texture;
                 }
                 catch (Exception error) { operation.Fail(error); throw; }
@@ -128,11 +131,12 @@ namespace ByzantineTroopDds
         // it). Unity has copied the payload when UploadCore returns, so a page buffer this loader issued goes back to the pool.
         public static Texture2D Upload(byte[] data, int width, int height, string name)
         {
-            try { return UploadCore(data, width, height, name); }
+            try { return UploadCore(data, width, height, name, DdsBufferPool.LogicalLength(data)); }
             finally { DdsBufferPool.Return(data); }
         }
 
-        private static Texture2D UploadCore(byte[] data, int width, int height, string name)
+        // length: the file's own byte count inside data (a reused page buffer can be longer).
+        private static Texture2D UploadCore(byte[] data, int width, int height, string name, long length)
         {
             ArtEvidence.ObserveOriginalArtContext();
             Texture2D texture = null;
@@ -141,7 +145,7 @@ namespace ByzantineTroopDds
             try
             {
                 if (string.IsNullOrEmpty(name)) throw new InvalidDataException("Troop DDS texture name is missing.");
-                DdsInfo info = DdsHeader.Validate(data, data == null ? 0 : data.LongLength, name);
+                DdsInfo info = DdsHeader.Validate(data, data == null ? 0 : length, name);
                 Dimensions(info, width, height);
                 if (width > SystemInfo.maxTextureSize || height > SystemInfo.maxTextureSize)
                     throw new InvalidDataException("Troop DDS exceeds this graphics card's maximum texture size.");
@@ -224,17 +228,20 @@ namespace ByzantineTroopDds
     /// PERF-02d: S1 run-20261127-153351 showed every remaining over-limit frame next to a full GC (gen0/1/2 together, heap
     /// 0.6 to 1.0 GB, about 85 ms), and GCs every 0.5 to 1.3 s while units were placed against every 2.3 to 5 s otherwise,
     /// with 2 to 7 freshly allocated 16 MiB page buffers between them. Page files of 1 MiB or more are now read into
-    /// buffers this pool reuses. A buffer returns only when its last reader is done: after Unity copied it (Upload), when
+    /// buffers this pool reuses. PERF-02e (Units 0.1.77.6 / Preview 0.1.18.7): S1 run-20261127-163333 read 20 different
+    /// page sizes, so exact-length reuse served only 6-13% (replay); a file now takes the smallest free buffer at least
+    /// its length (82-92% on the same replay), and the buffer remembers the file's own length (LogicalLength): the hash,
+    /// the header check and the upload use [0, length) only, so trailing bytes of an earlier page are never read. A buffer returns only when its last reader is done: after Unity copied it (Upload), when
     /// its read or hash failed, or when an untaken prefetch expired. Arrays the pool did not issue are ignored; at most
     /// MaxPooled buffers are kept (they hold no references, so the collector does not scan them).
     /// </summary>
     internal static class DdsBufferPool
     {
-        internal const int MinimumBytes = 1 << 20, MaxPooled = 4;
+        internal const int MinimumBytes = 1 << 20, MaxPooled = 6;
+        private sealed class Issued { internal int Length; }
         private static readonly object gate = new object();
         private static readonly System.Collections.Generic.List<byte[]> free = new System.Collections.Generic.List<byte[]>();
-        private static readonly ConditionalWeakTable<byte[], object> issued = new ConditionalWeakTable<byte[], object>();
-        private static readonly object mark = new object();
+        private static readonly ConditionalWeakTable<byte[], Issued> issued = new ConditionalWeakTable<byte[], Issued>();
         private static long rented, reused, returned, dropped;
         internal static long Rented => Interlocked.Read(ref rented);
         internal static long Reused => Interlocked.Read(ref reused);
@@ -247,16 +254,26 @@ namespace ByzantineTroopDds
             if (length < MinimumBytes) return new byte[length];
             lock (gate)
             {
-                for (int i = free.Count - 1; i >= 0; i--)
-                    if (free[i].Length == length)
-                    {
-                        byte[] again = free[i]; free.RemoveAt(i); issued.Add(again, mark); reused++;
-                        return again;
-                    }
+                int best = -1;
+                for (int i = 0; i < free.Count; i++)
+                    if (free[i].Length >= length && (best < 0 || free[i].Length < free[best].Length)) best = i;
+                if (best >= 0)
+                {
+                    byte[] again = free[best]; free.RemoveAt(best); issued.Add(again, new Issued { Length = length }); reused++;
+                    return again;
+                }
             }
             byte[] fresh = new byte[length];
-            lock (gate) { issued.Add(fresh, mark); rented++; }
+            lock (gate) { issued.Add(fresh, new Issued { Length = length }); rented++; }
             return fresh;
+        }
+
+        /// <summary>The file length a pooled buffer holds (its own length for any other array). Valid until Return.</summary>
+        internal static int LogicalLength(byte[] buffer)
+        {
+            if (buffer == null) return 0;
+            if (buffer.Length < MinimumBytes) return buffer.Length;
+            lock (gate) return issued.TryGetValue(buffer, out Issued record) ? record.Length : buffer.Length;
         }
 
         internal static void Return(byte[] buffer)
@@ -264,9 +281,15 @@ namespace ByzantineTroopDds
             if (buffer == null || buffer.Length < MinimumBytes) return;
             lock (gate)
             {
-                if (!issued.TryGetValue(buffer, out object _)) return;
+                if (!issued.TryGetValue(buffer, out Issued _)) return;
                 issued.Remove(buffer);
-                if (free.Count < MaxPooled) { free.Add(buffer); returned++; } else dropped++;
+                free.Add(buffer); returned++;
+                if (free.Count > MaxPooled)
+                {
+                    int smallest = 0;
+                    for (int i = 1; i < free.Count; i++) if (free[i].Length < free[smallest].Length) smallest = i;
+                    free.RemoveAt(smallest); dropped++;
+                }
             }
         }
     }

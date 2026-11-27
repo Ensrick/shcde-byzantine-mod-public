@@ -123,14 +123,18 @@ namespace ByzantineStartupArt
                     if (numbered.TryGetValue(number, out Page page)) wanted.Add(page);
             }
             int requested = 0;
+            var queue = new List<Page>(wanted.Count);
             foreach (Page page in wanted)
             {
                 if (Volatile.Read(ref page.Ready) || Volatile.Read(ref page.Released) || Volatile.Read(ref page.Failure) != null) continue;
                 DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height);
                 DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height);
                 requested += 2;
-                if (FirstUseEnabled) Enqueue(page, false); // PERF-02b: realize it over the next frames, before its first draw
+                queue.Add(page);
             }
+            // PERF-02b: realize them over the next frames, before their first draw. PERF-02e: ahead of older queued pages
+            // (in their own order), since the unit just armed or tagged draws soonest; ghost pages stay behind.
+            if (FirstUseEnabled && queue.Count > 0) EnqueueFirst(queue);
             return requested;
         }
 
@@ -166,6 +170,21 @@ namespace ByzantineStartupArt
                 }
                 page.Queued = true;
                 if (urgent) pumpQueue.Insert(0, page); else pumpQueue.Add(page);
+                Volatile.Write(ref pumpCount, pumpQueue.Count);
+            }
+        }
+
+        private static void EnqueueFirst(List<Page> batch)
+        {
+            lock (pumpGate)
+            {
+                for (int i = batch.Count - 1; i >= 0; i--)
+                {
+                    Page page = batch[i];
+                    if (page.Queued) pumpQueue.Remove(page);
+                    page.Queued = true;
+                    pumpQueue.Insert(0, page);
+                }
                 Volatile.Write(ref pumpCount, pumpQueue.Count);
             }
         }

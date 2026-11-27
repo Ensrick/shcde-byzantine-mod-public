@@ -1,5 +1,21 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.6 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.5 (cafbb68e); carries 0.1.77.1-0.1.77.5. The 0.1.78/0.1.79 candidates must carry all six.
+- S1 run-20261127-163333: one window left, #42 Sentinel 146.1 ms: the just-placed Sentinel needed page 21 (alert) while
+  already showing art, so both textures uploaded in that paint (29 ms), and a full GC (heap 1,018 MiB) ran inside the
+  same hook call; the frame before had grown the heap by 32.8 MB (the two page-21 buffers). 21 of 39 Byzantine windows
+  held a GC (26 in 0.1.77.4); 25 of the 34 frames with 8 MiB+ heap growth sat on a 16 MiB page read.
+- The 0.1.77.5 pool reused only exact lengths, and that run read 20 different page sizes: 6-13% reuse on a replay. A page
+  file now takes the smallest free buffer at least its length (82-92% on the same replay, fresh page allocation 143-246
+  MiB instead of 1,333 MiB per S1); the buffer remembers the file's length, and the hash, header check and upload use
+  that length only. Up to six buffers are kept (the largest).
+- Pages prefetched for a unit just armed or tagged now go to the front of the realization queue, ahead of older pages
+  (ghost pages stay behind), so a new unit's next pages are realized before it needs them.
+- One `collector-mode` frame-phase row at install: Unity's GarbageCollector mode, whether the incremental collector is on
+  and its time slice (the game's boot.config has gc-max-time-slice=3), so each GC row reads as blocking or sliced.
+
 ## 0.1.77.5 PERF-02d editor preview never stock; page buffers reused (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.77.4 (2b266fc9); carries 0.1.77.1-0.1.77.4. The 0.1.78/0.1.79 candidates must carry all five.
