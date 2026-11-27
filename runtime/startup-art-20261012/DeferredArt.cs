@@ -134,6 +134,27 @@ namespace ByzantineStartupArt
             return requested;
         }
 
+        /// <summary>
+        /// PERF-02d, Unity thread: queue the page of this one frame for realization over the next frames (its files on the
+        /// prefetch workers, then one upload per frame), e.g. every editor ghost frame when the editor's unit tab opens, so
+        /// the ghost and the placement preview never wait for it. Nothing happens for a realized, failed or foreign frame.
+        /// </summary>
+        public static bool PrefetchFrame(FrameArt frame)
+        {
+            if (!FirstUseEnabled || ReferenceEquals(frame, null)) return false;
+            Page page;
+            lock (gate)
+            {
+                if (!frames.TryGetValue(frame, out Frame descriptor)) return false;
+                page = descriptor.Page;
+                if (page.Ready || page.Released || page.Failure != null) return false;
+            }
+            DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height);
+            DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height);
+            Enqueue(page, false);
+            return true;
+        }
+
         private static void Enqueue(Page page, bool urgent)
         {
             lock (pumpGate)

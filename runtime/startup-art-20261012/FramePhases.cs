@@ -13,6 +13,9 @@ namespace ByzantineStartupArt
     /// and managed GC collections observed between frames. A row is written only when a phase took ThresholdMs or more
     /// (GC rows whenever a collection count moved), so ordinary frames add no log lines.
     /// Format: "BZSTAT schema=1 kind=counter plugin=... utc=(start) event=frame-phase stage=... frame=... elapsed_ms=... ...".
+    /// PERF-02d: timed phases also carry alloc_bytes (managed heap growth during the phase, "gc" when a collection ran
+    /// inside it), and Units writes an alloc-frame row when the heap grew 8 MiB or more between two frames without a
+    /// collection, so the next S1 shows who fills the heap between the full collections.
     /// Unity thread only.
     /// </summary>
     internal static class FramePhases
@@ -24,19 +27,48 @@ namespace ByzantineStartupArt
         private static int lastGen0 = -1, lastGen1, lastGen2;
         private static long coveredTicks, coveredFirst;
         private static int coveredPaints, coveredFrame = -1;
+        private const long FrameAllocRowBytes = 8L << 20;
+        private static long lastFrameHeap = -1;
+        private static int lastFrameGc = -1;
+        // Timed phases nest (place-call > place-native) but never interleave: a small stack of their heap and GC state.
+        private static readonly long[] stackTicks = new long[8], stackHeap = new long[8];
+        private static readonly int[] stackGc = new int[8];
+        private static int depth;
 
         internal static void Install(ManualLogSource source, string pluginName, bool observeGc)
         {
             log = source; plugin = pluginName; watchGc = observeGc;
         }
 
-        internal static long Start() => Stopwatch.GetTimestamp();
+        /// <summary>A timed phase (driver, placement): its start, heap and GC count; pair every Start with one End.</summary>
+        internal static long Start()
+        {
+            long now = Stopwatch.GetTimestamp();
+            if (log != null && depth < stackTicks.Length)
+            {
+                stackTicks[depth] = now; stackHeap[depth] = GC.GetTotalMemory(false); stackGc[depth] = GC.CollectionCount(0);
+                depth++;
+            }
+            return now;
+        }
+
+        /// <summary>The hook's per-paint stamp: time only, no heap read.</summary>
+        internal static long Stamp() => Stopwatch.GetTimestamp();
 
         internal static void End(string stage, long start, string detail = null)
         {
             if (log == null) return;
             double ms = (Stopwatch.GetTimestamp() - start) * 1000.0 / Stopwatch.Frequency;
-            if (ms >= ThresholdMs) Emit(stage, start, ms, detail);
+            string alloc = null;
+            while (depth > 0)
+            {
+                depth--;
+                if (stackTicks[depth] != start) continue;
+                alloc = GC.CollectionCount(0) != stackGc[depth] ? "alloc_bytes=gc"
+                    : "alloc_bytes=" + (GC.GetTotalMemory(false) - stackHeap[depth]).ToString(CultureInfo.InvariantCulture);
+                break;
+            }
+            if (ms >= ThresholdMs) Emit(stage, start, ms, alloc == null ? detail : detail == null ? alloc : detail + " " + alloc);
         }
 
         /// <summary>SetBodySprite hook, after its covered-file check: add this paint's time to the frame's total.</summary>
@@ -61,6 +93,11 @@ namespace ByzantineStartupArt
             }
             coveredFrame = frame;
             if (!watchGc) return;
+            long heap = GC.GetTotalMemory(false);
+            int collections = GC.CollectionCount(0);
+            if (lastFrameHeap >= 0 && collections == lastFrameGc && heap - lastFrameHeap >= FrameAllocRowBytes)
+                Emit("alloc-frame", Stopwatch.GetTimestamp(), 0, "alloc_bytes=" + (heap - lastFrameHeap).ToString(CultureInfo.InvariantCulture));
+            lastFrameHeap = heap; lastFrameGc = collections;
             int gen0 = GC.CollectionCount(0), gen1 = GC.CollectionCount(1), gen2 = GC.CollectionCount(2);
             if (lastGen0 >= 0 && (gen0 != lastGen0 || gen1 != lastGen1 || gen2 != lastGen2))
                 Emit("gc", Stopwatch.GetTimestamp(), 0,

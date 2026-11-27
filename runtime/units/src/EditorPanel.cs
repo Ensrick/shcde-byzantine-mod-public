@@ -79,6 +79,8 @@ namespace ByzantineUnits
                     ? Visibility.Visible : Visibility.Hidden;
                 bool active = editor && byzantineTab.IsChecked == true &&
                     vm.SubMode == 51 && vm.buildScreenID == 20;
+                // PERF-02d: the tab just opened; realize the ghost pages before the first button is pressed.
+                if (active && !ByzantineEditorMenuApi.IsActive) UnitSprites.PrepareEditorGhosts();
                 ByzantineEditorMenuApi.SetActive(active);
                 SyncStockButtons(active);
                 placement.Sync(active);

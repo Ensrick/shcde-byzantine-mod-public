@@ -1,5 +1,20 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.5 PERF-02d editor preview never stock; page buffers reused (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.4 (2b266fc9); carries 0.1.77.1-0.1.77.4. The 0.1.78/0.1.79 candidates must carry all five.
+- S1 run-20261127-153351 failed "editor placement preview (#2)": the Vanguard placement preview showed the stock
+  Skirmisher frame in 4 of 9 samples, because PERF-02b deferred the editor cursor and pixie too. The cursor and the
+  placement-preview pixie now never defer: when the Byzantine tab opens, every variant's ghost page is queued for
+  realization over the next frames (one upload per frame), and a ghost page that is still not ready is realized
+  synchronously in its first paint, as before 0.1.77.3. Placed units keep the PERF-02b path.
+- The two remaining over-limit frames (#50 Cataphract 132.6 ms, #67 Hoplite 111.4 ms) each held a full GC (heap 0.93 to
+  0.99 GB, about 85 ms). GCs came every 0.5 to 1.3 s while units were placed against 2.3 to 5 s otherwise, with 2 to 7
+  freshly allocated 16 MiB page buffers between them. The shared troop-dds loader now reuses up to four page buffers
+  (DdsBufferPool); a buffer returns only after Unity copied it, a failed read or hash, or an expired prefetch.
+- Frame-phase rows now carry `alloc_bytes` (managed heap growth in the phase), and an `alloc-frame` row marks frames whose
+  heap grew 8 MiB or more without a collection, to find what else fills the heap between the full collections.
+
 ## 0.1.77.4 PERF-02c frame-phase rows (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.77.3 (PERF-02b, a42568ad); carries 0.1.77.1-0.1.77.3. The 0.1.78/0.1.79 candidates must carry all four.

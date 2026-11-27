@@ -82,6 +82,29 @@ namespace ByzantineUnits
 
         /// <summary>Unity thread, after an editor button armed a variant: the base bank its ghost and a default
         /// appearance draw.</summary>
+        /// <summary>
+        /// PERF-02d, Unity thread: the Byzantine editor tab just opened. Queue every variant's editor ghost page (the frame
+        /// the cursor and the placement preview draw first) for realization over the next frames, in catalog order.
+        /// </summary>
+        internal static void PrepareEditorGhosts()
+        {
+            try
+            {
+                int queued = 0;
+                foreach (UnitVariant variant in UnitCatalog.Variants)
+                {
+                    VariantArt art = ArtFor(variant, new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel));
+                    if (art == null) continue;
+                    int slot = EditorGhostFrame.IdleSlot(variant, art.HasFrameAt);
+                    if (slot < 0 || slot >= art.Normal.Length || art.Normal[slot] == null) continue;
+                    if (DeferredArt.PrefetchFrame(art.Normal[slot])) queued++;
+                }
+                if (queued > 0 && loggedOnce.Add("editor-ghosts-queued"))
+                    log?.LogInfo($"Byzantine units: {queued} editor ghost pages queued for realization when the Byzantine tab opened (one upload per frame).");
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         internal static void PrefetchArmed(UnitVariant variant)
         {
             try { if (variant != null) Prefetch(artByVariant[variant.Index]); }
@@ -638,7 +661,7 @@ namespace ByzantineUnits
             if ((uint)file >= (uint)coveredFile.Length || renderer == null ||
                 (!coveredFile[file] && !(cheerActive && EditorCheerSequence.HasVictoryArt(file)))) return;
             UnitVariant variant = null;
-            long coveredStart = FramePhases.Start(); // PERF-02c: this paint's share of the frame's covered-hook time
+            long coveredStart = FramePhases.Stamp(); // PERF-02c: this paint's share of the frame's covered-hook time
             try
             {
                 UnitPlacement route = placement;
@@ -786,9 +809,11 @@ namespace ByzantineUnits
                 }
                 // Deferred art (0fcff847): an undecodable page keeps the native frame.
                 if (!DeferredArt.IsUsable(frame)) return;
-                // PERF-02b: a unit or cursor that has not shown Byzantine art yet keeps its native frame for the few frames
-                // its page needs (background read, one upload per frame); units already drawn stay synchronous.
-                if ((ghost || binding == null || !binding.ArtShown) && !DeferredArt.TryReady(frame))
+                // PERF-02b: a placed unit that has not shown Byzantine art yet keeps its native frame for the few frames its
+                // page needs (background read, one upload per frame); units already drawn stay synchronous. PERF-02d: the
+                // editor cursor and the placement-preview pixie never wait (S1 run-20261127-153351 #2): their pages are
+                // realized when the Byzantine tab opens, and otherwise synchronously here as before PERF-02b.
+                if (!ghost && binding != null && !binding.ArtShown && !DeferredArt.TryReady(frame))
                 {
                     firstUseWaiting[renderer] = new FirstUsePaint(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
                     return;
