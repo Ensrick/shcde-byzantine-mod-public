@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.16 S4 re-pinned to the installed cohort (2026-11-27)
+
+- `S4GarrisonBindings` pinned Garrison 6e40723b, SE 5cb1c33b and the KillSwitch preloader 7ad7e656, so S4 refused the
+  current install. Re-pinned to Garrison 0.5.5.4 (StrongholdStaticPreview b7704ffa / MVID 5f07fb85, the ABI rebuild of
+  6e40723b against SE 2.14.6, receipt `runtime/abi/receipts/20261127-130300.json`), SHCDESE 2.14.6 (904f735a / cb76e769)
+  and SHCDESE.KillSwitch.Preloader (6f205a39 / 6dfcf87e; `Patch` 0x0600007c is still the single-`ret` public static
+  method). SDK ed3b4af6, R3, RedBird.Core, Noesis, Mono.Cecil, Assembly-CSharp bc8b6a39 and native fbcb9319 are unchanged.
+- Tokens re-derived from the installed metadata by declaring type + member name: 18 Garrison tokens moved (same names,
+  same parameter counts; the closure is still `StonePreviewPlugin+<>c__DisplayClass4_0`, now 0x02000035, callback
+  `<Start>b__9` 0x0600010d) and 13 SE tokens moved (GameBuildingManagerAPI, GameTileManagerAPI, EventHookBase.get_Phase,
+  BuildingR3EventHooks fields, BuildStructureEventArgs.get_Unknown1); GameBuilding fields and all SDK tokens unchanged.
+- New read-only `tools/selftest/s4_pin_check.ps1`: every Pin hash/MVID and every pinned token must resolve, by token,
+  to the member the source names in the installed assemblies: 52 PASS / 0 FAIL (the previous source: 7 PASS / 42 FAIL).
+  The runtime S4 checks (signatures, access, live ownership) are unchanged and decide in game.
+
 ## 0.1.15 S5 process memory from the Windows API; ceiling step (2026-11-27)
 
 - S5 run 2 (`_work/selftest/run-20261127-131804`, 0.1.14): skirmish admitted (2 computer lords at OnTick 97), limits

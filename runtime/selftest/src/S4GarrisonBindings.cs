@@ -1,4 +1,9 @@
 // Exact installed-cohort, declared-member and live-owner admission for S4 only.
+// Re-pinned 2026-11-27 (harness 0.1.16) to the installed cohort: Garrison 0.5.5.4 (StrongholdStaticPreview b7704ffa,
+// ABI rebuild of 6e40723b against SE 2.14.6, receipt runtime/abi/receipts/20261127-130300.json), SHCDESE 2.14.6
+// (904f735a) and its SHCDESE.KillSwitch.Preloader (6f205a39, Patch still the empty method). Tokens re-derived from the
+// installed metadata by declaring type + member name (same names, same parameter counts); SDK ed3b4af6, R3, RedBird.Core,
+// Noesis, Mono.Cecil, Assembly-CSharp and the native image are unchanged.
 using System;
 using System.IO;
 using System.Linq;
@@ -36,38 +41,38 @@ namespace ByzantineSelfTest
         internal S4GarrisonBindings(SelfTestRun run)
         {
             this.run=run;
-            garrison=Pin("StrongholdStaticPreview","6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c","38fa2a9d-197a-4d8b-8c21-d11b96d47351");
+            garrison=Pin("StrongholdStaticPreview","b7704ffa9c96582ffc2f733d9a2a3f15850056c1c9e2e8cf96424a7585f4470b","5f07fb85-9ad3-40b5-9ca9-0ffa2fc3b80f");
             sdk=Pin("ByzantineSdk","ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0","6fb29b13-3cf1-4fec-967a-f43968157a45");
             managed=PinManagedGameAssembly();
-            Pin("SHCDESE","5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498","aab7af1d-dabf-4f55-a7a6-dd67c8f06853");
+            Pin("SHCDESE","904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d","cb76e769-44b6-4d35-9cbd-311dcdcb6c6c");
             Pin("R3","8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609","b58e2dc8-2e7f-419e-bf7d-bc9786b1bf15");
             Pin("RedBird.Core","ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f","0ca8fc0a-fb1d-4661-b68d-51f2000bad45");
             Pin("Noesis.NoesisGUI","98476d3ca84ae0f2dcfbaddcc64b01a1f65474bd44402673fd6856d1b5347648","7383317c-d471-469f-ac85-2aafde4cb013");
             string nativePath=Path.Combine(run.GameRoot,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll");
             Require(Evidence.Sha256File(nativePath)=="fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2","Native image differs");
             run.Ev.Json("type","s4-native-contract","path",nativePath,"sha256","fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2");
-            closure=garrison.ResolveType(0x02000032);
+            closure=garrison.ResolveType(0x02000035);
             Require(closure.FullName=="StrongholdStaticPreview.StonePreviewPlugin+<>c__DisplayClass4_0" && closure.IsNestedPrivate && closure.IsSealed,"Closure type differs");
             buttonType=garrison.GetType("StrongholdStaticPreview.GarrisonBuildButton",true);
             actionType=garrison.GetType("StrongholdStaticPreview.GarrisonPlacementAction",true);
             nativeType=garrison.GetType("RangerPrototype.NativeRangerPlacement",true);
-            tick=Field(garrison,0x040000da,"StrongholdStaticPreview.StoneDriver","tick",typeof(Action),true,false);
-            capturedButton=Field(garrison,0x04000106,closure.FullName,"garrisonButton",buttonType,false,false);
-            capturedAction=Field(garrison,0x04000107,closure.FullName,"placementAction",actionType,false,false);
-            buttonPlacement=Field(garrison,0x04000043,buttonType.FullName,"placement",actionType,false,true);
-            actionPlacement=Field(garrison,0x04000061,actionType.FullName,"placement",nativeType,false,true);
-            hud=Field(garrison,0x04000044,buttonType.FullName,"hud",typeof(CrusaderDE.HUD_Main),false,false);
-            menu=Field(garrison,0x04000045,buttonType.FullName,"menu",typeof(Grid),false,false);
-            custom=Field(garrison,0x04000046,buttonType.FullName,"garrison",typeof(Button),false,false);
-            stone=Field(garrison,0x04000047,buttonType.FullName,"nativeStone",typeof(Button),false,false);
-            failed=Field(garrison,0x04000051,buttonType.FullName,"failed",typeof(bool),false,false);
-            callback=Method(garrison,0x06000105,closure.FullName,"<Start>b__9",typeof(void),false);
-            place=Method(garrison,0x06000041,buttonType.FullName,"PlaceForAudit",typeof(bool),false);
-            crusader=Method(garrison,0x06000042,buttonType.FullName,"CrusaderForAudit",typeof(bool),false);
-            visible=Method(garrison,0x06000037,buttonType.FullName,"get_Visible",typeof(bool),false);
-            four=Method(garrison,0x06000038,buttonType.FullName,"get_AllFourVisible",typeof(bool),false);
-            isCustom=Method(garrison,0x0600000b,nativeType.FullName,"IsLiveCustomOrigin",typeof(bool),false,typeof(int),typeof(int));
-            ordinary=Method(garrison,0x06000009,nativeType.FullName,"GetOrdinaryBarracksId",typeof(int),false,typeof(int));
+            tick=Field(garrison,0x040000ad,"StrongholdStaticPreview.StoneDriver","tick",typeof(Action),true,false);
+            capturedButton=Field(garrison,0x0400010d,closure.FullName,"garrisonButton",buttonType,false,false);
+            capturedAction=Field(garrison,0x0400010e,closure.FullName,"placementAction",actionType,false,false);
+            buttonPlacement=Field(garrison,0x0400003a,buttonType.FullName,"placement",actionType,false,true);
+            actionPlacement=Field(garrison,0x04000056,actionType.FullName,"placement",nativeType,false,true);
+            hud=Field(garrison,0x0400003b,buttonType.FullName,"hud",typeof(CrusaderDE.HUD_Main),false,false);
+            menu=Field(garrison,0x0400003c,buttonType.FullName,"menu",typeof(Grid),false,false);
+            custom=Field(garrison,0x0400003d,buttonType.FullName,"garrison",typeof(Button),false,false);
+            stone=Field(garrison,0x0400003e,buttonType.FullName,"nativeStone",typeof(Button),false,false);
+            failed=Field(garrison,0x04000048,buttonType.FullName,"failed",typeof(bool),false,false);
+            callback=Method(garrison,0x0600010d,closure.FullName,"<Start>b__9",typeof(void),false);
+            place=Method(garrison,0x0600003f,buttonType.FullName,"PlaceForAudit",typeof(bool),false);
+            crusader=Method(garrison,0x06000040,buttonType.FullName,"CrusaderForAudit",typeof(bool),false);
+            visible=Method(garrison,0x06000035,buttonType.FullName,"get_Visible",typeof(bool),false);
+            four=Method(garrison,0x06000036,buttonType.FullName,"get_AllFourVisible",typeof(bool),false);
+            isCustom=Method(garrison,0x0600000c,nativeType.FullName,"IsLiveCustomOrigin",typeof(bool),false,typeof(int),typeof(int));
+            ordinary=Method(garrison,0x0600000a,nativeType.FullName,"GetOrdinaryBarracksId",typeof(int),false,typeof(int));
             mapperAvailable=Method(sdk,0x06000096,"ByzantineSdk.GameMapperAPI","get_IsAvailable",typeof(bool),true);
             Type mapperApi=mapperAvailable.DeclaringType, barracksApi=sdk.GetType("ByzantineSdk.GameBarracksVariantAPI",true);
             Require((int)mapperApi.GetField("CapabilityVersion",Declared).GetRawConstantValue()==1 &&
@@ -138,8 +143,8 @@ namespace ByzantineSelfTest
                 run.Ev.Json("type","s4-memory-load-authority","path",preloaderPath,"diskSha256",preloaderSha,
                     "diskMvid",preloader.Mvid.ToString(),"patchToken",0x0600007c,"loadedImageHashed",false,
                     "scope","Pinned official preloader metadata; its Patch body is empty. This does not establish an IL mutation or hash the loaded game image.");
-                Require(preloaderSha=="7ad7e6563e7e3f1ac1430870596b17890f34091d29612f7ff921fa2521520333" &&
-                    preloader.Assembly.Name.Name=="SHCDESE.KillSwitch.Preloader" && preloader.Mvid==Guid.Parse("8631e69b-c4c8-4ddd-addd-8e4cfb0092b3"),"Official managed-load preloader disk identity differs");
+                Require(preloaderSha=="6f205a3983c7e69c6c7d24080a8a9eb4d388cebf363ca608adb9fc8957a59828" &&
+                    preloader.Assembly.Name.Name=="SHCDESE.KillSwitch.Preloader" && preloader.Mvid==Guid.Parse("6dfcf87e-0709-4ade-aa32-e547438318c0"),"Official managed-load preloader disk identity differs");
                 Require(patch!=null && patch.IsPublic && patch.IsStatic && patch.Name=="Patch" && patch.ReturnType.FullName=="System.Void" &&
                     patch.Parameters.Count==1 && patch.Parameters[0].ParameterType.FullName=="Mono.Cecil.AssemblyDefinition" &&
                     patch.HasBody && patch.Body.Instructions.Count==1 && patch.Body.Instructions[0].OpCode.Code==Mono.Cecil.Cil.Code.Ret,
@@ -365,18 +370,18 @@ namespace ByzantineSelfTest
         {
             Module m=typeof(SHCDESE.Interop.GameBuilding).Module; Type t=typeof(SHCDESE.Interop.GameBuilding);
             string[] names={"r_AliveState","r_BuildingType","r_PlayerIdOwner","r_GlobalId","r_TilePositionXBegin","r_TilePositionYBegin","r_OccupyTileGridSize","r_StoneQuarry_StockPileBuildingId"};
-            int[] tokens={0x04000692,0x04000693,0x04000695,0x04000696,0x0400069d,0x0400069e,0x040006a1,0x040006cf};
+            int[] tokens={0x04000692,0x04000693,0x04000695,0x04000696,0x0400069d,0x0400069e,0x040006a1,0x040006cf};   // unchanged in SE 2.14.6
             Type[] types={typeof(SHCDESE.Interop.Enums.AliveState),typeof(SHCDESE.Interop.eStructs),typeof(ushort),typeof(uint),typeof(ushort),typeof(ushort),typeof(uint),typeof(ushort)};
             for(int i=0;i<names.Length;i++) Field(m,tokens[i],t.FullName,names[i],types[i],false,false);
             Type buildings=typeof(SHCDESE.API.GameBuildingManagerAPI), tiles=typeof(SHCDESE.API.GameTileManagerAPI);
-            Method(m,0x06000a22,buildings.FullName,"GetBuildingsAsSpan",typeof(Span<SHCDESE.Interop.GameBuilding>),false);
-            Method(m,0x06000a23,buildings.FullName,"TryGetBuildingById",typeof(bool),false,typeof(int),t.MakePointerType().MakeByRefType());
-            Method(m,0x06000c89,tiles.FullName,"GetCurrentMapSize",typeof(int),false);
-            Method(m,0x06000c86,tiles.FullName,"GetTileId",typeof(int),false,typeof(int),typeof(int));
-            Method(m,0x06000c9a,tiles.FullName,"GetTileBuildingId",typeof(ushort),false,typeof(int));
-            Method(m,0x06000ca2,tiles.FullName,"IsTileWalkableAndUnoccupied",typeof(bool),false,typeof(int));
-            Method(m,0x06000ca3,tiles.FullName,"IsTileInsideMapBounds",typeof(bool),false,typeof(int),typeof(int));
-            Method(m,0x06000ca4,tiles.FullName,"IsValidTileId",typeof(bool),false,typeof(int));
+            Method(m,0x06000a2a,buildings.FullName,"GetBuildingsAsSpan",typeof(Span<SHCDESE.Interop.GameBuilding>),false);
+            Method(m,0x06000a2b,buildings.FullName,"TryGetBuildingById",typeof(bool),false,typeof(int),t.MakePointerType().MakeByRefType());
+            Method(m,0x06000c91,tiles.FullName,"GetCurrentMapSize",typeof(int),false);
+            Method(m,0x06000c8e,tiles.FullName,"GetTileId",typeof(int),false,typeof(int),typeof(int));
+            Method(m,0x06000ca2,tiles.FullName,"GetTileBuildingId",typeof(ushort),false,typeof(int));
+            Method(m,0x06000caa,tiles.FullName,"IsTileWalkableAndUnoccupied",typeof(bool),false,typeof(int));
+            Method(m,0x06000cab,tiles.FullName,"IsTileInsideMapBounds",typeof(bool),false,typeof(int),typeof(int));
+            Method(m,0x06000cac,tiles.FullName,"IsValidTileId",typeof(bool),false,typeof(int));
             MethodInfo network=typeof(SHCDESE.API.GameNetworkAPI).GetMethod("IsMultiplayerGame",Declared);
             Require(network!=null && network.IsPublic && network.IsStatic && network.ReturnType==typeof(bool) &&
                 network.GetParameters().Length==0,"Published native network-state getter differs");
@@ -386,11 +391,11 @@ namespace ByzantineSelfTest
         private void QualifyEventsAndNoesis()
         {
             Module se=typeof(EventHookBase).Module;
-            Method(se,0x06000518,typeof(EventHookBase).FullName,"get_Phase",typeof(EventHookPhase),false);
+            Method(se,0x06000520,typeof(EventHookBase).FullName,"get_Phase",typeof(EventHookPhase),false);
             Type hooks=typeof(BuildingR3EventHooks);
-            Field(se,0x0400287f,hooks.FullName,"OnBuildingSpawn",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildingSpawnEventArgs>),true,true);
-            Field(se,0x04002882,hooks.FullName,"OnBuildStructure",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildStructureEventArgs>),true,true);
-            Field(se,0x0400288a,hooks.FullName,"OnPlacementValidation",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildingPlacementValidationEventArgs>),true,true);
+            Field(se,0x04002880,hooks.FullName,"OnBuildingSpawn",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildingSpawnEventArgs>),true,true);
+            Field(se,0x04002883,hooks.FullName,"OnBuildStructure",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildStructureEventArgs>),true,true);
+            Field(se,0x0400288b,hooks.FullName,"OnPlacementValidation",typeof(R3EventHook<SHCDESE.EventAPI.Buildings.BuildingPlacementValidationEventArgs>),true,true);
             // Callback properties are declared public scalar getters on the
             // hash/MVID-pinned types, not reflection-invoked in callbacks.
             void Getter(Type type,string name,Type result)
@@ -402,7 +407,7 @@ namespace ByzantineSelfTest
             foreach(var t in new[]{spawn,build,validation}) foreach(string n in new[]{"PlayerId","TileX","TileY"}) Getter(t,n,typeof(int));
             Getter(spawn,"Building",typeof(SHCDESE.Interop.eStructs)); Getter(spawn,"BuildingScale",typeof(int)); Getter(spawn,"ReturnValue",typeof(long));
             Getter(build,"Mappers",typeof(SHCDESE.Interop.eMappers)); Getter(build,"BuildingScaleUnknown",typeof(int)); Getter(build,"IsFree",typeof(bool));
-            Method(se,0x06000887,build.FullName,"get_Unknown1",typeof(int),false);
+            Method(se,0x0600088f,build.FullName,"get_Unknown1",typeof(int),false);
             Getter(validation,"Mappers",typeof(SHCDESE.Interop.eMappers)); Getter(validation,"Unknown1",typeof(int)); Getter(validation,"ForceBlockPlacementState",typeof(bool));
             Module noesisModule=typeof(Grid).Module;
             Method(noesisModule,0x06001214,"Noesis.FrameworkElement","FindName",typeof(object),false,typeof(string));
