@@ -493,9 +493,9 @@ T 'zero directory is not published dump evidence' ((Get-NativeCrashCompletion 'M
 T 'missing dump bytes stay explicitly unknown' ((Get-NativeCrashCompletion 'Minidump: one' $null 0).DumpState -ceq 'unknown')
 
 
-# S4 uses the unchanged default editor-probe resource/timeout profile.
+# S4: measured editor-probe profile (2026-11-27; six 2026-10-21 S4 runs peaked at 4.63 GiB resident), unchanged timeout.
 $s4 = Get-ScenarioMemoryNeed 'S4'
-T 'S4 default12GiB job and4GiB working-set allowance' ($s4.JobGB -eq 12 -and $s4.WorkingSetGB -eq 4)
+T 'S4 measured profile: 12 GiB job, 5.5 GiB resident, 4 GiB reserve' ($s4.JobGB -eq 12 -and $s4.WorkingSetGB -eq 5.5 -and $s4.ReserveGB -eq 4)
 T 'S4 default480second timeout' ((Get-ScenarioTimeout 'S4' 0) -eq 480)
 
 # ---- game-generated web view logs are before-copied (S5 run-20261127-130958: debug.log had no before-copy)

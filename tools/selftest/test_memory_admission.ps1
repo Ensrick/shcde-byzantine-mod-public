@@ -24,7 +24,13 @@ T 'S1 resident allowance exceeds measured 4.555 GiB and totals 9.5 with reserve'
 T 'S2 resident allowance exceeds measured 4.562 GiB and totals 9.5 with reserve' ($s2.WorkingSetGB -eq 5.5 -and $s2.ReserveGB -eq 4 -and $s2.JobGB -eq 16)
 T 'unmeasured S0 preserves prior 11 GiB admission' ($s0.WorkingSetGB -eq 4 -and $s0.ReserveGB -eq 7 -and $s0.JobGB -eq 12)
 T 'unmeasured S3 preserves prior 13 GiB admission' ($s3.WorkingSetGB -eq 6 -and $s3.ReserveGB -eq 7 -and $s3.JobGB -eq 16)
-T 'unmeasured S4 preserves prior 11 GiB admission' ($s4.WorkingSetGB -eq 4 -and $s4.ReserveGB -eq 7 -and $s4.JobGB -eq 12)
+T 'S4 resident allowance exceeds its measured 4.63 GiB peak (2026-10-21) and totals 9.5 with reserve' ($s4.WorkingSetGB -eq 5.5 -and $s4.ReserveGB -eq 4 -and $s4.JobGB -eq 12 -and $s4.Basis -like '*4.63 GiB*')
+T 'S4 budget keeps at least 15 percent over the measured S4 peak and the current-cohort S1 peak' ($s4.WorkingSetGB -ge 1.15 * 4.63 -and $s4.WorkingSetGB -ge 1.15 * 4.75)
+T 'S4 commitment budget covers its measured 9.63 GiB job peak' ($s4.JobGB -ge 9.63)
+$s4now = Get-PhysicalMemoryAdmission ([UInt64](8.9 * 1GB)) $s4 0 4
+T 'S4 at the refused 2026-11-27 reading (8.9 GiB available) is still refused: 9.5 required' (-not $s4now.Ok -and $s4now.RequiredGB -eq 9.5)
+T 'S4 admitted at 9.5 GiB available, kill floor unchanged' ((Get-PhysicalMemoryAdmission ([UInt64](9.5 * 1GB)) $s4 0 4).Ok -and (Get-PhysicalMemoryAdmission ([UInt64](9.5 * 1GB)) $s4 0 4).ReserveGB -eq 4)
+T 'S4 explicit reserve below the kill floor is refused' (Rejects { Get-PhysicalMemoryAdmission ([UInt64](20GB)) $s4 3 })
 T 'S5 entry uses the measured G0 profile plus margin: 9.5 GiB available, 12 GiB commitment' ($s5.WorkingSetGB -eq 5.5 -and $s5.ReserveGB -eq 4 -and $s5.JobGB -eq 12)
 T 'explicit budgets cannot lower the S5 entry profile' ((Get-ScenarioMemoryNeed 'S5' 1 1).WorkingSetGB -eq 5.5 -and (Get-ScenarioMemoryNeed 'S5' 1 1).JobGB -eq 12)
 $override = Get-ScenarioMemoryNeed 'S2' 20 8

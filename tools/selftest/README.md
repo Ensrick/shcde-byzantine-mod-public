@@ -586,8 +586,8 @@ unfinished (see above: `-Recover` it); the runner is not on `WinSta0\Default`; a
 claim matches `-WorkLogClaim`; the memory safety parameters are out of range (`Test-SafetyParameters`:
 `-RamKillFloorGB`, `-CommitKillFloorGB` and `-CommitMarginGB` at least 2 GB, `-JobMemoryMaxGB` above 0, an explicit
 `-JobMemoryCapGB` not above it); at the start, available physical RAM cannot cover the scenario's resident budget
-plus its reserve, or the job commit cap is under `-MinJobMemoryGB`. The measured G0/S1/S2 profiles below replace
-the former blanket 7 GiB reserve; unmeasured profiles retain it. `-RamFloorGB 0` selects the profile reserve;
+plus its reserve, or the job commit cap is under `-MinJobMemoryGB`. The measured G0/S1/S2/S4 profiles below replace
+the former blanket 7 GiB reserve; unmeasured profiles (S0 without graphics, S3) retain it. `-RamFloorGB 0` selects the profile reserve;
 a positive value requests a larger author reserve and cannot go below the profile reserve or runtime kill floor.
 `-MinWorkingSetGB` and `-MinJobMemoryGB` accept explicit positive budgets; zero selects the profile. Negative and
 nonfinite budgets/reserves refuse; S3 explicit overrides still cannot lower its 16 GiB commit / 6 GiB resident
@@ -619,8 +619,16 @@ Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 | S2 | 4.562 | 5.5 | 4 | 9.5 | 16 |
 | S0 without graphics | unmeasured | 4 | 7 | 11 | 12 |
 | S3 | unmeasured | 6 | 7 | 13 | 16 |
-| S4 | unmeasured | 4 | 7 | 11 | 12 |
+| S4 | 4.63 (six runs, 2026-10-21) | 5.5 | 4 | 9.5 | 12 |
 | S5 (G0-based entry; larger steps by in-run projection) | G0's 3.907 | 5.5 | 4 | 9.5 | 12 |
+
+S4 (calibrated 2026-11-27, lead): its 7 GiB reserve was the H0 blanket author reserve (`-RamFloorGB 7`, 8a2d2b6dc,
+2026-10-12), kept for the then-unmeasured S4 by 8ee1ab6f8 (2026-10-26); no S4 measurement or S4 incident set it (the
+R0 incident of 2026-10-13 was the job cap sized from available RAM, fixed by the commit-headroom cap). Six actual S4
+runs of 2026-10-21 (`_work/startup-resume-20261020-1/resume-20261021-2017-1/s4-*-native-*/run-*/run-state.json`) peaked
+at 4.48-4.63 GiB resident (job-wide 4.34-4.53) and 9.57-9.63 GiB job commit under the 12 GiB cap, all ending with the
+game's own exit; current-cohort S1 runs on 2026-11-27 peak at 4.57-4.75 GiB / 9.93-10.55 GiB. The 5.5 GiB budget is
+1.19 x the S4 peak and 1.16 x that S1 peak; the reserve is the 4 GiB kill floor, as for G0/S1/S2/S5.
 
 The observations are the actual installed I1 runs from 2026-10-22, retained under
 `_work/startup-resume-20261020-1/resume-20261021-2017-1/production-gait-layout-native-{g0,s1,s2}-1/CLOSED_NATIVE.json`

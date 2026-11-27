@@ -421,7 +421,8 @@ function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [dou
   working sets G0=3.907, S1=4.555, S2=4.562 GiB. Budgets round up to 4.5 / 5.5 / 5.5 (at least 0.59 / 0.94 / 0.93
   GiB allowance), plus a 4 GiB physical reserve matching the unchanged runtime kill floor. These are conservative
   admission estimates, not guarantees for a new candidate. The commitment budgets remain 12 / 12 / 16 GiB.
-  Unmeasured S0 without graphics, S3 and S4 retain their prior 7 GiB reserve and 4 / 6 / 4 GiB physical budgets.
+  Unmeasured S0 without graphics and S3 retain their prior 7 GiB reserve and 4 / 6 GiB physical budgets; S4 is measured
+  (2026-11-27: 5.5 GiB budget + 4 GiB reserve from six 2026-10-21 S4 runs, resident peak 4.63 GiB).
   S5 (skirmish AI/unit stress; lead, 2026-11-27): entry admission is the measured G0 profile plus a margin, 12 GiB
   commitment, 5.5 GiB resident, 4 GiB reserve (9.5 GiB available physical RAM; G0 peaks 3.95 GB game working set and
   8.33 GB job commit). S5 itself is unmeasured; its larger steps are admitted only by the driver's per-step memory
@@ -441,6 +442,11 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
     if ($Scenario -eq 'S5') { $job = 12; $ws = 5.5; $reserve = 4; $measured = $true }
     if ($Scenario -in @('S1', 'S2')) { $ws = 5.5; $reserve = 4; $measured = $true }
+    # S4 (2026-11-27, lead): six actual S4 runs of 2026-10-21 (_work/startup-resume-20261020-1/resume-20261021-2017-1/
+    # s4-*-native-*/run-*/run-state.json) peaked at 4.48-4.63 GiB resident (job-wide 4.34-4.53) and 9.57-9.63 GiB job
+    # commit under a 12 GiB cap; current-cohort S1 runs on 2026-11-27 peak at 4.57-4.75 GiB / 9.93-10.55 GiB. The former
+    # 7 GiB reserve was the H0 blanket author reserve (8a2d2b6dc, -RamFloorGB 7), kept for then-unmeasured S4 by 8ee1ab6f8.
+    if ($Scenario -eq 'S4') { $ws = 5.5; $reserve = 4; $measured = $true }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
@@ -449,7 +455,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 

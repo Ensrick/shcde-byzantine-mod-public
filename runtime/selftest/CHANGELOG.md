@@ -1,5 +1,14 @@
 # Selftest changelog
 
+## Runner: S4 admission from measured S4 peaks (2026-11-27; harness DLL still 0.1.20)
+
+- S4 kept refusing ("S4 profile: available 8.9 GiB; requires 11.00 GiB = resident budget 4.00 + reserve 7.00") while
+  S1/S5 need 9.5. The 7 GiB was the H0 blanket author reserve (8a2d2b6dc), retained for the then-unmeasured S4 by
+  8ee1ab6f8; no S4 peak or incident set it. Six actual S4 runs (2026-10-21) peaked at 4.48-4.63 GiB resident and
+  9.57-9.63 GiB job commit; current-cohort S1 peaks at 4.75 GiB / 10.55 GiB. S4 now: 5.5 GiB resident budget + 4 GiB
+  reserve = 9.5 GiB available, 12 GiB commitment (unchanged); kill floors 4 GiB RAM / 8 GiB commit unchanged.
+  test_memory_admission 40 -> 45, test_runner_lib S4 profile case updated.
+
 ## 0.1.20 S5 movement judged by an early probe on the harness's own order route (2026-11-27)
 
 - Run 6 (`_work/selftest/run-20261127-153650`, 0.1.19, 4 lords, 23 PASS / 2 FAIL): both save/load cycles PASS (one
