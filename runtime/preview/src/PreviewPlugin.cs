@@ -28,7 +28,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18.5";
+        public const string Version = "0.1.18.6";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -49,6 +49,7 @@ namespace ByzantinePreview
         private static LordOptionsSelector lordOptions;
         private static ConfigEntry<bool> lordPrivateEnabled;
         private static ConfigEntry<bool> firstUseArtBudget;
+        private static bool editorMenuWasActive;
         private static ConfigEntry<bool> playerLordChoice;
         private static ConfigEntry<bool> hopliteMovementTraceEnabled;
         private static ConfigEntry<string> hopliteLadderMode;
@@ -562,6 +563,9 @@ namespace ByzantinePreview
                     if (unifiedMenuAvailable)
                     {
                         bool active = menu.IsActive;
+                        // PERF-02d: the editor menu just opened; realize the Hoplite and Border Rider ghost pages ahead.
+                        if (active && !editorMenuWasActive) { SpriteSwap.PrefetchHoplite(0); SpriteSwap.PrefetchBorderRider(0); }
+                        editorMenuWasActive = active;
                         hoplites?.Sync(active);
                         borderRiders?.Sync(active);
                     }

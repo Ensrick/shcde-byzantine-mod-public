@@ -854,7 +854,7 @@ namespace ByzantinePreview
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetHopliteGhost();
             if (!ReferenceEquals(renderer, null)) borderGhosts.Remove(renderer);
             if (art == null || renderer == null) return;
-            long coveredStart = FramePhases.Start(); // PERF-02c: this paint's share of the frame's covered-hook time
+            long coveredStart = FramePhases.Stamp(); // PERF-02c: this paint's share of the frame's covered-hook time
             try
             {
                 bool ghost = false;
@@ -1054,7 +1054,9 @@ namespace ByzantinePreview
                 // PERF-02b: a unit or cursor that has not shown preview art yet keeps its native frame for the few frames its
                 // page needs (background read, one upload per frame); units already drawn stay synchronous.
                 bindings.TryGetValue(renderer, out Binding shownBinding);
-                if ((ghost || shownBinding == null || !shownBinding.ArtShown) && !DeferredArt.TryReady(frame))
+                // PERF-02d: the editor cursor never waits; its pages are realized when the editor menu opens and otherwise
+                // synchronously here as before PERF-02b.
+                if (!ghost && shownBinding != null && !shownBinding.ArtShown && !DeferredArt.TryReady(frame))
                 {
                     firstUseWaiting[renderer] = new FirstUsePaint(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
                     return;

@@ -1,5 +1,12 @@
 # Byzantine animation preview
 
+## 0.1.18.6 PERF-02d editor cursor never stock; page buffers reused (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.18.5 (9f9da025). The editor cursor never defers (PERF-02b now applies to placed Hoplites, Border Riders and
+  Lords only); when the editor menu opens, the Hoplite and Border Rider ghost pages are queued for realization ahead, and
+  one that is still not ready is realized synchronously as before 0.1.18.4. Same shared loader buffer reuse as
+  ByzantineUnits 0.1.77.5, and frame-phase rows carry `alloc_bytes`. Record: `runtime/units/recipes/0.1.77.5-perf02d/README.md`.
+
 ## 0.1.18.5 PERF-02c frame-phase rows (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.18.4 (PERF-02b, 897e3210). Diagnostics only: `event=frame-phase` rows for the driver phases (menu,

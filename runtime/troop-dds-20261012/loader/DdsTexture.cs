@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using ByzantineStartupHash;
 using System.Runtime.InteropServices;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace ByzantineTroopDds
@@ -37,7 +38,7 @@ namespace ByzantineTroopDds
         // ArtEvidence rows (those belong to the Unity-thread owner); every check, counter and the hash are identical.
         internal static byte[] ReadCore(string path, string expectedHash, int width, int height, bool evidence)
         {
-            byte[] data;
+            byte[] data = null;
             ArtOperation read = evidence ? ArtEvidence.Begin("read", path) : null;
             try
             {
@@ -49,14 +50,14 @@ namespace ByzantineTroopDds
                     DdsInfo info = DdsHeader.Validate(prefix, stream.Length, Path.GetFileName(path));
                     Dimensions(info, width, height);
                     if (stream.Length > int.MaxValue) throw new InvalidDataException("Troop DDS is too large.");
-                    data = new byte[(int)stream.Length];
+                    data = DdsBufferPool.Rent((int)stream.Length); // PERF-02d: reused page buffer
                     Array.Copy(prefix, data, prefix.Length);
                     DdsHeader.ReadExact(stream, data, prefix.Length, data.Length - prefix.Length);
                     Interlocked.Add(ref fileBytes, data.Length);
                 }
                 read?.Complete(data.Length);
             }
-            catch (Exception error) { read?.Fail(error); throw; }
+            catch (Exception error) { read?.Fail(error); DdsBufferPool.Return(data); throw; }
             finally { read?.Dispose(); }
             ArtOperation hash = evidence ? ArtEvidence.Begin("hash", path) : null;
             try
@@ -69,7 +70,7 @@ namespace ByzantineTroopDds
                 hash?.Complete(data.Length);
                 return data;
             }
-            catch (Exception error) { hash?.Fail(error); throw; }
+            catch (Exception error) { hash?.Fail(error); DdsBufferPool.Return(data); throw; }
             finally { hash?.Dispose(); }
         }
 
@@ -102,7 +103,7 @@ namespace ByzantineTroopDds
                 try
                 {
                     verifiedBytes = ReadVerified(path, expectedHash, width, height);
-                    Texture2D texture = Upload(verifiedBytes, width, height, name);
+                    Texture2D texture = UploadCore(verifiedBytes, width, height, name); // the caller keeps these bytes
                     operation.Complete(); return texture;
                 }
                 catch (Exception error) { operation.Fail(error); throw; }
@@ -123,7 +124,15 @@ namespace ByzantineTroopDds
         // generation or sharing. The validated single-mip payload is borrowed only for
         // the public Unity Raw call; no pointer or DDS buffer is retained.
         // Unity calls remain on the original loader's captured metadata owner thread.
+        // PERF-02d: the verified-page callback (ByzantineTeamHeraldry's VerifiedDdsPage drops its reference before calling
+        // it). Unity has copied the payload when UploadCore returns, so a page buffer this loader issued goes back to the pool.
         public static Texture2D Upload(byte[] data, int width, int height, string name)
+        {
+            try { return UploadCore(data, width, height, name); }
+            finally { DdsBufferPool.Return(data); }
+        }
+
+        private static Texture2D UploadCore(byte[] data, int width, int height, string name)
         {
             ArtEvidence.ObserveOriginalArtContext();
             Texture2D texture = null;
@@ -211,6 +220,57 @@ namespace ByzantineTroopDds
     /// identical (path, manifest hash, width, height), so the bytes handed to the verified upload are the bytes this
     /// same code hashed. Nothing here touches Unity.
     /// </summary>
+    /// <summary>
+    /// PERF-02d: S1 run-20261127-153351 showed every remaining over-limit frame next to a full GC (gen0/1/2 together, heap
+    /// 0.6 to 1.0 GB, about 85 ms), and GCs every 0.5 to 1.3 s while units were placed against every 2.3 to 5 s otherwise,
+    /// with 2 to 7 freshly allocated 16 MiB page buffers between them. Page files of 1 MiB or more are now read into
+    /// buffers this pool reuses. A buffer returns only when its last reader is done: after Unity copied it (Upload), when
+    /// its read or hash failed, or when an untaken prefetch expired. Arrays the pool did not issue are ignored; at most
+    /// MaxPooled buffers are kept (they hold no references, so the collector does not scan them).
+    /// </summary>
+    internal static class DdsBufferPool
+    {
+        internal const int MinimumBytes = 1 << 20, MaxPooled = 4;
+        private static readonly object gate = new object();
+        private static readonly System.Collections.Generic.List<byte[]> free = new System.Collections.Generic.List<byte[]>();
+        private static readonly ConditionalWeakTable<byte[], object> issued = new ConditionalWeakTable<byte[], object>();
+        private static readonly object mark = new object();
+        private static long rented, reused, returned, dropped;
+        internal static long Rented => Interlocked.Read(ref rented);
+        internal static long Reused => Interlocked.Read(ref reused);
+        internal static long Returned => Interlocked.Read(ref returned);
+        internal static long Dropped => Interlocked.Read(ref dropped);
+        internal static int Free { get { lock (gate) return free.Count; } }
+
+        internal static byte[] Rent(int length)
+        {
+            if (length < MinimumBytes) return new byte[length];
+            lock (gate)
+            {
+                for (int i = free.Count - 1; i >= 0; i--)
+                    if (free[i].Length == length)
+                    {
+                        byte[] again = free[i]; free.RemoveAt(i); issued.Add(again, mark); reused++;
+                        return again;
+                    }
+            }
+            byte[] fresh = new byte[length];
+            lock (gate) { issued.Add(fresh, mark); rented++; }
+            return fresh;
+        }
+
+        internal static void Return(byte[] buffer)
+        {
+            if (buffer == null || buffer.Length < MinimumBytes) return;
+            lock (gate)
+            {
+                if (!issued.TryGetValue(buffer, out object _)) return;
+                issued.Remove(buffer);
+                if (free.Count < MaxPooled) { free.Add(buffer); returned++; } else dropped++;
+            }
+        }
+    }
+
     internal static class DdsPrefetch
     {
         internal const int MaxEntries = 6, Threads = 2;
@@ -322,7 +382,7 @@ namespace ByzantineTroopDds
             foreach (var pair in entries)
                 if (pair.Value.Done && now - pair.Value.DoneAt > limit) (stale ?? (stale = new System.Collections.Generic.List<string>())).Add(pair.Key);
             if (stale == null) return;
-            foreach (string key in stale) { entries[key].Data = null; entries.Remove(key); stats.Expired++; }
+            foreach (string key in stale) { DdsBufferPool.Return(entries[key].Data); entries[key].Data = null; entries.Remove(key); stats.Expired++; }
             stats.Resident = entries.Count;
         }
 
