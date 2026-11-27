@@ -17,9 +17,18 @@ again: CrusaderDETweaker 2.11.3 (Engineer Speed hotfix) passed its own windowles
 (receipts `runtime/abi/receipts/20261127-120645.json`, `runtime/game_install/retirements/20261127-120814-retire.json`);
 the Tweaker is not part of this game's set.
 
-APIShared stays 0.9.2: 0.73.4 was installed and rolled back on 2026-11-26 because its permanent
-speech hooks displace ByzantinePreview's voices; it returns with the voice routing moved onto
-APIShared's UnitVoice API (APIShared issue #129).
+**12:12-12:16: APIShared 0.73.4 + ByzantinePreview 0.1.18.1 installed** (receipts
+`runtime/dependencies/apishared/20261127-121238-install.json`, `runtime/abi/receipts/20261127-121151.json`).
+Preview no longer detours the native speech functions; with APIShared 0.47+ it registers one
+`UnitVoiceEvents` rule, so APIShared is the single speech hook owner (plan P8-04). G0
+`_work/selftest/run-20261127-121519` **OVERALL PASS**: "Hoplite voice ready through APIShared 0.73.4.0
+UnitVoiceEvents (Troop.Dispatcher, Ready): 26 one-to-one speech clips". The other Byzantine voices
+(Units families, Hospitaller, Border Rider, Mameluk test) route through the same Preview rule.
+**Your ear check:** the speaking unit is now chosen when the line plays (latest click within 0.5 s,
+else first selected unit); listen for wrong speakers after fast shift-click selections. Open: plugin
+load measured 7.65 s in this run (Preview 2.87 s, Units 1.98 s), up from 5.0 s; under investigation.
+Naval 0.2.9 (FWP-U-37b) was installed at 12:17 and rolled back because its silent check could not
+run while another game was open; it is next in the queue.
 
 ## Script Extender 2.14.6 and clean startup — 2026-11-26
 
