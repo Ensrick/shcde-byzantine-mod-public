@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.22 S1 PERF-02: backstop beyond the windows, (2b) on blocking collections (2026-11-27)
+
+- Amendment b5b5a5c5 (lead): backstop (3) also covers every other frame of the placement phase (stock windows and
+  between windows) over 150 ms that holds any of our rows: work rows of its interval, ByzantineUnits alloc-frame rows
+  (frame F reports growth during F-1) and Byzantine* art-phase rows whose utc lies inside the frame; such a frame
+  without our rows is reported (`topic=perf02-frame-reported`), not counted. Long-frame records now carry their utc
+  into the rule; art rows are parsed from the capture.
+- Amendment c1bc06060 (lead, after run-20261127-172740's collector-mode row read `mode=Enabled incremental=true`):
+  (2b) counts only blocking collections, GC rows matched to a long-frame record (over 50 ms), each in that record's
+  window; the all-collection rates are reported for reference. Units 0.1.77.7 `tab-click`/`tab-native` rows are work.
+- GuardTests Perf02GcTests 43 -> 69, reproducing the amended reference dry run on run-20261127-153351 (2.31x FAIL),
+  -163333 (#42 FAIL (2b) at 3.85x; frame 5641 between windows FAIL (3)) and -172740 (cost 52.5 ms; 1.54x PASS; #49 FAIL
+  (1); frame 5627 between windows FAIL (3)); fixtures regenerated with frame utc, alloc-frame and art rows. All 1305
+  GuardTests PASS.
+
 ## 0.1.21 S1 PERF-02: the accepted frame rule with GC attribution (2026-11-27)
 
 - The lead accepted the PERF-02 rule proposed in `runtime/units/recipes/0.1.77.6-perf02e/README.md` (commit

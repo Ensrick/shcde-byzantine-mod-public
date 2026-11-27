@@ -905,8 +905,9 @@ namespace ByzantineSelfTest
             // The placement call keeps its limit; the window frames are judged by the accepted GC rule (Perf02Gc).
             var callStalls = byzPlacements.Where(p => p.CallMs > _stallMs).ToList();
             var gc = EvaluateGc();
-            string gcDetail = $"accepted frame rule (runtime/units/recipes/0.1.77.6-perf02e/README.md): GC evidence: {gc.Evidence}; {gc.CostText}; {gc.RateText}; " +
-                              $"Byzantine window frames over {_stallMs:0} ms: {(gc.Verdicts.Count == 0 ? "none" : string.Join("; ", gc.Verdicts))}" +
+            string gcDetail = $"accepted frame rule (runtime/units/recipes/0.1.77.6-perf02e/README.md, amendments b5b5a5c5 and c1bc06060): GC evidence: {gc.Evidence}; {gc.CostText}; {gc.RateText}{(gc.AllRateText.Length > 0 ? "; " + gc.AllRateText : "")}; " +
+                              $"frames judged (Byzantine windows over {_stallMs:0} ms, other placement-phase frames over {150.0 * _stallMs / 100.0:0} ms holding our rows): {(gc.Verdicts.Count == 0 ? "none" : string.Join("; ", gc.Verdicts))}" +
+                              (gc.Reported.Count > 0 ? $"; reported, not counted: {string.Join("; ", gc.Reported)}" : "") +
                               (gc.FrameNumberMismatches > 0 ? $"; {gc.FrameNumberMismatches} long frame(s) whose harness frame differs from Time.frameCount (matched by Time.frameCount)" : "");
             int frameFails = gc.Verdicts.Count(v => v.Outcome == Perf02Outcome.Fail);
             if (callStalls.Count > 0 || gc.Outcome == Perf02Outcome.Fail)
@@ -923,7 +924,7 @@ namespace ByzantineSelfTest
         /// ByzantineUnits/ByzantinePreview frame-phase row (the uncapped capture; the disk log when the capture is capped).</summary>
         private Perf02GcResult EvaluateGc()
         {
-            var frames = SelfTestDriver.AllFrames().Select(f => new Perf02Frame { Frame = f.Frame, UnityFrame = f.UnityFrame, IntervalFrame = f.IntervalFrame, Window = f.Window, DtMs = f.DeltaMs, SwMs = f.StopwatchMs }).ToList();
+            var frames = SelfTestDriver.AllFrames().Select(f => new Perf02Frame { Frame = f.Frame, UnityFrame = f.UnityFrame, IntervalFrame = f.IntervalFrame, Window = f.Window, DtMs = f.DeltaMs, SwMs = f.StopwatchMs, UtcS = Perf02Gc.UtcSeconds(f.Utc) }).ToList();
             var windows = _placements.Select(p => new Perf02Window { Index = p.Item.Index, Label = p.Item.Label, Group = p.Item.Group, StartS = Perf02Gc.UtcSeconds(p.StartUtc), WindowS = p.ClosedAfter, Error = p.Error != null }).ToList();
             IEnumerable<string> texts;
             string source;
@@ -933,20 +934,25 @@ namespace ByzantineSelfTest
                 source = "BepInEx\\LogOutput.log (the capture was capped" + (diskError != null ? "; read error " + diskError : "") + ")";
             }
             else { texts = _run.Capture.Lines().Select(l => l.Text); source = "the harness log capture (uncapped)"; }
-            var rows = texts.Select(Perf02Gc.Parse).Where(r => r != null && (r.Plugin == "ByzantineUnits" || r.Plugin == "ByzantinePreview")).ToList();
+            var all = texts.ToList();
+            var rows = all.Select(Perf02Gc.Parse).Where(r => r != null && (r.Plugin == "ByzantineUnits" || r.Plugin == "ByzantinePreview")).ToList();
+            var arts = all.Select(Perf02Gc.ParseArt).Where(a => a != null).ToList();
             double backstop = 150.0 * _stallMs / 100.0;
-            var gc = Perf02Gc.Evaluate(frames, windows, rows, _stallMs, backstop);
+            var gc = Perf02Gc.Evaluate(frames, windows, rows, _stallMs, backstop, arts);
             Ev.Bz("summary", gc.Outcome == Perf02Outcome.Fail, "topic", "perf02-gc", "outcome", gc.Outcome.ToString(), "evidence", gc.Evidence, "rows_source", source,
                 "units_rows", gc.UnitsRows, "gc_rows_in_phase", gc.GcRowsInPhase, "collections_in_phase", gc.CollectionsInPhase, "gc_rows_in_long_frames", gc.LongGcRows,
                 "gc_cost_ms", gc.CostMs < 0 ? (object)"-" : Math.Round(gc.CostMs, 1), "gc_cost_frames", gc.CostFrames,
                 "byz_collections", gc.ByzCollections, "byz_seconds", Math.Round(gc.ByzSeconds, 2), "byz_rate", Math.Round(gc.ByzRate, 3), "byz_windows_with_gc", gc.ByzHeld, "byz_windows", gc.ByzWindows,
                 "stock_collections", gc.StockCollections, "stock_seconds", Math.Round(gc.StockSeconds, 2), "stock_rate", Math.Round(gc.StockRate, 3), "stock_rate_floored", Math.Round(gc.StockRateFloored, 3),
                 "stock_windows_with_gc", gc.StockHeld, "stock_windows", gc.StockWindows, "ratio", Math.Round(gc.Ratio, 2), "rate_ok", gc.RateOk,
-                "frames_judged", gc.Verdicts.Count, "limit_ms", _stallMs, "backstop_ms", backstop, "frame_number_mismatches", gc.FrameNumberMismatches);
+                "rate_counts", "blocking (GC row in a frame over 50 ms, its record's window)", "all_byz_collections", gc.AllByzCollections, "all_stock_collections", gc.AllStockCollections,
+                "frames_judged", gc.Verdicts.Count, "outside_frames_failed", gc.Verdicts.Count(v => v.OutsideByzantineWindows), "outside_frames_reported", gc.Reported.Count,
+                "art_rows", arts.Count, "limit_ms", _stallMs, "backstop_ms", backstop, "frame_number_mismatches", gc.FrameNumberMismatches);
             foreach (var v in gc.Verdicts)
                 Ev.Bz("counter", v.Outcome == Perf02Outcome.Fail, "topic", "perf02-frame", "window", v.Window, "label", v.Label, "unity_frame", v.UnityFrame, "ms", Math.Round(v.Ms, 1),
                     "after_gc_cost_ms", v.AfterCostMs < 0 ? (object)"-" : Math.Round(v.AfterCostMs, 1), "outcome", v.Outcome.ToString(), "rule", v.Rule, "detail", v.Detail);
             foreach (var line in gc.LongGcFrames) Ev.BzQuiet("counter", "topic", "perf02-gc-frame", "detail", line);
+            foreach (var line in gc.Reported) Ev.BzQuiet("counter", "topic", "perf02-frame-reported", "detail", line);
             return gc;
         }
     }

@@ -23,6 +23,7 @@ namespace ByzantineSelfTest.GuardTests
             Parsing();
             Run153351();
             Run163333();
+            Run172740();
             Branches();
             Console.WriteLine($"Perf02GcTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
@@ -46,15 +47,16 @@ namespace ByzantineSelfTest.GuardTests
 
         private static double Num(object o) => o is double d ? d : Convert.ToDouble(o, CultureInfo.InvariantCulture);
 
-        private static (List<Perf02Frame> Frames, List<Perf02Window> Windows, List<Perf02PhaseRow> Rows, int UnitsRows) Load(string name)
+        private static (List<Perf02Frame> Frames, List<Perf02Window> Windows, List<Perf02PhaseRow> Rows, int UnitsRows, List<Perf02ArtRow> Arts) Load(string name)
         {
             string path = Fixture(name);
             T("fixture " + name + " found", path != null);
-            if (path == null) return (new List<Perf02Frame>(), new List<Perf02Window>(), new List<Perf02PhaseRow>(), 0);
+            if (path == null) return (new List<Perf02Frame>(), new List<Perf02Window>(), new List<Perf02PhaseRow>(), 0, new List<Perf02ArtRow>());
             var root = (Dictionary<string, object>)S2Json.Parse(File.ReadAllText(path));
             var frames = ((List<object>)root["frames"]).Cast<Dictionary<string, object>>().Select(f => new Perf02Frame
             {
                 Frame = (int)Num(f["frame"]), IntervalFrame = (int)Num(f["driver_interval"]), Window = (int)Num(f["window"]), DtMs = Num(f["dt_ms"]), SwMs = Num(f["sw_ms"]),
+                UtcS = Perf02Gc.UtcSeconds((string)f["frame_utc"]),
             }).ToList();
             var windows = ((List<object>)root["placements"]).Cast<Dictionary<string, object>>().Select(w => new Perf02Window
             {
@@ -63,7 +65,9 @@ namespace ByzantineSelfTest.GuardTests
             }).ToList();
             var rows = ((List<object>)root["phase_rows"]).Cast<string>().Select(Perf02Gc.Parse).ToList();
             T("fixture " + name + ": every kept frame-phase row parses", rows.All(r => r != null), $"{rows.Count(r => r == null)} unparsed");
-            return (frames, windows, rows.Where(r => r != null).ToList(), (int)Num(root["units_frame_phase_rows"]));
+            var arts = ((List<object>)root["art_rows"]).Cast<string>().Select(Perf02Gc.ParseArt).ToList();
+            T("fixture " + name + ": every kept art row parses", arts.All(a => a != null));
+            return (frames, windows, rows.Where(r => r != null).ToList(), (int)Num(root["units_frame_phase_rows"]), arts.Where(a => a != null).ToList());
         }
 
         private static void Parsing()
@@ -75,31 +79,39 @@ namespace ByzantineSelfTest.GuardTests
             T("collector-mode is its own stage (never a gc row)", Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-11-27T22:00:00Z event=frame-phase stage=collector-mode frame=1 elapsed_ms=0 mode=Enabled incremental=true slice_ns=3000000 heap_bytes=1").Stage == "collector-mode");
             T("not a frame-phase row: null", Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-11-27T22:00:00Z event=alloc-frame frame=1 elapsed_ms=0") == null && Perf02Gc.Parse(null) == null);
             T("utc with seven fraction digits and with none", Math.Abs(Perf02Gc.UtcSeconds("2026-11-27T22:35:46.1234567Z") - Perf02Gc.UtcSeconds("2026-11-27T22:35:46Z") - 0.1234567) < 1e-6);
+            var art = Perf02Gc.ParseArt("[Info   :Byzantine units] BZSTAT schema=1 kind=counter plugin=ByzantineUnits ver=0.1.77.5+cafbb68e tick=1882 utc=2026-11-27T22:35:07.9381234Z event=art-phase stage=first-use-step unit=Vanguard elapsed_ms=12.3");
+            T("art row: plugin, stage and utc from a full log line", art != null && art.Name == "Units:first-use-step" && Math.Abs(art.UtcS - Perf02Gc.UtcSeconds("2026-11-27T22:35:07.9381234Z")) < 1e-9);
+            T("art row: a non-Byzantine plugin or another event is not an art row", Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=Other utc=2026-11-27T22:00:00Z event=art-phase stage=x") == null
+                && Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-11-27T22:00:00Z event=frame-phase stage=gc frame=1 elapsed_ms=0") == null);
+            var alloc = Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-11-27T22:34:37.5444274Z event=frame-phase stage=alloc-frame frame=7 elapsed_ms=0 alloc_bytes=13844480");
+            T("alloc-frame row: alloc_bytes", alloc != null && alloc.Stage == "alloc-frame" && alloc.AllocBytes == 13844480);
             var f = new Perf02Frame { Frame = 10, UnityFrame = 12 };
             T("a record matches GC rows by Time.frameCount when recorded, else by the harness frame", f.RecordUnityFrame == 12 && new Perf02Frame { Frame = 10 }.RecordUnityFrame == 10);
         }
 
         private static void Run153351()
         {
-            var (frames, windows, rows, unitsRows) = Load("perf02-gc-153351.json");
-            var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150);
+            var (frames, windows, rows, unitsRows, arts) = Load("perf02-gc-153351.json");
+            var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150, arts);
             T("153351: evidence present without a collector-mode row (Units 0.1.77.4)", r.EvidencePresent && r.Evidence.StartsWith("no collector-mode row") && unitsRows == 655, r.Evidence);
             T("153351: 29 collections from 29 gc rows in the placement phase, 3 in frames over 50 ms", r.CollectionsInPhase == 29 && r.GcRowsInPhase == 29 && r.LongGcRows == 3,
                 $"{r.CollectionsInPhase}/{r.GcRowsInPhase}/{r.LongGcRows}");
             T("153351: run GC cost not measurable (no GC-only frame)", r.CostMs < 0 && r.CostText.Contains("not measurable"), r.CostText);
-            T("153351: (2b) 26 in 23.5 s = 1.108/s vs stock 3 in 18.0 s = 0.166/s, ratio 6.67, FAIL", r.ByzCollections == 26 && r.StockCollections == 3 && Math.Abs(r.ByzRate - 1.108) < 0.0005
-                && Math.Abs(r.StockRateFloored - 0.166) < 0.0005 && Math.Abs(r.Ratio - 6.67) < 0.005 && !r.RateOk && r.ByzHeld == 22 && r.StockHeld == 3 && r.ByzWindows == 39 && r.StockWindows == 30, r.RateText);
+            T("153351 (amended 2b): 3 blocking collections in 23.5 s = 0.128/s vs stock 0, floored 0.055/s, ratio 2.31, FAIL", r.ByzCollections == 3 && r.StockCollections == 0 && Math.Abs(r.ByzRate - 0.128) < 0.0005
+                && Math.Abs(r.StockRateFloored - 0.055) < 0.0006 && Math.Abs(r.Ratio - 2.31) < 0.005 && !r.RateOk && r.ByzHeld == 3 && r.StockHeld == 0 && r.ByzWindows == 39 && r.StockWindows == 30, r.RateText);
+            T("153351: the all-collection rates (the 4718166d rule) stay reported: 26 vs 3", r.AllByzCollections == 26 && r.AllStockCollections == 3 && r.AllRateText.Contains("26 = 1.108/s, stock 3 = 0.166/s"), r.AllRateText);
             var v50 = r.Verdicts.FirstOrDefault(v => v.Window == 50);
             var v67 = r.Verdicts.FirstOrDefault(v => v.Window == 67);
             T("153351: #50 Cataphract 132.6 ms INCOMPLETE (2a), cost not measurable", v50 != null && v50.Label == "Cataphract" && Math.Abs(v50.Ms - 132.6) < 0.05 && v50.Outcome == Perf02Outcome.Incomplete && v50.Rule == "(2a)", v50?.ToString() ?? "missing");
             T("153351: #67 Hoplite 111.4 ms FAIL (1), no collection", v67 != null && v67.Label == "Hoplite" && Math.Abs(v67.Ms - 111.4) < 0.05 && v67.Outcome == Perf02Outcome.Fail && v67.Rule == "(1)", v67?.ToString() ?? "missing");
             T("153351: exactly those two frames judged, outcome FAIL", r.Verdicts.Count == 2 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
+            T("153351 (amendment b5b5a5c5): no placement-phase frame outside the Byzantine windows is over 150 ms", r.Verdicts.All(v => !v.OutsideByzantineWindows) && r.Reported.Count == 0, string.Join("; ", r.Reported));
         }
 
         private static void Run163333()
         {
-            var (frames, windows, rows, unitsRows) = Load("perf02-gc-163333.json");
-            var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150);
+            var (frames, windows, rows, unitsRows, arts) = Load("perf02-gc-163333.json");
+            var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150, arts);
             T("163333: evidence present (709 ByzantineUnits frame-phase rows)", r.EvidencePresent && unitsRows == 709, r.Evidence);
             T("163333: 26 collections from 25 gc rows in the placement phase, 6 in frames over 50 ms", r.CollectionsInPhase == 26 && r.GcRowsInPhase == 25 && r.LongGcRows == 6,
                 $"{r.CollectionsInPhase}/{r.GcRowsInPhase}/{r.LongGcRows}");
@@ -107,13 +119,36 @@ namespace ByzantineSelfTest.GuardTests
                 && r.LongGcFrames.Any(l => l.StartsWith("frame 8309 window 49 89.2 ms") && l.EndsWith("none (GC-only)")), r.CostText);
             T("163333: frame 5641 (between windows) is a long GC frame with Units driver-refresh, not judged", r.LongGcFrames.Any(l => l.StartsWith("frame 5641 window -1 178.8 ms") && l.Contains("Units:driver-refresh 30.4")),
                 string.Join(" | ", r.LongGcFrames));
-            T("163333: (2b) 20 in 23.5 s = 0.852/s vs stock 3 in 18.1 s = 0.166/s, ratio 5.13, FAIL", r.ByzCollections == 20 && r.StockCollections == 3 && Math.Abs(r.ByzRate - 0.852) < 0.0005
-                && Math.Abs(r.StockRateFloored - 0.166) < 0.0005 && Math.Abs(r.Ratio - 5.13) < 0.005 && !r.RateOk && r.ByzHeld == 18 && r.StockHeld == 3, r.RateText);
-            var v42 = r.Verdicts.FirstOrDefault(v => v.Window == 42);
-            T("163333: #42 Sentinel 146.1 ms -> 56.9 ms after the cost passes (2a) and (3) but FAILs (2b)", v42 != null && v42.Label == "Sentinel" && Math.Abs(v42.Ms - 146.1) < 0.05
-                && Math.Abs(v42.AfterCostMs - 56.9) < 0.05 && v42.Outcome == Perf02Outcome.Fail && v42.Rule == "(2b)", v42?.ToString() ?? "missing");
-            T("163333: only #42 judged, outcome FAIL", r.Verdicts.Count == 1 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
-            T("163333: the reference's (2b) line is reproduced", r.RateText == "(2b) Byzantine windows 20 collections in 23.5 s = 0.852/s (18/39 windows); stock 3 in 18.1 s = 0.166/s, floored 0.166/s (3/30 windows): ratio 5.13, limit 2 -> FAIL", r.RateText);
+            T("163333 (amended 2b): 5 blocking collections = 0.213/s vs floored 0.055/s, ratio 3.85, FAIL", r.ByzCollections == 5 && r.StockCollections == 0 && Math.Abs(r.ByzRate - 0.213) < 0.0005
+                && Math.Abs(r.StockRateFloored - 0.055) < 0.0006 && Math.Abs(r.Ratio - 3.85) < 0.005 && !r.RateOk && r.ByzHeld == 5 && r.StockHeld == 0 && r.AllByzCollections == 20 && r.AllStockCollections == 3, r.RateText);
+            var v42 = r.Verdicts.FirstOrDefault(v => v.Window == 42 && !v.OutsideByzantineWindows);
+            T("163333: #42 Sentinel 146.1 ms -> 56.9 ms after the cost passes (2a) and (3) but FAILs (2b) at 3.85x", v42 != null && v42.Label == "Sentinel" && Math.Abs(v42.Ms - 146.1) < 0.05
+                && Math.Abs(v42.AfterCostMs - 56.9) < 0.05 && v42.Outcome == Perf02Outcome.Fail && v42.Rule == "(2b)" && v42.Detail.EndsWith("window GC rate 3.85x stock"), v42?.ToString() ?? "missing");
+            var v5641 = r.Verdicts.FirstOrDefault(v => v.OutsideByzantineWindows);
+            T("163333 (amendment b5b5a5c5): frame 5641 between windows, 178.8 ms, FAIL (3) with our rows named as in the dry run",
+                v5641 != null && v5641.UnityFrame == 5641 && v5641.Label == "between windows" && Math.Abs(v5641.Ms - 178.8) < 0.05 && v5641.Outcome == Perf02Outcome.Fail && v5641.Rule == "(3)"
+                && v5641.Detail.Contains("our rows: Preview:driver-menu 4.5, Units:driver-refresh 30.4, TeamHeraldry:capture, Units:capture, Units:context, Units:first-use-step"), v5641?.ToString() ?? "missing");   // the dry run prints the first six
+            T("163333: #42 and frame 5641 judged, outcome FAIL", r.Verdicts.Count == 2 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
+            T("163333: the reference's (2b) line is reproduced", r.RateText == "(2b) Byzantine windows 5 blocking collections in 23.5 s = 0.213/s (5/39 windows); stock 0 in 18.1 s = 0.000/s, floored 0.055/s (0/30 windows): ratio 3.85, limit 2 -> FAIL", r.RateText);
+        }
+
+        /// <summary>run-20261127-172740 (Units 0.1.77.6 with the collector-mode row): the vector of the amended (2b).</summary>
+        private static void Run172740()
+        {
+            var (frames, windows, rows, unitsRows, arts) = Load("perf02-gc-172740.json");
+            var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150, arts);
+            T("172740: collector-mode evidence (incremental GC)", r.Evidence == "collector-mode mode=Enabled incremental=true slice_ns=3000000 heap_bytes=307085312" && unitsRows == 732, r.Evidence);
+            T("172740: 17 collections from 17 gc rows in the placement phase, 3 in frames over 50 ms", r.CollectionsInPhase == 17 && r.GcRowsInPhase == 17 && r.LongGcRows == 3, $"{r.CollectionsInPhase}/{r.GcRowsInPhase}/{r.LongGcRows}");
+            T("172740: run GC cost 52.5 ms from one GC-only frame (10032, window 60)", Math.Abs(r.CostMs - 52.5) < 0.05 && r.CostFrames == 1
+                && r.LongGcFrames.Any(l => l.StartsWith("frame 10032 window 60 52.5 ms") && l.EndsWith("none (GC-only)")), r.CostText);
+            T("172740: the reference's amended (2b) line: 2 blocking in 23.5 s = 0.085/s vs floored 0.055/s, 1.54x PASS",
+                r.RateText == "(2b) Byzantine windows 2 blocking collections in 23.5 s = 0.085/s (2/39 windows); stock 0 in 18.1 s = 0.000/s, floored 0.055/s (0/30 windows): ratio 1.54, limit 2 -> PASS" && r.RateOk, r.RateText);
+            var v49 = r.Verdicts.FirstOrDefault(v => v.Window == 49 && !v.OutsideByzantineWindows);
+            T("172740: #49 Cataphract 108.7 ms FAIL (1), no collection", v49 != null && v49.Label == "Cataphract" && Math.Abs(v49.Ms - 108.7) < 0.05 && v49.Outcome == Perf02Outcome.Fail && v49.Rule == "(1)", v49?.ToString() ?? "missing");
+            var v5627 = r.Verdicts.FirstOrDefault(v => v.OutsideByzantineWindows);
+            T("172740: frame 5627 between windows 243.1 ms FAIL (3) with Preview driver-menu and hook-covered", v5627 != null && v5627.UnityFrame == 5627 && Math.Abs(v5627.Ms - 243.1) < 0.05
+                && v5627.Rule == "(3)" && v5627.Detail.EndsWith("our rows: Preview:driver-menu 4.5, Preview:hook-covered 4.4"), v5627?.ToString() ?? "missing");
+            T("172740: exactly those two frames judged, outcome FAIL", r.Verdicts.Count == 2 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
         }
 
         private static Perf02PhaseRow Gc(int frame, double utc, int gen2 = 1) => new Perf02PhaseRow { Plugin = "ByzantineUnits", Stage = "gc", Frame = frame, UtcS = utc, Gen2 = gen2, HeapBytes = 1 << 30 };
@@ -174,6 +209,38 @@ namespace ByzantineSelfTest.GuardTests
             var erroring = new List<Perf02Window>(windows) { new Perf02Window { Index = 3, Label = "Cataphract", Group = "units", StartS = 30, WindowS = 10, Error = true } };
             var withErr = Perf02Gc.Evaluate(new List<Perf02Frame>(frames) { new Perf02Frame { Frame = 401, Window = 3, DtMs = 300, SwMs = 300 } }, erroring, rows, 100, 150);
             T("branches: a window with a placement error is not judged and not in the rates", withErr.Verdicts.All(v => v.Window != 3) && withErr.ByzWindows == 2);
+            // Amendment b5b5a5c5: placement-phase frames over 150 ms outside the Byzantine windows.
+            var outside = new List<Perf02Frame>
+            {
+                new Perf02Frame { Frame = 151, Window = 0, DtMs = 160, SwMs = 160, UtcS = 5 },     // stock window, our alloc-frame row -> FAIL (3)
+                new Perf02Frame { Frame = 251, Window = -1, DtMs = 170, SwMs = 170, UtcS = 20 },   // between windows, an art row inside -> FAIL (3)
+                new Perf02Frame { Frame = 252, Window = -1, DtMs = 155, SwMs = 155, UtcS = 21 },   // between windows, none of our rows -> reported
+                new Perf02Frame { Frame = 900, Window = -1, DtMs = 400, SwMs = 400, UtcS = 99 },   // after the placement phase -> ignored
+                new Perf02Frame { Frame = 252 + 1000, Window = -1, DtMs = 140, SwMs = 140, UtcS = 22 }, // under the backstop -> ignored
+            };
+            var outsideRows = new List<Perf02PhaseRow> { Gc(101, 1), new Perf02PhaseRow { Plugin = "ByzantineUnits", Stage = "alloc-frame", Frame = 151, UtcS = 5, AllocBytes = 32813056 } };
+            var outsideArts = new List<Perf02ArtRow> { new Perf02ArtRow { Plugin = "ByzantineTeamHeraldry", Stage = "capture", UtcS = 19.9 }, new Perf02ArtRow { Plugin = "ByzantineUnits", Stage = "capture", UtcS = 20.5 } };
+            var ob = Perf02Gc.Evaluate(outside, windows, outsideRows, 100, 150, outsideArts);
+            var stockFrame = ob.Verdicts.FirstOrDefault(v => v.UnityFrame == 150);
+            var betweenFrame = ob.Verdicts.FirstOrDefault(v => v.UnityFrame == 250);
+            T("backstop: a stock-window frame over 150 ms with our alloc-frame row (assigned to F-1) FAILs (3)", stockFrame != null && stockFrame.Rule == "(3)" && stockFrame.OutsideByzantineWindows
+                && stockFrame.Label == "window 0 (Archer, stock)" && stockFrame.Detail.Contains("Units:alloc-frame 31 MiB"), stockFrame?.ToString() ?? "missing");
+            T("backstop: a between-window frame FAILs (3) on an art row inside its interval only", betweenFrame != null && betweenFrame.Detail.EndsWith("our rows: TeamHeraldry:capture")
+                && betweenFrame.Label == "between windows", betweenFrame?.ToString() ?? "missing");
+            T("backstop: a frame over 150 ms without our rows is reported, not counted", ob.Reported.Count == 1 && ob.Reported[0].StartsWith("frame 251 between windows 155.0 ms: reported, not counted"), string.Join("; ", ob.Reported));
+            T("backstop: frames after the placement phase or under 150 ms are ignored", ob.Verdicts.Count == 2 && ob.Outcome == Perf02Outcome.Fail, string.Join("; ", ob.Verdicts));
+            var obNoEvidence = Perf02Gc.Evaluate(outside, windows, new List<Perf02PhaseRow>(), 100, 150, outsideArts);
+            T("backstop: also judged without GC evidence (art rows alone)", obNoEvidence.Verdicts.Count(v => v.OutsideByzantineWindows) == 1 && obNoEvidence.Outcome == Perf02Outcome.Fail);
+            // Amended (2b): a GC row with no long-frame record (a collection inside a frame under 50 ms) is not counted, and
+            // a counted one is in its record's window even when its utc fell in another window.
+            var blockingRows = new List<Perf02PhaseRow> { Gc(101, 1), Gc(201, 11), Work(200, 30), Gc(301, 21), Work(300, 10), Gc(555, 12, 7), Gc(202, 5) };
+            var blocking = Perf02Gc.Evaluate(frames, windows, blockingRows, 100, 150);
+            T("amended 2b: a collection in a short frame is reported in the all-collection count only", blocking.ByzCollections == 2 + 0 + 1 && blocking.AllByzCollections == 2 + 7 + 0 + 0,
+                $"blocking {blocking.ByzCollections}, all {blocking.AllByzCollections}");
+            T("amended 2b: a blocking collection counts in its record's window (frame 202 in window 1, utc in the stock window)",
+                blocking.StockCollections == 1 && blocking.AllStockCollections == 2 && blocking.ByzHeld == 2, $"{blocking.StockCollections}/{blocking.AllStockCollections}/{blocking.ByzHeld}");
+            var tab = Perf02Gc.Evaluate(frames, windows, new List<Perf02PhaseRow> { Gc(101, 1), Gc(201, 11), new Perf02PhaseRow { Plugin = "ByzantineUnits", Stage = "tab-click", Frame = 200, ElapsedMs = 20 }, Gc(301, 21), Work(300, 10) }, 100, 150);
+            T("Units 0.1.77.7 tab-click rows are our work (frame 201 not GC-only)", tab.CostMs == 60 && tab.CostFrames == 1);
             var mismatch = Perf02Gc.Evaluate(new List<Perf02Frame> { new Perf02Frame { Frame = 101, UnityFrame = 103, Window = 0, DtMs = 60, SwMs = 60 } }, windows, new List<Perf02PhaseRow> { Gc(103, 1) }, 100, 150);
             T("branches: a harness frame that differs from Time.frameCount is counted and matched by Time.frameCount", mismatch.FrameNumberMismatches == 1 && mismatch.LongGcRows == 1 && mismatch.CostMs == 60);
         }

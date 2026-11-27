@@ -181,7 +181,14 @@ Known issues: an Error/Fatal record listed in committed `known_issues.json` (ord
     `runtime/units/recipes/0.1.77.6-perf02e/README.md` "Exact definitions for the S1 check"):
     (1) a Byzantine window frame without a collection is at most the limit; (2) a frame holding a collection passes
     when (a) it is at most the limit after the run's own GC cost and (b) the Byzantine window GC rate is at most 2x
-    the stock rate; (3) no Byzantine window frame over 150 ms. Inputs: every long frame (each record carries
+    the stock rate; (3) no Byzantine window frame over 150 ms, and (amendment b5b5a5c5, 0.1.22) no other frame of the
+    placement phase (stock windows, between windows) over 150 ms that holds any of our rows: work rows of its
+    interval, ByzantineUnits `alloc-frame` rows (written at frame F for growth during F-1) and `event=art-phase` rows of
+    a `Byzantine*` plugin whose utc lies in [frame_utc - frame length, frame_utc]; such a frame without our rows is
+    reported (`topic=perf02-frame-reported`), not counted. (2b) as amended (c1bc06060, 0.1.22; the collector-mode row
+    of run-20261127-172740 showed `incremental=true`): only blocking collections count, a GC row matched to a long-frame
+    record (over 50 ms), in that record's window; the all-collection rates are reported for reference. Units 0.1.77.7's
+    `tab-click` and `tab-native` rows are work rows. Inputs: every long frame (each record carries
     `unity_frame`, Time.frameCount, which the ByzantineUnits/ByzantinePreview `event=frame-phase` rows are matched by:
     a `stage=gc` row of frame F reports collections during frame F-1, the record taken at F), every placement window
     (a GC row's window by its utc inside `[start_utc, start_utc + window_s]`) and the frame-phase rows of the
@@ -194,8 +201,8 @@ Known issues: an Error/Fatal record listed in committed `known_issues.json` (ord
     after the cost FAIL (2a); rate over 2x FAIL (2b); else PASS (2). Without ByzantineUnits frame-phase rows (Units
     absent, older than 0.1.77.4, not loaded) the GC parts are INCOMPLETE and frames over the limit are judged by (1)
     alone: never PASS. Records: BZSTAT `topic=perf02-gc` (evidence, cost, both rates), `topic=perf02-frame` per
-    judged frame, `topic=perf02-gc-frame` per long frame holding a collection. GuardTests reproduce the reference
-    dry run's verdicts on run-20261127-153351 and -163333 (fixtures in `GuardTests/fixtures`).
+    judged frame, `topic=perf02-gc-frame` per long frame holding a collection. GuardTests reproduce the amended
+    reference dry run's verdicts on run-20261127-153351, -163333 and -172740 (fixtures in `GuardTests/fixtures`).
     Before the first placement S1 waits (at most 45 s) for Landscape themes' deferred art load when that plugin is
     loaded (its LPD snapshot line with `loading=0 art_loaded=1`): the load starts 6-8 s after the editor map, holds
     the main thread about 7 s (ground atlas, 4144 tree frames, olive frames), and fell inside the stock Crossbowman
