@@ -18,6 +18,7 @@ All tools are offline. None of them starts the game.
 | Before a BepInEx update | `py -3 tools/abi/check_candidate_bepinex.py --game <game> --candidate-core <staged BepInEx/core>`; any NEW line blocks it |
 | Before and after any plugin install | your installer runs `AbiCheck --native` on the whole install (install_abi_migration.py does, and rolls back a newly BROKEN assembly) |
 | What is installed right now | `AbiTests plugin-graph --game <game>` (GUID, version, SHA-256, path, dependencies) and `py -3 tools/game_install/install_lock.py status --game <game>` (the journal) |
+| Before staging a bundle that replaces a plugin DLL | `py -3 tools/abi/find_dependency_pins.py --game <game> --dll <each replaced DLL>`: every hit is a dependent that pins that exact hash (CataphractTest pins Units) and must be requalified in the same bundle |
 | An installed plugin no longer links and its exact source cannot be rebuilt | `AbiMigrate` -> `AbiMigrateVerify` -> `install_abi_migration.py` (bundle) |
 
 ## Tools

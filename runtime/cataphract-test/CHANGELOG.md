@@ -10,6 +10,15 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
+## 0.1.1.1 (2026-11-27, Units 0.1.77.1 dependency binding, staged, not installed)
+
+Requalify the installed 0.1.1 (source 23010213) for ByzantineUnits 0.1.77.1 (PERF-02 page prefetch), built on side
+branch `claude/cataphract-01111-units-binding-20261127` (f5c59e5f); main's source is unchanged. The art banks bind
+`units.sha256` into their closed source inventory, so the pin file stays at 0.1.77 and no art or metadata file
+changes; `UnitsBridge` accepts exactly one more Units DLL when the file pin is 0.1.77: the requalified 0.1.77.1
+(`9b16af35`). Every Units member this plugin references or binds by name is unchanged between the two; any other
+Units build is still refused. Evidence: `units-binding-0.1.77.1/README.md`.
+
 ## 0.1.1 (2026-11-03, candidate; offline qualified)
 
 Add lazy BC7 DDS pages with checks bound to the accepted first-test source,

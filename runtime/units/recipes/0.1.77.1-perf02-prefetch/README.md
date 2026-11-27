@@ -88,3 +88,11 @@ Estimated S1 frames (observed frame minus that frame's Unity-thread read+hash, u
 The windows that depend on tag-time prefetch have only the time between the placement call and the first draw;
 the next S1's `prefetch-take` rows show how much was hidden. Not covered offline: DeferredArt's index and the
 arm/tag triggers in game, Mono timing, GPU upload.
+
+## Bundle 2 (2026-11-27): with CataphractTest 0.1.1.1
+
+The first bundle installed cleanly but G0 run-20261127-134657 failed: CataphractTest 0.1.1 pins the exact Units
+0.1.77 hash and refused 0.1.77.1. The replacement bundle `_work/perf02-20261127/bundle-combined` carries the same
+Units and Preview rows plus CataphractTest 0.1.1.1 (DLL `B2E48C96...` replaces `E50623DF...`), requalified in
+`runtime/cataphract-test/units-binding-0.1.77.1/`. `tools/abi/find_dependency_pins.py` finds no other installed
+file pinning the Units or Preview hashes.

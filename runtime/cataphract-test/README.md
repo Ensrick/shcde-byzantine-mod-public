@@ -47,6 +47,17 @@ cohorts: fresh immutable records and snapshot behavior are retained. No real
 Unity destruction/fake-null, Full-variant, shipping-net481 performance, startup,
 installation or live-game acceptance is established by this fixture.
 
+## Units requalification (0.1.1.1, 2026-11-27)
+
+`UnitsBridge` refuses any Units DLL whose SHA-256 differs from `art*/units.sha256` (G0 run-20261127-134657 refused
+Units 0.1.77.1 this way). That file cannot be re-pinned as data: `CatDdsBank` folds its hash into the compiled
+`SourceInventory` check. 0.1.1.1 (side branch `claude/cataphract-01111-units-binding-20261127`, from the installed
+23010213) therefore accepts exactly Units 0.1.77.1 (`9b16af35`) besides the pinned 0.1.77 (`442ae56e`), after
+`units-binding-0.1.77.1/` proved every referenced and reflected Units member identical and ran the actual bridge
+against both DLLs and an unqualified control. A future Units change needs the same check and a new accepted hash in
+the same bundle; the next CataphractTest built from main must carry this acceptance or re-pin. Find dependents with
+`py -3 tools/abi/find_dependency_pins.py --game <game> --dll <each replaced DLL>`.
+
 ## Reproduce and install
 
 1. Commit the runtime sources. Run `release.py qualify --ref <commit> --out

@@ -1,0 +1,45 @@
+CataphractTest b2e48c961d15bda14795f1f9418de8253de9a7baa147fcf24cc365743c68917e; Units old 442ae56e0193f7a4135a7db54bdba8b708d5743e4c092edd47af9d4214e96554; new 9b16af35c0ed502c2a701498ec104ce2311a9723b32cec49743023580e359f56
+compile-time references into ByzantineUnits: 1 types (ByzantineUnits.UnitVariant), 1 members
+Units methods changed: 10; added: 26
+  changed System.Byte[] ByzantineTroopDds.DdsTexture::ReadVerified(System.String,System.String,System.Int32,System.Int32)
+  changed ByzantineUnits.FrameArt ByzantineStartupArt.DeferredArt::Create(ByzantineStartupArt.PageSpec,ByzantineStartupArt.FrameSpec)
+  changed System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)
+  changed System.Void ByzantineStartupArt.DeferredArt::.cctor()
+  changed System.Boolean ByzantineUnits.UnitPlacement::TryTagPaidReservation(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,ByzantineUnits.UnitVariant)
+  changed System.Void ByzantineUnits.UnitPlacement::Arm(ByzantineUnits.UnitVariant,System.Action)
+  changed System.Void ByzantineUnits.UnitPlacement::<InstallHooks>b__#_0(SHCDESE.EventAPI.Units.UnitCreateEventArgs)
+  changed System.Void ByzantineUnits.UnitsPlugin::Awake()
+  changed System.Void ByzantineUnits.UnitSprites::Install(BepInEx.Logging.ManualLogSource,System.Collections.Generic.IEnumerable`1<ByzantineUnits.VariantArt>,ByzantineUnits.UnitPlacement,ByzantineUnits.VariantArt[],ByzantineUnits.VariantArt[],ByzantineUnits.VariantArt[])
+  changed System.Void ByzantineUnits.UnitSprites::.cctor()
+  added System.Byte[] ByzantineTroopDds.DdsTexture::ReadCore(System.String,System.String,System.Int32,System.Int32,System.Boolean)
+  added System.Void ByzantineTroopDds.DdsTexture::Prefetch(System.String,System.String,System.Int32,System.Int32,System.Boolean)
+  added ByzantineTroopDds.DdsPrefetch/Statistics ByzantineTroopDds.DdsTexture::GetPrefetchStatistics()
+  added System.String ByzantineTroopDds.DdsPrefetch::KeyOf(System.String,System.String,System.Int32,System.Int32)
+  added System.Void ByzantineTroopDds.DdsPrefetch::Request(System.String,System.String,System.Int32,System.Int32,System.Boolean)
+  added System.Boolean ByzantineTroopDds.DdsPrefetch::TryTake(System.String,System.String,System.Int32,System.Int32,System.Byte[]&,System.Double&)
+  added ByzantineTroopDds.DdsPrefetch/Statistics ByzantineTroopDds.DdsPrefetch::Snapshot()
+  added System.Void ByzantineTroopDds.DdsPrefetch::Expire()
+  added System.Void ByzantineTroopDds.DdsPrefetch::EnsureWorkers()
+  added System.Void ByzantineTroopDds.DdsPrefetch::Work()
+  added System.Void ByzantineTroopDds.DdsPrefetch::.cctor()
+  added System.Void ByzantineTroopDds.DdsPrefetch/Statistics::.ctor()
+  added System.Void ByzantineTroopDds.DdsPrefetch/Entry::.ctor()
+  added System.Int32 ByzantineStartupArt.DeferredArt::PageNumber(System.String)
+  added System.String ByzantineStartupArt.DeferredArt::ContextOf(ByzantineUnits.FrameArt)
+  added System.Int32 ByzantineStartupArt.DeferredArt::Prefetch(System.String,System.Int32[])
+  added System.Int32 ByzantineUnits.UnitPlacement::PeekVanguardBank(System.Int32)
+  added System.Void ByzantineUnits.UnitSprites::IndexContexts(System.Collections.Generic.IEnumerable`1<ByzantineUnits.VariantArt>)
+  added System.Void ByzantineUnits.UnitSprites::Prefetch(ByzantineUnits.VariantArt)
+  added System.Void ByzantineUnits.UnitSprites::PrefetchFault(System.Exception)
+  added System.Void ByzantineUnits.UnitSprites::PrefetchArmed(ByzantineUnits.UnitVariant)
+  added System.Void ByzantineUnits.UnitSprites::PrefetchTagged(ByzantineUnits.UnitVariant,System.Int32,System.Int32)
+  added System.Boolean ByzantineUnits.UnitSprites/<>c::<IndexContexts>b__10_0(ByzantineUnits.FrameArt)
+  added System.Boolean ByzantineUnits.UnitSprites/<>c::<IndexContexts>b__10_1(ByzantineUnits.FrameArt)
+  added System.Boolean ByzantineUnits.VanguardShapeState::TryPeekNext(System.Int32,System.Int32&)
+  added System.Boolean ByzantineUnits.VanguardShieldState::TryPeekNext(System.Int32,System.Int32&)
+  [bridge] constructed against units-0.1.77.1/ByzantineUnits.dll (9b16af35) with pin 442ae56e: contract accepted
+  [bridge] constructed against ByzantineUnits/ByzantineUnits.dll (442ae56e) with pin 442ae56e: contract accepted
+  [bridge] refused with pin 442ae56e: InvalidDataException: Cataphract bridge: installed Units hash changed; requalification required.
+  [bridge] refused with pin 00000000: InvalidDataException: Cataphract bridge: installed Units hash changed; requalification required.
+  [bridge] refused with pin 00000000: InvalidDataException: Cataphract bridge: installed Units hash changed; requalification required.
+PASS 22 checks passed, 0 failed
