@@ -1,5 +1,21 @@
 # Byzantine mod: current in-game status
 
+## Evening installs - 2026-11-27 14:12 (silent G0 run-20261127-141408 OVERALL PASS)
+
+| Change | What it does | Evidence |
+| --- | --- | --- |
+| ByzantineUnits **0.1.77.1**, ByzantinePreview **0.1.18.2** | PERF-02 attempt: art pages are read and hashed off the main thread before first placement (59 `prefetch-take result=ok` rows in S1) | S1 run-20261127-141859 still FAILS PERF-02: 7 first placements with one frame of 138-182 ms; the remaining cost is texture upload / sprite creation (being attributed) |
+| CataphractTest **0.1.1.1** | Accepts Units 0.1.77 and exactly 0.1.77.1 (every Units member it binds proven identical); art files unchanged | `[CAT_TEST] loaded version=0.1.1.1 dependency-contract=accepted` |
+| ByzantineArmorerUI **0.2.6**, Medium goods **0.1.3** | Medium economy can later move to APIShared shared storage; with the flag off (default) it runs the same private path as 0.2.5 | `owner=private reason=flag-off`; all Medium/Goods ready lines present, no errors |
+
+**S5 stress with real battles** (run-20261127-142829, harness 0.1.17, 2 computer lords): 19 PASS,
+0 FAIL. At the 500-unit step, 464 spawned units all came alive, fought (231 melee and 77 arrow
+kills, every one of the 300 deaths attributed), and the game tick stayed at p99 28 ms / max 39 ms
+during the battle; both computer lords ran their economy and recruited. The 2,000-unit step did not
+start because the run projected too little free RAM (5.7 GiB free at the time); margins are being
+calibrated from measured data (0.11 MiB per unit). Animals 0.2.3.3 kept `mode=SinglePlayer
+balance=on` inside the running skirmish.
+
 ## Afternoon installs — 2026-11-27 (all verified by silent G0)
 
 | Change | What it does | G0 |
