@@ -29,6 +29,9 @@ namespace ByzantineSelfTest
         // Frame remains this driver's current Update count, not Unity frameCount.
         // The measured interval belongs to the preceding driver callback.
         public int IntervalFrame;
+        // Time.frameCount at this Update (0.1.21): the BZSTAT frame-phase rows of Units/Preview carry Unity frame numbers,
+        // and the PERF-02 GC acceptance matches them by it instead of assuming Frame == Time.frameCount.
+        public int UnityFrame = -1;
         public string ClockDomain;
         public long ClockFrequency, IntervalStartTimestamp, IntervalEndTimestamp, PreviousLateUpdateTimestamp;
         public int IntervalStartThreadId, IntervalEndThreadId, PreviousLateUpdateThreadId;
@@ -98,7 +101,7 @@ namespace ByzantineSelfTest
             if (_frame > 1 && (dt > LongFrameMs || sw > LongFrameMs))
             {
                 var r = new FrameRecord {
-                    Frame = _frame, Utc = Evidence.Utc(), DeltaMs = dt, StopwatchMs = sw, ScriptMs = _lastScriptMs, Window = _lastWindow,
+                    Frame = _frame, UnityFrame = Time.frameCount, Utc = Evidence.Utc(), DeltaMs = dt, StopwatchMs = sw, ScriptMs = _lastScriptMs, Window = _lastWindow,
                     IntervalFrame = _frame - 1, ClockDomain = "stopwatch-gettimestamp", ClockFrequency = Stopwatch.Frequency,
                     IntervalStartTimestamp = previousUpdate, IntervalEndTimestamp = now,
                     IntervalStartThreadId = previousThreadId, IntervalEndThreadId = threadId,

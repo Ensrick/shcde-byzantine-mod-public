@@ -172,12 +172,30 @@ Known issues: an Error/Fatal record listed in committed `known_issues.json` (ord
     RosterBalance `[General] Enabled` or `[Profile] Health` is off). Per roster key, the live carrier default must
     equal the profile's `NativeHp`; otherwise the writer's own ratio (`default x Hp / NativeHp`) lands on an
     unapproved value, and that is a FAIL.
-  - **PERF-02** (`-StallMs`, default 100 ms, the PERF-02 acceptance proposal and CONVENTIONS 9.8): PASS only when
-    every Byzantine kind's art path demonstrably ran (pages or sprites realized in its windows, or a unit drawn),
-    no Byzantine window has a call or frame over the limit, and the stock baseline is under it. Over-limit
-    Byzantine windows FAIL; a stock baseline itself over the limit makes the check SKIP (inconclusive) unless a
-    Byzantine window exceeds it by more than the limit (FAIL). The worst stock and Byzantine windows are printed
-    side by side.
+  - **PERF-02** (`-StallMs`, default 100 ms, CONVENTIONS 9.8): PASS only when every Byzantine kind's art path
+    demonstrably ran (pages or sprites realized in its windows, or a unit drawn), no Byzantine placement call is over
+    the limit, every Byzantine window frame passes the accepted frame rule below, and the stock baseline is under the
+    limit. A stock baseline itself over the limit makes the check SKIP (inconclusive) unless a Byzantine window
+    exceeds it by more than the limit (FAIL). The worst stock and Byzantine windows are printed side by side.
+    Accepted frame rule (lead, 2026-11-27; since 0.1.21; `Perf02GcAcceptance.cs`, definitions in
+    `runtime/units/recipes/0.1.77.6-perf02e/README.md` "Exact definitions for the S1 check"):
+    (1) a Byzantine window frame without a collection is at most the limit; (2) a frame holding a collection passes
+    when (a) it is at most the limit after the run's own GC cost and (b) the Byzantine window GC rate is at most 2x
+    the stock rate; (3) no Byzantine window frame over 150 ms. Inputs: every long frame (each record carries
+    `unity_frame`, Time.frameCount, which the ByzantineUnits/ByzantinePreview `event=frame-phase` rows are matched by:
+    a `stage=gc` row of frame F reports collections during frame F-1, the record taken at F), every placement window
+    (a GC row's window by its utc inside `[start_utc, start_utc + window_s]`) and the frame-phase rows of the
+    uncapped harness log capture (the disk log when the capture is capped). Our work in a frame = `driver-panel`,
+    `driver-refresh`, `driver-late`, `driver-menu`, `hook-covered` (by its `paint_frame`), `place-call`,
+    `place-native` rows of 2 ms or more. Run GC cost = median frame length of the GC-only long frames between the
+    first window open and the last close; none: such a frame is INCOMPLETE. (2b) = gen2 collections per window-second
+    in Byzantine against stock windows, the stock count floored at one. Verdict per Byzantine window frame over the
+    limit, in order: over 150 ms FAIL (3); no collection FAIL (1); cost not measurable INCOMPLETE; over the limit
+    after the cost FAIL (2a); rate over 2x FAIL (2b); else PASS (2). Without ByzantineUnits frame-phase rows (Units
+    absent, older than 0.1.77.4, not loaded) the GC parts are INCOMPLETE and frames over the limit are judged by (1)
+    alone: never PASS. Records: BZSTAT `topic=perf02-gc` (evidence, cost, both rates), `topic=perf02-frame` per
+    judged frame, `topic=perf02-gc-frame` per long frame holding a collection. GuardTests reproduce the reference
+    dry run's verdicts on run-20261127-153351 and -163333 (fixtures in `GuardTests/fixtures`).
     Before the first placement S1 waits (at most 45 s) for Landscape themes' deferred art load when that plugin is
     loaded (its LPD snapshot line with `loading=0 art_loaded=1`): the load starts 6-8 s after the editor map, holds
     the main thread about 7 s (ground atlas, 4144 tree frames, olive frames), and fell inside the stock Crossbowman

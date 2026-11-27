@@ -91,5 +91,5 @@ namespace UnityEngine
         public GameObject(string name) { }
         public T AddComponent<T>() { return (T)System.Activator.CreateInstance(typeof(T),true); }
     }
-    public static class Time { public static float unscaledDeltaTime; }
+    public static class Time { public static float unscaledDeltaTime; public static int frameCount; }
 }

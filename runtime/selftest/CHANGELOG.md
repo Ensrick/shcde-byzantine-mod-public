@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.21 S1 PERF-02: the accepted frame rule with GC attribution (2026-11-27)
+
+- The lead accepted the PERF-02 rule proposed in `runtime/units/recipes/0.1.77.6-perf02e/README.md` (commit
+  4718166d): (1) a Byzantine window frame without a collection at most 100 ms; (2) a frame holding one passes when
+  (a) it is at most 100 ms after the run's GC cost and (b) the Byzantine window GC rate is at most 2x stock; (3) no
+  frame over 150 ms. New pure `Perf02GcAcceptance.cs` implements the exact definitions handed over by startup-perf;
+  `ScenarioS1.Perf02` now judges window frames by it, while the placement call limit and the stock-baseline rules
+  stay as they were. Missing GC evidence never passes.
+- Long-frame records carry `UnityFrame` (Time.frameCount), emitted as `unity_frame`; GC rows are matched by it instead
+  of assuming the harness frame equals Time.frameCount (it does in current runs).
+- GuardTests: new Perf02GcTests (43 cases) reproduce the reference dry run on the inputs of run-20261127-153351 (#50
+  INCOMPLETE (2a), #67 FAIL (1), (2b) 1.108/s vs 0.166/s, 6.67x) and run-20261127-163333 (GC cost 89.2 ms from
+  frame 8309; #42 146.1 -> 56.9 ms, FAIL (2b) at 0.852/s vs 0.166/s, 5.13x), plus every rule branch;
+  DriverIntervalTests 45 (Time.frameCount recorded). All 1279 PASS.
+
 ## Runner: S4 admission from measured S4 peaks (2026-11-27; harness DLL still 0.1.20)
 
 - S4 kept refusing ("S4 profile: available 8.9 GiB; requires 11.00 GiB = resident budget 4.00 + reserve 7.00") while

@@ -56,7 +56,8 @@ namespace ByzantineSelfTest.GuardTests
                 Set("_lastUpdate",long.MaxValue);Invoke(driver,"Update");Check(!SelfTestDriver.AllFrames().Last().IntervalClockValid,"backward seeded interval is explicitly invalid");
                 Reset();Set("_frame",1);Set("_lastUpdate",Stopwatch.GetTimestamp());Set("_lastUpdateThreadId",thread);UnityEngine.Time.unscaledDeltaTime=0;
                 // Force the maintained dt threshold, never a machine-speed assertion.
-                UnityEngine.Time.unscaledDeltaTime=0.051f;Invoke(driver,"Update");Check(SelfTestDriver.AllFrames().Count==1,"existing Unity delta threshold still controls record emission");
+                UnityEngine.Time.unscaledDeltaTime=0.051f;UnityEngine.Time.frameCount=7372;Invoke(driver,"Update");Check(SelfTestDriver.AllFrames().Count==1,"existing Unity delta threshold still controls record emission");
+                Check(SelfTestDriver.AllFrames().Single().UnityFrame==7372&&SelfTestDriver.AllFrames().Single().Frame==2,"a long-frame record carries Time.frameCount beside the harness frame (PERF-02 GC rows are matched by it)");UnityEngine.Time.frameCount=0;
                 var frames=Get<IList>("Frames");FrameRecord same=SelfTestDriver.AllFrames().Single();while(frames.Count<SelfTestDriver.MaxFrames)frames.Add(same);Invoke(driver,"Update");
                 Check(SelfTestDriver.FramesCapped&&frames.Count==SelfTestDriver.MaxFrames,"existing frame cap remains bounded");
                 Serialize(same);ConsumerMaps();

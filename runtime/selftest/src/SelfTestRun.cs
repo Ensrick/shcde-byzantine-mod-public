@@ -768,7 +768,7 @@ namespace ByzantineSelfTest
                 {
                     if (f.Window >= 0) continue;
                     outsideFrames++;
-                    Ev.BzQuiet("counter", "topic", "frame", "frame", f.Frame, "frame_utc", f.Utc, "dt_ms", f.DeltaMs, "sw_ms", f.StopwatchMs, "script_ms", f.ScriptMs,
+                    Ev.BzQuiet("counter", "topic", "frame", "frame", f.Frame, "unity_frame", f.UnityFrame, "frame_utc", f.Utc, "dt_ms", f.DeltaMs, "sw_ms", f.StopwatchMs, "script_ms", f.ScriptMs,
                     "driver_interval", f.IntervalFrame, "clock_domain", f.ClockDomain, "clock_frequency", f.ClockFrequency,
                     "interval_start_timestamp", f.IntervalStartTimestamp, "interval_end_timestamp", f.IntervalEndTimestamp,
                     "interval_start_thread_id", f.IntervalStartThreadId, "interval_end_thread_id", f.IntervalEndThreadId, "interval_clock_valid", f.IntervalClockValid,

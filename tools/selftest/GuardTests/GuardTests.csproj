@@ -56,6 +56,8 @@
     <!-- S5 skirmish stress: the guard flag and the pure plan/slot/pool/stop/result rules. -->
     <Compile Include="..\..\..\runtime\selftest\src\S5StressContract.cs" Link="S5StressContract.cs" />
     <Compile Include="S5StressTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\Perf02GcAcceptance.cs" Link="Perf02GcAcceptance.cs" />
+    <Compile Include="Perf02GcTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Iced"><HintPath>$(ExtenderDir)\Iced.dll</HintPath><Private>true</Private></Reference>
