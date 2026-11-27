@@ -1,0 +1,29 @@
+{
+  "schema": "apishared_install/1",
+  "action": "rollback",
+  "at": "2026-11-26T21:26:56.725038-06:00",
+  "archive": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins_archive\\apishared-rollback-20261126-212636",
+  "files": {
+    "BepInEx/plugins/APIShared_Serp/apishared-workshop-files.json": "7827F1FE775AE409C399F34B4CA0858B15DD8AEAD332343F273D4FB8FA72EDC9",
+    "BepInEx/plugins/APIShared_Serp/APIShared.dll": "2797B06042B0634CCC97EE5D2175C96944F95EDFA1924D764776D9A6BDE14758",
+    "BepInEx/plugins/APIShared_Serp/APIShared.pdb": "E65C6796DA47B0ED002F384AA077F4598528EBB1169DD9B616631A67C472C964",
+    "BepInEx/plugins/APIShared_Serp/APIShared.xml": "1BEB13C8EC93A6C7CB8C70D2010E7FDF836A53906F72B08E7EC22E493B053D28",
+    "BepInEx/plugins/APIShared_Serp/info.json": "5F773D0C93BA3FC71A28E5A118A268AF45112CF0F0F0C7488D4C787A0CF80F3C",
+    "BepInEx/plugins/APIShared_Serp/Patches/Assets/GUI/XAML/IngameUIScreens.xaml": "DCAFF77E7EA569288A1D727DE0430A7075D1F30CD89E63D7A4A52D99868D24EA",
+    "BepInEx/plugins/APIShared_Serp/Patches/Assets/GUI/XAML/MainHUD.xaml": "15BDEE94859AE81D37DABBF7DFF0A259522E3E1591BC2BF43259A8E8921BF321",
+    "BepInEx/plugins/APIShared_Serp/Patches/Assets/GUI/XAMLResources/HUD_Buildings.xaml": "C8AF066C4C11B65D3008B79DAF31A6DB653475088E1AE254AE8531B3C76B88A0",
+    "BepInEx/plugins/APIShared_Serp/Patches/Assets/GUI/XAMLResources/HUD_Troops.xaml": "9003F13B8B672FF651364B7CA356B8F5F0A2AAF8FD0DD0E59CB06837B43DD197",
+    "BepInEx/plugins/APIShared_Serp/Workshop/Bootstrap/build.bat.template": "642ABB4D172A4A9ADD3D876467B9CC04E1AC6A47B08EC0EBB88BDA6F3A5FED5B",
+    "BepInEx/plugins/APIShared_Serp/Workshop/Bootstrap/Build.ps1.template": "48513911454D31767A0992553F1267FD3D4694B2EF83FCF42D63F5EF3E54AF17",
+    "BepInEx/plugins/APIShared_Serp/Workshop/Bootstrap/Plugin.cs.template": "09BED7DB66BCF5278E4DA0EBCC74C64FD79D24988DD216D745585BC232C0E7C8",
+    "BepInEx/plugins/APIShared_Serp/Workshop/workshop-maintenance.ps1": "A7B5ABB75CA08B54594AB373DE266418726053D85DDD47118DB96F3E4D6524FC",
+    "BepInEx/plugins/APIShared_Serp/Workshop/workshop-maintenance.sh": "AB0C80AA3BD751E72C130DEC54B00039B99A095CB5875D18DD3773D7F28F7D99",
+    "BepInEx/plugins/APIShared_Serp/Workshop/workshop-updater.ps1": "FFFAA3DA2BE9507B7A65C6A684FB6DF508DA195E18EB3F538F76C35D808129A8",
+    "BepInEx/plugins/APIShared_Serp/Workshop/workshop-updater.sh": "DFD7FB2B61CCA5FB2E4AC764BC4576DDCAC7750B2F76A66F01D81BE3DE83875A"
+  },
+  "previousPluginFiles": null,
+  "otherPluginConfigPatcherFilesUnchanged": 5235,
+  "abicheck": "PASS: 33 assemblies link against SE 2.14.6.0; 14 warnings.",
+  "abicheckExit": 0,
+  "gameStarted": false
+}
