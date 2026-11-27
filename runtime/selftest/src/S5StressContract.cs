@@ -54,6 +54,8 @@ namespace ByzantineSelfTest
         public double StallNoTickSeconds, StallFrameSeconds;
         public double MovePassFraction;
         public int MoveProgressTiles, RallySpreadTiles;
+        public double MoveProbeSeconds;
+        public int MoveProbeTiles;
         public double ProjectionSafetyFactor, ProjectionStepOverheadGiB, ProjectionSaveLoadOverheadGiB, ProjectionPriorMiBPerUnit, ProjectionMinMiBPerUnit;
         public int ProjectionMinUnitsForRate;
         public double ProjectionMinOverheadGiB;
@@ -132,6 +134,9 @@ namespace ByzantineSelfTest
             p.StallFrameSeconds = Num(root, "stall_frame_seconds", 1, 300, e);
             p.MovePassFraction = Num(root, "move_pass_fraction", 0, 1, e);
             p.MoveProgressTiles = Int(root, "move_progress_tiles", 1, 64, e);
+            p.MoveProbeSeconds = Num(root, "move_probe_seconds", 1, 120, e);
+            p.MoveProbeTiles = Int(root, "move_probe_tiles", 1, 64, e);
+            if (e.Count == 0 && p.MoveProbeSeconds >= p.MoveSeconds) e.Add($"move_probe_seconds {p.MoveProbeSeconds} must be below move_seconds {p.MoveSeconds}");
             p.RallySpreadTiles = Int(root, "rally_spread_tiles", 0, 32, e);
             p.ProjectionSafetyFactor = Num(root, "projection_safety_factor", 1, 10, e);
             p.ProjectionStepOverheadGiB = Num(root, "projection_step_overhead_gib", 0, 16, e);
@@ -889,6 +894,38 @@ namespace ByzantineSelfTest
     internal static class S5MoveJudge
     {
         public const int MinUnengaged = 20;
+        public const string Direct = "direct", Tribe = "tribe", TribeRefused = "tribe-refused", TribeUnordered = "tribe-unordered";
+
+        /// <summary>
+        /// The early move probe (0.1.20; run-20261127-153650: 8 of 125 unengaged units moved, 0 arrived). The 0.1.19 split
+        /// selected non-movers: a unit that walks to a meeting point beside the battle gets engaged, so "unengaged" were
+        /// mostly units that never walked, and every arrival was an engaged unit. The probe looks once, move_probe_seconds
+        /// after the orders, before most units reach the fight: progressed = arrived or at least move_probe_tiles
+        /// (Chebyshev) closer to the target. It is judged on the route the harness itself drives (Direct: MoveToTile +
+        /// r_AIState 101 on a unit without a tribe, the human slot's units); a tribe of a computer lord is ordered with
+        /// IssueMoveHereCommand and its lord may re-task it, so that route is reported, with why its units did not move.
+        /// </summary>
+        public static bool Progressed(int startDistance, int distanceNow, int probeTiles) => distanceNow == 0 || startDistance - distanceNow >= probeTiles;
+
+        /// <summary>Why a unit that did not progress did not, in a fixed order of evidence; null when nothing is known.</summary>
+        public static string NonMoverReason(string route, int startDistance, int distanceNow, int probeTiles, bool unitTargetIsOurs, bool tribeObjectiveIsOurs,
+            bool tribeAttacking, bool tribeFollowing, bool pathPlanned)
+        {
+            if (startDistance < probeTiles) return "started within move_probe_tiles of its target";
+            if (route == TribeRefused) return "its tribe refused the move order";
+            if (route == TribeUnordered) return "its tribe was not ordered (refusal limit)";
+            if (distanceNow > startDistance) return "farther from its target than at the order";
+            if (route == Direct)
+            {
+                if (!unitTargetIsOurs) return "its unit target tile is no longer the ordered one";
+                if (!pathPlanned) return "it holds the ordered target but no path plan";
+                return "it holds the ordered target and a path plan but did not progress";
+            }
+            if (tribeAttacking) return "its tribe has an attack target";
+            if (tribeFollowing) return "its tribe follows another tribe";
+            if (!tribeObjectiveIsOurs) return "its tribe objective is no longer the ordered tile (re-tasked)";
+            return "its tribe holds the ordered objective but the unit did not progress";
+        }
 
         public static string Status(int unengagedAlive, int unengagedMoved, double passFraction, out double fraction)
         {

@@ -382,10 +382,17 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   order per tribe), or, for a unit without a live owned tribe (the human slot's spawned units), `MoveToTile` plus
   `r_AIState = 101` when the route was accepted (S2's plugin route). Moved = arrived or 3 tiles closer after 60 s. `S5
   mass move orders moved units`: judged on the first step with accepted orders (at least half moved); later steps are
-  MEASURE lines (the stress outcome). Since 0.1.19 the judgement counts only units not engaged in combat (dealt or took
-  melee/projectile damage since the move orders: SE `OnUnitTakeMeleeDamage` Post, `OnUnitTakeProjectileDamageEx` Pre;
-  `S5MoveJudge`, at least 20 unengaged units or SKIP); engaged units are reported apart (run-20261127-150053 moved 100
-  of 366 at step 500 because the armies start in contact range and units already fighting do not walk). Battle: each tribe holding harness units gets `SetStance(Aggressive)` and
+  MEASURE lines (the stress outcome). Since 0.1.20 the check is judged by an early probe `move_probe_seconds` (10)
+  after the orders: progressed = arrived or `move_probe_tiles` (2) closer, counted on units not engaged in combat (no
+  melee/projectile damage dealt or taken since the orders: SE `OnUnitTakeMeleeDamage` Post,
+  `OnUnitTakeProjectileDamageEx` Pre) of the route the harness drives itself, the direct route (`MoveToTile` +
+  `r_AIState = 101` on units without a tribe, the human slot); at least 20 such units or SKIP. The computer lords'
+  tribes (`IssueMoveHereCommand`) are reported per route (`tribe`, `tribe-refused`, `tribe-unordered`) with why each
+  non-mover did not progress (`S5MoveJudge.NonMoverReason`: its tribe objective re-tasked, an attack or follow target,
+  no path plan, farther than at the order, ...), the tribes' stances and the direct non-movers' `r_AIState` values
+  (`move_probe`). The 60 s figures stay a MEASURE. Why: 0.1.19 judged at 60 s on unengaged units, but a unit that
+  walks to a meeting point beside the battle gets engaged, so the unengaged set was mostly units that never walked
+  (run-20261127-153650: 8 of 125 moved and 0 of them arrived, while every arrival was an engaged unit). Battle: each tribe holding harness units gets `SetStance(Aggressive)` and
   `AttackUnit` on an index-paired harness unit of the next player; a unit without a tribe is routed (`MoveToTile` +
   `r_AIState = 101`) to its target's current tile. The `move` and `battle` windows are also recorded in
   `battle_slice_seconds` (10 s) slices: melee/projectile kills, kills per second, deletions, OnTick count and p50/p99/max.
@@ -434,7 +441,9 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   Unit deletions per window are counted at `OnUnitDelete` Post. OnTick intervals that fall in no window (between
   windows: census, spawn-tile scan, the ticks right after a load's resume) go to the step's
   `tick_interval_outside_windows`, by the driver phase they ended in (0.1.19; run-20261127-150053 step 2000 had a 302
-  ms interval in no window, while its windows peaked at 170 ms and its spawn window at 26 ms).
+  ms interval in no window, while its windows peaked at 170 ms and its spawn window at 26 ms). run-20261127-153650
+  named them: the 201 and 275 ms maxima of steps 2000 and 10000 were in phase `PostLoad` (5 and 6 intervals), the
+  first ticks of the freshly loaded game between the resume and the opening of the post-load window.
   The process working set and private bytes come from `K32GetProcessMemoryInfo` (source recorded as
   `working_set_source`): in the game's Mono `System.Diagnostics.Process.WorkingSet64` reads 0 (run-20261127-131804,
   which made the projection refuse step 500); the managed value is used only when the Windows call fails.

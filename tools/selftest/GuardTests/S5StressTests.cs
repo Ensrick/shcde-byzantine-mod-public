@@ -178,6 +178,8 @@ namespace ByzantineSelfTest.GuardTests
                     T("shipped plan battle window is long enough to observe kills (>= 120 s, sliced)", p.BattleSeconds >= 120 && p.BattleSliceSeconds > 0 && p.BattleSliceSeconds <= p.BattleSeconds / 4,
                         $"{p.BattleSeconds} s / {p.BattleSliceSeconds} s");
                     T("shipped plan waits for spawned units to initialize before judging a step", p.SpawnInitSeconds >= 10, p.SpawnInitSeconds.ToString());
+                    T("shipped plan probes movement early (before most units reach the fight)", p.MoveProbeSeconds > 0 && p.MoveProbeSeconds <= p.MoveSeconds / 4 && p.MoveProbeTiles >= 1 && p.MoveProbeTiles < p.MoveProgressTiles + 1,
+                        $"{p.MoveProbeSeconds} s / {p.MoveProbeTiles} tiles");
                     T("shipped plan time budget fits the default S5 timeout", 4 * (p.MinStepSeconds + 45) + 2 * (p.PostLoadSeconds + 180) + p.StartSeconds + p.BaselineSeconds + 300 < 2310,
                         "driver deadline 2310 s (runner 2400 - 90)");
                 }
@@ -200,6 +202,8 @@ namespace ByzantineSelfTest.GuardTests
             Bad("missing fallback size", good.Replace(",\r\n  \"fallback_min_units\": 100", "").Replace(",\n  \"fallback_min_units\": 100", ""), "fallback_min_units missing");
             Bad("missing allowance floor", good.Replace("\"projection_min_overhead_gib\": 0.1,", ""), "projection_min_overhead_gib missing");
             Bad("fallback size 0", good.Replace("\"fallback_min_units\": 100", "\"fallback_min_units\": 0"), "fallback_min_units");
+            Bad("missing move probe", good.Replace("\"move_probe_seconds\": 10,", ""), "move_probe_seconds missing");
+            Bad("move probe not before the end of the move window", good.Replace("\"move_probe_seconds\": 10", "\"move_probe_seconds\": 60"), "must be below move_seconds");
             Bad("unknown spawn anchor", good.Replace("\"spawn_anchor\": \"front\"", "\"spawn_anchor\": \"centre\""), "spawn_anchor 'centre'");
             Bad("missing spawn anchor", good.Replace("\"spawn_anchor\": \"front\",", ""), "spawn_anchor missing");
             Bad("missing spawn init wait", good.Replace("\"spawn_init_seconds\": 30,", ""), "spawn_init_seconds missing");
@@ -533,6 +537,18 @@ namespace ByzantineSelfTest.GuardTests
             T("move judge: unengaged units below the pass fraction fail", S5MoveJudge.Status(40, 19, 0.5, out _) == "FAIL");
             T("move judge: fewer than the minimum unengaged units are not judged (SKIP)", S5MoveJudge.Status(S5MoveJudge.MinUnengaged - 1, S5MoveJudge.MinUnengaged - 1, 0.5, out _) == "SKIP");
             T("move judge: no unengaged unit reads fraction -1", S5MoveJudge.Status(0, 0, 0.5, out double f0) == "SKIP" && f0 == -1);
+            // 0.1.20 early probe. run-20261127-153650: 0 unengaged arrivals in every step; the probe judges the direct route early.
+            T("move probe: arrived or probe_tiles closer progressed", S5MoveJudge.Progressed(10, 0, 2) && S5MoveJudge.Progressed(10, 8, 2) && !S5MoveJudge.Progressed(10, 9, 2));
+            T("move probe: reasons, in order of evidence",
+                S5MoveJudge.NonMoverReason(S5MoveJudge.Direct, 1, 1, 2, true, false, false, false, true) == "started within move_probe_tiles of its target"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.TribeRefused, 10, 10, 2, false, false, false, false, false) == "its tribe refused the move order"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Direct, 10, 12, 2, true, false, false, false, true) == "farther from its target than at the order"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Direct, 10, 10, 2, false, false, false, false, true) == "its unit target tile is no longer the ordered one"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Direct, 10, 10, 2, true, false, false, false, false) == "it holds the ordered target but no path plan"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Tribe, 10, 10, 2, false, true, true, false, false) == "its tribe has an attack target"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Tribe, 10, 10, 2, false, true, false, true, false) == "its tribe follows another tribe"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Tribe, 10, 10, 2, false, false, false, false, false) == "its tribe objective is no longer the ordered tile (re-tasked)"
+                && S5MoveJudge.NonMoverReason(S5MoveJudge.Tribe, 10, 10, 2, false, true, false, false, false) == "its tribe holds the ordered objective but the unit did not progress");
             int counted = new[] { "Pre" }.Count(S5EventCounting.CountKill);
             T("run-20261127-133339 regression: a Pre-only kill stream is not dropped", counted == 1);
         }
@@ -662,7 +678,9 @@ namespace ByzantineSelfTest.GuardTests
                 || src.Contains("CountContextHook(a.Phase.ToString())) return;\n            MarkEngaged(a.AttackingUnitId, a.AttackedUnitId)"));
             T("driver: the load check uses the classified comparison", System.Text.RegularExpressions.Regex.IsMatch(src, @"S5Conservation\.Compare\(_beforeSave, c\.Keys,\s*\r?\n\s*k =>"));
             T("driver: OnTick intervals outside every window are attributed to the phase", src.Contains("_step.OutsideTicks[where]") && src.Contains("tick_interval_outside_windows"));
-            T("driver: the move judgement uses the unengaged set", src.Contains("S5MoveJudge.Status(freeAlive, freeMoved"));
+            T("driver: the move check is judged on the early probe's direct route", src.Contains("S5MoveJudge.Status(direct[2], direct[3]") && src.Contains("_moveCheckStatus = _moveProbeStatus")
+                && src.Contains("Go(Phase.Move, now, (float)_plan.MoveProbeSeconds)"));
+            T("driver: tribe lookups are guarded (no SE error line for an invalid id)", src.Contains("tribes.IsValidId(o.Tribe) && tribes.TryGetTribeById(o.Tribe, out tr)"));
         }
 
         private static void Readiness()

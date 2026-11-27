@@ -1,5 +1,22 @@
 # Selftest changelog
 
+## 0.1.20 S5 movement judged by an early probe on the harness's own order route (2026-11-27)
+
+- Run 6 (`_work/selftest/run-20261127-153650`, 0.1.19, 4 lords, 23 PASS / 2 FAIL): both save/load cycles PASS (one
+  unit named "killed before the save"); "S5 mass move orders moved units" FAILed: 8 of 125 unengaged units moved at
+  step 500, 42 of 412 at 2000, 182 of 897 at 10000, and 0 unengaged units arrived in any step while engaged units made
+  every arrival (30 / 50 / 138). The 0.1.19 split selected non-movers: with the meeting points beside the battle, a
+  unit that walks there fights, so "unengaged" meant mostly "never walked". The run records no per-route or per-unit
+  order state, so which units ignored the orders, and why, is not in its evidence.
+- Movement is now judged by an early probe (`move_probe_seconds` 10, `move_probe_tiles` 2), before most units reach
+  the fight, on the direct route the harness drives itself (`MoveToTile` + `r_AIState` 101 on units without a tribe),
+  unengaged units only. The computer lords' tribes are reported per route with each non-mover's reason (tribe
+  objective re-tasked, attack or follow target, no path plan, farther than at the order, refused or unordered tribe),
+  the tribes' stances and the direct non-movers' AI states, so the next run shows whether a lord re-tasks its tribes.
+- tick_interval_outside_windows in run 6 named the 201 / 275 ms maxima of steps 2000 / 10000: phase `PostLoad`, the
+  first ticks of the loaded game between the resume and the post-load window.
+- GuardTests S5 248 -> 254 (all 1235 PASS).
+
 ## 0.1.19 S5 save/load differences named, movement judged on unengaged units (2026-11-27)
 
 - Run 5 (`_work/selftest/run-20261127-150053`, 0.1.18, 23 PASS / 2 FAIL):

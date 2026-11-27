@@ -140,7 +140,13 @@ namespace ByzantineSelfTest
             public string StopReason;
         }
 
-        private sealed class Ordered { public uint Global; public int Owner, TargetX, TargetY, StartDistance; }
+        private sealed class Ordered
+        {
+            public uint Global;
+            public int Owner, TargetX, TargetY, StartDistance, Tribe = -1, ProbeDistance = -1;
+            public string Route = S5MoveJudge.Direct;
+            public bool EngagedAtProbe;
+        }
 
         private sealed class StepState
         {
@@ -214,6 +220,9 @@ namespace ByzantineSelfTest
         private readonly Dictionary<int, int> _nonHarnessMilitaryBaseline = new Dictionary<int, int>(), _nonHarnessMilitaryMax = new Dictionary<int, int>();
         private int _totalKillsMelee, _totalKillsProjectile;
         private bool _firstMoveJudged;
+        private bool _moveProbeDone;
+        private string _moveProbeStatus, _moveProbeDetail;
+        private readonly Dictionary<int, string> _tribeOrderRoute = new Dictionary<int, string>();
         private string _moveCheckStatus, _moveCheckDetail;
         private float _nextMemory;
         private S5Mem.Sample _runPeak;
@@ -1373,6 +1382,9 @@ namespace ByzantineSelfTest
                 if (!attack)
                 {
                     _ordered.Clear();
+                    _tribeOrderRoute.Clear();
+                    _moveProbeDone = false;
+                    _moveProbeStatus = null; _moveProbeDetail = null;
                     lock (_sync) { _engaged.Clear(); _engagementEvents = 0; }
                     _trackEngagement = true;
                 }
@@ -1400,14 +1412,17 @@ namespace ByzantineSelfTest
                     if (!attack)
                     {
                         var t = _targets.TryGetValue(owner, out var tt) ? tt : (_rallyX, _rallyY);
-                        _ordered.Add(new Ordered { Global = global, Owner = owner, TargetX = t.Item1, TargetY = t.Item2, StartDistance = Chebyshev(g->r_CurrentTilePositionX, g->r_CurrentTilePositionY, t.Item1, t.Item2) });
+                        var od = new Ordered { Global = global, Owner = owner, TargetX = t.Item1, TargetY = t.Item2, StartDistance = Chebyshev(g->r_CurrentTilePositionX, g->r_CurrentTilePositionY, t.Item1, t.Item2) };
+                        _ordered.Add(od);
                         _step.MoveUnits++;
                         if (tribeOk)
                         {
-                            if (!_orderedTribes.Add(tribe)) continue;
-                            if (_step.MoveTribeRefused >= refusedLimit) continue;
-                            if (tribes.IssueMoveHereCommand(tribe, t.Item1, t.Item2)) _step.MoveTribeOrders++;
-                            else _step.MoveTribeRefused++;
+                            od.Tribe = tribe;
+                            if (!_orderedTribes.Add(tribe)) { od.Route = _tribeOrderRoute.TryGetValue(tribe, out string seen) ? seen : S5MoveJudge.Tribe; continue; }
+                            if (_step.MoveTribeRefused >= refusedLimit) { od.Route = _tribeOrderRoute[tribe] = S5MoveJudge.TribeUnordered; continue; }
+                            bool issued = tribes.IssueMoveHereCommand(tribe, t.Item1, t.Item2);
+                            if (issued) _step.MoveTribeOrders++; else _step.MoveTribeRefused++;
+                            od.Route = _tribeOrderRoute[tribe] = issued ? S5MoveJudge.Tribe : S5MoveJudge.TribeRefused;
                         }
                         else
                         {
@@ -1449,7 +1464,7 @@ namespace ByzantineSelfTest
                 _step.Record.Add("move_orders", new S5Obj().Add("units", _step.MoveUnits).Add("tribe_orders", _step.MoveTribeOrders).Add("tribe_refused", _step.MoveTribeRefused)
                     .Add("plugin_route_orders", _step.MovePluginOrders).Add("plugin_route_accepted", _step.MovePluginAccepted).Add("seconds", Math.Round(now - _phaseStart, 2)));
                 StartWindow("move", now, true);
-                Go(Phase.Move, now, (float)_plan.MoveSeconds);
+                Go(Phase.Move, now, (float)_plan.MoveProbeSeconds);   // the early probe first, then the end of the move window
             }
             else
             {
@@ -1473,6 +1488,13 @@ namespace ByzantineSelfTest
 
         private void DoMove(float now)
         {
+            if (!_moveProbeDone)
+            {
+                _moveProbeDone = true;
+                MoveProbe(now);
+                _next = _phaseStart + (float)_plan.MoveSeconds;
+                return;
+            }
             _trackEngagement = false;
             var c = TakeCensus();
             var units = GameUnitManagerAPI.Instance;
@@ -1500,13 +1522,73 @@ namespace ByzantineSelfTest
                 .Add("engaged_alive", fightAlive).Add("engaged_moved", fightMoved).Add("engagement_events", engagementEvents).Add("judgement", status)
                 .Add("rule", $"moved = arrived or at least {_plan.MoveProgressTiles} tiles (Chebyshev) closer to its target after {_plan.MoveSeconds:0} s; engaged = dealt or took melee/projectile damage since the move orders; judged on the unengaged units (pass fraction {_plan.MovePassFraction:0.##}, at least {S5MoveJudge.MinUnengaged})"));
             Ev.Measure($"S5 step {_step.Target} movement", $"{freeMoved} of {freeAlive} unengaged ordered units moved ({(freeFraction < 0 ? "-" : (freeFraction * 100).ToString("0.0"))} %, {freeArrived} arrived); engaged in combat: {fightAlive} ({fightMoved} of them moved); all {moved} of {alive}; orders: {_step.MoveTribeOrders} tribe ({_step.MoveTribeRefused} refused), {_step.MovePluginOrders} plugin-route ({_step.MovePluginAccepted} accepted)");
-            if (!_firstMoveJudged && (_step.MoveTribeOrders + _step.MovePluginAccepted) > 0)
+            if (!_firstMoveJudged && (_step.MoveTribeOrders + _step.MovePluginAccepted) > 0 && _moveProbeStatus != null)
             {
                 _firstMoveJudged = true;
-                _moveCheckStatus = status;
-                _moveCheckDetail = $"step {_step.Target}: {freeMoved} of {freeAlive} ordered units not engaged in combat moved within {_plan.MoveSeconds:0} s (pass fraction {_plan.MovePassFraction:0.##}{(status == "SKIP" ? $"; fewer than {S5MoveJudge.MinUnengaged} unengaged units, not judged" : "")}); {fightAlive} engaged units reported apart ({fightMoved} moved); later steps are MEASURE lines (stress outcome)";
+                _moveCheckStatus = _moveProbeStatus;
+                _moveCheckDetail = $"step {_step.Target}: {_moveProbeDetail}; at {_plan.MoveSeconds:0} s: {freeMoved} of {freeAlive} unengaged and {fightMoved} of {fightAlive} engaged units had moved (MEASURE); later steps are MEASURE lines (stress outcome)";
             }
             Go(Phase.BattleOrders, now);
+        }
+
+        /// <summary>The early move probe (S5MoveJudge): per order route, who progressed and, for those who did not, why.</summary>
+        private void MoveProbe(float now)
+        {
+            var c = TakeCensus();
+            var units = GameUnitManagerAPI.Instance;
+            var tribes = GameTribeManagerAPI.Instance;
+            HashSet<uint> engaged;
+            lock (_sync) engaged = new HashSet<uint>(_engaged);
+            var per = new SortedDictionary<string, int[]>(StringComparer.Ordinal);            // alive, engaged, unengaged, progressed
+            var reasons = new SortedDictionary<string, Dictionary<string, int>>(StringComparer.Ordinal);
+            var aiStates = new Dictionary<int, int>();
+            var stances = new Dictionary<string, int>(StringComparer.Ordinal);
+            var stanceSeen = new HashSet<int>();
+            lock (_run.EngineLock)
+                foreach (var o in _ordered)
+                {
+                    if (!c.IdByGlobal.TryGetValue(o.Global, out int id) || !units.TryGetUnitById(id, out GameUnit* g) || g == null) continue;
+                    if (!per.TryGetValue(o.Route, out int[] a)) per[o.Route] = a = new int[4];
+                    int d = Chebyshev(g->r_CurrentTilePositionX, g->r_CurrentTilePositionY, o.TargetX, o.TargetY);
+                    o.ProbeDistance = d;
+                    a[0]++;
+                    GameTribe* tr = null;
+                    if (o.Tribe > 0 && tribes.IsValidId(o.Tribe) && tribes.TryGetTribeById(o.Tribe, out tr) && tr != null && stanceSeen.Add(o.Tribe))
+                    {
+                        string sk = tr->r_TribeStance.ToString();
+                        stances[sk] = stances.TryGetValue(sk, out int sn) ? sn + 1 : 1;
+                    }
+                    if (engaged.Contains(o.Global)) { a[1]++; o.EngagedAtProbe = true; continue; }
+                    a[2]++;
+                    if (S5MoveJudge.Progressed(o.StartDistance, d, _plan.MoveProbeTiles)) { a[3]++; continue; }
+                    bool unitTarget = g->r_TargetTilePositionX2 == o.TargetX && g->r_TargetTilePositionY2 == o.TargetY;
+                    bool path = (g->r_PathPlanStateBitFlags & 2) != 0 && g->r_PathPlanLength > 0;
+                    bool objective = tr != null && tr->r_ObjectiveTargetTileX == o.TargetX && tr->r_ObjectiveTargetTileY == o.TargetY;
+                    bool attacking = tr != null && tr->r_AttackTargetUnitId != 0, following = tr != null && tr->r_FollowTargetTribeId != 0;
+                    string why = S5MoveJudge.NonMoverReason(o.Route, o.StartDistance, d, _plan.MoveProbeTiles, unitTarget, objective, attacking, following, path) ?? "unknown";
+                    if (!reasons.TryGetValue(o.Route, out var rs)) reasons[o.Route] = rs = new Dictionary<string, int>(StringComparer.Ordinal);
+                    rs[why] = rs.TryGetValue(why, out int rn) ? rn + 1 : 1;
+                    if (o.Route == S5MoveJudge.Direct) aiStates[g->r_AIState] = aiStates.TryGetValue(g->r_AIState, out int an) ? an + 1 : 1;
+                }
+            var routes = new S5Obj();
+            foreach (var kv in per)
+            {
+                var r = new S5Obj().Add("alive", kv.Value[0]).Add("engaged", kv.Value[1]).Add("unengaged", kv.Value[2]).Add("progressed", kv.Value[3])
+                    .Add("progressed_fraction", kv.Value[2] > 0 ? (object)Math.Round((double)kv.Value[3] / kv.Value[2], 4) : null);
+                var nr = new S5Obj();
+                if (reasons.TryGetValue(kv.Key, out var rs)) foreach (var x in rs.OrderByDescending(x => x.Value)) nr.Add(x.Key, x.Value);
+                routes.Add(kv.Key, r.Add("non_mover_reasons", nr));
+            }
+            int[] direct = per.TryGetValue(S5MoveJudge.Direct, out int[] dv) ? dv : new int[4];
+            string status = S5MoveJudge.Status(direct[2], direct[3], _plan.MovePassFraction, out double fraction);
+            string Others() => string.Join("; ", per.Where(kv => kv.Key != S5MoveJudge.Direct).Select(kv => $"{kv.Key} route {kv.Value[3]} of {kv.Value[2]} unengaged progressed ({kv.Value[1]} engaged)"));
+            string Reasons(string route) => reasons.TryGetValue(route, out var rs) && rs.Count > 0 ? " [not progressed: " + string.Join(", ", rs.OrderByDescending(x => x.Value).Select(x => $"{x.Value} {x.Key}")) + "]" : "";
+            _moveProbeStatus = status;
+            _moveProbeDetail = $"move probe {now - _phaseStart:0.0} s after the orders (progressed = arrived or {_plan.MoveProbeTiles}+ tiles closer): direct route (the harness's MoveToTile + r_AIState 101, units without a tribe) {direct[3]} of {direct[2]} unengaged progressed ({(fraction < 0 ? "-" : (fraction * 100).ToString("0.0"))} %, pass fraction {_plan.MovePassFraction:0.##}, {direct[1]} engaged){Reasons(S5MoveJudge.Direct)}{(status == "SKIP" ? $"; fewer than {S5MoveJudge.MinUnengaged} unengaged direct-route units, not judged" : "")}; computer lords' tribes (IssueMoveHereCommand, reported, not judged): {Others()}{string.Join("", per.Keys.Where(k => k != S5MoveJudge.Direct).Select(Reasons))}";
+            _step.Record.Add("move_probe", new S5Obj().Add("seconds", Math.Round(now - _phaseStart, 2)).Add("probe_tiles", _plan.MoveProbeTiles).Add("judgement", status)
+                .Add("judged_route", S5MoveJudge.Direct).Add("routes", routes).Add("tribe_stances", Counts(stances))
+                .Add("direct_non_mover_ai_states", Counts(aiStates.OrderByDescending(x => x.Value).Take(8).ToDictionary(x => x.Key, x => x.Value))));
+            Ev.Measure($"S5 step {_step.Target} move probe", _moveProbeDetail);
         }
 
         private void DoBattle(float now)
