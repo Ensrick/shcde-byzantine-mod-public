@@ -28,7 +28,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18.4";
+        public const string Version = "0.1.18.5";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -550,8 +550,12 @@ namespace ByzantinePreview
                 bool broadCheer = broadEditorCheerEnabled?.Value == true;
                 EditorButtons buttons = new EditorButtons(logSource, entries, hoplites);
                 var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory, broadCheer);
+                ByzantineStartupArt.FramePhases.Install(logSource, "ByzantinePreview", observeGc: false); // PERF-02c (Units observes GC)
                 PreviewDriver.Run(() =>
                 {
+                    // PERF-02c: a row for each driver phase that takes 2 ms or more.
+                    ByzantineStartupArt.FramePhases.FrameBegin();
+                    long phase = ByzantineStartupArt.FramePhases.Start();
                     menu.TryRegister();
                     bool unifiedMenuAvailable = menu.Registered && menu.IsAvailable;
                     buttons.Update(unifiedMenuAvailable);
@@ -564,9 +568,14 @@ namespace ByzantinePreview
                     else borderRiders?.Sync(false);
                     lordOptions?.Update();
                     lordRoute?.Tick();
+                    ByzantineStartupArt.FramePhases.End("driver-menu", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     SpriteSwap.Refresh();
+                    ByzantineStartupArt.FramePhases.End("driver-refresh", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     voices?.Tick();
                     spearAudio?.Tick();
+                    ByzantineStartupArt.FramePhases.End("driver-ticks", phase);
                 });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +

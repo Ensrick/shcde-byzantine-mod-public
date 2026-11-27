@@ -1,5 +1,12 @@
 # Byzantine animation preview
 
+## 0.1.18.5 PERF-02c frame-phase rows (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.18.4 (PERF-02b, 897e3210). Diagnostics only: `event=frame-phase` rows for the driver phases (menu,
+  refresh, ticks), the frame's covered SetBodySprite time and the Hoplite / Border Rider placement calls, each at 2 ms
+  or more (GC counts come from ByzantineUnits). No behaviour change. Record:
+  `runtime/units/recipes/0.1.77.4-perf02c/README.md`.
+
 ## 0.1.18.4 PERF-02b first-use pages over frames (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.18.3 (APIShared identities, 6c81fc5b; carries 0.1.18.2 prefetch and the 0.1.18.1 voice route). The 0.1.19

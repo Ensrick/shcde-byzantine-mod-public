@@ -336,9 +336,17 @@ namespace ByzantinePreview
                 placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState);
                 return;
             }
+            // PERF-02c: rows for a placement call of 2 ms or more and for its native part.
+            long call = ByzantineStartupArt.FramePhases.Start();
             lock (engineLock) placementDepth++;
+            long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
-            finally { lock (engineLock) placementDepth--; }
+            finally
+            {
+                ByzantineStartupArt.FramePhases.End("place-native", native, "item=border");
+                lock (engineLock) placementDepth--;
+                ByzantineStartupArt.FramePhases.End("place-call", call, "item=border");
+            }
         }
     }
 }

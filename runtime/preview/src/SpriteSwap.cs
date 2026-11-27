@@ -854,6 +854,7 @@ namespace ByzantinePreview
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetHopliteGhost();
             if (!ReferenceEquals(renderer, null)) borderGhosts.Remove(renderer);
             if (art == null || renderer == null) return;
+            long coveredStart = FramePhases.Start(); // PERF-02c: this paint's share of the frame's covered-hook time
             try
             {
                 bool ghost = false;
@@ -1107,6 +1108,7 @@ namespace ByzantinePreview
                 if (loggedOnce.Add($"error:{file}:{ex.GetType().Name}"))
                     log.LogError($"{art.Unit.Name}: preview frame failed, stock frame kept: {ex}");
             }
+            finally { FramePhases.AddCovered(coveredStart); }
         }
 
         // PERF-02b (Preview 0.1.18.4): renderers that kept their native frame while a first-use page realized; repainted from
