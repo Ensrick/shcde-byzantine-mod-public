@@ -25,6 +25,7 @@ namespace ByzantineSelfTest.GuardTests
             Run163333();
             Run172740();
             Branches();
+            TabClicks();
             Console.WriteLine($"Perf02GcTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }
@@ -149,6 +150,54 @@ namespace ByzantineSelfTest.GuardTests
             T("172740: frame 5627 between windows 243.1 ms FAIL (3) with Preview driver-menu and hook-covered", v5627 != null && v5627.UnityFrame == 5627 && Math.Abs(v5627.Ms - 243.1) < 0.05
                 && v5627.Rule == "(3)" && v5627.Detail.EndsWith("our rows: Preview:driver-menu 4.5, Preview:hook-covered 4.4"), v5627?.ToString() ?? "missing");
             T("172740: exactly those two frames judged, outcome FAIL", r.Verdicts.Count == 2 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
+        }
+
+        // The S1 tab-click baseline (0.1.23, measurement only): Perf02Gc.MeasureClick on the reference frame and on each field.
+        private static void TabClicks()
+        {
+            var (frames, _, rows, _, arts) = Load("perf02-gc-172740.json");
+            var rec = frames.FirstOrDefault(f => f.RecordUnityFrame == 5628);
+            var next = frames.Where(f => f.RecordUnityFrame > 5628 && f.RecordUnityFrame <= 5638).ToList();
+            var c = Perf02Gc.MeasureClick("byzantine-first", "Place Byzantine Troops", 5627, rec, next, rows, arts);
+            T("tab-click 172740: first Byzantine click frame 5627 is 243.1 ms with a GC, before Units 0.1.77.7 no tab rows (reported absent, not failed)",
+                c.Frame != null && Math.Abs(c.Frame.Ms - 243.1) < 0.05 && c.GcCollections == 1 && !c.TabRowsPresent && c.OurShareMs < 0, c.Describe());
+            T("tab-click 172740: our rows of the frame are the reference's 8.9 ms (Preview driver-menu 4.5, hook-covered 4.4 by paint_frame)",
+                string.Join(", ", c.OurRows) == "Preview:driver-menu 4.5, Preview:hook-covered 4.4", string.Join(", ", c.OurRows));
+            T("tab-click 172740: description names the absent row without failing", c.Describe().Contains("no tab-click row (handler under 2 ms, or Units older than 0.1.77.7)")
+                && c.Describe().StartsWith("byzantine-first (Place Byzantine Troops) frame 5627: 243.1 ms"), c.Describe());
+
+            Perf02PhaseRow Tab(string stage, int frame, double ms, string tab, long alloc) =>
+                Perf02Gc.Parse($"BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-11-27T23:00:00.0000000Z event=frame-phase stage={stage} frame={frame} elapsed_ms={ms.ToString(CultureInfo.InvariantCulture)} {tab} alloc_bytes={alloc}");
+            var f100 = new Perf02Frame { Frame = 101, UnityFrame = 101, DtMs = 180, SwMs = 182.5, ScriptMs = 150, UtcS = 1000.2 };
+            var synth = new List<Perf02PhaseRow>
+            {
+                Tab("tab-click", 100, 30.0, "tab=byzantine", 4096), Tab("tab-native", 100, 21.5, "tab=byzantine", 1024),
+                Tab("tab-click", 100, 3.0, "tab=stock", 0), Tab("tab-click", 99, 50.0, "tab=byzantine", 0),
+                Gc(101, 1000.2, 2), Gc(100, 1000.0, 5),
+                Work(100, 4.0, "driver-menu"), Work(100, 1.0, "driver-late"), Work(101, 9.0),
+                new Perf02PhaseRow { Plugin = "ByzantineUnits", Stage = "alloc-frame", Frame = 101, AllocBytes = 3L << 20 },
+            };
+            var sArts = new List<Perf02ArtRow> { new Perf02ArtRow { Plugin = "ByzantineHeraldry", Stage = "upload", UtcS = 1000.1 }, new Perf02ArtRow { Plugin = "ByzantineHeraldry", Stage = "late", UtcS = 1000.3 } };
+            var b = Perf02Gc.MeasureClick("byzantine-second", "Place Byzantine Troops", 100, f100,
+                new List<Perf02Frame> { new Perf02Frame { DtMs = 20, SwMs = 22 }, new Perf02Frame { DtMs = 61, SwMs = 60 } }, synth, sArts);
+            T("tab-click synthetic: Byzantine tab-click 30.0 and tab-native 21.5 of the click frame give our share 8.5; the frame-99 row is ignored",
+                b.TabClickMs == 30.0 && b.TabClickAlloc == 4096 && b.TabNativeMs == 21.5 && b.TabNativeAlloc == 1024 && Math.Abs(b.OurShareMs - 8.5) < 1e-9, b.Describe());
+            T("tab-click synthetic: GC counted from the row of the next frame only (blocking convention); next frames max 61",
+                b.GcCollections == 2 && b.NextFrames == 2 && b.NextMaxMs == 61, b.Describe());
+            T("tab-click synthetic: other rows = work rows of the click frame at 2 ms or more, alloc-frame of the next frame, art rows inside the interval; tab rows not repeated",
+                string.Join(", ", b.OurRows) == "Units:driver-menu 4.0, Units:alloc-frame 3 MiB, Heraldry:upload", string.Join(", ", b.OurRows));
+            T("tab-click synthetic: frame fields dt/sw/script carried into the description",
+                b.Describe().StartsWith("byzantine-second (Place Byzantine Troops) frame 100: 182.5 ms (dt 180.0, sw 182.5, script 150.0), next 2 frames max 61.0 ms, GC in the frame (2), tab-click 30.0 ms (4096 bytes), tab-native 21.5 ms (1024 bytes), our share 8.5 ms"), b.Describe());
+            var s = Perf02Gc.MeasureClick("stock", "RadioButtonMEBedouin", 100, f100, null, synth, sArts);
+            T("tab-click synthetic: a stock click takes only the tab=stock row, no tab-native and no share line",
+                s.TabClickMs == 3.0 && s.TabNativeMs < 0 && !s.Describe().Contains("our share"), s.Describe());
+            var none = Perf02Gc.MeasureClick("stock", "RadioButtonMEBedouin", 500, null, new List<Perf02Frame>(), synth, sArts);
+            T("tab-click synthetic: an uncaptured frame and no rows are described, never thrown",
+                none.Frame == null && !none.TabRowsPresent && none.OurRows.Count == 0 && none.Describe().Contains("frame not captured") && none.Describe().Contains("our rows: none"), none.Describe());
+            var err = new Perf02TabClick { Which = "stock", Tab = "-", Error = "HUD_Main unavailable" };
+            T("tab-click synthetic: a click that could not run reports why", err.Describe() == "stock (-): not measured: HUD_Main unavailable", err.Describe());
+            b.PreStateSame = false; b.PreState = "MEMode 1, SubMode 50"; b.PostState = "MEMode 1, SubMode 51";
+            T("tab-click synthetic: a differing pre-state and the post-state are named", b.Describe().Contains("; PRE-STATE DIFFERS: MEMode 1, SubMode 50; after: MEMode 1, SubMode 51"), b.Describe());
         }
 
         private static Perf02PhaseRow Gc(int frame, double utc, int gen2 = 1) => new Perf02PhaseRow { Plugin = "ByzantineUnits", Stage = "gc", Frame = frame, UtcS = utc, Gen2 = gen2, HeapBytes = 1 << 30 };

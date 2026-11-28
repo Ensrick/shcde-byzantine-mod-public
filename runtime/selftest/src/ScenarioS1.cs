@@ -76,7 +76,7 @@ namespace ByzantineSelfTest
 {
     internal sealed unsafe class ScenarioS1
     {
-        private enum Phase { Bind, Quiesce, Place, OpenTab, WaitTab, Settle, ReadbackA, WaitTicks, ReadbackB, Ghost, Checks, Done }
+        private enum Phase { Bind, Quiesce, Place, TabBaseline, OpenTab, WaitTab, Settle, ReadbackA, WaitTicks, ReadbackB, Ghost, TabSecond, Checks, Done }
 
         internal const string CheckPerf02 = "S1 PERF-02 placement stall [batch-mode subset]";
         internal const string CheckTab = "S1 Byzantine editor tab opens through its Click handler";
@@ -129,6 +129,26 @@ namespace ByzantineSelfTest
         private Placement _open;
         private EditorPlacer _placer;   // the shared editor route (EditorPlacement.cs)
         private EditorGhostProbe _ghost; // the placement-preview probe (#2), after the readbacks
+        // Tab-click baseline (lead, 2026-11-27; measurement only): the setup stock tab, then the Bedouin tab (measured),
+        // the setup tab again and the first Byzantine click (measured, with the Mameluk voice probe); after the ghost probe
+        // the setup tab and a second Byzantine click (measured, the clean comparison).
+        private const float TabSettleSeconds = 0.6f, TabMeasureSeconds = 1.2f;
+        private const int TabWatchFrames = 11;
+        private int _tabStep;
+        private float _tabNext;
+        private Noesis.RadioButton _setupTab, _bedouinTab;
+        private readonly List<TabClickMark> _tabClicks = new List<TabClickMark>();
+        private string _tabBaselineNote;
+        private bool _tabRestored;
+
+        private sealed class TabClickMark { public string Which, Tab, PreState, PostState, Error; public int Frame = -1; }
+
+        /// <summary>The page the last measured click left (read once, TabMeasureSeconds after it).</summary>
+        private void MarkPostState()
+        {
+            var last = _tabClicks.LastOrDefault();
+            if (last != null && last.Frame >= 0 && last.PostState == null) last.PostState = _placer.PageState();
+        }
         private bool _layoutOk;
         private string _layoutDetail;
         private int _ticksAtFirstPlacement = -1, _ticksAtB, _waitTicks0;
@@ -171,23 +191,35 @@ namespace ByzantineSelfTest
 
                     case Phase.Place:
                         if (_cursor >= _plan.Count) { _phase = Phase.ReadbackA; return false; }
-                        if (!_placer.TabTried && _plan[_cursor].Group != "stock") { _phase = Phase.OpenTab; return false; }
+                        if (!_placer.TabTried && _plan[_cursor].Group != "stock") { _phase = Phase.TabBaseline; _tabStep = 0; _tabNext = now; return false; }
                         Open(_plan[_cursor++], now);
                         _phase = Phase.Settle;
                         return false;
 
+                    case Phase.TabBaseline:
+                        if (now < _tabNext) return false;
+                        TabBaselineStep(now);
+                        return false;
+
                     case Phase.OpenTab:
-                        if (_placer.OpenTab()) { _tabStart = now; _phase = Phase.WaitTab; }
-                        else _phase = Phase.Place;
+                        {
+                            var mark = MarkClick("byzantine-first", "Place Byzantine Troops");
+                            if (_placer.OpenTab()) { _tabStart = now; _phase = Phase.WaitTab; }
+                            else { mark.Error = _placer.TabDetail; _phase = Phase.Place; }
+                        }
                         return false;
 
                     case Phase.WaitTab:
-                        if (_b.MenuActive())
+                        if (_placer.TabActive)
+                        {
+                            // The first Byzantine click's measured frames end before the first Byzantine placement opens.
+                            if (now - _tabStart >= TabMeasureSeconds) { MarkPostState(); _phase = Phase.Place; }
+                        }
+                        else if (_b.MenuActive())
                         {
                             _placer.TabActive = true;
                             _placer.TabDetail = $"menu active {now - _tabStart:0.00} s after the click; {_placer.TabState()}";
                             Ev.Pass(CheckTab, _placer.TabDetail);
-                            _phase = Phase.Place;
                         }
                         else if (now - _tabStart > TabWaitSeconds)
                         {
@@ -226,7 +258,12 @@ namespace ByzantineSelfTest
 
                     case Phase.Ghost:
                         if (!_ghost.Tick(now)) return false;
-                        _phase = Phase.Checks;
+                        _phase = Phase.TabSecond; _tabStep = 0; _tabNext = now;
+                        return false;
+
+                    case Phase.TabSecond:
+                        if (now < _tabNext) return false;
+                        TabSecondStep(now);
                         return false;
 
                     case Phase.Checks:
@@ -245,6 +282,139 @@ namespace ByzantineSelfTest
                 Dispose();
                 return true;
             }
+        }
+
+        // ------------------------------------------------------------------ tab-click baseline (measurement only)
+
+        /// <summary>Remembers a measured click about to run in this Unity frame and watches its interval and the next ones.</summary>
+        private TabClickMark MarkClick(string which, string tab)
+        {
+            var m = new TabClickMark { Which = which, Tab = tab, PreState = _placer.PageState(), Frame = Time.frameCount };
+            SelfTestDriver.WatchFrames(m.Frame, TabWatchFrames);
+            _tabClicks.Add(m);
+            return m;
+        }
+
+        /// <summary>Before the first Byzantine placement: setup tab, Bedouin (measured), setup tab, then the first Byzantine click.</summary>
+        private void TabBaselineStep(float now)
+        {
+            switch (_tabStep++)
+            {
+                case 0:
+                    var tabs = _placer.StockTabs();
+                    _setupTab = tabs.Setup; _bedouinTab = tabs.Bedouin;
+                    Ev.Note("S1 tab-click baseline: troop tab bar " + tabs.Bar + "; setup tab " + EditorPlacer.TabName(_setupTab) + ", stock tab measured " + EditorPlacer.TabName(_bedouinTab));
+                    if (tabs.Problem != null)
+                    {
+                        _tabBaselineNote = "stock tab click not measured: " + tabs.Problem;
+                        _tabClicks.Add(new TabClickMark { Which = "stock", Tab = "-", Error = tabs.Problem });
+                        _phase = Phase.OpenTab;
+                        return;
+                    }
+                    string e0 = EditorPlacer.ClickStockTab(_setupTab);
+                    if (e0 != null) { _tabBaselineNote = "setup tab " + EditorPlacer.TabName(_setupTab) + ": " + e0; _tabClicks.Add(new TabClickMark { Which = "stock", Tab = EditorPlacer.TabName(_bedouinTab), Error = "setup click failed: " + e0 }); _phase = Phase.OpenTab; return; }
+                    _tabNext = now + TabSettleSeconds;
+                    return;
+                case 1:
+                    var m = MarkClick("stock", EditorPlacer.TabName(_bedouinTab));
+                    m.Error = EditorPlacer.ClickStockTab(_bedouinTab);
+                    _tabNext = now + TabMeasureSeconds;
+                    return;
+                case 2:
+                    MarkPostState();
+                    string e2 = EditorPlacer.ClickStockTab(_setupTab);
+                    if (e2 != null) _tabBaselineNote = "setup tab before the first Byzantine click: " + e2;
+                    _tabNext = now + TabSettleSeconds;
+                    return;
+                default:
+                    // EditorPanel.OnByzantineClick acts only in editor mode 1 (troops). Should the setup tab have left it, the
+                    // Bedouin tab (the stock troop page the Byzantine tab shares) restores it once, and the run says so.
+                    int mode = _placer.EditorMode();
+                    if (mode != 1 && !_tabRestored && _bedouinTab != null)
+                    {
+                        _tabRestored = true;
+                        _tabBaselineNote = $"the setup tab left editor mode {mode}; the Bedouin tab was clicked again before the first Byzantine click";
+                        EditorPlacer.ClickStockTab(_bedouinTab);
+                        _tabNext = now + TabSettleSeconds;
+                        _tabStep = 3;
+                        return;
+                    }
+                    _phase = Phase.OpenTab;
+                    return;
+            }
+        }
+
+        /// <summary>After the ghost probe: setup tab, then the second Byzantine click (after the Mameluk voice probe ran once).</summary>
+        private void TabSecondStep(float now)
+        {
+            switch (_tabStep++)
+            {
+                case 0:
+                    if (_setupTab == null || !_placer.TabActive)
+                    {
+                        _tabClicks.Add(new TabClickMark { Which = "byzantine-second", Tab = "Place Byzantine Troops", Error = _setupTab == null ? "no setup stock tab" : "the first Byzantine click did not open the menu" });
+                        _phase = Phase.Checks;
+                        return;
+                    }
+                    string e0 = EditorPlacer.ClickStockTab(_setupTab);
+                    if (e0 != null) { _tabClicks.Add(new TabClickMark { Which = "byzantine-second", Tab = "Place Byzantine Troops", Error = "setup click failed: " + e0 }); _phase = Phase.Checks; return; }
+                    _tabNext = now + TabSettleSeconds;
+                    return;
+                case 1:
+                    if (_placer.EditorMode() != 1)
+                    {
+                        _tabClicks.Add(new TabClickMark { Which = "byzantine-second", Tab = "Place Byzantine Troops", Error = "the setup tab left editor mode " + _placer.EditorMode() + " (the Byzantine tab acts in mode 1)" });
+                        _phase = Phase.Checks;
+                        return;
+                    }
+                    var m = MarkClick("byzantine-second", "Place Byzantine Troops");
+                    try { _b.ClickByzantineTab(); }
+                    catch (Exception ex) { m.Error = "EditorPanel.OnByzantineClick threw " + (ex.InnerException ?? ex).Message; }
+                    _tabNext = now + TabMeasureSeconds;
+                    return;
+                default:
+                    MarkPostState();
+                    _phase = Phase.Checks;
+                    return;
+            }
+        }
+
+        /// <summary>The tab-click comparison: one BZSTAT perf02-tab-click row per click and a MEASURE line (never a gate).</summary>
+        private void TabClickReport()
+        {
+            if (_tabClicks.Count == 0) { Ev.Note("S1 tab-click baseline not run (no Byzantine placement planned)"); return; }
+            LoadPhaseRows(out var rows, out var arts, out _);
+            string basePre = _tabClicks.FirstOrDefault(c => c.Which == "stock" && c.Error == null)?.PreState;
+            var results = new List<Perf02TabClick>();
+            foreach (var c in _tabClicks)
+            {
+                Perf02TabClick r;
+                if (c.Error != null && c.Frame < 0) r = new Perf02TabClick { Which = c.Which, Tab = c.Tab, Error = c.Error };
+                else
+                {
+                    Perf02Frame Conv(FrameRecord f) => f == null ? null : new Perf02Frame { Frame = f.Frame, UnityFrame = f.UnityFrame, IntervalFrame = f.IntervalFrame, Window = f.Window,
+                        DtMs = f.DeltaMs, SwMs = f.StopwatchMs, ScriptMs = f.ScriptMs, UtcS = Perf02Gc.UtcSeconds(f.Utc) };
+                    var frame = Conv(SelfTestDriver.WatchedFrame(c.Frame));
+                    var next = Enumerable.Range(c.Frame + 1, TabWatchFrames - 1).Select(i => Conv(SelfTestDriver.WatchedFrame(i))).Where(f => f != null).ToList();
+                    r = Perf02Gc.MeasureClick(c.Which, c.Tab, c.Frame, frame, next, rows, arts);
+                    r.Error = c.Error;
+                    r.PreState = c.PreState;
+                    r.PostState = c.PostState;
+                    r.PreStateSame = basePre == null || c.PreState == basePre;
+                }
+                results.Add(r);
+                Ev.Bz("counter", false, "topic", "perf02-tab-click", "which", r.Which, "tab", r.Tab, "unity_frame", r.UnityFrame, "error", r.Error ?? "-",
+                    "dt_ms", r.Frame == null ? (object)"-" : Math.Round(r.Frame.DtMs, 1), "sw_ms", r.Frame == null ? (object)"-" : Math.Round(r.Frame.SwMs, 1),
+                    "script_ms", r.Frame == null ? (object)"-" : Math.Round(r.Frame.ScriptMs, 1), "frame_ms", r.Frame == null ? (object)"-" : Math.Round(r.Frame.Ms, 1),
+                    "next_max_ms", r.NextMaxMs < 0 ? (object)"-" : Math.Round(r.NextMaxMs, 1), "next_frames", r.NextFrames, "gc_collections", r.GcCollections,
+                    "tab_click_ms", r.TabClickMs < 0 ? (object)"absent" : r.TabClickMs, "tab_click_alloc_bytes", r.TabClickAlloc < 0 ? (object)"-" : r.TabClickAlloc,
+                    "tab_native_ms", r.TabNativeMs < 0 ? (object)"-" : r.TabNativeMs, "tab_native_alloc_bytes", r.TabNativeAlloc < 0 ? (object)"-" : r.TabNativeAlloc,
+                    "our_share_ms", r.OurShareMs < 0 || r.Which == "stock" ? (object)"-" : Math.Round(r.OurShareMs, 1),
+                    "our_rows", r.OurRows.Count == 0 ? "-" : string.Join(";", r.OurRows), "pre_state", r.PreState ?? "-", "pre_state_same", r.PreStateSame,
+                    "post_state", r.PostState ?? "-");
+            }
+            Ev.Measure("S1 PERF-02 tab-click baseline", "measurement only, not a gate; " + (_tabBaselineNote != null ? _tabBaselineNote + "; " : "") +
+                $"each click from the same page (setup tab {EditorPlacer.TabName(_setupTab)}): " + string.Join(" | ", results.Select(r => r.Describe())));
         }
 
         private void Dispose()
@@ -842,6 +1012,7 @@ namespace ByzantineSelfTest
             }
 
             Perf02();
+            TabClickReport();
 
             // Speed fields.
             if (!_layoutOk) Ev.Skip("S1 speed fields readback", "GameUnit layout differs from the verified offsets: " + _layoutDetail);
@@ -922,21 +1093,35 @@ namespace ByzantineSelfTest
 
         /// <summary>The accepted PERF-02 frame rule (Perf02Gc) on this run: every long frame, every placement window and every
         /// ByzantineUnits/ByzantinePreview frame-phase row (the uncapped capture; the disk log when the capture is capped).</summary>
+        private List<Perf02PhaseRow> _phaseRows;
+        private List<Perf02ArtRow> _artRows;
+        private string _rowsSource;
+
+        /// <summary>The Units/Preview frame-phase rows and the art-phase rows of this run, parsed once (from the disk log when
+        /// the capture was capped).</summary>
+        private void LoadPhaseRows(out List<Perf02PhaseRow> rows, out List<Perf02ArtRow> arts, out string source)
+        {
+            if (_phaseRows == null)
+            {
+                IEnumerable<string> texts;
+                if (_run.Capture.Capped)
+                {
+                    texts = LogCapture.ReadDiskLog(out string diskError).Select(e => e.Text);
+                    _rowsSource = "BepInEx\\LogOutput.log (the capture was capped" + (diskError != null ? "; read error " + diskError : "") + ")";
+                }
+                else { texts = _run.Capture.Lines().Select(l => l.Text); _rowsSource = "the harness log capture (uncapped)"; }
+                var all = texts.ToList();
+                _phaseRows = all.Select(Perf02Gc.Parse).Where(r => r != null && (r.Plugin == "ByzantineUnits" || r.Plugin == "ByzantinePreview")).ToList();
+                _artRows = all.Select(Perf02Gc.ParseArt).Where(a => a != null).ToList();
+            }
+            rows = _phaseRows; arts = _artRows; source = _rowsSource;
+        }
+
         private Perf02GcResult EvaluateGc()
         {
             var frames = SelfTestDriver.AllFrames().Select(f => new Perf02Frame { Frame = f.Frame, UnityFrame = f.UnityFrame, IntervalFrame = f.IntervalFrame, Window = f.Window, DtMs = f.DeltaMs, SwMs = f.StopwatchMs, UtcS = Perf02Gc.UtcSeconds(f.Utc) }).ToList();
             var windows = _placements.Select(p => new Perf02Window { Index = p.Item.Index, Label = p.Item.Label, Group = p.Item.Group, StartS = Perf02Gc.UtcSeconds(p.StartUtc), WindowS = p.ClosedAfter, Error = p.Error != null }).ToList();
-            IEnumerable<string> texts;
-            string source;
-            if (_run.Capture.Capped)
-            {
-                texts = LogCapture.ReadDiskLog(out string diskError).Select(e => e.Text);
-                source = "BepInEx\\LogOutput.log (the capture was capped" + (diskError != null ? "; read error " + diskError : "") + ")";
-            }
-            else { texts = _run.Capture.Lines().Select(l => l.Text); source = "the harness log capture (uncapped)"; }
-            var all = texts.ToList();
-            var rows = all.Select(Perf02Gc.Parse).Where(r => r != null && (r.Plugin == "ByzantineUnits" || r.Plugin == "ByzantinePreview")).ToList();
-            var arts = all.Select(Perf02Gc.ParseArt).Where(a => a != null).ToList();
+            LoadPhaseRows(out var rows, out var arts, out string source);
             double backstop = 150.0 * _stallMs / 100.0;
             var gc = Perf02Gc.Evaluate(frames, windows, rows, _stallMs, backstop, arts);
             Ev.Bz("summary", gc.Outcome == Perf02Outcome.Fail, "topic", "perf02-gc", "outcome", gc.Outcome.ToString(), "evidence", gc.Evidence, "rows_source", source,

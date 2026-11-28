@@ -162,6 +162,82 @@ namespace ByzantineSelfTest
             }
         }
 
+        /// <summary>MainViewModel.MEMode (1: the editor's troop mode, where the Byzantine tab acts), or -1 when unreadable.</summary>
+        internal int EditorMode()
+        {
+            try { return global::CrusaderDE.MainViewModel.Instance.MEMode; }
+            catch { return -1; }
+        }
+
+        /// <summary>Editor page before a tab click (the tab-click baseline compares clicks from the same page).</summary>
+        internal string PageState()
+        {
+            try
+            {
+                var vm = global::CrusaderDE.MainViewModel.Instance;
+                return $"MEMode {vm.MEMode}, SubMode {vm.SubMode}, buildScreenID {vm.buildScreenID}, Byzantine menu active {_b.MenuActive()}";
+            }
+            catch (Exception ex) { return "editor state unreadable: " + ex.Message; }
+        }
+
+        /// <summary>
+        /// The map editor's stock troop tabs (HUD_Main BottomTabs1, the bar the Units plugin inserts its tab into): the first
+        /// stock tab (the setup page both measured clicks start from) and the Bedouin tab (the stock tab whose native page,
+        /// build screen 20, the Byzantine tab also uses). Null with a reason when either is missing.
+        /// </summary>
+        internal (Noesis.RadioButton Setup, Noesis.RadioButton Bedouin, string Problem, string Bar) StockTabs()
+        {
+            try
+            {
+                var hud = global::CrusaderDE.MainViewModel.Instance?.HUDmain;
+                if (hud == null) return (null, null, "HUD_Main unavailable", "-");
+                var bedouin = hud.FindName("RadioButtonMEBedouin") as Noesis.RadioButton;
+                var bar = hud.FindName("BottomTabs1") as Noesis.StackPanel;
+                if (bedouin == null || bar == null) return (null, null, "HUD_Main RadioButtonMEBedouin or BottomTabs1 missing", "-");
+                Noesis.RadioButton setup = null;
+                var names = new List<string>();
+                for (int i = 0; i < bar.Children.Count; i++)
+                {
+                    if (!(bar.Children[i] is Noesis.RadioButton rb)) continue;
+                    bool visible = rb.Visibility == Noesis.Visibility.Visible;
+                    names.Add(TabName(rb) + (visible ? "" : " (hidden)") + (rb.IsChecked == true ? " (checked)" : ""));
+                    if (setup == null && visible && rb.IsEnabled && !ReferenceEquals(rb, bedouin) && !string.Equals(rb.Tag as string, ByzantineTabTag, StringComparison.Ordinal)) setup = rb;
+                }
+                string list = "[" + string.Join(", ", names) + "]";
+                if (bedouin.Visibility != Noesis.Visibility.Visible || !bedouin.IsEnabled) return (setup, null, "the Bedouin troop tab is hidden or disabled", list);
+                return setup == null ? (null, bedouin, "no other visible stock tab in BottomTabs1", list) : (setup, bedouin, null, list);
+            }
+            catch (Exception ex) { return (null, null, "stock tabs unreadable: " + Inner(ex).Message, "-"); }
+        }
+
+        /// <summary>The Tag (and tooltip) the Units plugin gives its tab in the troop tab bar (EditorPanel.Attach).</summary>
+        internal const string ByzantineTabTag = "Place Byzantine Troops";
+
+        internal static string TabName(Noesis.RadioButton rb)
+        {
+            if (rb == null) return "-";
+            string name = rb.Name;
+            return string.IsNullOrEmpty(name) ? (rb.Tag as string ?? "stock tab") : name;
+        }
+
+        /// <summary>
+        /// A pointer click on a stock tab, as Noesis' ButtonBase does it: the toggle (IsChecked, its Checked handlers), the Click
+        /// event (the game's own handler connected by HUD_Main.ConnectEvent and the Units plugin's stock-tab handler), then the
+        /// bound Command if any. Null when done, else why not.
+        /// </summary>
+        internal static string ClickStockTab(Noesis.RadioButton rb)
+        {
+            try
+            {
+                rb.IsChecked = true;
+                rb.RaiseEvent(new Noesis.RoutedEventArgs(Noesis.ButtonBase.ClickEvent, rb));
+                var cmd = rb.Command;
+                if (cmd != null && cmd.CanExecute(rb.CommandParameter)) cmd.Execute(rb.CommandParameter);
+                return null;
+            }
+            catch (Exception ex) { return "click threw " + Inner(ex).GetType().Name + ": " + Inner(ex).Message; }
+        }
+
         internal string TabState()
         {
             try

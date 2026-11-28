@@ -23,6 +23,7 @@ namespace ByzantineSelfTest.GuardTests
         private static void Reset()
         {
             Get<IList>("Frames").Clear();Get<IList>("Gaps").Clear();
+            ((System.Collections.Generic.HashSet<int>)Driver.GetField("WatchFramesSet",Static).GetValue(null)).Clear();Get<IDictionary>("WatchedFramesMap").Clear();UnityEngine.Time.frameCount=0;
             foreach(string f in new[]{"_lastUpdate","_thisUpdate","_lastLateUpdateTimestamp","_lastTickAt"})Set(f,0L);
             foreach(string f in new[]{"_frame","_lastUpdateThreadId","_lastLateUpdateThreadId","_lastLateUpdateFrame","_ticks"})Set(f,0);
             Set("_lastScriptMs",0.0);Set("_lastWindow",-1);Set("_tick",null);
@@ -61,6 +62,15 @@ namespace ByzantineSelfTest.GuardTests
                 var frames=Get<IList>("Frames");FrameRecord same=SelfTestDriver.AllFrames().Single();while(frames.Count<SelfTestDriver.MaxFrames)frames.Add(same);Invoke(driver,"Update");
                 Check(SelfTestDriver.FramesCapped&&frames.Count==SelfTestDriver.MaxFrames,"existing frame cap remains bounded");
                 Serialize(same);ConsumerMaps();
+                // S1 tab-click baseline (0.1.23): a watched Unity frame is recorded whatever its length, outside the long-frame list.
+                Reset();Set("_frame",5);Set("_lastUpdate",Stopwatch.GetTimestamp());Set("_lastUpdateThreadId",thread);UnityEngine.Time.unscaledDeltaTime=0.004f;
+                SelfTestDriver.WatchFrames(300,2);UnityEngine.Time.frameCount=301;Invoke(driver,"Update");
+                FrameRecord w=SelfTestDriver.WatchedFrame(300);
+                Check(w!=null&&w.UnityFrame==301&&SelfTestDriver.AllFrames().Count==0,"a watched short frame (Unity 300, recorded at Update 301) is kept beside the long-frame list, not in it");
+                UnityEngine.Time.unscaledDeltaTime=0.08f;UnityEngine.Time.frameCount=302;Invoke(driver,"Update");
+                Check(SelfTestDriver.WatchedFrame(301)!=null&&SelfTestDriver.AllFrames().Count==1&&ReferenceEquals(SelfTestDriver.WatchedFrame(301),SelfTestDriver.AllFrames()[0]),"a watched long frame is one record in both");
+                UnityEngine.Time.unscaledDeltaTime=0.004f;UnityEngine.Time.frameCount=303;Invoke(driver,"Update");
+                Check(SelfTestDriver.WatchedFrame(302)==null&&SelfTestDriver.AllFrames().Count==1,"an unwatched short frame is still not recorded");
             }
             catch(Exception ex){Check(false,"unexpected exception: "+ex);}
             finally{Reset();}

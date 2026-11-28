@@ -36,7 +36,7 @@ namespace ByzantineSelfTest
         public int UnityFrame = -1; // Time.frameCount at that Update (-1: not recorded, e.g. runs before 0.1.21)
         public int IntervalFrame;   // the harness's previous Update (the measured interval)
         public int Window;          // placement window in progress during the measured frame
-        public double DtMs, SwMs;
+        public double DtMs, SwMs, ScriptMs;
         public double UtcS = double.NaN;   // frame_utc: the end of the measured interval
         public double Ms => Math.Max(DtMs, SwMs);
         /// <summary>Unity frame number of the measured interval: the GC row of Unity frame F reports collections during
@@ -74,6 +74,51 @@ namespace ByzantineSelfTest
     }
 
     internal enum Perf02Outcome { Pass, Fail, Incomplete }
+
+    /// <summary>
+    /// One editor tab click of the S1 tab-click baseline (lead, 2026-11-27; measurement only, never a gate): the click's
+    /// Unity frame, that frame's record (captured whatever its length), the longest of the next frames, whether a GC row
+    /// matched it, the Units 0.1.77.7 tab-click / tab-native rows of that frame (elapsed and alloc_bytes), our own share
+    /// of a Byzantine click (tab-click minus tab-native) and every other row of ours in the frame.
+    /// </summary>
+    internal sealed class Perf02TabClick
+    {
+        public string Which, Tab, PreState, PostState, Error;
+        public bool PreStateSame = true;
+        public int UnityFrame = -1;
+        public Perf02Frame Frame;
+        public double NextMaxMs = -1;
+        public int NextFrames, GcCollections;
+        public double TabClickMs = -1, TabNativeMs = -1;
+        public long TabClickAlloc = -1, TabNativeAlloc = -1;
+        public string TabClickDetail;
+        public readonly List<string> OurRows = new List<string>();
+        public bool TabRowsPresent => TabClickMs >= 0;
+        /// <summary>Our own share: tab-click minus the game's calls inside it (tab-native, Byzantine only); -1 without a tab-click row.</summary>
+        public double OurShareMs => TabClickMs < 0 ? -1 : TabClickMs - Math.Max(0, TabNativeMs);
+
+        public string Describe()
+        {
+            if (Error != null) return $"{Which} ({Tab}): not measured: {Error}";
+            var s = new System.Text.StringBuilder();
+            s.Append(Which).Append(" (").Append(Tab).Append(") frame ").Append(UnityFrame).Append(": ");
+            s.Append(Frame == null ? "frame not captured" : string.Format(CultureInfo.InvariantCulture, "{0:0.0} ms (dt {1:0.0}, sw {2:0.0}, script {3:0.0})", Frame.Ms, Frame.DtMs, Frame.SwMs, Frame.ScriptMs));
+            if (NextMaxMs >= 0) s.Append(string.Format(CultureInfo.InvariantCulture, ", next {0} frames max {1:0.0} ms", NextFrames, NextMaxMs));
+            s.Append(GcCollections > 0 ? $", GC in the frame ({GcCollections})" : ", no GC in the frame");
+            if (!TabRowsPresent) s.Append(", no tab-click row (handler under 2 ms, or Units older than 0.1.77.7)");
+            else
+            {
+                s.Append(string.Format(CultureInfo.InvariantCulture, ", tab-click {0:0.0} ms", TabClickMs));
+                if (TabClickAlloc >= 0) s.Append(string.Format(CultureInfo.InvariantCulture, " ({0} bytes)", TabClickAlloc));
+                if (TabNativeMs >= 0) s.Append(string.Format(CultureInfo.InvariantCulture, ", tab-native {0:0.0} ms{1}", TabNativeMs, TabNativeAlloc >= 0 ? $" ({TabNativeAlloc} bytes)" : ""));
+                if (OurShareMs >= 0 && TabNativeMs >= 0) s.Append(string.Format(CultureInfo.InvariantCulture, ", our share {0:0.0} ms", OurShareMs));
+            }
+            s.Append("; our rows: ").Append(OurRows.Count == 0 ? "none" : string.Join(", ", OurRows));
+            if (!PreStateSame) s.Append("; PRE-STATE DIFFERS: ").Append(PreState);
+            if (PostState != null) s.Append("; after: ").Append(PostState);
+            return s.ToString();
+        }
+    }
 
     internal sealed class Perf02FrameVerdict
     {
@@ -276,6 +321,40 @@ namespace ByzantineSelfTest
                 }
             OutsideBackstop(r, frames, windows, byz, rows, arts, work, backstopMs);
             return r;
+        }
+
+        /// <summary>The S1 tab-click baseline (Perf02TabClick) for one click of Unity frame <paramref name="clickFrame"/>: its
+        /// record (interval = the click frame, captured at the next Update), the next frames, the GC row of frame click+1, the
+        /// tab rows and our other rows of the click frame (work rows by frame, alloc-frame rows of click+1, art rows inside).</summary>
+        public static Perf02TabClick MeasureClick(string which, string tab, int clickFrame, Perf02Frame frame, IList<Perf02Frame> next,
+            IList<Perf02PhaseRow> rows, IList<Perf02ArtRow> arts)
+        {
+            rows = rows ?? new List<Perf02PhaseRow>();
+            arts = arts ?? new List<Perf02ArtRow>();
+            var c = new Perf02TabClick { Which = which, Tab = tab, UnityFrame = clickFrame, Frame = frame };
+            if (next != null && next.Count > 0) { c.NextFrames = next.Count; c.NextMaxMs = next.Max(f => f.Ms); }
+            c.GcCollections = rows.Where(x => x.Plugin == "ByzantineUnits" && x.Stage == "gc" && x.Frame == clickFrame + 1).Sum(x => x.Gen2);
+            string detail = which == "stock" ? "tab=stock" : "tab=byzantine";
+            bool Ours(Perf02PhaseRow x) => x.Plugin == "ByzantineUnits" && x.Frame == clickFrame && (string.IsNullOrEmpty(x.Rest) || x.Rest.Contains(detail));
+            var click = rows.FirstOrDefault(x => x.Stage == "tab-click" && Ours(x));
+            if (click != null) { c.TabClickMs = click.ElapsedMs; c.TabClickAlloc = click.AllocBytes; c.TabClickDetail = click.Rest; }
+            var native = rows.FirstOrDefault(x => x.Stage == "tab-native" && Ours(x));
+            if (native != null) { c.TabNativeMs = native.ElapsedMs; c.TabNativeAlloc = native.AllocBytes; }
+            foreach (var x in rows)
+            {
+                // Other work rows of the click frame (the tab rows are reported in their own fields above).
+                bool workRow = (x.Plugin == "ByzantineUnits" || x.Plugin == "ByzantinePreview") && Array.IndexOf(WorkStages, x.Stage) >= 0 && x.ElapsedMs >= WorkMs
+                    && x.WorkFrame == clickFrame && x.Stage != "tab-click" && x.Stage != "tab-native";
+                bool allocRow = x.Plugin == "ByzantineUnits" && x.Stage == "alloc-frame" && x.Frame == clickFrame + 1;
+                if (workRow) c.OurRows.Add(string.Format(CultureInfo.InvariantCulture, "{0}:{1} {2:0.0}", x.Plugin.Replace("Byzantine", ""), x.Stage, x.ElapsedMs));
+                if (allocRow) c.OurRows.Add(string.Format(CultureInfo.InvariantCulture, "{0}:alloc-frame {1} MiB", x.Plugin.Replace("Byzantine", ""), x.AllocBytes >= 0 ? x.AllocBytes >> 20 : 0));
+            }
+            if (frame != null && !double.IsNaN(frame.UtcS))
+            {
+                double start = frame.UtcS - frame.Ms / 1000.0;
+                c.OurRows.AddRange(arts.Where(a => start <= a.UtcS && a.UtcS <= frame.UtcS).Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal));
+            }
+            return c;
         }
 
         /// <summary>

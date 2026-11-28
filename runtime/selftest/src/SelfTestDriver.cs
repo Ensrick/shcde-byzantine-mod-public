@@ -59,6 +59,9 @@ namespace ByzantineSelfTest
         private static readonly object Sync = new object();
         private static readonly List<FrameRecord> Frames = new List<FrameRecord>(1024);
         private static readonly List<SimGap> Gaps = new List<SimGap>(256);
+        // Frames asked for by Unity frame number (S1's tab-click baseline): recorded whatever their length.
+        private static readonly HashSet<int> WatchFramesSet = new HashSet<int>();
+        private static readonly Dictionary<int, FrameRecord> WatchedFramesMap = new Dictionary<int, FrameRecord>();
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
 
         private static long _lastUpdate, _thisUpdate;
@@ -98,7 +101,10 @@ namespace ByzantineSelfTest
             _lastUpdate = now;
             _lastUpdateThreadId = threadId;
             _thisUpdate = now;
-            if (_frame > 1 && (dt > LongFrameMs || sw > LongFrameMs))
+            bool watched = false;
+            int measured = Time.frameCount - 1;   // the Unity frame this interval measured
+            lock (Sync) if (WatchFramesSet.Count > 0 && WatchFramesSet.Remove(measured)) watched = true;
+            if (_frame > 1 && (dt > LongFrameMs || sw > LongFrameMs || watched))
             {
                 var r = new FrameRecord {
                     Frame = _frame, UnityFrame = Time.frameCount, Utc = Evidence.Utc(), DeltaMs = dt, StopwatchMs = sw, ScriptMs = _lastScriptMs, Window = _lastWindow,
@@ -112,8 +118,12 @@ namespace ByzantineSelfTest
                 };
                 lock (Sync)
                 {
-                    if (Frames.Count < MaxFrames) Frames.Add(r);
-                    else FramesCapped = true;
+                    if (watched) WatchedFramesMap[measured] = r;
+                    if (dt > LongFrameMs || sw > LongFrameMs)
+                    {
+                        if (Frames.Count < MaxFrames) Frames.Add(r);
+                        else FramesCapped = true;
+                    }
                 }
             }
             _tick?.Invoke();
@@ -172,5 +182,18 @@ namespace ByzantineSelfTest
         }
 
         internal static List<FrameRecord> AllFrames() { lock (Sync) return new List<FrameRecord>(Frames); }
+
+        /// <summary>Records the intervals of Unity frames first..first+count-1 whatever their length (the long-frame list is
+        /// unchanged); read them with <see cref="WatchedFrame"/>.</summary>
+        internal static void WatchFrames(int firstUnityFrame, int count)
+        {
+            lock (Sync) for (int i = 0; i < count; i++) WatchFramesSet.Add(firstUnityFrame + i);
+        }
+
+        /// <summary>The record whose interval measured Unity frame <paramref name="unityFrame"/>, or null.</summary>
+        internal static FrameRecord WatchedFrame(int unityFrame)
+        {
+            lock (Sync) return WatchedFramesMap.TryGetValue(unityFrame, out FrameRecord r) ? r : null;
+        }
     }
 }

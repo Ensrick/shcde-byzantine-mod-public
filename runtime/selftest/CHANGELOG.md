@@ -1,5 +1,25 @@
 # Selftest changelog
 
+## 0.1.23 S1 PERF-02 tab-click baseline, measurement only (2026-11-27)
+
+- Lead/startup-perf request after run-20261127-172740 (frame 5627, the first Byzantine tab click, 243.1 ms with a GC
+  and the Mameluk voice probe, 8.9 ms of our rows): before the first Byzantine placement S1 now clicks the first
+  visible stock troop tab of HUD_Main BottomTabs1 (the setup page), then the stock Bedouin tab (`RadioButtonMEBedouin`,
+  the stock tab whose native page, build screen 20, the Byzantine tab also uses) through its own Click route (toggle,
+  Click event: the game's handler and the Units stock-tab handler, bound Command), the setup tab again, and the
+  Byzantine tab through `EditorPanel.OnByzantineClick` as before; after the ghost probe it clicks the setup tab and the
+  Byzantine tab a second time (the voice probe runs only on the first open). Each measured click starts from the same
+  page (pre-state compared and named when different) and between placement windows; the first Byzantine placement
+  waits 1.2 s after the click so its frames are not in the click's.
+- Per click: the click frame's record (taken whatever its length; `SelfTestDriver.WatchFrames`), the longest of the
+  next 10 frames, the GC row of the next frame, Units 0.1.77.7 `tab-click` (by `tab=stock|byzantine`) and `tab-native`
+  rows with `alloc_bytes`, our share (tab-click minus tab-native) for Byzantine clicks, and our other rows by the
+  existing matching (work rows, alloc-frame, art-phase). BZSTAT `topic=perf02-tab-click which=stock|byzantine-first|
+  byzantine-second` per click and the MEASURE line `S1 PERF-02 tab-click baseline`. Never a gate; rule (3) still
+  judges these frames in the placement phase. Without Units 0.1.77.7 (or under 2 ms) the tab rows are reported absent.
+- GuardTests Perf02GcTests 69 -> 83 (frame 5627 of the 172740 fixture reproduces the reference: 243.1 ms, GC, our rows
+  Preview driver-menu 4.5 and hook-covered 4.4, tab rows absent), DriverIntervalTests +3 (watched frames).
+
 ## 0.1.22 S1 PERF-02: backstop beyond the windows, (2b) on blocking collections (2026-11-27)
 
 - Amendment b5b5a5c5 (lead): backstop (3) also covers every other frame of the placement phase (stock windows and

@@ -203,6 +203,13 @@ Known issues: an Error/Fatal record listed in committed `known_issues.json` (ord
     alone: never PASS. Records: BZSTAT `topic=perf02-gc` (evidence, cost, both rates), `topic=perf02-frame` per
     judged frame, `topic=perf02-gc-frame` per long frame holding a collection. GuardTests reproduce the amended
     reference dry run's verdicts on run-20261127-153351, -163333 and -172740 (fixtures in `GuardTests/fixtures`).
+    Tab-click baseline (0.1.23, measurement only, never a gate): before the first Byzantine placement S1 clicks the
+    first visible stock troop tab (setup page), the stock Bedouin tab through its own Click route (measured), the
+    setup tab, then the Byzantine tab (measured, first open with the Mameluk voice probe); after the ghost probe the
+    setup tab and the Byzantine tab again (measured). Per click BZSTAT `topic=perf02-tab-click`
+    (`which=stock|byzantine-first|byzantine-second`: frame dt/sw/script, next 10 frames max, GC, Units 0.1.77.7
+    `tab-click`/`tab-native` rows with `alloc_bytes`, our share, other rows, pre- and post-state) and the MEASURE line
+    `S1 PERF-02 tab-click baseline`; tab rows absent before Units 0.1.77.7 or under 2 ms are reported, not failed.
     Before the first placement S1 waits (at most 45 s) for Landscape themes' deferred art load when that plugin is
     loaded (its LPD snapshot line with `loading=0 art_loaded=1`): the load starts 6-8 s after the editor map, holds
     the main thread about 7 s (ground atlas, 4144 tree frames, olive frames), and fell inside the stock Crossbowman
