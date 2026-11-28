@@ -1,5 +1,12 @@
 # Byzantine mod: current in-game status
 
+**2026-11-28 morning (Claude):** PERF-02 (first-placement stutter) now passes its accepted rule in two
+consecutive silent S1 runs (run-20261128-094538, -094844; worst Byzantine first placement 63-66 ms, was
+up to 186 ms). Opening the Byzantine editor tab costs our code 3-4 ms. **For your eyes:** how first
+placements feel in play. Nothing was installed this morning; the installed set is unchanged since 17:43
+yesterday. Progress and the resume order: shcde-framework-plan/evidence/CLAUDE_CONTINUATION_2026-11-26.md
+("Fifth wave").
+
 **Stop point 2026-11-27 18:05 (Claude):** all agents stopped, nothing running, lock free. Installed now:
 Units 0.1.77.7, Preview 0.1.18.7, CataphractTest 0.1.1.7, TeamHeraldry 0.1.7.2 (receipt
 runtime/abi/receipts/20261127-174318.json; G0 run-20261127-174735 PASS) on top of the evening
