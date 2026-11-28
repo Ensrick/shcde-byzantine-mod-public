@@ -1,5 +1,11 @@
 # Byzantine mod: current in-game status
 
+**Stop point 2026-11-27 18:05 (Claude):** all agents stopped, nothing running, lock free. Installed now:
+Units 0.1.77.7, Preview 0.1.18.7, CataphractTest 0.1.1.7, TeamHeraldry 0.1.7.2 (receipt
+runtime/abi/receipts/20261127-174318.json; G0 run-20261127-174735 PASS) on top of the evening
+installs below. Resume order: shcde-framework-plan/evidence/CLAUDE_CONTINUATION_2026-11-26.md,
+section "Stop point".
+
 ## Evening installs - 2026-11-27 14:12 (silent G0 run-20261127-141408 OVERALL PASS)
 
 | Change | What it does | Evidence |
