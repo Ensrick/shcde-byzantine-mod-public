@@ -935,6 +935,52 @@ namespace ByzantineSelfTest
         }
     }
 
+    /// <summary>
+    /// The direct-route probe pooled across steps (lead, 2026-11-28: run-20261128-123321 with 7 lords had 6, 9 and 18
+    /// unengaged direct-route units at steps 500, 2,000 and 10,000, all progressed, each under MinUnengaged, so the check
+    /// SKIPped). Steps are added in order from the first step with accepted move orders; the check is decided at the first
+    /// step where the pooled unengaged count reaches MinUnengaged, by the pass fraction over the pooled set. A first step
+    /// with MinUnengaged or more decides alone, as before. Later steps stay MEASURE lines.
+    /// </summary>
+    internal sealed class S5MovePool
+    {
+        public sealed class StepProbe { public int Step, Unengaged, Progressed, Engaged; }
+        public readonly List<StepProbe> Steps = new List<StepProbe>();
+        public int Unengaged => Steps.Sum(s => s.Unengaged);
+        public int Progressed => Steps.Sum(s => s.Progressed);
+        public int Engaged => Steps.Sum(s => s.Engaged);
+        /// <summary>The step whose probe decided the check, or -1 while undecided.</summary>
+        public int DecidedAt = -1;
+        public string Status = "SKIP";
+        public double Fraction = -1;
+
+        /// <summary>Adds one step's direct-route probe; returns true when this step decides the check.</summary>
+        public bool Add(int step, int unengaged, int progressed, int engaged, double passFraction)
+        {
+            if (DecidedAt >= 0) return false;
+            Steps.Add(new StepProbe { Step = step, Unengaged = unengaged, Progressed = progressed, Engaged = engaged });
+            Status = S5MoveJudge.Status(Unengaged, Progressed, passFraction, out Fraction);
+            if (Status == "SKIP") return false;
+            DecidedAt = step;
+            return true;
+        }
+
+        public string Text(double passFraction)
+        {
+            string per = string.Join(", ", Steps.Select(s => $"step {s.Step} {s.Progressed} of {s.Unengaged} ({s.Engaged} engaged)"));
+            string pct = Fraction < 0 ? "-" : (Fraction * 100).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+            string verdict = Status == "SKIP"
+                ? $"fewer than {S5MoveJudge.MinUnengaged} unengaged direct-route units pooled, not judged"
+                : $"{Status} at pass fraction {passFraction.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}, decided at step {DecidedAt}";
+            return $"direct route pooled over {Steps.Count} step(s): {Progressed} of {Unengaged} unengaged progressed ({pct} %) [{per}]; {verdict}";
+        }
+
+        public S5Obj ToObj(double passFraction) => new S5Obj().Add("status", Status).Add("decided_at_step", DecidedAt < 0 ? (object)null : DecidedAt)
+            .Add("unengaged", Unengaged).Add("progressed", Progressed).Add("engaged", Engaged)
+            .Add("progressed_fraction", Fraction < 0 ? (object)null : Math.Round(Fraction, 4)).Add("pass_fraction", passFraction).Add("min_unengaged", S5MoveJudge.MinUnengaged)
+            .Add("steps", Steps.Select(s => (object)new S5Obj().Add("step", s.Step).Add("unengaged", s.Unengaged).Add("progressed", s.Progressed).Add("engaged", s.Engaged)).ToList());
+    }
+
     internal enum S5AdmitKind { Wait, Admit, Fail }
 
     internal static class S5Readiness

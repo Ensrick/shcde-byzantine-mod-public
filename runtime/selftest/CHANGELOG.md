@@ -1,5 +1,17 @@
 # Selftest changelog
 
+## 0.1.24 S5 move check: the direct-route probe pooled across steps (2026-11-28)
+
+- Lead request after run-20261128-123321 (7 lords, 2,533 live units, 0 FAIL, ended INCOMPLETE only on this check):
+  the direct-route move probe had 6, 9 and 18 unengaged units at steps 500, 2,000 and 10,000, all progressed, each
+  under the 20-unit minimum, so `S5 mass move orders moved units` SKIPped. Now the steps' direct-route probes are pooled
+  in order from the first step with accepted orders (`S5MovePool`): the check is decided at the first step where the
+  pooled unengaged count reaches 20, by the pass fraction (0.5) over the pooled set; a first step with 20 or more
+  decides alone, as before; fewer than 20 pooled over the whole run stays SKIP. Reported per step and pooled: the check
+  detail, MEASURE `S5 step N move pool`, and `move_pool` in the step record of s5-result.json.
+- GuardTests 1322 -> 1331: S5StressTests +9, reproducing run-20261128-123321 from its own s5-result.json (fixture
+  `s5-move-probe-123321.json`): each step SKIP alone, pooled 33 of 33 -> PASS, decided at step 10000.
+
 ## 0.1.23 S1 PERF-02 tab-click baseline, measurement only (2026-11-27)
 
 - Lead/startup-perf request after run-20261127-172740 (frame 5627, the first Byzantine tab click, 243.1 ms with a GC

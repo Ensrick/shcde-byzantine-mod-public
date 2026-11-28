@@ -418,7 +418,11 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   after the orders: progressed = arrived or `move_probe_tiles` (2) closer, counted on units not engaged in combat (no
   melee/projectile damage dealt or taken since the orders: SE `OnUnitTakeMeleeDamage` Post,
   `OnUnitTakeProjectileDamageEx` Pre) of the route the harness drives itself, the direct route (`MoveToTile` +
-  `r_AIState = 101` on units without a tribe, the human slot); at least 20 such units or SKIP. The computer lords'
+  `r_AIState = 101` on units without a tribe, the human slot); at least 20 such units or SKIP. Since 0.1.24 the steps'
+  direct-route probes are pooled in order from the first step with accepted orders (`S5MovePool`; run-20261128-123321
+  had 6, 9 and 18): the check is decided at the first step where the pooled unengaged count reaches 20, by the pass
+  fraction over the pooled set, reported per step and pooled (`move_pool`, MEASURE `S5 step N move pool`); a first
+  step with 20 or more decides alone, as before. The computer lords'
   tribes (`IssueMoveHereCommand`) are reported per route (`tribe`, `tribe-refused`, `tribe-unordered`) with why each
   non-mover did not progress (`S5MoveJudge.NonMoverReason`: its tribe objective re-tasked, an attack or follow target,
   no path plan, farther than at the order, ...), the tribes' stances and the direct non-movers' `r_AIState` values

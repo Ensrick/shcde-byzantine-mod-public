@@ -1,0 +1,65 @@
+{
+ "source": "run-20261128-123321/s5-result.json (steps[].move_probe, direct route only) and s5-stress-plan.json move_pass_fraction; extracted read-only",
+ "run": "byz-20261128-123326-a5b9a6",
+ "harness_sha256": "ae0a13f18156d269c174eb104aed846ea78f880cdc892224c437823870d38405",
+ "move_pass_fraction": 0.5,
+ "steps": [
+  {
+   "target": 500,
+   "status": "completed",
+   "move_probe": {
+    "seconds": 10,
+    "judgement": "SKIP",
+    "judged_route": "direct",
+    "routes": {
+     "direct": {
+      "alive": 47,
+      "engaged": 41,
+      "unengaged": 6,
+      "progressed": 6,
+      "progressed_fraction": 1,
+      "non_mover_reasons": {}
+     }
+    }
+   }
+  },
+  {
+   "target": 2000,
+   "status": "completed",
+   "move_probe": {
+    "seconds": 10,
+    "judgement": "SKIP",
+    "judged_route": "direct",
+    "routes": {
+     "direct": {
+      "alive": 69,
+      "engaged": 60,
+      "unengaged": 9,
+      "progressed": 9,
+      "progressed_fraction": 1,
+      "non_mover_reasons": {}
+     }
+    }
+   }
+  },
+  {
+   "target": 10000,
+   "status": "completed",
+   "move_probe": {
+    "seconds": 10.01,
+    "judgement": "SKIP",
+    "judged_route": "direct",
+    "routes": {
+     "direct": {
+      "alive": 121,
+      "engaged": 103,
+      "unengaged": 18,
+      "progressed": 18,
+      "progressed_fraction": 1,
+      "non_mover_reasons": {}
+     }
+    }
+   }
+  }
+ ]
+}

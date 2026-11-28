@@ -219,7 +219,9 @@ namespace ByzantineSelfTest
         private readonly Dictionary<int, S5Obj> _economyBaseline = new Dictionary<int, S5Obj>();
         private readonly Dictionary<int, int> _nonHarnessMilitaryBaseline = new Dictionary<int, int>(), _nonHarnessMilitaryMax = new Dictionary<int, int>();
         private int _totalKillsMelee, _totalKillsProjectile;
-        private bool _firstMoveJudged;
+        // The move check: the direct-route probe pooled across steps until MinUnengaged (S5MovePool, 0.1.24).
+        private readonly S5MovePool _movePool = new S5MovePool();
+        private int _probeUnengaged = -1, _probeProgressed, _probeEngaged;
         private bool _moveProbeDone;
         private string _moveProbeStatus, _moveProbeDetail;
         private readonly Dictionary<int, string> _tribeOrderRoute = new Dictionary<int, string>();
@@ -1384,7 +1386,7 @@ namespace ByzantineSelfTest
                     _ordered.Clear();
                     _tribeOrderRoute.Clear();
                     _moveProbeDone = false;
-                    _moveProbeStatus = null; _moveProbeDetail = null;
+                    _moveProbeStatus = null; _moveProbeDetail = null; _probeUnengaged = -1;
                     lock (_sync) { _engaged.Clear(); _engagementEvents = 0; }
                     _trackEngagement = true;
                 }
@@ -1522,11 +1524,17 @@ namespace ByzantineSelfTest
                 .Add("engaged_alive", fightAlive).Add("engaged_moved", fightMoved).Add("engagement_events", engagementEvents).Add("judgement", status)
                 .Add("rule", $"moved = arrived or at least {_plan.MoveProgressTiles} tiles (Chebyshev) closer to its target after {_plan.MoveSeconds:0} s; engaged = dealt or took melee/projectile damage since the move orders; judged on the unengaged units (pass fraction {_plan.MovePassFraction:0.##}, at least {S5MoveJudge.MinUnengaged})"));
             Ev.Measure($"S5 step {_step.Target} movement", $"{freeMoved} of {freeAlive} unengaged ordered units moved ({(freeFraction < 0 ? "-" : (freeFraction * 100).ToString("0.0"))} %, {freeArrived} arrived); engaged in combat: {fightAlive} ({fightMoved} of them moved); all {moved} of {alive}; orders: {_step.MoveTribeOrders} tribe ({_step.MoveTribeRefused} refused), {_step.MovePluginOrders} plugin-route ({_step.MovePluginAccepted} accepted)");
-            if (!_firstMoveJudged && (_step.MoveTribeOrders + _step.MovePluginAccepted) > 0 && _moveProbeStatus != null)
+            if (_movePool.DecidedAt < 0 && (_step.MoveTribeOrders + _step.MovePluginAccepted) > 0 && _moveProbeStatus != null && _probeUnengaged >= 0)
             {
-                _firstMoveJudged = true;
-                _moveCheckStatus = _moveProbeStatus;
-                _moveCheckDetail = $"step {_step.Target}: {_moveProbeDetail}; at {_plan.MoveSeconds:0} s: {freeMoved} of {freeAlive} unengaged and {fightMoved} of {fightAlive} engaged units had moved (MEASURE); later steps are MEASURE lines (stress outcome)";
+                bool decided = _movePool.Add(_step.Target, _probeUnengaged, _probeProgressed, _probeEngaged, _plan.MovePassFraction);
+                _moveCheckStatus = _movePool.Status;
+                string at = $"at {_plan.MoveSeconds:0} s: {freeMoved} of {freeAlive} unengaged and {fightMoved} of {fightAlive} engaged units had moved (MEASURE)";
+                // A first step that decides alone reads as before; otherwise the pooled line leads, with every step in it.
+                _moveCheckDetail = (_movePool.Steps.Count > 1 || !decided ? _movePool.Text(_plan.MovePassFraction) + "; " : "")
+                    + $"step {_step.Target}: {_moveProbeDetail}; {at}; "
+                    + (decided ? "later steps are MEASURE lines (stress outcome)" : $"later steps pooled until {S5MoveJudge.MinUnengaged} unengaged direct-route units");
+                _step.Record.Add("move_pool", _movePool.ToObj(_plan.MovePassFraction));
+                if (_movePool.Steps.Count > 1 || !decided) Ev.Measure($"S5 step {_step.Target} move pool", _movePool.Text(_plan.MovePassFraction));
             }
             Go(Phase.BattleOrders, now);
         }
@@ -1581,6 +1589,7 @@ namespace ByzantineSelfTest
             }
             int[] direct = per.TryGetValue(S5MoveJudge.Direct, out int[] dv) ? dv : new int[4];
             string status = S5MoveJudge.Status(direct[2], direct[3], _plan.MovePassFraction, out double fraction);
+            _probeUnengaged = direct[2]; _probeProgressed = direct[3]; _probeEngaged = direct[1];
             string Others() => string.Join("; ", per.Where(kv => kv.Key != S5MoveJudge.Direct).Select(kv => $"{kv.Key} route {kv.Value[3]} of {kv.Value[2]} unengaged progressed ({kv.Value[1]} engaged)"));
             string Reasons(string route) => reasons.TryGetValue(route, out var rs) && rs.Count > 0 ? " [not progressed: " + string.Join(", ", rs.OrderByDescending(x => x.Value).Select(x => $"{x.Value} {x.Key}")) + "]" : "";
             _moveProbeStatus = status;

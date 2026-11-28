@@ -537,6 +537,7 @@ namespace ByzantineSelfTest.GuardTests
             T("move judge: unengaged units below the pass fraction fail", S5MoveJudge.Status(40, 19, 0.5, out _) == "FAIL");
             T("move judge: fewer than the minimum unengaged units are not judged (SKIP)", S5MoveJudge.Status(S5MoveJudge.MinUnengaged - 1, S5MoveJudge.MinUnengaged - 1, 0.5, out _) == "SKIP");
             T("move judge: no unengaged unit reads fraction -1", S5MoveJudge.Status(0, 0, 0.5, out double f0) == "SKIP" && f0 == -1);
+            MovePool();
             // 0.1.20 early probe. run-20261127-153650: 0 unengaged arrivals in every step; the probe judges the direct route early.
             T("move probe: arrived or probe_tiles closer progressed", S5MoveJudge.Progressed(10, 0, 2) && S5MoveJudge.Progressed(10, 8, 2) && !S5MoveJudge.Progressed(10, 9, 2));
             T("move probe: reasons, in order of evidence",
@@ -678,9 +679,54 @@ namespace ByzantineSelfTest.GuardTests
                 || src.Contains("CountContextHook(a.Phase.ToString())) return;\n            MarkEngaged(a.AttackingUnitId, a.AttackedUnitId)"));
             T("driver: the load check uses the classified comparison", System.Text.RegularExpressions.Regex.IsMatch(src, @"S5Conservation\.Compare\(_beforeSave, c\.Keys,\s*\r?\n\s*k =>"));
             T("driver: OnTick intervals outside every window are attributed to the phase", src.Contains("_step.OutsideTicks[where]") && src.Contains("tick_interval_outside_windows"));
-            T("driver: the move check is judged on the early probe's direct route", src.Contains("S5MoveJudge.Status(direct[2], direct[3]") && src.Contains("_moveCheckStatus = _moveProbeStatus")
+            T("driver: the move check is judged on the early probe's direct route, pooled across steps", src.Contains("S5MoveJudge.Status(direct[2], direct[3]")
+                && src.Contains("_probeUnengaged = direct[2]; _probeProgressed = direct[3]; _probeEngaged = direct[1];")
+                && src.Contains("_movePool.Add(_step.Target, _probeUnengaged, _probeProgressed, _probeEngaged, _plan.MovePassFraction)") && src.Contains("_moveCheckStatus = _movePool.Status")
                 && src.Contains("Go(Phase.Move, now, (float)_plan.MoveProbeSeconds)"));
             T("driver: tribe lookups are guarded (no SE error line for an invalid id)", src.Contains("tribes.IsValidId(o.Tribe) && tribes.TryGetTribeById(o.Tribe, out tr)"));
+        }
+
+        // 0.1.24: the direct-route probe pooled across steps (lead, 2026-11-28; run-20261128-123321, 7 lords: 6, 9 and 18).
+        private static void MovePool()
+        {
+            string path = null;
+            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null && path == null; dir = dir.Parent)
+            {
+                string p = Path.Combine(dir.FullName, "tools", "selftest", "GuardTests", "fixtures", "s5-move-probe-123321.json");
+                if (File.Exists(p)) path = p;
+            }
+            T("move pool: fixture s5-move-probe-123321.json found", path != null);
+            if (path != null)
+            {
+                var root = (Dictionary<string, object>)S2Json.Parse(File.ReadAllText(path));
+                double pf = Convert.ToDouble(root["move_pass_fraction"], System.Globalization.CultureInfo.InvariantCulture);
+                var pool = new S5MovePool();
+                var decidedAt = new List<int>();
+                var perStep = new List<string>();
+                foreach (Dictionary<string, object> s in (List<object>)root["steps"])
+                {
+                    var mp = (Dictionary<string, object>)s["move_probe"];
+                    var d = (Dictionary<string, object>)((Dictionary<string, object>)mp["routes"])["direct"];
+                    int step = Convert.ToInt32(s["target"]), un = Convert.ToInt32(d["unengaged"]), pr = Convert.ToInt32(d["progressed"]), en = Convert.ToInt32(d["engaged"]);
+                    perStep.Add($"{step}:{(string)mp["judgement"]}:{pr}/{un}");
+                    if (pool.Add(step, un, pr, en, pf)) decidedAt.Add(step);
+                }
+                T("move pool 123321: every step alone was SKIP (6, 9, 18 unengaged, all progressed)", string.Join(" ", perStep) == "500:SKIP:6/6 2000:SKIP:9/9 10000:SKIP:18/18", string.Join(" ", perStep));
+                T("move pool 123321: pooled 33 of 33 -> PASS, decided at step 10000", pool.Status == "PASS" && pool.Unengaged == 33 && pool.Progressed == 33 && pool.DecidedAt == 10000
+                    && decidedAt.SequenceEqual(new[] { 10000 }), pool.Text(pf));
+                T("move pool 123321: the text reports per step and pooled", pool.Text(pf) == "direct route pooled over 3 step(s): 33 of 33 unengaged progressed (100.0 %) [step 500 6 of 6 (41 engaged), step 2000 9 of 9 (60 engaged), step 10000 18 of 18 (103 engaged)]; PASS at pass fraction 0.5, decided at step 10000", pool.Text(pf));
+            }
+            var one = new S5MovePool();
+            T("move pool: a first step with 20 or more decides alone, as before", one.Add(500, 40, 20, 3, 0.5) && one.Status == "PASS" && one.Steps.Count == 1 && !one.Add(2000, 40, 0, 0, 0.5) && one.Steps.Count == 1);
+            var fail = new S5MovePool();
+            T("move pool: pooled below the pass fraction FAILs", !fail.Add(500, 12, 2, 0, 0.5) && fail.Add(2000, 12, 9, 0, 0.5) && fail.Status == "FAIL" && fail.Unengaged == 24 && fail.Progressed == 11, fail.Text(0.5));
+            var edge = new S5MovePool();
+            T("move pool: exactly 20 pooled at exactly the pass fraction PASSes", !edge.Add(500, 10, 5, 0, 0.5) && edge.Add(2000, 10, 5, 0, 0.5) && edge.Status == "PASS");
+            var skip = new S5MovePool();
+            skip.Add(500, 6, 6, 41, 0.5); skip.Add(2000, 9, 9, 60, 0.5);
+            T("move pool: fewer than 20 pooled stays SKIP and says so", skip.Status == "SKIP" && skip.DecidedAt == -1 && skip.Text(0.5).EndsWith("fewer than 20 unengaged direct-route units pooled, not judged"), skip.Text(0.5));
+            var empty = new S5MovePool();
+            T("move pool: no step reads SKIP with fraction -1", empty.Status == "SKIP" && empty.Fraction == -1 && empty.Unengaged == 0);
         }
 
         private static void Readiness()
