@@ -198,3 +198,29 @@ gc-acceptance-172740.txt)); #49 is CataphractTest's work and recorded as ISSUES 
 to its loading code by Claude); frame 5627 gets tab-click rows in Units 0.1.77.7
 ([`../0.1.77.7-tabclick/README.md`](../0.1.77.7-tabclick/README.md)) and a stock-tab click baseline in S1. Left for
 PERF-02: (1) #49 (CAT-PERF-01) and (3) frame 5627.
+
+## PERF-02 met in automation (2026-11-28), pending the author's feel in play
+
+Installed cohort: ByzantineUnits 0.1.77.7, ByzantinePreview 0.1.18.7, ByzantineCataphractTest 0.1.1.7,
+ByzantineTeamHeraldry 0.1.7.2 (receipt `runtime/abi/receipts/20261127-174318.json`); S1 harness 0.1.23 judges the
+accepted rule with both amendments.
+
+| S1 run | Overall | PERF-02 | Worst Byzantine frame | (2b) blocking collections | Frames judged |
+|---|---|---|---:|---|---|
+| run-20261128-094538 | PASS, 0 FAIL | PASS | 62.7 ms | 1 in 23.5 s = 0.043/s vs floored stock 0.055/s, 0.77x | none |
+| run-20261128-094844 | PASS, 0 FAIL | PASS | 66.0 ms | 1 in 23.5 s = 0.043/s vs floored stock 0.055/s, 0.77x | none |
+
+Tab-click baseline (MEASURE, same pre-state): stock Bedouin tab 85.8 / 82.2 ms (the game's own handler, no tab-click
+row of ours over 2 ms); first Byzantine open 13.7 / 18.0 ms (tab-click 3.1 / 3.9 ms); second Byzantine open 3.4 / 3.5
+ms. So frame 5627 of run-20261127-172740 (243.1 ms) was not the tab handler itself.
+
+Residuals:
+
+- CAT-PERF-01 (Codex-owned): CataphractTest's synchronous first-use loads can still put a Cataphract window over
+  100 ms when they meet a Units first-use upload in the same frame, as #49 in run-20261127-172740 (108.7 ms) showed;
+  the two passing runs did not hit that coincidence.
+- Optional follow-up: the first Byzantine tab open queues every editor ghost page at once; in 094844 the next 10
+  frames peaked at 100.7 ms with a 31 MiB Units alloc-frame (48.5 ms in 094538). Spreading the tab-open ghost prefetch
+  over frames would remove it. Not built.
+- Pending since PERF-02e: ByzantineTeamHeraldry `VerifiedDdsPage` should log the logical page length at its next
+  rebuild.
