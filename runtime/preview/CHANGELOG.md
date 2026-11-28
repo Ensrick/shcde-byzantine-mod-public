@@ -1,4 +1,7 @@
 # Byzantine animation preview
+
+**Carry forward (2026-11-28): the next Preview build must include `d6115c35`** (PRV-05, branch
+`claude/preview-01188-prv05-20261128`, fixed in source as 0.1.18.8, not installed; recipes/0.1.18.8-prv05/README.md).
 ## 0.1.19 clock/frame interval diagnostics (2026-10-22, source candidate)
 
 - Add the shared art-operation raw clock and thread endpoints without changing page loading, appearance, hash integrity or elapsed-time boundaries.
