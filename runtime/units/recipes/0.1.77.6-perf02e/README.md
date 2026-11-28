@@ -212,7 +212,8 @@ accepted rule with both amendments.
 
 Tab-click baseline (MEASURE, same pre-state): stock Bedouin tab 85.8 / 82.2 ms (the game's own handler, no tab-click
 row of ours over 2 ms); first Byzantine open 13.7 / 18.0 ms (tab-click 3.1 / 3.9 ms); second Byzantine open 3.4 / 3.5
-ms. So frame 5627 of run-20261127-172740 (243.1 ms) was not the tab handler itself.
+ms. The handler itself costs 3-4 ms, so most of frame 5627 of run-20261127-172740 (243.1 ms) lay outside it (that
+frame also held a collection and the Mameluk voice probe).
 
 Residuals:
 
