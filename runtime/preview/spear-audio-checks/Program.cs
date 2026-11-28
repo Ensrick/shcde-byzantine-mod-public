@@ -56,6 +56,26 @@ for (int id = 0; id < 329; id++)
 var special = new SpearKillMix(42); int specials = 0;
 for (int i = 0; i < 3; i++) if (special.Next(i % 2 == 0 ? 186 : 242) == 187) specials++;
 Check(specials == 2, "special victim polearm mix");
+// PRV-05: special-victim cues arrive at the attacker's tile (186 for Pikeman carriers = Hoplites, 242 for
+// types 3/55/84); every other eligible kill cue at the victim's tile.
+int tileChecks = 0;
+foreach (int sound in new[] { 240, 241, 186, 242 })
+{
+    Check(SpearKillMix.AcceptsCueTile(sound, 10, 20, 10, 20, 11, 21), "victim-tile cue " + sound + " rejected"); tileChecks++;
+    Check(SpearKillMix.AcceptsCueTile(sound, 7, 7, 7, 7, 7, 7), "shared-tile cue " + sound + " rejected"); tileChecks++;
+}
+Check(SpearKillMix.AcceptsCueTile(186, 11, 21, 10, 20, 11, 21), "Hoplite special-victim 186 at the attacker tile rejected (PRV-05)"); tileChecks++;
+Check(SpearKillMix.AcceptsCueTile(242, 11, 21, 10, 20, 11, 21), "special-victim 242 at the attacker tile rejected"); tileChecks++;
+foreach (int sound in new[] { 240, 241, 118, 153, 187, 182, 0 })
+{
+    Check(!SpearKillMix.AcceptsCueTile(sound, 11, 21, 10, 20, 11, 21), "non-special cue " + sound + " accepted at the attacker tile"); tileChecks++;
+}
+foreach (int sound in new[] { 186, 242, 240 })
+{
+    Check(!SpearKillMix.AcceptsCueTile(sound, 30, 40, 10, 20, 11, 21), "cue " + sound + " at an unrelated tile accepted"); tileChecks++;
+    Check(!SpearKillMix.AcceptsCueTile(sound, 10, 21, 10, 20, 11, 22), "cue " + sound + " matching one coordinate accepted"); tileChecks++;
+}
+Console.WriteLine("PASS: " + tileChecks + " kill-cue tile cases (PRV-05 special-victim 186 at the attacker tile).");
 Console.WriteLine("PASS: 16,000 impact selections cover every clip without adjacent repeats; 30,000 kill choices have exact shuffled 2:1 groups; both native spear death banks and special victim branch; other 325 banks unchanged by mapping.");
 if (args.Length == 2)
 {

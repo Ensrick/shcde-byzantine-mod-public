@@ -1,5 +1,15 @@
 # Byzantine animation preview
 
+## 0.1.18.8 PRV-05 Hoplite special-victim kill cue (2026-11-28, staged from a side branch, not installed)
+
+- Built on 0.1.18.7 (49c65051). The Hoplite kill-sound route also accepts the native special-victim cue 186 at the
+  attacker's tile (melee routine 0x199110 plays it there for Pikeman carriers; 0.1.18.7 accepted only 242, which a
+  Pikeman never produces), so that kill joins the existing 2:1 spear/native mix (186 -> 187). The tile test is now the
+  pure `SpearKillMix.AcceptsCueTile`, covered by spear-audio-checks. No other change.
+- Inactive in the current install: the sound quarantine (runtime/combat-audio/quarantine/README.md) archives
+  `SpearAudio/SpearImpacts.dat`, so the route never installs ("Optional spear impacts unavailable"). This does not
+  reopen it; the fix takes effect only if the author reopens spear sounds.
+
 ## 0.1.18.7 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.18.6 (d70b11d6). Same shared loader change as ByzantineUnits 0.1.77.6: page files reuse the smallest free
