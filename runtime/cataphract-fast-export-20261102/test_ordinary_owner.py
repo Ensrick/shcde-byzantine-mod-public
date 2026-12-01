@@ -39,8 +39,12 @@ GIB=2**30
 def branch(marker):
     tree=ast.parse((POST/'ordinary_resident_owner.py').read_bytes())
     cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='OrdinaryResidentOwner')
-    method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='run_once')
-    node=next(n for n in ast.walk(method) if isinstance(n,ast.If) and marker in ast.unparse(n.test))
+    # The same production branch can move into a shared arm helper without
+    # changing this actual-source fixture's semantic entry. Unique match only.
+    nodes=[n for method in cls.body if isinstance(method,ast.FunctionDef) for n in ast.walk(method)
+           if isinstance(n,ast.If) and marker in ast.unparse(n.test)]
+    if len(nodes)!=1:raise AssertionError('One actual production admission branch required')
+    node=nodes[0]
     return ast.fix_missing_locations(ast.Module(body=copy.deepcopy(node.body),type_ignores=[]))
 
 def sample(now=10,**overrides):
@@ -117,7 +121,7 @@ class HandshakeBranches(unittest.TestCase):
                    controller=controller,renderer=identity,preSTART=True,innerJob={},rendererImage={'image':True})
         proof=NS(identity=identity,handle=33)
         members=NS(capture=lambda:events.append('fresh-complete-census') or [proof],contains=lambda value:value==identity)
-        scope=dict(OWNER.__dict__,self=NS(run=Path('C:/fixture'),scope=dict(sourceRef='f'*40,executables=[{},dict(path='renderer.exe')])),
+        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),scope=dict(sourceRef='f'*40,executables=[{},dict(path='renderer.exe')])),
             descriptor=descriptor,child=NS(identity=controller),current=[],members=members,api=NS(member=lambda h,j:True),job=NS(handle=99,usage=lambda:{}),parent={},
             read_regular=lambda *a:json.dumps(ready).encode(),pin=lambda *a:{'pinned':True},inner_limits=lambda row:None,
             process_image=lambda *a:{'image':True},fresh_gpu=lambda startup=False:events.append(('gpu-startup',startup)),host=lambda *a,**k:events.append(('host-startup',k['admission'])),
@@ -132,7 +136,7 @@ class HandshakeBranches(unittest.TestCase):
         pulse.observe=observe
         def gpu(startup=False):events.append(('gpu-startup',startup));return dict(measuredAt=10,freeMiB=8192)
         def host(*a,**kw):events.append(('host-startup',kw['admission']));return sample()
-        scope=dict(OWNER.__dict__,self=NS(run=Path('C:/fixture'),source_check=lambda:events.append('source')),
+        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),source_check=lambda:events.append('source')),
                    request=None,descriptor=dict(nonce='a'*32),child=NS(identity=controller),ready=dict(renderer=identity),parent={},api=object(),job=NS(usage=lambda:{}),pulse=pulse,
                    read_regular=lambda *a:json.dumps(request).encode(),fresh_gpu=gpu,host=host,publish=lambda *a:events.append('admitted'),pin=lambda *a:{'pin':True})
         with patch.object(OWNER.time,'perf_counter',return_value=10):exec(compile(branch('not start_admitted'),str(POST/'ordinary_resident_owner.py'),'exec'),scope)
@@ -140,7 +144,7 @@ class HandshakeBranches(unittest.TestCase):
     def test_final_request_refusal_propagates_without_ack(self):
         request=dict(schema='cat-ordinary-resident-start-request/1',nonce='a'*32,controller={},renderer={},sequence=1,measuredAt=10)
         events=[]
-        scope=dict(OWNER.__dict__,self=NS(run=Path('C:/fixture'),source_check=lambda:None),descriptor=dict(nonce='a'*32),child=NS(identity={}),ready=dict(renderer={}),pulse=NS(sequence=1,observe=lambda:None),
+        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),source_check=lambda:None),descriptor=dict(nonce='a'*32),child=NS(identity={}),ready=dict(renderer={}),pulse=NS(sequence=1,observe=lambda:None),
                    read_regular=lambda *a:json.dumps(request).encode(),fresh_gpu=lambda **kw:(_ for _ in ()).throw(ValueError('GPU8192 refused')),publish=lambda *a:events.append('ack'))
         with patch.object(OWNER.time,'perf_counter',return_value=10),self.assertRaisesRegex(ValueError,'GPU8192'):exec(compile(branch('not start_admitted'),str(POST/'ordinary_resident_owner.py'),'exec'),scope)
         self.assertEqual(events,[])

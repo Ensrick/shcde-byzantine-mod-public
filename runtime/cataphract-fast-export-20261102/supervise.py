@@ -383,6 +383,10 @@ class PilotSupervisor:
             and self.budget == 6*GIB and self.resident == (4 if original_groups else 3)*GIB and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
         film_resident, film_scope = 3*GIB, 'legacy-absent'
+        guardian=getattr(self,'ordinary_guardian',None)
+        diagnostic=guardian is not None and guardian.profile.diagnostic
+        if 'ordinaryDiagnosticOwner' in hold and not diagnostic:
+            raise ValueError('Named ordinary diagnostic requires its retained parent lease')
         if authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1' and 'sameFilmScope' in hold:
             scope = hold['sameFilmScope']
             film_resident = None
@@ -393,6 +397,10 @@ class PilotSupervisor:
                         maximumContexts=scope['maximumContexts'], renderJobs=3, labels=['A', 'B', 'A2'], samples=64, scale=2)):
                 film_scope = scope['maximumContexts']
                 film_resident = (3 if film_scope == 8 else 4)*GIB
+        if diagnostic:
+            guardian.profile.validate_hold(hold,guardian.scope,ROOT)
+            film_resident=4*GIB
+            film_scope=('ordinary-diagnostic',guardian.profile.name,guardian.arm)
         same_film = (authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1'
             and set(authority.workers) == {ADAPTIVE_SAME_FILM_WORKER} and worker == ADAPTIVE_SAME_FILM_WORKER
             and self.budget == 6*GIB and self.resident == film_resident and self.timeout == 300
@@ -400,7 +408,12 @@ class PilotSupervisor:
             and self.bank_capability is None and 'residentWindow' not in hold
             and hold.get('cyclesConcurrentStatesFactor') == '0.25')
         contract = None
-        if same_film:
+        if same_film and diagnostic:
+            paths=guardian.profile.arm_paths(guardian.scope['paths'],guardian.arm)
+            if tuple(self.args)!=guardian.profile.worker_args(paths,guardian.scope['sourceRef'],guardian.arm):
+                raise ValueError('Exact named diagnostic arm/source/out/scratch selector required')
+            contract=('ordinary-diagnostic',tuple(self.args),'0.25',film_scope,film_resident,guardian.worker_deadline)
+        elif same_film:
             if (len(self.args) != 6 or any(type(arg) is not str or not arg for arg in self.args)
                     or set(self.args[::2]) != {'--source-ref', '--out', '--scratch'}):
                 raise ValueError('Exact same-film source/out/scratch arguments required')
@@ -832,6 +845,12 @@ class PilotSupervisor:
         child, job, samples, outputs = None, None, None, []
         cancellation, last_job, fatal = None, None, None
         began = self.clock(); self.deadline = began+self.timeout
+        guardian=getattr(self,'ordinary_guardian',None)
+        if guardian is not None and guardian.profile.diagnostic:
+            # The second arm receives the same original absolute deadline. Its
+            #300s envelope is a ceiling, never a fresh300s allowance.
+            self.deadline=min(self.deadline,guardian.worker_deadline)
+            record['ordinaryAggregateWorkerDeadline']=guardian.worker_deadline
         try:
             if self.bank_capability is not None:
                 record['bankCapability']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)

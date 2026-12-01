@@ -135,21 +135,43 @@ def record_gpu_entry_deferral(error,result):
     return clean_defer
 
 
-def authorize():
+def authorize(*, keeper14=False, depth_arm=None):
+    need(depth_arm in (None,'original','current') and not (keeper14 and depth_arm is not None),
+        'One explicit diagnostic selection required')
+    need(type(keeper14)is bool, 'Keeper14 selection must be an exact bool')
+    qualification, films = QUALIFICATION_SCOPE, SAME_FILM_SCOPE
+    if keeper14:
+        from keeper14_control import QUALIFICATION_SCOPE as qualification, SAME_FILM_SCOPE as films
+    elif depth_arm is not None:
+        from original_depth14_control import QUALIFICATION_SCOPE as qualification, SAME_FILM_SCOPE as films
     import resource_safety as safety
     from action_export import authorize_metadata_reference
     hold=safety.require_released_hold();env=safety.load_work_envelope(hold)
     record=hold['workEnvelope']
     need(record['stage']==STAGE and record['schema']==SCHEMA and env.workers.keys()=={WORKER}, 'Sole reviewed same-film stage required')
     scope=hold.get('qualificationScope')
-    need(type(scope)is dict and scope.keys()==QUALIFICATION_SCOPE.keys()
-        and all(type(scope[key])is type(value) and scope[key]==value for key,value in QUALIFICATION_SCOPE.items()),
+    need(type(scope)is dict and scope.keys()==qualification.keys()
+        and all(type(scope[key])is type(value) and scope[key]==value for key,value in qualification.items()),
         'Exact full-original30 qualification scope required')
     scope=hold.get('sameFilmScope')
-    need(type(scope)is dict and scope.keys()==SAME_FILM_SCOPE.keys()
-        and all(type(scope[key])is type(value) and scope[key]==value for key,value in SAME_FILM_SCOPE.items()),
+    need(type(scope)is dict and scope.keys()==films.keys()
+        and all(type(scope[key])is type(value) and scope[key]==value for key,value in films.items()),
         'Exact full-original30 same-film authority required')
     need('residentWindow'not in hold,'Same-film diagnostic cannot inherit an export window')
+    if keeper14:
+        need(hold.get('keeper14')is True and all(key not in hold for key in
+            ('rawFloatWitness','rawFloatOwner','rawA0Authority','ordinaryResidentOwner')),
+            'Separate ordinary keeper diagnostic scope; no resident2/Raw authority reuse')
+        from keeper14_control import REFERENCE_RELATIVE, REFERENCE_BYTES, REFERENCE_SHA256
+        need(hold.get('keeper14Reference')==dict(path=str(ROOT/REFERENCE_RELATIVE),
+            bytes=REFERENCE_BYTES,sha256=REFERENCE_SHA256), 'Exact known old-reference packet association required')
+    if depth_arm is not None:
+        need(hold.get('originalDepth14')is True and all(key not in hold for key in
+            ('rawFloatWitness','rawFloatOwner','rawA0Authority','ordinaryResidentOwner')),
+            'Separate ordinary original-depth diagnostic; no resident2/Raw reuse')
+        from original_depth14_control import REFERENCE_RELATIVE, REFERENCE_BYTES, REFERENCE_SHA256
+        need(hold.get('originalDepth14Reference')==dict(path=str(ROOT/REFERENCE_RELATIVE),
+            bytes=REFERENCE_BYTES,sha256=REFERENCE_SHA256), 'Exact original-depth reference association required')
     validate_gpu_entry_wait_policy(hold)
     need(type(hold.get('cyclesConcurrentStatesFactor'))is str and hold['cyclesConcurrentStatesFactor']=='0.25'
         and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')=='0.25', 'Exact child-only quarter-state factor required')
@@ -161,9 +183,32 @@ def authorize():
     return hold
 
 
+def finalize_result(result, *, process_exit_retirement=False):
+    """Separate numeric observations from required native process retirement.
+
+    Original-depth retains its TiledCapture until actual process exit. The parent
+    must positively wait/reap that child and prove its owned tree empty before
+    credit or the current arm. Other roles retain their in-process contract.
+    """
+    clean=not result['cleanup_errors']
+    observed=bool(result['complete']and not result['errors']and clean)
+    result['cleanup']=dict(complete=clean,remaining_owned_resources=0 if clean else None,
+        errors=list(result['cleanup_errors']))
+    result['complete']=observed;result['experiment_complete']=observed
+    if process_exit_retirement:
+        result.update(complete=False,numeric_observation_complete=observed,
+            worker_retirement_required=True)
+        result['cleanup'].update(complete=False,remaining_owned_resources=None,pendingProcessExit=True)
+    return result
+
+
 def parse(argv):
     parser=argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument('--source-ref',required=True)
+    selection=parser.add_mutually_exclusive_group()
+    selection.add_argument('--keeper14',action='store_true',help='Separately released ordinary six-film diagnostic')
+    selection.add_argument('--depth-arm',choices=('original','current'),
+        help='One of two separately supervised original-depth processes')
     for name in ('out','scratch','start-token'):parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args(argv)
     need(re.fullmatch('[0-9a-f]{40}',args.source_ref) is not None,'Immutable source commit required')
@@ -410,9 +455,9 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
 
 
 def main(argv=None):
-    args=parse(argv if argv is not None else sys.argv[sys.argv.index('--')+1:]);authorize()
+    args=parse(argv if argv is not None else sys.argv[sys.argv.index('--')+1:]);authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)
     from material_probe import await_start
-    await_start(args.start_token);authority=authorize()
+    await_start(args.start_token);authority=authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)
     began=time.monotonic()
     if argv is None:
         split=sys.argv.index('--')
@@ -439,6 +484,10 @@ def main(argv=None):
     own=[FAST/name for name in('actor_same_film_probe.py','original_group_layout.py','actor_film_witness.py','action_export.py','action_export_readback.py',
         'catalogue_repeat_probe.py','catalogue_transport_control.py','persistent_join.py','occluder_join.py',
         'image_residency.py','metadata_family_fallback.py','cycles_readback.py','pressure_gate.py','adaptive_memory.py','work_envelope.py','resource_safety.py')]
+    if args.keeper14:
+        own.extend(FAST/name for name in ('keeper14_control.py','camera_geometry_keeper.py','original_facing_group.py','raw_float_mode.py','ordinary_profiles.py'))
+    if args.depth_arm is not None:
+        own.extend(FAST/name for name in ('original_depth14_control.py','original_facing_group.py','raw_float_mode.py','ordinary_profiles.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
     execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
     need(CACHE.is_file()and CACHE.stat().st_size==3157905 and sha(CACHE)==CACHE_SHA,'Fixed current prepared cache required')
@@ -446,12 +495,15 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
+    if args.keeper14:result['keeper14_reference']=dict(authority['keeper14Reference'])
+    if args.depth_arm is not None:
+        result.update(depth_arm=args.depth_arm,original_depth14_reference=dict(authority['originalDepth14Reference']))
     cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False;gpu_deferred=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
         need(time.monotonic()-began<SECONDS,'Same-film deadline reached')
         need(not(args.start_token.parent/'STOP').exists(),'STOP requested')
-        need(authorize()==authority,'Same-film authority changed')
+        need(authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)==authority,'Same-film authority changed')
         role.check_runtime()
         gate.poll(where)
         return True
@@ -467,6 +519,10 @@ def main(argv=None):
         from cycles_readback import official_signature
         result['official_signature']=official_signature(bpy,cycles)
         from hybrid_batch import create_capture,staged
+        if args.keeper14:
+            from keeper14_control import create_capture
+        elif args.depth_arm=='current':
+            from original_depth14_control import create_current_capture as create_capture
         from assembly_probe import freeze_snapshot_boundary,clear_owned_snapshot
         from source_refs import load_prepared
         from view_probe import verified_preparation
@@ -484,7 +540,8 @@ def main(argv=None):
         base_check=check
         def bounded(where):base_check(where);census.check(reserve=REPORT_RESERVE)
         check=bounded
-        stage=StageLog(out/'STAGES.jsonl',sample,max_rows=512)
+        logger_options={} if not (args.keeper14 or args.depth_arm is not None) else dict(max_pixels=2**21)
+        stage=StageLog(out/'STAGES.jsonl',sample,max_rows=512,**logger_options)
         identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer())for s in bpy.data.scenes))
         def cached_only(path,root,loadout,**kwargs):
             def refuse():raise RuntimeError('Same-film requires existing verified prepared HIT')
@@ -509,34 +566,60 @@ def main(argv=None):
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
         result['gpu_selection']=selection
         verify_sources('before-construction');check('before_constructor');constructing=True
-        cap=create_capture(item,native_scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=30,
-            stage=lambda name,**kw:(check(name),stage(name,**kw)))
-        constructing=False;boundary=freeze_snapshot_boundary(cap,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
-        images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
-            materials_getter=lambda:bpy.data.materials,main_identity=identity,max_trees=4096)
-        result['image_before']=images.begin_bookend()
-        need(not result['image_before']['unknown_graphs']and result['image_before']['graph_inventory']['inventory_complete'],
-            'Complete initial4096 image graph required before native jobs')
-        verify_sources('after-construction')
-        def image_guard():
-            try:image=images.finish_bookend()
-            finally:
-                if images.last_report is not None:
-                    result['image_after']=images.last_report
-                    if images.last_report.get('preserved')is not True:progress.persist_bookend('readback',images.last_report)
-            need(image['preserved']is True,'Original4096 image/node/payload guard failed')
-            return image
-        def guard():
-            with gate.cleanup():
-                check('source_guard');source=cap.verify();reference.frozen_sources(recipe)
-                witness=verify_sources('before-close')
-                image=image_guard()
-                return dict(source=source,image=image,executed_source=witness)
-        check('before_snapshot');cap.snapshot(0)
-        result['snapshot_coordinate_observation']=coordinate_receipt(cap)
-        guard()
         from catalogue_slice_probe import gpu_entry_check,parse_native_log
-        result.update(run_film(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result))
+        if args.depth_arm=='original':
+            constructing=False
+            from original_depth14_control import run_original
+            original=run_original(item,prepared,native_scratch,np,bpy,cycles,out,
+                check=check,verify_sources=verify_sources,reference=reference,recipe=recipe,
+                metadata=metadata,progress=progress,stage=stage,gpu_check=gpu_entry_check,
+                report=result,target_getters=target_getters)
+            need(type(original)is dict and original.get('numeric_observation_complete')is True
+                and original.get('worker_retirement_required')is True
+                and type(original.get('actual_bpy_jobs'))is int and original['actual_bpy_jobs']==2
+                and type(original.get('jobs'))is list and len(original['jobs'])==2
+                and [row.get('label')for row in original['jobs']]==['O','O2'],
+                'Two original numeric observations require real process retirement')
+            result.update(original)
+            result['complete']=True  # Internal observation only; finalizer publishes pending retirement.
+            getter_receipt=result.get('target_original_getters',{})
+            need(getter_receipt.get('closed')is True and getter_receipt.get('method_restored')is True
+                and target_getters.closed is True,'Original arm must retain actual source-key getter closure evidence')
+            target_getters=None
+        else:
+            cap=create_capture(item,native_scratch,full_inventory=True,prepared=prepared,encoder=encode,max_contexts=30,
+                stage=lambda name,**kw:(check(name),stage(name,**kw)))
+            constructing=False;boundary=freeze_snapshot_boundary(cap,objects=bpy.data.objects,meshes=bpy.data.meshes,main_identity=identity)
+            images=ImageResidency(lambda:bpy.data.images,lambda:cap.images.keys,lambda:bpy.context.scene,
+                materials_getter=lambda:bpy.data.materials,main_identity=identity,max_trees=4096)
+            result['image_before']=images.begin_bookend()
+            need(not result['image_before']['unknown_graphs']and result['image_before']['graph_inventory']['inventory_complete'],
+                'Complete initial4096 image graph required before native jobs')
+            verify_sources('after-construction')
+            def image_guard():
+                try:image=images.finish_bookend()
+                finally:
+                    if images.last_report is not None:
+                        result['image_after']=images.last_report
+                        if images.last_report.get('preserved')is not True:progress.persist_bookend('readback',images.last_report)
+                need(image['preserved']is True,'Original4096 image/node/payload guard failed')
+                return image
+            def guard():
+                with gate.cleanup():
+                    check('source_guard');source=cap.verify();reference.frozen_sources(recipe)
+                    witness=verify_sources('before-close')
+                    image=image_guard()
+                    return dict(source=source,image=image,executed_source=witness)
+            check('before_snapshot');cap.snapshot(0)
+            result['snapshot_coordinate_observation']=coordinate_receipt(cap)
+            guard()
+            from catalogue_slice_probe import gpu_entry_check,parse_native_log
+            selected_run=run_film
+            if args.keeper14:
+                from keeper14_control import run_film as selected_run
+            if args.depth_arm=='current':
+                from original_depth14_control import run_current as selected_run
+            result.update(selected_run(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result))
         with(out.parent/'stderr.log').open('rb')as stream:raw=stream.read(LOG_BUDGET+1)
         need(len(raw)<=LOG_BUDGET,'Bounded native log required')
         result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'])for row in result['jobs']]
@@ -561,7 +644,12 @@ def main(argv=None):
                 except BaseException as error:result['cleanup_errors'].append('capture: '+repr(error))
             elif constructing:result['cleanup_errors'].append('partial constructor owner unavailable; no cleanup proof')
             if target_getters is not None:
-                try:result['target_original_getters']=target_getters.close(cache_keys=cap.images.keys if cap is not None else {})
+                try:
+                    prior=result.get('target_original_getters',{})
+                    if args.depth_arm=='original' and target_getters.closed:
+                        need(prior.get('closed')is True and prior.get('method_restored')is True,
+                            'Original getter closed without its actual source-key evidence')
+                    else:result['target_original_getters']=target_getters.close(cache_keys=cap.images.keys if cap is not None else {})
                 except BaseException as error:result['cleanup_errors'].append('target metadata: '+repr(error))
             try:metadata.finish();result['metadata']=metadata.report()
             except BaseException as error:result['cleanup_errors'].append('metadata: '+repr(error))
@@ -573,15 +661,14 @@ def main(argv=None):
             if stage is not None:stage.close()
             progress.close();result['cleanup_progress']=progress.report()
             if progress.errors:result['cleanup_errors'].append('cleanup evidence: '+repr(progress.errors))
-        result.update(source_ref=args.source_ref,yielded_for_memory=yielded,gpu_deferred=gpu_deferred,phase_credit=False,
-            cleanup=dict(complete=not result['cleanup_errors'],remaining_owned_resources=0 if not result['cleanup_errors']else None,errors=list(result['cleanup_errors'])))
-        result['complete']=bool(result['complete']and not result['errors']and not result['cleanup_errors'])
-        result['experiment_complete']=result['complete']
+        result.update(source_ref=args.source_ref,yielded_for_memory=yielded,gpu_deferred=gpu_deferred,phase_credit=False)
+        finalize_result(result,process_exit_retirement=args.depth_arm=='original')
         save(out/'ACTOR_SAME_FILM.json',result)
-        acknowledge_result(gate,result)
-    need(result['complete']or yielded and not result['cleanup_errors']
-        or gpu_deferred and not result['errors']and not result['cleanup_errors'],
-        'Same-film diagnostic incomplete')
+        if args.depth_arm!='original':acknowledge_result(gate,result)
+    success=(result['experiment_complete'] if args.depth_arm=='original' else
+        result['complete']or yielded and not result['cleanup_errors']
+        or gpu_deferred and not result['errors']and not result['cleanup_errors'])
+    need(success,'Same-film diagnostic incomplete')
 
 
 if __name__=='__main__':main()

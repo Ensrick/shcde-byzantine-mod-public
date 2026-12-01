@@ -25,7 +25,12 @@ PARSER.add_argument('--canonical-fast', required=True, type=Path)
 ARGS, REST = PARSER.parse_known_args()
 FAST = ARGS.canonical_fast.resolve()
 POST = ARGS.postimages.resolve()
-sys.path.insert(0, str(FAST))
+sys.path.insert(0,str(FAST))
+# Explicitly load the new pure dependency without changing canonical module
+# imports: the real Supervisor's relative-identity assertions remain intact.
+_profile_spec=importlib.util.spec_from_file_location('ordinary_profiles',ARGS.postimages.resolve()/'ordinary_profiles.py')
+_profile_module=importlib.util.module_from_spec(_profile_spec);sys.modules[_profile_spec.name]=_profile_module
+_profile_spec.loader.exec_module(_profile_module)
 spec = importlib.util.spec_from_file_location('ordinary_resident_lease', POST/'ordinary_resident_lease.py')
 LEASE = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = LEASE
@@ -90,6 +95,7 @@ class LeaseTests(unittest.TestCase):
             executables=[LEASE.pin(Path(sys.executable)),LEASE.pin(self.renderer)],
             committedSourcePaths=['runtime/cataphract-fast-export-20261102/action_export.py'])
         by_name = {Path(row['path']).name:row for row in self.scope['sourcePins']}
+        self.scope['sourcePins'].append(LEASE.pin(sys.modules['ordinary_profiles'].__file__))
         self.hold = dict(authoritySource='f'*40,runtimeSourceRef='f'*40,actorSourceRef='f'*40,
             originalFacingGroups=True,actionReadback=True,residentWindow=dict(action='lance_walk',maxPhases=2),
             cyclesConcurrentStatesFactor='0.25',ordinaryResidentOwner=deepcopy(self.scope['owner']),

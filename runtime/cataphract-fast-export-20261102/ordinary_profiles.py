@@ -1,0 +1,217 @@
+"""Closed ordinary workload descriptors; these records grant no launch authority.
+
+The resident2 default keeps its existing bank contract. Two explicitly selected
+diagnostics share its retained-parent safety engine, but cannot inherit its bank
+capability, resident window, Raw authority, or quality/phase credit. Descriptors
+contain only fixed data and pure role validation; native ownership stays with the
+existing lease, Supervisor and original outer Job owner.
+"""
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+
+GIB = 1 << 30
+WORKER = 'runtime/cataphract-fast-export-20261102/actor_same_film_probe.py'
+REFERENCE_RELATIVE = ('_work/cataphract-fast-export-20261102/'
+    'composition_quality_20261106T170803Z/numeric/left/p0_f2_core_scale_steel.cly')
+REFERENCE_BYTES = 184255
+REFERENCE_SHA = 'cb600377d075277b44d1f91a646f9f7a128014e26ebd95ce496e233036e8f8d1'
+
+
+def need(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def exact(actual, expected):
+    """JSON scalar types, key domain and ordered list contents all matter."""
+    if type(actual) is not type(expected):
+        return False
+    if type(expected) is dict:
+        return actual.keys() == expected.keys() and all(exact(actual[k], v) for k, v in expected.items())
+    if type(expected) is list:
+        return len(actual) == len(expected) and all(exact(a, b) for a, b in zip(actual, expected))
+    return actual == expected
+
+
+@dataclass(frozen=True)
+class OrdinaryProfile:
+    """Immutable known selector, serialized nested records cannot be mutated."""
+    name: str
+    selection_json: str
+    qualification_json: str = ''
+    films_json: str = ''
+
+    @property
+    def diagnostic(self): return self.name != 'resident2'
+    @property
+    def selection(self): return json.loads(self.selection_json)
+    @property
+    def qualification(self): return json.loads(self.qualification_json)
+    @property
+    def films(self): return json.loads(self.films_json)
+    @property
+    def cli(self): return '--ordinary-' + self.name
+    @property
+    def worker_cli(self): return '--keeper14' if self.name == 'keeper14' else None
+    @property
+    def arms(self): return ('original', 'current') if self.name == 'original-depth14' else ('single',)
+    @property
+    def worker(self): return WORKER if self.diagnostic else 'runtime/cataphract-fast-export-20261102/action_export.py'
+    @property
+    def owner_field(self): return 'ordinaryDiagnosticOwner' if self.diagnostic else 'ordinaryResidentOwner'
+    @property
+    def owner_schema(self): return 'cat-ordinary-diagnostic-owner/1' if self.diagnostic else 'cat-ordinary-resident-owner/1'
+    @property
+    def scope_schema(self): return 'cat-ordinary-' + self.name + '-scope/1'
+    @property
+    def readiness_schema(self): return 'ordinary-diagnostic-readiness-result/1' if self.diagnostic else 'ordinary-resident-readiness-result/1'
+    @property
+    def output_cap(self): return 96 * (1 << 20) if self.diagnostic else GIB
+    @property
+    def control_cap(self): return 4 * (1 << 20) if self.diagnostic else 16 * (1 << 20)
+    @property
+    def protocol_prefix(self): return 'cat-ordinary-diagnostic-' if self.diagnostic else 'cat-ordinary-resident-'
+    def protocol(self, suffix): return self.protocol_prefix + suffix + '/1'
+
+    def validate_selection(self, scope):
+        need(type(scope) is dict and scope.get('schema') == self.scope_schema
+             and exact(scope.get('selection'), self.selection), 'Exact named ordinary workload required')
+
+    def validate_hold(self, hold, scope, root):
+        """Diagnostic-only contract, called at each original scope checkpoint."""
+        self.validate_selection(scope)
+        need(self.diagnostic, 'Diagnostic validation cannot replace resident bank validation')
+        need(not any(k.lower().startswith('raw') for k in hold)
+             and all(k not in hold for k in ('ordinaryResidentOwner', 'residentWindow',
+                                              'originalFacingGroups', 'actionReadback')),
+             'Diagnostic cannot inherit Raw or resident2 authority')
+        need(hold.get(self.owner_field) == scope['owner']
+             and exact(hold.get('qualificationScope'), self.qualification)
+             and exact(hold.get('sameFilmScope'), self.films)
+             and hold.get('cyclesConcurrentStatesFactor') == '0.25', 'Exact diagnostic owner and film scope required')
+        selected = 'keeper14' if self.name == 'keeper14' else 'originalDepth14'
+        other = 'originalDepth14' if self.name == 'keeper14' else 'keeper14'
+        need(hold.get(selected) is True and other not in hold and other + 'Reference' not in hold,
+             'One diagnostic workload only; mixed diagnostic selectors refuse')
+        reference = dict(path=str(Path(root) / REFERENCE_RELATIVE), bytes=REFERENCE_BYTES, sha256=REFERENCE_SHA)
+        need(exact(hold.get(selected + 'Reference'), reference), 'Authenticated historical reference association required')
+
+    def worker_args(self, paths, source_ref, arm='single'):
+        need(self.diagnostic, 'Resident argv belongs to FiniteBankCapability')
+        need(arm in self.arms, 'Exact diagnostic sequence arm required')
+        value = ('--source-ref', source_ref, '--out', str(paths['out']), '--scratch', str(paths['scratch']))
+        return value + ('--depth-arm', arm) if self.name == 'original-depth14' else value + (self.worker_cli,)
+
+    def arm_paths(self, paths, arm):
+        need(arm in self.arms, 'Exact workload arm required')
+        if self.name != 'original-depth14': return {key: Path(value) for key, value in paths.items()}
+        return dict(out=Path(paths[arm+'Out']), scratch=Path(paths[arm+'Scratch']), python=Path(paths['python']))
+
+    def arm_root(self, run, arm):
+        need(arm in self.arms, 'Exact workload arm required')
+        return Path(run) / 'arms' / arm if len(self.arms) > 1 else Path(run)
+
+    def native_scratch_parent(self, paths, root):
+        """The actor has two distinct scratch trees, both charged by the owner."""
+        need(self.diagnostic, 'Resident scratch roots remain capability-owned')
+        leaf = Path(paths['out']).parent.name
+        need(re.fullmatch(r'actor_same_film_[0-9]{8}T[0-9]{6}Z', leaf) is not None,
+             'Exact existing actor scratch namespace required')
+        return Path(root) / '_work/cataphract-full-variants-20261028/fast_pilot_scratch' / leaf
+
+    def validate_paths(self, paths, run, root, work, python, *, fresh):
+        keys = ({'originalOut','originalScratch','currentOut','currentScratch','python'}
+                if len(self.arms) > 1 else {'out','scratch','python'})
+        need(self.diagnostic and type(paths) is dict and set(paths) == keys,
+             'Diagnostic paths exclude bank/cache/artifact outputs')
+        paths = {key: Path(value) for key, value in paths.items()}
+        run = Path(run)
+        need(run.is_absolute() and run.resolve() == run and run.parent == work
+             and (not fresh or not run.exists()), 'Exact ordinary diagnostic owner leaf required')
+        seen = set()
+        for arm in self.arms:
+            chosen = self.arm_paths(paths, arm);pilot = chosen['out'].parent
+            native = self.native_scratch_parent(chosen, root)
+            need(pilot.parent == self.arm_root(run, arm) and chosen['out'] == pilot / 'numeric'
+                 and chosen['scratch'] == pilot / 'scratch' and chosen['python'] == python
+                 and all(p.is_absolute() and p.resolve() == p for p in chosen.values())
+                 and native.resolve() == native and all(p.drive.upper() == 'C:' for p in (run, native)),
+                 'Exact unredirected diagnostic output and two-scratch layout required')
+            need(native not in seen and (not fresh or not native.exists()),
+                 'Preserve prior or aliased native scratch/failure evidence')
+            seen.add(native)
+        return paths
+
+    def allocation_roots(self, run, paths, root):
+        return ((run,) + tuple(self.native_scratch_parent(self.arm_paths(paths, arm), root) for arm in self.arms)
+                if self.diagnostic else (run, paths['bank'], paths['scratch']))
+
+    def validate_retirement(self, closure, renderer):
+        """Before a later arm, require a positively held renderer and full EMPTY.
+
+        The maintained helper supplies exact identity/exit waits and checked
+        proof-handle closure. A never-bound historical PID receives no credit.
+        A fresh zero current Job census alone cannot substitute for the actual
+        renderer's successful terminal identity proof.
+        """
+        need(self.diagnostic and closure.get('proofHandlesClosed') is True
+             and closure.get('processHandleSignalled') is True and closure.get('jobMembersAbsent') is True,
+             'Checked arm handle retirement required')
+        held = any(row.get('identity') == renderer and row.get('identityExact') is True
+                   and row.get('signaled') is True and row.get('exitCode') == 0
+                   for row in closure.get('exactMemberExits', ()))
+        history = closure.get('retiredBeforeJobClose', {})
+        archived = (history.get('exactPriorMembership') is True
+                    and history.get('positiveTerminalIdentityAndExit') is True
+                    and history.get('checkedProofHandlesClosed') is True
+                    and [renderer['pid'], renderer['creationFileTime'], 0] in history.get('records', ()))
+        snapshot = closure.get('emptyJobSnapshot', {})
+        # Full raw-census validation is already enforced by members.finish. This
+        # check consumes its exact decoded row, not another native query.
+        need(held or archived, 'Successful renderer must have exact terminal proof')
+        need(snapshot.get('querySucceeded') is True and snapshot.get('win32Error') == 0
+             and snapshot.get('assigned') == 0 and snapshot.get('count') == 0
+             and snapshot.get('decodedTruncated') is False and snapshot.get('decodedPids') == [],
+             'Fresh complete EMPTY arm census required')
+
+
+def _frozen(name, selection, qualification=None, films=None):
+    encode = lambda value: json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return OrdinaryProfile(name, encode(selection), '' if qualification is None else encode(qualification),
+                           '' if films is None else encode(films))
+
+
+RESIDENT2 = _frozen('resident2', dict(action='lance_walk', maxPhases=2, originalFacingGroups=True, actionReadback=True))
+KEEPER14 = _frozen('keeper14', dict(workload='keeper14', renderJobs=6),
+    dict(schema='cat-original-keeper14-control/1', action='lance_walk', sourceFrame=0, facings=[2,3,2],
+         groupIndex=0, contexts=14, width=1536, maximumFilmPixels=2097152, renderJobs=6, keepersPerMesh=2,
+         fullPhase=False, qualityCredit=False),
+    dict(action='lance_walk', phase=0, maximumContexts=14, renderJobs=6,
+         labels=['C_A','C_B','C_A2','K_A','K_B','K_A2'], facings=[2,3,2,2,3,2], samples=64, scale=2, keepersPerMesh=2))
+ORIGINAL_DEPTH14 = _frozen('original-depth14', dict(workload='original-depth14', renderJobs=4, arms=['original','current']),
+    dict(schema='cat-original-depth14-control/1', action='lance_walk', sourceFrame=0, facing=2,
+         groupIndex=0, contexts=14, width=1536, height=765, maximumFilmPixels=2097152,
+         target='core_scale_steel', targetNativeXY=[437,316], samples=64, seed=0, scale=2,
+         renderJobs=4, fullPhase=False, qualityCredit=False),
+    dict(action='lance_walk', phase=0, target='core_scale_steel', targetNativeXY=[437,316],
+         maximumContexts=14, renderJobs=4, labels=['O','O2','C','C2'], samples=64, seed=0, scale=2,
+         processArms=['original','current'], sequential=True, sharedWorkerSeconds=300, sharedWholeSeconds=360))
+
+# No external descriptor registration or arbitrary strategy/code is accepted.
+PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14)
+
+
+def profile_for_scope(scope):
+    need(type(scope) is dict, 'Ordinary scope must be an object')
+    selected = next((p for p in PROFILES if scope.get('schema') == p.scope_schema), None)
+    need(selected is not None, 'Unknown ordinary workload scope')
+    selected.validate_selection(scope)
+    return selected
+
+
+def profile_for_cli(selector):
+    selected = next((p for p in PROFILES if selector == p.cli), None)
+    need(selected is not None, 'Unknown ordinary workload selector')
+    return selected

@@ -88,7 +88,10 @@ def validate_paths(out, scratch, cache, *, root=ROOT):
 
 class StageLog:
     """Bounded stage samples from existing read-only process/Job APIs."""
-    def __init__(self, path, sample, *, max_rows=8192):
+    def __init__(self, path, sample, *, max_rows=8192, max_pixels=MAX_PIXELS):
+        if type(max_pixels)is not int or max_pixels not in (MAX_PIXELS,2*MAX_PIXELS):
+            raise ValueError("Explicit default1Mi or original-film2Mi stage bound required")
+        self.max_pixels=max_pixels
         self.path, self.sample, self.max_rows = Path(path), sample, max_rows
         self.rows, self.started = 0, time.monotonic()
         self.peak_private = self.peak_ws = self.peak_job = 0
@@ -99,8 +102,9 @@ class StageLog:
             raise RuntimeError("Bounded stage evidence capacity exceeded")
         if "width" in metadata and "height" in metadata:
             width, height = metadata["width"], metadata["height"]
-            if type(width) is not int or type(height) is not int or min(width, height) < 1 or width * height > MAX_PIXELS:
-                raise RuntimeError("Stage film exceeds hard one-megapixel bound")
+            if type(width) is not int or type(height) is not int or min(width, height) < 1 or width * height > self.max_pixels:
+                raise RuntimeError("Stage film exceeds hard one-megapixel bound" if self.max_pixels==MAX_PIXELS
+                    else "Stage film exceeds hard two-megapixel bound")
         sample = self.sample()
         for name_, key in (("peak_private", "private_bytes"), ("peak_ws", "working_set_bytes"),
                            ("peak_job", "job_peak_commit_bytes")):

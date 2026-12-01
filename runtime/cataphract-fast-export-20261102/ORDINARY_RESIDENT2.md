@@ -10,6 +10,46 @@ The exact `cat-ordinary-resident2-scope/1` fields are `schema`, `sourceRef`, `se
 
 Ordinary descriptors, pulses and acknowledgements use distinct schemas/nonces and one-shot validation/START authorization. Consumed Native16 RawA0 authority, selectors and capture counters remain unchanged. Authenticated-file, retained-census and GPU-query helpers are reused through their existing contracts; their Raw-prefixed filenames grant no Raw capture authority.
 
+## Named ordinary diagnostics
+
+[ordinary_profiles.py](ordinary_profiles.py) adds two explicit diagnostics to the
+same owner/lease/Supervisor safety engine. The default resident2 bank selection,
+limits and one-controller path remain unchanged. Every role pins the loaded pure
+profile module in its complete source closure; diagnostic scopes cannot inherit
+a resident window, bank capability or Raw authority/tokens/counters.
+
+- `--ordinary-original-depth14`: two sequential arm processes, original O/O2 then
+  current C/C2, at face 2 in the original 14-context group. The original renderer
+  and controller must actually terminate, their exact retained proof handles
+  must close, and the original outer Job must supply a fresh complete EMPTY
+  census before fresh admission/START for current. Legacy original capture is
+  retired by process exit; no in-process full-close, cleanup ACK or Main reset
+  is invented. Both arms share one absolute 300-second worker deadline and one
+  360-second whole-run deadline; the second arm gets no new allowance.
+- `--ordinary-keeper14`: a separate single-process six-film A2/B3/A2 control and
+  keeper comparison. It is not a resident2 export or a substitute for the paired
+  original/current depth diagnostic.
+
+Both use the sole existing retained outer Job, two CPU cores, 6 GiB per process and
+7.5 GiB combined. Entry requires 9 GiB physical and 11.75 GiB commit headroom; live
+physical/commit reserve stays 4 GiB. Wait for those existing native counters before
+preparing or releasing a packet; final source/game/GPU/storage/admission checks
+remain fresh at the actual launch and each START. No ordinary applications are
+terminated to make room.
+
+Diagnostic allocation totals 96 MiB across the complete owner tree and both distinct
+native capture scratch parents, plus a separate 4 MiB Root control budget. CLI
+scratch and native scratch remain separate; exact resolution and root reparse
+checks preserve C: 4 KiB accounting. C: retains 100 GiB plus the declared output peak.
+The default resident2 output/control allowances remain 1 GiB/16 MiB.
+
+The shared [actor entry](actor_same_film_probe.py),
+[original-depth adapter](original_depth14_control.py) and
+[keeper control](keeper14_control.py) are source-bound diagnostics only. They do
+not publish a bank, replace approved assets, certify pixels or establish the
+full-unit under-45-minute target. [Issue67](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/67)
+continues to track that work.
+
 ## Ownership and lifetime
 
 The independent parent retains the sole anonymous outer Job handle. Controller and renderer remain in that Job, with the renderer also in the existing inner Job. This role requests no inherited/duplicated Job handle or breakaway. Identity binds PID, creation time, interpreter/image evidence, exact loaded source, scope bytes, paths and argv.
@@ -47,6 +87,18 @@ Run, bank and scratch are fresh direct C: leaves in their declared work roots, c
 The scope source-pin list is bounded to 256 files / 64 MiB and is distinct from the smaller committed-source batch. This guide contains no executable release state. Preserve original assets, frozen recipes and approvals. Visual quality and the full under-45-minute workflow need their own measured acceptance.
 
 ## Verification and limits
+
+The additive diagnostic cohort passed 147 focused CPU controls: 102 shared binding,
+23 shared actor and 22 returned-field adapter checks. The frozen evidence index is
+`ordinary-diagnostic-integration-1/INTEGRATED_SOURCE_MAP.json`, SHA256
+`477bae9f9ca80efbf651298491f0c97e576d3f6561b2915cdfc9fb9e2fc3b7e1`.
+[Profile/sequence](test_ordinary_profiles.py), [actor entry](test_depth_entry.py),
+[returned fields](test_original_depth14_control.py) and
+[keeper](test_keeper14_control.py) controls use actual source paths with explicit
+OS/render boundaries. CRLF-only postimages have exact normalized-byte/AST lineage.
+These results do not prove a native four-film run, graphics quality or full 45-minute
+performance; those remain pending fresh committed-source readiness and live gates.
+
 
 Source2 passed 41 ordinary checks using production functions/AST entries with explicit Win32, GPU, peer and envelope doubles. Named negative controls cover the old ordinary-parent rejection and legacy Skyrim classification. The broader default/resident/Raw-adjacent suite passed 292 checks in 48.75 seconds on the same three products with existing negative controls. Four corrected fixtures select the nested construction block, accept/assert the ordinary clock's optional authority argument, check observable resident argv/capability, and bind the exact worker independently of registry order while retaining an AOV rejection case.
 

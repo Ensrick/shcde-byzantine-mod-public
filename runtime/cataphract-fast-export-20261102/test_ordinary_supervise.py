@@ -31,7 +31,12 @@ PARSER.add_argument('--canonical-fast', required=True, type=Path)
 ARGS, REST = PARSER.parse_known_args()
 FAST = ARGS.canonical_fast.resolve()
 POST = ARGS.postimages.resolve()
-sys.path.insert(0, str(FAST))
+sys.path.insert(0,str(FAST))
+# Explicitly load the new pure dependency without changing canonical module
+# imports: the real Supervisor's relative-identity assertions remain intact.
+_profile_spec=importlib.util.spec_from_file_location('ordinary_profiles',ARGS.postimages.resolve()/'ordinary_profiles.py')
+_profile_module=importlib.util.module_from_spec(_profile_spec);sys.modules[_profile_spec.name]=_profile_module
+_profile_spec.loader.exec_module(_profile_module)
 GIB = 2**30
 
 
@@ -232,9 +237,11 @@ class OrdinarySupervisorTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(RuntimeError): fn(dict(row,**changes))
 
     def test_no_conflicts_is_accepted_and_reported_refusals_reject(self):
-        method = function(POST/'ordinary_resident_owner.py', 'run_once', 'OrdinaryResidentOwner')
-        main = next(n for n in method.body if isinstance(n, ast.Try))
-        loop = next(n for n in main.body if isinstance(n, ast.While))
+        # Locate the unique actual conflict call after equivalent arm extraction.
+        tree=ast.parse((POST/'ordinary_resident_owner.py').read_bytes())
+        loops=[n for n in ast.walk(tree) if isinstance(n,ast.While)
+               and any(isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id=='observe_host_conflicts' for x in ast.walk(n))]
+        self.assertEqual(len(loops),1);loop=loops[0]
         call_index = next(i for i,n in enumerate(loop.body) if isinstance(n,ast.Expr)
             and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name)
             and n.value.func.id == 'observe_host_conflicts')
