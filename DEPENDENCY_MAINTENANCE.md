@@ -239,3 +239,44 @@ installer failures. Both require fresh isolated fixture roots. Their external
 API/process/native-ABI boundaries are controlled and are documented in their
 results; focused PASS does not replace fresh official authority, real ABI/SDK or
 the mandatory installed-candidate launch. See [DEP-TXN-01](docs/issues/dependency-transaction-20261020/REPORT.md).
+
+## APIShared package transactions
+
+`tools/dependencies/update_apishared.py` keeps the existing install and rollback
+commands. Official package authenticity, all-consumer candidate ABI qualification,
+the version go and silent launch verification remain separate prerequisites.
+The package adapter delegates file replacement, rollback and receipt publication
+to the maintained `install_abi_migration.install` transaction. Config and unlisted
+user files stay protected. An incomplete rollback retains installation ownership;
+it does not make the mixed cohort available for another update.
+
+The currently qualified route supports an existing complete package with an
+unchanged owned file domain (the 0.73.4-to-0.74.0 package has 82 members). Initial
+installs, added/removed members, changed owned files and unverifiable originals
+refuse before mutation. Do not work around a refusal by deleting a manifest or a
+user file. Extend and qualify the transaction for the required domain instead.
+
+New `apishared_install/1` receipts include the shared transaction's exact original
+hashes and support the existing rollback command without extra arguments. Legacy
+receipts did not record original publisher/tool hashes. Previously the updater
+trusted those backup bytes; it now refuses an unverified legacy rollback before
+mutation. Supply the original official release's complete provenance with its
+separately published digest (not a hash generated from the backup):
+
+```powershell
+py -3 tools/dependencies/update_apishared.py rollback --game <game> --receipt <old-install-receipt> --provenance <old-official-provenance.json> --provenance-sha256 <published-provenance-sha256>
+```
+
+The proof must cover the exact restored domain, match the legacy receipt's plugin
+preimages, and match every backup member; the proposed payload's manifests and
+bootstrap pair must also agree. A backup cannot certify itself. This deliberate
+refusal protects existing saves and user work; the CLI's existing required
+arguments and new-receipt rollback stay unchanged.
+
+The focused `tools/dependencies/test_update_apishared.py` fixture executes the
+actual updater and shared filesystem transaction with controlled game, Git,
+lock and ABI boundaries. It covers partial writes, completed renames that throw,
+final ABI, receipt and journal failures, a game appearing after lock acquisition,
+foreign files/receipts, exact rollback, legacy proof and dirty updater refusal.
+Those temporary-file checks do not establish process-death recovery, power-loss
+atomicity, real lock/process behavior, native activation or gameplay acceptance.
