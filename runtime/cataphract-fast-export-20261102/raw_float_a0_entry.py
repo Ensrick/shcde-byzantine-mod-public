@@ -6,6 +6,7 @@ inner Job and keeps close-first finally. No duplicate/inherited Job handle exist
 Only A0 then optionally closed A1, no retry, 24/48 films, no phase/quality credit.
 """
 import argparse
+import ctypes as C
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
@@ -108,6 +109,8 @@ class RetainedOuterMembers:
         self.first_failed_census = None
         self.first_failed_census_attempted = False
         self.first_failed_census_capture_failed = False
+        self.open_failure_count = 0
+        self.first_open_failure = self.last_open_failure = None
 
     def capture(self):
         need(self.watchdog.heartbeat() is None, "Independent outer progress watchdog")
@@ -156,8 +159,30 @@ class RetainedOuterMembers:
                 if len(self.proofs) >= LIMITS["maximumRetainedIdentities"]:
                     self._retire_absent(pids)
                 need(len(self.proofs) < LIMITS["maximumRetainedIdentities"], "Retained identity limit")
+                C.set_last_error(0)
                 handle = self.api.api.OpenProcess(0x100000 | 0x1000, False, pid)
-                need(handle, "Open only a reported outer Job member")
+                error = C.get_last_error()  # Preserve the actual OpenProcess boundary.
+                if not handle:
+                    failure = dict(pid=pid, win32Error=error, beforeSnapshot=deepcopy(before),
+                        freshSnapshot=None, retryWholeCapture=False, identityOrTerminalCredit=False)
+                    self.open_failure_count += 1
+                    self.last_open_failure = failure
+                    if self.first_open_failure is None:
+                        self.first_open_failure = failure
+                    if error == 87:  # ERROR_INVALID_PARAMETER; absence alone never excuses access/errors.
+                        fresh, current_pids = self._census("unopened-member-bookend")
+                        failure["freshSnapshot"] = deepcopy(fresh)
+                        if pid not in current_pids:
+                            for missing in set(pids)-set(current_pids)-{pid}:
+                                need(any(p.identity["pid"] == missing and p.record.get("exactOuterMember") is True
+                                         and p.poll() is not None for p in self.proofs.values()),
+                                     "Disappeared member lacks exact retained exit proof")
+                            # An unbound PID has no retained identity or exit proof.
+                            # Discard this entire observation; a new complete set
+                            # must bind independently within capture's existing limit.
+                            failure["retryWholeCapture"] = True
+                            return None
+                    need(False, "Open only a reported outer Job member: pid="+str(pid)+" win32="+str(error))
                 proof = self.native.RetainedProcess(self.api, handle, None, {})
                 try:
                     proof.identity = self.api.identity(handle)
