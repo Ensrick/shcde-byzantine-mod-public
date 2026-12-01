@@ -90,9 +90,16 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         param($Definition, $FixtureRoot)
         . ([scriptblock]::Create($Definition))
         function Save-State([string]$Phase) { $script:lastAdmissionPhase = $Phase }
+        function Get-RunnerProcessMemorySnapshot {
+            [pscustomobject]@{ ProcessId = 321; PrivateBytes = [long]123456; WorkingSetBytes = $null; TelemetryOk = $false
+                SampleStartedAtUtc = $at.AddSeconds(1).ToString('o'); SampleCompletedAtUtc = $at.AddSeconds(2).ToString('o')
+                Error = [pscustomobject]@{ Phase = 'counters'; Type = 'System.IO.IOException'; Message = 'controlled optional process telemetry failure' }; CleanupError = $null }
+        }
         $memNeed = Get-ScenarioMemoryNeed 'S0' 0 0 $true
         $cap = [UInt64](13GB); $CommitMarginGB = 8; $RamFloorGB = 0; $RamKillFloorGB = 4; $CommitKillFloorGB = 8
         $at = [datetime]::Parse('2026-12-01T01:22:05.895Z').ToUniversalTime()
+        $entryProcess = [pscustomobject]@{ ProcessId = 321; PrivateBytes = [long]70000; WorkingSetBytes = [long]40000; TelemetryOk = $true
+            SampleStartedAtUtc = $at.AddMinutes(-1).ToString('o'); SampleCompletedAtUtc = $at.AddSeconds(-59).ToString('o'); Error = $null; CleanupError = $null }
         $cases = @(
             @('healthy', [UInt64](8.5GB), [UInt64](21GB), 'admit'),
             @('resident-dropped', [UInt64](8.5GB - 1), [UInt64](24.7GB), 'environment'),
@@ -104,7 +111,7 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         foreach ($case in $cases) {
             $fixture = Join-Path $FixtureRoot $case[0]
             [IO.Directory]::CreateDirectory($fixture) | Out-Null
-            $ctx = [ordered]@{ Run = $fixture; Launched = $false; MemoryFloor = $null; EndReason = 'not launched'; PreLaunchMemoryAdmission = $null }
+            $ctx = [ordered]@{ Run = $fixture; Launched = $false; MemoryFloor = $null; EndReason = 'not launched'; PreLaunchMemoryAdmission = $null; PreparationEntryRunnerProcess = $entryProcess }
             $script:lastAdmissionPhase = $null
             $startReached = 0; $caught = $null
             try {
@@ -128,13 +135,17 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         }
         $early = Get-PhysicalMemoryAdmission ([UInt64](8.65GB)) $memNeed 0 4
         $late = Get-PreLaunchMemoryAdmission ([UInt64](8.49GB)) ([UInt64](24.7GB)) $memNeed $cap 8 0 4 8 $at
+        $healthyReceipt = Get-Content -LiteralPath (Join-Path $FixtureRoot 'healthy/prelaunch-memory.json') -Raw | ConvertFrom-Json
+        T 'optional own-runner telemetry failure is recorded without changing a healthy launch admission' ($null -ne $healthyReceipt.RunnerProcessMemory.PreLaunch.Error -and $healthyReceipt.Ok)
+        $entryRead = $healthyReceipt.RunnerProcessMemory.PreparationEntry; $prelaunchRead = $healthyReceipt.RunnerProcessMemory.PreLaunch
+        T 'receipt retains entry and prelaunch process counters/UTC separately from system admission' ($entryRead.ProcessId -eq 321 -and $entryRead.PrivateBytes -eq 70000 -and $entryRead.WorkingSetBytes -eq 40000 -and $entryRead.SampleStartedAtUtc -eq $at.AddMinutes(-1).ToString('o') -and $prelaunchRead.ProcessId -eq 321 -and $prelaunchRead.PrivateBytes -eq 123456 -and $null -eq $prelaunchRead.WorkingSetBytes -and $prelaunchRead.SampleStartedAtUtc -eq $at.AddSeconds(1).ToString('o') -and $prelaunchRead.SampleCompletedAtUtc -eq $at.AddSeconds(2).ToString('o') -and $healthyReceipt.MeasuredAtUtc -eq $at.ToString('o'))
         T 'an earlier 8.65 GiB PASS cannot admit a later resident shortfall' ($early.Ok -and -not $late.Ok)
         $smallCap = Get-PreLaunchMemoryAdmission ([UInt64](9GB)) ([UInt64](30GB)) $memNeed ([UInt64](11GB)) 8 0 4 8 $at
         T 'fresh headroom cannot admit a selected cap below the existing scenario commitment budget' (-not $smallCap.Ok -and $smallCap.SelectedJobCapBytes -eq 11GB)
         # A failed receipt write is a runner error, not a memory cancellation or launch permission.
         $blocked = Join-Path $FixtureRoot 'blocked-receipt'
         [IO.Directory]::CreateDirectory((Join-Path $blocked 'prelaunch-memory.json.tmp')) | Out-Null
-        $ctx = [ordered]@{ Run = $blocked; Launched = $false; MemoryFloor = $null; EndReason = 'not launched'; PreLaunchMemoryAdmission = $null }
+        $ctx = [ordered]@{ Run = $blocked; Launched = $false; MemoryFloor = $null; EndReason = 'not launched'; PreLaunchMemoryAdmission = $null; PreparationEntryRunnerProcess = $entryProcess }
         $startReached = 0; $caught = $null
         try { Assert-PreLaunchMemoryAdmission ([UInt64](8.49GB)) ([UInt64](24.7GB)) $at; $startReached++ } catch { $caught = $_.Exception }
         T 'receipt persistence failure blocks continuation and is not classified as environment memory abort' ($startReached -eq 0 -and $null -ne $caught -and $caught -isnot [OperationCanceledException] -and -not $ctx.MemoryFloor -and (Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'FAIL')
@@ -176,5 +187,71 @@ if ($launchIntent.Count -eq 1 -and $nativeStart.Count -eq 1 -and $launchIntent[0
         } $segment $stateWriteFails
     }
 }
+# Own-runner memory is diagnostic only. These process wrappers are explicit boundary doubles;
+# no host process census, actual process metrics, memory mutation or child launch runs here.
+$processHelper = Get-Command Get-RunnerProcessMemorySnapshot -ErrorAction SilentlyContinue
+T 'own-runner process telemetry helper exists' ($null -ne $processHelper)
+if ($processHelper) {
+    function New-MemoryProcessBoundary {
+        $value = [pscustomobject]@{ Id = 321; PrivateMemorySize64 = [long]123456; WorkingSet64 = [long]65432; Refreshed = 0; Disposed = 0 }
+        $value | Add-Member -MemberType ScriptMethod -Name Refresh -Value { $this.Refreshed++ }
+        $value | Add-Member -MemberType ScriptMethod -Name Dispose -Value { $this.Disposed++ }
+        return $value
+    }
+    $processBoundary = New-MemoryProcessBoundary
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'own-runner snapshot preserves PID and exact private/resident byte units' ($sample.TelemetryOk -and $sample.ProcessId -eq 321 -and $sample.PrivateBytes -eq 123456 -and $sample.WorkingSetBytes -eq 65432 -and $null -eq $sample.Error -and $null -eq $sample.CleanupError)
+    $begin = [datetime]::Parse($sample.SampleStartedAtUtc, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)
+    $end = [datetime]::Parse($sample.SampleCompletedAtUtc, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)
+    T 'own-runner read has its actual ordered UTC window, not the system-admission timestamp' ($begin.Kind -eq [DateTimeKind]::Utc -and $end.Kind -eq [DateTimeKind]::Utc -and $end -ge $begin)
+    T 'own-runner process wrapper is refreshed once and disposed once' ($processBoundary.Refreshed -eq 1 -and $processBoundary.Disposed -eq 1)
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { throw [IO.IOException]::new('controlled current-process failure') }
+    T 'process-reader failure records unknown counters and original diagnostic without throwing' (-not $sample.TelemetryOk -and $null -eq $sample.ProcessId -and $null -eq $sample.PrivateBytes -and $null -eq $sample.WorkingSetBytes -and $sample.Error.Phase -eq 'current-process' -and $sample.Error.Message -like '*controlled current-process failure*')
+    $processBoundary = New-MemoryProcessBoundary
+    $processBoundary | Add-Member -MemberType ScriptProperty -Name WorkingSet64 -Value { throw [IO.IOException]::new('controlled working-set read failure') } -Force
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'counter-read failure retains actual earlier fields and disposes its wrapper' (-not $sample.TelemetryOk -and $sample.ProcessId -eq 321 -and $sample.PrivateBytes -eq 123456 -and $null -eq $sample.WorkingSetBytes -and $sample.Error.Phase -eq 'counters' -and $sample.Error.Message -like '*controlled working-set read failure*' -and $sample.Error.BaseType -eq 'System.IO.IOException' -and $sample.Error.BaseMessage -eq 'controlled working-set read failure' -and $processBoundary.Disposed -eq 1)
+    $processBoundary | Add-Member -MemberType ScriptMethod -Name Dispose -Value { $this.Disposed++; throw [IO.IOException]::new('controlled process dispose failure') } -Force
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'cleanup failure cannot replace the earlier read diagnostic' (-not $sample.TelemetryOk -and $sample.Error.Message -like '*controlled working-set read failure*' -and $sample.CleanupError.Phase -eq 'dispose' -and $sample.CleanupError.Message -like '*controlled process dispose failure*' -and $sample.Error.BaseMessage -eq 'controlled working-set read failure' -and $sample.CleanupError.BaseMessage -eq 'controlled process dispose failure')
+    $processBoundary = New-MemoryProcessBoundary; $processBoundary.PrivateMemorySize64 = 0
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'nonpositive process observation is retained as diagnostic data without a memory verdict' (-not $sample.TelemetryOk -and $sample.PrivateBytes -eq 0 -and $sample.WorkingSetBytes -eq 65432 -and $sample.Error.Phase -eq 'counters')
+    # This CLR property boundary demonstrates the same production adapter failure
+    # as ScriptProperty: dotted reads suppress its exception. The fixture compiles
+    # this tiny managed double only, never queries a real process or calls native code.
+    Add-Type -TypeDefinition @"
+using System;
+using System.IO;
+public sealed class ByzRunnerTelemetryGetterBoundary {
+ public int Id { get { return 321; } }
+ public long PrivateMemorySize64 { get { return 123456; } }
+ public long WorkingSet64 { get { throw new IOException("controlled CLR working-set read failure"); } }
+ public bool FailDispose;
+ public int Disposed;
+ public void Refresh() {}
+ public void Dispose() { Disposed++; if (FailDispose) throw new IOException("controlled CLR dispose failure"); }
+}
+"@
+    $processBoundary = [ByzRunnerTelemetryGetterBoundary]::new()
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'CLR getter failure preserves original IOException instead of manufacturing a zero counter' (-not $sample.TelemetryOk -and $sample.ProcessId -eq 321 -and $sample.PrivateBytes -eq 123456 -and $null -eq $sample.WorkingSetBytes -and $sample.Error.Phase -eq 'counters' -and $sample.Error.BaseType -eq 'System.IO.IOException' -and $sample.Error.BaseMessage -eq 'controlled CLR working-set read failure' -and $processBoundary.Disposed -eq 1)
+    $processBoundary.FailDispose = $true
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'CLR read and disposal failures retain their separate original diagnostics' (-not $sample.TelemetryOk -and $sample.Error.BaseType -eq 'System.IO.IOException' -and $sample.Error.BaseMessage -eq 'controlled CLR working-set read failure' -and $sample.CleanupError.BaseType -eq 'System.IO.IOException' -and $sample.CleanupError.BaseMessage -eq 'controlled CLR dispose failure' -and $processBoundary.Disposed -eq 2)
+    $processBoundary = New-MemoryProcessBoundary; $processBoundary.WorkingSet64 = $null
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'null process counter remains unknown with a distinct diagnostic and released wrapper' (-not $sample.TelemetryOk -and $null -eq $sample.WorkingSetBytes -and $sample.Error.BaseType -eq 'System.InvalidOperationException' -and $sample.Error.BaseMessage -like '*returned null*' -and $processBoundary.Disposed -eq 1)
+    $processBoundary = New-MemoryProcessBoundary; $processBoundary.PSObject.Properties.Remove('WorkingSet64')
+    $sample = Get-RunnerProcessMemorySnapshot -ReadCurrentProcess { $processBoundary }
+    T 'absent process counter remains unknown and distinguishable from zero or null' (-not $sample.TelemetryOk -and $null -eq $sample.WorkingSetBytes -and $sample.Error.BaseType -eq 'System.MissingMemberException' -and $sample.Error.BaseMessage -like '*is absent*' -and $processBoundary.Disposed -eq 1)
+
+}
+$entrySamples = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -ceq '$runnerPreparationEntry' }, $true))
+$preflightSamples = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Get-PhysicalMemoryAdmission' }, $true))
+T 'entry process sample is wired before preflight, not a retrospective after-preparation reading' ($entrySamples.Count -eq 1 -and $preflightSamples.Count -eq 1 -and $entrySamples[0].Extent.EndOffset -lt $preflightSamples[0].Extent.StartOffset)
+$processReads = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Get-RunnerProcessMemorySnapshot' }, $true))
+T 'maintained runner contains only entry and immediate-prelaunch process observations, no polling' ($processReads.Count -eq 2 -and @($assertions[0].Body.FindAll({ param($n) $n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Get-RunnerProcessMemorySnapshot' }, $true)).Count -eq 1)
+
 Write-Output "test_memory_admission: $pass PASS, $fail FAIL"
 exit $(if ($fail) { 1 } else { 0 })

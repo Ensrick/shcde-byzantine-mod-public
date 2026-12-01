@@ -165,6 +165,8 @@ $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
 $scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits }   # throws: S5 without 1-7, or an S5 option elsewhere
 $scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
+# Actual runner only: capture before preflight/preparation, not its detached launcher or recovery.
+$runnerPreparationEntry = if (-not $Detach -and -not $Recover -and -not $DryRun) { Get-RunnerProcessMemorySnapshot } else { $null }
 
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $PluginBuild) { $PluginBuild = Join-Path $repo 'runtime\selftest\bin\Release\net481' }
@@ -232,6 +234,11 @@ function Test-RunningMemorySample([UInt64]$AvailablePhysicalBytes, [UInt64]$Avai
 # the unchanged install without attributing a game lifetime or restoring somebody else's file changes.
 function Assert-PreLaunchMemoryAdmission([UInt64]$AvailablePhysicalBytes, [UInt64]$AvailableCommitBytes, [datetime]$MeasuredAtUtc) {
     $ctx.PreLaunchMemoryAdmission = Get-PreLaunchMemoryAdmission $AvailablePhysicalBytes $AvailableCommitBytes $memNeed $cap $CommitMarginGB $RamFloorGB $RamKillFloorGB $CommitKillFloorGB $MeasuredAtUtc
+    # Optional own-runner evidence is separate from system headroom/admission. Its two UTC windows
+    # can bound new preparation growth; they do not attribute earlier runs or other processes.
+    $ctx.PreLaunchMemoryAdmission | Add-Member -NotePropertyName RunnerProcessMemory -NotePropertyValue ([ordered]@{
+        PreparationEntry = $ctx.PreparationEntryRunnerProcess; PreLaunch = (Get-RunnerProcessMemorySnapshot)
+    })
     Save-JsonAtomic (Join-Path $ctx.Run 'prelaunch-memory.json') $ctx.PreLaunchMemoryAdmission
     if (-not $ctx.PreLaunchMemoryAdmission.TelemetryOk) {
         # Zero can mean a failed native OS read: preserve the observation, but do not certify low resources.
@@ -552,7 +559,7 @@ function New-Context([string]$run, [string]$runId) {
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
         Installed = $false; Launched = $false; LaunchAtUtc = $null; ExitAtUtc = $null; GamePid = 0; GameExitCode = $null; EndReason = 'not launched'
         WindowHits = 0; PrivateWindows = @(); Foreign = $null; ForeignAtRestore = $null; Peak = [UInt64]0; PeakWs = [UInt64]0; PeakJobWs = [UInt64]0; Cap = [UInt64]0
-        MemoryFloor = $null; PreLaunchMemoryAdmission = $null; Inputs = @()
+        MemoryFloor = $null; PreLaunchMemoryAdmission = $null; PreparationEntryRunnerProcess = $runnerPreparationEntry; Inputs = @()
         PluginSha = $null; InstalledPluginSha = $null; AbiBefore = $null; ArchivedTo = $null; Recovery = $false; RecoveredFromPhase = $null
         StepsDone = @(); StepFailures = @(); StepsSkipped = @(); RestoreActions = @(); Outside = @(); OutsideRels = @()
         CrashOwn = @(); CrashOther = @(); CrashRestored = @(); CrashFailed = @()

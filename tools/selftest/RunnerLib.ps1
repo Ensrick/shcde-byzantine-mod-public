@@ -66,13 +66,62 @@ function Read-DriverResult([string]$Path) {
   -Mode Hash: SHA-256 ; -Mode Listing: "<length>|<LastWriteTimeUtc ticks>".
   -Exclude: relative-path wildcards (-like, case-insensitive) skipped entirely.
 #>
+# Only simple literal relative directory prefixes prove that every descendant is excluded. Other wildcard,
+# escaped, Unicode or path-alias forms retain the native enumeration plus per-file matching below. The narrow
+# ASCII spelling avoids imposing different culture/path normalization rules on the existing wildcard matcher.
+function Get-PrunableExcludedDirectories([string]$Root, [string[]]$Exclude) {
+    foreach ($pattern in $Exclude) {
+        if (-not $pattern) { continue }
+        $normalized = $pattern.Replace('\', '/')
+        if (-not $normalized.EndsWith('/*', [StringComparison]::Ordinal)) { continue }
+        $prefix = $normalized.Substring(0, $normalized.Length - 2)
+        if ($prefix -notmatch '^[A-Za-z0-9_. -]+(/[A-Za-z0-9_. -]+)*$') { continue }
+        $aliases = @($prefix.Split('/') | Where-Object { $_ -in @('.', '..') -or $_.EndsWith('.') -or $_.EndsWith(' ') })
+        if ($aliases.Count) { continue }
+        [IO.Path]::GetFullPath([IO.Path]::Combine([IO.Path]::GetFullPath($Root), $prefix.Replace('/', [IO.Path]::DirectorySeparatorChar))).TrimEnd('\', '/')
+    }
+}
+
+# Split only ancestors of a proven cut. Every unaffected subtree still uses the same native -File -Recurse
+# provider operation; do not replace its traversal with a full custom walker. A frontier containing any directory
+# reparse entry falls back to native recursion for that whole ancestor BEFORE emitting files: PowerShell's tag
+# handling includes cloud/non-name-surrogate cases that must not be approximated by a blanket reparse skip.
+# All emitted files still pass through the original sort/exclusion/hash path.
+function Get-ZoneFileCandidates([string]$Directory, [string[]]$PrunedDirectories) {
+    $cutsBelow = $false
+    if ($PrunedDirectories.Count) {
+        $full = [IO.Path]::GetFullPath($Directory).TrimEnd('\', '/')
+        foreach ($cut in $PrunedDirectories) {
+            if ($full.Equals($cut, [StringComparison]::OrdinalIgnoreCase) -or $full.StartsWith($cut + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { return }
+            if ($cut.StartsWith($full + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { $cutsBelow = $true }
+        }
+    }
+    if (-not $cutsBelow) {
+        Get-ChildItem -LiteralPath $Directory -File -Recurse -Force -ErrorAction SilentlyContinue
+        return
+    }
+    $entries = @(Get-ChildItem -LiteralPath $Directory -Force -ErrorAction SilentlyContinue)
+    foreach ($entry in $entries) {
+        if ($entry.PSIsContainer -and ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+            Get-ChildItem -LiteralPath $Directory -File -Recurse -Force -ErrorAction SilentlyContinue
+            return
+        }
+    }
+    foreach ($entry in $entries) {
+        if (-not $entry.PSIsContainer) { $entry; continue }
+        Get-ZoneFileCandidates $entry.FullName $PrunedDirectories
+    }
+}
+
 function Get-ZoneSignatures {
     param([string]$Root, [string[]]$Sub = @(''), [ValidateSet('Hash', 'Listing')][string]$Mode = 'Hash', [string[]]$Exclude = @(), [switch]$TopOnly)
     $map = [ordered]@{}
+    $prunedDirectories = $null
     foreach ($s in $Sub) {
         $dir = if ($s) { Join-Path $Root $s } else { $Root }
         if (-not (Test-Path -LiteralPath $dir)) { continue }
-        $files = if ($TopOnly) { @(Get-ChildItem -LiteralPath $dir -File -Force -ErrorAction SilentlyContinue) } else { @(Get-ChildItem -LiteralPath $dir -File -Recurse -Force -ErrorAction SilentlyContinue) }
+        if (-not $TopOnly -and $null -eq $prunedDirectories) { $prunedDirectories = @(Get-PrunableExcludedDirectories $Root $Exclude) }
+        $files = if ($TopOnly) { @(Get-ChildItem -LiteralPath $dir -File -Force -ErrorAction SilentlyContinue) } elseif (Test-Path -LiteralPath $dir -PathType Leaf) { @(Get-ChildItem -LiteralPath $dir -File -Recurse -Force -ErrorAction SilentlyContinue) } else { @(Get-ZoneFileCandidates $dir $prunedDirectories) }
         foreach ($f in ($files | Sort-Object FullName)) {
             $rel = ConvertTo-RelPath $Root $f.FullName
             if (Test-Allowlisted $rel $Exclude) { continue }
@@ -481,6 +530,61 @@ function Get-PhysicalMemoryAdmission([UInt64]$AvailablePhysicalBytes, $MemoryNee
         WorkingSetGB = $MemoryNeed.WorkingSetGB; ShortfallGB = [Math]::Max([double]0, $required - $available)
         Profile = $MemoryNeed.Profile; Basis = $MemoryNeed.Basis
     }
+}
+
+<# One bounded observation of this runner, not the game, its Job or host-wide ownership. The default
+   boundary is Process.GetCurrentProcess; an injected reader is solely for offline boundary tests.
+   Refresh and the two counters are sequential within the recorded UTC window, not an atomic snapshot.
+   Failures retain any counters actually read and their diagnostic; they never become launch admission,
+   a memory floor or a historical attribution. Dispose only the process wrapper this call acquired. #>
+function Get-RunnerProcessMemorySnapshot([scriptblock]$ReadCurrentProcess = { [Diagnostics.Process]::GetCurrentProcess() }) {
+    $sample = [ordered]@{
+        Schema = 'byz-runner-process-memory/1'
+        SampleStartedAtUtc = [datetime]::UtcNow.ToString('o'); SampleCompletedAtUtc = $null
+        ProcessId = $null; PrivateBytes = $null; WorkingSetBytes = $null
+        TelemetryOk = $false; Error = $null; CleanupError = $null
+    }
+    # PowerShell's dotted property adapter can suppress even a CLR getter failure
+    # and return null. Invoke the public descriptor getter so the original error
+    # reaches this diagnostic boundary; never turn an unreadable counter into zero.
+    function Read-RunnerProcessProperty($Process, [string]$Name) {
+        $property = $Process.PSObject.Properties[$Name]
+        if ($null -eq $property) { throw [MissingMemberException]::new("Runner process property '$Name' is absent.") }
+        $value = $property.get_Value()
+        if ($null -eq $value) { throw [InvalidOperationException]::new("Runner process property '$Name' returned null.") }
+        return $value
+    }
+    $process = $null; $stage = 'current-process'
+    try {
+        $process = & $ReadCurrentProcess
+        if ($null -eq $process) { throw [InvalidOperationException]::new('Current runner process reader returned no process.') }
+        $sample.ProcessId = [int](Read-RunnerProcessProperty $process 'Id')
+        $stage = 'refresh'; [void]$process.Refresh()
+        $stage = 'counters'
+        $sample.PrivateBytes = [long](Read-RunnerProcessProperty $process 'PrivateMemorySize64')
+        $sample.WorkingSetBytes = [long](Read-RunnerProcessProperty $process 'WorkingSet64')
+        if ($sample.ProcessId -le 0 -or $sample.PrivateBytes -le 0 -or $sample.WorkingSetBytes -le 0) {
+            throw [InvalidOperationException]::new('Current runner process memory counters are unavailable or nonpositive.')
+        }
+    }
+    catch {
+        $baseError = $_.Exception.GetBaseException()
+        $sample.Error = [ordered]@{ Phase = $stage; Type = $_.Exception.GetType().FullName; Message = $_.Exception.Message
+            BaseType = $baseError.GetType().FullName; BaseMessage = $baseError.Message }
+    }
+    finally {
+        if ($null -ne $process) {
+            try { [void]$process.Dispose() }
+            catch {
+                $baseError = $_.Exception.GetBaseException()
+                $sample.CleanupError = [ordered]@{ Phase = 'dispose'; Type = $_.Exception.GetType().FullName; Message = $_.Exception.Message
+                    BaseType = $baseError.GetType().FullName; BaseMessage = $baseError.Message }
+            }
+        }
+        $sample.SampleCompletedAtUtc = [datetime]::UtcNow.ToString('o')
+    }
+    $sample.TelemetryOk = $null -eq $sample.Error -and $null -eq $sample.CleanupError
+    return [pscustomobject]$sample
 }
 
 <# Fresh pre-launch decision only: preserve the already selected job cap and the existing physical policy.

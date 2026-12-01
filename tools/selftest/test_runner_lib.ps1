@@ -152,6 +152,118 @@ T 'before-copies made (nulls skipped)' ($n -eq 9) "$n copies"
 $atLaunch = Get-ZoneSignatures -Root $game -Sub @('') -Mode Listing -Exclude $exclude
 T 'before-copies match the launch listing (nothing to re-copy)' ((Sync-BeforeCopies $game $copies (Join-Path $run 'before/files') $atLaunch) -eq 0)
 
+# ---- directory pruning: compare the actual production native path with the pruned path.
+# [s]kip/* is semantically the same fixture exclusion as skip/* but cannot be pruned as a literal prefix.
+# This avoids a rewritten traversal/hash oracle. The forwarding provider wrapper records commands only; it
+# is not kernel tracing. Its accessible fixture plus the no-recursive-ancestor check proves our route never
+# requests descent into skip. Actual junction parity and a controlled cloud-like directory entry also qualify
+# native fallback; the latter is a provider-boundary simulation, not a test of installed OneDrive/reparse tags.
+& {
+    $fixture = Join-Path $WorkDir 'zone-pruning'
+    function Put-ZoneFixture([string]$Rel, [string]$Value) {
+        $path = Join-Path $fixture $Rel
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
+        [IO.File]::WriteAllText($path, $Value)
+    }
+    foreach ($rel in @('root.txt', 'visible/a.txt', 'visible/deep/b.txt', 'visible/deep/omit1.tmp', 'skip/a.txt', 'skip/nested/b.txt', 'skip-parent/kept.txt', 'junction-target/kept.txt')) { Put-ZoneFixture $rel $rel }
+    $junction = Join-Path $fixture 'junction-alias'
+    $literal = @('SKIP\*', 'skip/nested/*', 'visible/*/omit?.tmp')
+    $native = @('[s]kip/*', '[s]kip/nested/*', 'visible/*/omit?.tmp')
+    foreach ($phase in @('initial', 'added', 'removed', 'renamed')) {
+        if ($phase -eq 'added') { Put-ZoneFixture 'visible/new.txt' 'new'; Put-ZoneFixture 'skip/nested/added.txt' 'excluded new' }
+        if ($phase -eq 'removed') { Move-Item -LiteralPath (Join-Path $fixture 'visible/a.txt') -Destination (Join-Path $WorkDir 'zone-pruning-removed.txt') -ErrorAction Stop }
+        if ($phase -eq 'renamed') { Move-Item -LiteralPath (Join-Path $fixture 'visible/new.txt') -Destination (Join-Path $fixture 'visible/renamed.txt') -ErrorAction Stop }
+        foreach ($mode in @('Hash', 'Listing')) {
+            $candidate = Get-ZoneSignatures -Root $fixture -Mode $mode -Exclude $literal
+            $reference = Get-ZoneSignatures -Root $fixture -Mode $mode -Exclude $native
+            T "zone pruning: $phase $mode preserves native keys, order and values" ((Format-Signatures $candidate) -eq (Format-Signatures $reference))
+            T "zone pruning: $phase $mode removes only matching files" ($candidate.Contains('root.txt') -and $candidate.Contains('skip-parent/kept.txt') -and $candidate.Contains('junction-target/kept.txt') -and -not $candidate.Contains('skip/a.txt') -and -not $candidate.Contains('visible/deep/omit1.tmp'))
+        }
+    }
+    foreach ($top in @($false, $true)) {
+        $a = Get-ZoneSignatures -Root $fixture -Sub @('visible', 'skip', 'missing') -Mode Listing -Exclude $literal -TopOnly:$top
+        $b = Get-ZoneSignatures -Root $fixture -Sub @('visible', 'skip', 'missing') -Mode Listing -Exclude $native -TopOnly:$top
+        T "zone pruning: Sub roots, missing roots and TopOnly=$top preserve native behavior" ((Format-Signatures $a) -eq (Format-Signatures $b))
+    }
+    foreach ($mode in @('Hash', 'Listing')) {
+        $a = Get-ZoneSignatures -Root $fixture -Sub @('root.txt') -Mode $mode -Exclude @('root.txt/*')
+        $b = Get-ZoneSignatures -Root $fixture -Sub @('root.txt') -Mode $mode -Exclude @('[r]oot.txt/*')
+        T "zone pruning: explicit file Sub remains visible when only its hypothetical descendants are excluded ($mode)" ($a.Contains('root.txt') -and (Format-Signatures $a) -eq (Format-Signatures $b))
+    }
+    $lockedPath = Join-Path $fixture 'visible/deep/b.txt'
+    $held = [IO.File]::Open($lockedPath, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+    try {
+        $candidateFailed = $false; $referenceFailed = $false
+        try { Get-ZoneSignatures -Root $fixture -Mode Hash -Exclude $literal | Out-Null } catch { $candidateFailed = $true }
+        try { Get-ZoneSignatures -Root $fixture -Mode Hash -Exclude $native | Out-Null } catch { $referenceFailed = $true }
+        T 'zone pruning: included-file hash errors remain errors on both paths' ($candidateFailed -and $referenceFailed)
+    } finally { $held.Dispose() }
+    $script:zonePruneCommands = [Collections.Generic.List[object]]::new()
+    function Get-ChildItem {
+        [CmdletBinding()]
+        param([string]$LiteralPath, [switch]$File, [switch]$Recurse, [switch]$Force)
+        $script:zonePruneCommands.Add([pscustomobject]@{ Directory = [IO.Path]::GetFullPath($LiteralPath).TrimEnd('\', '/'); Recursive = [bool]$Recurse })
+        Microsoft.PowerShell.Management\Get-ChildItem @PSBoundParameters
+    }
+    function Count-ExcludedDescent($Commands, [string]$ExcludedDirectory) {
+        return @($Commands | Where-Object { $_.Directory.Equals($ExcludedDirectory, [StringComparison]::OrdinalIgnoreCase) -or $_.Directory.StartsWith($ExcludedDirectory + '\', [StringComparison]::OrdinalIgnoreCase) -or ($_.Recursive -and $ExcludedDirectory.StartsWith($_.Directory + '\', [StringComparison]::OrdinalIgnoreCase)) }).Count
+    }
+    $candidate = Get-ZoneSignatures -Root $fixture -Mode Listing -Exclude $literal
+    $candidateCommands = $script:zonePruneCommands.ToArray()
+    $script:zonePruneCommands.Clear()
+    $reference = Get-ZoneSignatures -Root $fixture -Mode Listing -Exclude $native
+    $excluded = [IO.Path]::GetFullPath((Join-Path $fixture 'skip'))
+    T 'zone pruning: literal directory exclusion avoids descents while preserving native observables' ((Format-Signatures $candidate) -eq (Format-Signatures $reference) -and (Count-ExcludedDescent $candidateCommands $excluded) -eq 0 -and (Count-ExcludedDescent $script:zonePruneCommands $excluded) -gt 0)
+
+    # Simulate a provider whose directory is marked ReparsePoint but is not a symlink/name surrogate.
+    # The real files remain readable through the native recursive backend. Put the synthetic directory LAST
+    # and ordinary files FIRST to detect a fallback that emits a partial frontier before restarting recursion.
+    Put-ZoneFixture 'cloud-like/included.txt' 'included cloud file'
+    & {
+        $cloudPath = [IO.Path]::GetFullPath((Join-Path $fixture 'cloud-like'))
+        $script:cloudCommands = [Collections.Generic.List[object]]::new()
+        $script:cloudHashCalls = [Collections.Generic.List[string]]::new()
+        $nativeHashCommand = Get-Command Get-FileSha256
+        function Get-FileSha256([string]$path) {
+            $script:cloudHashCalls.Add($path)
+            & $nativeHashCommand $path
+        }
+        function Get-ChildItem {
+            [CmdletBinding()]
+            param([string]$LiteralPath, [switch]$File, [switch]$Recurse, [switch]$Force)
+            $full = [IO.Path]::GetFullPath($LiteralPath).TrimEnd('\', '/')
+            $script:cloudCommands.Add([pscustomobject]@{ Directory = $full; Recursive = [bool]$Recurse })
+            if (-not $Recurse -and $full.Equals([IO.Path]::GetFullPath($fixture), [StringComparison]::OrdinalIgnoreCase)) {
+                $entries = @(Microsoft.PowerShell.Management\Get-ChildItem @PSBoundParameters)
+                foreach ($entry in $entries) { if (-not $entry.PSIsContainer) { $entry } }
+                foreach ($entry in $entries) { if ($entry.PSIsContainer -and -not $entry.FullName.Equals($cloudPath, [StringComparison]::OrdinalIgnoreCase)) { $entry } }
+                [pscustomobject]@{ FullName = $cloudPath; PSIsContainer = $true; Attributes = [IO.FileAttributes]::Directory -bor [IO.FileAttributes]::ReparsePoint; LinkType = $null }
+                return
+            }
+            Microsoft.PowerShell.Management\Get-ChildItem @PSBoundParameters
+        }
+        foreach ($mode in @('Hash', 'Listing')) {
+            $script:cloudCommands.Clear(); $script:cloudHashCalls.Clear()
+            $candidate = Get-ZoneSignatures -Root $fixture -Mode $mode -Exclude $literal
+            $calls = $script:cloudCommands.ToArray(); $hashCalls = $script:cloudHashCalls.ToArray()
+            $reference = Get-ZoneSignatures -Root $fixture -Mode $mode -Exclude $native
+            T "zone pruning: cloud-like provider directory retains included subtree ($mode)" ($candidate.Contains('cloud-like/included.txt') -and (Format-Signatures $candidate) -eq (Format-Signatures $reference))
+            $noDuplicateHash = $mode -ne 'Hash' -or ($hashCalls.Count -eq $candidate.Count -and @($hashCalls | Sort-Object -Unique).Count -eq $candidate.Count)
+            T "zone pruning: reparse fallback restarts native ancestor before any partial emission ($mode)" ($calls.Count -eq 2 -and -not $calls[0].Recursive -and $calls[1].Recursive -and $calls[0].Directory -eq $calls[1].Directory -and $noDuplicateHash)
+        }
+    }
+    # Actual Windows junction behavior remains the native provider's decision, including explicit Sub roots.
+    New-Item -ItemType Junction -Path $junction -Target (Join-Path $fixture 'junction-target') -ErrorAction Stop | Out-Null
+    foreach ($mode in @('Hash', 'Listing')) {
+        $a = Get-ZoneSignatures -Root $fixture -Mode $mode -Exclude $literal
+        $b = Get-ZoneSignatures -Root $fixture -Mode $mode -Exclude $native
+        T "zone pruning: actual junction frontier matches native recursive behavior ($mode)" ((Format-Signatures $a) -eq (Format-Signatures $b))
+    }
+    $a = Get-ZoneSignatures -Root $fixture -Sub @('junction-alias') -Mode Listing -Exclude $literal
+    $b = Get-ZoneSignatures -Root $fixture -Sub @('junction-alias') -Mode Listing -Exclude $native
+    T 'zone pruning: explicit junction Sub root retains native enumeration' ((Format-Signatures $a) -eq (Format-Signatures $b))
+}
+
 # ---- the "game" runs: changes inside its lifetime
 $launch = [datetime]::UtcNow
 Start-Sleep -Milliseconds 30

@@ -656,6 +656,30 @@ resources: their raw observation is retained, launch is denied, and the result r
 to write this receipt or the refused state also prevents launch and remains a runner failure. The sequential observations do not reserve memory or
 attribute later global changes; the native 100 ms physical/commit kill floors remain unchanged.
 
+The preparation listing prunes only simple literal relative directory exclusions ending in `/*` before
+descending. Other patterns retain their per-file wildcard matching, and unaffected subtrees retain native
+PowerShell recursion; the output keys, order, hashes and length/time signatures follow the same path. A frontier
+containing any directory reparse entry uses native recursion for that entire ancestor before emitting files,
+preserving the provider's cloud, junction and other tag behavior. Pruning reduces unnecessary archive enumeration
+where that conservative fallback is not needed. Its allocation/time effect is measured separately and does
+not establish the cause of a historical whole-system RAM or commit change.
+
+The measured listing-only comparison used four fresh PowerShell7.6.9/.NET10.0.14 workers in AB/BA order,
+each warming its own path, with two measured observations per variant. All10,607 entries and their ordered
+key/value digest matched. Median `Get-ZoneSignatures` time was2427.22825ms before and1553.0564ms after;
+maximum sampled measured private bytes were117,125,120 and91,226,112 respectively. Sampling every50ms can
+miss transient peaks. The timer excludes warm-up, digesting and forced GC. These figures do not measure
+complete preparation, startup or FPS, or identify the cause of a historical system-RAM decrease.
+
+For future preparation diagnosis, the actual runner records its own PID, private bytes and working set
+before preflight and immediately before launch. `PreparationEntryRunnerProcess` is available in the
+existing run state; `prelaunch-memory.json` adds optional `RunnerProcessMemory.PreparationEntry` and
+`.PreLaunch`, each with its own UTC read window. These sequential process observations are separate from
+system headroom and game/Job usage. Missing historical fields mean unknown. No host census or polling runs.
+Process-wrapper/read/cleanup errors retain partial values, wrapper diagnostics and the original base
+exception; a missing, null or zero counter is not manufactured into a successful measurement. Such optional
+diagnostic failures do not change the existing admission decision, memory floors or FAIL/INCOMPLETE rules.
+
 Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 
 | Scenario | Observed game peak resident RAM | Resident budget | Physical reserve | Required available RAM | Commitment budget |
