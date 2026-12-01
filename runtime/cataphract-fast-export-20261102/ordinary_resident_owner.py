@@ -5,6 +5,7 @@ native construction. The independent outer owner retains its sole Job handle;
 the existing Supervisor owns its normal inner Job and close-first finally.
 """
 import argparse
+import errno
 import ctypes as C
 from ctypes import wintypes as W
 import hashlib
@@ -14,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import sys
 import time
 import uuid
@@ -169,15 +171,25 @@ class OrdinaryResidentOwner:
         checked_scope(self.scope,safety)
 
     def allocation(self):
-        total=2*2**20;entries=0  # Reserve bounded final RESULT and directory metadata before success.
-        for root in (self.run,self.paths['bank'],self.paths['scratch']):
-            if not root.exists():continue
-            for path in root.rglob('*'):
-                info=path.lstat();entries+=1
-                need(entries<=4096 and not getattr(info,'st_file_attributes',0)&0x400 and not path.is_symlink(),'Ordinary output census/reparse bound')
-                if path.is_file():total+=((info.st_size+4095)//4096)*4096+4096
-                else:total+=4096
-        need(total<=2**30,'Ordinary allocated output exceeded1GiB');return total
+        # Atomic publishers can rename an enumerated pathname before lstat.
+        # ENOENT discards the entire census so its destination is counted on a
+        # fresh pass. Every other error/cap stays fatal; churn is finite.
+        for attempt in range(3):
+            try:
+                total=2*2**20;entries=0  # Bounded final RESULT/directory reserve.
+                for root in (self.run,self.paths['bank'],self.paths['scratch']):
+                    if not root.exists():continue
+                    for path in root.rglob('*'):
+                        info=path.lstat();entries+=1
+                        need(entries<=4096 and not getattr(info,'st_file_attributes',0)&0x400
+                             and not stat.S_ISLNK(info.st_mode),'Ordinary output census/reparse bound')
+                        # Classify the same lstat result; a second lookup can
+                        # silently undercharge a file whose old name moved.
+                        if stat.S_ISREG(info.st_mode):total+=((info.st_size+4095)//4096)*4096+4096
+                        else:total+=4096
+                need(total<=2**30,'Ordinary allocated output exceeded1GiB');return total
+            except FileNotFoundError as error:
+                if error.errno!=errno.ENOENT or attempt==2:raise
 
     def run_once(self):
         self.source_check();api=native.Native()

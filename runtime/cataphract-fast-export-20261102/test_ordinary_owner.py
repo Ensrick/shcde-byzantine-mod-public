@@ -9,6 +9,10 @@ source's role, race, freshness and refusal decisions only.
 import argparse
 import ast
 import copy
+import errno
+import os
+import stat
+import threading
 import hashlib
 import importlib.util
 import json
@@ -140,5 +144,96 @@ class HandshakeBranches(unittest.TestCase):
                    read_regular=lambda *a:json.dumps(request).encode(),fresh_gpu=lambda **kw:(_ for _ in ()).throw(ValueError('GPU8192 refused')),publish=lambda *a:events.append('ack'))
         with patch.object(OWNER.time,'perf_counter',return_value=10),self.assertRaisesRegex(ValueError,'GPU8192'):exec(compile(branch('not start_admitted'),str(POST/'ordinary_resident_owner.py'),'exec'),scope)
         self.assertEqual(events,[])
+
+
+class Allocations(unittest.TestCase):
+    """Real publication interleaving; explicit errors/stat sizes for rare caps."""
+    def owner(self,root):
+        owner=object.__new__(OWNER.OrdinaryResidentOwner)
+        owner.run=Path(root)/'run';owner.paths={k:Path(root)/k for k in ('bank','scratch')}
+        for directory in (owner.run,*owner.paths.values()):directory.mkdir()
+        return owner
+
+    def publication(self,pending_name,target_name,replace_old=False):
+        with tempfile.TemporaryDirectory() as root:
+            owner=self.owner(root);pending=owner.run/pending_name;target=owner.run/target_name
+            if replace_old:target.write_bytes(b'old')
+            ready=threading.Event();release=threading.Event();published=threading.Event();errors=[]
+            def writer():
+                try:
+                    OWNER.publish(pending,{'payload':'x'*9000})
+                    ready.set()
+                    if not release.wait(2):raise RuntimeError('Bounded publication trigger expired')
+                    pending.replace(target)  # Actual native filesystem rename, not a fake ENOENT.
+                except BaseException as error:errors.append(error)
+                finally:published.set()
+            thread=threading.Thread(target=writer);thread.start()
+            original=Path.lstat;triggered=False
+            def after_enumeration(path,*a,**kw):
+                nonlocal triggered
+                if path==pending and not triggered:
+                    triggered=True;release.set()
+                    if not published.wait(2):raise RuntimeError('Bounded publisher completion expired')
+                    if errors:raise errors[0]
+                return original(path,*a,**kw)
+            try:
+                self.assertTrue(ready.wait(2))
+                with patch.object(Path,'lstat',after_enumeration):allocated=owner.allocation()
+            finally:
+                release.set();thread.join(2)
+                self.assertFalse(thread.is_alive())
+            if errors:raise errors[0]
+            self.assertTrue(triggered)
+            self.assertEqual(allocated,2*2**20+((target.stat().st_size+4095)//4096)*4096+4096)
+            self.assertFalse(pending.exists())
+            # Stable final accounting uses the same path after publisher closure.
+            self.assertEqual(owner.allocation(),allocated)
+
+    def test_atomic_publish_between_enumeration_and_lstat_counts_destination(self):
+        self.publication('INNER_PULSE.json.pending','INNER_PULSE.json')
+
+    def test_arbitrary_rename_recounts_entire_roster_without_name_exemption(self):
+        self.publication('unrelated.data','moved.data',replace_old=True)
+
+    def test_persistent_missing_entry_stops_after_three_whole_censuses(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner=self.owner(root);missing=owner.run/'gone';calls=[]
+            def enumerate_entries(path,*a,**kw):calls.append(path);return iter([missing])
+            with patch.object(Path,'rglob',enumerate_entries),self.assertRaises(FileNotFoundError) as error:owner.allocation()
+            self.assertEqual(error.exception.errno,errno.ENOENT)
+            self.assertEqual(calls,[owner.run]*3)
+
+    def test_non_enoent_access_and_io_errors_propagate_without_retry(self):
+        for error in (PermissionError(errno.EACCES,'denied'),OSError(errno.EIO,'I/O'),FileNotFoundError(errno.EACCES,'wrong subclass errno')):
+            with self.subTest(error=repr(error)),tempfile.TemporaryDirectory() as root:
+                owner=self.owner(root);leaf=owner.run/'file';leaf.write_bytes(b'x');original=Path.lstat;calls=[]
+                def fail(path,*a,**kw):
+                    if path==leaf:calls.append(path);raise error
+                    return original(path,*a,**kw)
+                with patch.object(Path,'lstat',fail),self.assertRaises(type(error)) as caught:owner.allocation()
+                self.assertIs(caught.exception,error);self.assertEqual(calls,[leaf])
+
+    def test_reparse_and_byte_caps_remain_fatal(self):
+        for attributes,size in ((0x400,1),(0,2**30)):
+            with self.subTest(attributes=attributes,size=size),tempfile.TemporaryDirectory() as root:
+                owner=self.owner(root);leaf=owner.run/'file';leaf.write_bytes(b'x');original=Path.lstat
+                def reported(path,*a,**kw):
+                    if path==leaf:return NS(st_file_attributes=attributes,st_mode=stat.S_IFREG,st_size=size)
+                    return original(path,*a,**kw)
+                with patch.object(Path,'lstat',reported),self.assertRaises((RuntimeError,ValueError)):owner.allocation()
+
+    def test_entry_cap_remains_fatal(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner=self.owner(root);leaf=owner.run/'file';leaf.write_bytes(b'x')
+            with patch.object(Path,'rglob',return_value=iter([leaf]*4097)),self.assertRaises((RuntimeError,ValueError)):owner.allocation()
+
+    def test_classification_uses_same_lstat_snapshot(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner=self.owner(root);leaf=owner.run/'file';leaf.write_bytes(b'x'*8193)
+            # Classification must not silently become a tiny directory charge if
+            # a second path stat sees a moved name. The first lstat remains valid.
+            with patch.object(Path,'is_file',side_effect=AssertionError('second path lookup')):
+                self.assertEqual(owner.allocation(),2*2**20+16384)
+
 
 if __name__=='__main__':unittest.main(argv=[sys.argv[0]]+REST)
