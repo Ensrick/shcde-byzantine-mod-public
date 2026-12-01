@@ -646,6 +646,16 @@ and S1, 900 s for S2/S3, 2400 s for S5 (`-TimeoutSeconds`, 150-3690); the driver
 driver's END line. The lock is taken for the timeout plus 10 minutes. The run-folder inputs are copied after the
 run state is saved; a failed copy writes `OVERALL REFUSED` and exits 3.
 
+Immediately before launch, after the before-copies and final foreign-game census, the runner reads physical
+RAM and commit headroom again. `<run>/prelaunch-memory.json` records the raw byte values, UTC observation,
+resident budget/reserve, selected job cap, commitment margin and kill floors. The existing physical policy and
+fixed selected cap must still fit; admission never raises the cap or lowers a reserve. Low fresh resources
+leave the game unlaunched, archive/verify the test-plugin installation through the normal cleanup, and report
+an environment INCOMPLETE unless another real failure occurred. Zero/unreadable counters do not establish low
+resources: their raw observation is retained, launch is denied, and the result remains a runner failure. Failure
+to write this receipt or the refused state also prevents launch and remains a runner failure. The sequential observations do not reserve memory or
+attribute later global changes; the native 100 ms physical/commit kill floors remain unchanged.
+
 Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 
 | Scenario | Observed game peak resident RAM | Resident budget | Physical reserve | Required available RAM | Commitment budget |

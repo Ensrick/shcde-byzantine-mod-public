@@ -2,7 +2,8 @@
    No game, Windows memory mutation, SDK build, or process launch. #>
 param(
     [string]$RunnerLibPath = (Join-Path $PSScriptRoot 'RunnerLib.ps1'),
-    [string]$RunnerPath = (Join-Path $PSScriptRoot 'run_headless.ps1')
+    [string]$RunnerPath = (Join-Path $PSScriptRoot 'run_headless.ps1'),
+    [string]$WorkDir = (Join-Path ([IO.Path]::GetTempPath()) ('byz-memory-admission-' + [guid]::NewGuid().ToString('N').Substring(0, 8)))
 )
 $ErrorActionPreference = 'Stop'
 . $RunnerLibPath
@@ -75,5 +76,69 @@ $reserveParameter = @($ast.ParamBlock.Parameters | Where-Object { $_.Name.Variab
 T 'maintained runner selects automatic profile reserve by default' ($reserveParameter.Count -eq 1 -and $reserveParameter[0].DefaultValue.Value -eq 0)
 T 'commit cap calculation retains headroom minus margin' ((Get-JobMemoryCap ([UInt64](30GB)) 8 0 32) -eq [UInt64](22GB))
 T 'unchanged runtime kill floor safety is accepted' (@(Test-SafetyParameters 4 8 8 32 16).Count -eq 0)
+# Exercise the actual runner assertion with synthetic OS readings and the production JSON writer.
+# Save-State is a recording boundary; no native Start, game process, OS pressure or restore transaction runs.
+# The AST checks below bind this tested assertion to the maintained pre-launch call; they are wiring guardrails,
+# not proof of atomic OS readings, CreateProcess ordering under all races, watchdog behavior or live capacity.
+$freshHelper = Get-Command Get-PreLaunchMemoryAdmission -ErrorAction SilentlyContinue
+$assertions = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Assert-PreLaunchMemoryAdmission' }, $true))
+T 'fresh pre-launch production calculator and assertion exist' ($null -ne $freshHelper -and $assertions.Count -eq 1)
+if ($freshHelper -and $assertions.Count -eq 1) {
+    if ((Test-Path -LiteralPath $WorkDir) -and @(Get-ChildItem -LiteralPath $WorkDir -Force).Count) { throw "WorkDir must be new or empty: $WorkDir" }
+    [IO.Directory]::CreateDirectory($WorkDir) | Out-Null
+    & {
+        param($Definition, $FixtureRoot)
+        . ([scriptblock]::Create($Definition))
+        function Save-State([string]$Phase) { $script:lastAdmissionPhase = $Phase }
+        $memNeed = Get-ScenarioMemoryNeed 'S0' 0 0 $true
+        $cap = [UInt64](13GB); $CommitMarginGB = 8; $RamFloorGB = 0; $RamKillFloorGB = 4; $CommitKillFloorGB = 8
+        $at = [datetime]::Parse('2026-12-01T01:22:05.895Z').ToUniversalTime()
+        $cases = @(
+            @('healthy', [UInt64](8.5GB), [UInt64](21GB), 'admit'),
+            @('resident-dropped', [UInt64](8.5GB - 1), [UInt64](24.7GB), 'environment'),
+            @('commit-dropped', [UInt64](9GB), [UInt64](21GB - 1), 'environment'),
+            @('telemetry-zero', [UInt64]0, [UInt64]0, 'telemetry'),
+            @('physical-telemetry-zero', [UInt64]0, [UInt64](21GB), 'telemetry'),
+            @('commit-telemetry-zero', [UInt64](9GB), [UInt64]0, 'telemetry')
+        )
+        foreach ($case in $cases) {
+            $fixture = Join-Path $FixtureRoot $case[0]
+            [IO.Directory]::CreateDirectory($fixture) | Out-Null
+            $ctx = [ordered]@{ Run = $fixture; Launched = $false; MemoryFloor = $null; EndReason = 'not launched'; PreLaunchMemoryAdmission = $null }
+            $script:lastAdmissionPhase = $null
+            $startReached = 0; $caught = $null
+            try {
+                Assert-PreLaunchMemoryAdmission $case[1] $case[2] $at
+                # Sentinel for the caller continuation; not an invocation/emulation of the native Start.
+                $startReached++
+            } catch { $caught = $_.Exception }
+            $receiptPath = Join-Path $fixture 'prelaunch-memory.json'
+            $receipt = if (Test-Path -LiteralPath $receiptPath) { Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json } else { $null }
+            T "$($case[0]): persisted exact fresh raw counters and UTC" ($null -ne $receipt -and [UInt64]$receipt.AvailablePhysicalBytes -eq $case[1] -and [UInt64]$receipt.AvailableCommitBytes -eq $case[2] -and $receipt.MeasuredAtUtc -eq $at.ToString('o'))
+            T "$($case[0]): persisted existing budgets, fixed cap, margins and kill floors" ($null -ne $receipt -and $receipt.RequiredPhysicalBytes -eq 8.5GB -and $receipt.ResidentBudgetBytes -eq 4.5GB -and $receipt.PhysicalReserveBytes -eq 4GB -and $receipt.SelectedJobCapBytes -eq 13GB -and $receipt.MinimumJobCapBytes -eq 12GB -and $receipt.CommitMarginBytes -eq 8GB -and $receipt.RequiredCommitHeadroomBytes -eq 21GB -and $receipt.PhysicalKillFloorBytes -eq 4GB -and $receipt.CommitKillFloorBytes -eq 8GB -and $cap -eq 13GB)
+            if ($case[3] -eq 'admit') {
+                T 'fresh healthy boundary reaches caller continuation without an environment abort' ($startReached -eq 1 -and $null -eq $caught -and $receipt.Ok -and -not $ctx.MemoryFloor -and -not $ctx.Launched)
+            } elseif ($case[3] -eq 'telemetry') {
+                T "$($case[0]): unreadable counters deny continuation as ordinary error" ($startReached -eq 0 -and $caught -is [InvalidOperationException] -and $caught -isnot [OperationCanceledException] -and -not $receipt.Ok -and -not $receipt.TelemetryOk -and -not $ctx.Launched -and -not $ctx.MemoryFloor -and $null -eq $script:lastAdmissionPhase)
+                T "$($case[0]): missing driver remains FAIL instead of environment INCOMPLETE" ((Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'FAIL')
+            } else {
+                T "$($case[0]): failed fresh admission never reaches Start continuation" ($startReached -eq 0 -and $caught -is [OperationCanceledException] -and -not $receipt.Ok -and -not $ctx.Launched -and $script:lastAdmissionPhase -eq 'launch-refused-memory')
+                T "$($case[0]): missing driver is environment INCOMPLETE, restore failure remains FAIL" ((Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'INCOMPLETE' -and (Get-OverallVerdict @('FAIL restore') @() $false $ctx.MemoryFloor) -eq 'FAIL')
+            }
+        }
+        $early = Get-PhysicalMemoryAdmission ([UInt64](8.65GB)) $memNeed 0 4
+        $late = Get-PreLaunchMemoryAdmission ([UInt64](8.49GB)) ([UInt64](24.7GB)) $memNeed $cap 8 0 4 8 $at
+        T 'an earlier 8.65 GiB PASS cannot admit a later resident shortfall' ($early.Ok -and -not $late.Ok)
+        $smallCap = Get-PreLaunchMemoryAdmission ([UInt64](9GB)) ([UInt64](30GB)) $memNeed ([UInt64](11GB)) 8 0 4 8 $at
+        T 'fresh headroom cannot admit a selected cap below the existing scenario commitment budget' (-not $smallCap.Ok -and $smallCap.SelectedJobCapBytes -eq 11GB)
+        # A failed receipt write is a runner error, not a memory cancellation or launch permission.
+        $blocked = Join-Path $FixtureRoot 'blocked-receipt'
+        [IO.Directory]::CreateDirectory((Join-Path $blocked 'prelaunch-memory.json.tmp')) | Out-Null
+        $ctx = [ordered]@{ Run = $blocked; Launched = $false; MemoryFloor = $null; EndReason = 'not launched'; PreLaunchMemoryAdmission = $null }
+        $startReached = 0; $caught = $null
+        try { Assert-PreLaunchMemoryAdmission ([UInt64](8.49GB)) ([UInt64](24.7GB)) $at; $startReached++ } catch { $caught = $_.Exception }
+        T 'receipt persistence failure blocks continuation and is not classified as environment memory abort' ($startReached -eq 0 -and $null -ne $caught -and $caught -isnot [OperationCanceledException] -and -not $ctx.MemoryFloor -and (Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'FAIL')
+    } $assertions[0].Extent.Text $WorkDir
+}
 Write-Output "test_memory_admission: $pass PASS, $fail FAIL"
 exit $(if ($fail) { 1 } else { 0 })

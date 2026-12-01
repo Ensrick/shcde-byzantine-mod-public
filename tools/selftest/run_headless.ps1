@@ -226,6 +226,26 @@ function Test-RunningMemorySample([UInt64]$AvailablePhysicalBytes, [UInt64]$Avai
     return $AvailablePhysicalBytes -gt 0 -and $AvailableCommitBytes -gt 0
 }
 
+# Called after the before-copies and final foreign-game census, before Start. Persist the actual fresh
+# observations before making the decision; failed persistence is a runner error, never permission to start.
+# The cancellation path leaves Launched false so the existing finally archives our test plugin and verifies
+# the unchanged install without attributing a game lifetime or restoring somebody else's file changes.
+function Assert-PreLaunchMemoryAdmission([UInt64]$AvailablePhysicalBytes, [UInt64]$AvailableCommitBytes, [datetime]$MeasuredAtUtc) {
+    $ctx.PreLaunchMemoryAdmission = Get-PreLaunchMemoryAdmission $AvailablePhysicalBytes $AvailableCommitBytes $memNeed $cap $CommitMarginGB $RamFloorGB $RamKillFloorGB $CommitKillFloorGB $MeasuredAtUtc
+    Save-JsonAtomic (Join-Path $ctx.Run 'prelaunch-memory.json') $ctx.PreLaunchMemoryAdmission
+    if (-not $ctx.PreLaunchMemoryAdmission.TelemetryOk) {
+        # Zero can mean a failed native OS read: preserve the observation, but do not certify low resources.
+        throw [InvalidOperationException]::new('Fresh memory telemetry is unavailable or zero; game launch is not admitted.')
+    }
+    if (-not $ctx.PreLaunchMemoryAdmission.Ok) {
+        $ctx.EndReason = 'not launched: fresh memory admission: ' + ($ctx.PreLaunchMemoryAdmission.Problems -join '; ')
+        Save-State 'launch-refused-memory'
+        # Set only after successful receipt/state writes; unexpected I/O errors remain runner failures.
+        $ctx.MemoryFloor = 'pre-launch admission: ' + ($ctx.PreLaunchMemoryAdmission.Problems -join '; ')
+        throw [OperationCanceledException]::new($ctx.EndReason)
+    }
+}
+
 function ConvertTo-UtcDate($value) {
     if ($null -eq $value -or "$value" -eq '') { return $null }
     if ($value -is [datetime]) { return $value.ToUniversalTime() }
@@ -404,7 +424,10 @@ function Write-Verdict {
     $normalEnd = Test-SelfTestNormalExit $g0 $driverDone $ctx.EndReason $exitCode
     # A memory kill floor (the runner's poll or the native watchdog) is an environment abort: the author's own programs
     # can trigger it, so it is not a harness or mod failure; the run is at most INCOMPLETE (Get-OverallVerdict).
-    if ($ctx.MemoryFloor) { Add-RunnerLine 'NOTE' "environment abort: memory floor ($($ctx.MemoryFloor)): the game was killed to keep memory free for the author's programs, not a harness or mod failure; OVERALL is at most INCOMPLETE; run again when more memory is free (driver END line: $driverDone)" }
+    if ($ctx.MemoryFloor) {
+        if ($ctx.Launched) { Add-RunnerLine 'NOTE' "environment abort: memory floor ($($ctx.MemoryFloor)): the game was killed to keep memory free for the author's programs, not a harness or mod failure; OVERALL is at most INCOMPLETE; run again when more memory is free (driver END line: $driverDone)" }
+        else { Add-RunnerLine 'NOTE' "environment abort: $($ctx.MemoryFloor); the game was not launched; the test-plugin restoration and verification still apply; OVERALL is at most INCOMPLETE" }
+    }
     else { Add-RunnerLine $(if ($normalEnd) { 'PASS' } else { 'FAIL' }) 'The run ended normally' "$($ctx.EndReason); driver END line: $driverDone; raw exit: $exitCode; graphics mode: $g0" }
     if ($ctx.Installed) {
         $still = Test-Path -LiteralPath $testPlugin
@@ -529,7 +552,7 @@ function New-Context([string]$run, [string]$runId) {
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
         Installed = $false; Launched = $false; LaunchAtUtc = $null; ExitAtUtc = $null; GamePid = 0; GameExitCode = $null; EndReason = 'not launched'
         WindowHits = 0; PrivateWindows = @(); Foreign = $null; ForeignAtRestore = $null; Peak = [UInt64]0; PeakWs = [UInt64]0; PeakJobWs = [UInt64]0; Cap = [UInt64]0
-        MemoryFloor = $null; Inputs = @()
+        MemoryFloor = $null; PreLaunchMemoryAdmission = $null; Inputs = @()
         PluginSha = $null; InstalledPluginSha = $null; AbiBefore = $null; ArchivedTo = $null; Recovery = $false; RecoveredFromPhase = $null
         StepsDone = @(); StepFailures = @(); StepsSkipped = @(); RestoreActions = @(); Outside = @(); OutsideRels = @()
         CrashOwn = @(); CrashOther = @(); CrashRestored = @(); CrashFailed = @()
@@ -924,6 +947,8 @@ try {
     $foreignNow = @(Get-ForeignGames)
     $foreignProblem = Get-PreLaunchForeignProblem $foreignNow
     if ($foreignProblem) { $ctx.Foreign = ($foreignNow | ForEach-Object Id) -join ', '; throw $foreignProblem }
+    # The preflight reading predates hashing/backups. Re-admit against the same budgets and selected cap now.
+    Assert-PreLaunchMemoryAdmission ([HiddenDesktopProcess]::AvailablePhysicalBytes()) ([HiddenDesktopProcess]::AvailableCommitBytes()) ([datetime]::UtcNow)
     $ctx.LaunchArguments = $arguments
     $launchAt = Get-Date
     $ctx.LaunchAtUtc = $launchAt.ToUniversalTime().ToString('o')
@@ -1012,7 +1037,9 @@ try {
     Say "Run ended: $($ctx.EndReason) after $([int]((Get-Date) - $launchAt).TotalSeconds) s"
 }
 catch {
-    $ctx.EndReason = "runner error: $($_.Exception.Message)"
+    if (-not ($_.Exception -is [OperationCanceledException] -and $ctx.MemoryFloor -and -not $ctx.Launched)) {
+        $ctx.EndReason = "runner error: $($_.Exception.Message)"
+    }
     Say $ctx.EndReason
     if ($game) { try { $game.Kill(); [void]$game.WaitForExit(15000) } catch { } }
     if ($ctx.Launched -and -not $ctx.ExitAtUtc) {

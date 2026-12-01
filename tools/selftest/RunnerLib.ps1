@@ -483,6 +483,44 @@ function Get-PhysicalMemoryAdmission([UInt64]$AvailablePhysicalBytes, $MemoryNee
     }
 }
 
+<# Fresh pre-launch decision only: preserve the already selected job cap and the existing physical policy.
+   The caller reads OS counters immediately before this decision and persists the raw sample before launching.
+   These two counters are sequential observations, not an atomic OS/process attribution snapshot. This helper
+   does not reserve memory or replace the native watchdog, which remains required from the first instruction. #>
+function Get-PreLaunchMemoryAdmission([UInt64]$AvailablePhysicalBytes, [UInt64]$AvailableCommitBytes,
+    $MemoryNeed, [UInt64]$SelectedJobCapBytes, [double]$CommitMarginGB,
+    [double]$RamFloorGB, [double]$RamKillFloorGB, [double]$CommitKillFloorGB, [datetime]$MeasuredAtUtc) {
+    foreach ($value in @($CommitMarginGB, $CommitKillFloorGB)) {
+        if ([double]::IsNaN($value) -or [double]::IsInfinity($value) -or $value -lt 0) {
+            throw 'Commit margin and kill floor must be finite and nonnegative.'
+        }
+    }
+    $physical = Get-PhysicalMemoryAdmission $AvailablePhysicalBytes $MemoryNeed $RamFloorGB $RamKillFloorGB
+    $margin = [UInt64][Math]::Ceiling($CommitMarginGB * 1GB)
+    $minimumCap = [UInt64][Math]::Ceiling($MemoryNeed.JobGB * 1GB)
+    $commitFits = $SelectedJobCapBytes -ge $minimumCap -and $SelectedJobCapBytes -le $AvailableCommitBytes
+    if ($commitFits) { $commitFits = $margin -le ($AvailableCommitBytes - $SelectedJobCapBytes) }
+    # Native getters return zero on an unreadable OS snapshot. A zero observation is not evidence of scarcity.
+    $telemetryOk = $AvailablePhysicalBytes -gt 0 -and $AvailableCommitBytes -gt 0
+    $problems = @()
+    if (-not $telemetryOk) { $problems += 'fresh memory telemetry is unavailable or zero; actual headroom is unknown' }
+    if (-not $physical.Ok) { $problems += ('available physical RAM {0:N2} GiB requires {1:N2} GiB' -f $physical.AvailableGB, $physical.RequiredGB) }
+    if (-not $commitFits) { $problems += ('selected job cap {0:N2} GiB (scenario minimum {1:N2}) plus margin {2:N2} GiB does not fit fresh commit headroom {3:N2} GiB' -f ($SelectedJobCapBytes / 1GB), $MemoryNeed.JobGB, $CommitMarginGB, ($AvailableCommitBytes / 1GB)) }
+    return [pscustomobject]@{
+        Schema = 'byz-prelaunch-memory-admission/1'; MeasuredAtUtc = $MeasuredAtUtc.ToUniversalTime().ToString('o')
+        Ok = $telemetryOk -and $physical.Ok -and $commitFits; TelemetryOk = $telemetryOk
+        Problems = @($problems); Profile = $physical.Profile
+        AvailablePhysicalBytes = $AvailablePhysicalBytes; AvailableCommitBytes = $AvailableCommitBytes
+        RequiredPhysicalBytes = [UInt64][Math]::Ceiling($physical.RequiredGB * 1GB)
+        ResidentBudgetBytes = [UInt64][Math]::Ceiling($physical.WorkingSetGB * 1GB)
+        PhysicalReserveBytes = [UInt64][Math]::Ceiling($physical.ReserveGB * 1GB)
+        SelectedJobCapBytes = $SelectedJobCapBytes; MinimumJobCapBytes = $minimumCap; CommitMarginBytes = $margin
+        RequiredCommitHeadroomBytes = [decimal]$SelectedJobCapBytes + [decimal]$margin
+        PhysicalKillFloorBytes = [UInt64][Math]::Ceiling($RamKillFloorGB * 1GB)
+        CommitKillFloorBytes = [UInt64][Math]::Ceiling($CommitKillFloorGB * 1GB)
+    }
+}
+
 <# True when WORK_LOG.md has a line that contains $Claim and is not struck through (~~). #>
 function Test-WorkLogClaim([string]$WorkLog, [string]$Claim) {
     if (-not $Claim -or -not (Test-Path -LiteralPath $WorkLog)) { return $false }
