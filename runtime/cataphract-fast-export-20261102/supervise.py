@@ -128,7 +128,7 @@ class PilotSupervisor:
                  blender_threads=2, cycles_allocation_log=False, probe=None, windows=None, job_factory=CappedJob, spawn=subprocess.Popen,
                  clock=time.perf_counter, sleep=time.sleep, pin=source_pin, bank_capability=None,
                  physical_prestart_credit=False, prestart_reader=None, adaptive_memory=False, raw_guardian=None,
-                 raw_a0_authority=None):
+                 raw_a0_authority=None, ordinary_guardian=None):
         resource_safety.require_released_hold(raw_a0_authority)
         self.raw_a0_authority=self._raw_a0_selection=raw_a0_authority
         if type(adaptive_memory) is not bool:
@@ -200,6 +200,11 @@ class PilotSupervisor:
         self.clock, self.sleep, self.pin = clock, sleep, pin
         self.bank_capability=bank_capability
         self.raw_guardian=raw_guardian
+        self.ordinary_guardian=ordinary_guardian
+        if ordinary_guardian is not None:
+            from ordinary_resident_lease import OrdinaryResidentLease
+            if type(ordinary_guardian)is not OrdinaryResidentLease or raw_guardian is not None or raw_a0_authority is not None:
+                raise ValueError('Only one exact ordinary or raw retained owner may be selected')
         if raw_a0_authority is not None:
             if (raw_a0_authority.role!='controller' or bank_capability is None
                     or getattr(bank_capability,'raw_a0_authority',None) is not raw_a0_authority
@@ -218,6 +223,8 @@ class PilotSupervisor:
             raw_guardian.bind_pilot(self)
         elif self._raw_initial_request is not None:
             raise ValueError('Reviewed raw owned scope requires its synchronous guardian lease')
+        if ordinary_guardian is not None:
+            ordinary_guardian.bind_pilot(self)
 
     def _validate_memory(self, sample, now, callsite):
         """Keep the first failed policy inputs without changing its decision.
@@ -707,7 +714,7 @@ class PilotSupervisor:
         # Only the actual runtime loop opts in, after validating/logging its
         # original row. Default/direct callers keep the original observation.
         if (type(fresh_runtime_decision) is not bool or fresh_runtime_decision and
-                (admission or self.raw_guardian is None or not self._adaptive_started)):
+                (admission or (self.raw_guardian is None and getattr(self,'ordinary_guardian',None) is None) or not self._adaptive_started)):
             raise ValueError('Fresh decision telemetry requires a validated active raw runtime loop')
         self.validate_work_envelope()
         if self.watchdog is not None and self.watchdog.check(): return self.watchdog.reason
@@ -857,12 +864,17 @@ class PilotSupervisor:
                     # No breakaway and no duplicated/inherited Job handle.
                     if self.raw_guardian.permit_nested_parent() is not True:
                         raise RuntimeError('Retained raw guardian refused nested ownership')
+                elif getattr(self,'ordinary_guardian',None) is not None:
+                    if self.ordinary_guardian.permit_nested_parent() is not True:
+                        raise RuntimeError('Retained ordinary guardian refused nested ownership')
                 else:
                     if not parent_job.get('memoryLimitsKnown') or not parent_job.get('limitFlags', 0) & 0x800:
                         raise RuntimeError('Parent Job cannot explicitly release this new worker into its capped Job')
                     flags |= subprocess.CREATE_BREAKAWAY_FROM_JOB
             elif self.raw_guardian is not None:
                 raise RuntimeError('Raw owned renderer requires an existing independent parent Job')
+            elif getattr(self,'ordinary_guardian',None) is not None:
+                raise RuntimeError('Ordinary owned renderer requires its existing independent parent Job')
             initial = self.probe.snapshot(); record['initialMemory'] = initial
             reserves = self._validate_memory(initial, self.clock(), 'initial-host')
             if self.adaptive_memory:
@@ -909,6 +921,7 @@ class PilotSupervisor:
             self._gpu_child = child
             self._start_gpu_scheduling(child, job)
             if self.raw_guardian is not None:self.raw_guardian.before_start(child,job)
+            if getattr(self,'ordinary_guardian',None) is not None:self.ordinary_guardian.before_start(child,job)
             record['jobBeforeStart'] = last_job = job.usage()
             record['preStartAdmission'] = self.prestart_admission(child, job, token)
             if self.raw_guardian is not None:
@@ -922,6 +935,9 @@ class PilotSupervisor:
                 record['rawGuardianValidationMilestone'] = dict(entered=True, returned=False)
                 milestone = self.raw_guardian.completed_prestart_validation()
                 record['rawGuardianValidationMilestone'].update(returned=True, **milestone)
+            if getattr(self,'ordinary_guardian',None) is not None:
+                self.ordinary_guardian.completed_prestart_validation()
+                record['ordinaryGuardianValidationCompleted']=True
             if self.bank_capability is not None:
                 record['bankCapabilityBeforeStart']=self.bank_capability.validate(self.run,self.worker,self.args,self.budget,self.timeout)
             # Capability/file checks may themselves consume the telemetry lease.
@@ -943,6 +959,7 @@ class PilotSupervisor:
                 payload['bankCapabilitySha256']=record['bankCapabilityBeforeStart']['sha256']
             pending = self.run/'START.pending'
             if self.raw_a0_authority is not None:self.raw_a0_authority.consume('START')
+            if getattr(self,'ordinary_guardian',None) is not None:self.ordinary_guardian.authorize_start()
             with pending.open('x', encoding='utf-8') as start:
                 json.dump(payload, start); start.flush(); os.fsync(start.fileno())
             # Windows rename publishes complete contents and refuses an existing destination.
@@ -956,6 +973,7 @@ class PilotSupervisor:
             samples = (self.run/'samples.jsonl').open('x', encoding='utf-8')
             while child.poll() is None:
                 if self.raw_guardian is not None:self.raw_guardian.pulse('supervision')
+                if getattr(self,'ordinary_guardian',None) is not None:self.ordinary_guardian.pulse('supervision')
                 tick = self.clock(); memory = self.probe.snapshot(); counters = self.windows.counters(child)
                 usage = last_job = job.usage()
                 if self.adaptive_memory and counters is None and child.poll() is not None:
@@ -968,6 +986,8 @@ class PilotSupervisor:
                     record['maximumObservedParent_'+key] = max(record.get('maximumObservedParent_'+key, 0), counters[key])
                 samples.write(json.dumps(dict(seconds=tick-began, memory=memory, parent=counters, job=usage))+'\n'); samples.flush()
                 if self.raw_guardian is not None and self._adaptive_started:
+                    record['reason'] = self.reason(memory, child.pid, fresh_runtime_decision=True)
+                elif getattr(self,'ordinary_guardian',None) is not None and self._adaptive_started:
                     record['reason'] = self.reason(memory, child.pid, fresh_runtime_decision=True)
                 else:
                     record['reason'] = self.reason(memory, child.pid)

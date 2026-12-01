@@ -122,7 +122,11 @@ class ProductionEnvelopeTests(unittest.TestCase):
     def gpu_role(self):
         self.record["workEnvelope"] = gpu_authority()
         self.worker = self.subject.HERE/"gpu_safety_probe.py"
-        self.record["workEnvelope"]["allowedWorkers"][0]["sha256"] = hashlib.sha256(self.worker.read_bytes()).hexdigest()
+        # The registry is a set of eligible workers, not an ordered selection.
+        # Bind this positive fixture to the exact worker it actually requests.
+        self.record["workEnvelope"]["allowedWorkers"] = [dict(
+            path=self.worker.relative_to(self.subject.ROOT).as_posix(),
+            sha256=hashlib.sha256(self.worker.read_bytes()).hexdigest())]
         self.write_hold()
 
     def gpu_pilot(self, **changes):
@@ -167,7 +171,8 @@ class ProductionEnvelopeTests(unittest.TestCase):
         for changes in (dict(job_gib=4.000001), dict(resident_gib=1.250001), dict(timeout=45.0001),
                 dict(blender_threads=1), dict(cycles_allocation_log=False), dict(physical_prestart_credit=True),
                 dict(worker=self.subject.HERE/"bounded_mesh_cleanup_probe.py"),
-                dict(worker=self.subject.HERE/"pose_fanout_probe.py")):
+                dict(worker=self.subject.HERE/"pose_fanout_probe.py"),
+                dict(worker=self.subject.HERE/"aov_split_probe.py")):
             with self.subTest(changes=changes), self.assertRaises((safety.ResourceSafetyError, envelope.WorkEnvelopeError)):
                 self.gpu_pilot(**changes)
         self.assertEqual((self.boundary.samples, self.boundary.spawned), (0, 0))

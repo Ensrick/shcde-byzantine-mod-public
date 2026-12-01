@@ -93,9 +93,13 @@ class Tests(unittest.TestCase):
         tree = ast.parse(SOURCE.read_bytes())
         main = next(n for n in tree.body if getattr(n, 'name', None) == 'main')
         capture = next(n for n in main.body if isinstance(n, ast.ClassDef) and n.name == 'Capture')
-        activation = next(n for n in main.body if isinstance(n, ast.If) and
+        # Select the actual profile activation block's immediate assignment;
+        # an enclosing cooperative-memory block also contains unrelated setup.
+        activation = next(n for n in ast.walk(main) if isinstance(n, ast.If) and
             any(isinstance(x, ast.Assign) and any(isinstance(t, ast.Attribute) and
-                t.attr == '_construction_profile_path' for t in x.targets) for x in ast.walk(n)))
+                t.attr == '_construction_profile_path' for t in x.targets) for x in n.body))
+        prerequisite = next(n for n in ast.walk(main) if isinstance(n, ast.ImportFrom)
+            and n.module == 'resource_safety' and any(x.name == 'require_released_hold' for x in n.names))
         for on in (False, True):
             with self.subTest(on=on):
                 events, calls = [], []
@@ -110,15 +114,18 @@ class Tests(unittest.TestCase):
                     return 'boundary'
                 output = self.root / ('on' if on else 'off')
                 output.mkdir()
-                namespace = dict(subject.__dict__, pressure_gate=None, cleanup_progress=None,
+                namespace = dict(subject.__dict__, pressure_gate=None, cleanup_progress=None, raw_a0=None,
                     create_capture=create, scratch=object(), prepared=object(), encode=object(),
                     freeze_snapshot_boundary=freeze, identity=lambda: None,
                     bpy=NS(data=NS(objects=object(), meshes=object())),
                     args=NS(cooperative_memory=True, out=output))
                 exec(compile(ast.Module(body=[capture], type_ignores=[]), str(SOURCE), 'exec'), namespace)
-                safety = NS(require_released_hold=lambda: {'constructionProfile': on})
+                def released(authority=None):
+                    self.assertIsNone(authority, 'The ordinary constructor test must not supply RawA0 authority')
+                    return {'constructionProfile': on}
+                safety = NS(require_released_hold=released)
                 with patch.dict(sys.modules, resource_safety=safety):
-                    exec(compile(ast.Module(body=[activation], type_ignores=[]), str(SOURCE), 'exec'), namespace)
+                    exec(compile(ast.Module(body=[prerequisite, activation], type_ignores=[]), str(SOURCE), 'exec'), namespace)
                 with patch.object(subject, 'profile_capture_constructor', wraps=subject.profile_capture_constructor) as profile:
                     namespace['profile_capture_constructor'] = profile
                     wrapped = namespace['Capture']('action')

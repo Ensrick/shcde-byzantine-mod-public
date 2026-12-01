@@ -360,7 +360,10 @@ class SourceContractTests(unittest.TestCase):
             workEnvelope=dict(schema='cat-source-test-work-envelope/1', maxJobBytes=16*subject.production.GIB,
                 maxResidentBytes=16*subject.production.GIB, maxTimeoutSeconds=600,
                 allowedWorkers={worker.relative_to(module.ROOT).as_posix(): subject.file_pin(worker)['sha256']}))
-        with patch.object(module.resource_safety, 'require_released_hold', lambda: hold), \
+        def released(authority=None):
+            self.assertIsNone(authority, 'The ordinary clock fixture must not supply RawA0 authority')
+            return hold
+        with patch.object(module.resource_safety, 'require_released_hold', released), \
                 patch.object(module.resource_safety, 'load_work_envelope', SourceTestEnvelope):
             pilot = module.PilotSupervisor(module.WORK/'clock_source_control', module.HERE/'native_safety_worker.py',
                 windows=types.SimpleNamespace(processes=lambda: []))

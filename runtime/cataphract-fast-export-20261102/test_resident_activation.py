@@ -48,11 +48,18 @@ class SupervisionTests(unittest.TestCase):
             with self.subTest(requested=requested):
                 self.resident(requested)
                 pilot=self.base.supervisor()
-                self.assertEqual(pilot._adaptive_source_identity[4][-3:],('lance_walk',requested,2))
+                # Exercise the submitted worker arguments and declared capability,
+                # not the internal shape of the supervisor's source-identity tuple.
+                self.assertEqual(pilot.args,['--cooperative-memory','--max-phases',str(requested),'--resident-phase-commits'])
+                self.assertEqual(pilot.bank_capability.resident_window.record,dict(action='lance_walk',maxPhases=requested))
+                self.assertEqual(self.base.hold['residentWindow'],dict(action='lance_walk',maxPhases=2))
                 self.assertIsNone(pilot._gpu_process)
         result=self.base.run_case()
         self.assertEqual(result['state'],'EXITED_ZERO_OUTPUT_VERIFICATION_REQUIRED')
         self.assertTrue(result['startedTokenIssued']);self.base.assert_retired(result)
+        self.assertEqual(result['argv'].count('--max-phases'),1)
+        self.assertEqual(result['argv'][result['argv'].index('--max-phases')+1],'1')
+        self.assertEqual(result['argv'].count('--resident-phase-commits'),1)
         self.assertEqual(result['hardJobCommitLimitBytes'],6*2**30)
         self.assertEqual(result['adaptiveMemory']['commitAccounting'],'job-member-current-private-sum')
 
