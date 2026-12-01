@@ -15,7 +15,7 @@ namespace ByzantineCataphractTest
  public sealed class Plugin:BaseUnityPlugin
  {
 #if CAT_DDS
-  internal const string Version="0.1.1.7";
+  internal const string Version="0.1.1.8";
 #else
   internal const string Version="0.1.0";
 #endif
@@ -38,7 +38,7 @@ namespace ByzantineCataphractTest
  internal static class Runtime
  {
   private delegate void Paint(SpriteRenderer r,int file,int image,int colour,bool alternate,int chop,int transparency);
-  private sealed class Bound{internal int Id,Global,Image,Colour,Chop,Transparency;internal bool Alternate,Ghost;internal Chimp Chimp;internal Sprite Sprite;internal string Action;internal int Phase,Facing;}
+  private sealed class Bound{internal int Id,Global,Image,Colour,Chop,Transparency;internal bool Alternate,Ghost;internal Chimp Chimp;internal Sprite Sprite;internal Material Material;internal Material[] Materials;internal Color Tint;internal bool HasArt;internal string Action,PendingAction;internal int Phase,Facing;}
   private static Paint original;private static Hook hook;private static UnitsBridge bridge;private static ArtBank bank;private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready,painting;private static double scanned=-1;
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
@@ -92,14 +92,14 @@ namespace ByzantineCataphractTest
     {
      var r=pair.Key;var b=pair.Value;
      if(r==null){bound.Remove(r);continue;}
-     if(b.Ghost){if(!bridge.Ghost(r)){Restore(r,b);bound.Remove(r);}continue;}
+     if(b.Ghost){if(!bridge.Ghost(r)){Restore(r,b);bound.Remove(r);}else if(b.PendingAction!=null)DrawFrame(r,44,b.Image,b.Colour,b.Alternate,b.Chop,b.Transparency);continue;}
      if(!bridge.Bound(r,out int id,out int global,out Chimp c)||id!=b.Id||global!=b.Global){if(ReferenceEquals(r.sprite,b.Sprite))Restore(r,b);bound.Remove(r);continue;}
      if(!ReferenceEquals(r.sprite,b.Sprite)&&!Existing(r.sprite))continue;
      bool first=ReferenceEquals(r,c.sprRenderer);if((first?c.file1:c.file2)!=44){bound.Remove(r);continue;}
      DrawFrame(r,44,first?c.image1:c.image2,first?c.colour1:c.colour2,first&&c.altFrame1Set,c.chopFeet,c.transparency);
     }
     var globals=new HashSet<int>(bound.Values.Where(b=>!b.Ghost).Select(b=>b.Global));foreach(int g in clocks.Keys.Where(g=>!globals.Contains(g)).ToArray())clocks.Remove(g);
-    bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.Action)));
+    var active=new HashSet<string>(bound.Values.Select(b=>b.Action));foreach(var b in bound.Values)if(b.PendingAction!=null)active.Add(b.PendingAction);bank.Trim(active);
    }
    catch(Exception e){Fail(e);}
   }
@@ -109,7 +109,7 @@ namespace ByzantineCataphractTest
    if(!ready||failed)return;
    foreach(var pair in bound)
    {
-    var r=pair.Key;var b=pair.Value;if(r==null||b.Ghost)continue;bool match=ReferenceEquals(r.sprite,b.Sprite);if(match)matches++;else lost++;
+    var r=pair.Key;var b=pair.Value;if(r==null||b.Ghost||!b.HasArt)continue;bool match=ReferenceEquals(r.sprite,b.Sprite);if(match)matches++;else lost++;
     string key=b.Global+":"+b.Action+":"+match;if(!r.isVisible||observed.Count>=64||!observed.Add(key))continue;
     log.LogInfo("[BZSTAT] readback writer=CataphractTest unit="+b.Id+" global="+b.Global+" bank="+b.Action+" phase="+b.Phase+" facing="+b.Facing+" nativeImage="+b.Image);
     log.LogInfo("[BZSTAT] observed-outcome writer=CataphractTest global="+b.Global+" observation=post-camera-assignment match="+match+" pixelAppearance=author-QA");
@@ -142,10 +142,23 @@ namespace ByzantineCataphractTest
     if(!clocks.TryGetValue(global,out var clock))clocks.Add(global,clock=new ActionClock());
     var choice=clock.Select(image-1,alternate,tick,bridge.Weapon(global,image-1),global,selected,bridge.Cheer);if(!choice.HasValue){bound.Remove(r);return;}draw=choice.Value;
    }
-   int slot=draw.Phase*8+draw.Facing;var track=bank.Get(draw.Action,slot);if(slot<0||slot>=track.Sprites.Length)throw new InvalidDataException("Cataphract source phase outside complete bank.");
+   // Holding an unloaded action holds only geometry/texture, never the live
+   // palette, transparency or foot cutoff of its current native request.
    int remapped=owner>=0&&owner<=8?SpriteMapping.remapColours[owner]:owner;spriteLoader.instance.GetGMMaterial((Enums.GM)44,remapped,chop,out Color tint,transparency);
-   var row=track.Rows[slot];r.sprite=track.Sprites[slot];r.sharedMaterial=track.Materials[row.Page][chop>0?Math.Min(6,chop/4):0];r.color=tint;
-   bound[r]=new Bound{Id=id,Global=global,Chimp=c,Image=image,Colour=colour,Alternate=alternate,Chop=chop,Transparency=transparency,Ghost=ghost,Sprite=r.sprite,Action=draw.Action,Phase=draw.Phase,Facing=draw.Facing};paints++;
+   int cutoff=chop>0?Math.Min(6,chop/4):0;
+   int slot=draw.Phase*8+draw.Facing;
+   if(!bank.TryGet(draw.Action,slot,out var track))
+   {
+    // Keep an already assigned Cataphract frame while the next page is verified
+    // and uploaded. A first sight keeps native/Units art, and is retried by Tick.
+    if(!bound.TryGetValue(r,out var prior)||prior.Id!=id||prior.Global!=global||prior.Ghost!=ghost)
+     bound[r]=prior=new Bound{Id=id,Global=global,Chimp=c,Image=image,Colour=colour,Alternate=alternate,Chop=chop,Transparency=transparency,Ghost=ghost,Sprite=r.sprite,Material=r.sharedMaterial,Tint=r.color,Action=draw.Action};
+    prior.PendingAction=draw.Action;prior.Image=image;prior.Colour=colour;prior.Alternate=alternate;prior.Chop=chop;prior.Transparency=transparency;
+    if(prior.HasArt){prior.Material=prior.Materials[cutoff];prior.Tint=tint;r.sprite=prior.Sprite;r.sharedMaterial=prior.Material;r.color=prior.Tint;}
+    return;
+   }if(slot<0||slot>=track.Sprites.Length)throw new InvalidDataException("Cataphract source phase outside complete bank.");
+   var row=track.Rows[slot];r.sprite=track.Sprites[slot];r.sharedMaterial=track.Materials[row.Page][cutoff];r.color=tint;
+   bound[r]=new Bound{Id=id,Global=global,Chimp=c,Image=image,Colour=colour,Alternate=alternate,Chop=chop,Transparency=transparency,Ghost=ghost,Sprite=r.sprite,Material=r.sharedMaterial,Materials=track.Materials[row.Page],Tint=r.color,HasArt=true,Action=draw.Action,Phase=draw.Phase,Facing=draw.Facing};paints++;
    if(!ghost&&messages.Add("sight:"+global)&&messages.Count<128)log.LogInfo("[BZSTAT] first-sight writer=CataphractTest unit="+id+" global="+global+" owner="+owner+" bank="+draw.Action+" nativeImage="+image);
    if(messages.Add("action:"+draw.Action))log.LogInfo("[CAT_TEST] first-action="+draw.Action+" global="+global);
   }

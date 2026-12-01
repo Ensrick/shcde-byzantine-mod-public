@@ -12,7 +12,8 @@
     <OutputPath>$(TestWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" /><Compile Include="BoundaryStubs.cs" />
+    <Compile Include="../../startup-art-20261012/FirstUseBudget.cs" Link="qualified/FirstUseBudget.cs" />
+ <Compile Include="Program.cs" /><Compile Include="BoundaryStubs.cs" />
     <Compile Include="../src/ArtBank.cs" Link="production/ArtBank.cs" />
     <Compile Include="../src/CatDdsBank.cs" Link="production/CatDdsBank.cs" />
     <Compile Include="../../troop-dds-20261012/loader/DdsHeader.cs" Link="qualified/DdsHeader.cs" />

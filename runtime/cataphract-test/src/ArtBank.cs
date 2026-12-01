@@ -82,14 +82,16 @@ namespace ByzantineCataphractTest
   }
   private static int I(string s)=>int.Parse(s,CultureInfo.InvariantCulture);
   private static float F(string s){float v=float.Parse(s,CultureInfo.InvariantCulture);if(float.IsNaN(v)||float.IsInfinity(v))throw new InvalidDataException("Nonfinite frame.");return v;}
-  internal Track Get(string name,int slot)
+  internal Track Get(string name,int slot)=>GetCore(name,slot,false);
+  internal bool TryGet(string name,int slot,out Track track){track=GetCore(name,slot,true);return track!=null;}
+  private Track GetCore(string name,int slot,bool deferred)
   {
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
    Track t=tracks[name];t.Used=Time.realtimeSinceStartup;if(slot<0||slot>=t.Rows.Length)throw new InvalidDataException("Frame outside action.");
    Shader shader=Shader.Find("Unlit/TeamColour");if(shader==null)throw new InvalidOperationException("Native team shader missing.");
-   int pages=t.Rows.Max(r=>r.Page)+1;if(t.Sprites==null){t.Sprites=new Sprite[t.Rows.Length];t.Colors=new Texture2D[pages];t.Materials=new Material[pages][];}
+   if(t.Sprites==null){int pages=t.Rows.Max(r=>r.Page)+1;t.Sprites=new Sprite[t.Rows.Length];t.Colors=new Texture2D[pages];t.Materials=new Material[pages][];}
    try
    {
     int page=t.Rows[slot].Page;
@@ -97,7 +99,7 @@ namespace ByzantineCataphractTest
     {
      Texture2D c,m;long pageBytes;
 #if CAT_DDS
-     if(dds!=null){t.Objects.Capacity=Math.Max(t.Objects.Capacity,t.Objects.Count+9);var pair=dds.LoadPair(name,page);c=pair.Colour;m=pair.Mask;pageBytes=pair.Bytes;}
+     if(dds!=null){t.Objects.Capacity=Math.Max(t.Objects.Capacity,t.Objects.Count+9);CatDdsBank.Pair pair;if(deferred){if(!dds.TryLoadPair(name,page,Time.frameCount,out pair))return null;}else pair=dds.LoadPair(name,page);c=pair.Colour;m=pair.Mask;pageBytes=pair.Bytes;}
      else
      {
 #endif
@@ -116,7 +118,11 @@ namespace ByzantineCataphractTest
     }
     return t;
    }
-   catch{t.Drop();throw;}
+   catch{
+#if CAT_DDS
+    dds?.DropPending(name);
+#endif
+    t.Drop();throw;}
   }
   private static Texture2D Texture(string path)
   {
@@ -129,9 +135,16 @@ namespace ByzantineCataphractTest
    dds?.AssertOwner();
 #endif
    long bytes=tracks.Values.Sum(t=>t.Bytes);
-   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
 #if CAT_DDS
-    dds?.RecordTrim(t.Bytes);
+   bytes+=dds?.PendingBytes(null)??0;
+#endif
+   foreach(var t in tracks.Values.Where(t=>(t.Bytes>0
+#if CAT_DDS
+    ||(dds?.PendingBytes(t.Name)??0)>0
+#endif
+    )&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
+#if CAT_DDS
+    if(dds!=null){bytes-=dds.PendingBytes(t.Name);dds.DropPending(t.Name);dds.RecordTrim(t.Bytes);}
 #endif
     t.Drop();}
   }
@@ -139,7 +152,11 @@ namespace ByzantineCataphractTest
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
-   foreach(var t in tracks.Values)t.Drop();}
+   foreach(var t in tracks.Values)t.Drop();
+#if CAT_DDS
+   dds?.DropPending(null);
+#endif
+  }
 #if CAT_DDS
   internal bool IsDds{get{return dds!=null;}}
   internal string DdsCounters(){return dds==null?"format=PNG":dds.Counters()+" residentPayloadBytes="+tracks.Values.Sum(t=>t.Bytes)+" residentTracks="+tracks.Values.Count(t=>t.Bytes>0);}

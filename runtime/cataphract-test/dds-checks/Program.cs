@@ -52,7 +52,7 @@ internal static class Program
         return bytes;
     }
 
-    private sealed class PageIo : CatDdsBank.IPageIo
+    private class PageIo : CatDdsBank.IPageIo
     {
         internal int Inspections, Loads;
         internal bool FailMask;
@@ -380,6 +380,84 @@ internal static class Program
         completed.Add("typed-single-root-selection-and-format-change-refusals");
     }
 
+    private sealed class AsyncPageIo : PageIo, CatDdsBank.IPrefetchPageIo
+    {
+        internal int CurrentState = 1, Requests, StateCalls;
+        public void Prefetch(string path, string hash, int width, int height) { Requests++; }
+        public int State(string path, string hash, int width, int height) { StateCalls++; return CurrentState; }
+        public bool TryLoad(string path, string hash, int width, int height, string name, out Texture2D texture)
+        { texture = null; if(CurrentState != 2) return false; texture = Load(path, hash, width, height, name); return true; }
+    }
+    private static void FirstUseBudgetedPair(string template)
+    {
+        string root = Copy(template, "async-first-use"); var io = new AsyncPageIo();
+        AppDomain.CurrentDomain.SetData(ByzantineStartupArt.FirstUseBudget.Slot, null);
+        using (var bank = new ArtBank(root, io))
+        {
+            Time.frameCount = 400;
+            Exception wrongThread = Task.Run(() => Error(() => bank.TryGet("mace_walk",0,out _))).GetAwaiter().GetResult();
+            Check(wrongThread is InvalidDataException && io.Loads == 0 && io.Requests == 0, "wrong-thread deferred draw refuses before prefetch or Unity work");
+            Check(!bank.TryGet("mace_walk", 0, out _) && io.Loads == 0 && io.Requests == 2, "pending background verification never reads or uploads on owner thread");
+            for(int repeat=0;repeat<1000;repeat++) Check(!bank.TryGet("mace_walk",0,out _),"same-frame pending renderer cannot publish");
+            Check(io.Requests == 2 && io.StateCalls == 1,"1000 pending renderers share one request/poll per page/frame");
+            io.CurrentState = 2;
+            AppDomain.CurrentDomain.SetData(ByzantineStartupArt.FirstUseBudget.Slot, Time.frameCount);
+            Check(!bank.TryGet("mace_walk", 0, out _) && io.Loads == 0, "another plugin's upload holds Cataphract frame");
+            Time.frameCount++;
+            Check(!bank.TryGet("mace_walk", 0, out _) && io.Loads == 1, "first free frame uploads colour only and exposes no partial pair");
+            int requestsAfterUpload=io.Requests, pollsAfterUpload=io.StateCalls;
+            for(int repeat=0;repeat<1000;repeat++) Check(!bank.TryGet("mace_walk",0,out _),"same-frame uploaded renderer cannot publish mask");
+            Check(io.Loads == 1 && io.Requests == requestsAfterUpload && io.StateCalls == pollsAfterUpload, "1000 camera/driver repeats do no new prefetch or polling after upload");
+            Time.frameCount++;
+            Check(bank.TryGet("mace_walk", 0, out var track) && io.Loads == 2 && track.Sprites[0] != null, "later frame commits mask and complete original sprite/material pair");
+            Check(bank.TryGet("mace_walk", 0, out _) && io.Loads == 2, "warm art consumes no additional upload budget");
+        }
+        var starving = new AsyncPageIo { CurrentState = 2 }; Time.frameCount = 1000;
+        using(var delayed = new ArtBank(Copy(template, "async-starvation"), starving))
+        {
+            AppDomain.CurrentDomain.SetData(ByzantineStartupArt.FirstUseBudget.Slot, Time.frameCount);
+            Check(!delayed.TryGet("mace_walk",0,out _) && starving.Loads == 0, "foreign budget begins bounded deferral");
+            Time.frameCount += 45; AppDomain.CurrentDomain.SetData(ByzantineStartupArt.FirstUseBudget.Slot, Time.frameCount);
+            Check(!delayed.TryGet("mace_walk",0,out _) && starving.Loads == 0, "foreign budget retained through frame45");
+            Time.frameCount++; AppDomain.CurrentDomain.SetData(ByzantineStartupArt.FirstUseBudget.Slot, Time.frameCount);
+            Check(!delayed.TryGet("mace_walk",0,out _) && starving.Loads == 1, "after45frames ready colour makes one bounded upload");
+            Check(!delayed.TryGet("mace_walk",0,out _) && starving.Loads == 1, "starvation escape still prevents second Cat upload in one frame");
+            Time.frameCount++;
+            Check(delayed.TryGet("mace_walk",0,out _) && starving.Loads == 2, "bounded colour deferral finishes pair on later frame");
+        }
+        var half = new AsyncPageIo { CurrentState = 2 }; Time.frameCount++;
+        var pending = new ArtBank(Copy(template, "async-dispose"), half);
+        Check(!pending.TryGet("mace_walk", 0, out _) && half.Loads == 1, "fixture leaves exactly one unpublished colour texture");
+        pending.Dispose(); Check(half.Created[0].Destroyed, "disposing a pending half pair releases its Unity texture");
+        var bad = new AsyncPageIo { CurrentState = 2, FailMask = true }; Time.frameCount++;
+        using (var failure = new ArtBank(Copy(template, "async-mask-failure"), bad))
+        {
+            Check(!failure.TryGet("mace_walk", 0, out _), "failure fixture begins with unpublished colour"); Time.frameCount++;
+            Check(Error(() => failure.TryGet("mace_walk", 0, out _)) is InvalidOperationException && bad.Created[0].Destroyed, "mask failure destroys held colour and cannot expose partial art");
+        }
+        AppDomain.CurrentDomain.SetData(ByzantineStartupArt.FirstUseBudget.Slot, null);
+        completed.Add("shared-budget-background-pending-partial-pair-and-cleanup");
+    }
+
+    private static void PoolAndReadyHandoff()
+    {
+        string path = Path.Combine(output, "pool-large.dds"), smaller = Path.Combine(output, "pool-small.dds");
+        var header = Header(2048, 1024); var large = new byte[148 + 2048 * 1024]; Array.Copy(header, large, 148); File.WriteAllBytes(path, large);
+        byte[] first = DdsTexture.ReadCore(path, Hash(large), 2048, 1024, false);
+        Check(first.Length == large.Length, "real reader rents exact initial large extent"); DdsBufferPool.Return(first);
+        header = Header(1024, 1024); var small = new byte[148 + 1024 * 1024]; Array.Copy(header, small, 148); File.WriteAllBytes(smaller, small);
+        byte[] again = DdsTexture.ReadCore(smaller, Hash(small), 1024, 1024, false);
+        Check(ReferenceEquals(first, again) && DdsBufferPool.LogicalLength(again) == small.Length && again.Length > small.Length, "same pool reuses larger buffer while hashing only smaller logical file");
+        var uploaded = DdsTexture.Upload(again,1024,1024,"pooled-smaller");
+        Check(uploaded.width == 1024 && DdsBufferPool.Returned >= 2, "logical extent validates and upload returns issued buffer"); UnityEngine.Object.Destroy(uploaded);
+        Check(!DdsTexture.TryTakePrefetched(smaller,Hash(small),1024,1024,out _), "unrequested nonblocking take does not read synchronously");
+        DdsTexture.Prefetch(smaller, Hash(small), 1024, 1024, true);
+        var timer=System.Diagnostics.Stopwatch.StartNew();byte[] prepared=null;
+        while(timer.Elapsed.TotalSeconds<3 && !DdsTexture.TryTakePrefetched(smaller,Hash(small),1024,1024,out prepared)) System.Threading.Thread.Sleep(1);
+        Check(prepared != null && DdsBufferPool.LogicalLength(prepared) == small.Length, "actual background reader hands off exact verified pooled bytes"); DdsBufferPool.Return(prepared);
+        completed.Add("pooled-logical-extent-and-nonblocking-verified-handoff");
+    }
+
     public static int Main(string[] args)
     {
         if (args.Length != 2) throw new ArgumentException("Expected accepted source-art directory and fresh owned output directory");
@@ -390,7 +468,7 @@ internal static class Program
         try
         {
             string template = BuildBoundFixture(source);
-            MarkerInventoryPaths(template); Happy(template); PolicyRefusals(template); LazyCorruptionAndFailure(template); Trim(template); LegacyPng(); RootSelection(template); QualifiedSmallReader();
+            MarkerInventoryPaths(template); Happy(template); PolicyRefusals(template); LazyCorruptionAndFailure(template); Trim(template); LegacyPng(); RootSelection(template); QualifiedSmallReader(); FirstUseBudgetedPair(template); PoolAndReadyHandoff();
             complete = true; return 0;
         }
         catch (Exception error) { failure = error.ToString(); Console.Error.WriteLine(error); return 1; }
@@ -401,7 +479,7 @@ internal static class Program
                 assemblySha256 = Hash(File.ReadAllBytes(typeof(Program).Assembly.Location)), runtimeVersion = Environment.Version.ToString(),
                 actual_game_or_Unity_executed = false, converted_art_pixels_verified = false,
                 complete_bank_page_Io = "controlled tiny headers; not real DDS payload qualification",
-                qualified_helpers = "unchanged source; real small byte reader/hash/upload with controlled Unity",
+                qualified_helpers = "actual byte reader/hash/upload and pool; additive ready-only handoff; controlled Unity boundary",
                 bytes_written = Directory.GetFiles(output, "*", SearchOption.AllDirectories).Sum(path => new FileInfo(path).Length), failure
             }, new JsonSerializerOptions { WriteIndented = true }) + "\n", Utf8);
         }

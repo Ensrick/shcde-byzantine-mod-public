@@ -94,7 +94,7 @@ namespace UnityEngine
     }
     public struct Vector2 { public float x, y; public Vector2(float a, float b) { x = a; y = b; } }
     public struct Rect { public float x, y, width, height; public Rect(float a, float b, float c, float d) { x = a; y = b; width = c; height = d; } }
-    public static class Time { public static float realtimeSinceStartup; }
+    public static class Time { public static float realtimeSinceStartup; public static int frameCount; }
     public static class SystemInfo
     {
         public static int maxTextureSize { get { return 16384; } }

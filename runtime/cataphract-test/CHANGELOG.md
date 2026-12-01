@@ -1,51 +1,4 @@
 # Changelog
-## 0.1.1.7 (2026-11-27, Units 0.1.77.7 dependency binding, staged, not installed)
-
-Requalify 0.1.1.6 for ByzantineUnits 0.1.77.7 (editor tab click rows, `85bdccda`). `UnitsBridge` accepts, under the
-unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.7. Every Units member this plugin references or binds by name is
-unchanged between 0.1.77 and 0.1.77.7. No art, metadata or other source change.
-
-## 0.1.1.6 (2026-11-27, Units 0.1.77.6 dependency binding, staged, not installed)
-
-Requalify 0.1.1.5 for ByzantineUnits 0.1.77.6 (PERF-02e size-class page buffers, `3597deee`). `UnitsBridge` accepts,
-under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.6. Every Units member this plugin references or binds
-by name is unchanged between 0.1.77 and 0.1.77.6. No art, metadata or other source change.
-
-## 0.1.1.5 (2026-11-27, Units 0.1.77.5 dependency binding, staged, not installed)
-
-Requalify 0.1.1.4 for ByzantineUnits 0.1.77.5 (PERF-02d editor preview and page buffers, `dc9174e8`). `UnitsBridge`
-accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.5. Every Units member this plugin references
-or binds by name is unchanged between 0.1.77 and 0.1.77.5. No art, metadata or other source change.
-
-## 0.1.1.4 (2026-11-27, Units 0.1.77.4 dependency binding, staged, not installed)
-
-Requalify 0.1.1.3 for ByzantineUnits 0.1.77.4 (PERF-02c frame-phase rows, `42fe5134`). `UnitsBridge` accepts, under the
-unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.4. Every Units member this plugin references or binds by name is
-unchanged between 0.1.77 and 0.1.77.4. No art, metadata or other source change.
-
-## 0.1.1.3 (2026-11-27, Units 0.1.77.3 dependency binding, staged, not installed)
-
-Requalify 0.1.1.2 for ByzantineUnits 0.1.77.3 (PERF-02b first-use pages over frames, `28e13b34`). `UnitsBridge` accepts,
-under the unchanged 0.1.77 file pin, exactly 0.1.77.1, 0.1.77.2 and 0.1.77.3, so every Units rollback step keeps the
-Cataphracts. Every Units member this plugin references or binds by name is unchanged between 0.1.77 and 0.1.77.3.
-No art, metadata or other source change.
-
-## 0.1.1.2 (2026-11-27, Units 0.1.77.2 dependency binding, staged, not installed)
-
-Requalify 0.1.1.1 (f5c59e5f) for ByzantineUnits 0.1.77.2 (APIShared exact identities, `c1eca5d8`). `UnitsBridge` now accepts,
-when the unchanged file pin is 0.1.77, exactly 0.1.77.1 (`9b16af35`) and 0.1.77.2 (`c1eca5d8`), so either Units rollback step
-keeps the Cataphracts. Every Units member this plugin references or binds by name is unchanged between 0.1.77 and 0.1.77.2
-(units-binding-0.1.77.1 checks, now taking further accepted DLLs). No art, metadata or other source change.
-
-## 0.1.1.1 (2026-11-27, Units 0.1.77.1 dependency binding, staged, not installed)
-
-Requalify the installed 0.1.1 (source 23010213) for ByzantineUnits 0.1.77.1 (PERF-02 page prefetch). The art banks
-bind `units.sha256` into their closed source inventory (the DDS bank rebuilds it against a compiled hash), so the
-pin file stays at 0.1.77 and no art or metadata file changes. `UnitsBridge` instead accepts exactly one more Units
-DLL when the file pin is 0.1.77: the requalified 0.1.77.1 (`9b16af35`). Every Units member this plugin references or
-binds by name is unchanged between the two (units-binding-0.1.77.1 checks); any other Units build is still refused.
-No art, action, clock, hook or motion change; the 0.2.0 candidate below is unaffected.
-
 ## 0.2.0 (2026-10-28, candidate)
 
 Expand the accepted Cataphract appearance to six horses, twenty-three shield
@@ -56,6 +9,93 @@ and texture caches. Retain the approved seventeen actions, team fields, shadows,
 gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
+
+## 0.1.1.8 (2026-11-30, CAT-PERF-01 candidate; not installed)
+
+Read and verify first-use DDS pages on the bounded background workers; reuse
+logical-length page buffers and share the Units/Preview upload-frame budget.
+Publish a colour/mask pair atomically, retaining the previous Cataphract frame
+while its next page waits. Owner/team palette, transparency and foot cutoff
+continue to follow the current native request during that wait. Pending live
+units and editor ghosts retry through the existing driver. More than45frames of
+budget starvation permits one ready Cataphract texture upload; no synchronous
+read/hash or second Cataphract upload is introduced in that frame.
+
+The accepted17-action first-test bank, DDS/metadata hashes, team masks, source
+motion, saved identities/weapons and exact Units0.1.77–0.1.77.7 binding remain.
+This is loader work, separate from the held full-cosmetic export. Managed bank
+and real Runtime boundary regressions plus a genuine installed-dependency
+production compile are required; actual silent S1 performance/ABI/coexistence,
+installation/rollback and author visual acceptance remain pending. No frame-time
+improvement or complete cosmetic bank is claimed by source qualification.
+
+## 0.1.1.7 (2026-11-27, Units 0.1.77.7 dependency binding, installed, receipt 20261127-174318)
+
+Requalify 0.1.1.6 for ByzantineUnits 0.1.77.7 (editor tab click rows, `85bdccda`), built on side branch
+`claude/cataphract-01117-units-binding-20261127` (635ab2ac on 0.1.1.6 696897f8); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.7. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.7*.txt` (26/26 each) and `lifecycle-regression-0.1.1.7.txt`.
+
+## 0.1.1.6 (2026-11-27, Units 0.1.77.6 dependency binding, installed 17:25, receipt 20261127-172508)
+
+Requalify 0.1.1.5 for ByzantineUnits 0.1.77.6 (PERF-02e, `3597deee`), built on side branch
+`claude/cataphract-01116-units-binding-20261127` (696897f8 on 0.1.1.5 f613ade6); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.6. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.6*.txt` (26/26 each) and `lifecycle-regression-0.1.1.6.txt`.
+
+## 0.1.1.5 (2026-11-27, Units 0.1.77.5 dependency binding, installed 16:11, receipt 20261127-161116)
+
+Requalify 0.1.1.4 for ByzantineUnits 0.1.77.5 (PERF-02d, `dc9174e8`), built on side branch
+`claude/cataphract-01115-units-binding-20261127` (f613ade6 on 0.1.1.4 ebb72a5d); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.5. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.5*.txt` (26/26 each) and `lifecycle-regression-0.1.1.5.txt`.
+
+## 0.1.1.4 (2026-11-27, Units 0.1.77.4 dependency binding, installed)
+
+Requalify 0.1.1.3 for ByzantineUnits 0.1.77.4 (PERF-02c frame-phase rows, `42fe5134`), built on side branch
+`claude/cataphract-01114-units-binding-20261127` (ebb72a5d on 0.1.1.3 d5d505bd); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.4. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.4*.txt` (26/26 each) and `lifecycle-regression-0.1.1.4.txt`.
+
+## 0.1.1.3 (2026-11-27, Units 0.1.77.3 dependency binding, installed)
+
+Requalify 0.1.1.2 for ByzantineUnits 0.1.77.3 (PERF-02b, `28e13b34`), built on side branch
+`claude/cataphract-01113-units-binding-20261127` (d5d505bd on 0.1.1.2 4069f815); main's source is unchanged.
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1, 0.1.77.2 and 0.1.77.3. Units 0.1.77.3
+adds a field to `UnitSprites/Binding` for its own use; the check now compares that type by the two fields the bridge
+reads (UnitId, Chimp) and lists added members. Evidence: `units-binding-0.1.77.1/checks-output-0.1.1.3*.txt` (26/26
+each) and `lifecycle-regression-0.1.1.3.txt`.
+
+## 0.1.1.2 (2026-11-27, Units 0.1.77.2 dependency binding, installed 14:43)
+
+Requalify 0.1.1.1 for ByzantineUnits 0.1.77.2 (APIShared exact identities, `c1eca5d8`), built on side branch
+`claude/cataphract-01112-units-binding-20261127` (4069f815 on 0.1.1.1 f5c59e5f); main's source is unchanged.
+`UnitsBridge` now accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 (`9b16af35`) and 0.1.77.2
+(`c1eca5d8`), so either Units rollback step keeps the Cataphracts. Every Units member this plugin references or binds
+by name is unchanged between 0.1.77 and 0.1.77.2. No art or metadata change. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.2.txt` (24/24) and `lifecycle-regression-0.1.1.2.txt`.
+
+## 0.1.1.1 (2026-11-27, Units 0.1.77.1 dependency binding, staged, not installed)
+
+Requalify the installed 0.1.1 (source 23010213) for ByzantineUnits 0.1.77.1 (PERF-02 page prefetch), built on side
+branch `claude/cataphract-01111-units-binding-20261127` (f5c59e5f); main's source is unchanged. The art banks bind
+`units.sha256` into their closed source inventory, so the pin file stays at 0.1.77 and no art or metadata file
+changes; `UnitsBridge` accepts exactly one more Units DLL when the file pin is 0.1.77: the requalified 0.1.77.1
+(`9b16af35`). Every Units member this plugin references or binds by name is unchanged between the two; any other
+Units build is still refused. Evidence: `units-binding-0.1.77.1/README.md`.
+
+## 0.1.1 (2026-11-03, candidate; offline qualified)
+
+Add lazy BC7 DDS pages with checks bound to the accepted first-test source,
+frame layout and native team-colour policy. Retain both weapons, all seventeen
+actions, 12,032 facing/pose records and 106 colour/mask page pairs. Stage the
+closed DDS bank in sibling `art_dds`; preserve the accepted PNG `art` bank and
+use the maintained transaction and rollback for the DLL/metadata upgrade.
+
+Full conversion, 278 managed boundary checks and the shipping build/ABI gates
+pass. Installation, silent native launch and page-upload verification, loading
+and RAM comparisons, and author acceptance remain pending. The full cosmetic
+0.2.0 candidate is separate.
 
 ## 0.1.0 (2026-10-22)
 

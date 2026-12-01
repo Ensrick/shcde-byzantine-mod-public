@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading;
 using ByzantineStartupHash;
 using ByzantineTroopDds;
+using ByzantineStartupArt;
 using UnityEngine;
 
 namespace ByzantineCataphractTest
@@ -35,18 +36,24 @@ namespace ByzantineCataphractTest
         private readonly Dictionary<string, string> inventory = new Dictionary<string, string>(StringComparer.Ordinal);
         private readonly Dictionary<string, Track> tracks = new Dictionary<string, Track>(StringComparer.Ordinal);
         private readonly HashSet<string> validated = new HashSet<string>(StringComparer.Ordinal);
-        private long metadataBytes, headerReads, loads, trims, trimmedBytes;
+        private long metadataBytes, headerReads, loads, trims, trimmedBytes, budgetFallbacks;
+        private int lastUploadFrame = int.MinValue;
+        private bool complete;
 
         private sealed class Track
         {
             internal int Phases, PairCount;
             internal string FramesHash;
+            internal long PendingBytes;
             internal readonly Dictionary<int, Page> Pages = new Dictionary<int, Page>();
         }
         private sealed class Page
         {
             internal int LogicalWidth, LogicalHeight, Width, Height;
-            internal string Colour, Mask, ColourHash, MaskHash;
+            internal string Colour, Mask, ColourHash, MaskHash, ColourFull, MaskFull;
+            internal Texture2D PendingColour;
+            internal long PendingColourBytes;
+            internal int FirstRequestFrame = -1, LastRequestFrame = int.MinValue;
         }
         internal sealed class Pair
         {
@@ -62,7 +69,13 @@ namespace ByzantineCataphractTest
             void Inspect(string path, int width, int height, bool colour);
             Texture2D Load(string path, string digest, int width, int height, string name);
         }
-        private sealed class QualifiedPageIo : IPageIo
+        internal interface IPrefetchPageIo : IPageIo
+        {
+            void Prefetch(string path, string digest, int width, int height);
+            int State(string path, string digest, int width, int height);
+            bool TryLoad(string path, string digest, int width, int height, string name, out Texture2D texture);
+        }
+        private sealed class QualifiedPageIo : IPrefetchPageIo
         {
             public void Inspect(string path, int width, int height, bool colour)
             {
@@ -73,7 +86,21 @@ namespace ByzantineCataphractTest
                     "DDS page format differs from qualified first-test policy");
             }
             public Texture2D Load(string path, string digest, int width, int height, string name)
-            { return DdsTexture.Load(path, digest, width, height, name); }
+            {
+                // Upload returns the issued array only after Unity has copied it.
+                byte[] data = DdsTexture.ReadVerified(path, digest, width, height);
+                return DdsTexture.Upload(data, width, height, name);
+            }
+            public void Prefetch(string path, string digest, int width, int height)
+            { DdsTexture.Prefetch(path, digest, width, height, true); }
+            public int State(string path, string digest, int width, int height)
+            { return DdsTexture.PrefetchState(path, digest, width, height); }
+            public bool TryLoad(string path, string digest, int width, int height, string name, out Texture2D texture)
+            {
+                texture = null;
+                if (!DdsTexture.TryTakePrefetched(path, digest, width, height, out byte[] data)) return false;
+                texture = DdsTexture.Upload(data, width, height, name); return true;
+            }
         }
 
         internal CatDdsBank(string directory) : this(directory, new QualifiedPageIo()) { }
@@ -118,6 +145,7 @@ namespace ByzantineCataphractTest
                     Need(entry.Width == (entry.LogicalWidth + 3) / 4 * 4 && entry.Height == (entry.LogicalHeight + 3) / 4 * 4,
                         "Cataphract DDS padding differs from logical page");
                     Expect(entry.Colour, entry.ColourHash); Expect(entry.Mask, entry.MaskHash);
+                    entry.ColourFull = Full(entry.Colour); entry.MaskFull = Full(entry.Mask);
                     original.Add(p[1] + "/page" + page.ToString(CultureInfo.InvariantCulture) + ".png", Digest(p[11]));
                     original.Add(p[1] + "/page" + page.ToString(CultureInfo.InvariantCulture) + "_m.png", Digest(p[12]));
                     track.Pages.Add(page, entry);
@@ -167,19 +195,71 @@ namespace ByzantineCataphractTest
         }
 
         internal void ValidateComplete()
-        { AssertOwner(); Need(validated.Count == 17 && validated.SetEquals(tracks.Keys), "Complete validated Cataphract DDS catalog required"); }
+        { AssertOwner(); if(complete)return;Need(validated.Count == 17 && validated.SetEquals(tracks.Keys), "Complete validated Cataphract DDS catalog required");complete=true; }
+
+        private Page Lookup(string action, int pageIndex, out Track track)
+        {
+            AssertOwner(); ValidateComplete(); Page page = null;
+            Need(tracks.TryGetValue(action, out track) && track.Pages.TryGetValue(pageIndex, out page), "Unknown Cataphract DDS page request");
+            return page;
+        }
+
+        // Owner thread only: background workers do only the existing verified read/hash.
+        // A page publishes neither texture until both exist; every normal first-use
+        // upload participates in the same AppDomain budget as Units and Preview.
+        internal bool TryLoadPair(string action, int pageIndex, int frame, out Pair pair)
+        {
+            pair = null; Track track; Page page = Lookup(action, pageIndex, out track);
+            var asyncIo = pageIo as IPrefetchPageIo;
+            if (asyncIo == null) { pair = LoadPair(action, pageIndex); return true; }
+            // Many renderers can need this same page; only one request/poll per
+            // page/frame and no optional path/key work after our upload is spent.
+            if(lastUploadFrame == frame || page.LastRequestFrame == frame) return false;
+            page.LastRequestFrame = frame;
+            if(page.PendingColour == null) asyncIo.Prefetch(page.ColourFull, page.ColourHash, page.Width, page.Height);
+            asyncIo.Prefetch(page.MaskFull, page.MaskHash, page.Width, page.Height);
+            if(page.FirstRequestFrame < 0) page.FirstRequestFrame = frame;
+            bool colour = page.PendingColour == null;
+            int state = asyncIo.State(colour ? page.ColourFull : page.MaskFull, colour ? page.ColourHash : page.MaskHash, page.Width, page.Height);
+            if (state == FirstUseBudget.Absent || state == FirstUseBudget.Pending) return false;
+            if (!FirstUseBudget.TryConsume(frame))
+            {
+                if (frame - page.FirstRequestFrame <= FirstUseBudget.MaxWaitFrames) return false;
+                // Match Units' bounded starvation escape, but still upload at most
+                // one Cat texture in this frame and never read/hash synchronously.
+                FirstUseBudget.Consume(frame); budgetFallbacks++;
+            }
+            lastUploadFrame = frame;
+            Texture2D mask = null;
+            try
+            {
+                if (colour)
+                {
+                    if(!asyncIo.TryLoad(page.ColourFull, page.ColourHash, page.Width, page.Height, "CAT_DDS_" + action + "_" + pageIndex + "_colour", out page.PendingColour)) return false;
+                    page.PendingColourBytes = DdsTexture.PayloadBytes(page.PendingColour);
+                    track.PendingBytes += page.PendingColourBytes;
+                    return false;
+                }
+                if(!asyncIo.TryLoad(page.MaskFull, page.MaskHash, page.Width, page.Height, "CAT_DDS_" + action + "_" + pageIndex + "_mask", out mask)) return false;
+                Texture2D completedColour = page.PendingColour;
+                long bytes = DdsTexture.PayloadBytes(completedColour) + DdsTexture.PayloadBytes(mask);
+                // All fallible construction precedes transfer from the half-pair owner.
+                pair = new Pair(completedColour, mask, bytes);
+                track.PendingBytes -= page.PendingColourBytes; page.PendingColourBytes = 0;
+                page.PendingColour = null; page.FirstRequestFrame = -1; loads++; return true;
+            }
+            catch { if(mask != null) UnityEngine.Object.Destroy(mask); DropPending(action); throw; }
+        }
 
         internal Pair LoadPair(string action, int pageIndex)
         {
-            AssertOwner(); ValidateComplete(); Track track; Page page = null;
-            Need(tracks.TryGetValue(action, out track) && track.Pages.TryGetValue(pageIndex, out page), "Unknown Cataphract DDS page request");
-            Texture2D colour = null, mask = null;
+            Track track; Page page = Lookup(action, pageIndex, out track);
+            Texture2D colour = page.PendingColour, mask = null;
+            if (colour != null) { track.PendingBytes -= page.PendingColourBytes; page.PendingColourBytes = 0; page.PendingColour = null; }
             try
             {
-                // Load performs the existing read/hash/header/upload transaction and
-                // retains no compressed CPU bytes after each call returns.
-                colour = pageIo.Load(Full(page.Colour), page.ColourHash, page.Width, page.Height, "CAT_DDS_" + action + "_" + pageIndex + "_colour");
-                mask = pageIo.Load(Full(page.Mask), page.MaskHash, page.Width, page.Height, "CAT_DDS_" + action + "_" + pageIndex + "_mask");
+                if (colour == null) colour = pageIo.Load(page.ColourFull, page.ColourHash, page.Width, page.Height, "CAT_DDS_" + action + "_" + pageIndex + "_colour");
+                mask = pageIo.Load(page.MaskFull, page.MaskHash, page.Width, page.Height, "CAT_DDS_" + action + "_" + pageIndex + "_mask");
                 long bytes = DdsTexture.PayloadBytes(colour) + DdsTexture.PayloadBytes(mask);
                 var pair = new Pair(colour, mask, bytes); loads++; return pair;
             }
@@ -188,6 +268,24 @@ namespace ByzantineCataphractTest
                 if (mask != null) UnityEngine.Object.Destroy(mask);
                 if (colour != null) UnityEngine.Object.Destroy(colour);
                 throw;
+            }
+        }
+
+        internal long PendingBytes(string action)
+        { AssertOwner(); return action == null ? tracks.Values.Sum(t => t.PendingBytes) : tracks[action].PendingBytes; }
+
+        internal void DropPending(string action)
+        {
+            AssertOwner();
+            foreach (var item in tracks)
+            {
+                if (action != null && item.Key != action) continue;
+                foreach (var page in item.Value.Pages.Values)
+                {
+                    Texture2D pending = page.PendingColour; page.PendingColour = null; page.FirstRequestFrame = -1; page.LastRequestFrame = int.MinValue;
+                    item.Value.PendingBytes -= page.PendingColourBytes; page.PendingColourBytes = 0;
+                    if (pending != null) UnityEngine.Object.Destroy(pending);
+                }
             }
         }
 
@@ -201,7 +299,7 @@ namespace ByzantineCataphractTest
         {
             AssertOwner(); var dds = DdsTexture.GetStatistics();
             return "format=CATDDS1 metadataBytes=" + metadataBytes + " headerReads=" + headerReads + " pagePairsLoaded=" + loads +
-                " trimmedTracks=" + trims + " trimmedPayloadBytes=" + trimmedBytes + " reads=" + dds.FileReads + " readBytes=" + dds.FileBytes +
+                " pendingColourBytes=" + PendingBytes(null) + " poolRented=" + DdsBufferPool.Rented + " poolReused=" + DdsBufferPool.Reused + " poolFree=" + DdsBufferPool.Free + " firstUseBudgetFallbacks=" + budgetFallbacks + " trimmedTracks=" + trims + " trimmedPayloadBytes=" + trimmedBytes + " reads=" + dds.FileReads + " readBytes=" + dds.FileBytes +
                 " hashes=" + dds.HashAttempts + " uploads=" + dds.UploadAttempts + " compressedPayloadBytes=" + dds.UploadedCompressedBytes + " failures=" + dds.Failures;
         }
 
