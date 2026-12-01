@@ -173,9 +173,13 @@ class RetainedOuterMembers:
                         fresh, current_pids = self._census("unopened-member-bookend")
                         failure["freshSnapshot"] = deepcopy(fresh)
                         if pid not in current_pids:
-                            for missing in set(pids)-set(current_pids)-{pid}:
-                                need(any(p.identity["pid"] == missing and p.record.get("exactOuterMember") is True
-                                         and p.poll() is not None for p in self.proofs.values()),
+                            for missing in set(pids)-set(current_pids):
+                                held = [p for p in self.proofs.values() if p.identity["pid"] == missing]
+                                # Only an actually retained identity can require
+                                # a positive exit. Other never-bound observations
+                                # are discarded, never owned/retired by absence.
+                                need(not held or any(p.record.get("exactOuterMember") is True
+                                         and p.poll() is not None for p in held),
                                      "Disappeared member lacks exact retained exit proof")
                             # An unbound PID has no retained identity or exit proof.
                             # Discard this entire observation; a new complete set

@@ -50,6 +50,9 @@ class Boundary:
         if pid==20 and self.error is not None:
             C.set_last_error(self.error)
             if self.disappear:self.pids.remove(pid)
+            if self.fault in ('multi-unbound','held-and-multi'):
+                self.pids.remove(30)
+                if self.fault=='held-and-multi':self.pids.remove(10)
             return 0
         return pid
     def identity(self,handle):
@@ -144,18 +147,40 @@ class OpenRaceTests(unittest.TestCase):
         self.assertTrue(b.members.last_open_failure['retryWholeCapture'])
         self.assertEqual(b.members._retired,[])  # No fabricated archived identity for20.
 
+    def test_multiple_unbound_disappearances_restart_without_identity_credit(self):
+        b=self.boundary(fault='multi-unbound');b.pids=[10,20,30]
+        proofs=b.members.capture()
+        self.assertEqual([p.identity['pid'] for p in proofs],[10])
+        self.assertEqual(b.open_calls,[10,20]);self.assertEqual(b.queries,4)
+        self.assertTrue(b.members.last_open_failure['retryWholeCapture'])
+        self.assertFalse(b.members.last_open_failure['identityOrTerminalCredit'])
+        self.assertEqual({key[0] for key in b.members.proofs},{10});self.assertEqual(b.members._retired,[])
+
+    def test_multiple_unbound_disappearances_do_not_hide_other_held_live_member(self):
+        b=self.boundary(fault='held-and-multi');b.pids=[10,20,30]
+        with self.assertRaisesRegex(RuntimeError,'Disappeared member lacks exact retained exit proof'):b.members.capture()
+        self.assertFalse(b.members.last_open_failure['retryWholeCapture'])
+
+    def test_multiple_unbound_disappearances_preserve_other_held_terminal_proof(self):
+        b=self.boundary(fault='held-and-multi');b.pids=[10,20,30];b.exited[10]=0
+        self.assertEqual(b.members.capture(),())
+        self.assertTrue(b.members.last_open_failure['retryWholeCapture'])
+        self.assertEqual({key[0] for key in b.members.proofs},{10});self.assertEqual(b.members._retired,[])
+
     def test_success_path_preserves_identity_and_membership(self):
         b=self.boundary(error=None);proofs=b.members.capture()
         self.assertEqual([p.identity for p in proofs],[dict(pid=10,creationFileTime=1010),dict(pid=20,creationFileTime=1020)])
         self.assertTrue(all(p.record['exactOuterMember'] for p in proofs))
 
 
-CLASS=load_class(Path(__file__).with_name('raw_float_a0_entry.py'))
+if __name__!='__main__':CLASS=load_class(Path(__file__).with_name('raw_float_a0_entry.py'))
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,default=Path(__file__).with_name('raw_float_a0_entry.py'));p.add_argument('--race-only',action='store_true')
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,default=Path(__file__).with_name('raw_float_a0_entry.py'));p.add_argument('--race-only',action='store_true');p.add_argument('--multi-race-only',action='store_true')
     a=p.parse_args();CLASS=load_class(a.source)
-    suite=unittest.TestSuite([OpenRaceTests('test_vanished_before_open_restarts_whole_observation')]) if a.race_only else unittest.defaultTestLoader.loadTestsFromTestCase(OpenRaceTests)
+    suite=(unittest.TestSuite([OpenRaceTests('test_multiple_unbound_disappearances_restart_without_identity_credit')]) if a.multi_race_only else
+           unittest.TestSuite([OpenRaceTests('test_vanished_before_open_restarts_whole_observation')]) if a.race_only else
+           unittest.defaultTestLoader.loadTestsFromTestCase(OpenRaceTests))
     result=unittest.TextTestRunner(verbosity=2).run(suite)
     raise SystemExit(0 if result.wasSuccessful() else 1)
