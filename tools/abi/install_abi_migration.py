@@ -103,7 +103,7 @@ def broken_set(abicheck, game, report):
 
 def inventory(game, skip):
     out = {}
-    for rel in ('BepInEx/plugins', 'BepInEx/config'):
+    for rel in ('BepInEx/plugins', 'BepInEx/config', 'BepInEx/patchers', 'BepInEx/tools'):
         root = game / rel
         for p in root.rglob('*'):
             if p.is_file():
@@ -223,7 +223,9 @@ def main():
                 raise SystemExit('Install committed but lock release failed: ' + str(cleanup))
 
 
-def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, token=None):
+def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, token=None, receipt_adapter=None):
+    # A package caller may adapt only the receipt payload; publication and rollback
+    # remain owned by this transaction. Existing callers retain the original schema.
     plugins = game / 'BepInEx' / 'plugins'
     skip = {i['target'].relative_to(game).as_posix() for i in items} | {f['target'].relative_to(game).as_posix() for f in new_files}
     backup.mkdir(parents=True, exist_ok=False)
@@ -247,7 +249,7 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, to
             if held is None or held.get('token') != token.removeprefix('nested:'):
                 raise RuntimeError('install-lock ownership changed; preserve current files and backup')
     require_owned_lock()
-    done, added, owned_temps = [], [], []
+    done, added, owned_temps, owned_receipts = [], [], [], []
     try:
         for f in new_files:
             require_owned_lock()
@@ -330,9 +332,16 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, to
         }
         out = (Path(a.receipt_dir) if a.receipt_dir else REPO / 'runtime' / 'abi' / 'receipts') / (stamp + '.json')
         out.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(receipt, indent=2) + '\n'
-        out.write_text(text, encoding='utf-8')
-        (backup / 'receipt.json').write_text(text, encoding='utf-8')
+        published_receipt = receipt_adapter(receipt) if receipt_adapter is not None else receipt
+        text = json.dumps(published_receipt, indent=2) + '\n'
+        for receipt_path in (out, backup / 'receipt.json'):
+            # Exclusive creation never overwrites a foreign or earlier receipt.
+            with receipt_path.open('x', encoding='utf-8', newline='\n') as stream:
+                st = os.fstat(stream.fileno())
+                owned_receipts.append((receipt_path, st.st_dev, st.st_ino, text.encode('utf-8')))
+                stream.write(text)
+                stream.flush()
+                os.fsync(stream.fileno())
         for i in items:
             shutil.copy2(i['receiptFile'], backup / i['receiptFile'].name)
         install_lock.journal(str(game), {'session': 'install_abi_migration ' + stamp, 'action': 'change',
@@ -342,7 +351,11 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, to
         print('AbiCheck over the whole plugin set: ' + receipt['abicheckAfter'])
         shown = out.relative_to(REPO).as_posix() if out.is_relative_to(REPO) else str(out)
         print('Receipt: ' + shown)
-        print('Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt ' + shown)
+        if receipt_adapter is None:
+            print('Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt ' + shown)
+        elif published_receipt.get('rollback'):
+            print('Rollback: ' + published_receipt['rollback'])
+        return published_receipt
     except Exception as e:
         try:
             require_owned_lock()
@@ -390,6 +403,15 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck, to
                         raise SystemExit('FAILED; restored upgrade differs; original: ' + str(e))
                 elif f['target'].exists():
                     raise SystemExit('FAILED; new target remained; original: ' + str(e))
+            for index, (path, device, inode, expected) in enumerate(owned_receipts):
+                if not path.exists():
+                    continue
+                st = path.lstat()
+                if (st.st_dev, st.st_ino) != (device, inode) or not expected.startswith(path.read_bytes()):
+                    raise SystemExit('FAILED; foreign receipt preserved; recovery required: ' + str(path))
+                revoked = backup / 'revoked-receipts' / (str(index) + '-' + path.name)
+                revoked.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(path), str(revoked))
         except BaseException as recovery:
             raise SystemExit('FAILED original: ' + str(e) + '; recovery incomplete: ' + str(recovery))
         raise SystemExit(f'FAILED and restored {len(done)} replaced file(s), moved {len(added)} new file(s) aside: {e}')
