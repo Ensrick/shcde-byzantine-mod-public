@@ -343,4 +343,147 @@ class FullProductionGuardTests(unittest.TestCase):
         self.assertIs(self.native.sha_image, self.original)
 
 
+class FullConstructorGuardTests(unittest.TestCase):
+    """Real factory, native graph/hash and frozen Session.verify; no Blender.
+
+    The original constructor's asset/library/scene work is a doubled boundary.
+    This fixture exercises its real private callable/dependency wiring, with a
+    shared immutable packed payload and the frozen verification method rather
+    than a cache-count-only fake. It makes no native timing or RAM-fit claim.
+    """
+    def setUp(self):
+        self.native, self.image = actual_native_helpers(), Image()
+        self.original, self.image_method = self.native.sha_image, Images.image
+        old, self.Full, self.source_calls, module, _ = actual_guard_capture(self.native, self.image)
+        self.session, self.module = old.session, module
+        self.session.selection_token = object()
+        self.observed, self.verify_count = [], 1
+        self.event = lambda event, cap, index: None
+        self.loadout = NS(Session=lambda *args, **kwargs: self.session, native_token=object())
+        self.session_factory = self.loadout.Session
+        namespace = dict(loadout=self.loadout, observed=self.observed,
+            settings=self, source_session=self.session)
+        # Asset/Blender boundaries are doubled, but the production factory must
+        # still call this exact code with its original globals/closure/defaults.
+        exec(compile('''def constructor(self, item, scratch, *, extra, mask_mode, **prepared):
+    observed.append((loadout.native_token, loadout.Session))
+    self.session = loadout.Session(item, prepared['refs'], prepared['donors'])
+    self.maximum, self.item = 0., source_session.item
+    self.native_cfg, self.coordinates, self.rows = {'canvas': {'width': 384}}, {}, []
+    assert self.session.selection_token is source_session.selection_token
+    settings.event('before', self, -1)
+    for index in range(settings.verify_count):
+        self.session.verify()
+        settings.event('after', self, index)
+''', '<native-constructor-asset-boundary>', 'exec'), namespace)
+        self.constructor = namespace['constructor']
+        module.fixture_staged.native.__init__ = self.constructor
+        module.shadow_catalog = lambda: ({'shadow_fixture': {}}, {})
+        self.image.has_data = False
+        self.image.decodes = self.image.evictions = 0
+
+    def construct(self, *, memo=True, capture=None):
+        with patch.dict(sys.modules, {'guard_cache': subject}):
+            Full = self.module.full_capture_class(self.module.fixture_staged, memo_guard_images=memo)
+        capture = object.__new__(Full) if capture is None else capture
+        Full.__init__(capture, {'action': 'fixture'}, Path('unused'),
+            prepared={'refs': {'fixture': 1}, 'donors': {'fixture': 2}})
+        return capture
+
+    def assert_restored(self, capture):
+        self.assertIs(capture.session, self.session)
+        self.assertIs(self.native.sha_image, self.original)
+        self.assertIs(Images.image, self.image_method)
+        self.assertIsNone(subject._active.get(id(self.native)))
+        self.assertIs(self.constructor.__globals__['loadout'], self.loadout)
+        self.assertIs(self.loadout.Session, self.session_factory)
+
+    def test_constructor_verify_hashes_one_shared_image_once_and_keeps_exact_guard(self):
+        cap = self.construct()
+        self.assertEqual(self.image.decodes, 1,
+            'CONSTRUCTOR-01: constructor Session.verify must hash each shared Image once')
+        self.assertEqual(self.image.evictions, 1)
+        self.assertEqual(len(self.source_calls), 1, 'Source file verification must still execute')
+        row = next(row for row in cap._image_reports if row['stage'] == 'construction-source-guard')
+        self.assertEqual(row['original_hash_calls'], 6, 'Logical eviction wrapper calls must remain')
+        self.assertEqual((row['image_hash_memo']['logical_hash_calls'],
+            row['image_hash_memo']['original_hash_calls']), (6, 1))
+        self.assertEqual(row['image_hash_memo']['retained_image_references'], 0)
+        self.assertEqual(self.observed[0][0], self.loadout.native_token)
+        self.assert_restored(cap)
+        cap.verify()  # Existing outer guard must not nest the constructor memo.
+        self.assertEqual(self.image.decodes, 2)
+        self.assertEqual(len(self.source_calls), 2)
+        self.assert_restored(cap)
+
+    def test_default_constructor_keeps_original_unmemoized_path_and_original_session(self):
+        cap = self.construct(memo=False)
+        self.assertEqual((self.image.decodes, self.image.evictions), (6, 6))
+        self.assertEqual(self.observed, [(self.loadout.native_token, self.session_factory)])
+        self.assertEqual([row['stage'] for row in cap._image_reports], ['construction'])
+        self.assert_restored(cap)
+
+    def test_each_constructor_verification_rehashes_payload_changed_between_calls(self):
+        self.verify_count = 2
+        def event(stage, cap, index):
+            self.assertIsNone(subject._active.get(id(self.native)), 'Memo escaped Session.verify')
+            self.assertIs(self.loadout.Session, self.session_factory, 'Global Session was replaced')
+            if stage == 'after' and index == 0:
+                self.image.packed_file.data = b'new immutable bytes between source guards'
+                # Independent immutable-data oracle through the original native
+                # hash/graph functions; never through the candidate's delegate.
+                oracle = Image()
+                oracle.packed_file.data = self.image.packed_file.data
+                oracle_native = actual_native_helpers()
+                self.session.source_graphs = {name: oracle_native.graph(material(oracle))
+                    for name in self.session.source_graphs}
+        self.event = event
+        cap = self.construct()
+        self.assertEqual((self.image.decodes, self.image.evictions), (2, 2))
+        self.assertEqual(len(self.source_calls), 2)
+        self.assertEqual(len([row for row in cap._image_reports
+            if row['stage'] == 'construction-source-guard']), 2)
+        self.assert_restored(cap)
+
+    def test_constructor_hash_failure_restores_all_delegates_and_original_session(self):
+        primary = ValueError('constructor original hash failure')
+        def fail(image): raise primary
+        self.native.sha_image = fail
+        cap = object.__new__(self.Full)
+        try:
+            self.construct(capture=cap)
+        except BaseException as error:
+            self.assertIs(error, primary)
+        else:
+            self.fail('Original constructor hash failure was swallowed')
+        self.assertIs(cap.session, self.session)
+        self.assertIs(self.native.sha_image, fail)
+        self.assertIs(Images.image, self.image_method)
+        self.assertIsNone(subject._active.get(id(self.native)))
+        self.assertIs(self.constructor.__globals__['loadout'], self.loadout)
+        self.assertIs(self.loadout.Session, self.session_factory)
+        self.assertEqual(cap._image_reports, [])
+
+    def test_later_constructor_failure_closes_retained_adapter_without_touching_session(self):
+        primary, retained = ValueError('after constructor verification'), []
+        def event(stage, cap, index):
+            if stage == 'before': retained.append(cap.session)
+            else: raise primary
+        self.event = event
+        cap = object.__new__(self.Full)
+        try:
+            self.construct(capture=cap)
+        except BaseException as error:
+            self.assertIs(error, primary)
+        else:
+            self.fail('Later constructor failure was swallowed')
+        self.assert_restored(cap)
+        with self.assertRaisesRegex(RuntimeError, 'adapter has closed'):
+            retained[0].verify()
+        self.assertEqual(self.image.decodes, 1)
+        cap.verify()
+        self.assertEqual(self.image.decodes, 2)
+        self.assert_restored(cap)
+
+
 if __name__ == "__main__": unittest.main()

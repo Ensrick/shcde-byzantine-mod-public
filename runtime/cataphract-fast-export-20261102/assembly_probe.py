@@ -97,12 +97,83 @@ def full_capture_class(staged, *, memo_guard_images=False):
     cache = staged.efficient.speed_capture.cache
     n = cache.frozen.n
 
+    def image_identity():
+        return (n.bpy.data.filepath,
+            tuple((scene.name, scene.as_pointer()) for scene in n.bpy.data.scenes))
+
+    class ConstructorSession:
+        """Borrow the original Session only until its native constructor returns.
+
+        The exact synchronous Session.verify boundary is read-only. Selection,
+        library loading, material copies and every other constructor operation
+        retain their original path outside the hash memo. The original Session
+        is published back on the capture even when construction fails.
+        """
+        def __init__(self, session, reports):
+            self.session, self.reports = session, reports
+
+        def __getattr__(self, name):
+            if self.session is None:
+                raise RuntimeError("Constructor Session adapter has closed")
+            return getattr(self.session, name)
+
+        def verify(self):
+            if self.session is None:
+                raise RuntimeError("Constructor Session adapter has closed")
+            with ReadOnlyImageHashScope(n, scene_identity=image_identity) as memo:
+                with cache.policy.ScopedImageBuffers(n, cache.Images) as scope:
+                    result = self.session.verify()
+            self.reports.append(dict(stage="construction-source-guard", **scope.report(),
+                image_hash_memo=memo.report()))
+            return result
+
+        def detach(self):
+            session, self.session = self.session, None
+            self.reports = None
+            return session
+
+    class ConstructorLoadout:
+        """Private function dependency, never a replacement module binding."""
+        def __init__(self, loadout, reports):
+            self.loadout, self.reports, self.adapter = loadout, reports, None
+
+        def __getattr__(self, name):
+            return getattr(self.loadout, name)
+
+        def Session(self, *args, **kwargs):
+            self.adapter = ConstructorSession(self.loadout.Session(*args, **kwargs), self.reports)
+            return self.adapter
+
+        def detach(self, capture):
+            if self.adapter is not None:
+                session = self.adapter.detach()
+                if getattr(capture, "session", None) is self.adapter:
+                    capture.session = session
+            self.adapter = self.loadout = self.reports = None
+
     class FullInventoryCapture(staged.StagedNativeCapture):
         def __init__(self, item, scratch, *, prepared):
             self._image_reports = []
             extra, _ = shadow_catalog()
             with cache.policy.ScopedImageBuffers(n, cache.Images) as scope:
-                native.__init__(self, item, scratch, extra=extra, mask_mode="native", **prepared)
+                if not memo_guard_images:
+                    native.__init__(self, item, scratch, extra=extra, mask_mode="native", **prepared)
+                else:
+                    # Keep the frozen constructor's code/defaults/closure and
+                    # every dependency except its private loadout facade. No
+                    # global Session/delegate changes can escape or affect a
+                    # second consumer. In particular, never memoize the whole
+                    # constructor: it opens a new Main and imports new images.
+                    from types import FunctionType
+                    original = native.__init__
+                    loadout = ConstructorLoadout(original.__globals__["loadout"], self._image_reports)
+                    constructor = FunctionType(original.__code__, dict(original.__globals__, loadout=loadout),
+                        original.__name__, original.__defaults__, original.__closure__)
+                    constructor.__kwdefaults__ = original.__kwdefaults__
+                    try:
+                        constructor(self, item, scratch, extra=extra, mask_mode="native", **prepared)
+                    finally:
+                        loadout.detach(self)
             self._image_reports.append(dict(stage="construction", **scope.report()))
             self.tiles, self.tile_geometry = {}, {}
 
