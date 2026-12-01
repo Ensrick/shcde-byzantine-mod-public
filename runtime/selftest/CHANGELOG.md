@@ -1,5 +1,11 @@
 # Selftest changelog
 
+## Unreleased: reviewed S4 SE 2.15 cohort (2026-12-01)
+
+- Add exact official SE 2.15.0 / RedBird 1.6 / KillSwitch-preloader diagnostic admission while retaining the original 2.14.6 tuple. Mixed or unknown provider hashes/MVIDs refuse. Translate only audited SE tokens; keep full declared-member, loaded/disk, empty-Patch, managed serialization, native and live-owner checks.
+- Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
+- Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
+
 ## 0.1.24 S5 move check: the direct-route probe pooled across steps (2026-11-28)
 
 - Lead request after run-20261128-123321 (7 lords, 2,533 live units, 0 FAIL, ended INCOMPLETE only on this check):

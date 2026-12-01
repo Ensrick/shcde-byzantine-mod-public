@@ -16,6 +16,26 @@ namespace ByzantineSelfTest.GuardTests
         internal static (int Passed, int Failed) Run()
         {
             passed = failed = 0;
+            // Actual pure production selector. The metadata checker independently
+            // binds its tokens/identities to real official assemblies; these
+            // fixtures prove tuple/refusal behavior without loading providers.
+            Case("reviewed legacy S4 cohort retains its original phase binding", () =>
+                SelectCohort(S4GarrisonCohort.Legacy).Token(0x06000520)==0x06000520);
+            Case("reviewed official S4 cohort uses the audited phase binding", () =>
+                SelectCohort(S4GarrisonCohort.Official215).Token(0x06000520)==0x06000524);
+            Case("every reviewed cohort rejects each altered identity component", () =>
+                RejectChangedComponents(S4GarrisonCohort.Legacy) && RejectChangedComponents(S4GarrisonCohort.Official215));
+            Case("individually reviewed providers from different cohorts are refused", () =>
+            {
+                var old=S4GarrisonCohort.Legacy; var current=S4GarrisonCohort.Official215;
+                return CohortRefuses(()=>S4GarrisonCohort.Select(old.SeSha,old.SeMvid,current.RedBirdSha,current.RedBirdMvid,old.PreloaderSha,old.PreloaderMvid)) &&
+                    CohortRefuses(()=>S4GarrisonCohort.Select(current.SeSha,current.SeMvid,current.RedBirdSha,current.RedBirdMvid,old.PreloaderSha,old.PreloaderMvid)) &&
+                    CohortRefuses(()=>S4GarrisonCohort.Select(old.SeSha,old.SeMvid,old.RedBirdSha,old.RedBirdMvid,current.PreloaderSha,current.PreloaderMvid));
+            });
+            Case("unknown and other-module tokens have no S4 SE fallback", () =>
+                CohortRefuses(()=>S4GarrisonCohort.Legacy.Token(int.MaxValue)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Official215.Token(int.MaxValue)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Official215.Token(0x06000096)));
             Case("finite route accepts asynchronous spawn posts and completes after cleanup", () =>
             {
                 var f = new Fixture(); f.Control(); f.Cancel(); f.Custom();
@@ -326,6 +346,23 @@ namespace ByzantineSelfTest.GuardTests
         private static void Need(bool condition)
         { if (!condition) throw new InvalidOperationException("Valid fixture prefix was refused"); }
 
+        private static S4GarrisonCohort SelectCohort(S4GarrisonCohort c) =>
+            S4GarrisonCohort.Select(c.SeSha,c.SeMvid,c.RedBirdSha,c.RedBirdMvid,c.PreloaderSha,c.PreloaderMvid);
+        private static bool CohortRefuses(Action action)
+        {
+            try { action(); return false; }
+            catch(InvalidOperationException) { return true; }
+        }
+        private static bool RejectChangedComponents(S4GarrisonCohort c)
+        {
+            string bad=new string('0',64);
+            return CohortRefuses(()=>S4GarrisonCohort.Select(bad,c.SeMvid,c.RedBirdSha,c.RedBirdMvid,c.PreloaderSha,c.PreloaderMvid)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Select(c.SeSha,Guid.Empty,c.RedBirdSha,c.RedBirdMvid,c.PreloaderSha,c.PreloaderMvid)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Select(c.SeSha,c.SeMvid,bad,c.RedBirdMvid,c.PreloaderSha,c.PreloaderMvid)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Select(c.SeSha,c.SeMvid,c.RedBirdSha,Guid.Empty,c.PreloaderSha,c.PreloaderMvid)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Select(c.SeSha,c.SeMvid,c.RedBirdSha,c.RedBirdMvid,bad,c.PreloaderMvid)) &&
+                CohortRefuses(()=>S4GarrisonCohort.Select(c.SeSha,c.SeMvid,c.RedBirdSha,c.RedBirdMvid,c.PreloaderSha,Guid.Empty));
+        }
         private static void Case(string name, Func<bool> body)
         {
             bool ok; string detail = "";

@@ -1,9 +1,7 @@
-// Exact installed-cohort, declared-member and live-owner admission for S4 only.
-// Re-pinned 2026-11-27 (harness 0.1.16) to the installed cohort: Garrison 0.5.5.4 (StrongholdStaticPreview b7704ffa,
-// ABI rebuild of 6e40723b against SE 2.14.6, receipt runtime/abi/receipts/20261127-130300.json), SHCDESE 2.14.6
-// (904f735a) and its SHCDESE.KillSwitch.Preloader (6f205a39, Patch still the empty method). Tokens re-derived from the
-// installed metadata by declaring type + member name (same names, same parameter counts); SDK ed3b4af6, R3, RedBird.Core,
-// Noesis, Mono.Cecil, Assembly-CSharp and the native image are unchanged.
+// Exact reviewed-cohort, declared-member and live-owner admission for S4 only.
+// Preserve installed Garrison b770/SDK ed3 and SE 2.14.6. Also admit the exact
+// official SE 2.15.0 tuple after signatures and normalized IL were compared.
+// Cohort admission is diagnostic availability, not installed/live placement proof.
 using System;
 using System.IO;
 using System.Linq;
@@ -23,7 +21,8 @@ namespace ByzantineSelfTest
         private const BindingFlags Declared=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly;
         private readonly SelfTestRun run;
         private readonly int thread=Thread.CurrentThread.ManagedThreadId;
-        private readonly Module garrison, sdk, managed;
+        private readonly Module garrison, sdk, managed, se;
+        private readonly S4GarrisonCohort cohort;
         private int memberObservations;
         private readonly Type closure, buttonType, actionType, nativeType;
         private readonly FieldInfo tick, capturedButton, capturedAction, buttonPlacement, actionPlacement, hud, menu, custom, stone, failed;
@@ -41,12 +40,14 @@ namespace ByzantineSelfTest
         internal S4GarrisonBindings(SelfTestRun run)
         {
             this.run=run;
+            cohort=SelectCohort();
             garrison=Pin("StrongholdStaticPreview","b7704ffa9c96582ffc2f733d9a2a3f15850056c1c9e2e8cf96424a7585f4470b","5f07fb85-9ad3-40b5-9ca9-0ffa2fc3b80f");
             sdk=Pin("ByzantineSdk","ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0","6fb29b13-3cf1-4fec-967a-f43968157a45");
             managed=PinManagedGameAssembly();
-            Pin("SHCDESE","904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d","cb76e769-44b6-4d35-9cbd-311dcdcb6c6c");
+            se=Pin("SHCDESE",cohort.SeSha,cohort.SeMvid.ToString());
+            Require(ReferenceEquals(typeof(EventHookBase).Module,se),"Typed Script Extender module differs from the admitted owner");
             Pin("R3","8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609","b58e2dc8-2e7f-419e-bf7d-bc9786b1bf15");
-            Pin("RedBird.Core","ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f","0ca8fc0a-fb1d-4661-b68d-51f2000bad45");
+            Pin("RedBird.Core",cohort.RedBirdSha,cohort.RedBirdMvid.ToString());
             Pin("Noesis.NoesisGUI","98476d3ca84ae0f2dcfbaddcc64b01a1f65474bd44402673fd6856d1b5347648","7383317c-d471-469f-ac85-2aafde4cb013");
             string nativePath=Path.Combine(run.GameRoot,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll");
             Require(Evidence.Sha256File(nativePath)=="fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2","Native image differs");
@@ -139,12 +140,12 @@ namespace ByzantineSelfTest
             using(var preloader=Mono.Cecil.ModuleDefinition.ReadModule(preloaderPath))
             {
                 var patcher=preloader.GetType("SHCDESE.KillSwitch.Preloader.KillSwitchPatcher");
-                var patch=patcher?.Methods.SingleOrDefault(x=>x.MetadataToken.ToInt32()==0x0600007c);
+                var patch=patcher?.Methods.SingleOrDefault(x=>x.MetadataToken.ToInt32()==S4GarrisonCohort.PatchToken);
                 run.Ev.Json("type","s4-memory-load-authority","path",preloaderPath,"diskSha256",preloaderSha,
-                    "diskMvid",preloader.Mvid.ToString(),"patchToken",0x0600007c,"loadedImageHashed",false,
+                    "diskMvid",preloader.Mvid.ToString(),"patchToken",S4GarrisonCohort.PatchToken,"loadedImageHashed",false,
                     "scope","Pinned official preloader metadata; its Patch body is empty. This does not establish an IL mutation or hash the loaded game image.");
-                Require(preloaderSha=="6f205a3983c7e69c6c7d24080a8a9eb4d388cebf363ca608adb9fc8957a59828" &&
-                    preloader.Assembly.Name.Name=="SHCDESE.KillSwitch.Preloader" && preloader.Mvid==Guid.Parse("6dfcf87e-0709-4ade-aa32-e547438318c0"),"Official managed-load preloader disk identity differs");
+                Require(preloaderSha==cohort.PreloaderSha &&
+                    preloader.Assembly.Name.Name=="SHCDESE.KillSwitch.Preloader" && preloader.Mvid==cohort.PreloaderMvid,"Official managed-load preloader disk identity differs");
                 Require(patch!=null && patch.IsPublic && patch.IsStatic && patch.Name=="Patch" && patch.ReturnType.FullName=="System.Void" &&
                     patch.Parameters.Count==1 && patch.Parameters[0].ParameterType.FullName=="Mono.Cecil.AssemblyDefinition" &&
                     patch.HasBody && patch.Body.Instructions.Count==1 && patch.Body.Instructions[0].OpCode.Code==Mono.Cecil.Cil.Code.Ret,
@@ -156,16 +157,32 @@ namespace ByzantineSelfTest
             return typed.ManifestModule;
         }
 
-        private Module Pin(string name,string sha,string mvid)
+        private S4GarrisonCohort SelectCohort()
+        {
+            Assembly extender=LoadedAssembly("SHCDESE"), redBird=LoadedAssembly("RedBird.Core");
+            string path=Path.Combine(run.GameRoot,"BepInEx","patchers","SHCDESE.KillSwitch","SHCDESE.KillSwitch.Preloader.dll");
+            S4GarrisonCohort selected;
+            using(var preloader=Mono.Cecil.ModuleDefinition.ReadModule(path))
+                selected=S4GarrisonCohort.Select(Evidence.Sha256File(extender.Location),extender.ManifestModule.ModuleVersionId,
+                    Evidence.Sha256File(redBird.Location),redBird.ManifestModule.ModuleVersionId,Evidence.Sha256File(path),preloader.Mvid);
+            run.Ev.Json("type","s4-reviewed-cohort","cohort",selected.Name);
+            return selected;
+        }
+        private static Assembly LoadedAssembly(string name)
         {
             Assembly[] a=AppDomain.CurrentDomain.GetAssemblies().Where(x=>x.GetName().Name==name).ToArray();
             Require(a.Length==1 && !a[0].IsDynamic && !string.IsNullOrEmpty(a[0].Location),"Loaded assembly is absent/ambiguous: "+name);
-            Require(a[0].ManifestModule.ModuleVersionId==Guid.Parse(mvid) && Evidence.Sha256File(a[0].Location)==sha,"Loaded/disk identity differs: "+name);
-            using(var disk=Mono.Cecil.ModuleDefinition.ReadModule(a[0].Location))
-                Require(disk.Mvid==a[0].ManifestModule.ModuleVersionId,"Loaded/disk MVID differs: "+name);
-            run.Ev.Json("type","s4-loaded-contract","assembly",name,"location",a[0].Location,
-                "sha256",sha,"loadedMvid",a[0].ManifestModule.ModuleVersionId.ToString(),"diskMvidMatched",true);
-            return a[0].ManifestModule;
+            return a[0];
+        }
+        private Module Pin(string name,string sha,string mvid)
+        {
+            Assembly a=LoadedAssembly(name);
+            Require(a.ManifestModule.ModuleVersionId==Guid.Parse(mvid) && Evidence.Sha256File(a.Location)==sha,"Loaded/disk identity differs: "+name);
+            using(var disk=Mono.Cecil.ModuleDefinition.ReadModule(a.Location))
+                Require(disk.Mvid==a.ManifestModule.ModuleVersionId,"Loaded/disk MVID differs: "+name);
+            run.Ev.Json("type","s4-loaded-contract","assembly",name,"location",a.Location,
+                "sha256",sha,"loadedMvid",a.ManifestModule.ModuleVersionId.ToString(),"diskMvidMatched",true);
+            return a.ManifestModule;
         }
         private static void Require(bool pass,string reason) { if(!pass) throw new InvalidOperationException(reason); }
         private FieldInfo Field(Module m,int token,string type,string name,Type value,bool isStatic,bool readOnly)
@@ -222,9 +239,11 @@ namespace ByzantineSelfTest
         }
         // Exact bc8 canonical-image -> pinned BepCore Cecil 0.10.4 serialization.
         // The canonical disk hash/MVID guards above and all member predicates remain.
-        // No by-name lookup, unknown-token fallback or other-assembly translation.
+        // SE tokens separately use the selected exact reviewed cohort below.
+        // No by-name lookup, unknown-token fallback or unrelated-module translation.
         private int ManagedToken(Module module,int canonicalToken)
         {
+            if(module==se) return cohort.Token(canonicalToken);
             if(module!=managed) return canonicalToken;
             switch(canonicalToken)
             {
@@ -370,7 +389,7 @@ namespace ByzantineSelfTest
         {
             Module m=typeof(SHCDESE.Interop.GameBuilding).Module; Type t=typeof(SHCDESE.Interop.GameBuilding);
             string[] names={"r_AliveState","r_BuildingType","r_PlayerIdOwner","r_GlobalId","r_TilePositionXBegin","r_TilePositionYBegin","r_OccupyTileGridSize","r_StoneQuarry_StockPileBuildingId"};
-            int[] tokens={0x04000692,0x04000693,0x04000695,0x04000696,0x0400069d,0x0400069e,0x040006a1,0x040006cf};   // unchanged in SE 2.14.6
+            int[] tokens={0x04000692,0x04000693,0x04000695,0x04000696,0x0400069d,0x0400069e,0x040006a1,0x040006cf};   // unchanged in both reviewed SE cohorts
             Type[] types={typeof(SHCDESE.Interop.Enums.AliveState),typeof(SHCDESE.Interop.eStructs),typeof(ushort),typeof(uint),typeof(ushort),typeof(ushort),typeof(uint),typeof(ushort)};
             for(int i=0;i<names.Length;i++) Field(m,tokens[i],t.FullName,names[i],types[i],false,false);
             Type buildings=typeof(SHCDESE.API.GameBuildingManagerAPI), tiles=typeof(SHCDESE.API.GameTileManagerAPI);

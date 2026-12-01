@@ -1,15 +1,22 @@
 <#
 .SYNOPSIS
     Read-only check of S4's installed-cohort pins (runtime/selftest/src/S4GarrisonBindings.cs) against the installed game:
-    every Pin("<assembly>","<sha256>","<mvid>") must equal the installed file, and every pinned Field/Method/ResolveType
+    the exact reviewed SE/RedBird/preloader tuple and every other literal Pin must equal the selected files, and every pinned Field/Method/ResolveType
     token of the Garrison (StrongholdStaticPreview), ByzantineSdk, SHCDESE and Assembly-CSharp modules must resolve, BY
     TOKEN, to the declaring type + member name the source names. Run it after re-pinning S4 for a new install (README S4).
-    Reads assembly metadata only (System.Reflection.Metadata, pwsh 7); writes nothing, launches nothing. Exit 0 when all hold.
+    Reads target assembly metadata only (System.Reflection.Metadata, pwsh 7); compiles the pure production cohort selector in this process.
+    Writes nothing, launches nothing. This limited source/token check is not full-signature, IL or live placement proof. Exit 0 when all hold.
 .EXAMPLE
     pwsh -NoProfile -File tools/selftest/s4_pin_check.ps1
 #>
 param([string]$Source = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'runtime/selftest/src/S4GarrisonBindings.cs'),
-      [string]$Game = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition')Add-Type -TypeDefinition @'
+      [string]$Game = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
+      [string]$ExtenderDirectory = '', [string]$PreloaderPath = '')
+$ErrorActionPreference = 'Stop'
+if (-not $ExtenderDirectory) { $ExtenderDirectory = Join-Path $Game 'BepInEx/plugins/000shcdese' }
+if (-not $PreloaderPath) { $PreloaderPath = Join-Path $Game 'BepInEx/patchers/SHCDESE.KillSwitch/SHCDESE.KillSwitch.Preloader.dll' }
+$cohortPath = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'runtime/selftest/src/S4GarrisonCohort.cs'
+$typeDefinition = @'
 using System; using System.IO; using System.Reflection.Metadata; using System.Reflection.Metadata.Ecma335; using System.Reflection.PortableExecutable;
 public static class TokenProbe {
   static string TypeName(MetadataReader r, TypeDefinitionHandle h) { var t = r.GetTypeDefinition(h); string n = r.GetString(t.Name); var d = t.GetDeclaringType();
@@ -26,10 +33,28 @@ public static class TokenProbe {
   public static string Mvid(string p) { using (var pe = new PEReader(File.OpenRead(p))) { var r = pe.GetMetadataReader(); return r.GetGuid(r.GetModuleDefinition().Mvid).ToString(); } }
 }
 '@
-$paths = @{ garrison = "$Game\BepInEx\plugins\StrongholdStaticPreview\StrongholdStaticPreview.dll"; sdk = "$Game\BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll"; se = "$Game\BepInEx\plugins\000shcdese\SHCDESE.dll"; m = "$Game\BepInEx\plugins\000shcdese\SHCDESE.dll" }
-$pinPaths = @{ StrongholdStaticPreview = $paths.garrison; ByzantineSdk = $paths.sdk; SHCDESE = $paths.se; R3 = "$Game\BepInEx\plugins\000shcdese\R3.dll"; 'RedBird.Core' = "$Game\BepInEx\plugins\000shcdese\RedBird.Core.dll"; 'Noesis.NoesisGUI' = "$Game\Stronghold Crusader Definitive Edition_Data\Managed\Noesis.NoesisGUI.dll" }
+# This shim compiles the same internal pure selector as the harness/tests. It
+# never loads a provider or executes target code; tokens still resolve through
+# the metadata reader, and mixed or unknown tuples throw before member checks.
+$shim = @'
+public static class S4CohortProbe {
+  static ByzantineSelfTest.S4GarrisonCohort selected;
+  public static string Select(string seSha,string seMvid,string redBirdSha,string redBirdMvid,string preloaderSha,string preloaderMvid) {
+    selected=ByzantineSelfTest.S4GarrisonCohort.Select(seSha,Guid.Parse(seMvid),redBirdSha,Guid.Parse(redBirdMvid),preloaderSha,Guid.Parse(preloaderMvid));
+    return selected.Name;
+  }
+  public static int Token(int canonical) { return selected.Token(canonical); }
+}
+'@
+Add-Type -TypeDefinition ($typeDefinition + "`n" + (Get-Content -LiteralPath $cohortPath -Raw) + "`n" + $shim)
+$selected = [S4CohortProbe]::Select([TokenProbe]::Sha((Join-Path $ExtenderDirectory 'SHCDESE.dll')),[TokenProbe]::Mvid((Join-Path $ExtenderDirectory 'SHCDESE.dll')),
+    [TokenProbe]::Sha((Join-Path $ExtenderDirectory 'RedBird.Core.dll')),[TokenProbe]::Mvid((Join-Path $ExtenderDirectory 'RedBird.Core.dll')),
+    [TokenProbe]::Sha($PreloaderPath),[TokenProbe]::Mvid($PreloaderPath))
+$paths = @{ garrison = "$Game\BepInEx\plugins\StrongholdStaticPreview\StrongholdStaticPreview.dll"; sdk = "$Game\BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll"; se = "$ExtenderDirectory\SHCDESE.dll"; m = "$ExtenderDirectory\SHCDESE.dll" }
+$pinPaths = @{ StrongholdStaticPreview = $paths.garrison; ByzantineSdk = $paths.sdk; SHCDESE = $paths.se; R3 = "$ExtenderDirectory\R3.dll"; 'RedBird.Core' = "$ExtenderDirectory\RedBird.Core.dll"; 'Noesis.NoesisGUI' = "$Game\Stronghold Crusader Definitive Edition_Data\Managed\Noesis.NoesisGUI.dll" }
 $text = Get-Content -LiteralPath $Source -Raw
-$fail = 0; $n = 0
+$fail = 0; $n = 3
+"PASS reviewed SE/RedBird/preloader tuple: $selected"
 foreach ($mm in [regex]::Matches($text, 'Pin\("([^"]+)","([0-9a-f]{64})","([0-9a-f-]{36})"\)')) {
     $name = $mm.Groups[1].Value; $p = $pinPaths[$name]; $n++
     $ok = $p -and (Test-Path $p) -and [TokenProbe]::Sha($p) -eq $mm.Groups[2].Value -and [TokenProbe]::Mvid($p) -eq $mm.Groups[3].Value
@@ -44,7 +69,8 @@ foreach ($mm in [regex]::Matches($text, '(?:Field|Method)\((garrison|sdk|se|m),(
     $asm = if ($mod -eq 'm' -and $mm.Index -gt $qStart -and $mm.Index -lt $qEnd) { "$Game\Stronghold Crusader Definitive Edition_Data\Managed\Assembly-CSharp.dll" } else { $paths[$mod] }   # QualifyManagedBodies' m = Assembly-CSharp (canonical disk tokens)
     $type = if ($t.StartsWith('"')) { $t.Trim('"') } else { $typeVars[$t] }
     if (-not $type) { continue }
-    $got = [TokenProbe]::Describe($asm, $tok); $want = "$type::$member"; $n++
+    $runtimeToken = if (($mod -eq 'se' -or $mod -eq 'm') -and $asm -eq $paths.se) { [S4CohortProbe]::Token($tok) } else { $tok }
+    $got = [TokenProbe]::Describe($asm, $runtimeToken); $want = "$type::$member"; $n++
     if ($got -ne $want) { $fail++ }; '{0} {1} {2} -> {3}' -f $(if ($got -eq $want) { 'PASS' } else { 'FAIL' }), $mod, $mm.Groups[2].Value, $(if ($got -eq $want) { $got } else { "$got (want $want)" })
 }
 $ct = ([regex]::Match($text, 'closure=garrison\.ResolveType\((0x[0-9a-f]{8})\)')).Groups[1].Value

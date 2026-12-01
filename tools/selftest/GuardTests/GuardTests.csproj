@@ -23,6 +23,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="S3FixturePlanTests.cs" />
     <Compile Include="S4GarrisonEditorTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\S4GarrisonCohort.cs" Link="S4GarrisonCohort.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\S4GarrisonEditorContract.cs" Link="S4GarrisonEditorContract.cs" />
     <Compile Include="S2PreparedStubQualifierTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\S2PreparedStubQualifier.cs" Link="S2PreparedStubQualifier.cs" />
