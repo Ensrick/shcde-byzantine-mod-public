@@ -953,7 +953,13 @@ try {
     $launchAt = Get-Date
     $ctx.LaunchAtUtc = $launchAt.ToUniversalTime().ToString('o')
     $ctx.Launched = $true
-    Save-State 'launching'
+    try { Save-State 'launching' }
+    catch {
+        # Start has not been called: do not attribute an owned game lifetime during this failure's cleanup.
+        # Leave the persisted launch-intent ordering intact for recovery after ambiguous process death.
+        $ctx.Launched = $false
+        throw
+    }
     $game = [HiddenDesktopProcess]::Start($exe, $arguments, $GamePath, $envOverrides, $cap, [UInt64]($RamKillFloorGB * 1GB), [UInt64]($CommitKillFloorGB * 1GB))
     $ctx.GamePid = $game.Pid
     $ctx.PrivateDesktop = $game.DesktopName

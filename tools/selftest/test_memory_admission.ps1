@@ -140,5 +140,41 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         T 'receipt persistence failure blocks continuation and is not classified as environment memory abort' ($startReached -eq 0 -and $null -ne $caught -and $caught -isnot [OperationCanceledException] -and -not $ctx.MemoryFloor -and (Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'FAIL')
     } $assertions[0].Extent.Text $WorkDir
 }
+
+# Execute the actual launch-intent/state-publication segment, ending immediately before native Start.
+# Save-State is a controlled success/failure boundary; the continuation counter is a Start sentinel only.
+# This proves the in-process synchronous exception path. It does not launch a process, simulate process
+# death, execute restoration, or resolve a state write/rename that succeeded before another write threw.
+$launchIntent = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -ceq '$ctx.Launched' -and $n.Right.Extent.Text -ceq '$true' }, $true))
+$nativeStart = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.InvokeMemberExpressionAst] -and $n.Expression.Extent.Text -eq '[HiddenDesktopProcess]' -and $n.Member.Extent.Text -eq 'Start' }, $true))
+T 'launch-intent fixture selects one production handoff before native Start' ($launchIntent.Count -eq 1 -and $nativeStart.Count -eq 1 -and $launchIntent[0].Extent.EndOffset -lt $nativeStart[0].Extent.StartOffset)
+if ($launchIntent.Count -eq 1 -and $nativeStart.Count -eq 1 -and $launchIntent[0].Extent.EndOffset -lt $nativeStart[0].Extent.StartOffset) {
+    # The member call is inside an assignment. Stop at that statement's beginning so the extracted
+    # production text remains a complete script, with no native call or dangling '$game ='.
+    $startStatement = $nativeStart[0]
+    while ($startStatement -and $startStatement -isnot [Management.Automation.Language.AssignmentStatementAst]) { $startStatement = $startStatement.Parent }
+    if (-not $startStatement) { throw 'Native Start has no assignment boundary for this fixture.' }
+    $segment = $ast.Extent.Text.Substring($launchIntent[0].Extent.StartOffset, $startStatement.Extent.StartOffset - $launchIntent[0].Extent.StartOffset)
+    foreach ($stateWriteFails in @($true, $false)) {
+        & {
+            param($Definition, $ShouldFail)
+            $ctx = [ordered]@{ Launched = $false; MemoryFloor = $null }
+            $boundary = [ordered]@{ Calls = 0; Phase = $null; SawIntent = $false }
+            function Save-State([string]$Phase) {
+                $boundary.Calls++; $boundary.Phase = $Phase; $boundary.SawIntent = $ctx.Launched
+                if ($ShouldFail) { throw [IO.IOException]::new('controlled launch-state publication failure') }
+            }
+            $startReached = 0; $caught = $null
+            try { . ([scriptblock]::Create($Definition)); $startReached++ } catch { $caught = $_.Exception }
+            T "launch state publication ($ShouldFail failure): existing launch-intent ordering retained" ($boundary.Calls -eq 1 -and $boundary.Phase -ceq 'launching' -and $boundary.SawIntent)
+            if ($ShouldFail) {
+                T 'launch state write failure blocks Start continuation and clears in-memory lifetime attribution' ($startReached -eq 0 -and -not $ctx.Launched -and $caught -is [IO.IOException] -and $caught.Message -eq 'controlled launch-state publication failure')
+                T 'launch state write failure is an ordinary FAIL, never an environment memory abort' (-not $ctx.MemoryFloor -and $caught -isnot [OperationCanceledException] -and (Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'FAIL')
+            } else {
+                T 'successful launch state publication preserves intent and reaches Start continuation once' ($startReached -eq 1 -and $ctx.Launched -and $null -eq $caught)
+            }
+        } $segment $stateWriteFails
+    }
+}
 Write-Output "test_memory_admission: $pass PASS, $fail FAIL"
 exit $(if ($fail) { 1 } else { 0 })
