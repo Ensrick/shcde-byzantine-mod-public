@@ -10,6 +10,7 @@ import ast
 from copy import deepcopy
 import importlib.util
 import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -22,6 +23,7 @@ parser.add_argument('--postimages',type=Path,required=True)
 parser.add_argument('--canonical-fast',type=Path,required=True)
 parser.add_argument('--depth-control',type=Path,required=True)
 parser.add_argument('--keeper-control',type=Path,required=True)
+parser.add_argument('--operational-template',type=Path)
 ARGS,REST=parser.parse_known_args()
 POST=ARGS.postimages.resolve();FAST=ARGS.canonical_fast.resolve()
 sys.path[:0]=[str(POST),str(FAST)]
@@ -149,6 +151,91 @@ class Descriptors(unittest.TestCase):
             standard_hold['ordinaryMemoryPreset']=tight.memory_preset
             with self.subTest(profile=profile.name),self.assertRaises(RuntimeError):
                 profile.validate_hold(standard_hold,standard_scope,standard_root)
+
+    def idle(self):
+        root,scope,hold=self.hold(P.ORIGINAL_DEPTH14)
+        selected=dict(schema='cat-owned-gpu-scheduling/1',priorityClass=0,helperSha256='a'*64)
+        scope.update(gpuScheduling=deepcopy(selected),gpuEntryWait=deepcopy(P.IDLE_GPU_ENTRY_WAIT_POLICY),
+            sourcePins=[dict(path='C:/exact/gpu_process_priority.py',sha256='a'*64,bytes=1)])
+        hold.update(gpuScheduling=deepcopy(selected),gpuEntryWait=deepcopy(P.IDLE_GPU_ENTRY_WAIT_POLICY))
+        return root,scope,hold
+
+    def test_explicit_idle_is_paired_detached_and_does_not_change_budgets_or_films(self):
+        root,scope,hold=self.idle();before=deepcopy((P.ORIGINAL_DEPTH14.limits,P.ORIGINAL_DEPTH14.films))
+        selected=P.selected_gpu_scheduling(hold,scope);P.ORIGINAL_DEPTH14.validate_hold(hold,scope,root)
+        selected['priorityClass']=1
+        self.assertEqual(hold['gpuScheduling']['priorityClass'],0)
+        self.assertEqual(before,(P.ORIGINAL_DEPTH14.limits,P.ORIGINAL_DEPTH14.films))
+        self.assertIsNone(P.selected_gpu_scheduling({}))
+        self.assertIsNone(P.selected_gpu_scheduling(dict(gpuScheduling=dict(priorityClass=1))))
+
+    def test_absent_gpu_mode_does_not_decode_optional_json(self):
+        with patch.object(P.json,'loads',side_effect=AssertionError('Dormant GPU mode decoded optional JSON')):
+            self.assertIsNone(P.selected_gpu_scheduling({}))
+            self.assertIsNone(P.selected_gpu_scheduling(dict(gpuScheduling=dict(priorityClass=1))))
+
+    def test_idle_partial_unknown_or_mismatched_authority_refuses(self):
+        for owner,key in (('hold','gpuScheduling'),('scope','gpuScheduling'),('hold','gpuEntryWait'),('scope','gpuEntryWait')):
+            _,scope,hold=self.idle();{'scope':scope,'hold':hold}[owner].pop(key)
+            with self.subTest(owner=owner,key=key),self.assertRaises(RuntimeError):P.selected_gpu_scheduling(hold,scope)
+        for key,value in (('priorityClass',False),('priorityClass',1),('helperSha256','b'*64),('extra',True)):
+            _,scope,hold=self.idle();hold['gpuScheduling'][key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(RuntimeError):P.selected_gpu_scheduling(hold,scope)
+        _,scope,hold=self.idle();hold['gpuEntryWait']['minimumFreeMiB']=2048
+        with self.assertRaises(RuntimeError):P.selected_gpu_scheduling(hold,scope)
+        _,scope,hold=self.idle();scope['sourcePins']*=2
+        with self.assertRaises(RuntimeError):P.selected_gpu_scheduling(hold,scope)
+
+    def test_idle_refuses_raw_keeper_tight_and_nonordinary_roles(self):
+        for key,value in (('rawFloatOwner',{}),('keeper14',True),('ordinaryResidentOwner',{}),
+                          ('ordinaryMemoryPreset',P.ORIGINAL_DEPTH14_TIGHT3.memory_preset),('originalDepth14',False)):
+            _,scope,hold=self.idle();hold[key]=value
+            with self.subTest(key=key),self.assertRaises(RuntimeError):P.selected_gpu_scheduling(hold,scope)
+        for profile in (P.KEEPER14,P.ORIGINAL_DEPTH14_TIGHT3,P.RESIDENT2):
+            _,scope,hold=self.idle();scope['schema']=profile.scope_schema;scope['selection']=profile.selection
+            with self.subTest(profile=profile.name),self.assertRaises(RuntimeError):P.selected_gpu_scheduling(hold,scope)
+
+    def test_priority_observation_requires_fresh_same_creation_identity_and_scope(self):
+        _,scope,hold=self.idle();selected=hold['gpuScheduling'];renderer=dict(pid=40,creationFileTime=80)
+        scope_pin=dict(path='C:/scope',sha256='f'*64,bytes=5)
+        proof=dict(schema='cat-owned-process-gpu-priority/1',pid=40,identity=dict(pid=40,creation_filetime=80,live=True),
+            priority_class=0,scope=scope_pin,measuredAt=10.)
+        bundle=dict(selection=selected,proof=proof)
+        self.assertIs(P.validate_gpu_scheduling_proof(bundle,selected,renderer,scope_pin,10.5),bundle)
+        for mutation in (lambda x:x['proof'].update(priority_class=1),lambda x:x['proof']['identity'].update(creation_filetime=81),
+                         lambda x:x['proof'].update(measuredAt=8.),lambda x:x['proof'].update(measuredAt=11.),
+                         lambda x:x['proof'].update(scope={}),lambda x:x['selection'].update(helperSha256='b'*64)):
+            changed=deepcopy(bundle);mutation(changed)
+            with self.subTest(changed=changed),self.assertRaises(RuntimeError):
+                P.validate_gpu_scheduling_proof(changed,selected,renderer,scope_pin,10.5)
+
+    @unittest.skipIf(ARGS.operational_template is None,'Retained operational proposal is an explicitly supplied fixture')
+    def test_actual_standard_template_optin_uses_real_stage_and_envelope_without_release(self):
+        # An in-memory proposal from the actual retained operational template,
+        # not another handwritten envelope. No source/Git qualification or
+        # launch authority is inferred for these uncommitted postimages.
+        template=json.loads(ARGS.operational_template.read_bytes())
+        scope=deepcopy(template['scopeTemplate']);hold=deepcopy(template['holdReplacementFieldsTemplate'])
+        baseline=deepcopy((scope['selection'],scope['limits'],hold['qualificationScope'],hold['sameFilmScope']))
+        actor=ARGS.operational_template.parents[1]/'ordinary-idle-source-1/actor/postimages/actor_same_film_probe.py'
+        helper=POST/'gpu_process_priority.py'
+        def source(path):
+            raw=path.read_bytes();return dict(path=str(path),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+        actor_row,helper_row=source(actor),source(helper)
+        scope['sourcePins']=[row for row in scope['sourcePins'] if Path(row['path']).name not in
+            ('actor_same_film_probe.py','gpu_process_priority.py')]+[actor_row,helper_row]
+        selected=dict(schema='cat-owned-gpu-scheduling/1',priorityClass=0,helperSha256=helper_row['sha256'])
+        for record in (scope,hold):record.update(gpuScheduling=deepcopy(selected),gpuEntryWait=deepcopy(P.IDLE_GPU_ENTRY_WAIT_POLICY))
+        hold['workEnvelope']['allowedWorkers'][0]['sha256']=actor_row['sha256']
+        P.ORIGINAL_DEPTH14.validate_hold(hold,scope,FAST.parents[1])
+        self.assertEqual(P.selected_gpu_scheduling(hold,scope),selected)
+        from work_envelope import WorkEnvelope,WorkEnvelopeError
+        envelope=WorkEnvelope.from_hold(hold)
+        self.assertTrue(envelope.validate_pilot(P.WORKER,actor_row['sha256'],budget=scope['limits']['innerJobBytes'],
+            resident=P.ORIGINAL_DEPTH14.resident_bytes,timeout=300,blender_threads=2,cycles_allocation_log=True))
+        self.assertEqual(baseline,(scope['selection'],scope['limits'],hold['qualificationScope'],hold['sameFilmScope']))
+        stale=deepcopy(hold);stale['workEnvelope']['schema']='cat-adaptive-export-phase-work-envelope/1'
+        with self.assertRaises(WorkEnvelopeError):WorkEnvelope.from_hold(stale)
 
     def test_actor_memory_selector_requires_explicit_tight_marker_and_exact_depth_arm(self):
         self.assertIsNone(P.memory_profile_for_actor({},depth_arm='original'))

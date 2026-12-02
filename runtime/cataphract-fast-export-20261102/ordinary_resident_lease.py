@@ -14,7 +14,7 @@ import time
 
 from raw_float_mode import need, parsed, pin, pinned, publish, read_regular
 import owned_run_native as native
-from ordinary_profiles import profile_for_scope, RESIDENT2, exact
+from ordinary_profiles import profile_for_scope, RESIDENT2, exact, selected_gpu_scheduling, validate_gpu_scheduling_proof
 
 GIB=2**30
 SELECTION=dict(action='lance_walk',maxPhases=2,originalFacingGroups=True,actionReadback=True)
@@ -36,6 +36,8 @@ def outer_limits(value,limits=LIMITS):
 def checked_scope(scope,safety):
     hold=safety.require_released_hold();profile=profile_for_scope(scope)
     keys={'schema','sourceRef','selection','limits','owner','paths','sourcePins','executables','committedSourcePaths'}
+    selected=selected_gpu_scheduling(hold,scope)
+    if selected is not None:keys|={'gpuScheduling','gpuEntryWait'}
     if profile.tight_memory:keys.add('memoryPreset')
     limits=profile.limits
     need(type(scope)is dict and set(scope)==keys
@@ -141,6 +143,18 @@ class OrdinaryResidentLease:
         need(not (self.path.parent/'STOP').exists(),'Owned ordinary STOP requested')
         if deep:checked_scope(self.scope,self.safety);self.source_check()
 
+    def gpu_scheduling_selection(self):
+        # Callable before bind_pilot: Supervisor validates its role in __init__.
+        # Each call renews the same scope/HOLD/helper joins, never activation by
+        # a mutable controller flag or an inherited process priority.
+        return selected_gpu_scheduling(checked_scope(self.scope,self.safety),self.scope)
+
+    def _gpu_proof(self,renderer):
+        selected=self.gpu_scheduling_selection()
+        if selected is None:return None
+        bundle=self._pilot.ordinary_gpu_scheduling_proof()
+        return validate_gpu_scheduling_proof(bundle,selected,renderer,self.descriptor['scope'],time.perf_counter())
+
     def bind_pilot(self,pilot):
         from action_pilot import FiniteBankCapability,ResidentWindow
         import supervise
@@ -185,6 +199,8 @@ class OrdinaryResidentLease:
         ready=dict(schema=self.profile.protocol('ready'),nonce=self.descriptor['nonce'],descriptor=self.descriptor_pin,
             sourceRef=self.scope['sourceRef'],selection=self.profile.selection,controller=self.identity,renderer=identity,
             rendererImage=image,innerJob=job.usage(),preSTART=True)
+        gpu=self._gpu_proof(identity)
+        if gpu is not None:ready['gpuScheduling']=gpu
         publish(self.path.parent/'INNER_READY.json',ready);ready_pin=pin(self.path.parent/'INNER_READY.json')
         deadline=time.perf_counter()+2
         while not (self.path.parent/'OUTER_ADMITTED.json').exists():
@@ -196,6 +212,10 @@ class OrdinaryResidentLease:
              and admitted['ready']==ready_pin and admitted['renderer']==identity and admitted['controller']==self.identity
              and admitted['parent']==self.descriptor['parent'] and admitted['fullMembershipRetained']is True,
              'Exact ordinary independent parent admission required')
+        if gpu is not None:
+            validate_gpu_scheduling_proof(admitted.get('gpuScheduling'),gpu['selection'],identity,
+                self.descriptor['scope'],time.perf_counter())
+        else:need('gpuScheduling' not in admitted,'Default ordinary admission cannot activate GPU scheduling')
         outer_limits(admitted['outerJob'],self.profile.limits);self.ready=True;self.pulse('preSTART',force=True)
 
     def completed_prestart_validation(self):
@@ -220,6 +240,8 @@ class OrdinaryResidentLease:
         self.pulse('preSTART',force=True)
         request=dict(schema=self.profile.protocol('start-request'),nonce=self.descriptor['nonce'],
                      controller=self.identity,renderer=self._child,sequence=self.sequence,measuredAt=time.perf_counter())
+        gpu=self._gpu_proof(self._child)
+        if gpu is not None:request['gpuScheduling']=gpu
         target=self.path.parent/'START_REQUEST.json';publish(target,request);request_pin=pin(target)
         deadline=time.perf_counter()+2
         while not (self.path.parent/'START_ADMITTED.json').exists():
@@ -227,7 +249,9 @@ class OrdinaryResidentLease:
             need(time.perf_counter()<deadline and self._pilot.watchdog.heartbeat()is None,'Final ordinary parent admission expired')
             time.sleep(.025)
         admitted=parsed(read_regular(self.path.parent/'START_ADMITTED.json',16384));self.check(deep=False)
-        need(set(admitted)=={'schema','nonce','request','parent','controller','renderer','measuredAt','gpu','host','outerJob'}
+        keys={'schema','nonce','request','parent','controller','renderer','measuredAt','gpu','host','outerJob'}
+        if gpu is not None:keys.add('gpuScheduling')
+        need(set(admitted)==keys
              and admitted['schema']==self.profile.protocol('start-admitted') and admitted['nonce']==request['nonce']
              and admitted['request']==request_pin and admitted['parent']==self.descriptor['parent']
              and admitted['controller']==self.identity and admitted['renderer']==self._child
@@ -236,6 +260,9 @@ class OrdinaryResidentLease:
              and admitted['gpu']['freeMiB']>=8192 and admitted['host']['availablePhysical']>=self.profile.limits['startupPhysicalBytes']
              and min(admitted['host']['processAvailableCommit'],admitted['host']['systemAvailableCommit'])>=self.profile.limits['startupCommitBytes'],
              'Exact fresh parent host/GPU admission required immediately before START')
+        if gpu is not None:
+            validate_gpu_scheduling_proof(admitted.get('gpuScheduling'),gpu['selection'],self._child,
+                self.descriptor['scope'],time.perf_counter())
         outer_limits(admitted['outerJob'],self.profile.limits)
         need(self._pilot.watchdog.heartbeat()is None,'Final ordinary START watchdog expired')
 

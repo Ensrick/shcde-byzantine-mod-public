@@ -29,7 +29,7 @@ from raw_float_mode import need,parsed,pin,pinned,publish,read_regular
 from ordinary_resident_lease import OrdinaryResidentLease,SELECTION,LIMITS,checked_scope,process_image,inner_limits,outer_limits
 import owned_run_native as native
 import resource_safety as safety
-from ordinary_profiles import profile_for_scope, profile_for_cli, RESIDENT2
+from ordinary_profiles import profile_for_scope, profile_for_cli, RESIDENT2, selected_gpu_scheduling, validate_gpu_scheduling_proof
 # Shared retained-census/conflict/VRAM helpers only. No raw entry, authority,
 # lease, pair controller, selector or one-capture counter is invoked here.
 from raw_float_a0_entry import RetainedOuterMembers,observe_host_conflicts,gpu_sample
@@ -178,6 +178,26 @@ class OrdinaryResidentOwner:
         for row in self.scope['executables']:file_pin_matches(row)
         self.source_check()
 
+    def _gpu_proof(self,handle,renderer,job):
+        """Independent read-only query on the renderer held by our outer Job.
+
+        No PID lookup, setter, inherited priority or serialized handle is used.
+        The existing source/HOLD scope is renewed before loading the fixed helper.
+        """
+        if self.scope.get('gpuScheduling') is None:return None
+        selected=selected_gpu_scheduling(checked_scope(self.scope,safety),self.scope)
+        rows=[row for row in self.scope['sourcePins'] if Path(row['path']).name=='gpu_process_priority.py']
+        row=rows[0];raw=pinned(row,65536)
+        module=getattr(self,'_gpu_priority_module',None)
+        if module is None:
+            module={'__name__':'cat_ordinary_gpu_priority_'+selected['helperSha256'],'__file__':row['path']}
+            exec(compile(raw,row['path'],'exec'),module)
+            self._gpu_priority_module=module
+        observed=module['GpuProcessPriority'](int(handle),renderer['pid'],int(job.handle)).query()
+        proof=dict(observed,scope=self.scope_pin,measuredAt=time.perf_counter())
+        return validate_gpu_scheduling_proof(dict(selection=selected,proof=proof),selected,renderer,
+            self.scope_pin,time.perf_counter())
+
     def source_check(self):
         need(parsed(pinned(self.scope_pin,131072))==self.scope,'Ordinary scope bytes changed')
         checked_scope(self.scope,safety)
@@ -253,27 +273,44 @@ class OrdinaryResidentOwner:
                 proof=next(p for p in current if p.identity==ready['renderer'])
                 need(api.member(proof.handle,job.handle),'Renderer escaped current outer Job')
                 image=process_image(api,proof.handle,self.scope['executables'][1]['path']);need(image==ready['rendererImage'],'Renderer image proof differs')
+                scheduling=self._gpu_proof(proof.handle,ready['renderer'],job)
+                if scheduling is not None:
+                    validate_gpu_scheduling_proof(ready.get('gpuScheduling'),scheduling['selection'],ready['renderer'],
+                        self.scope_pin,time.perf_counter())
+                else:need('gpuScheduling' not in ready,'Default ordinary renderer cannot activate GPU scheduling')
                 fresh_gpu(startup=True);host(api,admission=True,limits=self.profile.limits)
-                publish(arm_root/'OUTER_ADMITTED.json',dict(schema=self.profile.protocol('admitted'),nonce=descriptor['nonce'],
+                admitted=dict(schema=self.profile.protocol('admitted'),nonce=descriptor['nonce'],
                     ready=pin(arm_root/'INNER_READY.json'),renderer=ready['renderer'],controller=child.identity,parent=parent,
-                    outerJob=job.usage(),fullMembershipRetained=True))
+                    outerJob=job.usage(),fullMembershipRetained=True)
+                if scheduling is not None:admitted['gpuScheduling']=self._gpu_proof(proof.handle,ready['renderer'],job)
+                publish(arm_root/'OUTER_ADMITTED.json',admitted)
                 pulse=OrdinaryPulse(api,arm_root,descriptor['nonce'],child.identity,ready['renderer'],time.perf_counter(),self.profile)
             if pulse is not None:pulse.observe()
             else:need(tick-(arm_setup_began if self.profile.diagnostic else began)<60,'Ordinary bounded preSTART setup expired')
             if ready is not None and not start_admitted and (arm_root/'START_REQUEST.json').exists():
                 request=parsed(read_regular(arm_root/'START_REQUEST.json',4096))
                 pulse.observe()  # Child publishes pulse before request and waits without advancing it.
-                need(set(request)=={'schema','nonce','controller','renderer','sequence','measuredAt'}
+                keys={'schema','nonce','controller','renderer','sequence','measuredAt'}
+                selected=self.scope.get('gpuScheduling')
+                if selected is not None:keys.add('gpuScheduling')
+                need(set(request)==keys
                      and request['schema']==self.profile.protocol('start-request') and request['nonce']==descriptor['nonce']
                      and request['controller']==child.identity and request['renderer']==ready['renderer']
                      and type(request['sequence'])is int and request['sequence']>0 and request['sequence']==pulse.sequence
                      and type(request['measuredAt'])in (int,float) and math.isfinite(request['measuredAt'])
                      and 0<=time.perf_counter()-request['measuredAt']<=2,'Exact fresh ordinary final START request required')
+                if selected is not None:
+                    validate_gpu_scheduling_proof(request.get('gpuScheduling'),selected,ready['renderer'],
+                        self.scope_pin,time.perf_counter())
                 self.source_check();gpu=fresh_gpu(startup=True);memory=host(api,admission=True,limits=self.profile.limits)
                 measured=min(gpu['measuredAt'],memory['measuredAt']);need(0<=time.perf_counter()-measured<=1,'Final ordinary admission samples aged')
-                publish(arm_root/'START_ADMITTED.json',dict(schema=self.profile.protocol('start-admitted'),
+                admitted=dict(schema=self.profile.protocol('start-admitted'),
                     nonce=descriptor['nonce'],request=pin(arm_root/'START_REQUEST.json'),parent=parent,controller=child.identity,
-                    renderer=ready['renderer'],measuredAt=measured,gpu=gpu,host=memory,outerJob=job.usage()))
+                    renderer=ready['renderer'],measuredAt=measured,gpu=gpu,host=memory,outerJob=job.usage())
+                if selected is not None:
+                    proof=next(p for p in current if p.identity==ready['renderer'])
+                    admitted['gpuScheduling']=self._gpu_proof(proof.handle,ready['renderer'],job)
+                publish(arm_root/'START_ADMITTED.json',admitted)
                 start_admitted=True
             time.sleep(max(0,.1-(time.perf_counter()-tick)))
         if (arm_root/'CONTROLLER_ERROR.json').exists():

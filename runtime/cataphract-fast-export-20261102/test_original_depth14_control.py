@@ -31,6 +31,23 @@ R = (Path(os.environ['CAT_DEPTH14_SOURCE_ROOT']) if 'CAT_DEPTH14_SOURCE_ROOT' in
 # beside the worker; no neighboring repository path enters production code.
 sys.path.insert(0, os.environ.get('ORDINARY_PROFILES_ROOT', str(HERE)))
 
+# Explicit private fixture dependency; do not rely on sys.path precedence after
+# importing a worker, because its production startup prepends canonical FAST.
+PROFILE_SOURCE_PIN=None
+if 'ORDINARY_PROFILES_ROOT' in os.environ:
+    _profile_path=(Path(os.environ['ORDINARY_PROFILES_ROOT'])/'ordinary_profiles.py').resolve()
+    _profile_size=21316
+    _profile_sha='73464b9217eb81f3c0c99798c24b886a1efa8933b6b25cb991186d89a626647c'
+    with _profile_path.open('rb') as _stream:_profile_raw=_stream.read(_profile_size+1)
+    if len(_profile_raw)!=_profile_size or hashlib.sha256(_profile_raw).hexdigest()!=_profile_sha:
+        raise RuntimeError('Exact private ordinary profile fixture bytes required')
+    _profile_spec=importlib.util.spec_from_file_location('ordinary_profiles',_profile_path)
+    _profile_module=importlib.util.module_from_spec(_profile_spec)
+    sys.modules['ordinary_profiles']=_profile_module
+    exec(compile(_profile_raw,str(_profile_path),'exec'),_profile_module.__dict__)
+    PROFILE_SOURCE_PIN=dict(path=str(_profile_path),bytes=_profile_size,sha256=_profile_sha)
+
+
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -40,6 +57,9 @@ def load(name, path):
 
 
 control = load('actual_original_depth14_control', Path(os.environ.get('CAT_DEPTH14_CONTROL_PATH',str(HERE / 'original_depth14_control.py'))))
+if PROFILE_SOURCE_PIN is not None:
+    assert sys.modules.get('ordinary_profiles') is _profile_module
+    assert Path(_profile_module.__file__).resolve()==_profile_path
 original = load('actual_frozen_packer', R / 'art/cataphract/production/full_variants_20261028/layer_packet.py')
 current = load('actual_current_packer', R / 'runtime/cataphract-fast-export-20261102/native_packet.py')
 decode = load('actual_qualified_decoder', R / 'runtime/cataphract-fast-export-20261102/native_packet_read.py').decode
@@ -359,6 +379,32 @@ class ReturnControls(unittest.TestCase):
                     control._repeat_gpu_entry(lambda where:None,query,{},first)
                 self.assertIs(caught.exception,error)
 
+    def test_31_idle_repeat_requires_local_first_proof_and_fresh_same_renderer_zero(self):
+        gpu=self.gpu_contract();first=self.gpu_sample(util=100);repeat=self.gpu_sample(free=2048,util=100)
+        first['ownedIdleGpu']=dict(identity=dict(pid=123,creation_filetime=456,live=True),priority_class=0)
+        events=[]
+        class Proof:
+            def validate_first(inner,value):
+                events.append(('proof',deepcopy(value)))
+                if value!=first:raise ValueError('wrong first Idle proof')
+                return dict(identity=first['ownedIdleGpu']['identity'],priority_class=0,read_only=True)
+        def query(*,timeout):raise gpu.GpuEntryDeferred('busy-and-low-headroom',repeat,recoverable=True)
+        with patch.dict(sys.modules,{'catalogue_slice_probe':gpu}):
+            with self.assertRaises(ValueError):control._repeat_gpu_entry(lambda where:None,query,{},first)
+            report={};result=control._repeat_gpu_entry(lambda where:None,query,report,first,idle_proof=Proof())
+            self.assertEqual(result,repeat);self.assertEqual(events,[('proof',first)])
+            self.assertEqual(report['gpu_scheduling']['priority_class'],0)
+            self.assertEqual(report['minimum_free_MiB'],2048);self.assertFalse(report['startup_admission'])
+            for changed in (dict(first,freeMiB=8191),dict(first,ownedIdleGpu=dict(priority_class=1))):
+                with self.subTest(changed=changed),self.assertRaises(ValueError):
+                    control._repeat_gpu_entry(lambda where:None,query,{},changed,idle_proof=Proof())
+            class LostPriority:
+                def validate_first(inner,value):raise OSError('explicit own priority changed after contexts')
+            with self.assertRaises(OSError):control._repeat_gpu_entry(lambda where:None,query,{},first,idle_proof=LostPriority())
+            below=dict(repeat,freeMiB=2047)
+            def low(*,timeout):raise gpu.GpuEntryDeferred('busy-and-low-headroom',below,recoverable=True)
+            with self.assertRaises(ValueError):control._repeat_gpu_entry(lambda where:None,low,{},first,idle_proof=Proof())
+
     def test_28_scene_change_during_repeat_query_refuses_before_second_render(self):
         for arm in ('original','current'):
             for changed in ('object','pointer'):
@@ -633,12 +679,12 @@ if __name__ == '__main__':
     args=parser.parse_args()
     suite=(unittest.TestSuite([ReturnControls(args.case)]) if args.case else
            unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls))
-    expected=1 if args.case else 30
+    expected=1 if args.case else 31
     # Fixed registered cases protect this finite diagnostic recipe from
     # a vacuous zero-test success. This is fixture admission, not a public API count.
     if suite.countTestCases() != expected: raise SystemExit('Unexpected finite return-control population')
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     print(json.dumps(dict(testsRun=result.testsRun, failed=len(result.failures)+len(result.errors),
-        actualProductionPackersAndDecoder=True, nativeFilmMethodsExecuted=False,
+        actualProductionPackersAndDecoder=True, nativeFilmMethodsExecuted=False,shared_profile=PROFILE_SOURCE_PIN,
         retirementOrEngineQualified=False)))
     raise SystemExit(0 if result.wasSuccessful() and result.testsRun == expected else 1)

@@ -165,16 +165,18 @@ class LeaseTests(unittest.TestCase):
     def peer_publish(self,path,value):
         REAL_PUBLISH(path,value)
         if Path(path).name == 'INNER_READY.json' and self.send_pre_ack:
-            ack = dict(schema='cat-ordinary-resident-admitted/1',nonce=value['nonce'],ready=LEASE.pin(path),
+            ack = dict(schema=LEASE.profile_for_scope(self.scope).protocol('admitted'),nonce=value['nonce'],ready=LEASE.pin(path),
                 renderer=value['renderer'],controller=value['controller'],parent=self.descriptor['parent'],
                 outerJob=deepcopy(OUTER),fullMembershipRetained=True)
+            if 'gpuScheduling' in value:ack['gpuScheduling']=deepcopy(value['gpuScheduling'])
             if self.pre_ack_change: self.pre_ack_change(ack)
             REAL_PUBLISH(self.root/'OUTER_ADMITTED.json',ack)
         if Path(path).name == 'START_REQUEST.json' and self.send_final_ack:
-            ack = dict(schema='cat-ordinary-resident-start-admitted/1',nonce=value['nonce'],request=LEASE.pin(path),
+            ack = dict(schema=LEASE.profile_for_scope(self.scope).protocol('start-admitted'),nonce=value['nonce'],request=LEASE.pin(path),
                 parent=self.descriptor['parent'],controller=value['controller'],renderer=value['renderer'],
                 measuredAt=self.clock.now,gpu=dict(freeMiB=8192),host=dict(availablePhysical=9*GIB,
                     processAvailableCommit=47*GIB//4,systemAvailableCommit=47*GIB//4),outerJob=deepcopy(OUTER))
+            if 'gpuScheduling' in value:ack['gpuScheduling']=deepcopy(value['gpuScheduling'])
             if self.final_ack_change: self.final_ack_change(ack)
             REAL_PUBLISH(self.root/'START_ADMITTED.json',ack)
 
@@ -184,6 +186,15 @@ class LeaseTests(unittest.TestCase):
         return result
 
     def pilot(self):
+        if self.scope['schema']==sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14.scope_schema:
+            profile=sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14
+            paths=profile.arm_paths(self.scope['paths'],'original');p=object.__new__(supervise.PilotSupervisor)
+            for key,value in dict(bank_capability=None,raw_guardian=None,raw_a0_authority=None,_raw_initial_request=None,
+                    adaptive_memory=True,budget=6*GIB,resident=4*GIB,timeout=300,blender_threads=2,cycles_allocation_log=True,
+                    run=paths['out'].parent,worker=FAST/Path(profile.worker).name,
+                    args=list(profile.worker_args(paths,'f'*40,'original')),ordinary_guardian=None,_adaptive_started=False,
+                    watchdog=NS(check=lambda:None,heartbeat=lambda:None),ordinary_gpu_scheduling_proof=self.idle_bundle).items():setattr(p,key,value)
+            return p
         paths = {k:Path(v) for k,v in self.scope['paths'].items()}
         cap = FiniteBankCapability(paths['out'].parent,**paths,source_ref='f'*40,action='lance_walk',max_phases=2,
             resident_window=ResidentWindow('lance_walk',2),action_readback=True,cooperative_memory=True,original_facing_groups=True)
@@ -205,6 +216,60 @@ class LeaseTests(unittest.TestCase):
 
     def rewrite_descriptor(self):
         self.descriptor_path.write_text(json.dumps(self.descriptor),encoding='utf-8')
+
+    def select_idle(self):
+        profile=sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14
+        gpu_path=(POST if (POST/'gpu_process_priority.py').is_file() else FAST)/'gpu_process_priority.py'
+        selected=dict(schema='cat-owned-gpu-scheduling/1',priorityClass=0,helperSha256=LEASE.pin(gpu_path)['sha256'])
+        self.scope.update(schema=profile.scope_schema,selection=profile.selection,
+            gpuScheduling=selected,gpuEntryWait=deepcopy(sys.modules['ordinary_profiles'].IDLE_GPU_ENTRY_WAIT_POLICY))
+        self.scope['owner'].update(schema=profile.owner_schema,profile=LEASE.pin(sys.modules['ordinary_profiles'].__file__))
+        self.scope['sourcePins']=[row for row in self.scope['sourcePins'] if Path(row['path']).name!='action_export.py']
+        self.scope['sourcePins']+=[LEASE.pin(FAST/'actor_same_film_probe.py'),LEASE.pin(gpu_path)]
+        self.scope['paths']={'python':str(Path(sys.executable).resolve())}
+        for arm in profile.arms:
+            self.scope['paths'][arm+'Out']=str(self.root/arm/'numeric')
+            self.scope['paths'][arm+'Scratch']=str(self.root/arm/'scratch')
+        for key in ('originalFacingGroups','actionReadback','residentWindow','ordinaryResidentOwner'):self.hold.pop(key)
+        self.hold.update(ordinaryDiagnosticOwner=deepcopy(self.scope['owner']),originalDepth14=True,
+            qualificationScope=profile.qualification,sameFilmScope=profile.films,
+            originalDepth14Reference=dict(path=str(Path(LEASE.__file__).resolve().parents[2]/sys.modules['ordinary_profiles'].REFERENCE_RELATIVE),
+                bytes=sys.modules['ordinary_profiles'].REFERENCE_BYTES,sha256=sys.modules['ordinary_profiles'].REFERENCE_SHA),
+            gpuScheduling=deepcopy(selected),gpuEntryWait=deepcopy(self.scope['gpuEntryWait']))
+        self.safety.load_work_envelope=lambda hold:NS(validate_pilot=lambda worker,digest,**kw:self.envelope_calls.append((worker,digest)))
+        self.scope_path.write_text(json.dumps(self.scope),encoding='utf8')
+        self.descriptor.update(schema=profile.protocol('parent'),selection=profile.selection,
+            scope=LEASE.pin(self.scope_path),arm='original',workerDeadline=self.clock.now+300)
+        self.rewrite_descriptor()
+
+    def idle_bundle(self):
+        return dict(selection=deepcopy(self.hold['gpuScheduling']),proof=dict(schema='cat-owned-process-gpu-priority/1',
+            pid=424242,identity=dict(pid=424242,creation_filetime=333,live=True),priority_class=0,
+            scope=LEASE.pin(self.scope_path),measuredAt=self.clock.now))
+
+    def test_real_idle_scope_and_prestart_chain_keep_same_renderer_and_cpu_limits(self):
+        self.select_idle();self.assertIs(LEASE.checked_scope(self.scope,self.safety),self.hold)
+        lease,pilot=self.ready();lease.completed_prestart_validation();lease.authorize_start()
+        self.assertEqual(lease.gpu_scheduling_selection(),self.hold['gpuScheduling'])
+        self.assertEqual(LEASE.parsed(LEASE.read_regular(self.root/'INNER_READY.json',16384))['gpuScheduling']['proof']['identity'],
+            dict(pid=424242,creation_filetime=333,live=True))
+        self.assertEqual(LEASE.parsed(LEASE.read_regular(self.root/'START_REQUEST.json',4096))['gpuScheduling']['selection']['priorityClass'],0)
+        self.assertEqual(INNER['priorityClass'],0x4000)
+
+    def test_idle_parent_wrong_stale_or_missing_gpu_proof_refuses_before_start(self):
+        for mutation in (lambda ack:ack.pop('gpuScheduling'),
+                         lambda ack:ack['gpuScheduling']['proof']['identity'].update(creation_filetime=334),
+                         lambda ack:ack['gpuScheduling']['proof'].update(priority_class=1),
+                         lambda ack:ack['gpuScheduling']['proof'].update(measuredAt=90)):
+            with self.subTest(mutation=mutation):
+                # Each final admission is one-shot; remove only fixture-owned files.
+                for name in ('INNER_READY.json','OUTER_ADMITTED.json','INNER_PULSE.json','START_REQUEST.json','START_ADMITTED.json'):
+                    (self.root/name).unlink(missing_ok=True)
+                if 'gpuScheduling' not in self.scope:self.select_idle()
+                self.final_ack_change=mutation
+                lease,pilot=self.ready();lease.completed_prestart_validation()
+                with self.assertRaises(RuntimeError):lease.authorize_start()
+                self.assertFalse((pilot.run/'START').exists())
 
     def test_exact_scope_uses_real_pins_and_envelope_contract(self):
         self.assertIs(LEASE.checked_scope(self.scope,self.safety),self.hold)

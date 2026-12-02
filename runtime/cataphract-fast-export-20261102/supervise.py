@@ -138,6 +138,7 @@ class PilotSupervisor:
         self._gpu_module = self._gpu_source_identity = self._gpu_process = None
         self._gpu_selection_checked = False
         self._gpu_record = None
+        self._gpu_ordinary_binding = None
         self._adaptive_child = self._adaptive_job = None
         self._adaptive_started = False
         self._adaptive_request = self._adaptive_requested_at = self._adaptive_decision = None
@@ -321,9 +322,19 @@ class PilotSupervisor:
             raise ValueError('GPU scheduling cannot activate after the session selected OFF')
         if (type(value) is not dict or set(value) != {'schema', 'priorityClass', 'helperSha256'}
                 or value.get('schema') != 'cat-owned-gpu-scheduling/1'
-                or type(value.get('priorityClass')) is not int or value['priorityClass'] != 1
+                or type(value.get('priorityClass')) is not int or value['priorityClass'] not in (0, 1)
                 or not authority.profile.gpu_scope or authority.worker_runtime != 'blender'):
-            raise ValueError('Exact below-normal GPU scheduling for a scoped Blender role required')
+            raise ValueError('Exact owned GPU scheduling for a scoped Blender role required')
+        if value['priorityClass'] == 0:
+            from ordinary_resident_lease import OrdinaryResidentLease
+            guardian = getattr(self, 'ordinary_guardian', None)
+            if (type(guardian) is not OrdinaryResidentLease
+                    or self.raw_guardian is not None or self.raw_a0_authority is not None
+                    or guardian.gpu_scheduling_selection() != value):
+                raise ValueError('Idle GPU scheduling requires the exact matching ordinary scope and lease')
+            binding = getattr(self, '_gpu_ordinary_binding', None)
+            if binding is not None and (binding[0] is not guardian or binding[1] != guardian.descriptor['scope']):
+                raise ValueError('Ordinary Idle lease or frozen scope changed')
         expected = value['helperSha256']
         if type(expected) is not str or len(expected) != 64 or any(c not in '0123456789abcdef' for c in expected):
             raise ValueError('Exact GPU scheduling helper SHA required')
@@ -340,16 +351,19 @@ class PilotSupervisor:
                 support.importlib.util.spec_from_file_location(name, GPU_PRIORITY_PATH))
             exec(compile(raw, str(GPU_PRIORITY_PATH), 'exec'), module.__dict__)
             self._gpu_module, self._gpu_source_identity = module, identity
+            if value['priorityClass'] == 0:
+                self._gpu_ordinary_binding = (guardian, dict(guardian.descriptor['scope']))
             self._gpu_selection_checked = True
-            self._gpu_record = dict(requiredPriorityClass=1, helperSha256=expected,
+            self._gpu_record = dict(requiredPriorityClass=value['priorityClass'], helperSha256=expected,
                 beforeStartSet=None, lastReadback=None, verifiedReadbacks=0, postExitQueryError=None,
                 scope='Owned child GPU process scheduling only; no VRAM or desktop-latency guarantee')
 
     def _start_gpu_scheduling(self, child, job):
         if self._gpu_module is None: return
         self._gpu_process = self._gpu_module.GpuProcessPriority(int(child._handle), child.pid, int(job.handle))
-        proof = self._gpu_process.set_below_normal()
-        if type(proof) is not dict or type(proof.get('priority_class')) is not int or proof['priority_class'] != 1:
+        required = self._gpu_source_identity[1]
+        proof = self._gpu_process.set_idle() if required == 0 else self._gpu_process.set_below_normal()
+        if type(proof) is not dict or type(proof.get('priority_class')) is not int or proof['priority_class'] != required:
             raise RuntimeError('Owned GPU process priority set/readback failed')
         self._gpu_record.update(beforeStartSet=proof, lastReadback=proof)
 
@@ -362,10 +376,58 @@ class PilotSupervisor:
                 self._gpu_record['postExitQueryError'] = repr(error)
                 return
             raise
-        if type(proof) is not dict or type(proof.get('priority_class')) is not int or proof['priority_class'] != 1:
+        if (type(proof) is not dict or type(proof.get('priority_class')) is not int
+                or proof['priority_class'] != self._gpu_source_identity[1]):
             raise RuntimeError('Owned GPU process priority changed or is unsupported')
         self._gpu_record['lastReadback'] = proof
         self._gpu_record['verifiedReadbacks'] += 1
+
+    def ordinary_gpu_scheduling_proof(self):
+        """Fresh selected-only readback for the ordinary READY/START chain.
+
+        The same retained child and inner Job are queried; serialized handles
+        are evidence, never authority for another process. The lease rechecks
+        the paired immutable scope/HOLD/helper selection before each proof.
+        Default and legacy BelowNormal sessions return None without querying.
+        """
+        if self._gpu_source_identity is None or self._gpu_source_identity[1] != 0:
+            return None
+        from ordinary_resident_lease import OrdinaryResidentLease
+        guardian = getattr(self, 'ordinary_guardian', None)
+        binding = getattr(self, '_gpu_ordinary_binding', None)
+        if (type(guardian) is not OrdinaryResidentLease or binding is None
+                or binding[0] is not guardian or binding[1] != guardian.descriptor['scope']
+                or self.raw_guardian is not None or self.raw_a0_authority is not None):
+            raise ValueError('Selected Idle scheduling lost its exact ordinary lease')
+        selection = guardian.gpu_scheduling_selection()
+        if (type(selection) is not dict or set(selection) != {'schema', 'priorityClass', 'helperSha256'}
+                or (selection['schema'], selection['priorityClass'], selection['helperSha256']) != self._gpu_source_identity
+                or type(selection['priorityClass']) is not int):
+            raise ValueError('Ordinary Idle scheduling authority changed')
+        child = getattr(self, '_gpu_child', None)
+        owned = self._gpu_process
+        if (child is None or child.poll() is not None or owned is None
+                or owned.process != int(child._handle) or owned.pid != child.pid):
+            raise ValueError('One live retained ordinary renderer is required for Idle proof')
+        self._check_gpu_scheduling(child)
+        if child.poll() is not None:
+            raise ValueError('Exited ordinary renderer grants no Idle START proof')
+        last = self._gpu_record['lastReadback']
+        identity = last.get('identity') if type(last) is dict else None
+        if (type(identity) is not dict or set(identity) != {'pid', 'creation_filetime', 'live'}
+                or type(identity['pid']) is not int or identity['pid'] != child.pid
+                or type(identity['creation_filetime']) is not int or identity['creation_filetime'] <= 0
+                or identity['live'] is not True or identity != owned.identity
+                or type(last.get('pid')) is not int or last['pid'] != child.pid
+                or type(last.get('process_handle')) is not int or last['process_handle'] != owned.process
+                or type(last.get('job_handle')) is not int or last['job_handle'] != owned.job):
+            raise ValueError('Ordinary Idle proof belongs to a different child or Job')
+        measured = self.clock()
+        if type(measured) not in (int, float) or not math.isfinite(measured):
+            raise ValueError('Finite monotonic ordinary Idle proof time required')
+        proof = dict(last, identity=dict(identity), measuredAt=measured,
+                     scope=dict(binding[1]))
+        return dict(selection=dict(selection), proof=proof)
 
     def _validate_adaptive_authority(self, hold, authority, worker_sha256):
         """Only fixed reviewed adaptive controls or typed cooperative export."""
@@ -980,6 +1042,10 @@ class PilotSupervisor:
             pending = self.run/'START.pending'
             if self.raw_a0_authority is not None:self.raw_a0_authority.consume('START')
             if getattr(self,'ordinary_guardian',None) is not None:self.ordinary_guardian.authorize_start()
+            if getattr(self, '_gpu_source_identity', None) is not None and self._gpu_source_identity[1] == 0:
+                selected = self.ordinary_gpu_scheduling_proof()
+                payload['gpuScheduling'] = selected['selection']
+                payload['gpuSchedulingProof'] = selected['proof']
             with pending.open('x', encoding='utf-8') as start:
                 json.dump(payload, start); start.flush(); os.fsync(start.fileno())
             # Windows rename publishes complete contents and refuses an existing destination.

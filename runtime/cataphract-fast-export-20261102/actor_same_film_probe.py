@@ -69,14 +69,22 @@ def acknowledge_result(gate,result):
     return False
 
 
-def validate_gpu_entry_wait_policy(hold):
+def validate_gpu_entry_wait_policy(hold, *, keeper14=False, depth_arm=None):
     value=hold.get('gpuEntryWait')
+    selected=hold.get('gpuScheduling')
+    if (type(selected)is dict and selected.get('priorityClass')==0
+            or type(value)is dict and value.get('mode')=='owned-idle'):
+        from ordinary_profiles import selected_gpu_scheduling
+        need(depth_arm in ('original','current') and keeper14 is False,
+            'Idle GPU entry requires an explicit standard original-depth14 arm')
+        need(selected_gpu_scheduling(hold)is not None,'Exact selected Idle GPU entry required')
+        return
     need(type(value)is dict and value.keys()==GPU_ENTRY_WAIT_POLICY.keys()
         and all(type(value[key])is type(expected)and value[key]==expected
                 for key,expected in GPU_ENTRY_WAIT_POLICY.items()),'Exact bounded GPU entry wait permit required')
 
 
-def wait_gpu_entry(check,query,report,*,clock=time.monotonic,sleep=time.sleep):
+def wait_gpu_entry(check,query,report,*,clock=time.monotonic,sleep=time.sleep,idle_proof=None):
     """One initial query or finite recovery; no render, allocation or poll writes."""
     from catalogue_slice_probe import GpuEntryDeferred
     began=clock();deadline=began+20.;next_query=began;streak=0;waiting=False;executable=None;last_sample={}
@@ -110,9 +118,17 @@ def wait_gpu_entry(check,query,report,*,clock=time.monotonic,sleep=time.sleep):
             raise GpuEntryDeferred('GPU-query-identity-changed-between-observations',sample)
         check('after_gpu_entry_query')
         if clock()>=deadline:break
-        if failure is None:
+        accepted=failure is None
+        if idle_proof is not None:
+            need(0<=clock()-now<=1.,'Selected Idle GPU observation aged before admission')
+            accepted=idle_proof.admits(sample,failure)
+        if accepted:
             streak+=1
             if not waiting or streak>=2:
+                if idle_proof is not None:
+                    sample=idle_proof.first_admission(sample)
+                    need(0<=clock()-now<=1.,'Selected Idle GPU observation aged during priority proof')
+                    report['gpu_scheduling']=sample['ownedIdleGpu']
                 report.update(state='admitted',seconds=clock()-began,consecutive_passes=streak)
                 return sample
         else:waiting=True;streak=0
@@ -122,6 +138,122 @@ def wait_gpu_entry(check,query,report,*,clock=time.monotonic,sleep=time.sleep):
     report.update(state='deferred',seconds=clock()-began,consecutive_passes=streak)
     raise GpuEntryDeferred('bounded-GPU-entry-recovery-wait-exhausted',last_sample,
         recoverable=True,wait_exhausted=True)
+
+
+class OwnedIdleGpuProof:
+    """Read-only proof for this explicitly selected ordinary renderer.
+
+    The parent owns setting priority and the retained Job handles. This actor
+    uses only its current-process pseudo-handle, renews the pinned scope, and
+    never treats serialized handles or priority inheritance as authority.
+    A first-film receipt belongs to this instance; it cannot authorize a new
+    scene or replace the caller's guarded same-scene repeat checks.
+    """
+    def __init__(self,hold,start_token,*,depth_arm,api=None,clock=time.perf_counter):
+        from ordinary_profiles import selected_gpu_scheduling,exact
+        from raw_float_mode import pinned,read_regular
+        self.selection=selected_gpu_scheduling(hold)
+        need(self.selection is not None and depth_arm in ('original','current'),
+            'Explicit standard depth arm required for Idle self-readback')
+        token=json.loads(pinned(start_token,16384)) if type(start_token)is dict else json.loads(read_regular(start_token,16384))
+        need(token.get('pid')==os.getpid() and type(token.get('pid'))is int
+            and type(token.get('supervisorPid'))is int and token['supervisorPid']==os.getppid()
+            and exact(token.get('gpuScheduling'),self.selection),'START must bind this renderer and exact Idle selection')
+        proof=token.get('gpuSchedulingProof')
+        keys={'schema','pid','process_handle','job_handle','identity','priority_class','native_api','scope','measuredAt'}
+        need(type(proof)is dict and set(proof)==keys
+            and proof.get('schema')=='cat-owned-process-gpu-priority/1'
+            and proof.get('native_api')=='D3DKMTSet/GetProcessSchedulingPriorityClass'
+            and type(proof.get('pid'))is int and proof['pid']==os.getpid()
+            and type(proof.get('priority_class'))is int and proof['priority_class']==0,
+            'START requires the actual retained renderer Idle proof')
+        self.clock=clock;self.scope_pin=json.loads(json.dumps(proof['scope'],allow_nan=False))
+        self.scope=json.loads(pinned(self.scope_pin,131072))
+        need(selected_gpu_scheduling(hold,self.scope)==self.selection
+            and self.scope['owner']==hold['ordinaryDiagnosticOwner']
+            and self.scope['sourceRef']==hold.get('authoritySource')==hold.get('runtimeSourceRef')==hold.get('actorSourceRef'),
+            'START scope must match this actor HOLD and committed source')
+        helper=FAST/'gpu_process_priority.py'
+        need(file_sha(helper)==self.selection['helperSha256'],'Selected GPU helper bytes changed before import')
+        import gpu_process_priority as priority
+        need(Path(priority.__file__).resolve()==helper.resolve(),'Exact selected GPU-priority helper module required')
+        self.api=priority.NativeApi() if api is None else api
+        self.handle=self.api.k.GetCurrentProcess()
+        self.identity=self.api.identity(self.handle)
+        need(type(proof.get('identity'))is dict and exact(proof['identity'],self.identity)
+            and self.identity.get('pid')==os.getpid() and self.identity.get('live')is True
+            and type(self.identity.get('creation_filetime'))is int and self.identity['creation_filetime']>0,
+            'START priority proof must identify this live renderer creation')
+        measured=proof.get('measuredAt')
+        need(type(measured)in(int,float) and math.isfinite(measured) and 0<=clock()-measured<=1.,
+            'START GPU-priority proof is stale or invalid')
+        self.admission=None
+        self.record=dict(readbacks=0,last=None,scope=self.scope_pin,
+            limitation='Process setting only; CUDA/OptiX scheduling and desktop latency remain unqualified')
+        self.readback('post_START')
+
+    def readback(self,where):
+        from raw_float_mode import pinned
+        began=self.clock()
+        need(json.loads(pinned(self.scope_pin,131072))==self.scope,'Selected Idle scope changed')
+        before=self.api.identity(self.handle);value=self.api.query(self.handle);after=self.api.identity(self.handle)
+        need(before==after==self.identity and type(value)is int and value==0,
+            'Own renderer GPU priority or creation identity changed')
+        ended=self.clock()
+        need(0<=ended-began<=1.,'Own GPU-priority readback exceeded freshness bound')
+        row=dict(selection=dict(self.selection),identity=dict(self.identity),priority_class=value,
+            measuredAt=ended,scope=dict(self.scope_pin),read_only=True)
+        self.record.update(readbacks=self.record['readbacks']+1,last=dict(where=where,proof=row))
+        return row
+
+    def admits(self,sample,failure):
+        """Only the existing sampler's fully validated busy observation relaxes15."""
+        from catalogue_slice_probe import GPU_NAME,SMI_PATH
+        need(type(sample)is dict and sample.get('name')==GPU_NAME
+            and all(type(sample.get(k))is int for k in ('totalMiB','freeMiB','utilizationPercent'))
+            and 0<sample['totalMiB'] and 0<=sample['freeMiB']<=sample['totalMiB'] and 0<=sample['utilizationPercent']<=100
+            and type(sample.get('seconds'))in(int,float) and math.isfinite(sample['seconds']) and 0<=sample['seconds']<=1.,
+            'Selected Idle admission requires coherent bounded GPU counters')
+        executable=sample.get('executable')
+        need(type(executable)is dict and set(executable)=={'path','bytes','sha256'}
+            and executable['path']==str(SMI_PATH) and type(executable['bytes'])is int and executable['bytes']>0
+            and type(executable['sha256'])is str and re.fullmatch('[0-9a-f]{64}',executable['sha256'])is not None,
+            'Selected Idle admission requires the authenticated query executable')
+        if failure is not None:
+            need(failure.wait_exhausted is False and failure.recoverable is True
+                and failure.reason in ('GPU-busy','busy-and-low-headroom','insufficient-VRAM-headroom'),
+                'Unknown GPU entry rejection cannot authorize Idle work')
+            expected=('busy-and-low-headroom' if sample['freeMiB']<8192 and sample['utilizationPercent']>15 else
+                'insufficient-VRAM-headroom' if sample['freeMiB']<8192 else 'GPU-busy' if sample['utilizationPercent']>15 else None)
+            need(failure.reason==expected,'GPU rejection reason does not match validated counters')
+            if failure.reason!='GPU-busy':return False
+        else:
+            need(sample['utilizationPercent']<=15,'Busy admission requires the actual recoverable predicate rejection')
+        need(sample['freeMiB']>=8192,'Selected Idle admission requires the startup8GiB VRAM floor')
+        self.readback('gpu_entry_admission')
+        return True
+
+    def first_admission(self,sample):
+        need(self.admission is None,'One first-film Idle admission per renderer')
+        value=json.loads(json.dumps(sample,allow_nan=False))
+        value['ownedIdleGpu']=self.readback('first_film_admitted')
+        self.admission=json.loads(json.dumps(value,allow_nan=False))
+        return value
+
+    def validate_first(self,first):
+        from ordinary_profiles import exact
+        need(self.admission is not None and exact(first,self.admission),
+            'Resident repeat requires this renderer first-film Idle admission')
+        need(first['ownedIdleGpu']['selection']==self.selection
+            and first['ownedIdleGpu']['identity']==self.identity,'First-film Idle proof identity changed')
+        return self.readback('resident_repeat_admission')
+
+
+def idle_gpu_proof(hold,start_token,*,depth_arm):
+    """Default roles add no native calls; only the closed opt-in loads helpers."""
+    selected=hold.get('gpuScheduling')
+    if type(selected)is not dict or selected.get('priorityClass')!=0:return None
+    return OwnedIdleGpuProof(hold,start_token,depth_arm=depth_arm)
 
 
 def record_gpu_entry_deferral(error,result):
@@ -189,7 +321,7 @@ def authorize(*, keeper14=False, depth_arm=None):
         from original_depth14_control import REFERENCE_RELATIVE, REFERENCE_BYTES, REFERENCE_SHA256
         need(hold.get('originalDepth14Reference')==dict(path=str(ROOT/REFERENCE_RELATIVE),
             bytes=REFERENCE_BYTES,sha256=REFERENCE_SHA256), 'Exact original-depth reference association required')
-    validate_gpu_entry_wait_policy(hold)
+    validate_gpu_entry_wait_policy(hold,keeper14=keeper14,depth_arm=depth_arm)
     need(type(hold.get('cyclesConcurrentStatesFactor'))is str and hold['cyclesConcurrentStatesFactor']=='0.25'
         and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')=='0.25', 'Exact child-only quarter-state factor required')
     need(Path(__file__).resolve()==ROOT/WORKER, 'Published exact same-film worker required')
@@ -476,6 +608,7 @@ def main(argv=None):
     args=parse(argv if argv is not None else sys.argv[sys.argv.index('--')+1:]);authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)
     from material_probe import await_start
     await_start(args.start_token);authority=authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)
+    idle=idle_gpu_proof(authority,args.start_token,depth_arm=args.depth_arm)
     job_budget,resident_estimate=memory_budget(authority,keeper14=args.keeper14,depth_arm=args.depth_arm)
     began=time.monotonic()
     if argv is None:
@@ -507,6 +640,7 @@ def main(argv=None):
         own.extend(FAST/name for name in ('keeper14_control.py','camera_geometry_keeper.py','original_facing_group.py','raw_float_mode.py','ordinary_profiles.py'))
     if args.depth_arm is not None:
         own.extend(FAST/name for name in ('original_depth14_control.py','original_facing_group.py','raw_float_mode.py','ordinary_profiles.py'))
+    if idle is not None:own.append(FAST/'gpu_process_priority.py')  # Depth roles already pin ordinary_profiles.
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
     execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
     need(CACHE.is_file()and CACHE.stat().st_size==3157905 and sha(CACHE)==CACHE_SHA,'Fixed current prepared cache required')
@@ -514,6 +648,7 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
+    if idle is not None:result['gpu_scheduling']=idle.record
     if 'ordinaryMemoryPreset' in authority:
         result['ordinary_memory_preset']=authority['ordinaryMemoryPreset']
         result['memory_budget']=dict(jobBytes=job_budget,residentEstimateBytes=resident_estimate)
@@ -528,6 +663,7 @@ def main(argv=None):
         need(authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)==authority,'Same-film authority changed')
         role.check_runtime()
         gate.poll(where)
+        if idle is not None:idle.readback(where)
         return True
     def verify_sources(where):
         execution.verify(where)
@@ -596,7 +732,7 @@ def main(argv=None):
             original=run_original(item,prepared,native_scratch,np,bpy,cycles,out,
                 check=check,verify_sources=verify_sources,reference=reference,recipe=recipe,
                 metadata=metadata,progress=progress,stage=stage,gpu_check=gpu_entry_check,
-                report=result,target_getters=target_getters)
+                report=result,target_getters=target_getters,**({} if idle is None else dict(idle_proof=idle)))
             need(type(original)is dict and original.get('numeric_observation_complete')is True
                 and original.get('worker_retirement_required')is True
                 and type(original.get('actual_bpy_jobs'))is int and original['actual_bpy_jobs']==2
@@ -642,7 +778,7 @@ def main(argv=None):
                 from keeper14_control import run_film as selected_run
             if args.depth_arm=='current':
                 from original_depth14_control import run_current as selected_run
-            result.update(selected_run(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result))
+            result.update(selected_run(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result,**({} if idle is None else dict(idle_proof=idle))))
         with(out.parent/'stderr.log').open('rb')as stream:raw=stream.read(LOG_BUDGET+1)
         need(len(raw)<=LOG_BUDGET,'Bounded native log required')
         if args.depth_arm is not None:

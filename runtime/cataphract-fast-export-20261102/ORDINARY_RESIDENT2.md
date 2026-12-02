@@ -85,9 +85,44 @@ check the selected actual cap. Reuse the established materialize/launch/restore
 workflow; preserve Ready9 and the original active HOLD. Source adoption is not a
 HOLD release or evidence that the renderer fits.
 
+## Explicit background GPU scheduling
+
+The standard `original-depth14` role has a separate opt-in scheduling contract.
+Its scope and released HOLD must contain the same `gpuScheduling` record with
+schema `cat-owned-gpu-scheduling/1`, integer `priorityClass: 0` and the authenticated
+`gpu_process_priority.py` hash, plus the exact paired `gpuEntryWait` policy exported
+by [ordinary_profiles.py](ordinary_profiles.py). The known film, source, memory and
+deadline selections remain unchanged. Missing selection preserves strict admission;
+legacy BelowNormal1, Raw, resident2, keeper and tight3 roles do not inherit Idle0.
+
+The existing Supervisor applies Idle only to its actual retained Blender child,
+after Job assignment and before the ordinary READY/START chain. The independent
+outer owner queries that same creation identity through its retained handle.
+Selected START binds the scope, helper and fresh proof; the actor independently
+queries its own class before assets and through the existing native/render guards.
+Changed identity, membership, authority, failed API status or wrong readback refuses
+START or cancels only the owned Job. CPU BelowNormal `0x4000` is a separate domain.
+
+Prelaunch admission can verify only declared Idle intent and host/VRAM headroom:
+no renderer exists yet. For this explicit mode, authenticated GPU-busy observations
+do not require a utilization percentage cutoff. The actual retained-child Idle0
+set/readbacks remain mandatory before controlled work. Startup 8192 MiB and live
+2048 MiB free VRAM, physical/commit floors, Job caps, conflict checks, two CPU cores,
+source proof, pulses and aggregate deadlines remain in force. Malformed, stale,
+unknown and low-headroom observations do not gain a fallback. The ordinary strict
+sampler/waiter stays the default; no other role's utilization policy changes.
+
+Windows accepting a process class does not cap memory or utilization and does not
+prove CUDA/OptiX preemption latency or desktop responsiveness. HAGS and the driver
+affect scheduling. Bounded real-render and desktop-composition timing evidence is
+required before activating this experimental mode; pure fixtures and the small
+owned-child API probe are not that qualification. No global setting or foreign
+process priority is changed. The resource-safety HOLD and normal release gates
+continue to apply.
+
 ## Paired-film GPU continuation
 
-The first film in each separate depth arm (O and C) retains the existing strict
+By default the first film in each separate depth arm (O and C) retains the existing strict
 8192 MiB free / at most 15 percent utilization startup check and bounded recovery.
 Only its verified same-scene repeat (O2 or C2) uses one fresh continuation
 observation against the existing 2048 MiB live floor. The prior film must have

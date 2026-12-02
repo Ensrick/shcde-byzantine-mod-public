@@ -8,6 +8,7 @@ existing lease, Supervisor and original outer Job owner.
 """
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
 import re
 
@@ -123,6 +124,7 @@ class OrdinaryProfile:
              'One diagnostic workload only; mixed diagnostic selectors refuse')
         reference = dict(path=str(Path(root) / REFERENCE_RELATIVE), bytes=REFERENCE_BYTES, sha256=REFERENCE_SHA)
         need(exact(hold.get(selected + 'Reference'), reference), 'Authenticated historical reference association required')
+        selected_gpu_scheduling(hold, scope)
 
     def worker_args(self, paths, source_ref, arm='single'):
         need(self.diagnostic, 'Resident argv belongs to FiniteBankCapability')
@@ -236,6 +238,82 @@ ORIGINAL_DEPTH14_TIGHT3 = _frozen('original-depth14-tight3',
         limits=_tight_limits,estimatedResidentBytes=7*GIB//2))
 del _tight_limits
 PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3)
+
+# This is one closed scheduling experiment, not a utilization or budget knob.
+# The default strict entry policy remains in the existing actor. Returning a
+# detached record prevents a caller from mutating the policy used for validation.
+_IDLE_GPU_ENTRY_JSON = json.dumps(dict(mode='owned-idle',maximumWaitSeconds=20,intervalSeconds=1,
+    maximumQuerySeconds=1,cooperativeCheckSeconds=.25,minimumFreeMiB=8192,
+    consecutivePassesAfterDefer=2,requiredPriorityClass=0),sort_keys=True,separators=(',',':'))
+IDLE_GPU_ENTRY_WAIT_POLICY = json.loads(_IDLE_GPU_ENTRY_JSON)
+
+
+def selected_gpu_scheduling(hold, scope=None):
+    """Return the exact opt-in selection; this pure check grants no authority.
+
+    Only the standard paired depth diagnostic may opt in. Scope and HOLD must
+    agree, and the committed source closure must contain the selected helper.
+    Legacy BelowNormal1 and absent scheduling retain their existing behavior;
+    neither a prelaunch selection nor a serialized proof verifies a GPU class.
+    The owners still set/query their retained child and the actor queries itself.
+    """
+    need(type(hold) is dict and (scope is None or type(scope) is dict), 'Scheduling records must be objects')
+    selected=hold.get('gpuScheduling')
+    scoped=scope is not None and any(key in scope for key in ('gpuScheduling','gpuEntryWait'))
+    idle=(type(selected) is dict and selected.get('priorityClass') == 0
+          or type(hold.get('gpuEntryWait')) is dict and hold['gpuEntryWait'].get('mode') == 'owned-idle')
+    if not scoped and not idle:
+        return None
+    policy=json.loads(_IDLE_GPU_ENTRY_JSON)
+    need(type(selected) is dict and set(selected)=={'schema','priorityClass','helperSha256'}
+         and selected.get('schema')=='cat-owned-gpu-scheduling/1'
+         and type(selected.get('priorityClass')) is int and selected['priorityClass']==0
+         and type(selected.get('helperSha256')) is str
+         and re.fullmatch('[0-9a-f]{64}',selected['helperSha256']) is not None,
+         'Exact owned Idle GPU selection required')
+    need(exact(hold.get('gpuEntryWait'),policy), 'Idle scheduling requires its exact paired entry policy')
+    need(hold.get('originalDepth14') is True and type(hold.get('ordinaryDiagnosticOwner')) is dict
+         and hold['ordinaryDiagnosticOwner'].get('schema')==ORIGINAL_DEPTH14.owner_schema
+         and not any(key.lower().startswith('raw') for key in hold)
+         and not any(key in hold for key in ('ordinaryMemoryPreset','keeper14','ordinaryResidentOwner','residentWindow'))
+         and exact(hold.get('qualificationScope'),ORIGINAL_DEPTH14.qualification)
+         and exact(hold.get('sameFilmScope'),ORIGINAL_DEPTH14.films)
+         and hold.get('cyclesConcurrentStatesFactor')=='0.25',
+         'Idle scheduling is limited to the standard ordinary original-depth14 role')
+    if scope is not None:
+        need(profile_for_scope(scope) is ORIGINAL_DEPTH14 and 'memoryPreset' not in scope
+             and exact(scope.get('gpuScheduling'),selected) and exact(scope.get('gpuEntryWait'),policy),
+             'Scope and HOLD must bind the same explicit Idle selection and policy')
+        helpers=[row for row in scope.get('sourcePins',()) if type(row) is dict
+                 and Path(row.get('path','')).name=='gpu_process_priority.py']
+        need(len(helpers)==1 and helpers[0].get('sha256')==selected['helperSha256'],
+             'Selected GPU helper must belong to the exact source closure')
+    return dict(selected)
+
+
+def validate_gpu_scheduling_proof(bundle, selection, renderer, scope_pin, now):
+    """Join an observation to this lease; serialized handles grant no ownership.
+
+    The owners independently query retained handles. This check only binds the
+    resulting observation into the existing nonce/request/START file protocol.
+    Worker code additionally compares its own creation identity and queries itself.
+    """
+    need(type(bundle) is dict and set(bundle)=={'selection','proof'}
+         and exact(bundle.get('selection'),selection), 'Matching explicit GPU scheduling observation required')
+    proof=bundle['proof'];identity=proof.get('identity') if type(proof) is dict else None
+    need(type(identity) is dict and set(identity)=={'pid','creation_filetime','live'}
+         and type(identity.get('pid')) is int and identity['pid']>0
+         and type(identity.get('creation_filetime')) is int and identity['creation_filetime']>0
+         and identity.get('live') is True
+         and exact(dict(pid=identity['pid'],creationFileTime=identity['creation_filetime']),renderer)
+         and proof.get('schema')=='cat-owned-process-gpu-priority/1'
+         and type(proof.get('pid')) is int and proof['pid']==identity['pid']
+         and type(proof.get('priority_class')) is int and proof['priority_class']==0
+         and exact(proof.get('scope'),scope_pin)
+         and type(proof.get('measuredAt')) in (int,float) and math.isfinite(proof['measuredAt'])
+         and type(now) in (int,float) and math.isfinite(now) and 0<=now-proof['measuredAt']<=1,
+         'Fresh exact same-renderer Idle observation required')
+    return bundle
 
 
 def memory_profile_for_actor(hold, *, depth_arm=None):

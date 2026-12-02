@@ -1,6 +1,9 @@
 """Pure held-child API failure controls; no OS/GPU call."""
 import os
+from pathlib import Path
+import sys
 import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from gpu_process_priority import GpuProcessPriority, NativeApi
 
 
@@ -21,6 +24,10 @@ class Fake:
         self.calls.append(('set',handle,1))
         if self.setter_error:raise OSError('set failed')
         if not self.wrong:self.priority=1
+    def set_idle(self, handle):
+        self.calls.append(('set',handle,0))
+        if self.setter_error:raise OSError('set failed')
+        if not self.wrong:self.priority=0
 
 
 class Tests(unittest.TestCase):
@@ -59,6 +66,28 @@ class Tests(unittest.TestCase):
         NativeApi.status(0,'test')
         for value in (0xc000000d,-1073741811,1):
             with self.subTest(value=value),self.assertRaises(OSError):NativeApi.status(value,'test')
+    def test_idle_sets_only_exact_owned_handle_and_keeps_normal_setter_available(self):
+        api=Fake();owned=self.owner(api);r=owned.set_idle()
+        self.assertEqual((r['original_priority_class'],r['requested_priority_class'],r['priority_class']),(2,0,0))
+        self.assertEqual(api.calls,[('get',7),('set',7,0),('get',7)])
+        self.assertEqual(owned.set_below_normal()['priority_class'],1)
+    def test_idle_rejects_foreign_dead_reused_and_wrong_pid_without_native_calls(self):
+        for field,value in (('foreign',True),('live',False),('creation',11),('pid',99999)):
+            api=Fake();owned=self.owner(api);setattr(api,field,value)
+            with self.subTest(field=field),self.assertRaises(ValueError):owned.set_idle()
+            self.assertEqual(api.calls,[])
+    def test_idle_set_get_and_wrong_readback_fail_closed(self):
+        for field in ('setter_error','getter_error','wrong'):
+            api=Fake();setattr(api,field,True)
+            with self.subTest(field=field),self.assertRaises((ValueError,OSError)):self.owner(api).set_idle()
+            self.assertTrue(all(row[1]==7 for row in api.calls))
+    def test_idle_post_set_job_or_creation_change_refuses(self):
+        for field,value in (('creation',11),('foreign',True)):
+            api=Fake();owned=self.owner(api);setter=api.set_idle
+            def changed(handle):setter(handle);setattr(api,field,value)
+            api.set_idle=changed
+            with self.subTest(field=field),self.assertRaises(ValueError):owned.set_idle()
+            self.assertEqual(api.calls,[('get',7),('set',7,0)])
 
 
 if __name__=='__main__':unittest.main()

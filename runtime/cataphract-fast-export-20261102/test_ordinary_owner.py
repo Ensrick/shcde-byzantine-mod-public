@@ -218,7 +218,7 @@ class HandshakeBranches(unittest.TestCase):
                    controller=controller,renderer=identity,preSTART=True,innerJob={},rendererImage={'image':True})
         proof=NS(identity=identity,handle=33)
         members=NS(capture=lambda:events.append('fresh-complete-census') or [proof],contains=lambda value:value==identity)
-        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),scope=dict(sourceRef='f'*40,executables=[{},dict(path='renderer.exe')])),
+        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),scope=dict(sourceRef='f'*40,executables=[{},dict(path='renderer.exe')]),_gpu_proof=lambda *a:None),
             descriptor=descriptor,child=NS(identity=controller),current=[],members=members,api=NS(member=lambda h,j:True),job=NS(handle=99,usage=lambda:{}),parent={},
             read_regular=lambda *a:json.dumps(ready).encode(),pin=lambda *a:{'pinned':True},inner_limits=lambda row,limits=LEASE.LIMITS:None,
             process_image=lambda *a:{'image':True},fresh_gpu=lambda startup=False:events.append(('gpu-startup',startup)),host=lambda *a,**k:events.append(('host-startup',k['admission'])),
@@ -233,7 +233,7 @@ class HandshakeBranches(unittest.TestCase):
         pulse.observe=observe
         def gpu(startup=False):events.append(('gpu-startup',startup));return dict(measuredAt=10,freeMiB=8192)
         def host(*a,**kw):events.append(('host-startup',kw['admission']));return sample()
-        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),source_check=lambda:events.append('source')),
+        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),scope={},source_check=lambda:events.append('source')),
                    request=None,descriptor=dict(nonce='a'*32),child=NS(identity=controller),ready=dict(renderer=identity),parent={},api=object(),job=NS(usage=lambda:{}),pulse=pulse,
                    read_regular=lambda *a:json.dumps(request).encode(),fresh_gpu=gpu,host=host,publish=lambda *a:events.append('admitted'),pin=lambda *a:{'pin':True})
         with patch.object(OWNER.time,'perf_counter',return_value=10):exec(compile(branch('not start_admitted'),str(POST/'ordinary_resident_owner.py'),'exec'),scope)
@@ -241,10 +241,56 @@ class HandshakeBranches(unittest.TestCase):
     def test_final_request_refusal_propagates_without_ack(self):
         request=dict(schema='cat-ordinary-resident-start-request/1',nonce='a'*32,controller={},renderer={},sequence=1,measuredAt=10)
         events=[]
-        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),source_check=lambda:None),descriptor=dict(nonce='a'*32),child=NS(identity={}),ready=dict(renderer={}),pulse=NS(sequence=1,observe=lambda:None),
+        scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),scope={},source_check=lambda:None),descriptor=dict(nonce='a'*32),child=NS(identity={}),ready=dict(renderer={}),pulse=NS(sequence=1,observe=lambda:None),
                    read_regular=lambda *a:json.dumps(request).encode(),fresh_gpu=lambda **kw:(_ for _ in ()).throw(ValueError('GPU8192 refused')),publish=lambda *a:events.append('ack'))
         with patch.object(OWNER.time,'perf_counter',return_value=10),self.assertRaisesRegex(ValueError,'GPU8192'):exec(compile(branch('not start_admitted'),str(POST/'ordinary_resident_owner.py'),'exec'),scope)
         self.assertEqual(events,[])
+
+
+class IdleReadback(unittest.TestCase):
+    """Actual outer query method; OS calls are an explicit retained-handle double."""
+    def owner(self):
+        import ordinary_profiles as profile
+        selected=dict(schema='cat-owned-gpu-scheduling/1',priorityClass=0,helperSha256='a'*64)
+        hold=dict(gpuScheduling=selected,gpuEntryWait=profile.IDLE_GPU_ENTRY_WAIT_POLICY,originalDepth14=True,
+            ordinaryDiagnosticOwner=dict(schema=profile.ORIGINAL_DEPTH14.owner_schema),
+            qualificationScope=profile.ORIGINAL_DEPTH14.qualification,sameFilmScope=profile.ORIGINAL_DEPTH14.films,
+            cyclesConcurrentStatesFactor='0.25')
+        owner=object.__new__(OWNER.OrdinaryResidentOwner);owner.scope_pin=dict(path='C:/scope',bytes=1,sha256='f'*64)
+        owner.scope=dict(schema=profile.ORIGINAL_DEPTH14.scope_schema,selection=profile.ORIGINAL_DEPTH14.selection,
+            gpuScheduling=selected,gpuEntryWait=profile.IDLE_GPU_ENTRY_WAIT_POLICY,
+            sourcePins=[dict(path='C:/exact/gpu_process_priority.py',bytes=1,sha256='a'*64)])
+        return owner,hold
+
+    def test_outer_query_uses_only_retained_renderer_and_current_job_then_binds_scope(self):
+        owner,hold=self.owner();calls=[];renderer=dict(pid=40,creationFileTime=80)
+        class Boundary:
+            def __init__(self,handle,pid,job):calls.append((handle,pid,job))
+            def query(self):return dict(schema='cat-owned-process-gpu-priority/1',pid=40,
+                identity=dict(pid=40,creation_filetime=80,live=True),priority_class=0)
+        owner._gpu_priority_module={'GpuProcessPriority':Boundary}
+        with patch.object(OWNER,'checked_scope',return_value=hold),patch.object(OWNER,'pinned',return_value=b'# pinned helper'),\
+             patch.object(OWNER.time,'perf_counter',return_value=10):
+            proof=owner._gpu_proof(44,renderer,NS(handle=55))
+        self.assertEqual(calls,[(44,40,55)]);self.assertEqual(proof['proof']['scope'],owner.scope_pin)
+        self.assertEqual(proof['proof']['measuredAt'],10)
+
+    def test_outer_wrong_or_unqueryable_priority_refuses_and_default_has_no_module_work(self):
+        owner,hold=self.owner();renderer=dict(pid=40,creationFileTime=80)
+        for value in (1,'error'):
+            class Boundary:
+                def __init__(self,*args):pass
+                def query(self):
+                    if value=='error':raise OSError('controlled getter failure')
+                    return dict(schema='cat-owned-process-gpu-priority/1',pid=40,
+                        identity=dict(pid=40,creation_filetime=80,live=True),priority_class=value)
+            owner._gpu_priority_module={'GpuProcessPriority':Boundary}
+            with patch.object(OWNER,'checked_scope',return_value=hold),patch.object(OWNER,'pinned',return_value=b'# pinned helper'),\
+                 patch.object(OWNER.time,'perf_counter',return_value=10),self.assertRaises((RuntimeError,OSError)):
+                owner._gpu_proof(44,renderer,NS(handle=55))
+        owner.scope={}
+        with patch.object(OWNER,'checked_scope',side_effect=AssertionError('Default must not select or query')):
+            self.assertIsNone(owner._gpu_proof(44,renderer,NS(handle=55)))
 
 
 class Allocations(unittest.TestCase):

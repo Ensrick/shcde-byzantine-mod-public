@@ -8,6 +8,7 @@ from ctypes import wintypes as W
 import os
 
 BELOW_NORMAL = 1
+IDLE = 0
 
 
 def need(value, message):
@@ -61,6 +62,9 @@ class NativeApi:
     def set_below_normal(self, handle):
         self.status(self.g.D3DKMTSetProcessSchedulingPriorityClass(handle, BELOW_NORMAL), 'set')
 
+    def set_idle(self, handle):
+        self.status(self.g.D3DKMTSetProcessSchedulingPriorityClass(handle, IDLE), 'set idle')
+
 
 class GpuProcessPriority:
     def __init__(self, process_handle, pid, job_handle, *, api=None):
@@ -92,3 +96,16 @@ class GpuProcessPriority:
         self._held(); after = self.query()
         need(after['priority_class'] == BELOW_NORMAL, 'Owned child GPU-priority readback differs')
         return dict(after, original_priority_class=before['priority_class'], requested_priority_class=BELOW_NORMAL)
+
+    def set_idle(self):
+        """Select only the explicit Idle class for this same held owned child.
+
+        Admission of the ordinary scope belongs to its retained lease. This
+        primitive changes no parent/global priority and grants no memory or
+        desktop-responsiveness guarantee; the caller retains both handles.
+        """
+        before = self.query()
+        self.api.set_idle(self.process)
+        self._held(); after = self.query()
+        need(after['priority_class'] == IDLE, 'Owned child GPU-priority readback differs')
+        return dict(after, original_priority_class=before['priority_class'], requested_priority_class=IDLE)

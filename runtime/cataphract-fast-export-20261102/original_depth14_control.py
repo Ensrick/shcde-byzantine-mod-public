@@ -241,7 +241,7 @@ def _restore_current(cap, saved, camera, report):
         raise RuntimeError('; '.join(errors))
 
 
-def _repeat_gpu_entry(check, query, report, first):
+def _repeat_gpu_entry(check, query, report, first, *, idle_proof=None):
     """Fresh fixed live-floor observation for a guarded same-scene repeat only.
 
     The strict sampler validates its executable, GPU and counters before its
@@ -265,8 +265,11 @@ def _repeat_gpu_entry(check, query, report, first):
     need(0<=queried-began<=1.,'Resident repeat GPU query exceeded freshness bound')
     need(type(first)is dict and type(first.get('executable'))is dict and type(first.get('name'))is str
          and all(type(first.get(k))is int for k in ('totalMiB','freeMiB','utilizationPercent'))
-         and first['totalMiB']>=first['freeMiB']>=8192 and 0<=first['utilizationPercent']<=15,
-         'Resident repeat requires strict first-film admission in this arm')
+         and first['totalMiB']>=first['freeMiB']>=8192
+         and 0<=first['utilizationPercent']<=(15 if idle_proof is None else 100),
+         'Resident repeat requires first-film admission in this arm')
+    if idle_proof is not None:
+        report['gpu_scheduling']=idle_proof.validate_first(first)
     need(type(sample)is dict
          and sample.get('executable')==first['executable'] and sample.get('name')==first.get('name')
          and type(sample.get('totalMiB'))is int and sample['totalMiB']==first.get('totalMiB')
@@ -287,7 +290,7 @@ def _repeat_gpu_entry(check, query, report, first):
 
 
 def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
-        verify_sources, reference, recipe, metadata, progress, stage, gpu_check, report, target_getters):
+        verify_sources, reference, recipe, metadata, progress, stage, gpu_check, report, target_getters, idle_proof=None):
     """Original frozen batch/return; capture retirement is PROCESS EXIT only."""
     from actor_same_film_probe import wait_gpu_entry
     from hybrid_batch import staged
@@ -328,11 +331,11 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
             state.setdefault('entry', {})[label] = {}
             need(cap.s is scene and scene.as_pointer()==scene_pointer,'Original repeat Scene identity changed')
             if label=='O':
-                first_sample=wait_gpu_entry(check,gpu_check,state['entry'][label])
+                first_sample=wait_gpu_entry(check,gpu_check,state['entry'][label],**({} if idle_proof is None else dict(idle_proof=idle_proof)))
             else:
                 need(first_verified and state['actual_bpy_jobs']==1 and len(state['rows'])==1
                      and state['rows'][0]['label']=='O','Original repeat requires one decoded guarded first film')
-                _repeat_gpu_entry(check,gpu_check,state['entry'][label],first_sample)
+                _repeat_gpu_entry(check,gpu_check,state['entry'][label],first_sample,**({} if idle_proof is None else dict(idle_proof=idle_proof)))
             need(cap.s is scene and scene.as_pointer()==scene_pointer,'Original Scene changed during GPU admission')
             if label=='O2':state['entry'][label]['same_scene_verified']=True
             nonce = str(__import__('os').getpid())+'-'+str(time.time_ns())
@@ -382,7 +385,7 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
             raise RuntimeError('; '.join(final_errors))
 
 
-def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, report):
+def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, report, idle_proof=None):
     """Two current full-original-layout films; existing driver owns cap.close."""
     from actor_same_film_probe import wait_gpu_entry
     from original_facing_group import OriginalFacingGroupPlanner
@@ -416,11 +419,11 @@ def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, re
                 check('before_'+label); state.setdefault('entry', {})[label] = {}
                 need(cap.s is scene and scene.as_pointer()==scene_pointer,'Current repeat Scene identity changed')
                 if label=='C':
-                    first_sample=wait_gpu_entry(check,gpu_check,state['entry'][label])
+                    first_sample=wait_gpu_entry(check,gpu_check,state['entry'][label],**({} if idle_proof is None else dict(idle_proof=idle_proof)))
                 else:
                     need(first_verified and state['actual_bpy_jobs']==1 and len(state['rows'])==1
                          and state['rows'][0]['label']=='C','Current repeat requires one decoded guarded first film')
-                    _repeat_gpu_entry(check,gpu_check,state['entry'][label],first_sample)
+                    _repeat_gpu_entry(check,gpu_check,state['entry'][label],first_sample,**({} if idle_proof is None else dict(idle_proof=idle_proof)))
                 need(cap.s is scene and scene.as_pointer()==scene_pointer,'Current Scene changed during GPU admission')
                 if label=='C2':state['entry'][label]['same_scene_verified']=True
                 nonce = str(__import__('os').getpid())+'-'+str(time.time_ns())
