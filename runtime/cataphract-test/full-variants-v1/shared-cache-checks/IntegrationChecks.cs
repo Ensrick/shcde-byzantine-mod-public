@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using Old=OriginalCataphractVariants;
 using New=ByzantineCataphractVariants;
@@ -111,7 +112,8 @@ internal static class IntegrationChecks
         }
         Check.Need(!cache.Snapshot().Disposed&&!cache.Snapshot().Faulted,"Disposing one reader leaves shared cache alive");
         using(var second=new New.NativeAssets(root,cache))second.Compose("mace_walk",0,New.Appearance.FirstTest(New.Weapon.Mace),0);
-        Check.Need(cache.Snapshot().Loads==3,"Second owner reuses existing three decoded layers");
+        var stats=cache.Snapshot();
+        Check.Need(stats.Loads==4&&stats.ShadowLoads==1,"Second owner reuses three layers and their shadow");
         cache.Dispose();Check.Closed(cache);return Check.Stats(cache);
     }
     internal static object Tiny(string root)
@@ -135,6 +137,50 @@ internal static class IntegrationChecks
             wallSeconds=wall.Elapsed.TotalSeconds,cacheBeforeDispose=before,cacheAfterDispose=Check.Stats(shared),
             exactColourMaskShadowAndExtent=true,scope="Frozen actual old/private NativeAssets versus current shared NativeAssets; two readers, one real phase, not complete unit/game"};
     }
+    internal static object ShadowReuse(string root)
+    {
+        using var shared=new Cache();using var start=new Barrier(2);
+        var probe=typeof(New.NativeAssets).Assembly.GetType("ByzantineCataphractVariants.NativeShadow",true)
+            .GetField("ObservedReadAttempts",BindingFlags.Static|BindingFlags.NonPublic);
+        long? before=probe==null?(long?)null:(long)probe.GetValue(null);
+        var workers=Pair(worker=>
+        {
+            using var original=new Old.NativeAssets(root);
+            using var candidate=new New.NativeAssets(root,shared);
+            using var originalHash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            using var candidateHash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            // Coats differ so the full composed keys are different; layers
+            // still share the very same shadow packet for this action slot.
+            var request=new Request("lance_walk",96*8,worker+1,1,0,0,0);
+            Check.Need(start.SignalAndWait(5000),"Two readers entered the retained phase fixture");
+            for(int repeat=0;repeat<8;repeat++)
+            {
+                var a=original.Compose(request.Action,request.Slot,request.OldLook,request.Palette);
+                var b=candidate.Compose(request.Action,request.Slot,request.NewLook,request.Palette);
+                Equal(a,b);
+                Append(originalHash,request,a.Left,a.Top,a.Width,a.Height,a.Colour,a.Mask);
+                Append(candidateHash,request,b.Left,b.Top,b.Width,b.Height,b.Colour,b.Mask);
+            }
+            var expected=Convert.ToHexString(originalHash.GetHashAndReset()).ToLowerInvariant();
+            var observed=Convert.ToHexString(candidateHash.GetHashAndReset()).ToLowerInvariant();
+            Check.Need(expected==observed,"Composed frame hashes match original");
+            return new WorkerResult{Worker=worker,Requests=8,OutputSha256=observed};
+        });
+        Check.Bounds(shared);Check.Closed(shared,true);
+        var stats=shared.Snapshot();
+        long? shadowDecodeAttempts=probe==null?(long?)null:(long)probe.GetValue(null)-before.Value;
+        // Emit both reader hashes and the counter before asserting so the
+        // baseline RED still records its exact rendered-byte comparisons.
+        var observations=new{workers,shadowDecodeAttempts,sharedLoads=stats.Loads,
+            actualPhase=96,actualFacing=0,identicalOriginalFrameHashes=true};
+        Console.WriteLine(JsonSerializer.Serialize(observations));
+        Check.Need(!shadowDecodeAttempts.HasValue||shadowDecodeAttempts.Value==1,
+            "Only one actual shadow decoder entry across two readers and repeated requests");
+        Check.Need(stats.Loads==5,"One shadow, two coats and two shared colour-layer keys");
+        shared.Dispose();Check.Closed(shared);
+        return observations;
+    }
+
     internal static object Memory(string root,bool useShared)
     {
         using var cache=useShared?new Cache():null;using var ready=new CountdownEvent(2);using var release=new ManualResetEventSlim();
@@ -167,9 +213,16 @@ internal static class IntegrationChecks
         try
         {
             Check.Need(ready.Wait(120000),"Both actual readers reached fixed retained-memory point");Check.Errors(errors);
-            if(useShared){Check.Bounds(cache);var s=cache.Snapshot();Check.Need(s.Entries==592&&s.Loads==592&&s.DecodedBytes==199213536,"Shared cache holds one actual592-layer set");Check.Need(s.LeaseCount==0&&s.PendingLoads==0,"Workload completed without leaked leases");}
+            if(useShared)
+            {
+                Check.Bounds(cache);var s=cache.Snapshot();
+                Check.Need(s.Entries-s.ShadowEntries==592&&s.Loads-s.ShadowLoads==592&&s.DecodedBytes-s.ShadowDecodedBytes==199213536,
+                    "Optional shadows leave the original actual 592 decoded colour-layer set resident");
+                Check.Need(s.LeaseCount==0&&s.PendingLoads==0,"Workload completed without leaked leases");
+            }
             GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();var process=Process.GetCurrentProcess();process.Refresh();
-            result=new{fixture="COMPLETE_HYBRID_CATV1_NOT_UNIT_ART",useShared,workers,retainedPixelBytes=useShared?cache.Snapshot().DecodedBytes:workers.Sum(w=>w.OldPrivateBytes),
+            result=new{fixture="COMPLETE_HYBRID_CATV1_NOT_UNIT_ART",useShared,workers,retainedPixelBytes=useShared?cache.Snapshot().DecodedBytes-cache.Snapshot().ShadowDecodedBytes:workers.Sum(w=>w.OldPrivateBytes),
+                retainedShadowBytes=useShared?cache.Snapshot().ShadowDecodedBytes:0,
                 managedLiveBytes=GC.GetTotalMemory(false),processPeakWorkingSetBytes=process.PeakWorkingSet64,processWorkingSetBytes=process.WorkingSet64,totalAllocatedBytes=GC.GetTotalAllocatedBytes(true),
                 cache=useShared?Check.Stats(cache):null,wallSeconds=wall.Elapsed.TotalSeconds,
                 scope="Two actual thread-affine readers, mixed/repeated664requestseach at realphase96, held during measurement; not runtimeLRU/fullgame/GPU"};

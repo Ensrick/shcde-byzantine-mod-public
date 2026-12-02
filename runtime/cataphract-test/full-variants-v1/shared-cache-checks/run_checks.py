@@ -23,7 +23,7 @@ BASE='runtime/cataphract-test/full-variants-v1/'
 PACKED=ROOT/(BASE+'packed-layer-checks/run_checks.py')
 OWN=('SharedCacheChecks.csproj','Program.cs','KernelChecks.cs','IntegrationChecks.cs',
     'FrameLifecycleChecks.cs','UnityBoundary.cs','run_checks.py','fixtures.py','test_fixtures.py','test_runner.py')
-STEPS=('kernel','tiny','lifecycle','compare','old-memory','shared-memory')
+STEPS=('kernel','tiny','lifecycle','shadow-reuse','compare','old-memory','shared-memory')
 
 
 def load(name,path):

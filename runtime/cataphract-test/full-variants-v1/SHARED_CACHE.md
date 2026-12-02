@@ -96,3 +96,22 @@ child exited naturally under the 1 GiB job cap and 4 GiB host reserve floors;
 all leases, readers and reservations closed. These .NET 9 managed tests made
 zero graphics calls. Unity/Mono behavior, full-bank memory, game startup and
 the fresh-unit 45-minute target remain unverified; this candidate is uninstalled.
+
+## Optional decoded shadows
+
+A shared shadow key includes the action, slot, armour style and shield shape.
+The reader validates the packet against the same authenticated index before
+decoding. A successful lease holds read-only alpha bytes until composition
+finishes. A failed shadow read or decode reaches its requesting compositions
+and leaves unrelated keys available.
+
+Decoded shadows, including outstanding leases and reservations, occupy at most
+2 MiB inside the existing shared decoded budget. Colour layers can reclaim
+unleased shadow entries first. A shadow that cannot reserve space follows the
+existing packet validation and decode path. Each worker holds at most three
+colour layers and one optional shadow.
+
+The retained phase-96 fixture supplies a two-reader repeat using different coats
+and the same shadow. It compares frame bytes and hashes with the original
+compositor. Separate measurement builds can count calls at the decoder entry
+to verify actual reuse and distinguish it from a routing counter.

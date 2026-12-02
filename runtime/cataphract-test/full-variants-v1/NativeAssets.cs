@@ -16,11 +16,16 @@ namespace ByzantineCataphractVariants
     {
         internal const long DefaultCapacity=192L*1024*1024,MaximumLayerBytes=24L*1024*1024;
         private const long MaximumEncodedBytes=64L*1024*1024;
+        internal const long ShadowCapacityBytes=2L*1024*1024;
         private const int MaximumEntries=4096,LayersPerReader=3;
         internal sealed class Entry
         {
             internal string Key;internal long Epoch,Used;internal bool Loading=true,Invalidated;
             internal int Users,Waiters,Creator;internal NativeLayer Layer;internal ExceptionDispatchInfo Error;
+            internal int ShadowWidth,ShadowHeight;
+            internal byte[] Shadow;
+            internal bool IsShadow=>ShadowWidth!=0;
+            internal long ResidentBytes=>Layer!=null?Layer.Bytes:Shadow?.LongLength??0;
             internal long ReadReservation,EncodedBytes,DecodeScratch,DecodedReservation;
         }
         internal sealed class Lease : IDisposable
@@ -32,7 +37,11 @@ namespace ByzantineCataphractVariants
             {
                 get{if(Volatile.Read(ref closed)!=0)throw new ObjectDisposedException(nameof(Lease));return owner.GetLayer(entry);}
             }
-            internal void AssertCurrent(){var ignored=Layer;}
+            internal byte[] Shadow
+            {
+                get{if(Volatile.Read(ref closed)!=0)throw new ObjectDisposedException(nameof(Lease));return owner.GetShadow(entry);}
+            }
+            internal void AssertCurrent(){if(entry.IsShadow){var ignored=Shadow;}else{var ignored=Layer;}}
             public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)owner.Release(entry,reader);}
         }
         internal sealed class Statistics
@@ -40,15 +49,17 @@ namespace ByzantineCataphractVariants
             internal long CapacityBytes,DecodedBytes,ReservedDecodedBytes,ReadingReservedBytes,EncodedInFlightBytes,
                 DecodeScratchReservedBytes,RetiredDecodedBytes,Hits,Misses,Loads,Waits,Evictions,Failures,
                 PeakDecodedAndReservedBytes,PeakTrackedPayloadBytes,Epoch;
-            internal int LeaseCount,PendingLoads,Entries,ActiveReaders;
+            internal long ShadowDecodedBytes,ShadowReservedBytes,ShadowLoads;
+            internal int LeaseCount,PendingLoads,Entries,ActiveReaders,ShadowEntries;
             internal bool Disposed,Faulted;
         }
         private readonly object gate=new object();private readonly long capacity,maxLayerBytes;private readonly int readerLimit;
         private readonly Dictionary<string,Entry> entries=new Dictionary<string,Entry>(StringComparer.Ordinal);
-        private readonly HashSet<Entry> live=new HashSet<Entry>();private readonly Dictionary<int,int> readerSlots=new Dictionary<int,int>();
+        private struct ReaderUse{internal int Layers;internal bool Shadow;}
+        private readonly HashSet<Entry> live=new HashSet<Entry>();private readonly Dictionary<int,ReaderUse> readerSlots=new Dictionary<int,ReaderUse>();
         private readonly HashSet<int> loadingReaders=new HashSet<int>();
         private string bankRoot,bankHash;private bool disposed;private long epoch,clock,decoded,reserved,reading,encoded,scratch,
-            hits,misses,loads,waits,evictions,failures,peakDecoded,peakPayload;
+            hits,misses,loads,waits,evictions,failures,peakDecoded,peakPayload,shadowDecoded,shadowReserved,shadowLoads;
         private ExceptionDispatchInfo fault;
         internal NativeLayerCache(long capacityBytes=DefaultCapacity,long maxLayerBytes=MaximumLayerBytes,int readerLimit=2)
         {
@@ -81,16 +92,27 @@ namespace ByzantineCataphractVariants
             if(entry.Invalidated||entry.Epoch!=epoch)throw new InvalidOperationException("Native layer cache epoch was cleared.");
             if(entry.Error!=null)entry.Error.Throw();
         }
-        private void EnterReader(int reader)
+        private void EnterReader(int reader,bool shadow)
         {
-            if(readerSlots.TryGetValue(reader,out int count))
-            {if(count>=LayersPerReader)throw new InvalidOperationException("Release the current three layer leases before acquiring another frame.");readerSlots[reader]=count+1;}
+            if(!readerSlots.TryGetValue(reader,out var use)&&readerSlots.Count>=readerLimit)
+                throw new InvalidOperationException("Native layer cache reader limit reached.");
+            if(shadow)
+            {
+                if(use.Shadow)throw new InvalidOperationException("Release the current shadow lease before acquiring another.");
+                use.Shadow=true;
+            }
             else
-            {if(readerSlots.Count>=readerLimit)throw new InvalidOperationException("Native layer cache reader limit reached.");readerSlots.Add(reader,1);}
+            {
+                if(use.Layers>=LayersPerReader)throw new InvalidOperationException("Release the current three layer leases before acquiring another frame.");
+                use.Layers++;
+            }
+            readerSlots[reader]=use;
         }
-        private void ExitReader(int reader)
+        private void ExitReader(int reader,bool shadow)
         {
-            int count=readerSlots[reader];if(count==1)readerSlots.Remove(reader);else readerSlots[reader]=count-1;
+            var use=readerSlots[reader];
+            if(shadow)use.Shadow=false;else use.Layers--;
+            if(use.Layers==0&&!use.Shadow)readerSlots.Remove(reader);else readerSlots[reader]=use;
         }
         private bool IsCurrent(Entry entry)=>entries.TryGetValue(entry.Key,out var value)&&ReferenceEquals(value,entry);
         private void DropUnused(Entry entry)
@@ -98,14 +120,20 @@ namespace ByzantineCataphractVariants
             if(entry.Loading||entry.Users!=0||entry.Waiters!=0)return;
             if(!disposed&&!entry.Invalidated&&entry.Error==null&&IsCurrent(entry))return;
             if(IsCurrent(entry))entries.Remove(entry.Key);
-            if(entry.Layer!=null){decoded-=entry.Layer.Bytes;entry.Layer=null;}
+            decoded-=entry.ResidentBytes;
+            if(entry.Shadow!=null)shadowDecoded-=entry.Shadow.LongLength;
+            entry.Layer=null;entry.Shadow=null;
             live.Remove(entry);
         }
-        private bool EvictOne()
+        private bool EvictOne(bool shadowOnly=false)
         {
             Entry oldest=null;
             foreach(var value in entries.Values)
-                if(!value.Loading&&value.Users==0&&value.Waiters==0&&value.Layer!=null&&(oldest==null||value.Used<oldest.Used))oldest=value;
+            {
+                if(value.Loading||value.Users!=0||value.Waiters!=0||value.ResidentBytes==0||shadowOnly&&!value.IsShadow)
+                    continue;
+                if(oldest==null||(value.IsShadow==oldest.IsShadow?value.Used<oldest.Used:value.IsShadow))oldest=value;
+            }
             if(oldest==null)return false;
             entries.Remove(oldest.Key);oldest.Invalidated=true;evictions++;DropUnused(oldest);return true;
         }
@@ -114,9 +142,20 @@ namespace ByzantineCataphractVariants
             while(decoded+reserved+bytes>capacity)
                 if(!EvictOne())throw new InvalidOperationException("Active native layer leases exceed the decoded budget contract.");
         }
+        // Optional shadows never displace an idle colour layer. A real layer
+        // acquisition can reclaim unleased shadows before its normal layer LRU.
+        private bool TryReserveShadow(long bytes)
+        {
+            if(bytes>ShadowCapacityBytes||bytes>capacity)return false;
+            while(shadowDecoded+shadowReserved+bytes>ShadowCapacityBytes||decoded+reserved+bytes>capacity||entries.Count>=MaximumEntries)
+                if(!EvictOne(true))return false;
+            reserved+=bytes;shadowReserved+=bytes;
+            return true;
+        }
         private void Peaks()
         {
-            if(decoded+reserved>capacity)throw new InvalidOperationException("Native decoded memory budget exceeded.");
+            if(decoded+reserved>capacity||shadowDecoded+shadowReserved>ShadowCapacityBytes)
+                throw new InvalidOperationException("Native decoded memory budget exceeded.");
             peakDecoded=Math.Max(peakDecoded,decoded+reserved);
             // Payload reservations include both encoded arrays and the decoder's
             // temporary 12-byte pixel body. CLR/index metadata is measured by RSS.
@@ -125,6 +164,7 @@ namespace ByzantineCataphractVariants
         private void ReleaseReservations(Entry entry)
         {
             reading-=entry.ReadReservation;encoded-=entry.EncodedBytes;scratch-=entry.DecodeScratch;reserved-=entry.DecodedReservation;
+            if(entry.IsShadow)shadowReserved-=entry.DecodedReservation;
             entry.ReadReservation=entry.EncodedBytes=entry.DecodeScratch=entry.DecodedReservation=0;
         }
         private long DeclaredBytes(byte[] bytes)
@@ -136,19 +176,33 @@ namespace ByzantineCataphractVariants
             if(result>maxLayerBytes)throw new InvalidDataException("Native layer exceeds its configured decoded bound.");
             return result;
         }
-        internal Lease Acquire(string key,Func<byte[]> readEncoded)
+        internal Lease Acquire(string key,Func<byte[]> readEncoded)=>AcquireCore(key,readEncoded,0,0);
+
+        // Null means the optional decoded reservation was unavailable. The
+        // worker keeps its original uncached validation and decode path.
+        internal Lease TryAcquireShadow(string key,Func<byte[]> readEncoded,int width,int height)
+        {
+            if(width<1||height<1||width>2048||height>2048)throw new ArgumentOutOfRangeException(nameof(width));
+            return AcquireCore(key,readEncoded,width,height);
+        }
+
+        private Lease AcquireCore(string key,Func<byte[]> readEncoded,int shadowWidth,int shadowHeight)
         {
             if(string.IsNullOrEmpty(key)||key.Length>256||readEncoded==null)throw new ArgumentException("Explicit bounded layer key and reader required.");
+            bool isShadow=shadowWidth!=0;
+            long shadowBytes=(long)shadowWidth*shadowHeight;
             int reader=Thread.CurrentThread.ManagedThreadId;Entry entry=null;bool ownsEntry=false;
             lock(gate)
             {
                 Check();if(bankRoot==null)throw new InvalidOperationException("Bind an immutable bank before reading layers.");
                 if(loadingReaders.Contains(reader))throw new InvalidOperationException("A native layer reader callback cannot re-enter the cache.");
-                EnterReader(reader);
+                EnterReader(reader,isShadow);
                 try
                 {
                     if(entries.TryGetValue(key,out entry))
                     {
+                        if(entry.ShadowWidth!=shadowWidth||entry.ShadowHeight!=shadowHeight)
+                            throw new InvalidOperationException("Native cache key has a different payload contract.");
                         hits++;
                         if(entry.Loading)
                         {
@@ -158,16 +212,22 @@ namespace ByzantineCataphractVariants
                             finally{entry.Waiters--;}
                         }
                         Check(entry);
-                        if(entry.Layer==null)throw new InvalidOperationException("Ready native layer is absent.");
+                        if(entry.ResidentBytes==0)throw new InvalidOperationException("Ready native payload is absent.");
                         var lease=new Lease(this,entry,reader);entry.Users++;entry.Used=++clock;return lease;
                     }
-                    while(entries.Count>=MaximumEntries)if(!EvictOne())throw new InvalidOperationException("Native layer metadata budget exhausted.");
-                    entry=new Entry{Key=key,Epoch=epoch,Used=++clock,Creator=reader};ownsEntry=true;
+                    entry=new Entry{Key=key,Epoch=epoch,Used=++clock,Creator=reader,ShadowWidth=shadowWidth,ShadowHeight=shadowHeight};
+                    if(isShadow)
+                    {
+                        if(!TryReserveShadow(shadowBytes)){ExitReader(reader,true);return null;}
+                        entry.DecodedReservation=shadowBytes;
+                    }
+                    else while(entries.Count>=MaximumEntries)if(!EvictOne())throw new InvalidOperationException("Native layer metadata budget exhausted.");
+                    ownsEntry=true;
                     entries.Add(key,entry);live.Add(entry);loadingReaders.Add(reader);reading+=MaximumEncodedBytes;entry.ReadReservation=MaximumEncodedBytes;misses++;Peaks();
                 }
                 catch
                 {
-                    ExitReader(reader);
+                    ExitReader(reader,isShadow);
                     if(entry!=null)
                     {
                         if(ownsEntry){loadingReaders.Remove(reader);ReleaseReservations(entry);entry.Loading=false;entry.Invalidated=true;if(IsCurrent(entry))entries.Remove(entry.Key);}
@@ -176,51 +236,69 @@ namespace ByzantineCataphractVariants
                     throw;
                 }
             }
-            byte[] bytes=null;NativeLayer layer=null;
+            byte[] bytes=null,shadow=null;NativeLayer layer=null;
             try
             {
                 // Only the creator gets here. Its callback uses that worker's
                 // catalog/index reader, with no cache lock held during file IO.
-                bytes=readEncoded();long declared=DeclaredBytes(bytes);
+                bytes=readEncoded();long declared=isShadow?shadowBytes:DeclaredBytes(bytes);
                 lock(gate)
                 {
-                    Check(entry);MakeRoom(declared);
+                    Check(entry);
+                    if(!isShadow)
+                    {
+                        MakeRoom(declared);
+                        entry.DecodeScratch=bytes.LongLength+declared/2;scratch+=entry.DecodeScratch;
+                        entry.DecodedReservation=declared;reserved+=declared;
+                    }
                     reading-=entry.ReadReservation;entry.ReadReservation=0;
-                    entry.EncodedBytes=bytes.LongLength;encoded+=entry.EncodedBytes;
-                    entry.DecodeScratch=bytes.LongLength+declared/2;scratch+=entry.DecodeScratch;
-                    entry.DecodedReservation=declared;reserved+=declared;Peaks();
+                    entry.EncodedBytes=bytes?.LongLength??0;encoded+=entry.EncodedBytes;Peaks();
                 }
-                using(var input=new MemoryStream(bytes,false))layer=NativeLayer.Read(input,bytes.Length);
-                if(layer.Bytes!=declared)throw new InvalidDataException("Decoded native layer differs from its reservation.");
+                if(isShadow)
+                {
+                    shadow=NativeShadow.Read(bytes,shadowWidth,shadowHeight);
+                    if(shadow.LongLength!=declared)throw new InvalidDataException("Decoded native shadow differs from its reservation.");
+                }
+                else
+                {
+                    using(var input=new MemoryStream(bytes,false))layer=NativeLayer.Read(input,bytes.Length);
+                    if(layer.Bytes!=declared)throw new InvalidDataException("Decoded native layer differs from its reservation.");
+                }
                 bytes=null;
                 var lease=new Lease(this,entry,reader);
                 lock(gate)
                 {
-                    Check(entry);entry.Layer=layer;decoded+=layer.Bytes;ReleaseReservations(entry);
+                    Check(entry);entry.Layer=layer;entry.Shadow=shadow;decoded+=entry.ResidentBytes;
+                    if(isShadow){shadowDecoded+=shadow.LongLength;shadowLoads++;}
+                    ReleaseReservations(entry);
                     entry.Loading=false;entry.Users=1;entry.Used=++clock;loads++;Peaks();loadingReaders.Remove(reader);Monitor.PulseAll(gate);return lease;
                 }
             }
             catch(Exception error)
             {
-                bytes=null;layer=null;
+                bytes=null;layer=null;shadow=null;
                 lock(gate)
                 {
                     loadingReaders.Remove(reader);ReleaseReservations(entry);entry.Loading=false;entry.Error=ExceptionDispatchInfo.Capture(error);failures++;
                     if(IsCurrent(entry))entries.Remove(entry.Key);
-                    if(!disposed&&!entry.Invalidated&&entry.Epoch==epoch&&fault==null)fault=entry.Error;
-                    ExitReader(reader);DropUnused(entry);Monitor.PulseAll(gate);
+                    // Shadow decoding previously faulted only the requesting
+                    // composition. Waiters receive that same error; other keys may retry.
+                    if(!isShadow&&!disposed&&!entry.Invalidated&&entry.Epoch==epoch&&fault==null)fault=entry.Error;
+                    ExitReader(reader,isShadow);DropUnused(entry);Monitor.PulseAll(gate);
                 }
                 throw;
             }
         }
         private NativeLayer GetLayer(Entry entry)
         {lock(gate){Check(entry);if(!live.Contains(entry)||entry.Layer==null||entry.Users<=0)throw new ObjectDisposedException(nameof(Lease));return entry.Layer;}}
+        private byte[] GetShadow(Entry entry)
+        {lock(gate){Check(entry);if(!live.Contains(entry)||entry.Shadow==null||entry.Users<=0)throw new ObjectDisposedException(nameof(Lease));return entry.Shadow;}}
         private void Release(Entry entry,int reader)
         {
             lock(gate)
             {
                 if(!live.Contains(entry)||entry.Users<=0)throw new InvalidOperationException("Native layer lease accounting underflow.");
-                entry.Users--;ExitReader(reader);DropUnused(entry);Monitor.PulseAll(gate);
+                entry.Users--;ExitReader(reader,entry.IsShadow);DropUnused(entry);Monitor.PulseAll(gate);
             }
         }
         private void Invalidate()
@@ -238,7 +316,9 @@ namespace ByzantineCataphractVariants
             {
                 return new Statistics{CapacityBytes=capacity,DecodedBytes=decoded,ReservedDecodedBytes=reserved,
                     ReadingReservedBytes=reading,EncodedInFlightBytes=encoded,DecodeScratchReservedBytes=scratch,
-                    RetiredDecodedBytes=live.Where(e=>e.Layer!=null&&!IsCurrent(e)).Sum(e=>e.Layer.Bytes),
+                    RetiredDecodedBytes=live.Where(e=>!IsCurrent(e)).Sum(e=>e.ResidentBytes),
+                    ShadowDecodedBytes=shadowDecoded,ShadowReservedBytes=shadowReserved,ShadowLoads=shadowLoads,
+                    ShadowEntries=entries.Values.Count(e=>e.IsShadow),
                     LeaseCount=live.Sum(e=>e.Users),PendingLoads=live.Count(e=>e.Loading),Entries=entries.Count,ActiveReaders=readerSlots.Count,
                     Hits=hits,Misses=misses,Loads=loads,Waits=waits,Evictions=evictions,Failures=failures,
                     PeakDecodedAndReservedBytes=peakDecoded,PeakTrackedPayloadBytes=peakPayload,Epoch=epoch,Disposed=disposed,Faulted=fault!=null};
@@ -328,6 +408,10 @@ namespace ByzantineCataphractVariants
         {
             ActionInfo a=Action(action);if(slot<0||slot>=a.Phases*8)throw new InvalidDataException("Native phase outside track.");
             Bank bank=banks[action+"/"+key];bank.Used=++counter;
+            return ReadPacket(bank,slot);
+        }
+        private byte[] ReadPacket(Bank bank,int slot)
+        {
             if(bank.Index==null)
             {
                 byte[] index=File.ReadAllBytes(bank.File+".idx");if(Hash(index)!=bank.IndexHash||BitConverter.ToUInt32(index,0)!=0x31584943||BitConverter.ToInt32(index,4)!=bank.Count)throw new InvalidDataException("Changed native packet index.");
@@ -358,13 +442,18 @@ namespace ByzantineCataphractVariants
             using(var selectedShield=Layer(action,shield,slot))
             {
                 var selected=new[]{core.Layer,horse.Layer,selectedShield.Layer};
-                byte[] shadow=NativeShadow.Read(Read(action,"shadow_"+style+"_"+shape,slot),a.Width,a.Height);
-                var frame=NativeComposer.Compose(selected,shadow,a.Width,a.Height,a.GroundY);
-                core.AssertCurrent();horse.AssertCurrent();selectedShield.AssertCurrent();
-                // Only indices for recently used tracks remain resident. They
-                // stay local to this reader, unlike the immutable decoded data.
-                foreach(var bank in banks.Values.Where(b=>b.Index!=null&&counter-b.Used>4096))bank.Index=null;
-                return frame;
+                string shadowKey="shadow_"+style+"_"+shape;
+                Bank shadowBank=banks[action+"/"+shadowKey];shadowBank.Used=++counter;
+                using(var shadow=layers.TryAcquireShadow(action+"/"+shadowKey+"/"+slot,()=>ReadPacket(shadowBank,slot),a.Width,a.Height))
+                {
+                    byte[] alpha=shadow==null?NativeShadow.Read(ReadPacket(shadowBank,slot),a.Width,a.Height):shadow.Shadow;
+                    var frame=NativeComposer.Compose(selected,alpha,a.Width,a.Height,a.GroundY);
+                    core.AssertCurrent();horse.AssertCurrent();selectedShield.AssertCurrent();shadow?.AssertCurrent();
+                    // Only indices for recently used tracks remain resident. They
+                    // stay local to this reader, unlike the immutable decoded data.
+                    foreach(var bank in banks.Values.Where(b=>b.Index!=null&&counter-b.Used>4096))bank.Index=null;
+                    return frame;
+                }
             }
         }
         internal string VerifyComplete()

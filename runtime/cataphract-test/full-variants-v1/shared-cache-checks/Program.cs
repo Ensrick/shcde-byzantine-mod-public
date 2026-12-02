@@ -34,7 +34,9 @@ internal static class Check
         var s=Within(()=>cache.Snapshot());
         Need(s.DecodedBytes>=0&&s.ReservedDecodedBytes>=0&&s.DecodedBytes+s.ReservedDecodedBytes<=s.CapacityBytes,"Decoded and reserved capacity never exceeded");
         Need(s.PeakDecodedAndReservedBytes<=s.CapacityBytes,"Peak decoded reservation bounded");
-        Need(s.ActiveReaders<=2&&s.LeaseCount<=6&&s.PendingLoads<=2,"Two bounded readers/creators and six leases");
+        Need(s.ActiveReaders<=2&&s.LeaseCount<=8&&s.PendingLoads<=2,"Two bounded readers and one optional shadow lease each");
+        Need(s.ShadowDecodedBytes>=0&&s.ShadowReservedBytes>=0&&
+            s.ShadowDecodedBytes+s.ShadowReservedBytes<=Cache.ShadowCapacityBytes,"Optional shadow bytes count against both limits");
         Need(s.ReadingReservedBytes>=0&&s.ReadingReservedBytes<=128*MiB,"At most two64MiB reader reserves");
         Need(s.EncodedInFlightBytes>=0&&s.EncodedInFlightBytes<=128*MiB,"At most two caller encoded buffers");
         Need(s.DecodeScratchReservedBytes>=0&&s.DecodeScratchReservedBytes<=152*MiB,"Both decoder encoded copies and12B raw bodies reserved");
@@ -79,6 +81,7 @@ internal static class Program
                 "compare"=>IntegrationChecks.Compare(hybrid),
                 "old-memory"=>IntegrationChecks.Memory(hybrid,false),
                 "shared-memory"=>IntegrationChecks.Memory(hybrid,true),
+                "shadow-reuse"=>IntegrationChecks.ShadowReuse(hybrid),
                 "lifecycle"=>FrameLifecycleChecks.Run(tiny),
                 _=>throw new ArgumentException("Unknown bounded mode")
             };

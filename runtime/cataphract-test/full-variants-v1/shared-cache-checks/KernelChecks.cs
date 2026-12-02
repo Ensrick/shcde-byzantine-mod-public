@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Threading;
 using Cache=ByzantineCataphractVariants.NativeLayerCache;
 
@@ -133,6 +134,45 @@ internal static class KernelChecks
         Cache.Lease pinned=cache.Acquire("entry4199",()=>throw new Exception("Cached entry unexpectedly reread"));cache.Dispose();Check.Need(cache.Snapshot().RetiredDecodedBytes==24,"Disposed pinned layer remains accounted");
         Check.Throws(()=>pinned.AssertCurrent(),"Disposed lease is stale");pinned.Dispose();pinned.Dispose();cache.Dispose();Check.Closed(cache);return Check.Stats(cache);
     }
+    private static byte[] ShadowPacket()
+    {
+        using var bytes=new MemoryStream();
+        using(var writer=new BinaryWriter(bytes,System.Text.Encoding.UTF8,true))
+        {writer.Write(0x31485343);writer.Write((ushort)1);writer.Write((ushort)1);}
+        using(var zip=new DeflateStream(bytes,CompressionLevel.Fastest,true))zip.WriteByte(61);
+        return bytes.ToArray();
+    }
+
+    private static object ShadowAdmission(string root,byte[] layer)
+    {
+        using var cache=Check.NewCache(root);
+        byte[] packet=ShadowPacket();
+        var failure=new IOException("Original controlled shadow read refusal");
+        var observed=Check.Throws(()=>cache.TryAcquireShadow("shadow",()=>throw failure,1,1),"Shadow read refusal is preserved");
+        Check.Need(ReferenceEquals(observed,failure)&&!cache.Snapshot().Faulted,"Shadow failure remains local to its composition");
+        Check.Closed(cache);
+        Check.Need(Check.Throws(()=>cache.TryAcquireShadow("shadow",()=>new byte[8],1,1),"Invalid shadow header refuses")
+            is InvalidDataException&&!cache.Snapshot().Faulted,"Decoder refusal does not poison unrelated layers");
+        int admittedReads=0;
+        using(var entry=cache.TryAcquireShadow("shadow",()=>{admittedReads++;return packet;},1,1))
+        {
+            Check.Need(entry.Shadow[0]==61&&admittedReads==1,"One verified decoded alpha byte");
+            Check.Throws(()=>cache.TryAcquireShadow("shadow",()=>packet,1,1),"Same reader has only one shadow lease");
+        }
+        using(var cached=cache.TryAcquireShadow("shadow",()=>{admittedReads++;return packet;},1,1))
+            Check.Need(cached.Shadow[0]==61&&admittedReads==1,"Warm shadow avoids a repeated packet read");
+        Check.Throws(()=>cache.TryAcquireShadow("shadow",()=>packet,2,1),"Shared key cannot change dimensions");
+
+        for(int i=0;i<6;i++){using var lease=cache.Acquire("layer"+i,()=>Copy(layer));lease.AssertCurrent();}
+        int fallbackReads=0;
+        var bypassed=cache.TryAcquireShadow("new-shadow",()=>{fallbackReads++;return packet;},1,1);
+        Check.Need(bypassed==null&&fallbackReads==0,"Optional cache at capacity returns control without a packet read");
+        var stats=cache.Snapshot();
+        Check.Need(stats.DecodedBytes==144&&stats.ShadowDecodedBytes==0&&stats.Entries==6,
+            "Colour loads reclaimed the shadow before evicting or reducing six resident layers");
+        cache.Clear();Check.Closed(cache);return Check.Stats(cache);
+    }
+
     internal static object Run(string root)
     {
         byte[] packet=Check.Tiny(root);var output=new Dictionary<string,object>();
@@ -140,6 +180,7 @@ internal static class KernelChecks
         output["pinned_eviction_retirement_limits"]=LimitsAndRetirement(root,packet);
         output["clear_pending_race"]=Invalidation(root,packet,false);output["dispose_pending_race"]=Invalidation(root,packet,true);
         output["terminal_failures_and_creator_reentrancy"]=FailureAndReentrancy(root,packet);output["namespace_and_metadata"]=NamespaceAndMetadata(root,packet);
+        output["shadow_admission_and_failure_identity"]=ShadowAdmission(root,packet);
         return output;
     }
 }
