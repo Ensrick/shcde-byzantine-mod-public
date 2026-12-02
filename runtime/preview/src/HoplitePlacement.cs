@@ -108,6 +108,9 @@ namespace ByzantinePreview
         internal bool IsArmed => armed && MainControls.instance != null &&
             MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
 
+        // The shared HUD already validates the live native slot and carrier.
+        internal bool HasSelectionTag(int globalId) => saveRegistered && identities.Contains(globalId);
+
         /// <summary>Read the live slot, native type and global ID as one engine-locked snapshot.</summary>
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {

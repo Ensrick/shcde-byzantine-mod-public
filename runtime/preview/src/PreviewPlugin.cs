@@ -21,7 +21,7 @@ namespace ByzantinePreview
     // initialize first; the Hoplite guard then leaves its voice hooks untouched.
     [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("StrongholdStaticPreview", BepInDependency.DependencyFlags.SoftDependency)]
-    public sealed class PreviewPlugin : BaseUnityPlugin
+    public sealed partial class PreviewPlugin : BaseUnityPlugin
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";

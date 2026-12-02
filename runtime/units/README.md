@@ -58,9 +58,13 @@ game to use APIShared's selected-troop categories in single-player. The setting
 defaults off. On the first Unity update after BepInEx loads its plugins, the
 opt-in driver checks for APIShared. It waits up to two minutes for shared
 readiness and the native HUD before reading the installed menu icons once. It
-classifies only the eight Units-owned variants by their exact saved tag and
+classifies the eight Units-owned variants by their exact saved tag and
 live carrier. The three Varangian loadouts have independent category IDs.
-If the provider or required artwork is unavailable, native grouping remains.
+A compatible ByzantinePreview build also supplies its saved-tag matchers
+for live Hoplites and Border Riders when their art and identity routes are
+ready. Without that companion route or its menu icon, the kind keeps its
+native group. The shared owner activates only in a confirmed local ready
+session and returns to native grouping on loading, exit, or multiplayer.
 
 Hoplite and Border Rider are owned by ByzantinePreview. Their categories and
 the Knight Champion require separate identity and presentation integration.

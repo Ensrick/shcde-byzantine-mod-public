@@ -122,6 +122,9 @@ namespace ByzantinePreview
             }
         }
 
+        // The shared HUD already validates the live native slot and carrier.
+        internal bool HasSelectionTag(int globalId) => saveRegistered && identities.Contains(globalId);
+
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {
             global = 0;
