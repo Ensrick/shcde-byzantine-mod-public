@@ -133,7 +133,11 @@ namespace ByzantineArmorerUI
             private readonly IRetirementHost host;
             private readonly object gate;
             private CriticalSaveParticipant participant;
+            private NativeStorageRetirement retirement;
             private NativeStorageArmoryCapacity capacity;
+            private readonly bool prepareDrainedSharedHandoff;
+            private VersionedSaveLoad sharedHandoff;
+            private bool sharedHandoffReady;
             private NativeStorageArmoryWorld<MediumState> staged;
             private FrozenRecord capture;
             private const WorldMutationSource RemovalSources =
@@ -172,7 +176,12 @@ namespace ByzantineArmorerUI
             }
 
             internal Retirement(IRetirementHost host, ReadRemovalWorld readRemovalWorld = null)
+                : this(host, false, readRemovalWorld) { }
+
+            internal Retirement(IRetirementHost host, bool prepareDrainedSharedHandoff,
+                ReadRemovalWorld readRemovalWorld = null)
             {
+                this.prepareDrainedSharedHandoff = prepareDrainedSharedHandoff;
                 this.host = host ?? throw new ArgumentNullException(nameof(host));
                 gate = host.Gate ?? throw new ArgumentException("The engine monitor is required.", nameof(host));
                 this.readRemovalWorld = readRemovalWorld ?? WorldMutationEvents.TryGetCurrentWorld;
@@ -310,6 +319,7 @@ namespace ByzantineArmorerUI
                 lock (gate)
                 {
                     if (selected || !loaded || session != notice.Context.SessionId) return;
+                    if (sharedHandoff != null) { sharedHandoffReady = true; return; }
                     TryPublish(out _, out refusal);
                 }
             }
@@ -338,6 +348,7 @@ namespace ByzantineArmorerUI
                         !StringComparer.Ordinal.Equals(declaration.GoodId, MediumSharedBoot.GoodId))
                         throw new InvalidOperationException("The exact Medium owner and joined NativeStorage declaration are required.");
                     participant = enrollment;
+                    retirement = declaration;
                 }
             }
 
@@ -355,6 +366,13 @@ namespace ByzantineArmorerUI
                     var elected = Volatile.Read(ref capacity);
                     if (!HasExclusiveOwnership || participant == null || elected == null)
                     { refusal = "Medium retirement ownership is unavailable."; return; }
+                    if (prepareDrainedSharedHandoff && load.Status == VersionedSaveLoadStatus.Restored &&
+                        load.MissionSessionId > 0 && load.KeptEntryCount == 0 &&
+                        load.RecordVersion == MediumArchive.RecordVersion && load.MinimumReaderVersion == MediumArchive.RecordVersion)
+                    {
+                        PrepareSharedHandoff(load);
+                        return;
+                    }
                     if (load.MissionSessionId <= 0 || load.Status != VersionedSaveLoadStatus.Restored ||
                         load.RecordVersion != RecordVersion || load.MinimumReaderVersion != RecordVersion ||
                         load.KeptEntryCount != 0 || load.Entries.Count != 2 || !load.Entries.ContainsKey(MediumArchive.Marker) ||
@@ -383,14 +401,99 @@ namespace ByzantineArmorerUI
                 }
             }
 
+            // A first handoff may read a complete, already-drained shared checkpoint.
+            // It owns no live store and cannot enter the retirement capture path.
+            private void PrepareSharedHandoff(VersionedSaveLoad load)
+            {
+                if (load.Entries.Count != 2 || !load.Entries.ContainsKey(MediumArchive.Marker) ||
+                    !load.Entries.TryGetValue(MediumArchive.SharedEntry, out byte[] payload) ||
+                    payload.Length > MaxEntryBytes)
+                { refusal = "The drained handoff requires the complete shared Medium record."; return; }
+
+                if (!participant.TryReadPreparedNativeStorageFingerprint(load, out byte[] fingerprint, out refusal) ||
+                    fingerprint == null || fingerprint.Length != FingerprintBytes)
+                    return;
+
+                var decoded = new MediumState();
+                try
+                {
+                    decoded.LoadAny(payload, out _, out MediumState.RecordKind kind);
+                    if (kind != MediumState.RecordKind.Shared)
+                    { refusal = "The drained handoff requires a shared MED2 payload."; return; }
+                }
+                catch (InvalidDataException error) { refusal = error.Message; return; }
+                catch (EndOfStreamException error) { refusal = error.Message; return; }
+
+                if (decoded.Batches.Count != 0)
+                { refusal = "The incumbent armorer must drain every saved worker batch first."; return; }
+
+                sharedHandoff = load;
+                session = load.MissionSessionId;
+            }
+
+            // Preview only. The provider authenticates the completed shared source and
+            // owns the retirement plan. Do not commit or publish stock through this path.
+            // The detached result expires conceptually as soon as its world changes.
+            internal bool TryPrepareSharedHandoff(out MediumState detached, out string reason)
+            {
+                detached = null;
+                reason = "The held engine and exact drained shared source at ManagedReady are required.";
+                var source = sharedHandoff;
+                if (!HasExclusiveOwnership || !loaded || !sharedHandoffReady || source == null ||
+                    retirement == null || !host.CanCheckpoint())
+                    return false;
+
+                if (!retirement.TryPrepare(out var plan, out reason))
+                    return false;
+                if (!host.CanCheckpoint() || !HasExclusiveOwnership || !ReferenceEquals(sharedHandoff, source) ||
+                    !sharedHandoffReady || plan.MissionSessionId != session)
+                { reason = "The drained Medium handoff changed during storage preparation."; return false; }
+
+                var preview = new MediumState();
+                foreach (var row in plan.Allocations)
+                {
+                    var identity = new ArmorerIdentity(row.GlobalId, (byte)row.PlayerId);
+                    if (row.Pool != NativeStoragePool.Armory || row.BuildingId < 1 || row.BuildingId > 100000 ||
+                        row.PlayerId < 1 || row.PlayerId > 8 || !identity.Valid || row.Quantity < 1 ||
+                        row.Quantity > 50 || preview.Racks.ContainsKey(row.BuildingId))
+                    { reason = "A prepared shared allocation cannot be represented as a private Medium rack."; return false; }
+                    preview.Set(new RackSpace(row.BuildingId, identity, 0), row.Quantity);
+                }
+
+                detached = preview;
+                reason = string.Empty;
+                return true;
+            }
+
+            private bool MatchesSharedHandoff(VersionedSaveLoad loadedRecord)
+            {
+                // Prepared owns a receiver copy. Loaded receives the record outcome.
+                // Check both complete inputs before leaving this source readable.
+                var prepared = sharedHandoff;
+                if (prepared == null || loadedRecord.Source != prepared.Source ||
+                    !StringComparer.Ordinal.Equals(loadedRecord.FilePath, prepared.FilePath) ||
+                    loadedRecord.RecordVersion != prepared.RecordVersion ||
+                    loadedRecord.MinimumReaderVersion != prepared.MinimumReaderVersion ||
+                    loadedRecord.KeptEntryCount != prepared.KeptEntryCount ||
+                    loadedRecord.Entries.Count != prepared.Entries.Count)
+                    return false;
+
+                foreach (var entry in prepared.Entries)
+                    if (!loadedRecord.Entries.TryGetValue(entry.Key, out byte[] completed) ||
+                        !new ReadOnlySpan<byte>(entry.Value).SequenceEqual(completed))
+                        return false;
+                return true;
+            }
+
             internal void Loaded(VersionedSaveLoad load)
             {
                 lock (gate)
                 {
                     if (load.Status != VersionedSaveLoadStatus.Restored) return;
-                    if (!HasExclusiveOwnership || staged == null || session != load.MissionSessionId)
+                    if (!HasExclusiveOwnership || session != load.MissionSessionId ||
+                        (staged == null && !MatchesSharedHandoff(load)))
                     {
-                        string reason = refusal;
+                        string reason = refusal ?? "The completed Medium delivery differs from its authenticated preparation.";
                         if (!IsEarlierDelivery(load)) Reset();
                         // The registry preserves a readable but refused record when Loaded
                         // throws. Neither a previous token nor a new private owner is used.
@@ -589,6 +692,8 @@ namespace ByzantineArmorerUI
                 Volatile.Write(ref pendingRemovals, null);
                 session = 0;
                 staged = null;
+                sharedHandoff = null;
+                sharedHandoffReady = false;
                 capture = null;
                 refusal = null;
             }
@@ -600,6 +705,7 @@ namespace ByzantineArmorerUI
                     disposed = true;
                     Reset();
                     participant = null;
+                    retirement = null;
                     Volatile.Write(ref capacity, null);
                 }
             }
