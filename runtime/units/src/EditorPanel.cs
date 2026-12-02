@@ -59,6 +59,19 @@ namespace ByzantineUnits
 
         private static MainViewModel ViewModel() => viewModelField?.GetValue(null) as MainViewModel;
 
+        // Group icons use the same installed menu assets and Noesis decoder as the editor tiles.
+        internal static Func<string, ImageSource> TryGetTroopHudIconLoader(string unitsDirectory)
+        {
+            MainViewModel vm = ViewModel();
+            HUD_Main panel = vm?.HUDmain;
+            if (panel == null || panel.IsDisposed || !panel.CheckAccess()) return null;
+            string assets = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(unitsDirectory), "assets");
+            return artKey => ReadMenuImage(vm, System.IO.Path.Combine(assets, "menu_" + artKey + ".png"));
+        }
+
+        private static ImageSource ReadMenuImage(MainViewModel vm, string path) =>
+            vm == null || !File.Exists(path) ? null : vm.LoadImageFile(File.ReadAllBytes(path));
+
         internal void Update()
         {
             if (failed) return;
@@ -333,7 +346,7 @@ namespace ByzantineUnits
         {
             string path = System.IO.Path.Combine(assetsDirectory, name);
             if (!File.Exists(path)) { LogOnce("asset:" + name, "Editor menu asset missing: " + path); return null; }
-            try { return ViewModel()?.LoadImageFile(File.ReadAllBytes(path)); }
+            try { return ReadMenuImage(ViewModel(), path); }
             catch (Exception ex) { LogOnce("asset:" + name, "Editor menu asset failed: " + ex.Message); return null; }
         }
 

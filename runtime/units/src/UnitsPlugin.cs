@@ -1,4 +1,5 @@
 using BepInEx;
+using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using SHCDESE.API.LowLevel;
@@ -6,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using UnityEngine;
 using ExtenderChimps = SHCDESE.Interop.eChimps;
 using ExtenderGM = SHCDESE.Interop.GM;
@@ -51,6 +53,9 @@ namespace ByzantineUnits
         private static GarrisonReceiptBridge garrisonReceipts;
 #if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
         private static SelectionBar selectionBar;
+#else
+        private static bool distinctTroopGroups;
+        private static SharedTroopHudStartup sharedHudStartup;
 #endif
         private static int garrisonRetryTicks;
         private static bool subscribed;
@@ -94,6 +99,10 @@ namespace ByzantineUnits
             }
             if (subscribed) return;
             subscribed = true;
+#if !BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+            distinctTroopGroups = Config.Bind("Hud", "DistinctTroopGroups", false,
+                "Use APIShared to show each authored Byzantine unit group separately in single-player. Takes effect at next game start.").Value;
+#endif
             CrusaderLibrary.Instance.LibraryLoaded += context => Start(log, context.ModuleHandle, context.Memory);
             log.LogInfo($"{Name} {Version} waiting for the Script Extender; units switched on: {string.Join(", ", enabledUnits)}.");
         }
@@ -332,12 +341,28 @@ namespace ByzantineUnits
                 selectionBar = null;
                 logSource.LogWarning("Troop selection bar split unavailable; Byzantine units stay in their carrier's group. " + ex);
             }
+#else
+            if (distinctTroopGroups && !Application.isBatchMode)
+            {
+                sharedHudStartup = new SharedTroopHudStartup(Guid,
+                    (global, variant) => placement != null && placement.IsTagged(global, variant) &&
+                        UnitSprites.Covers(variant) && !SHCDESE.API.GameNetworkAPI.IsMultiplayerGame());
+            }
 #endif
             try
             {
                 panel = new EditorPanel(logSource, placement, unitsDirectory);
                 UnitsDriver.Run(() =>
                 {
+#if !BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    if (sharedHudStartup != null && sharedHudStartup.CompleteOnUnityThread(
+                        ReadSharedTroopHudProvider, ReadSharedTroopHudIcons, Stopwatch.GetTimestamp(), out string reason))
+                    {
+                        sharedHudStartup = null;
+                        if (reason == null) logSource.LogInfo("Shared Byzantine troop groups registered.");
+                        else logSource.LogWarning("Shared troop groups unavailable: " + reason);
+                    }
+#endif
                     panel?.Update();
                     UnitSprites.Refresh();
                     armorOrders?.Tick();
@@ -363,6 +388,21 @@ namespace ByzantineUnits
                 logSource.LogError("Byzantine editor buttons could not start; tagged units keep their art. " + ex);
             }
         }
+
+#if !BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        private static Assembly ReadSharedTroopHudProvider()
+        {
+            // UnitsDriver.Update runs after the Chainloader has assigned every loaded plugin instance.
+            if (!Chainloader.PluginInfos.TryGetValue(SharedTroopHudStartup.ProviderGuid, out PluginInfo provider))
+                return null;
+            // The game can destroy the BepInEx manager during startup. The retained CLR
+            // instance still identifies the loaded assembly without accessing its Unity object.
+            return provider.Instance?.GetType().Assembly;
+        }
+
+        private static Func<string, Noesis.ImageSource> ReadSharedTroopHudIcons() =>
+            EditorPanel.TryGetTroopHudIconLoader(unitsDirectory);
+#endif
 
         /// <summary>
         /// The default of AuraLowersBurns: the aura's own native hook in the fire routine

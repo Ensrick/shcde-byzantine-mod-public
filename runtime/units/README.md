@@ -51,6 +51,23 @@ after ByzantinePreview and RangerPrototype (soft dependencies), so the hook orde
 Expansion mod (RangerPrototype, currently in `BepInEx\disabled-plugins`) uses `RangerPrototype*`
 keys; the offline checks scan its sources and ByzantinePreview's for any overlap.
 
+## Optional selected-troop groups
+
+Set **Hud → DistinctTroopGroups** in ByzantineUnits.cfg before starting the
+game to use APIShared's selected-troop categories in single-player. The setting
+defaults off. On the first Unity update after BepInEx loads its plugins, the
+opt-in driver checks for APIShared. It waits up to two minutes for shared
+readiness and the native HUD before reading the installed menu icons once. It
+classifies only the eight Units-owned variants by their exact saved tag and
+live carrier. The three Varangian loadouts have independent category IDs.
+If the provider or required artwork is unavailable, native grouping remains.
+
+Hoplite and Border Rider are owned by ByzantinePreview. Their categories and
+the Knight Champion require separate identity and presentation integration.
+Keep the private experimental selection hooks disabled when testing the
+shared route. Author review is required for visuals, mixed selection and
+group commands after recruitment, editor placement and save/load.
+
 ## Units
 
 Numbers checked against the installed Script Extender 2.10.4 and the game's Assembly-CSharp
