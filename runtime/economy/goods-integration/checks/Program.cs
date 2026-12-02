@@ -85,11 +85,23 @@ internal static class Checks
         Reject(() => restored.Load(negative, true), "negative saved statistic rejected");
         restored.Load(state.Save(true), true); Require(!restored.Corrupt, "valid load recovers corruption state");
         long[,] snapshot = state.Snapshot(); state.Reset(); Require(snapshot[1, 0] == 2, "result snapshot survives unload without shared mutation");
-        var session = new MediumGoodsSession(); session.State.Credit(1, MediumCounter.Produced, 3);
-        session.Unload(); session.Unload();
+        var session = new MediumGoodsSession();
+        session.State.Credit(1, MediumCounter.Produced, 3);
+        session.State.Credit(3, MediumCounter.Produced, 7);
+        session.ObserveResultPlayer(3);
+        session.ObserveResultPlayer(null);
+        Require(session.ResultPlayer == 3, "an unavailable player sample leaves the current slot intact");
+        session.Unload();
+        session.ObserveResultPlayer(1);
+        session.Unload();
         Require(session.Results()[1, 0] == 3, "Pre/Post unload retains final results once");
+        Require(session.ResultPlayer == 3 && session.Results()[session.ResultPlayer, 0] == 7,
+            "results after teardown use the completed mission's local slot when the engine reports a different valid slot");
         Require(session.State.Count(1, MediumCounter.Produced) == 0 && session.State.Rule == TradeRule.Legacy, "unload clears active gameplay state");
-        session.BeginLoad(); Require(session.Results()[1, 0] == 0, "new map with no custom payload never inherits old result counters");
+        session.BeginLoad();
+        session.ObserveResultPlayer(9);
+        Require(session.ResultPlayer == 1 && session.Results()[1, 0] == 0,
+            "new map with no custom payload resets the local slot and does not inherit old counters");
         session.Load(restored.Save(true), true); session.Unload(); session.BeginLoad(); session.Load(restored.Save(true), true);
         Require(session.Results()[1, 0] == 2, "duplicate load plus unload/load sequence retains save counters");
     }
@@ -241,11 +253,19 @@ internal static class Checks
         ArmorerContract.RequireHash(Path.Combine(managedPath, "Assembly-CSharp.dll"), ArmorerContract.ManagedHash);
         Require(true, "GREEN: the on-disk file at Paths.ManagedPath matches the pin");
         Reject(() => ArmorerContract.RequireHash(armorerPath, new string('0', 64)), "changed dependency fails before attaching any hook");
-        // Optional: a staged Armorer candidate (FWP-D1-02: 0.2.5) must satisfy the same pinned contract.
+        // A staged build must satisfy the same pinned contract as the installed dependency.
+        string installedHash = Hash(armorerPath);
         foreach (string candidate in extraArmorers)
         {
             var staged = Assembly.LoadFile(Path.GetFullPath(candidate));
-            Require(new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs)).Economy.Assembly == staged, "staged Armorer " + Hash(candidate).Substring(0, 12) + " matches the pinned contract");
+            string stagedHash = Hash(candidate);
+            Require(new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs)).Economy.Assembly == staged,
+                "staged Armorer " + stagedHash.Substring(0, 12) + " matches the pinned contract");
+            if (stagedHash == installedHash) continue;
+            bool rejected = false;
+            try { _ = new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs), installedHash); }
+            catch (InvalidDataException) { rejected = true; }
+            Require(rejected, "a staged Armorer is refused when only the installed build's hash is allowed");
         }
     }
 }

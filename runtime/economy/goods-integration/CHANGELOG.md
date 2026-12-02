@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Keep Medium Armor score counters attached to the completed mission's local
+player slot after teardown. The next mission resets the slot and counters.
+A controlled managed fixture checks a slot change after unload and the next
+map without a saved payload. Live score-screen acceptance remains pending.
+
+Accept the exact Armorer 0.2.6 save-reader build (2dd2c25b0708) alongside
+the previously audited builds. The existing fixture checks the staged and
+installed assemblies through the same Goods contract and rejects a
+mismatched pin. Protected worker activation remains a separate step.
+
 ## 0.1.3 (2026-11-27)
 
 PROPOSED: staged, not installed. The installed 0.1.2 source (c0d69a1f) plus one more exact Armorer pin:

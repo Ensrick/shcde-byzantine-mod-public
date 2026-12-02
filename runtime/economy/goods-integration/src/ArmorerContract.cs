@@ -12,11 +12,14 @@ namespace ByzantineGoodsIntegration
     {
         // Audited Armorer builds: 0.2.4.1 (installed 2026-10-08), 0.2.5 (FWP-D1-02, built from
         // 1d70ac2a) and 0.2.6 (shared-storage dual path, built from 15a1e8d9: the Frame fields,
-        // MediumBatch fields and MediumEconomy methods below are unchanged). Exact pins only.
+        // MediumBatch fields and MediumEconomy methods below are unchanged). The 0.2.6
+        // save-reader build keeps the same hook signatures, fields, and method bodies.
         internal const string ArmorerHash = "6da4346cb295eedb21dfd110616fae298e253e59c1748942a91afe3ec8e2156f";
         internal const string ArmorerHash025 = "be1de02329243e16b4508ecce2c065f1d29db85193b1b49e9f43122b8774fd67";
         internal const string ArmorerHash026 = "1248ea94953adfcc3ce404bb63b6f6a90ddd838f1da647d13d585e73b489e58e";
-        internal static readonly string[] ArmorerHashes = { ArmorerHash, ArmorerHash025, ArmorerHash026 };
+        internal const string ArmorerHash026Reader = "2dd2c25b0708279a6b65449a40e3baaec1420942ca4149634f8e6d641f7c84e2";
+        internal static readonly string[] ArmorerHashes =
+            { ArmorerHash, ArmorerHash025, ArmorerHash026, ArmorerHash026Reader };
         internal const string ManagedHash = "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789";
         internal const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         internal readonly Type Economy;

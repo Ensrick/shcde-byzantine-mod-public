@@ -65,7 +65,7 @@ namespace ByzantineGoodsIntegration
         private readonly GoodsPanel panel;
         private bool registered, disposed;
         internal long[,] Results { get; private set; }
-        internal int ResultPlayer { get; private set; } = 1;
+        internal int ResultPlayer => session.ResultPlayer;
         private bool unloadedSinglePlayer;
         // Match the game's actual native navigation table, with native pitch 8.
         internal static readonly int[] Tradable = {12,11,13,3,14,9,16,10,2,4,6,8,17,19,21,18,20,22,23,24};
@@ -132,8 +132,7 @@ namespace ByzantineGoodsIntegration
                 try {
                     if (!session.Unloaded) {
                         unloadedSinglePlayer = SinglePlayer;
-                        int local = GamePlayerManagerAPI.Instance?.GetLocalPlayerId() ?? 1;
-                        if (local >= 1 && local <= 8) ResultPlayer = local;
+                        session.ObserveResultPlayer(GamePlayerManagerAPI.Instance?.GetLocalPlayerId());
                     }
                 } catch (Exception ex) { Error("unload_player", ex); }
                 finally { session.Unload(); }
@@ -194,8 +193,8 @@ namespace ByzantineGoodsIntegration
                 // Old Skirmish Masters records have no custom counters; do not
                 // attach the current map's results to a historical game.
                 Results = historical || !(session.Unloaded ? unloadedSinglePlayer : SinglePlayer) ? null : session.Results();
-                int local = GamePlayerManagerAPI.Instance?.GetLocalPlayerId() ?? 1;
-                if (local >= 1 && local <= 8) ResultPlayer = local;
+                if (Results != null && !session.Unloaded)
+                    session.ObserveResultPlayer(GamePlayerManagerAPI.Instance?.GetLocalPlayerId());
             } } catch (Exception ex) { Results = null; Error("results_capture", ex); }
         }
         private void VictoryScreen(HUD_MissionOver self, global::Enums.VictoryScreens screen, EngineInterface.ScoreData data)
