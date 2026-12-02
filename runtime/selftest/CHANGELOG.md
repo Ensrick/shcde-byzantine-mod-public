@@ -6,6 +6,11 @@
 - Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
 - Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
 
+## 0.1.26 S5 paid recruitment provider compatibility (2026-12-02)
+
+- Admit the exact reviewed Script Extender 2.14.6 and official 2.15.0 provider cohorts for the opt-in S5 paid Garrison probe. The binder checks the loaded provider identities, paired RedBird and KillSwitch identities, and R3. Mixed or unknown assemblies fail before placement or purchase.
+- The offline cohort checks and the staged 2.15.0 harness compile passed. The normal stock S5 route, paid role requirements and resource limits retain their existing behavior. Live purchase and reload verification remain pending.
+
 ## 0.1.25 S5 paid Garrison recruitment probe (2026-12-02)
 
 - Add an explicit batch S5 probe for one normally paid Imperial Garrison and one gold-only Varangian at the stock 2,000-unit step. Verify current pressure, the native 250-gold receipt, and both custom identity stores. An optional stock save/load cycle checks the same unit, origin and loadout.

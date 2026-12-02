@@ -41,8 +41,7 @@ namespace ByzantineSelfTest
                 "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0", "6fb29b13-3cf1-4fec-967a-f43968157a45");
             Module unitModule = Pin(run.GameRoot, "ByzantineUnits", "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
                 "85bdccda733d20dc21c2f64c2382a7ee0e8da4240ae788caec86c94b4b4bc24a", "1c9c7dab-bb99-4c22-94ff-aa429c4481f9");
-            Module extender = Pin(run.GameRoot, "SHCDESE", "BepInEx/plugins/000shcdese/SHCDESE.dll",
-                "904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d", "cb76e769-44b6-4d35-9cbd-311dcdcb6c6c");
+            Module extender = PinProviderCohort(run);
             Module game = Pin(run.GameRoot, "Assembly-CSharp", Data + "Managed/Assembly-CSharp.dll",
                 "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789", "29ade4ef-f587-422f-a1eb-f81dff066e0a",
                 allowLocationless: true);
@@ -180,9 +179,66 @@ namespace ByzantineSelfTest
         private void RequireMonitor() =>
             Require(engineLock != null && Monitor.IsEntered(engineLock), "Paid Garrison operation left the admitted engine monitor");
 
+        private static Module PinProviderCohort(SelfTestRun run)
+        {
+            const string extenderPath = "BepInEx/plugins/000shcdese/";
+            string root = run.GameRoot;
+            string sePath = InstalledPath(root, extenderPath + "SHCDESE.dll");
+            string redBirdPath = InstalledPath(root, extenderPath + "RedBird.Core.dll");
+            string r3Path = InstalledPath(root, extenderPath + "R3.dll");
+            Module se = LoadedModule(sePath, "SHCDESE");
+            Module redBird = LoadedModule(redBirdPath, "RedBird.Core");
+            Module r3 = LoadedModule(r3Path, "R3");
+            Require(typeof(R3.Observable<>).Module == r3, "Typed R3 owner differs");
+
+            string preloaderPath = InstalledPath(root, "BepInEx/patchers/SHCDESE.KillSwitch/SHCDESE.KillSwitch.Preloader.dll");
+            S4GarrisonCohort cohort;
+            using (var file = Mono.Cecil.ModuleDefinition.ReadModule(preloaderPath))
+            {
+                var patcher = file.GetType("SHCDESE.KillSwitch.Preloader.KillSwitchPatcher");
+                var patch = patcher?.Methods.SingleOrDefault(method =>
+                    method.MetadataToken.ToInt32() == S4GarrisonCohort.PatchToken);
+                bool emptyPatch = file.Assembly.Name.Name == "SHCDESE.KillSwitch.Preloader" &&
+                    patch != null && patch.Name == "Patch" && patch.IsPublic && patch.IsStatic &&
+                    patch.ReturnType.FullName == "System.Void" && patch.Parameters.Count == 1 &&
+                    patch.Parameters[0].ParameterType.FullName == "Mono.Cecil.AssemblyDefinition" &&
+                    patch.HasBody && patch.Body.Instructions.Count == 1 &&
+                    patch.Body.Instructions[0].OpCode.Code == Mono.Cecil.Cil.Code.Ret;
+                cohort = S5PaidRecruitmentCohort.Select(ReadDiskStamp(sePath, se), ReadDiskStamp(redBirdPath, redBird),
+                    new S5PaidRecruitmentCohort.Stamp(Evidence.Sha256File(preloaderPath), file.Mvid),
+                    ReadDiskStamp(r3Path, r3), emptyPatch);
+            }
+
+            run.Ev.Json("type", "s5-paid-reviewed-cohort", "name", cohort.Name, "se_sha256", cohort.SeSha,
+                "redbird_sha256", cohort.RedBirdSha, "preloader_sha256", cohort.PreloaderSha,
+                "r3_sha256", S5PaidRecruitmentCohort.R3Sha);
+            return se;
+        }
+
+        private static S5PaidRecruitmentCohort.Stamp ReadDiskStamp(string path, Module loaded)
+        {
+            using (var disk = Mono.Cecil.ModuleDefinition.ReadModule(path))
+            {
+                Require(disk.Mvid == loaded.ModuleVersionId && disk.Assembly.Name.FullName == loaded.Assembly.FullName,
+                    "Loaded assembly or disk metadata differs: " + loaded.Name);
+                return new S5PaidRecruitmentCohort.Stamp(Evidence.Sha256File(path), disk.Mvid);
+            }
+        }
+
+        private static string InstalledPath(string root, string relative) =>
+            Path.GetFullPath(Path.Combine(root, relative));
+
         private static Module Pin(string root, string name, string relative, string sha, string mvid, bool allowLocationless = false)
         {
-            string path = Path.GetFullPath(Path.Combine(root, relative));
+            string path = InstalledPath(root, relative);
+            Module module = LoadedModule(path, name, allowLocationless);
+            Require(module.ModuleVersionId == Guid.Parse(mvid) && Evidence.Sha256File(path) == sha,
+                "Installed file hash or loaded MVID differs: " + name);
+            return module;
+        }
+
+        private static Module LoadedModule(string path, string name, bool allowLocationless = false)
+        {
             Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies()
                 .Where(assembly => assembly.GetName().Name == name).ToArray();
             Require(loaded.Length == 1 && !loaded[0].IsDynamic, "Loaded owner is absent or ambiguous: " + name);
@@ -190,11 +246,9 @@ namespace ByzantineSelfTest
             Require((allowLocationless && string.IsNullOrEmpty(location)) ||
                 (!string.IsNullOrEmpty(location) && string.Equals(Path.GetFullPath(location), path, StringComparison.OrdinalIgnoreCase)),
                 "Loaded owner is outside the admitted install: " + name);
-            Module module = loaded[0].ManifestModule;
-            Require(module.ModuleVersionId == Guid.Parse(mvid) && Evidence.Sha256File(path) == sha,
-                "Installed file hash or loaded MVID differs: " + name);
-            return module;
+            return loaded[0].ManifestModule;
         }
+
 
         private static Type ExactType(Module module, string name)
         {
