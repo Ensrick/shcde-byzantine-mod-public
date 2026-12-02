@@ -1,5 +1,18 @@
 # Combat audio changelog
 
+## 0.2.0.2 (proposed)
+
+- Register the combat pain filter through APIShared when the loaded provider
+  supports both melee and projectile pain. Keep the listener disabled until
+  native readiness confirms both contexts. Older providers use the existing
+  direct routes.
+- The shared route uses the configured nonfatal playback chance. It preserves
+  the existing projectile multiplayer and batch rules and the current bow
+  rotation. The installer replaces the DLL and manifest as a pair. Keep the
+  current config and bow pack and leave the shield pack quarantined.
+- Managed fixtures passed with paired and partial provider readiness. The normal
+  release build, silent startup and listening verification remain pending.
+
 ## 0.2.0.1 (2026-11-26)
 
 - Add info.json: GUID ByzantineCombatAudio (the BepInEx GUID), NetworkMode 0

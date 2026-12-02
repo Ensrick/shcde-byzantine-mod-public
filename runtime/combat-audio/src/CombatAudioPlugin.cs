@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace ByzantineCombatAudio
 {
-    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.2.0.1")]
+    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.2.0.2")]
     [BepInDependency("000shcdese")]
     [BepInDependency(SharedHurtPlayback.ProviderGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class CombatAudioPlugin : BaseUnityPlugin
@@ -66,7 +66,7 @@ namespace ByzantineCombatAudio
                     log.LogWarning("Shared pain playback selection failed; no pain filter armed: " + refusal);
             }
             CrusaderLibrary.Instance.LibraryLoaded += context => Install(context.ModuleHandle, context.Memory);
-            log.LogInfo("Combat audio 0.2.0.1 waiting for Script Extender.");
+            log.LogInfo("Combat audio 0.2.0.2 waiting for Script Extender.");
         }
 
         private static void Install(IntPtr module, ReadOnlySpan<byte> image)
