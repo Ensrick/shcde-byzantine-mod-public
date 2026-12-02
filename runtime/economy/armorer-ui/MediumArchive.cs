@@ -26,10 +26,12 @@ namespace ByzantineArmorerUI
 
         // Legacy = raw MED2 schema 1; Shared = an envelope with a valid MED2 schema 2 "med2" entry (or a raw
         // schema 2 payload); None = no record; Unknown = anything else (kept as 0.2.5 kept it: a parse error).
-        internal static MediumState.RecordKind Peek(byte[] data)
+        internal static MediumState.RecordKind Peek(byte[] data) => Peek(data, out _);
+        internal static MediumState.RecordKind Peek(byte[] data, out int requiredReader)
         {
+            requiredReader = 0;
             if (!HasEnvelope(data)) return MediumState.Peek(data);
-            return TryReadEntries(data, out var entries, out _) && entries.TryGetValue(SharedEntry, out byte[] payload) &&
+            return TryReadEntries(data, out var entries, out _, out requiredReader) && entries.TryGetValue(SharedEntry, out byte[] payload) &&
                 MediumState.Peek(payload) == MediumState.RecordKind.Shared ? MediumState.RecordKind.Shared : MediumState.RecordKind.Unknown;
         }
 
@@ -49,9 +51,11 @@ namespace ByzantineArmorerUI
 
         // Validates every field the APIShared reader validates (signature, envelope reader floor, header,
         // length, CRC-32, entry names and bounds, no trailing bytes). Never throws.
-        internal static bool TryReadEntries(byte[] data, out Dictionary<string, byte[]> entries, out string detail)
+        internal static bool TryReadEntries(byte[] data, out Dictionary<string, byte[]> entries, out string detail) =>
+            TryReadEntries(data, out entries, out detail, out _);
+        private static bool TryReadEntries(byte[] data, out Dictionary<string, byte[]> entries, out string detail, out int requiredReader)
         {
-            entries = null;
+            entries = null; requiredReader = 0;
             if (!HasEnvelope(data) || data.Length < HeaderSize) { detail = "truncated or unsigned"; return false; }
             if (U16(data, 6) > EnvelopeVersion) { detail = "envelope reader " + U16(data, 6) + " required"; return false; }
             if (data.Length > MaximumRecordBytes) { detail = "too large"; return false; }
@@ -61,6 +65,11 @@ namespace ByzantineArmorerUI
             if (payload != data.Length - header) { detail = "length mismatch"; return false; }
             if ((uint)I32(data, CrcOffset) != Checksum(data)) { detail = "checksum mismatch"; return false; }
             if (version < 1 || minimum < 1 || minimum > version || count < 0 || count > 16384) { detail = "bad version or count"; return false; }
+            // Match the versioned codec: a newer writer is allowed, but its minimum
+            // reader must not exceed ours. Preserve a too-new record without decoding
+            // its entries; its payload cannot grant private shadow-stock authority.
+            if (minimum > RecordVersion)
+            { requiredReader = minimum; detail = "record reader " + minimum + " required; this reader is " + RecordVersion; return false; }
             var result = new Dictionary<string, byte[]>(StringComparer.Ordinal);
             int offset = header;
             for (int i = 0; i < count; i++)
@@ -123,6 +132,7 @@ namespace ByzantineArmorerUI
             internal MediumOwnerDecision Decision;
             internal MediumState.RecordKind Record;
             internal byte[] KeptRecord;     // non-null: passive; save these bytes back unchanged
+            internal int RequiredReader;   // positive only for a header/CRC-valid too-new envelope
             internal string Source = "";    // shadow source: payload SHA-256
         }
 
@@ -144,7 +154,19 @@ namespace ByzantineArmorerUI
         // (an unknown record still throws from Load after clearing the world).
         internal static Result Load(MediumState state, byte[] bytes, bool flag, bool capable, bool ready)
         {
-            var result = new Result { Record = MediumArchive.Peek(bytes) };
+            var record = MediumArchive.Peek(bytes, out int requiredReader);
+            var result = new Result { Record = record, RequiredReader = requiredReader };
+            if (requiredReader > 0)
+            {
+                // Replacing a world must not carry the preceding world's stock into
+                // an unreadable one. Keep the incoming bytes and let the existing
+                // kept-record readiness/save path stay passive, independent of APIShared.
+                state.Clear();
+                result.Decision = new MediumOwnerDecision(MediumStockOwner.Passive, MediumLoadAction.None,
+                    "medium-record-reader-" + requiredReader + "-required", true);
+                result.KeptRecord = (byte[])bytes.Clone();
+                return result;
+            }
             if (result.Record != MediumState.RecordKind.Shared)
             {
                 result.Decision = Decide(flag, capable, ready, result.Record);
