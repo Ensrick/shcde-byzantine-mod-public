@@ -51,6 +51,8 @@ namespace ByzantineCataphractTest
   private sealed class Bound{internal int Id,Global,Image,Colour,Chop,Transparency;internal bool Alternate,Ghost;internal Chimp Chimp;internal Sprite Sprite;internal string Action;internal int Phase,Facing;}
   private static Paint original;private static Hook hook;private static UnitsBridge bridge;private static ArtBank bank;private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready,painting;private static double scanned=-1;
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
+  private static readonly Func<HashSet<string>> collectActiveActions =
+      () => new HashSet<string>(bound.Values.Select(binding => binding.Action));
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly ClockRetention clockRetention=new ClockRetention();
   private static readonly DiagnosticHistory messages=new DiagnosticHistory(false);private static readonly HashSet<ObservationKey> observed=new HashSet<ObservationKey>();private static long paints,matches,lost;
@@ -110,7 +112,7 @@ namespace ByzantineCataphractTest
      DrawFrame(r,44,first?c.image1:c.image2,first?c.colour1:c.colour2,first&&c.altFrame1Set,c.chopFeet,c.transparency);
     }
     clockRetention.Begin();foreach(var b in bound.Values)if(!b.Ghost)clockRetention.Keep(b.Global);clockRetention.Prune(clocks);
-    bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.Action)));
+    bank.TrimIfOverBudget(collectActiveActions);
    }
    catch(Exception e){Fail(e);}
   }

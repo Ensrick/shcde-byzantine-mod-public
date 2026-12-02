@@ -137,20 +137,35 @@ namespace ByzantineCataphractTest
    // Cleanup must not replace the read/decode exception that refused this page.
    try{if(!ReferenceEquals(texture,null))UnityEngine.Object.Destroy(texture);}catch{}
   }
-  internal void Trim(HashSet<string> active)
+  private const long ResidentBudgetBytes = 384L * 1024 * 1024;
+
+  // The caller's action snapshot is needed only by the eviction path.
+  internal void TrimIfOverBudget(Func<HashSet<string>> getActive)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes > ResidentBudgetBytes) TrimInactive(getActive(), bytes);
+  }
+
+  private long ResidentBytesForTrim()
   {
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
    long bytes=0;checked{foreach(Track t in tracks.Values)bytes+=t.Bytes;}
+   return bytes;
+  }
+
+  internal void Trim(HashSet<string> active)
+  {
+   long bytes = ResidentBytesForTrim();
    // Keep the captured filter and sorting work out of the warm budget check.
    // A null set still reaches the original filter, including its lazy refusal.
-   if(bytes<=384L*1024*1024&&active!=null)return;
+   if(bytes<=ResidentBudgetBytes&&active!=null)return;
    TrimInactive(active,bytes);
   }
   private void TrimInactive(HashSet<string> active,long bytes)
   {
-   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
+   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=ResidentBudgetBytes)break;bytes-=t.Bytes;
 #if CAT_DDS
     dds?.RecordTrim(t.Bytes);
 #endif

@@ -266,7 +266,7 @@ internal static class Program
     private static void Trim(string template)
     {
         var io = new PageIo(); var retained = new Dictionary<string, ArtBank.Track>(StringComparer.Ordinal);
-        using (var bank = new ArtBank(Copy(template, "trim"), io))
+        using (var bank = new ArtBank(template, io))
         {
             foreach (string action in File.ReadAllLines(Path.Combine(template, "catalog.tsv")).Select(line => line.Split('\t')[0]))
             {
@@ -285,7 +285,9 @@ internal static class Program
             }
             var expectedDestroyed = expectedEvictions.SelectMany(track => track.Objects).ToArray();
             int destroyed = UnityEngine.Object.DestroyedObjects.Count;
-            bank.Trim(new HashSet<string> { "mace_walk" });
+            int activeSnapshots = 0;
+            bank.TrimIfOverBudget(() => { activeSnapshots++; return new HashSet<string> { "mace_walk" }; });
+            Check(activeSnapshots == 1, "over-budget trim reads the current active set once");
             Check(retained["mace_walk"].Bytes == active && active > 0, "active track remains resident");
             Check(retained.Values.Sum(track => track.Bytes) <= 384L * 1024 * 1024 && retained.Values.Any(track => track.Bytes == 0), "inactive whole tracks evicted to established target");
             Check(retained.Values.Sum(track => track.Bytes) == expectedBytes &&
@@ -315,6 +317,55 @@ internal static class Program
 
     private static void TrimCalls(ArtBank bank, HashSet<string> active, HashSet<string> inactive, int rounds)
     { for (int i = 0; i < rounds; i++) { bank.Trim(active); bank.Trim(inactive); } }
+
+    private static void CallTrim(ArtBank bank, Func<HashSet<string>> active, int count, bool demand)
+    {
+        if (demand)
+            for (int i = 0; i < count; i++) bank.TrimIfOverBudget(active);
+        else
+            for (int i = 0; i < count; i++) bank.Trim(active());
+    }
+
+    private static object TrimCallerDemand(ArtBank bank, ArtBank.Track first, ArtBank.Track second)
+    {
+        const int warm = 512, count = 8192;
+        var bindings = new Dictionary<int, ArtBank.Track> { { 1, first }, { 2, first }, { 3, second } };
+        int factoryCalls = 0;
+        Func<HashSet<string>> active = () =>
+        {
+            factoryCalls++;
+            return new HashSet<string>(bindings.Values.Select(binding => binding.Name));
+        };
+
+        CallTrim(bank, active, warm, false);
+        CallTrim(bank, active, warm, true);
+        Check(factoryCalls == warm, "sub-budget caller skips active snapshot construction");
+        long begin = GC.GetAllocatedBytesForCurrentThread();
+        CallTrim(bank, active, count, false);
+        long previousAllocated = GC.GetAllocatedBytesForCurrentThread() - begin;
+        begin = GC.GetAllocatedBytesForCurrentThread();
+        CallTrim(bank, active, count, true);
+        long demandAllocated = GC.GetAllocatedBytesForCurrentThread() - begin;
+        Check(factoryCalls == warm + count && previousAllocated > 0 && demandAllocated == 0,
+            "warm caller no longer allocates an action snapshot when nothing can be evicted");
+
+        begin = System.Diagnostics.Stopwatch.GetTimestamp();
+        CallTrim(bank, active, count, false);
+        long previousElapsedTicks = System.Diagnostics.Stopwatch.GetTimestamp() - begin;
+        begin = System.Diagnostics.Stopwatch.GetTimestamp();
+        CallTrim(bank, active, count, true);
+        long demandElapsedTicks = System.Diagnostics.Stopwatch.GetTimestamp() - begin;
+
+        long resident = first.Bytes;
+        first.Bytes = 384L * 1024 * 1024;
+        int before = factoryCalls;
+        bank.TrimIfOverBudget(active);
+        Check(factoryCalls == before && first.Bytes == 384L * 1024 * 1024,
+            "exact-budget caller also retains its resident track without an action snapshot");
+        first.Bytes = resident;
+        return new { count, previousAllocated, demandAllocated, previousElapsedTicks, demandElapsedTicks,
+            stopwatchFrequency = System.Diagnostics.Stopwatch.Frequency };
+    }
 
     private static object TrimEntry(ArtBank bank, ArtBank.Track[] tracks, PageIo io)
     {
@@ -352,10 +403,19 @@ internal static class Program
             long elapsedTicks = System.Diagnostics.Stopwatch.GetTimestamp() - timingStart;
             Check(tracks[0].Bytes == resident && UnityEngine.Object.DestroyedObjects.Count == destroyed && io.Loads == loads,
                 "warm trim intervals do not load or destroy owned resources");
+            object callerDemand = TrimCallerDemand(bank, tracks[0], tracks[1]);
             tracks[0].Bytes = long.MaxValue; tracks[1].Bytes = 1;
             Check(Error(() => bank.Trim(null)) is OverflowException && UnityEngine.Object.DestroyedObjects.Count == destroyed,
                 "checked resident total overflows before null filtering or destruction, as Sum did");
+            int forbiddenReads = 0;
+            Func<HashSet<string>> forbidden = () => { forbiddenReads++; return active; };
+            Check(Error(() => bank.TrimIfOverBudget(forbidden)) is OverflowException && forbiddenReads == 0,
+                "checked overflow refuses before reading current active actions");
+            Check(Task.Run(() => Error(() => bank.TrimIfOverBudget(forbidden))).GetAwaiter().GetResult()
+                is InvalidDataException && forbiddenReads == 0,
+                "off-thread DDS access refuses before the checked sum or active action snapshot");
             var evidence = new { warmupRounds, measuredRounds, invocationsPerInterval = measuredRounds * 2,
+                callerDemand,
                 trackCount = tracks.Length, residentBytes = resident, allocatedBytes = allocated,
                 allocationPassed = allocated == 0, timingElapsedTicks = elapsedTicks,
                 timingFrequency = System.Diagnostics.Stopwatch.Frequency, intervalsAreSeparate = true,
