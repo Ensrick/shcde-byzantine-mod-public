@@ -43,33 +43,48 @@ namespace ByzantinePreview
             bool attacks = Directory.Exists(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(0), AttackFile.Name));
             bool combat = Directory.Exists(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(0), CombatFile.Name));
             for (int index = 0; index < HopliteAppearance.Count; index++)
-                foreach (CarrierFile file in Files)
-                    Preflight(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), file.Name), file);
-            for (int index = 0; index < HopliteAppearance.Count; index++)
             {
                 string folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), AttackFile.Name);
                 if (Directory.Exists(folder) != attacks) throw new InvalidDataException("Partial Hoplite attack appearance package.");
-                if (attacks) Preflight(folder, AttackFile);
                 folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), CombatFile.Name);
                 if (Directory.Exists(folder) != combat) throw new InvalidDataException("Partial Hoplite combat appearance package.");
-                if (combat) Preflight(folder, CombatFile);
             }
+            // Preparing the entire bundle first avoids registering any frame from a
+            // rejected package. Release preserves tombstones for published frames.
+            var files = new List<CarrierFile>(Files);
+            if (attacks) files.Add(AttackFile);
+            if (combat) files.Add(CombatFile);
+            var prepared = new DemandLoader.PreparedAppearance[HopliteAppearance.Count][];
+            for (int index = 0; index < prepared.Length; index++)
+            {
+                string folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index));
+                var bank = new DemandLoader.PreparedAppearance[files.Count];
+                for (int track = 0; track < bank.Length; track++)
+                {
+                    CarrierFile file = files[track];
+                    bank[track] = DemandLoader.PrepareAppearance(Path.Combine(folder, file.Name), unit, file, shader);
+                }
+                prepared[index] = bank;
+            }
+
             var result = new HopliteAppearanceArt();
             var made = new List<FileArt>();
             try
             {
                 for (int i = 0; i < HopliteAppearance.Count; i++)
                 {
-                    string folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(i));
+                    DemandLoader.PreparedAppearance[] bank = prepared[i];
                     var bundle = new HopliteAppearanceTracks();
-                    bundle.Main = Load(folder, Files[0], unit, shader, made);
-                    bundle.Alert = Load(folder, Files[1], unit, shader, made);
-                    bundle.Rest = Load(folder, Files[2], unit, shader, made);
-                    bundle.Dig = Load(folder, Files[3], unit, shader, made);
-                    bundle.Run = Load(folder, Files[4], unit, shader, made);
-                    bundle.Ladder = Load(folder, Files[5], unit, shader, made);
-                    if (attacks) bundle.Attack = Load(folder, AttackFile, unit, shader, made);
-                    if (combat) bundle.Combat = Load(folder, CombatFile, unit, shader, made);
+                    bundle.Main = Publish(bank[0], made);
+                    bundle.Alert = Publish(bank[1], made);
+                    bundle.Rest = Publish(bank[2], made);
+                    bundle.Dig = Publish(bank[3], made);
+                    bundle.Run = Publish(bank[4], made);
+                    bundle.Ladder = Publish(bank[5], made);
+                    int next = Files.Length;
+                    if (attacks) bundle.Attack = Publish(bank[next++], made);
+                    if (combat) bundle.Combat = Publish(bank[next], made);
+                    prepared[i] = null;
                     result.tracks[i] = bundle;
                 }
                 return result;
@@ -77,35 +92,29 @@ namespace ByzantinePreview
             catch { Release(made); throw; }
         }
 
-        private static FileArt Load(string folder, CarrierFile file, PreviewUnit unit, Shader shader, List<FileArt> made)
+        private static FileArt Publish(DemandLoader.PreparedAppearance prepared, List<FileArt> made)
         {
-            FileArt art = PreviewArtLoader.Load(Path.Combine(folder, file.Name), unit, file, shader);
-            made.Add(art); return art;
+            FileArt art = DemandLoader.PublishAppearance(prepared);
+            made.Add(art);
+            return art;
         }
 
-        private static void Preflight(string folder, CarrierFile file)
+        // Validate the exact parsed table before the loader registers its frame objects.
+        // The bundle becomes visible only after every appearance track has succeeded.
+        internal static bool IsCompleteTrack(CarrierFile file, List<FrameEntry> frames)
         {
-            var sizes = new List<(int Width, int Height)>();
-            for (int p = 0; File.Exists(Path.Combine(folder, $"page{p}.dds")); p++)
+            switch (file.Name)
             {
-                // DDS preflight validates headers and exact file lengths.
-                byte[] a = DdsHeader.ReadPrefix(Path.Combine(folder, $"page{p}.dds"));
-                byte[] b = DdsHeader.ReadPrefix(Path.Combine(folder, $"page{p}_m.dds"));
-                (int Width, int Height) size = Size(a);
-                if (Size(b) != size) throw new InvalidDataException("Appearance colour/mask dimensions differ.");
-                sizes.Add(size);
+                case "body_pikeman": return CompleteMain(frames);
+                case "body_pikeman_alert": return HopliteAlertSequence.IsCompleteAtlas(frames);
+                case "body_pikeman_rest": return HopliteRestSequence.IsCompleteAtlas(frames);
+                case "body_pikeman_dig": return HopliteDigSequence.IsCompleteAtlas(frames);
+                case "body_pikeman_run": return HopliteRunSequence.IsCompleteAtlas(frames);
+                case "body_pikeman_ladder": return HopliteLadderSequence.IsCompleteAtlas(frames);
+                case "body_pikeman_attack": return HopliteAttackSequence.IsCompleteAtlas(frames);
+                case "body_pikeman_combat": return HopliteCombatSequence.IsCompleteAtlas(frames);
+                default: return false;
             }
-            if (sizes.Count == 0) throw new InvalidDataException("Appearance has no pages.");
-            List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(folder, "frames.tsv")), sizes, file.MaxSlot);
-            bool complete = file.Name == "body_pikeman" ? CompleteMain(frames)
-                : file.Name == "body_pikeman_alert" ? HopliteAlertSequence.IsCompleteAtlas(frames)
-                : file.Name == "body_pikeman_rest" ? HopliteRestSequence.IsCompleteAtlas(frames)
-                : file.Name == "body_pikeman_dig" ? HopliteDigSequence.IsCompleteAtlas(frames)
-                : file.Name == "body_pikeman_run" ? HopliteRunSequence.IsCompleteAtlas(frames)
-                : file.Name == "body_pikeman_attack" ? HopliteAttackSequence.IsCompleteAtlas(frames)
-                : file.Name == "body_pikeman_combat" ? HopliteCombatSequence.IsCompleteAtlas(frames)
-                : HopliteLadderSequence.IsCompleteAtlas(frames);
-            if (!complete) throw new InvalidDataException("Incomplete appearance track: " + folder);
         }
 
         private static bool CompleteMain(List<FrameEntry> frames)
@@ -119,14 +128,6 @@ namespace ByzantinePreview
                 if (!valid || !seen.Add((f.Slot, f.Alternate))) return false;
             }
             return true;
-        }
-
-        private static (int, int) Size(byte[] bytes)
-        {
-            (int width, int height) = DdsHeader.Size(bytes, "appearance page");
-            if (width < 1 || height < 1 || width > 4096 || height > 4096)
-                throw new InvalidDataException("Invalid appearance page dimensions.");
-            return (width, height);
         }
 
         private static void VerifyHashes(string root)
