@@ -253,11 +253,19 @@ internal static class Checks
         ArmorerContract.RequireHash(Path.Combine(managedPath, "Assembly-CSharp.dll"), ArmorerContract.ManagedHash);
         Require(true, "GREEN: the on-disk file at Paths.ManagedPath matches the pin");
         Reject(() => ArmorerContract.RequireHash(armorerPath, new string('0', 64)), "changed dependency fails before attaching any hook");
-        // Optional: a staged Armorer candidate (FWP-D1-02: 0.2.5) must satisfy the same pinned contract.
+        // A staged build must satisfy the same pinned contract as the installed dependency.
+        string installedHash = Hash(armorerPath);
         foreach (string candidate in extraArmorers)
         {
             var staged = Assembly.LoadFile(Path.GetFullPath(candidate));
-            Require(new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs)).Economy.Assembly == staged, "staged Armorer " + Hash(candidate).Substring(0, 12) + " matches the pinned contract");
+            string stagedHash = Hash(candidate);
+            Require(new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs)).Economy.Assembly == staged,
+                "staged Armorer " + stagedHash.Substring(0, 12) + " matches the pinned contract");
+            if (stagedHash == installedHash) continue;
+            bool rejected = false;
+            try { _ = new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs), installedHash); }
+            catch (InvalidDataException) { rejected = true; }
+            Require(rejected, "a staged Armorer is refused when only the installed build's hash is allowed");
         }
     }
 }
