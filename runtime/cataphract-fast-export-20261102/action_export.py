@@ -288,10 +288,11 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
         packets={(r['key'],r['face']):r for r in records}
         need(len(records)==640 and set(packets)=={(k,f) for k in keys for f in range(8)},
              'Exactly640 distinct phase packet receipts required')
+    resolved_folder=folder.resolve()
     result={}
     for key in keys:
         data,index=folder/(key+'.bin.partial'),folder/(key+'.idx.partial')
-        need(data.resolve().parent==folder.resolve() and index.resolve().parent==folder.resolve(),
+        need(data.resolve().parent==resolved_folder and index.resolve().parent==resolved_folder,
              'Native partial files must resolve inside the owned action folder')
         if slots==0 and not data.exists() and not index.exists():
             result[key]=dict(slots=0,data_bytes=0,index_sha256=hashlib.sha256(b'').hexdigest());continue
@@ -317,6 +318,7 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
                          'Written native packet differs from verified phase spool')
         need(data.stat().st_size>=end and (not strict or data.stat().st_size==end),'Native data extent changed')
         result[key]=dict(slots=slots,data_bytes=end,index_sha256=hashlib.sha256(raw).hexdigest())
+    need(folder.resolve()==resolved_folder,'Native action folder changed during prefix verification')
     if expected is not None: need(result==expected,'Retained checkpoint index fingerprint changed')
     return result
 
