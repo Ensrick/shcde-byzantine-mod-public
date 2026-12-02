@@ -15,6 +15,7 @@ internal static class Checks
     { using(var sha=SHA256.Create())return body.Concat(sha.ComputeHash(body)).ToArray(); }
     private static void Main(string[] args)
     {
+        if(args.Length==1&&args[0]=="--verify-stream-units"){VerifyStreamChecks.Run();return;}
         if(args.Length>0)
         {if(args.Length!=4||args[2]!="--out")throw new ArgumentException("Expected native check mode DIRECTORY --out DIRECTORY");if(args[0]=="--layers")LayerChecks.RunNative(args[1],args[3]);else if(args[0]=="--gallery")LayerChecks.RunGallery(args[1],args[3]);else if(args[0]=="--pilot")PilotChecks.Run(args[1],args[3]);else if(args[0]=="--verify-full"){using(var assets=new NativeAssets(args[1])){string result=assets.VerifyComplete();Directory.CreateDirectory(args[3]);File.WriteAllText(Path.Combine(args[3],"result.txt"),result);Console.WriteLine(result);}}else throw new ArgumentException("Unknown native check mode");return;}
         var finishPositions=new System.Collections.Generic.HashSet<string>();
