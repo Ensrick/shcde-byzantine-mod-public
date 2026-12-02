@@ -79,8 +79,21 @@ namespace ByzantineGoodsIntegration
     {
         public MediumGoodsState State { get; } = new MediumGoodsState();
         public bool Unloaded { get; private set; }
+        internal int ResultPlayer { get; private set; } = 1;
         private long[,] pendingResults;
-        public void BeginLoad() { State.Reset(); Unloaded = false; pendingResults = null; }
+        public void BeginLoad()
+        {
+            State.Reset();
+            Unloaded = false;
+            pendingResults = null;
+            ResultPlayer = 1;
+        }
+        internal void ObserveResultPlayer(int? playerId)
+        {
+            // The final result belongs to the unloaded mission even if the game reuses its player slot.
+            if (!Unloaded && playerId is int slot && slot >= 1 && slot <= 8)
+                ResultPlayer = slot;
+        }
         public void Load(byte[] payload, bool gameplaySave) { State.Load(payload, gameplaySave); Unloaded = false; pendingResults = null; }
         public void Unload()
         {

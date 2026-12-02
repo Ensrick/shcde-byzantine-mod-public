@@ -85,11 +85,23 @@ internal static class Checks
         Reject(() => restored.Load(negative, true), "negative saved statistic rejected");
         restored.Load(state.Save(true), true); Require(!restored.Corrupt, "valid load recovers corruption state");
         long[,] snapshot = state.Snapshot(); state.Reset(); Require(snapshot[1, 0] == 2, "result snapshot survives unload without shared mutation");
-        var session = new MediumGoodsSession(); session.State.Credit(1, MediumCounter.Produced, 3);
-        session.Unload(); session.Unload();
+        var session = new MediumGoodsSession();
+        session.State.Credit(1, MediumCounter.Produced, 3);
+        session.State.Credit(3, MediumCounter.Produced, 7);
+        session.ObserveResultPlayer(3);
+        session.ObserveResultPlayer(null);
+        Require(session.ResultPlayer == 3, "an unavailable player sample leaves the current slot intact");
+        session.Unload();
+        session.ObserveResultPlayer(1);
+        session.Unload();
         Require(session.Results()[1, 0] == 3, "Pre/Post unload retains final results once");
+        Require(session.ResultPlayer == 3 && session.Results()[session.ResultPlayer, 0] == 7,
+            "results after teardown use the completed mission's local slot when the engine reports a different valid slot");
         Require(session.State.Count(1, MediumCounter.Produced) == 0 && session.State.Rule == TradeRule.Legacy, "unload clears active gameplay state");
-        session.BeginLoad(); Require(session.Results()[1, 0] == 0, "new map with no custom payload never inherits old result counters");
+        session.BeginLoad();
+        session.ObserveResultPlayer(9);
+        Require(session.ResultPlayer == 1 && session.Results()[1, 0] == 0,
+            "new map with no custom payload resets the local slot and does not inherit old counters");
         session.Load(restored.Save(true), true); session.Unload(); session.BeginLoad(); session.Load(restored.Save(true), true);
         Require(session.Results()[1, 0] == 2, "duplicate load plus unload/load sequence retains save counters");
     }
