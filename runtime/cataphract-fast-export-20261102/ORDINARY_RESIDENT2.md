@@ -271,3 +271,22 @@ Portable fixtures live beside the product:
 - [Construction profile](test_capture_construction_profile.py), [native safety/clock](test_native_safety_qualification.py), [resident activation](test_resident_activation.py), [work envelope](test_work_envelope_integration.py).
 
 After adoption the ordinary fixtures accept `--postimages <runtime/cataphract-fast-export-20261102>` and `--canonical-fast <same-directory>`. Use the project's bounded CPU verification process. Their documented boundary doubles and source-slice limitations remain part of the result.
+
+## Prepared input validation
+
+The production action worker and same-film actor use one validated prepared-cache
+hit through `view_probe.validated_preparation_hit`. The maintained loader still
+freshly hashes its complete source/donor dependency manifest and validates the
+plain typed cache. Discovery is refused on that sole call, and fresh Main/scene
+identity samples bracket it, including failures. Its `prepared_cache` receipt has
+schema `cat-prepared-production-hit/1`, `validated_gets: 1`, `cache` (the actual
+loader receipt), `get_seconds`, `discovery_blocked` and `scene_identity_unchanged`.
+It does not publish `first`, `second`, warm-get or typed-equivalence claims.
+
+The existing two-get `verified_preparation` is unchanged for dedicated cache
+qualification probes. This avoids repeating that qualification in each production
+worker; it does not cache dependency hashes between calls, weaken live source or
+image guards, or change rendering/packing. CPU checks establish the call count and
+failure behavior. Native timing, resource fit, quality and the full 45-minute goal
+remain separate measurements; historical warm-validation time is not a measured
+successor saving.

@@ -683,7 +683,7 @@ def main(argv=None):
             from original_depth14_control import create_current_capture as create_capture
         from assembly_probe import freeze_snapshot_boundary,clear_owned_snapshot
         from source_refs import load_prepared
-        from view_probe import verified_preparation
+        from view_probe import validated_preparation_hit
         from native_packet import encode
         from image_residency import ImageResidency
         from actor_film_witness import film_witness,coordinate_receipt
@@ -704,8 +704,7 @@ def main(argv=None):
         def cached_only(path,root,loadout,**kwargs):
             def refuse():raise RuntimeError('Same-film requires existing verified prepared HIT')
             return load_prepared(path,root,loadout,discovery_context_factory=kwargs.get('discovery_context_factory',refuse))
-        prepared,preparation=verified_preparation(cached_only,CACHE,ROOT,sys.modules['loadout'],identity)
-        need(preparation['first']['hit']is True,'Prepared cache HIT required')
+        prepared,preparation=validated_preparation_hit(cached_only,CACHE,ROOT,sys.modules['loadout'],identity)
         result['prepared_cache']=preparation
         spec=importlib.util.spec_from_file_location('samefilm_frozen_reference',FAST.parent/'cataphract-low-memory-pilot-20261029/reference.py')
         reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)

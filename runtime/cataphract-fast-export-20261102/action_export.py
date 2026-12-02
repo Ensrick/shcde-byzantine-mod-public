@@ -918,13 +918,12 @@ def main(argv=None):
     scratch=validate_scratch(args.scratch,args.bank);cache=args.cache.resolve()
     need(cache.is_file() and cache.is_relative_to(FAST/'prepared'),'Existing owned verified preparation cache required')
     if args.action_readback or metadata_option is not None:
-        from view_probe import verified_preparation
+        from view_probe import validated_preparation_hit
         def cached_only(path,root,loadout,**kwargs):
             def refuse(): raise RuntimeError('Action readback/metadata requires an existing verified prepared cache hit')
             return load_prepared(path,root,loadout,discovery_context_factory=kwargs.get('discovery_context_factory',refuse))
-        prepared,preparation=verified_preparation(cached_only,cache,ROOT,sys.modules['loadout'],
+        prepared,preparation=validated_preparation_hit(cached_only,cache,ROOT,sys.modules['loadout'],
             lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer()) for s in bpy.data.scenes)))
-        need(preparation['first']['hit'] is True,'Existing verified prepared cache hit required')
     else: prepared,_=load_prepared(cache,ROOT,sys.modules['loadout'])
     if args.action_readback:
         from action_export_readback import action_scope

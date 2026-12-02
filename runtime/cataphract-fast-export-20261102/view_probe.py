@@ -41,6 +41,39 @@ def same_typed(a, b, *, matrix_type=None):
     raise TypeError("Unsupported prepared identity type: " + type(a).__name__)
 
 
+def validated_preparation_hit(loader, cache_path, root, loadout, scene_identity):
+    """Load one freshly validated production hit without native discovery.
+
+    ``loader`` is the maintained source_refs.load_prepared (or its hit-only
+    forwarding adapter): it freshly hashes the full dependency manifest and
+    validates/decodes the existing plain typed cache. This helper does not cache
+    hashes, unpack values again, or claim two-load equivalence. Both Main/scene
+    samples bracket that sole loader call, including failure. A miss must reach
+    the refusal factory before any discovery or cache publication can occur.
+    The original two-get verified_preparation remains a qualification probe.
+    """
+    def refuse_discovery():
+        raise RuntimeError("Production prepared cache hit required; native discovery is forbidden")
+
+    scene = scene_identity()
+    before = time.monotonic()
+    try:
+        prepared, receipt = loader(cache_path, root, loadout,
+            discovery_context_factory=refuse_discovery)
+    finally:
+        if scene_identity() != scene:
+            raise RuntimeError("Production prepared load changed Main/scene identity")
+    seconds = time.monotonic()-before
+    fields = ("sha256", "bytes", "namespace", "dependency_sha256", "dependency_manifest_sha256")
+    if (type(receipt) is not dict or receipt.get("hit") is not True
+            or any(key not in receipt for key in fields)):
+        raise RuntimeError("One validated production prepared cache hit required")
+    if type(prepared) is not dict or set(prepared) != {"refs", "donors"}:
+        raise RuntimeError("Production prepared cache is not a typed references/donors pair")
+    return prepared, dict(schema="cat-prepared-production-hit/1", validated_gets=1,
+        cache=receipt, get_seconds=seconds, discovery_blocked=True, scene_identity_unchanged=True)
+
+
 def verified_preparation(loader, cache_path, root, loadout, scene_identity):
     before = time.monotonic()
     first, initial = loader(cache_path, root, loadout)

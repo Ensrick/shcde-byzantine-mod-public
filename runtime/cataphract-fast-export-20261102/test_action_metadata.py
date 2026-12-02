@@ -163,7 +163,7 @@ class Tests(unittest.TestCase):
             exec(compile(ast.Module(body=[node],type_ignores=[]),subject.__file__,'exec'),namespace)
         self.assertEqual([str(e) for e in raised.exception.exceptions],['primary failure','cleanup failure'])
 
-    def test_hit_only_preparation_uses_exact_maintained_double_read_and_refuses_discovery(self):
+    def test_hit_only_preparation_uses_one_validated_get_and_refuses_discovery(self):
         main=next(n for n in ast.parse((DIRECTORY/'action_export.py').read_bytes()).body
                   if isinstance(n,ast.FunctionDef) and n.name=='main')
         node=next(n for n in main.body if isinstance(n,ast.If) and 'metadata_option is not None' in ast.unparse(n.test)
@@ -174,12 +174,14 @@ class Tests(unittest.TestCase):
         def loader(*args,**kwargs):
             calls.append(kwargs);self.assertIn('discovery_context_factory',kwargs)
             with self.assertRaises(RuntimeError):kwargs['discovery_context_factory']()
-            return {'prepared':(1,2,3)},dict(metadata)
+            return {'refs':{'prepared':(1,2,3)},'donors':{}},dict(metadata)
         namespace=dict(args=NS(action_readback=False),metadata_option=object(),load_prepared=loader,
             cache=self.outputs/'cache',ROOT=ROOT,sys=sys,bpy=NS(data=NS(filepath='',scenes=[])),need=subject.need)
         with patch.dict(sys.modules,{'loadout':loadout}):
             exec(compile(ast.Module(body=[node],type_ignores=[]),subject.__file__,'exec'),namespace)
-        self.assertEqual(len(calls),2);self.assertTrue(namespace['preparation']['same_typed_values'])
+        self.assertEqual(len(calls),1);self.assertEqual(namespace['preparation']['validated_gets'],1)
+        self.assertTrue(namespace['preparation']['cache']['hit'])
+        self.assertNotIn('second',namespace['preparation']);self.assertNotIn('same_typed_values',namespace['preparation'])
         metadata['hit']=False
         with patch.dict(sys.modules,{'loadout':loadout}),self.assertRaisesRegex(RuntimeError,'cache hit'):
             exec(compile(ast.Module(body=[node],type_ignores=[]),subject.__file__,'exec'),namespace)

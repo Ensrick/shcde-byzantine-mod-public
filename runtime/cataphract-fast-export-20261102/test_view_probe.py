@@ -81,6 +81,161 @@ class PreparedTests(unittest.TestCase):
             probe.same_typed(NS(), NS(), matrix_type=Matrix)
 
 
+class ProductionHitTests(unittest.TestCase):
+    """One production loader call; the real loader owns codec/dependency proof."""
+    data = PreparedTests.data
+    receipt = PreparedTests.receipt
+
+    def test_one_hit_brackets_loader_and_does_not_claim_two_get_equivalence(self):
+        events = []
+        def identity():
+            events.append('scene')
+            return 'main-scene'
+        def loader(*args, **kwargs):
+            events.append('load')
+            with self.assertRaisesRegex(RuntimeError, 'native discovery'):
+                kwargs['discovery_context_factory']()
+            return self.data(), self.receipt(True)
+        data, proof = probe.validated_preparation_hit(loader, 'cache', 'root', NS(), identity)
+        self.assertEqual(events, ['scene', 'load', 'scene'])
+        self.assertTrue(probe.same_typed(data, self.data(), matrix_type=Matrix))
+        self.assertEqual(proof['validated_gets'], 1)
+        self.assertTrue(proof['cache']['hit'])
+        self.assertTrue(proof['discovery_blocked'])
+        self.assertTrue(proof['scene_identity_unchanged'])
+        for key in ('first', 'second', 'first_get_seconds', 'warm_get_seconds', 'same_typed_values'):
+            self.assertNotIn(key, proof)
+
+    def test_miss_discovery_loader_failure_or_changed_scene_withholds_receipt(self):
+        for defect in ('miss', 'discovery', 'loader', 'scene', 'pair', 'receipt'):
+            calls, events = [], []
+            def identity():
+                events.append('scene')
+                return 'changed' if defect == 'scene' and calls else 'same'
+            def loader(*args, **kwargs):
+                calls.append(kwargs)
+                if defect == 'discovery': kwargs['discovery_context_factory']()
+                if defect == 'loader': raise ValueError('actual loader failed')
+                data, receipt = self.data(), self.receipt(defect != 'miss')
+                if defect == 'pair': data = {'refs': {}}
+                if defect == 'receipt': del receipt['dependency_manifest_sha256']
+                return data, receipt
+            with self.subTest(defect=defect), self.assertRaises((RuntimeError, ValueError)):
+                probe.validated_preparation_hit(loader, 'cache', 'root', NS(), identity)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(events, ['scene', 'scene'])
+
+    def source_fixture(self):
+        # Reuse the maintained tiny-source setup, not another fake cache codec.
+        import test_source_refs as source_tests
+        fixture = source_tests.DependencyTests('runTest')
+        fixture.setUp()
+        self.addCleanup(fixture.tearDown)
+        return fixture, source_tests.subject
+
+    def test_real_loader_rehashes_one_manifest_and_decodes_typed_hit(self):
+        fixture, source = self.source_fixture()
+        original, _ = fixture.load()
+        with patch.object(source, 'dependency_manifest', wraps=source.dependency_manifest) as manifest:
+            data, proof = probe.validated_preparation_hit(source.load_prepared, fixture.cache,
+                fixture.root, fixture.loadout, lambda: 'scene')
+        self.assertEqual(manifest.call_count, 1)
+        self.assertEqual((fixture.calls, fixture.enters), (1, 1))
+        self.assertTrue(proof['cache']['hit'])
+        self.assertTrue(probe.same_typed(original, data, matrix_type=type(original['refs']['transform'])))
+        self.assertEqual(proof['cache']['dependency_manifest_sha256'], proof['cache']['dependency_sha256'])
+        self.assertEqual(sum(row['kind'] == 'scene' for row in proof['cache']['dependency_manifest']['files']), 11)
+
+    def test_real_loader_rejects_source_or_donor_changes_without_discovery(self):
+        for defect in ('donor', 'helper', 'missing'):
+            with self.subTest(defect=defect):
+                fixture, source = self.source_fixture()
+                fixture.load()
+                prior = fixture.cache.read_bytes()
+                if defect == 'donor':
+                    fixture.write(fixture.root/fixture.coats[0]['scene'], b'changed donor bytes')
+                elif defect == 'helper':
+                    fixture.write(fixture.extra, b'changed loaded source helper')
+                else:
+                    fixture.cache.unlink()
+                with self.assertRaises((ValueError, RuntimeError)):
+                    probe.validated_preparation_hit(source.load_prepared, fixture.cache,
+                        fixture.root, fixture.loadout, lambda: 'scene')
+                self.assertEqual((fixture.calls, fixture.enters), (1, 1))
+                if defect != 'missing': self.assertEqual(fixture.cache.read_bytes(), prior)
+
+    def test_real_codec_rejects_corrupt_and_invalid_typed_payloads(self):
+        import hashlib
+        import json
+        for defect in ('integrity', 'typed'):
+            with self.subTest(defect=defect):
+                fixture, source = self.source_fixture()
+                fixture.load()
+                raw = fixture.cache.read_bytes()
+                if defect == 'integrity':
+                    corrupt = raw[:-1]+bytes([raw[-1]^1])
+                else:
+                    codec = source.cache
+                    body = json.loads(raw[codec.HEADER.size:])
+                    body['data'] = ['unsupported_object', 'must not construct']
+                    payload = json.dumps(body, separators=(',', ':')).encode('utf-8')
+                    corrupt = codec.HEADER.pack(b'CPR1', len(payload), hashlib.sha256(payload).digest())+payload
+                fixture.cache.write_bytes(corrupt)
+                with self.assertRaises(source.cache.CacheError):
+                    probe.validated_preparation_hit(source.load_prepared, fixture.cache,
+                        fixture.root, fixture.loadout, lambda: 'scene')
+                self.assertEqual((fixture.calls, fixture.enters), (1, 1))
+                self.assertEqual(fixture.cache.read_bytes(), corrupt)
+
+
+class ProductionPreparationEntryTests(unittest.TestCase):
+    """Execute the actual production entry blocks with only loader/Blender doubles."""
+    data = PreparedTests.data
+    receipt = PreparedTests.receipt
+
+    def entry(self, name):
+        tree = ast.parse((HERE/name).read_bytes())
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'main')
+        calls, scenes = [], []
+        def identity():
+            scenes.append('scene')
+            return 'same-main'
+        def loader(*args, **kwargs):
+            calls.append(kwargs)
+            with self.assertRaises(RuntimeError): kwargs['discovery_context_factory']()
+            return self.data(), self.receipt(True)
+        scope = dict(load_prepared=loader, identity=identity, CACHE='cache', cache='cache', ROOT='root',
+            sys=sys, result={}, metadata_option=object(), args=NS(action_readback=False),
+            bpy=NS(data=NS(filepath='scene', scenes=[])), need=lambda ok, why: self.assertTrue(ok, why))
+        imports = [node for node in ast.walk(main) if isinstance(node, ast.ImportFrom) and node.module == 'view_probe']
+        if name == 'action_export.py':
+            block = next(node for node in main.body if isinstance(node, ast.If)
+                and 'metadata_option is not None' in ast.unparse(node.test)
+                and any(isinstance(x, ast.ImportFrom) and x.module == 'view_probe' for x in node.body))
+            body = [block]
+        else:
+            owner = next(node for node in ast.walk(main) if isinstance(node, ast.Try)
+                and any(isinstance(x, ast.FunctionDef) and x.name == 'cached_only' for x in node.body))
+            start = next(i for i, node in enumerate(owner.body) if isinstance(node, ast.FunctionDef) and node.name == 'cached_only')
+            end = next(i for i, node in enumerate(owner.body) if isinstance(node, ast.Assign)
+                and any(isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == 'result'
+                    and isinstance(t.slice, ast.Constant) and t.slice.value == 'prepared_cache' for t in node.targets))
+            body = imports+owner.body[start:end+1]
+        with patch.dict(sys.modules, {'view_probe': probe, 'loadout': NS(sf=NS(Matrix=Matrix))}):
+            exec(compile(ast.Module(body=body, type_ignores=[]), name, 'exec'), scope)
+        self.assertEqual(len(calls), 1, 'PREPARED-SINGLE-01: production must perform exactly one freshly validated hit')
+        self.assertEqual(scope['preparation']['validated_gets'], 1)
+        self.assertTrue(scope['preparation']['cache']['hit'])
+        self.assertNotIn('second', scope['preparation'])
+        self.assertNotIn('same_typed_values', scope['preparation'])
+
+    def test_actor_production_entry_uses_one_validated_hit(self):
+        self.entry('actor_same_film_probe.py')
+
+    def test_action_production_entry_uses_one_validated_hit(self):
+        self.entry('action_export.py')
+
+
 class ProjectionTests(unittest.TestCase):
     def test_declared_commit_must_match_actual_worker_helpers(self):
         canonical = (HERE/"view_probe.py").read_bytes().replace(b"\r\n", b"\n")
