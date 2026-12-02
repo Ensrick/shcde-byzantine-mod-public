@@ -346,7 +346,7 @@ namespace ByzantineUnits
             {
                 sharedHudStartup = new SharedTroopHudStartup(Guid,
                     (global, variant) => placement != null && placement.IsTagged(global, variant) &&
-                        UnitSprites.Covers(variant) && !SHCDESE.API.GameNetworkAPI.IsMultiplayerGame());
+                        UnitSprites.Covers(variant), ReadPreviewTroopHudMatchers);
             }
 #endif
             try
@@ -398,6 +398,17 @@ namespace ByzantineUnits
             // The game can destroy the BepInEx manager during startup. The retained CLR
             // instance still identifies the loaded assembly without accessing its Unity object.
             return provider.Instance?.GetType().Assembly;
+        }
+
+        private static Func<string, Func<uint, bool>> ReadPreviewTroopHudMatchers()
+        {
+            if (!Chainloader.PluginInfos.TryGetValue("ByzantinePreview", out PluginInfo preview)) return null;
+            Type pluginType = preview.Instance?.GetType();
+            MethodInfo getMatcher = pluginType?.GetMethod("GetTroopSelectionMatcher",
+                BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+            if (getMatcher?.ReturnType != typeof(Func<uint, bool>)) return null;
+            return (Func<string, Func<uint, bool>>)Delegate.CreateDelegate(
+                typeof(Func<string, Func<uint, bool>>), getMatcher);
         }
 
         private static Func<string, Noesis.ImageSource> ReadSharedTroopHudIcons() =>

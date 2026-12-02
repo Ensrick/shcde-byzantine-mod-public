@@ -18,16 +18,19 @@ namespace ByzantineUnits
         private static readonly long UiRetryTicks = Stopwatch.Frequency / 4;
         private readonly string owner;
         private readonly OwnedTroopHudCategories categories;
+        private readonly Func<Func<string, Func<uint, bool>>> readExternalMatchers;
         private Assembly provider;
         private MethodInfo forMod, getHud;
-        private object hud;
+        private object hud, client;
         private long deadline, nextUiAttempt;
         private int terminal;
         private bool retired;
 
-        internal SharedTroopHudStartup(string owner, Func<uint, UnitVariant, bool> isTagged)
+        internal SharedTroopHudStartup(string owner, Func<uint, UnitVariant, bool> isTagged,
+            Func<Func<string, Func<uint, bool>>> readExternalMatchers = null)
         {
             this.owner = owner;
+            this.readExternalMatchers = readExternalMatchers;
             categories = new OwnedTroopHudCategories(isTagged);
         }
 
@@ -89,7 +92,7 @@ namespace ByzantineUnits
 
                 if (hud == null)
                 {
-                    object client = forMod.Invoke(null, new object[] { owner });
+                    client = forMod.Invoke(null, new object[] { owner });
                     var answers = new object[2];
                     if (!(bool)getHud.Invoke(client, answers) || answers[0] == null)
                     {
@@ -107,7 +110,9 @@ namespace ByzantineUnits
                     nextUiAttempt = now + UiRetryTicks;
                     return false;
                 }
-                categories.TryRegister(provider, hud, images, out reason);
+                SharedTroopHudSession session = SharedTroopHudSession.TrySubscribe(provider, client, out reason);
+                if (session != null)
+                    categories.TryRegister(provider, hud, images, session, out reason, readExternalMatchers?.Invoke());
             }
             catch (Exception error)
             {

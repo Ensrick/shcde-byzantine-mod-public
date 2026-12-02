@@ -19,7 +19,7 @@ namespace ByzantineUnits
         }
 
         internal bool TryRegister(Assembly provider, object hud, Func<string, ImageSource> approvedIcon,
-            out string reason)
+            SharedTroopHudSession session, out string reason, Func<string, Func<uint, bool>> findExternalMatcher = null)
         {
             if (attempted) { reason = "The process-lifetime HUD registration was already attempted."; return false; }
             if (provider == null || hud == null)
@@ -55,23 +55,39 @@ namespace ByzantineUnits
                 object selection = Enum.Parse(surface, "TroopSelection");
                 foreach (SelectionKind kind in UnitSelectionKinds.Kinds)
                 {
-                    if (kind.External) continue;
-                    if (!UnitCatalog.TryFind(kind.Key, kind.Loadout, out UnitVariant variant) || variant.Chimp != kind.Carrier)
-                        throw new InvalidOperationException("The existing selection kind differs from its unit catalog.");
+                    Func<uint, bool> matchesTag;
+                    if (kind.External)
+                    {
+                        matchesTag = findExternalMatcher?.Invoke(kind.Key);
+                        if (matchesTag == null) continue;
+                    }
+                    else
+                    {
+                        if (!UnitCatalog.TryFind(kind.Key, kind.Loadout, out UnitVariant variant) || variant.Chimp != kind.Carrier)
+                            throw new InvalidOperationException("The existing selection kind differs from its unit catalog.");
+                        matchesTag = globalId => isTagged(globalId, variant);
+                    }
+
                     ImageSource image = approvedIcon(kind.ArtKey);
                     if (image == null)
-                    { reason = "Approved troop icon unavailable: " + kind.ArtKey; return false; }
+                    {
+                        if (kind.External) continue;
+                        reason = "Approved troop icon unavailable: " + kind.ArtKey;
+                        return false;
+                    }
                     var icon = new LoadedIcon(image);
                     Delegate imageResolver = Delegate.CreateDelegate(resolver, icon, nameof(LoadedIcon.Get));
                     string categoryId = kind.Loadout == null ? kind.Key : kind.Key + ":" + kind.Loadout;
                     object category = define.Invoke(new object[] { categoryId, kind.Plural, kind.Carrier,
                         selection, imageResolver, null, kind.Index });
-                    pending.Add(new[] { category, CreateMatcher(snapshot, matcher, variant), null });
+                    pending.Add(new[] { category, CreateMatcher(snapshot, matcher, kind.Carrier, matchesTag), null });
                 }
 
                 // Keep the entire proposed set dormant until every registration succeeds.
                 attempted = true;
-                setActive.Invoke(hud, new object[] { false });
+                var activate = (Action<bool>)Delegate.CreateDelegate(typeof(Action<bool>), hud, setActive);
+                var requestRefresh = (Action)Delegate.CreateDelegate(typeof(Action), hud, refresh);
+                activate(false);
                 foreach (object[] args in pending)
                 {
                     if ((bool)register.Invoke(hud, args)) continue;
@@ -79,9 +95,12 @@ namespace ByzantineUnits
                         ?? "A shared Unit HUD category registration was refused.";
                     return false;
                 }
-                setActive.Invoke(hud, new object[] { true });
                 ready = true;
-                refresh.Invoke(hud, null);
+                session.EnableAfterRegistration(active =>
+                {
+                    activate(active);
+                    if (active) requestRefresh();
+                });
                 reason = null;
                 return true;
             }
@@ -94,22 +113,20 @@ namespace ByzantineUnits
             }
         }
 
-        private Delegate CreateMatcher(Type snapshot, Type matcher, UnitVariant variant)
+        private Delegate CreateMatcher(Type snapshot, Type matcher, int carrierType, Func<uint, bool> matchesTag)
         {
             // Compiled delegates do no reflection or asset reads on selection.
             var unit = Expression.Parameter(snapshot, "unit");
             var global = Expression.Property(unit, "GlobalId");
-            var carrier = Expression.Equal(Expression.Property(unit, "VanillaType"), Expression.Constant(variant.Chimp));
+            var carrier = Expression.Equal(Expression.Property(unit, "VanillaType"), Expression.Constant(carrierType));
             var valid = Expression.AndAlso(Expression.NotEqual(unit, Expression.Constant(null, snapshot)),
                 Expression.AndAlso(Expression.Property(unit, "IsAlive"),
                 Expression.AndAlso(carrier, Expression.GreaterThan(Expression.Property(unit, "GameId"), Expression.Constant(0)))));
-            Func<uint, UnitVariant, bool> resolveTag = MatchesReadyTag;
-            var tagged = Expression.Invoke(Expression.Constant(resolveTag), global, Expression.Constant(variant));
+            Func<uint, bool> resolveTag = globalId => ready && matchesTag(globalId);
+            var tagged = Expression.Invoke(Expression.Constant(resolveTag), global);
             var marked = Expression.AndAlso(Expression.NotEqual(global, Expression.Constant(0U)), tagged);
             return Expression.Lambda(matcher, Expression.AndAlso(valid, marked), unit).Compile();
         }
-
-        private bool MatchesReadyTag(uint globalId, UnitVariant variant) => ready && isTagged(globalId, variant);
 
         private sealed class LoadedIcon
         {
