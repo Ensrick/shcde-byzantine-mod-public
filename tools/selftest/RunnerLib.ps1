@@ -899,16 +899,18 @@ function Read-SignatureFile([string]$Path) {
 <#
   The scenario-specific guard arguments after -byz-scenario: S5 requires its opponent count (1-7, the computer lords of
   the skirmish; GamePlayerManagerAPI.MAX_PLAYERS is 8) and takes an optional -S5MaxUnits (1-20000: only the plan steps
-  at or below it run; 0 = every step); every other scenario refuses both. Mirrors SelfTestGuard.cs.
+  at or below it run; 0 = every step). Explicit -S5ExtremeTroops selects the stock Extreme Troops option;
+  its default is off. Other scenarios refuse all three S5 options. Mirrors SelfTestGuard.cs.
 #>
-function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0) {
+function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0, [bool]$S5ExtremeTroops = $false) {
     if ($Scenario -eq 'S5') {
         if ($S5Opponents -lt 1 -or $S5Opponents -gt 7) { throw "-Scenario S5 requires -S5Opponents 1-7 (got $S5Opponents)." }
         if ($S5MaxUnits -lt 0 -or $S5MaxUnits -gt 20000) { throw "-S5MaxUnits must be 0 (every step) or 1-20000 (got $S5MaxUnits)." }
-        return "-byz-s5-opponents $S5Opponents" + $(if ($S5MaxUnits -gt 0) { " -byz-s5-max-units $S5MaxUnits" } else { '' })
+        return "-byz-s5-opponents $S5Opponents" + $(if ($S5MaxUnits -gt 0) { " -byz-s5-max-units $S5MaxUnits" } else { '' }) + $(if ($S5ExtremeTroops) { ' -byz-s5-extreme-troops' } else { '' })
     }
     if ($S5Opponents -ne 0) { throw "-S5Opponents is permitted only with -Scenario S5." }
     if ($S5MaxUnits -ne 0) { throw "-S5MaxUnits is permitted only with -Scenario S5." }
+    if ($S5ExtremeTroops) { throw "-S5ExtremeTroops is permitted only with -Scenario S5." }
     return ''
 }
 

@@ -66,9 +66,10 @@ namespace ByzantineSelfTest
         public int StallMs;
         public int S5Opponents;
         public int S5MaxUnits;   // 0: every plan step
+        public bool S5ExtremeTroops;   // explicit stock setup opt-in; absent preserves native defaults
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -83,6 +84,7 @@ namespace ByzantineSelfTest
         public const int MaxS5Opponents = 7;
         public const string FlagS5MaxUnits = "-byz-s5-max-units";
         public const int MaxS5MaxUnits = 20000;
+        public const string FlagS5ExtremeTroops = "-byz-s5-extreme-troops";
         public const int DefaultDeadlineSeconds = 400;
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
@@ -179,6 +181,13 @@ namespace ByzantineSelfTest
                 string value = ValueAfter(args, s5MaxAt);
                 if (value == null || !int.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out s5MaxUnits) || s5MaxUnits < 1 || s5MaxUnits > MaxS5MaxUnits)
                     return Refuse(FlagS5MaxUnits + " value '" + (value ?? "") + "' is not a whole number between 1 and " + MaxS5MaxUnits);
+            }
+
+            int s5ExtremeFlags = Count(args, FlagS5ExtremeTroops, out _);
+            if (s5ExtremeFlags > 0)
+            {
+                if (scenario != "S5") return Refuse(FlagS5ExtremeTroops + " is permitted only with scenario S5");
+                if (s5ExtremeFlags > 1) return Refuse(FlagS5ExtremeTroops + " is given " + s5ExtremeFlags + " times");
             }
 
             int deadlines = Count(args, FlagDeadline, out int deadlineAt);
@@ -309,6 +318,7 @@ namespace ByzantineSelfTest
                 StallMs = stallMs,
                 S5Opponents = s5Opponents,
                 S5MaxUnits = s5MaxUnits,
+                S5ExtremeTroops = s5ExtremeFlags == 1,
             };
         }
 

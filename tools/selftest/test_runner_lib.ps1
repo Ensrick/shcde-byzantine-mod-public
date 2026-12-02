@@ -642,6 +642,21 @@ T 'S5 graphics refused' $refused
 T 'S5 batch flags unchanged' ((Get-SelfTestLaunchFlags $false 'S5') -ceq '-batchmode -nosound -silent-crashes')
 T 'S5 guard arguments carry the opponent count' ((Get-ScenarioArguments 'S5' 4) -ceq '-byz-s5-opponents 4' -and (Get-ScenarioArguments 'S5' 7) -ceq '-byz-s5-opponents 7' -and (Get-ScenarioArguments 'S5' 1) -ceq '-byz-s5-opponents 1')
 T 'S5 guard arguments carry -S5MaxUnits when set' ((Get-ScenarioArguments 'S5' 2 2000) -ceq '-byz-s5-opponents 2 -byz-s5-max-units 2000' -and (Get-ScenarioArguments 'S5' 2 0) -ceq '-byz-s5-opponents 2')
+T 'S5 Extreme Troops default and explicit false preserve the three-argument command' ((Get-ScenarioArguments 'S5' 2 2000 $false) -ceq (Get-ScenarioArguments 'S5' 2 2000) -and (Get-ScenarioArguments 'S5' 2 0 $false) -ceq '-byz-s5-opponents 2')
+T 'S5 Extreme Troops opt-in appends exactly one guard flag' ((Get-ScenarioArguments 'S5' 2 2000 $true) -ceq '-byz-s5-opponents 2 -byz-s5-max-units 2000 -byz-s5-extreme-troops' -and (Get-ScenarioArguments 'S5' 7 0 $true) -ceq '-byz-s5-opponents 7 -byz-s5-extreme-troops')
+foreach ($other in @('S0', 'S1', 'S2', 'S3', 'S4')) {
+    $threw = $false; try { Get-ScenarioArguments $other 0 0 $true | Out-Null } catch { $threw = $true }
+    T "S5 Extreme Troops with $other refused" $threw
+}
+# The same JSON helpers carry the runner's detached parameters. Exercise both
+# Boolean values and the actual argument producer; this does not launch a runner.
+foreach ($extreme in @($false, $true)) {
+    $detachedFile = Join-Path $WorkDir ("s5-detached-extreme-$extreme.json")
+    Save-JsonAtomic $detachedFile ([ordered]@{ Params = [ordered]@{ Scenario = 'S5'; S5Opponents = 2; S5MaxUnits = 2000; S5ExtremeTroops = [bool]$extreme } })
+    $detached = (Read-JsonFile $detachedFile)['Params']
+    $expectedArgs = '-byz-s5-opponents 2 -byz-s5-max-units 2000' + $(if ($extreme) { ' -byz-s5-extreme-troops' } else { '' })
+    T "S5 detached JSON preserves Extreme Troops $extreme and its actual command" ($detached['S5ExtremeTroops'] -is [bool] -and $detached['S5ExtremeTroops'] -eq $extreme -and (Get-ScenarioArguments $detached['Scenario'] $detached['S5Opponents'] $detached['S5MaxUnits'] $detached['S5ExtremeTroops']) -ceq $expectedArgs)
+}
 foreach ($bad in @(-1, 20001)) {
     $threw = $false; try { Get-ScenarioArguments 'S5' 2 $bad | Out-Null } catch { $threw = $true }
     T "S5 -S5MaxUnits $bad refused" $threw

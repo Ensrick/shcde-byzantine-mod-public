@@ -250,6 +250,29 @@ namespace ByzantineSelfTest
         }
     }
 
+    /// <summary>Explicit S5-only stock Extreme Troops selection and its pre-staging readback.
+    /// The ordinary path preserves the native setup. Extreme Troops exposes IDs 1..9999 in the
+    /// existing shared unit record domain; it does not promise 10000 military units. Counts and
+    /// the plan reserve remain the separate S5Pool admission. No raw native limit is written.</summary>
+    internal static class S5StockCapacity
+    {
+        public const int ExtremeReportedLimit = 9999;
+
+        public static int SetupFlag(bool requested, int nativeDefault) => requested ? 1 : nativeDefault;
+
+        /// <summary>Null admits the explicit request only after the real native setup getter and
+        /// current PlayState agree. Called before initial staging and again before each later step
+        /// (including after save/load). Default-off callers retain their existing admission.</summary>
+        public static string Problem(bool requested, int returnedSetupFlag, int chimpsLimit, int recordSpan)
+        {
+            if (!requested) return null;
+            if (returnedSetupFlag != 1) return $"stock Extreme Troops setup readback is {returnedSetupFlag}, expected 1";
+            if (chimpsLimit != ExtremeReportedLimit) return $"stock Extreme Troops chimps_limit is {chimpsLimit}, expected {ExtremeReportedLimit}";
+            if (recordSpan != ExtremeReportedLimit) return $"SE unit record span is {recordSpan}, expected {ExtremeReportedLimit}";
+            return null;
+        }
+    }
+
     internal static class S5Pool
     {
         /// <summary>The usable unit-record ceiling: the engine's own limit (PlayState.chimps_limit) when it is positive and

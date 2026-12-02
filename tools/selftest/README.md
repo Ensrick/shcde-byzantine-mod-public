@@ -388,9 +388,19 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   (`GameUnitManagerAPI` array, records 1..9999; SE `GameUnitManager.NativeUnitSlotCount` 10,000 with record 0 reserved).
   Records are shared by military, civilians and animals; the military count uses the plan's explicit allowlist (lords
   counted apart).
-- **Steps** 500, 2,000 and the 10,000 engine-ceiling step, military units in total over all players. The engine limit
-  of The Killing Plains is `PlayState.chimps_limit` 2999 (run-20261127-131804), so the 10,000 request becomes the
-  ceiling step and is reported as capped by the engine (5,000 was dropped: it could never be reached either). Each step is capped at what the engine
+- **Stock Extreme Troops (explicit opt-in; live verification pending).** Add `-S5ExtremeTroops` to batch S5 to set
+  only `MultiplayerSetupData.extreme_troops` on the existing stock start. Omission preserves the original defaults;
+  other scenarios, graphics startup and recovery refuse the switch. It is passed as `-byz-s5-extreme-troops` and an
+  explicit Boolean in detached parameters. Before staging, the driver must read the actual returned stock setup,
+  require `extreme_troops == 1` and `PlayState.chimps_limit == 9999`, and retain the occupied-record census and
+  400-record reserve. Missing or inconsistent readback refuses staging. This selects no raw limit write or new hook,
+  changes no plan/schema or resource budget, and does not persist a new user setting: the existing runner transaction
+  preserves/restores the game/user configuration files it covers and verifies its protected files and Saves listing.
+- **Steps** 500, 2,000 and the 10,000 requested military target, in total over all players. The ordinary setup observed
+  on The Killing Plains reports `PlayState.chimps_limit` 2999 (run-20261127-131804): the native allocation-ID search
+  bound is 3,000 with ID0 reserved. Stock Extreme Troops selects a bound of 10,000, exposing the existing 9,999 shared
+  IDs; it does not enlarge the record array. Civilians, animals, existing records and the 400-record reserve still
+  reduce the reachable military total. A capped run is never evidence of 10,000 simultaneous military units. Each step is capped at what the engine
   can represent: `min(target, military alive + headroom)`, headroom = min(chimps_limit, record span) - max(engine count,
   occupied records) - `pool_reserve_units` (400, left for the lords' civilians and recruits). A cap is a NOTE with both
   numbers, never claimed as reached. The deficit is split over the players (fewest military first), spawned with the SE

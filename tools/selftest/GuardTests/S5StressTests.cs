@@ -50,6 +50,7 @@ namespace ByzantineSelfTest.GuardTests
             Plan(shipped);
             Slots();
             Pool();
+            StockCapacity();
             Allocation();
             StopRules(shipped);
             MaxUnits(shipped);
@@ -93,7 +94,7 @@ namespace ByzantineSelfTest.GuardTests
 
         private static void Refused(string name, GuardDecision d)
         {
-            T("guard " + name, d.Mode == GuardMode.RefuseAndQuit && d.RunId == null && d.Scenario == null && d.S5Opponents == 0, d.ToString());
+            T("guard " + name, d.Mode == GuardMode.RefuseAndQuit && d.RunId == null && d.Scenario == null && d.S5Opponents == 0 && !d.S5ExtremeTroops, d.ToString());
         }
 
         private static void Guard()
@@ -120,6 +121,14 @@ namespace ByzantineSelfTest.GuardTests
             Refused("opponents with S1", Decide(Args("-byz-scenario", "S1", "-byz-s5-opponents", "2"), true));
             Refused("opponents with S3", Decide(Args("-byz-scenario", "S3", "-byz-s5-opponents", "2"), true));
             Refused("opponents with the default S0", Decide(Args("-byz-s5-opponents", "2"), true));
+            var extreme = Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-extreme-troops"), true);
+            T("guard stock Extreme Troops explicit opt-in", extreme.Mode == GuardMode.Active && extreme.S5ExtremeTroops, extreme.ToString());
+            T("guard default S5 keeps stock setup unchanged", !Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2"), true).S5ExtremeTroops);
+            Refused("Extreme Troops duplicated", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-extreme-troops", "-byz-s5-extreme-troops"), true));
+            foreach (string other in new[] { "S0", "S1", "S2", "S3", "S4" })
+                Refused("Extreme Troops outside S5: " + other, Decide(Args("-byz-scenario", other, "-byz-s5-extreme-troops"), true));
+            Refused("Extreme Troops without opponents", Decide(Args("-byz-scenario", "S5", "-byz-s5-extreme-troops"), true));
+
             Refused("S5 without -batchmode", Decide(new[] { "game.exe", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S5", "-byz-s5-opponents", "2" }, false));
             const string desktop = "ByzSelfTest-" + Id + "-0123456789abcdef0123456789abcdef";
             var genv = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id, [SelfTestGuard.EnvDesktop] = desktop };
@@ -245,6 +254,22 @@ namespace ByzantineSelfTest.GuardTests
             int c = S5Pool.CappedTarget(10000, 4800, 3500, out string why);
             T("10,000 capped at what the engine can represent", c == 8300 && why != null && why.Contains("10000") && why.Contains("8300"), why ?? "");
             T("reachable target is not capped", S5Pool.CappedTarget(2000, 100, 5000, out string none) == 2000 && none == null);
+        }
+
+        private static void StockCapacity()
+        {
+            T("stock capacity default preserves native off and on", S5StockCapacity.SetupFlag(false, 0) == 0 && S5StockCapacity.SetupFlag(false, 1) == 1);
+            T("stock capacity opt-in selects exactly the stock flag", S5StockCapacity.SetupFlag(true, 0) == 1 && S5StockCapacity.SetupFlag(true, 1) == 1);
+            T("stock capacity ordinary path retains old admission", S5StockCapacity.Problem(false, -1, 2999, 9999) == null);
+            T("stock capacity opt-in accepts matching native readback", S5StockCapacity.Problem(true, 1, 9999, 9999) == null);
+            T("stock capacity refuses missing and off setup readback", S5StockCapacity.Problem(true, -1, 9999, 9999) != null && S5StockCapacity.Problem(true, 0, 9999, 9999) != null);
+            T("stock capacity refuses non-stock flag", S5StockCapacity.Problem(true, 2, 9999, 9999) != null);
+            T("stock capacity refuses old and unreadable native limits", S5StockCapacity.Problem(true, 1, 2999, 9999) != null && S5StockCapacity.Problem(true, 1, -1, 9999) != null);
+            T("stock capacity refuses an unqualified record domain", S5StockCapacity.Problem(true, 1, 9999, 10000) != null && S5StockCapacity.Problem(true, 1, 9999, 0) != null);
+            int room = S5Pool.Headroom(9999, 900, 9999, 1200, 400);
+            int reachable = S5Pool.CappedTarget(10000, 600, room, out string reason);
+            T("stock capacity keeps 400 reserve and actual occupied headroom", room == 8399 && reachable == 8999 && reason != null);
+            T("stock capacity does not relabel capped 10000 military as complete", reachable < 10000 && reason != null && reason.Contains("10000") && reason.Contains("8999"), reason ?? "");
         }
 
         private static void Allocation()

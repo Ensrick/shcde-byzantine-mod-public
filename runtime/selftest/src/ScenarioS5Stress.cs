@@ -71,6 +71,7 @@ namespace ByzantineSelfTest
         internal const string CheckPlan = "S5 stress plan and inputs";
         internal const string CheckStart = "S5 skirmish started with the requested computer opponents";
         internal const string CheckLimits = "S5 native unit pool limits recorded";
+        internal const string CheckExtremeTroops = "S5 stock Extreme Troops setup and shared ID limit verified before staging";
         internal const string CheckMove = "S5 mass move orders moved units";
         internal const string CheckBattle = "S5 melee/projectile battle observed";
         internal const string CheckProjectile = "S5 projectile kills observed";
@@ -492,6 +493,7 @@ namespace ByzantineSelfTest
                 Ev.Expect(StepCheck(t));
                 if (_plan.SaveLoadAfterSteps.Contains(t)) Ev.Expect(SaveCheck(t), LoadCheck(t));
             }
+            if (_run.Decision.S5ExtremeTroops) Ev.Expect(CheckExtremeTroops);
             _rng = new System.Random(_plan.Seed);
             _recordSpan = GameUnitManagerAPI.Instance.GetUnitArray().Length;
 
@@ -568,6 +570,8 @@ namespace ByzantineSelfTest
             var setup = global::EngineInterface.initMultiplayerGame(true);   // native skirmish defaults (the skirmish menu's own first call)
             if (setup == null) throw new InvalidOperationException("EngineInterface.initMultiplayerGame(true) returned no setup data");
             string nativeDefaults = setup.ToString();
+            int nativeExtremeTroops = setup.extreme_troops;
+            setup.extreme_troops = S5StockCapacity.SetupFlag(_run.Decision.S5ExtremeTroops, nativeExtremeTroops);
             setup.starting_gamespeed = _plan.GameSpeed;
             setup.autosave = 0;
             var info = new global::CrusaderDE.HUD_IngameMenu.RestartSkirmishMapInfo { selectedHeader = _header, MPsetupData = setup };
@@ -580,7 +584,9 @@ namespace ByzantineSelfTest
                 lords.Add(new S5Obj().Add("slot", i + 1).Add("lord_type", _plan.AiLordTypes[i - 1]).Add("lord_full_type", slots.LordTypes[i]).Add("name", name).Add("team", slots.Teams[i]).Add("colour", slots.Colours[i]));
             }
             _result.Add("start", new S5Obj().Add("route", "MainViewModel.FRONTMultiplayer.RestartSkirmishGame(RestartSkirmishMapInfo) from the main menu (stock in-game Restart skirmish entry)")
-                .Add("native_defaults", nativeDefaults).Add("setup", setup.ToString()).Add("lord_types", slots.LordTypes.Select(v => (object)v).ToList())
+                .Add("native_defaults", nativeDefaults).Add("setup", setup.ToString())
+                .Add("stock_extreme_troops_requested", _run.Decision.S5ExtremeTroops).Add("native_default_extreme_troops", nativeExtremeTroops)
+                .Add("applied_extreme_troops", setup.extreme_troops).Add("lord_types", slots.LordTypes.Select(v => (object)v).ToList())
                 .Add("teams", slots.Teams.Select(v => (object)v).ToList()).Add("colours", slots.Colours.Select(v => (object)v).ToList()).Add("computer_lords", lords)
                 .Add("native_random_seed", "not controlled (EngineInterface.StartMultiplayerGame inside the stock route)"));
             Ev.Note($"S5 starting a skirmish on {Path.GetFileName(_mapPath)} with {_opponents} computer opponents (lord types {string.Join(",", _plan.AiLordTypes.Take(_opponents))}); setup {setup}");
@@ -647,6 +653,7 @@ namespace ByzantineSelfTest
             _players.Clear();
             for (int p = 1; p <= _opponents + 1; p++) _players.Add(p);
             Ev.Pass(CheckStart, $"skirmish running {now - _phaseStart:0.0} s after the briefing step ({ReadyDetail()}); human player 1 and computer lords in slots 2..{_opponents + 1} alive with their lords (first poll at OnTick {_firstAdmissionTick}: {_firstAdmission}; admitted at OnTick {SelfTestDriver.Ticks}); briefing resumed {_briefingResumed}; map {Path.GetFileName(_mapPath)}");
+            if (_run.Decision.S5ExtremeTroops) VerifyExtremeTroops("startup", TakeCensus(), _result);
             PlaceRally();
             StartWindow("baseline", now);
             Go(Phase.Baseline, now, (float)_plan.BaselineSeconds);
@@ -727,6 +734,44 @@ namespace ByzantineSelfTest
 
         // ---- 3. baseline and limits
 
+        /// <summary>The stock getter reads the active native setup under EngineInterface.threadLock.
+        /// Never call initMultiplayerGame as a readback: that would pre-initialize the game again.
+        /// The default path does no additional native read and keeps its existing admission.
+        /// Failure is fatal to staging; Tick routes it to Final without entering Spawn.</summary>
+        private void VerifyExtremeTroops(string where, Census census, S5Obj record)
+        {
+            if (!_run.Decision.S5ExtremeTroops) return;
+            int flag = -1, limit = -1, count = -1;
+            string readFailure = null;
+            try
+            {
+                lock (_run.EngineLock)
+                {
+                    var setup = global::EngineInterface.getMultiplayerStartingData();
+                    flag = setup?.extreme_troops ?? -1;
+                    var state = global::GameData.Instance?.lastGameState;
+                    limit = state?.chimps_limit ?? -1;
+                    count = state?.chimps_count ?? -1;
+                }
+            }
+            catch (Exception ex) { readFailure = "stock capacity readback unavailable: " + ex.GetType().Name + ": " + ex.Message; }
+            string problem = readFailure ?? S5StockCapacity.Problem(true, flag, limit, _recordSpan);
+            record.Add("stock_extreme_troops_readback", new S5Obj().Add("where", where).Add("requested", true)
+                .Add("setup_extreme_troops", flag).Add("chimps_limit", limit).Add("chimps_count", count)
+                .Add("se_unit_record_span", _recordSpan).Add("occupied_records", census.Occupied)
+                .Add("military_alive", census.MilitaryAlive).Add("pool_reserve_units", _plan.PoolReserveUnits)
+                .Add("problem", problem));
+            Ev.Bz("summary", false, "topic", "s5-stock-extreme-readback", "where", where, "setup_extreme_troops", flag,
+                "chimps_limit", limit, "chimps_count", count, "occupied", census.Occupied, "military_alive", census.MilitaryAlive);
+            if (problem != null)
+            {
+                Ev.Fail(CheckExtremeTroops, where + ": " + problem + "; no new staging admitted");
+                WriteResult();
+                throw new InvalidOperationException(problem);
+            }
+            if (where == "startup") Ev.Pass(CheckExtremeTroops, $"stock setup flag {flag}, shared ID limit {limit}, SE span {_recordSpan}; occupied {census.Occupied}, military alive {census.MilitaryAlive}; reserve {_plan.PoolReserveUnits} remains excluded by S5Pool");
+        }
+
         private void DoBaseline(float now)
         {
             var c = TakeCensus();
@@ -783,6 +828,7 @@ namespace ByzantineSelfTest
             _step.Record.Add("index", _stepIndex).Add("target", target).Add("started_utc", Evidence.Utc());
             var c = TakeCensus();
             var ps = global::GameData.Instance?.lastGameState;
+            VerifyExtremeTroops("step " + target, c, _step.Record);
             int headroom = S5Pool.Headroom(ps?.chimps_limit ?? 0, ps?.chimps_count ?? 0, _recordSpan, c.Occupied, _plan.PoolReserveUnits);
             _step.Capped = S5Pool.CappedTarget(target, c.MilitaryAlive, headroom, out _step.CapReason);
             _step.Deficit = Math.Max(0, _step.Capped - c.MilitaryAlive);

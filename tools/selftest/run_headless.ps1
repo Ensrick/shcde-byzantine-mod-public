@@ -65,7 +65,8 @@
          legs, per-unit pace, ratios and speed-field change series; reads tools\selftest\s2_speed_targets.json, copied
          into the run folder before the launch); S5 skirmish AI/unit stress (-S5Opponents 1-7 computer lords; staged
          military spawns, mass move/attack, save + load into the run folder; reads tools\selftest\s5_stress_plan.json,
-         copied into the run folder; -S5MaxUnits <n> runs only the plan steps at or below n). Default -TimeoutSeconds:
+         copied into the run folder; -S5MaxUnits <n> runs only the plan steps at or below n; explicit -S5ExtremeTroops
+         selects the stock Extreme Troops setup with pre-staging native readback). Default -TimeoutSeconds:
          480 s for S0/S1/S4, 900 s for S2/S3, 2400 s for S5.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
@@ -101,6 +102,7 @@ param(
     [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5')][string]$Scenario = 'S0',
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
+    [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
@@ -144,6 +146,9 @@ if ($DetachedArgs) {
     $runFromParent = [string]$da['Run']
 }
 
+if ($S5ExtremeTroops -and ($Recover -or $Scenario -ne 'S5' -or $GraphicsStartup)) {
+    throw '-S5ExtremeTroops permits only batch scenario S5 without -GraphicsStartup or -Recover.'
+}
 if ($S3PrepareOnly -and $S3StorageSnapshot) { throw '-S3PrepareOnly and -S3StorageSnapshot are mutually exclusive.' }
 if (($S3PrepareOnly -or $S3StorageSnapshot) -and ($Recover -or $Scenario -ne 'S0' -or $GraphicsStartup -or $AllowUncommittedBuild -or $AllowUncommittedInputs)) {
     throw '-S3PrepareOnly requires committed harness/inputs and batch S0 without GraphicsStartup or Recover.'
@@ -163,7 +168,7 @@ if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStar
 if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
-$scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits }   # throws: S5 without 1-7, or an S5 option elsewhere
+$scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits ([bool]$S5ExtremeTroops) }   # throws: S5 without 1-7, or an S5 option elsewhere
 $scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
 # Actual runner only: capture before preflight/preparation, not its detached launcher or recovery.
 $runnerPreparationEntry = if (-not $Detach -and -not $Recover -and -not $DryRun) { Get-RunnerProcessMemorySnapshot } else { $null }
@@ -743,7 +748,7 @@ if ($Scenario -eq 'S5') {
     $runInputs += [pscustomobject]@{ Name = 'S5 stress plan'; Rel = 'tools/selftest/s5_stress_plan.json'; As = 's5-stress-plan.json'
         Use = 'steps, map candidates, unit mix, windows and soft floors (the driver refuses an invalid plan: S5 FAIL)'; Missing = 'S5 refuses to start' }
     $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits)
-    Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
+    Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }), -S5ExtremeTroops $([bool]$S5ExtremeTroops); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
 foreach ($in in $runInputs) {
     $full = Join-Path $repo $in.Rel
@@ -813,6 +818,7 @@ if ($Detach) {
     $params['S1DdsFactoryProfile'] = [bool]$S1DdsFactoryProfile
     $params['S3PrepareOnly'] = [bool]$S3PrepareOnly
     $params['S3StorageSnapshot'] = [bool]$S3StorageSnapshot
+    $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
     $argsFile = Join-Path $runDir 'detach-args.json'
     Save-JsonAtomic $argsFile ([ordered]@{ Run = $runDir; Params = $params; ParentPid = $PID; At = (Get-Date).ToString('o') })
     $pwsh = (Get-Process -Id $PID).Path
