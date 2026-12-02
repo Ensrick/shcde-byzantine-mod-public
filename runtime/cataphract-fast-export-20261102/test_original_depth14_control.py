@@ -15,6 +15,7 @@ import json
 import hashlib
 import io
 import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -67,6 +68,72 @@ selected = partial(current.encode, original_facing_groups=True, compression_leve
 
 
 class ReturnControls(unittest.TestCase):
+    def test_current_decoder_is_loaded_before_constructor_source_seal(self):
+        """Cold managed dependency boundary, not a simulated render.
+
+        Other Current constructor dependencies are explicit already-loaded
+        module doubles. The actual role module, decoder, current import prefix
+        and ExecutedHelperWitness are executed; no bpy/native backend exists.
+        """
+        script="""import ast,ctypes,hashlib,importlib.util,json,sys,types
+from pathlib import Path
+fast=Path(sys.argv[1]);subject=Path(sys.argv[2]);sys.path.insert(0,str(fast))
+def forbidden(*a,**kw):raise AssertionError('Native construction forbidden')
+ctypes.WinDLL=forbidden
+from action_export import ExecutedHelperWitness
+spec=importlib.util.spec_from_file_location('cold_depth_role',subject)
+control=importlib.util.module_from_spec(spec);sys.modules[spec.name]=control
+spec.loader.exec_module(control)
+# Actual HybridCapture imports these before sealing; doubles avoid Blender.
+for name,fields in {
+ 'actor_same_film_probe':['wait_gpu_entry'],
+ 'original_facing_group':['OriginalFacingGroupPlanner'],
+ 'render_catalog':['SourceRenderCatalog'],'view_batch':['plan_batches'],
+ 'native_scale_probe':['PixelScale'],'pool_readback':['DirectPoolReadback']}.items():
+ module=types.ModuleType(name)
+ for field in fields:setattr(module,field,object())
+ sys.modules[name]=module
+
+def pins():
+ result={}
+ for module in tuple(sys.modules.values()):
+  file=getattr(module,'__file__',None)
+  if isinstance(file,str):
+   path=Path(file).resolve()
+   if path.suffix=='.py'and(path.is_relative_to(fast)or path==subject):
+    raw=path.read_bytes();result[str(path)]=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+ return result
+before=pins();seal=ExecutedHelperWitness(dict(before));seal.verify('after-construction',before)
+tree=ast.parse(subject.read_bytes());run=next(x for x in tree.body if isinstance(x,ast.FunctionDef)and x.name=='run_current')
+imports=[]
+for statement in run.body:
+ if isinstance(statement,ast.Expr)and isinstance(statement.value,ast.Constant)and isinstance(statement.value.value,str):continue
+ if not isinstance(statement,(ast.Import,ast.ImportFrom)):break
+ imports.append(statement)
+exec(compile(ast.fix_missing_locations(ast.Module(body=imports,type_ignores=[])),str(subject),'exec'),{})
+after=pins();added=sorted(after.keys()-before.keys())
+try:seal.verify('before-close',after)
+except RuntimeError as error:
+ print(json.dumps(dict(before=list(before),after=list(after),added=added,error=str(error))))
+ raise AssertionError('DEPTH-DECODER-01: Current adds a decoder after construction: '+repr(added))from error
+assert added==[]
+changed=dict(after);key=str(fast/'native_packet_read.py');assert key in changed
+changed[key]=dict(changed[key],sha256='0'*64)
+for rejected in (changed,{**after,'unexpected-late-helper.py':dict(bytes=1,sha256='a'*64)}):
+ try:seal.verify('before-close',rejected)
+ except RuntimeError:pass
+ else:raise AssertionError('Existing source seal weakened')
+assert 'bpy'not in sys.modules
+print('decoder-before-seal-and-unknown-or-changed-source-refused')
+"""
+        path=Path(os.environ.get('CAT_DEPTH14_CONTROL_PATH',str(HERE/'original_depth14_control.py'))).resolve()
+        child=subprocess.run([sys.executable,'-I','-S','-B','-c',script,
+            str(R/'runtime/cataphract-fast-export-20261102'),str(path)],
+            stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=10,
+            cwd=os.environ['TEMP'])
+        self.assertEqual(child.returncode,0,child.stdout+'\n'+child.stderr)
+        self.assertEqual(child.stdout.strip(),'decoder-before-seal-and-unknown-or-changed-source-refused')
+
     def gpu_contract(self):
         path=R/'runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py'
         tree=ast.parse(path.read_bytes())
@@ -916,7 +983,8 @@ class ReturnControls(unittest.TestCase):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument('--case',choices=('test_23_constructor_source_growth_is_authenticated_then_sealed',
+    parser.add_argument('--case',choices=('test_current_decoder_is_loaded_before_constructor_source_seal',
+        'test_23_constructor_source_growth_is_authenticated_then_sealed',
         'test_25_original_repeat_uses_live_floor_after_guarded_first_film',
         'test_closed_arm_actual_actor_authorization_accepts_only_its_exact_named_scope',
         'test_closed_arm_requires_current_materialization_lineage_without_wall_clock_inference'))
@@ -925,7 +993,7 @@ if __name__ == '__main__':
     suite=(unittest.TestSuite(ReturnControls(name) for name in unittest.defaultTestLoader.getTestCaseNames(ReturnControls) if name.startswith('test_closed_arm_')) if args.closed_arm_only else
            unittest.TestSuite([ReturnControls(args.case)]) if args.case else
            unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls))
-    expected=11 if args.closed_arm_only else 1 if args.case else 42
+    expected=11 if args.closed_arm_only else 1 if args.case else 43
     # Fixed registered cases protect this finite diagnostic recipe from
     # a vacuous zero-test success. This is fixture admission, not a public API count.
     if suite.countTestCases() != expected: raise SystemExit('Unexpected finite return-control population')

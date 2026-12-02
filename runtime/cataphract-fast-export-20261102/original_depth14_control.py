@@ -14,6 +14,10 @@ import struct
 import sys
 import time
 
+# Depth-role authorization imports this module before the source witness seal.
+# Keep its pure packet decoder resident before either arm can begin a film.
+import native_packet_read
+
 from ordinary_profiles import (ORIGINAL_DEPTH14 as _PROFILE, REFERENCE_RELATIVE,
     REFERENCE_BYTES, REFERENCE_SHA as REFERENCE_SHA256)
 
