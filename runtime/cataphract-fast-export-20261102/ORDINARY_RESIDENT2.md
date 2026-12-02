@@ -85,6 +85,31 @@ check the selected actual cap. Reuse the established materialize/launch/restore
 workflow; preserve Ready9 and the original active HOLD. Source adoption is not a
 HOLD release or evidence that the renderer fits.
 
+## Paired-film GPU continuation
+
+The first film in each separate depth arm (O and C) retains the existing strict
+8192 MiB free / at most 15 percent utilization startup check and bounded recovery.
+Only its verified same-scene repeat (O2 or C2) uses one fresh continuation
+observation against the existing 2048 MiB live floor. The prior film must have
+completed its actual return decoding and source/image guards; Scene Python
+identity and native pointer must match before and after the query.
+
+This local check reuses the unchanged strict GPU sampler. It can reinterpret only
+its three coherent startup-predicate deferrals, with the same query executable,
+GPU name and total memory as the arm's successful first admission. Query plus
+postcheck age is bounded to one second; fatal, malformed, unknown, stale,
+identity-change or below-live-floor observations still refuse. Utilization is
+recorded without claiming exclusive GPU ownership or reserved VRAM. No generic
+threshold option or new controller is introduced. Parent continuous VRAM,
+CPU/identity/conflict/source/pressure/deadline guards remain active, and current
+cannot inherit original's startup admission after process retirement.
+
+The preserved standard run completed O then deferred O2 for 20 seconds while its
+own resident scene left about 7246 MiB free, rather than needing a new scene.
+The local correction's focused entry controls reproduce that old refusal and
+verify startup 9000→resident 7246 MiB/utilization 19 continuation plus failure cases. A
+native repeat and quality comparison remain pending the next committed run.
+
 ## Ownership and lifetime
 
 The independent parent retains the sole anonymous outer Job handle. Controller and renderer remain in that Job, with the renderer also in the existing inner Job. This role requests no inherited/duplicated Job handle or breakaway. Identity binds PID, creation time, interpreter/image evidence, exact loaded source, scope bytes, paths and argv.

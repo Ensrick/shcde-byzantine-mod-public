@@ -207,6 +207,51 @@ def _restore_current(cap, saved, camera, report):
         raise RuntimeError('; '.join(errors))
 
 
+def _repeat_gpu_entry(check, query, report, first):
+    """Fresh fixed live-floor observation for a guarded same-scene repeat only.
+
+    The strict sampler validates its executable, GPU and counters before its
+    three recoverable startup predicates. Preserve the observation and reason;
+    do not claim new-scene admission, reserved VRAM or owned utilization. Callers
+    bind a completed guarded first film and the same Scene object/native pointer.
+    Parent source/identity/CPU/conflict/pressure/continuous-VRAM guards stay live.
+    """
+    from catalogue_slice_probe import GpuEntryDeferred
+    check('before_resident_repeat_gpu_query')
+    began=time.perf_counter();reason=None
+    report.update(state='checking-resident-continuation',startup_admission=False,queries=1)
+    try:
+        sample=query(timeout=1.)
+    except GpuEntryDeferred as error:
+        if not (error.recoverable is True and error.wait_exhausted is False and error.reason in
+                ('busy-and-low-headroom','GPU-busy','insufficient-VRAM-headroom')):
+            raise
+        sample=error.sample;reason=error.reason
+    queried=time.perf_counter()
+    need(0<=queried-began<=1.,'Resident repeat GPU query exceeded freshness bound')
+    need(type(first)is dict and type(first.get('executable'))is dict and type(first.get('name'))is str
+         and all(type(first.get(k))is int for k in ('totalMiB','freeMiB','utilizationPercent'))
+         and first['totalMiB']>=first['freeMiB']>=8192 and 0<=first['utilizationPercent']<=15,
+         'Resident repeat requires strict first-film admission in this arm')
+    need(type(sample)is dict
+         and sample.get('executable')==first['executable'] and sample.get('name')==first.get('name')
+         and type(sample.get('totalMiB'))is int and sample['totalMiB']==first.get('totalMiB')
+         and all(type(sample.get(k))is int for k in ('freeMiB','utilizationPercent'))
+         and 0<=sample['freeMiB']<=sample['totalMiB'] and 0<=sample['utilizationPercent']<=100,
+         'Resident repeat GPU/query identity or counters changed')
+    need(type(sample.get('seconds'))in(int,float) and math.isfinite(sample['seconds'])
+         and 0<=sample['seconds']<=1.,'Resident repeat GPU sample is stale or unbounded')
+    need(sample['freeMiB']>=2048,'Resident repeat fell below fixed2GiB live VRAM floor')
+    check('after_resident_repeat_gpu_query');ended=time.perf_counter()
+    need(0<=ended-began<=1.,'Resident repeat GPU observation aged before continuation')
+    report.update(state='resident-continuation',
+        minimum_free_MiB=2048,startup_predicate_rejection=reason,
+        query_seconds=queried-began,observation_age_seconds=ended-began,
+        sample=json.loads(json.dumps(sample,allow_nan=False)),
+        scope='One same-scene continuation observation; no exclusive ownership or VRAM reservation credit')
+    return sample
+
+
 def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
         verify_sources, reference, recipe, metadata, progress, stage, gpu_check, report, target_getters):
     """Original frozen batch/return; capture retirement is PROCESS EXIT only."""
@@ -241,11 +286,21 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
         group = tuple(key for key in cap.cases if not key.startswith('shadow_'))
         need(len(group) == 74 and group[:14] == GROUP, 'Actual frozen original full inventory/group order')
         state['knownReference'] = _reference(report, decode)
+        scene=cap.s;scene_pointer=scene.as_pointer();first_sample=None;first_verified=False
+        need(type(scene_pointer)is int and scene_pointer>0,'Exact original Scene pointer required')
         for label in ('O', 'O2'):
             check('before_'+label); verify_sources('before_'+label); reference.frozen_sources(recipe)
             need(not tuple(Path(native_scratch).glob('current_*.exr')), 'Fresh owned original EXR leaves before film')
             state.setdefault('entry', {})[label] = {}
-            wait_gpu_entry(check, gpu_check, state['entry'][label])
+            need(cap.s is scene and scene.as_pointer()==scene_pointer,'Original repeat Scene identity changed')
+            if label=='O':
+                first_sample=wait_gpu_entry(check,gpu_check,state['entry'][label])
+            else:
+                need(first_verified and state['actual_bpy_jobs']==1 and len(state['rows'])==1
+                     and state['rows'][0]['label']=='O','Original repeat requires one decoded guarded first film')
+                _repeat_gpu_entry(check,gpu_check,state['entry'][label],first_sample)
+            need(cap.s is scene and scene.as_pointer()==scene_pointer,'Original Scene changed during GPU admission')
+            if label=='O2':state['entry'][label]['same_scene_verified']=True
             nonce = str(__import__('os').getpid())+'-'+str(time.time_ns())
             state['jobs'].append(dict(label=label, nonce=nonce))
             print('CAT_CATALOGUE_FILM_BEGIN '+nonce, file=sys.stderr, flush=True)
@@ -264,6 +319,7 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
             state['imageAfter'+label] = images.finish_bookend()
             need(state['imageAfter'+label]['preserved'] is True, 'Original source image/node/payload guard')
             verify_sources('after_'+label); check('after_'+label)
+            first_verified=True
         state['numeric_observation_complete'] = True
         return state
     finally:
@@ -318,10 +374,20 @@ def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, re
         need(entries == tuple(key+'__face_2' for key in GROUP) and (film.plan.width, film.plan.height) == (1536, 765),
              'Actual current full-film membership/order/extent')
         cap._stage_pool(entries); saved = cap._field_layout()
+        scene=cap.s;scene_pointer=scene.as_pointer();first_sample=None;first_verified=False
+        need(type(scene_pointer)is int and scene_pointer>0,'Exact current Scene pointer required')
         with DirectPoolReadback(cap, 'pbr2x', guard) as owner:
             for label in ('C', 'C2'):
                 check('before_'+label); state.setdefault('entry', {})[label] = {}
-                wait_gpu_entry(check, gpu_check, state['entry'][label])
+                need(cap.s is scene and scene.as_pointer()==scene_pointer,'Current repeat Scene identity changed')
+                if label=='C':
+                    first_sample=wait_gpu_entry(check,gpu_check,state['entry'][label])
+                else:
+                    need(first_verified and state['actual_bpy_jobs']==1 and len(state['rows'])==1
+                         and state['rows'][0]['label']=='C','Current repeat requires one decoded guarded first film')
+                    _repeat_gpu_entry(check,gpu_check,state['entry'][label],first_sample)
+                need(cap.s is scene and scene.as_pointer()==scene_pointer,'Current Scene changed during GPU admission')
+                if label=='C2':state['entry'][label]['same_scene_verified']=True
                 nonce = str(__import__('os').getpid())+'-'+str(time.time_ns())
                 state['jobs'].append(dict(label=label, nonce=nonce))
                 print('CAT_CATALOGUE_FILM_BEGIN '+nonce, file=sys.stderr, flush=True)
@@ -336,6 +402,7 @@ def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, re
                 finally:
                     if records is not None: records.clear()
                 guard(); check('after_'+label)
+                first_verified=True
         state['readbackOwner'] = owner.record
         state['numeric_observation_complete'] = True
         return state

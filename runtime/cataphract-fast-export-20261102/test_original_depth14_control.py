@@ -47,7 +47,39 @@ selected = partial(current.encode, original_facing_groups=True, compression_leve
 
 
 class ReturnControls(unittest.TestCase):
-    def source_lifecycle(self, *, late=None):
+    def gpu_contract(self):
+        path=R/'runtime/cataphract-fast-export-20261102/catalogue_slice_probe.py'
+        tree=ast.parse(path.read_bytes())
+        nodes=[next(n for n in tree.body if isinstance(n,kind) and n.name==name)
+               for kind,name in ((ast.FunctionDef,'need'),(ast.ClassDef,'GpuEntryDeferred'))]
+        scope=dict(json=json)
+        exec(compile(ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[])),str(path),'exec'),scope)
+        return NS(GpuEntryDeferred=scope['GpuEntryDeferred'])
+
+    def gpu_sample(self, *, free=9000, util=0):
+        return dict(name='NVIDIA GeForce RTX 3080 Ti',totalMiB=12288,freeMiB=free,
+            utilizationPercent=util,seconds=.001,executable=dict(path='explicit-fake-query.exe',
+            bytes=11,sha256='a'*64))
+
+    def gpu_query_fixture(self, events, module, *, resident_repeat=False, mutate=None):
+        calls=[]
+        def query(*,timeout):
+            calls.append(timeout);events.append(('gpu-query',timeout))
+            sample=self.gpu_sample(free=7246 if resident_repeat and len(calls)>1 else 9000,
+                                   util=19 if resident_repeat and len(calls)>1 else 0)
+            if len(calls)>1 and mutate is not None:mutate()
+            if sample['freeMiB']<8192 or sample['utilizationPercent']>15:
+                raise module.GpuEntryDeferred('busy-and-low-headroom',sample,recoverable=True)
+            return sample
+        def wait(check,query,report):
+            # Explicit strict-wait boundary: invoke the query, propagate its
+            # rejection and credit only this successful initial observation.
+            events.append('strict-wait');check('fixture_strict_entry')
+            sample=query(timeout=1.);report.update(state='admitted',sample=deepcopy(sample))
+            return sample
+        return query,wait,calls
+
+    def source_lifecycle(self, *, late=None, resident_repeat=False, scene_change=None):
         """Real adapter/callback/witness/input bookends; explicit native boundaries.
 
         Source discovery returns declared pin observations, constructor/Scene,
@@ -74,7 +106,7 @@ class ReturnControls(unittest.TestCase):
         outer=[n for n in body if before_call(n)]
         self.assertEqual(len(outer),1,'One real outer construction-bookend statement')
         E=load('source_witness_actual_execution_inputs',source/'execution_inputs.py')
-        events=[];report={'cleanup_errors':[]};observed={};token=object()
+        events=[];report={'cleanup_errors':[]};observed={};token=object();gpu=self.gpu_contract()
         with tempfile.TemporaryDirectory(prefix='original-source-witness-',dir=os.environ['TEMP']) as temporary:
             root=Path(temporary).resolve();payload=b'{"owned":"execution-bookend"}\n'
             (root/'input.json').write_bytes(payload)
@@ -96,7 +128,9 @@ class ReturnControls(unittest.TestCase):
                 def __init__(self,*a,**kw):
                     events.append('constructor');actual['constructor_helper.py']=row(b'controlled constructor helper')
                     self.phase=None;self.images=NS(keys={})
-                    self.s=NS(cycles=NS(samples=64,seed=0,use_animated_seed=False,use_adaptive_sampling=False,use_denoising=False),view_layers=[token])
+                    self.pointer=12345
+                    self.s=NS(cycles=NS(samples=64,seed=0,use_animated_seed=False,use_adaptive_sampling=False,use_denoising=False),view_layers=[token],as_pointer=lambda:self.pointer)
+                    observed['capture']=self
                     self.cam=NS(cam=NS(matrix_world=np.eye(4)),right=(1,0,0),up=(0,1,0),d=(0,0,-1),W=512,H=512,ppm=1.)
                     self.cases=dict.fromkeys((*control.GROUP,*('other_'+str(i) for i in range(60))))
                 def snapshot(self,phase):
@@ -127,7 +161,13 @@ class ReturnControls(unittest.TestCase):
                     events.append('decoder-import')
                 return imported(name,*a,**kw)
             def close_getter(**kw):events.append('getter-close');return {'closed':True,'method_restored':True}
-            modules={'actor_same_film_probe':NS(wait_gpu_entry=lambda *a:None),'hybrid_batch':NS(staged=staged),
+            def mutate():
+                cap=observed['capture']
+                if scene_change=='pointer':cap.pointer+=1
+                elif scene_change=='object':cap.s=NS(**vars(cap.s))
+            query,wait,calls=self.gpu_query_fixture(events,gpu,resident_repeat=resident_repeat,
+                mutate=mutate if scene_change else None)
+            modules={'actor_same_film_probe':NS(wait_gpu_entry=wait),'catalogue_slice_probe':gpu,'hybrid_batch':NS(staged=staged),
                 'image_residency':NS(ImageResidency=Images),'assembly_probe':NS(shadow_catalog=lambda:({},None)),
                 'native_packet_read':NS(decode=decode)}
             try:
@@ -135,14 +175,14 @@ class ReturnControls(unittest.TestCase):
                      patch.object(control,'_reference',return_value={'explicit_reference_boundary':True}),redirect_stderr(io.StringIO()):
                     observed['state']=control.run_original({}, {}, root, np, bpy, None, root,check=check,
                         verify_sources=verify,reference=NS(frozen_sources=lambda recipe:None),recipe={},
-                        metadata=None,progress=None,stage=lambda *a,**kw:None,gpu_check=lambda:None,
+                        metadata=None,progress=None,stage=lambda *a,**kw:None,gpu_check=query,
                         report=report,target_getters=NS(close=close_getter))
             except BaseException as error:observed['error']=error
             # Match the real actor's final callback after original's own final
             # source guard. Preserve any earlier error while auditing this call.
             try:verify('final-close')
             except BaseException as error:observed['finalError']=error
-            observed.update(events=events,report=report,witness=witness,execution=execution)
+            observed.update(events=events,report=report,witness=witness,execution=execution,gpu_calls=calls)
             return observed
 
     def test_23_constructor_source_growth_is_authenticated_then_sealed(self):
@@ -173,6 +213,147 @@ class ReturnControls(unittest.TestCase):
                 self.assertFalse(state['numeric_observation_complete']);self.assertEqual(state['actual_bpy_jobs'],0)
                 self.assertTrue(state['worker_retirement_required']);self.assertTrue(state['cleanup']['pendingProcessExit'])
                 self.assertFalse(state['cleanup']['complete']);self.assertIsNone(state['cleanup']['remaining_owned_resources'])
+
+    def current_lifecycle(self, *, scene_change=None):
+        """Real current entry/decoder; planner, Scene and direct reader are doubles."""
+        events=[];report={'cleanup_errors':[]};gpu=self.gpu_contract();controls=self
+        class Catalog:pass
+        entries=tuple(key+'__face_2' for key in control.GROUP)
+        class Planner:
+            def __init__(self,*a,**kw):
+                events.append('planner')
+                self.films=[NS(group=0,facing=control.FACE,cases=control.GROUP,
+                    plan=NS(placements=tuple((entry,0,0)for entry in entries),width=1536,height=765))]
+        class Camera:
+            def __init__(self,cap):pass
+            def set(self,scale):events.append(('camera-set',scale))
+            def restore(self):events.append('camera-restore')
+        class Reader:
+            def __init__(self,*a):self.record={'explicit_reader_boundary':True}
+            def __enter__(self):events.append('reader-enter');return self
+            def __exit__(self,*a):events.append('reader-exit')
+        class Capture:
+            full_source=True;phase=0;plan_policy=Planner
+            def __init__(self):
+                self.pointer=54321;self.render_catalog=Catalog();self.render_keys=control.GROUP
+                self.entry_views=dict.fromkeys(entries)
+                self.s=NS(cycles=NS(samples=64,seed=0,use_animated_seed=False,use_adaptive_sampling=False,use_denoising=False),
+                    view_layers=[object()],as_pointer=lambda:self.pointer)
+                self.cam=NS(cam=NS(matrix_world=np.eye(4)),right=(1,0,0),up=(0,1,0),d=(0,0,-1),W=512,H=512,ppm=1.)
+                self.encode=selected
+            def restore_single(self):events.append('visibility-restore')
+            def _boxes(self,entries):return {}
+            def _stage_pool(self,entries):events.append('pool-stage')
+            def _field_layout(self,*args):events.append('layout-restore'if args else'layout-save');return 'saved'
+            def _render_arm(self,*a):events.append('render');return controls.current_return()
+        cap=Capture()
+        def mutate():
+            if scene_change=='pointer':cap.pointer+=1
+            elif scene_change=='object':cap.s=NS(**vars(cap.s))
+        query,wait,calls=self.gpu_query_fixture(events,gpu,resident_repeat=True,
+            mutate=mutate if scene_change else None)
+        modules={'actor_same_film_probe':NS(wait_gpu_entry=wait),'catalogue_slice_probe':gpu,
+            'original_facing_group':NS(OriginalFacingGroupPlanner=Planner),'render_catalog':NS(SourceRenderCatalog=Catalog),
+            'view_batch':NS(plan_batches=lambda *a:None),'native_scale_probe':NS(PixelScale=Camera),
+            'pool_readback':NS(DirectPoolReadback=Reader),'native_packet_read':NS(decode=decode)}
+        observed={}
+        def check(where):events.append(('check',where))
+        def guard():events.append('guard')
+        bpy=NS(context=NS(temp_override=lambda **kw:nullcontext()))
+        try:
+            with patch.dict(sys.modules,modules),patch.object(control,'_reference',return_value={'explicit_reference_boundary':True}),redirect_stderr(io.StringIO()):
+                observed['state']=control.run_current(cap,np,bpy,None,Path(os.environ['TEMP']),check=check,
+                    guard=guard,stage=lambda *a,**kw:None,gpu_check=query,report=report)
+        except BaseException as error:observed['error']=error
+        observed.update(events=events,report=report,gpu_calls=calls)
+        return observed
+
+    def test_25_original_repeat_uses_live_floor_after_guarded_first_film(self):
+        observed=self.source_lifecycle(resident_repeat=True)
+        if 'error'in observed:raise observed['error']
+        if 'finalError'in observed:raise observed['finalError']
+        state=observed['state'];events=observed['events']
+        self.assertEqual(events.count('strict-wait'),1);self.assertEqual(observed['gpu_calls'],[1.,1.])
+        self.assertEqual(state['entry']['O']['sample']['freeMiB'],9000)
+        repeat=state['entry']['O2'];self.assertEqual(repeat['state'],'resident-continuation')
+        self.assertFalse(repeat['startup_admission']);self.assertTrue(repeat['same_scene_verified'])
+        self.assertEqual((repeat['sample']['freeMiB'],repeat['sample']['utilizationPercent']),(7246,19))
+        self.assertEqual(repeat['startup_predicate_rejection'],'busy-and-low-headroom')
+        self.assertEqual(len(observed['execution']._bookends),8)
+        self.assertEqual(state['actual_bpy_jobs'],2);self.assertTrue(state['numeric_observation_complete'])
+        self.assertTrue(state['worker_retirement_required']);self.assertFalse(state['qualityCredit'])
+        self.assertLess(events.index(('source','after_O')),events.index(('check','before_O2')))
+
+    def test_26_current_repeat_has_local_strict_first_admission(self):
+        # Separate calls model separate C arm lifetimes: neither inherits O's
+        # admission nor a prior invocation's resident-repeat eligibility.
+        for unused in range(2):
+            observed=self.current_lifecycle()
+            if 'error'in observed:raise observed['error']
+            state=observed['state'];events=observed['events']
+            self.assertEqual(events.count('strict-wait'),1);self.assertEqual(observed['gpu_calls'],[1.,1.])
+            self.assertEqual(state['entry']['C']['state'],'admitted')
+            self.assertEqual(state['entry']['C']['sample']['freeMiB'],9000)
+            self.assertEqual(state['entry']['C2']['state'],'resident-continuation')
+            self.assertTrue(state['entry']['C2']['same_scene_verified'])
+            self.assertEqual(state['actual_bpy_jobs'],2);self.assertTrue(state['numeric_observation_complete'])
+            self.assertEqual([r['label']for r in state['rows']],['C','C2'])
+            self.assertEqual(events.count('guard'),2);self.assertIn('reader-exit',events)
+            self.assertEqual(events[-3:],['layout-restore','visibility-restore','camera-restore'])
+            self.assertFalse(state['qualityCredit'])
+
+    def test_27_repeat_gpu_helper_rejects_fatal_unknown_stale_or_changed_observations(self):
+        gpu=self.gpu_contract();first=self.gpu_sample();repeat=self.gpu_sample(free=7246,util=19)
+        for reason in ('busy-and-low-headroom','GPU-busy','insufficient-VRAM-headroom'):
+            report={};calls=[]
+            def query(*,timeout):
+                calls.append(timeout);raise gpu.GpuEntryDeferred(reason,repeat,recoverable=True)
+            with patch.dict(sys.modules,{'catalogue_slice_probe':gpu}):
+                result=control._repeat_gpu_entry(lambda where:None,query,report,first)
+            self.assertEqual(calls,[1.]);self.assertEqual(result,repeat)
+            self.assertEqual(report['state'],'resident-continuation');self.assertNotIn('same_scene_verified',report)
+        boundary=dict(repeat,freeMiB=2048,utilizationPercent=100)
+        def at_floor(*,timeout):raise gpu.GpuEntryDeferred('busy-and-low-headroom',boundary,recoverable=True)
+        with patch.dict(sys.modules,{'catalogue_slice_probe':gpu}):
+            self.assertEqual(control._repeat_gpu_entry(lambda where:None,at_floor,{},first)['freeMiB'],2048)
+        # Inner query seconds alone cannot certify freshness after a delayed
+        # query wrapper or postcheck. Execute actual outer wall-clock guards.
+        for moments in ((10.,11.01),(10.,10.1,11.01)):
+            with self.subTest(wall_clock=moments),patch.dict(sys.modules,{'catalogue_slice_probe':gpu}),\
+                 patch.object(control.time,'perf_counter',side_effect=moments),self.assertRaises(ValueError):
+                control._repeat_gpu_entry(lambda where:None,lambda **kw:repeat,{},first)
+        changes=[('wrong-exe',dict(executable=dict(first['executable'],sha256='b'*64))),
+            ('wrong-GPU',dict(name='another GPU')),('wrong-total',dict(totalMiB=16384)),
+            ('stale',dict(seconds=1.01)),('below-floor',dict(freeMiB=2047)),
+            ('malformed-counter',dict(utilizationPercent=True))]
+        for label,change in changes:
+            with self.subTest(change=label):
+                report={};sample=dict(repeat,**change)
+                def query(*,timeout):raise gpu.GpuEntryDeferred('busy-and-low-headroom',sample,recoverable=True)
+                with patch.dict(sys.modules,{'catalogue_slice_probe':gpu}),self.assertRaises(ValueError):
+                    control._repeat_gpu_entry(lambda where:None,query,report,first)
+                self.assertNotEqual(report.get('state'),'resident-continuation')
+        for reason,recoverable,exhausted in (('new-unknown-reason',True,False),('GPU-busy',False,False),('GPU-busy',True,True)):
+            with self.subTest(reason=reason,recoverable=recoverable,exhausted=exhausted):
+                error=gpu.GpuEntryDeferred(reason,repeat,recoverable=recoverable,wait_exhausted=exhausted)
+                def query(*,timeout):raise error
+                with patch.dict(sys.modules,{'catalogue_slice_probe':gpu}),self.assertRaises(gpu.GpuEntryDeferred)as caught:
+                    control._repeat_gpu_entry(lambda where:None,query,{},first)
+                self.assertIs(caught.exception,error)
+
+    def test_28_scene_change_during_repeat_query_refuses_before_second_render(self):
+        for arm in ('original','current'):
+            for changed in ('object','pointer'):
+                with self.subTest(arm=arm,changed=changed):
+                    observed=(self.source_lifecycle(resident_repeat=True,scene_change=changed)if arm=='original'
+                        else self.current_lifecycle(scene_change=changed))
+                    self.assertIn('error',observed);self.assertRegex(str(observed['error']),'Scene changed during GPU admission')
+                    state=observed['report']['original_depth14'];label='O2'if arm=='original'else'C2'
+                    self.assertEqual(state['actual_bpy_jobs'],1);self.assertEqual(len(state['jobs']),1)
+                    self.assertEqual(len(state['rows']),1);self.assertFalse(state['numeric_observation_complete'])
+                    self.assertNotIn('same_scene_verified',state['entry'][label]);self.assertFalse(state['qualityCredit'])
+                    self.assertIn('getter-close'if arm=='original'else'reader-exit',observed['events'])
+                    if arm=='original':self.assertTrue(state['cleanup']['pendingProcessExit'])
 
     def fields(self, depth_bits=1105778700):
         rgba = np.zeros((5, 6, 4), np.float32)
@@ -361,11 +542,12 @@ class ReturnControls(unittest.TestCase):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument('--case',choices=('test_23_constructor_source_growth_is_authenticated_then_sealed',))
+    parser.add_argument('--case',choices=('test_23_constructor_source_growth_is_authenticated_then_sealed',
+        'test_25_original_repeat_uses_live_floor_after_guarded_first_film'))
     args=parser.parse_args()
     suite=(unittest.TestSuite([ReturnControls(args.case)]) if args.case else
            unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls))
-    expected=1 if args.case else 24
+    expected=1 if args.case else 28
     # Fixed registered cases protect this finite diagnostic recipe from
     # a vacuous zero-test success. This is fixture admission, not a public API count.
     if suite.countTestCases() != expected: raise SystemExit('Unexpected finite return-control population')
