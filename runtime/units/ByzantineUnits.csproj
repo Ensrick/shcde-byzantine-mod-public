@@ -6,7 +6,7 @@
     <TargetFramework>net481</TargetFramework>
     <LangVersion>preview</LangVersion>
     <DefineConstants>$(DefineConstants);UNIT_LOADER</DefineConstants>
-    <!-- #64 remains source-only by default; shipping DDS builds do not install selection UI hooks. -->
+    <!-- The optional shared HUD route owns no hooks. Keep the private experiment out of normal builds. -->
     <EnableExperimentalSelectionBar Condition="'$(EnableExperimentalSelectionBar)' == ''">false</EnableExperimentalSelectionBar>
     <DefineConstants Condition="'$(EnableExperimentalSelectionBar)' == 'true'">$(DefineConstants);BYZANTINE_EXPERIMENTAL_SELECTION_BAR</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
