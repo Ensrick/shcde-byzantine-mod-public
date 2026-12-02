@@ -21,6 +21,10 @@
     <Compile Include="..\armorer-ui\MediumSharedStore.cs" Link="MediumSharedStore.cs" />
     <Compile Include="..\armorer-ui\MediumSharedBoot.cs" Link="MediumSharedBoot.cs" />
   </ItemGroup>
+  <!-- The qualified provider and an exclusive worker/capacity host are required for the retirement composition. -->
+  <ItemGroup Condition="'$(CompileProtectedMediumRetirement)' == 'true'">
+    <Compile Include="MediumSharedStore.Retirement.cs" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="ByzantineArmorerUI"><HintPath>$(ArmorerDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="APIShared"><HintPath>$(ApiSharedDir)\APIShared.dll</HintPath><Private>false</Private></Reference>

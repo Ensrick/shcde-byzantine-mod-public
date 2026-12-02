@@ -14,7 +14,7 @@ namespace ByzantineArmorerUI
     // ([SharedStorage] Enabled and SharedStorageProbe capable); their signatures name no APIShared type. Registration order follows APIShared develop d2c9e9f: the versioned record,
     // then critical enrollment with RequiresNativeStorage, then the first TryRegisterGood
     // (src/Savegames/CriticalSaveClient.cs:20-38, src/Economy/Storage/NativeStorageContracts.cs:106-113).
-    internal static class MediumSharedBoot
+    internal static partial class MediumSharedBoot
     {
         internal const string GoodId = "medium-armor";
 

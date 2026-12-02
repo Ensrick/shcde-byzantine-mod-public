@@ -41,7 +41,7 @@ namespace ByzantineArmorerUI
     // the batches plus a shadow of the racks, so a process without a capable APIShared restores them.
     // A legacy MED2 world is exported to a file, verified and imported once. All live methods require the
     // engine lock. Registrations are process-lived; Dispose suspends this store and refuses saves.
-    internal sealed class MediumSharedStore : ISharedMediumStore
+    internal sealed partial class MediumSharedStore : ISharedMediumStore
     {
         private readonly IMediumSharedHost host;
         private readonly object gate;
