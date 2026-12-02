@@ -107,7 +107,7 @@ cannot inherit original's startup admission after process retirement.
 The preserved standard run completed O then deferred O2 for 20 seconds while its
 own resident scene left about 7246 MiB free, rather than needing a new scene.
 The local correction's focused entry controls reproduce that old refusal and
-verify startup 9000→resident 7246 MiB/utilization 19 continuation plus failure cases. A
+verify startup 9000â†’resident 7246 MiB/utilization 19 continuation plus failure cases. A
 native repeat and quality comparison remain pending the next committed run.
 
 ## Ownership and lifetime
@@ -117,6 +117,15 @@ The independent parent retains the sole anonymous outer Job handle. Controller a
 Before initial acknowledgement the parent checks the complete retained roster and renderer identity/membership through its original Job. An initial absent pulse is allowed for at most two seconds without progress credit. Observed pulses authenticate and advance monotonically. Final START authorization follows capability/host checks and requires a fresh independent parent host/GPU acknowledgement immediately before publication. Validation and final authorization are one-shot.
 
 STOP, conflict, stale telemetry, lost membership, dead parent, pressure or deadline closes the original outer Job before bounded retirement of retained processes. Existing desktop/game processes are never terminated by this owner. Ordinary conflict classification preserves legacy conflicts and recognizes the collector's SkyrimSE/Spider-Man patterns; exemptions require exact live or retained-terminal ownership proof.
+
+On a refused host conflict, the optional `hostConflictRefusal` field in the
+owner's failed RESULT preserves the existing bounded observation before the
+unchanged refusal/cancellation path. It records candidate names/PIDs, retained
+identity decisions, refusal/truncation counts and observation timing; no new
+query, retry or exemption is performed. Successful results omit the field. A
+later empty process census does not establish that an earlier refusal was false.
+Observer census exceptions still propagate before this refusal-only assignment;
+the field does not claim complete exception capture or a diagnosed cause.
 
 ## Resource contract
 

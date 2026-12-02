@@ -236,6 +236,7 @@ class OrdinaryResidentOwner:
                 result['minimum_'+key]=min(result.get('minimum_'+key,sample[key]),sample[key])
             need(not (self.run/'STOP').exists() and not (arm_root/'STOP').exists(),'Owned ordinary STOP requested')
             observed={};observe_host_conflicts(windows,classifier,members,observed)
+            if observed.get('refusedCount',0)!=0:result['hostConflictRefusal']=observed
             need(observed.get('refusedCount',0)==0,'Game or unrelated renderer appeared')
             outer_limits(job.usage(),self.profile.limits)
             if tick>=next_sources:self.source_check();self.allocation();next_sources=tick+1

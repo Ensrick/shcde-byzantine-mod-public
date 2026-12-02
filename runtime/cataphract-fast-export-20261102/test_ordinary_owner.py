@@ -32,7 +32,7 @@ sys.path[:0]=[str(POST),str(FAST)]
 def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec)
     sys.modules[name]=module;spec.loader.exec_module(module);return module
-LEASE=load('ordinary_resident_lease',POST/'ordinary_resident_lease.py')
+LEASE=load('ordinary_resident_lease',(POST if (POST/'ordinary_resident_lease.py').is_file() else FAST)/'ordinary_resident_lease.py')
 OWNER=load('ordinary_resident_owner',POST/'ordinary_resident_owner.py')
 GIB=2**30
 
@@ -115,6 +115,103 @@ class Pulses(unittest.TestCase):
         with self.assertRaises((RuntimeError,ValueError)):self.observe(13.1)
 
 class HandshakeBranches(unittest.TestCase):
+    def conflict_observation_sequence(self,observation):
+        """Actual refusal block + run_once; OS, arm and lifetime APIs are doubles.
+
+        The supplied report is an explicit classifier-output boundary. This
+        regression verifies durable evidence, propagation and close ordering;
+        it does not qualify classification or native ownership anew.
+        """
+        tree=ast.parse((POST/'ordinary_resident_owner.py').read_bytes())
+        cls=next(n for n in tree.body if isinstance(n,ast.ClassDef)and n.name=='OrdinaryResidentOwner')
+        method=next(n for n in cls.body if isinstance(n,ast.FunctionDef)and n.name=='_run_arm')
+        loop=next(n for n in method.body if isinstance(n,ast.While))
+        start=next(i for i,n in enumerate(loop.body)if isinstance(n,ast.Assign)
+            and any(isinstance(t,ast.Name)and t.id=='observed'for t in n.targets))
+        end=next(i for i in range(start,len(loop.body))if isinstance(loop.body[i],ast.Expr)
+            and isinstance(loop.body[i].value,ast.Call)and isinstance(loop.body[i].value.func,ast.Name)
+            and loop.body[i].value.func.id=='need'and any(isinstance(a,ast.Constant)
+                and a.value=='Game or unrelated renderer appeared'for a in loop.body[i].value.args))
+        code=compile(ast.fix_missing_locations(ast.Module(body=copy.deepcopy(loop.body[start:end+1]),type_ignores=[])),
+            str(POST/'ordinary_resident_owner.py'),'exec')
+        with tempfile.TemporaryDirectory(prefix='ordinary-conflict-evidence-')as temporary:
+            owner=object.__new__(OWNER.OrdinaryResidentOwner);owner.run=Path(temporary).resolve()/'run'
+            owner.profile=OWNER.profile_for_cli('--ordinary-original-depth14')
+            owner.scope_pin={'fixture':'scope'};owner.scope=dict(sourceRef='f'*40,executables=[]);owner.paths={}
+            for name,stamp in (('original','20261201T010101Z'),('current','20261201T010102Z')):
+                pilot=owner.profile.arm_root(owner.run,name)/('actor_same_film_'+stamp)
+                owner.paths[name+'Out']=pilot/'numeric';owner.paths[name+'Scratch']=pilot/'scratch'
+            owner.paths['python']=Path(sys.executable)
+            events=[];owner.source_check=lambda:events.append('source');owner.allocation=lambda:0
+            limits=owner.profile.limits
+            job=NS(record={'closeAttempted':False},usage=lambda:dict(capBytes=limits['outerJobBytes'],
+                processCapBytes=limits['outerProcessBytes'],flags=0x2330,affinity=0x5000,priority=0x4000))
+            def close():events.append('job-close');job.record['closeAttempted']=True
+            job.close=close
+            def mask(process,actual,system):actual._obj.value=0x5000;system._obj.value=0xffff;return True
+            api=NS(api=NS(GetCurrentProcess=lambda:1,GetProcessAffinityMask=mask))
+            class Cancellation:
+                def __init__(self,callback):self.callback=callback;self.completed=False;self.error=None
+                def close(self):
+                    if not self.completed:self.callback();self.completed=True
+            class Watchdog:
+                def __init__(self,*a,**kw):pass
+                def start(self):events.append('watchdog-start')
+                def stop(self):events.append('watchdog-stop');return True
+            class Members:
+                def __init__(self,*a):events.append('members-create')
+                def close(self):events.append('members-close')
+                def wait_after_original_close(self):events.append('held-wait');return {'complete':True}
+            observations=[]
+            def arm(api,actual_job,watchdog,members,began,result,name,worker_deadline):
+                self.assertIs(actual_job,job);events.append(('arm',name))
+                def observe(windows,classifier,retained,observed):
+                    self.assertIs(retained,members);events.append(('observe',name))
+                    observed.update(copy.deepcopy(observation));observations.append(observed)
+                scope=dict(OWNER.__dict__,windows=object(),classifier=object(),members=members,
+                    result=result,observe_host_conflicts=observe)
+                exec(code,scope)
+                target=owner.profile.arm_paths(owner.paths,name)['out'].parent
+                target.mkdir(parents=True);(target/'SUPERVISION.json').write_text('{}')
+                return {'explicit_terminal_arm_boundary':True}
+            owner._run_arm=arm;caught=None
+            with patch.object(OWNER.time,'perf_counter',return_value=100.),patch.object(OWNER.native,'Native',return_value=api),\
+                 patch.object(OWNER.native,'OwnedRunJob',return_value=job),patch.object(OWNER,'host',return_value={}),\
+                 patch.object(OWNER,'fresh_gpu',return_value={'freeMiB':8192}),\
+                 patch.object(OWNER.shutil,'disk_usage',return_value=NS(free=1000*GIB)),\
+                 patch.object(OWNER.safety,'OwnedJobCancellation',Cancellation),patch.object(OWNER.safety,'ProgressWatchdog',Watchdog),\
+                 patch.object(OWNER,'RetainedOuterMembers',Members):
+                try:owner.run_once()
+                except (RuntimeError,ValueError)as error:caught=error
+            # Read the actual finally-published RESULT, not its live dictionary.
+            result=OWNER.parsed((owner.run/'RESULT.json').read_bytes())
+            return events,result,caught,observations
+
+    def test_20_conflict_refusal_evidence_survives_result_and_close_first_cancellation(self):
+        refused=dict(schema='cat-raw-host-conflict-observation/1',processSnapshotStartedAt=90.,
+            processSnapshotFinishedAt=90.1,membershipFinishedAt=90.2,candidateCount=1,reportedCount=1,
+            truncatedCount=0,refusedCount=1,retainedIdentities=[],candidates=[dict(pid=400,name='foreign-renderer.exe',
+                identity=None,identityExact=False,live=None,exactOuterMember=None,exempted=False,classification='outside-retained-set')])
+        events,result,error,observations=self.conflict_observation_sequence(refused)
+        self.assertIsNotNone(error);self.assertEqual(str(error),'Game or unrelated renderer appeared')
+        self.assertEqual(result['failure'],repr(error));self.assertFalse(result['passed'])
+        self.assertIn('hostConflictRefusal',result)
+        self.assertEqual(result['hostConflictRefusal'],refused);self.assertEqual(observations,[refused])
+        self.assertEqual([e for e in events if isinstance(e,tuple)and e[0]=='arm'],[('arm','original')])
+        self.assertEqual([e for e in events if isinstance(e,tuple)and e[0]=='observe'],[('observe','original')])
+        self.assertEqual(events.count('job-close'),1);self.assertLess(events.index('job-close'),events.index('held-wait'))
+        self.assertTrue(result['outerJobCloseCompleted']);self.assertTrue(result['cancelledRetainedRoster']['complete'])
+        for observation in ({},dict(refused,refusedCount=0,candidates=[dict(refused['candidates'][0],
+                identity={'pid':400,'creation':123},identityExact=True,live=True,exactOuterMember=True,
+                exempted=True,classification='exact-live-owned')])):
+            with self.subTest(clear=not observation):
+                events,result,error,observations=self.conflict_observation_sequence(observation)
+                self.assertIsNone(error);self.assertTrue(result['passed']);self.assertNotIn('hostConflictRefusal',result)
+                self.assertEqual([e for e in events if isinstance(e,tuple)and e[0]=='observe'],
+                    [('observe','original'),('observe','current')])
+                self.assertEqual(observations,[observation,observation])
+                self.assertNotIn('held-wait',events);self.assertEqual(events.count('job-close'),1)
+
     def test_ready_uses_new_complete_membership_and_startup_gpu(self):
         events=[];identity=dict(pid=3,creation=300);controller=dict(pid=2,creation=200);descriptor=dict(nonce='a'*32)
         ready=dict(schema='cat-ordinary-resident-ready/1',nonce=descriptor['nonce'],descriptor={'pinned':True},sourceRef='f'*40,selection=LEASE.SELECTION,
