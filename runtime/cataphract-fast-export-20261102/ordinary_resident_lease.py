@@ -53,7 +53,7 @@ def checked_scope(scope,safety):
     if profile.diagnostic:
         profile.validate_hold(hold,scope,Path(__file__).resolve().parents[2])
     else:
-        need('ordinaryDiagnosticOwner' not in hold and 'ordinaryMemoryPreset' not in hold and 'rawFloatWitness'not in hold and 'rawFloatOwner'not in hold
+        need('originalDepth14Arm' not in hold and 'ordinaryDiagnosticOwner' not in hold and 'ordinaryMemoryPreset' not in hold and 'rawFloatWitness'not in hold and 'rawFloatOwner'not in hold
              and hold.get('originalFacingGroups')is True and hold.get('actionReadback')is True
              and hold.get('residentWindow')==dict(action='lance_walk',maxPhases=2)
              and hold.get('cyclesConcurrentStatesFactor')=='0.25','Ordinary selector cannot inherit raw or alternate action policy')

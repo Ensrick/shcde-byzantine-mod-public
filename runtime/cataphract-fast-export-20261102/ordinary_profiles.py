@@ -53,7 +53,13 @@ class OrdinaryProfile:
     memory_json: str = ''
 
     @property
-    def depth14(self): return self.name in ('original-depth14', 'original-depth14-tight3')
+    def depth14(self): return self.name in ('original-depth14', 'original-depth14-tight3',
+        'original-depth14-original-only', 'original-depth14-current-only')
+    @property
+    def split_arm(self):
+        if self.name == 'original-depth14-original-only': return 'original'
+        if self.name == 'original-depth14-current-only': return 'current'
+        return None
     @property
     def tight_memory(self): return self.name == 'original-depth14-tight3'
     @property
@@ -76,7 +82,10 @@ class OrdinaryProfile:
     @property
     def worker_cli(self): return '--keeper14' if self.name == 'keeper14' else None
     @property
-    def arms(self): return ('original', 'current') if self.depth14 else ('single',)
+    def arms(self):
+        if self.split_arm is not None: return (self.split_arm,)
+        if self.depth14: return ('original', 'current')
+        return ('single',)
     @property
     def worker(self): return WORKER if self.diagnostic else 'runtime/cataphract-fast-export-20261102/action_export.py'
     @property
@@ -103,6 +112,11 @@ class OrdinaryProfile:
         """Diagnostic-only contract, called at each original scope checkpoint."""
         self.validate_selection(scope)
         need(self.diagnostic, 'Diagnostic validation cannot replace resident bank validation')
+        if self.split_arm is None:
+            need('originalDepth14Arm' not in hold, 'Paired/default roles cannot inherit a single-arm selection')
+        else:
+            need(hold.get('originalDepth14Arm') == self.split_arm,
+                 'One exact separately closed depth arm required')
         if self.tight_memory:
             need(exact(scope.get('memoryPreset'), self.memory_preset)
                  and exact(hold.get('ordinaryMemoryPreset'), self.memory_preset),
@@ -134,7 +148,7 @@ class OrdinaryProfile:
 
     def arm_paths(self, paths, arm):
         need(arm in self.arms, 'Exact workload arm required')
-        if not self.depth14: return {key: Path(value) for key, value in paths.items()}
+        if len(self.arms) == 1: return {key: Path(value) for key, value in paths.items()}
         return dict(out=Path(paths[arm+'Out']), scratch=Path(paths[arm+'Scratch']), python=Path(paths['python']))
 
     def arm_root(self, run, arm):
@@ -237,7 +251,39 @@ ORIGINAL_DEPTH14_TIGHT3 = _frozen('original-depth14-tight3',
     memory=dict(schema='cat-ordinary-original-depth14-tight-memory/1',name='tight3',
         limits=_tight_limits,estimatedResidentBytes=7*GIB//2))
 del _tight_limits
-PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3)
+# Each selector is a separate finite invocation, not a restart of the paired
+# budget. A closed original receipt is data only; it grants no later START.
+def _single_depth_arm(arm):
+    return _frozen('original-depth14-' + arm + '-only',
+        dict(workload='original-depth14', renderJobs=2, arms=[arm]),
+        dict(ORIGINAL_DEPTH14.qualification, schema='cat-original-depth14-arm-control/1', renderJobs=2, arm=arm),
+        dict(ORIGINAL_DEPTH14.films, renderJobs=2, labels=['O','O2'] if arm == 'original' else ['C','C2'], processArms=[arm]))
+
+ORIGINAL_DEPTH14_ORIGINAL_ONLY = _single_depth_arm('original')
+ORIGINAL_DEPTH14_CURRENT_ONLY = _single_depth_arm('current')
+PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
+            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY)
+
+
+def depth_profile_for_actor(hold, depth_arm):
+    """Only fixed standard two-film roles may use the explicit arm marker.
+
+    No marker preserves the paired actor scope. This pure selector grants no
+    parent/Job authority; the ordinary lease still validates the full scope.
+    """
+    need(depth_arm in ('original','current'), 'One known depth arm required')
+    if 'originalDepth14Arm' not in hold:
+        return ORIGINAL_DEPTH14
+    profile = (ORIGINAL_DEPTH14_ORIGINAL_ONLY if hold.get('originalDepth14Arm') == 'original' else
+               ORIGINAL_DEPTH14_CURRENT_ONLY if hold.get('originalDepth14Arm') == 'current' else None)
+    need(profile is not None and depth_arm == profile.split_arm
+         and hold.get('originalDepth14') is True and type(hold.get('ordinaryDiagnosticOwner')) is dict
+         and hold['ordinaryDiagnosticOwner'].get('schema') == profile.owner_schema
+         and not any(key.lower().startswith('raw') for key in hold)
+         and not any(key in hold for key in ('ordinaryMemoryPreset','keeper14','ordinaryResidentOwner','residentWindow'))
+         and exact(hold.get('qualificationScope'),profile.qualification)
+         and exact(hold.get('sameFilmScope'),profile.films), 'Exact standard single-arm depth scope required')
+    return profile
 
 # This is one closed scheduling experiment, not a utilization or budget knob.
 # The default strict entry policy remains in the existing actor. Returning a
@@ -251,7 +297,7 @@ IDLE_GPU_ENTRY_WAIT_POLICY = json.loads(_IDLE_GPU_ENTRY_JSON)
 def selected_gpu_scheduling(hold, scope=None):
     """Return the exact opt-in selection; this pure check grants no authority.
 
-    Only the standard paired depth diagnostic may opt in. Scope and HOLD must
+    Only the standard paired or fixed single-arm depth diagnostics may opt in. Scope and HOLD must
     agree, and the committed source closure must contain the selected helper.
     Legacy BelowNormal1 and absent scheduling retain their existing behavior;
     neither a prelaunch selection nor a serialized proof verifies a GPU class.
@@ -272,16 +318,17 @@ def selected_gpu_scheduling(hold, scope=None):
          and re.fullmatch('[0-9a-f]{64}',selected['helperSha256']) is not None,
          'Exact owned Idle GPU selection required')
     need(exact(hold.get('gpuEntryWait'),policy), 'Idle scheduling requires its exact paired entry policy')
+    depth_profile=depth_profile_for_actor(hold,hold.get('originalDepth14Arm','original'))
     need(hold.get('originalDepth14') is True and type(hold.get('ordinaryDiagnosticOwner')) is dict
-         and hold['ordinaryDiagnosticOwner'].get('schema')==ORIGINAL_DEPTH14.owner_schema
+         and hold['ordinaryDiagnosticOwner'].get('schema')==depth_profile.owner_schema
          and not any(key.lower().startswith('raw') for key in hold)
          and not any(key in hold for key in ('ordinaryMemoryPreset','keeper14','ordinaryResidentOwner','residentWindow'))
-         and exact(hold.get('qualificationScope'),ORIGINAL_DEPTH14.qualification)
-         and exact(hold.get('sameFilmScope'),ORIGINAL_DEPTH14.films)
+         and exact(hold.get('qualificationScope'),depth_profile.qualification)
+         and exact(hold.get('sameFilmScope'),depth_profile.films)
          and hold.get('cyclesConcurrentStatesFactor')=='0.25',
          'Idle scheduling is limited to the standard ordinary original-depth14 role')
     if scope is not None:
-        need(profile_for_scope(scope) is ORIGINAL_DEPTH14 and 'memoryPreset' not in scope
+        need(profile_for_scope(scope) is depth_profile and 'memoryPreset' not in scope
              and exact(scope.get('gpuScheduling'),selected) and exact(scope.get('gpuEntryWait'),policy),
              'Scope and HOLD must bind the same explicit Idle selection and policy')
         helpers=[row for row in scope.get('sourcePins',()) if type(row) is dict

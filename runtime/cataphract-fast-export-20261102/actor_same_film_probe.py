@@ -296,6 +296,12 @@ def authorize(*, keeper14=False, depth_arm=None):
     import resource_safety as safety
     from action_export import authorize_metadata_reference
     hold=safety.require_released_hold();env=safety.load_work_envelope(hold)
+    if depth_arm is not None:
+        from ordinary_profiles import depth_profile_for_actor
+        selected=depth_profile_for_actor(hold,depth_arm)
+        qualification,films=selected.qualification,selected.films
+    else:
+        need('originalDepth14Arm' not in hold, 'Other actor roles cannot inherit a single depth arm')
     record=hold['workEnvelope']
     need(record['stage']==STAGE and record['schema']==SCHEMA and env.workers.keys()=={WORKER}, 'Sole reviewed same-film stage required')
     scope=hold.get('qualificationScope')
@@ -712,6 +718,12 @@ def main(argv=None):
         need(item['frames'][0]==0,'Exact sourceframe0 required')
         recipe=dict(producer_commit='826179ba507e59334417179da7214797dd2d8a75',
             recipe_sha256={p.name:sha(p)for p in FROZEN.glob('*.py')},input_catalog_sha256=sha(FROZEN/'inputs.json'),action=item)
+        if 'originalDepth14Arm' in authority:
+            # Detached actual recipe for a later closed-run comparison only.
+            # It never authorizes another process or supplies quality credit.
+            result['closed_arm_inputs']=dict(schema='cat-depth14-closed-arm-inputs/1',
+                arm=args.depth_arm,recipe=recipe,qualification=authority['qualificationScope'],
+                films=authority['sameFilmScope'])
         reference.frozen_sources(recipe)
         metadata.activate(sys.modules['loadout'].n,staged.efficient.speed_capture.cache.Images,
             decoder=(bpy.app.version_string,bpy.app.build_hash.hex()),identity=identity,

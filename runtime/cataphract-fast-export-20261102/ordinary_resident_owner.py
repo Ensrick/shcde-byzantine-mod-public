@@ -354,7 +354,13 @@ class OrdinaryResidentOwner:
                 members=RetainedOuterMembers(native,api,job,watchdog)
                 closure=self._run_arm(api,job,watchdog,members,began,result,arm_name,worker_deadline)
                 if self.profile.diagnostic:
-                    result['arms'].append(dict(arm=arm_name,closure=closure,supervision=pin(self.profile.arm_paths(self.paths,arm_name)['out'].parent/'SUPERVISION.json')))
+                    observed=dict(arm=arm_name,closure=closure,supervision=pin(self.profile.arm_paths(self.paths,arm_name)['out'].parent/'SUPERVISION.json'))
+                    if self.profile.split_arm is not None:
+                        # The renderer is positively retired and EMPTY here.
+                        # Assert the exact produced report before publishing a
+                        # reusable detached observation; a reader's path is not proof.
+                        observed['actor']=pin(self.profile.arm_paths(self.paths,arm_name)['out']/'ACTOR_SAME_FILM.json',2*1024**2)
+                    result['arms'].append(observed)
                 else:result['closure']=closure
                 members.close();members=None
                 # _run_arm returns only after exact handles are terminal/closed
@@ -392,7 +398,8 @@ class OrdinaryResidentOwner:
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     choices=parser.add_mutually_exclusive_group(required=True)
-    for name in ('resident2','keeper14','original-depth14','original-depth14-tight3'):
+    for name in ('resident2','keeper14','original-depth14','original-depth14-tight3',
+                 'original-depth14-original-only','original-depth14-current-only'):
         choices.add_argument('--ordinary-'+name,action='store_const',const='--ordinary-'+name,dest='selector')
     parser.add_argument('--scope',type=Path,required=True);parser.add_argument('--scope-sha',required=True)
     parser.add_argument('--run-root',type=Path,required=True)

@@ -447,3 +447,242 @@ def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, re
         return state
     finally:
         _restore_current(cap, saved, camera, report)
+
+
+def _closed_arm_bytes(record, maximum):
+    """Check detached bounded bytes; this pure reader never opens an input path."""
+    need(type(record) is dict and set(record) == {'pin','raw'}, 'Pinned detached evidence bytes required')
+    pin,raw=record['pin'],record['raw']
+    need(type(pin) is dict and set(pin)=={'path','bytes','sha256'}
+         and type(pin['path']) is str and len(pin['path'])<=2048 and Path(pin['path']).is_absolute()
+         and type(pin['bytes']) is int and type(raw) is bytes and 0<len(raw)<=maximum
+         and len(raw)==pin['bytes'] and type(pin['sha256']) is str
+         and hashlib.sha256(raw).hexdigest()==pin['sha256'], 'Detached evidence pin differs from actual bytes')
+    return raw
+
+
+def _closed_arm_json(record):
+    def unique(pairs):
+        value={}
+        for key,item in pairs:
+            need(key not in value, 'Duplicate closed-arm evidence key')
+            value[key]=item
+        return value
+    def nonfinite(value):raise ValueError('Nonfinite closed-arm evidence JSON')
+    value=json.loads(_closed_arm_bytes(record,2**20),object_pairs_hook=unique,parse_constant=nonfinite)
+    need(type(value) is dict, 'Closed-arm evidence must be an object')
+    return value
+
+
+def closed_arm_checkpoint(evidence):
+    """Validate one normally closed two-film observation, never launch authority.
+
+    Inputs are detached actual JSON/log/packet bytes with their producer pins.
+    The caller retains those original files; this function does no I/O, native
+    query, rendering, mutation or publication. Only fixed single-arm profiles
+    qualify. Failed/cancelled/reconciled paired runs never become checkpoints.
+    Original actor cleanup stays pending in its historical report: the exact
+    parent/renderer terminal proof below, not a rewritten ACK, resolves exit.
+    Root/owner proof is historical producer evidence, not independent current
+    OS attestation. This yields TARGET numeric evidence only, no quality credit.
+    """
+    from ordinary_profiles import profile_for_scope,exact
+    from native_packet_read import decode
+    from catalogue_slice_probe import parse_native_log
+    need(type(evidence) is dict and set(evidence) in (
+        {'documents','stderr','packets'},{'documents','stderr','packets','predecessor'}), 'Exact closed-arm evidence domain')
+    documents=evidence['documents']
+    need(type(documents) is dict and set(documents)=={'root','materialization','command','scope','owner','supervision','actor'}
+         and sum(len(row.get('raw',b'')) for row in documents.values())<=4*2**20,
+         'Seven bounded actual closed-arm documents required')
+    values={key:_closed_arm_json(row) for key,row in documents.items()}
+    root,mat,command,scope,owner,supervision,actor=(values[key] for key in
+        ('root','materialization','command','scope','owner','supervision','actor'))
+    pins={key:row['pin'] for key,row in documents.items()}
+    profile=profile_for_scope(scope);arm=profile.split_arm
+    need(arm is not None and exact(scope.get('limits'),profile.limits), 'Fixed standard single-arm checkpoint only')
+    need(('predecessor' in evidence)==(arm=='current'), 'Only current consumes a closed original checkpoint')
+    source=scope['sourceRef']
+    need(type(source) is str and len(source)==40 and all(c in '0123456789abcdef' for c in source)
+         and root.get('sourceRef')==mat.get('sourceRef')==owner.get('sourceRef')==actor.get('source_ref')==source,
+         'One exact immutable closed-arm source cohort required')
+    project=Path(scope['owner']['entry']['path']).parents[2]
+    profile.validate_hold(mat['releasedHold'],scope,project)
+    need(mat.get('schema')=='ordinary-materialization/1' and mat.get('scopePin')==pins['scope']
+         and exact(mat.get('sourcePins'),scope.get('sourcePins'))
+         and mat['releasedHold'].get('authoritySource')==mat['releasedHold'].get('runtimeSourceRef')==mat['releasedHold'].get('actorSourceRef')==source
+         and mat.get('commandPin')==pins['command'] and mat.get('launcherResultPath')==pins['root']['path']
+         and root.get('materializationPin')==pins['materialization'] and root.get('launcherPin')==mat.get('launcherPin')
+         and root.get('schema')=='ordinary-root-launch-result/1'
+         and root.get('passed') is True and root.get('ownedClosureComplete') is True
+         and root.get('withinWholeDeadline') is True and root.get('tokenReleased') is True
+         and not any(key in root for key in ('failure','error','reconciled','reconciliation')),
+         'Only exact linked successful Root output qualifies; restoration is not completion')
+    closure=root.get('closure',{});terminal=closure.get('workerTerminal',{});empty=closure.get('normalEmpty',{})
+    need(closure.get('originalJobClose',{}).get('closeSucceeded') is True
+         and closure['originalJobClose'].get('originalHandleInvalidated') is True
+         and closure['originalJobClose'].get('duplicateJobHandleCreated') is False
+         and closure.get('retainedMembersComplete') is True and closure.get('heldProofHandlesClosed') is True
+         and closure.get('watchdogStopped') is True
+         and all(terminal.get(key) is True for key in ('identityExact','signaled','handleClosed'))
+         and type(terminal.get('exitCode')) is int and terminal['exitCode']==0
+         and empty.get('complete') is True and empty.get('empty') is True and empty.get('pids')==[]
+         and not closure.get('cancelTerminal'), 'Normally closed complete Root roster required')
+    profile.validate_retirement(empty['retained'],terminal['identity'])
+    need(exact(empty.get('snapshot'),empty['retained']['emptyJobSnapshot']), 'Root empty snapshot association differs')
+    argv=command.get('command',[])
+    need(type(argv) is list and len(argv)==11 and argv[:5]==[
+        scope['executables'][0]['path'],'-I','-B',scope['owner']['entry']['path'],profile.cli]
+         and argv[5:9]==['--scope',pins['scope']['path'],'--scope-sha',pins['scope']['sha256']]
+         and argv[9]=='--run-root' and Path(argv[10]).is_absolute()
+         and command.get('cwd')==str(project) and pins['owner']['path']==str(Path(argv[10])/'RESULT.json'),
+         'Exact single-arm command/result association required')
+    need(owner.get('schema')==profile.protocol('owner-result') and owner.get('scope')==pins['scope']
+         and exact(owner.get('selection'),profile.selection) and exact(owner.get('limits'),profile.limits)
+         and owner.get('passed') is True and owner.get('outerJobCloseCompleted') is True
+         and owner.get('outerJobCloseError') is None and owner.get('watchdogStopped') is True
+         and not any(key in owner for key in ('failure','closureFailure','controllerCloseFailure','memberCloseFailure'))
+         and owner.get('workloadSequence')==[arm] and type(owner.get('arms')) is list and len(owner['arms'])==1,
+         'One successful complete owner arm required')
+    observed=owner['arms'][0];paths=profile.arm_paths(scope['paths'],arm)
+    need(observed.get('arm')==arm and observed.get('supervision')==pins['supervision']
+         and observed.get('actor')==pins['actor']
+         and pins['supervision']['path']==str(paths['out'].parent/'SUPERVISION.json')
+         and pins['actor']['path']==str(paths['out']/'ACTOR_SAME_FILM.json'), 'Exact actual arm output paths required')
+    retired=observed['closure'];renderer=retired['rendererIdentity']
+    profile.validate_retirement(retired,renderer)
+    need(supervision.get('pid')==renderer['pid'] and supervision.get('ownedJobCloseCompleted') is True
+         and supervision.get('cleanupErrors')==[] and type(supervision.get('exitCode')) is int and supervision['exitCode']==0,
+         'Successful exact renderer supervision required')
+    state=actor.get('original_depth14',{});labels=['O','O2'] if arm=='original' else ['C','C2']
+    witness=actor.get('final_source',{})
+    need(witness.get('schema')=='cat-fast-action-source-witness/1' and witness.get('complete') is True
+         and witness.get('stage')=='final-close' and witness.get('construction_verified') is True
+         and witness.get('newly_authenticated_helpers')==[]
+         and type(witness.get('source_files')) is dict and 0<len(witness['source_files'])<=256
+         and exact(witness['source_files'],actor.get('source_files')), 'Exact final constructed source witness required')
+    admitted={row['path']:dict(bytes=row['bytes'],sha256=row['sha256']) for row in scope['sourcePins']}
+    need(all(admitted.get(str(project/relative))==row for relative,row in witness['source_files'].items()),
+         'Executed source witness differs from admitted closure')
+    need(actor.get('depth_arm')==arm and actor.get('experiment_complete') is True
+         and actor.get('numeric_observation_complete') is True and actor.get('errors')==[] and actor.get('cleanup_errors')==[]
+         and actor.get('yielded_for_memory') is False and actor.get('gpu_deferred') is False
+         and actor.get('phase_credit') is False and actor.get('quality_equivalence_verified') is False
+         and state.get('arm')==arm and state.get('numeric_observation_complete') is True
+         and type(state.get('actual_bpy_jobs')) is int and state['actual_bpy_jobs']==2
+         and type(state.get('rows')) is list and [row.get('label') for row in state['rows']]==labels
+         and type(state.get('jobs')) is list and [job.get('label') for job in state['jobs']]==labels,
+         'Exactly two completed decoded arm observations required')
+    if arm=='original':
+        need(actor.get('complete') is False and actor.get('worker_retirement_required') is True
+             and actor.get('cleanup',{}).get('pendingProcessExit') is True
+             and all(state.get(key,{}).get('preserved') is True for key in ('imageAfterO','imageAfterO2','finalImageGuard')),
+             'Original pending-exit report must retain all image bookends and resolve only through parent proof')
+    else:
+        need(actor.get('complete') is True and actor.get('cleanup',{}).get('complete') is True
+             and actor.get('cleanup',{}).get('remaining_owned_resources')==0
+             and actor.get('image_after',{}).get('preserved') is True,
+             'Current complete cleanup and final image bookend required')
+    association=actor.get('closed_arm_inputs',{})
+    need(association.get('schema')=='cat-depth14-closed-arm-inputs/1' and association.get('arm')==arm
+         and exact(association.get('qualification'),profile.qualification) and exact(association.get('films'),profile.films)
+         and type(association.get('recipe')) is dict and association['recipe'].get('action',{}).get('action')=='lance_walk',
+         'Actual selected recipe/context association required')
+    preparation=actor.get('prepared_cache',{})
+    need(preparation.get('schema')=='cat-prepared-production-hit/1' and type(preparation.get('validated_gets')) is int
+         and preparation['validated_gets']==1 and preparation.get('discovery_blocked') is True
+         and preparation.get('scene_identity_unchanged') is True and preparation.get('cache',{}).get('hit') is True,
+         'Actual fresh single validated preparation hit required')
+    final_log=_closed_arm_bytes(evidence['stderr'],8*2**20)
+    need(evidence['stderr']['pin']['path']==str(paths['out'].parent/'stderr.log'), 'Actual same-arm native log required')
+    sampling=actor.get('native_sampling',[]);jobs=state['jobs']
+    need(type(sampling) is list and len(sampling)==2, 'Two native sampling proofs required')
+    prefix_bytes=sampling[0].get('log_bytes')
+    need(type(prefix_bytes) is int and 0<prefix_bytes<=len(final_log)
+         and all(row.get('log_bytes')==prefix_bytes and row.get('log_sha256')==sampling[0].get('log_sha256') for row in sampling),
+         'One exact actor-recorded bounded native log prefix required')
+    # Actor sampling precedes final cleanup/exit. Authenticate its produced
+    # prefix, not an invented whole-file claim; later bytes earn no film credit.
+    log=final_log[:prefix_bytes]
+    need(hashlib.sha256(log).hexdigest()==sampling[0].get('log_sha256'), 'Actor-recorded native log prefix changed')
+    devices=actor.get('gpu_selection',{}).get('devices',[])
+    active=[device for device in devices if type(device) is dict and device.get('use') is True]
+    need(len(active)==1 and active[0].get('type')=='OPTIX' and active[0].get('name')=='NVIDIA GeForce RTX 3080 Ti'
+         and type(active[0].get('id')) is str and bool(active[0]['id']), 'One exact actual OptiX device required')
+    expected_device=active[0]['name']+' (OptiX) ['+active[0]['id']+']'
+    replayed=[parse_native_log(log,active[0]['id'],job['nonce'],**({} if index==0 else
+        dict(prior_nonce=jobs[0]['nonce']))) for index,job in enumerate(jobs)]
+    need(exact(replayed,sampling), 'Saved native sampling differs from actual bounded log replay')
+    for index,row in enumerate(sampling):
+        nonce=jobs[index]['nonce'];parts=nonce.split('-')
+        need(len(parts)==2 and parts[0]==str(renderer['pid']) and parts[1].isdigit() and int(parts[1])>0
+             and row.get('verified') is True and type(row.get('samples')) is int and row['samples']==64
+             and row.get('nonce')==nonce
+             and row.get('device')==expected_device
+             and row.get('log_bytes')==len(log) and type(row.get('sampling_seconds')) in (int,float)
+             and math.isfinite(row['sampling_seconds']) and 0<row['sampling_seconds']<=300,
+             'Exact same-process finite native64 sampling proof required')
+    need(int(jobs[0]['nonce'].split('-')[1])<int(jobs[1]['nonce'].split('-')[1])
+         and sampling[0].get('device')==sampling[1].get('device')
+         and sampling[1].get('pipeline_initialization',{}).get('prior_nonce')==jobs[0]['nonce']
+         and sampling[1]['pipeline_initialization'].get('prior')==sampling[0], 'Exact prior-film pipeline association required')
+    rows=state['rows'];packets=evidence['packets']
+    need(type(packets) is dict and set(packets)==set(labels), 'Two actual retained TARGET artifacts required')
+    for row in rows:
+        artifact=packets[row['label']];raw=_closed_arm_bytes(artifact,2**20-1)
+        need(artifact['pin']==row.get('targetPacketArtifact')
+             and artifact['pin']['path']==str(paths['out']/('TARGET_'+row['label']+'.cly'))
+             and packet_sample(raw,decode)==row.get('packet'), 'Retained actual TARGET packet/sample differs')
+    need(exact(rows[0].get('settings'),rows[1].get('settings'))
+         and rows[0].get('settings',{}).get('samples')==64 and rows[0]['settings'].get('seed')==0
+         and rows[0]['settings'].get('sourceFrame')==0, 'Same exact arm settings required')
+    identity=dict(sourceRef=source,sourcePins=scope['sourcePins'],executables=scope['executables'],
+        preparedCache=preparation['cache'],recipe=association['recipe'],settings=rows[0]['settings'],
+        officialSignature=actor.get('official_signature'),gpuSelection=actor.get('gpu_selection'),
+        reference=actor.get('original_depth14_reference'),gpuScheduling=mat['releasedHold'].get('gpuScheduling'))
+    # Cache receipt timing is observational; the verified bytes/dependency/environment are the identity.
+    identity['preparedCache']={key:identity['preparedCache'][key] for key in
+        ('path','bytes','sha256','namespace','dependency_sha256','dependency_manifest_sha256','dependency_manifest')}
+    need(type(identity['officialSignature']) is dict and type(identity['gpuSelection']) is dict
+         and type(identity['reference']) is dict, 'Actual runtime/reference identities required')
+    metadata=actor.get('metadata',{});reference_files=metadata.get('reference_files',{})
+    metadata_pins={key:mat['releasedHold'][key] for key in ('metadataOracle','metadataResult')}
+    need(metadata.get('enabled') is True and metadata.get('scope',{}).get('helpers_restored') is True
+         and type(reference_files) is dict
+         and exact(reference_files,{row['path']:dict(bytes=row['bytes'],sha256=row['sha256']) for row in metadata_pins.values()})
+         and all(row.get('unchanged') is True for row in metadata.get('reference_bookends',[]))
+         and [row.get('stage') for row in metadata.get('reference_bookends',[])]==[
+             'before_constructor','after_source_and_image_bookends'], 'Actual metadata-reference bookends differ')
+    identity['metadataReference']=metadata_pins
+    checkpoint=dict(schema='cat-depth14-closed-arm-checkpoint/1',arm=arm,closed=True,
+        evidencePins=pins,stderrPin=evidence['stderr']['pin'],packetPins=[packets[label]['pin'] for label in labels],
+        nativeLogPrefix=dict(bytes=prefix_bytes,sha256=sampling[0]['log_sha256'],laterBytesReceiveNoFilmCredit=True),
+        comparisonIdentity=identity,executedSourceWitness=witness,rows=rows,qualityCredit=False,launchAuthority=False)
+    if arm=='current':
+        predecessor=_closed_arm_json(evidence['predecessor'])
+        need(mat.get('artifactPins',{}).get('closedOriginalArm')==evidence['predecessor']['pin']
+             and predecessor.get('schema')=='cat-depth14-closed-arm-checkpoint/1'
+             and predecessor.get('arm')=='original' and predecessor.get('closed') is True
+             and predecessor.get('qualityCredit') is False and predecessor.get('launchAuthority') is False
+             and predecessor.get('comparisonIdentity',{}).get('sourceRef')==source
+             and predecessor.get('evidencePins',{}).get('root',{}).get('path')!=pins['root']['path'],
+             'Current materialization must bind the already closed original artifact')
+        # Existing materializer hashes every artifact before prepare and again
+        # before release. This is causal data lineage, not wall-clock inference
+        # or a retained renderer/START capability from the previous invocation.
+        checkpoint.update(predecessorPin=evidence['predecessor']['pin'],originalCheckpoint=predecessor)
+    return json.loads(json.dumps(checkpoint,allow_nan=False))
+
+
+def compare_closed_arms(original_evidence,current_evidence):
+    """Authenticate both closed invocations before the existing TARGET join."""
+    from ordinary_profiles import exact
+    original=closed_arm_checkpoint(original_evidence);current=closed_arm_checkpoint(current_evidence)
+    need(original['arm']=='original' and current['arm']=='current', 'One original then one current checkpoint required')
+    need(exact(current['originalCheckpoint'],original), 'Current predecessor is not this exact closed original checkpoint')
+    for field,value in original['comparisonIdentity'].items():
+        need(exact(value,current['comparisonIdentity'].get(field)), 'Closed-arm comparison identity differs: '+field)
+    need(original['evidencePins']['root']['path']!=current['evidencePins']['root']['path'], 'Separate closed Root invocations required')
+    joined=compare_rows(original['rows'],current['rows'])
+    return dict(schema='cat-depth14-closed-arm-comparison/1',original=original,current=current,
+        comparison=joined,qualityCredit=False,completeBank=False,full45MinuteQualified=False)

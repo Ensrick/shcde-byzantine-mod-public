@@ -30,6 +30,24 @@ a resident window, bank capability or Raw authority/tokens/counters.
   keeper comparison. It is not a resident2 export or a substitute for the paired
   original/current depth diagnostic.
 
+### Separate closed depth arms
+
+`--ordinary-original-depth14-original-only` and
+`--ordinary-original-depth14-current-only` select fixed two-film invocations.
+Each gets fresh admission and retains the standard caps and300/360-second
+deadlines. The paired mode still shares its original aggregate budget.
+
+The owner pins the produced actor report only after positive terminal/EMPTY
+proof. A current checkpoint must consume the closed original checkpoint as
+`artifactPins.closedOriginalArm`, verified by the existing materializer before
+prepare/release. The [pure checkpoint/join](original_depth14_control.py)
+requires exact producer pins, source/recipe/cache/runtime/metadata and complete
+camera/settings equality. Any mismatch refuses comparison. Failed, partial,
+cancelled or reconciled runs cannot qualify; the original pending-exit actor
+report is preserved. Actor-authenticated log prefixes retain native sampling
+proof while later cleanup text receives no film credit. These checkpoints are
+data only, grant no START or quality authority, and never trigger retries.
+
 The two standard diagnostics use the sole existing retained outer Job, two CPU cores, 6 GiB per process and
 7.5 GiB combined. Entry requires 9 GiB physical and 11.75 GiB commit headroom; live
 physical/commit reserve stays 4 GiB. Wait for those existing native counters before

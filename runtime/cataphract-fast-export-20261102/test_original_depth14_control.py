@@ -36,8 +36,8 @@ sys.path.insert(0, os.environ.get('ORDINARY_PROFILES_ROOT', str(HERE)))
 PROFILE_SOURCE_PIN=None
 if 'ORDINARY_PROFILES_ROOT' in os.environ:
     _profile_path=(Path(os.environ['ORDINARY_PROFILES_ROOT'])/'ordinary_profiles.py').resolve()
-    _profile_size=21316
-    _profile_sha='73464b9217eb81f3c0c99798c24b886a1efa8933b6b25cb991186d89a626647c'
+    _profile_size=24157
+    _profile_sha='876faad9b05c40f84592588c2f9523af889daac39a65905254e71b04eade749d'
     with _profile_path.open('rb') as _stream:_profile_raw=_stream.read(_profile_size+1)
     if len(_profile_raw)!=_profile_size or hashlib.sha256(_profile_raw).hexdigest()!=_profile_sha:
         raise RuntimeError('Exact private ordinary profile fixture bytes required')
@@ -672,14 +672,260 @@ class ReturnControls(unittest.TestCase):
                     control.compare_rows(rows[:2],rows[2:])
 
 
+
+    def closed_evidence(self,arm='original',*,alter=None):
+        # Detached actual-schema stand-ins, not OS/Blender/parent proof. The
+        # maintained log parser and TARGET decoder execute on their real bytes.
+        import ordinary_profiles as profiles
+        import struct,zlib
+        from catalogue_slice_probe import parse_native_log
+        profile=profiles.ORIGINAL_DEPTH14_ORIGINAL_ONLY if arm=='original' else profiles.ORIGINAL_DEPTH14_CURRENT_ONLY
+        base=R/'_work'/('closed_arm_'+arm);numeric=base/'actor_same_film_20261202T000000Z/numeric'
+        control_root=R/'_work'/('closed_control_'+arm)
+        def record(path,value,raw=False):
+            body=value if raw else (json.dumps(value,sort_keys=True,allow_nan=False)+'\n').encode()
+            return dict(pin=dict(path=str(path),bytes=len(body),sha256=hashlib.sha256(body).hexdigest()),raw=body)
+        empty=dict(querySucceeded=True,win32Error=0,assigned=0,count=0,decodedTruncated=False,decodedPids=[])
+        def retired(pid):
+            return dict(proofHandlesClosed=True,processHandleSignalled=True,jobMembersAbsent=True,
+                exactMemberExits=[dict(identity=dict(pid=pid,creationFileTime=100+pid),identityExact=True,signaled=True,exitCode=0)],
+                emptyJobSnapshot=empty)
+        renderer=dict(pid=1234,creationFileTime=1334)
+        labels=['O','O2'] if arm=='original' else ['C','C2']
+        jobs=[dict(label=label,nonce='1234-'+str(index+1)) for index,label in enumerate(labels)]
+        device='NVIDIA GeForce RTX 3080 Ti (OptiX) [test-device]'
+        log=('CAT_CATALOGUE_FILM_BEGIN 1234-1\nAll OptiX knobs on default.\nBuffer allocate: __sbt, 100\n'
+            'Path tracing on: '+device+'\nRendered 64 samples in 0.1 seconds\nCAT_CATALOGUE_FILM_END 1234-1\n'
+            'CAT_CATALOGUE_FILM_BEGIN 1234-2\nPath tracing on: '+device+'\nRendered 64 samples in 0.1 seconds\n'
+            'CAT_CATALOGUE_FILM_END 1234-2\n').encode()
+        sampling=[parse_native_log(log,'test-device',job['nonce'],**({} if i==0 else dict(prior_nonce='1234-1')))
+            for i,job in enumerate(jobs)]
+        payload=struct.pack('<6H',0x3c00,0,0,0x3c00,0,29106)
+        compressor=zlib.compressobj(level=1,wbits=-15)
+        packet=struct.pack('<4s6H',b'CLY1',1,1,437,316,2,0)+compressor.compress(payload)+compressor.flush()
+        packets={label:record(numeric/('TARGET_'+label+'.cly'),packet,True) for label in labels}
+        settings=dict(samples=64,seed=0,sourceFrame=0,cameraMatrix=[[1.,0.]],canvas=[1536,765],pixelsPerMetre=200.)
+        rows=[dict(label=label,nativeXY=[437,316],normalizedF32Bits=[0]*6,actualStoredWords=[0x3c00,0,0,0x3c00,0,29106],
+            packet=control.packet_sample(packet,decode),targetPacketArtifact=packets[label]['pin'],settings=settings) for label in labels]
+        source_files={'runtime/example.py':dict(bytes=1,sha256='a'*64)}
+        # Preserve the real Standard4 actor's final witness shape and flags.
+        # Only source identities are tiny stand-ins for this no-native fixture.
+        historical_path=Path(os.environ['CAT_DEPTH14_REAL_ORIGINAL_REPORT_PATH'])
+        historical_raw=historical_path.read_bytes()
+        self.assertEqual(hashlib.sha256(historical_raw).hexdigest(),os.environ['CAT_DEPTH14_REAL_ORIGINAL_REPORT_SHA'])
+        actual_witness=deepcopy(json.loads(historical_raw)['final_source'])
+        actual_witness['source_files']=source_files
+        source_pins=[dict(path=str(R/key),**value) for key,value in source_files.items()]
+        cache=dict(path=str(R/'_work/prepared.cpr'),bytes=100,sha256='b'*64,namespace=str(R),
+            dependency_sha256='c'*64,dependency_manifest_sha256='c'*64,dependency_manifest=dict(environment={'runtime':'fixture'}),hit=True)
+        state=dict(arm=arm,numeric_observation_complete=True,actual_bpy_jobs=2,rows=rows,jobs=jobs,
+            **{key:dict(preserved=True)for key in ('imageAfterO','imageAfterO2','finalImageGuard')})
+        actor=dict(depth_arm=arm,source_ref='f'*40,experiment_complete=True,numeric_observation_complete=True,
+            errors=[],cleanup_errors=[],yielded_for_memory=False,gpu_deferred=False,phase_credit=False,
+            quality_equivalence_verified=False,original_depth14=state,complete=arm=='current',worker_retirement_required=arm=='original',
+            cleanup=dict(complete=arm=='current',remaining_owned_resources=0 if arm=='current' else None,pendingProcessExit=arm=='original'),
+            image_after=dict(preserved=True),closed_arm_inputs=dict(schema='cat-depth14-closed-arm-inputs/1',arm=arm,
+                recipe=dict(action=dict(action='lance_walk'),input_catalog_sha256='d'*64),qualification=profile.qualification,films=profile.films),
+            prepared_cache=dict(schema='cat-prepared-production-hit/1',validated_gets=1,cache=cache,
+                discovery_blocked=True,scene_identity_unchanged=True,get_seconds=arm=='current'),native_sampling=sampling,
+            source_files=source_files,final_source=actual_witness,
+            official_signature=dict(build_hash='fixture'),gpu_selection=dict(devices=[dict(use=True,type='OPTIX',name='NVIDIA GeForce RTX 3080 Ti',id='test-device')]),
+            original_depth14_reference=dict(path=str(R/profiles.REFERENCE_RELATIVE),bytes=profiles.REFERENCE_BYTES,sha256=profiles.REFERENCE_SHA))
+        if alter is not None:alter(actor)
+        actor_record=record(numeric/'ACTOR_SAME_FILM.json',actor)
+        supervision=record(numeric.parent/'SUPERVISION.json',dict(pid=1234,ownedJobCloseCompleted=True,cleanupErrors=[],exitCode=0))
+        paths=dict(out=str(numeric),scratch=str(numeric.parent/'scratch'),python=str(R/'python.exe'))
+        entry=dict(path=str(R/'runtime/cataphract-fast-export-20261102/ordinary_resident_owner.py'),bytes=1,sha256='e'*64)
+        owner_identity=dict(schema=profile.owner_schema,entry=entry)
+        scope=dict(schema=profile.scope_schema,selection=profile.selection,limits=profile.limits,sourceRef='f'*40,
+            paths=paths,owner=owner_identity,sourcePins=source_pins,executables=[dict(path=str(R/'python.exe')),dict(path=str(R/'blender.exe'))])
+        scope_record=record(control_root/'SCOPE.json',scope)
+        closure=dict(retired(1234),rendererIdentity=renderer)
+        owner=dict(schema=profile.protocol('owner-result'),scope=scope_record['pin'],sourceRef='f'*40,
+            selection=profile.selection,limits=profile.limits,passed=True,outerJobCloseCompleted=True,outerJobCloseError=None,
+            watchdogStopped=True,workloadSequence=[arm],arms=[dict(arm=arm,closure=closure,supervision=supervision['pin'],actor=actor_record['pin'])])
+        owner_record=record(base/'RESULT.json',owner)
+        hold=dict(originalDepth14=True,originalDepth14Arm=arm,ordinaryDiagnosticOwner=owner_identity,
+            qualificationScope=profile.qualification,sameFilmScope=profile.films,cyclesConcurrentStatesFactor='0.25',
+            originalDepth14Reference=actor['original_depth14_reference'],authoritySource='f'*40,runtimeSourceRef='f'*40,actorSourceRef='f'*40)
+        metadata_pins=dict(metadataOracle=dict(path=str(R/'_work/oracle/ORACLE.json'),bytes=1,sha256='1'*64),
+            metadataResult=dict(path=str(R/'_work/oracle/RESULT.json'),bytes=1,sha256='2'*64))
+        hold.update(metadata_pins)
+        actor['metadata']=dict(enabled=True,scope=dict(helpers_restored=True),
+            reference_files={row['path']:dict(bytes=row['bytes'],sha256=row['sha256']) for row in metadata_pins.values()},
+            reference_bookends=[dict(stage=stage,unchanged=True) for stage in ('before_constructor','after_source_and_image_bookends')])
+        # Rebind the now-complete producer actor pin before owner publication.
+        actor_record=record(numeric/'ACTOR_SAME_FILM.json',actor)
+        owner['arms'][0]['actor']=actor_record['pin'];owner_record=record(base/'RESULT.json',owner)
+        command_record=record(control_root/'COMMAND.json',dict(command=[str(R/'python.exe'),'-I','-B',entry['path'],profile.cli,
+            '--scope',scope_record['pin']['path'],'--scope-sha',scope_record['pin']['sha256'],'--run-root',str(base)],cwd=str(R),startToken='0'*64))
+        predecessor=None
+        if arm=='current':
+            predecessor=record(R/'_work/closed_control_original/CLOSED_ARM.json',control.closed_arm_checkpoint(self.closed_evidence()))
+        mat_record=record(control_root/'MATERIALIZATION.json',dict(schema='ordinary-materialization/1',sourceRef='f'*40,
+            releasedHold=hold,scopePin=scope_record['pin'],commandPin=command_record['pin'],launcherResultPath=str(control_root/'ROOT_RESULT.json'),
+            launcherPin=dict(path=str(R/'launcher.py'),bytes=1,sha256='0'*64),sourcePins=source_pins,
+            artifactPins={} if predecessor is None else dict(closedOriginalArm=predecessor['pin'])))
+        root_record=record(control_root/'ROOT_RESULT.json',dict(schema='ordinary-root-launch-result/1',sourceRef='f'*40,
+            materializationPin=mat_record['pin'],launcherPin=json.loads(mat_record['raw'])['launcherPin'],passed=True,
+            ownedClosureComplete=True,withinWholeDeadline=True,tokenReleased=True,closure=dict(
+                originalJobClose=dict(closeSucceeded=True,originalHandleInvalidated=True,duplicateJobHandleCreated=False),
+                retainedMembersComplete=True,heldProofHandlesClosed=True,watchdogStopped=True,
+                workerTerminal=dict(identityExact=True,signaled=True,handleClosed=True,exitCode=0,identity=dict(pid=10,creationFileTime=110)),
+                normalEmpty=dict(complete=True,empty=True,pids=[],snapshot=empty,retained=retired(10)))))
+        evidence=dict(documents=dict(root=root_record,materialization=mat_record,command=command_record,scope=scope_record,
+            owner=owner_record,supervision=supervision,actor=actor_record),stderr=record(numeric.parent/'stderr.log',log,True),packets=packets)
+        if predecessor is not None:evidence['predecessor']=predecessor
+        return evidence
+
+    def replace_closed_document(self,evidence,name,mutate):
+        row=evidence['documents'][name];value=json.loads(row['raw']);mutate(value)
+        raw=(json.dumps(value,sort_keys=True,allow_nan=False)+'\n').encode()
+        row.update(raw=raw,pin=dict(row['pin'],bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+
+    def test_closed_arm_real_parser_decoder_join_and_no_quality_or_launch_credit(self):
+        original=self.closed_evidence();current=self.closed_evidence('current')
+        checkpoint=control.closed_arm_checkpoint(original)
+        self.assertTrue(checkpoint['closed']);self.assertFalse(checkpoint['qualityCredit']);self.assertFalse(checkpoint['launchAuthority'])
+        joined=control.compare_closed_arms(original,current)
+        self.assertTrue(joined['comparison']['originalRepeatExact']);self.assertFalse(joined['qualityCredit'])
+        self.assertFalse(joined['completeBank']);self.assertFalse(joined['full45MinuteQualified'])
+
+    def test_closed_arm_refuses_failed_partial_reconciled_and_cancelled_roots(self):
+        changes=(lambda r:r.update(passed=False),lambda r:r.update(ownedClosureComplete=False),
+            lambda r:r.update(failure='original refusal'),lambda r:r.update(reconciled=True),
+            lambda r:r['closure']['workerTerminal'].update(exitCode=1),
+            lambda r:r['closure'].update(normalEmpty={}),lambda r:r['closure']['normalEmpty']['retained']['emptyJobSnapshot'].update(assigned=1))
+        for change in changes:
+            evidence=self.closed_evidence();self.replace_closed_document(evidence,'root',change)
+            with self.subTest(change=change),self.assertRaises((ValueError,RuntimeError,KeyError)):
+                control.closed_arm_checkpoint(evidence)
+
+    def test_closed_arm_requires_producer_actor_pin_and_final_constructed_source(self):
+        evidence=self.closed_evidence();self.replace_closed_document(evidence,'owner',lambda r:r['arms'][0].pop('actor'))
+        with self.assertRaises(ValueError):control.closed_arm_checkpoint(evidence)
+        for change in (lambda a:a['final_source'].update(construction_verified=False),
+                lambda a:a['final_source'].update(stage='before-construction'),
+                lambda a:a['final_source'].update(newly_authenticated_helpers=['late.py']),
+                lambda a:a.update(numeric_observation_complete=False),lambda a:a['cleanup_errors'].append('failed'),
+                lambda a:a['source_files'].update({'runtime/foreign.py':dict(bytes=1,sha256='0'*64)})):
+            with self.subTest(change=change),self.assertRaises((ValueError,RuntimeError)):
+                control.closed_arm_checkpoint(self.closed_evidence(alter=change))
+
+    def test_closed_arm_requires_all_target_bytes_and_exact_native_log(self):
+        for change in (lambda e:e['packets']['O'].update(raw=b'bad'),lambda e:e['stderr'].update(raw=b'bad'),
+                lambda e:e['documents']['actor'].update(raw=e['documents']['actor']['raw']+b' ')):
+            evidence=self.closed_evidence();change(evidence)
+            with self.subTest(change=change),self.assertRaises(ValueError):control.closed_arm_checkpoint(evidence)
+
+    def test_closed_arm_authenticates_recorded_prefix_without_granting_cleanup_suffix_film_credit(self):
+        evidence=self.closed_evidence();row=evidence['stderr'];prefix=len(row['raw'])
+        raw=row['raw']+b'Blender quit\n'
+        row.update(raw=raw,pin=dict(row['pin'],bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+        checkpoint=control.closed_arm_checkpoint(evidence)
+        self.assertEqual(checkpoint['nativeLogPrefix']['bytes'],prefix)
+        self.assertTrue(checkpoint['nativeLogPrefix']['laterBytesReceiveNoFilmCredit'])
+        damaged=b'X'+raw[1:]
+        row.update(raw=damaged,pin=dict(row['pin'],sha256=hashlib.sha256(damaged).hexdigest()))
+        with self.assertRaisesRegex(ValueError,'prefix changed'):control.closed_arm_checkpoint(evidence)
+
+    def test_closed_arm_join_rejects_different_settings_runtime_cache_or_recipe(self):
+        changes=(lambda a:a['closed_arm_inputs']['recipe'].update(input_catalog_sha256='0'*64),
+            lambda a:a['prepared_cache']['cache'].update(sha256='0'*64),
+            lambda a:a['official_signature'].update(build_hash='different'),
+            lambda a:[row['settings'].update(cameraMatrix=[[2.,0.]]) for row in a['original_depth14']['rows']])
+        for change in changes:
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                control.compare_closed_arms(self.closed_evidence(),self.closed_evidence('current',alter=change))
+
+    def test_closed_arm_original_pending_cleanup_is_not_rewritten_or_self_credited(self):
+        evidence=self.closed_evidence();before=evidence['documents']['actor']['raw']
+        control.closed_arm_checkpoint(evidence)
+        self.assertEqual(evidence['documents']['actor']['raw'],before)
+        self.assertFalse(json.loads(before)['cleanup']['complete'])
+        with self.assertRaises(ValueError):control.compare_closed_arms(evidence,evidence)
+
+    def test_closed_arm_mutated_document_and_duplicate_json_refuse_before_credit(self):
+        evidence=self.closed_evidence();row=evidence['documents']['root']
+        raw=b'{"passed":true,"passed":false}'
+        row.update(raw=raw,pin=dict(row['pin'],bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+        with self.assertRaisesRegex(ValueError,'Duplicate'):control.closed_arm_checkpoint(evidence)
+
+    def test_closed_arm_actual_actor_authorization_accepts_only_its_exact_named_scope(self):
+        import ordinary_profiles as profiles
+        worker='runtime/cataphract-fast-export-20261102/actor_same_film_probe.py'
+        actor_path=Path(os.environ['ORDINARY_PROFILES_ROOT'])/'actor_same_film_probe.py'
+        tree=ast.parse(actor_path.read_bytes())
+        functions=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in ('authorize','memory_budget')]
+        observed=[];current_hold={}
+        safety=NS(require_released_hold=lambda:current_hold,load_work_envelope=lambda _:NS(
+            workers={worker:object()},validate_pilot=lambda **kw:observed.append(kw)))
+        namespace=dict(need=control.need,Path=Path,ROOT=R,WORKER=worker,STAGE='adaptive-same-film-control',
+            SCHEMA='cat-adaptive-same-film-control-work-envelope/1',JOB=6*2**30,RESIDENT=4*2**30,SECONDS=300.,
+            QUALIFICATION_SCOPE={},SAME_FILM_SCOPE={},ORACLE=R/'_work/oracle/ORACLE.json',
+            __file__=str(R/worker),hashlib=hashlib,os=NS(environ={'CYCLES_CONCURRENT_STATES_FACTOR':'0.25'}),
+            validate_gpu_entry_wait_policy=lambda hold,**kwargs:None)
+        cases=[(profile,self.closed_evidence(profile.split_arm)) for profile in
+            (profiles.ORIGINAL_DEPTH14_ORIGINAL_ONLY,profiles.ORIGINAL_DEPTH14_CURRENT_ONLY)]
+        # Scope metadata and native envelope are explicit boundaries here. The
+        # actual authority and memory selector functions execute without bpy.
+        with patch.dict(sys.modules,{'resource_safety':safety,'action_export':NS(authorize_metadata_reference=lambda *a:None),
+                'original_depth14_control':control}):
+            exec(compile(ast.Module(body=functions,type_ignores=[]),str(actor_path),'exec'),namespace)
+            # Published actor SHA is a file read; pin only that unrelated boundary.
+            with patch.object(Path,'read_bytes',return_value=b'actor-fixture'):
+                for profile,evidence in cases:
+                    current_hold.clear();current_hold.update(json.loads(evidence['documents']['materialization']['raw'])['releasedHold'])
+                    current_hold['workEnvelope']=dict(stage=namespace['STAGE'],schema=namespace['SCHEMA'])
+                    accepted=namespace['authorize'](depth_arm=profile.split_arm)
+                    self.assertIs(accepted,current_hold)
+                    self.assertEqual((observed[-1]['budget'],observed[-1]['resident'],observed[-1]['timeout']),
+                        (6*2**30,4*2**30,300.))
+                    current_hold['originalDepth14Arm']='current' if profile.split_arm=='original' else 'original'
+                    with self.assertRaises((ValueError,RuntimeError)):namespace['authorize'](depth_arm=profile.split_arm)
+
+    def test_closed_arm_actual_owner_cli_has_fixed_mutually_exclusive_selectors(self):
+        import ordinary_profiles as profiles
+        path=Path(os.environ['ORDINARY_PROFILES_ROOT'])/'ordinary_resident_owner.py'
+        tree=ast.parse(path.read_bytes());main=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='main')
+        end=next(i for i,node in enumerate(main.body) if isinstance(node,ast.Assign)
+            and any(isinstance(target,ast.Name) and target.id=='args' for target in node.targets))
+        body=ast.Module(body=main.body[:end+1],type_ignores=[])
+        for profile in (profiles.ORIGINAL_DEPTH14_ORIGINAL_ONLY,profiles.ORIGINAL_DEPTH14_CURRENT_ONLY):
+            scope=dict(argparse=argparse,Path=Path,__doc__='Actual owner CLI fixture',argv=[profile.cli,'--scope',str(R/'scope.json'),
+                '--scope-sha','0'*64,'--run-root',str(R/'_work/run')])
+            exec(compile(body,str(path),'exec'),scope)
+            self.assertEqual(scope['args'].selector,profile.cli)
+            scope['argv'].append('--ordinary-resident2')
+            with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):exec(compile(body,str(path),'exec'),scope)
+
+
+
+    def test_closed_arm_requires_current_materialization_lineage_without_wall_clock_inference(self):
+        current=self.closed_evidence('current')
+        missing=deepcopy(current);missing.pop('predecessor')
+        with self.assertRaisesRegex(ValueError,'Only current consumes'):control.closed_arm_checkpoint(missing)
+        replaced=deepcopy(current)
+        self.replace_closed_document(replaced,'materialization',lambda m:m['artifactPins']['closedOriginalArm'].update(sha256='0'*64))
+        self.replace_closed_document(replaced,'root',lambda r:r.update(materializationPin=replaced['documents']['materialization']['pin']))
+        with self.assertRaisesRegex(ValueError,'must bind the already closed original artifact'):
+            control.closed_arm_checkpoint(replaced)
+        different=self.closed_evidence(alter=lambda a:a['closed_arm_inputs']['recipe'].update(input_catalog_sha256='0'*64))
+        with self.assertRaisesRegex(ValueError,'not this exact closed original checkpoint'):
+            control.compare_closed_arms(different,current)
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument('--case',choices=('test_23_constructor_source_growth_is_authenticated_then_sealed',
-        'test_25_original_repeat_uses_live_floor_after_guarded_first_film'))
+        'test_25_original_repeat_uses_live_floor_after_guarded_first_film',
+        'test_closed_arm_actual_actor_authorization_accepts_only_its_exact_named_scope',
+        'test_closed_arm_requires_current_materialization_lineage_without_wall_clock_inference'))
+    parser.add_argument('--closed-arm-only',action='store_true')
     args=parser.parse_args()
-    suite=(unittest.TestSuite([ReturnControls(args.case)]) if args.case else
+    suite=(unittest.TestSuite(ReturnControls(name) for name in unittest.defaultTestLoader.getTestCaseNames(ReturnControls) if name.startswith('test_closed_arm_')) if args.closed_arm_only else
+           unittest.TestSuite([ReturnControls(args.case)]) if args.case else
            unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls))
-    expected=1 if args.case else 31
+    expected=11 if args.closed_arm_only else 1 if args.case else 42
     # Fixed registered cases protect this finite diagnostic recipe from
     # a vacuous zero-test success. This is fixture admission, not a public API count.
     if suite.countTestCases() != expected: raise SystemExit('Unexpected finite return-control population')

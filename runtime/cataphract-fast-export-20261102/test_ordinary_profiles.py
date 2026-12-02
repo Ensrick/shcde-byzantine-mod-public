@@ -344,6 +344,132 @@ class Descriptors(unittest.TestCase):
             with self.assertRaises(RuntimeError):P.ORIGINAL_DEPTH14.validate_retirement(changed,renderer)
 
 
+    def single_profiles(self):
+        names=('ORIGINAL_DEPTH14_ORIGINAL_ONLY','ORIGINAL_DEPTH14_CURRENT_ONLY')
+        self.assertTrue(all(hasattr(P,name) for name in names),
+            'SINGLE-ARM-01: both explicitly named closed standard diagnostic arms are required')
+        return tuple(getattr(P,name) for name in names)
+
+    def single_hold(self,profile):
+        root,scope,hold=self.hold(profile)
+        hold['originalDepth14Arm']=profile.arms[0]
+        return root,scope,hold
+
+    def test_fixed_single_arm_profiles_keep_two_films_and_all_standard_limits(self):
+        for profile,arm,labels in zip(self.single_profiles(),('original','current'),(['O','O2'],['C','C2'])):
+            with self.subTest(arm=arm):
+                self.assertEqual(profile.name,'original-depth14-'+arm+'-only')
+                self.assertIs(P.profile_for_cli('--ordinary-'+profile.name),profile)
+                self.assertIs(P.profile_for_scope(dict(schema=profile.scope_schema,selection=profile.selection)),profile)
+                self.assertEqual(profile.arms,(arm,))
+                self.assertEqual(profile.selection,dict(workload='original-depth14',renderJobs=2,arms=[arm]))
+                self.assertEqual(profile.limits,L.LIMITS)
+                self.assertEqual(profile.resident_bytes,4*2**30)
+                self.assertFalse(profile.tight_memory)
+                self.assertEqual(profile.qualification,{**P.ORIGINAL_DEPTH14.qualification,
+                    'schema':'cat-original-depth14-arm-control/1','renderJobs':2,'arm':arm})
+                self.assertEqual(profile.films,{**P.ORIGINAL_DEPTH14.films,
+                    'renderJobs':2,'labels':labels,'processArms':[arm]})
+                self.assertEqual((profile.films['sharedWorkerSeconds'],profile.films['sharedWholeSeconds']),(300,360))
+                self.assertFalse(profile.qualification['qualityCredit'])
+                self.assertFalse(profile.qualification['fullPhase'])
+        self.assertEqual(P.ORIGINAL_DEPTH14.arms,('original','current'))
+        self.assertEqual(P.ORIGINAL_DEPTH14.selection,dict(workload='original-depth14',renderJobs=4,arms=['original','current']))
+        self.assertEqual(P.ORIGINAL_DEPTH14.films['labels'],['O','O2','C','C2'])
+        self.assertEqual(P.RESIDENT2.selection,L.SELECTION)
+
+    def test_single_arm_selection_is_exact_and_detached(self):
+        for profile in self.single_profiles():
+            original=deepcopy(profile.selection)
+            changed=profile.selection;changed['arms'].append('foreign')
+            self.assertEqual(profile.selection,original)
+            for key,value in (('renderJobs',4),('renderJobs',2.0),('arms',['original','current']),('arms',profile.arms[0])):
+                scope=dict(schema=profile.scope_schema,selection=deepcopy(original))
+                scope['selection'][key]=value
+                with self.subTest(profile=profile.name,key=key,value=value),self.assertRaises(RuntimeError):
+                    P.profile_for_scope(scope)
+            with self.assertRaises(RuntimeError):P.profile_for_scope(dict(
+                schema=P.ORIGINAL_DEPTH14.scope_schema,selection=original))
+
+    def test_single_arm_hold_requires_its_explicit_marker_and_refuses_mixed_roles(self):
+        for profile in self.single_profiles():
+            root,scope,hold=self.single_hold(profile);profile.validate_hold(hold,scope,root)
+            for value in (None,True,'single','current' if profile.arms[0]=='original' else 'original'):
+                changed=deepcopy(hold);changed['originalDepth14Arm']=value
+                with self.subTest(profile=profile.name,marker=value),self.assertRaises(RuntimeError):
+                    profile.validate_hold(changed,scope,root)
+            changed=deepcopy(hold);changed.pop('originalDepth14Arm')
+            with self.assertRaises(RuntimeError):profile.validate_hold(changed,scope,root)
+            for key,value in (('keeper14',True),('ordinaryResidentOwner',{}),('residentWindow',{}),
+                    ('rawFloatOwner',{}),('ordinaryMemoryPreset',P.ORIGINAL_DEPTH14_TIGHT3.memory_preset)):
+                changed=deepcopy(hold);changed[key]=value
+                with self.subTest(profile=profile.name,key=key),self.assertRaises(RuntimeError):
+                    profile.validate_hold(changed,scope,root)
+        for profile in (P.KEEPER14,P.ORIGINAL_DEPTH14,P.ORIGINAL_DEPTH14_TIGHT3):
+            root,scope,hold=self.hold(profile);profile.validate_hold(hold,scope,root)
+            hold['originalDepth14Arm']='original'
+            with self.subTest(profile=profile.name),self.assertRaises(RuntimeError):profile.validate_hold(hold,scope,root)
+
+    def test_single_arm_idle_is_optional_exact_and_does_not_change_work_or_caps(self):
+        for profile in self.single_profiles():
+            root,scope,hold=self.single_hold(profile)
+            self.assertIsNone(P.selected_gpu_scheduling(hold,scope))
+            before=deepcopy((profile.selection,profile.films,profile.limits))
+            selected=dict(schema='cat-owned-gpu-scheduling/1',priorityClass=0,helperSha256='a'*64)
+            scope.update(gpuScheduling=deepcopy(selected),gpuEntryWait=deepcopy(P.IDLE_GPU_ENTRY_WAIT_POLICY),
+                sourcePins=[dict(path='C:/exact/gpu_process_priority.py',sha256='a'*64,bytes=1)])
+            hold.update(gpuScheduling=deepcopy(selected),gpuEntryWait=deepcopy(P.IDLE_GPU_ENTRY_WAIT_POLICY))
+            profile.validate_hold(hold,scope,root)
+            self.assertEqual(P.selected_gpu_scheduling(hold,scope),selected)
+            self.assertEqual(before,(profile.selection,profile.films,profile.limits))
+            for owner,key in (('hold','gpuEntryWait'),('scope','gpuScheduling')):
+                left,right=deepcopy(hold),deepcopy(scope)
+                {'hold':left,'scope':right}[owner].pop(key)
+                with self.subTest(profile=profile.name,owner=owner,key=key),self.assertRaises(RuntimeError):
+                    P.selected_gpu_scheduling(left,right)
+
+    def test_single_arm_actor_selector_keeps_legacy_scope_and_requires_exact_new_marker(self):
+        for arm in ('original','current'):
+            self.assertIs(P.depth_profile_for_actor({},arm),P.ORIGINAL_DEPTH14)
+        for profile in self.single_profiles():
+            arm=profile.arms[0];root,scope,hold=self.single_hold(profile)
+            self.assertIs(P.depth_profile_for_actor(hold,arm),profile)
+            other='current' if arm=='original' else 'original'
+            with self.assertRaises(RuntimeError):P.depth_profile_for_actor(hold,other)
+            for mutate in (lambda x:x.update(originalDepth14Arm=True),
+                    lambda x:x.update(originalDepth14Arm='foreign'),lambda x:x.pop('ordinaryDiagnosticOwner'),
+                    lambda x:x['qualificationScope'].update(renderJobs=4),
+                    lambda x:x['sameFilmScope'].update(labels=['O','O2','C','C2']),
+                    lambda x:x.update(rawFloatOwner={}),lambda x:x.update(keeper14=True),
+                    lambda x:x.update(ordinaryResidentOwner={}),
+                    lambda x:x.update(ordinaryMemoryPreset=P.ORIGINAL_DEPTH14_TIGHT3.memory_preset)):
+                changed=deepcopy(hold);mutate(changed)
+                with self.subTest(profile=profile.name,changed=changed),self.assertRaises(RuntimeError):
+                    P.depth_profile_for_actor(changed,arm)
+        for arm in (None,'single','foreign'):
+            with self.subTest(arm=arm),self.assertRaises(RuntimeError):P.depth_profile_for_actor({},arm)
+
+    def test_single_arm_generic_paths_and_native_scratch_are_counted_once(self):
+        for profile in self.single_profiles():
+            arm=profile.arms[0];root=Path('C:/exact-repository')
+            work=root/'_work/cataphract-fast-export-20261102';run=work/('fresh-'+arm)
+            pilot=run/'actor_same_film_20261201T010101Z'
+            paths=dict(out=pilot/'numeric',scratch=pilot/'scratch',python=Path(sys.executable).resolve())
+            self.assertEqual(profile.arm_root(run,arm),run)
+            self.assertEqual(profile.arm_paths(paths,arm),paths)
+            self.assertEqual(profile.validate_paths(paths,run,root,work,paths['python'],fresh=True),paths)
+            roots=profile.allocation_roots(run,paths,root)
+            self.assertEqual(roots,(run,profile.native_scratch_parent(paths,root)))
+            self.assertEqual(len(set(roots)),2)
+            self.assertEqual(profile.worker_args(paths,'f'*40,arm)[-2:],('--depth-arm',arm))
+            other='current' if arm=='original' else 'original'
+            with self.assertRaises(RuntimeError):profile.arm_paths(paths,other)
+            with self.assertRaises(RuntimeError):profile.worker_args(paths,'f'*40,other)
+            with self.assertRaises(RuntimeError):profile.validate_paths(dict(paths,originalOut=paths['out']),
+                run,root,work,paths['python'],fresh=True)
+
+
+
 class Sequence(unittest.TestCase):
     def run_sequence(self,*,fail_first=False,exhaust=False,profile=None,oom=False):
         temporary=tempfile.TemporaryDirectory(prefix='ordinary-sequence-');self.addCleanup(temporary.cleanup)
@@ -352,9 +478,13 @@ class Sequence(unittest.TestCase):
         owner.run=run;owner.scope_pin={'fixture':'scope'}
         owner.scope=dict(sourceRef='f'*40,executables=[])
         owner.paths={}
-        for arm,stamp in (('original','20261201T010101Z'),('current','20261201T010102Z')):
-            pilot=owner.profile.arm_root(run,arm)/('actor_same_film_'+stamp)
-            owner.paths[arm+'Out']=pilot/'numeric';owner.paths[arm+'Scratch']=pilot/'scratch'
+        if len(owner.profile.arms)==1:
+            pilot=owner.profile.arm_root(run,owner.profile.arms[0])/'actor_same_film_20261201T010101Z'
+            owner.paths.update(out=pilot/'numeric',scratch=pilot/'scratch')
+        else:
+            for arm,stamp in (('original','20261201T010101Z'),('current','20261201T010102Z')):
+                pilot=owner.profile.arm_root(run,arm)/('actor_same_film_'+stamp)
+                owner.paths[arm+'Out']=pilot/'numeric';owner.paths[arm+'Scratch']=pilot/'scratch'
         owner.paths['python']=Path(sys.executable)
         events=[];owner.source_check=lambda:events.append('source');owner.allocation=lambda:0
         limits=owner.profile.limits
@@ -382,6 +512,9 @@ class Sequence(unittest.TestCase):
             if fail_first:raise RuntimeError('first arm refusal')
             target=owner.profile.arm_paths(owner.paths,name)['out'].parent
             target.mkdir(parents=True);(target/'SUPERVISION.json').write_text('{}')
+            if getattr(owner.profile,'split_arm',None)is not None:
+                numeric=target/'numeric';numeric.mkdir()
+                (numeric/'ACTOR_SAME_FILM.json').write_text('{"fixture":true}')
             clock.now+=301 if exhaust else 20
             return dict(exactTerminalFixture=True)
         owner._run_arm=arm
@@ -408,6 +541,7 @@ class Sequence(unittest.TestCase):
         first=events.index(arms[0]);second=events.index(arms[1])
         self.assertIn('members-close',events[first+1:second])
         self.assertEqual([x['arm'] for x in result['arms']],['original','current'])
+        self.assertTrue(all('actor'not in row for row in result['arms']))
         self.assertFalse(result['qualityVerified']);self.assertFalse(result['full45MinuteQualified'])
 
     def test_first_arm_failure_closes_original_job_and_prevents_second_arm(self):
@@ -456,25 +590,63 @@ class Sequence(unittest.TestCase):
         self.assertIn('Aggregate diagnostic worker budget',result['failure'])
 
     def test_actual_supervisor_deadline_uses_original_absolute_budget_only_for_diagnostic(self):
-        tree=ast.parse((POST/'supervise.py').read_bytes())
+        tree=ast.parse((FAST/'supervise.py').read_bytes())
         cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='PilotSupervisor')
         method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='run_pilot')
         start=next(i for i,n in enumerate(method.body) if isinstance(n,ast.Assign)
                    and any(isinstance(t,ast.Name) and t.id=='began' for t in n.targets))
         stop=next(i for i in range(start,len(method.body)) if isinstance(method.body[i],ast.Try))
         code=compile(ast.fix_missing_locations(ast.Module(body=method.body[start:stop],type_ignores=[])),
-                     str(POST/'supervise.py'),'exec')
+                     str(FAST/'supervise.py'),'exec')
         for profile,now,expected in ((P.RESIDENT2,100.,400.),(P.KEEPER14,120.,400.),
-                                     (P.ORIGINAL_DEPTH14,390.,400.),(P.ORIGINAL_DEPTH14_TIGHT3,390.,400.)):
+                                     (P.ORIGINAL_DEPTH14,390.,400.),(P.ORIGINAL_DEPTH14_TIGHT3,390.,400.),
+                                     (P.ORIGINAL_DEPTH14_ORIGINAL_ONLY,390.,400.),(P.ORIGINAL_DEPTH14_CURRENT_ONLY,390.,400.)):
             pilot=NS(clock=lambda:now,timeout=300,ordinary_guardian=NS(profile=profile,worker_deadline=400.))
             scope=dict(self=pilot,record={});exec(code,scope)
             self.assertEqual(pilot.deadline,expected)
             self.assertEqual('ordinaryAggregateWorkerDeadline' in scope['record'],profile.diagnostic)
 
 
+    def test_single_arm_uses_one_original_job_standard_caps_and_original_absolute_deadlines(self):
+        for profile in (P.ORIGINAL_DEPTH14_ORIGINAL_ONLY,P.ORIGINAL_DEPTH14_CURRENT_ONLY):
+            with self.subTest(profile=profile.name):
+                events,result=self.run_sequence(profile=profile)
+                self.assertTrue(result['passed'])
+                self.assertEqual([event for event in events if type(event)is tuple and event[0]=='arm'],
+                    [('arm',profile.arms[0],400.)])
+                self.assertEqual([event for event in events if type(event)is tuple and event[0]=='whole-deadline'],
+                    [('whole-deadline',460.)])
+                self.assertEqual([event for event in events if type(event)is tuple and event[0]=='job-limits'],
+                    [('job-limits',15*2**29,6*2**30,2)])
+                self.assertEqual([row['arm'] for row in result['arms']],list(profile.arms))
+                actor=result['arms'][0]['actor'];actual=Path(actor['path'])
+                self.assertEqual(actual.name,'ACTOR_SAME_FILM.json')
+                self.assertEqual(actual.parent.name,'numeric')
+                self.assertEqual(actual.read_bytes(),b'{"fixture":true}')
+                self.assertEqual(actor['bytes'],len(actual.read_bytes()))
+                self.assertEqual(actor['sha256'],hashlib.sha256(actual.read_bytes()).hexdigest())
+                self.assertEqual(result['limits'],L.LIMITS)
+                self.assertEqual(events.count('new-members'),1)
+                self.assertEqual(events.count('members-close'),1)
+                self.assertEqual(events.count('job-close'),1)
+                self.assertFalse(result['qualityVerified']);self.assertFalse(result['full45MinuteQualified'])
+
+    def test_single_arm_failure_closes_original_job_without_another_arm_or_retry(self):
+        for profile in (P.ORIGINAL_DEPTH14_ORIGINAL_ONLY,P.ORIGINAL_DEPTH14_CURRENT_ONLY):
+            with self.subTest(profile=profile.name):
+                events,result=self.run_sequence(profile=profile,fail_first=True)
+                self.assertFalse(result['passed'])
+                self.assertEqual([event[1] for event in events if type(event)is tuple and event[0]=='arm'],list(profile.arms))
+                self.assertEqual(events.count('job-close'),1)
+                self.assertLess(events.index('job-close'),events.index('cancel-wait'))
+                self.assertTrue(result['outerJobCloseCompleted'])
+                self.assertTrue(result['cancelledRetainedRoster']['complete'])
+
+
+
 class SupervisorRole(unittest.TestCase):
     def authority(self,profile=None,arm='single',*,contexts=30):
-        tree=ast.parse((POST/'supervise.py').read_bytes())
+        tree=ast.parse((FAST/'supervise.py').read_bytes())
         cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='PilotSupervisor')
         method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='_validate_adaptive_authority')
         root=FAST.parents[1]
@@ -511,7 +683,7 @@ class SupervisorRole(unittest.TestCase):
             ADAPTIVE_CLEANUP_GRACE_SECONDS=3.,ADAPTIVE_POLICY_PATH=FAST/'adaptive_memory.py',
             PRESSURE_GATE_PATH=FAST/'pressure_gate.py',JOB_PRIVATE_PATH=FAST/'job_private_commit.py',
             MAX_WORKER_SOURCE_BYTES=256*1024,hashlib=hashlib)
-        code=compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),str(POST/'supervise.py'),'exec')
+        code=compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),str(FAST/'supervise.py'),'exec')
         exec(code,scope)
         return scope['_validate_adaptive_authority'],pilot,hold,authority
 
@@ -542,6 +714,22 @@ class SupervisorRole(unittest.TestCase):
             pilot.budget=budget;pilot.resident=resident
             with self.subTest(budget=budget,resident=resident),self.assertRaises(ValueError):
                 check(pilot,hold,authority,'f'*64)
+
+
+    def test_single_arm_supervisor_requires_exact_role_marker_and_current_argv(self):
+        for profile in (P.ORIGINAL_DEPTH14_ORIGINAL_ONLY,P.ORIGINAL_DEPTH14_CURRENT_ONLY):
+            arm=profile.arms[0]
+            check,pilot,hold,authority=self.authority(profile,arm)
+            hold['originalDepth14Arm']=arm
+            check(pilot,hold,authority,'f'*64)
+            self.assertTrue(pilot._adaptive_same_film);self.assertIsNone(pilot._raw_initial_request)
+            pilot.args=pilot.args[:-1]+('current' if arm=='original' else 'original',)
+            with self.subTest(profile=profile.name,defect='argv'),self.assertRaises((ValueError,RuntimeError)):
+                check(pilot,hold,authority,'f'*64)
+            check,pilot,hold,authority=self.authority(profile,arm)
+            with self.subTest(profile=profile.name,defect='missing-marker'),self.assertRaises((ValueError,RuntimeError)):
+                check(pilot,hold,authority,'f'*64)
+
 
 
 if __name__=='__main__':unittest.main(argv=[sys.argv[0]]+REST)
