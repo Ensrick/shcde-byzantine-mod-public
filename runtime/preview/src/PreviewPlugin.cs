@@ -563,8 +563,8 @@ namespace ByzantinePreview
                     if (unifiedMenuAvailable)
                     {
                         bool active = menu.IsActive;
-                        // PERF-02d: the editor menu just opened; realize the Hoplite and Border Rider ghost pages ahead.
-                        if (active && !editorMenuWasActive) { SpriteSwap.PrefetchHoplite(0); SpriteSwap.PrefetchBorderRider(0); }
+                        // Warm the cursor pages when the unified editor menu opens.
+                        if (active && !editorMenuWasActive) { SpriteSwap.PrefetchHopliteGhost(); SpriteSwap.PrefetchBorderRider(0); }
                         editorMenuWasActive = active;
                         hoplites?.Sync(active);
                         borderRiders?.Sync(active);

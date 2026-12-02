@@ -94,6 +94,14 @@ namespace ByzantinePreview
                 log?.LogWarning("Art prefetch skipped; pages still load on first use: " + error.Message);
         }
 
+        // The editor cursor draws the default Main frame. Animation tracks
+        // still prefetch when an actual Hoplite is armed or tagged.
+        internal static void PrefetchHopliteGhost()
+        {
+            try { Prefetch(hopliteAppearances?.Default?.Main); }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         /// <summary>Any thread: a Hoplite's first-use pages; 0 means the default appearance (arming, the ghost).</summary>
         internal static void PrefetchHoplite(int global)
         {
