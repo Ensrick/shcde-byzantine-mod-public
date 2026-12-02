@@ -3,6 +3,7 @@
 CLI remains: install --game GAME --zip ZIP --sha256 SHA [--dry-run], or
 rollback --game GAME --receipt RECEIPT. The author's version go, candidate ABI
 gate and subsequent silent launch are still prerequisites. No launch occurs here.
+The optional hash-pinned CombatAudio bundle joins the same transaction and rollback.
 
 This route supports upgrades/rollbacks of an existing complete package with an
 unchanged owned path domain. Initial installs and path additions/removals refuse
@@ -19,6 +20,7 @@ import io
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -35,6 +37,8 @@ ABICHECK = REPO / 'tools' / 'abi' / 'AbiCheck' / 'bin' / 'Release' / 'net9.0' / 
 PLUGIN = 'BepInEx/plugins/APIShared_Serp/'
 BOOTSTRAP = 'BepInEx/patchers/APIShared.DependencyBootstrap.dll'
 PUBLISHER = 'BepInEx/tools/APISharedWorkshopPublisher/'
+AUDIO = 'BepInEx/plugins/ByzantineCombatAudio/'
+AUDIO_FILES = frozenset({AUDIO + 'ByzantineCombatAudio.dll', AUDIO + 'info.json'})
 
 
 def sha_bytes(data):
@@ -129,6 +133,61 @@ def owned_package(game):
     return rows
 
 
+def audio_version(entries):
+    """The companion owns exactly its DLL and plugin metadata for this update."""
+    if set(entries) != AUDIO_FILES:
+        raise SystemExit('REFUSED: incomplete or unexpected CombatAudio replacement domain')
+    info = json.loads(entries[AUDIO + 'info.json'].decode('utf-8-sig'))
+    version = info.get('Version')
+    if info.get('GUID') != 'ByzantineCombatAudio' or not isinstance(version, str) or not version:
+        raise SystemExit('REFUSED: CombatAudio metadata identity or version differs')
+    return version
+
+
+def exact_sha(value):
+    if not isinstance(value, str) or re.fullmatch(r'[0-9a-fA-F]{64}', value) is None:
+        raise SystemExit('REFUSED: expected a SHA-256 digest')
+    return value.upper()
+
+
+def exact_file(root, relative):
+    """An exact replacement must not traverse a redirected path."""
+    path = root / relative
+    if path.resolve() != path or not path.is_file():
+        raise SystemExit('REFUSED: missing or redirected exact file ' + relative)
+    return path
+
+
+def read_combat_audio_bundle(directory, expected_manifest):
+    """Bind the existing ABI new-files manifest and return its authenticated bytes."""
+    root = directory.resolve(strict=True)
+    raw = exact_file(root, 'new-files.json').read_bytes()
+    if sha_bytes(raw) != exact_sha(expected_manifest):
+        raise SystemExit('REFUSED: CombatAudio replacement manifest SHA-256 differs')
+    rows = json.loads(raw.decode('utf-8-sig'))
+    if not isinstance(rows, list):
+        raise SystemExit('REFUSED: CombatAudio replacement manifest must be a list')
+    entries, before = {}, {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise SystemExit('REFUSED: invalid CombatAudio replacement row')
+        target = row.get('target')
+        if not isinstance(target, str) or target not in AUDIO_FILES or target in entries:
+            raise SystemExit('REFUSED: duplicate or unexpected CombatAudio target')
+        source = PurePosixPath(target).name
+        if row.get('source') != source:
+            raise SystemExit('REFUSED: CombatAudio replacement source must name its target basename')
+        data = exact_file(root, source).read_bytes()
+        if sha_bytes(data) != exact_sha(row.get('sha256')):
+            raise SystemExit('REFUSED: CombatAudio payload SHA-256 differs for ' + source)
+        entries[target] = data
+        before[target] = exact_sha(row.get('replaces'))
+    version = audio_version(entries)
+    if any(row.get('version') != version for row in rows):
+        raise SystemExit('REFUSED: CombatAudio manifest and metadata versions differ')
+    return entries, before
+
+
 def committed_updater():
     """Check this adapter as well as the shared transaction before acquiring ownership."""
     relative = 'tools/dependencies/update_apishared.py'
@@ -144,23 +203,40 @@ def committed_updater():
 class PackageTransaction:
     """Own the exact package domain and lock; delegate writes/undo/publication."""
 
-    def __init__(self, game, action, entries, version, metadata):
+    def __init__(self, game, action, entries, version, metadata, *, audio_preimages=None):
         self.game, self.action = game, action
         self.entries, self.version, self.metadata = entries, version, metadata
-        self.before = owned_package(game)
+        self.audio_preimages = audio_preimages
+        self.audio_version = None
+        if audio_preimages is not None:
+            if set(audio_preimages) != AUDIO_FILES:
+                raise SystemExit('REFUSED: incomplete CombatAudio preimage domain')
+            self.audio_version = audio_version({name: data for name, data in entries.items() if name in AUDIO_FILES})
+        self.before = self.owned_files()
         if set(self.before) != set(entries):
             raise SystemExit('REFUSED: unsupported package path addition/removal; no file changed')
+        if audio_preimages is not None and any(self.before[name] != exact_sha(digest)
+                                               for name, digest in audio_preimages.items()):
+            raise SystemExit('REFUSED: CombatAudio preimage has changed; no file changed')
         self.stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
         self.archive = game / 'BepInEx/plugins_archive' / ('apishared-' + action + '-' + self.stamp)
         self.receipt_name = self.stamp + '-' + action
         self.previous_plugin = tree(game / PLUGIN)
 
+    def owned_files(self):
+        files = owned_package(self.game)
+        if self.audio_preimages is not None:
+            files.update({name: sha(exact_file(self.game, name)) for name in AUDIO_FILES})
+        return files
+
     def unchanged(self):
-        return all((self.game / name).is_file() and sha(self.game / name) == digest
-                   for name, digest in self.before.items())
+        try:
+            return self.owned_files() == self.before
+        except (OSError, ValueError, KeyError, SystemExit):
+            return False
 
     def adapt_receipt(self, transaction):
-        files = {name: sha_bytes(data) for name, data in self.entries.items()}
+        files = {name: sha_bytes(data) for name, data in self.entries.items() if name not in AUDIO_FILES}
         body = {'schema': 'apishared_install/1', 'action': self.action,
                 'at': datetime.datetime.now().astimezone().isoformat(), 'game': str(self.game),
                 'archive': str(self.archive), 'files': files,
@@ -169,6 +245,11 @@ class PackageTransaction:
                 'abicheck': transaction['abicheckAfter'], 'abicheckExit': transaction['abicheckAfterExit'],
                 'gameStarted': False, 'transaction': transaction}
         body.update(self.metadata)
+        if self.audio_preimages is not None:
+            body['combatAudio'] = {
+                'version': self.audio_version,
+                'files': {name: sha_bytes(self.entries[name]) for name in sorted(AUDIO_FILES)},
+            }
         if self.action == 'install':
             receipt = RECEIPTS / (self.receipt_name + '.json')
             body['rollback'] = ('py -3 tools/dependencies/update_apishared.py rollback --game <game> --receipt ' + str(receipt))
@@ -186,23 +267,28 @@ class PackageTransaction:
         try:
             guarded.game_closed()
             guarded.no_other_installer()
-            if owned_package(self.game) != self.before:
+            if self.owned_files() != self.before:
                 raise SystemExit('REFUSED: installed package changed before transaction')
             scratch = REPO / '_work'
             scratch.mkdir(exist_ok=True)
             with tempfile.TemporaryDirectory(prefix='apishared-package-', dir=scratch) as temporary:
                 new_files = []
-                for index, (name, data) in enumerate(sorted(self.entries.items())):
+                # Stage both components for one shared engine call under this token.
+                ordered = sorted(self.entries, key=lambda name: (name in AUDIO_FILES, name))
+                for index, name in enumerate(ordered):
+                    data = self.entries[name]
                     source = Path(temporary) / str(index)
                     source.write_bytes(data)
                     new_files.append({'source': source, 'target': self.game / name,
                                       'row': {'target': name, 'sha256': sha_bytes(data),
-                                              'replaces': self.before[name], 'version': self.version}})
-                plan = [{'target': row['row']['target'], 'version': {'after': self.version}} for row in new_files]
+                                              'replaces': self.before[name],
+                                              'version': self.audio_version if name in AUDIO_FILES else self.version}})
+                plan = [{'target': row['row']['target'], 'version': {'after': row['row']['version']}} for row in new_files]
                 result = guarded.install(SimpleNamespace(receipt_dir=str(RECEIPTS)), self.game, [], new_files,
                                          plan, self.receipt_name, self.archive, commit, ABICHECK,
                                          token=token, receipt_adapter=self.adapt_receipt)
-                if any(sha(self.game / name) != digest for name, digest in result['files'].items()):
+                expected = {name: sha_bytes(data) for name, data in self.entries.items()}
+                if self.owned_files() != expected:
                     raise RuntimeError('committed package readback differs; retain lock and backup')
                 success = True
                 return result
@@ -249,27 +335,44 @@ def rollback_entries(game, receipt, provenance=None, provenance_sha256=None):
         raise SystemExit('REFUSED: rollback archive is outside game archive')
     entries = {}
     transaction = receipt.get('transaction')
+    installed = dict(receipt['files'])
+    has_audio = 'combatAudio' in receipt
+    if has_audio:
+        audio = receipt['combatAudio']
+        audio_files = audio.get('files') if isinstance(audio, dict) else None
+        if (not transaction or Path(receipt.get('game', '')).resolve() != game or not isinstance(audio_files, dict)
+                or set(audio_files) != AUDIO_FILES or set(installed) & AUDIO_FILES):
+            raise SystemExit('REFUSED: incomplete CombatAudio rollback receipt')
+        installed.update({name: exact_sha(digest) for name, digest in audio_files.items()})
     if transaction:
         rows = transaction['newFiles']
         expected = {r['target']: r.get('inputSha256') for r in rows}
-        if len(expected) != len(rows) or set(expected) != set(receipt['files']):
+        if len(expected) != len(rows) or set(expected) != set(installed):
             raise SystemExit('REFUSED: transaction rollback preimage domain is incomplete')
+        if has_audio and any(exact_sha(row.get('sha256')) != exact_sha(installed[row['target']]) for row in rows):
+            raise SystemExit('REFUSED: combined receipt candidate hashes disagree')
     else:
         expected = legacy_originals(receipt, provenance, provenance_sha256)
-    for name, digest in receipt['files'].items():
-        package_name(name)
-        if not (game / name).is_file() or sha(game / name) != digest.upper():
+    for name, digest in installed.items():
+        if not has_audio or name not in AUDIO_FILES:
+            package_name(name)
+        target = exact_file(game, name) if has_audio else game / name
+        if not target.is_file() or sha(target) != digest.upper():
             raise SystemExit('REFUSED: installed package changed since receipt: ' + name)
         source = (archive / name if transaction else
                   archive / 'APIShared_Serp' / name[len(PLUGIN):] if name.startswith(PLUGIN) else
                   archive / 'replaced' / name)
-        if not source.is_file():
+        if has_audio:
+            source = exact_file(archive, name)
+        elif not source.is_file():
             raise SystemExit('REFUSED: unsupported rollback of a newly added member: ' + name)
         data = source.read_bytes()
         if not expected.get(name) or sha_bytes(data) != expected[name].upper():
             raise SystemExit('REFUSED: rollback backup hash differs: ' + name)
         entries[name] = data
-    validate_payload(entries)
+    validate_payload({name: data for name, data in entries.items() if name not in AUDIO_FILES})
+    if has_audio:
+        audio_version({name: entries[name] for name in AUDIO_FILES})
     return entries
 
 
@@ -281,6 +384,8 @@ def main():
     install.add_argument('--zip', type=Path, required=True)
     install.add_argument('--sha256', required=True)
     install.add_argument('--dry-run', action='store_true')
+    install.add_argument('--combat-audio-bundle', type=Path, help='Optional exact CombatAudio ABI replacement bundle')
+    install.add_argument('--combat-audio-sha256', help='Trusted SHA-256 of the bundle new-files.json')
     rollback = sub.add_parser('rollback')
     rollback.add_argument('--game', type=Path, required=True)
     rollback.add_argument('--receipt', type=Path, required=True)
@@ -290,18 +395,30 @@ def main():
     game = args.game.resolve()
     guarded.game_closed()
     guarded.no_other_installer()
+    audio_preimages = None
     if args.cmd == 'install':
         entries, version, pair = read_package(args.zip, args.sha256)
         metadata = {'package': str(args.zip), 'packageSha256': args.sha256.upper(), 'version': version, 'pair': pair}
+        if (args.combat_audio_bundle is None) != (args.combat_audio_sha256 is None):
+            parser.error('--combat-audio-bundle and --combat-audio-sha256 must be supplied together')
+        if args.combat_audio_bundle is not None:
+            audio_entries, audio_preimages = read_combat_audio_bundle(args.combat_audio_bundle, args.combat_audio_sha256)
+            entries.update(audio_entries)
+            metadata['combatAudioManifestSha256'] = exact_sha(args.combat_audio_sha256)
     else:
         receipt = json.loads(args.receipt.read_text(encoding='utf-8'))
         entries = rollback_entries(game, receipt, args.provenance, args.provenance_sha256)
         version = json.loads(entries[PLUGIN + 'info.json'].decode('utf-8-sig'))['Version']
         metadata = {'version': version, 'rollbackOf': str(args.receipt)}
+        if 'combatAudio' in receipt:
+            audio_preimages = receipt['combatAudio']['files']
         if not receipt.get('transaction'):
             metadata['legacyProvenance'] = {'path': str(args.provenance), 'sha256': args.provenance_sha256.upper()}
-    transaction = PackageTransaction(game, args.cmd, entries, version, metadata)
-    print('plan: APIShared', args.cmd, version, '|', len(entries), 'existing package members')
+    transaction = PackageTransaction(game, args.cmd, entries, version, metadata, audio_preimages=audio_preimages)
+    print('plan: APIShared', args.cmd, version, '|', len(entries) - (len(AUDIO_FILES) if audio_preimages else 0),
+          'existing package members')
+    if audio_preimages is not None:
+        print('plan: CombatAudio', args.cmd, transaction.audio_version, '|', len(AUDIO_FILES), 'existing companion files')
     if args.cmd == 'install' and args.dry_run:
         return
     result = transaction.run()

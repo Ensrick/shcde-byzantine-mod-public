@@ -116,6 +116,36 @@ def reader_races(module, root, candidate):
     return results
 
 
+def matches(game, entries):
+    return all((game / name).is_file() and (game / name).read_bytes() == data for name, data in entries.items())
+
+
+def combat_audio_bundle(module, root, game, old, new, stale):
+    """Stage only the two existing companion files as a hash-pinned ABI bundle."""
+    prefix = 'BepInEx/plugins/ByzantineCombatAudio/'
+    dll, info = prefix + 'ByzantineCombatAudio.dll', prefix + 'info.json'
+    installed = {dll: b'old companion DLL',
+                 info: json.dumps({'GUID': 'ByzantineCombatAudio', 'Version': '0.2.0.1'}).encode()}
+    replacement = {dll: b'new companion DLL',
+                   info: json.dumps({'GUID': 'ByzantineCombatAudio', 'Version': '0.2.0.2'}).encode()}
+    (game / prefix).mkdir()
+    bundle = root / 'combination'
+    bundle.mkdir()
+    rows = []
+    for target, content in replacement.items():
+        (game / target).write_bytes(installed[target])
+        source = Path(target).name
+        (bundle / source).write_bytes(content)
+        rows.append({'target': target, 'source': source, 'sha256': module.sha_bytes(content),
+                     'version': '0.2.0.2',
+                     'replaces': '0' * 64 if stale and target == info else module.sha_bytes(installed[target])})
+    manifest = bundle / 'new-files.json'
+    manifest.write_text(json.dumps(rows), encoding='utf-8')
+    old.update(installed)
+    new.update(replacement)
+    return ['--combat-audio-bundle', str(bundle), '--combat-audio-sha256', module.sha(manifest)], set(replacement), info
+
+
 def case(module, root, mode, candidate):
     game = root / 'game'
     game.mkdir(parents=True)
@@ -146,10 +176,18 @@ def case(module, root, mode, candidate):
     with zipfile.ZipFile(archive, 'w') as output:
         for name, data in new.items():
             output.writestr(name, data)
+    audio_args, audio_targets, audio_info = [], set(), None
+    if mode.startswith('combined_'):
+        audio_args, audio_targets, audio_info = combat_audio_bundle(
+            module, root, game, old, new, stale=mode == 'combined_stale_preimage')
+        bow = (game / audio_info).with_name('BowShots.dat')
+        protected[bow] = b'author bow asset'
+        bow.write_bytes(protected[bow])
     module.RECEIPTS = root / 'receipts'
     module.REPO = root / 'repo'
     module.REPO.mkdir()
     state = {'held': False, 'injected': False, 'release': 0}
+    released = []
     g = module.guarded
     lock = module.install_lock
     saved = {name: getattr(lock, name) for name in ['acquire', 'release', 'read_lock', 'paths', 'journal']}
@@ -171,6 +209,8 @@ def case(module, root, mode, candidate):
         return 'fixture-token'
 
     def release(*args, **kwargs):
+        if audio_targets:
+            released.append('original' if matches(game, old) else 'candidate' if matches(game, new) else 'mixed')
         state['held'] = False
         state['release'] += 1
         return True
@@ -188,6 +228,12 @@ def case(module, root, mode, candidate):
         foreign_receipt.write_bytes(b'foreign receipt')
 
     def replace(source, destination):
+        if mode == 'combined_second_write' and Path(destination) == game / audio_info:
+            # The APIShared package and the first Audio file have changed by this point.
+            mixed = {**new, audio_info: old[audio_info]}
+            assert state['held'] and matches(game, mixed)
+            state['injected'] = True
+            raise OSError('fixture: second companion write failed')
         original_replace(source, destination)
         if mode in ('rename_then_throw', 'foreign_target') and Path(destination) == target and not state['injected']:
             state['injected'] = True
@@ -286,15 +332,23 @@ def case(module, root, mode, candidate):
     try:
         os.replace, shutil.move, shutil.copyfileobj = replace, move, copyfileobj
         Path.write_bytes, Path.open = write_bytes, opened
-        sys.argv = ['update_apishared.py', 'install', '--game', str(game), '--zip', str(archive), '--sha256', module.sha(archive)]
+        sys.argv = ['update_apishared.py', 'install', '--game', str(game), '--zip', str(archive), '--sha256', module.sha(archive), *audio_args]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             if candidate and mode.startswith('legacy_'):
                 sys.argv = ['update_apishared.py', 'rollback', '--game', str(game), '--receipt', str(legacy_path)]
                 if mode != 'legacy_missing_proof':
                     sys.argv += ['--provenance', str(provenance_path), '--provenance-sha256', provenance_digest]
             module.main()
-            if candidate and mode in ('roundtrip', 'new_corrupt_backup'):
+            if candidate and mode in ('roundtrip', 'new_corrupt_backup', 'combined_roundtrip'):
                 receipt = next(module.RECEIPTS.glob('*-install.json'))
+                if mode == 'combined_roundtrip':
+                    recorded = json.loads(receipt.read_text(encoding='utf-8'))
+                    assert recorded['combatAudio']['files'] == {name: module.sha_bytes(new[name]) for name in audio_targets}
+                    assert set(recorded['files']) == set(new) - audio_targets
+                    rows = recorded['transaction']['newFiles']
+                    assert {row['target']: row['inputSha256'] for row in rows} == {
+                        name: module.sha_bytes(data) for name, data in old.items()}
+                    assert len(rows) == len(old) and released == ['candidate']
                 if mode == 'new_corrupt_backup':
                     recorded = json.loads(receipt.read_text())
                     (Path(recorded['archive']) / 'BepInEx/patchers/APIShared.DependencyBootstrap.dll').write_bytes(b'foreign backup edit')
@@ -309,9 +363,9 @@ def case(module, root, mode, candidate):
         sys.argv = old_argv
         for name, value in saved.items():
             setattr(lock, name, value)
-    restored = all((game / name).is_file() and (game / name).read_bytes() == data for name, data in old.items())
+    restored = matches(game, old)
     preserved = all(path.is_file() and path.read_bytes() == data for path, data in protected.items())
-    candidate_present = all((game / name).is_file() and (game / name).read_bytes() == data for name, data in new.items())
+    candidate_present = matches(game, new)
     receipts = list(module.RECEIPTS.glob('*.json'))
     if mode == 'new_corrupt_backup' or (mode.startswith('legacy_') and mode != 'legacy_rollback'):
         good = error is not None and candidate_present and preserved and not state['held']
@@ -319,8 +373,17 @@ def case(module, root, mode, candidate):
             good = good and len(receipts) == 1
         else:
             good = good and not receipts
-    elif mode in ('roundtrip', 'legacy_rollback'):
-        good = error is None and restored and preserved and not state['held'] and len(receipts) == (2 if mode == 'roundtrip' else 1)
+    elif mode in ('roundtrip', 'legacy_rollback', 'combined_roundtrip'):
+        receipt_count = 1 if mode == 'legacy_rollback' else 2
+        good = error is None and restored and preserved and not state['held'] and len(receipts) == receipt_count
+        if mode == 'combined_roundtrip':
+            good = good and released == ['candidate', 'original']
+    elif mode in ('combined_stale_preimage', 'combined_second_write'):
+        expected_release = ['original'] if mode == 'combined_second_write' else []
+        good = (error is not None and restored and preserved and not state['held'] and not receipts
+                and released == expected_release and state['injected'] == (mode == 'combined_second_write'))
+        if mode == 'combined_stale_preimage':
+            good = good and 'CombatAudio preimage' in error
     elif mode == 'success':
         good = error is None and candidate_present and preserved and not state['held'] and len(receipts) == 1
     elif mode == 'foreign_target':
@@ -336,6 +399,9 @@ def case(module, root, mode, candidate):
     observation = {'mode': mode, 'candidate': candidate, 'error': error, 'originalPackageRestored': restored,
                    'userDataPreserved': preserved, 'candidatePackagePresent': candidate_present,
                    'lockRetained': state['held'], 'liveReceipts': [str(p) for p in receipts], 'contractPassed': good}
+    if audio_targets:
+        observation['statesAtRelease'] = released
+        observation['mixedWriteObservedUnderLease'] = state['injected']
     (root / 'OBSERVATION.json').write_text(json.dumps(observation, indent=2) + '\n', encoding='utf-8')
     if candidate:
         assert good, observation
@@ -367,7 +433,8 @@ def main():
         results.extend(reader_races(reader, root / (('candidate-' if candidate else 'baseline-') + 'reader-races'), candidate))
         modes = shared_modes + (['adapter', 'foreign_target', 'roundtrip', 'legacy_rollback', 'new_corrupt_backup',
                                    'legacy_corrupt_backup', 'legacy_missing_proof', 'legacy_wrong_proof_hash',
-                                   'legacy_incomplete_proof', 'legacy_missing_preimage'] if candidate else [])
+                                   'legacy_incomplete_proof', 'legacy_missing_preimage', 'combined_roundtrip',
+                                   'combined_stale_preimage', 'combined_second_write'] if candidate else [])
         for index, mode in enumerate(modes):
             module = load(source, 'updater_' + str(candidate) + '_' + str(index), abi, args.game_install_tools)
             results.append(case(module, root / (('candidate-' if candidate else 'baseline-') + mode), mode, candidate))
