@@ -90,6 +90,12 @@ class RetainedOuterMembers:
     bounded; no missing PID, guessed tree or archived identity grants ownership.
     Churn still refuses success; normal closure requires a fresh empty Job list.
     """
+    class _CensusInstability(RuntimeError):
+        """A verified incomplete list; never membership or terminal evidence."""
+        def __init__(self, stage, snapshot):
+            self.stage, self.snapshot = stage, snapshot
+            super().__init__("Verified incomplete outer Job census: " + stage)
+
     HISTORY_RECORD_LIMIT = 1024
     HISTORY_RECORD_BYTES = 64 * 1024
 
@@ -106,6 +112,9 @@ class RetainedOuterMembers:
         self.closed = False
         self.watchdog = watchdog
         self.terminal_after_close = None
+        self.first_incomplete_census = None
+        self.incomplete_census_count = 0
+        self._census_reobserve_pending = False
         self.first_failed_census = None
         self.first_failed_census_attempted = False
         self.first_failed_census_capture_failed = False
@@ -113,26 +122,85 @@ class RetainedOuterMembers:
         self.first_open_failure = self.last_open_failure = None
 
     def capture(self):
-        need(self.watchdog.heartbeat() is None, "Independent outer progress watchdog")
         for attempt in range(3):
-            value = self._capture_once()
+            need(self.watchdog.heartbeat() is None, "Independent outer progress watchdog")
+            try:
+                value = self._capture_once()
+            except self._CensusInstability as error:
+                # Discard the whole observation without opening, closing or
+                # forgetting any proof. This consumes an existing attempt.
+                self._census_reobserve_pending = True
+                if error.stage == "unopened-member-bookend":
+                    self.last_open_failure["freshSnapshot"] = deepcopy(error.snapshot)
+                    self.last_open_failure["retryWholeCapture"] = True
+                continue
             if value is not None:
                 return value
         raise RuntimeError("Complete outer membership did not stabilize within three bounded observations")
 
+    def _retryable_incomplete_snapshot(self, row):
+        """Recognize only a bounded successful native ABI list marked incomplete.
+
+        Windows defines count < assigned as incomplete, even when the call
+        succeeds. No PID from this row is admitted. Malformed, failed, slow,
+        oversized or differently bound queries retain their ordinary refusal.
+        ReturnLength may exceed the valid PID extent; padding is not a PID.
+        """
+        try:
+            maximum = LIMITS["maximumMembers"]
+            pointer = C.sizeof(C.c_size_t)
+            assigned, count = row["assigned"], row["count"]
+            size = 8 + maximum * pointer
+            if not (type(row) is dict and row["querySucceeded"] is True
+                    and type(row["win32Error"]) is int and row["win32Error"] == 0
+                    and type(row["querySeconds"]) in (int, float) and 0 <= row["querySeconds"] <= .5
+                    and type(self.job.handle) is int and self.job.handle > 0
+                    and self.job.record.get("closeAttempted") is False
+                    and type(row["queriedJobHandle"]) is int and row["queriedJobHandle"] == self.job.handle
+                    and type(row["infoClass"]) is int and row["infoClass"] == 3
+                    and type(row["sizeofDWORD"]) is int and row["sizeofDWORD"] == 4
+                    and type(row["sizeofULONG_PTR"]) is int and row["sizeofULONG_PTR"] == pointer
+                    and type(row["bufferBytes"]) is int and row["bufferBytes"] == size
+                    and type(assigned) is int and type(count) is int and 0 <= count < assigned <= maximum
+                    and row["decodedTruncated"] is False
+                    and type(row["returnedLength"]) is int and 8 + count * pointer <= row["returnedLength"] <= size
+                    and type(row["decodedPids"]) is list and len(row["decodedPids"]) == count
+                    and all(type(pid) is int and 0 < pid <= 0xffffffff for pid in row["decodedPids"])
+                    and len(set(row["decodedPids"])) == count
+                    and type(row["rawBufferHex"]) is str and len(row["rawBufferHex"]) == 2 * size):
+                return False
+            raw = bytes.fromhex(row["rawBufferHex"])
+            return (len(raw) == size and int.from_bytes(raw[:4], "little") == assigned
+                and int.from_bytes(raw[4:8], "little") == count
+                and [int.from_bytes(raw[8+i*pointer:8+(i+1)*pointer], "little")
+                     for i in range(count)] == row["decodedPids"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return False  # Allocation failure is not a retryable census.
+
     def _census(self, stage, require_empty=False):
-        # One fixed 32-slot query; no resizing, retry, partial-list admission or
-        # resource-limit change. First failure is bounded diagnostic evidence,
-        # retained before cleanup; later observations cannot overwrite it.
+        # One fixed query; capture alone owns the existing three-attempt budget.
+        # Final-empty runs after proof handles close and remains strict/fatal.
+        # First incomplete and first fatal evidence are separate and bounded.
         snapshot = None
         try:
             snapshot = self.job.members_snapshot(capacity=LIMITS["maximumMembers"])
             need(snapshot["querySeconds"] <= .5, "Slow outer Job census")
+            if (not require_empty and stage in ("before-members", "after-members", "unopened-member-bookend")
+                    and self._retryable_incomplete_snapshot(snapshot)):
+                # Allocate the evidence before signalling instability. If that
+                # fails, the ordinary fatal path preserves refusal; no retry.
+                if self.first_incomplete_census is None:
+                    self.first_incomplete_census = dict(stage=stage, maximumMembers=LIMITS["maximumMembers"],
+                        snapshot=deepcopy(snapshot), reason="Successful native list is incomplete", admissionCredit=False)
+                self.incomplete_census_count += 1
+                raise self._CensusInstability(stage, snapshot)
             pids = tuple(self.job.members_from_snapshot(snapshot, maximum=LIMITS["maximumMembers"]))
             need(len(pids) <= LIMITS["maximumMembers"] and len(pids) == len(set(pids)),
                  "Complete unique outer Job set")
             need(not require_empty or not pids, "Actual outer Job is not empty after retained identities retired")
             return snapshot, pids
+        except self._CensusInstability:
+            raise
         except BaseException as error:
             if not self.first_failed_census_attempted:
                 self.first_failed_census_attempted = True
@@ -147,6 +215,25 @@ class RetainedOuterMembers:
 
     def _capture_once(self):
         before, pids = self._census("before-members")
+        if self._census_reobserve_pending:
+            # A discarded after-list may have interrupted a prior complete
+            # binding. Absence in the new complete set cannot erase a held live
+            # identity: require its actual terminal poll before proceeding.
+            for key, proof in self.proofs.items():
+                if key[0] in pids:
+                    continue
+                expected = dict(pid=key[0], creationFileTime=key[1])
+                need(proof.handle is not None and proof.identity == expected
+                     and proof.record.get("exactOuterMember") is True
+                     and self.api.identity(proof.handle) == expected,
+                     "Disappeared member lacks exact retained exit proof")
+                code = proof.poll()
+                need(type(code) is int and 0 <= code <= 0xffffffff
+                     and proof.record.get("signaled") is True
+                     and proof.record.get("identityExact") is True
+                     and proof.record.get("exitCode") == code,
+                     "Disappeared member lacks exact retained exit proof")
+            self._census_reobserve_pending = False
         current = []
         for pid in pids:
             need(self.watchdog.heartbeat() is None, "Outer census progress watchdog")
@@ -914,6 +1001,8 @@ def capture(index, *, args, scope, safety, native, api, check, pair, previous):
             publish(root/"OWNER_FAILURE.json", dict(complete=False, reason=reason, cleanupErrors=cleanup_errors,
                 job=job.record if job else None,
                 retainedTerminalProof=members.terminal_after_close if members else None,
+                firstIncompleteMembershipCensus=members.first_incomplete_census if members else None,
+                incompleteMembershipCensusCount=members.incomplete_census_count if members else 0,
                 firstFailedMembershipCensus=members.first_failed_census if members else None,
                 firstFailedMembershipCensusCaptureFailed=members.first_failed_census_capture_failed if members else False,
                 hostConflictObservation=conflict_observation,

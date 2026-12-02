@@ -9,9 +9,11 @@ import ast
 from copy import deepcopy
 import ctypes as C
 from pathlib import Path
+import struct
 import time
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 
 def need(ok, message):
@@ -32,7 +34,9 @@ class Proof:
         self.api,self.handle,self.identity=api,handle,identity
         self.record=dict(processCloseAttempted=False,processHandleClosed=False)
     def poll(self):
-        return self.api.exited.get(self.handle)
+        value=self.api.exited.get(self.handle)
+        if value is not None:self.record.update(signaled=True,exitCode=value,identityExact=True)
+        return value
     def close(self):
         self.api.closed.append(self.handle);self.handle=None
         self.record.update(processCloseAttempted=True,processHandleClosed=True)
@@ -72,8 +76,138 @@ class Boundary:
         return row['pids']
 
 
+# Immutable Standard6 ROOT_RESULT.json replay, SHA256
+# 1b4e4314d4b732ec15198273d23cd828b73f2620750be1fafc68048670beee8a.
+# This is the captured metadata (264 raw bytes), not an asserted OS race cause.
+CAPTURED_PARTIAL=dict(querySucceeded=True,win32Error=0,returnedLength=88,infoClass=3,
+    queriedJobHandle=616,bufferBytes=264,sizeofDWORD=4,sizeofULONG_PTR=8,
+    rawBufferHex=('0a000000090000004c72000000000000e85d000000000000d0c300000000000088dd000000000000ec62000000000000'
+        'e8d00000000000000c93000000000000c82c000000000000409a000000000000'+'00'*184),
+    assigned=10,count=9,decodedPids=[29260,24040,50128,56712,25324,53480,37644,11464,39488],
+    decodedTruncated=False,querySeconds=9.400071576237679e-06)
+
+
+def load_decoder(path):
+    tree=ast.parse(Path(path).read_bytes())
+    nodes=[next(n for n in tree.body if isinstance(n,kind)and n.name==name)
+        for kind,name in ((ast.FunctionDef,'require'),(ast.ClassDef,'OwnedRunJob'))]
+    scope=dict(C=C,time=time)
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),str(path),'exec'),scope)
+    return scope['OwnedRunJob'].members_from_snapshot
+
+
+def complete_snapshot(pids):
+    # Explicit future-observation double. No tenth PID was present in the
+    # captured partial row; these complete rows are declared test inputs only.
+    row=deepcopy(CAPTURED_PARTIAL);count=len(pids)
+    row.update(assigned=count,count=count,returnedLength=8+8*count,decodedPids=list(pids),
+        rawBufferHex=(struct.pack('<II',count,count)+b''.join(struct.pack('<Q',pid)for pid in pids)
+            +b'\0'*(256-8*count)).hex())
+    return row
+
+
+class ReplayBoundary(Boundary):
+    def __init__(self,rows):
+        super().__init__(CLASS,error=None);self.handle=616
+        self.rows=iter(rows);self.events=[]
+    def members_snapshot(self,capacity=32):
+        need(capacity==32,'Unchanged bounded32 census')
+        self.queries+=1;row=deepcopy(next(self.rows))
+        self.events.append(('snapshot',row['assigned'],row['count']))
+        return row
+    def members_from_snapshot(self,row,maximum=32):return STRICT_DECODER(row,maximum)
+    def OpenProcess(self,*args):
+        self.events.append(('open',args[2]));return super().OpenProcess(*args)
+
+
 class OpenRaceTests(unittest.TestCase):
     def boundary(self,**kw):return Boundary(CLASS,**kw)
+
+    def test_actual_partial_census_reobserves_complete_set_before_binding_any_pid(self):
+        self.assertEqual(len(bytes.fromhex(CAPTURED_PARTIAL['rawBufferHex'])),264)
+        with self.assertRaisesRegex(RuntimeError,'Incomplete/oversize'):
+            STRICT_DECODER(CAPTURED_PARTIAL,32)
+        pids=CAPTURED_PARTIAL['decodedPids']+[61000]  # Declared future row, not historical identification.
+        complete=complete_snapshot(pids)
+        b=ReplayBoundary([CAPTURED_PARTIAL,complete,complete]);proofs=b.members.capture()
+        self.assertEqual([p.identity['pid']for p in proofs],sorted(pids))
+        self.assertEqual(b.events[:2],[('snapshot',10,9),('snapshot',10,10)])
+        self.assertEqual(b.open_calls,sorted(pids));self.assertEqual(b.queries,3)
+        self.assertEqual(b.members.last,tuple(sorted(pids)));self.assertEqual(b.members._retired,[])
+        self.assertEqual(b.members.incomplete_census_count,1)
+        self.assertEqual(b.members.first_incomplete_census['snapshot'],CAPTURED_PARTIAL)
+        self.assertTrue(all(p.record['exactOuterMember']for p in proofs))
+
+    def test_persistent_partial_census_exhausts_three_whole_observations_without_opening(self):
+        b=ReplayBoundary([CAPTURED_PARTIAL]*3)
+        with self.assertRaisesRegex(RuntimeError,'within three bounded observations'):b.members.capture()
+        self.assertEqual((b.queries,b.open_calls,b.members.last),(3,[],()))
+        self.assertEqual(b.members.incomplete_census_count,3)
+        self.assertEqual(b.members.first_incomplete_census['snapshot'],CAPTURED_PARTIAL)
+        self.assertEqual(b.members.proofs,{});self.assertEqual(b.members._retired,[])
+
+    def test_partial_after_binding_preserves_all_held_and_requires_positive_exit_for_omission(self):
+        pids=CAPTURED_PARTIAL['decodedPids']+[61000]
+        complete=complete_snapshot(pids);later=complete_snapshot(pids[:-1])
+        for terminal in (False,True):
+            with self.subTest(terminal=terminal):
+                b=ReplayBoundary([complete,CAPTURED_PARTIAL,later,later])
+                if terminal:b.exited[61000]=0
+                if terminal:
+                    proofs=b.members.capture()
+                    self.assertEqual([p.identity['pid']for p in proofs],sorted(pids[:-1]))
+                    held=b.members.proofs[(61000,62000)]
+                    self.assertTrue(held.record['signaled']and held.record['identityExact'])
+                    self.assertEqual(held.record['exitCode'],0);self.assertEqual(b.queries,4)
+                else:
+                    with self.assertRaises(RuntimeError):b.members.capture()
+                    self.assertEqual(b.queries,3)
+                self.assertEqual(set(k[0]for k in b.members.proofs),set(pids))
+                self.assertEqual(b.open_calls,sorted(pids));self.assertEqual(b.closed,[])
+                self.assertEqual(b.members._retired,[]);self.assertEqual(b.members.incomplete_census_count,1)
+
+    def test_malformed_or_unrelated_partial_shapes_remain_fatal_without_reobservation(self):
+        invalid=[dict(querySucceeded=False,win32Error=234),dict(win32Error=234),dict(assigned=33),
+            dict(decodedTruncated=True),dict(rawBufferHex='not-hex'),dict(rawBufferHex='00'*263),
+            dict(rawBufferHex='00'*264),dict(returnedLength=79),dict(returnedLength=265),dict(bufferBytes=256),
+            dict(sizeofDWORD=8),dict(sizeofULONG_PTR=4),dict(queriedJobHandle=617),
+            dict(querySeconds=.501),dict(querySeconds=-.1),dict(infoClass=4),
+            dict(decodedPids=CAPTURED_PARTIAL['decodedPids'][:-1]),
+            dict(decodedPids=[29260]*9),dict(count=True)]
+        for change in invalid:
+            with self.subTest(change=change):
+                row=dict(CAPTURED_PARTIAL,**change);b=ReplayBoundary([row])
+                with self.assertRaises((RuntimeError,ValueError,KeyError,TypeError)):b.members.capture()
+                self.assertEqual(b.queries,1);self.assertEqual(b.open_calls,[])
+                self.assertEqual(b.members.incomplete_census_count,0)
+        for handle,closing in ((None,False),(616,True)):
+            with self.subTest(stale_handle=handle,closeAttempted=closing):
+                b=ReplayBoundary([CAPTURED_PARTIAL]);b.handle=handle;b.record['closeAttempted']=closing
+                with self.assertRaises(RuntimeError):b.members.capture()
+                self.assertEqual(b.queries,1);self.assertEqual(b.open_calls,[])
+                self.assertEqual(b.members.incomplete_census_count,0)
+                self.assertIsNone(b.members.first_incomplete_census)
+
+    def test_final_empty_census_never_classifies_or_retries_partial_observation(self):
+        b=ReplayBoundary([CAPTURED_PARTIAL])
+        with self.assertRaisesRegex(RuntimeError,'Incomplete/oversize')as caught:
+            b.members._census('final-empty',require_empty=True)
+        self.assertNotIsInstance(caught.exception,CLASS._CensusInstability)
+        self.assertEqual(b.queries,1);self.assertEqual(b.members.incomplete_census_count,0)
+        self.assertEqual(b.members.first_failed_census['stage'],'final-empty')
+        self.assertFalse(b.members.first_failed_census['admissionCredit'])
+        self.assertIsNone(b.members.first_incomplete_census);self.assertIsNone(b.members.terminal_after_close)
+        self.assertEqual(b.members.last,());self.assertEqual(b.open_calls,[])
+
+    def test_first_partial_evidence_memory_failure_is_fatal_without_fallback_or_retry(self):
+        b=ReplayBoundary([CAPTURED_PARTIAL]);original=deepcopy
+        def failed(value):
+            if isinstance(value,dict)and value.get('assigned')==10 and value.get('count')==9:
+                raise MemoryError('controlled first-instability evidence allocation failure')
+            return original(value)
+        with patch.dict(CLASS.capture.__globals__,deepcopy=failed),self.assertRaises(MemoryError):b.members.capture()
+        self.assertEqual(b.queries,1);self.assertEqual(b.open_calls,[])
+        self.assertEqual(b.members.last,());self.assertEqual(b.members.proofs,{})
 
     def test_vanished_before_open_restarts_whole_observation(self):
         b=self.boundary();proofs=b.members.capture()
@@ -173,13 +307,18 @@ class OpenRaceTests(unittest.TestCase):
         self.assertTrue(all(p.record['exactOuterMember'] for p in proofs))
 
 
-if __name__!='__main__':CLASS=load_class(Path(__file__).with_name('raw_float_a0_entry.py'))
+if __name__!='__main__':
+    CLASS=load_class(Path(__file__).with_name('raw_float_a0_entry.py'))
+    STRICT_DECODER=load_decoder(Path(__file__).with_name('owned_run_native.py'))
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,default=Path(__file__).with_name('raw_float_a0_entry.py'));p.add_argument('--race-only',action='store_true');p.add_argument('--multi-race-only',action='store_true')
-    a=p.parse_args();CLASS=load_class(a.source)
-    suite=(unittest.TestSuite([OpenRaceTests('test_multiple_unbound_disappearances_restart_without_identity_credit')]) if a.multi_race_only else
+    p.add_argument('--native-source',type=Path,default=Path(__file__).with_name('owned_run_native.py'))
+    p.add_argument('--census-only',action='store_true')
+    a=p.parse_args();CLASS=load_class(a.source);STRICT_DECODER=load_decoder(a.native_source)
+    suite=(unittest.TestSuite([OpenRaceTests('test_actual_partial_census_reobserves_complete_set_before_binding_any_pid')]) if a.census_only else
+           unittest.TestSuite([OpenRaceTests('test_multiple_unbound_disappearances_restart_without_identity_credit')]) if a.multi_race_only else
            unittest.TestSuite([OpenRaceTests('test_vanished_before_open_restarts_whole_observation')]) if a.race_only else
            unittest.defaultTestLoader.loadTestsFromTestCase(OpenRaceTests))
     result=unittest.TextTestRunner(verbosity=2).run(suite)
