@@ -28,7 +28,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18.8";
+        public const string Version = "0.1.18.10";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,

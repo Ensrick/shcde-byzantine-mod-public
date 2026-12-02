@@ -1,5 +1,11 @@
 # Byzantine animation preview
 
+## 0.1.18.10 (2026-12-02, development candidate)
+
+- Carries the PRV-05 Hoplite sound route and the existing voice, identity, and prefetch behavior.
+- Validates Hoplite appearance metadata before registration, prefetches the editor cursor bank, and records raw art timing intervals.
+- Passed offline build and binding checks. In-game startup and frame timings remain pending.
+
 ## 0.1.18.8 PRV-05 Hoplite special-victim kill cue (2026-11-28, staged from a side branch, not installed)
 
 - Built on 0.1.18.7 (49c65051). The Hoplite kill-sound route also accepts the native special-victim cue 186 at the
