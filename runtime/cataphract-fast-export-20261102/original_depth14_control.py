@@ -8,6 +8,7 @@ Only the known target's normalized F32 bits and real encoded words survive.
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import sys
@@ -91,7 +92,27 @@ def sample_fields(np, packet, arrays, decode, *, explicit_origin=None):
         retainedFullFields=False, normalizedFieldsOwnedByCaller=True)
 
 
-def original_return(np, result, decode):
+def _retain_target_packet(out, label, packet, expected_sha):
+    """Keep the existing validated encoded bytes, never rerender/re-encode.
+
+    The four fixed artifacts are each strictly below1MiB, hence below4MiB in
+    total inside the unchanged96MiB numeric census. They witness only TARGET,
+    not all14 components, a complete bank or image-quality equivalence.
+    """
+    need(label in ('O','O2','C','C2') and type(packet)is bytes and 16<=len(packet)<2**20,
+         'One fixed bounded TARGET packet required')
+    need(hashlib.sha256(packet).hexdigest()==expected_sha,'TARGET packet differs from validated sample')
+    out=Path(out);need(out.is_dir() and not out.is_symlink() and out.resolve()==out,'Existing exact owned numeric output required')
+    path=out/('TARGET_'+label+'.cly')
+    with path.open('xb') as stream:
+        need(stream.write(packet)==len(packet),'Short TARGET artifact write')
+        stream.flush();os.fsync(stream.fileno())
+    need(path.stat().st_size==len(packet) and hashlib.sha256(path.read_bytes()).hexdigest()==expected_sha,
+         'TARGET artifact readback differs')
+    return dict(path=str(path),bytes=len(packet),sha256=expected_sha)
+
+
+def original_return(np, result, decode, *, packet_sink=None):
     need(type(result) is dict and tuple(result) == GROUP, 'Exact complete original14 return order')
     total = 0
     for key, value in result.items():
@@ -105,10 +126,12 @@ def original_return(np, result, decode):
              'Actual original normalized arrays')
         total += len(packet) + sum(a.nbytes for a in arrays)
     need(total <= MAX_INPUT, 'Original returned packet/field working set exceeds96MiB')
-    return sample_fields(np, result[TARGET][0], result[TARGET][2], decode)
+    sample=sample_fields(np, result[TARGET][0], result[TARGET][2], decode)
+    if packet_sink is not None:sample['targetPacketArtifact']=packet_sink(result[TARGET][0],sample['packet']['sha256'])
+    return sample
 
 
-def current_return(np, records, timing, encode, decode):
+def current_return(np, records, timing, encode, decode, *, packet_sink=None):
     entries = tuple(key+'__face_2' for key in GROUP)
     need(type(records) is dict and tuple(records) == entries and timing['arm'] == 'pbr2x'
          and timing['entries'] == 14 and (timing['width'], timing['height']) == (1536, 765)
@@ -118,8 +141,10 @@ def current_return(np, records, timing, encode, decode):
     row = records[TARGET+'__face_2']
     packet, info = encode(row['rgba'], row['depth'], row['team'], row['origin'])
     need(info['scale'] == 2, 'Actual selected current encoder scale')
-    return sample_fields(np, packet, (row['rgba'], row['depth'], row['team']), decode,
+    sample=sample_fields(np, packet, (row['rgba'], row['depth'], row['team']), decode,
         explicit_origin=row['origin'])
+    if packet_sink is not None:sample['targetPacketArtifact']=packet_sink(packet,sample['packet']['sha256'])
+    return sample
 
 
 def compare_rows(original, current):
@@ -134,6 +159,15 @@ def compare_rows(original, current):
              and len(row.get('actualStoredWords', ())) == 6
              and all(type(v) is int and 0 <= v < 65536 for v in row['actualStoredWords']),
              'Exact detached target bits/words in arm join')
+    artifacts=[row.get('targetPacketArtifact') for row in original+current]
+    if any(value is not None for value in artifacts):
+        need(all(type(value)is dict and set(value)=={'path','bytes','sha256'}
+             and type(value['path'])is str and Path(value['path']).is_absolute()
+             and Path(value['path']).name=='TARGET_'+row['label']+'.cly'
+             and type(value['bytes'])is int and 16<=value['bytes']<2**20
+             and value['sha256']==row['packet']['sha256']
+             for row,value in zip(original+current,artifacts)), 'All four exact TARGET artifact pins or none required')
+        need(sum(value['bytes'] for value in artifacts)<4*2**20,'TARGET artifact aggregate exceeds4MiB')
     comparisons = []
     for a, b in zip(original, current):
         same = a['normalizedF32Bits'] == b['normalizedF32Bits']
@@ -310,7 +344,8 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
                     returned = cap.batch(list(GROUP), FACE)
                 state['actual_bpy_jobs'] += 1
                 print('CAT_CATALOGUE_FILM_END '+nonce, file=sys.stderr, flush=True)
-                row = original_return(np, returned, decode); row.update(label=label, settings=_settings(cap))
+                row = original_return(np, returned, decode,packet_sink=lambda packet,digest:
+                    _retain_target_packet(out,label,packet,digest)); row.update(label=label, settings=_settings(cap))
                 state['rows'].append(row)
             finally:
                 if returned is not None: returned.clear()
@@ -397,7 +432,8 @@ def run_current(cap, np, bpy, cycles, out, *, check, guard, stage, gpu_check, re
                         records, timing = cap._render_arm(film.plan, boxes, 'pbr2x', {entry:i for i,entry in enumerate(entries)})
                     state['actual_bpy_jobs'] += 1
                     print('CAT_CATALOGUE_FILM_END '+nonce, file=sys.stderr, flush=True)
-                    row = current_return(np, records, timing, cap.encode, decode)
+                    row = current_return(np, records, timing, cap.encode, decode,packet_sink=lambda packet,digest:
+                        _retain_target_packet(out,label,packet,digest))
                     row.update(label=label, settings=_settings(cap)); state['rows'].append(row)
                 finally:
                     if records is not None: records.clear()

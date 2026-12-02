@@ -645,7 +645,13 @@ def main(argv=None):
             result.update(selected_run(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result))
         with(out.parent/'stderr.log').open('rb')as stream:raw=stream.read(LOG_BUDGET+1)
         need(len(raw)<=LOG_BUDGET,'Bounded native log required')
-        result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'])for row in result['jobs']]
+        if args.depth_arm is not None:
+            expected_labels=('O','O2') if args.depth_arm=='original' else ('C','C2')
+            need(tuple(row['label'] for row in result['jobs'])==expected_labels,
+                'Exact depth arm native proof pair required')
+        result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'],**(
+            {'prior_nonce':result['jobs'][0]['nonce']} if args.depth_arm is not None and index==1 else {}))
+            for index,row in enumerate(result['jobs'])]
         result['complete']=True
     except BaseException as error:
         from pressure_gate import CooperativeMemoryYield

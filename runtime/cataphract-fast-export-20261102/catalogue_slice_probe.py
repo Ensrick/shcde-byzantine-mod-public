@@ -114,7 +114,7 @@ def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE, scope=None):
     return FreshOutputCensus(out, scratch, unit, limits).check(reserve=reserve).allocated_bytes
 
 
-def parse_native_log(raw, device_id, nonce):
+def parse_native_log(raw, device_id, nonce, *, prior_nonce=None):
     need(type(raw) is bytes and 0 < len(raw) <= MAX_LOG_BYTES, "Bounded current native log required")
     need(type(nonce) is str and re.fullmatch(r"[0-9]+-[0-9]+", nonce), "Exact film log nonce required")
     lines = raw.decode("utf8", errors="replace").splitlines()
@@ -128,12 +128,31 @@ def parse_native_log(raw, device_id, nonce):
     need(len(events) == 2 and events[0] == (expected, "", "") and events[1][0] == ""
         and events[1][1] == "64", "Exactly one actual OptiX64-sample render required")
     elapsed = float(events[1][2])
-    need(math.isfinite(elapsed) and 0 < elapsed <= MAX_SECONDS
-        and "All OptiX knobs on default." in scoped and "Buffer allocate: __sbt," in scoped,
+    pipeline_here = "All OptiX knobs on default." in scoped and "Buffer allocate: __sbt," in scoped
+    need(math.isfinite(elapsed) and 0 < elapsed <= MAX_SECONDS and (pipeline_here or prior_nonce is not None),
         "Actual finite OptiX sampling/pipeline evidence absent")
-    return dict(verified=True, device=expected, samples=64, sampling_seconds=elapsed,
+    prior = None
+    if prior_nonce is not None:
+        # A depth repeat may reuse initialization, never sampling/device proof.
+        # Strict recursion forbids inherited chains or a caller-supplied receipt.
+        need(type(prior_nonce) is str and re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*", prior_nonce)
+            and re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*", nonce)
+            and prior_nonce.split('-')[0] == nonce.split('-')[0]
+            and int(prior_nonce.split('-')[1]) < int(nonce.split('-')[1]),
+            "Warm film requires distinct chronological nonces from the same process")
+        prior = parse_native_log(raw, device_id, prior_nonce)
+        prior_begin, prior_end = "CAT_CATALOGUE_FILM_BEGIN "+prior_nonce, "CAT_CATALOGUE_FILM_END "+prior_nonce
+        need(lines.index(prior_end) < lines.index(begin), "Strict initialization film must finish before repeat")
+        markers = [line for line in lines[lines.index(prior_begin):lines.index(end)+1]
+                   if line.startswith("CAT_CATALOGUE_FILM_")]
+        need(markers == [prior_begin, prior_end, begin, end], "Warm film link contains nested/interleaved/repeated markers")
+    result = dict(verified=True, device=expected, samples=64, sampling_seconds=elapsed,
         log_sha256=hashlib.sha256(raw).hexdigest(), log_bytes=len(raw), nonce=nonce,
         scope="Native sampling only; other reported wall spans are nested and include QA/readback")
+    if prior is not None:
+        result.update(pipeline_evidence_in_current=pipeline_here, pipeline_initialization=dict(
+            source="strict-earlier-film-in-same-process", prior_nonce=prior_nonce, prior=prior))
+    return result
 
 
 class SlicePacketSink(PacketSink):

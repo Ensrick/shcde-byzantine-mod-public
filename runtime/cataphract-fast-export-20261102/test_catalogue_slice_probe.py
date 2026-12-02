@@ -1,5 +1,10 @@
 """Real slice lifecycle/codec with explicit fake native/snapshot/query boundaries."""
+import ast
+import copy
+import hashlib
+import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -11,7 +16,11 @@ from unittest.mock import patch
 import numpy as np
 from buffers import NativeFields
 from native_packet import encode, quantize_depth_mm
-import catalogue_slice_probe as subject
+if 'CAT_CATALOGUE_SOURCE_PATH' in os.environ:
+    spec=importlib.util.spec_from_file_location('catalogue_slice_probe',os.environ['CAT_CATALOGUE_SOURCE_PATH'])
+    subject=importlib.util.module_from_spec(spec);sys.modules[spec.name]=subject;spec.loader.exec_module(subject)
+else:
+    import catalogue_slice_probe as subject
 
 
 def fixture(*, bad_plan=False, render_failure=False, backend_entry_failure=False,
@@ -223,6 +232,94 @@ class NativeLogTests(unittest.TestCase):
             raw.replace(b"CAT_CATALOGUE_FILM_END", b"Rendered 64 samples in 2 seconds\nCAT_CATALOGUE_FILM_END")]
         for value in invalid:
             with self.subTest(value=value), self.assertRaises(RuntimeError): subject.parse_native_log(value, "device", "1-2")
+
+    def warm_log(self):
+        first=self.log()
+        warm=first.replace(b'1-2',b'1-3').replace(b'All OptiX knobs on default.\n',b'').replace(b'Buffer allocate: __sbt,\n',b'')
+        return first,warm
+
+    def test_actual_warm_depth_repeat_requires_explicit_same_log_link(self):
+        # One immutable captured stderr, not a reconstructed synthetic native
+        # run. Replay qualifies parser interpretation only; no engine executes.
+        path=Path(os.environ['CAT_DEPTH14_NATIVE_LOG_PATH'])
+        with path.open('rb')as stream:raw=stream.read(subject.MAX_LOG_BYTES+1)
+        self.assertEqual(len(raw),301978)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'e7eb45fb5446bf9734bf628130b700d7ec256bb9d7310c432f42f74d58187592')
+        device='CUDA_NVIDIA GeForce RTX 3080 Ti_0000:01:00_OptiX'
+        prior='27308-1796175020501002000';current='27308-1796175049312801200'
+        first=subject.parse_native_log(raw,device,prior)
+        self.assertEqual((first['verified'],first['samples'],first['sampling_seconds']),(True,64,.567894))
+        self.assertNotIn('pipeline_initialization',first)
+        with self.assertRaisesRegex(RuntimeError,'pipeline evidence absent'):
+            subject.parse_native_log(raw,device,current)
+        linked=subject.parse_native_log(raw,device,current,prior_nonce=prior)
+        self.assertEqual((linked['verified'],linked['samples'],linked['sampling_seconds']),(True,64,.611033))
+        self.assertEqual(linked['pipeline_initialization'],dict(source='strict-earlier-film-in-same-process',
+            prior_nonce=prior,prior=first))
+        self.assertFalse(linked['pipeline_evidence_in_current'])
+        self.assertEqual((linked['log_sha256'],linked['log_bytes']),(first['log_sha256'],len(raw)))
+
+    def test_linked_repeat_rejects_missing_strict_prior_foreign_scope_or_invalid_current_film(self):
+        first,warm=self.warm_log();raw=first+warm
+        linked=subject.parse_native_log(raw,'device','1-3',prior_nonce='1-2')
+        self.assertTrue(linked['verified']);self.assertFalse(linked['pipeline_evidence_in_current'])
+        self.assertEqual(linked['pipeline_initialization']['prior'],subject.parse_native_log(raw,'device','1-2'))
+        invalid=[('prior-not-strict',first.replace(b'Buffer allocate: __sbt,',b'missing')+warm,'1-2','1-3'),
+            ('wrong-prior-device',first.replace(b'[device]',b'[foreign]')+warm,'1-2','1-3'),
+            ('wrong-current-device',first+warm.replace(b'[device]',b'[foreign]'),'1-2','1-3'),
+            ('cross-process',first+warm.replace(b'1-3',b'2-3'),'1-2','2-3'),
+            ('nonincreasing-timestamp',first.replace(b'1-2',b'1-4')+warm,'1-4','1-3'),
+            ('reverse-log-order',warm+first,'1-2','1-3'),
+            ('duplicate-prior',first+first+warm,'1-2','1-3'),
+            ('duplicate-current',first+warm+warm,'1-2','1-3'),
+            ('missing-prior',warm,'1-2','1-3'),
+            ('missing-current-end',raw.replace(b'CAT_CATALOGUE_FILM_END 1-3',b'missing'),'1-2','1-3'),
+            ('interleaved-film',first+first.replace(b'1-2',b'1-25')+warm,'1-2','1-3'),
+            ('interleaved-marker',first+b'CAT_CATALOGUE_FILM_BEGIN 1-25\n'+warm,'1-2','1-3'),
+            ('wrong-current-samples',first+warm.replace(b'Rendered 64',b'Rendered 32'),'1-2','1-3'),
+            ('nonfinite-current-time',first+warm.replace(b'1.25 seconds',b'nan seconds'),'1-2','1-3'),
+            ('no-current-render',first+warm.replace(b'Rendered 64 samples in 1.25 seconds',b'missing'),'1-2','1-3'),
+            ('same-nonce',raw,'1-3','1-3')]
+        for label,value,prior,current in invalid:
+            with self.subTest(label=label),self.assertRaises((RuntimeError,ValueError)):
+                subject.parse_native_log(value,'device',current,prior_nonce=prior)
+        # Full current initialization also remains valid; it is observed in the
+        # current span, not fabricated by a link or required for default callers.
+        initialized=subject.parse_native_log(first+first.replace(b'1-2',b'1-3'),'device','1-3',prior_nonce='1-2')
+        self.assertTrue(initialized['pipeline_evidence_in_current'])
+
+    def test_actor_passes_prior_nonce_only_to_second_explicit_depth_film(self):
+        path=Path(os.environ['CAT_DEPTH14_ACTOR_PATH']);tree=ast.parse(path.read_bytes())
+        main=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='main')
+        def sampling_assignment(node):
+            return isinstance(node,ast.Assign)and any(isinstance(t,ast.Subscript)
+                and isinstance(t.value,ast.Name)and t.value.id=='result'and isinstance(t.slice,ast.Constant)
+                and t.slice.value=='native_sampling'for t in node.targets)
+        bodies=[n.body for n in ast.walk(main)if isinstance(n,ast.Try)]
+        matches=[(body,i)for body in bodies for i,node in enumerate(body)if sampling_assignment(node)]
+        self.assertEqual(len(matches),1,'One actual native sampling publication required')
+        body,index=matches[0];nodes=[]
+        if index and isinstance(body[index-1],ast.If)and 'depth_arm'in ast.unparse(body[index-1].test):
+            nodes.append(body[index-1])
+        nodes.append(body[index])
+        code=compile(ast.fix_missing_locations(ast.Module(body=copy.deepcopy(nodes),type_ignores=[])),str(path),'exec')
+        def invoke(arm,keeper=False):
+            labels=('O','O2')if arm=='original'else('C','C2')if arm=='current'else('A','A2')
+            jobs=[dict(label=label,nonce='10-'+str(i+1))for i,label in enumerate(labels)]
+            calls=[];result={'jobs':jobs}
+            def parse(*args,**kwargs):calls.append((args,kwargs));return {'explicit_parser_boundary':True}
+            def need(value,message):
+                if not value:raise ValueError(message)
+            scope=dict(result=result,args=NS(depth_arm=arm,keeper14=keeper),active=[{'id':'device'}],raw=b'actual-log-boundary',
+                parse_native_log=parse,need=need)
+            exec(code,scope)
+            self.assertEqual(len(calls),2)
+            for i,(args,kwargs)in enumerate(calls):
+                self.assertEqual(args,(b'actual-log-boundary','device',jobs[i]['nonce']))
+                if arm is not None and i==1:self.assertEqual(kwargs,{'prior_nonce':jobs[0]['nonce']})
+                else:self.assertEqual(kwargs,{})
+        for arm,keeper in ((None,False),(None,True),('original',False),('current',False)):
+            with self.subTest(arm=arm,keeper=keeper):invoke(arm,keeper)
 
 
 class GPUQueryTests(unittest.TestCase):

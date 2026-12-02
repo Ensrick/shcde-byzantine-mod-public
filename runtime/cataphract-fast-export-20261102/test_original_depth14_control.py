@@ -182,6 +182,9 @@ class ReturnControls(unittest.TestCase):
             # source guard. Preserve any earlier error while auditing this call.
             try:verify('final-close')
             except BaseException as error:observed['finalError']=error
+            # Capture only the bounded immutable artifacts while their owned
+            # temporary root still exists; never retain a returned field array.
+            observed['artifacts']={p.name:p.read_bytes()for p in root.glob('TARGET_*.cly')}
             observed.update(events=events,report=report,witness=witness,execution=execution,gpu_calls=calls)
             return observed
 
@@ -260,11 +263,16 @@ class ReturnControls(unittest.TestCase):
         def check(where):events.append(('check',where))
         def guard():events.append('guard')
         bpy=NS(context=NS(temp_override=lambda **kw:nullcontext()))
-        try:
-            with patch.dict(sys.modules,modules),patch.object(control,'_reference',return_value={'explicit_reference_boundary':True}),redirect_stderr(io.StringIO()):
-                observed['state']=control.run_current(cap,np,bpy,None,Path(os.environ['TEMP']),check=check,
-                    guard=guard,stage=lambda *a,**kw:None,gpu_check=query,report=report)
-        except BaseException as error:observed['error']=error
+        # Each invocation models a separate arm lifetime and must receive a
+        # fresh output root: fixed C/C2 artifact names cannot be overwritten.
+        with tempfile.TemporaryDirectory(prefix='current-source-witness-',dir=os.environ['TEMP'])as temporary:
+            root=Path(temporary).resolve()
+            try:
+                with patch.dict(sys.modules,modules),patch.object(control,'_reference',return_value={'explicit_reference_boundary':True}),redirect_stderr(io.StringIO()):
+                    observed['state']=control.run_current(cap,np,bpy,None,root,check=check,
+                        guard=guard,stage=lambda *a,**kw:None,gpu_check=query,report=report)
+            except BaseException as error:observed['error']=error
+            observed['artifacts']={p.name:p.read_bytes()for p in root.glob('TARGET_*.cly')}
         observed.update(events=events,report=report,gpu_calls=calls)
         return observed
 
@@ -283,6 +291,11 @@ class ReturnControls(unittest.TestCase):
         self.assertEqual(state['actual_bpy_jobs'],2);self.assertTrue(state['numeric_observation_complete'])
         self.assertTrue(state['worker_retirement_required']);self.assertFalse(state['qualityCredit'])
         self.assertLess(events.index(('source','after_O')),events.index(('check','before_O2')))
+        self.assertEqual(set(observed['artifacts']),{'TARGET_O.cly','TARGET_O2.cly'})
+        for row in state['rows']:
+            packet=observed['artifacts']['TARGET_'+row['label']+'.cly'];pin=row['targetPacketArtifact']
+            self.assertEqual((pin['bytes'],pin['sha256']),(len(packet),hashlib.sha256(packet).hexdigest()))
+            self.assertEqual(pin['sha256'],row['packet']['sha256'])
 
     def test_26_current_repeat_has_local_strict_first_admission(self):
         # Separate calls model separate C arm lifetimes: neither inherits O's
@@ -301,6 +314,11 @@ class ReturnControls(unittest.TestCase):
             self.assertEqual(events.count('guard'),2);self.assertIn('reader-exit',events)
             self.assertEqual(events[-3:],['layout-restore','visibility-restore','camera-restore'])
             self.assertFalse(state['qualityCredit'])
+            self.assertEqual(set(observed['artifacts']),{'TARGET_C.cly','TARGET_C2.cly'})
+            for row in state['rows']:
+                packet=observed['artifacts']['TARGET_'+row['label']+'.cly'];pin=row['targetPacketArtifact']
+                self.assertEqual((pin['bytes'],pin['sha256']),(len(packet),hashlib.sha256(packet).hexdigest()))
+                self.assertEqual(pin['sha256'],row['packet']['sha256'])
 
     def test_27_repeat_gpu_helper_rejects_fatal_unknown_stale_or_changed_observations(self):
         gpu=self.gpu_contract();first=self.gpu_sample();repeat=self.gpu_sample(free=7246,util=19)
@@ -539,6 +557,74 @@ class ReturnControls(unittest.TestCase):
         self.assertEqual(events, ['layout', 'visibility', 'camera'])
         self.assertEqual(len(report['cleanup_errors']), 3)
 
+    def test_29_packet_sink_receives_same_validated_bytes_without_extra_encoding(self):
+        returned,fields=self.original_return();packet=returned[control.TARGET][0]
+        default_original=control.original_return(np,returned,decode)
+        records,timing=self.current_return()
+        default_current=control.current_return(np,records,timing,selected,decode)
+        self.assertNotIn('targetPacketArtifact',default_original)
+        self.assertNotIn('targetPacketArtifact',default_current)
+        with tempfile.TemporaryDirectory(prefix='target-packet-return-',dir=os.environ['TEMP'])as temporary:
+            root=Path(temporary).resolve();seen=[];encoded=[]
+            def sink(label):
+                def retain(value,expected_sha):
+                    seen.append(value)
+                    return control._retain_target_packet(root,label,value,expected_sha)
+                return retain
+            row=control.original_return(np,returned,decode,packet_sink=sink('O'))
+            self.assertIs(seen[-1],packet)
+            self.assertEqual({k:v for k,v in row.items()if k!='targetPacketArtifact'},default_original)
+            def encode_once(*args):
+                value=selected(*args);encoded.append(value[0]);return value
+            current_row=control.current_return(np,records,timing,encode_once,decode,packet_sink=sink('C'))
+            self.assertEqual(len(encoded),1);self.assertIs(seen[-1],encoded[0])
+            self.assertEqual({k:v for k,v in current_row.items()if k!='targetPacketArtifact'},default_current)
+            for label,value,observed in (('O',packet,row),('C',encoded[0],current_row)):
+                pin=observed['targetPacketArtifact'];path=root/('TARGET_'+label+'.cly')
+                self.assertEqual(set(pin),{'path','bytes','sha256'})
+                self.assertEqual(Path(pin['path']),path);self.assertEqual(path.read_bytes(),value)
+                self.assertEqual((pin['bytes'],pin['sha256']),(len(value),hashlib.sha256(value).hexdigest()))
+            # Validation must precede the observer. Changed F32 fields cannot
+            # publish an artifact or invoke any external sink.
+            before=len(seen);fields[1][2,3]=np.float32(31)
+            with self.assertRaises(ValueError):control.original_return(np,returned,decode,packet_sink=sink('O2'))
+            self.assertEqual(len(seen),before);self.assertFalse((root/'TARGET_O2.cly').exists())
+
+    def test_30_target_packet_path_identity_bounds_and_optional_join_contract(self):
+        returned,unused=self.original_return();packet=returned[control.TARGET][0]
+        digest=hashlib.sha256(packet).hexdigest()
+        with tempfile.TemporaryDirectory(prefix='target-packet-bounds-',dir=os.environ['TEMP'])as temporary:
+            root=Path(temporary).resolve()
+            pin=control._retain_target_packet(root,'O',packet,digest)
+            self.assertEqual(Path(pin['path']),root/'TARGET_O.cly')
+            with self.assertRaises((ValueError,FileExistsError)):
+                control._retain_target_packet(root,'O',packet,digest)
+            self.assertEqual((root/'TARGET_O.cly').read_bytes(),packet)
+            for label in ('../O','O/other','o','A',True):
+                with self.subTest(label=label),self.assertRaises(ValueError):
+                    control._retain_target_packet(root,label,packet,digest)
+            for value,expected in ((packet,'0'*64),(b'x'*15,hashlib.sha256(b'x'*15).hexdigest()),
+                    (b'x'*(2**20),hashlib.sha256(b'x'*(2**20)).hexdigest())):
+                with self.subTest(bytes=len(value),sha=expected),self.assertRaises(ValueError):
+                    control._retain_target_packet(root,'O2',value,expected)
+            self.assertEqual({p.name for p in root.iterdir()},{'TARGET_O.cly'})
+            original_rows,current_rows=self.pair();all_rows=original_rows+current_rows
+            for row in all_rows:
+                label=row['label']
+                row['targetPacketArtifact']=(pin if label=='O'else
+                    control._retain_target_packet(root,label,packet,digest))
+            joined=control.compare_rows(original_rows,current_rows)
+            self.assertFalse(joined['qualityCredit'])
+            self.assertLess(sum(r['targetPacketArtifact']['bytes']for r in all_rows),4*2**20)
+            changes=(lambda rows:rows[0].pop('targetPacketArtifact'),
+                lambda rows:rows[0]['targetPacketArtifact'].update(bytes=2**20),
+                lambda rows:rows[0]['targetPacketArtifact'].update(sha256='0'*64),
+                lambda rows:rows[0]['targetPacketArtifact'].update(path=str(root/'TARGET_C.cly')))
+            for ordinal,change in enumerate(changes):
+                rows=deepcopy(all_rows);change(rows)
+                with self.subTest(change=ordinal),self.assertRaises(ValueError):
+                    control.compare_rows(rows[:2],rows[2:])
+
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(allow_abbrev=False)
@@ -547,7 +633,7 @@ if __name__ == '__main__':
     args=parser.parse_args()
     suite=(unittest.TestSuite([ReturnControls(args.case)]) if args.case else
            unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls))
-    expected=1 if args.case else 28
+    expected=1 if args.case else 30
     # Fixed registered cases protect this finite diagnostic recipe from
     # a vacuous zero-test success. This is fixture admission, not a public API count.
     if suite.countTestCases() != expected: raise SystemExit('Unexpected finite return-control population')

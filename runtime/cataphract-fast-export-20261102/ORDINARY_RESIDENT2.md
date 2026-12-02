@@ -107,8 +107,36 @@ cannot inherit original's startup admission after process retirement.
 The preserved standard run completed O then deferred O2 for 20 seconds while its
 own resident scene left about 7246 MiB free, rather than needing a new scene.
 The local correction's focused entry controls reproduce that old refusal and
-verify startup 9000â†’resident 7246 MiB/utilization 19 continuation plus failure cases. A
+verify startup 9000ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢resident 7246 MiB/utilization 19 continuation plus failure cases. A
 native repeat and quality comparison remain pending the next committed run.
+
+## Warm native proof and target packets
+
+First-film native parsing remains strict. Only the second explicit depth film
+(O2 or C2) supplies `prior_nonce` to [parse_native_log](catalogue_slice_probe.py).
+It recursively verifies its arm's first film strictly in the same bounded stderr,
+requires canonical same-PID/increasing nonces, unique nonnested markers and prior
+completion before the repeat, and independently requires the repeat's selected
+device, 64 samples and finite timing. Only one-time OptiX initialization evidence
+is linked. Default, keeper and Raw parsing have no opt-in and remain strict;
+no caller can substitute an unverified receipt or inherit a sampling event.
+
+Each successful depth row also pins `TARGET_O.cly`, `TARGET_O2.cly`, `TARGET_C.cly`
+or `TARGET_C2.cly` in its existing numeric output. The sink writes the exact
+already-encoded and validated packet with exclusive create and content readback;
+it does not render or encode again. Each packet is strictly below 1 MiB, all four
+below 4 MiB, within the unchanged 96 MiB output census. Pure return-helper calls omit
+the optional artifact field by default. A scalar join accepts all four artifact
+pins or none and checks names, bounds and packet SHA association.
+
+These files enable later exact comparisons of the target crop without another
+render. They do not represent all 14 components, a complete action/bank or visual
+acceptance; original historical raw data is still not reconstructed. Actual
+captured-log replay and 48 focused parser/packet controls qualify this source
+interpretation and retention, not a new native run or full 45-minute performance.
+The incident replay fixture requires explicit `CAT_DEPTH14_NATIVE_LOG_PATH` and
+`CAT_DEPTH14_ACTOR_PATH` inputs; its bounded CPU recipe pins both and the exact
+recorded log hash. No synthetic replay substitutes for that captured input.
 
 ## Ownership and lifetime
 
