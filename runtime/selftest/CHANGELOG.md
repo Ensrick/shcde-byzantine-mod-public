@@ -6,6 +6,12 @@
 - Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
 - Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
 
+## 0.1.25 S5 paid Garrison recruitment probe (2026-12-02)
+
+- Add an explicit batch S5 probe for one normally paid Imperial Garrison and one gold-only Varangian at the stock 2,000-unit step. Verify current pressure, the native 250-gold receipt, and both custom identity stores. An optional stock save/load cycle checks the same unit, origin and loadout.
+- Bind the exact installed Garrison, SDK, Units and game cohort. A mismatched owner, missing provider or footprint, ambiguous receipt, or failed identity read fails the requested probe. Ordinary S5 retains its stock route.
+- The private net481 build and offline C: Steam ABI checks passed. Live placement, purchase, conversion and reload remain pending.
+
 ## 0.1.24 S5 move check: the direct-route probe pooled across steps (2026-11-28)
 
 - Lead request after run-20261128-123321 (7 lords, 2,533 live units, 0 FAIL, ended INCOMPLETE only on this check):

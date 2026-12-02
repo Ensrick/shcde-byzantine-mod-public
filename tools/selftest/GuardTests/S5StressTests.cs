@@ -46,6 +46,7 @@ namespace ByzantineSelfTest.GuardTests
         internal static (int Passed, int Failed) Run()
         {
             Guard();
+            PaidRecruitmentGuard();
             string shipped = ShippedPlan();
             Plan(shipped);
             Slots();
@@ -95,6 +96,22 @@ namespace ByzantineSelfTest.GuardTests
         private static void Refused(string name, GuardDecision d)
         {
             T("guard " + name, d.Mode == GuardMode.RefuseAndQuit && d.RunId == null && d.Scenario == null && d.S5Opponents == 0 && !d.S5ExtremeTroops, d.ToString());
+        }
+
+        private static void PaidRecruitmentGuard()
+        {
+            const string option = SelfTestGuard.FlagS5PaidRecruitment;
+            string digest = new string('a', 64);
+            string[] stock = Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", "-byz-s5-extreme-troops");
+            var ordinary = Decide(stock, true);
+            T("stock S5 has no paid-role declaration", ordinary.Mode == GuardMode.Active && ordinary.S5PaidRecruitmentSha == null);
+            var paid = Decide(stock.Concat(new[] { option, digest }).ToArray(), true);
+            T("paid batch S5 binds the exact digest", paid.Mode == GuardMode.Active && paid.S5PaidRecruitmentSha == digest);
+            Refused("paid option without Extreme Troops", Decide(Args("-byz-scenario", "S5", "-byz-s5-opponents", "2", option, digest), true));
+            Refused("paid option outside S5", Decide(Args("-byz-scenario", "S4", option, digest), true));
+            Refused("paid option with duplicate digest", Decide(stock.Concat(new[] { option, digest, option, digest }).ToArray(), true));
+            Refused("paid option without a lowercase SHA", Decide(stock.Concat(new[] { option, new string('A', 64) }).ToArray(), true));
+            Refused("paid option without a digest", Decide(stock.Concat(new[] { option }).ToArray(), true));
         }
 
         private static void Guard()

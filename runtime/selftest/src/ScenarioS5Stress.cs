@@ -42,7 +42,8 @@
 //
 // IMPORTANT FOR AI AGENTS:
 // - Nothing here is verified in game until a live run's result says so. Every unmeasured stage is SKIP with its reason.
-// - Spawns, orders and the save are dev/test setup authorized for S5 only; no Byzantine plugin member is touched.
+// - Stock spawns, orders and saves are dev/test setup authorized for S5 only.
+//   The separately armed paid role calls the exact installed Garrison owners.
 // - Native calls run under EngineInterface.threadLock; the save, the load and the skirmish start do NOT (they take the
 //   lock themselves or wait for the simulation thread).
 // - Saves go to <run>/s5-saves/, never to the game's Saves folder (the runner fails a run that changes Saves).
@@ -90,7 +91,7 @@ namespace ByzantineSelfTest
         private enum Phase
         {
             Plan, Start, WaitBriefing, WaitReady, Baseline, StepBegin, Spawn, SpawnInit, Settle,
-            SavePause, Save, Load, PostLoadResume, PostLoad, MoveOrders, Move, BattleOrders, Battle, StepEnd, Final, Done
+            PaidRecruitment, SavePause, Save, Load, PostLoadResume, PostLoad, MoveOrders, Move, BattleOrders, Battle, StepEnd, Final, Done
         }
 
         private sealed class Window
@@ -273,6 +274,7 @@ namespace ByzantineSelfTest
         private long _events;
         private volatile bool _harnessSpawning;
         private int _mainThread;
+        private S5PaidRecruitmentAction _paidRecruitment;
 
         internal string Progress => $"S5 {_phase}{(_step != null ? $", step {_step.Target} ({_stepIndex + 1}/{_plan?.Steps.Length})" : "")}";
 
@@ -438,6 +440,7 @@ namespace ByzantineSelfTest
                     case Phase.Spawn: DoSpawn(now); break;
                     case Phase.SpawnInit: DoSpawnInit(now); break;
                     case Phase.Settle: DoSettle(now); break;
+                    case Phase.PaidRecruitment: DoPaidRecruitment(now); break;
                     case Phase.SavePause: DoSavePause(now); break;
                     case Phase.Save: DoSave(now); break;
                     case Phase.Load: DoLoad(now); break;
@@ -529,6 +532,29 @@ namespace ByzantineSelfTest
             _result.Add("map_candidates", tried);
             if (_header == null) { FailPlan($"no plan map candidate is a builtin multiplayer map for {_opponents + 1} players"); return; }
             string mapSha = Evidence.Sha256File(_mapPath);
+            if (_run.Decision.S5PaidRecruitmentSha != null)
+            {
+                try
+                {
+                    var spec = S5PaidRecruitmentSpec.Read(Ev.PathOf(S5PaidRecruitmentSpec.FileName), _run.Decision.S5PaidRecruitmentSha);
+                    if (spec.Reload) Ev.Expect(S5PaidRecruitmentAction.CheckReload);
+                    if (!string.Equals(mapSha, S5PaidRecruitmentSpec.MapSha, StringComparison.Ordinal) ||
+                        !_plan.Steps.Contains(S5PaidRecruitmentSpec.Step) ||
+                        (spec.Reload && !_plan.SaveLoadAfterSteps.Contains(S5PaidRecruitmentSpec.Step)))
+                        throw new InvalidDataException("paid role requires the pinned map, the 2000 step and its configured reload when selected");
+                    _paidRecruitment = new S5PaidRecruitmentAction(_run, spec, _plan.IsMilitary,
+                        () => ReadyProblem() ?? ReadyProblemIgnoringPause(out _));
+                    Ev.Bz("registry", false, "topic", "s5-paid-recruitment-writes", "writer", SelfTestPlugin.Guid,
+                        "writes", "one genuine paid Imperial Garrison placement and one Varangian request through the exact installed production owners",
+                        "spec_sha256", spec.Sha, "stock_reload_requested", spec.Reload);
+                }
+                catch (Exception ex)
+                {
+                    Ev.Fail(S5PaidRecruitmentAction.CheckPurchase, ex.GetType().Name + ": " + ex.Message);
+                    FailPlan("paid recruitment role was refused: " + ex.Message);
+                    return;
+                }
+            }
             _result.Add("map", new S5Obj().Add("file", Path.GetFileName(_mapPath)).Add("sha256", mapSha).Add("display", _header.display_filename)
                 .Add("max_players", _header.maxPlayers).Add("world_size", _header.world_size).Add("chimps_limit_header", _header.chimps_limit));
             Ev.Pass(CheckPlan, $"plan {PlanFile} sha256 {_planSha}: steps {string.Join("/", _plan.Steps)}{(_excludedSteps.Length > 0 ? $" (-S5MaxUnits {_run.Decision.S5MaxUnits} excludes {string.Join("/", _excludedSteps)})" : "")}, save+load after {(_plan.SaveLoadAfterSteps.Length == 0 ? "none" : string.Join("/", _plan.SaveLoadAfterSteps))}, seed {_plan.Seed}; {_opponents} computer opponents; map {Path.GetFileName(_mapPath)} sha256 {mapSha} (max players {_header.maxPlayers}, world {_header.world_size}, header chimps_limit {_header.chimps_limit}); installed Assembly-CSharp {Short(managed)}, CrusaderDE.dll {Short(native)}, SHCDESE.dll {Short(se)} (recorded, not pinned)");
@@ -1177,6 +1203,34 @@ namespace ByzantineSelfTest
             var c = TakeCensus();
             EndWindow(now, c, null);
             _step.Record.Add("census_after_settle", c.ToObj(_players));
+            if (_paidRecruitment != null && !_paidRecruitment.Started && _step.Target == S5PaidRecruitmentSpec.Step)
+            {
+                _paidRecruitment.Begin(now);
+                Go(Phase.PaidRecruitment, now);
+                return;
+            }
+            ContinueAfterSettle(now);
+        }
+
+        private void DoPaidRecruitment(float now)
+        {
+            _next = now + 0.25f;
+            if (!_paidRecruitment.Tick(now)) return;
+            if (_paidRecruitment.HasUnresolvedRequest)
+            {
+                _paidRecruitment.Seal("one production request remained outstanding");
+                StopStep(now, "paid recruitment action ended with an unresolved production request");
+                return;
+            }
+            if (!_paidRecruitment.RequiresReload) _paidRecruitment.Seal("the paid recruitment phase ended");
+            ContinueAfterSettle(now);
+        }
+
+        private bool PaidReloadForThisStep => _paidRecruitment != null && _paidRecruitment.RequiresReload &&
+            _step != null && _step.Target == S5PaidRecruitmentSpec.Step;
+
+        private void ContinueAfterSettle(float now)
+        {
             if (_step.SaveLoad)
             {
                 if (_run.SecondsLeft < _plan.PostLoadSeconds + 180 + FinishReserveSeconds)
@@ -1213,6 +1267,7 @@ namespace ByzantineSelfTest
                 return;
             }
             if (now - _savePauseQuietSince < 0.5f || !global::Director.instance.Paused) return;
+            if (PaidReloadForThisStep) _paidRecruitment.BeforeSave();
             var c = TakeCensus();
             _beforeSave = new List<S5UnitKey>(c.Keys);
             _maxGlobalAtBeforeSave = c.MaxGlobal;
@@ -1281,6 +1336,7 @@ namespace ByzantineSelfTest
             string error = null;
             // The stock in-game Load (KeyManager / HUD_IngameMenu Normal): unpause, stop the simulation, clear the game
             // members, load, then the delayed objective panel. Main thread, no lock held.
+            if (PaidReloadForThisStep) _paidRecruitment.BeforeLoad(_savePath);
             try
             {
                 director.SetPausedState(false);
@@ -1300,6 +1356,7 @@ namespace ByzantineSelfTest
             Ev.Bz("counter", !running, "topic", "s5-load", "after_step", _step.Target, "ok", error == null && running, "ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1), "ticks_during_load", ticksDuringLoad);
             if (error != null || !running)
             {
+                if (PaidReloadForThisStep) _paidRecruitment.Seal("the stock load failed or did not leave a running skirmish");
                 Ev.Fail(LoadCheck(_step.Target), $"the stock load route {(error != null ? "threw " + error : "returned without a running simulation (loadSaveGame returns silently when the native load fails)")} after {sw.Elapsed.TotalMilliseconds:0} ms");
                 _cyclesOut.Add(_cycle);
                 _cycle = null;
@@ -1350,6 +1407,11 @@ namespace ByzantineSelfTest
             string d = $"{cons.Before} live units before the save, {cons.After} after the load: missing {cons.Missing} ({stockMissing} of them not harness units), extra {cons.Extra}, owner/type changed {cons.Changed}, unexplained {cons.Unexplained}{named}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}" + (cons.Examples.Count > 0 ? "; unexplained e.g. " + string.Join(", ", cons.Examples.Take(5)) : "");
             if (cons.Verdict == S5ConservationVerdict.Mismatch || problem != null) Ev.Fail(name, d);
             else Ev.Pass(name, (cons.Verdict == S5ConservationVerdict.Exact ? "identical global ids, owners and types; " : "every difference is named by an observed event or state; ") + d);
+            if (PaidReloadForThisStep)
+            {
+                _paidRecruitment.AfterLoad(problem);
+                _paidRecruitment.Seal("the requested stock load cycle ended");
+            }
             ResumeSim();
             _resumeEvents = SelfTestDriver.Ticks;
             Go(Phase.PostLoad, now, 0.25f);
@@ -1410,6 +1472,7 @@ namespace ByzantineSelfTest
 
         private void SaveLoadSkipped(string why, bool skipBoth)
         {
+            if (PaidReloadForThisStep) _paidRecruitment.Seal("stock save/load skipped: " + (why ?? "read stock load check"));
             if (why != null && skipBoth) { Ev.Skip(SaveCheck(_step.Target), why); Ev.Skip(LoadCheck(_step.Target), why); }
             else if (why != null) Ev.Skip(LoadCheck(_step.Target), why);
             _cycle?.Add("status", "skipped").Add("reason", why);
@@ -1905,11 +1968,13 @@ namespace ByzantineSelfTest
             }
         }
 
-        private bool Running() => _phase == Phase.Spawn || _phase == Phase.SpawnInit || _phase == Phase.Settle || _phase == Phase.MoveOrders || _phase == Phase.Move
+        private bool Running() => _phase == Phase.Spawn || _phase == Phase.SpawnInit || _phase == Phase.Settle ||
+                                   _phase == Phase.PaidRecruitment || _phase == Phase.MoveOrders || _phase == Phase.Move
                                    || _phase == Phase.BattleOrders || _phase == Phase.Battle || (_phase == Phase.PostLoad && _window != null);
 
         private void StopStep(float now, string why)
         {
+            if (_step.Target == S5PaidRecruitmentSpec.Step) _paidRecruitment?.Seal("stock step stopped: " + why);
             _step.Status = "stopped-early";
             _step.StopReason = why;
             _stopEscalation = true;
@@ -2045,6 +2110,7 @@ namespace ByzantineSelfTest
         /// exception outside S5): then the result file is rewritten with status "aborted".</summary>
         public void Dispose()
         {
+            _paidRecruitment?.Dispose();
             _samplerStop = true;
             try { _sampler?.Join(1000); } catch { }
             foreach (var s in _subs) { try { s.Dispose(); } catch { } }

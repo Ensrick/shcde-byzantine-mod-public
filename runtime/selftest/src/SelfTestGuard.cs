@@ -67,6 +67,7 @@ namespace ByzantineSelfTest
         public int S5Opponents;
         public int S5MaxUnits;   // 0: every plan step
         public bool S5ExtremeTroops;   // explicit stock setup opt-in; absent preserves native defaults
+        public string S5PaidRecruitmentSha;   // explicit owned-run spec
 
         public override string ToString() =>
             $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
@@ -85,6 +86,7 @@ namespace ByzantineSelfTest
         public const string FlagS5MaxUnits = "-byz-s5-max-units";
         public const int MaxS5MaxUnits = 20000;
         public const string FlagS5ExtremeTroops = "-byz-s5-extreme-troops";
+        public const string FlagS5PaidRecruitment = "-byz-s5-paid-recruitment";
         public const int DefaultDeadlineSeconds = 400;
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
@@ -188,6 +190,17 @@ namespace ByzantineSelfTest
             {
                 if (scenario != "S5") return Refuse(FlagS5ExtremeTroops + " is permitted only with scenario S5");
                 if (s5ExtremeFlags > 1) return Refuse(FlagS5ExtremeTroops + " is given " + s5ExtremeFlags + " times");
+            }
+
+            int s5PaidFlags = Count(args, FlagS5PaidRecruitment, out int s5PaidAt);
+            string s5PaidSha = null;
+            if (s5PaidFlags > 0)
+            {
+                if (s5PaidFlags != 1 || scenario != "S5" || !isBatchMode || graphicsStartup || s5ExtremeFlags != 1)
+                    return Refuse(FlagS5PaidRecruitment + " requires a single declaration in batch S5 with the native Extreme Troops option");
+                s5PaidSha = ValueAfter(args, s5PaidAt);
+                if (s5PaidSha == null || !Regex.IsMatch(s5PaidSha, @"\A[0-9a-f]{64}\z", RegexOptions.CultureInvariant))
+                    return Refuse(FlagS5PaidRecruitment + " must include the lowercase SHA-256 of the owned run's spec");
             }
 
             int deadlines = Count(args, FlagDeadline, out int deadlineAt);
@@ -319,6 +332,7 @@ namespace ByzantineSelfTest
                 S5Opponents = s5Opponents,
                 S5MaxUnits = s5MaxUnits,
                 S5ExtremeTroops = s5ExtremeFlags == 1,
+                S5PaidRecruitmentSha = s5PaidSha,
             };
         }
 

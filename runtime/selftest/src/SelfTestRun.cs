@@ -133,7 +133,11 @@ namespace ByzantineSelfTest
             if (Decision.S1DdsFactoryProfile) Ev.Expect(S1DdsFactoryProfile.CheckName);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
-            if (Decision.Scenario == "S5") Ev.Expect(ScenarioS5Stress.Expected);
+            if (Decision.Scenario == "S5")
+            {
+                Ev.Expect(ScenarioS5Stress.Expected);
+                if (Decision.S5PaidRecruitmentSha != null) Ev.Expect(S5PaidRecruitmentAction.CheckPurchase);
+            }
             if (Decision.Scenario == "S4") Ev.Expect(ScenarioS4GarrisonEditor.CheckInputs, ScenarioS4GarrisonEditor.CheckControl, ScenarioS4GarrisonEditor.CheckGarrison, ScenarioS4GarrisonEditor.CheckCleanup);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256,
                 "mode", Decision.GraphicsStartup ? "G0-private-desktop-graphics-startup" : Decision.S3StorageSnapshot ? "S3-storage-raw-cells" : Decision.S3PrepareOnly ? "S3-helper-prepare-only" : "batch", "graphics_flag", Decision.GraphicsStartup,

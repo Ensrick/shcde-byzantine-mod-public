@@ -579,6 +579,19 @@ pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 
 py -3 -I tools\selftest\summarize.py _work\selftest\run-<stamp>
 ```
 
+### Paid Imperial Garrison probe
+
+`-S5PaidRecruitment Purchase` opts into one native paid Imperial Garrison and one 250-gold Varangian at the stock 2,000-unit
+step on The Killing Plains. It requires batch S5, -S5ExtremeTroops, the committed role spec, and at least 1,800 actual military
+units at request and receipt. The harness uses the live placement and recruitment owners, compares the SDK reservation to
+the Garrison receipt, then reads the actual native carrier and both custom identity stores for the same living unit.
+
+`-S5PaidRecruitment Reload` additionally checks the same saved unit, origin and loadout through the 2,000-step stock save/load
+cycle. The runner hashes the committed spec copy and verifies the unique verdict against s5-paid-recruitment-result.json.
+Ordinary S5 does not opt into this purchase. The role requires the normal provenance, resource, private-desktop and restore gates.
+
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -S5MaxUnits 2000 -S5ExtremeTroops -S5PaidRecruitment Purchase -DryRun
+
 ## Evidence (`_work/selftest/run-<stamp>/`, git-ignored)
 
 | File | Content |

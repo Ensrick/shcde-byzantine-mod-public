@@ -103,6 +103,7 @@ param(
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
+    [ValidateSet('None','Purchase','Reload')][string]$S5PaidRecruitment = 'None',
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
@@ -174,6 +175,21 @@ $scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
 $runnerPreparationEntry = if (-not $Detach -and -not $Recover -and -not $DryRun) { Get-RunnerProcessMemorySnapshot } else { $null }
 
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$paidSpecRel = $null
+$paidSpecSha = $null
+if ($S5PaidRecruitment -ne 'None') {
+    if ($Recover -or $Scenario -ne 'S5' -or $GraphicsStartup -or -not $S5ExtremeTroops) {
+        throw '-S5PaidRecruitment requires batch S5 with -S5ExtremeTroops and without -Recover.'
+    }
+    if ($AllowUncommittedBuild -or $AllowUncommittedInputs) { throw 'S5 paid recruitment requires committed harness and verdict inputs.' }
+    if ($S5MaxUnits -gt 0 -and $S5MaxUnits -lt 2000) { throw 'The paid role needs the planned 2000 step.' }
+    $paidSpecRel = if ($S5PaidRecruitment -eq 'Reload') { 'tools/selftest/s5_paid_recruitment_reload.txt' } else { 'tools/selftest/s5_paid_recruitment_purchase.txt' }
+    $paidSpecPath = Join-Path $repo $paidSpecRel
+    if (-not (Test-Path -LiteralPath $paidSpecPath -PathType Leaf)) { throw "Paid recruitment spec missing: $paidSpecRel" }
+    $paidSpecSha = Get-FileSha256 $paidSpecPath
+    if ($paidSpecSha -cnotmatch '\A[0-9a-f]{64}\z') { throw "Paid recruitment spec digest unavailable: $paidSpecRel" }
+    $scenarioArgsText += " -byz-s5-paid-recruitment $paidSpecSha"
+}
 if (-not $PluginBuild) { $PluginBuild = Join-Path $repo 'runtime\selftest\bin\Release\net481' }
 if (-not $EvidenceRoot) { $EvidenceRoot = Join-Path $repo '_work\selftest' }
 if (-not $LockTool) { $LockTool = Join-Path $repo 'tools\game_install\install_lock.py' }
@@ -426,6 +442,35 @@ function Write-Verdict {
     $savesBefore = if (Test-Path -LiteralPath (Join-Path $before 'saves.txt')) { (Get-Content -LiteralPath (Join-Path $before 'saves.txt') -Raw).TrimEnd("`r", "`n") } else { $null }
     $resultSnapshot = Read-DriverResult $result
     $driverDone = $resultSnapshot.Complete
+    if ($ctx.Contains('PaidRecruitmentSpecSha') -and $ctx.PaidRecruitmentSpecSha -and $driverDone -and -not $ctx.MemoryFloor) {
+        try {
+            $path = Join-Path $runDir 's5-paid-recruitment-result.json'
+            $file = Get-Item -LiteralPath $path
+            if ($file.Length -lt 1 -or $file.Length -gt 16384) { throw 'Paid recruitment witness length is invalid.' }
+            $witness = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -AsHashtable
+            $wantedReload = $ctx.PaidRecruitment -eq 'Reload'
+            if ($witness.schema -cne 'byz-s5-paid-recruitment/1' -or $witness.run -cne $ctx.RunId -or
+                $witness.spec_sha256 -cne $ctx.PaidRecruitmentSpecSha -or $witness.purchase_passed -isnot [bool] -or
+                -not $witness.purchase_passed -or $witness.reload_requested -isnot [bool] -or
+                $witness.reload_requested -ne $wantedReload -or ($wantedReload -and
+                    ($witness.reload_passed -isnot [bool] -or -not $witness.reload_passed))) {
+                throw 'Paid recruitment witness did not prove the exact requested role.'
+            }
+            $checks = @('S5 genuine paid Varangian recruitment and custom identity under pressure')
+            if ($wantedReload) { $checks += 'S5 native reload preserved paid Varangian and custom origin identities' }
+            $sha = Get-FileSha256 $path
+            foreach ($check in $checks) {
+                $escaped = [regex]::Escape($check)
+                $lines = @($resultSnapshot.Lines | Where-Object { $_ -cmatch "^(?:PASS|FAIL|SKIP) ${escaped}:" })
+                if ($lines.Count -ne 1 -or -not $lines[0].StartsWith("PASS ${check}:", [StringComparison]::Ordinal) -or
+                    -not $lines[0].EndsWith(" (witness sha256 $sha)", [StringComparison]::Ordinal)) {
+                    throw "Expected exactly one matching paid role check and witness digest: $check"
+                }
+            }
+            Add-RunnerLine 'PASS' 'S5 paid recruitment witness' "requested role $($ctx.PaidRecruitment), sha256 $sha"
+        }
+        catch { Add-RunnerLine 'FAIL' 'S5 paid recruitment witness' $_.Exception.Message }
+    }
 
     if (-not $ctx.Installed) { Add-RunnerLine 'NOTE' "the run stopped before the test plugin was installed: nothing was installed or launched ($($ctx.EndReason))" }
     if ($ctx.Recovery) { Add-RunnerLine 'NOTE' "finished by -Recover $(Get-Date -Format o) (the runner had stopped at phase '$($ctx.RecoveredFromPhase)'; window end $(if ($script:windowEndUtc) { $script:windowEndUtc.ToString('o') } else { 'from the exit listing' }))" }
@@ -554,6 +599,7 @@ function New-Context([string]$run, [string]$runId) {
     return [ordered]@{
         Schema = 'byz-selftest-runner/1'; RunId = $runId; Run = $run; Scenario = $Scenario; StallMs = $StallMs; Session = $Session
         GraphicsStartup = [bool]$GraphicsStartup; LaunchMode = $(if ($GraphicsStartup) { 'G0-private-desktop-graphics-startup' } else { 'batch' }); LaunchArguments = $null; PrivateDesktop = $null
+        PaidRecruitment = $S5PaidRecruitment; PaidRecruitmentSpecSha = $paidSpecSha
         S2CadenceObserver = [bool]$S2CadenceObserver; S2CadenceRun = $(if ($S2CadenceObserver) { $runId } else { $null })
         S1DdsBodyPreflight = [bool]$S1DdsBodyPreflight; S1DdsBodyRun = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
         S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
@@ -750,6 +796,17 @@ if ($Scenario -eq 'S5') {
     $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits)
     Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }), -S5ExtremeTroops $([bool]$S5ExtremeTroops); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
+if ($paidSpecRel) {
+    $st = Test-InputCommitted $repo $paidSpecRel
+    Pre 'S5 paid recruitment spec committed' $st.Ok "$($st.Detail); admitted sha256 $paidSpecSha"
+    try {
+        $s5PaidPlan = Read-JsonFile (Join-Path $repo 'tools/selftest/s5_stress_plan.json')
+        $stepOk = 2000 -in $s5PaidPlan['steps']
+        $reloadOk = $S5PaidRecruitment -ne 'Reload' -or 2000 -in $s5PaidPlan['save_load_after_steps']
+        Pre 'S5 paid recruitment step and stock reload' ($stepOk -and $reloadOk) "stock 2000 step $stepOk; selected $S5PaidRecruitment role and native reload schedule $reloadOk"
+    }
+    catch { Pre 'S5 paid recruitment step and stock reload' $false $_.Exception.Message }
+}
 foreach ($in in $runInputs) {
     $full = Join-Path $repo $in.Rel
     $st = Test-InputCommitted $repo $in.Rel
@@ -871,6 +928,17 @@ try {
     if ($Scenario -eq 'S5') {
         Add-RunInput 'tools/selftest/s5_stress_plan.json' 's5-stress-plan.json' 'S5 refuses to start' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run }
         if (-not (Test-Path -LiteralPath (Join-Path $run 's5-stress-plan.json'))) { throw 'The S5 stress plan was not copied.' }
+        if ($paidSpecRel) {
+            Add-RunInput $paidSpecRel 's5-paid-recruitment.txt' 'paid role refuses without the pinned spec' {
+                $target = Join-Path $run 's5-paid-recruitment.txt'
+                Copy-Item -LiteralPath (Join-Path $repo $paidSpecRel) -Destination $target
+                Get-FileSha256 $target
+            }
+            $copiedSpec = Join-Path $run 's5-paid-recruitment.txt'
+            if (-not (Test-Path -LiteralPath $copiedSpec -PathType Leaf) -or (Get-FileSha256 $copiedSpec) -cne $paidSpecSha) {
+                throw 'The copied S5 paid recruitment role does not match its admitted digest.'
+            }
+        }
     }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
     if ($S3PrepareOnly -or $S3StorageSnapshot) {
