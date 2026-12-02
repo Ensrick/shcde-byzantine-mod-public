@@ -273,6 +273,16 @@ bootstrap pair must also agree. A backup cannot certify itself. This deliberate
 refusal protects existing saves and user work; the CLI's existing required
 arguments and new-receipt rollback stay unchanged.
 
+A release that requires CombatAudio and APIShared together may add
+`--combat-audio-bundle <dir> --combat-audio-sha256 <trusted-manifest-digest>`
+to the existing install command. The directory contains the authenticated ABI
+`new-files.json` and the two exact source files beside it. The manifest must name
+the current hashes of the existing CombatAudio DLL and `info.json`. The updater
+validates the package and companion before writing and holds one install lock
+across their shared transaction. The normal rollback command uses the combined
+receipt to verify and restore both domains from their original files. The same
+release admission and silent launch requirements apply.
+
 The focused `tools/dependencies/test_update_apishared.py` fixture executes the
 actual updater and shared filesystem transaction with controlled game, Git,
 lock and ABI boundaries. It covers partial writes, completed renames that throw,
