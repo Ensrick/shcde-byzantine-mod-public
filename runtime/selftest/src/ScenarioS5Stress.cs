@@ -1502,8 +1502,13 @@ namespace ByzantineSelfTest
                 _orderList.AddRange(_harness.Keys.Where(g => c.IdByGlobal.ContainsKey(g)).OrderBy(g => _harness[g].Owner).ThenBy(g => g));
                 _enemyTargets.Clear();
                 if (attack)
-                    foreach (int p in _players)
-                        _enemyTargets[p] = _harness.Where(kv => kv.Value.Owner == p && c.IdByGlobal.ContainsKey(kv.Key)).OrderBy(kv => kv.Key).Select(kv => c.IdByGlobal[kv.Key]).ToList();
+                {
+                    // Reuse the live order list, already sorted by recorded owner and then global ID.
+                    foreach (int p in _players) _enemyTargets[p] = new List<int>();
+                    foreach (uint global in _orderList)
+                        if (_enemyTargets.TryGetValue(_harness[global].Owner, out List<int> targets))
+                            targets.Add(c.IdByGlobal[global]);
+                }
                 StartWindow(attack ? "battle-orders" : "move-orders", now);
             }
             int refusedLimit = MaxRefusalsPerPhase;

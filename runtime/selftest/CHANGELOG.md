@@ -6,6 +6,11 @@
 - Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
 - Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
 
+## 0.1.28 S5 battle order preparation (2026-12-02)
+
+- Reuse the sorted live order list to prepare each owner group before the existing battle commands. The captured native slot order and next-opponent target selection are preserved.
+- Twelve paired managed two-wave fixtures preserved the selected targets and reduced setup allocations by 42 to 56 percent. The largest cases were synthetic and do not establish a live unit ceiling.
+
 ## 0.1.27 S5 save and reload identity comparison (2026-12-02)
 
 - Size the two unit identity dictionaries from the captured snapshot lengths. Existing verdicts, callback order, diagnostics and role admission remain the same.
