@@ -19,6 +19,25 @@ Frozen identities:
   withdrawal projection and restoration manifest; neither is a new historical
   installation receipt.
 
+## Archived startup measurements
+
+Use the offline reader with two closed G0 collector runs. It writes a JSON
+report to stdout.
+
+    python -B runtime/cataphract-test/benchmark/read_startup_pair.py startup-pair.json
+
+The manifest contains first and second run objects. Each has a summary
+(MEASUREMENT.json), identity (process-identity.json), state (run-state.json),
+and csv (memory.csv) pin. Each pin contains path, bytes, and sha256.
+Paths may be absolute or relative to the manifest. An optional closure pin
+verifies the retained independent receipt.
+
+The report gives exact 100 ns launch-intent and process-creation polling bounds,
+sampled pre-menu memory, and separate whole-run peaks. Polling bounds describe
+when the menu row appeared in the log. An ordered pair with differing cache
+or action coverage cannot establish a format speedup. The
+[November 3 observations](../NATIVE_TEST_REPORT.md) describe the original pair.
+
 ## Preparation and later dispatch
 
 The coordinator's default writes only small metadata to a fresh owned `_work`
