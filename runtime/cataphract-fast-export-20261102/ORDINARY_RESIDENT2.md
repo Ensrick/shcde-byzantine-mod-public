@@ -137,6 +137,19 @@ source/evidence map: `ordinary-depth14-tight3-source-1/SOURCE_MAP.json`, SHA256
 These CPU/tiny lifecycle observations do not qualify native renderer fit, pixels
 or the full-unit 45-minute target.
 
+The original-entry source-witness successor pairs the adapter's existing
+`before-construction` and `after-construction` stages around its real constructor
+and initial image bookend. Only the redundant outer original-arm precheck is
+skipped, keeping exactly eight real input bookends. Default, keeper and current
+paths retain their previous pairing; the source witness and eight-bookend limit
+are unchanged. The prior bounded run failed before the original constructor on
+a newly imported decoder, then closed its owned processes and restored the
+restrictive HOLD. This is not an OOM or renderer-fit observation. Its causal
+regression runs the old production entry RED, then 24 adapter controls GREEN with
+the real source/input guards and explicit scene/renderer/reference doubles;
+constructor growth is sealed and late growth/changed bytes still refuse. Actual
+native correction remains pending fresh committed-source readiness.
+
 The additive diagnostic cohort passed 147 focused CPU controls: 102 shared binding,
 23 shared actor and 22 returned-field adapter checks. The frozen evidence index is
 `ordinary-diagnostic-integration-1/INTEGRATED_SOURCE_MAP.json`, SHA256

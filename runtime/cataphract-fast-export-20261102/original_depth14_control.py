@@ -227,7 +227,7 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
         originalCacheAdapter='frozen-all-tiles-clean-cache-v1', qualityCredit=False)
     report['original_depth14'] = state
     try:
-        check('before_original_constructor'); verify_sources('before_original_constructor')
+        check('before_original_constructor'); verify_sources('before-construction')
         extra, unused = shadow_catalog()
         cap = capture_type(item, native_scratch, extra=extra, mask_mode='native', **prepared)
         identity = lambda: (bpy.data.filepath, tuple((s.name, s.as_pointer()) for s in bpy.data.scenes))
@@ -236,6 +236,7 @@ def run_original(item, prepared, native_scratch, np, bpy, cycles, out, *, check,
         state['imageBefore'] = images.begin_bookend()
         need(not state['imageBefore']['unknown_graphs'] and state['imageBefore']['graph_inventory']['inventory_complete'],
              'Complete original image graph guard')
+        verify_sources('after-construction')
         check('before_original_snapshot'); cap.snapshot(0)
         group = tuple(key for key in cap.cases if not key.startswith('shadow_'))
         need(len(group) == 74 and group[:14] == GROUP, 'Actual frozen original full inventory/group order')

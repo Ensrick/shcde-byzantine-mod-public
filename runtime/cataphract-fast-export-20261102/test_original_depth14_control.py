@@ -5,13 +5,22 @@ stand-ins. No TiledCapture, HybridCapture, Blender, native session, scene, Job o
 parent-retirement implementation is executed or qualified by these controls.
 """
 from functools import partial
+import argparse
+import ast
+import builtins
+from contextlib import nullcontext, redirect_stderr
+from copy import deepcopy
 import importlib.util
 import json
 import hashlib
+import io
 import os
 from pathlib import Path
 import sys
+import tempfile
+from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -30,7 +39,7 @@ def load(name, path):
     return module
 
 
-control = load('actual_original_depth14_control', HERE / 'original_depth14_control.py')
+control = load('actual_original_depth14_control', Path(os.environ.get('CAT_DEPTH14_CONTROL_PATH',str(HERE / 'original_depth14_control.py'))))
 original = load('actual_frozen_packer', R / 'art/cataphract/production/full_variants_20261028/layer_packet.py')
 current = load('actual_current_packer', R / 'runtime/cataphract-fast-export-20261102/native_packet.py')
 decode = load('actual_qualified_decoder', R / 'runtime/cataphract-fast-export-20261102/native_packet_read.py').decode
@@ -38,6 +47,133 @@ selected = partial(current.encode, original_facing_groups=True, compression_leve
 
 
 class ReturnControls(unittest.TestCase):
+    def source_lifecycle(self, *, late=None):
+        """Real adapter/callback/witness/input bookends; explicit native boundaries.
+
+        Source discovery returns declared pin observations, constructor/Scene,
+        image/reference/GPU/metadata operations are controlled stand-ins. Batch
+        returns the existing synthetic fields through REAL packer/return decode.
+        Nothing here constructs Blender, a native engine, Job or Git process.
+        """
+        source=R/'runtime/cataphract-fast-export-20261102'
+        action_path=source/'action_export.py';tree=ast.parse(action_path.read_bytes())
+        nodes=[next(n for n in tree.body if isinstance(n,kind) and n.name==name)
+               for kind,name in ((ast.FunctionDef,'need'),(ast.ClassDef,'ExecutedHelperWitness'))]
+        scope={};exec(compile(ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[])),str(action_path),'exec'),scope)
+        def row(raw):return dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+        initial={'action_export.py':row(action_path.read_bytes())}
+        witness=scope['ExecutedHelperWitness'](deepcopy(initial));actual=deepcopy(initial)
+        actor_path=Path(os.environ.get('CAT_DEPTH14_ACTOR_PATH',str(HERE/'actor_same_film_probe.py')))
+        actor=ast.parse(actor_path.read_bytes());main=next(n for n in actor.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+        callback=next(n for n in main.body if isinstance(n,ast.FunctionDef) and n.name=='verify_sources')
+        def before_call(node):
+            return any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='verify_sources'
+                and n.args and isinstance(n.args[0],ast.Constant) and n.args[0].value=='before-construction'
+                for n in ast.walk(node))
+        body=next(n for n in main.body if isinstance(n,ast.Try)).body
+        outer=[n for n in body if before_call(n)]
+        self.assertEqual(len(outer),1,'One real outer construction-bookend statement')
+        E=load('source_witness_actual_execution_inputs',source/'execution_inputs.py')
+        events=[];report={'cleanup_errors':[]};observed={};token=object()
+        with tempfile.TemporaryDirectory(prefix='original-source-witness-',dir=os.environ['TEMP']) as temporary:
+            root=Path(temporary).resolve();payload=b'{"owned":"execution-bookend"}\n'
+            (root/'input.json').write_bytes(payload)
+            with patch.object(E,'INPUTS',(E.Input('input.json'),)):
+                execution=E.ExecutionInputs(root,'f'*40,'lance_walk',blob_reader=lambda *a:payload)
+            callback_scope=dict(execution=execution,ROOT=root,args=NS(source_ref='f'*40),pins=witness.pins,
+                pin_sources=lambda *a,**kw:deepcopy(actual),executed=witness,Path=Path,sys=sys)
+            exec(compile(ast.fix_missing_locations(ast.Module(body=[callback],type_ignores=[])),str(actor_path),'exec'),callback_scope)
+            verified=callback_scope['verify_sources']
+            def verify(where):
+                events.append(('source',where));return verified(where)
+            # Execute the actual actor statement, including its original-only
+            # conditional. This accounts for its real bookend population.
+            outer_scope=dict(args=NS(depth_arm='original'),verify_sources=verify)
+            exec(compile(ast.fix_missing_locations(ast.Module(body=outer,type_ignores=[])),str(actor_path),'exec'),outer_scope)
+            events.append('outer-complete')
+            controls=self
+            class Capture:
+                def __init__(self,*a,**kw):
+                    events.append('constructor');actual['constructor_helper.py']=row(b'controlled constructor helper')
+                    self.phase=None;self.images=NS(keys={})
+                    self.s=NS(cycles=NS(samples=64,seed=0,use_animated_seed=False,use_adaptive_sampling=False,use_denoising=False),view_layers=[token])
+                    self.cam=NS(cam=NS(matrix_world=np.eye(4)),right=(1,0,0),up=(0,1,0),d=(0,0,-1),W=512,H=512,ppm=1.)
+                    self.cases=dict.fromkeys((*control.GROUP,*('other_'+str(i) for i in range(60))))
+                def snapshot(self,phase):
+                    controls.assertTrue(witness.constructed,'Actual source witness must seal BEFORE snapshot')
+                    events.append('snapshot');self.phase=phase
+                def batch(self,group,face):
+                    controls.assertTrue(witness.constructed);events.append('batch')
+                    returned,_=controls.original_return();return returned
+                def verify(self):events.append('capture-verify');return {'preserved':True}
+            class Images:
+                def __init__(self,*a,**kw):pass
+                def begin_bookend(self):return dict(unknown_graphs=[],graph_inventory={'inventory_complete':True})
+                def finish_bookend(self):return {'preserved':True}
+            cache=NS(LowMemoryCapture=Capture,frozen=NS(TiledCapture=Capture))
+            staged=NS(efficient=NS(speed_capture=NS(cache=cache)))
+            bpy=NS(data=NS(filepath='owned-scene',scenes=[],images=[],materials=[]),
+                   context=NS(scene=token,temp_override=lambda **kw:nullcontext()))
+            def check(where):
+                events.append(('check',where))
+                if where=='before_O':
+                    if late=='helper':actual['late_helper.py']=row(b'forbidden late helper')
+                    elif late=='bytes':actual['action_export.py']=row(b'changed existing source bytes')
+            imported=builtins.__import__
+            def importing(name,*a,**kw):
+                if name=='native_packet_read':
+                    controls.assertIn('outer-complete',events)
+                    actual['native_packet_read.py']=row((source/'native_packet_read.py').read_bytes())
+                    events.append('decoder-import')
+                return imported(name,*a,**kw)
+            def close_getter(**kw):events.append('getter-close');return {'closed':True,'method_restored':True}
+            modules={'actor_same_film_probe':NS(wait_gpu_entry=lambda *a:None),'hybrid_batch':NS(staged=staged),
+                'image_residency':NS(ImageResidency=Images),'assembly_probe':NS(shadow_catalog=lambda:({},None)),
+                'native_packet_read':NS(decode=decode)}
+            try:
+                with patch.dict(sys.modules,modules),patch.object(builtins,'__import__',importing),\
+                     patch.object(control,'_reference',return_value={'explicit_reference_boundary':True}),redirect_stderr(io.StringIO()):
+                    observed['state']=control.run_original({}, {}, root, np, bpy, None, root,check=check,
+                        verify_sources=verify,reference=NS(frozen_sources=lambda recipe:None),recipe={},
+                        metadata=None,progress=None,stage=lambda *a,**kw:None,gpu_check=lambda:None,
+                        report=report,target_getters=NS(close=close_getter))
+            except BaseException as error:observed['error']=error
+            # Match the real actor's final callback after original's own final
+            # source guard. Preserve any earlier error while auditing this call.
+            try:verify('final-close')
+            except BaseException as error:observed['finalError']=error
+            observed.update(events=events,report=report,witness=witness,execution=execution)
+            return observed
+
+    def test_23_constructor_source_growth_is_authenticated_then_sealed(self):
+        observed=self.source_lifecycle()
+        if 'error' in observed:raise observed['error']
+        if 'finalError' in observed:raise observed['finalError']
+        state=observed['state'];events=observed['events']
+        self.assertTrue(observed['witness'].constructed)
+        self.assertEqual([e[1] for e in events if isinstance(e,tuple) and e[0]=='source'],
+            ['before-construction','after-construction','before_O','after_O','before_O2','after_O2','original_final_source','final-close'])
+        self.assertEqual(len(observed['execution']._bookends),8)
+        with self.assertRaisesRegex(RuntimeError,'bookend population exceeded'):
+            observed['execution'].verify('ninth-bookend-must-refuse')
+        self.assertLess(events.index(('source','after-construction')),events.index('snapshot'))
+        self.assertEqual(events.count('batch'),2);self.assertEqual(state['actual_bpy_jobs'],2)
+        self.assertEqual([r['label'] for r in state['rows']],['O','O2'])
+        self.assertTrue(state['numeric_observation_complete']);self.assertFalse(state['qualityCredit'])
+        self.assertTrue(state['worker_retirement_required']);self.assertFalse(state['cleanup']['complete'])
+
+    def test_24_late_helper_or_existing_source_change_refuses_before_films_and_preserves_retirement(self):
+        for late,message in (('helper','set changed after construction'),('bytes','bytes changed or disappeared')):
+            with self.subTest(late=late):
+                observed=self.source_lifecycle(late=late)
+                self.assertIn('error',observed);self.assertRegex(str(observed['error']),message)
+                self.assertTrue(observed['witness'].constructed)
+                self.assertNotIn('batch',observed['events']);self.assertIn('getter-close',observed['events'])
+                state=observed['report']['original_depth14']
+                self.assertFalse(state['numeric_observation_complete']);self.assertEqual(state['actual_bpy_jobs'],0)
+                self.assertTrue(state['worker_retirement_required']);self.assertTrue(state['cleanup']['pendingProcessExit'])
+                self.assertFalse(state['cleanup']['complete']);self.assertIsNone(state['cleanup']['remaining_owned_resources'])
+
     def fields(self, depth_bits=1105778700):
         rgba = np.zeros((5, 6, 4), np.float32)
         rgba[1:4, 1:5] = (.125, .25, .5, 1)
@@ -224,12 +360,17 @@ class ReturnControls(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls)
-    # Fixed twenty-two registered cases protect this finite diagnostic recipe from
+    parser=argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument('--case',choices=('test_23_constructor_source_growth_is_authenticated_then_sealed',))
+    args=parser.parse_args()
+    suite=(unittest.TestSuite([ReturnControls(args.case)]) if args.case else
+           unittest.defaultTestLoader.loadTestsFromTestCase(ReturnControls))
+    expected=1 if args.case else 24
+    # Fixed registered cases protect this finite diagnostic recipe from
     # a vacuous zero-test success. This is fixture admission, not a public API count.
-    if suite.countTestCases() != 22: raise SystemExit('Expected22 finite return controls')
+    if suite.countTestCases() != expected: raise SystemExit('Unexpected finite return-control population')
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     print(json.dumps(dict(testsRun=result.testsRun, failed=len(result.failures)+len(result.errors),
         actualProductionPackersAndDecoder=True, nativeFilmMethodsExecuted=False,
         retirementOrEngineQualified=False)))
-    raise SystemExit(0 if result.wasSuccessful() and result.testsRun == 22 else 1)
+    raise SystemExit(0 if result.wasSuccessful() and result.testsRun == expected else 1)

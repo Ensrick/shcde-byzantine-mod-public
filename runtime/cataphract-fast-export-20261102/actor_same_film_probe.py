@@ -587,7 +587,8 @@ def main(argv=None):
         devices=DeviceScope(bpy,tiny=False);selection=devices.apply();active=[d for d in selection['devices']if d['use']]
         need(len(active)==1 and active[0]['type']=='OPTIX'and active[0]['name']=='NVIDIA GeForce RTX 3080 Ti','One fixed OptiX3080Ti required')
         result['gpu_selection']=selection
-        verify_sources('before-construction');check('before_constructor');constructing=True
+        if args.depth_arm!='original':verify_sources('before-construction')
+        check('before_constructor');constructing=True
         from catalogue_slice_probe import gpu_entry_check,parse_native_log
         if args.depth_arm=='original':
             constructing=False
