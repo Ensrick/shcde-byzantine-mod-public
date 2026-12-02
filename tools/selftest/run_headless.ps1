@@ -103,6 +103,7 @@ param(
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
+    [switch]$S5ExtrasTrial,        # exact Issue 71 D: first-500 profile isolation
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
@@ -137,6 +138,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'RunnerLib.ps1')
+. (Join-Path $PSScriptRoot 'S5ExtrasTrial.ps1')
 
 # A detached child (-Detach) gets its parameters and its run folder from the parent's JSON.
 $runFromParent = $null
@@ -148,6 +150,11 @@ if ($DetachedArgs) {
 
 if ($S5ExtremeTroops -and ($Recover -or $Scenario -ne 'S5' -or $GraphicsStartup)) {
     throw '-S5ExtremeTroops permits only batch scenario S5 without -GraphicsStartup or -Recover.'
+}
+if ($S5ExtrasTrial -and ($Recover -or $Scenario -ne 'S5' -or $S5Opponents -ne 2 -or
+        $S5MaxUnits -ne 500 -or -not $S5ExtremeTroops -or $GraphicsStartup -or
+        $AllowUncommittedBuild -or $AllowUncommittedInputs -or $HashAllowlist.Count -ne 0)) {
+    throw '-S5ExtrasTrial requires the exact committed, windowless S5 first-500 role.'
 }
 if ($S3PrepareOnly -and $S3StorageSnapshot) { throw '-S3PrepareOnly and -S3StorageSnapshot are mutually exclusive.' }
 if (($S3PrepareOnly -or $S3StorageSnapshot) -and ($Recover -or $Scenario -ne 'S0' -or $GraphicsStartup -or $AllowUncommittedBuild -or $AllowUncommittedInputs)) {
@@ -201,6 +208,10 @@ if ($runnerLockFixture) {
     $runnerLockPath = $runnerLockFixture
 }
 $runnerLock = $null
+$s5ExtrasScope = Get-S5ExtrasScope $GamePath $runnerLockFixture
+if ($S5ExtrasTrial -and ($null -eq $s5ExtrasScope -or ($s5ExtrasScope.Fixture -and -not $DryRun))) {
+    throw '-S5ExtrasTrial requires the exact D rig. A temporary fixture can dry-run or recover only.'
+}
 $gib = 1GB
 
 # Zones of the game folder (relative to the game root, '/' separators).
@@ -312,6 +323,8 @@ function Invoke-Afterwards {
     $userBackup = Join-Path $before 'userdata'
     $userData = Get-UserDataDir
     try {
+        $ordinaryRestored = $null -ne $ctx.S5ExtrasTrial -and $ctx.S5ExtrasTrial.NativeRestoreComplete -eq $true
+        if (-not $ordinaryRestored) {
         if ($ctx.Launched) {
             Invoke-Step "keep the run's LogOutput.log and abi-guard.txt" {
                 foreach ($f in @('LogOutput.log', 'abi-guard.txt')) { $src = Join-Path $bepinex $f; if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $runDir $f) -Force } }
@@ -394,6 +407,26 @@ function Invoke-Afterwards {
             $ctx.ListCount = (& $nonHash $l0).Count
             $ctx.Verified = $true
         } }
+        }
+        if ($null -ne $ctx.S5ExtrasTrial -and $ctx.S5ExtrasTrial.Closure -eq 'pending') {
+            Invoke-Step 'restore exact S5 extras profile' {
+                if ($ctx.S5ExtrasTrial.NativeRestoreComplete -ne $true) {
+                    if ($ctx.StepsSkipped.Count -gt 0 -or $ctx.StepFailures.Count -gt 0 -or
+                        ($ctx.Installed -and (-not $ctx.Verified -or $ctx.HashDiff.Count -ne 0 -or $ctx.ListDiff.Count -ne 0)) -or
+                        (@($ctx.RestoreActions | Where-Object { -not $_.Ok }).Count -ne 0)) {
+                        throw 'Ordinary restore or verification is still unresolved. The exact addon park remains pending.'
+                    }
+                    # This must survive a crash after any addon has returned to the
+                    # original rig. The old trial baseline no longer applies then.
+                    $ctx.S5ExtrasTrial.NativeRestoreComplete = $true
+                    try { Save-State 's5-extras-native-restored' }
+                    catch { $ctx.S5ExtrasTrial.NativeRestoreComplete = $false; throw }
+                }
+                $ctx.S5ExtrasTrial.Closure = Invoke-S5ExtrasTrialFileOperation 'recover' $s5ExtrasScope $ctx $runnerLock
+                Save-State 's5-extras-files-closed'
+                Lock-Record "S5 extras transaction $($ctx.RunId) $($ctx.S5ExtrasTrial.Closure) after ordinary game restore"
+            }
+        }
         if ($ctx.StepsSkipped.Count) {
             $left = "restore steps not run: $($ctx.StepsSkipped -join '; ')$(if (Test-Path -LiteralPath $testPlugin) { "; the test plugin is STILL INSTALLED at $testPlugin (inert without the run's flags and environment)" })"
             try { Lock-Record "self-test run $($ctx.RunId) restores STOPPED: a Stronghold process (PID $($ctx.ForeignAtRestore)) appeared; $left. Finish with run_headless.ps1 -Recover $runDir once that game is closed" } catch { }
@@ -411,7 +444,7 @@ function Invoke-Afterwards {
             }
         }
         catch { $ctx.LockReleaseDetail = "release threw: $($_.Exception.Message)"; Say $ctx.LockReleaseDetail }
-        try { Save-State $(if ($ctx.StepsSkipped.Count) { 'restore-stopped' } elseif ($ctx.LockReleased) { 'released' } else { 'release-failed' }) } catch { Say "state not saved: $($_.Exception.Message)" }
+        try { Save-State $(if ($null -ne $ctx.S5ExtrasTrial -and $ctx.S5ExtrasTrial.Closure -eq 'pending') { 's5-extras-restore-pending' } elseif ($ctx.StepsSkipped.Count) { 'restore-stopped' } elseif ($ctx.LockReleased) { 'released' } else { 'release-failed' }) } catch { Say "state not saved: $($_.Exception.Message)" }
     }
 }
 
@@ -464,6 +497,9 @@ function Write-Verdict {
         Add-RunnerLine $(if ($null -ne $savesBefore -and $savesNow -eq $savesBefore) { 'PASS' } else { 'FAIL' }) 'The game''s Saves folder is untouched' 'files listed before and after (name, size, time)'
     }
     if ($ctx.Token) { Add-RunnerLine $(if ($ctx.LockReleased) { 'PASS' } else { 'FAIL' }) 'Install lock released' "$($ctx.LockReleaseDetail)" }
+    if ($null -ne $ctx.S5ExtrasTrial) {
+        Add-RunnerLine $(if ($ctx.S5ExtrasTrial.Closure -eq 'pending') { 'FAIL' } else { 'PASS' }) 'Exact S5 extras profile closure' "$($ctx.S5ExtrasTrial.Closure); plan sha256 $($ctx.S5ExtrasTrial.PlanSha256); parked state $($ctx.S5ExtrasTrial.ParkName)"
+    }
     # BepInEx load order: the run must boot the author's plugin order (the harness adds itself, nothing moves).
     $authorLog = Join-Path $before 'files\BepInEx\LogOutput.log'
     $runLogOut = Join-Path $runDir 'LogOutput.log'
@@ -542,7 +578,8 @@ function Write-Verdict {
     $head = Get-OverallVerdict @($ctx.Runner) $driver $haveResult ([string]$ctx.MemoryFloor)
     $overall = @("OVERALL $head") + $ctx.Runner + @('', '--- driver (result.txt) ---') + $driver
     Set-Content -LiteralPath (Join-Path $runDir 'overall.txt') -Value $overall -Encoding utf8
-    $done = $ctx.StepsSkipped.Count -eq 0 -and (-not $ctx.Token -or $ctx.LockReleased) -and -not (Test-Path -LiteralPath $testPlugin)
+    $done = $ctx.StepsSkipped.Count -eq 0 -and (-not $ctx.Token -or $ctx.LockReleased) -and -not (Test-Path -LiteralPath $testPlugin) -and
+        ($null -eq $ctx.S5ExtrasTrial -or $ctx.S5ExtrasTrial.Closure -ne 'pending')
     Save-State $(if ($done) { 'done' } else { $ctx.Phase })
     Say "OVERALL $head"
     Say "Evidence: $runDir"
@@ -559,6 +596,7 @@ function New-Context([string]$run, [string]$runId) {
         S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
         S3PrepareOnly = [bool]$S3PrepareOnly; S3PrepareRun = $(if ($S3PrepareOnly) { $runId } else { $null })
         S3StorageSnapshot = [bool]$S3StorageSnapshot; S3StorageSnapshotRun = $(if ($S3StorageSnapshot) { $runId } else { $null })
+        S5ExtrasTrial = $null
         LockSession = "$Session ($runId)"; Token = $null; LockReleased = $false; LockReleaseDetail = ''
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
@@ -595,6 +633,16 @@ if ($Recover) {
     if ($foreign.Count) { $refuse += "a Stronghold process is running (PID $(($foreign | ForEach-Object Id) -join ', ')): close it first; nothing is touched while it runs" }
     $lock = if (Test-Path -LiteralPath $lockFile) { Get-Content -LiteralPath $lockFile -Raw | ConvertFrom-Json } else { $null }
     if ($lock -and $lock.session -ne $ctx.LockSession) { $refuse += "the install lock is held by another session: $($lock.session) since $($lock.since)" }
+    if ($null -ne $ctx.S5ExtrasTrial) {
+        try {
+            if ([IO.Path]::GetFullPath([string]$state['Run']) -ine $runDir) { throw 'Stored S5 extras run path changed' }
+            $extrasPackage = Get-S5ExtrasPackage $s5ExtrasScope
+            Assert-S5ExtrasTrialState $s5ExtrasScope $extrasPackage $ctx
+            Assert-S5ExtrasLegacyIdle $s5ExtrasScope
+            if ($lock -and -not (Test-S5ExtrasInstallLease $ctx $lock)) { throw 'Exact S5 extras install token is foreign' }
+        }
+        catch { $refuse += $_.Exception.Message }
+    }
     if (-not $refuse.Count) {
         $runnerLock = Enter-RunnerLock $runnerLockPath ([ordered]@{ role = 'recover'; scenario = $Scenario; gamePath = $GamePath; evidenceRoot = $EvidenceRoot; run = $runDir }) $runDir
         if (-not $runnerLock.Ok) { $refuse += $runnerLock.Detail }
@@ -606,14 +654,59 @@ if ($Recover) {
     $ctx.RunnerPid = $PID
     $ctx.RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
     # A previous partial recovery's outside list is rebuilt from scratch (the steps are idempotent).
-    $ctx.Outside = @(); $ctx.OutsideRels = @(); $ctx.RestoreActions = @(); $ctx.StepsDone = @(); $ctx.StepFailures = @(); $ctx.StepsSkipped = @()
+    if ($null -ne $ctx.S5ExtrasTrial -and $ctx.S5ExtrasTrial.NativeRestoreComplete -eq $true) {
+        $ctx.StepsDone = @($ctx.StepsDone | Where-Object { $_ -ne 'restore exact S5 extras profile' })
+        $ctx.StepFailures = @($ctx.StepFailures | Where-Object { $_ -notlike 'restore exact S5 extras profile:*' })
+        $ctx.StepsSkipped = @($ctx.StepsSkipped | Where-Object { $_ -ne 'restore exact S5 extras profile' })
+    }
+    else {
+        $ctx.Outside = @(); $ctx.OutsideRels = @(); $ctx.RestoreActions = @(); $ctx.StepsDone = @(); $ctx.StepFailures = @(); $ctx.StepsSkipped = @()
+    }
+    if ($null -ne $ctx.S5ExtrasTrial) {
+        # Re-read after taking the real machine handle. Stale-lease renewal is
+        # limited to the known dead runner's exact previous install token.
+        try {
+            if (Get-ForeignGames) { throw 'A Stronghold process appeared during extras recovery' }
+            Assert-S5ExtrasLegacyIdle $s5ExtrasScope
+            $lock = Read-JsonFile $lockFile
+            if ($lock) {
+                if (-not (Test-S5ExtrasInstallLease $ctx $lock)) { throw 'Exact S5 extras recovery lease changed' }
+                $ctx.Token = [string]$lock.token
+                if ((ConvertTo-UtcDate $lock.expires) -le [datetime]::UtcNow) {
+                    $null = & py -3 -I $LockTool release --game $GamePath --token $ctx.Token 2>&1
+                    if ($LASTEXITCODE -ne 0) { throw 'Prior exact S5 extras lease could not be released' }
+                    $lock = $null
+                }
+            }
+        }
+        catch {
+            Write-Host "REFUSED -Recover: $($_.Exception.Message)"
+            Exit-RunnerLock $runnerLock
+            exit 3
+        }
+    }
     if (-not $lock) {
         $ctx.LockSession = "$Session ($($ctx.RunId) recovery)"
-        $lockOut = @(& py -3 -I $LockTool acquire --game $GamePath --session $ctx.LockSession --purpose "Recovery of Byzantine self-test run $($ctx.RunId) (runner PID $PID; state $runDir\run-state.json)" --minutes 20 2>&1 | ForEach-Object { "$_" })
-        if ($LASTEXITCODE -ne 0) { Write-Host "Install lock not acquired: $($lockOut -join ' ')"; exit 3 }
+        $purpose = "Recovery of Byzantine self-test run $($ctx.RunId) (runner PID $PID; state $runDir\run-state.json)"
+        if ($null -ne $ctx.S5ExtrasTrial) {
+            $ctx.LockSession = "$($ctx.Session) ($($ctx.RunId) S5 extras recovery $([guid]::NewGuid().ToString('N')))"
+            $ctx.Token = $null
+            $ctx.S5ExtrasTrial.RecoveryAcquire = [ordered]@{ RunId = $ctx.RunId; Session = $ctx.LockSession; Purpose = $purpose }
+            Save-State 's5-extras-recovery-acquiring'
+        }
+        $lockOut = @(& py -3 -I $LockTool acquire --game $GamePath --session $ctx.LockSession --purpose $purpose --minutes 20 2>&1 | ForEach-Object { "$_" })
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Install lock not acquired: $($lockOut -join ' ')"
+            if ($null -ne $ctx.S5ExtrasTrial) { Exit-RunnerLock $runnerLock }
+            exit 3
+        }
         $ctx.Token = $lockOut[$lockOut.Count - 1].Trim()
     }
     $ctx.LockReleased = $false
+    if ($null -ne $ctx.S5ExtrasTrial) {
+        $ctx.S5ExtrasTrial.RecoveryAcquire = $null
+        Save-State 's5-extras-recovering'
+    }
     Say "Recovering run $($ctx.RunId) from phase '$($ctx.Phase)' (runner PID $($ctx.RunnerPid) is gone)"
     Lock-Record "recovery of self-test run $($ctx.RunId) started (its runner stopped at phase '$($ctx.Phase)')"
     # Without an exit listing, the game's lifetime ends at the dead runner's last sign of life plus its 15 s
@@ -659,6 +752,22 @@ if ('HiddenDesktopProcess' -as [type]) {
 $active = Read-JsonFile $activeFile
 $recoverHint = if ($active -and $active['phase'] -ne 'done') { " (run $($active['run']) stopped at phase '$($active['phase'])': pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover `"$($active['run'])`")" } else { '' }
 Pre 'No unfinished earlier run' (-not ($active -and $active['phase'] -ne 'done')) $(if ($recoverHint) { "unfinished$recoverHint" } else { "$activeFile$(if ($active) { ": last run $($active['run']) done" } else { ': none recorded' })" })
+if ($null -ne $s5ExtrasScope) {
+    Pre 'No pending D rig HOLD' (-not (Test-Path -LiteralPath $s5ExtrasScope.Hold)) "$($s5ExtrasScope.Hold)"
+}
+if ($S5ExtrasTrial) {
+    try {
+        $extrasPackage = Get-S5ExtrasPackage $s5ExtrasScope
+        Assert-S5ExtrasLegacyIdle $s5ExtrasScope
+        foreach ($name in @('S5ExtrasTrial.ps1','s5_extras_trial.py','s5_extras_trial_files.py','s5_extras_trial_plan.json')) {
+            if (-not $s5ExtrasScope.Fixture -and -not (Test-InputCommitted $repo "tools/selftest/$name").Ok) {
+                throw "Extras package input is not committed: $name"
+            }
+        }
+        Pre 'Sealed S5 extras profile package' $true "plan sha256 $($extrasPackage.PlanSha256)"
+    }
+    catch { Pre 'Sealed S5 extras profile package' $false $_.Exception.Message }
+}
 $gameProcs = @(Get-Process -Name $processName -ErrorAction SilentlyContinue)
 Pre 'Game not running' ($gameProcs.Count -eq 0) $(if ($gameProcs.Count) { "running: PID $(($gameProcs | ForEach-Object Id) -join ', ') (the author may be playing; never touched)" } else { 'no Stronghold process' })
 Pre 'Steam running' ([bool](Get-Process -Name steam -ErrorAction SilentlyContinue)) 'the runner never starts Steam'
@@ -727,6 +836,12 @@ if ($buildOk) {
         $r = Read-AbiCheckResult $o $LASTEXITCODE
         Pre 'Harness DLL links against the installed SE and game (AbiCheck --plugin)' $r.Ok $r.Line
     }
+}
+if ($S5ExtrasTrial) {
+    $exactPlan = Join-Path $repo 'tools/selftest/s5_stress_plan.json'
+    $exactFirst500 = $pluginSha -ceq 'b8820a1691899008f4e254901c1ee2bd787d924bdda5fcce389df61fd03a1733' -and
+        (Test-Path -LiteralPath $exactPlan) -and (Get-FileSha256 $exactPlan) -ceq '6437315cdd985eafd3c99e41f09454112168e66b5b9c288be55fa429b9109cbf'
+    Pre 'Exact previously bound first-500 S5 workload' $exactFirst500 'Pinned harness DLL and stock stress plan'
 }
 if (Test-Path -LiteralPath $bindingCheckDll) {
     $o = @($(if ($buildOk) { & dotnet $bindingCheckDll $GamePath --harness $pluginDll 2>&1 } else { & dotnet $bindingCheckDll $GamePath 2>&1 }) | ForEach-Object { "$_" })
@@ -819,6 +934,7 @@ if ($Detach) {
     $params['S3PrepareOnly'] = [bool]$S3PrepareOnly
     $params['S3StorageSnapshot'] = [bool]$S3StorageSnapshot
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
+    $params['S5ExtrasTrial'] = [bool]$S5ExtrasTrial
     $argsFile = Join-Path $runDir 'detach-args.json'
     Save-JsonAtomic $argsFile ([ordered]@{ Run = $runDir; Params = $params; ParentPid = $PID; At = (Get-Date).ToString('o') })
     $pwsh = (Get-Process -Id $PID).Path
@@ -901,6 +1017,21 @@ $game = $null
 $userData = Get-UserDataDir
 try {
     if (Get-ForeignGames) { throw 'The game started while the lock was being taken; nothing was touched.' }
+    if ($S5ExtrasTrial) {
+        $ctx.S5ExtrasTrial = New-S5ExtrasTrialState $s5ExtrasScope $extrasPackage $runId
+        Save-State 's5-extras-arming'
+        $null = Invoke-S5ExtrasTrialFileOperation 'apply' $s5ExtrasScope $ctx $runnerLock
+        Save-State 's5-extras-active'
+        Lock-Record "exact S5 extras profile $runId active before the runner before-state"
+        $candidateAbi = @(& dotnet $AbiCheckDll --game $GamePath --native 2>&1 | ForEach-Object { "$_" })
+        $abi = Read-AbiCheckResult $candidateAbi $LASTEXITCODE
+        if (-not $abi.Ok) { throw "Trial native ABI failed: $($abi.Line)" }
+        $candidateBindings = @(& dotnet $bindingCheckDll $GamePath --harness $pluginDll 2>&1 | ForEach-Object { "$_" })
+        $bindingExit = $LASTEXITCODE
+        Set-Content -LiteralPath (Join-Path $run 's5-extras-bindings.txt') -Value $candidateBindings -Encoding utf8
+        if ($bindingExit -ne 0) { throw "Trial binding check failed. See s5-extras-bindings.txt ($bindingExit)" }
+        $ctx.Inputs += "S5 extras profile under the normal runner lock; candidate native ABI: $($abi.Line)"
+    }
 
     # ---- before-state (nothing installed yet)
     Say 'Hashing BepInEx\plugins and BepInEx\config, listing the game folder ...'

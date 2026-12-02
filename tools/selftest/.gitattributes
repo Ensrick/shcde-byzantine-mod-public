@@ -1,0 +1,7 @@
+# Match the byte-exact Issue 71 runner fixture on every normal checkout.
+/.gitattributes text eol=lf
+/run_headless.ps1 text eol=crlf
+/S5ExtrasTrial.ps1 text eol=lf
+/s5_extras_trial.py text eol=lf
+/s5_extras_trial_files.py text eol=lf
+/s5_extras_trial_plan.json -text
