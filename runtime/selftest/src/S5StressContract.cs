@@ -846,9 +846,9 @@ namespace ByzantineSelfTest
             Func<S5UnitKey, string> explainExtra, Func<S5UnitKey, S5UnitKey, string> explainChanged)
         {
             var c = new S5Conservation { Before = before.Count, After = after.Count, Unexplained = 0 };
-            var b = new Dictionary<uint, S5UnitKey>();
+            var b = new Dictionary<uint, S5UnitKey>(before.Count);
             foreach (var k in before) b[k.Global] = k;
-            var a = new Dictionary<uint, S5UnitKey>();
+            var a = new Dictionary<uint, S5UnitKey>(after.Count);
             foreach (var k in after) a[k.Global] = k;
             void Note(string reason, string text)
             {
@@ -875,9 +875,9 @@ namespace ByzantineSelfTest
         public static S5Conservation Compare(IList<S5UnitKey> before, IList<S5UnitKey> after, int deathsBetween)
         {
             var c = new S5Conservation { Before = before.Count, After = after.Count };
-            var b = new Dictionary<uint, S5UnitKey>();
+            var b = new Dictionary<uint, S5UnitKey>(before.Count);
             foreach (var k in before) b[k.Global] = k;
-            var a = new Dictionary<uint, S5UnitKey>();
+            var a = new Dictionary<uint, S5UnitKey>(after.Count);
             foreach (var k in after) a[k.Global] = k;
             foreach (var kv in b)
             {

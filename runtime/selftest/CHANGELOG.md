@@ -6,6 +6,11 @@
 - Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
 - Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
 
+## 0.1.27 S5 save and reload identity comparison (2026-12-02)
+
+- Size the two unit identity dictionaries from the captured snapshot lengths. Existing verdicts, callback order, diagnostics and role admission remain the same.
+- The managed fixture preserved exact outputs and reduced per-comparison allocations by 56 to 70 percent across 500 to 10,000 synthetic records.
+
 ## 0.1.26 S5 paid recruitment provider compatibility (2026-12-02)
 
 - Admit the exact reviewed Script Extender 2.14.6 and official 2.15.0 provider cohorts for the opt-in S5 paid Garrison probe. The binder checks the loaded provider identities, paired RedBird and KillSwitch identities, and R3. Mixed or unknown assemblies fail before placement or purchase.
