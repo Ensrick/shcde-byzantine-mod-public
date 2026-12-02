@@ -382,7 +382,7 @@ class PilotSupervisor:
             and set(authority.workers) == {ADAPTIVE_EXPORT_WORKER} and worker == ADAPTIVE_EXPORT_WORKER
             and self.budget == 6*GIB and self.resident == (4 if original_groups else 3)*GIB and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log)
-        film_resident, film_scope = 3*GIB, 'legacy-absent'
+        film_resident, film_scope, film_budget = 3*GIB, 'legacy-absent', 6*GIB
         guardian=getattr(self,'ordinary_guardian',None)
         diagnostic=guardian is not None and guardian.profile.diagnostic
         if 'ordinaryDiagnosticOwner' in hold and not diagnostic:
@@ -399,11 +399,12 @@ class PilotSupervisor:
                 film_resident = (3 if film_scope == 8 else 4)*GIB
         if diagnostic:
             guardian.profile.validate_hold(hold,guardian.scope,ROOT)
-            film_resident=4*GIB
+            film_resident=guardian.profile.resident_bytes
+            film_budget=guardian.profile.limits['innerJobBytes']
             film_scope=('ordinary-diagnostic',guardian.profile.name,guardian.arm)
         same_film = (authority.profile.schema == 'cat-adaptive-same-film-control-work-envelope/1'
             and set(authority.workers) == {ADAPTIVE_SAME_FILM_WORKER} and worker == ADAPTIVE_SAME_FILM_WORKER
-            and self.budget == 6*GIB and self.resident == film_resident and self.timeout == 300
+            and self.budget == film_budget and self.resident == film_resident and self.timeout == 300
             and self.blender_threads == 2 and authority.worker_runtime == 'blender' and self.cycles_allocation_log
             and self.bank_capability is None and 'residentWindow' not in hold
             and hold.get('cyclesConcurrentStatesFactor') == '0.25')

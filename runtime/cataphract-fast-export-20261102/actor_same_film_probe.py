@@ -135,6 +135,23 @@ def record_gpu_entry_deferral(error,result):
     return clean_defer
 
 
+def memory_budget(hold, *, keeper14=False, depth_arm=None):
+    """One explicit ordinary depth preset; default/keeper retain their limits.
+
+    Private commitment limits and the conservative resident estimate are distinct.
+    The immutable profile is loaded only for the already-selected depth diagnostic,
+    preserving the default worker's existing source domain and budget.
+    """
+    if depth_arm is None:
+        need('ordinaryMemoryPreset' not in hold,
+            'Default/keeper worker cannot inherit the tight-memory preset')
+        return JOB,RESIDENT
+    need(not keeper14,'Tight memory cannot mix diagnostic selectors')
+    from ordinary_profiles import memory_profile_for_actor
+    profile=memory_profile_for_actor(hold,depth_arm=depth_arm)
+    return (JOB,RESIDENT) if profile is None else (profile.limits['innerJobBytes'],profile.resident_bytes)
+
+
 def authorize(*, keeper14=False, depth_arm=None):
     need(depth_arm in (None,'original','current') and not (keeper14 and depth_arm is not None),
         'One explicit diagnostic selection required')
@@ -176,7 +193,8 @@ def authorize(*, keeper14=False, depth_arm=None):
     need(type(hold.get('cyclesConcurrentStatesFactor'))is str and hold['cyclesConcurrentStatesFactor']=='0.25'
         and os.environ.get('CYCLES_CONCURRENT_STATES_FACTOR')=='0.25', 'Exact child-only quarter-state factor required')
     need(Path(__file__).resolve()==ROOT/WORKER, 'Published exact same-film worker required')
-    env.validate_pilot(budget=JOB,resident=RESIDENT,timeout=SECONDS,worker=WORKER,
+    job_budget,resident_estimate=memory_budget(hold,keeper14=keeper14,depth_arm=depth_arm)
+    env.validate_pilot(budget=job_budget,resident=resident_estimate,timeout=SECONDS,worker=WORKER,
         worker_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),blender_threads=2,
         cycles_allocation_log=True,bank_capability=None)
     authorize_metadata_reference(hold,ORACLE)
@@ -458,6 +476,7 @@ def main(argv=None):
     args=parse(argv if argv is not None else sys.argv[sys.argv.index('--')+1:]);authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)
     from material_probe import await_start
     await_start(args.start_token);authority=authorize(keeper14=args.keeper14,depth_arm=args.depth_arm)
+    job_budget,resident_estimate=memory_budget(authority,keeper14=args.keeper14,depth_arm=args.depth_arm)
     began=time.monotonic()
     if argv is None:
         split=sys.argv.index('--')
@@ -467,8 +486,8 @@ def main(argv=None):
     from pressure_gate import PressureGate
     gate=PressureGate.from_start(args.start_token)
     from catalogue_thread_role import Cpu1ToGpu2Role
-    role=Cpu1ToGpu2Role.from_start_token(args.start_token,max_job_bytes=JOB)
-    need(role.check_runtime()['job_limit_bytes']==JOB,'Exact6GiB assigned Job required')
+    role=Cpu1ToGpu2Role.from_start_token(args.start_token,max_job_bytes=job_budget)
+    need(role.check_runtime()['job_limit_bytes']==job_budget,'Exact selected assigned Job required')
     from shield_frozen_render import validate_output,DeviceScope
     from output_census import FreshOutputCensus,OutputLimits
     from hybrid_batch_probe import pin_sources,source_paths,current_memory_sampler,StageLog
@@ -495,6 +514,9 @@ def main(argv=None):
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
         capture_scratch=dict(path=str(native_scratch),compatibility_root=str(native_scratch.parent),
             cli_scratch=str(scratch),same_output_census=True))
+    if 'ordinaryMemoryPreset' in authority:
+        result['ordinary_memory_preset']=authority['ordinaryMemoryPreset']
+        result['memory_budget']=dict(jobBytes=job_budget,residentEstimateBytes=resident_estimate)
     if args.keeper14:result['keeper14_reference']=dict(authority['keeper14Reference'])
     if args.depth_arm is not None:
         result.update(depth_arm=args.depth_arm,original_depth14_reference=dict(authority['originalDepth14Reference']))
@@ -532,7 +554,7 @@ def main(argv=None):
         from persistent_join import fields
         from hybrid_probe import shader_signature
         result['preloaded_film_helpers']=preload_film_helpers()
-        sample,startup=current_memory_sampler(max_job_bytes=JOB);need(startup['currentJob']['jobMemoryLimit']==JOB,'Actual Job differs')
+        sample,startup=current_memory_sampler(max_job_bytes=job_budget);need(startup['currentJob']['jobMemoryLimit']==job_budget,'Actual Job differs')
         from gpu_safety_probe import allocation_unit
         unit=allocation_unit(out);limits=OutputLimits(768,OUTPUT_BUDGET,LOG_BUDGET,True)
         census=FreshOutputCensus(out,scratch,unit,limits)

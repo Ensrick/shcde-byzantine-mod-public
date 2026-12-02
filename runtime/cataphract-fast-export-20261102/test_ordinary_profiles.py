@@ -31,6 +31,58 @@ import ordinary_resident_lease as L
 
 
 class Descriptors(unittest.TestCase):
+    def test_tight3_named_preset_preserves_standard_defaults_and_exact_film_contract(self):
+        tight=P.ORIGINAL_DEPTH14_TIGHT3
+        self.assertIs(P.profile_for_cli('--ordinary-original-depth14-tight3'),tight)
+        self.assertIs(P.profile_for_scope(dict(schema='cat-ordinary-original-depth14-tight3-scope/1',
+            selection=tight.selection)),tight)
+        self.assertTrue(tight.tight_memory)
+        self.assertEqual(tight.selection['memoryPreset'],'tight3')
+        self.assertEqual(tight.arms,('original','current'))
+        self.assertEqual(tight.qualification,P.ORIGINAL_DEPTH14.qualification)
+        self.assertEqual(tight.films,P.ORIGINAL_DEPTH14.films)
+        expected=dict(L.LIMITS,innerJobBytes=11*2**28,outerJobBytes=3*2**30,
+            outerProcessBytes=11*2**28,startupPhysicalBytes=31*2**28,startupCommitBytes=29*2**28)
+        self.assertEqual(tight.limits,expected)
+        self.assertEqual(tight.resident_bytes,7*2**29)
+        changed=tight.limits;changed['outerJobBytes']=6*2**30
+        self.assertEqual(tight.limits,expected)
+        for profile in (P.RESIDENT2,P.KEEPER14,P.ORIGINAL_DEPTH14):
+            with self.subTest(profile=profile.name):
+                self.assertFalse(profile.tight_memory)
+                self.assertEqual(profile.limits,L.LIMITS)
+        self.assertFalse(tight.qualification['qualityCredit'])
+        self.assertFalse(tight.qualification['fullPhase'])
+
+    def test_tight3_actual_job_validators_require_selected_caps_and_unchanged_ownership_flags(self):
+        tight=P.ORIGINAL_DEPTH14_TIGHT3
+        inner=dict(limitBytes=11*2**28,flags=0x2230,affinity=0x5000,priorityClass=0x4000)
+        outer=dict(capBytes=3*2**30,processCapBytes=11*2**28,flags=0x2330,affinity=0x5000,priority=0x4000)
+        L.inner_limits(inner,limits=tight.limits);L.outer_limits(outer,limits=tight.limits)
+        for validator,row,key,value in ((L.inner_limits,inner,'limitBytes',6*2**30),
+                (L.outer_limits,outer,'capBytes',15*2**29),
+                (L.outer_limits,outer,'processCapBytes',6*2**30),
+                (L.inner_limits,inner,'flags',0x2a30),(L.outer_limits,outer,'flags',0x2b30),
+                (L.inner_limits,inner,'affinity',3),(L.outer_limits,outer,'priority',0x20)):
+            with self.subTest(key=key,value=value),self.assertRaises(RuntimeError):
+                validator({**row,key:value},limits=tight.limits)
+        with self.assertRaises(RuntimeError):L.inner_limits(inner)
+        with self.assertRaises(RuntimeError):L.outer_limits(outer)
+
+    def test_tight3_actual_host_admission_is_separate_from_unchanged_live_floor(self):
+        tight=P.ORIGINAL_DEPTH14_TIGHT3
+        for admission,physical,commit in ((True,31*2**28,29*2**28),(False,4*2**30,4*2**30)):
+            row=dict(measuredAt=10.,querySeconds=.1,osProcessCount=120,
+                availablePhysical=physical,processAvailableCommit=commit,systemAvailableCommit=commit)
+            with patch.object(O.time,'perf_counter',return_value=10.):
+                self.assertIs(O.host(NS(sample=lambda owned:row),admission=admission,limits=tight.limits),row)
+                for key in ('availablePhysical','processAvailableCommit','systemAvailableCommit'):
+                    changed={**row,key:row[key]-1}
+                    with self.subTest(admission=admission,key=key),self.assertRaises(RuntimeError):
+                        O.host(NS(sample=lambda owned:changed),admission=admission,limits=tight.limits)
+                if admission:
+                    with self.assertRaises(RuntimeError):O.host(NS(sample=lambda owned:row),admission=True)
+
     def test_real_worker_control_exports_share_the_actual_closed_contract(self):
         for path,profile in ((ARGS.depth_control,P.ORIGINAL_DEPTH14),(ARGS.keeper_control,P.KEEPER14)):
             name='control_contract_'+profile.name.replace('-','_')
@@ -70,13 +122,55 @@ class Descriptors(unittest.TestCase):
 
     def hold(self,profile):
         root=Path('C:/exact-repository')
-        scope=dict(schema=profile.scope_schema,selection=profile.selection,sourceRef='f'*40,owner={'pinned':'owner'})
+        scope=dict(schema=profile.scope_schema,selection=profile.selection,sourceRef='f'*40,
+                   owner={'schema':profile.owner_schema,'pinned':'owner'})
         selected='keeper14' if profile is P.KEEPER14 else 'originalDepth14'
         hold=dict(ordinaryDiagnosticOwner=scope['owner'],qualificationScope=profile.qualification,
                   sameFilmScope=profile.films,cyclesConcurrentStatesFactor='0.25')
         hold[selected]=True
         hold[selected+'Reference']=dict(path=str(root/P.REFERENCE_RELATIVE),bytes=P.REFERENCE_BYTES,sha256=P.REFERENCE_SHA)
+        if profile.tight_memory:
+            scope.update(limits=profile.limits,memoryPreset=profile.memory_preset)
+            hold['ordinaryMemoryPreset']=profile.memory_preset
         return root,scope,hold
+
+    def test_tight3_scope_and_hold_must_both_bind_the_exact_closed_memory_record(self):
+        tight=P.ORIGINAL_DEPTH14_TIGHT3;root,scope,hold=self.hold(tight)
+        tight.validate_hold(hold,scope,root)
+        for owner,key in ((scope,'memoryPreset'),(hold,'ordinaryMemoryPreset')):
+            saved=owner.pop(key)
+            with self.subTest(missing=key),self.assertRaises(RuntimeError):tight.validate_hold(hold,scope,root)
+            owner[key]=saved
+            owner[key]={**saved,'extra':True}
+            with self.subTest(unknown=key),self.assertRaises(RuntimeError):tight.validate_hold(hold,scope,root)
+            owner[key]=saved
+        for profile in (P.KEEPER14,P.ORIGINAL_DEPTH14):
+            standard_root,standard_scope,standard_hold=self.hold(profile)
+            standard_hold['ordinaryMemoryPreset']=tight.memory_preset
+            with self.subTest(profile=profile.name),self.assertRaises(RuntimeError):
+                profile.validate_hold(standard_hold,standard_scope,standard_root)
+
+    def test_actor_memory_selector_requires_explicit_tight_marker_and_exact_depth_arm(self):
+        self.assertIsNone(P.memory_profile_for_actor({},depth_arm='original'))
+        tight=P.ORIGINAL_DEPTH14_TIGHT3;_,_,hold=self.hold(tight)
+        for arm in ('original','current'):
+            self.assertIs(P.memory_profile_for_actor(hold,depth_arm=arm),tight)
+        for arm in (None,'single','unknown'):
+            with self.subTest(arm=arm),self.assertRaises(RuntimeError):P.memory_profile_for_actor(hold,depth_arm=arm)
+        for owner in (None,{},dict(schema='cat-ordinary-resident-owner/1')):
+            changed=deepcopy(hold);changed['ordinaryDiagnosticOwner']=owner
+            with self.subTest(owner=owner),self.assertRaises(RuntimeError):
+                P.memory_profile_for_actor(changed,depth_arm='original')
+        changed=deepcopy(hold);changed['ordinaryMemoryPreset']={**tight.memory_preset,'extra':True}
+        with self.assertRaises(RuntimeError):P.memory_profile_for_actor(changed,depth_arm='original')
+        for key,value in (('outerJobBytes',float(3*2**30)),('startupPhysicalBytes',True),
+                          ('innerJobBytes',6*2**30)):
+            changed=deepcopy(hold);changed['ordinaryMemoryPreset']['limits'][key]=value
+            with self.subTest(budget=key,value=value),self.assertRaises(RuntimeError):
+                P.memory_profile_for_actor(changed,depth_arm='original')
+        for key,value in (('keeper14',True),('residentWindow',{}),('rawFloatWitness',{})):
+            with self.subTest(mixed=key),self.assertRaises(RuntimeError):
+                P.memory_profile_for_actor({**hold,key:value},depth_arm='original')
 
     def test_named_diagnostic_holds_refuse_mixed_raw_resident_and_quality_scope(self):
         for profile in (P.KEEPER14,P.ORIGINAL_DEPTH14):
@@ -164,10 +258,10 @@ class Descriptors(unittest.TestCase):
 
 
 class Sequence(unittest.TestCase):
-    def run_sequence(self,*,fail_first=False,exhaust=False):
+    def run_sequence(self,*,fail_first=False,exhaust=False,profile=None,oom=False):
         temporary=tempfile.TemporaryDirectory(prefix='ordinary-sequence-');self.addCleanup(temporary.cleanup)
         root=Path(temporary.name).resolve();run=root/'run';clock=NS(now=100.)
-        owner=object.__new__(O.OrdinaryResidentOwner);owner.profile=P.ORIGINAL_DEPTH14
+        owner=object.__new__(O.OrdinaryResidentOwner);owner.profile=profile or P.ORIGINAL_DEPTH14
         owner.run=run;owner.scope_pin={'fixture':'scope'}
         owner.scope=dict(sourceRef='f'*40,executables=[])
         owner.paths={}
@@ -176,7 +270,8 @@ class Sequence(unittest.TestCase):
             owner.paths[arm+'Out']=pilot/'numeric';owner.paths[arm+'Scratch']=pilot/'scratch'
         owner.paths['python']=Path(sys.executable)
         events=[];owner.source_check=lambda:events.append('source');owner.allocation=lambda:0
-        job=NS(record=dict(closeAttempted=False),usage=lambda:dict(capBytes=15*2**29,processCapBytes=6*2**30,
+        limits=owner.profile.limits
+        job=NS(record=dict(closeAttempted=False),usage=lambda:dict(capBytes=limits['outerJobBytes'],processCapBytes=limits['outerProcessBytes'],
             flags=0x2330,affinity=0x5000,priority=0x4000))
         def close():events.append('job-close');job.record['closeAttempted']=True
         job.close=close
@@ -196,19 +291,23 @@ class Sequence(unittest.TestCase):
             def wait_after_original_close(self):events.append('cancel-wait');return dict(complete=True)
         def arm(api,actual_job,watchdog,members,began,result,name,worker_deadline):
             self.assertIs(actual_job,job);events.append(('arm',name,worker_deadline))
+            if oom:raise MemoryError('controlled tight3 memory cap failure')
             if fail_first:raise RuntimeError('first arm refusal')
             target=owner.profile.arm_paths(owner.paths,name)['out'].parent
             target.mkdir(parents=True);(target/'SUPERVISION.json').write_text('{}')
             clock.now+=301 if exhaust else 20
             return dict(exactTerminalFixture=True)
         owner._run_arm=arm
+        def create_job(api,selected):
+            events.append(('job-limits',selected.job_bytes,selected.process_bytes,selected.cpu_count))
+            return job
         with patch.object(O.time,'perf_counter',side_effect=lambda:clock.now),patch.object(O.native,'Native',return_value=api),\
-             patch.object(O.native,'OwnedRunJob',return_value=job),patch.object(O,'host',return_value={}),\
+             patch.object(O.native,'OwnedRunJob',side_effect=create_job),patch.object(O,'host',return_value={}),\
              patch.object(O,'fresh_gpu',return_value=dict(freeMiB=8192)),patch.object(O.shutil,'disk_usage',return_value=NS(free=1000*2**30)),\
              patch.object(O.safety,'OwnedJobCancellation',Cancellation),patch.object(O.safety,'ProgressWatchdog',Watchdog),\
              patch.object(O,'RetainedOuterMembers',Members):
-            if fail_first or exhaust:
-                with self.assertRaises(RuntimeError):owner.run_once()
+            if fail_first or exhaust or oom:
+                with self.assertRaises(MemoryError if oom else RuntimeError):owner.run_once()
                 result=O.parsed((run/'RESULT.json').read_bytes())
             else:result=owner.run_once()
         return events,result
@@ -230,6 +329,39 @@ class Sequence(unittest.TestCase):
         self.assertEqual([e[1] for e in events if type(e)is tuple and e[0]=='arm'],['original'])
         self.assertLess(events.index('job-close'),events.index('cancel-wait'))
 
+    def test_tight3_actual_sequence_uses_selected_caps_and_original_aggregate_deadlines(self):
+        events,result=self.run_sequence(profile=P.ORIGINAL_DEPTH14_TIGHT3)
+        self.assertTrue(result['passed'])
+        self.assertEqual([e for e in events if type(e)is tuple and e[0]=='job-limits'],
+                         [('job-limits',3*2**30,11*2**28,2)])
+        self.assertEqual([e for e in events if type(e)is tuple and e[0]=='arm'],
+                         [('arm','original',400.),('arm','current',400.)])
+        self.assertEqual([e for e in events if type(e)is tuple and e[0]=='whole-deadline'],
+                         [('whole-deadline',460.)])
+        self.assertEqual(result['limits'],P.ORIGINAL_DEPTH14_TIGHT3.limits)
+        self.assertFalse(result['qualityVerified']);self.assertFalse(result['full45MinuteQualified'])
+
+    def test_tight3_memory_failure_closes_original_job_with_no_second_arm_or_retry(self):
+        events,result=self.run_sequence(profile=P.ORIGINAL_DEPTH14_TIGHT3,oom=True)
+        self.assertFalse(result['passed'])
+        self.assertIn('controlled tight3 memory cap failure',result['failure'])
+        self.assertEqual([e for e in events if type(e)is tuple and e[0]=='job-limits'],
+                         [('job-limits',3*2**30,11*2**28,2)])
+        self.assertEqual([e[1] for e in events if type(e)is tuple and e[0]=='arm'],['original'])
+        self.assertEqual(events.count('job-close'),1)
+        self.assertLess(events.index('job-close'),events.index('cancel-wait'))
+        self.assertTrue(result['outerJobCloseCompleted'])
+        self.assertTrue(result['cancelledRetainedRoster']['complete'])
+        self.assertFalse(result.get('qualityVerified',False))
+        self.assertFalse(result.get('full45MinuteQualified',False))
+
+    def test_tight3_aggregate_exhaustion_cannot_refresh_budget_for_second_arm(self):
+        events,result=self.run_sequence(profile=P.ORIGINAL_DEPTH14_TIGHT3,exhaust=True)
+        self.assertFalse(result['passed'])
+        self.assertEqual([e[1] for e in events if type(e)is tuple and e[0]=='arm'],['original'])
+        self.assertIn('Aggregate diagnostic worker budget',result['failure'])
+        self.assertEqual(events.count('job-close'),1)
+
     def test_aggregate_deadline_exhaustion_never_starts_second_arm(self):
         events,result=self.run_sequence(exhaust=True)
         self.assertFalse(result['passed'])
@@ -246,7 +378,7 @@ class Sequence(unittest.TestCase):
         code=compile(ast.fix_missing_locations(ast.Module(body=method.body[start:stop],type_ignores=[])),
                      str(POST/'supervise.py'),'exec')
         for profile,now,expected in ((P.RESIDENT2,100.,400.),(P.KEEPER14,120.,400.),
-                                     (P.ORIGINAL_DEPTH14,390.,400.)):
+                                     (P.ORIGINAL_DEPTH14,390.,400.),(P.ORIGINAL_DEPTH14_TIGHT3,390.,400.)):
             pilot=NS(clock=lambda:now,timeout=300,ordinary_guardian=NS(profile=profile,worker_deadline=400.))
             scope=dict(self=pilot,record={});exec(code,scope)
             self.assertEqual(pilot.deadline,expected)
@@ -280,7 +412,8 @@ class SupervisorRole(unittest.TestCase):
         hold['cyclesConcurrentStatesFactor']='0.25'
         hold['adaptiveMemory']=dict(enabled=True,policySha256=hashlib.sha256((FAST/'adaptive_memory.py').read_bytes()).hexdigest(),
             pressureGateSha256=hashlib.sha256((FAST/'pressure_gate.py').read_bytes()).hexdigest())
-        pilot=NS(worker=root/P.WORKER,budget=6*2**30,resident=(3 if profile is None and contexts==8 else 4)*2**30,
+        pilot=NS(worker=root/P.WORKER,budget=6*2**30 if profile is None else profile.limits['innerJobBytes'],
+            resident=(3 if contexts==8 else 4)*2**30 if profile is None else profile.resident_bytes,
             timeout=300,blender_threads=2,cycles_allocation_log=True,bank_capability=None,ordinary_guardian=guardian,
             args=args,physical_prestart_credit=False,raw_a0_authority=None,_adaptive_source_identity=None,_adaptive_policy=object())
         authority=NS(profile=NS(schema='cat-adaptive-same-film-control-work-envelope/1'),
@@ -302,7 +435,8 @@ class SupervisorRole(unittest.TestCase):
             self.assertTrue(pilot._adaptive_same_film);self.assertIsNone(pilot._raw_initial_request)
 
     def test_actual_named_roles_accept_only_their_exact_arm_argv(self):
-        for profile,arm in ((P.KEEPER14,'single'),(P.ORIGINAL_DEPTH14,'original'),(P.ORIGINAL_DEPTH14,'current')):
+        for profile,arm in ((P.KEEPER14,'single'),(P.ORIGINAL_DEPTH14,'original'),(P.ORIGINAL_DEPTH14,'current'),
+                            (P.ORIGINAL_DEPTH14_TIGHT3,'original'),(P.ORIGINAL_DEPTH14_TIGHT3,'current')):
             check,pilot,hold,authority=self.authority(profile,arm)
             check(pilot,hold,authority,'f'*64)
             self.assertTrue(pilot._adaptive_same_film);self.assertIsNone(pilot._raw_initial_request)
@@ -313,6 +447,14 @@ class SupervisorRole(unittest.TestCase):
         check,pilot,hold,authority=self.authority(P.KEEPER14)
         pilot.ordinary_guardian=None
         with self.assertRaisesRegex(ValueError,'retained parent lease'):check(pilot,hold,authority,'f'*64)
+
+    def test_actual_tight_supervisor_refuses_standard_or_arbitrary_caps_and_resident_estimates(self):
+        for budget,resident in ((6*2**30,7*2**29),(11*2**28,4*2**30),
+                                (3*2**30,7*2**29),(11*2**28,3*2**30)):
+            check,pilot,hold,authority=self.authority(P.ORIGINAL_DEPTH14_TIGHT3,'original')
+            pilot.budget=budget;pilot.resident=resident
+            with self.subTest(budget=budget,resident=resident),self.assertRaises(ValueError):
+                check(pilot,hold,authority,'f'*64)
 
 
 if __name__=='__main__':unittest.main(argv=[sys.argv[0]]+REST)

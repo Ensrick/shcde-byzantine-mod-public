@@ -77,6 +77,41 @@ class WindowsBoundary:
 
 
 class LeaseTests(unittest.TestCase):
+    def test_default_resident_scope_cannot_inherit_tight_memory_hold_marker(self):
+        self.hold['ordinaryMemoryPreset']=sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14_TIGHT3.memory_preset
+        with self.assertRaises(RuntimeError):LEASE.checked_scope(self.scope,self.safety)
+
+    def test_tight3_real_nominal_pilot_binding_requires_selected_inner_and_resident_budget(self):
+        # Scope authentication and native construction are separate boundaries;
+        # this executes bind_pilot on its actual nominal Supervisor type only.
+        profile=sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14_TIGHT3
+        paths=dict(python=Path(sys.executable).resolve())
+        for arm in profile.arms:
+            leaf=self.root/arm/'actor_same_film_20261201T010101Z'
+            paths[arm+'Out']=leaf/'numeric';paths[arm+'Scratch']=leaf/'scratch'
+        for arm in profile.arms:
+            for change in (None,'budget','resident','bank','argv'):
+                lease=object.__new__(LEASE.OrdinaryResidentLease)
+                lease.profile=profile;lease.arm=arm;lease._pilot=None;lease.check=lambda:None
+                lease.scope=dict(sourceRef='f'*40,paths=paths,
+                    owner=dict(supervisor=LEASE.pin(Path(supervise.__file__))))
+                selected=profile.arm_paths(paths,arm)
+                pilot=object.__new__(supervise.PilotSupervisor)
+                values=dict(bank_capability=None,raw_guardian=None,raw_a0_authority=None,
+                    _raw_initial_request=None,adaptive_memory=True,budget=11*GIB//4,
+                    resident=7*GIB//2,timeout=300,blender_threads=2,cycles_allocation_log=True,
+                    run=selected['out'].parent,worker=FAST/Path(profile.worker).name,
+                    args=profile.worker_args(selected,'f'*40,arm))
+                if change=='budget':values['budget']=6*GIB
+                if change=='resident':values['resident']=4*GIB
+                if change=='bank':values['bank_capability']=object()
+                if change=='argv':values['args']+=('--keeper14',)
+                for key,value in values.items():setattr(pilot,key,value)
+                if change is None:
+                    lease.bind_pilot(pilot);self.assertIs(lease._pilot,pilot)
+                else:
+                    with self.subTest(arm=arm,change=change),self.assertRaises(RuntimeError):lease.bind_pilot(pilot)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='ordinary-lease-')
         self.addCleanup(self.temp.cleanup)

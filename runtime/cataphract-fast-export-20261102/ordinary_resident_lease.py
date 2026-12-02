@@ -18,30 +18,30 @@ from ordinary_profiles import profile_for_scope, RESIDENT2, exact
 
 GIB=2**30
 SELECTION=dict(action='lance_walk',maxPhases=2,originalFacingGroups=True,actionReadback=True)
-LIMITS=dict(innerJobBytes=6*GIB,outerJobBytes=15*GIB//2,outerProcessBytes=6*GIB,
-    affinity=0x5000,cpuCount=2,workerSeconds=300,outerSeconds=360,
-    startupPhysicalBytes=9*GIB,startupCommitBytes=47*GIB//4,liveFloorBytes=4*GIB,
-    startupVramMiB=8192,liveVramMiB=2048,pulseSeconds=2,gpuQuerySeconds=1)
+LIMITS=RESIDENT2.limits
 
 
-def inner_limits(value):
-    need(type(value)is dict and value.get('limitBytes')==6*GIB and value.get('flags')==0x2230
+def inner_limits(value,limits=LIMITS):
+    need(type(value)is dict and value.get('limitBytes')==limits['innerJobBytes'] and value.get('flags')==0x2230
          and value.get('affinity')==0x5000 and value.get('priorityClass')==0x4000,
          'Exact ordinary inner Job limits/affinity/priority required')
 
 
-def outer_limits(value):
-    need(type(value)is dict and value.get('capBytes')==15*GIB//2 and value.get('processCapBytes')==6*GIB
+def outer_limits(value,limits=LIMITS):
+    need(type(value)is dict and value.get('capBytes')==limits['outerJobBytes'] and value.get('processCapBytes')==limits['outerProcessBytes']
          and value.get('flags')==0x2330 and value.get('affinity')==0x5000 and value.get('priority')==0x4000,
          'Exact ordinary outer no-breakaway Job limits required')
 
 
 def checked_scope(scope,safety):
     hold=safety.require_released_hold();profile=profile_for_scope(scope)
-    need(type(scope)is dict and set(scope)=={'schema','sourceRef','selection','limits','owner','paths','sourcePins','executables','committedSourcePaths'}
-         and scope['schema']==profile.scope_schema and exact(scope['selection'],profile.selection) and scope['limits']==LIMITS,
+    keys={'schema','sourceRef','selection','limits','owner','paths','sourcePins','executables','committedSourcePaths'}
+    if profile.tight_memory:keys.add('memoryPreset')
+    limits=profile.limits
+    need(type(scope)is dict and set(scope)==keys
+         and scope['schema']==profile.scope_schema and exact(scope['selection'],profile.selection) and exact(scope['limits'],limits),
          'Exact ordinary resident2 scope; no unknown role fields')
-    need(all(type(scope['limits'][key])is int for key in LIMITS), 'Exact ordinary limit scalar types required')
+    need(all(type(scope['limits'][key])is int for key in limits), 'Exact ordinary limit scalar types required')
     if not profile.diagnostic:
         need(type(scope['selection']['maxPhases'])is int and scope['selection']['originalFacingGroups']is True
              and scope['selection']['actionReadback']is True,'Exact ordinary scalar types required')
@@ -51,7 +51,7 @@ def checked_scope(scope,safety):
     if profile.diagnostic:
         profile.validate_hold(hold,scope,Path(__file__).resolve().parents[2])
     else:
-        need('ordinaryDiagnosticOwner' not in hold and 'rawFloatWitness'not in hold and 'rawFloatOwner'not in hold
+        need('ordinaryDiagnosticOwner' not in hold and 'ordinaryMemoryPreset' not in hold and 'rawFloatWitness'not in hold and 'rawFloatOwner'not in hold
              and hold.get('originalFacingGroups')is True and hold.get('actionReadback')is True
              and hold.get('residentWindow')==dict(action='lance_walk',maxPhases=2)
              and hold.get('cyclesConcurrentStatesFactor')=='0.25','Ordinary selector cannot inherit raw or alternate action policy')
@@ -73,7 +73,7 @@ def checked_scope(scope,safety):
     need(len(workers)==1,'One exact ordinary worker source pin required')
     safety.load_work_envelope(hold).validate_pilot(profile.worker,
         workers[0]['sha256'],
-        budget=6*GIB,resident=4*GIB,timeout=300,blender_threads=2,cycles_allocation_log=True,worker_runtime='blender')
+        budget=limits['innerJobBytes'],resident=profile.resident_bytes,timeout=300,blender_threads=2,cycles_allocation_log=True,worker_runtime='blender')
     for row in scope['sourcePins']:pinned(row,2*1024*1024)
     policies={}
     for key,name in (('policySha256','adaptive_memory.py'),('pressureGateSha256','pressure_gate.py')):
@@ -107,7 +107,7 @@ class OrdinaryResidentLease:
         keys={'schema','nonce','sourceRef','selection','limits','parent','controller','parentImage','controllerImage','scope'}
         if self.profile.diagnostic:keys|={'arm','workerDeadline'}
         need(set(d)==keys
-             and d['schema']==self.profile.protocol('parent') and exact(d['selection'],self.profile.selection) and d['limits']==LIMITS
+             and d['schema']==self.profile.protocol('parent') and exact(d['selection'],self.profile.selection) and exact(d['limits'],self.profile.limits)
              and d['sourceRef']==scope['sourceRef'] and type(d['nonce'])is str and len(d['nonce'])==32
              and all(c in '0123456789abcdef' for c in d['nonce']) and d['parent']['pid']==os.getppid(),
              'Exact current ordinary parent descriptor')
@@ -148,8 +148,8 @@ class OrdinaryResidentLease:
         if self.profile.diagnostic:
             need(type(pilot)is supervise.PilotSupervisor and self.scope['owner']['supervisor']==pin(supervise.__file__)
                  and self._pilot is None and cap is None and pilot.raw_guardian is None and pilot.raw_a0_authority is None
-                 and pilot._raw_initial_request is None and pilot.adaptive_memory is True and pilot.budget==6*GIB
-                 and pilot.resident==4*GIB and pilot.timeout==300 and pilot.blender_threads==2
+                 and pilot._raw_initial_request is None and pilot.adaptive_memory is True and pilot.budget==self.profile.limits['innerJobBytes']
+                 and pilot.resident==self.profile.resident_bytes and pilot.timeout==300 and pilot.blender_threads==2
                  and pilot.cycles_allocation_log is True,'Exact diagnostic pilot; no bank or Raw capability')
             paths=self.profile.arm_paths(self.scope['paths'],self.arm)
             need(pilot.run==paths['out'].parent and pilot.worker==Path(self.scope['owner']['supervisor']['path']).with_name(Path(self.profile.worker).name)
@@ -177,7 +177,7 @@ class OrdinaryResidentLease:
 
     def before_start(self,child,job):
         self.check();need(self._pilot is not None and not self.ready and self._child is None,'One ordinary preSTART handshake')
-        inner_limits(job.usage())
+        inner_limits(job.usage(),self.profile.limits)
         identity=self.api.identity(int(child._handle))
         need(identity['pid']==child.pid and self.api.member(int(child._handle),int(job.handle)), 'Exact renderer must be assigned to current inner Job')
         image=process_image(self.api,int(child._handle),self.scope['executables'][1]['path'])
@@ -196,7 +196,7 @@ class OrdinaryResidentLease:
              and admitted['ready']==ready_pin and admitted['renderer']==identity and admitted['controller']==self.identity
              and admitted['parent']==self.descriptor['parent'] and admitted['fullMembershipRetained']is True,
              'Exact ordinary independent parent admission required')
-        outer_limits(admitted['outerJob']);self.ready=True;self.pulse('preSTART',force=True)
+        outer_limits(admitted['outerJob'],self.profile.limits);self.ready=True;self.pulse('preSTART',force=True)
 
     def completed_prestart_validation(self):
         need(not self._validation_attempted,'Ordinary validation milestone is one-shot');self._validation_attempted=True
@@ -233,10 +233,10 @@ class OrdinaryResidentLease:
              and admitted['controller']==self.identity and admitted['renderer']==self._child
              and type(admitted['measuredAt'])in (int,float) and math.isfinite(admitted['measuredAt'])
              and 0<=time.perf_counter()-admitted['measuredAt']<=1
-             and admitted['gpu']['freeMiB']>=8192 and admitted['host']['availablePhysical']>=9*GIB
-             and min(admitted['host']['processAvailableCommit'],admitted['host']['systemAvailableCommit'])>=47*GIB//4,
+             and admitted['gpu']['freeMiB']>=8192 and admitted['host']['availablePhysical']>=self.profile.limits['startupPhysicalBytes']
+             and min(admitted['host']['processAvailableCommit'],admitted['host']['systemAvailableCommit'])>=self.profile.limits['startupCommitBytes'],
              'Exact fresh parent host/GPU admission required immediately before START')
-        outer_limits(admitted['outerJob'])
+        outer_limits(admitted['outerJob'],self.profile.limits)
         need(self._pilot.watchdog.heartbeat()is None,'Final ordinary START watchdog expired')
 
     def pulse(self,stage,force=False):

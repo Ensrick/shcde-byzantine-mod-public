@@ -18,6 +18,13 @@ REFERENCE_RELATIVE = ('_work/cataphract-fast-export-20261102/'
 REFERENCE_BYTES = 184255
 REFERENCE_SHA = 'cb600377d075277b44d1f91a646f9f7a128014e26ebd95ce496e233036e8f8d1'
 
+# Frozen JSON keeps each returned budget a detached value. The standard record
+# is unchanged; the one opt-in tight role is not a generic threshold interface.
+STANDARD_LIMITS_JSON = json.dumps(dict(innerJobBytes=6*GIB,outerJobBytes=15*GIB//2,outerProcessBytes=6*GIB,
+    affinity=0x5000,cpuCount=2,workerSeconds=300,outerSeconds=360,
+    startupPhysicalBytes=9*GIB,startupCommitBytes=47*GIB//4,liveFloorBytes=4*GIB,
+    startupVramMiB=8192,liveVramMiB=2048,pulseSeconds=2,gpuQuerySeconds=1),sort_keys=True,separators=(',',':'))
+
 
 def need(value, message):
     if not value:
@@ -42,6 +49,18 @@ class OrdinaryProfile:
     selection_json: str
     qualification_json: str = ''
     films_json: str = ''
+    memory_json: str = ''
+
+    @property
+    def depth14(self): return self.name in ('original-depth14', 'original-depth14-tight3')
+    @property
+    def tight_memory(self): return self.name == 'original-depth14-tight3'
+    @property
+    def memory_preset(self): return json.loads(self.memory_json) if self.memory_json else None
+    @property
+    def limits(self): return self.memory_preset['limits'] if self.tight_memory else json.loads(STANDARD_LIMITS_JSON)
+    @property
+    def resident_bytes(self): return self.memory_preset['estimatedResidentBytes'] if self.tight_memory else 4*GIB
 
     @property
     def diagnostic(self): return self.name != 'resident2'
@@ -56,7 +75,7 @@ class OrdinaryProfile:
     @property
     def worker_cli(self): return '--keeper14' if self.name == 'keeper14' else None
     @property
-    def arms(self): return ('original', 'current') if self.name == 'original-depth14' else ('single',)
+    def arms(self): return ('original', 'current') if self.depth14 else ('single',)
     @property
     def worker(self): return WORKER if self.diagnostic else 'runtime/cataphract-fast-export-20261102/action_export.py'
     @property
@@ -83,6 +102,13 @@ class OrdinaryProfile:
         """Diagnostic-only contract, called at each original scope checkpoint."""
         self.validate_selection(scope)
         need(self.diagnostic, 'Diagnostic validation cannot replace resident bank validation')
+        if self.tight_memory:
+            need(exact(scope.get('memoryPreset'), self.memory_preset)
+                 and exact(hold.get('ordinaryMemoryPreset'), self.memory_preset),
+                 'Exact explicit tight-memory record must bind Scope and HOLD')
+        else:
+            need('memoryPreset' not in scope and 'ordinaryMemoryPreset' not in hold,
+                 'Standard workload cannot inherit the opt-in tight-memory preset')
         need(not any(k.lower().startswith('raw') for k in hold)
              and all(k not in hold for k in ('ordinaryResidentOwner', 'residentWindow',
                                               'originalFacingGroups', 'actionReadback')),
@@ -102,11 +128,11 @@ class OrdinaryProfile:
         need(self.diagnostic, 'Resident argv belongs to FiniteBankCapability')
         need(arm in self.arms, 'Exact diagnostic sequence arm required')
         value = ('--source-ref', source_ref, '--out', str(paths['out']), '--scratch', str(paths['scratch']))
-        return value + ('--depth-arm', arm) if self.name == 'original-depth14' else value + (self.worker_cli,)
+        return value + ('--depth-arm', arm) if self.depth14 else value + (self.worker_cli,)
 
     def arm_paths(self, paths, arm):
         need(arm in self.arms, 'Exact workload arm required')
-        if self.name != 'original-depth14': return {key: Path(value) for key, value in paths.items()}
+        if not self.depth14: return {key: Path(value) for key, value in paths.items()}
         return dict(out=Path(paths[arm+'Out']), scratch=Path(paths[arm+'Scratch']), python=Path(paths['python']))
 
     def arm_root(self, run, arm):
@@ -177,10 +203,10 @@ class OrdinaryProfile:
              'Fresh complete EMPTY arm census required')
 
 
-def _frozen(name, selection, qualification=None, films=None):
+def _frozen(name, selection, qualification=None, films=None, *, memory=None):
     encode = lambda value: json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
     return OrdinaryProfile(name, encode(selection), '' if qualification is None else encode(qualification),
-                           '' if films is None else encode(films))
+                           '' if films is None else encode(films), '' if memory is None else encode(memory))
 
 
 RESIDENT2 = _frozen('resident2', dict(action='lance_walk', maxPhases=2, originalFacingGroups=True, actionReadback=True))
@@ -200,7 +226,37 @@ ORIGINAL_DEPTH14 = _frozen('original-depth14', dict(workload='original-depth14',
          processArms=['original','current'], sequential=True, sharedWorkerSeconds=300, sharedWholeSeconds=360))
 
 # No external descriptor registration or arbitrary strategy/code is accepted.
-PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14)
+_tight_limits = dict(json.loads(STANDARD_LIMITS_JSON), innerJobBytes=11*GIB//4,
+    outerJobBytes=3*GIB, outerProcessBytes=11*GIB//4,
+    startupPhysicalBytes=31*GIB//4, startupCommitBytes=29*GIB//4)
+ORIGINAL_DEPTH14_TIGHT3 = _frozen('original-depth14-tight3',
+    dict(workload='original-depth14', renderJobs=4, arms=['original','current'], memoryPreset='tight3'),
+    ORIGINAL_DEPTH14.qualification, ORIGINAL_DEPTH14.films,
+    memory=dict(schema='cat-ordinary-original-depth14-tight-memory/1',name='tight3',
+        limits=_tight_limits,estimatedResidentBytes=7*GIB//2))
+del _tight_limits
+PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3)
+
+
+def memory_profile_for_actor(hold, *, depth_arm=None):
+    """Select only the explicit paired diagnostic budget; never a cap knob.
+
+    No marker preserves every existing actor role. A present marker must be the
+    entire immutable record and can select only the original/current depth arms.
+    The worker still proves the assigned kernel cap and every original input.
+    """
+    need(depth_arm in (None,'original','current'), 'Known actor arm required')
+    if 'ordinaryMemoryPreset' not in hold:
+        return None
+    profile = ORIGINAL_DEPTH14_TIGHT3
+    need(depth_arm in profile.arms and hold.get('originalDepth14') is True
+         and type(hold.get('ordinaryDiagnosticOwner')) is dict
+         and hold['ordinaryDiagnosticOwner'].get('schema') == profile.owner_schema
+         and 'keeper14' not in hold and 'ordinaryResidentOwner' not in hold
+         and 'residentWindow' not in hold and not any(k.lower().startswith('raw') for k in hold)
+         and exact(hold.get('ordinaryMemoryPreset'),profile.memory_preset),
+         'One exact explicit original-depth14 tight-memory actor budget required')
+    return profile
 
 
 def profile_for_scope(scope):

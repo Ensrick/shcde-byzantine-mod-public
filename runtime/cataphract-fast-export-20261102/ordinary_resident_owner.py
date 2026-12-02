@@ -63,12 +63,12 @@ def file_pin_matches(row):
          and digest.hexdigest()==row['sha256'],'Executable changed during hash validation')
 
 
-def host(api,admission=False,owned=()):
+def host(api,admission=False,owned=(),limits=LIMITS):
     value=api.sample(owned);now=time.perf_counter()
     need(0<=now-value['measuredAt']<=1 and 0<=value['querySeconds']<=.5
          and value['osProcessCount']>=100,'Fresh complete host memory telemetry required')
-    physical=LIMITS['startupPhysicalBytes'] if admission else LIMITS['liveFloorBytes']
-    commit=LIMITS['startupCommitBytes'] if admission else LIMITS['liveFloorBytes']
+    physical=limits['startupPhysicalBytes'] if admission else limits['liveFloorBytes']
+    commit=limits['startupCommitBytes'] if admission else limits['liveFloorBytes']
     need(value['availablePhysical']>=physical and min(value['processAvailableCommit'],value['systemAvailableCommit'])>=commit,
          'Ordinary outer physical/commit headroom refused')
     return value
@@ -135,7 +135,7 @@ def controller(scope,scope_pin,descriptor):
         paths=profile.arm_paths(scope['paths'],lease.arm)
         if profile.diagnostic:
             pilot=supervise.PilotSupervisor(paths['out'].parent,HERE/Path(profile.worker).name,
-                profile.worker_args(paths,scope['sourceRef'],lease.arm),job_gib=6,resident_gib=4,
+                profile.worker_args(paths,scope['sourceRef'],lease.arm),job_gib=profile.limits['innerJobBytes']/GIB,resident_gib=profile.resident_bytes/GIB,
                 timeout=300,blender_threads=2,cycles_allocation_log=True,adaptive_memory=True,ordinary_guardian=lease,
                 pin=lambda path: batch.verify_source(path,scope['sourceRef']))
         else:
@@ -216,13 +216,13 @@ class OrdinaryResidentOwner:
         arm_root=self.profile.arm_root(self.run,arm_name)
         if arm_root!=self.run:arm_root.mkdir(parents=True);(arm_root/'temp').mkdir()
         ready=None;arm_setup_began=time.perf_counter()
-        if self.profile.diagnostic:self.source_check();host(api,admission=True);fresh_gpu(True)
+        if self.profile.diagnostic:self.source_check();host(api,admission=True,limits=self.profile.limits);fresh_gpu(True)
         argv=[str(Path(sys.executable).resolve()),'-I','-B',str(Path(__file__).resolve()),self.profile.cli,
               '--scope',self.scope_pin['path'],'--scope-sha',self.scope_pin['sha256'],'--run-root',str(arm_root),'--inner-descriptor',str(arm_root/'OWNER.json')]
         child=api.spawn_suspended(argv,arm_root,job)
         self._active_child=child
         parent=api.identity(api.api.GetCurrentProcess());image=process_image(api,api.api.GetCurrentProcess(),self.scope['executables'][0]['path'])
-        descriptor=dict(schema=self.profile.protocol('parent'),nonce=uuid.uuid4().hex,sourceRef=self.scope['sourceRef'],selection=self.profile.selection,limits=LIMITS,
+        descriptor=dict(schema=self.profile.protocol('parent'),nonce=uuid.uuid4().hex,sourceRef=self.scope['sourceRef'],selection=self.profile.selection,limits=self.profile.limits,
             parent=parent,controller=child.identity,parentImage=image,controllerImage=process_image(api,child.handle,self.scope['executables'][0]['path']),scope=self.scope_pin)
         if self.profile.diagnostic:descriptor.update(arm=arm_name,workerDeadline=worker_deadline)
         publish(arm_root/'OWNER.json',descriptor)
@@ -231,13 +231,13 @@ class OrdinaryResidentOwner:
         pulse=None;next_gpu=next_sources=0;start_admitted=False
         while child.poll()is None:
             tick=time.perf_counter();need((not self.profile.diagnostic or tick<worker_deadline) and tick-began<360 and watchdog.heartbeat()is None,'Ordinary outer deadline/watchdog expired')
-            current=members.capture();sample=host(api,owned=current)
+            current=members.capture();sample=host(api,owned=current,limits=self.profile.limits)
             for key in ('availablePhysical','processAvailableCommit','systemAvailableCommit'):
                 result['minimum_'+key]=min(result.get('minimum_'+key,sample[key]),sample[key])
             need(not (self.run/'STOP').exists() and not (arm_root/'STOP').exists(),'Owned ordinary STOP requested')
             observed={};observe_host_conflicts(windows,classifier,members,observed)
             need(observed.get('refusedCount',0)==0,'Game or unrelated renderer appeared')
-            outer_limits(job.usage())
+            outer_limits(job.usage(),self.profile.limits)
             if tick>=next_sources:self.source_check();self.allocation();next_sources=tick+1
             if tick>=next_gpu:
                 gpu=fresh_gpu();result['gpuMinimumFreeMiB']=min(result['gpuMinimumFreeMiB'],gpu['freeMiB']);next_gpu=time.perf_counter()+1
@@ -248,11 +248,11 @@ class OrdinaryResidentOwner:
                      and ready['descriptor']==pin(arm_root/'OWNER.json',16384) and ready['sourceRef']==self.scope['sourceRef']
                      and ready['selection']==self.profile.selection and ready['controller']==child.identity and ready['preSTART']is True
                      and members.contains(ready['renderer']),'Exact ordinary renderer must belong to retained outer Job')
-                inner_limits(ready['innerJob'])
+                inner_limits(ready['innerJob'],self.profile.limits)
                 proof=next(p for p in current if p.identity==ready['renderer'])
                 need(api.member(proof.handle,job.handle),'Renderer escaped current outer Job')
                 image=process_image(api,proof.handle,self.scope['executables'][1]['path']);need(image==ready['rendererImage'],'Renderer image proof differs')
-                fresh_gpu(startup=True);host(api,admission=True)
+                fresh_gpu(startup=True);host(api,admission=True,limits=self.profile.limits)
                 publish(arm_root/'OUTER_ADMITTED.json',dict(schema=self.profile.protocol('admitted'),nonce=descriptor['nonce'],
                     ready=pin(arm_root/'INNER_READY.json'),renderer=ready['renderer'],controller=child.identity,parent=parent,
                     outerJob=job.usage(),fullMembershipRetained=True))
@@ -268,7 +268,7 @@ class OrdinaryResidentOwner:
                      and type(request['sequence'])is int and request['sequence']>0 and request['sequence']==pulse.sequence
                      and type(request['measuredAt'])in (int,float) and math.isfinite(request['measuredAt'])
                      and 0<=time.perf_counter()-request['measuredAt']<=2,'Exact fresh ordinary final START request required')
-                self.source_check();gpu=fresh_gpu(startup=True);memory=host(api,admission=True)
+                self.source_check();gpu=fresh_gpu(startup=True);memory=host(api,admission=True,limits=self.profile.limits)
                 measured=min(gpu['measuredAt'],memory['measuredAt']);need(0<=time.perf_counter()-measured<=1,'Final ordinary admission samples aged')
                 publish(arm_root/'START_ADMITTED.json',dict(schema=self.profile.protocol('start-admitted'),
                     nonce=descriptor['nonce'],request=pin(arm_root/'START_REQUEST.json'),parent=parent,controller=child.identity,
@@ -297,18 +297,18 @@ class OrdinaryResidentOwner:
         process_mask,system_mask=C.c_size_t(),C.c_size_t()
         need(api.api.GetProcessAffinityMask(api.api.GetCurrentProcess(),C.byref(process_mask),C.byref(system_mask))
              and process_mask.value==0x5000 and system_mask.value&0x5000==0x5000,'Root must supply matching exact0x5000 affinity; never widen it')
-        host(api,admission=True);gpu_start=fresh_gpu(True)
+        host(api,admission=True,limits=self.profile.limits);gpu_start=fresh_gpu(True)
         forecast=self.profile.output_cap if self.profile.diagnostic else GIB
         need(shutil.disk_usage(self.run.parent).free>=100*GIB+forecast,'C100GiB plus selected output forecast required')
         self.run.mkdir();(self.run/'temp').mkdir()
         job=members=watchdog=cancellation=None;self._active_child=None
         closed=False;began=invocation_began if self.profile.diagnostic else time.perf_counter();failure=None
         worker_deadline=began+300
-        result=dict(schema=self.profile.protocol('owner-result'),selection=self.profile.selection,limits=LIMITS,
+        result=dict(schema=self.profile.protocol('owner-result'),selection=self.profile.selection,limits=self.profile.limits,
                     sourceRef=self.scope['sourceRef'],scope=self.scope_pin,passed=False,gpuStartup=gpu_start,gpuMinimumFreeMiB=gpu_start['freeMiB'])
         if self.profile.diagnostic:result.update(workloadSequence=list(self.profile.arms),arms=[])
         try:
-            job=native.OwnedRunJob(api,native.RunLimits(15*GIB//2,6*GIB,2));outer_limits(job.usage())
+            job=native.OwnedRunJob(api,native.RunLimits(self.profile.limits['outerJobBytes'],self.profile.limits['outerProcessBytes'],2));outer_limits(job.usage(),self.profile.limits)
             cancellation=safety.OwnedJobCancellation(job.close)
             watchdog=safety.ProgressWatchdog(cancellation,began+360,clock=time.perf_counter);watchdog.start()
             for arm_name in self.profile.arms:
@@ -354,7 +354,7 @@ class OrdinaryResidentOwner:
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     choices=parser.add_mutually_exclusive_group(required=True)
-    for name in ('resident2','keeper14','original-depth14'):
+    for name in ('resident2','keeper14','original-depth14','original-depth14-tight3'):
         choices.add_argument('--ordinary-'+name,action='store_const',const='--ordinary-'+name,dest='selector')
     parser.add_argument('--scope',type=Path,required=True);parser.add_argument('--scope-sha',required=True)
     parser.add_argument('--run-root',type=Path,required=True)

@@ -123,7 +123,7 @@ class HandshakeBranches(unittest.TestCase):
         members=NS(capture=lambda:events.append('fresh-complete-census') or [proof],contains=lambda value:value==identity)
         scope=dict(OWNER.__dict__,arm_root=Path('C:/fixture'),self=NS(profile=OWNER.RESIDENT2,run=Path('C:/fixture'),scope=dict(sourceRef='f'*40,executables=[{},dict(path='renderer.exe')])),
             descriptor=descriptor,child=NS(identity=controller),current=[],members=members,api=NS(member=lambda h,j:True),job=NS(handle=99,usage=lambda:{}),parent={},
-            read_regular=lambda *a:json.dumps(ready).encode(),pin=lambda *a:{'pinned':True},inner_limits=lambda row:None,
+            read_regular=lambda *a:json.dumps(ready).encode(),pin=lambda *a:{'pinned':True},inner_limits=lambda row,limits=LEASE.LIMITS:None,
             process_image=lambda *a:{'image':True},fresh_gpu=lambda startup=False:events.append(('gpu-startup',startup)),host=lambda *a,**k:events.append(('host-startup',k['admission'])),
             publish=lambda *a:events.append('admitted'),OrdinaryPulse=lambda *a:'pulse')
         exec(compile(branch('ready is None and'),str(POST/'ordinary_resident_owner.py'),'exec'),scope)

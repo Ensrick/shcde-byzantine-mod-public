@@ -30,7 +30,7 @@ a resident window, bank capability or Raw authority/tokens/counters.
   keeper comparison. It is not a resident2 export or a substitute for the paired
   original/current depth diagnostic.
 
-Both use the sole existing retained outer Job, two CPU cores, 6 GiB per process and
+The two standard diagnostics use the sole existing retained outer Job, two CPU cores, 6 GiB per process and
 7.5 GiB combined. Entry requires 9 GiB physical and 11.75 GiB commit headroom; live
 physical/commit reserve stays 4 GiB. Wait for those existing native counters before
 preparing or releasing a packet; final source/game/GPU/storage/admission checks
@@ -49,6 +49,41 @@ The shared [actor entry](actor_same_film_probe.py),
 not publish a bank, replace approved assets, certify pixels or establish the
 full-unit under-45-minute target. [Issue67](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/67)
 continues to track that work.
+
+## Tight original-depth14 preset
+
+`--ordinary-original-depth14-tight3` is a separate fixed memory preset on the
+same paired original/current engine. Its Scope uses
+`cat-ordinary-original-depth14-tight3-scope/1` and the exact selection
+`{workload: original-depth14, renderJobs: 4, arms: [original, current], memoryPreset: tight3}`.
+Scope `memoryPreset` and HOLD `ordinaryMemoryPreset` must both equal the immutable
+`cat-ordinary-original-depth14-tight-memory/1` record in
+[ordinary_profiles.py](ordinary_profiles.py). Unknown fields, changed scalar
+types, mixed/default/Raw roles or a different budget refuse.
+
+| Resource | Tight3 fixed scope |
+|---|---|
+| Inner Job / outer per-process cap | 2.75 GiB |
+| Outer Job cap | 3 GiB |
+| Conservative resident estimate | 3.5 GiB, distinct from private commitment caps |
+| Entry physical headroom | 7.75 GiB: 4 desktop + 3.5 resident estimate + 0.25 margin |
+| Entry commitment headroom | 7.25 GiB: 4 desktop + 3 outer Job + 0.25 margin |
+| Live physical / commitment floor | 4 GiB |
+
+The existing two-core affinity/BelowNormal, GPU 8192/2048 MiB, aggregate 300/360-second
+and 96+4 MiB output contracts remain unchanged. Both arms keep all four films,
+fourteen contexts, 64 samples, geometry, cosmetics, seeds, shaders and lighting. A
+memory failure closes the owned original Job, retains failure and prevents the
+next arm; it never increases caps, retries or grants quality credit. Default
+resident2, keeper14, the standard depth preset and the default three-film worker
+retain their existing budgets and source domains.
+
+A tight readiness packet must bind the newly committed source closure and exact
+profile. The existing same-film WorkEnvelope binds the actor SHA and selected
+2.75 GiB budget / 3.5 GiB resident estimate. Root/lease/Supervisor/actor independently
+check the selected actual cap. Reuse the established materialize/launch/restore
+workflow; preserve Ready9 and the original active HOLD. Source adoption is not a
+HOLD release or evidence that the renderer fits.
 
 ## Ownership and lifetime
 
@@ -87,6 +122,20 @@ Run, bank and scratch are fresh direct C: leaves in their declared work roots, c
 The scope source-pin list is bounded to 256 files / 64 MiB and is distinct from the smaller committed-source batch. This guide contains no executable release state. Preserve original assets, frozen recipes and approvals. Visual quality and the full under-45-minute workflow need their own measured acceptance.
 
 ## Verification and limits
+
+The separate tight3 candidate passed 144 focused CPU controls (115 shared
+engine/default/refusal/cleanup checks plus29 actor controls); these overlap the
+previous cohort rather than adding 144 independent graphics proofs. One fixture
+omitted its canonical sourceRef; the failure is preserved and only that fixture
+was corrected. Exact normalized-byte/AST lineage preserves these results across
+CRLF promotion. A real tiny 3 GiB/2.75 GiB Job probe touched 1 MiB, retained all members,
+proved EMPTY/terminal handles/checked close, and observed process commitment
+headroom equal to full-system headroom despite the smaller quota. Existing
+conservative minimum of process and system commitment guards remain unchanged. Frozen
+source/evidence map: `ordinary-depth14-tight3-source-1/SOURCE_MAP.json`, SHA256
+`1f622a9da1c9e334b2abc2858b11d3beb69aa86e5fe2203e57a89ffb4b018972`.
+These CPU/tiny lifecycle observations do not qualify native renderer fit, pixels
+or the full-unit 45-minute target.
 
 The additive diagnostic cohort passed 147 focused CPU controls: 102 shared binding,
 23 shared actor and 22 returned-field adapter checks. The frozen evidence index is
