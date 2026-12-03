@@ -287,8 +287,68 @@ namespace MediumControllerChecks
             Check(f.Records.SaveArchive("refuse.sav") == null && f.Host.Count("suspended") == 1, "a suspended store refuses protected saves");
         }
 
+        private static void PrivateEnvelopeReaderFloor()
+        {
+            var state = LegacyWorld();
+            byte[] legacy = state.Save();
+            byte[] shadow = state.SaveShared(state.Racks.Values);
+            var shadowEntries = new SortedDictionary<string, byte[]>(StringComparer.Ordinal)
+            {
+                [MediumArchive.SharedEntry] = shadow,
+                ["future-opaque"] = new byte[] { 7, 9, 11 }
+            };
+            var retired = new byte[32 + legacy.Length];
+            retired[0] = 42;
+            Buffer.BlockCopy(legacy, 0, retired, 32, legacy.Length);
+            var retiredEntries = new SortedDictionary<string, byte[]>(StringComparer.Ordinal)
+            {
+                [MediumArchive.Marker] = new byte[32],
+                ["retired-private-med2"] = retired
+            };
+
+            foreach (var entries in new[] { shadowEntries, retiredEntries })
+            {
+                byte[] encoded = VersionedSaveRecordCodec.Encode(3, 3, entries);
+                Check(VersionedSaveRecordCodec.Decode(encoded, MediumArchive.RecordVersion).Status ==
+                    VersionedSaveRecordCodec.DecodeStatus.TooNew, "The real codec refuses the higher reader floor.");
+                foreach (bool flag in new[] { false, true })
+                foreach (bool capable in new[] { false, true })
+                {
+                    state.LoadReplacingWorld(legacy);
+                    var record = (byte[])encoded.Clone();
+                    var result = MediumPrivateLoad.Load(state, record, flag, capable, false);
+                    Check(result.RequiredReader == 3 && result.Decision.Owner == MediumStockOwner.Passive &&
+                        result.Decision.Action == MediumLoadAction.None, "A newer envelope must stay passive regardless of capability.");
+                    Check(state.Racks.Count == 0 && state.Batches.Count == 0,
+                        "Neither a newer shadow nor the preceding world may contribute private stock or actors.");
+                    Check(result.KeptRecord != null && !ReferenceEquals(record, result.KeptRecord) &&
+                        result.KeptRecord.SequenceEqual(encoded) && record.SequenceEqual(encoded),
+                        "Retained bytes must be an exact owned copy of the complete newer envelope.");
+                }
+                Check(!MediumArchive.TryReadEntries(encoded, out _, out _), "A newer record does not expose decoded entries.");
+            }
+
+            byte[] corrupt = VersionedSaveRecordCodec.Encode(3, 3, shadowEntries);
+            corrupt[corrupt.Length - 1] ^= 1;
+            state.LoadReplacingWorld(legacy);
+            bool rejected = false;
+            try { MediumPrivateLoad.Load(state, corrupt, false, false, false); }
+            catch (InvalidDataException) { rejected = true; }
+            Check(rejected && state.Racks.Count == 0 && state.Batches.Count == 0,
+                "A corrupted envelope still follows the existing invalid-load behavior.");
+
+            foreach (byte[] readable in new[] { legacy, shadow, VersionedSaveRecordCodec.Encode(2, 2, shadowEntries),
+                VersionedSaveRecordCodec.Encode(4, 2, shadowEntries) })
+            {
+                var result = MediumPrivateLoad.Load(state, readable, false, false, false);
+                Check(result.RequiredReader == 0 && result.KeptRecord == null && state.Save().SequenceEqual(legacy),
+                    "Raw and readable envelope records retain their existing private stock and actor behavior.");
+            }
+        }
+
         private static void EnvelopeReaderMatchesCodec()
         {
+            PrivateEnvelopeReaderFloor();
             var random = new Random(134);
             for (int i = 0; i < 200; i++)
             {
@@ -301,11 +361,16 @@ namespace MediumControllerChecks
                 }
                 int version = random.Next(1, 5);
                 byte[] record = VersionedSaveRecordCodec.Encode(version, random.Next(1, version + 1), entries);
-                Check(MediumArchive.TryReadEntries(record, out var read, out string detail) && read.Count == entries.Count &&
-                    entries.All(e => read.TryGetValue(e.Key, out byte[] v) && v.SequenceEqual(e.Value)), "our envelope reader equals APIShared's codec: " + detail);
+                bool readable = VersionedSaveRecordCodec.Decode(record, MediumArchive.RecordVersion).Status ==
+                    VersionedSaveRecordCodec.DecodeStatus.Valid;
+                bool parsed = MediumArchive.TryReadEntries(record, out var read, out string detail);
+                Check(parsed == readable, "Our private reader uses the same supported reader floor as the codec: " + detail);
+                if (readable)
+                    Check(read.Count == entries.Count && entries.All(e => read.TryGetValue(e.Key, out byte[] v) && v.SequenceEqual(e.Value)),
+                        "Readable entry values equal the versioned codec.");
                 var damaged = (byte[])record.Clone(); damaged[random.Next(0, damaged.Length)] ^= (byte)(1 << random.Next(0, 8));
                 bool ours = MediumArchive.TryReadEntries(damaged, out _, out _);
-                bool theirs = VersionedSaveRecordCodec.Decode(damaged, 16).Status == VersionedSaveRecordCodec.DecodeStatus.Valid;
+                bool theirs = VersionedSaveRecordCodec.Decode(damaged, MediumArchive.RecordVersion).Status == VersionedSaveRecordCodec.DecodeStatus.Valid;
                 Check(ours == theirs || !ours, "a damaged envelope APIShared rejects is never accepted by our reader");
             }
         }

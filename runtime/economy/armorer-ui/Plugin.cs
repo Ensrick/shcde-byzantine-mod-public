@@ -13,7 +13,7 @@ namespace ByzantineArmorerUI
     // (runtime/selftest SelfTestPlugin.cs ORDER note). APIShared_Serp already sorts before this GUID. This
     // assembly names no APIShared type; the shared path is the satellite ByzantineArmorerUI.SharedStorage.dll,
     // loaded by SharedStorageAssembly only after SharedStorageProbe (by name) finds a capable APIShared.
-    [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.6")]
+    [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.7")]
     [BepInDependency("000shcdese")]
     public sealed class Plugin : BaseUnityPlugin
     {

@@ -5,6 +5,26 @@ the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
 ([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
 its own.
 
+## 0.2.7 (2026-12-03)
+
+PROPOSED: built from a commit and staged, not installed. Ships with Byzantine Medium goods 0.1.4, which pins
+this DLL's hash. The save fix of Codex's branch codex/medium-reader-save-floor-20261202 (ba79cb77, part of the
+rollout a53823a5, which built new bytes under the unchanged version 0.2.6), rebased onto main.
+
+- A `ByzantineMediumEconomy` record in APIShared's envelope whose minimum reader is newer than this
+  plugin's (3 or more; 0.2.6 reads 2) is kept as it is: the world stays passive, its exact bytes are saved
+  back, and neither the record nor the preceding world contributes private stock or batches. 0.2.6 treated
+  such a record as unknown, cleared the world and then wrote an empty MED2 schema 1 over it at the next
+  save. Log: `BZSTAT ... owner=passive reason=medium-record-reader-3-required ... record=too-new` and one
+  WARN "Medium economy passive: this record requires reader 3; current reader is 2. Its original bytes
+  are saved back unchanged." A newer writer that still allows reader 2 loads as before.
+- Unchanged: MED2 schema 1 and empty records, the shared-record policy, the startup sequence and its
+  lines, the three private detours, the satellite split (the satellite is rebuilt at 0.2.7 with no
+  source change and is still not installed).
+- Checks: armorer-ui-checks archive and private load 2420 -> 2435 (the too-new cases moved from "unknown"
+  to "kept passive"; a newer writer at reader 2 stays shared), all other suites unchanged; controller checks
+  gain Codex's reader-floor case (565 -> 755) against APIShared's real codec.
+
 ## 0.2.6 (2026-11-27)
 
 PROPOSED: built from a commit and staged, not installed (stage B2b of SHARED_STORAGE_DUAL_PATH.md).

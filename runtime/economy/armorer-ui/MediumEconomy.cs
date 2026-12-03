@@ -177,7 +177,21 @@ namespace ByzantineArmorerUI
         private void LoadPrivate(byte[] bytes)
         {
             keptRecord = null;
-            if (MediumArchive.Peek(bytes) != MediumState.RecordKind.Shared)
+            var record = MediumArchive.Peek(bytes, out int requiredReader);
+            if (requiredReader > 0)
+            {
+                var unavailable = MediumPrivateLoad.Load(State, bytes, options.Flag, false, false);
+                keptRecord = unavailable.KeptRecord;
+                Profile("too-new", unavailable.Decision);
+                if (!warnedKept)
+                {
+                    warnedKept = true;
+                    log.LogWarning("Medium economy passive: this record requires reader " + unavailable.RequiredReader +
+                        "; current reader is " + MediumArchive.RecordVersion + ". Its original bytes are saved back unchanged.");
+                }
+                return;
+            }
+            if (record != MediumState.RecordKind.Shared)
             {
                 State.LoadReplacingWorld(bytes);
                 Profile(bytes == null || bytes.Length == 0 ? "none" : "legacy");
