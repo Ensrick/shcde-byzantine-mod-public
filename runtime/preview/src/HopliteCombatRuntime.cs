@@ -152,6 +152,25 @@ namespace ByzantinePreview
             }
         }
 
+        // 0.1.18.11: the Hoplite combat paint reads its playback slot through TryPlaybackCached, which takes the lock
+        // without waiting and, while the engine holds it, uses this unit's last slot (at most EngineRead.MaxStaleFrames
+        // frames old); without one it waits as before. TryPlayback is unchanged.
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Slot)> playbackReads = new ByzantineStartupArt.EngineReadCache<(bool, int)>();
+
+        internal bool TryPlaybackCached(int id, int expectedGlobal, out int slot)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(id, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, playbackReads, key, out var cached, out long asked, out long got))
+            { slot = cached.Slot; return cached.Ok; }
+            try
+            {
+                bool read = TryPlayback(id, expectedGlobal, out slot);
+                playbackReads.Put(key, (read, slot));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
         internal bool TryPlayback(int id, int expectedGlobal, out int slot)
         {
             slot = -1;

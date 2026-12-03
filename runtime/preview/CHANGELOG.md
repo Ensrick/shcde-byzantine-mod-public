@@ -1,5 +1,17 @@
 # Byzantine animation preview
 
+## 0.1.18.11 non-blocking Lord and Hoplite combat reads (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.18.10 (7c3cde96); carries 0.1.18.1 to 0.1.18.10 (PRV-05 included). Warm S1 run-20261203-172042 with
+  0.1.18.10: the Unity thread still waited 339 ms in 142 frames for EngineInterface.threadLock, all in Preview (461 ms
+  in the 50 ms read-delay run). The paint-path reads that still took the lock directly were the Lord tag read
+  (`LordAppearanceRoute.TryRead`, every Lord paint, refresh and interpolation) and the Hoplite combat playback slot
+  (`HopliteCombatRuntime.TryPlayback`). They now go through `TryReadCached` / `TryPlaybackCached`, like the 0.1.18.10
+  wrappers; the originals are unchanged. engine-wait rows now name the method whose single wait was the longest
+  (`max_wait_site=`, from the shared FramePhases; ByzantineUnits gets it at its next build). Record:
+  `runtime/units/recipes/0.1.77.9-engine-reads/FOLLOW_UP.md`.
+  0.1.19 must carry 0.1.18.1 to 0.1.18.11.
+
 ## 0.1.18.10 non-blocking unit reads in the paint path; S1 read-delay hook (2026-12-03, staged from a side branch, not installed)
 
 - Built on 0.1.18.9 (1f75953b, which carries PRV-05 d6115c35); carries 0.1.18.1 to 0.1.18.9. The Preview half of

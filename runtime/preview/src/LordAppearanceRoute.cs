@@ -183,6 +183,27 @@ namespace ByzantinePreview
             }
         }
 
+        // 0.1.18.11 (warm S1 run-20261203-172042: the Unity thread still waited 339 ms in 142 frames for
+        // EngineInterface.threadLock, all in Preview): every Lord paint, refresh and interpolation read its tag here. The
+        // paint paths now call TryReadCached, which takes the lock without waiting and, while the engine holds it, uses
+        // this unit's last result (at most EngineRead.MaxStaleFrames frames old); without one it waits as before. An AI
+        // tag reconciliation TryRead performs then waits for the next read that gets the lock. TryRead is unchanged.
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, uint Global, byte Owner)> tagReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, uint, byte)>();
+
+        internal bool TryReadCached(int unitId, out uint global, out byte owner)
+        {
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tagReads, unitId, out var cached, out long asked, out long got))
+            { global = cached.Global; owner = cached.Owner; return cached.Ok; }
+            try
+            {
+                bool read = TryRead(unitId, out global, out owner);
+                tagReads.Put(unitId, (read, global, owner));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
         /// <summary>
         /// Read a renderer's current native unit, owner and global ID in one engine-locked
         /// snapshot. It also checks that an AI tag still names the same registered custom Lord.

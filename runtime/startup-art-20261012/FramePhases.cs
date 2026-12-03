@@ -47,6 +47,7 @@ namespace ByzantineStartupArt
         private const double SlowPaintMs = 50.0;
         // EngineInterface.threadLock on the Unity thread since the last FrameBegin (EngineScope).
         private static long engineWait, engineHold, engineWaitMax, engineHoldMax, engineFirst;
+        private static string engineWaitSite; // Preview 0.1.18.11: the method whose single wait was the longest this frame
         private static int engineEnters, engineFrame = -1;
         // Units 0.1.77.9 / Preview 0.1.18.10: route reads served from EngineRead's cache because the engine held its lock.
         private static int engineCached;
@@ -136,11 +137,12 @@ namespace ByzantineStartupArt
                 double wait = engineWait * 1000.0 / Stopwatch.Frequency, hold = engineHold * 1000.0 / Stopwatch.Frequency;
                 string detail = "enters=" + engineEnters + " lock_frame=" + engineFrame +
                     " max_wait_ms=" + (engineWaitMax * 1000.0 / Stopwatch.Frequency).ToString("0.###", CultureInfo.InvariantCulture) +
-                    " max_hold_ms=" + (engineHoldMax * 1000.0 / Stopwatch.Frequency).ToString("0.###", CultureInfo.InvariantCulture);
+                    " max_hold_ms=" + (engineHoldMax * 1000.0 / Stopwatch.Frequency).ToString("0.###", CultureInfo.InvariantCulture) +
+                    " max_wait_site=" + (engineWaitSite ?? "-");
                 detail += " cached=" + engineCached;
                 if (wait >= ThresholdMs) Emit("engine-wait", engineFirst, wait, detail);
                 if (hold >= ThresholdMs) Emit("engine-hold", engineFirst, hold, detail);
-                engineWait = engineHold = engineWaitMax = engineHoldMax = 0; engineEnters = 0;
+                engineWait = engineHold = engineWaitMax = engineHoldMax = 0; engineEnters = 0; engineWaitSite = null;
             }
             if (engineCached > 0)
             {
@@ -211,13 +213,13 @@ namespace ByzantineStartupArt
         private static bool BatchMode() => Application.isBatchMode;
 
         /// <summary>EngineScope, any thread: one use of the engine lock; only the Unity thread's are summed.</summary>
-        internal static void EngineLock(long requested, long acquired, long released)
+        internal static void EngineLock(long requested, long acquired, long released, string site = null)
         {
             if (log == null || Thread.CurrentThread.ManagedThreadId != unityThread) return;
             long wait = acquired - requested, hold = released - acquired;
             if (engineEnters == 0) engineFirst = requested;
             engineEnters++; engineWait += wait; engineHold += hold;
-            if (wait > engineWaitMax) engineWaitMax = wait;
+            if (wait > engineWaitMax) { engineWaitMax = wait; engineWaitSite = site; }
             if (hold > engineHoldMax) engineHoldMax = hold;
         }
 
@@ -273,25 +275,27 @@ namespace ByzantineStartupArt
         private readonly object gate;
         private readonly long requested, acquired;
         private readonly bool nested;
+        private readonly string site;
 
-        private EngineScope(object gate, long requested, long acquired, bool nested)
+        private EngineScope(object gate, long requested, long acquired, bool nested, string site)
         {
-            this.gate = gate; this.requested = requested; this.acquired = acquired; this.nested = nested;
+            this.gate = gate; this.requested = requested; this.acquired = acquired; this.nested = nested; this.site = site;
         }
 
-        internal static EngineScope Enter(object gate)
+        // site: the calling method's name (compile-time constant), reported for the frame's longest single wait.
+        internal static EngineScope Enter(object gate, [System.Runtime.CompilerServices.CallerMemberName] string site = null)
         {
             bool nested = Monitor.IsEntered(gate); // already held by this thread (an EngineRead wrapper): counted once there
             long requested = Stopwatch.GetTimestamp();
             Monitor.Enter(gate);
-            return new EngineScope(gate, requested, Stopwatch.GetTimestamp(), nested);
+            return new EngineScope(gate, requested, Stopwatch.GetTimestamp(), nested, site);
         }
 
         public void Dispose()
         {
             long released = Stopwatch.GetTimestamp();
             Monitor.Exit(gate);
-            if (!nested) FramePhases.EngineLock(requested, acquired, released);
+            if (!nested) FramePhases.EngineLock(requested, acquired, released, site);
         }
     }
 
@@ -323,11 +327,12 @@ namespace ByzantineStartupArt
             return true;
         }
 
-        internal static void Exit(object gate, long requested, long acquired)
+        internal static void Exit(object gate, long requested, long acquired,
+            [System.Runtime.CompilerServices.CallerMemberName] string site = null)
         {
             long released = Stopwatch.GetTimestamp();
             Monitor.Exit(gate);
-            FramePhases.EngineLock(requested, acquired, released);
+            FramePhases.EngineLock(requested, acquired, released, site);
         }
     }
 

@@ -225,7 +225,7 @@ namespace ByzantinePreview
                             }
                             else if (LordAppearanceData.IsLordGM(chimp.file1) && lords != null)
                             {
-                                bool tagged = lords.TryRead(binding.UnitId, out uint global, out byte owner);
+                                bool tagged = lords.TryReadCached(binding.UnitId, out uint global, out byte owner);
                                 if (binding.LordGlobal != global || binding.LordOwner != owner ||
                                     binding.WasLord != tagged || !binding.HasFrame)
                                     SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
@@ -487,7 +487,7 @@ namespace ByzantinePreview
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || !LordAppearanceData.IsLordGM(binding.File)) continue;
-                    bool tagged = lords.TryRead(binding.UnitId, out uint global, out byte owner);
+                    bool tagged = lords.TryReadCached(binding.UnitId, out uint global, out byte owner);
                     if (binding.LordGlobal != global || binding.LordOwner != owner || binding.WasLord != tagged)
                         pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 }
@@ -723,7 +723,7 @@ namespace ByzantinePreview
             if (binding.Travel.TrySlot(native, travel, sample, out slot, out bool run))
             { kind = run ? 1 : 0; return true; }
             if (hopliteAppearances?.ForGlobal(binding.Global).Combat != null &&
-                CombatRoute != null && CombatRoute.TryPlayback(binding.UnitId, binding.Global, out slot))
+                CombatRoute != null && CombatRoute.TryPlaybackCached(binding.UnitId, binding.Global, out slot))
             { kind = 4; return true; }
             if (hopliteAppearances?.ForGlobal(binding.Global).Attack != null &&
                 hoplites.TryReadAttackCached(binding.UnitId, binding.Global, out int state, out int attackVariant,
@@ -884,7 +884,7 @@ namespace ByzantinePreview
                 if (privateLord)
                 {
                     if (!bindings.TryGetValue(renderer, out Binding binding)) return;
-                    binding.WasLord = lords.TryRead(binding.UnitId,
+                    binding.WasLord = lords.TryReadCached(binding.UnitId,
                         out binding.LordGlobal, out binding.LordOwner);
                     if (!binding.WasLord) return;
                 }
