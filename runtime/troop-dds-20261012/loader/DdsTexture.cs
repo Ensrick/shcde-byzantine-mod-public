@@ -47,6 +47,21 @@ namespace ByzantineTroopDds
 
         // The one read-and-verify body. evidence=false only on DdsPrefetch's own background threads, which emit no
         // ArtEvidence rows (those belong to the Unity-thread owner); every check, counter and the hash are identical.
+        /// <summary>
+        /// Units 0.1.77.9 / Preview 0.1.18.10: milliseconds slept before each page-file open, set only by the S1 read-delay
+        /// hook (FramePhases.ConfigureReadDelay); 0 otherwise.
+        /// </summary>
+        internal static int ReadDelayMs { get; set; }
+        internal static long DelayedReads;
+
+        internal static void ApplyReadDelay()
+        {
+            int delay = ReadDelayMs;
+            if (delay <= 0) return;
+            Interlocked.Increment(ref DelayedReads);
+            Thread.Sleep(delay);
+        }
+
         internal static byte[] ReadCore(string path, string expectedHash, int width, int height, bool evidence)
         {
             byte[] data = null;
@@ -56,6 +71,7 @@ namespace ByzantineTroopDds
             {
                 if (!ValidHash(expectedHash)) throw new InvalidDataException("Invalid troop DDS manifest hash.");
                 Interlocked.Increment(ref fileReads);
+                ApplyReadDelay();
                 using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     byte[] prefix = DdsHeader.ReadPrefix(stream);

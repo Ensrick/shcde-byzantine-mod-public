@@ -131,6 +131,29 @@ namespace ByzantinePreview
             }
         }
 
+        // 0.1.18.10 (warm S1 run-20261203-165549: Preview waited 1,345 ms in 546 frames for EngineInterface.threadLock): the
+        // paint and refresh paths read through these *Cached wrappers, which take the lock without waiting; while the engine
+        // holds it, this unit's last value of the same read (at most EngineRead.MaxStaleFrames frames old) is used instead,
+        // and without one the read waits as before. The original methods are unchanged and still serve every other caller.
+
+        private readonly ByzantineStartupArt.EngineReadCache<(int Global, bool Tagged)> readIdentityReads = new ByzantineStartupArt.EngineReadCache<(int, bool)>();
+
+        internal void ReadIdentityCached(int unitId, out int global, out bool tagged)
+        {
+            long key = unitId;
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, readIdentityReads, key, out var cached, out long asked, out long got))
+            {
+                global = cached.Global; tagged = cached.Tagged;
+                return;
+            }
+            try
+            {
+                ReadIdentity(unitId, out global, out tagged);
+                readIdentityReads.Put(key, (global, tagged));
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {
             global = 0;

@@ -149,6 +149,22 @@ internal static class Program
         byte[] urgentBytes = DdsTexture.ReadVerified(urgent.Path, urgent.Hash, urgent.W, urgent.H);
         Check(Bytes(urgentBytes).SequenceEqual(File.ReadAllBytes(urgent.Path)), "urgent entry taken with identical bytes");
 
+        // 5c. Units 0.1.77.9 / Preview 0.1.18.10: the S1 read-delay hook sleeps before each page-file open, on any thread.
+        {
+            Page delayed = sentinel2[0];
+            long before = DdsTexture.DelayedReads;
+            DdsTexture.ReadDelayMs = 60;
+            var timer = Stopwatch.StartNew();
+            DdsBufferPool.Return(DdsTexture.ReadVerified(delayed.Path, delayed.Hash, delayed.W, delayed.H));
+            double slow = timer.Elapsed.TotalMilliseconds;
+            DdsTexture.ReadDelayMs = 0;
+            timer.Restart();
+            DdsBufferPool.Return(DdsTexture.ReadVerified(delayed.Path, delayed.Hash, delayed.W, delayed.H));
+            double normal = timer.Elapsed.TotalMilliseconds;
+            Check(slow >= 60 && DdsTexture.DelayedReads == before + 1 && normal < slow - 40,
+                $"read delay 60 ms: the read took {slow:0} ms (then {normal:0} ms with the delay off), one delayed read counted");
+        }
+
         // 6. Untaken results expire.
         WaitIdle((int)Stats().Requested);
         var entriesField = typeof(DdsPrefetch).GetField("entries", BindingFlags.NonPublic | BindingFlags.Static);

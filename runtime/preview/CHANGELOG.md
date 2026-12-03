@@ -1,5 +1,15 @@
 # Byzantine animation preview
 
+## 0.1.18.10 non-blocking unit reads in the paint path; S1 read-delay hook (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.18.9 (1f75953b, which carries PRV-05 d6115c35); carries 0.1.18.1 to 0.1.18.9. The Preview half of
+  ByzantineUnits 0.1.77.9: the Hoplite and Border Rider reads of the paint and refresh paths (identity, facings, travel,
+  melee, attack, dig) go through *Cached wrappers that take EngineInterface.threadLock without waiting and, while the
+  engine holds it, use this unit's last value of the same read (at most 30 frames old). The original methods, which
+  border-rider-actions also binds by name (ReadIdentity), are unchanged. Also the shared `outside_ms` detail on
+  `hook-covered` and the S1 read-delay hook. Record: `runtime/units/recipes/0.1.77.9-engine-reads/README.md`.
+  0.1.19 must carry 0.1.18.1 to 0.1.18.10.
+
 ## 0.1.18.9 cold-session diagnostics; no Unity-thread page read while a background read is pending; carries PRV-05 (2026-12-03, staged from a side branch, not installed)
 
 - Built on 0.1.18.8 PRV-05 (d6115c35, Hoplite special-victim kill cue, inert under the sound quarantine) and so carries

@@ -115,6 +115,162 @@ namespace ByzantinePreview
         internal bool IsArmed => armed && MainControls.instance != null &&
             MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
 
+        // 0.1.18.10 (warm S1 run-20261203-165549: Preview waited 1,345 ms in 546 frames for EngineInterface.threadLock): the
+        // paint and refresh paths read through these *Cached wrappers, which take the lock without waiting; while the engine
+        // holds it, this unit's last value of the same read (at most EngineRead.MaxStaleFrames frames old) is used instead,
+        // and without one the read waits as before. The original methods are unchanged and still serve every other caller.
+
+        private readonly ByzantineStartupArt.EngineReadCache<(int Global, bool Tagged)> readIdentityReads = new ByzantineStartupArt.EngineReadCache<(int, bool)>();
+
+        internal void ReadIdentityCached(int unitId, out int global, out bool tagged)
+        {
+            long key = unitId;
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, readIdentityReads, key, out var cached, out long asked, out long got))
+            {
+                global = cached.Global; tagged = cached.Tagged;
+                return;
+            }
+            try
+            {
+                ReadIdentity(unitId, out global, out tagged);
+                readIdentityReads.Put(key, (global, tagged));
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Facing)> tryReadStockCheerFacingReads = new ByzantineStartupArt.EngineReadCache<(bool, int)>();
+
+        internal bool TryReadStockCheerFacingCached(int unitId, int expectedGlobal, out int facing)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadStockCheerFacingReads, key, out var cached, out long asked, out long got))
+            {
+                facing = cached.Facing;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadStockCheerFacing(unitId, expectedGlobal, out facing);
+                tryReadStockCheerFacingReads.Put(key, (read, facing));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Facing, bool Selected)> tryReadIdlePreviewFacingReads = new ByzantineStartupArt.EngineReadCache<(bool, int, bool)>();
+
+        internal bool TryReadIdlePreviewFacingCached(int unitId, int expectedGlobal, out int facing, out bool selected)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadIdlePreviewFacingReads, key, out var cached, out long asked, out long got))
+            {
+                facing = cached.Facing; selected = cached.Selected;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadIdlePreviewFacing(unitId, expectedGlobal, out facing, out selected);
+                tryReadIdlePreviewFacingReads.Put(key, (read, facing, selected));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Facing)> tryReadRestPreviewFacingReads = new ByzantineStartupArt.EngineReadCache<(bool, int)>();
+
+        internal bool TryReadRestPreviewFacingCached(int unitId, int expectedGlobal, out int facing)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadRestPreviewFacingReads, key, out var cached, out long asked, out long got))
+            {
+                facing = cached.Facing;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadRestPreviewFacing(unitId, expectedGlobal, out facing);
+                tryReadRestPreviewFacingReads.Put(key, (read, facing));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, HopliteTravelSample Sample)> tryReadTravelReads = new ByzantineStartupArt.EngineReadCache<(bool, HopliteTravelSample)>();
+
+        internal bool TryReadTravelCached(int unitId, int expectedGlobal, out HopliteTravelSample sample)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadTravelReads, key, out var cached, out long asked, out long got))
+            {
+                sample = cached.Sample;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadTravel(unitId, expectedGlobal, out sample);
+                tryReadTravelReads.Put(key, (read, sample));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Variant, int Counter)> tryReadMeleeReads = new ByzantineStartupArt.EngineReadCache<(bool, int, int)>();
+
+        internal bool TryReadMeleeCached(int unitId, int expectedGlobal, out int variant, out int counter)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadMeleeReads, key, out var cached, out long asked, out long got))
+            {
+                variant = cached.Variant; counter = cached.Counter;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadMelee(unitId, expectedGlobal, out variant, out counter);
+                tryReadMeleeReads.Put(key, (read, variant, counter));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int State, int Variant, int Counter, int Substep)> tryReadAttackReads = new ByzantineStartupArt.EngineReadCache<(bool, int, int, int, int)>();
+
+        internal bool TryReadAttackCached(int unitId, int expectedGlobal, out int state, out int variant, out int counter, out int substep)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadAttackReads, key, out var cached, out long asked, out long got))
+            {
+                state = cached.State; variant = cached.Variant; counter = cached.Counter; substep = cached.Substep;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadAttack(unitId, expectedGlobal, out state, out variant, out counter, out substep);
+                tryReadAttackReads.Put(key, (read, state, variant, counter, substep));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int State, int Variant, int Counter, int Substep)> tryReadDigReads = new ByzantineStartupArt.EngineReadCache<(bool, int, int, int, int)>();
+
+        internal bool TryReadDigCached(int unitId, int expectedGlobal, out int state, out int variant, out int counter, out int substep)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadDigReads, key, out var cached, out long asked, out long got))
+            {
+                state = cached.State; variant = cached.Variant; counter = cached.Counter; substep = cached.Substep;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadDig(unitId, expectedGlobal, out state, out variant, out counter, out substep);
+                tryReadDigReads.Put(key, (read, state, variant, counter, substep));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
         /// <summary>Read the live slot, native type and global ID as one engine-locked snapshot.</summary>
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {

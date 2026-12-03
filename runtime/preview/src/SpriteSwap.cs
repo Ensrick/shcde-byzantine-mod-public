@@ -215,7 +215,7 @@ namespace ByzantinePreview
                             binding.Chimp = chimp;
                             if (chimp.file1 == 40 && hoplites != null)
                             {
-                                hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                                hoplites.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
                                 bool ladder = tagged && hopliteLadderArt != null && hopliteLadderRoute != null &&
                                     hopliteLadderRoute.TryPrivateSlot(binding.UnitId, global, chimp.image1, out _);
                                 if (binding.Global != global || binding.WasHoplite != tagged || !binding.HasFrame ||
@@ -290,7 +290,7 @@ namespace ByzantinePreview
         private static void RefreshBorderLayer(SpriteRenderer renderer, Binding binding, int file, int image,
             int colour, bool alternate, int chopFeet, int transparency)
         {
-            borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+            borderRiders.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
             HorseCoat coat = tagged ? borderRiders.CoatFor(global) : HorseCoat.Bay;
             if (binding.BorderGlobal != global || binding.WasBorder != tagged ||
                 (file == 199 && borderHorseCoats != null && binding.BorderCoat != coat) || !binding.HasFrame)
@@ -347,7 +347,7 @@ namespace ByzantinePreview
             slot = -1;
             if (!exact || alternate || hoplites == null || binding == null ||
                 nativeSlot < 482 || nativeSlot > 601) return false;
-            if (!hoplites.TryReadDig(binding.UnitId, binding.Global,
+            if (!hoplites.TryReadDigCached(binding.UnitId, binding.Global,
                 out int state, out _, out _, out int substep)) return false;
             return HopliteDigSequence.DenseSlot(nativeSlot, state, substep, exact, alternate, out slot);
         }
@@ -406,7 +406,7 @@ namespace ByzantinePreview
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || binding.File != 40) continue;
-                    hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                    hoplites.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
                     if (binding.Global == global && binding.WasHoplite == tagged) continue;
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 }
@@ -442,7 +442,7 @@ namespace ByzantinePreview
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (binding.File != 199 && binding.File != 194)) continue;
-                    borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                    borderRiders.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
                     HorseCoat coat = tagged ? borderRiders.CoatFor(global) : HorseCoat.Bay;
                     if (binding.BorderGlobal != global || binding.WasBorder != tagged ||
                         (binding.File == 199 && borderHorseCoats != null && binding.BorderCoat != coat))
@@ -538,7 +538,7 @@ namespace ByzantinePreview
                 !IsStockPikemanCheerIdle(nativeSlot) ||
                 (binding.StockCheerGlobal != 0 && binding.StockCheerGlobal != binding.Global)) return false;
             int currentGlobal = binding.Global;
-            if (!hoplites.TryReadStockCheerFacing(binding.UnitId, currentGlobal, out int facing) ||
+            if (!hoplites.TryReadStockCheerFacingCached(binding.UnitId, currentGlobal, out int facing) ||
                 !HopliteCelebrateSequence.TrySlot(update, facing, out slot)) return false;
             global = currentGlobal;
             return true;
@@ -581,7 +581,7 @@ namespace ByzantinePreview
                 bool idle = IsStockPikemanCheerIdle(binding.Image - 1);
                 bool selected = false;
                 bool taggedEligible = celebratePreviewActive && idle && binding.WasHoplite &&
-                    hoplites.TryReadIdlePreviewFacing(binding.UnitId, binding.Global, out _, out selected);
+                    hoplites.TryReadIdlePreviewFacingCached(binding.UnitId, binding.Global, out _, out selected);
                 bool stockEligible = celebratePreviewActive &&
                     TryStockPikemanCheerSlot(renderer, binding, binding.Image - 1, update, out _, out _);
                 bool eligible = taggedEligible || stockEligible;
@@ -633,7 +633,7 @@ namespace ByzantinePreview
                 bool idle = HopliteAlertSequence.IsNativeIdleSlot(nativeSlot);
                 int facing = 0;
                 bool eligible = idle && binding.WasHoplite &&
-                    hoplites.TryReadIdlePreviewFacing(binding.UnitId, binding.Global, out facing, out _);
+                    hoplites.TryReadIdlePreviewFacingCached(binding.UnitId, binding.Global, out facing, out _);
                 if (!eligible)
                 {
                     if (binding.PreviewingAlert) pendingRefresh.Add(new RefreshRequest(renderer, binding));
@@ -693,7 +693,7 @@ namespace ByzantinePreview
                 int facing = 0;
                 int slot = -1;
                 bool eligible = binding.WasHoplite && !binding.PreviewingCelebrate &&
-                    hoplites.TryReadRestPreviewFacing(binding.UnitId, binding.Global, out facing) &&
+                    hoplites.TryReadRestPreviewFacingCached(binding.UnitId, binding.Global, out facing) &&
                     HopliteRestSequence.TrySlot(binding.Image - 1, facing, true, false, out slot);
                 if (!eligible)
                 {
@@ -719,14 +719,14 @@ namespace ByzantinePreview
             int native = binding.Image - 1;
             HopliteTravelSample sample = default;
             bool travel = native >= 0 && native <= 127 &&
-                hoplites.TryReadTravel(binding.UnitId, binding.Global, out sample);
+                hoplites.TryReadTravelCached(binding.UnitId, binding.Global, out sample);
             if (binding.Travel.TrySlot(native, travel, sample, out slot, out bool run))
             { kind = run ? 1 : 0; return true; }
             if (hopliteAppearances?.ForGlobal(binding.Global).Combat != null &&
                 CombatRoute != null && CombatRoute.TryPlayback(binding.UnitId, binding.Global, out slot))
             { kind = 4; return true; }
             if (hopliteAppearances?.ForGlobal(binding.Global).Attack != null &&
-                hoplites.TryReadAttack(binding.UnitId, binding.Global, out int state, out int attackVariant,
+                hoplites.TryReadAttackCached(binding.UnitId, binding.Global, out int state, out int attackVariant,
                     out int attackCounter, out int substep) &&
                 HopliteAttackSequence.TrySlot(native, state, attackVariant, attackCounter, substep, out slot))
             {
@@ -737,7 +737,7 @@ namespace ByzantinePreview
                         (style == 0 ? "underarm" : style == 1 ? "higher" : "overhand") + "; native clock drives intermediate poses.");
                 return true;
             }
-            if (hoplites.TryReadMelee(binding.UnitId, binding.Global, out int variant, out int counter) &&
+            if (hoplites.TryReadMeleeCached(binding.UnitId, binding.Global, out int variant, out int counter) &&
                 HopliteMeleeSequence.TrySlot(native, variant, counter, out slot))
             { kind = 2; return true; }
             return false;
@@ -905,7 +905,7 @@ namespace ByzantinePreview
                         if (!bindings.TryGetValue(renderer, out Binding binding) || hoplites == null) return;
                         int priorGlobal = binding.Global;
                         bool priorTag = binding.WasHoplite;
-                        hoplites.ReadIdentity(binding.UnitId, out binding.Global, out binding.WasHoplite);
+                        hoplites.ReadIdentityCached(binding.UnitId, out binding.Global, out binding.WasHoplite);
                         if (binding.Global != priorGlobal || binding.WasHoplite != priorTag)
                         { binding.AlertStarted = false; binding.PreviewingAlert = false;
                             binding.Travel.Reset(); binding.PlaybackActive = binding.PreviewingRun = false; }
@@ -930,7 +930,7 @@ namespace ByzantinePreview
                     else
                     {
                         if (!bindings.TryGetValue(renderer, out Binding binding) || borderRiders == null) return;
-                        borderRiders.ReadIdentity(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
+                        borderRiders.ReadIdentityCached(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
                         if (!binding.WasBorder) return;
                     }
                     if (file == 199 && borderHorseCoats != null)
@@ -967,7 +967,7 @@ namespace ByzantinePreview
                 if (!ghost && art.Unit.Name == "Hoplite" && celebratePreviewActive &&
                     slots.ArtSlot >= 192 && slots.ArtSlot <= 253 &&
                     bindings.TryGetValue(renderer, out Binding candidate) && candidate.WasHoplite &&
-                    hoplites.TryReadIdlePreviewFacing(candidate.UnitId, candidate.Global, out int facing,
+                    hoplites.TryReadIdlePreviewFacingCached(candidate.UnitId, candidate.Global, out int facing,
                         out selected) &&
                     (!candidate.HasPreviewSelection || candidate.PreviewSelection == selected))
                 {
@@ -987,7 +987,7 @@ namespace ByzantinePreview
                     if (previewCelebrate || !HopliteAlertSequence.IsNativeIdleSlot(slots.ArtSlot))
                     { alertBinding.PreviewingAlert = false; alertBinding.AlertStarted = false; }
                     else if (hopliteAlertArt != null && alertBinding.WasHoplite &&
-                             hoplites.TryReadIdlePreviewFacing(alertBinding.UnitId, alertBinding.Global,
+                             hoplites.TryReadIdlePreviewFacingCached(alertBinding.UnitId, alertBinding.Global,
                                  out int alertFacing, out _))
                     {
                         float now = Time.realtimeSinceStartup;
@@ -1007,7 +1007,7 @@ namespace ByzantinePreview
                 if (!ghost && art.Unit.Name == "Hoplite" && hopliteRestArt != null &&
                     bindings.TryGetValue(renderer, out Binding restBinding) &&
                     restBinding.WasHoplite &&
-                    hoplites.TryReadRestPreviewFacing(restBinding.UnitId, restBinding.Global,
+                    hoplites.TryReadRestPreviewFacingCached(restBinding.UnitId, restBinding.Global,
                         out int restFacing) &&
                     HopliteRestSequence.TrySlot(slots.NativeSlot, restFacing,
                         true, previewCelebrate, out int restSlot))

@@ -28,7 +28,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.18.9";
+        public const string Version = "0.1.18.10";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -553,6 +553,7 @@ namespace ByzantinePreview
                 EditorButtons buttons = new EditorButtons(logSource, entries, hoplites);
                 var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory, broadCheer);
                 ByzantineStartupArt.FramePhases.Install(logSource, "ByzantinePreview", observeGc: false); // PERF-02c (Units observes GC)
+                ByzantineTroopDds.DdsTexture.ReadDelayMs = ByzantineStartupArt.FramePhases.ConfigureReadDelay(logSource, "ByzantinePreview"); // 0.1.18.10
                 PreviewDriver.Run(() =>
                 {
                     // PERF-02c: a row for each driver phase that takes 2 ms or more.
