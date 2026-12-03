@@ -1,5 +1,22 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.8 cold-session diagnostics; no Unity-thread page read while a background read is pending (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.77.7 (b423a36e); carries 0.1.77.1-0.1.77.7. The 0.1.78/0.1.79 candidates must carry all eight.
+- Cold S1 run-20261203-155841 (first editor session after days): five window frames of 245-519 ms each spent in one
+  SetBodySprite paint with no art row (no read, wait or upload), beside simulation-tick gaps of the same length. Our
+  route reads in that paint take `EngineInterface.threadLock`, the game engine thread's lock.
+- Every `lock (engineLock)` in UnitPlacement except TryReadTag is now `using (EngineScope.Enter(engineLock))` (the same
+  enter and exit, timed): `engine-wait` and `engine-hold` frame-phase rows give, per frame, how long the Unity thread
+  waited for that lock and held it. TryReadTag is bound by name by ByzantineCataphractTest, so its body stays as it
+  was; the hook and refresh call it through TryReadTagTimed, which counts the whole call as an engine-lock wait. A paint of 50 ms or more writes `hook-slow` with its phases (select, ready, draw, standing, rest).
+- A Unity-thread take that waits for a background read already under way is a `prefetch-wait` art row (it was
+  invisible). The first-use fallback no longer reads on the Unity thread while a page's files are queued or being
+  read: they move to the front of the read queue after 45 frames, a read file then uploads without waiting for the
+  shared per-frame upload, and the synchronous read remains only after 600 frames (a stalled disk).
+- When map-editor mode opens, every editor ghost page file is read once on a low-priority background thread (bytes
+  discarded, nothing realized), so the Byzantine tab finds them in the file cache.
+
 ## 0.1.77.7 PERF-02 editor tab click rows (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.77.6 (531e14a9); carries 0.1.77.1-0.1.77.6. The 0.1.78/0.1.79 candidates must carry all seven.

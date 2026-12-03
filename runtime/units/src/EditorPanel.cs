@@ -59,6 +59,8 @@ namespace ByzantineUnits
 
         private static MainViewModel ViewModel() => viewModelField?.GetValue(null) as MainViewModel;
 
+        private bool editorWasOpen;
+
         internal void Update()
         {
             if (failed) return;
@@ -75,6 +77,9 @@ namespace ByzantineUnits
                 if (!ReferenceEquals(hud, vm.HUDmain)) Attach(vm.HUDmain);
                 if (menu == null || byzantineTab == null) return;
                 bool editor = vm.IsMapEditorMode && vm.Show_HUD_Main && vm.MEMode == 1;
+                // 0.1.77.8: map-editor mode just opened; read the ghost page files in the background before the tab opens.
+                if (editor && !editorWasOpen) UnitSprites.WarmEditorGhostFiles();
+                editorWasOpen = editor;
                 byzantineTab.Visibility = editor && bedouinTab.Visibility == Visibility.Visible
                     ? Visibility.Visible : Visibility.Hidden;
                 bool active = editor && byzantineTab.IsChecked == true &&

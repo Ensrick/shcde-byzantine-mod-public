@@ -100,7 +100,35 @@ namespace ByzantineUnits
                     if (DeferredArt.PrefetchFrame(art.Normal[slot])) queued++;
                 }
                 if (queued > 0 && loggedOnce.Add("editor-ghosts-queued"))
-                    log?.LogInfo($"Byzantine units: {queued} editor ghost pages queued for realization when the Byzantine tab opened (one upload per frame).");
+                {
+                    DeferredArt.WarmStatistics(out long warmed, out long warmedBytes, out long warmFailures, out double warmMs);
+                    log?.LogInfo($"Byzantine units: {queued} editor ghost pages queued for realization when the Byzantine tab opened (one upload per frame); " +
+                        $"background file warm so far: {warmed} files, {warmedBytes >> 20} MiB, {warmFailures} failures, {warmMs:0} ms.");
+                }
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>
+        /// Units 0.1.77.8, Unity thread: map-editor mode just opened. Every variant's editor ghost page files are read once on
+        /// a low-priority background thread (DeferredArt.WarmFrameFiles), so the Byzantine tab, opened later, finds them in
+        /// the file cache. Nothing is realized here; PrepareEditorGhosts still queues the pages when the tab opens.
+        /// </summary>
+        internal static void WarmEditorGhostFiles()
+        {
+            try
+            {
+                int pages = 0;
+                foreach (UnitVariant variant in UnitCatalog.Variants)
+                {
+                    VariantArt art = ArtFor(variant, new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel));
+                    if (art == null) continue;
+                    int slot = EditorGhostFrame.IdleSlot(variant, art.HasFrameAt);
+                    if (slot < 0 || slot >= art.Normal.Length || art.Normal[slot] == null) continue;
+                    if (DeferredArt.WarmFrameFiles(art.Normal[slot])) pages++;
+                }
+                if (pages > 0 && loggedOnce.Add("editor-ghost-warm"))
+                    log?.LogInfo($"Byzantine units: {pages} editor ghost pages queued for a background file read when map-editor mode opened.");
             }
             catch (Exception error) { PrefetchFault(error); }
         }
@@ -370,12 +398,12 @@ namespace ByzantineUnits
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
-                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _, out _);
+                    route.TryReadTagTimed(binding.UnitId, out _, out UnitVariant variant, out _, out _);
                     bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
                     CataphractAppearance appearance = new CataphractAppearance(
                         HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
                     if (shouldDraw && variant.Key == "byzantine:cataphract" &&
-                        route.TryReadTag(binding.UnitId, out int coatGlobal, out _, out _, out _))
+                        route.TryReadTagTimed(binding.UnitId, out int coatGlobal, out _, out _, out _))
                         appearance = route.CataphractAppearanceFor(coatGlobal);
                     if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null) &&
                         (!shouldDraw || variant.Key != "byzantine:cataphract" ||
@@ -584,7 +612,7 @@ namespace ByzantineUnits
             if (drawn?.Key == "byzantine:vanguard") art = VanguardArt(art, binding.DrawnGlobal);
             if (route == null || art == null) return false;
             CataphractAppearance liveAppearance;
-            if (!route.TryReadTag(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
+            if (!route.TryReadTagTimed(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
                 !ReferenceEquals(live, drawn))
                 return true;
             if (live.Key == "byzantine:cataphract")
@@ -662,6 +690,7 @@ namespace ByzantineUnits
                 (!coveredFile[file] && !(cheerActive && EditorCheerSequence.HasVictoryArt(file)))) return;
             UnitVariant variant = null;
             long coveredStart = FramePhases.Stamp(); // PERF-02c: this paint's share of the frame's covered-hook time
+            long selected = 0, readied = 0, drawnAt = 0, standing = 0; // 0.1.77.8: phases of a paint of 50 ms or more
             try
             {
                 UnitPlacement route = placement;
@@ -682,7 +711,7 @@ namespace ByzantineUnits
                 else
                 {
                     if (binding == null) return;
-                    if (!route.TryReadTag(binding.UnitId, out global, out variant, out aiState, out facing) ||
+                    if (!route.TryReadTagTimed(binding.UnitId, out global, out variant, out aiState, out facing) ||
                         variant.File.Gm != file)
                     {
                         // An ordinary Archer, Swordsman or Knight can join the temporary
@@ -774,6 +803,7 @@ namespace ByzantineUnits
                 if (!ghost && variant.Key == "byzantine:cataphract")
                     artSlot = CataphractWeaponSlots.ArtSlot(artSlot, appearance.Weapon, art.HasFrameAt);
                 if (artSlot < 0 || artSlot >= art.Normal.Length) return;
+                selected = FramePhases.Stamp();
                 // The editor's preview is one still pose, even if the stock cursor requests
                 // alternate walk frames. A live tagged unit retains its normal alternate frames.
                 FrameArt frame = (!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
@@ -818,6 +848,7 @@ namespace ByzantineUnits
                     firstUseWaiting[renderer] = new FirstUsePaint(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
                     return;
                 }
+                readied = FramePhases.Stamp();
                 if (ghost)
                 {
                     ghostRenderer = renderer;
@@ -827,8 +858,10 @@ namespace ByzantineUnits
                 Sprite drawn = frame.Sprite;
                 renderer.sprite = SpriteArtwork.Resolve(renderer.color, drawn);
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
+                drawnAt = FramePhases.Stamp();
                 SentinelDeathDiagnostics.Observe(renderer, image, chopFeet, transparency);
                 StandingPreview.Apply(renderer);
+                standing = FramePhases.Stamp();
                 if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
                 {
                     VariantArt baseArt = ArtFor(variant, appearance);
@@ -864,7 +897,11 @@ namespace ByzantineUnits
                 if (loggedOnce.Add($"error:{file}:{ex.GetType().Name}"))
                     log.LogError($"{variant?.DisplayName ?? "Byzantine unit"}: frame failed, stock frame kept: {ex}");
             }
-            finally { FramePhases.AddCovered(coveredStart); }
+            finally
+            {
+                FramePhases.AddCovered(coveredStart);
+                FramePhases.SlowPaint(coveredStart, selected, readied, drawnAt, standing, variant?.Key);
+            }
         }
 
         private static int CheerUpdate() => (int)((Time.realtimeSinceStartup - cheerStarted) *

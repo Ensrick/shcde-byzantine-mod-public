@@ -89,6 +89,17 @@ namespace ByzantineUnits
             }
         }
 
+        // 0.1.77.8: TryReadTag is bound by name by ByzantineCataphractTest, so its body is unchanged; the Unity-thread
+        // callers time the whole call (a few field reads under EngineInterface.threadLock) as an engine-lock wait.
+        internal bool TryReadTagTimed(int unitId, out int global, out UnitVariant variant, out int aiState, out int facing)
+        {
+            long asked = System.Diagnostics.Stopwatch.GetTimestamp();
+            bool read = TryReadTag(unitId, out global, out variant, out aiState, out facing);
+            long done = System.Diagnostics.Stopwatch.GetTimestamp();
+            ByzantineStartupArt.FramePhases.EngineLock(asked, done, done);
+            return read;
+        }
+
         /// <summary>
         /// Read the live unit, its AI state, its facing (0-7) and its tag as one engine-locked
         /// snapshot. A tag applies only while the live unit still has the tagged global ID and is
@@ -122,7 +133,7 @@ namespace ByzantineUnits
         {
             global = 0; facing = 0;
             if (unitId <= 0 || expectedGlobal < 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 GameMap map = GameMap.instance;
                 if (map == null || !NativeStockCheerSequence.IsSupportedRotation((int)map.CurrentRotation()) ||
@@ -143,7 +154,7 @@ namespace ByzantineUnits
         internal unsafe bool IsLiveFireSiphoner(int unitId, int global, out int state)
         {
             state = -1;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
@@ -158,7 +169,7 @@ namespace ByzantineUnits
         internal unsafe int SentinelAimBand(int unitId, int global, out bool livingTarget)
         {
             livingTarget = false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive || !identities.TryGet(global, out UnitVariant variant) ||
@@ -181,7 +192,7 @@ namespace ByzantineUnits
         {
             delay = standardDelay = -1;
             if (unitId <= 0 || global <= 0 || !saveRegistered) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (GameNetworkAPI.IsMultiplayerGame() ||
                     !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
@@ -204,7 +215,7 @@ namespace ByzantineUnits
         internal unsafe bool TryReadFireMotion(int unitId, int global, out int speed, out int aimBand)
         {
             speed = 2; aimBand = 0;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || !identities.TryGet(global, out UnitVariant variant) ||
@@ -229,7 +240,7 @@ namespace ByzantineUnits
         internal unsafe UnitVariant LiveLocalVariant(int unitId)
         {
             if (unitId <= 0) return null;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
@@ -244,7 +255,7 @@ namespace ByzantineUnits
         internal unsafe bool IsLocalVoiceRecruitmentIdentity(int unitId, int globalId, string key, bool paid)
         {
             if (unitId <= 0 || globalId <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId != (uint)globalId ||
@@ -264,7 +275,7 @@ namespace ByzantineUnits
         {
             into.Clear();
             if (IconBearer == null || identities.Count == 0) return;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
                 for (int i = 0; i < units.Length; i++)
@@ -303,7 +314,7 @@ namespace ByzantineUnits
             global = count = tileX = tileY = 0;
             key = null;
             if (anchorId <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 int local = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
                 Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
@@ -355,7 +366,7 @@ namespace ByzantineUnits
                 unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
                 garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
             bool added;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
                     building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
@@ -419,7 +430,7 @@ namespace ByzantineUnits
                     catch (Exception ex)
                     {
                         // Fail closed: unreadable data must not leave the previous map's tags live.
-                        lock (engineLock) identities.Clear();
+                        using (ByzantineStartupArt.EngineScope.Enter(engineLock)) identities.Clear();
                         sharedIdentities?.CancelMigration();
                         log.LogError("Byzantine unit identities in this file were rejected; every unit keeps stock art. " + ex.Message);
                     }
@@ -428,7 +439,7 @@ namespace ByzantineUnits
                 },
                 () =>
                 {
-                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
                     sharedIdentities?.CancelMigration();
                     SentinelVoices.ClearPendingRecruitment();
                     VanguardVoices.ClearPendingRecruitment();
@@ -489,7 +500,7 @@ namespace ByzantineUnits
                 int id = (int)args.ReturnValue;
                 int global;
                 UnitVariant variant;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     variant = placing;
                     if (placementDepth <= 0 || variant == null || (int)args.UnitType != variant.Chimp ||
@@ -529,7 +540,7 @@ namespace ByzantineUnits
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
                 int id = (int)args.UnitId;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (args.Phase == EventHookPhase.Pre)
                     {
@@ -711,13 +722,13 @@ namespace ByzantineUnits
             // The native spawn is synchronous, so OnUnitCreate(Post) can tag only this call's unit.
             // PERF-02c: rows for a placement call of 2 ms or more and for its native part (spawn and our tag callbacks).
             long call = ByzantineStartupArt.FramePhases.Start();
-            lock (engineLock) { placementDepth++; placing = variant; }
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { placementDepth++; placing = variant; }
             long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
             finally
             {
                 ByzantineStartupArt.FramePhases.End("place-native", native, "item=" + item);
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     placementDepth--;
                     if (placementDepth <= 0) { placementDepth = 0; placing = null; }
@@ -730,7 +741,7 @@ namespace ByzantineUnits
         {
             if (System.Runtime.InteropServices.Marshal.OffsetOf(typeof(GameUnit),
                 nameof(GameUnit.r_TicksSinceRestPulse)).ToInt32() != 0x37C) return -1;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
