@@ -292,11 +292,13 @@ function New-GateBundle([string]$Dir, [bool]$WithDependents) {
     $z = [IO.Compression.ZipFile]::OpenRead($api.zip)
     try {
         foreach ($e in $z.Entries) {
-            if ($e.FullName -notmatch '^BepInEx/plugins/APIShared_Serp/[^/]+\.dll$') { continue }
-            $src = 'apishared__' + $e.Name
+            # The official APIShared zip stores Windows separators; Python's zipfile (the updater) normalizes them.
+            $name = $e.FullName.Replace('\', '/')
+            if ($name -notmatch '^BepInEx/plugins/APIShared_Serp/[^/]+\.dll$') { continue }
+            $src = 'apishared__' + $name.Substring($name.LastIndexOf('/') + 1)
             [IO.Compression.ZipFileExtensions]::ExtractToFile($e, (Join-Path $Dir $src), $false)
-            $t = Join-Path $game ($e.FullName.Replace('/', '\'))
-            $rows.Add([ordered]@{ target = $e.FullName; source = $src; sha256 = Get-Sha (Join-Path $Dir $src); replaces = $(if (Test-Path -LiteralPath $t) { Get-Sha $t } else { $null }); version = $api.version })
+            $t = Join-Path $game ($name.Replace('/', '\'))
+            $rows.Add([ordered]@{ target = $name; source = $src; sha256 = Get-Sha (Join-Path $Dir $src); replaces = $(if (Test-Path -LiteralPath $t) { Get-Sha $t } else { $null }); version = $api.version })
         }
     }
     finally { $z.Dispose() }
@@ -304,6 +306,7 @@ function New-GateBundle([string]$Dir, [bool]$WithDependents) {
 }
 New-GateBundle (Join-Path $out 'gate-final') $true
 New-GateBundle (Join-Path $out 'gate-intermediate') $false
+if (-not (Test-Path -LiteralPath (Join-Path $out 'gate-final\apishared__APIShared.dll'))) { throw 'APIShared package has no BepInEx/plugins/APIShared_Serp/APIShared.dll entry.' }
 if ((Get-Sha (Join-Path $out 'gate-final\apishared__APIShared.dll')) -cne ([string]$api.candidateRuntimeSha256).ToUpperInvariant()) { throw 'Package APIShared.dll differs from the manifest candidate.' }
 foreach ($g in @(@{ Name = 'final'; Se = $candSe; Bundle = (Join-Path $out 'gate-final') }, @{ Name = 'intermediate'; Se = (Join-Path $game 'BepInEx\plugins\000shcdese'); Bundle = (Join-Path $out 'gate-intermediate') })) {
     $r = Invoke-Logged $log 'py' @('-3', (Join-Path $repo 'tools\abi\check_candidate_se.py'), '--game', $game, '--candidate-se', $g.Se, '--bundle', $g.Bundle, '--json', (Join-Path $out ("gate-$($g.Name).json")))
