@@ -123,17 +123,46 @@ namespace ByzantineCataphractTest
    var t=new Texture2D(2,2,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
    if(!t.LoadImage(File.ReadAllBytes(path),true)){UnityEngine.Object.Destroy(t);throw new InvalidDataException(path);}return t;
   }
-  internal void Trim(HashSet<string> active)
+  private const long ResidentBudgetBytes = 384L * 1024 * 1024;
+
+  // Build an active-action snapshot only when a resident track can be evicted.
+  internal void TrimIfOverBudget(Func<HashSet<string>> getActive)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes > ResidentBudgetBytes) TrimInactive(getActive(), bytes);
+  }
+
+  private long ResidentBytesForTrim()
   {
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
-   long bytes=tracks.Values.Sum(t=>t.Bytes);
-   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
+   long bytes = 0;
+   checked
+   {
+    foreach (Track track in tracks.Values) bytes += track.Bytes;
+   }
+   return bytes;
+  }
+
+  internal void Trim(HashSet<string> active)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes <= ResidentBudgetBytes && active != null) return;
+   TrimInactive(active, bytes);
+  }
+
+  private void TrimInactive(HashSet<string> active, long bytes)
+  {
+   foreach (Track track in tracks.Values.Where(track => track.Bytes > 0 && !active.Contains(track.Name)).OrderBy(track => track.Used))
+   {
+    if (bytes <= ResidentBudgetBytes) break;
+    bytes -= track.Bytes;
 #if CAT_DDS
-    dds?.RecordTrim(t.Bytes);
+    dds?.RecordTrim(track.Bytes);
 #endif
-    t.Drop();}
+    track.Drop();
+   }
   }
   public void Dispose(){
 #if CAT_DDS

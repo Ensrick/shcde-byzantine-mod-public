@@ -21,6 +21,7 @@ internal static class Program
     private static int checks;
     private static readonly List<string> completed = new List<string>();
     private static string output;
+    private static object trimDemand;
 
     private static void Check(bool condition, string message)
     { checks++; if (!condition) throw new InvalidOperationException("CHECK FAILED: " + message); }
@@ -275,12 +276,59 @@ internal static class Program
             }
             long before = retained.Values.Sum(track => track.Bytes); long active = retained["mace_walk"].Bytes;
             Check(before > 384L * 1024 * 1024, "controlled complete payload accounting exceeds trim target without allocating texture pixels");
-            bank.Trim(new HashSet<string> { "mace_walk" });
+            int snapshots = 0;
+            bank.TrimIfOverBudget(() => { snapshots++; return new HashSet<string> { "mace_walk" }; });
+            Check(snapshots == 1, "over-budget trim reads the active actions once");
             Check(retained["mace_walk"].Bytes == active && active > 0, "active track remains resident");
             Check(retained.Values.Sum(track => track.Bytes) <= 384L * 1024 * 1024 && retained.Values.Any(track => track.Bytes == 0), "inactive whole tracks evicted to established target");
             Check(bank.DdsCounters().Contains("trimmedTracks=") && !bank.DdsCounters().Contains("trimmedTracks=0 "), "evictions expose bounded compressed-byte counters");
         }
         completed.Add("actual-compressed-payload-whole-track-LRU");
+    }
+
+    private static object WarmTrimDemand(string template)
+    {
+        using (var bank = new ArtBank(template, new PageIo()))
+        {
+            const int count = 8192;
+            long budget = 384L * 1024 * 1024;
+            ArtBank.Track track = bank.Get("mace_walk", 0);
+            Check(track.Bytes > 0 && track.Bytes < budget, "fixture has a resident sub-budget DDS track");
+            var bindings = new Dictionary<int, ArtBank.Track> { { 1, track }, { 2, track }, { 3, track } };
+            int builds = 0;
+            Func<HashSet<string>> snapshot = () =>
+            {
+                builds++;
+                return new HashSet<string>(bindings.Values.Select(binding => binding.Name));
+            };
+            for (int i = 0; i < 512; i++)
+            {
+                bank.Trim(snapshot());
+                bank.TrimIfOverBudget(snapshot);
+            }
+            int before = builds;
+            long start = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < count; i++) bank.Trim(snapshot());
+            long eagerAllocated = GC.GetAllocatedBytesForCurrentThread() - start;
+            start = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < count; i++) bank.TrimIfOverBudget(snapshot);
+            long demandAllocated = GC.GetAllocatedBytesForCurrentThread() - start;
+            Check(builds == before + count && eagerAllocated > 0 && demandAllocated == 0,
+                "warm trim allocates nothing without active-action demand");
+            before = builds;
+            Check(Task.Run(() => Error(() => bank.TrimIfOverBudget(snapshot))).GetAwaiter().GetResult()
+                is InvalidDataException && builds == before, "wrong-thread refusal precedes the active snapshot");
+            long resident = track.Bytes;
+            track.Bytes = budget;
+            try
+            {
+                bank.TrimIfOverBudget(snapshot);
+                Check(builds == before && track.Bytes == budget, "exact-budget trim preserves residency without an active snapshot");
+            }
+            finally { track.Bytes = resident; }
+            completed.Add("warm-trim-snapshot-demand");
+            return new { count, eagerAllocated, demandAllocated };
+        }
     }
 
     private static void LegacyPng()
@@ -390,7 +438,7 @@ internal static class Program
         try
         {
             string template = BuildBoundFixture(source);
-            MarkerInventoryPaths(template); Happy(template); PolicyRefusals(template); LazyCorruptionAndFailure(template); Trim(template); LegacyPng(); RootSelection(template); QualifiedSmallReader();
+            MarkerInventoryPaths(template); Happy(template); PolicyRefusals(template); LazyCorruptionAndFailure(template); Trim(template); trimDemand = WarmTrimDemand(template); LegacyPng(); RootSelection(template); QualifiedSmallReader();
             complete = true; return 0;
         }
         catch (Exception error) { failure = error.ToString(); Console.Error.WriteLine(error); return 1; }
@@ -398,7 +446,7 @@ internal static class Program
         {
             File.WriteAllText(Path.Combine(output, "RESULT.json"), JsonSerializer.Serialize(new {
                 schema = "cat-dds-managed-boundary-checks/1", complete, checks, cases = completed,
-                assemblySha256 = Hash(File.ReadAllBytes(typeof(Program).Assembly.Location)), runtimeVersion = Environment.Version.ToString(),
+                assemblySha256 = Hash(File.ReadAllBytes(typeof(Program).Assembly.Location)), runtimeVersion = Environment.Version.ToString(), trimDemand,
                 actual_game_or_Unity_executed = false, converted_art_pixels_verified = false,
                 complete_bank_page_Io = "controlled tiny headers; not real DDS payload qualification",
                 qualified_helpers = "unchanged source; real small byte reader/hash/upload with controlled Unity",
