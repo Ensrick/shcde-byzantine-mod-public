@@ -10,6 +10,14 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
+## 0.1.1.9 (2026-12-03, Units 0.1.77.8 dependency binding on Codex's 0.1.1.8, staged, not installed)
+
+Requalify Codex's 0.1.1.8 (CAT-PERF-01, `ffd5f61c`, installed 2026-12-03, receipt 20261203-154433; its own record is on
+that commit) for ByzantineUnits 0.1.77.8 (`cd98444f`), built on side branch
+`claude/cataphract-01119-units-binding-20261203` (c61935e5 on ffd5f61c); main's source is unchanged. `UnitsBridge`
+accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.8; nothing else changes. Evidence:
+`units-binding-0.1.77.1/checks-output-0.1.1.9*.txt` (26/26 each) and `lifecycle-regression-0.1.1.9.txt`.
+
 ## 0.1.1.7 (2026-11-27, Units 0.1.77.7 dependency binding, installed, receipt 20261127-174318)
 
 Requalify 0.1.1.6 for ByzantineUnits 0.1.77.7 (editor tab click rows, `85bdccda`), built on side branch

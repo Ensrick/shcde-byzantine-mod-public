@@ -1,0 +1,5 @@
+GC evidence: collector-mode mode=Enabled incremental=true slice_ns=3000000 heap_bytes=305426432
+collections in the placement phase: 18 (18 gc rows); 0 of the rows fall in a frame over 50 ms
+run GC cost (median GC-only frame over 50 ms in the placement phase): not measurable in this run
+(2b) Byzantine windows 0 blocking collections in 23.5 s = 0.000/s (0/39 windows); stock 0 in 18.0 s = 0.000/s, floored 0.055/s (0/30 windows): ratio 0.00, limit 2 -> PASS
+PERF-02 frames: PASS (no over-limit frame left) (calls and stock baseline still as the current check)

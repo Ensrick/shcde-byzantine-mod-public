@@ -36,9 +36,21 @@ internal static class Program
         Check(FirstUseBudget.Decide(false, true, R, P, true, 0) == FirstUseBudget.Step.Wait, "colour up, mask reading: wait");
         Check(FirstUseBudget.Decide(false, true, R, R, true, 0) == FirstUseBudget.Step.UploadMask, "colour up, mask verified: upload mask and publish");
         Check(FirstUseBudget.Decide(false, false, F, R, true, 0) == FirstUseBudget.Step.UploadColour, "failed background read: the upload's own verified read reports it");
-        Check(FirstUseBudget.Decide(false, false, P, P, false, FirstUseBudget.MaxWaitFrames + 1) == FirstUseBudget.Step.Synchronous,
-            "waited past the bound: synchronous, as before");
-        Check(FirstUseBudget.Decide(false, false, P, P, false, FirstUseBudget.MaxWaitFrames) == FirstUseBudget.Step.Wait, "at the bound: still waits");
+        // Units 0.1.77.8 / Preview 0.1.18.8: no Unity-thread read while the files are queued or being read.
+        Check(FirstUseBudget.Decide(false, false, P, P, false, FirstUseBudget.MaxWaitFrames + 1) == FirstUseBudget.Step.Wait,
+            "still reading past 45 frames: waits (no Unity-thread read)");
+        Check(FirstUseBudget.Decide(false, false, A, A, true, FirstUseBudget.MaxWaitFrames + 50) == FirstUseBudget.Step.Wait,
+            "not in the store past 45 frames: re-requested by the caller, waits");
+        Check(FirstUseBudget.Decide(false, false, R, P, false, FirstUseBudget.MaxWaitFrames) == FirstUseBudget.Step.Wait,
+            "colour read, frame's upload used, at 45 frames: still waits for the shared upload");
+        Check(FirstUseBudget.Decide(false, false, R, P, false, FirstUseBudget.MaxWaitFrames + 1) == FirstUseBudget.Step.UploadColour,
+            "colour read, past 45 frames: uploads although the frame's shared upload is used");
+        Check(FirstUseBudget.Decide(false, true, R, R, false, FirstUseBudget.MaxWaitFrames + 1) == FirstUseBudget.Step.UploadMask,
+            "mask read, past 45 frames: uploads and publishes");
+        Check(FirstUseBudget.Decide(false, false, P, P, false, FirstUseBudget.MaxStallFrames) == FirstUseBudget.Step.Wait,
+            "at the stall bound: still waits");
+        Check(FirstUseBudget.Decide(false, false, P, P, false, FirstUseBudget.MaxStallFrames + 1) == FirstUseBudget.Step.Synchronous,
+            "past 600 frames (stalled disk): synchronous, as before");
 
         Console.WriteLine("== 2. per-frame upload slot");
         AppDomain.CurrentDomain.SetData(FirstUseBudget.Slot, null);

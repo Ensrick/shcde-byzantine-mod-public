@@ -15,6 +15,11 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
+## 0.1.18.8 cold-session diagnostics; no Unity-thread page read while a background read is pending (2026-12-03, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-01188-cold-20261203` (28869000 on 0.1.18.7). Record: `recipes/0.1.18.8-cold/README.md`.
+  0.1.19 must carry 0.1.18.1 to 0.1.18.8.
+
 ## 0.1.18.7 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, installed 17:25, receipt 20261127-172508)
 
 - Built from `claude/preview-01187-perf02e-20261127` (49c65051 on 0.1.18.6). Record: `recipes/0.1.18.7-perf02e/README.md`.

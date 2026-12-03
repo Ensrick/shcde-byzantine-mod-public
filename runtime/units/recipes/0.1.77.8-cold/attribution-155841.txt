@@ -1,0 +1,196 @@
+12559 art-phase rows; 999 frame-phase rows; 40 frame counters; frames over 100.0 ms: 30
+
+== frame 4 window -1 None: dt 14610.9 ms (script 4954.0); logged self time 0.0 ms; unlogged 14610.9 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+16 gen1=+16 gen2=+16 heap_bytes=876294144
+   frame-phase    Units driver-panel        16.5 ms  alloc_bytes=761856
+
+== frame 98 window -1 None: dt 8244.2 ms (script 8243.5); logged self time 0.0 ms; unlogged 8244.2 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1011957760
+   frame-phase    Units gc                   0.0 ms  gen0=+4 gen1=+4 gen2=+4 heap_bytes=1092124672
+
+== frame 2 window -1 None: dt 982.1 ms (script 353.8); logged self time 0.0 ms; unlogged 982.1 ms
+   frame-phase  Preview driver-menu          6.3 ms  alloc_bytes=16384
+   frame-phase  Preview driver-refresh       5.0 ms  alloc_bytes=0
+   frame-phase    Units driver-panel         2.1 ms  alloc_bytes=0
+   frame-phase    Units driver-refresh       5.1 ms  alloc_bytes=0
+   frame-phase    Units driver-late          3.7 ms  alloc_bytes=0
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=664080384
+
+== frame 6 window -1 None: dt 837.5 ms (script 741.0); logged self time 0.0 ms; unlogged 837.5 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+2 gen1=+2 gen2=+2 heap_bytes=935788544
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=910602240
+
+== frame 7 window -1 None: dt 637.7 ms (script 633.4); logged self time 0.0 ms; unlogged 637.7 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=910602240
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=11243520
+
+== frame 5 window -1 None: dt 634.6 ms (script 525.2); logged self time 0.0 ms; unlogged 634.6 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+25 gen1=+25 gen2=+25 heap_bytes=978108416
+
+== frame 7206 window 40 Vanguard: dt 519.0 ms (script 518.2); logged self time 0.2 ms; unlogged 518.8 ms
+   frame-phase    Units driver-refresh     514.5 ms  alloc_bytes=1785856
+   frame-phase    Units hook-covered       514.7 ms  paints=30 paint_frame=7205
+   frame-phase    Units hook-covered         2.9 ms  paints=10 paint_frame=7206
+   frame-phase    Units hook-covered         2.2 ms  paints=15 paint_frame=7210
+   frame-phase    Units hook-covered        18.2 ms  paints=13 paint_frame=7216
+   frame-phase    Units hook-covered         2.4 ms  paints=19 paint_frame=7226
+
+== frame 6630 window 34 Vanguard: dt 518.2 ms (script 517.6); logged self time 18.7 ms; unlogged 499.6 ms
+      Units read                       9.9 ms  x1
+      Units upload_call                4.8 ms  x2
+      Units hash                       3.2 ms  x1
+   frame-phase    Units driver-refresh     513.9 ms  alloc_bytes=1798144
+   frame-phase    Units hook-covered       512.0 ms  paints=20 paint_frame=6629
+   frame-phase    Units hook-covered         3.1 ms  paints=11 paint_frame=6630
+   frame-phase    Units hook-covered         5.5 ms  paints=15 paint_frame=6635
+   frame-phase    Units hook-covered        23.1 ms  paints=15 paint_frame=6640
+   pages: page1.dds, page1_m.dds, ByzantineUnits_Vanguard_body_skirmisher_page1, ByzantineUnits_Vanguard_body_skirmisher_page1_m, SpriteArtwork.CaptureVerified
+
+== frame 6091 window -1 None: dt 475.7 ms (script 474.9); logged self time 29.7 ms; unlogged 446.0 ms
+    Preview upload_call               25.4 ms  x1
+    Preview first-use-step             4.0 ms  x2
+   frame-phase  Preview driver-refresh     472.6 ms  alloc_bytes=454656
+   frame-phase  Preview driver-refresh      16.0 ms  alloc_bytes=372736
+   frame-phase    Units hook-covered         2.5 ms  paints=11 paint_frame=6091
+   frame-phase    Units hook-covered         2.5 ms  paints=6 paint_frame=6096
+   frame-phase    Units hook-covered         3.3 ms  paints=12 paint_frame=6097
+   pages: page0_m.dds, ByzantinePreview_BorderRider_body_horse_archer_page0_m, SpriteArtwork.CaptureVerified
+
+== frame 31 window -1 None: dt 466.9 ms (script 465.4); logged self time 327.9 ms; unlogged 139.1 ms
+   IconBearerController bank-realization          67.1 ms  x2
+   IconBearerController upload_call               46.0 ms  x4
+   IconBearerController read                      43.7 ms  x6
+   IconBearerController hash                      34.4 ms  x6
+   TeamHeraldry hash                      33.4 ms  x4
+      Units capture                   26.3 ms  x2
+   TeamHeraldry capture                   18.8 ms  x6
+      Units upload_call               17.4 ms  x2
+      Units read                      17.1 ms  x1
+      Units hash                      11.1 ms  x1
+   IconBearerController sprite-create             10.5 ms  x2112
+   IconBearerController keep                       0.8 ms  x2130
+      Units context                    0.7 ms  x2
+   frame-phase    Units gc                   0.0 ms  gen0=+3 gen1=+3 gen2=+3 heap_bytes=989630464
+   pages: page0.dds, page0_m.dds, ByzantineUnits_IconBearer_body_bedouin_healer_page0, ByzantineUnits_IconBearer_body_bedouin_healer_page0_m, SpriteArtwork.CaptureBytes, SpriteArtwork.CaptureVerified, page0.dds, page0_m.dds
+
+== frame 6345 window -1 None: dt 454.7 ms (script 454.1); logged self time 0.0 ms; unlogged 454.7 ms
+   frame-phase    Units hook-covered         2.8 ms  paints=11 paint_frame=6345
+   frame-phase    Units hook-covered         4.2 ms  paints=9 paint_frame=6348
+   frame-phase    Units hook-covered         2.1 ms  paints=5 paint_frame=6350
+   frame-phase    Units hook-covered         2.0 ms  paints=4 paint_frame=6352
+   frame-phase    Units hook-covered        25.1 ms  paints=16 paint_frame=6354
+
+== frame 97 window -1 None: dt 414.8 ms (script 175.3); logged self time 130.3 ms; unlogged 284.4 ms
+   CataphractTest cat-dds-header           130.3 ms  x212
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1011957760
+
+== frame 10 window -1 None: dt 308.0 ms (script 301.5); logged self time 0.0 ms; unlogged 308.0 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=13045760
+
+== frame 7445 window 43 Sentinel: dt 296.8 ms (script 296.0); logged self time 0.3 ms; unlogged 296.5 ms
+   frame-phase    Units driver-refresh     290.7 ms  alloc_bytes=1114112
+   frame-phase    Units hook-covered       289.4 ms  paints=34 paint_frame=7444
+   frame-phase    Units hook-covered         3.3 ms  paints=12 paint_frame=7445
+   frame-phase    Units hook-covered        18.3 ms  paints=20 paint_frame=7487
+
+== frame 7815 window 46 FireSiphoner: dt 290.0 ms (script 289.4); logged self time 0.3 ms; unlogged 289.7 ms
+   frame-phase    Units driver-refresh     286.0 ms  alloc_bytes=491520
+   frame-phase    Units hook-covered       285.7 ms  paints=29 paint_frame=7814
+   frame-phase    Units hook-covered         4.5 ms  paints=20 paint_frame=7815
+   frame-phase  Preview hook-covered         2.6 ms  paints=8 paint_frame=7816
+   frame-phase    Units hook-covered         3.0 ms  paints=9 paint_frame=7832
+   frame-phase    Units hook-covered         2.1 ms  paints=10 paint_frame=7840
+   frame-phase    Units hook-covered        19.6 ms  paints=22 paint_frame=7842
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1090330624
+
+== frame 18 window -1 None: dt 271.4 ms (script 270.9); logged self time 0.0 ms; unlogged 271.4 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=929484800
+
+== frame 6976 window 37 Vanguard: dt 248.2 ms (script 247.6); logged self time 0.2 ms; unlogged 248.0 ms
+   frame-phase    Units driver-refresh     245.4 ms  alloc_bytes=2293760
+   frame-phase    Units hook-covered       245.2 ms  paints=19 paint_frame=6975
+   frame-phase    Units hook-covered         8.9 ms  paints=24 paint_frame=6981
+   frame-phase    Units hook-covered         3.9 ms  paints=9 paint_frame=6985
+   frame-phase    Units hook-covered        11.2 ms  paints=21 paint_frame=6990
+   frame-phase    Units hook-covered        20.5 ms  paints=23 paint_frame=6991
+   frame-phase    Units hook-covered         6.0 ms  paints=18 paint_frame=6992
+   frame-phase  Preview hook-covered         3.8 ms  paints=8 paint_frame=6993
+
+== frame 5621 window -1 None: dt 222.9 ms (script 222.0); logged self time 0.0 ms; unlogged 222.9 ms
+   frame-phase    Units hook-covered         5.3 ms  paints=7 paint_frame=5620
+
+== frame 69 window -1 None: dt 217.6 ms (script 217.0); logged self time 0.0 ms; unlogged 217.6 ms
+
+== frame 32 window -1 None: dt 217.5 ms (script 217.1); logged self time 0.0 ms; unlogged 217.5 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+3 gen1=+3 gen2=+3 heap_bytes=989630464
+
+== frame 59 window -1 None: dt 212.5 ms (script 211.9); logged self time 0.0 ms; unlogged 212.5 ms
+
+== frame 48 window -1 None: dt 196.2 ms (script 195.8); logged self time 0.0 ms; unlogged 196.2 ms
+
+== frame 22 window -1 None: dt 184.9 ms (script 184.5); logged self time 0.0 ms; unlogged 184.9 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=10330112
+
+== frame 28 window -1 None: dt 177.9 ms (script 177.3); logged self time 0.0 ms; unlogged 177.9 ms
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=21696512
+
+== frame 80 window -1 None: dt 169.8 ms (script 169.5); logged self time 0.0 ms; unlogged 169.8 ms
+
+== frame 3 window -1 None: dt 157.9 ms (script 157.7); logged self time 0.0 ms; unlogged 157.9 ms
+   frame-phase    Units gc                   0.0 ms  gen0=+16 gen1=+16 gen2=+16 heap_bytes=876294144
+
+== frame 6089 window -1 None: dt 138.4 ms (script 137.7); logged self time 95.0 ms; unlogged 43.4 ms
+    Preview upload_call               34.0 ms  x1
+    Preview first-use-step            33.1 ms  x2
+    Preview upload                    27.2 ms  x1
+    Preview capture                    0.6 ms  x1
+   frame-phase  Preview driver-refresh      96.0 ms  alloc_bytes=33497088
+   frame-phase    Units alloc-frame          0.0 ms  alloc_bytes=33607680
+   frame-phase  Preview driver-refresh      32.8 ms  alloc_bytes=36864
+   frame-phase    Units gc                   0.0 ms  gen0=+1 gen1=+1 gen2=+1 heap_bytes=1058947072
+   pages: page0.dds, ByzantinePreview_Hoplite_body_pikeman_page0, SpriteArtwork.CaptureVerified
+
+== frame 37 window -1 None: dt 136.0 ms (script 135.3); logged self time 0.0 ms; unlogged 136.0 ms
+
+== frame 7343 window 42 Sentinel: dt 126.0 ms (script 125.4); logged self time 131.9 ms; unlogged -5.9 ms
+      Units upload_call              108.7 ms  x3
+   TeamHeraldry header-read               15.8 ms  x2
+      Units first-use-step             1.8 ms  x1
+   TeamHeraldry read                       1.2 ms  x2
+   TeamHeraldry upload_call                1.2 ms  x2
+   TeamHeraldry capture                    1.2 ms  x4
+      Units capture                    0.9 ms  x2
+   frame-phase    Units hook-covered       120.4 ms  paints=22 paint_frame=7342
+   frame-phase    Units driver-refresh      36.6 ms  alloc_bytes=1036288
+   frame-phase    Units hook-covered         6.3 ms  paints=31 paint_frame=7343
+   frame-phase    Units hook-covered         2.6 ms  paints=22 paint_frame=7351
+   frame-phase    Units hook-covered        21.5 ms  paints=12 paint_frame=7353
+   pages: ByzantineStanding_R4_Sentinel__pattern_4__alert.dds, ByzantineStanding_R4_Sentinel__pattern_4__alert_m.dds, Sentinel__pattern_4__alert.dds, Sentinel__pattern_4__alert_m.dds, page20.dds, page21.dds, page21_m.dds, ByzantineUnits_Sentinel_body_archer_page20, ByzantineUnits_Sentinel_body_archer_page21, ByzantineUnits_Sentinel_body_archer_page21_m, SpriteArtwork.CaptureBytes, SpriteArtwork.CaptureVerif
+
+== frame 14 window -1 None: dt 114.3 ms (script 113.7); logged self time 0.0 ms; unlogged 114.3 ms
+
+== all frames over the limit, self time by plugin/stage
+      Units upload_call              130.9 ms
+   CataphractTest cat-dds-header           130.3 ms
+   IconBearerController bank-realization          67.1 ms
+    Preview upload_call               59.3 ms
+   IconBearerController upload_call               46.0 ms
+   IconBearerController read                      43.7 ms
+    Preview first-use-step            37.2 ms
+   IconBearerController hash                      34.4 ms
+   TeamHeraldry hash                      33.9 ms
+      Units capture                   27.5 ms
+    Preview upload                    27.3 ms
+      Units read                      26.9 ms
+   TeamHeraldry capture                   20.2 ms
+   TeamHeraldry header-read               15.8 ms
+      Units hash                      14.4 ms
+
+== uncovered time in placement-window frames over the limit (needs PERF-02c frame-phase rows)
+window                 frame ms no art row  pre-row by phases unexplained  phase rows (ms) / gc
+#40 Vanguard              519.0      518.9     -0.2     514.5         4.4  Units:driver-refresh 514.5 | hook-covered 514.7 (paints=30 paint_frame=7205), 2.9 (paints=10 paint_frame=7206)
+#34 Vanguard              518.2      500.9      4.5     496.6         4.3  Units:driver-refresh 513.9 | hook-covered 512.0 (paints=20 paint_frame=6629)
+#43 Sentinel              296.8      296.6      3.9     290.6         6.0  Units:driver-refresh 290.7 | hook-covered 289.4 (paints=34 paint_frame=7444)
+#46 FireSiphoner          290.0      289.9      0.7     285.9         4.0  Units:driver-refresh 286.0 | gc gen0=+1 gen1=+1 gen2=+1 heap_bytes=1090330624 | hook-covered 285.7 (paints=29 paint_frame=7814), 4.5 (paints=20 paint_frame=7815)
+#37 Vanguard              248.2      248.1      1.9     245.3         2.8  Units:driver-refresh 245.4 | hook-covered 245.2 (paints=19 paint_frame=6975)
+#42 Sentinel              126.0       33.8     18.4       5.8        28.0  Units:driver-refresh 36.6 | hook-covered 120.4 (paints=22 paint_frame=7342)

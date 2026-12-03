@@ -1,0 +1,34 @@
+== run-20261203-155841
+                   Units first-use-step       n=   66 total=  1148.9 ms max=   62.2 >50ms=1
+                   Units upload               n=   78 total=  1111.9 ms max=   60.8 >50ms=1
+                   Units upload_call          n=   78 total=  1087.3 ms max=   46.9 >50ms=0
+            TeamHeraldry standing-realization n= 1000 total=   645.9 ms max=   23.3 >50ms=0
+            TeamHeraldry texture-pair         n=   36 total=   614.1 ms max=   21.3 >50ms=0
+                   Units metadata             n=   34 total=   604.5 ms max=  221.3 >50ms=1
+            TeamHeraldry header-read          n=   72 total=   520.1 ms max=   10.4 >50ms=0
+                 Preview metadata             n=  124 total=   485.2 ms max=   23.9 >50ms=0
+                 Preview first-use-step       n=   32 total=   416.3 ms max=   92.4 >50ms=1
+                 Preview upload               n=   32 total=   306.0 ms max=   61.2 >50ms=1
+                 Preview upload_call          n=   32 total=   273.3 ms max=   34.0 >50ms=0
+    IconBearerController bank-realization     n=    2 total=   202.8 ms max=  117.1 >50ms=2
+          CataphractTest cat-dds-header       n=  212 total=   130.3 ms max=    5.5 >50ms=0
+                 Preview header-read          n=  620 total=   125.5 ms max=    3.3 >50ms=0
+            TeamHeraldry capture              n=  186 total=   117.3 ms max=   17.7 >50ms=0
+            TeamHeraldry texture-load         n=   72 total=    74.1 ms max=    2.5 >50ms=0
+== run-20261203-160231
+                   Units first-use-step       n=   63 total=   667.9 ms max=   31.3 >50ms=0
+                   Units metadata             n=   34 total=   599.3 ms max=  235.7 >50ms=1
+                   Units upload               n=   70 total=   596.6 ms max=   28.8 >50ms=0
+                   Units upload_call          n=   70 total=   576.8 ms max=   20.7 >50ms=0
+                 Preview metadata             n=  124 total=   516.0 ms max=   20.3 >50ms=0
+                 Preview first-use-step       n=   34 total=   277.9 ms max=   20.6 >50ms=0
+    IconBearerController bank-realization     n=    2 total=   231.7 ms max=  118.0 >50ms=2
+                 Preview upload               n=   34 total=   193.9 ms max=   18.1 >50ms=0
+                 Preview upload_call          n=   34 total=   192.7 ms max=   18.0 >50ms=0
+                 Preview header-read          n=  620 total=   124.9 ms max=    3.3 >50ms=0
+          CataphractTest cat-dds-header       n=  212 total=   117.3 ms max=    3.8 >50ms=0
+            TeamHeraldry capture              n=  170 total=   104.1 ms max=   18.8 >50ms=0
+            TeamHeraldry standing-realization n=  946 total=    94.5 ms max=    5.5 >50ms=0
+    IconBearerController upload               n=    4 total=    84.0 ms max=   39.3 >50ms=0
+    IconBearerController upload_call          n=    4 total=    83.8 ms max=   39.3 >50ms=0
+            TeamHeraldry texture-pair         n=   31 total=    75.4 ms max=    4.2 >50ms=0
