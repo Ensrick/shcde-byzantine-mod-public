@@ -154,6 +154,9 @@ namespace ByzantinePreview
             finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
         }
 
+        // The shared HUD already validates the live native slot and carrier (Codex 0a035b217).
+        internal bool HasSelectionTag(int globalId) => saveRegistered && identities.Contains(globalId);
+
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {
             global = 0;

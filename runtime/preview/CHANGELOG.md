@@ -1,5 +1,16 @@
 # Byzantine animation preview
 
+## 0.1.18.12 Codex fold: Hoplite metadata reuse, narrower cursor prefetch, HUD matchers, ghost pump (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.18.11 (693de15f, superseded before install; non-blocking Lord and Hoplite combat reads, `max_wait_site`);
+  carries 0.1.18.1 to 0.1.18.11 (PRV-05 included).
+- Codex 817459f3b: the Hoplite appearance bank reuses validated metadata instead of preflighting every track again, the
+  editor menu prefetches only the default Hoplite's Main track for the cursor (armed or placed Hoplites still prefetch all
+  tracks), and art rows carry raw clock and thread endpoints. The 0.1.18.8 editor-open file warm stays.
+- Codex 0a035b217 (Preview part): saved-tag matchers for ByzantineUnits' optional shared troop groups (default off).
+- The editor-ghost pump change (Codex editor-ghost-pump-source-1), as in ByzantineUnits 0.1.77.10.
+- Record: `runtime/units/recipes/0.1.77.10-codex-fold/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.12.
+
 ## 0.1.18.11 non-blocking Lord and Hoplite combat reads (2026-12-03, staged from a side branch, not installed)
 
 - Built on 0.1.18.10 (7c3cde96); carries 0.1.18.1 to 0.1.18.10 (PRV-05 included). Warm S1 run-20261203-172042 with

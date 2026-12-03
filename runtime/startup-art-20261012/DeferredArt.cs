@@ -65,6 +65,9 @@ namespace ByzantineStartupArt
             internal Texture2D PendingColour;
             internal bool Queued;
             internal bool Promoted; // Units 0.1.77.8 / Preview 0.1.18.8: its files were moved to the front of the read queue
+            // Units 0.1.77.10 / Preview 0.1.18.12 (Codex editor-ghost-pump-source-1): the frame an editor-only PrefetchFrame
+            // queued this page; the pump skips it on that frame. A draw or an urgent request clears it.
+            internal int EditorPrefetchFrame = -1;
             internal int WaitSince = -1;
         }
 
@@ -251,19 +254,24 @@ namespace ByzantineStartupArt
             }
             DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height);
             DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height);
-            Enqueue(page, false);
+            Enqueue(page, false, Time.frameCount);
             return true;
         }
 
-        private static void Enqueue(Page page, bool urgent)
+        private static void Enqueue(Page page, bool urgent, int editorPrefetchFrame = -1)
         {
             lock (pumpGate)
             {
                 if (page.Queued)
                 {
-                    if (urgent && pumpQueue.Count > 1 && !ReferenceEquals(pumpQueue[0], page)) { pumpQueue.Remove(page); pumpQueue.Insert(0, page); }
+                    if (urgent)
+                    {
+                        Volatile.Write(ref page.EditorPrefetchFrame, -1);
+                        if (pumpQueue.Count > 1 && !ReferenceEquals(pumpQueue[0], page)) { pumpQueue.Remove(page); pumpQueue.Insert(0, page); }
+                    }
                     return;
                 }
+                Volatile.Write(ref page.EditorPrefetchFrame, editorPrefetchFrame);
                 page.Queued = true;
                 if (urgent) pumpQueue.Insert(0, page); else pumpQueue.Add(page);
                 Volatile.Write(ref pumpCount, pumpQueue.Count);
@@ -278,6 +286,7 @@ namespace ByzantineStartupArt
                 {
                     Page page = batch[i];
                     if (page.Queued) pumpQueue.Remove(page);
+                    Volatile.Write(ref page.EditorPrefetchFrame, -1);
                     page.Queued = true;
                     pumpQueue.Insert(0, page);
                 }
@@ -335,6 +344,7 @@ namespace ByzantineStartupArt
                 foreach (Page page in queued)
                 {
                     if (Thread.CurrentThread.ManagedThreadId != page.OwnerThread) continue;
+                    if (Volatile.Read(ref page.EditorPrefetchFrame) == now) continue;
                     try { if (Advance(page, now, page.Label, false)) return; }
                     catch (Exception) { } // FailPage recorded it; draws keep the native frame as for any failed page
                 }
