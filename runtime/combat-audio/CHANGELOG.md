@@ -1,5 +1,21 @@
 # Combat audio changelog
 
+## 0.2.0.3 (2026-12-03; PROPOSED, staged for the author's bow listening check, builds issue #38 / AUD-05)
+
+- Source: Codex's file image `bow-release-normal-product-source-1/image` (shcde-framework-plan .local
+  autonomous-20261130), committed unchanged except the version strings. Versioned 0.2.0.3 because 0.2.0.2 is
+  Codex's shared-pain line (branches codex/combat-shared-pain-20261202, codex/shared-combataudio-cohort-20261202).
+- Bow route: a failing log listener can no longer stop the one stock forward or the per-clip count line
+  (NativeSfxSwapRoute catch and summary). Bow rotation, BowShots.dat and the clip mix are unchanged.
+- Batch mode: no swap or hurt route installs under `-batchmode` (self-test runs).
+- Shared pain path (from the 0.2.0.2 line), dormant on every current APIShared: `SharedHurtPlayback` binds
+  APIShared.Audio by reflection only when `SoundSituation` defines MeleePain and ProjectilePain; installed 0.73.4 and
+  staged 0.84.0 define neither, so `Prepare` returns Legacy and the existing private 10% melee/projectile hurt
+  routes install exactly as in 0.2.0.1. No compile-time APIShared reference. It activates only with an APIShared
+  release carrying #160/#161.
+- Sound quarantine unchanged: bow is still the only reopened family; no other sound is reactivated.
+- Listening acceptance is the author's.
+
 ## 0.2.0.1 (2026-11-26)
 
 - Add info.json: GUID ByzantineCombatAudio (the BepInEx GUID), NetworkMode 0

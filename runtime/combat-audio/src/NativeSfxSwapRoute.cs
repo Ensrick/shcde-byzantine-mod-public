@@ -99,7 +99,12 @@ namespace ByzantineCombatAudio
                 if (bowSamples != null && !bowFailed && BowShotPolicy.IsRelease(name, false))
                 {
                     try { if (Eligible(manager, volume, force)) routed = PickBow(sound); }
-                    catch (Exception ex) { bowFailed = true; routed = sound; log.LogWarning("Bow swap disabled; forwarding stock audio: " + ex.Message); }
+                    catch (Exception ex)
+                    {
+                        bowFailed = true; routed = sound;
+                        // A diagnostic listener must not prevent the one stock forward.
+                        try { log.LogWarning("Bow swap disabled; forwarding stock audio: " + ex.Message); } catch { }
+                    }
                 }
                 else if (swordSamples != null && !swordFailed && SwordImpactPolicy.IsImpact(name))
                 {
@@ -135,7 +140,10 @@ namespace ByzantineCombatAudio
             int variant = bowShuffle.Next();
             bowCounts[variant]++; bowSubmitted++;
             if (bowSubmitted == 1 || bowSubmitted % 64 == 0)
-                log.LogInfo("Bow releases submitted: " + bowSubmitted + "; per-clip counts=" + string.Join(",", bowCounts));
+            {
+                // Logging is observational; a listener failure cannot change this choice.
+                try { log.LogInfo("Bow releases submitted: " + bowSubmitted + "; per-clip counts=" + string.Join(",", bowCounts)); } catch { }
+            }
             return variant < bowCustom.Length ? bowCustom[variant] : bowNative[variant - bowCustom.Length];
         }
 
