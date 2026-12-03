@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace StrongholdStaticPreview
 {
+    internal delegate bool TryRuinIdentity(int globalId, out int variant);
     internal sealed class BuildingArtOverlay
     {
         private const ushort RuinMarkerBase = 0xB100;
@@ -20,8 +21,10 @@ namespace StrongholdStaticPreview
         }
 
         private readonly ManualLogSource log;
-        private readonly GarrisonIdentityStore garrisonIdentities;
-        private readonly RuinsIdentityStore ruinsIdentities;
+        private readonly Func<int, bool> isGarrison;
+        private readonly TryRuinIdentity tryRuin;
+        private readonly Func<bool> sourceReady;
+        private readonly Action<int, int> adoptLegacy;
         private readonly Color ruinsTint;
         private readonly Sprite[] ruins;
         private readonly Sprite garrison;
@@ -36,10 +39,24 @@ namespace StrongholdStaticPreview
 
         internal BuildingArtOverlay(ManualLogSource logger, string directory,
             GarrisonIdentityStore garrisonStore, RuinsIdentityStore ruinsStore, Color ruinColor)
+            : this(logger, directory, garrisonStore.IsBuilding, ruinsStore.TryGet,
+                () => true, ruinsStore.Add, ruinColor) { }
+
+        // This view consumes only the coordinator's completed paired publication.
+        // It cannot infer or adopt identities from native sprite marker fields.
+        internal BuildingArtOverlay(ManualLogSource logger, string directory,
+            Func<int, bool> isGarrison, TryRuinIdentity tryRuin, Func<bool> sourceReady, Color ruinColor)
+            : this(logger, directory, isGarrison, tryRuin, sourceReady, null, ruinColor) { }
+
+        private BuildingArtOverlay(ManualLogSource logger, string directory,
+            Func<int, bool> isGarrison, TryRuinIdentity tryRuin, Func<bool> sourceReady,
+            Action<int, int> adoptLegacy, Color ruinColor)
         {
             log = logger;
-            garrisonIdentities = garrisonStore;
-            ruinsIdentities = ruinsStore;
+            this.isGarrison = isGarrison ?? throw new ArgumentNullException(nameof(isGarrison));
+            this.tryRuin = tryRuin ?? throw new ArgumentNullException(nameof(tryRuin));
+            this.sourceReady = sourceReady ?? throw new ArgumentNullException(nameof(sourceReady));
+            this.adoptLegacy = adoptLegacy;
             ruinsTint = ruinColor;
             ruins = new Sprite[BuildingPreviewCatalog.Entries.Length];
             for (int i = 0; i < ruins.Length; i++)
@@ -52,6 +69,7 @@ namespace StrongholdStaticPreview
 
         internal unsafe void Update()
         {
+            if (!sourceReady()) { Clear(); return; }
             bool flattened = EngineInterface.FlattenedLandscape;
             // Respond to an absolute mode change even while paused or between
             // scans. Flipping a local flag would put newly placed visuals out of sync.
@@ -87,18 +105,18 @@ namespace StrongholdStaticPreview
                 if (!buildings.TryGetBuildingById(id, out GameBuilding* building)) continue;
                 ushort marker = building->r_ProductionQuotaId;
                 if (building->r_GlobalId <= int.MaxValue &&
-                    garrisonIdentities.IsBuilding((int)building->r_GlobalId))
+                    isGarrison((int)building->r_GlobalId))
                     SyncVisual(id, building, GarrisonMarker, garrison);
                 else if (building->r_GlobalId <= int.MaxValue &&
-                    ruinsIdentities.TryGet((int)building->r_GlobalId, out int index))
+                    tryRuin((int)building->r_GlobalId, out int index))
                     SyncVisual(id, building, (ushort)(RuinMarkerBase + index), ruins[index]);
-                else if (TryGetSprite(marker, out Sprite sprite))
+                else if (adoptLegacy != null && TryGetSprite(marker, out Sprite sprite))
                 {
                     int legacyIndex = marker - RuinMarkerBase;
                     if ((uint)legacyIndex < ruins.Length &&
                         building->r_BuildingType == eStructs.STRUCT_RUINS &&
                         building->r_GlobalId > 0 && building->r_GlobalId <= int.MaxValue)
-                        ruinsIdentities.Add((int)building->r_GlobalId, legacyIndex);
+                        adoptLegacy((int)building->r_GlobalId, legacyIndex);
                     SyncVisual(id, building, marker, sprite);
                 }
                 else RemoveVisual(id);

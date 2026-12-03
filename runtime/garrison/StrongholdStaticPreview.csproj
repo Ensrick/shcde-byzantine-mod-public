@@ -16,6 +16,7 @@
     <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
     <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
     <SdkAssemblyPath Condition="'$(SdkAssemblyPath)' == ''">$(ExtenderDir)\SHCDESE.dll</SdkAssemblyPath>
+    <ApiSharedDir Condition="'$(ApiSharedDir)' == ''">$(GameDir)\BepInEx\plugins\APIShared_Serp</ApiSharedDir>
     <ByzantineSdkAssemblyPath Condition="'$(ByzantineSdkAssemblyPath)' == ''">$(GameDir)\BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll</ByzantineSdkAssemblyPath>
   </PropertyGroup>
   <ItemGroup>
@@ -24,14 +25,19 @@
     <Compile Include="src\ByzantineSurvey.cs" />
     <Compile Include="src\GarrisonBuildButton.cs" />
     <Compile Include="src\GarrisonClickTrace.cs" />
+    <Compile Include="src\GarrisonEquipmentStrip.cs" />
     <Compile Include="src\GarrisonIdentityStore.cs" />
     <Compile Include="src\GarrisonPlacementAction.cs" />
     <Compile Include="src\GarrisonRecruitment.cs" />
     <Compile Include="src\GarrisonRecruitmentPanel.cs" />
     <Compile Include="src\GarrisonRecruitmentProviderApi.cs" />
+    <Compile Include="src\IdentityChunkCodec.cs" />
     <Compile Include="src\MediumArmorBridge.cs" />
     <Compile Include="src\NativeGarrisonPlacement.cs" />
     <Compile Include="src\NativeRuinsPage.cs" />
+    <Compile Include="src\ProtectedGarrisonEditorComposition.cs" />
+    <Compile Include="src\ProtectedIdentitySaveCoordinator.cs" />
+    <Compile Include="src\ProtectedIdentityState.cs" />
     <Compile Include="src\QuietPageTransition.cs" />
     <Compile Include="src\RuinSpriteSwap.cs" />
     <Compile Include="src\RuinsIdentityStore.cs" />
@@ -48,6 +54,8 @@
     <Reference Include="RedBird.Core"><HintPath>$(ExtenderDir)\RedBird.Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="System.Memory"><HintPath>$(ExtenderDir)\System.Memory.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SHCDESE"><HintPath>$(SdkAssemblyPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="APIShared"><HintPath>$(ApiSharedDir)\APIShared.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="APIShared.Content"><HintPath>$(ApiSharedDir)\APIShared.Content.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ByzantineSdk"><HintPath>$(ByzantineSdkAssemblyPath)</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>

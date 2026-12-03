@@ -19,6 +19,7 @@ namespace StrongholdStaticPreview
         private readonly RuinsPlacementCapture ruins;
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly Stack<int> ruinClicks = new Stack<int>();
+        private readonly Func<bool> buildingAvailable;
         private bool arming, armed, disposed;
         private int requestedRuin = -1, armedRuin = -1;
 
@@ -35,8 +36,17 @@ namespace StrongholdStaticPreview
             subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(_ => ResetMap()));
         }
 
+        // Building-only composition installs no Ruins capture or page. Existing
+        // three-argument construction keeps its original Ruins behavior.
+        internal GarrisonPlacementAction(ManualLogSource logger, NativeRangerPlacement nativePlacement,
+            RuinsPlacementCapture ruinsCapture, Func<bool> buildingAvailable) : this(logger, nativePlacement, ruinsCapture)
+        { this.buildingAvailable = buildingAvailable ?? throw new ArgumentNullException(nameof(buildingAvailable)); }
+
+        internal bool IsAvailable => buildingAvailable == null || buildingAvailable();
+
         internal bool Begin()
         {
+            if (!IsAvailable) return false;
             if (disposed || EditorDirector.instance == null || MainControls.instance == null || !CanAfford()) {
                 log.LogInfo("Garrison cursor rejected: disposed=" + disposed + " editorDirector=" + (EditorDirector.instance != null) +
                     " controls=" + (MainControls.instance != null) + " " + AvailabilityDetails());
@@ -53,11 +63,12 @@ namespace StrongholdStaticPreview
             return success;
         }
 
-        internal bool CanAfford() => MainViewModel.Instance?.IsMapEditorMode == true ||
-            placement.CanAfford(GamePlayerManagerAPI.Instance.GetLocalPlayerId());
+        internal bool CanAfford() => IsAvailable && (MainViewModel.Instance?.IsMapEditorMode == true ||
+            placement.CanAfford(GamePlayerManagerAPI.Instance.GetLocalPlayerId()));
 
         internal string AvailabilityDetails()
         {
+            if (!IsAvailable) return "protected editor building placement is held";
             int player = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
             if (player < 1 || player > 8) return "localPlayer=" + player;
             var b = GameBuildingManagerAPI.Instance; var p = GamePlayerManagerAPI.Instance;
@@ -73,7 +84,7 @@ namespace StrongholdStaticPreview
 
         internal bool BeginRuin(int index)
         {
-            if (disposed || (uint)index >= BuildingPreviewCatalog.Entries.Length ||
+            if (ruins == null || disposed || (uint)index >= BuildingPreviewCatalog.Entries.Length ||
                 EditorDirector.instance == null || MainControls.instance == null) return false;
             armedRuin = -1;
             requestedRuin = index;
@@ -85,7 +96,7 @@ namespace StrongholdStaticPreview
 
         internal void Update()
         {
-            ruins.Update();
+            ruins?.Update();
             if (MainControls.instance == null || MainControls.instance.CurrentAction != 5)
             {
                 armed = false;
@@ -112,9 +123,9 @@ namespace StrongholdStaticPreview
                 return;
             }
             int tokenForClick = 0;
-            if (armedRuin >= 0 &&
+            if (ruins != null && armedRuin >= 0 &&
                 args.Mapper == (int)BuildingPreviewCatalog.Entries[armedRuin].Mapper &&
-                !args.InGame && args.IsCommittedClick && !args.SkipOriginal)
+                !args.InGame && args.IsCommittedClick)
             {
                 tokenForClick = ruins.TrackClick(armedRuin, args.CursorTileX, args.CursorTileY, args.Size, args.PlayerId);
                 ruinClicks.Push(tokenForClick);

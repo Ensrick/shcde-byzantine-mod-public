@@ -12,9 +12,10 @@ using UnityEngine;
 
 namespace StrongholdStaticPreview
 {
-    [BepInPlugin("StrongholdStaticPreview", "Static building preview", "0.5.5.5")]
+    [BepInPlugin("StrongholdStaticPreview", "Static building preview", "0.5.5.4")]
     [BepInDependency("000shcdese")]
     [BepInDependency("byzantine.sdk")]
+    [BepInDependency("APIShared_Serp")]
     public sealed class StonePreviewPlugin : BaseUnityPlugin
     {
         private static bool started;
@@ -43,66 +44,60 @@ namespace StrongholdStaticPreview
         {
             if (started) return;
             started = true;
+            // Private building-only migration. Original public lifecycle enrollment
+            // is mandatory; selection alone does not authorize a placement. Paid
+            // placement, Ruins mutations and recruitment are not installed here.
+            APIShared.ApiShared.ForMod(ProtectedIdentitySaveCoordinator.OwnerGuid).WhenReady(client =>
+                StartProtectedIdentityView(client, ruinTint));
+        }
+
+        private static void StartProtectedIdentityView(APIShared.ModApiClient client, Color ruinTint)
+        {
+            NativeRangerPlacement nativePlacement = null;
+            GarrisonPlacementAction placementAction = null;
+            bool driverActive = false;
             try
             {
-                if (!GameRecruitmentAPI.IsAvailable || !GameBarracksVariantAPI.IsAvailable ||
-                    !GameBuildingUIAPI.IsAvailable || !GameMapperAPI.IsAvailable)
-                    throw new InvalidOperationException("Imperial Garrison requires Script Extender native building integration capability 1.");
-                var views = new[] { "ne", "se", "sw", "nw" };
-                var sprites = new Sprite[views.Length];
-                for (int i = 0; i < views.Length; i++)
-                    sprites[i] = LoadSprite(Path.Combine(directory, "assets\\arch_" + views[i] + ".png"), views[i]);
-                RuinSpriteSwap.Install(log, sprites);
-                var identities = new GarrisonIdentityStore();
-                if (!ModSaveDataAPI.Instance.RegisterModDataHandler("StrongholdStaticPreview.Garrison",
-                    _ => identities.Save(), (data, _) => identities.Load(data), identities.Clear))
-                    throw new InvalidOperationException("Imperial Garrison save handler already registered.");
-                var ruinsIdentities = new RuinsIdentityStore();
-                if (!ModSaveDataAPI.Instance.RegisterModDataHandler("StrongholdStaticPreview.ByzantineRuins",
-                    _ => ruinsIdentities.Save(), (data, _) => ruinsIdentities.Load(data), ruinsIdentities.Clear))
-                    throw new InvalidOperationException("Byzantine Ruins save handler already registered.");
-                bool IsGarrison(int id) => GameBuildingManagerAPI.Instance != null &&
-                    GameBuildingManagerAPI.Instance.TryGetBuildingById(id, out GameBuilding* building) &&
-                    building != null && building->r_GlobalId <= int.MaxValue &&
-                    identities.IsBuilding((int)building->r_GlobalId);
-                bool CanEdit() => Director.instance != null && Director.instance.SimRunning &&
-                    CrusaderDE.MainViewModel.Instance?.IsMapEditorMode == true;
-                bool CanPlay() => Director.instance != null && Director.instance.SimRunning &&
-                    CrusaderDE.MainViewModel.Instance?.IsMapEditorMode == false;
-                var nativePlacement = new NativeRangerPlacement(log, CanPlay,
-                    (_, global) => identities.AddBuilding(global), CanEdit, IsGarrison,
-                    hasLegacyBuildingIdentity: identities.IsBuilding,
-                    savedUnitOrigin: global => global <= int.MaxValue && identities.TryGetUnit((int)global, out _, out int origin)
-                        ? (uint)origin : 0);
-                nativePlacement.Initialize(libraryHandle, image);
-                var ruinsCapture = new RuinsPlacementCapture(log, ruinsIdentities, CanEdit);
-                var placementAction = new GarrisonPlacementAction(log, nativePlacement, ruinsCapture);
-                var recruitment = new GarrisonRecruitment(log, identities, IsGarrison, CanPlay);
-                recruitment.Initialize(libraryHandle, image);
-                var recruitmentPanel = new GarrisonRecruitmentPanel(log, recruitment, IsGarrison,
-                    GarrisonRecruitmentPanel.InstalledIcons(Path.Combine(Path.GetDirectoryName(directory), "ByzantineUnits", "assets")));
-                var buildingArt = new BuildingArtOverlay(log, directory, identities, ruinsIdentities, ruinTint);
-                var buttons = new StoneEditorButtons(log, directory);
-                var ruinsPage = new NativeRuinsPage(log, directory, placementAction);
+                if (!ProtectedIdentitySaveCoordinator.TryStart(client, text => log.LogInfo(text),
+                    out var identities, out string reason)) throw new InvalidOperationException(reason);
+                if (!ProtectedGarrisonEditorComposition.TryCreate(log, identities, out nativePlacement, out reason))
+                    throw new InvalidOperationException(reason);
+                placementAction = new GarrisonPlacementAction(log, nativePlacement, null,
+                    () => ProtectedGarrisonEditorComposition.CanEdit(identities));
                 var garrisonButton = new GarrisonBuildButton(log, directory, placementAction);
-                StoneHeadlessAudit audit = StoneHeadlessAudit.FromCommandLine(log);
-                ByzantineSurvey survey = ByzantineSurvey.FromCommandLine(log);
+                var buildingArt = new BuildingArtOverlay(log, directory, identities.IsBuilding,
+                    identities.TryGetRuin, () => identities.HasCurrentView, ruinTint);
                 StoneDriver.Run(() =>
                 {
+                    // StoneDriver can retain the closure before host construction
+                    // throws. A failed startup must leave that closure inert.
+                    if (!driverActive) return;
                     if (Application.isBatchMode) StoneHeadlessAudit.GuardBatchFpsOverlay(log);
-                    buttons.Update();
-                    ruinsPage.Update();
                     garrisonButton.Update();
                     placementAction.Update();
                     buildingArt.Update();
-                    audit?.Update(buttons);
-                    survey?.Update(ruinsPage, garrisonButton, buildingArt);
                 });
-                log.LogInfo("Static preview ready: four arches, five Ruins-page buildings, and experimental Imperial Garrison Barracks.");
+                driverActive = true;
+                log.LogWarning("Protected editor building composition selected; actual current created-world confirmation is required. Paid placement, recruitment, Ruins placement, arches and marker adoption remain HELD. " +
+                    ProtectedIdentitySaveCoordinator.MutationHoldReason);
             }
             catch (Exception ex)
             {
+                driverActive = false;
+                RollbackStartup(placementAction, "mapper subscriptions");
+                RollbackStartup(nativePlacement, "SDK variant/tick subscriptions");
                 log.LogError("Stone arch preview could not start. Native ruins remain visible. " + ex);
+            }
+        }
+
+        private static void RollbackStartup(IDisposable value, string role)
+        {
+            if (value == null) return;
+            try { value.Dispose(); }
+            catch (Exception cleanup)
+            {
+                try { log.LogError("Protected editor startup cleanup remains unknown for " + role + ": " + cleanup); }
+                catch { }
             }
         }
 

@@ -58,6 +58,7 @@ namespace StrongholdStaticPreview
             if (failed) return;
             try
             {
+                if (!placement.IsAvailable) { SetShown(false, false); return; }
                 MainViewModel vm = ViewModel();
                 if (vm?.HUDmain == null)
                 {

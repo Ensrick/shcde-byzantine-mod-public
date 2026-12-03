@@ -7,6 +7,7 @@ using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
 using System;
 using System.Collections.Generic;
+using StrongholdStaticPreview;
 
 namespace RangerPrototype
 {
@@ -19,6 +20,8 @@ namespace RangerPrototype
         private readonly Func<int, bool> isGarrison, hasLegacyBuildingIdentity;
         private readonly Func<uint, uint> savedUnitOrigin;
         private readonly Action<int, int> onPlaced;
+        private readonly ProtectedIdentitySaveCoordinator protectedIdentities;
+        private readonly bool createdEditorOnly;
         private readonly Queue<Request> pending = new Queue<Request>();
         private readonly List<IDisposable> lifecycle = new List<IDisposable>();
         private GameBarracksVariantAPI.VariantRegistration variant;
@@ -39,7 +42,31 @@ namespace RangerPrototype
             this.hasLegacyBuildingIdentity = hasLegacyBuildingIdentity; this.savedUnitOrigin = savedUnitOrigin;
         }
 
-        public void Initialize(IntPtr module, ReadOnlySpan<byte> originalImage)
+        // Internal opt-in composition only; the existing public constructors keep
+        // their legacy callback contract. The supplied identity predicates must
+        // read this same owner. In this mode its exact lease settlement replaces
+        // the legacy onPlaced ledger writer, never an additional second write.
+        // Only the explicit protected building composition selects this path.
+        internal NativeRangerPlacement(ManualLogSource log, Func<bool> canMutate, Action<int, int> onPlaced,
+            Func<bool> canEdit, Func<int, bool> isRangerBarracks, Func<int, bool> hasLegacyBuildingIdentity,
+            Func<uint, uint> savedUnitOrigin, ProtectedIdentitySaveCoordinator protectedIdentities)
+            : this(log, canMutate, onPlaced, canEdit, isRangerBarracks, hasLegacyBuildingIdentity, savedUnitOrigin)
+        {
+            this.protectedIdentities = protectedIdentities ?? throw new ArgumentNullException(nameof(protectedIdentities));
+        }
+
+        internal NativeRangerPlacement(ManualLogSource log, Func<bool> canMutate, Action<int, int> onPlaced,
+            Func<bool> canEdit, Func<int, bool> isRangerBarracks, Func<int, bool> hasLegacyBuildingIdentity,
+            Func<uint, uint> savedUnitOrigin, ProtectedIdentitySaveCoordinator protectedIdentities, bool createdEditorOnly)
+            : this(log, canMutate, onPlaced, canEdit, isRangerBarracks, hasLegacyBuildingIdentity, savedUnitOrigin, protectedIdentities)
+        { this.createdEditorOnly = createdEditorOnly; }
+
+        public void Initialize(IntPtr module, ReadOnlySpan<byte> originalImage) => InitializeExistingSdk();
+
+        // Native preparation is owned by the already-ready SDK. The retained
+        // public compatibility arguments above were already unused; this internal
+        // composition path does not retain/copy an executable image or fake one.
+        internal void InitializeExistingSdk()
         {
             if (disposed) throw new ObjectDisposedException(nameof(NativeRangerPlacement));
             if (variant != null) return;
@@ -89,6 +116,9 @@ namespace RangerPrototype
         {
             lock (GameSimulationAPI.SyncRoot)
             {
+                ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected = null;
+                if (protectedIdentities != null && (createdEditorOnly ||
+                    !protectedIdentities.TryCapturePaidBuilding(out paidExpected, out _))) return false;
                 int x = cursorX - Scale / 2, y = cursorY - Scale / 2;
                 if (!CanAfford(player)) {
                     log.LogInfo("Garrison paid placement rejected: player=" + player + " unavailable or unaffordable");
@@ -103,7 +133,7 @@ namespace RangerPrototype
                     log.LogInfo("Garrison paid placement rejected: player=" + player + " footprint outside map");
                     return false;
                 }
-                pending.Enqueue(new Request(x, y, player, GameTileManagerAPI.Instance.GetCurrentMapSize(), epoch));
+                pending.Enqueue(new Request(x, y, player, GameTileManagerAPI.Instance.GetCurrentMapSize(), epoch, paidExpected));
                 log.LogInfo("Garrison paid placement queued: player=" + player + " topLeft=" + x + "," + y + " epoch=" + epoch);
                 return true;
             }
@@ -151,7 +181,7 @@ namespace RangerPrototype
                         continue;
                     }
                     try {
-                        if (!Execute(request.X, request.Y, request.Player, false, tick))
+                        if (!ExecuteQueuedPaid(request.X, request.Y, request.Player, tick, request.PaidExpected))
                             log.LogInfo("Garrison native prefab rejected paid placement: tick=" + tick + " player=" + request.Player + " topLeft=" + request.X + "," + request.Y);
                     }
                     catch (Exception ex) { log.LogError("Garrison native placement failed: " + ex); }
@@ -159,13 +189,93 @@ namespace RangerPrototype
             }
         }
 
+        private bool ExecuteQueuedPaid(int x, int y, int player, int tick,
+            ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected)
+        {
+            if (protectedIdentities != null)
+                return ExecuteProtectedCore(x, y, player, false, tick, paidExpected, true);
+            return Execute(x, y, player, false, tick);
+        }
+
         private bool Execute(int x, int y, int player, bool editor, int tick)
         {
+            if (protectedIdentities != null)
+            {
+                if (editor) return ExecuteProtected(x, y, player, editor, tick);
+                if (!protectedIdentities.TryCapturePaidBuilding(out var expected, out _)) return false;
+                return ExecuteProtectedCore(x, y, player, editor, tick, expected, true);
+            }
             if (!variant.TryCreateTopLeft(x, y, player, editor, out int id, out uint global)) return false;
             if (global > int.MaxValue) throw new InvalidOperationException("Garrison save format cannot represent this building global ID.");
             onPlaced(id, (int)global);
             log.LogInfo("Garrison native prefab: tick=" + tick + " building=" + id + "/" + global + " topLeft=" + x + "," + y);
             return true;
+        }
+
+        private bool ExecuteProtected(int x, int y, int player, bool editor, int tick) =>
+            ExecuteProtectedCore(x, y, player, editor, tick, null, false);
+
+        private bool ExecuteProtectedCore(int x, int y, int player, bool editor, int tick,
+            ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected, bool requirePaidExpectation)
+        {
+            // All existing editor/queued-tick policy and the SDK's placement and
+            // payment decisions remain upstream/inside the same call. Only the
+            // identity capacity and terminal settlement are added here.
+            ProtectedIdentitySaveCoordinator.EditorBuildingExpectation expected = null;
+            string expectationReason;
+            if (createdEditorOnly && (!editor ||
+                !protectedIdentities.TryCaptureCreatedEditorBuilding(out expected, out expectationReason))) return false;
+            if (requirePaidExpectation && (editor || paidExpected == null)) return false;
+            var attempt = new BarracksCreationAttempt();
+            ProtectedIdentityState.BuildingPlacementLease lease = null;
+            string reason = string.Empty;
+            bool accepted = false, settled = true;
+            int id = 0; uint global = 0;
+            Exception originalFailure = null;
+            try
+            {
+                accepted = variant.TryCreateTopLeftWithAdmission(x, y, player, editor,
+                    () => createdEditorOnly
+                        ? protectedIdentities.TryReserveCreatedEditorBuilding(expected, attempt, out lease, out reason)
+                        : requirePaidExpectation
+                            ? protectedIdentities.TryReservePaidBuilding(paidExpected, attempt, out lease, out reason)
+                            : protectedIdentities.TryReserveBuildingPlacement(attempt, out lease, out reason),
+                    attempt, out id, out global);
+            }
+            catch (Exception error) { originalFailure = error; throw; }
+            finally
+            {
+                if (lease != null)
+                {
+                    try { settled = protectedIdentities.TrySettleBuildingPlacement(lease, attempt, out reason); }
+                    catch (Exception)
+                    {
+                        settled = false;
+                        reason = "settlement threw";
+                        // Never replace the SDK exception whose copied witness is
+                        // being settled. A standalone settlement error still propagates.
+                        if (originalFailure == null) { ReportPendingSettlement(attempt, reason); throw; }
+                    }
+                    if (!settled) ReportPendingSettlement(attempt, reason);
+                }
+            }
+            if (!accepted || !settled) return false;
+            if (lease == null)
+                throw new InvalidOperationException("The SDK accepted protected placement without an identity admission.");
+            // The coordinator accepted only a representable confirmed witness.
+            // Retain the old out-domain assertion and normal success diagnostic.
+            if (global > int.MaxValue) throw new InvalidOperationException("Garrison save format cannot represent this building global ID.");
+            log.LogInfo("Garrison native prefab: tick=" + tick + " building=" + id + "/" + global + " topLeft=" + x + "," + y);
+            return true;
+        }
+
+        private void ReportPendingSettlement(BarracksCreationAttempt attempt, string reason)
+        {
+            // Diagnostics must not erase an original native/SDK failure. No
+            // cancellation, retry, ledger fallback or success is inferred here.
+            try { log.LogError("Garrison identity settlement pending: outcome=" + attempt.Outcome +
+                " prefabAttempted=" + attempt.PrefabCallAttempted + " reason=" + reason); }
+            catch { }
         }
 
         private void ResetMap() { lock (GameSimulationAPI.SyncRoot) { epoch++; pending.Clear(); } }
@@ -183,7 +293,10 @@ namespace RangerPrototype
         private sealed class Request
         {
             internal readonly int X, Y, Player, MapSize, Epoch;
-            internal Request(int x, int y, int player, int size, int mapEpoch) { X = x; Y = y; Player = player; MapSize = size; Epoch = mapEpoch; }
+            internal readonly ProtectedIdentitySaveCoordinator.PaidBuildingExpectation PaidExpected;
+            internal Request(int x, int y, int player, int size, int mapEpoch,
+                ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected)
+            { X = x; Y = y; Player = player; MapSize = size; Epoch = mapEpoch; PaidExpected = paidExpected; }
         }
     }
 }

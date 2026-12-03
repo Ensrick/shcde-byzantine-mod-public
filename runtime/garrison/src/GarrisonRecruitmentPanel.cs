@@ -20,6 +20,7 @@ namespace StrongholdStaticPreview
         private readonly Func<BuildingUIContext, string, object> loadIcon;
         private ToggleButton[] portraits;
         private TextBlock details, peasants;
+        private GarrisonEquipmentStrip equipment;
         private int selectedId, hovered = -1;
         private uint selectedGlobal;
         private string lastTrace;
@@ -128,6 +129,7 @@ namespace StrongholdStaticPreview
                 Margin = new Thickness(574, 174, 0, 0), IsHitTestVisible = false
             };
             root.Children.Add(peasants);
+            equipment = new GarrisonEquipmentStrip(root, context.ViewModel, nativeDetails.Foreground, SlotLeft, SlotPitch);
             return root;
         }
 
@@ -172,6 +174,7 @@ namespace StrongholdStaticPreview
                 status += enabled ? "1" : "0";
             }
             peasants.Text = "Available peasants: " + context.ViewModel.AvailablePeasantText;
+            equipment?.RefreshStock(context.OwnerPlayerId);
             status += " medium=" + MediumArmorBridge.Stock(context.OwnerPlayerId) +
                 " swords=" + GamePlayerManagerAPI.Instance.GetGoodAmount(context.OwnerPlayerId, eGoods.STORED_SWORDS) +
                 " maces=" + GamePlayerManagerAPI.Instance.GetGoodAmount(context.OwnerPlayerId, eGoods.STORED_MACES);
@@ -190,10 +193,12 @@ namespace StrongholdStaticPreview
             {
                 details.Visibility = Visibility.Hidden;
                 details.Text = string.Empty;
+                equipment?.Highlight(null);
                 return;
             }
             GarrisonRecruitment.Entry entry = GarrisonRecruitment.Entries[hovered];
             details.Text = entry.Label + " — " + entry.Gold + " gold; " + DescribeGoods(entry);
+            equipment?.Highlight(entry);
             details.Visibility = Visibility.Visible;
         }
 
