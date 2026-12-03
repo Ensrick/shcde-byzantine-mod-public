@@ -1391,20 +1391,29 @@ namespace ByzantineSelfTest
                     : killedBetween.Contains(k.Global) ? KilledAfterLoad : deletedBetween.Contains(k.Global) ? DeletedAfterLoad : null,
                 k => k.Global > maxBefore ? "created after the load (global id above every id read before the save)" : null,
                 (was, now) => was.Owner == now.Owner && was.Chimp == (int)eChimps.CHIMP_TYPE_PEASANT && _plan.IsMilitary(now.Chimp) ? "recruited from a peasant after the load" : null);
-            var afterSet = new HashSet<uint>(c.Keys.Select(k => k.Global));
-            var missingDetail = _beforeSave.Where(k => !afterSet.Contains(k.Global)).Take(20).Select(k => (object)new S5Obj().Add("global", (long)k.Global).Add("owner", k.Owner)
-                .Add("chimp", ((eChimps)k.Chimp).ToString()).Add("harness", _harnessAtBeforeSave.Contains(k.Global))
-                .Add("kill_event_before_read", _killedAtBeforeSave.Contains(k.Global)).Add("zero_health_at_read", _zeroHealthAtBeforeSave.Contains(k.Global))
-                .Add("killed_between_reads", killedBetween.Contains(k.Global)).Add("deleted_between_reads", deletedBetween.Contains(k.Global))).ToList();
-            _cycle.Add("missing_detail", missingDetail);
+            string comparison;
+            string examples = "";
+            if (cons.CanCompareIdentities)
+            {
+                var afterSet = new HashSet<uint>(c.Keys.Select(k => k.Global));
+                var missingDetail = _beforeSave.Where(k => !afterSet.Contains(k.Global)).Take(20).Select(k => (object)new S5Obj().Add("global", (long)k.Global).Add("owner", k.Owner)
+                    .Add("chimp", ((eChimps)k.Chimp).ToString()).Add("harness", _harnessAtBeforeSave.Contains(k.Global))
+                    .Add("kill_event_before_read", _killedAtBeforeSave.Contains(k.Global)).Add("zero_health_at_read", _zeroHealthAtBeforeSave.Contains(k.Global))
+                    .Add("killed_between_reads", killedBetween.Contains(k.Global)).Add("deleted_between_reads", deletedBetween.Contains(k.Global))).ToList();
+                _cycle.Add("missing_detail", missingDetail);
+                string named = cons.Explained.Count == 0 ? "" : "; named: " + string.Join("; ", cons.Explained.OrderBy(k => k.Key, StringComparer.Ordinal).Select(kv => $"{kv.Value} {kv.Key}"));
+                int stockMissing = _beforeSave.Count(k => !afterSet.Contains(k.Global) && !_harnessAtBeforeSave.Contains(k.Global));
+                comparison = $"missing {cons.Missing} ({stockMissing} of them not harness units), extra {cons.Extra}, owner/type changed {cons.Changed}, unexplained {cons.Unexplained}{named}";
+                if (cons.Examples.Count > 0) examples = "; unexplained e.g. " + string.Join(", ", cons.Examples.Take(5));
+            }
+            else
+                comparison = cons.Examples[0];
             string problem = ReadyProblemIgnoringPause(out string detail);
             _cycle.Add("after", c.ToObj(_players)).Add("economy_after", EconomyObj(_players.ToDictionary(p => p, p => Economy(p, c))))
                 .Add("kills_between_reads", deaths).Add("conservation", cons.ToObj()).Add("readiness_after_load", problem ?? "ready").Add("ready_detail", detail);
             string name = LoadCheck(_step.Target);
             object loadMs = _cycle.Get("load") is S5Obj l ? l.Get("ms") : "-";
-            string named = cons.Explained.Count == 0 ? "" : "; named: " + string.Join("; ", cons.Explained.OrderBy(k => k.Key, StringComparer.Ordinal).Select(kv => $"{kv.Value} {kv.Key}"));
-            int stockMissing = _beforeSave.Count(k => !afterSet.Contains(k.Global) && !_harnessAtBeforeSave.Contains(k.Global));
-            string d = $"{cons.Before} live units before the save, {cons.After} after the load: missing {cons.Missing} ({stockMissing} of them not harness units), extra {cons.Extra}, owner/type changed {cons.Changed}, unexplained {cons.Unexplained}{named}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}" + (cons.Examples.Count > 0 ? "; unexplained e.g. " + string.Join(", ", cons.Examples.Take(5)) : "");
+            string d = $"{cons.Before} live units before the save, {cons.After} after the load: {comparison}; kill events between the two reads {deaths}; load {loadMs} ms; after load: {problem ?? "skirmish state ready"}{examples}";
             if (cons.Verdict == S5ConservationVerdict.Mismatch || problem != null) Ev.Fail(name, d);
             else Ev.Pass(name, (cons.Verdict == S5ConservationVerdict.Exact ? "identical global ids, owners and types; " : "every difference is named by an observed event or state; ") + d);
             if (PaidReloadForThisStep)

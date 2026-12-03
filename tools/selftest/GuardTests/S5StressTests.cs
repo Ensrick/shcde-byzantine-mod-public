@@ -519,6 +519,27 @@ namespace ByzantineSelfTest.GuardTests
             string json = S5JsonOut.Write(named.ToObj());
             T("classified conservation: the record names every reason and the unexplained count", json.Contains("\"unexplained\": 0") && json.Contains("\"killed before the save\": 1") && json.Contains("\"verdict\": \"Explained\""), json);
             T("count conservation (pre-0.1.19 results) has no classified fields", !S5JsonOut.Write(cc.ToObj()).Contains("unexplained"));
+
+            // The final record agrees on both sides. Collapsing the repeated ID would hide the conflict.
+            var repeatedBefore = new List<S5UnitKey> { new S5UnitKey(10, 2, 22), before[0] };
+            var repeatedAfter = new List<S5UnitKey> { new S5UnitKey(10, 3, 27), before[0] };
+            var ambiguous = S5Conservation.Compare(repeatedBefore, repeatedAfter, k => null, null, null);
+            var unavailable = ambiguous.ToObj();
+            T("classified conservation: conflicting repeated IDs report ambiguity without measured differences",
+                ambiguous.Verdict == S5ConservationVerdict.Mismatch && !ambiguous.CanCompareIdentities
+                && Equals(unavailable.Get("duplicate_global_records_before"), 1) && Equals(unavailable.Get("duplicate_global_records_after"), 1)
+                && unavailable.Get("missing") == null && unavailable.Get("extra") == null && unavailable.Get("changed") == null
+                && unavailable.Get("unexplained") == null);
+
+            int classifications = 0;
+            var oneSided = S5Conservation.Compare(repeatedBefore, missing, null, k => { classifications++; return "created"; }, null);
+            T("classified conservation: one repeated ID invalidates comparison before events can explain differences",
+                oneSided.Verdict == S5ConservationVerdict.Mismatch && oneSided.DuplicateRecordsBefore == 1
+                && oneSided.DuplicateRecordsAfter == 0 && classifications == 0);
+            var legacyAmbiguous = S5Conservation.Compare(repeatedBefore, repeatedAfter, 5);
+            T("count conservation: a death budget cannot explain repeated IDs",
+                legacyAmbiguous.Verdict == S5ConservationVerdict.Mismatch && !legacyAmbiguous.CanCompareIdentities
+                && legacyAmbiguous.ToObj().Get("missing") == null);
         }
 
         // ------------------------------------------------------------------ result file
