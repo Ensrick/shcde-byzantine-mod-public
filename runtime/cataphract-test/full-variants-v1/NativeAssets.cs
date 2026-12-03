@@ -324,10 +324,8 @@ namespace ByzantineCataphractVariants
             if(Thread.CurrentThread.ManagedThreadId!=readerThread)throw new InvalidOperationException("Native bank readers belong to their creating worker.");
         }
         internal ActionInfo Action(string name){AssertReader();return actions.TryGetValue(name,out var a)?a:throw new InvalidDataException("Unknown native action.");}
-        private byte[] Read(string action,string key,int slot)
+        private static void EnsureIndex(Bank bank)
         {
-            ActionInfo a=Action(action);if(slot<0||slot>=a.Phases*8)throw new InvalidDataException("Native phase outside track.");
-            Bank bank=banks[action+"/"+key];bank.Used=++counter;
             if(bank.Index==null)
             {
                 byte[] index=File.ReadAllBytes(bank.File+".idx");if(Hash(index)!=bank.IndexHash||BitConverter.ToUInt32(index,0)!=0x31584943||BitConverter.ToInt32(index,4)!=bank.Count)throw new InvalidDataException("Changed native packet index.");
@@ -336,10 +334,29 @@ namespace ByzantineCataphractVariants
                 {int at=8+i*44;long offset=BitConverter.ToInt64(index,at);int length=BitConverter.ToInt32(index,at+8);if(offset!=end||length<8||length>64*1024*1024||length>bank.Length-end)throw new InvalidDataException("Invalid native packet index range.");end+=length;}
                 if(end!=bank.Length)throw new InvalidDataException("Unindexed native chunk tail.");bank.Index=index;
             }
-            int p=8+slot*44;long start=BitConverter.ToInt64(bank.Index,p);int count=BitConverter.ToInt32(bank.Index,p+8);byte[] packet=new byte[count];
+        }
+        internal static byte[] ReadIndexedPacket(Stream stream,byte[] index,int slot)
+        {
+            int p=8+slot*44;long start=BitConverter.ToInt64(index,p);int count=BitConverter.ToInt32(index,p+8);byte[] packet=new byte[count];
+            if(stream.Position!=start)stream.Position=start;
+            int read=0;
+            while(read<count)
+            {
+                int n=stream.Read(packet,read,count-read);
+                if(n==0)throw new InvalidDataException("Truncated native part.");
+                read+=n;
+            }
+            string expected=BitConverter.ToString(index,p+12,32).Replace("-","").ToLowerInvariant();
+            if(Hash(packet)!=expected)throw new InvalidDataException("Native packet checksum mismatch.");
+            return packet;
+        }
+        private byte[] Read(string action,string key,int slot)
+        {
+            ActionInfo a=Action(action);if(slot<0||slot>=a.Phases*8)throw new InvalidDataException("Native phase outside track.");
+            Bank bank=banks[action+"/"+key];bank.Used=++counter;
+            EnsureIndex(bank);
             using(var stream=new FileStream(bank.File,FileMode.Open,FileAccess.Read,FileShare.Read,64*1024,FileOptions.RandomAccess))
-            {stream.Position=start;int read=0;while(read<count){int n=stream.Read(packet,read,count-read);if(n==0)throw new InvalidDataException("Truncated native part.");read+=n;}}
-            string expected=BitConverter.ToString(bank.Index,p+12,32).Replace("-","").ToLowerInvariant();if(Hash(packet)!=expected)throw new InvalidDataException("Native packet checksum mismatch.");return packet;
+                return ReadIndexedPacket(stream,bank.Index,slot);
         }
         private NativeLayerCache.Lease Layer(string action,string key,int slot)
         {
@@ -367,18 +384,63 @@ namespace ByzantineCataphractVariants
                 return frame;
             }
         }
+        // Owned only by the offline verifier. Keeping these read-only,
+        // non-share-writable handles alive across slots relies on the sealed
+        // input bank. Runtime sprite reads keep their per-request lifetime.
+        internal sealed class VerificationStreams : IDisposable
+        {
+            internal const int MaximumStreams=80;
+            private readonly string[] paths;
+            private readonly Func<string,Stream> open;
+            private Stream[] streams;
+            internal VerificationStreams(string[] paths,Func<string,Stream> open)
+            {
+                if(paths.Length<1||paths.Length>MaximumStreams)throw new ArgumentOutOfRangeException(nameof(paths));
+                this.paths=paths;this.open=open??throw new ArgumentNullException(nameof(open));
+                streams=new Stream[paths.Length];
+            }
+            internal Stream Get(int index)
+            {
+                if(streams==null)throw new ObjectDisposedException(nameof(VerificationStreams));
+                return streams[index]??(streams[index]=open(paths[index]));
+            }
+            public void Dispose()
+            {
+                var dispose=streams;
+                if(dispose==null)return;
+                streams=null;
+                ExceptionDispatchInfo failure=null;
+                foreach(var stream in dispose)
+                {
+                    try{stream?.Dispose();}
+                    catch(Exception error){if(failure==null)failure=ExceptionDispatchInfo.Capture(error);}
+                }
+                failure?.Throw();
+            }
+        }
+
         internal string VerifyComplete()
         {
+            AssertReader();
             long packets=0,encoded=0;int compositions=0;
             foreach(var action in actions.Values.OrderBy(v=>v.Name,StringComparer.Ordinal))
             {
                 string[] keys=banks.Keys.Where(k=>k.StartsWith(action.Name+"/",StringComparison.Ordinal)).Select(k=>k.Substring(action.Name.Length+1)).ToArray();
-                for(int slot=0;slot<action.Phases*8;slot++)foreach(string key in keys)
+                Bank[] streams=keys.Select(key=>banks[action.Name+"/"+key]).ToArray();
+                using(var readers=new VerificationStreams(streams.Select(bank=>bank.File).ToArray(),
+                    path=>new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,64*1024,FileOptions.SequentialScan)))
                 {
-                    byte[] packet=Read(action.Name,key,slot);encoded+=packet.Length;packets++;
-                    if(key.StartsWith("shadow_",StringComparison.Ordinal))NativeShadow.Read(packet,action.Width,action.Height);
-                    else using(var stream=new MemoryStream(packet,false))
-                    {var layer=NativeLayer.Read(stream,packet.Length);if(layer.X+layer.Width>action.Width*2||layer.Y+layer.Height>action.Height*2)throw new InvalidDataException("Native part exceeds its action canvas.");}
+                    // Preserve slot-major and catalog key order, including the
+                    // first invalid packet that an exhaustive verification sees.
+                    for(int slot=0;slot<action.Phases*8;slot++)for(int part=0;part<keys.Length;part++)
+                    {
+                        Bank bank=streams[part];bank.Used=++counter;EnsureIndex(bank);
+                        byte[] packet=ReadIndexedPacket(readers.Get(part),bank.Index,slot);
+                        encoded+=packet.Length;packets++;
+                        if(keys[part].StartsWith("shadow_",StringComparison.Ordinal))NativeShadow.Read(packet,action.Width,action.Height);
+                        else using(var stream=new MemoryStream(packet,false))
+                        {var layer=NativeLayer.Read(stream,packet.Length);if(layer.X+layer.Width>action.Width*2||layer.Y+layer.Height>action.Height*2)throw new InvalidDataException("Native part exceeds its action canvas.");}
+                    }
                 }
                 foreach(int phase in new[]{0,action.Phases/2,action.Phases-1}.Distinct())for(int face=0;face<8;face++)
                     foreach(Armor armor in new[]{Armor.Lamellar,Armor.Scale})foreach(Finish finish in new[]{Finish.Steel,Finish.FireGilded})foreach(byte shield in new byte[]{0,10,16})

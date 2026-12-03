@@ -101,6 +101,11 @@ and never installs or launches the game.
 3. Run actual `Checks.dll --verify-full BANK_ROOT --out EVIDENCE_ROOT` on the
    closed banks. It verifies every indexed packet checksum/decoder and samples
    native compositions across actions/phases/facings/styles/finishes/shapes.
+   Verification keeps read-only streams open for one action and closes them
+   before sampling compositions. On a retained hybrid fixture, the verifier
+   checked 962,560 packets and 4,896 compositions in 6.260 seconds. The two
+   surrounding baseline runs took 126.485 and 126.677 seconds with identical
+   result bytes. These timings cover offline verification of that fixture.
    Complete the required whole-action multi-facing output self-review and keep
    the author/art/game verdicts separate. Dispose generated full-frame media.
 4. The owned `release.py` recipe is prepared; **no full-pool package/installer has
