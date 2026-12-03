@@ -1,0 +1,40 @@
+{
+ "schema": "byzantine-paid-path-snapshot/1",
+ "piece": "pair-affinity",
+ "origin": "shcde-framework-plan/.local/autonomous-20261130/garrison-paid-pair-affinity-source-1",
+ "files": [
+  {
+   "file": "runtime/garrison/paid-path/pair-affinity/SOURCE.diff",
+   "bytes": 9086,
+   "sha256": "88ae06e70be2f7ba45edb5e76ce8969635919d60fd9ed0c87cf28092b5d93bc8"
+  },
+  {
+   "file": "runtime/garrison/paid-path/pair-affinity/ProtectedIdentityLifecycleTests.PaidAffinity.cs",
+   "bytes": 9283,
+   "sha256": "1aa462936aa991e15f5a693abd5a0d940999cb873acbcb07b7d23bd1dd468dda"
+  },
+  {
+   "file": "runtime/garrison/paid-path/pair-affinity/candidate/ProtectedIdentitySaveCoordinator.cs",
+   "bytes": 25113,
+   "sha256": "90331a2f66b6dd3bdc6d14dd349b04fc03e31aefb2c5dc02b00e7e3d2f01d89f"
+  },
+  {
+   "file": "runtime/garrison/paid-path/pair-affinity/candidate/NativeGarrisonPlacement.cs",
+   "bytes": 17577,
+   "sha256": "f8ffb0a975dfa77a938ee9e076e318da2b9c534cfd77c919a0a784fd44bfbe7e"
+  }
+ ],
+ "qualificationPassed": true,
+ "qualificationObservedUtc": "2026-12-03T09:44:23.7448530Z",
+ "newCases": [
+  "PaidAffinitySamePairCreatesOnceAndPreservesPairedRuins",
+  "PaidAffinityTickAffordabilityReplacementRefusesBeforePrefab",
+  "PaidAffinitySdkPreflightReplacementRefusesBeforeAdmission",
+  "PaidAffinitySamePairAllowsQueuedHandoffToTickThread",
+  "PaidAffinityLegacyPublicQueueKeepsCurrentExecutionAndCallback"
+ ],
+ "expectedBaselineFailures": [
+  "PaidAffinityTickAffordabilityReplacementRefusesBeforePrefab",
+  "PaidAffinitySdkPreflightReplacementRefusesBeforeAdmission"
+ ]
+}

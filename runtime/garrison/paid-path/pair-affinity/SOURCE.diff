@@ -1,0 +1,147 @@
+--- prior/ProtectedIdentitySaveCoordinator.cs
++++ candidate/ProtectedIdentitySaveCoordinator.cs
+@@ -298,6 +298,46 @@
+             return state.TryReserveExpectedBuildingPlacement(engineGate, session, attempt, expected.Pair, out lease, out reason);
+         }
+ 
++        // A queued paid command belongs to the pair accepted when it was queued.
++        // It intentionally carries no caller-thread permission: UI -> tick may
++        // hand off threads. The existing lease binds admission/settlement thread.
++        internal sealed class PaidBuildingExpectation
++        {
++            internal readonly ProtectedIdentitySaveCoordinator Owner;
++            internal readonly MissionContext Context;
++            internal readonly object Pair;
++            internal PaidBuildingExpectation(ProtectedIdentitySaveCoordinator owner, MissionContext context, object pair)
++            { Owner = owner; Context = context; Pair = pair; }
++        }
++
++        internal bool TryCapturePaidBuilding(out PaidBuildingExpectation expected, out string reason)
++        {
++            expected = null;
++            if (!TryGetBuildingPlacementContext(out object engineGate, out long session, out reason)) return false;
++            var current = lifecycle.Current;
++            if (!HasRegisteredParticipants || current == null || current.SessionId != session || current.IsEditor ||
++                !state.TryCaptureBuildingPair(engineGate, session, out object pair))
++            { reason = "The current writable gameplay identity pair is required before queueing."; return false; }
++            expected = new PaidBuildingExpectation(this, current, pair);
++            reason = string.Empty; return true;
++        }
++
++        internal bool TryReservePaidBuilding(PaidBuildingExpectation expected, BarracksCreationAttempt attempt,
++            out ProtectedIdentityState.BuildingPlacementLease lease, out string reason)
++        {
++            lease = null;
++            if (expected == null || expected.Context == null || !ReferenceEquals(expected.Owner, this) ||
++                !HasRegisteredParticipants || !ReferenceEquals(lifecycle.Current, expected.Context) || expected.Context.IsEditor)
++            { reason = "The queued command's exact gameplay context must reach admission."; return false; }
++            if (attempt == null || attempt.IsComplete || !attempt.AdmissionRequested ||
++                attempt.AdmissionAccepted || attempt.PrefabCallAttempted)
++            { reason = "Reserve only during the exact SDK pre-call admission callback."; return false; }
++            if (!TryGetBuildingPlacementContext(out object engineGate, out long session, out reason)) return false;
++            if (session != expected.Context.SessionId || !ReferenceEquals(lifecycle.Current, expected.Context))
++            { reason = "The queued gameplay session was replaced before admission."; return false; }
++            return state.TryReserveExpectedBuildingPlacement(engineGate, session, attempt, expected.Pair, out lease, out reason);
++        }
++
+         private bool TryGetBuildingPlacementContext(out object engineGate, out long session, out string reason)
+         {
+             engineGate = GameSimulationAPI.SyncRoot; session = 0;
+--- prior/NativeGarrisonPlacement.cs
++++ candidate/NativeGarrisonPlacement.cs
+@@ -116,6 +116,9 @@
+         {
+             lock (GameSimulationAPI.SyncRoot)
+             {
++                ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected = null;
++                if (protectedIdentities != null && (createdEditorOnly ||
++                    !protectedIdentities.TryCapturePaidBuilding(out paidExpected, out _))) return false;
+                 int x = cursorX - Scale / 2, y = cursorY - Scale / 2;
+                 if (!CanAfford(player)) {
+                     log.LogInfo("Garrison paid placement rejected: player=" + player + " unavailable or unaffordable");
+@@ -130,7 +133,7 @@
+                     log.LogInfo("Garrison paid placement rejected: player=" + player + " footprint outside map");
+                     return false;
+                 }
+-                pending.Enqueue(new Request(x, y, player, GameTileManagerAPI.Instance.GetCurrentMapSize(), epoch));
++                pending.Enqueue(new Request(x, y, player, GameTileManagerAPI.Instance.GetCurrentMapSize(), epoch, paidExpected));
+                 log.LogInfo("Garrison paid placement queued: player=" + player + " topLeft=" + x + "," + y + " epoch=" + epoch);
+                 return true;
+             }
+@@ -178,7 +181,7 @@
+                         continue;
+                     }
+                     try {
+-                        if (!Execute(request.X, request.Y, request.Player, false, tick))
++                        if (!ExecuteQueuedPaid(request.X, request.Y, request.Player, tick, request.PaidExpected))
+                             log.LogInfo("Garrison native prefab rejected paid placement: tick=" + tick + " player=" + request.Player + " topLeft=" + request.X + "," + request.Y);
+                     }
+                     catch (Exception ex) { log.LogError("Garrison native placement failed: " + ex); }
+@@ -186,9 +189,22 @@
+             }
+         }
+ 
++        private bool ExecuteQueuedPaid(int x, int y, int player, int tick,
++            ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected)
++        {
++            if (protectedIdentities != null)
++                return ExecuteProtectedCore(x, y, player, false, tick, paidExpected, true);
++            return Execute(x, y, player, false, tick);
++        }
++
+         private bool Execute(int x, int y, int player, bool editor, int tick)
+         {
+-            if (protectedIdentities != null) return ExecuteProtected(x, y, player, editor, tick);
++            if (protectedIdentities != null)
++            {
++                if (editor) return ExecuteProtected(x, y, player, editor, tick);
++                if (!protectedIdentities.TryCapturePaidBuilding(out var expected, out _)) return false;
++                return ExecuteProtectedCore(x, y, player, editor, tick, expected, true);
++            }
+             if (!variant.TryCreateTopLeft(x, y, player, editor, out int id, out uint global)) return false;
+             if (global > int.MaxValue) throw new InvalidOperationException("Garrison save format cannot represent this building global ID.");
+             onPlaced(id, (int)global);
+@@ -196,7 +212,11 @@
+             return true;
+         }
+ 
+-        private bool ExecuteProtected(int x, int y, int player, bool editor, int tick)
++        private bool ExecuteProtected(int x, int y, int player, bool editor, int tick) =>
++            ExecuteProtectedCore(x, y, player, editor, tick, null, false);
++
++        private bool ExecuteProtectedCore(int x, int y, int player, bool editor, int tick,
++            ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected, bool requirePaidExpectation)
+         {
+             // All existing editor/queued-tick policy and the SDK's placement and
+             // payment decisions remain upstream/inside the same call. Only the
+@@ -205,6 +225,7 @@
+             string expectationReason;
+             if (createdEditorOnly && (!editor ||
+                 !protectedIdentities.TryCaptureCreatedEditorBuilding(out expected, out expectationReason))) return false;
++            if (requirePaidExpectation && (editor || paidExpected == null)) return false;
+             var attempt = new BarracksCreationAttempt();
+             ProtectedIdentityState.BuildingPlacementLease lease = null;
+             string reason = string.Empty;
+@@ -216,7 +237,9 @@
+                 accepted = variant.TryCreateTopLeftWithAdmission(x, y, player, editor,
+                     () => createdEditorOnly
+                         ? protectedIdentities.TryReserveCreatedEditorBuilding(expected, attempt, out lease, out reason)
+-                        : protectedIdentities.TryReserveBuildingPlacement(attempt, out lease, out reason),
++                        : requirePaidExpectation
++                            ? protectedIdentities.TryReservePaidBuilding(paidExpected, attempt, out lease, out reason)
++                            : protectedIdentities.TryReserveBuildingPlacement(attempt, out lease, out reason),
+                     attempt, out id, out global);
+             }
+             catch (Exception error) { originalFailure = error; throw; }
+@@ -270,7 +293,10 @@
+         private sealed class Request
+         {
+             internal readonly int X, Y, Player, MapSize, Epoch;
+-            internal Request(int x, int y, int player, int size, int mapEpoch) { X = x; Y = y; Player = player; MapSize = size; Epoch = mapEpoch; }
++            internal readonly ProtectedIdentitySaveCoordinator.PaidBuildingExpectation PaidExpected;
++            internal Request(int x, int y, int player, int size, int mapEpoch,
++                ProtectedIdentitySaveCoordinator.PaidBuildingExpectation paidExpected)
++            { X = x; Y = y; Player = player; MapSize = size; Epoch = mapEpoch; PaidExpected = paidExpected; }
+         }
+     }
+ }
