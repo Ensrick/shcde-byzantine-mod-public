@@ -10,12 +10,14 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <SelectionBarSourceUnderTest Condition="'$(SelectionBarSourceUnderTest)' == ''">../src/SelectionBar.cs</SelectionBarSourceUnderTest>
+    <IdentitySourceUnderTest Condition="'$(IdentitySourceUnderTest)' == ''">../src/UnitIdentities.cs</IdentitySourceUnderTest>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
     <GameDir Condition="'$(GameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition</GameDir>
     <SourceArtUnityCore Condition="'$(SourceArtUnityCore)' == ''">$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll</SourceArtUnityCore>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="UnitIdentityCodecChecks.cs" />
     <Compile Include="SelectionBarChecks.cs" />
     <Compile Include="SelectionBarRuntimeChecks.cs" />
     <Compile Include="SelectionBarLifecycleChecks.cs" />
@@ -58,7 +60,7 @@
     <Compile Include="NativeStockCheerChecks.cs" />
     <Compile Include="..\src\NativeStockCheerSequence.cs" Link="NativeStockCheerSequence.cs" />
     <Compile Include="..\src\ByzantineEditorMenuApi.cs" Link="ByzantineEditorMenuApi.cs" />
-    <Compile Include="..\src\UnitIdentities.cs" Link="UnitIdentities.cs" />
+    <Compile Include="$(IdentitySourceUnderTest)" Link="UnitIdentities.cs" />
     <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
     <Compile Include="..\src\AtlasManifest.cs" Link="AtlasManifest.cs" />
     <Compile Include="..\..\startup-hash-20261012\FastHash.cs" Link="FastHash.cs" />
