@@ -40,7 +40,7 @@ namespace ByzantinePreview
             if (disposed) return;
             try
             {
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
                     if (writer == null)

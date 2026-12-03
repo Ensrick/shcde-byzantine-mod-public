@@ -71,7 +71,7 @@ namespace ByzantinePreview
             if (!saveRegistered || unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
                 garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
             bool added;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
                     building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
@@ -100,7 +100,7 @@ namespace ByzantinePreview
         internal unsafe bool IsTaggedLocalReservation(int unitId, int expectedGlobal)
         {
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 return GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) &&
                     unit != null && unit->r_GlobalId == (uint)expectedGlobal &&
@@ -121,7 +121,7 @@ namespace ByzantinePreview
             global = 0;
             tagged = false;
             if (unitId <= 0) return;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
@@ -135,7 +135,7 @@ namespace ByzantinePreview
         {
             facing = 0;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 GameMap map = GameMap.instance;
                 if (map == null) return false;
@@ -164,7 +164,7 @@ namespace ByzantinePreview
             facing = 0;
             selected = false;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal ||
@@ -188,7 +188,7 @@ namespace ByzantinePreview
         {
             facing = 0;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
@@ -205,7 +205,7 @@ namespace ByzantinePreview
         {
             sample = default;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
@@ -226,7 +226,7 @@ namespace ByzantinePreview
         {
             variant = counter = -1;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
@@ -243,7 +243,7 @@ namespace ByzantinePreview
         {
             state = variant = counter = substep = -1;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
@@ -270,7 +270,7 @@ namespace ByzantinePreview
         {
             state = variant = counter = substep = -1;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
@@ -309,7 +309,7 @@ namespace ByzantinePreview
                 },
                 () =>
                 {
-                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
                     sharedIdentities?.CancelMigration();
                     Interlocked.Increment(ref revision);
                     Disarm();
@@ -328,7 +328,7 @@ namespace ByzantinePreview
                     args.ReturnValue > int.MaxValue) return;
                 int id = (int)args.ReturnValue;
                 int global;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (placementDepth <= 0 ||
                         !GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) || unit == null ||
@@ -349,7 +349,7 @@ namespace ByzantinePreview
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
                 int id = (int)args.UnitId;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (args.Phase == EventHookPhase.Pre)
                     {
@@ -486,13 +486,13 @@ namespace ByzantinePreview
             // The native spawn is synchronous; OnUnitCreate(Post) can tag only this invocation.
             // PERF-02c: rows for a placement call of 2 ms or more and for its native part.
             long call = ByzantineStartupArt.FramePhases.Start();
-            lock (engineLock) placementDepth++;
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) placementDepth++;
             long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
             finally
             {
                 ByzantineStartupArt.FramePhases.End("place-native", native, "item=hoplite");
-                lock (engineLock) placementDepth--;
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock)) placementDepth--;
                 ByzantineStartupArt.FramePhases.End("place-call", call, "item=hoplite");
             }
         }

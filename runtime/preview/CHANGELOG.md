@@ -1,5 +1,13 @@
 # Byzantine animation preview
 
+## 0.1.18.8 cold-session diagnostics; no Unity-thread page read while a background read is pending (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.18.7 (49c65051). The same shared changes as ByzantineUnits 0.1.77.8: engine-lock wait and hold rows
+  (every `lock (engineLock)` is `using (EngineScope.Enter(engineLock))`), `prefetch-wait` rows, and the first-use fallback
+  that waits for pending background reads. When map-editor mode opens, the default Hoplite's and the Bay Border Rider's
+  first-use page files are read once in the background. Record: `runtime/units/recipes/0.1.77.8-cold/README.md`.
+  0.1.19 must carry 0.1.18.1 to 0.1.18.8.
+
 ## 0.1.18.7 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, staged from a side branch, not installed)
 
 - Built on 0.1.18.6 (d70b11d6). Same shared loader change as ByzantineUnits 0.1.77.6: page files reuse the smallest free
