@@ -13,6 +13,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningLevel>4</WarningLevel>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <DdsRuntimeSourceRoot Condition="'$(DdsRuntimeSourceRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</DdsRuntimeSourceRoot>
     <DdsArtScopeGuardSource Condition="'$(DdsArtScopeGuardSource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtScopeGuard.cs</DdsArtScopeGuardSource>
