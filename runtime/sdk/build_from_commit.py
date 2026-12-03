@@ -1,13 +1,13 @@
 """Build ByzantineSdk.dll reproducibly from a commit (never from the working tree).
 
-    py -3 runtime/sdk/build_from_commit.py --commit <sha> --out <dir> [--game <game dir>]
+    py -3 runtime/sdk/build_from_commit.py --commit <sha> --out <dir> [--game <game dir>] [--api-shared <APIShared.dll>]
 
 Exports runtime/sdk at <commit> with git archive into a fresh temporary folder, builds Release with the
 commit stamped into AssemblyInformationalVersion and every source path mapped to /_/, so two builds of
-the same commit are byte-identical anywhere. Copies ByzantineSdk.dll and info.json to <out> and prints
+the same commit and dependency bytes are byte-identical anywhere. Copies ByzantineSdk.dll and info.json to <out> and prints
 their SHA-256 and a new-files.json for tools/abi/install_abi_migration.py.
 """
-import argparse, hashlib, io, json, shutil, subprocess, tarfile, tempfile
+import argparse, hashlib, io, json, os, shutil, subprocess, tarfile, tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -19,6 +19,7 @@ def main():
     ap.add_argument('--commit', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--game')
+    ap.add_argument('--api-shared', type=Path)
     a = ap.parse_args()
     commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', a.commit], capture_output=True, text=True, check=True).stdout.strip()
     out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -30,7 +31,14 @@ def main():
                f'-p:SourceRevisionId={commit}', '-p:ContinuousIntegrationBuild=true', f'-p:PathMap={tmp}=/_/']
         if a.game:
             cmd.append(f'-p:GameDir={a.game}')
-        b = subprocess.run(cmd, capture_output=True, text=True)
+        if a.api_shared:
+            cmd.append(f'-p:ApiSharedPath={a.api_shared.resolve(strict=True)}')
+        build_env = os.environ.copy()
+        build_env.update(
+            DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',
+            DOTNET_GENERATE_ASPNET_CERTIFICATE='false',
+        )
+        b = subprocess.run(cmd, capture_output=True, text=True, env=build_env)
         if b.returncode != 0:
             raise SystemExit('build failed:\n' + b.stdout[-4000:])
         dll = proj / 'bin' / 'Release' / 'net481' / 'ByzantineSdk.dll'

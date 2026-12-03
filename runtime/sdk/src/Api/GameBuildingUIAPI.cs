@@ -48,6 +48,7 @@ public static class GameBuildingUIAPI
         if (registrations.Exists(r => r.Key == key)) throw new InvalidOperationException("Building panel already registered: " + key);
         var result = new Registration(key, matches, create, refresh);
         registrations.Add(result);
+        if (registrations.Count == 1) ManagedHooks.SetBuildingUiDemand(true);
         // Registration also occurs during BepInEx startup. The game's Instance
         // getter constructs the UI; only native UI lifecycle events may refresh.
         return result;
@@ -117,7 +118,12 @@ public static class GameBuildingUIAPI
             if (vm?.HUDBuildingPanel != null && vm.Show_HUD_Building) vm.setUpInbuilding(0, 0);
             LogHelper.Error(ex, "Custom building UI lifecycle failed");
         }
-        finally { refreshing = false; }
+        finally
+        {
+            refreshing = false;
+            // A failed disposal can leave an active panel to clean up on the next notification.
+            if (registrations.Count == 0 && active == null) ManagedHooks.SetBuildingUiDemand(false);
+        }
     }
 
     private sealed class Registration : IDisposable
@@ -150,13 +156,20 @@ public static class GameBuildingUIAPI
         public void Dispose()
         {
             registrations.Remove(this);
-            if (active == this)
+            try
             {
-                Detach(); active = null;
-                MainViewModel? vm = ExistingViewModel();
-                if (vm?.HUDBuildingPanel != null && vm.Show_HUD_Building) vm.setUpInbuilding(0, 0);
+                if (active == this)
+                {
+                    Detach(); active = null;
+                    MainViewModel? vm = ExistingViewModel();
+                    if (vm?.HUDBuildingPanel != null && vm.Show_HUD_Building) vm.setUpInbuilding(0, 0);
+                }
+                else Detach();
             }
-            else Detach();
+            finally
+            {
+                if (registrations.Count == 0 && active == null) ManagedHooks.SetBuildingUiDemand(false);
+            }
         }
     }
 }

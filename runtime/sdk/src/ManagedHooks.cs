@@ -1,3 +1,4 @@
+using APIShared.Presentation;
 using ByzantineSdkDiagnostics;
 using CrusaderDE;
 using SHCDESE.EventAPI;
@@ -8,22 +9,18 @@ using System.Reflection;
 namespace ByzantineSdk;
 
 /// <summary>
-/// The managed detours the fork added to the Script Extender's ManagedHookManager, ported 1:1
-/// (EngineInterface_Hooks.cs, MainViewModel_Hooks.cs, FatControler_Hooks.cs and the registration
-/// lines in ManagedHookManager.Apply). They chain with the Script Extender's own detours on the
-/// same methods through MonoMod, exactly as other plugins' detours already do.
+/// Owns the SDK mapper detours and subscribes the legacy building UI callbacks to
+/// APIShared's process-lifetime presentation hooks.
 /// </summary>
 internal static class ManagedHooks
 {
     private static ManagedDetour<StartMapperDelegate>? startMapper;
     private static ManagedDetour<PlaceMapperDelegate>? placeMapper;
-    private static ManagedDetour<SetUpInBuildingDelegate>? setUpInBuilding;
-    private static ManagedDetour<GuiUpdateDelegate>? guiUpdate;
+    private static PresentationRegistration? buildingSetup;
+    private static PresentationRegistration? buildingGuiChecks;
 
     internal delegate int StartMapperDelegate(int mapper);
     internal delegate void PlaceMapperDelegate(int mapper, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState);
-    internal delegate void SetUpInBuildingDelegate(MainViewModel instance, int overridePanel, int overrideType);
-    internal delegate void GuiUpdateDelegate(FatControler instance);
 
     internal static void Install()
     {
@@ -36,9 +33,16 @@ internal static class ManagedHooks
         catch (Exception ex) { GameMapperAPI.SetAvailable(false); LogHelper.Error(ex, "Mapper lifecycle hooks unavailable"); }
         try
         {
-            setUpInBuilding = new ManagedDetour<SetUpInBuildingDelegate>(Method(typeof(MainViewModel), nameof(MainViewModel.setUpInbuilding), BindingFlags.Public | BindingFlags.Instance), (SetUpInBuildingDelegate)SetUpInBuildingHook);
-            guiUpdate = new ManagedDetour<GuiUpdateDelegate>(Method(typeof(FatControler), nameof(FatControler.NoesisGUIUpdateChecksInGame), BindingFlags.Public | BindingFlags.Instance), (GuiUpdateDelegate)GuiUpdateHook);
-            GameBuildingUIAPI.SetAvailable(setUpInBuilding.Hook.IsApplied && guiUpdate.Hook.IsApplied);
+            // Both subscriptions remain dormant unless their installation succeeds and a panel is registered.
+            if (!PresentationEvents.TryRegisterToggleable(PresentationOperation.BuildingPanelSetup, SdkPlugin.Guid,
+                "legacy-building-ui-setup", null, BuildingSetupPost, false, out var setup, out string reason) ||
+                !PresentationEvents.TryRegisterToggleable(PresentationOperation.GuiChecks, SdkPlugin.Guid,
+                "legacy-building-ui-refresh", null, BuildingGuiChecksPost, false, out var gui, out reason))
+                throw new InvalidOperationException(reason);
+
+            buildingSetup = setup;
+            buildingGuiChecks = gui;
+            GameBuildingUIAPI.SetAvailable(true);
         }
         catch (Exception ex) { GameBuildingUIAPI.SetAvailable(false); LogHelper.Error(ex, "Building UI lifecycle hooks unavailable"); }
         LogHelper.Information($"Managed hooks: mapper lifecycle {(GameMapperAPI.IsAvailable ? "ready" : "UNAVAILABLE")}, building UI lifecycle {(GameBuildingUIAPI.IsAvailable ? "ready" : "UNAVAILABLE")}.");
@@ -49,7 +53,8 @@ internal static class ManagedHooks
         MapperTrace.Emit(0, "sdk-uninstall", 87);
         GameMapperAPI.SetAvailable(false);
         GameBuildingUIAPI.SetAvailable(false);
-        setUpInBuilding?.Hook?.Undo(); guiUpdate?.Hook?.Undo(); startMapper?.Hook?.Undo(); placeMapper?.Hook?.Undo();
+        SetBuildingUiDemand(false);
+        startMapper?.Hook?.Undo(); placeMapper?.Hook?.Undo();
     }
 
     private static MethodInfo Method(Type type, string name, BindingFlags flags) =>
@@ -99,15 +104,23 @@ internal static class ManagedHooks
         }
     }
 
-    private static void SetUpInBuildingHook(MainViewModel instance, int overridePanel, int overrideType)
+    // Registration and disposal run on the Unity UI thread. The broker snapshots these
+    // flags before dispatch, so a registration made during Post joins the next call.
+    internal static void SetBuildingUiDemand(bool enabled)
     {
-        setUpInBuilding!.Trampoline(instance, overridePanel, overrideType);
-        GameBuildingUIAPI.Refresh(instance);
+        buildingSetup?.SetEnabled(enabled);
+        buildingGuiChecks?.SetEnabled(enabled);
     }
 
-    private static void GuiUpdateHook(FatControler instance)
+    private static void BuildingSetupPost(PresentationPostEventArgs args)
     {
-        guiUpdate!.Trampoline(instance);
-        GameBuildingUIAPI.Refresh();
+        if (args.OriginalCompleted && GameBuildingUIAPI.IsAvailable)
+            GameBuildingUIAPI.Refresh(args.ViewModel);
+    }
+
+    private static void BuildingGuiChecksPost(PresentationPostEventArgs args)
+    {
+        if (args.OriginalCompleted && GameBuildingUIAPI.IsAvailable)
+            GameBuildingUIAPI.Refresh();
     }
 }

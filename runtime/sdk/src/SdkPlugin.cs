@@ -1,3 +1,4 @@
+using APIShared;
 using BepInEx;
 using ByzantineSdkDiagnostics;
 using ByzantineSdkLifetime;
@@ -18,6 +19,7 @@ namespace ByzantineSdk;
 /// </summary>
 [BepInPlugin(Guid, Name, "1.0.0.3")]
 [BepInDependency(ScriptExtenderGuid)]
+[BepInDependency(APISharedPlugin.PluginGuid, APISharedPlugin.PluginVersion)]
 public sealed class SdkPlugin : BaseUnityPlugin
 {
     public const string Guid = "byzantine.sdk";
