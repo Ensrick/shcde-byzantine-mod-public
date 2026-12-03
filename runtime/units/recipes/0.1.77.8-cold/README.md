@@ -181,3 +181,24 @@ Measured on this machine (2026-12-03):
 
 Not established: installation, G0/S1 with this bundle, the cause of the cold window stalls (A or B) and the size of
 the editor warm.
+
+## Agreed with stress-harness (2026-12-03)
+
+- **S1 PERF-02 work stages:** `engine-wait` and `engine-hold` count as our work for (3), for frame attribution (by their
+  `lock_frame=`) and in MEASURE lines. They are not counted in the GC-only cost test: a full collection stops every
+  managed thread, so a lock wait or hold that spans a GC pause is inflated by the pause, and counting it would leave
+  (2a) without cost frames. `hook-slow` is keyed by `frame=`; `prefetch-wait` matches by utc like other art rows.
+- **Runner finding:** before every self-test launch the runner SHA-256-hashes all of BepInEx/plugins (about 5,380
+  files, 6.9 GiB, every Byzantine page included; run-20261203-155841 runner.log 15:58:46-15:58:58, launch 15:59:03).
+  So our page files are in the file cache whenever a self-test game starts, cold machine or not. This independently
+  supports section 1: the cold stalls are in the game's own files or the engine. It also means only a read-delay flag
+  can exercise our slow-read paths in S1.
+- **Read-delay contract (option 2; plugin side in the next Units/Preview build, runner side stress-harness's):**
+  - `run_headless -S1ColdReadDelayMs N` (1-2000, S1 only) sets `BYZ_SELFTEST_READ_DELAY_MS=N` in the game child.
+  - Each plugin evaluates the gate once in Awake: `Application.isBatchMode`, non-blank `BYZ_SELFTEST_RUN`, `-byz-run`
+    with that id, `-byz-scenario` present, `-byz-selftest` present (MamelukVoiceTest's ProbeEnabled minus its S1 test).
+  - Acknowledgement row, once per plugin: `BZSTAT schema=1 kind=counter plugin=ByzantineUnits|ByzantinePreview utc=...
+    event=read-delay delay_ms=N gate=on|off|invalid`. "invalid" means not an integer in 1-2000, and no delay is applied.
+  - Behaviour: `Thread.Sleep(N)` immediately before each page-file open in the shared loader's `ReadCore`, on any
+    thread, and in the background file warm. Heraldry and CataphractTest use their own loaders and are not delayed.
+  - Optional: a `event=read-delay-summary reads=K slept_ms=T` row at quit, best-effort.
