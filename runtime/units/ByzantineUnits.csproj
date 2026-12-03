@@ -37,8 +37,8 @@
     <Reference Include="ByzantineSdk"><HintPath>$(SDKReferencePath)</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs" />
-    <Compile Include="src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
+    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs;src\SelectionHudArchiveObserver.cs;src\SelectionHudMapLifetime.cs" />
+    <Compile Include="src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs;src\SelectionHudArchiveObserver.cs;src\SelectionHudMapLifetime.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
     <Compile Include="$(DdsRuntimeSourceRoot)\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
