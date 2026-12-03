@@ -22,6 +22,9 @@ namespace ByzantineUnits
     /// HoplitePlacement, which follows the Expansion mod's keyed StartMapperItem/PlaceMapperItem route.
     /// </summary>
     internal sealed class UnitPlacement : IDisposable
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        , ISelectionHudArchiveState
+#endif
     {
         // Keep the old key so HorseCoatState v1 payloads can migrate on load.
         private const string CoatSaveKey = "ByzantineUnits.CataphractHorseCoats";
@@ -50,6 +53,10 @@ namespace ByzantineUnits
         internal int VanguardShieldFor(int global) => (int)vanguardShields.GetOrDefault(global) + 9 * (int)vanguardShapes.GetOrDefault(global);
         private UnitVariant arming, armed, placing;
         private int placementDepth, revision;
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        private SelectionHudMapLifetime archiveLifetime;
+        private long identityArchiveSerial, cataphractArchiveSerial, shieldArchiveSerial, shapeArchiveSerial;
+#endif
 
         internal UnitPlacement(ManualLogSource log)
         {
@@ -397,6 +404,9 @@ namespace ByzantineUnits
                 context => identities.Save(),
                 (bytes, context) =>
                 {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.Identities);
+#endif
                     try
                     {
                         identities.Load(bytes);
@@ -431,6 +441,9 @@ namespace ByzantineUnits
                 context => cataphractVariants.Save(),
                 (bytes, context) =>
                 {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.Cataphract);
+#endif
                     try { cataphractVariants.Load(bytes); }
                     catch (Exception ex)
                     {
@@ -447,23 +460,87 @@ namespace ByzantineUnits
             coatSaveRegistered = true;
             if (!ModSaveDataAPI.Instance.RegisterModDataHandler(ShieldSaveKey,
                 context => vanguardShields.Save(),
-                (bytes, context) => { try { vanguardShields.Load(bytes); }
+                (bytes, context) => {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.VanguardShields);
+#endif
+                    try { vanguardShields.Load(bytes); }
                     catch (Exception ex) { vanguardShields.Clear(); log.LogWarning("Vanguard shield data rejected; default art retained. " + ex.Message); }
-                    Interlocked.Increment(ref revision); },
+                    Interlocked.Increment(ref revision);
+                },
                 () => { vanguardShields.Clear(); Interlocked.Increment(ref revision); }))
             { Dispose(); throw new InvalidOperationException("Vanguard shield save handler unavailable."); }
             shieldSaveRegistered = true;
             if (!ModSaveDataAPI.Instance.RegisterModDataHandler(ShapeSaveKey,
                 context => vanguardShapes.Save(),
-                (bytes, context) => { try { vanguardShapes.Load(bytes); }
+                (bytes, context) => {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.VanguardShapes);
+#endif
+                    try { vanguardShapes.Load(bytes); }
                     catch (Exception ex) { vanguardShapes.Clear(); log.LogWarning("Vanguard shape data rejected; native shape retained. " + ex.Message); }
-                    Interlocked.Increment(ref revision); },
+                    Interlocked.Increment(ref revision);
+                },
                 () => { vanguardShapes.Clear(); Interlocked.Increment(ref revision); }))
             { Dispose(); throw new InvalidOperationException("Vanguard shape save handler unavailable."); }
             shapeSaveRegistered = true;
-            try { InstallHooks(); }
+            try
+            {
+                InstallHooks();
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                archiveLifetime = new SelectionHudMapLifetime(log, this);
+#endif
+            }
             catch { Dispose(); throw; }
         }
+
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        object ISelectionHudArchiveState.SyncRoot => engineLock;
+
+        SelectionHudArchiveSerials ISelectionHudArchiveState.ReadArchiveSerials()
+        {
+            if (!Monitor.IsEntered(engineLock)) throw new InvalidOperationException("Archive serial read requires the engine monitor.");
+            return new SelectionHudArchiveSerials(identityArchiveSerial, cataphractArchiveSerial, shieldArchiveSerial, shapeArchiveSerial);
+        }
+
+        private void ArchiveDelivered(SelectionHudArchiveStore store)
+        {
+            // These mark real registered load callback entry, including rejected payloads
+            // whose existing catch cleared that store. A missing record invokes none.
+            lock (engineLock)
+            {
+                switch (store)
+                {
+                    case SelectionHudArchiveStore.Identities: identityArchiveSerial = NextArchiveSerial(identityArchiveSerial); break;
+                    case SelectionHudArchiveStore.Cataphract: cataphractArchiveSerial = NextArchiveSerial(cataphractArchiveSerial); break;
+                    case SelectionHudArchiveStore.VanguardShields: shieldArchiveSerial = NextArchiveSerial(shieldArchiveSerial); break;
+                    case SelectionHudArchiveStore.VanguardShapes: shapeArchiveSerial = NextArchiveSerial(shapeArchiveSerial); break;
+                    default: throw new ArgumentOutOfRangeException(nameof(store));
+                }
+            }
+        }
+        // Exhaustion permanently refuses future cleanup instead of wrapping into
+        // a false missing-record comparison. Existing payload handling is retained.
+        private static long NextArchiveSerial(long value) => value < 0 || value == long.MaxValue ? -1 : value + 1;
+
+        void ISelectionHudArchiveState.ClearMissingArchives(SelectionHudArchiveStore stores)
+        {
+            if (!Monitor.IsEntered(engineLock) || (stores & ~SelectionHudArchiveStore.All) != 0)
+                throw new InvalidOperationException("Missing-record cleanup requires a validated store set and the engine monitor.");
+            if ((stores & SelectionHudArchiveStore.Identities) != 0)
+            {
+                identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; armed = null;
+                SentinelVoices.ClearPendingRecruitment(); VanguardVoices.ClearPendingRecruitment();
+                IconBearerVoices.ClearPendingRecruitment(); VarangianVoices.ClearPendingRecruitment();
+                FireSiphonerVoices.ClearPendingRecruitment(); CataphractVoices.ClearPendingRecruitment();
+                SentinelRangedAnimation.ResetSession();
+            }
+            if ((stores & SelectionHudArchiveStore.Cataphract) != 0) cataphractVariants.Clear();
+            if ((stores & SelectionHudArchiveStore.VanguardShields) != 0) vanguardShields.Clear();
+            if ((stores & SelectionHudArchiveStore.VanguardShapes) != 0) vanguardShapes.Clear();
+            if (stores != SelectionHudArchiveStore.None) Interlocked.Increment(ref revision);
+        }
+#endif
 
         private unsafe void InstallHooks()
         {
@@ -549,6 +626,10 @@ namespace ByzantineUnits
 
         public void Dispose()
         {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+            archiveLifetime?.Dispose();
+            archiveLifetime = null;
+#endif
             movementIntent.Dispose();
             Disarm();
             SentinelRangedAnimation.ResetSession();
