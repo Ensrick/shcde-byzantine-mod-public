@@ -10,6 +10,13 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
+## 0.1.1.9 (2026-12-03, Units 0.1.77.8 dependency binding on 0.1.1.8, staged, not installed)
+
+Requalify Codex's 0.1.1.8 (ffd5f61c, CAT-PERF-01) for ByzantineUnits 0.1.77.8 (cold-session diagnostics, `cd98444f`).
+`UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.8. Every Units member this plugin
+references or binds by name is unchanged between 0.1.77 and 0.1.77.8. No other source change: 0.1.1.8's loading code,
+shared budget use and checks are untouched.
+
 ## 0.1.1.8 (2026-11-30, CAT-PERF-01 candidate; not installed)
 
 Read and verify first-use DDS pages on the bounded background workers; reuse
