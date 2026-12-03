@@ -129,7 +129,16 @@ namespace ByzantineCataphractTest
    var t=new Texture2D(2,2,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
    if(!t.LoadImage(File.ReadAllBytes(path),true)){UnityEngine.Object.Destroy(t);throw new InvalidDataException(path);}return t;
   }
-  internal void Trim(HashSet<string> active)
+  private const long ResidentBudgetBytes = 384L * 1024 * 1024;
+
+  // Build an active-action snapshot only when a resident track can be evicted.
+  internal void TrimIfOverBudget(Func<HashSet<string>> getActive)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes > ResidentBudgetBytes) TrimInactive(getActive(), bytes);
+  }
+
+  private long ResidentBytesForTrim()
   {
 #if CAT_DDS
    dds?.AssertOwner();
@@ -138,11 +147,25 @@ namespace ByzantineCataphractTest
 #if CAT_DDS
    bytes+=dds?.PendingBytes(null)??0;
 #endif
+   return bytes;
+  }
+
+  internal void Trim(HashSet<string> active)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes <= ResidentBudgetBytes && active != null) return;
+   TrimInactive(active, bytes);
+  }
+
+  // 0.1.1.11 (Codex 737bf99a7, ported onto 0.1.1.8's deferred pages): the same eviction as 0.1.1.8, now reached only when
+  // the resident and pending bytes exceed the budget, so a warm frame builds no active-action snapshot.
+  private void TrimInactive(HashSet<string> active, long bytes)
+  {
    foreach(var t in tracks.Values.Where(t=>(t.Bytes>0
 #if CAT_DDS
     ||(dds?.PendingBytes(t.Name)??0)>0
 #endif
-    )&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
+    )&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=ResidentBudgetBytes)break;bytes-=t.Bytes;
 #if CAT_DDS
     if(dds!=null){bytes-=dds.PendingBytes(t.Name);dds.DropPending(t.Name);dds.RecordTrim(t.Bytes);}
 #endif

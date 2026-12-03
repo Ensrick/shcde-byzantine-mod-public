@@ -41,6 +41,13 @@ namespace ByzantineCataphractTest
   private sealed class Bound{internal int Id,Global,Image,Colour,Chop,Transparency;internal bool Alternate,Ghost;internal Chimp Chimp;internal Sprite Sprite;internal Material Material;internal Material[] Materials;internal Color Tint;internal bool HasArt;internal string Action,PendingAction;internal int Phase,Facing;}
   private static Paint original;private static Hook hook;private static UnitsBridge bridge;private static ArtBank bank;private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready,painting;private static double scanned=-1;
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
+  // 0.1.1.11: built only when the bank is over budget; includes each binding's pending action (0.1.1.8).
+  private static readonly Func<HashSet<string>> collectActiveActions = () =>
+  {
+   var active=new HashSet<string>(bound.Values.Select(b=>b.Action));
+   foreach(var b in bound.Values)if(b.PendingAction!=null)active.Add(b.PendingAction);
+   return active;
+  };
   private static readonly Dictionary<int,ActionClock> clocks=new Dictionary<int,ActionClock>();
   private static readonly HashSet<string> messages=new HashSet<string>(),observed=new HashSet<string>();private static long paints,matches,lost;
 #if CAT_DDS
@@ -99,7 +106,7 @@ namespace ByzantineCataphractTest
      DrawFrame(r,44,first?c.image1:c.image2,first?c.colour1:c.colour2,first&&c.altFrame1Set,c.chopFeet,c.transparency);
     }
     var globals=new HashSet<int>(bound.Values.Where(b=>!b.Ghost).Select(b=>b.Global));foreach(int g in clocks.Keys.Where(g=>!globals.Contains(g)).ToArray())clocks.Remove(g);
-    var active=new HashSet<string>(bound.Values.Select(b=>b.Action));foreach(var b in bound.Values)if(b.PendingAction!=null)active.Add(b.PendingAction);bank.Trim(active);
+    bank.TrimIfOverBudget(collectActiveActions);
    }
    catch(Exception e){Fail(e);}
   }
