@@ -161,6 +161,11 @@ class Tests(unittest.TestCase):
         progress=self.progress();self.assertEqual(progress['phases_done'],2)
         self.assertEqual(set(progress['prefixes']),set(KEYS))
         self.assertTrue(all(row['slots']==16 for row in progress['prefixes'].values()))
+        for key,prefix in progress['prefixes'].items():
+            index=(self.folder/(key+'.idx.partial')).read_bytes()
+            data=self.folder/(key+'.bin.partial')
+            self.assertEqual(prefix,dict(slots=16,data_bytes=data.stat().st_size,
+                index_sha256=hashlib.sha256(index).hexdigest()))
         self.assertEqual(progress['producer_commit'],'1'*40)
         self.assertNotEqual(progress['producer_commit'],subject.CORE)
         self.assertFalse(progress['quality_equivalence_verified']);self.assertFalse(progress['full45minute_qualified'])
@@ -204,6 +209,27 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'Written native packet'):
             self.exporter(phase_factory=Corrupt).run(1)
         self.assertFalse((self.folder/'progress.json').exists());self.assert_closed()
+
+    def test_adjacent_phase_refuses_a_changed_previously_verified_index_digest(self):
+        self.exporter().run(1)
+        before=subject.pin(self.folder/'progress.json')
+        index=self.folder/(KEYS[0]+'.idx.partial')
+
+        class ChangeEarlierDigest(FinitePhase):
+            def export_phase(instance,phase,frame):
+                receipt=super().export_phase(phase,frame)
+                # Change an earlier row after Writer admission and phase flush.
+                with index.open('r+b') as stream:
+                    stream.seek(12)
+                    byte=stream.read(1)
+                    stream.seek(12)
+                    stream.write(bytes([byte[0]^1]))
+                return receipt
+
+        with self.assertRaisesRegex(RuntimeError,'Previously verified prefix index bytes changed'):
+            self.exporter(phase_factory=ChangeEarlierDigest).run(1)
+        self.assertEqual(subject.pin(self.folder/'progress.json'),before)
+        self.assert_closed()
 
     def test_changed_fast_retained_index_refuses_before_opening_writers(self):
         self.exporter().run(1);calls=self.writer_calls

@@ -277,17 +277,24 @@ def validate_scratch(value,bank):
     return scratch
 
 
-def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
+def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False,prior=None):
     """Small index authentication; verify only this window's newly written data.
 
     The actual frozen Writer separately authenticates every retained packet on
     resume. Index hashes here bind that authentication to the saved checkpoint.
+    For adjacent in-owner phases, reauthenticate every old index byte against
+    the previous verified result before validating the new rows and payloads.
     """
     packets=None
     if records is not None:
         packets={(r['key'],r['face']):r for r in records}
         need(len(records)==640 and set(packets)=={(k,f) for k in keys for f in range(8)},
              'Exactly640 distinct phase packet receipts required')
+    first=0
+    if prior is not None:
+        need(strict and packets is not None and slots>=8 and type(prior) is dict
+             and set(prior)==set(keys),'Adjacent verified strict phase prefixes required')
+        first=slots-8
     result={}
     for key in keys:
         data,index=folder/(key+'.bin.partial'),folder/(key+'.idx.partial')
@@ -302,8 +309,21 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
         need(len(raw)==slots*44 and (not strict or index.stat().st_size==len(raw)),
              'Retained native index count changed: '+key)
         end=0
+        if prior is None:
+            digest=hashlib.sha256(raw)
+        else:
+            previous=prior[key]
+            need(type(previous['slots']) is int and previous['slots']==first
+                 and type(previous['data_bytes']) is int and previous['data_bytes']>=0,
+                 'Adjacent verified prefix index count or extent changed: '+key)
+            persisted=memoryview(raw)
+            digest=hashlib.sha256(persisted[:first*44])
+            need(digest.hexdigest()==previous['index_sha256'],
+                 'Previously verified prefix index bytes changed: '+key)
+            digest.update(persisted[first*44:])
+            end=previous['data_bytes']
         with data.open('rb') as stream:
-            for slot in range(slots):
+            for slot in range(first,slots):
                 row=raw[slot*44:(slot+1)*44];offset,length=struct.unpack('<qI',row[:12])
                 need(offset==end and 8<=length<=64*1024**2,'Canonical native index range changed')
                 end+=length
@@ -316,7 +336,7 @@ def prefix_state(folder,keys,slots,*,expected=None,records=None,strict=False):
                     need(len(packet)==length and packet[:4]==magic and hashlib.sha256(packet).digest()==row[12:],
                          'Written native packet differs from verified phase spool')
         need(data.stat().st_size>=end and (not strict or data.stat().st_size==end),'Native data extent changed')
-        result[key]=dict(slots=slots,data_bytes=end,index_sha256=hashlib.sha256(raw).hexdigest())
+        result[key]=dict(slots=slots,data_bytes=end,index_sha256=digest.hexdigest())
     if expected is not None: need(result==expected,'Retained checkpoint index fingerprint changed')
     return result
 
@@ -610,7 +630,7 @@ class ActionExporter:
             if self.resident_phase_commits:policy['resident_window']=result['resident_window']
             save(self.attempt/'POLICY.json',policy,exclusive=True);policy_pin=pin(self.attempt/'POLICY.json')
             for key in self.keys: writers[key]=self.writer_factory(self.folder,key,done*8)
-            prefix_state(self.folder,self.keys,done*8,expected=before,strict=True)
+            prefixes=prefix_state(self.folder,self.keys,done*8,expected=before,strict=True)
             save(self.attempt/'TAILS.json',dict(tails=[writer.tail for writer in writers.values()]),exclusive=True)
             def after_snapshot():
                 nonlocal readback
@@ -631,7 +651,8 @@ class ActionExporter:
                      and receipt['render_packets']==592 and receipt['shadow_packets']==48
                      and receipt['writers_flushed'] is True
                      and all(writer.count==(phase+1)*8 for writer in writers.values()),'Complete native phase receipt required')
-                prefixes=prefix_state(self.folder,self.keys,(phase+1)*8,records=receipt['records'],strict=True)
+                prefixes=prefix_state(self.folder,self.keys,(phase+1)*8,records=receipt['records'],
+                                      strict=True,prior=prefixes)
                 rows.append(dict(phase=phase,source_frame=self.item['frames'][phase],seconds=time.monotonic()-started,
                                  spool_sha256=receipt['spool_sha256']))
                 if 'stream_timings' in receipt:rows[-1]['stream_timings']=receipt['stream_timings']
