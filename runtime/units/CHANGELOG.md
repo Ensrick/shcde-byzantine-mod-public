@@ -1,5 +1,20 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.9 non-blocking unit reads in the paint path; S1 read-delay hook (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.77.8 (d0a52a55); carries 0.1.77.1-0.1.77.8. The 0.1.78/0.1.79 candidates must carry all nine.
+- Warm S1 run-20261203-165549 with the 0.1.77.8 rows: the Unity thread waited 2,155 ms in 858 frames for
+  EngineInterface.threadLock (Units 810.5 ms in 312 frames, Preview 1,344.9 in 546) and held it 103 ms in 20: the
+  engine holds the lock and our paint waits.
+- The paint and refresh reads (tag, Sentinel aim band, Vanguard intent and melee variant, Fire Siphoner motion) take
+  the lock without waiting. While the engine holds it, this unit's last value of the same read, at most 30 frames old,
+  is used (`engine-cached` rows count them); without one the read waits as before. Other threads always wait.
+  TryReadTag's body is unchanged (bound by name by CataphractTest and VanguardBalance).
+- `hook-covered` rows carry `outside_ms` (paint time while none of our timed phases was open), so a sum of our rows
+  need not count the same paint twice.
+- S1 read-delay hook (agreed with stress-harness): only in a maintained self-test launch, `BYZ_SELFTEST_READ_DELAY_MS`
+  (1-2000) makes every page-file open sleep that long first; one `event=read-delay` acknowledgement row at start.
+
 ## 0.1.77.8 cold-session diagnostics; no Unity-thread page read while a background read is pending (2026-12-03, staged from a side branch, not installed)
 
 - Built on 0.1.77.7 (b423a36e); carries 0.1.77.1-0.1.77.7. The 0.1.78/0.1.79 candidates must carry all eight.

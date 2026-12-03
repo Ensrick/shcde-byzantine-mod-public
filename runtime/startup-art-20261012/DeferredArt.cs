@@ -221,6 +221,7 @@ namespace ByzantineStartupArt
                 long started = Stopwatch.GetTimestamp();
                 try
                 {
+                    DdsTexture.ApplyReadDelay();
                     using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.SequentialScan))
                     {
                         int read;

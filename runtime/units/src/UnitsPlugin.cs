@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.77.8";
+        public const string Version = "0.1.77.9";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -347,6 +347,7 @@ namespace ByzantineUnits
             {
                 panel = new EditorPanel(logSource, placement, unitsDirectory);
                 ByzantineStartupArt.FramePhases.Install(logSource, "ByzantineUnits", observeGc: true); // PERF-02c
+                ByzantineTroopDds.DdsTexture.ReadDelayMs = ByzantineStartupArt.FramePhases.ConfigureReadDelay(logSource, "ByzantineUnits"); // 0.1.77.9
                 UnitsDriver.Run(() =>
                 {
                     // PERF-02c: a row for each driver phase that takes 2 ms or more, plus GC counts between frames.

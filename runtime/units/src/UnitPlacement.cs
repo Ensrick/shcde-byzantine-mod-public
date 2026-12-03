@@ -89,15 +89,90 @@ namespace ByzantineUnits
             }
         }
 
-        // 0.1.77.8: TryReadTag is bound by name by ByzantineCataphractTest, so its body is unchanged; the Unity-thread
-        // callers time the whole call (a few field reads under EngineInterface.threadLock) as an engine-lock wait.
+        // 0.1.77.8: TryReadTag is bound by name by ByzantineCataphractTest (and VanguardBalance), so its body is unchanged.
+        // 0.1.77.9: the paint and refresh paths call it through TryReadTagTimed, which takes EngineInterface.threadLock
+        // without waiting; while the engine holds it, this unit's last tag read (at most EngineRead.MaxStaleFrames frames
+        // old) is used instead, and without one the call waits as before. The *Cached reads below do the same.
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Global, UnitVariant Variant, int AiState, int Facing)> tagReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, int, UnitVariant, int, int)>();
+        private readonly ByzantineStartupArt.EngineReadCache<(int Band, bool Living)> aimBandReads =
+            new ByzantineStartupArt.EngineReadCache<(int, bool)>();
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Delay, int Standard)> vanguardIntentReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, int, int)>();
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Speed, int AimBand)> fireMotionReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, int, int)>();
+        private readonly ByzantineStartupArt.EngineReadCache<int> meleeVariantReads = new ByzantineStartupArt.EngineReadCache<int>();
+
         internal bool TryReadTagTimed(int unitId, out int global, out UnitVariant variant, out int aiState, out int facing)
         {
-            long asked = System.Diagnostics.Stopwatch.GetTimestamp();
-            bool read = TryReadTag(unitId, out global, out variant, out aiState, out facing);
-            long done = System.Diagnostics.Stopwatch.GetTimestamp();
-            ByzantineStartupArt.FramePhases.EngineLock(asked, done, done);
-            return read;
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tagReads, unitId, out var cached, out long asked, out long got))
+            {
+                global = cached.Global; variant = cached.Variant; aiState = cached.AiState; facing = cached.Facing;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadTag(unitId, out global, out variant, out aiState, out facing);
+                tagReads.Put(unitId, (read, global, variant, aiState, facing));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal int SentinelAimBandCached(int unitId, int global, out bool livingTarget)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, aimBandReads, key, out var cached, out long asked, out long got))
+            { livingTarget = cached.Living; return cached.Band; }
+            try
+            {
+                int band = SentinelAimBand(unitId, global, out livingTarget);
+                aimBandReads.Put(key, (band, livingTarget));
+                return band;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal bool TryReadVanguardIntentCached(int unitId, int global, out int delay, out int standardDelay)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, vanguardIntentReads, key, out var cached, out long asked, out long got))
+            { delay = cached.Delay; standardDelay = cached.Standard; return cached.Ok; }
+            try
+            {
+                bool read = TryReadVanguardIntent(unitId, global, out delay, out standardDelay);
+                vanguardIntentReads.Put(key, (read, delay, standardDelay));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal bool TryReadFireMotionCached(int unitId, int global, out int speed, out int aimBand)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, fireMotionReads, key, out var cached, out long asked, out long got))
+            { speed = cached.Speed; aimBand = cached.AimBand; return cached.Ok; }
+            try
+            {
+                bool read = TryReadFireMotion(unitId, global, out speed, out aimBand);
+                fireMotionReads.Put(key, (read, speed, aimBand));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal int VanguardMeleeVariantCached(int unitId, int global)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, meleeVariantReads, key, out int cached, out long asked, out long got))
+                return cached;
+            try
+            {
+                int variant = VanguardMeleeVariant(unitId, global);
+                meleeVariantReads.Put(key, variant);
+                return variant;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
         }
 
         /// <summary>

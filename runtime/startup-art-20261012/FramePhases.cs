@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Threading;
@@ -47,21 +48,32 @@ namespace ByzantineStartupArt
         // EngineInterface.threadLock on the Unity thread since the last FrameBegin (EngineScope).
         private static long engineWait, engineHold, engineWaitMax, engineHoldMax, engineFirst;
         private static int engineEnters, engineFrame = -1;
+        // Units 0.1.77.9 / Preview 0.1.18.10: route reads served from EngineRead's cache because the engine held its lock.
+        private static int engineCached;
+        private static long engineCachedFirst;
+        // Covered paint time while none of this plugin's timed phases was open (so a row-time sum need not count it twice).
+        private static long coveredOutside;
+
+        internal static bool OnUnityThread => unityThread >= 0 && Thread.CurrentThread.ManagedThreadId == unityThread;
 
         internal static void Install(ManualLogSource source, string pluginName, bool observeGc)
         {
             log = source; plugin = pluginName; watchGc = observeGc;
             unityThread = Thread.CurrentThread.ManagedThreadId;
             if (!observeGc) return;
-            try
-            {
-                Emit("collector-mode", Stopwatch.GetTimestamp(), 0,
-                    "mode=" + UnityEngine.Scripting.GarbageCollector.GCMode +
-                    " incremental=" + (UnityEngine.Scripting.GarbageCollector.isIncremental ? "true" : "false") +
-                    " slice_ns=" + UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds.ToString(CultureInfo.InvariantCulture) +
-                    " heap_bytes=" + GC.GetTotalMemory(false).ToString(CultureInfo.InvariantCulture));
-            }
+            try { EmitCollectorMode(); }
             catch (Exception error) { Emit("collector-mode", Stopwatch.GetTimestamp(), 0, "unavailable=" + error.GetType().Name); }
+        }
+
+        // 0.1.77.9: its own method, so a runtime without Unity's GarbageCollector (the offline checks) fails inside the try.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void EmitCollectorMode()
+        {
+            Emit("collector-mode", Stopwatch.GetTimestamp(), 0,
+                "mode=" + UnityEngine.Scripting.GarbageCollector.GCMode +
+                " incremental=" + (UnityEngine.Scripting.GarbageCollector.isIncremental ? "true" : "false") +
+                " slice_ns=" + UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds.ToString(CultureInfo.InvariantCulture) +
+                " heap_bytes=" + GC.GetTotalMemory(false).ToString(CultureInfo.InvariantCulture));
         }
 
         /// <summary>A timed phase (driver, placement): its start, heap and GC count; pair every Start with one End.</summary>
@@ -100,7 +112,9 @@ namespace ByzantineStartupArt
         {
             if (log == null) return;
             if (coveredPaints == 0) coveredFirst = start;
-            coveredTicks += Stopwatch.GetTimestamp() - start;
+            long spent = Stopwatch.GetTimestamp() - start;
+            coveredTicks += spent;
+            if (depth == 0) coveredOutside += spent;
             coveredPaints++;
         }
 
@@ -112,8 +126,9 @@ namespace ByzantineStartupArt
             if (coveredPaints > 0)
             {
                 double ms = coveredTicks * 1000.0 / Stopwatch.Frequency;
-                if (ms >= ThresholdMs) Emit("hook-covered", coveredFirst, ms, "paints=" + coveredPaints + " paint_frame=" + coveredFrame);
-                coveredTicks = 0; coveredPaints = 0;
+                if (ms >= ThresholdMs) Emit("hook-covered", coveredFirst, ms, "paints=" + coveredPaints + " paint_frame=" + coveredFrame +
+                    " outside_ms=" + (coveredOutside * 1000.0 / Stopwatch.Frequency).ToString("0.###", CultureInfo.InvariantCulture));
+                coveredTicks = 0; coveredPaints = 0; coveredOutside = 0;
             }
             coveredFrame = frame;
             if (engineEnters > 0)
@@ -122,9 +137,15 @@ namespace ByzantineStartupArt
                 string detail = "enters=" + engineEnters + " lock_frame=" + engineFrame +
                     " max_wait_ms=" + (engineWaitMax * 1000.0 / Stopwatch.Frequency).ToString("0.###", CultureInfo.InvariantCulture) +
                     " max_hold_ms=" + (engineHoldMax * 1000.0 / Stopwatch.Frequency).ToString("0.###", CultureInfo.InvariantCulture);
+                detail += " cached=" + engineCached;
                 if (wait >= ThresholdMs) Emit("engine-wait", engineFirst, wait, detail);
                 if (hold >= ThresholdMs) Emit("engine-hold", engineFirst, hold, detail);
                 engineWait = engineHold = engineWaitMax = engineHoldMax = 0; engineEnters = 0;
+            }
+            if (engineCached > 0)
+            {
+                Emit("engine-cached", engineCachedFirst, 0, "reads=" + engineCached + " lock_frame=" + engineFrame);
+                engineCached = 0;
             }
             engineFrame = frame;
             if (!watchGc) return;
@@ -140,6 +161,54 @@ namespace ByzantineStartupArt
                     " heap_bytes=" + GC.GetTotalMemory(false).ToString(CultureInfo.InvariantCulture));
             lastGen0 = gen0; lastGen1 = gen1; lastGen2 = gen2;
         }
+
+        /// <summary>EngineRead, Unity thread: one route read served from the cache while the engine held its lock.</summary>
+        internal static void EngineCached()
+        {
+            if (log == null || !OnUnityThread) return;
+            if (engineCached == 0) engineCachedFirst = Stopwatch.GetTimestamp();
+            engineCached++;
+        }
+
+        /// <summary>
+        /// Units 0.1.77.9 / Preview 0.1.18.10, plugin Awake: the S1 read-delay hook agreed with stress-harness. The delay
+        /// applies only in a maintained self-test launch (batch mode, BYZ_SELFTEST_RUN, -byz-run with that id, -byz-scenario,
+        /// -byz-selftest; MamelukVoiceTest's ProbeEnabled gate without its S1 test) and only for an integer of 1 to 2000 ms in
+        /// BYZ_SELFTEST_READ_DELAY_MS. One acknowledgement row per plugin: event=read-delay delay_ms=N gate=on|off|invalid.
+        /// Returns the delay to apply (0 when off or invalid).
+        /// </summary>
+        internal static int ConfigureReadDelay(ManualLogSource source, string pluginName)
+        {
+            string raw = null, gate = "off";
+            int delay = 0;
+            try
+            {
+                raw = Environment.GetEnvironmentVariable("BYZ_SELFTEST_READ_DELAY_MS");
+                string run = Environment.GetEnvironmentVariable("BYZ_SELFTEST_RUN");
+                string[] args = Environment.GetCommandLineArgs();
+                int at = Array.IndexOf(args, "-byz-run");
+                bool selfTest = BatchMode() && !string.IsNullOrWhiteSpace(run) && at >= 0 && at + 1 < args.Length &&
+                    args[at + 1] == run && Array.IndexOf(args, "-byz-scenario") >= 0 && Array.IndexOf(args, "-byz-selftest") >= 0;
+                if (selfTest && !string.IsNullOrEmpty(raw))
+                {
+                    if (int.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out int ms) && ms >= 1 && ms <= 2000)
+                    { delay = ms; gate = "on"; }
+                    else gate = "invalid";
+                }
+            }
+            catch (Exception) { delay = 0; gate = "off"; }
+            try
+            {
+                source?.LogInfo("BZSTAT schema=1 kind=counter plugin=" + pluginName + " utc=" +
+                    DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ", CultureInfo.InvariantCulture) +
+                    " event=read-delay delay_ms=" + delay.ToString(CultureInfo.InvariantCulture) + " gate=" + gate);
+            }
+            catch (Exception) { }
+            return delay;
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static bool BatchMode() => Application.isBatchMode;
 
         /// <summary>EngineScope, any thread: one use of the engine lock; only the Unity thread's are summed.</summary>
         internal static void EngineLock(long requested, long acquired, long released)
@@ -203,24 +272,84 @@ namespace ByzantineStartupArt
     {
         private readonly object gate;
         private readonly long requested, acquired;
+        private readonly bool nested;
 
-        private EngineScope(object gate, long requested, long acquired)
+        private EngineScope(object gate, long requested, long acquired, bool nested)
         {
-            this.gate = gate; this.requested = requested; this.acquired = acquired;
+            this.gate = gate; this.requested = requested; this.acquired = acquired; this.nested = nested;
         }
 
         internal static EngineScope Enter(object gate)
         {
+            bool nested = Monitor.IsEntered(gate); // already held by this thread (an EngineRead wrapper): counted once there
             long requested = Stopwatch.GetTimestamp();
             Monitor.Enter(gate);
-            return new EngineScope(gate, requested, Stopwatch.GetTimestamp());
+            return new EngineScope(gate, requested, Stopwatch.GetTimestamp(), nested);
         }
 
         public void Dispose()
         {
             long released = Stopwatch.GetTimestamp();
             Monitor.Exit(gate);
+            if (!nested) FramePhases.EngineLock(requested, acquired, released);
+        }
+    }
+
+    /// <summary>
+    /// Units 0.1.77.9 / Preview 0.1.18.10 (warm S1 run-20261203-165549: the Unity thread waited 2,155 ms in 858 frames for
+    /// EngineInterface.threadLock and held it 103 ms; the engine holds it, our paint waits): route reads that paint the
+    /// unit's frame take the lock without waiting. When the engine holds it, the last value this read returned for the same
+    /// unit within MaxStaleFrames is used instead (engine-cached rows count them); without one, the read waits as before.
+    /// Other threads always wait, as before. Unity thread only for the cache.
+    /// </summary>
+    internal static class EngineRead
+    {
+        internal const int MaxStaleFrames = 30, MaxEntries = 4096;
+
+        internal static long Key(int unitId, int global) => ((long)unitId << 32) | (uint)global;
+
+        /// <summary>The Unity frame number (replaceable by the offline checks, which run without Unity).</summary>
+        internal static Func<int> FrameSource = () => Time.frameCount;
+
+        /// <summary>True: the caller now holds the lock (read, Put, then Exit). False: cached holds the value to use.</summary>
+        internal static bool Enter<T>(object gate, EngineReadCache<T> cache, long key, out T cached, out long requested, out long acquired)
+        {
+            cached = default(T);
+            requested = Stopwatch.GetTimestamp();
+            if (Monitor.TryEnter(gate)) { acquired = Stopwatch.GetTimestamp(); return true; }
+            if (FramePhases.OnUnityThread && cache.TryGet(key, out cached)) { FramePhases.EngineCached(); acquired = 0; return false; }
+            Monitor.Enter(gate);
+            acquired = Stopwatch.GetTimestamp();
+            return true;
+        }
+
+        internal static void Exit(object gate, long requested, long acquired)
+        {
+            long released = Stopwatch.GetTimestamp();
+            Monitor.Exit(gate);
             FramePhases.EngineLock(requested, acquired, released);
+        }
+    }
+
+    /// <summary>The last value of one route read per unit, with the Unity frame it was read in (Unity thread only).</summary>
+    internal sealed class EngineReadCache<T>
+    {
+        private struct Entry { internal T Value; internal int Frame; }
+        private readonly Dictionary<long, Entry> entries = new Dictionary<long, Entry>();
+
+        internal void Put(long key, T value)
+        {
+            if (!FramePhases.OnUnityThread) return;
+            if (entries.Count >= EngineRead.MaxEntries && !entries.ContainsKey(key)) entries.Clear();
+            entries[key] = new Entry { Value = value, Frame = EngineRead.FrameSource() };
+        }
+
+        internal bool TryGet(long key, out T value)
+        {
+            if (entries.TryGetValue(key, out Entry entry) && EngineRead.FrameSource() - entry.Frame <= EngineRead.MaxStaleFrames)
+            { value = entry.Value; return true; }
+            value = default(T);
+            return false;
         }
     }
 }

@@ -626,7 +626,7 @@ namespace ByzantineUnits
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
             if (live.Key == "byzantine:sentinel")
             {
-                int sentinelAimBand = route.SentinelAimBand(binding.UnitId, global, out bool sentinelHasTarget);
+                int sentinelAimBand = route.SentinelAimBandCached(binding.UnitId, global, out bool sentinelHasTarget);
                 artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
                     sentinelAimBand, global, false, art.HasFrameAt);
                 artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
@@ -638,7 +638,7 @@ namespace ByzantineUnits
             }
             if (live.Key == "byzantine:fire_siphoner")
             {
-                route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                route.TryReadFireMotionCached(binding.UnitId, global, out int speed, out int aimBand);
                 artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
                     Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
                     facing, speed, aimBand, -1, art.HasFrameAt);
@@ -646,8 +646,8 @@ namespace ByzantineUnits
             if (live.Key == "byzantine:vanguard")
             {
                 artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
-                    route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
-                bool exactMotion = route.TryReadVanguardIntent(binding.UnitId, global, out int delay, out int standardDelay);
+                    route.VanguardMeleeVariantCached(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
+                bool exactMotion = route.TryReadVanguardIntentCached(binding.UnitId, global, out int delay, out int standardDelay);
                 artSlot = VanguardGait.Select(binding.Image - 1, artSlot, owner, facing,
                     delay, standardDelay, exactMotion, art.HasFrameAt);
             }
@@ -747,7 +747,7 @@ namespace ByzantineUnits
                 {
                     bool sentinelHasTarget = false;
                     int sentinelAimBand = ghost || binding == null ? 0 :
-                        route.SentinelAimBand(binding.UnitId, global, out sentinelHasTarget);
+                        route.SentinelAimBandCached(binding.UnitId, global, out sentinelHasTarget);
                     artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
                         sentinelAimBand, global, ghost, art.HasFrameAt);
                     if (!ghost && binding != null)
@@ -763,7 +763,7 @@ namespace ByzantineUnits
                 }
                 if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
                 {
-                    route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                    route.TryReadFireMotionCached(binding.UnitId, global, out int speed, out int aimBand);
                     int fireCheer = cheerActive && FireSiphonerAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
                     artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
                         Interlocked.Read(ref simulationTick), global, aiState, slot, facing, speed,
@@ -775,7 +775,7 @@ namespace ByzantineUnits
                 {
                     int vanguardCheer = cheerActive && VanguardAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
                     artSlot = VanguardAnimation.ArtSlot(slot, artSlot, aiState, facing,
-                        route.VanguardMeleeVariant(binding.UnitId, global), vanguardCheer, art.HasFrameAt, Interlocked.Read(ref simulationTick));
+                        route.VanguardMeleeVariantCached(binding.UnitId, global), vanguardCheer, art.HasFrameAt, Interlocked.Read(ref simulationTick));
                     cheer = vanguardCheer >= 0 && artSlot >= VanguardAnimation.CheerFirst &&
                         artSlot <= VanguardAnimation.MaxSlot;
                 }
@@ -783,7 +783,7 @@ namespace ByzantineUnits
                 bool vanguardMotionRead = false;
                 if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
                 {
-                    vanguardMotionRead = route.TryReadVanguardIntent(binding.UnitId, global,
+                    vanguardMotionRead = route.TryReadVanguardIntentCached(binding.UnitId, global,
                         out vanguardDelay, out vanguardStandardDelay);
                     artSlot = VanguardGait.Select(slot, artSlot, aiState, facing,
                         vanguardDelay, vanguardStandardDelay, vanguardMotionRead, art.HasFrameAt);
@@ -884,7 +884,7 @@ namespace ByzantineUnits
                     string diagnosticKey = SentinelRangedAnimation.DiagnosticKey(artSlot, nativeState, binding.SentinelRanged.Ready, slot);
                     if (diagnosticKey != null && loggedOnce.Add(diagnosticKey))
                     {
-                        route.SentinelAimBand(binding.UnitId, global, out bool sentinelTargetForDiagnostic);
+                        route.SentinelAimBandCached(binding.UnitId, global, out bool sentinelTargetForDiagnostic);
                         log.LogInfo($"{diagnosticKey}: first managed frame assigned (global {global}, nativeAI {nativeState}, effectiveAI {aiState}, native {slot}, art {artSlot}, direction {facing}, targetAlive {sentinelTargetForDiagnostic}); native cadence unchanged. Author game acceptance pending.");
                     }
                 }
