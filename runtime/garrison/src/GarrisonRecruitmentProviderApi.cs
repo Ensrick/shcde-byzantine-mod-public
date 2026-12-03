@@ -58,6 +58,10 @@ namespace StrongholdStaticPreview
             }
         }
 
+        /// <summary>Check the current exact-unit provider without holding its registry lock across callbacks.</summary>
+        /// <remarks>A true callback authorizes this read only while that same registration is still current.
+        /// Unregistering/replacing it during the callback refuses this read; idempotent registration is unchanged.
+        /// This snapshot check is not a lease across a later query, purchase or native callback.</remarks>
         public static bool IsReady(string key, int nativeCarrier)
         {
             Provider provider;
@@ -67,8 +71,12 @@ namespace StrongholdStaticPreview
                     return false;
                 if (GarrisonRecruitment.Find(key)?.UsesMedium == true && provider.EquipmentVersion < 2) return false;
             }
-            try { return provider.Ready(); }
+            bool ready;
+            try { ready = provider.Ready(); }
             catch { return false; }
+            if (!ready) return false;
+            lock (Gate)
+                return Providers.TryGetValue(key, out Provider current) && ReferenceEquals(current, provider);
         }
 
         public static bool Unregister(string key, int nativeCarrier, Func<bool> ready)

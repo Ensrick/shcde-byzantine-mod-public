@@ -1,0 +1,25 @@
+{
+ "schema": "byzantine-paid-path-snapshot/1",
+ "piece": "provider-readiness",
+ "origin": "D:/CodexOwnedWork/2026-12-03/garrison-provider-readiness-source-1",
+ "baselineSha256": "e78395c2b965fe8364262780c1371f1632fcfec240db77dd599a3243d9df967e",
+ "files": [
+  {
+   "file": "runtime/garrison/src/GarrisonRecruitmentProviderApi.cs",
+   "bytes": 4232,
+   "sha256": "e2b022d002a48d7b44b750ea3e8c54dac2243fdf2ae9f43ba7793dfc6c4d8ce0",
+   "codexSha256CRLF": "625370eb3ec5d35e33e04698a4f35495dea7ee3a4eba5a0e58c544f4d0c0d69c",
+   "note": "renormalized to LF like its baseline; content otherwise identical to Codex candidate"
+  },
+  {
+   "file": "runtime/garrison/paid-path/provider-readiness/GarrisonProviderReadinessChecks.cs",
+   "bytes": 15313,
+   "sha256": "f9a4460374092c99dcdada041d3ca46123343a2050b6710e5c0d721e1b764102"
+  },
+  {
+   "file": "runtime/garrison/paid-path/provider-readiness/CANDIDATE.diff",
+   "bytes": 8023,
+   "sha256": "f03b9024c13c252c722d116a5d9af23d22a98c762187c0f329d23c1d69f5a6c5"
+  }
+ ]
+}

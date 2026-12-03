@@ -1,0 +1,97 @@
+--- <repos>\shcde-byzantine-mod\runtime\garrison\src\GarrisonRecruitmentProviderApi.cs
++++ <D:CodexOwnedWork>\2026-12-03\garrison-provider-readiness-source-1\src\GarrisonRecruitmentProviderApi.cs
+@@ -58,6 +58,10 @@
+             }
+         }
+ 
++        /// <summary>Check the current exact-unit provider without holding its registry lock across callbacks.</summary>
++        /// <remarks>A true callback authorizes this read only while that same registration is still current.
++        /// Unregistering/replacing it during the callback refuses this read; idempotent registration is unchanged.
++        /// This snapshot check is not a lease across a later query, purchase or native callback.</remarks>
+         public static bool IsReady(string key, int nativeCarrier)
+         {
+             Provider provider;
+@@ -67,8 +71,12 @@
+                     return false;
+                 if (GarrisonRecruitment.Find(key)?.UsesMedium == true && provider.EquipmentVersion < 2) return false;
+             }
+-            try { return provider.Ready(); }
++            bool ready;
++            try { ready = provider.Ready(); }
+             catch { return false; }
++            if (!ready) return false;
++            lock (Gate)
++                return Providers.TryGetValue(key, out Provider current) && ReferenceEquals(current, provider);
+         }
+ 
+         public static bool Unregister(string key, int nativeCarrier, Func<bool> ready)
+--- <repos>\shcde-framework-plan\.local\autonomous-20261130\garrison-prepayment-current-store-projection-1\checks\Program.cs
++++ <D:CodexOwnedWork>\2026-12-03\garrison-provider-readiness-source-1\checks\Program.cs
+@@ -56,6 +56,8 @@
+         cases = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(
+             cases, CombinedReservationChecks.Cases()));
+ #endif
++        cases = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(
++            cases, GarrisonProviderReadinessChecks.Cases()));
+         var failed = new List<string>();
+         foreach (var test in cases)
+         {
+--- <repos>\shcde-framework-plan\.local\autonomous-20261112\garrison-prepayment-source-1\proposal\runtime\garrison\checks\PitchHostBindings.cs
++++ <D:CodexOwnedWork>\2026-12-03\garrison-provider-readiness-source-1\checks\PitchHostBindings.cs
+@@ -182,8 +182,7 @@
+     internal sealed class GarrisonIdentityStore
+     { internal void AddUnit(int id,string key,int building) => throw new NotSupportedException("Reservation publication is outside this query test."); }
+ #endif
+-    internal static class GarrisonRecruitmentProviderApi
+-    { internal static bool IsReady(string key,int carrier) => throw new NotSupportedException("Production readiness is outside this query boundary."); }
++    // The exact production provider registry is compiled by this private fixture.
+     internal static class MediumArmorBridge
+     {
+         internal static int Stock(int player) => throw new NotSupportedException("No Medium/native debit is modeled.");
+--- <repos>\shcde-framework-plan\.local\autonomous-20261130\garrison-prepayment-current-store-projection-1\GarrisonChecks.csproj
++++ <D:CodexOwnedWork>\2026-12-03\garrison-provider-readiness-source-1\GarrisonChecks.csproj
+@@ -2,13 +2,14 @@
+   <PropertyGroup>
+     <OutputType>Exe</OutputType>
+     <TargetFramework>net9.0</TargetFramework>
+-    <AssemblyName>GarrisonChecks</AssemblyName>
++    <AssemblyName>GarrisonProviderReadinessChecks</AssemblyName>
+     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+     <Nullable>disable</Nullable>
+     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+     <UseAppHost>false</UseAppHost>
+     <TieredCompilation>false</TieredCompilation>
++    <ProviderSource Condition="'$(ProviderSource)' == ''">$(MSBuildThisFileDirectory)src/GarrisonRecruitmentProviderApi.cs</ProviderSource>
+     <PitchContractChecks Condition="'$(PitchContractChecks)' == ''">false</PitchContractChecks>
+     <PitchProductionRoot Condition="'$(PitchProductionRoot)' == ''"><repos>\shcde-byzantine-mod\runtime</PitchProductionRoot>
+     <ByzantineSdkSourceRoot Condition="'$(ByzantineSdkSourceRoot)' == ''"><repos>\shcde-byzantine-mod\runtime\sdk\src</ByzantineSdkSourceRoot>
+@@ -31,7 +32,7 @@
+     <Compile Include="$(GarrisonProductionSourceRoot)\BuildingPreviewCatalog.cs" Link="Production\BuildingPreviewCatalog.cs" />
+     <Compile Include="$(GarrisonProductionSourceRoot)\RuinsIdentityStore.cs" Link="Production\RuinsIdentityStore.cs" />
+     <Compile Include="$(ByzantineSdkSourceRoot)\Api\GameMapperAPI.cs" Link="Production\GameMapperAPI.cs" />
+-    <Compile Include="<repos>\shcde-framework-plan\.local\autonomous-20261130\garrison-prepayment-current-store-projection-1\checks\Program.cs" />
++    <Compile Include="<D:CodexOwnedWork>\2026-12-03\garrison-provider-readiness-source-1\checks\Program.cs" />
+     <Compile Include="$(GarrisonProductionSourceRoot)\..\checks\HostBindings.cs" />
+   </ItemGroup>
+   <ItemGroup Condition="'$(PitchContractChecks)' == 'true'">
+@@ -41,7 +42,7 @@
+     <Compile Include="$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs" Link="Production\NativeRecruitmentCosts.cs" />
+     <Compile Include="$(GarrisonProductionSourceRoot)\..\checks\PitchContractChecks.cs" />
+     <Compile Include="$(GarrisonProductionSourceRoot)\..\checks\ReceiptIsolationChecks.cs" />
+-    <Compile Include="<repos>\shcde-framework-plan\.local\autonomous-20261112\garrison-prepayment-source-1\proposal\runtime\garrison\checks\PitchHostBindings.cs" />
++    <Compile Include="<D:CodexOwnedWork>\2026-12-03\garrison-provider-readiness-source-1\checks\PitchHostBindings.cs" />
+   </ItemGroup>
+   <ItemGroup Condition="'$(AdmissionContractChecks)' == 'true'">
+     <Compile Include="<repos>\shcde-framework-plan\.local\autonomous-20261130\garrison-prepayment-current-store-projection-1\src\GarrisonIdentityStore.cs" Link="Production\GarrisonIdentityStore.cs" />
+@@ -55,6 +56,10 @@
+     <Error Condition="'$(PitchContractChecks)' != 'true'" Text="AdmissionContractChecks requires PitchContractChecks=true; the default maintained fixture remains unchanged." />
+     <Error Condition="!Exists('<repos>\shcde-framework-plan\.local\autonomous-20261130\garrison-prepayment-current-store-projection-1\src\GarrisonIdentityStore.cs') Or !Exists('<repos>\shcde-framework-plan\.local\autonomous-20261112\garrison-prepayment-source-1\proposal\runtime\garrison\src\GarrisonRecruitmentAdmission.cs') Or !Exists('<repos>\shcde-framework-plan\.local\autonomous-20261130\garrison-prepayment-current-store-projection-1\checks\GarrisonIdentityCodecChecks.cs') Or !Exists('<repos>\shcde-framework-plan\.local\autonomous-20261112\garrison-prepayment-source-1\proposal\runtime\garrison\checks\GarrisonIdentityAdmissionChecks.cs') Or !Exists('<repos>\shcde-framework-plan\.local\autonomous-20261112\garrison-prepayment-source-1\proposal\runtime\garrison\checks\RecruitmentAdmissionChecks.cs') Or !Exists('$(RecruitmentSource)')" Text="AdmissionContractChecks requires the actual private store, production bridge, SDK recruitment source and source-linked checks." />
+   </Target>
++  <ItemGroup>
++    <Compile Include="$(ProviderSource)" Link="Production/GarrisonRecruitmentProviderApi.cs" />
++    <Compile Include="checks/GarrisonProviderReadinessChecks.cs" />
++  </ItemGroup>
+   <Target Name="RequirePitchSource" BeforeTargets="PrepareForBuild" Condition="'$(PitchContractChecks)' == 'true'">
+     <Error Condition="!Exists('$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs') Or !Exists('$(PitchProductionRoot)\units\src\GarrisonEquipmentContract.cs') Or !Exists('$(RecruitmentSource)') Or !Exists('$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs')" Text="PitchContractChecks requires the maintained Garrison, Units and SDK source files. Override PitchProductionRoot or ByzantineSdkSourceRoot only when reviewing another source tree." />
+   </Target>
