@@ -138,19 +138,23 @@ namespace ByzantineStartupArt
             var made = new List<FrameArt>(frames.Count);
             try
             {
+                FrameSpec input = null;
                 foreach (FrameEntry entry in frames)
                 {
-                    FrameArt frame = DeferredArt.Create(pages[entry.Page], new FrameSpec
-                    {
-                        Name = $"ByzantinePreview_{file.Name}-{entry.Slot}{(entry.Alternate ? "x" : "")}",
-                        X = entry.X,
-                        Y = entry.Y,
-                        Width = entry.Width,
-                        Height = entry.Height,
-                        PivotX = entry.PivotX,
-                        PivotY = entry.PivotY,
-                        PixelsPerUnit = entry.PixelsPerUnit,
-                    });
+                    // Create copies all values synchronously; this input never escapes.
+                    // Resolve the page first, preserving the original argument order.
+                    // (Codex 9ff2755, applied to 817459f3b's RegisterFrames.)
+                    PageSpec page = pages[entry.Page];
+                    if (input == null) input = new FrameSpec();
+                    input.Name = $"ByzantinePreview_{file.Name}-{entry.Slot}{(entry.Alternate ? "x" : "")}";
+                    input.X = entry.X;
+                    input.Y = entry.Y;
+                    input.Width = entry.Width;
+                    input.Height = entry.Height;
+                    input.PivotX = entry.PivotX;
+                    input.PivotY = entry.PivotY;
+                    input.PixelsPerUnit = entry.PixelsPerUnit;
+                    FrameArt frame = DeferredArt.Create(page, input);
                     made.Add(frame);
                     (entry.Alternate ? alternate : normal)[entry.Slot] = frame;
                 }
