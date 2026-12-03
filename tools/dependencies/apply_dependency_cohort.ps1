@@ -58,7 +58,7 @@ $selfRelative = 'tools/dependencies/apply_dependency_cohort.ps1'
 function Get-Sha([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
 function Get-Full([string]$Path) { [IO.Path]::GetFullPath($Path).TrimEnd('\') }
 function Write-Json([string]$Path, $Value) {
-    [IO.File]::WriteAllText($Path, ($Value | ConvertTo-Json -Depth 12) + "`n", [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($Path, (ConvertTo-Json -InputObject $Value -Depth 12) + "`n", [Text.UTF8Encoding]::new($false))
 }
 function Add-Log([string]$Log, [string[]]$Lines) { [IO.File]::AppendAllLines($Log, $Lines, [Text.UTF8Encoding]::new($false)) }
 function Assert-GameClosed {
@@ -300,7 +300,7 @@ function New-GateBundle([string]$Dir, [bool]$WithDependents) {
         }
     }
     finally { $z.Dispose() }
-    Write-Json (Join-Path $Dir 'new-files.json') @($rows)
+    Write-Json (Join-Path $Dir 'new-files.json') $rows.ToArray()
 }
 New-GateBundle (Join-Path $out 'gate-final') $true
 New-GateBundle (Join-Path $out 'gate-intermediate') $false
