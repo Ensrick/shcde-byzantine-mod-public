@@ -9,6 +9,9 @@
 - Codex's #63 diagnostic: the Vanguard route record compares the sprite actually assigned (a yellow frame resolves to its
   companion sprite first).
 - Vanguard page 1 (alert idle) is now prefetched with page 0 when a Vanguard is armed or placed.
+- Carries main's c112a6c13 (builds #68, Astra's Units part of 4bdd3e2cd, landed without a version bump for this build):
+  the identity history is bounded by one 8 MiB serialized budget across Add, Save and Load instead of refusing more than
+  100,000 rows on load; a new row over the budget is refused before mutation.
 - The editor-ghost pump change (Codex editor-ghost-pump-source-1): a ghost page queued when the Byzantine tab opens is not
   uploaded on that same frame.
 - Shared FramePhases (`max_wait_site`) and ArtEvidence (raw clock and thread endpoints, from 817459f3b) as in Preview
