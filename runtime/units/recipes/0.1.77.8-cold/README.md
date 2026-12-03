@@ -1,4 +1,4 @@
-# Cold first editor session: attribution, diagnostics and read paths (Units 0.1.77.8 / Preview 0.1.18.8)
+# Cold first editor session: attribution, diagnostics and read paths (Units 0.1.77.8 / Preview 0.1.18.9)
 
 Lead-directed (2026-12-03). Installed cohort: Units 0.1.77.7, Preview 0.1.18.7, Heraldry 0.1.7.2 and Codex's
 CataphractTest 0.1.1.8 (CAT-PERF-01, `ffd5f61c`, receipt `runtime/abi/receipts/20261203-154433.json`); harness at
@@ -17,12 +17,14 @@ reads never block the Unity thread, consider a background warm of the page files
 propose how S1 can measure a cold cache.
 
 Status: **staged, not installed**. Bundle `_work/cold-20261203/bundle` ([`new-files.json`](new-files.json)), six rows,
-`replaces` = the installed cohort (Heraldry 0.1.7.2 stays):
+`replaces` = the installed cohort (Heraldry 0.1.7.2 stays). Preview is numbered 0.1.18.9 and carries PRV-05
+(`d6115c35`, which took 0.1.18.8); the first cold Preview build `28869000` (also numbered 0.1.18.8) is superseded
+and was never staged for install ([`../../../preview/recipes/0.1.18.9-cold/README.md`](../../../preview/recipes/0.1.18.9-cold/README.md)):
 
 | Plugin | Version | Branch / commit | Built on | DLL | Replaces |
 |---|---|---|---|---|---|
 | ByzantineUnits | 0.1.77.8 | `claude/units-01778-cold-20261203` `d0a52a55` | 0.1.77.7 `b423a36e` | `CD98444F...` | `85BDCCDA...` |
-| ByzantinePreview | 0.1.18.8 | `claude/preview-01188-cold-20261203` `28869000` | 0.1.18.7 `49c65051` | `CCEBB87A...` | `5EE023CF...` |
+| ByzantinePreview | 0.1.18.9 | `claude/preview-01189-cold-20261203` `1f75953b` | 0.1.18.8 PRV-05 `d6115c35` | `A11694CE...` | `5EE023CF...` |
 | ByzantineCataphractTest | 0.1.1.9 | `claude/cataphract-01119-units-binding-20261203` `c61935e5` | Codex's 0.1.1.8 `ffd5f61c` | `47EE55E4...` | `0AD9BB00...` |
 
 ## 1. Attribution of run (a): the big stalls are not our page reads
