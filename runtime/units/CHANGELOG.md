@@ -1,5 +1,19 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.77.10 Codex fold: optional shared troop HUD (default off), #63 diagnostic, Vanguard page 1 prefetch, ghost pump (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.77.9 (289770db); carries 0.1.77.1-0.1.77.9. The 0.1.78/0.1.79 candidates must carry all ten.
+- Codex's #64 work, reviewed and folded in, both default off: `Hud.DistinctTroopGroups` (b7d6fe321 + 0a035b217: APIShared
+  selected-troop groups, a config entry that starts nothing while false) and the compile-time
+  `EnableExperimentalSelectionBar` route (fb39feac4 + 492e31245: SelectionHud* files, excluded from the default build).
+- Codex's #63 diagnostic: the Vanguard route record compares the sprite actually assigned (a yellow frame resolves to its
+  companion sprite first).
+- Vanguard page 1 (alert idle) is now prefetched with page 0 when a Vanguard is armed or placed.
+- The editor-ghost pump change (Codex editor-ghost-pump-source-1): a ghost page queued when the Byzantine tab opens is not
+  uploaded on that same frame.
+- Shared FramePhases (`max_wait_site`) and ArtEvidence (raw clock and thread endpoints, from 817459f3b) as in Preview
+  0.1.18.12. Record: `runtime/units/recipes/0.1.77.10-codex-fold/README.md`.
+
 ## 0.1.77.9 non-blocking unit reads in the paint path; S1 read-delay hook (2026-12-03, staged from a side branch, not installed)
 
 - Built on 0.1.77.8 (d0a52a55); carries 0.1.77.1-0.1.77.8. The 0.1.78/0.1.79 candidates must carry all nine.

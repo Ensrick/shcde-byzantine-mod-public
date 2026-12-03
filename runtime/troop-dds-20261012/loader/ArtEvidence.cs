@@ -269,13 +269,16 @@ namespace ByzantineTroopDds
             Interlocked.Increment(ref completed);
             if (!success) Interlocked.Increment(ref failed);
             double elapsed;
-            bool validClock = operation.Elapsed(out elapsed);
+            long endTimestamp;
+            int endThreadId;
+            bool validClock = operation.Elapsed(out elapsed, out endTimestamp, out endThreadId);
             bool isSlow = validClock && elapsed > 100.0;
             if (isSlow) Interlocked.Increment(ref slow);
             var target = operation.Session;
             if (target == null) { Interlocked.Increment(ref unbound); return; }
             var record = new ArtRecordedOperation(operation.Stage, operation.Asset, operation.Id,
-                operation.Parent == null ? 0 : operation.Parent.Id, success, reason, bytes, payloadBytes, elapsed, validClock, isSlow, operation.Stamp);
+                operation.Parent == null ? 0 : operation.Parent.Id, success, reason, bytes, payloadBytes, elapsed, validClock, isSlow, operation.Stamp,
+                operation.ClockDomain, operation.StartTimestamp, endTimestamp, operation.Frequency, operation.StartThreadId, endThreadId);
             // Deferred scalar records ensure a enclosing realization timer does
             // not include phase log writes. No art resources enter this list.
             if (operation.Parent != null && !operation.Parent.Ended && ReferenceEquals(operation.Parent.Session, target))
@@ -320,6 +323,9 @@ namespace ByzantineTroopDds
                 "result", record.Success ? (record.Stage == "realization" ? "ready" : "ok") : "failed",
                 "elapsed_ms", record.ValidClock ? record.Elapsed.ToString("R", CultureInfo.InvariantCulture) : "unknown",
                 "clock_valid", record.ValidClock, "slow", record.Slow, "bytes", record.Bytes, "payload_bytes", record.PayloadBytes,
+                "clock_domain", record.ClockDomain, "clock_frequency", record.Frequency,
+                "start_timestamp", record.StartTimestamp, "end_timestamp", record.EndTimestamp,
+                "start_thread_id", record.StartThreadId, "end_thread_id", record.EndThreadId,
                 "reason", record.Reason, "frame_observed", false, "pixels_observed", false);
         }
 
@@ -524,9 +530,14 @@ namespace ByzantineTroopDds
         internal readonly double Elapsed;
         internal readonly bool Success,ValidClock,Slow;
         internal readonly ArtStamp Stamp;
+        internal readonly string ClockDomain;
+        internal readonly long StartTimestamp,EndTimestamp,Frequency;
+        internal readonly int StartThreadId,EndThreadId;
         internal ArtRecordedOperation(string stage,string asset,long id,long parentId,bool success,string reason,
-            long bytes,long payload,double elapsed,bool valid,bool slow,ArtStamp stamp)
-        { Stage=stage;Asset=asset;Id=id;ParentId=parentId;Success=success;Reason=reason;Bytes=bytes;PayloadBytes=payload;Elapsed=elapsed;ValidClock=valid;Slow=slow;Stamp=stamp; }
+            long bytes,long payload,double elapsed,bool valid,bool slow,ArtStamp stamp,
+            string clockDomain,long startTimestamp,long endTimestamp,long frequency,int startThreadId,int endThreadId)
+        { Stage=stage;Asset=asset;Id=id;ParentId=parentId;Success=success;Reason=reason;Bytes=bytes;PayloadBytes=payload;Elapsed=elapsed;ValidClock=valid;Slow=slow;Stamp=stamp;
+          ClockDomain=clockDomain;StartTimestamp=startTimestamp;EndTimestamp=endTimestamp;Frequency=frequency;StartThreadId=startThreadId;EndThreadId=endThreadId; }
     }
 
     internal sealed class ArtOperation : IDisposable
@@ -541,25 +552,41 @@ namespace ByzantineTroopDds
         private readonly IArtClock clock;
         private readonly long start, frequency;
         private readonly bool clockStarted;
+        internal readonly string ClockDomain;
+        internal readonly int StartThreadId;
+        internal long StartTimestamp { get { return start; } }
+        internal long Frequency { get { return frequency; } }
         private bool ended;
         internal bool Ended {get{return ended;}}
         private bool stopped,stoppedValid;
         private double stoppedElapsed;
+        private long stoppedEndTimestamp;
+        private int stoppedEndThreadId;
         internal ArtOperation(ArtEvidenceSession owner, string stage, string asset, ArtOperation parent)
         {
             Session=owner;Stage=ArtEvidence.Bound(stage,64);Asset=ArtEvidence.Bound(asset,4096);Parent=parent;Id=Interlocked.Increment(ref serial);
             clock=ArtEvidence.Clock(owner);
+            ClockDomain=clock is RuntimeArtClock ? "stopwatch-gettimestamp" : "custom-IArtClock";
             Stamp=ArtEvidence.Capture(owner,true);
-            try { frequency=clock.Frequency;start=clock.Timestamp;clockStarted=frequency>0; }
+            try { frequency=clock.Frequency;start=clock.Timestamp;StartThreadId=Thread.CurrentThread.ManagedThreadId;clockStarted=frequency>0; }
             catch (Exception) { ArtEvidence.ClockFault(); }
         }
         internal bool Elapsed(out double milliseconds)
         {
-            if(stopped) { milliseconds=stoppedElapsed;return stoppedValid; }
-            milliseconds=0;
+            long endTimestamp;
+            int endThreadId;
+            return Elapsed(out milliseconds, out endTimestamp, out endThreadId);
+        }
+        // Live reads remain live. Only Stop freezes the first measurement; the
+        // same sampled endpoint also describes the elapsed value dispatched later.
+        internal bool Elapsed(out double milliseconds, out long endTimestamp, out int endThreadId)
+        {
+            if(stopped) { milliseconds=stoppedElapsed;endTimestamp=stoppedEndTimestamp;endThreadId=stoppedEndThreadId;return stoppedValid; }
+            milliseconds=0;endTimestamp=0;endThreadId=0;
             try
             {
                 long end=clock.Timestamp;
+                endTimestamp=end;endThreadId=Thread.CurrentThread.ManagedThreadId;
                 if (!clockStarted || end<start) { ArtEvidence.ClockFault();return false; }
                 milliseconds=(end-start)*1000.0/frequency;
                 return !double.IsInfinity(milliseconds) && !double.IsNaN(milliseconds);
@@ -571,7 +598,7 @@ namespace ByzantineTroopDds
         // End the measured CPU call before validation/configuration and before
         // any log dispatch, while preserving normal scope disposal.
         public void Stop()
-        { if(!stopped) { stoppedValid=Elapsed(out stoppedElapsed);stopped=true; } }
+        { if(!stopped) { stoppedValid=Elapsed(out stoppedElapsed, out stoppedEndTimestamp, out stoppedEndThreadId);stopped=true; } }
         public void Complete(long bytes=0, long payloadBytes=0)
         { Finish(true,"-",bytes,payloadBytes); }
         public void Fail(Exception error)

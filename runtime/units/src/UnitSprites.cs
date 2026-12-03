@@ -44,7 +44,9 @@ namespace ByzantineUnits
         // realized on first use exactly as before; listing one only moves its read and SHA-256 earlier and off this thread.
         private static readonly Dictionary<string, int[]> firstUsePages = new Dictionary<string, int[]>(StringComparer.Ordinal)
         {
-            ["byzantine:vanguard"] = new[] { 0 },
+            // 0.1.77.10: page 1 (alert idle) too. A placed Vanguard reaches it while already drawn, and its synchronous read
+            // was four of the five Unity-thread page reads of cold S1 run-20261203-155841 and both reads of read-delay #38.
+            ["byzantine:vanguard"] = new[] { 0, 1 },
             ["byzantine:sentinel"] = new[] { 2, 21, 20 },
             ["byzantine:fire_siphoner"] = new[] { 1, 0 },
             ["byzantine:cataphract"] = new[] { 0, 2, 1 },
@@ -855,8 +857,10 @@ namespace ByzantineUnits
                     ghostNativeSprite = renderer.sprite;
                     ghostNativeMaterial = renderer.sharedMaterial;
                 }
-                Sprite drawn = frame.Sprite;
-                renderer.sprite = SpriteArtwork.Resolve(renderer.color, drawn);
+                // 0.1.77.10 (Codex #63 diagnostic): compare the Vanguard route against the sprite actually assigned (a
+                // yellow frame resolves to its companion sprite first); the standing preview may still replace it after.
+                Sprite drawn = SpriteArtwork.Resolve(renderer.color, frame.Sprite);
+                renderer.sprite = drawn;
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
                 drawnAt = FramePhases.Stamp();
                 SentinelDeathDiagnostics.Observe(renderer, image, chopFeet, transparency);
@@ -868,7 +872,7 @@ namespace ByzantineUnits
                     FrameArt baseFrame = (!cheer && alternateFrame ? baseArt.Alternate[artSlot] : null) ?? baseArt.Normal[artSlot];
                     VanguardGait.Observe(log, global, slot, artSlot, aiState, facing, alternateFrame,
                         vanguardDelay, vanguardStandardDelay, vanguardMotionRead,
-                        ReferenceEquals(frame, baseFrame), ReferenceEquals(renderer.sprite, frame.Sprite));
+                        ReferenceEquals(frame, baseFrame), ReferenceEquals(renderer.sprite, drawn));
                 }
                 if (binding != null)
                 {

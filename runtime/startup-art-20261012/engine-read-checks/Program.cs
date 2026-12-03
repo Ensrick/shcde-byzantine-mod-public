@@ -36,6 +36,8 @@ internal static class Program
         return t;
     }
 
+    private static void WaitInHelper(object gate) { using (EngineScope.Enter(gate)) { } }
+
     private static int Field(string name) =>
         (int)typeof(FramePhases).GetField(name, BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
 
@@ -113,6 +115,17 @@ internal static class Program
         for (int i = 0; i < EngineRead.MaxEntries; i++) big.Put(i, i);
         big.Put(-1, 9);
         Check(big.TryGet(-1, out int last) && last == 9 && !big.TryGet(5, out _), $"cache bounded at {EngineRead.MaxEntries} entries (cleared, then refilled)");
+
+        Console.WriteLine("== 5b. the longest single wait names its method (Preview 0.1.18.11)");
+        {
+            var siteField = typeof(FramePhases).GetField("engineWaitSite", BindingFlags.NonPublic | BindingFlags.Static);
+            typeof(FramePhases).GetField("engineWaitMax", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 0L);
+            siteField.SetValue(null, null);
+            Thread holder = Hold(gate, 120);
+            WaitInHelper(gate);                            // waits about 120 ms inside WaitInHelper
+            holder.Join();
+            Check((string)siteField.GetValue(null) == "WaitInHelper", "engine-wait detail names the waiting method (" + siteField.GetValue(null) + ")");
+        }
 
         Console.WriteLine("== 6. read-delay gate");
         Environment.SetEnvironmentVariable("BYZ_SELFTEST_READ_DELAY_MS", "250");
