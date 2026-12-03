@@ -13,6 +13,24 @@ function T([string]$Name, [bool]$Ok) {
     Write-Output ("{0} {1}" -f $(if ($Ok) { 'PASS' } else { 'FAIL' }), $Name)
 }
 function Rejects([scriptblock]$Action) { try { & $Action | Out-Null; return $false } catch { return $true } }
+# Receipts are read back the same way under Windows PowerShell 5.1 and pwsh 7: pwsh 7 converts ISO-8601 strings to
+# DateTime in ConvertFrom-Json, and DateTime -eq "<...Z>" then casts the string to a local-time DateTime (7 false FAILs
+# on 2026-12-03). -DateKind String (pwsh 7.5+) keeps the text; Test-UtcText accepts the text exactly, or a DateTime by
+# its UTC instant (pwsh 7.0-7.4).
+function Read-JsonFile([string]$Path) {
+    $options = @{}
+    if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $options.DateKind = 'String' }
+    return (Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json @options)
+}
+function Test-UtcText($Value, [string]$Expected) {
+    if ($Value -is [datetime]) {
+        $want = [datetime]::Parse($Expected, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)
+        return $Value.ToUniversalTime().Ticks -eq $want.ToUniversalTime().Ticks
+    }
+    return ($null -ne $Value -and [string]$Value -ceq $Expected)
+}
+T 'UTC text: the exact text matches, other text does not' ((Test-UtcText '2026-12-01T01:22:05.8950000Z' '2026-12-01T01:22:05.8950000Z') -and -not (Test-UtcText '2026-12-01T01:22:05.8960000Z' '2026-12-01T01:22:05.8950000Z') -and -not (Test-UtcText $null '2026-12-01T01:22:05.8950000Z'))
+T 'UTC text: a parsed date counts by its UTC instant (pwsh 7.0-7.4)' ((Test-UtcText ([datetime]::new(2026, 12, 1, 1, 22, 5, 895, [DateTimeKind]::Utc)) '2026-12-01T01:22:05.8950000Z') -and -not (Test-UtcText ([datetime]::new(2026, 12, 1, 1, 22, 6, 0, [DateTimeKind]::Utc)) '2026-12-01T01:22:05.8950000Z') -and (Test-UtcText ([datetime]::new(2026, 12, 1, 1, 22, 5, 895, [DateTimeKind]::Utc).ToLocalTime()) '2026-12-01T01:22:05.8950000Z'))
 $g0 = Get-ScenarioMemoryNeed 'S0' 0 0 $true
 $s0 = Get-ScenarioMemoryNeed 'S0'
 $s1 = Get-ScenarioMemoryNeed 'S1'
@@ -120,8 +138,8 @@ if ($freshHelper -and $assertions.Count -eq 1) {
                 $startReached++
             } catch { $caught = $_.Exception }
             $receiptPath = Join-Path $fixture 'prelaunch-memory.json'
-            $receipt = if (Test-Path -LiteralPath $receiptPath) { Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json } else { $null }
-            T "$($case[0]): persisted exact fresh raw counters and UTC" ($null -ne $receipt -and [UInt64]$receipt.AvailablePhysicalBytes -eq $case[1] -and [UInt64]$receipt.AvailableCommitBytes -eq $case[2] -and $receipt.MeasuredAtUtc -eq $at.ToString('o'))
+            $receipt = if (Test-Path -LiteralPath $receiptPath) { Read-JsonFile $receiptPath } else { $null }
+            T "$($case[0]): persisted exact fresh raw counters and UTC" ($null -ne $receipt -and [UInt64]$receipt.AvailablePhysicalBytes -eq $case[1] -and [UInt64]$receipt.AvailableCommitBytes -eq $case[2] -and (Test-UtcText $receipt.MeasuredAtUtc $at.ToString('o')))
             T "$($case[0]): persisted existing budgets, fixed cap, margins and kill floors" ($null -ne $receipt -and $receipt.RequiredPhysicalBytes -eq 8.5GB -and $receipt.ResidentBudgetBytes -eq 4.5GB -and $receipt.PhysicalReserveBytes -eq 4GB -and $receipt.SelectedJobCapBytes -eq 13GB -and $receipt.MinimumJobCapBytes -eq 12GB -and $receipt.CommitMarginBytes -eq 8GB -and $receipt.RequiredCommitHeadroomBytes -eq 21GB -and $receipt.PhysicalKillFloorBytes -eq 4GB -and $receipt.CommitKillFloorBytes -eq 8GB -and $cap -eq 13GB)
             if ($case[3] -eq 'admit') {
                 T 'fresh healthy boundary reaches caller continuation without an environment abort' ($startReached -eq 1 -and $null -eq $caught -and $receipt.Ok -and -not $ctx.MemoryFloor -and -not $ctx.Launched)
@@ -135,10 +153,10 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         }
         $early = Get-PhysicalMemoryAdmission ([UInt64](8.65GB)) $memNeed 0 4
         $late = Get-PreLaunchMemoryAdmission ([UInt64](8.49GB)) ([UInt64](24.7GB)) $memNeed $cap 8 0 4 8 $at
-        $healthyReceipt = Get-Content -LiteralPath (Join-Path $FixtureRoot 'healthy/prelaunch-memory.json') -Raw | ConvertFrom-Json
+        $healthyReceipt = Read-JsonFile (Join-Path $FixtureRoot 'healthy/prelaunch-memory.json')
         T 'optional own-runner telemetry failure is recorded without changing a healthy launch admission' ($null -ne $healthyReceipt.RunnerProcessMemory.PreLaunch.Error -and $healthyReceipt.Ok)
         $entryRead = $healthyReceipt.RunnerProcessMemory.PreparationEntry; $prelaunchRead = $healthyReceipt.RunnerProcessMemory.PreLaunch
-        T 'receipt retains entry and prelaunch process counters/UTC separately from system admission' ($entryRead.ProcessId -eq 321 -and $entryRead.PrivateBytes -eq 70000 -and $entryRead.WorkingSetBytes -eq 40000 -and $entryRead.SampleStartedAtUtc -eq $at.AddMinutes(-1).ToString('o') -and $prelaunchRead.ProcessId -eq 321 -and $prelaunchRead.PrivateBytes -eq 123456 -and $null -eq $prelaunchRead.WorkingSetBytes -and $prelaunchRead.SampleStartedAtUtc -eq $at.AddSeconds(1).ToString('o') -and $prelaunchRead.SampleCompletedAtUtc -eq $at.AddSeconds(2).ToString('o') -and $healthyReceipt.MeasuredAtUtc -eq $at.ToString('o'))
+        T 'receipt retains entry and prelaunch process counters/UTC separately from system admission' ($entryRead.ProcessId -eq 321 -and $entryRead.PrivateBytes -eq 70000 -and $entryRead.WorkingSetBytes -eq 40000 -and (Test-UtcText $entryRead.SampleStartedAtUtc $at.AddMinutes(-1).ToString('o')) -and $prelaunchRead.ProcessId -eq 321 -and $prelaunchRead.PrivateBytes -eq 123456 -and $null -eq $prelaunchRead.WorkingSetBytes -and (Test-UtcText $prelaunchRead.SampleStartedAtUtc $at.AddSeconds(1).ToString('o')) -and (Test-UtcText $prelaunchRead.SampleCompletedAtUtc $at.AddSeconds(2).ToString('o')) -and (Test-UtcText $healthyReceipt.MeasuredAtUtc $at.ToString('o')))
         T 'an earlier 8.65 GiB PASS cannot admit a later resident shortfall' ($early.Ok -and -not $late.Ok)
         $smallCap = Get-PreLaunchMemoryAdmission ([UInt64](9GB)) ([UInt64](30GB)) $memNeed ([UInt64](11GB)) 8 0 4 8 $at
         T 'fresh headroom cannot admit a selected cap below the existing scenario commitment budget' (-not $smallCap.Ok -and $smallCap.SelectedJobCapBytes -eq 11GB)
