@@ -22,7 +22,7 @@ namespace ByzantineArmorerUI
         private static string directory;
         private static bool started;
         private static int yield, buy, sell;
-        private static bool tradingEnabled;
+        private static bool tradingEnabled, finishExistingBatchesOnly;
         private static MediumWorldArt worldArt;
         private static MediumRackRoute rackRoute;
         private static bool worldArtFailed;
@@ -44,6 +44,8 @@ namespace ByzantineArmorerUI
             buy = Math.Max(1, Math.Min(10000, Config.Bind("MediumArmor", "BuyPrice", 30, "Gold per Medium suit.").Value));
             sell = Math.Max(1, Math.Min(buy, Config.Bind("MediumArmor", "SellPrice", 15, "Gold received per Medium suit.").Value));
             tradingEnabled = Config.Bind("MediumArmor", "TradingEnabled", true, "Allow Medium armor trading at an owned market, independently of Heavy armor's map availability. Requires Armory space and gold to buy.").Value;
+            finishExistingBatchesOnly = Config.Bind("MediumArmor", "FinishExistingBatchesOnly", false,
+                "Let existing Medium batches finish without starting new ones. Read once at game start.").Value;
             sharedFlag = Config.Bind("SharedStorage", "Enabled", false, "Keep finished Medium armor in APIShared NativeStorage instead of this mod's own Armory stock. Needs an APIShared release with NativeStorage; read once at game start. Off: the private Medium economy. A world saved with this on keeps its Medium economy off while it is off and APIShared is installed.").Value;
             evidence = new MediumEvidence(log, Info.Location);
             if (sharedFlag)
@@ -112,7 +114,7 @@ namespace ByzantineArmorerUI
 
         private sealed class LiveParts : IArmorerStartupParts
         {
-            private readonly ArmorerSelection store = new ArmorerSelection();
+            private readonly ArmorerSelection store = new ArmorerSelection(finishExistingBatchesOnly);
             private readonly IntPtr module;
             private readonly object client;
             private MediumEconomy economy;

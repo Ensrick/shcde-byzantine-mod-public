@@ -1,0 +1,309 @@
+--- a/runtime/economy/armorer-ui-shared/MediumSharedStore.Retirement.cs
++++ b/runtime/economy/armorer-ui-shared/MediumSharedStore.Retirement.cs
+@@ -14,7 +14,9 @@
+ namespace ByzantineArmorerUI
+ {
+     // The same protocol consumed by the existing 13D9DC emitter.
++#if !BYZ_PROTECTED_CARRIER_BINDING
+     internal enum MediumDeliveryOutcome : ulong { Native = 0, VirtualCommitted = 1, Retry = 2 }
++#endif
+ 
+     internal static partial class MediumSharedBoot
+     {
+@@ -561,6 +563,60 @@
+                 return true;
+             }
+ 
++#if BYZ_PROTECTED_CARRIER_BINDING
++            internal IProtectedCarrierOriginal CreateCarrierOriginalBinding() => new CarrierOriginalPort(this);
++
++            private sealed class CarrierOriginalPort : IProtectedCarrierOriginal
++            {
++                private readonly Retirement owner;
++                internal CarrierOriginalPort(Retirement owner) { this.owner = owner; }
++                public object Gate => owner.gate;
++                public bool HasCapacityAuthority
++                {
++                    get
++                    {
++                        var elected = Volatile.Read(ref owner.capacity);
++                        return owner.HasExclusiveOwnership && elected != null &&
++                            StringComparer.Ordinal.Equals(elected.OwnerGuid, MediumArchive.OwnerGuid) &&
++                            StringComparer.Ordinal.Equals(elected.GoodId, MediumSharedBoot.GoodId);
++                    }
++                }
++
++                public bool TryOpen(int slot, out ProtectedCarrierInvocation result, out string reason)
++                {
++                    result = null;
++                    if (!owner.TryBeginCarrierFrame(slot, out var frame, out reason)) return false;
++                    result = new BoundCarrierOriginal(owner, frame);
++                    return true;
++                }
++            }
++
++            private sealed class BoundCarrierOriginal : ProtectedCarrierInvocation
++            {
++                private readonly Retirement owner;
++                private readonly CarrierFrame frame;
++                internal BoundCarrierOriginal(Retirement owner, CarrierFrame frame)
++                    : base(frame.Session, frame.WorldGeneration, frame.Slot, frame.Worker.Global, frame.Worker.Owner)
++                { this.owner = owner; this.frame = frame; }
++
++                protected override ProtectedCarrierBranch Decide()
++                {
++                    var decision = DecideCarrierAperture(CarrierApertureClaim.Protected, owner, frame);
++                    ProtectedCarrierRetry? retry = null;
++                    if (decision.Retry.HasValue)
++                    {
++                        var plan = decision.Retry.Value;
++                        retry = new ProtectedCarrierRetry(plan.Slot, plan.Worker.Global, plan.Worker.Owner, plan.Carried,
++                            CarrierRetry.SearchState, CarrierRetry.ClearPathTimer);
++                    }
++                    return new ProtectedCarrierBranch(decision.Branch, retry, decision.Error);
++                }
++
++                protected override bool Verify(bool originalReturned, out string reason) =>
++                    owner.TryFinishCarrierFrame(frame, originalReturned, out reason);
++            }
++#endif
++
+             // Open only an existing Carrying batch before its original starts. Pre-iron,
+             // forge completion and pickup require different owned native boundaries.
+             internal bool TryBeginCarrierFrame(int slot, out CarrierFrame frame, out string reason)
+--- a/runtime/economy/armorer-ui/MediumEconomy.cs
++++ b/runtime/economy/armorer-ui/MediumEconomy.cs
+@@ -36,6 +36,21 @@
+         private readonly HookTransaction hooks;
+         private readonly MediumDeliveryHook delivery;
+         private static MediumEconomy processOwner;
++#if BYZ_PROTECTED_CARRIER_BINDING
++        private IProtectedCarrierOriginal protectedCarrier;
++        private ProtectedCarrierOriginalResult protectedCarrierResult;
++        internal ProtectedCarrierOriginalResult LastProtectedCarrierResult => Volatile.Read(ref protectedCarrierResult);
++
++        internal bool TryBindProtectedCarrier(IProtectedCarrierOriginal binding, out string reason)
++        {
++            if (!Monitor.IsEntered(Gate))
++            { reason = "The worker owner must hold its original engine monitor."; return false; }
++            return ProtectedCarrierOriginalBinding.TryPublish(ref protectedCarrier, binding, Gate,
++                Ready && nativeWorker != null && worker.IsInstalled && delivery.IsInstalled,
++                capacity.IsInstalled || free.IsInstalled || saveRegistered || subscriptions.Count != 0,
++                activeWorkers == 0, out reason);
++        }
++#endif
+         private readonly MediumOwnerLifetime lifetime = new MediumOwnerLifetime();
+         private readonly WorkerUpdate workerCallback;
+         private readonly Capacity capacityCallback;
+@@ -76,6 +91,9 @@
+             internal uint DeliveredGlobal;
+             internal MediumDeliveryFault DeliveryFault;
+             internal Exception DeliveryError;
++#if BYZ_PROTECTED_CARRIER_BINDING
++            internal ProtectedCarrierInvocation ProtectedCarrier;
++#endif
+         }
+         [ThreadStatic] private static Frame current;
+         private bool warned, saveRegistered, disposed;
+@@ -374,7 +392,19 @@
+         }
+         private void UpdateWorkerSerialized()
+         {
+-            if (!SinglePlayer) { nativeWorker(); return; }
++            if (!SinglePlayer)
++            {
++#if BYZ_PROTECTED_CARRIER_BINDING
++                if (Volatile.Read(ref protectedCarrier) != null)
++                {
++                    Volatile.Write(ref protectedCarrierResult, ProtectedCarrierOriginalResult.Refused(0,
++                        "The protected carrier requires its admitted single-player world."));
++                    return;
++                }
++#endif
++                nativeWorker();
++                return;
++            }
+             GameUnit* u = null; GameBuilding* b = null; uint savedIron = 0; bool maskedIron = false;
+             Frame previous = current;
+             try
+@@ -382,6 +412,30 @@
+                 int slot = Marshal.ReadInt32(IntPtr.Add(imageBase, 0x9302C4));
+                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(slot, out u) || u == null || u->r_GlobalId == 0 ||
+                     (IntPtr)u != IntPtr.Add(imageBase, 0x67E8400 + 0x65C + slot * 0x490)) { WarnEntry(); return; }
++#if BYZ_PROTECTED_CARRIER_BINDING
++                var binding = Volatile.Read(ref protectedCarrier);
++                if (binding != null)
++                {
++                    // A published protected owner must refuse unknown phases.
++                    // Falling through here would touch the ordinary mutable ledger.
++                    try
++                    {
++                        if (!binding.TryOpen(slot, out var call, out string reason) || call == null)
++                        {
++                            Volatile.Write(ref protectedCarrierResult, ProtectedCarrierOriginalResult.Refused(slot, reason));
++                            return;
++                        }
++                        current = new Frame { ProtectedCarrier = call };
++                        Volatile.Write(ref protectedCarrierResult, call.Run(nativeWorker.Invoke));
++                    }
++                    catch (Exception error)
++                    {
++                        Volatile.Write(ref protectedCarrierResult, ProtectedCarrierOriginalResult.Refused(slot,
++                            "The protected Original failed before returning a result.", error));
++                    }
++                    return;
++                }
++#endif
+                 State.Batches.TryGetValue(u->r_GlobalId, out var batch);
+                 if (batch != null && (batch.WorkerSlot != slot || batch.Workshop.Owner != u->r_ControllableForPlayerId))
+                 {
+@@ -473,6 +527,12 @@
+             try
+             {
+                 Frame f = current;
++#if BYZ_PROTECTED_CARRIER_BINDING
++                if (f?.ProtectedCarrier != null) return (ulong)f.ProtectedCarrier.Dispatch();
++                var workerOwner = Volatile.Read(ref processOwner);
++                if (workerOwner != null && Volatile.Read(ref workerOwner.protectedCarrier) != null)
++                    return (ulong)MediumDeliveryOutcome.Retry;
++#endif
+                 if (f == null || !f.DeliveryClaimed) return (ulong)MediumDeliveryOutcome.Native;
+                 try { return f.Economy.DecideDelivery(f); }
+                 catch (Exception error)
+--- /dev/null
++++ b/runtime/economy/armorer-ui/ProtectedCarrierOriginal.cs
+@@ -0,0 +1,134 @@
++#if BYZ_PROTECTED_CARRIER_BINDING
++using System;
++using System.Threading;
++
++namespace ByzantineArmorerUI
++{
++    // Main-to-satellite port. Its signature carries no APIShared or native pointer.
++    internal interface IProtectedCarrierOriginal
++    {
++        object Gate { get; }
++        bool HasCapacityAuthority { get; }
++        bool TryOpen(int slot, out ProtectedCarrierInvocation call, out string reason);
++    }
++
++    internal static class ProtectedCarrierOriginalBinding
++    {
++        internal static bool TryPublish(ref IProtectedCarrierOriginal binding, IProtectedCarrierOriginal candidate,
++            object gate, bool existingOriginalAndAperture, bool hasOrdinaryAuthority, bool idle, out string reason)
++        {
++            if (gate == null || !Monitor.IsEntered(gate) || candidate == null || !idle ||
++                !existingOriginalAndAperture || hasOrdinaryAuthority)
++            { reason = "Protected carrier binding requires the idle sole Original/aperture owner, without ordinary save/capacity authority."; return false; }
++            try
++            {
++                if (!ReferenceEquals(candidate.Gate, gate) || !candidate.HasCapacityAuthority)
++                { reason = "The matching protected provider and engine monitor are required."; return false; }
++            }
++            catch (Exception error)
++            { reason = "Protected owner authority read failed: " + error.GetType().Name; return false; }
++            if (Interlocked.CompareExchange(ref binding, candidate, null) != null)
++            { reason = "The protected carrier binding is already published."; return false; }
++            reason = string.Empty;
++            return true;
++        }
++    }
++
++    internal readonly struct ProtectedCarrierRetry
++    {
++        internal readonly int Slot, Carried;
++        internal readonly uint Global;
++        internal readonly ushort Owner, State;
++        internal readonly short Timer;
++        internal ProtectedCarrierRetry(int slot, uint global, ushort owner, int carried, ushort state, short timer)
++        { Slot = slot; Global = global; Owner = owner; Carried = carried; State = state; Timer = timer; }
++    }
++
++    internal readonly struct ProtectedCarrierBranch
++    {
++        internal readonly MediumDeliveryOutcome Route;
++        internal readonly ProtectedCarrierRetry? Retry;
++        internal readonly Exception Error;
++        internal ProtectedCarrierBranch(MediumDeliveryOutcome route, ProtectedCarrierRetry? retry, Exception error)
++        { Route = route; Retry = retry; Error = error; }
++    }
++
++    internal sealed class ProtectedCarrierOriginalResult
++    {
++        internal readonly long Session, Generation;
++        internal readonly int Slot, ApertureVisits;
++        internal readonly uint Global;
++        internal readonly ushort Owner;
++        internal readonly bool OriginalInvoked, OriginalReturned, TailVerified;
++        internal readonly Exception AdmissionError, OriginalError, VerificationError;
++        internal readonly ProtectedCarrierBranch? FirstBranch;
++        internal readonly string Reason;
++        internal ProtectedCarrierOriginalResult(long session, long generation, int slot, uint global, ushort owner,
++            bool invoked, bool returned, Exception originalError, int visits, ProtectedCarrierBranch? firstBranch,
++            bool verified, Exception verificationError, string reason, Exception admissionError = null)
++        {
++            Session = session; Generation = generation; Slot = slot; Global = global; Owner = owner;
++            OriginalInvoked = invoked; OriginalReturned = returned; OriginalError = originalError;
++            ApertureVisits = visits; FirstBranch = firstBranch; TailVerified = verified;
++            VerificationError = verificationError; Reason = reason; AdmissionError = admissionError;
++        }
++
++        internal static ProtectedCarrierOriginalResult Refused(int slot, string reason, Exception error = null) =>
++            new ProtectedCarrierOriginalResult(0, 0, slot, 0, 0, false, false, null, 0, null, false, null, reason, error);
++    }
++
++    // Runs only inside the existing worker owner's admitted Original. No extra
++    // hook, native timer write, or alternate Original is part of this binding.
++    internal abstract class ProtectedCarrierInvocation
++    {
++        private readonly long session, generation;
++        private readonly int slot;
++        private readonly uint global;
++        private readonly ushort owner;
++        private bool running, invoked;
++        private int visits;
++        private ProtectedCarrierBranch? firstBranch;
++
++        protected ProtectedCarrierInvocation(long session, long generation, int slot, uint global, ushort owner)
++        { this.session = session; this.generation = generation; this.slot = slot; this.global = global; this.owner = owner; }
++
++        internal MediumDeliveryOutcome Dispatch()
++        {
++            if (!running || ++visits != 1) return MediumDeliveryOutcome.Retry;
++            ProtectedCarrierBranch choice;
++            try
++            {
++                choice = Decide();
++                if (choice.Route != MediumDeliveryOutcome.VirtualCommitted && choice.Route != MediumDeliveryOutcome.Retry)
++                    choice = new ProtectedCarrierBranch(MediumDeliveryOutcome.Retry, null, choice.Error);
++            }
++            catch (Exception error) { choice = new ProtectedCarrierBranch(MediumDeliveryOutcome.Retry, null, error); }
++            firstBranch = choice;
++            return choice.Route;
++        }
++
++        internal ProtectedCarrierOriginalResult Run(Action original)
++        {
++            if (original == null || invoked)
++                return ProtectedCarrierOriginalResult.Refused(slot, "Only the exact cached Original may run once.");
++            invoked = true;
++            running = true;
++            bool returned = false;
++            Exception nativeError = null, verifyError = null;
++            try { original(); returned = true; }
++            catch (Exception error) { nativeError = error; }
++            finally { running = false; }
++
++            bool verified = false;
++            string reason = null;
++            try { verified = Verify(returned, out reason) && returned; }
++            catch (Exception error) { verifyError = error; }
++            return new ProtectedCarrierOriginalResult(session, generation, slot, global, owner, true, returned, nativeError,
++                visits, firstBranch, verified, verifyError, reason);
++        }
++
++        protected abstract ProtectedCarrierBranch Decide();
++        protected abstract bool Verify(bool originalReturned, out string reason);
++    }
++}
++#endif

@@ -1,0 +1,9 @@
+# Protected carrier binding in the existing worker owner
+
+The private source overlay adds the opt-in binding to the archived owner's cached 13CF30 Original and exact 13D9DC delivery dispatch. Both edges read the same published holder. Ordinary worker frames keep their existing path while the holder is empty. An enabled protected frame owns its one Original and exact branch record. Unclassified calls in that mode take the existing retry path. The holder records mission and world generation, actor identity, original invocation, return or exception, first aperture outcome, visit count, copied retry values and the independent post-original verification result.
+
+Binding is refused before a holder is published if either native owner is missing, the engine gate or provider differs, a worker is active, or ordinary save, capacity, or callback authority exists. The actual archived owner always has private capacity hooks, ordinary callbacks and the raw Medium save handler when Ready. The current canonical shared owner lacks the delivery aperture. These concrete conflicts leave both paths dormant. Positive publication in the fixture qualifies only the CAS and the managed callback contract.
+
+The common type carries no APIShared or native pointer. The protected satellite resolves the exact provider frame through its existing selector. The opt-in source compiles the archived Original and branch owner together with this port. No native assignments, new hooks, or alternate Original belong to the binding.
+
+Live compatibility still depends on one genuine owner releasing ordinary authority, preserving the B6100 admission contract and establishing post-tail identity across the SE dropoff observer. The current binding records refused and ambiguous results while keeping unsafe state out of protected saves. Forge admission, pickup, live cleanup and actual continuation bookkeeping still require their native owner evidence.

@@ -13,6 +13,7 @@ internal static class MediumChecks
     {
         ReadyAdoptionFailureChecks();
         WorldLoadReplacementChecks();
+        IncumbentProductionDrainChecks();
         var fresh = new MediumState();
         var emptyArmory = new RackSpace(1, new ArmorerIdentity(1, 1), 0);
         int startingGold = 30;
@@ -90,6 +91,27 @@ internal static class MediumChecks
         }
         LegacyCodecRoundTrip();
         Console.WriteLine($"Medium economy checks passed: {checks}. Native hooks and rendered UI still require in-game validation.");
+    }
+
+    private static void IncumbentProductionDrainChecks()
+    {
+        var workshop = new ArmorerIdentity(501, 1);
+        var requested = new ArmorerSelection();
+        Check(requested.Select(workshop, workshop, 1, true, ArmorChoice.Medium) &&
+              requested.Get(workshop) == ArmorChoice.Medium,
+              "Default next production retains the requested Medium choice.");
+        byte[] savedChoice = requested.Save();
+        var drain = new ArmorerSelection(finishExistingBatchesOnly: true);
+        drain.Load(savedChoice);
+        Check(drain.Get(workshop) == ArmorChoice.Heavy,
+              "The effective next choice used by the native new-batch path is Heavy during the drain.");
+        Check(!drain.Select(workshop, workshop, 1, true, ArmorChoice.Medium) &&
+              !drain.Select(workshop, workshop, 1, true, ArmorChoice.Heavy) &&
+              savedChoice.SequenceEqual(drain.Save()),
+              "The drain rejects stale controls and preserves the original requested selection bytes.");
+        requested.Load(drain.Save());
+        Check(requested.Get(workshop) == ArmorChoice.Medium,
+              "A restart outside the drain restores the original Medium selection.");
     }
 
     // Stage B1 (SHARED_STORAGE_DUAL_PATH.md): the MED2 schema 1 record is the legacy export and the

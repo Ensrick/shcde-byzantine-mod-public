@@ -84,10 +84,11 @@ namespace ByzantineArmorerUI
                 ArmorChoice selected = selections.Get(id);
                 heavy.IsChecked = selected == ArmorChoice.Heavy;
                 medium.IsChecked = selected == ArmorChoice.Medium;
-                heavy.IsEnabled = medium.IsEnabled = enabled && economy.Ready;
+                heavy.IsEnabled = medium.IsEnabled = enabled && economy.Ready && !selections.FinishExistingBatchesOnly;
                 bool makingMedium = economy.IsMediumInProgress(id);
                 selectionText.Text = "Producing: " + (makingMedium ? "Medium armor" : "Heavy armor");
                 detailText.Text = !enabled ? "Select your Armorer in singleplayer." :
+                    selections.FinishExistingBatchesOnly ? "New Medium batches are paused." :
                     selected != (makingMedium ? ArmorChoice.Medium : ArmorChoice.Heavy) ? "Next: " + selected + " armor" : "";
             }
             catch (Exception ex)

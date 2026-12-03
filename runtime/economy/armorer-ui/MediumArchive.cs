@@ -31,7 +31,7 @@ namespace ByzantineArmorerUI
         {
             requiredReader = 0;
             if (!HasEnvelope(data)) return MediumState.Peek(data);
-            return TryReadEntries(data, out var entries, out _, out requiredReader) && entries.TryGetValue(SharedEntry, out byte[] payload) &&
+            return TryReadEntries(data, RecordVersion, out var entries, out _, out requiredReader) && entries.TryGetValue(SharedEntry, out byte[] payload) &&
                 MediumState.Peek(payload) == MediumState.RecordKind.Shared ? MediumState.RecordKind.Shared : MediumState.RecordKind.Unknown;
         }
 
@@ -52,8 +52,12 @@ namespace ByzantineArmorerUI
         // Validates every field the APIShared reader validates (signature, envelope reader floor, header,
         // length, CRC-32, entry names and bounds, no trailing bytes). Never throws.
         internal static bool TryReadEntries(byte[] data, out Dictionary<string, byte[]> entries, out string detail) =>
-            TryReadEntries(data, out entries, out detail, out _);
-        private static bool TryReadEntries(byte[] data, out Dictionary<string, byte[]> entries, out string detail, out int requiredReader)
+            TryReadEntries(data, RecordVersion, out entries, out detail, out _);
+        // Another owner's versioned record at that record's own reader floor (the drained-save verifier reads
+        // APIShared's NativeStorage companion, version 3 / reader 3). Same validation, different floor.
+        internal static bool TryReadEntries(byte[] data, int readerVersion, out Dictionary<string, byte[]> entries, out string detail) =>
+            TryReadEntries(data, readerVersion, out entries, out detail, out _);
+        private static bool TryReadEntries(byte[] data, int readerVersion, out Dictionary<string, byte[]> entries, out string detail, out int requiredReader)
         {
             entries = null; requiredReader = 0;
             if (!HasEnvelope(data) || data.Length < HeaderSize) { detail = "truncated or unsigned"; return false; }
@@ -68,8 +72,8 @@ namespace ByzantineArmorerUI
             // Match the versioned codec: a newer writer is allowed, but its minimum
             // reader must not exceed ours. Preserve a too-new record without decoding
             // its entries; its payload cannot grant private shadow-stock authority.
-            if (minimum > RecordVersion)
-            { requiredReader = minimum; detail = "record reader " + minimum + " required; this reader is " + RecordVersion; return false; }
+            if (minimum > readerVersion)
+            { requiredReader = minimum; detail = "record reader " + minimum + " required; this reader is " + readerVersion; return false; }
             var result = new Dictionary<string, byte[]>(StringComparer.Ordinal);
             int offset = header;
             for (int i = 0; i < count; i++)

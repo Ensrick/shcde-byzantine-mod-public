@@ -140,7 +140,7 @@ namespace ByzantineArmorerUI
                 }));
                 if (!sharedMode)
                 {
-                    if (!ModSaveDataAPI.Instance.RegisterModDataHandler("ByzantineMediumEconomy", _ => { lock (Gate) { if (keptRecord != null) return keptRecord; PruneRacks(); return State.Save(); } },
+                    if (!ModSaveDataAPI.Instance.RegisterModDataHandler("ByzantineMediumEconomy", _ => CapturePrivate(),
                         (bytes, _) => { lock (Gate) LoadPrivate(bytes); }, () => { lock (Gate) { keptRecord = null; State.Clear(); Profile("none"); } }))
                         throw new InvalidOperationException("Medium economy save handler already registered.");
                     saveRegistered = true;
@@ -172,6 +172,39 @@ namespace ByzantineArmorerUI
             subscriptions.Clear();
             hooks.Dispose(); region.Dispose();
         }
+        private byte[] CapturePrivate()
+        {
+            lock (Gate)
+            {
+                if (keptRecord != null) return keptRecord;
+                PruneRacks();
+                byte[] record = State.Save();
+                if (current == null) ReportDrainCheckpoint();
+                return record;
+            }
+        }
+
+        // Both control points run under the engine monitor. The counters describe current custody.
+        private void ReportDrainCheckpoint()
+        {
+            if (!choices.FinishExistingBatchesOnly || options.Evidence == null) return;
+            try
+            {
+                if (!Ready || !SinglePlayer) return;
+                int forging = 0, ready = 0, carrying = 0;
+                foreach (var batch in State.Batches.Values)
+                    switch (batch.Phase)
+                    {
+                        case BatchPhase.Forging: forging++; break;
+                        case BatchPhase.Ready: ready++; break;
+                        case BatchPhase.Carrying: carrying++; break;
+                    }
+                options.Evidence.Line("profile", "subject=medium-production-drain phase=checkpoint " +
+                    $"forging={forging} ready={ready} carrying={carrying}", false);
+            }
+            catch (Exception e) { Warn(e); }
+        }
+
         // Private process. MED2 schema 1 and empty records load exactly as in 0.2.5; a shared world follows
         // MediumOwnerPolicy (passive while a capable APIShared may hold its stock, else its shadow).
         private void LoadPrivate(byte[] bytes)
@@ -228,7 +261,12 @@ namespace ByzantineArmorerUI
             foreach (int slot in GameBuildingManagerAPI.Instance.GetAllAliveBuildings()) if (Rack(slot, out var rack)) racks.Add(rack);
             return racks;
         }
-        bool IMediumSharedHost.CanCheckpoint() => current == null;
+        bool IMediumSharedHost.CanCheckpoint()
+        {
+            if (current != null) return false;
+            ReportDrainCheckpoint();
+            return true;
+        }
         void IMediumSharedHost.Info(string line) => log.LogInfo(line);
         void IMediumSharedHost.Warn(string line) => log.LogWarning(line);
         void IMediumSharedHost.Evidence(string kind, string text, bool warn) => options.Evidence?.Line(kind, text + " flag=" + options.Flag, warn);
@@ -297,7 +335,8 @@ namespace ByzantineArmorerUI
                 }
                 current = new Frame { UnitSlot = slot, WorkshopSlot = workshopSlot, Workshop = id, Batch = batch, BeforeState = before };
                 savedIron = workshopValid ? b->r_IronIngotsAmount : 0;
-                // Finish and carry the already-made batch before consuming another iron or changing its good.
+                // Get supplies the effective next choice. A drain suppresses Medium admission
+                // while the iron mask still applies to an already-ready Medium batch.
                 if (workshopValid && before == 6 && (batch?.Phase == BatchPhase.Ready || (choices.Get(id) == ArmorChoice.Medium && b->r_ArmouryMetalArmorAmount > 0)))
                 { b->r_IronIngotsAmount = 0; maskedIron = true; }
                 if (batch?.Phase == BatchPhase.Carrying)
@@ -308,6 +347,8 @@ namespace ByzantineArmorerUI
                     { u->r_AIState = 7; *(short*)((byte*)u + 0x2C4) = 0; }
                 }
                 invoked = true; worker.Original();
+                // The same effective next choice gates the post-Original latch. Native Heavy
+                // remains available while the tracked Medium batches finish under this owner.
                 if (batch == null && before == 6 && u->r_AIState == 5 && !maskedIron && savedIron > 0 && b->r_IronIngotsAmount == savedIron - 1 && choices.Get(id) == ArmorChoice.Medium)
                 {
                     batch = new MediumBatch { WorkerSlot = slot, WorkerGlobal = u->r_GlobalId, WorkshopSlot = workshopSlot, Workshop = id, Phase = BatchPhase.Forging, Yield = Yield };

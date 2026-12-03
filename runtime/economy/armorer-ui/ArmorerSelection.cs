@@ -25,14 +25,22 @@ namespace ByzantineArmorerUI
         private const int Magic = 0x41554942, Version = 1, Limit = 10000;
         private readonly object gate = new object();
         private Dictionary<ArmorerIdentity, ArmorChoice> requested = new Dictionary<ArmorerIdentity, ArmorChoice>();
+        internal bool FinishExistingBatchesOnly { get; }
+        internal ArmorerSelection(bool finishExistingBatchesOnly = false) =>
+            FinishExistingBatchesOnly = finishExistingBatchesOnly;
+
+        // Effective choice. The drain leaves the requested rows untouched for a restart.
+        // Existing batch progress is tracked separately and never takes its identity from Get.
         internal ArmorChoice Get(ArmorerIdentity id)
         {
+            if (FinishExistingBatchesOnly) return ArmorChoice.Heavy;
             lock (gate) return id.Valid && requested.TryGetValue(id, out ArmorChoice mode) ? mode : ArmorChoice.Heavy;
         }
         internal bool Select(ArmorerIdentity displayed, ArmorerIdentity live, int localPlayer,
             bool selectable, ArmorChoice choice)
         {
-            if (!selectable || !displayed.Valid || !displayed.Equals(live) || localPlayer != live.Owner ||
+            if (FinishExistingBatchesOnly || !selectable || !displayed.Valid || !displayed.Equals(live) ||
+                localPlayer != live.Owner ||
                 (choice != ArmorChoice.Heavy && choice != ArmorChoice.Medium)) return false;
             lock (gate)
             {

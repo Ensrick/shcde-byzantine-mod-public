@@ -60,6 +60,32 @@ compiles and passes both check suites against APIShared develop d2c9e9f (0.76.0)
 - **APIShared downgraded below the capability.** No APIShared storage participant: private mode restores the
   racks from the shadow snapshot (no loss), logs the export source, and the next save writes schema 1 again.
 
+## Finishing existing private worker batches before a production-owner change
+
+Set `[MediumArmor] FinishExistingBatchesOnly = true` before restarting the
+incumbent plugin. Keep the save's current stock owner when restarting. Newly
+idle Armourers can make native Heavy armor. Previously requested Medium choices
+stay in the selection record and apply again if the process restarts with the
+setting off. Paid forging, finished workshop output and carried Medium suits
+continue through their original owner. Carrying still needs a reachable allied
+Armory with space. The setting leaves trade and recruitment available.
+
+A normal save attempt records `subject=medium-production-drain phase=checkpoint`
+with the counts of `forging`, `ready` and `carrying` batches while the current
+owner holds the engine monitor outside its worker callback. Wait for all three
+to reach zero and confirm the save completed. The log describes the batch
+ledger at the checkpoint. Save success is a separate operation. Keep a known
+readable save when preparing a separate restart with a qualified production
+owner.
+
+The existing APIShared recipe owner can continue a supported already-paid
+Forging charge from an exact unprotected legacy import after the former
+worker/output mutation route is absent. Private Ready and Carrying have
+different custody. This drain lets those rows finish before any switch, including
+for saves already using APIShared for rack stock. The incumbent retains its
+worker interception and save contracts throughout the drain. A separate,
+qualified startup must select a single production owner.
+
 ## Tests to write before any build
 
 - Codec: legacy bytes -> private state -> shadow -> private state -> bytes, byte-equal, for empty, full (50 per

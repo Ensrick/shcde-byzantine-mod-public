@@ -58,7 +58,6 @@ internal static class ArchiveChecks
             Flip(good, 40), Flip(good, 28), Flip(good, 6), good.Take(good.Length - 1).ToArray(), good.Concat(new byte[] { 0 }).ToArray(),
             Envelope(2, 2, new SortedDictionary<string, byte[]>(StringComparer.Ordinal) { { "other", new byte[] { 1 } } }),
             Envelope(2, 2, new SortedDictionary<string, byte[]>(StringComparer.Ordinal) { { "med2", seed.Save() } }),
-            Envelope(3, 3, new SortedDictionary<string, byte[]>(StringComparer.Ordinal) { { "med2", new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 } } }),
         };
         foreach (byte[] data in bad)
         {
@@ -68,6 +67,23 @@ internal static class ArchiveChecks
             try { MediumPrivateLoad.Load(target, data, false, false, false); } catch (InvalidDataException) { threw = true; }
             Check(threw && target.Racks.Count == 0 && target.Batches.Count == 0, "unknown record keeps the 0.2.5 parse failure");
         }
+        // 0.2.7: a well-formed envelope whose minimum reader is newer than ours (3 > 2) is kept, never
+        // overwritten or decoded, whatever its entries hold; the world stays passive (Codex ba79cb77).
+        foreach (byte[] future in new[] {
+            Envelope(3, 3, new SortedDictionary<string, byte[]>(StringComparer.Ordinal) { { "med2", new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 } } }),
+            Envelope(5, 3, new SortedDictionary<string, byte[]>(StringComparer.Ordinal) { { "med2", seed.SaveShared(seed.Racks.Values) } }) })
+        foreach (bool flag in new[] { false, true }) foreach (bool capable in new[] { false, true })
+        {
+            Check(MediumArchive.Peek(future, out int reader) == MediumState.RecordKind.Unknown && reader == 3, "a too-new envelope names its reader");
+            var target = new MediumState(); target.Load(seed.Save());
+            var kept = MediumPrivateLoad.Load(target, future, flag, capable, false);
+            Check(kept.Decision.Owner == MediumStockOwner.Passive && kept.Decision.Reason == "medium-record-reader-3-required" &&
+                kept.KeptRecord.SequenceEqual(future) && !ReferenceEquals(kept.KeptRecord, future) &&
+                target.Racks.Count == 0 && target.Batches.Count == 0, "a too-new record stays passive with its exact bytes kept");
+        }
+        // A newer writer that still allows reader 2 stays readable.
+        byte[] newerWriter = Envelope(4, 2, new SortedDictionary<string, byte[]>(StringComparer.Ordinal) { { "med2", seed.SaveShared(seed.Racks.Values) } });
+        Check(MediumArchive.Peek(newerWriter, out int floor) == MediumState.RecordKind.Shared && floor == 0, "a newer writer at reader 2 is shared");
         // Private-process decisions per reason (B2a policy plus the not-ready case).
         Check(MediumPrivateLoad.Decide(true, true, false, MediumState.RecordKind.Legacy).Reason == "apishared-not-ready", "not ready reason");
         Check(MediumPrivateLoad.Decide(true, false, false, MediumState.RecordKind.Legacy).Reason == "apishared-incapable", "incapable reason");
