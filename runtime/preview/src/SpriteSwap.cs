@@ -94,6 +94,28 @@ namespace ByzantinePreview
                 log?.LogWarning("Art prefetch skipped; pages still load on first use: " + error.Message);
         }
 
+        private static int Warm(FileArt art) =>
+            art != null && artContexts.TryGetValue(art, out string context) ? DeferredArt.WarmFiles(context, firstUsePages) : 0;
+
+        /// <summary>
+        /// 0.1.18.8, Unity thread: map-editor mode just opened. The default Hoplite's and the Bay Border Rider's first-use
+        /// page files (the ghost and the first placements) are read once on a low-priority background thread, so the
+        /// editor menu, opened later, finds them in the file cache. Nothing is realized here.
+        /// </summary>
+        internal static void WarmEditorFiles()
+        {
+            try
+            {
+                int files = 0;
+                HopliteAppearanceTracks tracks = hopliteAppearances?.Default;
+                if (tracks != null) files += Warm(tracks.Main) + Warm(tracks.Alert) + Warm(tracks.Rest);
+                if (borderHorseCoats != null) files += Warm(borderHorseCoats[(int)HorseCoat.Bay]);
+                files += Warm(artByFile[194]);
+                if (files > 0) log?.LogInfo($"Byzantine preview: {files} editor page files queued for a background file read when map-editor mode opened.");
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         /// <summary>Any thread: a Hoplite's first-use pages; 0 means the default appearance (arming, the ghost).</summary>
         internal static void PrefetchHoplite(int global)
         {

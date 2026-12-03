@@ -1,5 +1,14 @@
 # Byzantine animation preview
 
+## 0.1.18.9 cold-session diagnostics; no Unity-thread page read while a background read is pending; carries PRV-05 (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.18.8 PRV-05 (d6115c35, Hoplite special-victim kill cue, inert under the sound quarantine) and so carries
+  0.1.18.1 to 0.1.18.8. The same shared changes as ByzantineUnits 0.1.77.8: engine-lock wait and hold rows (every
+  `lock (engineLock)` in the Preview route classes is `using (EngineScope.Enter(engineLock))`), `prefetch-wait` rows,
+  and the first-use fallback that waits for pending background reads. When map-editor mode opens, the default
+  Hoplite's and the Bay Border Rider's first-use page files are read once on a low-priority background thread.
+  Record: `runtime/units/recipes/0.1.77.8-cold/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.9.
+
 ## 0.1.18.8 PRV-05 Hoplite special-victim kill cue (2026-11-28, staged from a side branch, not installed)
 
 - Built on 0.1.18.7 (49c65051). The Hoplite kill-sound route also accepts the native special-victim cue 186 at the

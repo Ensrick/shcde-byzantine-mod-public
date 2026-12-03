@@ -25,7 +25,18 @@ namespace ByzantineTroopDds
             // PERF-02 (Units 0.1.77.1 / Preview 0.1.18.2): bytes a background thread already read and checked with this
             // same method body, for this exact path, manifest hash and size, are taken instead of reading on the Unity
             // thread. A miss, a queued-but-unstarted entry or a background failure reads here exactly as before.
-            if (DdsPrefetch.TryTake(path, expectedHash, width, height, out byte[] ready, out double waitedMs))
+            // Units 0.1.77.8 / Preview 0.1.18.8: a take that must wait for a read already under way is a prefetch-wait row
+            // (its elapsed time is the Unity thread's wait), so a wait for a slow background read is never invisible.
+            bool took;
+            byte[] ready;
+            if (DdsPrefetch.InFlight(path, expectedHash, width, height))
+                using (ArtOperation wait = ArtEvidence.Begin("prefetch-wait", path))
+                {
+                    took = DdsPrefetch.TryTake(path, expectedHash, width, height, out ready, out double _);
+                    wait.Complete(took ? DdsBufferPool.LogicalLength(ready) : 0);
+                }
+            else took = DdsPrefetch.TryTake(path, expectedHash, width, height, out ready, out double _);
+            if (took)
             {
                 using (ArtOperation taken = ArtEvidence.Begin("prefetch-take", path))
                     taken.Complete(DdsBufferPool.LogicalLength(ready));
@@ -375,6 +386,13 @@ namespace ByzantineTroopDds
                 data = entry.Data; entry.Data = null;
                 return true;
             }
+        }
+
+        /// <summary>Units 0.1.77.8 / Preview 0.1.18.8: a worker is reading this file now, so a take would wait for it.</summary>
+        internal static bool InFlight(string path, string hash, int width, int height)
+        {
+            string key = KeyOf(path, hash, width, height);
+            lock (gate) return entries.TryGetValue(key, out Entry entry) && entry.Started && !entry.Done;
         }
 
         internal static int State(string path, string hash, int width, int height)

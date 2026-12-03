@@ -85,7 +85,7 @@ namespace ByzantinePreview
                     newGameActive = false;
                     pendingNewGame = false;
                     Dictionary<uint, LordAppearanceTag> loaded = LordAppearanceData.Decode(bytes);
-                    lock (engineLock)
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                     {
                         tags.Clear();
                         foreach (KeyValuePair<uint, LordAppearanceTag> row in loaded) tags.Add(row.Key, row.Value);
@@ -95,7 +95,7 @@ namespace ByzantinePreview
                 },
                 () =>
                 {
-                    lock (engineLock) { tags.Clear(); deleting.Clear(); }
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { tags.Clear(); deleting.Clear(); }
                     Interlocked.Increment(ref revision);
                 }))
                 throw new InvalidOperationException("Lord save handler identifier is already registered.");
@@ -142,7 +142,7 @@ namespace ByzantinePreview
                 subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
                 {
                     int id = (int)args.UnitId;
-                    lock (engineLock)
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                     {
                         if (args.Phase == EventHookPhase.Pre)
                         {
@@ -166,7 +166,7 @@ namespace ByzantinePreview
 
         private unsafe void CaptureSpawn(int id)
         {
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) ||
                     unit == null || unit->r_UnitChimp != eChimps.CHIMP_TYPE_LORD ||
@@ -193,7 +193,7 @@ namespace ByzantinePreview
             global = 0;
             owner = 0;
             if (unitId <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_UnitChimp != eChimps.CHIMP_TYPE_LORD ||
@@ -239,7 +239,7 @@ namespace ByzantinePreview
             var ids = new List<int>();
             bool found = false;
             bool changed = false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 GameUnitManagerAPI.Instance.GetAllUnits(ids, unitType: eChimps.CHIMP_TYPE_LORD);
                 foreach (int id in ids)
@@ -297,7 +297,7 @@ namespace ByzantinePreview
 
         private byte[] Save()
         {
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 return LordAppearanceData.Encode(tags);
         }
 

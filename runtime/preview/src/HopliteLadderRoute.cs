@@ -409,7 +409,7 @@ namespace ByzantinePreview
             }
             try
             {
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     try
                     {

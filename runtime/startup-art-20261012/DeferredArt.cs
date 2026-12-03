@@ -64,6 +64,7 @@ namespace ByzantineStartupArt
             // PERF-02b: colour uploaded by a first-use step, waiting for its mask; queue membership; first deferred frame.
             internal Texture2D PendingColour;
             internal bool Queued;
+            internal bool Promoted; // Units 0.1.77.8 / Preview 0.1.18.8: its files were moved to the front of the read queue
             internal int WaitSince = -1;
         }
 
@@ -136,6 +137,100 @@ namespace ByzantineStartupArt
             // (in their own order), since the unit just armed or tagged draws soonest; ghost pages stay behind.
             if (FirstUseEnabled && queue.Count > 0) EnqueueFirst(queue);
             return requested;
+        }
+
+        /// <summary>
+        /// Units 0.1.77.8 / Preview 0.1.18.8, any thread: read this frame's page files once on a low-priority background
+        /// thread and discard the bytes, so the operating system has them cached before they are first needed (e.g. every
+        /// editor ghost page when map-editor mode opens). Nothing is verified, kept or realized here; the normal
+        /// read-and-verify path still runs later. False for a realized, released, failed or foreign frame.
+        /// </summary>
+        public static bool WarmFrameFiles(FrameArt frame)
+        {
+            if (ReferenceEquals(frame, null)) return false;
+            Page page;
+            lock (gate)
+            {
+                if (!frames.TryGetValue(frame, out Frame descriptor)) return false;
+                page = descriptor.Page;
+                if (page.Ready || page.Released || page.Failure != null) return false;
+            }
+            return Warm(new[] { page.ColourPath, page.MaskPath }) > 0;
+        }
+
+        /// <summary>Units 0.1.77.8 / Preview 0.1.18.8, any thread: WarmFrameFiles for these page numbers of one loader directory.</summary>
+        public static int WarmFiles(string context, int[] pageNumbers)
+        {
+            if (string.IsNullOrEmpty(context) || pageNumbers == null) return 0;
+            var paths = new List<string>(pageNumbers.Length * 2);
+            lock (indexGate)
+            {
+                if (!byContext.TryGetValue(context, out Dictionary<int, Page> numbered)) return 0;
+                foreach (int number in pageNumbers)
+                    if (numbered.TryGetValue(number, out Page page) && !Volatile.Read(ref page.Ready) &&
+                        !Volatile.Read(ref page.Released) && Volatile.Read(ref page.Failure) == null)
+                    { paths.Add(page.ColourPath); paths.Add(page.MaskPath); }
+            }
+            return Warm(paths);
+        }
+
+        private static readonly object warmGate = new object();
+        private static readonly Queue<string> warmQueue = new Queue<string>();
+        private static readonly HashSet<string> warmSeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static Thread warmThread;
+        private static long warmFiles, warmBytes, warmFailures, warmTicks;
+
+        /// <summary>Files read by the warm thread, their bytes, failures and its reading time (ms).</summary>
+        public static void WarmStatistics(out long files, out long bytes, out long failures, out double ms)
+        {
+            files = Interlocked.Read(ref warmFiles); bytes = Interlocked.Read(ref warmBytes);
+            failures = Interlocked.Read(ref warmFailures); ms = Interlocked.Read(ref warmTicks) * 1000.0 / Stopwatch.Frequency;
+        }
+
+        // Each path once per session, in request order, one file at a time; the thread waits when nothing is queued.
+        private static int Warm(IEnumerable<string> paths)
+        {
+            int added = 0;
+            lock (warmGate)
+            {
+                foreach (string path in paths)
+                    if (!string.IsNullOrEmpty(path) && warmSeen.Add(path)) { warmQueue.Enqueue(path); added++; }
+                if (added == 0) return 0;
+                if (warmThread == null)
+                {
+                    warmThread = new Thread(WarmWork) { IsBackground = true, Name = "Byzantine page warm" };
+                    try { warmThread.Priority = System.Threading.ThreadPriority.Lowest; } catch (Exception) { }
+                    warmThread.Start();
+                }
+                Monitor.PulseAll(warmGate);
+            }
+            return added;
+        }
+
+        private static void WarmWork()
+        {
+            byte[] buffer = new byte[1 << 20];
+            for (;;)
+            {
+                string path;
+                lock (warmGate)
+                {
+                    while (warmQueue.Count == 0) Monitor.Wait(warmGate);
+                    path = warmQueue.Dequeue();
+                }
+                long started = Stopwatch.GetTimestamp();
+                try
+                {
+                    using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.SequentialScan))
+                    {
+                        int read;
+                        while ((read = stream.Read(buffer, 0, buffer.Length)) > 0) Interlocked.Add(ref warmBytes, read);
+                    }
+                    Interlocked.Increment(ref warmFiles);
+                }
+                catch (Exception) { Interlocked.Increment(ref warmFailures); }
+                Interlocked.Add(ref warmTicks, Stopwatch.GetTimestamp() - started);
+            }
         }
 
         /// <summary>
@@ -263,6 +358,13 @@ namespace ByzantineStartupArt
                 maskState = DdsTexture.PrefetchState(page.MaskPath, page.MaskHash, page.Width, page.Height);
             }
             int waited = page.WaitSince < 0 ? 0 : now - page.WaitSince;
+            if (waited > FirstUseBudget.MaxWaitFrames && !page.Promoted)
+            {
+                page.Promoted = true;
+                // Units 0.1.77.8 / Preview 0.1.18.8: still waiting; its files move to the front of the read queue.
+                DdsTexture.Prefetch(page.ColourPath, page.ColourHash, page.Width, page.Height, true);
+                DdsTexture.Prefetch(page.MaskPath, page.MaskHash, page.Width, page.Height, true);
+            }
             FirstUseBudget.Step step = FirstUseBudget.Decide(false, page.PendingColour != null, colourState, maskState,
                 FirstUseBudget.IsAvailable(now), waited);
             if (step == FirstUseBudget.Step.Wait) return false;

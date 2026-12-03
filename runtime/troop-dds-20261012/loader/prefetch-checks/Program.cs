@@ -114,6 +114,30 @@ internal static class Program
         for (int i = 1; i < 5; i++) DdsTexture.ReadVerified(cata[i].Path, cata[i].Hash, cata[i].W, cata[i].H);
         Check(Stats().Resident == 0, "every taken entry leaves the store");
 
+        // 5b. Units 0.1.77.8 / Preview 0.1.18.8: a take that waits for a read already under way writes a prefetch-wait row;
+        // a take of a finished entry does not.
+        {
+            Page slow = pair(units, @"Sentinel\body_archer", "page20")[0];
+            WaitIdle((int)Stats().Requested);
+            int waitsBefore = ArtEvidence.Rows.Count(r => r.Stage == "prefetch-wait");
+            DdsTexture.Prefetch(slow.Path, slow.Hash, slow.W, slow.H);
+            var spin = Stopwatch.StartNew();
+            while (!DdsPrefetch.InFlight(slow.Path, slow.Hash, slow.W, slow.H) && spin.ElapsedMilliseconds < 5000) Thread.SpinWait(20);
+            bool sawInFlight = spin.ElapsedMilliseconds < 5000;
+            byte[] waited = DdsTexture.ReadVerified(slow.Path, slow.Hash, slow.W, slow.H);
+            Check(sawInFlight && ArtEvidence.Rows.Count(r => r.Stage == "prefetch-wait") == waitsBefore + 1 &&
+                  Bytes(waited).SequenceEqual(File.ReadAllBytes(slow.Path)),
+                "a take that waits for an in-flight background read writes one prefetch-wait row, with the file's bytes");
+            DdsBufferPool.Return(waited);
+            Page done = pair(units, @"Sentinel\body_archer", "page20")[1];
+            long finishedBefore = Stats().Completed;
+            DdsTexture.Prefetch(done.Path, done.Hash, done.W, done.H);
+            WaitIdle((int)(finishedBefore + 1));
+            DdsBufferPool.Return(DdsTexture.ReadVerified(done.Path, done.Hash, done.W, done.H));
+            Check(ArtEvidence.Rows.Count(r => r.Stage == "prefetch-wait") == waitsBefore + 1, "a take of a finished entry writes no prefetch-wait row");
+        }
+
+
         Page[] vanguard = Directory.GetDirectories(Path.Combine(units, "Vanguard", "shields"), "body_skirmisher", SearchOption.AllDirectories)
             .Select(d => Describe(Path.Combine(d, "page0.dds"))).Take(DdsPrefetch.MaxEntries + 3).ToArray();
         long dropped = Stats().Dropped;

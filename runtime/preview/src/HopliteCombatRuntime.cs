@@ -67,7 +67,7 @@ namespace ByzantinePreview
                 callback = OnUpdate;
                 hook = new X64ManagedFunctionDetour<UpdateDelegate>(unchecked((ulong)module.ToInt64()) + UpdateRva, callback, true);
                 if (!hook.IsHooked() || hook.Trampoline == null) throw new InvalidOperationException("Combat update trampoline unavailable.");
-                subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => { lock (engineLock) { tails.Clear(); lastOverhead.Clear(); } }));
+                subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => { using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { tails.Clear(); lastOverhead.Clear(); } }));
                 enabled = true;
                 log.LogInfo("Hoplite combat R6 ready: double pokes / overhead; 400-ms recovery; 148-update cycle; exact tags only. Native hit amounts retained; building attacks unchanged.");
             }
@@ -90,7 +90,7 @@ namespace ByzantinePreview
             bool called = false;
             try
             {
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     int id = Marshal.ReadInt32(activeUnit);
                     if (!enabled || GameNetworkAPI.IsMultiplayerGame() || !Exact(id, out GameUnit* unit))
@@ -156,7 +156,7 @@ namespace ByzantinePreview
         {
             slot = -1;
             if (!enabled || GameNetworkAPI.IsMultiplayerGame()) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!Exact(id, out GameUnit* unit) || unit->r_GlobalId != (uint)expectedGlobal || unit->r_AIState != 106)
                     return false;
@@ -177,7 +177,7 @@ namespace ByzantinePreview
         {
             enabled = false;
             foreach (IDisposable subscription in subscriptions) subscription.Dispose(); subscriptions.Clear();
-            lock (engineLock) { tails.Clear(); lastOverhead.Clear(); }
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { tails.Clear(); lastOverhead.Clear(); }
             try { hook?.Dispose(); hook = null; callback = null; }
             catch (Exception ex)
             { log.LogWarning("Combat detour release failed: " + ex.Message); lock (FailedReleaseRoots) FailedReleaseRoots.Add(this); }

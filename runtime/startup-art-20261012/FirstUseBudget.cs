@@ -40,20 +40,32 @@ namespace ByzantineStartupArt
 
         internal enum Step { Done, Wait, UploadColour, UploadMask, Synchronous }
 
-        /// <summary>Frames a first-use page may wait before the draw realizes it synchronously as before.</summary>
+        /// <summary>
+        /// Frames a first-use page waits for this frame's shared upload. Afterwards a file that is already read uploads even
+        /// when another plugin used this frame's upload (Units 0.1.77.8 / Preview 0.1.18.8: no longer a synchronous read).
+        /// </summary>
         internal const int MaxWaitFrames = 45;
+
+        /// <summary>
+        /// Units 0.1.77.8 / Preview 0.1.18.8: frames a page may wait for its background reads before the draw reads them on
+        /// the Unity thread after all (about ten seconds at 60 fps; only a stalled disk reaches it).
+        /// </summary>
+        internal const int MaxStallFrames = 600;
 
         /// <summary>
         /// The next action for a page that is not realized yet; the caller has (re)requested any absent file first. A
         /// failed background read falls back to the verified synchronous read inside the upload (it reports the failure
-        /// itself), so it counts as ready to upload. After MaxWaitFrames the draw realizes the page synchronously.
+        /// itself), so it counts as ready to upload. A file still queued or being read is waited for (Units 0.1.77.8 /
+        /// Preview 0.1.18.8: never read again on the Unity thread) until MaxStallFrames; after MaxWaitFrames a read file
+        /// uploads without waiting for this frame's shared upload.
         /// </summary>
         internal static Step Decide(bool realized, bool colourUploaded, int colourState, int maskState, bool budgetLeft, int waitedFrames)
         {
             if (realized) return Step.Done;
-            if (waitedFrames > MaxWaitFrames) return Step.Synchronous;
+            if (waitedFrames > MaxStallFrames) return Step.Synchronous;
             int needed = colourUploaded ? maskState : colourState;
-            if (needed == Absent || needed == Pending || !budgetLeft) return Step.Wait;
+            if (needed == Absent || needed == Pending) return Step.Wait;
+            if (!budgetLeft && waitedFrames <= MaxWaitFrames) return Step.Wait;
             return colourUploaded ? Step.UploadMask : Step.UploadColour;
         }
     }
