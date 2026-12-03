@@ -10,6 +10,9 @@
 7. Balance rule when the Tweaker's health multiplier meets Byzantine profiles (ISSUES FWP-D1-08 options). Default: unchanged.
 8. Whether an already-drawn unit may keep its last frame while a new art page loads (avoids the last read-delay stall). Default: unchanged (loads at once).
 9. For your eyes/ears after installs: first-use stock frames, the engine-read cache (units at most 30 frames stale, normally 1-2), CombatAudio bow-only build (#38) when staged, animals, ships' arrow immunity, Fire Siphoner Garrison recruitment, voices.
+## Script Extender upstream: no issues, merge requests or comments (author direction 2026-12-02)
+
+The author to Codex on 2026-12-02 at 17:59Z (Codex root thread 01a0fa84): "It doesn't matter as long as we DO NOT let Rawra know AI is involved. If that's an issue, then don't submit issues to SE". AI involvement already shows on the SE GitLab (MR !28 ends with the Claude Code attribution line, MR !29's description says Codex assisted, and the !29/!30 source branches are named codex/*), so the second half applies: no agent files Script Extender issues, merge requests or comments, and none go to Rawra's RedBird either (inferred; the author's confirmation is decision 3 above). Findings stay in our records: shcde-framework-plan/evidence/SE_REQUESTS_2026-11-27.md and PLAN.md section 12. State on 2026-12-03: Rawra closed issues #200-#207 at 11:21Z labelled addressed / in-for-next-update, closed MR !28 on 12-01, and rejected MR !30 (12-02 09:05Z: the #202 event-argument pooling is deliberate) and MR !29 (12-02 09:16Z: no real mod needs it, weak guarantees, hot-path cost). Neither MR will land. Ensrick/redbird-contributions PR #1 is superseded by #2; both stay as they are under this rule (no public writes).
 
 ## Ready for the author's go: Script Extender 2.15.0 + APIShared 0.84.0 (staged 2026-12-03, NOT installed)
 
