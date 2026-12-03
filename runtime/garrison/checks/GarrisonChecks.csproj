@@ -10,6 +10,7 @@
     <UseAppHost>false</UseAppHost>
     <TieredCompilation>false</TieredCompilation>
     <PitchContractChecks Condition="'$(PitchContractChecks)' == ''">false</PitchContractChecks>
+    <ReceiptObserverChecks Condition="'$(ReceiptObserverChecks)' == ''">false</ReceiptObserverChecks>
     <PitchProductionRoot Condition="'$(PitchProductionRoot)' == ''">$(MSBuildThisFileDirectory)..\..</PitchProductionRoot>
     <ByzantineSdkSourceRoot Condition="'$(ByzantineSdkSourceRoot)' == ''">$(MSBuildThisFileDirectory)..\..\sdk\src</ByzantineSdkSourceRoot>
     <GarrisonIdentitySource Condition="'$(GarrisonIdentitySource)' == ''">$(MSBuildThisFileDirectory)..\src\GarrisonIdentityStore.cs</GarrisonIdentitySource>
@@ -18,7 +19,11 @@
     <DefineConstants>$(DefineConstants);GARRISON_PITCH_CHECKS</DefineConstants>
     <Nullable>annotations</Nullable>
   </PropertyGroup>
-  <ItemGroup>
+  <PropertyGroup Condition="'$(ReceiptObserverChecks)' == 'true'">
+    <DefineConstants>$(DefineConstants);GARRISON_PITCH_CHECKS;GARRISON_RECEIPT_OBSERVER_CHECKS</DefineConstants>
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ReceiptObserverChecks)' != 'true'">
     <Compile Include="..\src\GarrisonPlacementAction.cs" Link="Production\GarrisonPlacementAction.cs" />
     <Compile Include="..\src\RuinsPlacementCapture.cs" Link="Production\RuinsPlacementCapture.cs" />
     <Compile Include="..\src\RuinSpriteSwap.cs" Link="Production\RuinSpriteSwap.cs" />
@@ -29,11 +34,11 @@
     <Compile Include="RuinsCodecChecks.cs" />
     <Compile Include="HostBindings.cs" />
   </ItemGroup>
-  <ItemGroup Condition="'$(PitchContractChecks)' != 'true'">
+  <ItemGroup Condition="'$(PitchContractChecks)' != 'true' and '$(ReceiptObserverChecks)' != 'true'">
     <Compile Include="$(GarrisonIdentitySource)" Link="Production\GarrisonIdentityStore.cs" />
     <Compile Include="GarrisonIdentityCodecChecks.cs" />
   </ItemGroup>
-  <ItemGroup Condition="'$(PitchContractChecks)' == 'true'">
+  <ItemGroup Condition="'$(PitchContractChecks)' == 'true' and '$(ReceiptObserverChecks)' != 'true'">
     <Compile Include="$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs" Link="Production\GarrisonRecruitment.cs" />
     <Compile Include="$(PitchProductionRoot)\units\src\GarrisonEquipmentContract.cs" Link="Production\GarrisonEquipmentContract.cs" />
     <Compile Include="$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs" Link="Production\GameRecruitmentAPI.cs" />
@@ -42,10 +47,27 @@
     <Compile Include="ReceiptIsolationChecks.cs" />
     <Compile Include="PitchHostBindings.cs" />
   </ItemGroup>
-  <Target Name="RequirePitchSource" BeforeTargets="PrepareForBuild" Condition="'$(PitchContractChecks)' == 'true'">
+  <ItemGroup Condition="'$(ReceiptObserverChecks)' == 'true'">
+    <Compile Include="ReceiptObserverChecksProgram.cs" />
+    <Compile Include="HostBindings.cs" />
+    <Compile Include="ReceiptObserverHost.cs" />
+    <Compile Include="ReceiptIsolationChecks.cs" />
+    <Compile Include="$(PitchProductionRoot)\garrison\src\GarrisonIdentityStore.cs" Link="Production\GarrisonIdentityStore.cs" />
+    <Compile Include="$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs" Link="Production\GarrisonRecruitment.cs" />
+    <Compile Include="$(PitchProductionRoot)\garrison\src\GarrisonRecruitmentProviderApi.cs" Link="Production\GarrisonRecruitmentProviderApi.cs" />
+    <Compile Include="$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs" Link="Production\GameRecruitmentAPI.cs" />
+    <Compile Include="$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs" Link="Production\NativeRecruitmentCosts.cs" />
+  </ItemGroup>
+  <Target Name="RequirePitchSource" BeforeTargets="PrepareForBuild" Condition="'$(PitchContractChecks)' == 'true' and '$(ReceiptObserverChecks)' != 'true'">
     <Error Condition="!Exists('$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs') Or !Exists('$(PitchProductionRoot)\units\src\GarrisonEquipmentContract.cs') Or !Exists('$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs') Or !Exists('$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs')" Text="PitchContractChecks requires the maintained Garrison, Units and SDK source files. Override PitchProductionRoot or ByzantineSdkSourceRoot only when reviewing another source tree." />
   </Target>
-  <Target Name="RequireMapperSource" BeforeTargets="PrepareForBuild">
+  <Target Name="RequireMapperSource" BeforeTargets="PrepareForBuild" Condition="'$(ReceiptObserverChecks)' != 'true'">
     <Error Condition="!Exists('$(ByzantineSdkSourceRoot)\Api\GameMapperAPI.cs')" Text="Set ByzantineSdkSourceRoot to the maintained SDK src directory containing Api/GameMapperAPI.cs." />
+  </Target>
+  <Target Name="RequireExclusiveReceiptMode" BeforeTargets="Restore;PrepareForBuild">
+    <Error Condition="'$(ReceiptObserverChecks)' == 'true' and '$(PitchContractChecks)' == 'true'" Text="ReceiptObserverChecks and PitchContractChecks are separate modes; select only one." />
+  </Target>
+  <Target Name="RequireReceiptObserverSources" BeforeTargets="PrepareForBuild" Condition="'$(ReceiptObserverChecks)' == 'true'">
+    <Error Condition="!Exists('$(PitchProductionRoot)\garrison\src\GarrisonIdentityStore.cs') Or !Exists('$(PitchProductionRoot)\garrison\src\GarrisonRecruitment.cs') Or !Exists('$(PitchProductionRoot)\garrison\src\GarrisonRecruitmentProviderApi.cs') Or !Exists('$(ByzantineSdkSourceRoot)\Api\GameRecruitmentAPI.cs') Or !Exists('$(ByzantineSdkSourceRoot)\Api\NativeRecruitmentCosts.cs')" Text="ReceiptObserverChecks requires the actual maintained Garrison store, consumer, provider and SDK recruitment/cost sources." />
   </Target>
 </Project>
