@@ -34,6 +34,8 @@ namespace StrongholdStaticPreview
         /// payment/reservation. Production publication runs under the SDK engine's
         /// GameSimulationAPI.SyncRoot monitor. Each observer receives its own copy;
         /// changing it cannot veto/refund payment or change another observer's bill.
+        /// Subscriber failures and their best-effort diagnostic failures do not
+        /// prevent later observers in this captured notification from receiving a copy.
         /// This is not a settled-unit, rendering or native UI notification.
         /// </summary>
         public static event Action<GarrisonRecruitmentReceipt> NativePurchaseReserved;
@@ -45,7 +47,13 @@ namespace StrongholdStaticPreview
             foreach (Action<GarrisonRecruitmentReceipt> observer in observers.GetInvocationList())
             {
                 try { observer(CopyForObserver(receipt)); }
-                catch (Exception ex) { SHCDESE.Logging.LogHelper.Error(ex, "Garrison reservation observer failed: " + receipt.UnitKey); }
+                catch (Exception ex)
+                {
+                    // Payment/identity publication precedes this notification. A diagnostic
+                    // failure must not escape or skip another independent observer.
+                    try { SHCDESE.Logging.LogHelper.Error(ex, "Garrison reservation observer failed: " + receipt.UnitKey); }
+                    catch { }
+                }
             }
         }
 
