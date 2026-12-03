@@ -24,6 +24,7 @@ namespace ByzantineSelfTest.GuardTests
             Malformed();
             Occurrence();
             OccurrenceMerge();
+            Issue66Fixture();
             Console.WriteLine($"KnownIssuesTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }
@@ -36,6 +37,127 @@ namespace ByzantineSelfTest.GuardTests
 
         private static string Entry(string row = "FWP-D2-05", string source = BrSource, string level = "Error", string contains = "[BR_R138] startup refused", string extra = "") =>
             "{\"row\":" + Q(row) + ",\"source\":" + Q(source) + ",\"level\":" + Q(level) + ",\"contains\":" + Q(contains) + extra + "}";
+
+        // ------------------------------------------------------------------ builds issue #66 (2026-12-03 fixture)
+        //
+        // The issue's own scenario through the production counting path: a committed-format known-issues.json with
+        // max_lines 1 (KnownIssues.Parse), a LogOutput.log with one matching Error entry and its stack read by the real
+        // disk parser (LogCapture.ReadDiskLog), and listener records of the same error, fed as SelfTestRun's companion
+        // census feeds them (every disk Error/Fatal entry to KnownLogMerge.Disk, every retained listener record up to the
+        // census to KnownLogMerge.Listener) and judged by KnownLogMerge.Verdict. SelfTestRun's Unity lifecycle itself
+        // is not executed (the loop below mirrors its two foreach loops). RED: the same inputs through the accounting
+        // that preceded the fix (b556ee0ce, 2026-11-12), PreFix below, extracted from b556ee0ce^ SelfTestRun.cs
+        // (IsKnown and the listener skip `if (_diskVerdict.ContainsKey(OccurrenceKey(...))) continue;`, Ev calls left out).
+        private sealed class PreFix
+        {
+            private readonly KnownIssues _known;
+            private readonly Dictionary<KnownIssue, int> _knownUsed = new Dictionary<KnownIssue, int>();
+            private readonly Dictionary<string, string> _diskVerdict = new Dictionary<string, string>(StringComparer.Ordinal);
+            internal readonly List<string> Known = new List<string>(), Errors = new List<string>();
+            internal PreFix(KnownIssues known) { _known = known; }
+
+            private string IsKnown(string source, string level, string text, bool fromDisk = false, bool sameAsDisk = false)
+            {
+                string key = KnownIssues.OccurrenceKey(source, level, text);
+                KnownIssue k;
+                if (sameAsDisk && _diskVerdict.TryGetValue(key, out string diskRow))
+                    k = diskRow == null ? null : _known.Issues.Find(i => i.Row == diskRow);
+                else
+                {
+                    k = _known.Match(source, level, text, _knownUsed);
+                    if (fromDisk && (k != null || !_diskVerdict.ContainsKey(key))) _diskVerdict[key] = k?.Row;
+                }
+                return k?.Row;
+            }
+
+            internal void Disk(LogCapture.DiskEntry e)
+            {
+                if (IsKnown(e.Source, e.Level, e.Text, fromDisk: true) is string row) Known.Add(row); else Errors.Add("disk " + e.LineNumber);
+            }
+
+            internal void Listener(long seq, string source, string level, string text)
+            {
+                if (_diskVerdict.ContainsKey(KnownIssues.OccurrenceKey(source, level, text))) return;   // "taken as the flushed copy"
+                if (IsKnown(source, level, text) is string row) Known.Add(row); else Errors.Add("listener " + seq);
+            }
+        }
+
+        private static (KnownLogCheckVerdict Verdict, int Known, int Errors, int Ambiguous) MainPath(KnownIssues known, List<LogCapture.DiskEntry> disk, (long Seq, string Text)[] listener)
+        {
+            var merge = new KnownLogMerge(known, listener.Length == 0 ? 0 : listener[listener.Length - 1].Seq);
+            int k = 0, err = 0, amb = 0;
+            void Count(KnownLogDecision d) { if (d.Kind == KnownLogKind.Known) k++; else if (d.Kind == KnownLogKind.Ambiguous) amb++; else if (d.Kind == KnownLogKind.Error) err++; }
+            foreach (var e in disk) if (e.Level == "Error" || e.Level == "Fatal") Count(merge.Disk(e.LineNumber, e.Source, e.Level, e.Text));
+            foreach (var l in listener) Count(merge.Listener(l.Seq, BrSource, "Error", l.Text, KnownLogPhase.CompanionCensus));
+            return (KnownLogMerge.Verdict(err, amb), k, err, amb);
+        }
+
+        private static (KnownLogCheckVerdict Verdict, int Known, int Errors) PreFixPath(KnownIssues known, List<LogCapture.DiskEntry> disk, (long Seq, string Text)[] listener)
+        {
+            var old = new PreFix(known);
+            foreach (var e in disk) if (e.Level == "Error" || e.Level == "Fatal") old.Disk(e);
+            foreach (var l in listener) old.Listener(l.Seq, BrSource, "Error", l.Text);
+            return (old.Errors.Count > 0 ? KnownLogCheckVerdict.Fail : KnownLogCheckVerdict.Pass, old.Known.Count, old.Errors.Count);
+        }
+
+        private static void Issue66Fixture()
+        {
+            const string stack = "  at ByzantineBorderRider.ActionBank.Start ()";
+            var known = KnownIssues.Parse("{\"schema\":\"byz-known-issues/1\",\"issues\":[" + Entry(contains: BrText, extra: ",\"why\":\"fixture for builds issue 66\",\"max_lines\":1") + "]}");
+            T("issue 66 fixture: the committed-format list parses to one entry with max_lines 1", known.Errors.Count == 0 && known.Issues.Count == 1 && known.Issues[0].MaxLines == 1, string.Join("; ", known.Errors));
+            string dir = Path.Combine(Path.GetTempPath(), "byz-issue66-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            string saved = BepInEx.Paths.BepInExRootPath;
+            try
+            {
+                Directory.CreateDirectory(dir);
+                List<LogCapture.DiskEntry> Disk(params string[] errorLines)
+                {
+                    var lines = new List<string> { "[Info   :   BepInEx] Loading [Border Rider approved action bank 0.1.0]" };
+                    foreach (var e in errorLines) { lines.Add("[Error  :" + BrSource + "] " + e); lines.Add(stack); }
+                    lines.Add("[Message:   BepInEx] Chainloader startup complete");
+                    File.WriteAllText(Path.Combine(dir, "LogOutput.log"), string.Join("\r\n", lines) + "\r\n");
+                    BepInEx.Paths.BepInExRootPath = dir;
+                    var d = LogCapture.ReadDiskLog(out string error);
+                    if (error != null) throw new IOException(error);
+                    return d;
+                }
+                string listenerText = BrText + "\r\n" + stack;   // the listener keeps CRLF inside a message
+
+                // History of the issue: one flushed disk emission and two later identical emissions still in the
+                // listener (two distinct sequences, so at least two emissions against max_lines 1).
+                var disk1 = Disk(BrText);
+                T("issue 66 fixture: the real disk parser reads one Error entry with its stack as continuation", disk1.Count == 3 && disk1[1].Level == "Error" && disk1[1].Source == BrSource && disk1[1].Text == BrText + "\n" + stack);
+                var twoListener = new[] { (10L, listenerText), (11L, listenerText) };
+                var red = PreFixPath(known, disk1, twoListener);
+                T("issue 66 RED (pre-2026-11-12 accounting): both listener records are taken as the flushed copy, PASS with 1 KNOWN: the repeat past max_lines 1 is undercounted",
+                    red.Verdict == KnownLogCheckVerdict.Pass && red.Known == 1 && red.Errors == 0, $"{red.Verdict} known {red.Known} errors {red.Errors}");
+                var green = MainPath(known, disk1, twoListener);
+                T("issue 66 GREEN (main): the second listener record exceeds max_lines 1, FAIL (1 known, 1 error, 1 ambiguous)",
+                    green.Verdict == KnownLogCheckVerdict.Fail && green.Known == 1 && green.Errors == 1 && green.Ambiguous == 1, $"{green.Verdict} known {green.Known} errors {green.Errors} ambiguous {green.Ambiguous}");
+
+                // The issue's minimal indistinguishable pair: one disk entry and one listener record of the same text
+                // (one emission seen twice, or an old disk emission plus a new unflushed one).
+                var oneListener = new[] { (10L, listenerText) };
+                var redPair = PreFixPath(known, disk1, oneListener);
+                var greenPair = MainPath(known, disk1, oneListener);
+                T("issue 66 RED (pre-fix): the indistinguishable pair PASSes as known", redPair.Verdict == KnownLogCheckVerdict.Pass && redPair.Known == 1, $"{redPair.Verdict} known {redPair.Known}");
+                T("issue 66 GREEN (main): the indistinguishable pair is INCOMPLETE, never a second accepted known occurrence", greenPair.Verdict == KnownLogCheckVerdict.Incomplete && greenPair.Known == 1 && greenPair.Ambiguous == 1 && greenPair.Errors == 0,
+                    $"{greenPair.Verdict} known {greenPair.Known} ambiguous {greenPair.Ambiguous}");
+
+                // Controls: two flushed disk emissions fail in both; a single disk emission alone passes in both.
+                var disk2 = Disk(BrText, BrText);
+                T("issue 66 control: two disk emissions FAIL before and after the fix", PreFixPath(known, disk2, new (long, string)[0]).Verdict == KnownLogCheckVerdict.Fail
+                    && MainPath(known, disk2, new (long, string)[0]).Verdict == KnownLogCheckVerdict.Fail);
+                var disk1b = Disk(BrText);
+                T("issue 66 control: one disk emission and no listener record PASS as known before and after the fix", PreFixPath(known, disk1b, new (long, string)[0]).Verdict == KnownLogCheckVerdict.Pass
+                    && MainPath(known, disk1b, new (long, string)[0]) == (KnownLogCheckVerdict.Pass, 1, 0, 0));
+            }
+            finally
+            {
+                BepInEx.Paths.BepInExRootPath = saved;
+                try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { }
+            }
+        }
 
         private static string Q(string s) => s == null ? "null" : "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
 
