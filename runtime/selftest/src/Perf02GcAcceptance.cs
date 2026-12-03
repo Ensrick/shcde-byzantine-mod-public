@@ -18,6 +18,11 @@
 //       rows, ByzantineUnits alloc-frame rows, Byzantine* art-phase rows inside the frame); such a frame without our
 //       rows is reported, not counted.
 //   The placement call (call_ms) and the stock-baseline rules stay in ScenarioS1.Perf02.
+//   Units 0.1.77.8 / Preview 0.1.18.8 rows (lead and startup-perf, 2026-12-03; record
+//   runtime/units/recipes/0.1.77.8-cold/README.md): engine-wait and engine-hold (the Unity thread's per-frame wait for
+//   and hold of EngineInterface.threadLock, matched by their lock_frame= field) and hook-slow (a Units paint of 50 ms
+//   or more, by frame=) are our work for (3) and attribution. Only hook-slow counts when a GC frame is tested for
+//   GC-only: a full collection stops every managed thread, so a lock wait or hold spanning the pause is inflated by it.
 //
 // Inputs: the harness's long frames (over 50 ms, every window including -1), the placement windows, and the
 // ByzantineUnits/ByzantinePreview "event=frame-phase" BZSTAT rows of the BepInEx log (uncapped).
@@ -57,12 +62,15 @@ namespace ByzantineSelfTest
     {
         public string Plugin, Stage, Rest;
         public double UtcS;
-        public int Frame, PaintFrame = -1;
+        public int Frame, PaintFrame = -1, LockFrame = -1, Enters = -1;
         public double ElapsedMs;
+        public double MaxWaitMs = -1, MaxHoldMs = -1;   // engine-wait / engine-hold detail: the largest single wait and hold
         public int Gen2;
         public long HeapBytes = -1, AllocBytes = -1;
-        /// <summary>The Unity frame the work belongs to: its frame field, the paint frame for hook-covered.</summary>
-        public int WorkFrame => Stage == "hook-covered" && PaintFrame >= 0 ? PaintFrame : Frame;
+        public bool EngineLock => Stage == "engine-wait" || Stage == "engine-hold";
+        /// <summary>The Unity frame the work belongs to: its frame field, the paint frame for hook-covered, the lock frame for
+        /// engine-wait and engine-hold (written at the next FrameBegin).</summary>
+        public int WorkFrame => Stage == "hook-covered" && PaintFrame >= 0 ? PaintFrame : EngineLock && LockFrame >= 0 ? LockFrame : Frame;
     }
 
     /// <summary>A Byzantine* "event=art-phase" row: a Unity-thread art operation (no frame field; its utc is the start).</summary>
@@ -120,6 +128,39 @@ namespace ByzantineSelfTest
         }
     }
 
+    /// <summary>EngineSummary's result: engine-wait against engine-hold per run, per Byzantine window, and hook-slow rows.</summary>
+    internal sealed class Perf02EngineSummary
+    {
+        public sealed class StageTotals
+        {
+            public string Stage, MaxPlugin;
+            public int Rows, MaxFrame = -1;
+            public double TotalMs, MaxMs = -1, MaxSingleMs = -1;
+            public readonly List<string> ByPlugin = new List<string>();
+        }
+        public sealed class WindowMax { public int Index; public string Label; public double MaxWaitMs, MaxHoldMs, WaitMs, HoldMs; }
+        public readonly List<StageTotals> Stages = new List<StageTotals>();
+        public readonly List<WindowMax> Windows = new List<WindowMax>();
+        public readonly List<string> HookSlow = new List<string>();
+        public StageTotals Wait => Stages.FirstOrDefault(x => x.Stage == "engine-wait");
+        public StageTotals Hold => Stages.FirstOrDefault(x => x.Stage == "engine-hold");
+        public bool Present => Stages.Any(x => x.Rows > 0) || HookSlow.Count > 0;
+
+        public string Text()
+        {
+            if (!Present) return "engine-lock rows absent (Units older than 0.1.77.8 / Preview older than 0.1.18.8, or no frame of 2 ms or more), no hook-slow row";
+            string One(StageTotals t) => t.Rows == 0 ? $"{t.Stage}: none"
+                : string.Format(CultureInfo.InvariantCulture, "{0}: {1:0.0} ms in {2} frames, max {3:0.0} ms (frame {4}, {5}), largest single {6} {7:0.0} ms [{8}]", t.Stage, t.TotalMs, t.Rows, t.MaxMs, t.MaxFrame,
+                    t.MaxPlugin.Replace("Byzantine", ""), t.Stage == "engine-wait" ? "wait" : "hold", t.MaxSingleMs, string.Join("; ", t.ByPlugin));
+            double w = Wait.TotalMs, h = Hold.TotalMs;
+            string share = w + h > 0 ? string.Format(CultureInfo.InvariantCulture, "; wait {0:0}% of wait+hold", 100 * w / (w + h)) : "";
+            var top = Windows.OrderByDescending(x => Math.Max(x.MaxWaitMs, x.MaxHoldMs)).Take(5)
+                .Select(x => string.Format(CultureInfo.InvariantCulture, "#{0} {1} wait max {2:0.0} hold max {3:0.0}", x.Index, x.Label, x.MaxWaitMs, x.MaxHoldMs));
+            return $"{One(Wait)} | {One(Hold)}{share}; Byzantine windows with engine-lock rows: {Windows.Count}" + (Windows.Count > 0 ? " (largest: " + string.Join(", ", top) + ")" : "")
+                + $"; hook-slow rows: {HookSlow.Count}; rows of 2 ms or more per frame only (totals are lower bounds)";
+        }
+    }
+
     internal sealed class Perf02FrameVerdict
     {
         public int Window, UnityFrame;
@@ -171,12 +212,17 @@ namespace ByzantineSelfTest
     {
         public const double LongFrameMs = 50, WorkMs = 2, RateLimit = 2;
         // tab-click / tab-native: Units 0.1.77.7 rows for the editor tab click (c1bc06060).
-        public static readonly string[] WorkStages = { "driver-panel", "driver-refresh", "driver-late", "driver-menu", "hook-covered", "place-call", "place-native", "tab-click", "tab-native" };
+        public static readonly string[] WorkStages = { "driver-panel", "driver-refresh", "driver-late", "driver-menu", "hook-covered", "place-call", "place-native", "tab-click", "tab-native",
+            "engine-wait", "engine-hold", "hook-slow" };
         private static readonly Regex Row = new Regex(@"BZSTAT schema=1 kind=counter plugin=(\S+) utc=(\S+) event=frame-phase stage=(\S+) frame=(\d+) elapsed_ms=(\S+)(.*)", RegexOptions.CultureInvariant);
         private static readonly Regex Gen2 = new Regex(@"\bgen2=\+(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex Heap = new Regex(@"\bheap_bytes=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex Paint = new Regex(@"\bpaint_frame=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex Alloc = new Regex(@"\balloc_bytes=(\d+)", RegexOptions.CultureInvariant);
+        private static readonly Regex LockFrameRx = new Regex(@"\block_frame=(\d+)", RegexOptions.CultureInvariant);
+        private static readonly Regex EntersRx = new Regex(@"\benters=(\d+)", RegexOptions.CultureInvariant);
+        private static readonly Regex MaxWaitRx = new Regex(@"\bmax_wait_ms=([0-9.]+)", RegexOptions.CultureInvariant);
+        private static readonly Regex MaxHoldRx = new Regex(@"\bmax_hold_ms=([0-9.]+)", RegexOptions.CultureInvariant);
         private static readonly Regex Art = new Regex(@"plugin=(Byzantine\S+) .*?utc=(\S+) .*?event=art-phase stage=(\S+)", RegexOptions.CultureInvariant);
 
         /// <summary>One Byzantine* art-phase row, or null.</summary>
@@ -209,6 +255,14 @@ namespace ByzantineSelfTest
             if (p.Success && int.TryParse(p.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int pf)) r.PaintFrame = pf;
             Match al = Alloc.Match(rest);
             if (al.Success && long.TryParse(al.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out long ab)) r.AllocBytes = ab;
+            Match lf = LockFrameRx.Match(rest);
+            if (lf.Success && int.TryParse(lf.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int lfv)) r.LockFrame = lfv;
+            Match en = EntersRx.Match(rest);
+            if (en.Success && int.TryParse(en.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int env)) r.Enters = env;
+            Match mw = MaxWaitRx.Match(rest);
+            if (mw.Success && double.TryParse(mw.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double mwv)) r.MaxWaitMs = mwv;
+            Match mh = MaxHoldRx.Match(rest);
+            if (mh.Success && double.TryParse(mh.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double mhv)) r.MaxHoldMs = mhv;
             return r;
         }
 
@@ -275,10 +329,13 @@ namespace ByzantineSelfTest
             foreach (var g in longGc)
             {
                 var ours = work.TryGetValue(g.Row.Frame - 1, out var l) ? l : new List<Perf02PhaseRow>();
-                if (ours.Count == 0) gcOnly.Add(g.Rec.Ms);
+                // GC-only ignores engine-wait/engine-hold (inflated by the collection's own pause); they are still named.
+                bool only = ours.All(o => o.EngineLock);
+                if (only) gcOnly.Add(g.Rec.Ms);
+                string named = string.Join(", ", ours.Select(o => string.Format(CultureInfo.InvariantCulture, "{0}:{1} {2:0.0}", o.Plugin.Replace("Byzantine", ""), o.Stage, o.ElapsedMs)));
                 r.LongGcFrames.Add(string.Format(CultureInfo.InvariantCulture, "frame {0} window {1} {2:0.0} ms heap {3} MiB, our rows: {4}", g.Row.Frame - 1, g.Win, g.Rec.Ms,
                     g.Row.HeapBytes >= 0 ? (g.Row.HeapBytes >> 20).ToString(CultureInfo.InvariantCulture) : "-",
-                    ours.Count == 0 ? "none (GC-only)" : string.Join(", ", ours.Select(o => string.Format(CultureInfo.InvariantCulture, "{0}:{1} {2:0.0}", o.Plugin.Replace("Byzantine", ""), o.Stage, o.ElapsedMs)))));
+                    ours.Count == 0 ? "none (GC-only)" : only ? named + " (GC-only: engine-lock rows only)" : named));
             }
             if (gcOnly.Count > 0) { r.CostMs = Median(gcOnly); r.CostFrames = gcOnly.Count; }
 
@@ -321,6 +378,42 @@ namespace ByzantineSelfTest
                 }
             OutsideBackstop(r, frames, windows, byz, rows, arts, work, backstopMs);
             return r;
+        }
+
+        /// <summary>
+        /// The engine-lock A/B measurement (lead, 2026-12-03): per run, engine-wait (we waited for the engine thread's lock)
+        /// against engine-hold (we held it), totals and maxima per plugin, the largest single wait and hold, per Byzantine
+        /// window the largest rows, and every hook-slow row. Rows exist only at 2 ms or more per frame, so totals are lower
+        /// bounds. Measurement only.
+        /// </summary>
+        public static Perf02EngineSummary EngineSummary(IList<Perf02PhaseRow> rows, IList<Perf02Window> windows)
+        {
+            rows = rows ?? new List<Perf02PhaseRow>();
+            windows = windows ?? new List<Perf02Window>();
+            var s = new Perf02EngineSummary();
+            var ours = rows.Where(x => x.Plugin == "ByzantineUnits" || x.Plugin == "ByzantinePreview").ToList();
+            foreach (var stage in new[] { "engine-wait", "engine-hold" })
+            {
+                var st = ours.Where(x => x.Stage == stage).ToList();
+                var t = new Perf02EngineSummary.StageTotals { Stage = stage, Rows = st.Count, TotalMs = st.Sum(x => x.ElapsedMs) };
+                var top = st.OrderByDescending(x => x.ElapsedMs).FirstOrDefault();
+                if (top != null) { t.MaxMs = top.ElapsedMs; t.MaxFrame = top.WorkFrame; t.MaxPlugin = top.Plugin; }
+                t.MaxSingleMs = st.Count == 0 ? -1 : st.Max(x => stage == "engine-wait" ? x.MaxWaitMs : x.MaxHoldMs);
+                foreach (var p in st.GroupBy(x => x.Plugin).OrderBy(gp => gp.Key, StringComparer.Ordinal))
+                    t.ByPlugin.Add(string.Format(CultureInfo.InvariantCulture, "{0} {1:0.0} ms in {2} frames (max {3:0.0})", p.Key.Replace("Byzantine", ""), p.Sum(x => x.ElapsedMs), p.Count(), p.Max(x => x.ElapsedMs)));
+                s.Stages.Add(t);
+            }
+            var byz = windows.Where(w => !w.Stock && !w.Error).ToList();
+            foreach (var w in byz)
+            {
+                var inside = ours.Where(x => x.EngineLock && w.StartS <= x.UtcS && x.UtcS <= w.StartS + w.WindowS).ToList();
+                if (inside.Count == 0) continue;
+                double MaxOf(string stage) => inside.Where(x => x.Stage == stage).Select(x => x.ElapsedMs).DefaultIfEmpty(0).Max();
+                s.Windows.Add(new Perf02EngineSummary.WindowMax { Index = w.Index, Label = w.Label, MaxWaitMs = MaxOf("engine-wait"), MaxHoldMs = MaxOf("engine-hold"),
+                    WaitMs = inside.Where(x => x.Stage == "engine-wait").Sum(x => x.ElapsedMs), HoldMs = inside.Where(x => x.Stage == "engine-hold").Sum(x => x.ElapsedMs) });
+            }
+            s.HookSlow.AddRange(ours.Where(x => x.Stage == "hook-slow").Select(x => string.Format(CultureInfo.InvariantCulture, "frame {0} {1:0.0} ms {2}", x.Frame, x.ElapsedMs, x.Rest)));
+            return s;
         }
 
         /// <summary>The S1 tab-click baseline (Perf02TabClick) for one click of Unity frame <paramref name="clickFrame"/>: its

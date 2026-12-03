@@ -902,6 +902,94 @@ function Read-SignatureFile([string]$Path) {
   at or below it run; 0 = every step). Explicit -S5ExtremeTroops selects the stock Extreme Troops option;
   its default is off. Other scenarios refuse all three S5 options. Mirrors SelfTestGuard.cs.
 #>
+<#
+  Cold-run options (lead, 2026-12-03; proposal runtime/units/recipes/0.1.77.8-cold/README.md section 4).
+  (2) -S1ColdReadDelayMs N (1-2000, batch S1 only) sets BYZ_SELFTEST_READ_DELAY_MS=N in the game child only; the
+      Byzantine page loader sleeps N ms before every page-file read under the self-test gate and writes one
+      `event=read-delay delay_ms=N gate=on|off|invalid` row per plugin. The runner reports that acknowledgement as a
+      NOTE (never FAIL); a gate=on row in a run that requested no delay FAILs (a delay must never apply silently).
+  (3) S1 and S5 runs record system uptime and the Byzantine page files' (BepInEx/plugins/Byzantine*/**/*.dds) newest
+      NTFS last-access time BEFORE the runner's own before-state hash, which then reads every file under
+      BepInEx/plugins. NTFS writes a newer last access only when it is more than an hour later than the stored one,
+      so a stored age A means no page read for at least A - 60 min.
+#>
+function Get-ReadDelayRequestProblem([int]$DelayMs, [string]$Scenario, [bool]$GraphicsStartup, [bool]$Recover) {
+    if ($DelayMs -eq 0) { return $null }
+    if ($DelayMs -lt 1 -or $DelayMs -gt 2000) { return "-S1ColdReadDelayMs must be 0 (off) or 1-2000 (got $DelayMs)." }
+    if ($Recover -or $Scenario -ne 'S1' -or $GraphicsStartup) { return '-S1ColdReadDelayMs permits only batch scenario S1 without -GraphicsStartup or -Recover.' }
+    return $null
+}
+
+# The child environment value: the delay in ms, or $null (removes an inherited value from the copied block).
+function Get-ReadDelayEnvValue([int]$DelayMs) { if ($DelayMs -gt 0) { return [string]$DelayMs } else { return $null } }
+
+function Get-ReadDelayAcknowledgement([string[]]$Lines, [int]$RequestedMs) {
+    $rows = @()
+    foreach ($l in @($Lines)) {
+        if ($null -eq $l -or $l.IndexOf('event=read-delay', [StringComparison]::Ordinal) -lt 0) { continue }
+        $m = [regex]::Match($l, 'BZSTAT schema=1 kind=\S+ plugin=(\S+) utc=\S+ event=read-delay(.*)$')
+        if (-not $m.Success) { continue }
+        $rest = $m.Groups[2].Value
+        $d = [regex]::Match($rest, '(?:^|\s)delay_ms=(-?\d+)(?:\s|$)'); $g = [regex]::Match($rest, '(?:^|\s)gate=(\S+)')
+        $rows += [pscustomobject]@{ Plugin = $m.Groups[1].Value; DelayMs = $(if ($d.Success) { [int]$d.Groups[1].Value } else { -1 }); Gate = $(if ($g.Success) { $g.Groups[1].Value } else { '-' }) }
+    }
+    $on = @($rows | Where-Object { $_.Gate -eq 'on' })
+    $acked = @($on | Where-Object { $_.DelayMs -eq $RequestedMs } | ForEach-Object { $_.Plugin } | Sort-Object -Unique)
+    $other = @($rows | Where-Object { -not ($_.Gate -eq 'on' -and $_.DelayMs -eq $RequestedMs) } | ForEach-Object { "$($_.Plugin) delay_ms=$($_.DelayMs) gate=$($_.Gate)" } | Sort-Object -Unique)
+    if ($RequestedMs -le 0) {
+        if ($on.Count) { return [pscustomobject]@{ Status = 'FAIL'; Acknowledged = @(); Detail = "a page read delay was active without -S1ColdReadDelayMs: $((@($on | ForEach-Object { "$($_.Plugin) delay_ms=$($_.DelayMs)" }) | Sort-Object -Unique) -join ', ')" } }
+        return $null
+    }
+    $detail = "S1 cold read delay $RequestedMs ms requested (child BYZ_SELFTEST_READ_DELAY_MS); " +
+        $(if ($acked.Count) { "acknowledged by $($acked -join ', ')" } else { 'NOT acknowledged by any plugin (no event=read-delay gate=on row in LogOutput.log: the installed loader predates the hook or its gate was off), so this run had no added read delay' }) +
+        $(if ($other.Count) { "; other read-delay rows: $($other -join '; ')" } else { '' })
+    return [pscustomobject]@{ Status = 'NOTE'; Acknowledged = $acked; Detail = $detail }
+}
+
+# NtfsDisableLastAccessUpdate: bit 0 set = updates disabled (1, 3; 0x80000000 = system managed). $null: unreadable.
+function Get-LastAccessUpdates($RegistryValue) {
+    if ($null -eq $RegistryValue) { return 'unknown' }
+    if (([long]$RegistryValue -band 1) -eq 0) { return 'enabled' } else { return 'disabled' }
+}
+
+function Get-PageCacheLabel([datetime]$NowUtc, [datetime]$BootUtc, $NewestAccessUtc, [string]$Updates, [int]$Files) {
+    $up = ($NowUtc - $BootUtc).TotalHours
+    $upText = '{0:N1} h' -f $up
+    if ($Files -eq 0) { return [pscustomobject]@{ Label = 'unknown'; Detail = "no Byzantine page file found; system uptime $upText" } }
+    if ($Updates -ne 'enabled') { return [pscustomobject]@{ Label = 'unknown'; Detail = "NTFS last-access updates $Updates, page ages not meaningful; system uptime $upText" } }
+    $newest = [datetime]$NewestAccessUtc
+    $age = ($NowUtc - $newest).TotalMinutes
+    if ($newest -lt $BootUtc) { return [pscustomobject]@{ Label = 'cold'; Detail = ("no Byzantine page file read since boot {0:o} (system uptime {1}; newest page last access {2:o})" -f $BootUtc, $upText, $newest) } }
+    if ($age -gt 60) { return [pscustomobject]@{ Label = 'idle'; Detail = ("no Byzantine page file read for at least {0:N0} min (newest page last access {1:N0} min ago; NTFS updates last access at most hourly); system uptime {2}" -f ($age - 60), $age, $upText) } }
+    return [pscustomobject]@{ Label = 'warm'; Detail = ("a Byzantine page file was read {0:N0} min ago; system uptime {1}" -f [Math]::Max(0, $age), $upText) }
+}
+
+# Metadata only (no file is opened). Taken before the before-state hash reads every plugin file.
+function Get-PageCacheState([string]$GamePath, [datetime]$NowUtc, [datetime]$BootUtc, $RegistryValue) {
+    $plugins = Join-Path $GamePath 'BepInEx\plugins'
+    $folders = @()
+    $newestAll = $null; $files = 0
+    foreach ($d in @(Get-ChildItem -LiteralPath $plugins -Directory -Filter 'Byzantine*' -ErrorAction SilentlyContinue | Sort-Object Name)) {
+        if ($d.Name -eq 'ByzantineSelfTest') { continue }
+        $pages = @(Get-ChildItem -LiteralPath $d.FullName -Recurse -File -Filter '*.dds' -Force -ErrorAction SilentlyContinue)
+        if ($pages.Count -eq 0) { continue }
+        $newest = ($pages | Measure-Object -Property LastAccessTimeUtc -Maximum).Maximum
+        $bytes = [long](($pages | Measure-Object -Property Length -Sum).Sum)
+        $folders += [ordered]@{ Folder = $d.Name; Pages = $pages.Count; Bytes = $bytes; NewestAccessUtc = ([datetime]$newest).ToString('o'); NewestAgeMinutes = [Math]::Round(($NowUtc - [datetime]$newest).TotalMinutes, 1) }
+        $files += $pages.Count
+        if ($null -eq $newestAll -or $newest -gt $newestAll) { $newestAll = $newest }
+    }
+    $updates = Get-LastAccessUpdates $RegistryValue
+    $label = Get-PageCacheLabel $NowUtc $BootUtc $newestAll $updates $files
+    return [ordered]@{
+        Schema = 'byz-selftest-page-cache-state/1'; MeasuredAtUtc = $NowUtc.ToString('o'); BootUtc = $BootUtc.ToString('o')
+        UptimeHours = [Math]::Round(($NowUtc - $BootUtc).TotalHours, 2); NtfsDisableLastAccessUpdate = $(if ($null -eq $RegistryValue) { $null } else { '0x{0:X8}' -f ([long]$RegistryValue -band [long]4294967295) })
+        LastAccessUpdates = $updates; Pages = $files; NewestAccessUtc = $(if ($newestAll) { ([datetime]$newestAll).ToString('o') } else { $null })
+        Folders = $folders; Label = $label.Label; Detail = $label.Detail
+        Scope = 'taken before the runner''s before-state hash, which then reads every file under BepInEx/plugins (the page files included) a few seconds before the launch'
+    }
+}
+
 function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0, [bool]$S5ExtremeTroops = $false) {
     if ($Scenario -eq 'S5') {
         if ($S5Opponents -lt 1 -or $S5Opponents -gt 7) { throw "-Scenario S5 requires -S5Opponents 1-7 (got $S5Opponents)." }

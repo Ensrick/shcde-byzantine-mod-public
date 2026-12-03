@@ -629,6 +629,50 @@ $wvAssign = if ($wvCalls.Count) { $wvCalls[0] } else { $null }
 while ($wvAssign -and $wvAssign -isnot [Management.Automation.Language.AssignmentStatementAst]) { $wvAssign = $wvAssign.Parent }
 T 'the maintained runner adds the web view logs to its before-copies' ($rerr.Count -eq 0 -and $wvCalls.Count -eq 1 -and $null -ne $wvAssign -and $wvAssign.Left.Extent.Text -eq '$copies' -and "$($wvAssign.Operator)" -eq 'PlusEquals') "$(if ($wvAssign) { $wvAssign.Extent.Text })" 
 
+# ---- cold-run options (lead, 2026-12-03): -S1ColdReadDelayMs and the page cache label
+T 'read delay: off is allowed everywhere; batch S1 1-2000 ms is allowed' ($null -eq (Get-ReadDelayRequestProblem 0 'S5' $true $true) -and $null -eq (Get-ReadDelayRequestProblem 1 'S1' $false $false) -and $null -eq (Get-ReadDelayRequestProblem 2000 'S1' $false $false))
+T 'read delay: refused outside batch S1, under G0 or -Recover, and outside 1-2000' ((Get-ReadDelayRequestProblem 250 'S5' $false $false) -like '*only batch scenario S1*' -and (Get-ReadDelayRequestProblem 250 'S0' $false $false) -and (Get-ReadDelayRequestProblem 250 'S1' $true $false) -and (Get-ReadDelayRequestProblem 250 'S1' $false $true) -and (Get-ReadDelayRequestProblem 2001 'S1' $false $false) -like '*1-2000*' -and (Get-ReadDelayRequestProblem -5 'S1' $false $false))
+T 'read delay: the child value is the delay, or null (removes an inherited value)' ((Get-ReadDelayEnvValue 250) -ceq '250' -and $null -eq (Get-ReadDelayEnvValue 0))
+$rdOn = @('[Info   :ByzantineUnits] BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00.0000000Z event=read-delay delay_ms=250 gate=on',
+          '[Info   :ByzantinePreview] BZSTAT schema=1 kind=counter plugin=ByzantinePreview utc=2026-12-03T22:00:01.0000000Z event=read-delay delay_ms=250 gate=on reads=0')
+$a = Get-ReadDelayAcknowledgement $rdOn 250
+T 'read delay: both plugins acknowledge the requested delay (NOTE)' ($a.Status -eq 'NOTE' -and ($a.Acknowledged -join ',') -eq 'ByzantinePreview,ByzantineUnits' -and $a.Detail -like '*acknowledged by ByzantinePreview, ByzantineUnits' ) $a.Detail
+$a = Get-ReadDelayAcknowledgement @('unrelated line', 'BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=gc frame=1 elapsed_ms=0') 250
+T 'read delay: no acknowledgement row is a NOTE saying the run had no added delay, never FAIL' ($a.Status -eq 'NOTE' -and $a.Acknowledged.Count -eq 0 -and $a.Detail -like '*NOT acknowledged by any plugin*no added read delay') $a.Detail
+$a = Get-ReadDelayAcknowledgement @($rdOn[0], 'BZSTAT schema=1 kind=counter plugin=ByzantinePreview utc=2026-12-03T22:00:01Z event=read-delay delay_ms=100 gate=on', 'BZSTAT schema=1 kind=counter plugin=ByzantineCataphractTest utc=2026-12-03T22:00:01Z event=read-delay delay_ms=250 gate=off') 250
+T 'read delay: a different delay or a closed gate is listed, not counted as acknowledged' (($a.Acknowledged -join ',') -eq 'ByzantineUnits' -and $a.Detail -like '*other read-delay rows: ByzantineCataphractTest delay_ms=250 gate=off; ByzantinePreview delay_ms=100 gate=on') $a.Detail
+$a = Get-ReadDelayAcknowledgement $rdOn 0
+T 'read delay: an active delay in a run that requested none FAILs' ($a.Status -eq 'FAIL' -and $a.Detail -like '*without -S1ColdReadDelayMs: ByzantinePreview delay_ms=250, ByzantineUnits delay_ms=250') $a.Detail
+T 'read delay: no request and no active row reports nothing' ($null -eq (Get-ReadDelayAcknowledgement @('BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=read-delay delay_ms=0 gate=off') 0) -and $null -eq (Get-ReadDelayAcknowledgement @() 0))
+T 'last access updates: NtfsDisableLastAccessUpdate bit 0 (registry DWORDs read back as Int32)' ((Get-LastAccessUpdates ([int]-2147483646)) -eq 'enabled' -and (Get-LastAccessUpdates ([int]-2147483645)) -eq 'disabled' -and (Get-LastAccessUpdates 0) -eq 'enabled' -and (Get-LastAccessUpdates 1) -eq 'disabled' -and (Get-LastAccessUpdates $null) -eq 'unknown')
+$pcNow = [datetime]::new(2026, 12, 3, 22, 0, 0, [DateTimeKind]::Utc); $pcBoot = $pcNow.AddDays(-13)
+$l = Get-PageCacheLabel $pcNow $pcBoot $pcBoot.AddMinutes(-5) 'enabled' 10
+T 'page cache label: no page read since boot is cold' ($l.Label -eq 'cold' -and $l.Detail -like 'no Byzantine page file read since boot*uptime 312.0 h*') $l.Detail
+$l = Get-PageCacheLabel $pcNow $pcBoot $pcNow.AddMinutes(-300) 'enabled' 10
+T 'page cache label: a 300-min-old stored access is idle for at least 240 min (hourly NTFS granularity)' ($l.Label -eq 'idle' -and $l.Detail -like 'no Byzantine page file read for at least 240 min (newest page last access 300 min ago*') $l.Detail
+$l = Get-PageCacheLabel $pcNow $pcBoot $pcNow.AddMinutes(-10) 'enabled' 10
+T 'page cache label: a read within the hour is warm' ($l.Label -eq 'warm' -and $l.Detail -like 'a Byzantine page file was read 10 min ago*') $l.Detail
+T 'page cache label: disabled updates or no page files are unknown' ((Get-PageCacheLabel $pcNow $pcBoot $pcNow 'disabled' 10).Label -eq 'unknown' -and (Get-PageCacheLabel $pcNow $pcBoot $null 'enabled' 0).Label -eq 'unknown' -and (Get-PageCacheLabel $pcNow $pcBoot $pcNow 'unknown' 10).Label -eq 'unknown')
+$pcGame = Join-Path $WorkDir 'pagecache-game'
+$pcFiles = [ordered]@{ 'ByzantineUnits/units/a.dds' = -400; 'ByzantineUnits/units/b.dds' = -90; 'ByzantinePreview/units/c.dds' = -200; 'ByzantineUnits/units/info.json' = -1
+    'ByzantineSelfTest/z.dds' = -1; 'LandscapeThemes/t.dds' = -1 }
+foreach ($k in $pcFiles.Keys) {
+    $f = Join-Path (Join-Path $pcGame 'BepInEx\plugins') $k
+    [IO.Directory]::CreateDirectory((Split-Path -Parent $f)) | Out-Null
+    [IO.File]::WriteAllBytes($f, [byte[]](1, 2, 3))
+    [IO.File]::SetLastAccessTimeUtc($f, $pcNow.AddMinutes($pcFiles[$k]))
+}
+$pc = Get-PageCacheState $pcGame $pcNow $pcBoot ([int]-2147483646)
+$unitsRow = @($pc.Folders | Where-Object { $_.Folder -eq 'ByzantineUnits' })[0]
+T 'page cache state: Byzantine* .dds pages only (not the self-test, other plugins or non-page files)' ($pc.Pages -eq 3 -and @($pc.Folders).Count -eq 2 -and $unitsRow.Pages -eq 2 -and $unitsRow.Bytes -eq 6 -and $unitsRow.NewestAgeMinutes -eq 90) (($pc.Folders | ForEach-Object { "$($_.Folder) $($_.Pages)" }) -join ', ')
+T 'page cache state: the newest page access across folders labels the run, with the raw setting and uptime' ($pc.Label -eq 'idle' -and $pc.NewestAccessUtc -eq $pcNow.AddMinutes(-90).ToString('o') -and $pc.NtfsDisableLastAccessUpdate -eq '0x80000002' -and $pc.LastAccessUpdates -eq 'enabled' -and $pc.UptimeHours -eq 312 -and $pc.Detail -like 'no Byzantine page file read for at least 30 min*') $pc.Detail
+T 'page cache state: metadata only (no page file opened: last access unchanged)' ([IO.File]::GetLastAccessTimeUtc((Join-Path $pcGame 'BepInEx\plugins\ByzantineUnits\units\a.dds')) -eq $pcNow.AddMinutes(-400))
+$runnerText = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run_headless.ps1'))
+$iLabel = $runnerText.IndexOf('$pageCache = Get-PageCacheState $GamePath'); $iHash = $runnerText.IndexOf('$h0 = Get-ZoneSignatures -Root $GamePath')
+T 'the maintained runner takes the page cache label (S1, S5) before its before-state hash reads the plugin files' ($iLabel -gt 0 -and $iHash -gt $iLabel -and $runnerText.Contains("if (`$Scenario -in @('S1', 'S5')) {") -and $runnerText.Contains("Save-JsonAtomic (Join-Path `$run 'page-cache-state.json') `$pageCache"))
+T 'the maintained runner sets BYZ_SELFTEST_READ_DELAY_MS for the child only, from -S1ColdReadDelayMs, and refuses it elsewhere' ($runnerText.Contains("`$envOverrides['BYZ_SELFTEST_READ_DELAY_MS'] = Get-ReadDelayEnvValue `$S1ColdReadDelayMs") -and $runnerText.Contains('$readDelayProblem = Get-ReadDelayRequestProblem $S1ColdReadDelayMs $Scenario') -and $runnerText.Contains("`$params['S1ColdReadDelayMs'] = `$S1ColdReadDelayMs") -and -not $runnerText.Contains('SetEnvironmentVariable(''BYZ_SELFTEST_READ_DELAY_MS'''))
+T 'the maintained runner reports the loader''s acknowledgement and FAILs an unrequested delay' ($runnerText.Contains("Get-ReadDelayAcknowledgement @(Select-String -LiteralPath `$runLogOut -SimpleMatch 'event=read-delay'") -and $runnerText.Contains("Add-RunnerLine 'FAIL' 'No page read delay without -S1ColdReadDelayMs'"))
+
 # ---- S5 skirmish AI/unit stress: profile, timeout, guard arguments, plan input and its preflight
 $s5 = Get-ScenarioMemoryNeed 'S5'
 T 'S5 entry profile is the measured G0 profile plus margin: 12 GiB commitment, 5.5 GiB resident, 4 GiB reserve' ($s5.JobGB -eq 12 -and $s5.WorkingSetGB -eq 5.5 -and $s5.ReserveGB -eq 4 -and $s5.Basis -like 'measured G0 entry profile*') $s5.Basis

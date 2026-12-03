@@ -1013,6 +1013,7 @@ namespace ByzantineSelfTest
 
             Perf02();
             TabClickReport();
+            EngineMeasure();
 
             // Speed fields.
             if (!_layoutOk) Ev.Skip("S1 speed fields readback", "GameUnit layout differs from the verified offsets: " + _layoutDetail);
@@ -1117,10 +1118,30 @@ namespace ByzantineSelfTest
             rows = _phaseRows; arts = _artRows; source = _rowsSource;
         }
 
+        private List<Perf02Window> Perf02Windows() =>
+            _placements.Select(p => new Perf02Window { Index = p.Item.Index, Label = p.Item.Label, Group = p.Item.Group, StartS = Perf02Gc.UtcSeconds(p.StartUtc), WindowS = p.ClosedAfter, Error = p.Error != null }).ToList();
+
+        /// <summary>The engine-lock A/B MEASURE (Units 0.1.77.8 / Preview 0.1.18.8 rows; lead, 2026-12-03): engine-wait against
+        /// engine-hold per run and per Byzantine window, and every hook-slow row. Measurement only.</summary>
+        private void EngineMeasure()
+        {
+            LoadPhaseRows(out var rows, out _, out _);
+            var e = Perf02Gc.EngineSummary(rows, Perf02Windows());
+            Ev.Measure("S1 PERF-02 engine lock (engine-wait vs engine-hold)", e.Text());
+            object R(double v) => v < 0 ? (object)"-" : Math.Round(v, 1);
+            Ev.Bz("summary", false, "topic", "perf02-engine", "present", e.Present,
+                "wait_total_ms", R(e.Wait.TotalMs), "wait_frames", e.Wait.Rows, "wait_max_ms", R(e.Wait.MaxMs), "wait_max_frame", e.Wait.MaxFrame, "wait_max_single_ms", R(e.Wait.MaxSingleMs),
+                "hold_total_ms", R(e.Hold.TotalMs), "hold_frames", e.Hold.Rows, "hold_max_ms", R(e.Hold.MaxMs), "hold_max_frame", e.Hold.MaxFrame, "hold_max_single_ms", R(e.Hold.MaxSingleMs),
+                "byz_windows_with_rows", e.Windows.Count, "hook_slow_rows", e.HookSlow.Count, "rows_floor_ms", Perf02Gc.WorkMs);
+            foreach (var w in e.Windows)
+                Ev.BzQuiet("counter", "topic", "perf02-engine-window", "window", w.Index, "label", w.Label, "wait_max_ms", R(w.MaxWaitMs), "hold_max_ms", R(w.MaxHoldMs), "wait_ms", R(w.WaitMs), "hold_ms", R(w.HoldMs));
+            foreach (var h in e.HookSlow) Ev.BzQuiet("counter", "topic", "perf02-hook-slow", "detail", h);
+        }
+
         private Perf02GcResult EvaluateGc()
         {
             var frames = SelfTestDriver.AllFrames().Select(f => new Perf02Frame { Frame = f.Frame, UnityFrame = f.UnityFrame, IntervalFrame = f.IntervalFrame, Window = f.Window, DtMs = f.DeltaMs, SwMs = f.StopwatchMs, UtcS = Perf02Gc.UtcSeconds(f.Utc) }).ToList();
-            var windows = _placements.Select(p => new Perf02Window { Index = p.Item.Index, Label = p.Item.Label, Group = p.Item.Group, StartS = Perf02Gc.UtcSeconds(p.StartUtc), WindowS = p.ClosedAfter, Error = p.Error != null }).ToList();
+            var windows = Perf02Windows();
             LoadPhaseRows(out var rows, out var arts, out string source);
             double backstop = 150.0 * _stallMs / 100.0;
             var gc = Perf02Gc.Evaluate(frames, windows, rows, _stallMs, backstop, arts);

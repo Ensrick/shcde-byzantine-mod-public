@@ -46,6 +46,10 @@
          without this switch the inherited child token is explicitly removed.
          -S1DdsBodyPreflight similarly controls BYZ_SELFTEST_S1_DDS_BODY_RUN for batch S1 only (no-Hook metadata).
          -S1DdsFactoryProfile separately controls BYZ_SELFTEST_DDS_PHASE_RUN for batch S1 factory profiling.
+         -S1ColdReadDelayMs N (1-2000, batch S1 only) sets BYZ_SELFTEST_READ_DELAY_MS=N for the child only (the
+         Byzantine page loader sleeps N ms before every page-file read under the self-test gate); otherwise the
+         inherited value is explicitly removed. S1/S5 record system uptime and the page files' last-access age
+         (page-cache-state.json, a NOTE in overall.txt) before the before-state hash.
       5. Every 250 ms: a visible window of any process of the run (job and descendants) on the user's desktop, or
          the game's MainWindowHandle, kills the run at once; so does a foreign Stronghold process, available RAM
          under -RamKillFloorGB, commit headroom under -CommitKillFloorGB (the second layer behind the watchdog), or
@@ -107,6 +111,7 @@ param(
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
     [switch]$S1DdsBodyPreflight,    # default off; already-loaded Mono metadata only, batch S1 only
     [switch]$S1DdsFactoryProfile,   # default off; separate factory profiling opt-in, batch S1 only
+    [ValidateRange(0, 2000)][int]$S1ColdReadDelayMs = 0,   # default 0 (off); batch S1 only: page-file read delay in the child
     [switch]$S3PrepareOnly,         # default off; boot-only typed prepare identity, no capture/calls/Enable
     [switch]$S3StorageSnapshot,     # separate default-off S0 raw7cells diagnostic; excludes S3PrepareOnly
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
@@ -165,6 +170,8 @@ if ($S1DdsFactoryProfile -and $S1DdsBodyPreflight) {
 if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStartup)) {
     throw '-S1DdsFactoryProfile permits only batch scenario S1 without -GraphicsStartup or -Recover.'
 }
+$readDelayProblem = Get-ReadDelayRequestProblem $S1ColdReadDelayMs $Scenario ([bool]$GraphicsStartup) ([bool]$Recover)
+if ($readDelayProblem) { throw $readDelayProblem }
 if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
@@ -473,6 +480,14 @@ function Write-Verdict {
         else { Add-RunnerLine $(if ($cmp.Same) { 'PASS' } else { 'FAIL' }) 'BepInEx load order equals the author''s last session' $cmp.Detail }
     }
     elseif ($ctx.Launched) { Add-RunnerLine 'NOTE' 'BepInEx load order not compared: the author''s or the run''s LogOutput.log copy is missing' }
+    # Cold read delay (-S1ColdReadDelayMs): the page loader's acknowledgement rows; an unrequested active delay FAILs.
+    $requestedDelay = [int]$ctx.S1ColdReadDelayMs
+    if ($ctx.Launched -and (Test-Path -LiteralPath $runLogOut)) {
+        $ack = Get-ReadDelayAcknowledgement @(Select-String -LiteralPath $runLogOut -SimpleMatch 'event=read-delay' | ForEach-Object { $_.Line }) $requestedDelay
+        if ($ack -and $ack.Status -eq 'FAIL') { Add-RunnerLine 'FAIL' 'No page read delay without -S1ColdReadDelayMs' $ack.Detail }
+        elseif ($ack) { Add-RunnerLine 'NOTE' $ack.Detail }
+    }
+    elseif ($requestedDelay -gt 0) { Add-RunnerLine 'NOTE' "S1 cold read delay $requestedDelay ms requested; acknowledgement not checked (the run's LogOutput.log copy is missing)" }
     # Unity log (-logFile): exceptions with a Byzantine frame (BepInEx keeps Unity log lines out of LogOutput.log).
     $unityLog = Join-Path $runDir 'unity.log'
     if (Test-Path -LiteralPath $unityLog) {
@@ -534,6 +549,7 @@ function Write-Verdict {
     $capHit = $ctx.Cap -gt 0 -and $ctx.Peak -ge ($ctx.Cap - 64MB)
     Add-RunnerLine 'NOTE' ("peak job memory {0:N2} GB (committed) of a {1:N1} GB cap; game peak working set {2:N2} GB (physical); job-wide peak working set {3:N2} GB (sum over the job's processes, polled every 250 ms){4}" -f ($ctx.Peak / $gib), ($ctx.Cap / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), $(if ($capHit) { ' - THE CAP WAS PROBABLY HIT (raise -JobMemoryCapGB only when the author is not using the PC)' } else { '' }))
     foreach ($i in @($ctx.Inputs)) { Add-RunnerLine 'NOTE' $i }
+    if ($ctx.PageCacheState) { Add-RunnerLine 'NOTE' "page cache before the run (taken before the before-state hash, which then reads every plugin file): $($ctx.PageCacheState)" }
     $ended = if ($ctx.ExitAtUtc) { ConvertTo-UtcDate $ctx.ExitAtUtc } else { (Get-Date).ToUniversalTime() }
     Add-RunnerLine 'NOTE' ("run started {0:o}; game {1:N0} s; scenario {2}; run id {3}; harness sha256 {4}; PERF-02 limit {5} ms" -f (ConvertTo-UtcDate $ctx.StartedAtUtc), $(if ($ctx.LaunchAtUtc) { ($ended - (ConvertTo-UtcDate $ctx.LaunchAtUtc)).TotalSeconds } else { 0 }), $ctx.Scenario, $ctx.RunId, $ctx.PluginSha, $ctx.StallMs)
 
@@ -559,6 +575,7 @@ function New-Context([string]$run, [string]$runId) {
         S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
         S3PrepareOnly = [bool]$S3PrepareOnly; S3PrepareRun = $(if ($S3PrepareOnly) { $runId } else { $null })
         S3StorageSnapshot = [bool]$S3StorageSnapshot; S3StorageSnapshotRun = $(if ($S3StorageSnapshot) { $runId } else { $null })
+        S1ColdReadDelayMs = $S1ColdReadDelayMs; PageCacheState = $null
         LockSession = "$Session ($runId)"; Token = $null; LockReleased = $false; LockReleaseDetail = ''
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
@@ -782,6 +799,8 @@ $plan = @(
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "S2 cadence observer: $([bool]$S2CadenceObserver); child BYZ_SELFTEST_S2_CADENCE_RUN $(if ($S2CadenceObserver) { '= exact generated run id (batch S2 only)' } else { 'explicitly removed, including any inherited value' }); the parent environment is unchanged",
     "S1 DDS body preflight: $([bool]$S1DdsBodyPreflight); child BYZ_SELFTEST_S1_DDS_BODY_RUN $(if ($S1DdsBodyPreflight) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); metadata only, no Hook construction/application or target invocation",
+    "S1 cold read delay: $(if ($S1ColdReadDelayMs -gt 0) { "$S1ColdReadDelayMs ms; child BYZ_SELFTEST_READ_DELAY_MS = $S1ColdReadDelayMs (batch S1 only; the page loader's event=read-delay row is reported as a NOTE)" } else { 'off; child BYZ_SELFTEST_READ_DELAY_MS explicitly removed, including any inherited value' })",
+    $(if ($Scenario -in @('S1', 'S5')) { 'Page cache label: system uptime and the Byzantine page files'' newest last access (metadata only) -> <run>\page-cache-state.json and a NOTE in overall.txt, taken before the before-state hash' } else { 'Page cache label: not recorded (S1 and S5 only)' }),
     "S1 DDS factory profiling: $([bool]$S1DdsFactoryProfile); child BYZ_SELFTEST_DDS_PHASE_RUN $(if ($S1DdsFactoryProfile) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); independent of metadata-only preflight; the parent environment is unchanged",
     "Watch every 250 ms: user-desktop windows of the job and its descendants, MainWindowHandle, foreign '$processName' process, available RAM < $RamKillFloorGB GB, commit headroom < $CommitKillFloorGB GB (a memory-floor kill is an environment abort: INCOMPLETE), timeout $TimeoutSeconds s; peak job memory, game and job-wide working sets; end the run 60 s after the driver's END line; await the exit on the process handle; exit listings",
     "Afterwards, each step on its own (a foreign Stronghold process stops the rest): keep the run's logs; move $testPlugin to $archive\ByzantineSelfTest.bak.<stamp>; crash dumps (run's own to the run folder, SE-trimmed ones put back); put back ONLY what changed during the game's lifetime, report anything else (left in place); verify plugins/** and config/** hashes (allowlist: $(if ($HashAllowlist.Count) { $HashAllowlist -join ', ' } else { 'none' })); release the lock (inner finally); AbiCheck --native again; load-order and unity.log checks; overall.txt",
@@ -816,6 +835,7 @@ if ($Detach) {
     $params['S2CadenceObserver'] = [bool]$S2CadenceObserver
     $params['S1DdsBodyPreflight'] = [bool]$S1DdsBodyPreflight
     $params['S1DdsFactoryProfile'] = [bool]$S1DdsFactoryProfile
+    $params['S1ColdReadDelayMs'] = $S1ColdReadDelayMs
     $params['S3PrepareOnly'] = [bool]$S3PrepareOnly
     $params['S3StorageSnapshot'] = [bool]$S3StorageSnapshot
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
@@ -903,6 +923,18 @@ try {
     if (Get-ForeignGames) { throw 'The game started while the lock was being taken; nothing was touched.' }
 
     # ---- before-state (nothing installed yet)
+    # Cold/warm label (S1, S5): metadata only, before the hash below reads every plugin file.
+    if ($Scenario -in @('S1', 'S5')) {
+        try {
+            $bootUtc = ([datetime](Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop).LastBootUpTime).ToUniversalTime()
+            $lastAccessSetting = try { (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'NtfsDisableLastAccessUpdate' -ErrorAction Stop).NtfsDisableLastAccessUpdate } catch { $null }
+            $pageCache = Get-PageCacheState $GamePath (Get-Date).ToUniversalTime() $bootUtc $lastAccessSetting
+            Save-JsonAtomic (Join-Path $run 'page-cache-state.json') $pageCache
+            $ctx.PageCacheState = "$($pageCache.Label): $($pageCache.Detail)"
+        }
+        catch { $ctx.PageCacheState = "unknown: not read ($($_.Exception.Message))" }
+        Say "Page cache before the before-state hash: $($ctx.PageCacheState)"
+    }
     Say 'Hashing BepInEx\plugins and BepInEx\config, listing the game folder ...'
     $h0 = Get-ZoneSignatures -Root $GamePath -Sub $hashZones -Mode Hash -Exclude $hashExclude
     Save-JsonAtomic (Join-Path $beforeDir 'hashes.json') $h0
@@ -952,6 +984,7 @@ try {
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S1_DDS_BODY_RUN'] = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_DDS_PHASE_RUN'] = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_READ_DELAY_MS'] = Get-ReadDelayEnvValue $S1ColdReadDelayMs
     $envOverrides['BYZ_SELFTEST_S3_PREPARE_RUN'] = $(if ($S3PrepareOnly) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_STORAGE_SNAPSHOT_RUN'] = $(if ($S3StorageSnapshot) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_PREPARE_COHORT_SHA'] = $(if ($S3PrepareOnly -or $S3StorageSnapshot) { $s3PrepareCohortSha } else { $null })

@@ -26,6 +26,7 @@ namespace ByzantineSelfTest.GuardTests
             Run172740();
             Branches();
             TabClicks();
+            EngineRows();
             Console.WriteLine($"Perf02GcTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }
@@ -150,6 +151,74 @@ namespace ByzantineSelfTest.GuardTests
             T("172740: frame 5627 between windows 243.1 ms FAIL (3) with Preview driver-menu and hook-covered", v5627 != null && v5627.UnityFrame == 5627 && Math.Abs(v5627.Ms - 243.1) < 0.05
                 && v5627.Rule == "(3)" && v5627.Detail.EndsWith("our rows: Preview:driver-menu 4.5, Preview:hook-covered 4.4"), v5627?.ToString() ?? "missing");
             T("172740: exactly those two frames judged, outcome FAIL", r.Verdicts.Count == 2 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
+        }
+
+        // Units 0.1.77.8 / Preview 0.1.18.8 rows (0.1.25): engine-wait/engine-hold by lock_frame, hook-slow by frame; both are our work
+        // for (3) and attribution; only hook-slow disqualifies a GC-only frame (lead and startup-perf, 2026-12-03).
+        private static void EngineRows()
+        {
+            Perf02PhaseRow Row(string plugin, string stage, int frame, double ms, string rest, double utc = 0) =>
+                Perf02Gc.Parse($"BZSTAT schema=1 kind=counter plugin={plugin} utc={DateTimeOffset.FromUnixTimeMilliseconds((long)(utc * 1000)).UtcDateTime:yyyy-MM-ddTHH:mm:ss.fffffffZ} event=frame-phase stage={stage} frame={frame} elapsed_ms={ms.ToString(CultureInfo.InvariantCulture)} {rest}");
+            var hold = Row("ByzantineUnits", "engine-hold", 101, 30.5, "enters=4 lock_frame=100 max_wait_ms=0.4 max_hold_ms=21.25");
+            T("engine rows: parsed with lock_frame, enters and the largest single wait/hold; the work frame is lock_frame",
+                hold != null && hold.EngineLock && hold.LockFrame == 100 && hold.WorkFrame == 100 && hold.Frame == 101 && hold.Enters == 4 && hold.MaxWaitMs == 0.4 && hold.MaxHoldMs == 21.25 && hold.ElapsedMs == 30.5);
+            var slow = Row("ByzantineUnits", "hook-slow", 205, 61.2, "select_ms=50.1 ready_ms=- draw_ms=8 standing_ms=- rest_ms=3.1 variant=byzantine:hoplite");
+            T("engine rows: hook-slow is keyed by frame= (written inside the paint)", slow != null && !slow.EngineLock && slow.WorkFrame == 205 && Array.IndexOf(Perf02Gc.WorkStages, "hook-slow") >= 0);
+            T("engine rows: an engine row without lock_frame falls back to frame=", Row("ByzantinePreview", "engine-wait", 90, 5, "enters=1").WorkFrame == 90);
+
+            // GC-only: a GC frame holding only engine-lock rows stays GC-only (the pause inflates the lock); hook-slow disqualifies it.
+            var windows = new List<Perf02Window>
+            {
+                new Perf02Window { Index = 0, Label = "Archer", Group = "stock", StartS = 0, WindowS = 10 },
+                new Perf02Window { Index = 1, Label = "Sentinel", Group = "units", StartS = 10, WindowS = 10 },
+            };
+            var frames = new List<Perf02Frame> { new Perf02Frame { Frame = 101, Window = 0, DtMs = 60, SwMs = 60 }, new Perf02Frame { Frame = 201, Window = 1, DtMs = 140, SwMs = 140 } };
+            var engineOnly = new List<Perf02PhaseRow> { Gc(101, 1), Row("ByzantineUnits", "engine-wait", 101, 12, "enters=2 lock_frame=100 max_wait_ms=11 max_hold_ms=0.2"),
+                Row("ByzantinePreview", "engine-hold", 101, 4, "enters=1 lock_frame=100 max_wait_ms=0 max_hold_ms=4"), Gc(201, 11), Work(200, 30) };
+            var a = Perf02Gc.Evaluate(frames, windows, engineOnly, 100, 150);
+            T("engine rows: a GC frame with engine-wait/engine-hold rows only is still GC-only: cost 60 ms from it, named", a.CostMs == 60 && a.CostFrames == 1
+                && a.LongGcFrames.Any(l => l.StartsWith("frame 100 window 0 60.0 ms") && l.EndsWith("our rows: Units:engine-wait 12.0, Preview:engine-hold 4.0 (GC-only: engine-lock rows only)")), string.Join(" | ", a.LongGcFrames));
+            var withSlow = new List<Perf02PhaseRow>(engineOnly) { Row("ByzantineUnits", "hook-slow", 100, 52, "select_ms=50 ready_ms=- draw_ms=- standing_ms=- rest_ms=2 variant=x") };
+            var b = Perf02Gc.Evaluate(frames, windows, withSlow, 100, 150);
+            T("engine rows: hook-slow in that frame makes it ours (not GC-only): no cost frame, the GC frame (2a) INCOMPLETE", b.CostMs < 0 && b.CostFrames == 0
+                && b.Verdicts.Any(v => v.Rule == "(2a)" && v.Outcome == Perf02Outcome.Incomplete), b.CostText);
+
+            // (3) beyond the windows: an engine-hold written at frame 401 for lock frame 400 attributes to 400 only.
+            var w3 = new List<Perf02Window>
+            {
+                new Perf02Window { Index = 0, Label = "Archer", Group = "stock", StartS = 0, WindowS = 10 },
+                new Perf02Window { Index = 1, Label = "Sentinel", Group = "units", StartS = 30, WindowS = 10 },
+            };
+            var f3 = new List<Perf02Frame>
+            {
+                new Perf02Frame { Frame = 401, Window = -1, DtMs = 240, SwMs = 245, UtcS = 20.5 },   // between windows: measured frame 400
+                new Perf02Frame { Frame = 402, Window = -1, DtMs = 200, SwMs = 200, UtcS = 20.8 },   // measured frame 401: no row of ours
+            };
+            var r3 = Perf02Gc.Evaluate(f3, w3, new List<Perf02PhaseRow> { Gc(5, 0.5), Row("ByzantineUnits", "engine-hold", 401, 230, "enters=1 lock_frame=400 max_wait_ms=0.1 max_hold_ms=230", 20.3) }, 100, 150);
+            var v400 = r3.Verdicts.FirstOrDefault(v => v.UnityFrame == 400);
+            T("engine rows: (3) FAILs a between-window frame over 150 ms whose engine-hold names it by lock_frame",
+                v400 != null && v400.OutsideByzantineWindows && v400.Rule == "(3)" && v400.Outcome == Perf02Outcome.Fail && v400.Detail.Contains("Units:engine-hold 230.0"), v400?.ToString() ?? string.Join("; ", r3.Verdicts));
+            T("engine rows: the row's write frame (401) is not attributed: that frame is only reported", !r3.Verdicts.Any(v => v.UnityFrame == 401) && r3.Reported.Any(l => l.Contains("401")), string.Join(" | ", r3.Reported));
+
+            // The A/B MEASURE: totals and maxima of wait vs hold, per Byzantine window, hook-slow rows.
+            var rows = new List<Perf02PhaseRow>
+            {
+                Row("ByzantineUnits", "engine-wait", 11, 240, "enters=3 lock_frame=10 max_wait_ms=238.5 max_hold_ms=0.3", 12),
+                Row("ByzantineUnits", "engine-hold", 11, 2.5, "enters=3 lock_frame=10 max_wait_ms=238.5 max_hold_ms=1.2", 12),
+                Row("ByzantinePreview", "engine-wait", 21, 9, "enters=1 lock_frame=20 max_wait_ms=9 max_hold_ms=0.1", 15),
+                Row("ByzantineUnits", "engine-hold", 31, 6, "enters=1 lock_frame=30 max_wait_ms=0 max_hold_ms=6", 3),   // stock window: totals only
+                slow,
+            };
+            var s = Perf02Gc.EngineSummary(rows, windows);
+            T("engine summary: wait 249.0 ms in 2 frames (max 240 at frame 10, single 238.5) vs hold 8.5 ms in 2 frames",
+                s.Present && s.Wait.Rows == 2 && s.Wait.TotalMs == 249 && s.Wait.MaxMs == 240 && s.Wait.MaxFrame == 10 && s.Wait.MaxSingleMs == 238.5 && s.Hold.Rows == 2 && s.Hold.TotalMs == 8.5 && s.Hold.MaxSingleMs == 6, s.Text());
+            T("engine summary: per Byzantine window maxima (stock windows excluded), every hook-slow row",
+                s.Windows.Count == 1 && s.Windows[0].Index == 1 && s.Windows[0].MaxWaitMs == 240 && s.Windows[0].MaxHoldMs == 2.5 && s.Windows[0].WaitMs == 249 && s.HookSlow.Count == 1 && s.HookSlow[0].StartsWith("frame 205 61.2 ms select_ms=50.1"), s.Text());
+            T("engine summary: the MEASURE text gives both stages, the wait share, windows and hook-slow count",
+                s.Text().StartsWith("engine-wait: 249.0 ms in 2 frames, max 240.0 ms (frame 10, Units), largest single wait 238.5 ms [Preview 9.0 ms in 1 frames (max 9.0); Units 240.0 ms in 1 frames (max 240.0)] | engine-hold: 8.5 ms in 2 frames")
+                && s.Text().Contains("; wait 97% of wait+hold; Byzantine windows with engine-lock rows: 1 (largest: #1 Sentinel wait max 240.0 hold max 2.5); hook-slow rows: 1"), s.Text());
+            var none = Perf02Gc.EngineSummary(new List<Perf02PhaseRow> { Gc(5, 1), Work(4, 3) }, windows);
+            T("engine summary: runs before Units 0.1.77.8 say the rows are absent", !none.Present && none.Text().StartsWith("engine-lock rows absent"), none.Text());
         }
 
         // The S1 tab-click baseline (0.1.23, measurement only): Perf02Gc.MeasureClick on the reference frame and on each field.

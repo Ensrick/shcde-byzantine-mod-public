@@ -119,6 +119,28 @@ runs of the committed harness. No decoder/GPU/pixel/performance claim follows.
 See the [0.1.1 changelog](../../runtime/selftest/CHANGELOG.md) for exact private
 qualification evidence and its desktop/stub boundaries.
 
+## Cold-run measurement (2026-12-03; proposal `runtime/units/recipes/0.1.77.8-cold/README.md` section 4)
+
+- **Deterministic slow reads, `-S1ColdReadDelayMs N` (default 0, off; 1-2000, batch S1 only).** The runner sets
+  `BYZ_SELFTEST_READ_DELAY_MS=N` in the game child's environment only (the parent and the user environment are
+  unchanged); without the option it removes any inherited value. Other scenarios, G0 and `-Recover` refuse it; it
+  survives detach forwarding. The Byzantine page loader (Units/Preview, startup-perf's side) honours it only under
+  the MamelukVoiceTest self-test gate (batch mode, `BYZ_SELFTEST_RUN`, `-byz-run` with that id, `-byz-scenario`,
+  `-byz-selftest`), sleeps N ms before every page-file read on whichever thread reads, and writes one
+  `event=read-delay delay_ms=N gate=on|off|invalid` row per plugin. The runner reports that row as a NOTE in
+  overall.txt ("acknowledged by ..." or "NOT acknowledged ..., so this run had no added read delay"); a `gate=on` row
+  in a run that requested no delay FAILs (`No page read delay without -S1ColdReadDelayMs`). It tests that slow
+  reads never block the Unity thread; it does not reproduce the game's own cold behaviour.
+- **Cold/warm label (S1 and S5, every run).** Before its before-state hash, the runner records system uptime
+  (`Win32_OperatingSystem.LastBootUpTime`), the NTFS last-access setting (`NtfsDisableLastAccessUpdate`) and, per
+  `BepInEx/plugins/Byzantine*` folder, the page files' (`*.dds`) count, size and newest last-access time, metadata
+  only (`page-cache-state.json`, a NOTE `page cache before the run: ...` in overall.txt). NTFS stores a newer last
+  access only when it is more than an hour after the stored one, so a stored age A means no page read for at least
+  A - 60 min. Labels: `cold` (no page read since boot), `idle` (stored age over 60 min), `warm`, `unknown` (updates
+  off, unreadable, or no page files). The before-state hash then reads every file under `BepInEx/plugins` (about 6.9
+  GiB, the pages included) a few seconds before the launch, so the label describes the system before the run, not
+  the page files' cache state at the game's first read.
+
 ## Verdict
 
 `result.txt` and `overall.txt` start with **PASS**, **FAIL** or **INCOMPLETE**. FAIL: any FAIL check. INCOMPLETE:
@@ -188,7 +210,12 @@ Known issues: an Error/Fatal record listed in committed `known_issues.json` (ord
     reported (`topic=perf02-frame-reported`), not counted. (2b) as amended (c1bc06060, 0.1.22; the collector-mode row
     of run-20261127-172740 showed `incremental=true`): only blocking collections count, a GC row matched to a long-frame
     record (over 50 ms), in that record's window; the all-collection rates are reported for reference. Units 0.1.77.7's
-    `tab-click` and `tab-native` rows are work rows. Inputs: every long frame (each record carries
+    `tab-click` and `tab-native` rows are work rows. Since 0.1.25 Units 0.1.77.8 / Preview 0.1.18.8 `engine-wait` and
+    `engine-hold` (matched by `lock_frame=`) and `hook-slow` (by `frame=`) are work rows too, for (3) and attribution;
+    only `hook-slow` disqualifies a GC-only frame (a collection's pause inflates lock waits and holds). MEASURE
+    `S1 PERF-02 engine lock (engine-wait vs engine-hold)` reports per run both stages' totals and maxima, per
+    Byzantine window the largest rows and every hook-slow row (`topic=perf02-engine`, `perf02-engine-window`,
+    `perf02-hook-slow`). Inputs: every long frame (each record carries
     `unity_frame`, Time.frameCount, which the ByzantineUnits/ByzantinePreview `event=frame-phase` rows are matched by:
     a `stage=gc` row of frame F reports collections during frame F-1, the record taken at F), every placement window
     (a GC row's window by its utc inside `[start_utc, start_utc + window_s]`) and the frame-phase rows of the

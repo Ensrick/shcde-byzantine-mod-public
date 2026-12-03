@@ -1,5 +1,24 @@
 # Selftest changelog
 
+## 0.1.25 S1 PERF-02: Units 0.1.77.8 engine-lock and slow-paint rows; runner cold-run options (2026-12-03)
+
+- Lead and startup-perf (record `runtime/units/recipes/0.1.77.8-cold/README.md`): `engine-wait` and `engine-hold` (the
+  Unity thread's per-frame wait for and hold of EngineInterface.threadLock, written at the next FrameBegin and matched
+  by their `lock_frame=`) and `hook-slow` (a Units paint of 50 ms or more, by `frame=`) are our work for rule (3) and
+  attribution. Only `hook-slow` disqualifies a GC frame from GC-only: a full collection stops every managed thread, so
+  a lock wait or hold spanning it is inflated by the pause; such a frame is named "(GC-only: engine-lock rows only)".
+  The accepted rule is unchanged; runs without these rows give the same verdicts.
+- MEASURE `S1 PERF-02 engine lock (engine-wait vs engine-hold)`: per run the totals, frame counts and maxima of both
+  stages per plugin, the largest single wait and hold, the wait share, per Byzantine window the largest rows, and the
+  hook-slow count; BZSTAT `topic=perf02-engine`, `perf02-engine-window` per window, `perf02-hook-slow` per row. Rows
+  exist only at 2 ms or more per frame, so totals are lower bounds. Measurement only.
+- Runner (tools/selftest, same update): `-S1ColdReadDelayMs N` (1-2000, batch S1 only) sets
+  `BYZ_SELFTEST_READ_DELAY_MS` for the game child only, with the loader's `event=read-delay` acknowledgement as a NOTE
+  (a gate=on row without a request FAILs); S1/S5 record system uptime and the Byzantine page files' last-access age
+  before the before-state hash (`page-cache-state.json`, NOTE in overall.txt). See tools/selftest/README.md.
+- GuardTests 1355 -> 1366 (engine rows: parse, lock_frame attribution, GC-only kept with engine rows only and lost
+  with hook-slow, (3) beyond the windows, the summary); test_runner_lib 250 -> 269.
+
 ## Unreleased: reviewed S4 SE 2.15 cohort (2026-12-01)
 
 - Add exact official SE 2.15.0 / RedBird 1.6 / KillSwitch-preloader diagnostic admission while retaining the original 2.14.6 tuple. Mixed or unknown provider hashes/MVIDs refuse. Translate only audited SE tokens; keep full declared-member, loaded/disk, empty-Patch, managed serialization, native and live-owner checks.
