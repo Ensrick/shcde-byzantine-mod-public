@@ -19,7 +19,6 @@ namespace StrongholdStaticPreview
         private readonly IDisposable registration;
         private readonly Func<BuildingUIContext, string, object> loadIcon;
         private ToggleButton[] portraits;
-        private Button[] hitboxes;
         private TextBlock details, peasants;
         private int selectedId, hovered = -1;
         private uint selectedGlobal;
@@ -69,7 +68,7 @@ namespace StrongholdStaticPreview
                 ?? throw new InvalidOperationException("Native barracks portrait resource is missing.");
             int slots = GarrisonRecruitment.Entries.Length;
             if (slots != 8) throw new InvalidOperationException("The Imperial Garrison requires eight recruitment slots.");
-            portraits = new ToggleButton[slots]; hitboxes = new Button[slots];
+            portraits = new ToggleButton[slots];
             for (int i = 0; i < slots; i++)
             {
                 GarrisonRecruitment.Entry entry = GarrisonRecruitment.Entries[i];
@@ -89,32 +88,33 @@ namespace StrongholdStaticPreview
                 var button = new Button {
                     Name = "ByzantineRecruit_" + i, Width = SlotWidth, Height = 120,
                     HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
-                    Margin = new Thickness(left, 0, 0, 47), IsHitTestVisible = true,
-                    ToolTip = entry.Label + " — " + entry.Gold + " gold; " + DescribeGoods(entry)
+                    Margin = new Thickness(left, 0, 0, 47), IsHitTestVisible = true
                 };
                 foreach (UIElement child in template.Children)
                     if (child is Button nativeButton) { button.Style = nativeButton.Style; break; }
                 int index = i;
-                button.Click += (sender, args) => Recruit(index);
-                button.MouseEnter += (sender, args) => { hovered = index; UpdateDetails(); };
-                button.MouseLeave += (sender, args) => { if (hovered == index) hovered = -1; UpdateDetails(); };
-                hitboxes[i] = button; root.Children.Add(button);
-                root.Children.Add(new TextBlock {
-                    Name = "GarrisonName_" + i, Text = entry.Label.Replace(" ", "\n"), FontSize = 10,
-                    Width = SlotWidth, Height = 28, Margin = new Thickness(left, 140, 0, 0), TextAlignment = TextAlignment.Center,
-                    HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-                    Foreground = context.HUD.RefTroopNameText.Foreground, IsHitTestVisible = false
-                });
-                root.Children.Add(new TextBlock {
-                    Name = "GarrisonPrice_" + i, Text = entry.Gold + " gold", FontSize = 11,
-                    Width = SlotWidth, Height = 16, Margin = new Thickness(left, 172, 0, 0), TextAlignment = TextAlignment.Center,
-                    HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-                    Foreground = context.HUD.RefTroopNameText.Foreground, IsHitTestVisible = false
-                });
+                button.Click += (sender, args) =>
+                {
+                    if (OwnsAttachedPanel(root)) Recruit(index);
+                };
+                button.MouseEnter += (sender, args) =>
+                {
+                    if (!OwnsAttachedPanel(root)) return;
+                    hovered = index;
+                    UpdateDetails();
+                };
+                button.MouseLeave += (sender, args) =>
+                {
+                    if (!OwnsAttachedPanel(root) || hovered != index) return;
+                    hovered = -1;
+                    UpdateDetails();
+                };
+                // Keep unavailable offers hoverable. Recruit separately checks the displayed availability.
+                root.Children.Add(button);
             }
             TextBlock nativeDetails = context.HUD.RefTroopHelpText;
             details = new TextBlock {
-                Name = "GarrisonDetails", Text = "Imperial Garrison — select a troop", FontSize = 14, Width = 210, Height = 105,
+                Name = "GarrisonDetails", Visibility = Visibility.Hidden, FontSize = 14, Width = 210, Height = 105,
                 Foreground = nativeDetails.Foreground, Background = nativeDetails.Background,
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
                 Margin = new Thickness(574, 60, 0, 0), Padding = nativeDetails.Padding,
@@ -157,17 +157,20 @@ namespace StrongholdStaticPreview
 
         private void Refresh(BuildingUIContext context, FrameworkElement root)
         {
-            if (selectedGlobal != context.GlobalId) { hovered = -1; lastTrace = null; }
+            if (selectedGlobal != context.GlobalId)
+            {
+                hovered = -1;
+                lastTrace = null;
+                UpdateDetails();
+            }
             selectedId = context.BuildingId; selectedGlobal = context.GlobalId;
             string status = "selected=" + selectedId + "/" + selectedGlobal + " owner=" + context.OwnerPlayerId + " enabled=";
-            for (int i = 0; i < hitboxes.Length; i++)
+            for (int i = 0; i < portraits.Length; i++)
             {
                 bool enabled = recruitment.CanRecruit(selectedId, GarrisonRecruitment.Entries[i].Key);
                 portraits[i].IsEnabled = enabled; portraits[i].IsChecked = hovered == i;
-                hitboxes[i].IsEnabled = enabled;
                 status += enabled ? "1" : "0";
             }
-            UpdateDetails();
             peasants.Text = "Available peasants: " + context.ViewModel.AvailablePeasantText;
             status += " medium=" + MediumArmorBridge.Stock(context.OwnerPlayerId) +
                 " swords=" + GamePlayerManagerAPI.Instance.GetGoodAmount(context.OwnerPlayerId, eGoods.STORED_SWORDS) +
@@ -175,19 +178,23 @@ namespace StrongholdStaticPreview
             if (status != lastTrace) { lastTrace = status; log.LogInfo("Garrison native UI refresh: " + status); }
         }
 
+        // A HUD replacement can leave old controls with event handlers until they are collected.
+        // Resolve hover and clicks against the attached root that owns the current details.
+        private bool OwnsAttachedPanel(Grid root) =>
+            !disposed && root.Parent != null && ReferenceEquals(details?.Parent, root);
+
         private void UpdateDetails()
         {
             if (details == null) return;
             if (hovered < 0)
             {
-                int owner = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
-                int armor = MediumArmorBridge.Stock(owner);
-                details.Text = "Imperial Garrison — select a troop\nMedium armour: " + (armor < 0 ? "unavailable" : armor.ToString()) +
-                    "\nSwords: " + GamePlayerManagerAPI.Instance.GetGoodAmount(owner, eGoods.STORED_SWORDS);
+                details.Visibility = Visibility.Hidden;
+                details.Text = string.Empty;
                 return;
             }
             GarrisonRecruitment.Entry entry = GarrisonRecruitment.Entries[hovered];
             details.Text = entry.Label + " — " + entry.Gold + " gold; " + DescribeGoods(entry);
+            details.Visibility = Visibility.Visible;
         }
 
         private unsafe void Recruit(int index)
@@ -195,7 +202,7 @@ namespace StrongholdStaticPreview
             GarrisonRecruitment.Entry entry = GarrisonRecruitment.Entries[index];
             lock (GameSimulationAPI.SyncRoot)
             {
-                if (disposed || MainViewModel.Instance?.Show_HUD_Building != true ||
+                if (disposed || !portraits[index].IsEnabled || MainViewModel.Instance?.Show_HUD_Building != true ||
                     GameData.Instance?.lastGameState?.in_structure != selectedId || GameData.Instance.app_sub_mode != 1 ||
                     !isGarrison(selectedId) || !GameBuildingManagerAPI.Instance.TryGetBuildingById(selectedId, out GameBuilding* building) ||
                     building == null || building->r_GlobalId != selectedGlobal) return;
