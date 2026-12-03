@@ -828,6 +828,9 @@ namespace ByzantineSelfTest
     internal sealed class S5Conservation
     {
         public int Before, After, Missing, Extra, Changed, Unexplained = -1;
+        public int DuplicateRecordsBefore { get; private set; }
+        public int DuplicateRecordsAfter { get; private set; }
+        public bool CanCompareIdentities => DuplicateRecordsBefore == 0 && DuplicateRecordsAfter == 0;
         public S5ConservationVerdict Verdict;
         public List<string> Examples = new List<string>();
         /// <summary>Per named reason, the differences an observed event explains (classified comparison only).</summary>
@@ -846,10 +849,11 @@ namespace ByzantineSelfTest
             Func<S5UnitKey, string> explainExtra, Func<S5UnitKey, S5UnitKey, string> explainChanged)
         {
             var c = new S5Conservation { Before = before.Count, After = after.Count, Unexplained = 0 };
-            var b = new Dictionary<uint, S5UnitKey>();
+            var b = new Dictionary<uint, S5UnitKey>(before.Count);
             foreach (var k in before) b[k.Global] = k;
-            var a = new Dictionary<uint, S5UnitKey>();
+            var a = new Dictionary<uint, S5UnitKey>(after.Count);
             foreach (var k in after) a[k.Global] = k;
+            if (c.RecordAmbiguousKeys(b.Count, a.Count)) return c;
             void Note(string reason, string text)
             {
                 if (reason == null) { c.Unexplained++; if (c.Examples.Count < 10) c.Examples.Add(text); return; }
@@ -875,10 +879,11 @@ namespace ByzantineSelfTest
         public static S5Conservation Compare(IList<S5UnitKey> before, IList<S5UnitKey> after, int deathsBetween)
         {
             var c = new S5Conservation { Before = before.Count, After = after.Count };
-            var b = new Dictionary<uint, S5UnitKey>();
+            var b = new Dictionary<uint, S5UnitKey>(before.Count);
             foreach (var k in before) b[k.Global] = k;
-            var a = new Dictionary<uint, S5UnitKey>();
+            var a = new Dictionary<uint, S5UnitKey>(after.Count);
             foreach (var k in after) a[k.Global] = k;
+            if (c.RecordAmbiguousKeys(b.Count, a.Count)) return c;
             foreach (var kv in b)
             {
                 if (!a.TryGetValue(kv.Key, out S5UnitKey now)) { c.Missing++; if (c.Examples.Count < 10) c.Examples.Add($"missing global {kv.Key} owner {kv.Value.Owner} chimp {kv.Value.Chimp}"); }
@@ -893,10 +898,28 @@ namespace ByzantineSelfTest
             return c;
         }
 
+        // The snapshot counts include every live record. A dictionary with
+        // fewer keys means at least one global identity was repeated. In that
+        // case the overwritten values cannot support an identity comparison.
+        private bool RecordAmbiguousKeys(int distinctBefore, int distinctAfter)
+        {
+            DuplicateRecordsBefore = Before - distinctBefore;
+            DuplicateRecordsAfter = After - distinctAfter;
+            if (CanCompareIdentities) return false;
+            Verdict = S5ConservationVerdict.Mismatch;
+            Unexplained = -1;
+            Examples.Add($"duplicate global records beyond the first per ID (before save {DuplicateRecordsBefore}, after load {DuplicateRecordsAfter}); identity differences could not be compared");
+            return true;
+        }
+
         public S5Obj ToObj()
         {
-            var o = new S5Obj().Add("before", Before).Add("after", After).Add("missing", Missing).Add("extra", Extra)
-                .Add("changed", Changed).Add("verdict", Verdict.ToString()).Add("examples", Examples.Cast<object>().ToList());
+            var o = new S5Obj().Add("before", Before).Add("after", After);
+            if (CanCompareIdentities)
+                o.Add("missing", Missing).Add("extra", Extra).Add("changed", Changed);
+            o.Add("verdict", Verdict.ToString()).Add("examples", Examples.Cast<object>().ToList());
+            if (!CanCompareIdentities)
+                return o.Add("duplicate_global_records_before", DuplicateRecordsBefore).Add("duplicate_global_records_after", DuplicateRecordsAfter);
             if (Unexplained >= 0)
             {
                 var e = new S5Obj();

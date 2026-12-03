@@ -396,7 +396,7 @@ Every unmeasurable check is SKIP with its reason, never PASS. A missing installe
 
 `run_headless.ps1 -Scenario S5 -S5Opponents <1-7>`: an ordinary skirmish against N computer lords with staged military
 load. Plan: the committed `tools/selftest/s5_stress_plan.json` (schema `byz-s5-stress-plan/1`, copied to
-`<run>/s5-stress-plan.json`, its SHA-256 in every result). One run serves one opponent count; run it once each for 2, 4
+`<run>/s5-stress-plan.json`, its SHA-256 in every result). The copied bytes must match the plan the runner checked against the launch memory floors. One run serves one opponent count; run it once each for 2, 4
 and 7 opponents. Source: `runtime/selftest/src/ScenarioS5Stress.cs` (driver), `S5StressContract.cs` (pure rules,
 GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory fixes) and run-20261127-133339
 (harness 0.1.15, 2 opponents, all three steps, two exact save/load cycles, END INCOMPLETE 19 PASS / 0 FAIL). The
@@ -612,6 +612,19 @@ pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -WorkLogClaim "<claim text>" -Detach
 py -3 -I tools\selftest\summarize.py _work\selftest\run-<stamp>
 ```
+
+### Paid Imperial Garrison probe
+
+`-S5PaidRecruitment Purchase` opts into one native paid Imperial Garrison and one 250-gold Varangian at the stock 2,000-unit
+step on The Killing Plains. It requires batch S5, -S5ExtremeTroops, the committed role spec, and at least 1,800 actual military
+units at request and receipt. The harness uses the live placement and recruitment owners, compares the SDK reservation to
+the Garrison receipt, then reads the actual native carrier and both custom identity stores for the same living unit.
+
+`-S5PaidRecruitment Reload` additionally checks the same saved unit, origin and loadout through the 2,000-step stock save/load
+cycle. The runner hashes the committed spec copy and verifies the unique verdict against s5-paid-recruitment-result.json.
+Ordinary S5 does not opt into this purchase. The role requires the normal provenance, resource, private-desktop and restore gates.
+
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -S5MaxUnits 2000 -S5ExtremeTroops -S5PaidRecruitment Purchase -DryRun
 
 ## Evidence (`_work/selftest/run-<stamp>/`, git-ignored)
 

@@ -1,5 +1,22 @@
 # Selftest changelog
 
+## 0.1.30 Harness lines reconciled: main 0.1.27 plus Codex's 0.1.25-0.1.29 line (2026-12-03)
+
+- Version collision (Codex audit, 2026-12-03): harness versions 0.1.25-0.1.29 exist twice. On main, 0.1.25-0.1.27 are
+  the PERF-02/cold-run updates below (c0f20ff20, 1dba6134c, aec5401c2). On the local branch
+  codex/s5-0129-plan-admission-20261203 (head 2659ef1b8, base 057c0c73e), Codex built 0.1.25-0.1.29 with different
+  content: the opt-in paid S5 Garrison probe and its SE 2.15 provider tuple (ec9cfb4e6, b4d3cad42), presized S5
+  save/reload identity indexes (30b29df52), reused sorted S5 battle targets (fde65674d), refusal of ambiguous S5
+  save/reload identity comparisons with duplicate global records (fe8e2830d, fe0e5db18) and the S5 launch bound to the
+  admitted plan bytes (2659ef1b8). Codex's live S5 results on that line (First500 20/0/0, First2000 23/0/0 with
+  save/reload, Extreme Troops) were taken with those builds. A different 0.1.29 in a D: scratch repository (db7bef77,
+  5411469f7) and the .local commits 242bcf6, c843b47 and 2b7fa548 are not in this version (they wait for the
+  preservation import; anything taken from them gets 0.1.31 or higher).
+- 0.1.30 = main 0.1.27 plus all seven Codex commits, cherry-picked in order; the only conflict was the assembly version.
+  No harness build carries a number from either line again: the Codex headings below are marked "Codex line".
+  Default S1/S5 behaviour is main 0.1.27 plus Codex's S5 changes: the paid probe stays opt-in
+  (`-S5PaidRecruitment`, batch S5 with `-S5ExtremeTroops` and a committed spec only).
+
 ## 0.1.27 S1 PERF-02: rule (3) amendment with startup-perf's definition of our rows' time (2026-12-03)
 
 - startup-perf's exact definition (`runtime/units/recipes/0.1.77.9-engine-reads/README.md` "PERF-02 rule (3) amended",
@@ -58,6 +75,32 @@
 - Add exact official SE 2.15.0 / RedBird 1.6 / KillSwitch-preloader diagnostic admission while retaining the original 2.14.6 tuple. Mixed or unknown provider hashes/MVIDs refuse. Translate only audited SE tokens; keep full declared-member, loaded/disk, empty-Patch, managed serialization, native and live-owner checks.
 - Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
 - Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
+
+## Codex line 0.1.29 (branch codex/s5-0129-plan-admission-20261203, Codex; never built on main, number shared with main): S5 save and reload identity validation (2026-12-03)
+
+- Fail the identity check when either snapshot repeats a global unit ID. Report duplicate records before save and after load, and omit missing, extra, changed and unexplained counts when the snapshots cannot support a comparison.
+- Preserve the existing comparison for unique identities, including event explanations, and keep the ordinary and opt-in paid S5 routes. Offline GuardTests and save/load summary replay passed. Live save/load and near-cap validation remain pending.
+
+## Codex line 0.1.28 (branch codex/s5-0129-plan-admission-20261203, Codex; never built on main, number shared with main): S5 battle order preparation (2026-12-02)
+
+- Reuse the sorted live order list to prepare each owner group before the existing battle commands. The captured native slot order and next-opponent target selection are preserved.
+- Twelve paired managed two-wave fixtures preserved the selected targets and reduced setup allocations by 42 to 56 percent. The largest cases were synthetic and do not establish a live unit ceiling.
+
+## Codex line 0.1.27 (branch codex/s5-0129-plan-admission-20261203, Codex; never built on main, number shared with main): S5 save and reload identity comparison (2026-12-02)
+
+- Size the two unit identity dictionaries from the captured snapshot lengths. Existing verdicts, callback order, diagnostics and role admission remain the same.
+- The managed fixture preserved exact outputs and reduced per-comparison allocations by 56 to 70 percent across 500 to 10,000 synthetic records.
+
+## Codex line 0.1.26 (branch codex/s5-0129-plan-admission-20261203, Codex; never built on main, number shared with main): S5 paid recruitment provider compatibility (2026-12-02)
+
+- Admit the exact reviewed Script Extender 2.14.6 and official 2.15.0 provider cohorts for the opt-in S5 paid Garrison probe. The binder checks the loaded provider identities, paired RedBird and KillSwitch identities, and R3. Mixed or unknown assemblies fail before placement or purchase.
+- The offline cohort checks and the staged 2.15.0 harness compile passed. The normal stock S5 route, paid role requirements and resource limits retain their existing behavior. Live purchase and reload verification remain pending.
+
+## Codex line 0.1.25 (branch codex/s5-0129-plan-admission-20261203, Codex; never built on main, number shared with main): S5 paid Garrison recruitment probe (2026-12-02)
+
+- Add an explicit batch S5 probe for one normally paid Imperial Garrison and one gold-only Varangian at the stock 2,000-unit step. Verify current pressure, the native 250-gold receipt, and both custom identity stores. An optional stock save/load cycle checks the same unit, origin and loadout.
+- Bind the exact installed Garrison, SDK, Units and game cohort. A mismatched owner, missing provider or footprint, ambiguous receipt, or failed identity read fails the requested probe. Ordinary S5 retains its stock route.
+- The private net481 build and offline C: Steam ABI checks passed. Live placement, purchase, conversion and reload remain pending.
 
 ## 0.1.24 S5 move check: the direct-route probe pooled across steps (2026-11-28)
 

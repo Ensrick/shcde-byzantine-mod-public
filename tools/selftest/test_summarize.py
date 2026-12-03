@@ -183,6 +183,21 @@ def s5_section(run, check):
     check('S5 save/load line with the pause gap', '- save/load after step 500: run save 812.5 ms 4100000 bytes, load 6400.0 ms; OnTick gap across the pause 2839.3 ms; identities Exact (missing 0, extra 0, changed 0)' in text)
     check('S5 harness account line', '- harness units at the end: 3570 spawned, 3400 alive, 120 deleted after a melee kill, 49 after a projectile kill, 1 without a kill event, 0 gone without a delete event' in text)
     check('S5 run peaks', 'run peaks: job commit 14.2 GiB (job cap 22.0 GiB), working set 7.9 GiB' in text)
+    # Both the current ambiguous record and an earlier diagnostic record with placeholder
+    # counts must leave missing, extra, changed and unexplained differences unreported.
+    data['save_load'].append({'after_step': 2000, 'status': 'failed', 'conservation': {
+        'verdict': 'Mismatch', 'duplicate_global_records_before': 2, 'duplicate_global_records_after': 1}})
+    data['save_load'].append({'after_step': 3000, 'status': 'failed', 'conservation': {
+        'verdict': 'Mismatch', 'duplicate_global_records_before': 0, 'duplicate_global_records_after': 3,
+        'missing': 0, 'extra': 0, 'changed': 0, 'unexplained': 3}})
+    (run / 's5-result.json').write_text(json.dumps(data), encoding='utf-8')
+    summarize.main([str(run)])
+    lines = (run / 'summary.md').read_text(encoding='utf-8').splitlines()
+    invalid = [line for line in lines if 'identities Mismatch' in line]
+    check('S5 ambiguous save/load reports duplicate records and no measured differences',
+          len(invalid) == 2 and 'before save 2, after load 1' in invalid[0] and 'before save 0, after load 3' in invalid[1]
+          and all('comparison unavailable' in line and not any(count in line for count in ('missing ', 'extra ', 'changed ', 'unexplained '))
+                  for line in invalid))
     (run / 's5-result.json').write_text(json.dumps(dict(data, schema='byz-s5-stress/0')), encoding='utf-8')
     summarize.main([str(run)])
     text = (run / 'summary.md').read_text(encoding='utf-8')

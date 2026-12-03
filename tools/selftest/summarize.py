@@ -393,14 +393,21 @@ def s5_lines(out, run):
             save = c.get('save') or {}
             load = c.get('load') or {}
             gap = '' if c.get('ontick_gap_ms') is None else '; OnTick gap across the pause %s ms' % c['ontick_gap_ms']
-            # 0.1.19+: every difference named by an observed event or state, or unexplained (a loss).
-            named = ''
-            if cons.get('unexplained') is not None:
-                reasons = cons.get('explained') or {}
-                named = '; unexplained %s%s' % (cons['unexplained'], ''.join('; %s %s' % (n, r) for r, n in sorted(reasons.items())))
-            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms%s; identities %s (missing %s, extra %s, changed %s%s)%s' % (
+            duplicates_before = cons.get('duplicate_global_records_before', 0)
+            duplicates_after = cons.get('duplicate_global_records_after', 0)
+            if duplicates_before or duplicates_after:
+                identities = 'duplicate global records beyond the first per ID (before save %s, after load %s); comparison unavailable' % (
+                    duplicates_before, duplicates_after)
+            else:
+                # 0.1.19+: every measured difference is named by an observed event or state, or unexplained (a loss).
+                named = ''
+                if cons.get('unexplained') is not None:
+                    reasons = cons.get('explained') or {}
+                    named = '; unexplained %s%s' % (cons['unexplained'], ''.join('; %s %s' % (n, r) for r, n in sorted(reasons.items())))
+                identities = 'missing %s, extra %s, changed %s%s' % (cons.get('missing', '-'), cons.get('extra', '-'), cons.get('changed', '-'), named)
+            w('- save/load after step %s: %s save %s ms %s bytes, load %s ms%s; identities %s (%s)%s' % (
                 c.get('after_step'), c.get('status', 'run'), save.get('ms', '-'), save.get('bytes', '-'), load.get('ms', '-'), gap, cons.get('verdict', '-'),
-                cons.get('missing', '-'), cons.get('extra', '-'), cons.get('changed', '-'), named, '; ' + c['reason'] if c.get('reason') else ''))
+                identities, '; ' + c['reason'] if c.get('reason') else ''))
     acct = data.get('harness_account')
     if acct:
         w('')
