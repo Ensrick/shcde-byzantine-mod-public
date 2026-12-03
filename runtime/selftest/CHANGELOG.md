@@ -1,5 +1,23 @@
 # Selftest changelog
 
+## 0.1.27 S1 PERF-02: rule (3) amendment with startup-perf's definition of our rows' time (2026-12-03)
+
+- startup-perf's exact definition (`runtime/units/recipes/0.1.77.9-engine-reads/README.md` "PERF-02 rule (3) amended",
+  reference dry run commit 97bfbbfb) replaces 0.1.26's literal sum of every row: our rows' time in a frame is the
+  top-level Units/Preview phases (driver-panel, driver-refresh, driver-late, driver-menu, tab-click, place-call), plus
+  hook-covered (its `outside_ms` from Units 0.1.77.9 / Preview 0.1.18.10 when present, else all of it, an upper
+  bound), plus the `parent_id=0` art rows of CataphractTest and IconBearerController; not engine-wait/hold,
+  alloc-frame, nested phases (place-native, tab-native) or other art rows, which lie inside those. Which rows make a
+  frame hold "our rows" is unchanged. Byzantine placement-window frames stay as before (lead, 2026-12-03); their
+  our-rows time is recorded (`OurMs`) for reference. Art rows' `parent_id` and hook-covered `outside_ms` are parsed.
+- Vectors reproduced (fixtures regenerated with art `parent_id`; new perf02-gc-155841.json): run-20261203-165549
+  frame 5779 reported (6.3 ms ours, 167.7 without; GC rule PASS). run-20261203-155841: #34 518.3 ms ours 1025.9, #37
+  248.3/490.6, #40 519.0/1029.1, #43 296.8/580.1, #46 290.0/571.7 FAIL (3); #42 FAIL (1); frame 6090 FAIL (3)
+  (472.6 ours); frame 5620 reported (5.3, 217.6 without); frame 6344 reported (none of ours); FAIL. Changed against
+  0.1.26: 163333 frame 5641 our rows 34.9 ms (was 67.9; 143.9 without), still FAIL (3); 165549 frame 5779 6.3 ms
+  (was 12.5), still reported; a frame whose only rows are engine-wait/hold or non-phaseless art rows is now reported.
+- GuardTests 1379 -> 1390.
+
 ## 0.1.26 S1 PERF-02: rule (3) beyond the windows counts only frames our rows push over (2026-12-03)
 
 - Lead amendment after run-20261203-165549, whose only FAIL was frame 5779 (the stock Bedouin tab click between

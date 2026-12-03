@@ -1590,13 +1590,13 @@
 "BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-11-27T22:35:36.5126327Z event=frame-phase stage=driver-refresh frame=12536 elapsed_ms=3.1113 alloc_bytes=131072"
 ],
 "art_rows":[
-"plugin=ByzantineTeamHeraldry utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=capture elapsed_ms=0.0392",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7415706Z event=art-phase stage=prefetch-take elapsed_ms=0.0007",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7415706Z event=art-phase stage=upload_call elapsed_ms=10.3912",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7415706Z event=art-phase stage=upload elapsed_ms=10.4206",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=keep elapsed_ms=0.0005",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=context elapsed_ms=0.0087",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=capture elapsed_ms=0.1179",
-"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7395723Z event=art-phase stage=first-use-step elapsed_ms=12.0406"
+"plugin=ByzantineTeamHeraldry utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=capture parent_id=0 elapsed_ms=0.0392",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7415706Z event=art-phase stage=prefetch-take parent_id=278 elapsed_ms=0.0007",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7415706Z event=art-phase stage=upload_call parent_id=280 elapsed_ms=10.3912",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7415706Z event=art-phase stage=upload parent_id=278 elapsed_ms=10.4206",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=keep parent_id=278 elapsed_ms=0.0005",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=context parent_id=278 elapsed_ms=0.0087",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7521250Z event=art-phase stage=capture parent_id=278 elapsed_ms=0.1179",
+"plugin=ByzantineUnits utc=2026-11-27T22:35:07.7395723Z event=art-phase stage=first-use-step parent_id=0 elapsed_ms=12.0406"
 ]
 }

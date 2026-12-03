@@ -25,6 +25,7 @@ namespace ByzantineSelfTest.GuardTests
             Run163333();
             Run172740();
             Run165549();
+            Run155841();
             Branches();
             TabClicks();
             EngineRows();
@@ -132,7 +133,7 @@ namespace ByzantineSelfTest.GuardTests
                 v5641 != null && v5641.UnityFrame == 5641 && v5641.Label == "between windows" && Math.Abs(v5641.Ms - 178.8) < 0.05 && v5641.Outcome == Perf02Outcome.Fail && v5641.Rule == "(3)"
                 && v5641.Detail.Contains("our rows: Preview:driver-menu 4.5, Units:driver-refresh 30.4, TeamHeraldry:capture, Units:capture, Units:context, Units:first-use-step"), v5641?.ToString() ?? "missing");   // the dry run prints the first six
             T("163333 (amended (3)): frame 5641 stays counted, our rows push it over 150 ms", v5641 != null && v5641.Detail.EndsWith("ms without them; our rows push it over 150 ms)")
-                && v5641.Detail.Contains("(our rows 67.9 ms, 110.8 ms without them"), v5641?.Detail ?? "missing");
+                && v5641.Detail.Contains("(our rows 34.9 ms, 143.9 ms without them") && Math.Abs(v5641.OurMs - 34.9) < 0.05, v5641?.Detail ?? "missing");   // driver-menu 4.5 + driver-refresh 30.4
             T("163333: #42 and frame 5641 judged, outcome FAIL", r.Verdicts.Count == 2 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
             T("163333: the reference's (2b) line is reproduced", r.RateText == "(2b) Byzantine windows 5 blocking collections in 23.5 s = 0.213/s (5/39 windows); stock 0 in 18.1 s = 0.000/s, floored 0.055/s (0/30 windows): ratio 3.85, limit 2 -> FAIL", r.RateText);
         }
@@ -200,8 +201,9 @@ namespace ByzantineSelfTest.GuardTests
             };
             var r3 = Perf02Gc.Evaluate(f3, w3, new List<Perf02PhaseRow> { Gc(5, 0.5), Row("ByzantineUnits", "engine-hold", 401, 230, "enters=1 lock_frame=400 max_wait_ms=0.1 max_hold_ms=230", 20.3) }, 100, 150);
             var v400 = r3.Verdicts.FirstOrDefault(v => v.UnityFrame == 400);
-            T("engine rows: (3) FAILs a between-window frame over 150 ms whose engine-hold names it by lock_frame",
-                v400 != null && v400.OutsideByzantineWindows && v400.Rule == "(3)" && v400.Outcome == Perf02Outcome.Fail && v400.Detail.Contains("Units:engine-hold 230.0"), v400?.ToString() ?? string.Join("; ", r3.Verdicts));
+            T("engine rows: an engine-hold names frame 400 by lock_frame (it holds our rows) but is not our time (amended (3)): reported",
+                v400 == null && r3.Reported.Any(l => l.StartsWith("frame 400 between windows 245.0 ms: reported, not counted (our rows 0.0 ms, 245.0 ms without them") && l.EndsWith("): Units:engine-hold 230.0")),
+                string.Join(" | ", r3.Reported));
             T("engine rows: the row's write frame (401) is not attributed: that frame is only reported", !r3.Verdicts.Any(v => v.UnityFrame == 401) && r3.Reported.Any(l => l.Contains("401")), string.Join(" | ", r3.Reported));
 
             // The A/B MEASURE: totals and maxima of wait vs hold, per Byzantine window, hook-slow rows.
@@ -273,14 +275,33 @@ namespace ByzantineSelfTest.GuardTests
             T("tab-click synthetic: a differing pre-state and the post-state are named", b.Describe().Contains("; PRE-STATE DIFFERS: MEMode 1, SubMode 50; after: MEMode 1, SubMode 51"), b.Describe());
         }
 
+        // run-20261203-155841 (the cold run, Units 0.1.77.7): startup-perf's vector for the (3) amendment (gc-acceptance-155841.txt).
+        private static void Run155841()
+        {
+            var (frames, windows, rows, _, arts) = Load("perf02-gc-155841.json");
+            var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150, arts);
+            string Win(int i) { var v = r.Verdicts.FirstOrDefault(x => x.Window == i && !x.OutsideByzantineWindows); return v == null ? "missing" : string.Format(CultureInfo.InvariantCulture, "{0} {1} {2:0.0} ours {3:0.0}", v.Rule, v.Outcome, v.Ms, v.OurMs); }
+            T("155841: the five window stalls FAIL (3) with our rows as in the dry run (#34 1025.9, #37 490.6, #40 1029.1, #43 580.1, #46 571.7)",
+                Win(34) == "(3) Fail 518.3 ours 1025.9" && Win(37) == "(3) Fail 248.3 ours 490.6" && Win(40) == "(3) Fail 519.0 ours 1029.1" && Win(43) == "(3) Fail 296.8 ours 580.1" && Win(46) == "(3) Fail 290.0 ours 571.7",
+                string.Join(" | ", new[] { 34, 37, 40, 43, 46 }.Select(Win)));
+            T("155841: #42 Sentinel 126.1 ms FAIL (1)", Win(42) == "(1) Fail 126.1 ours -1.0", Win(42));
+            var v6090 = r.Verdicts.FirstOrDefault(v => v.OutsideByzantineWindows && v.UnityFrame == 6090);
+            T("155841: frame 6090 between windows 475.7 ms stays counted (Preview driver-refresh 472.6 ms)", v6090 != null && Math.Abs(v6090.Ms - 475.7) < 0.05 && Math.Abs(v6090.OurMs - 472.6) < 0.05
+                && v6090.Detail.Contains("Preview:driver-refresh 472.6") && v6090.Detail.EndsWith("(our rows 472.6 ms, 3.0 ms without them; our rows push it over 150 ms)"), v6090?.Detail ?? "missing");
+            T("155841: frame 5620 (stock tab, 222.9 ms, our rows 5.3 ms) is reported, 217.6 ms without them",
+                r.Reported.Any(l => l.StartsWith("frame 5620 between windows 222.9 ms: reported, not counted (our rows 5.3 ms, 217.6 ms without them")), string.Join(" | ", r.Reported));
+            T("155841: frame 6344 (454.8 ms, none of our rows) is reported", r.Reported.Any(l => l == "frame 6344 between windows 454.8 ms: reported, not counted (none of our rows)"), string.Join(" | ", r.Reported));
+            T("155841: exactly those seven frames judged, outcome FAIL", r.Verdicts.Count == 7 && r.Outcome == Perf02Outcome.Fail, string.Join("; ", r.Verdicts));
+        }
+
         // run-20261203-165549 (harness 0.1.25, Units 0.1.77.8): its only judged frame was 5779, the stock Bedouin tab click.
         private static void Run165549()
         {
             var (frames, windows, rows, unitsRows, arts) = Load("perf02-gc-165549.json");
             var r = Perf02Gc.Evaluate(frames, windows, rows, 100, 150, arts);
             T("165549: collector-mode evidence present, engine-lock rows parsed", r.EvidencePresent && rows.Any(x => x.Stage == "engine-wait" && x.LockFrame >= 0), r.Evidence);
-            T("165549 (amended (3)): frame 5779 (stock tab click, 174.0 ms) is reported: our rows 12.5 ms, 161.4 ms without them",
-                r.Reported.Any(l => l == "frame 5779 between windows 174.0 ms: reported, not counted (our rows 12.5 ms, 161.4 ms without them: still over 150 ms without them, and under half of the frame): Units:hook-covered 6.3, Units:engine-wait 6.2"),
+            T("165549 (amended (3), startup-perf vector): frame 5779 (stock tab click, 174.0 ms) is reported: our rows 6.3 ms (hook-covered; engine-wait lies inside), 167.7 ms without them",
+                r.Reported.Any(l => l == "frame 5779 between windows 174.0 ms: reported, not counted (our rows 6.3 ms, 167.7 ms without them: still over 150 ms without them, and under half of the frame): Units:hook-covered 6.3, Units:engine-wait 6.2"),
                 string.Join(" | ", r.Reported));
             T("165549 (amended (3)): no frame judged, the GC rule PASSes", r.Verdicts.Count == 0 && r.Outcome == Perf02Outcome.Pass, string.Join("; ", r.Verdicts));
             T("165549: frame 5779 holds exactly the rows the run's own FAIL (3) named (Units:hook-covered 6.3, Units:engine-wait 6.2); 850 Units rows",
@@ -355,14 +376,14 @@ namespace ByzantineSelfTest.GuardTests
                 new Perf02Frame { Frame = 252 + 1000, Window = -1, DtMs = 140, SwMs = 140, UtcS = 22 }, // under the backstop -> ignored
             };
             var outsideRows = new List<Perf02PhaseRow> { Gc(101, 1), new Perf02PhaseRow { Plugin = "ByzantineUnits", Stage = "alloc-frame", Frame = 151, UtcS = 5, AllocBytes = 32813056 } };
-            var outsideArts = new List<Perf02ArtRow> { new Perf02ArtRow { Plugin = "ByzantineTeamHeraldry", Stage = "capture", UtcS = 19.9, ElapsedMs = 25 }, new Perf02ArtRow { Plugin = "ByzantineUnits", Stage = "capture", UtcS = 20.5, ElapsedMs = 90 } };
+            var outsideArts = new List<Perf02ArtRow> { new Perf02ArtRow { Plugin = "ByzantineCataphractTest", Stage = "first-use", UtcS = 19.9, ElapsedMs = 25, ParentId = 0 }, new Perf02ArtRow { Plugin = "ByzantineUnits", Stage = "capture", UtcS = 20.5, ElapsedMs = 90 } };
             var ob = Perf02Gc.Evaluate(outside, windows, outsideRows, 100, 150, outsideArts);
             var stockFrame = ob.Verdicts.FirstOrDefault(v => v.UnityFrame == 150);
             var betweenFrame = ob.Verdicts.FirstOrDefault(v => v.UnityFrame == 250);
             T("backstop (amended (3)): a stock-window frame with only our alloc-frame row (assigned to F-1, no time) is reported with both numbers", stockFrame == null
                 && ob.Reported.Contains("frame 150 window 0 (Archer, stock) 160.0 ms: reported, not counted (our rows 0.0 ms, 160.0 ms without them: still over 150 ms without them, and under half of the frame): Units:alloc-frame 31 MiB"), string.Join("; ", ob.Reported));
             T("backstop: a between-window frame FAILs (3) when its art row's time pushes it over (an art row outside its interval is not counted)", betweenFrame != null && betweenFrame.Label == "between windows"
-                && betweenFrame.Detail == "over 150 ms with our rows: TeamHeraldry:capture (our rows 25.0 ms, 145.0 ms without them; our rows push it over 150 ms)", betweenFrame?.ToString() ?? "missing");
+                && betweenFrame.Detail == "over 150 ms with our rows: CataphractTest:first-use (our rows 25.0 ms, 145.0 ms without them; our rows push it over 150 ms)", betweenFrame?.ToString() ?? "missing");
             T("backstop: a frame over 150 ms without our rows is reported, not counted", ob.Reported.Count == 2 && ob.Reported[1].StartsWith("frame 251 between windows 155.0 ms: reported, not counted (none of our rows)"), string.Join("; ", ob.Reported));
             T("backstop: frames after the placement phase or under 150 ms are ignored", ob.Verdicts.Count == 1 && ob.Outcome == Perf02Outcome.Fail, string.Join("; ", ob.Verdicts));
             // The amendment's two counting reasons and its evidence guard.
@@ -376,9 +397,33 @@ namespace ByzantineSelfTest.GuardTests
             var edge = Perf02Gc.Evaluate(new List<Perf02Frame> { Between(601, 160, 20) }, amendWin, new List<Perf02PhaseRow> { Gc(5, 1), Work(600, 10.1, "driver-menu") }, 100, 150);
             T("amended (3): 160 ms with 10.1 ms of ours is 149.9 without them: pushed over, counted", edge.Verdicts.Count == 1 && edge.Verdicts[0].Detail.Contains("our rows push it over 150 ms"), edge.Verdicts.FirstOrDefault()?.Detail ?? "");
             var untimed = Perf02Gc.Evaluate(new List<Perf02Frame> { Between(601, 300, 20) }, amendWin, new List<Perf02PhaseRow> { Gc(5, 1) },
-                100, 150, new List<Perf02ArtRow> { new Perf02ArtRow { Plugin = "ByzantineUnits", Stage = "upload", UtcS = 19.9 } });
+                100, 150, new List<Perf02ArtRow> { new Perf02ArtRow { Plugin = "ByzantineIconBearerController", Stage = "upload", UtcS = 19.9, ParentId = 0 } });
             T("amended (3): an art row without elapsed_ms keeps the frame counted (missing evidence never passes)", untimed.Verdicts.Count == 1
                 && untimed.Verdicts[0].Detail.EndsWith("(our rows 0.0 ms, 300.0 ms without them, 1 art row(s) without elapsed_ms; our rows' time is not fully known)"), untimed.Verdicts.FirstOrDefault()?.Detail ?? "");
+            // startup-perf's exact definition of our rows' time (97bfbbfb).
+            var top = new List<Perf02PhaseRow>
+            {
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=place-call frame=10 elapsed_ms=40 item=1 alloc_bytes=0"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=place-native frame=10 elapsed_ms=35 item=1 alloc_bytes=0"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantinePreview utc=2026-12-03T22:00:00Z event=frame-phase stage=hook-covered frame=11 elapsed_ms=20 paints=3 paint_frame=10 outside_ms=7.5"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=hook-covered frame=11 elapsed_ms=9 paints=2 paint_frame=10"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=engine-wait frame=11 elapsed_ms=30 enters=2 lock_frame=10 max_wait_ms=29 max_hold_ms=0.1"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=hook-slow frame=10 elapsed_ms=60 select_ms=50 ready_ms=- draw_ms=- standing_ms=- rest_ms=10 variant=x"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=tab-native frame=10 elapsed_ms=12 tab=byzantine"),
+                Perf02Gc.Parse("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=frame-phase stage=tab-click frame=10 elapsed_ms=15 tab=byzantine"),
+            };
+            var topArts = new List<Perf02ArtRow>
+            {
+                Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineCataphractTest utc=1970-01-01T00:00:01.5Z event=art-phase stage=first-use operation_id=9 parent_id=0 result=ok elapsed_ms=11"),
+                Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineCataphractTest utc=1970-01-01T00:00:01.5Z event=art-phase stage=upload operation_id=10 parent_id=9 result=ok elapsed_ms=10"),
+                Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=1970-01-01T00:00:01.5Z event=art-phase stage=first-use-step operation_id=3 parent_id=0 result=ok elapsed_ms=13"),
+                Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineIconBearerController utc=1970-01-01T00:00:03Z event=art-phase stage=draw operation_id=1 parent_id=0 result=ok elapsed_ms=50"),
+            };
+            double ourMs = Perf02Gc.OurMs(top.Where(x => x.WorkFrame == 10).ToList(), topArts, 1.0, 2.0, out int topUntimed);
+            T("our rows' time: top-level place-call 40 + tab-click 15 + hook-covered outside_ms 7.5 (Preview) + hook-covered 9 (no outside_ms) + CataphractTest top-level art 11 = 82.5",
+                Math.Abs(ourMs - 82.5) < 1e-9 && topUntimed == 0, ourMs.ToString(CultureInfo.InvariantCulture));
+            T("our rows' time leaves out nested phases (place-native, tab-native), engine-wait, hook-slow, nested and Units art rows, and rows outside the frame",
+                top.Count(x => x != null) == 8 && topArts.All(a => a != null) && topArts[1].ParentId == 9 && topArts[0].ParentId == 0 && top[2].OutsideMs == 7.5 && top[3].OutsideMs < 0);
             T("amended (3): art rows' elapsed_ms is parsed after the stage", Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=art-phase stage=upload_call asset=x operation_id=2 parent_id=1 result=ok elapsed_ms=24.6313 clock_valid=1").ElapsedMs == 24.6313
                 && Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=art-phase stage=capture").ElapsedMs < 0);
             var obNoEvidence = Perf02Gc.Evaluate(outside, windows, new List<Perf02PhaseRow>(), 100, 150, outsideArts);

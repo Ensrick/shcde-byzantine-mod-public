@@ -19,9 +19,15 @@
 //       rows is reported, not counted. Amended by the lead (2026-12-03, after run-20261203-165549 frame 5779, a stock
 //       tab click of 174.0 ms holding 12.5 ms of our rows): such a frame counts only when our rows' time pushes it over
 //       (frame time minus the sum of our rows' elapsed_ms is under the backstop) or our rows are at least half of the
-//       frame; otherwise it is reported with both numbers. The sum is literal (nested rows, e.g. an upload inside a
-//       first-use step, add up), so it can only overstate our share; an art row without elapsed_ms keeps the frame
-//       counted (missing evidence never passes). Byzantine placement-window frames are unchanged.
+//       frame; otherwise it is reported with both numbers. Our rows' time is startup-perf's exact definition
+//       (runtime/units/recipes/0.1.77.9-engine-reads/README.md "PERF-02 rule (3) amended", dry run commit 97bfbbfb):
+//       the top-level Units/Preview phases of the frame (driver-panel, driver-refresh, driver-late, driver-menu,
+//       tab-click, place-call), plus hook-covered (its outside_ms when the row has one, else all of it, an upper
+//       bound), plus the top-level (parent_id=0) art rows of CataphractTest and IconBearerController inside the frame;
+//       not engine-wait/hold, alloc-frame, nested phases (place-native, tab-native) or other art rows, which lie inside
+//       those. Such a top-level art row without elapsed_ms keeps the frame counted (missing evidence never passes).
+//       Which rows make a frame hold "our rows" is unchanged. Byzantine placement-window frames are unchanged (lead,
+//       2026-12-03): over 150 ms they FAIL (3) as before; their our-rows time is recorded for reference.
 //   The placement call (call_ms) and the stock-baseline rules stay in ScenarioS1.Perf02.
 //   Units 0.1.77.8 / Preview 0.1.18.8 rows (lead and startup-perf, 2026-12-03; record
 //   runtime/units/recipes/0.1.77.8-cold/README.md): engine-wait and engine-hold (the Unity thread's per-frame wait for
@@ -70,6 +76,7 @@ namespace ByzantineSelfTest
         public int Frame, PaintFrame = -1, LockFrame = -1, Enters = -1;
         public double ElapsedMs;
         public double MaxWaitMs = -1, MaxHoldMs = -1;   // engine-wait / engine-hold detail: the largest single wait and hold
+        public double OutsideMs = -1;                   // hook-covered outside_ms (Units 0.1.77.9 / Preview 0.1.18.10): paint time outside our phases
         public int Gen2;
         public long HeapBytes = -1, AllocBytes = -1;
         public bool EngineLock => Stage == "engine-wait" || Stage == "engine-hold";
@@ -84,6 +91,7 @@ namespace ByzantineSelfTest
         public string Plugin, Stage;
         public double UtcS;
         public double ElapsedMs = -1;   // its elapsed_ms (-1: the row carries none)
+        public int ParentId = -1;       // its parent_id (0: a top-level operation; -1: the row carries none)
         public string Name => Plugin.Replace("Byzantine", "") + ":" + Stage;
     }
 
@@ -172,6 +180,7 @@ namespace ByzantineSelfTest
         public int Window, UnityFrame;
         public string Label, Rule, Detail;
         public double Ms, AfterCostMs = -1;
+        public double OurMs = -1;   // (3) frames: our rows' time by the amendment's definition (-1: not computed)
         public Perf02Outcome Outcome;
         public bool OutsideByzantineWindows;   // amendment b5b5a5c5: a stock-window or between-window frame
         public override string ToString() => (OutsideByzantineWindows ? $"frame {UnityFrame} {Label} {Ms:0.0} ms" : $"#{Window} {Label} frame {Ms:0.0} ms")
@@ -227,6 +236,31 @@ namespace ByzantineSelfTest
         private static readonly Regex Alloc = new Regex(@"\balloc_bytes=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex LockFrameRx = new Regex(@"\block_frame=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex ArtElapsed = new Regex(@"\belapsed_ms=([0-9.]+)", RegexOptions.CultureInvariant);
+        private static readonly Regex ArtParent = new Regex(@"\bparent_id=(\d+)", RegexOptions.CultureInvariant);
+        private static readonly Regex OutsideRx = new Regex(@"\boutside_ms=([0-9.]+)", RegexOptions.CultureInvariant);
+        /// <summary>The top-level phases whose time is ours for the (3) amendment (nested place-native/tab-native lie inside).</summary>
+        public static readonly string[] TopStages = { "driver-panel", "driver-refresh", "driver-late", "driver-menu", "tab-click", "place-call" };
+        /// <summary>Plugins with no frame-phase rows whose top-level art rows are added to our time.</summary>
+        public static readonly string[] PhaselessArtPlugins = { "ByzantineCataphractTest", "ByzantineIconBearerController" };
+
+        /// <summary>
+        /// Our rows' time in one frame for the (3) amendment (startup-perf's definition, 97bfbbfb): top-level Units/Preview
+        /// phases plus hook-covered (outside_ms, else all of it) of its interval, plus the top-level art rows of the
+        /// phaseless plugins inside [start, end]. <paramref name="untimed"/> counts such art rows without elapsed_ms.
+        /// </summary>
+        public static double OurMs(IList<Perf02PhaseRow> intervalWork, IList<Perf02ArtRow> arts, double startUtc, double endUtc, out int untimed)
+        {
+            double sum = 0;
+            foreach (var o in intervalWork ?? new List<Perf02PhaseRow>())
+            {
+                if (o.Plugin != "ByzantineUnits" && o.Plugin != "ByzantinePreview") continue;
+                if (Array.IndexOf(TopStages, o.Stage) >= 0) sum += o.ElapsedMs;
+                else if (o.Stage == "hook-covered") sum += o.OutsideMs >= 0 ? o.OutsideMs : o.ElapsedMs;
+            }
+            var top = (arts ?? new List<Perf02ArtRow>()).Where(a => Array.IndexOf(PhaselessArtPlugins, a.Plugin) >= 0 && a.ParentId == 0 && startUtc <= a.UtcS && a.UtcS <= endUtc).ToList();
+            untimed = top.Count(a => a.ElapsedMs < 0);
+            return sum + top.Where(a => a.ElapsedMs >= 0).Sum(a => a.ElapsedMs);
+        }
         private static readonly Regex EntersRx = new Regex(@"\benters=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex MaxWaitRx = new Regex(@"\bmax_wait_ms=([0-9.]+)", RegexOptions.CultureInvariant);
         private static readonly Regex MaxHoldRx = new Regex(@"\bmax_hold_ms=([0-9.]+)", RegexOptions.CultureInvariant);
@@ -243,6 +277,8 @@ namespace ByzantineSelfTest
             var a = new Perf02ArtRow { Plugin = m.Groups[1].Value, Stage = m.Groups[3].Value, UtcS = utc };
             Match e = ArtElapsed.Match(text, m.Index + m.Length);
             if (e.Success && double.TryParse(e.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double ms)) a.ElapsedMs = ms;
+            Match p = ArtParent.Match(text, m.Index + m.Length);
+            if (p.Success && int.TryParse(p.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int pid)) a.ParentId = pid;
             return a;
         }
 
@@ -274,6 +310,8 @@ namespace ByzantineSelfTest
             if (mw.Success && double.TryParse(mw.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double mwv)) r.MaxWaitMs = mwv;
             Match mh = MaxHoldRx.Match(rest);
             if (mh.Success && double.TryParse(mh.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double mhv)) r.MaxHoldMs = mhv;
+            Match om = OutsideRx.Match(rest);
+            if (om.Success && double.TryParse(om.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double omv)) r.OutsideMs = omv;
             return r;
         }
 
@@ -378,7 +416,11 @@ namespace ByzantineSelfTest
                     if (ms <= limitMs) continue;
                     var v = new Perf02FrameVerdict { Window = w.Index, Label = w.Label, UnityFrame = f.RecordUnityFrame - 1, Ms = ms };
                     bool held = longGc.Any(g => ReferenceEquals(g.Rec, f));
-                    if (ms > backstopMs) { v.Outcome = Perf02Outcome.Fail; v.Rule = "(3)"; v.Detail = $"over {backstopMs:0} ms"; }
+                    if (ms > backstopMs)
+                    {
+                        v.Outcome = Perf02Outcome.Fail; v.Rule = "(3)"; v.Detail = $"over {backstopMs:0} ms";
+                        if (!double.IsNaN(f.UtcS)) v.OurMs = OurMs(work.TryGetValue(f.RecordUnityFrame - 1, out var fw) ? fw : null, arts, f.UtcS - ms / 1000.0, f.UtcS, out _);
+                    }
                     else if (!held) { v.Outcome = Perf02Outcome.Fail; v.Rule = "(1)"; v.Detail = "no collection in this frame"; }
                     else if (r.CostMs < 0) { v.Outcome = Perf02Outcome.Incomplete; v.Rule = "(2a)"; v.Detail = "run GC cost not measurable"; }
                     else if (ms - r.CostMs > limitMs) { v.Outcome = Perf02Outcome.Fail; v.Rule = "(2a)"; v.AfterCostMs = ms - r.CostMs; v.Detail = string.Format(CultureInfo.InvariantCulture, "{0:0.0} ms after the GC cost", v.AfterCostMs); }
@@ -499,8 +541,7 @@ namespace ByzantineSelfTest
                     r.Reported.Add(string.Format(CultureInfo.InvariantCulture, "frame {0} {1} {2:0.0} ms: reported, not counted (none of our rows)", interval, where, ms));
                     continue;
                 }
-                double oursMs = (wl == null ? 0 : wl.Sum(o => o.ElapsedMs)) + inside.Where(a => a.ElapsedMs >= 0).Sum(a => a.ElapsedMs);
-                int untimed = inside.Count(a => a.ElapsedMs < 0);
+                double oursMs = OurMs(wl, inside, start, f.UtcS, out int untimed);
                 double without = ms - oursMs;
                 bool pushes = without < backstopMs, half = oursMs >= ms / 2;
                 string numbers = string.Format(CultureInfo.InvariantCulture, "our rows {0:0.0} ms, {1:0.0} ms without them", oursMs, without)
@@ -508,7 +549,7 @@ namespace ByzantineSelfTest
                 if (pushes || half || untimed > 0)
                 {
                     string why = untimed > 0 ? "our rows' time is not fully known" : pushes ? $"our rows push it over {backstopMs:0} ms" : "our rows are at least half of the frame";
-                    r.Verdicts.Add(new Perf02FrameVerdict { Window = f.Window, Label = where, UnityFrame = interval, Ms = ms, Outcome = Perf02Outcome.Fail, Rule = "(3)",
+                    r.Verdicts.Add(new Perf02FrameVerdict { Window = f.Window, Label = where, UnityFrame = interval, Ms = ms, Outcome = Perf02Outcome.Fail, Rule = "(3)", OurMs = oursMs,
                         OutsideByzantineWindows = true, Detail = $"over {backstopMs:0} ms with our rows: " + string.Join(", ", names) + $" ({numbers}; {why})" });
                 }
                 else r.Reported.Add(string.Format(CultureInfo.InvariantCulture, "frame {0} {1} {2:0.0} ms: reported, not counted ({3}: still over {4:0} ms without them, and under half of the frame): {5}",
