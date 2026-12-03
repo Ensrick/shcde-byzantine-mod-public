@@ -11,7 +11,8 @@ Lead-directed (2026-12-03) after warm S1 run-20261203-165549 (harness 0.1.25) on
 Wait is 95% of wait plus hold: case (A) of `../0.1.77.8-cold/README.md`. The engine thread holds
 EngineInterface.threadLock and our paint waits for it.
 
-Status: **staged, not installed**. Bundle `_work/engine-reads-20261203/bundle` ([`new-files.json`](new-files.json)), six
+Status: **installed** 2026-12-03 17:17 (receipt `runtime/abi/receipts/20261203-171738.json`); results and the follow-up
+in [`FOLLOW_UP.md`](FOLLOW_UP.md). Bundle `_work/engine-reads-20261203/bundle` ([`new-files.json`](new-files.json)), six
 rows, `replaces` = the installed cohort (Heraldry 0.1.7.2 stays):
 
 | Plugin | Version | Branch / commit | Built on | DLL | Replaces |

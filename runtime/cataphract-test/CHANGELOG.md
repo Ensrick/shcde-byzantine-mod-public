@@ -10,7 +10,7 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
-## 0.1.1.10 (2026-12-03, Units 0.1.77.9 dependency binding, staged, not installed)
+## 0.1.1.10 (2026-12-03, Units 0.1.77.9 dependency binding, installed 17:17, receipt 20261203-171738)
 
 Requalify 0.1.1.9 (c61935e5) for ByzantineUnits 0.1.77.9 (`993cdcf6`), built on side branch
 `claude/cataphract-011110-units-binding-20261203` (44bdd559); main's source is unchanged. `UnitsBridge` accepts, under

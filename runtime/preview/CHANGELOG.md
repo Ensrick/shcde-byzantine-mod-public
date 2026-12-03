@@ -16,7 +16,12 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.10 non-blocking engine reads in the paint path (2026-12-03, STAGED from a side branch, not installed)
+## 0.1.18.11 non-blocking Lord and Hoplite combat reads (2026-12-03, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-011811-engine-reads-20261203` (693de15f on 0.1.18.10 7c3cde96). Record:
+  `runtime/units/recipes/0.1.77.9-engine-reads/FOLLOW_UP.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.11.
+
+## 0.1.18.10 non-blocking engine reads in the paint path (2026-12-03, installed 17:17, receipt 20261203-171738)
 
 - Built from `claude/preview-011810-engine-reads-20261203` (7c3cde96 on 0.1.18.9 1f75953b, which carries PRV-05).
   Record: `runtime/units/recipes/0.1.77.9-engine-reads/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.10.
