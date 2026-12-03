@@ -662,7 +662,9 @@ class _Pool:
         return paths[0]
 
     def _render_arm(self, plan, boxes, arm, active, *, field_observer=None,
-                    diagnostic_offsets=None, diagnostic_clip_end=None):
+                    diagnostic_offsets=None, diagnostic_clip_end=None, borrow_rgba=False):
+        if type(borrow_rgba) is not bool or (borrow_rgba and arm != "pbr2x"):
+            raise ValueError("Borrowed RGBA crops require the raw PBR2x stream")
         if diagnostic_offsets is not None or diagnostic_clip_end is not None:
             entries = tuple(entry for entry, _, _ in plan.placements)
             if (arm != "pbr2x" or self.max_contexts != 8 or len(entries) != 8 or len(set(entries)) != 8
@@ -789,7 +791,14 @@ class _Pool:
         result = {}
         for entry, px, py in plan.placements:
             left, top, w, h = boxes[entry]
-            rgba = (fields if arm == "color1x" else fields.rgba)[py:py+h, px:px+w].copy()
+            crop = (fields if arm == "color1x" else fields.rgba)[py:py+h, px:px+w]
+            # Raw streaming borrows through its callback; its bounded encoder
+            # queue already takes the required immutable copy before returning.
+            # Keep this film alive via the NumPy base until its crops drain.
+            # Encoded/diagnostic callers retain their independent crop copies.
+            rgba = crop.view() if borrow_rgba else crop.copy()
+            if borrow_rgba:
+                rgba.flags.writeable = False
             alpha = rgba[:, :, 3]
             if (not np.isfinite(rgba).all() or np.any(alpha[[0, -1], :] > 0)
                     or np.any(alpha[:, [0, -1]] > 0)):
@@ -933,6 +942,8 @@ class _Pool:
                     camera.set(2)
                 observer_options = {} if field_observer is None else dict(field_observer=
                     lambda fields: field_observer(plan_index, plan, diagnostic_boxes, fields))
+                if not encoded and mode == "pbr2x":
+                    observer_options["borrow_rgba"] = True
                 geometry, report = self._render_arm(plan, high_boxes,
                     "geometry2x" if mode == "hybrid1x" else "pbr2x", active, **observer_options)
                 reports.append(report)
