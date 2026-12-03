@@ -1,4 +1,4 @@
-"""Typed actual lance_walk phase0 bank QA; no phase96 relabel or render path.
+"""Typed actual lance_walk phase0/explicit phase1 QA; no phase96 relabel or render path.
 
 This adapter is inert at import. Only a previously parent-closed fresh bank can
 be opened. Packet decoding is one CLY at a time, after closure/provenance passes.
@@ -228,15 +228,154 @@ class ActualPhaseCase:
              'Selected phase0 must bind all80 eight-slot prefixes')
         need(phase0_prefixes(self.bank_root/ACTION,keys,terminal=latest.terminal,total_slots=latest.done*8)
              ==body['prefixes'],'Selected phase0 index prefix changed')
-        recipe=bank.read_json(REFERENCE/'recipe.json');original=bank.read_json(REFERENCE/'progress.json')
-        need(quality.file_sha(REFERENCE/'recipe.json')==bank.RECIPE_SHA
-             and quality.file_sha(REFERENCE/'progress.json')==bank.PROGRESS_SHA
-             and recipe.get('producer_commit')==bank.CORE and original.get('phases_done')==103
-             and original.get('action')==ACTION,'Protected R112A/CORE103-phase reference metadata changed')
-        ref=bank.load_reference();ref.frozen_sources(recipe)
+        ref=reference_inputs()
         self.bookend();checkpoint()
         return latest,keys,ref
 
+
+
+PHASE1_CASE_ID = 'lance-walk-phase1-resident-bank'
+
+
+def reference_inputs():
+    """Renew the existing immutable source bank; never reinterpret its phase."""
+    recipe=bank.read_json(REFERENCE/'recipe.json');original=bank.read_json(REFERENCE/'progress.json')
+    need(quality.file_sha(REFERENCE/'recipe.json')==bank.RECIPE_SHA
+         and quality.file_sha(REFERENCE/'progress.json')==bank.PROGRESS_SHA
+         and recipe.get('producer_commit')==bank.CORE and original.get('phases_done')==103
+         and original.get('action')==ACTION,'Protected R112A/CORE103-phase reference metadata changed')
+    ref=bank.load_reference();ref.frozen_sources(recipe)
+    return ref
+
+
+@dataclass(frozen=True)
+class ActualPhaseOneCase(ActualPhaseCase):
+    """Exactly source frame1 from a natural resident2 window in one process.
+
+    The complete existing ClosedFastCheckpoint loader owns source, parent exit,
+    all index/payload hashes and both provisional proofs before any packet is
+    opened here. A first-prefix, resume, yielded window or phase96 is not this
+    case. The inherited pin attribute names are generic; its JSON field is
+    explicitly phase1ClosedProof. No source/quality/native authority is granted.
+    """
+    phase = 1
+
+    @classmethod
+    def from_hold(cls,hold):
+        authority=hold.get('qualityCase')
+        need(hold.get('active') is False and type(authority)is dict
+             and set(authority)=={'recipeId','sha256'} and authority['recipeId']==PHASE1_CASE_ID
+             and type(authority['sha256'])is str and re.fullmatch('[0-9a-f]{64}',authority['sha256']),
+             'Exact released actual phase1 case authority required')
+        case=cls.read(WORK/'quality_recipes'/(PHASE1_CASE_ID+'-'+authority['sha256']+'.json'))
+        need(case.recipe_sha256==authority['sha256'],'Approved actual phase1 recipe bytes changed')
+        return case
+
+    @classmethod
+    def read(cls,path):
+        from action_pilot import ResidentWindow
+        path=Path(path);quality.reject_reparse(path)
+        need(path.resolve()==path and path.is_relative_to(WORK) and path.stat().st_size<=32768,
+             'Owned canonical actual phase1 recipe required')
+        raw=quality.quality_case_recipe.bounded_bytes(path);value=quality.parse_json(raw)
+        need(type(value)is dict and set(value)=={'schema','recipeId','action','phase','sourceRef',
+             'candidateBank','latestClosedProof','phase1ClosedProof','residentWindow','originalFacingGroups'}
+             and value['schema']=='cat-actual-phase1-resident-quality-case/1'
+             and value['recipeId']==PHASE1_CASE_ID and value['action']==ACTION
+             and type(value['phase'])is int and value['phase']==1
+             and type(value['sourceRef'])is str and re.fullmatch('[0-9a-f]{40}',value['sourceRef']),
+             'Exact actual phase1 case required; phase0/96 cannot be relabeled')
+        window=ResidentWindow.read(value['residentWindow'])
+        need(window.action==ACTION and window.max_phases==2 and value['originalFacingGroups'] is True
+             and value['latestClosedProof']==value['phase1ClosedProof'],
+             'Phase1 requires one exact complete original-facing resident2 proof')
+        return cls(path,hashlib.sha256(raw).hexdigest(),Path(value['candidateBank']).resolve(),
+            value['sourceRef'],dict(value['latestClosedProof']),dict(value['phase1ClosedProof']),window,True)
+
+    @property
+    def identity(self):
+        return dict(recipeId=PHASE1_CASE_ID,sha256=self.recipe_sha256,file=str(self.recipe_path),
+            action=ACTION,phase=1,sourceRef=self.source_ref,residentWindow=self.resident_window.record,
+            originalFacingGroups=True)
+
+    @property
+    def coverage(self):
+        return dict(fresh_color_packets=592,fresh_shadow_packets=48,reused_companions=0,
+            reference_packets=640,total_packet_pairs=640,total_compositions=13248,
+            actual_phase=1,source_frame=1,all_faces=list(range(8)))
+
+    def bookend(self):
+        renewed=type(self).read(self.recipe_path)
+        need(renewed==self,'Validated actual phase1 case values changed')
+
+    def renew(self,hold):
+        need(hold.get('active') is False and hold.get('qualityCase')==
+             dict(recipeId=PHASE1_CASE_ID,sha256=self.recipe_sha256),'Actual phase1 authority changed')
+        self.bookend()
+
+    def closed_inputs(self,checkpoint,*,api=None):
+        from action_pilot import ClosedFastCheckpoint
+        import action_export as driver
+        self.bookend();checkpoint()
+        api=ClosedFastCheckpoint if api is None else api
+        latest=api.load(self.latest_pin,bank=self.bank_root,action=ACTION,source_ref=self.source_ref,
+            resident_window=self.resident_window,original_facing_groups=True)
+        need(self.latest_pin==self.phase_pin and type(latest.done)is int and latest.done==2
+             and latest.terminal is False,'Phase1 requires its natural closed two-phase bank')
+        body=pinned(self.phase_pin)
+        progress=pinned(body['progress_snapshot']);policy=pinned(body['policy']);end=pinned(body['completion'])
+        need(body.get('mode')=='resident-closed-window' and body.get('bank')==str(self.bank_root)
+             and body.get('action')==ACTION and body.get('source_ref')==self.source_ref
+             and body.get('resident_window')==self.resident_window.record
+             and progress==latest.progress,'Phase1 selected proof differs from latest closed resident2')
+        item=driver.catalog_action(driver.read(driver.FROZEN/'inputs.json'),ACTION)
+        phase1_context(progress,policy,end,item,body['policy'],self.source_ref,self.resident_window,driver.GUARD)
+        attempt=Path(body['completion']['path']).parent
+        rows=end['provisional_phases'];selected=rows[1]
+        need(selected.get('path')==str(attempt/'PHASE_000001.json'),
+             'Phase1 provisional belongs to another phase/attempt')
+        provisional=pinned(selected)
+        need(provisional.get('schema')=='cat-fast-resident-phase-provisional/1'
+             and provisional.get('phase_complete') is True
+             and type(provisional.get('phase_end'))is int and provisional['phase_end']==2
+             and type(provisional.get('source_frame'))is int and provisional['source_frame']==item['frames'][1]==1
+             and provisional.get('policy')==body['policy'] and provisional.get('prefixes')==body['prefixes']==progress['prefixes']
+             and provisional.get('caller_resources_closed') is False
+             and provisional.get('parent_completion_proof_required') is True,
+             'Phase1 provisional frame/context/prefix differs')
+        keys=tuple(bank.parts(bank.read_json(bank.FROZEN/'inputs.json'),bank.read_json(bank.EXCEPTIONS)))
+        need(set(body['prefixes'])==set(keys) and all(type(row.get('slots'))is int and row['slots']==16
+             for row in body['prefixes'].values()),'Phase1 requires all80 exact16-slot prefixes')
+        # Existing loader has authenticated every payload, both provisional cuts
+        # and actual natural process closure. Retain all its bookend inputs.
+        latest.files=[*latest.files,Path(selected['path'])]
+        ref=reference_inputs();self.bookend();checkpoint()
+        return latest,keys,ref
+
+
+def phase1_context(progress,policy,end,item,policy_pin,source_ref,window,guard):
+    """Pure selected-phase boundary after the existing full checkpoint loader."""
+    need(window.action==ACTION and window.max_phases==2 and item.get('action')==ACTION
+         and item['frames'][1]==1 and type(item['frames'][1])is int,
+         'Exact lance_walk frame1 resident2 recipe required')
+    need(progress.get('action')==ACTION and progress.get('producer_commit')==source_ref
+         and type(progress.get('phases_done'))is int and progress['phases_done']==2
+         and type(progress.get('source_frame'))is int and progress['source_frame']==1
+         and progress.get('fast_policy')==policy_pin and progress.get('complete') is False,
+         'Phase1 progress must bind real frame1, not phase0/96')
+    need(end.get('complete') is True and end.get('cleanup_errors')==[]
+         and end.get('source_ref')==source_ref and end.get('action')==ACTION
+         and type(end.get('phase_begin'))is int and end['phase_begin']==0
+         and type(end.get('phase_end'))is int and end['phase_end']==2
+         and end.get('policy')==policy_pin and end.get('requested_window_complete') is True
+         and end.get('yielded_for_memory',False) is False
+         and end.get('resident_window')==policy.get('resident_window')==window.record
+         and type(policy.get('original_facing_groups'))is bool and policy['original_facing_groups'] is True
+         and type(end.get('provisional_phases'))is list and len(end['provisional_phases'])==2,
+         'Phase1 requires natural same-process window0to2, not resume/yield/relabel')
+    need(end.get('source_guard_after',{}).get('source')==item
+         and end.get('source_guard_after',{}).get(guard) is True,
+         'Phase1 exact final source/frame context guard required')
 
 def zero_prefix_predecessor(case,record,policy,resume,ceiling,*,original_facing_groups=False):
     """Authenticate one historical empty closed prefix; never read its tails."""
@@ -391,6 +530,9 @@ def resident_phase0_inputs(case,latest,body,progress,policy,end,report,attempt,w
 class ActualPhaseOverlay:
     def __init__(self,recipe,np,*,checkpoint_api=None):
         self.recipe,self.np,self.api=recipe,np,checkpoint_api
+        # Only the explicit additive case opts in; legacy phase attributes stay ignored.
+        self.phase=1 if isinstance(recipe,ActualPhaseOneCase) else PHASE
+        need(type(self.phase)is int and self.phase in (0,1),'Typed actual phase0 or phase1 required')
         self.proofs={};self.files={};self.coverage=recipe.coverage
 
     def load(self,checkpoint=lambda:None):
@@ -415,7 +557,7 @@ class ActualPhaseOverlay:
                 (('.bin','.bin.idx')if closed else('.bin.partial','.idx.partial')))
         self.states={str(p):(p.stat().st_dev,p.stat().st_ino,p.stat().st_size,p.stat().st_mtime_ns)for p in watched}
         self.proofs=dict(recipe_sha256=self.recipe.recipe_sha256,latest_closed_proof=self.recipe.latest_pin,
-                         phase0_closed_proof=self.recipe.phase_pin,reference_recipe_sha256=bank.RECIPE_SHA,
+                         **{('phase0_closed_proof' if self.phase==0 else 'phase1_closed_proof'):self.recipe.phase_pin},reference_recipe_sha256=bank.RECIPE_SHA,
                          reference_progress_sha256=bank.PROGRESS_SHA)
         return self
 
@@ -423,9 +565,9 @@ class ActualPhaseOverlay:
         folder=self.sources[arm];closed=self.closed[arm]
         data=folder/(key+('.bin'if closed else'.bin.partial'))
         index=folder/(key+('.bin.idx'if closed else'.idx.partial'))
-        value=self.reader.packet(data,index,PHASE*8+face,closed=closed)
+        value=self.reader.packet(data,index,self.phase*8+face,closed=closed)
         need(8<=len(value)<=MAX_PACKET and value[:4]==(b'CSH1'if key.startswith('shadow_')else b'CLY1'),
-             'Bounded actual phase0 packet required')
+             f'Bounded actual phase{self.phase} packet required')
         return value
 
     def raw_pair(self,left,right):
@@ -460,17 +602,18 @@ class ActualPhaseOverlay:
                 else:self.raw_pair(*values);self.raw['color_packet_pairs']+=1
                 for arm,label in enumerate(('left','right')):
                     value=values[arm];total+=len(value);need(total<=60*2**20,'Actual phase0 packet outputs exceed60MiB')
-                    name=f'p0_f{face}_{key}'+('.csh'if key.startswith('shadow_')else'.cly')
+                    name=f'p{self.phase}_f{face}_{key}'+('.csh'if key.startswith('shadow_')else'.cly')
                     path=output/label/name
                     with path.open('xb')as stream:stream.write(value)
-                    records[arm].append(dict(action=ACTION,phase=PHASE,face=face,part=key,file=name,
+                    records[arm].append(dict(action=ACTION,phase=self.phase,face=face,part=key,file=name,
                         bytes=len(value),sha256=hashlib.sha256(value).hexdigest()))
         for label,rows in zip(('left','right'),records):
             need(len(rows)==640,'Exact80x8 actual phase0 domain required')
             path=output/label/'manifest.json';quality.publish(path,dict(schema='cat-low-memory-packets/1',
-                synthetic=False,directory=str(path.parent.resolve()),scenarios=SCENARIOS,packets=rows))
+                synthetic=False,directory=str(path.parent.resolve()),
+                scenarios=[dict(action=ACTION,phases=[self.phase],width=384,height=384,groundY=240)],packets=rows))
             manifests.append(path)
-        self.link_receipt=dict(scope='Actual phase0 authenticated bank materialization; paths/bytes retained',
+        self.link_receipt=dict(scope=f'Actual phase{self.phase} authenticated bank materialization; paths/bytes retained',
             copied_encoded_bytes=total,owned_packet_names=1280,shared_sources_written=False,raw=self.raw)
         return manifests
 
@@ -483,20 +626,22 @@ class ActualPhaseOverlay:
             need((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns)==before,'Read-only actual phase bank metadata changed')
 
     def validate_comparison(self,report,manifests):
-        validate_comparison(report,manifests)
+        validate_comparison(report,manifests,phase=self.phase)
         need(self.raw['color_packet_pairs']==592 and self.raw['shadow_packet_pairs']==48
              and all(self.raw[k]==0 for k in ('rawOriginExtentChanges','rawAlphaChanges','rawTeamChanges')),
-             'Independent streaming phase0 raw origin/alpha/team gate failed')
+             f'Independent streaming phase{self.phase} raw origin/alpha/team gate failed')
         return True
 
 
-def validate_comparison(report,manifests):
+def validate_comparison(report,manifests,*,phase=PHASE):
+    need(type(phase)is int and phase in (0,1),'Exact typed phase0/1 comparison required')
+    scenarios=[dict(action=ACTION,phases=[phase],width=384,height=384,groundY=240)]
     need(report.get('schema')=='cat-low-memory-comparison/1' and report.get('synthetic') is False
          and report.get('actualProductionDecoderCompositorAndShadow') is True
          and report.get('productionSourceCommit')==quality.PRODUCTION_SOURCE
          and report.get('productionSourceHashes')==quality.PRODUCTION_HASHES
-         and report.get('scenarios')==SCENARIOS and report.get('packetPairs')==640
-         and report.get('compositions')==13248,'Actual unchanged phase0 production comparator required')
+         and report.get('scenarios')==scenarios and report.get('packetPairs')==640
+         and report.get('compositions')==13248,f'Actual unchanged phase{phase} production comparator required')
     for label,path in zip(('left','right'),manifests):
         need(Path(report['manifests'][label]['path']).resolve()==path.resolve()
              and report['manifests'][label]['sha256']==quality.file_sha(path),'Phase0 manifest binding changed')

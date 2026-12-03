@@ -1,4 +1,5 @@
 """Authored synthetic packet/file controls; no actual bank decode or C# launch."""
+from copy import deepcopy
 import hashlib
 import importlib.util
 import json
@@ -380,6 +381,274 @@ class Tests(unittest.TestCase):
              patch.dict(sys.modules,{'hybrid_batch_probe':fake_hybrid,'material_probe':fake_material}):
             with self.assertRaisesRegex(ValueError,'HOLD active'):module.main()
         self.assertEqual(events.count('START'),1)
+
+    def test_legacy_duck_phase_values_and_phase0_subclass_remain_phase0(self):
+        # These attributes were ignored before the additive phase1 adapter.
+        # Invalid/new-looking values must not activate or newly reject legacy inputs.
+        for value in (1,96,True,1.0,None,'1',object()):
+            with self.subTest(value=value):
+                recipe=NS(phase=value,coverage={},bookend=lambda:None)
+                self.assertEqual(subject.ActualPhaseOverlay(recipe,np).phase,0)
+        class LegacyPhaseZeroCase(subject.ActualPhaseCase):
+            phase=1
+        legacy=LegacyPhaseZeroCase(self.root/'phase0.json','a'*64,self.root/'bank','b'*40,{}, {})
+        self.assertEqual(subject.ActualPhaseOverlay(legacy,np).phase,0)
+
+    def test_legacy_phase_property_is_not_read_or_invoked(self):
+        reads=[]
+        class LegacyRecipe:
+            coverage={}
+            @property
+            def phase(self):
+                reads.append('phase')
+                raise AssertionError('Legacy phase property must stay ignored')
+        self.assertEqual(subject.ActualPhaseOverlay(LegacyRecipe(),np).phase,0)
+        self.assertEqual(reads,[])
+
+    def phase1_recipe_value(self,root,proof=None):
+        proof=(dict(path=str(root/'CLOSED.json'),bytes=2,sha256='a'*64)
+               if proof is None else proof)
+        return dict(schema='cat-actual-phase1-resident-quality-case/1',
+            recipeId=subject.PHASE1_CASE_ID,action='lance_walk',phase=1,sourceRef='b'*40,
+            candidateBank=str(root/'bank'),latestClosedProof=deepcopy(proof),phase1ClosedProof=deepcopy(proof),
+            residentWindow=dict(action='lance_walk',maxPhases=2),originalFacingGroups=True)
+
+    def test_phase1_has_its_own_explicit_recipe_authority_and_bookend(self):
+        value=self.phase1_recipe_value(self.root)
+        raw=json.dumps(value).encode();digest=hashlib.sha256(raw).hexdigest()
+        folder=self.root/'quality_recipes';folder.mkdir()
+        path=folder/(subject.PHASE1_CASE_ID+'-'+digest+'.json');path.write_bytes(raw)
+        hold=dict(active=False,qualityCase=dict(recipeId=subject.PHASE1_CASE_ID,sha256=digest))
+        with patch.object(subject,'WORK',self.root):
+            case=subject.ActualPhaseOneCase.from_hold(hold)
+            self.assertIsInstance(case,subject.ActualPhaseOneCase)
+            self.assertEqual(case.identity['phase'],1)
+            self.assertEqual(case.coverage['source_frame'],1)
+            self.assertEqual(case.coverage['actual_phase'],1)
+            self.assertEqual(case.identity['residentWindow'],dict(action='lance_walk',maxPhases=2))
+            self.assertTrue(case.identity['originalFacingGroups'])
+            case.renew(hold)
+            with self.assertRaises(ValueError):subject.ActualPhaseCase.from_hold(hold)
+            for bad in (dict(hold,active=True),dict(hold,qualityCase=dict(recipeId=subject.CASE_ID,sha256=digest))):
+                with self.assertRaises(ValueError):subject.ActualPhaseOneCase.from_hold(bad)
+            case.latest_pin['bytes']+=1
+            with self.assertRaises(ValueError):case.bookend()
+        self.assertEqual(subject.PHASE,0)
+        self.assertEqual(subject.quality.PHASE,96)
+
+    def test_phase1_refuses_phase0_96_schema_proof_and_window_relabeling(self):
+        value=self.phase1_recipe_value(self.root);path=self.root/'phase1.json'
+        changes=[('phase',0),('phase',96),('phase',True),('schema','cat-actual-phase-quality-case/1'),
+            ('recipeId',subject.CASE_ID),('recipeId','lance-walk-phase96-bank'),
+            ('residentWindow',dict(action='lance_walk',maxPhases=1)),
+            ('residentWindow',dict(action='lance_walk',maxPhases=3)),
+            ('originalFacingGroups',False),('originalFacingGroups',1),
+            ('latestClosedProof',dict(value['latestClosedProof'],sha256='c'*64))]
+        with patch.object(subject,'WORK',self.root):
+            path.write_text(json.dumps(value));self.assertEqual(subject.ActualPhaseOneCase.read(path).phase,1)
+            with self.assertRaises(ValueError):subject.ActualPhaseCase.read(path)
+            for field,replacement in changes:
+                with self.subTest(field=field,value=replacement):
+                    bad=deepcopy(value);bad[field]=replacement;path.write_text(json.dumps(bad))
+                    with self.assertRaises(ValueError):subject.ActualPhaseOneCase.read(path)
+            bad=deepcopy(value);bad['phase0ClosedProof']=bad.pop('phase1ClosedProof');path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):subject.ActualPhaseOneCase.read(path)
+
+    def phase1_context_values(self):
+        import action_export as driver
+        item=driver.catalog_action(driver.read(driver.FROZEN/'inputs.json'),'lance_walk')
+        source='b'*40;window=ResidentWindow('lance_walk',2)
+        policy_pin=dict(path='POLICY.json',bytes=2,sha256='a'*64)
+        policy=dict(resident_window=window.record,original_facing_groups=True)
+        progress=dict(action='lance_walk',producer_commit=source,phases_done=2,source_frame=1,
+            fast_policy=policy_pin,complete=False)
+        end=dict(complete=True,cleanup_errors=[],source_ref=source,action='lance_walk',phase_begin=0,phase_end=2,
+            policy=policy_pin,requested_window_complete=True,yielded_for_memory=False,resident_window=window.record,
+            provisional_phases=[{'phase':0},{'phase':1}],source_guard_after={driver.GUARD:True,'source':item})
+        return NS(item=item,source=source,window=window,policy_pin=policy_pin,policy=policy,progress=progress,
+                  end=end,guard=driver.GUARD)
+
+    def validate_phase1_context(self,value):
+        return subject.phase1_context(value.progress,value.policy,value.end,value.item,value.policy_pin,
+                                      value.source,value.window,value.guard)
+
+    def test_phase1_context_requires_natural_frame1_and_exact_final_source(self):
+        value=self.phase1_context_values();self.validate_phase1_context(value)
+        for change in ('frame0','frame96','bool-frame','done1','bool-done','resume','yield','incomplete',
+                       'requested','one-provisional','three-provisional','recipe-frame','groups','guard','source'):
+            with self.subTest(change=change):
+                value=deepcopy(self.phase1_context_values())
+                if change=='frame0':value.progress['source_frame']=0
+                elif change=='frame96':value.progress['source_frame']=96
+                elif change=='bool-frame':value.progress['source_frame']=True
+                elif change=='done1':value.progress['phases_done']=1
+                elif change=='bool-done':value.progress['phases_done']=True
+                elif change=='resume':value.end['phase_begin']=1
+                elif change=='yield':value.end['yielded_for_memory']=True
+                elif change=='incomplete':value.end['complete']=False
+                elif change=='requested':value.end['requested_window_complete']=False
+                elif change=='one-provisional':value.end['provisional_phases'].pop()
+                elif change=='three-provisional':value.end['provisional_phases'].append({'phase':2})
+                elif change=='recipe-frame':value.item['frames'][1]=96
+                elif change=='groups':value.policy['original_facing_groups']=False
+                elif change=='guard':value.end['source_guard_after'][value.guard]=False
+                else:value.end['source_guard_after']['source']=dict(value.item,action='other')
+                with self.assertRaises(ValueError):self.validate_phase1_context(value)
+
+    def phase1_closed_fixture(self):
+        """Real adapter metadata; the existing full loader is the sole double.
+
+        This exercises the adapter AFTER a supplied closed-bank result. These
+        small records are not evidence of real parent retirement or payload
+        authentication, which remain the production loader's responsibility.
+        """
+        temporary=tempfile.TemporaryDirectory(prefix='phase1-resident-qa-',dir=subject.WORK)
+        self.addCleanup(temporary.cleanup);root=Path(temporary.name);attempt=root/'worker';attempt.mkdir()
+        bank=root/'bank';(bank/'lance_walk').mkdir(parents=True)
+        def save(path,value):
+            path.write_text(json.dumps(value),encoding='utf8');return subject.pin(path)
+        context=self.phase1_context_values()
+        keys=tuple(subject.bank.parts(subject.bank.read_json(subject.bank.FROZEN/'inputs.json'),subject.bank.read_json(subject.bank.EXCEPTIONS)))
+        prefixes={key:dict(slots=16,data_bytes=16,index_sha256='a'*64)for key in keys}
+        context.progress['prefixes']=prefixes
+        policy_pin=save(attempt/'POLICY.json',context.policy)
+        context.policy_pin=policy_pin;context.progress['fast_policy']=policy_pin;context.end['policy']=policy_pin
+        first=save(attempt/'PHASE_000000.json',dict(schema='cat-fast-resident-phase-provisional/1',phase_complete=True,
+            phase_end=1,source_frame=0,policy=policy_pin,prefixes={key:dict(row,slots=8)for key,row in prefixes.items()},
+            caller_resources_closed=False,parent_completion_proof_required=True))
+        provisional=dict(schema='cat-fast-resident-phase-provisional/1',phase_complete=True,phase_end=2,
+            source_frame=1,policy=policy_pin,prefixes=prefixes,caller_resources_closed=False,parent_completion_proof_required=True)
+        body=dict(schema='cat-fast-parent-closed-checkpoint/1',mode='resident-closed-window',bank=str(bank),
+            action='lance_walk',source_ref=context.source,resident_window=context.window.record,policy=policy_pin,prefixes=prefixes)
+        fixture=NS(root=root,attempt=attempt,bank=bank,save=save,context=context,body=body,provisional=provisional,
+            phase_name='PHASE_000001.json',latest=NS(done=2,terminal=False,files=[]),keys=keys)
+        def refresh():
+            phase=save(attempt/fixture.phase_name,fixture.provisional)
+            context.end['provisional_phases']=[first,phase]
+            body['completion']=save(attempt/'END.json',context.end)
+            context.progress['fast_completion']=body['completion']
+            body['progress_snapshot']=save(root/'CLOSED.progress.json',context.progress)
+            proof=save(root/'CLOSED.json',body)
+            value=self.phase1_recipe_value(root,proof);path=root/'phase1.json';save(path,value)
+            fixture.case=subject.ActualPhaseOneCase.read(path)
+            fixture.latest.progress=deepcopy(context.progress)
+            return fixture
+        fixture.refresh=refresh
+        return refresh()
+
+    def test_phase1_calls_actual_closed_loader_before_selected_metadata_or_decode(self):
+        import action_pilot as authority
+        value=self.phase1_closed_fixture();events=[]
+        def denied(*args,**kwargs):events.append('load');raise ValueError('Parent closure denied')
+        with patch.object(authority.ClosedFastCheckpoint,'load',side_effect=denied)as loader, \
+             patch.object(subject,'pinned',side_effect=AssertionError('Selected metadata opened before closed load')), \
+             patch.object(subject,'decode',side_effect=AssertionError('Payload decode before closed load')), \
+             patch.object(subject,'reference_inputs',side_effect=AssertionError('Reference opened before closed load')):
+            with self.assertRaisesRegex(ValueError,'Parent closure denied'):
+                value.case.closed_inputs(lambda:events.append('checkpoint'))
+        self.assertEqual(events,['checkpoint','load'])
+        loader.assert_called_once_with(value.case.latest_pin,bank=value.bank,action='lance_walk',
+            source_ref=value.case.source_ref,resident_window=value.case.resident_window,original_facing_groups=True)
+
+    def test_phase1_selected_provisional_is_frame1_with_all16_slot_prefixes(self):
+        import action_pilot as authority
+        value=self.phase1_closed_fixture();reader=object();events=[]
+        with patch.object(authority.ClosedFastCheckpoint,'load',return_value=value.latest)as loader, \
+             patch.object(subject,'reference_inputs',return_value=reader):
+            latest,keys,reference=value.case.closed_inputs(lambda:events.append('checkpoint'))
+        self.assertIs(latest,value.latest);self.assertIs(reference,reader)
+        self.assertEqual(keys,value.keys);self.assertEqual(len(keys),80)
+        self.assertIn(value.attempt/'PHASE_000001.json',latest.files)
+        self.assertEqual(events,['checkpoint','checkpoint'])
+        loader.assert_called_once()
+
+    def test_phase1_adapter_refuses_wrong_closed_count_terminal_provisional_and_prefix(self):
+        import action_pilot as authority
+        for change in ('done1','done3','bool-done','terminal','phase-path','frame0','frame96','phase-end',
+                       'provisional-policy','provisional-prefix','caller-closed','parent-not-required','slots8','missing-key'):
+            with self.subTest(change=change):
+                value=self.phase1_closed_fixture()
+                if change=='phase-path':value.phase_name='PHASE_000000_wrong.json'
+                elif change=='frame0':value.provisional['source_frame']=0
+                elif change=='frame96':value.provisional['source_frame']=96
+                elif change=='phase-end':value.provisional['phase_end']=1
+                elif change=='provisional-policy':value.provisional['policy']={'wrong':'policy'}
+                elif change=='provisional-prefix':value.provisional['prefixes']={}
+                elif change=='caller-closed':value.provisional['caller_resources_closed']=True
+                elif change=='parent-not-required':value.provisional['parent_completion_proof_required']=False
+                elif change=='slots8':next(iter(value.body['prefixes'].values()))['slots']=8
+                elif change=='missing-key':value.body['prefixes'].pop(next(iter(value.body['prefixes'])))
+                value.refresh()
+                if change=='done1':value.latest.done=1
+                elif change=='done3':value.latest.done=3
+                elif change=='bool-done':value.latest.done=True
+                elif change=='terminal':value.latest.terminal=True
+                with patch.object(authority.ClosedFastCheckpoint,'load',return_value=value.latest), \
+                     patch.object(subject,'reference_inputs',side_effect=AssertionError('Invalid selected phase reached reference')):
+                    with self.assertRaises(ValueError):value.case.closed_inputs(lambda:None)
+
+    def test_phase1_all80_materialization_uses_slots8to15_and_p1_payloads(self):
+        keys=subject.bank.parts(subject.bank.read_json(subject.bank.FROZEN/'inputs.json'),subject.bank.read_json(subject.bank.EXCEPTIONS))
+        temporary=tempfile.TemporaryDirectory(prefix='phase1-overlay-',dir=subject.WORK)
+        self.addCleanup(temporary.cleanup);root=Path(temporary.name)
+        left=root/'reference';right=root/'fresh/lance_walk';left.mkdir();right.mkdir(parents=True)
+        for folder in (left,right):
+            for name in ('recipe.json','progress.json'):(folder/name).write_text('{}')
+            for key in keys:
+                for suffix in ('.bin.partial','.idx.partial'):(folder/(key+suffix)).write_bytes(b'')
+        calls=[]
+        class Reader:
+            @staticmethod
+            def packet(data,index,slot,*,closed):
+                calls.append((slot,closed))
+                if not 8<=slot<16:raise AssertionError('Phase0/96 payload selected by phase1 overlay')
+                return b'CSH1'+bytes(4)if data.name.startswith('shadow_')else cly(depth=1000+slot)
+        # These tiny files exercise actual metadata-pin reads/bookends. They
+        # are supplied fixture metadata, not evidence of real parent retirement.
+        def metadata(name,value):
+            path=root/name;path.write_text(json.dumps(value),encoding='utf8');return subject.pin(path)
+        selected={name:metadata(name+'.json',{})for name in
+            ('progress_snapshot','policy','completion','supervision','recipe')}
+        proof=metadata('selected.json',selected)
+        recipe=subject.ActualPhaseOneCase(left/'recipe.json',hashlib.sha256(b'{}').hexdigest(),
+            right.parent,'b'*40,proof,proof,ResidentWindow('lance_walk',2),True)
+        out=root/'out';out.mkdir()
+        # Metadata/closure are explicit supplied boundaries for this codec test.
+        # The actual case class and production overlay selector are exercised.
+        with patch.object(subject,'REFERENCE',left), \
+             patch.object(subject.ActualPhaseOneCase,'bookend',return_value=None), \
+             patch.object(subject.ActualPhaseOneCase,'closed_inputs',return_value=(NS(terminal=False),keys,Reader)):
+            overlay=subject.ActualPhaseOverlay(recipe,np).load();manifests=overlay.materialize(out);overlay.bookend()
+        self.assertEqual(len(calls),1280);self.assertEqual({slot for slot,closed in calls},set(range(8,16)))
+        self.assertFalse(any(closed for slot,closed in calls))
+        for path in manifests:
+            value=json.loads(path.read_text())
+            self.assertEqual(value['scenarios'],[dict(action='lance_walk',phases=[1],width=384,height=384,groundY=240)])
+            self.assertEqual(len(value['packets']),640);self.assertEqual({row['phase']for row in value['packets']},{1})
+            self.assertEqual({(row['face'],row['part'])for row in value['packets']},{(face,key)for face in range(8)for key in keys})
+            for row in value['packets']:
+                self.assertTrue(row['file'].startswith('p1_f'+str(row['face'])+'_'))
+                if not row['part'].startswith('shadow_'):
+                    self.assertEqual((path.parent/row['file']).read_bytes(),cly(depth=1008+row['face']))
+        self.assertEqual((overlay.raw['color_packet_pairs'],overlay.raw['shadow_packet_pairs']),(592,48))
+
+    def test_phase1_comparator_is_explicit_and_refuses_phase0_96_scenarios(self):
+        report,paths=self.report()
+        report['scenarios']=[dict(action='lance_walk',phases=[1],width=384,height=384,groundY=240)]
+        self.assertTrue(subject.validate_comparison(report,paths,phase=1))
+        # Selector-only construction; no authority/bookend or bank read is claimed.
+        case=subject.ActualPhaseOneCase(self.root/'phase1.json','a'*64,self.root/'bank',
+            'b'*40,{}, {},ResidentWindow('lance_walk',2),True)
+        overlay=subject.ActualPhaseOverlay(case,np)
+        overlay.raw=dict(color_packet_pairs=592,shadow_packet_pairs=48,rawOriginExtentChanges=0,rawAlphaChanges=0,rawTeamChanges=0)
+        self.assertTrue(overlay.validate_comparison(report,paths))
+        for phase in (0,96):
+            bad=deepcopy(report);bad['scenarios'][0]['phases']=[phase]
+            with self.subTest(phase=phase),self.assertRaises(ValueError):overlay.validate_comparison(bad,paths)
+        with self.assertRaises(ValueError):subject.validate_comparison(report,paths)
+        with self.assertRaises(ValueError):subject.validate_comparison(report,paths,phase=96)
+        with self.assertRaises(RuntimeError):subject.quality.validate_comparison(report,paths)
+        self.assertEqual(subject.PHASE,0);self.assertEqual(subject.quality.PHASE,96)
 
 
 if __name__=='__main__':unittest.main()
