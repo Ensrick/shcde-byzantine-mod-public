@@ -737,16 +737,18 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0) {
   Copies the scenario's input data into the run folder (the game reads it from there; nothing goes into the game folder):
   S2 reads <run>\s2-speed-targets.json, copied from tools\selftest\s2_speed_targets.json; S5 reads <run>\s5-stress-plan.json,
   copied from tools\selftest\s5_stress_plan.json. Returns the copied file's SHA-256, or $null when the scenario has no
-  input or the source is missing.
+  input or the source is missing. An expected hash binds the copied input to earlier admission.
 #>
-function Copy-ScenarioInputs([string]$Scenario, [string]$SelftestDir, [string]$RunDir) {
+function Copy-ScenarioInputs([string]$Scenario, [string]$SelftestDir, [string]$RunDir, [string]$ExpectedSha256 = '') {
     $names = @{ S2 = @('s2_speed_targets.json', 's2-speed-targets.json'); S5 = @('s5_stress_plan.json', 's5-stress-plan.json') }
     if (-not $names.ContainsKey($Scenario)) { return $null }
     $src = Join-Path $SelftestDir $names[$Scenario][0]
     if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { return $null }
     $dst = Join-Path $RunDir $names[$Scenario][1]
     Copy-Item -LiteralPath $src -Destination $dst -Force
-    return (Get-FileSha256 $dst)
+    $sha = Get-FileSha256 $dst
+    if ($ExpectedSha256 -and $sha -cne $ExpectedSha256) { throw "The copied $Scenario input differs from the admitted bytes ($sha instead of $ExpectedSha256)." }
+    return $sha
 }
 
 <#
@@ -919,11 +921,20 @@ function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S
   computer lords for -S5Opponents, and soft memory floors at least 1 GiB above the runner's kill floors (so the driver
   ends a step itself before the native watchdog kills the job). Returns one problem per line (none: acceptable). The
   driver re-validates the copied plan in full (S5StressContract.cs S5Plan.Parse) and refuses it when invalid.
+  Optional digest and parsed plan outputs are set only on success. Both describe the bytes checked against the soft floors.
 #>
-function Test-S5Plan([string]$Path, [int]$Opponents, [double]$RamKillFloorGB, [double]$CommitKillFloorGB, [int]$MaxUnits = 0) {
+function Test-S5Plan([string]$Path, [int]$Opponents, [double]$RamKillFloorGB, [double]$CommitKillFloorGB, [int]$MaxUnits = 0, [ref]$AdmittedSha256, [ref]$AdmittedPlan) {
+    if ($null -ne $AdmittedSha256) { $AdmittedSha256.Value = $null }
+    if ($null -ne $AdmittedPlan) { $AdmittedPlan.Value = $null }
     $p = New-Object System.Collections.Generic.List[string]
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { $p.Add("$Path missing"); return $p.ToArray() }
-    try { $plan = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable } catch { $p.Add("not JSON: $($_.Exception.Message)"); return $p.ToArray() }
+    try {
+        [byte[]]$bytes = Get-Content -LiteralPath $Path -AsByteStream -Raw -ErrorAction Stop
+        $reader = [IO.StreamReader]::new([IO.MemoryStream]::new($bytes, $false))
+        try { $plan = $reader.ReadToEnd() | ConvertFrom-Json -AsHashtable -ErrorAction Stop }
+        finally { $reader.Dispose() }
+    }
+    catch { $p.Add("not JSON: $($_.Exception.Message)"); return $p.ToArray() }
     if ($plan['schema'] -ne 'byz-s5-stress-plan/1') { $p.Add("schema '$($plan['schema'])' is not byz-s5-stress-plan/1"); return $p.ToArray() }
     $steps = @($plan['steps'])
     if ($steps.Count -lt 1) { $p.Add('no steps') }
@@ -933,6 +944,14 @@ function Test-S5Plan([string]$Path, [int]$Opponents, [double]$RamKillFloorGB, [d
     $ram = [double]$plan['soft_floor_available_physical_gib']; $commit = [double]$plan['soft_floor_commit_headroom_gib']
     if (-not ($ram -ge $RamKillFloorGB + 1)) { $p.Add("soft_floor_available_physical_gib $ram is not at least 1 GiB above -RamKillFloorGB $RamKillFloorGB") }
     if (-not ($commit -ge $CommitKillFloorGB + 1)) { $p.Add("soft_floor_commit_headroom_gib $commit is not at least 1 GiB above -CommitKillFloorGB $CommitKillFloorGB") }
+    if ($p.Count -eq 0) {
+        if ($null -ne $AdmittedSha256) {
+            $sha = [Security.Cryptography.SHA256]::Create()
+            try { $AdmittedSha256.Value = ([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace('-', '').ToLowerInvariant() }
+            finally { $sha.Dispose() }
+        }
+        if ($null -ne $AdmittedPlan) { $AdmittedPlan.Value = $plan }
+    }
     return $p.ToArray()
 }
 

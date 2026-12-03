@@ -689,6 +689,40 @@ T 'S5 plan preflight refuses a missing plan' (@(Test-S5Plan (Join-Path $WorkDir 
 T 'S5 plan preflight accepts -S5MaxUnits 500 and 2000' (@(Test-S5Plan $shippedPlan 4 4 8 500).Count -eq 0 -and @(Test-S5Plan $shippedPlan 4 4 8 2000).Count -eq 0)
 T 'S5 plan preflight refuses -S5MaxUnits below the first step' (@(Test-S5Plan $shippedPlan 4 4 8 499) -join ' ' -like '*below the first plan step 500*')
 
+function Test-S5PlanAdmissionCopy([string]$ShippedPlan, [string]$Fixture) {
+    $sourceDir = Join-Path $Fixture 'plan-source'
+    $runDir = Join-Path $Fixture 'plan-run'
+    New-Item -ItemType Directory -Path $sourceDir, $runDir -Force | Out-Null
+    $source = Join-Path $sourceDir 's5_stress_plan.json'
+    $plan = Get-Content -LiteralPath $ShippedPlan -Raw
+    [IO.File]::WriteAllText($source, $plan, [Text.UTF8Encoding]::new($true))
+    $goodSha = Get-FileSha256 $source
+    $admitted = $null
+    $admittedPlan = $null
+    $problems = @(Test-S5Plan $source 7 4 8 10000 ([ref]$admitted) ([ref]$admittedPlan))
+    T 'S5 plan admission returns the exact hash of the validated bytes including a BOM' ($problems.Count -eq 0 -and $admitted -ceq $goodSha)
+    $copySha = Copy-ScenarioInputs 'S5' $sourceDir $runDir -ExpectedSha256 $goodSha
+    T 'S5 stages a copy of the admitted plan unchanged' ($copySha -ceq $goodSha)
+    $relativeSha = $null
+    Push-Location -LiteralPath $sourceDir
+    try { $relativeProblems = @(Test-S5Plan 's5_stress_plan.json' 7 4 8 10000 ([ref]$relativeSha)) }
+    finally { Pop-Location }
+    T 'S5 validates a relative plan path from the current PowerShell location' ($relativeProblems.Count -eq 0 -and $relativeSha -ceq $goodSha)
+    T 'S5 role checks can read the admitted stock steps and reload schedule' ($null -ne $admittedPlan -and 2000 -in $admittedPlan['steps'] -and 2000 -in $admittedPlan['save_load_after_steps'])
+    $updated = $plan | ConvertFrom-Json -AsHashtable
+    $updated['soft_floor_available_physical_gib'] = 4
+    [IO.File]::WriteAllText($source, ($updated | ConvertTo-Json -Depth 5))
+    $refusal = ''
+    try { Copy-ScenarioInputs 'S5' $sourceDir $runDir -ExpectedSha256 $goodSha | Out-Null }
+    catch { $refusal = $_.Exception.Message }
+    T 'S5 refuses a changed copy after preflight' ($refusal -match 'differs from the admitted bytes')
+    $stale = $goodSha
+    $stalePlan = @{ steps = @(500, 2000, 10000) }
+    $invalid = @(Test-S5Plan $source 7 4 8 10000 ([ref]$stale) ([ref]$stalePlan))
+    T 'S5 failing soft-floor checks clear a prior admitted digest and parsed plan' ($invalid.Count -eq 1 -and $null -eq $stale -and $null -eq $stalePlan)
+}
+Test-S5PlanAdmissionCopy $shippedPlan (Join-Path $WorkDir 's5-plan-admission-copy')
+
 # ---- machine-wide runner lock (RIG_COINSTALL_2026-11-27 finding 4: two runners with different -GamePath and
 # -EvidenceRoot launched at once and killed each other). A temporary lock path; the real one is never touched here.
 $rl = Join-Path $WorkDir 'runner-lock\runner.lock'
