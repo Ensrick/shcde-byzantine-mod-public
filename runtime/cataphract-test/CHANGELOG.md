@@ -14,7 +14,8 @@ native launch and author acceptance are required before this becomes a release.
 
 - Codex 737bf99a7 (made on 0.1.1.7), ported onto 0.1.1.8's deferred pages: the bank builds the active-action snapshot only
   when resident plus pending bytes exceed the 384 MiB budget; the eviction itself is unchanged, and the active set still
-  includes each binding's pending action. Its WarmTrimDemand check is in dds-checks.
+  includes each binding's pending action. Its WarmTrimDemand check is in dds-checks. The resident and pending byte totals
+  are plain checked loops: the first port kept 0.1.1.8's LINQ `Sum`, whose boxed enumerator failed that check.
 - `UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly Units 0.1.77.1 to 0.1.77.10 (`e89de211`).
 
 ## 0.1.1.10 (2026-12-03, Units 0.1.77.9 dependency binding, staged, not installed)

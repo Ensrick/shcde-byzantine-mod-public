@@ -143,10 +143,12 @@ namespace ByzantineCataphractTest
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
-   long bytes=tracks.Values.Sum(t=>t.Bytes);
+   // Plain loops: LINQ Sum boxes the dictionary enumerator, which the warm-trim check counts as an allocation per frame.
+   long bytes=0;checked{foreach(Track t in tracks.Values)bytes+=t.Bytes;
 #if CAT_DDS
-   bytes+=dds?.PendingBytes(null)??0;
+   if(dds!=null)bytes+=dds.PendingBytes(null);
 #endif
+   }
    return bytes;
   }
 

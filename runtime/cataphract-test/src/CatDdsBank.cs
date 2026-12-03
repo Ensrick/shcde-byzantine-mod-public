@@ -272,7 +272,13 @@ namespace ByzantineCataphractTest
         }
 
         internal long PendingBytes(string action)
-        { AssertOwner(); return action == null ? tracks.Values.Sum(t => t.PendingBytes) : tracks[action].PendingBytes; }
+        {
+            AssertOwner();
+            if (action != null) return tracks[action].PendingBytes;
+            long sum = 0; // 0.1.1.11: a plain checked loop (the same total as Sum, without the boxed enumerator)
+            checked { foreach (Track track in tracks.Values) sum += track.PendingBytes; }
+            return sum;
+        }
 
         internal void DropPending(string action)
         {
