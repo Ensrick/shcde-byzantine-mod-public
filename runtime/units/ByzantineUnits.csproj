@@ -28,9 +28,17 @@
     <ExtenderDir Condition="'$(ExtenderDir)' == ''">$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
     <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(EnableExperimentalSelectionBar)' == 'true'">
+    <APISharedReferencePath Condition="'$(APISharedReferencePath)' == ''">$(GameDir)\BepInEx\plugins\APIShared_Serp\APIShared.dll</APISharedReferencePath>
+    <SDKReferencePath Condition="'$(SDKReferencePath)' == ''">$(GameDir)\BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll</SDKReferencePath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableExperimentalSelectionBar)' == 'true'">
+    <Reference Include="APIShared"><HintPath>$(APISharedReferencePath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineSdk"><HintPath>$(SDKReferencePath)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
   <ItemGroup>
-    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs" />
-    <Compile Include="src\SelectionBar.cs;src\SelectionBarPolicy.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
+    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs" />
+    <Compile Include="src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
     <Compile Include="$(DdsRuntimeSourceRoot)\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
@@ -72,6 +80,8 @@
     <Reference Include="ByzantineTeamHeraldry"><HintPath>$(HeraldryReferencePath)</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="CheckGameReferences" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(EnableExperimentalSelectionBar)' == 'true' and !Exists('$(APISharedReferencePath)')" Text="Opt-in issue #64 requires APISharedReferencePath to the reviewed APIShared 0.84.0 or newer reference." />
+    <Error Condition="'$(EnableExperimentalSelectionBar)' == 'true' and !Exists('$(SDKReferencePath)')" Text="Opt-in issue #64 requires SDKReferencePath to the reviewed ByzantineSdk 1.0.0 or newer reference." />
     <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Script Extender not found: $(ExtenderDir)\SHCDESE.dll" />
     <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Game assemblies not found: $(ManagedDir)" />
   </Target>

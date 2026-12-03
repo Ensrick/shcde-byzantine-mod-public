@@ -511,3 +511,30 @@ dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --vanguard-route-
 ```
 
 This early mode runs 18 managed checks against the actual BCL `VanguardRouteLogState` helper. It covers native-slot/action and art-slot/gait categories, full signed owner identity, independent flags, equal-hash distinct keys, the unchanged 64-record cap and labels for the 64th record. Warmed duplicate and capped loops each reject 100,000 observations with zero allocated bytes. A separate allocation control must report a bounded positive value; its byte size is not fixed by the oracle. The machine-readable summary is `units-vanguard-route-log-checks/1`. This mode does not call `VanguardGait.Observe`, the real logger, Unity or native/render code, and does not establish game performance or installation.
+
+## Experimental shared selection HUD (issue #64)
+
+`EnableExperimentalSelectionBar` defaults to `false`, preserving the existing
+selection behavior and dependency set. Setting it to `true` compiles
+`SelectionBarPolicy` and the three `SelectionHud*` files. The opt-in uses the
+APIShared categories and UI command broker as the selection hook owner.
+
+The opt-in requires a qualified APIShared 0.84 cohort with complete selection
+classification and corrected group-click deselection. The reviewed provider
+includes those changes at `79bcb4e6ee16db6d2112bc8e34921fa47a8ceb93`. BepInEx
+requires `APIShared_Serp` 0.84.0 and `byzantine.sdk` 1.0.0. Select the reviewed
+assemblies with `APISharedReferencePath` and `SDKReferencePath`. These optional
+references use `Private=false`. The staged SDK 1.0.0 passed static linking.
+
+Cached icon sources and category registrations have process lifetime. The
+runtime matches current unit ownership and exact GlobalId. Stock, ambiguous,
+and multiplayer selections retain native grouping. Preview identity is
+optional and guarded by its existing contract. Failed startup and repeated
+Start retire the active consumer before replacing placement. A Knight
+Champion category requires its own identity owner.
+
+The normal default and opt-in builds, consumer boundary checks, bidirectional
+saved-identity codec replay, and static dependency linking passed. Native
+save restoration, Noesis lifecycle, mixed selection commands, and visual
+review remain open in issue #64. Installation requires a separately versioned
+committed build and the normal dependency, rollback, and launch checks.

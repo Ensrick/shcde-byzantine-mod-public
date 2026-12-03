@@ -21,6 +21,10 @@ namespace ByzantineUnits
     /// </summary>
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency(ScriptExtenderGuid)]
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+    [BepInDependency("APIShared_Serp", "0.84.0")]
+    [BepInDependency("byzantine.sdk", "1.0.0")]
+#endif
     // Load after these when present so the order of the chained editor and sprite hooks is fixed.
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
@@ -50,7 +54,7 @@ namespace ByzantineUnits
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
 #if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
-        private static SelectionBar selectionBar;
+        private static SelectionHudRuntime selectionBar;
 #endif
         private static int garrisonRetryTicks;
         private static bool subscribed;
@@ -100,6 +104,12 @@ namespace ByzantineUnits
 
         private static void Start(ManualLogSource logSource, IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
         {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+            // Retire selectors before replacing their placement/art context on a repeated start.
+            try { selectionBar?.Dispose(); }
+            catch (Exception ex) { logSource.LogWarning("Previous troop selection HUD retirement failed; replacement remains independently guarded. " + ex); }
+            finally { selectionBar = null; }
+#endif
             try
             {
                 Shader shader = Shader.Find("Unlit/TeamColour");
@@ -318,6 +328,10 @@ namespace ByzantineUnits
                 StopAura();
                 pitchScoop?.Dispose();
                 pitchScoop = null;
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                selectionBar?.Dispose();
+                selectionBar = null;
+#endif
                 placement?.Dispose();
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
@@ -326,7 +340,7 @@ namespace ByzantineUnits
 #if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
             // #64: each Byzantine kind gets its own group on the troop selection bar. A failure here
             // keeps native grouping and must not stop the rest of the plugin.
-            try { selectionBar = new SelectionBar(logSource, placement, unitsDirectory); }
+            try { selectionBar = new SelectionHudRuntime(logSource, placement, unitsDirectory); }
             catch (Exception ex)
             {
                 selectionBar = null;
