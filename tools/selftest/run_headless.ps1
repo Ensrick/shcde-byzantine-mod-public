@@ -747,7 +747,8 @@ if ($Scenario -eq 'S2') {
 if ($Scenario -eq 'S5') {
     $runInputs += [pscustomobject]@{ Name = 'S5 stress plan'; Rel = 'tools/selftest/s5_stress_plan.json'; As = 's5-stress-plan.json'
         Use = 'steps, map candidates, unit mix, windows and soft floors (the driver refuses an invalid plan: S5 FAIL)'; Missing = 'S5 refuses to start' }
-    $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits)
+    $s5PlanSha256 = $null
+    $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits ([ref]$s5PlanSha256))
     Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }), -S5ExtremeTroops $([bool]$S5ExtremeTroops); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
 foreach ($in in $runInputs) {
@@ -869,7 +870,10 @@ function Add-RunInput([string]$rel, [string]$copiedAs, [string]$ifMissing, [scri
 try {
     if ($Scenario -eq 'S2') { Add-RunInput 'tools/selftest/s2_speed_targets.json' 's2-speed-targets.json' 'every S2 target is SKIP' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run } }
     if ($Scenario -eq 'S5') {
-        Add-RunInput 'tools/selftest/s5_stress_plan.json' 's5-stress-plan.json' 'S5 refuses to start' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run }
+        if (-not $s5PlanSha256) { throw 'The S5 stress plan has no admitted digest.' }
+        Add-RunInput 'tools/selftest/s5_stress_plan.json' 's5-stress-plan.json' 'S5 refuses to start' {
+            Copy-ScenarioInputs $Scenario $PSScriptRoot $run -ExpectedSha256 $s5PlanSha256
+        }
         if (-not (Test-Path -LiteralPath (Join-Path $run 's5-stress-plan.json'))) { throw 'The S5 stress plan was not copied.' }
     }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
