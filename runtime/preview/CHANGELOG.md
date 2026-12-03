@@ -3,6 +3,12 @@
 **Carry forward (2026-11-28): the next Preview build must include `d6115c35`** (PRV-05, branch
 `claude/preview-01188-prv05-20261128`, fixed in source as 0.1.18.8, not installed; recipes/0.1.18.8-prv05/README.md).
 2026-12-03: carried by the staged 0.1.18.9 (`claude/preview-01189-cold-20261203`, `1f75953b`, on `d6115c35`).
+
+**Version collisions (recorded 2026-12-03, startup-perf):** 0.1.18.8 names two builds (PRV-05 `d6115c35` and the first,
+never-staged cold build `28869000`); 0.1.18.9 names both the installed cold build `1f75953b` and Codex's private RC
+`e3f374f4`; 0.1.18.10 names both the installed engine-reads build `7c3cde96` and Codex's never-installed
+`codex/preview-prv05-hoplite-performance-20261202` `3f512cacc`. The staged 0.1.18.11 (`693de15f`) is superseded by the
+combined 0.1.18.12 before install. Every later Preview takes a new number (0.1.18.12 or higher).
 ## 0.1.19 clock/frame interval diagnostics (2026-10-22, source candidate)
 
 - Add the shared art-operation raw clock and thread endpoints without changing page loading, appearance, hash integrity or elapsed-time boundaries.
