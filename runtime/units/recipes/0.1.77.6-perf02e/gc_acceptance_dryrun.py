@@ -8,8 +8,8 @@ Lead amendment (2026-11-27, after the collector-mode row showed mode=Enabled inc
 counts only collections in frames over 50 ms (the blocking ones the player feels), each in the window of its frame
 record. Units 0.1.77.7 adds the tab-click and tab-native stages to our work rows.
 Lead amendment (2026-12-03): (3) counts a frame over 150 ms against us only when our rows are what push it over (frame
-minus our rows' time under 150 ms) or are at least half of it; otherwise it is reported, not counted. A Byzantine window
-frame that (3) does not count is still judged by (1) and (2). Our rows' time: the top-level Units/Preview phases
+minus our rows' time under 150 ms) or are at least half of it; otherwise it is reported, not counted. It applies only
+outside the Byzantine windows (lead, 2026-12-03): a Byzantine window frame over 150 ms fails (3) as before. Our rows' time: the top-level Units/Preview phases
 (driver-*, tab-click, place-call), plus hook-covered (its outside_ms from Units 0.1.77.9 / Preview 0.1.18.10, else all
 of it), plus top-level (parent 0) art rows of CataphractTest and IconBearerController, which have no phase rows.
 Usage: py -3 gc_acceptance_dryrun.py <run folder>
@@ -113,9 +113,8 @@ def main(run):
         for f in (f for f in frames if f.get('window') == i):
             ms = max(f['dt_ms'], f['sw_ms']); g = next((g for g in long_gc if g['rec'] is f), None)
             if ms <= LIMIT: continue
-            hit3, mine = counted3(f, ms) if ms > BACKSTOP else (False, 0.0)
-            if ms > BACKSTOP and hit3: v = f'FAIL (3) over 150 ms, our rows {mine:.1f} ms'
-            elif g is None: v = 'FAIL (1) no collection in this frame' + (f' ((3) not counted: our rows {mine:.1f} ms)' if ms > BACKSTOP else '')
+            if ms > BACKSTOP: v = 'FAIL (3) over 150 ms'
+            elif g is None: v = 'FAIL (1) no collection in this frame'
             elif cost is None: v = 'INCOMPLETE (2a) run GC cost not measurable'
             elif ms - cost > LIMIT: v = f'FAIL (2a) {ms - cost:.1f} ms after the GC cost'
             elif not ok2b: v = f'FAIL (2b) {ms - cost:.1f} ms after the GC cost, but window GC rate {br / sr:.2f}x stock'

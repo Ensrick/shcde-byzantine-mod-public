@@ -58,7 +58,8 @@ rows, `replaces` = the installed cohort (Heraldry 0.1.7.2 stays):
 
 - **When (3) counts:** a frame over 150 ms counts against us only when our rows are what push it over (the frame minus
   our rows' time is under 150 ms), or our rows are at least half of the frame. Otherwise it is reported, not counted.
-  A Byzantine window frame that (3) does not count is still judged by (1) and (2).
+  It applies only outside the Byzantine windows (stock windows and between windows); a Byzantine window frame over
+  150 ms fails (3) as before (lead, 2026-12-03; stress-harness 0.1.26).
 - **Our rows' time** (reference: `../0.1.77.6-perf02e/gc_acceptance_dryrun.py`):
   - the top-level Units/Preview phases: driver-panel, driver-refresh, driver-late, driver-menu, tab-click, place-call;
   - plus `hook-covered`: its `outside_ms` from this build, all of it before (an upper bound that can count paints inside
@@ -69,8 +70,11 @@ rows, `replaces` = the installed cohort (Heraldry 0.1.7.2 stays):
 - **Vectors:**
   - run-165549 ([`gc-acceptance-165549.txt`](gc-acceptance-165549.txt)): frame 5779, the stock Bedouin tab click
     (174.0 ms, our rows 6.3 ms, 167.7 ms without them), is reported, not counted. PERF-02 PASS.
-  - run-155841 ([`gc-acceptance-155841.txt`](gc-acceptance-155841.txt)): the five window stalls and frame 6090 (Preview
-    driver-refresh 472.6 ms) still count. Frame 5620 (stock tab, our rows 5.3 ms) is reported. FAIL.
+  - run-155841 ([`gc-acceptance-155841.txt`](gc-acceptance-155841.txt)): the five window stalls fail (3) as Byzantine
+    window frames; frame 6090 (Preview driver-refresh 472.6 ms) is counted; frame 5620 (stock tab, our rows 5.3 ms) is
+    reported. FAIL.
+- **Harness difference:** our rows' time here adds `outside_ms` and not the nested engine-wait. Harness 0.1.26 adds
+  hook-covered plus the nested engine-wait, an intentional overstatement (12.5 ms for frame 5779).
 
 ## Checks
 
