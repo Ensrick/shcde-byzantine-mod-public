@@ -2,11 +2,13 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>ByzantineGoodsIntegration</AssemblyName><Version>0.1.3</Version>
+    <AssemblyName>ByzantineGoodsIntegration</AssemblyName><Version>0.1.4</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><Deterministic>true</Deterministic>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
     <ManagedDir>$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed</ManagedDir>
     <ExtenderDir>$(GameDir)/BepInEx/plugins/000shcdese</ExtenderDir>
+    <!-- Declared HintPaths only (0.1.4): without this the build resolved SHCDESE from a stale checks/bin copy. -->
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory}</AssemblySearchPaths>
   </PropertyGroup>
   <ItemGroup><Compile Include="src/*.cs" /></ItemGroup>
   <ItemGroup>

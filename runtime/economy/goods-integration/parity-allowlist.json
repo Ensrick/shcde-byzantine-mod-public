@@ -1,0 +1,81 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineGoodsIntegration",
+  "baselineSha256": "05e184c89b6f6d76619bc2685106b64b0362181f3ea7e1b2882cce4a1dbd832e",
+  "versions": [
+    {
+      "from": "0.1.3",
+      "to": "0.1.4"
+    }
+  ],
+  "notes": "Feature release, not a parity rebuild: entries explain the version carriers and the reviewed changed bodies; the members the fix adds or removes remain listed as differences in the report on purpose.",
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.3 -> 0.1.4"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "assembly version 0.1.3 -> 0.1.4"
+    },
+    {
+      "member": "M:System.Void ByzantineGoodsIntegration.ArmorerContract::.cctor()",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "38b6af107f66766bb2bc4d71ad31f6a2eb76867bf8ce2095e51130b3cf2ec109",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "M:System.Int32 ByzantineGoodsIntegration.Integration::get_ResultPlayer()",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "b451adfc97a4f887b624a8fb384a5a014e34a87c1a52f2cbcdf26bcaf245e5e4",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "M:System.Void ByzantineGoodsIntegration.Integration::.ctor(BepInEx.Logging.ManualLogSource,System.Reflection.Assembly,System.String)",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "a37227cd65fa927f61b0e2730d6df83bf7ba95fd51a056284bd5f02c5caf1993",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "M:System.Void ByzantineGoodsIntegration.Integration::Freeze(System.Boolean)",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "44a7ee2fa07a7d691da5076ab5ebd49c489407ee0dd68159e6193174ee3e033d",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "M:System.Void ByzantineGoodsIntegration.Integration::Unload()",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "d8cdf39a4129567ab54d435c783be46ee58d502bff4a6f904d3839388f54d196",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "M:System.Void ByzantineGoodsIntegration.MediumGoodsSession::.ctor()",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "e30d7acc74000f7d2104856509752e964a0ecded87ab0c3c37748fcc4b7a0d6b",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "M:System.Void ByzantineGoodsIntegration.MediumGoodsSession::BeginLoad()",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "5bffcb4ab45a76b496ddd65923766068da6288e858a86224d8fd10ffd54f02b8",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against af80a3ec (Codex, codex/medium-goods-result-session-20261202): result player kept by MediumGoodsSession; or the Armorer 0.2.7 pin c1c5b483"
+    },
+    {
+      "member": "T:ByzantineGoodsIntegration.Plugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.3 -> 0.1.4"
+    }
+  ]
+}

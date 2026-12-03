@@ -1,0 +1,60 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineArmorerUI",
+  "baselineSha256": "1248ea94953adfcc3ce404bb63b6f6a90ddd838f1da647d13d585e73b489e58e",
+  "versions": [
+    {
+      "from": "0.2.6",
+      "to": "0.2.7"
+    }
+  ],
+  "notes": "Feature release, not a parity rebuild: entries explain the version carriers and the reviewed changed bodies; the members the fix adds or removes remain listed as differences in the report on purpose.",
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.2.6 -> 0.2.7"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "assembly version 0.2.6 -> 0.2.7"
+    },
+    {
+      "member": "M:ByzantineArmorerUI.MediumState/RecordKind ByzantineArmorerUI.MediumArchive::Peek(System.Byte[])",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "f4bc598e356cc8e789c16dd48cd96fed2cabc148a28074ee9bbaf8e93f777826",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against ba79cb77 (Codex, codex/medium-reader-save-floor-20261202): reader-floor check for envelopes whose minimum reader exceeds 2; kept passive"
+    },
+    {
+      "member": "M:System.Boolean ByzantineArmorerUI.MediumArchive::TryReadEntries(System.Byte[],System.Collections.Generic.Dictionary`2<System.String,System.Byte[]>&,System.String&)",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "5c05fe934e374ff79c9efee551c88484f17676858c029c14a8e130b0652e9b75",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against ba79cb77 (Codex, codex/medium-reader-save-floor-20261202): reader-floor check for envelopes whose minimum reader exceeds 2; kept passive"
+    },
+    {
+      "member": "M:System.Void ByzantineArmorerUI.MediumEconomy::LoadPrivate(System.Byte[])",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "a979908a5737d61230df6f64e54b97849ca8150e52692e0d096bcbd27d733b22",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against ba79cb77 (Codex, codex/medium-reader-save-floor-20261202): reader-floor check for envelopes whose minimum reader exceeds 2; kept passive"
+    },
+    {
+      "member": "M:ByzantineArmorerUI.MediumPrivateLoad/Result ByzantineArmorerUI.MediumPrivateLoad::Load(ByzantineArmorerUI.MediumState,System.Byte[],System.Boolean,System.Boolean,System.Boolean)",
+      "kind": "method-body",
+      "class": "A3",
+      "reviewedDiffSha256": "1a23a82321169679910228fd985a6a96145280471279675972e02ea269f2220a",
+      "reason": "reviewed 2026-12-03 (Claude, medium-b2b) against ba79cb77 (Codex, codex/medium-reader-save-floor-20261202): reader-floor check for envelopes whose minimum reader exceeds 2; kept passive"
+    },
+    {
+      "member": "T:ByzantineArmorerUI.Plugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.2.6 -> 0.2.7"
+    }
+  ]
+}

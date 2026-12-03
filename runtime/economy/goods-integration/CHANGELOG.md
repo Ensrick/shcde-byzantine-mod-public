@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.4 (2026-12-03)
+
+PROPOSED: staged, not installed. Codex's fixes of the branches codex/medium-goods-result-session-20261202
+(af80a3ec) and codex/medium-goods-reader-compat-20261202 (bb490a75's check only), rebased onto main; the
+rollout a53823a5 had built them under the unchanged version 0.1.3.
+
+- Keep Medium Armor score counters attached to the completed mission's local player slot after teardown.
+  The next mission resets the slot and counters. A controlled managed fixture checks a slot change after
+  unload and the next map without a saved payload. Live score-screen acceptance remains pending.
+- Pin ByzantineArmorerUI 0.2.7 (`c1c5b483...`, built from 37cd7904) beside 0.2.4.1, 0.2.5 and the installed
+  0.2.6, so either install order works. Codex's pin of his private 0.2.6 reader build (2dd2c25b, never
+  installed) is not taken. GoodsChecks also proves that a staged Armorer is refused when only the
+  installed build's hash is allowed.
+
 ## 0.1.3 (2026-11-27)
 
 PROPOSED: staged, not installed. The installed 0.1.2 source (c0d69a1f) plus one more exact Armorer pin:
