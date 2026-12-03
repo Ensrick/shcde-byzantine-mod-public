@@ -83,6 +83,11 @@ no check or identity uses it.
 3. Backstop: no frame over 150 ms, collection or not: every Byzantine placement-window frame, and (lead amendment,
    2026-11-27) every other frame of the placement phase (stock windows and between windows) that holds any of our
    rows. A frame over 150 ms outside the Byzantine windows with none of our rows is reported, not counted.
+   **Amended again by the lead 2026-12-03:** (3) counts a frame only when our rows are what push it over 150 ms (the
+   frame minus our rows' time is under 150 ms) or our rows are at least half the frame; otherwise it is reported, not
+   counted. A Byzantine window frame that (3) does not count is still judged by (1) and (2). Our rows' time is defined
+   in `../0.1.77.9-engine-reads/README.md` and implemented in `gc_acceptance_dryrun.py` (run-20261203-165549: the stock
+   tab click, 174.0 ms with our rows 6.3 ms, is reported).
 
 **Correction to the proposal's rationale** (it said every frame hosting a collection reaches about 100 ms; the dry
 run below shows otherwise): not every collection is expensive. In the 45 s of placements of
@@ -126,11 +131,12 @@ Inputs are the BepInEx log events of source `Byzantine units`, read uncapped (no
   `event=art-phase` row of a `Byzantine*` plugin whose `utc` (operation start) lies in the frame interval
   [frame_utc - max(dt_ms, sw_ms), frame_utc]. Art rows are Unity-thread operations: background prefetch reads write
   none (`ReadCore(..., evidence: false)`).
-- **Verdict per Byzantine window frame over 100 ms:** over 150 ms -> FAIL (3); no matched GC -> FAIL (1); cost not
+- **Verdict per Byzantine window frame over 100 ms:** over 150 ms and counted by (3) as amended -> FAIL (3); no
+  matched GC -> FAIL (1); cost not
   measurable -> INCOMPLETE; frame minus cost over 100 -> FAIL (2a); (2b) failing -> FAIL (2b); else PASS (2). The
   placement call (`call_ms`) and the stock-baseline rules of the current check stay as they are.
-- **Verdict per other placement-phase frame over 150 ms:** any of our rows in it -> FAIL (3), naming the rows; none ->
-  reported only.
+- **Verdict per other placement-phase frame over 150 ms:** our rows in it and counted by (3) as amended -> FAIL (3),
+  naming the rows; otherwise reported only (with our rows' time and the frame without them).
 
 Reference implementation and test vectors (amended rule): [`gc_acceptance_dryrun.py`](gc_acceptance_dryrun.py) on
 run-153351 ([`gc-acceptance-153351.txt`](gc-acceptance-153351.txt): #50 INCOMPLETE (2a), no GC-only frame; #67 FAIL

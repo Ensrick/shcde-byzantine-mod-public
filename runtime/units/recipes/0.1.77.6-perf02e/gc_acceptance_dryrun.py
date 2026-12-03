@@ -7,6 +7,11 @@ Byzantine windows with none of our rows are reported, not counted.
 Lead amendment (2026-11-27, after the collector-mode row showed mode=Enabled incremental=true slice_ns=3000000): (2b)
 counts only collections in frames over 50 ms (the blocking ones the player feels), each in the window of its frame
 record. Units 0.1.77.7 adds the tab-click and tab-native stages to our work rows.
+Lead amendment (2026-12-03): (3) counts a frame over 150 ms against us only when our rows are what push it over (frame
+minus our rows' time under 150 ms) or are at least half of it; otherwise it is reported, not counted. A Byzantine window
+frame that (3) does not count is still judged by (1) and (2). Our rows' time: the top-level Units/Preview phases
+(driver-*, tab-click, place-call), plus hook-covered (its outside_ms from Units 0.1.77.9 / Preview 0.1.18.10, else all
+of it), plus top-level (parent 0) art rows of CataphractTest and IconBearerController, which have no phase rows.
 Usage: py -3 gc_acceptance_dryrun.py <run folder>
 """
 import datetime, json, re, statistics, sys
@@ -28,11 +33,17 @@ def main(run):
     phase = re.compile(r'BZSTAT schema=1 kind=counter plugin=(\S+) utc=(\S+) event=frame-phase stage=(\S+) frame=(\d+) elapsed_ms=(\S+)(.*)')
     art = re.compile(r'plugin=(Byzantine\S+) .*?utc=(\S+) .*?event=art-phase stage=(\S+)(?: .*?elapsed_ms=(\S+))?')
     gc, work, alloc, arts, proof, mode = [], {}, {}, [], 0, None
+    TOP = {'driver-panel', 'driver-refresh', 'driver-late', 'driver-menu', 'tab-click', 'place-call'}
+    own_ms, own_art = {}, []   # (3) amendment: our rows' time per harness interval; top-level art rows without phases
+    top_art = re.compile(r'plugin=(ByzantineCataphractTest|ByzantineIconBearerController) .*?utc=(\S+) .*?event=art-phase '
+                         r'stage=\S+ .*?parent_id=0 .*?elapsed_ms=(\S+)')
     for line in open(run + '/LogOutput.log', encoding='utf-8', errors='replace'):
         m = phase.search(line)
         if not m:
             a = art.search(line) if 'event=art-phase' in line else None
             if a: arts.append((ts(a.group(2)), a.group(1)[9:] + ':' + a.group(3)))   # Unity-thread operations only
+            t = top_art.search(line) if 'parent_id=0' in line else None
+            if t: own_art.append((ts(t.group(2)), float(t.group(3))))
             continue
         plugin, utc, stage, frame, ms, rest = m.groups(); frame, ms = int(frame), float(ms)
         if plugin == 'ByzantineUnits': proof += 1
@@ -46,6 +57,11 @@ def main(run):
         elif stage in TIMED and ms >= WORK_MS:
             own = int(re.search(r'paint_frame=(\d+)', rest).group(1)) if stage == 'hook-covered' else frame
             work.setdefault(own, []).append(f'{plugin[9:]}:{stage} {ms:.1f}')
+            if stage in TOP and plugin in ('ByzantineUnits', 'ByzantinePreview'):
+                own_ms[own] = own_ms.get(own, 0.0) + ms
+            elif stage == 'hook-covered':
+                outside = re.search(r'outside_ms=(\S+)', rest)
+                own_ms[own] = own_ms.get(own, 0.0) + (float(outside.group(1)) if outside else ms)
     print('GC evidence:', f'collector-mode {mode}' if mode else
           (f'no collector-mode row (Units older than 0.1.77.6); {proof} ByzantineUnits frame-phase rows' if proof else
            'ABSENT: ByzantineUnits frame-phase rows missing, GC acceptance cannot be evaluated (INCOMPLETE, never PASS)'))
@@ -84,12 +100,22 @@ def main(run):
     print(f'(2b) Byzantine windows {bn} blocking collections in {bs:.1f} s = {br:.3f}/s ({bh}/{len(byz)} windows); stock {sn} in {ss:.1f} s '
           f'= {sn / ss:.3f}/s, floored {sr:.3f}/s ({sh}/{len(stock)} windows): ratio {br / sr:.2f}, limit 2 -> {"PASS" if ok2b else "FAIL"}')
     verdicts = []
+
+    def our_time(f):
+        end = ts(f['frame_utc']); start = end - max(f['dt_ms'], f['sw_ms']) / 1000
+        return own_ms.get(f['driver_interval'], 0.0) + sum(ms for t, ms in own_art if start <= t <= end)
+
+    def counted3(f, ms):
+        mine = our_time(f)
+        return ms - mine < BACKSTOP or mine >= ms / 2, mine
+
     for i in byz:
         for f in (f for f in frames if f.get('window') == i):
             ms = max(f['dt_ms'], f['sw_ms']); g = next((g for g in long_gc if g['rec'] is f), None)
             if ms <= LIMIT: continue
-            if ms > BACKSTOP: v = 'FAIL (3) over 150 ms'
-            elif g is None: v = 'FAIL (1) no collection in this frame'
+            hit3, mine = counted3(f, ms) if ms > BACKSTOP else (False, 0.0)
+            if ms > BACKSTOP and hit3: v = f'FAIL (3) over 150 ms, our rows {mine:.1f} ms'
+            elif g is None: v = 'FAIL (1) no collection in this frame' + (f' ((3) not counted: our rows {mine:.1f} ms)' if ms > BACKSTOP else '')
             elif cost is None: v = 'INCOMPLETE (2a) run GC cost not measurable'
             elif ms - cost > LIMIT: v = f'FAIL (2a) {ms - cost:.1f} ms after the GC cost'
             elif not ok2b: v = f'FAIL (2b) {ms - cost:.1f} ms after the GC cost, but window GC rate {br / sr:.2f}x stock'
@@ -104,7 +130,9 @@ def main(run):
         ms = max(f['dt_ms'], f['sw_ms']); end = ts(f['frame_utc'])
         if ms <= BACKSTOP or f.get('window', -1) in byz or not (first <= end <= last): continue
         o = ours(f); where = f"window {f['window']} ({wins[f['window']]['label']}, stock)" if f.get('window', -1) in wins else 'between windows'
-        if o: v = 'FAIL (3) over 150 ms with our rows'; verdicts.append(v)
+        hit3, mine = counted3(f, ms)
+        if o and hit3: v = f'FAIL (3) over 150 ms, our rows {mine:.1f} ms'; verdicts.append(v)
+        elif o: v = f'reported, not counted (our rows {mine:.1f} ms; {ms - mine:.1f} ms without them)'
         else: v = 'reported, not counted (none of our rows)'
         print(f"   frame {f['driver_interval']} {where} {ms:.1f} ms: {v}; our rows: {', '.join(o[:6]) or 'none'}")
     print('PERF-02 frames:', 'FAIL' if any(v.startswith('FAIL') for v in verdicts) else

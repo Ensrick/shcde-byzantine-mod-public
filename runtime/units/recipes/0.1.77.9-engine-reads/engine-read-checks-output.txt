@@ -1,0 +1,20 @@
+== 1. uncontended: the lock is taken at once and the value stored
+PASS free lock: entered, caller holds it
+PASS Exit releases it
+== 2. the engine holds the lock: a fresh value is used without waiting
+PASS busy lock, value from this frame: cached 41 in 1.3 ms, lock not taken
+PASS the cached read is counted (engine-cached row)
+PASS value 30 frames old: still used
+== 3. too old or never read: one waiting read, as before
+PASS value 31 frames old: waits for the lock (307 ms)
+PASS unit never read: waits for the lock (202 ms)
+== 4. other threads never use the cache
+PASS non-Unity thread with a fresh value: waits for the lock (202 ms)
+PASS non-Unity thread: Put stores nothing
+== 5. EngineScope inside a held lock is not counted twice; bounded cache
+PASS nested EngineScope: no second engine-lock record
+PASS outer EngineScope: one record
+PASS cache bounded at 4096 entries (cleared, then refilled)
+== 6. read-delay gate
+PASS outside a batch-mode self-test launch: no delay, one acknowledgement with gate=off (BZSTAT schema=1 kind=counter plugin=EngineReadChecks utc=2026-12-03T23:07:35.1766097Z event=read-delay delay_ms=0 gate=off)
+PASS 13 checks passed, 0 failed

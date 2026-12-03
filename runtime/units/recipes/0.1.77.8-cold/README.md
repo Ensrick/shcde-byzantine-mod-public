@@ -16,7 +16,8 @@ reads, behaviour of the 45-frame fallback and the synchronous ghost path under s
 reads never block the Unity thread, consider a background warm of the page files after measuring its cost, and
 propose how S1 can measure a cold cache.
 
-Status: **staged, not installed**. Bundle `_work/cold-20261203/bundle` ([`new-files.json`](new-files.json)), six rows,
+Status: **installed** 2026-12-03 16:44 (receipt `runtime/abi/receipts/20261203-164431.json`; G0 run-20261203-164523 PASS;
+warm S1 run-20261203-165549: engine-wait 95% of wait plus hold, see `../0.1.77.9-engine-reads/README.md`). Bundle `_work/cold-20261203/bundle` ([`new-files.json`](new-files.json)), six rows,
 `replaces` = the installed cohort (Heraldry 0.1.7.2 stays). Preview is numbered 0.1.18.9 and carries PRV-05
 (`d6115c35`, which took 0.1.18.8); the first cold Preview build `28869000` (also numbered 0.1.18.8) is superseded
 and was never staged for install ([`../../../preview/recipes/0.1.18.9-cold/README.md`](../../../preview/recipes/0.1.18.9-cold/README.md)):

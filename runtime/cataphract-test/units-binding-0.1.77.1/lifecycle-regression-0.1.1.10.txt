@@ -1,0 +1,9 @@
+Cat build_check.py --source-ref 44bdd559cef345e2ddf35e55a4b4f9fccb0b8c52 (export of the 0.1.1.10 side commit, scratch folder), 2026-12-03
+exit 0  1.6 s  build CataphractTest.csproj
+exit 0  1.6 s  build Checks.csproj
+exit 0  0.1 s  Checks.dll
+exit 0  1.7 s  build Lifecycle.csproj
+exit 0  0.2 s  Lifecycle.dll normal
+exit 0  0.3 s  Lifecycle.dll delay
+exit 0  0.2 s  Lifecycle.dll hash
+exit 0  0.5 s  Lifecycle.dll missing

@@ -1,0 +1,7 @@
+GC evidence: collector-mode mode=Enabled incremental=true slice_ns=3000000 heap_bytes=306221056
+collections in the placement phase: 17 (17 gc rows); 1 of the rows fall in a frame over 50 ms
+   frame   6265 window  -1 -          82.8 ms  heap 991 MiB  our rows: Preview:driver-refresh 66.1, Units:hook-covered 11.5
+run GC cost (median GC-only frame over 50 ms in the placement phase): not measurable in this run
+(2b) Byzantine windows 0 blocking collections in 23.5 s = 0.000/s (0/39 windows); stock 0 in 18.0 s = 0.000/s, floored 0.055/s (0/30 windows): ratio 0.00, limit 2 -> PASS
+   frame 5779 between windows 174.0 ms: reported, not counted (our rows 6.3 ms; 167.7 ms without them); our rows: Units:hook-covered 6.3
+PERF-02 frames: PASS (no over-limit frame left) (calls and stock baseline still as the current check)

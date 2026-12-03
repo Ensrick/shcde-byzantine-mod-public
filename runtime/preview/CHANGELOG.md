@@ -16,7 +16,12 @@
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.9 cold-session diagnostics on PRV-05 (2026-12-03, STAGED from a side branch, not installed)
+## 0.1.18.10 non-blocking engine reads in the paint path (2026-12-03, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-011810-engine-reads-20261203` (7c3cde96 on 0.1.18.9 1f75953b, which carries PRV-05).
+  Record: `runtime/units/recipes/0.1.77.9-engine-reads/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.10.
+
+## 0.1.18.9 cold-session diagnostics on PRV-05 (2026-12-03, installed 16:44, receipt 20261203-164431)
 
 - Built from `claude/preview-01189-cold-20261203` (1f75953b on 0.1.18.8 PRV-05 d6115c35). Record:
   `recipes/0.1.18.9-cold/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.9. The first cold build (28869000), also
