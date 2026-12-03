@@ -72,9 +72,14 @@ references no APIShared assembly and adds its new types to the satellite.
 
 ## Status (2026-12-03)
 
-- Shipped next: 0.2.7 / 0.1.4, the save fixes only (they work on APIShared 0.73.4).
-- Preserved: branch `claude/medium-drain-carrier-preserve` off e754e745 with the drain patch, the drain save
-  verifier (under tools/medium/) and the carrier original-binding postimage, APIShared pins repointed to
-  develop ed0c11c.
+- Staged, not installed: Armorer 0.2.7 (37cd7904) + Goods 0.1.4 (3d7c1f53), the save fixes only (they work
+  on APIShared 0.73.4); bundle `_work/medium-b2b-20261203/stage-0.2.7-0.1.4`.
+- Preserved: branch `claude/medium-drain-carrier-preserve` (f7c4d2e8, local only) off e754e745 with the
+  drain patch, the drain save verifier (tools/medium/) and the carrier original-binding postimage
+  (tools/medium/protected-carrier/), APIShared pins repointed to develop ed0c11c. Results: drain 4,972;
+  carrier transaction 443 and original binding 1,018 on ed0c11c (same as on the draft pins); verifier
+  14/14 on SE 2.15.0 and 2.14.6 after one fix: it read APIShared's reader-3 storage record through the 0.2.7
+  floor, so the branch adds `MediumArchive.TryReadEntries(data, readerVersion, ...)`. Land that overload
+  with the verifier. The controller checks need their APIShared boundary updated for ed0c11c internals.
 - Parked until an APIShared release: lines 2, 4 and 5 (NativeStorageArmoryCapacity, #159 removal receipts,
   the loaded-map binding, #188).
