@@ -100,7 +100,7 @@ widens the old count-limited reader; older binaries retain their count limits.
 It does not supply native pre-effect capacity, protected save enrollment or archive
 preservation, and no plugin build, installation or issue #68 closure is claimed.
 
-## Release 0.5.5.4 (2026-11-27, PROPOSED)
+## Release 0.5.5.4 (2026-11-27, INSTALLED 2026-11-27)
 
 The first release built from this committed project (BepInPlugin 0.5.5.4; other version channels
 unchanged). It is the recovered 0.5.5.3 behavior plus the three corrections above, including the
@@ -110,3 +110,11 @@ codec correction. See
 `tools/abi/build_plugin_from_commit.py --project runtime/garrison/StrongholdStaticPreview.csproj
 --plugin-folder StrongholdStaticPreview --game <game> --sdk 9.0.311` and install through
 `tools/abi/install_abi_migration.py`.
+
+## Release 0.5.5.5 (2026-12-03, PROPOSED)
+
+0.5.5.4 plus Codex's two default-path fixes of 2026-12-03 (owned Ruin clicks are not captured,
+observer log failures are contained, offer details on hover only); see [CHANGELOG.md](CHANGELOG.md).
+Stage it with `py -3 runtime/garrison/stage.py --commit <sha> --game <game> --out <fresh folder>`,
+which runs the default, Pitch and Receipt check modes, their RED runs against the 0.5.5.4 sources,
+two identical builds and the candidate AbiCheck, and reads the version from StonePreviewPlugin.cs.

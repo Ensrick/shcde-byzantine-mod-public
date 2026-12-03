@@ -4,7 +4,31 @@ Earlier versions (0.5.4 to 0.5.5.3) are recorded in the [source-recovery report]
 the [diagnostic transform recipe](../garrison-editor-20261009/README.md) and the installation receipts.
 The BepInPlugin version is the release version; the assembly version channels stay as the README describes.
 
-## 0.5.5.4 (2026-11-27; PROPOSED, staged, not installed)
+## 0.5.5.5 (2026-12-03; PROPOSED, staged, not installed)
+
+Codex's two default-path Garrison fixes from 2026-12-03, landed on main by Claude (garrison-land):
+
+- **An editor Ruin click another owner already took is not captured** (Codex da063ae6a). When an
+  earlier handler had already set SkipOriginal on a committed editor click, 0.5.5.4 still tracked
+  the click and queued a Ruins capture for a building the click never placed. The Ruin path now
+  requires `!SkipOriginal`, like the Garrison path. Default case Mapper.RuinPriorOwnerIsNotCaptured.
+- **A failing reservation-observer log cannot stop later observers** (same commit). The observer
+  loop's diagnostic `LogHelper.Error` is itself guarded, so a throwing log sink after a throwing
+  observer no longer escapes the notification and skips the remaining observers. Payment and
+  identity publication already happen before the notification. New separate checks mode
+  `-p:ReceiptObserverChecks=true` (6 cases) links the actual store, consumer, provider and SDK
+  receipt sources.
+- **Troop offer details show on hover only** (Sol ba97590). The always-visible name and price
+  labels under the eight portraits and the idle "select a troop / Medium armour / Swords" text are
+  gone; the details box appears only while an offer is hovered, and refused offers stay hoverable.
+  Recruit also refuses an offer whose portrait is disabled (the hit box now stays enabled for
+  hover), and hover/click callbacks from a detached HUD root are ignored.
+
+No paid-recruitment, native payment, rally or SDK building-panel change is included (those stay on
+claude/ branches, default off). GarrisonPlacementAction.cs and GarrisonRecruitmentPanel.cs keep
+main's LF bytes. Native layout, click behaviour and the author's in-game check remain open.
+
+## 0.5.5.4 (2026-11-27; INSTALLED 2026-11-27 13:03, receipt runtime/abi/receipts/20261127-130300.json)
 
 First release built from the committed source (runtime/garrison) instead of a transformed
 binary. Installed 0.5.5.3 (`6e40723b...`) = the recovered source; this release adds the three
