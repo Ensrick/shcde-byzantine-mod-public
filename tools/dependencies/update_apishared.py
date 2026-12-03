@@ -30,7 +30,9 @@ sys.path.insert(0, str(REPO / 'tools' / 'game_install'))
 import install_abi_migration as guarded  # noqa: E402
 
 install_lock = guarded.install_lock
-RECEIPTS = REPO / 'runtime' / 'dependencies' / 'apishared'
+# Rehearsals on a game copy (rig, fixture) keep their receipts out of the live record:
+# apply_dependency_cohort.ps1 sets APISHARED_RECEIPT_DIR for any game path other than the live one.
+RECEIPTS = Path(os.environ['APISHARED_RECEIPT_DIR']) if os.environ.get('APISHARED_RECEIPT_DIR') else REPO / 'runtime' / 'dependencies' / 'apishared'
 ABICHECK = REPO / 'tools' / 'abi' / 'AbiCheck' / 'bin' / 'Release' / 'net9.0' / 'AbiCheck.dll'
 PLUGIN = 'BepInEx/plugins/APIShared_Serp/'
 BOOTSTRAP = 'BepInEx/patchers/APIShared.DependencyBootstrap.dll'

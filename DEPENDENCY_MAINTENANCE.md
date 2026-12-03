@@ -280,3 +280,20 @@ final ABI, receipt and journal failures, a game appearing after lock acquisition
 foreign files/receipts, exact rollback, legacy proof and dirty updater refusal.
 Those temporary-file checks do not establish process-death recovery, power-loss
 atomicity, real lock/process behavior, native activation or gameplay acceptance.
+## Coordinated cohort: APIShared, Script Extender and dependents in one command
+
+`tools/dependencies/apply_dependency_cohort.ps1 -Manifest <cohort.json> -OutputRoot <fresh dir>` orders
+the two maintained updaters under ONE outer install lock (their own lock requests nest): first
+`update_apishared.py install`, then `update_script_extender.ps1 -DependentBundle`. `-DryRun` runs every
+check without a game write: package digests (SE against the official registry, APIShared against its
+provenance), installed baselines and dependent preimages, SE currency, both installers' own dry runs, the
+SE compatibility gate for the final cohort (candidate SE + APIShared DLLs + dependents) and for the
+intermediate cohort (installed SE + new APIShared), and a fingerprint of every file under BepInEx core,
+config, patchers, plugins and tools plus the SE root files. A failure after the first write restores the
+previous cohort and requires the install to equal that fingerprint again, else the lock is retained.
+`-Rollback -CohortReceipt <COHORT_RECEIPT.json>` undoes a completed cohort through the SE transaction's
+durable prestate restore and the APIShared receipt rollback, then requires the fingerprint again; it
+refuses before writing when files outside the cohort changed since the install (silent self-test runs put
+their changes back, an ordinary play session does not). For a game copy (`-GamePath`, the rig or a
+fixture), APIShared receipts go to `<OutputRoot>\apishared-receipts` (`APISHARED_RECEIPT_DIR`) instead of
+`runtime/dependencies/apishared`. The author's go naming both versions is still required for the live game.
