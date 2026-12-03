@@ -114,7 +114,7 @@ namespace StrongholdStaticPreview
             int tokenForClick = 0;
             if (armedRuin >= 0 &&
                 args.Mapper == (int)BuildingPreviewCatalog.Entries[armedRuin].Mapper &&
-                !args.InGame && args.IsCommittedClick)
+                !args.InGame && args.IsCommittedClick && !args.SkipOriginal)
             {
                 tokenForClick = ruins.TrackClick(armedRuin, args.CursorTileX, args.CursorTileY, args.Size, args.PlayerId);
                 ruinClicks.Push(tokenForClick);

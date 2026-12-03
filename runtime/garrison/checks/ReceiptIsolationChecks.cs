@@ -1,6 +1,6 @@
 #nullable disable
-// Extend the existing PitchContractChecks configuration, which compiles the
-// actual GarrisonRecruitment.cs. Only its logging leaf is substituted below.
+// Pitch mode retains the four direct publisher cases. Receipt mode additionally
+// links the actual consumer and identity store for inbound reservation checks.
 using SHCDESE.Interop;
 using StrongholdStaticPreview;
 using System;
@@ -13,7 +13,11 @@ internal static class ReceiptIsolationChecks
         ("Receipt.ValuesAndObserverOrderArePreserved", ValuesAndOrder),
         ("Receipt.MutationCannotChangeAnotherObserver", Mutation),
         ("Receipt.RetainedPayloadsAreIndependent", Retained),
-        ("Receipt.ThrowingMutationCannotChangeAnotherObserver", ThrowingMutation)
+        ("Receipt.ThrowingMutationCannotChangeAnotherObserver", ThrowingMutation),
+#if GARRISON_RECEIPT_OBSERVER_CHECKS
+        ("Receipt.DiagnosticFailureCannotBreakCommittedPublication", DiagnosticFailureCannotBreakCommittedPublication),
+        ("Receipt.RefusedMediumNeverReachesPublication", RefusedMediumNeverReachesPublication)
+#endif
     };
 
     private static void Check(bool value, string message)
@@ -100,4 +104,143 @@ internal static class ReceiptIsolationChecks
         Check(observedErrors.Count == 1 && ReferenceEquals(observedErrors[0], marker) &&
             Same(expected, source) && Same(expected, later), "The original exception must be logged once while later observers receive an intact independent bill.");
     }
+
+#if GARRISON_RECEIPT_OBSERVER_CHECKS
+    // These are inbound receipt-processing checks, not payment, native-buyer or
+    // candidate-identity qualifications. The actual SDK receipt and consumer
+    // OnReserved path run with a real projected identity store.
+    private static Action<ByzantineSdk.RecruitmentReservation> BindOnReserved(GarrisonRecruitment owner)
+    {
+        var method = typeof(GarrisonRecruitment).GetMethod("OnReserved",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        Check(method != null, "The actual Garrison reservation callback is unavailable.");
+        return (Action<ByzantineSdk.RecruitmentReservation>)Delegate.CreateDelegate(
+            typeof(Action<ByzantineSdk.RecruitmentReservation>), owner, method);
+    }
+
+    private static void DiagnosticFailureCannotBreakCommittedPublication()
+    {
+        var entry = GarrisonRecruitment.Find("byzantine:fire_siphoner");
+        Check(entry != null && !entry.UsesMedium, "The real Fire offer must not require Medium consumption.");
+        var identities = new GarrisonIdentityStore();
+        identities.AddBuilding(101);
+        // Slot/global values are fixture data, not proof of a native reservation.
+        var inbound = new ByzantineSdk.RecruitmentReservation(entry.Offer, 1, 501, 1, 101, 1,
+            entry.Gold, new Dictionary<eGoods, int> { { eGoods.STORED_PITCH_RAW, 1 } }, false);
+        var expected = new GarrisonRecruitmentReceipt {
+            UnitKey = entry.Key, NativeCarrier = entry.Carrier, UnitId = 1, UnitGlobalId = 501,
+            OwnerPlayerId = 1, GarrisonId = 1, GarrisonGlobalId = 101, GoldPaid = entry.Gold,
+            MediumArmorPaid = 0, StableLinked = false
+        };
+        expected.GoodsPaid.Add(eGoods.STORED_PITCH_RAW, 1);
+        var observerFailure = new ApplicationException("committed-observer-marker");
+        var diagnosticFailure = new ApplicationException("diagnostic-sink-marker");
+        var logged = new List<Exception>();
+        int firstCalls = 0, laterCalls = 0;
+        bool storeAlreadyCommitted = false;
+        GarrisonRecruitmentReceipt later = null;
+        Exception escaped = null;
+        Action<GarrisonRecruitmentReceipt> one = value => {
+            firstCalls++;
+            value.UnitKey = "observer-owned-mutation";
+            value.GoldPaid = -1;
+            value.GoodsPaid.Clear();
+            throw observerFailure;
+        };
+        Action<GarrisonRecruitmentReceipt> two = value => {
+            laterCalls++;
+            storeAlreadyCommitted = identities.TryGetUnit(501, out string key, out int building) &&
+                key == entry.Key && building == 101;
+            later = value;
+        };
+        var oldSink = SHCDESE.Logging.LogHelper.FixtureErrorSink;
+        using (var recruitment = new GarrisonRecruitment(new BepInEx.Logging.ManualLogSource(),
+            identities, _ => false, () => false))
+        {
+            var onReserved = BindOnReserved(recruitment);
+            try
+            {
+                SHCDESE.Logging.LogHelper.FixtureErrorSink = (error, message) => {
+                    logged.Add(error);
+                    throw diagnosticFailure;
+                };
+                GarrisonRecruitmentEvents.NativePurchaseReserved += one;
+                GarrisonRecruitmentEvents.NativePurchaseReserved += two;
+                try
+                {
+                    lock (ByzantineSdk.GameSimulationAPI.SyncRoot) onReserved(inbound);
+                }
+                catch (Exception error) { escaped = error; }
+            }
+            finally
+            {
+                GarrisonRecruitmentEvents.NativePurchaseReserved -= two;
+                GarrisonRecruitmentEvents.NativePurchaseReserved -= one;
+                SHCDESE.Logging.LogHelper.FixtureErrorSink = oldSink;
+            }
+        }
+        // Assertions stay outside every observer and diagnostic callback: publisher
+        // isolation must not turn a failed assertion into an apparently passing check.
+        Check(escaped == null, "A diagnostic sink failure must not escape committed receipt publication.");
+        Check(identities.TryGetUnit(501, out string committedKey, out int committedBuilding) &&
+            committedKey == entry.Key && committedBuilding == 101,
+            "Actual OnReserved must retain the identity committed before notification.");
+        Check(firstCalls == 1 && laterCalls == 1 && storeAlreadyCommitted && Same(expected, later),
+            "The later observer must run once after identity commit and receive the intact independent receipt.");
+        Check(logged.Count == 1 && ReferenceEquals(logged[0], observerFailure),
+            "The diagnostic leaf must receive the original observer failure exactly once.");
+        Check(inbound.GoodsPaid.Count == 1 &&
+            inbound.GoodsPaid.TryGetValue(eGoods.STORED_PITCH_RAW, out int rawPaid) && rawPaid == 1 &&
+            ReferenceEquals(inbound.Offer, entry.Offer) && inbound.GoldPaid == entry.Gold,
+            "Observer mutation must not alter the inbound SDK receipt.");
+    }
+
+    private static void RefusedMediumNeverReachesPublication()
+    {
+        var entry = GarrisonRecruitment.Find("byzantine:cataphract");
+        Check(entry != null && entry.UsesMedium, "The real Cataphract offer must require Medium consumption.");
+        var identities = new GarrisonIdentityStore();
+        identities.AddBuilding(101);
+        var inbound = new ByzantineSdk.RecruitmentReservation(entry.Offer, 1, 501, 1, 101, 1,
+            entry.Gold, new Dictionary<eGoods, int> { { eGoods.STORED_MACES, 1 } }, true);
+        bool oldRefusal = MediumArmorBridge.RefuseConsume;
+        int oldConsumeCalls = MediumArmorBridge.ConsumeCalls;
+        var oldSink = SHCDESE.Logging.LogHelper.FixtureErrorSink;
+        int events = 0, diagnostics = 0, consumeCalls = 0;
+        Exception escaped = null;
+        Action<GarrisonRecruitmentReceipt> observer = _ => events++;
+        using (var recruitment = new GarrisonRecruitment(new BepInEx.Logging.ManualLogSource(),
+            identities, _ => false, () => false))
+        {
+            var onReserved = BindOnReserved(recruitment);
+            try
+            {
+                MediumArmorBridge.RefuseConsume = true;
+                MediumArmorBridge.ConsumeCalls = 0;
+                SHCDESE.Logging.LogHelper.FixtureErrorSink = (error, message) => diagnostics++;
+                GarrisonRecruitmentEvents.NativePurchaseReserved += observer;
+                try
+                {
+                    lock (ByzantineSdk.GameSimulationAPI.SyncRoot) onReserved(inbound);
+                }
+                catch (Exception error) { escaped = error; }
+                consumeCalls = MediumArmorBridge.ConsumeCalls;
+            }
+            finally
+            {
+                GarrisonRecruitmentEvents.NativePurchaseReserved -= observer;
+                SHCDESE.Logging.LogHelper.FixtureErrorSink = oldSink;
+                MediumArmorBridge.RefuseConsume = oldRefusal;
+                MediumArmorBridge.ConsumeCalls = oldConsumeCalls;
+            }
+        }
+        Check(escaped is InvalidOperationException && consumeCalls == 1,
+            "The actual Medium refusal must propagate after exactly one controlled consumption attempt.");
+        Check(!identities.TryGetUnit(501, out _, out _) && identities.IsBuilding(101),
+            "A refused Medium receipt must not publish a unit identity or remove its origin.");
+        Check(events == 0 && diagnostics == 0,
+            "Refused Medium consumption must reach neither reservation observers nor their diagnostic leaf.");
+    }
+
+#endif
 }

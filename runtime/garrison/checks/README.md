@@ -8,7 +8,7 @@ dotnet run --project runtime/garrison/checks/GarrisonChecks.csproj --configurati
 
 The project requires a .NET 9 SDK and defaults ByzantineSdkSourceRoot to runtime/sdk/src. Set that MSBuild property explicitly when the maintained SDK sources are elsewhere. The project reports a missing Api/GameMapperAPI.cs instead of substituting an implementation.
 
-The current default run prints 42 named cases and returns zero. Its original 19 cases cover fresh placement admission, callback and click ownership, capture completion and expiry, carrier keys and sprite/flatten values, and two warmed allocation loops. Each allocation loop measures 10,000 actual calls after warmup with fixed dictionary capacity; these counters measure the managed host and are not an in-game benchmark.
+The current source selects 43 named default cases; this portable integration awaits qualification. Its original 19 cases cover fresh placement admission, callback and click ownership, capture completion and expiry, carrier keys and sprite/flatten values, and two warmed allocation loops. Each allocation loop measures 10,000 actual calls after warmup with fixed dictionary capacity; these counters measure the managed host and are not an in-game benchmark.
 
 HostBindings suppresses only the five diagnostic-output leaves referenced by the physical GameMapperAPI and supplies the external MainControls.CurrentSubAction field. MapperTrace.Gate returns its input unchanged; these leaves do not set SDK availability, callback results, cursor state or mapper acceptance. The actual mapper remains compiled and exercised. Active diagnostic budgets, module identities, registry observations, log delivery and logging failure isolation are outside this host's coverage.
 
@@ -16,17 +16,41 @@ The fixture uses synchronous event delivery, controlled editor callbacks and que
 
 ## Optional stockpile-pitch and receipt contract checks
 
-The default `PitchContractChecks=false` includes the original 19 placement/capture/carrier cases, five Ruins cases and eighteen Garrison identity cases. To include twelve recruitment/payment checks and four receipt-observer checks, run from the repository root:
+The default mode includes twenty placement/capture/carrier cases, five Ruins cases and eighteen Garrison identity cases. To include twelve recruitment/payment checks and four receipt-observer checks, run from the repository root:
 
 ```powershell
 dotnet run --project runtime/garrison/checks/GarrisonChecks.csproj --configuration Release -p:PitchContractChecks=true
 ```
 
-With the five Ruins cases, this mode expects 40 cases; the Garrison identity extension is default-only because Pitch retains its narrow recruitment identity double. This new optional composition has not been run. The historical 35-case results below remain unchanged. `PitchProductionRoot` defaults to the repository's `runtime` directory; the existing `ByzantineSdkSourceRoot` default remains `runtime/sdk/src`. These properties can select a separately reviewed source tree. The project fails if a required source is absent; it does not replace production implementations.
+With the five Ruins cases, this mode currently selects 41 cases; the Garrison identity extension is default-only because Pitch retains its narrow recruitment identity double. This new optional composition has not been run. The historical 35-case results below remain unchanged. `PitchProductionRoot` defaults to the repository's `runtime` directory; the existing `ByzantineSdkSourceRoot` default remains `runtime/sdk/src`. These properties can select a separately reviewed source tree. The project fails if a required source is absent; it does not replace production implementations.
 
 The additional links compile the actual Garrison recruitment offer, Units equipment matcher, SDK recruitment Bill/CanRecruit/Query and SDK scratch-cost adapter. The cases distinguish raw stockpile pitch 7 from refined pitch 8, preserve 350 gold and the other seven offers, reject insufficient/wrong/extra payment, and check scratch restoration on success and exception. Controlled external stock and native query/purchase boundaries supply observations and scalar callback results; billing and matcher logic are not duplicated. The panel label change requires its production build and visual verification separately.
 
 Both allocation loops remain managed 10,000-call checks at fixed capacity. This suite does not accept native stockpile debit, R3 delivery, real purchase recovery, native layout, plugin startup, UI, installation or fee policy. A preserved private baseline/candidate run established the five old resource-identity failures and all 31 candidate passes. After source admission in `d8f486776f4989c86edfbfa33e4e3038509f161c`, the portable maintained project was built and run on 2026-10-19 with `PitchContractChecks=true` and its default source roots: both commands returned zero and all 31 named cases passed. This is the maintained project's own execution evidence. SourceLink remains first-postbuild evidence without a before-Csc consumed-byte claim; in-game/frame performance remains unmeasured.
+
+## Optional inbound receipt observer checks
+
+This separate mode defaults to false and cannot be combined with
+`PitchContractChecks=true`. From the repository root, run:
+
+```powershell
+dotnet run --project runtime/garrison/checks/GarrisonChecks.csproj --configuration Release -p:ReceiptObserverChecks=true
+```
+
+It links the actual maintained Garrison identity store, recruitment consumer and
+provider, and the actual SDK recruitment receipt/cost sources. The four existing
+publisher cases remain in Pitch mode; two additional cases are compiled only in
+Receipt mode. They bind actual OnReserved to check that a throwing diagnostic sink
+cannot interrupt committed identity publication or the next observer, and that a
+refused Medium consumption propagates before identity publication or notification.
+The receipt host supplies controlled logging and a false-only Medium leaf. It does
+not model successful consumption, stock accounting, native purchase, compensation,
+startup, later native conversion or game identity qualification.
+
+Current source expectations are 43 default cases, 41 Pitch cases, or six separate
+Receipt cases. This portable integration has not yet been built or run; the dated
+qualification results below remain historical. The receipt runner returns failure
+when a selected case fails; its success condition does not depend on a fixed count.
 
 ## Receipt ownership and current verification scope
 
@@ -45,7 +69,7 @@ These are source-level managed-boundary results from the captured working-tree i
 ## Ruins V1 history codec regressions
 
 Five codec cases originally extended the default suite to 24 cases, or 40 with the
-existing optional Pitch cases. The Garrison extension below now brings the default to 42. They exercise the linked production store through
+existing optional Pitch cases. The Garrison extension and prior-owner regression now bring the source expectation to 43. They exercise the linked production store through
 legacy V1 records, 4,001 accumulated identities, invalid-load state preservation,
 invalid/idempotent additions and the declared 8 MiB record boundary. The boundary
 input is one constructed wire blob passed to Load; it does not perform a million

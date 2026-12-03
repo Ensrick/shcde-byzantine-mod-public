@@ -38,6 +38,7 @@ internal static class Program
             ("Mapper.CancelAndMapReset", CancelAndMapReset),
             ("Mapper.CommittedAndPreviewOwnership", CommittedAndPreviewOwnership),
             ("Mapper.RuinCommittedCapture", RuinCommittedCapture),
+            ("Mapper.RuinPriorOwnerIsNotCaptured", RuinPriorOwnerIsNotCaptured),
             ("Capture.IncompleteAndSpawnResolution", CaptureResolution),
             ("Capture.CompletedExpiry", CaptureCompletedExpiry),
             ("Capture.IncompleteExpiryAndAdmission", CaptureIncompleteExpiryAndAdmission),
@@ -262,6 +263,29 @@ internal static class Program
         Check(f.Store.TryGet(501, out int index) && index == 0 && PendingCount(f.Capture) == 0,
             "Post event must complete actual tracked capture.");
         Check(Field<Stack<int>>(f.Action, "ruinClicks").Count == 0, "Ruin token stack must balance.");
+    }
+
+    private static void RuinPriorOwnerIsNotCaptured()
+    {
+        using var f = new Fixture();
+        f.Callback();
+        // The existing Click helper supplies footprint5; select the actual
+        // five-tile entry so size rejection cannot hide the ownership regression.
+        const int index = 1;
+        var entry = BuildingPreviewCatalog.Entries[index];
+        var alreadyOwned = Click((int)entry.Mapper, inGame: false, skip: true);
+        Check(entry.Scale == alreadyOwned.Size, "This fixture must reach capture with a matching real catalog footprint.");
+        Check(f.Action.BeginRuin(index), "The selected actual Ruin mapper must arm.");
+        int queriesBefore = GameBuildingManagerAPI.Instance.QueryCalls;
+        Deliver(alreadyOwned);
+
+        Check(alreadyOwned.SkipOriginal, "The existing owner must retain suppression of the original operation.");
+        Check(PendingCount(f.Capture) == 0, "An already-owned Ruin click must not create a capture request.");
+        Check(GameBuildingManagerAPI.Instance.QueryCalls == queriesBefore,
+            "An already-owned Ruin click must not query buildings for capture.");
+        // This checks only capture refusal for suppression already present at Pre.
+        // Pairing protocol is unchanged; later Pre cancellation, native placement
+        // and GUI behavior remain unqualified.
     }
 
     private static int PendingCount(RuinsPlacementCapture capture) => Field<IList>(capture, "pending").Count;
