@@ -1,5 +1,32 @@
 # Byzantine mod: current in-game status
 
+## Ready for the author's go: Script Extender 2.15.0 + APIShared 0.84.0 (staged 2026-12-03, NOT installed)
+
+Nothing below is in the game yet. Installing needs your go naming **SE 2.15.0 and APIShared 0.84.0**.
+
+| Change | Now | After |
+| --- | --- | --- |
+| Script Extender (official package, hash checked against GitLab) | 2.14.6 `904F735A` | 2.15.0 `E4E4694D` |
+| APIShared (official release, hash checked against GitHub; same 82 files) | 0.73.4 `788B066D` | 0.84.0 `7F487860` (handles 2.15's reused event arguments) |
+| LandscapeAnimals (built from landscape `fbf64600`) | 0.2.3.3 `E6B8E4F1` (refuses SE 2.15) | 0.2.3.4 `D62AD0C9` (admits 2.15; no behavior change) |
+
+No other plugin changes: the compatibility gate passes all 34 installed assemblies against the new pair with
+the same warnings as today (native patterns 370/370, SDK contracts 11/11).
+
+**One command** (game closed; it holds the install lock across both updates):
+
+```powershell
+pwsh -NoProfile -File tools\dependencies\apply_dependency_cohort.ps1 -Manifest C:\Users\danjo\source\repos\shcde-framework-plan\.local\se215-api084-txn-20261203\COHORT_MANIFEST.json -OutputRoot <fresh folder on C:>
+```
+
+Add `-DryRun` to check everything without writing. **Evidence:** dry runs PASS on the live game and on the
+D: rig; on a reduced copy of the live install an injected failure restored every file, a full apply
+installed in 148 s, and its rollback restored every file exactly. **Rollback:** the same script with
+`-Rollback -CohortReceipt <apply folder>\COHORT_RECEIPT.json -OutputRoot <fresh folder>`; any failure during
+the apply restores the previous set by itself. **Still pending:** the rig G0/S1/S5 runs (running now), then
+a silent G0 on the live game after the install, then your look in game. Record:
+shcde-framework-plan/.local/se215-api084-txn-20261203/README.md and RIG_RECIPE.md.
+
 **2026-11-28 morning (Claude):** PERF-02 (first-placement stutter) now passes its accepted rule in two
 consecutive silent S1 runs (run-20261128-094538, -094844; worst Byzantine first placement 63-66 ms, was
 up to 186 ms). Opening the Byzantine editor tab costs our code 3-4 ms. **For your eyes:** how first
