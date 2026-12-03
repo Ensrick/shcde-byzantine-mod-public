@@ -587,7 +587,11 @@ function Get-RunnerProcessMemorySnapshot([scriptblock]$ReadCurrentProcess = { [D
     return [pscustomobject]$sample
 }
 
-<# Fresh pre-launch decision only: preserve the already selected job cap and the existing physical policy.
+<# Fresh pre-launch decision only: the existing physical policy, and the job cap selected at preflight unless the
+   fresh commit headroom no longer holds it plus the margin. Then (lead, 2026-12-03, run-20261203-164702: cap 23.71 GiB
+   sized from the preflight headroom, headroom 0.12 GiB lower at the recheck, launch refused with 13.9 GiB RAM free) the
+   cap shrinks to fresh headroom minus margin while that is at least the scenario minimum; only when even the minimum
+   plus margin does not fit is the launch refused. Both caps are recorded (SelectedJobCapBytes, EffectiveJobCapBytes).
    The caller reads OS counters immediately before this decision and persists the raw sample before launching.
    These two counters are sequential observations, not an atomic OS/process attribution snapshot. This helper
    does not reserve memory or replace the native watchdog, which remains required from the first instruction. #>
@@ -602,14 +606,22 @@ function Get-PreLaunchMemoryAdmission([UInt64]$AvailablePhysicalBytes, [UInt64]$
     $physical = Get-PhysicalMemoryAdmission $AvailablePhysicalBytes $MemoryNeed $RamFloorGB $RamKillFloorGB
     $margin = [UInt64][Math]::Ceiling($CommitMarginGB * 1GB)
     $minimumCap = [UInt64][Math]::Ceiling($MemoryNeed.JobGB * 1GB)
-    $commitFits = $SelectedJobCapBytes -ge $minimumCap -and $SelectedJobCapBytes -le $AvailableCommitBytes
-    if ($commitFits) { $commitFits = $margin -le ($AvailableCommitBytes - $SelectedJobCapBytes) }
+    # The largest cap the fresh headroom holds with the margin left over (0 when the margin alone does not fit).
+    $fitCap = if ($AvailableCommitBytes -gt $margin) { [UInt64]($AvailableCommitBytes - $margin) } else { [UInt64]0 }
+    $selectedFits = $SelectedJobCapBytes -ge $minimumCap -and $SelectedJobCapBytes -le $fitCap
+    $effectiveCap = if ($selectedFits) { $SelectedJobCapBytes } elseif ($SelectedJobCapBytes -ge $minimumCap -and $fitCap -ge $minimumCap) { $fitCap } else { [UInt64]0 }
+    $commitFits = $effectiveCap -gt 0
+    $shrunk = $commitFits -and $effectiveCap -lt $SelectedJobCapBytes
     # Native getters return zero on an unreadable OS snapshot. A zero observation is not evidence of scarcity.
     $telemetryOk = $AvailablePhysicalBytes -gt 0 -and $AvailableCommitBytes -gt 0
     $problems = @()
     if (-not $telemetryOk) { $problems += 'fresh memory telemetry is unavailable or zero; actual headroom is unknown' }
     if (-not $physical.Ok) { $problems += ('available physical RAM {0:N2} GiB requires {1:N2} GiB' -f $physical.AvailableGB, $physical.RequiredGB) }
-    if (-not $commitFits) { $problems += ('selected job cap {0:N2} GiB (scenario minimum {1:N2}) plus margin {2:N2} GiB does not fit fresh commit headroom {3:N2} GiB' -f ($SelectedJobCapBytes / 1GB), $MemoryNeed.JobGB, $CommitMarginGB, ($AvailableCommitBytes / 1GB)) }
+    if (-not $commitFits) {
+        $problems += $(if ($SelectedJobCapBytes -lt $minimumCap) { 'selected job cap {0:N2} GiB is below the scenario minimum {1:N2} GiB' -f ($SelectedJobCapBytes / 1GB), $MemoryNeed.JobGB }
+            else { 'even the scenario minimum job cap {0:N2} GiB plus margin {1:N2} GiB does not fit fresh commit headroom {2:N2} GiB (selected cap {3:N2} GiB)' -f $MemoryNeed.JobGB, $CommitMarginGB, ($AvailableCommitBytes / 1GB), ($SelectedJobCapBytes / 1GB) })
+    }
+    $capText = if ($shrunk) { 'job cap shrunk at the fresh recheck from {0:N2} to {1:N2} GiB (fresh commit headroom {2:N2} GiB minus margin {3:N2}; scenario minimum {4:N2})' -f ($SelectedJobCapBytes / 1GB), ($effectiveCap / 1GB), ($AvailableCommitBytes / 1GB), $CommitMarginGB, $MemoryNeed.JobGB } else { $null }
     return [pscustomobject]@{
         Schema = 'byz-prelaunch-memory-admission/1'; MeasuredAtUtc = $MeasuredAtUtc.ToUniversalTime().ToString('o')
         Ok = $telemetryOk -and $physical.Ok -and $commitFits; TelemetryOk = $telemetryOk
@@ -620,6 +632,8 @@ function Get-PreLaunchMemoryAdmission([UInt64]$AvailablePhysicalBytes, [UInt64]$
         PhysicalReserveBytes = [UInt64][Math]::Ceiling($physical.ReserveGB * 1GB)
         SelectedJobCapBytes = $SelectedJobCapBytes; MinimumJobCapBytes = $minimumCap; CommitMarginBytes = $margin
         RequiredCommitHeadroomBytes = [decimal]$SelectedJobCapBytes + [decimal]$margin
+        EffectiveJobCapBytes = $effectiveCap; JobCapShrunk = $shrunk; JobCapAdjustment = $capText
+        MinimumCommitHeadroomBytes = [decimal]$minimumCap + [decimal]$margin
         PhysicalKillFloorBytes = [UInt64][Math]::Ceiling($RamKillFloorGB * 1GB)
         CommitKillFloorBytes = [UInt64][Math]::Ceiling($CommitKillFloorGB * 1GB)
     }

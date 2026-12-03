@@ -685,8 +685,13 @@ run state is saved; a failed copy writes `OVERALL REFUSED` and exits 3.
 
 Immediately before launch, after the before-copies and final foreign-game census, the runner reads physical
 RAM and commit headroom again. `<run>/prelaunch-memory.json` records the raw byte values, UTC observation,
-resident budget/reserve, selected job cap, commitment margin and kill floors. The existing physical policy and
-fixed selected cap must still fit; admission never raises the cap or lowers a reserve. Low fresh resources
+resident budget/reserve, selected job cap, commitment margin and kill floors. The existing physical policy must
+still fit; admission never raises the cap or lowers a reserve. When the fresh commit headroom no longer holds the
+cap selected at preflight plus the margin (run-20261203-164702: 23.71 GiB cap, headroom 0.12 GiB lower at the
+recheck), the cap shrinks to fresh headroom minus margin as long as that is at least the scenario minimum; both
+caps are recorded (`SelectedJobCapBytes`, `EffectiveJobCapBytes`, `JobCapAdjustment`, a NOTE in overall.txt) and
+the job is launched with the shrunk cap. Only when even the minimum plus the margin does not fit is the launch
+refused. Low fresh resources
 leave the game unlaunched, archive/verify the test-plugin installation through the normal cleanup, and report
 an environment INCOMPLETE unless another real failure occurred. Zero/unreadable counters do not establish low
 resources: their raw observation is retained, launch is denied, and the result remains a runner failure. Failure

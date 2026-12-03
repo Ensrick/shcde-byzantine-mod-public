@@ -121,7 +121,8 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         $cases = @(
             @('healthy', [UInt64](8.5GB), [UInt64](21GB), 'admit'),
             @('resident-dropped', [UInt64](8.5GB - 1), [UInt64](24.7GB), 'environment'),
-            @('commit-dropped', [UInt64](9GB), [UInt64](21GB - 1), 'environment'),
+            @('commit-dropped', [UInt64](9GB), [UInt64](21GB - 1), 'shrink'),
+            @('commit-below-minimum', [UInt64](9GB), [UInt64](20GB - 1), 'environment'),
             @('telemetry-zero', [UInt64]0, [UInt64]0, 'telemetry'),
             @('physical-telemetry-zero', [UInt64]0, [UInt64](21GB), 'telemetry'),
             @('commit-telemetry-zero', [UInt64](9GB), [UInt64]0, 'telemetry')
@@ -143,6 +144,10 @@ if ($freshHelper -and $assertions.Count -eq 1) {
             T "$($case[0]): persisted existing budgets, fixed cap, margins and kill floors" ($null -ne $receipt -and $receipt.RequiredPhysicalBytes -eq 8.5GB -and $receipt.ResidentBudgetBytes -eq 4.5GB -and $receipt.PhysicalReserveBytes -eq 4GB -and $receipt.SelectedJobCapBytes -eq 13GB -and $receipt.MinimumJobCapBytes -eq 12GB -and $receipt.CommitMarginBytes -eq 8GB -and $receipt.RequiredCommitHeadroomBytes -eq 21GB -and $receipt.PhysicalKillFloorBytes -eq 4GB -and $receipt.CommitKillFloorBytes -eq 8GB -and $cap -eq 13GB)
             if ($case[3] -eq 'admit') {
                 T 'fresh healthy boundary reaches caller continuation without an environment abort' ($startReached -eq 1 -and $null -eq $caught -and $receipt.Ok -and -not $ctx.MemoryFloor -and -not $ctx.Launched)
+                T 'fresh healthy boundary keeps the selected cap (exact fit of cap plus margin)' (-not $receipt.JobCapShrunk -and [UInt64]$receipt.EffectiveJobCapBytes -eq 13GB -and $null -eq $receipt.JobCapAdjustment)
+            } elseif ($case[3] -eq 'shrink') {
+                T "$($case[0]): headroom one byte short of cap plus margin shrinks the cap instead of refusing" ($startReached -eq 1 -and $null -eq $caught -and $receipt.Ok -and $receipt.JobCapShrunk -and [UInt64]$receipt.EffectiveJobCapBytes -eq ([UInt64](13GB) - 1) -and -not $ctx.MemoryFloor -and $null -eq $script:lastAdmissionPhase)
+                T "$($case[0]): both caps are recorded" ([UInt64]$receipt.SelectedJobCapBytes -eq 13GB -and $receipt.JobCapAdjustment -like 'job cap shrunk at the fresh recheck from 13.00 to 13.00 GiB (fresh commit headroom 21.00 GiB minus margin 8.00; scenario minimum 12.00)') $receipt.JobCapAdjustment
             } elseif ($case[3] -eq 'telemetry') {
                 T "$($case[0]): unreadable counters deny continuation as ordinary error" ($startReached -eq 0 -and $caught -is [InvalidOperationException] -and $caught -isnot [OperationCanceledException] -and -not $receipt.Ok -and -not $receipt.TelemetryOk -and -not $ctx.Launched -and -not $ctx.MemoryFloor -and $null -eq $script:lastAdmissionPhase)
                 T "$($case[0]): missing driver remains FAIL instead of environment INCOMPLETE" ((Get-OverallVerdict @('PASS runner') @() $false $ctx.MemoryFloor) -eq 'FAIL')
@@ -159,7 +164,21 @@ if ($freshHelper -and $assertions.Count -eq 1) {
         T 'receipt retains entry and prelaunch process counters/UTC separately from system admission' ($entryRead.ProcessId -eq 321 -and $entryRead.PrivateBytes -eq 70000 -and $entryRead.WorkingSetBytes -eq 40000 -and (Test-UtcText $entryRead.SampleStartedAtUtc $at.AddMinutes(-1).ToString('o')) -and $prelaunchRead.ProcessId -eq 321 -and $prelaunchRead.PrivateBytes -eq 123456 -and $null -eq $prelaunchRead.WorkingSetBytes -and (Test-UtcText $prelaunchRead.SampleStartedAtUtc $at.AddSeconds(1).ToString('o')) -and (Test-UtcText $prelaunchRead.SampleCompletedAtUtc $at.AddSeconds(2).ToString('o')) -and (Test-UtcText $healthyReceipt.MeasuredAtUtc $at.ToString('o')))
         T 'an earlier 8.65 GiB PASS cannot admit a later resident shortfall' ($early.Ok -and -not $late.Ok)
         $smallCap = Get-PreLaunchMemoryAdmission ([UInt64](9GB)) ([UInt64](30GB)) $memNeed ([UInt64](11GB)) 8 0 4 8 $at
-        T 'fresh headroom cannot admit a selected cap below the existing scenario commitment budget' (-not $smallCap.Ok -and $smallCap.SelectedJobCapBytes -eq 11GB)
+        T 'fresh headroom cannot admit a selected cap below the existing scenario commitment budget' (-not $smallCap.Ok -and $smallCap.SelectedJobCapBytes -eq 11GB -and $smallCap.EffectiveJobCapBytes -eq 0 -and ($smallCap.Problems -join ';') -like '*below the scenario minimum*')
+        # run-20261203-164702 (S1, 2026-12-03 16:47:25): cap 23.71 GiB sized at preflight, fresh headroom 31.59 GiB, 13.7 GiB RAM.
+        $s1Need = Get-ScenarioMemoryNeed 'S1'
+        $r164702 = Get-PreLaunchMemoryAdmission ([UInt64]14733254656) ([UInt64]33922174976) $s1Need ([UInt64]25456115712) 8 0 4 8 $at
+        T 'run-20261203-164702: the fresh recheck now shrinks the cap to headroom minus margin (23.59 GiB) and admits' ($r164702.Ok -and $r164702.JobCapShrunk -and $r164702.EffectiveJobCapBytes -eq ([UInt64]33922174976 - [UInt64]8589934592) -and $r164702.SelectedJobCapBytes -eq 25456115712 -and $r164702.Problems.Count -eq 0) ($r164702.Problems -join '; ')
+        T 'run-20261203-164702: the shrink is recorded with both caps' ($r164702.JobCapAdjustment -eq 'job cap shrunk at the fresh recheck from 23.71 to 23.59 GiB (fresh commit headroom 31.59 GiB minus margin 8.00; scenario minimum 12.00)') $r164702.JobCapAdjustment
+        $r164702low = Get-PreLaunchMemoryAdmission ([UInt64]14733254656) ([UInt64](20GB - 1)) $s1Need ([UInt64]25456115712) 8 0 4 8 $at
+        T 'run-20261203-164702 numbers with headroom under minimum plus margin still refuse, naming the minimum' (-not $r164702low.Ok -and $r164702low.EffectiveJobCapBytes -eq 0 -and ($r164702low.Problems -join ';') -like 'even the scenario minimum job cap 12.00 GiB plus margin 8.00 GiB does not fit fresh commit headroom 20.00 GiB (selected cap 23.71 GiB)') ($r164702low.Problems -join '; ')
+        $r164702ram = Get-PreLaunchMemoryAdmission ([UInt64](9GB)) ([UInt64]33922174976) $s1Need ([UInt64]25456115712) 8 0 4 8 $at
+        T 'a shrunk cap never overrides the physical RAM refusal' (-not $r164702ram.Ok -and $r164702ram.JobCapShrunk -and ($r164702ram.Problems -join ';') -like 'available physical RAM*')
+        $runnerText = $ast.Extent.Text
+        $iAssert = $runnerText.IndexOf('    Assert-PreLaunchMemoryAdmission ([HiddenDesktopProcess]::AvailablePhysicalBytes())')
+        $iShrink = $runnerText.IndexOf('$cap = [UInt64]$ctx.PreLaunchMemoryAdmission.EffectiveJobCapBytes')
+        $iIntent = $runnerText.IndexOf('    $ctx.Launched = $true')
+        T 'the maintained runner launches with the cap the fresh recheck admitted (after the recheck, before the launch intent)' ($iAssert -gt 0 -and $iShrink -gt $iAssert -and $iIntent -gt $iShrink -and $runnerText.Contains('$ctx.Cap = $cap') -and $runnerText.Contains("if (`$ctx.JobCapAdjustment) { Add-RunnerLine 'NOTE' `$ctx.JobCapAdjustment }"))
         # A failed receipt write is a runner error, not a memory cancellation or launch permission.
         $blocked = Join-Path $FixtureRoot 'blocked-receipt'
         [IO.Directory]::CreateDirectory((Join-Path $blocked 'prelaunch-memory.json.tmp')) | Out-Null

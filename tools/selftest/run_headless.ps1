@@ -546,6 +546,7 @@ function Write-Verdict {
         } catch { Add-RunnerLine 'FAIL' 'G0 post-run capture review' $_.Exception.Message }
     }
     Add-RunnerLine $(if ($abiAfter.Ok) { 'PASS' } else { 'FAIL' }) 'AbiCheck --native after the run' "before: $(if ($ctx.AbiBefore) { $ctx.AbiBefore } else { 'n/a' }); after: $($abiAfter.Line)"
+    if ($ctx.JobCapAdjustment) { Add-RunnerLine 'NOTE' $ctx.JobCapAdjustment }
     $capHit = $ctx.Cap -gt 0 -and $ctx.Peak -ge ($ctx.Cap - 64MB)
     Add-RunnerLine 'NOTE' ("peak job memory {0:N2} GB (committed) of a {1:N1} GB cap; game peak working set {2:N2} GB (physical); job-wide peak working set {3:N2} GB (sum over the job's processes, polled every 250 ms){4}" -f ($ctx.Peak / $gib), ($ctx.Cap / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), $(if ($capHit) { ' - THE CAP WAS PROBABLY HIT (raise -JobMemoryCapGB only when the author is not using the PC)' } else { '' }))
     foreach ($i in @($ctx.Inputs)) { Add-RunnerLine 'NOTE' $i }
@@ -575,7 +576,7 @@ function New-Context([string]$run, [string]$runId) {
         S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
         S3PrepareOnly = [bool]$S3PrepareOnly; S3PrepareRun = $(if ($S3PrepareOnly) { $runId } else { $null })
         S3StorageSnapshot = [bool]$S3StorageSnapshot; S3StorageSnapshotRun = $(if ($S3StorageSnapshot) { $runId } else { $null })
-        S1ColdReadDelayMs = $S1ColdReadDelayMs; PageCacheState = $null
+        S1ColdReadDelayMs = $S1ColdReadDelayMs; PageCacheState = $null; JobCapAdjustment = $null
         LockSession = "$Session ($runId)"; Token = $null; LockReleased = $false; LockReleaseDetail = ''
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
@@ -995,6 +996,12 @@ try {
     if ($foreignProblem) { $ctx.Foreign = ($foreignNow | ForEach-Object Id) -join ', '; throw $foreignProblem }
     # The preflight reading predates hashing/backups. Re-admit against the same budgets and selected cap now.
     Assert-PreLaunchMemoryAdmission ([HiddenDesktopProcess]::AvailablePhysicalBytes()) ([HiddenDesktopProcess]::AvailableCommitBytes()) ([datetime]::UtcNow)
+    # Headroom moved since preflight (run-20261203-164702): the job gets the cap the fresh recheck admitted.
+    if ($ctx.PreLaunchMemoryAdmission.JobCapShrunk) {
+        $cap = [UInt64]$ctx.PreLaunchMemoryAdmission.EffectiveJobCapBytes
+        $ctx.Cap = $cap
+        $ctx.JobCapAdjustment = [string]$ctx.PreLaunchMemoryAdmission.JobCapAdjustment   # NOTE in overall.txt; the journal's launch line names the cap
+    }
     $ctx.LaunchArguments = $arguments
     $launchAt = Get-Date
     $ctx.LaunchAtUtc = $launchAt.ToUniversalTime().ToString('o')
