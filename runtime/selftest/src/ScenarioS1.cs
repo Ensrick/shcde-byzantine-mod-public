@@ -1078,7 +1078,7 @@ namespace ByzantineSelfTest
             var callStalls = byzPlacements.Where(p => p.CallMs > _stallMs).ToList();
             var gc = EvaluateGc();
             string gcDetail = $"accepted frame rule (runtime/units/recipes/0.1.77.6-perf02e/README.md, amendments b5b5a5c5 and c1bc06060): GC evidence: {gc.Evidence}; {gc.CostText}; {gc.RateText}{(gc.AllRateText.Length > 0 ? "; " + gc.AllRateText : "")}; " +
-                              $"frames judged (Byzantine windows over {_stallMs:0} ms, other placement-phase frames over {150.0 * _stallMs / 100.0:0} ms holding our rows): {(gc.Verdicts.Count == 0 ? "none" : string.Join("; ", gc.Verdicts))}" +
+                              $"frames judged (Byzantine windows over {_stallMs:0} ms, other placement-phase frames over {150.0 * _stallMs / 100.0:0} ms whose time our rows push over it or are at least half of): {(gc.Verdicts.Count == 0 ? "none" : string.Join("; ", gc.Verdicts))}" +
                               (gc.Reported.Count > 0 ? $"; reported, not counted: {string.Join("; ", gc.Reported)}" : "") +
                               (gc.FrameNumberMismatches > 0 ? $"; {gc.FrameNumberMismatches} long frame(s) whose harness frame differs from Time.frameCount (matched by Time.frameCount)" : "");
             int frameFails = gc.Verdicts.Count(v => v.Outcome == Perf02Outcome.Fail);

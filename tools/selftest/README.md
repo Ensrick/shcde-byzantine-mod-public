@@ -207,7 +207,11 @@ Known issues: an Error/Fatal record listed in committed `known_issues.json` (ord
     placement phase (stock windows, between windows) over 150 ms that holds any of our rows: work rows of its
     interval, ByzantineUnits `alloc-frame` rows (written at frame F for growth during F-1) and `event=art-phase` rows of
     a `Byzantine*` plugin whose utc lies in [frame_utc - frame length, frame_utc]; such a frame without our rows is
-    reported (`topic=perf02-frame-reported`), not counted. (2b) as amended (c1bc06060, 0.1.22; the collector-mode row
+    reported (`topic=perf02-frame-reported`), not counted. Since 0.1.26 (lead, 2026-12-03, run-20261203-165549 frame
+    5779) such a frame with our rows counts only when frame time minus our rows' summed `elapsed_ms` is under 150 ms or
+    our rows are at least half of the frame (an art row without `elapsed_ms` keeps it counted); otherwise it is
+    reported with both numbers. The sum is literal, so nested rows can only overstate our share. Byzantine
+    placement-window frames are unchanged. (2b) as amended (c1bc06060, 0.1.22; the collector-mode row
     of run-20261127-172740 showed `incremental=true`): only blocking collections count, a GC row matched to a long-frame
     record (over 50 ms), in that record's window; the all-collection rates are reported for reference. Units 0.1.77.7's
     `tab-click` and `tab-native` rows are work rows. Since 0.1.25 Units 0.1.77.8 / Preview 0.1.18.8 `engine-wait` and

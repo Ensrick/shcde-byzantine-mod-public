@@ -1,5 +1,21 @@
 # Selftest changelog
 
+## 0.1.26 S1 PERF-02: rule (3) beyond the windows counts only frames our rows push over (2026-12-03)
+
+- Lead amendment after run-20261203-165549, whose only FAIL was frame 5779 (the stock Bedouin tab click between
+  windows, 174.0 ms, our rows Units hook-covered 6.3 + engine-wait 6.2): a placement-phase frame over 150 ms outside
+  the Byzantine windows counts against us only when frame time minus the sum of our rows' elapsed_ms is under 150 ms
+  or our rows are at least half of the frame; otherwise it is reported with both numbers. Art rows' elapsed_ms is now
+  parsed; an art row without one keeps the frame counted (missing evidence never passes). The sum is literal (nested
+  rows, such as an upload inside a first-use step, add up), so it can only overstate our share. Byzantine
+  placement-window frames, (1), (2a) and (2b) are unchanged.
+- Fixture verdicts: run-20261203-165549 frame 5779 reported (12.5 ms ours, 161.4 without): the GC rule PASSes, so
+  that run's S1 PERF-02 would PASS. run-20261127-172740 frame 5627 reported (8.9 ms ours, 234.2 without); the run
+  stays FAIL on #49 (1). run-20261127-163333 frame 5641 stays FAIL (3) (67.9 ms ours, 110.8 without).
+  run-20261127-153351 unchanged. Fixtures regenerated with art elapsed_ms and the engine-lock stages (same frames,
+  placements and phase rows); new fixture perf02-gc-165549.json.
+- GuardTests 1366 -> 1379.
+
 ## 0.1.25 S1 PERF-02: Units 0.1.77.8 engine-lock and slow-paint rows; runner cold-run options (2026-12-03)
 
 - Lead and startup-perf (record `runtime/units/recipes/0.1.77.8-cold/README.md`): `engine-wait` and `engine-hold` (the

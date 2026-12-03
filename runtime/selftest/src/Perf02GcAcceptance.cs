@@ -16,7 +16,12 @@
 //   (3) Backstop: no Byzantine placement-window frame over 150 ms, collection or not; and (amendment b5b5a5c5) no other
 //       frame of the placement phase (stock windows, between windows) over 150 ms that holds any of our rows (work
 //       rows, ByzantineUnits alloc-frame rows, Byzantine* art-phase rows inside the frame); such a frame without our
-//       rows is reported, not counted.
+//       rows is reported, not counted. Amended by the lead (2026-12-03, after run-20261203-165549 frame 5779, a stock
+//       tab click of 174.0 ms holding 12.5 ms of our rows): such a frame counts only when our rows' time pushes it over
+//       (frame time minus the sum of our rows' elapsed_ms is under the backstop) or our rows are at least half of the
+//       frame; otherwise it is reported with both numbers. The sum is literal (nested rows, e.g. an upload inside a
+//       first-use step, add up), so it can only overstate our share; an art row without elapsed_ms keeps the frame
+//       counted (missing evidence never passes). Byzantine placement-window frames are unchanged.
 //   The placement call (call_ms) and the stock-baseline rules stay in ScenarioS1.Perf02.
 //   Units 0.1.77.8 / Preview 0.1.18.8 rows (lead and startup-perf, 2026-12-03; record
 //   runtime/units/recipes/0.1.77.8-cold/README.md): engine-wait and engine-hold (the Unity thread's per-frame wait for
@@ -78,6 +83,7 @@ namespace ByzantineSelfTest
     {
         public string Plugin, Stage;
         public double UtcS;
+        public double ElapsedMs = -1;   // its elapsed_ms (-1: the row carries none)
         public string Name => Plugin.Replace("Byzantine", "") + ":" + Stage;
     }
 
@@ -220,6 +226,7 @@ namespace ByzantineSelfTest
         private static readonly Regex Paint = new Regex(@"\bpaint_frame=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex Alloc = new Regex(@"\balloc_bytes=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex LockFrameRx = new Regex(@"\block_frame=(\d+)", RegexOptions.CultureInvariant);
+        private static readonly Regex ArtElapsed = new Regex(@"\belapsed_ms=([0-9.]+)", RegexOptions.CultureInvariant);
         private static readonly Regex EntersRx = new Regex(@"\benters=(\d+)", RegexOptions.CultureInvariant);
         private static readonly Regex MaxWaitRx = new Regex(@"\bmax_wait_ms=([0-9.]+)", RegexOptions.CultureInvariant);
         private static readonly Regex MaxHoldRx = new Regex(@"\bmax_hold_ms=([0-9.]+)", RegexOptions.CultureInvariant);
@@ -232,7 +239,11 @@ namespace ByzantineSelfTest
             Match m = Art.Match(text);
             if (!m.Success) return null;
             double utc = UtcSeconds(m.Groups[2].Value);
-            return double.IsNaN(utc) ? null : new Perf02ArtRow { Plugin = m.Groups[1].Value, Stage = m.Groups[3].Value, UtcS = utc };
+            if (double.IsNaN(utc)) return null;
+            var a = new Perf02ArtRow { Plugin = m.Groups[1].Value, Stage = m.Groups[3].Value, UtcS = utc };
+            Match e = ArtElapsed.Match(text, m.Index + m.Length);
+            if (e.Success && double.TryParse(e.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double ms)) a.ElapsedMs = ms;
+            return a;
         }
 
         /// <summary>One frame-phase BZSTAT row, or null (also for a row whose numbers or utc do not parse).</summary>
@@ -454,7 +465,9 @@ namespace ByzantineSelfTest
         /// Amendment b5b5a5c5 of (3): a placement-phase frame over the backstop outside the Byzantine windows (a stock window
         /// or between windows) FAILs when it holds any of our rows: work rows of its interval, ByzantineUnits alloc-frame
         /// rows (written at frame F for growth during F-1, like the GC row) and Byzantine* art-phase rows whose utc lies in
-        /// [frame_utc - frame length, frame_utc]; without any it is reported, not counted.
+        /// [frame_utc - frame length, frame_utc]; without any it is reported, not counted. Lead amendment 2026-12-03: with
+        /// our rows it counts only when frame time minus our rows' summed elapsed_ms is under the backstop, or our rows are
+        /// at least half of the frame (an art row without elapsed_ms keeps it counted); otherwise reported with both numbers.
         /// </summary>
         private static void OutsideBackstop(Perf02GcResult r, IList<Perf02Frame> frames, IList<Perf02Window> windows, List<Perf02Window> byz,
             IList<Perf02PhaseRow> rows, IList<Perf02ArtRow> arts, Dictionary<int, List<Perf02PhaseRow>> work, double backstopMs)
@@ -477,13 +490,29 @@ namespace ByzantineSelfTest
                 if (work.TryGetValue(interval, out var wl)) names.AddRange(wl.Select(o => string.Format(CultureInfo.InvariantCulture, "{0}:{1} {2:0.0}", o.Plugin.Replace("Byzantine", ""), o.Stage, o.ElapsedMs)));
                 if (alloc.TryGetValue(interval, out var al)) names.AddRange(al.Select(o => string.Format(CultureInfo.InvariantCulture, "{0}:alloc-frame {1} MiB", o.Plugin.Replace("Byzantine", ""), o.AllocBytes >= 0 ? o.AllocBytes >> 20 : 0)));
                 double start = f.UtcS - ms / 1000.0;
-                names.AddRange(arts.Where(a => start <= a.UtcS && a.UtcS <= f.UtcS).Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal));
+                var inside = arts.Where(a => start <= a.UtcS && a.UtcS <= f.UtcS).ToList();
+                names.AddRange(inside.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal));
                 var w = windows.FirstOrDefault(x => x.Index == f.Window);
                 string where = w != null ? $"window {f.Window} ({w.Label}, {(w.Stock ? "stock" : "placement error")})" : "between windows";
-                if (names.Count > 0)
+                if (names.Count == 0)
+                {
+                    r.Reported.Add(string.Format(CultureInfo.InvariantCulture, "frame {0} {1} {2:0.0} ms: reported, not counted (none of our rows)", interval, where, ms));
+                    continue;
+                }
+                double oursMs = (wl == null ? 0 : wl.Sum(o => o.ElapsedMs)) + inside.Where(a => a.ElapsedMs >= 0).Sum(a => a.ElapsedMs);
+                int untimed = inside.Count(a => a.ElapsedMs < 0);
+                double without = ms - oursMs;
+                bool pushes = without < backstopMs, half = oursMs >= ms / 2;
+                string numbers = string.Format(CultureInfo.InvariantCulture, "our rows {0:0.0} ms, {1:0.0} ms without them", oursMs, without)
+                    + (untimed > 0 ? $", {untimed} art row(s) without elapsed_ms" : "");
+                if (pushes || half || untimed > 0)
+                {
+                    string why = untimed > 0 ? "our rows' time is not fully known" : pushes ? $"our rows push it over {backstopMs:0} ms" : "our rows are at least half of the frame";
                     r.Verdicts.Add(new Perf02FrameVerdict { Window = f.Window, Label = where, UnityFrame = interval, Ms = ms, Outcome = Perf02Outcome.Fail, Rule = "(3)",
-                        OutsideByzantineWindows = true, Detail = $"over {backstopMs:0} ms with our rows: " + string.Join(", ", names) });
-                else r.Reported.Add(string.Format(CultureInfo.InvariantCulture, "frame {0} {1} {2:0.0} ms: reported, not counted (none of our rows)", interval, where, ms));
+                        OutsideByzantineWindows = true, Detail = $"over {backstopMs:0} ms with our rows: " + string.Join(", ", names) + $" ({numbers}; {why})" });
+                }
+                else r.Reported.Add(string.Format(CultureInfo.InvariantCulture, "frame {0} {1} {2:0.0} ms: reported, not counted ({3}: still over {4:0} ms without them, and under half of the frame): {5}",
+                    interval, where, ms, numbers, backstopMs, string.Join(", ", names)));
             }
         }
 
