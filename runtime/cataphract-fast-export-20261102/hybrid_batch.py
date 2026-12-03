@@ -430,7 +430,7 @@ class _Pool:
         if backend is not None:backend.end_pose(frame)
 
     def _boxes(self, entries):
-        boxes, projected = {}, {}
+        boxes, projected, per_source, rotations = {}, {}, {}, {}
         for entry in entries:
             key, face = self.entry_views[entry]
             case = self.base_cases[key]
@@ -441,11 +441,29 @@ class _Pool:
             if projection_key in projected:
                 boxes[entry] = projected[projection_key]
                 continue
-            rot = np.array(Matrix.Rotation(math.radians((3-face)*45), 4, "Z"))[:3, :3]
-            points = np.vstack([self.cam.to_px(self.points[name]@rot.T) for name in case["objects"]
-                                if case["groups"][name] == case["role"]])
-            left, top = int(np.floor(points[:, 0].min()))-6, int(np.floor(points[:, 1].min()))-6
-            right, bottom = int(np.ceil(points[:, 0].max()))+6, int(np.ceil(points[:, 1].max()))+6
+            if face not in rotations:
+                rotations[face] = np.array(Matrix.Rotation(math.radians((3-face)*45), 4, "Z"))[:3, :3]
+            limits = []
+            for name in projection_key[1]:
+                source_key = (face, name)
+                if source_key not in per_source:
+                    points = self.cam.to_px(self.points[name]@rotations[face].T)
+                    # A crop is the union of these projected point sets. Keep
+                    # only their extrema while this pose/camera is immutable.
+                    if len(points):
+                        x, y = points[:, 0], points[:, 1]
+                        per_source[source_key] = ((x.min(), y.min()), (x.max(), y.max()))
+                    else:
+                        per_source[source_key] = None
+                limit = per_source[source_key]
+                if limit is not None:
+                    limits.append(limit)
+            if not limits:
+                raise ValueError("Native crop requires at least one camera-visible point")
+            lower = np.minimum.reduce([low for low, _ in limits], axis=0)
+            upper = np.maximum.reduce([high for _, high in limits], axis=0)
+            left, top = int(np.floor(lower[0]))-6, int(np.floor(lower[1]))-6
+            right, bottom = int(np.ceil(upper[0]))+6, int(np.ceil(upper[1]))+6
             if not (left > 1 and top > 1 and right < self.cam.W-1 and bottom < self.cam.H-1):
                 raise RuntimeError((entry, "native canvas", left, top, right, bottom))
             boxes[entry] = left, top, right-left, bottom-top
@@ -781,17 +799,22 @@ class _Pool:
                 weight = fields.weight[py:py+h, px:px+w]
                 aid = fields.aid[py:py+h, px:px+w]
                 covered = alpha > 0
-                if not np.all(weight[covered] > 0):
+                positive_weight = weight > 0
+                if not np.all(positive_weight[covered]):
                     raise RuntimeError("Native pooled AOV coverage missing")
-                depth = np.divide(aid, weight, out=np.full_like(alpha, np.inf), where=weight > 0)
-                if not (np.isfinite(depth[covered]).all() and (depth[covered] > 0).all()
-                        and (depth[covered] < 65.534).all()):
+                depth = np.divide(aid, weight, out=np.full_like(alpha, np.inf), where=positive_weight)
+                covered_depth = depth[covered]
+                if not (np.isfinite(covered_depth).all() and (covered_depth > 0).all()
+                        and (covered_depth < 65.534).all()):
                     raise RuntimeError("Native pooled covered depth missing")
+                del covered_depth
                 eligible = np.divide(fields.team[py:py+h, px:px+w], weight,
-                                     out=np.zeros_like(alpha), where=weight > 0)
+                                     out=np.zeros_like(alpha), where=positive_weight)
                 if not np.isfinite(eligible).all() or eligible.min() < -.0001 or eligible.max() > 1.001:
                     raise RuntimeError("Native pooled authored team AOV outside bounds")
-                record.update(depth=depth, team=np.clip(eligible, 0, 1)*alpha)
+                np.clip(eligible, 0, 1, out=eligible)
+                np.multiply(eligible, alpha, out=eligible)
+                record.update(depth=depth, team=eligible)
             result[entry] = record
         return result, dict(arm=arm, width=width, height=height, entries=len(plan.placements),
                             render_seconds=seconds, read_and_crop_seconds=time.monotonic()-reading,
