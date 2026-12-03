@@ -1,5 +1,16 @@
 # Byzantine mod: current in-game status
 
+**Decisions waiting for the author (2026-12-03, Claude; default applies until you answer):**
+1. Install SE 2.15.0 + APIShared 0.84.0 + LandscapeAnimals 0.2.3.4 (one command, staged by se215; rig test in progress). Default: not installed.
+2. Release Handicap 1.3.10 (APIShared lifecycle adapter, default off; staged). Default: not released.
+3. Public `codex/` names on SE-related public repos (Ensrick/shcdese-contributions draft PRs #1-#3, four codex/* branches on the public ensrick7/shcde-script-extender fork, Ensrick/redbird-contributions #1/#2) versus your 12-02 rule that Rawra must not learn AI is involved. Default: left as they are (no public deletes), no new SE upstream issues or MRs.
+4. Offsite backup of shcde-byzantine-mod (nothing offsite since 10-07; GitLab storage limit). Default: local bundles on D: only (preserve-codex is writing them now).
+5. Cataphract full-unit export: the resource-safety hold (since 11-06) and the 45-minute target, which Codex's own cost model says one PC cannot reach. Default: hold stays.
+6. A dedicated Windows test account for Codex's isolated rig route. Default: no; tests use the D: rig copy.
+7. Balance rule when the Tweaker's health multiplier meets Byzantine profiles (ISSUES FWP-D1-08 options). Default: unchanged.
+8. Whether an already-drawn unit may keep its last frame while a new art page loads (avoids the last read-delay stall). Default: unchanged (loads at once).
+9. For your eyes/ears after installs: first-use stock frames, the engine-read cache (units at most 30 frames stale, normally 1-2), CombatAudio bow-only build (#38) when staged, animals, ships' arrow immunity, Fire Siphoner Garrison recruitment, voices.
+
 ## Ready for the author's go: Script Extender 2.15.0 + APIShared 0.84.0 (staged 2026-12-03, NOT installed)
 
 Nothing below is in the game yet. Installing needs your go naming **SE 2.15.0 and APIShared 0.84.0**.
