@@ -6,6 +6,11 @@
 - Share the pure internal cohort selector with the existing offline pin checker and S4 contract tests. The checker retains its default installed route and adds explicit staged extender/preloader inputs; it loads no target assembly. No SDK/Garrison rebuild, configuration change, new hook or resource-contract change.
 - Offline pair review found all 44 checked signatures/layout/constants and normalized method bodies equivalent; both official Patch bodies are a single ret. This is metadata evidence, not installed startup, native coexistence or editor-placement acceptance.
 
+## 0.1.29 S5 save and reload identity validation (2026-12-03)
+
+- Fail the identity check when either snapshot repeats a global unit ID. Report duplicate records before save and after load, and omit missing, extra, changed and unexplained counts when the snapshots cannot support a comparison.
+- Preserve the existing comparison for unique identities, including event explanations, and keep the ordinary and opt-in paid S5 routes. Offline GuardTests and save/load summary replay passed. Live save/load and near-cap validation remain pending.
+
 ## 0.1.28 S5 battle order preparation (2026-12-02)
 
 - Reuse the sorted live order list to prepare each owner group before the existing battle commands. The captured native slot order and next-opponent target selection are preserved.
