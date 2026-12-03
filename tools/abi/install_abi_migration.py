@@ -7,7 +7,8 @@ Incident 2026-10-08 (docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md). Usage:
 <bundle> holds, per plugin, <Name>.dll (the AbiMigrate output) and <Name>.receipt.json (its
 receipt), and optionally new-files.json listing whole new files to add (for example the ByzantineSdk
 plugin the retargeted plugins bind to): [{"target": "BepInEx/plugins/...", "source": "<file in bundle>",
-"sha256": "...", "sourceCommit": "..."}]. A new file's target must not exist yet. Before anything is written the installer requires: the game closed; no other installer
+"sha256": "...", "sourceCommit": "..."}]. Existing targets require the exact SHA-256 in
+"replaces". Without that hash, the target must be absent. Before anything is written the installer requires: the game closed; no other installer
 running; tools/abi committed with no local edits; each installed DLL still byte-identical to the
 receipt's input; each migrated DLL identical to the receipt's output; a fresh AbiMigrateVerify PASS
 and AbiCheck PASS for every migrated DLL. It then copies each current DLL to
@@ -152,7 +153,11 @@ def main():
                 raise SystemExit('REFUSED: new file outside BepInEx/plugins: ' + row['target'])
             if sha(src_file) != row['sha256'].upper():
                 raise SystemExit('REFUSED: ' + row['source'] + ' does not match new-files.json')
-            if target.exists() and (not row.get('replaces') or sha(target) != row['replaces'].upper()):
+            expected = row.get('replaces')
+            if expected:
+                if not target.is_file() or sha(target) != expected.upper():
+                    raise SystemExit('REFUSED: ' + row['target'] + ' does not match the expected file SHA-256 in "replaces".')
+            elif target.exists():
                 raise SystemExit('REFUSED: ' + row['target'] + ' exists and new-files.json does not name its current '
                                  'SHA-256 in "replaces" (upgrades must state exactly what they replace).')
             new_files.append({'source': src_file, 'target': target, 'row': row})
@@ -196,7 +201,7 @@ def main():
     backup = game / 'BepInEx' / 'plugins_archive' / ('abi-migration-' + stamp)
     plan = [{'target': i['target'].relative_to(game).as_posix(), 'from': i['receipt']['input']['sha256'],
              'to': i['receipt']['output']['sha256'], 'version': i['receipt']['pluginVersion']} for i in items]
-    plan += [{'target': f['target'].relative_to(game).as_posix(), 'from': None, 'to': f['row']['sha256'],
+    plan += [{'target': f['target'].relative_to(game).as_posix(), 'from': f['row'].get('replaces') or None, 'to': f['row']['sha256'],
               'version': {'before': None, 'after': f['row'].get('version')}} for f in new_files]
     print(json.dumps({'backup': str(backup), 'toolsCommit': commit, 'plan': plan}, indent=2))
     if a.dry_run:
