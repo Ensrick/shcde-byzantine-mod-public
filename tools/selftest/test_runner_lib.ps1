@@ -542,6 +542,28 @@ T 'timeout default S0 480 s' ((Get-ScenarioTimeout 'S0') -eq 480)
 T 'timeout default S1 480 s' ((Get-ScenarioTimeout 'S1' 0) -eq 480)
 T 'timeout default S2 900 s' ((Get-ScenarioTimeout 'S2' 0) -eq 900)
 T 'timeout default S3 900 s' ((Get-ScenarioTimeout 'S3' 0) -eq 900)
+T 'timeout default N1 900 s' ((Get-ScenarioTimeout 'N1' 0) -eq 900)
+# ---- N1 (naval movement fixture handoff, 0.1.34)
+$mN1 = Get-ScenarioMemoryNeed 'N1'
+T 'N1 memory profile: 12 GiB commit, S1-sized 5.5 GiB resident, unmeasured 7 GiB reserve' ($mN1.JobGB -eq 12 -and $mN1.WorkingSetGB -eq 5.5 -and $mN1.ReserveGB -eq 7 -and $mN1.Profile -eq 'N1' -and $mN1.Basis -like 'unmeasured*')
+$refused = $false; try { Get-SelfTestLaunchFlags $true 'N1' | Out-Null } catch { $refused = $true }
+T 'N1 graphics refused' $refused
+T 'N1 scenario has no S5 arguments' ((Get-ScenarioArguments 'N1') -eq '')
+$navalRun = 'C:\work\run-20261203-000000'
+T 'N1 arms the naval fixture with a result file in the run folder' ((Get-NavalFixtureArguments 'N1' $navalRun) -ceq " -naval-movement-test -naval-test-result `"$navalRun\naval-result.txt`"")
+T 'other scenarios never arm the naval fixture' ((Get-NavalFixtureArguments 'S1' $navalRun) -eq '' -and (Get-NavalFixtureArguments 'S5' $navalRun) -eq '')
+$threw = $false; try { Get-NavalFixtureArguments 'N1' '' | Out-Null } catch { $threw = $true }
+T 'N1 without a run folder refused' $threw
+$navalGame = Join-Path $WorkDir 'naval-game'
+T 'N1 preflight: missing ByzantineNaval named' ((Get-NavalFixtureProblem $navalGame) -like 'ByzantineNaval is not installed*')
+$navalDll = Join-Path $navalGame 'BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll'
+New-Item -ItemType Directory -Path (Split-Path -Parent $navalDll) -Force | Out-Null
+[IO.File]::WriteAllBytes($navalDll, [byte[]](@(0x4D, 0x5A) + [Text.Encoding]::Unicode.GetBytes('NATIVE_TEST SPEECH type=') + @(0, 0)))
+T 'N1 preflight: a fixture without the 0.2.9.4 verdict line is the stale one (0.2.9.3, main 0.2.10)' ((Get-NavalFixtureProblem $navalGame) -like '*has no 0.2.9.4 movement fixture*')
+[IO.File]::WriteAllBytes($navalDll, [byte[]](@(0x4D, 0x5A) + [Text.Encoding]::UTF8.GetBytes('SPEECH-SHIP-ORDER') + @(0, 0)))
+T 'N1 preflight: the marker must be a UTF-16 user string, not stray UTF-8 bytes' ((Get-NavalFixtureProblem $navalGame) -like '*has no 0.2.9.4 movement fixture*')
+[IO.File]::WriteAllBytes($navalDll, [byte[]](@(0x4D, 0x5A, 0x31) + [Text.Encoding]::Unicode.GetBytes('SPEECH-SHIP-ORDER type=') + @(0, 0)))
+T 'N1 preflight: the 0.2.9.4 fixture accepted (odd offset too)' ($null -eq (Get-NavalFixtureProblem $navalGame))
 $refused = $false; try { Get-SelfTestLaunchFlags $true 'S3' | Out-Null } catch { $refused = $true }
 T 'S3 graphics refused' $refused
 T 'explicit timeout wins' ((Get-ScenarioTimeout 'S2' 1200) -eq 1200 -and (Get-ScenarioTimeout 'S0' 150) -eq 150)
