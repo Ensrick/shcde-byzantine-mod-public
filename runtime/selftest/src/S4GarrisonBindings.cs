@@ -41,7 +41,7 @@ namespace ByzantineSelfTest
         {
             this.run=run;
             cohort=SelectCohort();
-            garrison=Pin("StrongholdStaticPreview","b7704ffa9c96582ffc2f733d9a2a3f15850056c1c9e2e8cf96424a7585f4470b","5f07fb85-9ad3-40b5-9ca9-0ffa2fc3b80f");
+            garrison=Pin("StrongholdStaticPreview","6b9de1b47a13275dcf5d18089b37bb92acbb45793145371787996ae18741972a","eeb8bc75-e6b2-4f2f-8129-1a23c4cab9e4");
             sdk=Pin("ByzantineSdk","ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0","6fb29b13-3cf1-4fec-967a-f43968157a45");
             managed=PinManagedGameAssembly();
             se=Pin("SHCDESE",cohort.SeSha,cohort.SeMvid.ToString());
@@ -52,14 +52,14 @@ namespace ByzantineSelfTest
             string nativePath=Path.Combine(run.GameRoot,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll");
             Require(Evidence.Sha256File(nativePath)=="fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2","Native image differs");
             run.Ev.Json("type","s4-native-contract","path",nativePath,"sha256","fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2");
-            closure=garrison.ResolveType(0x02000035);
+            closure=garrison.ResolveType(0x02000036);
             Require(closure.FullName=="StrongholdStaticPreview.StonePreviewPlugin+<>c__DisplayClass4_0" && closure.IsNestedPrivate && closure.IsSealed,"Closure type differs");
             buttonType=garrison.GetType("StrongholdStaticPreview.GarrisonBuildButton",true);
             actionType=garrison.GetType("StrongholdStaticPreview.GarrisonPlacementAction",true);
             nativeType=garrison.GetType("RangerPrototype.NativeRangerPlacement",true);
-            tick=Field(garrison,0x040000ad,"StrongholdStaticPreview.StoneDriver","tick",typeof(Action),true,false);
-            capturedButton=Field(garrison,0x0400010d,closure.FullName,"garrisonButton",buttonType,false,false);
-            capturedAction=Field(garrison,0x0400010e,closure.FullName,"placementAction",actionType,false,false);
+            tick=Field(garrison,0x040000ac,"StrongholdStaticPreview.StoneDriver","tick",typeof(Action),true,false);
+            capturedButton=Field(garrison,0x0400010e,closure.FullName,"garrisonButton",buttonType,false,false);
+            capturedAction=Field(garrison,0x0400010f,closure.FullName,"placementAction",actionType,false,false);
             buttonPlacement=Field(garrison,0x0400003a,buttonType.FullName,"placement",actionType,false,true);
             actionPlacement=Field(garrison,0x04000056,actionType.FullName,"placement",nativeType,false,true);
             hud=Field(garrison,0x0400003b,buttonType.FullName,"hud",typeof(CrusaderDE.HUD_Main),false,false);
@@ -67,7 +67,7 @@ namespace ByzantineSelfTest
             custom=Field(garrison,0x0400003d,buttonType.FullName,"garrison",typeof(Button),false,false);
             stone=Field(garrison,0x0400003e,buttonType.FullName,"nativeStone",typeof(Button),false,false);
             failed=Field(garrison,0x04000048,buttonType.FullName,"failed",typeof(bool),false,false);
-            callback=Method(garrison,0x0600010d,closure.FullName,"<Start>b__9",typeof(void),false);
+            callback=Method(garrison,0x0600010f,closure.FullName,"<Start>b__9",typeof(void),false);
             place=Method(garrison,0x0600003f,buttonType.FullName,"PlaceForAudit",typeof(bool),false);
             crusader=Method(garrison,0x06000040,buttonType.FullName,"CrusaderForAudit",typeof(bool),false);
             visible=Method(garrison,0x06000035,buttonType.FullName,"get_Visible",typeof(bool),false);

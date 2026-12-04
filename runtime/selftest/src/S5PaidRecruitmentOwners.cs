@@ -36,11 +36,11 @@ namespace ByzantineSelfTest
             RequireMonitor();
             Module garrison = Pin(run.GameRoot, "StrongholdStaticPreview",
                 "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
-                "b7704ffa9c96582ffc2f733d9a2a3f15850056c1c9e2e8cf96424a7585f4470b", "5f07fb85-9ad3-40b5-9ca9-0ffa2fc3b80f");
+                "6b9de1b47a13275dcf5d18089b37bb92acbb45793145371787996ae18741972a", "eeb8bc75-e6b2-4f2f-8129-1a23c4cab9e4");
             Module sdk = Pin(run.GameRoot, "ByzantineSdk", "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
                 "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0", "6fb29b13-3cf1-4fec-967a-f43968157a45");
             Module unitModule = Pin(run.GameRoot, "ByzantineUnits", "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
-                "85bdccda733d20dc21c2f64c2382a7ee0e8da4240ae788caec86c94b4b4bc24a", "1c9c7dab-bb99-4c22-94ff-aa429c4481f9");
+                "6b064b9a47a23a530b23fd69dbf2770cb162db53b13cdbdde58b262331a32696", "f32c552d-0e33-4b1f-8942-111d354fc6a9");
             Module extender = PinProviderCohort(run);
             Module game = Pin(run.GameRoot, "Assembly-CSharp", Data + "Managed/Assembly-CSharp.dll",
                 "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789", "29ade4ef-f587-422f-a1eb-f81dff066e0a",
@@ -318,29 +318,29 @@ namespace ByzantineSelfTest
                 Type variantType = ExactType(sdk, variantApi.FullName + "+VariantRegistration");
                 Type requestType = ExactType(garrison, native.FullName + "+Request");
 
-                tick = Field(driverType, 0x040000ad, "tick", typeof(Action), isStatic: true);
+                tick = Field(driverType, 0x040000ac, "tick", typeof(Action), isStatic: true);
                 retainedTick = (Delegate)Read(tick, null);
                 Closure = retainedTick.Target;
                 Require(Closure != null && Closure.GetType() == closureType &&
-                    IsCallback(retainedTick, Method(closureType, 0x0600010d, "<Start>b__9", typeof(void), false, false), Closure),
+                    IsCallback(retainedTick, Method(closureType, 0x0600010f, "<Start>b__9", typeof(void), false, false), Closure),
                     "Production StoneDriver closure differs");
-                capturedButton = Field(closureType, 0x0400010d, "garrisonButton", buttonType, isPublic: true);
-                capturedAction = Field(closureType, 0x0400010e, "placementAction", actionType, isPublic: true);
+                capturedButton = Field(closureType, 0x0400010e, "garrisonButton", buttonType, isPublic: true);
+                capturedAction = Field(closureType, 0x0400010f, "placementAction", actionType, isPublic: true);
                 buttonAction = Field(buttonType, 0x0400003a, "placement", actionType, isReadonly: true);
                 actionPlacement = Field(actionType, 0x04000056, "placement", native, isReadonly: true);
-                store = Field(closureType, 0x04000109, "identities", storeType, isPublic: true);
+                store = Field(closureType, 0x0400010a, "identities", storeType, isPublic: true);
                 button = Read(capturedButton, Closure);
                 action = Read(capturedAction, Closure);
                 placement = Read(actionPlacement, action);
                 Store = Read(store, Closure);
 
-                CanPlay = Method(type, 0x060000d4, "<Start>g__CanPlay|4_6", typeof(bool), true, false);
-                MatchesOrigin = Method(closureType, 0x0600010a, "<Start>g__IsGarrison|4", typeof(bool), false, false, typeof(int));
+                CanPlay = Method(type, 0x060000d5, "<Start>g__CanPlay|4_6", typeof(bool), true, false);
+                MatchesOrigin = Method(closureType, 0x0600010c, "<Start>g__IsGarrison|4", typeof(bool), false, false, typeof(int));
                 isBuilding = Method(storeType, 0x06000044, "IsBuilding", typeof(bool), false, false, typeof(int));
                 tryGetUnit = Method(storeType, 0x06000046, "TryGetUnit", typeof(bool), false, false,
                     typeof(int), typeof(string).MakeByRefType(), typeof(int).MakeByRefType());
-                var saveOrigin = Method(closureType, 0x0600010c, "<Start>b__8", typeof(uint), false, false, typeof(uint));
-                var onPlaced = Method(closureType, 0x0600010b, "<Start>b__7", typeof(void), false, false, typeof(int), typeof(int));
+                var saveOrigin = Method(closureType, 0x0600010e, "<Start>b__8", typeof(uint), false, false, typeof(uint));
+                var onPlaced = Method(closureType, 0x0600010d, "<Start>b__7", typeof(void), false, false, typeof(int), typeof(int));
                 Require(
                     IsCallback(Read(Field(native, 0x04000006, "canPlay", typeof(Func<bool>), isReadonly: true), placement), CanPlay, null) &&
                     IsCallback(Read(Field(native, 0x04000008, "isGarrison", typeof(Func<int, bool>), isReadonly: true), placement), MatchesOrigin, Closure) &&
@@ -557,12 +557,12 @@ namespace ByzantineSelfTest
                 var find = Method(garrisonType, 0x06000076, "Find", entryType, true, false, typeof(string));
                 object entry = find.Invoke(null, new object[] { Key });
                 Require(entry != null && entry.GetType() == entryType, "Production Varangian offer is absent");
-                object offer = Read(Field(entryType, 0x040000e6, "Offer", offerType, isReadonly: true), entry);
-                Require((string)Field(entryType, 0x040000e0, "Key", typeof(string), isReadonly: true).GetValue(entry) == Key &&
-                    (int)(eChimps)Field(entryType, 0x040000e2, "Carrier", typeof(eChimps), isReadonly: true).GetValue(entry) == NativeCarrier &&
-                    (int)Field(entryType, 0x040000e4, "Gold", typeof(int), isReadonly: true).GetValue(entry) == Gold &&
-                    HasNoGoods((UnitGoodCosts)Field(entryType, 0x040000e5, "Goods", typeof(UnitGoodCosts), isReadonly: true).GetValue(entry)) &&
-                    !(bool)Method(entryType, 0x060000df, "get_UsesMedium", typeof(bool), false, false).Invoke(entry, null) &&
+                object offer = Read(Field(entryType, 0x040000e5, "Offer", offerType, isReadonly: true), entry);
+                Require((string)Field(entryType, 0x040000df, "Key", typeof(string), isReadonly: true).GetValue(entry) == Key &&
+                    (int)(eChimps)Field(entryType, 0x040000e1, "Carrier", typeof(eChimps), isReadonly: true).GetValue(entry) == NativeCarrier &&
+                    (int)Field(entryType, 0x040000e3, "Gold", typeof(int), isReadonly: true).GetValue(entry) == Gold &&
+                    HasNoGoods((UnitGoodCosts)Field(entryType, 0x040000e4, "Goods", typeof(UnitGoodCosts), isReadonly: true).GetValue(entry)) &&
+                    !(bool)Method(entryType, 0x060000e0, "get_UsesMedium", typeof(bool), false, false).Invoke(entry, null) &&
                     (string)offerKey.Invoke(offer, null) == Key && (int)(eChimps)offerCarrier.Invoke(offer, null) == NativeCarrier &&
                     (int)Method(offerType, 0x0600009e, "get_Gold", typeof(int), false, true).Invoke(offer, null) == Gold &&
                     HasNoGoods((UnitGoodCosts)Method(offerType, 0x0600009f, "get_Goods", typeof(UnitGoodCosts), false, true).Invoke(offer, null)),
@@ -664,20 +664,20 @@ namespace ByzantineSelfTest
                 Type placementType = ExactType(units, "ByzantineUnits.UnitPlacement");
                 Type bridgeType = ExactType(units, "ByzantineUnits.GarrisonReceiptBridge");
                 variantType = ExactType(units, "ByzantineUnits.UnitVariant");
-                activePlacement = Field(plugin, 0x040003e1, "placement", placementType, isStatic: true);
-                activeBridge = Field(plugin, 0x040003f1, "garrisonReceipts", bridgeType, isStatic: true);
+                activePlacement = Field(plugin, 0x04000435, "placement", placementType, isStatic: true);
+                activeBridge = Field(plugin, 0x04000445, "garrisonReceipts", bridgeType, isStatic: true);
                 placement = Read(activePlacement, null);
                 bridge = Read(activeBridge, null);
-                placementLock = Field(placementType, 0x040003c0, "engineLock", typeof(object), isReadonly: true);
-                saveRegistered = Field(placementType, 0x040003c6, "saveRegistered", typeof(bool));
-                bridgePlacement = Field(bridgeType, 0x040002c6, "placement", placementType, isReadonly: true);
-                bridgeActive = Field(bridgeType, 0x040002ce, "active", typeof(bool));
-                tryReadTag = Method(placementType, 0x06000315, "TryReadTag", typeof(bool), false, false,
+                placementLock = Field(placementType, 0x04000405, "engineLock", typeof(object), isReadonly: true);
+                saveRegistered = Field(placementType, 0x0400040b, "saveRegistered", typeof(bool));
+                bridgePlacement = Field(bridgeType, 0x040002f2, "placement", placementType, isReadonly: true);
+                bridgeActive = Field(bridgeType, 0x040002fa, "active", typeof(bool));
+                tryReadTag = Method(placementType, 0x06000348, "TryReadTag", typeof(bool), false, false,
                     typeof(int), typeof(int).MakeByRefType(), variantType.MakeByRefType(),
                     typeof(int).MakeByRefType(), typeof(int).MakeByRefType());
-                variantKey = Method(variantType, 0x060002f0, "get_Key", typeof(string), false, true);
-                variantCarrier = Method(variantType, 0x060002f7, "get_Chimp", typeof(int), false, true);
-                variantLoadout = Method(variantType, 0x060002f1, "get_Loadout", typeof(string), false, true);
+                variantKey = Method(variantType, 0x0600031d, "get_Key", typeof(string), false, true);
+                variantCarrier = Method(variantType, 0x06000324, "get_Chimp", typeof(int), false, true);
+                variantLoadout = Method(variantType, 0x0600031e, "get_Loadout", typeof(string), false, true);
                 VerifyOwner();
             }
 

@@ -1,5 +1,24 @@
 # Selftest changelog
 
+## 0.1.32 S4/S5 re-pinned to Garrison 0.5.5.5 and Units 0.1.77.11; S3 prepare cohort refreshed (2026-12-03)
+
+- Garrison (StrongholdStaticPreview) 0.5.5.5, sha256 6b9de1b4..., MVID eeb8bc75-e6b2-4f2f-8129-1a23c4cab9e4 (receipt
+  runtime/abi/receipts/20261203-220043.json), in S4GarrisonBindings and S5PaidRecruitmentOwners. Every Garrison token the
+  harness binds (18 in S4, 55 in S5) was resolved by declaring type + member name in the archived 0.5.5.4 and the
+  installed 0.5.5.5 metadata and agrees with the lead's token map (`_work/garrison-0555/stage-landed-dda8af163/
+  token-map-0554-to-0555.txt`): closure type 0x02000035->36; StoneDriver.tick 0x040000ad->ac; closure fields identities
+  0x04000109->0a, garrisonButton 0d->0e, placementAction 0e->0f; closure methods IsGarrison 0x0600010a->0c, b__7 0b->0d,
+  b__8 0c->0e, b__9 0d->0f; StonePreviewPlugin CanPlay 0x060000d4->d5; and, beyond the summary, GarrisonRecruitment+Entry
+  fields Key/Carrier/Gold/Goods/Offer 0x040000e0/e2/e4/e5/e6 -> df/e1/e3/e4/e5 and get_UsesMedium 0x060000df->e0 (used
+  only by the paid S5 probe). The other bound Garrison members keep their tokens.
+- The paid S5 probe's Units pin (still 0.1.77.7, 85bdccda) moves to the installed 0.1.77.11 (6b064b9a, MVID
+  f32c552d-0e33-4b1f-8942-111d354fc6a9, receipt 20261203-184655); its ten UnitBinding tokens re-resolved by name the same
+  way (UnitsPlugin placement/garrisonReceipts, UnitPlacement engineLock/saveRegistered/TryReadTag, GarrisonReceiptBridge
+  placement/active, UnitVariant get_Key/get_Chimp/get_Loadout).
+- tools/selftest/s3_prepare_cohort.txt: six rows to the installed bytes, each equal to its install receipt: Garrison
+  0.5.5.5 6b9de1b4 (220043), Units 0.1.77.11 6b064b9a and CataphractTest 0.1.1.12 3db60705 (184655), Preview 0.1.18.13
+  16a82cc4 (190420), GoodsIntegration 0.1.4 35067aee and ArmorerUI 0.2.7 c1c5b483 (174550).
+
 ## 0.1.31 S5 spawn accounting refuses repeated global identities; preserved Codex harness commits reviewed (2026-12-03)
 
 - From the preserved Codex commit c843b47cf (refs/preserve/codex/a20261130/s5-unique-spawn-private-commit-1; manifest
