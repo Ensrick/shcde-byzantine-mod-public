@@ -685,7 +685,10 @@ namespace ByzantineSelfTest
             }
             else if (creditLossStart >= 0 && global == t.WorkerGlobal && alive == AliveState.IsAlive)
             {
-                run.Ev.Json("type", "s3-cargo-loss-watch", "result", "returned to IsAlive", "stage", "Credit", "ticks", SelfTestDriver.Ticks - creditLossStart, "ai", ai);
+                string chimpBack = "unreadable";
+                lock (run.EngineLock) if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* back) && back != null) chimpBack = back->r_UnitChimp.ToString();
+                run.Ev.Json("type", "s3-cargo-loss-watch", "result", S3CargoRules.IsUnemployment(t.WorkerGlobal, global, true, chimpBack) ? "un-employed (converted, same global id)" : "returned to IsAlive",
+                    "stage", "Credit", "ticks", SelfTestDriver.Ticks - creditLossStart, "ai", ai, "chimp", chimpBack);
                 creditLossStart = -1; lossWatchStart = -1;
             }
             lock (run.EngineLock) { worker = RequireWorker("during delivery", out home); armory = ReadArmory("during delivery"); }
@@ -794,7 +797,13 @@ namespace ByzantineSelfTest
             int linkId = (int)u->r_LinkedProductionBuildingId; uint linkGlobal = (uint)u->r_LinkedProductionBuildingGlobalId;
             var cls = S3CargoRules.ClassifyHome(linkId, linkGlobal, t.WorkshopSlot, t.WorkshopGlobal);
             home = S3CargoRules.Describe(cls, linkId, linkGlobal);
-            if (cls == S3CargoHome.NewHome) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} got a new home {when}: {home}");
+            if (cls == S3CargoHome.NewHome)
+            {
+                string chimpNow = u->r_UnitChimp.ToString();
+                if (S3CargoRules.IsUnemployment(t.WorkerGlobal, u->r_GlobalId, u->r_AliveState == AliveState.IsAlive, chimpNow))
+                    throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} was {S3CargoRules.DescribeUnemployment(chimpNow, linkId, u->r_AIState)} {when}; {home}" + WorkerLoss("un-employed"));
+                throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} got a new home {when}: {home}");
+            }
             return $"worker {t.WorkerSlot}/{t.WorkerGlobal} alive, {u->r_UnitChimp}, owner {Owner}";
         }
 

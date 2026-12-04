@@ -766,7 +766,9 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
   skirmish's own STRUCT_GOODS_YARD; a granary and an armoury are created first with S3's native CreatePrefab at the
   estate-0 cargo sites (Keep footprint + (0,20), + (20,20); 0.1.57). Since 0.1.60 the view is the native centre the SE
   exposes by name (GameCursorManager.r_ScreenCenterPosX/Y; the Unity view does not move in batch), and the starts
-  alternate suppressed / plain over the owned family buildings, so no move-away step is needed; PASS when a plain start
+  alternate suppressed / plain over the owned family buildings, so no move-away step is needed. Since 0.1.63 each start
+  begins from a centre still for 30 ticks and is measured once the centre is still again (15 s bound), after a 60-tick
+  no-start control window that records any drift by itself; PASS when a plain start
   moved the native centre and no suppressed start did, FAIL when a suppressed start moved it or an invocation's order
   is wrong, SKIP when no plain start moved it (then the private-desktop graphics startup is the fallback). Every
   started placement is cancelled; nothing is placed or saved.

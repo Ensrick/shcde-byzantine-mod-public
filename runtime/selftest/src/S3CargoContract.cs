@@ -148,6 +148,15 @@ namespace ByzantineSelfTest.S3Cargo
 
         internal const string ArmourerChimp = "CHIMP_TYPE_ARMOURER";
 
+        /// <summary>0.1.62 (framework-stack): the native un-employment of a homeless carrier (vanilla twin
+        /// run-20261204-094633): the same global id IsAlive again as another chimp after a non-IsAlive tick. Named as
+        /// such, not as "new home" or "not alive".</summary>
+        internal static bool IsUnemployment(uint expectedGlobal, uint global, bool alive, string chimp)
+            => global == expectedGlobal && alive && !string.IsNullOrEmpty(chimp) && chimp != ArmourerChimp;
+
+        internal static string DescribeUnemployment(string chimp, long link, int ai)
+            => $"un-employed (converted to {chimp}, home {link}, AI {ai}): the native job loss of a carrier whose workshop is gone";
+
         /// <summary>0.1.53 (framework-stack): a return still looks like a carrier when the worker is IsAlive again with
         /// its global id, still an Armourer, in the stored-output search (7) or the delivery walk (8): those native
         /// states run only with stored cargo.</summary>

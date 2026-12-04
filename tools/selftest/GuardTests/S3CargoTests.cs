@@ -98,6 +98,10 @@ namespace ByzantineSelfTest.GuardTests
                 S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_ARMOURER", 2, false, out fp, out fn) == null && fp && fn != null);
             T("faded verdict: an Armory credit without a live carrier is FAIL", S3CargoRules.FadedVerdict(false, null, -1, true, out fp, out _)?.Contains("without a live carrier") == true && !fp &&
                 S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_PEASANT", 2, true, out fp, out _) != null && !fp);
+            T("un-employment (0.1.62): same global, alive, another chimp; not an Armourer, another global or a dead unit",
+                S3CargoRules.IsUnemployment(981, 981, true, "CHIMP_TYPE_PEASANT") && !S3CargoRules.IsUnemployment(981, 981, true, "CHIMP_TYPE_ARMOURER") &&
+                !S3CargoRules.IsUnemployment(981, 990, true, "CHIMP_TYPE_PEASANT") && !S3CargoRules.IsUnemployment(981, 981, false, "CHIMP_TYPE_PEASANT") &&
+                S3CargoRules.DescribeUnemployment("CHIMP_TYPE_PEASANT", 5, 7).StartsWith("un-employed (converted to CHIMP_TYPE_PEASANT, home 5"));
             T("faded inside means AI 109 only", S3CargoRules.CarrierFadedInside(109) && !S3CargoRules.CarrierFadedInside(7) && !S3CargoRules.CarrierFadedInside(8) &&
                 S3CargoRules.FadedWatchTicks == 120);
             T("full token with another run id refuses", Decide("S3", Env(full: Id + "x")).Mode == GuardMode.RefuseAndQuit);

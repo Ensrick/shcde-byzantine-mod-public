@@ -352,6 +352,35 @@ namespace ByzantineSelfTest
             }
         }
 
+        // 0.1.63: rig run-20261204-095048 measured the native centre 0.75 s after each start and saw it move after suppressed
+        // starts too (80, 81), but never at the call itself, and the Unity tile centre kept gliding between steps (residual
+        // glide from the previous start). Each start now begins from a centre that has been stable for StableTicks, and is
+        // measured once the centre is stable again; a no-start control window first measures any drift by itself.
+        private const int StableTicks = 30;
+        private const float StableMaxSeconds = 15f;
+        private int stableSince = -1, controlStart = -1;
+        private (uint X, uint Y) stableValue, controlValue;
+        private float stableDeadline;
+        private bool controlDone, awaitingAfter;
+        private int distinctAfter;
+        private (int X, int Y) unityBefore;
+
+        /// <summary>True once the native centre has not changed for StableTicks; false while it moves; throws on timeout.</summary>
+        private bool Stable(float now, out (uint X, uint Y) value, string what)
+        {
+            value = NativeCentre();
+            if (stableSince < 0 || value != stableValue) { stableValue = value; stableSince = SelfTestDriver.Ticks; if (awaitingAfter) distinctAfter++; }
+            if (SelfTestDriver.Ticks - stableSince >= StableTicks) return true;
+            if (now > stableDeadline) throw new InvalidOperationException($"the native view centre did not stay still for {StableTicks} ticks within {StableMaxSeconds:0} s {what} (last {value.X},{value.Y})");
+            return false;
+        }
+
+        private (int X, int Y) UnityTile()
+        {
+            var map = global::GameMap.instance;
+            return map == null ? (-1, -1) : (map.ScreenCentreTileX, map.ScreenCentreTileY);
+        }
+
         private void CameraNext(float now)
         {
             if (cameraFailure != null) { Fail(CheckCamera, cameraFailure); return; }
@@ -359,20 +388,35 @@ namespace ByzantineSelfTest
             {
                 foreach (int m in cameraQueue) { cameraSteps.Add((m, true)); cameraSteps.Add((m, false)); }
                 cameraQueue.Clear();
+                stableSince = -1; stableDeadline = now + StableMaxSeconds;
+            }
+            if (!Stable(now, out var settled, "before the start")) return;
+            if (!controlDone)
+            {
+                // a no-start control window: does the centre move by itself?
+                if (controlStart < 0) { controlStart = SelfTestDriver.Ticks; controlValue = settled; return; }
+                if (SelfTestDriver.Ticks - controlStart < 60) return;
+                var drift = NativeCentre();
+                controlDone = true;
+                run.Ev.Json("type", "m1-camera-control", "ticks", SelfTestDriver.Ticks - controlStart, "fromX", (long)controlValue.X, "fromY", (long)controlValue.Y,
+                    "toX", (long)drift.X, "toY", (long)drift.Y, "moved", drift != controlValue, "note", "60 ticks without any mapper start");
+                cameraNotes.Add($"control: {controlValue.X},{controlValue.Y} -> {drift.X},{drift.Y} over 60 ticks without a start{(drift != controlValue ? " (DRIFT)" : "")}");
+                if (drift != controlValue) { stableSince = -1; stableDeadline = now + StableMaxSeconds; return; }
             }
             if (cameraIndex >= cameraSteps.Count)
             {
                 string verdict = M1Rules.NativeCameraVerdict(cameraResults, out bool pass, out bool skip);
                 string rows = string.Join("; ", cameraResults.Select(r => r.ToString()));
                 string notes = string.Join("; ", cameraNotes);
-                if (pass) run.Ev.Pass(CheckCamera, $"native view centre (GameCursorManager.r_ScreenCenterPos): {rows}; {notes}");
+                if (pass) run.Ev.Pass(CheckCamera, $"native view centre (GameCursorManager.r_ScreenCenterPos), each start from and to a centre still for {StableTicks} ticks: {rows}; {notes}");
                 else if (skip) run.Ev.Skip(CheckCamera, $"{verdict}; {rows}; {notes}");
                 else run.Ev.Fail(CheckCamera, $"{verdict}; {rows}; {notes}");
                 phase = Phase.Done;
                 return;
             }
             (cameraMapper, cameraSuppressed) = cameraSteps[cameraIndex];
-            cameraBefore = NativeCentre();
+            cameraBefore = settled;
+            unityBefore = UnityTile();
             eventMark = probe.Count;
             probe.SuppressCamera = cameraSuppressed;
             global::EditorDirector.instance.placeBuildingInteraction((global::Enums.eMappers)cameraMapper);
@@ -381,26 +425,28 @@ namespace ByzantineSelfTest
             var evs = Events(eventMark);
             string problem = M1Rules.CheckInvocation(evs, cameraMapper, inGame: true, suppress: cameraSuppressed, out int result);
             run.Ev.Json("type", "m1-camera-start", "mapper", cameraMapper, "suppressed", cameraSuppressed, "result", result, "events", M1Rules.Describe(evs),
-                "beforeX", (long)cameraBefore.X, "beforeY", (long)cameraBefore.Y, "immediateX", (long)cameraImmediate.X, "immediateY", (long)cameraImmediate.Y);
+                "beforeX", (long)cameraBefore.X, "beforeY", (long)cameraBefore.Y, "immediateX", (long)cameraImmediate.X, "immediateY", (long)cameraImmediate.Y,
+                "unityBeforeX", unityBefore.X, "unityBeforeY", unityBefore.Y);
             if (problem != null) { Cancel(); cameraFailure = $"mapper {cameraMapper} {(cameraSuppressed ? "with" : "without")} SuppressCamera: {problem}"; return; }
-            waitUntil = now + SettleSeconds; waitTicks = SelfTestDriver.Ticks + SettleTicks;
+            stableSince = -1; stableDeadline = now + StableMaxSeconds; awaitingAfter = true; distinctAfter = 0;
             phase = Phase.CameraStarted;
         }
 
-        private void CameraMoved(float now) { phase = Phase.CameraNext; }   // 0.1.60: no separate move-away step
+        private void CameraMoved(float now) { phase = Phase.CameraNext; }   // unused since 0.1.60
 
         private void CameraStarted(float now)
         {
-            if (now < waitUntil || SelfTestDriver.Ticks < waitTicks) return;
-            var after = NativeCentre();
-            var map = global::GameMap.instance;
+            if (!Stable(now, out var after, "after the start")) return;
+            awaitingAfter = false;
+            var unityAfter = UnityTile();
             var step = new M1CameraStep { Mapper = cameraMapper, Suppressed = cameraSuppressed, BeforeX = cameraBefore.X, BeforeY = cameraBefore.Y,
                 ImmediateX = cameraImmediate.X, ImmediateY = cameraImmediate.Y, AfterX = after.X, AfterY = after.Y };
             cameraResults.Add(step);
             run.Ev.Json("type", "m1-camera-view", "mapper", cameraMapper, "suppressed", cameraSuppressed, "native", step.ToString(),
-                "unityTileX", map?.ScreenCentreTileX ?? -1, "unityTileY", map?.ScreenCentreTileY ?? -1);
+                "distinctValuesAfterStart", distinctAfter, "unityBeforeX", unityBefore.X, "unityBeforeY", unityBefore.Y, "unityAfterX", unityAfter.X, "unityAfterY", unityAfter.Y);
             Cancel();
             cameraIndex++;
+            stableSince = -1; stableDeadline = now + StableMaxSeconds;
             phase = Phase.CameraNext;
         }
 

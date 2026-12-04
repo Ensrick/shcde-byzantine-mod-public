@@ -1,5 +1,33 @@
 # Selftest changelog
 
+## 0.1.63 M1 camera: stable-to-stable measurement and a drift control (2026-12-04)
+
+- Rig run-20261204-095048 (M1 on 0.1.61, FAIL): the granary and armoury now existed (CreatePrefab 1, all three family
+  buildings owned) and the Garrison start PASSed again. The native centre (X 45-46) moved in Y after every start except
+  the very first, suppressed or not: 52 S 351 -> 351, 52 P 351 -> 132, 80 S 132 -> 179, 80 P 179 -> 144, 81 S 144 -> 191,
+  81 P 191 -> 163; never at the call itself, always during the 0.75 s settle window, and the Unity tile centre moved the
+  same way (405,558 -> 292,444 -> 316,469 -> 298,451 -> 322,475 -> 308,461). The fixed window cannot separate a centring
+  caused by the start from a glide still running from the previous one.
+- Each start now begins from a native centre that has not changed for 30 ticks and is measured once it has not changed
+  for 30 ticks again (15 s bound each; a centre that never settles stops the check with that reason). Before the first
+  start a 60-tick window without any start records drift by itself (`m1-camera-control`). Each step records the number of
+  distinct values after the start and the Unity tile centre before and after.
+- Fixtures rebuilt against this harness (#170 0.1.55, #204 0.1.9; no behaviour change).
+- Offline: GuardTests 1617.
+
+## 0.1.62 S3 cargo: the native un-employment is named (2026-12-04)
+
+- Vanilla twin run-20261204-094633 (0.1.61): the stock-recipe carrier, demolished-behind on its delivery walk, went
+  AliveState 4 with link 0 at walk timer 49 (the #170 runs' signature), and one tick later the same slot and global id
+  981 was CHIMP_TYPE_PEASANT (2500 HP), linked to building 5, walking to 274,418; the armour was not credited. The
+  native un-employs any carrier whose workshop is gone; #170's deliver-after-removal has no native basis (framework-stack
+  posted the result on #170 for Serpens; the #170 cargo runs are parked until he picks).
+- framework-stack: that transition is now classified as "un-employed (converted to <chimp>, home <link>)"
+  (`S3CargoRules.IsUnemployment`, `DescribeUnemployment`), not "new home" or "not alive", both in the worker check and in
+  the delivery loss watch.
+- Fixtures rebuilt against this harness (#170 0.1.54, #204 0.1.8; no behaviour change).
+- Offline: GuardTests 1617 (+1).
+
 ## 0.1.61 S3 cargo: the vanilla twin (-S3CargoVanilla) (2026-12-04)
 
 - Rig run-20261204-093635 (-S3CargoNoReload on 0.1.58): the #170 carrier was lost in the same world, no save or reload:
